@@ -85,7 +85,8 @@ Kummer class of TwistedBundlesAndHermitianPencils §1.1 with its sign (Conventio
 
 - The sign of c₁^ζ: on ℙ¹ over an algebraically closed field with n invertible, ζ_*c₁^ζ(O(1)) =
   c₁(O(1)) has trace +1, so c₁^ζ(O(1)) is the generator of H²(ℙ¹; ℤ/n) ≅ ℤ/n that ζ_* sends to
-  the class of trace +1. The opposite sign of the Kummer boundary would give −1.
+  the class of trace +1. The opposite sign of the Kummer boundary would give −1, a different class
+  when n ≥ 3; for n ≤ 2, −1 = +1 in ℤ/n and this Check does not separate the two signs.
 - The dependence on ζ: for a unit u of ℤ/n, (ζ∘u)_* = ζ_* ∘ (u·), so c₁^{ζ∘u}(L) = u⁻¹·c₁^ζ(L).
   A convention with u in place of u⁻¹ agrees with this one for n = 3 and u = 2 (2⁻¹ = 2 in ℤ/3),
   but not for n = 5 and u = 2: there c₁^{ζ∘2}(O(1)) = 3·c₁^ζ(O(1)) on ℙ¹, not 2·c₁^ζ(O(1)).
@@ -120,21 +121,25 @@ defined in 20.5.
 
 **(iv) Classical inputs are theorems.** A known result the formal library takes as a class is a
 cited theorem here, never a hypothesis. The homes are: (EB), the exactness and base-change package
-for integral direct images (RankGapsOnThickCrosses §0.2 and its Conventions (iii)); proper base change
-for torsion complexes (EtaleCohomologyFoundations §F.2.1); local acyclicity of smooth morphisms and
+for integral direct images (RankGapsOnThickCrosses Conventions (iii); the facts of it used here,
+exactness of finite pushforward and base change of integral pushforward, are
+SchemeAndStackFoundations §2.11); proper base change for torsion complexes
+(EtaleCohomologyFoundations §F.2.1); local acyclicity of smooth morphisms and
 cospecialisation (EtaleCohomologyFoundations §F.2.3); finiteness of the cohomology of proper schemes
 over a separably closed field, affine vanishing and lisse direct images (EtaleCohomologyFoundations
 §F.3); finite lisse sheaves as π₁-sets (EtaleCohomologyFoundations §F.0.2); topological invariance
 (EtaleCohomologyFoundations §F.0.4); compact-support vanishing on smooth affine schemes and weak
-Lefschetz (EtaleDualityAndPerverseSheaves §4.1); proper excision (the section added at the end of
-EtaleCohomologyFoundations Layer EC.4, under Exact supplier contracts below); homotopy invariance
-(LefschetzPencilsAndVanishingCycles §2.5); resolution of curves (SchemeAndStackFoundations §4.13);
-the Leray spectral sequence (SchemeAndStackFoundations §2.2); the henselisation of a pair
+Lefschetz (EtaleDualityAndPerverseSheaves §4.1); proper excision (EtaleCohomologyFoundations §F.2.8,
+at the end of its Layer EC.4, stated under Exact supplier contracts below); homotopy invariance
+(LefschetzPencilsAndVanishingCycles §2.5); resolution of curves (SchemeAndStackFoundations §4.13,
+the case in dimension at most one of the resolution statement (R₀) that the formal library takes as a
+class, DivisorClassesOnSurfacesOverFiniteFields §5(b); Scope and ownership below); the Leray
+spectral sequence (SchemeAndStackFoundations §2.2); the henselisation of a pair
 (SchemeAndStackFoundations §§0.12–0.14); excision along étale maps (PurityForFlatCohomology §0.2);
-degrees on curves (AlgebraicModuliForArithmeticGeometryPartII §0.1); dilatations (the section added
-at the end of SchemeAndStackFoundations Layer 5); approximation over henselian pairs with its uniform
-form over a base (AdicEtaleGeometry §A1.0.4 and the section added at the end of AdicEtaleGeometry
-Layer A1); total spaces of line bundles (Tau Ceti `TauCeti.AlgebraicGeometry.totalSpace`, as
+degrees on curves (AlgebraicModuliForArithmeticGeometryPartII §0.1); dilatations
+(SchemeAndStackFoundations §5.14, at the end of its Layer 5); approximation over henselian pairs with
+its uniform form over a base (AdicEtaleGeometry §§A1.0.4 and A1.17, the latter at the end of its Layer
+A1); total spaces of line bundles (Tau Ceti `TauCeti.AlgebraicGeometry.totalSpace`, as
 TwistedBundlesAndHermitianPencilsPartII §1.1 uses them). Each route names those it uses.
 
 **(v) Sources.** OAI26lib is cited by file, relative to the folder
@@ -255,8 +260,8 @@ universal homeomorphism. Put Z = Y ∖ U with its reduced structure. Prove:
 Route. (d): unique lifting of K-points for all fields K makes g|_U universally injective and
 surjective; g|_U is proper, hence universally closed; a universally closed, universally injective and
 surjective morphism is a universal homeomorphism, since its base changes are closed continuous
-bijections. (a)–(c): proper excision (the section added at the end of EtaleCohomologyFoundations
-Layer EC.4) for g and Z gives the exact sequence
+bijections. (a)–(c): proper excision (EtaleCohomologyFoundations §F.2.8) for g and Z gives the exact
+sequence
 ⋯ → H^i(Y) → H^i(Z) ⊕ H^i(X) → H^i(E) → H^{i+1}(Y) → ⋯ with E = Z ×_Y X. The generic point of X
 generizes a point mapping into the open U, so it maps into U; hence Z ≠ Y, and E is a closed subset
 of the irreducible X missing its generic point, of dimension at most 0, so finite over k. Then
@@ -271,12 +276,16 @@ H²(Y) → H²(Z) ⊕ H²(X).
   kernel of H²(Y) → H²(Z) ⊕ H²(ℙ¹) = 0 ⊕ ℤ/n is zero, H²(Y; ℤ/n) ≅ ℤ/n being detected on the
   normalisation (n invertible in k).
 - The condition g(X) ∩ U ≠ ∅, which forces U ≠ ∅, is needed: for Y = Spec k, X an elliptic curve
-  over k and g its structure map, g is a universal homeomorphism over U = ∅ only, and with n
-  invertible in k, H¹(Y; ℤ/n) = 0 does not map onto H¹(X; ℤ/n) ≅ (ℤ/n)², so (b) fails.
+  over k and g its structure map, g is a universal homeomorphism over U = ∅ only, and with n > 1
+  invertible in k, H¹(Y; ℤ/n) = 0 does not map onto H¹(X; ℤ/n) ≅ (ℤ/n)² ≠ 0, so (b) fails. At
+  n = 1 every group is 0 and (b) holds.
 
 Locator: OAI26lib, SurfaceTate/TransportDescent.lean (Over, Over.exc, low, step). Status: T1 given
-the cited sections and the addition; proved in the collection's Lean development.
-*Needs:* EtaleCohomologyFoundations Layer EC.4 and EtaleCohomologyFoundations §F.3; Mathlib
+the cited sections and the addition. The formal library proves the case where k is algebraically
+closed and g satisfies the lifting condition of (d), with proper excision as a class; the statement
+here, for separably closed k and universal homeomorphisms over U, goes beyond it.
+*Needs:* EtaleCohomologyFoundations Layer EC.4 (its section on proper excision) and
+EtaleCohomologyFoundations §F.3; Mathlib
 `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.UniversallyInjective`,
 `AlgebraicGeometry.UniversallyClosed`.
 
@@ -298,16 +307,18 @@ c|_Z = 0 for Z = Y ∖ U ⊊ Y, which holds by induction.
 
 **Checks.**
 
-- The degree matters: the analogue in degree 1 is false. For P a nodal plane cubic and n invertible
-  in k, the loop class of H¹(P; ℤ/n) ≅ ℤ/n is nonzero, while every curve h : C → P is constant or
-  factors through the normalisation ℙ¹, where H¹(ℙ¹; ℤ/n) = 0; so the loop class vanishes on curves
-  but not on Y = P. In degree 2, 17.4(c) applies.
+- The degree matters: the analogue in degree 1 is false. For P a nodal plane cubic and n > 1
+  invertible in k, the loop class of H¹(P; ℤ/n) ≅ ℤ/n is nonzero, while every curve h : C → P is
+  constant or factors through the normalisation ℙ¹, where H¹(ℙ¹; ℤ/n) = 0; so the loop class
+  vanishes on curves but not on Y = P. In degree 2, 17.4(c) applies.
 - For P = ℙ² and k of characteristic ≠ 2, the class h of a line in H²(ℙ²; ℤ/2) ≅ ℤ/2 restricts to
   the generator on a line, so h does not vanish on curves, and the statement puts no condition on
   it.
 
 Locator: OAI26lib, SurfaceTate/TransportDescent.lean (remove, vanish). Status: T1 given the cited
-sections and the addition; proved in the collection's Lean development.
+sections and the addition. The formal library proves the case of positive characteristic, with
+resolution as a class (Scope and ownership); the statement here, for every algebraically closed k,
+goes beyond it, and its route uses resolution only for curves.
 *Needs:* §17.4; SchemeAndStackFoundations §4.13; EtaleCohomologyFoundations §F.0.4;
 TwistedBundlesAndHermitianPencils §4.4.
 
@@ -365,8 +376,8 @@ Route (coefficients ℤ/n throughout; groups of pairs read on reduced boundaries
   U = V ∩ ∂Q it is the base change of the isomorphism f⁻¹(V) → V, as f⁻¹(∂Q) = ∂P, so a universal
   homeomorphism, and f(x) ∈ U. By 17.4(b), f^* : H¹(∂Q) → H¹(∂P) is onto.
 - *The excision square.* Put Z = ∂Q ∪ (Q ∖ V), closed. f is proper and an isomorphism over
-  Q ∖ Z ⊂ V, so proper excision (the section added at the end of EtaleCohomologyFoundations Layer
-  EC.4) gives the exact sequence ⋯ → H²(Q) → H²(Z) ⊕ H²(P) → H²(f⁻¹Z) → ⋯.
+  Q ∖ Z ⊂ V, so proper excision (EtaleCohomologyFoundations §F.2.8) gives the exact sequence
+  ⋯ → H²(Q) → H²(Z) ⊕ H²(P) → H²(f⁻¹Z) → ⋯.
 - *Dimension.* The generic point η of P maps outside Z: f(η) ∈ ∂Q would put η in the closed ∂P,
   forcing dim P ≤ 1; and f(η) ∈ V, as η generizes x and f(x) ∈ V. So f⁻¹(Z) is a proper closed
   subset of the irreducible surface P, of dimension at most 1, and 17.5 gives π(v)|_{f⁻¹Z} = 0.
@@ -395,7 +406,7 @@ formal library's class at NumberTheory/Transcendence Deep/PBC/ExcSpec.lean and
 Deep/ProjectiveLine/Induction.lean of the same repository. Status: added general form (Conventions
 (vi)); T1 given the cited sections and the addition.
 *Needs:* §§17.4 and 17.5; TwistedBundlesAndHermitianPencils §§4.3 and 4.4; EtaleCohomologyFoundations
-Layer EC.4.
+Layer EC.4 (its section on proper excision).
 
 ### 19.1 Extension over a marked cover over an algebraic closure of a finite field
 
@@ -474,7 +485,7 @@ Deep/ProjectiveLine/SmoothSpec.lean of the same repository. Status: added genera
 (vi)); the route is the formal library's route for 19.1, read at level n.
 *Needs:* §§17.1, 17.2, 17.3 and 17.6; TwistedBundlesAndHermitianPencils §4.3;
 EtaleCohomologyFoundations §§0.7, F.0.2, F.2.1, F.2.3 and F.3; EtaleDualityAndPerverseSheaves §4.1;
-SchemeAndStackFoundations §§2.2 and 4.13; RankGapsOnThickCrosses §0.2.
+SchemeAndStackFoundations §§2.2, 2.11 and 4.13; RankGapsOnThickCrosses Conventions (iii).
 
 ### Examples
 
@@ -486,14 +497,14 @@ SchemeAndStackFoundations §§2.2 and 4.13; RankGapsOnThickCrosses §0.2.
 ### Dependencies
 
 17.1 uses Mathlib's morphism properties. 17.2 uses §17.1 and TwistedBundlesAndHermitianPencils
-§4.3. 17.3 uses Mathlib. 17.4 uses EtaleCohomologyFoundations Layer EC.4 (its added proper excision)
-and EtaleCohomologyFoundations §F.3. 17.5 uses §17.4, SchemeAndStackFoundations §4.13,
+§4.3. 17.3 uses Mathlib. 17.4 uses EtaleCohomologyFoundations Layer EC.4 (its section on proper
+excision) and EtaleCohomologyFoundations §F.3. 17.5 uses §17.4, SchemeAndStackFoundations §4.13,
 EtaleCohomologyFoundations §F.0.4 and TwistedBundlesAndHermitianPencils §4.4. 17.6 uses Mathlib's
 étale site. 18.2 uses §§17.4 and 17.5, TwistedBundlesAndHermitianPencils §§4.3 and 4.4 and
-EtaleCohomologyFoundations Layer EC.4; 18.1 uses §18.2. 19.2 uses §§17.1, 17.2, 17.3 and 17.6,
-TwistedBundlesAndHermitianPencils §4.3, EtaleCohomologyFoundations §§0.7, F.0.2, F.2.1, F.2.3 and
-F.3, EtaleDualityAndPerverseSheaves §4.1, SchemeAndStackFoundations §§2.2 and 4.13 and
-RankGapsOnThickCrosses §0.2; 19.1 uses §19.2.
+EtaleCohomologyFoundations Layer EC.4 (its section on proper excision); 18.1 uses §18.2. 19.2 uses
+§§17.1, 17.2, 17.3 and 17.6, TwistedBundlesAndHermitianPencils §4.3, EtaleCohomologyFoundations
+§§0.7, F.0.2, F.2.1, F.2.3 and F.3, EtaleDualityAndPerverseSheaves §4.1, SchemeAndStackFoundations
+§§2.2, 2.11 and 4.13 and RankGapsOnThickCrosses Conventions (iii); 19.1 uses §19.2.
 
 ## Layer 2: dilated families, dilatations and echoes
 
@@ -640,12 +651,12 @@ Status: definition; (a)–(c) T1.
 ### 21.1 Dilatations
 
 Let s : X → S, L a line bundle on X, x a section of L, r : T → S, and (Δ, δ) a gauge on T. A
-*dilatation of x along r by δ*, the notion of the section added at the end of SchemeAndStackFoundations
-Layer 5 (under Exact supplier contracts below) for the line bundle Δ with its section δ, is (Y, f, b, y)
+*dilatation of x along r by δ*, the notion of SchemeAndStackFoundations §5.14 (at the end of its
+Layer 5; Exact supplier contracts below) for the line bundle Δ with its section δ, is (Y, f, b, y)
 with f : Y → X, b : Y → T, s∘f = r∘b, and y a section
 of f^*L ⊗ b^*Δ⁻¹ with f^*x = b^*δ·y, such that for every scheme Z, all a : Z → X and c : Z → T with
 s∘a = r∘c and every section u of a^*L ⊗ c^*Δ⁻¹ with a^*x = c^*δ·u, exactly one g : Z → Y has
-f∘g = a, b∘g = c and g^*y = u. The added section proves, and this roadmap uses:
+f∘g = a, b∘g = c and g^*y = u. SchemeAndStackFoundations §5.14 proves, and this roadmap uses:
 
 - (a) two dilatations of x along r by δ are isomorphic by a unique isomorphism compatible with
   f, b and y;
@@ -665,8 +676,8 @@ f∘g = a, b∘g = c and g^*y = u. The added section proves, and this roadmap us
 Locator: OAI26lib, SurfaceDeformation/Sprout.lean (Sprout). The formal library's structure asks y
 regular and the lifting property only for regular u; under the hypotheses of 21.2 it has the same
 objects (21.2, route). Status: definition.
-*Needs:* TwistedBundlesAndHermitianPencilsPartII §3.1; SchemeAndStackFoundations Layer 5; Tau Ceti
-`TauCeti.AlgebraicGeometry.InvertibleSheaf`.
+*Needs:* TwistedBundlesAndHermitianPencilsPartII §3.1; SchemeAndStackFoundations Layer 5 (its section
+on dilatations); Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`.
 
 ### 21.2 Existence of dilatations
 
@@ -675,8 +686,8 @@ and affine, T is locally noetherian and δ is regular, then a dilatation of x al
 f affine, b flat and separated of finite type, and y regular. Over the good locus of δ, (Y, f, b) is
 the base change X ×_S T; for any dilatation, the subscheme {y = 0} of Y is D ×_S T.
 
-Route (applied). The section added at the end of SchemeAndStackFoundations Layer 5 (under Exact
-supplier contracts below) with these data: the representing scheme {x = δ·u} in the total space of
+Route (applied). SchemeAndStackFoundations §5.14 (Exact supplier contracts below) with these data:
+the representing scheme {x = δ·u} in the total space of
 pr_X^*L ⊗ pr_T^*Δ⁻¹ over X ×_S T is affine over X ×_S T, hence over X as r is affine; it is the base
 change over the good locus and has {u = 0} = D ×_S T; (δ, x) is locally a regular sequence, so it is
 locally Spec O[u]/(δu − x) = Spec O[x/δ], u is regular, and it is flat over T; it is separated of
@@ -693,7 +704,8 @@ and proves flatness by the local criterion along (δ) (SurfaceDeformation/Princi
 Locator: OAI26lib, SurfaceDeformation/SproutExists.lean (sprout_exists), SurfaceDeformation/SproutBase.lean
 (the base change over the good locus, the zero scheme of y). Status: applied; proved in the
 collection's Lean development.
-*Needs:* §21.1; SchemeAndStackFoundations Layer 5; Tau Ceti `TauCeti.AlgebraicGeometry.totalSpace`.
+*Needs:* §21.1; SchemeAndStackFoundations Layer 5 (its section on dilatations); Tau Ceti
+`TauCeti.AlgebraicGeometry.totalSpace`.
 
 ### 21.3 Hulls
 
@@ -744,7 +756,7 @@ Route.
   f∘u for u into π⁻¹(good(δ)) (20.5(b)).
 - *Dilated family.* 21.3(b).
 
-Classes used: those of 21.2 (the dilatation addition) and degrees on curves.
+Classes used: those of 21.2 (SchemeAndStackFoundations §5.14) and degrees on curves.
 
 **Checks.**
 
@@ -774,7 +786,8 @@ RΓ_S(Y; ℤ/n) → RΓ_{i⁻¹S}(E; ℤ/n) is a quasi-isomorphism. Prove:
 
 - S = ∅: every E echoes Y. E = Y: E echoes Y along every S.
 - S = Y = 𝔸¹ over an algebraically closed k: the origin echoes 𝔸¹ at every n invertible in k
-  (homotopy invariance), while the two points {0, 1} do not (H⁰ is ℤ/n against (ℤ/n)²).
+  (homotopy invariance), while for n > 1 the two points {0, 1} do not: H⁰ restricts ℤ/n diagonally
+  into (ℤ/n)². At n = 1 every group is 0 and every E echoes.
 - The invertibility of n matters: in characteristic p the origin does not echo 𝔸¹ along 𝔸¹ at
   level p, as H¹(𝔸¹; ℤ/p) = k[t]/{f^p − f : f ∈ k[t]} is nonzero (the class of t), while H¹ of a
   point vanishes.
@@ -793,7 +806,8 @@ u^* : H^q(Y, E; ℤ/n) → H^q(Y′, E′; ℤ/n) is bijective for every q.
 Route (T1). The localisation triangles RΓ_S(Y) → RΓ(Y) → RΓ(Y′) and RΓ_{S∩E}(E) → RΓ(E) → RΓ(E′)
 (EtaleCohomologyFoundations §0.7) form a map of triangles under restriction to E. The relative
 complexes RΓ(Y, E) and RΓ(Y′, E′) are the fibres of RΓ(Y) → RΓ(E) and RΓ(Y′) → RΓ(E′) ((EB) for the
-relative cochains of a pair, RankGapsOnThickCrosses §0.2, and TwistedBundlesAndHermitianPencils §4.3).
+relative cochains of a pair, RankGapsOnThickCrosses Conventions (iii) and SchemeAndStackFoundations
+§2.11, and TwistedBundlesAndHermitianPencils §4.3).
 The cofibre of RΓ(Y, E) → RΓ(Y′, E′) is then the shifted fibre of RΓ_S(Y) → RΓ_{S∩E}(E), which is
 zero when E echoes Y along S.
 
@@ -806,7 +820,7 @@ zero when E echoes Y along S.
 Locator: OAI26lib, SurfaceDeformation/Echo.lean (Echo.pair). Status: T1 given (EB) and
 EtaleCohomologyFoundations §0.7; proved in the collection's Lean development.
 *Needs:* §22.1; TwistedBundlesAndHermitianPencils §4.3; EtaleCohomologyFoundations §0.7;
-RankGapsOnThickCrosses §0.2.
+SchemeAndStackFoundations §2.11; RankGapsOnThickCrosses Conventions (iii).
 
 ### 22.3 Depth
 
@@ -841,8 +855,8 @@ n).
   and good(g) ∩ U = {p ≠ 0}. Cover s⁻¹(U) by finitely many affine opens X_α on which L is trivial;
   as X is separated, their finite intersections are affine opens of the same kind. On each, the chart
   D_α = D ∩ X_α is Spec A_α/(x) for a finitely presented O(U)-algebra A_α, smooth over O(U)[1/p].
-  The uniform approximation over a base (AdicEtaleGeometry §A1.0.4 and the section added at the end
-  of AdicEtaleGeometry Layer A1) gives h_α, depending only on a presentation of A_α/(x). Put
+  The uniform approximation over a base (AdicEtaleGeometry §A1.17, which refines AdicEtaleGeometry
+  §A1.0.4) gives h_α, depending only on a presentation of A_α/(x). Put
   N₀ = max_α (2h_α + 1) over all the charts and their finite intersections.
 - (2) *Reduction to the charts.* Let N ≥ N₀ and C, r, δ, (Y, f, b, y), E, n be as in 22.3. If
   bad(δ) = ∅ there is nothing to prove. Otherwise r is nonconstant, since δ = (r^*g)^N ≠ 0 near
@@ -851,9 +865,9 @@ n).
   W′. By 22.1(a), restrict to b⁻¹(W′) ∩ f⁻¹(s⁻¹U), which contains Y_0 = b⁻¹(bad δ), as s∘f = r∘b;
   by 21.1(b)–(c) this is a dilatation of x|_{s⁻¹U} along r|_{W′} by q^N. By 22.1(c) and induction on
   the number of charts it suffices to show, for each chart X_α and each finite intersection of charts,
-  that E_α = E ∩ Y_α echoes Y_α = f⁻¹(X_α) along Y_α ∩ Y_0. By the representability in the
-  dilatation addition (21.2, route) Y_α = Spec A″ with A″ = (A_α ⊗_{O(U)} O(W′))[u]/(q^N u − x) and
-  y = u. As b is flat and q is a nonzerodivisor on O(W′), q is a nonzerodivisor on A″.
+  that E_α = E ∩ Y_α echoes Y_α = f⁻¹(X_α) along Y_α ∩ Y_0. By the representability in
+  SchemeAndStackFoundations §5.14 (21.2, route) Y_α = Spec A″ with
+  A″ = (A_α ⊗_{O(U)} O(W′))[u]/(q^N u − x) and y = u. As b is flat and q is a nonzerodivisor on O(W′), q is a nonzerodivisor on A″.
 - (3) *Approximation.* Let A″^h be the henselisation of A″ along qA″ (SchemeAndStackFoundations
   §0.12), a filtered colimit of étale A″-algebras C′ with A″/q ≅ C′/q, flat over A″ so that q is a
   nonzerodivisor on it (SchemeAndStackFoundations §§0.13–0.14). The map f gives an O(U)-algebra map
@@ -881,7 +895,8 @@ n).
   only if the zero section echoes K′ × 𝔸¹, which holds by (5).
 
 Classes used: homotopy invariance, excision along étale maps, approximation over henselian pairs and
-its uniform form, the henselisation of a pair, and the dilatation addition. The regularity of y is not
+its uniform form, the henselisation of a pair, and dilatations (SchemeAndStackFoundations §5.14). The
+regularity of y is not
 used: only that of q, which the flatness of b gives.
 
 **Checks.**
@@ -900,10 +915,11 @@ the formal library's class at NumberTheory/Transcendence Deep/ProjectiveLine/Smo
 same repository. The formal library proves step 3 by a compactness argument on a product of rings and
 descent from the henselisation, not through the Jacobian ideal. Status: T2; proved in the collection's
 Lean development.
-*Needs:* §§21.1, 21.2, 22.1 and 22.3; AdicEtaleGeometry §A1.0.4 and AdicEtaleGeometry Layer A1;
-SchemeAndStackFoundations §§0.12, 0.13 and 0.14 and SchemeAndStackFoundations Layer 5;
-LefschetzPencilsAndVanishingCycles §2.5; AdicSpacesPartIII §R2.1; EtaleCohomologyFoundations §0.7;
-PurityForFlatCohomology §0.2; RankGapsOnThickCrosses §0.2.
+*Needs:* §§21.1, 21.2, 22.1 and 22.3; AdicEtaleGeometry §A1.0.4 and AdicEtaleGeometry Layer A1 (its
+section on uniform approximation over a base); SchemeAndStackFoundations §§0.12, 0.13 and 0.14 and
+SchemeAndStackFoundations Layer 5 (its section on dilatations); LefschetzPencilsAndVanishingCycles
+§2.5; AdicSpacesPartIII §R2.1; EtaleCohomologyFoundations §0.7; PurityForFlatCohomology §0.2;
+RankGapsOnThickCrosses Conventions (iii).
 
 ### Examples
 
@@ -917,17 +933,19 @@ PurityForFlatCohomology §0.2; RankGapsOnThickCrosses §0.2.
 20.1 uses RankGapsOnThickCrosses §§1.1 and 1.2. 20.2 uses RankGapsOnThickCrosses §§1.1 and 1.2 and
 AlgebraicModuliForArithmeticGeometryPartII §0.1. 20.3 uses §§20.1 and 20.2; 20.4 uses §20.3. 20.5
 uses TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1 and RankGapsOnThickCrosses §§1.1 and 1.2.
-21.1 uses TwistedBundlesAndHermitianPencilsPartII §3.1. 21.2 uses §21.1 and SchemeAndStackFoundations
-Layer 5 (its added dilatation section). 21.3 uses §§20.2, 20.5 and 21.1,
+21.1 uses TwistedBundlesAndHermitianPencilsPartII §3.1 and SchemeAndStackFoundations Layer 5 (its
+section on dilatations). 21.2 uses §21.1 and SchemeAndStackFoundations Layer 5 (its section on
+dilatations). 21.3 uses §§20.2, 20.5 and 21.1,
 TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1, RankGapsOnThickCrosses §1.2 and
 AlgebraicModuliForArithmeticGeometryPartII §0.1; 21.4 uses §§20.5, 21.2 and 21.3 and the same
 suppliers. 22.1 uses EtaleCohomologyFoundations §0.7 and PurityForFlatCohomology §0.2. 22.2 uses
-§22.1, TwistedBundlesAndHermitianPencils §4.3, EtaleCohomologyFoundations §0.7 and
-RankGapsOnThickCrosses §0.2. 22.3 uses §§21.1 and 22.1. 22.4 uses §§21.1, 21.2, 22.1 and 22.3,
-AdicEtaleGeometry §A1.0.4 and AdicEtaleGeometry Layer A1 (its added uniform approximation),
-SchemeAndStackFoundations §§0.12–0.14 and SchemeAndStackFoundations Layer 5,
-LefschetzPencilsAndVanishingCycles §2.5, AdicSpacesPartIII §R2.1, EtaleCohomologyFoundations §0.7,
-PurityForFlatCohomology §0.2 and RankGapsOnThickCrosses §0.2.
+§22.1, TwistedBundlesAndHermitianPencils §4.3, EtaleCohomologyFoundations §0.7,
+SchemeAndStackFoundations §2.11 and RankGapsOnThickCrosses Conventions (iii). 22.3 uses §§21.1 and
+22.1. 22.4 uses §§21.1, 21.2, 22.1 and 22.3, AdicEtaleGeometry §A1.0.4 and AdicEtaleGeometry Layer A1
+(its section on uniform approximation over a base), SchemeAndStackFoundations §§0.12–0.14 and
+SchemeAndStackFoundations Layer 5 (its section on dilatations), LefschetzPencilsAndVanishingCycles
+§2.5, AdicSpacesPartIII §R2.1, EtaleCohomologyFoundations §0.7, PurityForFlatCohomology §0.2 and
+RankGapsOnThickCrosses Conventions (iii).
 
 ## Layer 3: travel along families of sheets and the geometric deformation statement
 
@@ -1106,8 +1124,8 @@ Now fix n ≥ 1 invertible in k.
   set π⁻¹(C ∖ W), whose complement is π⁻¹(W), with the echo of (8). Restriction
   H²(X_W, D_W) → H²(A.X, D_A) is onto by (5). So ι_φ^* is onto.
 
-Classes used: those of 19.2 (in (5)), 22.4 (in (2)) and 21.2 (the dilatation addition, through 21.4);
-(EB) through 22.2; and degrees on curves.
+Classes used: those of 19.2 (in (5)), 22.4 (in (2)) and 21.2 (SchemeAndStackFoundations §5.14,
+through 21.4); (EB) through 22.2; and degrees on curves.
 
 **Checks.**
 
@@ -1273,9 +1291,10 @@ RankGapsOnThickCrosses §§1.1 and 1.2. 24.2 uses §§20.4 and 24.1 and TwistedB
   finite fields in TwistedBundlesAndHermitianPencils, and the deduction of finiteness of
   Tate–Shafarevich groups for abelian varieties over global function fields planned in
   DivisorClassesOnSurfacesOverFiniteFields.
-- The three additions (proper excision, dilatations, uniform approximation over a base) are general
-  statements for any later roadmap that excises along proper modifications, dilates along a divisor
-  of the base, or approximates solutions uniformly over a henselian base.
+- The three sections added to suppliers (proper excision, EtaleCohomologyFoundations §F.2.8;
+  dilatations, SchemeAndStackFoundations §5.14; uniform approximation over a base, AdicEtaleGeometry
+  §A1.17) are general statements for any later roadmap that excises along proper modifications,
+  dilates along a divisor of the base, or approximates solutions uniformly over a henselian base.
 
 ## Scope and ownership
 
@@ -1309,14 +1328,14 @@ The roadmap leaves to its suppliers what is not special to this route:
   and the exactness and base-change package (EB).
 - To the planned Parts IV and V: the compression statement and the exclusion statement.
 
-Three general statements that this roadmap needs and no supplier states are planned as additions to
-their natural owners. Each is listed under Exact supplier contracts as a section the package adds:
+Three general statements that this roadmap needs are new sections of their natural owners, added at
+the end of a layer of each and stated in full under Exact supplier contracts:
 
-- proper excision, at the end of EtaleCohomologyFoundations Layer EC.4, where proper base change and
-  topological invariance live;
-- dilatations of a section by a section of a line bundle on the base, at the end of
-  SchemeAndStackFoundations Layer 5, beside normal cones and blow-ups;
-- uniform approximation over a base, at the end of AdicEtaleGeometry Layer A1, beside the
+- proper excision, EtaleCohomologyFoundations §F.2.8, at the end of its Layer EC.4, where proper base
+  change and topological invariance live;
+- dilatations of a section by a section of a line bundle on the base, SchemeAndStackFoundations
+  §5.14, at the end of its Layer 5, beside normal cones and blow-ups;
+- uniform approximation over a base, AdicEtaleGeometry §A1.17, at the end of its Layer A1, beside the
   approximation theorems it refines.
 
 Each is stated with the hypotheses of the general theory, not with this roadmap's data: proper
@@ -1326,11 +1345,15 @@ approximation for every finitely presented algebra smooth away from p, over ever
 (V, pV).
 
 Two general facts are cited at their homes rather than restated. Total spaces of line bundles are
-Tau Ceti's. Resolution of curves is SchemeAndStackFoundations §4.13, applied only in dimension at most
-one, where it is the normalisation. The source collection's formal library takes resolution as a class
-whose filed home is a section of DivisorClassesOnSurfacesOverFiniteFields; that roadmap stands after
-this one in the order of supply, so the same fact is cited here at SchemeAndStackFoundations, as the
-filed text does for its curves.
+Tau Ceti's. Resolution enters only through curves. The source collection's formal library takes
+resolution of singularities as a class, the resolution statement (R₀) of
+DivisorClassesOnSurfacesOverFiniteFields §5(b), and applies it, on the routes stated here, only to
+schemes of dimension at most one. There (R₀) is the theorem that an integral curve over a perfect field has a
+finite, regular, hence smooth, normalisation that is an isomorphism over a dense open, which is
+SchemeAndStackFoundations §4.13, the section that 17.5 and 19.2 cite. (R₀) itself, in every dimension,
+is not used. DivisorClassesOnSurfacesOverFiniteFields, which deduces its arithmetic headlines from
+the Tate conjecture that this series serves, is therefore named as the home of the class (R₀) and is
+not cited as a supplier: the case this roadmap needs is stated by an earlier supplier.
 
 **Where the geometric deformation statement is consumed.** In the formal library, the proof of the
 exclusion statement of TwistedBundlesAndHermitianPencils §4.5 (BoundedGerbeExponent/Arithmetic.lean,
@@ -1413,9 +1436,9 @@ routes written here, and the formal library proves their specified forms 18.1, 1
   `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple` (`TauCeti/AlgebraicGeometry/LineBundle/Ample.lean`),
   for 20.2, 21.1 and 24.1.
 - `TauCeti.AlgebraicGeometry.totalSpace` (`TauCeti/AlgebraicGeometry/VectorBundle/Geometric/Basic.lean`):
-  total spaces, for 21.2 and the dilatation addition.
+  total spaces, for 21.2 and SchemeAndStackFoundations §5.14.
 - `Ideal.affineBlowup` (`TauCeti/RingTheory/Ideal/AffineBlowup/Basic.lean`): the affine blow-up
-  algebra A[I/a], the local form of the dilatation addition.
+  algebra A[I/a], the local form of SchemeAndStackFoundations §5.14.
 
 ### From TauCetiRoadmap.TwistedBundlesAndHermitianPencils
 
@@ -1443,8 +1466,8 @@ that design fixes them.
 
 ### From TauCetiRoadmap.RankGapsOnThickCrosses
 
-- Conventions (ii)–(iii) and §0.2: the exactness and base-change package (EB) for integral direct
-  images, for 19.2, 22.2 and 22.4.
+- Conventions (ii)–(iii): line bundles and relations between their sections, and the exactness and
+  base-change package (EB) for integral direct images, for 19.2, 22.2 and 22.4.
 - §1.1: flags and their pullback, for 20.1, 20.2, 20.5 and 24.1.
 - §1.2: flags over a base in degree d, split flags, panels and marked points, throughout Layers 2
   and 3.
@@ -1454,17 +1477,17 @@ that design fixes them.
 - §0.7: extension by zero, cohomology with supports, localisation, excision and Mayer–Vietoris, for
   19.2 and 22.1–22.4.
 - §F.0.2: finite locally constant sheaves as finite continuous π₁-sets, for 19.2.
-- §F.0.4: topological invariance, for 17.4, 17.5 and the proper-excision addition.
-- §F.2.1: proper base change for torsion complexes, for 17.4, 19.2 and the proper-excision addition.
+- §F.0.4: topological invariance, for 17.4, 17.5 and §F.2.8.
+- §F.2.1: proper base change for torsion complexes, for 17.4, 19.2 and §F.2.8.
   §F.2.3: local acyclicity and cospecialisation for smooth morphisms, for 19.2.
 - §F.3: finiteness over a separably closed field, affine vanishing and lisse direct images, for 17.4
   and 19.2.
-- Section the package adds at the end of Layer EC.4, numbered §F.2.8: **proper excision.** Let
-  g : X′ → X be a proper morphism and Z ⊂ X a closed subscheme. Put E = Z ×_X X′, with
-  i : Z → X, i′ : E → X′ and g_E : E → Z. Suppose g⁻¹(X ∖ Z) → X ∖ Z is a universal homeomorphism,
-  for instance an isomorphism. Then for every bounded-below complex K of torsion abelian sheaves on
-  X_ét, the square with corners K, Rg_*g^*K, Ri_*i^*K and Ri_*Rg_{E*}g_E^*i^*K is homotopy cartesian.
-  Hence there is a long exact sequence
+- §F.2.8, at the end of Layer EC.4: **proper excision.** Let g : X′ → X be a proper morphism and
+  Z ⊂ X a closed subscheme. Put E = Z ×_X X′, with i : Z → X, i′ : E → X′ and g_E : E → Z.
+  Suppose g⁻¹(X ∖ Z) → X ∖ Z is a universal homeomorphism, for instance an isomorphism. Then for
+  every bounded-below complex K of torsion abelian sheaves on X_ét, the square with corners K,
+  Rg_*g^*K, Ri_*i^*K and Ri_*Rg_{E*}g_E^*i^*K is homotopy cartesian. Hence there is a long exact
+  sequence
   ⋯ → H^q(X, K) → H^q(Z, K) ⊕ H^q(X′, g^*K) → H^q(E, K) → H^{q+1}(X, K) → ⋯.
   Route: check the square on stalks at geometric points x̄. If x̄ lies in Z, the maps
   K → Ri_*i^*K and Rg_*g^*K → Ri_*Rg_{E*}g_E^*i^*K are bijective on stalks at x̄: the first
@@ -1483,12 +1506,16 @@ that design fixes them.
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 - §§0.12–0.14: the henselisation of a pair as a filtered colimit of étale algebras, its flatness, and
-  henselian pairs, for 22.4 and the uniform-approximation addition.
+  henselian pairs, for 22.4 and AdicEtaleGeometry §A1.17.
 - §2.2: the Leray spectral sequence, for 19.2.
-- §4.13: regular schemes and resolution of curves (normalisation), for 17.5 and 19.2.
-- Section the package adds at the end of Layer 5, numbered §5.15: **dilatations.** Let s : X → S and
-  r : T → S be morphisms, L an invertible sheaf on X with a section x, and Δ an invertible sheaf on T
-  with a section δ.
+- §2.11: exactness of pushforward along finite morphisms, with no higher direct images, and base
+  change of pushforward along integral morphisms on small étale sites, the facts of (EB) used for
+  the relative cochains of a pair, for 19.2 and 22.2.
+- §4.13: regular schemes and resolution of curves (normalisation), for 17.5 and 19.2; in dimension at
+  most one it is the resolution statement (R₀) that the formal library takes as a class (Scope and
+  ownership above).
+- §5.14, at the end of Layer 5: **dilatations.** Let s : X → S and r : T → S be morphisms, L an
+  invertible sheaf on X with a section x, and Δ an invertible sheaf on T with a section δ.
   - *Definition.* A dilatation of x along r by δ is (Y, f, b, y): f : Y → X and b : Y → T with
     s∘f = r∘b, and y a section of f^*L ⊗ b^*Δ⁻¹ with f^*x = b^*δ·y. It is universal: for every
     scheme Z, all a : Z → X and c : Z → T with s∘a = r∘c, and every section u of a^*L ⊗ c^*Δ⁻¹ with
@@ -1517,10 +1544,9 @@ that design fixes them.
 
 - §A1.0.4: approximate solutions over henselian pairs, in the form for a nonzerodivisor t with
   (V, tV) henselian, with the Elkik ideal of a presentation, for 22.4.
-- Section the package adds at the end of Layer A1, numbered §A1.17: **uniform approximation over a
-  base.** Let R be a ring, p ∈ R, and A = R[X_1, …, X_m]/J a finitely presented R-algebra, with a
-  finite generating family of J and its Elkik ideal H ⊆ R[X_1, …, X_m] (§A1.0.4). Suppose A[1/p] is
-  smooth over R[1/p].
+- §A1.17, at the end of Layer A1: **uniform approximation over a base.** Let R be a ring, p ∈ R,
+  and A = R[X_1, …, X_m]/J a finitely presented R-algebra, with a finite generating family of J and
+  its Elkik ideal H ⊆ R[X_1, …, X_m] (§A1.0.4). Suppose A[1/p] is smooth over R[1/p].
   - (a) Some power p^h lies in H + J.
   - (b) For every R-algebra V on which p is a nonzerodivisor with (V, pV) henselian, every n > 2h and
     every R-algebra map A → V/p^nV, some R-algebra map A → V agrees with it modulo p^{n−h}.

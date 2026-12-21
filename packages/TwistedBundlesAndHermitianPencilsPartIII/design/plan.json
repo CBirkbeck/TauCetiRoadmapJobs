@@ -154,7 +154,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/TransportDescent.lean (Over, Over.exc, low, step)"
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/TransportDescent.lean (Over, Over.exc, low, step), which has the case of k algebraically closed and g satisfying the lifting condition of (d) only; the statement for separably closed k and universal homeomorphisms is not in the library"
      },
      "prerequisites": [
       "gap:proper-excision",
@@ -190,7 +190,7 @@
       {
        "name": "elliptic curve over a point",
        "kind": "non-example",
-       "statement": "Y = Spec k, X an elliptic curve: g is a universal homeomorphism over U = ∅ only, and H¹(Y) = 0 does not map onto H¹(X) ≅ (ℤ/n)², so g(X) ∩ U ≠ ∅ is needed"
+       "statement": "Y = Spec k, X an elliptic curve and n > 1 invertible in k: g is a universal homeomorphism over U = ∅ only, and H¹(Y) = 0 does not map onto H¹(X; ℤ/n) ≅ (ℤ/n)² ≠ 0, so g(X) ∩ U ≠ ∅ is needed (at n = 1 every group is 0; at n = p in characteristic p, H¹(X; ℤ/p) has rank the p-rank of X, 0 or 1)"
       }
      ]
     },
@@ -206,7 +206,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/TransportDescent.lean (remove, vanish)"
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/TransportDescent.lean (remove, vanish), which has the case of positive characteristic only, with resolution as a class; the statement for every algebraically closed field is not in the library"
      },
      "prerequisites": [
       "target:17.4",
@@ -225,7 +225,7 @@
       {
        "name": "degree one",
        "kind": "non-example",
-       "statement": "on a nodal cubic the loop class of H¹ vanishes on every curve but not on the cubic, so the analogue in degree 1 fails"
+       "statement": "on a nodal cubic and for n > 1 invertible in k, the loop class of H¹(·; ℤ/n) ≅ ℤ/n vanishes on every curve (every curve maps through a point or the normalisation ℙ¹, where H¹ = 0) but not on the cubic, so the analogue in degree 1 fails"
       },
       {
        "name": "line class",
@@ -412,7 +412,8 @@
       "roadmap:EtaleDualityAndPerverseSheaves §4.1",
       "roadmap:SchemeAndStackFoundations §2.2",
       "roadmap:SchemeAndStackFoundations §4.13",
-      "roadmap:RankGapsOnThickCrosses §0.2"
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:RankGapsOnThickCrosses Conventions"
      ],
      "api": [
       {
@@ -669,7 +670,7 @@
      "id": "21.1",
      "kind": "definition",
      "name": "Sprout",
-     "statement": "A dilatation of x along r by δ (the notion of the dilatation addition to SchemeAndStackFoundations Layer 5): (Y, f, b, y) with s∘f = r∘b and f^*x = b^*δ·y, universal among such data. Used: uniqueness up to unique isomorphism, restriction to opens, change of δ by a unit.",
+     "statement": "A dilatation of x along r by δ (the notion of SchemeAndStackFoundations §5.14, added at the end of its Layer 5): (Y, f, b, y) with s∘f = r∘b and f^*x = b^*δ·y, universal among such data. Used: uniqueness up to unique isomorphism, restriction to opens, change of δ by a unit.",
      "hypotheses": [
       "s : X → S, L, x a section of L",
       "r : T → S, (Δ, δ) a gauge on T"
@@ -883,7 +884,7 @@
       {
        "name": "two points",
        "kind": "non-example",
-       "statement": "{0, 1} does not echo 𝔸¹ along 𝔸¹"
+       "statement": "for n > 1, {0, 1} does not echo 𝔸¹ along 𝔸¹ at level n: H⁰ restricts ℤ/n diagonally into (ℤ/n)² (at n = 1 every E echoes)"
       },
       {
        "name": "level p",
@@ -908,7 +909,8 @@
       "target:22.1",
       "roadmap:TwistedBundlesAndHermitianPencils §4.3",
       "roadmap:EtaleCohomologyFoundations §0.7",
-      "roadmap:RankGapsOnThickCrosses §0.2"
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:RankGapsOnThickCrosses Conventions"
      ],
      "api": [
       {
@@ -990,7 +992,7 @@
       "roadmap:AdicSpacesPartIII §R2.1",
       "roadmap:EtaleCohomologyFoundations §0.7",
       "roadmap:PurityForFlatCohomology §0.2",
-      "roadmap:RankGapsOnThickCrosses §0.2"
+      "roadmap:RankGapsOnThickCrosses Conventions"
      ],
      "api": [
       {
@@ -1361,11 +1363,10 @@
    "roadmap": "RankGapsOnThickCrosses",
    "sections": [
     "Conventions (ii)–(iii)",
-    "§0.2",
     "§1.1",
     "§1.2"
    ],
-   "what": "(EB) for integral direct images; flags and their pullback; flags over a base, split flags, panels and marked points"
+   "what": "line bundles and relations between their sections, and (EB) for integral direct images (Conventions (ii)–(iii)); flags and their pullback; flags over a base, split flags, panels and marked points"
   },
   {
    "roadmap": "EtaleCohomologyFoundations",
@@ -1394,10 +1395,11 @@
     "§0.13",
     "§0.14",
     "§2.2",
+    "§2.11",
     "§4.13",
-    "Layer 5 (added §5.15)"
+    "Layer 5 (added §5.14)"
    ],
-   "what": "the henselisation of a pair; Leray; resolution of curves; and the added dilatations"
+   "what": "the henselisation of a pair; Leray; finite and integral pushforward on small étale sites; resolution of curves; and the added dilatations"
   },
   {
    "roadmap": "AdicEtaleGeometry",
@@ -1454,7 +1456,7 @@
     "17.4",
     "18.2"
    ],
-   "detail": "Unit, as the package writes it into EtaleCohomologyFoundations at the end of Layer EC.4, numbered F.2.8 (its README's form: a ### heading, the statement with its route, a Needs line, Checks):\n\n### F.2.8 Proper excision\n\nLet g : X′ → X be a proper morphism and Z ⊂ X a closed subscheme; put E = Z ×_X X′ with i : Z → X, i′ : E → X′ and g_E : E → Z. Suppose g⁻¹(X ∖ Z) → X ∖ Z is a universal homeomorphism, for instance an isomorphism. Prove that for every bounded-below complex K of torsion abelian sheaves on X_ét the square with corners K, Rg_*g^*K, Ri_*i^*K and Ri_*Rg_{E*}g_E^*i^*K is homotopy cartesian, and hence that there is a long exact sequence ⋯ → H^q(X, K) → H^q(Z, K) ⊕ H^q(X′, g^*K) → H^q(E, K) → H^{q+1}(X, K) → ⋯. Route: on stalks at a geometric point x̄ of Z, K → Ri_*i^*K is bijective and proper base change (§F.2.1) identifies both stalks of Rg_*g^*K → Ri_*Rg_{E*}g_E^*i^*K with the cohomology of g⁻¹(x̄); at x̄ outside Z the Z-corners vanish and proper base change with topological invariance (§F.0.4) identifies (Rg_*g^*K)_x̄ with K_x̄. Compare the Stacks Project, Étale Cohomology, Lemmas 0EW5 and 0EW3, and the abstract blow-up squares of PrismaticCohomology §2.0 and ArcTopologyAndDescent §1.4.\n\n*Needs:* §§F.0.4 and F.2.1.\n\nChecks: for the normalisation g : ℙ¹ → Y of a nodal cubic, Z the node and K = ℤ/n with n invertible, E is two points and the sequence 0 → H⁰(Y) → H⁰(Z) ⊕ H⁰(ℙ¹) → H⁰(E) → H¹(Y) → H¹(Z) ⊕ H¹(ℙ¹) = 0 gives H¹(Y; ℤ/n) ≅ ℤ/n, the cokernel of (a, b) ↦ (a − b, a − b) on (ℤ/n)²; the hypothesis over X ∖ Z is needed: for X = 𝔸¹, X′ = Z = {0} and g the inclusion, g⁻¹(X ∖ Z) is empty, and the square would make K → Ri_*i^*K an isomorphism, false off Z.",
+   "detail": "Unit, as the package writes it into EtaleCohomologyFoundations at the end of Layer EC.4, numbered F.2.8 (its README's form: a ### heading, the statement with its route, a Needs line, Checks):\n\n### F.2.8 Proper excision\n\nLet g : X′ → X be a proper morphism and Z ⊂ X a closed subscheme; put E = Z ×_X X′ with i : Z → X, i′ : E → X′ and g_E : E → Z. Suppose g⁻¹(X ∖ Z) → X ∖ Z is a universal homeomorphism, for instance an isomorphism. Prove that for every bounded-below complex K of torsion abelian sheaves on X_ét the square with corners K, Rg_*g^*K, Ri_*i^*K and Ri_*Rg_{E*}g_E^*i^*K is homotopy cartesian, and hence that there is a long exact sequence ⋯ → H^q(X, K) → H^q(Z, K) ⊕ H^q(X′, g^*K) → H^q(E, K) → H^{q+1}(X, K) → ⋯. Route: on stalks at a geometric point x̄ of Z, K → Ri_*i^*K is bijective and proper base change (§F.2.1) identifies both stalks of Rg_*g^*K → Ri_*Rg_{E*}g_E^*i^*K with the cohomology of g⁻¹(x̄); at x̄ outside Z the Z-corners vanish and proper base change with topological invariance (§F.0.4) identifies (Rg_*g^*K)_x̄ with K_x̄. Compare the Stacks Project, Étale Cohomology, Lemmas 0EW5 and 0EW3, and the abstract blow-up squares of PrismaticCohomology §2.0 and ArcTopologyAndDescent §1.4.\n\n*Needs:* §§F.0.4 and F.2.1.\n\nChecks: for the normalisation g : ℙ¹ → Y of a nodal cubic, Z the node and K = ℤ/n with n invertible, E is two points and the sequence 0 → H⁰(Y) → H⁰(Z) ⊕ H⁰(ℙ¹) → H⁰(E) → H¹(Y) → H¹(Z) ⊕ H¹(ℙ¹) = 0 gives H¹(Y; ℤ/n) ≅ ℤ/n, the cokernel of (a, b) ↦ (a − b, a − b) on (ℤ/n)²; the hypothesis over X ∖ Z is needed: for X = 𝔸¹, X′ = Z = {0}, g the inclusion and K = ℤ/n with n > 1, g⁻¹(X ∖ Z) is empty, and the square would make K → Ri_*i^*K an isomorphism, false off Z.",
    "needs": "The homotopy cartesian square and the Mayer–Vietoris sequence for a proper morphism that is a universal homeomorphism over the complement of a closed set, for bounded-below torsion complexes on the small étale site.",
    "supplier": "EtaleCohomologyFoundations",
    "section": "Layer EC.4: Base change and local acyclicity (new section §F.2.8 at its end, after §F.2.3)"
@@ -1467,10 +1469,10 @@
     "21.2",
     "22.4"
    ],
-   "detail": "Unit, as the package writes it into SchemeAndStackFoundations at the end of Layer 5, numbered 5.15 (5.14 being the Segre-class addition planned by DonaldsonThomasTheoryDictionary):\n\n### 5.15 Dilatations of a section by a section of a line bundle on the base\n\nLet s : X → S and r : T → S be morphisms, L an invertible sheaf on X with a section x, and Δ an invertible sheaf on T with a section δ. A dilatation of x along r by δ is (Y, f, b, y) with f : Y → X, b : Y → T, s∘f = r∘b and y a section of f^*L ⊗ b^*Δ⁻¹ with f^*x = b^*δ·y, universal: for every scheme Z, all a : Z → X and c : Z → T with s∘a = r∘c, and every section u of a^*L ⊗ c^*Δ⁻¹ with a^*x = c^*δ·u, exactly one g : Z → Y has f∘g = a, b∘g = c and g^*y = u. Prove: (a) the closed subscheme {x = δ·u} of the total space of pr_X^*L ⊗ pr_T^*Δ⁻¹ over X ×_S T (Tau Ceti TauCeti.AlgebraicGeometry.totalSpace), u tautological, is a dilatation, affine over X ×_S T, unique up to unique isomorphism; dilatations restrict to opens of X and of T, and replacing δ by a·δ for a unit a replaces y by (b^*a)⁻¹·y; (b) over the open where δ generates Δ, Y → X ×_S T is an isomorphism, and the zero scheme of y is D ×_S T for D = {x = 0}; (c) where (δ, x) is locally a regular sequence on X ×_S T, Y is locally Spec O[u]/(δu − x) ≅ Spec O[x/δ] (the affine blow-up algebra, Tau Ceti Ideal.affineBlowup) and δ and y are regular on Y; (d) if s is flat and locally of finite presentation, x is regular with D flat over S, T is locally noetherian and δ is regular, then (δ, x) is locally a regular sequence on X ×_S T and Y is flat over T: Y/δY is (D ×_S {δ = 0}) × 𝔸¹, flat over {δ = 0}, δ is regular on Y, Y[1/δ] is X ×_S T over the good locus, and the local criterion of flatness along δ concludes. Compare PerfectoidQuotientsPartII §Q7.5 and Mayeux–Richarz–Romagny, Néron blowups: Definition 2.1 (p. 3), Lemma 2.5 (p. 4), Propositions 2.6 (p. 5), 2.9 (p. 6) and 2.16 (p. 11).\n\n*Needs:* Mathlib AlgebraicGeometry.Flat; Tau Ceti TauCeti.AlgebraicGeometry.totalSpace.\n\nChecks: S = T = 𝔸¹_t, X = 𝔸²_{t,v}, x = v, δ = t^N gives Y = 𝔸²_{t,u} with v = t^N u; x = 0, δ = t gives Spec k[t, u]/(tu), not flat over T and not the blow-up of (t).",
+   "detail": "Unit, as the package writes it into SchemeAndStackFoundations at the end of Layer 5, numbered 5.14, the next free id of that layer on main, where the layer ends at §5.13 (the supplier addition of DonaldsonThomasTheoryDictionary, Segre classes of cones, also takes §5.14 there; the second to merge renumbers its unit and its citations):\n\n### 5.14 Dilatations of a section by a section of a line bundle on the base\n\nLet s : X → S and r : T → S be morphisms, L an invertible sheaf on X with a section x, and Δ an invertible sheaf on T with a section δ. A dilatation of x along r by δ is (Y, f, b, y) with f : Y → X, b : Y → T, s∘f = r∘b and y a section of f^*L ⊗ b^*Δ⁻¹ with f^*x = b^*δ·y, universal: for every scheme Z, all a : Z → X and c : Z → T with s∘a = r∘c, and every section u of a^*L ⊗ c^*Δ⁻¹ with a^*x = c^*δ·u, exactly one g : Z → Y has f∘g = a, b∘g = c and g^*y = u. Prove: (a) the closed subscheme {x = δ·u} of the total space of pr_X^*L ⊗ pr_T^*Δ⁻¹ over X ×_S T (Tau Ceti TauCeti.AlgebraicGeometry.totalSpace), u tautological, is a dilatation, affine over X ×_S T, unique up to unique isomorphism; dilatations restrict to opens of X and of T, and replacing δ by a·δ for a unit a replaces y by (b^*a)⁻¹·y; (b) over the open where δ generates Δ, Y → X ×_S T is an isomorphism, and the zero scheme of y is D ×_S T for D = {x = 0}; (c) where (δ, x) is locally a regular sequence on X ×_S T, Y is locally Spec O[u]/(δu − x) ≅ Spec O[x/δ] (the affine blow-up algebra, Tau Ceti Ideal.affineBlowup) and δ and y are regular on Y; (d) if s is flat and locally of finite presentation, x is regular with D flat over S, T is locally noetherian and δ is regular, then (δ, x) is locally a regular sequence on X ×_S T and Y is flat over T: Y/δY is (D ×_S {δ = 0}) × 𝔸¹, flat over {δ = 0}, δ is regular on Y, Y[1/δ] is X ×_S T over the good locus, and the local criterion of flatness along δ concludes. Compare PerfectoidQuotientsPartII §Q7.5 and Mayeux–Richarz–Romagny, Néron blowups: Definition 2.1 (p. 3), Lemma 2.5 (p. 4), Propositions 2.6 (p. 5), 2.9 (p. 6) and 2.16 (p. 11).\n\n*Needs:* Mathlib AlgebraicGeometry.Flat; Tau Ceti TauCeti.AlgebraicGeometry.totalSpace.\n\nChecks: S = T = 𝔸¹_t, X = 𝔸²_{t,v}, x = v, δ = t^N gives Y = 𝔸²_{t,u} with v = t^N u; x = 0, δ = t gives Spec k[t, u]/(tu), not flat over T and not the blow-up of (t).",
    "needs": "The universal property, representability by {x = δu} in a total space over X ×_S T, the good locus, the zero scheme, the local form for regular pairs and flatness of dilatations.",
    "supplier": "SchemeAndStackFoundations",
-   "section": "Layer 5: intersection theory and Riemann–Roch (new section §5.15 at its end, after §5.13 and the planned §5.14)"
+   "section": "Layer 5: intersection theory and Riemann–Roch (new section §5.14 at its end, after §5.13)"
   },
   {
    "slug": "uniform-approximation-over-a-base",
