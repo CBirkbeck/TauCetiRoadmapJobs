@@ -964,7 +964,11 @@ Throughout, Y is a set with a linear order ≺, coded on w bits by a map Y → {
 it is read as a set of words, and the strict test (u, v) ↦ [u ≺ v], read on the codes, has a
 circuit over B₂ with at most k gates and depth at most e that computes it on Y × Y. Such a test
 makes the code injective: two elements with the same code would each precede the other or be
-equal.
+equal. A test of depth 0 is a constant or one bit of u or of v (1.1), and it exists only when Y
+has at most one element: irreflexivity makes its value 0 at every (y, y) with y ∈ Y, so a constant,
+or a bit of one argument, is 0 on all of Y × Y, while two distinct elements give the value 1 at one
+of their two ordered pairs. When Y has at most one element the constant 0 is a test with no gate
+and depth 0. So e ≥ 1 whenever Y has two elements.
 
 ### 8.1 Compare–exchange
 
@@ -984,6 +988,10 @@ v_i ⊕ (a ∧ (u_i ⊕ v_i)) for the maximum.
   construction is not optimal on one bit.
 - For the numeral order and w = 1, …, 5 the circuit of the route has exactly 8w − 3 = 5, 13, 21,
   29 and 37 gates and depth 2w + 1 = 3, 5, 7, 9 and 11.
+- For the numeral order and w = 1, [u < v] takes the values 0, 1, 0, 0 at (u, v) = (0, 0), (0, 1),
+  (1, 0), (1, 1): it is neither constant nor equal to u or to v, so no test of depth 0 exists on
+  this set of two elements, as the opening of this layer says; the one gate ¬u ∧ v computes it, and
+  k = e = 1.
 
 ### 8.2 Networks realised as circuits
 
@@ -992,15 +1000,18 @@ y ↦ `TauCeti.ComparatorNetwork.apply` c y on Y^N, a word of N·w bits, has a c
 computes it on Y^N with at most length(c)·(k + 4w) gates and depth at most
 depth(c)·(max(e, 1) + 2), which is depth(c)·(e + 2) for w ≥ 1 and e ≥ 1
 (`exists_circuit_network_apply`). If no comparator of c
-joins a wire to itself, the circuit of the route has exactly length(c)·(k + 4w) gates. If c sorts
+joins a wire to itself, the circuit of the route, built from the test padded to exactly k gates,
+has exactly length(c)·(k + 4w) gates. If c sorts
 `Bool`, its output on Y^N is sorted for ≺ (`TauCeti.ComparatorNetwork.sorts_of_sorts_bool`,
 ComparisonSortingAndSelection §4.2). (Proved here.)
 
 Route: one compare–exchange of 8.1 per comparator (i, j) with i ≠ j, none for (i, i), composed in
 the order of the list (`TauCeti.ComparatorNetwork.apply_append`); along every wire the depth grows
 by at most max(e, 1) + 2 per comparator counted by `TauCeti.ComparatorNetwork.wireDepth`. The
-outputs of a compare–exchange on Y × Y lie in Y. The compare–exchange of 8.1 has exactly k + 4w
-gates: the test and four gates per bit.
+outputs of a compare–exchange on Y × Y lie in Y. A test with fewer than k gates is first padded to
+exactly k by unused gates, which read constants and change neither the function computed nor the
+depth (1.1); the compare–exchange of 8.1 then has exactly k + 4w gates: the test and four gates per
+bit.
 
 *Needs:* §§1.3, 1.4 and 8.1; ComparisonSortingAndSelection §§4.1 and 4.2; Tau Ceti
 `TauCeti.ComparatorNetwork`, `TauCeti.comparator`, `TauCeti.ComparatorNetwork.apply`,
@@ -1111,8 +1122,8 @@ both with depth at most h(h + 1)(max(e, 1) + 2)/2, which is h(h + 1)(e + 2)/2 fo
 
 ### Examples
 
-Compare–exchange on one bit and for w ≤ 5 (8.1); an exact count and a self-comparator (8.2); the
-merge on four wires (8.3); the bitonic network for h ≤ 4
+The strict test on one bit, and compare–exchange on one bit and for w ≤ 5 (8.1); an exact count
+and a self-comparator (8.2); the merge on four wires (8.3); the bitonic network for h ≤ 4
 and its partner coordinates (8.4); the two networks for h = 2, 3, 4 and Batcher's counts at 1024
 inputs (8.5).
 
