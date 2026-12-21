@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DifferentialGeometry~40",
+  "head": "84327cd3e378a2d098af2fc3846060547ffaf65a",
+  "pr": 7229,
+  "folder": "DifferentialGeometry",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 16a3d48: the LinkDiagrams entry of Downstream consumers checked against all 13 lines of LinkDiagrams at this head that cite DifferentialGeometry (Layers 2, 3, 5 and sections 3.2, 3.3, 3.5: all listed, all used); previous report had no finding, its first correction is repaired, its second (two consumers on main missing from the list, untouched text) is carried as C01; title and description read against this head, nothing contradicted or unstated for this folder; automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean unchanged and elaborates with 36 sorry warnings only; seeded sample outside the changed line, not re-read",
+  "text": "5858e0687ae31261",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "84327cd3e378a2d098af2fc3846060547ffaf65a",
+   "head": "138de4bb8d97c4e11a7488e91b14d540561fdca8",
+   "findings": 1,
+   "lines": 10,
+   "folders": [
+    "DifferentialGeometry"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "bb77bbd978600071",
+   "to": "bb8a4719b08beac2"
+  }
+ }
+}
