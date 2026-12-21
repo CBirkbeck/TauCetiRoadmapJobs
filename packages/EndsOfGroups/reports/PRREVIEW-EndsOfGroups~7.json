@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-EndsOfGroups~7",
+  "head": "a35c89e8a6e0dd3f0113fe2b91063cccdb788e08",
+  "pr": 6803,
+  "folder": "EndsOfGroups",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since a35c89e; checked rewritten title and description, previous R01 and C01, ownership at main, supplier citations and series imports; recomputed affected witnesses; reran automatic gate, dependency and section checks, targeted build, direct elaboration and all 18 declaration signatures. The ten seeded targets are unchanged; prior source-access limitations remain.",
+  "text": "6cdba7ed564cc963",
+  "supplier_gaps": "add"
+ }
+}
