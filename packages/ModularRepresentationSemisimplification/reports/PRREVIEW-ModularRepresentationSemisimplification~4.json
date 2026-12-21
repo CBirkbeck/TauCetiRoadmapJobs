@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularRepresentationSemisimplification~4",
+  "head": "0d8c3eda3137a47cbcdb8ed57683f8cde3cb27c9",
+  "pr": 7046,
+  "folder": "ModularRepresentationSemisimplification",
+  "date": "2026-12-21",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01, R02 and C01-C05, N01-N03 checked: repaired (C03 kept as a stated choice). Sample: all 13 units read against EO (17 locators), O (6), Ha (1), EGNO (2); Alperin and Green 1959 not readable. Findings: R01 unit 2.2 re-plans the factor-set/extension/pullback model that pinned Tau Ceti has (TauCeti.FactorSet, cohomologyClassEquiv, comap); R02 symmetric structure on the Deligne product in characteristic p has no provider (PivotalSpherical 6.4 is monoidal only); R03 unit 3.2 uses blocks and defect without citing RepresentationTheory/ModularCharactersAndBlocks 4.2, 4.3, 6.2. Dependency check 0 problems. Section check: one UNRESOLVED line (DeligneInterpolationCategories 4.1), set aside as a false positive: the roadmap reached main after the branch's merge base. Targeted build passed; one-tactic probe closes none of the six sorried theorems. Scope: mainstream mathematics.",
+  "text": "2460ff4d804a1f5d",
+  "supplier_gaps": "add"
+ }
+}
