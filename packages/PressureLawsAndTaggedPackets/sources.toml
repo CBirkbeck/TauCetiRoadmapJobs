@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PressureLawsAndTaggedPackets"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Lemma 3.20 (p. 121); Theorem 3.24 (p. 122); Section 3.4 (p. 173) with 3.4.9 (p. 185), 3.4.17 (p. 198) and 3.4.24 (p. 209); Section 3.5 (p. 231); 3.6.1 (p. 242); Lemma 3.118 (p. 246); Lemmas 3.121 and 3.122 (pp. 250-251); 3.6.8 (p. 257); Lemma 3.130 (p. 264); 3.6.11 (p. 266) with the merge inequality (3.24) and Definition 3.135 (p. 272); 3.6.12 (p. 273); Section 3.7 (p. 286); Section 3.8 (p. 287); Section 3.9 (p. 288)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-21T04:28:51Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0 (repository head on 2026-12-21), Apache-2.0; machine-written, not refereed. 988 pages; printed page numbers equal page positions. The filing cites build/main.tex by line; only the PDF's printed numbers are cited here (checked against the PDF text). Lemma 3.20 asserts the Riemann hypothesis for every Dedekind zeta function, citing other work; no statement of this roadmap rests on it."
+cited_for = ["T1", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T13", "T15", "T16"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: Scene.lean, Spectrum/, Momentum/, WBase.lean, WAction.lean, World.lean, WTag.lean, Place.lean, Over.lean, Flow/, Config/, WAPI.lean, WCompiler.lean, DeskTheory/, Sharp/, Analytic/ (with Analytic/Zeta/ and Analytic/DES/), Rectangle/Probe/, W/, Spindle/; lean/OAI/NumberTheory/EllipticRank/Ambient/Fees.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/DeskTheory/API.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/DeskTheory/API.lean"
+fetched_at = "2026-12-21T04:34:35Z"
+sha256 = "b8bf061a62486a8832224b43e31e354d797a06aeffde406c3e07beab252f9a73"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Commit 25d68c0. The fetched file is RankCircuits/DeskTheory/API.lean; 26 further modules (WAPI, World, Scene, Flow/Raw, Sharp/{Target, Batch, Encoder, Protocols/Propagate}, Analytic/{Calibration, Step, Local, Marker}, DeskTheory/Harvest, Analytic/Zeta/{Xi, Modulus, Peel, Point, Formula, Explicit, PNT}, Analytic/DES/{Line, Shadow, Fade, Wave, Response}) were read at the same commit through the same service, Zeta/Peel.lean from its repository page. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16"]
