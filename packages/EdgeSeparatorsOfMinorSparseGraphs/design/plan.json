@@ -1,0 +1,1558 @@
+{
+ "roadmap": "EdgeSeparatorsOfMinorSparseGraphs",
+ "title": "Edge separators of minor-sparse graphs",
+ "parent": null,
+ "summary": "Minor-sparse multigraphs in partition and minor form; excluded complete minors (Mader, Alon–Krivelevich–Sudakov) and rotation genus as sources of sparsity; balanced vertex and edge separators and separations; the Alon–Seymour–Thomas separator theorem through havens; tree decompositions; edge separators at bounded degree, including the Joret–Lochet–Seweryn theorem through line graphs; merging rounds on labelled partitions and the partition theorem; recursive division.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Minor-sparse multigraphs",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "minor-sparse multigraph",
+     "statement": "A connected family of a finite multigraph G is a finite set S of pairwise disjoint connected vertex sets; its quotient G/S is the simple graph on S with A ~ B when A ≠ B and an edge of G joins them. G is (c, k)-minor-sparse when e(G/S) ≤ c(|S| + k) for every connected family S. A labelled partition p : V(G) → ι has parts P_i (possibly empty); it is connected when nonempty parts are connected, and (c, k)-sparse when every set T of labels has at most c(|T⁺| + k) joined pairs, T⁺ the labels of T with nonempty parts.",
+     "hypotheses": [
+      "G a finite multigraph (Mathlib Graph with finite V(G), E(G))",
+      "c, k real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SeparatorSpec.lean (Map.Sparse), the collection's form for port maps with c = 100; the definition and its labelled form are written here"
+     },
+     "prerequisites": [
+      "mathlib:Graph",
+      "mathlib:Graph.toSimpleGraph",
+      "mathlib:Graph.ofSimpleGraph",
+      "mathlib:Graph.induce",
+      "tauceti:Graph.Connected",
+      "tauceti:Graph.connected_iff_toSimpleGraph_connected",
+      "roadmap:GraphConnectivityAndFlows §1.1"
+     ],
+     "api": [
+      {
+       "name": "labelled form",
+       "role": "characterisation",
+       "statement": "G is (c, k)-minor-sparse iff every connected labelled partition of G is (c, k)-sparse"
+      },
+      {
+       "name": "simplification",
+       "role": "compatibility",
+       "statement": "G is (c, k)-minor-sparse iff Graph.ofSimpleGraph G^s is; invariant under multigraph isomorphism"
+      },
+      {
+       "name": "monotone",
+       "role": "structure",
+       "statement": "for 0 ≤ c ≤ c′ and 0 ≤ k ≤ k′, (c, k) implies (c′, k′)"
+      },
+      {
+       "name": "subgraph",
+       "role": "structure",
+       "statement": "a subgraph of a (c, k)-minor-sparse multigraph is (c, k)-minor-sparse"
+      }
+     ],
+     "tests": [
+      {
+       "name": "multiplicity",
+       "kind": "non-example",
+       "statement": "two vertices with five parallel edges and a loop are (1/2, 0)-minor-sparse; counting quotient edges with multiplicity would give 5 > 1 and reject it"
+      },
+      {
+       "name": "subfamilies",
+       "kind": "non-example",
+       "statement": "K5 plus 100 isolated vertices is not (1, 0)-minor-sparse (10 > 5), though every covering family has at least 101 members and at most 10 quotient edges"
+      },
+      {
+       "name": "empty labels",
+       "kind": "non-example",
+       "statement": "K4 labelled by 4 of 6 labels: 6 joined pairs > 1·4; counting all six labels of T would give 6 ≤ 6"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "minor form and closure under minors",
+     "statement": "G is (c, k)-minor-sparse iff e(H) ≤ c(|W| + k) for every simple graph H on a finite type W with G^s.IsMinor H. If G is (c, k)-minor-sparse and G^s.IsMinor H then Graph.ofSimpleGraph H is (c, k)-minor-sparse. G has a K_t minor iff some connected family of t members has complete quotient.",
+     "hypotheses": [
+      "G a finite multigraph",
+      "c, k real"
+     ],
+     "locator": {
+      "source": "JLS",
+      "where": "§2 (p. 4), K_t-models; the equivalence is written here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:LaplacianSpectraAndSpanningTrees §11.3",
+      "mathlib:Graph.toSimpleGraphOfSimpleGraphIso",
+      "mathlib:completeGraph"
+     ],
+     "api": [
+      {
+       "name": "quotient is a minor",
+       "role": "constructor",
+       "statement": "the members of a connected family are the branch sets of a minor model of G/S in G^s"
+      },
+      {
+       "name": "branch sets form a family",
+       "role": "constructor",
+       "statement": "the branch sets of a minor model of H form a connected family whose quotient contains H as a spanning subgraph"
+      }
+     ],
+     "tests": [
+      {
+       "name": "C5",
+       "kind": "computation",
+       "statement": "the 5-cycle has a K3 minor with branch sets {v1}, {v2}, {v3, v4, v5}; 3 ≤ 1·3"
+      },
+      {
+       "name": "K4",
+       "kind": "degenerate",
+       "statement": "K4 has no K5 minor: no connected family of K4 has five members"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "operations on minor-sparse multigraphs",
+     "statement": "Disjoint union of a (c, k)- and a (c, k′)-minor-sparse multigraph is (c, k + k′)-minor-sparse. For c, k ≥ 0, if G − X is (c, k)-minor-sparse then G is (c + |X|, k)-minor-sparse. For k ≥ 0, (c, k) implies (⌈c⌉, k).",
+     "hypotheses": [
+      "c, k, k′ real; c, k ≥ 0 for the vertex step",
+      "vertex sets disjoint for the union"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full; SeparatorSpec.lean (Map.Sparse) states the notion for port maps (context only)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:GraphConnectivityAndFlows §1.1",
+      "mathlib:Graph.deleteVerts"
+     ],
+     "api": [
+      {
+       "name": "apex step",
+       "role": "structure",
+       "statement": "one deleted vertex costs 1 in c: the member containing it is joined to at most |S| − 1 others, and c + k + 1 ≥ 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants add",
+       "kind": "computation",
+       "statement": "K4 is (1, 2)- and not (1, k)-minor-sparse for k < 2; two disjoint K4 are (1, 4) and not (1, 2): 12 > 10"
+      },
+      {
+       "name": "wheel",
+       "kind": "computation",
+       "statement": "the wheel on six vertices is (2, 0)-minor-sparse (10 ≤ 12) and not (1, 0) (10 > 6)"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "example",
+     "name": "examples of minor-sparse multigraphs",
+     "statement": "Every G is (c, e(G^s)/c)-minor-sparse for c > 0; if G^s is acyclic, G is (1, 0)-minor-sparse; cycles C_n (n ≥ 3) are (1, 0)-minor-sparse; K_n (n ≥ 1) is (c, 0)-minor-sparse iff n − 1 ≤ 2c.",
+     "hypotheses": [
+      "c > 0 for the first item"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statements and routes written here in full; SeparatorSpec.lean (Map.Sparse) states the notion for port maps (context only)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:LaplacianSpectraAndSpanningTrees §11.3",
+      "mathlib:SimpleGraph.IsAcyclic.ncard_edgeSet_add_one_le_card",
+      "mathlib:SimpleGraph.cycleGraph",
+      "mathlib:completeGraph"
+     ],
+     "api": [
+      {
+       "name": "forest quotients",
+       "role": "structure",
+       "statement": "a quotient of a forest is a forest, via the K3-minor criterion of LaplacianSpectraAndSpanningTrees §11.3"
+      }
+     ],
+     "tests": [
+      {
+       "name": "K5 and K6",
+       "kind": "computation",
+       "statement": "K5 is (2, 0)-minor-sparse (4 ≤ 4); K6 is not: 15 > 12"
+      },
+      {
+       "name": "theta",
+       "kind": "non-example",
+       "statement": "K4 minus an edge has 5 edges on 4 vertices and is not (1, 0)-minor-sparse"
+      },
+      {
+       "name": "star",
+       "kind": "computation",
+       "statement": "K_(1,3) is (1, 0)-minor-sparse as a tree; the first item gives only (c, 3/c)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Excluded complete minors",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "Mader's bound",
+     "statement": "For t ≥ 3, every finite simple graph with n ≥ 1 vertices and at least 2^(t−3)·n edges has a K_t minor; hence every multigraph without an H minor, H simple on t vertices, is (2^(t−3), 0)-minor-sparse.",
+     "hypotheses": [
+      "t ≥ 3",
+      "n ≥ 1"
+     ],
+     "locator": {
+      "source": "Diestel6Ch7",
+      "where": "Proposition 7.2.1 (statement p. 185, proof pp. 185–186), average degree at least 2^(r−2); minimality step as in the proof of [AKS] Theorem 1 (p. 2)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:LaplacianSpectraAndSpanningTrees §11.3",
+      "mathlib:SimpleGraph.IsAcyclic.ncard_edgeSet_add_one_le_card",
+      "mathlib:SimpleGraph.induce"
+     ],
+     "api": [
+      {
+       "name": "minimal minor",
+       "role": "structure",
+       "statement": "a minor with at least 2^(t−2)|V| edges minimising |V| + |E| has τ(xy) ≥ 2^(t−2) common neighbours on every edge"
+      },
+      {
+       "name": "consequence",
+       "role": "compatibility",
+       "statement": "no H minor (H on t ≥ 3 vertices) gives (2^(t−3), 0)-minor-sparse"
+      }
+     ],
+     "tests": [
+      {
+       "name": "t = 3 sharp",
+       "kind": "non-example",
+       "statement": "a tree has n − 1 edges and no K3 minor; the n-cycle has n edges and a K3 minor"
+      },
+      {
+       "name": "t = 3 consequence",
+       "kind": "compatibility",
+       "statement": "the constant (1, 0) is that of 1.4 for forests"
+      },
+      {
+       "name": "K5",
+       "kind": "degenerate",
+       "statement": "K5 has 10 < 20 edges, so the bound does not apply, though K5 is a K5 minor of itself"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "the order t√(ln t)",
+     "statement": "[AKS] Lemma 2 and Theorem 1: there is d₀ such that, for every integer d ≥ d₀, every finite simple graph with n ≥ 1 vertices and at least d·n edges has a K_s minor for every natural s ≤ d/(10√(ln d)). Consequently there is t₀ such that for t ≥ t₀ every multigraph without a K_t minor is (⌈20t√(ln t)⌉, 0)-minor-sparse.",
+     "hypotheses": [
+      "d ≥ d₀ integer",
+      "t ≥ t₀"
+     ],
+     "locator": {
+      "source": "AKS",
+      "where": "Theorem 1 (p. 1), Lemma 2 (pp. 1–2), proof of Theorem 1 (pp. 2–3)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "mathlib:ProbabilityTheory.uniformOn",
+      "mathlib:ProbabilityTheory.iIndepFun_pi",
+      "mathlib:ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc",
+      "mathlib:ProbabilityTheory.measure_sum_ge_le_of_iIndepFun",
+      "mathlib:MeasureTheory.mul_meas_ge_le_integral_of_nonneg",
+      "mathlib:MeasureTheory.measure_biUnion_finset_le",
+      "mathlib:Real.one_sub_le_exp_neg"
+     ],
+     "api": [
+      {
+       "name": "Lemma 2",
+       "role": "structure",
+       "statement": "a random set of about 3.1√(ln N) vertices dominates all but N·e^(−√(ln N)/3), avoids being inside each small A_j, and induces at most six components"
+      }
+     ],
+     "tests": [
+      {
+       "name": "arithmetic",
+       "kind": "computation",
+       "statement": "for t = 3, 4, 5, 10, 100, 10^5: d = ⌈20t√(ln t)⌉ ≤ t^4 and d/(10√(ln d)) ≥ t; at t = 3, d = 63 and the ratio is 3.095"
+      },
+      {
+       "name": "comparison",
+       "kind": "computation",
+       "statement": "at t = 10, 2.1 gives 128 and this section 304"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Rotation genus",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "rotation system and rotation genus",
+     "statement": "For a finite simple graph H, a rotation system is a permutation σ of SimpleGraph.Dart H fixing start vertices with all darts at a vertex in one σ-cycle; with α = Dart.symm it is a PlanarMaps CombinatorialMap with facePerm σα. F(σ) = orbitCount(σα) + #isolated vertices; 2Γ(σ) = 2c(H) − n + e(H) − F(σ). H has rotation genus at most g if some σ has 2Γ(σ) ≤ 2g; a multigraph has it when G^s does.",
+     "hypotheses": [
+      "H finite simple graph with decidable adjacency",
+      "g natural"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; definition written here in full on the carrier of PlanarMaps §1.1; DiskSpec.lean (SparseGenus) is a different, flow-based class (context only)"
+     },
+     "prerequisites": [
+      "roadmap:PlanarMaps §1.1",
+      "roadmap:PlanarMaps §1.2",
+      "gap:map-edge-deletion-contraction",
+      "mathlib:SimpleGraph.Dart",
+      "mathlib:SimpleGraph.Dart.symm",
+      "mathlib:Equiv.Perm.SameCycle",
+      "mathlib:SimpleGraph.ConnectedComponent",
+      "tauceti:TauCeti.orbitCount"
+     ],
+     "api": [
+      {
+       "name": "existence",
+       "role": "constructor",
+       "statement": "every finite simple graph has a rotation system"
+      },
+      {
+       "name": "genus of the map",
+       "role": "compatibility",
+       "statement": "2Γ(σ) = 2γ(M_σ), the total genus of PlanarMaps §1.8; Γ is natural and equals PlanarMaps genus for connected H with an edge"
+      },
+      {
+       "name": "transport",
+       "role": "structure",
+       "statement": "graph isomorphisms carry rotation systems with the same Γ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "enumeration",
+       "kind": "computation",
+       "statement": "K4: 16 systems, Γ = 0 for 2, Γ = 1 for 14; K3,3: 64 systems, 40 of Γ = 1, 24 of Γ = 2; K5: 7776 systems, 462/4974/2340 of Γ = 1/2/3"
+      },
+      {
+       "name": "isolated vertices",
+       "kind": "non-example",
+       "statement": "the edgeless graph on n vertices has Γ = 0; counting only face cycles would give 2Γ = n"
+      },
+      {
+       "name": "single cycles",
+       "kind": "non-example",
+       "statement": "on K_(1,3) the identity of darts would give 2c − n + e − F = −2; each true rotation system has Γ = 0"
+      },
+      {
+       "name": "K2",
+       "kind": "degenerate",
+       "statement": "one rotation system, one face, 2 − 2 + 1 − 1 = 0"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "Euler's edge bound",
+     "statement": "For connected simple H with n ≥ 3 and every rotation system σ, e(H) ≤ 3n − 6 + 6Γ(σ), and e(H) ≤ 2n − 4 + 4Γ(σ) if H has no triangle. For every simple H and σ, e(H) ≤ 3n + 6Γ(σ); rotation genus at most g gives e(H) ≤ 3(n + 2g).",
+     "hypotheses": [
+      "H finite simple graph",
+      "n ≥ 3 and H connected for the first bound"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full from the face-degree sum of PlanarMaps §1.1 (OAI26lib context only)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:PlanarMaps §1.1"
+     ],
+     "api": [
+      {
+       "name": "short faces",
+       "role": "structure",
+       "statement": "no face of degree 1; degree 2 only for a one-edge component; degree 3 runs around a triangle"
+      }
+     ],
+     "tests": [
+      {
+       "name": "K4",
+       "kind": "computation",
+       "statement": "6 = 3·4 − 6 at Γ = 0"
+      },
+      {
+       "name": "K5 and K3,3",
+       "kind": "non-example",
+       "statement": "K5: 10 > 9 so no Γ = 0; K3,3: 9 ≤ 12 but 9 > 8 in the triangle-free bound"
+      },
+      {
+       "name": "K2",
+       "kind": "degenerate",
+       "statement": "1 > 0 = 3·2 − 6, so n ≥ 3 is needed; the general bound gives 1 ≤ 6"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "rotation genus is closed under minors",
+     "statement": "If H has rotation genus at most g and H.IsMinor H′, then H′ has rotation genus at most g.",
+     "hypotheses": [
+      "H, H′ finite simple graphs"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full through PlanarMaps §1.8 (OAI26lib context only)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:LaplacianSpectraAndSpanningTrees §11.3",
+      "gap:map-edge-deletion-contraction"
+     ],
+     "api": [
+      {
+       "name": "steps",
+       "role": "structure",
+       "statement": "deleting an isolated vertex keeps Γ; deleting an edge and contracting an edge use the first-return maps of PlanarMaps §1.8"
+      }
+     ],
+     "tests": [
+      {
+       "name": "K3,3 contracted",
+       "kind": "computation",
+       "statement": "contracting an edge of K3,3 gives K5 minus two disjoint edges, with 2 of 96 rotation systems of Γ = 0"
+      },
+      {
+       "name": "C5",
+       "kind": "computation",
+       "statement": "C5 contracts to K3, both of rotation genus 0"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "sparse minors from rotation genus",
+     "statement": "If G^s has rotation genus at most g then G is (3, 2g)-minor-sparse and has no K_h minor whenever h ≥ 3 and (h − 3)(h − 4) > 12g, in particular for h = 5 + ⌊√(12g)⌋. Rotation genus 0 gives (3, 0)-minor-sparse with no K5 and no K3,3 minor.",
+     "hypotheses": [
+      "G a finite multigraph",
+      "g natural"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full (OAI26lib context only)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.2",
+      "target:3.3"
+     ],
+     "api": [
+      {
+       "name": "excluded order",
+       "role": "compatibility",
+       "statement": "a K_h minor would give h(h − 1)/2 ≤ 3h − 6 + 6g"
+      }
+     ],
+     "tests": [
+      {
+       "name": "orders",
+       "kind": "computation",
+       "statement": "g = 0: h = 5; g = 1: h = 8 (20 > 12; h = 7 gives 12, not excluded); g = 2: h = 9 (30 > 24)"
+      },
+      {
+       "name": "not comparable",
+       "kind": "compatibility",
+       "statement": "K5 is (2, 0)-minor-sparse and has rotation genus 1, where this gives (3, 2)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Balanced separators",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "balanced separators and separations",
+     "statement": "For a weight w ≥ 0 with total W: X ⊆ V(G) is a w-balanced vertex separator when every X-flap weighs at most W/2; F ⊆ E(G) is a w-balanced edge separator when every component of G − F weighs at most W/2; a separation (A, B) has A ∪ B = V(G) and no edge between A ∖ B and B ∖ A, of order |A ∩ B|. Every finite tree has a vertex leaving components of weight at most W/2.",
+     "hypotheses": [
+      "G a finite multigraph",
+      "w : V(G) → ℝ, w ≥ 0"
+     ],
+     "locator": {
+      "source": "AST",
+      "where": "§1 (p. 2), flaps; the centroid is the node choice of the proof of [JLS] Theorem 1 (p. 8)"
+     },
+     "prerequisites": [
+      "roadmap:GraphConnectivityAndFlows §1.1",
+      "roadmap:GraphConnectivityAndFlows §1.2",
+      "mathlib:Graph.deleteVerts",
+      "mathlib:Graph.deleteEdges",
+      "mathlib:SimpleGraph.IsTree",
+      "tauceti:Graph.toSimpleGraphDeleteVertsIso",
+      "tauceti:Graph.toSimpleGraph_reachable_iff"
+     ],
+     "api": [
+      {
+       "name": "simplification",
+       "role": "compatibility",
+       "statement": "flaps of G and of G^s coincide"
+      },
+      {
+       "name": "monotone",
+       "role": "structure",
+       "statement": "supersets of balanced separators are balanced"
+      },
+      {
+       "name": "weighted centroid",
+       "role": "constructor",
+       "statement": "a finite tree has a vertex whose removal leaves components of weight at most W/2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "which vertex",
+       "kind": "non-example",
+       "statement": "edge uv with w(u) = 1, w(v) = 0: {u} is balanced, {v} is not, and no balanced edge separator exists"
+      },
+      {
+       "name": "path",
+       "kind": "computation",
+       "statement": "on the 5-vertex path with uniform weight the middle vertex works (2 ≤ 5/2) and its neighbour does not (3 > 5/2)"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "passages between vertex separators, edge separators and separations",
+     "statement": "(a) A w-balanced vertex separator X with w(x) ≤ W/2 on X gives a w-balanced edge separator of at most Σ_(x∈X) deg(x) edges. (b) A set meeting an end of every non-loop edge of a w-balanced edge separator is a w-balanced vertex separator. (c) If every X-flap weighs at most 2W/3 there is a separation (A, B) with A ∩ B = X and w(A ∖ B), w(B ∖ A) ≤ 2W/3, and conversely.",
+     "hypotheses": [
+      "G a finite multigraph",
+      "w a weight"
+     ],
+     "locator": {
+      "source": "AST",
+      "where": "remark after Theorem 1.2 (p. 2) for (c); (a), (b) written here, compare the introduction of [JLS] (p. 1)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "tauceti:Graph.nonloopIncidenceCount"
+     ],
+     "api": [
+      {
+       "name": "grouping flaps",
+       "role": "constructor",
+       "statement": "one flap of weight at least W/3, or flaps added until W/3 is reached"
+      }
+     ],
+     "tests": [
+      {
+       "name": "needs w(x) ≤ W/2",
+       "kind": "non-example",
+       "statement": "in the weighted edge of 4.1, {u} is balanced but no balanced edge separator exists"
+      },
+      {
+       "name": "K3",
+       "kind": "computation",
+       "statement": "uniform K3: X = ∅ fails (3 > 2); X = {a} gives the separation with weights 2 and 0, but {a} is not balanced at W/2 (2 > 3/2)"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "stars and the isoperimetric constant",
+     "statement": "For n ≥ 2 and the uniform weight, the centre of K_(1,n−1) is a balanced vertex separator and the least balanced edge separator has ⌈n/2⌉ edges. For a simple graph on n ≥ 2 vertices and a balanced edge separator F for the uniform weight, h(H) ≤ 3|F|/n.",
+     "hypotheses": [
+      "n ≥ 2",
+      "uniform weight"
+     ],
+     "locator": {
+      "source": "JLS",
+      "where": "introduction (p. 1) for the star; proof of Corollary 4 (p. 3)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:ExpanderGraphs §1.1",
+      "tauceti:SimpleGraph.isoperimetricConstant",
+      "tauceti:SimpleGraph.isoperimetricConstant_le"
+     ],
+     "api": [
+      {
+       "name": "middle set",
+       "role": "constructor",
+       "statement": "a union of components of H − F, or its complement, has between n/3 and n/2 vertices"
+      }
+     ],
+     "tests": [
+      {
+       "name": "K_(1,3)",
+       "kind": "computation",
+       "statement": "least balanced edge separator 2; h = 1 ≤ 1.5"
+      },
+      {
+       "name": "K4",
+       "kind": "computation",
+       "statement": "least balanced edge separator 4; h(K4) = 2 ≤ 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The separator theorem",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "small connected sets meeting given sets",
+     "statement": "For A₁, …, A_k ⊆ V(G) (k ≥ 1) and real r ≥ 1 (or r > 0 when k ≥ 2): either a connected set of at most r vertices meets every A_i, or some Z with |Z| ≤ (k − 1)n/r has no Z-flap meeting all of them.",
+     "hypotheses": [
+      "G a finite multigraph",
+      "k ≥ 1"
+     ],
+     "locator": {
+      "source": "AST",
+      "where": "Lemma 2.1 (p. 3) and its proof (p. 3)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "mathlib:SimpleGraph.dist",
+      "mathlib:SimpleGraph.Walk"
+     ],
+     "api": [
+      {
+       "name": "layered copies",
+       "role": "constructor",
+       "statement": "k − 1 copies of G joined along the A_i, with distance layers from A₁"
+      }
+     ],
+     "tests": [
+      {
+       "name": "k = 1",
+       "kind": "degenerate",
+       "statement": "a vertex of A₁, or Z = ∅ when A₁ is empty"
+      },
+      {
+       "name": "path",
+       "kind": "computation",
+       "statement": "on a path with ends A₁, A₂ and 1 ≤ r < n, Z = A₁ works and 1 ≤ n/r"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "havens force complete minors",
+     "statement": "A haven of order κ assigns to each X with |X| ≤ κ an X-flap β(X), with β(Y) ⊆ β(X) for X ⊆ Y. For h ≥ 1, a haven of order h^(3/2)·n^(1/2) forces a K_h minor.",
+     "hypotheses": [
+      "h ≥ 1"
+     ],
+     "locator": {
+      "source": "AST",
+      "where": "Theorem 1.5 (p. 2) and its proof (§3, pp. 3–4)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "covey",
+       "role": "structure",
+       "statement": "pairwise disjoint connected sets, pairwise joined; h members give a K_h minor"
+      },
+      {
+       "name": "potential",
+       "role": "structure",
+       "statement": "|𝒞| + 2(|β(X)| + |X ∪ β(X)|) strictly decreases in both cases of 5.1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "h = 1",
+       "kind": "degenerate",
+       "statement": "a haven needs an ∅-flap, so n ≥ 1"
+      },
+      {
+       "name": "edgeless",
+       "kind": "non-example",
+       "statement": "an edgeless graph has no haven of order 1, and no K2 minor"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "the separator theorem",
+     "statement": "Let h ≥ 1 and G a multigraph on n vertices with no K_h minor (or no H minor, H simple on h vertices). For every weight w, some w-balanced vertex separator has at most h^(3/2)·n^(1/2) vertices, and some separation of that order has both sides weighing at most 2W/3.",
+     "hypotheses": [
+      "h ≥ 1",
+      "G finite multigraph without a K_h minor"
+     ],
+     "locator": {
+      "source": "AST",
+      "where": "Proposition 1.3 and Theorem 1.2 (pp. 1–2) with the reduction to havens (p. 2)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.1",
+      "target:4.2",
+      "target:5.2",
+      "roadmap:LaplacianSpectraAndSpanningTrees §11.3"
+     ],
+     "api": [
+      {
+       "name": "heavy flaps form a haven",
+       "role": "constructor",
+       "statement": "if no small balanced separator exists, X ↦ its unique flap heavier than W/2 is a haven"
+      }
+     ],
+     "tests": [
+      {
+       "name": "h = 1",
+       "kind": "degenerate",
+       "statement": "n = 0 and X = ∅"
+      },
+      {
+       "name": "h = 2",
+       "kind": "degenerate",
+       "statement": "no non-loop edges; ∅ or a heaviest vertex, 1 ≤ 2^(3/2)·n^(1/2)"
+      },
+      {
+       "name": "complete graphs",
+       "kind": "compatibility",
+       "statement": "K_n needs ⌈n/2⌉ ≤ (n + 1)^(3/2)·n^(1/2)"
+      },
+      {
+       "name": "planar constant",
+       "kind": "computation",
+       "statement": "5^(3/2) = 11.18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Tree decompositions",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "tree decompositions and treewidth",
+     "statement": "A tree decomposition of a finite simple graph H is a tree T on a finite type with bags B : I → Finset V covering vertices and edges, the nodes containing each vertex inducing a connected subtree. Width at most k: bags of at most k + 1 vertices. Properties: cliques lie in bags; connected sets meet connected node sets; gluing along a clique; adding a vertex on a clique of at most k vertices; closure under subgraphs; tw(K_n) = n − 1.",
+     "hypotheses": [
+      "H a finite simple graph",
+      "k natural"
+     ],
+     "locator": {
+      "source": "JLS",
+      "where": "§2 (p. 4), definition and Fact 5 (i)–(iv)"
+     },
+     "prerequisites": [
+      "mathlib:SimpleGraph.IsTree",
+      "mathlib:SimpleGraph.induce",
+      "mathlib:completeGraph"
+     ],
+     "api": [
+      {
+       "name": "cliques",
+       "role": "structure",
+       "statement": "every clique lies in some bag"
+      },
+      {
+       "name": "connected sets",
+       "role": "structure",
+       "statement": "the nodes whose bags meet a connected set are connected in T"
+      },
+      {
+       "name": "gluing",
+       "role": "constructor",
+       "statement": "glue two decompositions along a common clique"
+      },
+      {
+       "name": "adding a vertex",
+       "role": "constructor",
+       "statement": "a new leaf bag for a vertex attached to a clique of at most k vertices"
+      }
+     ],
+     "tests": [
+      {
+       "name": "third condition",
+       "kind": "non-example",
+       "statement": "tw(K3) = 2; without the third condition three edge bags on a path would give width 1"
+      },
+      {
+       "name": "small graphs",
+       "kind": "computation",
+       "statement": "tw(K1) = 0, tw(K2) = 1, paths have treewidth 1"
+      },
+      {
+       "name": "K4",
+       "kind": "computation",
+       "statement": "K4 needs a bag of 4 vertices, tw = 3"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "balanced bags",
+     "statement": "For a tree decomposition, a weight and any anchor map u : V(H) → I, some node v leaves components of T − v whose anchored vertices weigh at most W/2. If H has treewidth at most k, some bag is a w-balanced vertex separator of at most k + 1 vertices.",
+     "hypotheses": [
+      "H a finite simple graph",
+      "w a weight"
+     ],
+     "locator": {
+      "source": "JLS",
+      "where": "proof of Theorem 1 (p. 8)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:6.1"
+     ],
+     "api": [
+      {
+       "name": "anchored centroid",
+       "role": "constructor",
+       "statement": "the weighted centroid of T for the node weights t ↦ w(u⁻¹(t))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trees",
+       "kind": "compatibility",
+       "statement": "a tree gets a 2-vertex bag where the centroid gives 1 vertex"
+      },
+      {
+       "name": "complete graphs",
+       "kind": "compatibility",
+       "statement": "K_n: bag of n vertices against the necessary ⌈n/2⌉"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "graph-partitions",
+     "statement": "A graph-partition of a simple graph G is a finite set of nonempty disjoint parts covering V(G) with a simple graph H on the parts in which parts joined by an edge of G are adjacent; a (k, p)-partition has tw(H) ≤ k and parts of at most p vertices; it may be rooted at a clique. A (k, p)-partition gives bags of at most (k + 1)⌊p⌋ vertices; partitions glue along a rooted clique and accept a new part adjacent to a rooted clique of at most k parts.",
+     "hypotheses": [
+      "G a finite simple graph",
+      "k natural, p real"
+     ],
+     "locator": {
+      "source": "JLS",
+      "where": "§2 (p. 4)"
+     },
+     "prerequisites": [
+      "target:6.1"
+     ],
+     "api": [
+      {
+       "name": "blow-up",
+       "role": "constructor",
+       "statement": "replace each bag of H by the union of its parts"
+      },
+      {
+       "name": "gluing",
+       "role": "constructor",
+       "statement": "union of two partitions rooted at the same clique of common parts"
+      },
+      {
+       "name": "adding a part",
+       "role": "constructor",
+       "statement": "a new part adjacent to the rooted clique"
+      }
+     ],
+     "tests": [
+      {
+       "name": "singletons",
+       "kind": "degenerate",
+       "statement": "singletons with H = G form a (tw(G), 1)-partition"
+      },
+      {
+       "name": "one part",
+       "kind": "degenerate",
+       "statement": "the single part V(G) is a (0, n)-partition"
+      },
+      {
+       "name": "extra edges",
+       "kind": "characterisation",
+       "statement": "the complete graph on the parts is always a graph-partition"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Edge separators at bounded degree",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "edge separators from vertex separators",
+     "statement": "Let h ≥ 1 and G a multigraph on n vertices with degrees at most Δ and no K_h minor (or no H minor, H on h vertices), and w a weight with w(v) ≤ W/2 at every vertex. Some w-balanced edge separator has at most Δ·h^(3/2)·n^(1/2) edges.",
+     "hypotheses": [
+      "h ≥ 1",
+      "degrees at most Δ",
+      "w(v) ≤ W/2"
+     ],
+     "locator": {
+      "source": "AST",
+      "where": "Proposition 1.3 (p. 2), with the passage 4.2(a) written here"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:5.3"
+     ],
+     "api": [
+      {
+       "name": "from 5.3",
+       "role": "compatibility",
+       "statement": "delete the non-loop edges at the vertex separator"
+      }
+     ],
+     "tests": [
+      {
+       "name": "h = 2",
+       "kind": "degenerate",
+       "statement": "only loops, F = ∅"
+      },
+      {
+       "name": "star",
+       "kind": "compatibility",
+       "statement": "K_(1,n−1) needs ⌈n/2⌉ edges with a one-vertex separator: the factor Δ is needed"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "edge form of the connecting lemma",
+     "statement": "For a finite simple graph G, A₁, …, A_k ⊆ V(G) (k ≥ 1) and real r ≥ 1 (or r > 0 when k ≥ 2): either a connected set of at most r + 1 vertices meets every A_i, or some F ⊆ E(G) with |F| ≤ (k − 1)e(G)/r leaves no component meeting all of them. No hypothesis on isolated vertices.",
+     "hypotheses": [
+      "G finite simple graph",
+      "k ≥ 1"
+     ],
+     "locator": {
+      "source": "JLS",
+      "where": "Lemma 7 (p. 5) and its proof; stated there without isolated vertices, which the proof does not use"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "mathlib:SimpleGraph.lineGraph"
+     ],
+     "api": [
+      {
+       "name": "line graph",
+       "role": "compatibility",
+       "statement": "5.1 on SimpleGraph.lineGraph with the edge sets at the A_i"
+      }
+     ],
+     "tests": [
+      {
+       "name": "isolated vertex",
+       "kind": "degenerate",
+       "statement": "an edge plus an isolated v with A₁ = A₂ = {v}: U = {v}"
+      },
+      {
+       "name": "k = 1",
+       "kind": "degenerate",
+       "statement": "a vertex of A₁, or F = ∅"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "line graphs of minor-free graphs",
+     "statement": "Let t ≥ 3, Δ, m ≥ 1 and p = √((t − 3)Δm) + Δ. (a) [JLS] Lemma 8 with C a nonempty proper vertex set, disjoint nonempty E_i of at most p edges outside G[C], and a covey U_i in G − C absorbing the neighbours of C with E(C, U_i) ⊆ E_i: the line graph on E(G[C]) ∪ ⋃E_i has a (t − 2, p)-partition rooted at {E_i}. (b) The line graph of every simple K_t-minor-free graph of maximum degree at most Δ with m edges has a (t − 2, p)-partition. (c) It has a tree decomposition with bags of at most (t − 1)⌊p⌋ edges.",
+     "hypotheses": [
+      "t ≥ 3",
+      "Δ, m ≥ 1",
+      "G simple without a K_t minor"
+     ],
+     "locator": {
+      "source": "JLS",
+      "where": "Lemma 8 (p. 5) with its proof (pp. 5–7); Theorems 2 and 3 (p. 2) with their proofs (pp. 7–8)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:6.1",
+      "target:6.3",
+      "target:7.2",
+      "mathlib:SimpleGraph.lineGraph"
+     ],
+     "api": [
+      {
+       "name": "induction",
+       "role": "structure",
+       "statement": "induction on 2|C| + h: disconnected C, an empty A_i, a small connecting set, or a least separating edge set"
+      },
+      {
+       "name": "h ≤ t − 2",
+       "role": "structure",
+       "statement": "holds once C is connected and every A_i is nonempty; before that only h ≤ t − 1 is used"
+      }
+     ],
+     "tests": [
+      {
+       "name": "t = 3",
+       "kind": "computation",
+       "statement": "forests: p = Δ; the line graph of K_(1,Δ) is K_Δ, one part of Δ edges"
+      },
+      {
+       "name": "reading of p",
+       "kind": "characterisation",
+       "statement": "the new part has at most Δ(√((h − 1)m/Δ) + 1) = √((h − 1)Δm) + Δ edges: Δ is outside the root"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "the edge separator theorem",
+     "statement": "Let t ≥ 3 and G a simple graph without a K_t minor, with maximum degree at most Δ and m edges, and w a weight with w(v) ≤ W/2. Some w-balanced edge separator has at most (t − 1)⌊√((t − 3)mΔ) + Δ⌋ edges.",
+     "hypotheses": [
+      "t ≥ 3",
+      "w(v) ≤ W/2"
+     ],
+     "locator": {
+      "source": "JLS",
+      "where": "Theorem 1 (p. 2) and its proof (p. 8)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:6.1",
+      "target:6.2",
+      "target:7.3"
+     ],
+     "api": [
+      {
+       "name": "bag of the centroid",
+       "role": "constructor",
+       "statement": "anchor each vertex at a bag containing its edges; the centroid's bag is the separator"
+      }
+     ],
+     "tests": [
+      {
+       "name": "forests",
+       "kind": "compatibility",
+       "statement": "t = 3 gives 2Δ; the centroid gives Δ"
+      },
+      {
+       "name": "reading of the formula",
+       "kind": "non-example",
+       "statement": "K_(1,100) needs 51 edges; the bound gives 200; reading Δ under the root would give 20, which is false"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "rotation genus, planar forms and the isoperimetric constant",
+     "statement": "With h = 5 + ⌊√(12g)⌋: a multigraph of rotation genus at most g has a balanced vertex separator of at most h^(3/2)·n^(1/2) vertices; with degrees at most Δ and w(v) ≤ W/2 a balanced edge separator of at most Δ·h^(3/2)·n^(1/2) edges, and for simple graphs of at most (h − 1)⌊√((h − 3)·3(n + 2g)·Δ) + Δ⌋; for rotation genus 0 these are 5^(3/2)·n^(1/2), Δ·5^(3/2)·n^(1/2) and 4⌊√(6nΔ) + Δ⌋. For t ≥ 3 and simple K_t-minor-free G on n ≥ 2 vertices, h(G) ≤ 3(t − 1)⌊√((t − 3)e(G)Δ) + Δ⌋/n.",
+     "hypotheses": [
+      "g natural",
+      "n ≥ 2 for the isoperimetric bound"
+     ],
+     "locator": {
+      "source": "JLS",
+      "where": "Corollary 4 (p. 3) for the isoperimetric form; the rest written here"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.4",
+      "target:4.3",
+      "target:5.3",
+      "target:7.1",
+      "target:7.4"
+     ],
+     "api": [
+      {
+       "name": "planar forms",
+       "role": "compatibility",
+       "statement": "g = 0 gives h = 5"
+      }
+     ],
+     "tests": [
+      {
+       "name": "K4",
+       "kind": "computation",
+       "statement": "simple-graph bound 4⌊√72 + 3⌋ = 44 against 4; vertex bound 22.4 against 2"
+      },
+      {
+       "name": "isoperimetric K4",
+       "kind": "computation",
+       "statement": "t = 5: 3·4·⌊6 + 3⌋/4 = 27 against h(K4) = 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Merging rounds",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "merging rounds",
+     "statement": "For a labelled partition p with parts P_i and natural C, Q ≥ 1: load ℓ(i) = Q·deg(P_i) + |P_i|; a merging round is f : ι → ι with f ∘ f = f, (H) ℓ(i) < C·Q·e(P_i, P_f(i)) when f(i) ≠ i, and (L) C·Q·e(P_i, P_j) ≤ ℓ(i) for distinct centres i, j; the merged partition is f ∘ p. Every labelled partition has a round; empty parts are centres; Σ ℓ(i) = 2Q·e(P) + n.",
+     "hypotheses": [
+      "G finite multigraph",
+      "C, Q ≥ 1 natural"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SeparatorProgress.lean (Step, sum_load) for port maps with C = 1024; SeparatorDecision.lean (Rule.step)"
+     },
+     "prerequisites": [
+      "mathlib:Graph.edgeCut",
+      "tauceti:Graph.nonloopIncidenceCount"
+     ],
+     "api": [
+      {
+       "name": "greedy round",
+       "role": "constructor",
+       "statement": "labels in non-increasing load, each sent to an earlier centre if (H) allows"
+      },
+      {
+       "name": "empty parts",
+       "role": "structure",
+       "statement": "a label with an empty part is a centre of every round"
+      },
+      {
+       "name": "sum of loads",
+       "role": "structure",
+       "statement": "Σ_i ℓ(i) = 2Q·e(P) + n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "C = 1",
+       "kind": "degenerate",
+       "statement": "no label merges"
+      },
+      {
+       "name": "path",
+       "kind": "computation",
+       "statement": "a–b–c in singletons, Q = 1, loads 2, 3, 2: C = 4 merges a and c into b; C = 2 merges nothing"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "the merged partition",
+     "statement": "For a merging round f: if p is connected so is f ∘ p; each merged part has load at most Σ_(f(j)=i) ℓ(j) ≤ (C + 1)ℓ(i); e(P_f) + Σ_(f(i)≠i) e(P_i, P_f(i)) ≤ e(P).",
+     "hypotheses": [
+      "f a merging round with constants (C, Q)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SeparatorProgress.lean (Step.led, Step.load_le, Step.cross_le)"
+     },
+     "prerequisites": [
+      "target:8.1"
+     ],
+     "api": [
+      {
+       "name": "connectivity",
+       "role": "structure",
+       "statement": "(H) gives an edge from each merged part to its centre"
+      }
+     ],
+     "tests": [
+      {
+       "name": "path",
+       "kind": "computation",
+       "statement": "merged part {a, b, c}: load 3 ≤ 15; (d) with equality 0 + 2 = 2; 3 < 2 + 3 + 2"
+      },
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "3,000 random multigraphs (n ≤ 8, degrees ≤ 5), labelled partitions with up to n + 2 labels, C ≤ 5, Q ≤ 3: all claims hold"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "progress of a round",
+     "statement": "For c, k ≥ 0, natural M bounding every load, a round f with constants (C, Q) on a (c, k)-sparse labelled partition, x = Q·e(P), y = Q·e(P_f) and x_c = Q·(edges between distinct centres): C·x_c ≤ c(2x + n + M·k) and C²·y ≤ (C² − C + 2c)x + c(n + M·k).",
+     "hypotheses": [
+      "c, k ≥ 0",
+      "loads at most M",
+      "p (c, k)-sparse"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SeparatorProgress.lean (Step.centers, Step.progress)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:8.1",
+      "target:8.2"
+     ],
+     "api": [
+      {
+       "name": "layer cake",
+       "role": "structure",
+       "statement": "C·x_c = Σ_(s<M) N_s with N_s ≤ c(|S_s| + k)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "C > 2c",
+       "kind": "characterisation",
+       "statement": "C² − C + 2c < C² exactly when C > 2c"
+      },
+      {
+       "name": "collection constants",
+       "kind": "computation",
+       "statement": "C = 1024, c = 100: y ≤ x − 824x/2^20 + 100(n + Mk)/2^20"
+      },
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "1,273 random connected cases with rational c in [0, 12] and least k: both inequalities hold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "The partition theorem",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "iteration of merging rounds",
+     "statement": "Let c ≥ 0, natural C, Q ≥ 1 with C > 2c, Δ, R natural, K = (C + 1)^R(QΔ + 1), λ = 1 − (C − 2c)/C². For G with degrees at most Δ and rounds f_t from the singletons: parts of p_t are connected with load at most (C + 1)^t(QΔ + 1) ≤ K; for every k ≥ 0 with G (c, k)-minor-sparse, e(P_R) ≤ λ^R e(G) + c(n + Kk)/(Q(C − 2c)).",
+     "hypotheses": [
+      "C > 2c",
+      "degrees at most Δ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SeparatorProgress.lean (decay, iterates)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:8.1",
+      "target:8.2",
+      "target:8.3"
+     ],
+     "api": [
+      {
+       "name": "one step",
+       "role": "structure",
+       "statement": "x_(t+1) ≤ λx_t + c(n + Kk)/C²"
+      }
+     ],
+     "tests": [
+      {
+       "name": "R = 0",
+       "kind": "degenerate",
+       "statement": "K = QΔ + 1 and the bound reads e(G) ≤ e(G) + …"
+      },
+      {
+       "name": "collection constants",
+       "kind": "computation",
+       "statement": "λ = 1 − 824/2^20 and λ^4096 = 0.03995 < 1/16"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "the partition theorem",
+     "statement": "Let c, a ≥ 1, Δ ≥ 0 natural, b least with 2^b ≥ aΔ, R = 8cb, K = (4c + 1)^R(aΔ + 1). Every finite multigraph with degrees at most Δ has a partition into connected sets of at most K vertices with a·e(P) ≤ n + K·k/2 ≤ n + K·k for every real k ≥ 0 for which it is (c, k)-minor-sparse.",
+     "hypotheses": [
+      "c, a ≥ 1",
+      "degrees at most Δ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SeparatorProgress.lean (iterates) with SeparatorSpec.lean (Cut), for port maps"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:9.1",
+      "mathlib:Real.one_sub_le_exp_neg",
+      "mathlib:Real.exp_neg_one_lt_half"
+     ],
+     "api": [
+      {
+       "name": "constants",
+       "role": "compatibility",
+       "statement": "C = 4c, Q = a: λ = 1 − 1/(8c), c/(Q(C − 2c)) = 1/(2a)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "c = 3, Δ = 4, a = 10",
+       "kind": "computation",
+       "statement": "b = 6, R = 144, K = 13^144·41"
+      },
+      {
+       "name": "Δ = 0",
+       "kind": "degenerate",
+       "statement": "b = 0, R = 0, K = 1"
+      },
+      {
+       "name": "decay",
+       "kind": "computation",
+       "statement": "(1 − 1/(8c))^(8c) ≤ 0.36776 < e^(−1) < 1/2 for c ≤ 200"
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "example",
+     "name": "instances of the partition theorem",
+     "statement": "With K = K(c, Δ, a): no H minor (H on t ≥ 3 vertices) and c = 2^(t−3) give a·e(P) ≤ n; rotation genus at most g and c = 3 give a·e(P) ≤ n + gK; rotation genus 0: deleting at most εn edges leaves connected pieces of at most K(3, Δ, ⌈1/ε⌉) vertices.",
+     "hypotheses": [
+      "ε > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source cited; statement and route written here in full (OAI26lib context only)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.4",
+      "target:9.2"
+     ],
+     "api": [
+      {
+       "name": "rotation genus 0",
+       "role": "compatibility",
+       "statement": "a = ⌈1/ε⌉ gives e(P) ≤ εn"
+      }
+     ],
+     "tests": [
+      {
+       "name": "size",
+       "kind": "computation",
+       "statement": "ε = 1/10, Δ = 4: K(3, 4, 10) = 13^144·41"
+      },
+      {
+       "name": "loose constants",
+       "kind": "compatibility",
+       "statement": "K6 has no K7 minor (c = 16) but is (5/2, 0)- and not (2, 0)-minor-sparse"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Recursive division",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "a laminar count",
+     "statement": "For a finite set U with weight μ ≥ 0, a > 0, and a laminar family 𝓛 with μ(D) > a for D ∈ 𝓛 and μ(D) ≤ μ(D′)/2 for D ⊊ D′: |𝓛| ≤ 2μ(U)/a and Σ_(D∈𝓛) √|D| ≤ (2 + √2)√(|U|·μ(U)/a).",
+     "hypotheses": [
+      "a > 0"
+     ],
+     "locator": {
+      "source": "AST",
+      "where": "Proposition 4.1 (p. 5) is the setting; the count is written here"
+     },
+     "prerequisites": [
+      "mathlib:Real.sum_sqrt_mul_sqrt_le"
+     ],
+     "api": [
+      {
+       "name": "dyadic levels",
+       "role": "structure",
+       "statement": "members in (2^j a, 2^(j+1) a] are disjoint"
+      }
+     ],
+     "tests": [
+      {
+       "name": "series",
+       "kind": "computation",
+       "statement": "Σ_j 2^(−j/2) = 2 + √2 = 3.41421"
+      },
+      {
+       "name": "dyadic blocks",
+       "kind": "computation",
+       "statement": "2^J − 1 blocks and Σ√|D| < (1 + √2)2^J"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "recursive division",
+     "statement": "For a class closed under induced subgraphs with balanced separators of size β√s + γ: (a) every weight and ε > 0 give X with |X| ≤ (2 + √2)β√(n/ε) + 2γ/ε and flaps of weight at most εW; (b) the edge form under w(v) ≤ εW; (c) the size form: at most (2 + √2)βn/√r + 2γn/r vertices or edges leave components of at most r vertices, assuming the hypothesis only for connected members with s > r vertices.",
+     "hypotheses": [
+      "β, γ ≥ 0",
+      "ε > 0",
+      "r > 0"
+     ],
+     "locator": {
+      "source": "AST",
+      "where": "Proposition 4.1 (p. 5), weighted vertex form with an O-bound and no written proof; the statements here are written out"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:10.1"
+     ],
+     "api": [
+      {
+       "name": "heavy vertex",
+       "role": "constructor",
+       "statement": "in (b), the weight w(D) − w(v) at a heavy vertex v makes the hypothesis applicable"
+      }
+     ],
+     "tests": [
+      {
+       "name": "large r",
+       "kind": "degenerate",
+       "statement": "r ≥ n deletes nothing"
+      },
+      {
+       "name": "constant",
+       "kind": "compatibility",
+       "statement": "2 + √2 = 3.414 < 4.828 = 2 + 2√2"
+      },
+      {
+       "name": "heavy vertex",
+       "kind": "non-example",
+       "statement": "a vertex of weight 1, others 0, ε < 1: no edge set works without w(v) ≤ εW"
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "example",
+     "name": "instances of recursive division",
+     "statement": "K_h-minor-free multigraphs satisfy 10.2(a) with β = h^(3/2), γ = 0; with degrees at most Δ, 10.2(b) with β = Δh^(3/2), γ = 0; simple ones with h ≥ 3 with β = (h − 1)Δ√((h − 3)/2), γ = (h − 1)Δ; rotation genus at most g with h = 5 + ⌊√(12g)⌋.",
+     "hypotheses": [
+      "h ≥ 1"
+     ],
+     "locator": {
+      "source": "AST",
+      "where": "Proposition 4.1 (p. 5) for comparison; written here"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:5.3",
+      "target:7.1",
+      "target:7.4",
+      "target:10.2",
+      "roadmap:LaplacianSpectraAndSpanningTrees §11.3"
+     ],
+     "api": [
+      {
+       "name": "induced subgraphs",
+       "role": "structure",
+       "statement": "induced subgraphs of K_h-minor-free graphs are K_h-minor-free"
+      }
+     ],
+     "tests": [
+      {
+       "name": "planar, degree 4",
+       "kind": "computation",
+       "statement": "β = 44.72, (2 + √2)β = 152.69 against 215.93 for 2 + 2√2"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "LaplacianSpectraAndSpanningTrees",
+   "sections": [
+    "§11.3"
+   ],
+   "what": "minor models, IsMinor, transitivity, minors in steps, K3 minors and cycles"
+  },
+  {
+   "roadmap": "GraphConnectivityAndFlows",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "multigraph conventions, components, isomorphisms, unions, edge cuts and deletion of edges"
+  },
+  {
+   "roadmap": "PlanarMaps",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.8"
+   ],
+   "what": "combinatorial maps, faces, Euler characteristic and genus; §1.8, total genus and deletion and contraction of an edge, is a section this roadmap adds"
+  },
+  {
+   "roadmap": "ExpanderGraphs",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "the isoperimetric constant"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartII",
+   "what": "a filed target; reads its k-sparsity as (100, k)-minor-sparsity in the labelled form of 1.1 and uses rotation genus (3.1–3.4)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIII",
+   "what": "a filed target; takes merging rounds on labelled partitions, their progress and iteration (8.1–8.3, 9.1) with C = 1024, c = 100, Δ = 4"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIX",
+   "what": "a filed target; uses this roadmap through Part III"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "map-edge-deletion-contraction",
+   "title": "Total genus; deleting and contracting an edge of a combinatorial map",
+   "neededBy": [
+    "3.1",
+    "3.3"
+   ],
+   "detail": "For a CombinatorialMap M on D, c(M) is the number of orbits of ⟨σ, α⟩ and the total genus is γ(M) = c(M) − χ(M)/2 ∈ ℕ (eulerChar_le_two_mul_card_monodromyOrbits, even_eulerChar), equal to genus for connected M. For a non-loop edge e = {d, αd}, D′ = D ∖ e and τ = swap d (αd): the deletion has σ′ the first return of σ to D′ and face permutation the first return of τσα; the contraction has the first return of στ and face permutation the first return of σα. F(M ∖ e) = F(M) ± 1 − δ (+ when d, αd share a face; δ the number of ends of degree 1); F(M / e) = F(M) − [both ends of degree 1]; γ(M ∖ e) ≤ γ(M) ≤ γ(M ∖ e) + 1 with equality γ(M ∖ e) = γ(M) for different faces; γ(M / e) = γ(M). Checks: the single edge; the triangle; 35,014 random deletions and contractions. The first-return rotation is the surviving rotation of PlanarMaps §3.5's root-edge deletion.",
+   "needs": "PlanarMaps §§1.1–1.2; Tau Ceti TauCeti.orbitCount_mul_swap_add_one_of_not_sameCycle and TauCeti.orbitCount_mul_swap_of_sameCycle.",
+   "supplier": "PlanarMaps",
+   "section": "Layer 1: combinatorial maps"
+  }
+ ]
+}
