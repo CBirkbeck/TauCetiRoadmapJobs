@@ -1,16 +1,16 @@
 {
  "review": {
-  "status": "accepted",
+  "status": "needs_changes",
   "reviewer": "independent-review-PRREVIEW-NormalizedLinksAndModelFunctions~1",
-  "head": "8241663f788be0a2e99016cefc3b36f388eb7f22",
+  "head": "f2761f79983ee8df15bda521c0c4b4129e226d33",
   "pr": 4796,
   "folder": "NormalizedLinksAndModelFunctions",
-  "date": "2026-12-08",
-  "findings": 0,
-  "blocking": 0,
+  "date": "2026-12-21",
+  "findings": 3,
+  "blocking": 3,
   "corrections": 2,
-  "format_notes": 2,
-  "notes": "Full review. Seeded sample of 15 targets (1.2, 1.4, 1.5, 1.7, 2.1, 2.2, 2.3, 2.4, 3.2, 3.3, 4.1, 4.2, 5.3, 5.5, 5.6) verified against Th, Fa, dF, BBT, MN, BFJ08, BFJ16, BJ, JM, BdFFU, HS at their numbers and pages; the README's corrections to Th 1.10 (2), Th 4.4 (2), BdFFU 2.4 (b), JM 3.3-3.4, 4.10, 4.11 confirmed; 11 source issues recorded. Adversarial table with computed values for every sampled target and headline. Gate: all checks passed; dependency check 46 roadmaps, 172 edges, 0 problems. Suggested.lean elaborates with only 9 sorry warnings; #check @ of every declaration matches the README; one-tactic probe closes none of the 9 theorems; 31 library names cited by the README elaborate at the pins. Cross-roadmap citations (about 50 sections, 10 suppliers, 8 comparisons) resolved. Ownership: ToroidalEmbeddings (board design, earlier in the merge order) plans the regular SNC case of 5.1 and 5.5 (C01, not a finding as it is neither open nor on main). Downstream-use check on three headline statements: every clause has a provider.",
-  "text": "ab5949634b198a43"
+  "format_notes": 0,
+  "notes": "Full review at f2761f7. Sample: the 15 seeded targets plus 1.1, 1.6, 2.5, 2.6, 4.3, 5.1 and 5.7, checked against Th, Fa, BBT, dF, BFJ08, BFJ16, BJ, JM, BdFFU, MN and HS (about 120 locators, venues by Crossref); every statement and Check recomputed, none false. Filed text: 28 sections compared; departures R01 (filed Layer 5 (e) and dF Proposition 5.1 sent to an unstated Part II, P1) and R02 (the analytic and special-formal-scheme statements carried only topologically, P2). R03 (P2): AdicCoefficientsAndComparisonsPartII cited as §PA.1.3/§PA.1.7, ids it does not define; §1.3/§1.7 resolve on a probe copy. Automatic checks: Suggested.lean elaborates at the branch pins with nine sorry warnings only; depcheck 66 roadmaps, 239 edges, 0 problems; the section check on main plus this folder gives 2 unresolved (R03), its 31 'no roadmap has that name' hits on the stale branch base set aside; no file outside the folder changes. Library declarations opened at main's pins; C02 records Tau Ceti drift (path move, SNCData, BerkovichSpectrum). Eight-gram comparison with 10 sources and six passages by hand: no shared text. Ten source issues listed (Th, BdFFU, JM, BFJ16, HS).",
+  "text": "92df7effc9a8a8d0"
  }
 }

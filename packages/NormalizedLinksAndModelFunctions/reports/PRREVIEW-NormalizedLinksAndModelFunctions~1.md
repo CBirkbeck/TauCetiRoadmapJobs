@@ -1,108 +1,165 @@
-# Review of NormalizedLinksAndModelFunctions (pull request #4796 at 8241663)
+# Review of NormalizedLinksAndModelFunctions (pull request #4796 at f2761f7)
 
-**Verdict:** accepted
+**Verdict:** needs changes
 
-**Summary.** Accepted. There are no findings: every statement held under the instances computed below. The fifteen sampled targets match their sources at the cited numbers and pages, and the corrections the README makes to Thuillier, Boucksom–de Fernex–Favre–Urbinati and Jonsson–Mustaţă are right. There are two small corrections and two format notes, none blocking. The first correction is that ToroidalEmbeddings, earlier in the merge order, already plans the cone complex of a regular scheme with a strict normal crossings divisor and its stratum blow-ups, which 5.1 and 5.5 restate without citing it. The second is that the description overstates "Noetherianity alone". Nothing is left for a human to decide.
+**Summary.** Needs changes. No stated result, Check or route was found false: the sampled locators are at their numbers and the nine Lean statements say what the README says. The three findings are about fidelity and citations. The filed Layer 5 (e) homotopy-type theorems, which the filing lists among what the roadmap gives the library, and de Felipe's Proposition 5.1 are sent to a Part II that no roadmap states (P1). The filed statements in Thuillier's and Fantini's analytic language survive only as topological statements about schemes (P2). Two supplier citations of AdicCoefficientsAndComparisonsPartII use ids that roadmap does not define (P2). There are two small corrections and no format notes. A human decides whether the board's earlier move of the homotopy-type results to a Part II stands.
 
-## C01 — For a regular scheme with a strict normal crossings divisor, 5.1 and the second and third bullets of 5.5 restate what ToroidalEmbeddings plans, without citing it
+## R01 (P1) — The filed homotopy-type theorems (filed Layer 5 (e)) and de Felipe's Proposition 5.1 (filed Layer 2 (h)) are not carried; the README hands them to a Part II that no roadmap states.
 
-An implementer would formalise the identification of stratum blow-ups with star and barycentric subdivisions twice: once here, and once in ToroidalEmbeddings, which comes just before this roadmap in the merge order. ToroidalEmbeddings' accepted design covers every regular toroidal scheme `(X, U)`. Its 3.4 defines the cone complex `Σ_X`, which for a strict normal crossings pair is the orthant complex of the dual complex (its Layer 3 Examples). Its 6.2 proves that blowing up the closure of a stratum of codimension at least two gives the star subdivision at the barycentre, and its 6.3 that blowing up all strata realizes the barycentric subdivision. A log resolution in 5.5 has `Y` regular and `D_π` strict normal crossings, so `(Y, Y ∖ Supp D_π)` is such a toroidal scheme.
+The filing of board issue 26497 states, in Layer 5 (e), Thuillier's contraction `H` of `(X°)^ℶ` onto a skeleton with `𝔖 ∩ T(X, D) ≅ |Δ(D)| × (0, ∞)` (Th Théorème 3.26, Corollaire 3.27, Proposition 4.7), the homotopy equivalences of `T(X, D)` and of `NL(X, D)` with `|Δ(D)|` (Fa Remark (3.18)), and Th Théorèmes 4.8 and 4.10. Its "Why it matters" lists the retraction onto `(0, ∞) × |Δ|` among the results the roadmap gives the library. Once these are dropped, nobody owns them. ToroidalEmbeddings on main (Scope and ownership, line 1593) leaves Thuillier's retraction to the skeleton roadmaps that this roadmap names among its consumers. This roadmap's consumer bullet promises those roadmaps only Layers 1–2 and 5.2–5.3. A consumer that needs the homotopy type of a link finds nothing to cite.
 
-The README compares these objects only with LogCalabiYauPairs. Its reason for stating them here (Scope, lines 1372–1374: they are needed "on Noetherian schemes regular along `D`, … which a roadmap over a field does not reach") holds against LogCalabiYauPairs but not against ToroidalEmbeddings, which works over Noetherian bases.
+"Outside this roadmap" (lines 1406–1411) sends "the contraction of Th Théorème 3.26 and Corollaire 3.27", Proposition 4.7, Théorèmes 4.8, 4.10, Fa Remark (3.18) and "de Felipe Proposition 5.1" to "NormalizedLinksAndModelFunctionsPartII, which no roadmap states". No section of Layers 1–5 states a homotopy or a deformation retraction: 5.3 and 5.6 give only the retractions `ρ`. Filed Layer 2 (h) also states dF Proposition 5.1: at a normal point of a surface, the largest Hausdorff quotient of `RZ(X, x)` maps homeomorphically onto `NL(X, x)`. It holds as printed (dF §5: a continuous bijection from a compact space onto a Hausdorff one). The board's triage moved 5 (e) because its proof goes through Thuillier's toric skeleta (Th §§2–3), which the filing's "Not in scope" defers for general toroidal embeddings. The design moved Proposition 5.1 because it rests on the surface theory. But the filing asks for exactly the strict-normal-crossings case here, and no repair corrected these statements after a finding.
 
-The smallest change: in 5.5, cite ToroidalEmbeddings 6.2 and 6.3 for the cone-complex half of the second and third bullets. Keep as this roadmap's own the coefficient `a_E = Σ_{i ∈ J(η)} a_i` and the statements about skeleta. Then add ToroidalEmbeddings to the "Compared, not imported" paragraph, saying that 5.1 keeps the case where `Y` is regular only along `D`. This is not a finding because ToroidalEmbeddings is still a board design, neither an open pull request nor on main.
+The smallest change has three parts:
 
-## C02 — The description says every argument rests on Noetherianity alone, which the head contradicts
+- Add a section 5.8 that states filed Layer 5 (e) as filed: `k` perfect, `X` of finite type, `D` with strict normal crossings in the sense of Th Définition 4.1, `X` regular near `Supp D`, with the six locators above. Its Needs are 5.1–5.3, 2.2 and the toric charts its proof uses (the strict case of Th §3, or ToroidalEmbeddings where it states them).
+- Add a bullet to 2.6 for dF Proposition 5.1.
+- Name both in `Suggested.lean`'s docstring as not statable (or state them), and take them out of the Part II bullet.
 
-The summary block's "Approach and generality" reads "All arguments are affine-local and rely on Noetherianity alone, so the theory covers every locally Noetherian scheme". The head says otherwise:
+## R02 (P2) — The filed statements in Thuillier's and Fantini's analytic language are carried only as statements about topological spaces attached to schemes.
 
-- 5.5–5.7 need quasi-excellent `ℚ`-schemes and characteristic-zero resolution;
-- 4.3 needs the excellence of `R`;
-- the routes of 1.7 and 4.4 use Nagata compactification, which is not affine-local.
+A reader who needs one of the filed statements finds a weaker statement or none, for example that `T(X′, f⁻¹Z) → T(X, Z)` is an isomorphism of `k`-analytic spaces, or that the normalized space `T_𝔜` of a special formal scheme that is not a completion of a scheme is compact. The route of 1.2 (line 156) says so: "The analytic structure is stated in prose only; it plays no role in the statements of this roadmap." The phrase "special formal" does not occur in the README. Filed item against what the README states:
 
-A reader of the description would expect the limit theorems for every locally Noetherian scheme. Text that would be right: "The spaces `X^ℶ` and `NL(X, Z)`, their topology and the integral-closure criterion are built affine-locally from Noetherianity alone, so they cover every locally Noetherian scheme; model-function density holds in every residue characteristic, and the limit theorems hold on quasi-excellent `ℚ`-schemes."
+- Layer 1 (b): `X^ℶ` is a `k`-analytic space and the support map is a morphism of locally ringed spaces. 1.2 states only that `X^ℶ` is the underlying set of Thuillier's space, with the same topology.
+- Layer 1 (d): `f^ℶ` is a morphism of `k`-analytic spaces, and `Y^ℶ → X^ℶ` is a closed immersion for closed `Y`. 1.4 states only continuity and a homeomorphism onto `s⁻¹(Y)`.
+- Layer 2 (a), (b): `T(X, Z)` is a `k`-analytic space determined by the completion `𝔛` and functorial for adic morphisms, and `f^ℶ` restricts to an isomorphism of `k`-analytic spaces. 2.1 and 2.2 state homeomorphisms; the identification with `𝔛_η` appears only in the route of 2.1.
+- Layer 1 (e) and Layer 2 (d), for every special formal `k`-scheme `𝔜` (Fa 2.5):
+  - the free action on `𝔜*`, equivariant for adic morphisms (Fa 3.3–3.5, 3.11);
+  - `T_𝔜` Hausdorff and compact (Fa 3.11, 5.7);
+  - the centre map to the reduction of `𝔜` anticontinuous, and onto when `𝒪_𝔜 → c_*𝒪_{𝔜*}` is injective (Fa 2.28, 3.15, 4.21).
 
-## N01 — No supplier contract names the provider of regular schemes
+  The README treats schemes, and the spectrum of a Noetherian adic ring in the route of 2.1.
+- Layer 2 (g): for a special formal `k[[t]]`-scheme, the Berkovich space over `k((t))` with `|t| = r` is isomorphic as a `k((t))`-analytic space to `{|t| = r}` in `𝔜^ℶ`. The README has only a Check of 2.4 (line 476), for models of finite type and as a homeomorphism. A filed statement does not become a Check.
 
-5.4–5.7 use regular schemes (`Y` regular, `X ∖ Z` regular; for example 5.5, line 1129), but no supplier contract names where they come from. The pinned Tau Ceti has `TauCeti.AlgebraicGeometry.IsRegular`, which SchemeAndStackFoundations §4.13 records; either would do under "From Tau Ceti" or "From TauCetiRoadmap.SchemeAndStackFoundations".
+The smallest change is one section, 2.7 say, that states these as filed with the filed locators. Each would be said to refine the scheme-level target of 1.2, 1.4, 1.5 or 2.1–2.4, which stay as the general statements. State them in `Suggested.lean` where the pins allow, and otherwise name them in its docstring.
 
-## N02 — The two definitions `Suggested.lean` repeats belong to the base roadmap, not its Part II
+## R03 (P2) — The citations "AdicCoefficientsAndComparisonsPartII §PA.1.3" and "§PA.1.7" name no section of that roadmap, so the needs of 2.2 and 2.6 do not resolve.
 
-`IsIntegralOverIdeal` and `idealIntegralClosure` are IntegralClosureOfIdealsAndReductions' definitions: they appear in its `Suggested.lean` and are fixed in its Conventions, and IntegralClosureOfIdealsAndReductionsPartII repeats them. The module docstring of `Suggested.lean` (lines 45–47) and the Scope paragraph (lines 1342–1343) name only the Part II. Naming the base roadmap as well would point a reader to the owner.
+Two needs, of 2.2 (line 389) and of 2.6 (line 529), point at nothing in the supplier. The content repository's section check reports both as unresolved, and that blocks. In AdicCoefficientsAndComparisonsPartII on main the two items are labelled `1.3` ("Valuative points of a pointed scheme") and `1.7` ("Absolute Riemann–Zariski spaces and centres") inside Layer PA.1. Their content is what 2.2 and 2.6 use: valuative points of quasi-compact quasi-separated pointed schemes with their centres, and `Val_K` with `Val_K(X)′`. On a copy of the README with `§1.3`, `§1.7` and `§§1.3, 1.7` at lines 380, 389, 513, 529 and 557–558, the section check reports no unresolved need.
+
+The smallest change is those replacements, and the same at line 1346 and lines 1546–1547. This is the section the filing cites as "PA.1.7", written with the id its label carries, so it is no departure.
+
+## C01 — The description says ToroidalEmbeddings "is not an open pull request … it must reach main first"; it is on main.
+
+The paragraph on dependencies says: "ToroidalEmbeddings, the supplier of 5.5's blow-ups of strata, comes before this roadmap in the merge order but is not an open pull request, so the lists below do not show it; it must reach main first." ToroidalEmbeddings is on main (784cd2c), as are LocalUniformization, ConeComplexesAndSubdivisions and IntegralClosureOfIdealsAndReductionsPartII. It could read: "All the roadmaps the README cites as suppliers, ToroidalEmbeddings included, are on main."
+
+## C02 — At main's Tau Ceti pin, three statements about the pinned library are out of date.
+
+The branch's manifest pins Tau Ceti `2fd255d9`, where the text is right. Main, into which it merges, pins `f98bd9c3`. There:
+
+- (a) `AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase` is in `TauCeti/AlgebraicGeometry/Blowup/EffectiveCartier.lean` (line 90), not in `Blowup/ExceptionalDivisor.lean` (contracts, line 1470).
+- (b) `AlgebraicGeometry.Scheme.SNCData`, `SNCData.IsTransverse` and `IdealSheafData.IsStrictNormalCrossings` exist (`TauCeti/AlgebraicGeometry/NormalCrossings/Strict.lean`, lines 74, 147, 428). The docstring's reason "neither pinned library has strict normal crossings divisors on a scheme" (`Suggested.lean`, line 40) becomes false. Log resolutions and monomial valuations are still missing, so 5.1–5.7 stay unstatable.
+- (c) `TauCeti.Spectrum` with `instCompactSpace`, `instT2Space` and `comap` (`TauCeti/Analysis/Normed/Ring/BerkovichSpectrum.lean`, lines 82, 247, 253, 260) realise the TropicalAndBerkovichArithmetic §§0.1, 0.3, 0.7–0.9 that 1.1's route applies to the trivial norm.
+
+Once the branch is brought up to main, change the path and the docstring sentence. Name the declarations of (b) beside SchemeAndStackFoundations §4.17 in the Conventions, and those of (c) in 1.1's route and the From Tau Ceti contracts.
 
 ## Verified sound
 
-| Target | Instances tried | README side | Computed independently | Result |
+| Target | Inputs | Expected | Computed | Result |
 |---|---|---|---|---|
-| 1.2 `CentredSeminorm.compactSpace`, `.t2Space` | line with doubled origin; zero ring; quasi-compact non-Noetherian `X` | twins at `0₁`, `0₂` separated by the ideal of `0₂` | `c⁻¹(0₁)`, `c⁻¹(0₂)` disjoint opens; `M₁(0) = ∅` as `p(1) = p(0)`; pieces are closed in `[0,1]^A` | holds |
-| 1.4 `CentredSeminorm.map` | `u ↦ u²` on `𝔸¹`; origin `Spec k → 𝔸¹` | `x_r ↦ x_{r²}`; point `↦ σ(0)` | `|u|(f^ℶ x_r) = |u²|(x_r) = r²`; `σ(0)` is the only point with support the origin | holds |
-| 1.5 scaling | `x_r`; archimedean `|·|_∞` on `ℤ`, `t = 2` | `x_r^t = x_{r^t}`; fixed points exactly `σ(ξ)` | `|1+1|² = 4 > 2`; `p^t = p`, `t ≠ 1` forces values in `{0, 1}` | holds |
-| 1.6 values of ideals | `(u², uw)` at weights `(1, 2)`; `(u)` on `𝔸¹` | `v = min(2, 3) = 2`; `v(𝔟·(u)) = 3` | `v_{x_r}(u) = −log r`, `v_{σ(0)} = ∞`, `v_{σ(η)} = 0` | holds |
-| 1.7 `i_X` | `𝔸¹`, `ℙ¹`, doubled origin, `⊔_ℕ Spec k` | bijective without properness for `⊔_ℕ Spec k` | one point per copy on both sides; Th Prop 1.10 (2) fails there, so the finite-type correction is right | holds |
-| 2.1 tubes | `(𝔸¹, 0)`, `(𝔸², 0)`, `Z = ∅`, `Z = X`, `k[u] → k[[u]]` | `T(𝔸¹, 0) = {x_r}`; `σ(0) ∉ T(𝔸², 0)` | `x_r` extends as `r^{ord}`; `σ(η)` has `|u| = 1`, lies outside the tube | holds |
-| 2.2 `exists_homeomorph_puncturedTube_of_isProper` | blow-up of `𝔸²` at `0`; open immersion `𝔸² ∖ {(1,0)}` | `(1, √2) ↦ (1, √2 − 1)` in chart `(u, w/u)` | properness needed: points centred at `(1, 0)` are missed; full preimage plus closed map gives homeomorphism | holds |
-| 2.3 `NormalizedLink.compactSpace`, `.t2Space`, `exists_homeomorph_slice` | `(𝔸², 0)`, slices by `𝔪`, `(u, w²)`; `𝔞 = ⊤`, `⊥` | `(2, 1) ↦ (1, 1/2)` | `min(1, 2·½) = 1`, value `½` on `𝔪`; `⊤` and `⊥` give empty slice and empty link | holds |
-| 2.4 generic fibre | `R[x]`; `R[x,y]/(xy − ϖ)`; `𝔸¹_K` as its own model | disc; annulus; empty | Gauss point is `x_E`; `e⁻¹ < |x| < 1` reduce to node; `𝒳_k = ∅` gives empty slice | holds |
-| 3.2 functions of ideals | `(x, ϖ)` on `R[x]`; `ϖ⁻¹𝒪` | `max(log|x|, −1)`; constant `1` | on the blow-up `N_E = 1`, value `−1` at `x_E`; `φ_{𝒳_k} = v(ϖ) = 1` | holds |
-| 3.3 `le_idealIntegralClosure_iff_forall_mem_puncturedTube` | `(u², w²)` vs `(uw)`, `(u)`; `uw = 0`, `Z = V(u)`; `Z = ∅`; `⊔_ℕ 𝔸²` | `(1,1)`: `1 < 2`; `v(w) = ∞` on `T` | `u ∉ Ī`; `w ∉ Ī` modulo prime `(u)`, so nowhere density is needed; Rees valuations have `v(I) > 0` by minimality | holds |
-| 4.1 `exists_approx_log_absIdeal` | `(𝔸¹, 0)`; `(𝔸², 𝔪)`; `𝔟 = (w)` | `PL = ℚ` on one point; `max(log|u|, log|w|) = −1` | `(w)` is `−∞` at support `w = 0`, so `V(𝔟) ⊆ Z` is needed; slice compact, Stone–Weierstrass applies | holds |
-| 4.2 `FlagIdeal.eval`, `FlagIdeal.exists_approx_eval` | `𝔟 + (ϖ)`; constant `1`; `t = 2` | `max(log|𝔟|, −1)`; `2·φ = max(log|𝔟|, −2)` | real supremum over `ℤ` bounded by `e^m` (`|⊥| = 0`), at least `e^{m_top} > 0`, so `log` is finite | holds |
-| 4.3 model density (not statable) | `ℙ¹_R` with `(x, ϖ)`; blown-up node | `φ_{−E}`: `−1` at `x_E`, `0` at Gauss point | `φ_{𝒳_k}(x_E) = 0 + 0 + 2·½ = 1`; `div(x) = E₁ + E`, value `½` | holds |
-| 5.1 dual complex (C01) | chain `D₁, D₂, D₃`; two curves meeting twice | orders `1<2<3`, `2<1<3` non-isomorphic | vertex 2 is `d₀` of one edge and `d₁` of the other only in the first order; Th 4.4 (2) is false | holds |
-| 5.3 retraction | weights `(1, 2)` in `(u, w − u)`; `Y = V(uw)`, `D = V(u − 1)` | `ρ(x) = ord₀`, `v(w − u) = 1 < 2` | BdFFU 2.4 (b) as printed gives `1 ≥ 2`; `x_t, y_t → σ(O)` but retract to `σ(η₁) ≠ σ(η₂)` | holds |
-| 5.5 log resolutions (C01) | `(𝔸²_ℚ, 𝔪)`; `I_N = xy(x, y)`; `u(u − 1)`; `Z = X` | `a_E = 1`; `v(I_N) = w₁ + w₂ + min(w₁, w₂)` | `𝔞 = 0` invertible on no nonempty `Y`; identity is a BdFFU good resolution not principalizing `I_N` | holds |
-| 5.6 limit theorem | `(1, √2)` on `𝔸²_ℚ`; regular curve | `ρ_π(ν) = ord_E`, `ord_E(w) = 1 ≤ √2` | on a regular curve every log resolution is the identity; slice a point | holds |
-| 5.7 `Val_X` | `Spec ℚ`; `Spec ℚ[u]`; arc valuation | density fails in dimension 0 | trivial valuation is not divisorial; arc valuation has `1 + 0 < 2`, so it is not quasi-monomial | holds |
-| description (C02) | 4.3, 5.5–5.7 | "rely on Noetherianity alone" | 5.5 needs quasi-excellent `ℚ`-schemes; 4.3 needs `R` excellent | small correction |
+| 1.1 (C02) | `M₁(ℤ)`; trivial norm on `A` | `|·|₂` in, `|·|_∞` out; `M₁(A)` is the spectrum | `|2|_∞ = 2 > 1`; `‖a‖ = 1` for `a ≠ 0` makes dominated seminorms exactly `p ≤ 1` | holds |
+| 1.2 `CentredSeminorm`, `compactSpace` | doubled origin; infinitely many origins; Lean topology | Hausdorff; no quasinet | twins: second origin's ideal has value `< 1` at one, `1` at the other; `⨆ U, coinduced (induced …)` is the final topology | holds |
+| 1.4 `CentredSeminorm.map` | `u ↦ u²`; `Spec A/I → Spec A` | `x_r ↦ x_{r²}`; image `s⁻¹(Y)` | `|u²|(x_r) = r²`; `p` vanishes on `I` exactly when `I` lies in the support prime | holds |
+| 1.5 scaling | `x_r`; `|·|_∞` on `ℤ`; `ℚ₂`, `a = 2` | `x_{r^t}`; non-archimedean needed | `|1 + 1|² = 4 > 2`; `|2|`: `1/2 → 1/4`, no self-map; `p^t = p`, `t ≠ 1` forces values `{0, 1}` | holds |
+| 1.6 `absIdeal`, `t2Space` | `(u², uw)` at `(1, 2)`; equal centres | `v = 2`; `(f) + 𝔪^N` separates | `min(2, 3) = 2`; `v_x = min(v_x(f), N·v_x(𝔪)) > v_y(f)` for large `N` | holds |
+| 1.7 `i_X` | `⊔_ℕ Spec k`; `𝔸¹`; `ℙ¹` | bijective, not proper; image `{|u| ≤ 1}` | `p(λ)p(λ⁻¹) = 1` forces trivial; `e^{deg}` centred at `∞` on `ℙ¹` | holds; Th 1.10 (2) wrong |
+| 2.1 `puncturedTube` | `(𝔸¹, 0)`; `k[u] → k[[u]]`; `Z = ∅`, `Z = X` | `T = {x_r}`; unique extension | `p ≤ qⁿ` on `Iⁿ`, `q = max p(f_i) < 1`; generic trivial point (`|u| = 1`) outside | holds |
+| 2.2 `exists_homeomorph_puncturedTube_of_isProper` | blow-up of `0` in `𝔸²`; `𝔸² ∖ {(1, 0)} → 𝔸²` | `(1, √2) ↦ (1, √2 − 1)`; properness needed | `v(w/u) = √2 − 1 > 0`; points centred at `(1, 0)` have no preimage | holds |
+| 2.3 `NormalizedLink`, `exists_homeomorph_slice` | slices by `𝔪`, `(u, w²)`; `𝔞 = ⊤`, `⊥` | `(2, 1) ↦ (1, 1/2)` | value `min(2, 2) = 2`, rescaled value `1/2` on `𝔪`; `|⊤| = 1`, `|⊥| = 0`: empty slice, empty link | holds |
+| 2.4 generic fibre | `R[x]`; `R[x, y]/(xy − ϖ)`; model `X` itself | disc; annulus; empty | `|x||y| = e⁻¹`, both `≤ 1`, so `e⁻¹ ≤ |x| ≤ 1`; empty special fibre gives empty tube | holds |
+| 2.5 links (dF Lemma 2.8, Proposition 2.9) | `(ℙ¹, ∞)`; closed point | NL a point; normalized semivaluations | `|1/u| = e^{−t} < 1` at `∞`; sign reversed gives `e^t > 1`; extension to `𝒪̂` by truncated limits | holds |
+| 2.6 RZ map (R01) | lexicographic height-two `ν` on `𝔸²`; `(1, √2)` | `j = 2`; own class | `π(ν) = ord_w` on `𝒪/(u)`, value `1` on `𝔪`; dF 5.1: continuous bijection compact → Hausdorff | holds |
+| 3.2 functions of ideals | `(x, ϖ)` on `R[x]`; `ϖ⁻¹𝒪` | `max(log|x|, −1)`; constant `1` | after blow-up `N_E = 1`, value `−1` at `x_E`; `log|ϖ⁻¹| = 1` | holds |
+| 3.3 `le_idealIntegralClosure_iff_forall_mem_puncturedTube` | `(u², w²)` with `uw`, `u`; `k[u, w]/(uw)`, `Z = V(u)`, `J = (w)` | `uw ∈ Ī`, `u ∉ Ī`; right side holds, `w ∉ Ī` | `a + b ≥ 2 min(a, b)`; `1 < 2` at `(1, 1)`; `w` survives modulo `(u)` | holds |
+| 4.1 `exists_approx_log_absIdeal` | `(𝔸², 𝔪)` slice; separation | `log|u| = −a`; maximum `−1` | `v(𝔟 + 𝔞^N) = min(v(𝔟), N)` separates; closure of the `ℚ`-span is an `ℝ`-vector lattice | holds |
+| 4.2 `FlagIdeal.exists_approx_eval` | `𝔟 + (ϖ)`; constants; truncations | `max(log|𝔟|, −1)`; `c` | `𝔞_l = 𝒪` (`l ≤ −m`), `𝔟` (`−m < l ≤ 0`), `0` (`l > 0`) gives `max(log|𝔟|, −m)` | holds |
+| 4.3 model functions (not statable) | blown-up node, fibre `E₁ + E₂ + 2E` | `φ_{𝒳_k}(x_E) = 1` | `0 + 0 + 2·½ = 1`; `div x = E₁ + E` gives `½ = v(x)`; BFJ16 2.2 proof labels swapped | holds |
+| 5.1 dual complex | chain `D₁–D₂–D₃`, two orders | non-isomorphic, same realization | `1<2<3`: vertex 2 is a `d₀` and a `d₁`; `2<1<3`: none is | holds; Th 4.4 (2) wrong |
+| 5.3 retraction | `(u, w − u)`, weights `(1, 2)`, `D = V(uw)` | `ρ = Mon(1, 1)` | `v(w) = min(2, 1) = 1`; `1 < 2` on `w − u`; BdFFU's `≥` would give `1 ≥ 2` | holds |
+| 5.5 log resolutions | `(𝔸²_ℚ, 𝔪)` blown up twice; point of `𝔸³` off `Z` | segment to `Mon(1, 2)`; no log resolution | `ord_{E′}(u) = 1`, `ord_{E′}(w) = 2`; not an isomorphism over `X ∖ Z` | holds |
+| 5.6 limit theorem | `(1, √2)` on `𝔸²_ℚ`; regular curve | `ρ_π(ν) = ord_E`; one point | centre on `E` since `ν(w/u) = √2 − 1 > 0`; `ord_E(w) = 1 ≤ √2` | holds |
+| 5.7 JM limit theorem | `X = Spec ℚ` | divisorial density fails | `Val_X` is the trivial valuation, no prime divisor over `X`; README requires `dim X ≥ 1` | holds |
+| description (C01) | dependency paragraph | ToroidalEmbeddings open | on main at 784cd2c | small correction |
 
-Downstream use: `NL(X, Z)` is compact Hausdorff and homeomorphic to `S_𝔞` (README Summary), 8 clauses: Noetherian `X` → Mathlib `AlgebraicGeometry.IsNoetherian`; closed `Z` → Mathlib `IsClosed`; `X^ℶ` and its topology → 1.2 `CentredSeminorm`; support → 1.3 `CentredSeminorm.support`; `T(X, Z)` → 2.1 `puncturedTube`; orbits → 2.3 `SameOrbit`; `𝔞`, `V(𝔞)`, `|𝔞|`, `S_𝔞` → Mathlib `IdealSheafData`, `.support`, 1.6 `absIdeal`, 2.3 `slice`; conclusion → 2.3 `NormalizedLink.compactSpace`, `.t2Space`, `exists_homeomorph_slice`.
+- Filed text: 28 sections compared (Layers 1–5, items (a)–(h), and the General pairs paragraph); departures: R01, R02. The filing's ReesValuationsAndNormalizedBlowUps is the text the board renamed IntegralClosureOfIdealsAndReductionsPartII, so that citation is carried.
+- Source locators checked against the text: about 120, in Th, Fa, dF, BBT, MN, BFJ08, BFJ16, BJ, JM, BdFFU and HS, each at its stated number. The venues of all eleven were confirmed (Th from its first page, the rest by Crossref).
+- Library declarations opened at main's pins (Mathlib `9a422c5b`, Tau Ceti `f98bd9c3`):
+  - Mathlib: `RingSeminorm.lean:307`, `StoneWeierstrass.lean:163`, `ContinuousMap/Algebra.lean:757`, `IdealSheaf/Basic.lean:65, 328`, `Stalk.lean:63`, `Normalization.lean:123`, `ValuativeCriterion.lean:232, 320, 331`, `CompactOpen.lean:656`, `Pow/Continuity.lean:191`, `Valuation/LocalSubring.lean`.
+  - Tau Ceti: `Valuation/Center.lean:77–99`, `Blowup/IdealSheaf.lean:125, 214`, `Blowup/EffectiveCartier.lean:90`, `Scheme/Normal.lean`, `Normalization/Finite.lean:127`, `NormalCrossings/Strict.lean`, `BerkovichSpectrum.lean`.
+  - At the branch's pin, `Blowup/ExceptionalDivisor.lean:184`.
+- Cross-roadmap citations: every cited section of TropicalAndBerkovichArithmetic, IntegralClosureOfIdealsAndReductionsPartII, LocalUniformization, ConeComplexesAndSubdivisions, ToroidalEmbeddings, SchemeAndStackFoundations, ResolutionOfSingularitiesCharacteristicZero, ArakelovGeometryAndAbelianHeightsPartII, LocalFieldsRamificationPartII and EtaleCohomologyFoundations exists on main with the content the contracts give. The two AdicCoefficientsAndComparisonsPartII ids do not resolve (R03).
+- Elaboration of `Suggested.lean` at the branch's pins: nine `sorry` warnings and nothing else. The elaborated types of the 24 declarations keep every binder. On reading, none of the nine theorems closes by one tactic: each needs compactness, separation or a constructed homeomorphism.
+- Dependency check: `depcheck: 66 roadmaps, 239 edges, 0 problem(s)`, with no upward or cyclic line. Section check on main with this folder: `0 CYCLE, 2 UNRESOLVED, 0 HELD, 0 NO-NEEDS, 0 UNSECTIONED, 0 SLUG` (R03). Nothing outside the folder changes.
 
-Downstream use: the integral-closure criterion (Summary, 3.3), 6 clauses: locally Noetherian `X` → Mathlib `IsLocallyNoetherian`; `Z` closed nowhere dense → Mathlib `IsClosed`, `interior Z = ∅`; `I`, `J`, `V(I) ⊆ Z` → Mathlib `IdealSheafData`; `Ī` → IntegralClosureOfIdealsAndReductions definition repeated as `idealIntegralClosure`; `v_x` on `T(X, Z)` → 1.6, 2.1; criterion → 3.3 `le_idealIntegralClosure_iff_forall_mem_puncturedTube`.
+Downstream use: `NL(X, Z)` is Hausdorff, compact for Noetherian `X`, homeomorphic to `S_𝔞` and unchanged by proper modifications off `Z` (Summary, 2.2–2.3), 9 clauses:
+- locally Noetherian or Noetherian `X` → Mathlib `IsLocallyNoetherian`, `IsNoetherian`;
+- `Z` closed → `IsClosed`;
+- `X^ℶ` with its topology → 1.2 `CentredSeminorm`;
+- support → 1.3 `CentredSeminorm.support`;
+- `T(X, Z)` → 2.1 `puncturedTube`;
+- orbits → 1.5 `SameOrbit`;
+- `NL` → 2.3 `NormalizedLink`;
+- `𝔞` with `V(𝔞) = Z` and `S_𝔞` → Mathlib `IdealSheafData.support`, 1.6 `absIdeal`, 2.3 `slice`;
+- `f` proper and an isomorphism over `X ∖ Z` → Mathlib `IsProper`, `IsIso (f ∣_ U)`, with 2.2 and the Mathlib valuative criteria.
 
-Downstream use: `S_𝔞 ≅ lim |Δ(D_π)|` (Summary, 5.6), 8 clauses: quasi-excellent `ℚ`-scheme → SchemeAndStackFoundations §0.21; `X ∖ Z` regular → Tau Ceti `TauCeti.AlgebraicGeometry.IsRegular` (N01); strict normal crossings → SchemeAndStackFoundations §4.17; log resolutions and their directed system → 5.5 with ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7; `|Δ(D_π)|` → 5.1 with Mathlib `SSet`; monomial points → 5.2 with LocalUniformization §1.2; transition maps → 5.3, 5.6 `ρ_π`; slice → 2.3. Not statable at the pins (no strict normal crossings divisors, log resolutions or monomial valuations), as the module docstring says.
+Downstream use: the integral-closure criterion (Summary, 3.3), 6 clauses:
+- locally Noetherian `X` → `IsLocallyNoetherian`;
+- `Z` closed and nowhere dense → `IsClosed`, `interior Z = ∅`;
+- coherent `I`, `J` with `V(I) ⊆ Z` → `IdealSheafData`, `support`;
+- `Ī` on each affine open → `idealIntegralClosure`, as in IntegralClosureOfIdealsAndReductionsPartII;
+- `v(J) ≥ v(I)` on `T(X, Z)` → 1.6, 2.1;
+- the proof → IntegralClosureOfIdealsAndReductionsPartII §§5.1, 5.2, 7.1 (c), 7.3 (c), with 1.3.
 
-Overlap check: read LocalUniformization, WeightedBlowUps, LogCalabiYauPairs, IntegralClosureOfIdealsAndReductionsPartII, AdicCoefficientsAndComparisonsPartII, TropicalAndBerkovichArithmetic, AdicSpacesPartV, and ToroidalEmbeddings (board design, found by object). Shared objects and their owners:
+Downstream use: `S_𝔞 ≅ lim |Δ(D_π)|` along the retractions (Summary, 5.6), 8 clauses:
+- Noetherian quasi-excellent `ℚ`-scheme → SchemeAndStackFoundations §0.21;
+- `X ∖ Z` regular and dense → the regular locus of ResolutionOfSingularitiesCharacteristicZero §7.5;
+- `V(𝔞) = Z` → `IdealSheafData`;
+- log resolutions, directed, projective ones cofinal → 5.5 with ResolutionOfSingularitiesCharacteristicZero §§7.5, 7.7 and SchemeAndStackFoundations §4.12;
+- strict normal crossings → SchemeAndStackFoundations §4.17 (Tau Ceti `SNCData` at main's pin);
+- dual complexes → 5.1 with ConeComplexesAndSubdivisions §§1.1–1.3;
+- monomial points → 5.2 with LocalUniformization §1.2;
+- retractions and limit → 5.3, 5.6.
 
-- valuative points and `Val_K(X)′`: AdicCoefficientsAndComparisonsPartII, cited;
-- monomial valuations: LocalUniformization, cited;
-- integral closure and Rees valuations: IntegralClosureOfIdealsAndReductionsPartII, cited;
-- Berkovich spectrum and analytification: TropicalAndBerkovichArithmetic, cited;
-- dual complex, cone complex and stratum blow-ups of normal crossing pairs over a field: LogCalabiYauPairs, compared, at a different generality;
-- the cone complex and stratum blow-ups of regular strict normal crossings pairs: ToroidalEmbeddings, not cited (C01).
+In Lean it is named as not statable (no log resolutions or monomial valuations at the pins).
 
-Nothing is shared with WeightedBlowUps or AdicSpacesPartV. No roadmap on main, open pull request or board package plans `X^ℶ`, punctured tubes or normalized links.
+Overlap check: read AdicCoefficientsAndComparisonsPartII (main and #7211), MinimalModelProgramDictionary (#6482's head), ResolutionOfSingularitiesCharacteristicZero, SchemeAndStackFoundations, LocalUniformization, ToroidalEmbeddings and ToroidalSemistableReduction, and by object LogCalabiYauPairs and TropicalAndBerkovichArithmetic. Owners of the shared objects:
+- Valuative points and `Val_K`: AdicCoefficientsAndComparisonsPartII, cited (R03).
+- MinimalModelProgramDictionary §0.4 resolves pairs `(X, Δ)` with a boundary, a different object from 5.5's resolutions of `(X, 𝔞)`.
+- Resolution and principalization: ResolutionOfSingularitiesCharacteristicZero, cited.
+- Strict normal crossings, modifications and Nagata: SchemeAndStackFoundations, cited.
+- Monomial valuations: LocalUniformization, cited.
+- The cone complex of a regular strict normal crossings pair: ToroidalEmbeddings §3.4; 5.1 extends it to `Y` regular only along `D` and identifies the two.
+- Skeleta of models after base change: ToroidalSemistableReduction leaves them to this roadmap.
+- Dual and cone complexes over a field: LogCalabiYauPairs §§3.1–3.3, compared in the common range.
+- The Berkovich spectrum and analytification: TropicalAndBerkovichArithmetic, cited.
 
-- Source locators checked against the text: the 15 sampled targets, about 60 locators in Th, Fa, dF, BBT, MN, BFJ08, BFJ16, BJ, JM, BdFFU and HS. All hold at the stated number and page. The README's corrections to Th Prop 1.10 (2), Th Déf. et Prop. 4.4 (2), BdFFU Prop 2.4 (b) and JM Remarks 3.3–3.4, Cor 4.10 and Remark 4.11 are confirmed.
-- Library declarations: all 31 Mathlib and Tau Ceti names the README cites elaborate at the pins (`#check @` of each, in one file). Opened at the pin: Mathlib `Topology/CompactOpen.lean:600`, `Analysis/SpecialFunctions/Pow/Continuity.lean:191`, `Topology/ContinuousMap/StoneWeierstrass.lean:164`, `RingTheory/RegularLocalRing/Defs.lean:52`; Tau Ceti `RingTheory/Valuation/Center.lean:48`, `AlgebraicGeometry/Blowup/IdealSheaf.lean:191`, `AlgebraicGeometry/Blowup/ExceptionalDivisor.lean:184`, `AlgebraicGeometry/Scheme/Normal.lean:84`, `AlgebraicGeometry/Normalization/Finite.lean:120`, `AlgebraicGeometry/Scheme/Regular/Scheme.lean:68`.
-- The docstring's claims about the pins are accurate: neither library has the integral closure of an ideal, Berkovich analytification of schemes or strict normal crossings divisors; Tau Ceti has only affine normal crossings charts over a field (`SmoothPair/AlgebraicChart.lean`).
-- Cross-roadmap citations resolved: about 50 section citations to 10 suppliers (on main or at the open heads) and 8 comparison roadmaps; each section exists and says what is claimed. That includes TropicalAndBerkovichArithmetic §§0.22, 0.23, 6.1, 6.4 and Conventions, IntegralClosurePartII §§7.1 (c), 7.3 (c), 11.2 (d), LocalUniformization §§1.2, 6.3, SchemeAndStackFoundations §§0.22, 4.17, ArakelovGeometryAndAbelianHeightsPartII §§2.4, 7.6 (1), StableReduction §1.4 and LogCalabiYauPairs §3.1.
-- The dependency check prints `46 roadmaps, 172 edges, 0 problem(s)`. Suppliers all precede the roadmap in the merge order (latest ConeComplexesAndSubdivisions, line 459, against 461).
-- Elaboration of `Suggested.lean`: only nine `sorry` warnings. `#check @` of every declaration matches the README's generality, with no binder lost. The one-tactic probe (`rfl`, `infer_instance`, `simp`, `decide`, `aesop`) closes none of the nine theorems.
+Source independence: about 120 locator passages were compared with 10 English sources by shared eight-word runs. Only titles and forced phrases are shared, such as "a log smooth pair over X". Th, being in French, was not machine-compared. Six passages were compared by hand, none shared: 1.1 with dF Lemma 2.5; 2.2 with BBT Proposition 4.5.1; 2.5 with dF Lemma 2.8 and Proposition 2.9; 4.2 with BJ Lemma 2.3; 4.3 with BFJ16 Proposition 2.2; 5.2 with BdFFU §2.2. The largest share is BFJ16, 19 of about 121 locators (Fa 18). Contents compared with BFJ16 (models and dual complexes, model functions, skeleta, metrics) and with Fa: independent. Layers 1–3 have no BFJ16 counterpart, and Layer 4 before Layer 5 is forced by 5.4's need of 4.3.
 
-Source independence: 23 passages compared with 11 sources: the 15 sampled locators, plus BFJ16 Prop 2.2 and Cor 2.4 against the routes of 4.3–4.4, JM Cor 4.10 against 5.7, MN (2.2.2) against 2.4, BJ (2.2) against 4.2, HS Def 1.1.1 against the Lean docstring, Th Prop 1.11 against 2.2 and Fa Lemma (3.11) against 2.3. None shares wording beyond forced formulas and standard terms. Largest share: BFJ16, 22 of about 168 locator mentions (Fa, MN and JM have 18 each). Contents compared with BFJ16 and Fa: independent; Layers 1–3 have no BFJ16 counterpart, and the order space → tube → quotient is forced by the `*Needs:*` lines.
+Research link: Layers 1–3 build the spaces of Thuillier 2007 and Fantini 2018. Layers 4–5 are the density and limit theorems used by Jonsson–Mustaţă 2012, Boucksom–de Fernex–Favre–Urbinati 2015, Mustaţă–Nicaise 2015 and Boucksom–Favre–Jonsson 2016 for valuative multiplier ideals, Kontsevich–Soibelman skeleta and non-archimedean Monge–Ampère theory, and by Boucksom–Jonsson 2022 for pluripotential theory. This rests on the README and on the sources as read.
 
-Research link: Layers 1–3 build the spaces of Thuillier 2007 and Fantini 2018. Layers 4–5 are the density and limit theorems that Jonsson–Mustaţă 2012, Boucksom–de Fernex–Favre–Urbinati 2015, Mustaţă–Nicaise 2015 and Boucksom–Favre–Jonsson 2016 use for multiplier ideals, weight functions and Monge–Ampère theory. This rests on the README's Downstream consumers and the sources read.
+Scope: mainstream mathematics — Thuillier, manuscripta math. 123 (2007); Fantini, Trans. AMS 370 (2018); Jonsson–Mustaţă, Ann. Inst. Fourier 62 (2012); Boucksom–Favre–Jonsson, J. Algebraic Geom. 25 (2016); Mustaţă–Nicaise, Algebraic Geometry 2 (2015); Boucksom–Jonsson, Ann. Fac. Sci. Toulouse 31 (2022); venues verified by Crossref, Th from its first page.
 
 ## Not verifiable
 
-- ZS2 Chapter VI §17: settled as uncertified (paywalled). It is cited only in the scope paragraph and was not read.
+- Elaboration at main's pins (Mathlib `9a422c5b`, Tau Ceti `f98bd9c3`): only the branch's pins (`1b1ccf4b`, `2fd255d9`) were elaborated. The worktree's package link no longer resolves, so the one-tactic probe was decided by reading the definitions.
+- ZS2 Chapter VI §17 is uncertified and cited only in the scope paragraph; it was not read.
 
-Automatic checks set aside as false positives: no automatic check failed on this head (the text scanners, the check that every supplier comes earlier in the merge order, and the build of the Lean file all passed), so none was set aside. Two leads from the review tools were set aside. The lookup of cross-roadmap citations and backticked names reported two names as declared nowhere, but both are this roadmap's own declarations in `Suggested.lean` (`CentredSeminorm.absIdeal`, `FlagIdeal.exists_approx_eval`), so the lookup should also search the roadmap's own Lean file. The listing of elaborated signatures reported a declaration called `of`, which it read from the phrase "a theorem of LocalUniformization" in the module docstring, so it should skip docstrings.
+Automatic checks set aside as false positives: 31 of the section check's 33 hits, which say "no roadmap has that name" for IntegralClosureOfIdealsAndReductionsPartII, ConeComplexesAndSubdivisions and LocalUniformization. The branch's base predates their merge to main; run on main with this folder, the check finds every cited section of the three. Separately, the review tools' name lookup reported `CentredSeminorm.absIdeal` and `FlagIdeal.exists_approx_eval` as declared nowhere, although both are declared in this folder's `Suggested.lean`.
 
 ## Source issues
 
-- **Error** in Th at Proposition 1.10 (2), p. 399: the source says `i_X` is an isomorphism onto `X^an` exactly when the locally algebraic `X` is proper; it should be restricted to `X` of finite type, since for an infinite disjoint union of rational points `i_X` is an isomorphism; affects a stated result.
-- **Error** in Th at Définition et Proposition 4.4 (2), p. 444: the source says the incidence complex is independent of the total order up to canonical isomorphism; it should be said of its realization only: a chain of three components gives non-isomorphic simplicial sets for two orders; affects a stated result.
-- **Misprint** in BdFFU at Proposition 2.4 (b), p. 6 (arXiv v1): the source says the retraction does not decrease `ν(𝔞)`; it should be the reverse inequality `≤`, as the source's own proof shows; affects a stated result.
-- **Misprint** in BdFFU at the proof of Proposition 2.4, p. 6: the source says `ν ↦ ν(𝔞)` is convex on a face; it should be concave, as statement (a) and the minimum of affine functions give; affects nothing.
-- **Error** in BdFFU at §2.2, after Definition 2.2, p. 5: the source says `ν_w ∈ Val^N_X` exactly when `Σ w_j ord_{E_j}(N) = 1`, for any good resolution; it should be restricted to good resolutions with `I_N·𝒪` invertible: for `I_N = xy·(x, y)` and the identity, `ν_w(I_N) = w₁ + w₂ + min(w₁, w₂)`; affects a stated result.
-- **Gap** in JM at Remark 3.3, p. 20 (arXiv v3): the source says a regular `W` with a simple normal crossing divisor, birational over `X`, extends to a log-smooth pair; it should be restricted to `W → X` an isomorphism off `D_W`, which Remark 3.4 does not check; affects the proof.
-- **Error** in JM at Corollary 4.10, p. 27: the source says the pair can be chosen adapted to `v`; it should be stated without "adapted", which Definition 3.5 gives only for quasi-monomial `v` and the proof never uses; affects a stated result.
-- **Error** in JM at Remark 4.11, p. 27: the source says divisorial valuations are dense in `Val_X`; it should be restricted to `dim X ≥ 1` (and `D ≠ ∅` in Remark 3.9), since for `X = Spec ℚ` only the trivial valuation exists; affects a stated result.
-- **Misprint** in BFJ16 at the proof of Proposition 2.2, p. 10 (arXiv v2): the source says `φ_{mA} = log|𝔞|` and `φ_{D+mA} = log|𝔟|`; it should be `φ_{D+mA} = log|𝔞|` and `φ_{mA} = log|𝔟|`, given `𝔞 = π_*𝒪(D + mA)` and `𝔟 = π_*𝒪(mA)`; affects nothing.
-- **Gap** in BFJ16 at the proof of Proposition 2.2, p. 10: the source says the ideal of the closure of `c(x)` separates `x` and `y` when the centres differ; it should be the ideal of the centre whose closure omits the other, as both values are negative otherwise; affects the proof.
-- **Error** in HS at Theorem 6.8.3 (3), p. 140: the source says for Noetherian `R`, testing rank-one discrete valuation rings over each `R/P` suffices; it should be the Noetherian valuation rings, `κ(P)` included: for `R` a field, `I = 0`, `r = 1` no such ring exists; affects a stated result.
+- **Error** in Th at Proposition 1.10 (2), p. 399: the source says `i_X` is an isomorphism onto `X^an` exactly when the locally algebraic `X` is proper; it should be restricted to `X` of finite type, since an infinite disjoint union of rational points is a counterexample; affects a stated result.
+- **Error** in Th at Définition et Proposition 4.4 (2), p. 444: the source says the incidence simplicial set does not depend on the total order up to canonical isomorphism; it should say this of its realization only, since a chain of three components gives non-isomorphic simplicial sets; affects a stated result.
+- **Error** in BdFFU at Proposition 2.4 (b), p. 6: the source says the retraction does not decrease `ν(𝔞)`; it should be the reverse inequality, which its own proof (`ν(f) ≥ ν_w(f)`) gives; affects a stated result.
+- **Misprint** in BdFFU at the proof of Proposition 2.4, p. 6: the source says `ν(𝔞)` is convex on a face; it should say concave, as a minimum of affine functions and statement (a) give; affects nothing.
+- **Error** in BdFFU at §2.2, after Definition 2.2, p. 5: the source says `ν_w` is normalized exactly when `Σ w_j ord_{E_j}(N) = 1`, for every good resolution; it should assume `I_N·𝒪` invertible, since `I_N = xy·(x, y)` with the identity fails; affects a stated result.
+- **Gap** in JM at Remark 3.3, p. 20 (arXiv v3): the source extends `(W, D_W)` to a log-smooth pair assuming only `W` regular and birational over `X`; it should also assume `W → X` an isomorphism off `D_W`, without which `D` cannot contain the exceptional locus; affects the proof.
+- **Error** in JM at Corollary 4.10, p. 27 (arXiv v3): the source asks for a pair "adapted to `v`", which Definition 3.5 defines only for quasi-monomial `v`; it should drop that clause, which the proof never uses; affects a stated result.
+- **Error** in JM at Remark 4.11, p. 27 (arXiv v3): the source says divisorial valuations are dense in `Val_X`; it should require `dim X ≥ 1`, since for `X = Spec ℚ` only the trivial valuation exists; affects a stated result.
+- **Misprint** in BFJ16 at the proof of Proposition 2.2, p. 10: the source assigns `φ_{mA}` to `log|𝔞|` and `φ_{D+mA}` to `log|𝔟|`, with `𝔞` and `𝔟` the pushforwards of `𝒪(D + mA)` and `𝒪(mA)`; the two labels should be exchanged; affects nothing.
+- **Error** in HS at Theorem 6.8.3 (3), p. 140: the source says the rank-one discrete valuation rings over each `R/P` suffice for Noetherian `R`; it should admit `κ(P)` as well, since for `R` a field, `I = 0`, `r = 1` none exists; affects nothing.
 
 ## For the human reviewers
 
-- none
+- Should filed Layer 5 (e) (Thuillier's contraction and the homotopy types of punctured tubes and normalized links) and dF Proposition 5.1 stay out of this roadmap? The board's triage and design moved them to a proposed Part II because their proofs pass through Thuillier's toric skeleta. That move would need the filing changed; otherwise they are restored here (R01).
+- Every source's licence class is recorded as "Unknown" in the filing; all texts were read from arXiv, the journals' open copies or the authors' pages.
