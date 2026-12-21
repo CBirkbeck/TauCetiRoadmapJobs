@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RankTestsAndBlockApproximationPartII"
+
+[[source]]
+id = "OAI26TCD"
+locator_scheme = "theorem"
+locator = "Section 11 (pp. 52-56): Definition 11.1 and Lemma 11.2 (p. 53), Proposition 11.3 (p. 54), Definitions 11.4-11.5 and Lemma 11.6 (p. 55)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-21T01:19:36Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["Scope"]
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0), the publisher's own repository; the printed page numbers equal the PDF positions. Used only for the comparison paragraph of the Scope (the library's extraction theorem against the manuscript's Section 11). The labels of build/main.tex are not the printed statement numbers: cite the printed numbers and pages, never lines of main.tex."
+
+[[source]]
+id = "OAI26lib"
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests at commit 25d68c0: Codes.lean, CodeHom.lean, Extraction (Corner, Taper, Strips, Frame, Near, Extension, Sum, Proof); Approx.lean and MatrixTuples/Base.lean for the notions of RankTestsAndBlockApproximation used here; consumer folder JetCompression and Assembly/TateSurface.lean located only; cited by file and declaration name"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Proof.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Proof.lean"
+fetched_at = "2026-12-21T01:19:42Z"
+sha256 = "2d8f76f858b4f15242e9111a6046924eef17d6f5499a1b2ac9dcd8c4c11dee8e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["X1", "X2", "X3", "X4", "X5", "X6", "X7", "X8", "X9", "X10", "X11", "X12", "X13"]
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+version_note = "Machine-written Lean 4 development, unrefereed, read as text only (nothing built): repository openai/math at commit 25d68c0 (2026-12-20), lean/LICENSE Apache-2.0. Fetched file: AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Proof.lean; the other modules cited are read through the sources service at the same commit as raw files. The ten files restated here contain no sorry and no axiom. Cite modules by file and declaration name, never by line."
