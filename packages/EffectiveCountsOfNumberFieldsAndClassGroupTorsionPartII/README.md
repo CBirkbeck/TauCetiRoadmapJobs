@@ -38,7 +38,7 @@ The layers below continue the base's numbering, Layers 1–6, in build order.
 - **Generality.** Layer 7 holds over every pair of number fields k ⊆ F of relative degree at most d, at every place. The counts of Layers 11–13 hold for every algebraically closed field A of characteristic 0, and those of Sections 11.1 and 11.2 for every growth scale; the forms for the scale σ_X of the base are their instances.
 - **Sources.** LSABC26 is a Lean development at a fixed commit. It is cited by the path of a file below its folder src/ (Statements.lean at its root) and the name of a declaration in that file. Its definitions are hand-made and it has not been refereed; it is cited for definitions, statements and proof routes, and the statements here are self-contained.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of other roadmaps and earlier sections of this one. This roadmap plans no proof of 𝒮.
-- **Formal statements.** `Suggested.lean` states the headline theorems 9.1 (`exists_isRelativeMinimum_adjoin_eq_top_absLogHeight_le`), 10.1 (`log_rootDiscr_le_of_isUnramifiedIn_of_not_mem`), 11.3 (`finite_and_ncard_fieldsUnramifiedOutside_le`), 12.3 (`card_pow_eq_one_classGroup_le_pow_mul_ncard`), 13.2 (`finite_and_ncard_embeddedFields_discr_eq_le`), 13.4 (`finite_and_ncard_satisfiesIndexCondition_le`) and 13.5 (`card_pow_eq_one_classGroup_le_fieldCountConstant`), with relative minima as `IsRelativeMinimum` (8.1); the conditional ones take 𝒮 as the hypothesis `ShortTangentStatement`. A roadmap's Lean file imports no other roadmap's, so the file repeats, with the same values, the definitions of the base that these statements need: `ShortTangentStatement` with `placeOrd` (at a prime, Tau Ceti's `Valuation.ord` of the valuation at the prime), `placeStep`, `placeAbs` (at a prime, Tau Ceti's `NumberField.FinitePlace.relativeAbsValue` over ℚ), `HasSizeOver`, `IsRelationOfSize`, `tangentSpaceOfRelations`, `HasRelationOfDegreeHeight`, `logTangentNorm`, `IsShortAt` and `HasShortFamily`; and it writes the counted objects of the base as `embeddedFields` (embedded fields of degree at most d), `fieldsUnramifiedOutside` (the sets U(d, m)), `embeddedDiscr` (the discriminant of an embedded field), `embeddingIndex` (the index ind(K, γ), as [K:ℚ] minus the number of orbits on Hom(K, A)), `SatisfiesIndexCondition` (the condition Ind(a)) and `fieldCountConstant` (the constant A(d, n), with B(d, l, n) = A(d·l + 1, n)). The other targets, among them the consequences 13.1, 13.3 and 13.6 and the steps of Layers 7 and 8, their API and the Checks are stated in this README only.
+- **Formal statements.** `Suggested.lean` states the headline theorems of the Summary, 9.1 (`exists_isRelativeMinimum_adjoin_eq_top_absLogHeight_le`), 11.3 (`finite_and_ncard_fieldsUnramifiedOutside_le`), 12.3 (`card_pow_eq_one_classGroup_le_pow_mul_ncard`), 13.4 (`finite_and_ncard_satisfiesIndexCondition_le`) and 13.5 (`card_pow_eq_one_classGroup_le_fieldCountConstant`), and two further end theorems, the discriminant bound 10.1 (`log_rootDiscr_le_of_isUnramifiedIn_of_not_mem`) and the count 13.2 (`finite_and_ncard_embeddedFields_discr_eq_le`) of fields of a given discriminant, with relative minima as `IsRelativeMinimum` (8.1); the conditional ones take 𝒮 as the hypothesis `ShortTangentStatement`. A roadmap's Lean file imports no other roadmap's, so the file repeats, with the same values, the definitions of the base that these statements need: `ShortTangentStatement` with `placeOrd` (at a prime, Tau Ceti's `Valuation.ord` of the valuation at the prime), `placeStep`, `placeAbs` (at a prime, Tau Ceti's `NumberField.FinitePlace.relativeAbsValue` over ℚ), `HasSizeOver`, `IsRelationOfSize`, `tangentSpaceOfRelations`, `HasRelationOfDegreeHeight`, `logTangentNorm`, `IsShortAt` and `HasShortFamily`; and it writes the counted objects of the base as `embeddedFields` (embedded fields of degree at most d), `fieldsUnramifiedOutside` (the sets U(d, m)), `embeddedDiscr` (the discriminant of an embedded field), `embeddingIndex` (the index ind(K, γ), as [K:ℚ] minus the number of orbits on Hom(K, A)), `SatisfiesIndexCondition` (the condition Ind(a)) and `fieldCountConstant` (the constant A(d, n), with B(d, l, n) = A(d·l + 1, n)). 13.2 follows from 11.3 in a few lines, as a field with abs(disc K) = D is unramified outside D, and is stated for itself, the number of fields sharing one discriminant being a question of its own. The other targets, among them the consequences 13.1 (11.3 read through the primes dividing the discriminant), 13.3 (13.4 at a = 1) and 13.6 (13.1–13.5 at an n with 1/n < ε), the steps of Layers 7 and 8, their API and the Checks, are stated in this README only.
 
 ## Layer 7: Derivative minors and the velocity of a root
 
@@ -80,12 +80,12 @@ Let F be a number field, w a place of F, c ∈ F and r a real number. For a ∈ 
 
 Route.
 
-- (i) [a]·[b] = ab + ϑ·c·(ord_w(a) + ord_w(b))·ab, and ord_w(ab) = ord_w(a) + ord_w(b) for a, b ≠ 0 (EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1); both sides are 0 when a or b is 0. At an infinite place ord_w = 0.
+- (i) [a]·[b] = ab + ϑ·c·(ord_w(a) + ord_w(b))·ab, and ord_w(ab) = ord_w(a) + ord_w(b) for a, b ≠ 0 (at a prime, Tau Ceti `Valuation.ord_mul`, the valuation at the prime vanishing only at 0); both sides are 0 when a or b is 0. At an infinite place ord_w = 0.
 - (ii) Take a = 0.
 - (iii) At a prime arch_w = 0. At an infinite place apply the definition to a/n, for which [a/n]_c = a/n.
 - (iv) For "only if" take a = 1/s: vel([1/s]_c·(s + ϑ·s′)) = s′/s − c·ord_w(s). For "if", r ≥ 0, and for a ≠ 0 with |a·s|_w ≤ 1 write vel([a]_c·(s + ϑ·s′)) = as·(s′/s − c·ord_w(s)) + as·c·ord_w(as). The first term has absolute value at most r. The second is 0 at an infinite place or when |as|_w = 1; otherwise w is a prime, |as|_w ≤ exp(−step_w) (the nonzero values of |·|_w form the group exp(step_w·ℤ), EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1) and |ord_w(as)|_w ≤ 1, so it has absolute value at most exp(−step_w)·|c|_w ≤ r; the ultrametric inequality ends the proof. For {ϑ·s′} every a is allowed, and |a·s′|_w ≤ r for all a forces s′ = 0.
 
-*Needs:* EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1; Mathlib `DualNumber`, `TrivSqZeroExt.fst`, `TrivSqZeroExt.snd`, `IsNonarchimedean`.
+*Needs:* EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1; Mathlib `DualNumber`, `TrivSqZeroExt.fst`, `TrivSqZeroExt.snd`, `IsNonarchimedean`; Tau Ceti `Valuation.ord_mul`.
 
 **Checks.**
 
@@ -130,8 +130,8 @@ Route.
 
 **Checks.**
 
-- Over a one-element set S = {y} the elements of size 0 are −1, 0 and 1, three values within the bound 2^((0+2)·1) = 4 of (iii).
-- The rule (i) cannot keep the size: 1 + 1 = 2 has size 1 and not size 0, since 2 > 2^0.
+- In R = ℤ[y], over the one-element set S = {y}, the elements of size 0 are −1, 0 and 1, three values within the bound 2^((0+2)·1) = 4 of (iii).
+- The rule (i) cannot keep the size: in R = ℤ, over S = ∅, 1 + 1 = 2 has size 1 and not size 0, since 2 > 2^0. In a ring of characteristic 2 or 3, 2 equals 0 or −1 and has size 0.
 
 ### 7.5 Slow rows from slow maximal minors
 
@@ -305,11 +305,11 @@ Route. This roadmap's; the source bounds the two heights through its own calculu
 
 ### Examples
 
-- For d = 2, k = ℚ and x = √2, the derivative minors include z_(a_0) = −2, z_(a_1) = 0 and z_(a_2) = 1, and δ(√2, u) = −2·(u_(a_0) + √2·u_(a_1))/√2 for u ∈ 𝒯_(g_2)(z) (u_(a_2) = 0). At the infinite places of ℚ(√2), 7.12(i) bounds abs(δ/√2) by exp(G_2)·r whenever every abs(u_f/z_f) ≤ r.
+- For d = 2, k = ℚ and x = √2, the derivative minors include z_(a_0) = −2, z_(a_1) = 0 and z_(a_2) = 1, and δ(√2, u) = −2·(u_(a_0) + √2·u_(a_1))/√2 for u ∈ 𝒯_(g_2)(z) (u_(a_2) = 0). At the infinite places of ℚ(√2), 7.12(i) bounds abs(δ/√2) by exp(G_2)·r whenever every abs(u_f/z_f) ≤ r. Here the bound holds trivially: X_(a_0) + 2 is a relation of z of size 2 and z_(a_1) = 0, so u_(a_0) = u_(a_1) = 0 (§2.3 of the base) and δ(√2, u) = 0. Over k = ℚ a coordinate u_(a_i) can be nonzero only if μ_i = p/q in lowest terms has abs(p) + abs(q) > 2^(g_d), as q·X_(a_i) − p is a relation of z of degree 1 whose coefficients add up to abs(p) + abs(q): the arithmetic derivation sees only coefficients of very large height.
 
 ### Dependencies
 
-7.1 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2; 7.2 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1; 7.3 needs §7.2; 7.4 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2; 7.5 needs §7.2; 7.6 needs §§7.2, 7.3 and 7.5; 7.7 needs §7.4; 7.8 needs §§7.2, 7.4 and 7.7; 7.9 needs §§7.2, 7.3, 7.4, 7.6 and 7.8; 7.10 needs §§7.2 and 7.3; 7.11 needs §§7.1–7.4, 7.9 and 7.10 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.1, 2.2 and 2.3; 7.12 needs §§7.1 and 7.11 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.3; 7.13 needs §7.1 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.2 and 2.3; 7.14 needs §7.1 with Tau Ceti.
+7.1 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2; 7.2 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.1 with Tau Ceti; 7.3 needs §7.2; 7.4 needs EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2; 7.5 needs §7.2; 7.6 needs §§7.2, 7.3 and 7.5; 7.7 needs §7.4; 7.8 needs §§7.2, 7.4 and 7.7; 7.9 needs §§7.2, 7.3, 7.4, 7.6 and 7.8; 7.10 needs §§7.2 and 7.3; 7.11 needs §§7.1–7.4, 7.9 and 7.10 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.1, 2.2 and 2.3; 7.12 needs §§7.1 and 7.11 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.3; 7.13 needs §7.1 with EffectiveCountsOfNumberFieldsAndClassGroupTorsion §§2.2 and 2.3; 7.14 needs §7.1 with Tau Ceti.
 
 ## Layer 8: Relative minima and the rigidity of their points of derivative minors
 
@@ -723,7 +723,7 @@ Lean: `card_pow_eq_one_classGroup_le_fieldCountConstant`, with B(d, l, n) writte
 **Checks.**
 
 - l = 1: #Cl(K)[1] = 1 ≤ B(d, 1, n)·abs(disc K)^(1/n).
-- Imaginary quadratic data, from reduced binary quadratic forms (ImaginaryQuadraticClassNumber §1.3): #Cl(K)[2] = 2^(t−1), t the number of primes dividing disc K, with the values 2, 4, 8, 16 first at disc K = −15, −84, −420, −5460; #Cl(K)[3] is 3 at −23 and 9 at −3299, where Cl(K) ≅ ℤ/3 × ℤ/9 of order 27; the class number is 1 exactly at −3, −4, −7, −8, −11, −19, −43, −67, −163. The bound asserts B(2, l, n)·abs(disc K)^(1/n), with (n+1)^(2^2025) on top for l = 2 and (n+1)^(2^2209) for l = 3; the class-number bound √(abs D)·(1 + log abs D)/π of ImaginaryQuadraticClassNumber §2.3, stated for D ≠ −3, −4, is smaller at each of these fields where it is stated. These data are no evidence for 𝒮.
+- Imaginary quadratic data: #Cl(K)[2] = 2^(t−1), t the number of primes dividing disc K (Tau Ceti `TauCeti.Multiquadratic.natCard_classGroup_sq_eq_one_eq_two_pow`), with the values 2, 4, 8, 16 first at disc K = −15, −84, −420, −5460; from reduced binary quadratic forms (ImaginaryQuadraticClassNumber §1.3), #Cl(K)[3] is 3 at −23 and 9 at −3299, where Cl(K) ≅ ℤ/3 × ℤ/9 of order 27; the class number is 1 exactly at −3, −4, −7, −8, −11, −19, −43, −67, −163 (ImaginaryQuadraticClassNumber §3.6). The bound asserts B(2, l, n)·abs(disc K)^(1/n), with (n+1)^(2^2025) on top for l = 2 and (n+1)^(2^2209) for l = 3; the class-number bound √(abs D)·(1 + log abs D)/π of ImaginaryQuadraticClassNumber §2.3, stated for D ≠ −3, −4, is smaller at each of these fields where it is stated. These data are no evidence for 𝒮.
 
 ### 13.6 (a′)–(e′) The forms with an arbitrary exponent
 
@@ -766,7 +766,7 @@ This roadmap owns:
 - derivative minors, minor sets and admissible minor sets, the arithmetic derivation, and its bounds, vanishing and heights (7.1, 7.11–7.14);
 - dual numbers with the rescaling [a]_c, slow sets, slow evaluations of polynomial families, and the lemmas on slow minors, few sums, slow integer families and the velocity of a simple root (7.2, 7.3, 7.5–7.10);
 - relative minima, the point of derivative minors, its integrality, rigidity and count (8.1–8.4), and the generating relative minimum of small height (9.1);
-- the root-discriminant bound for extensions unramified outside a finite set, the ramification of extensions by an l-th root (10.2, a kept variant of Tau Ceti's statement for a radicand that is a unit at v, and of the case of S-units that ArithmeticGaloisDuality §R02.3.1 states: it allows an order at v divisible by l and adds the form over ℚ), and the bound 2^([L:k]) for intermediate fields (10.1–10.3);
+- the root-discriminant bound for extensions unramified outside a finite set, the ramification of extensions by an l-th root (10.2, a variant of Tau Ceti's statement for a radicand that is a unit at v, and of the case of S-units that ArithmeticGaloisDuality §R02.3.1 states: it allows an order at v divisible by l and adds the form over ℚ), and the bound 2^([L:k]) for intermediate fields (10.1–10.3);
 - the counts of fields unramified outside m for every growth scale and with the constant written out (11.1–11.4), the deductions (12.1–12.3), and the ten statements (13.1–13.6).
 
 The further rules for sizes of 7.4 belong with the sizes of EffectiveCountsOfNumberFieldsAndClassGroupTorsion §2.2, and are planned here in a section of their own.
@@ -803,7 +803,7 @@ It does not plan the proof of 𝒮, nor the development's further statements on 
 - Discriminants and differents: `TauCeti.NumberField.rootDiscr_eq_mul_rpow_absNorm_differentIdeal` (TauCeti/NumberTheory/NumberField/Discriminant/Tower.lean), `IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span` (TauCeti/NumberTheory/NumberField/LocalGlobal/Different/Wild.lean).
 - Radical extensions: `TauCeti.NumberField.isUnramifiedIn_adjoin_simple_of_pow_eq_of_valuation_eq_one` (TauCeti/NumberTheory/NumberField/Kummer/Ramification.lean): for x in a field containing the number field K with x^n = a ∈ K, a finite place v of K with n ∉ v and v(a) = 1 is unramified in K(x).
 - `AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed` (TauCeti/FieldTheory/IsAlgClosed/Automorphism.lean); `Nat.tower` and `Nat.monotone_tower` (TauCeti/Data/Nat/Tower.lean).
-- `TauCeti.GlobalNumberFields.Place` (TauCeti/NumberTheory/NumberField/Global/Places/Basic.lean), the places on which the repeated definitions of the base in `Suggested.lean` are built; `NumberField.FinitePlace.relativeAbsValue` (TauCeti/NumberTheory/NumberField/PlacesOver/Relative.lean), the root of a finite place of exponent its local degree e·f over a subfield, which over ℚ is the step-normalised absolute value at a prime: p^(−ord_w(x)/e(w | p)); `Valuation.ord` (TauCeti/RingTheory/Valuation/Discrete/Order.lean), the order −log v(x) of a ℤ-valued discrete valuation v, with the value 0 where v vanishes, which applied to Mathlib's valuation at a prime is the order ord_w of the repeated definitions.
+- `TauCeti.GlobalNumberFields.Place` (TauCeti/NumberTheory/NumberField/Global/Places/Basic.lean), the places on which the repeated definitions of the base in `Suggested.lean` are built; `NumberField.FinitePlace.relativeAbsValue` (TauCeti/NumberTheory/NumberField/PlacesOver/Relative.lean), the root of a finite place of exponent its local degree e·f over a subfield, which over ℚ is the step-normalised absolute value at a prime: p^(−ord_w(x)/e(w | p)); `Valuation.ord` (TauCeti/RingTheory/Valuation/Discrete/Order.lean), the order −log v(x) of a ℤ-valued discrete valuation v, with the value 0 where v vanishes, which applied to Mathlib's valuation at a prime is the order ord_w of the repeated definitions; `Valuation.ord_mul` (the same file), its additivity ord(f·g) = ord(f) + ord(g) where v(f) and v(g) are nonzero, used in 7.2(i).
 
 ### From TauCetiRoadmap.EffectiveCountsOfNumberFieldsAndClassGroupTorsion
 
@@ -825,11 +825,12 @@ It does not plan the proof of 𝒮, nor the development's further statements on 
 
 ### From TauCetiRoadmap.ArithmeticGaloisDuality
 
-- §R02.3.1: the convention that an extension is unramified outside a set S of primes when Mathlib's `Algebra.IsUnramifiedIn` holds at every prime outside S, used in Layer 10 for extensions L/K. The same section states that an n-th root of an S-unit generates an extension unramified outside S and the places dividing n; 10.2 differs from that statement as it differs from Tau Ceti's declaration on radicals of v-units, allowing an order at v divisible by l, and adds the form over ℚ.
+- §R02.3.1: the convention that an extension is unramified outside a set S of primes when Mathlib's `Algebra.IsUnramifiedIn` holds at every prime outside S, with which the notion of Layer 10 for extensions L/K agrees; it is cited for comparison only, as Layer 10 writes that notion directly with Mathlib's predicate and uses nothing of the section. The same section states that an n-th root of an S-unit generates an extension unramified outside S and the places dividing n; 10.2 differs from that statement as it differs from Tau Ceti's declaration on radicals of v-units, allowing an order at v divisible by l, and adds the form over ℚ.
 
 ### Used in Checks only
 
-- ArithmeticStatisticsPartV §3.3, the count of quadratic fields by fundamental discriminants; ImaginaryQuadraticClassNumber §1.3, forms and ideal classes, and §2.3, the bound for class numbers of imaginary quadratic fields.
+- ArithmeticStatisticsPartV §3.3, the count of quadratic fields by fundamental discriminants; ImaginaryQuadraticClassNumber §1.3, forms and ideal classes, §2.3, the bound for class numbers of imaginary quadratic fields, and §3.6, the imaginary quadratic fields of class number one.
+- Tau Ceti `TauCeti.Multiquadratic.natCard_classGroup_sq_eq_one_eq_two_pow` (TauCeti/NumberTheory/Multiquadratic/Quadratic/AmbiguousClassNumber.lean): for K = ℚ(√d) with d < 0 squarefree, exactly 2^(t−1) classes c of K have c² = 1, t the number of primes ramified in K.
 
 ## References
 

@@ -26,7 +26,8 @@ unramified outside `m`, the discriminant of an embedded field, the index of an a
 the embeddings and Malle's condition `Ind(a)`, the constant `A(d, n)`). Relative minima are this
 roadmap's own definition.
 
-The headline theorems, in README order:
+The headline theorems, in README order: those of the README's Summary (README 9.1, 11.3, 12.3,
+13.4 and 13.5) and two further end theorems (README 10.1 and 13.2).
 
 * a relative minimum of small height generates a number field over any subfield that separates an
   infinite place from its conjugate (README 9.1);
@@ -38,10 +39,13 @@ The headline theorems, in README order:
 * given `𝒮`, the counts of fields of given discriminant (README 13.2), Malle's upper bound with
   an explicit constant (README 13.4) and the bound for class-group torsion (README 13.5).
 
-Every headline is statable at the pins. The other statements of Layer 13 (README 13.1, 13.3 and
-13.6) follow from these in a line each, and the results of Layers 7 and 8 (admissible sets of
-derivative minors, the rigidity of points of derivative minors) are steps toward 11.3; they are
-stated in the README only.
+Every headline is statable at the pins. README 13.2 follows from 11.3 in a few lines (a field
+with `|disc K| = D` is unramified outside `D`) and is stated for itself, the number of fields
+sharing one discriminant being a question of its own. The other statements of Layer 13 follow
+from these in a line each (README 13.1 is 11.3 read through the primes dividing the
+discriminant, 13.3 is 13.4 at `a = 1`, and 13.6 is 13.1–13.5 at an `n` with `1 / n < ε`), and
+the results of Layers 7 and 8 (admissible sets of derivative minors, the rigidity of points of
+derivative minors) are steps toward 11.3; they are stated in the README only.
 -/
 
 @[expose] public section
@@ -266,8 +270,8 @@ theorem finite_and_ncard_fieldsUnramifiedOutside_le (hS : ShortTangentStatement)
         fieldCountConstant d n * (m : ℝ) ^ ((1 : ℝ) / n) := by
   sorry
 
-/-! ## Layer 12: From fields unramified outside m to discriminants, the index condition and
-class-group torsion -/
+/-! ## Layer 12: From fields unramified outside m to discriminants, the index condition
+and class-group torsion -/
 
 /-- README 12.3: **class-group torsion from fields unramified outside `m`.** Let `A` be an
 algebraically closed field of characteristic `0`, `K` a number field and `l ≥ 1`. Then the
