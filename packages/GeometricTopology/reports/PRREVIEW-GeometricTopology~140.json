@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~140",
+  "head": "23030592aaa164b8fbe261dda09ad3d48deaaa18",
+  "pr": 7660,
+  "folder": "GeometricTopology",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 17 changed lines since 8c9484b. Checked the added §1.7.1a (surface disc test): its statement against the classification (χ = 2 − 2p − q − r forces the disc; the connected-boundary hypothesis is redundant, C01), its Checks and dunce-hat remark, its Needs citations §§1.7, 1.7.1, 11.2.1, 11.3 within the roadmap, and a Lean probe of the statement at the pins (elaborates on native carriers). Locators behind the cited sections checked: Hatcher torus trick §1, Manolescu §2; Dorn–Douglas searched for the description's claim (question to the author). Duplication: no owner in Mathlib, Tau Ceti at the pin, main or open heads. Record: 0 lines deleted, no layer or item removed. Automatic checks re-run: dependency check 0 problems, section check 0 findings, gate clean but for the pull request's own AlgebraicTopology folder, Suggested.lean elaborates with sorry warnings only. Seeded sample outside the change not checked (review of the change).",
+  "text": "46e9ca50047cf164",
+  "supplier_gaps": "add"
+ }
+}
