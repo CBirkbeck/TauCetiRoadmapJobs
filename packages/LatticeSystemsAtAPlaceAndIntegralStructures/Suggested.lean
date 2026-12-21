@@ -37,12 +37,12 @@ Every headline theorem of the README is stated here:
 Conventions of the formal statements:
 
 * The definitions of DimensionModulesAndDefinableSubspaces that the statements use are restated
-  with identical bodies in this roadmap's namespace: `matrixAct`, `CalculusData`,
-  `CalculusData.IsSubmoduleCalculus`, `CalculusData.objDist`, `CalculusData.IsComplete`,
-  `CalculusData.IsStrict`, `CalculusData.IsLeastObject`, `CalculusData.IsGreatestObject`,
-  `CalculusData.IsDimensionModule` and `CalculusData.IsBox`; its exact maps (README 7.3 there)
-  are the predicate `CalculusData.IsExactMap`, with the body of
-  DimensionModulesAndDefinableSubspacesPartII.
+  in this roadmap's namespace with the bodies its companion Lean file gives them: `matrixAct`,
+  `CalculusData`, `CalculusData.IsSubmoduleCalculus`, `CalculusData.objDist`,
+  `CalculusData.IsComplete`, `CalculusData.IsStrict`, `CalculusData.IsLeastObject`,
+  `CalculusData.IsGreatestObject`, `CalculusData.IsDimensionModule` and `CalculusData.IsBox`.
+  The predicate `CalculusData.IsExactMap` states the two conditions of its exact maps
+  (README 7.3 there).
 * The balls `B_φ(ι) = (π^φ o)^ι` are passed as a family `B` with the box property
   (`CalculusData.IsBallFamily`). Boxes exist and are unique in a strict calculus
   (DimensionModulesAndDefinableSubspaces 1.3 and 3.2(a)), so this hypothesis fixes `B`.
@@ -194,8 +194,7 @@ def IsBox {R : Type u} [CommRing R] (C : CalculusData.{u, w} R) {ι : Type} [Fin
     (Matrix.of fun (_ : Unit) (i' : ι) => if i' = i then (1 : R) else 0) ∈ C.homSet P (U i)
 
 /-- DimensionModulesAndDefinableSubspaces 7.3: an exact map between calculi over the same ring
-keeps differences of values in each arity and commutes with every relative preimage. Restated
-with the body of DimensionModulesAndDefinableSubspacesPartII. -/
+keeps differences of values in each arity and commutes with every relative preimage. -/
 def IsExactMap {R : Type u} [CommRing R] (M : CalculusData.{u, w} R)
     (N : CalculusData.{u, w'} R) (φ : (ι : Type) → [Fintype ι] → M.Object ι → N.Object ι) :
     Prop :=
@@ -592,10 +591,10 @@ def saturatedLattice {K F R : Type*} [Field K] [Field F] [CommRing R] [Algebra K
 
 /-- README 6.5(a), (b): let `R` be a discrete valuation ring with fraction field `F` and
 uniformiser `ϖ`, `K → F` a field map, and `O` a ring with maps `O → K` and `O → R` whose composites
-to `F` agree; let `o = R^d ⊆ F^d`. The normalised field calculus `M` of `K^d` is a dimension module
-over `K`, and the saturated lattices `lat(S, n) = Λ(S) + ϖ^n·o^ι` form an integral structure of
-`M` in `P(F^d, R^d)` over `O`, in which every matrix `t` over `O` has eventually constant truncated
-index `idx(Λ(tS), t·Λ(S))/d`. -/
+to `F` agree; let `o = R^d ⊆ F^d`. The saturated lattices `lat(S, n) = Λ(S) + ϖ^n·o^ι` form an
+integral structure of the normalised field calculus `M` of `K^d`, a dimension module over `K`
+(DimensionModulesAndDefinableSubspaces 6.1, Checks), in `P(F^d, R^d)` over `O`, in which every
+matrix `t` over `O` has eventually constant truncated index `idx(Λ(tS), t·Λ(S))/d`. -/
 theorem exists_isIntegralStructure_saturatedLattice {O K F R : Type*} [CommRing O] [Field K]
     [Field F] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Algebra R F]
     [IsFractionRing R F] [Algebra O K] [Algebra O R] [Algebra K F] [Algebra O F]
@@ -603,7 +602,6 @@ theorem exists_isIntegralStructure_saturatedLattice {O K F R : Type*} [CommRing 
     (o : Submodule R (Fin d → F)) [o.IsFullLattice F]
     (ho : o = Submodule.span R (Set.range (Pi.basisFun F (Fin d)))) (ϖ : Fˣ)
     (hϖ : ∃ w : R, Irreducible w ∧ algebraMap R F w = ϖ) :
-    (normalisedFieldCalculus K (Fin d → K)).IsDimensionModule ∧
     ∃ lat : (ι : Type) → [Fintype ι] → [DecidableEq ι] →
         (normalisedFieldCalculus K (Fin d → K)).Object ι → ℕ →
           (fullLatticeCalculus F o).Object ι,

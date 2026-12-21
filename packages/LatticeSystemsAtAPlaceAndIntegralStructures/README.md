@@ -32,7 +32,7 @@ DimensionModulesAndDefinableSubspaces supplies strict calculi, dimension modules
 - **Sources.** LSABC26 locates the statements, by file under its folder src/New/Foundations/Place at commit 6b1a33c and by declaration: Basic.lean, Ray.lean, GenericFibre.lean and IntegralStructure.lean. Its names place module, twist, layer and generic fibre are not used here, and no declaration name of the companion Lean file is one of its declaration names. The statements here are self-contained. Where no source states a result, the section says so.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of DimensionModulesAndDefinableSubspaces and ContinuousRankLatticesAndFiltrationsPartIII, and earlier sections.
 - **Formal statements.** The companion Lean file states the headline theorems: the lattice system of a discrete valuation ring (1.2), limit rays and their universal property (3.3), the module of rays as a dimension module with dimension as a growth rate (4.1, 4.2), the truncated index (5.2), conditions on images and on kernels (5.3), the rays of a discrete valuation ring (6.4) and the integral structure of saturated lattices (6.5). Each declaration is named at its section below.
-  - The definitions of DimensionModulesAndDefinableSubspaces that the statements use are restated with identical bodies: `matrixAct`, `CalculusData`, `CalculusData.IsSubmoduleCalculus`, `CalculusData.objDist`, `CalculusData.IsComplete`, `CalculusData.IsStrict`, `CalculusData.IsLeastObject`, `CalculusData.IsGreatestObject`, `CalculusData.IsDimensionModule` and `CalculusData.IsBox`; its exact maps are the predicate `CalculusData.IsExactMap`.
+  - The definitions of DimensionModulesAndDefinableSubspaces that the statements use are restated with the bodies its companion Lean file gives them: `matrixAct`, `CalculusData`, `CalculusData.IsSubmoduleCalculus`, `CalculusData.objDist`, `CalculusData.IsComplete`, `CalculusData.IsStrict`, `CalculusData.IsLeastObject`, `CalculusData.IsGreatestObject`, `CalculusData.IsDimensionModule` and `CalculusData.IsBox`. The predicate `CalculusData.IsExactMap` states the two conditions of the exact maps of DimensionModulesAndDefinableSubspaces §7.3: equal differences of values and commuting with every relative preimage.
   - The balls are passed to the statements as a family with the box property (`CalculusData.IsBallFamily`). Boxes exist and are unique in a strict calculus (DimensionModulesAndDefinableSubspaces §§1.3 and 3.2), so this hypothesis fixes the family.
   - Rays and limit rays are stated through their characterising properties, never through a choice of limit. The module of rays is stated in existence form: a calculus with a bijection from its objects onto the rays of each arity, carrying the hom-sets, operations and values of 4.1.
   - An integral structure is stated through its lattices lat(S, n), and the image tS in M through a least subspace of M. The index lives in [0, ∞]; the statements use the truncated indices, which are real.
@@ -599,21 +599,21 @@ Route: 6.3, then 6.2 for Ô. For Φ∘Ψ: W ∩ o^ι is a direct summand of o^ι
 
 ### 6.5 Integral structures from saturated lattices
 
-Let R be a discrete valuation ring with fraction field F, uniformiser ϖ and normalised valuation v, K a field with a ring map K → F, and O a commutative ring with ring maps O → K and O → R whose composites to F agree. Let M be the normalised field calculus of K^d over K (the Conventions of DimensionModulesAndDefinableSubspaces), and P = P(F^d, R^d) over R (1.2). For a K-subspace S of (K^d)^ι, write F·S for its F-span in (F^d)^ι, Λ(S) = F·S ∩ R^(dι), and lat(S, n) = Λ(S) + ϖ^n·R^(dι). Lean: `normalisedFieldCalculus` for M, `saturatedLattice` for Λ, and `exists_isIntegralStructure_saturatedLattice` for (a) and (b), with the truncated index equal to idx(Λ(tS), t·Λ(S))/d for n large. Prove:
+Let R be a discrete valuation ring with fraction field F, uniformiser ϖ and normalised valuation v, K a field with a ring map K → F, and O a commutative ring with ring maps O → K and O → R whose composites to F agree. Let M be the normalised field calculus of K^d over K (the Conventions of DimensionModulesAndDefinableSubspaces), a dimension module over K (DimensionModulesAndDefinableSubspaces §6.1, Checks), and P = P(F^d, R^d) over R (1.2). For a K-subspace S of (K^d)^ι, write F·S for its F-span in (F^d)^ι, Λ(S) = F·S ∩ R^(dι), and lat(S, n) = Λ(S) + ϖ^n·R^(dι). Lean: `normalisedFieldCalculus` for M, `saturatedLattice` for Λ, and `exists_isIntegralStructure_saturatedLattice` for (a) and (b), with the truncated index equal to idx(Λ(tS), t·Λ(S))/d for n large. Prove:
 
-- (a) M is a dimension module over K (DimensionModulesAndDefinableSubspaces §6.1), and L(S) = (lat(S, n))_n = Ψ(F·S) (6.1) is an integral structure of M in P over O.
+- (a) L(S) = (lat(S, n))_n = Ψ(F·S) (6.1) is an integral structure of M in P over O.
 - (b) i_n(t, S) = length_R(Λ(tS)/(t·Λ(S) + ϖ^n·Λ(tS)))/d. Every matrix t over O has finite index on every S: i(t, S) = idx(Λ(tS), t·Λ(S))/d, attained for n large.
 - (c) For d = 1, ι = κ = 1, S = K and t = (a) with a of nonzero image in K: i_n = min(v(a), n) and i = v(a). For a square t whose determinant has nonzero image in K, and S = ⊤: i(t, ⊤) = v(det t). Here v is read on the images of a and det t in F.
 - (d) For g ∈ GL_d(K) whose image in GL_d(F) lies in GL_d(R), acting on each coordinate, L is equivariant for the exact map S ↦ g·S of M and the symmetry of P given by g.
 
 Route:
 
-- (a) M is a strict calculus: (P0)–(P5) hold for subspaces with dim/d, (P6) is the isomorphism A/(A ∩ t⁻¹B) ≅ (tA + B)/B, x ↦ tx (DimensionModulesAndDefinableSubspaces §1.1), and a subspace inside another of no larger dimension equals it (DimensionModulesAndDefinableSubspaces §2.1). (R1) holds with 0 and (K^d)^ι. (R2): values lie in (1/d)ℤ, so along a Cauchy sequence the distance between late terms is 0 and the sequence converges (DimensionModulesAndDefinableSubspaces §1.2). (R3) and (R4): dim 0 = 0 and dim (K^d)^ι/d = #ι. For L: if tS ⊆ T, then t·(F·S) ⊆ F·T, and t maps R^(dι) into R^(dκ). Ranks: rank Ψ(F·S) = dim_F(F·S)/d (6.1(a)) = dim_K S/d, since F ⊗_K S → F·S is injective.
+- (a) Each L(S) is a ray by 6.1(a). If tS ⊆ T, then t·(F·S) ⊆ F·T, and t maps R^(dι) into R^(dκ). Ranks: rank Ψ(F·S) = dim_F(F·S)/d (6.1(a)) = dim_K S/d, since F ⊗_K S → F·S is injective.
 - (b) Λ(tS) is saturated and contains t·Λ(S), which spans F·tS. By the modular law and saturation, Λ(tS) ∩ (t·Λ(S) + ϖ^n·R^(dκ)) = t·Λ(S) + ϖ^n·Λ(tS); then the definition and the values of 1.2. Some ϖ^N·Λ(tS) lies in t·Λ(S) (Tau Ceti `Submodule.IsFullLattice.exists_maximalIdeal_pow_smul_le`), and the length of Λ(tS)/t·Λ(S) is the length index.
 - (c) The image of a in K is a unit, so tS = S and Λ(tS) = R, while t·Λ(S) = aR with a read in R; its image in F is nonzero, as K → F is injective. For the second, t is invertible over K, so t⊤ = ⊤, Λ(⊤) = R^(dι), and t acts on (F^d)^ι with determinant (det t)^d (Tau Ceti `Submodule.lengthIndex_map_right_self_eq_log_ordFrac_det`).
 - (d) g(F·S ∩ R^(dι)) = g·F·S ∩ R^(dι), and the action of g on F^d is a symmetry (1.4, Checks).
 
-*Needs:* §§1.2, 1.4, 5.1, 5.2 and 6.1; DimensionModulesAndDefinableSubspaces 1.1; DimensionModulesAndDefinableSubspaces 1.2; DimensionModulesAndDefinableSubspaces 2.1; DimensionModulesAndDefinableSubspaces 6.1; DimensionModulesAndDefinableSubspaces 7.3; Tau Ceti `Submodule.IsFullLattice.exists_maximalIdeal_pow_smul_le`, `Submodule.lengthIndex_map_right_self_eq_log_ordFrac_det`.
+*Needs:* §§1.2, 1.4, 5.1, 5.2 and 6.1; DimensionModulesAndDefinableSubspaces 6.1; DimensionModulesAndDefinableSubspaces 7.3; Tau Ceti `Submodule.IsFullLattice.exists_maximalIdeal_pow_smul_le`, `Submodule.lengthIndex_map_right_self_eq_log_ordFrac_det`.
 
 **Checks.**
 
@@ -630,7 +630,7 @@ Rays of lines over ℤ_(p) and ℤ_p, and a ray of ℤ_(p) that comes from no ra
 
 ### Dependencies
 
-6.1 uses 1.2, 1.4, 3.1 and 4.1. 6.2 uses 3.1, 4.1, 6.1, DimensionModulesAndDefinableSubspaces 1.1 and DimensionModulesAndDefinableSubspaces 2.1. 6.3 uses 1.2, 2.1, 3.1, 4.1 and DimensionModulesAndDefinableSubspaces 1.1. 6.4 uses 6.1–6.3 and DimensionModulesAndDefinableSubspaces 7.3. 6.5 uses 1.2, 1.4, 5.1, 5.2, 6.1, DimensionModulesAndDefinableSubspaces 1.1, DimensionModulesAndDefinableSubspaces 1.2, DimensionModulesAndDefinableSubspaces 2.1, DimensionModulesAndDefinableSubspaces 6.1 and DimensionModulesAndDefinableSubspaces 7.3.
+6.1 uses 1.2, 1.4, 3.1 and 4.1. 6.2 uses 3.1, 4.1, 6.1, DimensionModulesAndDefinableSubspaces 1.1 and DimensionModulesAndDefinableSubspaces 2.1. 6.3 uses 1.2, 2.1, 3.1, 4.1 and DimensionModulesAndDefinableSubspaces 1.1. 6.4 uses 6.1–6.3 and DimensionModulesAndDefinableSubspaces 7.3. 6.5 uses 1.2, 1.4, 5.1, 5.2, 6.1, DimensionModulesAndDefinableSubspaces 6.1 and DimensionModulesAndDefinableSubspaces 7.3.
 
 ## Downstream consumers
 
@@ -649,7 +649,7 @@ This roadmap owns:
 
 Stated elsewhere and used here, not restated:
 
-- DimensionModulesAndDefinableSubspaces: submodule and strict calculi, completeness and the distance (§§1.1, 1.2 and 2.1); the representation by points (§2.4); subspaces, products, boxes and powers, images, kernels and preimages (§§3.1–3.4); the metric lattice of the subspaces of one arity (§4.1); dimension modules (§6.1); lax maps, reductions along a ring map and exact maps (§§7.1–7.4).
+- DimensionModulesAndDefinableSubspaces: submodule and strict calculi, completeness and the distance (§§1.1, 1.2 and 2.1); the representation by points (§2.4); subspaces, products, boxes and powers, images, kernels and preimages (§§3.1–3.4); the metric lattice of the subspaces of one arity (§4.1); dimension modules, the normalised field calculi among them (§6.1 and its Checks); lax maps, reductions along a ring map and exact maps (§§7.1–7.4).
 - ContinuousRankLatticesAndFiltrationsPartIII: completeness from monotone Cauchy sequences (§1.2), the rank pseudometric with the sorting inequality and convergence of comparable families (§2.2), and convergence of monotone nets in a metric lattice with complete metric (§4.2).
 - Tau Ceti: the length index of full lattices over a Noetherian domain of dimension at most one, with its additivity, monotonicity and values on homotheties and translates; the commensurability of full lattices; the descent of full lattices across the completion of a discretely valued field; the completion's valuation ring as a complete discrete valuation ring.
 - Mathlib: full lattices, matrices, the product topology, monotone convergence, Cesàro means, Krull's intersection theorem, adic completeness and flat base change.
@@ -696,17 +696,17 @@ Roadmaps and libraries that use nearby words own other objects:
 ### From TauCetiRoadmap.DimensionModulesAndDefinableSubspaces
 
 - §1.1: submodule calculi, (P0)–(P6) and the rules (a)–(d), used throughout.
-- §1.2: the distance d, continuity of the two operations and of val, completeness in every arity, used in 1.1, 2.1, 3.3, 3.4, 4.1 and 6.5.
-- §2.1: strict calculi, used in 1.1, 1.2, 2.2, 3.3, 4.1, 6.2 and 6.5; its Check on the lattices of a lattice system, used in a Check of 1.1.
+- §1.2: the distance d, continuity of the two operations and of val, completeness in every arity, used in 1.1, 2.1, 3.3, 3.4 and 4.1.
+- §2.1: strict calculi, used in 1.1, 1.2, 2.2, 3.3, 4.1 and 6.2; its Check on the lattices of a lattice system, used in a Check of 1.1.
 - §2.4: the representation by points, used for identities proved by points in 1.3 and 2.2; its Check on the zero ring, used in a Check of 1.1.
 - §3.1: the modular lattice of subspaces, used in 2.1.
 - §1.3: the existence of products in every submodule calculus, which with §3.2 gives the powers of (A5) and the balls.
 - §3.2: products, direct sums, boxes and powers, their uniqueness and monotonicity, and every matrix lies in hom(U^ι, U^κ), used in 1.1, 1.3, 2.2 and 5.3.
 - §3.4: images, kernels and preimages with least and greatest subspaces, s(tA) = (st)A and A ∩ ker [k; p] = (A ∩ ker k) ∩ ker p, used in 4.1, 5.1, 5.2 and 5.4.
 - §4.1: val modular and strictly increasing on subspaces of one arity, rel, d a metric, completeness and real-valued lattices, used in 1.2, 1.3, 2.2, 3.1–3.3 and 4.1.
-- §6.1: dimension modules and rank–nullity, used in 4.1, 5.1, 5.2 and 6.5; 6.5 proves that the normalised field calculus of the Conventions there satisfies its axioms.
+- §6.1: dimension modules and rank–nullity, used in 4.1, 5.1 and 5.2; its Check that the normalised field calculi of the Conventions there are dimension modules, used in 6.5.
 - §§7.1–7.4: lax maps and their criterion, reductions along a ring map, exact maps with the monoid they form and equivariance, and the equal-mass clauses, used in 1.1, 1.4, 2.1, 4.1, 4.3, 5.1, 6.4 and 6.5.
-- The companion Lean file restates the definitions of the action of matrices, submodule calculi, the distance, completeness, strict calculi, least and greatest subspaces, dimension modules and boxes with identical bodies, and exact maps (§7.3) as the predicate of DimensionModulesAndDefinableSubspacesPartII.
+- The companion Lean file restates the definitions of the action of matrices, submodule calculi, the distance, completeness, strict calculi, least and greatest subspaces, dimension modules and boxes with the bodies of the companion Lean file of DimensionModulesAndDefinableSubspaces, and states exact maps by the two conditions of §7.3.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartIII
 
