@@ -1373,8 +1373,13 @@ Route.
   algebraic closure. `H⁰(M) = 𝔽_{p²}` has the `k`-basis `(1, ω)`. The map `O² → F^n_*O`,
   `(a, b) ↦ a^{p^n} + b^{p^n}·ω`, kills the nowhere-vanishing section `(ω^{p^n}, −1)` for every
   `n`, because `ω^{p^{2n}} = ω`. So split evaluation fails at every stalk.
-- (ii) uses no integrality: on `X = Spec k ⊔ Spec k` every vector bundle with split evaluation is
-  evaluation-complete for every `N`.
+- (ii) uses no integrality. Let `X` be two projective lines over `k` meeting in one rational point
+  (the conic `xy = 0` in `ℙ²_k`), proper and connected but not integral, and `M = O_X`. Then
+  `H⁰(O_X) = {(a, b) ∈ k × k : a = b} ≅ k`, so the evaluation `O_X → O_X`, `e_1 ↦ 1`, is the
+  identity and `M` has split evaluation. For every `N`, `Hom(O_X, N) → Hom_k(H⁰(O_X), H⁰(N))` is,
+  after both sides are identified with `H⁰(N)`, the identity, so `M` is evaluation-complete for every `N`, every `L^m` included. On
+  `Spec k ⊔ Spec k`, by contrast, a bundle `(V, W)` has split evaluation only when it is zero:
+  evaluation of `H⁰ = V ⊕ W` at the first point has kernel `W`, at the second kernel `V`.
 
 Locator: OAI26lib, UniformRankGap/EvalEventual.lean (VB.eventually_evalSplit),
 UniformRankGap/EvalComplete.lean (EvalComplete.of_probes,
@@ -1765,9 +1770,11 @@ section's statement contains it as a special case. Two differences of form matte
   relative dimension `n` (`finrank_relativeFrobenius_of_smoothOfRelativeDimension`) and the
   absolute Frobenius as a universal homeomorphism (`isUniversalHomeomorphism_frobenius`); used in
   1.4.
-- §0.32: fibres, ranks and the dualizing module `ω_f` of the direct image along a finite locally
-  free morphism, beside the affine base change and projection formula of Tau Ceti
-  (*pushforward_fibre*, *rank_pushforward*, *finiteFlatDualizing*); used in 2.5, 6.2 and 6.3.
+- §0.32: fibres of direct images along affine morphisms, the projection formula along an affine
+  morphism for every quasi-coherent coefficient on the target, and ranks and the dualizing module
+  `ω_f` of the direct image along a finite locally free morphism, beside the affine base change and
+  the finite locally free projection formula of Tau Ceti (*pushforward_fibre*,
+  *affineProjectionFormula*, *rank_pushforward*, *finiteFlatDualizing*); used in 2.5, 6.2 and 6.3.
 - §0.33: the diagonal of a separated, locally of finite type, universally injective morphism is a
   surjective closed immersion with locally nilpotent ideal, and so is a section of such a morphism;
   used in 3.2.

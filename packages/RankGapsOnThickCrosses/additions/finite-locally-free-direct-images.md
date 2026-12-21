@@ -1,4 +1,4 @@
-### 0.32 Fibres, ranks and duality of direct images along finite locally free morphisms
+### 0.32 Fibres, the projection formula, ranks and duality of direct images along affine and finite locally free morphisms
 
 For `f : X → Y` affine and `M` quasi-coherent, Tau Ceti has `H^i(Y, f_*M) ≅ H^i(X, M)` for every
 `i` (`AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom`) and the equality of
@@ -16,6 +16,13 @@ following.
 - *pushforward_fibre*: for `f` affine, `y ∈ Y` and `M` quasi-coherent on `X`, the fibre
   `(f_*M)_y ⊗ κ(y)` is the module of global sections of the restriction of `M` to the
   scheme-theoretic fibre `X_y`; this is base change along `Spec κ(y) → Y`.
+- *affineProjectionFormula*: for `f` affine, `M` quasi-coherent on `X` and `G` quasi-coherent on
+  `Y`, the canonical projection morphism `G ⊗ f_*M → f_*(f^*G ⊗ M)` (Tau Ceti's
+  `AlgebraicGeometry.Scheme.Hom.tensorPushforwardHom`) is an isomorphism; with the symmetry of the
+  tensor product on both sides, `f_*(M ⊗ f^*G) ≅ f_*M ⊗ G`. Neither flatness nor finiteness is asked
+  of `G`. For finite locally free `G` the morphism is invertible for every `f`
+  (`AlgebraicGeometry.Scheme.Hom.isIso_tensorPushforwardHom`), and it is the forward map of the
+  projection formula cited above.
 - *rank_pushforward*: for `f` finite, flat and locally of finite presentation of constant rank `r`
   and `M` finite locally free of constant rank `m` on `X`, `f_*M` is finite locally free of constant
   rank `r·m`. The fibre `X_y` is the spectrum of an artinian `κ(y)`-algebra of dimension `r`, over
@@ -29,6 +36,17 @@ following.
   isomorphism; and `ω_f` is coherent when `Y` is locally noetherian. No noetherian hypothesis enters
   the first four statements.
 
+Route for *affineProjectionFormula*: affine opens form a basis of `Y`, so it suffices that the
+morphism is bijective on sections over every affine open `V = Spec A` of `Y`. There `f⁻¹V = Spec B`
+is affine, `f_*M` is quasi-coherent (§0.4, `f` being quasi-compact and separated) and so is `f^*G`
+(`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_pullback`). The sections over an affine open of a
+tensor product of quasi-coherent modules are the tensor product of the sections
+(`AlgebraicGeometry.Scheme.Modules.bijective_μ_sectionsFunctor`), and those of `f^*G` over `f⁻¹V`
+are `B ⊗_A G(V)` (`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackTildeSections`). So the
+morphism on sections over `V` is `G(V) ⊗_A M(f⁻¹V) → (B ⊗_A G(V)) ⊗_B M(f⁻¹V)`,
+`g ⊗ m ↦ (1 ⊗ g) ⊗ m`, the inverse of the cancellation isomorphism
+`(B ⊗_A G(V)) ⊗_B M(f⁻¹V) ≅ G(V) ⊗_A M(f⁻¹V)`.
+
 Route for *finiteFlatDualizing*: `B = f_*O_X` is a finite locally free `O_Y`-algebra, and `f_*`
 identifies quasi-coherent `O_X`-modules with quasi-coherent `B`-modules (§0.2). As `B` is finite
 locally free, `Hom_{O_Y}(B, G) ≅ Hom_{O_Y}(B, O_Y) ⊗_{O_Y} G` compatibly with the `B`-actions, and
@@ -39,15 +57,30 @@ for `B`-modules `N` locally of finite presentation; for `N = f_*M` this is
 with `G = ω_g`, gives `ω_{g∘f}`. Over a locally noetherian `Y`, `f_*ω_f` is finite locally free, so
 `ω_f` is coherent.
 
-*Needs:* §§0.2 and 0.4; Mathlib `AlgebraicGeometry.Scheme.Hom.finrank`; Tau Ceti
+*Needs:* §§0.2 and 0.4; Mathlib `AlgebraicGeometry.Scheme.Hom.finrank`,
+`AlgebraicGeometry.IsAffineHom`; Tau Ceti
 `AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom`,
 `AlgebraicGeometry.Scheme.Hom.eulerCharBelow_pushforward_of_isAffineHom`,
 `AlgebraicGeometry.Scheme.Hom.pushforwardTensorPullbackIso`,
+`AlgebraicGeometry.Scheme.Hom.tensorPushforwardHom`,
+`AlgebraicGeometry.Scheme.Hom.isIso_tensorPushforwardHom`,
+`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_pullback`,
+`AlgebraicGeometry.Scheme.Modules.bijective_μ_sectionsFunctor`,
+`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackTildeSections`,
 `AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`,
 `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward`,
 `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_pushforward_unit_apply`.
 
 **Checks.**
+- *The coefficient need not be locally free.* For `f : Spec ℤ[t] → Spec ℤ`, `M = O` and `G` the
+  module `ℤ/2`, both sides of *affineProjectionFormula* are `𝔽₂[t]` and the morphism is
+  `1 ⊗ t^i ↦ (1 ⊗ 1) ⊗ t^i`; `G` is torsion, so it is not finite locally free and the Tau Ceti
+  formula does not apply.
+- *Affineness is needed.* For the open immersion `j : U = 𝔸² ∖ {0} → 𝔸² = Spec k[x, y]` over a
+  field (quasi-compact and separated, not affine), `M = O_U` and `G = O/(x)`: `j_*O_U = O` (Hartogs),
+  so `G ⊗ j_*O_U` has global sections `k[y]`, while `j^*G` is the structure sheaf of the punctured
+  line `{x = 0, y ≠ 0}`, so `j_*(j^*G)` has global sections `k[y, y⁻¹]`. The projection morphism is
+  the inclusion `k[y] → k[y, y⁻¹]`, which misses `y⁻¹`.
 - For `f : Spec k[s, t]/(s, t)² → Spec k` (rank 3), `ω_f` is the `k`-dual of `A = k[s, t]/(s, t)²`,
   which needs two generators over `A` (the duals of `s` and `t`). So `ω_f ≇ O_X`, and
   `(f_*O_X)^∨ ≇ f_*(O_X^∨)` as `f_*O_X`-modules: the rule "the dual of a direct image is the direct
