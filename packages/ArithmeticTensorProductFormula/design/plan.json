@@ -1,0 +1,2247 @@
+{
+ "roadmap": "ArithmeticTensorProductFormula",
+ "title": "Arithmetic tensor product formula",
+ "parent": null,
+ "summary": "Part I of ten restating OAI26lib behind the tensor chapter of OAI26RHE: the Gaussian width and its identity with the first intrinsic volume; tariffs and prices of placed tensors on any set of sites at any width function, identified with local and archimedean local prices; views, scores and scored prices with their rules and the limit clause; generators, the volume per row, laws, comparisons, volume rules and fees; the Bose measure with hinge and homogeneous integrals; features, taps, masks and reads; an explicit bound on the Bose density; and the two-wire estimate. Statements about prices on Site are implications whose non-emptiness later parts prove.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The Gaussian width",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.width",
+     "statement": "For a finite S in a finite-dimensional real inner product space E, w(S) = √(2π)·∫ max_(x∈S)⟨g, x⟩ dγ_E(g), and w(∅) = 0; equal to √(2π) times the Gaussian width of LowRankRandomizedAndTensorApproximation §3.1 carried along any linear isometry onto Euclidean space.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Defs.lean, width; OAI26RHE Definition 3.4 (p. 114)"
+     },
+     "prerequisites": [
+      "roadmap:LowRankRandomizedAndTensorApproximation §3.1",
+      "mathlib:ProbabilityTheory.stdGaussian",
+      "mathlib:ProbabilityTheory.stdGaussian_map",
+      "mathlib:EuclideanSpace"
+     ],
+     "api": [
+      {
+       "name": "width_eq_gaussianWidth",
+       "role": "theorem",
+       "statement": "w(S) = √(2π)·gaussianWidth(ι(S)) for every linear isometry equivalence ι onto EuclideanSpace ℝ (Fin n)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit segment",
+       "kind": "witness",
+       "statement": "w({0, e}) = 1 for ‖e‖ = 1, while the unscaled Gaussian width is 1/√(2π) ≈ 0.398942"
+      },
+      {
+       "name": "empty and singletons",
+       "kind": "example",
+       "statement": "w(∅) = 0 and w({x}) = 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.firstIntrinsicVolume_eq_integral_max",
+     "statement": "(c) For a nonempty finite S in a real inner product space and a subspace V ⊇ S of finite dimension d ≥ 1, W(S) = √(2π)·∫ max_(s∈S)⟨g, s⟩ dγ_V(g); for a unit vector e orthogonal to span S, W(S ∪ {J·e}) − J → W(S)/2 as J → ∞.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Transcendence/TensorRate/Width.lean; HeckeWeil/T/Width/Hub.lean; OAI26RHE Definition 3.4 (p. 114)"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §8.1",
+      "roadmap:StandardDistributions §10.4",
+      "roadmap:StandardDistributions §12.1",
+      "tauceti:TauCeti.Probability.stdGaussian_map_sphereDirection_prod_norm",
+      "tauceti:TauCeti.Probability.stdGaussian_map_norm",
+      "tauceti:TauCeti.Probability.integral_id_chiMeasure",
+      "tauceti:TauCeti.Probability.uniformSphereMeasure",
+      "tauceti:TauCeti.intrinsicVolume",
+      "mathlib:ProbabilityTheory.stdGaussian",
+      "mathlib:MeasureTheory.tendsto_integral_filter_of_dominated_convergence"
+     ],
+     "api": [
+      {
+       "name": "tendsto_firstIntrinsicVolume_insert_smul_sub",
+       "role": "theorem",
+       "statement": "W(S ∪ {J·e}) − J → W(S)/2 for a unit e ⊥ span S"
+      },
+      {
+       "name": "sqrt_two_pi_mul_chi_mean",
+       "role": "theorem",
+       "statement": "√(2π)·E‖g‖ = d·κ_d/κ_(d−1) for g standard Gaussian in dimension d ≥ 1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "witness",
+       "statement": "c₁ = 2, c₂ = π, c₃ = 4 from chi means √(2/π), √(π/2), 2√(2/π)"
+      },
+      {
+       "name": "mean-width normalisation",
+       "kind": "non-example",
+       "statement": "for S = {0, e} in dimension 3, c₃·(1/4) = 1 = W(S); 2·(1/4) = 1/2 would be the mean-width normalisation"
+      },
+      {
+       "name": "right triangle",
+       "kind": "example",
+       "statement": "W({0, (1,0), (0,J)}) = (1 + J + √(1 + J²))/2 = 10.524938 at J = 10; W − J → 1/2"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.width_eq_firstIntrinsicVolume",
+     "statement": "(a) For nonempty finite S ⊆ E, w(S) = W(S); hence w ≥ 0, w monotone, w({x}) = 0, w({x, y}) = ‖x − y‖, w of three points is half the perimeter, w(rS) = |r|·w(S), w(f(S)) = w(S) for isometries f : E → F, and w(S) ≤ Σ‖x‖. w is a width function.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/WidthAPI.lean, WidthRules (width_nonneg, width_mono, width_singleton, width_pair, width_smul, width_isometry, width_le_sum, width_triangle)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §8.1",
+      "mathlib:Isometry.affineIsometryOfStrictConvexSpace"
+     ],
+     "api": [
+      {
+       "name": "width_nonneg",
+       "role": "theorem",
+       "statement": "0 ≤ w(S)"
+      },
+      {
+       "name": "width_mono",
+       "role": "theorem",
+       "statement": "S ⊆ S′ → w(S) ≤ w(S′)"
+      },
+      {
+       "name": "width_pair",
+       "role": "theorem",
+       "statement": "w({x, y}) = ‖x − y‖"
+      },
+      {
+       "name": "width_triangle",
+       "role": "theorem",
+       "statement": "w({x, y, z}) = (‖x − y‖ + ‖y − z‖ + ‖z − x‖)/2"
+      },
+      {
+       "name": "width_smul",
+       "role": "theorem",
+       "statement": "w(r·S) = |r|·w(S)"
+      },
+      {
+       "name": "width_isometry",
+       "role": "theorem",
+       "statement": "w(f(S)) = w(S) for isometries f"
+      },
+      {
+       "name": "width_le_sum",
+       "role": "theorem",
+       "statement": "w(S) ≤ Σ_(x∈S)‖x‖"
+      }
+     ],
+     "tests": [
+      {
+       "name": "3-4-5 triangle",
+       "kind": "example",
+       "statement": "w({(0,0),(3,0),(0,4)}) = 6 ≤ 7 = Σ‖x‖"
+      },
+      {
+       "name": "antipodal pair",
+       "kind": "example",
+       "statement": "w({x, −x}) = 2‖x‖, equality in the sum bound"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.width_site",
+     "statement": "(b) On Site = ℝ × ℝ²: w(cloud_r(S)) = |r|·w(S); w({hub(J)} ∪ cloud_r(S)) − J → |r|·w(S)/2 for nonempty S; if ‖x‖ ≤ R on finite S then w(S) ≤ 4R and w(S ∪ {y}) ≤ ‖y‖ + 4R.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/WidthAPI.lean, WidthAPI (width_cloud, width_hub, width_ball, width_insert_ball); instance HeckeWeil/T/Width/Hub.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:StandardDistributions §10.4"
+     ],
+     "api": [
+      {
+       "name": "width_cloud",
+       "role": "theorem",
+       "statement": "w(cloud_r(S)) = |r|·w(S)"
+      },
+      {
+       "name": "tendsto_width_hub",
+       "role": "theorem",
+       "statement": "w({hub J} ∪ cloud_r(S)) − J → |r|·w(S)/2"
+      },
+      {
+       "name": "width_le_four_mul",
+       "role": "theorem",
+       "statement": "‖x‖ ≤ R on S → w(S) ≤ 4R"
+      },
+      {
+       "name": "width_insert_le",
+       "role": "theorem",
+       "statement": "‖x‖ ≤ R on S → w(S ∪ {y}) ≤ ‖y‖ + 4R"
+      }
+     ],
+     "tests": [
+      {
+       "name": "far hub triangle",
+       "kind": "example",
+       "statement": "S = {(0,0),(1,0)}, r = 1: w = (1 + J + √(J²+1))/2 = J + 1/2 + o(1)"
+      },
+      {
+       "name": "optimal constant",
+       "kind": "witness",
+       "statement": "w of finite nets of the sphere of radius R tends to V₁(ball) = 4R; the library's constant is 10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Tariffs and prices",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Tariff",
+     "statement": "(a) A tariff on K: an absolute value, an archimedean flag (off ⇒ nonarchimedean) and λ > 0; c_C = λ/2 or 0, charge(r) = λ·ln r, ‖·‖_C ℓ² or max, ‖A‖_op. Nonarchimedean: flag off; full: nonarchimedean or some ring isomorphism K ≅ ℂ carries |·| to the modulus; the cold tariff.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Defs.lean (Tariff, Tariff.cold, Tariff.c, Tariff.charge, Tariff.F, Tariff.op); HeckeWeil/T/Generator.lean (Tariff.Full); OAI26RHE Section 3.10 (pp. 301–302)"
+     },
+     "prerequisites": [
+      "mathlib:AbsoluteValue",
+      "mathlib:IsNonarchimedean",
+      "mathlib:RingEquiv"
+     ],
+     "api": [
+      {
+       "name": "Tariff.c",
+       "role": "definition",
+       "statement": "λ/2 if archimedean, else 0"
+      },
+      {
+       "name": "Tariff.charge",
+       "role": "definition",
+       "statement": "λ·ln r, −∞ at 0"
+      },
+      {
+       "name": "Tariff.norm",
+       "role": "definition",
+       "statement": "ℓ² or max norm on K^X"
+      },
+      {
+       "name": "Tariff.opNorm",
+       "role": "definition",
+       "statement": "operator norm"
+      },
+      {
+       "name": "Tariff.Full",
+       "role": "definition",
+       "statement": "nonarchimedean or isomorphic to ℂ with the modulus"
+      },
+      {
+       "name": "Tariff.cold",
+       "role": "definition",
+       "statement": "trivial absolute value, flag off, λ = 1"
+      },
+      {
+       "name": "Tariff.full_of_nonarch",
+       "role": "theorem",
+       "statement": "nonarchimedean tariffs are full"
+      }
+     ],
+     "tests": [
+      {
+       "name": "c_C forced",
+       "kind": "witness",
+       "statement": "over ℂ, laws (3)–(5) at one site force P(e₁+e₂) = p + c_C·ln 2 = p + (λ/2)·ln 2"
+      },
+      {
+       "name": "cold operator norm",
+       "kind": "example",
+       "statement": "at the trivial absolute value ‖A‖_op = 1 for A ≠ 0"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Layout",
+     "statement": "(b) A layout of a finite X on a set S of sites: equivalences ~_a that separate and glue (X ≅ product of classes over the finite support). Products, atoms, dense layouts, local matrices c·⊗_a A_a; the dictionary with the placed tensors of SpectralPointsOfPlacedTensors §1.3.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Transcendence/Tensor/Layout.lean (Layout, atom, prod, Pure)"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §1.3",
+      "mathlib:Setoid",
+      "mathlib:Matrix"
+     ],
+     "api": [
+      {
+       "name": "Layout.prod",
+       "role": "definition",
+       "statement": "coordinatewise product"
+      },
+      {
+       "name": "Layout.atom",
+       "role": "definition",
+       "statement": "everything at one site"
+      },
+      {
+       "name": "Layout.dense",
+       "role": "definition",
+       "statement": "dense layout of a family of finite sets"
+      },
+      {
+       "name": "LocalMatrix",
+       "role": "definition",
+       "statement": "scalar times ⊗_a A_a"
+      },
+      {
+       "name": "Layout.toPlacedTensor",
+       "role": "definition",
+       "statement": "the dictionary with placed tensors"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gluing",
+       "kind": "non-example",
+       "statement": "{00, 01, 10} with the letters seen at a and b separates but does not glue"
+      },
+      {
+       "name": "atom support",
+       "kind": "example",
+       "statement": "atom_a(X) has support {a} iff |X| ≥ 2"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Price",
+     "statement": "(c) A price at C on S at a width function W: P(L, T) ∈ ℝ ∪ {−∞} with laws (1) −∞ iff T = 0, (2) additive under ×/⊗, (3) scalars, (4) local matrices at charge‖A‖_op, (5) block families at soft_(W(u)+c_C), (6) moving a leg at W({a,b})·ln|X′|. Euclidean prices: (E, w). Exact prices: cold tariff, homogeneous, translation invariant. Topology of pointwise convergence of real values.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Defs.lean (IsLocal, Price, ExactPrice); ExtendedRiemannHypothesis/Price/Defs.lean (soft, IsBlock); OAI26RHE Section 3.10"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:ArithmeticTensorPrices §8.4"
+     ],
+     "api": [
+      {
+       "name": "Price.entrySize",
+       "role": "definition",
+       "statement": "λ·ln max|T_x|, a price at every nonarchimedean tariff at W = 0"
+      },
+      {
+       "name": "ExactPrice",
+       "role": "definition",
+       "statement": "Euclidean price at the cold tariff, homogeneous and translation invariant"
+      },
+      {
+       "name": "Price.topologicalSpace",
+       "role": "definition",
+       "statement": "pointwise convergence of real values"
+      }
+     ],
+     "tests": [
+      {
+       "name": "entry size",
+       "kind": "example",
+       "statement": "a price at W = 0 at every nonarchimedean tariff, at no W with W(u) > 0 on two sites"
+      },
+      {
+       "name": "cut price",
+       "kind": "example",
+       "statement": "g·ln rank across A is a price at the cold tariff at the cut width; the wire on q letters costs g·ln q"
+      },
+      {
+       "name": "not Euclidean",
+       "kind": "non-example",
+       "statement": "neither the entry size nor a cut price is a price on E ≠ 0 at w"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.isLocalPrice_iff",
+     "statement": "(d) For nonarchimedean C: P is a price at C on S at W iff P/ln 2 is a local price for |·|^λ at W (ArithmeticTensorPrices §8.4); law (6) follows from the others. On ℝ², exact prices / ln 2 are exactly the geometric prices (ArithmeticTensorPrices §8.5).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Defs.lean (IsLocal, Price); comparison written here"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.3",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPricesPartII §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.3"
+     ],
+     "api": [
+      {
+       "name": "ExactPrice.isGeometricPrice_iff",
+       "role": "theorem",
+       "statement": "on ℝ², exact ⇔ geometric after division by ln 2"
+      },
+      {
+       "name": "LocalMatrix.opNorm_eq",
+       "role": "theorem",
+       "statement": "‖μ·⊗B_a‖_op = |μ| when each B_a has entries in O and a unit entry"
+      }
+     ],
+     "tests": [
+      {
+       "name": "entry size",
+       "kind": "example",
+       "statement": "λ·log₂ max|T| = log₂ max|T|^λ, the entry size of ArithmeticTensorPrices §8.3"
+      },
+      {
+       "name": "3-adic normalisation",
+       "kind": "example",
+       "statement": "‖3·diag(1,3)‖_op = 1/3 at |·|₃"
+      },
+      {
+       "name": "archimedean failure",
+       "kind": "non-example",
+       "statement": "the covector (1,1) over (ℚ, |·|) has unit entries but operator norm 2"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.isArchLocalPrice_iff",
+     "statement": "(e) Archimedean local prices at (|·|, λ, W): laws of ArithmeticTensorPrices §8.4 with the restriction law replaced by the ℓ²-operator-norm bound, the direct-sum law at W(u) + λ/2, and the moving-leg bound added. If the flag of C is on, P is a price at C on S at W iff P/ln 2 is an archimedean local price.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Defs.lean (Tariff.F, Tariff.op, Price with the flag on)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:ArithmeticTensorPrices §8.4"
+     ],
+     "api": [
+      {
+       "name": "IsArchLocalPrice",
+       "role": "definition",
+       "statement": "archimedean local price at (|·|, λ, W)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℓ² size",
+       "kind": "example",
+       "statement": "λ·ln‖T‖₂ is a price at every full archimedean tariff at W = 0; T = (3,4): soft_(λ/2)(λ ln 3, λ ln 4) = λ ln 5"
+      },
+      {
+       "name": "width 0 fails",
+       "kind": "non-example",
+       "statement": "at correction 0 the same block family would give λ·ln 4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Views, scores and scored prices",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.View",
+     "statement": "(a) A view of a set X on a set S: equivalences ~_a, nontrivial for finitely many a; separation; ⊔, ×, powers, push-forward f_*, pull-back, atom_a, copies_u; the view of a layout.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ExtendedRiemannHypothesis/Price/View/Defs.lean (View, Has, Separates, copy, copies, atom, comap, map, prod, pow)"
+     },
+     "prerequisites": [
+      "target:2.2"
+     ],
+     "api": [
+      {
+       "name": "View.Separates",
+       "role": "definition",
+       "statement": "x ~_a y ∀a → x = y"
+      },
+      {
+       "name": "View.map",
+       "role": "definition",
+       "statement": "push-forward along f : S → S′"
+      },
+      {
+       "name": "View.comap",
+       "role": "definition",
+       "statement": "pull-back along a map into X"
+      },
+      {
+       "name": "View.copies",
+       "role": "definition",
+       "statement": "every point of u sees everything"
+      },
+      {
+       "name": "Layout.toView",
+       "role": "definition",
+       "statement": "the view of a layout, separating"
+      }
+     ],
+     "tests": [
+      {
+       "name": "non-layout view",
+       "kind": "example",
+       "statement": "{00, 01, 10} separates and does not glue"
+      },
+      {
+       "name": "push-forward",
+       "kind": "example",
+       "statement": "pushing both sites of {0,1}² to c gives atom_c"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.View.IsScore",
+     "statement": "Scores: c + Σ_(a∈u) s_a with s_a constant on ~_a-classes. Boxes: B containing every x that shares data at every point with some member. Expansion of T on the dense layout of tuples of classes; P(V, T) is the price of the expansion.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Generator.lean (Score, Box); ExtendedRiemannHypothesis/Price/View/Expansion.lean (expand)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.1"
+     ],
+     "api": [
+      {
+       "name": "View.IsBox",
+       "role": "definition",
+       "statement": "box for a view"
+      },
+      {
+       "name": "View.expand",
+       "role": "definition",
+       "statement": "expansion of T"
+      },
+      {
+       "name": "View.isBox_inter",
+       "role": "theorem",
+       "statement": "intersections of boxes are boxes"
+      },
+      {
+       "name": "View.isBox_singleton",
+       "role": "theorem",
+       "statement": "singletons are boxes of separating views"
+      }
+     ],
+     "tests": [
+      {
+       "name": "box",
+       "kind": "example",
+       "statement": "{00, 01} is a box and {01, 10} is not"
+      },
+      {
+       "name": "score",
+       "kind": "non-example",
+       "statement": "x₁·x₂ on {0,1}² has second difference 1 and is not a score"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Price.scored",
+     "statement": "P(V, s; T) = sup over n ≥ 1, boxes B of V^n and b with constant total score b on the support of 1_B·T^⊗n of (1/n)(P(V^n, 1_B·T^⊗n) + b), in ℝ ∪ {−∞}; scored norms ‖x‖_(C,s) and tolls toll_C(s, t, A).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Generator.lean (vval, score, Fs, toll); HeckeWeil/T/Compare.lean (scoreReal); OAI26RHE Definition 3.149 (p. 302)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "target:3.2"
+     ],
+     "api": [
+      {
+       "name": "Tariff.scoredNorm",
+       "role": "definition",
+       "statement": "‖(e^(s(i)/λ)|x_i|)_i‖_C"
+      },
+      {
+       "name": "Tariff.toll",
+       "role": "definition",
+       "statement": "charge of the scored operator norm"
+      }
+     ],
+     "tests": [
+      {
+       "name": "entry size",
+       "kind": "example",
+       "statement": "P(V, s; T) = max(λ·ln|T_x| + s(x)); at the cold tariff, X = {1,2}, s = (0,3), T = (1,1): 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Rules of scored prices",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.scored_eq_bot_iff",
+     "statement": "For full C, any price P at C on (S, W), separating V: (a) P(V, s; T) = −∞ iff T = 0, real otherwise, for every real s; (b) constant scores, the atom formula P(atom_a(X), s; T) = charge‖T‖_(C,s), single entries; (c) reindexing along maps identifying the data.",
+     "hypotheses": [
+      "C full",
+      "V separating"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/ScoreAPI.lean, ScoreRules and ScoreAPI (score_eq_bot, score_const, score_atom, score_delta, score_congr); instance HeckeWeil/T/Scored.lean; OAI26RHE Lemma 3.150 (p. 302)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.3",
+      "roadmap:ArithmeticTensorPrices §9.1"
+     ],
+     "api": [
+      {
+       "name": "Price.scored_const",
+       "role": "theorem",
+       "statement": "P(V, c; T) = P(V, T) + c"
+      },
+      {
+       "name": "Price.scored_atom",
+       "role": "theorem",
+       "statement": "atom formula"
+      },
+      {
+       "name": "Price.scored_single",
+       "role": "theorem",
+       "statement": "single entries"
+      },
+      {
+       "name": "Price.scored_congr",
+       "role": "theorem",
+       "statement": "reindexing"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cold atom",
+       "kind": "example",
+       "statement": "P(atom_a({1,2}), (0,3); (1,1)) = 3"
+      },
+      {
+       "name": "ℓ² atom",
+       "kind": "example",
+       "statement": "the ℓ² size at s = 0 gives λ·ln 5 for (3,4), not λ·ln 4"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.scored_face_le",
+     "statement": "(d) faces of a score w ≥ 0 and cuts to boxes do not raise P(V, s; ·); (e) products, scalars, shifts of the score and comparison of scores.",
+     "hypotheses": [
+      "C full",
+      "V separating"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/ScoreAPI.lean, ScoreRules and ScoreAPI (score_face, score_box, score_tmul, score_smul, score_shift, score_le)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:4.1"
+     ],
+     "api": [
+      {
+       "name": "Price.scored_box_le",
+       "role": "theorem",
+       "statement": "cuts to boxes"
+      },
+      {
+       "name": "Price.scored_prod",
+       "role": "theorem",
+       "statement": "products add"
+      },
+      {
+       "name": "Price.scored_smul",
+       "role": "theorem",
+       "statement": "λ·ln|a| added"
+      },
+      {
+       "name": "Price.scored_add_const",
+       "role": "theorem",
+       "statement": "shift"
+      },
+      {
+       "name": "Price.scored_mono",
+       "role": "theorem",
+       "statement": "s ≤ t + c → P(V,s;T) ≤ P(V,t;T) + c"
+      }
+     ],
+     "tests": [
+      {
+       "name": "face of entry size",
+       "kind": "example",
+       "statement": "X = {1,2}, s = (0,3), T = (1,1), w = (0,1): face value 0 ≤ 3"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.scored_blockSum",
+     "statement": "(f) Block families on u at soft_(W(u)+c_C); the general sum bound with |u|·c_C·ln m; P(copies_u, s; T) = soft_(W(u)+c_C)(λ·ln|T_x| + s(x)).",
+     "hypotheses": [
+      "C full",
+      "V separating"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/ScoreAPI.lean, ScoreRules and ScoreAPI (score_direct, score_sum_le, score_ghz); HeckeWeil/T/Core/Direct.lean, Core/Words.lean"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.3",
+      "target:4.1",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:LargeDeviations §6.1",
+      "tauceti:TauCeti.softMaximum",
+      "tauceti:TauCeti.softMaximum_le_sup'_add_log_card_div"
+     ],
+     "api": [
+      {
+       "name": "Price.scored_sum_le",
+       "role": "theorem",
+       "statement": "sum bound"
+      },
+      {
+       "name": "Price.scored_copies",
+       "role": "theorem",
+       "statement": "copies formula"
+      }
+     ],
+     "tests": [
+      {
+       "name": "copies at a cut price",
+       "kind": "example",
+       "statement": "W(u) = 1, T = (1,1), s = 0: ln 2 ≈ 0.693147, the rank-2 flattening"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.scored_map_le",
+     "statement": "(g) P(g_*V, s; T) ≤ P(f_*V, s; T) + Σ_a W({f(a), g(a)})·ln|X/~_a|; (h) P° convex in the score; for nonarchimedean C on a real normed space with W({x,y}) = ‖x − y‖, joint convexity in placement and score and translation invariance.",
+     "hypotheses": [
+      "C full",
+      "for the joint and translation clauses: C nonarchimedean and W({x,y}) = ‖x − y‖ on a real normed space"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/ScoreAPI.lean, ScoreRules and ScoreAPI (score_move, score_convex, score_joint, score_transl); HeckeWeil/T/Score/Joint.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:3.3",
+      "target:4.1",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPricesPartII §1.1",
+      "roadmap:ArithmeticTensorPricesPartII §1.2"
+     ],
+     "api": [
+      {
+       "name": "Price.scored_convex",
+       "role": "theorem",
+       "statement": "convexity in the score"
+      },
+      {
+       "name": "Price.scored_joint",
+       "role": "theorem",
+       "statement": "joint convexity"
+      },
+      {
+       "name": "Price.scored_translate",
+       "role": "theorem",
+       "statement": "translation invariance"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cut relocation",
+       "kind": "example",
+       "statement": "moving a wire leg across a two-site cut costs W_A·ln q = ln q, equality"
+      },
+      {
+       "name": "norm hypothesis",
+       "kind": "non-example",
+       "statement": "the half-plane cut price changes from ln 2 to 0 under translation by (2,0)"
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.scored_bounded",
+     "statement": "(i) P° bounded over all prices at C on (S, W); (j) local matrices at the toll; (k) expansions; (l) H((a·)_*V, a·s; T) = a·H(V, s; T) for exact H and a ≥ 0.",
+     "hypotheses": [
+      "C full",
+      "V separating"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/ScoreAPI.lean, ScoreRules and ScoreAPI (score_bound, score_mv, score_expand, score_hom)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.3",
+      "target:4.1",
+      "target:4.4"
+     ],
+     "api": [
+      {
+       "name": "Price.scored_localMatrix_le",
+       "role": "theorem",
+       "statement": "toll bound"
+      },
+      {
+       "name": "Price.scored_expand",
+       "role": "theorem",
+       "statement": "expansion"
+      },
+      {
+       "name": "ExactPrice.scored_smul",
+       "role": "theorem",
+       "statement": "homogeneity"
+      }
+     ],
+     "tests": [
+      {
+       "name": "a = 0",
+       "kind": "example",
+       "statement": "H((0·)_*V, 0; T) = 0 = 0·H(V, s; T) for T ≠ 0"
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.tendsto_scored",
+     "statement": "(m) With a_n the supremum over boxes of V^n and admissible b of P(V^n, 1_B·T^⊗n) + b: a_(n+m) ≥ a_n + a_m, and a_n/n → P(V, s; T) for T ≠ 0.",
+     "hypotheses": [
+      "C full",
+      "V separating",
+      "T ≠ 0"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "OAI26RHE Lemma 3.150 (p. 302); no library counterpart"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:SubadditiveAndMultiplicativeErgodicTheorems §1.1",
+      "mathlib:Subadditive.tendsto_lim"
+     ],
+     "api": [
+      {
+       "name": "Price.scoredSeq_superadditive",
+       "role": "theorem",
+       "statement": "a_(n+m) ≥ a_n + a_m"
+      }
+     ],
+     "tests": [
+      {
+       "name": "strict limit",
+       "kind": "example",
+       "statement": "copies at a cut price with s = (0,1): a_n = max_k (ln C(n,k) + k); a₁ = 1, a₃ ≈ 3.098612, a₁₀₀₀/1000 ≈ 1.309702 → ln(1+e) ≈ 1.313262"
+      },
+      {
+       "name": "constant",
+       "kind": "example",
+       "statement": "entry size: a_n/n constant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Generators, the volume per row and laws",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Generator",
+     "statement": "(a) A generator over K with rows R: columns X with a separating view on ℝ², a score, T ∈ K^(R×X); full, nonzero, confined to s₀; shifts, moves, rows along maps, A·g, ⊗, new coefficients or scores, restriction, collapse, identity wires, isomorphisms.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Generator.lean (Gen, Gen.Full, shift, move, left, rows, prod, restrict, wire, place, dense, Extends); HeckeWeil/T/System.lean (collapse); OAI26RHE Definition 3.151"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [
+      {
+       "name": "Generator.Full",
+       "role": "definition",
+       "statement": "independent rows"
+      },
+      {
+       "name": "Generator.wire",
+       "role": "definition",
+       "statement": "identity wire at a"
+      },
+      {
+       "name": "Generator.collapse",
+       "role": "definition",
+       "statement": "scores 0, all points to 0"
+      },
+      {
+       "name": "Generator.Iso",
+       "role": "definition",
+       "statement": "isomorphism"
+      }
+     ],
+     "tests": [
+      {
+       "name": "wire",
+       "kind": "example",
+       "statement": "wire_a is full and its collapse is wire_0"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Generator.taggedSum",
+     "statement": "(a) Tag points {0} ∪ s₀ ∪ ⋃ supp g_i; the tagged sum Σ_(s₀) g_i (block diagonal) and the concatenation ∥_(s₀) g_i (side by side).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Sum.lean (tags, sumView, sum, concat)"
+     },
+     "prerequisites": [
+      "target:5.1"
+     ],
+     "api": [
+      {
+       "name": "Generator.concat",
+       "role": "definition",
+       "statement": "concatenation within s₀"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two wires",
+       "kind": "example",
+       "statement": "Σ_∅ of two one-row wire_0 is wire_0 on two rows"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Price.hubPrice",
+     "statement": "(b) hub_P(r, g, J) = P(atom_(hub J)(R) × (cloud_r)_*(view of g), s∘pr₂; T); v_P(r, g) = lim (hub° − (J + c_C)·ln|R|), 0 for R empty; t_P = |R|·v_P.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Generator.lean (Site, hub, cloud, hubPrice, vol, total); OAI26RHE Definition 3.151 (p. 304)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.3",
+      "target:5.1",
+      "mathlib:Filter.limUnder"
+     ],
+     "api": [
+      {
+       "name": "Price.volume",
+       "role": "definition",
+       "statement": "volume per row"
+      },
+      {
+       "name": "Price.totalVolume",
+       "role": "definition",
+       "statement": "|R| times the volume"
+      }
+     ],
+     "tests": [
+      {
+       "name": "wire hub price",
+       "kind": "example",
+       "statement": "hub(wire_a) = (√(J² + r²‖a‖²) + c_C)·ln|R|; difference ≈ 0.003466 at J = 100, r‖a‖ = 1, |R| = 2"
+      },
+      {
+       "name": "why J + c_C",
+       "kind": "non-example",
+       "statement": "subtracting J·ln|R| leaves (λ/2)·ln|R| at an archimedean tariff"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.PriceLaw",
+     "statement": "(c) Laws: nonempty support, normalised monotone linear functional with bounded convergence on cylinder-measurable functions; Dirac and exact laws; tiled generators; unit_C(r, s₀) = |r|·w({0} ∪ s₀) + (|s₀| + 2)·c_C; good laws (translation invariance and the strip inequality with 1000·unit·ln(k+2)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Compare.lean (Tiles, TilesBy, Tiled, Cyl, Law, dirac, Exact, tariffUnit, unit, Good)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.3",
+      "target:4.5",
+      "target:5.2",
+      "target:5.3"
+     ],
+     "api": [
+      {
+       "name": "PriceLaw.dirac",
+       "role": "definition",
+       "statement": "law at one price"
+      },
+      {
+       "name": "Generator.TiledBy",
+       "role": "definition",
+       "statement": "tiling"
+      },
+      {
+       "name": "Tariff.unit",
+       "role": "definition",
+       "statement": "unit_C(r, s₀)"
+      },
+      {
+       "name": "PriceLaw.Good",
+       "role": "definition",
+       "statement": "good laws"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit",
+       "kind": "example",
+       "statement": "unit_C(1, {(1,0)}) = 1 + 3c_C"
+      },
+      {
+       "name": "tiled by 1",
+       "kind": "example",
+       "statement": "a layout's generator is tiled by 1 iff its score is constant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Comparison of generators",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Generator.Obtainable",
+     "statement": "(a) test_P(s₁; V, u, A, B; g, a); g obtainable from h at cost c within s₀; local steps of k summands at cost c.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Compare.lean (In, set, rescore, Iso, opRel, opt, test, Gets); HeckeWeil/T/Sum.lean (Step); HeckeWeil/T/Generator.lean (dense, Extends)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [
+      {
+       "name": "Generator.test",
+       "role": "definition",
+       "statement": "the test value"
+      },
+      {
+       "name": "Generator.LocalStep",
+       "role": "definition",
+       "statement": "local steps"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero test",
+       "kind": "example",
+       "statement": "A = 0, B = 0: the test is −∞ for every g"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Generator.obtainable_rules",
+     "statement": "Rules (1) preorder and compatibility, (2) partial bijections with six corollaries, (3) local steps at c + u₀·ln k, (4) concatenations and sums at 2u₀·ln|I|, (5) passage to hub prices and fullness.",
+     "hypotheses": [
+      "C full"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/GetsAPI.lean (GetsRules, GetsAPI); instance HeckeWeil/T/Comparison.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4",
+      "target:4.5",
+      "target:5.3",
+      "target:5.4",
+      "target:6.1"
+     ],
+     "api": [
+      {
+       "name": "Generator.obtainable_trans",
+       "role": "theorem",
+       "statement": "transitivity"
+      },
+      {
+       "name": "Generator.obtainable_of_partialBij",
+       "role": "theorem",
+       "statement": "partial bijections"
+      },
+      {
+       "name": "Generator.obtainable_localStep",
+       "role": "theorem",
+       "statement": "local steps"
+      },
+      {
+       "name": "Generator.obtainable_concat",
+       "role": "theorem",
+       "statement": "concatenations"
+      },
+      {
+       "name": "Generator.hubPrice_le_of_obtainable",
+       "role": "theorem",
+       "statement": "hub prices"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rescoring",
+       "kind": "example",
+       "statement": "lowering scores by at most c costs at most c, as 4.2(e)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Volume rules",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.PriceLaw.tendsto_volume",
+     "statement": "(a) the limit exists from above and the volume is bounded over prices; R empty, |R| = 1, v(wire_a) = 0; (b) isomorphisms, row bijections, t(A·g) = t(g) + λ·ln|det A|; (c) shifts and products.",
+     "hypotheses": [
+      "C full",
+      "g full"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/VolAPI.lean, VolRules and VolAPI (vol_limit, vol_le_hub, vol_empty, vol_subsingleton, vol_wire, vol_iso, vol_rows, total_rows, total_left, vol_shift, total_shift, vol_prod, total_prod); instance HeckeWeil/T/Volume.lean; OAI26RHE Lemma 3.152"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.4",
+      "target:4.5",
+      "target:5.3",
+      "target:5.4",
+      "mathlib:Matrix.diagonal_transvection_induction_of_det_ne_zero"
+     ],
+     "api": [
+      {
+       "name": "PriceLaw.volume_wire",
+       "role": "theorem",
+       "statement": "v(wire_a) = 0"
+      },
+      {
+       "name": "PriceLaw.total_mul_left",
+       "role": "theorem",
+       "statement": "determinant rule"
+      },
+      {
+       "name": "PriceLaw.volume_prod",
+       "role": "theorem",
+       "statement": "products"
+      }
+     ],
+     "tests": [
+      {
+       "name": "determinant",
+       "kind": "example",
+       "statement": "3-adic, λ = 1, A = diag(1,3): t(A·wire_0) = −ln 3 ≈ −1.098612"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.PriceLaw.total_label",
+     "statement": "(d) the branch-label bound |R|·10·unit·ln|I|; (e) faces; (f) comparison v(g) ≤ v(h) + c.",
+     "hypotheses": [
+      "C full",
+      "g full"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/VolAPI.lean, VolRules and VolAPI (total_split, vol_face, vol_gets, total_gets)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:7.1"
+     ],
+     "api": [
+      {
+       "name": "PriceLaw.volume_face_le",
+       "role": "theorem",
+       "statement": "faces"
+      },
+      {
+       "name": "PriceLaw.volume_le_of_obtainable",
+       "role": "theorem",
+       "statement": "comparison"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one label",
+       "kind": "example",
+       "statement": "|I| = 1: the bound is 0"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.PriceLaw.volume_convex",
+     "statement": "(g) translation for good laws; (h) convexity in the score, joint convexity for nonarchimedean C; (i) tiled frames; (j) v(collapse g) ≤ λ·ln‖T‖_C − c_C·ln|R|; (l) homogeneity for exact laws.",
+     "hypotheses": [
+      "C full",
+      "g full"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/VolAPI.lean, VolRules and VolAPI (vol_transl, vol_convex, vol_joint, total_frame, collapse_le, vol_hom)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.4",
+      "target:4.5",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [
+      {
+       "name": "PriceLaw.volume_translate",
+       "role": "theorem",
+       "statement": "good laws"
+      },
+      {
+       "name": "PriceLaw.total_frame",
+       "role": "theorem",
+       "statement": "frames"
+      },
+      {
+       "name": "PriceLaw.volume_collapse_le",
+       "role": "theorem",
+       "statement": "collapse"
+      },
+      {
+       "name": "PriceLaw.volume_hom",
+       "role": "theorem",
+       "statement": "exact laws"
+      }
+     ],
+     "tests": [
+      {
+       "name": "collapse of a wire",
+       "kind": "example",
+       "statement": "0 ≤ 0 at both kinds of tariff: ‖I‖ = 1, or λ·ln √|R| − (λ/2)·ln|R| = 0"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "TauCeti.tendsto_mul_log_sum_mul_exp_div",
+     "statement": "(m) For a probability vector q on a finite set and c_i(w) → c_i, w·ln Σ q_i·e^(c_i(w)/w) → Σ q_i·c_i as w → ∞; for w > 0 and a countable family with Σ e^(c_i/w) = v < ∞, the supremum of soft_w over finite subfamilies is w·ln v; the Gibbs bound −Σ p_i ln p_i ≤ ln|I|.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Volume/Gibbs.lean; HeckeWeil/Prism/Ghz.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:OnlineConvexOptimization §3.2",
+      "mathlib:convexOn_exp",
+      "mathlib:ConvexOn.map_sum_le",
+      "mathlib:Real.log_le_sub_one_of_pos",
+      "mathlib:Real.abs_exp_sub_one_sub_id_le",
+      "mathlib:isLUB_hasSum"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.iSup_softMax_finset_eq",
+       "role": "theorem",
+       "statement": "countable soft maximum"
+      }
+     ],
+     "tests": [
+      {
+       "name": "large width",
+       "kind": "example",
+       "statement": "q = (1/2,1/2), c = (0,2): 1.005000 at w = 100, 1.000500 at w = 1000 → 1"
+      },
+      {
+       "name": "countable",
+       "kind": "example",
+       "statement": "c_i = −i, w = 1: w·ln v ≈ 0.458675; {0,…,9} gives ≈ 0.458630"
+      },
+      {
+       "name": "weights matter",
+       "kind": "non-example",
+       "statement": "w·ln(1 + e^(2/w)) ≥ w·ln 2 → ∞"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.PriceLaw.total_taggedSum",
+     "statement": "(k) t(Σ_(s₀) g_i) = Σ t(g_i) + (|r|·w({0} ∪ s₀)/2)·(N ln N − Σ d_i ln d_i); for s₁ ⊆ s₀, |t(Σ_(s₁) g_i) − Σ t(g_i)| ≤ N·unit·ln|I|.",
+     "hypotheses": [
+      "C full",
+      "g_i full and confined to s₀"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/VolAPI.lean, VolRules and VolAPI (total_sum, total_sum_bound); OAI26RHE Lemma 3.152 with (3.26)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:4.3",
+      "target:7.1",
+      "target:7.4",
+      "roadmap:OnlineConvexOptimization §3.2"
+     ],
+     "api": [
+      {
+       "name": "PriceLaw.total_taggedSum_bound",
+       "role": "theorem",
+       "statement": "the bound for s₁ ⊆ s₀"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one summand",
+       "kind": "example",
+       "statement": "correction 0"
+      },
+      {
+       "name": "two wires",
+       "kind": "example",
+       "statement": "two one-row wire_0 tagged at {a}: |r|·‖a‖·ln 2, agreeing with the direct hub price"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Fees",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.fee_prod",
+     "statement": "fee_P(r, g, J, φ) = P°(V_J, φ∘pr₁ + s∘pr₂; T). (1) products and shifts; (2) the exact fee of wire_0 and the soft-sum bound for concatenations with 10·u₀·ln|I|.",
+     "hypotheses": [
+      "C full"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/FeeAPI.lean (fee_prod, fee_shift, fee_wire, fee_concat); instance HeckeWeil/T/Volume/Partition.lean"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.3",
+      "target:5.3",
+      "target:5.4"
+     ],
+     "api": [
+      {
+       "name": "Price.fee",
+       "role": "definition",
+       "statement": "row-scored real hub price"
+      },
+      {
+       "name": "Price.fee_wire",
+       "role": "theorem",
+       "statement": "wire"
+      },
+      {
+       "name": "Price.fee_concat_le",
+       "role": "theorem",
+       "statement": "concatenations"
+      }
+     ],
+     "tests": [
+      {
+       "name": "wire at φ = 0",
+       "kind": "example",
+       "statement": "fee(wire_0, J, 0) = (J + c_C)·ln d"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.fee_partition",
+     "statement": "(3) For a label seen at 0 and weights q: M ≤ fee(g, J, φ_J) + 10·u₀·ln|I| for J > 0, and fee ≤ M + 10·u₀·ln|I| + ε for large J.",
+     "hypotheses": [
+      "C full",
+      "g full on each class"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/FeeAPI.lean (fee_lower, fee_upper); instance HeckeWeil/T/Volume/Partition.lean"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.4",
+      "target:8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one class",
+       "kind": "example",
+       "statement": "|I| = 1 reduces (3) to 7.1(a) for one price"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "The Bose measure",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.boseDensity",
+     "statement": "β(r) = cosh(r/2)/(8πr sinh³(r/2)), β_q(r) = β(r) − q⁴β(qr), B_q with density β_q(‖x‖) on Site, β*(r) = 1/(πr⁴), Z_q, m_q, v_q, σ_q(s, r), F_(q,s), lens, spectrum, scope, pairs and PL.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/Therm.lean; HeckeWeil/Prism/Kernel.lean (scaled, kernel, flux, slice, lens, spectrum, scope, bose, partition, occVar); HeckeWeil/Prism/PL/Basic.lean; HeckeWeil/Prism/PL/Pair.lean; OAI26RHE Definition 3.57"
+     },
+     "prerequisites": [
+      "roadmap:StandardDistributions §1.3",
+      "mathlib:MeasureTheory.Measure.withDensity",
+      "mathlib:tsum"
+     ],
+     "api": [
+      {
+       "name": "boseMeasure",
+       "role": "definition",
+       "statement": "B_q"
+      },
+      {
+       "name": "occupationPartition",
+       "role": "definition",
+       "statement": "Z_q"
+      },
+      {
+       "name": "PL",
+       "role": "definition",
+       "statement": "lattice generated by affine pairs"
+      }
+     ],
+     "tests": [
+      {
+       "name": "series at r = 1",
+       "kind": "example",
+       "statement": "both forms of β(1) ≈ 0.317084"
+      },
+      {
+       "name": "near 0",
+       "kind": "example",
+       "statement": "β_2(0.01) ≈ 0.019894 ≈ 15/(240π)"
+      },
+      {
+       "name": "partition",
+       "kind": "example",
+       "statement": "Z_0(1) ≈ 1.581977, Z_3(0) = 3"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "TauCeti.integral_eq_integral_norm_mul_integral_sphere",
+     "statement": "(i) For a Borel measure μ on a real inner product space V of dimension d ≥ 1, invariant under linear isometries, with ∫‖x‖dμ < ∞, and f Borel, positively homogeneous of degree 1 and bounded on the sphere: ∫ f dμ = (∫‖x‖dμ)·∫ f dσ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/Pupil/Spin.lean"
+     },
+     "prerequisites": [
+      "roadmap:StandardDistributions §12.1",
+      "tauceti:TauCeti.Probability.eq_measure_univ_smul_uniformSphereMeasure",
+      "tauceti:TauCeti.Probability.uniformSphereMeasure",
+      "mathlib:MeasureTheory.Measure.map",
+      "mathlib:MeasureTheory.Measure.withDensity"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Gaussian in dimension 3",
+       "kind": "example",
+       "statement": "1/√(2π) = 2√(2/π)·(1/4)"
+      },
+      {
+       "name": "invariance needed",
+       "kind": "non-example",
+       "statement": "point mass at e: 1 ≠ 1/4"
+      },
+      {
+       "name": "dimension 1",
+       "kind": "example",
+       "statement": "μ = δ₁ + δ₋₁, f = x⁺: 1 = 2·(1/2)"
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.boseDensity_nonneg",
+     "statement": "(a) 0 ≤ σ_q ≤ β*, monotonicity, continuity, β_q ≥ 0, measurability; (b) scaling; (c) splitting B_q + F_(0,q) = B_0; (d) integrability of 1 + ‖x‖ and of PL functions.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/KernelAPI.lean, KernelAPI (scaled_nonneg, scaled_le_starBeta, scaled_anti, scaled_cont, scaled_limit, beta_nonneg, volume_site, flux_scale, bose_split, flux_split, bose_integrableOn, bose_integrable, bose_PL0, bose_PL); instance HeckeWeil/Prism/Pupil/Kernel.lean"
+     },
+     "prerequisites": [
+      "target:9.1"
+     ],
+     "api": [
+      {
+       "name": "boseMeasure_add_flux",
+       "role": "theorem",
+       "statement": "splitting"
+      },
+      {
+       "name": "integrable_PL_boseMeasure",
+       "role": "theorem",
+       "statement": "integrability"
+      }
+     ],
+     "tests": [
+      {
+       "name": "comparison at 1",
+       "kind": "example",
+       "statement": "β(1) ≈ 0.317084 ≤ 1/π ≈ 0.318310"
+      },
+      {
+       "name": "q = 1",
+       "kind": "example",
+       "statement": "B_1 = 0 and F_(0,1) = B_0"
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.lens_mass",
+     "statement": "(e) In scope: lens and spectrum finite, lens mass τ^(−2) (s = 0) or s²·v_q(sτ), spectrum without atoms, squares of PL integrable; spectrum density 1/(2(x² + τ²)^(3/2)) at q = s = 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/KernelAPI.lean, KernelAPI (lens_finite, spectrum_finite, spectrum_integrable, spectrum_star, spectrum_shift, lens_mass)"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.3",
+      "mathlib:MeasureTheory.integral_fun_norm_addHaar"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lens at q = s = 0",
+       "kind": "example",
+       "statement": "both computations give 1/τ²"
+      },
+      {
+       "name": "q = 0, s = 1",
+       "kind": "example",
+       "statement": "lens mass v_0(1) = 1/(4 sinh²(1/2)) ≈ 0.920674"
+      }
+     ]
+    },
+    {
+     "id": "9.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.integral_hinge_boseMeasure",
+     "statement": "(f) ∫ (⟨u, x⟩ − a)⁺ dB_q = ‖u‖·ln Z_q(a/‖u‖) for a > 0, or q ≥ 1 and a ≥ 0; (g) Z_0(a) = 1/(1 − e^(−a)), Z_q(0) = q; (h) ∫ f dB_q = √(2π)·(∫ f dγ_Site)·ln q for q ≥ 1 and homogeneous f ∈ PL.",
+     "hypotheses": [
+      "a > 0, or q ≥ 1 and a ≥ 0 (for (f))",
+      "q ≥ 1 (for (h))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/KernelAPI.lean, KernelAPI (bose_hinge, partition_full, partition_zero, bose_hom); instance HeckeWeil/Prism/Pupil/Kernel.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "target:9.3",
+      "target:9.4",
+      "roadmap:StandardDistributions §1.3",
+      "roadmap:StandardDistributions §10.4"
+     ],
+     "api": [
+      {
+       "name": "occupationPartition_zero",
+       "role": "theorem",
+       "statement": "Z_q(0) = q"
+      },
+      {
+       "name": "integral_homogeneous_boseMeasure",
+       "role": "theorem",
+       "statement": "(h)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "projection",
+       "kind": "example",
+       "statement": "∫_1^∞ (t − 1)·Σ n e^(−nt) dt = ln Z_0(1) ≈ 0.458675"
+      },
+      {
+       "name": "first moment",
+       "kind": "example",
+       "statement": "∫‖x‖ dB_2 = 4 ln 2 ≈ 2.772589"
+      },
+      {
+       "name": "a = 0 at q = 0",
+       "kind": "non-example",
+       "statement": "∫⟨e,x⟩⁺ dB_0 = ∞"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Features and their prices",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Feature",
+     "statement": "(a) Features on a set of points: words with a separating view, a score, values; operations (shifts, push-forward, pull-back, cut, pure, atom, products, faces, multiplexed sums on Site, GHZ); P̂(F) = sup over finite boxes of the scored price.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/Feature.lean (Feature, sale, Feat, Quiet); HeckeWeil/Prism/Mux.lean (mux); HeckeWeil/Prism/Ghz.lean (ghz)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "mathlib:EReal"
+     ],
+     "api": [
+      {
+       "name": "Feature.price",
+       "role": "definition",
+       "statement": "P̂"
+      },
+      {
+       "name": "Feature.ghz",
+       "role": "definition",
+       "statement": "GHZ_u(s)"
+      },
+      {
+       "name": "Feature.mux",
+       "role": "definition",
+       "statement": "multiplexed sum"
+      }
+     ],
+     "tests": [
+      {
+       "name": "pure",
+       "kind": "example",
+       "statement": "P̂(pure 1) = 0"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Feature.Match",
+     "statement": "(b) Matching along f, g; routes from F to G with fee φ at a point along f, g, c.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/FeatureAPI.lean (shade, MatchFeatures, Routes, face, rescore)"
+     },
+     "prerequisites": [
+      "target:10.1"
+     ],
+     "api": [
+      {
+       "name": "Feature.Route",
+       "role": "definition",
+       "statement": "routes with a fee"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "example",
+       "statement": "identity maps match; the identity route has fee 0"
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Feature.price_rules",
+     "statement": "(1) finite features, zero values, pure, shifts, products, atoms; (2) matching, routes, faces, cuts; (3) P̂(F) ≤ sup_i P̂(F_i) + W(u)·ln|I| — at every (S, W); (4) joint convexity on Site.",
+     "hypotheses": [
+      "C nonarchimedean"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/FeatureAPI.lean (SaleRules, SaleAPI); instance HeckeWeil/Prism/Sale/Proof.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4",
+      "target:4.5",
+      "target:10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cold atoms",
+       "kind": "example",
+       "statement": "P̂(atom_p(s, φ)) is the largest score at a nonzero value"
+      },
+      {
+       "name": "sum bound attained",
+       "kind": "example",
+       "statement": "GHZ_u(0) at W(u) = 1: ln|I|"
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Feature.price_ghz",
+     "statement": "P̂(GHZ_u(s)) = soft_(W(u))(s), and W(u)·ln v for countable words; on Site, e^(P̂(F ⊕ G)/w(u)) = e^(P̂(F)/w(u)) + e^(P̂(G)/w(u)).",
+     "hypotheses": [
+      "C nonarchimedean"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/Ghz.lean; HeckeWeil/Prism/Sale/Mux.lean"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:7.4",
+      "target:10.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two words",
+       "kind": "example",
+       "statement": "ln 2 ≈ 0.693147"
+      },
+      {
+       "name": "countable",
+       "kind": "example",
+       "statement": "s_i = −i: ≈ 0.458675"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Test profiles, taps, masks and reads",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.testProfile",
+     "statement": "(a) Test contexts, test profiles as a commutative ordered monoid, [c], F∘x, f_*x.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/Bell.lean (Feature.onF, run, Bell, bell, eval, cash, via, through, send)"
+     },
+     "prerequisites": [
+      "target:10.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shifts",
+       "kind": "example",
+       "statement": "(x·[c])·[d] = x·[c + d]"
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Mask",
+     "statement": "(b) Taps tap(y, p); masks with main and branch pairs, good masks, profiles, words, N(m) = ∫(main − profile) dB_0, packets; banks, raise_b, below.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/Mask.lean (Mask, Good, tap, Data, total, raster, cellScore, raw, profile, normer, play, packet, Bank, raise, Below, tapFeat); OAI26RHE Definitions 3.55–3.56"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:11.1",
+      "mathlib:Nat.multinomial"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tap mask",
+       "kind": "example",
+       "statement": "N = 0 and the feature is the tap"
+      }
+     ]
+    },
+    {
+     "id": "11.3",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Reads",
+     "statement": "(c) Muting, and the read relation as the least relation closed under the seven rules.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/Mask.lean (Mute, Read); HeckeWeil/Prism/Sensor.lean (ValGE, Infers); OAI26RHE Definitions 3.60–3.61"
+     },
+     "prerequisites": [
+      "target:11.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "example",
+       "statement": "0 is read to every f"
+      }
+     ]
+    },
+    {
+     "id": "11.4",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.rootExtraction",
+     "statement": "(d) Root extraction of pairs r_i; Bose excess ex(f, g) = ∫(f − g)⁺ dB_0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/MaskAPI.lean (roots, excess)"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:11.1"
+     ],
+     "api": [
+      {
+       "name": "boseExcess",
+       "role": "definition",
+       "statement": "ex(f, g)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "hinge excess",
+       "kind": "example",
+       "statement": "ex(⟨e,x⟩ − 1, 0) = ln Z_0(1) ≈ 0.458675"
+      }
+     ]
+    },
+    {
+     "id": "11.5",
+     "kind": "theorem",
+     "name": "TauCeti.Measure.ext_of_hinge_integrals",
+     "statement": "(6) On a separable real Hilbert space, two s-finite Borel measures with no mass at 0, with equal finite hinge integrals for all x and a > 0 and a ↦ f(x, a) integrable on (0, ∞), are equal.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/Root/Unique.lean"
+     },
+     "prerequisites": [
+      "mathlib:MeasureTheory.Measure.ext_of_charFun",
+      "mathlib:MeasureTheory.lintegral_comp_eq_lintegral_meas_lt_mul",
+      "mathlib:MeasureTheory.Measure.withDensity"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "B_0",
+       "kind": "example",
+       "statement": "∫_0^∞ ln Z_0(a) da = π²/6 ≈ 1.644934; one-sided second moment π²/3 from the projected density"
+      },
+      {
+       "name": "mass at 0",
+       "kind": "non-example",
+       "statement": "μ and μ + δ_0 have the same hinge integrals"
+      }
+     ]
+    },
+    {
+     "id": "11.6",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.reads_rules",
+     "statement": "(1) packets of taps, 1 ≤ taps and good packets, reads by packets; (2) persistence and algebra maps; (3) and (4) bounds by Bose excesses and invariance.",
+     "hypotheses": [
+      "C nonarchimedean"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/MaskAPI.lean (MaskRules, MaskAPI); instance HeckeWeil/Prism/Mask/Proof.lean"
+     },
+     "prerequisites": [
+      "target:9.5",
+      "target:10.4",
+      "target:11.3",
+      "target:11.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "idempotent taps",
+       "kind": "example",
+       "statement": "tap(y,p)·tap(y,p) = tap(y,p) from (1) and (3)"
+      }
+     ]
+    },
+    {
+     "id": "11.7",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.rootExtraction_packet",
+     "statement": "(5) ρ∘(x·tap(X_i, r_i)) = ρ∘x; for good banks b_i below the intercepts of r_i, ρ∘(Π packet(b_i, X_i)) = [Σ ex(raise_(b_i)(r_i), r_i)].",
+     "hypotheses": [
+      "C nonarchimedean"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/MaskAPI.lean; HeckeWeil/Prism/Root/Scalar.lean; HeckeWeil/Prism/Root/Unique.lean; instance HeckeWeil/Prism/Mask/Proof.lean"
+     },
+     "prerequisites": [
+      "target:9.5",
+      "target:10.4",
+      "target:11.4",
+      "target:11.5",
+      "target:11.6",
+      "mathlib:riesz_extension",
+      "mathlib:RealRMK.rieszMeasure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no banks",
+       "kind": "example",
+       "statement": "ρ∘1 = [0]"
+      },
+      {
+       "name": "tap masks",
+       "kind": "example",
+       "statement": "excess ex(r_i, r_i) = 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "The limit of the Bose density",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.bose_cone_ideal_bound",
+     "statement": "For d ≥ 1 and p ∈ ℝ × ℝ² with p₁ ≥ 0: (1 + ‖p‖)⁵·δ·|cone(p) − ideal(p)| ≤ 32·e²·7!/(2π), with L = ln d, D = 2 ln(2 + L), δ = L + D, ℓ = d·ln(1/(1 − e^(−δ))), cone(p) = δ e^(ℓ+δ) β(‖x(p)‖), ideal(p) = e^(−(p₁ + ‖p₂‖²/2))/(2π).",
+     "hypotheses": [
+      "d ≥ 1",
+      "p₁ ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/Wire/Radial.lean (radialC, radial, beta_formula, factor_bounds, geometry, adj_error, adj_diff); HeckeWeil/Prism/Wire/Equation.lean"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "mathlib:Real.add_one_le_exp",
+      "mathlib:Real.pow_div_factorial_le_exp"
+     ],
+     "api": [
+      {
+       "name": "boseDensity_eq_tau",
+       "role": "theorem",
+       "statement": "β(r) = e^(−r)τ(e^(−r))/(2πr)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "numeric",
+       "kind": "example",
+       "statement": "worst ratio ≈ 4.5·10^(−5) (d=1) to 2.1·10^(−4) (d=10^30) over 20000 samples; bound ≈ 189666.05"
+      },
+      {
+       "name": "p₁ ≥ 0 needed",
+       "kind": "non-example",
+       "statement": "p = (−δ, 0) at d = 10³: ≈ 3.98·10^10 > bound"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "The two-wire estimate",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.volume_switch_sub_call",
+     "statement": "There is C ≥ 0 such that for finite nonempty R, a field K, a nonarchimedean tariff, a price P on Site, r > 0, a, b ∈ ℝ², s ∈ ℝ and L = ln|R|: |v_P(r, switch) − ∫ (r‖a − b‖√L z − s)⁺ dγ(z)| ≤ C·r·(‖a‖ + ‖b‖)·ln(2 + L); one may take C = 2(26 + 2ρ + 2μ), ρ = 16e²·7!, μ = √(π/2).",
+     "hypotheses": [
+      "C nonarchimedean",
+      "R nonempty",
+      "r > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Prism/Wire.lean (WireAPI, vol_sub_call); instance HeckeWeil/Prism/Wire/Conclusion.lean (wireAPI); OAI26RHE Definition 3.153, Proposition 3.154 (p. 305)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4",
+      "target:4.5",
+      "target:5.2",
+      "target:5.3",
+      "target:7.1",
+      "target:9.5",
+      "target:10.4",
+      "target:11.6",
+      "target:11.7",
+      "target:12.1",
+      "mathlib:ProbabilityTheory.stdGaussian",
+      "mathlib:ProbabilityTheory.gaussianReal",
+      "mathlib:integrable_one_add_norm"
+     ],
+     "api": [
+      {
+       "name": "Generator.switch",
+       "role": "definition",
+       "statement": "the switch"
+      }
+     ],
+     "tests": [
+      {
+       "name": "a = b = 0",
+       "kind": "example",
+       "statement": "both sides (−s)⁺, bound 0"
+      },
+      {
+       "name": "one row",
+       "kind": "example",
+       "statement": "|R| = 1: volume (−s)⁺ exactly, error 0"
+      },
+      {
+       "name": "constant",
+       "kind": "example",
+       "statement": "ρ ≈ 595853.48, C ≈ 2383470.95"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "sections": [
+    "§1.3",
+    "§8.1"
+   ],
+   "what": "placed tensors; W of a finite point set with its laws and integral formula"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§8.1",
+    "§8.3",
+    "§8.4",
+    "§8.5",
+    "§9.1",
+    "§9.2"
+   ],
+   "what": "soft maxima, flexible, local, cut and geometric prices, the entry bound, sums, labels, wires and moving legs"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "joint convexity and translation invariance of local prices in the placement"
+  },
+  {
+   "roadmap": "LowRankRandomizedAndTensorApproximation",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "the Gaussian width"
+  },
+  {
+   "roadmap": "StandardDistributions",
+   "sections": [
+    "§1.3",
+    "§10.4",
+    "§12.1"
+   ],
+   "what": "geometric law, chi law and its mean, uniform sphere and Gaussian polar decomposition"
+  },
+  {
+   "roadmap": "LargeDeviations",
+   "sections": [
+    "§6.1"
+   ],
+   "what": "method of types"
+  },
+  {
+   "roadmap": "OnlineConvexOptimization",
+   "sections": [
+    "§3.2"
+   ],
+   "what": "Gibbs variational formula"
+  },
+  {
+   "roadmap": "SubadditiveAndMultiplicativeErgodicTheorems",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Fekete's lemma"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartII",
+   "what": "planned: Layer 1, 2.2–2.4, 7.4, 9.1–9.5 and 11.5; relates its measures ν_t and Λ to B_0 and its prices on sets of sites to 2.3"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIV",
+   "what": "planned: 2.2, 2.3 and 3.1"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartV",
+   "what": "planned: 1.3, 2.1, 2.3, 3.1 and 4.1"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVIII",
+   "what": "planned: 3.1"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIX",
+   "what": "planned: Layers 1–8, especially 4.4(h), 5.4 and 7.1; the strip theorem"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartX",
+   "what": "planned: Layer 1"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "what": "planned: the Gaussian width (Layer 1)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "what": "planned: the Gaussian width (Layer 1)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "what": "planned: the Gaussian width and its Gaussian formula 1.2(c)"
+  }
+ ],
+ "gaps": []
+}
