@@ -382,8 +382,8 @@ counting bound at n = 5, 6, 7 and its failure at n = 1, 2 (2.5).
 
 ### Dependencies
 
-2.1 needs 1.1 and 1.4. 2.2 needs 1.1 and 1.4. 2.3 needs 1.2, 1.3 and 2.1. 2.4 needs 1.1. 2.5 needs
-2.4.
+2.1 needs 1.1 and 1.4. 2.2 needs 1.1 and 1.4, and DecisionTreeComplexity §1.1. 2.3 needs 1.2, 1.3
+and 2.1. 2.4 needs 1.1. 2.5 needs 2.4.
 
 ## Layer 3: gate equations
 
@@ -537,7 +537,8 @@ unused code in a checked array (3.4); the table of exclusive or (3.5).
 
 ### Dependencies
 
-3.1 needs 1.1. 3.2 needs 3.1. 3.3 needs 3.1 and 3.2. 3.4 needs 1.4 and 2.1. 3.5 needs 1.1 and 3.1.
+3.1 needs 1.1. 3.2 needs 3.1. 3.3 needs 3.1 and 3.2, and PropositionalSatisfiability §1.1. 3.4 needs
+1.4 and 2.1. 3.5 needs 1.1 and 3.1.
 
 ## Layer 4: codes of integers on words
 
@@ -952,7 +953,7 @@ for products and for Option, whose code also has flag 1 on the elements of Y and
 
 (Proved here.)
 
-*Needs:* §§4.2, 5.5 and 6.1; Mathlib `Rat.div_int_inj`.
+*Needs:* §§1.2, 1.3, 1.4, 4.2, 5.5 and 6.1; Mathlib `Rat.div_int_inj`.
 
 **Checks.**
 
@@ -973,8 +974,8 @@ two codes of one half, and the order of rationals for 1 ≤ a, b ≤ 2 (7.4).
 
 ### Dependencies
 
-7.1 needs 1.3, 1.4 and 4.1. 7.2 needs 1.1, 4.2 and 4.3. 7.3 needs 1.3 and 1.4. 7.4 needs 4.2, 5.5
-and 6.1.
+7.1 needs 1.3, 1.4 and 4.1. 7.2 needs 1.1, 4.2 and 4.3. 7.3 needs 1.3 and 1.4. 7.4 needs 1.2, 1.3,
+1.4, 4.2, 5.5 and 6.1.
 
 ## Layer 8: comparator networks on words and the bitonic networks
 
@@ -1027,7 +1028,10 @@ particular, for each such Y the map has a circuit over B₂ with these counts. I
 c joins a wire to itself, the circuit of the route, built from the test padded to exactly k gates,
 has exactly length(c)·(k + 4w) gates. If c sorts `Bool`, its output on Y^N is sorted for ≺
 (`TauCeti.ComparatorNetwork.sorts_of_sorts_bool`, ComparisonSortingAndSelection §4.2).
-(Proved here.)
+(Proved here; OAI26lib: HeckeWeil/Flats/Sort/Reorder.lean, act_cost, a form of the statement for
+the networks of HeckeWeil/Flats/Sort/Pass.lean, lists of layers on 2^h wires, run with a
+comparison of k gates, with a gate bound of another form: 2^h·1024·(1 + k + width) per layer,
+where width is the number of bits of a record, and no bound on the depth.)
 
 Route: one compare–exchange of 8.1 per comparator (i, j) with i ≠ j, none for (i, i), composed in
 the order of the list (`TauCeti.ComparatorNetwork.apply_append`); along every wire the depth grows
@@ -1100,14 +1104,16 @@ i < 2^(m−1), the later stages are those of 8.3, and every comparator is standa
 - Both forms sort every linear order, with h(h + 1)·2^h/4 comparators and depth h(h + 1)/2
   (for the directed form, `bitonicSort_sorts` and `bitonicSort_length_depth`).
 - On 2^h = 2^g·2^(h−g) wires indexed i = 2^g·σ + ρ with ρ < 2^g, the partner of i at a stage j of
-  the directed form or of the merge changes ρ if j < g and changes bit j − g of σ if j ≥ g.
+  the directed form or of the merge changes ρ and keeps σ if j < g, and keeps ρ and changes bit
+  j − g of σ alone if j ≥ g.
 
 (Batcher, pp. 309–310: sorting 2^p items with (p² + p)·2^(p−2) elements in p(p + 1)/2 levels.
-Savage, Section 6.8, Theorem 6.8.2, gives another merging network for two sorted sequences, which
-merges the even-indexed entries of one with the odd-indexed entries of the other, with the
-comparator count and depth of 8.3 on the same number of wires, and builds a sorting network from
-it. OAI26lib: Shared/Batcher.lean, sort, sort_map, sort_monotone, partner,
-partner_local, partner_cross, phaseDirection and Layer.minSel; HeckeWeil/Flats/Sort/Pass.lean,
+Savage, Section 6.8, Theorem 6.8.2, gives Batcher's bitonic merging network in another form, a
+network that merges two sorted sequences by merging the even-indexed entries of one with the
+odd-indexed entries of the other, with the comparator count and depth of 8.3 on the same number of
+wires, and builds the bitonic sorting network from it (Theorem 6.8.3). OAI26lib:
+Shared/Batcher.lean, sort, sort_map, sort_monotone, partner, partner_local, partner_cross,
+phaseDirection and Layer.minSel; HeckeWeil/Flats/Sort/Pass.lean,
 Pass, network, length_network and sorted, the mirror form as a list of layers, each given by an
 XOR mask, the partner of i being i XOR mask, and by one index bit, of length at most h², whose
 output is sorted for every key with values in a linear order.)
@@ -1158,8 +1164,10 @@ inputs (8.5).
 
 ### Dependencies
 
-8.1 needs 1.3, 1.4 and 5.3. 8.2 needs 1.3, 1.4 and 8.1. 8.3 needs only
-ComparisonSortingAndSelection §§4.1 and 4.2. 8.4 needs 8.3. 8.5 needs 8.2 and 8.4.
+8.1 needs 1.3, 1.4 and 5.3. 8.2 needs 1.3, 1.4 and 8.1, and ComparisonSortingAndSelection §§4.1 and
+4.2. 8.3 needs only ComparisonSortingAndSelection §§4.1 and 4.2. 8.4 needs 8.3, and
+ComparisonSortingAndSelection §§4.1 and 4.2. 8.5 needs 8.2 and 8.4, and
+ComparisonSortingAndSelection §4.5.
 
 ## Layer 9: stable sorting
 
@@ -1218,12 +1226,15 @@ HeckeWeil/Flats/Sort/Reorder.lean, reorder, the data composed with `Tuple.sort` 
 Gates.reorder_wire, a gate bound of another form for it.)
 
 Route: 9.1 with 8.2 on records of L + w_d bits, for the circuit of the record test by flag, key
-and position, which reads no datum and has k + 2w_k + 4h + 2 gates: the key test (k), an equality
-of keys (5.4, 2w_k − 1 gates), a comparison of positions (5.3, 4h − 3 gates), one gate for each of
-the two flag tests [f < f′] and [f = f′], and four gates to combine the five signals. The 2^h
-records of one input have distinct positions, so on them this circuit computes the strict test of
-the record order of 9.1; the circuit of 8.2, built from it and the network alone, therefore sorts
-the records of every input. The padding records are sources and cost no gate.
+and position, which reads no datum and, for h ≥ 1 and w_k ≥ 1, has k + 2w_k + 4h + 2 gates: the
+key test (k), an equality of keys (5.4, 2w_k − 1 gates), a comparison of positions (5.3, 4h − 3
+gates), one gate for each of the two flag tests [f < f′] and [f = f′], and four gates to combine
+the five signals. For w_k = 0 and h ≥ 1 the equality of keys is the constant 1 and one combining
+gate is not needed, which leaves k + 4h + 2 gates. For N = 1, h = 0: every comparator of a network
+on one wire is (0, 0), so 8.2 uses no gate and no test is needed. The 2^h records of one input
+have distinct positions, so on them this circuit computes the strict test of the record order of
+9.1; the circuit of 8.2, built from it and the network alone, therefore sorts the records of every
+input. The padding records are sources and cost no gate.
 
 *Needs:* §§1.2, 5.3, 5.4, 8.2 and 9.1; ComparisonSortingAndSelection §4.5.
 
@@ -1253,9 +1264,9 @@ ComparisonSortingAndSelection §4.5, S = S(h); then, with the padding records (1
 
 **Checks.**
 
-- With k = 4w_k − 3, the bound of 9.2 exceeds that of 9.3 by S·(2w_k − 2), so they agree for
-  w_k = 1: for N = 4 and w_d = 1 (h = 2, L = 4) both give 6·33 = 198 gates with the bitonic network,
-  and 5·33 = 165 with the odd–even merge sorting network.
+- For w_k ≥ 1 and k = 4w_k − 3 (5.3), the bound of 9.2 exceeds that of 9.3 by S·(2w_k − 2), so
+  they agree for w_k = 1: for N = 4 and w_d = 1 (h = 2, L = 4) both give 6·33 = 198 gates with
+  the bitonic network, and 5·33 = 165 with the odd–even merge sorting network.
 
 ### Examples
 
@@ -1413,7 +1424,7 @@ addresses (10.3); a write and a read from either initial value (10.4).
 
 ## Downstream consumers
 
-Each entry names a roadmap planned on this one and what the target filed for it asks of this one;
+Each entry names a roadmap planned on this one and the use it plans to make of this one;
 these are planned uses, and nothing is stated here about the contents of those roadmaps.
 
 - NoPatchRuleByDiagonalization, Part I: derivations (1.5) over B_max(4,w), and the encodings of
@@ -1427,8 +1438,9 @@ these are planned uses, and nothing is stated here about the contents of those r
 - ArithmeticTensorProductFormulaPartVIII: Layers 1 and 2.
 - LocalCertificationOfGraphProperties: the unique solution 3.1.
 - Roadmaps that meet these objects without citing this one: ArithmeticTensorPricesPartII, whose
-  derivability with width w and cost k (§8.1) is 1.5 over B_max(4,w), and SatisfiabilityComplexity,
-  whose tableau of a machine run (§5.2) is checked cell by cell as in 3.4; both are compared under
+  derivability with width w and cost k (ArithmeticTensorPricesPartII §8.1) is 1.5 over
+  B_max(4,w), and SatisfiabilityComplexity, whose tableau of a machine run
+  (SatisfiabilityComplexity §5.2) is checked cell by cell as in 3.4; both are compared under
   Scope and ownership below. NEXPNotSubsetPPoly builds Boolean circuits of its own in its Layer 1,
   for its circuit families and P/poly; they are the circuits of 1.1 with one output, as said under
   Scope and ownership below.

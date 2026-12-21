@@ -33,7 +33,8 @@ The headline theorems stated here:
 * addition, comparison, multiplication and division of words over `B₂` with their gate counts
   (5.1, 5.3, 6.1, 6.2);
 * a comparator network and a circuit `T` of a strict test give one circuit on words that computes
-  the network on every linear order on which `T` is the strict test (8.2); the bitonic merge sorts every bitonic input, and the bitonic sorting network sorts every
+  the network on every linear order on which `T` is the strict test (8.2);
+  the bitonic merge sorts every bitonic input, and the bitonic sorting network sorts every
   linear order, with their counts and depths (8.3, 8.4);
 * a network that sorts `Bool` sorts padded records stably, with the position as last key (9.1);
 * a memory trace is consistent exactly when, along the stable sort of its addresses, every read
