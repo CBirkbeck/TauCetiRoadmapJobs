@@ -1,0 +1,1168 @@
+{
+  "roadmap": "NoPatchRuleByDiagonalization",
+  "title": "No patch rule by diagonalization",
+  "parent": null,
+  "summary": "The first of ten parts writing out the diagonal argument by which the patch rule fails, for a reading φ that is dyadic or modulo an integer m ≥ 2. It owns the three definitions in which the readings differ (exponent weight, modulus, expansion), nearness in a reading with its calculus and its comparison with the norm of Mathlib's circle group, arbitrarily large scales, easy functions and emissions, flows with values in ℚ or ℚ² exposed on any list of darts with disks and open lifts along any list, panels with any number of terminals, the degenerate cases of the area identity and the comparisons of port maps with combinatorial maps and of sparse partitions with minors, local rules with integer weights and kits over any set Δ (the carriers of ArithmeticTensorPricesPartII §8.1 widened), the values in a reading of soups, hosts, patches, bundles of kits and looms, the socket lemma and full kits of decks, the seven classes and the four inputs as named statements, the diagonal (host diagonal, phase A and phase B cannot all hold), the conditional failure of the patch rule, and its failure in every reading from the inputs stated by ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.4. The dyadic objects are cited from ArithmeticTensorPricesPartII §8.1, and the reading modulo m, the vocabulary of port maps, the classes and the failure modulo m from PlanarPricesInPositiveCharacteristic §§2.1–2.5.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Readings, nearness, scales and the bit language",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "Reading",
+          "statement": "A reading φ is either dyadic or, for an integer m ≥ 2, modulo m. It fixes the exponent weight ω_φ(e) for e ∈ ℤ (2^e dyadic, [e = 0] modulo m), the modulus μ_φ (2 dyadic, m modulo m) and expansion: for x ∈ ℤ and integers e_j, v_j over a finite J, x expands as (e_j, v_j)_j when x = Σ_j 2^(e_j)·v_j in ℝ (dyadic), resp. when e_j = 0 for every j and x ≡ Σ_j v_j modulo m. The reading enters the values of soups and hosts, the patch rule, the coefficients of cost gates, bundle values, compression, looms and nearness, and nothing else.",
+          "hypotheses": [
+            "m ≥ 2 for the reading modulo m",
+            "J finite"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/Flavor.lean (Flavor, Working, cash, modulus, Expands); the two proofs split by the reading: D/Clip.lean, D/GrammarExpand.lean"
+          },
+          "prerequisites": [
+            "mathlib:ZMod"
+          ],
+          "api": [
+            {
+              "name": "Reading.weight_zero",
+              "role": "evaluation",
+              "statement": "ω_φ(0) = 1 in every reading"
+            },
+            {
+              "name": "Reading.weight_nonneg",
+              "role": "structure",
+              "statement": "ω_φ(e) ≥ 0 for every e"
+            },
+            {
+              "name": "Reading.two_le_modulus",
+              "role": "structure",
+              "statement": "μ_φ ≥ 2 in every reading"
+            },
+            {
+              "name": "Reading.weight_add_dyadic",
+              "role": "compatibility",
+              "statement": "in the dyadic reading ω_φ(a + b) = ω_φ(a)·ω_φ(b)"
+            },
+            {
+              "name": "Reading.weight_mul_le_residue",
+              "role": "compatibility",
+              "statement": "modulo m, ω_φ(a)·ω_φ(b) = [a = 0]·[b = 0] ≤ ω_φ(a + b), strict at a = 1, b = −1"
+            },
+            {
+              "name": "Reading.expands_single",
+              "role": "constructor",
+              "statement": "x expands as the one-term family (0, x) in every reading"
+            },
+            {
+              "name": "Reading.expands_add",
+              "role": "closure",
+              "statement": "if x expands as a family over J and y over K, then x + y expands as the family over the disjoint union of J and K"
+            },
+            {
+              "name": "Reading.expands_congr_residue",
+              "role": "compatibility",
+              "statement": "modulo m, expansion of x as (e_j, v_j)_j depends on x and the v_j only through their residues modulo m"
+            }
+          ],
+          "tests": [
+            {
+              "name": "expands_empty",
+              "kind": "degenerate",
+              "statement": "x expands as the empty family iff x = 0 (dyadic), resp. iff m divides x (modulo m)"
+            },
+            {
+              "name": "three_dyadic_not_mod_two",
+              "kind": "non-example",
+              "statement": "3 expands as ((1, 1), (0, 1)) dyadically and not modulo 2; 3 expands as (0, 1) modulo 2 and not dyadically"
+            },
+            {
+              "name": "weight_neg_one",
+              "kind": "computation",
+              "statement": "ω_φ(−1) = 1/2 in the dyadic reading and 0 modulo 2, while μ_φ = 2 in both"
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "Reading.Near",
+          "statement": "For reals ε, u, u′, u is ε-near u′ in reading φ when |u − u′ − μ_φ·z| ≤ ε for some z ∈ ℤ. (a) This holds iff the class of u − u′ in AddCircle μ_φ has norm at most ε. (b) (i) ε-near and δ-near compose to (ε + δ)-near (modulo m, the API of PlanarPricesInPositiveCharacteristic §2.1); (ii) if u_i is err(n)-near u′_i over a finite set of at most 2^k elements and k + l ≤ n, then Σ u_i is err(l)-near Σ u′_i; (iii) err(a)-near and err(b)-near compose to err(c)-near when c < a and c < b; (iv) if u is ε-near u′ and u = 1 + u′ then ε ≥ 1.",
+          "hypotheses": [
+            "φ a reading",
+            "err(n) = 2^(−n)"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/Near.lean (Near, err, Near.symm, Near.mono, Near.sum, Near.trans, Near.sum_budget, Near.trans_budget, Near.diag)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "mathlib:AddCircle",
+            "mathlib:AddCircle.norm_eq",
+            "mathlib:round_le",
+            "mathlib:norm_add_le"
+          ],
+          "api": [
+            {
+              "name": "Reading.near_iff_norm",
+              "role": "characterisation",
+              "statement": "u is ε-near u′ iff the class of u − u′ in AddCircle μ_φ has norm ≤ ε"
+            },
+            {
+              "name": "Reading.Near.symm",
+              "role": "structure",
+              "statement": "nearness is symmetric in u and u′"
+            },
+            {
+              "name": "Reading.Near.mono",
+              "role": "structure",
+              "statement": "ε-near implies ε′-near for ε ≤ ε′"
+            },
+            {
+              "name": "Reading.near_refl",
+              "role": "simp",
+              "statement": "u is 0-near u"
+            },
+            {
+              "name": "Reading.not_near_of_neg",
+              "role": "structure",
+              "statement": "no two reals are ε-near for ε < 0"
+            },
+            {
+              "name": "Reading.Near.sum",
+              "role": "closure",
+              "statement": "if u_i is ε_i-near u′_i over a finite set, Σ u_i is (Σ ε_i)-near Σ u′_i"
+            },
+            {
+              "name": "Reading.Near.trans",
+              "role": "lemma",
+              "statement": "(i): ε-near then δ-near gives (ε + δ)-near"
+            },
+            {
+              "name": "Reading.Near.sum_budget",
+              "role": "lemma",
+              "statement": "(ii): at most 2^k terms each err(n)-near, k + l ≤ n, give err(l)-near sums"
+            },
+            {
+              "name": "Reading.Near.trans_budget",
+              "role": "lemma",
+              "statement": "(iii): err(a)-near then err(b)-near gives err(c)-near when c < a, c < b"
+            },
+            {
+              "name": "Reading.Near.diag",
+              "role": "lemma",
+              "statement": "(iv): if u = 1 + u′ is ε-near u′ then ε ≥ 1"
+            }
+          ],
+          "tests": [
+            {
+              "name": "modulus_one_excluded",
+              "kind": "non-example",
+              "statement": "at modulus 1, 1 is 0-near 0 (z = 1), so (iv) fails; every real is 1/2-near 0"
+            },
+            {
+              "name": "diag_sharp",
+              "kind": "degenerate",
+              "statement": "1 + u′ is 1-near u′ with z = 0 in every reading; modulo 2 also with z = 1"
+            },
+            {
+              "name": "near_mod_three",
+              "kind": "computation",
+              "statement": "modulo 3 and u − u′ = 2.6, u is 0.4-near u′ (z = 1) and not 0.3-near"
+            },
+            {
+              "name": "trans_budget_needs_lt",
+              "kind": "non-example",
+              "statement": "at modulus 2, 0 is 1/2-near 1/2 and 1/2 is 1/2-near 1, but 0 is not 1/2-near 1: (iii) fails at a = b = c = 1"
+            },
+            {
+              "name": "sum_budget_needs_count",
+              "kind": "non-example",
+              "statement": "modulo 4, 1 is 1-near 0 but 1 + 1 = 2 is not 1-near 0: two terms exceed the count 2^0"
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "theorem",
+          "name": "Scale.exists_large",
+          "statement": "For every t ∈ ℕ there is a scale (natural numbers f, T with 10^5000 ≤ f < T and T^f < 2^T, as in ArithmeticTensorPricesPartII §8.1) with T ≥ t.",
+          "hypotheses": [
+            "t ∈ ℕ"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/Scale.lean (Scale, Scale.exists_large)"
+          },
+          "prerequisites": [
+            "roadmap:ArithmeticTensorPricesPartII §8.1"
+          ],
+          "api": [
+            {
+              "name": "Scale.B_one",
+              "role": "evaluation",
+              "statement": "at every scale B(1) = 2^T and T > 10^5000"
+            },
+            {
+              "name": "Scale.neighbour_neighbour",
+              "role": "simp",
+              "statement": "the neighbour across j of the neighbour across j of p is p"
+            }
+          ],
+          "tests": [
+            {
+              "name": "scale_at_zero",
+              "kind": "computation",
+              "statement": "f = 10^5000, u = 2·10^5000, T = 2^(4·10^5000): T^f = 2^(4·10^10000) < 2^T"
+            },
+            {
+              "name": "not_scale_succ",
+              "kind": "non-example",
+              "statement": "f = 10^5000 and T = f + 1 is not a scale: T^f ≥ 2^(16000·f) > 2^T"
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "definition",
+          "name": "Codec.Emits",
+          "statement": "Over the derivability and presentations of ArithmeticTensorPricesPartII §8.1 on a set Σ of situations: the presentation bits of Y → {0, 1}^I are its I coordinates; g : Σ → Y is easy with width w and cost k from A when every presentation bit composed with g is derivable so; q : Σ → ℤ^C is emitted with width w and cost k from A when it is the sum over at most k slots of an amount (derivable, of absolute value at most 2^k) placed at an easy destination; the standard presentations are a word by itself, a bit by one coordinate, {0, …, M − 1} by its ⌈log₂ M⌉ binary digits, products and families by juxtaposition. Derivability, easiness, emission and fastness persist under larger width, larger cost and larger A.",
+          "hypotheses": [
+            "Σ a set",
+            "A a set of bits on Σ",
+            "w, k ∈ ℕ"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/DSL.lean (Makes, Makes.weaken, Bit, Test, Digits, Codec, Codec.Easy, Codec.Fast, Codec.word, Codec.bool, Codec.fin, Codec.prod, Codec.pi); D/SoupFast.lean (Codec.Emissions, Codec.Emits)"
+          },
+          "prerequisites": [
+            "roadmap:ArithmeticTensorPricesPartII §8.1",
+            "mathlib:Nat.clog",
+            "mathlib:Int.testBit"
+          ],
+          "api": [
+            {
+              "name": "Codec.Easy",
+              "role": "definition",
+              "statement": "g is easy when every presentation bit composed with g is derivable with width w and cost k from A"
+            },
+            {
+              "name": "Codec.fin",
+              "role": "constructor",
+              "statement": "{0, …, M − 1} presented by Nat.clog 2 M binary digits"
+            },
+            {
+              "name": "Makes.mono",
+              "role": "structure",
+              "statement": "derivability with (w, k, A) gives derivability with (w′, k′, A′) for w ≤ w′, k ≤ k′, A ⊆ A′"
+            },
+            {
+              "name": "Codec.Easy.mono",
+              "role": "structure",
+              "statement": "easiness persists under larger width, cost and set of bits"
+            },
+            {
+              "name": "Codec.Emits.mono",
+              "role": "structure",
+              "statement": "emission persists under larger width, cost and set of bits"
+            },
+            {
+              "name": "Codec.Fast.mono",
+              "role": "structure",
+              "statement": "fastness of a presentation persists under larger width and cost"
+            },
+            {
+              "name": "Makes.of_mem",
+              "role": "constructor",
+              "statement": "the bits of A and the two constants are derivable at cost 0"
+            },
+            {
+              "name": "Codec.emits_zero",
+              "role": "constructor",
+              "statement": "the zero charge is emitted at cost 0 with no slots"
+            },
+            {
+              "name": "Codec.word_fast",
+              "role": "constructor",
+              "statement": "the word presentation of {0, 1}^I is fast with every width and every cost k ≥ #I"
+            }
+          ],
+          "tests": [
+            {
+              "name": "fin_five_fast",
+              "kind": "computation",
+              "statement": "{0, …, 4} is presented by 3 digits with image indicator ¬(b₂ ∧ (b₁ ∨ b₀)), fast with every width and cost ≥ 3"
+            },
+            {
+              "name": "fin_one_empty",
+              "kind": "degenerate",
+              "statement": "{0} has the presentation of length Nat.clog 2 1 = 0"
+            },
+            {
+              "name": "floor_log_not_injective",
+              "kind": "non-example",
+              "statement": "⌊log₂ 5⌋ = 2 digits do not present {0, …, 4} injectively"
+            },
+            {
+              "name": "neg_one_digits",
+              "kind": "computation",
+              "statement": "−1 has every two's-complement digit 1 (Int.testBit), derivable at cost 0 from the constants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Port maps",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "theorem",
+          "name": "Map.sum_exposed_eq_zero",
+          "statement": "For a port map G on a finite set V and a list b of darts, in which a dart may occur more than once and need not be a stub: a flow exposed on b with values in A = ℚ or A = ℚ² is a function u from the darts to A with sum 0 at every vertex and u(d′) = −u(d) for every dart d not occurring in b, d′ its partner; for values in ℚ² its total area is Σ_v area(u(v, 0), u(v, 1), u(v, 2), u(v, 3)); G is a disk along b when every flow exposed on b with values in ℚ² has total area area(u(b)), and lifts openly along b when every list l in ℚ² of the length of b with sum 0 is u(b) for a flow exposed on b with values in ℚ² of total area area(l); along a list of distinct stubs these are the area identity of ArithmeticTensorPricesPartII §8.1 and the flows and open lifts of PlanarPricesInPositiveCharacteristic §2.2. A panel with b terminals, for every b ∈ ℕ: a port map G on a finite set V with terminal : V → {none, 0, …, b − 1} such that G is connected, each i < b is the terminal of exactly one vertex r_i, the dart (r_i, 0) is a stub, and G is a disk along (r_0, 0), …, (r_(b−1), 0); for b ≥ 1 these are the panels of PlanarPricesInPositiveCharacteristic §2.2. For a port map G on a finite set: (a) if b is a list of distinct stubs and u a flow exposed on b, with values in ℚ or ℚ², then Σ_(d∈b) u(d) = 0; (b) a single vertex with four stubs is a disk along its four darts in port order, and not along every order of them; (c) the map on the empty set is connected, a disk along the empty list and k-sparse for every k; (d) for every list b of darts, the flows exposed on b with values in ℚ, and those with values in ℚ², form ℚ-vector spaces, a function from the darts to ℚ² is a flow exposed on b exactly when both coordinates are flows exposed on b with values in ℚ, and the first coordinates of the flows exposed on the empty list with values in ℚ² are exactly the flows exposed on the empty list with values in ℚ.",
+          "hypotheses": [
+            "G a port map on a finite set V",
+            "flows, disks, open lifts and (d): b any list of darts, repetitions and darts that are not stubs allowed",
+            "(a): b a list of distinct stubs",
+            "b ∈ ℕ, 0 included, for panels"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/Map.lean (Map, Env, Map.env, Map.Preconn, Map.induce, Map.Part); D/Disk.lean (wedge, area, totalArea, Flow, Disk, OpenLift, Limited, Panel); D/SeparatorSpec.lean (Map.arcs, Map.Sparse, Map.cross)"
+          },
+          "prerequisites": [
+            "roadmap:ArithmeticTensorPricesPartII §8.1",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+          ],
+          "api": [
+            {
+              "name": "Map.Flow",
+              "role": "definition",
+              "statement": "a flow exposed on a list b of darts with values in ℚ or ℚ²: sum 0 at every vertex and u(d′) = −u(d) for every dart d not occurring in b"
+            },
+            {
+              "name": "Map.Disk",
+              "role": "definition",
+              "statement": "G is a disk along a list b of darts when every flow exposed on b with values in ℚ² has total area area(u(b))"
+            },
+            {
+              "name": "Map.OpenLift",
+              "role": "definition",
+              "statement": "G lifts openly along a list b of darts when every list l in ℚ² of the length of b with sum 0 is u(b) for a flow exposed on b with values in ℚ² of total area area(l)"
+            },
+            {
+              "name": "Map.flow_iff_coordinates",
+              "role": "characterisation",
+              "statement": "for every list b, a function from the darts to ℚ² is a flow exposed on b iff both coordinates are flows exposed on b with values in ℚ; flows form ℚ-vector spaces"
+            },
+            {
+              "name": "Map.disk_single",
+              "role": "constructor",
+              "statement": "the one-vertex map with four stubs is a disk along its darts in port order"
+            },
+            {
+              "name": "Map.preconn_empty",
+              "role": "evaluation",
+              "statement": "the empty map is connected"
+            },
+            {
+              "name": "Map.disk_empty",
+              "role": "evaluation",
+              "statement": "the empty map is a disk along the empty list"
+            },
+            {
+              "name": "Map.sparse_empty",
+              "role": "evaluation",
+              "statement": "the empty map is k-sparse for every k"
+            }
+          ],
+          "tests": [
+            {
+              "name": "port_order_matters",
+              "kind": "non-example",
+              "statement": "with values (1, 0), (0, 1), (−1, 0), (0, −1) the area in port order is 2 and in the order 0, 2, 1, 3 is 0, so the vertex is not a disk along 0, 2, 1, 3"
+            },
+            {
+              "name": "area_reversed_square",
+              "kind": "computation",
+              "statement": "area((0, −1), (−1, 0), (0, 1), (1, 0)) = −2"
+            },
+            {
+              "name": "panel_no_terminal",
+              "kind": "degenerate",
+              "statement": "one vertex with four stubs and b = 0: flows exposed on the empty list vanish, total area 0 = area of the empty list, connected, so a panel with 0 terminals; PlanarPricesInPositiveCharacteristic §2.2 (b ≥ 1) has none"
+            },
+            {
+              "name": "flow_nonstub_list",
+              "kind": "computation",
+              "statement": "one vertex with the ports 0, 1 paired and 2, 3 stubs, b = ((v, 0), (v, 1)): the flows are (a, −a, 0, 0) with a in ℚ or ℚ²; total area 0 = area(a, −a), so a disk along b, and every (x, −x) is u(b) for (x, −x, 0, 0) of total area 0, so it lifts openly along b; a definition along distinct stubs only does not apply"
+            },
+            {
+              "name": "repeated_dart_disk_not_open_lift",
+              "kind": "non-example",
+              "statement": "one vertex with four stubs, b = ((v, 0), (v, 0)): the only flow is 0, so a disk along b; ((1, 0), (−1, 0)) has sum 0 but u(b) has two equal entries, so it does not lift openly along b"
+            },
+            {
+              "name": "boundary_sum_hypotheses",
+              "kind": "non-example",
+              "statement": "(a) needs both hypotheses: ports 0, 1 paired and b = ((v, 0)), not a stub: flows (a, −a, 0, 0), sum along b is a; four stubs and b = ((v, 0), (v, 0), (v, 1)), not distinct: flows (a, −a, 0, 0), sum along b is a + a − a = a"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "theorem",
+          "name": "Map.isConnected_toCombinatorialMap_iff",
+          "statement": "(a) A port map without stubs on a finite nonempty set V, with its involution α and the port successor σ(v, i) = (v, i + 1 mod 4), is a combinatorial map in the sense of PlanarMaps §1.1, all vertices of degree 4, and it is connected iff that combinatorial map is connected in the sense of PlanarMaps §1.2. (b) For a partition into connected blocks and a finite set s of blocks, arcs are symmetric; the graph on the nonempty blocks of s with the arcs as edges is a minor of the simple graph of G in the sense of LaplacianSpectraAndSpanningTrees §11.3 with the blocks as branch sets; if G is k-sparse it has at most 100·(#s + k) edges.",
+          "hypotheses": [
+            "(a) G without stubs, V finite and nonempty",
+            "(b) π : V → I a partition into connected blocks, s a finite set of blocks"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "no locator: the comparison is written here; its objects are those of D/Map.lean (Map, Map.Adj, Map.Part) and D/SeparatorSpec.lean (Map.arcs, Map.Sparse)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "roadmap:PlanarMaps §1.1",
+            "roadmap:PlanarMaps §1.2",
+            "roadmap:LaplacianSpectraAndSpanningTrees §11.3",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+          ],
+          "api": [
+            {
+              "name": "Map.toCombinatorialMap",
+              "role": "constructor",
+              "statement": "the combinatorial map (σ, α) of a port map without stubs"
+            },
+            {
+              "name": "Map.arcs_symm",
+              "role": "structure",
+              "statement": "(w, w′) is an arc iff (w′, w) is"
+            },
+            {
+              "name": "Map.isMinor_arcGraph",
+              "role": "compatibility",
+              "statement": "the arc graph on the nonempty blocks of s is a minor of the simple graph of G with the blocks as branch sets"
+            },
+            {
+              "name": "Map.card_arcGraph_edges_le",
+              "role": "lemma",
+              "statement": "if G is k-sparse the arc graph has at most 100·(#s + k) edges"
+            }
+          ],
+          "tests": [
+            {
+              "name": "empty_map_not_combinatorially_connected",
+              "kind": "non-example",
+              "statement": "the empty port map is connected but its combinatorial map, with no dart, is not connected in the sense of PlanarMaps §1.2"
+            },
+            {
+              "name": "figure_eight",
+              "kind": "computation",
+              "statement": "α = (0 1)(2 3), σ = (0 1 2 3): faces of σα are {0, 2}, {1}, {3}, V − E + F = 2; limited by 0"
+            },
+            {
+              "name": "one_vertex_torus",
+              "kind": "computation",
+              "statement": "α = (0 2)(1 3): σα = (0 3 2 1), one face, V − E + F = 0; not limited by 1"
+            },
+            {
+              "name": "path_partitions",
+              "kind": "non-example",
+              "statement": "on the path u – v – w, the blocks {u, v}, {w} give two arcs and one edge; {u, w}, {v} is not a partition into connected blocks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Values in a reading",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "definition",
+          "name": "Soup.val",
+          "statement": "For a soup of ArithmeticTensorPricesPartII §8.1 at an input x: S_φ(x) = Σ_μ ω_φ(e(μ))·Π_(r∈μ) weight(r) over the valid multisets; c_i(x) the signed count of valid multisets of exponent sum −i; for a host F, C_i(x) = Σ_c Π_p F(p, x(p), i, c_p) over the wirings and F_φ(x) = Σ_(i=0)^D ω_φ(−i)·C_i(x). (a) S_φ(x) = Σ_(i=0)^D ω_φ(−i)·c_i(x); hence C_i(x) = [i = 0] + c_i(x) for every i gives F_φ(x) = 1 + S_φ(x), in both readings at once. (b) Dyadically these are the values of ArithmeticTensorPricesPartII §8.1; modulo m, F_φ(x) = C_0(x) and S_φ(x) = c_0(x), the values of PlanarPricesInPositiveCharacteristic §2.1(i)–(ii), integers as the API of that section states.",
+          "hypotheses": [
+            "a scale",
+            "φ a reading",
+            "x an input"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/Soup.lean (Soup, Soup.Valid, Soup.val, Soup.pinCounts, Soup.val_by_pin, Scale.Paired, Host, Host.pinCounts, Host.val, Host.val_eq_one_add)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3",
+            "target:1.4",
+            "roadmap:ArithmeticTensorPricesPartII §8.1",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.1",
+            "mathlib:Multiset",
+            "mathlib:finsum"
+          ],
+          "api": [
+            {
+              "name": "Soup.pinCounts",
+              "role": "definition",
+              "statement": "c_i(x), the signed count of valid multisets of exponent sum −i"
+            },
+            {
+              "name": "Soup.val_by_pin",
+              "role": "characterisation",
+              "statement": "S_φ(x) = Σ_(i=0)^D ω_φ(−i)·c_i(x)"
+            },
+            {
+              "name": "Host.val",
+              "role": "definition",
+              "statement": "F_φ(x) = Σ_(i=0)^D ω_φ(−i)·C_i(x)"
+            },
+            {
+              "name": "Host.val_eq_one_add",
+              "role": "theorem",
+              "statement": "C_i(x) = [i = 0] + c_i(x) for every i implies F_φ(x) = 1 + S_φ(x)"
+            },
+            {
+              "name": "Soup.val_residue",
+              "role": "evaluation",
+              "statement": "modulo m, S_φ(x) = c_0(x) and F_φ(x) = C_0(x)"
+            },
+            {
+              "name": "Soup.addCoord",
+              "role": "compatibility",
+              "statement": "adding a coordinate of threshold 0 and no charge keeps valid multisets, values, group sparsity, smallness and fastness"
+            }
+          ],
+          "tests": [
+            {
+              "name": "host_pins_zero_one",
+              "kind": "non-example",
+              "statement": "pin counts C_0 = 0, C_1 = 1: F_φ = 1/2 dyadically and 0 modulo 2; the constant weight 1 would give 1"
+            },
+            {
+              "name": "empty_multiset",
+              "kind": "degenerate",
+              "statement": "the empty multiset is valid at x iff Σ_p q′(p, x(p), c) ≤ θ(c) at every c, and then contributes 1"
+            },
+            {
+              "name": "valid_finite",
+              "kind": "characterisation",
+              "statement": "at most (#rows + 1)^cap valid multisets"
+            },
+            {
+              "name": "card_wirings",
+              "kind": "computation",
+              "statement": "there are 2^(n·N·L/2) wirings"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "definition",
+          "name": "PatchRule",
+          "statement": "A local rule: finitely many states, a message in ℕ² at every state and port, an integer weight at every state; small at width w when it has at most 2^w states, message numbers below 2^w and weights in {−1, 0, 1}. Partition function Z(x) at distinct stubs as legs: the sum of the products of the weights over the state choices whose messages are swapped across every pair of partners other than a leg and equal x_i at leg_i; patches and pieces for s legs carry such rules. The rules of ArithmeticTensorPricesPartII §8.1 are those with weights in {−1, 0, 1}. PR_φ: for every K ∈ ℕ there is M > 0 such that for all L, H > 2M and all large w, every patch with at most K vertices, rules small at width w and s > 0 distinct stubs as legs has at most 2^(2w) pieces P_j for s legs (PlanarPricesInPositiveCharacteristic §2.3) with −Lw ≤ e_j ≤ (H + M)w, rules small at width 1000(K + 1)w, and at width 1000w when (−L + M)w < e_j < Hw, such that at every x ∈ (ℕ²)^s, Z(x) expands as (e_j, Z_j(x))_j in reading φ. Dyadically this is the patch rule of ArithmeticTensorPricesPartII §8.1; modulo m, that of PlanarPricesInPositiveCharacteristic §2.1(v).",
+          "hypotheses": [
+            "φ a reading"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/PatchLocal.lean (LocalRule, LocalRule.Small, Map.Matched, Map.partition); D/PatchSpec.lean (Patch.Piece, Patch.Piece.Bounds, Patch.CanExpand, PatchRule)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:ArithmeticTensorPricesPartII §8.1",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.1",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.3",
+            "mathlib:Filter.atTop",
+            "mathlib:finsum",
+            "mathlib:finprod"
+          ],
+          "api": [
+            {
+              "name": "PatchRule.dyadic_iff",
+              "role": "equivalence",
+              "statement": "PR_φ in the dyadic reading is the patch rule of ArithmeticTensorPricesPartII §8.1"
+            },
+            {
+              "name": "PatchRule.residue_iff",
+              "role": "equivalence",
+              "statement": "PR_φ modulo m is the patch rule at m of PlanarPricesInPositiveCharacteristic §2.1(v)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "legs_out_of_range",
+              "kind": "degenerate",
+              "statement": "Z(x) = 0 where some number of some x_i is at least 2^w, and the expansion is asked there too"
+            },
+            {
+              "name": "residue_window",
+              "kind": "computation",
+              "statement": "modulo m every e_j = 0 and (−L + M)w < 0 < Hw, so the pieces have rules small at width 1000w"
+            },
+            {
+              "name": "no_legs_false",
+              "kind": "non-example",
+              "statement": "one vertex, four stubs, one state of weight −1: closed partition function −1 is not Σ_j 2^(e_j)·1, so s = 0 must be excluded in the dyadic reading; modulo m it is congruent to r pieces with no vertex, r < m the residue of −1, so there s > 0 is inherited, not forced"
+            },
+            {
+              "name": "rule_not_small",
+              "kind": "non-example",
+              "statement": "one vertex, four stubs, one state of weight 2 with message (0, 0) at every port: a patch of local rules with closed partition function 2, small at no width and not a rule of ArithmeticTensorPricesPartII §8.1"
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "theorem",
+          "name": "Socket.bal_iff_exists_match",
+          "statement": "Records r_v with a socket (ordered pair of keys) at each of four ports, placed at the vertices of a finite set V: (a)(i) their multiset is balanced (the multiset of sockets is unchanged by reversing every socket) iff some port map on V realises them (the socket at the partner of every dart is the reverse of the socket at the dart); (ii) if distinct darts carry distinct sockets, at most one map realises them. A kit on b ≥ 1 terminals over a set Δ, finite or not, has the data and the assembly condition of a kit of ArithmeticTensorPricesPartII §8.1 (which takes Δ finite). (b) For a deck over a set Δ (the data of a kit with heat except weights, with a local rule at each record), the full kit — records (r, y) for a state y of the rule of r, port sockets ((k, h), (k′, h′)) from the socket (k, k′) of r and the message (h, h′) of y — satisfies the assembly condition.",
+          "hypotheses": [
+            "V finite",
+            "a deck on b ≥ 1 terminals over a set Δ, finite or not, for (b)"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/GrammarSocket.lean (Socket, InBal, sockets, Bal, Map.Match, Multiset.tab_involutive, inBal_tab, bal_tab, Map.Match.unique); D/GrammarKnit.lean (Knit, Knit.heat, Kit); D/GrammarProject.lean (Deck, Deck.full)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:3.2",
+            "roadmap:ArithmeticTensorPricesPartII §8.1",
+            "mathlib:Multiset"
+          ],
+          "api": [
+            {
+              "name": "Map.Match.unique",
+              "role": "lemma",
+              "statement": "if distinct darts carry distinct sockets, at most one realising map"
+            },
+            {
+              "name": "Kit.forgetHeat",
+              "role": "projection",
+              "statement": "a kit with heat gives a kit of ArithmeticTensorPricesPartII §8.1 by forgetting the heat"
+            },
+            {
+              "name": "Deck.full",
+              "role": "constructor",
+              "statement": "the full kit of a deck"
+            },
+            {
+              "name": "Deck.full_assembly",
+              "role": "theorem",
+              "statement": "the full kit satisfies the assembly condition"
+            }
+          ],
+          "tests": [
+            {
+              "name": "two_realisations",
+              "kind": "non-example",
+              "statement": "sockets (a, b), (b, a), (c, c), (c, c) at one vertex: realised with 2, 3 stubs and with 2, 3 paired"
+            },
+            {
+              "name": "one_realisation",
+              "kind": "computation",
+              "statement": "sockets (a, b), (b, a), (c, c), (d, d), a ≠ b and c ≠ d: the four sockets are distinct and the only realisation pairs 0 with 1 and fixes 2, 3"
+            },
+            {
+              "name": "coincident_keys",
+              "kind": "non-example",
+              "statement": "a = b = c = 0, d = 1: sockets (0, 0), (0, 0), (0, 0), (1, 1) are realised by the identity and the three transpositions of two of the ports 0, 1, 2, four involutions, so a ≠ b is needed for uniqueness"
+            },
+            {
+              "name": "unbalanced",
+              "kind": "non-example",
+              "statement": "a socket (a, b), a ≠ b, with no dart carrying (b, a) is realised by no map"
+            },
+            {
+              "name": "full_kit_messages",
+              "kind": "compatibility",
+              "statement": "across a realised pair of full-kit darts the deck sockets are reverses and the messages are swaps"
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "definition",
+          "name": "CompressionProperty",
+          "statement": "Configurations, costs and cost gates of kits over a set Δ (3.3) are those of ArithmeticTensorPricesPartII §8.1 read with Δ any set; a slab with b terminals is a panel with b terminals (2.1) with a local rule (3.2) at each vertex and a bit for every state, its value S(x) the closed partition function over states with bit x_i at the terminal vertex r_i. The bundle value is a finite sum, configurations having no repeated record. For a cost gate, κ_φ(j, c) = ω_φ(j + c(τ)) if the gate accepts (j, c), else 0; the bundle value of kits K_1, …, K_r at bits x_i and j is Σ κ_φ(j, Σ_i cost(c_i))·Π_i weight(c_i) over tuples of configurations; a compression in reading φ of a family of slabs (S_a) is a finite Δ with #Δ ≤ B(1), a gate with |g| ≤ 1, |l| ≤ D and kits K_a with at most 2^(B(t+100)) records and keys and charges at most 2^(B(1)) in absolute value, such that for all finite families with Σ b_(a_i) ≤ N·B(z), all bits and all j ≤ 0, ω_φ(j)·Π_i S_(a_i)(x_i) is err(N·B(z)·B(1))-near in φ the bundle value, and accepted tuples have at most N·B(z)·B(1) records and exponent in [−D, 0]; CP_φ: for all p, z, t with t ≥ 100 there is T₀ such that at every scale with T ≥ T₀ every family of slabs with at least one terminal, within size B(p) and width B(t), has a compression in φ.",
+          "hypotheses": [
+            "φ a reading",
+            "Δ any set for kits, cost gates and bundle values; Δ finite with #Δ ≤ B(1) in a compression",
+            "z, t ∈ ℕ"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/GrammarKnit.lean (Kit, Knit.Valid, Knit.Cfg, Knit.cost, Kit.weight, CostGate, CostGate.Accept, CostGate.exponent, bundleValue); D/GrammarProject.lean (CostGate.coeff); D/GrammarSpec.lean (Slab, Slab.Small, Slab.value, Grammar.Tiny, Grammar.Compression, HasCompression)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.2",
+            "target:1.3",
+            "target:2.1",
+            "target:3.2",
+            "target:3.3",
+            "roadmap:ArithmeticTensorPricesPartII §8.1",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.1"
+          ],
+          "api": [
+            {
+              "name": "Knit.Valid.nodup",
+              "role": "lemma",
+              "statement": "a configuration of a kit has no repeated record, so a kit with k records has at most 2^k configurations at each x"
+            },
+            {
+              "name": "CostGate.coeff",
+              "role": "definition",
+              "statement": "κ_φ(j, c)"
+            },
+            {
+              "name": "bundleValue",
+              "role": "definition",
+              "statement": "the bundle value in reading φ"
+            },
+            {
+              "name": "Compression",
+              "role": "definition",
+              "statement": "a compression in reading φ of a family of slabs"
+            },
+            {
+              "name": "CompressionProperty.dyadic_iff",
+              "role": "equivalence",
+              "statement": "dyadically, bundle value, compressions and CP_φ are those of ArithmeticTensorPricesPartII §8.1"
+            },
+            {
+              "name": "CompressionProperty.residue_iff",
+              "role": "equivalence",
+              "statement": "modulo m they are those of PlanarPricesInPositiveCharacteristic §2.1(iii)"
+            },
+            {
+              "name": "CompressionProperty.heat_iff",
+              "role": "compatibility",
+              "statement": "CP_φ is the same for kits with and without heat"
+            }
+          ],
+          "tests": [
+            {
+              "name": "empty_family_gate",
+              "kind": "degenerate",
+              "statement": "r = 0, j = 0: 1 must be near κ_φ(0, 0), so every compression's gate accepts (0, 0) and every limit is ≥ 0"
+            },
+            {
+              "name": "coeff_values",
+              "kind": "computation",
+              "statement": "for c(τ) = 1: at j = −1, κ_φ = 1 in both readings at modulus 2; at j = −2, 1/2 dyadically and 0 modulo 2"
+            },
+            {
+              "name": "one_vertex_slab",
+              "kind": "computation",
+              "statement": "one vertex, four stubs, terminal 0, states of weights 1, −1 and bits 0, 1: value 1 at x = 0 and −1 at x = 1"
+            },
+            {
+              "name": "infinite_delta",
+              "kind": "degenerate",
+              "statement": "Δ = ℕ, b = 1, no key and no record: the assembly condition is vacuous, so a kit over ℕ; no configuration at either bit, bundle value 0 for every gate on ℕ and every j"
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "kind": "definition",
+          "name": "Loom.val",
+          "statement": "A loom: a finite set R of labels with a test on environments of labellings (PlanarPricesInPositiveCharacteristic §2.2) and per label a mark bit, a processor with a bit, an exponent, a weight in {−1, 0, 1} and charges in ℤ^Δ. A multiset μ of labels is valid at x when it is weavable, its marked pairs form exactly {(p, x(p))}, its total charge is ≤ 0 at every δ, #μ ≤ N·B(peak + 10^20) and −D ≤ Σ_μ exponent ≤ 0. Value: Σ over valid μ of ω_φ(Σ_μ exponent)·Π_μ weight. The valid multisets are finitely many, each has exactly N marked labels, and a multiset is valid at no more than one input.",
+          "hypotheses": [
+            "a scale",
+            "φ a reading",
+            "Δ finite"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/PhaseALoom.lean (Loom, Loom.Woven, Loom.Weavable, Loom.Inputs, Loom.Checks, Loom.Valid, Loom.val)"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3",
+            "roadmap:ArithmeticTensorPricesPartII §8.1",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+            "mathlib:Multiset",
+            "mathlib:finsum"
+          ],
+          "api": [
+            {
+              "name": "Loom.finite_valid",
+              "role": "structure",
+              "statement": "at most (#R + 1)^(N·B(peak + 10^20)) valid multisets"
+            },
+            {
+              "name": "Loom.card_marked",
+              "role": "lemma",
+              "statement": "every valid multiset has exactly N marked labels"
+            },
+            {
+              "name": "Loom.valid_unique_input",
+              "role": "lemma",
+              "statement": "a multiset is valid at no more than one input"
+            }
+          ],
+          "tests": [
+            {
+              "name": "no_marks",
+              "kind": "degenerate",
+              "statement": "a loom without marked labels has no valid multiset and value 0"
+            },
+            {
+              "name": "empty_multiset_invalid",
+              "kind": "non-example",
+              "statement": "the empty multiset is weavable but valid at no input"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "The named statements",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "definition",
+          "name": "MapClasses",
+          "statement": "The seven classes, propositions without a reading, are the statements (a)–(g) of PlanarPricesInPositiveCharacteristic §2.2 for the maps of ArithmeticTensorPricesPartII §8.1: (OL) open lifts, (SR) sparse minors, (NS) name and sum schemes, (PC) panel certificates for all M and b ≥ 1, (CS) bounded-scale separators, (GA) graded arithmetic for every budget and set of input bits, (MS) mesoscopic separators. Routes: Part II for (OL), (SR); Part III for (NS), (PC) given (NS), (CS); Part IX for (GA), (MS) given (GA).",
+          "hypotheses": [],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/DiskSpec.lean (HasOpenLift, SparseGenus, PanelCert, HasPanelCert); D/SeparatorSpec.lean (Cut, SepScheme, HasSeparator, NameScheme, SumScheme, HasNames); D/SeparatorGraded.lean (budgets, grades, Numeric); D/MesoSpec.lean (HasMeso)"
+          },
+          "prerequisites": [
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+            "roadmap:ArithmeticTensorPricesPartII §8.1"
+          ],
+          "api": [
+            {
+              "name": "HasOpenLift",
+              "role": "definition",
+              "statement": "(OL), PlanarPricesInPositiveCharacteristic §2.2(a)"
+            },
+            {
+              "name": "SparseGenus",
+              "role": "definition",
+              "statement": "(SR), PlanarPricesInPositiveCharacteristic §2.2(b)"
+            },
+            {
+              "name": "HasNames",
+              "role": "definition",
+              "statement": "(NS), PlanarPricesInPositiveCharacteristic §2.2(c)"
+            },
+            {
+              "name": "HasPanelCert",
+              "role": "definition",
+              "statement": "(PC), PlanarPricesInPositiveCharacteristic §2.2(d)"
+            },
+            {
+              "name": "HasSeparator",
+              "role": "definition",
+              "statement": "(CS), PlanarPricesInPositiveCharacteristic §2.2(e)"
+            },
+            {
+              "name": "Graded.Numeric",
+              "role": "definition",
+              "statement": "(GA), PlanarPricesInPositiveCharacteristic §2.2(f)"
+            },
+            {
+              "name": "HasMeso",
+              "role": "definition",
+              "statement": "(MS), PlanarPricesInPositiveCharacteristic §2.2(g)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "panel_cert_needs_terminal",
+              "kind": "non-example",
+              "statement": "with b = 0 the last clause of a panel certificate forbids every passing labelling on a nonempty map, against the first clause on a nonempty panel with no terminal (the vertex with four stubs, 2.1)"
+            },
+            {
+              "name": "meso_budget",
+              "kind": "computation",
+              "statement": "f(n) = B(10^24·32^n) with w = B(1000) is a budget: f(n) ≥ 4096 and f(n)^32 = f(n + 1)"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "definition",
+          "name": "HostDiagonal",
+          "statement": "PA_φ: there is T₀ such that at every scale with T ≥ T₀ every fast host F has a soup A, small and fast of type A, with F_φ(x) 1/4-near A_φ(x) in φ at every input. PB_φ: there is T₀ such that at every scale with T ≥ T₀ every soup A small and fast of type A has a soup B small and fast of type B with A_φ(x) 1/4-near B_φ(x) at every input. HD_φ: at every scale some fast host F has, for every soup S small and fast of type B, an input x with F_φ(x) = 1 + S_φ(x). (a) Dyadically these are the conclusions of ArithmeticTensorPricesPartII §8.1(d), (e) and its input (a); modulo m those of PlanarPricesInPositiveCharacteristic §2.4 (d_m), (e_m), (a_m). (b) If some fast host has, against every such soup, an input with C_i(x) = [i = 0] + c_i(x) for all i, then HD_φ holds in every reading with the same host.",
+          "hypotheses": [
+            "φ a reading"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/Final.lean (PhaseA); D/SoupFast.lean (PhaseB); D/Host.lean (Host.Fast, HostDiagonal)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.4",
+            "target:3.1",
+            "roadmap:ArithmeticTensorPricesPartII §8.1",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.4"
+          ],
+          "api": [
+            {
+              "name": "PhaseA",
+              "role": "definition",
+              "statement": "PA_φ"
+            },
+            {
+              "name": "PhaseB",
+              "role": "definition",
+              "statement": "PB_φ"
+            },
+            {
+              "name": "HostDiagonal.of_pinCounts",
+              "role": "theorem",
+              "statement": "the pin form of the diagonal gives HD_φ in every reading with the same host"
+            },
+            {
+              "name": "HostDiagonal.dyadic_iff",
+              "role": "equivalence",
+              "statement": "the dyadic instances are ArithmeticTensorPricesPartII §8.1(a), (d), (e)"
+            },
+            {
+              "name": "HostDiagonal.residue_iff",
+              "role": "equivalence",
+              "statement": "the instances modulo m are PlanarPricesInPositiveCharacteristic §2.4 (a_m), (d_m), (e_m)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "fast_typeA_typeB",
+              "kind": "compatibility",
+              "statement": "fast of type A implies fast of type B by monotonicity (B(1000) ≤ B(30000), B(10^200) ≤ B(10^600))"
+            },
+            {
+              "name": "small_typeA_not_typeB",
+              "kind": "non-example",
+              "statement": "the caps N·B(10^1000 + 10^20) and N·B(10^1000 − 10^899) differ by B(10^20 + 10^899)"
+            },
+            {
+              "name": "quantifier_order",
+              "kind": "characterisation",
+              "statement": "in HD_φ the host is chosen before the soup with no threshold; in PA_φ, PB_φ the threshold comes first"
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "definition",
+          "name": "DiagonalInputs",
+          "statement": "(I1_φ) HD_φ (Part V). (I2_φ) Given (PC), (OL), (SR), (CS): PR_φ implies CP_φ (Part VIII). (I3_φ) Given (SR), (MS): CP_φ implies PA_φ (Part IX). (I4_φ) CP_φ implies PB_φ (Part X). (a) ArithmeticTensorPricesPartII §8.1(a), (c), (d), (e) give (I1_φ)–(I4_φ) dyadically and PlanarPricesInPositiveCharacteristic §2.4 gives them modulo every m ≥ 2. (b) Conversely, with the classes of PlanarPricesInPositiveCharacteristic §2.2, (I1_φ)–(I4_φ) give those supplier inputs.",
+          "hypotheses": [
+            "φ a reading"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/Host.lean (HostDiagonal); D/GrammarSpec.lean (PatchImpliesCompression); D/Final.lean (CompressionImpliesPhaseA, CompressionImpliesPhaseB); D/SoupFast.lean (PhaseB); terms: D/HostSimulate.lean (Host.stepFlavor), D/GrammarStep.lean (PatchImpliesCompression.stepFlavor), D/PhaseA.lean (CompressionImpliesPhaseA.stepFlavor), D/PhaseBOutput.lean (Recut.stepFlavor)"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.4",
+            "target:4.1",
+            "target:4.2",
+            "roadmap:ArithmeticTensorPricesPartII §8.1",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.4"
+          ],
+          "api": [
+            {
+              "name": "PatchImpliesCompression",
+              "role": "definition",
+              "statement": "(I2_φ)"
+            },
+            {
+              "name": "CompressionImpliesPhaseA",
+              "role": "definition",
+              "statement": "(I3_φ)"
+            },
+            {
+              "name": "CompressionImpliesPhaseB",
+              "role": "definition",
+              "statement": "(I4_φ)"
+            },
+            {
+              "name": "DiagonalInputs.of_suppliers",
+              "role": "relation",
+              "statement": "the supplier inputs give (I1_φ)–(I4_φ) in both readings"
+            },
+            {
+              "name": "DiagonalInputs.toSuppliers",
+              "role": "relation",
+              "statement": "with the classes, (I1_φ)–(I4_φ) give the supplier inputs"
+            }
+          ],
+          "tests": [
+            {
+              "name": "classes_per_input",
+              "kind": "characterisation",
+              "statement": "(SR) enters (I2_φ) and (I3_φ); (NS), (GA) enter no input directly; (I1_φ), (I4_φ) take no class"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "The failure of the patch rule",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "theorem",
+          "name": "diagonal_impossible",
+          "statement": "For every reading φ: (a) HD_φ, PA_φ and PB_φ do not all hold; (b) given (I1_φ)–(I4_φ) and (OL), (SR), (PC), (CS), (MS), the patch rule PR_φ fails.",
+          "hypotheses": [
+            "φ a reading",
+            "(b): the four inputs and five classes"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "D/Final.lean (diagonal_impossible); FF/NoPatch.lean (no_patch)"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.3",
+            "target:3.2",
+            "target:3.4",
+            "target:4.1",
+            "target:4.2",
+            "target:4.3"
+          ],
+          "api": [
+            {
+              "name": "not_patchRule_of_inputs",
+              "role": "theorem",
+              "statement": "(b): the conditional failure of PR_φ"
+            }
+          ],
+          "tests": [
+            {
+              "name": "budget_quarter",
+              "kind": "computation",
+              "statement": "1/4 + 1/4 = 1/2 < 1; at modulus 2 and z = 1, |1 − 2| = 1 > 1/2"
+            },
+            {
+              "name": "host_before_soup",
+              "kind": "characterisation",
+              "statement": "B is produced from A after F is fixed; a diagonal whose host depends on the soup does not close the argument"
+            },
+            {
+              "name": "instances",
+              "kind": "compatibility",
+              "statement": "dyadically the route is steps 2–3 of ArithmeticTensorPricesPartII §8.1; modulo m the route of PlanarPricesInPositiveCharacteristic §2.5"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "theorem",
+          "name": "not_patchRule",
+          "statement": "For every reading φ, PR_φ fails: dyadically from ArithmeticTensorPricesPartII §8.1(a), (c), (d), (e) through 4.3(a) and 5.1(a); modulo m this is PlanarPricesInPositiveCharacteristic §2.5 through 3.2. It holds as far as the named statements of Layer 4 do, whose routes Parts II, III, V and VIII–X write.",
+          "hypotheses": [
+            "φ a reading",
+            "the inputs of ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.4, as stated there"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "FF/NoPatch.lean (no_patch); dyadic crossing form: D/PatchCrossing.lean (CrossingRule), D/PatchSpec.lean (CrossingImpliesPatch), D/Final.lean (NoCrossing.assemblyStep), assembled in lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/TensorHeight.lean"
+          },
+          "prerequisites": [
+            "target:3.2",
+            "target:3.4",
+            "target:4.2",
+            "target:4.3",
+            "target:5.1",
+            "roadmap:ArithmeticTensorPricesPartII §8.1",
+            "roadmap:PlanarPricesInPositiveCharacteristic §2.5"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "both_readings_at_two",
+              "kind": "compatibility",
+              "statement": "at modulus 2 the dyadic and the modulo-2 patch rules differ and both fail"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "ArithmeticTensorPricesPartII",
+      "sections": ["§8.1"],
+      "what": "the dyadic objects (scales, derivability, presentations, hosts, soups, maps and the area identity along distinct stubs, local rules with weights in {−1, 0, 1}, patches and the bounds of the patch rule, kits over a finite Δ, cost gates, slabs, compressions; 3.2–3.4 widen the rules, kits and slabs), the inputs (a)–(e) and the first step of its route"
+    },
+    {
+      "roadmap": "PlanarPricesInPositiveCharacteristic",
+      "sections": ["§2.1", "§2.2", "§2.3", "§2.4", "§2.5"],
+      "what": "the reading modulo m, the vocabulary of port maps (its flows and open lifts along distinct stubs being the instances of 2.1), panels with b ≥ 1 terminals and the seven classes, pieces with small rules, the inputs modulo m and the failure of the patch rule modulo every m ≥ 2"
+    },
+    {
+      "roadmap": "PlanarMaps",
+      "sections": ["§1.1", "§1.2"],
+      "what": "combinatorial maps and their connectedness, for comparison (2.2)"
+    },
+    {
+      "roadmap": "LaplacianSpectraAndSpanningTrees",
+      "sections": ["§11.3"],
+      "what": "minor models of simple graphs, for comparison (2.2)"
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "NoPatchRuleByDiagonalizationPartII",
+      "what": "filed part II, not yet a package: open lifts and sparse minors (4.1), on Layer 2"
+    },
+    {
+      "roadmap": "NoPatchRuleByDiagonalizationPartIII",
+      "what": "filed part III: names, sums, panel certificates and bounded-scale separators (4.1)"
+    },
+    {
+      "roadmap": "NoPatchRuleByDiagonalizationPartIV",
+      "what": "filed part IV: the calculus of the bit language of 1.4 and of slabs"
+    },
+    {
+      "roadmap": "NoPatchRuleByDiagonalizationPartV",
+      "what": "filed part V: the host diagonal (4.2, 4.3)"
+    },
+    {
+      "roadmap": "NoPatchRuleByDiagonalizationPartVI",
+      "what": "filed part VI: the step from the crossing rule to the patch rule (3.2, 5.2)"
+    },
+    {
+      "roadmap": "NoPatchRuleByDiagonalizationPartVII",
+      "what": "filed part VII: grammars, projections, zippers and catalogs (3.3, 3.4)"
+    },
+    {
+      "roadmap": "NoPatchRuleByDiagonalizationPartVIII",
+      "what": "filed part VIII: (I2_φ), one compression round and the schedule (4.3)"
+    },
+    {
+      "roadmap": "NoPatchRuleByDiagonalizationPartIX",
+      "what": "filed part IX: (GA), (MS), (I3_φ) and the regularity of looms (3.5, 4.1, 4.3)"
+    },
+    {
+      "roadmap": "NoPatchRuleByDiagonalizationPartX",
+      "what": "filed part X: (I4_φ) and the final statements (4.3, 5.2)"
+    }
+  ],
+  "gaps": []
+}
