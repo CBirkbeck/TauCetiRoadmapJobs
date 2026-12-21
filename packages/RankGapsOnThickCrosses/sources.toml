@@ -8,7 +8,7 @@ title = "The Tate conjecture for divisors in positive characteristic"
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "theorem"
-locator = "Definitions 3.2-3.6 (p. 19); Section 3.5.1 (p. 22); Definition 4.1 (p. 22); Lemmas 4.2-4.3 (p. 23); Lemma 4.4 (p. 24); Theorem 5.1 (p. 25); Definition 5.2 and Lemma 5.3 (p. 26); display (5.2) and Lemma 5.4 (p. 27); Lemma 5.5 (p. 28); Corollary 7.2 (p. 38)"
+locator = "Definitions 3.2-3.6 (p. 19); Definitions 3.7-3.10 (pp. 20-21); Section 3.5.1 (p. 22); Definition 4.1 (p. 22); Lemmas 4.2-4.3 (p. 23); Lemma 4.4 (p. 24); Lemma 5.3 (p. 26); display (5.2) and Lemma 5.4 (p. 27); Lemma 5.5 (p. 28)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
 fetched_at = "2026-12-21T04:39:49Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers equal the PDF positions. The labels and lines of build/main.tex are not the printed statement numbers; cite the printed numbers. Same file and key as in packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
-cited_for = ["Scope", "Final targets"]
+cited_for = ["1.2", "2.8", "3.1", "3.2", "4.2", "5.1", "5.2", "6.2", "6.4", "7.2", "Scope and ownership"]
 
 [[source]]
 id = "OAI26lib"
@@ -33,8 +33,8 @@ sha256 = "26ab396deab62547b507290a4e72a865617b956c352d7c1903adaaff92b91bd3"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. The design cites declarations by name and file, never by line. Same key as in packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
-cited_for = ["Scope", "Final targets"]
+version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. The design cites declarations by name and file, never by line; file names are relative to lean/OAI/AlgebraicGeometry/FunctionFieldBSD. Same key as in packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
+cited_for = ["Layers 0-7 (Locator lines)", "Scope and ownership"]
 
 [[source]]
 id = "StacksEtale"
@@ -42,7 +42,7 @@ authors = "The Stacks project authors"
 title = "The Stacks project, Chapter Étale Cohomology"
 year = 2026
 locator_scheme = "tag"
-locator = "Theorem 03PU (enough geometric points); Proposition 03QP and Lemma 0959 (finite pushforward: stalks, no higher direct images, base change); Lemma 04C2 (integral pushforward and surjections); Proposition 04FZ (integral universally injective pushforward is fully faithful); Theorem 04DZ and Proposition 03SI (topological invariance of the small étale site and of étale cohomology)"
+locator = "Lemma 04FM (a geometric point is a point of the site); Theorem 03PU and Remarks 040S (enough geometric points); Lemma 04HX (stalk of the structure sheaf); Lemma 03QU (cohomology of a field); Proposition 03QC (Leray); Proposition 03QP and Lemmas 0959 and 0EYP (finite pushforward: stalks, base change); Lemma 04C2 (integral pushforward and surjections); Proposition 04FZ (integral universally injective pushforward); Theorem 04DZ and Proposition 03SI (topological invariance)"
 url = "https://stacks.math.columbia.edu/download/etale-cohomology.pdf"
 fetched_from = "https://stacks.math.columbia.edu/download/etale-cohomology.pdf"
 fetched_at = "2026-12-21T04:41:56Z"
@@ -51,7 +51,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "chapter compiled 2026-12-16 (version c3044306); cite by tag"
-cited_for = ["Final targets"]
+cited_for = ["0.2", "0.3"]
 
 [[source]]
 id = "LIE08"
@@ -62,7 +62,7 @@ venue = "Compos. Math. 144 (2008), no. 1, 1-31"
 doi = "10.1112/S0010437X07003144"
 arxiv = "math/0511244v4"
 locator_scheme = "theorem"
-locator = "Definition 2.2.1.6 (inertial action), Definition 3.1.1.1 (twisted sheaf), Remark 3.1.1.2 (cocyclic description), Lemma 3.1.1.12 (change of band)"
+locator = "Definition 2.2.1.6 (inertial action), Definition 3.1.1.1 (twisted sheaf), Remark 3.1.1.2 (cocyclic description), Lemma 3.1.1.12 (change of band), Lemma 3.1.3.5 and Proposition 4.1.1.1 (proofs: direct images of twisted sheaves along finite locally free maps)"
 url = "https://arxiv.org/abs/math/0511244v4"
 fetched_from = "https://arxiv.org/pdf/math/0511244v4"
 fetched_at = "2026-12-21T04:43:58Z"
@@ -71,4 +71,23 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "read in arXiv v4 (2007); cited with the arXiv numbering, the published version was not read. HeightsRationalPointsAndObstructions §2.6a cites the same paper (its bibliography gives the title of Lieblich's other paper, Moduli of twisted sheaves, with this arXiv link)."
-cited_for = ["Final targets"]
+cited_for = ["0.10", "2.7"]
+
+[[source]]
+id = "Nit05"
+authors = "Nitin Nitsure"
+title = "Construction of Hilbert and Quot Schemes"
+year = 2005
+venue = "arXiv preprint (2005), expository lecture notes; the published version was not read"
+arxiv = "math/0504590v1"
+locator_scheme = "theorem"
+locator = "Lemma 2.1 (Section 2, p. 10): Castelnuovo's lemma on m-regular sheaves on projective space over a field"
+url = "https://arxiv.org/abs/math/0504590v1"
+fetched_from = "https://arxiv.org/pdf/math/0504590v1"
+fetched_at = "2026-12-21T05:16:48Z"
+sha256 = "edbab8363ccfd8fe07f855c27498c784ecac26482043663f0b56972c85c7ed6d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "read in arXiv v1; cited with its numbering and printed page"
+cited_for = ["0.4"]

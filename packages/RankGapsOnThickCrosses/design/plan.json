@@ -1,0 +1,1257 @@
+{
+ "roadmap": "RankGapsOnThickCrosses",
+ "title": "Rank gaps on thick crosses, part I",
+ "parent": null,
+ "summary": "This roadmap builds the machinery behind a uniform gap between normalised cohomology counts of twisted bundles on the thickenings `D_n = {x^n = 0}` of an ample curve `D` on a smooth projective surface `X` in positive characteristic. A twisted bundle is presented by an invertible matrix of unit cochains in a canonical Godement cochain model of the étale site, and its twisting is a unit 2-cochain `g`, its charge. Bundles are pushed along a tilt, a Frobenius-type endomorphism that raises the curve's equation to a power. Part II takes these results to the gap itself. The headline theorems are these. - *The bridge.* Let `X` be noetherian, `n ≥ 1` invertible on `X`, and `g` a unit 2-cochain that is étale-locally a curvature with `g^n = 1`. The twisted lines with curvature `g` and `n`-th power 1 form a gerbe banded by `μ_n`, and every class of `H²(X, μ_n)` arises this way. Twisted bundles of charge `g^a` are equivalent to the locally free twisted modules of weight `a mod n` on that gerbe. For every `g`, `g` is a curvature at the generic point of an integral `X` exactly when its Brauer class vanishes there. - *Uniform regularity.* Let `X` be proper over a noetherian ring and `L` ample. Then global generation, tensor products, pull-backs and pushes along finite flat maps move regularity bounds by constants that do not depend on the bundle or its rank. For a finite flat endomorphism `Q` with `Q^*L ≅ L^q`, `q ≥ 2`, one constant serves all iterates of `Q`. - *The rank-one threshold.* Let `X` be integral, proper and Cohen–Macaulay of dimension at least 2 over a field, with `L` ample and `s` a section of `L` whose zero scheme `D` is integral and Cohen–Macaulay. Take two bounded twisted bundles of opposite charges `g` and `g⁻¹` whose restrictions to `dD` both have nonzero sections, with `d` large compared with the bound. Then `g` is a curvature at the generic point of `X`. - *Regular alphabets.* On a board over a perfect field of characteristic `p`, the rows of pushed letters are restrictions of balanced products with a common bound `n³ − c` for all large `n`. The roadmap sits in Tau Ceti as follows. - AlgebraicModuliForArithmeticGeometry supplies gerbes, bands and their classification by `H²`. - HeightsRationalPointsAndObstructions supplies the twisted modules of the bridge. - SchemeAndStackFoundations supplies scheme Frobenius, étale and coherent cohomology, Serre duality and bundles on curves. - RankGapsOnThickCrossesPartII and the TwistedBundlesAndHermitianPencils roadmaps consume the cochain model, boards and the uniform estimates. Layer 0 states the general inputs: direct images, étale Godement cochains, uniform regularity, negative vanishing, divisor sequences and Frobenius. Layer 1 defines boards, Layer 2 the cochain model and the bridge. Layer 3 moves bounds along pushes, and Layer 4 regularises alphabets. Layer 5 holds the threshold and the barrier, Layer 6 the reservoir and the vacuum, and Layer 7 the slot and graph comparisons.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "General inputs: direct images, Godement cochains, regularity, Frobenius",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.Hom.dualPushforwardIso",
+     "statement": "Direct images along affine and finite locally free morphisms: the fibre of f_*M at y is the module of global sections of M on the fibre X_y; for f finite, flat, locally of finite presentation and of constant rank r, f_* of a vector bundle of constant rank m has constant rank r·m; with ω_f defined by f_*ω_f = Hom(f_*O_X, O_Y), Hom(f_*O_X, G) ≅ f_*(ω_f ⊗ f^*G), (f_*M)^∨ ≅ f_*(M^∨ ⊗ ω_f) naturally in M, ω_{g∘f} ≅ ω_f ⊗ f^*ω_g and ω_f ≅ O_X for an isomorphism; ω_f is coherent over a locally noetherian base.",
+     "hypotheses": [
+      "f : X → Y affine (fibres); finite, flat, locally of finite presentation (ranks, duality)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CoherentSheaves/BoundPush.lean (Regular.fwd, Map.IsPush.regular_iff)"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §0.4",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.finrank",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.eulerCharBelow_pushforward_of_isAffineHom",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.pushforwardTensorPullbackIso",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_pushforward",
+      "tauceti:TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_pushforward_unit_apply"
+     ],
+     "api": [
+      {
+       "name": "AlgebraicGeometry.Scheme.Hom.dualizingModule",
+       "role": "definition",
+       "statement": "ω_f, the O_X-module with f_*ω_f = Hom(f_*O_X, O_Y)"
+      },
+      {
+       "name": "AlgebraicGeometry.Scheme.Hom.rank_pushforward",
+       "role": "lemma",
+       "statement": "rank of f_*M is r·m"
+      }
+     ],
+     "tests": [
+      {
+       "name": "dual_pushforward_ne_pushforward_dual",
+       "kind": "counterexample",
+       "statement": "for Spec k[s,t]/(s,t)² → Spec k, ω_f needs two generators, so (f_*O)^∨ is not f_*(O^∨) as f_*O-modules"
+      },
+      {
+       "name": "rank_frobenius_affineLine",
+       "kind": "computation",
+       "statement": "t ↦ t^p on 𝔸¹ has rank p and f_*O(a) has rank p"
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.etalePushforward_of_isIntegralHom",
+     "statement": "For f integral, f_* on small étale sites preserves surjections, is exact on abelian sheaves, has R^q f_* = 0 for q > 0 and H^q(Y, f_*F) ≅ H^q(X, F); for f finite the stalk of f_*F at a geometric point ȳ is the product of the stalks at the geometric points over ȳ; f_*F is final off the closed image; for f integral and universally injective the counit f^{−1}f_* → id is an isomorphism and f_* is fully faithful with image the sheaves final off f(X). This is the package (EB) of Convention (iii).",
+     "hypotheses": [
+      "f : X → Y integral (finite for the stalk formula)"
+     ],
+     "locator": {
+      "source": "StacksEtale",
+      "where": "Lemma 04C2, Proposition 03QP, Lemmas 0959 and 0EYP, Proposition 04FZ, Theorem 04DZ, Proposition 03SI, Proposition 03QC"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §2.1",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:EtaleCohomologyFoundations §F.0.4",
+      "mathlib:AlgebraicGeometry.Scheme.pointSmallEtale",
+      "tauceti:TauCeti.IsStrictlyHenselianLocalRing"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "stalk_pushforward_complex_real",
+       "kind": "computation",
+       "statement": "for Spec ℂ → Spec ℝ the stalk of f_*ℤ at the geometric point is ℤ², one summand per lift"
+      },
+      {
+       "name": "counit_not_iso_disjoint_union",
+       "kind": "counterexample",
+       "statement": "for Spec k ⊔ Spec k → Spec k the counit is not an isomorphism"
+      }
+     ]
+    },
+    {
+     "id": "0.3",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.etaleGodement",
+     "statement": "For G(F) = ∏_{p ∈ P(X)} p_*p^{−1}F over all geometric points: η : F → G(F) is a monomorphism and the augmented cosimplicial Godement object is exact; G^n(F) is acyclic on every étale U for n ≥ 1; H^q(X, F) is the q-th cohomology of Γ(X, G^{•+1}(F)), compatibly with the iterated-cokernel resolution; 1-cocycles of a sheaf of groups are étale-locally coboundaries; the construction is strictly functorial in X; the same holds for any point system meeting every point, with the projection inducing the identity on cohomology; Γ(X, G(O_X)) = ∏_p O^sh_{X,p}.",
+     "hypotheses": [
+      "X a scheme; F an abelian sheaf (or a sheaf of groups) on X_ét"
+     ],
+     "locator": {
+      "source": "StacksEtale",
+      "where": "Lemma 04FM, Theorem 03PU, Remarks 040S, Lemma 04HX, Lemma 03QU, Proposition 03QC"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §2.1",
+      "roadmap:SchemeAndStackFoundations §2.5",
+      "mathlib:AlgebraicGeometry.Scheme.pointSmallEtale",
+      "mathlib:CategoryTheory.GrothendieckTopology.Point.skyscraperSheafAdjunction",
+      "mathlib:CategoryTheory.GrothendieckTopology.HasEnoughPoints",
+      "tauceti:CategoryTheory.NatTrans.resolution",
+      "tauceti:CategoryTheory.NatTrans.quasiIso_toResolution_app",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint"
+     ],
+     "api": [
+      {
+       "name": "AlgebraicGeometry.Scheme.etaleGodementObj",
+       "role": "definition",
+       "statement": "G(F) = ∏_p p_*p^{−1}F"
+      },
+      {
+       "name": "AlgebraicGeometry.Scheme.etaleGodement_cohomologyIso",
+       "role": "theorem",
+       "statement": "H^q(X, F) is computed by Γ(X, G^{•+1}(F))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "godement_equalizer_structureSheaf",
+       "kind": "sanity",
+       "statement": "the equaliser of the two cofaces on Γ(X, G(O_X)) is Γ(X, O_X)"
+      },
+      {
+       "name": "pointSystem_missing_point",
+       "kind": "counterexample",
+       "statement": "a point system missing a closed point x fails for i_{x*}ℤ"
+      }
+     ]
+    },
+    {
+     "id": "0.4",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.Modules.IsRegularAt",
+     "statement": "For X proper over a noetherian ring with L ample, M L-regular at b when H^i(M ⊗ L^n) = 0 for i > 0, n ≥ b, and a vector bundle has bound b when it and its dual are L-regular at b: (a) every coherent M is regular somewhere; (b) regular at b gives M ⊗ L^t globally generated for t ≥ b + C; (c) tensor rule a + b + C; (d) pull-back rule q(b + C) along f with f^*L ≅ K^q; (e) push rule: f_*M and its dual regular at d + C when M, M^∨ are regular at r·d, with one C for all iterates of a finite flat Q with Q^*L ≅ L^q, q ≥ 2; (f) thickening rule b + C along a surjective closed immersion; (g) comparison with Castelnuovo–Mumford regularity on ℙ^N: m-regular gives regular at m − 1, regular at b gives (b + N)-regular. Constants depend only on the polarised schemes and maps.",
+     "hypotheses": [
+      "X proper over a noetherian ring",
+      "L ample",
+      "f finite and flat where pushes are taken"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CoherentSheaves/BoundExists.lean (VB.exists_bound), BoundTensor.lean (regular_tensor, bound_tensor), BoundPull.lean (regular_pull, bound_pull), BoundPush.lean (bound_push), IterBound.lean (bound_iter), NilBound.lean (bound_nil); Nit05 Lemma 2.1 for (g)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §1.5",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple",
+      "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple",
+      "tauceti:AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isAffineOpen_of_card_le"
+     ],
+     "api": [
+      {
+       "name": "AlgebraicGeometry.Scheme.Modules.HasBound",
+       "role": "definition",
+       "statement": "M and M^∨ are L-regular at b"
+      },
+      {
+       "name": "AlgebraicGeometry.Scheme.Modules.isRegularAt_tensor",
+       "role": "theorem",
+       "statement": "tensor rule (c)"
+      },
+      {
+       "name": "AlgebraicGeometry.Scheme.Modules.hasBound_pushforward_iterate",
+       "role": "theorem",
+       "statement": "push rule (e) for iterates"
+      }
+     ],
+     "tests": [
+      {
+       "name": "regular_O_neg_one",
+       "kind": "computation",
+       "statement": "on ℙ¹, O(−1) is regular at 0, not at −1; CM regularity 1"
+      },
+      {
+       "name": "frobenius_push_P1",
+       "kind": "computation",
+       "statement": "in char 2, F_*O(1) ≅ O ⊕ O is regular at −1 while O(1) is regular at −2"
+      }
+     ]
+    },
+    {
+     "id": "0.5",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.cohomology_tensorPow_eq_zero_of_neg",
+     "statement": "For X proper over a field, Cohen–Macaulay of pure dimension e, L ample: there is C ≥ 0 such that every vector bundle M whose dual is L-regular at b has H^i(M ⊗ L^n) = 0 for i < e and n ≤ −(b + C).",
+     "hypotheses": [
+      "X proper over a field, Cohen–Macaulay of pure dimension e",
+      "L ample"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CoherentSheaves/Negative.lean (CMPure.negative, CMPure.negative_bound)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "roadmap:SchemeAndStackFoundations §2.20"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negative_vanishing_P2",
+       "kind": "computation",
+       "statement": "on ℙ², H⁰ and H¹ of O(n) vanish for n ≤ −1 but H²(O(n)) ≠ 0 for n ≤ −3"
+      }
+     ]
+    },
+    {
+     "id": "0.6",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.eulerChar_eq_sum_graded_of_isNilpotent",
+     "statement": "For an effective Cartier divisor D the sequences 0 → M(−nD) → M → M|_{nD} → 0 and 0 → M|_{bD} ⊗ O(−aD) → M → M|_{aD} → 0 are exact, so χ(M|_{nD}) = Σ_{j<n} χ(D, M|_D ⊗ O(−jD)); for a closed subscheme Z with nilpotent ideal I, χ(X, M) = Σ_k χ(Z, M|_Z ⊗ I^k/I^{k+1}).",
+     "hypotheses": [
+      "X proper over a field for the Euler characteristics",
+      "M a vector bundle"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CoherentSheaves/CutEuler.lean (IsHypersurface.euler_cut, VB.euler_thick), NilBound.lean (euler_eq_nil)"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mulSequence",
+      "tauceti:TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.eulerCharBelow_pullback_subschemeι_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "euler_double_line",
+       "kind": "computation",
+       "statement": "χ(O_{2D}) = 1 + 0 = 1 on ℙ² for a line D; the sign error O(+jD) would give 3"
+      }
+     ]
+    },
+    {
+     "id": "0.7",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.UniversallyInjective.diagonal_isNilpotent",
+     "statement": "For f separated, locally of finite type and universally injective, the diagonal is a surjective closed immersion with locally nilpotent ideal of finite type (nilpotent when X ×_Y X is noetherian); for f finite f^*f_*M is the direct image along the first projection of the pull-back along the second; a section of such a map is a surjective closed immersion with locally nilpotent ideal.",
+     "hypotheses": [
+      "f separated, locally of finite type, universally injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/ClassTrade.lean and Gerbes/ClassSlab.lean (the diagonal filtration)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "roadmap:SchemeAndStackFoundations §0.23",
+      "mathlib:AlgebraicGeometry.universallyInjective_eq_diagonal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "diagonal_frobenius_affineLine",
+       "kind": "computation",
+       "statement": "for t ↦ t^p the diagonal ideal has nilpotency order exactly p"
+      },
+      {
+       "name": "diagonal_disjoint_union",
+       "kind": "counterexample",
+       "statement": "for Spec k ⊔ Spec k → Spec k the diagonal is not surjective"
+      }
+     ]
+    },
+    {
+     "id": "0.8",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Scheme.frobenius_pullback_lineBundle",
+     "statement": "For F the absolute p^e-Frobenius: F^*L ≅ L^{p^e} canonically; F^{−1}(V(x^m)) = V(x^{mp^e}); the fibre of F_*M at x is M_x/𝔪_x^{[p^e]}M_x; F maps 𝔪_{F(x)} into 𝔪_x^{p^e}; on X smooth of pure relative dimension n over a perfect field F is finite flat of rank p^{ne} and a universal homeomorphism.",
+     "hypotheses": [
+      "X of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/Frob.lean (thickFrob, thickFrob_sq, thickFrob_lineMap, frobD) and SurfaceFlags/Frobenius.lean (absTilt)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "roadmap:SchemeAndStackFoundations §0.29",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.finrank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "frobenius_preimage_origin",
+       "kind": "computation",
+       "statement": "on 𝔸¹, F^{−1}(V(t)) = V(t^p) and the fibre of F_*O at 0 has dimension p"
+      },
+      {
+       "name": "frobenius_rank_curve_surface",
+       "kind": "computation",
+       "statement": "rank p^{2e} on a smooth surface, p^e on a smooth curve"
+      }
+     ]
+    },
+    {
+     "id": "0.9",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.topCohomology_le_of_subframe",
+     "statement": "(a) H^e is right exact on a noetherian space of dimension ≤ e and surjective along maps whose cokernel has support of dimension < e; (b) on a proper curve, A → B injective with finite cokernel gives χ(B) − χ(A) = h⁰(B/A) ≥ 0; (c) for φ : A → B^{⊕r} bijective at the generic point of an irreducible proper X, r·h^e(B) ≤ h^e(A); for X integral and A a vector bundle, h⁰(A) ≤ r·h⁰(B), and χ(A) ≤ r·χ(B) when dim X ≤ 1.",
+     "hypotheses": [
+      "X proper over a field",
+      "A, B coherent"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "CoherentSheaves/SubframeEuler.lean, CutEuler.lean (Sub.bot_euler), Gerbes/ClassFrame.lean (Subframe.h_top, Subframe.euler_le)"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §2.5",
+      "roadmap:SchemeAndStackFoundations §3.3",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "subframe_P1",
+       "kind": "computation",
+       "statement": "O(−2) → O on ℙ¹: h¹(O(−2)) = 1 ≥ h¹(O) = 0, χ(O(−2)) = −1 ≤ 1"
+      }
+     ]
+    },
+    {
+     "id": "0.10",
+     "kind": "theorem",
+     "name": "TwistedModule.pushforward",
+     "statement": "For X noetherian, 𝒢 a μ_n-banded fppf gerbe, f : X′ → X finite locally free: the direct image along 𝒢 ×_X X′ → 𝒢 keeps weight i, multiplies constant rank by the degree, satisfies the projection formula with locally free twisted modules on 𝒢, and commutes with base change.",
+     "hypotheses": [
+      "X noetherian",
+      "f finite and locally free"
+     ],
+     "locator": {
+      "source": "LIE08",
+      "where": "Lemma 3.1.3.5 (proof) and Proposition 4.1.1.1 (proof)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "roadmap:HeightsRationalPointsAndObstructions §2.6a",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §4.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pushforward_trivial_gerbe_weight",
+       "kind": "sanity",
+       "statement": "on Bμ_n × X the weight is kept, not multiplied by the degree"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Boards: flags, panels and tilts",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "ThickCross.Flag",
+     "statement": "A flag on X: line bundles H_x, H, sections x of H_x and y, w of H with no common zero, and marks m_{b,i} (sections of H ⊗ H_x^{−1} on U_z, z = y + w); D_m = {x^m = 0}, K_{b,m,n} = {a_b^n = 0} in D_m, Mark_d; flags pull back along morphisms.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SurfaceFlags/Basic.lean (BFlag, BFlag.z, BFlag.axis, BFlag.pull) and SurfaceFlags/Spec.lean (BFlag.D, BFlag.K, BFlag.generatesD)"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf"
+     ],
+     "api": [
+      {
+       "name": "ThickCross.Flag.thick",
+       "role": "definition",
+       "statement": "D_m"
+      },
+      {
+       "name": "ThickCross.Flag.pull",
+       "role": "definition",
+       "statement": "pull-back of a flag"
+      }
+     ],
+     "tests": [
+      {
+       "name": "flag_P2",
+       "kind": "example",
+       "statement": "the coordinates of ℙ² form a flag; (x, y, y) has a common zero and is not one"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "ThickCross.Panel",
+     "statement": "A flag over π : X → S in degree d (d ≥ 2, π flat, quasi-compact, locally of finite type, separated, x a nonzerodivisor, (π, [y : w]) : D → S × ℙ¹ finite flat of rank d); split flags with sections σ realising the marks; a panel of degree d over k: a split flag with π projective, H ample, X and D integral, dim X = 2, dim D = 1, and its 2d marked rational points.",
+     "hypotheses": [
+      "k a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SurfaceFlags/Spec.lean (BFlag.onLine, BFlag.Over, BFlag.Split, BFlag.Surface, Panel) and SurfaceFlags/Point.lean (BFlag.Mark, Split.σ, Split.point); OAI26TCD Definition 3.5 (p. 19)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:AlgebraicGeometry.Flat",
+      "mathlib:AlgebraicGeometry.IsFinite",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple"
+     ],
+     "api": [
+      {
+       "name": "ThickCross.Panel.markedPoint",
+       "role": "definition",
+       "statement": "the marked points p_β, β ∈ Mark_d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "panel_conics_P2",
+       "kind": "example",
+       "statement": "on ℙ² with O(a) the rank of [y : w] on D is a²; three conics give degree 4; lines give no panel"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "ThickCross.Tilt",
+     "statement": "A tilt of scale r: an endomorphism T with isomorphisms T^*H_x ≅ H_x^r, T^*H ≅ H^r sending x, y, w, z to their r-th powers, fixing the marked points, finite, flat, surjective, universally injective of rank r²; over k, contractive; a board of degree d and scale q: a panel with π and D smooth and a contractive tilt Q of scale q ≥ 2 over k, q a power of char k; synchronised endomorphisms.",
+     "hypotheses": [
+      "a panel over a field k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SurfaceFlags/Board.lean (Panel.Tilt, Tilt.Over, Tilt.Contractive, Tilt.onD, Board)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.finrank",
+      "mathlib:AlgebraicGeometry.UniversallyInjective"
+     ],
+     "api": [
+      {
+       "name": "ThickCross.Tilt.preimage_thick",
+       "role": "lemma",
+       "statement": "T^{−1}(D_n) = D_{rn}"
+      },
+      {
+       "name": "ThickCross.Tilt.comp",
+       "role": "definition",
+       "statement": "composites and iterates of tilts"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_not_contractive",
+       "kind": "sanity",
+       "statement": "the identity is a tilt of scale 1 and is not contractive"
+      },
+      {
+       "name": "squares_char3",
+       "kind": "counterexample",
+       "statement": "in characteristic 3, y ↦ y², w ↦ w² cannot send z to z²"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "ThickCross.exists_board",
+     "statement": "(i) For k perfect of characteristic p and X with a flag, smooth of pure relative dimension 2 over k, the absolute p^e-Frobenius is a contractive tilt of scale p^e, over k iff k ⊆ 𝔽_{p^e}. (ii) For k perfect and algebraic over a finite field and a panel with X, D smooth, there is n₀ > 0 such that for every positive multiple n of n₀ the panel carries a board of scale p^n.",
+     "hypotheses": [
+      "k perfect of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SurfaceFlags/Frobenius.lean (absTilt, high_tilt, high_board)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:0.8",
+      "roadmap:SchemeAndStackFoundations §0.9",
+      "roadmap:SchemeAndStackFoundations §0.29"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "frobenius_P2_coordinatewise",
+       "kind": "example",
+       "statement": "on ℙ² over 𝔽̄_p the coordinatewise p-th power is the tilt of (ii) with n₀ = 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The cochain model of gerbes and twisted bundles",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TwistedCochain.ring",
+     "statement": "C^i(X) = Γ(X, G^{i+1}(O_X)) for i ≤ 3 with the Godement functor over all geometric points; coface maps d₀ = δ¹, d₁ = δ⁰, d₀₁ = δ², d₀₂ = δ¹, d₁₂ = δ⁰ with the three cosimplicial identities; multiplicative coboundaries; strict functoriality; equaliser Γ(X, O_X); n-th roots of units for n invertible.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/Rings.lean (R0, R1, R2, v0, v1, e01, e02, e12)"
+     },
+     "prerequisites": [
+      "target:0.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coface_identities",
+       "kind": "sanity",
+       "statement": "the identities are δ²δ¹ = δ¹δ¹, δ²δ⁰ = δ⁰δ¹, δ¹δ⁰ = δ⁰δ⁰; the opposite naming fails"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TwistedCochain.Gerb",
+     "statement": "Twisted lines (units of C¹), curvature curv L = d₀₂L/(d₁₂L·d₀₁L); Gerb(X), the unit 2-cochains that are étale-locally curvatures, equal to the 2-cocycles of the Godement complex of 𝔾_m; generic lines; stability under pull-back.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/Gerb.lean (TL, TL.curv, IsGerb, Gerb) and Gerbes/GenericLine.lean (Gerb.GenericLine)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:0.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "line_bundle_class",
+       "kind": "sanity",
+       "statement": "changing the frame of M by u changes L_M by ∂u, so its class is that of M in H¹(X, 𝔾_m)"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "TwistedCochain.TwistedBundle",
+     "statement": "Twisted bundles of index I (invertible matrices over C¹) with charge d₀₂A = g·d₁₂A·d₀₁A, sections, morphisms, Kronecker tensor products, twists, duals (inverse transpose) and pull-backs; neutral bundles present vector bundles of rank #I (an equivalence); morphisms A → B are sections of A^∨ ⊗ B; h^i and χ of neutral bundles.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/TB.lean (TB, TB.Charge, TB.Neutral, TB.Hom, TB.Iso, TB.sec), Gerbes/Model.lean, Gerbes/Tensor.lean (TB.tensor) and Gerbes/Model.lean (TB.Neutral.vb, TB.Neutral.rank)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:0.3",
+      "mathlib:Matrix",
+      "mathlib:Matrix.kronecker"
+     ],
+     "api": [
+      {
+       "name": "TwistedCochain.TwistedBundle.vectorBundle",
+       "role": "definition",
+       "statement": "V(A) for neutral A"
+      },
+      {
+       "name": "TwistedCochain.TwistedBundle.homEquivSections",
+       "role": "theorem",
+       "statement": "morphisms as sections of A^∨ ⊗ B"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sections_line_bundle",
+       "kind": "sanity",
+       "statement": "V(L_M) = M; the inverse ratio would present M^∨"
+      },
+      {
+       "name": "transpose_not_twisted",
+       "kind": "counterexample",
+       "statement": "the transpose fails the charge condition; the inverse transpose has charge g^{−1}"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "TwistedCochain.TwistedClass",
+     "statement": "Classes: twisted bundles up to isomorphism with the size of the index; a commutative monoid under tensor product with rank a monoid map; charge, neutrality, h^i and χ descend; pull-back is a monoid map.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/Classes.lean (TC, TC.rank, TC.Charge)"
+     },
+     "prerequisites": [
+      "target:2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "classes_empty_scheme",
+       "kind": "sanity",
+       "statement": "on the empty scheme the class keeps the index size and rank #I"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "TwistedCochain.TwistedClass.pushforward",
+     "statement": "For f finite flat of constant rank r with nonempty target: the direct image f_*A of a class exists and is unique; functorial, compatible with base change and the projection formula; charge g iff A has charge f^*g; rank multiplied by r; for neutral A, V(f_*A) = f_*V(A) with the same h^i and χ.",
+     "hypotheses": [
+      "f finite, flat, of constant rank",
+      "target nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/ClassDirect.lean (Hom.TCFinite, TC.Direct, Hom.tcPush), Gerbes/ClassPush.lean and UniformRankGap/TiltPush.lean (rank_tcPush)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:0.1",
+      "target:0.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pushforward_two_points",
+       "kind": "computation",
+       "statement": "for Spec k ⊔ Spec k → Spec k the direct image is the block sum of rank 2·#I"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "TwistedCochain.TwistedClass.HasBound",
+     "statement": "Bounds (neutral with vector bundle of bound b), readiness at t (dual twisted by L^t globally generated), subframes of r copies; monotonicity; twisting by L^t turns bound b into b + |t|; bound b gives ready at b + C; ready at t gives a subframe of rank A copies of L^t on integral X; subframes kept under neutral tensor.",
+     "hypotheses": [
+      "L a line bundle (polarised where bounds are used)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/ClassMeasures.lean (TC.Bound, TC.h, TC.euler), Gerbes/ClassFrame.lean (TC.Ready, TC.Subframe, eventually_ready, Ready.subframe, Subframe.mul) and CoherentSheaves/Bound.lean"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:0.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ready_O_neg_one",
+       "kind": "computation",
+       "statement": "on ℙ¹, O(−1) is ready at t iff t ≥ −1 and has bound 0 and no smaller bound"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "TwistedCochain.twistedBundleEquivTwistedModule",
+     "statement": "For X noetherian, n invertible, g ∈ Gerb(X) with g^n = 1: the twisted lines T with curv T = g and T^n = 1 form a μ_n-banded gerbe 𝒢_g with class [g] ∈ H²(X, μ_n), every class arises, and the class vanishes iff g = curv T with T^n = 1; Φ_a is an equivalence from twisted bundles of charge g^a onto locally free twisted modules of weight a mod n, compatible with rank, tensor, duals, pull-backs and direct images; for every g, g is a curvature iff [g] = 0 in H²(X, 𝔾_m), and has a generic line iff its image in Br(K) vanishes.",
+     "hypotheses": [
+      "X noetherian, n invertible on X (for (i), (ii))"
+     ],
+     "locator": {
+      "source": "LIE08",
+      "where": "Definitions 2.2.1.6 and 3.1.1.1, Remark 3.1.1.2, Lemma 3.1.1.12; OAI26lib Gerbes/AbsClass.lean (Gerb.HasClass, exists_hasClass, HasClass.br_zero_iff, zero_iff)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.5",
+      "target:0.3",
+      "target:0.10",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §4.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §4.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §4.3",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §4.20",
+      "roadmap:HeightsRationalPointsAndObstructions §2.6a",
+      "roadmap:SchemeAndStackFoundations §2.3"
+     ],
+     "api": [
+      {
+       "name": "TwistedCochain.rootGerbe",
+       "role": "definition",
+       "statement": "the gerbe 𝒢_g"
+      },
+      {
+       "name": "TwistedCochain.isCurvature_iff_brauerClass_eq_zero",
+       "role": "theorem",
+       "statement": "(iii)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "weight_sign_n3",
+       "kind": "sanity",
+       "statement": "for n = 3, a = 1 the automorphism ζ acts by ζ, not ζ²"
+      },
+      {
+       "name": "class_sign_P1",
+       "kind": "computation",
+       "statement": "for g = curv S with S^n = L_{O(1)} on ℙ¹, [g] = −1 mod n"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "TwistedCochain.liftRoot",
+     "statement": "Lifting of n-th roots of unit cochains along integral universally injective maps; uniqueness and lifting of twisted lines and gerbe elements along universal homeomorphisms; levels (N, g, c) on a board with g^N = 1, g|_D = 1, c^N = 1, c|_D = 1 and curv c = g^q/Q^*g; weights, calm classes, shore bounds, bad levels; levels are trivial on every D_m, a synchronised tilt transports every level, and dominant transport keeps bad levels bad.",
+     "hypotheses": [
+      "f integral and universally injective",
+      "n invertible"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/LiftRoot.lean (Hom.lift_mu, r0_lift_root, r1_lift_root, r2_lift_root, lift_curv), Gerbes/LiftGerb.lean, UniformRankGap/Level.lean (Level, Level.Bad), UniformRankGap/LevelPush.lean (Transport, exists_transport) and UniformRankGap/Approx.lean (Level.Weight); OAI26TCD Definitions 3.2–3.4 (p. 19) and Section 3.5.1 (p. 22)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "target:2.6",
+      "target:1.3",
+      "target:0.2",
+      "roadmap:EtaleCohomologyFoundations §F.0.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.9",
+     "kind": "definition",
+     "name": "TwistedCochain.Warp",
+     "statement": "Warps on a finite set J (plain and twisted positions with scales and weights), balanced weight functions, looms of classes at a level, batches with a bound and weights.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ThickenedCross/Warp.lean (Surf.Warp, Warp.scale, Warp.weight), ThickenedCross/Warps.lean (Warp.pair, Warp.full) and UniformRankGap/Approx.lean (loom, neutral_loom, Batch)"
+     },
+     "prerequisites": [
+      "target:2.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "TwistedCochain.pointSystemComparison",
+     "statement": "For a point system P′ ⊆ P(X) meeting every point, the cochain model over P′ (for instance one geometric point over each point) is equivalent to the model over all geometric points: charges, twisted bundles, classes and the bridge correspond, and pull-back is defined after a choice of comparison.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/Rings.lean (the rings over all geometric points)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.7",
+      "target:0.3",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Bounds, trades and motions",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "TwistedCochain.TwistedClass.bound_rules",
+     "statement": "On a polarised (X, L): every neutral class has a bound; products of #α classes of bound b have bound #α·(b + c); pushes along finite flat f with f^*K ≅ L^r take bound ≤ r·d to d + c; one C for all iterates of Q; thickening rule; bound b gives readiness at b + c; pull-back rule; on a board for (X, H) and each (D_m, H).",
+     "hypotheses": [
+      "X proper over a noetherian ring",
+      "L ample"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/ClassBound.lean (Neutral.eventually_bound, eventually_prod_bound, bound_nil); OAI26TCD Definition 4.1 (p. 22) and Lemma 4.2 (p. 23)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.6",
+      "target:0.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_product",
+       "kind": "sanity",
+       "statement": "α empty is excluded: the unit class has the bound of O_X"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "TwistedCochain.radicialTrade",
+     "statement": "Trades (charge, Euler characteristics against every class of the inverse charge, bounds up to cost c, bonus); trades multiply; radicial trade: for f finite flat of constant rank and universally injective, q^*f_*A is a trade of i^*A at cost c with bonus q^*f_*1 for all large c.",
+     "hypotheses": [
+      "f finite, flat, constant rank, universally injective",
+      "S proper over k, polarised"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gerbes/ClassTrade.lean (TC.Trade, Trade.mul, Trade.prod) and Gerbes/ClassSlab.lean"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:3.1",
+      "target:0.6",
+      "target:0.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trade_identity",
+       "kind": "sanity",
+       "statement": "for f the identity the trade has cost 0 and bonus 1"
+      },
+      {
+       "name": "trade_frobenius_point",
+       "kind": "computation",
+       "statement": "for the Frobenius of 𝔸¹ and S a point the bonus has rank p"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "TwistedCochain.Motion",
+     "statement": "Motions of a warp along f (residuals, bonus); (i) χ(D) = χ(A·bonus) for T synchronised over k; (ii) iterates of a synchronised tilt of scale ≥ 2 compress with one cost; (iii) shore compression on a panel; (iv) looms at levels transported by f are the ends of a motion, with no commutation with Q; (v) ranks multiply by r^{2·#J}, twists, and the motion from A to T_*(A·bonus).",
+     "hypotheses": [
+      "a board; a warp G with a spindle"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UniformRankGap/Motion.lean (residual, Motion, bonus, Compress), UniformRankGap/MotionBasic.lean, UniformRankGap/MotionCompression.lean, UniformRankGap/ShoreCompress.lean and UniformRankGap/Approx.lean (Transport.motion)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.8",
+      "target:2.9",
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "motion_rank",
+       "kind": "computation",
+       "statement": "a motion along a tilt of scale r on a warp with #J = 2 multiplies rank by r⁴"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Regular alphabets",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "ThickCross.Board.Regularises",
+     "statement": "A board regularises at n with bound β: for every level, finite alphabet (G_z) of charges g^z and large e, the rows ⊗_{j∈J} E_{f(j)} (#J = n²) of the Frobenius direct images on D_h are restrictions of a batch (F_f) at a transported level with bound β and weights Σ_j f(j).",
+     "hypotheses": [
+      "a board over k of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UniformRankGap/Approx.lean (Approx) and UniformRankGap/Master.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.8",
+      "target:2.9",
+      "target:0.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "ThickCross.Board.regularises_eventually",
+     "statement": "A board over a perfect field of prime characteristic regularises at n with bound n³ − c for all large n, for every c ∈ ℤ.",
+     "hypotheses": [
+      "k perfect of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UniformRankGap/Approx.lean (finite_pool, Approx), UniformRankGap/Master.lean and HermitianEndpoint/Frob.lean (frobD); OAI26TCD Lemma 5.3 (p. 26)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:1.4",
+      "target:2.8",
+      "target:3.1",
+      "target:3.3",
+      "target:0.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quantifier_check",
+       "kind": "computation",
+       "statement": "1 + 12n² ≤ n³ fails at n = 12 (1729 > 1728) and holds from n = 13 (2029 ≤ 2197)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Opposite charges: the rank-one threshold and the barrier",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "ThickCross.hasThreshold",
+     "statement": "Threshold of a section s: for d ≥ 2b + C, bundles A, B of opposite charges with A ⊗ B of bound b, neutral E, F on dD with E ⊗ F = (A ⊗ B)|_{dD}, bounds b on D and nonzero sections, g has a generic line. Rank-one threshold: for X integral, proper, Cohen–Macaulay of pure dimension ≥ 2, L ample, s a nonzerodivisor with D integral Cohen–Macaulay of pure dimension ≥ 1, s has a threshold C ≥ 0.",
+     "hypotheses": [
+      "X integral proper Cohen–Macaulay of pure dimension e ≥ 2 over a field",
+      "L ample",
+      "D = {s = 0} integral Cohen–Macaulay of pure dimension ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BrauerRestriction/RankOne.lean (Slab.Threshold, Slab.RankOne) and BrauerRestriction/RankOneProof.lean; OAI26TCD Lemma 5.5 (p. 28)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.6",
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "mathlib:Matrix.rank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rank_one_factor",
+       "kind": "sanity",
+       "statement": "a 2 × 2 matrix with ad = bc and a a unit is (1, c/a) times (a, b)"
+      },
+      {
+       "name": "curve_fails",
+       "kind": "counterexample",
+       "statement": "for e = 1, H¹(O(−dD)) grows with d and sections do not extend"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "ThickCross.Board.barrier",
+     "statement": "On a board, for every b and all large n: for g without generic line and classes A, A′ of charges g, g^{−1} with shore bound b and A·A′ of bound b, A or A′ has no sections on D_m for all m ≥ n.",
+     "hypotheses": [
+      "a board"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UniformRankGap/Barrier.lean; OAI26TCD Lemma 5.5 (p. 28)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:1.3",
+      "target:2.8",
+      "target:3.1",
+      "target:0.5",
+      "target:0.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_gerb",
+       "kind": "counterexample",
+       "statement": "for g = 1 and A = A′ = O_X both have sections on every D_n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The reservoir, the vacuum and the correction",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "ThickCross.Reservoir",
+     "statement": "Pools pool(U, w) = U_*(H^w); evaluation-complete and split evaluation; reservoirs with data (b, T, ρ): bound b, H¹(E) = H¹(E(3T)) = 0, evaluation-complete for H^T, ρ·rank ≤ h⁰.",
+     "hypotheses": [
+      "a board"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UniformRankGap/Reservoir.lean (pool, Reservoir), UniformRankGap/EvalComplete.lean (EvalComplete) and UniformRankGap/EvalEventual.lean (EvalSplit)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "O1_P1",
+       "kind": "counterexample",
+       "statement": "O(1) on ℙ¹ has no split evaluation and is not evaluation-complete for O"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "ThickCross.Board.supply",
+     "statement": "(i) Over an algebraically closed field, for Q with 𝔪 ↦ 𝔪², Q^n homeomorphisms and Q^n_*M vector bundles, Q^n_*M has split evaluation for large n; (ii) over any field, split evaluation gives evaluation-completeness for L^m, m large; (iii) supply: on a board over an algebraically closed field, pool(Q^{n+m}, q^n u + c) is a reservoir with data (b, T, ρ) for all large T, all n and 0 ≤ c ≤ q^n.",
+     "hypotheses": [
+      "X integral proper over k (k algebraically closed in (i) and (iii))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UniformRankGap/EvalEventual.lean (VB.eventually_evalSplit), UniformRankGap/EvalComplete.lean (EvalComplete.of_probes, fwd_of_probes) and UniformRankGap/Supply.lean; OAI26TCD Lemma 5.4 (p. 27)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:3.1",
+      "target:0.1",
+      "target:0.4",
+      "target:0.8",
+      "roadmap:SchemeAndStackFoundations §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "algClosed_needed",
+       "kind": "counterexample",
+       "statement": "ℙ¹ over 𝔽_{p²} viewed over 𝔽_p with absolute Frobenius: (ω^{p^n}, −1) is killed for every n"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "ThickCross.Board.vacuum",
+     "statement": "Shadows on D_n, bounded shadows, normalised dimensions nh^i and nχ; vacuum bases with data (A, C, ρ) and evaluation-good data (A, T); for every b and T, for all large A and C every positive-rank shadow on D_{qA} of a reservoir is a vacuum base and evaluation-good; pool shadows.",
+     "hypotheses": [
+      "a board"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UniformRankGap/Shadow.lean (Panel.Shadow), ThickenedCross/GapData.lean (Panel.Bounded, nh, neuler, VacuumBase), EvaluationRecovery/Eval.lean (TestsSections, TestsH, ScalarGood, EvalGood), UniformRankGap/Vacuum.lean and UniformRankGap/ShadowVac.lean"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:1.3",
+      "target:2.3",
+      "target:2.6",
+      "target:0.1",
+      "target:0.5",
+      "target:0.6",
+      "target:0.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "normalised_direct_sum",
+       "kind": "sanity",
+       "statement": "V^{⊕2} has the normalised dimensions of V"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "ThickCross.Board.correctable",
+     "statement": "For k infinite and A ready at t, every twisted bundle E on D_n with class A|_{D_n} is correctable at t: some morphism to the trivial bundle twisted by H^t is invertible at every geometric point over a marked point.",
+     "hypotheses": [
+      "k infinite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UniformRankGap/Correct.lean (marked_frame) and UniformRankGap/Master.lean; OAI26TCD display (5.2) (p. 27)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "finite_field_fails",
+       "kind": "counterexample",
+       "statement": "on ℙ¹ over 𝔽₂ each nonzero section of O(1) vanishes at a rational point"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Comparison conditions; slot and graph comparisons",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "ThickCross.Ahead",
+     "statement": "Charged data with bound C on D_{qA}; graph bundles of a warp; (E_i) ahead of E₀ with twist T: slot inequalities of nχ on each D_{rA} and graph inequalities of nh¹ for balanced s : J → Pos q.",
+     "hypotheses": [
+      "a board"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ThickenedCross/GapData.lean (ChargedData, Ahead) and ThickenedCross/GraphBundle.lean (warpD, graphBundle, neutral_graphBundle)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.3",
+      "target:2.9",
+      "target:6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pair_warp",
+       "kind": "sanity",
+       "statement": "s = (0, i) is balanced on the pair warp and compares E₀(T)⊗E₀(T) with E₀(T)⊗E_i(T)"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "ThickCross.Board.graphComparison",
+     "statement": "(i) rank T_*A = r²·rank A and χ_n(T_*A) = χ_{rn}(A) for T over k; (ii) χ_n(A) = Σ_{z<n} χ(D, A|_D(−z)); (iii) χ_n(A(s)) ≤ rank A·χ_n(H^{s+t}) for A|_D ready at t; (iv) h¹_n(A(t)) = h²(X, A′(t − n)) for equal χ and large n; (v) graph comparison m·h¹_n(D₂(t)) ≤ h¹_n(D₁(t)) for motions with a subframe; (vi) slot comparison nχ(W) ≤ nχ(V).",
+     "hypotheses": [
+      "a panel (i)–(iii), a board (iv)–(vi)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UniformRankGap/TiltPush.lean (rank_tcPush, tcD_push, Over.eulerD_push, Over.euler_push), UniformRankGap/ShoreEuler.lean, UniformRankGap/Shift.lean, UniformRankGap/MotionCompare.lean, Gerbes/ClassFrame.lean, CoherentSheaves/SubframeEuler.lean and CutEuler.lean; OAI26TCD Lemma 5.3(ii) (p. 26)"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:2.5",
+      "target:2.6",
+      "target:3.3",
+      "target:0.5",
+      "target:0.6",
+      "target:0.9",
+      "roadmap:SchemeAndStackFoundations §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "slot_sharp",
+       "kind": "sanity",
+       "statement": "(iii) is an equality for A = H^t; for A = H^{t−1} the difference is n·δ"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "0.4",
+    "0.9",
+    "0.23",
+    "0.29",
+    "2.1",
+    "2.3",
+    "2.5",
+    "2.6",
+    "2.11",
+    "2.20",
+    "3.3"
+   ],
+   "what": "direct images, spreading out, universal homeomorphisms, scheme Frobenius, sites, torsors, Godement resolutions on spaces and Grothendieck vanishing, Serre vanishing, finite étale pushforward, Serre duality, bundles on curves"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometry",
+   "sections": [
+    "1.5",
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.20"
+   ],
+   "what": "Castelnuovo–Mumford regularity on ℙⁿ; gerbes, bandings, neutralisations, classification by H²"
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "F.0.4"
+   ],
+   "what": "topological invariance of the small étale site"
+  },
+  {
+   "roadmap": "HeightsRationalPointsAndObstructions",
+   "sections": [
+    "2.6a"
+   ],
+   "what": "twisted modules of a weight on μ_n-banded gerbes"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RankGapsOnThickCrossesPartII",
+   "what": "§§1.2–1.4, 2.1, 2.3, 2.8, 2.9, 4.1–4.2, 5.1–5.2, 6.2–6.4, 7.1–7.2 and Convention (iii)"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencils",
+   "what": "Layer 1, §§2.1–2.2, 2.7–2.8 and the Conventions"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartII",
+   "what": "§§1.1–1.2 and Convention (ii)"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartIII",
+   "what": "§§1.1–1.2, 1.4 and Convention (iii)"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartIV",
+   "what": "Layer 1, §§2.1, 2.3, 2.7 and Layer 0"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartV",
+   "what": "§§1.2, 1.4, 2.3, 2.6, 2.8, 3.1, 0.8 and Layer 0"
+  }
+ ],
+ "gaps": []
+}
