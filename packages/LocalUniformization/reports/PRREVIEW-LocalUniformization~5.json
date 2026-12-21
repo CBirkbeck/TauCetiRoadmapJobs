@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalUniformization~5",
+  "head": "dfe5efaca177df901c57998da16c04fe00c16b8a",
+  "pr": 7690,
+  "folder": "LocalUniformization",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 94 changed lines since 18fd259; checked the two added supplier sections (0.5 centres of local subrings, 2.6 points of the blow-up of a submodule) clause by clause, with computed instances (P1, doubled line, A2 blow-up, degenerate M = A, A = K); seeded sample: 2.6 (no locators, checked through its route), the other sampled targets lie in untouched text; scope of the additions passes (HS06 Def. 5.6.2, stacks 0804/02OS/0806); Mathlib names at the pin found; no duplicate in Mathlib, Tau Ceti or other roadmaps; dependency check 0 problems, section check 0 findings, Suggested.lean (unchanged) elaborates with 11 sorry warnings; previous review had no finding, its N01 carried as an untouched-text note",
+  "text": "751eb2816f5a9fd0",
+  "supplier_gaps": "add"
+ }
+}
