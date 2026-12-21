@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-OrdinaryAutomorphicFormsAndModularityLifting~30",
+  "head": "e36dd500c4515d499aa0f7076dd066fd932c6863",
+  "pr": 7280,
+  "folder": "OrdinaryAutomorphicFormsAndModularityLifting",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 70d7067: the §2.16 sentence of Layer 2's Dependencies checked against its Needs line (previous C01 repaired) and its 8 supplier ids resolved on main; title and description checked against the folder's change from the merge base (no remark); fingerprint kinds read (all editorial, right); depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with four sorry warnings only; previous C02 and N01 carried as one small correction and one format note; no sampled target lies in the changed sentence.",
+  "text": "86f8dd4a831b7f42",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e36dd500c4515d499aa0f7076dd066fd932c6863",
+   "head": "9199a212bb2242cd74ee5d797c93b74b3f1e226c",
+   "findings": 1,
+   "lines": 6,
+   "folders": [
+    "OrdinaryAutomorphicFormsAndModularityLifting"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "e9a71ce300afda89",
+   "to": "86f8dd4a831b7f42"
+  }
+ }
+}
