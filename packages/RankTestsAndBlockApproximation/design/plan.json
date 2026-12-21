@@ -1,0 +1,1706 @@
+{
+ "roadmap": "RankTestsAndBlockApproximation",
+ "title": "Rank tests and block approximation",
+ "parent": null,
+ "summary": "Tuples of matrices approximable over repertoires of small templates, their normal form by line closure and packing, programs that read each cell once, costs of matrices under price systems on the Euclidean plane, the recipe exclusion (recipes in approximable letters stay far from the shear), and the impossibility of reading messages by rank, of testers on the book of an affine plane, and of working detectors.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Tuples and approximation over a repertoire",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Tuple",
+     "statement": "A tuple on an alphabet Lambda over k is a finite-dimensional k-space V with endomorphisms op(a), a in Lambda; maps, isomorphisms and short exact sequences of tuples; finite products and copies t^I; the tuple of letters L : Lambda -> matrices on a finite M; a repertoire is a finite family of templates, of size the sum of their dimensions.",
+     "hypotheses": [
+      "k a field",
+      "Lambda any type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Approx.lean (Tuple, ofMatrices, Catalog, Catalog.size, Tuple.pi, Tuple.copies, Tuple.Iso, Tuple.SES); MatrixTuples/Base.lean (iso_reindex, Tuple.reg, Tuple.iso_reg, SES.copies); MatrixTuples/Border.lean (Tuple.flatten); MatrixTuples/Pack.lean (iso_repeat)"
+     },
+     "prerequisites": [
+      "mathlib:Module.Finite",
+      "mathlib:Module.finBasis",
+      "mathlib:FreeAlgebra.lift",
+      "mathlib:Matrix.mulVecLin",
+      "mathlib:Matrix.kronecker"
+     ],
+     "api": [
+      {
+       "name": "Tuple.Iso.equivalence",
+       "role": "structure",
+       "statement": "isomorphism of tuples is an equivalence relation, compatible with finite products; copies of a short exact sequence are short exact"
+      },
+      {
+       "name": "Tuple.iso_reindex",
+       "role": "constructor",
+       "statement": "if L(a)(x,y) = L'(a)(e x, e y) for a bijection e, the tuples of L and L' are isomorphic; every tuple is isomorphic to the tuple of its matrices in a basis"
+      },
+      {
+       "name": "Tuple.copies_copies",
+       "role": "structure",
+       "statement": "(t^J)^I is isomorphic to t^K for a bijection I x J -> K; the tuple of 1_R (x) L(a) is isomorphic to (tuple of L)^R"
+      },
+      {
+       "name": "Tuple.equivFreeAlgebraModule",
+       "role": "compatibility",
+       "statement": "tuples on Lambda are the finite-dimensional modules over the free algebra on Lambda; maps of tuples are module maps"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty alphabet",
+       "kind": "degenerate",
+       "statement": "for Lambda empty, tuples are isomorphic iff their dimensions agree"
+      },
+      {
+       "name": "rank separates",
+       "kind": "non-example",
+       "statement": "the single-entry matrices at (0,1) and (1,0) give isomorphic tuples; the zero 2x2 matrix gives neither (rank 0 against 1)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "Tuple.Near",
+     "statement": "t is delta-near u if some linear isomorphism f : V_t -> V_u intertwines op_t(a) and op_u(a) on a subspace S (not necessarily invariant) with dim V_t <= dim S + delta dim V_t.",
+     "hypotheses": [
+      "delta real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Approx.lean (Tuple.Near, Tuple.Near.of_iso); MatrixTuples/Base.lean (Near.mono, Near.trans, pi_bound, Near.pi)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Submodule.finrank_sup_add_finrank_inf_eq"
+     ],
+     "api": [
+      {
+       "name": "Tuple.Near.of_iso",
+       "role": "constructor",
+       "statement": "isomorphic tuples are 0-near; delta-near implies epsilon-near for epsilon >= delta"
+      },
+      {
+       "name": "Tuple.Near.trans",
+       "role": "structure",
+       "statement": "delta-near and epsilon-near compose to (delta+epsilon)-near through f' o f and S cap f^-1(S')"
+      },
+      {
+       "name": "Tuple.Near.pi",
+       "role": "structure",
+       "statement": "termwise delta-near finite families have delta-near products"
+      },
+      {
+       "name": "Tuple.Near.symm",
+       "role": "structure",
+       "statement": "t delta-near u through (f,S) gives u delta-near t through f^-1 and f(S)"
+      },
+      {
+       "name": "Tuple.Near.nonneg",
+       "role": "structure",
+       "statement": "near tuples have equal dimension; positive dimension forces delta >= 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "negative error",
+       "kind": "degenerate",
+       "statement": "a tuple of positive dimension is delta-near another only for delta >= 0"
+      },
+      {
+       "name": "large error",
+       "kind": "degenerate",
+       "statement": "for delta >= 1 any two tuples of equal dimension are delta-near with S = 0"
+      },
+      {
+       "name": "non-invariant S",
+       "kind": "computation",
+       "statement": "J_m is (1/m)-near J_(m-1) (+) J_1 through the identity and the span of all basis vectors but e_(m-1); for m >= 3 J_m does not preserve that span (e_(m-2) -> e_(m-1)), while for m = 2 the span is the line through e_2, which J_2 kills, so it is invariant"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "App",
+     "statement": "Approximability over a repertoire C with error e: the least relation containing the templates at error 0, closed under finite products at a common error, descending from t^I to t for I finite nonempty, passing along delta-nearness from e to every e' >= e + delta, and passing from the middle term u of a short exact sequence t -> u -> v to t x v at the same error.",
+     "hypotheses": [
+      "C a repertoire on Lambda",
+      "e real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Approx.lean (App, App.iso, App.mono, App.copies)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2"
+     ],
+     "api": [
+      {
+       "name": "App.iso",
+       "role": "structure",
+       "statement": "approximability passes to isomorphic tuples"
+      },
+      {
+       "name": "App.mono",
+       "role": "structure",
+       "statement": "approximability passes to larger errors"
+      },
+      {
+       "name": "App.copies",
+       "role": "structure",
+       "statement": "approximability passes to copies t^I"
+      },
+      {
+       "name": "App.nonneg",
+       "role": "structure",
+       "statement": "if t is approximable with error e and dim t > 0 then e >= 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty product",
+       "kind": "degenerate",
+       "statement": "the zero tuple is approximable over every repertoire with every error, negative ones included"
+      },
+      {
+       "name": "degeneration rule",
+       "kind": "non-example",
+       "statement": "over the repertoire {J_2}, the zero operator on k^2 is approximable with error 0 by the last rule, and not by the other four rules (no power of it is isomorphic to a power of J_2: rank 0 against m)"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "App.context",
+     "statement": "For finite Lambda and I, an alphabet Xi and coefficients c : Xi x I x I x Lambda* -> k, the context c[t] (space V_t^I, op(xi)(x)_i = sum_j sum_beta c(xi,i,j,beta) op_t(beta)(x_j), op_t(*) = id) preserves isomorphisms, delta-nearness, short exact sequences, finite products and copies; if c[template] is approximable over D with error b for every template of C, then c[t] is approximable over D with error b + e whenever t is approximable over C with error e. For letters L the matrix form of c[tuple of L] is isomorphic to it.",
+     "hypotheses": [
+      "Lambda finite",
+      "I finite",
+      "C repertoire on Lambda, D repertoire on Xi"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/MatrixTuples/Lift.lean (liftTuple, Lift.iso, Lift.near, Lift.ses, Lift.pi, Lift.prod, Lift.app, Lift.matrix)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "contextTuple",
+       "role": "construction",
+       "statement": "the tuple c[t] on Xi"
+      },
+      {
+       "name": "contextTuple.matrix",
+       "role": "compatibility",
+       "statement": "matrix form of the context of the tuple of L"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity context",
+       "kind": "degenerate",
+       "statement": "with I a point and c(xi,i0,i0,beta) = [beta = xi], c[t] = t"
+      },
+      {
+       "name": "constant context",
+       "kind": "computation",
+       "statement": "with c(xi,i,j,beta) = E(i,j)[beta = *], c[t] depends only on dim t and is the tuple with every letter E (x) 1_m"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "Matrix.rank_kroneckerPi",
+     "statement": "Over a field, for a finite family (A_s) of matrices with finite index sets, the empty family included, the rank of the Kronecker product of the family is the product of the ranks, and the rank of the block-diagonal matrix of a family of one format is the sum of the ranks. (Stated here for families: AsymptoticSpectra §3.2 proves only the two-matrix cases, inside its route.)",
+     "hypotheses": [
+      "k a field",
+      "S finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Decoding/Gang.lean (frac_parallel, through rank_piKronecker) and Decoding/Letters.lean (no_letters, through LowRank.blockDiagonal and LowRank.kronecker), which use it"
+     },
+     "prerequisites": [
+      "tauceti:Matrix.kroneckerPi",
+      "tauceti:Matrix.kroneckerPi_mul",
+      "tauceti:Matrix.kroneckerPi_one",
+      "tauceti:Matrix.exists_eq_mul_fin_rank",
+      "tauceti:Matrix.rank_le_iff_exists_mul_mul_eq",
+      "tauceti:Matrix.rank_fromBlocks_zero₁₂_zero₂₁",
+      "mathlib:Matrix.blockDiagonal",
+      "mathlib:Matrix.rank_submatrix"
+     ],
+     "api": [
+      {
+       "name": "Matrix.rank_blockDiagonal",
+       "role": "structure",
+       "statement": "rank of a block-diagonal matrix of a finite family of one format is the sum of the ranks"
+      },
+      {
+       "name": "Matrix.rank_kronecker",
+       "role": "structure",
+       "statement": "rank(A (x) B) = rank A rank B"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty family",
+       "kind": "degenerate",
+       "statement": "the empty Kronecker product is (1), rank 1; the empty block sum has rank 0"
+      },
+      {
+       "name": "all-ones times identity",
+       "kind": "computation",
+       "statement": "the 4x4 matrix with four identity blocks is (all-ones 2x2) (x) 1_2, rank 2 = 1*2"
+      },
+      {
+       "name": "ordinary sums",
+       "kind": "non-example",
+       "statement": "diag(1,0) + diag(-1,0) = 0 has rank 0, while the block sum diag(1,0,-1,0) has rank 2"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "App.baseChange",
+     "statement": "For a field extension K/k, base change t -> K (x) t preserves isomorphisms, delta-nearness, short exact sequences, finite products and copies; hence if t is approximable over C with error e then t_K is approximable over C_K (same size) with error e. The base change of the tuple of L is the tuple of L read over K.",
+     "hypotheses": [
+      "K/k a field extension"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no counterpart; the induction runs over the rules of App in lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Approx.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "mathlib:LinearMap.baseChange",
+      "mathlib:Submodule.baseChange",
+      "mathlib:Module.finrank_baseChange",
+      "mathlib:Module.Flat.lTensor_preserves_injective_linearMap"
+     ],
+     "api": [
+      {
+       "name": "Repertoire.baseChange_size",
+       "role": "structure",
+       "statement": "the base-changed repertoire has the same size"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial extension",
+       "kind": "degenerate",
+       "statement": "for K = k, t_K is isomorphic to t"
+      },
+      {
+       "name": "dimension of S",
+       "kind": "compatibility",
+       "statement": "dim_K (K (x) S) = dim_k S keeps the nearness inequality"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "Light",
+     "statement": "Letters L : Z x Lambda -> matrices on M are light at (K0, n) if one repertoire of size at most n^K0 and one ring automorphism sigma of k make every tuple a -> sigma(L(z,a)) approximable with error n^(-30). Lightness passes from k to k(X) and to an algebraic closure, sigma extending.",
+     "hypotheses": [
+      "K0, n natural numbers",
+      "M finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Theorem.lean (Light)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.6",
+      "mathlib:RatFunc",
+      "mathlib:IsAlgClosure.equivOfEquiv",
+      "mathlib:IsAlgClosure.equivOfEquiv_algebraMap"
+     ],
+     "api": [
+      {
+       "name": "Light.baseChange",
+       "role": "structure",
+       "statement": "lightness passes to k(X) and to an algebraic closure"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant letters",
+       "kind": "computation",
+       "statement": "letters independent of z with #M <= n^K0 are light, with sigma = id and the single template of their tuple"
+      },
+      {
+       "name": "large spectators",
+       "kind": "computation",
+       "statement": "letters 1_r (x) G(a), G on [b] with b <= n^K0, are light for every r"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Programs that read each cell once",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "Program",
+     "statement": "For finite cells C, workspace W and alphabet Lambda: a gate is a k-multilinear form on (k^(Lambda*))_(i in C); a program is a W x W array of gates; run(g; L) is the matrix on W x prod_i M_i whose entry at ((w,x),(w',y)) is g(w,w') at the signals (L_i(beta)(x_i,y_i))_beta; the family repertoire of a family of programs and a repertoire Gamma has one template per choice of templates at the cells.",
+     "hypotheses": [
+      "C, W, Lambda finite",
+      "M_i finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/MatrixTuples/Gate.lean (Gate, run, Circuit.out, Circuit.catalog, Circuit.out_dim, Circuit.size); Decoding/Gang.lean (Program)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:MultilinearMap",
+      "mathlib:Matrix.kronecker",
+      "tauceti:Matrix.kroneckerPi"
+     ],
+     "api": [
+      {
+       "name": "run_eq_sum",
+       "role": "evaluation",
+       "statement": "run(g; L) = sum over alpha : C -> Lambda* of D_alpha (x) (Kronecker product of L_i(alpha_i))"
+      },
+      {
+       "name": "familyRepertoire_size",
+       "role": "structure",
+       "statement": "the family repertoire has size #W (size Gamma)^#C"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one cell",
+       "kind": "computation",
+       "statement": "one cell, W a point, gate v -> v_a: the run is L(a)"
+      },
+      {
+       "name": "identity program",
+       "kind": "computation",
+       "statement": "the product of the *-coordinates gives the identity, rank fraction 1 for nonempty M_i"
+      },
+      {
+       "name": "size",
+       "kind": "computation",
+       "statement": "two cells, #W = 3, templates of dimensions 1 and 2: four templates of dimensions 3, 6, 6, 12, size 27 = 3*3^2"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "App.run",
+     "statement": "If the letters at every cell form a tuple approximable over Gamma with error e, the tuple xi -> run(g_xi; L) is approximable over the family repertoire with error #C e.",
+     "hypotheses": [
+      "C, W, Lambda finite",
+      "Xi any set",
+      "e real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/MatrixTuples/Gate.lean (Circuit.hole, Circuit.coeff, Circuit.eval, Circuit.iso, Circuit.app)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one cell",
+       "kind": "compatibility",
+       "statement": "one cell, W a point, single-letter gates: the run is the tuple of L, the family repertoire is Gamma, error 1*e"
+      },
+      {
+       "name": "zero cells",
+       "kind": "degenerate",
+       "statement": "C empty: the run tuple is the unique template of the family repertoire, error 0"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "exists_parallel",
+     "statement": "(a) For an injection A x P -> C and a program g on P with workspace W there is G on C with workspace W^A with rho(run(G;L)) = prod_a rho(run(g; L at the cells of a)) for letters on one finite nonempty M. (b) For a ring automorphism sigma there is G with rho(run(G; sigma L)) = rho(run(g; L)).",
+     "hypotheses": [
+      "A, P, C finite",
+      "M nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Decoding/Gang.lean (parallel, frac, frac_parallel, gang, twist)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.1",
+      "mathlib:Matrix.rank_submatrix",
+      "mathlib:Matrix.rank_one",
+      "tauceti:Matrix.rank_map"
+     ],
+     "api": [
+      {
+       "name": "exists_twist",
+       "role": "structure",
+       "statement": "the twist (b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A empty",
+       "kind": "degenerate",
+       "statement": "W^A is a point, G the identity program, both sides 1"
+      },
+      {
+       "name": "M empty",
+       "kind": "non-example",
+       "statement": "rank fractions on empty sets are 0, the empty product 1: M nonempty is needed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Line closure and packing",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "extensionLine_iso",
+     "statement": "For representations U, V of a quiver (Tau Ceti TauCeti.QuiverRep) and an arrow family c, the arrow extension E_c (Tau Ceti TauCeti.QuiverRep.arrowExtension, with the classification of extensions with fixed end terms TauCeti.QuiverRep.exists_arrowExtension_iso_fixing_ends) satisfies (a) E_(x c) isomorphic to E_c for x != 0, through (u, v) -> (x u, v), and (b) E_0 = U x V. (c) For tuples: for every short exact sequence t -> u -> v there are endomorphisms d(a) of V_t x V_v with t x v plus x times d isomorphic to u for every x != 0.",
+     "hypotheses": [
+      "Q a quiver (any vertex and arrow sets)",
+      "k a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/MatrixTuples/Border.lean (Border.split), for tuples"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "tauceti:TauCeti.QuiverRep",
+      "tauceti:TauCeti.QuiverRep.arrowExtension",
+      "tauceti:TauCeti.QuiverRep.arrowExtensionComplex_shortExact",
+      "tauceti:TauCeti.QuiverRep.arrowExtensionSection",
+      "tauceti:TauCeti.QuiverRep.exists_arrowExtension_iso_fixing_ends"
+     ],
+     "api": [
+      {
+       "name": "extensionLine_zero",
+       "role": "evaluation",
+       "statement": "E_0 = U x V"
+      },
+      {
+       "name": "tuple_extensionLine",
+       "role": "constructor",
+       "statement": "for a short exact sequence t -> u -> v of tuples, directions d(a) on V_t x V_v with op + x d isomorphic to u for every x != 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Jordan block",
+       "kind": "computation",
+       "statement": "U = V = k with zero operator, c = 1: E_c = J_2 in the basis (0,1), (1,0), E_0 = 0 on k^2, E_x isomorphic to J_2 for x != 0"
+      },
+      {
+       "name": "centre differs",
+       "kind": "non-example",
+       "statement": "J_2 has rank 1 and E_0 rank 0, so the isomorphism does not extend to x = 0"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "Border",
+     "statement": "Depth over C with error e: t is at depth 0 if a finite product of templates is e-near t, and at depth m+1 if for some endomorphisms d(a) every t + x d (x != 0) is at depth m. t is stable if some t^I (I finite nonempty) is at some depth.",
+     "hypotheses": [
+      "C repertoire",
+      "e real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/MatrixTuples/Border.lean (Tuple.step, Border, Stable, Border.near, Border.iso, Border.mono, Border.pi, Border.split, Stable.pi)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:3.1"
+     ],
+     "api": [
+      {
+       "name": "Border.mono",
+       "role": "structure",
+       "statement": "depth m implies depth m' >= m"
+      },
+      {
+       "name": "Border.near",
+       "role": "structure",
+       "statement": "depth m with error e and delta-near give depth m with error e' >= e + delta"
+      },
+      {
+       "name": "Border.pi",
+       "role": "structure",
+       "statement": "finite products of tuples at depth m are at depth m; products of stable tuples are stable"
+      },
+      {
+       "name": "Border.split",
+       "role": "structure",
+       "statement": "u at depth m and t -> u -> v short exact give t x v at depth m+1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero operator",
+       "kind": "computation",
+       "statement": "over {J_2} the zero operator on k^2 is at depth 1 with error 0"
+      },
+      {
+       "name": "dimension 0",
+       "kind": "degenerate",
+       "statement": "a tuple of dimension 0 is at depth 0 for every error, through the empty product"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "App.stable",
+     "statement": "Every tuple approximable over C with error e is stable over C with error e.",
+     "hypotheses": [
+      "C repertoire",
+      "e real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/MatrixTuples/Border.lean (App.stable)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero operator",
+       "kind": "compatibility",
+       "statement": "the zero operator on k^2 over {J_2} is stable at depth 1 with one copy"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "Packed",
+     "statement": "Letters L on A are packed at (s, delta) if there are r, b, p, G on [b], F (A x ([r]x[b])), T, P ([p] x ([r]x[b])) with b <= 3s, r b <= 2 #A, p <= delta #A, F T = 1 and L(a) F - F (1_r (x) G(a)) = E_a P for every letter. If s >= 1, size C <= s and the tuple of L is at depth 0 over C with error delta, then L is packed at (s, delta).",
+     "hypotheses": [
+      "s natural",
+      "delta real",
+      "A finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/MatrixTuples/Pack.lean (repeatMat, iso_repeat, Packed, Tuple.Onto, Tuple.group, Tuple.fewer, Tuple.less, pack, Packed.of_onto, Packed.of_border)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.2",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker"
+     ],
+     "api": [
+      {
+       "name": "Packed.of_depthZero",
+       "role": "constructor",
+       "statement": "depth 0 with s >= 1 and size C <= s gives packed letters"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rounding",
+       "kind": "computation",
+       "statement": "s = 1, ten copies of a one-dimensional template: r = 10, two copies in t, dim t = 2 <= 3, r dim t = 20 = 2d"
+      },
+      {
+       "name": "exact case",
+       "kind": "degenerate",
+       "statement": "delta = 0 and a product of templates: p = 0 and exact intertwining"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "Border.propagate",
+     "statement": "If s >= 1, size C <= s, and a property of letters on A holds for packed letters at (s, delta) and passes from every punctured line L + xD (x != 0) to L, then it holds for every L whose tuple is at some depth over C with error delta.",
+     "hypotheses": [
+      "s >= 1",
+      "size C <= s",
+      "A finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/MatrixTuples/Pack.lean (Border.propagate)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rank condition",
+       "kind": "compatibility",
+       "statement": "rank L(a) <= 1 passes from punctured lines to centres over an infinite field (minors are polynomials), not over F_2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Costs of matrices under a price system",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "EuclideanPlanarPriceSystem",
+     "statement": "Euc(k): there is a price system on the Euclidean plane over k (SpectralPointsOfPlacedTensors 5.1); its wires cost the Euclidean distance, labels cost delta(S) log2 q with diam S <= delta(S) <= length of any tree through S, and one-point tensors cost 0.",
+     "hypotheses": [
+      "k a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Spec.lean (class Existence), which has a dual-test price over fields of prime characteristic instead"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §4.3",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1",
+      "mathlib:EuclideanSpace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unit square",
+       "kind": "computation",
+       "statement": "sqrt 2 <= delta(corners) <= 3"
+      },
+      {
+       "name": "two points",
+       "kind": "compatibility",
+       "statement": "on two points at distance l the system is l log2 rank; E_ab(4) at distance 3 costs 6"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "cost",
+     "statement": "A layout of a finite X in a pseudometric space P: legs with sites and finite sets, and a bijection of X with their product. cost(A; L -> M) for a matrix A on X x Y is the price, under a price system, of the placed tensor with the legs of L and M, coordinates A, placed at the sites.",
+     "hypotheses": [
+      "H a price system on P",
+      "L, M layouts"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Market.lean (price, mat, cost, leg, pair); lean/OAI/NumberTheory/Transcendence/Tensor/Layout.lean (Layout)"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §1.3",
+      "roadmap:SpectralPointsOfPlacedTensors §4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1"
+     ],
+     "api": [
+      {
+       "name": "cost_nonneg",
+       "role": "structure",
+       "statement": "costs are nonnegative and vanish at A = 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank on two points",
+       "kind": "compatibility",
+       "statement": "rows at s, columns at t != s: cost = d(s,t) log2 rank A; the all-ones 2x2 matrix costs 0, not log2 4 as a count of nonzero entries would"
+      },
+      {
+       "name": "two legs at one site",
+       "kind": "degenerate",
+       "statement": "pair(s,s) and leg_s give the same costs"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "cost_add",
+     "statement": "The calculus: cost(0) = 0; cost(A+B) <= max + delta(g); cost(AB; L -> M) <= cost(A; L -> N) + cost(B; N -> M); Kronecker products add (equality for nonzero factors); invariance under bijections matching at sites; cost(A; leg_s -> leg_s) = 0; cost(1_X; leg_s -> leg_t) = d(s,t) bits X and the pair formula for nonempty registers; transport.",
+     "hypotheses": [
+      "H a price system",
+      "g a finite set of sites containing the legs"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Market.lean (cost_zero, cost_add, cost_mul, mat_kron, cost_kron_le, cost_kron, cost_reindex, cost_single, cost_one, cost_pair_one, cost_move)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.3",
+      "roadmap:SpectralPointsOfPlacedTensors §1.4",
+      "roadmap:SpectralPointsOfPlacedTensors §4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §4.4",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1"
+     ],
+     "api": [
+      {
+       "name": "cost_mul",
+       "role": "structure",
+       "statement": "products"
+      },
+      {
+       "name": "cost_kron",
+       "role": "structure",
+       "statement": "Kronecker products"
+      },
+      {
+       "name": "cost_reindex",
+       "role": "structure",
+       "statement": "matching"
+      },
+      {
+       "name": "cost_one",
+       "role": "evaluation",
+       "statement": "wires"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one site",
+       "kind": "degenerate",
+       "statement": "with L = M = leg_s every matrix costs 0; #X = 2 gives the binary wire d(s,t)"
+      },
+      {
+       "name": "empty register",
+       "kind": "non-example",
+       "statement": "for X empty the pair formula fails: cost 0 against d(t,v) bits Y"
+      },
+      {
+       "name": "identity on a strip",
+       "kind": "computation",
+       "statement": "cost(1; zone(r) -> zone(l)) = 3 bits A + 3 bits B"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "cost_closed",
+     "statement": "If every matrix of a set has cost at most b at (L, M), so does every matrix in its Zariski closure; curve form: for k infinite and A(x) polynomial in x with cost(A(x)) <= b for x != 0, cost(A(0)) <= b.",
+     "hypotheses": [
+      "H a price system",
+      "k infinite for the curve form"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Market.lean (price_closed, cost_closed)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §3.1",
+      "roadmap:SpectralPointsOfPlacedTensors §4.5",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1"
+     ],
+     "api": [
+      {
+       "name": "cost_closed_curve",
+       "role": "structure",
+       "statement": "the curve form"
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite field",
+       "kind": "non-example",
+       "statement": "over F_2 the curve x -> (x,1) has (0,1) outside the closed set {(1,1)}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Strips and the shear",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "Strip",
+     "statement": "A strip with second register B: a price system on R^2 and reals l, r, a, b with r - l = 3, (a-b)^2 <= 1, (a-b)^2 bits B = 1000; zone(x) = pair((x,a),(x,b)); excess_A(M) = cost(M; zone(r) -> zone(l)) - 3(bits A + bits B).",
+     "hypotheses": [
+      "B finite",
+      "A finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Strip.lean (toll, pt, Strip, Strip.coords, Strip.straight, Strip.zone, Strip.excess)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2"
+     ],
+     "api": [
+      {
+       "name": "Strip.bits_ge",
+       "role": "structure",
+       "statement": "the four corners are distinct and bits B >= 1000"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "computation",
+       "statement": "excess(1) = 0 for nonempty A, B"
+      },
+      {
+       "name": "height",
+       "kind": "computation",
+       "statement": "bits B = 4000 gives (a-b)^2 = 1/4"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "Strip.excess_bounds",
+     "statement": "(i) excess(M+N) <= max + 10; (ii) excess(UV) <= bits X - bits A - bits B + (a-c)^2 bits A + (b-c)^2 bits B; (iii) bits A <= bits B/1000 gives excess <= 1; (iv) rank M <= tau #A #B gives excess <= 0; (v) repair +10; (vi) spectators 1_X (x) M; (vii) local factors R (x) 1_B and the two-sided bound with 3(bits A' - bits A).",
+     "hypotheses": [
+      "A, X nonempty finite",
+      "a strip with second register B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Strip.lean (Strip.zero, Strip.add, Strip.route, Strip.small, Strip.low, Strip.repair, amplify, alice, Strip.amplify_iff, Strip.alice_free, Strip.pre, Strip.squeeze)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.3",
+      "target:5.1",
+      "tauceti:Matrix.exists_eq_mul_fin_rank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "width constant",
+       "kind": "computation",
+       "statement": "1 + 3 + sqrt 10 = 7.162 < 10"
+      },
+      {
+       "name": "low rank arithmetic",
+       "kind": "computation",
+       "statement": "-2000 + 1000 = -1000 <= 0"
+      },
+      {
+       "name": "square root",
+       "kind": "computation",
+       "statement": "(1 + y^2/2)^2 >= 1 + y^2"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "shear_back_shear",
+     "statement": "For a finite abelian group G, sh(x,y) = (x, x+y), bk-(x,y) = (x-y, y): sh o bk- o sh = (x,y) -> (-y, x); bk- = nu bk nu, equal to bk in exponent 2 where the composite is the swap; cost(bk-; pair(a,b) -> pair(u,v)) = cost(sh; pair(b,a) -> pair(v,u)), and the negated swap costs (d(a,v) + d(b,u)) bits G.",
+     "hypotheses": [
+      "G finite abelian"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Shear.lean (shear, back, triplet, cost_back, cost_swap), for g + g = 0"
+     },
+     "prerequisites": [
+      "target:4.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Z/2",
+       "kind": "computation",
+       "statement": "(0,1) -> (0,1) -> (1,1) -> (1,0): the swap"
+      },
+      {
+       "name": "Z/3",
+       "kind": "non-example",
+       "statement": "(0,1) -> (2,0) = (-1,0), not the swap (1,0): the negation is needed"
+      },
+      {
+       "name": "Weyl element",
+       "kind": "compatibility",
+       "statement": "[[1,0],[1,1]][[1,-1],[0,1]][[1,0],[1,1]] = [[0,-1],[1,0]], the Weyl element of ElementarySubgroupsOfChevalleyGroups 0.3 up to transposition"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "exists_strip_excess_shear",
+     "statement": "For a price system H on R^2 over k and a finite abelian G with bits G >= 1000, some strip with H and second register G has excess(sh) > 25.",
+     "hypotheses": [
+      "k any field",
+      "G finite abelian",
+      "bits G >= 1000"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Shear.lean (shear_hard), there under Prices.Existence, prime characteristic and exponent 2"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:5.1",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "margin",
+       "kind": "computation",
+       "statement": "bits G = 1000: 2 sqrt 82 * 1000 = 18110.8 > 18100 > 18075"
+      },
+      {
+       "name": "square root bound",
+       "kind": "computation",
+       "statement": "(9 + y/20)^2 <= 81 + y for y <= 40"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Recipes and messages",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "recipe_excess_le",
+     "statement": "For k infinite, A, B nonempty, stages sum_j M(i,j) (x) T(i,j) and recipes of lists of length l: if the tuple of M is approximable over a repertoire of size <= w (w >= 1, 3w <= 2^(bits B/1000)) with error delta and l delta <= tau, every strip with second register B gives excess(recipe) <= 15.",
+     "hypotheses": [
+      "k infinite",
+      "A, B nonempty finite",
+      "J finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Recipe.lean (stage, recipe, recipe_repeat, recipe_near, recipe_polynomial, recipe_packed, recipe_app)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:3.3",
+      "target:3.4",
+      "target:3.5",
+      "target:4.4",
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [
+      {
+       "name": "recipe_repeat",
+       "role": "structure",
+       "statement": "recipes of 1_X (x) M are 1_X (x) recipe"
+      },
+      {
+       "name": "recipe_near",
+       "role": "structure",
+       "statement": "rank(recipe M - (F (x) 1) recipe N (R (x) 1)) <= l #Y #B under M F - F N = E P and F R = 1"
+      },
+      {
+       "name": "recipe_polynomial",
+       "role": "structure",
+       "statement": "entries of recipe(M + xD) are polynomials in x"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty list",
+       "kind": "degenerate",
+       "statement": "the recipe is the identity, excess 0"
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "1 + 3 + 10 = 14 <= 15"
+      },
+      {
+       "name": "repertoire bound",
+       "kind": "degenerate",
+       "statement": "3w <= 2^(bits B/1000) needs bits B >= 1000 log2 3 = 1585 for w >= 1"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "RecipeExclusion",
+     "statement": "The recipe exclusion over k: for every finite abelian G with bits G >= 1000, nonempty S, letters M on S x G approximable over a repertoire of size <= w (w >= 1, 3w <= 2^(bits G/1000)) with error delta, and a list of length l with l delta <= tau, rank(1_S (x) sh - recipe(M) (R (x) 1_G)) > tau #S #G^2. (a) It holds for infinite k with Euc(k); (b) it passes from an extension field K to k; (c) it holds in characteristic 0 and whenever an infinite extension of k satisfies Euc.",
+     "hypotheses": [
+      "k a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Recipe.lean (impossible), for (a) under Prices.Existence, prime characteristic and exponent 2; (b), (c) have no counterpart"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:4.1",
+      "target:5.2",
+      "target:5.3",
+      "target:5.4",
+      "target:6.1",
+      "roadmap:ArithmeticTensorPricesPartII §9.3(b)",
+      "tauceti:Matrix.rank_map"
+     ],
+     "api": [
+      {
+       "name": "recipeExclusion_of_priceSystem",
+       "role": "constructor",
+       "statement": "(a)"
+      },
+      {
+       "name": "RecipeExclusion.of_extension",
+       "role": "structure",
+       "statement": "(b)"
+      },
+      {
+       "name": "recipeExclusion_of_charZero",
+       "role": "constructor",
+       "statement": "(c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "shear as a recipe",
+       "kind": "compatibility",
+       "statement": "one stage with J = G, M = 1_S (x) coordinate projections, T = translations equals 1_S (x) sh, so the projections are not approximable over small repertoires"
+      },
+      {
+       "name": "threshold",
+       "kind": "degenerate",
+       "statement": "for bits G < 1000 log2 3 no w >= 1 exists and the statement is empty"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "not_readsMessages",
+     "statement": "Given the recipe exclusion over k, J finite abelian, G = J^I with bits G >= 1000, #I (b + #J e) <= tau, e >= 0, repertoire bounds as in 6.2 and #I delta <= tau, letters M_g approximable for every message g cannot read g(i) with errors (b, e) for all g and i.",
+     "hypotheses": [
+      "recipe exclusion over k",
+      "J finite abelian group",
+      "I finite",
+      "S nonempty finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Decoding/Letters.lean (correct, reads, Gets, Gets.one, Gets.mul, Gets.byStage, tr, shift, message, mux, app_mux, gather, gather_recipe, gather_tr, no_letters)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "target:5.3",
+      "target:6.1",
+      "target:6.2",
+      "mathlib:Matrix.rank_add_rank_le_card_of_mul_eq_zero",
+      "mathlib:Matrix.blockDiagonal",
+      "tauceti:Matrix.rank_le_iff_exists_mul_mul_eq",
+      "tauceti:Matrix.rank_add_le"
+     ],
+     "api": [
+      {
+       "name": "ReadsWith",
+       "role": "definition",
+       "statement": "a family reads j0 with errors (b,e)"
+      },
+      {
+       "name": "exists_correction",
+       "role": "structure",
+       "statement": "rank A >= (1-b)#S gives X with rank(1 - AX) <= b #S"
+      }
+     ],
+     "tests": [
+      {
+       "name": "perfect reader",
+       "kind": "computation",
+       "statement": "A_j0 = 1, A_j = 0 reads j0 with errors (0,0)"
+      },
+      {
+       "name": "error budget",
+       "kind": "computation",
+       "statement": "#G #I (b + #J e) #S #G <= tau #S #G^2"
+      },
+      {
+       "name": "translations",
+       "kind": "compatibility",
+       "statement": "translation by g + g' is the product of the translations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Testers on the book of an affine plane",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "book_probe",
+     "statement": "For n >= 2, a field F with n^2 elements and e : F -> [n] x [n]: two non-vertical lines through p with different slopes meet only at p; for every point p and digit string j there is an injection phi : F x F -> cells with sum_u record_x(phi(m,u)) = val(x(p)) - val(j) for every message x and slope m; with rows and integer signs the same holds row by row, scaled by s(r).",
+     "hypotheses": [
+      "n >= 2",
+      "#F = n^2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Decoding/Grid.lean (Digit, val, val_inj, val_diff, digit_add, Book, line, record, probe, Pins, grid)"
+     },
+     "prerequisites": [
+      "mathlib:finFunctionFinEquiv",
+      "mathlib:Field"
+     ],
+     "api": [
+      {
+       "name": "lines_inter",
+       "role": "structure",
+       "statement": "two lines through p with different slopes meet only at p"
+      }
+     ],
+     "tests": [
+      {
+       "name": "F_4",
+       "kind": "computation",
+       "statement": "16 lines + 32 point cells = 48 = 3*2^4 cells"
+      },
+      {
+       "name": "zero sums",
+       "kind": "computation",
+       "statement": "j = x(p) gives sum 0; otherwise 0 < |d| < 2^n"
+      },
+      {
+       "name": "same slope",
+       "kind": "non-example",
+       "statement": "two lines through p with the same slope coincide"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "Tester",
+     "statement": "A program on R x [n^2] with workspace W is a tester with gap alpha for (s, L) if zero-sum rows give rank fraction >= 1 - n^(-10) and rows summing to s(r) d (0 < |d| < 2^n) give <= alpha. cap(D,K0,r,n) = (n^D)^(n^2) (n^K0)^(3 r n^4); n is large for (alpha,D,K0,r) under five inequalities; for 0 <= alpha < 1 every sufficiently large n is large.",
+     "hypotheses": [
+      "R finite",
+      "Lambda, W, M finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Decoding/Tester.lean (Tester); Decoding/Numbers.lean (cap, Large, often_large)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:tendsto_pow_atTop_nhds_zero_of_lt_one"
+     ],
+     "api": [
+      {
+       "name": "cap",
+       "role": "definition",
+       "statement": "the repertoire cap"
+      },
+      {
+       "name": "Large",
+       "role": "definition",
+       "statement": "largeness"
+      },
+      {
+       "name": "eventually_large",
+       "role": "structure",
+       "statement": "every sufficiently large n is large for alpha < 1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gap 1",
+       "kind": "non-example",
+       "statement": "the identity program is a tester with gap 1; no n is large for alpha = 1 since n^4 2^n > tau"
+      },
+      {
+       "name": "smallest n",
+       "kind": "computation",
+       "statement": "n^5 >= 1000 forces n >= 4: 243 < 1000 <= 1024"
+      },
+      {
+       "name": "cap",
+       "kind": "degenerate",
+       "statement": "cap(0,0,r,n) = 1"
+      },
+      {
+       "name": "scale",
+       "kind": "computation",
+       "statement": "for alpha = 0 the third inequality is n^(-4) <= 2^(-2000), so large n are at least 2^500"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "Tester.not_exists",
+     "statement": "Given the recipe exclusion over k, no tester with gap alpha >= 0 for (s, L) exists with W, M nonempty, Lambda finite, n large for (alpha, D, K0, #R), a field of order n^2 (n prime suffices), #W <= n^D and L light at (K0, n).",
+     "hypotheses": [
+      "recipe exclusion over k",
+      "alpha >= 0",
+      "W, M nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Decoding/Tester.lean (Tester.protocol, Tester.refute_field, Tester.refute)"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "target:2.2",
+      "target:2.3",
+      "target:6.2",
+      "target:6.3",
+      "target:7.1",
+      "target:7.2",
+      "mathlib:GaloisField",
+      "mathlib:GaloisField.card",
+      "mathlib:one_add_mul_le_pow"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bits of messages",
+       "kind": "computation",
+       "statement": "bits G = n * n^4 = n^5"
+      },
+      {
+       "name": "Bernoulli",
+       "kind": "computation",
+       "statement": "(1 - n^(-10))^(n^2) >= 1 - n^(-8)"
+      },
+      {
+       "name": "cells",
+       "kind": "computation",
+       "statement": "3 #R n^4 cells; workspace #W^(n^2) <= (n^D)^(n^2)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Detectors",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "DetectorTest",
+     "statement": "Slots (three subspaces H, V, H+ of C^iota), tags (full, H, V, H+), detector tests (Row, Col, Term, tags, coefficients in C), output_D(S) the k-span in Row -> tensor_(Pos) C^iota of r -> sum_t tensor_i coeff(r,j,t,i) v_i over columns and admissible v, rank and score = rank/(#iota)^(q+1).",
+     "hypotheses": [
+      "C a commutative k-algebra, finite-dimensional over k",
+      "iota finite",
+      "q >= 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/FrobeniusGraphDetection/Test.lean (Pos, Slot, Tag, Slot.space, Test, Test.run, Test.output, Test.rank, Test.score)"
+     },
+     "prerequisites": [
+      "mathlib:PiTensorProduct",
+      "mathlib:Basis.piTensorProduct",
+      "mathlib:Submodule.span"
+     ],
+     "api": [
+      {
+       "name": "Slot",
+       "role": "definition",
+       "statement": "slots"
+      },
+      {
+       "name": "DetectorTest.score",
+       "role": "definition",
+       "statement": "scores"
+      }
+     ],
+     "tests": [
+      {
+       "name": "full test",
+       "kind": "computation",
+       "statement": "one row, column and term, tags full, coefficient 1: score (dim C)^(q+1)"
+      },
+      {
+       "name": "empty test",
+       "kind": "degenerate",
+       "statement": "tags H with H = 0: score 0"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "definition",
+     "name": "Works",
+     "statement": "Vaults (act, chart, vac, N, N+, e), goodness at n, corrected matrices, gaps delta at a family of matrices, words word_G(w), affine reading of letters, and working detectors at (delta, K0, n, sign).",
+     "hypotheses": [
+      "C, R commutative k-algebras, C finite-dimensional over k",
+      "I finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Theorem.lean (Vault, Vault.Good, Vault.Correct, Vault.Gap, Len, word, Reads, Works)"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "target:8.1",
+      "tauceti:Matrix.kroneckerPi"
+     ],
+     "api": [
+      {
+       "name": "Vault",
+       "role": "definition",
+       "statement": "vaults"
+      },
+      {
+       "name": "Vault.Good",
+       "role": "definition",
+       "statement": "goodness"
+      },
+      {
+       "name": "word",
+       "role": "definition",
+       "statement": "words"
+      }
+     ],
+     "tests": [
+      {
+       "name": "idempotent",
+       "kind": "degenerate",
+       "statement": "e = 1 is injective on all subspaces; e = 0 only on N = N+ = 0"
+      },
+      {
+       "name": "constant words",
+       "kind": "computation",
+       "statement": "w constant z: word is the n^2-fold Kronecker power of G(z), zero-sum only for z = 0"
+      },
+      {
+       "name": "score range",
+       "kind": "computation",
+       "statement": "scores lie in [0, #Row (dim C)^(q+1)]"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "Works.baseChange",
+     "statement": "For an extension K/k to which the lightness automorphism extends (k(X), an algebraic closure), base change carries a working detector at (delta, K0, n, sign) for D to one for D_K over (K, K (x) C, K (x) R, I, M, Lambda).",
+     "hypotheses": [
+      "K/k a field extension"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no counterpart; definitions of lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Theorem.lean and FrobeniusGraphDetection/Test.lean"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "target:1.7",
+      "target:8.1",
+      "target:8.2",
+      "mathlib:Submodule.baseChange",
+      "mathlib:LinearMap.baseChange",
+      "mathlib:Module.finrank_baseChange",
+      "mathlib:Basis.piTensorProduct",
+      "mathlib:Module.Flat.lTensor_preserves_injective_linearMap"
+     ],
+     "api": [
+      {
+       "name": "DetectorTest.output_baseChange",
+       "role": "compatibility",
+       "statement": "output of D_K at S_K is K (x) output of D at S"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial extension",
+       "kind": "degenerate",
+       "statement": "K = k is the identity"
+      },
+      {
+       "name": "scores kept",
+       "kind": "compatibility",
+       "statement": "the full test has score (dim C)^(q+1) over k and over K"
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "exists_sees",
+     "statement": "For k algebraically closed, a commutative k-algebra A acting on a finite-dimensional k-space M and a subspace I with dim I <= n, some p : M -> k^n sees I: linked families x, y (same A-submodule) with p(x) = 0 and y in I are zero.",
+     "hypotheses": [
+      "k algebraically closed",
+      "A commutative",
+      "M finite-dimensional"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Compression/Observe.lean (linked, sees, drop, observe)"
+     },
+     "prerequisites": [
+      "mathlib:IsCoatomic",
+      "mathlib:IsSimpleModule.finrank_eq_one_of_isMulCommutative",
+      "mathlib:LinearMap.exists_extend"
+     ],
+     "api": [
+      {
+       "name": "Linked",
+       "role": "definition",
+       "statement": "linked families"
+      },
+      {
+       "name": "Sees",
+       "role": "definition",
+       "statement": "seeing a subspace"
+      }
+     ],
+     "tests": [
+      {
+       "name": "scalars",
+       "kind": "characterisation",
+       "statement": "for A = k, p sees I iff p is injective on I"
+      },
+      {
+       "name": "real numbers",
+       "kind": "non-example",
+       "statement": "over R with A = C on C^2 and I = R(1,0), no p : C^2 -> R sees I"
+      }
+     ]
+    },
+    {
+     "id": "8.5",
+     "kind": "theorem",
+     "name": "exists_cut",
+     "statement": "Cuts: for k algebraically closed, Delta : M -> N, subspaces X, Y, a mask sigma and h = dim Delta(Y) there are a : k^h -> M into X and beta : N -> k^h with beta seeing Delta(Y), some p seeing sigma(Y cap ker Delta) and vanishing on sigma(a(k^h)), and dim ker a <= max(0, dim Y - dim X); the compressed operator has the kernel bound #B max(0, dim Y - dim X) under linkage and the range bound dim J for J finite-dimensional; invertible matrices link families.",
+     "hypotheses": [
+      "k algebraically closed",
+      "M, N finite-dimensional"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Compression/Cut.lean (post, block, cuts, cut, cuts.op, cuts.high, cuts.low); Compression/Link.lean (linked_matrix, linked_columns)"
+     },
+     "prerequisites": [
+      "target:8.4",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker"
+     ],
+     "api": [
+      {
+       "name": "Cut.kernel_bound",
+       "role": "structure",
+       "statement": "(iv)"
+      },
+      {
+       "name": "Cut.range_bound",
+       "role": "structure",
+       "statement": "(v)"
+      },
+      {
+       "name": "linked_of_isUnit",
+       "role": "structure",
+       "statement": "(vi)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "h = 0",
+       "kind": "degenerate",
+       "statement": "Delta = 0 on Y: Omega = 0 on the zero space"
+      },
+      {
+       "name": "equal dimensions",
+       "kind": "computation",
+       "statement": "dim X = dim Y: a injective and dim ker a = 0"
+      }
+     ]
+    },
+    {
+     "id": "8.6",
+     "kind": "theorem",
+     "name": "compressedOperator_bounds",
+     "statement": "For a detector test and a good vault: rank at the vacuum <= h and the mask is injective on X; h <= b(D) #I^(q+1) and dim Y - dim X <= n^(-20) b(D) #I^(q+1); for corrected and sound transfers dim ker Omega_T <= #Reg max(0, dim Y - dim X); for a gap delta, rank Omega_T <= (h - delta #I^(q+1)) #Reg; a working detector has delta #I^(q+1) <= h; for affinely read words there is a program on Pos x [n^2] with workspace [h] whose rank fraction is rank Omega_T / (h #Reg).",
+     "hypotheses": [
+      "k algebraically closed",
+      "C finite-dimensional",
+      "vault good at n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Compression/Tensor.lean, Algebra.lean, Correct.lean, Charged.lean, Bounds.lean, Program.lean and Proof.lean (dim_lower)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:8.1",
+      "target:8.2",
+      "target:8.5",
+      "mathlib:PiTensorProduct",
+      "mathlib:PiTensorProduct.map",
+      "mathlib:Basis.piTensorProduct",
+      "mathlib:MultilinearMap.mkPiAlgebra",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker"
+     ],
+     "api": [
+      {
+       "name": "detectorBound",
+       "role": "definition",
+       "statement": "b(D) = 1 + #Col (2(dim C + 1))^(q+1)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "q = 0, #Col = 1, C = k: b(D) = 5"
+      },
+      {
+       "name": "products move little",
+       "kind": "computation",
+       "statement": "(1/2 + eps)^2 - 1/4 = eps + eps^2 <= 4 eps"
+      },
+      {
+       "name": "full test vacuum",
+       "kind": "compatibility",
+       "statement": "for the full test h = (dim C #I)^(q+1), the rank at the vacuum: equality"
+      }
+     ]
+    },
+    {
+     "id": "8.7",
+     "kind": "theorem",
+     "name": "not_works",
+     "statement": "(a) For k algebraically closed with the recipe exclusion, C finite-dimensional, delta > 0, b = b(D), alpha = max(0, 1 - delta/b), n prime and large for (alpha, 1 + K0(q+1), K0, q+1), b <= n, b/delta <= n^10: no working detector. (b) If the recipe exclusion holds over an algebraic closure of k, for every C, D, delta > 0, K0, n0 there is n >= n0, depending only on n0, q, delta, K0, #Col, dim C, with no working detector over k. (c) This holds in characteristic 0 and whenever the algebraic closure satisfies Euc.",
+     "hypotheses": [
+      "delta > 0",
+      "C finite-dimensional"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Compression/Proof.lean (impossible, obstruction); Theorem.lean (class Theorem)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:6.2",
+      "target:7.2",
+      "target:7.3",
+      "target:8.2",
+      "target:8.3",
+      "target:8.5",
+      "target:8.6",
+      "mathlib:Nat.exists_infinite_primes",
+      "mathlib:AlgebraicClosure"
+     ],
+     "api": [
+      {
+       "name": "exists_scale_not_works",
+       "role": "structure",
+       "statement": "(b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "kernel arithmetic",
+       "kind": "computation",
+       "statement": "n^(-20) b #I^(q+1) <= n^(-10) h from b/delta <= n^10 and delta #I^(q+1) <= h"
+      },
+      {
+       "name": "gap below 1",
+       "kind": "degenerate",
+       "statement": "delta > 0 gives alpha < 1; delta >= b gives alpha = 0"
+      },
+      {
+       "name": "workspace",
+       "kind": "computation",
+       "statement": "q = 0, K0 = 1: h <= n * #I <= n^2"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§3.1",
+    "§4.1",
+    "§4.3",
+    "§4.4",
+    "§4.5",
+    "§5.1"
+   ],
+   "what": "placed tensors and their products, contraction as restriction, the curve lemma, prices and their laws, the sum bound, closure at a fixed placement, price systems"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§9.3(b)"
+   ],
+   "what": "a price system on the Euclidean plane over every field of characteristic 0"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RankTestsAndBlockApproximationPartII",
+   "what": "a Part II on the extraction of approximable tuples from codes, outside this roadmap, would use tuples, nearness with its symmetry, short exact sequences and approximability (1.1-1.3)"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "what": "can cite 7.3 and 8.7 for the rank-test step of the library's surface route (its Coding.Theorem is the conclusion of 8.7(b)); in prime characteristic both hold given the recipe exclusion"
+  }
+ ],
+ "gaps": []
+}
