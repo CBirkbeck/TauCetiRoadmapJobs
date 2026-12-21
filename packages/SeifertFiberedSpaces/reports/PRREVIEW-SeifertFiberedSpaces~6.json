@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-SeifertFiberedSpaces~6",
+  "head": "98bfd7956452e4a36050ce5321dd249250faa375",
+  "pr": 7165,
+  "folder": "SeifertFiberedSpaces",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at scope: checked headline sources and publication records, compared the central gluing-number construction with CFW arXiv v3 section 6.4 pp. 64–65, searched for a refereed treatment of the modifications, and inspected pinned foundational carriers. Full seeded sample, adversarial pass, previous-finding adjudication, ownership audit, and independent automatic/build checks were not completed; no substantive verdict is given.",
+  "text": "0b0450cf42ba408d",
+  "supplier_gaps": "add"
+ }
+}
