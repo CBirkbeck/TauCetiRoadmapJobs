@@ -254101,10 +254101,26 @@
    "reported": "2026-12-21",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41345#issuecomment-7918905651"
+  },
+  {
+   "kind": "misprint",
+   "source": "GR24",
+   "locator": "§1.2, printed p. 3",
+   "says": "the pseudo-index formula uses X after introducing the subset ξ",
+   "should": "use ξ in that intersection",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "SymplecticContactAndFloerTopologyDictionary",
+   "job": "REV-DESIGN-SymplecticContactAndFloerTopologyDictionary",
+   "board_pr": 41651,
+   "head": "bf58371",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41651#issuecomment-7920279687"
   }
  ],
- "scanned_to": "2026-12-21T16:23:07Z",
- "updated": "2026-12-21T16:28:11Z",
+ "scanned_to": "2026-12-21T17:12:17Z",
+ "updated": "2026-12-21T17:12:57Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
