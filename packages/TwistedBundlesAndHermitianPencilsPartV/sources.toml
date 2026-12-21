@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TwistedBundlesAndHermitianPencilsPartV"
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Section 12 (pp. 56-61): Section 12.1 with display (12.1) (p. 56), Lemma 12.1 (p. 57), Section 12.2 (p. 58), Definition 12.2 and Section 12.3 (p. 59), Section 12.4 (p. 61); Theorem 2.7 (p. 9); Theorem 3.11 (p. 21); Lemma 10.3 (p. 49); Proposition 10.7 (p. 51)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-21T21:46:04Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0). The printed page numbers equal the PDF positions (the running heads on pp. 9, 56 and 61 were read). The labels and lines of build/main.tex are not the printed statement numbers; cite printed numbers and pages only. Section 12.3 (a subsection, p. 59) is distinct from Remark 12.3 (p. 61). Same file and key as in the sources of Parts I-IV, RankGapsOnThickCrosses and DivisorClassesOnSurfacesOverFiniteFields."
+cited_for = ["13 (comparison with the manuscript)", "Scope and ownership"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/AlgebraicGeometry/FunctionFieldBSD: HermitianEndpoint (Frob.lean, Retreat.lean, PushSpec.lean, PushProof.lean, DilateSpec.lean, DilateProof.lean, Spec.lean, Proof.lean, and the folders LatticeRepresentatives, SteinerBundles, JacobianSampling); BoundedGerbeExponent/Arithmetic.lean and UniformBound.lean; SurfaceTate/Exclusion.lean; Gerbes/LiftRoot.lean and SheafUnit.lean; JetCompression/Proof.lean; Assembly/TateSurface.lean (the closed terms Endpoint.PushGood.functionBSD, Endpoint.DilateVanish.functionBSD, Endpoint.Available.functionBSD, Carrier.Compression.functionBSD, SurfaceTate.Exclusion.functionBSD, Mu.SurfaceStrong.functionBSD, Mu.FinishSurface.functionBSD)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/HermitianEndpoint/Proof.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/HermitianEndpoint/Proof.lean"
+fetched_at = "2026-12-21T21:46:05Z"
+sha256 = "2695a194bb491e0576df8a52f467b985a26513d986dd84e9b7589f9f56634c82"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. The filing's file:line locators agree with this commit in the fifteen files checked by this triage (HermitianEndpoint/Proof.lean, Frob.lean, Retreat.lean, PushProof.lean, DilateProof.lean, LatticeRepresentatives/Root.lean, Compare.lean, Jet.lean, Tame.lean, SteinerBundles/Theorem.lean, JacobianSampling/Theorem.lean, BoundedGerbeExponent/Arithmetic.lean and UniformBound.lean, SurfaceTate/Exclusion.lean, Assembly/TateSurface.lean). The roadmap cites declarations by file and name, never by line. Same key as in the sources of Parts I-IV."
+cited_for = ["1", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "Scope and ownership"]
