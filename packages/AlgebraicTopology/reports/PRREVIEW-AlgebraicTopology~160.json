@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopology~160",
+  "head": "23030592aaa164b8fbe261dda09ad3d48deaaa18",
+  "pr": 7660,
+  "folder": "AlgebraicTopology",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 20 changed lines since 8c9484b. Checked the new section 7.3a by computation (definition, independence, additivity, compact agreement, three Checks: all true); its supplier citation GeometricTopology 11.1a resolved on main and at the head; six library declarations opened at the pins; overlap with IntegralGeometryOfConvexBodies 2.3 read (no shared owner). Seeded sample: only 7.3a falls in changed text; its van den Dries locator has no legal copy (question for the author). Automatic checks all passed (dependency check, section check, signs: 0 problems); Suggested.lean elaborates with sorry warnings only and is unchanged.",
+  "text": "46e9ca50047cf164",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "23030592aaa164b8fbe261dda09ad3d48deaaa18",
+   "head": "6565077c31b8e03fa594c2e4066f2c31d5b82d97",
+   "findings": 3,
+   "lines": 24,
+   "folders": [
+    "AlgebraicTopology"
+   ],
+   "corrections": true,
+   "onto": "aeb143fd529e0dcef018f8d8b4ccaa1b232f0560"
+  }
+ }
+}
