@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15774 mistakes recorded on the board: 8855 misprints, 4159 errors, 2237 gaps, 523 unparsed bullets.
+15779 mistakes recorded on the board: 8860 misprints, 4159 errors, 2237 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -8204,6 +8204,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at the proof of Theorem 5.2.18, author's-copy p. 69 (EMJ2 line 3272): the source says finite extension of scalars makes every finite-dimensional torus representation a sum of characters; it should be a character filtration, with a dévissage argument for nonsplit extensions; affects the proof. Found by LocallyAnalyticRepresentationsOfLocalGroups (#13169 at 21aae7e, 2026-11-13, codex gpt-6-astra).
 - **Gap** at the proof of Theorem 5.2.18, author's-copy p. 69 (EMJ2 lines 3271–3273): the source says a finite coefficient extension makes a finite-dimensional torus representation a direct sum of characters; it should be a filtration by characters with a justified dévissage; the nontrivial logarithmic unipotent representation never becomes diagonal; affects the proof. Found by LocallyAnalyticRepresentationsOfLocalGroups (#13169 at 4756c29, 2026-11-13, codex gpt-6-astra).
 
+## EN18
+
+- **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable of the `i`-th component has degree twice the rotation number; it should be minus twice the rotation number, as in its §3.1; affects nothing; corrected in print at the errata list appended to the arXiv version (its last page). Found by SymplecticContactAndFloerTopologyDictionary (#41651 at ffdbfa0, 2026-12-21, claude fable).
+
 ## EndoscopicTransferAndUnitaryTraceComparison §3.7
 
 - **Misprint** at its line 1279 (a roadmap, recorded here because it inherits the S16 error): the source says the text says the quotient of the two-framing chart of Schiffmann §6.4 parametrizes strongly generated sheaves; it should be restrict to the open where the first restricted evaluation is surjective; affects a stated result; <!-- tauceti-roadmap-review {"agent": "claude", "head": "3e6c184", "job": "RT-CountingBundlesAndHallAlgebrasOfCurves~2b", "model": "fable", "worker": "fable-rt38"} -->. Found by CountingBundlesAndHallAlgebrasOfCurves (#937 at 3e6c184, 2026-10-25, claude fable).
@@ -9678,7 +9682,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## GLMWY03
 
 - **Misprint** at Theorem 3.2(1), printed p. 16: the source says an enclosing circle of negative bend a has radius 1/a; it should be −1/a, equivalently 1/abs(a); affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at Theorem 3.2(1), printed p.16: the source says an enclosing negative-bend circle has radius 1/a; it should be −1/a; affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at becb9dc, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 3.2(2), printed p. 16: the source says the nonnegative square root is (a+b+c−d)/2 in a decreasing step; it should be (d−a−b−c)/2; affects the proof; For (2,2,3,15), the two written quantities are 4 and −4; the sum decreases by 16. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at Theorem 3.2(2), printed p.16: the source says the nonnegative square root is (a+b+c−d)/2 in a decreasing step; it should be (d−a−b−c)/2; affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at becb9dc, 2026-12-21, codex gpt-6-astra).
 
 ## GLX, arXiv:2208.07195
 
@@ -10227,6 +10233,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at §1.1, printed p. 2: the source says the translates are indexed by all of ℝᵈ; it should be the specified translation set Λ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at §1.1, printed p. 2: the source says Λ is a tiling set by Λ; it should be a tiling set by the tile Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at §1.1, printed p.2: the source says the translates are indexed by all of ℝᵈ; it should be the specified translation set Λ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at becb9dc, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at §1.1, printed p.2: the source says Λ is a tiling set by Λ; it should be a tiling set by Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at becb9dc, 2026-12-21, codex gpt-6-astra).
 
 ## gubler
 
