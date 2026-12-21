@@ -67,9 +67,11 @@ exponent.
   φ_x and φ are isomorphisms T^*H ≅ H^r, so φ = c_T·φ_x for a unit c_T of Γ(X, O_X). This ring is
   k, as X is proper and integral with a k-rational point. In coordinates at the geometric points
   centred in U_z, T^*x = c_T·x^r, T^*y = y^r and T^*w = w^r. For a second tilt S of scale s,
-  c_{T∘S} = c_T·c_S^r. Witness: the Frobenius tilts of RankGapsOnThickCrosses §1.4 have c_T = 1,
-  because the isomorphism F^*L ≅ L^{p^e} is the canonical one for every line bundle. For the
-  iterate Q^e of a board, c = c_Q^{1 + q + ⋯ + q^{e−1}}.
+  c_{T∘S} = S^*(c_T)·c_S^r, which is c_T·c_S^r when S is over k. Witness: the Frobenius tilts of
+  RankGapsOnThickCrosses §1.4 have c_T = 1, because the isomorphism F^*L ≅ L^{p^e} is the
+  canonical one for every line bundle. For the iterate Q^e of a board, c = c_Q^{1 + q + ⋯ +
+  q^{e−1}}. For S the absolute 2-Frobenius over k = 𝔽₄ and c_T a generator of 𝔽₄^×,
+  S^*(c_T) = c_T² ≠ c_T.
 - **Pushes.** Let f : X → Y be finite, flat and of rank r at every point, with Y nonempty. A *push*
   of a neutral twisted bundle E along f is a neutral twisted bundle on Y whose class is the direct
   image f_*[E] of RankGapsOnThickCrosses §2.5. Its vector bundle is f_*V(E), and two pushes of E are
@@ -249,7 +251,8 @@ Route detail: in full.
 - *Use.* For a neutral E on D_n bounded by c, (ii) factors multiplication by (yw)^{2μ},
   E(−2μ) → E(2μ), through O^τ once 2μ ≥ c + C. This gives the splittings of 9.3.
 
-Locator: OAI26lib, CoherentSheaves/BoundFactor.lean (regular_factor_eval, bound_factor).
+Locator: OAI26lib, CoherentSheaves/BoundEval.lean (regular_eval) for (i), and
+CoherentSheaves/BoundFactor.lean (regular_factor_eval, bound_factor) for the factoring step.
 *Needs:* RankGapsOnThickCrosses §0.4.
 
 ### Examples
@@ -317,7 +320,8 @@ Route detail: in full.
 **Checks.**
 
 - *A band.* ℬ_{2,3}({∗}) has the basis 1, t, t², x·t^{−1}, x, x·t, of dimension 6 = 2·3. The jet
-  x·t^{−2} has horizontal order −1 and is not in the domain of the band reading.
+  x·t^{−2} has horizontal order −1, so it lies outside the jets of horizontal order ≥ 0 that bands
+  represent. The truncation π_3, defined on all jets, sends it to 0.
 - *Truncation is multiplicative only on horizontal order ≥ 0.* With w = 1, π_1(t^{−1}) = 0 and
   π_1(t) = 0, while π_1(t^{−1}·t) = 1.
 - *Inflation and the units.* In characteristic 3, β_3(α_W) at a mark of side Y is 1 − t³ = α_W³.
@@ -362,7 +366,8 @@ Route detail: in full.
   and all other components 0 has τ_2(f) = x·t·t^{−2} = x·t^{−1}, of horizontal order 0 ≥ 2·0. Yet
   f_{(1,1)} has horizontal order −1. The plausible rule "every f_p of horizontal order ≥ m" fails
   here.
-- *Dimensions.* For R = 2, ℬ_{n,w}^{[2]²} has dimension 4nw, and ℬ_{2n,2w} has dimension 2n·2w.
+- *Dimensions.* For R = 2, ℬ_{n,w}(S)^{[2]²} has dimension 4·n·w·#S, and ℬ_{2n,2w}(S) has
+  dimension 2n·2w·#S (8.1). With n = w = 1 both are 8 for #S = 2, and 0 for S empty.
 
 Locator: OAI26lib, LaurentJets/Tile.lean (tile_apply, tile_mul, vert_tile, X_tile, hor_tile,
 paint_tile).
@@ -414,10 +419,10 @@ Route detail: in full.
 - *The library's form.* OAI26lib states this law for algebraically closed k, a special case. Its
   tilts have one isomorphism for H, so c_T = 1 there, and (iv) reads "inflation by r"
   (LaurentJets/Expansion.lean).
-- *Over k is needed in (iv).* The absolute p-Frobenius F of a panel over a perfect field of
-  characteristic p is a tilt of scale p with c_F = 1 (RankGapsOnThickCrosses §1.4). It sends a
-  constant λ ∈ k to λ^p, while Inf_{p,1} fixes constants, and λ^p ≠ λ for λ ∉ 𝔽_p. F is over k
-  only when k ⊆ 𝔽_p.
+- *Over k is needed in (iv).* The absolute p-Frobenius F of a panel with π smooth, over a perfect
+  field of characteristic p, is a tilt of scale p with c_F = 1 (RankGapsOnThickCrosses §1.4(i)).
+  It sends a constant λ ∈ k to λ^p, while Inf_{p,1} fixes constants, and λ^p ≠ λ for λ ∉ 𝔽_p. F
+  is over k only when k ⊆ 𝔽_p.
 - *Only the components at the marks count.* Changing f at geometric points other than the p̄_s
   does not change e_n(f). The coordinate z = y + w has e_n(z) = α_Y + α_W = 1 at every mark.
 - *A product.* e_2(x·w) is x·(1 − t) at the marks of side Y and x·t at those of side W.
@@ -799,12 +804,17 @@ Route detail: in full.
 
 **Checks.**
 
-- *The growth bound is sharp in shape.* For g ≥ w the band ℬ_{h,w}(Mark_d) has dimension h·w·2d,
-  so no bound better than min(h·g·2d, h·w·2d) above dim 𝔖_a(L) holds in general.
+- *The growth allowance is coarse.* At g = w the allowance h·w·2d of (b) is the dimension of the
+  whole band ℬ_{h,w}(Mark_d), so (b) says nothing there. Truncating only the coordinates at the Y
+  marks, to a space of dimension h·g·d, and dividing the kernel by α_Y^g as in the route, which at
+  the W marks divides by a unit of k[[t]], gives the allowance h·g·d. For h = 1, d = 4 and g = w
+  these are 8w and 4w. (b) is kept in its coarse form, which is all that (c) and 15.6 use.
 - *Six.* The twist E_z(6) in (d) matches the frames of 15.2, which are sections of twists by
   H^{h+6} divided by α_Y^h (15.7).
 
-Locator: OAI26lib, BoundedGerbeExponent/Row.lean.
+Locator: OAI26lib, BoundedGerbeExponent/Veil.lean (veil, veil_smul_horiz, horiz_prod,
+veil_le_twist, finrank_veil) for the scalar spaces and (a)–(c), and BoundedGerbeExponent/Row.lean
+for words and correction.
 *Needs:* 8.4, 9.1; RankTestsAndBlockApproximation §8.2; RankGapsOnThickCrosses §§0.6 and 6.4.
 
 ### Examples
@@ -899,8 +909,11 @@ x_i(b∖i) − Σ_z Σ_a c_z(b[i ↦ a])·ζ_z·v_a ∈ S.H + S.V for every i an
 
 **Checks.**
 
-- *Vacuity at σ = ∅.* Since q ≥ 2, Pos ∖ {i} is nonempty, so there are no words and no families,
-  and Recovery(S, ∅) holds for every S. The vacuum bound 12.2 therefore assumes σ ≠ ∅.
+- *Recovery at σ = ∅.* Since q ≥ 2, Pos ∖ {i} is nonempty, so there are no words b and no words β
+  on Pos ∖ {i}. There is exactly one family, the empty one, and the conclusion of Recovery,
+  quantified over the words b, holds for it. So Recovery(S, ∅) holds for every S. The other
+  clauses of a vacuum structure (10.4) keep their content at σ = ∅: the span clause then reads
+  (S.H + 𝔞^{(n)}) ∩ (S.V + 𝔞^{(n)}) ⊆ 𝔞^{(n)}.
 - *Recovery is a real condition.* In the stage of the 10.1 Checks, take ι a point,
   H = V = H⁺ = 0, σ = {∗} and v = 0. Every family passes both tests, since every pair and every
   graph in them has a factor v = 0 (q ≥ 2). The conclusion asks x_i ∈ H + V = 0, which fails for
@@ -1197,8 +1210,13 @@ Hidden.constant) and VacBase.lean (slice, Hidden.recovered, Hidden.zero).
 
 - *The toy vacuum.* For S₀ of the Layer 10 Examples: answers = 1, 𝔱 = 0, #σ³ = 1 and padding = 2,
   so 1 + 0 + 1 ≤ 2 holds with equality.
-- *σ ≠ ∅ is used.* The proof of vanishing reads a nonempty σ through the anchors at the empty bag.
-  For σ = ∅ the structure carries no information, by the vacuity Check of 10.3.
+- *Where σ ≠ ∅ is used.* In the last step of the vanishing of hidden answers, a leading word with
+  its outside letter at position i is read as a slice of w(0) through a word u : Pos → σ that has
+  its section letters at the positions other than i and some letter at i. Such a u exists only for
+  σ ≠ ∅. In 12.4, σ ≠ ∅ comes from ρ > 0. A vacuum structure with σ = ∅ is not empty of content:
+  Recovery is automatic (10.3 Checks), but for C = k, 𝔞 = 0 and H = V = k the span clause at n = 1
+  would say k ⊆ 0, so that slot has no vacuum structure with σ = ∅, while it has the one of
+  density 1 of the Layer 10 Examples.
 
 Locator: OAI26lib, FrobeniusGraphDetection/VacBasis.lean (VacBasis), VacCode.lean (keep, mark,
 Hidden, count, bound_of_invisible), VacTop.lean, VacPropagate.lean and VacBase.lean
@@ -1347,10 +1365,14 @@ Route.
   remains is Q^*κ_0 times each of x^T, y^T and z^T. Injectivity of Q^* on H¹ of E|_{D_A}(3T)
   (evaluation-good) then kills κ_0 on D_A.
 - *Glueing.* The classes killed on D_A are positive. Positive scalar classes that agree under the
-  three coordinate powers glue (the Koszul sequence of x^T, y^T and z^T, with the rigidity of
-  scalar sections of degree ≤ 3T under thinning from evaluation-good). So κ_0 = Σ_a θ_a·b_a with θ_a
-  in the kernel of H¹(D_{qA}, O) → H¹(D_A, O). By 13.1 this kernel is spanned by the symbols, which
-  gives one tensor c. The links then reconstruct every κ_i from the same c.
+  three coordinate powers glue, by the Koszul sequence of x^T, y^T and z^T. With U = 3T, the
+  coordinate powers at U are glued using the rigidity of scalar sections at the twists 2U, 3U and
+  4U, and a positive scalar class killed by them is detected using it at U and 2U. That rigidity
+  is the first clause of evaluation-goodness (RankGapsOnThickCrosses §6.3): restriction of
+  sections of H^{j·3T} from D_n to D_A is bijective for A ≤ n ≤ qA and 0 ≤ j ≤ 4. So
+  κ_0 = Σ_a θ_a·b_a with θ_a in the kernel of H¹(D_{qA}, O) → H¹(D_A, O). By 13.1 this kernel is
+  spanned by the symbols, which gives one tensor c. The links then reconstruct every κ_i from the
+  same c.
 - *Independence.* The evaluation clause follows from the independence of the symbols at each
   thickness rA, read through the readers.
 
@@ -1370,6 +1392,9 @@ GraphRelations.lean (Readers.recovers).
 - *Fitting of the merged margins is used.* The pair and graph tests live on ι² and ι^{Pos}, with the
   merged margins. If those do not fit (qA, w), the tips of products are not products of tips, by
   the Check of 9.3 on fitting.
+- *The rigidity range.* At T = 1 the glueing at U = 3 uses rigidity of scalar sections at the twists
+  6, 9 and 12, and detection uses 3 and 6. Rigidity at the twists up to 3T = 3 alone does not reach
+  them; the first clause of evaluation-goodness, with m ≤ 4, does.
 
 Locator: OAI26lib, ThickenedCross/SymbolExists.lean (symbols_of_scalar), SymbolBasis.lean
 (WeightedBasis, exists_weighted_reps) and ScalarSystem.lean (approximate);
@@ -1549,7 +1574,8 @@ statement.
 
 Locator: OAI26lib, UniformRankGap/Master.lean (MasterGap) and Gap.lean; Supply.lean, Shadow.lean,
 Barrier.lean, Correct.lean, Motion.lean, MotionCompare.lean, Level.lean and Shift.lean.
-*Needs:* 14.1, 14.2; RankGapsOnThickCrosses §§0.2, 2.8, 3.1, 3.3, 4.2, 5.2, 6.2, 6.3, 6.4 and 7.2.
+*Needs:* 14.1, 14.2; RankGapsOnThickCrosses §§0.2, 2.8, 2.9, 3.1, 3.3, 4.1, 4.2, 5.2, 6.2, 6.3, 6.4
+and 7.2.
 
 ### Examples
 
@@ -1561,7 +1587,7 @@ Barrier.lean, Correct.lean, Motion.lean, MotionCompare.lean, Level.lean and Shif
 14.1 uses 8.4, 9.1, 9.3, 10.4, 10.5, 12.4, 13.1, 13.2 and RankGapsOnThickCrosses §§2.9, 6.3 and
 7.1. 14.2 uses 9.1, 9.5, RankGapsOnThickCrosses §§0.8, 1.3, 2.8 and 6.4, and
 RankTestsAndBlockApproximation §8.1. 14.3 uses 14.1, 14.2 and RankGapsOnThickCrosses §§0.2, 2.8,
-3.1, 3.3, 4.2, 5.2, 6.2–6.4 and 7.2.
+2.9, 3.1, 3.3, 4.1, 4.2, 5.2, 6.2–6.4 and 7.2.
 
 ## Layer 15: Frobenius pushes, frames and bounded exponent
 
@@ -1628,13 +1654,18 @@ Define, for a panel of degree d over k, h ≥ 1, l ∈ ℕ and a finite set M:
   T(i, a, b) = 0 for a + b < h, and y^l divides every entry of H − V·Tr_i(T) at every geometric
   point centred at the mark (Y, i).
 
-For k of characteristic p > 0, define further:
+For k of characteristic p > 0 with [k : k^p] finite, and a panel with π smooth, define further:
 
+- for e ∈ ℕ, the *Frobenius rank* ρ_e = p^{2e}·[k : k^p]^e, and F_e : D_{hp^e} → D_h, the absolute
+  p^e-Frobenius. F_e is finite and flat of rank ρ_e at every point (route below), so pushes along
+  it are defined (Conventions). For k perfect, ρ_e = p^{2e};
 - for a repertoire C on Λ_{d,h,l} (RankTestsAndBlockApproximation §1.1), N ≥ 1, a ring automorphism
   σ of k, e ∈ ℕ and a calm twisted bundle G of index [r] on X (RankGapsOnThickCrosses §2.8): G is
-  *hit by (h, N, C, σ, e)* if, for every finite M with #M = r·p^{2e} and every push E of index M of
-  G|_{D_{hp^e}} along the absolute p^e-Frobenius D_{hp^e} → D_h, some letters T frame E and the
-  tuple λ ↦ σ(T(λ)) is approximable over C with error 1/N (RankTestsAndBlockApproximation §1.3);
+  *hit by (h, N, C, σ, e)* if, for every finite M with #M = r·ρ_e and every push E of index M of
+  G|_{D_{hp^e}} along F_e, some letters T frame E and the tuple λ ↦ σ(T(λ)) is approximable over C
+  with error 1/N (RankTestsAndBlockApproximation §1.3). For every such M a push of index M exists:
+  G|_{D_{hp^e}} is neutral, as G is calm, 15.1(ii) gives a push of index D × [r] with #D = ρ_e,
+  and a bijection D × [r] → M re-indexes it. So a hit is never a condition on an empty set;
 - a family (G_i) of calm twisted bundles of index [r] is *compressed of degree c* if, for all
   h ≥ 1, l ≥ d(h + 6) and N ≥ 1, there are infinitely many e for each of which one σ and one
   repertoire C of size ≤ (h + l + N)^c make every G_i hit by (h, N, C, σ, e);
@@ -1643,31 +1674,51 @@ For k of characteristic p > 0, define further:
   charge g^i, compressed of degree c. Each G_i has a weight for L, so it is calm
   (RankGapsOnThickCrosses §2.8(i)).
 
-Caution. OAI26lib defines hits for every G, and reads the push of a restriction that is not
-neutral as an unspecified module. Its hits and compression agree with these for calm G, the only
-case used here, and a roadmap that takes compressed families from OAI26lib checks calmness first.
+When [k : k^p] is infinite, the absolute Frobenius of X is not finite: at a k-rational point the
+fibre of its direct image of O_X has infinite dimension over k acting through p-th powers
+(RankGapsOnThickCrosses §0.8(c)). No push along it is defined, and hits and compression are not
+defined over such k.
+
+Route (the Frobenius rank). X is smooth over k of pure relative dimension 2, as π is smooth and X
+is integral of dimension 2. Its absolute p-Frobenius is the relative Frobenius X → X^{(p)}, finite
+and flat of rank p² (SchemeAndStackFoundations §0.29), followed by the projection X^{(p)} → X. That
+projection is the base change along π of Spec k → Spec k given by the p-th power map of k, which
+is finite and flat of rank [k : k^p]. So the absolute p-Frobenius of X is finite and flat of rank
+p²·[k : k^p], and its e-th iterate of rank ρ_e. F_e is the base change of that iterate along
+D_h → X (RankGapsOnThickCrosses §0.8(b)), so it has the same rank.
+
+Caution. OAI26lib defines hits for every G, with #M = r·p^{2e}, and reads the push of a
+restriction that is not neutral as an unspecified module. Its hits and compression agree with
+these for calm G over a perfect field, which contains the case used here (15.3 and 15.9 take k
+algebraically closed). A roadmap that takes compressed families from OAI26lib checks calmness
+first.
 
 **Checks.**
 
 - *Counting letters.* Λ_{d,h,l} has dhl positions. For h ≤ l the vanishing condition kills
   h(h + 1)/2 positions (a, b) for each i: for each a < h, the b < h − a.
-- *The size of M.* For k perfect of characteristic p, the absolute p^e-Frobenius D_{hp^e} → D_h
-  is finite and flat of rank p^{2e} (RankGapsOnThickCrosses §1.4(i), by base change). So a push of
-  a bundle of index [r] has rank r·p^{2e}, the size of M in the definition of a hit. Over 𝔽₂(s) the
-  rank is larger, since [k : k²] = 2 (RankGapsOnThickCrosses §0.8).
+- *The size of M.* For k perfect, ρ_e = p^{2e}, so a push of a bundle of index [r] has an index of
+  size r·p^{2e}. For k = K(s), with K perfect of characteristic 2 and s transcendental over K,
+  [k : k²] = 2 and ρ_1 = 8. At a k-rational point of 𝔸²_k with coordinates u and v, the fibre of
+  the direct image of O under the absolute Frobenius has the basis s^a u^b v^c with a, b, c ∈ {0, 1}
+  (RankGapsOnThickCrosses §0.8(c)): the coefficient digit s beside the two geometric digits. So at
+  e = 1 a hit examines pushes of index of size 8r. With the size 4r = r·p^{2e} in its place, no
+  push would have an index of that size, every hit would hold vacuously, and every calm family
+  would be compressed of degree 0, with the empty repertoire.
 - *Calmness makes pushes exist.* A push of G|_{D_{hp^e}} is defined only if that restriction is
   neutral, which calmness gives.
 
 Locator: OAI26lib, JetCompression/Frame.lean (Letters, transition, Frame, Transition, Framed),
-JetCompression/Spec.lean (HitsCarrier, Compressed) and HermitianEndpoint/Frob.lean (frobD).
-*Needs:* 15.1; RankGapsOnThickCrosses §§1.2, 1.4, 2.3 and 2.8; RankTestsAndBlockApproximation §§1.1
-and 1.3.
+JetCompression/Spec.lean (HitsCarrier, Compressed) and HermitianEndpoint/Frob.lean (frobD), which
+take #M = r·p^{2e}; the Frobenius rank for [k : k^p] finite is derived in the route.
+*Needs:* 15.1; RankGapsOnThickCrosses §§0.8, 1.2, 2.3 and 2.8; RankTestsAndBlockApproximation §§1.1
+and 1.3; SchemeAndStackFoundations §0.29.
 
 ### 15.3 Bounded exponent
 
-Define: a board over a field of prime characteristic has *bounded exponent* if, for every c ∈ ℕ,
-there is κ ∈ ℕ such that, for every level L, every r ≥ 1 and every admissible family for (L, c, r)
-(15.2), L is not bad at some x ∈ ℤ with x ≠ 0 and |x| ≤ κ. Prove:
+Define: a board over a field k of prime characteristic p with [k : k^p] finite has *bounded
+exponent* if, for every c ∈ ℕ, there is κ ∈ ℕ such that, for every level L, every r ≥ 1 and every
+admissible family for (L, c, r) (15.2), L is not bad at some x ∈ ℤ with x ≠ 0 and |x| ≤ κ. Prove:
 
 - (i) let k be algebraically closed of prime characteristic, and let the recipe exclusion
   (RankTestsAndBlockApproximation §6.2) hold over k. Then every board over k has bounded exponent,
@@ -1761,9 +1812,11 @@ Route detail: in full.
 
 **Checks.**
 
-- *Margins.* For R = 2 the stitched margin μ_b is b + 1 on the digit (1, 1) and b elsewhere, so the
-  slot of F has a margin in [b, b + 1] that matches the constant margin b on [2]² × {∗}
-  (9.4(d)).
+- *Margins.* For R = 2 the stitched margin μ_b is b + 1 on the digit (1, 1) and b elsewhere. So the
+  slot of F has a margin in [b, b + 1], and on [2]² × I it matches the digit margin μ_b on
+  [2]² × {∗} (9.4(d)): at b = 0 both take the value 1 on a quarter of their entries. It does not
+  match the constant margin b on [2]² × {∗}, which at b = 0 takes the value 1 nowhere. The constant
+  margin Rb is the margin on the side of E in stitching.
 
 Locator: OAI26lib, BoundedGerbeExponent/Transfer.lean.
 *Needs:* 8.3, 8.4, 9.1, 9.4, 9.5, 15.1, 15.4.
@@ -1804,10 +1857,11 @@ Locator: OAI26lib, BoundedGerbeExponent/Vault.lean.
 On a panel of degree d over a separably closed k, with h ≥ 1, l, w ∈ ℕ and a finite set M, let
 ω(i, a, b′) ∈ 𝒥_h(Mark_d) be the jet equal to x^a t^{b′−h} at the mark (Y, i) and to 0 at the other
 marks. For letters T on Λ_{d,h,l}, put Θ_w(T) = ℓ_W·1 + Σ_λ π_w(ω(λ))·T(λ), a matrix on M over
-ℬ_{h,w}(Mark_d). It is defined when T vanishes at the positions with a + b′ < h. It reads the
-letters affinely (RankTestsAndBlockApproximation §8.2), and ℓ_W·Θ_w(T) = ℓ_W·1. Prove: if T frames
-a neutral E of index M on D_h and w + h ≤ l, then some F isomorphic to E has every column of
-Θ_w(T) in 𝔥_0(F(6)).
+ℬ_{h,w}(Mark_d). It is defined for all letters, since π_w is defined on all jets (8.1). When T
+vanishes at the positions with a + b′ < h, the untruncated sum ℓ_W·1 + Σ_λ ω(λ)·T(λ) has
+horizontal order ≥ 0. Θ_w reads the letters affinely (RankTestsAndBlockApproximation §8.2), and
+ℓ_W·Θ_w(T) = ℓ_W·1. Prove: if T frames a neutral E of index M on D_h and w + h ≤ l, then some F
+isomorphic to E has every column of Θ_w(T) in 𝔥_0(F(6)).
 
 Route.
 
@@ -1827,8 +1881,11 @@ Route detail: in full.
 
 **Checks.**
 
-- *Low letters vanish for a reason.* ω(i, a, b′) has horizontal order a + b′ − h, so π_w(ω(λ)) is
-  defined only for a + b′ ≥ h. This is the vanishing clause of framing.
+- *Low letters.* ω(i, a, b′) has horizontal order a + b′ − h. For h = w = 1 and a = b′ = 0 it is
+  t^{−1} at (Y, i), of horizontal order −1, and π_1(t^{−1}) = 0: Θ_w is defined there, and that
+  letter does not change it. The vanishing clause of framing is what gives the untruncated sum
+  horizontal order ≥ 0, so that the route can identify its truncation with the tip of the
+  meromorphic vector e(A·H)/α_Y^h. The theorem keeps that clause.
 - *Affine reading.* Θ_w(T) = u·1 + Σ_λ v(λ)·T(λ) with u = ℓ_W and v(λ) = π_w(ω(λ)), as
   RankTestsAndBlockApproximation §8.2 requires.
 
@@ -1898,9 +1955,9 @@ Route.
 - The rows clause of the round gap holds for all large e. Compression at (h, l, N′) =
   (RqA, n^50, n^30), allowed as d(RqA + 6) ≤ n^50, holds for infinitely many e. Take e in both.
 - For each z take a push E_z of G_z|_{D_{RqAp^e}} along the absolute p^e-Frobenius (15.1(ii)), of
-  index M with #M = r·p^{2e}. The hit gives letters T_z framing E_z, approximable after σ over one
-  repertoire of size ≤ (RqA + n^50 + n^30)^c ≤ n^K with error n^{−30}. So the letters are light at
-  (K, n).
+  index M with #M = r·ρ_e = r·p^{2e} (15.2; k is perfect). The hit gives letters T_z framing E_z,
+  approximable after σ over one repertoire of size ≤ (RqA + n^50 + n^30)^c ≤ n^K with error
+  n^{−30}. So the letters are light at (K, n).
 - 15.7 at width Rw, with Rw + RqA ≤ n^50, replaces E_z by an isomorphic F_z with the columns of
   Θ_{Rw}(T_z) in 𝔥_0(F_z(6)). Isomorphic bundles are pushes alike, so the rows clause gives the
   row gap for F. 15.8 with G(z) = Θ_{Rw}(T_z) concludes.
@@ -1942,10 +1999,10 @@ Locator: OAI26lib, BoundedGerbeExponent/UniformBound.lean (room, boundedExponent
 ### Dependencies
 
 15.1 uses RankGapsOnThickCrosses §§0.2, 2.1–2.3 and 2.5. 15.2 uses 15.1, RankGapsOnThickCrosses
-§§1.2, 1.4, 2.3 and 2.8, and RankTestsAndBlockApproximation §§1.1 and 1.3. 15.3 uses 14.3, 15.2,
-15.9, 15.10, RankGapsOnThickCrosses §2.8, RankTestsAndBlockApproximation §§4.1, 6.2 and 8.7, and
-PlanarPricesInPositiveCharacteristic §6.4. 15.4 uses 8.2–8.4, 15.1 and RankGapsOnThickCrosses
-§1.3. 15.5 uses 8.3, 8.4, 9.1, 9.4, 9.5, 15.1 and 15.4. 15.6 uses 9.4, 9.5, 15.5 and
+§§0.8, 1.2, 2.3 and 2.8, RankTestsAndBlockApproximation §§1.1 and 1.3, and
+SchemeAndStackFoundations §0.29. 15.3 uses 14.3, 15.2, 15.9, 15.10, RankGapsOnThickCrosses §2.8,
+RankTestsAndBlockApproximation §§4.1, 6.2 and 8.7, and PlanarPricesInPositiveCharacteristic §6.4.
+15.4 uses 8.2–8.4, 15.1 and RankGapsOnThickCrosses §1.3. 15.5 uses 8.3, 8.4, 9.1, 9.4, 9.5, 15.1 and 15.4. 15.6 uses 9.4, 9.5, 15.5 and
 RankTestsAndBlockApproximation §8.2. 15.7 uses 8.3, 8.4, 9.5, 15.2, RankGapsOnThickCrosses §2.3 and
 RankTestsAndBlockApproximation §8.2. 15.8 uses 9.4, 9.5, 14.2, 15.5, 15.6 and
 RankTestsAndBlockApproximation §§1.7 and 8.2. 15.9 uses 15.1, 15.2, 15.7, 15.8,
@@ -1999,7 +2056,8 @@ Stated elsewhere and used here, not restated:
   (§6.4(c)). Its route rests on inputs that its §2.2, or ArithmeticTensorPricesPartII §8.1, states
   with locators. 15.3(i) does not depend on them, and 15.3(ii) does.
 - SchemeAndStackFoundations: quasi-coherent cohomology (§2.6), cohomology with supports and local
-  cohomology (§2.7), and scheme Frobenius (§0.29), as the homes of 0.11 and 0.12.
+  cohomology (§2.7), and scheme Frobenius (§0.29), as the homes of 0.11 and 0.12; the rank of the
+  relative Frobenius (§0.29) in 15.2.
 
 Not in this roadmap:
 
@@ -2079,20 +2137,23 @@ satisfies (15.3).
 
 ### From TauCetiRoadmap.RankGapsOnThickCrosses
 
-- Conventions (i)–(iv); used throughout.
+- Conventions (i)–(iv); used throughout. §0.3 (the geometric points that index the cochain
+  rings); used in the Conventions.
 - §0.2 ((EB)): used in 14.3 and 15.1, and in 15.3 through 14.3. §0.4 (uniform regularity, rules
   (b) and (c)): used in 0.13. §0.6 (divisor sequences): used in 9.5 and 13.2, and in a Check of
-  0.11. §0.8 (Frobenius on thickenings): used in 14.2.
+  0.11. §0.8 (Frobenius on thickenings: (b) the cartesian square, (c) the fibre): used in 14.2 and
+  15.2.
 - §1.1 (flags), §1.2 (panels and marks), §1.3 (tilts, boards and the restrictions T_n), §1.4
   (Frobenius tilts); used in the Conventions, Layer 8, Layer 13, 14.2 and Layer 15.
 - §2.1 (cochain rings), §2.2 (twisted lines), §2.3 (twisted bundles, sections, morphisms), §2.5
   (direct images of classes); used in the Conventions, Layer 8, 9.3, 15.1, 15.2 and 15.7. §2.6
   (bounds); used in 9.3. §2.8 (levels, badness, (i) and (ii)); used in 14.2, 14.3, 15.2, 15.3 and
-  15.9. §2.9 (warps); used in 9.1 and 14.1.
-- §3.1(vi) (readiness), §3.3(ii)–(v) (compression and motions), §4.2 (regular alphabets), §5.2 (the
-  barrier); used in 14.3.
-- §6.2(iii) (the supply); used in 14.3. §6.3 (shadows, vacuum bases, evaluation-goodness); used in
-  9.3, 13.2, 14.1 and 14.3. §6.4 (correction of rows); used in 9.5, 14.2 and 14.3.
+  15.9. §2.9 (warps, balanced functions and batches); used in 9.1, 14.1 and 14.3.
+- §3.1(vi) (readiness), §3.3(ii)–(v) (compression and motions), §4.1 (the regularisation
+  condition), §4.2 (regular alphabets), §5.2 (the barrier); used in 14.3.
+- §6.2(iii) (the supply); used in 14.3. §6.3 (shadows, vacuum bases, evaluation-goodness, whose
+  first clause is the rigidity of sections of H^{3mT} for m ≤ 4 used in 13.2); used in 9.3, 13.2,
+  14.1 and 14.3. §6.4 (correction of rows); used in 9.5, 14.2 and 14.3.
 - §7.1 (charged data, graph bundles, the ahead condition); used in 9.3 and 14.1. §7.2(iv)–(vi) (the
   shift and the slot and graph comparisons); used in 14.3.
 
@@ -2117,7 +2178,11 @@ satisfies (15.3).
   dimension for coherent modules on proper schemes); used in 0.11, 8.5 and 9.3.
 - §2.7 (cohomology with supports, the localisation triangle, excision, local cohomology); used in
   0.11.
-- §0.29 (scheme Frobenius); the home of 0.12.
+- §0.29 (scheme Frobenius); the home of 0.12. Its Tau Ceti declarations
+  `AlgebraicGeometry.Scheme.Hom.finrank_relativeFrobenius_of_smoothOfRelativeDimension` (the
+  relative Frobenius of a smooth morphism of relative dimension n is finite, flat and of rank p^n)
+  and `AlgebraicGeometry.Scheme.Hom.relativeFrobenius_fst` (the absolute Frobenius is the relative
+  one followed by the projection from the twist); used in 15.2.
 
 ## References
 
