@@ -63,11 +63,22 @@ namespace TauCetiRoadmap.ResolutionInPositiveCharacteristic
 
 universe u
 
-/-! ## Layer 1: Monomial ideals and integral closure -/
+/-! ## Layer 1: Monomial ideals under retractions -/
 
 section Ideals
 
 variable {R : Type*} [CommRing R]
+
+/-- An ideal `𝔞` of a local ring is *monomial* when `𝔞 = (x₁^e₁ ⋯ xₙ^eₙ)` for some `n ≥ 0`, some
+elements `x₁, …, xₙ` of the maximal ideal whose classes in `m/m²` are linearly independent over
+the residue field (part of a regular system of parameters) and exponents `eᵢ ≥ 1`; for `n = 0`
+this is the unit ideal (SchemeAndStackFoundations §4.26). -/
+def IsMonomialIdeal [IsLocalRing R] (𝔞 : Ideal R) : Prop :=
+  ∃ (n : ℕ) (x : Fin n → R) (hx : ∀ i, x i ∈ maximalIdeal R) (e : Fin n → ℕ),
+    LinearIndependent (ResidueField R) (fun i ↦ (maximalIdeal R).toCotangent ⟨x i, hx i⟩) ∧
+    (∀ i, 1 ≤ e i) ∧ 𝔞 = Ideal.span {∏ i, x i ^ e i}
+
+/-! ## Layer 2: Log resolution by one blow-up -/
 
 /-- An element `x` is integral over the ideal `I` when it is a root of a monic polynomial whose
 coefficient of `X ^ i` lies in `I ^ (deg - i)` (the body of IntegralClosureOfIdealsAndReductions
@@ -81,18 +92,7 @@ def IsIntegralOverIdeal (I : Ideal R) (x : R) : Prop :=
 def IsIntegrallyClosedIdeal (I : Ideal R) : Prop :=
   ∀ x, IsIntegralOverIdeal I x → x ∈ I
 
-/-- An ideal `𝔞` of a local ring is *monomial* when `𝔞 = (x₁^e₁ ⋯ xₙ^eₙ)` for some `n ≥ 0`, some
-elements `x₁, …, xₙ` of the maximal ideal whose classes in `m/m²` are linearly independent over
-the residue field (part of a regular system of parameters) and exponents `eᵢ ≥ 1`; for `n = 0`
-this is the unit ideal (SchemeAndStackFoundations §4.26). -/
-def IsMonomialIdeal [IsLocalRing R] (𝔞 : Ideal R) : Prop :=
-  ∃ (n : ℕ) (x : Fin n → R) (hx : ∀ i, x i ∈ maximalIdeal R) (e : Fin n → ℕ),
-    LinearIndependent (ResidueField R) (fun i ↦ (maximalIdeal R).toCotangent ⟨x i, hx i⟩) ∧
-    (∀ i, 1 ≤ e i) ∧ 𝔞 = Ideal.span {∏ i, x i ^ e i}
-
 end Ideals
-
-/-! ## Layer 2: Log resolution by one blow-up -/
 
 section Schemes
 
@@ -154,43 +154,6 @@ def LogResolutionByOneBlowup (k : Type u) [Field k] : Prop :=
     ∃ I : X.IdealSheafData, I.support = a.support ∧
       IsLogResolution π a.support.compl (insert a (B : Set X.IdealSheafData)) I.blowupToBase ∧
       ∀ n : ℕ, 1 ≤ n → IsIntegrallyClosedIdealSheaf (I ^ n)
-
-/-- `f : X ⟶ S` is *H-projective* when, for some `n`, it factors as a closed immersion into
-`ℙⁿ_S = S × Proj ℤ[x₀, …, xₙ]` followed by the projection (StableReduction §2.9; Stacks Project,
-Definition 01W8(2)). -/
-def IsHProjective (f : X ⟶ Y) : Prop :=
-  ∃ (n : ℕ) (i : X ⟶ Y ⨯ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))),
-    IsClosedImmersion i ∧ i ≫ prod.fst = f
-
-/-- `f : X ⟶ S` is *H-quasi-projective* when, for some `n`, it factors as a quasi-compact
-immersion into `ℙⁿ_S` followed by the projection (StableReduction §2.9; Stacks Project,
-Definition 01VW(2)). -/
-def IsHQuasiProjective (f : X ⟶ Y) : Prop :=
-  ∃ (n : ℕ) (i : X ⟶ Y ⨯ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))),
-    IsImmersion i ∧ QuasiCompact i ∧ i ≫ prod.fst = f
-
-/-- The statement `(R₀)_k`, resolution by projective modifications (README 8.1): every integral
-scheme `X` projective over `k` with a nonempty open `U` smooth over `k` has an integral scheme
-`Y` smooth over `k` and an H-projective dominant `f : Y ⟶ X` that is an isomorphism over `U`. -/
-def ResolutionByProjectiveModifications (k : Type u) [Field k] : Prop :=
-  ∀ (X : Scheme.{u}) [IsIntegral X] [X.Over (Spec (.of k))] [X.IsProjectiveOver k]
-    (U : X.Opens), (U : Set X).Nonempty → Smooth (U.ι ≫ X ↘ Spec (.of k)) →
-    ∃ (Y : Scheme.{u}) (_ : IsIntegral Y) (f : Y ⟶ X),
-      Smooth (f ≫ X ↘ Spec (.of k)) ∧ IsHProjective f ∧ IsDominant f ∧ IsIso (f ∣_ U)
-
-/-- Jannsen's hypothesis `(RS)_k` (README 9.4; Jannsen, Definition 4.18): `(RS1)_k`, every
-integral scheme proper over `k` has a proper birational morphism from a scheme smooth over `k`,
-birational meaning an isomorphism over a dense open whose preimage is dense; and `(RS2)_k`, every
-affine scheme smooth over `k` has an open immersion over `k` into a scheme smooth and projective
-over `k` whose complement is a strict normal crossings support. -/
-def ResolutionHypothesis (k : Type u) [Field k] : Prop :=
-  (∀ (X : Scheme.{u}) [IsIntegral X] (π : X ⟶ Spec (.of k)) [IsProper π],
-    ∃ (X' : Scheme.{u}) (f : X' ⟶ X) (U : X.Opens), IsProper f ∧ Dense (U : Set X) ∧
-      Dense (f ⁻¹' (U : Set X)) ∧ IsIso (f ∣_ U) ∧ Smooth (f ≫ π)) ∧
-  (∀ (U : Scheme.{u}) [IsAffine U] (π : U ⟶ Spec (.of k)) [Smooth π],
-    ∃ (X : Scheme.{u}) (_ : X.Over (Spec (.of k))) (_ : X.IsProjectiveOver k) (j : U ⟶ X),
-      IsOpenImmersion j ∧ j ≫ X ↘ Spec (.of k) = π ∧ Smooth (X ↘ Spec (.of k)) ∧
-      X.IsSNCSupport (Set.range j)ᶜ)
 
 end Schemes
 
@@ -280,6 +243,35 @@ theorem logResolutionByOneBlowup_of_gar (k : Type u) [Field k] [PerfectField k] 
   sorry
 
 /-! ## Layer 8: Projectivity and the function-field form -/
+
+section Projectivity
+
+variable {X Y : Scheme.{u}}
+
+/-- `f : X ⟶ S` is *H-projective* when, for some `n`, it factors as a closed immersion into
+`ℙⁿ_S = S × Proj ℤ[x₀, …, xₙ]` followed by the projection (StableReduction §2.9; Stacks Project,
+Definition 01W8(2)). -/
+def IsHProjective (f : X ⟶ Y) : Prop :=
+  ∃ (n : ℕ) (i : X ⟶ Y ⨯ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))),
+    IsClosedImmersion i ∧ i ≫ prod.fst = f
+
+/-- `f : X ⟶ S` is *H-quasi-projective* when, for some `n`, it factors as a quasi-compact
+immersion into `ℙⁿ_S` followed by the projection (StableReduction §2.9; Stacks Project,
+Definition 01VW(2)). -/
+def IsHQuasiProjective (f : X ⟶ Y) : Prop :=
+  ∃ (n : ℕ) (i : X ⟶ Y ⨯ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))),
+    IsImmersion i ∧ QuasiCompact i ∧ i ≫ prod.fst = f
+
+/-- The statement `(R₀)_k`, resolution by projective modifications (README 8.1): every integral
+scheme `X` projective over `k` with a nonempty open `U` smooth over `k` has an integral scheme
+`Y` smooth over `k` and an H-projective dominant `f : Y ⟶ X` that is an isomorphism over `U`. -/
+def ResolutionByProjectiveModifications (k : Type u) [Field k] : Prop :=
+  ∀ (X : Scheme.{u}) [IsIntegral X] [X.Over (Spec (.of k))] [X.IsProjectiveOver k]
+    (U : X.Opens), (U : Set X).Nonempty → Smooth (U.ι ≫ X ↘ Spec (.of k)) →
+    ∃ (Y : Scheme.{u}) (_ : IsIntegral Y) (f : Y ⟶ X),
+      Smooth (f ≫ X ↘ Spec (.of k)) ∧ IsHProjective f ∧ IsDominant f ∧ IsIso (f ∣_ U)
+
+end Projectivity
 
 /-- **Resolution by projective modifications** (README 8.1): over every perfect field `k`,
 `(R)_k` implies `(R₀)_k`. -/
@@ -376,6 +368,20 @@ theorem exists_snc_compactification (k : Type u) [Field k] [PerfectField k]
       (j : X ⟶ Y), IsOpenImmersion j ∧ Dense (Set.range j) ∧ j ≫ Y ↘ Spec (.of k) = π ∧
       Smooth (Y ↘ Spec (.of k)) ∧ Y.IsSNCSupport (Set.range j)ᶜ := by
   sorry
+
+/-- Jannsen's hypothesis `(RS)_k` (README 9.4; Jannsen, Definition 4.18): `(RS1)_k`, every
+integral scheme proper over `k` has a proper birational morphism from a scheme smooth over `k`,
+birational meaning an isomorphism over a dense open whose preimage is dense; and `(RS2)_k`, every
+affine scheme smooth over `k` has an open immersion over `k` into a scheme smooth and projective
+over `k` whose complement is a strict normal crossings support. -/
+def ResolutionHypothesis (k : Type u) [Field k] : Prop :=
+  (∀ (X : Scheme.{u}) [IsIntegral X] (π : X ⟶ Spec (.of k)) [IsProper π],
+    ∃ (X' : Scheme.{u}) (f : X' ⟶ X) (U : X.Opens), IsProper f ∧ Dense (U : Set X) ∧
+      Dense (f ⁻¹' (U : Set X)) ∧ IsIso (f ∣_ U) ∧ Smooth (f ≫ π)) ∧
+  (∀ (U : Scheme.{u}) [IsAffine U] (π : U ⟶ Spec (.of k)) [Smooth π],
+    ∃ (X : Scheme.{u}) (_ : X.Over (Spec (.of k))) (_ : X.IsProjectiveOver k) (j : U ⟶ X),
+      IsOpenImmersion j ∧ j ≫ X ↘ Spec (.of k) = π ∧ Smooth (X ↘ Spec (.of k)) ∧
+      X.IsSNCSupport (Set.range j)ᶜ)
 
 /-- **Jannsen's hypothesis** (README 9.4(b)): over a perfect field, `(R)_k` implies `(RS1)_k`
 and `(RS2)_k`. -/

@@ -1,6 +1,6 @@
 # Roadmap: resolution in positive characteristic
 
-**Summary.** This roadmap serves two end goals that the planned roadmap DivisorClassesOnSurfacesOverFiniteFields states given named inputs: line-bundle classes span the Frobenius-fixed part of ℓ-adic H²(1) for smooth projective schemes of dimension at most two over finite fields, and Ш is finite, with the rank and leading-coefficient formula, for abelian varieties over global function fields. That roadmap takes (R)_k below as its input for the second, and the weaker form (R₀)_k behind both. Log resolution by one blow-up, (R)_k, is a statement about a perfect field k. Let X be an integral scheme, separated and of finite type over k, a a nonzero ideal sheaf whose support V(a) contains every point where X is not regular, and B a finite set of ideal sheaves supported in V(a). Then some ideal sheaf I with V(I) = V(a) has a blow-up Y → X that is smooth over k and an isomorphism off V(a), the preimage of V(a) is a strict normal crossings divisor along which a and every member of B are monomial, and every positive power of I is integrally closed. No hypothesis bounds the dimension. In positive characteristic and dimension above three the statement is not known in the published literature, and this roadmap never asserts it. It proves that (R)_k follows from one named input, GAR_k, a graded affine statement about finitely generated algebras inside a field.
+**Summary.** This roadmap serves two end goals that the planned roadmap DivisorClassesOnSurfacesOverFiniteFields states given named inputs: line-bundle classes span the Frobenius-fixed part of ℓ-adic H²(1) for smooth projective schemes of dimension at most two over finite fields, and Ш is finite, with the rank and leading-coefficient formula, for abelian varieties over global function fields. That roadmap takes (R)_k below as its input for the second, and the weaker form (R₀)_k behind both. Log resolution by one blow-up, (R)_k, is a statement about a perfect field k. Let X be an integral scheme, separated and of finite type over k, a a nonzero ideal sheaf whose support V(a) contains every point where X is not regular, and B a finite set of ideal sheaves supported in V(a). Then some ideal sheaf I with V(I) = V(a) has a blow-up Y → X that is smooth over k and an isomorphism off V(a), the preimage of V(a) is a strict normal crossings divisor along which a and every member of B are monomial, and every positive power of I is integrally closed. No hypothesis bounds the dimension. In positive characteristic the library records resolution for surfaces and threefolds and otherwise takes it only as a hypothesis; this roadmap never asserts (R)_k. It proves that (R)_k follows from one named input, GAR_k, a graded affine statement about finitely generated algebras inside a field.
 
 The headline theorems, over every perfect field k:
 
@@ -33,7 +33,7 @@ Layer guide. Layer 1 descends monomial ideals along retractions. Layer 2 states 
   - CF = RingTheory/CommonField; LA = RingTheory/LocalAlgebra; IC = RingTheory/IdealClosure.lean;
   - GEO = NumberTheory/Transcendence/Geo.
 
-  The library is machine-written and unrefereed, and it was read as text; nothing in it was built. Its statements are stated in prime characteristic, in one universe or in universe 0. Its strongly projective morphisms are the H-projective morphisms, in the form of clause (e) of *H-projective morphisms*. Its Available class bundles the statements (R₀)_k over all perfect fields k of positive characteristic, in universe 0. Every route below is written here in full.
+  The library is machine-written and unrefereed; it is read here as text, and no build of it is relied on. Its statements are stated in prime characteristic, in one universe or in universe 0. Its strongly projective morphisms are the H-projective morphisms, in the form of clause (e) of *H-projective morphisms*. Its strongly quasi-projective morphisms, those f : X → S with f quasi-compact and (f, g) : X → S × Proj ℤ[x_i : i ∈ I] an immersion for some finite set I and some g, are the H-quasi-projective morphisms: S × Proj ℤ[x_i : i ∈ I] is ℙ^(#I−1)_S for I nonempty and empty for I empty, and its projection to S is separated and quasi-compact, so (f, g) is quasi-compact exactly when f is. Its Available class bundles the statements (R₀)_k over all perfect fields k of positive characteristic, in universe 0. Every route below is written here in full.
 - **Formal statements.** The companion Lean file states, in the namespace `TauCetiRoadmap.ResolutionInPositiveCharacteristic`:
   - the propositions (R)_k, GAR_k, (R₀)_k and (RS)_k, with the definitions they need;
   - the implications GAR_k ⇒ (R)_k (7.2) and (R)_k ⇒ (R₀)_k (8.1), the consequences 9.1, 9.2(a), 9.2(c), 9.3 and 9.4(c) of (R₀)_k, and the consequences 9.4(a) and 9.4(b) of (R)_k;
@@ -47,7 +47,7 @@ The local form of the boundary is that of *monomial ideals along SNC*: an ideal 
 
 ### 1.1 Descent of monomial ideals along retractions
 
-Prove: let R be a regular local ring and R′ a Noetherian local ring, and let ε : R′ → R and φ : R → R′ be local ring homomorphisms with φ∘ε the identity of R′. If 𝔞 is an ideal of R′ and 𝔞·R is monomial (*monomial ideals along SNC*, (a)), then 𝔞 is monomial (OAI26lib, LA/MonomialIdeal.lean: IsMonomial, IsMonomial.of_retract; LA/Parameters.lean: PartialParameters).
+Prove: let R be a regular local ring and R′ a local ring, and let ε : R′ → R and φ : R → R′ be local ring homomorphisms with φ∘ε the identity of R′ (so φ is onto and R′, a quotient of R, is Noetherian). If 𝔞 is an ideal of R′ and 𝔞·R is monomial (*monomial ideals along SNC*, (a)), then 𝔞 is monomial (OAI26lib, LA/MonomialIdeal.lean: IsMonomial, IsMonomial.of_retract; LA/Parameters.lean: PartialParameters).
 
 *Needs:* SchemeAndStackFoundations Layer 4 (monomial ideals along SNC); Tau Ceti `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`; Mathlib `Ideal.toCotangent`.
 
@@ -112,7 +112,7 @@ Route:
 3. The universal property (`AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_comp_blowupToBase_eq_of_isEffectiveCartier`) gives a unique h : Y → Bl_I X over X. Over each U, h composed with the identification of step 2 and the identification itself are two lifts of the same morphism to X, so they agree by uniqueness. So h is an isomorphism over every affine open, hence an isomorphism.
 4. (b) The inverse image of I on Spec T is I(U)·T. It is nonzero: I(U) ≠ 0, Γ(X, U) → T is injective and T is a domain. On a local domain, a nonzero ideal is effective Cartier exactly when it is principal. The universal property gives existence and uniqueness.
 
-For X integral and Noetherian and I ≠ 0, Tau Ceti states that the blow-up is integral (`AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_blowup`, since V(I) ≠ X), proper over X (`AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase_of_isLocallyNoetherian`) and an isomorphism over X ∖ V(I) (`AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_compl_support`). The preimage of X ∖ V(I) is then a nonempty open of an integral scheme, hence dense.
+For X integral and locally Noetherian and I ≠ 0, Tau Ceti states that the blow-up is integral (`AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_blowup`, since V(I) ≠ X), proper over X (`AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase_of_isLocallyNoetherian`) and an isomorphism over X ∖ V(I) (`AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_compl_support`). The preimage of X ∖ V(I) is then a nonempty open of an integral scheme, hence dense.
 
 **Checks.**
 
@@ -153,6 +153,7 @@ The scheme Y of LR is Noetherian, being quasi-compact and smooth over k, and reg
 - *The cusp.* For X = Spec k[t², t³] and a the ideal of the singular point, I = a is a witness.
   - The blow-up is Spec k[t] → X, and a·k[t] = (t²) is monomial in the parameter t.
   - (t², t³)ⁿ is the set of elements of k[t², t³] of order at least 2n in t, which is integrally closed: an element integral over it has order at least 2n.
+- *Smooth X.* If X is smooth over k, every local ring of X is regular, so every nonzero ideal sheaf a meets the hypothesis on V(a), and (R)_k principalises it: on the blow-up, f⁻¹a is locally a monomial in parameters along the strict normal crossings divisor f⁻¹(V(a)).
 
 ### Examples
 
@@ -287,7 +288,7 @@ Route: (a) Products of terms are terms, so B is spanned by the terms it contains
 
 Define: *GAR_k* is this statement (OAI26lib, RES/Graded/AffineResolution.lean: affine_resolution, for k perfect of prime characteristic and J a finite type; RES/Graded/Basic.lean). Let K be a field over k, J a finite set, A ⊆ K a finitely generated k-algebra with fraction field K, (P_d) an ℕ^J-grading of A, and a a nonzero finite homogeneous span such that A is smooth off a (3.3). Then some nonzero finite homogeneous span I resolves a over A (3.3).
 
-GAR_k is a named statement and is never asserted here. For J = ∅ its instances say: every finitely generated k-subalgebra A of a field K with fraction field K that is smooth off a nonzero finitely generated ideal a has a nonzero finitely generated ideal resolving a. That is the affine case of (R)_k, stated in K. The universally quantified statement GAR_k includes the affine resolution problem through the trivial grading.
+GAR_k is a named statement and is never asserted here. For J = ∅ its instances say: every finitely generated k-subalgebra A of a field K with fraction field K that is smooth off a nonzero finitely generated ideal a has a nonzero finitely generated ideal resolving a. That is principalisation on Spec A, stated in K: the affine case of 7.1 without its clause on integrally closed powers. The universally quantified statement GAR_k includes the affine resolution problem through the trivial grading.
 
 *Lean:* `TauCetiRoadmap.ResolutionInPositiveCharacteristic.GAR`.
 
@@ -295,7 +296,7 @@ GAR_k is a named statement and is never asserted here. For J = ∅ its instances
 
 **Checks.**
 
-- *The unit span.* For a = A, I = A resolves a. Its blow-up points over A are the local localisations of A, which are formally smooth because A is smooth off A, and the ideal they cut is the unit ideal, which is monomial.
+- *The unit span.* For a = A, I = A resolves a. Its blow-up points over A are the local localisations of A (*blow-up points*, (b) and (f)), which are formally smooth because A is smooth off A, and the ideal they cut is the unit ideal, which is monomial.
 - *The origin of the plane.* For A = k[x, y] ⊆ k(x, y) with the grading by total degree and a = A·x + A·y, I = a resolves a over a perfect k.
   - Its blow-up points are the local rings of the blow-up of the origin (*blow-up points*, Checks), which are regular.
   - In the chart k[x, y/x], a becomes (x), which is monomial at the points of the exceptional line x = 0 and the unit ideal elsewhere.
@@ -381,7 +382,7 @@ Define: let J be finite, L = K(t_j : j ∈ J) with embedding ε : K → L, and f
 
 Prove: if k is perfect and every A_i is smooth off a_i, every total-coordinate system has a total-coordinate envelope (OAI26lib, RES/Atlas/CoxEnvelope.lean: exists_coxEnvelope).
 
-*Needs:* 3.1, 3.2, 3.3, 4.1, 5.1, 5.2; IntegralClosureOfIdealsAndReductionsPartII Layer 6 (multi-Rees algebras); Mathlib `Algebra.FormallySmooth.comp` and `Algebra.FormallySmooth.of_isLocalization`.
+*Needs:* 3.1, 3.2, 3.3, 4.1, 5.1, 5.2; IntegralClosureOfIdealsAndReductionsPartII Layer 6 (multi-Rees algebras); Mathlib `Algebra.instFormallySmoothMvPolynomial`, `Algebra.FormallySmooth.comp` and `Algebra.FormallySmooth.of_isLocalization`.
 
 Route:
 
@@ -464,7 +465,7 @@ Route:
 
 Prove: let k be perfect with GAR_k, (A_i) a birational atlas and (a_i) a marking with every A_i smooth off a_i. There is a marking (I_i) such that, for every i, I_i resolves a_i over A_i and (A_i ∩ A_i·I_i)ⁿ is integrally closed for every n ≥ 1 (OAI26lib, RES/Atlas/ResolvingCenter.lean: exists_resolving_center; RES/Atlas/NormalCenter.lean: exists_normal_center).
 
-*Needs:* 3.3, 4.2, 5.1, 5.2, 5.3, 5.4, 5.5; LocalUniformization Layer 2 (blow-up points); IntegralClosureOfIdealsAndReductionsPartII Layer 6 (stable powers); Tau Ceti `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`; Mathlib `IsIntegrallyClosed.of_localization_maximal`.
+*Needs:* 3.3, 4.2, 5.1, 5.2, 5.3, 5.4, 5.5; IntegralClosureOfIdealsAndReductions §1.1; LocalUniformization Layer 2 (blow-up points); IntegralClosureOfIdealsAndReductionsPartII Layer 6 (stable powers); Tau Ceti `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`; Mathlib `IsIntegrallyClosed.of_localization_maximal`.
 
 Route:
 
@@ -474,7 +475,7 @@ Route:
 
 **Checks.**
 
-- *Unit marking.* If every a_i = A_i and every A_i is smooth off A_i, then I_i = A_i is such a marking. Its blow-up points are the local localisations of A_i, and its powers are A_i.
+- *Unit marking.* If every a_i = A_i and every A_i is smooth off A_i, then I_i = A_i is such a marking. Its blow-up points are the local localisations of A_i (*blow-up points*, (b) and (f)), and its powers are A_i.
 - *Smoothness off a_i is needed.* For the single chart A = k[t², t³] with a = A, no I resolves a. The support clause makes I a unit for the local ring R of A at the singular point. Then R is a blow-up point of I: if S ⊇ A is local and dominated by R, it contains the localisation of A at the singular point, which is R. But R is not formally smooth.
 - *The exponent d is at least 1.* For the single chart A = k[x] with a = x·A and I = a, every power of I is integrally closed, so N = 0 is allowed. The exponent 0 would give I⁰ = k, and A·I⁰ = A is a unit for the local ring of A at x = 0, while a is not. So I⁰ fails the support clause.
 
@@ -484,7 +485,7 @@ The projective line as an atlas, with its total-coordinate system. The envelope 
 
 ### Dependencies
 
-5.1 uses 3.1 and 3.2. 5.2 uses 3.1, 3.2, 3.3, 5.1, the fractional colons of IntegralClosureOfIdealsAndReductionsPartII §10.4, Tau Ceti's factoriality and Mathlib's division of submodules. 5.3 uses 3.1, 3.2, 3.3, 4.1, 5.1, 5.2, the multi-Rees algebras of IntegralClosureOfIdealsAndReductionsPartII §6.8, and Mathlib's formal smoothness of polynomial rings and localisations. 5.4 uses 4.1 and 5.1–5.3. 5.5 uses 1.1, 3.1, 3.2, 3.3, 5.2–5.4 and the blow-up points of LocalUniformization §2.6, with Mathlib's formal smoothness of retracts. 5.6 uses 3.3, 4.2, 5.1–5.5, the blow-up points of LocalUniformization §2.6, the stable powers of IntegralClosureOfIdealsAndReductionsPartII §6.9, Tau Ceti's factoriality and Mathlib's local criterion for integral closedness.
+5.1 uses 3.1 and 3.2. 5.2 uses 3.1, 3.2, 3.3, 5.1, the fractional colons of IntegralClosureOfIdealsAndReductionsPartII §10.4, Tau Ceti's factoriality and Mathlib's division of submodules. 5.3 uses 3.1, 3.2, 3.3, 4.1, 5.1, 5.2, the multi-Rees algebras of IntegralClosureOfIdealsAndReductionsPartII §6.8, and Mathlib's formal smoothness of polynomial rings and localisations. 5.4 uses 4.1 and 5.1–5.3. 5.5 uses 1.1, 3.1, 3.2, 3.3, 5.2–5.4 and the blow-up points of LocalUniformization §2.6, with Mathlib's formal smoothness of retracts. 5.6 uses 3.3, 4.2, 5.1–5.5, the integrally closed ideals of IntegralClosureOfIdealsAndReductions §1.1, the blow-up points of LocalUniformization §2.6, the stable powers of IntegralClosureOfIdealsAndReductionsPartII §6.9, Tau Ceti's factoriality and Mathlib's local criterion for integral closedness.
 
 ## Layer 6: Integral schemes inside their function fields
 
@@ -570,7 +571,7 @@ Prove: let k be perfect with GAR_k. Let X be integral, separated and of finite t
 - every O_Y,y is regular;
 - (f⁻¹a)_y is monomial for every y ∈ Y.
 
-*Needs:* 3.3, 5.6, 6.1, 6.2, 6.3; SchemeAndStackFoundations Layer 4 (monomial ideals along SNC); LocalUniformization Layer 0 (centres); LocalUniformization Layer 2 (blow-up points); IntegralClosureOfIdealsAndReductionsPartII §5.2; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_comap`.
+*Needs:* 3.3, 5.6, 6.1, 6.2, 6.3; IntegralClosureOfIdealsAndReductions §1.1; SchemeAndStackFoundations Layer 4 (monomial ideals along SNC); LocalUniformization Layer 0 (centres); LocalUniformization Layer 2 (blow-up points); IntegralClosureOfIdealsAndReductionsPartII §5.2; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_comap`.
 
 Route:
 
@@ -617,7 +618,7 @@ The regular case, the cusp, and combining two marks on the plane.
 
 ### Dependencies
 
-7.1 uses 3.3, 5.6, 6.1–6.3, the monomial ideals of SchemeAndStackFoundations §4.26, the centres and blow-up points of LocalUniformization §§0.5 and 2.6, IntegralClosureOfIdealsAndReductionsPartII §5.2 and Tau Ceti's stalk ideals. 7.2 uses 2.1–2.3, 7.1, the stalk criterion of SchemeAndStackFoundations §4.26, Tau Ceti's blow-ups, Tau Ceti's comparison of regular with smooth, Tau Ceti's stalk ideals and Mathlib's support of an inverse image.
+7.1 uses 3.3, 5.6, 6.1–6.3, the monomial ideals of SchemeAndStackFoundations §4.26, the centres and blow-up points of LocalUniformization §§0.5 and 2.6, the integrally closed ideals of IntegralClosureOfIdealsAndReductions §1.1, IntegralClosureOfIdealsAndReductionsPartII §5.2 and Tau Ceti's stalk ideals. 7.2 uses 2.1–2.3, 7.1, the stalk criterion of SchemeAndStackFoundations §4.26, Tau Ceti's blow-ups, Tau Ceti's comparison of regular with smooth, Tau Ceti's stalk ideals and Mathlib's support of an inverse image.
 
 ## Layer 8: Projectivity and the function-field form
 
@@ -639,6 +640,8 @@ Route:
 2. Put a = I(X ∖ U). V(a) = X ∖ U ≠ X, so a ≠ 0. For x ∈ U, O_X,x is regular because U is smooth over k (Tau Ceti `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`).
 3. (R)_k with B = ∅ gives I with V(I) = X ∖ U and f : Y → X, the blow-up. Y is integral and smooth over k, f is proper and an isomorphism over U, and f is dominant since f(Y) ⊇ U is dense.
 4. Y is projective over k (Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.isProjectiveOver_blowup`), hence H-projective over Spec k (*H-projective morphisms*, (c)). So f is H-projective by *H-projective morphisms* (d).
+
+The route uses no perfectness of k: a scheme smooth over any field has regular local rings, and the other steps hold over every field.
 
 The source reaches step 4 through the ampleness of a twist instead: if g : Y → X is quasi-compact with X quasi-compact, L is an invertible sheaf on Y ample relative to g and M is an ample invertible sheaf on X, then L ⊗ g*M^m is ample on Y for all large m. This general statement is Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.eventually_isAmple_mul_pullback_pow`, whose hypotheses of relative ampleness and ampleness already force g and X to be quasi-compact. The source applies it to I·O_Y, ample relative to the blow-up, and to the pullback of O(1) along a closed immersion of X into a projective space over k, and obtains the embedding of step 4 from the resulting ample invertible sheaf on Y.
 
@@ -805,7 +808,7 @@ All four sections use the H-projective morphisms of StableReduction §2.9. 9.1 u
 
 ## Downstream consumers
 
-- *A Part II of this roadmap*, ResolutionInPositiveCharacteristicPartII, has GAR_k for perfect fields of positive characteristic as its subject, in the language of Layers 3 and 4. With it, 7.2, 8.1 and Layer 9 give (R)_k, (R₀)_k and the consequences without hypothesis.
+- *A planned Part II of this roadmap*, ResolutionInPositiveCharacteristicPartII, would have GAR_k for perfect fields of positive characteristic as its subject, in the language of Layers 3 and 4; no roadmap of the library proves GAR_k. With it, 7.2, 8.1 and Layer 9 would give (R)_k, (R₀)_k and the consequences without hypothesis.
 - *Roadmaps that could cite this one.* LogicAndDefinabilityInNumberTheoryPartII takes RS(𝔽₂) as a hypothesis in its Conventions; that hypothesis is (RS)_k of 9.4 at k = 𝔽₂, which follows from (R)_𝔽₂.
 - *DivisorClassesOnSurfacesOverFiniteFields*, a planned roadmap, records a resolution statement (R) and its weaker form (R₀), inputs of the formal route to its function-field statement. Its (R) is (R)_k of 2.3 over the perfect fields of positive characteristic, clause by clause: its centre with prescribed support is the ideal sheaf I with V(I) = V(a); its blow-up is a blow-up of I in Rees-chart form (2.2, which identifies it with Tau Ceti's blow-up); its marked log resolution is LR(π, X ∖ V(a), {a} ∪ B, f) with the condition SNC of 2.3, a marked ideal sheaf J being carried to f⁻¹J; its integrally closed powers are the clause of 2.3 that every Iⁿ, n ≥ 1, is integrally closed in the sense of 2.1; and like 2.3 it bounds no dimension. Its (R₀) is (R₀)_k of 8.1, and its implication from (R) to (R₀) has the route of 8.1. So, given GAR_k, it can take (R) from 7.2, (R₀) from 8.1 and the consequences of (R₀) from Layer 9.
 
@@ -851,13 +854,13 @@ Where the characteristic enters. No section here uses the characteristic. Perfec
 
 Nearby objects.
 
-- ResolutionOfSingularitiesCharacteristicZero resolves in characteristic zero by a sequence of blow-ups in smooth centres. An invariant chooses the centres, and canonicity glues them. Its §6.2 compactifies with simple normal crossings boundary in characteristic zero, through the projective closure of its §6.1; 9.4(a) is the same statement given (R)_k, with the projective closure obtained from Tau Ceti's scheme-theoretic images.
-- Here there is one blow-up and no invariant. Agreement on overlaps comes from a graded algebra contained in every multi-Rees chart, which recovers each chart after inverting its distinguished variable (Layer 5). The blow-up is described by its local rings in the function field (6.3).
+- ResolutionOfSingularitiesCharacteristicZero resolves in characteristic zero by a sequence of blow-ups in smooth centres (ResolutionOfSingularitiesCharacteristicZero §5.1). An invariant chooses the centres, and canonicity glues them (ResolutionOfSingularitiesCharacteristicZero §5.5). Its §6.2 compactifies with simple normal crossings boundary in characteristic zero, through the projective closure of its §6.1; 9.4(a) is the same statement given (R)_k, with the projective closure obtained from Tau Ceti's scheme-theoretic images. ResolutionOfSingularitiesCharacteristicZero §7.15 also has a form with one blow-up: on a regular Noetherian quasi-excellent ℚ-scheme, one blow-up whose centre avoids the locus where the pair is already strictly monomial makes the ideal invertible and étale-locally a monomial in a regular system of parameters. (R)_k prescribes the support V(a) of its centre and asks for a Zariski-local monomial form, along a strict normal crossings divisor, and for integrally closed powers of the centre.
+- Here, too, there is one blow-up, but no invariant and no canonical local procedure. Agreement on overlaps comes from a graded algebra contained in every multi-Rees chart, which recovers each chart after inverting its distinguished variable (Layer 5). The blow-up is described by its local rings in the function field (6.3).
 - LocalUniformization is local along valuations; its blow-ups are the local blow-ups at a valuation, while *blow-up points* describes all points of a blow-up inside K.
-- The published resolution theorems in positive characteristic, for surfaces and threefolds, are AdicCoefficientsAndComparisonsPartII §§0.11 and 0.12 and LogicAndDefinabilityInNumberTheoryPartII §1.3b. They bound the dimension. (R)_k bounds none, and in dimension above three it is open in the published literature.
+- The published resolution theorems in positive characteristic, for surfaces and threefolds, are AdicCoefficientsAndComparisonsPartII §§0.11 and 0.12 and LogicAndDefinabilityInNumberTheoryPartII §1.3b. They bound the dimension. (R)_k bounds none; in higher dimension the library takes resolution in positive characteristic only as a hypothesis, as LogicAndDefinabilityInNumberTheoryPartII does with RS(𝔽₂) in its Conventions.
 - SchemeAndStackFoundations §4.19 states de Jong's alterations, which are not birational.
 
-Comparison with the source. OAI26lib, an unrefereed, machine-written Lean library that was not built here, contains closed terms for GAR_k in positive characteristic and, from it, for (R)_k, (R₀)_k and the consequences. Nothing in this roadmap rests on those terms. Its theorems are implications, and their routes are written here. The differences from the source are these:
+Comparison with the source. OAI26lib, an unrefereed, machine-written Lean library on whose build nothing here relies, contains closed terms for GAR_k in positive characteristic and, from it, for (R)_k, (R₀)_k and the consequences. Nothing in this roadmap rests on those terms. Its theorems are implications, and their routes are written here. The differences from the source are these:
 
 - (R)_k is stated with Tau Ceti's blow-ups, and 2.2 identifies them with the source's.
 - Projectivity of the modification comes from Tau Ceti's projectivity of blow-ups and from *H-projective morphisms* (d). The source uses relative ampleness of a twist instead, the statement of Tau Ceti cited after the route of 8.1.
@@ -874,7 +877,7 @@ Comparison with the source. OAI26lib, an unrefereed, machine-written Lean librar
 - `AlgebraicGeometry.Scheme.functionField` (`Mathlib/AlgebraicGeometry/FunctionField.lean`): the function field (Layer 6).
 - `AlgebraicGeometry.IsProper.eq_valuativeCriterion` (`Mathlib/AlgebraicGeometry/ValuativeCriterion.lean`): the valuative criterion of properness (9.3).
 - `AlgebraicGeometry.Scheme.Hom.smoothLocus` (`Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean`): the smooth locus, open (2.3, 9.1).
-- `Algebra.FormallySmooth`, `Algebra.FormallySmooth.of_split`, `Algebra.FormallySmooth.of_perfectField`, `Algebra.FormallySmooth.of_isLocalization` and `Algebra.FormallySmooth.comp` (`Mathlib/RingTheory/Smooth/`): formal smoothness of retracts, of field extensions of a perfect field, of localisations and of composites (3.3, 5.3, 5.5).
+- `Algebra.FormallySmooth`, `Algebra.instFormallySmoothMvPolynomial`, `Algebra.FormallySmooth.of_split`, `Algebra.FormallySmooth.of_perfectField`, `Algebra.FormallySmooth.of_isLocalization` and `Algebra.FormallySmooth.comp` (`Mathlib/RingTheory/Smooth/`): formal smoothness of polynomial rings, of retracts, of field extensions of a perfect field, of localisations and of composites (3.3, 5.3, 5.5).
 - `IsRegularLocalRing`, `Ideal.toCotangent` and `IsIntegrallyClosed.of_localization_maximal`: regular local rings, cotangent spaces and the local criterion for integral closedness (Layers 1, 5).
 - `reesAlgebra` (`Mathlib/RingTheory/ReesAlgebra.lean`): the Rees algebra (2.2).
 - `Submodule.mem_div_iff_forall_mul_mem` (`Mathlib/Algebra/Algebra/Operations.lean`): the colon (M : N) as the division M / N of submodules (Conventions, 5.2).
@@ -913,7 +916,7 @@ Comparison with the source. OAI26lib, an unrefereed, machine-written Lean librar
 Sections this roadmap adds, each with its route and Checks in the section itself:
 
 - IntegralClosureOfIdealsAndReductionsPartII §6.8, **Multi-Rees algebras of fractional modules** (*multi-Rees algebras*), at the end of Layer 6 (graded and relative closure, Rees algebras and monomial ideals), after §6.7. Let A be a domain with fraction field K, J a finite set and M_j (j ∈ J) nonzero A-submodules of K, with M_j⁰ = A, and A[M_j t_j : j ∈ J] the subring of K[t_j : j ∈ J] generated by A and the M_j·t_j. Prove: (a) it is ℕ^J-graded by degree in the t_j, with degree-d part (∏_j M_j^(d_j))·t^d; (b) if R ⊇ A is a local subring of K with R·M_j = R·g_j and g_j ≠ 0 for every j, then R[M_j t_j : j ∈ J] = R[g_j t_j : j ∈ J], a polynomial ring over R in the algebraically independent g_j t_j. Used in 5.3 (OAI26lib, RES/Atlas/CoxEnvelope.lean: the multi-Rees charts; CF/RationalExtension.lean: term, homogeneousPart, iSupIndep_homogeneousPart, iSup_homogeneousPart_adjoin).
-- IntegralClosureOfIdealsAndReductionsPartII §6.9, **Stable large powers and normal charts** (*stable powers*), at the end of Layer 6, after §6.8. Prove: (a) for a Noetherian ring A and an ideal 𝔦 containing a nonzerodivisor, there is N with (𝔦^(d+m) : 𝔦^m) = 𝔦^d for every d ≥ N and every m ≥ 0; (b) for a Noetherian domain A with fraction field K and an ideal 𝔦 ≠ 0 whose charts A[𝔦/g], g ∈ 𝔦 nonzero, are all integrally closed, 𝔦^d is integrally closed (IntegralClosureOfIdealsAndReductions §1.1) for every d ≥ N, with N as in (a). Used in 5.6 (OAI26lib, IC: eventually_mem_pow_of_generators; RES/Atlas/NormalCenter.lean: the private lemmas mem_extended_pow and integrallyClosed_large_pow).
+- IntegralClosureOfIdealsAndReductionsPartII §6.9, **Stable large powers and normal charts** (*stable powers*), at the end of Layer 6, after §6.8. Prove: (a) for a Noetherian ring A and an ideal 𝔦 containing a nonzerodivisor, there is N with (𝔦^(d+m) : 𝔦^m) = 𝔦^d for every d ≥ N and every m ≥ 0; (a′) with A, 𝔦 and N as in (a), d ≥ N and x ∈ A, if every member g of some generating set of 𝔦 has g^m·x ∈ 𝔦^(d+m) for some m ≥ 0, then x ∈ 𝔦^d, in particular for every nonzero ideal 𝔦 of a Noetherian domain; (b) for a Noetherian domain A with fraction field K and an ideal 𝔦 ≠ 0 whose charts A[𝔦/g], g ∈ 𝔦 nonzero, are all integrally closed, 𝔦^d is integrally closed (IntegralClosureOfIdealsAndReductions §1.1) for every d ≥ N, with N as in (a). Used in 5.6 (OAI26lib, IC: eventually_mem_pow_of_generators; RES/Atlas/NormalCenter.lean: the private lemmas mem_extended_pow and integrallyClosed_large_pow).
 - IntegralClosureOfIdealsAndReductionsPartII §10.4, **Colons by finitely generated fractional modules** (*fractional colons*), at the end of Layer 10 (Krull domains and formally equidimensional local rings), after §10.3. For a domain A with fraction field K and an A-submodule M of K, (A : M) = {x ∈ K : x·M ⊆ A}, which is 1 / M in Mathlib's `Submodule A K`. Prove: (a) for a multiplicative set S ⊆ A and M finitely generated, S⁻¹(A : M) = (S⁻¹A : S⁻¹M); (b) if A is factorial and M ≠ 0 is finitely generated, then (A : M) = d·A for some d ≠ 0 and (A : (A : M)) = d⁻¹·A, so (A : M)·(A : (A : M)) = A. Used in 5.2 (OAI26lib, RES/Atlas/PolarIdeals.lean: polar, mem_polar, mul_polar_le, polar_polar_eq; LA/Factorial.lean: mem_map_colon_of_flat).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
@@ -931,7 +934,7 @@ Sections this roadmap adds, each with its route and Checks in the section itself
 Sections this roadmap adds, each with its route and Checks in the section itself:
 
 - LocalUniformization §0.5, **Centres of local subrings on integral schemes** (*centres*), at the end of Layer 0 (valuations dominating Noetherian local domains), after §0.4. For an integral scheme X with function field K (Mathlib `AlgebraicGeometry.Scheme.functionField`) and a local subring T of K, a centre of T on X is a point x such that T dominates O_X,x (§0.1). Prove: (a) if U is a nonempty affine open with Γ(X, U) ⊆ T, the point of U given by m_T ∩ Γ(X, U) is a centre of T; (b) if X is separated, T has at most one centre; (c) for U nonempty affine, x ↦ O_X,x is a bijection from U onto the localisations of Γ(X, U) at its primes, and if X is separated and Γ(X, U) ⊆ O_X,x, then x ∈ U. Used in Layer 6 and 7.1 (OAI26lib, RES/Atlas/FunctionField.lean: Center, Center.unique, exists_center, Center.dominatedBy).
-- LocalUniformization §2.6, **Points of the blow-up of a submodule of a field** (*blow-up points*), at the end of Layer 2 (local blow-ups along a valuation), after §2.5. For a subring A of a field K and a nonzero A-submodule M of K, a blow-up point of M over A is a local subring R ⊇ A of K with R·M principal such that R ⊆ S for every local S ⊇ A with S·M principal and S dominated by R; the chart A[M/g], g ∈ M nonzero, is generated by A and the x/g, x ∈ M. Prove: (a) a blow-up point R has R·M = R·g for some nonzero g ∈ M and is the localisation of A[M/g] at m_R ∩ A[M/g]; (b) every localisation of a chart at a prime is a blow-up point; (c) M and Mⁿ, n ≥ 1, have the same blow-up points; (d) if A is a finitely generated algebra over a ring k and M is finitely generated, the charts are finitely generated and the blow-up points essentially of finite type over k; (e) every local S ⊇ A over which M is principal dominates a blow-up point. Used in 3.3, 5.5, 5.6, 6.3 and 7.1 (OAI26lib, BL/LocalRings.lean: IsPoint, chart, IsPoint.localizationOf_chart, IsPoint.of_localization, IsPoint.pow, IsPoint.of_pow, IsPoint.essFiniteType, exists_point_dominatedBy).
+- LocalUniformization §2.6, **Points of the blow-up of a submodule of a field** (*blow-up points*), at the end of Layer 2 (local blow-ups along a valuation), after §2.5. For a subring A of a field K and a nonzero A-submodule M of K, a blow-up point of M over A is a local subring R ⊇ A of K with R·M principal such that R ⊆ S for every local S ⊇ A with S·M principal and S dominated by R; the chart A[M/g], g ∈ M nonzero, is generated by A and the x/g, x ∈ M. Prove: (a) a blow-up point R has R·M = R·g for some nonzero g ∈ M and is the localisation of A[M/g] at m_R ∩ A[M/g]; (b) every localisation of a chart at a prime is a blow-up point; (c) M and Mⁿ, n ≥ 1, have the same blow-up points; (d) if A is a finitely generated algebra over a ring k and M is finitely generated, the charts are finitely generated and the blow-up points essentially of finite type over k; (e) every local S ⊇ A over which M is principal dominates a blow-up point; (f) if M ⊆ A and R·M = R for a blow-up point R, then R is the localisation of A at m_R ∩ A. Used in 3.3, 5.5, 5.6, 6.3 and 7.1 (OAI26lib, BL/LocalRings.lean: IsPoint, chart, IsPoint.localizationOf_chart, IsPoint.of_localization, IsPoint.pow, IsPoint.of_pow, IsPoint.essFiniteType, exists_point_dominatedBy, IsPoint.localizationOf_of_unit).
 
 ### From TauCetiRoadmap.StableReduction
 

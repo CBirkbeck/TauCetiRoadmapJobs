@@ -14,7 +14,9 @@ Prove:
   every chart is a finitely generated `k`-algebra and every blow-up point is essentially of finite type
   over `k`;
 - (e) every local subring `S ⊇ A` of `K` over which `M` is principal dominates a blow-up point of `M` over
-  `A`.
+  `A`;
+- (f) if `M ⊆ A` and `R·M = R` for a blow-up point `R` of `M` over `A`, then `R` is the localization of
+  `A` at the prime `m_R ∩ A`.
 
 By (b), the local blow-ups of §2.1 along an ideal are blow-up points of that ideal. Route: (0) if `R` is
 local and `R·M = R·x ≠ 0`, write `x = ∑ rᵢyᵢ` with `yᵢ = x·uᵢ ∈ M` and `uᵢ ∈ R`; then `∑ rᵢuᵢ = 1`, so
@@ -29,7 +31,10 @@ are units of `R` are units of `S`, so `R ⊆ S`. (c) By (0), principality over a
 `M` and `Mⁿ`, and minimality only involves principality. (d) If `M = A·x₁ + ⋯ + A·x_m`, then
 `A[M/g] = A[x₁/g, …, x_m/g]`, and (a) gives the rest. (e) By (0), `S·M = S·g` with `g ∈ M`, so
 `A[M/g] ⊆ S`; the localization of `A[M/g]` at `m_S ∩ A[M/g]` is dominated by `S` and is a blow-up point
-by (b).
+by (b). (f) By (0), `R·M = R·g` with `g ∈ M`, and `g` is a unit of `R` since `R·M = R`. So `g ∈ A` lies
+outside `𝔭 = m_R ∩ A`, and the localization `A_𝔭` lies in `R`, has `A_𝔭·M = A_𝔭`, and is dominated by
+`R`, because an element `a/s` of `A_𝔭` that is a unit of `R` has `a ∉ 𝔭`. Minimality gives
+`R ⊆ A_𝔭 ⊆ R`.
 
 *Needs:* §2.1; Mathlib `LocalSubring`, `Algebra.adjoin`, `Algebra.EssFiniteType`,
 `IsLocalization.AtPrime`.
@@ -42,3 +47,9 @@ by (b).
   `1` where `R₀` has dimension `2`.
 - For `M² = A·x² + A·xy + A·y²`, the chart at `x²` is `k[x, y, y/x, y²/x²] = k[x, y/x]`, the chart of `M`
   at `x`.
+- In (f), the localization `R` of `A = k[x, y]` at `(x)` is a blow-up point of `M = A·x + A·y` with
+  `R·M = R`, as `y` is a unit of `R`, and it is a localization of `A`. The point `R₀` above has
+  `R₀·M = x·R₀ ≠ R₀`, and it is not a localization of `A`.
+- `M ⊆ A` is needed in (f): for `M = A + A·(y/x)`, the localization `R₀` of the chart `A[M/1] = k[x, y/x]`
+  at `(x, y/x)` is a blow-up point of `M` by (b) with `R₀·M = R₀`, but `m_{R₀} ∩ A = (x, y)` and `y/x`
+  does not lie in the localization of `A` at `(x, y)`.
