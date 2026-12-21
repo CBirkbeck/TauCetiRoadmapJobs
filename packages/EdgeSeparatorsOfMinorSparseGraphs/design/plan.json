@@ -70,7 +70,7 @@
       {
        "name": "empty labels",
        "kind": "non-example",
-       "statement": "K4 labelled by 4 of 6 labels: 6 joined pairs > 1·4; counting all six labels of T would give 6 ≤ 6"
+       "statement": "K4 labelled by 4 of 6 labels, T all six: |T⁺| = 4 and 6 joined pairs > 1·4; counting all six labels weakens this one inequality to 6 ≤ 6, but the |T| variant still rejects K4 through T⁺ (6 > 4), and for c ≥ 0 the two predicates agree"
       }
      ]
     },
@@ -122,10 +122,10 @@
      "id": "1.3",
      "kind": "theorem",
      "name": "operations on minor-sparse multigraphs",
-     "statement": "Disjoint union of a (c, k)- and a (c, k′)-minor-sparse multigraph is (c, k + k′)-minor-sparse. For c, k ≥ 0, if G − X is (c, k)-minor-sparse then G is (c + |X|, k)-minor-sparse. For k ≥ 0, (c, k) implies (⌈c⌉, k).",
+     "statement": "The union of a (c, k)- and a (c, k′)-minor-sparse multigraph with disjoint vertex sets and disjoint edge sets (compatible by Graph.Compatible.of_disjoint_edgeSet) is (c, k + k′)-minor-sparse. For c, k ≥ 0, if G − X is (c, k)-minor-sparse then G is (c + |X|, k)-minor-sparse. For k ≥ 0, (c, k) implies (⌈c⌉, k).",
      "hypotheses": [
       "c, k, k′ real; c, k ≥ 0 for the vertex step",
-      "vertex sets disjoint for the union"
+      "vertex sets and edge sets disjoint for the union (disjoint vertex sets alone do not give compatibility)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -134,6 +134,7 @@
      "prerequisites": [
       "target:1.1",
       "roadmap:GraphConnectivityAndFlows §1.1",
+      "mathlib:Graph.Compatible.of_disjoint_edgeSet",
       "mathlib:Graph.deleteVerts"
      ],
      "api": [
@@ -153,6 +154,11 @@
        "name": "wheel",
        "kind": "computation",
        "statement": "the wheel on six vertices is (2, 0)-minor-sparse (10 ≤ 12) and not (1, 0) (10 > 6)"
+      },
+      {
+       "name": "shared edge names",
+       "kind": "non-example",
+       "statement": "vertex sets {0, 1} and {2, 3} with one edge e linking 0, 1 in the first and 2, 3 in the second: disjoint vertex sets, not compatible, no union; with distinct edge names the union is two disjoint edges, (1/2, 0)-minor-sparse (2 ≤ (1/2)·4)"
       }
      ]
     },
@@ -641,14 +647,16 @@
      },
      "prerequisites": [
       "target:4.1",
-      "mathlib:SimpleGraph.dist",
+      "mathlib:SimpleGraph.edist",
+      "mathlib:SimpleGraph.edist_eq_top_of_not_reachable",
+      "mathlib:SimpleGraph.exists_walk_of_edist_eq_coe",
       "mathlib:SimpleGraph.Walk"
      ],
      "api": [
       {
        "name": "layered copies",
        "role": "constructor",
-       "statement": "k − 1 copies of G joined along the A_i, with distance layers from A₁"
+       "statement": "k − 1 copies of G^s joined along the A_i, with layers of d = 1 + extended distance (SimpleGraph.edist) from the copy of A₁, d = ∞ for unreachable vertices"
       }
      ],
      "tests": [
@@ -661,6 +669,11 @@
        "name": "path",
        "kind": "computation",
        "statement": "on a path with ends A₁, A₂ and 1 ≤ r < n, Z = A₁ works and 1 ≤ n/r"
+      },
+      {
+       "name": "unreachable sets",
+       "kind": "degenerate",
+       "statement": "two isolated vertices, A₁ = {u}, A₂ = {v}, k = 2, r = 1: no connecting set, Z = ∅ works (0 ≤ 2); d(v) = ∞, whereas SimpleGraph.dist u v = 0 would wrongly put v within reach"
       }
      ]
     },
@@ -847,7 +860,7 @@
       {
        "name": "trees",
        "kind": "compatibility",
-       "statement": "a tree gets a 2-vertex bag where the centroid gives 1 vertex"
+       "statement": "a tree with at least two vertices has treewidth 1 and gets a 2-vertex bag where the centroid gives 1 vertex; K₁ has treewidth 0 and both give its one vertex"
       },
       {
        "name": "complete graphs",
@@ -860,7 +873,7 @@
      "id": "6.3",
      "kind": "definition",
      "name": "graph-partitions",
-     "statement": "A graph-partition of a simple graph G is a finite set of nonempty disjoint parts covering V(G) with a simple graph H on the parts in which parts joined by an edge of G are adjacent; a (k, p)-partition has tw(H) ≤ k and parts of at most p vertices; it may be rooted at a clique. A (k, p)-partition gives bags of at most (k + 1)⌊p⌋ vertices; partitions glue along a rooted clique and accept a new part adjacent to a rooted clique of at most k parts.",
+     "statement": "A graph-partition of a simple graph G is a finite set of nonempty disjoint parts covering V(G) with a simple graph H on the parts in which parts joined by an edge of G are adjacent; a (k, p)-partition has tw(H) ≤ k and parts of at most p vertices; it may be rooted at a clique. A (k, p)-partition gives bags of at most (k + 1)⌊p⌋ vertices; partitions glue along a rooted clique and a (k, p)-partition of G[V(G) ∖ X] rooted at a clique of h ≤ k parts, for nonempty X ⊆ V(G) with |X| ≤ p and no edge from X outside X and those parts, extends to one of G with X as a new part adjacent to that clique.",
      "hypotheses": [
       "G a finite simple graph",
       "k natural, p real"
@@ -886,7 +899,7 @@
       {
        "name": "adding a part",
        "role": "constructor",
-       "statement": "a new part adjacent to the rooted clique"
+       "statement": "a nonempty new part X, with the partition of G[V(G) ∖ X] extended to G and X adjacent to the rooted clique"
       }
      ],
      "tests": [
@@ -898,12 +911,17 @@
       {
        "name": "one part",
        "kind": "degenerate",
-       "statement": "the single part V(G) is a (0, n)-partition"
+       "statement": "for n ≥ 1 the single part V(G) is a (0, n)-partition; for n = 0 the empty partition is a (0, 0)-partition"
       },
       {
        "name": "extra edges",
        "kind": "characterisation",
        "statement": "the complete graph on the parts is always a graph-partition"
+      },
+      {
+       "name": "nonempty new part",
+       "kind": "non-example",
+       "statement": "K₁ with its one-part (1, 1)-partition, h = 1, X = ∅ satisfies every condition but nonemptiness and would add the empty part; a new isolated vertex instead gives two adjacent singleton parts, a (1, 1)-partition"
       }
      ]
     }
@@ -1331,7 +1349,7 @@
       {
        "name": "decay",
        "kind": "computation",
-       "statement": "(1 − 1/(8c))^(8c) ≤ 0.36776 < e^(−1) < 1/2 for c ≤ 200"
+       "statement": "(1 − 1/(8c))^(8c) < 0.36777 < e^(−1) < 1/2 for c ≤ 200; the values increase with c, and c = 200 gives 0.3677644… > 0.36776"
       }
      ]
     },
@@ -1417,7 +1435,7 @@
      "id": "10.2",
      "kind": "theorem",
      "name": "recursive division",
-     "statement": "For a class closed under induced subgraphs with balanced separators of size β√s + γ: (a) every weight and ε > 0 give X with |X| ≤ (2 + √2)β√(n/ε) + 2γ/ε and flaps of weight at most εW; (b) the edge form under w(v) ≤ εW; (c) the size form: at most (2 + √2)βn/√r + 2γn/r vertices or edges leave components of at most r vertices, assuming the hypothesis only for connected members with s > r vertices.",
+     "statement": "For a class closed under induced subgraphs with balanced separators of size β√s + γ: (a) every weight and ε > 0 give X with |X| ≤ (2 + √2)β√(n/ε) + 2γ/ε and flaps of weight at most εW; (b) the edge form, when the members have such balanced edge separators for every weight w′ with w′(v) ≤ w′(V(G′))/2, for every weight with w(v) ≤ εW; (c) the size form: at most (2 + √2)βn/√r + 2γn/r vertices or edges leave components of at most r vertices, assuming the hypothesis only for connected members with s > r vertices.",
      "hypotheses": [
       "β, γ ≥ 0",
       "ε > 0",
@@ -1530,15 +1548,15 @@
  "consumers": [
   {
    "roadmap": "NoPatchRuleByDiagonalizationPartII",
-   "what": "a filed target; reads its k-sparsity as (100, k)-minor-sparsity in the labelled form of 1.1 and uses rotation genus (3.1–3.4)"
+   "what": "reads its k-sparsity as (100, k)-minor-sparsity in the labelled form of 1.1 and uses rotation genus (3.1–3.4)"
   },
   {
    "roadmap": "NoPatchRuleByDiagonalizationPartIII",
-   "what": "a filed target; takes merging rounds on labelled partitions, their progress and iteration (8.1–8.3, 9.1) with C = 1024, c = 100, Δ = 4"
+   "what": "takes merging rounds on labelled partitions, their progress and iteration (8.1–8.3, 9.1) with C = 1024, c = 100, Δ = 4"
   },
   {
    "roadmap": "NoPatchRuleByDiagonalizationPartIX",
-   "what": "a filed target; uses this roadmap through Part III"
+   "what": "uses this roadmap through Part III"
   }
  ],
  "gaps": [

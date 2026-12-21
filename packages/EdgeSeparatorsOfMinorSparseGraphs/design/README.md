@@ -5,12 +5,12 @@
 The headline theorems:
 
 - *Sparse classes.* Take H simple on t ≥ 3 vertices. A multigraph without an H minor is (2^(t−3), 0)-minor-sparse (Mader). A multigraph whose simplification has a rotation system of genus at most g is (3, 2g)-minor-sparse and has no K_h minor for h = 5 + ⌊√(12g)⌋.
-- *Separators.* Let G be a multigraph on n vertices with no K_h minor.
+- *Separators.* Let h ≥ 1, and let G be a multigraph on n vertices with no K_h minor.
   - For every vertex weight, G has a balanced vertex separator of at most h^(3/2)·n^(1/2) vertices (Alon–Seymour–Thomas).
   - If G has degrees at most Δ and no vertex weighs more than half the total, G has a balanced edge separator of at most Δ·h^(3/2)·n^(1/2) edges.
-  - A simple graph with no K_t minor, maximum degree Δ and m edges has a balanced edge separator of at most (t − 1)⌊√((t − 3)mΔ) + Δ⌋ edges (Joret–Lochet–Seweryn).
+  - Let t ≥ 3. A simple graph with no K_t minor, maximum degree at most Δ and m edges has, for every vertex weight under which no vertex weighs more than half the total, a balanced edge separator of at most (t − 1)⌊√((t − 3)mΔ) + Δ⌋ edges (Joret–Lochet–Seweryn).
 - *Partitions.* For integers c, a ≥ 1 and Δ ≥ 0 there is an explicit K such that every multigraph with degrees at most Δ has a partition into connected parts of at most K vertices with a·(edges between parts) ≤ n + K·k, for every k for which it is (c, k)-minor-sparse. It is built by merging rounds along heavy edges.
-- *Division.* Take a class closed under induced subgraphs in which every member on s vertices has balanced separators of size β√s + γ. Then at most (2 + √2)β·√(n/ε) + 2γ/ε vertices, or edges, cut a member into pieces of weight at most ε times the total.
+- *Division.* Take a class of multigraphs closed under induced subgraphs, reals β, γ ≥ 0 and ε > 0. If every member on s vertices has, for every vertex weight, a balanced vertex separator of at most β√s + γ vertices, then for every vertex weight at most (2 + √2)β·√(n/ε) + 2γ/ε vertices cut a member on n vertices into pieces of weight at most ε times the total. The same holds for edges when every member on s vertices has a balanced edge separator of at most β√s + γ edges for every weight under which no vertex weighs more than half the total, and the weight to be divided gives no vertex more than ε times the total.
 
 Within Tau Ceti:
 
@@ -57,8 +57,8 @@ Layers 8–9 use only Layer 1, apart from the examples of 9.3, which use 2.1 and
 - **Widths.** A tree decomposition has width at most k when every bag has at most k + 1 elements. This avoids natural-number subtraction: the edgeless graph and the empty graph have width 0.
 - **The formal library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, folder `lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/`. It is machine-written and unrefereed, and is cited by file and declaration name. It states the forms compared in 1.1, 3.1 and Layers 8–9 for port maps, with fixed constants. Every route below is written out from cited statements and earlier sections, and no statement rests on the library.
 - **Formal statements.**
-  - The companion Lean file states 1.2, 2.1, 3.4, 5.3, 7.1, 9.2 and 10.2(c), with the definitions of 1.1, 3.1 and 4.1 that they use.
-  - Neither LaplacianSpectraAndSpanningTrees' `MinorModel` nor PlanarMaps' `CombinatorialMap` is in Tau Ceti at the pin. The file therefore restates the minor model with the fields of §11.3 (`branch`, `pairwise_disjoint`, `connected`, `exists_adj`), under that roadmap's names.
+  - The companion Lean file states 1.2, 2.1, 3.4, 5.3, 7.1, 7.4, 9.2 and 10.2(a)–(c), with the definitions of 1.1, 3.1 and 4.1 that they use.
+  - Neither LaplacianSpectraAndSpanningTrees' `MinorModel` nor PlanarMaps' `CombinatorialMap` is in Tau Ceti at the pin. The file therefore restates the minor model in this roadmap's own namespace, with the field names of §11.3 (`branch`, `pairwise_disjoint`, `connected`, `exists_adj`), so that it agrees field by field with the `MinorModel` of §11.3, which remains its owner.
   - The file states rotation genus on an `Equiv.Perm` of `SimpleGraph.Dart`, counting faces with Tau Ceti's `TauCeti.orbitCount`, so it needs no map carrier.
 
 ## Layer 1: Minor-sparse multigraphs
@@ -100,7 +100,7 @@ Locator: written here. The collection's form for port maps, with c = 100, is OAI
   - Quantifying only over families that cover V(G) would accept it. Every covering family has the 100 isolated singletons and at least one more member, so it has at least 101 members and at most 10 quotient edges.
 - *Empty labels.* Label K₄ by four of six labels, and let T be all six.
   - With |T⁺| = 4, the six joined pairs exceed 1·(4 + 0), as they must, since K₄ is not (1, 0)-minor-sparse.
-  - Counting all labels of T would give 6 ≤ 6 and wrongly accept.
+  - Counting all labels of T would weaken this one inequality to 6 ≤ 6. The predicate with |T| in place of |T⁺| still rejects K₄, through T⁺ itself (6 > 4); for c ≥ 0 the two predicates agree, since empty parts add no joined pair and |T⁺| ≤ |T|.
 
 ### 1.2 The minor form
 
@@ -127,7 +127,7 @@ Locator: written here. The minor form is the classical definition; compare the K
 
 Prove:
 
-- *Disjoint unions.* Let G and G′ be multigraphs with disjoint vertex sets, so that they are compatible and have the union `Graph.Compatible.union` of GraphConnectivityAndFlows §1.1. If G is (c, k)-minor-sparse and G′ is (c, k′)-minor-sparse, the union is (c, k + k′)-minor-sparse.
+- *Disjoint unions.* Let G and G′ be multigraphs on the same vertex and edge types with disjoint vertex sets and disjoint edge sets. They are then compatible (`Graph.Compatible.of_disjoint_edgeSet`) and have the union `Graph.Compatible.union` of GraphConnectivityAndFlows §1.1. Disjoint vertex sets alone do not give compatibility: a shared edge name may link different ends in the two graphs. If G is (c, k)-minor-sparse and G′ is (c, k′)-minor-sparse, the union is (c, k + k′)-minor-sparse.
   - A connected set of the union lies on one side.
   - A family therefore splits into a family of G and a family of G′, and no member of one is joined to a member of the other.
 - *Deleting vertices.* Let c, k ≥ 0 and X ⊆ V(G). If G − X is (c, k)-minor-sparse, then G is (c + |X|, k)-minor-sparse. The step for one vertex x:
@@ -139,7 +139,7 @@ Prove:
 
 Locator: written here.
 
-*Needs:* 1.1; GraphConnectivityAndFlows §1.1 (`Graph.Compatible.union`); Mathlib `Graph.deleteVerts`.
+*Needs:* 1.1; GraphConnectivityAndFlows §1.1 (`Graph.Compatible.union`); Mathlib `Graph.Compatible.of_disjoint_edgeSet`, `Graph.deleteVerts`.
 
 **Checks.**
 
@@ -148,6 +148,9 @@ Locator: written here.
   - smaller families of s members give s(s − 1)/2 ≤ s.
 
   Two disjoint copies of K₄ are (1, 4)-minor-sparse, and not (1, 2)-minor-sparse: the eight singletons span 12 > 8 + 2 pairs. So the constant k + k′ cannot be replaced by max(k, k′).
+- *Shared edge names.* Let G have vertex set {0, 1} and one edge e linking 0 and 1, and let G′ have vertex set {2, 3} and the same edge e linking 2 and 3.
+  - The vertex sets are disjoint, but e links 0 and 1 in G and not in G′, so the two are not compatible and have no union.
+  - With distinct edge names the union is two disjoint edges. Each edge is (1/2, 0)-minor-sparse (1 ≤ (1/2)·2), and so is the union: its four singletons span 2 ≤ (1/2)·4 pairs.
 - *Apex.* The wheel on six vertices is the 5-cycle plus a vertex adjacent to all five.
   - The 5-cycle is (1, 0)-minor-sparse (1.4), so the wheel is (2, 0)-minor-sparse. Its six singletons span 10 ≤ 12 pairs.
   - It is not (1, 0)-minor-sparse: 10 > 6.
@@ -484,14 +487,14 @@ Prove: let A₁, …, A_k ⊆ V(G) with k ≥ 1, and let r ≥ 1 be real. Then o
 
 For k ≥ 2 the same holds for every real r > 0: when r < 1, Z = V(G) has no flaps and |Z| = n ≤ (k − 1)n/r.
 
-Route: for k = 1, a vertex of A₁ or Z = ∅ works. For k ≥ 2, stack k − 1 copies of G, joining each vertex of A_i in copy i − 1 to its counterpart in copy i, and measure distances from the copy of A₁ in the first copy (`SimpleGraph.dist`).
+Route: for k = 1, a vertex of A₁ or Z = ∅ works. For k ≥ 2, stack k − 1 copies of G^s, joining each vertex of A_i in copy i − 1 to its counterpart in copy i. For a vertex u of the stacked graph, let d(u) be the number of vertices of a shortest path from the copy of A₁ in the first copy to u: one more than the least extended distance `SimpleGraph.edist` from a vertex of that copy, and ∞ when there is no such path (`SimpleGraph.edist_eq_top_of_not_reachable`, and the infimum of the empty set).
 
-- If the copy of A_k in the last copy is within r vertices, a shortest path projects to a connected set meeting every A_i.
-- Otherwise, one of the first ⌈r⌉ distance layers has at most (k − 1)n/r vertices. Its projection Z meets every path that a Z-flap meeting all the A_i would provide.
+- If d(u) ≤ r for some u in the copy of A_k in the last copy, a shortest path (`SimpleGraph.exists_walk_of_edist_eq_coe`) projects to a connected set of at most r vertices meeting every A_i.
+- Otherwise d > r on that copy, unreachable vertices included. The layers {d = j} for 1 ≤ j ≤ ⌈r⌉ are disjoint, so one of them has at most (k − 1)n/r vertices, and every path from the first copy of A₁ to the last copy of A_k meets it. Its projection Z meets every path that a Z-flap meeting all the A_i would provide.
 
 Locator: [AST] Lemma 2.1 (p. 3) and its proof (p. 3), where the connected set is a tree.
 
-*Needs:* 4.1; Mathlib `SimpleGraph.dist`, `SimpleGraph.Walk`.
+*Needs:* 4.1; Mathlib `SimpleGraph.edist`, `SimpleGraph.edist_eq_top_of_not_reachable`, `SimpleGraph.exists_walk_of_edist_eq_coe`, `SimpleGraph.Walk`.
 
 **Checks.**
 
@@ -499,6 +502,9 @@ Locator: [AST] Lemma 2.1 (p. 3) and its proof (p. 3), where the connected set is
 - *Paths.* On the path with n ≥ 2 vertices, let A₁ and A₂ be its two ends, and 1 ≤ r < n.
   - No connected set of at most r vertices meets both.
   - Z = A₁ leaves no flap meeting both, and 1 ≤ n/r.
+- *Unreachable sets.* Let G be two isolated vertices u and v, with A₁ = {u}, A₂ = {v}, k = 2 and r = 1.
+  - No connected set meets both. Z = ∅ works: its flaps {u} and {v} each miss one of the sets, and 0 ≤ 1·2/1.
+  - In the route d(v) = ∞ > r. The truncated distance `SimpleGraph.dist`, which is 0 between unreachable vertices, would put v within reach and give a connecting set that does not exist.
 
 ### 5.2 Havens and complete minors
 
@@ -633,7 +639,7 @@ Locator: [JLS] proof of Theorem 1 (p. 8), where the same node is chosen for a de
 
 **Checks.**
 
-- *Trees.* A tree has treewidth 1, so this gives a balanced separator of 2 vertices, where the centroid of 4.1 gives 1. The bound k + 1 is not sharp for trees.
+- *Trees.* A tree with at least two vertices has treewidth 1, so this gives a balanced separator of 2 vertices, where the centroid of 4.1 gives 1. The bound k + 1 is not sharp for such trees. The tree K₁ has treewidth 0 (6.1), and both give its one vertex.
 - *Complete graphs.* Kₙ has treewidth n − 1. Its balanced vertex separators under the uniform weight have at least ⌈n/2⌉ ≤ n vertices.
 
 ### 6.3 Graph-partitions
@@ -648,7 +654,7 @@ Prove:
 
 - *Blow-up.* A graph with a (k, p)-partition has a tree decomposition with bags of at most (k + 1)⌊p⌋ vertices: replace each bag of H by the union of its parts.
 - *Gluing.* Suppose V(G) = V₁ ∪ V₂, every edge of G lies in G[V₁] or in G[V₂], and V₁ ∩ V₂ is the union of parts X₁, …, X_h. Let G[V₁] and G[V₂] have (k, p)-partitions H₁ and H₂, both rooted at {X₁, …, X_h} and with no other common part. Then the union of H₁ and H₂ is a (k, p)-partition of G rooted at {X₁, …, X_h}, by 6.1(iii).
-- *Adding a part.* Let H be a (k, p)-partition of G rooted at {X₁, …, X_h}, with h ≤ k. Let X be a new set of at most p vertices, with no edge of G to the parts other than X₁, …, X_h. Then adding X, adjacent to X₁, …, X_h, gives a (k, p)-partition rooted at {X₁, …, X_h, X}, by 6.1(iv).
+- *Adding a part.* Let X ⊆ V(G) be nonempty with |X| ≤ p, and let H be a (k, p)-partition of G[V(G) ∖ X] rooted at {X₁, …, X_h}, with h ≤ k. Suppose no edge of G joins X to a vertex outside X ∪ X₁ ∪ … ∪ X_h. Then the parts of H together with X, with X adjacent to X₁, …, X_h, form a (k, p)-partition of G rooted at {X₁, …, X_h, X}, by 6.1(iv).
 
 Locator: [JLS] §2 (p. 4). Its reformulation through the strong product with a complete graph is not stated.
 
@@ -657,7 +663,8 @@ Locator: [JLS] §2 (p. 4). Its reformulation through the strong product with a c
 **Checks.**
 
 - *Singletons.* The partition of G into singletons, with H = G, is a (tw(G), 1)-partition, and the blow-up returns the decompositions of G.
-- *One part.* The partition with the single part V(G) is a (0, n)-partition, and the blow-up gives one bag of n vertices.
+- *One part.* For n ≥ 1, the partition with the single part V(G) is a (0, n)-partition, and the blow-up gives one bag of n vertices. For n = 0 that part would be empty: the empty graph has the empty partition, with H on no parts, a (0, 0)-partition.
+- *The new part is nonempty.* Take G = K₁ with its one-part (1, 1)-partition, h = 1 and X = ∅. Every condition on X except nonemptiness holds, but adding X would make ∅ a part. With X a new isolated vertex instead, G becomes K₁ plus that vertex, and the two singleton parts, adjacent in H, form a (1, 1)-partition.
 - *Extra edges are needed.* The complete graph on the parts is always a graph-partition. The extra edges are what allow a rooted clique of parts that no edge of G joins.
 
 ### Examples
@@ -933,7 +940,7 @@ Locator: written here. Compare OAI26lib SeparatorProgress.lean (iterates) and Se
 
 - *Constants.* For c = 3, Δ = 4 and a = 10: b = 6, R = 144 and K = 13^144·41.
 - *Δ = 0.* b = 0, R = 0 and K = 1: the singletons, with no edge between parts.
-- *The decay.* For c = 1, …, 200, (1 − 1/(8c))^(8c) ≤ 0.36776 < e^(−1) = 0.36788 < 1/2 (computed).
+- *The decay.* For c = 1, …, 200, (1 − 1/(8c))^(8c) < 0.36777 < e^(−1) = 0.367879… < 1/2 (computed). The values increase with c, and the largest, at c = 200, is (1 − 1/1600)^1600 = 0.3677644…, above 0.36776.
 - *Always applicable.* Every multigraph is (c, k)-minor-sparse for some k (1.4), so the theorem always applies. It says something when k is small compared with n/K.
 
 ### 9.3 Instances
@@ -1040,8 +1047,8 @@ Dyadic blocks for the laminar count; graphs of rotation genus 0 and degree at mo
 
 ## Downstream consumers
 
-- *NoPatchRuleByDiagonalizationPartII*, a filed target, reads the k-sparsity of its port maps as (100, k)-minor-sparsity in the labelled form of 1.1. It uses the rotation genus of the simple graph of a port map (3.1–3.4).
-- *NoPatchRuleByDiagonalizationPartIII*, a filed target, takes merging rounds on labelled partitions with empty parts, their progress inequality and the iteration (8.1–8.3 and 9.1), with C = 1024, c = 100 and Δ = 4. It builds its certified separator on them.
+- *NoPatchRuleByDiagonalizationPartII* reads the k-sparsity of its port maps as (100, k)-minor-sparsity in the labelled form of 1.1. It uses the rotation genus of the simple graph of a port map (3.1–3.4).
+- *NoPatchRuleByDiagonalizationPartIII* takes merging rounds on labelled partitions with empty parts, their progress inequality and the iteration (8.1–8.3 and 9.1), with C = 1024, c = 100 and Δ = 4. It builds its certified separator on them.
 - *NoPatchRuleByDiagonalizationPartIX* uses this roadmap through Part III.
 
 All three must come after this roadmap in the merge order.
@@ -1078,7 +1085,7 @@ Not in this roadmap:
 - drawings in surfaces, the comparison of rotation genus with the genus of drawings, and the Kuratowski–Wagner theorem;
 - further treewidth theory: minor monotonicity of treewidth, brambles and duality, grid minors, and strong products.
 
-The last two are natural Part IIs. A roadmap of surface topology, under review and not on main, defines rotation systems of multigraphs; a comparison of its rotation systems with those of 3.1 belongs in a Part II once it is on main.
+The last two are natural Part IIs. Rotation systems of multigraphs belong to a roadmap of surface topology; the comparison of its rotation systems with those of 3.1 belongs in a Part II.
 
 *Comparison with the collection.* OAI26lib states, for port maps (multigraphs of degree at most 4):
 
@@ -1092,9 +1099,9 @@ Here the constants are general, the partitions are labelled with possibly empty 
 
 ### From Mathlib
 
-- `Mathlib/Combinatorics/Graph/Basic.lean`, `Mathlib/Combinatorics/Graph/Delete.lean` and `Mathlib/Combinatorics/Graph/Simple.lean`: `Graph`, `Graph.induce`, `Graph.deleteVerts`, `Graph.deleteEdges`, `Graph.toSimpleGraph`, `Graph.ofSimpleGraph`, `Graph.toSimpleGraphOfSimpleGraphIso` (the simplification of `Graph.ofSimpleGraph H` is isomorphic to H); used in 1.1–1.3 and 4.1.
+- `Mathlib/Combinatorics/Graph/Basic.lean`, `Mathlib/Combinatorics/Graph/Delete.lean` and `Mathlib/Combinatorics/Graph/Simple.lean`: `Graph`, `Graph.induce`, `Graph.deleteVerts`, `Graph.deleteEdges`, `Graph.toSimpleGraph`, `Graph.ofSimpleGraph`, `Graph.toSimpleGraphOfSimpleGraphIso` (the simplification of `Graph.ofSimpleGraph H` is isomorphic to H), `Graph.Compatible.of_disjoint_edgeSet` (multigraphs with disjoint edge sets are compatible); used in 1.1–1.3 and 4.1.
 - `Mathlib/Combinatorics/Graph/Connected/EdgeCut.lean`: `Graph.edgeCut` (the edges with one end in S and the other outside); used in 8.1.
-- Simple graphs: `SimpleGraph.Dart`, `SimpleGraph.Dart.symm` (3.1); `SimpleGraph.IsTree`, `SimpleGraph.induce` (2.1, 4.1, 6.1); `SimpleGraph.IsAcyclic.ncard_edgeSet_add_one_le_card` (an acyclic graph on a finite nonempty type has fewer edges than vertices; 1.4, 2.1); `SimpleGraph.cycleGraph`, `completeGraph` (1.2, 1.4, 6.1); `SimpleGraph.ConnectedComponent` (3.1); `SimpleGraph.lineGraph` (7.2, 7.3); `SimpleGraph.dist`, `SimpleGraph.Walk` (5.1).
+- Simple graphs: `SimpleGraph.Dart`, `SimpleGraph.Dart.symm` (3.1); `SimpleGraph.IsTree`, `SimpleGraph.induce` (2.1, 4.1, 6.1); `SimpleGraph.IsAcyclic.ncard_edgeSet_add_one_le_card` (an acyclic graph on a finite nonempty type has fewer edges than vertices; 1.4, 2.1); `SimpleGraph.cycleGraph`, `completeGraph` (1.2, 1.4, 6.1); `SimpleGraph.ConnectedComponent` (3.1); `SimpleGraph.lineGraph` (7.2, 7.3); `SimpleGraph.edist`, `SimpleGraph.edist_eq_top_of_not_reachable` (unreachable pairs have extended distance ∞), `SimpleGraph.exists_walk_of_edist_eq_coe` (a finite extended distance is the length of a walk), `SimpleGraph.Walk` (5.1).
 - `Mathlib/GroupTheory/Perm/Cycle/Basic.lean`: `Equiv.Perm.SameCycle`; used in 3.1.
 - Probability, for 2.2:
   - `ProbabilityTheory.uniformOn` and `ProbabilityTheory.iIndepFun_pi` (the coordinates of a product measure are independent);
@@ -1142,7 +1149,7 @@ Here the constants are general, the partitions are labelled with possibly empty 
   - γ(M ∖ e) ≤ γ(M) ≤ γ(M ∖ e) + 1, with γ(M ∖ e) = γ(M) when d and αd lie in different faces.
   - γ(M / e) = γ(M).
 
-  The cycle counts use `TauCeti.orbitCount_mul_swap_add_one_of_not_sameCycle` and `TauCeti.orbitCount_mul_swap_of_sameCycle`.
+  The cycle counts use `TauCeti.orbitCount_mul_swap_add_one_of_not_sameCycle` and `TauCeti.orbitCount_mul_swap_of_sameCycle`. The section rests on PlanarMaps §§1.1–1.2 and these two Tau Ceti lemmas, and nothing else.
 
   Checks:
   - The single edge deletes and contracts to the empty map, with F = 1 + 1 − 2 = 0 and F = 1 − 1 = 0.
