@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocallyNilpotentDerivationsAndExponentialMaps~5",
+  "head": "e36dd500c4515d499aa0f7076dd066fd932c6863",
+  "pr": 7280,
+  "folder": "LocallyNilpotentDerivationsAndExponentialMaps",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 0 changed lines since 70d7067; checked prior remarks, PR title and description against base diff and head, supplier citations, fingerprint classifications and outside changes; seeded source sample unchanged and retained from prior review; worker automatic checks and targeted build passed; independent dependency and section checks and direct Lean elaboration passed; gate outside-folder flags verified as permitted sibling changes; padding probe passed.",
+  "text": "e9a71ce300afda89",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e36dd500c4515d499aa0f7076dd066fd932c6863",
+   "head": "6c9505c69722fe6d226564aa0d32100a14483ae7",
+   "findings": 2,
+   "lines": 13,
+   "folders": [
+    "LocallyNilpotentDerivationsAndExponentialMaps"
+   ],
+   "corrections": true,
+   "onto": "9199a212bb2242cd74ee5d797c93b74b3f1e226c"
+  },
+  "rewrote": {
+   "from": "86f8dd4a831b7f42",
+   "to": "932b26aa22549f73"
+  }
+ }
+}
