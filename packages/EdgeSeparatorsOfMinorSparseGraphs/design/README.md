@@ -1,6 +1,8 @@
 # Roadmap: edge separators of minor-sparse graphs
 
-**Summary.** A finite multigraph is (c, k)-minor-sparse when every minor H of its simplification has at most c(|V(H)| + k) edges. Equivalently, every family of disjoint connected vertex sets, read as a simple quotient graph in which two sets are adjacent when an edge joins them, has at most c(s + k) adjacent pairs, where s is the number of sets. This roadmap develops minor-sparse multigraphs, balanced separators relative to vertex weights, and partitions into connected pieces of bounded size. Despite its name it states vertex separators as well as edge separators: balanced vertex separators, their passages to edge separators and separations, and the separator theorem for graphs excluding a minor are all here.
+**Summary.** This is general graph theory, written for the planned NoPatchRuleByDiagonalization programme, whose end goals are arithmetic and are stated there given named inputs: that line-bundle classes span the Frobenius-fixed part of the ℓ-adic H²(1) of a smooth projective scheme of dimension at most 2 over a finite field, and that every abelian variety over a global function field has a finite Tate–Shafarevich group and satisfies the rank and leading-coefficient formula (DivisorClassesOnSurfacesOverFiniteFields), together with the statements on zeros, rank and Ш of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. Its sparse minors and partition inequalities reach those goals through the planned roadmaps NoPatchRuleByDiagonalizationPartII, NoPatchRuleByDiagonalizationPartIII and NoPatchRuleByDiagonalizationPartIX, and no arithmetic statement is proved here.
+
+A finite multigraph is (c, k)-minor-sparse when every minor H of its simplification has at most c(|V(H)| + k) edges. Equivalently, every family of disjoint connected vertex sets, read as a simple quotient graph in which two sets are adjacent when an edge joins them, has at most c(s + k) adjacent pairs, where s is the number of sets. This roadmap develops minor-sparse multigraphs, balanced separators relative to vertex weights, and partitions into connected pieces of bounded size. Despite its name it states vertex separators as well as edge separators: balanced vertex separators, their passages to edge separators and separations, and the separator theorem for graphs excluding a minor are all here.
 
 The headline theorems:
 
@@ -56,10 +58,11 @@ Layers 8–9 use only Layer 1, apart from the examples of 9.3, which use 2.1 and
   - √ is `Real.sqrt`, ⌊·⌋ and ⌈·⌉ are `Nat.floor` and `Nat.ceil`, and ln is `Real.log`.
 - **Widths.** A tree decomposition has width at most k when every bag has at most k + 1 elements. This avoids natural-number subtraction: the edgeless graph and the empty graph have width 0.
 - **The formal library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, folder `lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/`. It is machine-written and unrefereed, and is cited by file and declaration name. It states the forms compared in 1.1, 3.1 and Layers 8–9 for port maps, with fixed constants. Every route below is written out from cited statements and earlier sections, and no statement rests on the library.
+- **Routes.** The route given with a statement is complete from Mathlib, Tau Ceti, the cited roadmaps and earlier sections, with two exceptions. For [AKS] Lemma 2 and Theorem 1 in 2.2, and for [JLS] Theorem 1 in 7.4 with the parts of its proof stated in 7.2 and 7.3, the statement is exact and the route is an outline of the proof in the source named. The consequences of these theorems in 2.2, 7.5 and 10.3 have complete routes from them.
 - **Formal statements.**
   - The companion Lean file states 1.2, 2.1, 3.4, 5.3, 7.1, 7.4, 9.2 and 10.2(a)–(c), with the definitions of 1.1, 3.1 and 4.1 that they use.
   - Neither LaplacianSpectraAndSpanningTrees' `MinorModel` nor PlanarMaps' `CombinatorialMap` is in Tau Ceti at the pin. The file therefore restates the minor model in this roadmap's own namespace, with the field names of §11.3 (`branch`, `pairwise_disjoint`, `connected`, `exists_adj`), so that it agrees field by field with the `MinorModel` of §11.3, which remains its owner.
-  - The file states rotation genus on an `Equiv.Perm` of `SimpleGraph.Dart`, counting faces with Tau Ceti's `TauCeti.orbitCount`, so it needs no map carrier.
+  - The file states the rotation genus of simple graphs, the case of 3.1 that 3.4 uses, on an `Equiv.Perm` of `SimpleGraph.Dart`, counting faces with Tau Ceti's `TauCeti.orbitCount`, so it needs no map carrier.
 
 ## Layer 1: Minor-sparse multigraphs
 
@@ -225,7 +228,9 @@ Prove:
   - B meets the complement of every A_j;
   - B induces at most six components.
 - *[AKS] Theorem 1.* There is d₀ such that, for every integer d ≥ d₀, every finite simple graph with n ≥ 1 vertices and at least d·n edges has a K_s minor for every natural s ≤ d/(10√(ln d)).
-- *Consequence.* There is t₀ such that, for t ≥ t₀, every multigraph without a K_t minor is (⌈20t√(ln t)⌉, 0)-minor-sparse.
+- *Consequence.* There is t₀ ≥ 3 such that, for every integer t ≥ t₀:
+  - every finite simple graph with n ≥ 1 vertices and no K_t minor has fewer than ⌈20t√(ln t)⌉·n edges;
+  - every multigraph without a K_t minor is (⌈20t√(ln t)⌉, 0)-minor-sparse.
 
 Route:
 
@@ -238,16 +243,19 @@ Route:
 - *Theorem 1.* Take the minimal minor of 2.1 with d in place of 2^(t−2). It has exactly d times as many edges as vertices, so some vertex has degree at most 2d. Let H be the graph on its neighbourhood, which has at most 2d vertices and minimum degree at least d.
   - Either deleting fewer than d/3 vertices never disconnects H, or a split gives a side A of at most d vertices in which any two vertices have at least d/3 common neighbours.
   - In that well-connected graph, d/(10√(ln d)) rounds each choose a connected branch set B_i. Each round applies Lemma 2 with the sets of non-neighbours of the earlier branch sets, then connects the at most six components of B_i through at most 65 further vertices, using paths in a graph of diameter at most 14.
-- *Consequence.* For t ≥ 3, d = ⌈20t√(ln t)⌉ satisfies d ≤ t⁴, so d/(10√(ln d)) ≥ 2t√(ln t / ln d) ≥ t. Take t₀ with ⌈20t₀√(ln t₀)⌉ ≥ d₀, and apply Theorem 1 to every quotient (1.2).
+- *Consequence.* For t ≥ 3, d = ⌈20t√(ln t)⌉ satisfies d ≤ t⁴, so d/(10√(ln d)) ≥ 2t√(ln t / ln d) ≥ t. Take t₀ ≥ 3 with ⌈20t₀√(ln t₀)⌉ ≥ d₀; d increases with t.
+  - A simple graph with n ≥ 1 vertices and at least d·n edges has a K_t minor by Theorem 1, so a graph without one has fewer.
+  - Every quotient with s ≥ 1 members is a minor of G^s (1.2), so by transitivity it has no K_t minor, and it has fewer than d·s edges. The empty family has none.
 
-Locator: [AKS] Theorem 1 (p. 1), Lemma 2 (pp. 1–2), and the proof of Theorem 1 (pp. 2–3).
+Locator: [AKS] Theorem 1 (p. 1), Lemma 2 (pp. 1–2), and the proof of Theorem 1 (pp. 2–3). The route of Lemma 2 and Theorem 1 is an outline of those proofs; that of the consequence is complete.
 
-*Needs:* 1.2, 2.1; Mathlib `ProbabilityTheory.uniformOn`, `ProbabilityTheory.iIndepFun_pi`, `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc`, `ProbabilityTheory.measure_sum_ge_le_of_iIndepFun`, `MeasureTheory.mul_meas_ge_le_integral_of_nonneg`, `MeasureTheory.measure_biUnion_finset_le`, `Real.one_sub_le_exp_neg`.
+*Needs:* 1.2, 2.1; LaplacianSpectraAndSpanningTrees §11.3 (`IsMinor.trans`); Mathlib `ProbabilityTheory.uniformOn`, `ProbabilityTheory.iIndepFun_pi`, `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc`, `ProbabilityTheory.measure_sum_ge_le_of_iIndepFun`, `MeasureTheory.mul_meas_ge_le_integral_of_nonneg`, `MeasureTheory.measure_biUnion_finset_le`, `Real.one_sub_le_exp_neg`.
 
 **Checks.**
 
 - *The consequence's arithmetic.* For t = 3, 4, 5, 10, 100 and 10⁵, d = ⌈20t√(ln t)⌉ satisfies d ≤ t⁴ and d/(10√(ln d)) ≥ t. At t = 3, d = 63 and the ratio is 3.095.
 - *Comparison with 2.1.* At t = 10, 2.1 gives 2⁷ = 128 and this section gives ⌈200√(ln 10)⌉ = 304. For small t the exponential bound is better. The restriction t ≥ t₀ comes from [AKS] Theorem 1, which holds only for d ≥ d₀.
+- *The strict form needs n ≥ 1.* The graph with no vertex has no K_t minor and 0 edges, and 0 < d·0 fails. The minor-sparse form has no such exception: for the empty family it asks only 0 ≤ 0.
 
 ### Examples
 
@@ -255,7 +263,7 @@ Trees against cycles at t = 3; complete graphs, which meet neither bound; the ar
 
 ### Dependencies
 
-2.1 uses 1.2 and LaplacianSpectraAndSpanningTrees §11.3. 2.2 uses 1.2, 2.1 and Mathlib's probability theory.
+2.1 uses 1.2 and LaplacianSpectraAndSpanningTrees §11.3. 2.2 uses 1.2, 2.1, LaplacianSpectraAndSpanningTrees §11.3 and Mathlib's probability theory.
 
 ## Layer 3: Rotation genus
 
@@ -263,33 +271,40 @@ The genus of a graph is defined combinatorially, by rotation systems on its dart
 
 ### 3.1 Rotation systems and rotation genus
 
-Define, for a finite simple graph H on V:
+Define, for a finite loopless multigraph G:
 
-- The darts are Mathlib's `SimpleGraph.Dart`. A dart d starts at `d.fst`, and its reversal α(d) is `SimpleGraph.Dart.symm`, a fixed-point-free involution.
-- A *rotation system* of H is a permutation σ of the darts such that:
+- The *darts* of G are the pairs (e, x) of an edge e and an end x of e (Mathlib `Graph.Inc`), two for each edge. The dart (e, x) starts at x, and its reversal α(e, x) is the dart of e at its other end; α is a fixed-point-free involution.
+- A *rotation system* of G is a permutation σ of the darts such that:
   - σ(d) starts where d starts;
   - any two darts at a common vertex lie in one cycle of σ (`Equiv.Perm.SameCycle`).
 
-  The darts with σ and α then form a PlanarMaps `CombinatorialMap`, written M_σ. Its face permutation `facePerm` is σα.
-- F(σ) is the number of cycles of σα, counted by Tau Ceti's `TauCeti.orbitCount`, plus the number of isolated vertices of H.
-- With c(H) the number of components of H, put 2Γ(σ) = 2c(H) − n + e(H) − F(σ), an integer.
-- H has *rotation genus at most g* when some rotation system has 2Γ(σ) ≤ 2g.
-- A multigraph has rotation genus at most g when its simplification has.
+  So the cycles of σ are exactly the sets of darts at the non-isolated vertices. The darts with σ and α then form a PlanarMaps `CombinatorialMap`, written M_σ. Its face permutation `facePerm` is σα.
+- F(σ) is the number of cycles of σα, counted by Tau Ceti's `TauCeti.orbitCount`, plus the number of isolated vertices of G.
+- With c(G) the number of components of G (`Graph.componentCount`, in which an isolated vertex is a component), put 2Γ(σ) = 2c(G) − n + e(G) − F(σ), an integer.
+- G has *rotation genus at most g* when some rotation system has 2Γ(σ) ≤ 2g.
+- *Simple graphs.* A simple graph H is read as the multigraph `Graph.ofSimpleGraph` H. Its darts are Mathlib's `SimpleGraph.Dart`: the dart of the edge uv at u is the dart (u, v), and α is `SimpleGraph.Dart.symm`. So a rotation system of H is a permutation of `SimpleGraph.Dart` H with the two properties above.
+- A multigraph with loops has rotation genus at most g when its simplification has.
 
 Prove:
 
-- *Existence.* Every finite simple graph has a rotation system: cycle the darts at each vertex in any order.
+- *Existence.* Every finite loopless multigraph has a rotation system: cycle the darts at each vertex in any order.
 - *The genus of the map.* 2Γ(σ) is twice the total genus γ(M_σ) of 3.5.
-  - The vertices of M_σ are the non-isolated vertices of H, and its edges are the edges of H.
-  - Its components, the orbits of the group generated by σ and α, are the components of H with an edge.
+  - The vertices of M_σ are the non-isolated vertices of G, and its edges are the edges of G: the `multigraph` of M_σ is G without its isolated vertices.
+  - Its components, the orbits of the group generated by σ and α, are the components of G with an edge.
   - Its faces are the cycles of σα.
 
-  Hence Γ(σ) is a natural number. For connected H with an edge, Γ(σ) is PlanarMaps' `genus` of M_σ.
-- *Transport.* An isomorphism of simple graphs carries rotation systems to rotation systems with the same Γ. So rotation genus at most g is invariant, and monotone in g.
+  Hence Γ(σ) is a natural number, the sum of the genera of the components of M_σ. For connected G with an edge, Γ(σ) is PlanarMaps' `genus` of M_σ.
+- *Rotation genus 0.* G has rotation genus 0 iff some rotation system σ has n − e(G) + F(σ) = 2c(G). For a given σ this equality holds iff every component of M_σ, read as a map on its own darts, has Euler characteristic 2, that is, is planar in the sense of PlanarMaps §1.2: an isolated vertex contributes 1 − 0 + 1 = 2 to the left side, and each other component at most 2.
+- *Simplification.* G has rotation genus at most g iff its simplification G^s has.
+  - Deleting an edge with the same ends as another edge does not raise the total genus (3.5). Deleting such edges until one edge joins each adjacent pair leaves a copy of `Graph.ofSimpleGraph` G^s.
+  - Conversely, add the edges back one at a time. A new edge e′ with the same ends as an edge e = {d, αd} gets its dart at the start of d placed right after d in the rotation, and its dart at the start of αd right before αd. The face through αd now passes through the new dart at that end instead, and αd with the new dart at the start of d forms a new face of degree 2. So F(σ) and e(G) rise by one each, and Γ is unchanged.
+- *Transport.* An isomorphism of loopless multigraphs (`Graph.Iso`), in particular one of simple graphs, carries rotation systems to rotation systems with the same Γ. So rotation genus at most g is invariant, and monotone in g.
 
 Locator: written here, on the carrier of PlanarMaps. The genus of a map is PlanarMaps §1.2.
 
-*Needs:* 3.5; PlanarMaps §§1.1 and 1.2; Mathlib `SimpleGraph.Dart`, `SimpleGraph.Dart.symm`, `Equiv.Perm.SameCycle`, `SimpleGraph.ConnectedComponent`; Tau Ceti `TauCeti.orbitCount`.
+For loopless multigraphs, rotation genus 0 is the planarity of multigraphs of SurfaceTopology Layer 10, which asks for a rotation system whose Euler characteristic, with one face counted for each isolated vertex, is twice the number of components. At g = 0, the connected bound of 3.2, the closure of 3.3 and the excluded K₅ of 3.4 are the forms here of its planar edge bound for connected graphs, its closure of planarity under minors (for its own definition of minors) and its non-planarity of K₅. This is a comparison only, and no statement here rests on that roadmap.
+
+*Needs:* 3.5; PlanarMaps §§1.1 and 1.2; GraphConnectivityAndFlows §1.1 (`Graph.componentCount`, `Graph.Iso`); Mathlib `Graph.Inc`, `Graph.ofSimpleGraph`, `SimpleGraph.Dart`, `SimpleGraph.Dart.symm`, `Equiv.Perm.SameCycle`; Tau Ceti `TauCeti.orbitCount`.
 
 **Checks.**
 
@@ -305,6 +320,7 @@ Locator: written here, on the carrier of PlanarMaps. The genus of a map is Plana
 - *Isolated vertices.* The edgeless graph on n vertices has F = n and Γ = 0. Counting only the cycles of σα would give 2Γ = n.
 - *One cycle per vertex.* On the star K_(1,3), the identity permutation of the darts keeps start vertices but is not a rotation system: it would give 2c − n + e − F = 2 − 4 + 3 − 3 = −2. Each of the two rotation systems has one face and Γ = 0.
 - *One edge.* K₂ has one rotation system, the identity, with one face: 2 − 2 + 1 − 1 = 0.
+- *Parallel edges.* Join two vertices by three edges. Of the four rotation systems, the two with the same cyclic order of the edges at both ends have one face and 2Γ = 2 − 2 + 3 − 1 = 2; the two with opposite orders have three faces and Γ = 0 (computed). So Γ(σ) is not determined by the simplification K₂, whose one rotation system has Γ = 0, while the rotation genus, 0, agrees with that of K₂.
 
 ### 3.2 Euler's edge bound
 
@@ -361,7 +377,7 @@ Locator: written here.
 
 Prove:
 
-- *Sparsity.* If G^s has rotation genus at most g, then G is (3, 2g)-minor-sparse: every quotient is a minor (1.2), with rotation genus at most g (3.3) and at most 3(|S| + 2g) edges (3.2).
+- *Sparsity.* If G^s has rotation genus at most g, then G is (3, 2g)-minor-sparse: every quotient is a minor (1.2), with rotation genus at most g (3.3) and at most 3(|S| + 2g) edges (3.2). By the simplification item of 3.1, G^s has rotation genus at most g exactly when G has, so the same holds for every multigraph of rotation genus at most g.
 - *Excluded complete minors.* Such a G has no K_h minor for h ≥ 3 with (h − 3)(h − 4) > 12g, in particular for h = 5 + ⌊√(12g)⌋.
   - A K_h minor would give rotation genus at most g to K_h, and the connected bound of 3.2 would give h(h − 1)/2 ≤ 3h − 6 + 6g.
   - For h = 5 + ⌊√(12g)⌋, (h − 3)(h − 4) > (⌊√(12g)⌋ + 1)² > 12g.
@@ -369,7 +385,7 @@ Prove:
 
 Locator: written here.
 
-*Needs:* 1.2, 3.2, 3.3.
+*Needs:* 1.2, 3.1, 3.2, 3.3.
 
 **Checks.**
 
@@ -433,7 +449,7 @@ K₄, K₅ and K₃,₃ with their genus distributions; edgeless graphs, stars a
 
 ### Dependencies
 
-3.1 uses 3.5, PlanarMaps §§1.1 and 1.2, Mathlib's darts and Tau Ceti's orbit count. 3.2 uses 3.1 and PlanarMaps §1.1. 3.3 uses 3.1, 3.5 and LaplacianSpectraAndSpanningTrees §11.3. 3.4 uses 1.2, 3.2 and 3.3. 3.5 uses PlanarMaps §§1.1 and 1.2 and Tau Ceti's transposition lemmas.
+3.1 uses 3.5, PlanarMaps §§1.1 and 1.2, GraphConnectivityAndFlows §1.1, Mathlib's incidences and darts and Tau Ceti's orbit count. 3.2 uses 3.1 and PlanarMaps §1.1. 3.3 uses 3.1, 3.5 and LaplacianSpectraAndSpanningTrees §11.3. 3.4 uses 1.2, 3.1, 3.2 and 3.3. 3.5 uses PlanarMaps §§1.1 and 1.2 and Tau Ceti's transposition lemmas.
 
 ## Layer 4: Balanced separators
 
@@ -480,7 +496,7 @@ Prove:
 - *(a) Vertex to edge.* Let X be a w-balanced vertex separator with w(x) ≤ W/2 for every x ∈ X. The non-loop edges with an end in X form a w-balanced edge separator with at most Σ_(x∈X) deg(x) edges. With degrees at most Δ, that is at most Δ|X| edges. The components of G − F are the singletons {x} for x ∈ X and subsets of X-flaps.
 - *(b) Edge to vertex.* Let F be a w-balanced edge separator and X ⊆ V(G) a set meeting an end of every non-loop edge of F. Then X is a w-balanced vertex separator. In particular some w-balanced vertex separator has at most |F| vertices.
 - *(c) Separations.* Suppose every X-flap weighs at most 2W/3. Then there is a separation (A, B) with A ∩ B = X and w(A ∖ B), w(B ∖ A) ≤ 2W/3.
-  - Take a single flap of weight at least W/3 if there is one. Otherwise add flaps until their total reaches W/3.
+  - Take a single flap of weight at least W/3 if there is one. Otherwise add flaps until their total reaches W/3 or all flaps have been used; in the second case all flaps lie on one side and none on the other.
   - Conversely, if a separation (A, B) has w(A ∖ B), w(B ∖ A) ≤ 2W/3, every (A ∩ B)-flap weighs at most 2W/3.
 
 Locator: (c) is the remark after [AST] Theorem 1.2. (a) and (b) are written here; compare the introduction of [JLS] (p. 1).
@@ -697,16 +713,20 @@ Define, for a finite simple graph G:
 - A *graph-partition* of G is a finite set 𝒫 of nonempty, pairwise disjoint sets covering V(G), with a simple graph H on 𝒫 in which two distinct parts are adjacent whenever an edge of G joins them. H may have further edges.
 - It is a *(k, p)-partition*, for natural k and real p, when H has treewidth at most k and every part has at most p vertices.
 - It is *rooted* at a clique {X₁, …, X_h} of H.
+- For a simple graph H on a finite type and a natural number q, H ⊠ K_q is the strong product `strongProd` of LovaszThetaFunction §3.1 of H with K_q = `completeGraph (Fin q)`, a graph on V(H) × `Fin` q. Since any two vertices of K_q are equal or adjacent, distinct pairs (x, i) and (y, j) are adjacent in it exactly when x = y or x is adjacent to y in H.
 
 Prove:
 
 - *Blow-up.* A graph with a (k, p)-partition has a tree decomposition with bags of at most (k + 1)⌊p⌋ vertices: replace each bag of H by the union of its parts.
 - *Gluing.* Suppose V(G) = V₁ ∪ V₂, every edge of G lies in G[V₁] or in G[V₂], and V₁ ∩ V₂ is the union of parts X₁, …, X_h. Let G[V₁] and G[V₂] have (k, p)-partitions H₁ and H₂, both rooted at {X₁, …, X_h} and with no other common part. Then the union of H₁ and H₂ is a (k, p)-partition of G rooted at {X₁, …, X_h}, by 6.1(iii).
 - *Adding a part.* Let X ⊆ V(G) be nonempty with |X| ≤ p, and let H be a (k, p)-partition of G[V(G) ∖ X] rooted at {X₁, …, X_h}, with h ≤ k. Suppose no edge of G joins X to a vertex outside X ∪ X₁ ∪ … ∪ X_h. Then the parts of H together with X, with X adjacent to X₁, …, X_h, form a (k, p)-partition of G rooted at {X₁, …, X_h, X}, by 6.1(iv).
+- *Strong products.* G has a (k, p)-partition iff, for some simple graph H on a finite type with treewidth at most k, G is isomorphic to a subgraph of H ⊠ K_⌊p⌋ (Mathlib `SimpleGraph.IsContained`).
+  - Given the partition, send the vertices of each part X injectively into {X} × `Fin` ⌊p⌋, which is possible because |X| ≤ p. An edge inside a part goes to two pairs with the same first coordinate, and an edge between parts to pairs whose parts are adjacent in H.
+  - Conversely, the nonempty fibres of the first coordinate are the parts, with the graph that H induces on the vertices they occupy, of treewidth at most k (6.1). A fibre has at most ⌊p⌋ vertices, which is at most p when p ≥ 0. When p < 0, ⌊p⌋ = 0 and G has no vertex, as on the other side.
 
-Locator: [JLS] §2 (p. 4). Its reformulation through the strong product with a complete graph is not stated.
+Locator: [JLS] §2 (p. 4), with the observation there that a graph with a (k, p)-partition is isomorphic to a subgraph of H ⊠ K_⌊p⌋; the strong product is defined after [JLS] Theorem 2 (p. 2).
 
-*Needs:* 6.1.
+*Needs:* 6.1; LovaszThetaFunction §3.1 (`strongProd`); Mathlib `SimpleGraph.IsContained`, `completeGraph`.
 
 **Checks.**
 
@@ -714,6 +734,7 @@ Locator: [JLS] §2 (p. 4). Its reformulation through the strong product with a c
 - *One part.* For n ≥ 1, the partition with the single part V(G) is a (0, n)-partition, and the blow-up gives one bag of n vertices. For n = 0 that part would be empty: the empty graph has the empty partition, with H on no parts, a (0, 0)-partition.
 - *The new part is nonempty.* Take G = K₁ with its one-part (1, 1)-partition, h = 1 and X = ∅. Every condition on X except nonemptiness holds, but adding X would make ∅ a part. With X a new isolated vertex instead, G becomes K₁ plus that vertex, and the two singleton parts, adjacent in H, form a (1, 1)-partition.
 - *Extra edges are needed.* The complete graph on the parts is always a graph-partition. The extra edges are what allow a rooted clique of parts that no edge of G joins.
+- *Strong, not Cartesian.* K₄ with the parts {a, b} and {c, d} and H = K₂ is a (1, 2)-partition, and K₄ is K₂ ⊠ K₂ (checked in LovaszThetaFunction §3.1), as the strong-products item requires. Reading the product as the Cartesian product would reject every such H: for a forest H, the Cartesian product of H with K₂ has no triangle, so it contains no K₄.
 
 ### Examples
 
@@ -721,7 +742,7 @@ Complete graphs and the third condition; paths and trees, where balanced bags ar
 
 ### Dependencies
 
-6.1 uses Mathlib's trees and complete graphs. 6.2 uses 4.1 and 6.1. 6.3 uses 6.1.
+6.1 uses Mathlib's trees and complete graphs. 6.2 uses 4.1 and 6.1. 6.3 uses 6.1, LovaszThetaFunction §3.1 and Mathlib's containment of graphs.
 
 ## Layer 7: Edge separators at bounded degree
 
@@ -772,7 +793,7 @@ Locator: [JLS] Lemma 7 (p. 5) and its proof (p. 5). The lemma is stated there fo
 Let t ≥ 3 and Δ, m ≥ 1 be natural numbers, and put p = √((t − 3)Δm) + Δ. Prove:
 
 - *(a) [JLS] Lemma 8.* Let G be a connected simple graph without a K_t minor, with maximum degree at most Δ and m edges. Let C be a nonempty proper subset of V(G). Let E₁, …, E_h (h ≥ 1) be disjoint nonempty sets of edges outside G[C], with |E_i| ≤ p. Let U₁, …, U_h be a covey in G − C such that every neighbour of C lies in some U_i, and every edge between C and U_i lies in E_i. Then the line graph induced on the edges of G[C] together with E₁ ∪ … ∪ E_h has a (t − 2, p)-partition rooted at {E₁, …, E_h}.
-- *(b) [JLS] Theorem 2, partition form.* For t ≥ 3, the line graph of every simple graph without a K_t minor, with maximum degree at most Δ and m edges, has a (t − 2, p)-partition.
+- *(b) [JLS] Theorem 2.* For t ≥ 3, the line graph of every simple graph without a K_t minor, with maximum degree at most Δ and m edges, has a (t − 2, p)-partition. Equivalently (6.3), it is isomorphic to a subgraph of H ⊠ K_⌊p⌋ for some simple graph H of treewidth at most t − 2, the form in which [JLS] states the theorem.
 - *(c) [JLS] Theorem 3.* Its line graph has a tree decomposition with bags of at most (t − 1)⌊p⌋ edges.
 
 Route for (a): induction on 2|C| + h. The covey gives h ≤ t − 1.
@@ -786,7 +807,7 @@ Route for (a): induction on 2|C| + h. The covey gives h ≤ t − 1.
 
 Route for (b) and (c):
 
-- (b): in each component with an edge, take a vertex x and apply (a) with C the other vertices, E₁ the edges at x and U₁ = {x}. Then glue over components.
+- (b): in each component with an edge, take a vertex x and apply (a) with C the other vertices, E₁ the edges at x and U₁ = {x}. Then glue over components. The product form is the strong-product item of 6.3.
 - (c) is the blow-up of 6.3.
 
 Locator: [JLS] Lemma 8 (p. 5) with its proof (pp. 5–7); Theorems 2 and 3 (p. 2) with their proofs (pp. 7–8).
@@ -797,6 +818,7 @@ Locator: [JLS] Lemma 8 (p. 5) with its proof (pp. 5–7); Theorems 2 and 3 (p. 2
 
 - *t = 3.* A graph without a K₃ minor is a forest, and p = Δ. The line graph of a star K_(1,Δ) is K_Δ, a single part of Δ ≤ p edges.
 - *The reading of p.* Δ lies outside the square root: the new part E_(h+1) has at most Δ(√((h − 1)m/Δ) + 1) = √((h − 1)Δm) + Δ edges.
+- *The product form on a star.* For K_(1,3), t = 3 and Δ = m = 3 give p = 3. Its line graph K₃ is K₁ ⊠ K₃ itself, with H = K₁ of treewidth 0 ≤ 1.
 
 ### 7.4 The edge separator theorem
 
@@ -812,7 +834,7 @@ Route:
 - A single-vertex component weighs at most W/2 by hypothesis.
 - Scaling (4.1) removes [JLS]'s normalization W = 1.
 
-Locator: [JLS] Theorem 1 (p. 2) and its proof (p. 8).
+Locator: [JLS] Theorem 1 (p. 2) and its proof (p. 8). The route, with those of 7.2 and 7.3 on which it rests, is an outline of the proof in [JLS].
 
 *Needs:* 4.1, 6.1, 6.2, 7.3.
 
@@ -829,16 +851,22 @@ Prove, with h = 5 + ⌊√(12g)⌋:
 - *(b) Edge separators.* If moreover its degrees are at most Δ and w(v) ≤ W/2 for every vertex, it has a balanced edge separator of at most Δ·h^(3/2)·n^(1/2) edges (7.1).
 - *(c) Simple graphs.* A simple graph satisfying (b) also has one of at most (h − 1)⌊√((h − 3)·3(n + 2g)·Δ) + Δ⌋ edges, by 7.4 with m ≤ 3(n + 2g) (3.2).
 - *(d) Rotation genus 0.* The bounds are 5^(3/2)·n^(1/2) vertices, Δ·5^(3/2)·n^(1/2) edges, and, for simple graphs, 4⌊√(6nΔ) + Δ⌋ edges.
-- *(e) Isoperimetric constant.* For t ≥ 3 and a simple graph on n ≥ 2 vertices without a K_t minor, with maximum degree at most Δ, i(G) ≤ 3(t − 1)⌊√((t − 3)e(G)Δ) + Δ⌋/n. This follows from 7.4 with the uniform weight and 4.3.
+- *(e) Isoperimetric constant.* For t ≥ 3 and a simple graph G on n ≥ 2 vertices without a K_t minor, with maximum degree at most Δ,
+  `i(G) ≤ 3(t − 1)⌊√((t − 3)e(G)Δ) + Δ⌋/n ≤ 3(t − 1)(Δ√((t − 3)n/2) + Δ)/n`.
+  For fixed t and Δ the right side tends to 0 as n tends to infinity.
+  - The first inequality follows from 7.4 with the uniform weight and 4.3.
+  - The second follows from e(G) ≤ Δn/2 (`SimpleGraph.sum_degrees_eq_twice_card_edges`) and ⌊x⌋ ≤ x for x ≥ 0 (`Nat.floor_le`).
+  - The right side is 3(t − 1)Δ(√((t − 3)/2)·n^(−1/2) + 1/n), and n^(−1/2) and 1/n tend to 0 (`Real.tendsto_sqrt_atTop`, `tendsto_inv_atTop_zero`, `tendsto_one_div_atTop_nhds_zero_nat`).
 
 Locator: written here. (e) is the explicit form of [JLS] Corollary 4 (p. 3).
 
-*Needs:* 3.2, 3.4, 4.3, 5.3, 7.1, 7.4.
+*Needs:* 3.2, 3.4, 4.3, 5.3, 7.1, 7.4; Mathlib `SimpleGraph.sum_degrees_eq_twice_card_edges`, `Nat.floor_le`, `Real.tendsto_sqrt_atTop`, `tendsto_inv_atTop_zero`, `tendsto_one_div_atTop_nhds_zero_nat`.
 
 **Checks.**
 
 - *K₄, rotation genus 0.* With n = 4 and Δ = 3, the simple-graph bound is 4⌊√72 + 3⌋ = 44 edges. Under the uniform weight the least balanced edge separator has 4 edges (4.3); under the weight 1, 1, 1, 0 it has 5, since the three heavy vertices must lie in three components. The vertex bound 5^(3/2)·2 = 22.4 exceeds 2, the least balanced vertex separator under the uniform weight.
-- *(e) on K₄ (t = 5).* The bound is 3·4·⌊√(2·6·3) + 3⌋/4 = 27, against i(K₄) = 2.
+- *(e) on K₄ (t = 5).* The bound is 3·4·⌊√(2·6·3) + 3⌋/4 = 27, against i(K₄) = 2. The degree-only bound is 3·4·(3√(2·4/2) + 3)/4 = 27 too.
+- *(e) tends to 0.* For t = 3 and Δ = 2 the degree-only bound is 12/n: 3 at n = 4 and 0.12 at n = 100. The path on 100 vertices has i = 1/50 = 0.02.
 
 ### Examples
 
@@ -846,7 +874,7 @@ Stars against the factor Δ; forests at t = 3; the reading of p; K₄ against th
 
 ### Dependencies
 
-7.1 uses 4.2 and 5.3. 7.2 uses 5.1. 7.3 uses 1.2, 6.1, 6.3 and 7.2. 7.4 uses 4.1, 6.1, 6.2 and 7.3. 7.5 uses 3.2, 3.4, 4.3, 5.3, 7.1 and 7.4.
+7.1 uses 4.2 and 5.3. 7.2 uses 5.1. 7.3 uses 1.2, 6.1, 6.3 and 7.2. 7.4 uses 4.1, 6.1, 6.2 and 7.3. 7.5 uses 3.2, 3.4, 4.3, 5.3, 7.1, 7.4 and Mathlib's degree sum, floor and limits.
 
 ## Layer 8: Merging rounds
 
@@ -1049,6 +1077,7 @@ Let 𝒢 be a class of finite multigraphs closed under induced subgraphs, and β
 - *(a) Weighted vertex form.* Suppose every G′ ∈ 𝒢 on s vertices has, for every weight, a balanced vertex separator of at most β√s + γ vertices. Let G ∈ 𝒢 have n vertices, w be a weight and ε > 0. Then some X with |X| ≤ (2 + √2)β·√(n/ε) + 2γ/ε leaves only X-flaps of weight at most εW.
 - *(b) Weighted edge form.* Suppose every G′ ∈ 𝒢 on s vertices has a balanced edge separator of at most β√s + γ edges, for every weight w′ with w′(v) ≤ w′(V(G′))/2 at every vertex. Let G ∈ 𝒢, ε > 0, and w a weight with w(v) ≤ εW at every vertex. Then some F with |F| ≤ (2 + √2)β·√(n/ε) + 2γ/ε leaves only components of weight at most εW.
 - *(c) Size form.* Let r > 0. Suppose every connected G′ ∈ 𝒢 with s > r vertices has a set of at most β√s + γ vertices, or edges, whose deletion leaves components of at most s/2 vertices. Then every G ∈ 𝒢 with n vertices has a set of at most (2 + √2)β·n/√r + 2γ·n/r vertices, or edges, whose deletion leaves components of at most r vertices.
+- *(d) The size form with r ≥ 1.* Let r ≥ 1. Suppose every connected G′ ∈ 𝒢 with s > r vertices has a set of at most β√s + γ edges whose deletion leaves components of at most s/2 vertices. Then every G ∈ 𝒢 with n vertices has a set of at most (2 + 2√2)β·n/√r + 2γ·n/r edges whose deletion leaves components of at most r vertices. The same holds with sets of vertices in place of sets of edges.
 
 Route: delete nothing to begin with. While some component D is too heavy, or too large, apply the hypothesis to G[D] ∈ 𝒢 and delete its separator.
 
@@ -1057,6 +1086,7 @@ Route: delete nothing to begin with. While some component D is too heavy, or too
   - The component of v keeps weight w(v) ≤ εW and is never split again.
   - The other components weigh less than w(D)/2.
 - *In (c),* only connected members are needed, because the split components are connected.
+- *(d)* follows from (c), since 2 + √2 ≤ 2 + 2√2 and β·n/√r ≥ 0.
 
 Locator: written here. Compare [AST] Proposition 4.1, which states the weighted vertex form for an excluded minor with an O-bound and no written proof.
 
@@ -1065,16 +1095,17 @@ Locator: written here. Compare [AST] Proposition 4.1, which states the weighted 
 **Checks.**
 
 - *Large r.* If r ≥ n in (c), nothing is deleted.
-- *The constant.* The constant 2 + √2 = 3.414 improves 2 + 2√2 = 4.828, which the dyadic count without Cauchy–Schwarz gives. The weaker bound remains true.
+- *The constant.* The constant 2 + √2 = 3.414 improves 2 + 2√2 = 4.828, which the dyadic count without Cauchy–Schwarz gives. The weaker bound is (d).
 - *(b) needs w(v) ≤ εW.* Take one vertex of weight 1 and the others of weight 0, with ε < 1. Every component containing that vertex weighs 1 > ε.
 
 ### 10.3 Instances
 
 Prove:
 
-- *Excluded minor.* The multigraphs without a K_h minor (h ≥ 1) satisfy the hypothesis of 10.2(a) with β = h^(3/2) and γ = 0 (5.3), and of the vertex form of 10.2(c) through the uniform weight. They are closed under induced subgraphs, since a subgraph's minors are minors (LaplacianSpectraAndSpanningTrees §11.3).
+- *Excluded minor.* The multigraphs without a K_h minor (h ≥ 1) satisfy the hypothesis of 10.2(a) with β = h^(3/2) and γ = 0 (5.3), and of the vertex forms of 10.2(c) and (d) through the uniform weight. They are closed under induced subgraphs, since a subgraph's minors are minors (LaplacianSpectraAndSpanningTrees §11.3).
 - *Bounded degree.* With degrees at most Δ, they satisfy the hypothesis of 10.2(b) with β = Δ·h^(3/2) and γ = 0 (7.1).
 - *Simple graphs.* For h ≥ 3 they satisfy it with β = (h − 1)Δ·√((h − 3)/2) and γ = (h − 1)Δ, by 7.4 with m ≤ Δs/2.
+- *Size forms.* Through the uniform weight, which is admissible on members with at least two vertices, the hypothesis of 10.2(b) gives that of the edge forms of 10.2(c) for r ≥ 1 and of 10.2(d), with the same β and γ.
 - *Rotation genus.* Multigraphs of rotation genus at most g are instances with h = 5 + ⌊√(12g)⌋ (3.4), and h = 5 for rotation genus 0.
 
 Locator: written here.
@@ -1083,7 +1114,7 @@ Locator: written here.
 
 **Checks.**
 
-- *Rotation genus 0, degrees at most 4, edge size form.* β = 4·5^(3/2) = 44.72, so at most (2 + √2)β·n/√r = 152.69·n/√r edges are deleted. The constant 2 + 2√2 would give 215.93·n/√r (computed).
+- *Rotation genus 0, degrees at most 4, edge size form.* β = 4·5^(3/2) = 44.72, so at most (2 + √2)β·n/√r = 152.69·n/√r edges are deleted. The constant 2 + 2√2 of 10.2(d) gives 215.93·n/√r (computed).
 - *Polynomial pieces.* Pieces have at most r vertices for O(n/√r) deleted edges, against the astronomical K of 9.3.
 
 ### Examples
@@ -1108,7 +1139,7 @@ This roadmap owns:
 
 - connected families, labelled partitions and minor-sparsity, with the minor form, operations and examples (Layer 1);
 - the density of graphs without a complete minor: Mader's bound and the order t√(ln t) (Layer 2);
-- rotation systems of simple graphs and rotation genus, read on PlanarMaps' combinatorial maps, with Euler's edge bound and closure under minors (Layer 3);
+- rotation systems of loopless multigraphs, with simple graphs as a special case, and rotation genus, read on PlanarMaps' combinatorial maps, with the comparison of rotation genus 0 with planarity by plane maps, Euler's edge bound and closure under minors (Layer 3);
 - the total genus of a combinatorial map and the deletion and contraction of an edge, for maps of any genus (3.5);
 - balanced vertex and edge separators relative to weights, separations, the weighted centroid of a tree, and the passages between them (Layer 4);
 - havens, coveys and the separator theorem for graphs excluding a minor (Layer 5);
@@ -1125,6 +1156,7 @@ Stated elsewhere and used here, not restated:
 - GraphConnectivityAndFlows Conventions 2 and §§1.1–1.2: multigraphs, components, isomorphisms, unions, edge cuts and deletion of edges. Its separators between terminals are a different notion and are not used.
 - PlanarMaps §§1.1–1.2: combinatorial maps, faces, Euler characteristic and genus.
 - ExpanderGraphs §1.1: the isoperimetric constant.
+- LovaszThetaFunction §3.1: the strong product of simple graphs.
 
 Not in this roadmap:
 
@@ -1133,9 +1165,9 @@ Not in this roadmap:
 - separator bounds with a better dependence on h or g, such as the bound of order √(gn) that [AST] §1 attributes to Gilbert, Hutchinson and Tarjan;
 - the Lipton–Tarjan bound 2√2·n^(1/2) for planar graphs, [AST] Theorem 1.1, which [AST] cites without proof (here rotation genus 0 gives 5^(3/2)·n^(1/2) through 5.3);
 - drawings in surfaces, the comparison of rotation genus with the genus of drawings, and the Kuratowski–Wagner theorem;
-- further treewidth theory: minor monotonicity of treewidth, brambles and duality, grid minors, and strong products.
+- further treewidth theory: minor monotonicity of treewidth, brambles and duality, grid minors, and strong products other than the products H ⊠ K_q of 6.3.
 
-The last two are natural Part IIs. Rotation systems of multigraphs belong to a roadmap of surface topology; the comparison of its rotation systems with those of 3.1 belongs in a Part II.
+The last two are natural Part IIs. The comparison of rotation genus with the genus of drawings belongs to a roadmap of surface topology.
 
 *Comparison with the collection.* OAI26lib states, for port maps (multigraphs of degree at most 4):
 
@@ -1149,16 +1181,16 @@ Here the constants are general, the partitions are labelled with possibly empty 
 
 ### From Mathlib
 
-- `Mathlib/Combinatorics/Graph/Basic.lean`, `Mathlib/Combinatorics/Graph/Delete.lean` and `Mathlib/Combinatorics/Graph/Simple.lean`: `Graph`, `Graph.induce`, `Graph.deleteVerts`, `Graph.deleteEdges`, `Graph.toSimpleGraph`, `Graph.ofSimpleGraph`, `Graph.toSimpleGraphOfSimpleGraphIso` (the simplification of `Graph.ofSimpleGraph H` is isomorphic to H), `Graph.Compatible.of_disjoint_edgeSet` (multigraphs with disjoint edge sets are compatible); used in 1.1–1.3 and 4.1.
+- `Mathlib/Combinatorics/Graph/Basic.lean`, `Mathlib/Combinatorics/Graph/Delete.lean` and `Mathlib/Combinatorics/Graph/Simple.lean`: `Graph`, `Graph.induce`, `Graph.deleteVerts`, `Graph.deleteEdges`, `Graph.toSimpleGraph`, `Graph.ofSimpleGraph`, `Graph.toSimpleGraphOfSimpleGraphIso` (the simplification of `Graph.ofSimpleGraph H` is isomorphic to H), `Graph.Compatible.of_disjoint_edgeSet` (multigraphs with disjoint edge sets are compatible), `Graph.Inc` (an edge and one of its ends, the darts of 3.1); used in 1.1–1.3, 3.1 and 4.1.
 - `Mathlib/Combinatorics/Graph/Connected/EdgeCut.lean`: `Graph.edgeCut` (the edges with one end in S and the other outside); used in 8.1.
-- Simple graphs: `SimpleGraph.Dart`, `SimpleGraph.Dart.symm` (3.1); `SimpleGraph.IsTree`, `SimpleGraph.induce` (2.1, 4.1, 6.1); `SimpleGraph.IsAcyclic.ncard_edgeSet_add_one_le_card` (an acyclic graph on a finite nonempty type has fewer edges than vertices; 1.4, 2.1); `SimpleGraph.cycleGraph`, `completeGraph` (1.2, 1.4, 6.1); `SimpleGraph.ConnectedComponent` (3.1); `SimpleGraph.lineGraph` (7.2, 7.3); `SimpleGraph.edist`, `SimpleGraph.edist_eq_top_of_not_reachable` (unreachable pairs have extended distance ∞), `SimpleGraph.exists_walk_of_edist_eq_coe` (a finite extended distance is the length of a walk), `SimpleGraph.Walk` (5.1).
+- Simple graphs: `SimpleGraph.Dart`, `SimpleGraph.Dart.symm` (3.1); `SimpleGraph.IsTree`, `SimpleGraph.induce` (2.1, 4.1, 6.1); `SimpleGraph.IsAcyclic.ncard_edgeSet_add_one_le_card` (an acyclic graph on a finite nonempty type has fewer edges than vertices; 1.4, 2.1); `SimpleGraph.cycleGraph`, `completeGraph` (1.2, 1.4, 6.1, 6.3); `SimpleGraph.IsContained` (G is isomorphic to a subgraph of H; 6.3); `SimpleGraph.sum_degrees_eq_twice_card_edges` (7.5); `SimpleGraph.lineGraph` (7.2, 7.3); `SimpleGraph.edist`, `SimpleGraph.edist_eq_top_of_not_reachable` (unreachable pairs have extended distance ∞), `SimpleGraph.exists_walk_of_edist_eq_coe` (a finite extended distance is the length of a walk), `SimpleGraph.Walk` (5.1).
 - `Mathlib/GroupTheory/Perm/Cycle/Basic.lean`: `Equiv.Perm.SameCycle`; used in 3.1.
 - Probability, for 2.2:
   - `ProbabilityTheory.uniformOn` and `ProbabilityTheory.iIndepFun_pi` (the coordinates of a product measure are independent);
   - `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc` and `ProbabilityTheory.measure_sum_ge_le_of_iIndepFun` (Hoeffding's inequality);
   - `MeasureTheory.mul_meas_ge_le_integral_of_nonneg` (Markov's inequality);
   - `MeasureTheory.measure_biUnion_finset_le` (the union bound).
-- Real analysis: `Real.one_sub_le_exp_neg` (1 − x ≤ e^(−x); 2.2, 9.2); `Real.exp_neg_one_lt_half` (e^(−1) < 1/2; 9.2); `Real.sum_sqrt_mul_sqrt_le` (Cauchy–Schwarz for square roots; 10.1).
+- Real analysis: `Real.one_sub_le_exp_neg` (1 − x ≤ e^(−x); 2.2, 9.2); `Real.exp_neg_one_lt_half` (e^(−1) < 1/2; 9.2); `Real.sum_sqrt_mul_sqrt_le` (Cauchy–Schwarz for square roots; 10.1); `Nat.floor_le` (⌊x⌋ ≤ x for x ≥ 0), `Real.tendsto_sqrt_atTop`, `tendsto_inv_atTop_zero` and `tendsto_one_div_atTop_nhds_zero_nat` (the limits of √x, 1/x and 1/n; 7.5).
 
 ### From Tau Ceti
 
@@ -1173,12 +1205,12 @@ Here the constants are general, the partitions are labelled with possibly empty 
 
 ### From TauCetiRoadmap.LaplacianSpectraAndSpanningTrees
 
-- §11.3: `MinorModel G H` (pairwise disjoint connected branch sets, joined by an edge wherever H has one), `IsMinor`, `IsMinor.of_injective`, `IsMinor.trans`; minors in steps (deleting an edge, deleting an isolated vertex, contracting an edge); K₃ is a minor iff there is a cycle. Used in 1.2, 1.4, 2.1, 3.3, 5.3 and 10.3.
+- §11.3: `MinorModel G H` (pairwise disjoint connected branch sets, joined by an edge wherever H has one), `IsMinor`, `IsMinor.of_injective`, `IsMinor.trans`; minors in steps (deleting an edge, deleting an isolated vertex, contracting an edge); K₃ is a minor iff there is a cycle. Used in 1.2, 1.4, 2.1, 2.2, 3.3, 5.3 and 10.3.
 
 ### From TauCetiRoadmap.GraphConnectivityAndFlows
 
 - Conventions 2: multigraphs as Mathlib's `Graph`, their finiteness and `Graph.toSimpleGraph`; used throughout.
-- §1.1: components and `Graph.componentCount`, isomorphisms `Graph.Iso`, the union `Graph.Compatible.union`, and the correspondence of reachability with the simplification; used in 1.1, 1.3 and 4.1.
+- §1.1: components and `Graph.componentCount`, isomorphisms `Graph.Iso`, the union `Graph.Compatible.union`, and the correspondence of reachability with the simplification; used in 1.1, 1.3, 3.1 and 4.1.
 - §1.2: edge cuts and deletion of edges; used in 4.1.
 
 ### From TauCetiRoadmap.PlanarMaps
@@ -1189,6 +1221,10 @@ Here the constants are general, the partitions are labelled with possibly empty 
 ### From TauCetiRoadmap.ExpanderGraphs
 
 - §1.1: the isoperimetric constant `SimpleGraph.isoperimetricConstant` and its bound by any admissible set; used in 4.3 and 7.5.
+
+### From TauCetiRoadmap.LovaszThetaFunction
+
+- §3.1: `strongProd`, the strong product of simple graphs, in which distinct pairs are adjacent when each coordinate is equal or adjacent; used with a complete second factor in 6.3.
 
 ## References
 
