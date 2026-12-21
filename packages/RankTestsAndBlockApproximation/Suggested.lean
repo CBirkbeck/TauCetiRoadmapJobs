@@ -29,21 +29,23 @@ Stated here:
 * rank cannot read messages through approximable letters (README 6.3, `not_forall_readsWith`);
 * there is no tester with light letters (README 7.3, `not_isTester`);
 * the detector exclusion over an algebraically closed field (README 8.7(a),
-  `not_works_of_isAlgClosed`), over any field whose algebraic closure has the recipe exclusion
-  (README 8.7(b), `exists_forall_not_works`), and over fields of characteristic `0` or whose
-  algebraic closure carries a Euclidean price system (README 8.7(c),
-  `exists_forall_not_works_of_charZero_or`).
+  `not_works_of_isAlgClosed`) and over any field whose algebraic closure has the recipe exclusion
+  (README 8.7(b), `exists_forall_not_works`). Its form over fields of characteristic `0` or whose
+  algebraic closure carries a Euclidean price system (README 8.7(c)) is not restated: it is
+  README 8.7(b) with README 6.2(a) and 6.2(c).
 
 Every headline theorem of the README is statable at the pins. Tuples are bundled
 finite-dimensional vector spaces with one endomorphism per letter; a repertoire is a family of
 tuples indexed by `Fin m`; the extra letter `∗` of an alphabet `Λ` is `none : Option Λ`. Price
 systems are those of SpectralPointsOfPlacedTensors, restated here under their names there
 (`IsNonzero`, `label`, `pad`, `IsPrice`, `PriceSystem`), on Tau Ceti's coordinate tensors
-`TauCeti.CoordTensor`. The costs of matrices of README Layers 4 and 5 and the excess bound of README
-6.1(d) are not restated: a cost places the row and column registers of a matrix at sites of the
-plane, the layouts of README 4.2 put several registers at one site, and grouping several legs at
-one site (SpectralPointsOfPlacedTensors 1.1) is in neither library. Their consequence, the recipe
-exclusion under a price system, is stated.
+`TauCeti.CoordTensor`. The costs of matrices of README Layers 4 and 5 and the excess bound of
+README 6.1(d) are steps towards the recipe exclusion and are not restated. A cost places the row
+and column registers of a matrix at sites of the plane; a general layout of README 4.2 may put
+several registers at one site, and grouping several legs at one site
+(SpectralPointsOfPlacedTensors §1.1) is in neither library, while the excess of README 5.1, on
+which README 5.4 and 6.1(d) rest, puts its four registers one at each of four distinct points.
+Their consequence, the recipe exclusion under a price system, is stated.
 -/
 
 @[expose] public section
@@ -249,7 +251,7 @@ nonzero. -/
 def IsNonzero (T : CoordTensor K ι) : Prop :=
   ∃ x, T.coeff x ≠ 0
 
-/-- SpectralPointsOfPlacedTensors 1.2: the label `Δ_S(q)`, of dimension `q` at the parties of `S` and
+/-- SpectralPointsOfPlacedTensors §1.2: the label `Δ_S(q)`, of dimension `q` at the parties of `S` and
 `1` elsewhere, with coordinate `1` where the indices at the parties of `S` agree and `0` elsewhere.
 -/
 def label [DecidableEq ι] (S : Finset ι) (q : ℕ) : CoordTensor K ι where
@@ -262,7 +264,7 @@ section Sites
 
 variable {K : Type*} {X : Type*} [DecidableEq X]
 
-/-- SpectralPointsOfPlacedTensors 1.1: padding a tensor on a finite set `S` of sites to a larger
+/-- SpectralPointsOfPlacedTensors §1.1: padding a tensor on a finite set `S` of sites to a larger
 finite set `S'`, the new sites getting dimension `1`; it uses no structure on the coefficients. -/
 def pad {S S' : Finset X} (h : S ⊆ S') (T : CoordTensor K S) : CoordTensor K S' where
   dim s := if hs : (s : X) ∈ S then T.dim ⟨s, hs⟩ else 1
@@ -272,7 +274,7 @@ end Sites
 
 variable {K : Type*} [Field K] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- SpectralPointsOfPlacedTensors 4.1: a price on the parties `ι`, monotone under restriction and
+/-- SpectralPointsOfPlacedTensors §4.1: a price on the parties `ι`, monotone under restriction and
 additive under the Kronecker product on nonzero tensors, with a sum constant `c ≥ 0`. -/
 structure IsPrice (H : CoordTensor K ι → ℝ) : Prop where
   /-- Monotone under restriction on nonzero tensors. -/
@@ -285,7 +287,7 @@ structure IsPrice (H : CoordTensor K ι → ℝ) : Prop where
       IsNonzero (⟨n, f + g⟩ : CoordTensor K ι) →
         H ⟨n, f + g⟩ ≤ max (H ⟨n, f⟩) (H ⟨n, g⟩) + c
 
-/-- SpectralPointsOfPlacedTensors 5.1: a price system on a pseudometric space `X` over `K`: a price
+/-- SpectralPointsOfPlacedTensors §5.1: a price system on a pseudometric space `X` over `K`: a price
 on every finite set of at least two points, zero on sets of at most one point and at zero tensors,
 unchanged by padding on nonzero tensors, with the binary wire between distinct points `a`, `b`
 priced at `dist a b`. -/
@@ -372,7 +374,7 @@ theorem RecipeExclusion.of_algebra {K : Type} [Field K] [Algebra k K] (h : Recip
   sorry
 
 /-- README 6.2(c): the recipe exclusion holds over every field of characteristic `0` (through the
-Euclidean price system of ArithmeticTensorPricesPartII 9.3(b) and 6.2(a)). -/
+Euclidean price system of ArithmeticTensorPricesPartII §9.3(b) and README 6.2(a)). -/
 theorem recipeExclusion_of_charZero [CharZero k] : RecipeExclusion k := by
   sorry
 
@@ -617,18 +619,6 @@ theorem not_works_of_isAlgClosed [IsAlgClosed k] (hk : RecipeExclusion k) [Finit
 dimension `d`, detector test over `C` on `Pos q` with `c` columns, sign, vault on a finite `I`, and
 letters on a finite nonempty `M`. -/
 theorem exists_forall_not_works (hk : RecipeExclusion (AlgebraicClosure k)) (q c d K₀ n₀ : ℕ)
-    {δ : ℝ} (hδ : 0 < δ) :
-    ∃ n ≥ n₀, ∀ (C : Type) [CommRing C] [Algebra k C] [FiniteDimensional k C],
-      finrank k C = d → ∀ D : DetectorTest C q, Fintype.card D.Col = c →
-        ∀ (sign : Pos q → ℤ) {R I : Type} [CommRing R] [Algebra k R] [Fintype I]
-          (v : Vault k C R I) {M Λ : Type} [Fintype M] [DecidableEq M] [Nonempty M] [Fintype Λ]
-          (G : ℤ → Matrix M M R) (L : ℤ → Λ → Matrix M M k), ¬ Works D δ K₀ n sign v G L := by
-  sorry
-
-/-- README 8.7(c): the conclusion of 8.7(b) holds over every field of characteristic `0`, and over
-every field whose algebraic closure carries a price system on the Euclidean plane. -/
-theorem exists_forall_not_works_of_charZero_or
-    (hk : CharZero k ∨ HasEuclideanPriceSystem (AlgebraicClosure k)) (q c d K₀ n₀ : ℕ)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ n ≥ n₀, ∀ (C : Type) [CommRing C] [Algebra k C] [FiniteDimensional k C],
       finrank k C = d → ∀ D : DetectorTest C q, Fintype.card D.Col = c →
