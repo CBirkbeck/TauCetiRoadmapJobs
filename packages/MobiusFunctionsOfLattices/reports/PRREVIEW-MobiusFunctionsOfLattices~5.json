@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MobiusFunctionsOfLattices~5",
+  "head": "b831d87db865f0672712db2bdac41091160f38b3",
+  "pr": 6060,
+  "folder": "MobiusFunctionsOfLattices",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 19 changed lines since 4610b53: the previous report had no finding; its corrections C01-C03 are repaired, C04 (unused hypothesis of mu_sign, untouched text) is carried. Checked: TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero opened at the pin and compared with the new sentence of 5.1 and the Scope (chain, pentagon, B2, t = bot computed); the three signed citations of EulerianPosetsAndCdIndex §§1.1-1.2 and the Scope sentence on ExponentialStructuresAndPartitionLattice §1.1 resolved at this head; sampled targets 5.1 and 6.2 fall in the changed passages, their locators unchanged; dependency check 0 problems, section check 0 findings, sign check 0 problems, Suggested.lean elaborates with sorry as the only warning; fingerprint record read (16 editorial, 2 strengthened, as the check reads them); nothing changed outside the pull request's own folders; the description still describes the folder. Rota 1964 locators not readable (paywalled).",
+  "text": "9bafebea0c281665",
+  "supplier_gaps": "add"
+ }
+}
