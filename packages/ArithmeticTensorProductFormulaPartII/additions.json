@@ -1,0 +1,4 @@
+{"additions": [
+  {"slug": "gaussian-scale-mixtures-sfinite", "supplier": "StandardDistributions", "layer": "Layer 11: multivariate t and Gaussian transformations", "id": "11.6", "title": "Gaussian scale mixtures with an s-finite mixing measure"},
+  {"slug": "laplace-gaussian-variance-mixture", "supplier": "StandardDistributions", "layer": "Layer 3: new scalar families", "id": "3.11", "title": "The Laplace law as a Gaussian variance mixture"}
+]}
