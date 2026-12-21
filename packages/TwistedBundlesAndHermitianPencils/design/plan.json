@@ -2,7 +2,7 @@
  "roadmap": "TwistedBundlesAndHermitianPencils",
  "title": "Twisted bundles and hermitian pencils",
  "parent": null,
- "summary": "The l-adic Kummer theory of the cohomological Brauer group H^2(X, G_m) of a scheme (exact limit sequence, strictness, kernel of kappa), curve detection and the eigen-lift on surfaces over algebraically closed fields, injectivity at the generic point of regular schemes, Frobenius germs, the strong property, relative classes, the bound and the exclusion statement over an algebraic closure of F_p, and the deductions: bound => strong (5.1), exclusion => strong in dimension <= 2 (5.2), strong => Tate conjecture for divisors over finite fields (5.3).",
+ "summary": "The l-adic Kummer theory of the cohomological Brauer group H^2(X, G_m) of a scheme (exact limit sequence, strictness, kernel of kappa), curve detection and the eigen-lift on surfaces over algebraically closed fields, Tate-module injectivity at the generic point of regular schemes (the injectivity itself cited from PurityForFlatCohomology), Frobenius germs, the strong property, relative classes, the bound and the exclusion statement over an algebraic closure of F_p, and the deductions: bound => strong (5.1), exclusion => strong in dimension <= 2 (5.2), strong => Tate conjecture for divisors over finite fields (5.3).",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -55,7 +55,7 @@
       {
        "name": "finite field case",
        "kind": "compatibility",
-       "statement": "Over a field algebraic over a finite field a numerically trivial line bundle has finite order (AlgebraicModuliForArithmeticGeometryPartII §2.12(b)); over C, O(P - Q) on an elliptic curve has infinite order yet is l^n-divisible for all n."
+       "statement": "Over a field algebraic over a finite field a numerically trivial line bundle has finite order (AlgebraicModuliForArithmeticGeometryPartII §2.12(b)), which gives c1(L) = 0 rationally but not m = 1 (an Enriques surface over the algebraic closure of a finite field of odd characteristic needs m = 2); over C, O(P - Q) on an elliptic curve has infinite order yet is l^n-divisible for all n, and there m = 1."
       },
       {
        "name": "Enriques surface",
@@ -74,14 +74,14 @@
      "id": "1.1",
      "kind": "theorem",
      "name": "kummer_c1_eq_zero_iff",
-     "statement": "0 -> Pic(X)/n -> H^2(X, mu_n) -> H^2(X, G_m)[n] -> 0 is exact; c1(L) = 0 iff L in n Pic(X); a class dies in H^2(X, G_m) iff it is a c1; c1 and the maps are natural under pullback; mu_(mn) -> mu_n (zeta -> zeta^m) sends c1 to c1 and induces multiplication by m on the torsion of H^2(X, G_m), and mu_n in mu_(mn) sends c1(L) to m c1(L).",
+     "statement": "Cited from SchemeAndStackFoundations §2.22 (brauer_kummer_sequence), not proved here: 0 -> Pic(X)/n -> H^2(X, mu_n) -> H^2(X, G_m)[n] -> 0 is exact, so c1(L) = 0 iff L in n Pic(X) and a class dies in H^2(X, G_m) iff it is a c1. Proved here: c1 and the maps are natural under pullback; mu_(mn) -> mu_n (zeta -> zeta^m) sends c1 to c1 and induces multiplication by m on the torsion of H^2(X, G_m), and mu_n in mu_(mn) sends c1(L) to m c1(L).",
      "hypotheses": [
       "X a scheme",
       "n >= 1 invertible on X"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "file KummerCohomology/Kummer.lean, declarations toPic_zero_iff, toBr_zero_iff, toBr_c"
+      "where": "file KummerCohomology/Kummer.lean, declarations c1_zero_iff, toBr_zero_iff, toBr_c1"
      },
      "prerequisites": [
       "roadmap:SchemeAndStackFoundations §2.1",
@@ -173,7 +173,7 @@
       {
        "name": "Spec R",
        "kind": "degenerate",
-       "statement": "For Spec R and l = 2 every level H^2(R, mu_(2^n)) is Z/2 and the limit is 0 = T_2 Br(R)."
+       "statement": "For Spec R and l = 2 the level H^2(R, mu_(2^n)) is Z/2 for n >= 1 and 0 for n = 0, the transitions between positive levels are zero, and the limit is 0 = T_2 Br(R)."
       },
       {
        "name": "C(t)",
@@ -226,7 +226,7 @@
      "id": "2.1",
      "kind": "theorem",
      "name": "curve_H2_equiv_padicInt",
-     "statement": "The trace gives H^2(C, Z_l(1)) = Z_l with c1(L) -> deg L; C has a line bundle of degree one; H^2(C, Z_l(1)) injects into H^2(C, Q_l(1)) = N(C); H^2(C, G_m) = 0, so T_l H^2(C, G_m) = 0 and Pic^0(C) is l-divisible.",
+     "statement": "The trace gives H^2(C, Z_l(1)) = Z_l with c1(L) -> deg L; C has a line bundle of degree one; H^2(C, Z_l(1)) injects into H^2(C, Q_l(1)) = N(C); from H^2(C, G_m) = 0, cited from SchemeAndStackFoundations §2.16 and not proved here: T_l H^2(C, G_m) = 0 and Pic^0(C) is l-divisible.",
      "hypotheses": [
       "k algebraically closed",
       "l != char k",
@@ -363,7 +363,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "file KummerCohomology/RationalBound.lean, declaration eigen_lift"
+      "where": "file KummerCohomology/SurfaceDecomposition.lean, declaration surface_lift (the case of an algebraic closure of a finite field)"
      },
      "prerequisites": [
       "target:1.2",
@@ -401,7 +401,7 @@
      "id": "3.1",
      "kind": "theorem",
      "name": "brauer_injective_genericPoint",
-     "statement": "eta^* : H^2(X, G_m) -> H^2(Spec K, G_m) is injective, H^2(X, G_m) is torsion, and T_l eta^* is injective for every prime l; a flat monomorphism from the spectrum of a field is the generic point.",
+     "statement": "Cited from PurityForFlatCohomology §7.9(b), not proved here: eta^* : H^2(X, G_m) -> H^2(Spec K, G_m) is injective and H^2(X, G_m) is torsion. Proved here: T_l eta^* is injective for every prime l; a flat monomorphism from the spectrum of a field is the generic point; restriction to a nonempty open is injective.",
      "hypotheses": [
       "X noetherian, integral, with regular local rings",
       "K the function field, eta the generic point"
@@ -475,7 +475,7 @@
      "id": "4.1",
      "kind": "construction",
      "name": "frobeniusGerm",
-     "statement": "For a k-scheme X with a model (F, X0, phi), F_n = phi (Frob_(X0)^n x id) phi^-1 and nu_n = phi (id x Spec sigma^n) phi^-1 for e | n; up to agreement for sufficiently divisible n they do not depend on the model, are natural for k-morphisms, preserve closed subschemes, and satisfy nu_n F_n = F_n nu_n = absolute p^n-Frobenius; absolute Frobenius acts by p on H^i(X, G_m) and H^i(X, mu_m), so nu_n^* x = x iff F_n^* x = p^n x on T_l H^2(X, G_m).",
+     "statement": "For a k-scheme X with a model (F, X0, phi), F_n = phi (Frob_(X0)^n x id) phi^-1 and nu_n = phi (id x Spec sigma^n) phi^-1 for e | n; up to agreement for sufficiently divisible n they do not depend on the model, are natural for k-morphisms, preserve closed subschemes, and satisfy nu_n F_n = F_n nu_n = absolute p^n-Frobenius; absolute Frobenius acts by p on H^i(X, G_m) and H^i(X, mu_m), so nu_n^* x = x iff F_n^* x = p^n x on T_l H^2(X, G_m). On X0 x_F k with e | n, nu_n^* is the arithmetic Frobenius sigma^n of Gal(k/F); F_n^* is the geometric Frobenius action on H^i(X, Z/l^m), and p^n times it on H^i(X, mu_(l^m)) with the natural pullback.",
      "hypotheses": [
       "p a prime",
       "k algebraically closed of characteristic p, algebraic over F_p",
@@ -490,6 +490,7 @@
       "roadmap:SchemeAndStackFoundations §0.29",
       "roadmap:EtaleCohomologyFoundations §F.0.4",
       "roadmap:EtaleCohomologyFoundations §F.10.2",
+      "target:1.1",
       "target:1.2",
       "tauceti:AlgebraicGeometry.Scheme.frobenius",
       "tauceti:AlgebraicGeometry.Scheme.frobenius_naturality",
@@ -519,7 +520,7 @@
       {
        "name": "Galois",
        "role": "comparison",
-       "statement": "On X0 x_F k, Gal(k/F)-fixed classes are nu_n^*-fixed for every positive multiple n of [F : F_p]."
+       "statement": "On X0 x_F k and e | n: nu_n^* is the action of sigma^n in Gal(k/F); F_n^* = geometric Frobenius on H^i(X, Z/l^m) and F_n^* = p^n (nu_n^*)^-1 = p^n geometric Frobenius on H^i(X, mu_(l^m)); Gal(k/F)-fixed classes are nu_n^*-fixed for every positive multiple n of [F : F_p]."
       }
      ],
      "tests": [
@@ -532,6 +533,11 @@
        "name": "two points",
        "kind": "non-example",
        "statement": "For Spec k disjoint union Spec k, the models Spec F_p x 2 and Spec F_(p^2) give F_1 = id and F_1 = swap, equal for even n."
+      },
+      {
+       "name": "twisted P1",
+       "kind": "non-example",
+       "statement": "For P^1 over an algebraic closure of F_2 with model P^1_(F_2), n = 1, l = 3: F_1^* c1(O(1)) = c1(O(2)) = 2 c1(O(1)) in H^2(P^1, mu_3), while nu_1^* and geometric Frobenius fix c1(O(1)); F_1^* nu_1^* = 2 = p, and reading F_1^* as geometric Frobenius would give 1."
       },
       {
        "name": "library motion",
@@ -604,7 +610,7 @@
      "id": "4.3",
      "kind": "construction",
      "name": "relativeCohomology",
-     "statement": "For a pair (X, Z), H^i(X, Z; A) = H^i(X, j_! j^* A) with pi : H^i(X, Z; A) -> H^i(X, A), pullback along maps of pairs (f(Z') in Z), the long exact sequence of the pair, root-datum transport, l-adic versions with strictness and finite generation, and the action of the Frobenius germs.",
+     "statement": "For a pair (X, Z), H^i(X, Z; A) = H^i(X, j_! j^* A) with pi : H^i(X, Z; A) -> H^i(X, A), pullback along maps of pairs (f(Z') in Z), the long exact sequence of the pair, root-datum transport, l-adic versions with strictness, and in each degree i finite generation of H^i(X, Z; Z_l(1)) when H^i(X, Z; mu_l) is finite, and the action of the Frobenius germs.",
      "hypotheses": [
       "X a scheme, Z a closed subscheme, j the open complement",
       "A an abelian sheaf on X_et"
@@ -617,6 +623,7 @@
       "roadmap:EtaleCohomologyFoundations §0.7",
       "roadmap:EtaleCohomologyFoundations §F.3",
       "roadmap:SchemeAndStackFoundations §2.1",
+      "roadmap:SchemeAndStackFoundations §2.11",
       "target:1.1",
       "target:1.2",
       "target:4.1",
@@ -626,7 +633,7 @@
       {
        "name": "long exact sequence",
        "role": "exactness",
-       "statement": "... -> H^(i-1)(Z) -> H^i(X, Z) -> H^i(X) -> H^i(Z) -> ..., natural in maps of pairs."
+       "statement": "... -> H^(i-1)(Z) -> H^i(X, Z) -> H^i(X) -> H^i(Z) -> ..., natural in maps of pairs; it uses exactness of i_* for the closed immersion i (SchemeAndStackFoundations §2.11, finite_pushforward_exact)."
       },
       {
        "name": "degenerate pairs",
@@ -649,6 +656,11 @@
        "name": "P1 one point",
        "kind": "characterisation",
        "statement": "H^1(P^1, {0}; Z/m) = 0 and the identity (P^1, {0}) -> (P^1, {0, infinity}) induces Z/m -> 0 on H^1."
+      },
+      {
+       "name": "degree of finiteness",
+       "kind": "non-example",
+       "statement": "For X = Spec C(t) and Z empty, H^2(X, Z; mu_2) = 0 (Pic = 0, Br(C(t)) = 0 by Tsen) while H^1(X, Z; Z_2(1)) is not finitely generated: finiteness gives finite generation only in the same degree."
       }
      ]
     },
@@ -901,7 +913,7 @@
     "§3.5",
     "§5.1"
    ],
-   "what": "Limits and spreading out, scheme Frobenius, cohomology pullback, Hilbert 90 and Kummer, cohomology of limits, G_m on curves, Br' and the finite-level Kummer sequence, norms of line bundles, CH^1 = Pic."
+   "what": "Limits and spreading out, scheme Frobenius, cohomology pullback, Hilbert 90 and Kummer, exactness of finite pushforward, cohomology of limits, G_m on curves, Br' and the finite-level Kummer sequence, norms of line bundles, CH^1 = Pic."
   },
   {
    "roadmap": "EtaleCohomologyFoundations",
@@ -916,7 +928,7 @@
     "§F.6",
     "§F.10.2"
    ],
-   "what": "Extension by zero, Kummer c1 and its normalisation, trace and curve duality, Tate twists, topological invariance, finiteness, finite-level limits, projection formula, Frobenius comparisons."
+   "what": "Extension by zero, Kummer c1 and its normalisation, trace and curve duality, Tate twists, topological invariance, finiteness, finite-level limits, projection formula, Frobenius comparisons with their coefficient identifications."
   },
   {
    "roadmap": "EtaleDualityAndPerverseSheaves",
@@ -945,9 +957,9 @@
     "§4.1",
     "§4.5",
     "§4.6",
-    "Layer 4 (addition)"
+    "§4.10 (addition at the end of Layer 4)"
    ],
-   "what": "Quotients, reduced subgroup, monomorphisms, identity component; the addition: [n] surjective on connected commutative groups for n invertible."
+   "what": "Quotients, reduced subgroup, monomorphisms, identity component; the addition §4.10: [n] surjective on connected commutative groups for n invertible."
   },
   {
    "roadmap": "PurityForFlatCohomology",
@@ -977,19 +989,19 @@
  "consumers": [
   {
    "roadmap": "TwistedBundlesAndHermitianPencils, Part II",
-   "what": "§§1.1-1.3, 3.1, 4.3 and Conventions (iii)."
+   "what": "Planned continuation; to cite §§1.1-1.3, 3.1, 4.3 and Conventions (iii)."
   },
   {
    "roadmap": "TwistedBundlesAndHermitianPencils, Part III",
-   "what": "§§3.1, 4.3-4.5 and Conventions (ii)-(iii)."
+   "what": "Planned continuation; to cite §§3.1, 4.3-4.5 and Conventions (ii)-(iii)."
   },
   {
    "roadmap": "TwistedBundlesAndHermitianPencils, Part IV",
-   "what": "§§4.3-4.5 and Conventions (iii); also owns the cochain-gerbe sections left out of Part I."
+   "what": "Planned continuation; to cite §§4.3-4.5 and Conventions (iii), and planned to state the cochain-gerbe sections outside this roadmap."
   },
   {
    "roadmap": "TwistedBundlesAndHermitianPencils, Part V",
-   "what": "§§3.1, 4.1-4.5 and 5.2; holds the instance of the exclusion statement."
+   "what": "Planned continuation; to cite §§3.1, 4.1-4.5 and 5.2, and planned to state an instance of the exclusion statement."
   }
  ],
  "gaps": [
@@ -1002,7 +1014,7 @@
    "detail": "Let k be a field, G a commutative group scheme locally of finite type over k that is connected, and n invertible in k. Then [n] : G -> G is surjective, etale when G is smooth, and G(k) is n-divisible when k is algebraically closed. Route: base change to an algebraic closure (§4.6), G_red smooth (§4.5), d[n] = n invertible so [n] etale hence open on G_red, image closed via quotient by the kernel (§4.1) and monomorphisms being closed immersions (§4.5), connectedness; Nullstellensatz for points.",
    "needs": "Surjectivity of [n] on a connected commutative group scheme of finite type over a field with n invertible, and n-divisibility of its points over an algebraically closed field.",
    "supplier": "GroupSchemesOverABase",
-   "section": "Layer 4: groups over a field and their ranks"
+   "section": "Layer 4: groups over a field and their ranks (new section §4.10 at its end, after §4.9)"
   }
  ]
 }
