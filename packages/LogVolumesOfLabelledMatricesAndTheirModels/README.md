@@ -371,7 +371,7 @@ Route:
 
 - *The coin rotated.* rot_c(x_(1_n)) = x_ξ′ with ξ′ = c_0 at τ_0(n) and c_1 at τ_1(n), and var(ξ′) = (c_0² + c_1²)·log 2 = log 2.
 - *Unit pairs are needed.* For c = (1, 1), var(R_c ξ) = 2·var(ξ): that map would double squared norms.
-- *Copies are not onto.* At every t > 0 the levels of copy_0(y) relate any two outcomes with the same 0-th half. The coin x_(1_m) at a coordinate m = τ_1(n) separates two outcomes that differ only at m, so it is no copy_0(y).
+- *Copies are not onto when N is nonempty.* At every t > 0 the levels of copy_0(y) relate any two outcomes with the same 0-th half. For a coordinate n, the coin x_(1_m) at m = τ_1(n) separates two outcomes that differ only at m, so it is no copy_0(y).
 
 (LSABC26, New/Model/Gaussian/Profile/Copies.lean: UnitPair, UnitPair.exists_mul_sqrt_eq, rotateCoeffs, rotateCoeffs_apply, siteVariance_rotateCoeffs, ofCoeffs_rotateCoeffs_iff, rotate, rotation_smul_iff, Symmetry.copy, copy_smul_iff, rotate_ofCoeffs, exists_smul_rotate and exists_smul_copy. The Check *The coin rotated* is the example in the description of rotate. The identification with weighted copy sums is this roadmap's.)
 
@@ -381,7 +381,7 @@ The monoid S of *symmetries* is the submonoid, under composition, of the maps fr
 
 - (a) Every φ ∈ S commutes with every dilation c ≥ 0, φ(c·x) = c·φ(x) for every path x, and fixes zero.
 - (b) For every φ ∈ S and g ∈ 𝒢 there are k ∈ 𝒢 and a linear map R of the coefficients, a composite of maps R_c, with φ(g·x_ξ) = k·x_(Rξ) and var(Rξ) = var(ξ) for every ξ. So every symmetry maps 𝒫 into 𝒫 and keeps the norm of coefficient paths.
-- (c) S is not a group: copy_0 is not onto (3.3, Checks).
+- (c) If N is nonempty, S is not a group: copy_0 is not onto (3.3, Checks).
 
 Lean: `Alphabet.Splitting.symmetries`, a submonoid of Mathlib `Function.End` of the paths.
 
@@ -393,6 +393,7 @@ Route: (a) Transports commute with D_c and fix zero (EntropyProfilesAndGaussianM
 
 - *Symmetries need not commute.* copy_0(copy_1(x_(1_n))) = x_(1_m) with m = τ_0(τ_1(n)), while copy_1(copy_0(x_(1_n))) = x_(1_m′) with m′ = τ_1(τ_0(n)) ≠ m. They differ by a renaming (3.5(d)).
 - *The rotation of zero.* For every unit pair c, rot_c(zero) = c_0·zero + c_1·zero = zero, as (a) asks; a map that sent zero to F(π_({n})) would not commute with the dilation by 0.
+- *The empty alphabet.* For N empty, the empty maps form a splitting, Ω is a single point with a single partition, so there is exactly one path, and S is the trivial group: (c) needs N nonempty.
 
 (LSABC26, New/Model/Gaussian/Profile/Copies.lean: Symmetry, Symmetry.ofLocalPerm, Symmetry.rotation, Symmetry.induction_on and the commutation of symmetries with dilations. The norm clause of (b) is this roadmap's.)
 
@@ -447,7 +448,7 @@ Route: (a) 3.4(a), (b) and 3.1(c). (b), (c) from the definitions.
 
 **Checks.**
 
-- *Direction.* (1) is label-increasing from ((x, 0)) to ((x, 1)) and not from ((x, 1)) to ((x, 0)). It is not label-increasing from ((x, 0)) to ((zero, 1)) for x ≠ zero: paths are compared only for equality.
+- *Direction.* Over a nonzero ring, for example ℤ: (1) is label-increasing from ((x, 0)) to ((x, 1)) and not from ((x, 1)) to ((x, 0)). It is not label-increasing from ((x, 0)) to ((zero, 1)) for x ≠ zero: paths are compared only for equality. Over the zero ring (1) = (0), which is label-increasing between any two labellings.
 - 0·(x, β) = (zero, 0).
 
 (LSABC26, New/Model/Gaussian/Profile/Frame.lean: Label, its actions, Label.smul_mk and Label.vadd_def; New/Model/Gaussian/LogVolume/Basic.lean: the preorder on profiles by equality.)
@@ -505,22 +506,21 @@ Throughout, K is a number field of degree d.
 
 ### 5.1 Row masses
 
-The *row mass* of a finite family u = (u_i)_(i∈ι) in 𝓞_K is mass(u) = Σ_i house(u_i). Prove:
+The *row mass* of a finite family u = (u_i)_(i∈ι) in 𝓞_K is mass(u) = Σ_i house(u_i). It rests on the inequalities of the house that Mathlib proves on K: house(z) ≥ 0, house(z + z′) ≤ house(z) + house(z′) and more generally for finite sums, house(zz′) ≤ house(z)·house(z′), house(zⁿ) = house(z)ⁿ, house(n·z) = n·house(z) for n ∈ ℕ, house(n) = abs(n) for n ∈ ℤ, and house(z) ≥ 1 for a nonzero algebraic integer z, so that on 𝓞_K the house vanishes only at 0 (Mathlib `NumberField.house_nonneg`, `NumberField.house_add_le`, `NumberField.house_sum_le_sum_house`, `NumberField.house_mul_le`, `NumberField.house_pow`, `NumberField.house_nat_mul`, `NumberField.house_intCast`, `NumberField.one_le_house_of_isIntegral`). Prove:
 
-- (a) On 𝓞_K: house(z) ≥ 0, with equality only at z = 0; house(z + z′) ≤ house(z) + house(z′); house(zz′) ≤ house(z)·house(z′); house(zⁿ) = house(z)ⁿ; house(n·z) = n·house(z) for n ∈ ℕ; house(n) = abs(n) for n ∈ ℤ; and house(z) ≥ 1 for z ≠ 0.
-- (b) mass(u) ≥ 0, with equality only for u = 0, and mass(u) ≥ 1 for u ≠ 0. For a ρ × κ matrix a and a ρ × κ′ matrix b over 𝓞_K, the row j of [a | b] has mass mass(a_j) + mass(b_j). The rows of an identity matrix have mass 1, those of a zero matrix mass 0, and mass(n·a_j) = n·mass(a_j) for n ∈ ℕ. If the rows of a κ × ι matrix w have mass(w_k) ≤ c_k, then mass((aw)_j) ≤ Σ_k house(a_jk)·c_k.
-- (c) Row masses do not change when a matrix over 𝓞_K is read over 𝓞_L through a ring map K → L of number fields.
+- (a) mass(u) ≥ 0, with equality only for u = 0, and mass(u) ≥ 1 for u ≠ 0. For a ρ × κ matrix a and a ρ × κ′ matrix b over 𝓞_K, the row j of [a | b] has mass mass(a_j) + mass(b_j). The rows of an identity matrix have mass 1, those of a zero matrix mass 0, and mass(n·a_j) = n·mass(a_j) for n ∈ ℕ. If the rows of a κ × ι matrix w have mass(w_k) ≤ c_k, then mass((aw)_j) ≤ Σ_k house(a_jk)·c_k.
+- (b) Row masses do not change when a matrix over 𝓞_K is read over 𝓞_L through a ring map K → L of number fields.
 
-Route: (a) Mathlib `NumberField.house_nonneg`, `NumberField.house_add_le`, `NumberField.house_mul_le`, `NumberField.house_pow`, `NumberField.house_nat_mul`, `NumberField.house_intCast` and `NumberField.one_le_house_of_isIntegral`; the house is the norm of the injective canonical embedding, so it vanishes only at 0. (b) Sums of (a) over the entries; for aw, house(Σ_k a_jk·w_ki) ≤ Σ_k house(a_jk)·house(w_ki), summed over i. (c) Tau Ceti `TauCeti.house_eq_numberField_house` and `TauCeti.house_map`.
+Route: (a) Sums of the inequalities of the house above over the entries; a nonzero row has an entry of house at least 1; for aw, house(Σ_k a_jk·w_ki) ≤ Σ_k house(a_jk)·house(w_ki), summed over i. (b) Tau Ceti `TauCeti.house_eq_numberField_house` and `TauCeti.house_map`.
 
-*Needs:* Mathlib `NumberField.house`, `NumberField.house_nonneg`, `NumberField.house_add_le`, `NumberField.house_mul_le`, `NumberField.house_pow`, `NumberField.house_nat_mul`, `NumberField.house_intCast`, `NumberField.one_le_house_of_isIntegral`; Tau Ceti `TauCeti.house_eq_numberField_house`, `TauCeti.house_map`.
+*Needs:* Mathlib `NumberField.house`, `NumberField.house_nonneg`, `NumberField.house_add_le`, `NumberField.house_sum_le_sum_house`, `NumberField.house_mul_le`, `NumberField.house_pow`, `NumberField.house_nat_mul`, `NumberField.house_intCast`, `NumberField.one_le_house_of_isIntegral`; Tau Ceti `TauCeti.house_eq_numberField_house`, `TauCeti.house_map`.
 
 **Checks.**
 
 - K = ℚ: mass((12, −5)) = 17. K = ℚ(i): house(1 + i) = √2, so mass((1 + i, 1)) = √2 + 1.
-- *Integrality in (a).* In ℚ, house(1/2) = 1/2 < 1.
+- *Integrality in (a).* In ℚ, house(1/2) = 1/2 < 1, so the row (1/2) of a matrix over ℚ would have mass 1/2: the bound mass(u) ≥ 1 for u ≠ 0 needs entries in 𝓞_K.
 
-(LSABC26, Lib/NumberField/House/Bounds.lean, the house as a norm on 𝓞_K; Lib/AsymptoticSpectrum/Tensor/Mass.lean: mass and mass_nonneg; Lib/NumberField/House/RowNorm.lean: mass_mul_le. (c) is this roadmap's.)
+(LSABC26, Lib/NumberField/House/Bounds.lean, the house as a norm on 𝓞_K; Lib/AsymptoticSpectrum/Tensor/Mass.lean: mass and mass_nonneg; Lib/NumberField/House/RowNorm.lean: mass_mul_le. (b) is this roadmap's.)
 
 ### 5.2 Hadamard sizes
 
@@ -529,9 +529,9 @@ The *Hadamard size* of a ρ × κ matrix a over 𝓞_K is hsize(a) = Σ_(j∈ρ)
 - (a) hsize(a) ≥ 0; it is 0 for a matrix without rows and for a zero matrix; hsize([a; b]) = hsize(a) + hsize(b); and the κ × κ identity has Hadamard size #κ·log 2.
 - (b) mass((a_f)_j) ≤ mass(a_j), so hsize(a_f) ≤ hsize(a).
 
-Route: (a) log(m + 1) ≥ 0 for m ≥ 0, log 1 = 0, and sums over the rows of the two blocks. (b) 5.1(a) gives Σ_m house(Σ_(f(k)=m) a_jk) ≤ mass(a_j), and log is increasing.
+Route: (a) log(m + 1) ≥ 0 for m ≥ 0, log 1 = 0, and sums over the rows of the two blocks. (b) Mathlib `NumberField.house_sum_le_sum_house` gives Σ_m house(Σ_(f(k)=m) a_jk) ≤ mass(a_j), and log is increasing.
 
-*Needs:* §5.1; Mathlib `Real.log`, `Matrix.fromRows`.
+*Needs:* §5.1; Mathlib `Real.log`, `Matrix.fromRows`, `NumberField.house_sum_le_sum_house`.
 
 **Checks.**
 
@@ -558,7 +558,7 @@ Route: (a) Mathlib `NumberField.HeightOneSpectrum.one_lt_absNorm`. (b) The valua
 
 - K = ℚ and 𝔭 = (2): w_𝔭 = log 2, ord_𝔭(12) = 2 and ord_𝔭(3/4) = −2.
 - K = ℚ(i) and 𝔭 = (1 + i): N𝔭 = 2, w_𝔭 = (log 2)/2, and ord_𝔭(2) = 2, as 2 = −i·(1 + i)².
-- *The sign of ord.* Mathlib's valuation of 12 at (2) is exp(−2), whose logarithm is −2; ord_𝔭(12) = 2 is its negative, so ord is positive on the multiples of 𝔭, and the weighted sum of 5.4 is a sum of nonnegative terms on 𝓞_K.
+- *The sign of ord.* Mathlib's valuation of 12 at (2) is exp(−2), whose logarithm is −2; ord_𝔭(12) = 2 is its negative, so ord is positive on the nonzero elements of 𝔭 (and ord_𝔭(0) = 0), and the weighted sum of 5.4 is a sum of nonnegative terms on 𝓞_K.
 
 (LSABC26, Lib/NumberField/Prime/Weight.lean: normalizedLogNorm, normalizedLogNorm_pos, divisor and exists_divisor_eq; Lib/Valuation/Discrete/Dedekind.lean: valuation_eq_exp_neg_ord, ord_algebraMap_nonneg, le_ord_iff_mem_pow and hasFiniteSupport_ord.)
 
@@ -596,7 +596,7 @@ K = ℚ with the integer 12 and the primes 2, 3; K = ℚ(i) with 1 + i; K = ℚ(
 
 ### Dependencies
 
-5.1 uses Mathlib and Tau Ceti only. 5.2 uses 5.1. 5.3 uses Mathlib only. 5.4 uses 5.1, 5.3, Mathlib and Tau Ceti.
+5.1 uses Mathlib and Tau Ceti only. 5.2 uses 5.1 and Mathlib. 5.3 uses Mathlib only. 5.4 uses 5.1, 5.3, Mathlib and Tau Ceti.
 
 ## Layer 6: Convex log volumes
 
@@ -694,14 +694,15 @@ Route: 6.3(a), and e^β ≥ 1 + β > β with e^β > 0. For (H), (1 1) is surject
 
 **Checks.**
 
-- J₀ over a field satisfies (H) and (U), as pair_(J₀)((x, β), 0) = max(β, 0) ≤ e^β ≤ L(ξ, β). It fails (N): the difference is max(1, 0) − max(1, −5) = 0 < e^(−5).
+- J₀ over a field satisfies (H) and (U), as pair_(J₀)((x, β), 0) = max(β, 0) ≤ e^β ≤ L(ξ, β). When N is nonempty it fails (N): for a coordinate n and ξ = √(12/log s(n))·1_n, var(ξ) = 12, and at frame_1(ξ, 1) the difference is max(1, 0) − max(1, −5) = 0 < e^(−5).
+- *The empty alphabet.* For N empty, every ξ is 0 and var(ξ) = 0, so no ξ has variance 12 and (N) holds for every convex log volume: J₀ over a field is then homogeneous with both tail bounds.
 - *Δ_ℓ is not homogeneous.* For the surjective v = (ℓ 1) with the shifts 0, −1, Δ_ℓ = max(0 − 1, −1 − 0) = −1, while the doubled shifts 0, −2 give max(−1, −2) = −1 ≠ −2.
 
 (LSABC26, New/Model/Gaussian/LogVolume/Basic.lean: GaussianLogVolume with the fields homogeneous, pairLogVolume_zero_le and le_pairLogVolume_sub. The bounds on the difference in (N) are this roadmap's.)
 
 ### Examples
 
-J₀ over a field: homogeneous, with the upper tail bound and without the lower one. Δ_ℓ over ℤ: not homogeneous, with the ℓ-adic orders as its orders of scalars.
+J₀ over a field: homogeneous, with the upper tail bound and, when N is nonempty, without the lower one. Δ_ℓ over ℤ: not homogeneous, with the ℓ-adic orders as its orders of scalars.
 
 ### Dependencies
 
@@ -727,13 +728,13 @@ A *family of log volumes at all primes of K* is a family with A_𝔭 = 𝓞_K̄ 
 - (a) v is surjective over K and over every A_𝔭, and every row of v has row mass at least 1, so the upper bound of (B) is at least 0.
 - (b) The sum in (B) is 0 when P is empty or v has no rows, and Δ_𝔭(v, p) ≤ J(v, p) for every 𝔭.
 
-Route: (a) a right inverse of v over 𝓞_K maps to one over K and over A_𝔭 (Mathlib `Matrix.mulVec_surjective_iff_exists_right_inverse`); a zero row j would make the j-th coordinate of vx zero, and a nonzero row has mass at least 1 (5.1(b)). (b) Take P = {𝔭} in (B), with w_𝔭 > 0 (5.3(a)).
+Route: (a) a right inverse of v over 𝓞_K maps to one over K and over A_𝔭 (Mathlib `Matrix.mulVec_surjective_iff_exists_right_inverse`); a zero row j would make the j-th coordinate of vx zero, and a nonzero row has mass at least 1 (5.1(a)). (b) Take P = {𝔭} in (B), with w_𝔭 > 0 (5.3(a)).
 
 *Needs:* §§5.1, 5.3, 6.1, 6.3 and 6.4; Mathlib `Matrix.mulVec_surjective_iff_exists_right_inverse`, `NumberField.RingOfIntegers`, `AlgebraicClosure`.
 
 **Checks.**
 
-- *K = ℚ with local coefficients ℤ.* J₀ over ℚ and Δ_ℓ over ℤ (6.1, Checks) satisfy (O) by 6.3, Checks. They satisfy (B) on integer matrices surjective over ℤ: Δ_ℓ ≤ J₀, as integer minors have ℓ-order at least 0. If J₀(v, p) is attained on the columns I, then J₀ − Δ_ℓ ≤ ord_ℓ(det v_I), and Σ_(ℓ∈P) log ℓ·ord_ℓ(det v_I) ≤ log abs(det v_I) ≤ Σ_j log mass(v_j), by the expansion of the determinant over permutations. They are no family: J₀ fails (N) (6.4, Checks).
+- *K = ℚ with local coefficients ℤ.* J₀ over ℚ and Δ_ℓ over ℤ (6.1, Checks) satisfy (O) by 6.3, Checks. They satisfy (B) on integer matrices surjective over ℤ: Δ_ℓ ≤ J₀, as integer minors have ℓ-order at least 0. If J₀(v, p) is attained on the columns I, then J₀ − Δ_ℓ ≤ ord_ℓ(det v_I), and Σ_(ℓ∈P) log ℓ·ord_ℓ(det v_I) ≤ log abs(det v_I) ≤ Σ_j log mass(v_j), by the expansion of the determinant over permutations. When N is nonempty they are no family: J₀ fails (N) (6.4, Checks). For N empty, (N) holds vacuously, and J₀ with the Δ_ℓ is a family with local coefficients ℤ.
 
 (LSABC26, New/Model/Gaussian/ProductFormula/Defs.lean: LocalLogVolumeFamily with the fields Δ, hasOrderGE and sum_loss_mem_Icc. The Check follows the picture for zero profiles in the description of LocalLogVolumeFamily. Local coefficients in any 𝓞_K-algebras, (a) and (b) are this roadmap's.)
 
@@ -748,9 +749,9 @@ Route:
 - Let R = max_(𝔭∈P) ord_𝔭(a), or 0 for P empty, v = (a 1), which is surjective over 𝓞_K, and p = ((zero, 0), (zero, −R)).
 - Over K, J(v, p) = 0. θ = (a⁻¹, 0)ᵀ gives J(v, p) ≥ J((1), (zero, 0)) = 0 by (V1). From (1) labelled (zero, 0), θ = (a 1) is label-increasing from p, as −R ≤ 0, and gives J(v, p) ≤ 0.
 - For 𝔭 ∈ P and e = ord_𝔭(a), a ∈ 𝔭^e (5.3(c)), so a has order ≥ e for Δ_𝔭 by (O), and Δ_𝔭(v, p) ≤ Δ_𝔭(v, ((zero, 0), (zero, −e))) = −e (DimensionModulesAndDefinableSubspacesPartII §13.1(e) and 6.3(b)). So the loss at 𝔭 is at least ord_𝔭(a), and (B) bounds the weighted sum by log mass((a 1)) = log(house(a) + 1).
-- Apply this to aⁿ: ord_𝔭(aⁿ) = n·ord_𝔭(a) (5.3(b)) and house(aⁿ) = house(a)ⁿ (5.1(a)). As house(a) ≥ 1, the sum is at most log(house(a)ⁿ + 1)/n ≤ log house(a) + (log 2)/n; let n tend to infinity.
+- Apply this to aⁿ: ord_𝔭(aⁿ) = n·ord_𝔭(a) (5.3(b)) and house(aⁿ) = house(a)ⁿ (Mathlib `NumberField.house_pow`). As house(a) ≥ 1 (Mathlib `NumberField.one_le_house_of_isIntegral`), the sum is at most log(house(a)ⁿ + 1)/n ≤ log house(a) + (log 2)/n; let n tend to infinity.
 
-*Needs:* §§5.1, 5.3, 6.1, 6.3 and 7.1; DimensionModulesAndDefinableSubspacesPartII 13.1; RealisationOfMatrixRankFunctionals 1.1.
+*Needs:* §§5.1, 5.3, 6.1, 6.3 and 7.1; DimensionModulesAndDefinableSubspacesPartII 13.1; RealisationOfMatrixRankFunctionals 1.1; Mathlib `NumberField.house_pow`, `NumberField.one_le_house_of_isIntegral`.
 
 **Checks.**
 
@@ -761,11 +762,11 @@ Route:
 
 ### Examples
 
-For K = ℚ: J₀ over ℚ with the Δ_ℓ over ℤ, which satisfy (O) and (B) but not (N); and the row (a 1) with the labels (zero, 0), (zero, −R) of the route of 7.2.
+For K = ℚ: J₀ over ℚ with the Δ_ℓ over ℤ, which satisfy (O) and (B), and not (N) when N is nonempty; and the row (a 1) with the labels (zero, 0), (zero, −R) of the route of 7.2.
 
 ### Dependencies
 
-7.1 uses 5.1, 5.3, 6.1, 6.3 and 6.4. 7.2 uses 5.1, 5.3, 6.1, 6.3, 7.1, DimensionModulesAndDefinableSubspacesPartII 13.1 and RealisationOfMatrixRankFunctionals 1.1.
+7.1 uses 5.1, 5.3, 6.1, 6.3 and 6.4. 7.2 uses 5.1, 5.3, 6.1, 6.3, 7.1, DimensionModulesAndDefinableSubspacesPartII 13.1, RealisationOfMatrixRankFunctionals 1.1 and Mathlib.
 
 ## Layer 8: Realisation by lattices
 
@@ -860,7 +861,7 @@ Stated elsewhere and used here, not restated:
 - DimensionModulesAndDefinableSubspacesPartII: log-volume functions and their laws (§13.1), the calculus of a log-volume function (§13.3), completions (§10.2), the realisation (§13.4) and the action of a monoid that shifts values by a constant per row (§13.5). The convex log volumes here are its log-volume functions with labels in Lab and the laws (C1)–(C3).
 - DimensionModulesAndDefinableSubspaces: the lattice of subspaces (§3.1), products and boxes (§3.2), the metric (§4.1) and exact maps (§7.3).
 - RealisationOfMatrixRankFunctionals: label-increasing matrices (§1.1).
-- Mathlib: balanced fibre decompositions, product measures and independence, finitely supported functions and partitions, convexity and derivatives, and the house, norms, valuations and factorisation of ideals of number fields. Tau Ceti: the field-independent house and the bound of the norm by the conjugates.
+- Mathlib: balanced fibre decompositions, product measures and independence, finitely supported functions and partitions, convexity and derivatives, and the house with its inequalities (nonnegativity, subadditivity, submultiplicativity, powers, integer values and the lower bound 1 at nonzero algebraic integers, used in 5.1), norms, valuations and factorisation of ideals of number fields. Tau Ceti: the field-independent house and the bound of the norm by the conjugates.
 
 Neighbours, with no statement taken from them:
 
@@ -888,7 +889,7 @@ Outside this roadmap:
 - `Algebra/Group/Submonoid/Basic.lean`: `Submonoid.closure`, `Submonoid.closure_induction`; `Algebra/Group/End.lean`: `Function.End`, whose multiplication is composition; used in 3.4.
 - `Analysis/Convex/Function.lean`: `ConvexOn`; used in 4.2, 6.2 and 8.2; the statement that a convex function on ℝ bounded above is constant is proved in 6.2(a).
 - `Analysis/SpecialFunctions/ExpDeriv.lean`: `HasDerivAt.exp`; `Analysis/Calculus/Deriv/Add.lean`: `HasDerivAt.sum`; `Analysis/Calculus/Deriv/Slope.lean`: `HasDerivAt.tendsto_slope_zero_right`; `Real.exp`; used in 4.3.
-- `NumberTheory/NumberField/House.lean`: `NumberField.house`, `NumberField.house_nonneg`, `NumberField.house_add_le`, `NumberField.house_mul_le`, `NumberField.house_pow`, `NumberField.house_nat_mul`, `NumberField.house_intCast`, `NumberField.one_le_house_of_isIntegral` (for an algebraic integer), `NumberField.norm_embedding_le_house` and `NumberField.norm_norm_le_norm_mul_house_pow`; used in 5.1 and 5.4.
+- `NumberTheory/NumberField/House.lean`: `NumberField.house`, and its inequalities on a number field `NumberField.house_nonneg`, `NumberField.house_add_le`, `NumberField.house_sum_le_sum_house`, `NumberField.house_mul_le`, `NumberField.house_pow`, `NumberField.house_nat_mul`, `NumberField.house_intCast` and `NumberField.one_le_house_of_isIntegral` (for a nonzero algebraic integer), which are inputs here and not targets, `NumberField.norm_embedding_le_house` and `NumberField.norm_norm_le_norm_mul_house_pow`; used in 5.1, 5.2, 5.4 and 7.2.
 - `RingTheory/DedekindDomain/AdicValuation/Valuation.lean`: `IsDedekindDomain.HeightOneSpectrum.valuation`, `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap`, `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`; `Algebra/GroupWithZero/WithZero.lean`: `WithZero.log`, with log 0 = 0; used in 5.3.
 - `NumberTheory/NumberField/Completion/FinitePlace.lean`: `NumberField.HeightOneSpectrum.one_lt_absNorm` and `NumberField.HeightOneSpectrum.embedding_mul_absNorm`; `RingTheory/DedekindDomain/Factorization.lean`: `Ideal.finite_factors` and `Ideal.finprod_heightOneSpectrum_factorization`; used in 5.3 and 5.4.
 - `RingTheory/Ideal/Norm/AbsNorm.lean`: `Ideal.absNorm` and `Ideal.absNorm_span_singleton`; `NumberTheory/NumberField/ProductFormula.lean`: `NumberField.FinitePlace.prod_eq_inv_abs_norm_int`; `NumberTheory/NumberField/InfinitePlace/Basic.lean`: `NumberField.InfinitePlace.prod_eq_abs_norm` and `NumberField.InfinitePlace.sum_mult_eq`; `RingTheory/Norm/Defs.lean`: `Algebra.norm_algebraMap`; used in 5.4.
@@ -898,7 +899,7 @@ Outside this roadmap:
 
 ### From Tau Ceti
 
-- `NumberTheory/Height/House.lean`: `TauCeti.house_eq_numberField_house` (on a number field the house is Mathlib's) and `TauCeti.house_map` (field embeddings keep the house); used in 5.1(c).
+- `NumberTheory/Height/House.lean`: `TauCeti.house_eq_numberField_house` (on a number field the house is Mathlib's) and `TauCeti.house_map` (field embeddings keep the house); used in 5.1(b).
 - `NumberTheory/NumberField/RingOfIntegers/Norm.lean`: `NumberField.abs_norm_le_pow` (if every complex embedding of x ∈ K has absolute value at most C, then abs(N(x)) ≤ C^d); used in 5.4.
 
 The pinned Tau Ceti has no balanced maps, uniform or independent variables by counting, coefficient paths, log-volume functions or families of log volumes.
