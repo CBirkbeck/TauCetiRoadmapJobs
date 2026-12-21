@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "TwistedBundlesAndHermitianPencils"
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Lemma 3.1 and display (3.1) (p. 18); Definitions 3.2-3.3 (p. 19); Theorem 3.11 (p. 21)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-21T07:15:37Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers equal the PDF positions. The labels and lines of build/main.tex are not the printed statement numbers; cite the printed numbers only. Same file and key as in packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml and packages/RankGapsOnThickCrosses/sources.toml."
+cited_for = ["Scope (comparison with the manuscript)", "4.5", "5.1", "6.5"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folders lean/OAI/AlgebraicGeometry/FunctionFieldBSD/{KummerCohomology, SurfaceTate, Gerbes, FinitelyGeneratedFields, BoundedGerbeExponent, Assembly}; lean/OAI/NumberTheory/Transcendence/{PeriodRelations/EffectivePlaces, PeriodRelations/MotivicAction, Deep/Et, Deep/ProjectiveLine, Deep/ATower}; for instance KummerCohomology/SurfaceStrongProof.lean (strong_of_bound) and SurfaceTate/Exclusion.lean (Exclusion, Bound)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/KummerCohomology/SurfaceStrongProof.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/KummerCohomology/SurfaceStrongProof.lean"
+fetched_at = "2026-12-21T07:15:55Z"
+sha256 = "2bd6f8bcc8ccf96823d0379e77c3133aa56f2346d66dd49e0651f5bd3fc96179"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. Cite declarations by file and name, never by line. Same key as in packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml and packages/RankGapsOnThickCrosses/sources.toml."
+cited_for = ["Layers 1-3 (locators)", "Scope"]
+
+[[source]]
+id = "KLE05"
+authors = "Steven L. Kleiman"
+title = "The Picard scheme"
+year = 2005
+venue = "arXiv preprint; published as Chapter 9 of Fundamental Algebraic Geometry: Grothendieck's FGA Explained (AMS, 2005), which was not read"
+arxiv = "math/0504020v1"
+locator_scheme = "theorem"
+locator = "Theorem 5.4 (pp. 37-38); Remark 5.25 (p. 51); Theorem 6.3 (pp. 52-53)"
+url = "https://arxiv.org/abs/math/0504020v1"
+fetched_from = "https://arxiv.org/pdf/math/0504020v1"
+fetched_at = "2026-12-21T07:22:32Z"
+sha256 = "cc14e62f0ebebb8617777651bbcd08bb7548cb9fe955f3a25bb6491c5f3beeaa"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "read in arXiv v1 and cited with its numbering (Theorem 5.4, Remark 5.25, Theorem 6.3) and its printed pages; the book chapter's numbering was not checked"
+cited_for = ["0.1"]
