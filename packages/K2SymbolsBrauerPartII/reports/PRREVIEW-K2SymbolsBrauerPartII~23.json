@@ -1,0 +1,43 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-K2SymbolsBrauerPartII~23",
+  "head": "9b45194f29fb2dbc195a12e5c42de46e23b56b56",
+  "pr": 7211,
+  "folder": "K2SymbolsBrauerPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 121 changed lines since ef89d56. Checked: all 36 Tau Ceti declarations named on the new In Tau Ceti lines of sections 1.4 and 2.1-2.3, at the pin, with their conventions (relation order, forward shift, matrix corner) computed at m=2 and m=4; the new module docstring against the pin (Matsumoto injectivity absent; the conic theorems present, hence C01); the sampled sections 1.4, 2.1, 2.2, 2.3 where the diff touches them; the previous report's C01 (repaired); D01 stands; the pull request's title and description against this head; the fingerprint record (kind editorial right, digest stale, C03); the automatic checks (all passed), the dependency check (0 problems), the section check (0 findings), elaboration of Suggested.lean (two sorry warnings only) and the one-tactic probe.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The change makes K2SymbolsBrauerPartII and SeveriBrauerVarietiesAndMerkurjevSuslin supply each other, so no merge order can place both",
+    "where": "SeveriBrauerVarietiesAndMerkurjevSuslin: replace its citations of K2SymbolsBrauerPartII by pinned Tau Ceti declarations",
+    "raised": "PRREVIEW-K2SymbolsBrauerPartII~20"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C03: The record lives in `goals/`, which this round may not edit.",
+    "where": "goals/fingerprint-changes/ArithmeticKTheory-84f203c4.toml, the K2SymbolsBrauerPartII entry's digest",
+    "raised": "PRREVIEW-K2SymbolsBrauerPartII~23"
+   }
+  ],
+  "text": "d084fa2b077115a1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9b45194f29fb2dbc195a12e5c42de46e23b56b56",
+   "head": "09a534cf15cf9e7f09be823eb9adb2b54a44aafb",
+   "findings": 3,
+   "lines": 70,
+   "folders": [
+    "K2SymbolsBrauerPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
