@@ -1,0 +1,93 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "Trusses"
+
+[[source]]
+id = "DorDou21"
+authors = "Christoph Dorn, Christopher L. Douglas"
+title = "Framed combinatorial topology"
+year = 2021
+arxiv = "2112.14700v1"
+locator_scheme = "theorem"
+locator = "Definition 2.9"
+url = "https://arxiv.org/abs/2112.14700v1"
+fetched_from = "https://arxiv.org/pdf/2112.14700v1"
+fetched_at = "2026-12-21T03:13:18Z"
+sha256 = "8c97711ac7cb5bd008ef273f9fb198a8d7d90fbb33131033e2dfa5b69008db58"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["1.1", "1.2", "1.3", "2.1", "2.2", "3.1", "3.2"]
+
+[[source]]
+id = "Dor18"
+authors = "Christoph Dorn"
+title = "Associative $n$-categories"
+year = 2018
+arxiv = "1812.10586v2"
+locator_scheme = "theorem"
+locator = "Theorem S.3.4.1"
+url = "https://arxiv.org/abs/1812.10586v2"
+fetched_from = "https://arxiv.org/pdf/1812.10586v2"
+fetched_at = "2026-12-21T03:13:27Z"
+sha256 = "4811a6c71e0dceead815b7c6ca5383a980ad23b202aeab0d55bacff04c48bc8e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["3.2"]
+
+[[source]]
+id = "ReuVic19"
+authors = "David Reutter, Jamie Vicary"
+title = "High-level methods for homotopy construction in associative $n$-categories"
+year = 2019
+arxiv = "1902.03831v1"
+locator_scheme = "theorem"
+locator = "Definition 7"
+url = "https://arxiv.org/abs/1902.03831v1"
+fetched_from = "https://arxiv.org/pdf/1902.03831v1"
+fetched_at = "2026-12-21T03:13:31Z"
+sha256 = "98bb9a603060a55b28fabc2ee3692b3fea97c31db3a1599c799fbd06703a896e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["2.3"]
+
+[[source]]
+id = "HeiReuVic22"
+authors = "Lukas Heidemann, David Reutter, Jamie Vicary"
+title = "Zigzag normalisation for associative $n$-categories"
+year = 2022
+venue = "Proceedings of the Thirty-Seventh Annual ACM/IEEE Symposium on Logic in Computer Science (LICS 2022)"
+doi = "10.1145/3531130.3533352"
+arxiv = "2205.08952v1"
+locator_scheme = "theorem"
+locator = "Definition 2"
+url = "https://arxiv.org/abs/2205.08952v1"
+fetched_from = "https://arxiv.org/pdf/2205.08952v1"
+fetched_at = "2026-12-21T03:13:37Z"
+sha256 = "f8ff40a85543d6487fd78bd8e73dc2023b4db8d7c49561d7dedc44cd7857abcf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["2.3", "3.1", "3.2"]
+
+[[source]]
+id = "Wei26"
+authors = "Yuhang Wei"
+title = "truss-transfer-thesis: a Lean 4 formalisation of trusses, bordisms, bundles, zigzags and normalisation"
+year = 2026
+licence = "Apache-2.0"
+locator_scheme = "section"
+locator = "Truss/OneTruss, Truss/Bordism, Truss/Bundle, Truss/NTruss, Truss/Zigzag, Truss/Transfer"
+url = "https://github.com/wei-yuhang/truss-transfer-thesis"
+fetched_from = "https://github.com/wei-yuhang/truss-transfer-thesis"
+fetched_at = "2026-12-21T03:18:56Z"
+sha256 = "7a1ecd9ec939ba8fc0d30b9a77d8ccfea5b441efc2d358eeaee9ff1629d97bc3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["References"]
