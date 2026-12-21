@@ -253925,10 +253925,42 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41345#issuecomment-7913039451"
+  },
+  {
+   "kind": "error",
+   "source": "savage1998",
+   "locator": "the proof of Theorem 2.12.1, printed p.77",
+   "says": "zero gates give only the two constants",
+   "should": "n+2 functions, including the input projections",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "job": "REV-DESIGN-BooleanCircuitsAndBitArithmetic~3",
+   "board_pr": 41223,
+   "head": "9fdf4d4",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41223#issuecomment-7913537160"
+  },
+  {
+   "kind": "misprint",
+   "source": "savage1998",
+   "locator": "Theorem 6.8.3, printed p.274",
+   "says": "sorting depth is log₂(n)(log₂(n)−1)/2",
+   "should": "log₂(n)(log₂(n)+1)/2",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "job": "REV-DESIGN-BooleanCircuitsAndBitArithmetic~3",
+   "board_pr": 41223,
+   "head": "9fdf4d4",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41223#issuecomment-7913537160"
   }
  ],
- "scanned_to": "2026-12-21T13:08:26Z",
- "updated": "2026-12-21T13:10:14Z",
+ "scanned_to": "2026-12-21T13:26:15Z",
+ "updated": "2026-12-21T13:31:30Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
