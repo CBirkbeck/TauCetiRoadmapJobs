@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LogVolumesOfLabelledMatricesAndTheirModels~2",
+  "head": "fe3a7a7ead998f60698699410e3815cc9e962900",
+  "pr": 7653,
+  "folder": "LogVolumesOfLabelledMatricesAndTheirModels",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Independent step-0 review of field, publication, authorship, research fit and maintainers decision 1. Read LSABC26 source definitions and raising/realisation provenance; compared AAC column-functional axioms at 91ea0fd; searched cached source texts and publication records. Scope coverage could not be established. Stopped before substantive review: seeded locator sample, adversarial pass, automatic checks and Lean elaboration were not performed or rerun.",
+  "text": "9bcd5deaef669f5b",
+  "supplier_gaps": "add"
+ }
+}
