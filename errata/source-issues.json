@@ -254341,10 +254341,26 @@
    "reported": "2026-12-21",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41683#issuecomment-7923571088"
+  },
+  {
+   "kind": "misprint",
+   "source": "savage1998",
+   "locator": "Theorem 6.8.3, printed p. 274",
+   "says": "bitonic-sort depth log₂(n)(log₂(n)−1)/2",
+   "should": "log₂(n)(log₂(n)+1)/2",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "job": "REV-PKG-BooleanCircuitsAndBitArithmetic~2",
+   "board_pr": 41747,
+   "head": "e219f87",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41747#issuecomment-7924317663"
   }
  ],
- "scanned_to": "2026-12-21T19:14:10Z",
- "updated": "2026-12-21T19:24:03Z",
+ "scanned_to": "2026-12-21T19:43:42Z",
+ "updated": "2026-12-21T19:51:01Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
