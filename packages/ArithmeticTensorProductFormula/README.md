@@ -66,7 +66,7 @@ Below, Layer 1 is the Gaussian width, Layer 2 tariffs and prices, Layers 3–4 s
   - the library replaces β_q by its positive part; 9.3(a) proves β_q ≥ 0;
   - a supremum in `WithBot ℝ` whose real members are unbounded is −∞; 4.1(a) proves that this does not happen for nonzero tensors.
 - **Clause labels.**
-  - Each layer keeps one series of clause labels, (a), (b), … or (1), (2), …, across its sections. A clause is cited by its section and label, as 4.4(h). Layer k holds the k-th group of statements, under the labels by which the planned parts of the family cite them.
+  - Clause labels, (a), (b), … and (1), (2), …, run across the sections of a layer, and each is unique within its layer; Layers 10 and 11 label their definitions by letters and their statements by numbers. A clause is cited by its section and label, as 4.4(h). Layer k holds the k-th group of statements, under the labels by which the planned parts of the family cite them.
   - 1.2(c) and 11.5(7) are general statements that the routes need and no roadmap in the tree states. Their sections say where they belong (Scope and ownership).
   - 2.5 reads the archimedean local prices of ArithmeticTensorPrices §8.6, and 7.4(m) reads ArithmeticTensorPrices §8.7 in nats. 9.2(i) is the case on Site of MeanWidthAndCauchyFormulas §3.4, and 11.5(6) the case on Site with μ′ = B_0 of 11.5(7).
   - 4.6(m) states that the supremum defining a scored price is a limit.
@@ -328,7 +328,7 @@ Route.
   - For law (4) with A ≠ 0, write A = μ·⊗_a B_a, dividing each factor by one of its entries of largest absolute value. Then each B_a has entries in O and an entry of absolute value 1.
   - So ‖A‖_op = |μ| for the maximum norm: "≤" holds by the ultrametric inequality, and "≥" by testing on the basis vector of the column of a unit entry.
   - Law (3) and monotonicity under the O-restriction ⊗_a B_a then give law (4).
-  - Law (5) is §8.4's law read back. Law (6) is §9.2(c) for the grouped leg of dimension |X′|; it uses only laws (1)–(5), which proves the fourth clause.
+  - Law (5) is the law of ArithmeticTensorPrices §8.4 read back. Law (6) is ArithmeticTensorPrices §9.2(c) for the grouped leg of dimension |X′|; it uses only laws (1)–(5), which proves the fourth clause.
 - On ℝ², w = V₁ (1.3), and the cold tariff has the trivial absolute value and λ = 1.
   - An exact price divided by ln 2 is therefore a local price at V₁ that is positively homogeneous, that is, a geometric price.
   - Conversely, ArithmeticTensorPricesPartII §1.2(a) applies to a geometric price, because V₁({a, b}) = ‖a − b‖. So a geometric price is translation invariant, and ln 2 times it is exact.
@@ -371,7 +371,7 @@ The three clauses then follow as in the route of 2.4, with permutation matrices 
 - *(⇒)* Data-preserving bijections of index sets change no price, by the same step. They identify the product of two dense layouts with the dense layout of the Kronecker product, a padded tensor with the tensor, and atom_b(X′) × L, for L the dense layout of a tensor on u ∋ a, b, with the grouping that puts the leg X′ at b. So laws (2), (6) and invariance under padding give the corresponding properties of F, with q = |X′|.
 - *(⇐)* Given F, put P(L, T) = ln 2·F of the placed tensor of (L, T), its classes at each site numbered, and P = −∞ when X = ∅. A permutation of the indices at one site changes no value of F, so P does not depend on the numbering, and the laws of F give laws (1)–(6).
 
-ArithmeticTensorPrices §8.3 requires a nonarchimedean absolute value; its §8.6 defines archimedean local prices for every absolute value on every field, every scale and every width function on every set of sites. The dictionary (e) is this roadmap's own.
+ArithmeticTensorPrices §8.3 requires a nonarchimedean absolute value; ArithmeticTensorPrices §8.6 defines archimedean local prices for every absolute value on every field, every scale and every width function on every set of sites. The dictionary (e) is this roadmap's own.
 
 *Needs:* §§2.2 and 2.3; ArithmeticTensorPrices §§8.1 and 8.4; ArithmeticTensorPrices Layer 8 (its section on archimedean local prices); SpectralPointsOfPlacedTensors §§1.1 and 1.3; Tau Ceti `TauCeti.CoordTensor`, `Matrix.kroneckerPi`; Mathlib `Fintype.equivFin`.
 
@@ -1037,9 +1037,9 @@ Locators: OAI26lib HeckeWeil/T/VolAPI.lean (vol_transl, vol_convex, vol_joint, t
 (m) The following hold, in nats.
 - Let q be a probability vector on a finite set I, and let c_i(w) → c_i as w → ∞. Then w·ln Σ_i q_i·e^(c_i(w)/w) → Σ_i q_i·c_i.
 - Let w > 0, and let (c_i)_(i∈I) be a nonempty countable family of reals with Σ_i e^(c_i/w) = v < ∞. Then v > 0, and the supremum of soft_w over the finite subfamilies is w·ln v. For I = ∅ the only finite subfamily is empty, and the supremum is −∞.
-- For a probability vector p on a finite set I, −Σ_i p_i·ln p_i ≤ ln|I|. This is the Gibbs variational formula of OnlineConvexOptimization §3.2 at θ = 0.
+- For a probability vector p on a finite set I, −Σ_i p_i·ln p_i ≤ ln|I|. This is the Gibbs variational formula of OnlineConvexOptimization §3.2 at learning rate η = 0, where the minimum of Σ_i q_i·ln q_i over the probability vectors q on I is −ln|I|.
 
-Route. The first two statements are ArithmeticTensorPrices §8.7, (a) and (b), which state them in bits, read in nats by the conversion of the Conventions: apply §8.7 there to the reals c_i(w)/ln 2 and c_i/ln 2, for which 2^((c_i/ln 2)/w) = e^(c_i/w), and multiply by ln 2. On finite subfamilies, soft_w of the c_i is ln 2 times the bit soft maximum of the c_i/ln 2 at the same width w.
+Route. The first two statements are ArithmeticTensorPrices §8.7, (a) and (b), which state them in bits, read in nats by the conversion of the Conventions: apply ArithmeticTensorPrices §8.7 to the reals c_i(w)/ln 2 and c_i/ln 2, for which 2^((c_i/ln 2)/w) = e^(c_i/w), and multiply by ln 2. On finite subfamilies, soft_w of the c_i is ln 2 times the bit soft maximum of the c_i/ln 2 at the same width w.
 
 *Needs:* ArithmeticTensorPrices §8.1; ArithmeticTensorPrices Layer 8 (its section on soft maxima at large width and countable families); OnlineConvexOptimization §3.2.
 
@@ -1869,11 +1869,11 @@ Its sector prices and devices are to restate a second development of the library
 
 The family's two theorems are planned to be stated there: the arithmetic tensor product formula (manuscript Theorem 3.5, p. 114) and the Euclidean product formula (Theorem 3.27, p. 125). PressureLawsAndTaggedPackets owns scenes, frames, apartments and the packet calculus; nothing here uses them.
 
-The weighted type-class values of the planar-prices family are a supremum over tensor powers cut to sets of constant total weight, like the scored price of 3.3. They are built on another object: leg valuations of a normal form, with type classes in place of boxes of views. Neither supplies the other.
+The weighted type-class values of GaussianModelsFromPlanarPrices, which its continuation GaussianModelsFromPlanarPricesPartII evaluates at encoded tensors, are a supremum over tensor powers cut to sets of constant total weight, like the scored price of 3.3. They are built on another object: leg valuations of a normal form, with type classes in place of boxes of views. Neither notion is built from the other.
 
 *Status of the statements.* The manuscript and its library are machine-written and unrefereed, and the library was not built (Conventions). The statements listed under Implications in the Conventions are implications about all prices at a tariff on Site at the Gaussian width, or all laws of them. Such prices are not constructed here; their construction, and with it the non-emptiness of that class, is planned for later parts. Layer 4 and the statements of Layer 10 at a general width apply to the prices that exist at other widths, which the Checks use; 7.4, Layer 9, 11.5 and Layer 12 mention no price.
 
-*Lean statements.* Suggested.lean states, with sorry proofs, the headline theorems 1.2(c), 2.4(d) (its first three clauses), 2.5(e), 9.5(f) and (h), 11.5(6), 12.1 and 13.1, with the definitions they need: the Gaussian width, tariffs, layouts, local matrices, prices as a structure of Prop-valued laws, the grouping of legs and the ℓ² operator norm, archimedean local prices, views, scored prices, the volume per row, the Bose measure and the switch. It restates the first intrinsic volume of SpectralPointsOfPlacedTensors §8.1, its grouping of legs of §1.1 (with its own numbering of index tuples, which no price sees) and the local prices of ArithmeticTensorPrices §§8.1–8.4 and the archimedean local prices of its §8.6, since a roadmap file imports no other roadmap's file.
+*Lean statements.* Suggested.lean states, with sorry proofs, the headline theorems 1.2(c), 2.4(d) (its first three clauses), 2.5(e), 9.5(f) and (h), 11.5(6) and (7), 12.1 and 13.1, with the definitions they need: the Gaussian width, tariffs, layouts, local matrices, prices as a structure of Prop-valued laws, the grouping of legs and the ℓ² operator norm, archimedean local prices, views, scored prices, the volume per row, the Bose measure and the switch. It restates the first intrinsic volume of SpectralPointsOfPlacedTensors §8.1, the grouping of legs of SpectralPointsOfPlacedTensors §1.1 (with its own numbering of index tuples, which no price sees) and the local prices of ArithmeticTensorPrices §§8.1–8.4 and the archimedean local prices of ArithmeticTensorPrices §8.6, since a roadmap file imports no other roadmap's file.
 
 ## Exact supplier contracts
 
@@ -1956,7 +1956,7 @@ The weighted type-class values of the planar-prices family are a supremum over t
 - [OAI26RHE] OpenAI, *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers*, OpenAI Math Release preprint, December 19, 2026 edition, repository openai/math. It is machine-written and not refereed. Cited by printed number:
   - Definition 3.4 and Theorem 3.5 (p. 114);
   - Theorem 3.27 (p. 125);
-  - Definitions 3.55 and 3.56 (p. 177), 3.57 (p. 178), 3.60 (p. 181) and 3.61 (p. 182);
+  - Definitions 3.55 and 3.56 (p. 177), 3.57 (p. 178) with the paragraph "One row and one tap" after it (p. 179), 3.60 (p. 181), and 3.61 with the paragraph "Mask comparison" (p. 182);
   - Section 3.10 (pp. 301–302), with Definition 3.149 and Lemma 3.150 (p. 302);
   - Definition 3.151, Lemma 3.152 and (3.26) (p. 304);
   - Section 3.11, with Definition 3.153 and Proposition 3.154 (p. 305).

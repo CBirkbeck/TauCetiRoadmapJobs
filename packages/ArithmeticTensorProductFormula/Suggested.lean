@@ -27,11 +27,11 @@ classes (`viewPrice`). The site space `ℝ × ℝ²` is `EuclideanSpace ℝ (Fin
 the hub axis, and the plane is `EuclideanSpace ℝ (Fin 2)`.
 
 `firstIntrinsicVolume` restates the first intrinsic volume of SpectralPointsOfPlacedTensors 8.1,
-`groupAlong` its grouping of legs of 1.1 (with its own numbering of index tuples), and `IsNonzero`,
-`pad`, `softMaxBits`, `IsIntegralRestriction`, `IsCoordBlockFamily`, `IsFlexiblePrice` and
-`IsLocalPrice` restate the local prices of ArithmeticTensorPrices 8.1–8.4, and `l2OpNorm` and
-`IsArchLocalPrice` its archimedean local prices of 8.6 (README 2.5), which a roadmap file cannot
-import.
+`groupAlong` the grouping of legs of SpectralPointsOfPlacedTensors 1.1 (with its own numbering of
+index tuples), and `IsNonzero`, `pad`, `softMaxBits`, `IsIntegralRestriction`,
+`IsCoordBlockFamily`, `IsFlexiblePrice` and `IsLocalPrice` restate the local prices of
+ArithmeticTensorPrices 8.1–8.4, and `l2OpNorm` and `IsArchLocalPrice` the archimedean local prices
+of ArithmeticTensorPrices 8.6 (README 2.5), which a roadmap file cannot import.
 
 Stated here:
 
