@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~37",
+  "head": "3eab65467a87f294953ffe729e168367486664d3",
+  "pr": 7247,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 154 changed lines since ef656da; new layer and affected supplier/consumer interfaces, adversarial instances, Milne page correction, earlier repairs, fingerprints, PR description and scope checked. Seeded sample checked where the changed locator intersects Poitou–Tate; untouched targets not reopened. Worker automatic checks passed; independent dependency and section checks, direct Lean elaboration and named-signature probe passed. NSW theorem text unavailable; open-head conflict verification limited.",
+  "text": "48b07ab9c7e2c079",
+  "supplier_gaps": "add"
+ }
+}
