@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~16",
+  "head": "80627937d0009c36f3bf6e40c4baab4a9ced166a",
+  "pr": 6839,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 79 changed lines since ae39318: the new Check of 1.4 computed (complex conjugation, Artin-Schreier); the rewritten 2.2 and step 4 of 3.2 checked against 9 Tau Ceti declarations opened at the pin and ClassFieldTheory 5.1 and 6.1 on main; the Frobenius bullet of 4.2 checked against LocalAnabelianGeometry 2.2 at this head; metadata core = true; seeded sample where it falls in the changed passages (1.4, 2.2, 3.2); automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; description read against the live head (one small correction); previous C01 and N01 carried.",
+  "text": "cb33fb2360640935",
+  "supplier_gaps": "add"
+ }
+}
