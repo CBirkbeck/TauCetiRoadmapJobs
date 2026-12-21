@@ -254213,10 +254213,42 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41683#issuecomment-7921791471"
+  },
+  {
+   "kind": "unparsed",
+   "source": "",
+   "locator": "",
+   "says": "Error** in ABE25 at Introduction, printed p. 6, after the k-th normalization condition: the source calls both ellipsoid-envelope functions capacities on all open sets; the upper envelope should be restricted to bounded sets or separately extended; affects a stated result. An unbounded cylinder cannot embed by a global Euclidean symplectomorphism into a bounded ellipsoid, so that envelope is infinite there, contradicting nontriviality.",
+   "should": "",
+   "affects": "",
+   "note": "",
+   "roadmap": "SymplecticContactAndFloerTopologyDictionary",
+   "job": "REV-DESIGN-SymplecticContactAndFloerTopologyDictionary~2",
+   "board_pr": 41651,
+   "head": "c6c7045",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41651#issuecomment-7922057938"
+  },
+  {
+   "kind": "misprint",
+   "source": "CG24",
+   "locator": "Definition 4.1, printed p. 34",
+   "says": "the source requires disjointness for every pair of disk indices including equal indices",
+   "should": "require distinct indices",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "SymplecticContactAndFloerTopologyDictionary",
+   "job": "REV-DESIGN-SymplecticContactAndFloerTopologyDictionary~2",
+   "board_pr": 41651,
+   "head": "c6c7045",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41651#issuecomment-7922057938"
   }
  ],
- "scanned_to": "2026-12-21T18:06:20Z",
- "updated": "2026-12-21T18:06:58Z",
+ "scanned_to": "2026-12-21T18:15:32Z",
+ "updated": "2026-12-21T18:17:44Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
