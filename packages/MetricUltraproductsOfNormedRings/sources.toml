@@ -1,0 +1,125 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "MetricUltraproductsOfNormedRings"
+
+[[source]]
+id = "HEI80"
+authors = "Stefan Heinrich"
+title = "Ultraproducts in Banach space theory"
+year = 1980
+venue = "J. reine angew. Math. 313 (1980), 72-104"
+locator_scheme = "page"
+locator = "p. 73 (countably incomplete ultrafilters); Proposition 1.5 and Definition 2.1 (p. 74); the norm formula and Definition 2.2 (p. 75); Proposition 3.1 (p. 76); Proposition 3.2, Theorem 3.3 (p. 76) and section 6 (from p. 83) named as not treated"
+url = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0313/LOG_0009.pdf"
+fetched_from = "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0313/LOG_0009.pdf"
+fetched_at = "2026-12-21T09:00:33Z"
+sha256 = "698523090a7666a0ecac8fb27aa1aeba7224284eb23423539ecec48216ad71dd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Goettingen digitisation (GDZ) of the printed article, read through OCR; pages are the printed numbers read from the running heads (the scan opens with a GDZ cover sheet)"
+cited_for = ["1", "2", "3", "4", "6", "8"]
+
+[[source]]
+id = "DAW07"
+authors = "Matthew Daws"
+title = "Ultrapowers of Banach algebras and modules"
+year = 2007
+venue = "Glasg. Math. J. 50 (2008), no. 3, 539--555."
+arxiv = "0708.4029v1"
+locator_scheme = "section"
+locator = "section 1.1 (pp. 2-3 of the arXiv version)"
+url = "https://arxiv.org/abs/0708.4029v1"
+fetched_at = "2026-12-21T08:57:58Z"
+sha256 = "4c6859a057fd5ad17b54cc32caaf7748127b0e0d61b700f88c245da79379189e"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "read in arXiv v1 (29 August 2007); the journal reference is the one the service recorded from the arXiv page, the journal version was not read, so the section and page are those of v1"
+cited_for = ["1", "2", "4"]
+
+[[source]]
+id = "GLG22"
+authors = "Luis C. García-Lirola, G. Grelier"
+title = "Lipschitz-free spaces, ultraproducts, and finite representability of metric spaces"
+year = 2022
+arxiv = "2207.06108v2"
+locator_scheme = "theorem"
+locator = "section 2.1 and Fact 2.1(a), (b), (d), (e) (pp. 2-3)"
+url = "https://arxiv.org/abs/2207.06108v2"
+fetched_at = "2026-12-21T08:58:00Z"
+sha256 = "1eba1c902034e6b484162b71e349bc8b81017e46c035ba977f4668ede06443e0"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2 (4 August 2022)"
+cited_for = ["1", "3", "6", "8"]
+
+[[source]]
+id = "MIH26"
+authors = "Tomoki Mihara"
+title = "Almost Free Non-Archimedean Banach Spaces and Relation to Large Cardinals"
+year = 2026
+arxiv = "2604.10526v2"
+locator_scheme = "theorem"
+locator = "Proposition 2.7 (p. 10) and Corollary 2.8 (pp. 10-11)"
+url = "https://arxiv.org/abs/2604.10526v2"
+fetched_at = "2026-12-21T08:58:55Z"
+sha256 = "67cc24d65da1289ef863ff8b78f58a41b71cfb41490e5434cca0ea42c42d39cb"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2; the cached text is partly recognised by OCR (41 of 70 PDF pages have no text layer), so formulas should be checked against the PDF"
+cited_for = ["1", "2", "3"]
+
+[[source]]
+id = "HL22"
+authors = "Martin Hils, Stefan Marian Ludwig"
+title = "An Approximate AKE Principle for Metric Valued Fields"
+year = 2022
+venue = "J. symb. log. 91 (2026) 1365-1387"
+doi = "10.1017/jsl.2026.10206"
+arxiv = "2208.10186v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.6 and Lemma 3.7 (pp. 12-13 of arXiv v2); Proposition 3.10 (p. 13) named as not treated"
+url = "https://doi.org/10.1017/jsl.2026.10206"
+fetched_at = "2026-12-21T08:58:56Z"
+sha256 = "c16d9a7457d656b8de91d0cf6487f461c702647fe8c2b6b1f468506a6f467fa0"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "read in arXiv v2 (30 July 2025); theorem and page numbers are those of v2; the journal version was not read and its numbering was not checked"
+cited_for = ["3", "4", "9"]
+
+[[source]]
+id = "FHS10"
+authors = "Ilijas Farah, Bradd Hart, David Sherman"
+title = "Model theory of operator algebras II: Model theory"
+year = 2010
+arxiv = "1004.0741v5"
+locator_scheme = "theorem"
+locator = "Proposition 4.3 (p. 9); section 4.4 and Proposition 4.11 (p. 12)"
+url = "https://arxiv.org/abs/1004.0741v5"
+fetched_at = "2026-12-21T08:58:59Z"
+sha256 = "e57949b47d8033a66ff7ed84a99a845f4d0d6694b23a22826c8907532108e246"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v5 (14 July 2013)"
+cited_for = ["4", "7"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/Analysis/Nonarchimedean (Ultraproduct/Basic.lean, Map.lean, Completeness.lean, AlgebraicClosure.lean; Saturation/Diagonal.lean, Ultrapower.lean, PBasis.lean; SphericalCompleteness.lean; FieldExtensions.lean; PotentArc.lean), lean/OAI/NumberTheory/RankCircuits (Virtual/Profiles.lean, Spectrum/Model.lean), lean/OAI/NumberTheory/EllipticRank/Apex/Hoist/Bool.lean, lean/OAI/RingTheory/Frobenius/Completion.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/Nonarchimedean/Ultraproduct/Basic.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/Nonarchimedean/Ultraproduct/Basic.lean"
+fetched_at = "2026-12-21T08:58:01Z"
+sha256 = "a67d143d85ce90e8b551ef7411e869b7156522ea193be1639b33b8c771b1058b"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "commit 25d68c0 (Apache-2.0), machine-written and not refereed, consulted as text, nothing built; Ultraproduct/Completeness.lean, AlgebraicClosure.lean, Map.lean, Saturation/PBasis.lean, SphericalCompleteness.lean and RankCircuits/Virtual/Profiles.lean were also read at that commit; file line numbers are those of the files"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
