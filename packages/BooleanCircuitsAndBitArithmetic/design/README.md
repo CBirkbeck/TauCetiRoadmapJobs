@@ -1129,16 +1129,19 @@ S_j = Σ (z_i : i ≤ j, κ_i = κ_j). Hence, for every predicate P on keys and 
 
 ### 10.3 Memory traces
 
-Let μ₀ : A → V, and let a *trace* be a list of operations (α_t, ρ_t, v_t), t < T, with α_t ∈ A,
-ρ_t ∈ {read, write} and v_t ∈ V. It is *consistent* if, starting from μ₀ and executing the
-operations in order, each write sets the value at α_t to v_t and each read finds v_t there.
+Fix a linear order ≤ on the set A of addresses; for addresses coded on w_a bits it is the numeral
+order of the codes. Let μ₀ : A → V, and let a *trace* be a list of operations (α_t, ρ_t, v_t),
+t < T, with α_t ∈ A, ρ_t ∈ {read, write} and v_t ∈ V. It is *consistent* if, starting from μ₀ and
+executing the operations in order, each write sets the value at α_t to v_t and each read finds v_t
+there.
 
-- The trace is consistent if and only if, along π = `Tuple.sort` α, every read has the value of
-  the previous operation at the same address, or μ₀ of its address when there is none.
+- The trace is consistent if and only if, along π = `Tuple.sort` α for ≤, every read has the value
+  of the previous operation at the same address, or μ₀ of its address when there is none.
 - For V = {0,1}^w, A coded on w_a bits and μ₀ = 0, the test of the second condition on a trace
   listed in the order π, which compares each operation only with the previous one, has a circuit
   over B₂ with at most (T − 1)(2w_a + 3w) + w gates for T ≥ 1; in particular one with at most
-  (T − 1)(2w_a + 3w + 2) + w gates.
+  (T − 1)(2w_a + 3w + 2) + w gates. The circuit compares addresses only for equality, so it serves
+  every linear order on A.
 
 (Proved here.)
 
@@ -1149,27 +1152,32 @@ operations in order, each write sets the value at α_t to v_t and each read find
 - With μ₀ = 0, the trace write(a, 1), write(b, 2), read(a, 1) is consistent. The order that sorts
   the addresses but places read(a, 1) before write(a, 1) is not stable, and along it the read sees
   μ₀(a) = 0: stability is needed.
+- The trace write(a, 0), write(b, 0) is consistent from μ₀ = 0, and π = (0, 1) if a < b while
+  π = (1, 0) if b < a: π depends on the order fixed on A, not on α alone, and the equivalence holds
+  for each choice.
 
 ### 10.4 Checking lookups by a permutation
 
+Let A carry the linear order ≤ fixed in 10.3 (the numeral order for addresses coded on w_a bits).
 Let M writes (α_j, d(α_j)), j < M, be followed by Q reads (q_i, v_i), i < Q, with every q_i equal to
 some α_j, and key the record t by its address and its tag (0 for a write, 1 for a read). A
 permutation π of the M + Q records passes the *order test* if consecutive records along π increase
-in (address, tag, position), and the *value test* if each read along π has the value of the record
-just before it. Both tests pass if and only if π = `Tuple.sort` of the keys and v_i = d(q_i) for
-every i. (Proved here; OAI26lib: HeckeWeil/Flats/Deploy/LoadTag.lean, ordered_iff and verify_iff, a
-form of the statement without the tag, in which the value test asks equal values at equal
-addresses.)
+lexicographically in (address, tag, position), addresses compared by ≤, and the *value test* if
+each read along π has the value of the record just before it. Both tests pass if and only if
+π = `Tuple.sort` of the keys, for the lexicographic order on (address, tag) given by ≤ and 0 < 1,
+and v_i = d(q_i) for every i. (Proved here; OAI26lib: HeckeWeil/Flats/Deploy/LoadTag.lean,
+ordered_iff and verify_iff, a form of the statement without the tag, in which the value test asks
+equal values at equal addresses.)
 
 - *Initial memory.* The trace of the M writes followed by the Q reads is consistent (10.3) from
   every initial content μ₀ if and only if v_i = d(q_i) for every i: after the writes the value at
   each α_j is d(α_j), whatever μ₀ is.
 - *Without the tag.* Since every write precedes every read, consecutive records increase in
   (address, tag, position) exactly when they increase in (address, position), and `Tuple.sort` of
-  the keys is `Tuple.sort` of the addresses a_0, …, a_(M+Q−1). Along such a π every read has an
-  earlier record at its address, so the value test is the adjacent condition of 10.3. Hence π and
-  v pass the order test in (address, position) and the adjacent condition of 10.3 along π if and
-  only if π = `Tuple.sort` a and v_i = d(q_i) for every i.
+  the keys is `Tuple.sort` of the addresses a_0, …, a_(M+Q−1) for ≤. Along such a π every read has
+  an earlier record at its address, so the value test is the adjacent condition of 10.3. Hence π
+  and v pass the order test in (address, position), addresses compared by ≤, and the adjacent
+  condition of 10.3 along π if and only if π = `Tuple.sort` a for ≤ and v_i = d(q_i) for every i.
 
 *Needs:* §10.3; Mathlib `Tuple.sort`, `Tuple.eq_sort_iff`, `IsStable`.
 
@@ -1181,8 +1189,8 @@ addresses.)
 ### Examples
 
 The odd–even count and a small instance of batched lookup (10.1); totals over unsorted keys and
-against limits (10.2); a three-operation trace and an unstable order (10.3); a write and a read
-from either initial value (10.4).
+against limits (10.2); a three-operation trace, an unstable order and the two orders of two
+addresses (10.3); a write and a read from either initial value (10.4).
 
 ### Dependencies
 
