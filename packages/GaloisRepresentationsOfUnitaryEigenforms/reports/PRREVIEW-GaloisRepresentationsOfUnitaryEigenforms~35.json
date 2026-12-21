@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisRepresentationsOfUnitaryEigenforms~35",
+  "head": "84a6ba65f84e9b1bf4b4ad388b2c03ec0dc68ca8",
+  "pr": 7294,
+  "folder": "ShortGRH/GaloisRepresentationsOfUnitaryEigenforms",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 7 changed lines since 913e97b: the three previous small corrections (C01 origin paragraph and route of 2.3, C02 list of results taken from other roadmaps, C03 description) are repaired; the three changed passages read; the three citations of IntegralHeckeAndGaloisDeterminants §§0.2, 0.5, 1.2 resolved on main; fingerprint kinds (2 editorial) confirmed; dependency check 0 problems, section check 0 findings; automatic checks all passed; title and description agree with the head; no sampled target in changed text.",
+  "text": "af416dc4c03aea6e",
+  "supplier_gaps": "add"
+ }
+}
