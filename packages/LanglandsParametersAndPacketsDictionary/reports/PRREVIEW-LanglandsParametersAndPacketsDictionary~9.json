@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParametersAndPacketsDictionary~9",
+  "head": "0a7a197ecca6a16c368de197f32be7d80511f4f5",
+  "pr": 7668,
+  "folder": "LanglandsParametersAndPacketsDictionary",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 231 changed lines since 8c9484b; every statement, proof route and Check of the new sections 3.1a, 3.1b and 3.3a recomputed (adversarial table with values); Buzzard-Gee section 2.3, Definitions 2.3.1 and 2.3.3 and Lemma 2.3.2 read at their locators; nine supplier citations resolved on main; the two Tau Ceti declarations opened at the pin; automatic checks, dependency check, section check and supplier-gap check rerun with 0 problems; Suggested.lean unchanged and elaborates; the five fingerprint changes confirmed editorial; overlap with open pull request 7670 raised as a small correction and for the human reviewers",
+  "text": "ab27b35d474fef57",
+  "supplier_gaps": "add"
+ }
+}
