@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Polylogarithms~17",
+  "head": "723fdc8428588a68d2adc673173616d697ce2228",
+  "pr": 7287,
+  "folder": "Polylogarithms",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 25 changed lines since 30b92e5: the repair of R01 (curve, residue points and target of the eta regulator in 5.13, open and proper cases) recomputed on G_m, P^1 and the punctured disk; the two P^1 Checks recomputed; the new source Kato04 2.10 p.130 fetched from Numdam and read at its locator; the three supplier citations of 5.13 resolved on main; previous C01-C04 and N01-N02 repaired, N03 carried; dependency, section and sign checks 0 problems; Suggested.lean elaborates with 8 sorry warnings only; fingerprint record read; conflict with open pull request 2772 in the references noted as a small correction.",
+  "text": "857c0b9c50796b12",
+  "supplier_gaps": "add"
+ }
+}
