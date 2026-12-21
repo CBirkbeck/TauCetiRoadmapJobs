@@ -168,7 +168,7 @@ it is cited, not checked.
 ### 1.4 Cylindrical capacity
 
 The **cylindrical capacity** is `c_Z(M, ω) = inf{πr² : (M, ω) ↪ Z²ⁿ(r)}`, with `inf ∅ = ∞`, and the
-relative form on subsets of `ℂⁿ` uses relative embeddings (CHLS07 §2.1; ABE25 §1). That it is a
+relative form on subsets of `ℂⁿ` uses relative embeddings (CHLS07 §3.2; ABE25 §1). That it is a
 normalized capacity is again nonsqueezing, cited.
 
 **Checks.**
@@ -249,7 +249,8 @@ A **convex body** `K ⊂ ℝ²ⁿ` is a compact convex set with nonempty interio
 ⟨v, y − x⟩ ≤ 0 for all y ∈ K}` is its normal cone at `x ∈ ∂K` (ConvexAnalysisAndDuality §3.7). A
 **generalized closed characteristic** on `∂K` is a nonconstant absolutely continuous `T`-periodic
 loop `γ : ℝ → ∂K`, `T > 0`, with `γ̇(t) ∈ J N_K(γ(t))` for almost every `t`. Its **action** is
-`A(γ) = ½ ∫₀ᵀ ⟨−Jγ̇(t), γ(t)⟩ dt` (AAO14 §2.3 and Definition 2.6; AAO08 §1.3 (1.3.1); HK19 §2.1).
+`A(γ) = ½ ∫₀ᵀ ⟨−Jγ̇(t), γ(t)⟩ dt` (AAO14 §2.3 and Definition 2.6; AAO08 §1.3 (1.3.1); HK19 §2.2,
+Definition 2.1).
 
 AAO14 Definition 2.6 asks for piecewise smooth loops with one-sided derivatives in `J N_K` at every
 time and counts `|A(γ)|`; the absolutely continuous, oriented form here contains that one.
@@ -555,10 +556,11 @@ weighted links whose circles are embedded Reeb orbits. For weighted links `α` a
 `β = {(β_j, n_j)}`, `H₂(M, α, β)` is the set of
 singular two-chains `Σ` in `M` with `∂Σ = Σ_i m_i α_i − Σ_j n_j β_j`, modulo boundaries of
 three-chains (Hut14 §3.1). A **representative** of `Z ∈ H₂(M, α, β)` is a smooth map
-`f : S → [−1, 1] × M` from a compact oriented surface whose restriction to `∂S` consists of
-positively oriented covers of the circles `{1} × α_i`, of total degree `m_i`, and negatively
-oriented covers of the circles `{−1} × β_j`, of total degree `n_j`, and whose projection to `M`
-represents `Z` (Hut14 §3.2). For a cobordism `X` whose boundary is `Y₊ ⊔ −Y₋`, with `α ⊂ Y₊` and
+`f : S → [−1, 1] × M`, `S` a compact oriented surface, that maps each component of `∂S` by an
+orientation-preserving covering onto some `{1} × α_i` or by an orientation-reversing covering onto
+some `{−1} × β_j`, the degrees of the coverings onto `{1} × α_i` adding up to `m_i` and those onto
+`{−1} × β_j` to `n_j` in absolute value, and whose composite with the projection to `M` has class
+`Z` (Hut14 §3.2). For a cobordism `X` whose boundary is `Y₊ ⊔ −Y₋`, with `α ⊂ Y₊` and
 `β ⊂ Y₋`, `H₂(X, α, β)` is the case `M = X`. When `M` is a three-manifold, the weighted links and
 the sets `H₂(M, α, β)` are those of EmbeddedContactHomologyDictionary §1.4, which identifies the
 chain-level set with a subset of `H₂(M, |α| ∪ |β|; ℤ)`; this section states them in a manifold of
@@ -810,10 +812,11 @@ holomorphic discs in `ℝ × ℝ³` is a cited comparison (ENS02; EN18 §3.1), n
 For a field `k`, an **augmentation** of `(A_Λ, ∂)` is a unital ring homomorphism `ε : A_Λ → k` with
 `ε(a) = 0` whenever `|a| ≠ 0` and `ε ∘ ∂ = 0`; the `ε(t_i)` are automatically units. For an integer
 `ρ ≥ 0`, a **`ρ`-graded augmentation** asks `ε(a) = 0` only when `|a| ≢ 0` mod `ρ` (EN18 §4.1 and
-Remark 4.1). The **augmentation variety** `Aug(Λ; k)` is the set of augmentations, identified
-through `ε ↦ ((ε(a))_{|a|=0}, (ε(t_i))_i)` with the closed subvariety of `k^{N₀} × (k^×)^m` cut out
-by the polynomial equations `ε(∂a) = 0` for the chords of degree `1`; it is affine. An augmentation
-exists only when every `|t_i| = 0`, since `ε(t_i)` is a unit; then `R_Λ` lies in degree `0`, and after
+Remark 4.1). The **augmentation variety** `Aug(Λ; k)` is the set of augmentations. An augmentation
+exists only when every `|t_i| = 0`, since `ε(t_i)` is a unit, and likewise a `ρ`-graded one only
+when `ρ` divides every `|t_i|`. When every `|t_i| = 0`, `ε ↦ ((ε(a))_{|a|=0}, (ε(t_i))_i)` identifies
+`Aug(Λ; k)` with the closed subvariety of `k^{N₀} × (k^×)^m` cut out by the polynomial equations
+`ε(∂a) = 0` for the chords of degree `1`; it is affine. Then `R_Λ` lies in degree `0`, and after
 base change along `R_Λ → k`, `t_i ↦ ε(t_i)`, an augmentation is a `TauCeti.DGAlgAugmentation` of the
 regraded algebra of §5.4.
 
@@ -846,10 +849,10 @@ and DG augmentations; Mathlib's free algebras, Laurent polynomials and multivari
 
 ### 6.1 Exact Lagrangian cobordisms and fillings
 
-Let `Λ₊` and `Λ₋` be Legendrian links in `ℝ³` and `(X, β)` an exact symplectic four-manifold,
-`ω = dβ`, whose positive and negative ends agree with those of the symplectization `(ℝ × ℝ³,
-e^s α₀)`. An oriented exact Lagrangian `L ⊂ X`, `β|_L = df`, is an **exact Lagrangian cobordism**
-from `Λ₊` to `Λ₋` if for some `T > 0`:
+Fix an exact symplectic four-manifold `(X, β)`, `ω = dβ`, which coincides with the symplectization
+`(ℝ × ℝ³, e^s α₀)` where `|s|` is large. Given Legendrian links `Λ₊` and `Λ₋` in `ℝ³`, an oriented
+Lagrangian surface `L ⊂ X` on which `β` is exact, `β|_L = df`, is an **exact Lagrangian
+cobordism** from `Λ₊` to `Λ₋` when there is a `T > 0` with:
 - `L ∩ ((T, ∞) × ℝ³) = (T, ∞) × Λ₊` and `L ∩ ((−∞, −T) × ℝ³) = (−∞, −T) × Λ₋`;
 - `f` is constant on each of these two ends;
 - `L` minus the two ends is compact, with boundary `Λ₊ − Λ₋`.
@@ -862,7 +865,7 @@ Definition 1.1). The symplectization is that of ContactGeometry §4.1, with the 
   primitive is constant.
 - Two cobordisms, from `Λ₂` to `Λ₁` and from `Λ₁` to `Λ₀`, concatenate along their common end to one
   from `Λ₂` to `Λ₀`, after adding constants to the primitives (EHK16 §1.2).
-- A filling of `Λ` has no negative end, so its part in `{t ≤ T}`, below the cylindrical end
+- A filling of `Λ` has no negative end, so its part in `{s ≤ T}`, below the cylindrical end
   `(T, ∞) × Λ`, is a compact surface with boundary `{T} × Λ`.
 
 *Needs:* §5.1; ContactGeometry §4.1; CotangentLagrangian §2.2.
@@ -1278,21 +1281,26 @@ does not apply. On `C^σ(Y, s)` the **blown-up gradient** is the vector field
 `V^σ(B, r, ψ) = (½ ∗F_{B^t} + r² ρ^{−1}(ψψ*)₀, Λ(B, ψ) r, D_B ψ − Λ(B, ψ) ψ)`, with
 `Λ(B, ψ) = Re⟨ψ, D_B ψ⟩_{L²}`; it pulls back the gradient of §8.4 along the blow-down on
 `{r > 0}`, extends smoothly to the boundary and is tangent to it (KMOS07 §4.2). A **perturbation**
-is the formal gradient `q` of a gauge-invariant function on `C(Y, s)` from the Banach space of tame
-perturbations, with blown-up field `q^σ` (LM18 §§4.2–4.4, which restate the tame and very tame
-classes); it is **admissible** if every zero of `V^σ + q^σ` in `B^σ(Y, s)` is nondegenerate, every
-moduli space of §9.2 is regular, and no reducible critical point lies over a Spinᶜ structure with
-non-torsion `c₁(s)` (LM18 §4.5; KMOS07 §4.5, Definition 4.6, where such perturbations are called
-regular).
+is the formal gradient `q` of a gauge-invariant function on `C(Y, s)`, taken from a chosen large
+Banach space of tame perturbations, with blown-up field `q^σ` (LM18 Definitions 4.3.1 and 4.3.3;
+LM18 §4.4 restates the very tame class). A zero of `V^σ + q^σ` in `B^σ(Y, s)` is **nondegenerate**
+if `0` is not in the spectrum of the derivative of `V^σ + q^σ` there, taken on `B^σ(Y, s)`, that is,
+transversally to the gauge orbit (KMOS07 §4.5; LM18 Definition 4.5.1). Admissible perturbations,
+which also ask the moduli spaces of trajectories to be regular, are defined at the end of §9.2.
 
 The zeros of `V^σ + q^σ` in `B^σ(Y, s)` are the **critical points**. Those with `r > 0` are
 **irreducible**, the set `C^o`. A reducible one is `[B, 0, ψ]` with `[B, 0]` a reducible zero of the
 perturbed gradient and `ψ` a unit eigenvector of the perturbed Dirac operator `D_{B,q}` with
 eigenvalue `λ`; it is **boundary-stable** if `λ > 0`, the set `C^s`, and **boundary-unstable** if
-`λ < 0`, the set `C^u` (KMOS07 §4.5, Definition 4.4). In the **Morse–Bott** version, the critical
-set is a union of closed submanifolds of `B^σ(Y, s)`, each consisting entirely of reducibles or of
-irreducibles, whose normal Hessians are invertible (Lin18 Chapter 2, Definitions 1.1 and 1.2;
-KLMM26 Definition 3.6).
+`λ < 0`, the set `C^u` (KMOS07 §4.5, Definition 4.4). A reducible critical point `[B, 0, ψ]` is
+nondegenerate exactly when `λ ≠ 0`, `λ` is a simple eigenvalue of `D_{B,q}`, and `[B, 0]` is a
+nondegenerate zero of the perturbed gradient restricted to the reducible locus, transversally to the
+gauge orbit; an irreducible one is nondegenerate exactly when its blow-down is a nondegenerate zero
+of the perturbed gradient on `B(Y, s)`, in the same sense (LM18 Proposition 4.5.2). So, when every
+critical point is nondegenerate, every reducible one is boundary-stable or boundary-unstable. In the
+**Morse–Bott** version, the critical set is a union of closed submanifolds of `B^σ(Y, s)`, each
+consisting entirely of reducibles or of irreducibles, whose normal Hessians are invertible (Lin18
+Chapter 2, Definitions 1.1 and 1.2; KLMM26 Definition 3.6).
 
 **Checks.**
 - For `b₁(Y) = 0` and `q = 0`, the reducible zeros downstairs are the `[B, 0]` with `F_{B^t} = 0`,
@@ -1301,7 +1309,12 @@ KLMM26 Definition 3.6).
   eigenvector of `D_B`, one for each eigenvalue when the spectrum is simple (KMOS07 Example
   4.2.1).
 - An eigenvalue of multiplicity `m` gives the critical submanifold `ℂP^{m−1}` in the boundary
-  fibre, the projective space of its eigenspace.
+  fibre, the projective space of its eigenspace. For `m ≥ 2` none of its points is nondegenerate,
+  since the derivative vanishes along the tangent directions of `ℂP^{m−1}`, as the simplicity
+  condition above predicts. For `λ ≠ 0` and `[B, 0]` nondegenerate on the reducible locus its normal
+  Hessian is invertible (it acts by `λ′ − λ ≠ 0` on an eigenvector of another eigenvalue `λ′` in the
+  fibre, and by `λ` in the direction of `r`), so it is a critical submanifold of the Morse–Bott
+  version.
 - Near a reducible critical point of eigenvalue `λ`, the downward flow has `ṙ = −Λ r ≈ −λ r`: for
   `λ > 0` the direction normal to the boundary is stable, which is the name.
 - The blow-down identifies `C^o` with the irreducible zeros of the perturbed gradient on
@@ -1321,9 +1334,26 @@ in the relative homotopy class `z`, and `M(𝔞, 𝔟) = ⋃_z M_z(𝔞, 𝔟)`;
 **boundary-obstructed** if `𝔞` and `𝔟` are reducible, `𝔞` boundary-stable and `𝔟`
 boundary-unstable (KMOS07 §4.5, Definition 4.5). The **broken trajectories** `M̆⁺(𝔞, 𝔟)` are the
 finite sequences `(γ̆₁, …, γ̆_l)`, `l ≥ 1`, with `γ̆_i ∈ M̆(𝔞_{i−1}, 𝔞_i)`, `𝔞₀ = 𝔞` and
-`𝔞_l = 𝔟`. The relative grading `gr_z(𝔞, 𝔟)` is the index of the linearized operator along a path
-in the class `z` (HeegaardFloer §2.4); for regular moduli spaces `dim M_z = gr_z` when not
-boundary-obstructed and `gr_z + 1` when boundary-obstructed, cited (KMOS07 §4.5; LM18 §4.6).
+`𝔞_l = 𝔟`.
+
+Suppose that every zero of `V^σ + q^σ` is nondegenerate (§9.1). The **linearized operator** `Q_γ` of
+a trajectory `γ` is the linearization at `γ` of the trajectory equation on paths from `𝔞` to `𝔟`,
+together with the linearized local Coulomb condition, the formal adjoint of the infinitesimal gauge
+action on `ℝ × Y`, between the Sobolev completions (LM18 §4.5, (49)–(50)). A moduli space
+`M(𝔞, 𝔟)` is **regular** if at each of its points `Q_γ` is surjective when `M(𝔞, 𝔟)` is not
+boundary-obstructed, and has cokernel of dimension one when it is boundary-obstructed (LM18
+Definition 4.5.7; KMOS07 Definition 4.6 states the same as a transverse intersection in
+`B^σ(Y, s)`, taken in its boundary in the boundary-obstructed case). The relative grading
+`gr_z(𝔞, 𝔟)` is the index of the linearized operator along a path in the class `z`
+(HeegaardFloer §2.4); for regular moduli spaces `dim M_z = gr_z` when not boundary-obstructed and
+`gr_z + 1` when boundary-obstructed, cited (KMOS07 §4.5; LM18 §4.6).
+
+A perturbation of §9.1 is **admissible** if every zero of `V^σ + q^σ` in `B^σ(Y, s)` is
+nondegenerate, every moduli space `M(𝔞, 𝔟)` is regular, and no reducible critical point lies over a
+Spinᶜ structure with non-torsion `c₁(s)` (KMOS07 §4.5, Definition 4.6, where such perturbations are
+called regular; LM18 Definition 4.5.8 asks the first two conditions). Admissible perturbations exist,
+cited (KMOS07 §4.5; LM18 Theorem 4.5.9 finds perturbations meeting the first two conditions in every
+large Banach space of tame perturbations).
 
 **Checks.**
 - Over a reducible `[B, 0]` with `q = 0`, a boundary trajectory solves `ψ̇ = −(D_Bψ − Λψ)` on the
@@ -1331,6 +1361,19 @@ boundary-obstructed and `gr_z + 1` when boundary-obstructed, cited (KMOS07 §4.5
   eigenvectors `φ₁, φ₂` with eigenvalues `λ₁ > λ₂`, `ψ(t) = (e^{−λ₁t}φ₁ + e^{−λ₂t}φ₂)/‖·‖` tends to
   `φ₁` as `t → −∞` and to `φ₂` as `t → +∞`: boundary trajectories run from larger to smaller
   eigenvalue.
+- In the first Check take `λ₁ > 0 > λ₂`: the trajectory runs from a boundary-stable to a
+  boundary-unstable point, so its moduli space is boundary-obstructed. Along it `r ≡ 0`, and `r`
+  enters the other components of `V^σ` only through `r²` and the Coulomb condition not at all, so
+  `Q_γ` is the direct sum of its part along the boundary and the normal operator
+  `ρ ↦ ρ̇ + Λ(t)ρ`, with `Λ(t) → λ₁` as `t → −∞` and `Λ(t) → λ₂` as `t → +∞`. Its kernel is `0`,
+  since `exp(−∫₀ᵗ Λ)` grows at both ends, and its cokernel is spanned by `exp(∫₀ᵗ Λ)`, which decays
+  at both ends. So `Q_γ` is never surjective at such a trajectory, and asking surjectivity there too
+  would make every moduli space containing one irregular. Cokernel of dimension one means that the
+  part along the boundary is surjective, the transversality in the boundary of KMOS07 Definition
+  4.6, and then `dim M = ind Q_γ + 1 = gr_z + 1`.
+- For `λ₁ > λ₂ > 0` the same normal operator is invertible, `exp(−∫₀ᵗ Λ)` growing at `−∞` and
+  `exp(∫₀ᵗ Λ)` at `+∞`; the moduli space is not boundary-obstructed, and regularity asks `Q_γ` to be
+  surjective.
 - No irreducible trajectory starts at a boundary-stable `𝔞`: near `𝔞`, `ṙ ≈ −λ r` with `λ > 0`, so
   going back in time `r` grows unless `r ≡ 0`. Symmetrically none ends at a boundary-unstable `𝔟`
   (KMOS07 Remark 4.5.1).
@@ -1475,8 +1518,8 @@ pointed `G`-homotopy type of a `G`-CW complex and `q ∈ Q`. There are no morphi
 is the formal desuspension of `X` by `Σ_i q_i V_i`. Manolescu's category is `G = S¹`, `𝒱 = (ℝ, ℂ)`,
 `Q = ℤ × ℚ`, with objects written `(X, m, n)` (Man03 §6); the `Pin(2)` and `S¹ × ℤ/p` instances
 carry the corresponding homotopy types of §10.3 (Man16 §3.4, which works with `G`-spectra indexed on
-a universe; KPT26 §3). GeneralizedCohomology §2.4 is the nonequivariant stable category and §5.1 its
-finite spectra.
+a universe; KPT26 §§4.1 and 5.2). GeneralizedCohomology §2.4 is the nonequivariant stable category
+and §5.1 its finite spectra.
 
 **Checks.**
 - `(V_i⁺ ∧ X, q + e_i) ≅ (X, q)`, by the identity in the colimit; for `E` with trivial action,
@@ -1526,7 +1569,7 @@ whose circle-fixed points form a sphere `(ℝ̃^s)⁺` (Man16 §3). For a `ℤ/p
 on `Y` preserving `s` and `g`, the circle and `ℤ/p` act together and the construction, with a
 cutoff invariant under `S¹ × ℤ/p`, gives the
 `(S¹ × ℤ/p)`-equivariant homotopy type, a space of type `ℤ_p`-SWF in the sense of KPT26
-Definition 5.1 (KPT26 §3).
+Definition 5.1 (KPT26 §§4.1 and 5.2).
 
 **Checks.**
 - The sign of the flow, in the one-dimensional model `V = ℝ`, `l = −1`, `c = 0`, `λ < −1 < 0 < µ`:
@@ -1638,11 +1681,11 @@ agreement on every convex body (AAO08 Theorem 1.3; AAO14 Lemma 2.4 and Propositi
 AK22, Corollary of the Introduction; GR24 Theorem 1.2); the failure of Viterbo's inequality (HKO26
 Theorem 1.3); full fillings and infinite staircases of specific targets (CGHMP; MSi25 Theorem A;
 CGHM18 §1.1); the invariance of the Chekanov–Eliashberg algebra under Legendrian isotopy (EN18
-§3.3); the effect of disk surgery on fillings (CG24 §4.4); the transversality, compactness and
-`∂² = 0` of monopole Floer theory and its invariance (KMOS07 §§4.5–4.7; LM18 Theorem 4.7.1; KM07
-Definition 22.1.3 for the signs); the existence of equivariant index pairs and the invariance of
-the Seiberg–Witten Floer homotopy type (Man03 Theorems 1 and 4; LM18 Theorem 3.5.1); and the
-equivalence of the two Seiberg–Witten Floer homologies (LM18 Theorem 1.2.1).
+§3.2, Theorem 3.10); the effect of disk surgery on fillings (CG24 §4.4); the transversality,
+compactness and `∂² = 0` of monopole Floer theory and its invariance (KMOS07 §§4.5–4.7; LM18
+Theorem 4.7.1; KM07 Definition 22.1.3 for the signs); the existence of equivariant index pairs and
+the invariance of the Seiberg–Witten Floer homotopy type (Man03 Theorems 1 and 4; LM18 Theorem 3.5.1);
+and the equivalence of the two Seiberg–Witten Floer homologies (LM18 Theorem 1.2.1).
 
 Not owners of anything here: SymplecticFieldTheory has the orbit algebra of a contact manifold, not
 the algebra of Reeb chords of a Legendrian link; FukayaTheory has only compact branes;

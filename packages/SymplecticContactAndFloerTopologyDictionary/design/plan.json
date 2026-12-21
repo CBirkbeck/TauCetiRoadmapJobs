@@ -196,7 +196,7 @@
           ],
           "locator": {
             "source": "CHLS07",
-            "where": "§2.1; ABE25 §1"
+            "where": "§3.2; ABE25 §1"
           },
           "prerequisites": [
             "target:1.2",
@@ -313,7 +313,7 @@
           ],
           "locator": {
             "source": "AAO14",
-            "where": "§2.3 and Definition 2.6; AAO08 §1.3 (1.3.1); HK19 §2.1"
+            "where": "§2.3 and Definition 2.6; AAO08 §1.3 (1.3.1); HK19 §2.2, Definition 2.1"
           },
           "prerequisites": [
             "roadmap:ConvexAnalysisAndDuality §3.7",
@@ -1246,7 +1246,7 @@
           "id": "5.5",
           "kind": "definition",
           "name": "augmentations and the augmentation variety",
-          "statement": "Augmentations ε : A_Λ → k (degree-zero support, ε∘∂ = 0), ρ-graded augmentations, and the affine variety Aug(Λ; k).",
+          "statement": "Augmentations ε : A_Λ → k (degree-zero support, ε∘∂ = 0), ρ-graded augmentations; an augmentation exists only when every |t_i| = 0, a ρ-graded one only when ρ divides every |t_i|; when every |t_i| = 0, the affine variety Aug(Λ; k) cut out by ε(∂a) = 0 for the chords of degree 1.",
           "hypotheses": [
             "k field",
             "ρ ≥ 0"
@@ -1914,14 +1914,14 @@
           "id": "9.1",
           "kind": "definition",
           "name": "blown-up gradient, perturbations and critical points",
-          "statement": "The blown-up vector field V^σ, tame perturbations and their blow-ups, admissible (regular) perturbations, and critical points of types irreducible, boundary-stable and boundary-unstable; Morse–Bott critical submanifolds.",
+          "statement": "The blown-up vector field V^σ, perturbations from a chosen large Banach space of tame perturbations and their blow-ups, nondegenerate zeros (0 not in the spectrum of the derivative on B^σ) with the criterion at reducibles (λ ≠ 0, λ simple, nondegenerate on the reducible locus), and critical points of types irreducible, boundary-stable and boundary-unstable; Morse–Bott critical submanifolds.",
           "hypotheses": [
             "(Y, g, s) as in 8.2",
             "Y connected"
           ],
           "locator": {
             "source": "KMOS07",
-            "where": "§§2.1, 4.2, 4.5, Definitions 4.4 and 4.6; LM18 §§4.2–4.5; Lin18 Chapter 2 §1; KLMM26 Definition 3.6"
+            "where": "§§2.1, 4.2, 4.5, Definition 4.4; LM18 Definitions 4.3.1, 4.3.3 and 4.5.1, §4.4, Proposition 4.5.2; Lin18 Chapter 2 §1; KLMM26 Definition 3.6"
           },
           "prerequisites": [
             "target:8.4",
@@ -1934,9 +1934,9 @@
               "statement": "V^σ"
             },
             {
-              "name": "IsAdmissiblePerturbation",
+              "name": "IsNondegenerateZero",
               "role": "definition",
-              "statement": "nondegenerate critical points, regular moduli, no non-torsion reducibles"
+              "statement": "0 not in the spectrum of the derivative of V^σ + q^σ on B^σ"
             },
             {
               "name": "criticalType",
@@ -1953,7 +1953,7 @@
             {
               "name": "multiplicity",
               "kind": "computation",
-              "statement": "an eigenvalue of multiplicity m gives ℂP^{m−1}"
+              "statement": "an eigenvalue of multiplicity m gives ℂP^{m−1}, whose points are degenerate for m ≥ 2 and which is a Morse–Bott critical submanifold for λ ≠ 0"
             },
             {
               "name": "stable_name",
@@ -1966,13 +1966,13 @@
           "id": "9.2",
           "kind": "definition",
           "name": "trajectory moduli spaces",
-          "statement": "Trajectories of −(V^σ + q^σ) between critical points, moduli spaces M_z(𝔞, 𝔟), reducible parts, unparametrized and broken trajectories, boundary-obstructed pairs, relative gradings; dimension formulas cited.",
+          "statement": "Trajectories of −(V^σ + q^σ) between critical points, moduli spaces M_z(𝔞, 𝔟), reducible parts, unparametrized and broken trajectories, boundary-obstructed pairs, the linearized operator Q_γ with the Coulomb condition, regular moduli spaces (Q_γ surjective, or cokernel of dimension one when boundary-obstructed), admissible perturbations (nondegenerate zeros, regular moduli spaces, no reducibles over non-torsion c₁(s)), relative gradings; dimension formulas and existence of admissible perturbations cited.",
           "hypotheses": [
-            "admissible perturbation"
+            "a perturbation of 9.1 whose zeros are nondegenerate"
           ],
           "locator": {
             "source": "KMOS07",
-            "where": "§4.5, Definition 4.5 and Remark 4.5.1; LM18 §4.6"
+            "where": "§4.5, Definitions 4.5 and 4.6 and Remark 4.5.1; LM18 §4.5, (49)–(50), Definitions 4.5.7 and 4.5.8, Theorem 4.5.9; LM18 §4.6"
           },
           "prerequisites": [
             "target:9.1",
@@ -1995,6 +1995,21 @@
               "name": "brokenTrajectories",
               "role": "definition",
               "statement": "M̆⁺(𝔞, 𝔟)"
+            },
+            {
+              "name": "linearizedOperator",
+              "role": "definition",
+              "statement": "Q_γ, with the linearized local Coulomb condition"
+            },
+            {
+              "name": "IsRegularModuli",
+              "role": "definition",
+              "statement": "Q_γ surjective at every point, or with cokernel of dimension one when boundary-obstructed"
+            },
+            {
+              "name": "IsAdmissiblePerturbation",
+              "role": "definition",
+              "statement": "nondegenerate critical points, regular moduli, no non-torsion reducibles"
             }
           ],
           "tests": [
@@ -2002,6 +2017,16 @@
               "name": "boundary_flow",
               "kind": "computation",
               "statement": "boundary trajectories run from larger to smaller eigenvalues"
+            },
+            {
+              "name": "boundary_obstructed_cokernel",
+              "kind": "computation",
+              "statement": "for a boundary trajectory from λ₁ > 0 to λ₂ < 0 the normal operator d/dt + Λ(t) has kernel 0 and cokernel spanned by exp(∫Λ), so Q_γ is never surjective and regularity asks cokernel one"
+            },
+            {
+              "name": "nonobstructed_invertible",
+              "kind": "computation",
+              "statement": "for λ₁ > λ₂ > 0 the normal operator d/dt + Λ(t) is invertible"
             },
             {
               "name": "no_irreducible",
@@ -2200,7 +2225,7 @@
           ],
           "locator": {
             "source": "Man03",
-            "where": "§6; Man16 §3.4; KPT26 §3"
+            "where": "§6; Man16 §3.4; KPT26 §§4.1 and 5.2"
           },
           "prerequisites": [
             "roadmap:GeneralizedCohomology §2.4",
@@ -2248,7 +2273,7 @@
           ],
           "locator": {
             "source": "Man03",
-            "where": "§§3–4, 6–7 and Theorem 1; LM18 §§3.4–3.5 and Theorem 3.5.1; Man16 §§3.2, 3.4; KPT26 §3 and Definition 5.1"
+            "where": "§§3–4, 6–7 and Theorem 1; LM18 §§3.4–3.5 and Theorem 3.5.1; Man16 §§3.2, 3.4; KPT26 §§4.1, 5.2 and Definition 5.1"
           },
           "prerequisites": [
             "gap:rational-homology-spheres",
