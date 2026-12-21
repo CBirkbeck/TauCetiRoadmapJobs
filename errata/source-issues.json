@@ -253797,10 +253797,42 @@
    "reported": "2026-12-21",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41011#issuecomment-7911228164"
+  },
+  {
+   "kind": "error",
+   "source": "savage1998",
+   "locator": "the proof of Theorem 2.12.1, printed p. 77",
+   "says": "zero gates yield only the two constants",
+   "should": "n + 2 functions, including each input projection",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "job": "REV-DESIGN-BooleanCircuitsAndBitArithmetic~2",
+   "board_pr": 41223,
+   "head": "810fe93",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41223#issuecomment-7911995577"
+  },
+  {
+   "kind": "misprint",
+   "source": "Nit05",
+   "locator": "Lemma 2.1(c), proof, printed p. 11",
+   "says": "the spaces of global sections at large twists are globally generated",
+   "should": "the twisted sheaves themselves",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "RankGapsOnThickCrosses",
+   "job": "REV-PKG-RankGapsOnThickCrosses",
+   "board_pr": 41289,
+   "head": "b26a502",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41289#issuecomment-7911920956"
   }
  ],
- "scanned_to": "2026-12-21T11:57:29Z",
- "updated": "2026-12-21T12:05:19Z",
+ "scanned_to": "2026-12-21T12:28:29Z",
+ "updated": "2026-12-21T12:30:59Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
