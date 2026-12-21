@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralClosureOfIdealsAndReductionsPartII~5",
+  "head": "dfe5efaca177df901c57998da16c04fe00c16b8a",
+  "pr": 7690,
+  "folder": "IntegralClosureOfIdealsAndReductionsPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 102 changed lines since 18fd259; all statements, routes and Checks in additions 6.8, 6.9 and 10.4, including sampled 6.8 and 10.4; earlier remarks, source comparisons, supplier and consumer citations, overlap, preserved base text and PR prose checked. All automatic checks passed. Dependency and section checks independently passed; Lean elaborated with 18 sorry warnings; all 32 signatures inspected and 18 one-tactic probes retained sorry. Untouched, unaffected source sample not recertified.",
+  "text": "751eb2816f5a9fd0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "dfe5efaca177df901c57998da16c04fe00c16b8a",
+   "head": "e8236ce23690c088b24abc7458429177999f3b42",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "IntegralClosureOfIdealsAndReductionsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
