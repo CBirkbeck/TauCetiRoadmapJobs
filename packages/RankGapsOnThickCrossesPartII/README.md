@@ -245,7 +245,7 @@ prodAxis).
 
 ### 8.2 Tiles
 
-Let R ≥ 1, n ≥ 1 and S finite. For p = (p₁, p₂) ∈ [R]² put c(p) = 1 if p₁ + p₂ ≥ R and c(p) = 0
+Let R ≥ 1, n ∈ ℕ and S finite. For p = (p₁, p₂) ∈ [R]² put c(p) = 1 if p₁ + p₂ ≥ R and c(p) = 0
 otherwise. Define τ_R(f) = Σ_(p∈[R]²) x^(p₁) t^(p₂)·β_R(f_p) for f ∈ 𝒥_n(S)^([R]²), and on bands
 τ_R^♭(f) = Σ_p x^(p₁) t^(p₂ − R·c(p))·β_R(f_p) for f ∈ ℬ_(n,w)(S)^([R]²). Prove:
 
@@ -257,7 +257,10 @@ otherwise. Define τ_R(f) = Σ_(p∈[R]²) x^(p₁) t^(p₂)·β_R(f_p) for f �
 - (iii) τ_R^♭ is a k-linear bijection ℬ_(n,w)(S)^([R]²) → ℬ_(Rn,Rw)(S). For every f and m,
   π_(Rw)(t^(Rm)·τ_R(f)) = τ_R^♭((π_w(t^(m + c(p))·f_p))_p).
 
-Route. By the two-variable truncated form of SchemeAndStackFoundations §0.32, clause (iii),
+Route. For n = 0, k((t))[x]/(x⁰) is the zero ring, so 𝒥_0(S), 𝒥_0(S)^([R]²), ℬ_(0,w)(S) and
+ℬ_(0,Rw)(S) are all 0. Then τ_R and τ_R^♭ are the maps 0 → 0, the zero vector has every order, so
+both sides of each equivalence in (ii) hold, and the identity of (iii) reads 0 = 0. For n ≥ 1, by
+the two-variable truncated form of SchemeAndStackFoundations §0.32, clause (iii),
 every exponent pair is uniquely (Ra + p₁, Rb + p₂) with p ∈ [R]², and a < n exactly when
 Ra + p₁ < Rn. Monomials of different p
 are distinct, so an order of the sum is the least order of its terms. A monomial x^a t^b of f_p
@@ -282,7 +285,8 @@ Route detail: in full.
   f_((1,1)) has horizontal order −1. The plausible rule "every f_p of horizontal order ≥ m" fails
   here.
 - *Dimensions.* For R = 2, ℬ_(n,w)(S)^([2]²) has dimension 4·n·w·#S, and ℬ_(2n,2w)(S) has
-  dimension 2n·2w·#S (8.1). With n = w = 1 both are 8 for #S = 2, and 0 for S empty.
+  dimension 2n·2w·#S (8.1). With n = w = 1 both are 8 for #S = 2, and 0 for S empty. With n = 0
+  both are 0 for every S.
 
 Locator: OAI26lib, LaurentJets/Tile.lean (tile_apply, tile_mul, vert_tile, X_tile, hor_tile,
 paint_tile).
@@ -761,8 +765,12 @@ for words and correction.
 ### Examples
 
 - For E = O of index a point on D_1, the slot at margin m ≥ 0 and width w ≥ m + 1 has H_m(O) the
-  truncated rational functions with poles of order ≤ m at the marks, V_m the band elements of
-  t-order ≥ m, and H ∩ V the constants, by 9.3(iii).
+  tips π_w(t^m·f) of the expansions f of the rational functions on D that are regular off the
+  marks and have poles of order ≤ m there, and V_m the band elements of t-order ≥ m. By 9.3(iii),
+  H ∩ V is the set of tips of the constant sections, the vectors (a·t^m)_s with a ∈ k, as
+  H⁰(D, O) = k (D is integral and proper with k-rational marks). These are the diagonal constants
+  only for m = 0: for m = 1 and w = 2, H ∩ V is k·t, and the diagonal vector 1, of t-order
+  0 < 1, does not lie in V_1.
 - The pair warp on ι gives the pair span of 10.2, and the full warp the graph span with Inf_Q at
   position 0.
 
