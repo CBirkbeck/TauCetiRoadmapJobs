@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankGapsOnThickCrosses~2",
+  "head": "2ce376fc0335f98919c3cad6b9af7abc022b8d8c",
+  "pr": 7685,
+  "folder": "RankGapsOnThickCrosses",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full README read; 15-section seeded source sample, computed adversarial witnesses, supplier citations and overlaps checked. Worker reports all automatic checks passed; independent elaboration, dependency and section checks pass. External formal library not compiled.",
+  "text": "e8d2f96869806c64",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2ce376fc0335f98919c3cad6b9af7abc022b8d8c",
+   "head": "2ce376fc0335f98919c3cad6b9af7abc022b8d8c",
+   "findings": 3,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The second addition to merge must receive fresh section numbers in `TauCetiRoadmap/SchemeAndStackFoundations/README.md`, with its citations updated across all four affected folders: this head's §",
+    "where": "SchemeAndStackFoundations, coordinated supplier citations, and generated merge-order block",
+    "raised": "PRREVIEW-RankGapsOnThickCrosses~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: In `TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md:991` and `:1102`, replace the direct-image request for SchemeAndStackFoundations Layer 0 with §0.32, and at line 1103 replace Lay",
+    "where": "AlgebraicModuliForArithmeticGeometry and HeightsRationalPointsAndObstructions supplier READMEs",
+    "raised": "PRREVIEW-RankGapsOnThickCrosses~2"
+   }
+  ]
+ }
+}
