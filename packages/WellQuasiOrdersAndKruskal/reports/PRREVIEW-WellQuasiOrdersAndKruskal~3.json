@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WellQuasiOrdersAndKruskal~3",
+  "head": "4279a1f0e74c0969e72fc2377a89a00ef20e233f",
+  "pr": 7134,
+  "folder": "WellQuasiOrdersAndKruskal",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since 78f175a: the change is the line core = true in metadata.toml, brought by the merge of main and identical to main's file; README.md and Suggested.lean unchanged since the previous review. Checked: the key against the roadmap's subject (math.CO, combinatorics and logic); the previous report's remarks (no finding; C01 and C02 in untouched text carried as small corrections); the pull request's text against the head; dependency check (0 problems), section check (0 findings), automatic checks (all passed), elaboration of Suggested.lean (sorry the only warning, 8 declarations); adversarial rows for the changed line, 2.1, and the two carried corrections. No sampled source locator lies in a changed passage; both sources remain uncertified and unread.",
+  "text": "af3ead6fb4bd8c5d",
+  "supplier_gaps": "add"
+ }
+}
