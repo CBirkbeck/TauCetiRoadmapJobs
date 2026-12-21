@@ -63,11 +63,11 @@ and the lattice of line bundles trivial along D.
 ## Conventions
 
 **(i) Schemes and line bundles.** Schemes are arbitrary; no universe restriction is part of any
-statement. The statements §§7–16 of Convention (v) were filed for schemes in universe 0, the
-universe in which the formal library states them (OAI26lib, Cover.lean and Sheet.lean): that case
-of each statement below is a target of this roadmap beside the general one, and follows from it by
-specialisation. k denotes a field, and a k-point of a k-scheme is a section of its structure
-morphism. Line bundles are invertible sheaves (Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`), as in
+statement. The formal library states the statements §§7–16 of Convention (v) for schemes in
+universe 0 (OAI26lib, Cover.lean and Sheet.lean): that case of each statement below is a target
+of this roadmap beside the general one, and follows from it by specialisation. k denotes a field,
+and a k-point of a k-scheme is a section of its structure morphism. Line bundles are invertible
+sheaves (Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`), as in
 RankGapsOnThickCrosses Convention (ii); L^m is the m-th tensor power and L^(−1) the dual. A
 function is a section of O. Relations between sections of line bundles are asserted through
 specified isomorphisms: for f : Y → X and a section s of L, f^*s is a section of f^*L, and
@@ -522,9 +522,20 @@ CyclotomicClassGroupsAndStickelberger §4.3; Tau Ceti `AlgebraicGeometry.Scheme.
 
 - For S = ℙ²_k and L = O(2), d = L·L = 4: a general triple of conics without common zero gives a
   cover ℙ²_k → ℙ²_k of degree 4, the composite of the Veronese embedding and a linear projection.
-- For S = ℙ¹_k × ℙ¹_k and L = O(1, 1), d = 2: the projection of the quadric surface from a point
-  off it is a double cover of ℙ²_k branched along a conic, D_S is a smooth conic and each corner
-  fibre has two points, so S is a sheet of degree 2.
+- For S = ℙ¹_k × ℙ¹_k and L = O(1, 1), d = 2: the sections of L are the linear forms on ℙ³_k, and
+  x, y, w define the projection of the quadric surface {F = 0} from a point P off it, a double
+  cover of ℙ²_k whose fibre over the line through P and v is cut out by s²·F(P) + s·B(P, v) + F(v),
+  B the polar form of F. In characteristic ≠ 2 it is branched along the conic
+  B(P, v)² = 4·F(P)·F(v); in characteristic 2, B is alternating and B(P, ·) is a nonzero linear
+  form vanishing at P, so the cover is still separable but branched along the line B(P, v) = 0. For
+  x, y, w general as in (a) the corners lie off the branch locus, D_S is a smooth conic and each
+  corner fibre has two points, so S is a sheet of degree 2 in every characteristic.
+- The choice in (a) must be general: over a field of characteristic 2 the quadric
+  {t² + x·t + y·w = 0} in coordinates (x : y : w : t) is smooth and misses the centre
+  (0 : 0 : 0 : 1), and its projection is branched along the line {x = 0}. With this x the curve
+  D_S = {t² = y·w} maps purely inseparably onto the line and each corner fibre is one nonreduced
+  point, so the corner fibres are not étale and no sheet arises; with y as the first coordinate
+  instead, D_S is the line pair {t² + x·t = 0}, which is not smooth.
 - Connectedness of X is needed in (f): for X = ℙ²_k ⊔ ℙ²_k with p the identity on each copy, a cover
   of degree 2, D_X is two disjoint lines.
 - Normality is needed for integrality in (f): the spectral cover of T² − x² (Layer 1, Examples) is
@@ -591,13 +602,13 @@ family over ℙ¹.
 
 ### 3.1 Gauges, families and contained sheets
 
-- (a) A *gauge* on a scheme S is a pair g = (L_g, t_g) of a line bundle and a section, up to
-  isomorphism of pairs; its *good locus* is the open subset where t_g generates L_g, and on it t_g
-  trivialises L_g. Gauges multiply, (L, t)·(L′, t′) = (L ⊗ L′, t ⊗ t′), with unit (O, 1); good loci
-  of products are intersections; gauges pull back, o^*(L, t) = (o^*L, o^*t), good loci pull back,
-  and the pullback along o : T → S is isomorphic to the trivial gauge (O, 1) if and only if o lands
-  in the good locus. Every section t of a line bundle L gives the gauge (L, t), whose good locus is
-  the locus where t generates.
+- (a) A *gauge* on a scheme S is a pair g = (L_g, t_g) of a line bundle and a section; its *good
+  locus* is the open subset where t_g generates L_g, and on it t_g trivialises L_g. Gauges multiply,
+  (L, t)·(L′, t′) = (L ⊗ L′, t ⊗ t′), with unit (O, 1), and their isomorphism classes form a
+  commutative monoid; good loci of products are intersections; gauges pull back,
+  o^*(L, t) = (o^*L, o^*t), good loci pull back, and the pullback along o : T → S is isomorphic to
+  the trivial gauge (O, 1) if and only if o lands in the good locus. Every section t of a line
+  bundle L gives the gauge (L, t), whose good locus is the locus where t generates.
 - (b) A *base over k* is a smooth, projective, integral k-scheme of dimension 1; a *place* of it is
   a k-point.
 - (c) A *family of degree d ≥ 2* over a scheme S consists of:
@@ -606,7 +617,8 @@ family over ℙ¹.
   - a spectral cover (X, p, u) of P, p a cover of degree d (1.1(d)(i));
   - *corner roots* a_(b,i) ∈ Γ(S, N) for each side b and i < d (c_b^*(H ⊗ π^*N) being identified
     with N through z);
-  - a gauge g on S, the *ink*;
+  - a gauge g = (L_g, t_g) on S, the *ink*: a pair, not only its isomorphism class, since the marks
+    are sections of its line bundle;
   - *marks* m_(b,i) ∈ Γ(U_z, (π∘p)^*L_g) for each side b and i ∈ ℕ;
   - for all b and i < d a section τ_(b,i) : S → X with p∘τ_(b,i) = c_b, τ_(b,i)^*u = a_(b,i) and
     τ_(b,i)^*m_(b,j) = t_g if j = i and 0 if j ≠ i, j < d.
@@ -628,8 +640,8 @@ family over ℙ¹.
 
 The API is the following.
 
-- Gauges form a commutative monoid under the product, pullback is a monoid homomorphism, and
-  (o∘o′)^*g ≅ o′^*o^*g.
+- Isomorphism classes of gauges form a commutative monoid under the product, pullback induces a
+  monoid homomorphism, and (o∘o′)^*g ≅ o′^*o^*g.
 - Families pull back along every S′ → S, by 1.1(d)(ii) for the spectral cover and by pullback of the
   remaining data, and the good locus of the pulled-back ink is the preimage of the good locus.
 - The section τ_(b,i) is determined by (b, i): it is the unique S-point of X over c_b at which u
@@ -688,7 +700,8 @@ Let k be a field and d ≥ 2.
   for some generator θ of o^*N, a spectral cover of the pullback of P along o with
   θ(o^*a_(b,j)) = a^U_(b,j) for all b and j, M contains U at o.
 - (d) For any two spectral sheets A and Z of degree d over k there are a base B over k, places
-  φ ≠ ψ of B and a family M of degree d over B containing A at φ and Z at ψ.
+  φ ≠ ψ of B and a family M of degree d over B containing A at φ and Z at ψ; one may take
+  B = ℙ¹_k, φ = (1 : 0) and ψ = (0 : 1).
 
 Route. T1 given 1.1(d)(i)–(ii). (a) By 1.1(d)(iii): each factor is a book of degree 1, since
 w·a_(Y,i) + y·a_(W,i) is a section of H ⊗ π^*N; at c_b, x = a_b = 0 and the other axis is 1. (b)
@@ -1010,8 +1023,8 @@ LefschetzPencilsAndVanishingCycles §2.5. 4.3 needs 1.2, 4.1 and 4.2, TwistedBun
   deformation data. It also uses Conventions (i) and (ii), 1.1 (spectral covers and the section
   this roadmap adds to AlgebraicVectorBundles), 1.2(a) over a base and 3.1(b)–(e). That statement
   is one of the three inputs behind the formal counterpart of the manuscript's Theorem 3.11
-  (OAI26TCD p. 21), on which DivisorClassesOnSurfacesOverFiniteFields rests (the statement filed
-  there as its §7); nothing here asserts it.
+  (OAI26TCD p. 21), on which DivisorClassesOnSurfacesOverFiniteFields rests (its §7); nothing
+  here asserts it.
 - Any roadmap needing spectral covers of monic polynomials over a general base, the generic
   projection of a surface to ℙ², the adjustment of a self-intersection by point blow-ups, or the
   Kummer and Brauer consequences of a Frobenius-twisted generic point that factors through a scheme
@@ -1032,9 +1045,9 @@ polynomials and the local isomorphism criterion), SchemeAndStackFoundations §4.
 a blow-up by generators of its centre), SchemeAndStackFoundations §4.28 (connectedness of zero
 schemes of regular sections of ample line bundles) and AlgebraicModuliForArithmeticGeometry §1.11
 (powers and composites of relatively very ample line bundles). Each is placed after the sections
-other roadmaps earlier in the merge order add to the same layer: ResolutionInPositiveCharacteristic
-adds SchemeAndStackFoundations §4.26, and RankGapsOnThickCrosses adds
-AlgebraicModuliForArithmeticGeometry §§1.8–1.10.
+other roadmaps add to the same layer: RankGapsOnThickCrosses, earlier in the merge order, adds
+AlgebraicModuliForArithmeticGeometry §§1.8–1.10, and ResolutionInPositiveCharacteristic adds
+SchemeAndStackFoundations §4.26.
 
 What it leaves to other roadmaps, by section:
 
@@ -1255,8 +1268,7 @@ another route; against 2.1–4.3:
   - Route: (b) from (a) over an algebraic closure: X_k̄ is normal and connected, hence integral, of
     dimension at least 2 at every closed point, so of depth at least 2 there by Serre's condition
     S₂, and s stays regular after the flat base change.
-  - *Needs:* §§4.13 and 5.9 (ampleness and Serre vanishing on projective schemes), and the
-    references above.
+  - *Needs:* §4.13 (Serre's criterion); Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`.
   - Checks: for X = ℙ²_k ⊔ ℙ²_k and s = x on both copies, the zero scheme is two disjoint lines,
     X being disconnected; for X a smooth projective curve (depth 1 at closed points) and s a section
     of an ample line bundle of degree 2 with two simple zeros, the zero scheme is two points.
