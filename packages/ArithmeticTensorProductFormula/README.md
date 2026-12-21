@@ -932,7 +932,7 @@ Throughout this layer, K is a field, C a full tariff on K, L a law on Site at C,
 
 (a) The limit and its normalisations:
 - For g full and R nonempty, the averaged hub(r, g, J) − (J + c_C)·ln|R| tends to v(g) and is ≥ v(g) for every J.
-- P ↦ v_P(r, g) is bounded over all prices at C.
+- For g full, P ↦ v_P(r, g) is bounded over all prices at C.
 - v(g) = 0 for R empty.
 - For |R| = 1, v(g) = ⟨P(cloud_r view, s; row)⟩, the averaged scored price of the row at the cloud.
 - v(wire_a) = 0.
@@ -962,7 +962,7 @@ Route detail: the instance, the statements of these lemmas, and the proofs of (a
 
 *Needs:* §§4.1, 4.4, 4.5, 5.3 and 5.4; Mathlib `Matrix.diagonal_transvection_induction_of_det_ne_zero`.
 
-Locators: OAI26RHE Lemma 3.152 (p. 304); OAI26lib HeckeWeil/T/VolAPI.lean, VolRules and VolAPI (vol_limit, vol_le_hub, vol_empty, vol_subsingleton, vol_wire, vol_iso, vol_rows, total_rows, total_left, vol_shift, total_shift, vol_prod, total_prod); instance HeckeWeil/T/Volume.lean.
+Locators: OAI26RHE Lemma 3.152 (p. 304); OAI26lib HeckeWeil/T/VolAPI.lean, VolRules and VolAPI (vol_limit, vol_le_hub, vol_empty, vol_subsingleton, vol_wire, vol_iso, vol_rows, total_rows, total_left, vol_shift, total_shift, vol_prod, total_prod, vol_bound); instance HeckeWeil/T/Volume.lean.
 
 *Status:* T2.
 
