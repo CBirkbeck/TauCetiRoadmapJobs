@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15736 mistakes recorded on the board: 8836 misprints, 4147 errors, 2231 gaps, 522 unparsed bullets.
+15739 mistakes recorded on the board: 8838 misprints, 4148 errors, 2231 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -9642,6 +9642,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## GLG22
 
+- **Misprint** at proof of Fact 2.1(a), p. 3 (line 127): the source says the source chooses the off-tail representative in the ambient space; it should be choose that representative in the dense subspace; affects the proof. Found by MetricUltraproductsOfNormedRings (#41345 at a5fd235, 2026-12-21, codex gpt-6-astra).
+- **Error** at proof of Fact 2.1(b), p. 3 (lines 131–135): the source says uniformly continuous surjections preserve completeness; it should be use controlled lifts of Cauchy sequences for this quotient; affects the proof; A witness is the 1-Lipschitz surjection `tanh : ℝ → (−1,1)`: the domain is complete, while `tanh(n) → 1` has no limit in the codomain. README §§1.3–1.4 supply the needed lifting argument. Found by MetricUltraproductsOfNormedRings (#41345 at a5fd235, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at the proof of Fact 2.1(a), printed p. 3: the source says to choose arbitrary points in M_i outside the first filter member; it should be choose the distinguished points in N_i there, ensuring membership and boundedness; affects the proof. Found by MetricUltraproductsOfNormedRings (#41186 at 8ec3c7d, 2026-12-21, codex gpt-6-astra).
 - **Error** at the proof of Fact 2.1(b), printed p. 3: the source says a uniformly continuous surjection preserves completeness; it should be a quotient-specific lifting argument, since a Lipschitz arctangent map surjects ℝ onto an incomplete bounded interval; affects the proof. Found by MetricUltraproductsOfNormedRings (#41186 at c956927, 2026-12-21, codex gpt-6-astra).
 - **Error** at the proof of Fact 2.1(b), printed p. 3: the source says uniformly continuous surjections preserve completeness; it should be use a quotient-specific lifting argument, since arctangent maps complete ℝ Lipschitz-surjectively onto an incomplete open interval; affects the proof. Found by MetricUltraproductsOfNormedRings (#41186 at 8ec3c7d, 2026-12-21, codex gpt-6-astra).
@@ -11026,6 +11028,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §5.3, printed p. 48, HKW22 line 2320: the source says the trace-class discussion precedes Definition 4.3.5; it should be Definition 4.3.6; affects nothing. Found by VStackSheavesAndLisseCategoriesPartII (#13140 at 704fbf9, 2026-11-11, codex gpt-6-astra).
 - **Misprint** at §5.3, printed p. 48, line 2320: the source says the trace construction precedes Definition 4.3.5; it should be Definition 4.3.6; affects nothing. Found by VStackSheavesAndLisseCategoriesPartII (#13140 at 9f2ac7c, 2026-11-11, codex gpt-6-astra).
 - **Misprint** at §5.3, printed p.48 (HKW22 line 2320): the source says the trace-class discussion precedes Definition 4.3.5; it should be refer to the discussion before Definition 4.3.6; affects nothing. Found by VStackSheavesAndLisseCategoriesPartII (#13140 at c83b06c, 2026-11-11, codex gpt-6-astra).
+
+## HL22
+
+- **Misprint** at proof of Theorem 3.6, p. 12 (lines 560–563): the source says the source tests equality of residues by the valuation of a quotient; it should be test the difference; affects the proof; At `x=y=1`, the residues agree, but the quotient has value 1 and fails the displayed strict bound; the difference has value 0. Found by MetricUltraproductsOfNormedRings (#41345 at a5fd235, 2026-12-21, codex gpt-6-astra).
 
 ## HLS
 
