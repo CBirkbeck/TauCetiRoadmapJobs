@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeRationalAndAlgebraicSeries~3",
+  "head": "b831d87db865f0672712db2bdac41091160f38b3",
+  "pr": 6060,
+  "folder": "NoncommutativeRationalAndAlgebraicSeries",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 142 changed lines since 4610b53: the previous report had no finding and its small corrections and format notes are repaired but for one line of form; the new item of 1.7 and the changed sentences recomputed (9 table rows); one cross-roadmap citation of a changed needs line resolved; Suggested.lean elaborates with 48 sorry warnings and no error; dependency check 0 problems, section check 0 findings; the automatic checks rerun, one process-word hit (the word xxx) set aside as a false positive; no change outside the pull request's own folders; EC2, Berstel-Reutenauer and Salomaa-Soittola not readable",
+  "text": "9bafebea0c281665",
+  "supplier_gaps": "add"
+ }
+}
