@@ -33,8 +33,11 @@ headline theorems are these.
 
 The first three rest on published theorems (de Jong, Morrow, Ambrosi and Kahn; Tate and Milne; Artin,
 Grothendieck, Kato and Trihan) applied to their hypotheses. The fourth is the deduction of a
-machine-written, unrefereed manuscript. No statement here asserts the planar input or a joint
-statement, whose only known proof is that manuscript's, and every statement that uses one names it.
+machine-written, unrefereed manuscript. Layer 10 also states the function-field headline as the
+manuscript's formal library reaches it: given a planar statement `(P_L)` in the library's form, a
+resolution statement (R) in every dimension and two joints transcribed from the library. No statement
+here asserts the planar inputs, (R) or a joint statement, whose only known proofs are the manuscript's
+and its library's, and every statement that uses one names it.
 
 MotivesAndAlgebraicCycles supplies the predicate "Tate in codimension p" and the passage from rational
 to integral divisor Tate over finite fields. EtaleCohomologyFoundations supplies the Kummer classes,
@@ -48,9 +51,10 @@ one. Layer 2 derives finiteness of the Brauer group, the pole order and the Arti
 the divisor statement on one variety. Layer 3 passes from surfaces to all varieties and to finitely
 generated fields. Layer 4 builds `Ш`, `L(A, s)`, the regulator and the Birch–Swinnerton-Dyer predicate
 over a global function field. Layer 5 proves finiteness of `Ш` and the formula given SurfaceTate(p).
-Layers 6–8 state the planar input and the three joint statements. Layer 9 deduces SurfaceTate(p) from
-them, and Layer 10 compares the two headlines of the manuscript's formal statement files with the
-layers before it.
+Layer 6 states the planar input and the library's form `(P_L)` of it, and Layers 7–8 the three joint
+statements. Layer 9 deduces SurfaceTate(p) from them. Layer 10 compares the two headlines of the
+manuscript's formal statement files with the layers before it, and states the resolution statement, the
+two joints and the function-field headline of the library's route.
 
 ## Conventions
 
@@ -87,8 +91,9 @@ layers before it.
   subgroup of `G_K`; another choice conjugates it.
 - **Logarithms.** Heights use natural logarithms, with weight `log q_v` at `v`. Prices and spectral
   points of tensors use logarithms to base 2.
-- **Conditional statements.** A statement that uses SurfaceTate(p), the planar input `(P′)_p` or a
-  joint statement of Layers 7–8 has it as a hypothesis in its own text.
+- **Conditional statements.** A statement that uses SurfaceTate(p), the planar input `(P′)_p` or its
+  library form `(P_L)`, the resolution statement (R) or a joint statement of Layers 7–8 or of §10.7 has
+  it as a hypothesis in its own text.
 
 ## Layer 1: Kummer classes fixed by Frobenius
 
@@ -557,9 +562,15 @@ Let `k` be a perfect field of characteristic `p`, `W = W(k)`, and write `H²_cry
   `L ∈ Pic(𝒳_s) ⊗ ℚ`. Then `c₁(L) = c₁(L̃)|_(𝒳_s)` for some `L̃ ∈ Pic(𝒳) ⊗ ℚ` iff `c₁(L)` is the
   restriction of a class of `H²_crys(𝒳)`, iff it is the restriction of a class `x` with `F(x) = p·x`
   (MOR19, Theorem 1.4, which is its Theorem 0.2);
-- (b) let `X` be smooth projective over `k`, `Y ⊂ X` a smooth divisor with `O_X(Y)` very ample and
+- (b) let `X` be smooth projective over `k`, `Y ⊂ X` a smooth divisor with `O_X(Y)` ample and
   `L ∈ Pic(Y) ⊗ ℚ`. Then `c₁(L) = c₁(L̃)|_Y` for some `L̃ ∈ Pic(X) ⊗ ℚ` iff `c₁(L)` lifts to
-  `H²_crys(X)`, iff it lifts to a class `x` with `F(x) = p·x` (MOR19, Corollary 1.5).
+  `H²_crys(X)`, iff it lifts to a class `x` with `F(x) = p·x` (MOR19, Corollary 1.5);
+- (c) the pencil case: the three conditions of (b) are equivalent, for `X` smooth projective over `k`,
+  a smooth divisor `Y ⊂ X` with no positivity asked and every `L ∈ Pic(Y) ⊗ ℚ`, whenever `O_X(Y)` has a
+  global section `s′` whose restriction to `Y` vanishes identically on no connected component of `Y`
+  and has a smooth zero scheme `Z ⊂ Y`, possibly empty, such that, if `dim Y ≥ 2`, `Z` meets each
+  connected component of `Y` in a connected set or not at all. Such an `s′` exists when `k` is
+  infinite and `O_X(Y)` is very ample.
 
 Route. (a) is the source's. The two cohomological conditions agree by the crystalline form of Deligne's
 fixed-part theorem (MOR19, Theorem 2.6). A line bundle is first produced over the completed strict local
@@ -567,34 +578,86 @@ ring of `S` at `s` (MOR19, Corollary 3.4, proved there with topological cyclic h
 descended by Néron–Popescu approximation (SchemeAndStackFoundations §0.15), a section of a smooth algebra
 over the strictly henselian local ring (SchemeAndStackFoundations §0.14), an étale neighbourhood of `s`,
 the strict local ring being the limit of the étale neighbourhoods (SchemeAndStackFoundations §0.12), and
-an alteration of the base (SchemeAndStackFoundations §4.19). (b) Over an infinite field, Bertini's theorem
-for `Y` in the embedding given by `|O(Y)|` (SchemeAndStackFoundations §4.13) gives a second member `Y′` of
-`|O(Y)|` with `Y ∩ Y′` smooth of codimension one in `Y`; over a finite `k` such a `Y′` exists over a
-finite extension `k′`. Put `Y` in the pencil spanned by `Y` and `Y′`. On the blow-up `X′` of `X` along the
-base locus `Y ∩ Y′`, `X′ → ℙ¹` is smooth near the point whose fibre is `Y`; apply (a) over that smooth
-locus and extend the resulting class over `X′`. By the blow-up formula `Pic(X′) ⊗ ℚ` is spanned by
-`Pic(X) ⊗ ℚ` and the exceptional divisor (SchemeAndStackFoundations §§5.1 and 5.7), and the exceptional
-divisor and `O(Y)` restrict to the same class on `Y` (MOR19, proof of Corollary 1.5). MOR19 states
-Corollary 1.5 for an ample `Y`; its proof needs this pencil, which an ample `Y` alone in its linear system
-does not have. When `k′ ≠ k` this gives `L̃′` on `X_(k′)`, and `L̃ = [k′:k]⁻¹·Norm(L̃′)`, the norm along
-`X_(k′) → X` (SchemeAndStackFoundations §3.5), serves over `k`: its pullback to `X_(k′)` is `[k′:k]⁻¹`
-times the sum of the Galois conjugates of `L̃′`, the `c₁` of each conjugate restricts on `Y_(k′)` to the
-pullback of `c₁(L)`, `L` being defined over `k`, and pullback to `k′` is injective on rational crystalline
-cohomology (CrystallineCohomology §CR.3.2).
+an alteration of the base (SchemeAndStackFoundations §4.19).
+
+In (b) and (c) only "lifts to `H²_crys(X)`" implies the existence of `L̃` needs proof, and all three
+conditions split over the connected components of `X`; so take `X` connected, and of dimension at least
+two, as `H²_crys(Y) = 0` when `Y` is finite.
+
+(c) The section `s_Y` with zero scheme `Y` and `s′` span a pencil with base locus `Z`. Let `π : X′ → X`
+be the blow-up along `Z` and `f : X′ → ℙ¹` the morphism of the pencil; the strict transform of `Y` is
+the fibre `f⁻¹(0) ≅ Y`, so `f` is smooth over an open `V ∋ 0`. Apply (a) to `f⁻¹(V) → V` and extend
+the resulting class to `L″ ∈ Pic(X′) ⊗ ℚ`. By the blow-up formula (SchemeAndStackFoundations §§5.1 and
+5.7), `L″ = π^*M + Σ_i a_i·O(E_i)` with `M ∈ Pic(X) ⊗ ℚ`, `a_i ∈ ℚ` and one exceptional divisor `E_i`
+over each connected component `Z_i` of `Z`, and `O(E_i)` restricts on `Y` to `O_Y(Z_i)`. It remains to
+write each `c₁(O_Y(Z_i))` as the restriction of a class of `Pic(X) ⊗ ℚ`. Let `Y_j` be the connected
+component of `Y` that contains `Z_i`. The bundle `O_X(Y_j)` restricts to `O_(Y_j)(Z ∩ Y_j)` on `Y_j`,
+through `s′`, and trivially to the other components of `Y`. If `dim Y ≥ 2`, `Z_i = Z ∩ Y_j`, so
+`O_Y(Z_i) = O_X(Y_j)|_Y`. If `dim Y = 1`, `Z_i` is a closed point, and on the connected curve `Y_j` the
+class `c₁` of a line bundle is fixed by its degree (MotivesAndAlgebraicCycles §2.9 (b) and its curve
+statements, after the base change of CrystallineCohomology §CR.3.2), so
+`c₁(O_Y(Z_i)) = (deg Z_i / deg(Z ∩ Y_j))·c₁(O_X(Y_j)|_Y)`, degrees over `k`. Correcting `M` by these
+multiples of the `O_X(Y_j)` gives `L̃`. When `k` is infinite and `O_X(Y)` is very ample, Bertini's
+theorem for `Y` in the embedding by `|O_X(Y)|` (SchemeAndStackFoundations §4.13) gives `s′` with `Z`
+smooth of codimension one in `Y`. Each `Z ∩ Y_j` is then a smooth hyperplane section of `Y_j`;
+when `dim Y_j ≥ 2` it is connected, since over `k̄` weak Lefschetz in degree zero
+(EtaleCohomologyFoundations §F.7) matches its connected components with those of `Y_j`.
+
+(b) Fix `n ≥ 2` prime to `p` with `O_X(nY)` very ample. Bertini's theorem over `k̄`
+(SchemeAndStackFoundations §4.13) gives a member `B` of `|O_X(nY)|` with `B` and `B ∩ Y` smooth and
+`B ∩ Y` of codimension one in `Y`; `B` is defined over a finite Galois extension `k′` of `k`, taken to
+contain `μ_n`, and the route works over `k′` (descent below). Let `φ : X̃ → X` be the cyclic cover
+`w^n = s_B` inside the total space of `O_X(Y)`, `w` the tautological coordinate. As `n` is prime to `p`
+and `B` is smooth, `X̃` is smooth and projective, `φ` is finite and flat of degree `n`, and
+`G = μ_n(k′)` acts on `X̃` over `X` with quotient `X`. The divisor `Ỹ = φ⁻¹(Y)` is the cyclic cover of `Y` branched along `B ∩ Y`, hence smooth, and the
+section `w` of `φ^*O_X(Y) = O_X̃(Ỹ)` vanishes on a copy of `B` meeting `Ỹ` in a copy of `B ∩ Y`. For each
+connected component `Y_j` of `Y`, `B ∩ Y_j` is not empty, `O_X(nY)` being ample, so `φ⁻¹(Y_j)`, totally
+ramified over it, is connected; when `dim Y_j ≥ 2`, `B ∩ Y_j` is a smooth hyperplane section of `Y_j`,
+connected as in (c). So (c) applies to `Ỹ ⊂ X̃` with `s′ = w`: with `φ_Y : Ỹ → Y` and `x` a lift of
+`c₁(L)`, `φ^*x` lifts `c₁(φ_Y^*L)`, and (c) gives `M̃ ∈ Pic(X̃) ⊗ ℚ` with `c₁(M̃)|_Ỹ = φ_Y^*c₁(L)`. Put
+`M = n⁻¹·Norm_φ(M̃)`, the norm of SchemeAndStackFoundations §3.5. Writing `M̃` as the class of a
+`ℚ`-divisor `D̃` (SchemeAndStackFoundations §5.1), `Norm_φ(M̃) = O(φ_*D̃)` by `sectionNorm`, and
+`φ^*φ_*D̃ = Σ_(g∈G) g^*D̃`, since `G` permutes transitively the prime divisors of `X̃` over each prime
+divisor of `X`; so `φ^*M = n⁻¹·Σ_g g^*M̃`. As `Ỹ` is `G`-stable and `φ_Y ∘ g = φ_Y`, this gives
+`φ_Y^*(c₁(M)|_Y) = φ_Y^*c₁(L)`. Finally `φ_Y^*` is injective on `H²_crys(Y)`: after base change to `k̄`
+(CrystallineCohomology §CR.3.2), `φ_(Y*)φ_Y^*` is multiplication by `n`, by the projection formula of the
+Gysin maps and `φ_(Y*)(1) = cl(φ_(Y*)[Ỹ]) = n` (MotivesAndAlgebraicCycles §2.9 (b′)). So `L̃ = M` serves
+over `k′`.
+
+MOR19 proves Corollary 1.5 by placing `Y` in a pencil inside `|O_X(Y)|` (p. 8), which an ample `Y` need
+not have, and writes the Picard group of the blow-up with a single exceptional divisor (p. 9), which
+holds only when the base locus meets each connected component of `Y` in a connected set; routes (b) and
+(c) replace both steps. When `k′ ≠ k` the routes give `L̃′` on `X_(k′)`, and `L̃ = [k′:k]⁻¹·Norm(L̃′)`, the
+norm along `X_(k′) → X` (SchemeAndStackFoundations §3.5), serves over `k`: its pullback to `X_(k′)` is
+`[k′:k]⁻¹` times the sum of the Galois conjugates of `L̃′`, the `c₁` of each conjugate restricts on
+`Y_(k′)` to the pullback of `c₁(L)`, `L` being defined over `k`, and pullback to `k′` is injective on
+rational crystalline cohomology (CrystallineCohomology §CR.3.2).
 
 *Needs:* MotivesAndAlgebraicCycles §2.9; CrystallineCohomology §§CR.3.2, CR.3.3 and CR.3.4;
-SchemeAndStackFoundations §§0.12, 0.14, 0.15, 3.5, 4.13, 4.19, 5.1 and 5.7.
+EtaleCohomologyFoundations §F.7; SchemeAndStackFoundations §§0.12, 0.14, 0.15, 3.5, 4.13, 4.19, 5.1 and
+5.7.
 
 **Checks.**
 
 - For `X = ℙ²` and a line `Y`, `H²_crys(Y)` is the line spanned by `c₁(O_Y(1))`, the restriction of
   `c₁(O(1))`; so every `L ∈ Pic(Y) ⊗ ℚ` is the restriction of a rational multiple of `O(1)`, and the
   three conditions of (b) hold together.
+- Over `𝔽₅`, the conics `Y = V(x² + y² − 2z²)` and `Y′ = V(x² + 2y² − 3z²)` of `ℙ²` are smooth and meet
+  transversally in the four rational points `(±1, ±1, 1)`. The blow-up `X′` of `ℙ²` at them has
+  `Pic(X′) = ℤH ⊕ ℤE₁ ⊕ ⋯ ⊕ ℤE₄`, of rank `5`, not `2`: one exceptional divisor per point. On `Y ≅ ℙ¹`,
+  `O(E_i)` restricts to a point of degree `1` and `O(Y)` to `O_Y(Z)` of degree `4`, so
+  `c₁(O(E_i)|_Y) = c₁(O(Y)|_Y)/4`, the ratio of (c).
+- For the Jacobian `A` of a non-hyperelliptic curve `C` of genus `3` over `k` with a rational point
+  `P`, the theta divisor `Θ`, the image of `C^(2)` under `D ↦ D − 2P`, is isomorphic to `C^(2)` (the
+  curve has no `g¹₂`), so it is a smooth ample surface, and `h⁰(O_A(Θ)) = 1`, so
+  `|O_A(Θ)|` contains no pencil and (c) does not apply to `Θ ⊂ A`. (b) does, through `O_A(nΘ)` very ample
+  for `n ≥ 3` (Lefschetz), with `n = 3`, or `n = 4` when `p = 3`.
 
 ### Examples
 
 `ℙ³` with a smooth quadric section; an Enriques surface at `ℓ = 2`; a line in `ℙ²` for the lifting
-criterion.
+criterion; two conics through four points of `ℙ²` for the exceptional divisors of a pencil; the theta
+divisor of a Jacobian of genus `3`, an ample divisor in no pencil.
 
 ### Dependencies
 
@@ -604,8 +667,9 @@ PadicDifferentialEquationsAndRigidCohomology §RD.7.7 and MotivesAndAlgebraicCyc
 MotivesAndAlgebraicCycles §7.2, SchemeAndStackFoundations §4.19, EtaleCohomologyFoundations §§F.0.4 and
 F.6 and DeligneWeightsAndPurity §§7.12, 8.3 and 9.6. §3.3 uses §§1.2, 3.1 and 3.2. §3.4 uses §3.3,
 DeligneWeightsAndPurity §9.6, EtaleCohomologyFoundations §F.0.4 and MotivesAndAlgebraicCycles §2.7. §3.5
-uses MotivesAndAlgebraicCycles §2.9, CrystallineCohomology §§CR.3.2, CR.3.3 and CR.3.4 and
-SchemeAndStackFoundations §§0.12, 0.14, 0.15, 3.5, 4.13, 4.19, 5.1 and 5.7.
+uses MotivesAndAlgebraicCycles §2.9, CrystallineCohomology §§CR.3.2, CR.3.3 and CR.3.4,
+EtaleCohomologyFoundations §F.7 and SchemeAndStackFoundations §§0.12, 0.14, 0.15, 3.5, 4.13, 4.19, 5.1
+and 5.7.
 
 ## Layer 4: Abelian varieties over global function fields
 
@@ -796,9 +860,9 @@ Prove, for every prime `p`, given SurfaceTate(p): `Ш(A/K)` is finite for every 
 every global function field `K` of characteristic `p` (OAI26TCD, Proposition 13.2, pp. 62–63; compare
 KAH23, Remarque 1, and GEI21, Corollary 5.4, proof).
 
-Route. For `g = 0` there is nothing to prove. Otherwise, `K` being infinite, the section this roadmap
-adds at the end of JacobianChallenge Layer E (abelian varieties in Jacobians, under Exact supplier
-contracts below) gives a curve `Γ ⊂ A^∨` through `0` with a closed immersion `i : A → J = Jac(Γ)`. Take
+Route. For `g = 0` there is nothing to prove. Otherwise, `K` being infinite, JacobianChallenge §E.8,
+which this roadmap adds at the end of that roadmap's Layer E (Exact supplier contracts below), gives a
+curve `Γ ⊂ A^∨` through `0` with a closed immersion `i : A → J = Jac(Γ)`. Take
 `Y` as in §5.1 (a). It is a surface over `𝔽_q`, so `(C_ℚ)(Y, ℓ)`
 holds by SurfaceTate(p), `Br(Y)` is finite by §2.2, and `Ш(J/K)` is finite by §5.1 (b). For the kernel
 of `i_* : H¹(K, A) → H¹(K, J)`: a complement `B′ ⊆ J` and a homomorphism `e : J → B′` with `e ∘ i = 0`
@@ -807,9 +871,8 @@ and `(ker e)/A` finite (AbelianSchemesAndArithmeticModuli §§A6.3 and A6.5) mak
 group. So the kernel of `i_*`, a quotient of those invariants, is finitely generated, and torsion by
 §4.2, hence finite. Then `Ш(A/K) → Ш(J/K)` has finite kernel and finite image.
 
-*Needs:* §§1.2, 2.2, 4.2, 4.4 and 5.1; JacobianChallenge §E.3 and the section this roadmap adds at the
-end of JacobianChallenge Layer E (abelian varieties in Jacobians); AbelianSchemesAndArithmeticModuli
-§§A6.3 and A6.5.
+*Needs:* §§1.2, 2.2, 4.2, 4.4 and 5.1; JacobianChallenge §E.3; JacobianChallenge Layer E (its section on
+abelian varieties in Jacobians); AbelianSchemesAndArithmeticModuli §§A6.3 and A6.5.
 
 **Checks.**
 
@@ -881,8 +944,8 @@ Constant elliptic curves over `𝔽_q(t)`; Jacobians of curves with a rational p
 ### Dependencies
 
 §5.1 uses §4.2, AdicCoefficientsAndComparisonsPartII §0.11, JacobianChallenge §D.8 and
-SchemeAndStackFoundations §§2.1 and 2.22. §5.2 uses §§1.2, 2.2, 4.2, 4.4 and 5.1, JacobianChallenge §E.3,
-the section this roadmap adds at the end of JacobianChallenge Layer E and
+SchemeAndStackFoundations §§2.1 and 2.22. §5.2 uses §§1.2, 2.2, 4.2, 4.4 and 5.1, JacobianChallenge §§E.3
+and E.8, the latter added by this roadmap at the end of that roadmap's Layer E, and
 AbelianSchemesAndArithmeticModuli §§A6.3 and A6.5. §5.3 uses §§4.2–4.5,
 NeronModelsAndSemistableAbelianVarieties §§1.11, 2.2 and 2.3, ReductiveGroupsPartII §RG2.3.7,
 SchemeAndStackFoundations §§2.6 and 3.3 and Mathlib's Haar measures. §5.4 uses §§5.2–5.3.
@@ -890,7 +953,8 @@ SchemeAndStackFoundations §§2.6 and 3.3 and Mathlib's Haar measures. §5.4 use
 ## Layer 6: The planar input
 
 This layer states the input on spectral points of tensors placed at finitely many points of the
-Euclidean plane, and derives it from a geometric price.
+Euclidean plane, derives it from a geometric price, and states the planar statement in the form that the
+formal library of the manuscript takes.
 
 ### 6.1 Spectral points on finite planar sets
 
@@ -938,6 +1002,50 @@ hence `V₁(S)·log₂ Φ_S(w_xy) = ‖x − y‖`.
 - For the unit square, `V₁ = 2` (half the perimeter); a side gives `2·log₂ Φ(w) = 1`, so `Φ(w) = √2`, and a
   diagonal gives `Φ(w) = 2^(√2/2) ≈ 1.633 ≤ 2`.
 
+### 6.3 The planar statement in the form of the formal library
+
+Let `K` be a field. A *placed tensor* over `K` on a set `T` is a tensor whose legs are grouped at finitely
+many points of `T` (SpectralPointsOfPlacedTensors §§1.1 and 1.3): a table of coefficients on a finite
+index set presented as a product of index sets at points of `T`, taken up to bijections of the index set
+at each point, all zero tables being one object `0`. Products `⊗` and restriction (one linear map at each
+point) are those of SpectralPointsOfPlacedTensors §§1.1–1.3, and for a map `f : T → T′`, `f_*x` moves the
+legs of `x` along `f`, grouping those that land at one point. For a set `U` of placed tensors, a *packet*
+of length `l ≥ 1` is a pair `(l, w)` with `w` a restriction of a product of `l` members of `U`. A finite
+set `V` of placed tensors on `ℝ²` *covers* a placed tensor `x` on `ℝ²` if for every finite nonempty set
+`T`, every map `f : ℝ² → T`, every `m ≥ 0`, all placed tensors `s` and `z` on `T` with `z` a restriction
+of `s ⊗ (f_*x)^⊗m`, and every `ε > 0`, there is a finite set `A` of packets for
+`U = {s ⊗ f_*y₁ ⊗ ⋯ ⊗ f_*y_m : y₁, …, y_m ∈ V}` such that, for all large `n`, every coefficient table of
+`z^⊗n` lies in the `K`-span of at most `2^(εn)` tables with the same presentation, each the table of a
+product `w₁ ⊗ ⋯ ⊗ w_r` with `(l_i, w_i) ∈ A` and `l₁ + ⋯ + l_r = n`.
+
+The statement `(P_L)` says: for every prime `p` and every field `K` of characteristic `p` (in `Type`) there
+is a real function `π` on the placed tensors over `K` on `ℝ²` with `π(0) = 0`, `π ≥ 0`,
+`π(x ⊗ y) = π(x) + π(y)` for nonzero `x` and `y`, `π(y) ≤ π(x)` whenever `y` is a restriction of `x`,
+`π(x) ≤ π(y)` for some `y ∈ V` whenever a finite `V` with a nonzero member covers `x`, and
+`π(w_ab) = ‖a − b‖` for all `a, b ∈ ℝ²`, where `w_ab` is the binary wire with legs at `a` and `b`, both
+at `a` when `a = b` (OAI26lib, FunctionFieldBSD/SpectralPrices/Spec.lean, class `Prices.Existence`, with
+the laws of `IsPrice` in Schanuel/TensorPrice/Basic.lean). The library's text tests the span by linear
+functionals under a size condition that is empty unless `K` is a number field, so over a field of
+characteristic `p` it is the span condition above.
+
+`(P_L)` is a named input: no statement here asserts it. It is not the existence of a geometric price
+(ArithmeticTensorPrices §8.5): it concerns every field of characteristic `p`, where a geometric price
+concerns `𝔽̄_p`, and its laws are another list, a covering law where a geometric price has additivity
+under `⊕` at the widths `V₁`, and no homogeneity. Whether a geometric price gives `(P_L)`, or `(P_L)`
+gives `(P′)_p`, is not settled here. OAI26lib supplies `(P_L)` by a term of its own
+(FunctionFieldBSD/SpectralPrices/Existence.lean), and its form of the rank-test exclusion of Layer 7
+takes `(P_L)`, not `(P′)_p` (FunctionFieldBSD/Assembly/TateSurface.lean). §10.7 (b) and §10.8 take
+`(P_L)` as a hypothesis.
+
+*Needs:* SpectralPointsOfPlacedTensors §§1.1, 1.2 and 1.3.
+
+**Checks.**
+
+- The wire law at `a = b` follows from the other laws: `w_aa`, a nonzero vector at `a`, and the unit `1`
+  are restrictions of each other, and `π(1) = π(1 ⊗ 1) = 2π(1)` gives `π(1) = 0`.
+- `π = 0` satisfies every law except the wire law at `a ≠ b`, so the wire law carries the content; by
+  additivity `π(w_ab^⊗n) = n‖a − b‖`.
+
 ### Examples
 
 Two points, three points and the unit square in `ℝ²`.
@@ -945,7 +1053,8 @@ Two points, three points and the unit square in `ℝ²`.
 ### Dependencies
 
 §6.1 uses AsymptoticSpectra §§1.2 and 3.1 and Tau Ceti's coordinate tensors and asymptotic spectrum.
-§6.2 uses §6.1 and ArithmeticTensorPrices §§8.5, 9.2 and 9.3.
+§6.2 uses §6.1 and ArithmeticTensorPrices §§8.5, 9.2 and 9.3. §6.3 uses SpectralPointsOfPlacedTensors
+§§1.1, 1.2 and 1.3.
 
 ## Layer 7: Rank tests and simultaneous approximation
 
@@ -1213,12 +1322,12 @@ Prove:
 - (b) the standard packages exist: `Pic_P X` the line-bundle classes, `F_n(X) = μ_(ℓⁿ)`,
   `HZ_P(X) = lim_n H²(X, μ_(ℓⁿ))` and `c₁` the Kummer class of EtaleCohomologyFoundations §0.9, up to a
   universal sign fixed by the convention for connecting maps, which changes no image; through the
-  universe comparison that this roadmap adds at the end of SchemeAndStackFoundations Layer 2 (Exact
-  supplier contracts) their `HZ_P`, `cycleQ` and Frobenius are `HZ`, `cl` and Frob of §1.1.
+  universe comparison SchemeAndStackFoundations §2.26, which this roadmap adds at the end of that
+  roadmap's Layer 2 (Exact supplier contracts), their `HZ_P`, `cycleQ` and Frobenius are `HZ`, `cl` and
+  Frob of §1.1.
 
-*Needs:* §§1.1 and 10.1; EtaleCohomologyFoundations §0.9; SchemeAndStackFoundations §2.1 and the section
-this roadmap adds at the end of SchemeAndStackFoundations Layer 2 (universe invariance of sheaf
-cohomology).
+*Needs:* §§1.1 and 10.1; EtaleCohomologyFoundations §0.9; SchemeAndStackFoundations §2.1;
+SchemeAndStackFoundations Layer 2 (its section on universe invariance of sheaf cohomology).
 
 **Checks.**
 
@@ -1251,17 +1360,76 @@ of dimension two are SurfaceTate(p), combined by §1.3 (a); (b) follows by §1.2
 
 ### 10.4 The function-field notions of the statement file
 
-Define, after OAI26CC (FunctionFieldBSD.lean): good bases (a finite field `k`, a smooth projective
-geometrically connected curve `X` over `k` with integral, locally noetherian `X` all of whose closed points
-have finite residue fields and coheight one); the setup conditions at a place `v` (the algebraic closure
-of `K` inside the chosen algebraic closure of `K_v` is an algebraic closure of `K`, the integral closure
-of the completed local ring at `v` in that algebraic closure is local, and some element of the local
-Galois group is a geometric Frobenius at `v`); completions; degrees `deg : Pic_P X → ℝ` with
-`deg(cl L) = Σ_v log(q_v)·ord_v`; duals `Dual(D, L)` by the universal property of `0`-families; Néron–Tate
-functions `NT(h)` through heights of extending sections of proper models; `Regulator(h, reg)`; systems of
-`H¹`-packages and families of local polynomials `P_v(t) = det(1 − (t/q_v)σ)` on inertia invariants;
-continuations `(num, den)` in the variable `q^(1−s)`; Néron models by the mapping property; `c_v`; volume
-data with `χ = d₀ − d₁`; restriction data and `Ш(A/K; R)`; and the formula, with `Nat.card` and `finprod`.
+Define, after OAI26CC (FunctionFieldBSD.lean, the definitions before `Comparator.birch_swinnerton_dyer`),
+for a Picard package `P` (§10.1):
+
+- a *base* `B`: a finite field `k`, a scheme `X` and `π : X → Spec k` smooth, projective and geometrically
+  connected, with `X` of Krull dimension one; `q = #k`. A *place* `v` is a closed point of `X`, with
+  `q_v = #κ(v)` (`Nat.card`). `B` is *good* if `X` is integral and locally noetherian and every place has
+  coheight one and a finite residue field. `K` is the function field of `X`, the stalk at the generic
+  point `η`, with the maps from the local rings `O_(X,v)`;
+- *completions*: for each place `v` a domain `Ô_v` with a ring isomorphism from the adic completion of
+  `O_(X,v)` at its maximal ideal, a fraction field `K_v` of `Ô_v`, and a ring map `K → K_v` agreeing with
+  `O_(X,v) → Ô_v`;
+- *degrees* for `P`: a map `deg : Pic_P X → ℝ` such that, for every line `L` (§10.1) and every `a ∈ K^×`,
+  the order at `v` (Mathlib `AlgebraicGeometry.Scheme.ord`) of `a` times the transition unit of `L` from
+  its frame at `v` to its frame at `η` is nonzero for finitely many `v`, and `deg(cl L)` is the sum over
+  `v` of `log(q_v)` times that order;
+- an *abelian variety* over `K`: a `K`-scheme with a group-object structure, proper and geometrically
+  integral; `A(K)` is its group of `K`-points, `rank A = finrank_ℤ A(K)`, and `A(K)_tors` its torsion;
+- *algebraic triviality*: a class `L` on a `K`-scheme `Z` is algebraically trivial if, for some connected,
+  separated, quasi-compact `K`-scheme `T` locally of finite type, some class on `Z × T` restricts to `L` at
+  one `K`-point of `T` and to `0` at another;
+- *`0`-families*: for a `K`-scheme `T`, a class `L ∈ Pic_P(A × T)` is a `0`-family if it restricts to `0`
+  on `{0} × T` and, for every algebraically closed field `Ω`, every `Spec Ω → Spec K` and every `Ω`-point
+  `t` of `T`, its pullback `L_t` to `A_Ω` along `t` is algebraically trivial over `Ω`;
+- *duals*: for an abelian variety `D` and `L ∈ Pic_P(A × D)`, `Dual(D, L)` says that `L` is a `0`-family,
+  that for every `K`-scheme `T` and every `0`-family `F` on `A × T` there is exactly one `f : T → D` with
+  `(1 × f)^*L = F`, and that `(1 × m_D)^*L = (1 × pr₁)^*L + (1 × pr₂)^*L` on `A × D × D`;
+- *models*: a model of `(Y, L)`, `L ∈ Pic_P Y`, is a proper `X`-scheme `𝒴` with `Y = 𝒴 ×_X Spec K` and a
+  class on `𝒴` restricting to `L`, flatness not asked; a section `s` of `𝒴 → X` extends `y ∈ Y(K)` if it
+  restricts to `y`, and `height(s)` is the degree of the pullback of that class along `s`;
+- *Néron–Tate functions*: for a biadditive `h : A(K) × D(K) → ℝ`, `NT(h)` says that a model of
+  `(A × D, L)` exists, that for every model every `K`-point of `A × D` has exactly one extending section,
+  and that for every model, all `x ∈ A(K)`, `y ∈ D(K)` and all sections `s_n` extending `(nx, ny)`,
+  `height(s_n)/n² → h(x, y)`;
+- *regulators*: `Regulator(h, reg)` says that for `r = rank A` there are `x₁, …, x_r ∈ A(K)` and
+  `y₁, …, y_r ∈ D(K)` whose images are bases of `A(K)/tors` and `D(K)/tors` with
+  `reg = |det h(x_i, y_j)|`, which is `1` for `r = 0`;
+- a *system of `H¹`-packages*: for every prime `ℓ` an adic package of degree one (§10.1) with `F_n(X)`
+  isomorphic to the constant sheaf `ℤ/ℓⁿ`, compatibly with the reductions `ℤ/ℓ^(n+1) → ℤ/ℓⁿ` and with
+  inverse images;
+- *local data* at a place `v`: `C_v` an algebraic closure of `K_v`, `G_v = Aut(C_v/K_v)` and `O_v` the
+  integral closure of `Ô_v` in `C_v`. An element `σ ∈ G_v` is *inertia* if for every `x ∈ O_v`,
+  `σx ∈ O_v` and `σx − x` is not a unit, and *geometric* if for every `x ∈ O_v`, `σx ∈ O_v` and
+  `(σx)^(q_v) − x` is not a unit. `K̄_v` is the algebraic closure of `K` in `C_v`, `A_v = A ×_K K̄_v`, `σ`
+  acts on `HQ(A_v)` by `pullQ` along `id × Spec(σ|_(K̄_v))`, and `I_v ⊆ HQ(A_v)` is the subspace fixed by
+  all inertia elements. `Setup(v)` says that `K̄_v` is an algebraic closure of `K`, that `O_v` is local
+  and that a geometric element exists;
+- *local polynomials*: `(P_v)_v` in `ℚ[t]` is a family of local polynomials for the system `T` and `A` if
+  for every `v` and every prime `ℓ ≠ char K`, `HQ(A_v)` is finite-dimensional and, for every geometric
+  `σ`, `I_v` is `σ`-stable and `P_v(t) = det(1 − (t/q_v)σ | I_v)` for all `t ∈ ℚ_ℓ`;
+- *continuations*: for `num, den ∈ ℚ[t]` put `L(s) = num(q^(1−s))/den(q^(1−s))`, read as `0` where the
+  denominator vanishes. `Continuation(P, num, den)` says that `den ≠ 0` and that for some real `c` and
+  all `s` with `Re s > c`: `P_v(q_v^(1−s)) ≠ 0` for every `v`, `den(q^(1−s)) ≠ 0`, `L(s) ≠ 0`, and
+  `∏_v P_v(q_v^(1−s))⁻¹` converges unconditionally to `L(s)` (Mathlib `HasProd`);
+- *Néron models*: a Néron model `M` of `A` is a commutative group scheme over `X`, smooth, separated and
+  quasi-compact, with `A = M ×_X Spec K` as groups, such that for every smooth `X`-scheme `T` every
+  `X`-morphism `T ×_X Spec K → M` extends to exactly one `X`-morphism `T → M`. `c_v(M)` is the number
+  (`Nat.card`) of connected components of the fibre of `M` over an algebraic closure of `κ(v)` that are
+  fixed by every automorphism of that closure over `κ(v)`;
+- *volume data* for `M`: a Zariski sheaf `Lie` of abelian groups on `X` whose sections over each affine
+  open `U` are identified, additively and compatibly with restriction, with the `U[ε]`-points of `M`
+  reducing to the zero section; naturals `d_i` with `#H^i_Zar(X, Lie) = q^(d_i)` and `d_i = 0` for
+  `i > 1`; `c_v(M) ≠ 0` for every `v` and `c_v(M) = 1` for almost every `v`; and `χ = d₀ − d₁`;
+- *restriction data* `R` for `A`: étale sheaves on `Spec K` and on each `Spec K_v` whose sections over `U`
+  are the `K`-morphisms `U → A`, with restriction by composition; inverse-image packages for
+  `Spec K_v → Spec K` whose coefficient maps are restriction of morphisms; and the induced maps `res_v` on
+  `H¹`. `Ш(A/K; R)` is `⋂_v ker res_v ⊆ H¹(Spec K, A)`;
+- the *formula*:
+  `formula(R, D, reg, M, V) = (#Ш(A/K; R)·reg)/(#A(K)_tors·#D(K)_tors)·q^χ·∏_v c_v(M)`, with `Nat.card`
+  for the orders and `finprod` for the product.
+
 Prove the comparison with Layer 4: a base is good iff it is a base in the sense of the Conventions; every
 place satisfies the setup conditions, because the relative algebraic closure of `K` in an algebraically
 closed field is algebraically closed, the integral closure of a complete discrete valuation ring in an
@@ -1274,12 +1442,15 @@ polynomials is `P_v(t) = P_v(A, t/q_v)` of §4.3; continuations are the rational
 `χ(B, Lie 𝒜)`; `Ш(A/K; R)` is `Ш(A/K)` for every choice of restriction data; and the formula is the right
 side of BSD(A), `Nat.card` being `0` only when `Ш` is infinite.
 
-*Needs:* §§4.1–4.5 and 10.2; NeronModelsAndSemistableAbelianVarieties §§1.1 and 2.2.
+*Needs:* §§4.1–4.5, 10.1 and 10.2; NeronModelsAndSemistableAbelianVarieties §§1.1 and 2.2; Mathlib
+`AlgebraicGeometry.Scheme.ord`, `HasProd`.
 
 **Checks.**
 
 - For `A = Spec K`: `A(K) = 0`, `Ш = 0`, every `P_v = 1`, `num = den = 1` is a continuation, the Néron model is
   `X`, `Lie = 0`, `χ = 0`, every `c_v = 1`; the order is `0` and the formula is `1`.
+- *Non-example.* For `A = Spec K`, `(num, den) = (0, 1)` is not a continuation: the Euler product is `1`,
+  while `L = 0` violates `L(s) ≠ 0`. So the clause `L(s) ≠ 0` rules out the zero quotient.
 
 ### 10.5 The function-field headline in statement-file form
 
@@ -1302,17 +1473,162 @@ and the leading coefficient are §5.4.
 
 *Needs:* §§4.1, 4.3, 4.4, 5.4, 10.2 and 10.4; NeronModelsAndSemistableAbelianVarieties §1.9.
 
+### 10.6 The resolution statement
+
+The statement (R) says: for every perfect field `k` of positive characteristic, every integral scheme `X`
+with `π : X → Spec k` separated, quasi-compact and locally of finite type, every nonzero ideal sheaf `a`
+whose support `Z` contains every point with a non-regular local ring, and every finite set `M` of ideal
+sheaves supported in `Z`, there are an ideal sheaf `I` with support `Z`, a scheme `Y` and `f : Y → X`
+such that
+
+- (i) `f` is the blow-up of `I`: over every nonempty affine open `Spec R` of `X`, the base change of `f`
+  is `Proj` of the Rees algebra of `I(R)` (Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`);
+- (ii) with `U = X ∖ Z`: `U` is dense and smooth over `k`; `f` is proper; `Y` is integral; `f⁻¹U` is dense
+  and `f` is an isomorphism over `U`; `Y` is separated, quasi-compact and smooth over `k`; `Y` is regular,
+  every irreducible component of `E = Y ∖ f⁻¹U` is regular in its reduced structure, and every `y ∈ Y`
+  has an affine neighbourhood `V` with one equation for each distinct component of `E` through `y`,
+  generating its ideal on `V`, such that the germs of these equations extend to a regular system of
+  parameters at `y`, their product is a nonzerodivisor generating the ideal of `E` on `V`, and every
+  pulled-back member of `{a} ∪ M` is generated on `V` by a monomial in them;
+- (iii) every positive power of `I` is integrally closed on every affine open and in every stalk.
+
+The statement (R₀) says: for every perfect field `k` (in `Type`) of positive characteristic, every
+integral `X` projective over `k` and every nonempty open `U ⊆ X` smooth over `k`, there are an integral
+`Y` and a projective `f : Y → X` with `Y` smooth over `k`, `f` an isomorphism over `U`, and `f`
+dominant.
+
+Prove: (R) implies (R₀).
+
+Locators: OAI26lib, Resolution/Statement.lean (`SupportedLogResolution`) for (R), and
+FunctionFieldBSD/Resolution/Spec.lean (`Resolution.Available`) for (R₀), with its term from (R) in
+FunctionFieldBSD/Resolution/Instance.lean.
+
+Route (outline; the detailed proof is OAI26lib's, at FunctionFieldBSD/Resolution/Instance.lean and
+Blowup.lean). Apply (R) to the reduced ideal sheaf of `X ∖ U`, nonzero since `U` is nonempty and `X`
+integral, with `M` empty. Its support contains every non-regular point, since `U`, smooth over a perfect
+field, is regular (SchemeAndStackFoundations §4.13). Then `f⁻¹U` is dense, so `f` is dominant; `f` is an
+isomorphism over `U`; `Y` is integral and smooth over `k`; and the blow-up of a finitely generated ideal
+sheaf of a projective `k`-scheme is projective over it (StableReduction §4.1).
+
+(R) and (R₀) are named inputs: no statement here asserts them. No hypothesis bounds the dimension of
+`X`. Resolution in positive characteristic is not known in the literature beyond dimension three, and
+AdicCoefficientsAndComparisonsPartII §§0.11–0.12 state dimensions two and three as targets. OAI26lib
+has terms of its own for (R) and (R₀); none of the documents of OAI26TCD announces either, and the
+manuscript cites resolution for threefolds and for excellent surfaces only.
+
+*Needs:* SchemeAndStackFoundations §4.13; StableReduction §4.1; Tau Ceti
+`AlgebraicGeometry.Scheme.IdealSheafData.blowup`.
+
+**Checks.**
+
+- For `X` integral and smooth over `k`, `a = O_X` (support `∅`) and `M` empty, `I = O_X`, `Y = X` and
+  `f = id_X` satisfy (i)–(iii): the blow-up of the unit ideal is the identity, `E` is empty, and at every
+  point the empty family of equations, with product `1`, serves.
+- In dimension one (R₀) holds without (R): for an integral projective curve `X` over `k` and a smooth
+  open `U`, the normalisation `Y → X` is finite, hence projective, and an isomorphism over `U`, and `Y`
+  is a regular curve, smooth over the perfect field `k` (SchemeAndStackFoundations §4.13).
+
+### 10.7 The joints of the formal route
+
+For a Picard package `P`, a system `T` of `H¹`-packages, a good base `B` with function field `K` and
+completions, degrees `d`, an abelian variety `A` over `K`, restriction data `R` and volume data `V(M)` for
+every Néron model `M` (§10.4), write (1)–(9) for the clauses of the conclusion of §10.5:
+
+- (1) `Ш(A/K; R)` is finite;
+- (2) `A(K)` is finitely generated;
+- (3) `A(K)_tors` is finite;
+- (4) `Dual(D, L)` for some `(D, L)`;
+- (5) for every such `(D, L)`: `rank A = rank D`, there is exactly one `h` with `NT(h)` for `d`, and for each
+  such `h` exactly one `reg` with `Regulator(h, reg)`;
+- (6) a Néron model exists;
+- (7) there is exactly one family of local polynomials for `T` and `A`;
+- (8) each such family has a continuation `(num, den)`;
+- (9) for every dual `(D, L)`, every `h` with `NT(h)`, every `reg` with `Regulator(h, reg)`, every family `P`
+  of local polynomials, every continuation `(num, den)` of `P` and every Néron model `M`, with
+  `L(s) = num(q^(1−s))/den(q^(1−s))` and `c = formula(R, D, reg, M, V(M))`: `L` is meromorphic on `ℂ`,
+  its meromorphic order at `1` is `rank A`, `c ≠ 0`, and `L(s)/(s − 1)^(rank A) → c` as `s → 1`,
+  `s ≠ 1`.
+
+Prove:
+
+- (a) given (R) (§10.6): there are `P` and a system `T` of `H¹`-packages such that every base `B` is good
+  and, with `K` its function field, there are completions and degrees `d` with `Setup(v)` for every
+  place `v`, and for every abelian variety `A` over `K` there are restriction data `R` such that, if for
+  some prime `ℓ` (`ℓ = char K` allowed) the `ℓ`-primary part of `Ш(A/K; R)` is finite, then there are
+  volume data `V(M)` for every Néron model `M` with (1)–(9);
+- (b) given `(P_L)` (§6.3) and (R): for every good base `B`, all completions of `B`, every abelian
+  variety `A` over `K` and all restriction data `R` for `A`, there is a prime `ℓ ≠ char K` with the
+  `ℓ`-primary part of `Ш(A/K; R)` finite;
+- (c) the conclusion of (a) holds without (R).
+
+Locators: OAI26lib, FunctionFieldBSD/LFunctions/KatoTrihan.lean (`KatoTrihan`) for (a) and
+FunctionFieldBSD/TateShafarevich/Spec.lean (`MinSha`) for (b), combined in
+FunctionFieldBSD/LFunctions/BirchSwinnertonDyer.lean and carried to the notions of the statement file in
+FunctionFieldBSD/StatementComparison/BirchSwinnertonDyer.lean.
+
+Route. The formal library has no declaration with the statement (a) or (b): its two classes are stated
+for its own bases, group schemes and `Ш`, and only their combination is carried to the notions of
+§10.4, with two further class inputs, on the local Galois groups and on heights from proper models. So
+(a) and (b) are this roadmap's transcriptions of the two classes, the passage between the library's `Ш`
+and `Ш(A/K; R)` for every `R` being §10.4. No route to (b) is written here; the only proof known is
+OAI26lib's, which derives (b) from finiteness of the `ℓ`-primary part of `H²(Y, 𝔾_m)` for smooth
+projective `Y` of dimension at most two over finite fields, itself obtained there through `(P_L)` and the
+library's own forms of the joints of Layers 7–8, together with (R₀) on a surface. (c) is the theorem of
+Kato and Trihan in the notions of §10.4: take the standard packages of §10.2 and the completions of
+§10.4, so that every base is good and every place satisfies `Setup(v)`. Given one finite primary part
+of `Ш(A/K; R) = Ш(A/K)`, §5.3 gives BSD(A) and the finiteness of `Ш(A/K)`; finite generation and the
+dual are §§4.4 and 4.1, Néron models exist by NeronModelsAndSemistableAbelianVarieties §1.9, local
+polynomials and continuations are §4.3, and §10.4 carries these and BSD(A) to (1)–(9), with volume data,
+as in §10.5 with §5.3 in place of §5.4. (a) follows from (c).
+
+*Needs:* §§4.1, 4.3, 4.4, 5.3, 6.3, 10.2, 10.4 and 10.6; NeronModelsAndSemistableAbelianVarieties §1.9.
+
+**Checks.**
+
+- For `A = Spec K`, `Ш(A/K; R) = 0`, so every primary part is finite; the conclusion of (b) holds with
+  any `ℓ ≠ char K`, and (c) gives (1)–(9) with the values of the Checks of §10.4.
+
+### 10.8 The function-field headline on the formal route
+
+Prove, given `(P_L)` (§6.3), (R) (§10.6) and §10.7 (a) and (b): there are a Picard package `P` and a
+system `T` of `H¹`-packages such that every base `B` is good and, with `K` its function field, there are
+completions and degrees `d` with `Setup(v)` for every place `v`, and for every abelian variety `A` over
+`K` there are restriction data `R` and volume data `V(M)` for every Néron model `M` with (1)–(9) of §10.7
+(OAI26CC, `Comparator.birch_swinnerton_dyer`).
+
+Route. Take the data of §10.7 (a). For `A`, §10.7 (b) gives `ℓ ≠ char K` with the `ℓ`-primary part of
+`Ш(A/K; R)` finite, and §10.7 (a) then gives `V` and (1)–(9). The formal library's last internal step is
+the same (FunctionFieldBSD/LFunctions/BirchSwinnertonDyer.lean).
+
+§10.5 has the same conclusion given SurfaceTate(p) for every `p` instead. The headline is existential in
+the packages, completions, degrees, restriction data and volume data, whose choice does not change the
+conclusion (§§10.2 and 10.4); `L` is any quotient of polynomials in `q^(1−s)` equal on a right half-plane
+to the Euler product over all places, bad ones included, with local factors on inertia invariants;
+heights come from proper, possibly non-flat models and use the class of a dual pair itself; the
+regulator is an absolute determinant; `Ш` includes its `p`-primary part; and `c ≠ 0` excludes the value
+`0` that `Nat.card` gives an infinite `Ш`.
+
+*Needs:* §§6.3, 10.6 and 10.7.
+
+**Checks.**
+
+- For `A = Spec K` the conclusion is the Check of §10.4: the order is `0` and `c = 1`.
+
 ### Examples
 
-The zero abelian variety; the empty scheme and `ℙ¹` in the divisor headline.
+The zero abelian variety; the empty scheme and `ℙ¹` in the divisor headline; a smooth variety and a
+curve for the resolution statements.
 
 ### Dependencies
 
 §10.1 uses §1.1 and Mathlib's sheaf cohomology on the small étale site. §10.2 uses §§1.1 and 10.1,
-EtaleCohomologyFoundations §0.9, SchemeAndStackFoundations §2.1 and the section this roadmap adds at the
-end of SchemeAndStackFoundations Layer 2. §10.3 uses §§1.2–1.4
-and 10.2. §10.4 uses §§4.1–4.5 and 10.2 and NeronModelsAndSemistableAbelianVarieties §§1.1 and 2.2. §10.5
-uses §§4.1, 4.3, 4.4, 5.4, 10.2 and 10.4 and NeronModelsAndSemistableAbelianVarieties §1.9.
+EtaleCohomologyFoundations §0.9 and SchemeAndStackFoundations §§2.1 and 2.26, the latter added by this
+roadmap at the end of that roadmap's Layer 2. §10.3 uses §§1.2–1.4 and 10.2. §10.4 uses §§4.1–4.5, 10.1
+and 10.2, NeronModelsAndSemistableAbelianVarieties §§1.1 and 2.2 and Mathlib's orders of vanishing and
+unconditional products. §10.5 uses §§4.1, 4.3, 4.4, 5.4, 10.2 and 10.4 and
+NeronModelsAndSemistableAbelianVarieties §1.9. §10.6 uses SchemeAndStackFoundations §4.13, StableReduction
+§4.1 and Tau Ceti's blow-up of an ideal sheaf. §10.7 uses §§4.1, 4.3, 4.4, 5.3, 6.3, 10.2, 10.4 and 10.6
+and NeronModelsAndSemistableAbelianVarieties §1.9. §10.8 uses §§6.3, 10.6 and 10.7.
 
 ## Downstream consumers
 
@@ -1342,9 +1658,11 @@ This roadmap owns:
   define `Ш` over number fields only;
 - the Artin–Grothendieck comparison, finiteness of `Ш` and the formula given SurfaceTate(p), and the
   theorem of Kato and Trihan with the comparison of its normalization with that of Layer 4 (Layer 5);
-- the statements of the planar input and of the joint statements J6–J8, and the deduction of
-  SurfaceTate(p) from them (Layers 6–9);
-- the statement-file packages, their uniqueness and the two statement-file headlines (Layer 10).
+- the statements of the planar input, of its library form `(P_L)` and of the joint statements J6–J8,
+  and the deduction of SurfaceTate(p) from them (Layers 6–9);
+- the statement-file packages, their uniqueness and the two statement-file headlines, the resolution
+  statements (R) and (R₀), the two joints of the library's route and the function-field headline on that
+  route (Layer 10).
 
 It leaves to other roadmaps, by section:
 
@@ -1376,31 +1694,38 @@ It leaves to other roadmaps, by section:
   polynomials: NeronModelsAndSemistableAbelianVarieties §§1.1, 1.9, 1.11, 2.2, 2.3 and 5.6,
   ArithmeticGaloisRepresentations §6.3; function-field heights, Lang–Néron and
   positivity: HeightsRationalPointsAndObstructions §§0.10, 0.19, 0.21, 1.10 and 1.11; duals and Jacobians:
-  JacobianChallenge §§D.8, E.3 and E.4; Poincaré reducibility: AbelianSchemesAndArithmeticModuli §§A6.3 and A6.5;
+  JacobianChallenge §§D.8, E.3 and E.4, and abelian varieties in Jacobians: JacobianChallenge §E.8,
+  which this roadmap adds; Poincaré reducibility: AbelianSchemesAndArithmeticModuli §§A6.3 and A6.5;
 - resolution of excellent surfaces: AdicCoefficientsAndComparisonsPartII §0.11;
 - geometric prices: ArithmeticTensorPrices §§8.5, 9.2 and 9.3; spectral points: AsymptoticSpectra §§1.2
   and 3.1. SpectralPointsOfPlacedTensors defines spectral points on a party set and the wires `E_ab(q)`
-  in the same way; this roadmap uses its definitions through those two roadmaps;
+  in the same way; this roadmap uses those definitions through the two roadmaps, and its grouping of
+  legs, wires and placed tensors (§§1.1–1.3) for `(P_L)`;
+- the blow-up of an ideal sheaf: Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`, projective
+  over a projective base by StableReduction §4.1;
 - gerbes and root stacks: AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and SchemeAndStackFoundations
   §1.21; strict local rings, henselian lifting and Néron–Popescu desingularization, quasi-coherent
   cohomology, the comparison of fppf and étale cohomology, the Kummer sequences, Hochschild–Serre,
   Riemann–Roch on curves, norms of line bundles, Bertini's theorem, de Jong's alterations and the Chow
   blow-up formula: SchemeAndStackFoundations §§0.12, 0.14, 0.15, 2.6, 2.10, 2.11, 2.15, 3.3, 3.5, 4.13,
-  4.19 and 5.7.
+  4.19 and 5.7, and the universe invariance of sheaf cohomology, SchemeAndStackFoundations §2.26, which
+  this roadmap adds.
 
 Outside this roadmap: the proofs of the joint statements J6–J8, which occupy the manuscript's Parts I
-and II, and the manuscript's second computation of the leading coefficient through Weil-étale
+and II, proofs of `(P_L)`, of (R) and of the two joints of §10.7 (a) and (b), and the manuscript's second
+computation of the leading coefficient through Weil-étale
 cohomology (OAI26TCD, §13.2), which the route of Layer 5 does not need. Tate classes in codimension at
 least two other than one-cycles, and characteristic zero, are not treated.
 
 **Provenance of the formal statements.** The formal library that accompanies the manuscript (OAI26lib)
-reaches the function-field headline by another route: it uses a planar statement of a different form
-for every field of characteristic `p` (its class `Prices.Existence`) and resolution of singularities in
-every dimension in characteristic `p` (`SupportedLogResolution`), for which it supplies its own terms.
-Resolution in every dimension is not known in the literature beyond dimension three
-(AdicCoefficientsAndComparisonsPartII §§0.11–0.12). No statement of this roadmap takes either as a
-hypothesis: the route of Layer 5 uses only SurfaceTate(p) and published theorems, and the planar input
-of Layer 6 is the one the manuscript uses.
+reaches the function-field headline by another route, which §§10.6–10.8 record: it uses the planar
+statement `(P_L)` of §6.3 for every field of characteristic `p` (its class `Prices.Existence`) and the
+resolution statement (R) of §10.6 in every dimension (`SupportedLogResolution`), for which it supplies
+its own terms, and two joints that §10.7 transcribes from its classes. On that route (R₀) is used at
+call sites of unbounded dimension. Resolution in every dimension is not known in the literature beyond
+dimension three (AdicCoefficientsAndComparisonsPartII §§0.11–0.12). Only §10.7 (a) and (b) and §10.8
+take `(P_L)` or (R) as hypotheses. The route of Layer 5 uses only SurfaceTate(p) and published
+theorems, and that of Layer 9 the planar input `(P′)_p` of §6.1, the one the manuscript uses.
 
 ## Exact supplier contracts
 
@@ -1415,6 +1740,9 @@ of Layer 6 is the one the manuscript uses.
 - `meromorphicOrderAt`, for the order of `L(A, s)` at `s = 1` (§4.3).
 - `MeasureTheory.Measure.addHaarMeasure` (MeasureTheory/Measure/Haar/Basic.lean), for the Haar measures
   of the comparison of §5.3 (b).
+- `AlgebraicGeometry.Scheme.ord` (AlgebraicGeometry/OrderOfVanishing/Basic.lean), the order of a rational
+  function at a point, and `HasProd`, unconditional convergence of products, for the degrees and
+  continuations of §10.4.
 
 ### From Tau Ceti
 
@@ -1427,13 +1755,17 @@ of Layer 6 is the one the manuscript uses.
   finite party set, restriction and spectral points (Layer 6).
 - `TauCeti.subsingleton_brauerGroup_of_finite`: the Brauer group of a finite field is trivial (a Check of
   §2.2).
+- `AlgebraicGeometry.Scheme.IdealSheafData.blowup` and `blowupToBase`
+  (AlgebraicGeometry/Blowup/IdealSheaf.lean): the blow-up of an ideal sheaf, `Proj` of its Rees algebra
+  (§10.6).
 
 ### From TauCetiRoadmap.MotivesAndAlgebraicCycles
 
 §0.4 (algebraic equivalence), §2.2 (classical Weil cohomology: Poincaré pairings and cycle classes
 compatible with products and degrees), §2.4 (`cycleClassFromChern` and the leading-term formula), §2.7
 (the étale realization, its Kummer Tate line and the trace normalization), §2.9 (the crystalline
-realization, its Poincaré duality and the Frobenius on cycle classes) and
+realization, its Poincaré duality, Gysin maps with their projection formula, the compatibility (b′) of
+cycle classes with pushforward, the curve statements and the Frobenius on cycle classes) and
 §7.2 (Tate in codimension `p`, its finite-extension norm and rational ⇒ integral divisor Tate over finite
 fields, assumed as stated there).
 
@@ -1442,7 +1774,8 @@ fields, assumed as stated there).
 §0.9 (Kummer first Chern classes at finite level), §0.11 (the smooth trace and curve duality), §F.0.4
 (étale topological invariance), §F.3 (finiteness), §F.4.2 (classical adic realization and finite-level
 limits), §F.4.4 (integral finiteness), §F.4.5 (rational realization and finite dimension), §F.4.6
-(continuous Galois actions), §F.6 (smooth purity and Gysin maps), §F.7 (weak Lefschetz).
+(continuous Galois actions), §F.6 (smooth purity and Gysin maps), §F.7 (weak Lefschetz, used in degree
+zero in §3.5).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1451,20 +1784,33 @@ algebras), §0.15 (Néron–Popescu desingularization), §1.21 (root stacks), §
 (quasi-coherent cohomology), §2.10 (fppf and étale cohomology of smooth groups), §2.11 (the Kummer
 sequences, fppf included), §2.15 (Hochschild–Serre), §2.22 (the cohomological Brauer group), §3.3
 (Riemann–Roch for vector bundles on curves), §3.4 (Picard groups and divisor classes), §3.5 (norms of
-line bundles), §4.13 (Bertini's theorem over an infinite field), §4.19 (de Jong's alteration theorem),
-§5.1 (Chow groups and `Pic = CH¹`), §5.7 (the Chow blow-up formula), §5.10 (Hodge index on surfaces).
+line bundles, with `sectionNorm`), §4.13 (regular schemes, resolution of curves and Bertini's theorem
+over an infinite field), §4.19 (de Jong's alteration theorem), §5.1 (Chow groups and `Pic = CH¹`), §5.7
+(the Chow blow-up formula `chow_blowup_formula`), §5.10 (Hodge index on surfaces), and §2.26, the
+addition below.
 
-**Addition to Layer 2 (sites and scheme cohomology), a section the package adds at the end of that
-layer.** Let `C` be a site whose topology has a dense subsite that is essentially `u`-small (as the
-affine étale schemes are in the small étale site of a scheme), so that its categories of abelian sheaves
-in universes `u` and `u + 1` are Grothendieck abelian, and let `G` be a sheaf of abelian groups with
-values in universe `u`. The lift of `G` to universe `u + 1` induces isomorphisms `Hⁱ(G) ≅ Hⁱ(G↑)` on
-Mathlib's `CategoryTheory.Sheaf.H` for every `i`, natural in `G`, compatible with the connecting maps of
-short exact sequences and with pullback along morphisms of sites. Route: the lift is exact, fully
-faithful and commutes with sheafification and with constant sheaves; every cover is refined by one drawn
-from the dense subsite and indexed in universe `u`, and the lift carries injectives to objects acyclic
-for the Čech complexes of those covers; both sides are universal `δ`-functors agreeing in degree zero.
-Used in §10.2.
+**Addition §2.26, *Universe invariance of sheaf cohomology*, the last section of Layer 2 (sites and
+scheme cohomology).** Let `C` be a site whose topology has a dense subsite that is essentially `u`-small
+(as the affine étale schemes are in the small étale site of a scheme), so that its categories of abelian
+sheaves with values in universes `u` and `u + 1` are Grothendieck abelian. For a sheaf `G` of abelian
+groups with values in universe `u`, let `G↑` be its lift to universe `u + 1` (Mathlib
+`CategoryTheory.sheafCompose` with `AddCommGrpCat.uliftFunctor`). The section proves `H_ulift_iso`: the
+lift induces isomorphisms `Hⁱ(G) ≅ Hⁱ(G↑)` on Mathlib's `CategoryTheory.Sheaf.H` for every `i`, natural
+in `G`, compatible with the connecting maps of short exact sequences and with the pullback
+`Sheaf.H.pullback` of §2.1 along morphisms of sites. Route: the lift is exact, fully faithful and
+commutes with sheafification and with constant sheaves; every covering is refined by one drawn from the
+dense subsite and indexed in universe `u`; the lift of an injective sheaf has vanishing higher Čech
+cohomology on those coverings, hence is acyclic by the Čech-to-cohomology spectral sequence of §2.2; so
+both sides are universal `δ`-functors of `G` agreeing in degree zero, and the isomorphism is the map the
+lift induces on `Ext` groups. Its prerequisites are §§2.1, 2.2 and 2.5 of SchemeAndStackFoundations and
+Mathlib `CategoryTheory.Sheaf.H`, `CategoryTheory.sheafCompose`, `AddCommGrpCat.uliftFunctor` and
+`CategoryTheory.IsGrothendieckAbelian`. Checks: in degree zero the isomorphism is the identification of
+global sections of `G↑` with the lifts of those of `G`; on the small étale site of a separably closed
+field, where global sections are exact, both sides vanish in positive degrees. Used in §10.2.
+
+### From TauCetiRoadmap.StableReduction
+
+§4.1 (the blow-up of a quasi-coherent ideal of finite type is a projective morphism).
 
 ### From TauCetiRoadmap.PurityForFlatCohomology
 
@@ -1530,22 +1876,30 @@ over a function field).
 
 ### From TauCetiRoadmap.JacobianChallenge
 
-§D.8 (the Jacobian over any field), §E.3 (the dual abelian variety and Poincaré bundle), §E.4 (duality API).
+§D.8 (the Jacobian over any field), §E.3 (the dual abelian variety and Poincaré bundle), §E.4 (duality
+API), and §E.8, the addition below.
 
-**Addition to Layer E (abelian varieties), a section the package adds at the end of that layer.** Let `A`
-be an abelian variety of dimension `g ≥ 1` over an infinite field `K`. There is a smooth projective
-geometrically connected curve `Γ ⊂ A^∨` through `0`, a complete intersection of `g − 1` members of a very
-ample linear system (for `g = 1`, `Γ = A^∨`), such that restriction of line bundles
-`A ≅ Pic⁰(A^∨) → Pic⁰(Γ) = Jac(Γ)` is a closed immersion. Route (after OAI26TCD, Proposition 13.2, proof,
-pp. 62–63): cut `Γ` out by `g − 1` general members through `0` of a high multiple of a very ample system
-`|H|` (Bertini over an infinite field, SchemeAndStackFoundations §4.13). Every `M` in `Pic⁰` of `A^∨_K̄`
+**Addition §E.8, *Abelian varieties in Jacobians of curves*, the last section of Layer E (abelian
+varieties).** Let `A` be an abelian variety of dimension `g ≥ 1` over an infinite field `K`. The section
+proves `exists_curve_closedImmersion_jacobian`: there is a smooth projective geometrically connected
+curve `Γ ⊂ A^∨` through `0`, a complete intersection of `g − 1` members of a very ample linear system
+(for `g = 1`, `Γ = A^∨`), such that restriction of line bundles `A ≅ Pic⁰(A^∨) → Pic⁰(Γ) = Jac(Γ)` is a
+closed immersion. Route (after OAI26TCD, Proposition 13.2, proof, pp. 62–63): cut `Γ` out by `g − 1`
+general members through `0` of a high multiple of a very ample system `|H|` (Bertini over an infinite
+field, SchemeAndStackFoundations §4.13). Every `M` in `Pic⁰` of `A^∨_K̄`
 makes `M(−jH)`, `j ≥ 1`, a translate of `O(−jH)`, so by Serre duality and Serre vanishing it has no
 cohomology in degrees below `g`; the Koszul resolution of `O_Γ` then shows that restriction to `Γ` is
 bijective on `H⁰(M)` and injective on `H¹(M)`. For `M = O` this makes `Γ` geometrically connected and the
 map to `Jac(Γ)` injective on tangent spaces `H¹(O)`. If `M|_Γ` is trivial, `M` has a nonzero section,
 whose divisor is effective and numerically trivial, hence zero, so `M ≅ O`. A homomorphism of abelian
-varieties that is injective on geometric points and on tangent spaces is a closed immersion. Used in
-§5.2.
+varieties that is injective on geometric points and on tangent spaces is a closed immersion. Its
+prerequisites are §§D.8, E.1, E.2, E.3 and E.4 of JacobianChallenge (the Jacobian, the theorem of the
+square, projectivity, the dual and biduality) and SchemeAndStackFoundations §§2.6, 2.20 and 4.13 (Serre
+vanishing, Serre duality and Bertini's theorem). Checks: for `g = 1` the curve is `A^∨` and the map is
+the biduality isomorphism `A ≅ Pic⁰(A^∨)`; for `A = E₁ × E₂` a product of elliptic curves, `Γ` is a
+member of a very ample system on the abelian surface `E₁^∨ × E₂^∨`, so `Γ² ≥ 10` (an abelian surface lies
+in no `ℙ³`) and, by adjunction, `Γ` has genus `1 + Γ²/2 ≥ 6`: `A` is a proper abelian subvariety of
+`Jac(Γ)`. Used in §5.2.
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuli
 
@@ -1558,6 +1912,11 @@ varieties that is injective on geometric points and on tangent spaces is a close
 ### From TauCetiRoadmap.FunctionFieldArithmetic
 
 §0.2 (a function field over a finite field with exact constants has a divisor of degree one).
+
+### From TauCetiRoadmap.SpectralPointsOfPlacedTensors
+
+§1.1 (grouping of legs along maps of party types), §1.2 (labels and binary wires), §1.3 (placed tensors,
+their products and restriction), for the placed tensors of `(P_L)` (§6.3).
 
 ### From TauCetiRoadmap.ArithmeticTensorPrices
 
@@ -1584,7 +1943,8 @@ price `V₁`).
   `Comparator.birch_swinnerton_dyer`), 2026. In the files these names lie in the namespace
   `OAI.ArithmeticGeometry.FunctionField`, which this README omits throughout.
 - **OAI26lib.** OpenAI, the formal library accompanying the OpenAI Math Release preprints, 2026,
-  consulted as text for the provenance note.
+  consulted as text for the provenance note and as the locator of `(P_L)` (§6.3), of (R) and (R₀)
+  (§10.6) and of the classes that §10.7 transcribes.
 - **GEI21.** T. H. Geisser, *Tate's conjecture and the Tate–Shafarevich group over global function
   fields*, J. Inst. Math. Jussieu 20 (2021); arXiv:1801.02406v2. Theorem 1.1, Corollary 5.4.
 - **GS20.** T. H. Geisser and T. Suzuki, *A Weil-étale version of the Birch and Swinnerton-Dyer formula

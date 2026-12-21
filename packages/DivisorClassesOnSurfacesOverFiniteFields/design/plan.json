@@ -2,7 +2,7 @@
  "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
  "title": "divisor classes on surfaces over finite fields",
  "parent": null,
- "summary": "Kummer classes fixed by Frobenius over finite fields and the surface statement SurfaceTate(p); its consequences: divisor and one-cycle Tate over finitely generated fields of characteristic p, integral Tate over finite fields, finiteness of Brauer groups, pole orders and the Artin-Tate formula, and, over global function fields, Sha with all places, L(A,s) with all Euler factors, the regulator, finiteness of Sha and the Birch-Swinnerton-Dyer formula; the planar input and three joint statements of OAI26TCD as named inputs, the deduction of SurfaceTate(p) from them, and the two statement-file headlines.",
+ "summary": "Kummer classes fixed by Frobenius over finite fields and the surface statement SurfaceTate(p); its consequences: divisor and one-cycle Tate over finitely generated fields of characteristic p, integral Tate over finite fields, finiteness of Brauer groups, pole orders and the Artin-Tate formula, and, over global function fields, Sha with all places, L(A,s) with all Euler factors, the regulator, finiteness of Sha and the Birch-Swinnerton-Dyer formula; the planar input and three joint statements of OAI26TCD as named inputs, the deduction of SurfaceTate(p) from them, and the two statement-file headlines. Layer 10 also records the formal library's route: the planar statement (P_L), the resolution statement (R) with (R) => (R0), two joints transcribed from the library, and the function-field headline given them.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -491,15 +491,16 @@
      "id": "3.5",
      "kind": "theorem",
      "name": "morrow_variationalTate_divisors",
-     "statement": "(a) For f: X -> S smooth projective over smooth k-varieties, k perfect of characteristic p, s a closed point and L in Pic(X_s) (x) Q: L extends to Pic(X) (x) Q up to crystalline c_1 iff c_1(L) lifts to H^2_crys(X), iff it lifts to H^2_crys(X)^{F=p}. (b) For X smooth projective, Y a smooth divisor with O_X(Y) very ample and L in Pic(Y) (x) Q: c_1(L) is the restriction of c_1 of some element of Pic(X) (x) Q iff it lifts to H^2_crys(X), iff it lifts to H^2_crys(X)^{F=p}.",
+     "statement": "(a) For f: X -> S smooth projective over smooth k-varieties, k perfect of characteristic p, s a closed point and L in Pic(X_s) (x) Q: L extends to Pic(X) (x) Q up to crystalline c_1 iff c_1(L) lifts to H^2_crys(X), iff it lifts to H^2_crys(X)^{F=p}. (b) For X smooth projective, Y a smooth divisor with O_X(Y) ample and L in Pic(Y) (x) Q: c_1(L) is the restriction of c_1 of some element of Pic(X) (x) Q iff it lifts to H^2_crys(X), iff it lifts to H^2_crys(X)^{F=p}. (c) The pencil case: the equivalences of (b) hold for a smooth divisor Y with no positivity asked whenever O_X(Y) has a section s' whose restriction to Y vanishes on no connected component of Y and has smooth zero scheme Z, possibly empty, meeting each connected component of Y in a connected set or not at all when dim Y >= 2; such s' exists when k is infinite and O_X(Y) is very ample.",
      "hypotheses": [
       "k perfect of characteristic p",
       "f smooth projective (a)",
-      "Y a smooth divisor of X with O_X(Y) very ample (b)"
+      "Y a smooth divisor of X with O_X(Y) ample (b)",
+      "Y a smooth divisor of X and a section s' of O_X(Y) as stated (c)"
      ],
      "locator": {
       "source": "MOR19",
-      "where": "Theorem 1.4 (Theorem 0.2) and Corollary 1.5 with its proof; Theorem 2.6 and Corollary 3.4 for the route"
+      "where": "Theorem 1.4 (Theorem 0.2) and Corollary 1.5; Theorem 2.6 and Corollary 3.4 for the route of (a). The proof of Corollary 1.5 places Y in a pencil inside |O_X(Y)| (p. 8) and uses one exceptional divisor (p. 9); the routes of (b) and (c) are written here: a cyclic cover for (b), one exceptional divisor per component of the base locus for (c)"
      },
      "prerequisites": [
       "roadmap:MotivesAndAlgebraicCycles §2.9",
@@ -513,7 +514,8 @@
       "roadmap:SchemeAndStackFoundations §0.15",
       "roadmap:SchemeAndStackFoundations §3.5",
       "roadmap:SchemeAndStackFoundations §4.13",
-      "roadmap:CrystallineCohomology §CR.3.2"
+      "roadmap:CrystallineCohomology §CR.3.2",
+      "roadmap:EtaleCohomologyFoundations §F.7"
      ],
      "api": [],
      "tests": [
@@ -521,6 +523,16 @@
        "name": "lineInPlane",
        "kind": "computation",
        "statement": "X = P^2, Y a line: H^2_crys(Y) is spanned by c_1(O_Y(1)), the restriction of c_1(O(1)); all three conditions of (b) hold"
+      },
+      {
+       "name": "twoConics",
+       "kind": "computation",
+       "statement": "over F_5 the conics x^2 + y^2 - 2z^2 and x^2 + 2y^2 - 3z^2 meet transversally in (+-1, +-1, 1); the blow-up of P^2 there has Pic of rank 5, one exceptional divisor per point, and c_1(O(E_i)|_Y) = c_1(O(Y)|_Y)/4"
+      },
+      {
+       "name": "thetaDivisor",
+       "kind": "non-example",
+       "statement": "the theta divisor of the Jacobian of a non-hyperelliptic genus-3 curve with a rational point is a smooth ample surface with h^0(O(Theta)) = 1: no pencil, so (c) does not apply; (b) does, through O(n Theta) very ample, n = 3, or n = 4 when p = 3"
       }
      ]
     }
@@ -787,7 +799,7 @@
       "target:4.2",
       "target:4.4",
       "target:5.1",
-      "gap:abelian-variety-in-jacobian",
+      "roadmap:JacobianChallenge §E.8 (addition)",
       "roadmap:AbelianSchemesAndArithmeticModuli §A6.3",
       "roadmap:AbelianSchemesAndArithmeticModuli §A6.5",
       "roadmap:JacobianChallenge §E.3"
@@ -933,6 +945,38 @@
        "name": "unitSquare",
        "kind": "computation",
        "statement": "unit square: V_1 = 2, side wire value sqrt 2, diagonal 2^{sqrt2/2} ~ 1.633 <= 2"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "planarInput_libraryForm",
+     "statement": "(P_L): for every prime p and every field K of characteristic p (in Type) there is a real function pi on the placed tensors over K on R^2 (tables on a finite index set presented as a product of index sets at points, up to bijections at each point, all zero tables one object 0; products, restriction and f_* as in SpectralPointsOfPlacedTensors 1.1-1.3) with pi(0) = 0, pi >= 0, pi(x (x) y) = pi(x) + pi(y) for nonzero x and y, pi(y) <= pi(x) whenever y is a restriction of x, pi(x) <= pi(y) for some y in V whenever a finite V with a nonzero member covers x (for every finite nonempty T, f: R^2 -> T, m >= 0, s and z on T with z a restriction of s (x) (f_* x)^m and eps > 0, a finite set A of packets for {s (x) f_* y_1 (x) ... (x) f_* y_m : y_i in V} such that for all large n every coefficient table of z^n lies in the K-span of at most 2^(eps n) tables of products w_1 (x) ... (x) w_r with (l_i, w_i) in A and sum l_i = n), and pi(w_ab) = |a - b| for all a, b in R^2. A named input: neither (P')_p nor the existence of a geometric price; their relations are not settled.",
+     "hypotheses": [
+      "p prime",
+      "K a field of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/SpectralPrices/Spec.lean (class Prices.Existence), with the laws of IsPrice in NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean; its term FunctionFieldBSD/SpectralPrices/Existence.lean, used at FunctionFieldBSD/Assembly/TateSurface.lean"
+     },
+     "prerequisites": [
+      "roadmap:SpectralPointsOfPlacedTensors §1.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wireAtOnePoint",
+       "kind": "characterisation",
+       "statement": "the wire law at a = b follows from the others: w_aa, a nonzero vector at a, and 1 are restrictions of each other, and pi(1) = 2 pi(1) gives pi(1) = 0"
+      },
+      {
+       "name": "zeroFunction",
+       "kind": "non-example",
+       "statement": "pi = 0 satisfies every law but the wire law at a != b; by additivity pi(w_ab^n) = n|a - b|"
       }
      ]
     }
@@ -1235,7 +1279,7 @@
      "id": "10.2",
      "kind": "theorem",
      "name": "kummerPackage_unique",
-     "statement": "(a) Picard, inverse-image and Kummer packages are unique up to isomorphism compatibly with c_1, cycleZ, cycleQ and Frobenius, c_1 being determined by extension classes; (b) the standard packages exist, their c_1 is the Kummer class of EtaleCohomologyFoundations 0.9 up to a universal sign that changes no image, and through the universe comparison they agree with HZ, cl and Frob of 1.1.",
+     "statement": "(a) Picard, inverse-image and Kummer packages are unique up to isomorphism compatibly with c_1, cycleZ, cycleQ and Frobenius, c_1 being determined by extension classes; (b) the standard packages exist, their c_1 is the Kummer class of EtaleCohomologyFoundations 0.9 up to a universal sign that changes no image, and through the universe comparison SchemeAndStackFoundations 2.26 (an addition) they agree with HZ, cl and Frob of 1.1.",
      "hypotheses": [
       "notation of 10.1"
      ],
@@ -1246,7 +1290,7 @@
      "prerequisites": [
       "target:1.1",
       "target:10.1",
-      "gap:universe-lift-sheaf-cohomology",
+      "roadmap:SchemeAndStackFoundations §2.26 (addition)",
       "roadmap:SchemeAndStackFoundations §2.1",
       "roadmap:EtaleCohomologyFoundations §0.9"
      ],
@@ -1290,7 +1334,7 @@
      "id": "10.4",
      "kind": "theorem",
      "name": "functionFieldNotions_comparison",
-     "statement": "The statement-file notions (good bases, the setup conditions at a place, completions, degrees, Dual, NT, Regulator, local polynomials, Continuation, Neron models, c_v, volume data, restriction data, Sha(A/K;R), formula) agree with the objects of Layer 4. Every place satisfies the setup conditions.",
+     "statement": "Definitions, with the quantifiers of the statement file: bases (k finite, X smooth projective geometrically connected of Krull dimension 1), places, good bases; completions; degrees deg(cl L) = sum_v log(q_v) ord_v(a g_{v,eta}) with finite support; abelian varieties, rank and torsion; algebraic triviality; 0-families (trivial on {0} x T, algebraically trivial at every geometric point of T); Dual(D, L) (a 0-family, representing 0-families, additive under m_D); models (proper, flatness not asked), extending sections and heights; NT(h) (a model exists; every model gives unique extending sections; height(s_n)/n^2 -> h(x, y) for every model and every sequence); Regulator(h, reg) (absolute determinant on bases mod torsion, 1 for rank 0); systems of H^1-packages; local data C_v, G_v, O_v, inertia and geometric elements, I_v, Setup(v); local polynomials P_v(t) = det(1 - (t/q_v) sigma | I_v) for l != char K; Continuation(P, num, den) (den != 0; for Re s > c: P_v(q_v^{1-s}) != 0, den(q^{1-s}) != 0, L(s) != 0, HasProd of prod_v P_v(q_v^{1-s})^{-1} to L(s)); Neron models by the mapping property for smooth X-schemes; c_v (Galois-fixed geometric components); volume data (Lie sheaf, #H^i = q^{d_i}, d_i = 0 for i > 1, c_v != 0, almost all c_v = 1, chi = d_0 - d_1); restriction data and Sha(A/K;R); formula with Nat.card and finprod. These notions agree with the objects of Layer 4, and every place satisfies Setup(v).",
      "hypotheses": [
       "notation of 10.1"
      ],
@@ -1306,7 +1350,10 @@
       "target:4.5",
       "target:10.2",
       "roadmap:NeronModelsAndSemistableAbelianVarieties §1.1",
-      "roadmap:NeronModelsAndSemistableAbelianVarieties §2.2"
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §2.2",
+      "target:10.1",
+      "mathlib:AlgebraicGeometry.Scheme.ord",
+      "mathlib:HasProd"
      ],
      "api": [],
      "tests": [
@@ -1314,6 +1361,11 @@
        "name": "trivialVariety",
        "kind": "degenerate",
        "statement": "A = Spec K: Sha = 0, P_v = 1, num = den = 1, chi = 0, c_v = 1, order 0, formula 1"
+      },
+      {
+       "name": "zeroContinuation",
+       "kind": "non-example",
+       "statement": "for A = Spec K, (num, den) = (0, 1) is not a continuation: L = 0 violates L(s) != 0, while the Euler product is 1"
       }
      ]
     },
@@ -1340,6 +1392,98 @@
      ],
      "api": [],
      "tests": []
+    },
+    {
+     "id": "10.6",
+     "kind": "theorem",
+     "name": "resolution_implies_projectiveResolution",
+     "statement": "(R) [for k perfect of positive characteristic, X integral, separated, quasi-compact, locally of finite type over k, a nonzero ideal sheaf a whose support Z contains every non-regular point and a finite set M of ideal sheaves supported in Z: an ideal sheaf I with support Z and f: Y -> X the blow-up of I with U = X - Z dense and smooth, f proper, Y integral, f^{-1}U dense, f an isomorphism over U, Y separated, quasi-compact, smooth and regular, E = Y - f^{-1}U a simple normal crossings divisor with regular components on which {a} u M pull back to monomial ideals, and every positive power of I integrally closed] implies (R0) [for k perfect (in Type) of positive characteristic, X integral projective over k and U nonempty open smooth: an integral Y and a projective dominant f: Y -> X with Y smooth over k and f an isomorphism over U]. (R) and (R0) are named inputs.",
+     "hypotheses": [
+      "(R)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Resolution/Statement.lean (SupportedLogResolution) for (R); FunctionFieldBSD/Resolution/Spec.lean (Resolution.Available) for (R0); FunctionFieldBSD/Resolution/Instance.lean and Blowup.lean for the route"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §4.13",
+      "roadmap:StableReduction §4.1",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.blowup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "smoothVariety",
+       "kind": "degenerate",
+       "statement": "X integral and smooth, a = O_X, M empty: I = O_X and f = id_X satisfy (i)-(iii)"
+      },
+      {
+       "name": "curves",
+       "kind": "computation",
+       "statement": "for an integral projective curve the normalisation is a finite, hence projective, smooth resolution, an isomorphism over the smooth locus: (R0) in dimension one holds without (R)"
+      }
+     ]
+    },
+    {
+     "id": "10.7",
+     "kind": "theorem",
+     "name": "functionFieldJoints",
+     "statement": "With (1)-(9) the clauses of the conclusion of 10.5: (a) given (R): there are a Picard package and a system of H^1-packages such that every base is good, completions and degrees with Setup(v) at every place exist, and for every abelian variety A there are restriction data R such that if some l-primary part of Sha(A/K;R) is finite (l = char K allowed) then volume data exist for every Neron model with (1)-(9); (b) given (P_L) and (R): for every good base, completions, abelian variety A and restriction data R, some l != char K has the l-primary part of Sha(A/K;R) finite; (c) the conclusion of (a) holds without (R). (a) and (b) are named inputs, transcriptions of the library's classes; (c) is proved.",
+     "hypotheses": [
+      "(R) for (a)",
+      "(P_L) and (R) for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/LFunctions/KatoTrihan.lean (KatoTrihan) for (a); FunctionFieldBSD/TateShafarevich/Spec.lean (MinSha) for (b); combined in FunctionFieldBSD/LFunctions/BirchSwinnertonDyer.lean and FunctionFieldBSD/StatementComparison/BirchSwinnertonDyer.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.3",
+      "target:4.4",
+      "target:5.3",
+      "target:6.3",
+      "target:10.2",
+      "target:10.4",
+      "target:10.6",
+      "roadmap:NeronModelsAndSemistableAbelianVarieties §1.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivialVariety",
+       "kind": "degenerate",
+       "statement": "A = Spec K: Sha(A/K;R) = 0, so (b) holds with any l != char K and (c) gives (1)-(9) with order 0 and formula 1"
+      }
+     ]
+    },
+    {
+     "id": "10.8",
+     "kind": "theorem",
+     "name": "birchSwinnertonDyer_formalRoute",
+     "statement": "Given (P_L) (6.3), (R) (10.6) and 10.7 (a) and (b): there are a Picard package and a system of H^1-packages such that every base is good, completions and degrees with Setup(v) at every place exist, and for every abelian variety A over the function field there are restriction data and volume data for every Neron model with (1)-(9) of 10.7.",
+     "hypotheses": [
+      "(P_L)",
+      "(R)",
+      "10.7 (a) and (b)"
+     ],
+     "locator": {
+      "source": "OAI26CC",
+      "where": "Comparator.birch_swinnerton_dyer; the last internal step in OAI26lib FunctionFieldBSD/LFunctions/BirchSwinnertonDyer.lean"
+     },
+     "prerequisites": [
+      "target:6.3",
+      "target:10.6",
+      "target:10.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivialVariety",
+       "kind": "degenerate",
+       "statement": "A = Spec K: order 0 and c = 1, as in 10.4"
+      }
+     ]
     }
    ]
   }
@@ -1382,7 +1526,7 @@
     "§3.4",
     "§5.1",
     "§5.10",
-    "Layer 2 (addition)",
+    "§2.26 (addition)",
     "§2.6",
     "§2.10",
     "§2.11",
@@ -1396,7 +1540,7 @@
     "§3.5",
     "§4.13"
    ],
-   "what": "root stacks, pullback on sites, quasi-coherent cohomology, fppf/etale comparison, Kummer sequences, Hochschild-Serre, Brauer groups, Riemann-Roch on curves, Picard and Chow groups, alterations, blow-up formula, Hodge index; universe comparison (addition); strict local rings, henselian lifting, Neron-Popescu desingularization, norms of line bundles, Bertini"
+   "what": "root stacks, pullback on sites, quasi-coherent cohomology, fppf/etale comparison, Kummer sequences, Hochschild-Serre, Brauer groups, Riemann-Roch on curves, Picard and Chow groups, alterations, blow-up formula, Hodge index; universe comparison §2.26 (addition); strict local rings, henselian lifting, Neron-Popescu desingularization, norms of line bundles, Bertini"
   },
   {
    "roadmap": "PurityForFlatCohomology",
@@ -1483,9 +1627,9 @@
     "§D.8",
     "§E.3",
     "§E.4",
-    "Layer E (addition)"
+    "§E.8 (addition)"
    ],
-   "what": "Jacobians, duals and Poincare bundles; abelian varieties inside Jacobians (addition)"
+   "what": "Jacobians, duals and Poincare bundles; abelian varieties inside Jacobians, §E.8 (addition)"
   },
   {
    "roadmap": "AbelianSchemesAndArithmeticModuli",
@@ -1561,6 +1705,22 @@
     "§RG2.3.7"
    ],
    "what": "Lang's theorem"
+  },
+  {
+   "roadmap": "StableReduction",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "the blow-up of a finite-type ideal is projective"
+  },
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "grouping of legs, labels and wires, placed tensors (for (P_L))"
   }
  ],
  "consumers": [
@@ -1572,25 +1732,25 @@
  "gaps": [
   {
    "slug": "universe-lift-sheaf-cohomology",
-   "title": "Sheaf cohomology is invariant under universe lift",
+   "title": "Universe invariance of sheaf cohomology",
    "neededBy": [
     "10.2"
    ],
-   "detail": "For a site whose topology has a dense subsite that is essentially u-small (as the affine etale schemes in the small etale site), so that its abelian sheaf categories in universes u and u+1 are Grothendieck abelian, the lift of an abelian sheaf G to universe u+1 induces isomorphisms H^i(G) -> H^i(G lifted) on Mathlib's Sheaf.H, natural, compatible with connecting maps and with pullback along morphisms of sites. Route: the lift is exact and fully faithful, commutes with sheafification and constant sheaves; every cover is refined by one from the dense subsite indexed in universe u, and injectives lift to objects acyclic for their Cech complexes; both sides are universal delta-functors agreeing in degree zero.",
+   "detail": "No section compares Mathlib's sheaf cohomology of an abelian sheaf with that of its lift to the next universe; the statement files of §10.1 compute their packages one universe up. It is added to SchemeAndStackFoundations as §2.26, the next free id at the end of Layer 2 on main (after §2.25), and cited as SchemeAndStackFoundations §2.26 (by its title on Needs lines). Unit, as the package writes it into the supplier:\n\n### 2.26 Universe invariance of sheaf cohomology\n\nLet `C` be a site whose topology has a dense subsite that is essentially `u`-small (as the affine étale schemes are in the small étale site of a scheme), so that its categories of abelian sheaves with values in universes `u` and `u + 1` are Grothendieck abelian. For a sheaf `G` of abelian groups with values in universe `u`, let `G↑` be its lift to universe `u + 1` (Mathlib `CategoryTheory.sheafCompose` with `AddCommGrpCat.uliftFunctor`). Prove `H_ulift_iso`: the lift induces isomorphisms `Hⁱ(G) ≅ Hⁱ(G↑)` on Mathlib's `CategoryTheory.Sheaf.H` for every `i`, natural in `G`, compatible with the connecting maps of short exact sequences and with the pullback `Sheaf.H.pullback` of §2.1 along morphisms of sites. Route: the lift is exact, fully faithful and commutes with sheafification and with constant sheaves; every covering is refined by one drawn from the dense subsite and indexed in universe `u`; the lift of an injective sheaf has vanishing higher Čech cohomology on those coverings, hence is acyclic by the Čech-to-cohomology spectral sequence of §2.2; so both sides are universal `δ`-functors of `G` agreeing in degree zero, and the isomorphism is the map the lift induces on `Ext` groups. *Needs:* §2.1, §2.2, §2.5; Mathlib `CategoryTheory.Sheaf.H`, `CategoryTheory.sheafCompose`, `AddCommGrpCat.uliftFunctor`, `CategoryTheory.IsGrothendieckAbelian`.\n\n**Checks.**\n- In degree zero the isomorphism identifies the global sections of `G↑` with the lifts of those of `G`.\n- On the small étale site of a separably closed field, where taking global sections is exact, both sides vanish in positive degrees.",
    "needs": "No section compares Mathlib's sheaf cohomology of an abelian sheaf with that of its lift to the next universe.",
    "supplier": "SchemeAndStackFoundations",
-   "section": "Layer 2: sites and scheme cohomology"
+   "section": "Layer 2: sites and scheme cohomology (a new section §2.26 at its end, after §2.25)"
   },
   {
    "slug": "abelian-variety-in-jacobian",
-   "title": "An abelian variety over an infinite field embeds in a Jacobian",
+   "title": "Abelian varieties in Jacobians of curves",
    "neededBy": [
     "5.2"
    ],
-   "detail": "For an abelian variety A of dimension g >= 1 over an infinite field K there is a smooth projective geometrically connected curve Gamma in A^vee through 0, a complete intersection of g-1 members of a very ample linear system (Gamma = A^vee for g = 1), with A = Pic^0(A^vee) -> Jac(Gamma) a closed immersion. Route (after OAI26TCD Proposition 13.2, proof, pp. 62-63): Bertini over an infinite field; M(-jH) has no cohomology below degree g for M in Pic^0; the Koszul resolution of O_Gamma; a homomorphism injective on geometric points and tangent spaces is a closed immersion.",
+   "detail": "No section embeds an abelian variety over an infinite field as a closed abelian subvariety of the Jacobian of a curve. It is added to JacobianChallenge as §E.8, the next free id at the end of Layer E on main (after §E.7), and cited as JacobianChallenge §E.8 (by its title on Needs lines). Unit, as the package writes it into the supplier:\n\n### E.8 Abelian varieties in Jacobians of curves\n\nLet `A` be an abelian variety of dimension `g ≥ 1` over an infinite field `K`. Prove `exists_curve_closedImmersion_jacobian`: there is a smooth projective geometrically connected curve `Γ ⊂ A^∨` through `0`, a complete intersection of `g − 1` members of a very ample linear system (for `g = 1`, `Γ = A^∨`), such that restriction of line bundles `A ≅ Pic⁰(A^∨) → Pic⁰(Γ) = Jac(Γ)` is a closed immersion. Route (after the proof of Proposition 13.2 of OpenAI, *The Tate conjecture for divisors in positive characteristic*, 2026, pp. 62–63): cut `Γ` out by `g − 1` general members through `0` of a high multiple of a very ample system `|H|` (Bertini over an infinite field, SchemeAndStackFoundations §4.13). Every `M` in `Pic⁰` of `A^∨_K̄` makes `M(−jH)`, `j ≥ 1`, a translate of `O(−jH)` (E.1), so by Serre duality and Serre vanishing (SchemeAndStackFoundations §§2.20 and 2.6) it has no cohomology in degrees below `g`; the Koszul resolution of `O_Γ` then shows that restriction to `Γ` is bijective on `H⁰(M)` and injective on `H¹(M)`. For `M = O` this makes `Γ` geometrically connected and the map to `Jac(Γ)` injective on tangent spaces `H¹(O)`. If `M|_Γ` is trivial, `M` has a nonzero section, whose divisor is effective and numerically trivial, hence zero, so `M ≅ O`. A homomorphism of abelian varieties that is injective on geometric points and on tangent spaces is a closed immersion. *Needs:* D.8, E.1, E.2, E.3, E.4; SchemeAndStackFoundations §§2.6, 2.20 and 4.13.\n\n**Checks.**\n- For `g = 1` the curve is `A^∨` and the map is the biduality isomorphism `A ≅ Pic⁰(A^∨)`.\n- For `A = E₁ × E₂` a product of elliptic curves, `Γ` is a member of a very ample system on the abelian surface `E₁^∨ × E₂^∨`, so `Γ² ≥ 10` (an abelian surface lies in no `ℙ³`) and, by adjunction, `Γ` has genus `1 + Γ²/2 ≥ 6`: `A` is a proper abelian subvariety of `Jac(Γ)`.",
    "needs": "No section embeds an abelian variety over an infinite field as a closed abelian subvariety of the Jacobian of a curve.",
    "supplier": "JacobianChallenge",
-   "section": "Layer E: abelian varieties"
+   "section": "Layer E: abelian varieties (a new section §E.8 at its end, after §E.7)"
   }
  ]
 }
