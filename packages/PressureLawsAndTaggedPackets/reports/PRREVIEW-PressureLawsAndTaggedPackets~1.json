@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPackets~1",
+  "head": "b527f100380018caa4ca8cc4e0d89dd7a58110ff",
+  "pr": 7656,
+  "folder": "PressureLawsAndTaggedPackets",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Read all 44 sections and 41 Lean declarations; Suggested.lean elaborates (8 sorry, none closed by one tactic). Re-derived Layers 3-4 for every K (Mellin constants, pole, reflection, explicit formula vs 30 zeta zeros, four-corner identity, 4.3 numerically at Q(i), Landau criterion) and followed the 5.4/5.6 routes. All 20 OAI26RHE locators and the OAI26lib pointers were checked clause by clause. Supplier sections on main and RankAndOrderOfVanishing section 4.1 at #7620 state what is used. R01: the summary and the Lean docstring state destruction under the world rules, but 5.2/5.8 and the library need WAPI (the tag rule as well). C01: the merge order omits #7620. C02: the Mellin.lean pointer is Galois-only. Scope: decision 1.",
+  "text": "8ce690bd177cdbab",
+  "supplier_gaps": "add"
+ }
+}
