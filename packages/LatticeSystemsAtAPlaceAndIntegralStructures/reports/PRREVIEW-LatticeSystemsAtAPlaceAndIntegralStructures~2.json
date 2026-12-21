@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LatticeSystemsAtAPlaceAndIntegralStructures~2",
+  "head": "5c0a1bb8e37efd586db8527198fa6db9e5a80f75",
+  "pr": 7650,
+  "folder": "LatticeSystemsAtAPlaceAndIntegralStructures",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only; no other step was made. Scope check made afresh: LSABC26 read at commit 6b1a33c (its README, ATTRIBUTION.md, Place/Basic.lean, Ray.lean, IntegralStructure.lean); the alpoge-anon-claude release read at 91ea0fd (its identifier and directory tables, its LatticeSystem structure); the README's source lines for 6.2-6.5 read. The published-mathematics test fails and decision 1 does not cover it. The automatic checks all passed at this head and were not weighed further.",
+  "text": "9b5f5afa5753d224",
+  "supplier_gaps": "add"
+ }
+}
