@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~29",
+  "head": "b2ca7d3fe6671c5d5a1eb9f76004b6f55c483d36",
+  "pr": 6911,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since b2ca7d3; this round checked the pull request's title and description against the head (14 claims: the added heading and its placement, 94 insertions and 0 deletions, no Lean or outside-folder change, no metadata file, the EGNO locators, the two examples, the four inherited sections without a needs line, the merge order against #6769 and #3027), all of which hold. Previous C01 (merge order) repaired in the description; previous C02 (namespace of six declarations in untouched text) carried as C01. Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 13 sorry warnings only; 9 pinned declarations opened; adversarial rows computed for three statements of section 0.2 the description cites.",
+  "text": "5032c25888de5c78",
+  "supplier_gaps": "add"
+ }
+}
