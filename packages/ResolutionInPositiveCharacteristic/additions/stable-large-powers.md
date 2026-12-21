@@ -34,4 +34,9 @@ IntegralClosureOfIdealsAndReductions §1.1; Mathlib `reesAlgebra`, `Ideal.exists
   `x^{2(d−j)}y^{2j}`, `0 ≤ j ≤ d`, and `x^{2d−1}y` is divisible by none of them, since `j = 0` needs
   `x`-exponent at least `2d` and `j ≥ 1` needs `y`-exponent at least `2`. So no power of `𝔦` is integrally
   closed, and (b) needs normal charts.
-- For `𝔦 = (x, y)` the charts are polynomial rings and every power is integrally closed.
+- For `A = k[x, y]` and `𝔦 = (x, y)`, the charts at `x` and `y` are the polynomial rings `k[x, y/x]` and
+  `k[x/y, y]`. The chart at any other nonzero `g ∈ 𝔦` is the ring of the open set of the blow-up of the
+  origin where `g` generates the pulled-back ideal, so it is the intersection inside `k(x, y)` of these two
+  charts with `g/x` and `g/y` inverted. It is integrally closed but need not be a polynomial ring: the chart
+  at `x²` is `k[x, x⁻¹, y]`, in which `x` is a unit that is not a constant. So (b) applies, and indeed every
+  power of `𝔦` is integrally closed.
