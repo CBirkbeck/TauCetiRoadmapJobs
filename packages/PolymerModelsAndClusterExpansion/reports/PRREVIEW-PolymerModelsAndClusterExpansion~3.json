@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PolymerModelsAndClusterExpansion~3",
+  "head": "fa72b38486d8db35b59e7d3223a7862a2ff7e248",
+  "pr": 7608,
+  "folder": "PolymerModelsAndClusterExpansion",
+  "date": "2026-12-21",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review of all 14 seeded sections and all headline signatures; previous findings rechecked; SS05 v2 and JPS v1 read; 4796 exact finite comparisons; pinned-library and ownership audit. Import and targeted-build failures confirmed; dependency check 66 roadmaps, 232 edges, 0 problems; section check unavailable. Fresh Lean and one-tactic probes blocked by dependency-cache failure; all 22 supplied signatures inspected. No failed automatic check set aside.",
+  "text": "8c67f17c8c8a4e88",
+  "supplier_gaps": "add"
+ }
+}
