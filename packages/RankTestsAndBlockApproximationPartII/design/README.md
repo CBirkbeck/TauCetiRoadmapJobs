@@ -584,7 +584,7 @@ Locator: OAI26lib, Extraction/Frame.lean (Frame.compare, Hom.Preserves, Hom.Pres
 
 *Needs:* RankTestsAndBlockApproximation §1.1; 5.2, 5.4.
 
-**Checks.**
+**Boundary cases.** These record what (a) and (b) say in trivial cases. Every candidate family of operators passes them, so they do not test the comparison.
 
 - *Identity.* For D = A and G = F, with identity u_σ and p and W_s = M_A, (a) is the identity op^F(λ) = op^F(λ). In (b), the identity morphism gives the identity map of tuples.
 - *Small subsets.* For W_H = W_V = {0} and p(0) = 0, the hypotheses of (a) hold at v = 0, and the conclusion is 0 = 0.
@@ -750,7 +750,8 @@ Locator: OAI26lib, Codes.lean (Tuple.Near.symm, Extractor.hom, Extractor.app_pi,
 **Checks.**
 
 - *Nonempty I is needed in (c).* For I empty, A^I is the zero code and E(A^I) has dimension 0. It is approximable over every repertoire with every error (RankTestsAndBlockApproximation §1.3, the empty product), which says nothing about E(A).
-- *The identity morphism.* With φ the identity, (a) says that E(A) is (1/N)-near itself, which also follows from isomorphic tuples being 0-near.
+
+**Boundary case.** With φ the identity, (a) says that E(A) is (1/N)-near itself, which also follows from isomorphic tuples being 0-near. Every extractor passes it, so it does not test E.
 
 ### Examples
 
