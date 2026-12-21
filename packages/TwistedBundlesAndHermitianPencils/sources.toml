@@ -16,8 +16,8 @@ sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers equal the PDF positions. The labels and lines of build/main.tex are not the printed statement numbers; cite the printed numbers only. Same file and key as in packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml and packages/RankGapsOnThickCrosses/sources.toml."
-cited_for = ["1.2", "2.3", "5.3", "Scope and ownership (comparison with the manuscript)", "References"]
+version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers equal the PDF positions. The labels and lines of build/main.tex are not the printed statement numbers; cite the printed numbers only. The roadmaps DivisorClassesOnSurfacesOverFiniteFields and RankGapsOnThickCrosses cite the same file under the same key."
+cited_for = ["Scope and ownership (comparison with the manuscript)", "References"]
 
 [[source]]
 id = "OAI26lib"
@@ -25,7 +25,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "folders lean/OAI/AlgebraicGeometry/FunctionFieldBSD/{KummerCohomology, SurfaceTate, FinitelyGeneratedFields}; files cited by declaration: KummerCohomology/{Kummer.lean, LimExact.lean, Strict.lean, Tate.lean, CurveDetection.lean, SurfaceDecomposition.lean, Birational.lean (br_birational), Strong.lean (StrongTate, motion), SurfaceStrongProof.lean (strong_of_bound)}, SurfaceTate/{CurveZero.lean (CurveZero), Exclusion.lean (Exclusion, Bound, absBr)}, FinitelyGeneratedFields/Generic.lean (Generic)"
+locator = "folders lean/OAI/AlgebraicGeometry/FunctionFieldBSD/{KummerCohomology, SurfaceTate, FinitelyGeneratedFields}; files cited by declaration: KummerCohomology/{Kummer.lean, LimExact.lean, Strict.lean, Tate.lean, CurveDetection.lean, SurfaceDecomposition.lean, Birational.lean (br_birational), Strong.lean (StrongTate, motion), SurfaceStrongProof.lean (strong_of_bound, surface_piece, the instance of SurfaceStrong)}, SurfaceTate/{CurveZero.lean (CurveZero), Exclusion.lean (Exclusion, Bound, absBr)}, FinitelyGeneratedFields/Generic.lean (Generic)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/KummerCohomology/SurfaceStrongProof.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/KummerCohomology/SurfaceStrongProof.lean"
 fetched_at = "2026-12-21T07:15:55Z"
@@ -33,8 +33,8 @@ sha256 = "2bd6f8bcc8ccf96823d0379e77c3133aa56f2346d66dd49e0651f5bd3fc96179"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. Cite declarations by file and name, never by line. Same key as in packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml and packages/RankGapsOnThickCrosses/sources.toml."
-cited_for = ["1.1", "1.2", "1.3", "2.1", "2.2", "2.3", "2.4", "3.1", "3.2", "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "Scope and ownership", "References"]
+version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. Cite declarations by file and name, never by line. The roadmaps DivisorClassesOnSurfacesOverFiniteFields and RankGapsOnThickCrosses cite it under the same key."
+cited_for = ["3.1", "3.2", "4.1", "4.5", "Scope and ownership", "References"]
 
 [[source]]
 id = "KLE05"

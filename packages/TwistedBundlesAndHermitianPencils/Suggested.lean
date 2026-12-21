@@ -26,8 +26,8 @@ Headline theorems that are not statable at the pins, and the carrier each lacks:
   the short exactness of the Kummer sequence on the small étale site. Besides `c₁`, they need the
   pullback of `H²(−, μ_n)` along a morphism of schemes `h : C ⟶ X`. Tau Ceti's
   `CategoryTheory.Sheaf.H.pullback`, with the inverse image
-  `AlgebraicGeometry.Scheme.Hom.smallEtalePullback`, gives `H²(X, μ_n) → H²(C, h⁻¹μ_n)`, but the pins lack the comparison `h⁻¹μ_{n,X} ⟶ μ_{n,C}`, and
-  the trace of a curve.
+  `AlgebraicGeometry.Scheme.Hom.smallEtalePullback`, gives `H²(X, μ_n) → H²(C, h⁻¹μ_n)`,
+  but the pins lack the comparison `h⁻¹μ_{n,X} ⟶ μ_{n,C}`, and the trace of a curve.
 * The bound gives the strong property (README 5.1). The strong property and the bound need the
   pullback of `H²(−, 𝔾_m)` along a morphism of schemes, for which the pins lack the comparison
   `f⁻¹𝔾_{m,X} ⟶ 𝔾_{m,Y}`, and the pullback of the relative groups `H²(X, j_!j^*A)` along maps of
