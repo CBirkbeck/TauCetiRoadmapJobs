@@ -1455,9 +1455,11 @@ API, proved here:
 - The first Check gives the same value with N = 4, the distribution being 4-periodic too.
 - With p(r) = 1/r, represented by Lebesgue measure on [0, ∞), and ε(x) = (−1)^x on ℤ,
   `C_p = Σ_{k≠0} (−1)^k/k² = −π²/6`, and `∫_0^∞ (θ₄(0 | is/π) − 1) ds = Σ_{k≠0} (−1)^k/k²` is the same
-  value, the absolute sums on both sides being π²/3. Mixing against exp(−t) dt instead gives
-  `Σ_{k≠0} (−1)^k/(k² + 1) = π/sinh π − 1` ≈ −0.728, and keeping the diagonal term k = 0 makes the
-  integral diverge.
+  value, the absolute sums on both sides being π²/3. Mixing against exp(−t) dt instead represents
+  p(r) = 1/(r + 1) and gives `Σ_{k≠0} (−1)^k/(k² + 1) = π/sinh π − 1` ≈ −0.728. For this finite
+  measure, keeping the diagonal term k = 0 adds `∫_0^∞ e^{−t} dt = 1 = p(0)`, as the *Diagonal*
+  bullet says, and gives π/sinh π ≈ 0.272; for the Lebesgue measure representing 1/r, keeping
+  k = 0 adds `∫_0^∞ 1 ds` instead and the integral diverges, 1/r having no finite value at 0.
 
 ### Examples
 
