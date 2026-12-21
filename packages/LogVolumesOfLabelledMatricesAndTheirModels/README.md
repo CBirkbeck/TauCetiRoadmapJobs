@@ -37,7 +37,7 @@ Layer 5 is independent of Layers 1–4. Of Layers 1–2, Layers 3–4 need only 
 - **Words.** The words below keep the meaning fixed here, whatever they mean in neighbouring roadmaps. A *coefficient path* (3.1) is not the entropy profile of EntropyProfilesAndGaussianModels (§5.1 there). var(ξ) is a number, not the path predicate Q or the quadrants Q(a, b) of that roadmap. A *label* is a pair of a coefficient path and a shift, not a path alone as for the column systems of that roadmap (§8.1 there). A *row mass* (5.1) is not the mass of a finite-mass system, and a *Hadamard size* (5.2) is not the size of an integer polynomial. A *frame* (4.2) is not Mathlib's `Order.Frame`. The *lattices* of a convex log volume (8.1) are subspaces of a completed calculus, not lattices in a vector space.
 - **Generality.** Layers 1, 2 and 3.1–3.2 hold on every coordinate alphabet. The existence clauses of 2.2(c), 2.3(a), (b) and the converse of 2.6(b) ask for infinite size classes. Sections 2.5 and 3.3–3.5 and Layers 4, 6, 7 and 8 use a splitting of the alphabet (1.3), fixed from 3.3 on, through the rotations and the symmetries; Layer 5 uses no alphabet. The instance the consumers use is the mixed alphabet with the splitting τ_a(m, l) = (m, 2l + a). Layers 6 and 8 hold over every commutative ring, and Layer 7 over every number field, with local coefficients in any commutative 𝓞_K-algebras.
 - **Sources.** LSABC26 locates the statements, by file under its folder src/ at commit 6b1a33c and by declaration. Its structure names are not used, and no declaration name of the companion Lean file is one of its declaration names, with three exceptions: `symmetries` (`Alphabet.Splitting.symmetries` here, the symmetries of a place module in its New/Foundations/Place/Basic.lean), the field `vol` of `LogVolumeFunction`, also the field name of its log-volume structure in New/Foundations/RankModule/LogVolume.lean, and the field `shift` of `Alphabet.PathLabel`, there the shift of a real filtration in Lib/ValuedLattice/RealFiltration/Basic.lean. Its sites, sample space and local permutations are the coordinates, the sample space and the renaming group of the mixed alphabet here. Its partition profiles are coefficient paths moved by renamings, and its site variance is var. Its Gaussian log volumes are homogeneous convex log volumes with tail bounds, and its local log volume families are families of log volumes at all primes. Its sample space also has coordinates with a single letter: they are one-point factors of Ω, change no variable, coefficient path or variance, and are omitted here, as the alphabets of EntropyProfilesAndGaussianModels have sizes at least 2. The statements here are self-contained.
-- **Formal statements.** The companion Lean file states the headline theorems of the Summary in this roadmap's namespace, and each of its declarations is named at its section below: the comparison 2.6, the product inequality 5.4, raising 6.2(c), and the realisation 8.1 with the action 8.3, these two in existence form. It also states three further results the roadmap is built to reach: the moving and group-valued statements 2.3(b) and 2.4(b) and the rotation identity 3.3(c).
+- **Formal statements.** The companion Lean file states the headline theorems of the Summary in this roadmap's namespace, and each of its declarations is named at its section below: the comparison 2.6, the product inequality 5.4, raising 6.2(b), and the realisation 8.1 with the action 8.3, these two in existence form. It also states three further results the roadmap is built to reach: the moving and group-valued statements 2.3(b) and 2.4(b) and the rotation identity 3.3(c).
   - The uniqueness of the action in 8.3 is not stated there. It asks that the action move the image of every labelled formula in the completed calculus of f to the image of the relabelled formula. These images come from the calculus of formulas of a log-volume function and its completion (DimensionModulesAndDefinableSubspacesPartII, §§13.3 and 13.4 there), a construction that the pinned libraries lack. They are not values of formulas taken against least subspaces (DimensionModulesAndDefinableSubspaces, §8.2 there): the completed calculus of a convex log volume has no least subspace of arity one, since the values β of the U(zero, β) are unbounded below.
   - The definitions of EntropyProfilesAndGaussianModels, DimensionModulesAndDefinableSubspaces, DimensionModulesAndDefinableSubspacesPartII and RealisationOfMatrixRankFunctionals that the statements use are restated there with identical bodies, together with the transport and the copies of paths that EntropyProfilesAndGaussianModels defines in its README: `CalculusData`, `CalculusData.IsSubmoduleCalculus`, `CalculusData.objDist`, `CalculusData.IsComplete`, `CalculusData.IsStrict`, `CalculusData.IsBox` and `CalculusData.IsExactMap` for the calculi, and the declarations named under Alphabets, Renamings, Paths and Labels above.
   - There, the symmetries act on all paths, and a symmetry φ moves a label p to every label with the path φ(x) and the shift of p. On coefficient paths these are the symmetries and the action of 3.4 and 4.1, which map coefficient paths to coefficient paths by 3.4(b).
@@ -323,7 +323,7 @@ Route:
 **Checks.**
 
 - *The coin.* One coordinate n of size 2 and ξ = 1_n: x_ξ is ⊥ for t ≤ 0, π_({n}) for 0 < t ≤ 1 and ⊤ for t > 1, that is F(π_({n})).
-- *A negative coefficient.* ξ = 1_m − 1_n: x_ξ is ⊥ for t ≤ −1, π^({n}) for −1 < t ≤ 0, π_({m}) for 0 < t ≤ 1 and ⊤ for t > 1.
+- *A negative coefficient.* For distinct coordinates m and n, let ξ = 1_m − 1_n: x_ξ is ⊥ for t ≤ −1, π^({n}) for −1 < t ≤ 0, π_({m}) for 0 < t ≤ 1 and ⊤ for t > 1. For m = n the coefficients cancel, ξ = 0, and x_ξ is zero instead: ⊥ for t ≤ 0 and ⊤ for t > 0.
 - *Dilation by zero.* D_c is defined for c > 0 only. The meet formula at c = 0 gives equality for t ≤ 0 and one class for t > 0, which is zero = x_0, as 0·x_ξ = x_(0·ξ) requires.
 - *Injectivity uses the sizes.* A coordinate with a single letter would be compared at no level, so its coefficient would not be seen; the alphabets here have none (Conventions).
 
@@ -542,17 +542,16 @@ Route: (a) log(m + 1) ≥ 0 for m ≥ 0, log 1 = 0, and sums over the rows of th
 
 ### 5.3 Weights and orders at the primes
 
-For a nonzero prime 𝔭 of 𝓞_K the *weight* is w_𝔭 = log N𝔭/d. The *order* ord_𝔭 : K → ℤ is −log of Mathlib's 𝔭-adic valuation (Mathlib `IsDedekindDomain.HeightOneSpectrum.valuation`, with `WithZero.log`), so that the valuation of z ≠ 0 is exp(−ord_𝔭(z)) and ord_𝔭(0) = 0. Prove:
+For a nonzero prime 𝔭 of 𝓞_K the *weight* is w_𝔭 = log N𝔭/d. The *order* ord_𝔭 : K → ℤ is Tau Ceti's order `Valuation.ord` of Mathlib's 𝔭-adic valuation (Mathlib `IsDedekindDomain.HeightOneSpectrum.valuation`), the negative of the `WithZero.log` of the valuation. Tau Ceti proves its laws, which are inputs here and not targets: the valuation of z ≠ 0 is exp(−ord_𝔭(z)) (`Valuation.valuation_eq_exp_neg_ord`), ord_𝔭(0) = 0 (`Valuation.ord_zero`), ord_𝔭(zz′) = ord_𝔭(z) + ord_𝔭(z′) for nonzero z, z′ (`Valuation.ord_mul`, whose hypotheses that the valuations of z and z′ are nonzero hold as K is a field), and ord_𝔭(zⁿ) = n·ord_𝔭(z) for every z and n ∈ ℕ (`Valuation.ord_pow`). Prove:
 
 - (a) N𝔭 ≥ 2 and w_𝔭 > 0.
-- (b) ord_𝔭(zz′) = ord_𝔭(z) + ord_𝔭(z′) for nonzero z, z′.
-- (c) For z ∈ 𝓞_K: ord_𝔭(z) ≥ 0; ord_𝔭(z) ≠ 0 for finitely many 𝔭; and if z ≠ 0, then z ∈ 𝔭^e if and only if e ≤ ord_𝔭(z), for e ∈ ℕ. So z𝓞_K = ∏_𝔭 𝔭^(ord_𝔭(z)) for z ≠ 0.
+- (b) For z ∈ 𝓞_K: ord_𝔭(z) ≥ 0; ord_𝔭(z) ≠ 0 for finitely many 𝔭; and if z ≠ 0, then z ∈ 𝔭^e if and only if e ≤ ord_𝔭(z), for e ∈ ℕ. So z𝓞_K = ∏_𝔭 𝔭^(ord_𝔭(z)) for z ≠ 0.
 
-Lean: `primeWeight` for w_𝔭 and `primeOrder` for ord_𝔭.
+Lean: `primeWeight` for w_𝔭, and `primeOrder` for ord_𝔭, defined as `Valuation.ord` of the 𝔭-adic valuation.
 
-Route: (a) Mathlib `NumberField.HeightOneSpectrum.one_lt_absNorm`. (b) The valuation is multiplicative. (c) Mathlib `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap`, `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`, `Ideal.finite_factors` and `Ideal.finprod_heightOneSpectrum_factorization`.
+Route: (a) Mathlib `NumberField.HeightOneSpectrum.one_lt_absNorm`. (b) Tau Ceti `Valuation.valuation_eq_exp_neg_ord` and `Valuation.ord_zero` turn statements on the valuation into statements on ord_𝔭; then Mathlib `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap`, `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`, `Ideal.finite_factors` and `Ideal.finprod_heightOneSpectrum_factorization`.
 
-*Needs:* Mathlib `IsDedekindDomain.HeightOneSpectrum.valuation`, `WithZero.log`, `NumberField.HeightOneSpectrum.one_lt_absNorm`, `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap`, `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`, `Ideal.finite_factors`, `Ideal.finprod_heightOneSpectrum_factorization`, `Ideal.absNorm`.
+*Needs:* Mathlib `IsDedekindDomain.HeightOneSpectrum.valuation`, `WithZero.log`, `NumberField.HeightOneSpectrum.one_lt_absNorm`, `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap`, `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`, `Ideal.finite_factors`, `Ideal.finprod_heightOneSpectrum_factorization`, `Ideal.absNorm`; Tau Ceti `Valuation.ord`, `Valuation.ord_zero`, `Valuation.valuation_eq_exp_neg_ord`, `Valuation.ord_mul`.
 
 **Checks.**
 
@@ -574,7 +573,7 @@ Lean: `sum_primeWeight_mul_primeOrder_le`, the two inequalities and the equality
 
 Route:
 
-- First inequality: by 5.3(c) and the multiplicativity of the absolute norm of ideals, with abs(N(z)) the absolute norm of z𝓞_K (Mathlib `Ideal.absNorm_span_singleton`), log abs(N(z)) = Σ_𝔭 ord_𝔭(z)·log N𝔭, a finite sum of nonnegative terms. Equivalently, Mathlib `NumberField.FinitePlace.prod_eq_inv_abs_norm_int` with `NumberField.HeightOneSpectrum.embedding_mul_absNorm`.
+- First inequality: by 5.3(b) and the multiplicativity of the absolute norm of ideals, with abs(N(z)) the absolute norm of z𝓞_K (Mathlib `Ideal.absNorm_span_singleton`), log abs(N(z)) = Σ_𝔭 ord_𝔭(z)·log N𝔭, a finite sum of nonnegative terms. Equivalently, Mathlib `NumberField.FinitePlace.prod_eq_inv_abs_norm_int` with `NumberField.HeightOneSpectrum.embedding_mul_absNorm`.
 - Second inequality: abs(N(z)) is the product of the w(z)^(mult w) over the infinite places w (Mathlib `NumberField.InfinitePlace.prod_eq_abs_norm`), w(z) ≤ house(z) (Mathlib `NumberField.norm_embedding_le_house`), the multiplicities add up to d (Mathlib `NumberField.InfinitePlace.sum_mult_eq`), w(z) > 0, and log is increasing. A shorter route: Mathlib `NumberField.norm_norm_le_norm_mul_house_pow` bounds abs(N(z)) by one conjugate of z times house(z)^(d−1), and `NumberField.norm_embedding_le_house` bounds that conjugate by house(z). The shortest route: every conjugate of z is at most house(z) (`NumberField.norm_embedding_le_house`), so Tau Ceti `NumberField.abs_norm_le_pow` gives abs(N(z)) ≤ house(z)^d, and N(z) ≠ 0 as z ≠ 0.
 - For n: N(n) = n^d (Mathlib `Algebra.norm_algebraMap`).
 
@@ -596,7 +595,7 @@ K = ℚ with the integer 12 and the primes 2, 3; K = ℚ(i) with 1 + i; K = ℚ(
 
 ### Dependencies
 
-5.1 uses Mathlib and Tau Ceti only. 5.2 uses 5.1 and Mathlib. 5.3 uses Mathlib only. 5.4 uses 5.1, 5.3, Mathlib and Tau Ceti.
+5.1 uses Mathlib and Tau Ceti only. 5.2 uses 5.1 and Mathlib. 5.3 uses Mathlib and Tau Ceti. 5.4 uses 5.1, 5.3, Mathlib and Tau Ceti.
 
 ## Layer 6: Convex log volumes
 
@@ -631,30 +630,28 @@ Route: (a) u and 1_ι are surjective, with the same columns, kernel and number o
 
 ### 6.2 Raising the shifts
 
-Prove:
+A convex function on a real vector space that is bounded above is constant (Tau Ceti `ConvexOn.eq_of_bddAbove`); this is an input here and not a target. Prove:
 
-- (a) A convex function ℝ → ℝ that is bounded above is constant.
-- (b) Let F be a convex function on a real vector space W, w ∈ W and γ ∈ ℝ with F(t·w) ≤ t·γ for every real t. Then F(b + w) = F(b) + γ for every b ∈ W.
-- (c) For a convex log volume f over O, a surjective ρ × κ matrix v, labels p of its columns and a real c: f(v, p + c) = f(v, p) + #ρ·c.
+- (a) Let F be a convex function on a real vector space W, w ∈ W and γ ∈ ℝ with F(t·w) ≤ t·γ for every real t. Then F(b + w) = F(b) + γ for every b ∈ W.
+- (b) For a convex log volume f over O, a surjective ρ × κ matrix v, labels p of its columns and a real c: f(v, p + c) = f(v, p) + #ρ·c.
 
-Lean: `ConvexLogVolumeFunction.vol_addShift` for (c).
+Lean: `ConvexLogVolumeFunction.vol_addShift` for (b).
 
 Route:
 
-- (a) If η(s_1) < η(s_2), convexity gives η(s) ≥ η(s_2) + (s − s_2)·(η(s_2) − η(s_1))/(s_2 − s_1) on the side of s_2 away from s_1, which is unbounded.
-- (b) η(s) = F(b + sw) − sγ is convex. As b + sw is the midpoint of 2b and 2sw, η(s) ≤ F(2b)/2 + F(2sw)/2 − sγ ≤ F(2b)/2. By (a), η(1) = η(0).
-- (c) Write p = (frame_(g_i)(a_i))_i (4.2(a)) and F(b) = f(v, (frame_(g_i)(b_i))_i), convex on V^κ by (C3). For w = ((0, c))_i, F(t·w) = f(v, ((zero, tc))_i) ≤ f(1_ρ, ((zero, tc))_j) = #ρ·tc for every real t. The inequality is DimensionModulesAndDefinableSubspacesPartII §13.1(b) with the identity of ρ in place of v and θ = v, which is label-increasing between constant labellings; the equality is (C1). Apply (b) with b = a, as frame_g(a_i) + c = frame_g(a_i + (0, c)) (4.2(a)).
+- (a) η(s) = F(b + sw) − sγ is a convex function on ℝ. As b + sw is the midpoint of 2b and 2sw, η(s) ≤ F(2b)/2 + F(2sw)/2 − sγ ≤ F(2b)/2. So η is bounded above, hence constant (Tau Ceti `ConvexOn.eq_of_bddAbove` on ℝ), and η(1) = η(0).
+- (b) Write p = (frame_(g_i)(a_i))_i (4.2(a)) and F(b) = f(v, (frame_(g_i)(b_i))_i), convex on V^κ by (C3). For w = ((0, c))_i, F(t·w) = f(v, ((zero, tc))_i) ≤ f(1_ρ, ((zero, tc))_j) = #ρ·tc for every real t. The inequality is DimensionModulesAndDefinableSubspacesPartII §13.1(b) with the identity of ρ in place of v and θ = v, which is label-increasing between constant labellings; the equality is (C1). Apply (a) with b = a, as frame_g(a_i) + c = frame_g(a_i + (0, c)) (4.2(a)).
 
-*Needs:* §§4.1, 4.2 and 6.1; DimensionModulesAndDefinableSubspacesPartII 13.1; Mathlib `ConvexOn`.
+*Needs:* §§4.1, 4.2 and 6.1; DimensionModulesAndDefinableSubspacesPartII 13.1; Mathlib `ConvexOn`; Tau Ceti `ConvexOn.eq_of_bddAbove`.
 
 **Checks.**
 
 - *Surjectivity is needed.* For the zero 1 × 1 matrix over a field, J₀((0), (x, β)) = 0 for every β (the empty basis), so raising adds 0, not 1·c.
-- *Both signs of t are needed in (b).* F(b) = max(b, 0) on ℝ, w = 1 and γ = 1 satisfy F(t) ≤ t for t ≥ 0 only (F(−1) = 0 > −1), and F(−1 + 1) = 0 ≠ F(−1) + 1.
-- For J₀ and Δ_ℓ (6.1, Checks) every maximising set of columns of a surjective v has #ρ members, so raising adds #ρ·c, as (c) says.
-- *No rows.* For a surjective v with ρ empty, (c) says f(v, p + c) = f(v, p): a matrix without rows has the value 0 at every labelling (DimensionModulesAndDefinableSubspacesPartII §13.1(d)).
+- *Both signs of t are needed in (a).* F(b) = max(b, 0) on ℝ, w = 1 and γ = 1 satisfy F(t) ≤ t for t ≥ 0 only (F(−1) = 0 > −1), and F(−1 + 1) = 0 ≠ F(−1) + 1.
+- For J₀ and Δ_ℓ (6.1, Checks) every maximising set of columns of a surjective v has #ρ members, so raising adds #ρ·c, as (b) says.
+- *No rows.* For a surjective v with ρ empty, (b) says f(v, p + c) = f(v, p): a matrix without rows has the value 0 at every labelling (DimensionModulesAndDefinableSubspacesPartII §13.1(d)).
 
-(LSABC26, New/Model/Gaussian/LogVolume/Basic.lean: ConvexLogVolume.raise; Lib/Convex/Bounded.lean.)
+(LSABC26, New/Model/Gaussian/LogVolume/Basic.lean: ConvexLogVolume.raise; Lib/Convex/Bounded.lean, for (a).)
 
 ### 6.3 Pair values and orders of scalars
 
@@ -665,8 +662,8 @@ For a convex log volume f over O, a label p and a real r, the *pair value* is pa
 
 Route:
 
-- (a) (V1) with l = (1) and θ the first, resp. second, unit column, from (1 1) to (1), gives β ≤ pair_f, resp. r ≤ pair_f, by (C1). For x = zero and r ≤ β, θ = (1 1) from (1) labelled (zero, β) is label-increasing from ((zero, β), (zero, r)), and gives pair_f ≤ β; symmetrically for β ≤ r. Monotonicity is DimensionModulesAndDefinableSubspacesPartII §13.1(e), and the shift is 6.2(c) with one row. For r′ ≤ r, pair_f(p, r) ≤ pair_f(p + (r − r′), r) = pair_f(p, r′) + (r − r′).
-- (b) (C1), and the second unit column for the lower bound. From (1) labelled (zero, −e), θ = (a 1) is label-increasing when e ≤ 0, and θ = (0 1) always. If a has order ≥ e and e′ ≤ e, 6.2(c) with c = e − e′ gives f((a 1), ((zero, e − e′), (zero, −e′))) = −e′, and lowering the first shift to 0 does not increase f (DimensionModulesAndDefinableSubspacesPartII §13.1(e)). For ba, (ba 1) = (a 1)·diag(b, 1), and diag(b, 1) is label-increasing from the labelling to itself, so (V1) gives f((ba 1), ·) ≤ f((a 1), ·). For a unit u, θ = (u⁻¹, 0)ᵀ from (u 1) to (1) labelled (zero, 0) gives f((u 1), ((zero, 0), (zero, −e))) ≥ 0 > −e.
+- (a) (V1) with l = (1) and θ the first, resp. second, unit column, from (1 1) to (1), gives β ≤ pair_f, resp. r ≤ pair_f, by (C1). For x = zero and r ≤ β, θ = (1 1) from (1) labelled (zero, β) is label-increasing from ((zero, β), (zero, r)), and gives pair_f ≤ β; symmetrically for β ≤ r. Monotonicity is DimensionModulesAndDefinableSubspacesPartII §13.1(e), and the shift is 6.2(b) with one row. For r′ ≤ r, pair_f(p, r) ≤ pair_f(p + (r − r′), r) = pair_f(p, r′) + (r − r′).
+- (b) (C1), and the second unit column for the lower bound. From (1) labelled (zero, −e), θ = (a 1) is label-increasing when e ≤ 0, and θ = (0 1) always. If a has order ≥ e and e′ ≤ e, 6.2(b) with c = e − e′ gives f((a 1), ((zero, e − e′), (zero, −e′))) = −e′, and lowering the first shift to 0 does not increase f (DimensionModulesAndDefinableSubspacesPartII §13.1(e)). For ba, (ba 1) = (a 1)·diag(b, 1), and diag(b, 1) is label-increasing from the labelling to itself, so (V1) gives f((ba 1), ·) ≤ f((a 1), ·). For a unit u, θ = (u⁻¹, 0)ᵀ from (u 1) to (1) labelled (zero, 0) gives f((u 1), ((zero, 0), (zero, −e))) ≥ 0 > −e.
 
 *Needs:* §§4.1, 6.1 and 6.2; DimensionModulesAndDefinableSubspacesPartII 13.1; RealisationOfMatrixRankFunctionals 1.1.
 
@@ -706,7 +703,7 @@ J₀ over a field: homogeneous, with the upper tail bound and, when N is nonempt
 
 ### Dependencies
 
-6.1 uses 4.1, 4.2 and DimensionModulesAndDefinableSubspacesPartII 13.1. 6.2 uses 4.1, 4.2, 6.1 and DimensionModulesAndDefinableSubspacesPartII 13.1. 6.3 uses 4.1, 6.1, 6.2, DimensionModulesAndDefinableSubspacesPartII 13.1 and RealisationOfMatrixRankFunctionals 1.1. 6.4 uses 4.2, 4.3, 6.1 and 6.3. The Checks of 6.1 also use DimensionModulesAndDefinableSubspacesPartII 13.5.
+6.1 uses 4.1, 4.2 and DimensionModulesAndDefinableSubspacesPartII 13.1. 6.2 uses 4.1, 4.2, 6.1, DimensionModulesAndDefinableSubspacesPartII 13.1 and Tau Ceti. 6.3 uses 4.1, 6.1, 6.2, DimensionModulesAndDefinableSubspacesPartII 13.1 and RealisationOfMatrixRankFunctionals 1.1. 6.4 uses 4.2, 4.3, 6.1 and 6.3. The Checks of 6.1 also use DimensionModulesAndDefinableSubspacesPartII 13.5.
 
 ## Layer 7: Families of log volumes at all primes of a number field
 
@@ -748,10 +745,10 @@ Route:
 
 - Let R = max_(𝔭∈P) ord_𝔭(a), or 0 for P empty, v = (a 1), which is surjective over 𝓞_K, and p = ((zero, 0), (zero, −R)).
 - Over K, J(v, p) = 0. θ = (a⁻¹, 0)ᵀ gives J(v, p) ≥ J((1), (zero, 0)) = 0 by (V1). From (1) labelled (zero, 0), θ = (a 1) is label-increasing from p, as −R ≤ 0, and gives J(v, p) ≤ 0.
-- For 𝔭 ∈ P and e = ord_𝔭(a), a ∈ 𝔭^e (5.3(c)), so a has order ≥ e for Δ_𝔭 by (O), and Δ_𝔭(v, p) ≤ Δ_𝔭(v, ((zero, 0), (zero, −e))) = −e (DimensionModulesAndDefinableSubspacesPartII §13.1(e) and 6.3(b)). So the loss at 𝔭 is at least ord_𝔭(a), and (B) bounds the weighted sum by log mass((a 1)) = log(house(a) + 1).
-- Apply this to aⁿ: ord_𝔭(aⁿ) = n·ord_𝔭(a) (5.3(b)) and house(aⁿ) = house(a)ⁿ (Mathlib `NumberField.house_pow`). As house(a) ≥ 1 (Mathlib `NumberField.one_le_house_of_isIntegral`), the sum is at most log(house(a)ⁿ + 1)/n ≤ log house(a) + (log 2)/n; let n tend to infinity.
+- For 𝔭 ∈ P and e = ord_𝔭(a), a ∈ 𝔭^e (5.3(b)), so a has order ≥ e for Δ_𝔭 by (O), and Δ_𝔭(v, p) ≤ Δ_𝔭(v, ((zero, 0), (zero, −e))) = −e (DimensionModulesAndDefinableSubspacesPartII §13.1(e) and 6.3(b)). So the loss at 𝔭 is at least ord_𝔭(a), and (B) bounds the weighted sum by log mass((a 1)) = log(house(a) + 1).
+- Apply this to aⁿ: ord_𝔭(aⁿ) = n·ord_𝔭(a) (Tau Ceti `Valuation.ord_pow`) and house(aⁿ) = house(a)ⁿ (Mathlib `NumberField.house_pow`). As house(a) ≥ 1 (Mathlib `NumberField.one_le_house_of_isIntegral`), the sum is at most log(house(a)ⁿ + 1)/n ≤ log house(a) + (log 2)/n; let n tend to infinity.
 
-*Needs:* §§5.1, 5.3, 6.1, 6.3 and 7.1; DimensionModulesAndDefinableSubspacesPartII 13.1; RealisationOfMatrixRankFunctionals 1.1; Mathlib `NumberField.house_pow`, `NumberField.one_le_house_of_isIntegral`.
+*Needs:* §§5.1, 5.3, 6.1, 6.3 and 7.1; DimensionModulesAndDefinableSubspacesPartII 13.1; RealisationOfMatrixRankFunctionals 1.1; Mathlib `NumberField.house_pow`, `NumberField.one_le_house_of_isIntegral`; Tau Ceti `Valuation.ord_pow`.
 
 **Checks.**
 
@@ -766,7 +763,7 @@ For K = ℚ: J₀ over ℚ with the Δ_ℓ over ℤ, which satisfy (O) and (B), 
 
 ### Dependencies
 
-7.1 uses 5.1, 5.3, 6.1, 6.3 and 6.4. 7.2 uses 5.1, 5.3, 6.1, 6.3, 7.1, DimensionModulesAndDefinableSubspacesPartII 13.1, RealisationOfMatrixRankFunctionals 1.1 and Mathlib.
+7.1 uses 5.1, 5.3, 6.1, 6.3 and 6.4. 7.2 uses 5.1, 5.3, 6.1, 6.3, 7.1, DimensionModulesAndDefinableSubspacesPartII 13.1, RealisationOfMatrixRankFunctionals 1.1, Mathlib and Tau Ceti.
 
 ## Layer 8: Realisation by lattices
 
@@ -818,7 +815,7 @@ The pairs (c, φ) of a real number c and a symmetry φ form the product monoid �
 
 Lean: `ConvexLogVolumeFunction.exists_realisation` states the existence of Φ with (a) and (b), as a family of exact maps (`CalculusData.IsExactMap`) indexed by Mathlib `Multiplicative` ℝ × S with the laws of a monoid action; the uniqueness of Φ is the README's alone (Conventions, Formal statements).
 
-Route: (c, φ)·((c′, φ′)·p) = (c + c′, φφ′)·p by 4.1(a). For surjective v with rows ρ, f(v, (c, φ)·p) = f(v, φ·p) + #ρ·c = f(v, p) + #ρ·c, by 6.2(c) and (C2). DimensionModulesAndDefinableSubspacesPartII §13.5, with the monoid ℝ × S and d(c, φ) = c, gives Φ, its uniqueness, (a) and (b). Symmetries fix zero (3.4(a)), which gives (c).
+Route: (c, φ)·((c′, φ′)·p) = (c + c′, φφ′)·p by 4.1(a). For surjective v with rows ρ, f(v, (c, φ)·p) = f(v, φ·p) + #ρ·c = f(v, p) + #ρ·c, by 6.2(b) and (C2). DimensionModulesAndDefinableSubspacesPartII §13.5, with the monoid ℝ × S and d(c, φ) = c, gives Φ, its uniqueness, (a) and (b). Symmetries fix zero (3.4(a)), which gives (c).
 
 *Needs:* §§3.4, 4.1, 6.1, 6.2 and 8.1; DimensionModulesAndDefinableSubspacesPartII 13.5; DimensionModulesAndDefinableSubspaces 7.3.
 
@@ -861,7 +858,7 @@ Stated elsewhere and used here, not restated:
 - DimensionModulesAndDefinableSubspacesPartII: log-volume functions and their laws (§13.1), the calculus of a log-volume function (§13.3), completions (§10.2), the realisation (§13.4) and the action of a monoid that shifts values by a constant per row (§13.5). The convex log volumes here are its log-volume functions with labels in Lab and the laws (C1)–(C3).
 - DimensionModulesAndDefinableSubspaces: the lattice of subspaces (§3.1), products and boxes (§3.2), the metric (§4.1) and exact maps (§7.3).
 - RealisationOfMatrixRankFunctionals: label-increasing matrices (§1.1).
-- Mathlib: balanced fibre decompositions, product measures and independence, finitely supported functions and partitions, convexity and derivatives, and the house with its inequalities (nonnegativity, subadditivity, submultiplicativity, powers, integer values and the lower bound 1 at nonzero algebraic integers, used in 5.1), norms, valuations and factorisation of ideals of number fields. Tau Ceti: the field-independent house and the bound of the norm by the conjugates.
+- Mathlib: balanced fibre decompositions, product measures and independence, finitely supported functions and partitions, convexity and derivatives, and the house with its inequalities (nonnegativity, subadditivity, submultiplicativity, powers, integer values and the lower bound 1 at nonzero algebraic integers, used in 5.1), norms, valuations and factorisation of ideals of number fields. Tau Ceti: the field-independent house, the bound of the norm by the conjugates, the order of a `ℤᵐ⁰`-valued valuation with its laws (used in 5.3 and 7.2), and the constancy of a convex function bounded above (used in 6.2).
 
 Neighbours, with no statement taken from them:
 
@@ -887,7 +884,7 @@ Outside this roadmap:
 - `Probability/ProductMeasure.lean`: `MeasureTheory.Measure.infinitePi` and `MeasureTheory.Measure.infinitePi_map_restrict`, for probability measures on the factors; `Probability/UniformOn.lean`: `ProbabilityTheory.uniformOn`, a probability measure on a finite nonempty type; `Probability/Independence/Basic.lean`: `ProbabilityTheory.IndepFun`; `MeasureTheory/MeasurableSpace/Defs.lean`: `DiscreteMeasurableSpace`; `MeasureTheory.Measure.map`; used in 2.6.
 - `Data/Finsupp/Defs.lean`: `Finsupp`; `Data/Finsupp/Basic.lean`: `Finsupp.mapDomain`; `Setoid`, from core Lean; `Order/Setoid/Basic.lean`: `Setoid.ker`, `Setoid.comap` and the complete lattice `Setoid.completeLattice`; used in 3.1, 3.3 and 4.2.
 - `Algebra/Group/Submonoid/Basic.lean`: `Submonoid.closure`, `Submonoid.closure_induction`; `Algebra/Group/End.lean`: `Function.End`, whose multiplication is composition; used in 3.4.
-- `Analysis/Convex/Function.lean`: `ConvexOn`; used in 4.2, 6.2 and 8.2; the statement that a convex function on ℝ bounded above is constant is proved in 6.2(a).
+- `Analysis/Convex/Function.lean`: `ConvexOn`; used in 4.2, 6.2 and 8.2.
 - `Analysis/SpecialFunctions/ExpDeriv.lean`: `HasDerivAt.exp`; `Analysis/Calculus/Deriv/Add.lean`: `HasDerivAt.sum`; `Analysis/Calculus/Deriv/Slope.lean`: `HasDerivAt.tendsto_slope_zero_right`; `Real.exp`; used in 4.3.
 - `NumberTheory/NumberField/House.lean`: `NumberField.house`, and its inequalities on a number field `NumberField.house_nonneg`, `NumberField.house_add_le`, `NumberField.house_sum_le_sum_house`, `NumberField.house_mul_le`, `NumberField.house_pow`, `NumberField.house_nat_mul`, `NumberField.house_intCast` and `NumberField.one_le_house_of_isIntegral` (for a nonzero algebraic integer), which are inputs here and not targets, `NumberField.norm_embedding_le_house` and `NumberField.norm_norm_le_norm_mul_house_pow`; used in 5.1, 5.2, 5.4 and 7.2.
 - `RingTheory/DedekindDomain/AdicValuation/Valuation.lean`: `IsDedekindDomain.HeightOneSpectrum.valuation`, `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap`, `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`; `Algebra/GroupWithZero/WithZero.lean`: `WithZero.log`, with log 0 = 0; used in 5.3.
@@ -901,6 +898,8 @@ Outside this roadmap:
 
 - `NumberTheory/Height/House.lean`: `TauCeti.house_eq_numberField_house` (on a number field the house is Mathlib's) and `TauCeti.house_map` (field embeddings keep the house); used in 5.1(b).
 - `NumberTheory/NumberField/RingOfIntegers/Norm.lean`: `NumberField.abs_norm_le_pow` (if every complex embedding of x ∈ K has absolute value at most C, then abs(N(x)) ≤ C^d); used in 5.4.
+- `RingTheory/Valuation/Discrete/Order.lean`: `Valuation.ord` (for a valuation v with values in `ℤᵐ⁰`, ord_v(f) = −`WithZero.log`(v(f)), with the value 0 where v vanishes), `Valuation.ord_zero`, `Valuation.valuation_eq_exp_neg_ord` (v(f) = exp(−ord_v(f)) when v(f) ≠ 0), `Valuation.ord_mul` (ord_v(fg) = ord_v(f) + ord_v(g) when v(f), v(g) ≠ 0) and `Valuation.ord_pow` (ord_v(fⁿ) = n·ord_v(f)); used in 5.3, 5.4 and 7.2, and for `primeOrder` in the companion Lean file.
+- `Analysis/Convex/BddAbove.lean`: `ConvexOn.eq_of_bddAbove` (a convex function on a whole real vector space whose values are bounded above takes the same value at any two points); used in 6.2.
 
 The pinned Tau Ceti has no balanced maps, uniform or independent variables by counting, coefficient paths, log-volume functions or families of log volumes.
 

@@ -9,6 +9,7 @@ public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Probability.UniformOn
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import TauCeti.RingTheory.Valuation.Discrete.Order
 
 /-!
 # Log volumes of labelled matrices and their models: target signatures
@@ -22,7 +23,7 @@ The headline theorems of the README's Summary stated here:
 * counting and measure (2.6): `Alphabet.isCountingUniform_iff` and, for independence,
   `Alphabet.IsCountingIndependent.indepFun` and `Alphabet.isCountingIndependent_iff_indepFun`;
 * the product inequality (5.4): `sum_primeWeight_mul_primeOrder_le`;
-* raising the shifts (6.2(c)): `ConvexLogVolumeFunction.vol_addShift`;
+* raising the shifts (6.2(b)): `ConvexLogVolumeFunction.vol_addShift`;
 * the realisation of a convex log volume by its lattices (8.1) with the action of shifts and
   symmetries by exact maps (8.3), in existence form: `ConvexLogVolumeFunction.exists_realisation`.
 
@@ -471,11 +472,11 @@ def primeWeight (K : Type*) [Field K] [NumberField K]
     (𝔭 : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) : ℝ :=
   Real.log (Ideal.absNorm 𝔭.asIdeal) / Module.finrank ℚ K
 
-/-- README 5.3: the order `ord_𝔭 : K → ℤ`, minus the logarithm of the `𝔭`-adic valuation, with
-`ord_𝔭 0 = 0`. -/
+/-- README 5.3: the order `ord_𝔭 : K → ℤ`, Tau Ceti's order `Valuation.ord` of the `𝔭`-adic
+valuation: minus the logarithm of the valuation, with `ord_𝔭 0 = 0`. -/
 def primeOrder (K : Type*) [Field K] [NumberField K]
     (𝔭 : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) (z : K) : ℤ :=
-  -WithZero.log (𝔭.valuation K z)
+  (𝔭.valuation K).ord z
 
 /-- README 5.4, the product inequality: for a nonzero algebraic integer `z` of a number field `K`
 of degree `d` and every finite set `P` of nonzero primes,
@@ -518,7 +519,7 @@ namespace ConvexLogVolumeFunction
 
 variable {O : Type v} [CommRing O] {A : Alphabet.{u}} {τ : A.Splitting}
 
-/-- README 6.2(c), raising: for a convex log volume `f`, a surjective `ρ × κ` matrix `v`, labels
+/-- README 6.2(b), raising: for a convex log volume `f`, a surjective `ρ × κ` matrix `v`, labels
 `p` of its columns and a real `c`, `f(v, p + c) = f(v, p) + #ρ · c`. -/
 theorem vol_addShift (f : ConvexLogVolumeFunction O τ) {κ ρ : Type} [Fintype κ] [Fintype ρ]
     (v : Matrix ρ κ O) (hv : Function.Surjective v.mulVec) (p : κ → A.PathLabel) (c : ℝ) :
