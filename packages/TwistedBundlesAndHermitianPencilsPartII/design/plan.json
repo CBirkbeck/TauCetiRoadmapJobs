@@ -1,0 +1,711 @@
+{
+ "roadmap": "TwistedBundlesAndHermitianPencilsPartII",
+ "title": "Twisted bundles and Hermitian pencils, part II",
+ "parent": "TwistedBundlesAndHermitianPencils",
+ "summary": "The result this roadmap serves is the Tate conjecture for divisors on smooth projective schemes of dimension at most two over a finite field, that the classes of line bundles span the Frobenius-fixed part of ℓ-adic H²(1), and with it finiteness of the Tate–Shafarevich group and the rank and leading-coefficient formula for abelian varieties over global function fields, both stated by DivisorClassesOnSurfacesOverFiniteFields. It is reached through Part III of TwistedBundlesAndHermitianPencils (TwistedBundlesAndHermitianPencilsPartIII), whose geometric deformation statement joins any surface over an algebraic closure of 𝔽_p to one fixed surface by the positioning, the families and the endpoint built here. This part builds the surface geometry below that statement. A cover of degree d is a finite locally free morphism of constant rank d. A book of degree d for a line bundle L on a scheme S is a monic polynomial T^d + a_(d−1)T^(d−1) + ⋯ + a_0 whose coefficient a_i is a section of L^(d−i); its spectral cover is its zero scheme in the total space of L, a cover of degree d. A sheet is a cover p : X → ℙ²_k of an integral surface whose curve D = {p^*x = 0} is integral, with a section u of p^*O(1) taking d distinct values at rational points over each of two corners of the line {x = 0}. Families of sheets over a base make the sheets they contain into the panels of RankGapsOnThickCrosses. The endpoint surface is T^(q+1) = x^(q+1) − y^(q+1) + (−w)^(q+1) in ℙ³, q = p^e. The headline theorems are these. - Positioning. Let k be algebraically closed and S an integral smooth projective surface over k. For every sufficiently large d there are a sheet U of degree d over k and a morphism X_U → S over k that is an isomorphism over a nonempty open subset of S, with X_U and D_U smooth over k; for every integer p ≥ 2 the degree can be taken equal to p^e + 1 for some e > 0. - The pencil. Let k be a field and d ≥ 2. Any two spectral sheets of degree d over k are contained, at the points (1 : 0) and (0 : 1), in one family of degree d over ℙ¹_k. - The endpoint. Let k be algebraically closed of characteristic p > 0, q = p^e > 1, and S a spectral sheet of degree q + 1 over k with book T^(q+1) − x^(q+1) + y^(q+1) − (−w)^(q+1), smooth over k (one exists). For every n ≥ 1 prime to p, every class of H²(X_S, μ_n) is the Chern class of a line bundle, and H²(X_S, 𝔾_m)[n] = 0. If k is moreover algebraic over 𝔽_p, then for every prime ℓ ≠ p there are line bundles L_1, …, L_m trivial along D_S and c > 0 such that, for every t ≥ 0, c times every class of H²(X_S, ℤ/ℓ^t) that comes from H²(X_S, D_S; ℤ/ℓ^t) is, through any root datum of order ℓ^t, the Chern class of (L_1^(v_1) ⊗ ⋯ ⊗ L_m^(v_m))^r for some digits 0 ≤ v_i < ℓ^t, for any prescribed r prime to ℓ. How it sits in Tau Ceti: - TwistedBundlesAndHermitianPencils (Part I) supplies the Kummer sequence, root data, relative classes of pairs and the injectivity of H²(−, 𝔾_m) at the generic point, from which the Chern classes and the lattice of the endpoint follow; - RankGapsOnThickCrosses supplies flags, split flags and panels: a sheet contained in a family is a panel; - AlgebraicVectorBundles supplies total spaces of line bundles, and receives from this roadmap a section on spectral covers, characteristic polynomials and a local isomorphism criterion; - SchemeAndStackFoundations supplies the hypersurface smoothness criterion, Bertini's theorem, blow-ups and the intersection pairing on surfaces, and receives two sections, on the embedding of a blow-up by generators of its centre and on connectedness of ample divisors; - TwistedBundlesAndHermitianPencilsPartIII consumes the positioning, the projected spectral sheet, the families with their panels, the pencil and the endpoint. The layers below run as follows. Layer 1 defines covers, books, spectral covers and sheets over the plane. Layer 2 positions a surface: point blow-ups adjust the self-intersection of a very ample line bundle, a general projection makes the surface a cover of the plane, and the characteristic polynomial of a section replaces a sheet by a spectral sheet isomorphic to it near the corners. Layer 3 defines gauges and families of sheets, shows that the sheets a family contains are panels, and joins any two spectral sheets by a pencil over ℙ¹. Layer 4 studies the endpoint surface: its smoothness, a parametrisation of its points after Frobenius by the affine plane, its Chern classes, and the lattice of line bundles trivial along D.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "covers of the plane",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "construction",
+     "name": "AlgebraicGeometry.Book.exists_spectralCover",
+     "statement": "Let S be a scheme, L a line bundle on S and d ∈ ℕ. (a) A morphism p : X → S is a cover of degree d if it is finite and flat and its rank at every point s ∈ S is d (Mathlib AlgebraicGeometry.Scheme.Hom.finrank, the dimension over κ(s) of the fibre algebra). Covers pull back along every S′ → S (Mathlib AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd); for d > 0 a cover is surjective (Mathlib AlgebraicGeometry.Scheme.Hom.one_le_finrank_iff_surjective) and dim X = dim S, a finite surjective morphism preserving Krull dimension. (b) A book of degree d for L is a polynomial P = Σ_(i ≤ d) a_i T^i with a_d = 1 and a_i ∈ Γ(S, L^(d−i)) for i < d. For q : T → S and v ∈ Γ(T, q^*L), P(v) := Σ_i q^*a_i·v^i is a section of q^*L^d. (c) For p : X → S and u ∈ Γ(X, p^*L), (X, p, u) is a spectral cover of P if P(u) = 0 and for every scheme T, every q : T → S and every v ∈ Γ(T, q^*L) with P(v) = 0 there is exactly one a : T → X with p∘a = q and a^*u = v (through a^*p^*L ≅ q^*L). Thus (X, p, u) represents the functor T ↦ {(q, v) : P(v) = 0} and is unique up to unique isomorphism over S compatible with u. (d) Statement. (i) Every book of degree d has a spectral cover, and every spectral cover of a book of degree d is a cover of degree d. (ii) If (X, p, u) is a spectral cover of P and (Y, q, v) one of the pullback g^*P of P along g : S′ → S, the morphism a : Y → X over g with a^*u = v identifies Y with X ×_S S′. (iii) Books pull back. For books P, Q, R of degree d for L, P + (Q − R) is a book of degree d for L. For sections s_1, …, s_d of L, ∏_i (T − s_i) is a book of degree d for L. For a book P of degree d for L and a section s of a line bundle M, the scaled polynomial P^(s) = Σ_i s^(d−i)·a_i·T^i is a book of degree d for L ⊗ M; scaling commutes with pullback, P^(1) = P and P^(0) = T^d. (iv) (Characteristic polynomial.) If p : X → S is a cover of degree d, locally of finite presentation, and u ∈ Γ(X, p^*L), there is a book P of degree d for L with P(u) = 0. (v) (Local isomorphism.) Let S be locally noetherian, q : Y → S and ν : X → Y with q and q∘ν covers of degree d, u ∈ Γ(Y, q^*L), k a field, s : Spec k → S, and a_1, …, a_d ∈ k distinct such that for each i some x_i : Spec k → X over s has value a_i of ν^*u (read after a generator of s^*L, Convention (i)). Then ν is an isomorphism over q⁻¹(V) for some open V ⊆ S containing the image of s. (e) A morphism p : X → S is a cover of degree d if and only if it is finite locally free of constant rank d, that is p is affine and p_O_X is a finite locally free O_S-module of rank d (Tau Ceti TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf). In particular every cover is of finite presentation, and (d)(iv) holds for every cover of degree d. (f) (Local isomorphism over any base.) Let S be a scheme, q : Y → S and ν : X → Y with q and q∘ν covers of degree d, u ∈ Γ(Y, q^*L), s ∈ S, K ⊇ κ(s) a field and x_1, …, x_d : Spec K → X points over s at which the values of ν^*u, read after a generator of L at s, are pairwise distinct. Then ν is an isomorphism over q⁻¹(V) for some open V ∋ s. Statement (d)(v) is the case of a locally noetherian S.",
+     "hypotheses": [
+      "S any scheme, L a line bundle on S, d ∈ ℕ",
+      "(d)(iv): p a cover of degree d, locally of finite presentation (automatic by (e))",
+      "(d)(v): S locally noetherian, q and q∘ν covers of degree d, d distinct values at points over s; (f): any S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Cover.lean (IsCover, IsCover.pull, IsCover.surjective, IsCover.dim); Book.lean (Book, Casts, the class Spectral); BookBasic.lean (Book.pull, Book.add_sub, Book.prod_X_sub_C, Book.coeff_scale, Book.scale, Book.pull_scale, Book.scale_zero); BookAffine.lean (casts_AdjoinRoot, IsCover.of_basis), BookCover.lean (IsCover.of_local, Casts.cover) and Spectral.lean for (i); Casts.lean (exists_pullback) for (ii); CharpolyBook.lean (IsCover.book) with Charpoly.lean (charpoly_eq, charpoly_book) for (iv); LocalIso.lean (local_iso, iso_cover) for (v)"
+     },
+     "prerequisites": [
+      "roadmap:AlgebraicVectorBundles §4.1",
+      "roadmap:AlgebraicVectorBundles §4.2",
+      "gap:avb-spectral-covers",
+      "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf",
+      "tauceti:TauCeti.AlgebraicGeometry.totalSpace",
+      "tauceti:TauCeti.AlgebraicGeometry.totalSpaceHomIso",
+      "tauceti:TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf",
+      "mathlib:AlgebraicGeometry.IsFinite",
+      "mathlib:AlgebraicGeometry.Flat",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.finrank",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.one_le_finrank_iff_surjective",
+      "mathlib:Module.FinitePresentation.of_finite_of_flat_of_rankAtStalk_constant",
+      "mathlib:Module.rankAtStalk_eq",
+      "mathlib:Matrix.aeval_self_charpoly",
+      "mathlib:Matrix.det_vandermonde",
+      "mathlib:AdjoinRoot.powerBasis'"
+     ],
+     "api": [
+      {
+       "name": "AlgebraicGeometry.Scheme.Hom.IsCover.of_degree_zero_one",
+       "role": "lemma",
+       "statement": "A cover of degree 0 is the empty scheme over S, and a cover of degree 1 is an isomorphism."
+      },
+      {
+       "name": "AlgebraicGeometry.Book.eval_pullback",
+       "role": "lemma",
+       "statement": "For q : T → S, P(v) is natural: g^*(P(v)) = (g^*P)(g^*v) for every further g; a spectral cover of P pulls back to a spectral cover of g^*P by (d)(ii)."
+      },
+      {
+       "name": "AlgebraicGeometry.Book.spectralCover_affine",
+       "role": "lemma",
+       "statement": "Where L is trivialised by a generator e over an affine open Spec R ⊆ S, a book of degree d is a monic polynomial of degree d over R, and its spectral cover is Spec R[T]/(P) with u = T·e, free over R with basis 1, T, …, T^(d−1) (Mathlib AdjoinRoot.powerBasis')."
+      },
+      {
+       "name": "AlgebraicGeometry.Scheme.Hom.IsCover.charpolyBook",
+       "role": "definition",
+       "statement": "The book of (d)(iv) is the characteristic polynomial of multiplication by u on p_O_X; it is independent of all choices and commutes with base change."
+      }
+     ],
+     "tests": [
+      {
+       "name": "isCover_requires_constant_rank",
+       "kind": "non-example",
+       "statement": "Constant rank is part of the definition: over S = Spec k ⊔ Spec k, the morphism from Spec k ⊔ (Spec k ⊔ Spec k) sending the first point to the first copy and the other two to the second is finite and flat, of rank 1 and 2 at the two points, and is a cover of no degree."
+      },
+      {
+       "name": "spectralCover_degree_zero_one",
+       "kind": "degenerate",
+       "statement": "The book of degree 0 is P = 1 and its spectral cover is empty, a cover of degree 0; the book T + a_0 of degree 1 has spectral cover S itself with u = −a_0."
+      },
+      {
+       "name": "spectralCover_T_sq_not_reduced",
+       "kind": "computation",
+       "statement": "Spectral covers need not be reduced: over Spec k the book T² has spectral cover Spec k[T]/(T²), a cover of degree 2 with one point."
+      },
+      {
+       "name": "book_scale_uses_complementary_power",
+       "kind": "non-example",
+       "statement": "Scaling multiplies a_i by s^(d−i), not by s^i: for P = T² + a_1T + a_0 and s = 0, P^(0) = T², whereas multiplying a_i by s^i would give the non-monic 0·T² + 0·T + a_0."
+      },
+      {
+       "name": "charpolyBook_prod",
+       "kind": "computation",
+       "statement": "For X = Spec(k × k) → Spec k and u = (α, β), the characteristic polynomial is (T − α)(T − β) = T² − (α + β)T + αβ; for α = β it is (T − α)², of degree 2, while the minimal polynomial T − α has degree 1 and is not a book of degree 2."
+      },
+      {
+       "name": "localIso_needs_distinct_values",
+       "kind": "non-example",
+       "statement": "The distinct values in (d)(v) are needed: over Spec k let Y = X = Spec k[T]/(T²), u = T and ν given by T ↦ 0. Then q and q∘ν are covers of degree 2 and ν is not an isomorphism; ν^*u = 0 takes only one value at the single point."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "AlgebraicGeometry.Sheet",
+     "statement": "Let k be a field and d ≥ 2. A sheet of degree d over k consists of an integral scheme X, a cover p : X → ℙ²_k of degree d such that D = D_X is integral, a section u of p^*H, for each side b injective corner values a_b : {0, …, d − 1} → k, and for each b and i a k-point σ_(b,i) of X with p∘σ_(b,i) = c_b and value u(σ_(b,i)) = a_(b,i) (read through z, Convention (ii)). Its structure morphism is π∘p, and the σ_(b,i) are its corner points. A spectral sheet is a sheet with a book P of degree d for O(1) on ℙ²_k of which (X, p, u) is a spectral cover. For a sheet U we write X_U, p_U, u_U, D_U and a^U. (a) Let S be a scheme and p : X → ℙ²_S a cover of degree d ≥ 2. Then π∘p is proper, flat and of finite presentation, and p^*H is ample relative to π∘p; the flag of p lies over π∘p in degree d (RankGapsOnThickCrosses §1.2); D_X → S × ℙ¹ is a cover of degree d, the base change of p along the line; and every corner fibre is a cover of degree d of S. (b) Statement. For a cover p : X → ℙ²_k of degree d ≥ 2, X is projective over k (Tau Ceti TauCeti.AlgebraicGeometry.IsProjective) with p^*H ample, dim X = 2, the flag of p lies over π∘p in degree d (RankGapsOnThickCrosses §1.2) with D_X → ℙ¹_k a cover of degree d, the base change of p along the line {x = 0}, and each corner fibre is a cover of degree d of Spec k.",
+     "hypotheses": [
+      "(a): S any scheme, p : X → ℙ²_S a cover of degree d ≥ 2",
+      "(b): k a field, p : X → ℙ²_k a cover of degree d ≥ 2",
+      "sheet: X and D integral, corner values injective, corner points k-rational"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sheet.lean (Sheet); Plane.lean (Plane, Plane.flag, line, sq_line, corner, corner_x, corner_axis, corner_z, corner_other, sq_corner); Projection.lean (proper, over, ample, projective, Plane.dim, IsCover.dim_two, IsCover.dim_D)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:RankGapsOnThickCrosses §1.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:StableReduction §2.5",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §1.4",
+      "tauceti:TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle",
+      "tauceti:TauCeti.AlgebraicGeometry.IsProjective",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple",
+      "mathlib:AlgebraicGeometry.IsProper",
+      "mathlib:AlgebraicGeometry.Flat",
+      "mathlib:AlgebraicGeometry.IsIntegral"
+     ],
+     "api": [
+      {
+       "name": "AlgebraicGeometry.Scheme.Hom.IsCover.lineFibre_isPullback",
+       "role": "lemma",
+       "statement": "The line and the corners are pulled back along cartesian squares: D_X = X ×_(ℙ²_S) (S × ℙ¹) and the corner fibre of b is X ×_(ℙ²_S) S along c_b."
+      },
+      {
+       "name": "AlgebraicGeometry.Sheet.cornerPoint_mem_line",
+       "role": "lemma",
+       "statement": "A corner point σ of a sheet lies on D and in U_z, and the values of u at the d corner points over c_b are the d distinct corner values a_(b,0), …, a_(b,d−1)."
+      },
+      {
+       "name": "AlgebraicGeometry.Sheet.baseChange",
+       "role": "construction",
+       "statement": "Sheets pull back along field extensions k ⊆ k′ when X and D stay integral, the corner values being mapped into k′."
+      }
+     ],
+     "tests": [
+      {
+       "name": "quadricCone_spectralSheet",
+       "kind": "computation",
+       "statement": "Over a field k of characteristic ≠ 2, the book T² − y² − w² of degree 2 for O(1) has the quadric cone {T² = y² + w²} ⊂ ℙ³_k as spectral cover, an integral surface singular at (1 : 0 : 0 : 0), whose curve D is the smooth conic {T² = y² + w²} in the plane x = 0. At both corners the book restricts to T² − 1, so the corner values can be taken a_Y = a_W = (1, −1): a spectral sheet of degree 2 that is not smooth."
+      },
+      {
+       "name": "cone_T_sq_sub_yw_no_cornerValues",
+       "kind": "non-example",
+       "statement": "The corner values must be injective: the book T² − yw has the integral quadric cone {T² = yw} as spectral cover, but at both corners yw = 0 and the book restricts to T², with the single root 0; this book carries no sheet."
+      },
+      {
+       "name": "squaresMap_line_not_reduced",
+       "kind": "non-example",
+       "statement": "For the cover ℙ²_k → ℙ²_k, (x : y : w) ↦ (x² : y² : w²), of degree 4 (k of characteristic ≠ 2), D_X = {x² = 0} is not reduced, so it is a cover whose flag lies over π∘p in degree 4 but which carries no sheet."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "positioning a surface",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Surface.exists_birational_veryAmple_sq_eq",
+     "statement": "Let k be algebraically closed. A surface over k is an integral scheme, projective and smooth of relative dimension 2 over k (in Part I a surface need not be integral). For surfaces T and S over k, f : T → S is birational over k if it is a morphism over k and an isomorphism over a nonempty open subset of S. For line bundles L, M on a surface, L·M is the intersection pairing of SchemeAndStackFoundations §5.9, symmetric and bilinear. A line bundle L on X is very ample relative to f : X → Y if for some finite set I there is g : X → ℙ^I with (f, g) : X → Y × ℙ^I an immersion and g^*O(1) ≅ L: relative very ampleness in the sense of AlgebraicModuliForArithmeticGeometry §1.4 (StacksMorphisms Definition 39.1, tag 01VM, p. 86) for a free module of finite rank. Very ample on a surface, or over k, means relative to the structure morphism; the immersion is then closed, the surface being proper. (a) (One step.) Let f : T → S be birational over k and H very ample on S. There are a surface R, a morphism p : R → T and a line bundle E on R such that p and f∘p are birational over k, p^*f^*H ⊗ E^(−1) is very ample relative to p, E·E = −1, and E·p^*M = 0 for every line bundle M on T. (b) Let H be very ample on S with H·H > 0. For every sufficiently large d there are a surface T, a morphism f : T → S birational over k and a very ample line bundle A on T with A·A = d.",
+     "hypotheses": [
+      "k algebraically closed; T, S, R surfaces over k (integral, projective, smooth of relative dimension 2)",
+      "(a): f : T → S birational over k, H very ample on S",
+      "(b): H very ample on S with H·H > 0, d sufficiently large"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Surface.lean (Surface); Transcendence/Geo/Proj/Ample.lean (IsVeryAmple) and Transcendence/Geo/Proj/VeryAmple.lean (IsVeryAmple.pow, IsVeryAmple.comp); Surgery.lean (IsoOpen, center, blow, exceptional_numbers, step) with VeryPoint.lean (IsVeryAmple.cuts_section) and Blowup.lean (graph, exceptional); Adjust.lean (IsoOpen.inter, square, Saved, Saved.next, squares, adjust)"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §0.3",
+      "roadmap:SchemeAndStackFoundations §4.11",
+      "roadmap:SchemeAndStackFoundations §5.9",
+      "gap:ssf-blowup-embedding",
+      "roadmap:StableReduction §4.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §1.4",
+      "gap:amag-very-ample-composites",
+      "roadmap:CyclotomicClassGroupsAndStickelberger §4.3",
+      "roadmap:NeronModelsAndSemistableAbelianVarietiesPartII §4.0",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isProjective_blowupToBase",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp_of_closedPoint",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.exists_blowupExceptionalIsoProjectiveLine_of_closedPoint",
+      "mathlib:Nat.sum_four_squares",
+      "mathlib:AlgebraicGeometry.Smooth",
+      "mathlib:AlgebraicGeometry.IsIntegral"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "intersectionPairing_O1_sq_projectivePlane",
+       "kind": "computation",
+       "statement": "The pairing is normalised by O(1)·O(1) = 1 on ℙ²_k: with χ(O(n)) = (n + 1)(n + 2)/2, χ(O) − 2χ(O(−1)) + χ(O(−2)) = 1 − 0 + 0 = 1, and the formal library's χ(O(2)) − 2χ(O(1)) + χ(O) = 6 − 6 + 1 = 1: both are the coefficient of ab in χ(O(a + b))."
+      },
+      {
+       "name": "relativelyVeryAmple_blowup_pencil",
+       "kind": "non-example",
+       "statement": "Relative very ampleness is weaker than very ampleness: for the blow-up p : R → ℙ²_k of a point, p^*O(1) ⊗ E^(−1) is the pencil of lines through the point, very ample relative to p (it embeds R in ℙ²_k × ℙ¹ over ℙ²_k) but of square 1 − 1 = 0, hence not very ample."
+      },
+      {
+       "name": "threshold_d_eq_65",
+       "kind": "computation",
+       "statement": "The threshold computed for S = ℙ²_k, H = O(1), h = 1 and d = 65 > 64: m = 9, 81 − 65 = 16 = 4², r = 4; (ℙ²_k, id, O(5)) reaches (4, 81), and one step with n = 4 gives A = (p^*O(1) ⊗ E^(−1))^4 ⊗ p^*O(5) = p^*O(9) ⊗ E^(−4) with A·A = 81 − 16 = 65."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.Surface.exists_sheet_birational",
+     "statement": "Let k be algebraically closed; (e) and (f) hold over wider fields. (a) For a surface S over k and L very ample on S, there are p : S → ℙ²_k over k and d = L·L > 0 such that p is a cover of degree d whose flag line p^*H is very ample (isomorphic to L), D_S is smooth over k and every corner fibre is étale over k. (b) If p : X → ℙ²_k is a cover of degree d with p^*H very ample over k and étale corner fibres, there are a section u of p^*H and injective a_b : {0, …, d − 1} → k such that for all b and i some k-point of X over c_b has value a_(b,i) of u. (c) If X is integral and p : X → ℙ²_k is a cover of degree d ≥ 2 with X and D_X smooth over k, then D_X is integral. (d) (Positioning.) For every surface S over k and every sufficiently large d there are a sheet U of degree d over k and f : X_U → S over k, an isomorphism over a nonempty open subset of S, with X_U and D_U smooth over k. Hence for every Y separated of finite type over k, projective, smooth and integral with dim Y = 2, and every integer p ≥ 2, there are e > 0 and such U and f for Y with degree p^e + 1. (e) Statement (a) holds for every infinite field k, a surface over k being an integral scheme projective and smooth of relative dimension 2 over k. (f) Let k be any field and p : X → ℙ²_k a cover of degree d with X connected. Then D_X is connected; if D_X is moreover normal, it is integral. Statement (c) follows.",
+     "hypotheses": [
+      "(a)–(d): k algebraically closed; S a surface over k; L very ample",
+      "(e): k infinite; (f): k any field, X connected",
+      "(d): d sufficiently large; for Y: separated of finite type, projective, smooth, integral, dim 2, p ≥ 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Triple.lean (snc_sections, Surface.triple); Transcendence/Geo/Proj/Bertini.lean (SNC.bertini); TripleCover.lean (Plane.inter_O1, Surface.cover, IsCover.etale, Surface.projection) for (a); Separate.lean (IsCover.sections, separate, IsCover.separating) for (b); IntegralD.lean (IsCover.integral_D) for (c), with the class Bertini of FunctionFieldBSD/PicardSchemes/BertiniSpec.lean; Position.lean (Surface.position, position) for (d)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.1",
+      "roadmap:SchemeAndStackFoundations §4.13",
+      "gap:ssf-ample-divisor-connected",
+      "roadmap:ModularCurves §0.9",
+      "roadmap:StableReduction §2.5",
+      "roadmap:CyclotomicClassGroupsAndStickelberger §4.3",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.isFinite_of_isAmple_pullback",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.flat_of_locallyQuasiFinite_to_projectivePlane",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank",
+      "mathlib:AlgebraicGeometry.Etale",
+      "mathlib:IsAlgClosed"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "veronese_projection_degree_four",
+       "kind": "computation",
+       "statement": "For S = ℙ²_k and L = O(2), d = L·L = 4: a general triple of conics without common zero gives a cover ℙ²_k → ℙ²_k of degree 4, the composite of the Veronese embedding and a linear projection."
+      },
+      {
+       "name": "quadric_double_cover_sheet_degree_two",
+       "kind": "computation",
+       "statement": "For S = ℙ¹_k × ℙ¹_k and L = O(1, 1), d = 2: the projection of the quadric surface from a point off it is a double cover of ℙ²_k branched along a conic, D_S is a smooth conic and each corner fibre has two points, so S is a sheet of degree 2."
+      },
+      {
+       "name": "line_disconnected_without_connected_X",
+       "kind": "non-example",
+       "statement": "Connectedness of X is needed in (f): for X = ℙ²_k ⊔ ℙ²_k with p the identity on each copy, a cover of degree 2, D_X is two disjoint lines."
+      },
+      {
+       "name": "line_not_reduced_without_normality",
+       "kind": "non-example",
+       "statement": "Normality is needed for integrality in (f): the spectral cover of T² − x² (Layer 1, Examples) is connected, and its D_X, the double line, is connected but not reduced."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "construction",
+     "name": "AlgebraicGeometry.Sheet.projected",
+     "statement": "Let k be a field and U a sheet of degree d over k. There are a spectral sheet A of degree d over k, with book the characteristic polynomial P of u_U (1.1(d)(iv)) and with the corner values of U, and ν : X_U → X_A with p_A∘ν = p_U and ν^*u_A = u_U. For every side b there is an open V ∋ c_b of ℙ²_k such that ν is an isomorphism over p_A⁻¹(V); in particular ν is an isomorphism near the image of every corner point of U.",
+     "hypotheses": [
+      "k a field, U a sheet of degree d over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Projected.lean (integral_cover, integral_projected_D, projected, iso_corner)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:AlgebraicGeometry.IsSchemeTheoreticallyDominant",
+      "mathlib:AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isPullback",
+      "mathlib:AlgebraicGeometry.IsSchemeTheoreticallyDominant.isReduced"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "projected_spectralSheet_eq_self",
+       "kind": "degenerate",
+       "statement": "A spectral sheet is its own projected sheet: the characteristic polynomial of multiplication by T on R[T]/(P) is P, so A = U and ν is the identity."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "families of sheets and the pencil",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "AlgebraicGeometry.SheetFamily",
+     "statement": "(a) A gauge on a scheme S is a pair g = (L_g, t_g) of a line bundle and a section, up to isomorphism of pairs; its good locus is the open subset where t_g generates L_g, and on it t_g trivialises L_g. Gauges multiply, (L, t)·(L′, t′) = (L ⊗ L′, t ⊗ t′), with unit (O, 1); good loci of products are intersections; gauges pull back, o^*(L, t) = (o^*L, o^*t), good loci pull back, and the pullback along o : T → S is isomorphic to the trivial gauge (O, 1) if and only if o lands in the good locus. Every section t of a line bundle L gives the gauge (L, t), whose good locus is the locus where t generates. (b) A base over k is a smooth, projective, integral k-scheme of dimension 1; a place of it is a k-point. (c) A family of degree d ≥ 2 over a scheme S consists of: a line bundle N on S; a book P of degree d for H ⊗ π^*N on ℙ²_S; a spectral cover (X, p, u) of P, p a cover of degree d (1.1(d)(i)); corner roots a_(b,i) ∈ Γ(S, N) for each side b and i < d (c_b^*(H ⊗ π^*N) being identified with N through z); a gauge g on S, the ink; marks m_(b,i) ∈ Γ(U_z, (π∘p)^*L_g) for each side b and i ∈ ℕ; for all b and i < d a section τ_(b,i) : S → X with p∘τ_(b,i) = c_b, τ_(b,i)^*u = a_(b,i) and τ_(b,i)^*m_(b,j) = t_g if j = i and 0 if j ≠ i, j < d. (d) Let k be a field, o : Spec k → S and U a sheet of degree d over k. U is attached to the family M at o by i : X_U → X if, for some generator θ of the k-line o^*N, p∘i = (o × id)∘p_U, i^*u = u_U and θ(o^*a_(b,j)) = a^U_(b,j) for all b and j (through θ), and o lands in the good locus of the ink. M contains U at o if moreover the square formed by i, X_U → Spec k, π∘p and o is cartesian: U is the fibre of M at o. (e) Statement. (i) If U is attached to M at o by i, the flag of p_U with the marks i^*m_(b,j), read as functions on U_z through the trivialisation o^*t_g of o^*L_g, is a split flag of degree d over X_U → Spec k, and U with it is a panel of degree d over k (RankGapsOnThickCrosses §1.2); its flag and marks are those of M pulled back along i. This is the panel flag of U. (ii) If moreover Z is a sheet of degree d and ν : X_Z → X_U satisfies p_U∘ν = p_Z, ν^*u_U = u_Z and a^Z = a^U, then Z is attached to M at o by i∘ν, and its panel flag is the pullback of that of U along ν. (iii) For every o : T → S landing in the good locus of the ink, X ×_S T with the pulled-back flag and marks (read through o^*t_g) is proper over T, and its flag is split of degree d over T.",
+     "hypotheses": [
+      "S any scheme, d ≥ 2",
+      "(d)–(e): k a field, o : Spec k → S, U a sheet of degree d over k",
+      "(e)(iii): o : T → S landing in the good locus of the ink"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gauge.lean (Gauge, good, the CommMonoid instance, pull, pull_good, pull_eq_one, of_reg); Base.lean (Base, Place); Family.lean (stageLine, Family, Attaches, Contains, Painted); Paint.lean (Paints, flagMark, painted, split, painted_bc for (iii), paints, panel, comp and flag for (i)–(ii))"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:RankGapsOnThickCrosses §1.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf"
+     ],
+     "api": [
+      {
+       "name": "AlgebraicGeometry.Gauge.instCommMonoid",
+       "role": "instance",
+       "statement": "Gauges form a commutative monoid under the product, pullback is a monoid homomorphism, and (o∘o′)^*g ≅ o′^*o^*g."
+      },
+      {
+       "name": "AlgebraicGeometry.SheetFamily.pullback",
+       "role": "construction",
+       "statement": "Families pull back along every S′ → S, by 1.1(d)(ii) for the spectral cover and by pullback of the remaining data, and the good locus of the pulled-back ink is the preimage of the good locus."
+      },
+      {
+       "name": "AlgebraicGeometry.SheetFamily.cornerSection_unique",
+       "role": "lemma",
+       "statement": "The section τ_(b,i) is determined by (b, i): it is the unique S-point of X over c_b at which u takes the value a_(b,i) (1.1(c))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "gauge_goodLocus_generates_not_nonzero",
+       "kind": "non-example",
+       "statement": "The good locus is where t_g generates, not where it is nonzero as a section: on Spec ℤ the gauge (O, 2) has nonzero section everywhere, but its good locus is Spec ℤ[1/2], and its pullback to Spec 𝔽₂ is (𝔽₂, 0), not trivial."
+      },
+      {
+       "name": "gauge_O1_x_goodLocus",
+       "kind": "computation",
+       "statement": "On ℙ²_k the gauge (O(1), x) has good locus the complement of the line; its pullback to a k-point of the line is the pair (k, 0) and to any other k-point is trivial."
+      },
+      {
+       "name": "attaches_needs_ink",
+       "kind": "non-example",
+       "statement": "Attachment needs the ink: if two corner roots of one side agree at o, the ink of a painted family (3.2(c)) vanishes at o, and no sheet is attached there, a sheet's corner values being injective."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "construction",
+     "name": "AlgebraicGeometry.SheetFamily.pencil",
+     "statement": "Let k be a field and d ≥ 2. (a) For a scheme S, a line bundle N on S and sections a_(b,i) of N (b a side, i < d), base(a) := ∏_(i<d) (T − (w·a_(Y,i) + y·a_(W,i))) is a book of degree d for H ⊗ π^*N on ℙ²_S, and its restriction to c_b is ∏_i (T − a_(b,i)). (b) If A is a spectral sheet of degree d over k with book P, the restrictions of P and of base(a^A) to each corner c_b are both ∏_i (T − a^A_(b,i)). (c) (Painting.) Let P be a book of degree d for H ⊗ π^*N on ℙ²_S and a_(b,i) sections of N such that each a_(b,i) is a root of the restriction of P to c_b. Put δ = ∏_b ∏_(i≠j) (a_(b,i) − a_(b,j)), a section of N^(2d(d−1)). There is a family M over S with book P, line N and corner roots a_(b,i), whose ink is the gauge (N^(2d(d−1)), δ) and whose marks are, for i < d, m_(b,i) = z^(1−d)·∏_(j≠i) (u − z·a_(b,j))·∏ (a_(c,i′) − a_(c,j′)), the last product over the ordered pairs i′ ≠ j′ of all sides c except those with c = b and i′ = i (so that m_(b,i) = δ·∏_(j≠i) (u − z·a_(b,j))/(z·(a_(b,i) − a_(b,j))) where δ is invertible), and m_(b,i) = δ for i ≥ d. For every field k′, every o : Spec k′ → S and every sheet U over k′ that is, for some generator θ of o^*N, a spectral cover of the pullback of P along o with θ(o^*a_(b,j)) = a^U_(b,j) for all b and j, M contains U at o. (d) For any two spectral sheets A and Z of degree d over k there are a base B over k, places φ ≠ ψ of B and a family M of degree d over B containing A at φ and Z at ψ.",
+     "hypotheses": [
+      "k a field, d ≥ 2",
+      "(a), (c): S any scheme, N a line bundle on S",
+      "(c): each a_(b,i) a root of the restriction of P to c_b",
+      "(d): A, Z spectral sheets of degree d over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Interpolate.lean (base, base_book, base_corner, base_map for (a); EndData, corner_eq for (b); lift, correction, correction_corner, interpolate for the scaling and the corrections); Ink.lean (Pairs, delta, color, color_at, delta_unit, reg_mark_color, paint_family) for (c); Pencil.lean (pencil) for (d), with B the line {x = 0} of the plane and its points given by SurfaceFlags/Over.lean (origin)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mark_formula_degree_two",
+       "kind": "computation",
+       "statement": "The mark formula for d = 2, b = Y, i = 0: the ordered pairs other than (Y; 0, 1) are (Y; 1, 0), (W; 0, 1) and (W; 1, 0), so on U_z, with z = 1, m_(Y,0) = (u − a_(Y,1))(a_(Y,1) − a_(Y,0))(a_(W,0) − a_(W,1))(a_(W,1) − a_(W,0)); it equals δ at u = a_(Y,0) and 0 at u = a_(Y,1)."
+      },
+      {
+       "name": "baseBook_corner_restriction",
+       "kind": "compatibility",
+       "statement": "base(a) at c_Y = (0 : 0 : 1), where w = 1 and y = 0, is ∏ (T − a_(Y,i)); at c_W it is ∏ (T − a_(W,i)). Exchanging y and w in base(a) would put the roots of W at the corner of Y."
+      },
+      {
+       "name": "pencil_at_first_place",
+       "kind": "compatibility",
+       "statement": "At φ = (1 : 0) the pencil of (d) restricts to base(a^A) + (P_A − base(a^A)) + (T^d − T^d) = P_A, using P^(0) = T^d; with the scaling by s^i in place of s^(d−i), the Z-bracket would not vanish."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "the endpoint surface and its divisor classes",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "construction",
+     "name": "AlgebraicGeometry.EndpointModel",
+     "statement": "Let k be a field and d ≥ 1. (a) The endpoint book of degree d is F_d = T^d − x^d + y^d − (−w)^d, a book of degree d for O(1) on ℙ²_k; an endpoint model is a spectral cover (X, p, t) of F_d (one exists, 1.1(d)(i)). Remark: X is the surface {T^d − x^d + y^d − (−w)^d = 0} in ℙ³_k, p is the projection from (0 : 0 : 0 : 1), which does not lie on it, and t = T; the total space of O(1) on ℙ²_k is ℙ³_k minus that point, and the surface with T satisfies 1.1(c). D_X is the plane curve {T^d + y^d − (−w)^d = 0}. (b) If d ≠ 0 in k, X and D_X are smooth over k and integral. (c) If k is algebraically closed, d ≥ 2 and d ≠ 0 in k, some endpoint model is a spectral sheet of degree d whose corner values a_Y are the d roots of T^d = (−1)^d and a_W the d roots of T^d = −1. (d) (Explicit parametrisation.) Let k be algebraically closed of characteristic p, q = p^e > 1, (X, p, t) an endpoint model of degree q + 1, K a field of characteristic p and s : Spec K → X a point of U_z (that is, z(s) = 1 in the chart where z generates). Then there are β : Spec k[t_1, t_2] → X and a ring homomorphism γ : k[t_1, t_2] → K with s∘F^e = β∘Spec(γ), F the absolute Frobenius of Spec K; the route gives β over k. (e) Statement (d) holds for every field k of characteristic p containing 𝔽_(q²).",
+     "hypotheses": [
+      "k a field, d ≥ 1",
+      "(b): d ≠ 0 in k",
+      "(c): k algebraically closed, d ≥ 2, d ≠ 0 in k",
+      "(d): k algebraically closed of characteristic p, q = p^e > 1, degree q + 1, s a point of U_z with values in a field K of characteristic p",
+      "(e): k of characteristic p containing 𝔽_(q²)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianSurfaces/Model.lean (form, poly, book, eval, Model, exists_model, Rep, lift) for (a); HermitianSurfaces/Smooth.lean (smooth, smooth_D) and HermitianSurfaces/Integral.lean (conn, integral) for (b); HermitianSurfaces/Sheet.lean (roots, Equation, ofSheet, sheet) for (c); HermitianSurfaces/Param.lean (D, solve, change_vars, param_form, Model.factor) for (d)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:SchemeAndStackFoundations §0.9a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "endpointBook_char_p_is_pth_power",
+       "kind": "non-example",
+       "statement": "The hypothesis d ≠ 0 in k is needed in (b): in characteristic p, F_p = (T − x + y + w)^p, since (−w)^p = −w^p for p odd and −w² = w² for p = 2; the endpoint model of degree p is a p-fold plane, neither reduced nor smooth."
+      },
+      {
+       "name": "endpointModel_degree_two_quadric",
+       "kind": "computation",
+       "statement": "For d = 2 in characteristic ≠ 2 the endpoint model is the smooth quadric {T² = x² − y² + w²}, with corner values ±1 at c_Y and ±i at c_W (i² = −1)."
+      },
+      {
+       "name": "frobenius_identity_q_eq_two",
+       "kind": "computation",
+       "statement": "The identity behind (d), for q = 2: in characteristic 2 with c² + c = 1, that is c a primitive cube root of unity in 𝔽_4, (X + cb + b)³ − (X + cb)³ = X²b + Xb² + (c² + c + 1)b³ = X²b + Xb²."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.EndpointModel.chernClass_surjective",
+     "statement": "(a) Let X be a noetherian integral scheme whose local rings are regular, with function field K and generic point η : Spec K → X, let n ≥ 1 be invertible on X and ζ a root datum of order n on X (Part I, Convention (iii)). Suppose there are a universal homeomorphism ψ : Spec K → Spec K, a scheme Y with H²(Y, ℤ/n) = 0, and morphisms γ : Spec K → Y and β : Y → X with η∘ψ = β∘γ. Then every class of H²(X, ℤ/n) is, through ζ, the Kummer class c₁(L) ∈ H²(X, μ_n) of a line bundle L; so H²(X, μ_n) = c₁(Pic X) and H²(X, 𝔾_m)[n] = 0. (b) Statement. Let k be algebraically closed of characteristic p, q = p^e > 1, n ≥ 1 with n ≠ 0 in k, and S a spectral sheet of degree q + 1 over k with book F_(q+1), smooth over k. For every root datum ζ of order n on X_S, every class of H²(X_S, ℤ/n) is, through ζ, the Kummer class c₁(L) ∈ H²(X_S, μ_n) of a line bundle; so H²(X_S, μ_n) = c₁(Pic X_S) and H²(X_S, 𝔾_m)[n] = 0, in particular Br(X_S)[n] = 0. (c) In the situation of (b), for every prime ℓ ≠ p, T_ℓ H²(X_S, 𝔾_m) = 0 and H²(X_S, ℤ_ℓ(1)) is the ℤ_ℓ-span of c₁(Pic X_S); so the classes of line bundles span H²(X_S, ℚ_ℓ(1)).",
+     "hypotheses": [
+      "(a): X noetherian integral with regular local rings, n ≥ 1 invertible on X, ζ a root datum of order n, ψ a universal homeomorphism of Spec K, Y with H²(Y, ℤ/n) = 0, η∘ψ = β∘γ",
+      "(b): k algebraically closed of characteristic p, q = p^e > 1, n ≠ 0 in k, S a spectral sheet of degree q + 1 with book F_(q+1), smooth over k",
+      "(c): ℓ a prime different from p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianSurfaces/Chern.lean (z_generic for the generic point, zero_field for the vanishing at points of the chart, c1 for (b)); Transcendence/PeriodRelations/FinitePlaces/EtaleRealization/GridDiagonal.lean (affine_vanish), with the class EtHomotopy of Transcendence/Deep/ProjectiveLine/SmoothSpec.lean; FunctionFieldBSD/FinitelyGeneratedFields/Generic.lean (the class Generic)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §1.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §1.2",
+      "roadmap:TwistedBundlesAndHermitianPencils §1.3",
+      "roadmap:TwistedBundlesAndHermitianPencils §3.1",
+      "roadmap:RankGapsOnThickCrosses §1.1",
+      "roadmap:EtaleCohomologyFoundations §F.0.4",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.10.2",
+      "roadmap:LefschetzPencilsAndVanishingCycles §2.5",
+      "roadmap:SchemeAndStackFoundations §2.22",
+      "roadmap:PurityForFlatCohomology §7.9",
+      "roadmap:PurityForFlatCohomology §8.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "projectivePlane_agreement",
+       "kind": "compatibility",
+       "statement": "Agreement on ℙ²_k, k algebraically closed and n invertible in k: with ψ the identity, Y = 𝔸²_k the chart w ≠ 0 and β its inclusion, H²(𝔸²_k, ℤ/n) = 0, and (a) gives H²(ℙ²_k, μ_n) = c₁(Pic ℙ²_k), which is ℤ/n generated by c₁(O(1)), and H²(ℙ²_k, 𝔾_m)[n] = 0, as the projective bundle formula (EtaleCohomologyFoundations §0.9) and Part I §1.1 give."
+      },
+      {
+       "name": "real_point_needs_factorisation",
+       "kind": "non-example",
+       "statement": "The factorisation is needed: on X = Spec ℝ with n = 2 and the root datum 1 ↦ −1, H²(X, 𝔾_m)[2] = Br(ℝ) = ℤ/2 ≠ 0, and no factorisation exists, since a section β∘γ = ψ of Spec ℝ through Y would make H²(ℝ, ℤ/2) = ℤ/2 inject into H²(Y, ℤ/2) = 0."
+      },
+      {
+       "name": "frobenius_twist_needed",
+       "kind": "non-example",
+       "statement": "The Frobenius twist cannot be dropped from (b): with ψ the identity, a factorisation η = β∘γ through 𝔸²_k would make the function field of X_S isomorphic to the residue field of a point of 𝔸²_k of transcendence degree 2, that is to k(t_1, t_2), so X_S would be rational; for q = 3 it is a K3 surface, with a nonzero global 2-form, and is not."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "AlgebraicGeometry.endpointSpecification",
+     "statement": "(a) (Digit lemma.) Let A, B, C be abelian groups with C finite, ℓ ≥ 2 an integer, g : A → C a homomorphism with ker g ⊆ ℓA, j : A → B and deg : B → ℤ homomorphisms such that every element of B of degree 0 has finite order, and H ∈ A with deg j(H) > 0. There are m ≥ 0, L_1, …, L_m ∈ ker j and c > 0 such that for all t ≥ 0, all r ≥ 0 prime to ℓ^t, and all x ∈ A and y ∈ B with ℓ^t·y = j(x), there are digits v_i ∈ {0, …, ℓ^t − 1} and b ∈ A with c·x = r·Σ_i v_i·L_i + ℓ^t·b. (b) (Lattice.) A sheet S of degree d over k has the lattice at a prime ℓ if there are m ≥ 0, line bundles L_1, …, L_m on X_S trivial along D_S (Convention (i); equivalently, whose classes lie in the kernel of Pic X_S → Pic D_S) and c > 0 such that for every t ≥ 0, every root datum ζ of order ℓ^t on Spec k, every α ∈ H²(X_S, D_S; ℤ/ℓ^t) (Part I §4.3) and every r ≥ 0 prime to ℓ^t, there are digits v_i ∈ {0, …, ℓ^t − 1} with c·π(α) = c₁^ζ((L_1^(v_1) ⊗ ⋯ ⊗ L_m^(v_m))^r) in H²(X_S, ℤ/ℓ^t), where c₁^ζ(L) is the class corresponding through ζ, pulled back to X_S, to the Kummer class c₁(L) ∈ H²(X_S, μ_(ℓ^t)). (c) Statement. Let k be algebraic over a finite field, ℓ a prime and S a sheet over k such that ℓ is invertible in k, H^i(X_S, μ_(ℓ^t)) is finite for all i and t, and for every t and every root datum ζ of order ℓ^t on X_S every class of H²(X_S, ℤ/ℓ^t) is, through ζ, the Kummer class of a line bundle. Then S has the lattice at ℓ. (d) (Endpoint specification.) The endpoint specification is the following assertion: for every algebraically closed field k algebraic over a finite field, of prime characteristic p, and every e > 0, there is a spectral sheet S of degree p^e + 1 over k with X_S and D_S smooth over k and with the lattice at every prime ℓ ≠ p. (e) Statement. The endpoint specification holds, with the endpoint model of 4.1(c) for d = p^e + 1 and its book F_(p^e+1).",
+     "hypotheses": [
+      "(a): A, B, C abelian groups, C finite, ℓ ≥ 2, ker g ⊆ ℓA, degree-0 elements of B torsion, deg j(H) > 0",
+      "(c): k algebraic over a finite field, ℓ a prime invertible in k, finite cohomology H^i(X_S, μ_(ℓ^t)), every class Kummer for every root datum",
+      "(e): every algebraically closed k algebraic over a finite field of characteristic p, e > 0, ℓ ≠ p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianSurfaces/Digits.lean (digits, reps, correct, lattice_digits) for (a); HermitianSpec.lean (Sheet.Lattice for (b), Hermitian for (d)); HermitianSurfaces/Lattice.lean (lift_unit, gauge, relative for the representatives trivial along D; pic_prod, lines, lattice for (c)); FunctionFieldBSD/IntersectionTheory/CurveTorsion.lean (torsion_of_degree_zero); FunctionFieldBSD/KummerCohomology/Finite.lean (FiniteCoh, FiniteCoh.of_proper), FunctionFieldBSD/KummerCohomology/Kummer.lean (c1_zero_iff) and FunctionFieldBSD/KummerCohomology/Coord.lean (exp, exp_c1); HermitianSurfaces/Proof.lean (the instance of Hermitian) for (e), its term FunctionFieldBSD/Assembly/TateSurface.lean (Deformation.Hermitian.functionBSD)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:TwistedBundlesAndHermitianPencils §1.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.3",
+      "roadmap:SchemeAndStackFoundations §3.3",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.7",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §2.12",
+      "roadmap:EtaleCohomologyFoundations §F.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "digitLemma_integers",
+       "kind": "computation",
+       "statement": "(a) with A = B = ℤ, C = ℤ/ℓ, g the reduction, j = deg = id and H = 1: m = 1, a_1 = 0, e = 1, c = 1, and ℓ^t·y = x gives x = r·0 + ℓ^t·y."
+      },
+      {
+       "name": "digits_range_to_ell_pow",
+       "kind": "non-example",
+       "statement": "The digits must range up to ℓ^t: with A = ℤ², B = ℤ, C = (ℤ/ℓ)², g the reduction, j the first projection, deg = id and H = (1, 0), the elements of degree 0 are the (0, b), and one may take a_i = L_i = (0, i) for 0 ≤ i < ℓ, e = 1 and c = 1. For x = (ℓ^t·y, x_2) the equation asks Σ_i i·v_i ≡ r⁻¹·x_2 mod ℓ^t, solved by v_1 ≡ r⁻¹·x_2 and the other digits 0; as x_2 varies every residue mod ℓ^t occurs, which digits bounded by a constant N independent of t cannot produce once ℓ^t > ℓ²·N."
+      },
+      {
+       "name": "lattice_t_eq_zero",
+       "kind": "degenerate",
+       "statement": "In (b) the case t = 0 holds trivially: ℤ/1 = 0 and every digit is 0."
+      },
+      {
+       "name": "lattice_at_characteristic_vacuous",
+       "kind": "degenerate",
+       "statement": "At ℓ = char k every sheet has the lattice, with m = 0 and c = 1: there is no root datum of order ℓ^t for t ≥ 1 on Spec k, ℓ^t not being invertible, and the case t = 0 is trivial. The clause is empty there, which is why (d) asks for it only at ℓ ≠ p."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencils",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§3.1",
+    "§4.3"
+   ],
+   "what": "Part I: root data (Convention (iii)), the Kummer sequence at finite level and c₁ (§1.1), the ℓ-adic limit and the kernel of κ (§§1.2–1.3), injectivity of H²(−, 𝔾_m) at the generic point (§3.1), pairs and relative cohomology (§4.3) (4.2, 4.3)"
+  },
+  {
+   "roadmap": "RankGapsOnThickCrosses",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "Convention (ii) (line bundles as invertible sheaves), flags, U_z and D_m (§1.1), flags over a base in degree d, split flags and panels (§1.2) (1.2, 3.1, 4.2)"
+  },
+  {
+   "roadmap": "AlgebraicVectorBundles",
+   "sections": [
+    "§4.1",
+    "§4.2"
+   ],
+   "what": "linear schemes, total spaces and relative Spec (1.1); receives §4.3 on spectral covers, characteristic polynomials and the local isomorphism criterion"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.3",
+    "§0.9a",
+    "§2.22",
+    "§3.3",
+    "§4.11",
+    "§4.13",
+    "§5.9"
+   ],
+   "what": "relative Proj, the hypersurface smoothness certificate, Brauer groups, degrees on curves, modifications, Bertini, the intersection pairing (2.1, 2.2, 4.1–4.3); receives §4.27 (embedding of a blow-up) and §4.28 (connectedness of ample divisors)"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometry",
+   "sections": [
+    "§1.4"
+   ],
+   "what": "relative very ampleness (1.2, 2.1); receives §1.11 on powers and composites of relatively very ample line bundles"
+  },
+  {
+   "roadmap": "StableReduction",
+   "sections": [
+    "§2.5",
+    "§4.1"
+   ],
+   "what": "line bundles, projective morphisms and relative ampleness, with finiteness through an ample pullback (1.2, 2.2); the blow-up of an ideal of finite type, projective with O(1) the ideal of the exceptional divisor (2.1)"
+  },
+  {
+   "roadmap": "ModularCurves",
+   "sections": [
+    "§0.9"
+   ],
+   "what": "flatness of a quasi-finite morphism with Cohen–Macaulay source and regular target; local constancy of the rank of a finite locally free morphism (2.2)"
+  },
+  {
+   "roadmap": "CyclotomicClassGroupsAndStickelberger",
+   "sections": [
+    "§4.3"
+   ],
+   "what": "numerical intersection along a closed subscheme and the projection formula (2.1, 2.2)"
+  },
+  {
+   "roadmap": "NeronModelsAndSemistableAbelianVarietiesPartII",
+   "sections": [
+    "§4.0"
+   ],
+   "what": "intersection numbers on the blow-up of a smooth projective surface at a point: E·E = −1, π^*D·E = 0 (2.1)"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometryPartII",
+   "sections": [
+    "§1.7",
+    "§2.12"
+   ],
+   "what": "Nakai–Moishezon (§1.7(i)) and finite order of numerically trivial line bundles over an algebraic extension of a finite field (§2.12(b)) (4.3)"
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§0.9",
+    "§F.0.4",
+    "§F.3",
+    "§F.10.2"
+   ],
+   "what": "invariance of étale cohomology under universal homeomorphisms, finiteness for proper schemes, the absolute Frobenius acting as the identity (4.2, 4.3); §0.9 for a Check of 4.2"
+  },
+  {
+   "roadmap": "LefschetzPencilsAndVanishingCycles",
+   "sections": [
+    "§2.5"
+   ],
+   "what": "homotopy invariance: H^i(𝔸^m_k, F) = 0 for i > 0 and F constant torsion prime to the characteristic (4.2)"
+  },
+  {
+   "roadmap": "PurityForFlatCohomology",
+   "sections": [
+    "§7.9",
+    "§8.10"
+   ],
+   "what": "the homes of the results Part I §3.1 applies (4.2)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartIII",
+   "what": "Conventions (i)–(ii), 1.1 with the AlgebraicVectorBundles §4.3 addition, 1.2(a) over a base, 2.2(d) positioning, 2.3 projected sheet, 3.1(b)–(e) families, attachment and panel flags, 3.2(d) pencil, 4.3(b) lattice and 4.3(e) endpoint specification, for its geometric deformation statement"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "avb-spectral-covers",
+   "title": "Spectral covers, characteristic polynomials and a local isomorphism criterion",
+   "neededBy": [
+    "1.1"
+   ],
+   "detail": "The section this roadmap adds, §4.3, at the end of Layer 4 (linear schemes and relative Spec): spectral covers, characteristic polynomials and a local isomorphism criterion. Let S be a scheme, L a line bundle on S with total space V(L), the linear scheme of L^∨ (§4.1), and tautological section t, and P = T^d + Σ_(i<d) a_i T^i with a_i ∈ Γ(S, L^(d−i)). - (a) The zero scheme X_P of P(t) in V(L) represents T ↦ {(q, v) : q : T → S, v ∈ Γ(T, q^*L), P(v) = 0}, commutes with base change, and is finite locally free of rank d over S, locally Spec R[T]/(P). - (b) For p : X → S finite locally free of rank d and u ∈ Γ(X, p^*L), the characteristic polynomial P_u of multiplication by u on p_O_X has this form and P_u(u) = 0, which gives an S-morphism X → X_(P_u). - (c) For q : Y → S and q∘ν : X → S finite locally free of the same rank d and u ∈ Γ(Y, q^*L), ν : X → Y is an isomorphism over a neighbourhood of every s ∈ S such that, for some field k′ ⊇ κ(s), X has d points with values in k′ over s at which ν^*u takes d distinct values; the case Y = X_(P_u) with ν the morphism of (b) is included. - Route: (a) the functor of points of V(L) (Tau Ceti TauCeti.AlgebraicGeometry.totalSpaceHomIso) and the power basis of R[T]/(P) (Mathlib AdjoinRoot.powerBasis'); (b) Cayley–Hamilton (Mathlib Matrix.aeval_self_charpoly) in local bases; (c) the Vandermonde determinant (Mathlib Matrix.det_vandermonde), Nakayama's lemma, and the bijectivity of a surjection of locally free modules of the same rank. - Needs: AlgebraicVectorBundles §§4.1 and 4.2; Tau Ceti TauCeti.AlgebraicGeometry.totalSpace, TauCeti.AlgebraicGeometry.totalSpaceHomIso, TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf; Mathlib AdjoinRoot.powerBasis', Matrix.aeval_self_charpoly, Matrix.det_vandermonde. - Checks: over Spec k, X_(T²) = Spec k[T]/(T²), nonreduced; for X = Spec(k × k) and u = (α, β), P_u = (T − α)(T − β); the morphism of Spec k[T]/(T²) to itself given by T ↦ 0 is not an isomorphism and ν^*u takes a single value. - Comparison (of this section, not part of it): for S a curve, X_P is the spectral curve Y_a of EndoscopicTransferAndUnitaryTraceComparison §3.8 for the general linear group, P being the point a of the Hitchin base.",
+   "needs": "AlgebraicVectorBundles has total spaces and relative Spec but no zero scheme of a monic polynomial in the total space of a line bundle, no characteristic polynomial of a section on a finite locally free cover, and no criterion for a morphism of covers of equal rank to be a local isomorphism.",
+   "supplier": "AlgebraicVectorBundles",
+   "section": "Layer 4: linear schemes and relative Spec (new §4.3 at its end)"
+  },
+  {
+   "slug": "ssf-blowup-embedding",
+   "title": "The embedding of a blow-up by generators of its centre",
+   "neededBy": [
+    "2.1"
+   ],
+   "detail": "The section this roadmap adds, §4.27, at the end of Layer 4 (deformations, formal schemes, models and alterations): the embedding of a blow-up by generators of its centre. Let X be a scheme, I a quasi-coherent ideal of finite type, H a line bundle and t_0, …, t_n sections of H generating I·H. The blow-up b : X′ → X of I is a closed subscheme of ℙ^n_X over X on which O(1) restricts to b^*H ⊗ O(−E), E the exceptional divisor. If moreover X is smooth over a field k, of relative dimension m ≥ 1 at a k-rational point whose ideal is I, then X′ is smooth over k of relative dimension m along E, and E is a projective space of dimension m − 1 over k on which O(−E) restricts to O(1). - Route: X′ = Proj_X ⊕_j (I·H)^j ⊗ H^(−j); the surjection from the symmetric algebra on O_X^(n+1) sending the basis to the t_i gives the closed immersion (§0.3) and the restriction of O(1) (StableReduction §4.1, O(1) being the ideal of E twisted by b^*H); at a smooth rational point, local coordinates make the charts of X′ affine spaces over the charts of X. For m = 2 the second sentence is in Tau Ceti (AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp_of_closedPoint, AlgebraicGeometry.Scheme.IdealSheafData.exists_blowupExceptionalIsoProjectiveLine_of_closedPoint). - Needs: §§0.3 and 4.11; StableReduction §4.1; Tau Ceti AlgebraicGeometry.Scheme.IdealSheafData.isProjective_blowupToBase. - Checks: for X = 𝔸²_k, I the ideal of the origin, H = O and t = (x, y), X′ ⊂ ℙ¹ × 𝔸² is {x·T_1 = y·T_0} and O(1) restricts to O(−E); for ℙ²_k blown up at a point with H = O(1) and the two linear forms through it, O(1) restricts to p^*O(1) ⊗ O(−E), the pencil of lines through the point.",
+   "needs": "SchemeAndStackFoundations has blow-ups and relative Proj but not the closed immersion of a blow-up into ℙ^n_X given by sections t_0, …, t_n generating I·H, with O(1) restricting to b^*H ⊗ O(−E), nor the smoothness of a point blow-up in every dimension.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 4: deformations, formal schemes, models and alterations (new §4.27 at its end, after §4.26 of ResolutionInPositiveCharacteristic)"
+  },
+  {
+   "slug": "ssf-ample-divisor-connected",
+   "title": "Connectedness of zero schemes of regular sections of ample line bundles",
+   "neededBy": [
+    "2.2"
+   ],
+   "detail": "The section this roadmap adds, §4.28, at the end of Layer 4: connectedness of zero schemes of regular sections of ample line bundles. - (a) Let k be a field, X a connected proper k-scheme, L an ample line bundle on X and s a section of L that is a nonzerodivisor in every local ring, and suppose depth O_(X,x) ≥ 2 at every closed point x of X. Then the zero scheme of s is connected (StacksVarieties Lemma 0FD9, resting on the Enriques–Severi–Zariski vanishing of Lemma 0FD8). - (b) For X projective, geometrically normal and geometrically connected over a field, of dimension at least 2, an ample line bundle L and a section s of L that is a nonzerodivisor in every local ring, the zero scheme of s is geometrically connected. - Route: (b) from (a) over an algebraic closure: X_k̄ is normal and connected, hence integral, of dimension at least 2 at every closed point, so of depth at least 2 there by Serre's condition S₂, and s stays regular after the flat base change. - Needs: §§4.13 and 5.9 (ampleness and Serre vanishing on projective schemes), and the references above. - Checks: for X = ℙ²_k ⊔ ℙ²_k and s = x on both copies, the zero scheme is two disjoint lines, X being disconnected; for X a smooth projective curve (depth 1 at closed points) and s a section of an ample line bundle of degree 2 with two simple zeros, the zero scheme is two points. - Comparison (of this section, not part of it): the formal library's class Bertini asks X smooth.",
+   "needs": "SchemeAndStackFoundations has Bertini smoothness but not the connectedness of the zero scheme of a regular section of an ample line bundle on a connected proper scheme of depth at least 2 at closed points.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 4: deformations, formal schemes, models and alterations (new §4.28 at its end, after §4.27)"
+  },
+  {
+   "slug": "amag-very-ample-composites",
+   "title": "Powers and composites of relatively very ample line bundles",
+   "neededBy": [
+    "2.1"
+   ],
+   "detail": "The section this roadmap adds, §1.11, at the end of Layer 1 (projective parameter spaces): powers and composites of relatively very ample line bundles. Let f : X → Y and g : Y → Z be morphisms, I and J finite sets, a : X → ℙ^I with (f, a) : X → Y × ℙ^I an immersion and b : Y → ℙ^J with (g, b) : Y → Z × ℙ^J an immersion, L = a^*O(1), N = b^*O(1) and n ≥ 1. Let v be the n-th Veronese embedding of ℙ^I and σ the Segre embedding of ℙ^I × ℙ^J, closed immersions into projective spaces pulling O(1) back to O(n) and to the tensor product of the two O(1). Then (f, v∘a) is an immersion of X into the product of Y with a projective space and (v∘a)^*O(1) ≅ L^n, and (g∘f, σ∘(a, b∘f)) is an immersion of X into the product of Z with a projective space and (σ∘(a, b∘f))^*O(1) ≅ L ⊗ f^*N. So L^n is very ample relative to f and L ⊗ f^*N is very ample relative to g∘f, each by an immersion into a trivial projective bundle of finite rank. - Route: (f, v∘a) = (id_Y × v)∘(f, a), and (g∘f, a, b∘f) is the composite of (f, a) with (g, b) × id, followed by id_Z × σ; composites and base changes of immersions are immersions (Mathlib AlgebraicGeometry.IsImmersion), as in StacksMorphisms Lemma 44.7 (tag 01WE, p. 103) for closed immersions. - Needs: §1.4; Mathlib AlgebraicGeometry.IsImmersion; Tau Ceti TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle. - Checks: for X = Y = ℙ¹_k, f the identity and a the identity, n = 2 gives the conic embedding of ℙ¹_k in ℙ²_k with O(2); for the blow-up p : R → ℙ²_k of a point, L = p^*O(1) ⊗ O(−E) very ample relative to p and N = O(1) very ample on ℙ²_k, L ⊗ p^*N = p^*O(2) ⊗ O(−E) is very ample, of square 4 − 1 = 3.",
+   "needs": "AlgebraicModuliForArithmeticGeometry §1.4 defines relative very ampleness but states neither that L^n stays very ample relative to f nor that L ⊗ f^*N is very ample relative to g∘f when N is very ample relative to g.",
+   "supplier": "AlgebraicModuliForArithmeticGeometry",
+   "section": "Layer 1: projective parameter spaces (new §1.11 at its end, after §§1.8–1.10 of RankGapsOnThickCrosses)"
+  }
+ ]
+}
