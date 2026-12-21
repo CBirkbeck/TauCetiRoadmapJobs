@@ -4,7 +4,7 @@ roadmap = "PlanarPricesInPositiveCharacteristic"
 [[source]]
 id = "OAI26lib"
 locator_scheme = "section"
-locator = "lean/OAI at commit 25d68c0: AlgebraicGeometry/FunctionFieldBSD/SpectralPrices (Spec.lean, Existence.lean, NonTree.lean, Exact.lean, NoPatch.lean); NumberTheory/Transcendence/Tensor/Diagonal (Flavor.lean, Near.lean, Soup.lean, Host.lean, SoupFast.lean, GrammarKnit.lean, GrammarSpec.lean, PatchSpec.lean, Final.lean, PatchFinish.lean); NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean; NumberTheory/Transcendence/Schanuel/Cube/Geodesic.lean; consumer AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Shear.lean; module paths and declarations per README section"
+locator = "lean/OAI at commit 25d68c0, .lean files: AlgebraicGeometry/FunctionFieldBSD/SpectralPrices (Spec, Existence, NonTree, Exact, NoPatch); NumberTheory/Transcendence/Tensor/Diagonal (Flavor, Near, Soup, Host, SoupFast, GrammarKnit, GrammarSpec, PatchSpec, Final, PatchFinish; Map, Disk, DiskSpec, DiskRouting, DiskPanel, SeparatorSpec, SeparatorTree, SeparatorGraded, SeparatorNumeric, SeparatorConstruction, MesoSpec, SeparatorMeso; PatchInitial, PatchPolygon, PatchCut, PatchDecoder, PatchUncross, PatchStraighten; HostSimulate, GrammarStep, PhaseA, PhaseBOutput); NumberTheory/Transcendence/Schanuel/TensorPrice/Basic; NumberTheory/Transcendence/Schanuel/Cube/Geodesic; consumer AlgebraicGeometry/FunctionFieldBSD/RankTests/Rectangles/Shear; module paths and declarations per README section"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean"
 fetched_at = "2026-12-20T22:38:45Z"
@@ -12,11 +12,11 @@ sha256 = "686d4a592699a9607ec46bc7b166928d07f701fe633ba3c175e4ad2539ed2a82"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
-cited_for = ["1.1", "1.2", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3", "4.1", "4.2", "4.3", "6.3"]
+cited_for = ["1.1", "1.2", "2.1", "2.2", "2.3", "2.4", "2.5", "3.1", "3.2", "3.3", "4.1", "4.2", "4.3", "6.1"]
 authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
 year = 2026
-version_note = "Machine-written Lean 4 development, unrefereed, read as text only (nothing built): repository openai/math at commit 25d68c0 (2026-12-20), lean/LICENSE Apache-2.0. Fetched file: AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean; the other modules cited were read through the sources service at the same commit as raw files (Spec, NonTree, Exact, NoPatch, Diagonal/Flavor, Near, Soup, Host, SoupFast, GrammarKnit, GrammarSpec, PatchSpec, Final, Schanuel/TensorPrice/Basic, Schanuel/Cube/Geodesic, RankTests/Rectangles/Shear); TensorPrice/Labels.lean and TensorPrice/Mask.lean were refused by the service as unrecognised files and are not cited. The README cites modules by file and declaration name, not by line. Its short entries (ShortEntry, Basic.lean) hold for every element when the field is not a number field, as in ArithmeticTensorPricesPartII 8.4."
+version_note = "Machine-written Lean 4 development, unrefereed, read as text only (nothing built): repository openai/math at commit 25d68c0 (2026-12-20), lean/LICENSE Apache-2.0. Fetched file: AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean; every other module named in the locator was read through the sources service at the same commit as a raw file; TensorPrice/Labels.lean and TensorPrice/Mask.lean were refused by the service as unrecognised files and are not cited. The README cites modules by file and declaration name, not by line. Its short entries (ShortEntry, Basic.lean) hold for every element when the field is not a number field, as in ArithmeticTensorPricesPartII 8.4."
 
 [[source]]
 id = "OAI26TCD"
@@ -29,17 +29,17 @@ sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
-cited_for = ["6.1", "6.3"]
+cited_for = ["6.1"]
 authors = "OpenAI"
 title = "The Tate conjecture for divisors in positive characteristic"
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
-version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers are the PDF positions. Theorem 2.20 is stated over k = the algebraic closure of F_p (build/main.tex line 1270; the overline is lost in the text extraction). The labels of build/main.tex are not the printed statement numbers; cite the printed numbers. Compared with in the Scope and ownership paragraph on the manuscripts; the form (P′)_p of 6.1 is stated after it."
+version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers are the PDF positions. Theorem 2.20 is stated over k = the algebraic closure of F_p (the overline is lost in the text extraction; the TeX source shows it). The labels of build/main.tex are not the printed statement numbers; cite the printed numbers. Compared with in the Scope and ownership paragraph on the manuscripts; the form (P′)_p of 6.1 is stated after it."
 
 [[source]]
 id = "OAI26"
 locator_scheme = "theorem"
-locator = "Theorem 1.1 (p. 2); Theorem 1.2 (p. 3); Section 2.2, definition of a spectral space (p. 8)"
+locator = "Theorem 1.1 (p. 2); Theorem 1.2 (p. 3); Section 2.2, definition of a spectral space (p. 8); Proposition 3.3 (p. 14); Corollary 3.4 (p. 15); Theorem 5.3 (p. 25)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
 fetched_at = "2026-12-20T22:39:30Z"
@@ -47,9 +47,9 @@ sha256 = "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-20"
-cited_for = ["6.1", "6.4"]
+cited_for = ["5.1", "5.2"]
 authors = "OpenAI"
 title = "Euclidean geometry in the asymptotic spectrum of tensors"
 year = 2026
 venue = "OpenAI Math Release preprint, November 24, 2026 edition (not peer reviewed)"
-version_note = "paper.pdf at commit 25d68c0 of openai/math (folder preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026), Apache-2.0; the same file as at the earlier fetch for ArithmeticTensorPricesPartII (same sha256). Printed page numbers are the running-head numbers. Theorem 1.1 claims Euclidean prices over every field on every real Hilbert space; Theorem 1.2 claims spectral flats of every dimension over every field, by a route other than this roadmap's. Compared with in the Scope and ownership paragraph on the manuscripts (against 6.1 and 6.4) only; no statement rests on the manuscript."
+version_note = "paper.pdf at commit 25d68c0 of openai/math (folder preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026), Apache-2.0; the same file as at the earlier fetch for ArithmeticTensorPricesPartII (same sha256). Printed page numbers are the running-head numbers. Theorem 1.1 claims Euclidean prices over every field on every real Hilbert space; Theorem 1.2 claims spectral flats of every dimension over every field, by a route other than this roadmap's. Compared with at 5.1 (Proposition 3.3 and Corollary 3.4, joint convexity of placement in a spectral space) and 5.2 (Theorem 5.3, the shared label on a Euclidean space in a spectral space, with the mean width W, which is V1), and in the Scope and ownership paragraph on the manuscripts (against 5.1, 5.2, 6.1 and 6.4) only; no statement rests on the manuscript."
