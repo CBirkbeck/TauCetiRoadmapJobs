@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CertifiedModularFunctionComputation~35",
+  "head": "b018e2a5916ae3fe08cc3848c68725a48cc95811",
+  "pr": 6929,
+  "folder": "CertifiedModularFunctionComputation",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 43 changed lines since df213dd. Checked the three rewritten source paragraphs of section 4.7 and the two bibliography entries; read Manschot-Moore arXiv:0712.0573v2 Appendix A.1 (A.1)-(A.5) and Whalen arXiv:1406.0571v2 Definition 1, Corollary 2, Theorem 8 at their locators (all hold; the locators main gave are correct); recomputed the Bessel and zeta-split bounds of 4.7; resolved the roadmap citations of 4.7; record of main's README intact (no layer or item removed); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; fingerprint kind for 4.7 raised as a small correction; one scanner hit on 'catalogue' set aside as a false positive.",
+  "text": "19dc6f20d05b6469",
+  "supplier_gaps": "add"
+ }
+}
