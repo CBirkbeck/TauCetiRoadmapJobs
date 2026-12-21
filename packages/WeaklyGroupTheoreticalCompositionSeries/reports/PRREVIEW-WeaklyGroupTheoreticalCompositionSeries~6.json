@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeaklyGroupTheoreticalCompositionSeries~6",
+  "head": "aa399ccd21f8f69445edd939f9583d2698051032",
+  "pr": 6976,
+  "folder": "WeaklyGroupTheoreticalCompositionSeries",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Previous R01 and R02 repaired. Sample: all sixteen sections read against Natale (arXiv v2), ENO, GN, GNN, HopfJH, GT-Hopf and EGNO at their locators; 0.6 formulas compared with GT-Hopf (3.1)-(3.12). Pinned declarations opened (FiniteHopfModuleCat monoidal/rigid, antipode_bijective, GroupCompositionSeries API). 31 supplier citations resolved on main and at the two open heads. Dependency check 0 problems; section check 0 findings at the head, CYCLE 0.3 -> 0.4 -> 0.3 on a copy listing the unlisted need of 0.4 (R01); citation-sign check clean; Suggested.lean elaborates with no warning. All automatic checks passed; none set aside.",
+  "text": "4bb5eb9a1e08ac83",
+  "supplier_gaps": "add"
+ }
+}
