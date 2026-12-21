@@ -60,7 +60,9 @@ Mathlib's `CategoryTheory.Sheaf.H` on the small étale site.
 
 (ii) *Line bundles and twists.* Line bundles are invertible sheaves. Relations such as `T^*x = x^r`
 between sections of line bundles are asserted through specified isomorphisms of line bundles, as in
-§1.3. `H^t` is the `t`-th tensor power of `H` and `M(t) = M ⊗ H^t`. `H^t` also denotes the neutral
+§1.3. §1.5 presents line bundles and their sections by families of germs, in which these relations
+are equalities of families, and compares the two presentations. `H^t` is the `t`-th tensor power of
+`H` and `M(t) = M ⊗ H^t`. `H^t` also denotes the neutral
 rank-one class of `H^t` (§2.4).
 
 (iii) *Étale direct images along integral maps.* "(EB)" names the following package of facts,
@@ -143,6 +145,7 @@ API:
 
 Locator: OAI26lib, SurfaceFlags/Basic.lean (BFlag, BFlag.z, BFlag.axis, BFlag.pull) and
 SurfaceFlags/Spec.lean (BFlag.D, BFlag.K, BFlag.generatesD).
+Status: definition.
 *Needs:* nothing beyond Mathlib's schemes and Tau Ceti's invertible sheaves
 (`TauCeti.AlgebraicGeometry.InvertibleSheaf`).
 
@@ -186,6 +189,7 @@ API:
 Locator: OAI26lib, SurfaceFlags/Spec.lean (BFlag.onLine, BFlag.Over, BFlag.Split, BFlag.Surface,
 Panel) and SurfaceFlags/Point.lean (BFlag.Mark, Split.σ, Split.point). The manuscript's
 configuration is OAI26TCD Definition 3.5 (p. 19).
+Status: definitions.
 *Needs:* 1.1; Mathlib `AlgebraicGeometry.Flat`, `AlgebraicGeometry.IsFinite`; Tau Ceti
 `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`.
 
@@ -277,6 +281,7 @@ API:
 
 Locator: OAI26lib, SurfaceFlags/Board.lean (Panel.Tilt, Tilt.Over, Tilt.Contractive, Tilt.onD,
 Board).
+Status: definitions.
 *Needs:* 1.2; Mathlib `AlgebraicGeometry.Scheme.Hom.finrank`,
 `AlgebraicGeometry.UniversallyInjective`.
 
@@ -324,8 +329,94 @@ Route.
   whole flag has no model over a finite field, while the data of (ii) do.
 
 Locator: OAI26lib, SurfaceFlags/Frobenius.lean (absTilt, high_tilt, high_board).
+Status: T2; proved in OAI26lib, in its presentation (§1.5), for a panel with `π` smooth: the tilt of
+(i) by absTilt, and (ii) by high_tilt and high_board.
 *Needs:* 1.3; SchemeAndStackFoundations §§0.9 and 0.29; SchemeAndStackFoundations Layer 0 (its
 section on Frobenius on line bundles and thickenings).
+
+### 1.5 Presentation by families of germs
+
+Let `Π_X` be the sheaf of rings `U ↦ ∏_{p ∈ U} O_{X,p}`. Its sections are *families of germs*
+`s = (s(p))_p`, with no compatibility between points; it is the term
+`G⁰(O_X) = ∏_p (i_p)_* O_{X,p}` of the Godement resolution (SchemeAndStackFoundations §2.5), and a
+function gives the family of its germs. A *germ line bundle* is an `O_X`-submodule `L ⊆ Π_X` that
+near every point is `u·O_X` for a family `u` of units; its sections are the families lying in `L`.
+Products, powers and inverses of germ line bundles are formed by multiplying families. Pull-back
+along `f : Y → X` sends a family `s` to `f^♮s = (f^#_q(s(f(q))))_q`, where
+`f^#_q : O_{X,f(q)} → O_{Y,q}` is the local map, and a germ line bundle `L` to the germ line bundle
+`f^♮L` that is `(f^♮u)·O_Y` where `L` is `u·O_X`.
+
+A *normalised flag* on `X` consists of germ line bundles `H_x`, `H`, families `x` in `H_x` and `y`,
+`w` in `H`, and families `m_{b,i}` (`b ∈ {Y, W}`, `i ∈ ℕ`) such that, with `z = y + w`:
+
+- near every point `p` at which `z(p)` is a unit, `m_{b,i}` lies in `H·H_x^{−1}`;
+- at every point `p`: `z(p) = 1` if `z(p)` is a unit; otherwise `y(p) = 1` if `y(p)` is a unit;
+  otherwise `x(p) = 1`.
+
+The last condition makes `x`, `y`, `w` have no common zero: where neither `z(p)` nor `y(p)` is a
+unit, neither is `w(p) = z(p) − y(p)`, and `x(p) = 1`. For a normalised flag with `H_x = H`, a
+*tilt of scale `r` in families* is an endomorphism `T` of `X` with `r > 0` such that:
+
+- `T^♮x = x^r`, `T^♮y = y^r`, `T^♮w = w^r` and `T^♮z = z^r` as families, and `T^♮H = H^r`;
+- `T` is finite, flat, surjective and universally injective, of rank `r²` at every point, and
+  fixes the marked points when the flag is that of a panel.
+
+Prove:
+
+- (i) *Flags.* A germ line bundle is an invertible sheaf. Every embedding of an invertible sheaf
+  `M` into `Π_X` as a germ line bundle is `s ↦ (s_p/e_p)_p` for generators `e_p` of the stalks
+  `M_p`, and every choice of generators gives one. Forgetting the embeddings, and restricting the
+  marks to `U_z`, sends a normalised flag to a flag (§1.1). Every flag arises so, up to
+  isomorphisms of `H_x` and `H` carrying `x`, `y`, `w` and the marks to the data of the flag: for
+  `H` take `e_p = z_p` where `z_p` generates `H_p`, else `e_p = y_p` where `y_p` does, else any
+  generator; for `H_x` take `x_p` where neither `z_p` nor `y_p` generates `H_p`, else any
+  generator; and extend the marks by `0` off `U_z`. When `H_x = H` these frames are determined at
+  every point, so the normalised presentation is unique up to the values of the marks off `U_z`.
+- (ii) *Pull-backs.* For `f : Y → X`, `f^♮` of a normalised flag is a normalised flag, whose flag
+  is the pull-back of §1.1 through the isomorphisms `f^*L ≅ f^♮L`, `f^*s ↦ f^♮s`.
+- (iii) *Tilts.* For a flag with `H_x = H`, the tilts in families of its normalised presentation
+  are the tilts `(T, φ_x, φ)` of the flag (§1.3) with `φ_x = φ`, the isomorphism being
+  `T^*H ≅ T^♮H = H^r ≅ H^{⊗r}`. The tilts of §1.4 on such a flag have `φ_x = φ` (the canonical
+  isomorphisms, or their base changes), so they are tilts in families; for the absolute Frobenius
+  `F^♮s = s^{p^e}` for every family `s`.
+
+Route.
+
+- (i) Near every point `M ≅ u·O_X`, and dividing by `u` makes the stalk maps of an embedding
+  isomorphisms `M_p ≅ O_{X,p}`. The chosen frames give `z(p) = 1`, `y(p) = 1` and `x(p) = 1` where
+  required, since `x_p` generates `H_{x,p}` where `y`, `w` and `z` vanish at `p`.
+- (ii) A local homomorphism sends units to units and non-units to non-units, so the three
+  conditions and the condition on the marks pass to `f^♮`.
+- (iii) Let `e` be the frames of (i). Since `T^#_p` is local and `φ(T^*z) = z^r`,
+  `φ(T^*y) = y^r`, the point `T(p)` lies in `U_z`, in `U_y` or in neither exactly when `p` does.
+  Put `ε_p = φ(T^*e_{T(p)})/e_p^r`, a unit of `O_{X,p}`. For a section `s`, `φ(T^*s) = s^r` at `p`
+  reads `T^#_p(s(T(p)))·ε_p = s(p)^r`, and the family equation reads `T^#_p(s(T(p))) = s(p)^r`.
+  The equation for the frame itself (`z`, `y` or, with `φ_x = φ`, `x`) gives `ε_p = 1`, so the two
+  sets of equations agree, and `φ` is the identity in the frames, which is `T^♮H = H^r`.
+  Conversely, the equalities in families define `φ_x = φ`. The absolute Frobenius is the identity
+  on points and the `p^e`-th power on every local ring.
+
+**Checks.**
+
+- *Normalising is a choice of frames.* On `X = Spec ℚ` with `H_x = H = O`, `x = y = w = 1` and all
+  marks 0, the trivial frame gives `z = 2`, a unit other than 1, and is not normalised. The
+  normalised presentation takes the frame `z` at the point: its families are `x = y = w = 1/2` and
+  `z = 1`.
+- *Tilts in families need `φ_x = φ`.* On `𝔸² = Spec 𝔽₃[t, v]` with `H_x = H = O`, `x = t`,
+  `y = 1`, `w = 0` and all marks 0, the endomorphism `T` with `t ↦ 2t³`, `v ↦ v³` (the absolute
+  Frobenius composed with the automorphism `t ↦ 2t`, `v ↦ v`) is finite, flat, surjective and
+  universally injective of rank `9 = 3²`. With `φ = id` and `φ_x = 2·id` it is a tilt of scale 3:
+  `2·2t³ = t³` in `𝔽₃`. The normalised presentation has the frame `z = 1` everywhere, with
+  families `x = t`, `y = z = 1`, `w = 0`, and `T^♮x = 2t³ ≠ t³ = x³`. So `T` is no tilt in
+  families, as (iii) says for `φ_x ≠ φ`.
+
+Locator: OAI26lib, SurfaceFlags/Basic.lean (BFlag, with its normalisation fields and BFlag.pull)
+and SurfaceFlags/Board.lean (Panel.Tilt, whose conditions are equalities of families); the families
+of germs and their line bundles (the types X.Raw and X.Line of the fields of BFlag) are in
+NumberTheory/Transcendence/Geo under lean/OAI.
+Status: definitions, in OAI26lib's presentation; (i)–(iii) are written here, and the tilts of
+OAI26lib for §1.4 (absTilt, high_tilt) are tilts in families.
+*Needs:* 1.1; 1.2; 1.3; 1.4; SchemeAndStackFoundations §2.5.
 
 ### Examples
 
@@ -338,7 +429,8 @@ section on Frobenius on line bundles and thickenings).
 ### Dependencies
 
 §1.1 needs nothing beyond the libraries; §1.2 needs §1.1; §1.3 needs §1.2; §1.4 needs §1.3 and
-SchemeAndStackFoundations §§0.9, 0.29 and 0.34.
+SchemeAndStackFoundations §§0.9, 0.29 and 0.34; §1.5 needs §§1.1–1.4 and SchemeAndStackFoundations
+§2.5.
 
 ## Layer 2: The cochain model of gerbes and twisted bundles
 
@@ -379,6 +471,7 @@ API:
   `d₁₂d₁ = d₀₁d₀`, which fails in the Čech picture.
 
 Locator: OAI26lib, Gerbes/Rings.lean (R0, R1, R2, v0, v1, e01, e02, e12).
+Status: definitions.
 *Needs:* SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale
 site).
 
@@ -409,6 +502,7 @@ Prove:
 
 Locator: OAI26lib, Gerbes/Gerb.lean (TL, TL.curv, IsGerb, Gerb) and Gerbes/GenericLine.lean
 (Gerb.GenericLine).
+Status: definitions.
 *Needs:* 2.1; SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale
 site).
 
@@ -457,6 +551,10 @@ the section condition for `A^∨ ⊗ B`.
 Locator: OAI26lib, Gerbes/TB.lean (TB, TB.Charge, TB.Neutral, TB.Hom, TB.Iso, TB.sec),
 Gerbes/Model.lean (TB.Neutral.vb, TB.Neutral.rank), Gerbes/Tensor.lean (TB.tensor, morphisms as
 sections of the tensor with the dual) and Gerbes/Neutral.lean (TB.Neutral.local_frame).
+Status: T2; proved in OAI26lib, in its presentation, at the declarations named. The compatibility of
+(i) with duals is derived here, from (ii) and the compatibility with tensor products, and is no
+declaration there; the realisation of every vector bundle of constant rank is argued here by the
+route above.
 *Needs:* 2.2; SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale
 site); Mathlib `Matrix`, `Matrix.kronecker`.
 
@@ -476,6 +574,7 @@ are properties of classes. Pull-back is a monoid map. `H^t` denotes the neutral 
   class of index `I` is `#I`.
 
 Locator: OAI26lib, Gerbes/Classes.lean (TC, TC.rank, TC.Charge).
+Status: definitions.
 *Needs:* 2.3.
 
 ### 2.5 Direct images of classes
@@ -510,6 +609,9 @@ stalk formula and the matrix identities, and the neutral case is the sheaf direc
 
 Locator: OAI26lib, Gerbes/ClassDirect.lean (Hom.TCFinite, TC.Direct, Hom.tcPush),
 Gerbes/ClassPush.lean and UniformRankGap/TiltPush.lean (rank_tcPush).
+Status: T2; proved in OAI26lib, in its presentation and with the facts of Convention (iii) as a
+class hypothesis, by the composition, base change, projection, charge and rank lemmas of
+Gerbes/ClassPush.lean.
 *Needs:* 2.4; SchemeAndStackFoundations Layer 0 (its section on direct images along finite locally
 free morphisms); SchemeAndStackFoundations Layer 2 (its section on étale direct images along
 integral morphisms).
@@ -547,6 +649,7 @@ API:
 Locator: OAI26lib, Gerbes/ClassMeasures.lean (TC.Bound, TC.h, TC.euler), Gerbes/ClassFrame.lean
 (TC.Ready, TC.Subframe, eventually_ready, Ready.subframe, Subframe.mul) and
 CoherentSheaves/Bound.lean (ModSh.Regular, ModSh.HasBound).
+Status: definitions.
 *Needs:* 2.4; AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample
 line bundle).
 
@@ -647,6 +750,11 @@ Locator: OAI26lib, Gerbes/AbsClass.lean (Gerb.HasClass, exists_hasClass, HasClas
 zero_iff), for the case of a scheme carrying a primitive `n`-th root of unity; LIE08 Definitions
 2.2.1.6 and 3.1.1.1, Remark 3.1.1.2 and Lemma 3.1.1.12, and for the direct images of (ii) the
 proofs of Lemma 3.1.3.5 and Proposition 4.1.1.1.
+Status: outline. OAI26lib has no counterpart of the gerbe `𝒢_g` or of (ii). On a scheme carrying a
+primitive `n`-th root of unity, the AbsClass declarations prove, for OAI26lib's own relation between
+cochains `g` with `g^n = 1` and classes in `H²(X, ℤ/n)`, the assertions of (i) on classes
+(exists_class, exists_hasClass, HasClass.zero_iff) and the criterion of (iii) for such `g`
+(HasClass.br_zero_iff); that this relation gives the class of `𝒢_g` is part of (i).
 *Needs:* 2.3; 2.5; AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and 4.20;
 HeightsRationalPointsAndObstructions §2.6a; HeightsRationalPointsAndObstructions Layer 2 (its
 section on direct images of twisted modules); SchemeAndStackFoundations §§2.3 and 2.15;
@@ -725,6 +833,9 @@ tlMap_root_inj, gerbMap_root_inj, lift_curv), Gerbes/LiftGerb.lean, UniformRankG
 (Level, Level.Bad), UniformRankGap/LevelPush.lean (Transport, Transport.bad, exists_transport,
 g_thick, c_thick) and UniformRankGap/Approx.lean (Level.Weight). The manuscript's form is OAI26TCD
 Definitions 3.2–3.4 (p. 19) and Section 3.5.1 (p. 22).
+Status: T2; proved in OAI26lib, in its presentation and with the facts of Convention (iii) as a
+class hypothesis, at the declarations named. For (ii) OAI26lib states the existence of `L′`; its
+proof keeps `N`.
 *Needs:* 2.2; 2.3; 2.4; 2.6; 1.3; SchemeAndStackFoundations Layer 2 (its section on étale direct
 images along integral morphisms); EtaleCohomologyFoundations §F.0.4.
 
@@ -761,6 +872,7 @@ charge `g^{Σ_j scale(j)·a(j)} = 1`.
 Locator: OAI26lib, ThickenedCross/Warp.lean (Surf.Warp, Warp.scale, Warp.weight),
 ThickenedCross/Warps.lean (Warp.pair, Warp.full) and UniformRankGap/Approx.lean (loom,
 neutral_loom, Batch).
+Status: definitions; the statement on balanced looms is T1 (OAI26lib, neutral_loom).
 *Needs:* 2.8.
 
 ### 2.10 Change of point system
@@ -793,6 +905,7 @@ twisted line.
   `H²(k, 𝔾_m) ≅ Br(k)` (§2.7(iii)), the same as for `P(X)`.
 
 Locator: OAI26lib, Gerbes/Rings.lean (the large rings over all geometric points).
+Status: outline, written here; OAI26lib uses the large rings only.
 *Needs:* 2.3; 2.7; SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small
 étale site); Tau Ceti `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint`.
 
@@ -855,6 +968,7 @@ uses the push rule on the vector bundle of `A`, which is that of `f_*A` (§2.5).
 Locator: OAI26lib, Gerbes/ClassBound.lean (Neutral.eventually_bound, eventually_prod_bound,
 bound_nil). The manuscript's size rules are OAI26TCD Definition 4.1
 (p. 22) and Lemma 4.2 (p. 23).
+Status: applied from AlgebraicModuliForArithmeticGeometry §1.8.
 *Needs:* 2.5; 2.6; AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an
 ample line bundle).
 
@@ -897,6 +1011,8 @@ push rule (§3.1(iii), with `r = 1`).
 Locator: OAI26lib, Gerbes/ClassTrade.lean (TC.Trade, Trade.mul, Trade.prod) and
 Gerbes/ClassSlab.lean. The manuscript's proof of OAI26TCD Lemma 5.3 (p. 26) uses the same
 diagonal filtration.
+Status: definitions, and the radicial trade T2, proved in OAI26lib (trade_radicial), in its
+presentation and with the facts of Convention (iii) as a class hypothesis.
 *Needs:* 2.5; 3.1; SchemeAndStackFoundations Layer 0 (its section on the diagonal of a universally
 injective morphism); SchemeAndStackFoundations Layer 2 (its section on divisor sequences).
 
@@ -962,6 +1078,9 @@ Locator: OAI26lib, UniformRankGap/Motion.lean (residual, Motion, bonus, Compress
 UniformRankGap/MotionBasic.lean (Sync.balance, rank_residual, neutral_bonus, motion_anchored),
 UniformRankGap/MotionCompression.lean, UniformRankGap/ShoreCompress.lean and
 UniformRankGap/Approx.lean (Transport.motion).
+Status: definitions, and (i)–(v) T2, proved in OAI26lib, in its presentation and with the facts of
+Convention (iii) as a class hypothesis, at the declarations named, with Motion.euler for (i),
+eventually_compress for (ii) and eventually_compress_shore for (iii).
 *Needs:* 1.3; 2.8; 2.9; 3.1; 3.2.
 
 ### Examples
@@ -1004,6 +1123,7 @@ such that the row `⊗_{j ∈ J} E_{f(j)}` has class `F_f|_{D_h}` for every `f`.
   has a weight for `L` and is therefore calm (§2.8(i)).
 
 Locator: OAI26lib, UniformRankGap/Approx.lean (Approx) and UniformRankGap/Master.lean.
+Status: definition.
 *Needs:* 1.3; 2.8; 2.9; SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles
 and thickenings).
 
@@ -1043,6 +1163,8 @@ Route ((EB) used).
 Locator: OAI26lib, UniformRankGap/Approx.lean (finite_pool, Approx) and UniformRankGap/Master.lean;
 HermitianEndpoint/Frob.lean (frobD). The manuscript's counterpart is OAI26TCD Lemma 5.3 (p. 26),
 which rests on its Lemmas 4.2–4.4 (pp. 23–24).
+Status: T2; proved in OAI26lib, in its presentation and with the facts of Convention (iii) as a
+class hypothesis, by eventually_approx (UniformRankGap/Approx.lean).
 *Needs:* 4.1; 1.4; 2.8; 3.1; 3.3; SchemeAndStackFoundations Layer 0 (its section on Frobenius on
 line bundles and thickenings).
 
@@ -1119,6 +1241,8 @@ Route.
 Locator: OAI26lib, BrauerRestriction/RankOne.lean (Slab.Threshold, Slab.RankOne) and
 BrauerRestriction/RankOneProof.lean. The manuscript's counterpart is OAI26TCD Lemma 5.5 (p. 28),
 whose obstruction is the order of a Brauer class.
+Status: T2; proved in OAI26lib, in its presentation, by the instance of the class Slab.RankOne in
+BrauerRestriction/RankOneProof.lean.
 *Needs:* 2.2; 2.3; 2.6; AlgebraicModuliForArithmeticGeometry Layer 1 (its sections on regularity for
 an ample line bundle and on negative vanishing); SchemeAndStackFoundations Layer 2 (its section on
 divisor sequences); Mathlib `Matrix.rank`; Tau Ceti
@@ -1151,6 +1275,8 @@ constant of negative vanishing on `D`, and `n ≥ max(1, 2b + C, b + c)`.
 
 Locator: OAI26lib, UniformRankGap/Barrier.lean. The manuscript's counterpart is OAI26TCD Lemma 5.5
 (p. 28).
+Status: T1 given §5.1; proved in OAI26lib by barrier, which takes §5.1 as the class Slab.RankOne,
+supplied by the instance of §5.1.
 *Needs:* 5.1; 1.3; 2.8; 3.1; AlgebraicModuliForArithmeticGeometry Layer 1 (its section on negative
 vanishing); SchemeAndStackFoundations Layer 2 (its section on divisor sequences).
 
@@ -1203,6 +1329,7 @@ A *reservoir with data `(b, T, ρ)`* is a vector bundle `E` on `X` such that:
 
 Locator: OAI26lib, UniformRankGap/Reservoir.lean (pool, Reservoir), UniformRankGap/EvalComplete.lean
 (EvalComplete) and UniformRankGap/EvalEventual.lean (EvalSplit).
+Status: definitions.
 *Needs:* 1.3; 2.6.
 
 ### 6.2 Split evaluation and the supply
@@ -1253,6 +1380,8 @@ Locator: OAI26lib, UniformRankGap/EvalEventual.lean (VB.eventually_evalSplit),
 UniformRankGap/EvalComplete.lean (EvalComplete.of_probes,
 fwd_of_probes) and UniformRankGap/Supply.lean. The manuscript's counterpart is OAI26TCD Lemma 5.4
 (p. 27): a reference bundle with fibrewise injective evaluation.
+Status: T2; proved in OAI26lib, in its presentation, in the files named, (i) by
+VB.eventually_evalSplit and (iii) by supply.
 *Needs:* 6.1; 3.1; AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an
 ample line bundle); SchemeAndStackFoundations §2.6; SchemeAndStackFoundations Layer 0 (its sections
 on direct images along finite locally free morphisms and on Frobenius on line bundles and
@@ -1317,6 +1446,8 @@ Route.
 Locator: OAI26lib, UniformRankGap/Shadow.lean (Panel.Shadow), ThickenedCross/GapData.lean
 (Panel.Bounded, nh, neuler, VacuumBase), EvaluationRecovery/Eval.lean (TestsSections, TestsH,
 ScalarGood, EvalGood), UniformRankGap/Vacuum.lean and UniformRankGap/ShadowVac.lean.
+Status: T2; proved in OAI26lib, in its presentation, by vacuum (UniformRankGap/Vacuum.lean) and
+VacPush.shadow (UniformRankGap/ShadowVac.lean).
 *Needs:* 6.2; 1.3; 2.3; 2.6; AlgebraicModuliForArithmeticGeometry Layer 1 (its sections on negative
 vanishing and on detection of cohomology on thickenings); SchemeAndStackFoundations Layer 0 (its
 sections on direct images along finite locally free morphisms and on Frobenius on line bundles and
@@ -1344,6 +1475,7 @@ geometric points centred at a marked point see the same fibre.
 Locator: OAI26lib, UniformRankGap/Correct.lean (marked_frame) and UniformRankGap/Master.lean.
 The manuscript's counterpart is OAI26TCD display (5.2) (p. 27), the injection of a zero-sum row
 into copies of a line bundle.
+Status: T1; proved in OAI26lib (correctable).
 *Needs:* 1.2; 2.3; 2.6.
 
 ### Examples
@@ -1392,6 +1524,7 @@ of §6.3 are then 0.
 
 Locator: OAI26lib, ThickenedCross/GapData.lean (ChargedData, Ahead) and
 ThickenedCross/GraphBundle.lean (warpD, graphBundle, neutral_graphBundle).
+Status: definitions.
 *Needs:* 1.3; 2.3; 2.9; 6.3.
 
 ### 7.2 Slot and graph comparisons
@@ -1455,6 +1588,8 @@ Over.euler_push), UniformRankGap/ShoreEuler.lean, UniformRankGap/Shift.lean,
 UniformRankGap/MotionCompare.lean, Gerbes/ClassFrame.lean (Subframe.h_top, Subframe.euler_le),
 CoherentSheaves/SubframeEuler.lean and CoherentSheaves/CutEuler.lean. The manuscript's counterpart
 is OAI26TCD Lemma 5.3(ii) (p. 26), an estimate up to `O(s/R)` where these are exact inequalities.
+Status: (i) and (v) T2; (ii)–(iv) and (vi) T1 given the cited sections; all proved in OAI26lib, in
+its presentation, in the files named, (v) and (vi) in the forms stated there.
 *Needs:* 7.1; 2.5; 2.6; 3.3; AlgebraicModuliForArithmeticGeometry Layer 1 (its section on negative
 vanishing); SchemeAndStackFoundations §2.5; SchemeAndStackFoundations Layer 2 (its sections on
 divisor sequences and on top cohomology).
@@ -1496,7 +1631,8 @@ same sections.
 
 This roadmap owns:
 
-- flags, panels, tilts and boards, Frobenius tilts and the existence of boards (Layer 1);
+- flags, panels, tilts and boards, Frobenius tilts and the existence of boards, and the
+  presentation of flags and tilts by families of germs (Layer 1);
 - the cochain rings, twisted lines and curvature, `Gerb(X)` and generic lines, twisted bundles with
   charges, classes, direct images, bounds and readiness, the bridge to twisted modules, lifting of
   roots and levels, warps, looms and batches, and the change of point system (Layer 2);
@@ -1558,14 +1694,32 @@ marked points (§1.2 names the manuscript's definition), and the name keeps the 
 counterpart plays the same part in the manuscript's argument, but its hypotheses and conclusion
 differ, and neither is deduced from the other here.
 
-*Provenance.* OAI26lib, a formal library that is machine-written and not refereed, contains Lean
-forms of most definitions and statements of Layers 1–7. Each section's Locator line names the file
-and the declarations. Its proofs are not relied on: every section here carries its own route. Two
-differences of form matter.
+*Provenance and status.* OAI26lib, a formal library that is machine-written and not refereed,
+contains Lean forms of most definitions and statements of Layers 1–7, in its own presentation:
+functions and line bundles as families of germs (§1.5), schemes in one universe, and the facts of
+Convention (iii) as a class hypothesis. Each section's Locator paragraph names the files and the
+declarations and gives the section's status:
 
-- OAI26lib assumes the facts of Convention (iii) as a class on schemes (EtIntegralBC and
-  StrictIntegral, in NumberTheory/Transcendence/Deep/Et/LocalSpec.lean under lean/OAI). Here they
-  are theorems (SchemeAndStackFoundations §2.26).
+- *T1*: the route written here is complete from Mathlib, Tau Ceti, the cited supplier sections and
+  the earlier sections;
+- *T2*: the statement is exact, and the route written here is an outline of OAI26lib's proof; the
+  detailed proof is OAI26lib's, in the files named;
+- *proved in OAI26lib*: OAI26lib has a declaration of the statement, in its presentation, with a
+  closed proof term, at the declarations or files named. This records the source; OAI26lib is not
+  compiled as part of this roadmap, and its proof is not a proof in Tau Ceti;
+- *outline*: the route written here is an outline, and OAI26lib proves no more of the section than
+  its status line says;
+- *definitions*, and *applied* for a section that applies a supplier's rules to classes.
+
+Where a section is more general than OAI26lib's form (a flag of §1.1 in place of a normalised flag
+of §1.5, an arbitrary universe, (EB) as theorems), the status describes OAI26lib's form, and the
+section's statement contains it as a special case. Two differences of form matter besides §1.5.
+
+- OAI26lib states the facts of Convention (iii) as a class on schemes (EtIntegralBC and
+  StrictIntegral, in NumberTheory/Transcendence/Deep/Et/LocalSpec.lean under lean/OAI), takes the
+  class as a hypothesis of its statements, and supplies it by its own term
+  (EtIntegralBC.functionBSD, in SharedResults.lean, passed to the assembly in
+  Assembly/TateSurface.lean). Here they are theorems (SchemeAndStackFoundations §2.26).
 - OAI26lib states its cochain rings, as here, over all geometric points (Gerbes/Rings.lean), and
   assumes the finite stalk formula only at geometric points with algebraically closed field
   (EtIntegralBC). Here the indexing points have algebraically closed fields, as in
@@ -1622,7 +1776,8 @@ differences of form matter.
   1.4, 4.1, 4.2, 6.2 and 6.3, and in a remark and a Check of 1.3.
 - §2.3: torsors under a sheaf of groups and their classes; used in 2.7.
 - §2.5: the Godement resolution of a sheaf on a topological space computes its cohomology, and
-  Grothendieck vanishing on noetherian spaces (`noetherianSpace_vanishing`); used in 7.2.
+  Grothendieck vanishing on noetherian spaces (`noetherianSpace_vanishing`); used in 7.2, and its
+  term `G⁰(O_X)`, the sheaf of families of germs, in 1.5.
 - §2.6: quasi-coherent cohomology, Serre vanishing for an ample line bundle and finiteness of the
   cohomology of coherent modules on proper schemes over a noetherian ring; used in 6.2.
 - §2.11: for `f` finite, `f_*` is exact on abelian sheaves on the small étale sites with

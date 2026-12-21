@@ -71,15 +71,20 @@ For the proof:
   `H⁰(L^d) ⊗ H⁰(M ⊗ L^t) → H⁰(M ⊗ L^{t+d})` is onto once `t ≥ b + (N + 1)d`. Global generation
   for very large `t` (Serre) then descends one step of `d` at a time, dividing by `s_i` on the
   non-vanishing locus of `s_i`.
-- *Regular resolutions.* Fix `C₀ ≥ 0` at least the constant of (b) and at least `(N + 1)d`. A
-  coherent `M` that is regular at `a` is the quotient of a finite sum of line bundles `L^{−c}` with
-  `a + C₀ ≤ c ≤ a + C₀ + d − 1`: for each such `c`, finitely many generating sections of
-  `M ⊗ L^c` give maps `L^{−c} → M`. Since the multiplication maps of the Koszul step are onto from
-  degree `a + C₀` on, these sections and their products with sections of powers of `L^d` span
-  `H⁰(M ⊗ L^n)` for every `n ≥ a + C₀`, so the kernel is coherent and regular at `a + C″` for a
-  constant `C″`; it is locally free when `M` is. Iterating gives, for every length `ℓ`, a resolution
-  of length `ℓ` by sums of line bundles `L^{−c}` whose twists and kernels are controlled by constants
-  depending on `(X, L)` and `ℓ` only.
+- *Regular resolutions.* Let `X` be proper over the Noetherian ring `A`. Fix `C₀ ≥ 0` at least the
+  constant of (b) and at least `(N + 1)d`. A coherent `M` that is regular at `a` is the quotient of
+  a finite sum of line bundles `L^{−c}` with `a + C₀ ≤ c ≤ a + C₀ + d − 1`: for each such `c`, the
+  `A`-module `H⁰(X, M ⊗ L^c)` is finite (SchemeAndStackFoundations §2.6), and a finite set of its
+  generators as an `A`-module gives maps `L^{−c} → M`. These sections generate the sheaf
+  `M ⊗ L^c` by (b), since `c ≥ a + C₀`. Since the multiplication maps
+  `H⁰(L^d) ⊗_A H⁰(M ⊗ L^t) → H⁰(M ⊗ L^{t+d})` of the Koszul step are onto for `t ≥ a + C₀`, these
+  generators and their products with sections of powers of `L^d` span `H⁰(M ⊗ L^n)` over `A` for
+  every `n ≥ a + C₀`. So the kernel `K` is coherent and regular at `a + C″` for a constant `C″`
+  that makes every `L^{n−c}` occurring acyclic: the long exact sequence gives
+  `H^i(K ⊗ L^n) ≅ H^{i−1}(M ⊗ L^n) = 0` for `i ≥ 2`, and `H¹(K ⊗ L^n)` is the cokernel of the map
+  on `H⁰`, which is onto. `K` is locally free when `M` is. Iterating gives, for every length `ℓ`,
+  a resolution of length `ℓ` by sums of line bundles `L^{−c}` whose twists and kernels are
+  controlled by constants depending on `(X, L)` and `ℓ` only.
 - *Tensor (c) and pull-back (d).* Take a resolution of length larger than the cohomological
   dimension bounds of `X` and `Y`. Tensor it with `N`, which keeps it exact because `M` and the
   kernels are locally free, or pull it back along `f`, which keeps it exact because the kernels are
@@ -133,6 +138,12 @@ For the proof:
   resolution takes the sections of `O(4)` and of `O(5)`, five summands `O(−4)` and six summands
   `O(−5)`, so `c` runs over `4 ≤ c ≤ 5 = a + C₀ + d − 1`. The range `a ≤ c ≤ a + C₀` would omit
   the summands `O(−5)`.
+- *Generators of the module, not of the sheaf.* In the same case, `x⁴, y⁴` generate the sheaf
+  `O(4)` and `x⁵, y⁵` generate `O(5)`. Their products with sections of powers of `O(2)` span in
+  degree 4 only `x⁴, y⁴` (dimension 2, while `h⁰(O(4)) = 5`), and in degree 6 only `x⁶`, `x⁵y`,
+  `x⁴y²`, `x²y⁴`, `xy⁵`, `y⁶` (dimension 6, while `h⁰(O(6)) = 7`; `x³y³` is missed). For the
+  kernel `K` of `O(−4)² ⊕ O(−5)² → O` this gives `H¹(K ⊗ O(6)) = k`. Generators of `H⁰` as a
+  `k`-module, five and six monomials, span every degree from 4 on.
 - On `ℙ¹_k`, `k` perfect of characteristic 2, with absolute Frobenius `F` (`F^*O(1) = O(2)`,
   `r = 2`), `O(1)` is regular at `−2 = 2·(−1)`, and `F_*O(1) ≅ O ⊕ O` (rank 2, `χ = 2`, and
   `H¹(F_*O(1) ⊗ O(−1)) = H¹(O(−1)) = 0`), which is regular at `−1`, as the first step of the route
