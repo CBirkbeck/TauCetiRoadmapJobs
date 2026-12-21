@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15750 mistakes recorded on the board: 8843 misprints, 4153 errors, 2232 gaps, 522 unparsed bullets.
+15751 mistakes recorded on the board: 8844 misprints, 4153 errors, 2232 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -9997,6 +9997,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at §9.3, item 2, printed p. 93: the source says subtracting the cobracket of one eight-point double-symbol element lands the map in the polylogarithmic complex; it should be carry the coefficient 3/28 and a second correction for the wedge-valued map on seven points of the line; affects the proof. Found by ZagierConjecturePolylogarithms (#13076 at e34a243, 2026-11-15, claude fable).
 - **Gap** at §9.3, item 2, printed p. 93: the source says expressing the tetralogarithm by correlators yields a map of the flag complex into the cochain complex of the combinatorial Lie coalgebra; it should be construct that map on the presentation, with relations and cobracket; affects the proof. Found by ZagierConjecturePolylogarithms (#13076 at 56d52bf, 2026-11-16, claude fable).
 - **Gap** at §9.3, item 2, printed p. 93: the source says expressing the Grassmannian tetralogarithm by motivic correlators gives a map into the cochain complex of the combinatorial Lie coalgebra; it should be construct the map on the presentation, the realization being only surjective onto correlators; affects the proof. Found by ZagierConjecturePolylogarithms (#13076 at 56d52bf, 2026-11-16, claude fable).
+
+## GR24
+
+- **Misprint** at §1.2, printed p. 3: the source says the pseudo-index formula uses X after introducing the subset ξ; it should be use ξ in that intersection; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at bf58371, 2026-12-21, codex gpt-6-astra).
 
 ## Graham–Lehrer-survey
 
