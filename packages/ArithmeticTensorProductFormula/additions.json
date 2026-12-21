@@ -3,5 +3,5 @@
   {"slug": "archimedean-local-prices", "supplier": "ArithmeticTensorPrices", "layer": "Layer 8: Prices over a valued field", "id": "8.6", "title": "Archimedean local prices"},
   {"slug": "soft-maxima-large-width-countable", "supplier": "ArithmeticTensorPrices", "layer": "Layer 8: Prices over a valued field", "id": "8.7", "title": "Soft maxima at large width and countable families"},
   {"slug": "homogeneous-integrals-invariant-measures", "supplier": "MeanWidthAndCauchyFormulas", "layer": "Layer 3: mean width", "id": "3.4", "title": "Integrals of positively homogeneous functions against invariant measures"},
-  {"slug": "hinge-determination-of-measures", "supplier": "InfinitelyDivisibleLawsAndTriangularArrays", "layer": "Layer 3: the Lévy–Khintchine formula", "id": "3.8", "title": "Determination of a measure by its hinge integrals"}
+  {"slug": "hinge-determination-of-measures", "supplier": "ArithmeticTensorProductFormula", "layer": "Layer 11: test profiles, taps, masks and reads", "id": "11.5", "title": "Determination of a measure by its hinge integrals"}
 ]}

@@ -8,7 +8,7 @@ title = "The Riemann hypothesis for elliptic curves over Q and their symmetric p
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "section"
-locator = "Definition 3.4 (p. 114); Theorem 3.5 (p. 114, the name of the family); Theorem 3.27 (p. 125, context only); Definitions 3.55 and 3.56 (p. 177), 3.57 (p. 178), 3.60 (p. 181), 3.61 (p. 182) with the paragraph 'Mask comparison'; Section 3.10 (p. 301) with Definition 3.149 and Lemma 3.150 (p. 302), Definition 3.151 and Lemma 3.152 with (3.26) (p. 304); Section 3.11 with Definition 3.153 and Proposition 3.154 (p. 305)"
+locator = "Definition 3.4 (p. 114); Theorem 3.5 (p. 114, the name of the family); Theorem 3.27 (p. 125, context only); Definitions 3.55 and 3.56 (p. 177), 3.57 (p. 178) with the paragraph 'One row and one tap' after it (p. 179), 3.60 (p. 181), 3.61 (p. 182) with the paragraph 'Mask comparison'; Section 3.10 (p. 301) with Definition 3.149 and Lemma 3.150 (p. 302), Definition 3.151 and Lemma 3.152 with (3.26) (p. 304); Section 3.11 with Definition 3.153 and Proposition 3.154 (p. 305)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
 fetched_at = "2026-12-21T07:56:52Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. 988 pages; the printed page number in each running head equals the page position (checked at pp. 114, 302, 304). The filing cites build/main.tex by line; this manifest cites only the PDF's printed numbers. Same file (same sha256) as the key OAI26RHE of PressureLawsAndTaggedPackets."
-cited_for = ["1.1", "1.2", "2.1", "2.3", "3.3", "4.1", "4.3", "4.4", "4.6", "5.1", "5.3", "6.1", "7.1", "7.5", "9.1", "11.2", "11.3", "11.6", "11.7", "13.1"]
+cited_for = ["1.1", "1.2", "2.1", "2.3", "3.3", "4.1", "4.3", "4.4", "4.6", "5.1", "5.3", "6.1", "7.1", "7.5", "9.1", "11.2", "11.3", "11.5", "11.6", "11.7", "13.1"]
 
 [[source]]
 id = "OAI26lib"

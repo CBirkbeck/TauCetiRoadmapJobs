@@ -44,8 +44,9 @@ Stated here:
   `isPrice_iff_isArchLocalPrice`);
 * the hinge integrals of the Bose measures and their homogeneous integrals (README 9.5,
   `integral_hinge_boseMeasure` and `integral_boseMeasure_of_homogeneous`);
-* the determination of the Bose measure `B_0` by its hinge integrals (README 11.5,
-  `eq_boseMeasure_zero_of_integral_hinge_eq`);
+* the determination of the Bose measure `B_0` by its hinge integrals, and of every s-finite
+  measure with no mass at `0` on a separable real Hilbert space (README 11.5,
+  `eq_boseMeasure_zero_of_integral_hinge_eq` and `measure_eq_of_integral_hinge_eq`);
 * the weighted bound on the Bose density near its Gaussian limit (README 12.1,
   `boseDensity_bound`);
 * the two-wire estimate (README 13.1, `exists_abs_volumePerRow_switch_sub_le`).
@@ -72,7 +73,7 @@ section GaussianWidth
 Gaussian width of LowRankRandomizedAndTensorApproximation 3.1, carried to `E` by a linear
 isometry. -/
 def width {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] (S : Finset E) : ℝ :=
+    [MeasurableSpace E] [BorelSpace E] (S : Finset E) : ℝ :=
   if h : S.Nonempty then √(2 * π) * ∫ g, S.sup' h (fun x => ⟪g, x⟫) ∂(stdGaussian E) else 0
 
 /-- README 1.2: the first intrinsic volume `W(S)` of a finite set `S` in a real inner product
@@ -557,6 +558,23 @@ theorem eq_boseMeasure_zero_of_integral_hinge_eq (μ : Measure Site) [SFinite μ
       Integrable (fun k => max (⟪x, k⟫ - a) 0) μ ∧
         ∫ k, max (⟪x, k⟫ - a) 0 ∂μ = ∫ k, max (⟪x, k⟫ - a) 0 ∂(boseMeasure 0)) :
     μ = boseMeasure 0 := by
+  sorry
+
+/-- README 11.5(7), the determination of a measure by its hinge integrals: on a separable real
+Hilbert space `H`, two s-finite Borel measures with no mass at `0` are equal when every hinge
+`k ↦ (⟪x, k⟫ − a)⁺` with `a > 0` is integrable for both, with a common integral `f(x, a)`, and
+`a ↦ f(x, a)` is integrable on `(0, ∞)` for every `x`. Separability is second countability of
+the topology. -/
+theorem measure_eq_of_integral_hinge_eq {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [SecondCountableTopology H] [MeasurableSpace H]
+    [BorelSpace H] (μ μ' : Measure H) [SFinite μ] [SFinite μ'] (hμ0 : μ {0} = 0)
+    (hμ'0 : μ' {0} = 0)
+    (hμ : ∀ (x : H) (a : ℝ), 0 < a → Integrable (fun k => max (⟪x, k⟫ - a) 0) μ)
+    (hμ' : ∀ (x : H) (a : ℝ), 0 < a → Integrable (fun k => max (⟪x, k⟫ - a) 0) μ')
+    (heq : ∀ (x : H) (a : ℝ), 0 < a →
+      ∫ k, max (⟪x, k⟫ - a) 0 ∂μ = ∫ k, max (⟪x, k⟫ - a) 0 ∂μ')
+    (hint : ∀ x : H, IntegrableOn (fun a => ∫ k, max (⟪x, k⟫ - a) 0 ∂μ) (Set.Ioi 0)) :
+    μ = μ' := by
   sorry
 
 /-! ## Layer 12: the limit of the Bose density -/
