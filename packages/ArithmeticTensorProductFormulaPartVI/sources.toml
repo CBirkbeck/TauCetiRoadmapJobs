@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticTensorProductFormulaPartVI"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/HeckeWeil/Flats/Press (Net, Facts, Lane, Pattern, Stencil, Fee, Technique, Pack, Walsh, Greedy, Deck, Discrepancy, Score, and the folder Geo; named steps of FeedbackAPI, Result, Tune, Compressed, Iteration, Finale, Sale, Protocol); HeckeWeil/Flats/Euc (Frame, Mesh, MeshProof, Tools); Transcendence/Schanuel (Cube/Geodesic, TensorPrice/Basic); HeckeWeil/T/Exact/Laws.lean; HeckeWeil/Flats/Proof.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/Flats/Press/Technique.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/Flats/Press/Technique.lean"
+fetched_at = "2026-12-21T22:56:32Z"
+sha256 = "48ec1646250bc68439b2afbb4ead1e9796b691cba37f2f7bbe0f8c549249eab1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Commit 25d68c0, the commit of the key OAI26lib in the other parts of this family; the filed file:line locators agree with it. The fetched file is Press/Technique.lean; the other files cited were read at the same commit through the same service. Read as text, not built; cited by path and declaration name only. Apache-2.0."
+cited_for = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "Final targets"]
+
+[[source]]
+id = "ATG"
+authors = "OpenAI"
+title = "Arithmetic tensor geometry"
+year = 2026
+venue = "OpenAI Math Release preprint, December 11, 2026 edition (authors' repository openai/math, folder preprints/Arithmetic-tensor-geometry-December-11-2026); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Section 10.1 (p. 38) with Lemma 10.1 (p. 39); Section 10.3 (p. 41; cube exclusion named on p. 42); Section 10.4 (p. 44); Section 11 (p. 50) with Lemma 11.1 (p. 51); Section 15.3 (p. 71)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_at = "2026-12-21T22:57:00Z"
+sha256 = "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Same file (same sha256) as the key ATG of ArithmeticTensorPrices and ArithmeticTensorPricesPartII. Printed page numbers in the running heads equal the page positions (checked at pp. 38, 39). Apache-2.0. Compared only (filed section 12); no statement rests on it."
+cited_for = ["12"]
+
+[[source]]
+id = "OAI26"
+authors = "OpenAI"
+title = "Euclidean geometry in the asymptotic spectrum of tensors"
+year = 2026
+venue = "OpenAI Math Release preprint, November 24, 2026 edition (authors' repository openai/math, folder preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Section 11 with Definition 11.1 (p. 54) and Proposition 11.2 (p. 55); Theorem 12.1 (p. 59); Lemma 12.2 (p. 61); Theorem 13.1 and Lemma 13.2 (p. 63); Lemma 13.3 (p. 68)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+fetched_at = "2026-12-21T22:57:09Z"
+sha256 = "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Same file (same sha256) as the key OAI26 of ArithmeticTensorPricesPartII, NoPatchRuleByDiagonalization, PlanarPricesInPositiveCharacteristic and SpectralPointsOfPlacedTensors. The filing calls it EU. Printed page numbers in the running heads equal the page positions (checked at p. 54). Apache-2.0. Compared only (filed section 12); no statement rests on it."
+cited_for = ["12"]
