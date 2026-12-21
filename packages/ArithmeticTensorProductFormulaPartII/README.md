@@ -15,7 +15,7 @@ Its headline theorems:
 
 Statements about prices quantify over all of them; later parts of the family construct the prices they need.
 
-ArithmeticTensorProductFormula supplies layouts, prices at a tariff, the Gaussian width and the Bose measure. PressureLawsAndTaggedPackets supplies the measure Λ. ArithmeticTensorPrices supplies soft maxima, local prices and their laws. ArithmeticTensorPricesPartII supplies joint convexity in the placement, the wire laws, the tensor-free metric theorem and dual-test prices. StandardDistributions supplies the Laplace law; this roadmap adds to it Gaussian scale mixtures with an s-finite mixing measure and the Laplace law as a Gaussian variance mixture. InfinitelyDivisibleLawsAndTriangularArrays supplies the determination of a measure by its hinge integrals, LargeDeviations the method of types, CATZeroSpaces the CN inequality, and ArithmeticInterpolationDeterminants Hermite interpolation.
+ArithmeticTensorProductFormula supplies layouts, prices at a tariff, the Gaussian width and the Bose measure. PressureLawsAndTaggedPackets supplies the measure Λ. ArithmeticTensorPrices supplies soft maxima, local prices and their laws. ArithmeticTensorPricesPartII supplies joint convexity in the placement, the wire laws, the tensor-free metric theorem with the CN inequality its proof gives for classes of pseudometrics, and dual-test prices. StandardDistributions supplies the Laplace law; this roadmap adds to it Gaussian scale mixtures with an s-finite mixing measure and the Laplace law as a Gaussian variance mixture. InfinitelyDivisibleLawsAndTriangularArrays supplies the determination of a measure by its hinge integrals, LargeDeviations the method of types, CATZeroSpaces the CN inequality, and ArithmeticInterpolationDeterminants Hermite interpolation.
 
 Below, Layer 1 is the measures ν_t and Λ, Layer 2 their relation to the Bose measure, Layer 3 prices and crude prices on a set of sites, Layer 4 the geometry of a price, Layer 5 sector prices, Layer 6 devices, Layer 7 the one-row formula, Layer 8 doubling and Layer 9 the width of a price on a Euclidean flat.
 
@@ -26,6 +26,7 @@ Below, Layer 1 is the measures ν_t and Λ, Layer 2 their relation to the Bose m
   - Every section carries a status:
     - *T1*: the route written in the section is complete from Mathlib, Tau Ceti, the cited roadmaps and earlier sections.
     - *T2*: the statement is exact, and the route names the library's main steps in order with what each takes. The detailed proof is the library's, at the files named. A "Route detail" line says what was read.
+    - *cited*: the statement is exact, and its proof is another roadmap's, at the place named (4.5).
   - The library proves the statements of Layers 1 and 3–9 except the following, which are written here:
     - Layer 2;
     - the relation in 3.2(b) and the corollary 3.5(vi);
@@ -61,7 +62,7 @@ Below, Layer 1 is the measures ν_t and Λ, Layer 2 their relation to the Bose m
   - A citation of the form "§k(x)" in the other parts of the family refers to Layer k here, and to its clause (x) in the section of Layer k that states it.
   - Each layer keeps one series of clause labels across its sections, the letters by which the other parts of the family cite it. Layer 3 has two series: (a)–(c) for its definitions and (i)–(vi) for its statements.
   - The clauses written here take new letters after those: 1.4(g), 4.5(f), 7.5(e) and 9.2(c).
-  - 4.5(f) is a general statement whose subject is a layer of another roadmap (Scope and ownership). 7.5(e) is the convexity of U that the route of 7.4(c) uses, stated as a clause of its own.
+  - 4.5(f) is a general statement whose subject is a layer of another roadmap, which proves it; its proof is cited from there (Scope and ownership). 7.5(e) is the convexity of U that the route of 7.4(c) uses, stated as a clause of its own.
   - Clause (f) of Layer 6 is stated in two sections: its identities in 6.4, and its subadditivity and bound, which rest on the increment 6.5(g), in 6.8.
 - **Implications.** The statements of Layers 4–9 quantify over all prices. The Checks use prices that exist without later parts:
   - the entry size ln max_x v(T(x)) at the zero width function, and cut prices at the trivial absolute value (ArithmeticTensorProductFormula §2.3, Checks);
@@ -593,7 +594,7 @@ ArithmeticTensorPricesPartII §8.4(c) states insertion for dual-test prices.
 
 ### 4.5 The CN inequality for classes of pseudometrics
 
-This section states a general fact whose subject is ArithmeticTensorPricesPartII Layer 6, after its §6.2. There it is step 2 of the route of §6.2 (Scope and ownership).
+This section states a general fact whose subject is ArithmeticTensorPricesPartII Layer 6, after its §6.2. That roadmap proves it, for every member of the class, as step 2 of the route of §6.2. It is cited from there and stated here for 4.6 and the later parts of the family (Scope and ownership).
 
 (f) Let 𝒞 be a class of pseudometrics on nonempty finite sets as in ArithmeticTensorPricesPartII §6.2:
 - closed;
@@ -603,18 +604,13 @@ This section states a general fact whose subject is ArithmeticTensorPricesPartII
 
 Let d ∈ 𝒞 be a pseudometric on I, and o ∈ I at fraction t between x and y. Then d(o, z)² ≤ (1 − t)·d(x, z)² + t·d(y, z)² − t(1 − t)·d(x, y)² for every z ∈ I. At t = 1/2 this is the CN inequality of CATZeroSpaces §1.1; at a general fraction t it is the inequality of Tau Ceti `TauCeti.IsGeodesicSegment.dist_sq_le` along a geodesic of a CAT(0) space.
 
-Route: steps 1 and 2 of the route of ArithmeticTensorPricesPartII §6.2.
-- *A minimal member.* Among the members e ≤ d, entry by entry, with e = d on the pairs containing o and on {x, y}, closedness gives one, e, with least sum of entries.
-- *Sectors.* In a realisation of e, move every point to the point at fraction s of a geodesic from o to it. Busemann convexity and the minimality of e make the segments from o to any two points a sector.
-- *Euclidean sectors.* Sectors are Euclidean by step 1 there: the crossing inequality forces the parallelogram law (Mathlib `InnerProductSpace.ofNorm`).
-- *CN for e.* The triangle inequality along the segment from o to z turns the two laws of cosines into the CN inequality for e.
-- *CN for d.* Since e(o, z) = d(o, z), e(x, y) = d(x, y), e(x, z) ≤ d(x, z) and e(y, z) ≤ d(y, z), the inequality holds for d.
+Proof: cited, ArithmeticTensorPricesPartII §6.2, step 2 of its route, which concludes this inequality for every member d with o at fraction t between x and y. It takes a member e ≤ d of least entry sum that agrees with d on the pairs containing o and on {x, y}. In a realisation of e the segments from o form sectors, which are Euclidean by step 1 there. Two laws of cosines then give the inequality for e, and so for d. No other proof is planned here.
 
 *Needs:* ArithmeticTensorPricesPartII §§6.1 and 6.2; CATZeroSpaces §§1.1 and 6.2; Mathlib `InnerProductSpace.ofNorm`.
 
 Locators: OAI26lib Transcendence/Tensor/WireGeometry/Comparison.lean (Family.cat).
 
-*Status:* T2.
+*Status:* cited from ArithmeticTensorPricesPartII §6.2, step 2 of its route.
 
 **Checks.**
 
@@ -1017,12 +1013,12 @@ Locators: OAI26lib RankCircuits/Bose/Basic.lean (model_subadd, model_via, model_
 **Checks.**
 
 - *Two taps.* For two pairs p, p′ at distance D from r and score gap c > 0, the bound gives model(r, {p, p′}) ≤ 2·hc(D, c). At D = 2 and c = 1 this is ≈ 3.731009.
-- *The bound is attained by one tap.* For F = {p} the bound is the equality model(r, {p}) = hc(d(site p, site r), score r − score p) of 6.4(f).
+- *The bound is attained by one tap.* For F = {p} good for r, that is p of lower score than r or p = r, the bound is the equality model(r, {p}) = hc(d(site p, site r), score r − score p) of 6.4(f).
 - *Goodness is needed for finiteness.* Let p have the score of r, at a site with D = d(site p, site r) > 0. Then F = {p} is not good for r. Shifting both scores to 0 (6.4(f)), model(r, {p}) is the sector price of the identity matrix on ℕ × ℕ at the sites of p and r with score 0. By 5.2(b) it is at least the price of its restriction to N letters, which is D·ln N by 5.4(g), for every N. So model(r, {p}) = ∞.
 
 ### Examples
 
-model(r, {p}) is the hinge cost hc(d(site p, site r), score r − score p). The increment and mask rules bound the models of unions by models of parts.
+If p has lower score than r, or p = r, model(r, {p}) is the hinge cost hc(d(site p, site r), score r − score p). The increment and mask rules bound the models of unions by models of parts.
 
 ### Dependencies
 
@@ -1067,7 +1063,7 @@ Locators: OAI26lib RankCircuits/Bose/Flat.lean (tendsto_thermal, U_empty, U_wire
 
 Route detail: Flat.lean was read.
 
-In particular, (a) holds for every heat on a finite-dimensional real inner product space E, with U_r({p}) = hc(‖site p − site r‖, (score r − score p)/T). This is the form on finite-dimensional E, a case of (a), since a normed space is a pseudometric space. The library states (a) on every pseudometric space.
+In particular, (a) holds for every heat on a finite-dimensional real inner product space E, with U_r({p}) = hc(‖site p − site r‖, (score r − score p)/T) for p of lower score. This is the form on finite-dimensional E, a case of (a), since a normed space is a pseudometric space. The library states (a) on every pseudometric space.
 
 **Checks.**
 
@@ -1158,7 +1154,7 @@ Route detail: FlatMix.lean was read.
 
 ### Examples
 
-For one tap the formula is the hinge formula of Layer 1. For S = E with Euclidean pair distances, the model of a book is the ν_1-integral of the excess of its profile over the row.
+For one tap of lower score than the row the formula is the hinge formula of Layer 1. For S = E with Euclidean pair distances, the model of a book is the ν_1-integral of the excess of its profile over the row.
 
 ### Dependencies
 
@@ -1207,13 +1203,13 @@ No counterpart was found in OAI26RHE; its equation (4.83) (p. 384) obtains a fac
 
 **Checks.**
 
-- *One tap.* F = {p} at distance D from r, with score gap c₀ > 0 and b = score p, gives c = c₀/2. Here thermal(t) = hc(D, c₀/t), and f(2t) − f(t) − D·ln 2 = D·ln((1 + e^(−y/2))/2) with y = c₀/(tD). Its absolute value is at most D·y/4 = c₀/(4t) ≤ c/t, since (1 + e^(−u))·e^(u/2) ≥ 2.
+- *One tap.* F = {p} at distance D > 0 from r, with score gap c₀ > 0 and b = score p, gives c = c₀/2. Here thermal(t) = hc(D, c₀/t), and f(2t) − f(t) − D·ln 2 = D·ln((1 + e^(−y/2))/2) with y = c₀/(tD). Its absolute value is at most D·y/4 = c₀/(4t) ≤ c/t, since (1 + e^(−u))·e^(u/2) ≥ 2.
 - *Numerically.* At D = c₀ = t = 1, f(2) − f(1) − ln 2 ≈ 0.932752 − 0.458675 − 0.693147 = −0.219070, within c/t = 1/2.
 - *Degenerate sets.* For F = ∅ and for F = {r} the thermal value is 0 for all t (6.4(f)), and the sites are {σ(site r)}, of width 0. So the estimate holds with every c ≥ 0: for F = ∅ the formula gives c = 0, and for F = {r} it gives c = (score r − b)/2.
 
 ### Examples
 
-For one tap the doubling defect is D·ln(2/(1 + e^(−c₀/(2tD)))), which decays like c₀/(4t).
+For one tap at distance D > 0 from the row and score gap c₀ > 0 the doubling defect is D·ln(2/(1 + e^(−c₀/(2tD)))), which decays like c₀/(4t).
 
 ### Dependencies
 
@@ -1322,20 +1318,20 @@ This roadmap owns:
 - the measures ν_t, the theta defect, the defect law δ_t and the defect ∂_t, the decomposition Λ = ν_t + ∂_t, the tail formula, the density of Λ, half-space masses and hinge integrals of ν_t (Layer 1);
 - the relation of ν_t and Λ to the Bose measures (Layer 2);
 - crude prices, their width, the logarithmic sum bound, folding, the exact direct-sum law and the passage between crude prices and prices, at every absolute value (Layer 3);
-- the geometry of the pair distance of a price at every nonarchimedean absolute value: wire laws, limits, insertion and the CN inequality (Layer 4);
+- the geometry of the pair distance of a price at every nonarchimedean absolute value: wire laws, limits, insertion and the CN inequality for prices (4.1–4.4 and 4.6);
 - sector prices of scored tensors (Layer 5);
 - pairs, books, devices, taps, bundles, rows, masks, models and thermal values (Layer 6);
 - airs, heats and the one-row formula (Layer 7);
 - doubling (Layer 8);
 - the width of a price on a Euclidean flat (Layer 9).
 
-One of its sections states a general fact whose subject is a layer of another roadmap: the CN inequality for classes of pseudometrics, 4.5(f). Its subject is ArithmeticTensorPricesPartII Layer 6, after §6.2, where it is step 2 of the route of §6.2. That roadmap is an open new roadmap, not on main, so it cannot receive an addition. The section is stated here in that layer's generality and says where it belongs. ArithmeticTensorPricesPartII §6.2 states its parts (a) and (b) only; the inequality appears there inside their proof, as step 2 of its route, and no statement of that roadmap carries it. 4.5 needs §6.2, so it comes after it, and a proof of §6.2 along that route proves 4.5 with the same argument.
+One of its sections states a general fact whose subject is a layer of another roadmap: the CN inequality for classes of pseudometrics, 4.5(f). ArithmeticTensorPricesPartII owns it. Step 2 of the route of its §6.2 proves it for every member of a class as in that section, and 4.5 cites that step for its proof and plans none of its own. As a statement it belongs in ArithmeticTensorPricesPartII Layer 6, after §6.2. That roadmap is an open new roadmap, not on main, so it cannot receive an addition. 4.5 therefore states it in that layer's generality, for 4.6 and the later parts of the family, and says where it belongs.
 
 This roadmap adds two sections to StandardDistributions, which is on main, and cites them:
 - §11.6, Gaussian scale mixtures with an s-finite mixing measure, at the end of Layer 11. The mixture of its §11.1 has a probability as mixing law; ρ_∞ has infinite mass, since ρ_∞((x, ∞)) = √(2π)/x.
 - §3.11, the Laplace law as a Gaussian variance mixture, at the end of Layer 3. Its §3.1 has the Laplace law, and Tau Ceti has it as a difference of exponentials, but neither has this representation.
 
-The CN inequality for classes of pseudometrics is this roadmap's own section 4.5, not an addition.
+The CN inequality for classes of pseudometrics, 4.5, is not an addition: it is stated here and its proof is cited from ArithmeticTensorPricesPartII §6.2, step 2 of its route.
 
 It cites, and does not restate:
 - layouts, views, tariffs and prices at a tariff, the dictionary with local prices, the Gaussian width and its Gaussian formula, the Bose measures with their scaling, splitting, integrability and hinge integrals, the countable soft maximum, and the determination of B_0 by its hinge integrals: ArithmeticTensorProductFormula §§1.1–1.3, 2.1–2.4, 3.1, 7.4, 9.1, 9.3, 9.5 and 11.5;
@@ -1343,6 +1339,7 @@ It cites, and does not restate:
 - the measure Λ_E, with its σ-finiteness, isometry invariance, scaling and unit half-space masses: PressureLawsAndTaggedPackets §1.2;
 - soft maxima, block families, flexible and local prices, and the sum bound, labels, wires and moving legs: ArithmeticTensorPrices §§8.1–8.4 and 9.2;
 - joint convexity in the placement, the wire laws, the tensor-free metric theorem and dual-test prices: ArithmeticTensorPricesPartII §§1.1, 6.1, 6.2 and 8.4;
+- the CN inequality for every member of a class of pseudometrics as in ArithmeticTensorPricesPartII §6.2: step 2 of the route of that section, stated in 4.5;
 - dual-test prices as local prices: PlanarPricesInPositiveCharacteristic §1.4;
 - the Laplace law: StandardDistributions §3.1;
 - the method of types: LargeDeviations §6.1;
@@ -1432,7 +1429,7 @@ It restates the definitions of ArithmeticTensorProductFormula that these use, si
 
 - §1.1: joint convexity of local prices in the placement (6.6).
 - §6.1: Busemann convexity and the crossing inequality (4.2, 4.5).
-- §6.2: classes of pseudometrics and the tensor-free metric theorem, with its route steps 1 and 2 (4.5).
+- §6.2: classes of pseudometrics and the tensor-free metric theorem. Step 2 of its route, with the Euclidean sectors of step 1, proves the CN inequality for every member, which 4.5(f) cites and 4.6 applies (4.5).
 - §8.4: dual-test prices; their insertion and compactness for comparison (3.5, 4.3, 4.4).
 
 ### From TauCetiRoadmap.SpectralPointsOfPlacedTensors
