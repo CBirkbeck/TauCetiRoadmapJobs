@@ -1,0 +1,43 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfaceSubgroupsOfHyperbolicThreeManifolds~9",
+  "head": "d4a97ac1f21d05620bde120e2648dd2d3dfa664e",
+  "pr": 7242,
+  "folder": "SurfaceSubgroupsOfHyperbolicThreeManifolds",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 94 changed lines since 77b6e6a. Checked: each previous remark against this head (R02, R03, C01, C03, C04, C05, N01 repaired; C02 partly, carried as a small correction; R01 deferred as D02; D01 stands); the changed passages of sections 0.3, 0.4, 0.6, 0.8, 3.6, 7.3, 8.4, 11.4, 11.8 with every citation of the relabelled conditions; the volume bound of step 9 of 11.8 recomputed; locators read in Mane-Sad-Sullivan, Cooper-Futer and Baker-Cooper; 14 cross-roadmap citations of the changed sections resolved; the pull request's text against the head. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with seven sorry warnings only.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C05: `TauCetiRoadmap/SurfaceSubgroupsOfHyperbolicThreeManifolds/metadata.toml` holds only `topic = \"math.GT\"`, while main's README and CONTRIBUTING.md line 164 ask a core-area roadmap for `core = true",
+    "where": "`core = true` in metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-SurfaceSubgroupsOfHyperbolicThreeManifolds~7"
+   },
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "§0.7 plans again the moduli of ring domains, their quasi-invariance and the removability theorem, which PlanarQuasiconformalMaps on main already states",
+    "where": "the branch after merging main: §0.7 then cites PlanarQuasiconformalMaps §§1.3, 2.4, 3.1, 6.1",
+    "raised": "PRREVIEW-SurfaceSubgroupsOfHyperbolicThreeManifolds~8"
+   }
+  ],
+  "text": "6c728129fe0f5348",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d4a97ac1f21d05620bde120e2648dd2d3dfa664e",
+   "head": "2048364a89b2a30d82683a3b5e8e53b9d0965a5f",
+   "findings": 2,
+   "lines": 29,
+   "folders": [
+    "SurfaceSubgroupsOfHyperbolicThreeManifolds"
+   ],
+   "corrections": true
+  }
+ }
+}
