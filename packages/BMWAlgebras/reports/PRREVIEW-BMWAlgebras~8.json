@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BMWAlgebras~8",
+  "head": "bb659165aa006532732ac6317f1549a3570e0abb",
+  "pr": 7188,
+  "folder": "BMWAlgebras",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 5 changed lines since bab760d: the one changed sentence of 5.1 (the Brauer specialization of the Murphy basis as part of the target) read against Enyang-Goodman arXiv 1106.5339v7, sections 6.2.1, 6.2.4, 6.3, 6.3.1, formulas (6.2) and (6.8), Theorems 6.15 and 6.19, Corollary 6.17; the specialization computed term by term and at n = 2; one small correction (the source does state the comparison, in 6.2.4, without proof). No previous finding to carry; the previous question for the author is answered. Automatic checks all pass; dependency check 0 problems; section check 0 findings; Suggested.lean unchanged and elaborates with sorry as the only warning; nothing changed outside the folder; pull request text still right.",
+  "text": "6fbe5574e952f1b2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "bb659165aa006532732ac6317f1549a3570e0abb",
+   "head": "0efab3e518f4ce438d24999ddf23dc2b86c83bc0",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "BMWAlgebras"
+   ],
+   "corrections": true
+  }
+ }
+}
