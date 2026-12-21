@@ -1,0 +1,10 @@
+# Review of StrongRudin (pull request #7621 at 703e075)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — published mathematics and personal mathematics fail. The headline targets (strong and super-strong Rudin for every length) are an open conjecture in the one refereed source, González-Jiménez–Xarles, LMS J. Comput. Math. 17 (2014), 58–76, which proves lengths 6 to 52 only. The general proof and the central notions (the strict window of twenty-one squares, the certified search) are carried only by a Zenodo preprint of 18 December 2026 by Adam Henriksson, the pull request's author; no refereed source found.
+
+Field: Diophantine number theory; that test passes. [GX] (journal reference and abstract read on arXiv:1301.5122) proves the statement for 6 ≤ N ≤ 52 and names the super-strong form a conjecture. The general proof rests on [H] and [V] (Zenodo records 25376544 and 25350812; the record of [H] names Adam Henriksson as sole creator, type preprint, and says the results have not been independently reviewed), on GitHub repositories [K] (Kravatskiy) and [S] (Smith), and on formalisation repositories [O] and [P]. The commit author, `ad-he-nx`, matches the author of [H]; Layers 3–6 and `Window`, `rigidity_or_window`, `no_window` of `TauCetiRoadmap/StrongRudin/Suggested.lean` rest on it. Maintainers' decision 1 (the OpenAI mathematics collection) was weighed: [O] is cited in §1.1 for one estimate of its Beal development and carries neither headline target nor the window, so it does not cover this roadmap. Research line: Rudin's conjecture on squares in progressions ([R], [GX]); no refereed source proves the headline. Lowest rung: Mathlib finite sets and `IsSquare`, close to what is formalised; Layer 5 plans a certified exhaustive search.
+
+## For the human reviewers
+
+- Whether the roadmap belongs: its two headline theorems are an open conjecture in the refereed literature, proved only in the pull request author's own Zenodo preprint of 18 December 2026, which its record calls not independently reviewed.
