@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TateShafarevichFiniteness~3",
+  "head": "2eda4eaee4218b29aa1ede216d61bb6129511f82",
+  "pr": 7619,
+  "folder": "TateShafarevichFiniteness",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 1d0454c; checked Summary repair, previous C01/C02/N01, PR title and description against head and base, unchanged seeded sample, adversarial instances, all-passed automatic checks, rerun dependency and section checks, and successful Lean elaboration with only sorry warnings; fresh source-wording comparison unavailable.",
+  "text": "9cbd6ebc1b2d66de",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2eda4eaee4218b29aa1ede216d61bb6129511f82",
+   "head": "2eda4eaee4218b29aa1ede216d61bb6129511f82",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "de848f6c5b975126",
+   "to": "9cbd6ebc1b2d66de"
+  }
+ }
+}
