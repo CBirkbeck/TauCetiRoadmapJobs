@@ -17,9 +17,11 @@ they need. Section numbers refer to the README.
 
 The headline theorems stated here:
 
-* convex values force inclusions in a lattice with a positive valuation (9.2):
+* inclusions from convex values of joins and meets in a lattice with a positive valuation (9.2):
   `IsPositiveValuation.join_inclusion_of_convexOn` and
   `IsPositiveValuation.meet_inclusion_of_concaveOn`;
+* every realisation is a lattice system at a place (10.2):
+  `ConvexLogVolumeFunction.Realisation.isLatticeSystemAtPlace`;
 * orders of scalars as inclusions (10.4(a)) and the ideals of elements of order at least `e`
   (10.4(b)): `ConvexLogVolumeFunction.Realisation.hasOrderAtLeast_iff_mem_homSet` and
   `ConvexLogVolumeFunction.exists_ideal_hasOrderAtLeast`;
@@ -41,16 +43,16 @@ The headline theorems stated here:
 Every headline theorem of the README is stated here. The steps as subspaces of the module of rays,
 with its meet and join (13.1(d)), are not formalised: that module is a construction by limits
 (LatticeSystemsAtAPlaceAndIntegralStructures 4.1) with no carrier at the pins, and 13.1(d) follows
-from the depthwise inclusions of 12.2, stated here. The axioms of a lattice system at a place
-(10.2) are not restated as a predicate: their owner has no companion definitions.
+from the depthwise inclusions of 12.2, stated here.
 
 Conventions of the formal statements:
 
 * The definitions of the supplier roadmaps that the statements use are restated with identical
   bodies in this roadmap's namespace: those of LogVolumesOfLabelledMatricesAndTheirModels and,
   through it, of EntropyProfilesAndGaussianModels, DimensionModulesAndDefinableSubspaces,
-  DimensionModulesAndDefinableSubspacesPartII and RealisationOfMatrixRankFunctionals, and
-  `IsPositiveValuation` of ContinuousRankLatticesAndFiltrationsPartIII.
+  DimensionModulesAndDefinableSubspacesPartII and RealisationOfMatrixRankFunctionals,
+  `IsPositiveValuation` of ContinuousRankLatticesAndFiltrationsPartIII, and the predicate of
+  lattice systems at a place of LatticeSystemsAtAPlaceAndIntegralStructures (its 1.1).
 * A realisation (10.1) is a structure that bundles the calculus, the lattices of the labels and the
   action of `ℝ × S` with the clauses of the existence statement of the realisation (8.1 and 8.3
   of LogVolumesOfLabelledMatricesAndTheirModels), so that every statement is made for every
@@ -61,9 +63,10 @@ Conventions of the formal statements:
   `t·frame_g(a) = frame_g(t·a)`.
 * The balls, the windows, the depth shifts, the rays and the limit rays of
   LatticeSystemsAtAPlaceAndIntegralStructures (its 1.3, 2.1, 3.1 and 3.3) are written for the
-  lattice system at a place of the realisation, with `π^(−s) = Φ(s, 1)`; that roadmap has no
-  companion definitions to restate. In an arity `ι` other than arity one, the balls are given as
-  boxes of the balls of arity one.
+  lattice system at a place of the realisation: they are that roadmap's companion definitions of
+  windows, rays and limit rays at `π^(−s) = Φ(s, 1)` and at the balls of one arity at the depths
+  `n ∈ ℕ`, to which they are equal once unfolded. In an arity `ι` other than arity one, the balls
+  are given as boxes of the balls of arity one.
 * Step lattices are given by their convergence (`IsWindowLimit`), never by a chosen limit, and the
   image of a ray under a matrix in the module of rays by the convergence of the depth shifts that
   defines it (`IsLimitRayOf`).
@@ -347,6 +350,29 @@ def IsExactMap {R : Type u} [CommRing R] (M : CalculusData.{u, w} R)
   ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (A : M.Object ι) (t : Matrix κ ι R) (B : M.Object κ),
     φ ι (M.relPreimage A t B) = N.relPreimage (φ ι A) t (φ κ B)
 
+/-- LatticeSystemsAtAPlaceAndIntegralStructures 1.1: a lattice system at a place over `R` is a
+strict calculus `P` over `R` with a base lattice `o` of arity one and maps `π s`, for `s ∈ ℤ`, such
+that (A1) `P` is complete in every arity; (A3) each `π s` is an exact map of `P` to itself, `π 0`
+is the identity and `π (s + s′) = π s ∘ π s′`; (A4) `π¹o ≤ o`; and (A5) every box `(π^s o)^ι` has
+value `−s·#ι`. Restated with its body. -/
+structure IsLatticeSystemAtPlace {R : Type u} [CommRing R] (P : CalculusData.{u, w} R)
+    (o : P.Object Unit) (π : ℤ → (ι : Type) → [Fintype ι] → P.Object ι → P.Object ι) : Prop
+    extends P.IsStrict where
+  /-- (A1): completeness in every arity. -/
+  isComplete : P.IsComplete
+  /-- (A3): every `π s` is exact. -/
+  isExactMap_shift : ∀ s : ℤ, P.IsExactMap P (π s)
+  /-- (A3): `π 0` is the identity. -/
+  shift_zero_eq : ∀ (ι : Type) [Fintype ι] (X : P.Object ι), π 0 ι X = X
+  /-- (A3): `π (s + s′) = π s ∘ π s′`. -/
+  shift_add_eq : ∀ (s s' : ℤ) (ι : Type) [Fintype ι] (X : P.Object ι),
+    π (s + s') ι X = π s ι (π s' ι X)
+  /-- (A4): `π¹o ≤ o`. -/
+  one_mem_homSet_shift_one : (1 : Matrix Unit Unit R) ∈ P.homSet (π 1 Unit o) o
+  /-- (A5): the box `(π^s o)^ι` has value `−s·#ι`. -/
+  value_eq_of_isBox : ∀ (s : ℤ) (ι : Type) [Fintype ι] [DecidableEq ι] (X : P.Object ι),
+    P.IsBox (fun _ => π s Unit o) X → P.value X = -((s : ℝ) * Fintype.card ι)
+
 end CalculusData
 
 /-- LogVolumesOfLabelledMatricesAndTheirModels 6.1: a convex log volume over `O`, a log-volume
@@ -373,7 +399,7 @@ structure IsPositiveValuation {L : Type*} [Lattice L] (val : L → ℝ) : Prop w
   sup_add_inf : ∀ a b, val (a ⊔ b) + val (a ⊓ b) = val a + val b
   strictMono : StrictMono val
 
-/-! ## Layer 9: Convex values force inclusions in a metric lattice -/
+/-! ## Layer 9: Inclusions from convexity of values in a metric lattice -/
 
 namespace IsPositiveValuation
 
@@ -442,7 +468,8 @@ structure Realisation (f : ConvexLogVolumeFunction O τ) where
   Φ : Multiplicative ℝ × τ.symmetries → (ι : Type) → [Fintype ι] → C.Object ι → C.Object ι
   isStrict : C.IsStrict
   isComplete : C.IsComplete
-  one_mem_homSet_of_le : ∀ p q : A.PathLabel, p ≤ q → (1 : Matrix Unit Unit O) ∈ C.homSet (U p) (U q)
+  one_mem_homSet_of_le : ∀ p q : A.PathLabel, p ≤ q →
+    (1 : Matrix Unit Unit O) ∈ C.homSet (U p) (U q)
   value_relImage_box : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     (v : Matrix κ ι O) (p : ι → A.PathLabel) (q : κ → A.PathLabel) (X : C.Object ι)
     (Y : C.Object κ), C.IsBox (U ∘ p) X → C.IsBox (U ∘ q) Y →
@@ -460,28 +487,42 @@ namespace Realisation
 
 variable {f : ConvexLogVolumeFunction O τ}
 
+/-- README 10.2: in every realisation `(C, U, Φ)` of `f`, the calculus `C` with the base lattice
+`o = U(zero, 0)` and the maps `π^s = Φ(−s, 1)` for `s ∈ ℤ` is a lattice system at a place over
+`O`: `C` is strict and complete in every arity, each `π^s` is exact, `π⁰` is the identity,
+`π^(s+s′) = π^s ∘ π^(s′)`, `π¹o ≤ o`, and every box `(π^s o)^ι` has value `−s·#ι`. -/
+theorem isLatticeSystemAtPlace (R : Realisation.{u, v, w} f) :
+    R.C.IsLatticeSystemAtPlace (R.U (A.zeroLabel 0))
+      (fun (s : ℤ) (ι : Type) [Fintype ι] (X : R.C.Object ι) =>
+        R.Φ (Multiplicative.ofAdd (-(s : ℝ)), 1) ι X) := by
+  sorry
+
 /-- README 10.2(b): the ball `B_n = U(zero, −n)` of arity one of the lattice system at a place of a
 realisation; `B_0 = U(zero, 0)` is its base lattice `o`. -/
 def depthBall (R : Realisation.{u, v, w} f) (n : ℕ) : R.C.Object Unit :=
   R.U (A.zeroLabel (-(n : ℝ)))
 
 /-- LatticeSystemsAtAPlaceAndIntegralStructures 2.1, for the lattice system at a place of a
-realisation, in an arity `ι` whose balls are the objects `B n`: the window
-`win_(s,n)(X) = (B_0 ⊓ π^(−s) X) ⊔ B_n`, with `π^(−s) = Φ(s, 1)`. -/
+realisation (10.2), in an arity `ι` whose balls are the objects `B n`: the window
+`win_(s,n)(X) = (B_0 ⊓ π^(−s) X) ⊔ B_n`, with `π^(−s) = Φ(s, 1)`. It is the window of the
+companion file of LatticeSystemsAtAPlaceAndIntegralStructures at these `π` and `B`, once
+unfolded. -/
 def windowOf (R : Realisation.{u, v, w} f) {ι : Type} [Fintype ι] [DecidableEq ι]
     (B : ℕ → R.C.Object ι) (s n : ℕ) (X : R.C.Object ι) : R.C.Object ι :=
   R.C.relImage 1 (R.C.relPreimage (B 0) 1 (R.Φ (Multiplicative.ofAdd (s : ℝ), 1) ι X)) (B n)
 
 /-- LatticeSystemsAtAPlaceAndIntegralStructures 3.1, for the lattice system at a place of a
 realisation, in an arity whose balls are the objects `B n`: a ray is a sequence `X` fixed by every
-depth shift, `win_(s,n)(X_(s+n+l)) = X_n` for all `s, l, n`. -/
+depth shift, `win_(s,n)(X_(s+n+l)) = X_n` for all `s, l, n`, as in the companion file of that
+roadmap. -/
 def IsRayOf (R : Realisation.{u, v, w} f) {ι : Type} [Fintype ι] [DecidableEq ι]
     (B : ℕ → R.C.Object ι) (X : ℕ → R.C.Object ι) : Prop :=
   ∀ s l n : ℕ, R.windowOf B s n (X (s + n + l)) = X n
 
 /-- LatticeSystemsAtAPlaceAndIntegralStructures 3.3, for the lattice system at a place of a
 realisation, in an arity whose balls are the objects `B n`: `Y` is the limit ray of `X`, the limit
-of the net `(k, l) ↦ D_(k,l) X` over `ℕ²`, depth by depth. -/
+of the net `(k, l) ↦ D_(k,l) X` over `ℕ²`, depth by depth, as in the companion file of that
+roadmap. -/
 def IsLimitRayOf (R : Realisation.{u, v, w} f) {ι : Type} [Fintype ι] [DecidableEq ι]
     (B : ℕ → R.C.Object ι) (X Y : ℕ → R.C.Object ι) : Prop :=
   ∀ n, Tendsto (fun q : ℕ × ℕ => R.C.objDist (R.windowOf B q.1 n (X (q.1 + n + q.2))) (Y n))
@@ -531,7 +572,8 @@ theorem frame_inclusions_of_mem_segment (R : Realisation.{u, v, w} f) (g : Equiv
     (I : Finset A.Coord) (hg : A.IsRenamingOn I g) {b p q r : (A.Coord →₀ ℝ) × ℝ}
     (hr : r ∈ segment ℝ p q) :
     (1 : Matrix Unit Unit O) ∈ R.C.homSet
-        (R.C.relPreimage (R.C.relImage 1 (R.U (A.frameLabel g I hg b)) (R.U (A.frameLabel g I hg p)))
+        (R.C.relPreimage
+          (R.C.relImage 1 (R.U (A.frameLabel g I hg b)) (R.U (A.frameLabel g I hg p)))
           1 (R.C.relImage 1 (R.U (A.frameLabel g I hg b)) (R.U (A.frameLabel g I hg q))))
         (R.C.relImage 1 (R.U (A.frameLabel g I hg b)) (R.U (A.frameLabel g I hg r))) ∧
       (1 : Matrix Unit Unit O) ∈ R.C.homSet
@@ -604,10 +646,11 @@ theorem one_le_add_of_neg {R : Realisation.{u, v, w} f} {g : Equiv.Perm A.Space}
 
 end IsWindowLimit
 
-/-- README 13.3(c): in every realisation, let `v` be a `ρ × κ` matrix over `O`, `p_i = frame_(g_i)(a_i)`
-labels with step lattices `Λ(p_i)`, `X` the box of the `Λ_n(p_i)` (the lattice `A_n` of the product
-`A` of the steps), and `D` the box of the lattices `U(q_j)` of labels `q_j = (y_j, γ_j)` with
-`B_n ≤ U(q_j)`. Then the number of conditions `cond(A_n; v, D) = val(vA_n + D) − val D` is
+/-- README 13.3(c): in every realisation, let `v` be a `ρ × κ` matrix over `O`,
+`p_i = frame_(g_i)(a_i)` labels with step lattices `Λ(p_i)`, `X` the box of the `Λ_n(p_i)` (the
+lattice `A_n` of the product `A` of the steps), and `D` the box of the lattices `U(q_j)` of labels
+`q_j = (y_j, γ_j)` with `B_n ≤ U(q_j)`. Then the number of conditions
+`cond(A_n; v, D) = val(vA_n + D) − val D` is
 `lim_(t→∞) (f([[1; v] | 1], (0, (t·p, q))) − f([1 | 1], (0, t·p))) − Σ_j γ_j`, and so does not
 depend on the realisation. -/
 theorem tendsto_vol_sub_vol_of_isWindowLimit (R : Realisation.{u, v, w} f) {κ ρ : Type}
