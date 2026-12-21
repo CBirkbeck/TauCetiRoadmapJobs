@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalUniformization~6",
+  "head": "dfe5efaca177df901c57998da16c04fe00c16b8a",
+  "pr": 7690,
+  "folder": "LocalUniformization",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 94 changed lines since 18fd259. Same head as the previous review; the added supplier sections 0.5 and 2.6 (the sampled targets that fall in the change) were recomputed clause by clause with a 15-row adversarial table, their Mathlib citations opened at the pin, duplication searched in Mathlib, Tau Ceti and all roadmaps; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning (unchanged file); the automatic checks all passed. One small correction (downstream consumers do not name the consumer), two format notes.",
+  "text": "751eb2816f5a9fd0",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "dfe5efaca177df901c57998da16c04fe00c16b8a",
+   "head": "adf8bb9bd1ee6893ca4c3124d76f48abff635a52",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "LocalUniformization"
+   ],
+   "corrections": true,
+   "onto": "e8236ce23690c088b24abc7458429177999f3b42"
+  }
+ }
+}
