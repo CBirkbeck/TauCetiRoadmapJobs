@@ -253861,10 +253861,26 @@
    "reported": "2026-12-21",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41167#issuecomment-7912058215"
+  },
+  {
+   "kind": "error",
+   "source": "OAI26lib",
+   "locator": "JetCompression/Spec.lean (HitsCarrier)",
+   "says": "a hit examines neutral bundles of index size r·p^{2e} over any field of characteristic p",
+   "should": "r·p^{2e}·[k : k^p]^e, since over an imperfect field no push has the smaller size and every hit holds vacuously",
+   "affects": "nothing",
+   "note": "(the library uses it over algebraically closed fields)",
+   "roadmap": "RankGapsOnThickCrossesPartII",
+   "job": "REV-DESIGN-RankGapsOnThickCrossesPartII~5",
+   "board_pr": 41007,
+   "head": "219d7b2",
+   "reported": "2026-12-21",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41007#issuecomment-7912698532"
   }
  ],
- "scanned_to": "2026-12-21T12:31:02Z",
- "updated": "2026-12-21T12:43:44Z",
+ "scanned_to": "2026-12-21T12:56:15Z",
+ "updated": "2026-12-21T12:57:47Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
