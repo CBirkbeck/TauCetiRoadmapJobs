@@ -25,7 +25,7 @@ title = "Hasse principles for higher-dimensional fields"
 year = 2009
 arxiv = "0910.2803v2"
 locator_scheme = "theorem"
-locator = "Definition 4.18"
+locator = "Definition 4.18; §2 (the condition for simple normal crossings, recalled after RS2(U))"
 url = "https://arxiv.org/abs/0910.2803v2"
 fetched_from = "https://arxiv.org/pdf/0910.2803v2"
 fetched_at = "2026-12-21T01:37:52Z"
@@ -33,7 +33,7 @@ sha256 = "99ccd6b5ea5c2aef30d98c3b60e060c1169dd77e32d45542b513d4a6ca90f6f4"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "arXiv v2, pp. 39-40; published in Annals of Mathematics 183 (2016); cite the arXiv numbering"
+version_note = "arXiv v2, pp. 39-40 (Definition 4.18) and p. 14 (§2); published in Annals of Mathematics 183 (2016); cite the arXiv numbering"
 cited_for = ["9.4"]
 
 [[source]]

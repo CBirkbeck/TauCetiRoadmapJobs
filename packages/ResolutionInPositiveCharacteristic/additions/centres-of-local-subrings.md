@@ -3,7 +3,11 @@
 Let `X` be an integral scheme with function field `K` (Mathlib's `AlgebraicGeometry.Scheme.functionField`);
 germs at the generic point embed `Γ(X, U)`, for `U` nonempty open, and every `𝒪_{X,x}` into `K`. For a
 local subring `T` of `K`, a *centre* of `T` on `X` is a point `x` such that `T` dominates `𝒪_{X,x}` (the
-order `𝒪_{X,x} ≤ T` of Mathlib's `LocalSubring`, the domination of §0.1). Prove:
+order `𝒪_{X,x} ≤ T` of Mathlib's `LocalSubring`, the domination of §0.1). For `T` the valuation ring of
+a valuation `V` of `K`, these points are the centre points of the centres of `V` of the Conventions, each
+the centre point of exactly one centre: a centre factors through `Spec 𝒪_{X,x}` at its centre point `x`,
+and a point `x` with `𝒪_{X,x} ≤ T` gives the centre `Spec T → Spec 𝒪_{X,x} → X`. So (b) extends the
+uniqueness of centres on a separated `X` from valuation rings to local subrings. Prove:
 
 - (a) if `U` is a nonempty affine open with `Γ(X, U) ⊆ T`, the point of `U` given by the prime
   `m_T ∩ Γ(X, U)` is a centre of `T`;

@@ -44,7 +44,9 @@ outside `𝔭 = m_R ∩ A`, and the localization `A_𝔭` lies in `R`, has `A_�
   localizations at primes are the local rings of the blow-up of the origin.
 - Minimality is needed: the valuation ring `V` of the order valuation of `R₀ = k[x, y/x]_{(x, y/x)}`
   contains `A`, is local and has `M·V = x·V`, but dominates `R₀` and differs from it, having dimension
-  `1` where `R₀` has dimension `2`.
+  `1` where `R₀` has dimension `2`. Minimality runs down the domination order: `R₀` is a blow-up point
+  by (b) although `V` dominates it, so the reversed condition, `S ⊆ R` for every such `S` dominating
+  `R`, would reject `R₀` and admit `V`.
 - For `M² = A·x² + A·xy + A·y²`, the chart at `x²` is `k[x, y, y/x, y²/x²] = k[x, y/x]`, the chart of `M`
   at `x`.
 - In (f), the localization `R` of `A = k[x, y]` at `(x)` is a blow-up point of `M = A·x + A·y` with
