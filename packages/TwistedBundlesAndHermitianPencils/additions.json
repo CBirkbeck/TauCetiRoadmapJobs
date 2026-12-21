@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "multiplication-by-n-surjective-on-connected-commutative-groups",
+      "supplier": "GroupSchemesOverABase",
+      "layer": "Layer 4: groups over a field and their ranks",
+      "id": "4.10",
+      "title": "Multiplication by an invertible integer on a connected commutative group scheme"
+    },
+    {
+      "slug": "ell-adic-kummer-sequence-and-tate-module-of-brauer-group",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 2: sites and scheme cohomology",
+      "id": "2.26",
+      "title": "The ℓ-adic Kummer sequence and the Tate module of the cohomological Brauer group"
+    }
+  ]
+}
