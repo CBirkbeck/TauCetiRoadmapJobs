@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NoPatchRuleByDiagonalizationPartV"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/Transcendence at commit 25d68c0: Shared/Batcher.lean; Tensor/Diagonal, files HostNetwork, HostCargo, HostPacket, HostVerify, HostCodec, Jobs, Soup, HostSimulate, Host, DSLLift, SoupFast and DiskCable; files and declarations as each section's Source line names them"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostSimulate.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostSimulate.lean"
+fetched_at = "2026-12-21T20:22:52Z"
+sha256 = "5240719c4b3b3aa51e69d8f17c88983eec10f330795cabe3d1af1634a938c67b"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+version_note = "Machine-written Lean 4 development in the publisher's own public repository openai/math (LICENSE and lean/LICENSE: Apache-2.0), unrefereed and not a pinned library; read as text, nothing built. Same key, commit and licence class as NoPatchRuleByDiagonalization (Part I), its Parts II and IV, and PlanarPricesInPositiveCharacteristic. Fetched file: Tensor/Diagonal/HostSimulate.lean. Shared/Batcher.lean and HostNetwork, HostCargo, HostPacket, HostVerify, HostCodec, Jobs, Soup, Host, DSLLift, SoupFast and DiskCable of the folder Tensor/Diagonal were read through the sources service at the same commit for the triage, and every file-and-line locator of the filed Source lines agrees with them there. The cited_for entries are the filed sections 1-9. Cite modules by file and declaration at this commit; line numbers move with every commit. Locators of forms only, never a route the roadmap relies on."
