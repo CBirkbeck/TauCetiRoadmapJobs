@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~28",
+  "head": "b2ca7d3fe6671c5d5a1eb9f76004b6f55c483d36",
+  "pr": 6911,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 94 changed lines since a47988c; checked every added passage of section 0.2, the applicable seeded sample and EGNO locators, previous findings, pinned inputs, computed examples, main record and overlaps. All automatic checks passed; dependency and section checks independently passed; Suggested.lean and all 27 elaborated signatures checked, with only 13 sorry warnings.",
+  "text": "fa29c2f4fc27302f",
+  "supplier_gaps": "add"
+ }
+}
