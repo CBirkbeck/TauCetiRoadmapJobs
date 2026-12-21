@@ -7,7 +7,7 @@ authors = "Luke Sernau (simplification, repository owner lsernau), with Claude; 
 title = "abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4 (a rewriting of the Lean proofs of the release of Alpöge et al.; commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16)"
 year = 2026
 locator_scheme = "section"
-locator = "Statements.lean (namespace Statements: the ten propositions and their explicit forms, with the docstring of Statements.malle_upper_bound); src/Lib/NumberField/Discriminant/Bounds.lean (NumberField.IsUnramifiedOutside.log_rootDiscr_le, NumberField.IsUnramifiedOutside.natAbs_discr_le, NumberField.differentExponent_le_ramificationIdx_mul)"
+locator = "Statements.lean (namespace Statements: the ten propositions and their explicit forms, with the docstring of Statements.malle_upper_bound); src/Lib/NumberField/Discriminant/Bounds.lean (NumberField.IsUnramifiedOutside.log_rootDiscr_le, NumberField.IsUnramifiedOutside.natAbs_discr_le, NumberField.differentExponent_le_ramificationIdx_mul); src/New/Vojta/TangentVectors/Main.lean (LogTangent.hasBoundedHeightRelation_or_hasShortFamily, the proof of the short-tangent statement named in the docstring of ShortTangentStatement in Suggested.lean)"
 url = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
 fetched_from = "https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md"
 fetched_at = "2026-12-19T13:28:19Z"
@@ -15,7 +15,7 @@ sha256 = "b445ebecd476a52b5966dd104f589d048cdb5903ba09eba91d6b70632c84811d"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-19"
-version_note = "Single commit 6b1a33c (Initial release, 2026-12-18); files and declarations are cited by path and name at that commit: Statements.lean and src/Lib/NumberField/Discriminant/Bounds.lean."
+version_note = "Single commit 6b1a33c (Initial release, 2026-12-18). The text recorded by url and sha256 is the repository's README.md at that commit; the files cited are read at the same commit, each at https://raw.githubusercontent.com/lsernau/abc-lean/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/<path>, and their declarations are cited by path and name: Statements.lean, src/Lib/NumberField/Discriminant/Bounds.lean and src/New/Vojta/TangentVectors/Main.lean."
 cited_for = ["14.1", "14.2", "15.2", "15.3", "16.1", "16.2", "17.1", "17.2", "17.3", "18.1", "18.2", "18.3", "18.4", "18.5", "18.6"]
 
 [[source]]

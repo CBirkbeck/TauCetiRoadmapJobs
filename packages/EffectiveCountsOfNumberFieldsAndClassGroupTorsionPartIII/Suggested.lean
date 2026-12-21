@@ -36,8 +36,8 @@ The headline theorems, in README order:
   (README 15.1);
 * without `𝒮`, the fields of degree at most `d` unramified outside `m` number at most `H(N_d(m))`
   and at most `2 ^ (2 (d log₂ (rad(m) lcm(1, …, d)) + 3)³)` (README 15.2);
-* the index condition `Ind(a)` read on the Galois group of the field on its embeddings
-  (README 16.2);
+* the index condition read on the Galois group of the field on its embeddings: a field of degree
+  at least `2` satisfies `Ind(a)` exactly when `a ≤ ind(G_K)` (README 16.2);
 * given `𝒮`, Malle's upper bound `Z(ℚ, G; x) ≤ A(n, n′) x ^ (a(G) + 1/n′)` (README 17.2);
 * the index-condition proposition in degrees at most `d` is equivalent to the upper clause of the
   weak Malle conjecture for the transitive groups of degree `2, …, d` (README 17.3);
@@ -261,16 +261,17 @@ theorem mul_logb_pow_three_le_logb_hermiteCountBound_and_le (N : ℕ) (hN : 1 �
   sorry
 
 /-- README 15.2: the bound `N_d(m) = rad(m) ^ (d − 1) · Π_(p ∣ m) p ^ (d ⌊log_p d⌋)` for the
-absolute discriminant of a field of degree at most `d` unramified outside `m`. -/
+absolute discriminant of a field of degree at most `d` unramified outside `m`; `N_0(m) = 1`, the
+exponent `d − 1` being natural subtraction. -/
 def discrBoundUnramifiedOutside (d m : ℕ) : ℕ :=
   (∏ p ∈ m.primeFactors, p) ^ (d - 1) * ∏ p ∈ m.primeFactors, p ^ (d * Nat.log p d)
 
 /-- README 15.2: **fields unramified outside `m` without `𝒮`.** Let `A` be a field of
-characteristic `0` and `d, m ≥ 1`. The set `U(d, m)` of embedded fields of degree at most `d`
-unramified outside `m` is finite, has at most `H(N_d(m))` elements, and at most
+characteristic `0`, `d` a natural number and `m ≥ 1`. The set `U(d, m)` of embedded fields of
+degree at most `d` unramified outside `m` is finite, has at most `H(N_d(m))` elements, and at most
 `2 ^ (2 (d log₂ (rad(m) lcm(1, …, d)) + 3)³)` elements. -/
 theorem finite_and_ncard_fieldsUnramifiedOutside_le_hermiteCountBound (A : Type*) [Field A]
-    [CharZero A] (d m : ℕ) (hd : 1 ≤ d) (hm : 1 ≤ m) :
+    [CharZero A] (d m : ℕ) (hm : 1 ≤ m) :
     (fieldsUnramifiedOutside A d m).Finite ∧
       (fieldsUnramifiedOutside A d m).ncard ≤
         hermiteCountBound (hermiteTheorem.rankOfDiscrBdd (discrBoundUnramifiedOutside d m))
@@ -297,13 +298,13 @@ def HasGaloisGroup {A : Type*} [Field A] [CharZero A] (K : IntermediateField ℚ
     (galoisGroupOnEmbeddings K).map e.permCongrHom.toMonoidHom = G
 
 /-- README 16.2: **the index condition is a condition on the Galois group.** Let `A` be an
-algebraically closed field of characteristic `0` and `K ⊆ A` an embedded field. Then `K`
-satisfies Malle's index condition `Ind(a)` if and only if every element of `G_K` other than the
-identity has index at least `a`. -/
-theorem satisfiesIndexCondition_iff_forall_le_permIndex (A : Type*) [Field A] [IsAlgClosed A]
-    [CharZero A] (K : IntermediateField ℚ A) (hK : FiniteDimensional ℚ K) (a : ℕ) :
-    SatisfiesIndexCondition K a ↔
-      ∀ g ∈ galoisGroupOnEmbeddings K, g ≠ 1 → a ≤ permIndex g := by
+algebraically closed field of characteristic `0` and `K ⊆ A` an embedded field of degree at least
+`2`. Then `K` satisfies Malle's index condition `Ind(a)` if and only if `a ≤ ind(G_K)`, the least
+index of an element of its Galois group `G_K` on the embeddings other than the identity; `G_K` has
+such an element because it acts transitively on at least two embeddings (README 16.1(i)). -/
+theorem satisfiesIndexCondition_iff_le_malleIndex (A : Type*) [Field A] [IsAlgClosed A]
+    [CharZero A] (K : IntermediateField ℚ A) (hK : 2 ≤ Module.finrank ℚ K) (a : ℕ) :
+    SatisfiesIndexCondition K a ↔ a ≤ malleIndex (galoisGroupOnEmbeddings K) := by
   sorry
 
 /-! ## Layer 17: The forms with an arbitrary exponent, and Malle's upper bound -/
@@ -346,11 +347,11 @@ theorem malleCount_le_fieldCountConstant_mul_rpow (hS : ShortTangentStatement) (
   sorry
 
 /-- README 17.3: **the index-condition form is the upper half of the weak Malle conjecture.** Let
-`A` be an algebraically closed field of characteristic `0` and `d ≥ 1`. Then `Malle(d, ε)` holds
-for every `ε > 0` if and only if, for every `m` with `2 ≤ m ≤ d` and every transitive subgroup
-`G ≠ 1` of `S_m`, the upper clause of `MalleWeak(ℚ, G)` holds. -/
+`A` be an algebraically closed field of characteristic `0` and `d` a natural number. Then
+`Malle(d, ε)` holds for every `ε > 0` if and only if, for every `m` with `2 ≤ m ≤ d` and every
+transitive subgroup `G ≠ 1` of `S_m`, the upper clause of `MalleWeak(ℚ, G)` holds. -/
 theorem forall_malleCountBound_iff_forall_malleWeakUpper (A : Type*) [Field A] [IsAlgClosed A]
-    [CharZero A] {d : ℕ} (hd : 1 ≤ d) :
+    [CharZero A] (d : ℕ) :
     (∀ ε : ℝ, 0 < ε → MalleCountBound A d ε) ↔
       ∀ m : ℕ, 2 ≤ m → m ≤ d → ∀ G : Subgroup (Equiv.Perm (Fin m)),
         MulAction.IsPretransitive G (Fin m) → G ≠ ⊥ → MalleWeakUpper A G := by
