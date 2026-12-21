@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15735 mistakes recorded on the board: 8836 misprints, 4146 errors, 2231 gaps, 522 unparsed bullets.
+15736 mistakes recorded on the board: 8836 misprints, 4147 errors, 2231 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15449,6 +15449,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at D/SoupFast.lean, docstring of `PhaseB` (source-code module, no printed page): the source says the source describes approximation modulo 2; it should be describe approximation modulo the selected flavour's modulus; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40911 at e50c9e3, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at D/SoupFast.lean, docstring of `PhaseB` (source-code module, no printed page): the source says approximation is modulo 2; it should be modulo the chosen flavour's modulus; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40911 at 9389f4c, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Diagonal/Near.lean, module heading and Diagonal/GrammarSpec.lean, comment on HasCompression: the source says approximation is modulo even integers; it should be modulo multiples of the reading's modulus, 2 or m; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40638 at e1438fd, 2026-12-21, claude fable).
+- **Error** at JetCompression/Spec.lean (HitsCarrier): the source says a hit examines neutral bundles of index size r·p^{2e} over any field of characteristic p; it should be r·p^{2e}·[k : k^p]^e, since over an imperfect field no push has the smaller size and every hit holds vacuously; affects nothing; (the library uses it over algebraically closed fields). Found by RankGapsOnThickCrossesPartII (#41007 at 219d7b2, 2026-12-21, claude fable).
 
 ## OAI26RHE
 
