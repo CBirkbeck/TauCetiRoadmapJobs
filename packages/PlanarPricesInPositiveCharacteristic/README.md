@@ -53,9 +53,9 @@ Prove: let K be a field, X a set of sites and p a dual-test price on X over K.
 
 Locator: OAI26lib, FF/Existence.lean (log, laws), where a dual-test price on a finite set of sites is read as a price with sum constant its width.
 
-*Needs:* ArithmeticTensorPricesPartII §8.4; SpectralPointsOfPlacedTensors §§1.3, 4.1 and 5.1.
+*Needs:* ArithmeticTensorPricesPartII §8.4; SpectralPointsOfPlacedTensors §§1.2–1.4, 4.1 and 5.1.
 
-Route: (a) d_p(a, a) = 0 because a tensor with all legs at one site costs 0, d_p is symmetric because E_ab(2) and E_ba(2) are one object, and the triangle inequality follows from the restriction E_ac(2) ≤ E_ab(2) ⊗ E_bc(2) and additivity. (b) Monotonicity and additivity on nonzero tensors are laws of p. The sum law of ArithmeticTensorPricesPartII §8.4(a) with #J = 2 gives p(T + U) ≤ max(p(T), p(U)) + w_p(S). An object and its grouped tensor restrict to each other, since restriction of placed tensors is restriction of their grouped tensors (SpectralPointsOfPlacedTensors §1.3), so they have the same price; padding a tensor from S to S′ ⊇ S adds legs of dimension 1, which changes neither the object's class under restriction nor its price. The value on E_ab(2) is d_p(a, b), and the shared-bit price H_S(Δ_S(2)) is w_p(S) by definition.
+Route: (a) d_p(a, a) = 0 because a tensor with all legs at one site costs 0, d_p is symmetric because E_ab(2) and E_ba(2) are one object, and the triangle inequality follows from the restriction E_ac(2) ≤ E_ab(2) ⊗ E_bc(2) (SpectralPointsOfPlacedTensors §1.2) and additivity. (b) Monotonicity and additivity on nonzero tensors are laws of p. The sum law of ArithmeticTensorPricesPartII §8.4(a) with #J = 2 gives p(T + U) ≤ max(p(T), p(U)) + w_p(S). An object and its grouped tensor (SpectralPointsOfPlacedTensors §1.3) restrict to each other, since restriction of placed tensors with legs in a common party type is restriction of their grouped tensors (SpectralPointsOfPlacedTensors §1.4(a)), so they have the same price; padding a tensor from S to S′ ⊇ S adds legs of dimension 1, which changes neither the object's class under restriction nor its price. The value on E_ab(2) is d_p(a, b), and the shared-bit price H_S(Δ_S(2)) is w_p(S) by definition.
 
 API, proved here:
 
@@ -106,7 +106,7 @@ A dual test over ℚ that is not a span; two sites; the cut pseudometric of a fl
 
 ### Dependencies
 
-1.1 uses ArithmeticTensorPricesPartII §8.4 and Mathlib's dual of a free quotient. 1.2 uses ArithmeticTensorPricesPartII §8.4 and SpectralPointsOfPlacedTensors §§1.3, 4.1 and 5.1. 1.3 uses 1.1, 1.2, ArithmeticTensorPricesPartII §8.4 and SpectralPointsOfPlacedTensors §§1.3, 4.1, 4.4 and 5.1. 1.4 uses 1.2 and ArithmeticTensorPrices §§8.4 and 9.4.
+1.1 uses ArithmeticTensorPricesPartII §8.4 and Mathlib's dual of a free quotient. 1.2 uses ArithmeticTensorPricesPartII §8.4 and SpectralPointsOfPlacedTensors §§1.2–1.4, 4.1 and 5.1. 1.3 uses 1.1, 1.2, ArithmeticTensorPricesPartII §8.4 and SpectralPointsOfPlacedTensors §§1.3, 4.1, 4.4 and 5.1. 1.4 uses 1.2 and ArithmeticTensorPrices §§8.4 and 9.4.
 
 ## Layer 2: The residue reading of the diagonal argument
 
@@ -455,7 +455,7 @@ Prove: let K be a field, E a real normed space, and P the set of dual-test price
 
 Route:
 
-1. (a) P is closed in the compact set of dual-test prices with wire pseudometric at most ‖a − b‖ (ArithmeticTensorPricesPartII §8.4(c)), the conditions d_p(a, b) = ‖a − b‖ being closed. A chain in P has a lower bound in P: the sets {q ∈ P : q ≤ c}, c in the chain, are closed, nonempty and directed, so they have a common point (Mathlib `IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed`). Zorn's lemma for lower bounds (Mathlib `zorn_ge₀`) gives a minimal element.
+1. (a) P is closed in the compact set of dual-test prices with wire pseudometric at most ‖a − b‖ (ArithmeticTensorPricesPartII §8.4(c)), the conditions d_p(a, b) = ‖a − b‖ being closed. Let P be nonempty. Every chain in P has a lower bound in P: the empty chain is bounded by any member of P; for a nonempty chain the sets {q ∈ P : q ≤ c}, c in the chain, are closed in the compact set P, nonempty and directed, so they have a common point (Mathlib `IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed`, which asks for a nonempty family). Zorn's lemma for lower bounds (Mathlib `zorn_ge₀`) gives a minimal element.
 2. (b) Put a(i) = u_i, b(i) = 0 and c(i) = a·u_i for the sites u_i of x. Then ‖u_i − a·u_i‖ = (1 − a)·‖u_i − 0‖ and ‖a·u_i − 0‖ = a·‖u_i − 0‖, so c(i) lies at fraction 1 − a between a(i) and b(i), and 5.1 gives p((δ_a)_*x) ≤ a·p(x) + (1 − a)·p(x placed at 0). The last price is 0, as all legs then lie at one site (ArithmeticTensorPricesPartII §8.4(a)).
 3. (c) For a > 0, the function D_a q(x) = a⁻¹·q((δ_a)_*x) is a dual-test price (1.2, API) with wire pseudometric a⁻¹·‖a·u − a·v‖ = ‖u − v‖, so D_a maps P to P, with inverse D_(1/a). For a minimal p and a ≤ 1, (b) gives D_a p ≤ p, hence D_a p = p. For a > 1 apply this to 1/a.
 
@@ -537,7 +537,7 @@ Prove: let p be a prime for which the forms of 6.1 hold, and K a field of charac
 - (d) some spectral point on four parties over K has a wire pseudometric that is non-tree at the crossing pairing;
 - (e) the crossing has no cheap resolutions over K.
 
-Clauses (b)–(e) are the counterparts in characteristic p of ArithmeticTensorPricesPartII §9.3(a)–(c).
+Clauses (b), (d) and (e) are the counterparts in characteristic p of ArithmeticTensorPricesPartII §9.3(b), (a) and (c); of clause (c), ArithmeticTensorPricesPartII §9.3(b) states only the case of the corners of a unit square.
 
 *Needs:* 5.4, 6.1; ArithmeticTensorPrices §§9.2 and 9.3; SpectralPointsOfPlacedTensors §§5.2, 8.1 and 9.2.
 
@@ -581,7 +581,7 @@ So neither side of the criterion of SpectralPointsOfPlacedTensors §9.2 holds ov
 
 *Needs:* 4.3, 5.2, 5.4, 6.2, 6.3; ArithmeticTensorPricesPartII §§8.4 and 9.3; ArithmeticTensorPrices §9.3; SpectralPointsOfPlacedTensors §9.2.
 
-Route: in characteristic p, (a) is 4.3 and (b)–(f) are 6.2 by 6.3. In characteristic 0, (a) is ArithmeticTensorPricesPartII §8.4(d), and (b) follows by 5.4. Then (c)–(f) follow from (b) by ArithmeticTensorPrices §9.3(b)–(d), as in 6.2; in characteristic 0 they are also ArithmeticTensorPricesPartII §9.3. The last clause of (c) is 5.2 with C = ℝ². The two consequences are SpectralPointsOfPlacedTensors §9.2 with (f), and (b).
+Route: in characteristic p, (a) is 4.3 and (b)–(f) are 6.2 by 6.3. In characteristic 0, (a) is ArithmeticTensorPricesPartII §8.4(d), and (b) follows by 5.4. Then (c)–(f) follow from (b) by ArithmeticTensorPrices §9.3(b)–(d), as in 6.2; in characteristic 0 the first clause of (c), (e) and (f) are also ArithmeticTensorPricesPartII §9.3(b)–(c). The last clause of (c) is 5.2 with C = ℝ². The two consequences are SpectralPointsOfPlacedTensors §9.2 with (f), and (b).
 
 Route detail: in full.
 
@@ -630,7 +630,7 @@ Not in this roadmap, and owned by no roadmap:
 
 2.2 and 2.3 belong with the diagonal argument of ArithmeticTensorPricesPartII §8.1: in the library its inputs (a)–(e) rest on them, in the dyadic reading, as the inputs of 2.4 and the statement 3.2 do in the residue reading. They are owned here, as the theory of local certificates and polygons common to both readings. The steps that 2.2, 2.3 and 2.4 outline are theorems of the library, not statements of another roadmap.
 
-6.4 combines this roadmap's characteristic-p statements with characteristic 0, which is ArithmeticTensorPricesPartII §§8.4(d) and 9.3, cited here and not restated.
+6.4 combines this roadmap's characteristic-p statements with characteristic 0, where its input is ArithmeticTensorPricesPartII §8.4(d) and ArithmeticTensorPricesPartII §9.3 states the first clause of 6.4(c), 6.4(e) and 6.4(f); both are cited here and not restated.
 
 Nearby objects. 5.4 obtains geometric prices over every field from minimal dual-test prices directly, through the local-price law and the shared-bit price; ArithmeticTensorPricesPartII §9.0(a) obtains them over ℂ from tight conic profiles of minimal dual-test prices. 5.1 and 5.2, owned here, contain as the case C = E the joint convexity and the shared bit of the tensor valuations of GaussianModelsFromPlanarPrices, which are ln 2 times the price systems of SpectralPointsOfPlacedTensors; their local-price law is ArithmeticTensorPrices §9.4. The four-point condition is the instance at four sites of the condition of SpectralPointsOfPlacedTensors (Conventions); no metric-space form is used.
 
