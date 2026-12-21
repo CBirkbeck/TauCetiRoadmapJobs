@@ -63,8 +63,11 @@ and the lattice of line bundles trivial along D.
 ## Conventions
 
 **(i) Schemes and line bundles.** Schemes are arbitrary; no universe restriction is part of any
-statement. k denotes a field, and a k-point of a k-scheme is a section of its structure morphism.
-Line bundles are invertible sheaves (Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`), as in
+statement. The statements §§7–16 of Convention (v) were filed for schemes in universe 0, the
+universe in which the formal library states them (OAI26lib, Cover.lean and Sheet.lean): that case
+of each statement below is a target of this roadmap beside the general one, and follows from it by
+specialisation. k denotes a field, and a k-point of a k-scheme is a section of its structure
+morphism. Line bundles are invertible sheaves (Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`), as in
 RankGapsOnThickCrosses Convention (ii); L^m is the m-th tensor power and L^(−1) the dual. A
 function is a section of O. Relations between sections of line bundles are asserted through
 specified isomorphisms: for f : Y → X and a section s of L, f^*s is a section of f^*L, and
@@ -128,8 +131,9 @@ written is complete from Mathlib, Tau Ceti, the cited sections and earlier secti
 statement is exact and the route names the steps in order, the detailed proof being the formal
 library's at the declarations named; *applied* that the statement is a known result, stated at its
 home or in a section this roadmap adds there, with the case used written out. A statement whose
-locator holds a declaration with a closed proof is *proved in the collection's Lean development*;
-nothing in this roadmap rebuilds it.
+locator holds a declaration with a closed proof is *proved in the collection's Lean development*
+for schemes in universe 0 (Convention (i)); nothing in this roadmap rebuilds that proof, and the
+statement for schemes of every universe is this roadmap's.
 
 **(v) Section ids.** The sections of each layer are numbered from 1. The parts of
 TwistedBundlesAndHermitianPencils are also cited in one continuous numbering, in which this part
@@ -335,8 +339,10 @@ Mathlib `AlgebraicGeometry.IsProper`, `AlgebraicGeometry.Flat`, `AlgebraicGeomet
 
 ### Examples
 
-- The endpoint surface of 4.1 with d = 2 over a field of characteristic ≠ 2 is the smooth quadric
-  {T² = x² − y² + w²}, a spectral sheet with corner values ±1 on Y and ±i on W (i² = −1).
+- The endpoint surface of 4.1 with d = 2 over a field of characteristic ≠ 2 containing an element i
+  with i² = −1 is the smooth quadric {T² = x² − y² + w²}, a spectral sheet with corner values ±1 on
+  Y and ±i on W. Over 𝔽₃ the book restricts at c_W to T² + 1, whose values at 0, 1, 2 are 1, 2, 2:
+  the corner fibre of W has no 𝔽₃-point, and the quadric is a spectral cover carrying no sheet.
 - Over a field of characteristic ≠ 2 the book T² − x² has as spectral cover the union of the
   planes T = x and T = −x in ℙ³_k, a cover of degree 2 of ℙ²_k whose X is not integral and whose
   curve D = {x = 0, T² = 0} is a double line; at both corners the book restricts to T², so it
@@ -723,9 +729,10 @@ AlgebraicVectorBundles §4.3); proved in the collection's Lean development.
 
 ### Examples
 
-- For d = 2 over a field of characteristic ≠ 2, the quadric cone of 1.2 (book T² − y² − w², corner
-  values ±1 on both sides) and the smooth quadric of the endpoint (book T² − x² + y² − w², corner
-  values ±1 on Y and ±i on W) are joined by the family over ℙ¹_k of 3.2(d); its ink δ is
+- For d = 2 over a field of characteristic ≠ 2 containing an element i with i² = −1, the quadric
+  cone of 1.2 (book T² − y² − w², corner values ±1 on both sides) and the smooth quadric of the
+  endpoint (book T² − x² + y² − w², corner values ±1 on Y and ±i on W) are joined by the family
+  over ℙ¹_k of 3.2(d); its ink δ is
   ((2μ_A + 2μ_Z)·(−2μ_A − 2μ_Z))·((2μ_A + 2iμ_Z)·(−2μ_A − 2iμ_Z)), which vanishes at
   (1 : −1) and (1 : i), where two corner roots of one side meet.
 
@@ -815,8 +822,10 @@ definitions, the remark T1; (b) applied; (c), (d) T1; proved in the collection's
 - The hypothesis d ≠ 0 in k is needed in (b): in characteristic p, F_p = (T − x + y + w)^p, since
   (−w)^p = −w^p for p odd and −w² = w² for p = 2; the endpoint model of degree p is a p-fold plane,
   neither reduced nor smooth.
-- For d = 2 in characteristic ≠ 2 the endpoint model is the smooth quadric {T² = x² − y² + w²}, with
-  corner values ±1 at c_Y and ±i at c_W (i² = −1).
+- For d = 2 in characteristic ≠ 2 the endpoint model is the smooth quadric {T² = x² − y² + w²}; when
+  k contains an element i with i² = −1 it is a spectral sheet with corner values ±1 at c_Y and ±i
+  at c_W. Over 𝔽₃ the restriction T² + 1 at c_W has no root, so the model carries no sheet there:
+  (c) needs the roots of T^d = −1 in k.
 - The identity behind (d), for q = 2: in characteristic 2 with c² + c = 1, that is c a primitive
   cube root of unity in 𝔽_4, (X + cb + b)³ − (X + cb)³ = X²b + Xb² + (c² + c + 1)b³ = X²b + Xb².
 
@@ -981,7 +990,8 @@ EtaleCohomologyFoundations §F.3.
   T⁴ = −1 at c_W in an algebraic closure of 𝔽_3, and 4.2(c) says that H²(X, ℚ_ℓ(1)) is spanned by
   line bundles, so that its Picard number is b₂ = 22.
 - For p = 2 and e = 1 the endpoint model of degree 3 is the cubic surface T³ = x³ + y³ + w³ (signs
-  vanish in characteristic 2), whose corner values are the three cube roots of 1 on both sides.
+  vanish in characteristic 2); over a field containing 𝔽₄ its corner values are the three cube roots
+  of 1 on both sides, whereas over 𝔽₂ the only cube root of 1 is 1.
 
 ### Dependencies
 
@@ -1195,19 +1205,44 @@ another route; against 2.1–4.3:
   relative dimension m ≥ 1 at a k-rational point whose ideal is I, then X′ is smooth over k of
   relative dimension m along E, and E is a projective space of dimension m − 1 over k on which
   O(−E) restricts to O(1).
-  - Route: X′ = Proj_X ⊕_j (I·H)^j ⊗ H^(−j); the surjection from the symmetric algebra on
-    O_X^(n+1) sending the basis to the t_i gives the closed immersion (§0.3) and the restriction of
-    O(1) (StableReduction §4.1, O(1) being the ideal of E twisted by b^*H); at a smooth rational
-    point, local coordinates make the charts of X′ affine spaces over the charts of X. For m = 2 the
-    second sentence is in Tau Ceti
+  - Route: X′ is the relative Proj of the Rees algebra ⊕_j I^j, whose O(1) is the ideal O(−E) of
+    the exceptional divisor (StableReduction §4.1). The t_i lie in the degree-one piece I·H of the
+    twisted Rees algebra ⊕_j I^j ⊗ H^j (I^j ⊗ H^j = I^j·H^j inside H^j, H being invertible), not
+    in the degree-one piece I of ⊕_j I^j. The two algebras have the same relative Proj: where H
+    has a generator e, the map φ_e sending a ⊗ e^j to a is a graded isomorphism of the twisted
+    algebra onto ⊕_j I^j; for a unit v, φ_(v·e) is φ_e followed by multiplication by v^(−j) in
+    degree j, which induces the identity on relative Proj and multiplies the sections of O(1) by
+    v^(−1); so the local isomorphisms glue to an isomorphism over X, and s ↦ φ_e(s) ⊗ e, which does
+    not depend on e, identifies O(1) of the twisted algebra with O(−E) ⊗ b^*H. The t_i generate
+    I·H, which generates the twisted algebra, so the graded map from the symmetric algebra on
+    O_X^(n+1) to it sending the basis to the t_i is onto in every positive degree and gives a
+    closed immersion of X′ into ℙ^n_X pulling O(1) back to O(1) (§0.3).
+    For the second sentence let x be the rational point. Étale coordinates (§0.8) give an open
+    V ∋ x and an étale g : V → 𝔸^m_k; after a translation g(x) = 0, and after removing the other
+    points of g⁻¹(0), which is étale over k, g⁻¹(0) is the reduced point x, so I is generated on V
+    by the pulled-back coordinates. Blowing up commutes with flat base change (Tau Ceti
+    `AlgebraicGeometry.Scheme.IdealSheafData.isPullback_blowupMap_of_flat`), so b⁻¹(V) is the base
+    change along g of the blow-up of 𝔸^m_k at the origin, and étale over it. That blow-up is
+    covered by the m charts Spec k[t_j, t_i/t_j (i ≠ j)], each an affine m-space over k, so b⁻¹(V)
+    is smooth of relative dimension m over k (on a chart the new coordinates form an étale map to
+    affine space, Tau Ceti `TauCeti.AlgebraicGeometry.etale_coordinateBlowupChartMap`); and E, the
+    fibre b⁻¹(x), is the fibre over the origin of that blow-up, ℙ^(m−1)_k, on which O(−E) restricts
+    to O(1). The charts of X′ are affine spaces over k, not over the charts of X: b is not smooth
+    (Checks). For m = 2 the second sentence is in Tau Ceti
     (`AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp_of_closedPoint`,
     `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowupExceptionalIsoProjectiveLine_of_closedPoint`).
-  - *Needs:* §§0.3 and 4.11; StableReduction §4.1; Tau Ceti
-    `AlgebraicGeometry.Scheme.IdealSheafData.isProjective_blowupToBase`.
+  - *Needs:* §§0.3, 0.8 and 4.11; StableReduction §4.1; Tau Ceti
+    `AlgebraicGeometry.Scheme.IdealSheafData.isProjective_blowupToBase`,
+    `AlgebraicGeometry.Scheme.IdealSheafData.isPullback_blowupMap_of_flat`,
+    `TauCeti.AlgebraicGeometry.etale_coordinateBlowupChartMap`.
   - Checks: for X = 𝔸²_k, I the ideal of the origin, H = O and t = (x, y), X′ ⊂ ℙ¹ × 𝔸² is
     {x·T_1 = y·T_0} and O(1) restricts to O(−E); for ℙ²_k blown up at a point with H = O(1) and the
-    two linear forms through it, O(1) restricts to p^*O(1) ⊗ O(−E), the pencil of lines through the
-    point.
+    two linear forms through it, which are sections of I·H = I(1) while I itself has no nonzero
+    global section, O(1) restricts to p^*O(1) ⊗ O(−E), the pencil of lines through the point,
+    whereas O(1) of the untwisted Rees algebra restricts to O(−E); the blow-up of 𝔸²_k at the
+    origin is smooth over k, its chart (u, t) ↦ (u, ut) being an affine plane over k, but the
+    blow-up morphism is not: the fibres of that chart over (0, 0), (1, 0) and (0, 1) are a line, a
+    point and empty.
 - **The section this roadmap adds, §4.28, at the end of Layer 4: connectedness of zero schemes of
   regular sections of ample line bundles.**
   - (a) Let k be a field, X a connected proper k-scheme, L an ample line bundle on X and s a
