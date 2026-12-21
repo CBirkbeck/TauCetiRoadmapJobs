@@ -13,11 +13,11 @@ The headline theorems:
   - if E of an iterated extension of copies of a good code A is approximable over a repertoire with error e, then E(A) is approximable over it with error e + 1/N.
 - *Common complements.* Over a field with more elements than there are maps, finitely many surjective linear maps from one space onto spaces of one finite dimension are all bijective on some subspace.
 
-RankTestsAndBlockApproximation supplies the language of the extraction theorem: tuples, their short exact sequences, nearness and approximability over a repertoire. The corners use two general statements of commutative algebra that this roadmap proves in its first layer and that belong with DeformationAndDerivedPatchingAlgebra and ZeroDimensionalIdeals: the length test for freeness, and the monomial ideals of truncated polynomial rings with their annihilators. Mathlib supplies the avoidance of finitely many proper subspaces. The extraction theorem is the linear algebra behind the compression of jets in the formal library that accompanies the manuscript on the Tate conjecture for divisors in positive characteristic.
+RankTestsAndBlockApproximation supplies the language of the extraction theorem: tuples, their short exact sequences, nearness and approximability over a repertoire. The corners use two general statements of commutative algebra that this roadmap adds to DeformationAndDerivedPatchingAlgebra and to ZeroDimensionalIdeals: the length test for freeness, and the monomial ideals of truncated polynomial rings with their annihilators. Mathlib supplies the avoidance of finitely many proper subspaces. The extraction theorem is the linear algebra behind the compression of jets in the formal library that accompanies the manuscript on the Tate conjecture for divisors in positive characteristic.
 
 ## How to read the build
 
-Layer 1 below proves four general facts that later layers use in special cases: common complements of finitely many subspaces, transport along equal kernels, the length test for freeness, and the monomial ideals of truncated polynomial rings with their annihilators. Layer 2 treats corners, their staircases and tails, and coarse corners; it uses the last two facts. Layer 3 defines setups, codes, framing, agreement and extractors. Layer 4 proves the goodness half of the theory. Layer 5 cuts strips out of a good code and chooses frames. These give a tuple, which is shown to depend on the choices only up to (1/N)-nearness, and to be compatible with extensions and direct sums. Layer 6 descends approximability along iterated extensions, proves the extraction theorem, and derives its consequences. The size of the field is used in one place only, the existence of frames (5.3).
+Layer 1 below proves two general facts of linear algebra that later layers use in special cases: common complements of finitely many subspaces, and transport along equal kernels. Layer 2 treats corners, their staircases and tails, and coarse corners; it uses the length test for freeness and the monomial ideals of truncated polynomial rings, which this roadmap adds to DeformationAndDerivedPatchingAlgebra and ZeroDimensionalIdeals. Layer 3 defines setups, codes, framing, agreement and extractors. Layer 4 proves the goodness half of the theory. Layer 5 cuts strips out of a good code and chooses frames. These give a tuple, which is shown to depend on the choices only up to (1/N)-nearness, and to be compatible with extensions and direct sums. Layer 6 descends approximability along iterated extensions, proves the extraction theorem, and derives its consequences. The size of the field is used in one place only, the existence of frames (5.3).
 
 ## Conventions
 
@@ -40,22 +40,22 @@ Layer 1 below proves four general facts that later layers use in special cases: 
     - Setup.l is L.
     - Code.Frames is framing (3.4), Code.Frame is a frame (5.3) and Extractor is an extractor (3.5).
     - Its class Extraction bundles 4.1, 4.2, 4.4, 4.3 and the existence of an extractor over infinite fields.
-  - The following have no counterpart in the library, and their statements and routes are given in full here:
+  - The following have no counterpart in the library, and their statements and routes are given in full, here or in the sections this roadmap adds to its suppliers, DeformationAndDerivedPatchingAlgebra §7.11 and ZeroDimensionalIdeals §2.5:
     - the general statement 1.1 (the library has its case of an infinite field and a finite-dimensional space);
-    - the length test for freeness (1.3) and the monomial ideals of truncated polynomial rings (1.4) in general; the library has their cases for the ring A_(m,B);
+    - the length test for freeness (DeformationAndDerivedPatchingAlgebra §7.11) and the monomial ideals of truncated polynomial rings (ZeroDimensionalIdeals §2.5) in general; the library has their cases for the ring A_(m,B);
     - the staircases and tails of 2.4 for every κ and every n;
     - frames and extractors over finite fields with at least 2d elements.
   - Transport along equal kernels (1.2) is the library's general statement Extraction/Near.lean, gauge, with the same hypotheses.
-  - The library is machine-written and unrefereed. Every route below is written out from Mathlib, Tau Ceti, RankTestsAndBlockApproximation and earlier sections, and no statement rests on the library.
+  - The library is machine-written and unrefereed. Every route below is written out from Mathlib, Tau Ceti, RankTestsAndBlockApproximation, the sections this roadmap adds to its suppliers and earlier sections, and no statement rests on the library.
 - **Formal statements.**
   - The companion Lean file states, against the pinned Mathlib and Tau Ceti and in the namespace of this roadmap, the headlines 1.1, 2.4, 4.1, 4.2, 4.3, 4.4, 6.4 and 6.5.
   - It also states the definitions these use: corners with their laws and size, setups and allowed families, codes with their laws, size, layering and goodness, morphisms, extensions, iterated extensions and products of codes, framing, agreement and extractors.
   - Tuples, nearness, short exact sequences, repertoires and approximability are restated there under their names in RankTestsAndBlockApproximation, since a roadmap file cannot import another.
   - Strip spaces, frames and the tuple of a frame (Layer 5) are the route of 6.4 and are not stated there.
 
-## Layer 1: Common complements, transport along equal kernels, lengths and monomial ideals
+## Layer 1: Common complements and transport along equal kernels
 
-This layer proves four general statements of linear and commutative algebra, each at the generality of its subject. Later layers use them in special cases: common complements for frames (5.3), transport along equal kernels for the comparison of frames (5.6), and the length test and the monomial ideals of truncated polynomial rings for corners (2.1, 2.3 and 2.4).
+This layer proves two general statements of linear algebra, each at the generality of its subject. Later layers use them in special cases: common complements for frames (5.3), and transport along equal kernels for the comparison of frames (5.6).
 
 ### 1.1 Common complements of finitely many subspaces
 
@@ -97,69 +97,13 @@ Locator: OAI26lib, Extraction/Near.lean, gauge.
 - *Equal dimensions cannot be dropped.* Take Z = X = k, Y = k², α the identity and β the inclusion of the first axis. Both kernels are 0, but no isomorphism k → k² exists.
 - *u is not unique.* For α = β = 0, every isomorphism X → Y works.
 
-### 1.3 The length test for freeness
-
-Prove: let A be a commutative ring of finite length as a module over itself, and M an A-module generated by a finite family (m_1, …, m_n). Then length_A(M) ≤ n·length_A(A), with equality exactly when (m_1, …, m_n) is a basis of M.
-
-Local form: let (A, 𝔪) be local of finite length, M finitely generated, and ρ the dimension of M/𝔪M over A/𝔪. Then length_A(M) ≤ ρ·length_A(A), with equality exactly when M is free. M is then free of rank ρ, and every family of ρ elements whose classes form a basis of M/𝔪M is a basis of M.
-
-Algebra form: if moreover A is an algebra over a field k for which k → A/𝔪 is an isomorphism, the length over A of an A-module is its dimension over k.
-
-Route:
-- Length is additive on 0 → K → A^n → M → 0, and length(A^n) = n·length(A) is finite. So the bound holds, with equality exactly when K = 0, that is, when the family is a basis (Mathlib `Module.length_eq_add_of_exact`, `Module.length_pi`, `Module.length_eq_zero_iff`).
-- By Nakayama's lemma, lifts of a basis of M/𝔪M generate M (Mathlib `IsLocalRing.map_mkQ_eq_top`); the first statement with n = ρ gives the local form. A free M of rank ρ′ has M/𝔪M of dimension ρ′ and length ρ′·length_A(A) (Mathlib `Module.length_of_free_of_finite`), so ρ′ = ρ.
-- Restriction of scalars along k → A, whose residue extension has degree 1, keeps lengths, and over k lengths are dimensions (Mathlib `IsLocalRing.length_restrictScalars`, `Module.length_eq_finrank`).
-
-This statement belongs at the end of DeformationAndDerivedPatchingAlgebra Layer 7, beside the freeness criteria over local rings stated there, none of which is this one. No roadmap, and neither Mathlib nor Tau Ceti, states it. It is stated here because 2.3 uses its case A = A_(m,B).
-
-Locator: OAI26lib, Extraction/Corner.lean, Full.head. This is the case A = k[x, t]/(x^m, t^B), by a count of dimensions; the general form is not in the library.
-
-*Needs:* Mathlib `Module.length_eq_add_of_exact`, `Module.length_pi`, `Module.length_eq_zero_iff`, `Module.length_of_free_of_finite`, `Module.length_eq_finrank`, `IsLocalRing.map_mkQ_eq_top`, `IsLocalRing.length_restrictScalars`.
-
-**Checks.**
-
-- Over A = k[ε]/(ε²), of length 2, the module k, generated by one element, has length 1 < 1·2. The module A × k, generated by two elements, has length 3 < 2·2. Neither is free, while A² has length 4 = 2·2.
-- *Finite length cannot be dropped.* Over ℤ, of infinite length, ℤ × ℤ/2 has length ∞ = 2·length(ℤ), although its two generators are not a basis.
-- *Residue degree 1 is needed in the algebra form.* 𝔽₄, as an algebra over 𝔽₂, is local of length 1 over itself, but has dimension 2 over 𝔽₂.
-- *Degenerate.* For n = 0, M = 0: both sides are 0, and the empty family is a basis. Over the zero ring both sides are 0, and every family is a basis of 0.
-
-### 1.4 Monomial ideals of truncated polynomial rings
-
-Let K be a field, σ a finite type, e : σ → ℕ with e_i ≥ 1 for every i, and A_e = K[X_i : i ∈ σ]/(X_i^(e_i) : i ∈ σ), with x_i the class of X_i. The *box* is the set of exponents a with a_i < e_i for every i, and e − 1 − a is the exponent with entries e_i − 1 − a_i.
-
-Prove: the classes x^a of the box monomials form a K-basis of A_e, so dim A_e = ∏_i e_i. A_e is a local K-algebra with residue field K, whose maximal ideal is generated by the x_i and is nilpotent. For an ideal 𝔞 of A_e generated by classes of monomials, let N(𝔞) be the set of box exponents a with x^a ∉ 𝔞. Then:
-- 𝔞 is spanned by the box monomials it contains, and the x^a with a ∈ N(𝔞) form a K-basis of A_e/𝔞;
-- the annihilator of 𝔞 is spanned by the x^(e−1−a) with a ∈ N(𝔞);
-- 𝔞 is the set of f with x^(e−1−a)·f = 0 for every a ∈ N(𝔞);
-- for a free A_e-module F of finite rank ρ, 𝔞F is the set of v with x^(e−1−a)·v = 0 for every a ∈ N(𝔞), and dim_K(F/𝔞F) = ρ·#N(𝔞).
-
-Route:
-- A polynomial lies in an ideal generated by monomials exactly when every monomial of its support does (Mathlib `MvPolynomial.mem_ideal_span_monomial_image`). Applied to the ideal generated by the X_i^(e_i) and lifts of the generators of 𝔞, with the monomial basis (Mathlib `MvPolynomial.basisMonomials`), this gives the two bases. The x_i are nilpotent, so every element with nonzero constant term is a unit.
-- For a ∈ N(𝔞) and a box monomial x^c ∈ 𝔞, some c_i > a_i, since otherwise x^a = x^(a−c)·x^c ∈ 𝔞. So x^(e−1−a)·x^c = 0.
-- Conversely, the coefficient of x^a in f is that of x^(e−1) in x^(e−1−a)·f. And g kills 𝔞 exactly when its coefficient at b vanishes whenever x^(e−1−b) ∈ 𝔞.
-- A basis of F identifies 𝔞F with 𝔞^ρ.
-
-This statement belongs at the end of ZeroDimensionalIdeals Layer 2: A_e is the quotient by the zero-dimensional ideal (X_i^(e_i) : i ∈ σ), whose only point is 0, and the annihilators are common kernels of multiplication maps. No roadmap, and neither Mathlib nor Tau Ceti, states it; Tau Ceti has the first basis as a case of its standard-monomial bases (`MonomialOrder.IsGroebnerBasis.basisQuotient`), but not the annihilators or the test. It is stated here because 2.1, 2.3 and 2.4 use its case e = (m, B).
-
-Locator: OAI26lib, Extraction/Corner.lean (Full.info, Full.stair, Full.tail). This is the case of two variables, for staircase and tail ideals, by coordinates; the general form is not in the library.
-
-*Needs:* Mathlib `MvPolynomial.mem_ideal_span_monomial_image`, `MvPolynomial.basisMonomials`.
-
-**Checks.**
-
-- For e = (2, 2), that is, in K[x, y]/(x², y²), the maximal ideal (x, y) has N = {(0, 0)} and annihilator K·xy, the common kernel of multiplication by x and by y. The ideal (x) has N = {(0, 0), (0, 1)} and annihilator span{x, xy} = (x).
-- *Extremes.* 𝔞 = 0 has N(𝔞) the whole box and annihilator A_e. 𝔞 = A_e has N(𝔞) empty and annihilator 0.
-- *Generation by monomials is needed.* For e = (2, 2), the ideal (x − y) is spanned by x − y and xy. Its annihilator, spanned by x + y and xy, contains the monomial xy only, so no set of monomials spans it.
-- *e_i ≥ 1 is needed for locality.* If some e_i = 0, then X_i^0 = 1 lies in the ideal, and A_e = 0 is not local.
-- *No variables.* For σ empty, A_e = K, the box has one exponent, and dim A_e = 1 is the empty product.
-
 ### Examples
 
-Three lines of 𝔽₂², and two of them; maps with equal kernels into spaces of different dimensions; modules over the dual numbers k[ε]/(ε²) and over ℤ; the ideals (x, y), (x) and (x − y) of K[x, y]/(x², y²).
+Three lines of 𝔽₂², and two of them; maps with equal kernels into spaces of different dimensions.
 
 ### Dependencies
 
-1.1 uses Mathlib's avoidance of finitely many proper subspaces. 1.2 uses Mathlib's isomorphism theorem and the extension of isomorphisms between subspaces. 1.3 uses Mathlib's length of modules, Nakayama's lemma and length under restriction of scalars. 1.4 uses Mathlib's membership test for ideals generated by monomials and the monomial basis of polynomials. The four sections are independent of each other.
+1.1 uses Mathlib's avoidance of finitely many proper subspaces. 1.2 uses Mathlib's isomorphism theorem and the extension of isomorphisms between subspaces. The two sections are independent of each other.
 
 ## Layer 2: Corners
 
@@ -181,7 +125,7 @@ Define:
 
 Prove:
 
-- *Module structure.* A corner obeying the laws (m, B) is a module over A_(m,B) = k[x, t]/(x^m, t^B), the truncated polynomial ring A_e with e = (m, B) of 1.4, with x and t acting as given. Polynomials act through the k-subalgebra of End_k(J) generated by x and t, which is commutative (Mathlib `MvPolynomial.aeval`, `Algebra.isMulCommutative_adjoin`, `Module.compHom`). The morphisms of corners obeying the laws are the A_(m,B)-linear maps.
+- *Module structure.* A corner obeying the laws (m, B) is a module over A_(m,B) = k[x, t]/(x^m, t^B), the truncated polynomial ring A_e with e = (m, B) of ZeroDimensionalIdeals §2.5, with x and t acting as given. Polynomials act through the k-subalgebra of End_k(J) generated by x and t, which is commutative (Mathlib `MvPolynomial.aeval`, `Algebra.isMulCommutative_adjoin`, `Module.compHom`). The morphisms of corners obeying the laws are the A_(m,B)-linear maps.
 - *Monomial ideals.* For m, B ≥ 1, 𝔪J is the maximal ideal of A_(m,B) times J, and tail_n(J) is (x^n, t^n)·J. If m = 0 or B = 0, the laws force J = 0.
 - *Monomial identities.* Under the laws, x^i t^j = 0 when i ≥ m or j ≥ B, and x^(i+a) t^(j+b) = x^i t^j ∘ x^a t^b.
 - *Tails and staircases.* tail_0(J) = J and tail_1(J) = 𝔪J, and tail_(n+1)(J) ⊆ tail_n(J). The staircase is antitone in κ: if κ ≤ κ′ pointwise, then stair_κ′(J) ⊆ stair_κ(J). For m ≥ 1, the constant family κ = 0 gives J.
@@ -190,7 +134,7 @@ Prove:
 
 Locator: OAI26lib, Codes.lean (Corner, Corner.mon, Corner.tail, Corner.square, Corner.stair, Corner.Laws, Corner.Size, Corner.Hom) and Extraction/Corner.lean (Laws.vanish, Laws.add, synth, flipMon, coarse, Laws.coarse, coarse_mon, Hom.mon_map, Hom.mon_map_eq, Hom.stair, Hom.stair_map_eq, Hom.tail_map_eq, Hom.sq).
 
-*Needs:* 1.4; Mathlib `MvPolynomial.aeval`, `Algebra.isMulCommutative_adjoin`, `Module.compHom`.
+*Needs:* ZeroDimensionalIdeals §2.5 (monomial ideals of truncated polynomial rings); Mathlib `MvPolynomial.aeval`, `Algebra.isMulCommutative_adjoin`, `Module.compHom`.
 
 **Checks.**
 
@@ -225,12 +169,12 @@ Prove:
 - (b) Let J obey the laws (m, B), with syn_f bijective. If z ∈ V^([m]×[B]) and the opposite monomial of a position p kills syn_f(z), then z_p = 0.
 
 Route:
-- (a) A section exists (Mathlib `LinearMap.exists_rightInverse_of_surjective`). By 2.2, syn_f is onto, from a space of dimension mB·dim J/𝔪J ≤ rmB onto J, of dimension rmB. So both dimensions are rmB, dim J/𝔪J = r, and syn_f is bijective (Mathlib `LinearMap.injective_iff_surjective_of_finrank_eq_finrank`). This is the length test for freeness (1.3), for the local k-algebra A_(m,B) of 1.4, whose length over itself is its dimension mB.
+- (a) A section exists (Mathlib `LinearMap.exists_rightInverse_of_surjective`). By 2.2, syn_f is onto, from a space of dimension mB·dim J/𝔪J ≤ rmB onto J, of dimension rmB. So both dimensions are rmB, dim J/𝔪J = r, and syn_f is bijective (Mathlib `LinearMap.injective_iff_surjective_of_finrank_eq_finrank`). This is the length test for freeness of DeformationAndDerivedPatchingAlgebra §7.11, for the local k-algebra A_(m,B) of ZeroDimensionalIdeals §2.5, whose length over itself is its dimension mB.
 - (b) For p = (i, j), the opposite monomial applied to syn_f(z) is Σ x^(m−1−i+i′) t^(B−1−j+j′) f(z_(i′j′)). The terms with i′ > i or j′ > j vanish. The others make up syn_f of the family w that has z_(i′j′) at the position (m − 1 − i + i′, B − 1 − j + j′). These positions are distinct, and the position (m − 1, B − 1) occurs only for (i′, j′) = (i, j). If the result vanishes, then w = 0 by injectivity, so z_p = 0.
 
 Locator: OAI26lib, Extraction/Corner.lean (Full, Full.head, flipMon, Laws.zero_coeff).
 
-*Needs:* 1.3, 1.4, 2.1, 2.2; Mathlib `LinearMap.exists_rightInverse_of_surjective`, `LinearMap.injective_iff_surjective_of_finrank_eq_finrank`.
+*Needs:* 2.1, 2.2; DeformationAndDerivedPatchingAlgebra §7.11 (the length test for freeness); ZeroDimensionalIdeals §2.5 (monomial ideals of truncated polynomial rings); Mathlib `LinearMap.exists_rightInverse_of_surjective`, `LinearMap.injective_iff_surjective_of_finrank_eq_finrank`.
 
 **Checks.**
 
@@ -250,13 +194,13 @@ In particular, for κ antitone with values at most B, dim J/stair_κ(J) = r·Σ_
 Route:
 - stair_κ(J) = I_κ·J and tail_n(J) = I′_n·J, for the monomial ideals I_κ = (x^i t^κ(i) : i < m) and I′_n = (x^n, t^n) of A_(m,B).
 - A box monomial x^i t^j lies in I_κ exactly when κ(i′) ≤ j for some i′ ≤ i, that is, when j ≥ κ̂(i), as j < B. It lies in I′_n exactly when i ≥ n or j ≥ n.
-- By 2.3(a), J is free of rank r over A_(m,B), and the statement on free modules of 1.4, with e = (m, B), gives the dimensions and the tests.
+- By 2.3(a), J is free of rank r over A_(m,B), and the statement on free modules of ZeroDimensionalIdeals §2.5, with e = (m, B), gives the dimensions and the tests.
 - The two staircases agree because the generators with κ̂(i) = B are 0 (t^B = 0), and because x^i t^κ(i′) J ⊆ x^(i′) t^κ(i′) J when i′ ≤ i.
 - The library argues instead from 2.3 alone. Take f a section of sq_1, and let Ω be the set of positions outside the ideal. The coordinates of syn_f⁻¹(v) at Ω define a map J → (J/𝔪J)^Ω that is onto, and its kernel is the subspace, by 2.3(b).
 
 Locator: OAI26lib, Extraction/Corner.lean (Full.info; Full.stair for κ antitone with values at most B; Full.tail for n ≤ m and n ≤ B). The general κ and n are not in the library.
 
-*Needs:* 1.4, 2.1, 2.3.
+*Needs:* 2.1, 2.3; ZeroDimensionalIdeals §2.5 (monomial ideals of truncated polynomial rings).
 
 **Checks.**
 
@@ -286,7 +230,7 @@ The truncated rings A_(2,2) and A_(4,4) with multiplication by x and t; k⁴ wit
 
 ### Dependencies
 
-2.1 uses Mathlib's polynomial evaluation in a commutative subalgebra, and 1.4. 2.2 uses 2.1. 2.3 uses 1.3, 1.4, 2.1 and 2.2. 2.4 uses 1.4, 2.1 and 2.3. 2.5 uses 2.1 and 2.2.
+2.1 uses Mathlib's polynomial evaluation in a commutative subalgebra and ZeroDimensionalIdeals §2.5 (monomial ideals of truncated polynomial rings). 2.2 uses 2.1. 2.3 uses 2.1 and 2.2, with DeformationAndDerivedPatchingAlgebra §7.11 (the length test for freeness) and ZeroDimensionalIdeals §2.5. 2.4 uses 2.1 and 2.3, with ZeroDimensionalIdeals §2.5. 2.5 uses 2.1 and 2.2.
 
 ## Layer 3: Setups and codes
 
@@ -666,7 +610,8 @@ Locator: OAI26lib, Extraction/Near.lean (gauge, retract, Link, Agrees.link, Link
 **Checks.**
 
 - *The bound on b is attained at the smallest setup.* With r = 1, the target of pay has dimension at most (1 + dhL)·brP·(2ch + 2) = 29·58·3364·2 = 11316496. N times this is exactly rP² = 3364² = 11316496. With a smaller b the count would fail, which is why a setup asks b ≥ (2ch + 2)(1 + dhL)N.
-- *N = 1 says little.* For N = 1 the conclusion is 1-nearness, which holds for any two tuples of equal dimension (RankTestsAndBlockApproximation §1.2, with the subspace 0). The statement has content only for N ≥ 2.
+
+**Boundary case.** For N = 1 the conclusion is 1-nearness, which holds for any two tuples of equal dimension (RankTestsAndBlockApproximation §1.2, with the subspace 0). Every pair of frames passes it, so it does not test the comparison; the statement has content only for N ≥ 2.
 
 ### 5.7 Frames of extensions and of direct sums
 
@@ -826,24 +771,28 @@ Products with the zero tuple; descent along A → A × A → A; the extractor ov
 ## Scope and ownership
 
 This roadmap owns:
-- *The general statements of Layer 1.*
+- *The two general statements of Layer 1.*
   - The common complement of finitely many subspaces (1.1) extends Tau Ceti's two-subspace form.
   - Transport along equal kernels (1.2).
-  - The length test for freeness over rings of finite length, with its local form (1.3). It belongs at the end of DeformationAndDerivedPatchingAlgebra Layer 7, beside the freeness criteria over local rings stated there.
-  - The monomial ideals of truncated polynomial rings, their quotients and their annihilators (1.4). It belongs at the end of ZeroDimensionalIdeals Layer 2, where the truncated polynomial ring is the local ring of the zero-dimensional ideal (X_1^(e_1), …, X_n^(e_n)) at its only point and the annihilators are common kernels of multiplication maps.
 
-  No roadmap, and neither Mathlib nor Tau Ceti, states them in this generality. Layer 2 above uses 1.3 and 1.4 for corners.
+  No roadmap, and neither Mathlib nor Tau Ceti, states them in this generality.
 - *Corners and codes.* Corners, their staircases, tails and coarse corners (Layer 2); setups, codes, framing, agreement and extractors (Layer 3); goodness (Layer 4).
 - *Frames and extraction.* Strips and frames (Layer 5), and the extraction theorem with its consequences (Layer 6).
 - *Isomorphisms of products of tuples* (6.1). These belong with RankTestsAndBlockApproximation §1.1, which does not state them.
 
+Two general statements of commutative algebra that Layer 2 above uses for corners belong to roadmaps on main, and this roadmap adds each of them there as a new section at the end of a layer:
+- the length test for freeness over rings of finite length, with its local form, as DeformationAndDerivedPatchingAlgebra §7.11, at the end of its Layer 7, beside the freeness criteria over local rings of its §7.5;
+- the monomial ideals of truncated polynomial rings, their quotients and their annihilators, as ZeroDimensionalIdeals §2.5, at the end of its Layer 2, where the truncated polynomial ring is the local ring of the zero-dimensional ideal (X_1^(e_1), …, X_n^(e_n)) at its only point and the annihilators are common kernels of multiplication maps.
+
+No roadmap, and neither Mathlib nor Tau Ceti, states either of them. Both are stated in full, with their routes and Checks, under the supplier contracts below.
+
 It leaves:
 - *Part I.* Tuples, their maps, isomorphisms, short exact sequences and products, repertoires, nearness and approximability are stated by RankTestsAndBlockApproximation (§§1.1–1.3). Its later layers (programs, prices, testers and detectors) are neither used nor cited.
-- *The libraries.* The avoidance of finitely many proper subspaces, the extension of isomorphisms between subspaces, polynomial evaluation in a commutative subalgebra, the length of modules with Nakayama's lemma, and the membership test for ideals generated by monomials are already in Mathlib. The common complement of two subspaces, and standard-monomial bases of quotients of polynomial rings, are already in Tau Ceti. They are listed under the supplier contracts below.
+- *The libraries.* The avoidance of finitely many proper subspaces, the extension of isomorphisms between subspaces and polynomial evaluation in a commutative subalgebra are already in Mathlib. The common complement of two subspaces is already in Tau Ceti. They are listed under the supplier contracts below.
 - *Jets.* The codes of sheaves of modules at marked points and the compression of jets, the library's application of the theorem, are not stated here. They belong to TwistedBundlesAndHermitianPencils, whose part on codes of sheaves plans them.
 - *The manuscript's own form.* The manuscript's Section 11 (pp. 52–56) states several results on none of which anything here depends: the diagrams of branch sections (Definition 11.1, p. 53), Lemma 11.2 (p. 53), the choice of frames (Proposition 11.3, p. 54), the tuple extracted from a diagram and the reduction of tuples by Zariski closure (Definitions 11.4–11.5, p. 55), and Lemma 11.6 (p. 55). DivisorClassesOnSurfacesOverFiniteFields states the manuscript's frames on a cross.
 
-Roadmaps with nearby words own neither these objects nor the statements of Layer 1:
+Roadmaps with nearby words own neither these objects, nor the statements of Layer 1, nor the two statements this roadmap adds to its suppliers:
 - BabaiInvariantGroups treats common complements of subgroups of a finite group.
 - LieGroupoidsPoisson proves the common complement of two equal-dimensional real subspaces inside a route.
 - JetSchemesAndArcSpaces treats truncated polynomial rings in one variable over any commutative ring, for jets; it has no monomial ideals in several variables and no annihilators.
@@ -877,21 +826,49 @@ Roadmaps with nearby words own neither these objects nor the statements of Layer
 - `Mathlib/LinearAlgebra/Basis/VectorSpace.lean`: `LinearMap.exists_leftInverse_of_injective`; used in 5.6.
 - Polynomial evaluation in a commutative subalgebra: `MvPolynomial.aeval`, `Algebra.isMulCommutative_adjoin` (`Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean`; the subalgebra generated by pairwise commuting elements is commutative) and `Module.compHom`; used in 2.1.
 - `Mathlib/LinearAlgebra/Prod.lean` and `Mathlib/LinearAlgebra/Pi.lean`: `LinearEquiv.prodUnique`, `LinearEquiv.prodComm`, `LinearEquiv.prodAssoc` and `LinearEquiv.sumArrowLequivProdArrow`; used in 6.1.
-- `Mathlib/RingTheory/Length.lean`: `Module.length_eq_add_of_exact` (length is additive on short exact sequences), `Module.length_pi` (the length of a power is the number of factors times the length), `Module.length_eq_zero_iff` (length 0 exactly for the zero module), `Module.length_of_free_of_finite` (a finite free module has length its rank times the length of the ring) and `Module.length_eq_finrank` (over a field, length is dimension); used in 1.3.
-- `Mathlib/RingTheory/LocalRing/Module.lean`: `IsLocalRing.map_mkQ_eq_top`, Nakayama's lemma for finite modules over a local ring; used in 1.3.
-- `Mathlib/RingTheory/LocalRing/Length.lean`: `IsLocalRing.length_restrictScalars`; for a local homomorphism of local rings A → B and a B-module M, the length over A is the length over B times the residue degree; used in 1.3.
-- `Mathlib/RingTheory/MvPolynomial/Ideal.lean`: `MvPolynomial.mem_ideal_span_monomial_image`, membership in an ideal generated by monomials, read monomial by monomial; and `Mathlib/RingTheory/MvPolynomial/Basic.lean`: `MvPolynomial.basisMonomials`; used in 1.4.
 
 ### From Tau Ceti
 
 - `TauCeti/LinearAlgebra/Submodule/CommonComplement.lean`: `Submodule.exists_isCompl_isCompl_of_finrank_eq`. Over any division ring, two subspaces of equal dimension of a finite-dimensional space have a common complement. It is the case of two maps of 1.1, cited there and in its Checks.
-- `TauCeti/RingTheory/MvPolynomial/Groebner/NormalForm.lean`: `MonomialOrder.IsGroebnerBasis.basisQuotient`, the basis of standard monomials of the quotient by an ideal with a Gröbner basis. For the monomials X_i^(e_i), whose standard monomials are the box monomials, it gives the first basis of 1.4, and nothing on annihilators; named in 1.4 as the library's form of that basis.
 
 ### From TauCetiRoadmap.RankTestsAndBlockApproximation
 
 - §1.1: tuples on an alphabet, maps, isomorphisms and short exact sequences of tuples, products Π and ×, copies t^I, and repertoires with their size. Isomorphism is assumed to be an equivalence relation that is compatible with products.
 - §1.2: δ-nearness. The facts used are these: isomorphic tuples are 0-near; nearness composes with the errors added; termwise near families have near products; nearness is symmetric; and for δ ≥ 1 any two tuples of equal dimension are δ-near.
 - §1.3: approximability over a repertoire with error e, the least relation closed under five rules: templates with error 0; finite products; passage from copies t^I, I nonempty, to t; nearness, adding its error; and splitting a short exact sequence into the product of its ends. Approximability passes to isomorphic tuples, to larger errors and to copies, and the zero tuple is approximable with every error.
+
+### From TauCetiRoadmap.DeformationAndDerivedPatchingAlgebra
+
+Section this roadmap adds, at the end of Layer 7 (finite complexes, signed duality and coefficient towers), after §7.10, beside the freeness criteria over local rings of §7.5, none of which is this one:
+
+- §7.11, **the length test for freeness.** Let A be a commutative ring of finite length as a module over itself, and M an A-module generated by a finite family (m_1, …, m_n). Then length_A(M) ≤ n·length_A(A), with equality exactly when (m_1, …, m_n) is a basis of M.
+  - *Local form.* Let (A, 𝔪) be local of finite length, M finitely generated, and ρ the dimension of M/𝔪M over A/𝔪. Then length_A(M) ≤ ρ·length_A(A), with equality exactly when M is free. M is then free of rank ρ, and every family of ρ elements whose classes form a basis of M/𝔪M is a basis of M.
+  - *Algebra form.* If moreover A is an algebra over a field k for which k → A/𝔪 is an isomorphism, the length over A of an A-module is its dimension over k.
+  - *Route.* Length is additive on 0 → K → A^n → M → 0, and length(A^n) = n·length(A) is finite. So the bound holds, with equality exactly when K = 0, that is, when the family is a basis (Mathlib `Module.length_eq_add_of_exact`, `Module.length_pi`, `Module.length_eq_zero_iff`). By Nakayama's lemma, lifts of a basis of M/𝔪M generate M (Mathlib `IsLocalRing.map_mkQ_eq_top`), and the first statement with n = ρ gives the local form. A free M of rank ρ′ has M/𝔪M of dimension ρ′ and length ρ′·length_A(A) (Mathlib `Module.length_of_free_of_finite`), so ρ′ = ρ. Restriction of scalars along k → A, whose residue extension has degree 1, keeps lengths, and over k lengths are dimensions (Mathlib `IsLocalRing.length_restrictScalars`, `Module.length_eq_finrank`).
+  - *Checks.*
+    - Over A = k[ε]/(ε²), of length 2, the module k, generated by one element, has length 1 < 1·2. The module A × k, generated by two elements, has length 3 < 2·2. Neither is free, while A² has length 4 = 2·2.
+    - *Finite length cannot be dropped.* Over ℤ, of infinite length, ℤ × ℤ/2 has length ∞ = 2·length(ℤ), although its two generators are not a basis.
+    - *Residue degree 1 is needed in the algebra form.* 𝔽₄, as an algebra over 𝔽₂, is local of length 1 over itself, but has dimension 2 over 𝔽₂.
+    - *Degenerate.* For n = 0, M = 0: both sides are 0, and the empty family is a basis. Over the zero ring both sides are 0, and every family is a basis of 0.
+  - *Used in* 2.3(a), for the local k-algebra A_(m,B), whose length over itself is its dimension mB. The formal library OAI26lib has this case only (Extraction/Corner.lean, Full.head), by a count of dimensions.
+
+### From TauCetiRoadmap.ZeroDimensionalIdeals
+
+Section this roadmap adds, at the end of Layer 2 (multiplication maps and Stickelberger's theorem), after §2.4. Its ring is the quotient by the zero-dimensional ideal (X_i^(e_i) : i ∈ σ), whose only point is 0, and its annihilators are common kernels of multiplication maps:
+
+- §2.5, **monomial ideals of truncated polynomial rings.** Let K be a field, σ a finite type, e : σ → ℕ with e_i ≥ 1 for every i, and A_e = K[X_i : i ∈ σ]/(X_i^(e_i) : i ∈ σ), with x_i the class of X_i. The *box* is the set of exponents a with a_i < e_i for every i, and e − 1 − a is the exponent with entries e_i − 1 − a_i. The classes x^a of the box monomials form a K-basis of A_e, so dim A_e = ∏_i e_i. A_e is a local K-algebra with residue field K, whose maximal ideal is generated by the x_i and is nilpotent. For an ideal 𝔞 of A_e generated by classes of monomials, let N(𝔞) be the set of box exponents a with x^a ∉ 𝔞. Then:
+  - 𝔞 is spanned by the box monomials it contains, and the x^a with a ∈ N(𝔞) form a K-basis of A_e/𝔞;
+  - the annihilator of 𝔞 is spanned by the x^(e−1−a) with a ∈ N(𝔞);
+  - 𝔞 is the set of f with x^(e−1−a)·f = 0 for every a ∈ N(𝔞);
+  - for a free A_e-module F of finite rank ρ, 𝔞F is the set of v with x^(e−1−a)·v = 0 for every a ∈ N(𝔞), and dim_K(F/𝔞F) = ρ·#N(𝔞).
+  - *Route.* A polynomial lies in an ideal generated by monomials exactly when every monomial of its support does (Mathlib `MvPolynomial.mem_ideal_span_monomial_image`). Applied to the ideal generated by the X_i^(e_i) and lifts of the generators of 𝔞, with the monomial basis (Mathlib `MvPolynomial.basisMonomials`), this gives the two bases. The x_i are nilpotent, so every element with nonzero constant term is a unit. For a ∈ N(𝔞) and a box monomial x^c ∈ 𝔞, some c_i > a_i, since otherwise x^a = x^(a−c)·x^c ∈ 𝔞; so x^(e−1−a)·x^c = 0. Conversely, the coefficient of x^a in f is that of x^(e−1) in x^(e−1−a)·f, and g kills 𝔞 exactly when its coefficient at b vanishes whenever x^(e−1−b) ∈ 𝔞. A basis of F identifies 𝔞F with 𝔞^ρ.
+  - *Checks.*
+    - For e = (2, 2), that is, in K[x, y]/(x², y²), the maximal ideal (x, y) has N = {(0, 0)} and annihilator K·xy, the common kernel of multiplication by x and by y. The ideal (x) has N = {(0, 0), (0, 1)} and annihilator span{x, xy} = (x).
+    - *Extremes.* 𝔞 = 0 has N(𝔞) the whole box and annihilator A_e. 𝔞 = A_e has N(𝔞) empty and annihilator 0.
+    - *Generation by monomials is needed.* For e = (2, 2), the ideal (x − y) is spanned by x − y and xy. Its annihilator, spanned by x + y and xy, contains the monomial xy only, so no set of monomials spans it.
+    - *e_i ≥ 1 is needed for locality.* If some e_i = 0, then X_i^0 = 1 lies in the ideal, and A_e = 0 is not local.
+    - *No variables.* For σ empty, A_e = K, the box has one exponent, and dim A_e = 1 is the empty product.
+  - *Used in* 2.1, 2.3 and 2.4, with e = (m, B). Tau Ceti `MonomialOrder.IsGroebnerBasis.basisQuotient` (`TauCeti/RingTheory/MvPolynomial/Groebner/NormalForm.lean`) gives the first basis, as the standard monomials of the ideal (X_i^(e_i) : i ∈ σ), whose generators, monomials with leading coefficient 1, form a Gröbner basis for every monomial order; it has nothing on annihilators or on the test. The formal library OAI26lib has the case of two variables, for staircase and tail ideals (Extraction/Corner.lean, Full.info, Full.stair, Full.tail), by coordinates.
 
 ## References
 
