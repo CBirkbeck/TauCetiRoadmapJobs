@@ -1,0 +1,1655 @@
+{
+ "roadmap": "ArithmeticTensorProductFormulaPartIII",
+ "title": "Arithmetic tensor product formula, part III",
+ "parent": "ArithmeticTensorProductFormula",
+ "summary": "Third of ten parts restating the collection's tensor library. The family's end goals (zeros of elliptic L-functions on Re s = 1, rank = order of vanishing, finite Ш) take the collection's modular prices as a hypothesis, and its arithmetic statements enter order ≤ rank. This part derives those arithmetic statements from a flat over Q (a dual-test price with Euclidean wires): minimal flats over any number field are homogeneous with square devices, hence anchors (exact, subadditive, adelic height inequality); from an anchor, a common eigenvector lemma extracts one candidate per tensor, a separation argument gives a climate, and a parity probe fixes the rates, giving thermal families at every place for every coefficient family dense at infinity; (AP) and (BAP) follow given flats, and in the plane with the status of ArithmeticTensorPricesPartII §8.4(d).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "coefficient fields, compatible prices and thermal families",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.CoeffField",
+     "statement": "(a) A coefficient field at a place v of a number field K: a nontrivially normed field F with a ring map ι : K → F, ‖ι(x)‖ = |x|_v, ultrametric unless v is infinite; its tariff C_t at t > 0 (norm of F, flag on iff v infinite, scale t), c = t/2 or 0, ‖ι∘T‖_(C_t) = ‖T‖_v. A family is dense at infinity if ι_v has dense range at every infinite v. Three families: the completions (dense for every K), the ℂ-family (dense iff K totally complex), the extended family (ℂ at infinity, algebraic closure of K_v with its spectral norm at finite v).",
+     "hypotheses": [
+      "K a number field",
+      "v a place of K (Tau Ceti Place)",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Defs.lean (Coeff, Coeff.tariff, completion, big); HeckeWeil/T/Prices.lean (actual, actual_dense, completion_dense, big_dense); Transcendence/Arith/Place/Defs.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §2.1",
+      "mathlib:NumberField.InfinitePlace.Completion",
+      "mathlib:NumberField.InfinitePlace.Completion.denseRange_coe",
+      "mathlib:NumberField.InfinitePlace.Completion.extensionEmbedding",
+      "mathlib:NumberField.InfinitePlace.Completion.isometry_extensionEmbedding",
+      "mathlib:NumberField.InfinitePlace.Completion.surjective_extensionEmbedding_of_isComplex",
+      "mathlib:NumberField.InfinitePlace.embedding",
+      "mathlib:NumberField.IsTotallyComplex",
+      "mathlib:NumberField.FinitePlace.embedding",
+      "mathlib:NumberField.FinitePlace.norm_embedding",
+      "mathlib:AlgebraicClosure",
+      "mathlib:spectralNorm.nontriviallyNormedField",
+      "mathlib:isNonarchimedean_spectralNorm",
+      "mathlib:spectralNorm_extends",
+      "mathlib:DenseRange",
+      "tauceti:TauCeti.GlobalNumberFields.Place",
+      "tauceti:TauCeti.GlobalNumberFields.normAbs"
+     ],
+     "api": [
+      {
+       "name": "CoeffField.tariff",
+       "role": "definition",
+       "statement": "the tariff C_t of a coefficient field at t > 0"
+      },
+      {
+       "name": "CoeffFamily.DenseAtInfinity",
+       "role": "definition",
+       "statement": "ι_v of dense range at every infinite v"
+      }
+     ],
+     "tests": [
+      {
+       "name": "weights over Q(i)",
+       "kind": "computation",
+       "statement": "one complex place and the place above 2, both of weight 1; ‖(1, i)‖_∞ = √2 ≈ 1.414214"
+      },
+      {
+       "name": "normalisation at 1 + i",
+       "kind": "computation",
+       "statement": "Mathlib's norm gives |1 + i| = 1/2 = |·|_v^2; its square root 2^(−1/2) ≈ 0.707107 extends |2|_2 = 1/2"
+      },
+      {
+       "name": "density fails at a real place",
+       "kind": "non-example",
+       "statement": "the ℂ-family of Q has image Q with closure ℝ, not dense in ℂ"
+      },
+      {
+       "name": "ultrametric forced",
+       "kind": "degenerate",
+       "statement": "at finite v the integers have |n|_v ≤ 1, so F is ultrametric"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.IsCompatible",
+     "statement": "(b) A matrix A costs at most a for Q from L to M if Q(M × N, (A ⊗ 1)T) ≤ Q(L × N, T) + a for all N, T. (c) A price P on E at C_t is compatible with an exact price H if exp P is continuous in T, P(L, ι∘T) ≤ H(L, T) + t·ln‖T‖_v for T over K, and A costing at most a for H makes ι(A) cost at most a + t·ln‖ι(A)‖_op for P.",
+     "hypotheses": [
+      "H an exact price on E over K",
+      "(F, ι) a coefficient field at v",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Defs.lean (Cost, Compatible)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorProductFormula §2.1",
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §2.3"
+     ],
+     "api": [
+      {
+       "name": "Costs",
+       "role": "definition",
+       "statement": "A costs at most a for Q from L to M"
+      }
+     ],
+     "tests": [
+      {
+       "name": "local matrices cost nothing for H",
+       "kind": "compatibility",
+       "statement": "A ⊗ 1 is local with operator norm 1 at the cold tariff, so law (4) gives cost 0"
+      },
+      {
+       "name": "costs compose",
+       "kind": "computation",
+       "statement": "(BA) ⊗ 1 = (B ⊗ 1)(A ⊗ 1) costs at most a + b"
+      },
+      {
+       "name": "continuity at zero",
+       "kind": "degenerate",
+       "statement": "exp P(x) = ‖x‖^t → 0 at the one-element layout"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.ThermalFamily",
+     "statement": "(d) A thermal family for (H, k, t): Borel measures μ_v on the prices at the tariff of k_v at t with (1) probability, (2) regular, (3) support compatible with H, (4) stationary under the translations τ_e, (5) P° integrable, (6) Σ_v n_v·(∫ P°(L, ι_v∘T) dμ_v − H°(L, T)) summable with sum ≥ 0 for every L and nonzero T over K. (e) (AP) and (BAP) named, not asserted. Clause (5) follows from (1) and 1.4.",
+     "hypotheses": [
+      "H an exact price on E over K",
+      "k a family of coefficient fields",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Defs.lean (Thermal, ArithmeticPrices, BigArithmeticPrices)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "mathlib:MeasureTheory.Measure.Regular",
+      "mathlib:MeasureTheory.Measure.support",
+      "mathlib:MeasureTheory.Integrable",
+      "mathlib:HasSum",
+      "tauceti:TauCeti.GlobalNumberFields.finprod_normAbs_eq_one"
+     ],
+     "api": [
+      {
+       "name": "AP",
+       "role": "definition",
+       "statement": "the statement (AP)"
+      },
+      {
+       "name": "BAP",
+       "role": "definition",
+       "statement": "the statement (BAP)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one element",
+       "kind": "computation",
+       "statement": "H(x) = 0, P(ι(x)) = t·ln|x|_v, and (6) is t·Σ_v n_v·ln|x|_v = 0; for x = 1 + i in Q(i): t·ln√2 − t·ln√2 = 0"
+      },
+      {
+       "name": "stationarity consistent",
+       "kind": "compatibility",
+       "statement": "w(u + e) = w(u), so τ_e maps prices to prices, and τ_e τ_e′ = τ_(e+e′)"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.isCompact_prices",
+     "statement": "(f) For a tariff C with scale λ on a field, a set of sites S and a width function W, every price satisfies λ·ln max|T_x| ≤ P(L, T) ≤ λ·ln‖T‖_C + Σ_(a∈u, a≠a₀) W({a₀, a})·ln|X/~_a| for T ≠ 0; the prices form a compact Hausdorff space in the topology of pointwise convergence of real values. The bounds use only laws (1)–(4) and (6), so the books that obey the rules are compact too.",
+     "hypotheses": [
+      "C a tariff with scale λ on a field",
+      "S a set of sites",
+      "W a width function on S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Core/Compact.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §2.1",
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "mathlib:isCompact_univ_pi",
+      "mathlib:T2Space"
+     ],
+     "api": [
+      {
+       "name": "Price.lower_bound",
+       "role": "lemma",
+       "statement": "λ·ln max|T_x| ≤ P(L, T)"
+      },
+      {
+       "name": "Price.upper_bound",
+       "role": "lemma",
+       "statement": "P(L, T) ≤ λ·ln‖T‖_C + Σ W({a₀, a})·ln|X/~_a|"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one site, flag off",
+       "kind": "computation",
+       "statement": "the bounds coincide: the entry size; T = (3, 4), λ = 1 gives ln 4 ≈ 1.386294"
+      },
+      {
+       "name": "one site, flag on over ℝ",
+       "kind": "computation",
+       "statement": "bounds ln 4 and ln 5; the price is ln 5 ≈ 1.609438 = soft_(1/2)(ln 3, ln 4)"
+      },
+      {
+       "name": "zero width function",
+       "kind": "degenerate",
+       "statement": "flag off: only the entry size; flag on: the wire on q letters lies in [0, (λ/2)·ln q]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "flats",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.IsFlat",
+     "statement": "A flat over K₀ on a metric space of sites E is a dual-test price p on E over K₀ with d_p = dist; (F_E): a flat over Q on E exists; (F_d) is (F_E) for ℝ^d. (i) Pull-backs along distance-preserving maps are flats; hence (F_E) ⟺ (F_(dim E)) and (F_d) ⇒ (F_(d′)) for d′ ≤ d.",
+     "hypotheses": [
+      "E a metric space of sites",
+      "K₀ a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Spec.lean (API); HeckeWeil/Flats/Euc/Frame.lean; Transcendence/Schanuel/TensorPrice/Basic.lean (Price.d, Price.pull); HeckeWeil/T/Prices.lean (anchor)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §1.2",
+      "mathlib:stdOrthonormalBasis",
+      "mathlib:EuclideanSpace"
+     ],
+     "api": [
+      {
+       "name": "IsFlat.pull",
+       "role": "theorem",
+       "statement": "(i): pull-backs along isometries are flats"
+      },
+      {
+       "name": "flatHyp_iff_dim",
+       "role": "theorem",
+       "statement": "(F_E) ⟺ (F_(dim E))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "(F_0)",
+       "kind": "degenerate",
+       "statement": "on a point the zero price is a flat"
+      },
+      {
+       "name": "dilation",
+       "kind": "non-example",
+       "statement": "the pull-back along u ↦ 2u has wire pseudometric 2‖a − b‖; the multiple 1/2 restores a flat"
+      },
+      {
+       "name": "a line in the plane",
+       "kind": "computation",
+       "statement": "along t ↦ (t, 0) the wire from 0 to 3 on q letters costs 3·log₂ q"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "books and the recognition of the direct-sum law",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Book.Rules",
+     "statement": "Books p(L, T) on a set of sites S at a width function W; the rules at C are laws (1)–(4) and (6) of Part I 2.3; Crude(s, w), Fold(s, w), Split(s, w) on layouts with support in s; the shared-bit rate ρ_p(s) = p°(copies_s, 1)/ln 2.",
+     "hypotheses": [
+      "S a set of sites",
+      "W a width function on S",
+      "C a tariff on a field K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Core/Book.lean (Book, Rules, Direct, Rules.price, Price.rules); HeckeWeil/T/Core/Fold.lean (Fold, Crude, Split); HeckeWeil/T/Core/Shared.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "roadmap:ArithmeticTensorProductFormula §3.2"
+     ],
+     "api": [
+      {
+       "name": "Book.rate",
+       "role": "definition",
+       "statement": "ρ_p(s)"
+      },
+      {
+       "name": "Book.Fold",
+       "role": "definition",
+       "statement": "Fold(s, w)"
+      },
+      {
+       "name": "Book.Crude",
+       "role": "definition",
+       "statement": "Crude(s, w)"
+      },
+      {
+       "name": "Book.Split",
+       "role": "definition",
+       "statement": "Split(s, w)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Fold gives Crude",
+       "kind": "compatibility",
+       "statement": "soft_w(x) ≤ max x + w·ln m"
+      },
+      {
+       "name": "rate of the ℓ² size",
+       "kind": "computation",
+       "statement": "at one site with the flag on, λ·ln√2 = (λ/2)·ln 2, so ρ = λ/2"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Book.split_fold_of_crude",
+     "statement": "(i) If p obeys the rules at C and Crude(s, w) holds for some w, then Split(s, ρ_p(s)) and Fold(s, ρ_p(s) + |s|·c_C), at every tariff (both flags) and on every set of sites.",
+     "hypotheses": [
+      "p a book obeying the rules at C on (S, W)",
+      "s ⊆ S finite nonempty",
+      "Crude(s, w) for some w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Core/Direct.lean; HeckeWeil/T/Core/Words.lean; HeckeWeil/T/Core/Fold.lean (Split.tag, Split.crude)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §3.2",
+      "roadmap:LargeDeviations §6.1",
+      "tauceti:TauCeti.softMaximum",
+      "gap:crude-prices-fold-at-every-tariff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nonarchimedean point",
+       "kind": "degenerate",
+       "statement": "entry size, s = {a}: ρ = 0 and Fold({a}, 0) is the maximum"
+      },
+      {
+       "name": "|s|·c_C needed",
+       "kind": "non-example",
+       "statement": "ℓ² size, λ = 1: T₁ = T₂ = (1) gives ln 2 ≈ 0.693147 > soft_(1/2)(0, 0) ≈ 0.346574; Fold at width 1 holds by the triangle inequality"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Price.fold_rate",
+     "statement": "(ii) A price at C on S at W has ρ(s) = W(s) + c_C and Fold(s, W(s) + (|s| + 1)·c_C); for Euclidean prices W = w. It implies the unscored sum bound of Part I 4.3, which the tagging step gives directly at every tariff.",
+     "hypotheses": [
+      "P a price at C on S at W",
+      "s ⊆ S finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Core/Fold.lean (Direct.split, Split.rate, Split.crude); HeckeWeil/T/Core/Direct.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "roadmap:ArithmeticTensorProductFormula §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wire",
+       "kind": "computation",
+       "statement": "s = {a, b} at the cold tariff: ρ = ‖a − b‖"
+      },
+      {
+       "name": "width comparison",
+       "kind": "computation",
+       "statement": "soft_1(0, 0) = ln 2 = soft_0(0, 0) + 1·ln 2, equality at equal entries"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "the adelic height inequality and anchors",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.HasAdelicHeightInequality",
+     "statement": "(a) Q has the adelic height inequality if, for L, nonzero integral T, finite s ⊇ infinite places, reals a_v and δ > 0: if for infinitely many n each v ∈ s has Z over K with Q(L^n, Z) ≤ n·(Q(L, T) − δ) and ‖T^⊗n − Z‖_v ≤ e^(n·a_v), then Σ_(v∈s) n_v·a_v ≥ 0.",
+     "hypotheses": [
+      "K a number field",
+      "Q a function of tensors over K on layouts"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Exact/Anchor.lean (Anchor); HeckeWeil/T/Coffer/Discount.lean (Fence)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "tauceti:TauCeti.GlobalNumberFields.Place"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Z = 0",
+       "kind": "compatibility",
+       "statement": "a_v = ln‖T‖_v gives Σ_(v∈s) n_v·ln‖T‖_v ≥ 0 for integral T"
+      },
+      {
+       "name": "Q ≡ −∞",
+       "kind": "non-example",
+       "statement": "Z = T^⊗n with a_v = −1 gives −1 < 0"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.IsAnchor",
+     "statement": "(b) An exact price H on E over K is an anchor if H°((f + g)_*L, T) ≤ H°(f_*L, T) + H°(g_*L, T) for all layouts on a set I and f, g : I → E, and H has the adelic height inequality.",
+     "hypotheses": [
+      "H an exact price on E over a number field K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Exact/Anchor.lean (Anchor)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:ArithmeticTensorProductFormula §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wires",
+       "kind": "computation",
+       "statement": "the triangle inequality times ln q"
+      },
+      {
+       "name": "g = 0",
+       "kind": "degenerate",
+       "statement": "legs at the origin cost 0 at the cold tariff; equality"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.HasAdelicHeightInequality.heightInequality",
+     "statement": "Remarks: (i) for a flexible price for the trivial absolute value the adelic height inequality at T implies the height inequality and the archimedean obstruction of ArithmeticTensorPrices §11.1 at T (planned there as §11.4); OAI26RHE Definition 3.44 has the shape of the first. (ii) The library's form with k and t is (a) with a_v = b_v/t.",
+     "hypotheses": [
+      "K a number field",
+      "H a flexible price for the trivial absolute value"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Exact/Anchor.lean (Anchor); OAI26RHE Definition 3.44 (p. 157)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:ArithmeticTensorPrices §8.3",
+      "roadmap:ArithmeticTensorPrices §11.1",
+      "gap:adelic-height-inequality-for-flexible-prices",
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one element",
+       "kind": "degenerate",
+       "statement": "T = 1, Z = 0, b_v = 0: 0 ≥ 0"
+      },
+      {
+       "name": "arch over Q",
+       "kind": "computation",
+       "statement": "T = (1, 1): arch(T) = log₂√2 = 1/2, the added infinite rate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "square devices and the adelic height inequality on a Euclidean space",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.HasSquareDevices",
+     "statement": "Outlines, devices, good devices and square devices of ArithmeticTensorPricesPartII §9.0 with E in place of ℝ² (two outline points at distance 1, placements s : S → E).",
+     "hypotheses": [
+      "E a real inner product space of positive dimension",
+      "H a dual-test price on E over a field K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cube/Spec.lean (Outline, Good, Square); Transcendence/Schanuel/Cube/Basic.lean (Device)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:ArithmeticTensorPricesPartII §9.0"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the plane",
+       "kind": "compatibility",
+       "statement": "E = ℝ² gives the definitions of ArithmeticTensorPricesPartII §9.0"
+      },
+      {
+       "name": "dimension 0",
+       "kind": "degenerate",
+       "statement": "no outline exists on a point"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.asymptoticSpan_of_composition",
+     "statement": "(a) If x^⊗(Jn) is dual-tested, for all large n, by the words of length Jn over a finite set of pairs (ℓ, a) with a asymptotically spanned by products of ℓ members of a live set V, at precision c·Jn and entropy ε·Jn, for every c, ε > 0, then x is asymptotically spanned by V. Belongs beside ArithmeticTensorPricesPartII §8.4.",
+     "hypotheses": [
+      "S a set of sites, K a field",
+      "x an object",
+      "V a live set of objects"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Transcendence/Schanuel/TensorPrice/Composition.lean; Transcendence/Schanuel/TensorPrice/Duality.lean; Transcendence/Schanuel/TensorPrice/Basic.lean (the law class field)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "gap:composition-of-asymptotic-spans"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one letter",
+       "kind": "degenerate",
+       "statement": "J = 1, 𝒜 = {(1, x)}, x ∈ V: x^⊗n tests itself at entropy 0"
+      },
+      {
+       "name": "liveness",
+       "kind": "boundary",
+       "statement": "without a nonzero member the hypothesis forces x = 0, spanned by every set; liveness is used by the route only"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.hasAdelicHeightInequality_of_squareDevices",
+     "statement": "A dual-test price H on E over a number field K with d_H = ‖·‖ and square devices, read with −∞ at 0, has the adelic height inequality. ArithmeticTensorPricesPartII §9.0(c) is the planar case.",
+     "hypotheses": [
+      "K a number field",
+      "E of positive dimension",
+      "H a dual-test price on E over K with d_H(a, b) = ‖a − b‖ and square devices"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Coffer/Close.lean (fence_flat); HeckeWeil/T/Coffer/Short.lean (fence_square); Coffer/Discount.lean (Fence); Coffer/Places.lean; Coffer/Vault.lean; Coffer/Stripe.lean; Coffer/Finance.lean; Transcendence/Schanuel/TensorHeight/Boundary.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:5.1",
+      "target:5.2",
+      "roadmap:ArithmeticTensorPrices §2.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:ArithmeticTensorPricesPartII §9.0"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the plane",
+       "kind": "compatibility",
+       "statement": "ArithmeticTensorPricesPartII §9.0(c) for infinitely many n"
+      },
+      {
+       "name": "one site",
+       "kind": "degenerate",
+       "statement": "H(T) = 0 forces Z = 0, and a_v ≥ ln‖T‖_v gives the conclusion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "minimal flats over a number field",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.cn_inequality_of_wireClass",
+     "statement": "(a) Members of a class of pseudometrics with the properties of ArithmeticTensorPricesPartII §6.2 satisfy the CN inequality d(o, z)² ≤ (1 − t)·d(x, z)² + t·d(y, z)² − t(1 − t)·d(x, y)² for o at fraction t between x and y; so do wire pseudometrics of dual-test prices. Belongs beside ArithmeticTensorPricesPartII §6.2.",
+     "hypotheses": [
+      "𝒞 a class as in ArithmeticTensorPricesPartII §6.2",
+      "d ∈ 𝒞 on I",
+      "t ∈ [0, 1]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Transcendence/Tensor/WireGeometry/Comparison.lean (Family.cat); Transcendence/Schanuel/Cube/Geodesic.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §6.1",
+      "roadmap:ArithmeticTensorPricesPartII §6.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "gap:cn-inequality-for-wire-classes"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Euclidean equality",
+       "kind": "computation",
+       "statement": "‖(1 − t)x + ty − z‖² = (1 − t)‖x − z‖² + t‖y − z‖² − t(1 − t)‖x − y‖²"
+      },
+      {
+       "name": "ℓ¹ fails",
+       "kind": "non-example",
+       "statement": "x = (0,0), y = (1,1), o = (1,0), z = (0,1): 4 > 1/2 + 1/2 − 1 = 0"
+      },
+      {
+       "name": "t = 0",
+       "kind": "degenerate",
+       "statement": "d(o, z) ≤ d(x, z) by the triangle inequality"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.minimalFlat_isHomogeneous",
+     "statement": "Given (F_E), dim E ≥ 1, K a number field: (i) the dual-test prices on E over K with d = ‖·‖ form a nonempty compact set 𝒫_K; (ii) 𝒫_K has minimal elements, each positively homogeneous for r ≥ 0.",
+     "hypotheses": [
+      "E a real inner product space of positive dimension",
+      "K a number field",
+      "(F_E)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cube/Base.lean (Base, Homog, base, Base.homog); HeckeWeil/T/Coffer/Close.lean (exists_fence); Transcendence/Schanuel/TensorPrice/Mask.lean (extend_field)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "label in the plane",
+       "kind": "computation",
+       "statement": "corners (0,0), (1,0), (0,1): (2 + √2)/2 ≈ 1.707107 bits; dilated by 3: ≈ 5.121320"
+      },
+      {
+       "name": "r = 0",
+       "kind": "degenerate",
+       "statement": "legs at the origin cost 0"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.minimalFlat_hasSquareDevices",
+     "statement": "(iii) Given (F_E), each minimal element of 𝒫_K has square devices.",
+     "hypotheses": [
+      "E of positive dimension",
+      "K a number field",
+      "(F_E)",
+      "H minimal in 𝒫_K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cube/Base.lean (Base.certified, reduction); HeckeWeil/T/Cube/Proof.lean (square); Cube/Grid.lean; Cube/Micro.lean; Cube/MicroConclusion.lean; Transcendence/Schanuel/Cube/Scaffold.lean; Transcendence/Schanuel/Cube/Geodesic.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.1",
+      "target:6.2",
+      "roadmap:ArithmeticTensorPricesPartII §6.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:ArithmeticTensorPricesPartII §9.0"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the plane",
+       "kind": "compatibility",
+       "statement": "ArithmeticTensorPricesPartII §9.0(b) for each minimal element"
+      },
+      {
+       "name": "dimension 0",
+       "kind": "degenerate",
+       "statement": "the zero price is minimal and homogeneous without square devices"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "exact prices and anchors from flats",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exactPrice_of_homogeneousFlat",
+     "statement": "(a) For a positively homogeneous dual-test price p on E over a field K with d_p = ‖·‖, H = ln 2·p (−∞ at 0) is an exact price on E over K, and p((f + g)_*x) ≤ p(f_*x) + p(g_*x).",
+     "hypotheses": [
+      "K a field",
+      "p a positively homogeneous dual-test price on E over K with d_p = ‖·‖"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Exact/Convert.lean (price, subadd, exactPrice)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §2.4",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPricesPartII §1.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §1.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §5.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wires",
+       "kind": "computation",
+       "statement": "H(E_ab(q)) = ‖a − b‖·ln q"
+      },
+      {
+       "name": "a point",
+       "kind": "degenerate",
+       "statement": "E = {0}: H = 0 on nonzero tensors"
+      },
+      {
+       "name": "homogeneity",
+       "kind": "necessity",
+       "statement": "without it the route gives a translation-invariant price at the cold tariff, not exact"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_anchor_of_flat",
+     "statement": "(b) Given (F_E), dim E ≥ 1, every number field K has an exact price on E that is an anchor.",
+     "hypotheses": [
+      "K a number field",
+      "dim E ≥ 1",
+      "(F_E)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Exact/Exists.lean (anchor_exists); HeckeWeil/T/Exact/Laws.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:4.1",
+      "target:4.2",
+      "target:5.3",
+      "target:6.2",
+      "target:6.3",
+      "target:7.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rates",
+       "kind": "convention",
+       "statement": "−1 bit = −ln 2 ≈ −0.693147 nats; the sign of Σ n_v·a_v is unchanged"
+      },
+      {
+       "name": "dimension 0",
+       "kind": "degenerate",
+       "statement": "the zero price on a point is an anchor trivially"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "a common eigenvector lemma",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_dominated_monoidHom",
+     "statement": "For a commutative monoid M and p : M → [0, ∞) with p(1) = 1 and p(xy) ≤ C_x·p(y), every x₀ has a p-dominated monoid homomorphism q : M → (ℝ, ·) with p(x₀^n) < b^n for large n whenever b > q(x₀). General statement, to move to a roadmap of its own; not a case of FritzVS2 Theorem 2.4 or ArithmeticTensorPricesPartII §5.2(i).",
+     "hypotheses": [
+      "M a commutative monoid",
+      "p : M → [0, ∞), p(1) = 1",
+      "for every x some C_x with p(xy) ≤ C_x·p(y)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ExtendedRiemannHypothesis/Price/Envelope/Extract.lean (OrbitCone, extract); Transcendence/Schanuel/ThermalPrice/Eigenvector.lean (step, find)"
+     },
+     "prerequisites": [
+      "mathlib:isCompact_univ_pi",
+      "mathlib:Ultrafilter",
+      "mathlib:IsCompact.elim_finite_subfamily_closed"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "doubling",
+       "kind": "computation",
+       "statement": "p(g^n) = (2^n + 1)/2 forces q(g) = 2"
+      },
+      {
+       "name": "growth needed",
+       "kind": "non-example",
+       "statement": "p(g^n) = 2^(n²): unbounded ratios, lim sup = ∞"
+      },
+      {
+       "name": "p(1) = 1 needed",
+       "kind": "degenerate",
+       "statement": "p ≡ 0 dominates only q ≡ 0"
+      },
+      {
+       "name": "vanishing eigenvalue",
+       "kind": "boundary",
+       "statement": "p(1) = 1, p(g^n) = 0 (n ≥ 1): q(g) = 0, no power universal element"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "fair books and candidates",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.IsCandidate",
+     "statement": "(a) Fair books (upper, inherited bound, burst, scalar) at a coefficient field and temperature; candidates: fair books that obey the rules and Fold(s, w(s) + (|s| + 1)·c_C) for every s.",
+     "hypotheses": [
+      "H an exact price on E over K",
+      "(F, ι) a coefficient field at v",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Extract/Fair.lean (Fair); HeckeWeil/T/Cloud/Contract.lean (Candidate)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.1",
+      "roadmap:ArithmeticTensorProductFormula §2.1",
+      "roadmap:ArithmeticTensorProductFormula §2.3"
+     ],
+     "api": [
+      {
+       "name": "IsFair",
+       "role": "definition",
+       "statement": "fair books"
+      }
+     ],
+     "tests": [
+      {
+       "name": "burst sharp",
+       "kind": "computation",
+       "statement": "ℓ² size, T = (U, U): t·ln‖T‖ = t·ln‖U‖ + (t/2)·ln 2"
+      },
+      {
+       "name": "prices fold",
+       "kind": "compatibility",
+       "statement": "3.3(ii) gives the Fold condition for every price"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Candidate.rate_le",
+     "statement": "(i) Candidates have ρ_p(s) ≤ w(s) + c_C. (ii) A fair book that obeys the rules with some crude bound on every s is a candidate. (iii) Candidates form a compact Hausdorff space, stable under translations.",
+     "hypotheses": [
+      "H an exact price on E over K",
+      "(F, ι) a coefficient field at v",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cloud/Contract.lean (Fair.rate, candidate, Fair.shift, Candidate.shift, Candidate.of_limit, Candidate.compact); HeckeWeil/T/Core/Compact.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.2",
+      "target:9.1",
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "roadmap:ArithmeticTensorProductFormula §3.2"
+     ],
+     "api": [
+      {
+       "name": "candidate_of_crude",
+       "role": "theorem",
+       "statement": "(ii)"
+      },
+      {
+       "name": "isCompact_candidates",
+       "role": "theorem",
+       "statement": "(iii)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "attained",
+       "kind": "compatibility",
+       "statement": "prices have ρ = w(s) + c_C"
+      },
+      {
+       "name": "one point",
+       "kind": "degenerate",
+       "statement": "ρ ≤ c_C: t/2 at infinite v, 0 at finite v"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "a candidate for every tensor",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_candidate_for",
+     "statement": "For ι of dense range at infinite v, every L and T over K have a candidate q such that q(L, ι∘T) < A + B gives, for large n, Z over K on L^n with H(L^n, Z) ≤ n·A and t·ln‖T^⊗n − Z‖_v ≤ n·B.",
+     "hypotheses": [
+      "H an exact price on E over K",
+      "(F, ι) a coefficient field at v, ι dense if v infinite",
+      "t > 0",
+      "L a layout, T over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cloud/Feasible.lean (candidate_for); HeckeWeil/T/Extract/Hull.lean; Extract/Minor.lean (Minor); Extract/Fair.lean (Fair.minor); Extract/Rules.lean; Extract/Ultra.lean; Extract/Package.lean; Extract/Descend.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.2",
+      "target:8.1",
+      "target:9.1",
+      "target:9.2",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §3.2",
+      "gap:descent-of-max-norm-distances"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "T = 0",
+       "kind": "degenerate",
+       "statement": "Z = 0 works"
+      },
+      {
+       "name": "one element",
+       "kind": "computation",
+       "statement": "q(ι(x)) = t·ln|x|_v; A ≥ 0: Z = x^n; A < 0: Z = 0 and t·ln|x|_v < A + B < B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "stationary laws by separation",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_invariant_probability_of_separation",
+     "statement": "(a) For a compact Hausdorff X with a commutative monoid acting by continuous maps and an additive submonoid S of C(X, ℝ), stable under the action, whose members are each ≥ 0 somewhere, some invariant regular Borel probability has ∫ f ≥ 0 on S. Belongs beside ArithmeticTensorPricesPartII §4.1.",
+     "hypotheses": [
+      "X compact Hausdorff",
+      "E a commutative monoid acting by continuous maps",
+      "S ⊆ C(X, ℝ) an additive submonoid, stable, members ≥ 0 somewhere"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cloud/Mean.lean (Action, Good, stationary)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §4.1",
+      "roadmap:ClassicalErgodicTheory §0.6",
+      "roadmap:AmenableGroups §9.2",
+      "mathlib:MeasureTheory.Measure.map",
+      "gap:invariant-probability-by-separation"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one point",
+       "kind": "degenerate",
+       "statement": "the point mass"
+      },
+      {
+       "name": "−1 ∈ S",
+       "kind": "non-example",
+       "statement": "no probability gives −1 a nonnegative integral"
+      },
+      {
+       "name": "commutativity",
+       "kind": "necessity",
+       "statement": "PSL₂(Z) on the projective line has no invariant probability"
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.IsClimate",
+     "statement": "The cloud 𝒦 = Π_v candidates at v with the translation action; surplus_v; gain_v; a climate is an invariant regular Borel probability with Σ_(v∈s) n_v·gain_v(L, T) ≥ 0 for nonzero integral T and finite s ⊇ infinite places.",
+     "hypotheses": [
+      "H an exact price on E over K",
+      "k a family of coefficient fields",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cloud/Feasible.lean; HeckeWeil/T/Cloud/System.lean (action, tests, surplus_nonpos, enlarge, surplus_prod, gain, Climate)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.2",
+      "target:9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "finite surplus",
+       "kind": "compatibility",
+       "statement": "integral T at finite v: surplus ≤ 0"
+      },
+      {
+       "name": "units",
+       "kind": "degenerate",
+       "statement": "surplus_v(pt, 1) = 0"
+      }
+     ]
+    },
+    {
+     "id": "11.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_climate",
+     "statement": "(i) For L, nonzero integral T and s, some q ∈ 𝒦 has Σ_(v∈s) surplus_v ≥ 0. (ii) For an anchor H and k dense at infinity, a climate exists.",
+     "hypotheses": [
+      "H an anchor on E over K",
+      "k dense at infinity",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cloud/System.lean (good, exists_climate); HeckeWeil/T/Cloud/Mean.lean (stationary)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:9.1",
+      "target:9.2",
+      "target:10.1",
+      "target:11.1",
+      "target:11.2",
+      "roadmap:ArithmeticTensorPrices §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one element",
+       "kind": "computation",
+       "statement": "surplus sum = t·Σ_(v∈s) n_v·ln|x|_v ≥ 0 for every q"
+      },
+      {
+       "name": "products",
+       "kind": "compatibility",
+       "statement": "dominating functions add over s ∪ s′ for L × L′, T ⊗ T′"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "from integral tensors to all tensors",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Climate.hasSum_gain",
+     "statement": "For a climate, every L and nonzero T over K, v ↦ n_v·gain_v(L, T) is summable with sum ≥ 0.",
+     "hypotheses": [
+      "μ a climate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cloud/Arithmetic.lean"
+     },
+     "prerequisites": [
+      "target:11.2",
+      "target:11.3",
+      "roadmap:ArithmeticTensorPrices §2.1",
+      "roadmap:ArithmeticTensorProductFormula §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Q(i), x = (1 + i)/3",
+       "kind": "computation",
+       "statement": "terms t·ln(√2/3) ≈ −0.752039·t, −t·ln√2 ≈ −0.346574·t, t·ln 3 ≈ 1.098612·t; sum 0"
+      },
+      {
+       "name": "non-integral",
+       "kind": "computation",
+       "statement": "T = (1/2) over Q: −t·ln 2 at ∞, +t·ln 2 at 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "the parity probe and the exact rates",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.parityProbe",
+     "statement": "Origins, grids, checks, the board, raw_n, test_n, δ, sync, the probe; E_v(x) = ∫ q_v°(row(x), δ) dμ.",
+     "hypotheses": [
+      "I a nonempty finite set",
+      "x : I → E",
+      "n ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Parity/Grid.lean; HeckeWeil/T/Parity/Test.lean (board, test, probe, masks)"
+     },
+     "prerequisites": [
+      "target:11.2",
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = 0",
+       "kind": "degenerate",
+       "statement": "one origin, no checks: probe = δ on row(x)"
+      },
+      {
+       "name": "|I| = 1, n = 1",
+       "kind": "computation",
+       "statement": "the check is g(0); the probe is (1, 1) on the leg at 2x₁"
+      }
+     ]
+    },
+    {
+     "id": "13.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Climate.rate_eq",
+     "statement": "(i) H°(test_n, probe) ≥ (n + 1)^|I|·w(s)·ln 2; (ii) q°(test_n, ι∘probe) ≤ q°(raw_n, ι∘sync) − c_v·n^|I|·ln 2; (iii) gain bound; (iv) every q in the support of a climate has ρ_(q_v)(s) = w(s) + c_v.",
+     "hypotheses": [
+      "H an anchor on E over K",
+      "k a family of coefficient fields",
+      "t > 0",
+      "μ a climate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Parity/Grid.lean; Parity/Test.lean; Parity/Upper.lean; Parity/Correction.lean (balance, correct); Parity/Sublinear.lean; Parity/Tilt.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:4.2",
+      "target:9.1",
+      "target:9.2",
+      "target:11.2",
+      "target:11.3",
+      "target:13.1",
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "gap:tilt-lemma"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = 0",
+       "kind": "degenerate",
+       "statement": "(i) and (iii) are equalities, (ii) is trivial"
+      },
+      {
+       "name": "|I| = 1, n = 1",
+       "kind": "computation",
+       "statement": "(ii) at infinite v: t·ln√2 ≤ 2·t·ln√2 − (t/2)·ln 2, equality ≈ 0.346574·t"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "14",
+   "title": "thermal families from an anchor",
+   "targets": [
+    {
+     "id": "14.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Anchor.exists_thermalFamily",
+     "statement": "For an anchor H on E over a number field K, a family k dense at infinity and t > 0, a thermal family for (H, k, t) exists. No fullness is used, so real places are covered.",
+     "hypotheses": [
+      "K a number field",
+      "H an anchor on E over K",
+      "k dense at infinity",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cloud/Close.lean; HeckeWeil/T/Cloud/Support.lean; HeckeWeil/T/Parity/Correction.lean (Anchor.thermal)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:3.2",
+      "target:9.1",
+      "target:9.2",
+      "target:11.2",
+      "target:11.3",
+      "target:12.1",
+      "target:13.2",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "mathlib:MeasureTheory.Measure.support",
+      "mathlib:MeasureTheory.Measure.support_mem_ae_of_regular",
+      "mathlib:MeasureTheory.Measure.Regular",
+      "mathlib:MeasureTheory.Measure.InnerRegularCompactLTTop.map_of_continuous",
+      "mathlib:MeasureTheory.Measure.map"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "over Q",
+       "kind": "compatibility",
+       "statement": "the completions of Q are dense at infinity; its ℂ-family is not"
+      },
+      {
+       "name": "continuity bound",
+       "kind": "computation",
+       "statement": "ℓ² size, w = t: |‖T‖ − ‖T′‖| ≤ ‖T − T′‖; T = (3,4), T′ = (3,0): 1 ≤ 4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "15",
+   "title": "the arithmetic statements given flats",
+   "targets": [
+    {
+     "id": "15.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_thermal_of_flat",
+     "statement": "(a) Given (F_E), dim E ≥ 1: for every number field K an exact price H on E with thermal families for every k dense at infinity and t > 0; in particular the completions.",
+     "hypotheses": [
+      "K a number field",
+      "dim E ≥ 1",
+      "(F_E)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Prices.lean (actual, actual_dense, anchor); HeckeWeil/Flats/Barrier.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:7.2",
+      "target:14.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "real places",
+       "kind": "boundary",
+       "statement": "Q(√2): completions covered; its ℂ-family is not dense and not claimed"
+      },
+      {
+       "name": "dimension 1",
+       "kind": "compatibility",
+       "statement": "(F_ℝ) from (F_2) by 2.1(i)"
+      }
+     ]
+    },
+    {
+     "id": "15.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.ap_bap_of_flats",
+     "statement": "(b) Given (F_d) for every d ≥ 2, (AP) and (BAP). (c) Given (F_d), (AP) at d; given (F_E) with dim E ≥ 2, (BAP) at E; for every totally complex K.",
+     "hypotheses": [
+      "K totally complex",
+      "flats as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Prices.lean (completion_dense, big_dense, TargetAPI); HeckeWeil/T/Arithmetic.lean; HeckeWeil/T/API.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.1",
+      "target:15.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Q(i)",
+       "kind": "compatibility",
+       "statement": "totally complex: (c) applies at every d ≥ 2"
+      },
+      {
+       "name": "d = 1",
+       "kind": "boundary",
+       "statement": "(AP) asks d ≥ 2; 15.1 covers d = 1 for the completions"
+      }
+     ]
+    },
+    {
+     "id": "15.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.planar_thermal",
+     "statement": "(d) For 1 ≤ dim E ≤ 2 and every number field K, 15.1(a) holds with the flat of ArithmeticTensorPricesPartII §8.4(d); in particular (AP) at d = 2 for totally complex K; with that section's status.",
+     "hypotheses": [
+      "K a number field",
+      "1 ≤ dim E ≤ 2"
+     ],
+     "locator": {
+      "source": "ACT",
+      "where": "ACT Theorem A.1 (p. 6)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:15.1",
+      "target:15.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Q(√−3), ℝ²",
+       "kind": "example",
+       "statement": "an exact price on the plane with thermal families for the ℂ-family"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "16",
+   "title": "what the manuscripts state",
+   "targets": [
+    {
+     "id": "16.1",
+     "kind": "comparison",
+     "name": "TauCeti.ArithmeticTensor.comparison_ACT",
+     "statement": "(a) ACT Theorem A.1 against 1.3(d) and 15.1 (plane, totally imaginary K); Lemma A.6 against 4.1; Section A7 and Lemma A.10 against Layers 9–10; Lemma A.11 against 13.2; 'Simultaneous selection' and Section A9 against 11.3. The manuscripts state; the comparisons are T1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ACT",
+      "where": "Theorem A.1 (p. 6), Lemma A.6 (p. 12), Section A7 (p. 20), Lemma A.10 (p. 21), Section A8 (p. 22), Lemma A.11 (p. 23), 'Simultaneous selection' (p. 24), Section A9 (p. 25)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:4.1",
+      "target:9.1",
+      "target:10.1",
+      "target:11.3",
+      "target:13.2",
+      "target:15.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scalars",
+       "kind": "compatibility",
+       "statement": "P_v(c) = λ·log|c|_v matches 1.3 with t = λ"
+      }
+     ]
+    },
+    {
+     "id": "16.2",
+     "kind": "comparison",
+     "name": "TauCeti.ArithmeticTensor.comparison_RHE",
+     "statement": "(b) OAI26RHE Theorem 3.27 (with Definition 3.25) against 15.1: thirteen differences, and the derivation of its inequality for tensors over K from the product inequality and the upper bound. The manuscripts state; the comparisons are T1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Definition 3.25 (p. 124), Theorem 3.27 (p. 125)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:4.2",
+      "target:15.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "units",
+       "kind": "convention",
+       "statement": "λ·log₂|c| bits = λ·ln|c| nats after the factor ln 2"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "laws of the Gaussian width; tariffs, layouts and local matrices, prices at a tariff, exact prices and their topology, the nonarchimedean and archimedean dictionaries; views, copies and expansions (no clause of its Layer 4)"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§2.1",
+    "§8.3",
+    "§9.2",
+    "§11.1",
+    "Layer 11"
+   ],
+   "what": "the product formula and the integral sign; flexible prices; law (6) from the others; the height inequality and the archimedean obstruction; the section §11.4 this roadmap adds (gap adelic-height-inequality-for-flexible-prices)"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§1.2",
+    "§4.1",
+    "§6.1",
+    "§6.2",
+    "§8.4",
+    "§9.0"
+   ],
+   "what": "translation invariance; the minimax lemma for means; wire laws and the tensor-free metric theorem; dual-test prices with laws, separation, compactness, insertion, change of field and the plane; square devices and the height property in the plane"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§1.2",
+    "§1.4",
+    "§5.1",
+    "§5.2",
+    "§5.3"
+   ],
+   "what": "pull-backs and multiples of dual-test prices; dual-test prices as local prices; joint convexity; the shared-bit price V₁; compactness, minimal elements and homogeneity"
+  },
+  {
+   "roadmap": "LargeDeviations",
+   "sections": [
+    "§6.1"
+   ],
+   "what": "the count of types"
+  },
+  {
+   "roadmap": "ClassicalErgodicTheory",
+   "sections": [
+    "§0.6"
+   ],
+   "what": "Radon probabilities on compact Hausdorff spaces"
+  },
+  {
+   "roadmap": "AmenableGroups",
+   "sections": [
+    "§9.2"
+   ],
+   "what": "the Markov–Kakutani theorem"
+  },
+  {
+   "roadmap": "PadicFunctionalAnalysis",
+   "sections": [
+    "Layer 1"
+   ],
+   "what": "the section §1.5 this roadmap adds at the end of Layer 1 (gap descent-of-max-norm-distances)"
+  },
+  {
+   "roadmap": "ConvexAnalysisAndDuality",
+   "sections": [
+    "§3.1",
+    "Layer 3"
+   ],
+   "what": "directional derivatives; the section §3.9 this roadmap adds at the end of Layer 3 (gap tilt-lemma)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIV",
+   "what": "flats (Layer 2)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartV",
+   "what": "Layer 1 (a)–(d), Layer 2, 3.3(ii), 7.2(b), 14.1"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVIII",
+   "what": "flats (Layer 2)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIX",
+   "what": "Layers 1–2 with 2.1(i), 5.3, 7.2(b) at K = Q, 14.1, Layers 15–16"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartX",
+   "what": "Layer 2 with 2.1(i), 8.1, the extraction route of 10.1"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "adelic-height-inequality-for-flexible-prices",
+   "title": "The adelic height inequality for flexible prices",
+   "neededBy": [
+    "4.3"
+   ],
+   "detail": "Filed addition (filed §4 Needs). For a flexible price H for the trivial absolute value of a number field K on a set of sites and a nonzero integral tensor T: H has the adelic height inequality at T if for every finite set s of places containing the infinite ones, reals a_v and δ > 0, the existence for infinitely many n at every v ∈ s of Z_v over K with H(Z_v) ≤ n(H(T) − δ) and ‖T^⊗n − Z_v‖_v ≤ 2^(n·a_v) implies Σ_(v∈s) n_v·a_v ≥ 0. It implies the height inequality of §11.1 (Z_w = 0, a_w = log₂‖T‖_w at infinite w) and the archimedean obstruction at all rates (s the infinite places, a_w = −α, δ = γ). Needs ArithmeticTensorPrices §§2.1, 8.3, 11.1. Status: definition; implications T1.",
+   "needs": "ArithmeticTensorPrices §11.1 states the height inequality at finite places and the archimedean obstruction but not the predicate over any finite set of places with approximations at every place of s.",
+   "supplier": "ArithmeticTensorPrices",
+   "section": "§11.4 (new, at the end of Layer 11: the archimedean obstruction and the height inequality)"
+  },
+  {
+   "slug": "descent-of-max-norm-distances",
+   "title": "Descent of max-norm distances along a field map into a nonarchimedean field",
+   "neededBy": [
+    "10.1"
+   ],
+   "detail": "Filed addition (filed §10 Needs). For a field F with a nonarchimedean absolute value, a ring map ι : K → F from a field K, a finite set X and T, U_1, …, U_m ∈ K^X, every a ∈ F^m has b ∈ K^m with max_x |ι(T − Σ b_i·U_i)_x| ≤ max_x |(ι(T) − Σ a_i·ι(U_i))_x|. Route: an orthogonal basis of the K-span by elimination at entries of largest absolute value (‖c·u₁ + y‖ = max(|c|, ‖y‖) when y vanishes at the pivot), then clear the pivots of T over K. K must be a field (ℤ → Q_p, T = (1), U = (p) fails). Needs Mathlib IsNonarchimedean, AbsoluteValue. Status: T1.",
+   "needs": "PadicFunctionalAnalysis Layer 1 has operator norms and finite-dimensional spaces over complete fields, not the descent of distances to spans of rational vectors along a ring map.",
+   "supplier": "PadicFunctionalAnalysis",
+   "section": "§1.5 (new, at the end of Layer 1: bounded operators and finite modules)"
+  },
+  {
+   "slug": "tilt-lemma",
+   "title": "A tilt lemma for subadditive homogeneous functions on an abelian group",
+   "neededBy": [
+    "13.2"
+   ],
+   "detail": "Filed addition (filed §13 Needs). For an abelian group G and f : G → ℝ subadditive with f(n·x) = n·f(x) (n ∈ ℕ): if Σ_i (f(z) − f(z − x_i)) ≤ b for every z, then f(x_1 + ⋯ + x_m) ≤ b. Route: iterated directional derivatives φ_y(z) = inf_n (φ(z + n·y) − n·φ(y)) along u = Σ x_i and each x_i give g ≤ f with g(u) = f(u), additive along u and the x_i; test at z = u. For sublinear f on a real vector space φ_y(z) is the directional derivative of ConvexAnalysisAndDuality §3.1 at y in the direction z. Status: T1.",
+   "needs": "ConvexAnalysisAndDuality Layer 3 has directional derivatives and subgradients of convex functions, not this inequality for subadditive ℕ-homogeneous functions on abelian groups.",
+   "supplier": "ConvexAnalysisAndDuality",
+   "section": "§3.9 (new, at the end of Layer 3: subgradients and calculus)"
+  },
+  {
+   "slug": "composition-of-asymptotic-spans",
+   "title": "Composition of asymptotic spans",
+   "neededBy": [
+    "5.3"
+   ],
+   "detail": "Filed addition to ArithmeticTensorPricesPartII §8.4 (filed §5 Needs). That roadmap is an open pull request, so the statement is section 5.2 of this roadmap, which says that it belongs beside ArithmeticTensorPricesPartII §8.4.",
+   "needs": "ArithmeticTensorPricesPartII §8.4 does not state the composition of asymptotic spans on its definitions.",
+   "supplier": "ArithmeticTensorProductFormulaPartIII",
+   "section": "5.2 (Layer 5: square devices and the adelic height inequality on a Euclidean space)"
+  },
+  {
+   "slug": "invariant-probability-by-separation",
+   "title": "An invariant probability by separation",
+   "neededBy": [
+    "11.3"
+   ],
+   "detail": "Filed addition to ArithmeticTensorPricesPartII §4.1 (filed §11 Needs), a corollary of that section, ClassicalErgodicTheory §0.6 and AmenableGroups §9.2. ArithmeticTensorPricesPartII is an open pull request, so the statement is section 11.1 of this roadmap, which says that it belongs beside ArithmeticTensorPricesPartII §4.1.",
+   "needs": "ArithmeticTensorPricesPartII §4.1 gives a mean, not an invariant regular probability with nonnegative integrals on a submonoid of continuous functions.",
+   "supplier": "ArithmeticTensorProductFormulaPartIII",
+   "section": "11.1 (Layer 11: stationary laws by separation)"
+  },
+  {
+   "slug": "cn-inequality-for-wire-classes",
+   "title": "The CN inequality for classes of wire pseudometrics",
+   "neededBy": [
+    "6.3"
+   ],
+   "detail": "The filing cites it from ArithmeticTensorProductFormulaPartII §4 (an addition to ArithmeticTensorPricesPartII §6.2 in that part's Needs). That part is in neither the merge order nor a pull request, and the section check refuses the citation, so the statement is section 6.1 of this roadmap, routed by step 2 of ArithmeticTensorPricesPartII §6.2, and says that it belongs beside that section.",
+   "needs": "ArithmeticTensorPricesPartII §6.2 derives the CN inequality inside its route without stating it; the filed supplier does not exist as a roadmap.",
+   "supplier": "ArithmeticTensorProductFormulaPartIII",
+   "section": "6.1 (Layer 6: minimal flats over a number field)"
+  },
+  {
+   "slug": "crude-prices-fold-at-every-tariff",
+   "title": "Folding and direct sums of books with a crude bound at a nonarchimedean tariff",
+   "neededBy": [
+    "3.2",
+    "9.2"
+   ],
+   "detail": "The filing reads 3.2(i) at a nonarchimedean tariff as ArithmeticTensorProductFormulaPartII §3 (folding and direct sums of crude prices) and keeps its own status for the archimedean flag. That part is in neither the merge order nor a pull request, and the section check refuses the citation, so 3.2 is stated and routed here at every tariff, with one route for both flags.",
+   "needs": "No roadmap that this one may consume states the recognition of the direct-sum law for crude prices at a nonarchimedean absolute value.",
+   "supplier": "ArithmeticTensorProductFormulaPartIII",
+   "section": "3.2 (Layer 3: books and the recognition of the direct-sum law)"
+  }
+ ]
+}
