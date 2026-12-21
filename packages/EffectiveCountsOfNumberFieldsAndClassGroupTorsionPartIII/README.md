@@ -165,7 +165,7 @@ Lean: `finite_and_ncard_fieldsUnramifiedOutside_le_hermiteCountBound`, with N_d(
 
 **Checks.**
 
-- U(2, 6) has eight elements, of discriminants 1, −3, −4, −8, −24, 8, 12 and 24, and N_2(6) = 6·2² = 24 is the largest absolute discriminant among them; so the discriminant bound is attained. The count gives #U(2, 6) ≤ H(24), with log₂ H(24) = 146.1.
+- For algebraically closed A, U(2, 6) has eight elements, of discriminants 1, −3, −4, −8, −24, 8, 12 and 24, and N_2(6) = 6·2² = 24 is the largest absolute discriminant among them; so the discriminant bound is attained. The count gives #U(2, 6) ≤ H(24), with log₂ H(24) = 146.1. The number of elements depends on A, the bound does not: at A = ℝ, U(2, 6) holds ℚ, ℚ(√2), ℚ(√3) and ℚ(√6), of discriminants 1, 8, 12 and 24, and at A = ℚ only ℚ itself.
 - d = 1 or m = 1: N_1(m) = N_d(1) = 1, and U(1, m) = U(d, 1) = {ℚ} (EffectiveCountsOfNumberFieldsAndClassGroupTorsion §1.2(ii)), within H(1) = 81.
 - Against the second part's count given 𝒮 (EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII §13.1, at most A(d, n′)·m^(1/n′)): log₂ of the bound here grows at most like 2·d³·(log₂ m)³ with m, against Y(d, n′) + (log₂ m)/n′ there. By 15.3(a) at N = N_d(m) the bound here is the smaller whenever 2·(log₂ N_d(m) + 3)³ ≤ Y(d, n′); for d ≥ 2 and m squarefree, N_d(m) ≥ m, and by 15.3(b) with 15.1(iv) the bound there is the smaller once (log₂ m)³ ≥ 8·Y(d, n′).
 - The tree's statements on fields unramified outside a finite set count nothing: FaltingsFinitenessAndIsogenyTheorems §R28.1.4 and ArithmeticGaloisDuality §R02.3.1 state finiteness only, over any base field.
@@ -196,7 +196,7 @@ Route.
 
 ### Examples
 
-- For d = 2 and n′ = 1 the explicit count of 15.2 at m = 30 is at most H(N_2(30)) = H(120), with log₂ H(120) = 437.0 by the same computation as in 15.1, while #U(2, 30) = 16 and the second part's bound A(2, 1)·30 has logarithm to base 2 about T₃(2^(2^1764)).
+- For d = 2 and n′ = 1 the explicit count of 15.2 at m = 30 is at most H(N_2(30)) = H(120), with log₂ H(120) = 437.0 by the same computation as in 15.1, while #U(2, 30) = 16 for algebraically closed A (ℚ and the fifteen fields ℚ(√δ), δ ≠ 1 a squarefree divisor of 30 or its negative) and the second part's bound A(2, 1)·30 has logarithm to base 2 about T₃(2^(2^1764)).
 
 ### Dependencies
 
