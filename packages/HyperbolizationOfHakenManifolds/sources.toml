@@ -203,3 +203,234 @@ cited_for = ["6.2"]
 locator_scheme = "theorem"
 locator = "Theorem 1.2"
 
+[[source]]
+id = "meeks-scott"
+authors = "W. H. Meeks, P. Scott"
+title = "Finite group actions on 3-manifolds"
+year = 1986
+venue = "Inventiones mathematicae 86"
+doi = "10.1007/bf01389073"
+locator_scheme = "page"
+locator = "287–346"
+url = "https://doi.org/10.1007/bf01389073"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["9.2"]
+
+[[source]]
+id = "sullivan-stability"
+authors = "D. Sullivan"
+title = "Quasiconformal homeomorphisms and dynamics II: Structural stability implies hyperbolicity for Kleinian groups"
+year = 1985
+venue = "Acta Mathematica 155"
+doi = "10.1007/bf02392543"
+locator_scheme = "page"
+locator = "243–260"
+url = "https://doi.org/10.1007/bf02392543"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["0.4"]
+
+[[source]]
+id = "faria-van-strien"
+authors = "Edson de Faria, Sebastian van Strien"
+title = "Dennis Sullivan's Work on Dynamics"
+year = 2023
+arxiv = "2306.06290v1"
+locator_scheme = "theorem"
+locator = "Section 2.1, Theorem 9 and Corollary 11"
+url = "https://arxiv.org/abs/2306.06290v1"
+fetched_from = "https://arxiv.org/pdf/2306.06290v1"
+fetched_at = "2026-12-21T11:14:08Z"
+sha256 = "1c6102406d871961888f77f21f3bd9be5e41c23bcd1d1eb7bde1a57896af4445"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["7.3"]
+
+[[source]]
+id = "beardon-maskit"
+authors = "A. F. Beardon, B. Maskit"
+title = "Limit points of Kleinian groups and finite sided fundamental polyhedra"
+year = 1974
+venue = "Acta Mathematica 132"
+doi = "10.1007/bf02392106"
+locator_scheme = "section"
+locator = "Geometric finiteness characterization"
+url = "https://doi.org/10.1007/bf02392106"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the README cites this result without a numbered locator"
+cited_for = ["0.1"]
+
+[[source]]
+id = "bers-extremal"
+authors = "L. Bers"
+title = "An extremal problem for quasiconformal mappings and a theorem by Thurston"
+year = 1978
+venue = "Acta Mathematica 141"
+doi = "10.1007/bf02545743"
+locator_scheme = "section"
+locator = "Extremal-problem theorem"
+url = "https://doi.org/10.1007/bf02545743"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the README cites this result without a numbered locator"
+cited_for = ["2.4"]
+
+[[source]]
+id = "bestvina-feighn"
+authors = "M. Bestvina, M. Feighn"
+title = "Stable actions of groups on real trees"
+year = 1995
+venue = "Inventiones Mathematicae 121"
+doi = "10.1007/bf01884300"
+locator_scheme = "section"
+locator = "Theorem 9.5"
+url = "https://doi.org/10.1007/bf01884300"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.2"]
+
+[[source]]
+id = "brock"
+authors = "J. F. Brock"
+title = "Continuity of Thurston's length function"
+year = 2000
+venue = "Geometric and Functional Analysis 10"
+doi = "10.1007/pl00001637"
+locator_scheme = "section"
+locator = "Length continuity theorem"
+url = "https://doi.org/10.1007/pl00001637"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the README cites this result without a numbered locator"
+cited_for = ["4.3"]
+
+[[source]]
+id = "canary-covering"
+authors = "R. D. Canary"
+title = "A covering theorem for hyperbolic 3-manifolds and its applications"
+year = 1996
+venue = "Topology 35"
+doi = "10.1016/0040-9383(94)00055-7"
+locator_scheme = "section"
+locator = "Covering theorem"
+url = "https://doi.org/10.1016/0040-9383(94)00055-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the README cites this result without a numbered locator"
+cited_for = ["0.6"]
+
+[[source]]
+id = "jaco-rubinstein-surgery"
+authors = "W. Jaco, J. H. Rubinstein"
+title = "PL equivariant surgery and invariant decompositions of 3-manifolds"
+year = 1989
+venue = "Advances in Mathematics 73"
+doi = "10.1016/0001-8708(89)90067-4"
+locator_scheme = "page"
+locator = "149–191"
+url = "https://doi.org/10.1016/0001-8708(89)90067-4"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["9.2"]
+
+[[source]]
+id = "johannson"
+authors = "K. Johannson"
+title = "Homotopy Equivalences of 3-Manifolds with Boundaries"
+year = 1979
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/bfb0085406"
+locator_scheme = "section"
+locator = "Characteristic submanifold theorem"
+url = "https://doi.org/10.1007/bfb0085406"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the README cites this result without a numbered locator"
+cited_for = ["0.8"]
+
+[[source]]
+id = "mcmullen-amenability"
+authors = "C. T. McMullen"
+title = "Amenability, Poincaré series and quasiconformal maps"
+year = 1989
+venue = "Inventiones Mathematicae 97"
+doi = "10.1007/bf01850656"
+locator_scheme = "theorem"
+locator = "Kra Theta conjecture"
+url = "https://doi.org/10.1007/bf01850656"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the README cites this result without a numbered locator"
+cited_for = ["8.1"]
+
+[[source]]
+id = "mcmullen-iteration"
+authors = "C. T. McMullen"
+title = "Iteration on Teichmüller space"
+year = 1990
+venue = "Inventiones Mathematicae 99"
+doi = "10.1007/bf01234427"
+locator_scheme = "section"
+locator = "Theorem 1.2; sections 3, 5 and 7"
+url = "https://doi.org/10.1007/bf01234427"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["8.3"]
+
+[[source]]
+id = "mcmullen-survey"
+authors = "Curt McMullen"
+title = "Riemann surfaces and the geometrization of 3-manifolds"
+year = 1992
+venue = "Bull. Amer. Math. Soc. (N.S.) 27 (1992) 207-216"
+arxiv = "math/9210224v1"
+locator_scheme = "section"
+locator = "Theorem 2.3"
+url = "https://arxiv.org/abs/math/9210224v1"
+fetched_from = "https://arxiv.org/pdf/math/9210224v1"
+fetched_at = "2026-12-21T11:19:41Z"
+sha256 = "e324839b72cd51cb152067b2a5f25fbe493fe2fd0cc8cada3fca0301fc8ffb15"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["8.1"]
+
+[[source]]
+id = "meeks-yau-dehn"
+authors = "W. H. Meeks, S.-T. Yau"
+title = "The equivariant Dehn's lemma and loop theorem"
+year = 1981
+venue = "Commentarii Mathematici Helvetici 56"
+doi = "10.1007/bf02566211"
+locator_scheme = "section"
+locator = "Equivariant Dehn lemma and loop theorem"
+url = "https://doi.org/10.1007/bf02566211"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the README cites this result without a numbered locator"
+cited_for = ["9.2"]
+
+[[source]]
+id = "meeks-yau-plateau"
+authors = "W. H. Meeks, S.-T. Yau"
+title = "The classical plateau problem and the topology of three-dimensional manifolds"
+year = 1982
+venue = "Topology 21"
+doi = "10.1016/0040-9383(82)90021-0"
+locator_scheme = "section"
+locator = "Equivariant surface theorems"
+url = "https://doi.org/10.1016/0040-9383(82)90021-0"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text; the README cites this result without a numbered locator"
+cited_for = ["9.2"]
