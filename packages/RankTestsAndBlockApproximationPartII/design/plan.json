@@ -2,7 +2,7 @@
   "roadmap": "RankTestsAndBlockApproximationPartII",
   "title": "Rank tests and block approximation, Part II — codes, frames and the extraction of tuples",
   "parent": "RankTestsAndBlockApproximation",
-  "summary": "Corners (spaces with two commuting nilpotent endomorphisms) and their freeness, staircases and tails; codes over 2d sites, goodness and its stability under extensions, direct sums and iterated extensions; strips, frames and the tuple of a frame; and the extraction theorem over every field with at least 2d elements: good codes give tuples, determined up to (1/N)-nearness, compatible with products and descending approximability along iterated extensions. Layer 1 proves common complements of finitely many subspaces and transport along equal kernels in general; the length test for freeness and the monomial ideals of truncated polynomial rings, which the corners use, are planned as the additions DeformationAndDerivedPatchingAlgebra §7.11 and ZeroDimensionalIdeals §2.5, at the ends of their Layer 7 and Layer 2, and cited by those ids.",
+  "summary": "Corners (spaces with two commuting nilpotent endomorphisms) and their freeness, staircases and tails; codes over 2d sites, goodness and its stability under extensions, direct sums and iterated extensions; strips, frames and the tuple of a frame; and the extraction theorem over every field with at least 2d elements: good codes give tuples, determined up to (1/N)-nearness, compatible with products and descending approximability along iterated extensions. Layer 1 proves common complements of finitely many subspaces and transport along equal kernels in general; the corners rest on the box-monomial basis of A_(m,B) = k[x, t]/(x^m, t^B), derived from Tau Ceti's standard-monomial bases: freeness is a count of dimensions, and staircase quotients are computed in synthesis coordinates.",
   "baseline": {
     "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
     "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -104,7 +104,7 @@
           "id": "2.1",
           "kind": "definition",
           "name": "Corner",
-          "statement": "A corner is a space J with endomorphisms x and t; monomials x^i t^j, 𝔪J = xJ + tJ, tails tail_n = x^nJ + t^nJ with quotient map sq_n, staircases stair_κ = Σ_(i<m) x^i t^κ(i) J. It obeys the laws (m, B) if xt = tx, x^m = 0, t^B = 0, and has size (m, B, r) if J is finite-dimensional, dim J = rmB and dim J/𝔪J ≤ r. Morphisms commute with x and t. The coarse corner is (J, x^P, t^P); the opposite monomial of (i, j) is x^(m−1−i) t^(B−1−j); the synthesis map of f : V → J is z ↦ Σ x^i t^j f(z_ij). Under the laws J is a module over A_(m,B) = k[x, t]/(x^m, t^B), with tails and staircases monomial ideals times J.",
+          "statement": "A corner is a space J with endomorphisms x and t; monomials x^i t^j, 𝔪J = xJ + tJ, tails tail_n = x^nJ + t^nJ with quotient map sq_n, staircases stair_κ = Σ_(i<m) x^i t^κ(i) J. It obeys the laws (m, B) if xt = tx, x^m = 0, t^B = 0, and has size (m, B, r) if J is finite-dimensional, dim J = rmB and dim J/𝔪J ≤ r. Morphisms commute with x and t. The coarse corner is (J, x^P, t^P); the opposite monomial of (i, j) is x^(m−1−i) t^(B−1−j); the synthesis map of f : V → J is z ↦ Σ x^i t^j f(z_ij). Under the laws J is a module over A_(m,B) = k[x, t]/(x^m, t^B), with tails and staircases monomial ideals times J. The classes of the box monomials x^i t^j (i < m, j < B) form a k-basis of A_(m,B), and for m, B ≥ 1 it is local with maximal ideal (x, t), residue field k and (x, t)^(m+B−1) = 0.",
           "hypotheses": [
             "k a field",
             "m, B, r, P ∈ ℕ",
@@ -115,10 +115,18 @@
             "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Codes.lean (Corner, Corner.mon, Corner.tail, Corner.square, Corner.stair, Corner.Laws, Corner.Size, Corner.Hom); Extraction/Corner.lean (Laws.vanish, Laws.add, synth, flipMon, coarse, Laws.coarse, coarse_mon, Hom.mon_map, Hom.mon_map_eq, Hom.stair, Hom.stair_map_eq, Hom.tail_map_eq, Hom.sq)"
           },
           "prerequisites": [
-            "gap:monomial-ideals-of-truncated-polynomial-rings",
+            "tauceti:MonomialOrder.isGroebnerBasis_self",
+            "tauceti:MonomialOrder.IsGroebnerBasis.basisQuotient",
+            "tauceti:MonomialOrder.standardMonomials",
             "mathlib:MvPolynomial.aeval",
             "mathlib:Algebra.isMulCommutative_adjoin",
-            "mathlib:Module.compHom"
+            "mathlib:Module.compHom",
+            "mathlib:Ideal.Quotient.liftₐ",
+            "mathlib:MvPolynomial.mem_ideal_span_monomial_image",
+            "mathlib:MonomialOrder.degree_mem_support",
+            "mathlib:IsNilpotent.isUnit_add_left_of_commute",
+            "mathlib:IsNilpotent.not_isUnit",
+            "mathlib:IsLocalRing.of_nonunits_add"
           ],
           "api": [
             {
@@ -157,6 +165,16 @@
               "name": "two staircases",
               "kind": "computation",
               "statement": "in A_(2,2), κ = (1, 0) gives 𝔪J and κ = (0, 1) gives J"
+            },
+            {
+              "name": "the box is strict",
+              "kind": "computation",
+              "statement": "A_(2,3) has dimension 6 with basis 1, t, t², x, xt, xt²; xt² ≠ 0 while x² = 0, against 12 for exponents up to (m, B)"
+            },
+            {
+              "name": "m = 0",
+              "kind": "degenerate",
+              "statement": "X^0 = 1 lies in the ideal, so A_(0,B) = 0 with an empty box, and is not local"
             }
           ]
         },
@@ -210,11 +228,10 @@
             "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Corner.lean (Full, Full.head, flipMon, Laws.zero_coeff)"
           },
           "prerequisites": [
-            "gap:length-test-for-freeness",
-            "gap:monomial-ideals-of-truncated-polynomial-rings",
             "target:2.1",
             "target:2.2",
             "mathlib:LinearMap.exists_rightInverse_of_surjective",
+            "mathlib:LinearMap.finrank_le_finrank_of_surjective",
             "mathlib:LinearMap.injective_iff_surjective_of_finrank_eq_finrank"
           ],
           "api": [
@@ -273,7 +290,6 @@
             "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Corner.lean (Full.info; Full.stair for κ antitone with values at most B; Full.tail for n ≤ m, B); general κ and n are not in the library"
           },
           "prerequisites": [
-            "gap:monomial-ideals-of-truncated-polynomial-rings",
             "target:2.1",
             "target:2.3"
           ],
@@ -1320,20 +1336,6 @@
         "§1.3"
       ],
       "what": "tuples on an alphabet, their maps, isomorphisms, short exact sequences, products and copies, repertoires; δ-nearness with composition, products and symmetry; approximability over a repertoire with its five rules"
-    },
-    {
-      "roadmap": "DeformationAndDerivedPatchingAlgebra",
-      "sections": [
-        "§7.11 (addition at the end of Layer 7)"
-      ],
-      "what": "the length test for freeness over rings of finite length, with its local form; one planned addition at the end of Layer 7."
-    },
-    {
-      "roadmap": "ZeroDimensionalIdeals",
-      "sections": [
-        "§2.5 (addition at the end of Layer 2)"
-      ],
-      "what": "the monomial ideals of truncated polynomial rings, their quotient bases and annihilators, and the opposite-monomial test, also on free modules of finite rank; one planned addition at the end of Layer 2."
     }
   ],
   "consumers": [
@@ -1350,30 +1352,5 @@
       "what": "can name this roadmap as the linear algebra behind the manuscript's Section 11; needs none of its sections"
     }
   ],
-  "gaps": [
-    {
-      "slug": "length-test-for-freeness",
-      "title": "The length test for freeness",
-      "neededBy": [
-        "2.3"
-      ],
-      "detail": "A general fact of commutative algebra, beside the freeness criteria over local rings of DeformationAndDerivedPatchingAlgebra §7.5, which state none of it; no roadmap, Mathlib or Tau Ceti states it. Planned as a new section at the end of DeformationAndDerivedPatchingAlgebra Layer 7, the next free id §7.11, and cited from this roadmap as DeformationAndDerivedPatchingAlgebra §7.11 (2.3, Layer 2 Dependencies, supplier contracts). Statement: let A be a commutative ring of finite length as a module over itself and M an A-module generated by a finite family (m_1, …, m_n); then length_A(M) ≤ n·length_A(A), with equality exactly when the family is a basis of M. Local form: for (A, 𝔪) local of finite length, M finitely generated and ρ = dim_(A/𝔪) M/𝔪M, length_A(M) ≤ ρ·length_A(A), with equality exactly when M is free; then M is free of rank ρ and every family of ρ elements whose classes form a basis of M/𝔪M is a basis. If A is an algebra over a field k with k → A/𝔪 an isomorphism, lengths over A are dimensions over k. Route: additivity of length on 0 → K → A^n → M → 0 with length(A^n) = n·length(A) finite, so equality exactly when K = 0 (Mathlib Module.length_eq_add_of_exact, Module.length_pi, Module.length_eq_zero_iff); Nakayama (Mathlib IsLocalRing.map_mkQ_eq_top) and Module.length_of_free_of_finite for the local form; IsLocalRing.length_restrictScalars and Module.length_eq_finrank for the algebra form. Checks: over k[ε]/(ε²), of length 2, k has length 1 < 2 and A × k has length 3 < 4, neither free; over ℤ, of infinite length, ℤ × ℤ/2 has length ∞ = 2·length(ℤ) but its generators are not a basis; 𝔽₄ as an algebra over 𝔽₂ has length 1 over itself and dimension 2, so residue degree 1 is needed in the algebra form; for n = 0 both sides are 0. The library OAI26lib has the case of the ring A_(m,B) (Extraction/Corner.lean, Full.head); this roadmap's 2.3 is that case. Unit, as the package writes it into the supplier (its heading, statement, Checks and needs line in the supplier's form; it applies at the end of Layer 7 of the supplier on main under §7.11): ### 7.11 The length test for freeness\n\nLet `A` be a commutative ring of finite length as a module over itself, and let `M` be an `A`-module generated by a finite family `(m_1,…,m_n)`. Then `length_A(M) ≤ n·length_A(A)`, with **equality exactly when** `(m_1,…,m_n)` is a basis of `M`. Local form: if `(A,m)` is local of finite length, `M` is finitely generated and `ρ=dim_(A/m)(M/mM)`, then `length_A(M) ≤ ρ·length_A(A)`, with equality exactly when `M` is free; `M` is then free of rank `ρ`, and every family of `ρ` elements whose classes form a basis of `M/mM` is a basis of `M`. If moreover `A` is an algebra over a field `k` for which `k→A/m` is an isomorphism, the length over `A` of an `A`-module is its dimension over `k`. Length is additive on `0→K→A^n→M→0`, and `length(A^n)=n·length(A)` is finite, so equality holds exactly when `K=0`. By Nakayama's lemma lifts of a basis of `M/mM` generate `M`, and a free `M` of rank `ρ'` has `M/mM` of dimension `ρ'`, so `ρ'=ρ`. Restriction of scalars along `k→A`, whose residue extension has degree one, turns lengths over `A` into dimensions over `k`.\n\n**Checks.**\n\n- Over `A=k[ε]/(ε²)`, of length `2`, the module `k` has length `1<1·2` and `A×k`, generated by two elements, has length `3<2·2`; neither is free, while `A²` has length `4=2·2`.\n- Over `ℤ`, of infinite length, `ℤ×ℤ/2` has length `∞=2·length(ℤ)` although its two generators are not a basis: finite length cannot be omitted.\n- Residue degree one is needed in the algebra form: `𝔽₄`, as an algebra over `𝔽₂`, is local of length `1` over itself but has dimension `2` over `𝔽₂`.\n- `n=0` gives `M=0`: both sides are `0`, and the empty family is a basis. Over the zero ring both sides are `0` and every family is a basis of `0`.\n\nNeeds: native module length, its additivity and its value on finite free modules (Mathlib `Module.length_eq_add_of_exact`, `Module.length_pi`, `Module.length_eq_zero_iff`, `Module.length_of_free_of_finite`, `Module.length_eq_finrank`), Nakayama's lemma for finite modules over a local ring (`IsLocalRing.map_mkQ_eq_top`) and length under restriction of scalars (`IsLocalRing.length_restrictScalars`). The supplier's Suggested.lean states headline theorems only, so the unit carries no declaration. The package also adds one line for this roadmap to the supplier's downstream consumers, naming §7.11.",
-      "needs": "For a commutative ring A of finite length and an A-module M generated by n elements, length(M) ≤ n·length(A) with equality exactly when the generators form a basis, with the local form through M/𝔪M and lengths equal to dimensions over a residue field k.",
-      "supplier": "DeformationAndDerivedPatchingAlgebra",
-      "section": "Layer 7: Finite complexes, signed duality and coefficient towers (a new section at its end, after §7.10: §7.11)"
-    },
-    {
-      "slug": "monomial-ideals-of-truncated-polynomial-rings",
-      "title": "Monomial ideals of truncated polynomial rings",
-      "neededBy": [
-        "2.1",
-        "2.3",
-        "2.4"
-      ],
-      "detail": "A general statement on the local ring of the zero-dimensional ideal (X_i^(e_i)) at its only point, beside the multiplication maps and joint eigenvectors of ZeroDimensionalIdeals Layer 2, which has no annihilators of monomial ideals; no roadmap, Mathlib or Tau Ceti states it (GroebnerGeometry §1.2 gives standard-monomial bases, not annihilators). Planned as a new section at the end of ZeroDimensionalIdeals Layer 2, the next free id §2.5, and cited from this roadmap as ZeroDimensionalIdeals §2.5 (2.1, 2.3, 2.4, Layer 2 Dependencies, supplier contracts). Statement: K a field, σ a finite type, e : σ → ℕ with every e_i ≥ 1, A_e = K[X_i : i ∈ σ]/(X_i^(e_i)); the box is the set of a with a_i < e_i, and e − 1 − a has entries e_i − 1 − a_i. The box monomials form a K-basis of A_e (dim A_e = ∏ e_i), and A_e is local with residue field K, its maximal ideal generated by the variables and nilpotent. For an ideal 𝔞 generated by monomials and N(𝔞) the box exponents a with X^a ∉ 𝔞: 𝔞 is spanned by its box monomials; the X^a, a ∈ N(𝔞), form a basis of A_e/𝔞; Ann(𝔞) is spanned by the X^(e−1−a), a ∈ N(𝔞); 𝔞 is the set of f killed by every X^(e−1−a), a ∈ N(𝔞); and for F free of finite rank ρ, 𝔞F is the set of v killed by those monomials and dim_K F/𝔞F = ρ·#N(𝔞). Route: Mathlib MvPolynomial.mem_ideal_span_monomial_image with MvPolynomial.basisMonomials for the bases; for a ∈ N(𝔞) and a box monomial X^c ∈ 𝔞 some c_i > a_i, so X^(e−1−a)X^c = 0; the coefficient of X^a in f is that of X^(e−1) in X^(e−1−a)f; a basis of F identifies 𝔞F with 𝔞^ρ. Checks: in K[x, y]/(x², y²), (x, y) has N = {(0, 0)} and annihilator K·xy, the common kernel of multiplication by x and y, and (x) has annihilator (x); 𝔞 = 0 has annihilator A_e and 𝔞 = A_e has annihilator 0; the non-monomial ideal (x − y) has annihilator span{x + y, xy}, which contains only the monomial xy. If some e_i = 0, then 1 lies in the ideal and A_e = 0 is not local; with no variables A_e = K. The library OAI26lib has the two-variable cases for staircase and tail ideals (Extraction/Corner.lean, Full.info, Full.stair, Full.tail); this roadmap's 2.4 is that case. Unit, as the package writes it into the supplier (its heading, statement, route, Checks and needs line in the supplier's form; it applies at the end of Layer 2 of the supplier on main under §2.5): ### 2.5 Monomial ideals of truncated polynomial rings\n\nLet `σ` be finite, `e : σ → ℕ` with `e i ≥ 1` for every `i`, and `A_e = MvPolynomial σ K ⧸ (X_i ^ e_i : i ∈ σ)`, the quotient by a zero-dimensional ideal whose only point is `0`, with `x_i` the class of `X i`. The *box* is the set of exponents `a` with `a i < e i` for every `i`, and `e − 1 − a` is the exponent with entries `e i − 1 − a i`. Prove: the classes `x^a` of the box monomials form a `K`-basis of `A_e`, so `dim A_e = ∏ e_i`, and `A_e` is a local ring with residue field `K` whose maximal ideal is generated by the `x_i` and is nilpotent. For an ideal `𝔞` of `A_e` generated by classes of monomials, let `N(𝔞)` be the set of box exponents `a` with `x^a ∉ 𝔞`. Then:\n\n- `𝔞` is spanned by the box monomials it contains, and the `x^a` with `a ∈ N(𝔞)` form a basis of `A_e ⧸ 𝔞`;\n- the annihilator of `𝔞` is spanned by the `x^(e − 1 − a)` with `a ∈ N(𝔞)`;\n- `𝔞` is the set of `f` with `x^(e − 1 − a) f = 0` for every `a ∈ N(𝔞)`;\n- for a free `A_e`-module `F` of finite rank `ρ`, `𝔞F` is the set of `v` with `x^(e − 1 − a) v = 0` for every `a ∈ N(𝔞)`, and `dim F ⧸ 𝔞F = ρ · #N(𝔞)`.\n\nRoute. Membership in an ideal of `MvPolynomial σ K` generated by monomials is decided monomial by monomial (`MvPolynomial.mem_ideal_span_monomial_image`). Applied to the ideal generated by the `X_i ^ e_i` and lifts of the generators of `𝔞`, with the monomial basis (`MvPolynomial.basisMonomials`), this gives the two bases; the `x_i` are nilpotent, so every element with nonzero constant term is a unit. For `a ∈ N(𝔞)` and a box monomial `x^c ∈ 𝔞`, some `c i > a i`, since otherwise `x^a = x^(a − c) x^c ∈ 𝔞`; so `x^(e − 1 − a) x^c = 0`. Conversely, the coefficient of `x^a` in `f` is that of `x^(e − 1)` in `x^(e − 1 − a) f`, and `g` kills `𝔞` exactly when its coefficient at `b` vanishes whenever `x^(e − 1 − b) ∈ 𝔞`. A basis of `F` identifies `𝔞F` with `𝔞^ρ`.\n\n**Checks.**\n- For `e = (2, 2)`, that is `(x², y²)`, the maximal ideal `(x, y)` has `N = {(0, 0)}` and annihilator `K·xy`, the common kernel of multiplication by `x` and by `y`; the ideal `(x)` has `N = {(0, 0), (0, 1)}` and annihilator `(x)`.\n- `𝔞 = 0` has annihilator `A_e`, and `𝔞 = A_e` has `N(𝔞)` empty and annihilator `0`.\n- Generation by monomials is needed: for `e = (2, 2)` the ideal `(x − y)` is spanned by `x − y` and `xy`, and its annihilator, spanned by `x + y` and `xy`, contains the monomial `xy` only, so no set of monomials spans it.\n- `e i ≥ 1` is needed for locality: if some `e i = 0`, then `X_i ^ 0 = 1` lies in the ideal, and `A_e = 0` is not local.\n- With no variables `A_e = K`, the box has one exponent, and `dim A_e = 1` is the empty product.\n\n*Needs:* Mathlib `MvPolynomial.mem_ideal_span_monomial_image`, `MvPolynomial.basisMonomials`. The supplier's Suggested.lean states every headline of its README, one per section, so the package adds there one theorem for this section (the opposite-monomial membership test and the annihilator of an ideal of A_e generated by monomials, A_e written as MvPolynomial σ K modulo the span of the X i ^ e i), names it in the unit's first sentence in the supplier's form 'Prove <name>:', and elaborates it. The supplier has no list of downstream consumers.",
-      "needs": "For A_e = K[X_i]/(X_i^(e_i)) with every e_i ≥ 1: the box-monomial basis and locality with residue field K, and for an ideal generated by monomials the basis of the quotient, the annihilator spanned by reflected monomials, the opposite-monomial membership test, and their forms on free modules of finite rank.",
-      "supplier": "ZeroDimensionalIdeals",
-      "section": "Layer 2: multiplication maps and Stickelberger's theorem (a new section at its end, after §2.4: §2.5)"
-    }
-  ]
+  "gaps": []
 }
