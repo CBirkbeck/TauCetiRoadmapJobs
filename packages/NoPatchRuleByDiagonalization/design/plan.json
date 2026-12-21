@@ -92,7 +92,7 @@
           "id": "1.2",
           "kind": "definition",
           "name": "Reading.Near",
-          "statement": "For reals ε, u, u′, u is ε-near u′ in reading φ when |u − u′ − μ_φ·z| ≤ ε for some z ∈ ℤ. (a) This holds iff the class of u − u′ in AddCircle μ_φ has norm at most ε. (b) (i) ε-near and δ-near compose to (ε + δ)-near; (ii) if u_i is err(n)-near u′_i over a finite set of at most 2^k elements and k + l ≤ n, then Σ u_i is err(l)-near Σ u′_i; (iii) err(a)-near and err(b)-near compose to err(c)-near when c < a and c < b; (iv) if u is ε-near u′ and u = 1 + u′ then ε ≥ 1.",
+          "statement": "For reals ε, u, u′, u is ε-near u′ in reading φ when |u − u′ − μ_φ·z| ≤ ε for some z ∈ ℤ. (a) This holds iff the class of u − u′ in AddCircle μ_φ has norm at most ε. (b) (i) ε-near and δ-near compose to (ε + δ)-near (modulo m, the API of PlanarPricesInPositiveCharacteristic §2.1); (ii) if u_i is err(n)-near u′_i over a finite set of at most 2^k elements and k + l ≤ n, then Σ u_i is err(l)-near Σ u′_i; (iii) err(a)-near and err(b)-near compose to err(c)-near when c < a and c < b; (iv) if u is ε-near u′ and u = 1 + u′ then ε ≥ 1.",
           "hypotheses": [
             "φ a reading",
             "err(n) = 2^(−n)"
@@ -456,7 +456,7 @@
           "id": "3.1",
           "kind": "definition",
           "name": "Soup.val",
-          "statement": "For a soup of ArithmeticTensorPricesPartII §8.1 at an input x: S_φ(x) = Σ_μ ω_φ(e(μ))·Π_(r∈μ) weight(r) over the valid multisets; c_i(x) the signed count of valid multisets of exponent sum −i; for a host F, C_i(x) = Σ_c Π_p F(p, x(p), i, c_p) over the wirings and F_φ(x) = Σ_(i=0)^D ω_φ(−i)·C_i(x). (a) S_φ(x) = Σ_(i=0)^D ω_φ(−i)·c_i(x); hence C_i(x) = [i = 0] + c_i(x) for every i gives F_φ(x) = 1 + S_φ(x), in both readings at once. (b) Dyadically these are the values of ArithmeticTensorPricesPartII §8.1; modulo m, F_φ(x) = C_0(x) and S_φ(x) = c_0(x), the values of PlanarPricesInPositiveCharacteristic §2.1(i)–(ii).",
+          "statement": "For a soup of ArithmeticTensorPricesPartII §8.1 at an input x: S_φ(x) = Σ_μ ω_φ(e(μ))·Π_(r∈μ) weight(r) over the valid multisets; c_i(x) the signed count of valid multisets of exponent sum −i; for a host F, C_i(x) = Σ_c Π_p F(p, x(p), i, c_p) over the wirings and F_φ(x) = Σ_(i=0)^D ω_φ(−i)·C_i(x). (a) S_φ(x) = Σ_(i=0)^D ω_φ(−i)·c_i(x); hence C_i(x) = [i = 0] + c_i(x) for every i gives F_φ(x) = 1 + S_φ(x), in both readings at once. (b) Dyadically these are the values of ArithmeticTensorPricesPartII §8.1; modulo m, F_φ(x) = C_0(x) and S_φ(x) = c_0(x), the values of PlanarPricesInPositiveCharacteristic §2.1(i)–(ii), integers as the API of that section states.",
           "hypotheses": [
             "a scale",
             "φ a reading",
@@ -577,7 +577,7 @@
             {
               "name": "no_legs_false",
               "kind": "non-example",
-              "statement": "one vertex, four stubs, one state of weight −1: closed partition function −1 is not Σ_j 2^(e_j)·1, so s = 0 must be excluded"
+              "statement": "one vertex, four stubs, one state of weight −1: closed partition function −1 is not Σ_j 2^(e_j)·1, so s = 0 must be excluded in the dyadic reading; modulo m it is congruent to r pieces with no vertex, r < m the residue of −1, so there s > 0 is inherited, not forced"
             },
             {
               "name": "rule_not_small",
