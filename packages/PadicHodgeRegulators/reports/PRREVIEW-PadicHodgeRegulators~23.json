@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PadicHodgeRegulators~23",
+  "head": "56452b5d7412d4c773f23a329bff840564e7a7f8",
+  "pr": 7290,
+  "folder": "PadicHodgeRegulators",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 6 changed lines since ead5979. Checked: the changed section 1.5 (dimension formula for H^1_f now cited from NoncommutativeAndEquivariantIwasawa F.6, stated there by this pull request) with computed values on Q_p, Q_p(1), Q_p(2), Q_p(-1); the two supplier citations (F.3, F.6) resolved; Benois2014 Prop. 2.8.2(i) read at its locator (BK1990 not readable); no sampled target lies in the changed passage (1.6 checked as nearest); dependency check 0 problems, section check 0 findings, elaboration with sorry warnings only, all automatic checks pass; fingerprint kind editorial for unit 1.5 confirmed; description agrees with the head.",
+  "text": "c40d93dcbb51c627",
+  "supplier_gaps": "add"
+ }
+}
