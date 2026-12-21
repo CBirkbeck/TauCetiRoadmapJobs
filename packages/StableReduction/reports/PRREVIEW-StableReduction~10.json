@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StableReduction~10",
+  "head": "dfe5efaca177df901c57998da16c04fe00c16b8a",
+  "pr": 7690,
+  "folder": "StableReduction",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 49 changed lines since 18fd259. Checked the added section 2.9 (H-projective and H-quasi-projective morphisms) clause by clause: definitions, (a)-(e) and the three Checks computed; six Stacks locators read (01W8, 01VW, 01W9, 01WC, 01WE, 01WF), all given in the consumer README's references; every cited Tau Ceti and Mathlib declaration opened at the pins; no other owner on main, at the open heads or in the libraries. Placement at the end of Layer 2 with the next free id; no gap, record line or hidden text; no list line added. Previous review's two small corrections on 8.8 are repaired on main. Seeded sample: only 2.9 lies in changed text; 2.5 read for what 2.9 uses. Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning. Small corrections: no downstream-consumer entry for ResolutionInPositiveCharacteristic; untouched text in 1.3 and 7.1 names two Tau Ceti declarations absent at the pin (separate pull request). Format note: Layer 2 Dependencies and Tau Ceti contracts omit the projective-morphism declarations 2.9 uses.",
+  "text": "6f2b8397e62ca518",
+  "supplier_gaps": "add"
+ }
+}
