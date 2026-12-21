@@ -58,6 +58,7 @@ LocallyAnalyticDistributions
 HomotopySpheres
 HabiroCyclotomicCompletions
 ZerosOfLFunctions
+PressureLawsAndTaggedPackets
 FuchsianOrbifolds
 AnalyticNumberTheoryPartI
 AnalyticNumberTheoryPartII
