@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuasiIsometries~7",
+  "head": "d4a2c1192123760254103c1914a85e89649677e9",
+  "pr": 6800,
+  "folder": "QuasiIsometries",
+  "date": "2026-12-21",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 40 changed lines since 59a3a31. Checked: the previous R01 (not repaired, raised again: objects owned by CoarseGeometryOfGroupsDictionary on main, not cited), C01 and N01, N04 (repaired), N02 (partly); the seven new Cornulier-de la Harpe locators read in arXiv:1403.3796v4 (one, Theorem 4.C.5(1) for section 4.3, is a small correction); the HopfRinow Layer 4 credit resolved on main; the section 5.1 Check recomputed; the pull request text read against the head. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 21 sorry warnings only; no change outside the folder. One form check (nine code-font names) set aside as a false positive.",
+  "text": "957e5683668d34af",
+  "supplier_gaps": "add"
+ }
+}
