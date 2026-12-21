@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ModularityAndLanglandsExtensions~34",
+  "head": "c72263eda2c6b2d9df92358cfbc9d3a7bbc9ab53",
+  "pr": 7284,
+  "folder": "ModularityAndLanglandsExtensions",
+  "date": "2026-12-21",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 56 changed lines since 7bd4391. Checked: each of the 39 new section citations of AutomorphicLFunctionsAndLocalFactors against the 15 supplier sections at this head; how the repository's needs reader resolves each changed Needs line; the 20 editorial fingerprint records; the layers against the merge base (none removed); BLGGT Theorem 5.5.2 for the sampled 2.43 (other sampled targets lie in untouched text); dependency check 0 problems, section check 0 findings; automatic checks all passed, build not rerun (Lean file unchanged). Findings: isobaric strong multiplicity one cited to the cuspidal section AL.3.7.1 (1.6, 1.11); contract heading names AL.3.3.8 over imports it does not state; the Needs line of 3.4 has no roadmap name and yields no supplier edge.",
+  "text": "b6aef966fd5b10ac",
+  "supplier_gaps": "add"
+ }
+}
