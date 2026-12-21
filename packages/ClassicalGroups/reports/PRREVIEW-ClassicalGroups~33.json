@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalGroups~33",
+  "head": "b831d87db865f0672712db2bdac41091160f38b3",
+  "pr": 6060,
+  "folder": "RepresentationTheory/ClassicalGroups",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 3 changed lines since 4610b53: the Needs line of section 4.4 gains four pinned declarations (Representation.tensorPower, TauCeti.symPowerRep, TauCeti.extPowerRep, TauCeti.tensorPowerRep), each opened at the pin; the earlier format note is repaired, the earlier small correction (no stated order with #3027, whose head still conflicts in this README) is carried. SymmetricFunctions 4.4 resolved and unchanged; dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with 25 sorry warnings only; one adversarial row computed (h2[h2](2,3) = 247 on both sides). Stanley EC2 not readable; seeded sample 4.4 has no readable source.",
+  "text": "9bafebea0c281665",
+  "supplier_gaps": "add"
+ }
+}
