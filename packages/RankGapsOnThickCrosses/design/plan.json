@@ -2,7 +2,7 @@
  "roadmap": "RankGapsOnThickCrosses",
  "title": "Rank gaps on thick crosses, part I",
  "parent": null,
- "summary": "This roadmap builds the machinery behind a uniform gap between normalised cohomology counts of twisted bundles on the thickenings `D_n = {x^n = 0}` of an ample curve `D` on a smooth projective surface `X` in positive characteristic. A twisted bundle is presented by an invertible matrix of unit cochains in a canonical Godement cochain model of the étale site, and its twisting is a unit 2-cochain `g`, its charge. Bundles are pushed along a tilt, a Frobenius-type endomorphism that raises the curve's equation to a power. Part II takes these results to the gap itself. The headline theorems are these. - *The bridge.* Let `X` be noetherian, `n ≥ 1` invertible on `X`, and `g` a unit 2-cochain that is étale-locally a curvature with `g^n = 1`. The twisted lines with curvature `g` and `n`-th power 1 form a gerbe banded by `μ_n`, and every class of `H²(X, μ_n)` arises this way. Twisted bundles of charge `g^a` are equivalent to the locally free twisted modules of weight `a mod n` on that gerbe. For every `g`, `g` is a curvature at the generic point of an integral `X` exactly when its Brauer class vanishes there. - *Uniform regularity.* Let `X` be proper over a noetherian ring and `L` ample. Then global generation, tensor products, pull-backs and pushes along finite flat maps move regularity bounds by constants that do not depend on the bundle or its rank. For a finite flat endomorphism `Q` with `Q^*L ≅ L^q`, `q ≥ 2`, one constant serves all iterates of `Q`. - *The rank-one threshold.* Let `X` be integral, proper and Cohen–Macaulay of dimension at least 2 over a field, with `L` ample and `s` a section of `L` whose zero scheme `D` is integral and Cohen–Macaulay. Take two bounded twisted bundles of opposite charges `g` and `g⁻¹` whose restrictions to `dD` both have nonzero sections, with `d` large compared with the bound. Then `g` is a curvature at the generic point of `X`. - *Regular alphabets.* On a board over a perfect field of characteristic `p`, the rows of pushed letters are restrictions of balanced products with a common bound `n³ − c` for all large `n`. The roadmap sits in Tau Ceti as follows. - AlgebraicModuliForArithmeticGeometry supplies gerbes, bands and their classification by `H²`. - HeightsRationalPointsAndObstructions supplies the twisted modules of the bridge. - SchemeAndStackFoundations supplies scheme Frobenius, étale and coherent cohomology, Serre duality and bundles on curves. - RankGapsOnThickCrossesPartII and the TwistedBundlesAndHermitianPencils roadmaps consume the cochain model, boards and the uniform estimates. Layer 0 states the general inputs: direct images, étale Godement cochains, uniform regularity, negative vanishing, divisor sequences and Frobenius. Layer 1 defines boards, Layer 2 the cochain model and the bridge. Layer 3 moves bounds along pushes, and Layer 4 regularises alphabets. Layer 5 holds the threshold and the barrier, Layer 6 the reservoir and the vacuum, and Layer 7 the slot and graph comparisons.",
+ "summary": "This roadmap builds the machinery behind a uniform gap between normalised cohomology counts of twisted bundles on the thickenings `D_n = {x^n = 0}` of an ample curve `D` on a smooth projective surface `X` in positive characteristic. A twisted bundle is presented by an invertible matrix of unit cochains in a canonical Godement cochain model of the étale site, and its twisting is a unit 2-cochain `g`, its charge. Bundles are pushed along a tilt, a Frobenius-type endomorphism that raises the curve's equation to a power. The gap itself is the subject of a proposed continuation, RankGapsOnThickCrossesPartII. The headline theorems are these. - *The bridge.* Let `X` be noetherian, `n ≥ 1` invertible on `X`, and `g` a unit 2-cochain that is étale-locally a curvature with `g^n = 1`. The twisted lines with curvature `g` and `n`-th power 1 form a gerbe banded by `μ_n`, and every class of `H²(X, μ_n)` arises this way. Twisted bundles of charge `g^a` are equivalent to the locally free twisted modules of weight `a mod n` on that gerbe. For every `g`, `g` is a curvature at the generic point of an integral `X` exactly when its Brauer class vanishes there. - *Uniform regularity.* Let `X` be proper over a noetherian ring and `L` ample. Then global generation, tensor products, pull-backs and pushes along finite flat maps move regularity bounds by constants that do not depend on the bundle or its rank. For a finite flat endomorphism `Q` with `Q^*L ≅ L^q`, `q ≥ 2`, one constant serves all iterates of `Q`. - *The rank-one threshold.* Let `X` be integral, proper and Cohen–Macaulay of dimension at least 2 over a field, with `L` ample and `s` a nonzero section of `L` whose zero scheme `D` is integral and Cohen–Macaulay. There is `C ≥ 0` with the following property. Let `A`, `B` be twisted bundles on `X` of opposite charges `g` and `g⁻¹` whose product `A ⊗ B`, which is neutral, has bound `b`. Let `E`, `F` be neutral twisted bundles on `dD`, with `d ≥ 2b + C`, whose product is the restriction of `A ⊗ B`, whose restrictions to `D` have bound `b`, and which both have nonzero sections. Then `g` is a curvature at the generic point of `X`. - *Regular alphabets.* On a board over a perfect field of characteristic `p`, the rows of pushed letters are restrictions of the members of a batch: classes on `X` with a common bound `n³ − c` on the curve, whose balanced products, which are neutral, have the same bound on `X`, for all large `n`. The roadmap sits in Tau Ceti as follows. - AlgebraicModuliForArithmeticGeometry supplies gerbes, bands and their classification by `H²`. - HeightsRationalPointsAndObstructions supplies the twisted modules of the bridge. - SchemeAndStackFoundations supplies scheme Frobenius, étale and coherent cohomology, Serre duality and bundles on curves. - The proposed continuations RankGapsOnThickCrossesPartII and TwistedBundlesAndHermitianPencils are intended to build on the cochain model, boards and the uniform estimates. Layer 0 states the general inputs: direct images, étale Godement cochains, uniform regularity, negative vanishing, divisor sequences and Frobenius. Layer 1 defines boards, Layer 2 the cochain model and the bridge. Layer 3 moves bounds along pushes, and Layer 4 regularises alphabets. Layer 5 holds the threshold and the barrier, Layer 6 the reservoir and the vacuum, and Layer 7 the slot and graph comparisons.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -63,7 +63,7 @@
      "id": "0.2",
      "kind": "theorem",
      "name": "AlgebraicGeometry.etalePushforward_of_isIntegralHom",
-     "statement": "For f integral, f_* on small étale sites preserves surjections, is exact on abelian sheaves, has R^q f_* = 0 for q > 0 and H^q(Y, f_*F) ≅ H^q(X, F); for f finite the stalk of f_*F at a geometric point ȳ is the product of the stalks at the geometric points over ȳ; f_*F is final off the closed image; for f integral and universally injective the counit f^{−1}f_* → id is an isomorphism and f_* is fully faithful with image the sheaves final off f(X). This is the package (EB) of Convention (iii).",
+     "statement": "For f integral, f_* on small étale sites preserves surjections, is exact on abelian sheaves, has R^q f_* = 0 for q > 0 and H^q(Y, f_*F) ≅ H^q(X, F); for a geometric point ȳ : Spec Ω → Y with Ω algebraically closed, the x̄ : Spec Ω → X over ȳ correspond to the points of the fibre X ×_Y Spec Ω, so there is at most one when f is universally injective and exactly one when ȳ lies over f(X); for f finite the stalk of f_*F at such a ȳ is the product of the stalks at these x̄; f_*F is final off the closed image; for f integral and universally injective the counit f^{−1}f_* → id is an isomorphism and f_* is fully faithful with image the sheaves final off f(X). This is the package (EB) of Convention (iii).",
      "hypotheses": [
       "f : X → Y integral (finite for the stalk formula)"
      ],
@@ -89,6 +89,11 @@
        "name": "counit_not_iso_disjoint_union",
        "kind": "counterexample",
        "statement": "for Spec k ⊔ Spec k → Spec k the counit is not an isomorphism"
+      },
+      {
+       "name": "stalk_formula_needs_algClosed",
+       "kind": "counterexample",
+       "statement": "for k = 𝔽₃(t)^sep and f : Spec k(t^{1/3}) → Spec k, the point id : Spec k → Spec k has no lift with the field k, so the product over same-field lifts is 0 while the stalk of f_*ℤ is ℤ; with the field k̄ there is one lift"
       }
      ]
     },
@@ -96,13 +101,13 @@
      "id": "0.3",
      "kind": "theorem",
      "name": "AlgebraicGeometry.Scheme.etaleGodement",
-     "statement": "For G(F) = ∏_{p ∈ P(X)} p_*p^{−1}F over all geometric points: η : F → G(F) is a monomorphism and the augmented cosimplicial Godement object is exact; G^n(F) is acyclic on every étale U for n ≥ 1; H^q(X, F) is the q-th cohomology of Γ(X, G^{•+1}(F)), compatibly with the iterated-cokernel resolution; 1-cocycles of a sheaf of groups are étale-locally coboundaries; the construction is strictly functorial in X; the same holds for any point system meeting every point, with the projection inducing the identity on cohomology; Γ(X, G(O_X)) = ∏_p O^sh_{X,p}.",
+     "statement": "For G(F) = ∏_{p ∈ P(X)} p_*p^{−1}F over all geometric points with algebraically closed fields: η : F → G(F) is a monomorphism and the augmented cosimplicial Godement object is exact; G^n(F) is acyclic on every étale U for n ≥ 1; H^q(X, F) is the q-th cohomology of Γ(X, G^{•+1}(F)), compatibly with the iterated-cokernel resolution; 1-cocycles of a sheaf of groups are étale-locally coboundaries; the construction is strictly functorial in X; the resolution, acyclicity and cohomology statements hold for any set of points with separably closed fields meeting every point, and the projection to a smaller such set induces the identity on cohomology; Γ(X, G(O_X)) = ∏_p O^sh_{X,p}.",
      "hypotheses": [
       "X a scheme; F an abelian sheaf (or a sheaf of groups) on X_ét"
      ],
      "locator": {
       "source": "StacksEtale",
-      "where": "Lemma 04FM, Theorem 03PU, Remarks 040S, Lemma 04HX, Lemma 03QU, Proposition 03QC"
+      "where": "Definition 03PO, Lemma 04FM, Theorem 03PU, Remarks 040S, Lemma 04HX, Lemma 03QU, Proposition 03QC"
      },
      "prerequisites": [
       "roadmap:SchemeAndStackFoundations §2.1",
@@ -136,6 +141,11 @@
        "name": "pointSystem_missing_point",
        "kind": "counterexample",
        "statement": "a point system missing a closed point x fails for i_{x*}ℤ"
+      },
+      {
+       "name": "pointSystem_sepClosed_loses_points",
+       "kind": "counterexample",
+       "statement": "with separably closed fields, pull-back along the universal homeomorphism Spec k(t^{1/3}) → Spec k, k = 𝔽₃(t)^sep, forgets the factor at id : Spec k → Spec k, so a non-constant unit of Γ(Spec k, G(O)) pulls back to 1; with algebraically closed fields the index map is a bijection"
       }
      ]
     },
@@ -187,7 +197,7 @@
       {
        "name": "frobenius_push_P1",
        "kind": "computation",
-       "statement": "in char 2, F_*O(1) ≅ O ⊕ O is regular at −1 while O(1) is regular at −2"
+       "statement": "over a perfect field of characteristic 2, F_*O(1) ≅ O ⊕ O on ℙ¹ is regular at −1 while O(1) is regular at −2; over 𝔽₂(s), F_*O(1) has rank 4"
       }
      ]
     },
@@ -279,7 +289,7 @@
      "id": "0.8",
      "kind": "theorem",
      "name": "AlgebraicGeometry.Scheme.frobenius_pullback_lineBundle",
-     "statement": "For F the absolute p^e-Frobenius: F^*L ≅ L^{p^e} canonically; F^{−1}(V(x^m)) = V(x^{mp^e}); the fibre of F_*M at x is M_x/𝔪_x^{[p^e]}M_x; F maps 𝔪_{F(x)} into 𝔪_x^{p^e}; on X smooth of pure relative dimension n over a perfect field F is finite flat of rank p^{ne} and a universal homeomorphism.",
+     "statement": "For F the absolute p^e-Frobenius: F^*L ≅ L^{p^e} canonically; F^{−1}(V(x^m)) = V(x^{mp^e}); the fibre of F_*M at x is M_x/𝔪_x^{[p^e]}M_x, with κ(x) acting through its p^e-th power map; F maps 𝔪_{F(x)} into 𝔪_x^{p^e}; on X smooth of pure relative dimension n over a perfect field F is finite flat of rank p^{ne} and a universal homeomorphism.",
      "hypotheses": [
       "X of characteristic p"
      ],
@@ -297,12 +307,12 @@
       {
        "name": "frobenius_preimage_origin",
        "kind": "computation",
-       "statement": "on 𝔸¹, F^{−1}(V(t)) = V(t^p) and the fibre of F_*O at 0 has dimension p"
+       "statement": "on 𝔸¹, F^{−1}(V(t)) = V(t^p); over a perfect field the fibre of F_*O at 0 has dimension p, over 𝔽₂(s) it has dimension 4"
       },
       {
        "name": "frobenius_rank_curve_surface",
        "kind": "computation",
-       "statement": "rank p^{2e} on a smooth surface, p^e on a smooth curve"
+       "statement": "over a perfect field, rank p^{2e} on a smooth surface and p^e on a smooth curve"
       }
      ]
     },
@@ -437,7 +447,7 @@
      "id": "1.3",
      "kind": "definition",
      "name": "ThickCross.Tilt",
-     "statement": "A tilt of scale r: an endomorphism T with isomorphisms T^*H_x ≅ H_x^r, T^*H ≅ H^r sending x, y, w, z to their r-th powers, fixing the marked points, finite, flat, surjective, universally injective of rank r²; over k, contractive; a board of degree d and scale q: a panel with π and D smooth and a contractive tilt Q of scale q ≥ 2 over k, q a power of char k; synchronised endomorphisms.",
+     "statement": "A tilt of scale r: an endomorphism T with isomorphisms T^*H_x ≅ H_x^r, T^*H ≅ H^r sending x, y, w, z to their r-th powers, fixing the marked points, finite, flat, surjective, universally injective of rank r²; over k, contractive; a board of degree d and scale q: a panel with π and D smooth and a contractive tilt Q of scale q ≥ 2 over k, q a power of char k; synchronised endomorphisms. T_n : D_{rn} → D_n is a base change of T, of rank r²; composites and iterates are tilts, and T^e is contractive for e ≥ 1 when T is.",
      "hypotheses": [
       "a panel over a field k"
      ],
@@ -454,12 +464,12 @@
       {
        "name": "ThickCross.Tilt.preimage_thick",
        "role": "lemma",
-       "statement": "T^{−1}(D_n) = D_{rn}"
+       "statement": "T^{−1}(D_n) = D_{rn}, and T_n : D_{rn} → D_n has rank r² at every point"
       },
       {
        "name": "ThickCross.Tilt.comp",
        "role": "definition",
-       "statement": "composites and iterates of tilts"
+       "statement": "composites and iterates of tilts; a composite with a contractive factor is contractive, so T^e is contractive for e ≥ 1, not for e = 0"
       }
      ],
      "tests": [
@@ -472,6 +482,11 @@
        "name": "squares_char3",
        "kind": "counterexample",
        "statement": "in characteristic 3, y ↦ y², w ↦ w² cannot send z to z²"
+      },
+      {
+       "name": "thickening_rank_r_sq",
+       "kind": "computation",
+       "statement": "over a perfect field of characteristic 2, Frobenius gives k[v] → k[u, v]/(u²), v ↦ v², of rank 4 = r² with basis 1, u, v, uv; the induced map D → D has rank 2"
       }
      ]
     },
@@ -479,7 +494,7 @@
      "id": "1.4",
      "kind": "theorem",
      "name": "ThickCross.exists_board",
-     "statement": "(i) For k perfect of characteristic p and X with a flag, smooth of pure relative dimension 2 over k, the absolute p^e-Frobenius is a contractive tilt of scale p^e, over k iff k ⊆ 𝔽_{p^e}. (ii) For k perfect and algebraic over a finite field and a panel with X, D smooth, there is n₀ > 0 such that for every positive multiple n of n₀ the panel carries a board of scale p^n.",
+     "statement": "(i) For k perfect of characteristic p and a nonempty X with a flag, smooth of pure relative dimension 2 over k, the absolute p^e-Frobenius is a tilt of scale p^e for every e ≥ 0; for e ≥ 1 it is contractive and it is over k iff k ⊆ 𝔽_{p^e}; for e = 0 it is the identity. (ii) For k perfect and algebraic over a finite field and a panel with X, D smooth, there is n₀ > 0 such that for every positive multiple n of n₀ the panel carries a board of scale p^n, whose tilt is the base change of the p^n-power Frobenius of a model over 𝔽_{p^{n₀}} of X, H_x, H, x, y, w, the marks with i < d and the 2d sections σ.",
      "hypotheses": [
       "k perfect of characteristic p"
      ],
@@ -499,6 +514,11 @@
        "name": "frobenius_P2_coordinatewise",
        "kind": "example",
        "statement": "on ℙ² over 𝔽̄_p the coordinatewise p-th power is the tilt of (ii) with n₀ = 1"
+      },
+      {
+       "name": "infinite_marks_do_not_descend",
+       "kind": "counterexample",
+       "statement": "over 𝔽̄_p, marks m_{b,i} with i ≥ d may be constants of unbounded degree, so the whole flag has no model over a finite field while the finite data of (ii) do"
       }
      ]
     }
@@ -512,7 +532,7 @@
      "id": "2.1",
      "kind": "definition",
      "name": "TwistedCochain.ring",
-     "statement": "C^i(X) = Γ(X, G^{i+1}(O_X)) for i ≤ 3 with the Godement functor over all geometric points; coface maps d₀ = δ¹, d₁ = δ⁰, d₀₁ = δ², d₀₂ = δ¹, d₁₂ = δ⁰ with the three cosimplicial identities; multiplicative coboundaries; strict functoriality; equaliser Γ(X, O_X); n-th roots of units for n invertible.",
+     "statement": "C^i(X) = Γ(X, G^{i+1}(O_X)) for i ≤ 3 with the Godement functor over all geometric points with algebraically closed fields; coface maps d₀ = δ¹, d₁ = δ⁰, d₀₁ = δ², d₀₂ = δ¹, d₁₂ = δ⁰ with the three cosimplicial identities; multiplicative coboundaries; strict functoriality; equaliser Γ(X, O_X); n-th roots of units for n invertible.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -647,7 +667,7 @@
      "id": "2.6",
      "kind": "definition",
      "name": "TwistedCochain.TwistedClass.HasBound",
-     "statement": "Bounds (neutral with vector bundle of bound b), readiness at t (dual twisted by L^t globally generated), subframes of r copies; monotonicity; twisting by L^t turns bound b into b + |t|; bound b gives ready at b + C; ready at t gives a subframe of rank A copies of L^t on integral X; subframes kept under neutral tensor.",
+     "statement": "Bounds (neutral with vector bundle of bound b), readiness at t (dual twisted by L^t globally generated), subframes of r copies; bounds are monotone, and readiness is monotone when L is globally generated; twisting by L^t turns bound b into b + |t|; bound b gives ready at b + C; ready at t gives a subframe of rank A copies of L^t on integral X; subframes kept under neutral tensor.",
      "hypotheses": [
       "L a line bundle (polarised where bounds are used)"
      ],
@@ -665,6 +685,11 @@
        "name": "ready_O_neg_one",
        "kind": "computation",
        "statement": "on ℙ¹, O(−1) is ready at t iff t ≥ −1 and has bound 0 and no smaller bound"
+      },
+      {
+       "name": "ready_not_monotone_elliptic",
+       "kind": "counterexample",
+       "statement": "on an elliptic curve with L = O(P), O is ready at 0 but not at 1, since the section of O(P) vanishes at P"
       }
      ]
     },
@@ -762,7 +787,7 @@
      "id": "2.10",
      "kind": "theorem",
      "name": "TwistedCochain.pointSystemComparison",
-     "statement": "For a point system P′ ⊆ P(X) meeting every point, the cochain model over P′ (for instance one geometric point over each point) is equivalent to the model over all geometric points: charges, twisted bundles, classes and the bridge correspond, and pull-back is defined after a choice of comparison.",
+     "statement": "For a set P′ of points with separably closed fields meeting every point (for instance one geometric point over a separable closure of each residue field), the cochain model over P′ and the model over all geometric points with algebraically closed fields are both projections of the model over P(X) ∪ P′, and each projection commutes with the cofaces, induces a bijection on curvature classes (H²(X, 𝔾_m)) and an equivalence of twisted bundles of each charge, compatible with the operations and the bridge.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -839,7 +864,7 @@
       {
        "name": "trade_frobenius_point",
        "kind": "computation",
-       "statement": "for the Frobenius of 𝔸¹ and S a point the bonus has rank p"
+       "statement": "for the Frobenius of 𝔸¹ over a perfect field and S a point the bonus has rank p"
       }
      ]
     },
@@ -1063,7 +1088,7 @@
      "id": "6.3",
      "kind": "theorem",
      "name": "ThickCross.Board.vacuum",
-     "statement": "Shadows on D_n, bounded shadows, normalised dimensions nh^i and nχ; vacuum bases with data (A, C, ρ) and evaluation-good data (A, T); for every b and T, for all large A and C every positive-rank shadow on D_{qA} of a reservoir is a vacuum base and evaluation-good; pool shadows.",
+     "statement": "Shadows on D_n, bounded shadows, normalised dimensions nh^i = h^i/rank and nχ = χ/rank of neutral bundles, taken to be 0 at rank 0; vacuum bases with data (A, C, ρ) and evaluation-good data (A, T); for every b and T, for all large A and C every positive-rank shadow on D_{qA} of a reservoir is a vacuum base and evaluation-good; pool shadows.",
      "hypotheses": [
       "a board"
      ],
@@ -1126,7 +1151,7 @@
      "id": "7.1",
      "kind": "definition",
      "name": "ThickCross.Ahead",
-     "statement": "Charged data with bound C on D_{qA}; graph bundles of a warp; (E_i) ahead of E₀ with twist T: slot inequalities of nχ on each D_{rA} and graph inequalities of nh¹ for balanced s : J → Pos q.",
+     "statement": "Charged data with bound C on D_{qA}; graph bundles of a warp; neutral (E_i) ahead of a neutral vacuum V with twist T: slot inequalities of nχ on each D_{rA} and graph inequalities of nh¹ for balanced s : J → Pos q, with the normalised dimensions of §6.3, which are 0 at rank 0.",
      "hypotheses": [
       "a board"
      ],
@@ -1145,7 +1170,12 @@
       {
        "name": "pair_warp",
        "kind": "sanity",
-       "statement": "s = (0, i) is balanced on the pair warp and compares E₀(T)⊗E₀(T) with E₀(T)⊗E_i(T)"
+       "statement": "s = (0, i) is balanced on the pair warp and compares V(T)⊗V(T) with E_0(T)⊗E_i(T), the members at 0 and i"
+      },
+      {
+       "name": "empty_index_sets",
+       "kind": "sanity",
+       "statement": "with empty index sets every normalised dimension is 0 and the slot and graph conditions read 0 ≤ 0"
       }
      ]
     },
@@ -1230,27 +1260,27 @@
  "consumers": [
   {
    "roadmap": "RankGapsOnThickCrossesPartII",
-   "what": "§§1.2–1.4, 2.1, 2.3, 2.8, 2.9, 4.1–4.2, 5.1–5.2, 6.2–6.4, 7.1–7.2 and Convention (iii)"
+   "what": "Proposed continuation; intended inputs: §§1.2–1.4, 2.1, 2.3, 2.8, 2.9, 4.1–4.2, 5.1–5.2, 6.2–6.4, 7.1–7.2 and Convention (iii)"
   },
   {
    "roadmap": "TwistedBundlesAndHermitianPencils",
-   "what": "Layer 1, §§2.1–2.2, 2.7–2.8 and the Conventions"
+   "what": "Proposed continuation; intended inputs: Layer 1, §§2.1–2.2, 2.7–2.8 and the Conventions"
   },
   {
    "roadmap": "TwistedBundlesAndHermitianPencilsPartII",
-   "what": "§§1.1–1.2 and Convention (ii)"
+   "what": "Proposed continuation; intended inputs: §§1.1–1.2 and Convention (ii)"
   },
   {
    "roadmap": "TwistedBundlesAndHermitianPencilsPartIII",
-   "what": "§§1.1–1.2, 1.4 and Convention (iii)"
+   "what": "Proposed continuation; intended inputs: §§1.1–1.2, 1.4 and Convention (iii)"
   },
   {
    "roadmap": "TwistedBundlesAndHermitianPencilsPartIV",
-   "what": "Layer 1, §§2.1, 2.3, 2.7 and Layer 0"
+   "what": "Proposed continuation; intended inputs: Layer 1, §§2.1, 2.3, 2.7 and Layer 0"
   },
   {
    "roadmap": "TwistedBundlesAndHermitianPencilsPartV",
-   "what": "§§1.2, 1.4, 2.3, 2.6, 2.8, 3.1, 0.8 and Layer 0"
+   "what": "Proposed continuation; intended inputs: §§1.2, 1.4, 2.3, 2.6, 2.8, 3.1, 0.8 and Layer 0"
   }
  ],
  "gaps": []
