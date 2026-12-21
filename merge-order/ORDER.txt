@@ -539,3 +539,4 @@ EntireCurvesAndGeneralTypePartIII
 EntireCurvesAndGeneralTypePartIV
 RealizationAndSimpleMindedCollections
 BooleanCircuitsAndBitArithmetic
+EdgeSeparatorsOfMinorSparseGraphs
