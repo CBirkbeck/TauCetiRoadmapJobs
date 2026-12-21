@@ -1,16 +1,16 @@
 {
  "review": {
-  "status": "accepted",
+  "status": "needs_changes",
   "reviewer": "independent-review-PRREVIEW-AlgebraicFoliations~1",
   "head": "a37228bbab35dca6010478177a42ef05650ddd67",
   "pr": 4690,
   "folder": "AlgebraicFoliations",
-  "date": "2026-12-07",
-  "findings": 0,
-  "blocking": 0,
-  "corrections": 1,
+  "date": "2026-12-21",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 3,
   "format_notes": 1,
-  "notes": "Full review. Seeded sample of 15 targets checked against the cached texts (86 locators: Seidenberg 1966, Brown-Kuan 1972, Cascini-Spicer 2021 and 2025, Druel 2021, Araujo-Druel 2013, McQuillan 2008, Martinet 1981, Saito 1980, Cano 2004, Cano-Roche-Spivakovsky, Rebelo-Reis, Mattei-Moussu, Stacks Divisors); no README locator is flagged unverified. Adversarial pass with computed instances for every sampled target and all 9 Suggested.lean theorems. Elaboration: sorry warnings only; #check of all 12 declarations matches the README; one-tactic probe closes none. All 29 cross-roadmap citations resolved on main or at open heads; 51 library declarations opened at the pins. Dependency check: 0 problems; worker's automatic checks all passed; no change outside the folder. Small correction C01: the description omits JetSchemesAndArcSpaces (another author's open pull request) as a supplier that must merge first. Format note N01: reference entries for Cascini-Spicer 2025 (numbering) and Rebelo-Reis (year). Source issues: Brown-Kuan Example 3 error; two misprints in Cascini-Spicer 2021 section 2.3.",
-  "text": "c95d6349418d16f2"
+  "notes": "Full review of a37228b. Seeded sample of 15 targets (0.2, 2.2, 3.1, 4.2, 7.3, 7.4, 8.1, 8.4, 9.1, 9.3, 9.4, 9.5, 10.3, 11.2, 11.3) read at their locators in Seidenberg 1966, Brown-Kuan 1972, Cascini-Spicer 2021 and 2025, Druel 2021, Araujo-Druel 2013, McQuillan 2008, Cano-Roche-Spivakovsky 2014, Cano 2004 and Stacks; every Check and Example recomputed; Suggested.lean elaborated at the pins (nine sorry warnings only); 43 Mathlib and 32 Tau Ceti names located; dependency check 0 problems; the section check's seven unresolved citations set aside (those suppliers are now on main); cross-roadmap sections of 21 roadmaps resolved on main; filed text (board issue 26492) compared section by section: filed headlines (4.4 (a), (b), 5.3) and other filed statements dropped to a non-existent second part (R01, R02), exterior derivative re-pointed from DerivedDeRhamCohomology (R03).",
+  "text": "55be6ca274ac1df2"
  }
 }

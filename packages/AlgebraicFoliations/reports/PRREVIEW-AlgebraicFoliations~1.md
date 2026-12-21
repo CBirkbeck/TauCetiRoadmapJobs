@@ -1,83 +1,138 @@
 # Review of AlgebraicFoliations (pull request #4690 at a37228b)
-**Verdict:** accepted
+**Verdict:** needs changes
 
-**Summary.** The roadmap folder is ready for a human's final approval. Every statement I tested holds. The adversarial pass, the 15 sampled source targets, the nine `Suggested.lean` theorems, the cross-roadmap citations and the supply order turned up no false or unsupported result and no ownership or ordering defect. What remains is one small correction to the pull request's description, which leaves out a supplier that must merge first, and one format note on two reference entries, neither blocking. Nothing is left for a human to decide beyond the usual final approval.
+**Summary.** The roadmap leaves out results the filed specification asks for. The filed headline results on foliations by curves and the reduction theorem on surfaces appear only in a list of what a non-existent "second part" would contain, and so do about a dozen other filed statements. The exterior derivative, which the filed text takes from DerivedDeRhamCohomology, is cited from another roadmap that does not state the pullback compatibility 8.4 relies on. Every sampled locator, Check, Example and Lean statement tested agrees with its source or with a direct computation.
 
-## C01 — The description's dependency paragraph leaves out JetSchemesAndArcSpaces, which the README consumes and which must merge first
+## R01 (P1) — The filed headline criteria for foliations by curves and the reduction theorem on surfaces are dropped to a second part that does not exist
 
-A reader who follows the description would merge this roadmap before the roadmap that supplies its higher derivations. The Conventions, 1.1, 1.4, 2.3, 3.1 and the supplier contracts all cite JetSchemesAndArcSpaces §0.2. That roadmap is new, it is in another author's open pull request (#3792), and it is not on main. Yet the description says "everything else named in the README is a consumer, not a prerequisite", and its merge-order paragraph names only LogCalabiYauPairs and FormalLagrangeInversion. The sentence beginning "Dependencies (the roadmaps the README cites by name and section, …)" also announces a list that never follows.
+The README puts these results outside itself: "The singularity theory that rests on Layers 4, 9 and 11 is outside this roadmap; a second part, *AlgebraicFoliations, Part II*, starting where this roadmap stops, would contain:". The repository README's rule is "Nothing is "optional", "deferred" or "for later"".
 
-The fix: name JetSchemesAndArcSpaces (§0.2, Hasse–Schmidt derivations and their exponential) among the pull requests that must merge first, and either give the announced list or drop that sentence.
+The filed text (board issue 26492) treats these results as headlines. Its Statement or topic gives Layer 5 as reduced singularities and Seidenberg's reduction theorem. Its "Why it matters" lists, among the classical theorems the roadmap supplies, the criteria relating terminal and log canonical points of foliations by curves to smooth and elementary singular points (filed 4.4 (a), (b)). It also lists the reduction theorems on surfaces: Seidenberg; Mattei–Moussu, analytic; McQuillan, Fact I.2.9 (filed 5.3).
+
+The README does not state any of them, not even with the filed status ("over ℂ", "to be established", "not targets until the proofs are confirmed"). They appear only as names in that paragraph and in the first Downstream consumers bullet. No roadmap, filed target or open pull request is that second part, so the results are unowned.
+
+The smallest change is to add a final layer that carries filed 4.4 (a)–(d), 4.5, 5.2 and 5.3 as filed, each with its filed status. It should own the prerequisite the design found missing: the formal intersection multiplicity of plane curve germs, with Noether's blow-up formula (Mattei–Moussu 1980, Appendice I, properties 1°–6°). Then delete the second-part paragraph and its consumer bullet.
+
+## R02 (P2) — Other filed statements are dropped
+
+These filed statements are absent, or only named in the second-part list:
+
+- 1.5: completed formal differential forms.
+- 0.6: the formal Frobenius theorem, "to be stated from its source". The README calls it out of scope.
+- 2.7 (iii): Sing⁺ for ℚ-Gorenstein foliations by curves through index-one covers, and its equality with Sing F on klt X (Cascini–Spicer 2025, Lemma 2.1, Proposition 2.32).
+- 2.9: the definition of a formal invariant branch, and the invariance of the components of Sing F (Druel 2021, Lemma 3.5).
+- 4.3 (c), (d): Araujo–Druel Lemma 3.10 and Druel Lemma 5.9; finite covers (Cascini–Spicer 2025, Proposition 2.2 and Lemma 2.8).
+- 4.4 (c), (d) and 4.5: McQuillan §§I.1–I.2.
+- 5.2: the formal types of reduced points and their two formal invariant branches.
+
+The filed rule is that no filed statement is dropped. One filed notion is used without being defined. Layer 9's Example says "the height-one primes `(x)` and `(y)` of `Ô` are invariant", which is exactly the filed formal invariant branch (Cascini–Spicer 2021, §2.2 and Definition 2.17, which I opened: an invariant formal hypersurface germ, called a formal separatrix at a singular point).
+
+The smallest change is to carry each statement with its filed status where it belongs:
+
+- the formal invariant branch definition in 9.6, with the Layer 9 Example as its Check;
+- filed 2.7 (iii) and Druel Lemma 3.5 in 9.5, with the filed "over ℂ" statuses;
+- 4.3 (c), (d) beside 11.3;
+- 1.5 in Layer 4;
+- the formal Frobenius theorem in Layer 3;
+- the rest in the layer that R01 adds.
+
+## R03 (P2) — The exterior derivative is re-pointed from DerivedDeRhamCohomology to DiophantineApproximationAndTranscendence §5.6, which lacks the pullback compatibility 8.4 uses
+
+8.1 reads "Let `d` be the de Rham differential on `Ωᵖ_{K/k} = ∧ᵖ Ω_{K/k}` (DiophantineApproximationAndTranscendence §5.6)", and 8.4 argues "integrability is preserved since `d` commutes with `φ^*`".
+
+The filed text cites DerivedDeRhamCohomology §2.7 (Layers 1 and 2), and §§2.7, 2.10, 2.12 under Consumed. It keeps §5.6 only for Cartan's formula in degree one. The README cites DerivedDeRhamCohomology nowhere: not in 8.1, not in the 8.4 or 10.1 Needs lines, not in Layers 8 and 10 Dependencies, Scope and ownership or the supplier contracts, and not in the `Suggested.lean` module docstring. A re-pointed citation is a departure.
+
+There is also a gap on main. DiophantineApproximationAndTranscendence §5.6 constructs `d`, `d² = 0` and Leibniz, but no pullback. DerivedDeRhamCohomology §2.13 (`DeRham.pullback`) and §2.15 ("Pullback commutes with the differential", `DeRham.pullback_d`) state the pullback and its commutation with `d`. As written, the step in 8.4 has no supplier.
+
+The smallest change is to cite DerivedDeRhamCohomology §§2.7, 2.10, 2.12 for `d` wherever §5.6 is cited for it, and §2.15 at 8.4. Add a "From TauCetiRoadmap.DerivedDeRhamCohomology" contract. Keep §5.6 for `lieDerivativeOneForm_eq_cartan` and `lieDerivativeOneForm_evaluate`, with one sentence noting that the two differentials agree: both are fixed by `d(a·db₁∧⋯∧db_r) = da∧db₁∧⋯∧db_r` on the same exterior powers.
+
+## C01 — The description's Dependencies paragraph is out of date
+
+It says the README consumes "two roadmaps that are not on main; each is added by another author's open pull request, and both must merge before this one". FormalLagrangeInversion and LogCalabiYauPairs are both on main now, with §§3.1–3.2 and §1.2. The `depends-on` block still lists #4246, #4333 and #3792. IntegralClosureOfIdealsAndReductions, described as "itself added by an open pull request", is also on main.
+
+Move the two roadmaps into the "on main" list and regenerate the `depends-on` block. Drop the clause about IntegralClosureOfIdealsAndReductions.
+
+## C02 — 9.1's third item reproves WeightedResolutionCharacteristicZero §1.1
+
+The route builds `π, y_2, …, y_n` whose differentials form a basis at the generic point of `D`, together with the dual derivation `∂/∂π`. In characteristic zero, X is smooth at the generic point of `D`, since `O_{X,D}` is a discrete valuation ring over a perfect field. The first item of WeightedResolutionCharacteristicZero §1.1 (on main) states exactly this basis and its dual derivations at any point of a smooth `k`-scheme.
+
+Cite it there, and keep only `∂/∂π(π) = 1 ∉ m_D`.
+
+## C03 — Scope and ownership misstates what K3Surfaces §0.2 owns
+
+The README says "The openwise bracket of vector fields on an arbitrary scheme and the restricted `p`-th power: K3Surfaces §0.2 and PCurvature §§0.2–0.3". K3Surfaces §0.2 defines the openwise bracket for "a scheme over a field of characteristic p>0". The supplier contract at the end of the README already says so correctly.
+
+Write "on a scheme over a field of characteristic `p`".
 
 ## N01 — Two reference entries are incomplete
 
-[cascSpicer2025] cites both Forum Math. Pi and arXiv:2012.11433 but does not say which numbering its locators follow (Lemma 2.1, Lemma 2.9, §§2.7–2.8, Proposition 2.16). They agree with the arXiv text, and the three other arXiv-read papers carry "(numbering of the arXiv version)", so the same note would fit here. [rebeloReis] has no year.
+[cascSpicer2025] gives the Forum Math. Pi version and arXiv:2012.11433 without saying which numbering the locators follow. The other arXiv-read entries say "(numbering of the arXiv version)". [rebeloReis] has no year (the filed text calls it Rebelo–Reis 2020), and 9.6 cites it as "Rebelo–Reis, §1".
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed (README / check) | Result | Change |
+| Statement | Instances tried | Values computed | Result | Change |
 |---|---|---|---|---|
-| Conventions: bracket, exponential, linear part | `[∂_x, x∂_x]` on `k[x]`; exp of `d/dx` on `ℚ[x]`; `y∂_x` | `[∂_x,x∂_x](x)=1`; `δ_2(x²)=1` vs `D²(x²)=2`; matrix of `D̄` is `Jᵀ` | holds | none |
-| Conventions: codimension, `K_F` sign | `𝔽_p(s)[x]/(x^p−s)`; `ℙ¹`, `θ=∂_x=−u²∂_u` | `dim X=0`, `Der_k K` a line; `K_F=−2[∞]`, degree −2 | holds | none |
-| 0.2 Extending derivations (sample) | `x↦y²`; `d/dx` to `k⟦x⟧`; Mathlib `tensorKaehlerEquivOfFormallyEtale`, Tau Ceti `extendOfIsLocalization`, `continuous_adic` opened | `D(y)=1/(2y)∉k[y]`; extension exists over `k[y,y⁻¹]`; formal derivative | holds | none |
-| 2.2 Noetherian domains (sample) | Seidenberg 1966 §3 corollaries p. 169, §4, §5; cusp `k[t²,t³]`; `y^p=x^p+x^{p+1}` | conductor `t²k[t]=(t²,t³)A`; `(y/x)^p=1+x`, `D(y/x)=1/x` not integral | source and checks agree | none |
-| 3.1 Splitting theorem (sample) | Brown–Kuan Thm 6 pp. 412–413; `τ(x)=x+t`, `τ(y)=y+t²` on `k⟦x,y⟧`; `k⟦y⟧`, `x=y^p` | `O_1=k⟦y+x²⟧`, `Σ τ_x(δ_i y)xⁱ=y+2x²≠y`; `O/xO=k[y]/(y^p)` non-reduced | README route correct beyond Noetherian | none |
-| 4.2 Linear part (sample) | CS2025 §2.7, §2.8; `y∂_x`; `x∂_x+(2y+x²)∂_y` | `J(x,y)=1`, `D̄` entry at `(y,x)`; `D̄=diag(1,2)` | holds | none |
-| 7.3 Birational form (sample) | CRS §0; McQuillan §I.1 p. 893; `K(x∂_x+y∂_y)` on `𝔸²` | `T_X∩K·θ=O·θ` (coprime coefficients); bracket identity checked both ways | holds | none |
-| 7.4 Restriction, extension (sample) | CS2021 §2.3; Araujo–Druel Rem. 2.3; `O∂_x` on `𝔸²∖0` | unique saturated extension `O∂_x`; reflexivity argument as in Rem. 2.3 | holds | none |
-| 7.5 finite type needed | toric surface, rays `(1,n)`, chart `u=x^{n+1}y⁻¹`, `v=x⁻ⁿy` | `dx∧dy=uⁿv^{n+1}du∧dv`; `ord_{V(u)}θ=−n` for every `n` | holds | none |
-| 8.1 Integrability (sample) | Druel §3.1; `ω=dz−y dx`, `ω=x dy` | `ω∧dω=dz∧dx∧dy`, `[∂_y,∂_x+y∂_z]=∂_z`, `ω(∂_z)=1`; `dω(∂_x,∂_y)=1` | holds | none |
-| 8.4 Pullback (sample) | Druel §3.2; CS2021 §2.3; `(x,y)↦x`; `t↦t^p` | `φ⁻¹0=O∂_y`; `d(t^p)=0` kills conormal | holds | none |
-| 9.1 Invariant subschemes (sample) | Druel §3.4; CS2021 §2.2; CS2025 §2.3; McQ ε p. 894; cusp; `𝔽_p(s)` | `t·g·(t²f)′=t²(2gf+tgf′)`; `d/dx(x^p−s)=0` | holds | none |
-| 9.3 Non-smooth locus (sample) | B–K Cor. of Thm 5 p. 411; Druel §3.4; cusp in char 0, 3, 2 | `D(J)=GJ−JB` mod `I`; `Fitt_1=(x²,y)`, `(y)`, `(x²)`; all stable | holds | none |
-| 9.4 Blow-ups (sample) | Stacks 31.33.2; `x∂_x+y∂_y`, `∂_x` at `m_0` | lift `x∂_x`; `∂_x(y/x)=−t/x` not regular | holds | none |
-| 9.5 Singular loci (sample) | Druel Def. 5.4, Ex. 5.5; A–D Def. 2.4–2.5, L. 2.7; McQ Def. I.1.4; CS2025 L. 2.1 | `x²∂_x+y∂_y`: Pfaff image `(x²,y)`, `Sing⁺` reduced origin | holds | none |
-| 9.6 reduced notions | Cano p. 910; Mattei–Moussu IV §3 p. 498; `2x∂_x+3y∂_y` | ratio `2/3∈ℚ_{>0}`, `3/2∉ℕ`: MM-reduced, not Seidenberg-reduced | holds | none |
-| 10.3 SNC (sample) | Cano §1.1 p. 918; LogCalabiYauPairs §1.2 at its head; AMAG §9.10; `V(xy)⊂𝔸³` | basis `x∂_x,y∂_y,∂_z`, det `xy` | holds | none |
-| 11.2 Singularity classes (sample) | CS2021 Def. 2.2; McQ Def. I.1.2, I.1.5; radial, saddle, `T_{𝔸²}`, `(T,V(x))` | `a=−1=−ε`; `a=0,ε=0`; `a=1`; `a=1−1=0` | holds | none |
-| 11.3 Birational behaviour (sample) | CS2021 L. 2.6; Druel L. 4.2; radial blow-up | `Γ=E`, `a(E,G,Γ)=−1=a(E,F,0)`; strict-transform variant gives 0 | holds | none |
-| H: `stable_associatedPrimes_and_primaryDecomposition` | B–K Thm 1 pp. 402–403; `I=(x²,xy)`; `I=⊤`; `𝔽_p[x]`, `(x^p)` | Ass `{(x),(x,y)}` stable; `(x)∩(x,y)²` stable, `(x²,y)` not; `t=∅` for `⊤` | holds | none |
-| H: `derivation_mem_completeIntegralClosure` | Seidenberg 1966 §3 Thm p. 168; char p curve | coefficient of `tⁿ` is `d²(Dα)ⁿ`; fails without `ℚ⊆A` | holds | none |
-| H: `higherDerivation_mem_completeIntegralClosure` | Seidenberg 1966 §5 p. 173; route at step `i` | `d'·m∈A`, `τ(d'αᵃ)∈A⟦t⟧`; lowest coefficient `d'²(δ_iα)ⁿ` | holds | none |
-| H: `exists_powerSeries_equiv_ker_derivation` | `(1+x)∂_y` on `k⟦x,y⟧`; B–K Ex. 2 in char `q` | `ker D=k⟦x⟧`; `a_0^q a_q=1` with `a_0∈m` | holds | none |
-| H: `existsUnique_formalJordanDecomposition` | `x∂_x+(2y+x²)∂_y`; `O=k`; `k[x]/(x³)`, `x d/dx` | `D_N=x²∂_y`, block `[[2,0],[1,2]]`; `D=0`; `D²(x²)=4x²≠2x²` | holds | none |
-| H: `exists_formalCoordinates_poincareDulac` | `μ=0` trivialisation; `n=0`; `λ=(1,−1)`, `(1,2)`, char p | resonance and nilpotent `J_N` force `μ`= eigenvalues; `x^{p+1}∂_x` resonant | non-vacuous, holds | none |
-| H: `fittingIdeal_kaehlerDifferential_stable` | cusp over `ℚ`, char 3, char 2 | `∂(x²)=4x²`, `∂y=3y`; `D(y)=0`; `D(x)=0` | holds | none |
-| H: `free_logDerivations_iff` | cusp; `xy`; char 2 perfect; `𝔽_p(s)`, `h=x^p−s` | det `−6h`; `xy`; `h∂_x,∂_y` det `h`; `h·d/dx` spans `h·Der` | holds; perfectness needed | none |
-| H: birational form, integrability (not statable) | Mathlib, Tau Ceti, DiophantineApproximationAndTranscendence `Suggested.lean` | no saturation, no bracket on `T_X` sections, no de Rham `d` on `∧ᵖΩ` at the pins | docstring accurate | none |
-| C01 description | README *Needs:* lines; the merge order; open pull requests | JetSchemesAndArcSpaces named 12 times, in four *Needs:* lines (1.1, 1.4, 2.3, 3.1); open, not on main, unlisted | small correction | C01 |
+| 0.2 (sampled) | `k[x]→k[y]`, `x↦y²`; `k[x]`, `I=(x)` | `1=2y·D(y)` forces `D(y)=1/(2y)∉k[y]`; exists over `k[y,y⁻¹]`; `D̂` is the formal `d/dx` | holds | none |
+| H 1.4 `stable_associatedPrimes_and_primaryDecomposition` | `k[x,y]`, `D=x∂_x+(x+y)∂_y`, `I=(x²,xy)` | `D(xy)=2xy+x²`; associated primes `(x)`, `(x,y)` stable; `(x²,y)` not (`D(y)=x+y`); `(x)∩(x,y)²` stable | holds | none |
+| H 2.1 `derivation_mem_completeIntegralClosure` | cusp `k[t²,t³]`, `t·d/dt`; `y^p=x^p+x^{p+1}`, `D(y)=1` | `D(t)=t∈k[t]`; `(y/x)^p=1+x`, `D(y/x)=1/x` not integral: `ℚ⊆A` needed | holds | none |
+| 2.2 (sampled) | cusp, char 0; char 2, `D(t)=t⁻²` | conductor `t²k[t]=(t²,t³)A`, `D(t²)=2t²` in it; char 2: `D(t²)=0`, `D(t³)=1`, `k[t]` not preserved | holds | none |
+| H 2.3 `higherDerivation_mem_completeIntegralClosure` | the char-`p` curve of 2.2 | `D(y/x)=1/x∉A'`, so `D` is no first component of a stable higher derivation, as 2.3 predicts | holds | none |
+| H 3.1 `exists_powerSeries_equiv_of_higherDerivation` (sampled) | exp of `∂_y`; `τ(x)=x+t`, `τ(y)=y+t²`; `k⟦y⟧`, `x=y^p`, Taylor | `τ_y(a)=a(x,0)`; `O_1=k⟦y+x²⟧`; `O/xO=k[y]/(y^p)` non-reduced, so no `O_1` | holds | none |
+| H 3.2 `exists_powerSeries_equiv_ker_derivation` | `k⟦x,y⟧`, `D=(1+x)∂_y`, parameter `y` | `ker D=k⟦x⟧`; in char `p` also `y^p∈ker D` | holds | none |
+| 4.2 (sampled) | `y∂_x`; `x∂_x+(2y+x²)∂_y` | `coefficientJacobian` entry at `(x,y)`, matrix of `D̄` at `(y,x)`; `D̄=diag(1,2)`, `x²` invisible | holds | none |
+| H 4.4 `existsUnique_formalJordanDecomposition` | `(x+y)∂_x+y∂_y`; `x∂_x+(2y+x²)∂_y`; `x²∂_x` | `D_S=x∂_x+y∂_y`, `D_N=y∂_x`; `D_N=x²∂_y`, `[x∂_x+2y∂_y,x²∂_y]=0`; `D=D_N` | holds | none |
+| H 5.2 `exists_formalCoordinates_poincareDulac` | `λ=(1,2)`, `(1,−1)`, `(1,1)`; char 0 and `p` | resonant `x²∂_y`; `(xy)^m x∂_x`; char `p` adds `x^{p+1}∂_x`; nilpotent linear part gives `μ=0`, `N=D` | holds, not padding | none |
+| H 7.3 birational form (sampled) | `K·(x∂_x+y∂_y)` on `𝔸²`; cusp | `O·(x∂_x+y∂_y)`, no generator nonzero at 0; cusp `T_X(X)=t·k[t]·d/dt` | holds | none |
+| 7.4 (sampled) | `O·∂_x` on `𝔸²∖{0}` | unique saturated extension `O·∂_x`; Araujo–Druel Remark 2.3 gives reflexivity | holds | none |
+| H 8.1 integrability (sampled) | `x dy`; `dz−y dx` on `k(x,y,z)` | `dω(∂_x,∂_y)=1`; `ω∧dω=dz∧dx∧dy≠0`, `[∂_y,∂_x+y∂_z]=∂_z∉W^⊥`; `x dy` integrable | holds | none |
+| 8.4 (sampled) | `(x,y)↦x`, `F=0`; `t↦t^p` | `φ⁻¹F=O·∂_y`; `d(t^p)=0`; "`d` commutes with `φ^*`" is `DeRham.pullback_d`, absent from §5.6 | holds; support mis-cited | R03 |
+| 9.1 (sampled) | `O∂_x`; `𝔽_p(s)`, `x^p−s`; cusp | `{y=0}` invariant, `{x=0}` not; `d/dx(x^p−s)=0`; `t·g·(t²f)′=t²(2gf+tgf′)` | holds | C02 |
+| H 9.3 `fittingIdeal_kaehlerDifferential_stable` (sampled) | cusp `y²=x³`, char 0, 3, 2 | `Fitt_1=(x²,y)`, `(y)`, `(x²)`; `∂(x²)=4x²`, `∂(y)=3y`; char 3 `D(y)=0`; char 2 `D(x)=0` | holds | none |
+| 9.4 (sampled) | `x∂_x+y∂_y`, `I=m_0`; `∂_x` | chart `y=xt`: `∂(t)=0`, lift `x∂_x`; `∂_x(y/x)=−t/x` not regular | holds | none |
+| 9.5 (sampled) | `x∂_x+y∂_y`; `x²∂_x+y∂_y`; `T_X` | `Sing F=V(x,y)=Sing⁺`; `V(x²,y)` versus the origin; `∅`; filed ℚ-Gorenstein and klt clauses absent | holds; filed clauses missing | R02 |
+| 9.6 and Layer 9 Example | `x∂_x−y∂_y` at 0 | `(x)`, `(y)` invariant; `∂(x−y)=x+y∉(x−y)` off char 2; these are formal invariant branches, never defined | holds | R02 |
+| H 10.2 `free_logDerivations_iff` | cusp; `V(xy)`; char 2 `y²−x³`; `𝔽_p(s)`, `x^p−s` | det `−6h`; `xy`; basis `h∂_x,∂_y`, det `h`; `h·d/dx` has det `h` but spans `h·logDerivations` | holds | none |
+| 10.3 (sampled) | `V(xy)⊆𝔸³` | basis `x∂_x,y∂_y,∂_z`, det `xy`; Cano 2004 p. 918: basis `dx_i/x_i`, `dx_j` | holds | none |
+| 11.2 (sampled) | radial; saddle; `T_{𝔸²}`; `(T_{𝔸²},V(x))` | `a=−1=−ε`; `a=0=ε`; `a=1`; `a=1−1=0`, while `(𝔸²,V(x))` is lc, not klt | holds | none |
+| 11.3 (sampled) | first blow-up; saddle, radial | saddle `K_{p⁻¹F}=p^*K_F`; radial `Γ=E`, `a(E,G,Γ)=−1=a(E,F,0)`; filed 4.3 (c), (d) absent | holds; filed clauses missing | R02 |
+| Scope and ownership, "a second part" | main, open pull requests, filed targets | no second part exists; filed 4.4 (a), (b) and 5.3 stated nowhere | unowned | R01 |
 
-- Source locators checked against the text: 86 (Seidenberg 1966: 4, Brown–Kuan: 11, Cascini–Spicer 2025: 11, Cascini–Spicer 2021: 7, Druel 2021: 14, Araujo–Druel: 7, McQuillan: 6, Martinet: 5, Saito: 8, Cano: 5, Stacks: 5, Cano–Roche–Spivakovsky, Rebelo–Reis, Mattei–Moussu: 1 each).
-- Library declarations opened at the pins: 31 of Tau Ceti (`TauCeti.stableDerivations` … `TauCeti.IsRegularLocalRing.free_of_isReflexive`, `Derivation.liftQuotient` in `RingTheory/Derivation/Quotient.lean`, `SheafOfModules.dual` in `Sheaf/TensorProduct/Closed.lean`) and 20 of Mathlib; all exist under the names used.
-- Cross-roadmap citations resolved: 29, on main (NashBlowups §§4.2–4.4, DiophantineApproximationAndTranscendence §§5.4, 5.6, FormalLaurentPuiseux §§1.4, 1.6, SchemeAndStackFoundations §§0.6, 0.30, 3.4, 4.17 also at both open heads, PurityForFlatCohomology §7.4, DynamicalDegreesOfRationalMaps §1.1, AMAG §9.10, CrystallineCohomology §CR.5.1, AMAG Part II §0.7, MultiplierIdealsOfPairsAndPointSeparation §9.10a, K3Surfaces §0.2, PCurvature §§0.2–0.3, VectorBundlesAndIsocrystals saturation, DifferentialGeometry Layer 4, GeometricTopology Layer 10, ResolutionOfSingularitiesCharacteristicZero Layers 5, 7, PadicDifferentialEquations RD.1) and at open heads (JetSchemesAndArcSpaces §0.2, FormalLagrangeInversion §§3.1–3.2, LogCalabiYauPairs §§1.2, 7.8, IntegralClosureOfIdealsAndReductions Layer 1).
-- Automatic checks: all passed; dependency check output `depcheck: 50 roadmaps, 227 edges, 0 problem(s)`; no change outside the folder.
-- Elaboration of `Suggested.lean`: nine `sorry` warnings, nothing else. `#check @` of all 12 declarations: every binder is in the signature, and the types match the README's generality.
-- One-tactic probe (`rfl`, `infer_instance`, `simp`, `trivial`): 0 of 9 theorems close; the three definitions are each used by a stated theorem.
+- Seeded sample: 15 targets, read at their locators in Seidenberg 1966, Brown–Kuan 1972, Cascini–Spicer 2021 and 2025, Druel 2021, Araujo–Druel 2013, McQuillan 2008, Cano–Roche–Spivakovsky 2014, Cano 2004 and Stacks (Divisors). Theorem numbers, pages and hypotheses agree, and the README flags no locator as unverified.
+- Lean: `Suggested.lean` elaborates at the pins (Mathlib 1b1ccf4, Tau Ceti 2fd255d) with nine `sorry` warnings and nothing else. Its three definitions have real bodies; there is no `set_option` and no sorry'd data. 43 Mathlib and 32 Tau Ceti names used in the README exist at the pins.
+- Padding: no theorem closes by unfolding. 5.2 degenerates (`μ = 0`, `N = D`) only for a nilpotent linear part, as intended.
+- Checks and Examples: every Check and Example in Layers 0–11 recomputed; none is wrong.
+- Suppliers: the dependency check gives 0 problems over 67 roadmaps and 246 edges, with no upward or cyclic supply. The cited sections of all 21 other roadmaps exist on main.
+- Wording: compared the passages of 2.1, 3.2, 7.3, 7.5, 8.3, 9.1, 9.5 (a), 10.3 and 11.3 with their source passages. All are paraphrased; the longest shared run is the `S_2` condition of 9.5 (a), a forced mathematical phrase.
+- Filed text: 33 numbered sections and the Consumed and Not in scope paragraphs compared; departures: R01, R02, R03.
 
-Downstream use: birational form 7.3, 6 clauses: `X` integral loc. finite type → Mathlib; `K` → Mathlib `functionField`; `T_X` → Tau Ceti `SheafOfModules.dual`/`relativeDifferentials`; saturated quasi-coherent submodule → Mathlib `SheafOfModules.Submodule`, 6.1; bracket and `(T_X)_η=Der_k(K)` → 7.1; `LieRinehartSubalgebra K (Derivation k K K)` → Mathlib.
-Downstream use: discrepancy 11.1–11.2, 8 clauses: normal integral finite type `X` → Tau Ceti `IsNormalScheme`; foliation → 7.2; `K_F` → 7.5; `ℚ`-Weil `Δ`, `ℚ`-Cartier → AMAG Part II §0.7; proper birational `p` → Mathlib; transform → 8.4; `p^*` → MultiplierIdeals §9.10a; `ε(E)` → 9.1.
-Downstream use: formal Jordan decomposition 4.4, 5 clauses: perfect `k` → Mathlib `PerfectField`; complete Noetherian local `O`, residue `k` → Mathlib `IsAdicComplete`, `ResidueField`; `D(m)⊆m` → 4.2; semisimple/nilpotent on `O/mʲ` → Mathlib `Module.End.IsSemisimple`, `Submodule.mapQ`; derivation parts → 4.3. Stated in Lean; elaborates.
+Downstream use: MinimalModelProgramDictionary (open, #6482), §2.1 and its supplier list, takes `K_ℱ` of a foliation on a normal variety from §7.5. 7.5 defines `K_F` for `X` normal, integral and of finite type, with `O_X(−K_F) ≅ det F`, so the use matches.
 
-Overlap check: read LogCalabiYauPairs, JetSchemesAndArcSpaces, NashBlowups (and VectorBundlesAndIsocrystals). Logarithmic forms along normal crossings → LogCalabiYauPairs §1.2 (cited; this roadmap owns Saito's sheaf for any reduced divisor). Hasse–Schmidt derivations → JetSchemesAndArcSpaces §0.2 (cited). Lie derivative and minimal primes for one derivation of a Noetherian `ℚ`-algebra → NashBlowups §§4.2–4.3 (cited; 1.2 is the higher-derivation form). Saturation on its curve → VectorBundlesAndIsocrystals (cited, 6.1 agrees). Nothing else is shared. Ownership against the open pull requests was checked with the full index.
+Overlap check: read MinimalModelProgramDictionary, GeometricMotivicIntegration, MultiplierIdealsOfPairsAndPointSeparation, TwistedBundlesAndHermitianPencils, SchemeAndStackFoundations, NashBlowups, JetSchemesAndArcSpaces and WeightedResolutionCharacteristicZero. Owners of the shared objects:
+- Hasse–Schmidt derivations: JetSchemesAndArcSpaces §0.2 (cited).
+- Lie derivative, and radicals and minimal primes for one derivation: NashBlowups §§4.2–4.3 (cited).
+- Discrepancies of pairs: MultiplierIdealsOfPairsAndPointSeparation §9.10a (cited).
+- Coordinates and dual derivations at a point of a smooth scheme: WeightedResolutionCharacteristicZero §1.1 (reproved in 9.1, C02).
+- `K_F`: this roadmap (7.5), consumed by MinimalModelProgramDictionary.
 
-Source independence: 14 passages compared with 9 sources, none shared beyond forced phrases (longest run 7 words, the hypothesis "zero locus has codimension at least two", Druel §3.1); largest share Druel 2021 and Cascini–Spicer 2025, 14 each of 126 locators; contents compared with Druel 2021 §§2–5 and Cascini–Spicer 2025 §2: independent (Layers 0–6 and 10 have no counterpart; 9.5 precedes 11 against Druel's §4/§5 order).
+Nothing else is shared.
 
-Research link: Layers 7–11 state the foliation, canonical-class, invariance and discrepancy language of the foliated MMP of McQuillan 2008, Cascini–Spicer 2021 and 2025 and Druel 2021; Layers 1–5 are the inputs (Brown–Kuan 1972, Seidenberg 1966, Martinet 1981) of Seidenberg 1968's reduction theorem, left to Part II. Rests on the README and those sources.
+Source independence: locator counts in Layers 0–11 are Brown–Kuan 13, Saito 13, Druel 2021 12, Cascini–Spicer 2021 12, McQuillan 11, Cascini–Spicer 2025 10, Martinet 9, Stacks 8, Araujo–Druel 7 and Seidenberg 1966 6. Brown–Kuan's order (§I stable ideals, §II Zariski's lemma) shapes only Layers 1 and 3, and Saito's §1 only Layer 10. The layer order follows no single source.
+
+Research link: Layers 7–11 state the foliation, canonical class, invariance and discrepancy language of the foliated minimal model programme (McQuillan 2008; Cascini–Spicer 2021, 2025; Druel 2021), which MinimalModelProgramDictionary consumes at 7.5.
+
+Scope: mainstream mathematics — Brown–Kuan, Canad. J. Math. 1972; Seidenberg, Pacific J. Math. 1966; McQuillan, Pure Appl. Math. Q. 2008; Cascini–Spicer, Invent. Math. 2021; Druel, Duke Math. J. 2021; Saito, J. Fac. Sci. Univ. Tokyo 1980. First three venues from the printed first pages, others from references; no author is the pull request's author.
 
 ## Not verifiable
 
-- zariski1965, Lemma 4 (3.2): uncertified, no text; Brown–Kuan's introduction attributes the same statement to it.
-- seidenberg1967, Theorems 1 and 5 (1.4, 9.3): uncertified; Brown–Kuan (proof of Theorem 1, Corollary of Theorem 5) and Druel 2021 §3.4 cite them for the same statements.
-- seidenberg1968 and matsumura1986, Theorem 30.1: uncertified; used only in Part II and the out-of-scope list.
-- bogomolovMcQuillan2016, Lemmas I.1.3, I.2.1, and mcquillanPanazzolo2013, Facts I.ii.4, III.i.3, Corollary III.i.4: uncertified or waived; cited as Cascini–Spicer 2025 cites them (Lemma 2.9, Propositions 2.16–2.17, Lemma 2.6).
-- The Forum Math. Pi numbering of cascSpicer2025: only the arXiv text was read.
+- Zariski 1965 (Lemma 4), Seidenberg 1967 (Theorem 5), Seidenberg 1968, Matsumura 1986 (Theorem 30.1), McQuillan–Panazzolo 2013 and Bogomolov–McQuillan 2016: no text held. They are cited for attributions, for 9.3's comparison and in the second-part list.
+
+Automatic checks set aside as false positives: the section check — its seven unresolved citations (JetSchemesAndArcSpaces §0.2, FormalLagrangeInversion §§3.1–3.2, LogCalabiYauPairs §1.2) name roadmaps that are on main with those sections; the branch predates them.
 
 ## Source issues
 
-- **Error** in brownKuan1972 at §II, Example 3, p. 414: the source says no subring `O_1` with `O_1⟦x⟧ = O` exists, deducing `a_i = 0` from `a_i² = 0` in the non-reduced `O_1`; it should be that `O_1 = 𝔽_2[x + y]` works, so the example is no counterexample; affects nothing.
-- **Misprint** in cascSpicer2021 at §2.3, p. 8 (arXiv numbering): the source says the extended foliation `G` is the saturated subsheaf of `T_X`; it should be `T_Y`; affects nothing.
-- **Misprint** in cascSpicer2021 at §2.3, p. 9 (arXiv numbering): the source writes the pulled-back foliation as `φ⁻¹G`; it should be `φ⁻¹F`; affects nothing.
+- **Error** in brownKuan1972 at §II, Example 3, p. 414: the source says no subring `O_1` with `O_1⟦x⟧` the completed ring exists, inferring `a_i = 0` from `a_i² = 0`; it should be: `O_1 = 𝔽_2[u]/(u²)`, `u = x + y`, works, since the ring has nilpotents; affects nothing.
 
 ## For the human reviewers
 
-- none
+- R01 asks for the filed headline results to be carried here. If maintainers would rather put them in a separate roadmap, that is a scope decision, and the second roadmap must then be filed and cited by name and section.
+- The README owns two things the filed text planned as amendments of other roadmaps: saturation of subsheaves (Layer 6, filed against SchemeAndStackFoundations §0.6) and the bracket of vector fields on integral schemes (7.1, filed against K3Surfaces §0.2 extended to every characteristic). This pull request cannot amend those roadmaps, so whether ownership moves here is for maintainers to decide.
