@@ -62,7 +62,7 @@ Layers 8–9 use only Layer 1, apart from the examples of 9.3, which use 2.1 and
 - **The formal library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, folder `lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/`. It is machine-written and unrefereed, and is cited by file and declaration name. It states the forms compared in 1.1 and Layers 8–9 for port maps, with fixed constants, and the sparsity class named in Scope and ownership. Every route below is written out from cited statements and earlier sections, and no statement rests on the library.
 - **Routes.** The route given with a statement is complete from Mathlib, Tau Ceti, the cited roadmaps and earlier sections, with two exceptions. For [AKS] Lemma 2 and Theorem 1 in 2.2, and for [JLS] Theorem 1 in 7.4 with the parts of its proof stated in 7.2 and 7.3, the statement is exact and the route is an outline of the proof in the source named. The consequences of these theorems in 2.2, 7.5 and 10.3 have complete routes from them.
 - **Formal statements.**
-  - The companion Lean file states the headline theorems: 2.1 (Mader's bound and its consequence), 2.2 (the theorem of Alon, Krivelevich and Sudakov), 3.4, 5.3(a), 7.4, 9.2 and 10.2(a)–(c), with the definitions of 1.1, 3.1 and 4.1 that they use.
+  - The companion Lean file states the headline theorems: 2.1 (Mader's bound and its consequence), 2.2 (the theorem of Alon, Krivelevich and Sudakov), 3.4, 5.3(a), 7.1, 7.4, 9.2 and 10.2(a)–(c), with the definitions of 1.1, 3.1 and 4.1 that they use.
   - A roadmap file cannot import another, and LaplacianSpectraAndSpanningTrees' `MinorModel` is not in Tau Ceti at the pin. The file therefore restates the minor relation as `HasMinor`, with the conditions of §11.3 field by field: pairwise disjoint branch sets, each inducing a connected subgraph, joined by an edge wherever the minor has one. §11.3 remains its owner.
   - The file states the rotation genus of simple graphs, the case of 3.1 that 3.4 uses, on an `Equiv.Perm` of `SimpleGraph.Dart`, counting faces with Tau Ceti's `TauCeti.orbitCount`, so it needs no map carrier.
   - A class of multigraphs in 10.2 is a set of multigraphs on fixed vertex and edge types, closed under `Graph.induce`.
@@ -305,7 +305,7 @@ Prove:
 
 Locator: written here, on the carrier of PlanarMaps. The genus of a map is PlanarMaps §1.2.
 
-For loopless multigraphs, rotation genus 0 is planarity defined by plane maps: a rotation system whose Euler characteristic, with one face counted for each isolated vertex, is twice the number of components. At g = 0, the connected bound of 3.2, the closure of 3.3 and the excluded K₅ of 3.4 are the planar edge bound for connected graphs, the closure of planarity under minors and the non-planarity of K₅, and 3.4 gives that planar multigraphs are (3, 0)-minor-sparse. This is a comparison only: planarity by drawings in surfaces is not used.
+For loopless multigraphs, rotation genus 0 is planarity defined by plane maps: a rotation system whose Euler characteristic, with one face counted for each isolated vertex, is twice the number of components. At g = 0, the connected bound of 3.2, the closure of 3.3 and the excluded K₅ of 3.4 are the planar edge bound e ≤ 3n − 6 for connected simple graphs on n ≥ 3 vertices, the closure of planarity under minors and the non-planarity of K₅, and 3.4 gives that planar multigraphs are (3, 0)-minor-sparse. Minors are also defined as contractions of subgraphs. For finite simple graphs this is the relation of 1.2: the fibres of such a contraction are disjoint connected branch sets, and conversely, deleting the vertices outside the branch sets of a model and every edge joining two branch sets whose vertices of the minor are not adjacent, then contracting each branch set, gives the minor. So closure of planarity under minors of either kind is 3.3 at g = 0. This is a comparison only: planarity by drawings in surfaces is not used.
 
 *Needs:* PlanarMaps §§1.1 and 1.2; PlanarMaps Layer 1 (deleting and contracting an edge of a map, the section this roadmap adds at the end of that layer); GraphConnectivityAndFlows §1.1 (`Graph.componentCount`, `Graph.Iso`); Mathlib `Graph.Inc`, `Graph.ofSimpleGraph`, `SimpleGraph.Dart`, `SimpleGraph.Dart.symm`, `SimpleGraph.ConnectedComponent`, `Equiv.Perm.SameCycle`; Tau Ceti `TauCeti.orbitCount`.
 
@@ -321,6 +321,7 @@ For loopless multigraphs, rotation genus 0 is planarity defined by plane maps: a
 
   So K₄ has rotation genus 0, and K₃,₃ and K₅ have rotation genus 1.
 - *Isolated vertices.* The edgeless graph on n vertices has F = n and Γ = 0. Counting only the cycles of σα would give 2Γ = n.
+- *Twice the components, not 2.* Two isolated vertices have n = 2, e = 0, F = 2 and c = 2. So n − e + F = 4 = 2c and Γ = 0: the graph has rotation genus 0 and is planar in the sense of the comparison above. A plane-map condition asking for Euler characteristic 2 would reject it.
 - *One cycle per vertex.* On the star K_(1,3), the identity permutation of the darts keeps start vertices but is not a rotation system: it would give 2c − n + e − F = 2 − 4 + 3 − 3 = −2. Each of the two rotation systems has one face and Γ = 0.
 - *One edge.* K₂ has one rotation system, the identity, with one face: 2 − 2 + 1 − 1 = 0.
 - *Parallel edges.* Join two vertices by three edges. Of the four rotation systems, the two with the same cyclic order of the edges at both ends have one face and 2Γ = 2 − 2 + 3 − 1 = 2; the two with opposite orders have three faces and Γ = 0 (computed). So Γ(σ) is not determined by the simplification K₂, whose one rotation system has Γ = 0, while the rotation genus, 0, agrees with that of K₂.
@@ -705,18 +706,19 @@ At bounded degree, small vertex separators give small edge separators. This laye
 
 ### 7.1 Edge separators from vertex separators
 
-Prove: let h ≥ 1, and let G be a multigraph on n vertices with degrees at most Δ and no K_h minor. Let w be a weight with w(v) ≤ W/2 for every vertex. Then some w-balanced edge separator has at most Δ·h^(3/2)·n^(1/2) edges. The same holds for an excluded H on h vertices.
+Prove `exists_balanced_edge_separator_of_nonloopIncidenceCount_le`: let h ≥ 1, and let G be a multigraph on n vertices with degrees at most Δ and no K_h minor. Let w be a weight with w(v) ≤ W/2 for every vertex. Then some w-balanced edge separator has at most Δ·h^(3/2)·n^(1/2) edges of G, parallel edges counted separately. The same holds for an excluded H on h vertices.
 
 Route: 5.3(a) gives a vertex separator, and 4.2(a) passes to edges.
 
 Locator: written here, from [AST] Proposition 1.3.
 
-*Needs:* 4.2, 5.3.
+*Needs:* 4.2, 5.3; Tau Ceti `Graph.nonloopIncidenceCount`.
 
 **Checks.**
 
 - *h = 2.* Every edge is a loop, so F = ∅ works: the components are single vertices of weight at most W/2.
 - *The factor Δ.* The star K_(1,n−1) has no K₃ minor and Δ = n − 1. Under the uniform weight its least balanced edge separator has ⌈n/2⌉ edges (4.3), while its least balanced vertex separator has one vertex. The bound (n − 1)·3^(3/2)·n^(1/2) covers it.
+- *Parallel edges count.* Join two vertices by five parallel edges and take the uniform weight. There is no K₃ minor and Δ = 5. Every balanced edge separator deletes all five edges, while one edge suffices in the simplification K₂. The bound 5·3^(3/2)·2^(1/2) = 36.74 (computed) covers the five; a theorem counting the deleted edges of G^s would not state this.
 
 ### 7.2 An edge form of the connecting lemma
 
@@ -915,7 +917,7 @@ Locator: written here. The collection's form is OAI26lib SeparatorProgress.lean:
 **Checks.**
 
 - *Decrease needs C > 2c.* The coefficient C² − C + 2c is less than C² exactly when C > 2c.
-- *The collection's constants.* With C = 1024 and c = 100, the second inequality reads y ≤ x − 824x/2^20 + 100(n + M·k)/2^20.
+- *The collection's constants.* With C = 1024 and c = 100, the second inequality reads y ≤ x − 824x/2^20 + 100(n + M·k)/2^20. Since 824/2^20 ≥ 1/4096 and 100/2^20 ≤ 1/8192, it gives 2x + 4096·2y ≤ 4096·2x + n + M·k. This is the inequality of OAI26lib SeparatorProgress.lean (Step.progress), whose x and y count cut darts and so are 2x and 2y here.
 - *Random cases.* In the random cases of 8.2 with connected partitions, take c rational in [0, 12] and k the least value for which the partition is (c, k)-sparse (by enumeration of label sets). Both inequalities hold in all 1,273 cases (computed).
 
 ### Examples
@@ -951,6 +953,10 @@ Locator: written here. Compare OAI26lib SeparatorProgress.lean (decay, iterates)
 
 - *R = 0.* K = QΔ + 1, and the bound reads e(G) ≤ e(G) + c(n + K·k)/(Q(C − 2c)).
 - *The collection's constants.* For C = 1024 and c = 100, λ = 1 − 824/2^20 and λ^4096 = 0.03995 < 1/16 (computed).
+  - *Its cut bound.* Take Δ = 4 and natural numbers a, b and Q with 2a ≤ Q and 4Q ≤ 2^b, R = 4096b and K = 1025^R·(4Q + 1): the parameters of OAI26lib SeparatorProgress.lean (iterates). Let Q ≥ 1. Then 9.1 applies (C = 1024 > 200 = 2c), the parts of p_R are connected with at most K vertices, λ^R ≤ 16^(−b), and e(G) ≤ 2n. So for every k ≥ 0 for which G is (100, k)-minor-sparse,
+    `2a·e(P_R) ≤ 4a·16^(−b)·n + (100/824)·(n + K·k) ≤ n + K·k`,
+    since 2a ≤ Q, 4a·16^(−b) ≤ 2^(b−1)·16^(−b) ≤ 1/2 and 100/824 < 1/2. The bound only weakens when K is replaced by a larger number, as the collection allows. For Q = 0, a = 0: no part merges and the bound reads 0 ≤ n + K·k.
+  - The factor 2 is needed because the collection counts cut darts, two for each edge between parts: this is its bound a·(cut darts) ≤ n + K·k (SeparatorSpec.lean, Cut). At a = 1, Q = 2 and b = 3 the coefficient of n is 4/4096 + 100/824 = 0.12234 and that of K·k is 100/824 = 0.12136 (computed).
 
 ### 9.2 The partition theorem
 
@@ -1130,7 +1136,7 @@ The last two are natural Part IIs. The comparison of rotation genus with the gen
 - one round with C = 1024 and a progress inequality (SeparatorProgress.lean, Step.progress);
 - the iteration to a cut with connected parts (iterates, with SeparatorSpec.lean's Cut).
 
-Here the constants are general, the partitions are labelled with possibly empty parts, and connectivity is assumed only where it is used. The collection counts cuts in darts, and its forms are not derived here. Its genus-sparsity class (DiskSpec.lean, SparseGenus) is derived from a linear condition on flows and is not compared with rotation genus here.
+Here the constants are general, the partitions are labelled with possibly empty parts, and connectivity is assumed only where it is used. The collection counts cuts in darts, two for each edge between parts. At its constants, 8.3 gives its progress inequality and 9.1 its cut bound, as the Checks there compute; the leaders of its parts and its port-map carrier are not treated here. Its genus-sparsity class (DiskSpec.lean, SparseGenus) is derived from a linear condition on flows and is not compared with rotation genus here.
 
 ## Exact supplier contracts
 
@@ -1153,7 +1159,7 @@ Here the constants are general, the partitions are labelled with possibly empty 
 - `TauCeti/Combinatorics/Graph/Connectivity/Component.lean`: `Graph.Connected` (a connected multigraph has a vertex), `Graph.connected_iff_toSimpleGraph_connected`, and the component count `Graph.componentCount` of GraphConnectivityAndFlows §1.1; used in 1.1 and 3.1. `TauCeti/Combinatorics/Graph/Isomorphism/Basic.lean`: `Graph.Iso`; used in 1.1 and 3.1.
 - `TauCeti/Combinatorics/Graph/Connectivity/Walk/OfSimpleGraph.lean`: `Graph.toSimpleGraph_reachable_iff`; `TauCeti/Combinatorics/Graph/Delete.lean`: `Graph.toSimpleGraphDeleteVertsIso` (vertex deletion commutes with simplification); used in 4.1.
 - `TauCeti/Combinatorics/Graph/Union.lean`: `Graph.Compatible.union`; used in 1.3.
-- `TauCeti/Combinatorics/Graph/Incidence/Basic.lean`: `Graph.nonloopIncidenceCount` (the non-loop edges at a vertex, parallel edges counted separately); used in 4.2 and 8.1.
+- `TauCeti/Combinatorics/Graph/Incidence/Basic.lean`: `Graph.nonloopIncidenceCount` (the non-loop edges at a vertex, parallel edges counted separately); used in 4.2, 7.1 and 8.1.
 - `TauCeti/GroupTheory/Perm/OrbitCount/Basic.lean`: `TauCeti.orbitCount` (the number of cycles of a permutation, fixed points included); used in 3.1.
 - `TauCeti/Combinatorics/SimpleGraph/Isoperimetric.lean`: `SimpleGraph.isoperimetricConstant`, `SimpleGraph.isoperimetricConstant_le` (i(G) ≤ |∂S|/|S| for nonempty S with 2|S| ≤ n); used in 4.3.
 - Through PlanarMaps §§1.2 and 1.8: `TauCeti.PermutationTriple.eulerChar`, `TauCeti.PermutationTriple.genus`, `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits` (χ is at most twice the number of monodromy orbits), `TauCeti.PermutationTriple.even_eulerChar` (χ is even), and the transposition lemmas of `TauCeti/GroupTheory/Perm/SwapFactors.lean` on which PlanarMaps §1.8 rests; used in 3.1 and 3.3 through those sections.

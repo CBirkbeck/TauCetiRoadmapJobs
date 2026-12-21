@@ -24,6 +24,8 @@ The headline theorems, all statable at the pins and all stated below:
   `(h - 3)(h - 4) > 12 g` (README 3.4);
 * the separator theorem of Alon, Seymour and Thomas for multigraphs without a `K_h` minor
   (README 5.3(a));
+* its edge form for multigraphs of bounded degree without a `K_h` minor, with at most
+  `Δ h^(3/2) n^(1/2)` edges, parallel edges counted separately (README 7.1);
 * the edge separator theorem of Joret, Lochet and Seweryn for simple graphs without a `K_t` minor
   and of bounded degree (README 7.4);
 * the partition theorem: every multigraph of degree at most `Δ` has a partition into connected
@@ -37,7 +39,7 @@ A roadmap file cannot import another, so the minor relation of LaplacianSpectraA
 edge wherever the minor has one, is restated here field by field as `HasMinor`.
 
 The other targets of the README (among them the minor form 1.2, the passages of Layer 4, the
-haven theorem 5.2, tree decompositions and the line-graph theorems of Layers 6 and 7, merging
+haven theorem 5.2, tree decompositions and the line-graph theorems of Layers 6 and 7, 7.5, merging
 rounds and their iteration, Layers 8 and 9.1, and the instances 9.3 and 10.3) are not restated
 here.
 -/
@@ -174,6 +176,21 @@ theorem exists_balanced_vertex_separator {V E : Type*} (G : Graph V E) (hV : V(G
   sorry
 
 /-! ## Layer 7: Edge separators at bounded degree -/
+
+/-- 7.1: **edge separators of multigraphs from vertex separators.** Let `h ≥ 1` and let `G` be a
+finite multigraph on `n` vertices with no `K_h` minor, every vertex having at most `Δ` non-loop
+edges (parallel edges counted separately). For every weight `w ≥ 0` under which no vertex weighs
+more than half the total, some `w`-balanced edge separator has at most `Δ h^(3/2) n^(1/2)` edges:
+the non-loop edges at a balanced vertex separator of 5.3(a). The deleted edges are counted as edges
+of `G`, parallel edges separately. -/
+theorem exists_balanced_edge_separator_of_nonloopIncidenceCount_le {V E : Type*} (G : Graph V E)
+    (hV : V(G).Finite) (hE : E(G).Finite) (h Δ : ℕ) (hh : 1 ≤ h)
+    (hG : ¬ HasMinor G.toSimpleGraph (SimpleGraph.completeGraph (Fin h)))
+    (hΔ : ∀ v ∈ V(G), G.nonloopIncidenceCount v ≤ Δ)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (hw' : ∀ v ∈ V(G), w v ≤ totalWeight G w / 2) :
+    ∃ F ⊆ E(G), (F.ncard : ℝ) ≤ Δ * (h : ℝ) ^ (3 / 2 : ℝ) * Real.sqrt V(G).ncard ∧
+      ComponentsWeighAtMost G w F (totalWeight G w / 2) := by
+  sorry
 
 /-- 7.4: **the edge separator theorem of Joret, Lochet and Seweryn** (Theorem 1). Let `t ≥ 3`
 and let `G` be a finite simple graph without a `K_t` minor, with `m` edges and every degree at
