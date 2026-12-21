@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PolymerModelsAndClusterExpansion~1",
+  "head": "8521e72e7b01fea219f5cb23889b39afd9af7814",
+  "pr": 7608,
+  "folder": "PolymerModelsAndClusterExpansion",
+  "date": "2026-12-21",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 6,
+  "format_notes": 3,
+  "notes": "Full review. Scope check passed (mainstream; KP86 and Friedli-Velenik venues verified through Crossref). Every statement, Check and route recomputed by hand (18 table rows). Sources: JPS section 2.2 read; KP86, Pen67 and Friedli-Velenik not readable. Duplication: 1.1 and 1.2 are PowerSeries.logOf_mul, subst_exp_logOf, logOf_subst_exp of the pinned Tau Ceti (confirmed by exact in a scratch file). The folder holds only README.md, a markup-stripped copy; Suggested.lean, metadata.toml and the formatted README are at the repository root, so the targeted build has no module; a scratch copy of the root Suggested.lean elaborates with sorry as the only warning. Dependency check: 0 problems. Section check unavailable in this checkout.",
+  "text": "c11f929cf35a48f0",
+  "supplier_gaps": "add"
+ }
+}
