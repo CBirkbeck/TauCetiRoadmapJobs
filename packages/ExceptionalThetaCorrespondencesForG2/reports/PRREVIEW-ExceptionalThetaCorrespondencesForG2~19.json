@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExceptionalThetaCorrespondencesForG2~19",
+  "head": "c72263eda2c6b2d9df92358cfbc9d3a7bbc9ab53",
+  "pr": 7284,
+  "folder": "ExceptionalThetaCorrespondencesForG2",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 7bd4391. Checked: the four narrowed citations of AutomorphicLFunctionsAndLocalFactors §AL.4.1.1 against that section at this head and on main (exists, states the unramified Euler factor for any finite-dimensional r); the possessive pointer to Central periods (now misattached, C01; the functional is §AL.3.8.1); SW Proposition 4.6 at its locator; merge base against head (no layer, heading or declaration changed); fingerprint kinds (editorial, correct); dependency, section and sign checks (0 problems); elaboration of Suggested.lean (clean); no change outside the pull request's own folders. No seeded-sample target falls in the changed passages. Two corrections and the format note concern untouched text (inherited gaps, a label citation, extraction line locators).",
+  "text": "b6aef966fd5b10ac",
+  "supplier_gaps": "add"
+ }
+}
