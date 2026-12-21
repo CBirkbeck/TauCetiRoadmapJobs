@@ -1,0 +1,89 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EdgeSeparatorsOfMinorSparseGraphs"
+
+[[source]]
+id = "JLS"
+authors = "Gwenaël Joret, William Lochet, Michał T. Seweryn"
+title = "Edge Separators for Graphs Excluding a Minor"
+year = 2023
+venue = "The Electronic Journal of Combinatorics 30"
+doi = "10.37236/11744"
+locator_scheme = "theorem"
+locator = "Theorem 1 (p. 2); Theorems 2-3 (p. 2); Corollary 4 and its proof (p. 3); Fact 5 (p. 4); Lemmas 6-8 (p. 5); proofs of Theorems 1-3 (pp. 5-8); the star example of the introduction (p. 1)"
+url = "https://hal.science/hal-04288100v1"
+fetched_from = "https://hal.science/hal-04288100/document"
+fetched_at = "2026-12-21T08:15:11Z"
+sha256 = "2aaaa8340d155ca800880a68463b1438c572be173a6d71d56e42d2f152a4bec0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "HAL deposit of the published article (EJC 30(4) (2023), #P4.12, CC BY-ND 4.0); pages are the article's printed page numbers"
+cited_for = ["4(d)", "4(e)", "6(a)", "6(d)"]
+
+[[source]]
+id = "AST"
+authors = "Noga Alon, Paul Seymour, Robin Thomas"
+title = "A Separator Theorem for Graphs with an Excluded Minor and its Applications"
+year = 1990
+locator_scheme = "theorem"
+locator = "Theorem 1.1; Theorem 1.2; Proposition 1.3; Theorem 1.5; Lemma 2.1; proof of Theorem 1.5 (Section 3); Proposition 4.1"
+url = "https://web.math.princeton.edu/~nalon/PDFS/spr.pdf"
+fetched_from = "https://web.math.princeton.edu/~nalon/PDFS/spr.pdf"
+fetched_at = "2026-12-21T08:15:44Z"
+sha256 = "c2870147c3c2ff112d4193aa5e20b09ad4f1414e98bed69f48b8080084ebe512"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "copy on the first author's page; it prints no venue and its numbering is the one cited. The journal version (J. Amer. Math. Soc. 3 (1990), DOI 10.1090/S0894-0347-1990-1065053-0, titled 'A separator theorem for nonplanar graphs') could not be read by the sources service and was not compared"
+cited_for = ["4(c)", "5", "9"]
+
+[[source]]
+id = "AKS"
+authors = "Noga Alon, Michael Krivelevich, Benny Sudakov"
+title = "Complete minors and average degree -- a short proof"
+year = 2022
+arxiv = "2202.08530v2"
+locator_scheme = "theorem"
+locator = "Theorem 1; Lemma 2"
+url = "https://arxiv.org/abs/2202.08530v2"
+fetched_from = "https://arxiv.org/pdf/2202.08530v2"
+fetched_at = "2026-12-21T08:16:50Z"
+sha256 = "09524cfa70fe09685022dae2737a1e947a8da10c1383a34fcfcf2bdb42e5c675"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v2"
+cited_for = ["2(a)", "2(b)"]
+
+[[source]]
+id = "Diestel6Ch7"
+authors = "Reinhard Diestel"
+title = "Graph Theory, sixth edition, Chapter 7 (Extremal graph theory), free preview on the author's page"
+year = 2025
+locator_scheme = "theorem"
+locator = "Proposition 7.2.1"
+url = "https://www.math.uni-hamburg.de/%68ome/diestel/books/graph.theory/preview/Ch7.pdf"
+fetched_from = "https://www.math.uni-hamburg.de/%68ome/diestel/books/graph.theory/preview/Ch7.pdf"
+fetched_at = "2026-12-21T08:22:04Z"
+sha256 = "79fc1cb0e62d62358f4a694c76626cf6e853f37dacacf287a03612fc708b82f6"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["2(a)"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library of the openai/math repository, folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal (separator and disc files)"
+year = 2026
+locator_scheme = "section"
+locator = "SeparatorSpec.lean (Map.Sparse, Cut); SeparatorProgress.lean (Step, Step.led, sum_load, Step.load_le, Step.centers, Step.cross_le, Step.progress, iterates); SeparatorDecision.lean (Rule.step); DiskSpec.lean (SparseGenus); DiskRouting.lean (length_bound, SparseGenus.assemblyStep); Disk.lean (Limited)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorProgress.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorProgress.lean"
+fetched_at = "2026-12-21T08:22:48Z"
+sha256 = "a51db729cc9afead8889581c28254bcc87773a4f5dd1e08b52fd00688c7ce338"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "commit 25d68c0 of the repository; the six files named in the locator were last changed in commit 2c4c41b (2026-12-12) and were read at 25d68c0; machine-written and not refereed, consulted as text, nothing built; cited by declaration name"
+cited_for = ["1", "3", "7", "8"]
