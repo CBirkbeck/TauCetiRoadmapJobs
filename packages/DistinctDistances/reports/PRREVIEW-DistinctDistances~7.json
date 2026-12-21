@@ -1,0 +1,32 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DistinctDistances~7",
+  "head": "10d26115f5b98a452c9afe802a689fe8f49b35cd",
+  "pr": 7280,
+  "folder": "DistinctDistances",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 70d7067: the six label replacements in 1.1, 2.2, 2.3, 3.1 and the route of 4.2 recomputed (7 table rows); 7 supplier citations of the changed sections resolved at this head; the five fingerprint kinds (editorial) confirmed; title and description read against the head (previous C01 repaired, one small correction on the count of roadmaps); automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 15 sorry warnings only; two small corrections carried in untouched text.",
+  "text": "9c61fe40cf559438",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "10d26115f5b98a452c9afe802a689fe8f49b35cd",
+   "head": "e36dd500c4515d499aa0f7076dd066fd932c6863",
+   "findings": 3,
+   "lines": 16,
+   "folders": [
+    "DistinctDistances"
+   ],
+   "corrections": true,
+   "onto": "65c9b699f8a4dbcbbdd85886759882f8e59e8523"
+  },
+  "rewrote": {
+   "from": "e0742cefd4a09150",
+   "to": "e9a71ce300afda89"
+  }
+ }
+}
