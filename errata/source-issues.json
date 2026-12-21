@@ -253514,10 +253514,26 @@
    "reported": "2026-12-21",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40911#issuecomment-7905888241"
+  },
+  {
+   "kind": "error",
+   "source": "LIE08",
+   "locator": "the paragraph after Definition 2.2.2.3, printed p. 5 (lines 212–214)",
+   "says": "optimality over a regular scheme identifies generic period `n` with division-algebra degree `n`",
+   "should": "generic period `n`, while the index may exceed `n`",
+   "affects": "nothing",
+   "note": "For that source-only issue, take `K = ℂ((s))((t))((u))((v))` and the tensor of quaternion algebras `(s,t) ⊗ (u,v)`. Its sixteen basis monomials have distinct half-integral valuation classes modulo `ℤ⁴`, so a nonzero product has nonzero leading term: it is a division algebra of dimension 16 and degree 4. Its Brauer class is nonzero and killed by 2, hence has period 2. `Spec K` is regular. The design does not use the erroneous period/index identification",
+   "roadmap": "RankGapsOnThickCrosses",
+   "job": "REV-DESIGN-RankGapsOnThickCrosses~3",
+   "board_pr": 40878,
+   "head": "4583d25",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40878#issuecomment-7906897665"
   }
  ],
- "scanned_to": "2026-12-21T08:13:17Z",
- "updated": "2026-12-21T08:23:59Z",
+ "scanned_to": "2026-12-21T08:58:10Z",
+ "updated": "2026-12-21T09:00:30Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
