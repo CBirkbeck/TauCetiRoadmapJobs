@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Foams~13",
+  "head": "d83eb198be0d393ebabb75be3293b2d37ed39bfa",
+  "pr": 7229,
+  "folder": "Foams",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 12 changed lines since 16a3d48; checked all six changed passages, previous C01–C04, changed supplier citations and seeded 2.4, computed adversarial examples, title and description against base and head, editorial fingerprints, ownership and authorized outside changes. Worker checks passed; reran dependency and section checks, supplier-gap gate, targeted build and direct Lean elaboration. Standalone outside-folder warnings set aside for the expressly authorized sibling folders and record.",
+  "text": "d08512c8570fccbf",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d83eb198be0d393ebabb75be3293b2d37ed39bfa",
+   "head": "a75377b0a88eb1481060c1635f614e307e716c30",
+   "findings": 1,
+   "lines": 20,
+   "folders": [
+    "Foams"
+   ],
+   "corrections": true,
+   "onto": "644ec90291c1002f38769be0fe1511cfe186460f"
+  }
+ }
+}
