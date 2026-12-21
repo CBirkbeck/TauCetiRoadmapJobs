@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PseudoIsotopy~6",
+  "head": "845d4fdf8870d4289e827bc006c97629029b1353",
+  "pr": 7162,
+  "folder": "PseudoIsotopy",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 119 changed lines since 86010cb; checked prior R01/C01/N01 repairs, affected seeded targets 1.2, 2.2–2.4, 3.3 and 4.3, collar comparison, new Igusa locators, supplier citations and ownership, PR text, all passing automatic checks, dependency and section reruns, Lean elaboration and all three elaborated signatures. Primary-source limitations retained.",
+  "text": "a1395b7f5bc17135",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "845d4fdf8870d4289e827bc006c97629029b1353",
+   "head": "845d4fdf8870d4289e827bc006c97629029b1353",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
