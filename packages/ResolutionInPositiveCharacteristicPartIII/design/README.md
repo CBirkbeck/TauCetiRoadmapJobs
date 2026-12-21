@@ -1,0 +1,1176 @@
+# Roadmap: resolution in positive characteristic, part III
+
+**Summary.** This roadmap proves simultaneous refinement, the first of the two named inputs from which ResolutionInPositiveCharacteristicPartII derives the graded affine statement of ResolutionInPositiveCharacteristic, whose log resolution statement is the input that DivisorClassesOnSurfacesOverFiniteFields names for its second end goal. Those end goals, stated there given named inputs, are that line-bundle classes span the Frobenius-fixed part of ℓ-adic H²(1) for smooth projective schemes of dimension at most two over a finite field, and that for abelian varieties over global function fields the Tate–Shafarevich group is finite and the rank and leading-coefficient formula holds.
+
+Simultaneous refinement is proved here given one named statement of this roadmap's own, which is stated and never asserted.
+
+Throughout, k is a perfect field of characteristic p > 0 and K is a field over k. A ⊆ K is a finitely generated k-subalgebra with fraction field K, and n = trdeg(K/k). Valuations are written as *log valuations*, the negatives of Krull valuations, with values in Mathlib's hyperreal field ℝ*.
+
+The headline theorems are four:
+
+- **Simultaneous refinement**, given the named statement. Let a family of log valuations v_x of K, trivial on k, be indexed by an arbitrary set X. Suppose finitely many algebraic Hasse–Schmidt motions σ_i of A contract every v_x at costs c_{x,i} and have cutoffs, and fix a finite set M ⊆ A of marks. Then there are log valuations g_x with these properties:
+  - g_x ≥ v_x on A, and g_x = v_x on M;
+  - g_x is contracted by every σ_i at the same costs;
+  - the values of g_x are common-maximum formulas in the costs and the values of v and g;
+  - one finite set of Cartier frames of A contains, for every x, a frame orthogonal for g_x whose denominator has the same value at v_x and at g_x.
+- **The finite orthogonality test**, given the named statement. For every finite M ⊆ K there are finitely many capped motions and finitely many Cartier frames such that every log valuation trivial on k that is contracted by those motions has one of those frames as an orthogonal p-basis.
+- **Abhyankar valuations are those with an orthogonal p-basis.** A log valuation of K trivial on k is Abhyankar exactly when some p-basis of K has valuation-orthogonal p-monomials. Such a p-basis can then be found in A, with n elements.
+- **Ultralimits.** Log valuations of a field essentially of finite type over k have ultralimits along every ultrafilter. Every comparison of piecewise-linear expressions in their values transfers to the limit.
+
+The named statement is *Abhyankar equality from the coarsening* (4.2). It is defined here and never asserted. ResolutionInPositiveCharacteristicPartIV and its successors hold its route.
+
+The roadmap stands on four suppliers:
+
+- LocalFieldsRamificationPartII gives the Abhyankar inequality. It also receives a section on the graded ring of a valuation and on Gauss valuations.
+- DerivedDeRhamCohomology and Tau Ceti give p-bases of fields. DerivedDeRhamCohomology receives a section on Jacobians, Hasse–Schmidt lifts and transcendence bases.
+- DefectOfValuedFields gives valuation bases and function fields without transcendence defect. It receives a section on valuation p-bases.
+- JetSchemesAndArcSpaces gives the Hasse–Schmidt derivations that formal motions are.
+
+## How to read the build
+
+- **Layer 1** fixes log valuations with values in ℝ*. It covers their graded rings and the Abhyankar condition, the realisation of valuation rings by infinitesimal values, the scales α_R and β_R of ℝ*, piecewise-linear and common-maximum formulas, and ultralimits.
+- **Layer 2** covers Cartier coefficients, orthogonal p-monomials, Cartier frames and their denominators, the criterion "Abhyankar ⇔ orthogonal p-basis", and log volume.
+- **Layer 3** covers formal motions with costs: shifts along a p-basis, their contraction, words and orbit valuations, the symbol height, and chains of valuations.
+- **Layer 4** covers capped motions, the named statement, the rank induction that turns it into "contracted by every capped motion ⇒ Abhyankar", and the finite orthogonality test.
+- **Layer 5** covers uniform cutoffs and adjusted costs, frames carried back along orbits, and the refinement theorem.
+
+The characteristic enters only in Layers 2 and 4, in 3.2–3.3, and in 5.2 and 5.4 (Conventions).
+
+## Conventions
+
+- **Fields, algebras and universes.**
+  - k is a field and K a field over k.
+  - A ⊆ K is a k-subalgebra. Where a statement says so, A is finitely generated over k with fraction field K (Mathlib `Algebra.FiniteType`, `IsFractionRing`).
+  - n = trdeg(K/k) (Mathlib `Algebra.trdeg`). It is finite whenever A is finitely generated with fraction field K.
+  - "k of characteristic p > 0" means that `ringChar k` is a prime p. Then K has characteristic p.
+  - Fields, algebras, letter sets and index sets lie in one universe where a statement quantifies over them: F, S and R in 3.6(i); k and K in 4.1, 4.2, 4.3(iii) and 4.4; k, K, the letter set ι and the index set X in 5.1, 5.3 and 5.4.
+- **The value field.** 𝕍 is Mathlib's ℝ* (`Hyperreal`), the germs of real sequences along the nonprincipal ultrafilter `Filter.hyperfilter` on ℕ. It is an ordered field containing ℝ, and [x_m] ≤ [y_m] holds exactly when x_m ≤ y_m for all m in a member of the ultrafilter.
+  - a ∈ 𝕍 is *infinitesimal* when |a| < r for every real r > 0.
+  - ε is Mathlib `Hyperreal.epsilon`, a positive infinitesimal.
+- **Log valuations.** Let Γ be a linearly ordered abelian group. A *log valuation* of a commutative ring B with values in Γ is a map v : B → Γ ∪ {−∞} with v(0) = −∞, v(1) = 0, v(xy) = v(x) + v(y) and v(x + y) ≤ max(v(x), v(y)).
+  - Its carrier is a Mathlib `Valuation` with values in `WithZero` (`Multiplicative` Γ), read additively. Mathlib's multiplicative valuations already have the log order, in which larger values go with larger elements.
+  - A Krull valuation written additively, with min, is −v.
+  - Witness: ord_t on k(t) is not a log valuation. At x = 1 and y = t − 1 it gives ord_t(x + y) = 1 > 0 = max(ord_t(x), ord_t(y)). Its negative −ord_t is a log valuation, with −ord_t(t) = −1.
+- **Costs.** A cost c ∈ Γ is the log radius of the formal variable T. Contraction at a larger cost is the stronger condition.
+  - Witness: on k(t) with m = −ord_t, the Taylor shift f(t) ↦ f(t + T) contracts m exactly at the costs c ≤ −1.
+  - The shift f(t) ↦ f(t + t·T) contracts m exactly at the costs c ≤ 0.
+- **Statuses.** Each section carries the status its filing gave.
+  - *T1*: the route is complete.
+  - *T2*: the statement is exact and its route is an outline, some of whose steps are taken by statement from OAI26lib.
+  - "Given (AC)": the route is complete given the named statement of 4.2.
+- **Where the characteristic and perfectness enter.**
+  - *Assumed.* Perfectness of k and a prime `ringChar k` are hypotheses of 2.2(i), 2.3, 3.2, 4.1, 4.2, 4.3(iii), 4.4 and 5.4. A prime characteristic p of K is assumed in 2.1, 2.4, 3.3 and 5.2, with p = char k in 5.2. Layer 1, 3.1, 3.4–3.6, 4.3(i)–(ii), 5.1 and 5.3 assume nothing on the characteristic.
+  - *Used.*
+    - Cartier coefficients exist only in characteristic p (2.1).
+    - A frame has n elements because, over the perfect k, a p-basis of K is a separating transcendence basis (DerivedDeRhamCohomology §0.28, added below).
+    - Denominators exist because k = k^p (2.2).
+    - Shifts are k-linear because k is perfect (3.2).
+    - Contraction is tested on an orthogonal p-basis through σ(a^p) = σ(a)^p (3.3).
+    - Log volume uses the derivations dual to a p-basis (2.4).
+    - The finite tests run the Cartier recurrence (4.1).
+    - Abhyankar valuations are those with an orthogonal p-basis over a perfect k (2.3).
+  - *Not used.* The refinement scheme itself (3.4–3.6, 5.1) uses no characteristic. It meets p only through the orthogonality test (4.4), the frames (2.2, 5.2) and the shift caps (4.1(ii)).
+  - *No dimension bound.* No section bounds the dimension. Four inductions are used: the rounds against the symbol height, bounded by n (3.5, 5.4); the rational rank (4.3); the chain length (3.6); and the words in a determinant expansion (5.2).
+- **Sections added to suppliers.** Three general statements this roadmap needs are new sections at the ends of layers of suppliers. They are stated in full under *Exact supplier contracts*:
+  - LocalFieldsRamificationPartII §5.7, *the graded ring of a valuation and Gauss valuations*, at the end of Layer 5;
+  - DerivedDeRhamCohomology §0.28, *p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases*, at the end of Layer 0;
+  - DefectOfValuedFields §8.5, *valuation p-bases of function fields over a perfect field*, at the end of Layer 8.
+
+  *Needs:* lines cite each as the supplier layer it ends, with the section's title.
+- **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0. Module paths are under lean/OAI, with these short names:
+  - S = AlgebraicGeometry/Resolution/Simultaneous;
+  - LV = RingTheory/LogValuation, FR = RingTheory/Frobenius and VF = RingTheory/ValueField.
+
+  The library is machine-written and unrefereed. It was read as text, and nothing in it was built. Its value field is its own fixed ultrapower of ℝ along `Filter.hyperfilter` on ℕ, which is Mathlib's ℝ* with the same order. Locators name a file and its declarations.
+
+## Layer 1: Log valuations with values in the hyperreals
+
+This layer fixes the values: log valuations, their graded rings, the realisation of valuation rings in ℝ*, the scales of ℝ*, piecewise-linear formulas, and ultralimits. Nothing in it uses the characteristic.
+
+### 1.1 Log valuations
+
+Let B be a commutative ring and Γ a linearly ordered abelian group. Log valuations are those of the Conventions.
+
+- The *value* of v at x is value_v(x) = v(x) if v(x) ≠ −∞, and 0 otherwise.
+- v is *trivial on* a subfield k ⊆ B when v(c) = 0 for every nonzero c ∈ k.
+- For a subset A ⊆ B, *v ≤ w on A* means v(x) ≤ w(x) for every x ∈ A.
+- For an order-preserving additive map φ : Γ → Δ, the composite φ∘v (with φ(−∞) = −∞) is a log valuation. It is a *coarsening* of v when φ is not injective.
+
+(OAI26lib, LV/Basic.lean: LogValuation, value, Trivial, map; LV/Subalgebra.lean: LeOn; LV/Residue.lean: ring.)
+
+Prove:
+
+- (a) On a field K, v(x) = −∞ only at x = 0, and O_v = {x : v(x) ≤ 0} is a valuation ring of K. Its maximal ideal is {v < 0}.
+- (b) Every valuation subring of K is O_v for some log valuation v, namely its own valuation in the log convention (Mathlib `ValuationSubring.valuation`).
+- (c) If v ≤ w on a k-subalgebra A of a field K, and v is trivial on k, then w is trivial on k.
+- (d) If A ⊆ K has fraction field K and v = w on A, then v = w on K.
+
+*Needs:* Mathlib `Valuation`, `ValuationSubring`, `ValuationSubring.valuation`, `IsFractionRing`.
+
+*API.*
+- value_v(xy) = value_v(x) + value_v(y) when v(x), v(y) ≠ −∞. On a field, value_v(x/y) = value_v(x) − value_v(y) for x, y ≠ 0.
+- value_{φ∘v}(x) = φ(value_v(x)).
+- v ≤ w on A is reflexive and transitive, and it passes to coarsenings: φ∘v ≤ φ∘w on A.
+- Integers have value ≤ 0: v(m·1) ≤ 0 for m ∈ ℤ.
+
+Route:
+
+1. *(a)* v(x) + v(x⁻¹) = v(1) = 0 for x ≠ 0, so v(x) ≠ −∞ and one of x, x⁻¹ lies in O_v.
+2. *(c)* For c ∈ k nonzero, 0 = v(c) ≤ w(c) and 0 = v(c⁻¹) ≤ w(c⁻¹) = −w(c).
+3. *(d)* v(a/b) = v(a) − v(b) for a, b ∈ A, b ≠ 0.
+
+**Checks.**
+
+- *The convention.* −ord_t on k(t) has value −1 at t and 0 at 1 + t, consistent with max(0, −1) = 0. The min-convention ord_t fails the axiom at (1, t − 1), as in the Conventions.
+- *Coarsening.* For the lexicographic valuation of k(s, t) with values (−1, 0) at s and (0, −1) at t in ℤ², the projection to the first coordinate is a coarsening. It is a log valuation whose valuation ring is the localisation of k(t)[s] at s, strictly larger than O_v, since 1/t lies in it and not in O_v.
+
+*Status (as filed):* definitions T1.
+
+### 1.2 The graded ring and Abhyankar valuations
+
+Let k be a field, B a commutative k-algebra and v a log valuation of B trivial on k. The graded ring gr_v B, the initial forms in_γ(x), the principal symbols sym(x) and the inequality trdeg_k gr_v B ≤ trdeg_k B are those of the section *the graded ring of a valuation and Gauss valuations* that this roadmap adds to LocalFieldsRamificationPartII, LocalFieldsRamificationPartII §5.7, in the log convention:
+
+- gr_v B = ⊕_γ {v ≤ γ}/{v < γ}, a graded k-algebra and a domain;
+- in_γ(x) is the class of x in degree γ, for v(x) ≤ γ;
+- sym(x) = in_{v(x)}(x), and sym(x) = 0 when v(x) = −∞.
+
+v is *Abhyankar* when trdeg_k gr_v B = trdeg_k B in ℕ ∪ {∞}. (OAI26lib, LV/AssociatedGraded.lean: AssociatedGraded, initialForm, principalSymbol; LV/Abhyankar.lean: IsAbhyankar, enatTrdeg_graded_le.)
+
+Prove, for a field K over k with n = trdeg(K/k) finite and a log valuation v of K trivial on k:
+
+- (a) v is Abhyankar exactly when the extension (K, O_v)/(k, trivial) is without transcendence defect (DefectOfValuedFields §8.1): rr(Γ_v) + trdeg_k(κ_v) = n.
+- (b) If v is Abhyankar and φ is an order-preserving additive map, then φ∘v is Abhyankar. If φ is injective on the value group of v, then v is Abhyankar exactly when φ∘v is.
+- (c) The valuation that is 0 on K^× is Abhyankar.
+
+*Needs:* §1.1; LocalFieldsRamificationPartII Layer 5 (its section on the graded ring of a valuation and Gauss valuations); DefectOfValuedFields §8.1; Mathlib `Algebra.trdeg`.
+
+*API.*
+- sym(xy) = sym(x)·sym(y).
+- sym(x + y) = sym(x) + sym(y) when v(x) = v(y) = v(x + y).
+- sym(x) = sym(y) for x, y ≠ 0 exactly when v(x − y) < v(x).
+
+Route:
+
+1. *(a)* Clause (c) of LocalFieldsRamificationPartII §5.7 gives trdeg_k gr_v K = rr(Γ_v) + trdeg_k κ_v.
+2. *(b)* Clause (d) there: coarsening does not lower trdeg_k gr, and the inequality of clause (b) caps it at n. An injective φ identifies the graded rings up to regrading.
+3. *(c)* gr_v K = K, in degree 0.
+
+**Checks.**
+
+- *A curve.* For K = k(t) and v = −ord_t, gr_v K = k[τ, τ⁻¹] with τ = sym(t) in degree −1. Its transcendence degree 1 equals trdeg(K/k), so v is Abhyankar.
+- *A valuation that is not Abhyankar.* Let K = k(s, t), and let φ = t + a₂t² + … ∈ k[[t]] be transcendental over k(t). Let v(f) = −ord_t f(φ, t). Then v has value group ℤ and residue field k, and gr_v K = k[τ, τ⁻¹]. Its transcendence degree is 1 < 2, so v is not Abhyankar.
+- *The trivial valuation* is Abhyankar, since gr_v K = K.
+
+*Status (as filed):* definitions T1, with the section added to LocalFieldsRamificationPartII.
+
+### 1.3 Infinitesimal realisation of valuation rings
+
+Prove:
+
+- (a) Every linearly ordered abelian group Γ of finite rational rank has an injective order-preserving additive map ψ : Γ → 𝕍 whose nonzero values are infinitesimal.
+- (b) *(as filed)* Let k ⊆ K be fields with n = trdeg(K/k) finite, and O ⊆ K a valuation ring containing k. There is a log valuation v : K → 𝕍, trivial on k, with O_v = O and all of whose values are infinitesimal.
+
+(OAI26lib, LV/Center.lean: exists_infinitesimal_of_subring, exists_infinitesimal_with_center; VF/Ultrapower.lean: UltrapowerSpec.)
+
+*Needs:* §1.1; LocalFieldsRamificationPartII §5.3 (the Abhyankar inequality); Mathlib `hahnEmbedding_isOrderedAddMonoid`, `FiniteArchimedeanClass`, `Hyperreal.epsilon`, `Hyperreal.archimedeanClassMk_epsilon_pos`.
+
+Route:
+
+1. *(a), finitely many classes.* Nonzero elements of Γ in distinct Archimedean classes are ℤ-linearly independent, because in a relation the term of the largest class dominates. So Γ has finitely many classes c₁ < ⋯ < c_s of nonzero elements, with s ≤ rr(Γ).
+2. *(a), the embedding.* Mathlib's Hahn embedding sends Γ injectively, additively and monotonically into lexicographic Hahn series with real coefficients on these classes. In Mathlib's order on classes a smaller class holds larger elements, so the coefficient at the least class leads. The map Σ_i a_i·t^{c_i} ↦ Σ_i a_i·ε^i into 𝕍 is additive and strictly monotone, because ε^{i+1}/ε^i = ε is infinitesimal. Its nonzero values are infinitesimal.
+3. *(b)* By LocalFieldsRamificationPartII §5.3 over the trivially valued k, the value group of O has rational rank ≤ n. Let v be the valuation of O in the log convention followed by ψ from (a). Then O_v = O. Moreover v is trivial on k, because k^× consists of units of O.
+
+The same embedding of the countable value group also follows from the ℵ₁-saturation of ℝ* (SaturationAndQuantifierElimination §0.4) and the completeness of the theory of divisible ordered abelian groups (SaturationAndQuantifierElimination §3.2). The Hahn route needs neither.
+
+**Checks.**
+
+- *A curve.* For K = k(t) and O = k[t]_(t), v = −ε·ord_t realises O. Its values are infinitesimal.
+- *Rank two needs two infinitesimal scales.* Take K = k(s, t) and the lexicographic valuation ring O with Krull values (1, 0) at s and (0, 1) at t.
+  - One realisation is v(s) = −ε and v(t) = −ε².
+  - Every s/t^m lies in O, and indeed v(s/t^m) = −ε + m·ε² < 0.
+  - No order embedding of lexicographic ℤ² lands in the Archimedean group ℝ·ε.
+- *The trivial ring.* For O = K, v = 0 on K^×. Its graded ring is K in degree 0, and v is Abhyankar (1.2(c)).
+
+*Status (as filed):* T1.
+
+### 1.4 Scales
+
+For R ∈ 𝕍 let:
+
+- O(R) = {x : |x| ≤ m·|R| for some m ∈ ℕ};
+- o(R) = {x : m·|x| < |R| for all m ∈ ℕ} ∪ {0}.
+
+Both are {0} for R = 0. For R ≠ 0 they are Mathlib's Archimedean closed ball `ArchimedeanClass.closedBall` over ℝ and open ball `ArchimedeanClass.ball` over ℝ at the class of R.
+
+- O(R) is an ℝ-subspace. Fix an ℝ-linear complement of O(R), and let α_R : 𝕍 → 𝕍 be the projection onto it along O(R).
+- For R ≠ 0, let s_R(x) be the standard part of (x − α_R(x))/R, which is a bounded element (Mathlib `ArchimedeanClass.stdPart`). Let s_0 = 0.
+- Put β_R(x) = α_R(x) + s_R(x)·R.
+
+(OAI26lib, VF/Scale.lean: BigO, SmallO, aboveScale (α_R), scaleCoefficient (s_R), atScale (β_R).)
+
+Prove:
+
+- (a) α_R and β_R are ℝ-linear, order-preserving and idempotent.
+- (b) α_R(x) = 0 iff x ∈ O(R), and β_R(x) = 0 iff x ∈ o(R).
+- (c) x − β_R(x) ∈ o(R), α_R∘β_R = α_R, and β_R(R) = R.
+- (d) For R > 0:
+  - α_R(x) ≤ α_R(y) iff x ≤ y + m·R for some m ∈ ℕ;
+  - β_R(x) < β_R(y) iff x + q·R < y for some rational q > 0.
+
+So α_R∘v is a coarsening of a log valuation v that forgets O(R), and β_R∘v one that forgets o(R).
+
+*Needs:* §1.1; Mathlib `ArchimedeanClass.closedBall`, `ArchimedeanClass.ball`, `ArchimedeanClass.stdPart`, `Submodule.exists_isCompl`.
+
+*API.*
+- β_R(q·R) = q·R for q ∈ ℝ, and α_R(R) = 0.
+- O(R) ⊇ o(R) are convex subgroups of 𝕍. The coarsenings α_R∘v and β_R∘v are, up to the chosen splittings, the coarsenings by these convex subgroups of LocalFieldsRamificationPartII §§5.1–5.2, with which they are compared. The splittings are this section's choice.
+
+Route:
+
+1. *Order of α_R.* O(R) is convex and closed under real multiples. If x ≥ 0 and α_R(x) < 0, then 0 ≤ x ≤ x − α_R(x) ∈ O(R). So x ∈ O(R) and α_R(x) = 0, a contradiction.
+2. *Order of β_R.* The same argument works with o(R), because x − β_R(x) ∈ o(R): s_R reads the real coefficient of x − α_R(x) at R.
+3. *(d), forward directions.* The comparisons follow from α_R(R) = 0, β_R(q·R) = q·R and monotonicity.
+4. *(d), the converse for β.* If α_R(x) < α_R(y), then y − x ∉ O(R) and y − x > 0, so x + R < y. Otherwise α_R(x) = α_R(y) and s_R(x) < s_R(y). Then y − x is (s_R(y) − s_R(x))·R plus an element of o(R), so any rational q with 0 < q < s_R(y) − s_R(x) has x + q·R < y.
+
+**Checks.**
+
+- *Values do not depend on the complement where they are determined.* At R = ε, β_ε(3ε + ε²) = 3ε and β_ε(ε²) = 0, whatever complement is chosen. Both arguments lie in O(ε), so α_ε vanishes on them, and s_ε reads 3 and 0.
+- *A scale below.* At R = ε², ε ∉ O(ε²). Since ε > 0, α_{ε²}(ε) > 0. Consistently with (d), there is no m with ε ≤ m·ε².
+- *Convexity carries the order.* A projection along a subspace that is not convex fails (a). Projecting along the line ℝ·(1 + ε) onto a complement containing ε sends 1 > 0 to −ε < 0.
+
+*Status (as filed):* T1.
+
+### 1.5 Piecewise-linear and common-maximum formulas
+
+Let X be a set, s ⊆ X, and P a set of functions X → 𝕍 (the *parameters*).
+
+- *PL functions.* The PL functions in P on s form the least set of functions X → 𝕍 with four properties. It contains 0 and P. It is closed under pointwise sums, maxima and rational multiples. It contains every g that agrees on s with one of its members. Each PL function uses finitely many members of P.
+- *Value functions.* On the set of log valuations K → 𝕍, P_K is the set of the maps v ↦ value_v(f), f ∈ K.
+- *Tropical bound pairs.* Fix also entry pairs (m_h, g_h)_{h ∈ H} of functions X → 𝕍. The tropical bound pairs on s form the least relation TB on pairs of functions X → 𝕍 with these properties:
+  - it contains (0, 0), (q, q) for q ∈ P, and every (m_h, g_h);
+  - it is closed under (f + h, f′ + h′) and (max(f, h), max(f′, h′)) from (f, f′) and (h, h′);
+  - it is closed under (r·f, r·f′) for rational r ≥ 0;
+  - it sends a coincident pair (f, f) to (−f, −f);
+  - it is closed under *weakening*: from (f, f′) it gives (h, h′) whenever h ≤ f and f′ ≤ h′ on s.
+- f has a *common-maximum formula* when TB(f, f).
+- For families m_x, g_x (x ∈ X) of log valuations of K and a subalgebra A, the *entries of (m, g) on A* are the pairs (x ↦ value_{m_x}(h), x ↦ value_{g_x}(h)), h ∈ A.
+
+(OAI26lib, S/PiecewiseLinear.lean: PiecewiseLinear; S/CommonMax.lean: TropicalBounds, CommonMax, rebase; S/FieldValues.lean: valuationFunctions, piecewiseLinear_of_valueOn, PiecewiseLinear.valuationFunctions_map.)
+
+Prove:
+
+- (a) Let c be PL in P_K on all log valuations K → 𝕍, and φ : 𝕍 → 𝕍 order-preserving and additive. Then c(φ∘v) = φ(c(v)).
+- (b) Let A ⊆ K have fraction field K, and let v_x be log valuations of K. If every x ↦ value_{v_x}(a), a ∈ A, is PL in P on s, then so is every x ↦ value_{v_x}(f), f ∈ K.
+- (c) PL functions in P are common-maximum formulas. Common-maximum formulas are closed under sums, maxima, minima and rational multiples.
+- (d) If m_h ≤ g_h on s for every entry, then f ≤ f′ on s for every tropical bound pair (f, f′).
+- (e) *Substitution.* Consider a tropical bound pair for parameters P′ and entries (m′_h, g′_h). It is a tropical bound pair for parameters P and entries (m_h, g_h), on the same s, as soon as two things hold for P and (m_h, g_h): every member of P′ has a common-maximum formula, and every (m′_h, g′_h) is a tropical bound pair.
+
+*Needs:* Mathlib `Hyperreal`, `Set.EqOn`.
+
+*API.*
+- *Induction.* A property of pairs that contains the generators and is closed under the five operations holds for every tropical bound pair.
+- Tropical bound pairs pass to subsets of s, to larger parameter sets and to pullbacks along maps Y → X.
+- Finite sums and finite nonempty maxima of tropical bound pairs are tropical bound pairs.
+
+Route:
+
+1. *(a)* By induction on the formula. φ is ℚ-linear, being additive on a ℚ-vector space, and order-preserving maps commute with max.
+2. *(b)* value_v(a/b) = value_v(a) − value_v(b) for a, b ≠ 0, and value_v(0) = 0.
+3. *(c)* By induction. Minima are −max(−f, −h). Negative rational multiples use negation.
+4. *(d)* Every operation preserves f ≤ f′. Negation is applied only to coincident pairs.
+5. *(e)* By induction on the given pair. The new generators are given as tropical bound pairs.
+
+**Checks.**
+
+- *Negation must be restricted to coincident pairs.* Allowing (f, f′) ↦ (−f, −f′) would contradict (d). With one entry (m, g), m < g on s, it gives (−m, −g), and −m > −g.
+- *Minimum.* min(f, h) = −max(−f, −h) has a common-maximum formula whenever f and h do.
+- *Transfer.* For φ = 2·id, the PL function v ↦ max(value_v(t), 0) satisfies c(2v) = 2c(v).
+
+*Status (as filed):* definitions T1; (a)–(e) T1, by induction on the formula.
+
+### 1.6 Ultralimits of log valuations
+
+Let K be a field over k that is essentially of finite type over k (Mathlib `Algebra.EssFiniteType`). Let I be a set, (v_i)_{i ∈ I} log valuations K → 𝕍 trivial on k, and U an ultrafilter on I.
+
+Prove: there is a log valuation w : K → 𝕍, trivial on k, with this property. For all a, b PL in P_K on all log valuations K → 𝕍, a(w) ≤ b(w) holds iff a(v_i) ≤ b(v_i) holds for U-almost all i. (OAI26lib, S/FieldValues.lean: exists_ultralimit.)
+
+*Needs:* §§1.1, 1.3, 1.5; Mathlib `Ultrafilter`, `Algebra.EssFiniteType`.
+
+Route:
+
+1. *The limit ring.* O = {x : x ∈ O_{v_i} for U-almost all i} is a valuation ring containing k: for each i, x or 1/x lies in O_{v_i}, and U is an ultrafilter. It is the limit along U of the O_{v_i} in the constructible topology of the valuation spectrum, whose compactness is AdicSpaces §1.2; here it is written directly, and AdicSpaces §1.2 is a comparison.
+2. *The limit valuation.* n is finite, as K is essentially of finite type. 1.3(b) gives w with O_w = O.
+3. *Almost all.* Say "F-almost all u" for "u = w, and u = v_i for U-almost all i". For every x, membership of x in O_u holds for F-almost all u, or fails for F-almost all u.
+4. *Representation.* By induction on the formula, every PL a has m·a(u) = value_u(x) for F-almost all u, with m ≥ 1 and x ≠ 0:
+   - the value of f ≠ 0: x = f and m = 1;
+   - the value of 0, and the function 0: x = 1 and m = 1;
+   - a sum, from (x, m) and (y, m′): x^{m′}·y^m and m·m′;
+   - a multiple by r/t: x^r and m·t;
+   - a maximum: by comparability, max(a, b) is a for F-almost all u, or b for F-almost all u.
+5. *Comparability.* If m·(a − b)(u) = value_u(x), then a(u) ≤ b(u) exactly when x ∈ O_u. So a ≤ b holds F-almost always or fails F-almost always, which is the claim.
+
+**Checks.**
+
+- *A principal ultrafilter.* At i₀, w = v_{i₀} satisfies the statement.
+- *One ring, many scales.* Take v_i = −(1/(i + 1))·ord_t on k(t) and U nonprincipal on ℕ. Every v_i has the ring k[t]_(t), so O_w = k[t]_(t) and w(t) < 0.
+  - The PL comparison value(t) ≤ 0 transfers.
+  - A comparison with a real constant, such as value(t) ≤ −1/2, is not PL in P_K and is not claimed to transfer.
+
+*Status (as filed):* T1; the transfer of PL comparisons is the collection's.
+
+### Examples
+
+The line k(t) with v = −ε·ord_t: Abhyankar (1.2), realised with infinitesimal values (1.3), β_ε fixing its values (1.4). The value function v ↦ value_v(t) is PL in P_K and has a common-maximum formula (1.5).
+
+### Dependencies
+
+1.1 needs Mathlib only. 1.2 needs 1.1, the section added to LocalFieldsRamificationPartII Layer 5, and DefectOfValuedFields §8.1. 1.3 needs 1.1 and LocalFieldsRamificationPartII §5.3. 1.4 needs 1.1 and Mathlib's Archimedean balls and standard part. 1.5 needs Mathlib only. 1.6 needs 1.1, 1.3 and 1.5.
+
+## Layer 2: p-bases, Cartier frames and log volume
+
+This layer states orthogonality of p-monomials, Cartier frames with denominators, the criterion for Abhyankar valuations, and the log-volume calculus that measures orthogonality.
+
+### 2.1 Cartier coefficients and orthogonal p-monomials
+
+Let p be a prime and B a commutative ring with p·1 = 0.
+
+- *p-bases.* A finite family x = (x_1, …, x_N) of B is a *p-basis* when every b ∈ B is Σ_e c_e^p·x^e for a unique family (c_e). Here e runs over the exponent vectors with 0 ≤ e_i < p, and x^e = ∏ x_i^{e_i} are the *p-monomials*. For a field this is DerivedDeRhamCohomology §0.23, Tau Ceti `TauCeti.IsPBasis`.
+- *Cartier coefficients.* The c_e = C_e(b) are the Cartier coefficients of b.
+- *Orthogonality.* For a log valuation v of B, x has *orthogonal p-monomials* for v when v(c_e^p·x^e) ≤ v(Σ_{e′} c_{e′}^p·x^{e′}) for every family (c_{e′}) and every e.
+
+For a p-basis x of a field K, orthogonality for v is the condition of a valuation p-basis for −v in the sense of the section *valuation p-bases of function fields over a perfect field* that this roadmap adds to DefectOfValuedFields, DefectOfValuedFields §8.5. In height one it is that of PadicDifferentialEquationsAndRigidCohomology §RD.0.48. For a family of nonzero elements it says that the p-monomials are valuation independent over K^p (DefectOfValuedFields §0.3). These three are comparisons; nothing in this section uses them. (OAI26lib, FR/PBasis.lean: IsPBasis, coeff; LV/OrthogonalPMonomials.lean: OrthogonalPMonomials, coeff, of_coeff.)
+
+Prove, for a finite p-basis x of a field K of characteristic p and a log valuation v of K with values in any Γ:
+
+- (a) Each C_e is additive, with C_e(a^p·f) = a·C_e(f), f = Σ_e C_e(f)^p·x^e, and C_e(x^{e′}) = 1 if e = e′ and 0 otherwise.
+- (b) x is orthogonal for v exactly when v(C_e(f)^p·x^e) ≤ v(f) for all f and e. Equivalently, v(f) = max_e (p·v(C_e(f)) + v(x^e)) for every f.
+- (c) If x is orthogonal for v, so is (a_1^p·x_1, …, a_N^p·x_N) for nonzero a_i ∈ K. So is x for φ∘v, for every order-preserving additive φ.
+
+*Needs:* DerivedDeRhamCohomology §0.23; Tau Ceti `TauCeti.IsPBasis`, `TauCeti.IsPBasis.fintypeBasis`.
+
+*API.*
+- C_e(c^p) = c when e = 0, and 0 otherwise.
+- The members of a p-basis are nonzero.
+
+Route:
+
+1. *(a)* This is uniqueness in the expansion, with injectivity of Frobenius on K.
+2. *(b)* Apply the definition to the family (C_e(f)).
+3. *(c)* The p-monomials of the new family are those of x multiplied by p-th powers, which the families (c_e) absorb. Monotone maps preserve the inequalities.
+
+**Checks.**
+
+- *The line.* For K = k(t) and x = (t), C_e(t^m) = t^{⌊m/p⌋} when e ≡ m mod p, and 0 otherwise.
+- *Orthogonal.* (t) is orthogonal for −ord_t and for the degree valuation −ord_{1/t}, because the values of the terms c_e^p·t^e lie in distinct classes mod p.
+- *Not orthogonal.* For g = −ord_{t−1}, the family c_0 = 1, c_1 = −1 gives g(1 − t) = −1 < 0 = g(1). So (t) is not orthogonal for g, while (t − 1) is.
+
+*Status (as filed):* definitions T1.
+
+### 2.2 Cartier frames and denominators
+
+Let k be a field with p = `ringChar k` prime, K a field over k, and A ⊆ K a k-subalgebra.
+
+- A *denominator* for (A, x), for a finite p-basis x of K, is d ∈ K with d·C_e(f) ∈ A for every f ∈ A and every e.
+- A *Cartier frame* F of A consists of:
+  - a p-basis x_1, …, x_n of K of length exactly n, with every x_i ∈ A (read n as 0 when trdeg(K/k) is infinite, so that the definition is total);
+  - a nonzero denominator d_F ∈ A for (A, x).
+- F is *orthogonal* for a log valuation g of K when its p-basis has orthogonal p-monomials for g.
+- F is *adapted* to a pair (m, g) of log valuations when it is orthogonal for g and m(d_F) = g(d_F).
+
+(OAI26lib, S/CartierFrame/Basic.lean: CartierFrame, Orthogonal, IsAdaptedPair; S/CartierFrame/Denominators.lean: IsDenominator, exists_denominator, isPSpanning_of_adjoin.)
+
+Prove:
+
+- (i) *(as filed)* Let k be perfect and A finitely generated with fraction field K. Every finite p-basis of K has a nonzero denominator in A.
+- (ii) A denominator stays a denominator after multiplication by an element of A.
+
+*Needs:* §2.1; Mathlib `PerfectField`, `IsFractionRing`, `Algebra.FiniteType`.
+
+Route:
+
+1. *(i)* Let a_1, …, a_r generate A over k. They p-span A over A^p, because k = k^p ⊆ A^p. So every f ∈ A is Σ_{e′} c_{e′}^p·a^{e′} with c_{e′} ∈ A and exponents below p.
+2. *(i), the denominator.* Take d ∈ A a common denominator of the finitely many C_e(a^{e′}) ∈ K = Frac A. Then d·C_e(f) = Σ c_{e′}·d·C_e(a^{e′}) ∈ A, by C_e(c^p·g) = c·C_e(g).
+3. *(ii)* a·d·C_e(f) ∈ A for a ∈ A.
+
+**Checks.**
+
+- *The line.* For A = k[t], (t) with d = 1 is a Cartier frame.
+- *A denominator is needed.* Take A = k[t², t³] and p = 3, with k perfect.
+  - (t²) is a p-basis of k(t), since 3 ∤ 2.
+  - C_0(t³) = t ∉ A, so 1 is not a denominator.
+  - t² is one. C_e(t^m) = t^j when m = 3j + 2e, and t²·t^j ∈ A for every j ≥ 0.
+- *Transcendence degree zero.* If n = 0 and A is finitely generated with fraction field K, then A = K, since a domain finite over k is a field. The empty family is a p-basis of the perfect field K, and (∅, 1) is a Cartier frame, orthogonal for every v.
+
+*Status (as filed):* definitions T1; (i) T1.
+
+### 2.3 Abhyankar valuations and orthogonal p-bases
+
+Let k be perfect of characteristic p > 0, and A ⊆ K finitely generated over k with fraction field K.
+
+Prove:
+
+- (ii′) Let v be a log valuation of K, trivial on k, with values in any linearly ordered abelian group. Then v is Abhyankar exactly when some finite p-basis of K has orthogonal p-monomials for v. In that case some such p-basis of length n lies in A.
+- (ii) *(as filed)* A log valuation v : K → 𝕍 trivial on k is Abhyankar iff some finite p-basis of K has orthogonal p-monomials for v. Then one of length n lies in A, and with a denominator from 2.2(i) it is the p-basis of a Cartier frame orthogonal for v.
+
+(ii) follows from (ii′) and 2.2(i). (OAI26lib, LV/OrthogonalPBasis.lean: OrthogonalPMonomials.isAbhyankar, IsAbhyankar.exists_orthogonal_pBasis.)
+
+*Needs:* §§1.2, 2.1, 2.2; DefectOfValuedFields Layer 8 (its section on valuation p-bases of function fields over a perfect field); DefectOfValuedFields §8.1.
+
+Route:
+
+1. *Translation.* "Abhyankar" is "without transcendence defect" (1.2(a)). "Orthogonal p-monomials for v" is "valuation p-basis for −v" (2.1).
+2. *The criterion.* Clause (b) of DefectOfValuedFields §8.5, for the valuation ring O_v ⊇ k, gives the equivalence and the length n.
+3. *In A.* Clause (c) there puts the basis in A, through 2.1(c).
+
+Only these clauses of that section are used.
+
+**Checks.**
+
+- *Orthogonal and Abhyankar.* On k(t), (t) is orthogonal for −ord_t, which is Abhyankar.
+- *Neither.* For the valuation v of 1.2, Checks, on k(s, t): v(s) = v(t) = −1, while v(s − t) = −ord_t(φ − t) ≤ −2. So (s, t) is not orthogonal. Since v is not Abhyankar, (ii) says that no p-basis of K is orthogonal for v.
+- *n = 0.* The empty p-basis is orthogonal for every v, and every v is Abhyankar, since gr_v K and K are algebraic over k.
+
+*Status (as filed):* T1 with the section added to DefectOfValuedFields.
+
+### 2.4 Log volume
+
+Let K be a field of characteristic p > 0, and x a p-basis of K of length N. Let ∂_1, …, ∂_N be the derivations of K with ∂_i(x_j) = δ_ij (Tau Ceti `TauCeti.IsPBasis.coordDerivation`), and v : K → Γ ∪ {−∞} a log valuation.
+
+- For a p-basis y of length N, J_x(y) = det(∂_j y_i) is nonzero, by the Jacobian criterion of DerivedDeRhamCohomology §0.28.
+- The *log-volume change* is λ_v(x, y) = v(J_x(y)) + Σ_i v(x_i) − Σ_i v(y_i).
+- x has *volume bound* b ∈ Γ when λ_v(x, y) ≤ b for every p-basis y of length N. Then b ≥ 0, since λ_v(x, x) = 0.
+
+(OAI26lib, S/CartierFrame/Jacobian.lean: logVolumeChange, LogVolumeBound, logVolumeBound_of_jacobianDet, cartierTerm_le, logVolumeBound_zero_iff; FR/Jacobian.lean.)
+
+Prove:
+
+- (o) λ_v(x, y) + λ_v(y, z) = λ_v(x, z) for p-bases x, y, z of length N.
+- (i) Let derivations D_1, …, D_N of K and c_j, w_i ∈ Γ satisfy three conditions:
+  - v(D_j f) + c_j ≤ v(f) for every f;
+  - v(x_i) ≤ w_i;
+  - v(det(D_j x_i)) ≥ Σ w_i − Σ c_j − b.
+
+  Then x has volume bound b.
+- (ii) If x has volume bound b, then v(C_e(f)^p·x^e) ≤ v(f) + N(p − 1)·b for all f and e.
+- (iii) x has volume bound 0 iff x has orthogonal p-monomials for v.
+
+*Needs:* §2.1; DerivedDeRhamCohomology Layer 0 (its section on p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases); Tau Ceti `TauCeti.IsPBasis.coordDerivation`, `TauCeti.IsPBasis.derivationEquiv`; Mathlib `Matrix.det`, `Derivation`.
+
+*API.*
+- ∂_i(x^e) = e_i·x^{e − 1_i}, and ∂_i vanishes on K^p.
+- ∂_i f = Σ_e e_i·C_e(f)^p·x^{e − 1_i}, so C_{e − 1_i}(∂_i f) = e_i·C_e(f).
+- Replacing x_i by f with ∂_i f ≠ 0 gives a p-basis y with J_x(y) = ∂_i f.
+
+Route:
+
+1. *(o)* The chain rule J_x(z) = J_x(y)·J_y(z), from D = Σ_k D(y_k)·∂^y_k for every derivation D (Tau Ceti `TauCeti.IsPBasis.derivationEquiv`).
+2. *(i)* For a p-basis y, D_j = Σ_k D_j(x_k)·∂_k, so det(D_j y_i) = J_x(y)·det(D_j x_k). Every term of det(D_j y_i) has value ≤ Σ v(y_i) − Σ c_j. Hence λ_v(x, y) ≤ Σ v(x_i) − Σ w_i + b ≤ b.
+3. *(ii), one coordinate.* If ∂_i f ≠ 0, replacing x_i by f gives v(∂_i f) + v(x_i) ≤ v(f) + b.
+4. *(ii), induction.* Let deg f be the largest |e| with C_e(f) ≠ 0, which is at most N(p − 1). By induction on it, v(C_e(f)^p·x^e) ≤ v(f) + deg(f)·b for every e.
+   - For e_i ≥ 1, C_{e−1_i}(∂_i f) = e_i·C_e(f) with e_i ∈ 𝔽_p^×, and ∂_i f has smaller degree.
+   - So C_e(f)^p·x^e = e_i^{−p}·C_{e−1_i}(∂_i f)^p·x^{e−1_i}·x_i has value ≤ v(∂_i f) + (deg(f) − 1)·b + v(x_i) ≤ v(f) + deg(f)·b.
+   - The term e = 0 is f minus the others.
+5. *(iii), ⇒.* This is (ii) for b = 0.
+6. *(iii), ⇐.* ∂_i f·x_i = Σ_e e_i·C_e(f)^p·x^e has value ≤ v(f) by orthogonality, and det(∂_j x_i) = 1. So (i) applies with D = ∂, c_j = w_j = v(x_j) and b = 0.
+
+**Checks.**
+
+- *Orthogonal, volume 0.* On k(t) with x = (t) and v = −ord_t: for y = (t + t^p), J_x(y) = 1 and λ_v(x, y) = 0 + (−1) − (−1) = 0.
+- *Not orthogonal.* For g = −ord_{t−1} and y = (t − 1): J_x(y) = 1 and λ_g(x, y) = 0 + 0 − (−1) = 1 > 0. So (t) has no volume bound 0 for g, in agreement with 2.1's Check.
+- *p-th powers cost nothing.* For y = (t^{p+1}), J_x(y) = t^p and λ_v(x, y) = v(t^p) + v(t) − v(t^{p+1}) = 0 for every v.
+
+*Status (as filed):* T1 with the section added to DerivedDeRhamCohomology. (ii) follows the induction on the degree, and the criterion (iii) is the collection's.
+
+### Examples
+
+On k(t) with v = −ord_t, the frame (t, 1) of k[t] is orthogonal, has volume bound 0, and witnesses that v is Abhyankar (2.1–2.4). On k[t², t³] with p = 3, the frame (t², t²) needs its denominator (2.2).
+
+### Dependencies
+
+2.1 needs DerivedDeRhamCohomology §0.23 and Tau Ceti's p-bases. 2.2 needs 2.1. 2.3 needs 1.2, 2.1, 2.2, the section added to DefectOfValuedFields Layer 8, and DefectOfValuedFields §8.1. 2.4 needs 2.1 and the section added to DerivedDeRhamCohomology Layer 0.
+
+## Layer 3: Formal motions, orbits and symbols
+
+This layer gives Hasse–Schmidt motions costs and studies the valuations they contract: shifts along a p-basis, orbit valuations as least contracted valuations, the symbol height they raise, and chains of valuations.
+
+### 3.1 Formal motions, contraction and cutoffs
+
+Let k be a field, K a field over k, and A ⊆ K a k-subalgebra.
+
+- *Formal motions.* A formal motion of A is a k-algebra map σ : K → K⟦T⟧, σ(f) = Σ_j σ_j(f)·T^j, with σ_0 = id and σ_j(A) ⊆ A for all j. It is an infinite-order Hasse–Schmidt derivation of K over k (JetSchemesAndArcSpaces §0.2) whose components preserve A. Its carrier is a Mathlib `AlgHom` over k from K to `PowerSeries` K, with constant coefficient the identity.
+- *Shifts.* For a family x of K, σ is a *shift of x_i by d* when σ(x_i) = x_i + d·T and σ(x_l) = x_l for l ≠ i.
+- *Algebraic motions.* σ is *algebraic* when K is algebraic over the k-subalgebra generated by the f with σ_j(f) = 0 for all large j.
+- *Contraction.* For a log valuation m : K → Γ ∪ {−∞} and a cost c ∈ Γ, σ *contracts m at c* when m(σ_j f) + j·c ≤ m(f) for all j and f.
+- *Cutoffs.* Let X be a set, s ⊆ X, m_x log valuations of K with values in Γ, c_x ∈ Γ (x ∈ X), and L ⊆ K. Then σ *has a cutoff on s at (m, c) for L* when the following holds. For every finite tuple f_1, …, f_r of A there is N such that, for every x ∈ s, every log valuation u with m_x ≤ u on A and u = m_x on L, and every j > N, there are b_0, …, b_N ∈ K with:
+  - u(b_t) + j·c_x ≤ t·c_x for every t;
+  - σ_j(f_l) = Σ_t b_t·σ_t(f_l) for every l.
+
+(OAI26lib, S/FormalMotion/Basic.lean: FormalMotion, taylor, IsShift, Contracts; S/FormalMotion/Cutoff.lean: IsAlgebraic, HasCutoff, HasCutoff.mono, HasCutoff.pullback; S/FormalMotion/FractionField.lean: contracts_of_frac.)
+
+Prove:
+
+- (a) σ_1 is a k-derivation of K. Each σ_j is k-linear and kills k for j > 0, with the Leibniz rule σ_j(fg) = Σ_{a+b=j} σ_a(f)·σ_b(g). If σ shifts x_i by d and x_i ∈ A, then d ∈ A.
+- (b) If σ contracts m at c, it contracts m at every c′ ≤ c, and it contracts φ∘m at φ(c) for every order-preserving additive φ.
+- (c) If A has fraction field K and m(σ_j a) + j·c ≤ m(a) for every a ∈ A and every j, then σ contracts m at c.
+- (d) Cutoffs pass to smaller costs, to larger L, to subsets of s, to pullbacks along maps Y → X, and to families μ_x with m_x ≤ μ_x on A and μ_x = m_x on L.
+
+*Needs:* §1.1; JetSchemesAndArcSpaces §0.2; Mathlib `PowerSeries`, `Derivation`.
+
+Route:
+
+1. *(a)* Compare coefficients in σ(fg) = σ(f)σ(g). Constants of k map to constants.
+2. *(b)* j·c′ ≤ j·c for j ≥ 0, and φ is monotone and additive.
+3. *(c)* Write f = a/b. Induct on j in σ_j(f)·b = σ_j(a) − Σ_{t<j} σ_t(f)·σ_{j−t}(b), using m(f) + m(b) = m(a).
+4. *(d)* The tests u of the smaller family are among those of the larger. The bound u(b_t) + j·c ≤ t·c gets weaker as c decreases, since t ≤ j.
+
+**Checks.**
+
+- *The Taylor shift.* On k(t) with m = −ord_t, the shift f(t) ↦ f(t + T) has σ_1(t) = 1. It contracts m exactly at the costs c ≤ −1, since m(σ_1 t) + c = c must be ≤ m(t) = −1.
+- *A polynomial motion has a cutoff.* If σ_j(f_l) = 0 for all j > N₀ and all l, then N = N₀ and b = 0 work, since u(0) = −∞.
+- *No condition on the empty set.* Every motion has a cutoff on s = ∅.
+
+*Status (as filed):* definitions T1.
+
+### 3.2 Shifts along a p-basis
+
+Let K have characteristic p and x be a finite p-basis of K. Let k be perfect.
+
+Prove:
+
+- (i) If every x_i ∈ A and d ∈ A is a denominator for (A, x), then each x_i has a shift by d^{2p} that is a formal motion of A. Here A is any k-subalgebra of K.
+- (ii) If A is finitely generated over k with fraction field K, then for any finite p-basis x, each x_i has a shift by some d ≠ 0 that is a formal motion of A.
+- (iii) If A is finitely generated over k with fraction field K, every formal motion σ of A with σ_j(x_i) = 0 for all i and all large j is algebraic. In particular the shifts of (i) and (ii) are algebraic.
+
+(OAI26lib, S/FormalMotion/Rescaling.lean: exists_rescaling, exists_shift_of_denominator, exists_shift, isAlgebraic_of_cutoff; S/CartierFrame/Contraction.lean: shift, isShift.)
+
+*Needs:* §§2.1, 2.2, 3.1; DerivedDeRhamCohomology Layer 0 (its section on p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases).
+
+Route (outline, along OAI26lib):
+
+1. *The lift.* Clause (b) of DerivedDeRhamCohomology §0.28 gives a unique k-algebra map τ : K → K⟦T⟧ with constant term the identity, τ(x_i) = x_i + T and τ(x_l) = x_l for l ≠ i.
+2. *Rescaling.* Replacing T by q·T keeps a shift, now by q. In S/FormalMotion/Rescaling.lean, exists_rescaling, taken by statement, gives a scaling q = (b·d²)^p that makes every coefficient map A into A. Here d is a denominator, and b^{p−1} clears the coefficients of τ on the p-monomials in x.
+3. *The two cases.* For x in A one may take b = 1 and q = d^{2p}. This case uses neither finite generation nor the fraction field. In general 2.2(i) gives the denominator.
+4. *(iii)* x is a transcendence basis of K over k (clause (c) of DerivedDeRhamCohomology §0.28). So K is algebraic over the k-algebra generated by the x_i, which σ kills in large orders.
+
+**Checks.**
+
+- *The line.* For K = k(t), A = k[t] and x = (t), d = 1 is a denominator. The Taylor shift f(t) ↦ f(t + T) is a shift of t by 1 that preserves k[t], and it is algebraic.
+- *The rescaling is needed.* Take A = k[t², t³], p = 3 and x = (t²), with the denominator d = t² of 2.2, Checks.
+  - The lift τ with τ(t²) = t² + T has τ(t) = t·(1 + T/t²)^{1/2} = t − T/t + T²/t³ − … in characteristic 3.
+  - So τ(t³) = τ(t)³ = t³ − T³/t³ + …, and τ_3(t³) = −t^{−3} ∉ A: τ is not a formal motion of A.
+  - After rescaling by q = d^{2p} = t^{12}, the coefficient q³·τ_3(t³) = −t^{33} lies in A, as (i) asserts for every coefficient.
+
+*Status (as filed):* T2 (the rescaling, S/FormalMotion/Rescaling.lean, exists_rescaling, taken by statement).
+
+### 3.3 Contraction of shifts and volume bounds
+
+Let K have characteristic p, x a p-basis of K of length N, and m a log valuation of K with values in Γ.
+
+Prove:
+
+- (ii) If x has orthogonal p-monomials for m, and σ is a shift of x_i by d with m(d) + c ≤ m(x_i), then σ contracts m at c.
+- (iii) Let σ_i be shifts of x_i by d_i contracting m at c_i, with m(x_i) ≤ m(d_i) + c_i + b for every i. Then x has volume bound N·b.
+
+(OAI26lib, S/CartierFrame/Contraction.lean: contracts_shift_of_orthogonalPMonomials, logVolumeBound_of_shift.)
+
+*Needs:* §§2.1, 2.4, 3.1.
+
+Route:
+
+1. *(ii), Frobenius.* Write f = Σ_e a_e^p·x^e. In characteristic p, σ(a^p) = σ(a)^p, so σ_j(a^p·x^e) = Σ_{pr+t=j} σ_r(a)^p·σ_t(x^e).
+2. *(ii), the monomials.* By Leibniz and m(d) + c ≤ m(x_i), m(σ_t(x^e)) + t·c ≤ m(x^e). Integers have value ≤ 0.
+3. *(ii), induction.* By strong induction on j, m(σ_r(a)) + r·c ≤ m(a); here r ≥ 1 forces r < j. So every term of σ_j(f) has m + j·c ≤ m(a_e^p·x^e) ≤ m(f), by orthogonality.
+4. *(iii)* Apply 2.4(i) with D_i = (σ_i)_1. Then D_i(x_l) = δ_il·d_i, m(D_i f) + c_i ≤ m(f), det(D_j x_i) = ∏ d_i and w_i = m(x_i).
+
+**Checks.**
+
+- *Two costs on the line.* On k(t) with m = −ord_t and x = (t):
+  - the shift by 1 contracts m at −1 = m(t) − m(1);
+  - the shift by t (f(t) ↦ f(t + t·T)) contracts m at 0 = m(t) − m(t).
+
+  On f = t² the second has σ_1(t²) = 2t² and σ_2(t²) = t², and both satisfy m(σ_j f) + 0 ≤ m(f) = −2.
+- *Orthogonality is needed in (ii).* For g = −ord_{t−1} and the shift of t by 1, g(1) + c ≤ g(t) = 0 allows c = 0. But σ_1(t − 1) = 1 has g(1) + 0 = 0 > −1 = g(t − 1), so σ does not contract g at 0.
+
+*Status (as filed):* T1.
+
+### 3.4 Words and orbit valuations
+
+Fix formal motions σ_i (i ∈ ι) of A, a log valuation m : K → Γ ∪ {−∞} and costs c_i ∈ Γ.
+
+- *Words.* A word w is a finite sequence of pairs (i, j) with j ≥ 1. σ_w is the composite of the σ_{i,j}, the rightmost acting first. Its cost is Σ j·c_i and its degree Σ j. The *weighted value* of f along w is m(σ_w f) + cost(w).
+- *Orbit valuations.* μ is an *orbit valuation* of (σ, m, c) when, for every f ∈ A, μ(f) is the maximum of the weighted values of f over all words, and some word attains it.
+- *Uniform orbits.* Let X be a set, s ⊆ X, and m_x, c_x, μ_x given for x ∈ X. Then (σ, m, c, μ) is a *uniform orbit on s* when two conditions hold:
+  - for x ∈ s and f ∈ A, every weighted value of f at (m_x, c_x) is ≤ μ_x(f);
+  - for every f ∈ A there is N such that, for every x ∈ s, some word of degree ≤ N attains μ_x(f).
+
+(OAI26lib, S/FormalMotion/Word.lean: weightedValue, cost, degree; S/FormalMotion/Orbit.lean: IsOrbit, orbit, IsOrbit.least, IsOrbit.unique, isOrbit_orbit; S/FormalMotion/OrbitFamily.lean: OrbitOn, orbitOn_of_cutoff, tropicalBounds.)
+
+Prove:
+
+- (a) If every σ_i contracts m at c_i, every weighted value of f is ≤ m(f).
+- (i) Let μ be an orbit valuation.
+  - m ≤ μ on A.
+  - μ ≤ g on A for every log valuation g with m ≤ g on A that every σ_i contracts at c_i.
+  - If A has fraction field K, every σ_i contracts μ at c_i, and μ is unique.
+- (ii) Let A have fraction field K. If for every f ∈ A the maximum of the weighted values is attained, an orbit valuation exists.
+- (iii) Let ι be finite and A have fraction field K. Suppose that for every f ∈ A there is N with this property: for every x ∈ s and every word w, some word of degree ≤ N has weighted value of f at (m_x, c_x) at least that of w. Then the orbit valuations μ_x of (σ, m_x, c_x) form a uniform orbit on s.
+- (iv) Let ι be finite and Γ = 𝕍. Let (σ, m, c, μ) be a uniform orbit on s, and g_x log valuations of K such that, for x ∈ s, every σ_i contracts g_x at c_{x,i}. Suppose every x ↦ c_{x,i} is a common-maximum formula on s, with parameters P and the entries of (m, g) on A (1.5). Then for every f ∈ A, the pair (x ↦ value_{μ_x}(f), x ↦ value_{g_x}(f)) is a tropical bound pair for the same data.
+
+*Needs:* §§1.5, 3.1.
+
+Route:
+
+1. *(i), the inequalities.* The empty word gives m ≤ μ. Each weighted value at m is at most the one at g, since σ_w f ∈ A, and that is ≤ g(f) by (a).
+2. *(i), contraction.* For f ∈ A and a word w, a word u attaining μ(σ_w f) gives the word uw, of weighted value μ(σ_w f) + cost(w) ≤ μ(f). So the σ_i contract μ on A, hence on K = Frac A (3.1(c)).
+3. *(i), uniqueness.* Values on A determine a log valuation of Frac A.
+4. *(ii), the valuation axioms* (outline, along OAI26lib). Let M(f) be the maximum. M(f + h) ≤ max(M(f), M(h)) is immediate, and M(fh) = M(f) + M(h) holds by a Gauss-type argument (S/FormalMotion/Orbit.lean, taken by statement).
+   - For a window W, a list of letters, and a cap r, call f *low* if every word whose letters occur in order in W has weighted value < r at f.
+   - For f with all weighted values ≤ r and h with all ≤ t, fh is low at r + t in W exactly when f is low at r or h is low at t. This is an induction on W: at a new letter, take the least orders at which f and h fail, and look at the Leibniz sum of their total order.
+   - Hence the weighted values of fh are ≤ M(f) + M(h), and this bound is attained.
+   - M(f) = −∞ only for f = 0, and M(1) = 0, since nonempty words kill constants. A log valuation of A extends to K.
+5. *(iii)* For each x, (ii) applies: there are finitely many words of degree ≤ N, as ι is finite. The same N serves every x.
+6. *(iv)* For f ≠ 0, the finitely many words w of degree ≤ N with σ_w f ≠ 0 cover. value_{μ_x}(f) is the largest value_{m_x}(σ_w f) + cost_x(w).
+   - Each of these is an entry (σ_w f ∈ A) plus a common-maximum formula.
+   - Its g-side value_{g_x}(σ_w f) + cost_x(w) is ≤ value_{g_x}(f), by (a).
+   - Weakening and maxima give the tropical bound pair. For f = 0, take the entry of 0.
+
+**Checks.**
+
+- *An orbit computed by hand.* Let K = k(t), A = k[t], σ the Taylor shift f(t) ↦ f(t + T), m = −ord_t and a cost c. Then σ_j is the j-th Hasse derivative.
+  - The orbit valuation is the Gauss valuation μ(Σ a_i t^i) = max{i·max(c, −1) : a_i ≠ 0}.
+  - For c ≥ −1, the word of order i* attains it, where i* is the exponent realising the maximum: σ_{i*}(f) has constant term a_{i*} ≠ 0.
+  - For c < −1, the empty word attains it, since −i + j·(1 + c) ≤ −i.
+- *The orbit is larger than m.* With c = 0 and f = t + t², μ(f) = 0, attained by the one-letter word of order 1 (σ_1 f = 1 + 2t), while m(f) = −1.
+- *No letters.* For ι empty, μ = m is the orbit valuation.
+
+*Status (as filed):* definitions T1; (ii) T2 (S/FormalMotion/Orbit.lean, the multiplicativity of the maximum, taken by statement); (i), (iii), (iv) T1 from (ii).
+
+### 3.5 The symbol height
+
+Let v : K → Γ ∪ {−∞} be a log valuation trivial on k, and M ⊆ K. The *symbol height* h_v(M) is the transcendence degree over k of the k-subalgebra of gr_v K generated by the principal symbols of the elements of M, in ℕ ∪ {∞}. (OAI26lib, S/SymbolHeight.lean: symbolHeight, symbolHeight_le, symbolHeight_mono, symbolHeight_add_one_le.)
+
+Prove:
+
+- (i) h_v is monotone in M, and h_v(M) ≤ n.
+- (ii) Let M ⊆ N ⊆ K and σ a formal motion of A contracting v at c. Let C > c satisfy v(σ_j f) + j·C ≤ v(f) for all f ∈ M and all j. Suppose some f ∈ N, f ≠ 0, and some j > 0 have v(f) ≤ v(σ_j f) + j·c. Then h_v(M) + 1 ≤ h_v(N).
+
+*Needs:* §§1.2, 3.1; LocalFieldsRamificationPartII Layer 5 (its section on the graded ring of a valuation and Gauss valuations).
+
+Route:
+
+1. *(i)* A k-subalgebra of gr_v K has trdeg ≤ trdeg_k gr_v K ≤ n (1.2).
+2. *(ii), the graded motion.* By contraction, in_γ(y) ↦ Σ_j in_{γ − jc}(σ_j y)·T^j, for v(y) ≤ γ, is a well-defined ring map σ̄ : gr_v K → gr_v K⟦T⟧. It has constant term the identity and is constant on k. It is additive since v(σ_j y) ≤ γ − j·c, and multiplicative by Leibniz.
+3. *(ii), fixed symbols.* σ̄ fixes sym(y), y ≠ 0, iff v(σ_j y) + j·c < v(y) for all j > 0. So it fixes the symbols of M, as c < C, and hence the algebra B they generate. It moves sym(f), which lies in the algebra D generated by the symbols of N.
+4. *(ii), transcendence.* Suppose D were algebraic over B. Then so would be z = sym(f) and the nonzero z′ = σ̄(z) − z in the domain gr_v K⟦T⟧, since σ̄ and the constants agree on B. A minimal relation of z′ over B has a nonzero constant coefficient b ∈ B, which is a multiple of z′ and so has constant term 0: a contradiction.
+
+**Checks.**
+
+- *M = ∅.* h_v(∅) = 0.
+- *The line.* For K = k(t), v = −ord_t and the Taylor shift at c = −1: M = ∅ ⊆ N = {t}, f = t and j = 1 give v(t) = −1 ≤ v(1) + (−1). The conclusion 1 ≤ h_v({t}) = 1 holds, since sym(t) is transcendental.
+
+*Status (as filed):* T1, with the section added to LocalFieldsRamificationPartII.
+
+### 3.6 Chains of valuations and agreement on symbols
+
+Prove:
+
+- (i) Let F be a field, S an F-algebra, and ν_0 ≤ ν_1 ≤ … ≤ ν_r log valuations of S, compared pointwise. Let t_i ∈ S satisfy ν_i(t_i) < ν_{i+1}(t_i) = ν_r(t_i) for each i < r. Let ψ : S → R be an F-algebra map with ν_r(t) = −∞ whenever ψ(t) = 0. Then r ≤ trdeg_F R.
+- (ii) Let B be a commutative k-algebra that is the total ring of fractions of a k-subalgebra S, and v, u log valuations of B, trivial on k, with v ≤ u on S. Let x_1, …, x_r ∈ S satisfy three conditions:
+  - v(x_i) = u(x_i);
+  - their v-symbols are algebraically independent over k;
+  - trdeg_k gr_u B ≤ r.
+
+  Then v = u.
+
+(OAI26lib, LV/Chain.lean: chain_length_le_trdeg; LV/AbhyankarExtension.lean: eq_of_independent_symbols_on.)
+
+*Needs:* §1.2; LocalFieldsRamificationPartII Layer 5 (its section on the graded ring of a valuation and Gauss valuations); Mathlib `AlgebraicIndependent`, `Algebra.trdeg`, `IsFractionRing`.
+
+Route:
+
+1. *(i), the polynomial maps.* Build F-algebra maps P_i = F[X_1, …, X_i] → S, X_l ↦ t_l, with ν_i = ν_r on the image, and with ν_r(Q(t)) = −∞ only for Q = 0. On F, ν_0 ≤ ν_r forces equality: apply it to a and 1/a.
+2. *(i), the step.* Write Q ∈ P_{i+1} by Horner's scheme as Q = X_{i+1}·Q′ + a, with Q′ ∈ P_{i+1} of smaller degree in X_{i+1} and a ∈ P_i. Put t = t_i and b = Q′(t), and identify a with its image. If ν_i(t) < ν_{i+1}(t) and ν_i(a) = ν_{i+1}(a), then ν_{i+1}(t·b + a) = max(ν_{i+1}(t) + ν_{i+1}(b), ν_{i+1}(a)); in a tie, ν_i(t·b) < ν_i(a) = ν_{i+1}(a). The same holds at ν_r.
+3. *(i), conclusion.* So ψ is injective on P_r, and trdeg_F R ≥ r.
+4. *(ii), the graded map.* As v ≤ u on S, the identity induces a graded k-algebra map gr_u S → gr_v S, from {u ≤ γ}/{u < γ} to {v ≤ γ}/{v < γ}. It sends the u-symbols of the x_i to their v-symbols.
+5. *(ii), injectivity.* Those are independent, so the u-symbols are independent and, as r ≥ trdeg, a transcendence basis of the domain gr_u S ⊆ gr_u B. A k-algebra map of a domain that sends a transcendence basis to independent elements is injective: a nonzero kernel element has a minimal relation over the basis with nonzero constant term.
+6. *(ii), conclusion.* Injectivity says u = v on S, hence on B.
+
+**Checks.**
+
+- *One step.* On S = k[t], let ν_0 = 0 on k[t] ∖ 0 and ν_1 = deg, with t_0 = t. With ψ the identity, r = 1 ≤ trdeg = 1.
+- *The kernel hypothesis is needed.* For ψ : k[t] → k evaluation at 0, ψ(t) = 0 but ν_1(t) = 1 ≠ −∞. And indeed r = 1 > 0 = trdeg_k k.
+- *Agreement on the line.* Take v = −ord_t on S = k[t] and x = (t). Every u ≥ v on S with u(t) = −1 equals v, since u(Σ a_i t^i) ≤ max_i(−i) = v(f). Here trdeg gr_u ≤ 1 holds automatically.
+
+*Status (as filed):* T1, with the section added to LocalFieldsRamificationPartII.
+
+### Examples
+
+On k(t) with m = −ord_t and the Taylor shift at cost c, the orbit valuation is the Gauss valuation of weight max(c, −1) (3.4), the shift contracts it at c (3.1, 3.3), and the symbol height of {t} is 1 (3.5).
+
+### Dependencies
+
+3.1 needs 1.1 and JetSchemesAndArcSpaces §0.2. 3.2 needs 2.1, 2.2, 3.1 and the section added to DerivedDeRhamCohomology Layer 0. 3.3 needs 2.1, 2.4 and 3.1. 3.4 needs 1.5 and 3.1. 3.5 needs 1.2, 3.1 and the section added to LocalFieldsRamificationPartII Layer 5. 3.6 needs 1.2 and that section.
+
+## Layer 4: The finite orthogonality test
+
+This layer defines capped motions, states the named statement, derives "contracted by every capped motion ⇒ Abhyankar" from it by induction on the rational rank, and proves the finite orthogonality test by an ultralimit argument.
+
+### 4.1 Capped motions and finite tests
+
+Let k and K lie in one universe, A ⊆ K be a k-subalgebra, and M ⊆ K.
+
+A *capped motion for M* is a formal motion σ of A together with a *cost function* c from the log valuations K → 𝕍 to 𝕍. The cost function is PL in P_K on all log valuations (1.5). Three conditions hold:
+
+- σ is algebraic;
+- σ has a cutoff on {v trivial on k} at (v ↦ v, c) for L = K (3.1). With L = K, the u there is v itself;
+- v(σ_j f) + j·c(v) ≤ v(f) for every v trivial on k, every f ∈ M and every j.
+
+(OAI26lib, S/CappedMotion/Basic.lean: CappedMotion, CappedMotion.cost_map.)
+
+Prove, for k perfect of characteristic p > 0, A finitely generated with fraction field K, M finite, v : K → 𝕍 trivial on k, and y a finite p-basis of K of length N:
+
+- (o) The cost of a capped motion satisfies c(φ∘v) = φ(c(v)) for every order-preserving additive φ : 𝕍 → 𝕍.
+- (i) Let B ≥ 0 satisfy v(C_e(f)^p·y^e) ≤ v(f) + B for all f and e. There are a finite H ⊆ K and J : ℕ → ℕ with the following property. Let σ be a formal motion of A, D ∈ ℕ and c ∈ 𝕍, such that:
+  - σ_j(f) ≠ 0 for some f ∈ K and some j > 0;
+  - σ_j(y_i) = 0 for every i and every j > D;
+  - v(σ_j f) + j·c ≤ v(f) for f ∈ H and j ≤ J(D);
+  - v(σ_j f) + j·c + B ≤ v(f) for f ∈ H and D < j ≤ J(D).
+
+  Then σ is the motion of a capped motion for M whose cost at v is ≥ c.
+- (ii) If y has orthogonal p-monomials for v, each y_i has a capped motion for M that is a shift of y_i by some d ≠ 0 with v(y_i) − v(d) ≤ cost(v).
+
+(OAI26lib, S/CappedMotion/FiniteTests.lean: exists_of_finite_tests; S/CappedMotion/Abhyankar.lean: exists_shift_of_orthogonal.)
+
+*Needs:* §§1.5, 2.1, 2.2, 3.1, 3.2, 3.3; LocalFieldsRamificationPartII Layer 5 (its section on the graded ring of a valuation and Gauss valuations); DerivedDeRhamCohomology Layer 0 (its section on p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases); Mathlib `IsNoetherianRing`, `Algebra.FiniteType.isNoetherianRing`.
+
+Route:
+
+1. *(o)* This is 1.5(a).
+2. *(i), the stable subspace* (outline, along OAI26lib). Let a ∈ A be a denominator for (A, y) that clears finitely many given elements (2.2). Filter a^{−2}·A by degree in generators. The C_e take degree m to degree at most m/p plus a constant. Level 0 is a finite-dimensional k-subspace W ⊆ K containing M, generators of A, the y_i and the y^e, and stable under every C_e (S/CartierFrame/Filtration.lean, S/DegreeFiltration.lean; taken by statement).
+3. *(i), an adapted basis.* There is a finite E ⊆ W such that every f ∈ W is a k-combination of the g ∈ E with v(g) ≤ v(f). Take a k-basis of W compatible with the flag of the subspaces {v ≤ γ} ∩ W; this uses that v is trivial on k (LV/AdaptedBasis.lean).
+4. *(i), the seed.* H = M ∪ {generators} ∪ {y_i} ∪ {y^e} ∪ E generates A. It is closed under the Cartier recurrence with loss ≤ B at v: every f ∈ H is a k-combination of terms g^p·y^e, g ∈ H, of value ≤ v(f) + B. Expand each C_e(f) ∈ W in E and take p-th powers. Put J(D) = p·D + D·N·(p − 1).
+5. *(i), the cost.* Take the finitely many normalised coefficients b·σ_j(f)/f, for 0 < j ≤ J(D), f ∈ H and b in a finite set of ratios of value ≤ B, with b = 1 unless j > D.
+   - One of them is nonzero: a formal motion with some σ_j(f) ≠ 0, j > 0, has σ_j(y_i) ≠ 0 for some i and some 0 < j ≤ D (S/FormalMotion/Rescaling.lean).
+   - Let R ⊆ K[X] be the k-algebra generated by the monomials (b·σ_j(f)/f)·X^j. By the Cartier recurrence, every (σ_j(f)/f)·X^j, f ∈ H, lies in R.
+   - The cost of u is the largest t for which the Gauss valuation of u with weight t on X (clause (e) of LocalFieldsRamificationPartII §5.7) is ≤ 0 on the generators of R. This is a minimum of rational multiples of values, hence PL.
+6. *(i), the three conditions.*
+   - The cutoff comes from R being Noetherian.
+   - The bound on the marks is the same inequality on (σ_j(f)/f)·X^j, f ∈ M.
+   - The tests say that t = c satisfies it at v, so cost(v) ≥ c.
+   - σ is algebraic, being polynomial on y, a separating transcendence basis (clause (c) of DerivedDeRhamCohomology §0.28; 3.2(iii)).
+7. *(ii)* 3.2(ii) gives a shift σ of y_i by d ≠ 0. By 3.3(ii) it contracts v at v(y_i) − v(d). Moreover σ_1(y_i) = d, and σ_j(y_l) = 0 for j > 1. Part (i) applies with B = 0 (orthogonality, 2.1(b)) and D = 1, the tests holding by contraction.
+
+**Checks.**
+
+- *The cost of a shift on the line.* On k(t), with v = −ord_t, y = (t) and A = k[t], the Taylor shift satisfies the tests at c = −1 = v(t) − v(1). (ii) produces a capped motion with cost(v) ≥ −1.
+- *The bound on the marks.* With M = {t} and the shift of t by t (f(t) ↦ f(t + t·T)), v(σ_1 t) + c ≤ v(t) reads −1 + c ≤ −1. So no cost above 0 is allowed at v.
+
+*Status (as filed):* definition T1; (i) T2 (the seed, the recurrence and the cutoff, S/CappedMotion/FiniteTests.lean, taken by statement); (ii) T1 from (i).
+
+### 4.2 Abhyankar equality from the coarsening: the named statement
+
+For a perfect field k of characteristic p > 0, the statement **(AC)_k** is the following. Let K be a field over k in the universe of k, and A ⊆ K finitely generated over k with fraction field K. Let M ⊆ K be finite. Let v : K → 𝕍 be a log valuation trivial on k that every capped motion for M (4.1) contracts at its cost. Let R ∈ 𝕍, R > 0, satisfy β_R(value_v(f)) = value_v(f) for every f ∈ K, so that no value of v has a part in o(R) (1.4). Suppose α_R∘v is Abhyankar. Then v is Abhyankar.
+
+(AC)_k is a proposition defined here and never asserted. Every theorem that uses it says "given (AC)". (OAI26lib, S/CappedMotion/Abhyankar.lean: isAbhyankar_of_coarsening, a closed term of the library at that declaration, in the import closure of its affine resolution theorem.)
+
+*Needs:* §§1.2, 1.4, 4.1.
+
+The library's own route, for orientation only:
+
+- Were v not Abhyankar, a statement of the library's approximation part gives a p-basis orthogonal for α_R∘v. For any finite tests, it also gives a motion passing them that does not contract v.
+- The shift caps of 4.1(ii) for α_R∘v bound the Cartier loss of v by a multiple of R.
+- After a rescaling into A, 4.1(i) makes that motion a capped motion, which contracts v: a contradiction.
+
+ResolutionInPositiveCharacteristicPartIV and its successors hold the route.
+
+**Checks.**
+
+- *Rank one at the scale R.* Suppose all values of v lie in O(R) and are fixed by β_R, so that they are real multiples of R. Then α_R∘v is trivial on K, hence Abhyankar (1.2(c)). In this case (AC)_k says that such a v, contracted by every capped motion for M, is Abhyankar.
+- *The contraction hypothesis carries the content.* Without it the statement is false. The valuation v of 1.2, Checks, rescaled by ε, has values in ℤ·ε, fixed by β_ε, and α_ε∘v is trivial. Yet v is not Abhyankar.
+
+*Status (as filed):* a named statement, proved in the collection's formal development at the declaration above. It is stated again in ResolutionInPositiveCharacteristicPartIV, where its route begins; the later parts of the family complete it.
+
+### 4.3 Abhyankar from contraction
+
+Prove:
+
+- (i) Let v : K → 𝕍 be a log valuation of finite rational rank that is not trivial on K. There is R > 0 such that β_R is injective on the value group of v and α_R∘β_R∘v has smaller rational rank.
+- (ii) Let k ⊆ K with n finite, and let Π be a property of log valuations K → 𝕍 with Π(v) ⇒ Π(φ∘v) for every order-preserving additive φ : 𝕍 → 𝕍. Suppose v is Abhyankar whenever four conditions hold: v is trivial on k, Π(v), β_R fixes every value of v for some R > 0, and α_R∘v is Abhyankar. Then every v trivial on k with Π(v) is Abhyankar.
+- (iii) *Given (AC).* Let k be perfect of characteristic p > 0, A ⊆ K finitely generated over k with fraction field K, and M ⊆ K finite. Assume (AC)_k. Then every log valuation v : K → 𝕍 trivial on k that every capped motion for M contracts at its cost is Abhyankar.
+
+(OAI26lib, LV/FiniteRankInduction.lean: exists_last_scale, isAbhyankar_of_trivial, isAbhyankar_last_induction; S/CappedMotion/Orthogonality.lean.)
+
+*Needs:* §§1.2, 1.4, 1.5, 3.1, 4.1, 4.2.
+
+Route:
+
+1. *(i), the scale.* In the ℚ-span W of the value group, which is finite-dimensional, choose x ≠ 0 minimising dim(W ∩ O(x)). Put R = |x|.
+2. *(i), injectivity.* If β_R(a) = β_R(b) for values a ≠ b, then y = a − b ∈ o(R). So W ∩ O(y) ⊆ W ∩ O(x) with equal dimension, hence equal, while x ∈ O(x) ∖ O(y): impossible.
+3. *(i), the drop.* α_R(x) = 0 with x ≠ 0, and α_R∘β_R = α_R. So the image of W loses dimension. The underlying facts, that finite rational rank gives finite height and that coarsening by a nonzero convex subgroup lowers the rational rank, are LocalUniformization §0.2, with which this step is compared.
+4. *(ii), the base case.* Induct on the rational rank, which is finite: it is ≤ trdeg_k gr_v K ≤ n. If v is trivial on K, it is Abhyankar (1.2(c)).
+5. *(ii), the step.* Otherwise take R from (i), and put v′ = β_R∘v.
+   - v′ has Π, and v is Abhyankar iff v′ is (1.2(b): β_R is injective on values).
+   - α_R∘v′ = α_R∘β_R∘v has Π and smaller rank, hence is Abhyankar.
+   - β_R fixes the values of v′, by idempotence.
+   - The hypothesis gives v′ Abhyankar.
+6. *(iii)* Π(v) = "every capped motion for M contracts v at its cost" passes to φ∘v, since cost(φ∘v) = φ(cost(v)) (4.1(o)) and by 3.1(b). The hypothesis of (ii) is (AC)_k. n is finite because A is finitely generated.
+
+**Checks.**
+
+- *Rank two.* For v(s) = −ε and v(t) = −ε² on k(s, t), W = ℚ·ε + ℚ·ε². W ∩ O(ε²) = ℚ·ε² has dimension 1, and W ∩ O(ε) = W has dimension 2, so R = ε². β_{ε²} is injective on ℤ·ε + ℤ·ε², and α_{ε²}∘v has values in ℤ·α_{ε²}(ε), of rank 1.
+- *Π cannot be dropped.* For Π ≡ true the hypothesis of (ii) fails, by the second Check of 4.2.
+
+*Status (as filed):* (i), (ii) T1; (iii) T1 given (AC).
+
+### 4.4 The finite orthogonality test
+
+*Given (AC).* Let k be perfect of characteristic p > 0, A ⊆ K finitely generated over k with fraction field K, and M ⊆ K finite. Assume (AC)_k.
+
+Prove: there are a finite set S of capped motions for M and a finite set Z of Cartier frames of A with this property. Every log valuation v : K → 𝕍 trivial on k that every member of S contracts at its cost has a frame in Z orthogonal for v. (OAI26lib, S/CappedMotion/Orthogonality.lean: exists_finite_orthogonality_test.)
+
+*Needs:* §§1.5, 1.6, 2.2, 2.3, 2.4, 3.3, 4.1, 4.3.
+
+Route:
+
+1. *(a), the limit.* Let U be an ultrafilter on a set I and v_i log valuations trivial on k. Suppose each capped motion for M contracts v_i at its cost for U-almost all i. Take w from 1.6.
+2. *(a), the limit is contracted.* Every capped motion contracts w. Where σ_j f ≠ 0, value(σ_j f) + j·c(·) ≤ value(f) compares PL functions, and it holds U-almost always.
+3. *(a), a frame.* By 4.3(iii), w is Abhyankar. 2.3(ii) gives a p-basis x of length n in A, orthogonal for w, and a frame F = (x, d).
+4. *(a), the caps.* By 4.1(ii), each x_i has a cap c_i that shifts x_i by some d_i ≠ 0 with value_w(x_i) − value_w(d_i) ≤ c_i(w). This is a PL comparison, so it holds for U-almost all v_i. So does the contraction of v_i by the n caps c_i.
+5. *(a), transfer.* For such i, 3.3(iii) with b = 0 and 2.4(iii) make F orthogonal for v_i.
+6. *(b), compactness.* Suppose the statement failed. Then each pair J = (S_J, Z_J) of finite sets would have a v_J trivial on k, contracted by all of S_J, with no frame of Z_J orthogonal for it.
+   - Order the pairs by inclusion, and take an ultrafilter U containing every {J′ : J′ ≥ J}.
+   - Each capped motion lies in S_J for U-almost all J, so (a) gives F orthogonal for U-almost all v_J.
+   - F ∈ Z_J for U-almost all J, so one J has both: a contradiction.
+
+**Checks.**
+
+- *n = 0.* S = ∅ and Z = {(∅, 1)} (2.2, Checks).
+- *The test must exclude valuations.* Let k be infinite and A = k[t].
+  - A p-basis (y) of k(t) is orthogonal for −ord_{t−a} exactly when ord_{t−a}(y) is prime to p: the residue field k is perfect, so the p-monomials must have values in distinct classes mod p.
+  - A fixed y has that property at finitely many a only. So no finite Z serves all the valuations −ord_{t−a}, a ∈ k.
+  - Hence, for every M, the finite S of the statement fails to contract −ord_{t−a} for all but finitely many a. For instance, the Taylor shift contracts −ord_{t−a} only at costs ≤ −1, and a cap whose cost function is v ↦ v(t) − v(1) charges cost 0 at every a ≠ 0.
+
+*Status (as filed):* T1 given (AC).
+
+### Examples
+
+On k(t) with v = −ord_t, the shift of t by 1 is a capped motion for M = {t} (4.1). v is Abhyankar, rank one at the scale R = 1 (4.2–4.3), and (t, 1) is the orthogonal frame (4.4).
+
+### Dependencies
+
+4.1 needs 1.5, 2.1, 2.2, 3.1–3.3, the section added to LocalFieldsRamificationPartII Layer 5 and the section added to DerivedDeRhamCohomology Layer 0. 4.2 needs 1.2, 1.4 and 4.1. 4.3 needs 1.2, 1.4, 1.5, 3.1, 4.1 and 4.2. 4.4 needs 1.5, 1.6, 2.2–2.4, 3.3, 4.1 and 4.3.
+
+## Layer 5: Simultaneous refinement
+
+This layer makes the orbits of finitely many motions uniform over an arbitrary family, carries orthogonal frames back along them, and assembles the refinement theorem by rounds bounded by the symbol height.
+
+### 5.1 Uniform cutoff and adjusted costs
+
+Let A be finitely generated over k with fraction field K, and ι finite. Let σ_i (i ∈ ι) be algebraic formal motions of A, and X a set, with k, K, ι and X in one universe. Let m_x be log valuations of K, c_{x,i} costs, and L ⊆ A finite.
+
+For M ⊆ K and D ∈ ℕ, (σ, m_x, c_x) *respects (M, D)* when every word of degree ≤ D has weighted value ≤ m_x(f) on every f ∈ M.
+
+(OAI26lib, S/OrbitCutoff/Stabilization.lean: uniform_cutoff; S/OrbitCutoff/Tensor.lean; S/Costs.lean: AdjustedCosts, exists_adjustedCosts.)
+
+Prove:
+
+- (i) *(values in any linearly ordered abelian group.)* Suppose each σ_i has a cutoff on s ⊆ X at (m, c_{·,i}) for L. There are a finite M with L ⊆ M ⊆ A and D ∈ ℕ with this property. On t = {x ∈ s : (σ, m_x, c_x) respects (M, D)}, some μ_x form a uniform orbit (σ, m, c, μ) with μ_x = m_x on M.
+- (ii) *(values in 𝕍.)* Let ι′ ⊆ ι be the *new* letters. Suppose every old letter contracts every m_x at its cost, and every σ_i has a cutoff on X at (m, c_{·,i}) for L. There are costs d_{x,i} ≤ c_{x,i}, equal for old letters, log valuations μ_x, and a finite N with L ⊆ N ⊆ A, with four properties:
+  - *uniformity:* (σ, m, d, μ) is a uniform orbit on X, and μ_x = m_x on L;
+  - *progress:* let x ∈ X and u be a log valuation with μ_x ≤ u on A, u = μ_x on N, and every σ_i contracting u at d_{x,i}. Then either d_x = c_x, or some new i has d_{x,i} < c_{x,i} together with some f ∈ N, f ≠ 0, and j > 0 with u(f) ≤ u(σ_{i,j} f) + j·d_{x,i};
+  - *formulas:* let g_x be log valuations with g_x = μ_x on N and every σ_i contracting g_x at d_{x,i}, and P a set of parameters. If every x ↦ c_{x,i} is a common-maximum formula on X with parameters P and the entries of (m, g) on A, then so is every x ↦ d_{x,i}.
+
+*Needs:* §§1.5, 3.1, 3.4, 3.6; Mathlib `TensorProduct`, `Algebra.FiniteType`.
+
+Route:
+
+1. *(i), windows* (outline, along OAI26lib). A window is a list of letter slots. On K ⊗_k A, for each window, a valuation computes the largest weighted value of the words fitting it. The cutoffs make it attained in bounded degree.
+2. *(i), shortening and realisation.* On a sum of r simple tensors, words of length ≤ r dominate, by Leibniz shortening. The coefficients of the words fitting a window vanish on the kernel of a K-algebra map from K ⊗_k A to an algebra of transcendence degree at most the length of the window, because the letters are algebraic. (S/OrbitCutoff/Window.lean, Shortening.lean and WindowRealization.lean, taken by statement.)
+3. *(i), stabilisation.* Among windows of length ≤ H, with H > trdeg_K(K ⊗_k A), take a longest one whose valuation ends a chain of persistent strict increases of window valuations, as long as the window.
+   - It has length < H, by 3.6(i) with ψ the identity.
+   - A slot added to it cannot shrink the common kernel of its coefficients, since shortening would give a further persistent increase. So it cannot raise its valuation, by 3.6(i) with ψ the map above.
+   - A window stable under adding a slot bounds all words.
+4. *(i), conclusion.* Each step holds for all x ∈ s that pass finitely many tests, a filter on X, and finitely many steps are used. This yields (M, D), and 3.4(iii) gives the orbit.
+5. *(ii), discounts.* Apply (i) to s′ = {(x, t) : t ≥ 0} with costs c_{x,i} − t on the new letters; cutoffs pass to smaller costs. At x, let t(x) be the largest of 0 and the *bids*. A bid is (value_{m_x}(σ_w f) + cost_x(w) − value_{m_x}(f)) divided by the degree of w in new letters, for f ∈ M and words w of degree ≤ D that contain a new letter and have σ_w f ≠ 0. There are finitely many.
+6. *(ii), the data.* At discount t(x) every test holds; words of old letters pass by contraction. Put:
+   - d_{x,i} = c_{x,i} − t(x) for new i;
+   - μ_x the orbit of (i) at (x, t(x));
+   - N = {σ_w f : f ∈ M, degree w ≤ D}, which contains M ⊇ L.
+7. *(ii), progress.* If t(x) > 0, a bid is tight. Its word has weighted value m_x(f) at (m_x, d_x), hence ≥ u(f) at u, because m_x ≤ μ_x ≤ u on A and u = m_x on M. Contraction makes this an equality. Then every letter of the word, a new one among them, has equality at positive order on a nonzero coefficient σ_{w′} f, where w′ is a suffix of w; that coefficient lies in N.
+8. *(ii), formulas.* Each bid has a tropical bound pair with the same expression in g: an entry plus common-maximum costs, minus value(f), on which m and g agree, over an integer. That expression is ≤ t(x) by contraction, and t is the largest of 0 and the bids. So t and d = c − t are common-maximum formulas.
+
+**Checks.**
+
+- *No letters.* For ι = ∅, μ = m, M = L and D = 0 satisfy (i).
+- *No new letters.* If ι′ = ∅, every letter contracts every m_x. Then μ_x = m_x is its own orbit (3.4(a)), d = c, and progress holds by its first alternative.
+
+*Status (as filed):* (i) T2 (windows, shortening and realisation, taken by statement); (ii) T1 from (i).
+
+### 5.2 Frames carried back along uniform orbits
+
+Let p = `ringChar k` be prime, ι finite, and (σ, m, c, μ) a uniform orbit on s (3.4). Let g_x be log valuations, for x ∈ s, with μ_x ≤ g_x on A and every σ_i contracting g_x at c_{x,i}.
+
+Prove: if a finite set of Cartier frames of A contains, for each x ∈ s, one adapted to (μ_x, g_x), then a finite set of Cartier frames of A contains, for each x ∈ s, one adapted to (m_x, g_x). (OAI26lib, S/CartierFrame/OrbitTransfer.lean: exists_finite_adaptedPairs_of_orbitOn.)
+
+*Needs:* §§2.1, 2.2, 2.4, 3.1, 3.4.
+
+Route (outline, along OAI26lib):
+
+1. *The determinant.* Fix F = (x, d) adapted to (μ, g). The derivations δ_j = d^p·∂_j preserve A, and det(δ_j x_i) = d^{p·n}. Orthogonality gives g(∂_j f) + g(x_j) ≤ g(f) (2.4). So this determinant attains its bound at g, and also at μ, since μ(d) = g(d).
+2. *Words.* The values μ(d) and μ(det) are attained from m by words of degree at most the uniform bounds.
+3. *Expansion.* A Taylor coefficient of a determinant expands with rows moved by Taylor coefficients of the motions and columns by derivations conjugated through them, and some term attains the bound (S/CartierFrame/OrbitTransfer.lean, taken by statement).
+4. *Induction along the word.* It reaches the empty word. There, a tuple y whose Jacobian determinant attains the bound at m is a p-basis orthogonal for g (2.4(i), (iii)).
+5. *The denominator.* Let e be a conductor for p-th roots with m(e) = g(e), obtained from the word on d. Then e·det^{n(p−1)} is a denominator in A with the same value at m and g.
+6. *Finiteness.* Finitely many words of bounded degree give finitely many frames, for all x at once.
+
+**Checks.**
+
+- *The trivial orbit.* For ι = ∅, μ = m, and the conclusion is the hypothesis.
+- *n = 0.* Every frame is (∅, d). The frame (∅, 1) is adapted to every pair, as m(1) = g(1) = 0.
+
+*Status (as filed):* T2 (the conjugated derivations and the expansion of the determinant, S/CartierFrame/OrbitTransfer.lean, taken by statement).
+
+### 5.3 Extension data and refinements
+
+Let k, K, ι and X be in one universe, A ⊆ K a k-subalgebra, ι and X sets.
+
+- *Extension data.* These are log valuations v_x : K → 𝕍 trivial on k (x ∈ X), a finite set M ⊆ A of *marks*, formal motions σ_i of A (i ∈ ι) and costs c_{x,i} ∈ 𝕍. Every σ_i contracts every v_x at c_{x,i}, is algebraic, and has a cutoff on X at (v, c_{·,i}) for M (3.1).
+- *Refinements.* Log valuations g_x : K → 𝕍 (x ∈ X) *refine* the data when:
+  - v_x ≤ g_x on A and v_x = g_x on M;
+  - every σ_i contracts g_x at c_{x,i};
+  - for every f ∈ A, the function x ↦ value_{g_x}(f) has a common-maximum formula on X (1.5), with parameters the functions x ↦ c_{x,i} (i ∈ ι) and the entries of (v, g) on A.
+
+(OAI26lib, S/Extension.lean: ExtensionData, Refines.)
+
+Prove:
+
+- (a) The data refine themselves (g = v).
+- (b) Refinements are trivial on k.
+- (c) *Composition.* Let q = (μ, N, σ′, d) be extension data with letters ι′ ⊇ ι, the old letters unchanged, d_{x,i} = c_{x,i} for i ∈ ι, N ⊇ M, v_x ≤ μ_x on A and v_x = μ_x on M. Let g refine q. Suppose that every x ↦ d_{x,i} (i ∈ ι′) has a common-maximum formula, and every entry pair of (μ, g) on A is a tropical bound pair, with parameters the x ↦ c_{x,i} (i ∈ ι) and the entries of (v, g) on A. Then g refines the given data.
+
+*Needs:* §§1.1, 1.5, 3.1.
+
+Route:
+
+1. *(a)* (x ↦ value_{v_x}(f), x ↦ value_{v_x}(f)) is an entry pair of (v, v), so it is a tropical bound pair whose two members coincide.
+2. *(b)* 1.1(c).
+3. *(c)* v_x ≤ μ_x ≤ g_x on A, and v_x = μ_x = g_x on M ⊆ N. The letters of ι contract g_x at d_{x,i} = c_{x,i}. The formulas of g over q become formulas over the given data by substitution, 1.5(e).
+
+**Checks.**
+
+- *X empty.* Every family refines the data, vacuously.
+
+*Status (as filed):* definitions T1.
+
+### 5.4 Simultaneous refinement
+
+*Given (AC).* Let k be a perfect field of characteristic p > 0 and K a field over k, essentially of finite type over k. Let A ⊆ K be a finitely generated k-algebra with fraction field K, ι finite and X any set, all in one universe. Assume (AC)_k, and let extension data (v, M, σ, c) be given (5.3).
+
+Prove: there are log valuations g_x refining the data and a finite set Z of Cartier frames of A such that, for every x, some F ∈ Z is adapted to (v_x, g_x). That is, F is orthogonal for g_x and v_x(d_F) = g_x(d_F).
+
+This is the statement that ResolutionInPositiveCharacteristicPartII takes as the first of its two named inputs. There, the valuations are m(x), the marks L, the costs c(x, i) and the value field 𝕍. Its tropical bound pairs and common-maximum formulas are those of 1.5. (OAI26lib, S/Extension.lean: refinement_step, exists_refinement.)
+
+*Needs:* §§1.5, 2.2, 3.1, 3.4, 3.5, 4.1, 4.4, 5.1, 5.2, 5.3.
+
+Route:
+
+1. *One round, the new letters.* 4.4 for M gives S and Z. Choose L finite with M ∪ {d_F : F ∈ Z} ⊆ L ⊆ A such that every cost of S is PL in the values on L (1.5(b)). The letters are ι ⊔ S, with costs c_{x,i} on ι and c(v_x) on S.
+2. *One round, cutoffs.* The S-letters have cutoffs on X at these costs for L. A test u ≥ v_x on A with u = v_x on L is trivial on k (1.1(c)). So the cap's cutoff at u applies, and its cost at u equals its cost at v_x.
+3. *One round, the new data.* 5.1(ii) with S new gives d, μ and N. The data q = (μ_x, N, ι ⊔ S, d) are extension data: the orbit is contracted (3.4(i)), and cutoffs pass to μ_x (3.1(d)).
+4. *One round, refinement.* Let g refine q. Then g refines the given data:
+   - v_x ≤ μ_x ≤ g_x on A, and v_x = μ_x = g_x on L ⊇ M;
+   - d = c on ι;
+   - the S-costs are common-maximum formulas in (v, g), being PL in values on L, where v_x = g_x; d is one too, by 5.1(ii);
+   - substitution (5.3(c)) with the tropical bound pairs of 3.4(iv) gives formulas over the given data.
+5. *One round, the dichotomy.* For each x, one of two things holds.
+   - d_x = c_x on S. Then every member of S contracts g_x at its cost, since cost(g_x) = cost(v_x). Some F ∈ Z is orthogonal for g_x, and adapted to (μ_x, g_x), as d_F ∈ L ⊆ N.
+   - Some cap s ∈ S has d_{x,s} < cost_s(g_x) and contracts g_x at d_{x,s}. It bounds the marks M at its cost (4.1), and it has equality at positive order on a nonzero f ∈ N. So 3.5(ii) gives h_{g_x}(M) + 1 ≤ h_{g_x}(N).
+6. *Induction on r.* Any data have a refining g and a finite Z such that, for each x, h_{g_x}(M) + r ≤ n or some F ∈ Z is adapted to (v_x, g_x).
+   - For r = 0, take g = v and Z = ∅ (3.5(i)).
+   - Step: the round gives q and Z, the induction for q gives g and W, and g refines the data.
+   - For each x, either the heights add up, h(M) + 1 + r ≤ h(N) + r ≤ n, or a frame of Z ∪ W is adapted to (μ_x, g_x).
+   - In the second case, 5.2 carries the frames of Z ∪ W to a finite set adapted to (v_x, g_x). Its hypotheses are the uniform orbit (σ, v, d, μ) of 5.1(ii), μ_x ≤ g_x on A, and the letters contracting g_x at d.
+7. *Conclusion.* n is finite, and r = n + 1 excludes the first alternative.
+
+**Checks.**
+
+- *X empty.* Nothing is to be refined, and Z = ∅.
+- *n = 0.* g = v and Z = {(∅, 1)} (2.2, Checks).
+- *An assumed hypothesis.* "K essentially of finite type over k" follows from the others: K is a localisation of the finitely generated A. "K of characteristic p" follows from k ⊆ K.
+
+*Status (as filed):* T1 from the statements of 3.4, 4.1, 5.1 and 5.2, given (AC).
+
+### Examples
+
+For the line, A = k[t], with one valuation v = −ord_t, no motions and M = {t}: g = v refines, and Z = {(t, 1)} (5.3–5.4).
+
+### Dependencies
+
+5.1 needs 1.5, 3.1, 3.4 and 3.6. 5.2 needs 2.1, 2.2, 2.4, 3.1 and 3.4. 5.3 needs 1.1, 1.5 and 3.1. 5.4 needs 1.5, 2.2, 3.1, 3.4, 3.5, 4.1, 4.4, 5.1, 5.2 and 5.3.
+
+## Downstream consumers
+
+- **ResolutionInPositiveCharacteristicPartII** takes 5.4 as the first of its two named inputs for the graded affine statement of ResolutionInPositiveCharacteristic. Its filing states special cases of seven statements here, the cases its own argument uses:
+  - 3.2 (a shift exists and is algebraic);
+  - 3.3(ii) (shifts contract);
+  - 3.4(i)–(iii) (orbit valuations and uniform orbits);
+  - 3.3(iii) with 2.4(iii) (contracting shifts give orthogonal frames);
+  - 3.6(ii) (agreement on independent symbols);
+  - 5.2 (frames carried back along orbits);
+  - 3.4(iv) (tropical bounds for orbits).
+
+  Their routes and statuses are those given here. Its vocabulary of log valuations, Cartier frames, tropical bound pairs, formal motions and extension data is that of Layers 1–3 and 5.3.
+- **ResolutionInPositiveCharacteristicPartIV** states the named statement (AC)_k of 4.2 again and begins its route, which the later parts of the family complete. It uses the value field and log valuations (1.1), the scales (1.4), Cartier frames (2.2) and capped motions (4.1).
+- **ResolutionInPositiveCharacteristicPartV**, which proves the second named input of ResolutionInPositiveCharacteristicPartII, states Cartier frames (2.2) and common-maximum formulas (1.5) for its own use. The two statements are of the same objects.
+- **DivisorClassesOnSurfacesOverFiniteFields** is reached through ResolutionInPositiveCharacteristicPartII and ResolutionInPositiveCharacteristic, as in the Summary.
+
+## Scope and ownership
+
+This roadmap owns:
+
+- the scales α_R and β_R of ℝ*, piecewise-linear and common-maximum formulas, and ultralimits of log valuations with transfer of PL comparisons (Layer 1);
+- the realisation of valuation rings by infinitesimal hyperreal values (1.3);
+- Cartier coefficients and frames with denominators, the criterion "Abhyankar ⇔ orthogonal p-basis", and the log-volume calculus (Layer 2);
+- formal motions with costs, contraction, cutoffs and algebraicity; shifts along a p-basis; words, orbit valuations and uniform orbits; the symbol height; chains of valuations and agreement on symbols (Layer 3);
+- capped motions, the named statement (AC)_k, the rank induction and the finite orthogonality test (Layer 4);
+- uniform cutoffs, adjusted costs, frames carried back along orbits, extension data and the simultaneous refinement theorem given (AC) (Layer 5).
+
+Log valuations, Cartier frames, tropical bound pairs, formal motions and extension data are also the vocabulary of ResolutionInPositiveCharacteristicPartII, a consumer, and they are stated once, here.
+
+Elsewhere:
+
+- *The route of (AC)_k*, and any unconditional form of 4.3(iii), 4.4 or 5.4, belong to ResolutionInPositiveCharacteristicPartIV and the later parts of the family.
+- *ResolutionInPositiveCharacteristicPartII* owns weights, marked algebras, valuation families, ideal values and the deduction of the graded affine statement. *ResolutionInPositiveCharacteristic* owns that statement and the log resolution statement.
+- *The expansion lemmas* of the library's Cartier frames, and the Cartier filtration beyond the stable subspace used inside 4.1(i), belong to ResolutionInPositiveCharacteristicPartV.
+- *The finite-test corollaries* of LV/AbhyankarExtension.lean that no step here uses are not planned.
+- *p-bases of fields* belong to DerivedDeRhamCohomology §0.23 and Tau Ceti. *Jacobians, Hasse–Schmidt lifts and transcendence bases* belong to the section DerivedDeRhamCohomology §0.28 added below.
+- *The graded ring of a valuation and Gauss valuations* belong to the section LocalFieldsRamificationPartII §5.7 added below. *The Abhyankar inequality* is LocalFieldsRamificationPartII §5.3.
+- *Function fields without transcendence defect* belong to DefectOfValuedFields §8.1. *Valuation p-bases of function fields* belong to the section DefectOfValuedFields §8.5 added below.
+- *Hasse–Schmidt derivations* belong to JetSchemesAndArcSpaces §0.2.
+- *Hyperreals, Archimedean classes, standard parts and the Hahn embedding* are Mathlib's.
+- *Compared, not used:*
+  - coarsenings by convex subgroups (LocalFieldsRamificationPartII §§5.1–5.2), in 1.4;
+  - ℵ₁-saturation and divisible ordered abelian groups (SaturationAndQuantifierElimination §§0.4, 3.2), a second route to 1.3(a);
+  - compactness of valuation spectra (AdicSpaces §1.2), in 1.6;
+  - valuation bases (DefectOfValuedFields §0.3) and valuation p-bases in height one (PadicDifferentialEquationsAndRigidCohomology §RD.0.48), in 2.1;
+  - height and rational rank (LocalUniformization §0.2), in 4.3.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- *The value field.* `Hyperreal`, `Hyperreal.epsilon`, `Hyperreal.archimedeanClassMk_epsilon_pos`, `Filter.hyperfilter`, `Ultrafilter`.
+- *Archimedean classes.* `ArchimedeanClass.closedBall`, `ArchimedeanClass.ball`, `ArchimedeanClass.stdPart`, `FiniteArchimedeanClass`, `hahnEmbedding_isOrderedAddMonoid`, `Submodule.exists_isCompl`.
+- *Valuations.* `Valuation`, `ValuationSubring`, `ValuationSubring.valuation`.
+- *Fields and algebras.* `PerfectField`, `Algebra.trdeg`, `AlgebraicIndependent`, `IsTranscendenceBasis`, `Algebra.FiniteType`, `Algebra.FiniteType.isNoetherianRing`, `Algebra.EssFiniteType`, `IsFractionRing`, `IsNoetherianRing`, `TensorProduct`.
+- *Series and derivations.* `PowerSeries`, `Derivation`, `Matrix.det`.
+- *Functions.* `Set.EqOn`.
+
+### From Tau Ceti
+
+- `TauCeti.IsPBasis` and `TauCeti.IsPBasis.fintypeBasis`: p-bases of fields and the basis of K over K^p they give, which defines the Cartier coefficients (2.1).
+- `TauCeti.IsPBasis.coordDerivation` and `TauCeti.IsPBasis.derivationEquiv`: the derivations dual to a p-basis, and the evaluation isomorphism of derivations (2.4).
+- `TauCeti.isPBasis_iff_linearIndependent_and_span_D`: a family is a p-basis exactly when its differentials form a basis. It is used in the section added to DerivedDeRhamCohomology.
+
+### From TauCetiRoadmap.LocalFieldsRamificationPartII
+
+- §5.3: the Abhyankar inequality rr(Γ_L/Γ_K) + trdeg(κ_L/κ_K) ≤ trdeg(L/K), used over a trivially valued base field (1.3).
+- **Addition: §5.7, the graded ring of a valuation and Gauss valuations.** This is a new section at the end of Layer 5 (composition and finite height), after §5.4 and the sub-sections 5.5 and 5.6 of Layer 5.
+
+  Let k be a field, B a commutative k-algebra and v a valuation of B with values in a linearly ordered abelian group Γ, trivial on k. Write it in the log convention v(x + y) ≤ max(v(x), v(y)), v(xy) = v(x) + v(y), v(0) = −∞; the additive convention is −v. Define gr_v B = ⊕_{γ ∈ Γ} {v ≤ γ}/{v < γ}, the initial forms in_γ(x) for v(x) ≤ γ, and the principal symbols sym(x) = in_{v(x)}(x), with sym(x) = 0 when v(x) = −∞.
+
+  Prove:
+
+  - (a) gr_v B is a graded k-algebra and a domain. Its nonzero homogeneous elements are the symbols of the x with v(x) ≠ −∞, and sym(xy) = sym(x)·sym(y).
+  - (b) If sym(x_1), …, sym(x_r) are algebraically independent over k, so are x_1, …, x_r. Hence trdeg_k gr_v B ≤ trdeg_k B, in ℕ ∪ {∞}.
+  - (c) For a field K over k, trdeg_k gr_v K = rr(Γ_v) + trdeg_k κ_v, where Γ_v is the value group and κ_v the residue field. So equality in (b) for a field of finite transcendence degree is the equality case of the Abhyankar inequality §5.3 over the trivially valued k.
+  - (d) For a field K over k and an order-preserving additive φ : Γ → Δ, trdeg_k gr_v K ≤ trdeg_k gr_{φ∘v} K. If φ is injective on the value group of v, the two graded rings are isomorphic up to regrading.
+  - (e) *Gauss valuations in one variable.* For a valuation u of a field K with values in Γ and t ∈ Γ, u_t(Σ_j a_j·X^j) = max_j (u(a_j) + j·t) is a valuation of K[X], and of K(X). Its value group is Γ_u + ℤ·t, and its residue field is κ_u(X̄) when t = 0.
+
+  Routes:
+
+  - *(a)* Products of symbols are symbols of products, and v(xy) ≠ −∞ when v(x), v(y) ≠ −∞. A graded ring over a torsion-free ordered group whose nonzero homogeneous elements are not zero-divisors is a domain: compare top components.
+  - *(b)* In a relation P(x) = 0, the monomials of largest value have symbols whose sum vanishes, which contradicts independence.
+  - *(c)* Choose elements x_i whose values are rationally independent and form a maximal such family, and units y_j whose residues form a transcendence basis of κ_v over k. Their symbols are algebraically independent, since independence of values separates the degrees and the degree-0 part is κ_v. Every nonzero homogeneous element z of gr_v K has some power z^m of degree in the span of the degrees of the x_i, so z^m is a monomial in their symbols times an element of κ_v, which is algebraic over the residues of the y_j.
+  - *(d)* v is the composite of its coarsening φ∘v with the valuation v̄ induced by v on the residue field of φ∘v (§5.1), whose value group is the kernel of φ on Γ_v and whose residue field is κ_v. By (c), trdeg gr_v K = rr(Γ_v) + trdeg κ_v and trdeg gr_{φ∘v} K = rr(φ(Γ_v)) + trdeg κ_{φ∘v}. Moreover rr(Γ_v) = rr(φ(Γ_v)) + rr(ker φ ∩ Γ_v), and §5.3 for v̄ over k gives rr(ker φ ∩ Γ_v) + trdeg κ_v ≤ trdeg κ_{φ∘v}. For φ injective on Γ_v the filtrations coincide.
+  - *(e)* The Gauss argument: the product of the terms of largest weighted value with largest index in f and in g is the term of largest weighted value with largest index in fg.
+
+  **Checks.**
+
+  - For K = k(t) and v = −ord_t, gr_v K = k[τ, τ⁻¹] with τ = sym(t) of degree −1, and 1 = rr 1 + trdeg 0.
+  - Let φ ∈ k[[t]] be transcendental over k(t), and v(f) = −ord_t f(φ, t) on k(s, t). Then trdeg gr_v = 1 < 2, and the inequality (b) is strict.
+  - The lexicographic valuation of k(s, t) of rank two and its rank-one coarsening both have trdeg gr = 2. The coarsening has value group ℤ and residue field k(t).
+  - For u trivial on K = k and t = 0, u_0 on k(X) has residue field k(X) and value group 0, so trdeg gr = 1.
+
+  Used in 1.2, 3.5, 3.6 and 4.1. OAI26lib: LV/AssociatedGraded.lean (AssociatedGraded, initialForm, principalSymbol); LV/Abhyankar.lean (enatTrdeg_graded_le, enatTrdeg_graded_le_map, enatTrdeg_graded_map).
+
+### From TauCetiRoadmap.DerivedDeRhamCohomology
+
+- §0.23: p-bases of fields, and their characterisation by differentials (2.1).
+- **Addition: §0.28, p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases.** This is a new section at the end of Layer 0 (André–Quillen criteria and local differential algebra).
+
+  Let K be a field of characteristic p > 0, and x = (x_1, …, x_N) a finite p-basis of K (§0.23). Let ∂_1, …, ∂_N be the dual derivations, with ∂_i(x_j) = δ_ij.
+
+  Prove:
+
+  - (a) *Jacobian criterion.* An N-tuple y of K is a p-basis exactly when J_x(y) = det(∂_j y_i) ≠ 0. For p-bases x, y, z of length N, J_x(z) = J_x(y)·J_y(z).
+  - (b) *Lifts.* Let k ⊆ K be a perfect subfield, and let B be a k-algebra of characteristic p that is complete and separated for an ideal I. Every k-algebra map φ : K → B/I, together with lifts b_i ∈ B of the φ(x_i), has a unique k-algebra lift K → B sending x_i to b_i. In particular, for each i there is a unique k-algebra map τ : K → K⟦T⟧ with constant term the identity, τ(x_i) = x_i + T and τ(x_l) = x_l for l ≠ i.
+  - (c) *Transcendence bases.* Let k be perfect and K/k finitely generated. A finite family of K is a p-basis exactly when it is a separating transcendence basis of K/k. Every p-basis of K has trdeg(K/k) elements.
+
+  Routes:
+
+  - *(a)* dy_i = Σ_j ∂_j(y_i)·dx_j, and y is a p-basis exactly when the dy_i form a basis of the differentials (§0.23; Tau Ceti `TauCeti.isPBasis_iff_linearIndependent_and_span_D`). The chain rule is the composition of the change-of-basis matrices.
+  - *(b)* First let I² = 0. The p-th power of a lift of an element of B/I does not depend on the lift. So r ↦ Σ_e ĉ_e(r)^p·b^e is well defined, where ĉ_e(r) is any lift of φ(C_e(r)). It is a ring map, and it is the only lift with these values on x. It is k-linear because k = k^p. Induct on m for B/I^m, and pass to the limit.
+  - *(c)* For a separating transcendence basis s, the differentials of K over k have the basis ds, because K/k(s) is separable algebraic, hence formally étale (Mathlib `Algebra.FormallyEtale.iff_isSeparable`). Since k ⊆ K^p, these are the differentials of §0.23, and s is a p-basis. Conversely, let the dx_i form a basis, and take a polynomial relation P(x) = 0 of least degree. Its partial derivatives vanish at x and have smaller degree, so they vanish, and P is a p-th power over the perfect k, which contradicts minimality. So x is algebraically independent. The dimension of the differentials is trdeg(K/k) (Mathlib `exists_isTranscendenceBasis_and_isSeparable_of_perfectField`), which gives the count, and the vanishing of the differentials of K over k(x) gives separability.
+
+  **Checks.**
+
+  - On k(t): (t + t^p) is a p-basis, with J = 1. (t^p) is not one, with J = 0.
+  - On k(t), the lift of (b) is the Taylor shift f(t) ↦ f(t + T). In characteristic p it sends t^p to t^p + T^p, as τ(a^p) = τ(a)^p requires.
+  - Perfectness is needed in (c). Over k = 𝔽_p(s), K = 𝔽_p(s^{1/p}) has the p-basis {s^{1/p}} and transcendence degree 0 over k.
+
+  Used in 2.4, 3.2 and 4.1. OAI26lib: FR/Jacobian.lean; FR/PBasis.lean (IsPBasis, coeff); S/FormalMotion/Rescaling.lean (the lift, through exists_rescaling).
+
+### From TauCetiRoadmap.DefectOfValuedFields
+
+- §8.1: function fields without transcendence defect, the equality case of the Abhyankar inequality (1.2, 2.3).
+- **Addition: §8.5, valuation p-bases of function fields over a perfect field.** This is a new section at the end of Layer 8 (valued function fields without transcendence defect), after §8.4.
+
+  Let k be a perfect field of characteristic p > 0, K/k finitely generated with n = trdeg(K/k), and V ⊇ k a valuation subring of K, so that (K, V)/(k, trivial) is a valued function field.
+
+  - *Definition.* A finite family x of K is a *valuation p-basis* for V when it is a p-basis of K (DerivedDeRhamCohomology §0.23) whose p-monomials form a valuation basis of K over K^p (§0.3). In the additive convention, v(Σ_e c_e^p·x^e) = min_e v(c_e^p·x^e) for all c_e ∈ K. For a valuation of rank one this is the valuation p-basis of PadicDifferentialEquationsAndRigidCohomology §RD.0.48.
+
+  Prove:
+
+  - (a) [K : K^p] = p^n ≥ (Γ_K : pΓ_K)·[κ_K : κ_K^p].
+  - (b) K has a valuation p-basis for V exactly when (K, V)/(k, trivial) is without transcendence defect (§8.1). Then every valuation p-basis has n elements.
+  - (c) If x is a valuation p-basis and a_i ∈ K are nonzero, then (a_1^p·x_1, …, a_n^p·x_n) is one too. So a valuation p-basis can be chosen inside any subring of K whose fraction field is K.
+
+  Routes:
+
+  - *(a)* A p-basis has n elements (clause (c) of DerivedDeRhamCohomology §0.28). The inequality is the fundamental inequality §1.1 for the purely inseparable K/K^p, whose value group is pΓ_K and whose residue field is κ_K^p.
+  - *(b), ⇒.* By §8.1, Γ_K ≅ ℤ^ρ and κ_K is finitely generated over k of transcendence degree τ, with ρ + τ = n.
+    - Take x_1, …, x_ρ with values a ℤ-basis of Γ_K, and units y_1, …, y_τ whose residues form a p-basis of κ_K.
+    - The p-monomials in (x, y) have values distinct modulo pΓ_K and residues linearly independent over κ_K^p, so they are valuation independent over K^p.
+    - There are p^n of them, which is [K : K^p]. So they are a valuation basis and (x, y) is a valuation p-basis.
+  - *(b), ⇐.* A valuation basis of K/K^p gives [K : K^p] = e·f (§0.3), with e = (Γ_K : pΓ_K) and f = [κ_K : κ_K^p].
+    - e ≤ p^{rr Γ_K}, because Γ_K/pΓ_K has 𝔽_p-dimension at most the rational rank of the torsion-free Γ_K.
+    - f ≤ p^{trdeg(κ_K/k)}, because the p-degree does not grow along algebraic extensions.
+    - So p^n ≤ p^{rr + trdeg} ≤ p^n, by the Abhyankar inequality (LocalFieldsRamificationPartII §5.3), and equality holds.
+  - *(c)* The p-monomials change by factors in K^p, which preserves both conditions. Write x_i = r_i/s_i with r_i, s_i in the subring, and take a_i = s_i.
+
+  **Checks.**
+
+  - k(t) with the t-adic valuation: (t) is a valuation p-basis. With the trivial valuation, (t) is one too, since 1, t, …, t^{p−1} form a basis of κ over κ^p.
+  - Let φ ∈ 𝔽_p[[t]] be transcendental over 𝔽_p(t), and give K = 𝔽_p(s, t) the valuation f ↦ ord_t f(φ, t). Then (Γ : pΓ)·[κ : κ^p] = p·1 < p² = [K : K^p], so K has no valuation p-basis; its transcendence defect is 2 − (1 + 0) = 1.
+  - Perfectness is needed. Over the imperfect k = 𝔽_p(s), the trivial valuation on K = k has the valuation p-basis {s}, with one element, while n = 0.
+
+  Used in 2.3. OAI26lib: LV/OrthogonalPBasis.lean (OrthogonalPMonomials.isAbhyankar, IsAbhyankar.exists_orthogonal_pBasis), proved there through the p-rank of the graded ring, a route not followed here.
+
+### From TauCetiRoadmap.JetSchemesAndArcSpaces
+
+- §0.2: Hasse–Schmidt derivations of infinite order as algebra maps into power series. A formal motion is one with D_0 = id whose components preserve A (3.1).
+
+## References
+
+- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean, commit 25d68c0 (the update of December 19, 2026), Lean 4 with Mathlib. Files are cited by short name and declaration in each section. Machine-written and unrefereed; read as text.

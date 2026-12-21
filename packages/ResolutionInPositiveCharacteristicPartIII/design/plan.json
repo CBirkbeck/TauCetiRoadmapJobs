@@ -1,0 +1,1125 @@
+{
+  "roadmap": "ResolutionInPositiveCharacteristicPartIII",
+  "title": "Resolution in positive characteristic, part III",
+  "parent": "ResolutionInPositiveCharacteristic",
+  "summary": "Supplier roadmap for the end goals of DivisorClassesOnSurfacesOverFiniteFields (line-bundle classes spanning the Frobenius-fixed part of l-adic H2(1) for smooth projective schemes of dimension at most two over finite fields; finite Tate-Shafarevich groups and the rank and leading-coefficient formula for abelian varieties over global function fields), through ResolutionInPositiveCharacteristicPartII, which takes simultaneous refinement as its first named input, and ResolutionInPositiveCharacteristic. Over a perfect field of prime characteristic, a family of log valuations of a function field with values in the hyperreals, indexed by any set and contracted by finitely many algebraic Hasse-Schmidt motions with cutoffs, is raised to valuations agreeing on finitely many marks, contracted at the same costs, with common-maximum formulas, each with an orthogonal Cartier frame from one finite set; given the named statement (AC)_k (Abhyankar equality from the coarsening), defined here and never asserted. Route: a finite orthogonality test (contraction by finitely many capped motions yields an orthogonal frame, via ultralimits and a rank induction), and rounds of adjusted costs and orbit valuations bounded by a symbol height. Also: Abhyankar valuations are those with an orthogonal p-basis. The vocabulary filed with Part II (log valuations, Cartier frames, tropical bound pairs, formal motions, extension data) is stated here. Additions: the graded ring of a valuation and Gauss valuations (LocalFieldsRamificationPartII 5.7), p-bases of fields: Jacobians, Hasse-Schmidt lifts and transcendence bases (DerivedDeRhamCohomology 0.28), valuation p-bases of function fields (DefectOfValuedFields 8.5).",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Log valuations with values in the hyperreals",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "LogValuation",
+          "statement": "A log valuation of a commutative ring B with values in a linearly ordered abelian group G: v : B -> G with bottom, v(0) = -inf, v(1) = 0, v(xy) = v(x) + v(y), v(x + y) <= max(v(x), v(y)) (the negative of a Krull valuation; carrier Mathlib Valuation with values in WithZero (Multiplicative G)). Its value at x is v(x), or 0 when v(x) = -inf; it is trivial on a subfield k when v(c) = 0 for c in k nonzero; v <= w on A pointwise; phi o v is a log valuation for order-preserving additive phi (a coarsening when phi is not injective). On a field: v(x) = -inf only at 0, O_v = {v <= 0} is a valuation ring with maximal ideal {v < 0}, every valuation subring is some O_v; v <= w on a k-subalgebra with v trivial on k forces w trivial on k; agreement on a subring with fraction field K gives agreement on K.",
+          "hypotheses": [
+            "B a commutative ring; G a linearly ordered abelian group; for the field clauses K a field, k a subfield, A a k-subalgebra of K"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/RingTheory/LogValuation/Basic.lean: LogValuation, value, Trivial, map, comap; lean/OAI/RingTheory/LogValuation/Subalgebra.lean: LeOn; lean/OAI/RingTheory/LogValuation/Residue.lean: ring"
+          },
+          "prerequisites": [
+            "mathlib:Valuation",
+            "mathlib:ValuationSubring",
+            "mathlib:ValuationSubring.valuation",
+            "mathlib:IsFractionRing",
+            "mathlib:Hyperreal",
+            "gap:log-valuation-vocabulary"
+          ],
+          "api": [
+            "value of a product and of a quotient",
+            "value of a coarsening",
+            "v <= w on A reflexive, transitive, stable under coarsening",
+            "integers have value <= 0"
+          ],
+          "tests": [
+            {
+              "name": "log convention",
+              "kind": "compatibility",
+              "statement": "-ord_t on k(t) is a log valuation with value -1 at t; ord_t is not: at x = 1, y = t - 1, ord_t(x + y) = 1 > 0 = max(ord_t x, ord_t y)."
+            },
+            {
+              "name": "coarsening",
+              "kind": "example",
+              "statement": "Lexicographic v on k(s,t) with values (-1,0) at s and (0,-1) at t in Z^2; the first projection is a coarsening whose ring k(t)[s]_(s) contains 1/t, which O_v does not."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "LogValuation.IsAbhyankar",
+          "statement": "For v trivial on k, gr_v B = sum over gamma of {v <= gamma}/{v < gamma}, initial forms in_gamma(x), principal symbols sym(x) = in_{v(x)}(x) (0 at -inf), as in the section added to LocalFieldsRamificationPartII Layer 5; v is Abhyankar when trdeg_k gr_v B = trdeg_k B in N u {inf}. For a field K with n = trdeg(K/k) finite: (a) Abhyankar iff without transcendence defect, rr(Gamma_v) + trdeg_k kappa_v = n; (b) coarsenings of Abhyankar valuations are Abhyankar, and v is Abhyankar iff phi o v is when phi is injective on the value group; (c) the valuation 0 on K^x is Abhyankar.",
+          "hypotheses": [
+            "k a field; B a commutative k-algebra; v a log valuation of B trivial on k; for (a)-(c) B = K a field with trdeg(K/k) finite"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/RingTheory/LogValuation/AssociatedGraded.lean: AssociatedGraded, initialForm, principalSymbol; lean/OAI/RingTheory/LogValuation/Abhyankar.lean: IsAbhyankar, enatTrdeg_graded_le, enatTrdeg_graded_le_map, enatTrdeg_graded_map, IsAbhyankar.map"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "gap:graded-ring-of-a-valuation",
+            "roadmap:DefectOfValuedFields §8.1",
+            "mathlib:Algebra.trdeg"
+          ],
+          "api": [
+            "sym multiplicative",
+            "sym additive on equal values without cancellation",
+            "sym(x) = sym(y) iff v(x - y) < v(x)"
+          ],
+          "tests": [
+            {
+              "name": "curve",
+              "kind": "example",
+              "statement": "K = k(t), v = -ord_t: gr_v K = k[tau, 1/tau] with tau = sym(t) in degree -1, trdeg 1 = n: Abhyankar."
+            },
+            {
+              "name": "not Abhyankar",
+              "kind": "non-example",
+              "statement": "K = k(s,t), v(f) = -ord_t f(phi(t), t) with phi in k[[t]] transcendental over k(t): value group Z, residue field k, trdeg gr = 1 < 2."
+            },
+            {
+              "name": "trivial valuation",
+              "kind": "degenerate",
+              "statement": "v = 0 on K^x: gr_v K = K in degree 0, Abhyankar."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "theorem",
+          "name": "LogValuation.exists_infinitesimal_of_subring",
+          "statement": "(a) Every linearly ordered abelian group of finite rational rank has an injective order-preserving additive map into the hyperreals with infinitesimal nonzero values. (b) As filed: if n = trdeg(K/k) is finite and O is a valuation ring of K containing k, there is a log valuation v : K -> hyperreals trivial on k with O_v = O, all of whose values are infinitesimal.",
+          "hypotheses": [
+            "k a subfield of a field K with trdeg(K/k) finite",
+            "O a valuation ring of K containing k"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/RingTheory/LogValuation/Center.lean: exists_infinitesimal_of_subring, exists_infinitesimal_with_center; lean/OAI/RingTheory/ValueField/Ultrapower.lean: UltrapowerSpec"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:LocalFieldsRamificationPartII §5.3",
+            "mathlib:hahnEmbedding_isOrderedAddMonoid",
+            "mathlib:FiniteArchimedeanClass",
+            "mathlib:Hyperreal.epsilon",
+            "mathlib:Hyperreal.archimedeanClassMk_epsilon_pos"
+          ],
+          "api": [
+            "finitely many Archimedean classes at finite rational rank",
+            "the map sum a_i t^{c_i} -> sum a_i eps^i is strictly monotone"
+          ],
+          "tests": [
+            {
+              "name": "curve",
+              "kind": "example",
+              "statement": "O = k[t]_(t): v = -eps * ord_t."
+            },
+            {
+              "name": "rank two",
+              "kind": "example",
+              "statement": "Lexicographic O on k(s,t) with Krull values (1,0), (0,1): v(s) = -eps, v(t) = -eps^2, and v(s/t^m) = -eps + m eps^2 < 0 for all m."
+            },
+            {
+              "name": "O = K",
+              "kind": "degenerate",
+              "statement": "v = 0 on K^x, Abhyankar."
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "theorem",
+          "name": "ValueField.atScale",
+          "statement": "For R in the hyperreals: O(R) = {|x| <= m|R| some m}, o(R) = {m|x| < |R| all m} u {0}; alpha_R the projection along O(R) onto a fixed real complement; s_R(x) the standard part of (x - alpha_R x)/R (s_0 = 0); beta_R = alpha_R + s_R R. Then alpha_R, beta_R are R-linear, order-preserving, idempotent; alpha_R x = 0 iff x in O(R); beta_R x = 0 iff x in o(R); x - beta_R x in o(R); alpha_R o beta_R = alpha_R; beta_R R = R; for R > 0, alpha_R x <= alpha_R y iff x <= y + mR for some m in N, and beta_R x < beta_R y iff x + qR < y for some rational q > 0.",
+          "hypotheses": [
+            "R in the hyperreals; for the comparisons R > 0"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/RingTheory/ValueField/Scale.lean: BigO, SmallO, aboveScale, scaleCoefficient, atScale, aboveScale_eq_zero, atScale_eq_zero, atScale_atScale, aboveScale_atScale, aboveScale_le_iff"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "mathlib:ArchimedeanClass.closedBall",
+            "mathlib:ArchimedeanClass.ball",
+            "mathlib:ArchimedeanClass.stdPart",
+            "mathlib:Submodule.exists_isCompl"
+          ],
+          "api": [
+            "beta_R(qR) = qR",
+            "alpha_R(R) = 0",
+            "coarsenings alpha_R o v and beta_R o v"
+          ],
+          "tests": [
+            {
+              "name": "values at eps",
+              "kind": "example",
+              "statement": "beta_eps(3 eps + eps^2) = 3 eps and beta_eps(eps^2) = 0 for every choice of complement."
+            },
+            {
+              "name": "scale below",
+              "kind": "example",
+              "statement": "alpha_{eps^2}(eps) > 0, as eps is not in O(eps^2)."
+            },
+            {
+              "name": "convexity",
+              "kind": "non-example",
+              "statement": "Projecting along the non-convex line R(1 + eps) onto a complement containing eps sends 1 > 0 to -eps < 0."
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "kind": "definition",
+          "name": "TropicalBounds",
+          "statement": "PL functions in a parameter set P on s (least set with 0, P, sums, maxima, rational multiples, closed under agreement on s; finitely many parameters each); P_K the maps v -> value_v(f). Tropical bound pairs TB on s for P and entry pairs (m_h, g_h): least relation with (0,0), (q,q) for q in P, the entries, closed under sums and maxima of pairs, nonnegative rational multiples, (-f,-f) from (f,f), and weakening (h, h') from (f, f') when h <= f and f' <= h' on s; a common-maximum formula is TB(f, f); entries of (m, g) on A are (x -> value_{m_x}(h), x -> value_{g_x}(h)). (a) PL c in P_K commutes with order-preserving additive phi: c(phi o v) = phi(c(v)); (b) PL in values on A implies PL in values on Frac A; (c) PL functions are common-maximum formulas, closed under sums, maxima, minima, rational multiples; (d) m_h <= g_h on s gives f <= f' for every pair; (e) substitution of parameters and entries.",
+          "hypotheses": [
+            "X a set, s a subset, P a set of functions X -> hyperreals; for (a) K a field; for (b) A with fraction field K"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/PiecewiseLinear.lean: PiecewiseLinear; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CommonMax.lean: TropicalBounds, CommonMax, rebase; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/FieldValues.lean: valuationFunctions, piecewiseLinear_of_valueOn, PiecewiseLinear.valuationFunctions_map"
+          },
+          "prerequisites": [
+            "mathlib:Hyperreal",
+            "mathlib:Set.EqOn",
+            "gap:log-valuation-vocabulary"
+          ],
+          "api": [
+            "induction principle for tropical bound pairs",
+            "restriction to subsets, larger parameter sets, pullbacks",
+            "finite sums and nonempty finite maxima"
+          ],
+          "tests": [
+            {
+              "name": "negation",
+              "kind": "non-example",
+              "statement": "Negating a non-coincident pair (m, g) with m < g would give (-m, -g) with -m > -g, contradicting (d)."
+            },
+            {
+              "name": "minimum",
+              "kind": "example",
+              "statement": "min(f, h) = -max(-f, -h) is a common-maximum formula."
+            },
+            {
+              "name": "transfer",
+              "kind": "compatibility",
+              "statement": "For phi = 2 id, c(v) = max(value_v(t), 0) has c(2v) = 2 c(v)."
+            }
+          ]
+        },
+        {
+          "id": "1.6",
+          "kind": "theorem",
+          "name": "exists_ultralimit",
+          "statement": "Let K be essentially of finite type over k, (v_i) log valuations K -> hyperreals trivial on k, U an ultrafilter on the index set. There is a log valuation w trivial on k with a(w) <= b(w) iff a(v_i) <= b(v_i) for U-almost all i, for all a, b PL in P_K on all valuations.",
+          "hypotheses": [
+            "k a field; K essentially of finite type over k; I a set; U an ultrafilter on I; v_i trivial on k"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/FieldValues.lean: exists_ultralimit"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.3",
+            "target:1.5",
+            "mathlib:Ultrafilter",
+            "mathlib:Algebra.EssFiniteType"
+          ],
+          "api": [
+            "the limit ring {x : x in O_{v_i} for U-almost all i}",
+            "representation m a(u) = value_u(x) for almost all u"
+          ],
+          "tests": [
+            {
+              "name": "principal ultrafilter",
+              "kind": "degenerate",
+              "statement": "At i0, w = v_{i0}."
+            },
+            {
+              "name": "one ring",
+              "kind": "example",
+              "statement": "v_i = -(1/(i+1)) ord_t on k(t), U nonprincipal: O_w = k[t]_(t), w(t) < 0; value(t) <= 0 transfers, value(t) <= -1/2 is not PL and is not claimed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "p-bases, Cartier frames and log volume",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "OrthogonalPMonomials",
+          "statement": "For a prime p and a ring B with p = 0: a finite p-basis x (every b uniquely sum_e c_e^p x^e, 0 <= e_i < p), Cartier coefficients C_e(b) = c_e, and orthogonal p-monomials for a log valuation v: v(c_e^p x^e) <= v(sum c_e'^p x^e') for every family and every e. For a p-basis of a field K of characteristic p: (a) C_e additive, C_e(a^p f) = a C_e(f), C_e(x^e') = delta; (b) orthogonal iff v(C_e(f)^p x^e) <= v(f) for all f, e, iff v(f) = max_e(p v(C_e f) + v(x^e)); (c) orthogonality survives x_i -> a_i^p x_i and coarsening.",
+          "hypotheses": [
+            "p prime; B a commutative ring with p = 0; for (a)-(c) K a field of characteristic p, x a finite p-basis, v a log valuation of K"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/RingTheory/Frobenius/PBasis.lean: IsPBasis, coeff; lean/OAI/RingTheory/LogValuation/OrthogonalPMonomials.lean: OrthogonalPMonomials, coeff, of_coeff"
+          },
+          "prerequisites": [
+            "roadmap:DerivedDeRhamCohomology §0.23",
+            "tauceti:TauCeti.IsPBasis",
+            "tauceti:TauCeti.IsPBasis.fintypeBasis"
+          ],
+          "api": [
+            "C_e(c^p) = c at e = 0 and 0 otherwise",
+            "members of a p-basis are nonzero"
+          ],
+          "tests": [
+            {
+              "name": "line",
+              "kind": "example",
+              "statement": "K = k(t), x = (t): C_e(t^m) = t^{floor(m/p)} when e = m mod p, else 0; (t) orthogonal for -ord_t and for the degree valuation."
+            },
+            {
+              "name": "not orthogonal",
+              "kind": "non-example",
+              "statement": "g = -ord_{t-1}: c_0 = 1, c_1 = -1 gives g(1 - t) = -1 < 0 = g(1); (t - 1) is orthogonal."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "definition",
+          "name": "CartierFrame",
+          "statement": "With p = ringChar k prime: a denominator for (A, x) is d in K with d C_e(f) in A for f in A and all e; a Cartier frame of A is a p-basis x_1..x_n of K of length exactly n = trdeg(K/k) (0 if infinite) with all x_i in A and a nonzero denominator d_F in A; F is orthogonal for g if its p-basis has orthogonal p-monomials for g, adapted to (m, g) if moreover m(d_F) = g(d_F). (i) As filed: for k perfect and A finitely generated with fraction field K, every finite p-basis has a nonzero denominator in A. (ii) Multiples by elements of A of denominators are denominators.",
+          "hypotheses": [
+            "k a field with ringChar k prime; K a field over k; A a k-subalgebra; for (i) k perfect, A finitely generated with fraction field K"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CartierFrame/Basic.lean: CartierFrame, Orthogonal, IsAdaptedPair; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CartierFrame/Denominators.lean: IsDenominator, exists_denominator, isPSpanning_of_adjoin"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "mathlib:PerfectField",
+            "mathlib:IsFractionRing",
+            "mathlib:Algebra.FiniteType",
+            "gap:cartier-frame-vocabulary"
+          ],
+          "api": [
+            "generators of A p-span A over A^p when k is perfect"
+          ],
+          "tests": [
+            {
+              "name": "line",
+              "kind": "example",
+              "statement": "A = k[t]: (t, 1) is a Cartier frame."
+            },
+            {
+              "name": "denominator needed",
+              "kind": "example",
+              "statement": "A = k[t^2, t^3], p = 3, x = (t^2): C_0(t^3) = t not in A, so 1 is not a denominator; t^2 is."
+            },
+            {
+              "name": "n = 0",
+              "kind": "degenerate",
+              "statement": "A = K, (empty, 1) is a frame orthogonal for every v."
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "theorem",
+          "name": "IsAbhyankar.exists_orthogonal_pBasis",
+          "statement": "Let k be perfect of characteristic p > 0 and A finitely generated with fraction field K. (ii') A log valuation of K trivial on k, with values in any linearly ordered abelian group, is Abhyankar iff some finite p-basis of K has orthogonal p-monomials for it; then one of length n lies in A. (ii) As filed, for values in the hyperreals: and with a denominator from 2.2(i) it is the p-basis of a Cartier frame orthogonal for v.",
+          "hypotheses": [
+            "k perfect, ringChar k prime; A a finitely generated k-subalgebra with fraction field K; v trivial on k"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/RingTheory/LogValuation/OrthogonalPBasis.lean: OrthogonalPMonomials.isAbhyankar, IsAbhyankar.exists_orthogonal_pBasis"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:2.1",
+            "target:2.2",
+            "gap:valuation-p-bases-of-function-fields",
+            "roadmap:DefectOfValuedFields §8.1"
+          ],
+          "api": [
+            "orthogonal p-basis of length n inside A"
+          ],
+          "tests": [
+            {
+              "name": "line",
+              "kind": "example",
+              "statement": "(t) orthogonal for -ord_t on k(t), which is Abhyankar."
+            },
+            {
+              "name": "neither",
+              "kind": "non-example",
+              "statement": "v(f) = -ord_t f(phi, t) on k(s,t): v(s) = v(t) = -1 > v(s - t), so (s, t) is not orthogonal, and no p-basis is."
+            },
+            {
+              "name": "n = 0",
+              "kind": "degenerate",
+              "statement": "The empty p-basis is orthogonal for every v, and every v is Abhyankar."
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "kind": "theorem",
+          "name": "logVolumeBound_zero_iff",
+          "statement": "Let K have characteristic p, x a p-basis of length N, d_i the dual derivations, v a log valuation. J_x(y) = det(d_j y_i), lambda_v(x, y) = v(J_x(y)) + sum v(x_i) - sum v(y_i); x has volume bound b when lambda_v(x, y) <= b for every p-basis y of length N. (o) lambda is additive along chains. (i) Derivations D_j and c_j, w_i with v(D_j f) + c_j <= v(f), v(x_i) <= w_i, v(det(D_j x_i)) >= sum w - sum c - b give volume bound b. (ii) Volume bound b gives v(C_e(f)^p x^e) <= v(f) + N(p-1) b. (iii) Volume bound 0 iff orthogonal p-monomials.",
+          "hypotheses": [
+            "K a field of characteristic p > 0; x a finite p-basis of K; v a log valuation of K"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CartierFrame/Jacobian.lean: logVolumeChange, LogVolumeBound, logVolumeBound_of_jacobianDet, cartierTerm_le, logVolumeBound_zero_iff; lean/OAI/RingTheory/Frobenius/Jacobian.lean"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "gap:p-bases-jacobians-and-lifts",
+            "tauceti:TauCeti.IsPBasis.coordDerivation",
+            "tauceti:TauCeti.IsPBasis.derivationEquiv",
+            "mathlib:Matrix.det",
+            "mathlib:Derivation"
+          ],
+          "api": [
+            "d_i(x^e) = e_i x^{e - 1_i}",
+            "C_{e - 1_i}(d_i f) = e_i C_e(f)",
+            "replacing x_i by f with d_i f nonzero gives a p-basis with J = d_i f"
+          ],
+          "tests": [
+            {
+              "name": "volume 0",
+              "kind": "example",
+              "statement": "k(t), x = (t), v = -ord_t, y = (t + t^p): J = 1, lambda = 0."
+            },
+            {
+              "name": "not orthogonal",
+              "kind": "non-example",
+              "statement": "g = -ord_{t-1}, y = (t - 1): J = 1, lambda = 1 > 0."
+            },
+            {
+              "name": "p-th powers",
+              "kind": "compatibility",
+              "statement": "y = (t^{p+1}): J = t^p and lambda = 0 for every v."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Formal motions, orbits and symbols",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "definition",
+          "name": "FormalMotion",
+          "statement": "A formal motion of A: a k-algebra map sigma : K -> K[[T]] with sigma_0 = id and sigma_j(A) in A (an infinite-order Hasse-Schmidt derivation preserving A); shifts of x_i by d; algebraic motions (K algebraic over the k-algebra of elements killed in large orders); contraction of m at cost c: m(sigma_j f) + j c <= m(f); cutoffs on s at (m, c) for L: for each finite tuple of A a bound N such that for x in s, every u with m_x <= u on A and u = m_x on L, and j > N, sigma_j(f_l) = sum_{t <= N} b_t sigma_t(f_l) with u(b_t) + j c_x <= t c_x. (a) Leibniz, sigma_1 a derivation; (b) contraction at smaller costs and under coarsening; (c) contraction on A suffices when Frac A = K; (d) cutoffs pass to smaller costs, larger L, subsets, pullbacks and families agreeing on L.",
+          "hypotheses": [
+            "k a field; K a field over k; A a k-subalgebra"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/FormalMotion/Basic.lean: FormalMotion, taylor, IsShift, Contracts; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/FormalMotion/Cutoff.lean: IsAlgebraic, HasCutoff, HasCutoff.mono, HasCutoff.pullback; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/FormalMotion/FractionField.lean: contracts_of_frac"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "roadmap:JetSchemesAndArcSpaces §0.2",
+            "mathlib:PowerSeries",
+            "mathlib:Derivation",
+            "gap:formal-motion-vocabulary"
+          ],
+          "api": [
+            "Contracts.mono",
+            "Contracts.map",
+            "contraction on a subring with fraction field K"
+          ],
+          "tests": [
+            {
+              "name": "Taylor shift",
+              "kind": "example",
+              "statement": "On k(t), m = -ord_t, f(t) -> f(t + T) contracts m exactly at c <= -1."
+            },
+            {
+              "name": "polynomial motion",
+              "kind": "example",
+              "statement": "A motion vanishing in orders > N0 on a tuple has a cutoff with N = N0, b = 0."
+            },
+            {
+              "name": "empty set",
+              "kind": "degenerate",
+              "statement": "Every motion has a cutoff on the empty set."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "theorem",
+          "name": "exists_shift",
+          "statement": "Let K have characteristic p, x a finite p-basis of K, k perfect. (i) If all x_i lie in A and d in A is a denominator for (A, x), each x_i has a shift by d^{2p} that is a formal motion of A (A any k-subalgebra). (ii) If A is finitely generated with fraction field K, each x_i has a shift by some nonzero d that is a formal motion of A. (iii) Then every formal motion of A vanishing on x in large orders is algebraic.",
+          "hypotheses": [
+            "k perfect, ringChar k prime; K a field over k; x a finite p-basis of K; for (ii), (iii) A finitely generated with fraction field K"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/FormalMotion/Rescaling.lean: exists_rescaling, exists_shift_of_denominator, exists_shift, isAlgebraic_of_cutoff; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CartierFrame/Contraction.lean: shift, isShift"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.2",
+            "target:3.1",
+            "gap:p-bases-jacobians-and-lifts"
+          ],
+          "api": [
+            "rescaling T -> qT keeps a shift, now by q"
+          ],
+          "tests": [
+            {
+              "name": "line",
+              "kind": "example",
+              "statement": "k[t], x = (t), d = 1: the Taylor shift preserves k[t] and is algebraic."
+            },
+            {
+              "name": "rescaling needed",
+              "kind": "non-example",
+              "statement": "A = k[t^2, t^3], p = 3, x = (t^2): the lift has tau_3(t^3) = -t^{-3} not in A; after q = t^12 the coefficient -t^33 lies in A."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "theorem",
+          "name": "contracts_shift_of_orthogonalPMonomials",
+          "statement": "(ii) If x has orthogonal p-monomials for m and sigma shifts x_i by d with m(d) + c <= m(x_i), then sigma contracts m at c. (iii) If shifts sigma_i of x_i by d_i contract m at c_i and m(x_i) <= m(d_i) + c_i + b, then x has volume bound N b.",
+          "hypotheses": [
+            "K a field of characteristic p; x a p-basis of length N; m a log valuation of K"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CartierFrame/Contraction.lean: contracts_shift_of_orthogonalPMonomials, logVolumeBound_of_shift"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.4",
+            "target:3.1"
+          ],
+          "api": [
+            "sigma(a^p) = sigma(a)^p in characteristic p"
+          ],
+          "tests": [
+            {
+              "name": "two costs",
+              "kind": "example",
+              "statement": "k(t), m = -ord_t: shift by 1 contracts at -1, shift by t at 0 (on t^2: sigma_1 = 2t^2, sigma_2 = t^2)."
+            },
+            {
+              "name": "orthogonality needed",
+              "kind": "non-example",
+              "statement": "g = -ord_{t-1}, Taylor shift: g(1) + 0 <= g(t) but sigma_1(t - 1) = 1 has g = 0 > -1 = g(t - 1)."
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "theorem",
+          "name": "IsOrbit.least",
+          "statement": "Words (i, j), j >= 1, with composite sigma_w, cost sum j c_i, degree sum j, weighted value m(sigma_w f) + cost(w); orbit valuations (maximum over words attained for every f in A); uniform orbits on s (maxima attained in degree bounded uniformly in x). (a) Contraction bounds weighted values by m(f). (i) An orbit valuation is >= m on A and <= every g >= m on A contracted at the costs; with Frac A = K it is contracted and unique. (ii) With Frac A = K, attained maxima give an orbit valuation. (iii) Uniform degree bounds give a uniform orbit (iota finite). (iv) For a uniform orbit and g_x contracted at common-maximum costs, (value_mu f, value_g f) is a tropical bound pair (iota finite, values in the hyperreals).",
+          "hypotheses": [
+            "formal motions sigma_i of A; m a log valuation; costs c_i; for (ii), (iii) Frac A = K; for (iii), (iv) iota finite"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/FormalMotion/Word.lean: weightedValue, cost, degree; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/FormalMotion/Orbit.lean: IsOrbit, orbit, IsOrbit.least, IsOrbit.unique, isOrbit_orbit; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/FormalMotion/OrbitFamily.lean: OrbitOn, orbitOn_of_cutoff, tropicalBounds"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:3.1",
+            "gap:formal-motion-vocabulary"
+          ],
+          "api": [
+            "weightedValue_le_of_contracts",
+            "uniform orbits restrict to subsets"
+          ],
+          "tests": [
+            {
+              "name": "Gauss orbit",
+              "kind": "example",
+              "statement": "k[t], Taylor shift, m = -ord_t, cost c: mu(sum a_i t^i) = max{i max(c, -1) : a_i nonzero}."
+            },
+            {
+              "name": "larger than m",
+              "kind": "example",
+              "statement": "c = 0, f = t + t^2: mu(f) = 0 via the order-1 word, m(f) = -1."
+            },
+            {
+              "name": "no letters",
+              "kind": "degenerate",
+              "statement": "iota empty: mu = m."
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "kind": "theorem",
+          "name": "symbolHeight_add_one_le",
+          "statement": "h_v(M) = trdeg_k of the k-subalgebra of gr_v K generated by the symbols of M. (i) Monotone and <= n. (ii) If M in N, sigma contracts v at c, C > c with v(sigma_j f) + jC <= v(f) on M, and some nonzero f in N and j > 0 have v(f) <= v(sigma_j f) + jc, then h_v(M) + 1 <= h_v(N).",
+          "hypotheses": [
+            "v a log valuation of K trivial on k; sigma a formal motion of A"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/SymbolHeight.lean: symbolHeight, symbolHeight_le, symbolHeight_mono, symbolHeight_add_one_le"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:3.1",
+            "gap:graded-ring-of-a-valuation"
+          ],
+          "api": [
+            "the graded motion on gr_v K"
+          ],
+          "tests": [
+            {
+              "name": "empty",
+              "kind": "degenerate",
+              "statement": "h_v(empty) = 0."
+            },
+            {
+              "name": "line",
+              "kind": "example",
+              "statement": "k(t), -ord_t, Taylor shift at c = -1, M empty, N = {t}: 1 <= h_v({t}) = 1."
+            }
+          ]
+        },
+        {
+          "id": "3.6",
+          "kind": "theorem",
+          "name": "chain_length_le_trdeg",
+          "statement": "(i) A chain nu_0 <= ... <= nu_r of log valuations of an F-algebra S with persistent witnesses nu_i(t_i) < nu_{i+1}(t_i) = nu_r(t_i), and an F-algebra map psi : S -> R whose kernel has nu_r = -inf, give r <= trdeg_F R. (ii) If B is the total ring of fractions of S, v <= u on S trivial on k, x_1..x_r in S with v(x_i) = u(x_i), v-symbols independent and trdeg_k gr_u B <= r, then v = u.",
+          "hypotheses": [
+            "F a field, S an F-algebra, R an F-algebra; for (ii) k a field, S a k-subalgebra of B"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/RingTheory/LogValuation/Chain.lean: chain_length_le_trdeg; lean/OAI/RingTheory/LogValuation/AbhyankarExtension.lean: eq_of_independent_symbols_on"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "gap:graded-ring-of-a-valuation",
+            "mathlib:AlgebraicIndependent",
+            "mathlib:Algebra.trdeg",
+            "mathlib:IsFractionRing"
+          ],
+          "api": [
+            "the graded map gr_u S -> gr_v S"
+          ],
+          "tests": [
+            {
+              "name": "one step",
+              "kind": "example",
+              "statement": "k[t], nu_0 = 0, nu_1 = deg, psi = id: 1 <= 1."
+            },
+            {
+              "name": "kernel hypothesis",
+              "kind": "non-example",
+              "statement": "psi evaluation at 0: psi(t) = 0 but nu_1(t) = 1, and 1 > trdeg_k k = 0."
+            },
+            {
+              "name": "agreement",
+              "kind": "example",
+              "statement": "v = -ord_t on k[t], u >= v with u(t) = -1 forces u = v."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "The finite orthogonality test",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "theorem",
+          "name": "exists_of_finite_tests",
+          "statement": "A capped motion for M: a formal motion with a cost function c, PL in P_K on all valuations, that is algebraic, has a cutoff on the valuations trivial on k at (v, c(v)) for L = K, and satisfies v(sigma_j f) + j c(v) <= v(f) for v trivial on k, f in M. For k perfect of characteristic p, A finitely generated with fraction field K, M finite, v trivial on k, y a p-basis of length N: (o) c(phi o v) = phi(c(v)); (i) with Cartier loss B >= 0 there are a finite H and J : N -> N such that every motion nonzero in some positive order, vanishing on y above D, passing the tests on H up to J(D) at cost c (with loss B above D), is the motion of a capped motion whose cost at v is >= c; (ii) for orthogonal y each y_i has a capped motion shifting y_i by some nonzero d with v(y_i) - v(d) <= cost(v).",
+          "hypotheses": [
+            "k perfect, ringChar k prime, k and K in one universe; A finitely generated with fraction field K; M finite; v trivial on k; y a finite p-basis"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CappedMotion/Basic.lean: CappedMotion, CappedMotion.cost_map; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CappedMotion/FiniteTests.lean: exists_of_finite_tests; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CappedMotion/Abhyankar.lean: exists_shift_of_orthogonal"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:2.1",
+            "target:2.2",
+            "target:3.1",
+            "target:3.2",
+            "target:3.3",
+            "gap:graded-ring-of-a-valuation",
+            "gap:p-bases-jacobians-and-lifts",
+            "mathlib:IsNoetherianRing",
+            "mathlib:Algebra.FiniteType.isNoetherianRing"
+          ],
+          "api": [
+            "J(D) = pD + DN(p - 1)",
+            "the C_e-stable subspace and the adapted basis"
+          ],
+          "tests": [
+            {
+              "name": "shift cost",
+              "kind": "example",
+              "statement": "k[t], v = -ord_t, Taylor shift passes the tests at c = -1."
+            },
+            {
+              "name": "mark bound",
+              "kind": "compatibility",
+              "statement": "M = {t}, shift by t: -1 + c <= -1, so no cost above 0 at v."
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "definition",
+          "name": "AbhyankarFromCoarsening",
+          "statement": "The named statement (AC)_k, defined and never asserted: for K over k in the universe of k, A finitely generated with fraction field K, M finite, v : K -> hyperreals trivial on k contracted by every capped motion for M at its cost, and R > 0 with beta_R fixing every value of v and alpha_R o v Abhyankar, v is Abhyankar.",
+          "hypotheses": [
+            "k perfect with ringChar k prime"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CappedMotion/Abhyankar.lean: isAbhyankar_of_coarsening"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.4",
+            "target:4.1"
+          ],
+          "api": [
+            "stated again in ResolutionInPositiveCharacteristicPartIV, whose route the later parts of the family complete"
+          ],
+          "tests": [
+            {
+              "name": "rank one at R",
+              "kind": "example",
+              "statement": "Values real multiples of R: alpha_R o v trivial, hence Abhyankar."
+            },
+            {
+              "name": "contraction carries the content",
+              "kind": "non-example",
+              "statement": "eps times v(f) = -ord_t f(phi, t) on k(s,t): values in Z eps fixed by beta_eps, alpha_eps o v trivial, v not Abhyankar."
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "theorem",
+          "name": "isAbhyankar_last_induction",
+          "statement": "(i) A log valuation of finite rational rank not trivial on K has R > 0 with beta_R injective on its value group and alpha_R o beta_R o v of smaller rational rank. (ii) For n finite and a property Pi stable under order-preserving additive maps, if v is Abhyankar whenever trivial on k, Pi(v), beta_R fixes its values and alpha_R o v is Abhyankar, then every v trivial on k with Pi(v) is Abhyankar. (iii) Given (AC)_k: every v trivial on k contracted by every capped motion for M is Abhyankar.",
+          "hypotheses": [
+            "K a field over k; for (ii) trdeg finite; for (iii) k perfect, A finitely generated with fraction field K, M finite, (AC)_k"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/RingTheory/LogValuation/FiniteRankInduction.lean: exists_last_scale, isAbhyankar_of_trivial, isAbhyankar_last_induction; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CappedMotion/Orthogonality.lean"
+          },
+          "prerequisites": [
+            "target:1.2",
+            "target:1.4",
+            "target:1.5",
+            "target:3.1",
+            "target:4.1",
+            "target:4.2"
+          ],
+          "api": [
+            "the last scale R = |x| minimising dim(W n O(x))"
+          ],
+          "tests": [
+            {
+              "name": "rank two",
+              "kind": "example",
+              "statement": "v(s) = -eps, v(t) = -eps^2: R = eps^2, beta injective, alpha o v of rank 1."
+            },
+            {
+              "name": "property needed",
+              "kind": "non-example",
+              "statement": "Pi = true fails the hypothesis of (ii) by the non-Abhyankar valuation of 4.2."
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "kind": "theorem",
+          "name": "exists_finite_orthogonality_test",
+          "statement": "Given (AC)_k, for k perfect of characteristic p, A finitely generated with fraction field K and M finite: there are finite sets S of capped motions for M and Z of Cartier frames of A such that every log valuation trivial on k contracted by every member of S at its cost has a frame in Z orthogonal for it.",
+          "hypotheses": [
+            "k perfect, ringChar k prime; A finitely generated with fraction field K; M finite; (AC)_k"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CappedMotion/Orthogonality.lean: exists_finite_orthogonality_test"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:1.6",
+            "target:2.2",
+            "target:2.3",
+            "target:2.4",
+            "target:3.3",
+            "target:4.1",
+            "target:4.3"
+          ],
+          "api": [
+            "ultralimit step (a) and compactness step (b)"
+          ],
+          "tests": [
+            {
+              "name": "n = 0",
+              "kind": "degenerate",
+              "statement": "S empty, Z = {(empty, 1)}."
+            },
+            {
+              "name": "exclusion",
+              "kind": "compatibility",
+              "statement": "k infinite, A = k[t]: a p-basis (y) is orthogonal for -ord_{t-a} only when ord_{t-a}(y) is prime to p, at finitely many a; so S excludes all but finitely many of these valuations."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Simultaneous refinement",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "theorem",
+          "name": "exists_adjustedCosts",
+          "statement": "(i) Values in any ordered group: if each of finitely many algebraic motions has a cutoff on s at (m, c) for a finite L in A, there are a finite M with L in M in A and D such that on the x in s respecting (M, D) some mu_x form a uniform orbit with mu_x = m_x on M. (ii) Values in the hyperreals, with new letters: costs d <= c (equal on old letters), mu_x and a finite N with L in N in A such that (sigma, m, d, mu) is a uniform orbit on X, mu = m on L, progress (either d_x = c_x or some new letter has d < c and equality at positive order on a nonzero element of N for every admissible u), and formulas (common-maximum costs c give common-maximum costs d).",
+          "hypotheses": [
+            "A finitely generated with fraction field K; iota finite; algebraic formal motions; X a set; k, K, iota, X in one universe; L finite in A; for (ii) old letters contract every m_x"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/OrbitCutoff/Stabilization.lean: uniform_cutoff; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/OrbitCutoff/Tensor.lean; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/Costs.lean: AdjustedCosts, exists_adjustedCosts"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:3.1",
+            "target:3.4",
+            "target:3.6",
+            "mathlib:TensorProduct",
+            "mathlib:Algebra.FiniteType"
+          ],
+          "api": [
+            "respects (M, D)",
+            "bids and the discount t(x)"
+          ],
+          "tests": [
+            {
+              "name": "no letters",
+              "kind": "degenerate",
+              "statement": "iota empty: mu = m, M = L, D = 0."
+            },
+            {
+              "name": "no new letters",
+              "kind": "degenerate",
+              "statement": "mu = m, d = c, progress by its first alternative."
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "theorem",
+          "name": "exists_finite_adaptedPairs_of_orbitOn",
+          "statement": "With p = ringChar k prime, iota finite, (sigma, m, c, mu) a uniform orbit on s, g_x >= mu_x on A contracted at c: if finitely many Cartier frames give, for each x in s, one adapted to (mu_x, g_x), then finitely many give one adapted to (m_x, g_x).",
+          "hypotheses": [
+            "ringChar k prime; iota finite; a uniform orbit on s; g_x >= mu_x on A contracted at c_x"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CartierFrame/OrbitTransfer.lean: exists_finite_adaptedPairs_of_orbitOn"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.2",
+            "target:2.4",
+            "target:3.1",
+            "target:3.4"
+          ],
+          "api": [
+            "derivations d^p d_j preserve A"
+          ],
+          "tests": [
+            {
+              "name": "trivial orbit",
+              "kind": "degenerate",
+              "statement": "iota empty: mu = m."
+            },
+            {
+              "name": "n = 0",
+              "kind": "degenerate",
+              "statement": "(empty, 1) is adapted to every pair."
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "definition",
+          "name": "ExtensionData",
+          "statement": "Extension data: log valuations v_x : K -> hyperreals trivial on k, a finite set M of marks in A, formal motions sigma_i of A and costs c_{x,i}, every sigma_i contracting every v_x at c_{x,i}, algebraic, with a cutoff on X at (v, c) for M. g refines the data: v <= g on A, v = g on M, contraction at the same costs, and every x -> value_{g_x}(f), f in A, a common-maximum formula with parameters the costs and the entries of (v, g) on A. (a) The data refine themselves; (b) refinements are trivial on k; (c) composition of refinements through intermediate data q.",
+          "hypotheses": [
+            "k, K, iota, X in one universe; A a k-subalgebra"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/Extension.lean: ExtensionData, Refines"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:1.5",
+            "target:3.1",
+            "gap:extension-data-vocabulary"
+          ],
+          "api": [
+            "refinement by substitution"
+          ],
+          "tests": [
+            {
+              "name": "X empty",
+              "kind": "degenerate",
+              "statement": "Every family refines, vacuously."
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "kind": "theorem",
+          "name": "exists_refinement",
+          "statement": "Given (AC)_k: for k perfect of characteristic p, K essentially of finite type over k, A finitely generated with fraction field K, iota finite, X any set (one universe), and extension data, there are refining g_x and a finite set Z of Cartier frames of A with, for every x, some F in Z orthogonal for g_x and v_x(d_F) = g_x(d_F). This is the first named input of ResolutionInPositiveCharacteristicPartII.",
+          "hypotheses": [
+            "k perfect, ringChar k prime; K essentially of finite type over k; A finitely generated with fraction field K; iota finite; (AC)_k"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/Extension.lean: refinement_step, exists_refinement"
+          },
+          "prerequisites": [
+            "target:1.5",
+            "target:2.2",
+            "target:3.1",
+            "target:3.4",
+            "target:3.5",
+            "target:4.1",
+            "target:4.4",
+            "target:5.1",
+            "target:5.2",
+            "target:5.3"
+          ],
+          "api": [
+            "one round: new letters from 4.4, adjusted costs from 5.1(ii)",
+            "induction on r against the symbol height"
+          ],
+          "tests": [
+            {
+              "name": "X empty",
+              "kind": "degenerate",
+              "statement": "Z empty."
+            },
+            {
+              "name": "n = 0",
+              "kind": "degenerate",
+              "statement": "g = v, Z = {(empty, 1)}."
+            },
+            {
+              "name": "line",
+              "kind": "example",
+              "statement": "A = k[t], v = -ord_t, no motions, M = {t}: g = v, Z = {(t, 1)}."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "LocalFieldsRamificationPartII",
+      "sections": [
+        "§5.3",
+        "§5.7",
+        "§5.1",
+        "§5.2"
+      ],
+      "what": "the Abhyankar inequality over a trivially valued base (1.3); planned addition §5.7, the graded ring of a valuation and Gauss valuations (1.2, 3.5, 3.6, 4.1); §§5.1-5.2 coarsenings by convex subgroups, compared in 1.4, not used."
+    },
+    {
+      "roadmap": "DerivedDeRhamCohomology",
+      "sections": [
+        "§0.23",
+        "§0.28"
+      ],
+      "what": "p-bases of fields (2.1); planned addition §0.28, Jacobian criterion, Hasse-Schmidt lifts along a p-basis and p-bases as separating transcendence bases (2.4, 3.2, 4.1)."
+    },
+    {
+      "roadmap": "DefectOfValuedFields",
+      "sections": [
+        "§8.1",
+        "§8.5",
+        "§0.3"
+      ],
+      "what": "function fields without transcendence defect (1.2, 2.3); planned addition §8.5, valuation p-bases of function fields over a perfect field (2.3); §0.3 valuation bases, compared in 2.1."
+    },
+    {
+      "roadmap": "JetSchemesAndArcSpaces",
+      "sections": [
+        "§0.2"
+      ],
+      "what": "Hasse-Schmidt derivations of infinite order (3.1)."
+    },
+    {
+      "roadmap": "SaturationAndQuantifierElimination",
+      "sections": [
+        "§0.4",
+        "§3.2"
+      ],
+      "what": "aleph_1-saturation and divisible ordered abelian groups, a second route to 1.3(a), compared, not used."
+    },
+    {
+      "roadmap": "LocalUniformization",
+      "sections": [
+        "§0.2"
+      ],
+      "what": "height and rational rank, compared in 4.3(i), not used."
+    },
+    {
+      "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+      "sections": [
+        "§RD.0.48"
+      ],
+      "what": "valuation p-bases in height one, compared in 2.1, not used."
+    },
+    {
+      "roadmap": "AdicSpaces",
+      "sections": [
+        "§1.2"
+      ],
+      "what": "spectrality of the valuation spectrum, compared in 1.6, not used."
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "ResolutionInPositiveCharacteristicPartII",
+      "what": "planned: 5.4 is its first named input; its filing states cases of 3.2, 3.3(ii), 3.4(i)-(iv), 3.3(iii) with 2.4(iii), 3.6(ii) and 5.2; its vocabulary is that of Layers 1-3 and 5.3."
+    },
+    {
+      "roadmap": "ResolutionInPositiveCharacteristicPartIV",
+      "what": "planned: states (AC)_k of 4.2 again and begins its route; uses 1.1, 1.4, 2.2 and 4.1."
+    },
+    {
+      "roadmap": "ResolutionInPositiveCharacteristicPartV",
+      "what": "planned: states Cartier frames (2.2) and common-maximum formulas (1.5) for its own use; the same objects."
+    },
+    {
+      "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+      "what": "reached through ResolutionInPositiveCharacteristicPartII and ResolutionInPositiveCharacteristic: log resolution is the named input of its second end goal."
+    }
+  ],
+  "gaps": [
+    {
+      "slug": "graded-ring-of-a-valuation",
+      "title": "The graded ring of a valuation and Gauss valuations",
+      "neededBy": [
+        "1.2",
+        "3.5",
+        "3.6",
+        "4.1"
+      ],
+      "detail": "For a valuation v of a k-algebra B trivial on k: gr_v B, initial forms and principal symbols; (a) gr_v B is a graded domain and sym is multiplicative; (b) independent symbols lift to independent elements, so trdeg_k gr_v B <= trdeg_k B; (c) for a field, trdeg_k gr_v K = rr(Gamma_v) + trdeg_k kappa_v; (d) for a field, coarsening does not lower trdeg_k gr, and maps injective on the value group regrade; (e) Gauss valuations u_t(sum a_j X^j) = max(u(a_j) + j t) on K[X] and K(X), value group Gamma_u + Z t, residue field kappa_u(X) at t = 0. Filed as clauses (a)-(c) of an addition to LocalFieldsRamificationPartII §5.3 written in ResolutionInPositiveCharacteristicPartII's filing; a new section keeps §5.3 as it stands; Layer 5 uses the ids 5.1-5.6 (5.2, 5.5, 5.6 are sub-sections), so the new section is §5.7.",
+      "needs": "LocalFieldsRamificationPartII §§5.1, 5.3; Mathlib Valuation, Algebra.trdeg, AlgebraicIndependent, Polynomial.",
+      "supplier": "LocalFieldsRamificationPartII",
+      "section": "Layer 5: composition and finite height"
+    },
+    {
+      "slug": "p-bases-jacobians-and-lifts",
+      "title": "p-bases of fields: Jacobians, Hasse-Schmidt lifts and transcendence bases",
+      "neededBy": [
+        "2.4",
+        "3.2",
+        "4.1"
+      ],
+      "detail": "For a finite p-basis x of a field K of characteristic p: (a) an N-tuple y is a p-basis iff det(d_j y_i) is nonzero, with the chain rule for these Jacobians; (b) for a perfect subfield k, k-algebra maps K -> B/I lift uniquely to K -> B with prescribed values on x, for B of characteristic p complete and separated for I; in particular the shift tau : K -> K[[T]], x_i -> x_i + T; (c) over a perfect k with K/k finitely generated, a finite family is a p-basis iff it is a separating transcendence basis, and every p-basis has trdeg(K/k) elements. Filed as clauses (b), (d), (f) of an addition to DerivedDeRhamCohomology §0.23 written in ResolutionInPositiveCharacteristicPartII's filing; a new section keeps §0.23 as it stands; §0.27 is planned by ResolutionInPositiveCharacteristicPartV, so this is §0.28.",
+      "needs": "DerivedDeRhamCohomology §0.23; Tau Ceti TauCeti.isPBasis_iff_linearIndependent_and_span_D; Mathlib Algebra.FormallyEtale.iff_isSeparable, exists_isTranscendenceBasis_and_isSeparable_of_perfectField, PowerSeries.",
+      "supplier": "DerivedDeRhamCohomology",
+      "section": "Layer 0: André–Quillen criteria and local differential algebra"
+    },
+    {
+      "slug": "valuation-p-bases-of-function-fields",
+      "title": "Valuation p-bases of function fields over a perfect field",
+      "neededBy": [
+        "2.3"
+      ],
+      "detail": "For k perfect of characteristic p, K/k finitely generated with n = trdeg(K/k), and a valuation ring V of K containing k: a valuation p-basis is a p-basis whose p-monomials are a valuation basis of K over K^p; (a) [K : K^p] = p^n >= (Gamma : p Gamma)[kappa : kappa^p]; (b) a valuation p-basis exists iff (K, V) over (k, trivial) is without transcendence defect, and then it has n elements; (c) multiplying members by p-th powers preserves valuation p-bases, so one can be chosen in any subring with fraction field K. Filed as the opening definition and clause (e) of an addition to DefectOfValuedFields §2.5 written in ResolutionInPositiveCharacteristicPartII's filing; the statement rests on §8.1, so it is the new section §8.5 at the end of Layer 8 rather than a clause of §2.5.",
+      "needs": "DefectOfValuedFields §§0.3, 1.1, 8.1; LocalFieldsRamificationPartII §5.3; DerivedDeRhamCohomology §0.23 and its planned §0.28.",
+      "supplier": "DefectOfValuedFields",
+      "section": "Layer 8: valued function fields without transcendence defect"
+    },
+    {
+      "slug": "log-valuation-vocabulary",
+      "title": "Log valuations in the hyperreals and tropical bound pairs",
+      "neededBy": [
+        "1.1",
+        "1.5"
+      ],
+      "detail": "The vocabulary that ResolutionInPositiveCharacteristicPartII's filing names (log valuations with values in one ultrapower of the reals; tropical bound pairs and common-maximum formulas, its §3(d)). That roadmap is not in the merge order, so the notions are stated here, in 1.1 and 1.5, and that roadmap cites them.",
+      "needs": "Mathlib Valuation, Hyperreal.",
+      "supplier": "ResolutionInPositiveCharacteristicPartIII",
+      "section": "Layer 1: Log valuations with values in the hyperreals"
+    },
+    {
+      "slug": "cartier-frame-vocabulary",
+      "title": "Cartier frames, denominators and adapted pairs",
+      "neededBy": [
+        "2.2"
+      ],
+      "detail": "Cartier frames of a model A (a p-basis of length n in A with a nonzero denominator), orthogonality and adapted pairs, named in ResolutionInPositiveCharacteristicPartII's filing and stated also in the design of ResolutionInPositiveCharacteristicPartV (its 2.1). Neither is in the merge order; the notion is stated here in 2.2, and whichever of this roadmap and ResolutionInPositiveCharacteristicPartV is placed first owns it.",
+      "needs": "DerivedDeRhamCohomology §0.23; Tau Ceti TauCeti.IsPBasis.",
+      "supplier": "ResolutionInPositiveCharacteristicPartIII",
+      "section": "Layer 2: p-bases, Cartier frames and log volume"
+    },
+    {
+      "slug": "formal-motion-vocabulary",
+      "title": "Formal motions, contraction, cutoffs and orbit valuations",
+      "neededBy": [
+        "3.1",
+        "3.4"
+      ],
+      "detail": "Formal motions with costs, contraction, cutoffs, algebraic motions, words and orbit valuations, used by ResolutionInPositiveCharacteristicPartII's filing (its §6 cases). That roadmap is not in the merge order, so they are stated here in 3.1 and 3.4.",
+      "needs": "JetSchemesAndArcSpaces §0.2; Mathlib PowerSeries.",
+      "supplier": "ResolutionInPositiveCharacteristicPartIII",
+      "section": "Layer 3: Formal motions, orbits and symbols"
+    },
+    {
+      "slug": "extension-data-vocabulary",
+      "title": "Extension data and refinements",
+      "neededBy": [
+        "5.3"
+      ],
+      "detail": "Extension data and refining families, the form in which ResolutionInPositiveCharacteristicPartII's filing takes its first named input (its §4). That roadmap is not in the merge order, so they are stated here in 5.3.",
+      "needs": "1.5, 3.1 of this roadmap.",
+      "supplier": "ResolutionInPositiveCharacteristicPartIII",
+      "section": "Layer 5: Simultaneous refinement"
+    }
+  ]
+}
