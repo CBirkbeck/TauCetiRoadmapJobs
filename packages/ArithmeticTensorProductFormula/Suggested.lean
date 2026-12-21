@@ -28,9 +28,10 @@ classes (`viewPrice`). The site space `ℝ × ℝ²` is `EuclideanSpace ℝ (Fin
 the hub axis, and the plane is `EuclideanSpace ℝ (Fin 2)`.
 
 `firstIntrinsicVolume` restates the first intrinsic volume of SpectralPointsOfPlacedTensors 8.1,
-and `IsNonzero`, `pad`, `softMaxBits`, `IsIntegralRestriction`, `IsCoordBlockFamily`,
-`IsFlexiblePrice` and `IsLocalPrice` restate the local prices of ArithmeticTensorPrices 8.1–8.4,
-which a roadmap file cannot import.
+`groupAlong` its grouping of legs of 1.1 (with its own numbering of index tuples), and `IsNonzero`,
+`pad`, `softMaxBits`, `IsIntegralRestriction`, `IsCoordBlockFamily`, `IsFlexiblePrice` and
+`IsLocalPrice` restate the local prices of ArithmeticTensorPrices 8.1–8.4, which a roadmap file
+cannot import. `l2OpNorm` and `IsArchLocalPrice` are the archimedean local prices of README 2.5.
 
 Stated here:
 
@@ -39,6 +40,8 @@ Stated here:
   `tendsto_firstIntrinsicVolume_insert_smul_sub`);
 * the dictionary between prices at a nonarchimedean tariff and local prices (README 2.4,
   `isPrice_iff_isLocalPrice`);
+* the dictionary between prices at an archimedean tariff and archimedean local prices (README 2.5,
+  `isPrice_iff_isArchLocalPrice`);
 * integrals of positively homogeneous functions against invariant measures (README 9.2,
   `integral_eq_integral_norm_mul_integral_uniformSphereMeasure`);
 * the hinge integrals of the Bose measures and their homogeneous integrals (README 9.5,
@@ -49,12 +52,8 @@ Stated here:
   `boseDensity_bound`);
 * the two-wire estimate (README 13.1, `exists_abs_volumePerRow_switch_sub_le`).
 
-Not statable at the pins: the dictionary between prices at an archimedean tariff and archimedean
-local prices (README 2.5). The archimedean local prices are functions of placed tensors whose
-defining laws move a leg of one site to another site that may already carry legs; that is the
-grouping of legs of SpectralPointsOfPlacedTensors 1.1 (an encoding of products of index sets
-through `finPiFinEquiv`), which neither Mathlib nor Tau Ceti has. The other targets of the README
-are not restated here.
+Every headline theorem of the README is statable at the pins and stated here. The other targets of
+the README are not restated here.
 -/
 
 @[expose] public section
@@ -316,6 +315,62 @@ structure IsLocalPrice (v : AbsoluteValue K ℝ) (W : Finset ι → ℝ)
     (f : Fin m → (∀ s, Fin (d s)) → K), IsCoordBlockFamily f →
       F S ⟨d, ∑ i, f i⟩ = softMaxBits (W S) fun i => F S ⟨d, f i⟩
 
+/-- README 2.5 (the grouping of SpectralPointsOfPlacedTensors 1.1, restated): the tensor on `J`
+obtained from a tensor `T` with legs `I` by grouping the legs of each fibre of `σ : I → J` into one
+leg. Its dimension at `j` is the number of index tuples on the fibre `σ⁻¹(j)`, the product of the
+dimensions there (`1` for an empty fibre); an index at `j` is decoded into one index at each leg of
+the fibre through the numbering `Fintype.equivFin` of those tuples. -/
+def groupAlong {I J : Type*} [Fintype I] (σ : I → J) (T : CoordTensor K I) : CoordTensor K J where
+  dim j := Fintype.card (∀ i : {i // σ i = j}, Fin (T.dim i))
+  coeff x := T.coeff fun i =>
+    (Fintype.equivFin (∀ k : {k // σ k = σ i}, Fin (T.dim k))).symm (x (σ i)) ⟨i, rfl⟩
+
+/-- README 2.5: the operator norm `sup_x ‖A x‖ / ‖x‖` of a matrix for the norms
+`‖x‖ = (Σ_i v(x_i)²)^(1/2)` built from an absolute value `v` (the term at `x = 0` is `0`, and the
+norm is `0` when there are no columns). -/
+def l2OpNorm (v : AbsoluteValue K ℝ) {X Y : Type*} [Fintype X] [Fintype Y] (A : Matrix Y X K) : ℝ :=
+  ⨆ x : X → K, √(∑ i, v ((A *ᵥ x) i) ^ 2) / √(∑ i, v (x i) ^ 2)
+
+/-- README 2.5: an archimedean local price at `(v, λ, W)`, for an absolute value `v` that may be
+archimedean, a scale `λ` and a width function `W`: a value in `ℝ ∪ {−∞}` for every tensor on every
+finite set of sites, unchanged by padding (a function of placed tensors), `−∞` exactly at zero
+tensors, additive under the Kronecker product, moving by `λ · log₂ v(c)` under scaling by `c ≠ 0`,
+raised by at most `λ · log₂ ‖c · ⊗_s A_s‖` (`−∞` when that norm is `0`) by the operator
+`c · ⊗_s A_s` for the `ℓ²` norms, with the direct-sum law at width `W(S) + λ/2` in bits for block
+families on every nonempty finite `S`, and raised by at most `W({a, b}) · log₂ q` when a leg of
+dimension `q` moves from the site `a` to the site `b`. -/
+structure IsArchLocalPrice (v : AbsoluteValue K ℝ) (lam : ℝ) (W : Finset ι → ℝ)
+    (F : (S : Finset ι) → CoordTensor K S → WithBot ℝ) : Prop where
+  /-- The width function is nonnegative on nonempty sets. -/
+  width_nonneg : ∀ S : Finset ι, S.Nonempty → 0 ≤ W S
+  /-- The width function vanishes on single sites. -/
+  width_singleton : ∀ a : ι, W {a} = 0
+  /-- Invariance under padding. -/
+  map_pad : ∀ {S S' : Finset ι} (h : S ⊆ S') (T : CoordTensor K S), F S' (pad h T) = F S T
+  /-- The value `−∞` is taken exactly at zero tensors. -/
+  eq_bot_iff : ∀ (S : Finset ι) (T : CoordTensor K S), F S T = ⊥ ↔ ¬ IsNonzero T
+  /-- Additivity under the Kronecker product. -/
+  map_mul : ∀ (S : Finset ι) (T U : CoordTensor K S), F S (T * U) = F S T + F S U
+  /-- Scaling by `c ≠ 0` adds `λ · log₂ v(c)`. -/
+  map_smul : ∀ (S : Finset ι) (T : CoordTensor K S) (c : K), c ≠ 0 →
+    F S ⟨T.dim, c • T.coeff⟩ = ((lam * Real.logb 2 (v c) : ℝ) : WithBot ℝ) + F S T
+  /-- The operator `c · ⊗_s A_s` raises the value by at most `λ · log₂` of its `ℓ²` norm. -/
+  map_local : ∀ (S : Finset ι) (U T : CoordTensor K S) (c : K)
+    (A : ∀ p, Matrix (Fin (U.dim p)) (Fin (T.dim p)) K),
+    U.coeff = c • (Matrix.kroneckerPi A *ᵥ T.coeff) →
+      F S U ≤ F S T + if l2OpNorm v (c • Matrix.kroneckerPi A) = 0 then ⊥ else
+        ((lam * Real.logb 2 (l2OpNorm v (c • Matrix.kroneckerPi A)) : ℝ) : WithBot ℝ)
+  /-- The direct-sum law at width `W(S) + λ/2` for block families. -/
+  map_sum : ∀ S : Finset ι, S.Nonempty → ∀ (d : S → ℕ) (m : ℕ)
+    (f : Fin m → (∀ s, Fin (d s)) → K), IsCoordBlockFamily f →
+      F S ⟨d, ∑ i, f i⟩ = softMaxBits (W S + lam / 2) fun i => F S ⟨d, f i⟩
+  /-- Moving a leg of dimension `q` from `a` to `b`: the extra leg `none` of a tensor with legs
+  `Option S` is grouped with the leg at `b` on one side and with the leg at `a` on the other. -/
+  move : ∀ (S : Finset ι) (a b : ι) (ha : a ∈ S) (hb : b ∈ S) (T : CoordTensor K (Option S)),
+    F S (groupAlong (fun o => o.elim ⟨b, hb⟩ id) T) ≤
+      F S (groupAlong (fun o => o.elim ⟨a, ha⟩ id) T) +
+        ((W {a, b} * Real.logb 2 (T.dim none) : ℝ) : WithBot ℝ)
+
 end LocalPrices
 
 section Dictionary
@@ -340,6 +395,18 @@ theorem isPrice_iff_isLocalPrice (C : Tariff K) (hC : C.arch = false) (v : Absol
     (hv : ∀ x, v x = C.abv x ^ C.scale) (W : Finset ι → ℝ) :
     (∀ P : PriceFn K ι, IsPrice C W P → IsLocalPrice v W (toBits P)) ∧
     (∀ F : (S : Finset ι) → CoordTensor K S → WithBot ℝ, IsLocalPrice v W F →
+      ∃ P : PriceFn K ι, IsPrice C W P ∧ toBits P = F) ∧
+    (∀ P P' : PriceFn K ι, IsPrice C W P → IsPrice C W P' → toBits P = toBits P' →
+      ∀ (X : Type) [Fintype X] (L : ι → Setoid X), IsLayout L → P X L = P' X L) := by
+  sorry
+
+/-- README 2.5(e), the dictionary at an archimedean tariff `C` with absolute value `|·|` and scale
+`λ`: a price at `C` on the sites `ι` at `W`, read in bits on dense layouts, is an archimedean local
+price at `(|·|, λ, W)`; every archimedean local price at `(|·|, λ, W)` arises so from a price; and a
+price is determined on all layouts by its values on dense layouts. -/
+theorem isPrice_iff_isArchLocalPrice (C : Tariff K) (hC : C.arch = true) (W : Finset ι → ℝ) :
+    (∀ P : PriceFn K ι, IsPrice C W P → IsArchLocalPrice C.abv C.scale W (toBits P)) ∧
+    (∀ F : (S : Finset ι) → CoordTensor K S → WithBot ℝ, IsArchLocalPrice C.abv C.scale W F →
       ∃ P : PriceFn K ι, IsPrice C W P ∧ toBits P = F) ∧
     (∀ P P' : PriceFn K ι, IsPrice C W P → IsPrice C W P' → toBits P = toBits P' →
       ∀ (X : Type) [Fintype X] (L : ι → Setoid X), IsLayout L → P X L = P' X L) := by

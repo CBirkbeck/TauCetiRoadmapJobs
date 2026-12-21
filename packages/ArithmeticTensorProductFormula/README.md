@@ -66,7 +66,7 @@ Below, Layer 1 is the Gaussian width, Layer 2 tariffs and prices, Layers 3–4 s
   - a supremum in `WithBot ℝ` whose real members are unbounded is −∞; 4.1(a) proves that this does not happen for nonzero tensors.
 - **Clause labels.**
   - Each layer keeps one series of clause labels, (a), (b), … or (1), (2), …, across its sections. A clause is cited by its section and label, as 4.4(h). Layer k holds the k-th group of statements, under the labels by which the planned parts of the family cite them.
-  - 1.2(c), 2.5(e), 7.4(m), 9.2(i) and 11.5(6) are general statements that the routes need and no roadmap in the tree states.
+  - 1.2(c), the definition of archimedean local prices in 2.5, 7.4(m), 9.2(i) and 11.5(6) are general statements that the routes need and no roadmap in the tree states. Each section says in which roadmap and layer it belongs (Scope and ownership).
   - 4.6(m) states that the supremum defining a scored price is a limit.
 
 ## Layer 1: the Gaussian width
@@ -115,7 +115,7 @@ Route.
    - By dominated convergence (Mathlib `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`) and independence, ∫ max(J·g_e, Y) dγ_V − J·∫ (−g_e)⁺ dγ → E[Y]/2. Moreover √(2π)·∫ (−g_e)⁺ dγ = 1.
    - By the first statement, applied on V to S ∪ {J·e} and to S, W(S ∪ {J·e}) − J → √(2π)·E[Y]/2 = W(S)/2. When S = {0}, Y = 0 and W(S) = 0.
 
-SpectralPointsOfPlacedTensors §8.1 does not use the Gaussian formula. This clause belongs to SpectralPointsOfPlacedTensors Layer 8, beside §8.1.
+SpectralPointsOfPlacedTensors §8.1 does not use the Gaussian formula. This clause belongs with SpectralPointsOfPlacedTensors Layer 8, after §8.3, and is stated here in that layer's generality: every nonempty finite set in every real inner product space.
 
 *Needs:* SpectralPointsOfPlacedTensors §8.1; StandardDistributions §§10.4 and 12.1; Tau Ceti `TauCeti.Probability.stdGaussian_map_sphereDirection_prod_norm`, `TauCeti.Probability.stdGaussian_map_norm`, `TauCeti.Probability.integral_id_chiMeasure`, `TauCeti.Probability.uniformSphereMeasure`, `TauCeti.intrinsicVolume`; Mathlib `ProbabilityTheory.stdGaussian`, `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
 
@@ -125,7 +125,7 @@ Locators: OAI26RHE Definition 3.4 (p. 114); OAI26lib Transcendence/TensorRate/Wi
 
 **Checks.**
 
-- *The constant.* The chi means in dimensions 1, 2 and 3 are √(2/π) ≈ 0.797885, √(π/2) ≈ 1.253314 and 2√(2/π) ≈ 1.595769. Multiplied by √(2π) ≈ 2.506628 they give c₁ = 2, c₂ = π ≈ 3.141593 and c₃ = 4. This agrees with d·κ_d/κ_(d−1) = 2·2/2, 2·π/2, 3·(4π/3)/π.
+- *The constant.* The chi means in dimensions 1, 2 and 3 are √(2/π) ≈ 0.797885, √(π/2) ≈ 1.253314 and 2√(2/π) ≈ 1.595769. Multiplied by √(2π) ≈ 2.506628 they give c₁ = 2, c₂ = π ≈ 3.141593 and c₃ = 4. This agrees with d·κ_d/κ_(d−1) = 1·2/1, 2·π/2, 3·(4π/3)/π.
 - *Normalisation against the mean width.* For S = {0, e} in dimension 3, ∫ h_S dσ = E[u₁⁺] = 1/4, since u₁ is uniform on [−1, 1]. So c₃/4 = 1 = W(S). The mean-width normalisation 2·∫ h_S dσ would give 1/2.
 - *Far point.* For S = {(0, 0), (1, 0)} ⊆ ℝ² and e = (0, 1), the hull of S ∪ {J·e} is a right triangle with legs 1 and J. Its first intrinsic volume is half its perimeter, (1 + J + √(1 + J²))/2. This is 10.524938 at J = 10, and W − J → 1/2 = W(S)/2.
 
@@ -163,7 +163,8 @@ Locators: OAI26lib HeckeWeil/T/WidthAPI.lean, the class WidthRules (width_nonneg
 (b) On Site:
 - w(cloud_r(S)) = |r|·w(S) for every finite S ⊆ ℝ²;
 - for nonempty finite S ⊆ ℝ², w({hub(J)} ∪ cloud_r(S)) − J → |r|·w(S)/2 as J → ∞;
-- if R ≥ 0 and ‖x‖ ≤ R on a finite S ⊆ Site, then w(S) ≤ 4R, and w(S ∪ {y}) ≤ ‖y‖ + 4R for every y ∈ Site.
+- if R ≥ 0 and ‖x‖ ≤ R on a finite S ⊆ Site, then w(S) ≤ 10R, and w(S ∪ {y}) ≤ ‖y‖ + 10R for every y ∈ Site;
+- more sharply, under the same hypotheses, w(S) ≤ 4R and w(S ∪ {y}) ≤ ‖y‖ + 4R for every y ∈ Site.
 
 Route.
 - cloud_r is r times the linear isometric embedding a ↦ (0, a), so the first clause follows from 1.3.
@@ -171,8 +172,9 @@ Route.
 - For the bounds:
   - max_(x∈S)⟨g, x⟩ ≤ R·‖g‖, and √(2π)·∫ ‖g‖ dγ_Site = √(2π)·2√(2/π) = 4 (StandardDistributions §10.4).
   - max(⟨g, y⟩, max_(x∈S)⟨g, x⟩) ≤ ⟨g, y⟩⁺ + R·‖g‖, and √(2π)·∫ ⟨g, y⟩⁺ dγ_Site = ‖y‖.
+  - The bounds with 10 follow from those with 4, since 4R ≤ 10R for R ≥ 0. For S = ∅ they read w(∅) = 0 ≤ 10R and w({y}) = 0 ≤ ‖y‖ + 10R.
 
-The library states the bounds with 10 in place of 4 (width_ball, width_insert_ball). The constants of later layers are the library's. They were derived from 10, and they remain true.
+The library states the bounds with 10 (width_ball, width_insert_ball). The constants of later layers are the library's, derived from 10.
 
 *Needs:* §§1.2 and 1.3; StandardDistributions §10.4.
 
@@ -351,15 +353,30 @@ Let |·| be an absolute value on K, possibly archimedean, λ > 0 a scale and W a
 - F(T₁ + ⋯ + T_m) is the bit soft maximum of F(T₁), …, F(T_m) at width W(u) + λ/2, for every block family on a nonempty finite u;
 - moving a leg of dimension q from a to b raises F by at most W({a, b})·log₂ q.
 
-(e) If the flag of C is on, then P is a price at C on S at W exactly when P/ln 2 is an archimedean local price at (|·|, λ, W).
+F is read on grouped tensors (SpectralPointsOfPlacedTensors §§1.1 and 1.3): a placed tensor is read as the tensor on a finite set u of sites containing its placement that has, at each s ∈ u, the legs placed at s grouped into one leg, and dimension 1 where no leg is placed. Its value does not depend on u, that is, F does not change when a tensor is padded to a larger finite set. Moving a leg compares two groupings of one tensor whose legs are indexed by u and one extra leg of dimension q, for a, b ∈ u: the last law says that F of the grouping that puts the extra leg at b is at most F of the grouping that puts it at a, plus W({a, b})·log₂ q, the legs indexed by u staying at their sites.
+
+In Suggested.lean the grouping along a map of leg sets is `groupAlong`, the operator norm for the norms (Σ_x |T_x|²)^(1/2) is `l2OpNorm`, and archimedean local prices are `IsArchLocalPrice`. `groupAlong` numbers the index tuples of a fibre by Mathlib's `Fintype.equivFin`. Another numbering changes a grouped tensor by a permutation of the indices at each site, which no archimedean local price sees: a permutation matrix and its inverse have operator norm 1, or the tensor has no entries.
+
+(e) Let the flag of C be on, with absolute value |·| and scale λ. Placed tensors in coordinates are read on their dense layouts, as in 2.2. Then:
+- if P is a price at C on S at W, then F = P/ln 2, read on dense layouts, is an archimedean local price at (|·|, λ, W);
+- every archimedean local price at (|·|, λ, W) arises so from a price at C on S at W;
+- two prices at C on S at W that agree on dense layouts agree on every layout.
+
+In Suggested.lean this is `isPrice_iff_isArchLocalPrice`.
 
 Route. Unwind the definitions through the dictionary of 2.2:
 - e^(P_i/v) = 2^(F_i/v) for F = P/ln 2 at v = W(u) + λ/2;
-- λ·ln r = ln 2·λ·log₂ r.
+- λ·ln r = ln 2·λ·log₂ r;
+- with the flag on, ‖A‖_op of 2.1 is the operator norm for (Σ_x |T_x|²)^(1/2), and a local matrix between dense layouts on u is c·⊗_(s∈u) A_s, its factors at sites outside u being constants absorbed into c.
 
-ArithmeticTensorPrices §8.3 requires a nonarchimedean absolute value. ArithmeticTensorPricesPartII leaves archimedean local functionals to no roadmap. This clause belongs beside ArithmeticTensorPrices §8.4.
+The three clauses then follow as in the route of 2.4, with permutation matrices in place of O-restrictions:
+- *Dense layouts suffice.* The gluing bijection of a layout L of a nonempty X onto the dense layout of its classes, and its inverse, are local permutation matrices of operator norm 1, so law (4), applied both ways, equates the two prices. For X = ∅ law (1) gives −∞. This proves the third clause.
+- *(⇒)* Data-preserving bijections of index sets change no price, by the same step. They identify the product of two dense layouts with the dense layout of the Kronecker product, a padded tensor with the tensor, and atom_b(X′) × L, for L the dense layout of a tensor on u ∋ a, b, with the grouping that puts the leg X′ at b. So laws (2), (6) and invariance under padding give the corresponding properties of F, with q = |X′|.
+- *(⇐)* Given F, put P(L, T) = ln 2·F of the placed tensor of (L, T), its classes at each site numbered, and P = −∞ when X = ∅. A permutation of the indices at one site changes no value of F, so P does not depend on the numbering, and the laws of F give laws (1)–(6).
 
-*Needs:* §§2.2 and 2.3; ArithmeticTensorPrices §§8.1 and 8.4.
+The definition of archimedean local prices belongs with ArithmeticTensorPrices Layer 8, after §8.5, and is stated here in that layer's generality: every absolute value on every field, every scale and every width function on every set of sites. ArithmeticTensorPrices §8.3 requires a nonarchimedean absolute value, and ArithmeticTensorPricesPartII leaves archimedean local functionals to no roadmap. The dictionary (e) is this roadmap's own.
+
+*Needs:* §§2.2 and 2.3; ArithmeticTensorPrices §§8.1 and 8.4; SpectralPointsOfPlacedTensors §§1.1 and 1.3; Tau Ceti `TauCeti.CoordTensor`, `Matrix.kroneckerPi`; Mathlib `Fintype.equivFin`.
 
 Locators: OAI26lib HeckeWeil/T/Defs.lean (Tariff.F, Tariff.op, and Price with the flag on). The manuscript has no archimedean case.
 
@@ -381,7 +398,7 @@ The entry size and the cut prices (2.3, 2.4); the ℓ² size (2.5); the forced v
 
 ### Dependencies
 
-2.1 needs only the libraries. 2.2 needs SpectralPointsOfPlacedTensors §1.3. 2.3 needs 1.3, 2.1, 2.2 and ArithmeticTensorPrices §§8.1 and 8.4. 2.4 needs 1.3, 2.3, ArithmeticTensorPrices §§8.3–8.5 and 9.2, ArithmeticTensorPricesPartII §1.2 and SpectralPointsOfPlacedTensors §1.3. 2.5 needs 2.2, 2.3 and ArithmeticTensorPrices §§8.1 and 8.4.
+2.1 needs only the libraries. 2.2 needs SpectralPointsOfPlacedTensors §1.3. 2.3 needs 1.3, 2.1, 2.2 and ArithmeticTensorPrices §§8.1 and 8.4. 2.4 needs 1.3, 2.3, ArithmeticTensorPrices §§8.3–8.5 and 9.2, ArithmeticTensorPricesPartII §1.2 and SpectralPointsOfPlacedTensors §1.3. 2.5 needs 2.2, 2.3, ArithmeticTensorPrices §§8.1 and 8.4 and SpectralPointsOfPlacedTensors §§1.1 and 1.3.
 
 ## Layer 3: views, scores and scored prices
 
@@ -851,8 +868,8 @@ For every field K, full tariff C, r ∈ ℝ, finite s₀ ⊆ ℝ² and finite R,
 - g ← g (0) for g confined to s₀;
 - g ← h (c) gives g ← h (d) for d ≥ c, and the same within every s₁ ⊇ s₀;
 - g ← h (c) and h ← k (d) give g ← k (c + d);
-- g + a ← h + b (c + a − b);
-- g ⊗ g′ ← h ⊗ h′ (c + d) if g′ ← h′ (d);
+- g ← h (c) gives g + a ← h + b (c + a − b) for all a, b ∈ ℝ;
+- g ← h (c) and g′ ← h′ (d) give g ⊗ g′ ← h ⊗ h′ (c + d), for g′ and h′ with a common set D of rows;
 - taking rows along D → R and left multiplication by A preserve g ← h (c).
 
 (2) *Partial bijections.* Let g and h be confined to s₀, let x : Z → X_g and y : Z → X_h, a ∈ K and c ∈ ℝ, and suppose:
@@ -900,6 +917,7 @@ Locators: OAI26lib HeckeWeil/T/GetsAPI.lean (GetsRules, GetsAPI); instance Hecke
 
 - The rescoring corollary of (2) agrees with 4.2(e): lowering the score by at most c lowers every test by at most c.
 - In (4), the cost 2u₀·ln|I| vanishes for a single summand.
+- *The shift and product rules need the comparison they start from.* Take the cold tariff over ℚ, r = 1, R = {1, 2}, s₀ = ∅, g = wire_a with a ≠ 0 and h = wire_0. The support {a} of g does not lie in {0} ∪ s₀, so g ← h (c) fails for every c by the confinement condition of 6.1, and so do g + 0 ← h + 0 (c) and g ⊗ k ← h ⊗ k (c) for the one-row wire k = wire_0. Without their premise the two rules would assert both.
 
 ### Examples
 
@@ -1028,7 +1046,7 @@ Route.
 - *Upper bound.* Since ln z ≤ z − 1 (Mathlib `Real.log_le_sub_one_of_pos`), the left side is at most Σ_i q_i·w·(e^(y_i) − 1). Moreover |e^y − 1 − y| ≤ y² for |y| ≤ 1 (Mathlib `Real.abs_exp_sub_one_sub_id_le`). So w·(e^(y_i) − 1) = c_i(w) + O(c_i(w)²/w) → c_i.
 - *Countable families.* soft_w of a nonempty finite subfamily is w·ln of its partial sum, and the empty subfamily gives −∞. The finite partial sums of a summable family of positive terms have least upper bound v (Mathlib `isLUB_hasSum`). For any i ∈ I, v ≥ e^(c_i/w) > 0, and ln is increasing and continuous on (0, ∞).
 
-By the conversion of the Conventions, the same statements hold with log₂ and 2^(·), as ArithmeticTensorPrices §8.1 writes soft maxima. This clause belongs beside that section.
+By the conversion of the Conventions, the same statements hold with log₂ and 2^(·), as ArithmeticTensorPrices §8.1 writes soft maxima. This clause belongs with ArithmeticTensorPrices Layer 8, after §8.5, and is stated here in the generality of §8.1: every finite probability vector, every countable real family and every width.
 
 *Needs:* ArithmeticTensorPrices §8.1; OnlineConvexOptimization §3.2; Mathlib `convexOn_exp`, `ConvexOn.map_sum_le`, `Real.log_le_sub_one_of_pos`, `Real.abs_exp_sub_one_sub_id_le`, `isLUB_hasSum`.
 
@@ -1195,7 +1213,7 @@ Route.
 3. A finite measure on the sphere invariant under the unitary group is its total mass times the uniform law (Tau Ceti `TauCeti.Probability.eq_measure_univ_smul_uniformSphereMeasure`). So ν = (∫ ‖x‖ dμ)·σ_V.
 4. Homogeneity gives f(0) = 0, and f(x) = ‖x‖·f(x/‖x‖) for x ≠ 0. So |f| ≤ M·‖x‖ with M the bound on the sphere, f is μ-integrable, and ∫ f dμ = ∫ f dν = (∫ ‖x‖ dμ)·∫ f dσ_V.
 
-This route builds no Haar measure on the orthogonal group; the library's route averages over it instead (Pupil/Spin.lean). The clause generalises the averaging of MeanWidthAndCauchyFormulas §3.1 to every invariant measure, and belongs beside that section.
+This route builds no Haar measure on the orthogonal group; the library's route averages over it instead (Pupil/Spin.lean). The clause generalises the averaging of MeanWidthAndCauchyFormulas §3.1 to every invariant measure. It belongs with MeanWidthAndCauchyFormulas Layer 3, after §3.3, and is stated here in that layer's generality: every finite-dimensional real inner product space.
 
 *Needs:* StandardDistributions §12.1; Tau Ceti `TauCeti.Probability.eq_measure_univ_smul_uniformSphereMeasure`, `TauCeti.Probability.uniformSphereMeasure`; Mathlib `MeasureTheory.Measure.map`, `MeasureTheory.Measure.withDensity`.
 
@@ -1259,6 +1277,7 @@ For every τ, the spectrum at q = s = 0 has density 1/(2(x² + τ²)^(3/2)).
 
 Route.
 - The mass of a slice at height a is ∫_(ℝ²) β_q(√(a² + ‖z‖²)) dz. Polar coordinates in the plane (Mathlib `MeasureTheory.integral_fun_norm_addHaar`) and the substitution r = √(a² + ρ²) turn it into 2π·∫_(|a|)^∞ r·β_q(r) dr. This is v_q(|a|), because v_q has derivative −2πa·β_q(a) and tends to 0 at infinity (Pupil/Occupation.lean, Pupil/Axis.lean).
+- The slice computation is the case n = 3 of the radial formula of RadonTransform §6.1: the Radon transform of x ↦ f₀(‖x‖) on ℝ³ at distance |a| from the origin is 2π·∫_(|a|)^∞ r·f₀(r) dr. The polar-coordinate computation above derives this case from Mathlib directly. At q = s = 0 and height τ = 2 both give the lens mass 1/4.
 - Scaling by s gives the lens mass.
 - The spectrum density at q = s = 0 is ∫ dz₁/(π(τ² + z₁² + x²)²) = 1/(2(x² + τ²)^(3/2)).
 
@@ -1570,7 +1589,7 @@ Route.
    - On each of them μ = μ′, by dividing by the density.
    - With no mass at 0, μ = μ′.
 
-The case used here is E = Site with μ′ = B_0. ArithmeticTensorProductFormulaPartII cites this clause. InfinitelyDivisibleLawsAndTriangularArrays §3.2 represents infinitely divisible laws by Lévy triplets and states no such uniqueness; this clause belongs beside that section.
+The case used here is E = Site with μ′ = B_0. ArithmeticTensorProductFormulaPartII cites this clause. InfinitelyDivisibleLawsAndTriangularArrays §3.2 represents infinitely divisible real laws by Lévy triplets and proves the triplet unique by a second-difference argument like step 4, but states no determination by hinge integrals. This clause belongs with InfinitelyDivisibleLawsAndTriangularArrays Layer 3, after §3.7, and is stated here for every separable real Hilbert space.
 
 *Needs:* Mathlib `MeasureTheory.Measure.ext_of_charFun`, `MeasureTheory.lintegral_comp_eq_lintegral_meas_lt_mul`, `MeasureTheory.Measure.withDensity`.
 
@@ -1823,14 +1842,12 @@ This roadmap owns:
 - the bound on the Bose density (Layer 12);
 - the two-wire estimate (Layer 13).
 
-It also owns five general clauses that no roadmap in the tree states and that its routes need:
-- the Gaussian formula of the first intrinsic volume (1.2(c));
-- archimedean local prices (2.5(e));
-- soft maxima at large width and countable soft maxima (7.4(m));
-- integrals of homogeneous functions against invariant measures (9.2(i));
-- the determination of a measure by its hinge integrals (11.5(6)).
-
-Each sits in the section of its first use, and names the supplier section beside which it belongs.
+Five of its sections state general facts whose subject is a layer of another roadmap. No roadmap in the tree states them, and the routes here need them. Each is stated above, in the section of its first use, in that layer's generality, and says where it belongs:
+- the Gaussian formula of the first intrinsic volume, 1.2(c): SpectralPointsOfPlacedTensors Layer 8, after §8.3;
+- the definition of archimedean local prices in 2.5: ArithmeticTensorPrices Layer 8, after §8.5 (the dictionary 2.5(e) is this roadmap's own);
+- soft maxima at large width and countable soft maxima, 7.4(m): ArithmeticTensorPrices Layer 8, after §8.5;
+- integrals of homogeneous functions against invariant measures, 9.2(i): MeanWidthAndCauchyFormulas Layer 3, after §3.3;
+- the determination of a measure by its hinge integrals, 11.5(6): InfinitelyDivisibleLawsAndTriangularArrays Layer 3, after §3.7.
 
 It leaves:
 - placed tensors and the first intrinsic volume of finite point sets to SpectralPointsOfPlacedTensors §§1.3 and 8.1;
@@ -1857,7 +1874,7 @@ The weighted type-class values of the planar-prices family are a supremum over t
 
 *Status of the statements.* The manuscript and its library are machine-written and unrefereed, and the library was not built (Conventions). Every statement of Layers 4–13 is an implication about all prices at a tariff on Site at the Gaussian width, or all laws of them. Such prices are not constructed here, and the non-emptiness of that class is proved only in later parts. The Checks use the prices that exist at other widths.
 
-*Lean statements.* Suggested.lean states, with sorry proofs, the headline theorems 1.2(c), 2.4(d) (its first three clauses), 9.2(i), 9.5(f) and (h), 11.5(6), 12.1 and 13.1, with the definitions they need: the Gaussian width, tariffs, layouts, local matrices, prices as a structure of Prop-valued laws, views, scored prices, the volume per row, the Bose measure and the switch. It restates the first intrinsic volume of SpectralPointsOfPlacedTensors §8.1 and the local prices of ArithmeticTensorPrices §§8.1–8.4, since a roadmap file imports no other roadmap's file. The dictionary 2.5(e) is not stated there: archimedean local prices move a leg onto a site that may already carry legs, which needs the grouping of legs of SpectralPointsOfPlacedTensors §1.1, and neither Mathlib nor Tau Ceti has it.
+*Lean statements.* Suggested.lean states, with sorry proofs, the headline theorems 1.2(c), 2.4(d) (its first three clauses), 2.5(e), 9.2(i), 9.5(f) and (h), 11.5(6), 12.1 and 13.1, with the definitions they need: the Gaussian width, tariffs, layouts, local matrices, prices as a structure of Prop-valued laws, the grouping of legs and the ℓ² operator norm, archimedean local prices, views, scored prices, the volume per row, the Bose measure and the switch. It restates the first intrinsic volume of SpectralPointsOfPlacedTensors §8.1, its grouping of legs of §1.1 (with its own numbering of index tuples, which no price sees) and the local prices of ArithmeticTensorPrices §§8.1–8.4, since a roadmap file imports no other roadmap's file.
 
 ## Exact supplier contracts
 
@@ -1867,6 +1884,7 @@ The weighted type-class values of the planar-prices family are a supremum over t
 - `MeasureTheory.tendsto_integral_filter_of_dominated_convergence` (1.2).
 - `Isometry.affineIsometryOfStrictConvexSpace`: isometries of strictly convex spaces are affine (1.3).
 - `AbsoluteValue`, `IsNonarchimedean`, `RingEquiv`, `Matrix`, `Matrix.mulVec`, `EuclideanSpace`, `WithBot` (Conventions, Layers 1 and 2).
+- `Fintype.equivFin`: the numbering of the index tuples of a fibre in the grouping of legs (2.5).
 - `Setoid`, with its complete lattice, `Setoid.ker` and `Setoid.comap`: data, layouts and views (Conventions, 2.2, 3.1).
 - `stdOrthonormalBasis` and `convexHull`: W read in the span of S (1.2).
 - `LinearIsometryEquiv`: the invariance of 9.2.
@@ -1886,11 +1904,12 @@ The weighted type-class values of the planar-prices family are a supremum over t
 - `TauCeti.intrinsicVolume`: the intrinsic volumes through which SpectralPointsOfPlacedTensors §8.1 defines W (1.2, 1.3).
 - `TauCeti.Probability.stdGaussian_map_sphereDirection_prod_norm`, `TauCeti.Probability.stdGaussian_map_norm`, `TauCeti.Probability.integral_id_chiMeasure` and `TauCeti.Probability.uniformSphereMeasure`: the polar decomposition of the standard Gaussian, its norm law, the chi mean and the uniform law on the sphere (1.2).
 - `TauCeti.Probability.eq_measure_univ_smul_uniformSphereMeasure`: an s-finite measure on the unit sphere of a finite-dimensional real inner product space, invariant under the unitary group, is its total mass times the uniform law (9.2).
-- `TauCeti.CoordTensor` and `Matrix.kroneckerPi`: tensors in coordinates on a finite set of sites, their Kronecker product, and the Kronecker product of a family of matrices, in which ArithmeticTensorPrices states local prices (2.2, 2.4).
+- `TauCeti.CoordTensor` and `Matrix.kroneckerPi`: tensors in coordinates on a finite set of sites, their Kronecker product, and the Kronecker product of a family of matrices, in which ArithmeticTensorPrices states local prices (2.2, 2.4, 2.5).
 
 ### From TauCetiRoadmap.SpectralPointsOfPlacedTensors
 
-- §1.3: placed tensors, their products and restrictions (2.2, 2.4).
+- §1.1: grouping of legs along a map of party types, with padding as the case of an injective map (2.5).
+- §1.3: placed tensors, their products and restrictions (2.2, 2.4, 2.5).
 - §8.1: W of a nonempty finite point set, its laws and its integral formula W = c_d·∫ h_S dσ (1.2, 1.3).
 
 ### From TauCetiRoadmap.ArithmeticTensorPrices
