@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15766 mistakes recorded on the board: 8851 misprints, 4157 errors, 2235 gaps, 523 unparsed bullets.
+15768 mistakes recorded on the board: 8851 misprints, 4158 errors, 2236 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -14964,6 +14964,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at §4.2 and §9.1, (9.1.2), pp. 252, 256 (Montgomery1987 line 457; Montgomery1987 line 633): the source says the sieved continuation covers every prime between the bounds, with PAIR queues indexed by |q|<w; it should be handle primes dividing w separately; B₁=3, B₂=30, w=5 misses prime 5 and accesses undefined Q₋₅; affects a stated result. Found by ECM (ERRATA-ECM at 6c5fb15, 2026-10-24, codex gpt-6-astra).
 - **Error** at §4.2, (4.2.1), pp. 252–253 (Montgomery1987 line 449; Montgomery1987 line 493): the source says every emitted pair satisfies v≥2a_min; it should be flush expired queues before advancing a_min; with B₁=100, w=u_max=30, L=2, prime 271 advances a_min to 4 before emitting (6,7); affects a stated result. Found by ECM (ERRATA-ECM at 6c5fb15, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at §9.2, p. 257 (Montgomery1987 line 680): the source says the auxiliary prime s may divide the transformed value difference F(vw)−F(u); it should be the factor p divides that difference when s divides the corresponding transformed index sum or difference; affects nothing. Found by ECM (ERRATA-ECM at 6c5fb15, 2026-10-24, codex gpt-6-astra).
+
+## MOR19
+
+- **Gap** at the proof of Corollary 1.5, printed p. 8: the source says the source starts a pencil in the linear system of an arbitrary smooth ample divisor; it should be justify this step or supply another argument when the linear system has dimension zero; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at d6bf4bd, 2026-12-21, codex gpt-6-astra).
+- **Error** at the proof of Corollary 1.5, printed p. 9: the source says an arbitrary extended line bundle as a pullback times one power of the total exceptional divisor; it should be allow separate exceptional components when the centre is disconnected; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at d6bf4bd, 2026-12-21, codex gpt-6-astra).
 
 ## moretbailly89
 
