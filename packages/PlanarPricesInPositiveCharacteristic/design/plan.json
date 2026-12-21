@@ -1,0 +1,866 @@
+{
+ "roadmap": "PlanarPricesInPositiveCharacteristic",
+ "title": "Planar prices in positive characteristic",
+ "parent": null,
+ "summary": "For every m >= 2 the crossing tensor has no exact resolution modulo m (through a residue reading of the diagonal argument), so no cheap resolutions over F_p; hence for every field of characteristic p a dual-test price on R^2 with Euclidean wires. Over every field a minimal such price is a geometric price, and the planar forms (P), (P'), (P_L), (S), (N) are equivalent and hold in each characteristic p; with characteristic 0 from ArithmeticTensorPricesPartII, over every field.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Dual-test prices, price systems and local prices",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "dualTested_iff_mem_span",
+     "statement": "Over a field K that is not a number field, a tensor t with index set X is dual-tested by a set A of objects at precision c and entropy b iff some set Q of at most 2^b tensors with index set X, each an object of A in the placement of t, has t in its K-span; hence x is asymptotically spanned by U iff for every eps > 0 some finite alphabet of restrictions of products of elements of U writes x^n, for all large n, as a K-linear combination of at most 2^(eps n) words of length n.",
+     "hypotheses": [
+      "K is a field that is not a number field",
+      "S a set of sites, A a set of objects over K with legs in S",
+      "c, b real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/NonTree.lean (span), over F_p"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "mathlib:Submodule.exists_dual_map_eq_bot_of_notMem"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "precision over Q",
+       "kind": "non-example",
+       "statement": "Over Q with c = 1, t = (1,0), Q = {(1,5)}: every 1-short f annihilating Q is 0, so t is dual-tested but not in the span; over F_3, f = (1,1) separates."
+      },
+      {
+       "name": "negative entropy",
+       "kind": "degenerate",
+       "statement": "For b < 0, Q is empty and t is dual-tested iff t = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "DualTestPrice.toPriceSystem",
+     "statement": "For a dual-test price p on a set X of sites over a field K: d_p is a pseudometric, and the restrictions H_S(T) = p(T) to finite S with at least two points (0 at zero tensors, zero on single points) form a price system on (X, d_p) whose prices have sum constant w_p(S) and whose shared-bit price is w_p; every object has the price of its grouped tensor.",
+     "hypotheses": [
+      "K any field",
+      "X any set of sites",
+      "p a dual-test price on X over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Existence.lean (log, laws); proved here"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:SpectralPointsOfPlacedTensors §1.3",
+      "roadmap:SpectralPointsOfPlacedTensors §4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1"
+     ],
+     "api": [
+      {
+       "name": "pull-back and multiples",
+       "role": "construction",
+       "statement": "For g : S -> S' and c >= 0, x |-> c * q(g_* x) is a dual-test price on S with wire pseudometric c * d_q(g a, g b)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two sites",
+       "kind": "computation",
+       "statement": "On {a,b} at distance l, H = l log2 rank; e0⊗e0 + e1⊗e1 = E_ab(2) attains the sum constant l."
+      },
+      {
+       "name": "constant map",
+       "kind": "degenerate",
+       "statement": "The pull-back along a constant map vanishes on every object."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "PriceSystem.toDualTestPrice",
+     "statement": "Over a field K that is not a number field, every price system H on a pseudometric space (X, d), read on objects with value 0 at zero, is a dual-test price on X with d_p = d; this and 1.2 are mutually inverse.",
+     "hypotheses": [
+      "K a field that is not a number field",
+      "H a price system on (X, d) over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "proved here (the library uses only the direction of 1.2)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:SpectralPointsOfPlacedTensors §1.3",
+      "roadmap:SpectralPointsOfPlacedTensors §4.1",
+      "roadmap:SpectralPointsOfPlacedTensors §4.4",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "route needs exact spans",
+       "kind": "non-example",
+       "statement": "Over Q a dual test is weaker than a span (1.1), so the route does not apply over number fields; the converse over number fields is not claimed."
+      },
+      {
+       "name": "cut pseudometric",
+       "kind": "compatibility",
+       "statement": "The finite model of the flattening rank across A = {1,2} on four sites is a dual-test price over F_p with tree-like cut pseudometric (pair sums 0, 2, 2)."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "DualTestPrice.isLocalPrice",
+     "statement": "For a dual-test price p on X over K, the function F = p on nonzero objects and -inf at zero is a local price for the trivial absolute value of K at the width function w_p, whose pair values are d_p.",
+     "hypotheses": [
+      "K any field",
+      "p a dual-test price on X over K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "proved here"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "gap:price-systems-are-local-prices",
+      "roadmap:ArithmeticTensorPrices §8.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two sites",
+       "kind": "computation",
+       "statement": "On {a,b} at distance g, F = g log2 rank and F(E_ab(2)) = g = soft_g(0,0)."
+      },
+      {
+       "name": "value at zero",
+       "kind": "non-example",
+       "statement": "With value 0 at zero the law would ask g = soft_g(g,0) = g log2 3."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The residue reading of the diagonal argument",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "residueReading",
+     "statement": "For m >= 2, the definitions of ArithmeticTensorPricesPartII §8.1 with five changes: host value F_m(x) = sum over wirings of the product at pin 0; soup value counts only valid multisets of exponent sum 0; bundle value counts only tuples of exponent 0 and the compression factor 2^j becomes [j = 0]; eps-near modulo m means |u - u' - m z| <= eps; the patch identity becomes all e_j = 0 and congruence modulo m of partition functions.",
+     "hypotheses": [
+      "m an integer, m >= 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NumberTheory/Transcendence/Tensor/Diagonal: Flavor.lean (Flavor, cash, modulus, Expands), Near.lean (Near), Soup.lean (Soup.term, Host.val), GrammarKnit.lean (bundleValue), GrammarSpec.lean (Compression), PatchSpec.lean (PatchRule), flavour residue m"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §8.1"
+     ],
+     "api": [
+      {
+       "name": "integer values",
+       "role": "lemma",
+       "statement": "Residue host and soup values are integers; for integers and eps < 1/2, eps-nearness modulo m is congruence modulo m."
+      },
+      {
+       "name": "composition",
+       "role": "lemma",
+       "statement": "eps- and delta-nearness modulo m compose to (eps + delta)-nearness."
+      }
+     ],
+     "tests": [
+      {
+       "name": "m = 2 is not dyadic",
+       "kind": "non-example",
+       "statement": "Pin counts (0, 1) at pins (0, 1): dyadic value 1/2, residue value 0."
+      },
+      {
+       "name": "nearness on integers",
+       "kind": "computation",
+       "statement": "7 and 1 are 0-near modulo 3; 7 and 2 are not 1/4-near modulo 3."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "residueInputs",
+     "statement": "For every m >= 2, in the residue reading at m: (a_m) host diagonal; (c_m) the patch rule at m implies the compression property at m; (d_m) phase A; (e_m) phase B, as in ArithmeticTensorPricesPartII §8.1 with nearness modulo m. Stated with locators only.",
+     "hypotheses": [
+      "m an integer, m >= 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Host.stepFlavor, PatchImpliesCompression.stepFlavor, CompressionImpliesPhaseA.stepFlavor, Recut.stepFlavor at flavour residue m, as applied in FunctionFieldBSD/SpectralPrices/NoPatch.lean (no_patch); statements Diagonal/Host.lean (HostDiagonal), GrammarSpec.lean, Final.lean (PhaseA), SoupFast.lean (PhaseB)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "not_patchRule_residue",
+     "statement": "For every integer m >= 2 the patch rule at m fails.",
+     "hypotheses": [
+      "m an integer, m >= 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/SpectralPrices/NoPatch.lean (no_patch); Diagonal/Final.lean (diagonal_impossible)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m = 1",
+       "kind": "degenerate",
+       "statement": "At m = 1, z = 1 gives |1 - 1| = 0 <= 1/2; the argument needs m >= 2."
+      },
+      {
+       "name": "budgets",
+       "kind": "computation",
+       "statement": "1/4 + 1/4 = 1/2 < 1 = |1 - 2*1| at m = 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Exact resolutions of the crossing modulo an integer",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "HasExactResolutionMod",
+     "statement": "For m >= 1: for every D >= 1 and all large w, at most 2^floor(w/D) square terms of load <= w with integral tables bounded by 2^w whose sum is congruent to X_w modulo m. (a) passes to divisors; (b) for prime p, equivalent to cheap resolutions over F_p; (c) the table bound is no restriction modulo m.",
+     "hypotheses": [
+      "m an integer, m >= 1",
+      "p prime in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/Exact.lean (Resolution)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §5.1",
+      "roadmap:SpectralPointsOfPlacedTensors §9.1",
+      "roadmap:SpectralPointsOfPlacedTensors §9.2"
+     ],
+     "api": [
+      {
+       "name": "divisors",
+       "role": "lemma",
+       "statement": "An exact resolution modulo m is one modulo every divisor of m."
+      },
+      {
+       "name": "primes",
+       "role": "characterisation",
+       "statement": "For p prime: exact resolution modulo p iff cheap resolutions over F_p."
+      },
+      {
+       "name": "table bound",
+       "role": "lemma",
+       "statement": "For 2^w >= m tables may be taken in {0, ..., m-1}."
+      }
+     ],
+     "tests": [
+      {
+       "name": "D = 1",
+       "kind": "computation",
+       "statement": "The binor resolution gives 2^w terms with tables 0, +-1 for every m."
+      },
+      {
+       "name": "m = 1",
+       "kind": "degenerate",
+       "statement": "The empty family is an exact resolution modulo 1."
+      },
+      {
+       "name": "lifting",
+       "kind": "computation",
+       "statement": "Over F_3, -1 lifts to 2 <= 2^w; modulo 6 gives modulo 2 and 3."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "patchRule_of_hasExactResolutionMod",
+     "statement": "For m >= 2, an exact resolution modulo m gives the patch rule at m, with M = 1 (outline of the library's polygon calculus).",
+     "hypotheses": [
+      "m an integer, m >= 2",
+      "the crossing has an exact resolution modulo m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/SpectralPrices/Exact.lean (digits, of_thin, of_spot, depth_lemma, straighten, proof of impossible), with Diagonal/PatchFinish.lean"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "roadmap:SpectralPointsOfPlacedTensors §9.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "digits",
+       "kind": "computation",
+       "statement": "4 = 1 + 1 + 1 + 1 modulo 5: residues are sums of at most m digits in {-1,0,1}."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "not_hasExactResolutionMod",
+     "statement": "For every m >= 2 the crossing has no exact resolution modulo m; hence for every prime p no cheap resolutions over F_p. Second route via ArithmeticTensorPricesPartII §§9.2(b), 2.3(b) and ArithmeticTensorPrices §9.3(d).",
+     "hypotheses": [
+      "m an integer, m >= 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/SpectralPrices/Exact.lean (impossible)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "D >= 2",
+       "kind": "degenerate",
+       "statement": "The clause D = 1 always holds, so the failing D is at least 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Planar dual-test prices in positive characteristic",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "not_hasCheapResolutions_iff_exists_nonTree",
+     "statement": "(a) Over any field, a dual-test price on four sites with non-tree wire pseudometric excludes cheap resolutions. (b) Over a field that is not a number field, no cheap resolutions gives a dual-test price on four sites non-tree at the crossing pairing.",
+     "hypotheses": [
+      "K a field; in (b) not a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/SpectralPrices/NonTree.lean (buy, non_tree), over F_p"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:SpectralPointsOfPlacedTensors §4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §4.3",
+      "roadmap:SpectralPointsOfPlacedTensors §9.1",
+      "roadmap:SpectralPointsOfPlacedTensors §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "tree-like prices exist",
+       "kind": "non-example",
+       "statement": "Cut pseudometrics of flattening ranks are tree-like dual-test prices over F_p."
+      },
+      {
+       "name": "crossing pairing",
+       "kind": "computation",
+       "statement": "Unit square: 2 sqrt 2 against 2 and 2."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "exists_euclidean_of_nonTree",
+     "statement": "Over any field K, if some dual-test price on a finite set of sites violates the four-point condition, some dual-test price on R^2 over K has Euclidean wires; conversely.",
+     "hypotheses": [
+      "K any field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/SpectralPrices/Existence.lean (instance of Existence via Geometry, plane); Schanuel/Cube/Geodesic.lean (plane)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ArithmeticTensorPricesPartII §6.1",
+      "roadmap:ArithmeticTensorPricesPartII §6.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "mathlib:IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three sites",
+       "kind": "degenerate",
+       "statement": "Every pseudometric on three points is a tripod metric, so four sites are needed."
+      },
+      {
+       "name": "bound D",
+       "kind": "computation",
+       "statement": "o = 0, S = {o,(1,0)}, x = (2,0), y = (0,3): |r x - r y| = 1 <= 2 + sqrt 13 + 3."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "exists_euclidean_dualTestPrice_of_charP",
+     "statement": "For every prime p and every field K of characteristic p, some dual-test price on R^2 over K has wire pseudometric |a - b|.",
+     "hypotheses": [
+      "p prime",
+      "K a field of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/SpectralPrices/Spec.lean (Existence), Existence.lean (instance), NonTree.lean (non_tree); consumer RankTests/Rectangles/Shear.lean (shear_hard)"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "mathlib:ZMod.castHom"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "infinite field",
+       "kind": "compatibility",
+       "statement": "F_2(t) is covered through change of field from F_2."
+      },
+      {
+       "name": "char 0 excluded from this route",
+       "kind": "non-example",
+       "statement": "4.1(b) fails over Q (1.1), so characteristic 0 uses ArithmeticTensorPricesPartII §8.4(d)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Convexity, the shared bit and geometric prices from dual-test prices",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "PriceSystem.jointConvex",
+     "statement": "For a price system H on (X, d) over K and placements x, y, z of the legs of T with z_i at fraction t between x_i and y_i for d (legs of dimension >= 2), H(T; z) <= (1-t) H(T; x) + t H(T; y); likewise for dual-test prices.",
+     "hypotheses": [
+      "K any field",
+      "H a price system on a pseudometric space",
+      "t in [0,1]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "proved here from ArithmeticTensorPricesPartII §1.1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "gap:price-systems-are-local-prices",
+      "roadmap:ArithmeticTensorPricesPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wire",
+       "kind": "computation",
+       "statement": "Ends (0,0),(2,0) and (0,0),(0,2), t = 1/2: sqrt 2 <= 2."
+      },
+      {
+       "name": "t = 0",
+       "kind": "degenerate",
+       "statement": "Both sides are H(T; x)."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "PriceSystem.sharedBitPrice_eq_firstIntrinsicVolume",
+     "statement": "For a price system on a convex subset C of a real inner product space with the distance of E, the shared-bit price is V_1 on finite nonempty subsets; for a dual-test price on C with Euclidean wires, w_p = V_1.",
+     "hypotheses": [
+      "E real inner product space",
+      "C convex",
+      "K any field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "proved here from SpectralPointsOfPlacedTensors §8.3"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1",
+      "roadmap:SpectralPointsOfPlacedTensors §1.2",
+      "roadmap:SpectralPointsOfPlacedTensors §7.2",
+      "roadmap:SpectralPointsOfPlacedTensors §7.3",
+      "roadmap:SpectralPointsOfPlacedTensors §7.4",
+      "roadmap:SpectralPointsOfPlacedTensors §8.1",
+      "roadmap:SpectralPointsOfPlacedTensors §8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "Unit square 2; equilateral triangle 3/2; regular tetrahedron about 1.8245."
+      },
+      {
+       "name": "star tree",
+       "kind": "non-example",
+       "statement": "The star-tree function on a triangle and its centre gives 1.577 > 3/2 and is not a restriction of such a shared-bit price."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "DualTestPrice.minimal_homogeneous",
+     "statement": "For a real normed space E and the set P of dual-test prices on E over K with Euclidean wires: P is compact with a pointwise minimal element when nonempty; every member satisfies p(a x) <= a p(x) for 0 < a <= 1; every minimal member is positively homogeneous.",
+     "hypotheses": [
+      "K any field",
+      "E real normed space"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "proved here; ArithmeticTensorPricesPartII §9.0(b) uses the minimal price over number fields (Schanuel/Cube/Plane.lean)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "mathlib:IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed",
+      "mathlib:zorn_ge₀"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "label at a triangle",
+       "kind": "computation",
+       "statement": "1.707 at the corners (0,0),(1,0),(0,1), 0.854 after dilation by 1/2."
+      },
+      {
+       "name": "dilation on a wire",
+       "kind": "degenerate",
+       "statement": "a^-1 |a u - a v| = |u - v|, so D_a maps P to P; D_1 is the identity."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "isGeometricPrice_of_minimal",
+     "statement": "For a dual-test price p on R^2 over K with Euclidean wires, F (p, -inf at zero) is a local price at width V_1; if p is pointwise minimal, F is a geometric price over K.",
+     "hypotheses": [
+      "K any field",
+      "p a dual-test price on R^2 with Euclidean wires"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "proved here"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:ArithmeticTensorPrices §8.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "F(E_ab(q)) = |a-b| log2 q; label at the unit square 2 log2 q; dilation by 3 triples both."
+      },
+      {
+       "name": "not the entry size",
+       "kind": "non-example",
+       "statement": "The entry size is local only at width 0, while V_1 of two distinct points is positive."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The planar forms",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "planarForms_equiv",
+     "statement": "For a prime p, the forms (P)_p geometric price over the algebraic closure of F_p, (P')_p Euclidean spectral points on finite planar sets over it, (P_L)_p planar dual-test prices over every field of characteristic p, (S)_p a Euclidean price system on R^2 over some field of characteristic p, (N)_p no cheap resolutions over F_p, are equivalent.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26TCD",
+      "where": "Definition 2.18 and Theorem 2.20 (p. 15), for (P')_p"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.1",
+      "target:4.2",
+      "target:5.4",
+      "roadmap:ArithmeticTensorPrices §8.5",
+      "roadmap:ArithmeticTensorPrices §9.3",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:SpectralPointsOfPlacedTensors §4.2",
+      "roadmap:SpectralPointsOfPlacedTensors §4.3",
+      "roadmap:SpectralPointsOfPlacedTensors §5.1",
+      "roadmap:SpectralPointsOfPlacedTensors §5.2",
+      "roadmap:SpectralPointsOfPlacedTensors §9.2",
+      "roadmap:AsymptoticSpectra §3.1",
+      "mathlib:AlgebraicClosure",
+      "mathlib:ZMod.castHom"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two points",
+       "kind": "computation",
+       "statement": "Matrix rank, F(E_xy(2)) = 2, a = l."
+      },
+      {
+       "name": "scale",
+       "kind": "computation",
+       "statement": "a = V_1 = 2 on the unit square: side sqrt 2, diagonal 2^(sqrt 2 / 2) = 1.633 <= 2."
+      },
+      {
+       "name": "flattening rank",
+       "kind": "non-example",
+       "statement": "Across {x} on three non-collinear points: values a, a, 0."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "planarForms_consequences",
+     "statement": "If the forms hold at p, then for every field K of characteristic p: a geometric price over K; a price system on R^2 with Euclidean wires and shared-bit price V_1; spectral points F_S with V_1(S) log2 F_S(E_xy(2)) = |x-y|; a non-tree spectral point on four parties; no cheap resolutions over K.",
+     "hypotheses": [
+      "p prime with the forms of 6.1",
+      "K a field of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "proved here"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "target:6.1",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPrices §9.3",
+      "roadmap:SpectralPointsOfPlacedTensors §5.2",
+      "roadmap:SpectralPointsOfPlacedTensors §8.1",
+      "roadmap:SpectralPointsOfPlacedTensors §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "half the distance",
+       "kind": "computation",
+       "statement": "Unit square with V_1 = 2: sqrt 2 > 1."
+      },
+      {
+       "name": "shared bit at a triangle",
+       "kind": "computation",
+       "statement": "V_1 = 1.707 between sqrt 2 and 2."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "planarForms_hold",
+     "statement": "For every prime p the five forms hold, with the statements of 6.2 over every field of characteristic p; second route via ArithmeticTensorPricesPartII §§9.2(b), 2.3(b) and ArithmeticTensorPrices §9.3(b)-(c).",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/SpectralPrices/Spec.lean (Existence) and Existence.lean (instance)"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "routes meet",
+       "kind": "compatibility",
+       "statement": "Both routes pass through (N)_p."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "everyField",
+     "statement": "Over every field K: a planar dual-test price with Euclidean wires; a geometric price; a price system on R^2 with Euclidean wires, every such having shared-bit price V_1; Euclidean spectral points on finite planar sets; a four-party spectral point violating the four-point condition; no cheap resolutions.",
+     "hypotheses": [
+      "K any field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "proved here from 4.3, 6.2 and ArithmeticTensorPricesPartII §§8.4(d), 9.3"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:5.2",
+      "target:5.4",
+      "target:6.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:ArithmeticTensorPrices §9.3",
+      "roadmap:SpectralPointsOfPlacedTensors §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "both characteristics",
+       "kind": "compatibility",
+       "statement": "F_2 via 4.3 and 6.2; Q via 5.4 from ArithmeticTensorPricesPartII §8.4(d)."
+      },
+      {
+       "name": "shared bit forced",
+       "kind": "non-example",
+       "statement": "No price system on R^2 with Euclidean wires has shared-bit price sqrt 2 on the unit square: 5.2 gives 2."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§6.1",
+    "§6.2",
+    "§8.1",
+    "§8.4",
+    "§9.2",
+    "§9.3"
+   ],
+   "what": "joint convexity of local prices; residue geometric prices and an arithmetic geometric price over Q (second routes); wire laws and the tensor-free metric theorem; the definitions of the diagonal argument; dual-test prices with laws, separation, compactness, insertion, change of field and the characteristic-0 plane; characteristic-0 statements"
+  },
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§5.1",
+    "§5.2",
+    "§7.2",
+    "§7.3",
+    "§7.4",
+    "§8.1",
+    "§8.3",
+    "§9.1",
+    "§9.2",
+    "§9.3"
+   ],
+   "what": "labels, placed tensors, prices and normalisation, price systems and finite models, shared-bit laws, V1 and its five laws, the crossing tensor, square terms and the four-point criterion"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§5.1",
+    "§8.4",
+    "§8.5",
+    "§9.2",
+    "§9.3",
+    "Layer 9"
+   ],
+   "what": "square terms as contractions of tables, local and geometric prices, their price systems and the exclusion of cheap resolutions; an addition at the end of Layer 9 (price systems as local prices)"
+  },
+  {
+   "roadmap": "AsymptoticSpectra",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "spectral points of tensors"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "RankTestsAndBlockApproximation",
+   "what": "the planar hypothesis Euc(k) over every field (6.4(c)), the passage from dual-test prices to price systems (1.2), and PC3 = 4.3, PC4(c) = 6.1-6.3"
+  },
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "what": "the planar input (P')_p for every prime p (6.1, 6.3)"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "what": "positive characteristic counterparts of its 8.4(d) and 9.3(b)-(c) (4.3, 6.2)"
+  },
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "what": "its four-point criterion 9.2 decided over every field (6.4)"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "what": "the hypothesis of its 9.3(d) holds over every field (6.4(b))"
+  },
+  {
+   "roadmap": "GaussianModelsFromPlanarPrices",
+   "what": "joint convexity of price systems and the shared bit of flats (5.1, 5.2), which contain its tensor-valuation statements"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "price-systems-are-local-prices",
+   "title": "Price systems as local prices for the trivial absolute value",
+   "neededBy": [
+    "1.4",
+    "5.1"
+   ],
+   "detail": "Let K be a field and H a price system on a pseudometric space (X, d) over K with shared-bit price delta. Then delta is a width function with delta({a,b}) = d(a,b), and F = H on nonzero placed tensors, -inf at zero, is a local price for the trivial absolute value of K at width delta (ArithmeticTensorPrices §8.4): the converse of §9.3(b). Route: flexible-price laws (SpectralPointsOfPlacedTensors §§1.3, 4.1, 5.1); the ordinary sum of a block family is ≈ the direct sum of its grouped members (0/1 matrices sending each member's index tuples to its summand; converse by SpectralPointsOfPlacedTensors §1.4(c)); on S with delta(S) > 0, H = delta(S) log2 of a spectral point (SpectralPointsOfPlacedTensors §§4.2, 4.4), additive under direct sums; delta(S) = 0 gives soft_0 = max.",
+   "needs": "ArithmeticTensorPrices does not state that a price system, given the value minus infinity at zero tensors, is a local price for the trivial absolute value at its shared-bit price.",
+   "supplier": "ArithmeticTensorPrices",
+   "section": "Layer 9: Laws of local prices"
+  }
+ ]
+}
