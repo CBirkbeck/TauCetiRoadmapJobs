@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticKTheory~10",
+  "head": "9b45194f29fb2dbc195a12e5c42de46e23b56b56",
+  "pr": 7211,
+  "folder": "EllipticKTheory",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 39 changed lines since ef89d56; checked previous remarks, changed weight-one and field-limit comparisons and supplier citations, computed adversarial instances, PR title and description, editorial fingerprint classifications, legal cached source passages and unchanged Lean file. Automatic gate passed; dependency and section checks independently passed; direct Lean elaboration succeeded with only sorry warnings. Untouched seeded targets and signatures were not re-reviewed.",
+  "text": "d084fa2b077115a1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9b45194f29fb2dbc195a12e5c42de46e23b56b56",
+   "head": "9b45194f29fb2dbc195a12e5c42de46e23b56b56",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: Add general noetherian-scheme Adams pullback and the motivic-tower comparison with coefficient edge and section maps to `TauCetiRoadmap/SchemeKTheoryOperations/README.md`, then replace the corres",
+    "where": "SchemeKTheoryOperations Layers 4 and 6",
+    "raised": "PRREVIEW-EllipticKTheory~10"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: Refresh the EllipticKTheory editorial record in `goals/fingerprint-changes/ArithmeticKTheory-84f203c4.toml:25` for all 21 changed units, including the weight-one and field-limit citation repair i",
+    "where": "goals/fingerprint-changes/ArithmeticKTheory-84f203c4.toml",
+    "raised": "PRREVIEW-EllipticKTheory~10"
+   }
+  ]
+ }
+}
