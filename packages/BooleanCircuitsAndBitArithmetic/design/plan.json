@@ -262,7 +262,7 @@
           "id": "2.1",
           "kind": "theorem",
           "name": "TauCeti.circuitSize_le_truthTable",
-          "statement": "Every f : {0,1}^n → {0,1} has a circuit over B₂ with ≤ L(n) gates and depth ≤ Δ(n), where L(0) = 0, L(1) = 1, L(n) = 3·2^(n−2) − 2 and Δ(0) = 0, Δ(1) = 1, Δ(n) = 2n − 3 for n ≥ 2. Over B_r with r ≥ n ≥ 1 one gate. A map to {0,1}^p: ≤ p·L(n) gates, depth ≤ Δ(n).",
+          "statement": "Every f : {0,1}^n → {0,1} has a circuit over B₂ with ≤ L(n) gates and depth ≤ Δ(n), where L(0) = 0, L(1) = 1, L(n) = 3·2^(n−2) − 2 and Δ(0) = 0, Δ(1) = 1, Δ(n) = 2n − 3 for n ≥ 2. Over B_r with r ≥ n ≥ 1 one gate. A map to {0,1}^p: ≤ p·L(n) gates, depth ≤ Δ(n). In particular, for n ≥ 1, ≤ 3·2^(n−1) − 2 gates and depth ≤ 2n − 1; for n = 0, no gate.",
           "hypotheses": [],
           "locator": {
             "source": "proved here",
@@ -287,13 +287,18 @@
               "name": "TauCeti.truthTableSize_mono",
               "role": "theorem",
               "statement": "L and Δ are monotone"
+            },
+            {
+              "name": "TauCeti.circuitSize_le_three_mul_two_pow",
+              "role": "theorem",
+              "statement": "for n ≥ 1 every f : {0,1}^n → {0,1} has a circuit over B₂ with ≤ 3·2^(n−1) − 2 gates and depth ≤ 2n − 1; for n = 0 one with no gate"
             }
           ],
           "tests": [
             {
               "name": "values",
               "kind": "computation",
-              "statement": "L = 0,1,1,4,10,22,46 and Δ = 0,1,1,3,5,7,9 for n = 0..6; L(12) = 3070, Δ(12) = 21"
+              "statement": "L = 0,1,1,4,10,22,46 and Δ = 0,1,1,3,5,7,9 for n = 0..6; L(12) = 3070, Δ(12) = 21; against 3·2^(n−1) − 2 = 1, 4, 10, 22 and 2n − 1 = 1, 3, 5, 7 for n = 1..4"
             },
             {
               "name": "selector expansion",
@@ -346,7 +351,7 @@
           "id": "2.3",
           "kind": "theorem",
           "name": "TauCeti.circuitSize_le_mul_of_basis",
-          "statement": "If every ω ∈ Ω has a circuit over Ω′ with ≤ c gates and depth ≤ e, then for f with C_Ω(f) < ⊤: C_Ω′(f) ≤ c·C_Ω(f) and D_Ω′(f) ≤ e·D_Ω(f). Corollaries: C_(B₂) ≤ L(r)·C_(B_r), D_(B₂) ≤ Δ(r)·D_(B_r); over {∧, ∨, ¬}, C ≤ 4·C_(B₂) and D ≤ 3·D_(B₂).",
+          "statement": "If every ω ∈ Ω has a circuit over Ω′ with ≤ c gates and depth ≤ e, then for f with C_Ω(f) < ⊤: C_Ω′(f) ≤ c·C_Ω(f) and D_Ω′(f) ≤ e·D_Ω(f). Corollaries: C_(B₂) ≤ L(r)·C_(B_r), D_(B₂) ≤ Δ(r)·D_(B_r), hence C_(B₂)(f) ≤ (3·2^(r−1) − 2)·C_(B_r)(f) and D_(B₂)(f) ≤ (2r − 1)·D_(B_r)(f) for r ≥ 1 and every f (factors ≥ 1, so the right side is ⊤ when f has no circuit over B_r); over {∧, ∨, ¬}, C ≤ 4·C_(B₂) and D ≤ 3·D_(B₂).",
           "hypotheses": [
             "C_Ω(f) < ⊤"
           ],
@@ -369,6 +374,11 @@
               "name": "TauCeti.circuitSize_standard_le",
               "role": "theorem",
               "statement": "the standard basis with c = 4, e = 3"
+            },
+            {
+              "name": "TauCeti.circuitSize_two_le_of_arity",
+              "role": "theorem",
+              "statement": "for r ≥ 1 and every f: C_(B₂)(f) ≤ (3·2^(r−1) − 2)·C_(B_r)(f) and D_(B₂)(f) ≤ (2r − 1)·D_(B_r)(f)"
             }
           ],
           "tests": [
@@ -381,6 +391,11 @@
               "name": "xor attains",
               "kind": "computation",
               "statement": "x ⊕ y over {∧, ∨, ¬}: C = 4 = 4·1, D = 3 = 3·1"
+            },
+            {
+              "name": "majority",
+              "kind": "computation",
+              "statement": "majority of three bits: one gate of B₃; ((a ⊕ b) ∧ (b ⊕ c)) ⊕ b attains L(3) = 4 over B₂, no three-gate circuit over B₂ exists, and the factor 10 is not attained"
             }
           ]
         },
@@ -404,6 +419,11 @@
               "name": "small cases",
               "kind": "computation",
               "statement": "n = 0, s = 0: 2; n = 1, s = 0: 3 (both attained); n = 0, s = 1: 192"
+            },
+            {
+              "name": "unary gates",
+              "kind": "non-example",
+              "statement": "counted with unary gates, the circuits over B₂ with n = 0 and exactly one gate number (16·2² + 4·2)·3 = 216 > 192: the reduction to binary gates is needed"
             }
           ]
         },
@@ -411,7 +431,7 @@
           "id": "2.5",
           "kind": "theorem",
           "name": "TauCeti.exists_circuitSize_gt",
-          "statement": "For n ≥ 6 some f : {0,1}^n → {0,1} has C_(B₂)(f) > 2^n/(2n).",
+          "statement": "For n ≥ 6 some f : {0,1}^n → {0,1} has C_(B₂)(f) > 2^n/(2n). In particular this holds for every n ≥ 7.",
           "hypotheses": [],
           "locator": {
             "source": "savage1998",
@@ -420,7 +440,13 @@
           "prerequisites": [
             "target:2.4"
           ],
-          "api": [],
+          "api": [
+            {
+              "name": "TauCeti.exists_circuitSize_gt_of_seven_le",
+              "role": "theorem",
+              "statement": "for n ≥ 7 some f : {0,1}^n → {0,1} has C_(B₂)(f) > 2^n/(2n)"
+            }
+          ],
           "tests": [
             {
               "name": "threshold",
@@ -499,7 +525,7 @@
           "id": "3.3",
           "kind": "theorem",
           "name": "TauCeti.BoolCircuit.models_gateCNF_iff",
-          "statement": "The clauses of the gate equations (per gate of arity m, one per pattern a ∈ {0,1}^m, constant arguments dropped or the clause omitted) form a CNF over x, v with ≤ 2^r·s clauses of ≤ r + 1 literals (≤ 4 of ≤ 3 per B₂ gate); its models are Sol(C); with the unit clause on an output that is an input or a gate, it is satisfiable ↔ that output is 1 at some x.",
+          "statement": "The clauses of the gate equations (per gate of arity m, one per pattern a ∈ {0,1}^m, constant arguments dropped or the clause omitted) form a CNF over x, v with ≤ 2^r·s clauses of ≤ r + 1 literals (≤ 4 of ≤ 3 per B₂ gate); its models are Sol(C); for every output o, with the clause asserting o (the unit clause of o for an input or a gate; nothing for the constant 1; the empty clause for the constant 0) it is satisfiable ↔ o is 1 at some x.",
           "hypotheses": [],
           "locator": {
             "source": "savage1998",
@@ -528,7 +554,7 @@
             {
               "name": "TauCeti.BoolCircuit.satisfiable_gateCNF_insert_iff",
               "role": "theorem",
-              "statement": "the unit-clause form"
+              "statement": "the asserted-output form, constant outputs included"
             }
           ],
           "tests": [
@@ -536,6 +562,11 @@
               "name": "one and gate",
               "kind": "compatibility",
               "statement": "the four clauses of v = x ∧ y have the same models as Tseitin's three ¬v ∨ x, ¬v ∨ y, v ∨ ¬x ∨ ¬y"
+            },
+            {
+              "name": "constant outputs",
+              "kind": "degenerate",
+              "statement": "no input, no gate: the gate formula is empty with one model; asserting the constant 1 adds nothing (satisfiable), the constant 0 adds the empty clause (unsatisfiable), as the output is 1, resp. 0, at the single input"
             }
           ]
         },
@@ -543,7 +574,7 @@
           "id": "3.4",
           "kind": "theorem",
           "name": "TauCeti.cellCheck_circuitSize_le",
-          "statement": "For finite I, Q, d ≥ 1, T ≥ 0, A₀ : I → Q, indices ν_(t,i) : Fin d → I and δ_(t,i) : Q^d → Q, the run A has A(0,·) = A₀, A(t+1,i) = δ_(t,i)(A(t, ν_(t,i)(·))). An array with B(0,·) = A₀ is the run iff every cell satisfies its local equation. For an injective e : Q → {0,1}^q (q ≥ 1) and T·#I ≥ 1, the map accepting exactly the codes of the run (times 1..T) has a circuit over B₂ with ≤ T·#I·L((d+1)q) + T·#I − 1 gates and depth ≤ Δ((d+1)q) + ⌈log₂(T·#I)⌉.",
+          "statement": "For finite I, Q, d ≥ 1, T ≥ 0, A₀ : I → Q, indices ν_(t,i) : Fin d → I and δ_(t,i) : Q^d → Q, the run A has A(0,·) = A₀, A(t+1,i) = δ_(t,i)(A(t, ν_(t,i)(·))). An array with B(0,·) = A₀ is the run iff every cell satisfies its local equation. For an injective e : Q → {0,1}^q (q ≥ 1) and T·#I ≥ 1, the map accepting exactly the codes of the run (times 1..T) has a circuit over B₂ with ≤ T·#I·L((d+1)q) + T·#I − 1 gates and depth ≤ Δ((d+1)q) + ⌈log₂(T·#I)⌉. Since (d+1)q ≥ 2, in particular ≤ T·#I·(3·2^((d+1)q−1) − 2) + T·#I − 1 gates.",
           "hypotheses": [],
           "locator": {
             "source": "proved here",
@@ -564,6 +595,11 @@
               "name": "TauCeti.CellSystem.eq_run_iff",
               "role": "theorem",
               "statement": "B = run ↔ every local equation holds"
+            },
+            {
+              "name": "TauCeti.cellCheck_circuitSize_le_three_mul_two_pow",
+              "role": "theorem",
+              "statement": "the bound T·#I·(3·2^((d+1)q−1) − 2) + T·#I − 1"
             }
           ],
           "tests": [
@@ -920,7 +956,7 @@
           "id": "5.5",
           "kind": "theorem",
           "name": "TauCeti.exists_boolCircuit_twos",
-          "statement": "For w ≥ 1: negation mod 2^w ≤ 2w − 3 gates, depth ≤ w − 1 (w ≥ 2; none for w = 1); [toInt x < toInt y] ≤ 4w − 3 gates, depth ≤ 2w − 1; addition mod 2^w ≤ 5w − 6 gates, depth ≤ 2w − 2 (w ≥ 2; one gate for w = 1), with toInt of the sum = toInt x + toInt y when in range.",
+          "statement": "For w ≥ 1: negation mod 2^w ≤ 2w − 3 gates, depth ≤ w − 1 (w ≥ 2; none for w = 1), hence ≤ 2w − 2 gates for every w ≥ 1; [toInt x < toInt y] ≤ 4w − 3 gates, depth ≤ 2w − 1; addition mod 2^w ≤ 5w − 6 gates, depth ≤ 2w − 2 (w ≥ 2; one gate for w = 1), with toInt of the sum = toInt x + toInt y when in range.",
           "hypotheses": [],
           "locator": {
             "source": "savage1998",
@@ -986,7 +1022,7 @@
           "id": "5.7",
           "kind": "theorem",
           "name": "TauCeti.exists_boolCircuit_carryFreeAdd",
-          "statement": "For m ≥ 1, with digits coded by (p, q) ↦ p − q and output digits by (1,0), (0,0), (0,1): carry-free addition of m-digit strings has a circuit over B₂ with ≤ 2(m + 1)(3·2^10 − 2) gates and depth ≤ 21.",
+          "statement": "For m ≥ 1, with digits coded by (p, q) ↦ p − q and output digits by (1,0), (0,0), (0,1): carry-free addition of m-digit strings has a circuit over B₂ with ≤ 2(m + 1)(3·2^10 − 2) gates and depth ≤ 21. In particular ≤ 2(m + 1)(3·2^11 − 2) gates and depth ≤ 23.",
           "hypotheses": [],
           "locator": {
             "source": "proved here",
@@ -1130,7 +1166,7 @@
           "id": "7.2",
           "kind": "definition",
           "name": "TauCeti.Encoding",
-          "statement": "An encoding of Y on w bits is an injective e : Y → {0,1}^w; its validity test is the indicator of e(Y). [num u < N] (1 ≤ N ≤ 2^w) has ≤ w gates, ≤ w − 1 when w = ⌈log₂ N⌉ and N < 2^w, none when N = 2^w; the offset code test ≤ w − 1 gates (m ≥ 1); the two's-complement test of |z| ≤ 2^n on n + 2 bits ≤ n + 3 gates (n ≥ 1), one gate for n = 0.",
+          "statement": "An encoding of Y on w bits is an injective e : Y → {0,1}^w; its validity test is the indicator of e(Y). [num u < N] (1 ≤ N ≤ 2^w) has ≤ w gates, ≤ w − 1 when w = ⌈log₂ N⌉ and N < 2^w, none when N = 2^w, hence for N ≥ 2 and w = ⌈log₂ N⌉ the test [num u ≤ N − 1] has ≤ 4w − 3 gates; the two's-complement encoding of [−2^(w−1), 2^(w−1)) on w ≥ 1 bits uses every word (test the constant 1, no gate); the offset code test ≤ w − 1 gates (m ≥ 1); the two's-complement test of |z| ≤ 2^n on n + 2 bits ≤ n + 3 gates (n ≥ 1), one gate for n = 0, hence ≤ 8n + 11 gates for every n ≥ 0.",
           "hypotheses": [],
           "locator": {
             "source": "OAI26lib",
@@ -1162,7 +1198,7 @@
             {
               "name": "N = 5",
               "kind": "computation",
-              "statement": "[num u < 5] = ¬u₂ ∨ (¬u₁ ∧ ¬u₀), two gates"
+              "statement": "[num u < 5] = ¬u₂ ∨ (¬u₁ ∧ ¬u₀), two gates, against 4w − 3 = 9; for n = 1 the signed test has ≤ 4 gates against 8n + 11 = 19"
             },
             {
               "name": "n = 0",
@@ -1263,7 +1299,7 @@
           "id": "8.1",
           "kind": "theorem",
           "name": "TauCeti.exists_boolCircuit_compareExchange",
-          "statement": "For a linear order ≺ on Y ⊆ {0,1}^w with strict test of k gates and depth e on Y × Y: (u, v) ↦ (min, max) has a circuit computing it on Y × Y with ≤ k + 4w gates and depth ≤ max(e, 1) + 2; for w ≥ 1 and the numeral order ≤ 8w − 3 gates, depth ≤ 2w + 1.",
+          "statement": "For a linear order ≺ on Y ⊆ {0,1}^w with strict test of k gates and depth e on Y × Y: (u, v) ↦ (min, max) has a circuit computing it on Y × Y with ≤ k + 4w gates and depth ≤ max(e, 1) + 2, which is e + 2 for w ≥ 1 and e ≥ 1; for w ≥ 1 and the numeral order ≤ 8w − 3 gates, depth ≤ 2w + 1.",
           "hypotheses": [],
           "locator": {
             "source": "proved here",
@@ -1287,7 +1323,7 @@
           "id": "8.2",
           "kind": "theorem",
           "name": "TauCeti.ComparatorNetwork.exists_boolCircuit_apply",
-          "statement": "For c : TauCeti.ComparatorNetwork N, y ↦ c.apply y on Y^N has a circuit computing it on Y^N with ≤ length(c)·(k + 4w) gates and depth ≤ depth(c)·(max(e,1) + 2); if c sorts Bool the output is sorted.",
+          "statement": "For c : TauCeti.ComparatorNetwork N, y ↦ c.apply y on Y^N has a circuit computing it on Y^N with ≤ length(c)·(k + 4w) gates and depth ≤ depth(c)·(max(e,1) + 2), which is depth(c)·(e + 2) for w ≥ 1 and e ≥ 1; if no comparator joins a wire to itself, the circuit of the route has exactly length(c)·(k + 4w) gates; if c sorts Bool the output is sorted.",
           "hypotheses": [],
           "locator": {
             "source": "proved here",
@@ -1309,13 +1345,19 @@
             "tauceti:TauCeti.ComparatorNetwork.depth"
           ],
           "api": [],
-          "tests": []
+          "tests": [
+            {
+              "name": "exact count",
+              "kind": "computation",
+              "statement": "numeral order on w = 1 (k = 1, e = 1), network (0,1), (1,2), (0,1): exactly 15 gates, depth ≤ 9; appending (1,1) adds no gate while length(c)·(k + 4w) becomes 20"
+            }
+          ]
         },
         {
           "id": "8.3",
           "kind": "theorem",
           "name": "TauCeti.ComparatorNetwork.bitonicMerge_sorts",
-          "statement": "The bitonic merge on 2^h wires (h ≥ 1), stages j = h−1..0 of comparators (i, i + 2^j) with bit j of i = 0, is standard, has h·2^(h−1) comparators and depth h, and sorts every cyclic rotation of a nondecreasing-then-nonincreasing input over a linear order.",
+          "statement": "The bitonic merge on 2^h wires (h ≥ 1), stages j = h−1..0 of comparators (i, i + 2^j) with bit j of i = 0, is standard, has h·2^(h−1) comparators and depth h, and sorts every cyclic rotation of a nondecreasing-then-nonincreasing input over a linear order, in particular every input monotone on the first half of the wires and antitone on the second. With 8.4 it belongs in ComparisonSortingAndSelection Layer 4, after §4.5, and is stated here in a section of its own.",
           "hypotheses": [],
           "locator": {
             "source": "batcher1968",
@@ -1356,7 +1398,7 @@
           "id": "8.4",
           "kind": "theorem",
           "name": "TauCeti.ComparatorNetwork.bitonicSort_sorts",
-          "statement": "The bitonic sorting network on 2^h wires (phase m merges aligned 2^m-blocks, directed by bit m) and its mirror form (first stage of phase m pairs b·2^m + i with b·2^m + 2^m − 1 − i; all standard) sort every linear order with h(h+1)·2^h/4 comparators and depth h(h+1)/2. For i = 2^g·σ + ρ, the partner at stage j changes ρ if j < g and bit j − g of σ if j ≥ g.",
+          "statement": "The bitonic sorting network on 2^h wires (phase m merges aligned 2^m-blocks, directed by bit m) and its mirror form (first stage of phase m pairs b·2^m + i with b·2^m + 2^m − 1 − i; all standard) sort every linear order with h(h+1)·2^h/4 comparators and depth h(h+1)/2. For i = 2^g·σ + ρ, the partner at stage j changes ρ if j < g and bit j − g of σ if j ≥ g. With 8.3 it belongs in ComparisonSortingAndSelection Layer 4, after §4.5, and is stated here in a section of its own.",
           "hypotheses": [],
           "locator": {
             "source": "batcher1968",
@@ -1413,7 +1455,7 @@
           "id": "8.5",
           "kind": "theorem",
           "name": "TauCeti.exists_boolCircuit_sort",
-          "statement": "For N = 2^h, h ≥ 2: sorting Y^N has circuits with ≤ ((h² − h + 4)·2^(h−2) − 1)(k + 4w) gates (odd–even) and ≤ (h² + h)·2^(h−2)(k + 4w) (bitonic), depth ≤ h(h+1)(max(e,1) + 2)/2.",
+          "statement": "For N = 2^h, h ≥ 2: sorting Y^N has circuits with ≤ ((h² − h + 4)·2^(h−2) − 1)(k + 4w) gates (odd–even) and ≤ (h² + h)·2^(h−2)(k + 4w) (bitonic), depth ≤ h(h+1)(max(e,1) + 2)/2, which is h(h+1)(e + 2)/2 for w ≥ 1 and e ≥ 1.",
           "hypotheses": [],
           "locator": {
             "source": "batcher1968",
@@ -1472,7 +1514,7 @@
           "id": "9.2",
           "kind": "theorem",
           "name": "TauCeti.exists_boolCircuit_stableSort",
-          "statement": "(κ, δ) ↦ (κ_(σ i), δ_(σ i), σ i)_(i<N) has a circuit computing it on keys in Y with ≤ S·(k + 2w_k + 4h + 2 + 4(L + w_d)) gates, L = 1 + w_k + h, S the comparators of a Bool-sorting network on 2^h wires.",
+          "statement": "(κ, δ) ↦ (κ_(σ i), δ_(σ i), σ i)_(i<N) has a circuit computing it on keys in Y with ≤ S·(k + 2w_k + 4h + 2 + 4(L + w_d)) gates, L = 1 + w_k + h, S the comparators of a Bool-sorting network on 2^h wires. The map (κ, δ) ↦ ((δ_(σ i))_(i<N), σ) is a subfunction with the same bound; with the odd–even merge sorting network of ComparisonSortingAndSelection §4.5, S = S(h) of 9.3.",
           "hypotheses": [],
           "locator": {
             "source": "proved here",
@@ -1482,7 +1524,9 @@
             "target:5.3",
             "target:5.4",
             "target:8.2",
-            "target:9.1"
+            "target:9.1",
+            "target:1.2",
+            "roadmap:ComparisonSortingAndSelection §4.5"
           ],
           "api": [],
           "tests": []
@@ -1491,7 +1535,7 @@
           "id": "9.3",
           "kind": "theorem",
           "name": "TauCeti.exists_boolCircuit_stableSort_numeral",
-          "statement": "For numeral keys on w_k bits: ≤ S·(8L + 4w_d − 3) gates; with the bitonic network S = h(h+1)·2^h/4.",
+          "statement": "For numeral keys on w_k bits: ≤ S·(8L + 4w_d − 3) gates; with the bitonic network S = h(h+1)·2^h/4; with the odd–even merge sorting network S = S(h), S(0) = 0, S(1) = 1, S(h) = (h² − h + 4)·2^(h−2) − 1 for h ≥ 2, and with padding records (1, 0, j, 0) the map (κ, δ) ↦ ((δ_(σ i))_(i<N), σ) has ≤ S(h)·(8L + 4w_d − 3) gates.",
           "hypotheses": [],
           "locator": {
             "source": "proved here",
@@ -1500,14 +1544,16 @@
           "prerequisites": [
             "target:8.1",
             "target:8.4",
-            "target:9.2"
+            "target:9.2",
+            "target:1.2",
+            "roadmap:ComparisonSortingAndSelection §4.5"
           ],
           "api": [],
           "tests": [
             {
               "name": "agreement",
               "kind": "compatibility",
-              "statement": "with k = 4w_k − 3, 9.2 exceeds 9.3 by S(2w_k − 2); N = 4, w_k = w_d = 1: both 198"
+              "statement": "with k = 4w_k − 3, 9.2 exceeds 9.3 by S(2w_k − 2); N = 4, w_k = w_d = 1: both 198; 5·33 = 165 with the odd–even network"
             }
           ]
         }
@@ -1521,7 +1567,7 @@
           "id": "10.1",
           "kind": "theorem",
           "name": "TauCeti.exists_boolCircuit_batchedLookup",
-          "statement": "For a table (α_j, d(α_j))_(j<M) on w_a-bit addresses with w-bit values and queries q_i each equal to some α_j: (table, queries) ↦ (d(q_i))_i has a circuit computing it with ≤ Z₁ + Z₂ + 3w(M + Q) gates, Z₁ = S·(8(w_a + h + 2) + 4w − 3), Z₂ = S·(8(2h + 1) + 4w − 3), h = ⌈log₂(M + Q)⌉.",
+          "statement": "For a table (α_j, d(α_j))_(j<M) on w_a-bit addresses with w-bit values and queries q_i each equal to some α_j: (table, queries) ↦ (d(q_i))_i has a circuit computing it with ≤ Z₁ + Z₂ + 3w(M + Q) gates, Z₁ = S·(8(w_a + h + 1) + 4(w + 1) − 3), Z₂ = S·(8(2h + 1) + 4w − 3), h = ⌈log₂(M + Q)⌉, S the comparators of a Bool-sorting network on 2^h wires; the first sort is keyed by the address alone, with the flag (1 for the table, 0 for the queries) carried with the value. In particular, for w_a, w, M ≥ 1, α : {0..M−1} → A onto A and queries in A, the bound holds with Z₁, Z₂ the bounds S(h)·(8L + 4w_d − 3) of 9.3 for the odd–even network and M + Q records, (w_k, w_d) = (w_a, 1 + w) and (h, w).",
           "hypotheses": [],
           "locator": {
             "source": "batcher1968",
@@ -1531,14 +1577,31 @@
             "target:1.3",
             "target:9.3"
           ],
-          "api": [],
-          "tests": []
+          "api": [
+            {
+              "name": "TauCeti.exists_boolCircuit_batchedLookup_of_surjective",
+              "role": "theorem",
+              "statement": "the form with α onto A, positive widths and the odd–even network"
+            }
+          ],
+          "tests": [
+            {
+              "name": "odd–even count",
+              "kind": "computation",
+              "statement": "M = Q = 2, w_a = w = 1, h = 2, S = 5: Z₁ = 185, Z₂ = 205, fill 12, at most 402; keying by address and tag instead would give 422"
+            },
+            {
+              "name": "small instance",
+              "kind": "computation",
+              "statement": "table addresses (1, 0), queries (0, 1): the stable sort by address gives positions (1, 2, 0, 3), the fill gives each query the preceding table value, the sort back returns d(0), d(1)"
+            }
+          ]
         },
         {
           "id": "10.2",
           "kind": "theorem",
           "name": "TauCeti.runTotals_eq",
-          "statement": "For κ nondecreasing and z in an additive commutative monoid, S_j = z_j + [j ≥ 1 ∧ κ_(j−1) = κ_j]·S_(j−1) has the unique solution S_j = Σ (z_i : i ≤ j, κ_i = κ_j); a predicate holds at the last position of each run iff it holds at every key with its total.",
+          "statement": "For κ nondecreasing and z in an additive commutative monoid, S_j = z_j + [j ≥ 1 ∧ κ_(j−1) = κ_j]·S_(j−1) has the unique solution S_j = Σ (z_i : i ≤ j, κ_i = κ_j); a predicate holds at the last position of each run iff it holds at every key with its total. In particular, for integers z and limits ℓ, S_j ≤ ℓ(κ_j) at the run ends ↔ Σ (z_i : κ_i = y) ≤ ℓ(y) for every key y that occurs.",
           "hypotheses": [],
           "locator": {
             "source": "proved here",
@@ -1557,6 +1620,11 @@
               "name": "TauCeti.forall_runEnd_iff",
               "role": "theorem",
               "statement": "the per-key form"
+            },
+            {
+              "name": "TauCeti.forall_runEnd_le_iff",
+              "role": "theorem",
+              "statement": "the integer form with limits ℓ"
             }
           ],
           "tests": [
@@ -1564,6 +1632,11 @@
               "name": "unsorted",
               "kind": "non-example",
               "statement": "κ = (0,1,0), z = (1,1,1): S = (1,1,1), total of key 0 is 2"
+            },
+            {
+              "name": "limits",
+              "kind": "computation",
+              "statement": "κ = (0,0,1), z = (2,3,7), ℓ = (5,7): S = (2,5,7), totals 5, 7, both conditions hold; κ = (0,0), z = (3,−1), ℓ(0) = 2: S = (3,2), the run end and the total satisfy the limit while S₀ = 3 does not"
             }
           ]
         },
@@ -1571,7 +1644,7 @@
           "id": "10.3",
           "kind": "theorem",
           "name": "TauCeti.Trace.consistent_iff_sorted",
-          "statement": "A trace (α_t, ρ_t, v_t), t < T, from μ₀ is consistent iff along π = Tuple.sort α every read has the value of the previous operation at its address, or μ₀ of its address. For V = {0,1}^w, w_a-bit addresses and μ₀ = 0, the adjacent test on the sorted trace has a circuit with ≤ (T − 1)(2w_a + 3w) + w gates (T ≥ 1).",
+          "statement": "A trace (α_t, ρ_t, v_t), t < T, from μ₀ is consistent iff along π = Tuple.sort α every read has the value of the previous operation at its address, or μ₀ of its address. For V = {0,1}^w, w_a-bit addresses and μ₀ = 0, the adjacent test on the sorted trace has a circuit with ≤ (T − 1)(2w_a + 3w) + w gates (T ≥ 1), in particular ≤ (T − 1)(2w_a + 3w + 2) + w.",
           "hypotheses": [],
           "locator": {
             "source": "proved here",
@@ -1608,7 +1681,7 @@
           "id": "10.4",
           "kind": "theorem",
           "name": "TauCeti.lookupCheck_iff",
-          "statement": "For M writes (α_j, d α_j) then Q reads (q_i, v_i), each q_i some α_j: a permutation passes the order test (increasing (address, tag, position)) and the value test (each read equals its predecessor) iff it is Tuple.sort of the keys and v_i = d(q_i) for every i.",
+          "statement": "For M writes (α_j, d α_j) then Q reads (q_i, v_i), each q_i some α_j: a permutation passes the order test (increasing (address, tag, position)) and the value test (each read equals its predecessor) iff it is Tuple.sort of the keys and v_i = d(q_i) for every i. The write-then-read trace is consistent (10.3) from every initial content μ₀ ↔ v_i = d(q_i) for every i. Equivalently to the tests above, π and v pass the order test in (address, position) and the adjacent condition of 10.3 along π ↔ π = Tuple.sort a and v_i = d(q_i).",
           "hypotheses": [],
           "locator": {
             "source": "proved here",
@@ -1617,10 +1690,23 @@
           "prerequisites": [
             "mathlib:Tuple.sort",
             "mathlib:Tuple.eq_sort_iff",
-            "mathlib:IsStable"
+            "mathlib:IsStable",
+            "target:10.3"
           ],
-          "api": [],
-          "tests": []
+          "api": [
+            {
+              "name": "TauCeti.lookupTrace_consistent_iff",
+              "role": "theorem",
+              "statement": "consistent from every μ₀ ↔ v_i = d(q_i)"
+            }
+          ],
+          "tests": [
+            {
+              "name": "initial memory",
+              "kind": "computation",
+              "statement": "write(a, 1) then read(a, 1) is consistent from μ₀(a) = 0 and from μ₀(a) = 1; read(a, 0) instead from neither"
+            }
+          ]
         }
       ]
     }
@@ -1681,5 +1767,19 @@
       "what": "is to take the one-output circuits of 1.1, their evaluation and size, for its circuit families and P/poly, and the change of basis 2.3, instead of constructing them in its Layer 1"
     }
   ],
-  "gaps": []
+  "gaps": [
+    {
+      "slug": "bitonic-merge-and-sort",
+      "title": "Bitonic merge and sort",
+      "neededBy": [
+        "8.4",
+        "8.5",
+        "9.3"
+      ],
+      "detail": "The bitonic merge network on 2^h wires (comparators (i, i + 2^j) in stages j = h − 1..0, h·2^(h−1) comparators, depth h, sorting every input monotone on the first half and antitone on the second, and every cyclic rotation of such an input), the bitonic sorting network (directed by bit m of the index, and its mirror form; h(h+1)·2^h/4 comparators, depth h(h+1)/2, sorting every linear order) and the partner coordinates i = 2^g·σ + ρ. They are networks of ComparisonSortingAndSelection §4.1 on every linear order, proved through its §4.2, and belong in its Layer 4 after the odd–even merge sort §4.5, whose scope sentence places bitonic sorters outside. A citation of a section of that roadmap that is not on main is refused by the section check, so they are stated here as 8.3 and 8.4, sections of their own, each saying where it belongs.",
+      "needs": "The bitonic merge and sorting networks on 2^h wires, their counts and depth, sorting, and partner coordinates, as networks of ComparisonSortingAndSelection §4.1 on every linear order.",
+      "supplier": "BooleanCircuitsAndBitArithmetic",
+      "section": "8.3–8.4 (sections of their own; belong with ComparisonSortingAndSelection Layer 4: comparator networks, after §4.5)"
+    }
+  ]
 }
