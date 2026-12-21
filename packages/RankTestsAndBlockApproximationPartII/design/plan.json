@@ -1339,11 +1339,11 @@
   "consumers": [
     {
       "roadmap": "TwistedBundlesAndHermitianPencils",
-      "what": "its part on codes of sheaves at marked points and the compression of jets uses 4.1, 4.3, 4.4, 6.4 (over an algebraically closed field of prime characteristic) and 6.5"
+      "what": "a planned name that no roadmap of the repository carries; its planned part on codes of sheaves at marked points is to construct those codes from the sheaves and to derive the compression of jets from 4.1, 4.3, 4.4, 6.4 (over an algebraically closed field of prime characteristic) and 6.5"
     },
     {
       "roadmap": "RankGapsOnThickCrossesPartII",
-      "what": "takes compression as a hypothesis of bounded exponent; reaches this roadmap only through the compression statement"
+      "what": "a planned name that no roadmap of the repository carries; planned to take compression as a hypothesis of bounded exponent, reaching this roadmap only through the compression statement"
     },
     {
       "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",

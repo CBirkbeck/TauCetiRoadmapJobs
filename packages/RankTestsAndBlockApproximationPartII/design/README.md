@@ -9,7 +9,7 @@ The headline theorems:
 - *Extraction.* Let k have at least 2d elements, for instance be infinite. Then there is a map E from codes to tuples with four properties:
   - a code good of rank r gives a tuple of dimension rP² that it frames;
   - two codes good of rank r that agree give (1/N)-near tuples;
-  - E of a finite product is (1/N)-near the product of the values of E;
+  - E of a finite product of good codes is (1/N)-near the product of the values of E;
   - if E of an iterated extension of copies of a good code A is approximable over a repertoire with error e, then E(A) is approximable over it with error e + 1/N.
 - *Common complements.* Over a field with more elements than there are maps, finitely many surjective linear maps from one space onto spaces of one finite dimension are all bijective on some subspace.
 
@@ -764,8 +764,8 @@ Products with the zero tuple; descent along A → A × A → A; the extractor ov
 
 ## Downstream consumers
 
-- *TwistedBundlesAndHermitianPencils*, in its part on codes of sheaves of modules at marked points, interpolation and the compression of jets. This is the library's only use of the theorem (the folder JetCompression of OAI26lib). It uses 4.1, 4.3, 4.4, 6.4 over an algebraically closed field of prime characteristic, which is infinite, and 6.5.
-- *RankGapsOnThickCrossesPartII* takes compression as a hypothesis of bounded exponent. It reaches this roadmap only through the compression statement above.
+- *TwistedBundlesAndHermitianPencils*, the name under which a part on codes of sheaves of modules at marked points, interpolation and the compression of jets is planned; no roadmap of the repository carries that name or states these objects. That planned part is to construct the codes from the sheaves at marked points and to derive the compression of jets, the library's only use of the theorem (the folder JetCompression of OAI26lib), from 4.1, 4.3, 4.4, 6.4 over an algebraically closed field of prime characteristic, which is infinite, and 6.5.
+- *RankGapsOnThickCrossesPartII*, likewise a planned name that no roadmap of the repository carries, is planned to take compression as a hypothesis of bounded exponent. It reaches this roadmap only through the compression statement above.
 - *DivisorClassesOnSurfacesOverFiniteFields* states the manuscript's frames on a cross, and treats the manuscript's joint statement J7 as a named input. It can name this roadmap as the linear algebra behind the manuscript's Section 11, and it needs none of its sections.
 
 ## Scope and ownership
@@ -789,7 +789,7 @@ No roadmap, and neither Mathlib nor Tau Ceti, states either of them. Both are st
 It leaves:
 - *Part I.* Tuples, their maps, isomorphisms, short exact sequences and products, repertoires, nearness and approximability are stated by RankTestsAndBlockApproximation (§§1.1–1.3). Its later layers (programs, prices, testers and detectors) are neither used nor cited.
 - *The libraries.* The avoidance of finitely many proper subspaces, the extension of isomorphisms between subspaces and polynomial evaluation in a commutative subalgebra are already in Mathlib. The common complement of two subspaces is already in Tau Ceti. They are listed under the supplier contracts below.
-- *Jets.* The codes of sheaves of modules at marked points and the compression of jets, the library's application of the theorem, are not stated here. They belong to TwistedBundlesAndHermitianPencils, whose part on codes of sheaves plans them.
+- *Jets.* The codes of sheaves of modules at marked points and the compression of jets, the library's application of the theorem, are outside this roadmap and are not stated here. No roadmap of the repository states them. They are planned under the name TwistedBundlesAndHermitianPencils, in a part on codes of sheaves that is to construct the codes from the sheaves at marked points and to derive the compression of jets from 4.1, 4.3, 4.4, 6.4 and 6.5.
 - *The manuscript's own form.* The manuscript's Section 11 (pp. 52–56) states several results on none of which anything here depends: the diagrams of branch sections (Definition 11.1, p. 53), Lemma 11.2 (p. 53), the choice of frames (Proposition 11.3, p. 54), the tuple extracted from a diagram and the reduction of tuples by Zariski closure (Definitions 11.4–11.5, p. 55), and Lemma 11.6 (p. 55). DivisorClassesOnSurfacesOverFiniteFields states the manuscript's frames on a cross.
 
 Roadmaps with nearby words own neither these objects, nor the statements of Layer 1, nor the two statements this roadmap adds to its suppliers:
