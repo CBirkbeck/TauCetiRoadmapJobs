@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "BooleanCircuitsAndBitArithmetic"
+
+[[source]]
+id = "savage1998"
+authors = "John E. Savage"
+title = "Models of Computation: Exploring the Power of Computing"
+year = 1998
+venue = "Addison-Wesley, 1998; electronic version released by the author on 23 July 2008"
+locator_scheme = "theorem"
+locator = "Definitions 2.2.1-2.2.2 (p. 38), 2.2.3 (p. 40), 2.4.1-2.4.2 (p. 46); Lemma 2.4.1 (p. 47); Theorem 2.7.1 (p. 60); Section 2.8 (pp. 61-62); Theorem 2.12.1 (p. 77); Theorem 3.9.7 and its proof (p. 133); Section 6.8 (Theorems 6.8.1-6.8.3)"
+url = "https://cs.brown.edu/people/jsavage/book/pdfs/ModelsOfComputation_Chapter2.pdf"
+fetched_from = "https://cs.brown.edu/people/jsavage/book/pdfs/ModelsOfComputation_Chapter2.pdf"
+fetched_at = "2026-12-21T09:24:12Z"
+sha256 = "9f366718e566adb7cbbfed408646b76fdc7183994c7a33bb27f5d72244a44001"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["1", "2", "3", "5", "8", "11"]
+version_note = "Chapter files of the electronic version on the author's page (cs.brown.edu/people/jsavage/book), released under CC BY-NC-ND 3.0 US as that page states. The fetched file is Chapter 2; the Chapter 3 file (Theorem 3.9.7) and the Chapter 6 file (Section 6.8) were read through the sources service from the same folder (ModelsOfComputation_Chapter3.pdf, ModelsOfComputation_Chapter6.pdf). Pages are the printed numbers of the running heads; the text layer of the chapter files encodes digits in a broken font, so the printed numbers were read from an OCR of the page images. The printed depth formula of Theorem 6.8.3 (bitonic sorting) has a sign misprint, registered in the board's errata register; counts for bitonic networks are cited from Batcher 1968 instead."
+
+[[source]]
+id = "batcher1968"
+authors = "Kenneth E. Batcher"
+title = "Sorting networks and their applications"
+year = 1968
+venue = "AFIPS Conference Proceedings vol. 32 (1968 Spring Joint Computer Conference), pp. 307-314"
+locator_scheme = "page"
+locator = "p. 308 (odd-even merging network, its elements and longest path); p. 309 (bitonic sorter, levels of elements); p. 310 (counts for sorting 2^p numbers: 24,063 and 28,160 elements, 55 levels for 1024 numbers); p. 311 (switching network with conflict resolution, Figure 9)"
+url = "https://www.cs.kent.edu/~batcher/sort.pdf"
+fetched_from = "https://www.cs.kent.edu/~batcher/sort.pdf"
+fetched_at = "2026-12-21T09:31:28Z"
+sha256 = "a55966733ceb5e5a559e47b1c194b9771a2468aee0fad0e8e36ed786f86f267e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["8", "10"]
+version_note = "Re-typeset copy on the author's page at Kent State University (linked from its Conference Presentations page); it carries the original page numbers 307-314 of the proceedings, which are the pages cited."
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: Transcendence/Tensor/Diagonal/{DSL,DSLRealize,DSLArithmetic,HostCargo}.lean; Transcendence/Shared/Batcher.lean; HeckeWeil/Flats/{Wire/Deck,Wire/Nat,Wire/Arith,Wire/Int,Wire/Bus,Stamp/Series,Diag/Program,Sort/Pass,Sort/Reorder,Sort/Batch,Deploy/LoadTag}.lean"
+url = "https://raw.githubusercontent.com/openai/math/main/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/main/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean"
+fetched_at = "2026-12-21T09:31:52Z"
+sha256 = "e2e331177f4124aeff04d360654ecbf5b078292ef39b85649a8b02c1ba9f1e5e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+cited_for = ["1", "3", "4", "5", "6", "7", "8", "9", "10"]
+version_note = "Machine-written Lean 4 development in the authors' own public repository openai/math (lean/LICENSE Apache-2.0), unrefereed and not a pinned library; consulted as text, nothing built. Cited only as locators of forms of statements (by file and declaration), never as proofs the roadmap relies on. Fetched file: Transcendence/Tensor/Diagonal/DSL.lean (declarations Makes, Bit, Digits, Codec, Fast, Codec.signed); the other files named in the locator are in the same repository and are read through the sources service the same way."
