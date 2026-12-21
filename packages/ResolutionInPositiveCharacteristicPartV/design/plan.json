@@ -1,0 +1,520 @@
+{
+  "roadmap": "ResolutionInPositiveCharacteristicPartV",
+  "title": "Resolution in positive characteristic, part V",
+  "parent": "ResolutionInPositiveCharacteristic",
+  "summary": "Supplier roadmap for the end goals of DivisorClassesOnSurfacesOverFiniteFields (line-bundle classes spanning the Frobenius-fixed part of l-adic H2(1) for smooth projective schemes of dimension at most two over finite fields; finite Tate-Shafarevich groups and the rank and leading-coefficient formula for abelian varieties over global function fields), through ResolutionInPositiveCharacteristicPartII and ResolutionInPositiveCharacteristic. Over a perfect field of prime characteristic, a marked algebra carrying a valuation family with a finite cover has a resolving centre: the family's ideal values give a presentation with an anchored Cox frame bounded by Cartier expansions of bounded value; subdivision along rays makes the frame ample; the centre spanned by the monomials of an ample character has saturated blow-up points, at which at most trdeg normalised coordinates generate over the p-th powers, so they form a p-basis, the point is formally smooth and the boundary is a monomial in parameters. The vocabulary shared with Part II (weights, marked algebras, centred valuations and domination, tilts, Cartier frames, valuation families, finite covers, ideal values) is stated in the first two layers. Additions: semilinear systems over a field with finite fixed field (PurityForFlatCohomology 5.11) and p-bases of local rings (DerivedDeRhamCohomology 0.27).",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Weights, marked algebras and centred valuations",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "definition",
+          "name": "Weight",
+          "statement": "A weight of a k-subalgebra A of K: a log valuation W of K with values in the hyperreals, trivial on k, real at nonzero elements; a multiplicative map lead fixing k; k-linear components f -> f_d with f_(W f) = lead f, f_d = 0 above W(f), (lead f)_d = lead f exactly at d = W(f), (lead f * g)_d = lead f * g_(d - W f), and on A: components in A, idempotent, f the finite sum of its components. Homogeneous: lead f = f. Then lead f is nonzero with W(lead f) = W(f) for f nonzero, W(f) is the largest d with f_d nonzero, products of homogeneous elements are homogeneous, nonzero components of elements of A are homogeneous of their degree, and W(f - lead f) < W(f).",
+          "hypotheses": ["k a field, K a field over k, A a k-subalgebra of K"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Weight/Basic.lean: Weight, Homogeneous"},
+          "prerequisites": ["mathlib:Valuation", "mathlib:Hyperreal"],
+          "api": ["homogeneous elements closed under products and powers", "lead idempotent"],
+          "tests": [
+            {"name": "trivial weight", "kind": "example", "statement": "W = 0 on K^x, lead = id, f_0 = f: a weight of every A, every element homogeneous."},
+            {"name": "degree weight", "kind": "example", "statement": "On k[t] in k(t), W = deg, f = 1 + t has f_1 = t = lead f, f_0 = 1, W(f - lead f) = 0 < 1."}
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "definition",
+          "name": "MarkedAlgebra",
+          "statement": "A marked algebra: A finitely generated over k with fraction field K, a weight W of A, a finite set G of nonzero homogeneous generators with 1 in G, a nonempty set M of marks in G, A smooth off the boundary A span(M). It has a resolving centre if A span(S) is nonzero and resolves the boundary over A for a finite set S of homogeneous elements. Then A is Noetherian and K is essentially of finite type over k with finite transcendence degree.",
+          "hypotheses": ["k a field, K a field over k"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/MarkedAlgebra/Basic.lean: MarkedAlgebra, boundary, HasResolvingCenter"},
+          "prerequisites": ["target:1.1", "roadmap:ResolutionInPositiveCharacteristic §3.1", "roadmap:ResolutionInPositiveCharacteristic §3.3", "mathlib:Algebra.FiniteType.isNoetherianRing", "mathlib:Algebra.EssFiniteType", "mathlib:Algebra.trdeg"],
+          "api": ["the boundary is an ideal of A, the unit ideal when some mark is a unit of A; the converse can fail when A is not local", "for a local algebra R containing A, the boundary is a unit for R exactly when some mark is a unit of R (the argument of ResolutionInPositiveCharacteristic §3.1(a), applied to the marks as generators)"],
+          "tests": [
+            {"name": "marks {1}", "kind": "degenerate", "statement": "Boundary A; S = {1} resolves: blow-up points are the local localisations of A, the cut ideal is the unit ideal."},
+            {"name": "the line", "kind": "example", "statement": "k perfect, A = k[t], trivial weight, G = {1, t}, M = {t}: a marked algebra with resolving centre S = {t}."},
+            {"name": "unit boundary without a unit mark", "kind": "non-example", "statement": "A = k[t], trivial weight, G = {1, t, 1 - t}, M = {t, 1 - t}: the boundary (t, 1 - t) is A since t + (1 - t) = 1, but neither mark is a unit of k[t]; at each local localisation of k[t] one of the marks is a unit."}
+          ]
+        },
+        {
+          "id": "1.3",
+          "kind": "theorem",
+          "name": "CenteredValuation.exists_dominating",
+          "statement": "Centred valuation: log valuation x of K in the hyperreals, infinitesimal at nonzero elements, x <= 0 on A; depth(x) = -max over marks of x; parameters: depth and the constants W(f). The centre of x on A, {f in A : x(f) < 0}, is imported: Tau Ceti Valuation.centerIdeal of x on A (bound x <= 0 on A), prime by Valuation.isPrime_centerIdeal. A centred valuation is trivial on k with infinitesimal depth >= 0; the zero valuation is centred of depth 0. Domination: for trdeg(K/k) finite and R a local k-subalgebra of K, some log valuation x of K with infinitesimal hyperreal values has x <= 0 on R and f^-1 in R whenever f in R and x(f) = 0; it is centred when R contains A.",
+          "hypotheses": ["trdeg(K/k) finite", "R a local k-subalgebra of K"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/MarkedAlgebra/Basic.lean: CenteredValuation, depth, exists_depth_eq_zero, exists_dominating, parameters; lean/OAI/RingTheory/LogValuation/Center.lean: exists_dominating (the route here replaces the saturation of the library's value field by the Hahn embedding of a finite-rank group)"},
+          "prerequisites": ["target:1.2", "roadmap:LocalFieldsRamificationPartII §5.3", "mathlib:LocalSubring.exists_le_valuationSubring", "mathlib:ValuationSubring.valuation", "mathlib:FiniteArchimedeanClass", "mathlib:hahnEmbedding_isOrderedAddMonoid", "mathlib:Hyperreal.epsilon", "mathlib:Hyperreal.archimedeanClassMk_epsilon_pos", "tauceti:Valuation.centerIdeal", "tauceti:Valuation.mem_centerIdeal", "tauceti:Valuation.isPrime_centerIdeal"],
+          "api": ["depth 0 exactly when some mark has value 0"],
+          "tests": [
+            {"name": "curve", "kind": "example", "statement": "x = -epsilon ord_t dominates k[t] localised at (t); its centre on A = k[t] is (t), and the zero valuation has centre (0)."},
+            {"name": "rank two", "kind": "compatibility", "statement": "The lexicographic valuation of k(s,t) gives x(s) = -epsilon, x(t) = -epsilon^2; x(s/t^m) = -epsilon + m epsilon^2 < 0 for all m; no embedding into R epsilon exists."}
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "theorem",
+          "name": "MarkedAlgebra.tilt",
+          "statement": "tilt_x(f) = W(f) + x(lead f) is a log valuation of K trivial on k, tilt_x <= W on A, W(f) < W(g) implies W(f) < tilt_x(g); and a log valuation trivial on k that is <= W on G is <= W on A.",
+          "hypotheses": ["a marked algebra", "x centred"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/MarkedAlgebra/Tilt.lean: tilt, le_weight"},
+          "prerequisites": ["target:1.1", "target:1.2", "target:1.3"],
+          "api": ["tilt_x - W = x(lead) infinitesimal", "tilt_x(f) = W(f) for homogeneous f with x(f) = 0"],
+          "tests": [
+            {"name": "degree weight", "kind": "example", "statement": "On k[t] with x(t) = -delta, tilt_x = (1 - delta) deg."},
+            {"name": "needs A", "kind": "non-example", "statement": "tilt_x(1/t) = -(1 - delta) > -1 = W(1/t)."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Cartier frames, valuation families and ideal values",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "CartierFrame",
+          "statement": "p-basis of K and Cartier coefficients C_e; a Cartier frame of A: x_1..x_n in A a p-basis of K (n = trdeg), denominator d in A nonzero with d C_e(A) in A; orthogonal for g: g(c_e^p x^e) <= g(sum); adapted pair (m, g): orthogonal for g and m(d) = g(d). C_e additive, C_e(a^p f) = a C_e(f); for k perfect C_e is semilinear for the inverse Frobenius, whose fixed field is finite; orthogonality is g(f) = max_e (p g(C_e f) + g(x^e)); d^2 f in A implies d^2 C_e(f) in A.",
+          "hypotheses": ["char K = p prime", "A with fraction field K, trdeg(K/k) = n finite"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/RingTheory/Frobenius/PBasis.lean: pSum, IsPBasis, coeff; lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CartierFrame/Basic.lean; .../CartierFrame/Denominators.lean: IsDenominator; lean/OAI/RingTheory/LogValuation/OrthogonalPMonomials.lean"},
+          "prerequisites": ["roadmap:DerivedDeRhamCohomology §0.23", "mathlib:frobeniusEquiv", "mathlib:PerfectField", "mathlib:Polynomial.card_roots'"],
+          "api": ["C_e(c^p) = c at e = 0 and 0 otherwise", "denominators are stable under multiplication by nonzero elements of A"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "(t) with d = 1 for k[t]; C_e(t^m) = t^floor(m/p) when e = m mod p."},
+            {"name": "cusp denominator", "kind": "non-example", "statement": "A = k[t^2, t^3], p = 3, frame (t^2): C_0(t^3) = t not in A, so 1 is not a denominator; t^2 is."},
+            {"name": "orthogonality", "kind": "non-example", "statement": "(t) is not orthogonal for -ord_(t-1): g(1 - t) = -1 < 0."}
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "definition",
+          "name": "TropicalBounds",
+          "statement": "For a set X, Y in X, a linearly ordered Q-vector space, parameters P and entries (m_i, g_i): the least relation of tropical bound pairs containing (0,0), (q,q) for q in P and the entries, closed under sums, maxima, nonnegative rational multiples, negation of coincident pairs and weakening on Y; common-maximum formula: (f, f) is a pair. Induction principle; if every entry has m_i <= g_i on Y then every pair has f <= f' on Y.",
+          "hypotheses": ["Gamma a linearly ordered Q-vector space"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CommonMax.lean: TropicalBounds, CommonMax"},
+          "prerequisites": ["mathlib:Module", "mathlib:IsOrderedModule"],
+          "api": ["scalar multiples a q of parameters q (a rational) have common-maximum formulas", "common-maximum formulas closed under sums, maxima, Q-linear combinations and negation"],
+          "tests": [
+            {"name": "scaled depth", "kind": "example", "statement": "-m depth has a common-maximum formula for m in N."}
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "definition",
+          "name": "ValuationFamily.HasFiniteCover",
+          "statement": "Valuation family: g(x) log valuations trivial on k with tilt_x <= g(x) <= W on A, g(x) = W on A at depth 0, g(x)(f) - W(f) <= -depth(x) on marks; residual value r_x = g(x) - W. Finite cover: common-maximum formulas for x -> g(x)(f), f in A, with the parameters and entries (tilt_x(h), g(x)(h)); a finite set of Cartier frames with one adapted to (tilt_x, g(x)) at each x. r_x is infinitesimal, <= 0 on A, 0 at depth 0, >= x(lead f); W(f) < W(h) implies g(x)(f) < g(x)(h); g(x)(lead f) = g(x)(f); lead of a span member with bounded g-values lies in the span of leads of members with r_x <= r_x(f).",
+          "hypotheses": ["a marked algebra"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/ValuationFamily/Basic.lean: ValuationFamily, residualValue, value_lt_of_lt, valuation_lead, lead_mem_span, ValuationFamily.HasFiniteCover"},
+          "prerequisites": ["target:1.1", "target:1.3", "target:1.4", "target:2.1", "target:2.2"],
+          "api": ["r_x(f^n) = n r_x(f)", "r_x of Laurent monomials"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "g(x) = -depth(x) ord_t is a valuation family on the line, with finite cover by the frame (t)."},
+            {"name": "depth zero", "kind": "non-example", "statement": "g(x) = x fails at a valuation centred at t = 1."}
+          ]
+        },
+        {
+          "id": "2.4",
+          "kind": "theorem",
+          "name": "ValuationFamily.hasIdealValues_of_commonMax",
+          "statement": "Lists, shared maxima, ideal values. b(x) <= max over b of r_x; M has a shared maximum of value -depth; lists with shared maxima vanish at depth 0. If every x -> g(x)(f), f in A, has a common-maximum formula as in a finite cover, then for every nonzero f in A there are N >= 1 and lists b, b' with shared maxima with N r_x(f) = b(x) - b'(x).",
+          "hypotheses": ["a marked algebra with a valuation family"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/HomogeneousGenerators.lean; .../ValuationFamily/Basic.lean: HasSharedMaximum, HasIdealValues; .../ValuationFamily/IdealValues.lean: hasIdealValues_of_commonMax"},
+          "prerequisites": ["target:1.3", "target:2.2", "target:2.3"],
+          "api": ["products and unions of lists", "shared maxima closed under products and unions"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "ord_t f = m: N = 1, b = {t^m}, b' = {1}."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Cartier expansions of bounded value",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "theorem",
+          "name": "CartierFrame.IsDenominator.exists_filtration",
+          "statement": "Generating spaces V and levels V^N: finite subsets of A lie in some level; degree bound: additive maps with phi(a^q f) = a phi(f) preserving A send V^N into V^(floor(N/q) + C); Cartier filtration: for a Cartier frame (x, d), V and finite s with d^2 s in A, finite-dimensional S_0 <= S_1 <= ... with s in S_0, V^(p^l) in S_l, C_e(S_(l+1)) in S_l, d^3 S_0 in A; S_0 is C_e-stable.",
+          "hypotheses": ["k perfect of characteristic p prime"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/DegreeFiltration.lean: Generators, level, exists_level_subset, exists_degree_bound_of_frobenius; .../CartierFrame/Filtration.lean: Filtration, IsDenominator.exists_filtration"},
+          "prerequisites": ["target:2.1", "mathlib:Submodule.span", "mathlib:Module.Finite", "mathlib:Submodule.pow_succ"],
+          "api": ["levels multiply", "levels of levels"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "Polynomials of degree <= p^l + B form a Cartier filtration of k[t] for the frame (t)."},
+            {"name": "S_0 leaves A", "kind": "compatibility", "statement": "A = k[t^2, t^3], p = 3, d = t^2, s = {t}: t in S_0, t not in A, d^3 t = t^7 in A."}
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "theorem",
+          "name": "exists_spanning_set_of_semilinear",
+          "statement": "For an automorphism sigma of k with finite fixed field, a finite-dimensional V in K and sigma-semilinear C_i (i in a finite nonempty set), a finite t in V minus 0, independent of any value group, such that for every log valuation h trivial on k with h = max_i phi_i(h(C_i .)) on V for monotone phi_i, every f in V lies in the k-span of members of t of value <= h(f). Case of a Cartier frame and a C_e-stable U with phi_e(gamma) = p gamma + h(x^e).",
+          "hypotheses": ["sigma automorphism of k with finite fixed field", "V finite-dimensional"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CartierFrame/Adaptation.lean: exists_spanning_set_of_semilinear (private), exists_adapted_spanning_set (the form here takes t before Gamma)"},
+          "prerequisites": ["target:2.1", "roadmap:PurityForFlatCohomology §5.11", "mathlib:Module.Free", "mathlib:Module.finBasis"],
+          "api": ["sublevel sets of h are subspaces", "phi_i fixes bottom"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "U = span{1, t}, frame (t): t = {1, t} serves every orthogonal h."},
+            {"name": "orthogonality needed", "kind": "non-example", "statement": "k infinite, h_c = -ord_(t-c) for c in k^x: the frame (t) is orthogonal for none of them, and a uniform t would contain a multiple of every t - c; at c = 0 the frame is orthogonal, h_0(1 + t) = 0 = max(h_0(1), h_0(t))."}
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "theorem",
+          "name": "CartierFrame.exists_monomial_expansion",
+          "statement": "For a Cartier frame (x, d) and a generating space V: a finite Y_F of nonzero elements of A such that for every N a finite set of monomials (y/d^3)^q prod x_i^(e_i), y in Y_F, p | q <= p(N+1), e_i < q, spans every f in V^N by monomials of value <= h(f), for every log valuation h trivial on k with the frame orthogonal, Y_F chosen before the value group.",
+          "hypotheses": ["k perfect of characteristic p prime"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Simultaneous/CartierFrame/Expansion.lean: exists_monomial_expansion"},
+          "prerequisites": ["target:2.1", "target:3.1", "target:3.2"],
+          "api": ["stitching digits: m^p x^e is a monomial of exponent q p"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "k[t], frame (t), V = span{1,t}: Y_F = {1}, t^m = 1^q t^m with q = p^l > N, q <= p(N+1)."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Frames of characters",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "definition",
+          "name": "Cox.Frame",
+          "statement": "Over a set X, finite J, linearly ordered Q-vector space Gamma, values v: a frame with axes T: integer characters deg_j and radii rho(x); weights <deg_j, rho(x)>; axes with character e_t, value 0, weight rho_t; active set; bounds (rho >= 0, v <= w); anchored (some m > 0 with an active j of character -m e_t for every x, t).",
+          "hypotheses": ["X a set", "J, T finite", "Gamma a linearly ordered Q-vector space"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Cox/Frame.lean: Frame, weight, active, Bounds, Anchored; .../Cox/Dot.lean"},
+          "prerequisites": ["mathlib:Finsupp", "mathlib:Module"],
+          "api": ["weights additive in the character", "with bounds equality of value and weight exactly on the active set"],
+          "tests": [
+            {"name": "one axis", "kind": "example", "statement": "deg = (0, -e_tau), rho = delta, v = (0, -delta): bounds, active {j0, m}, anchored with m = 1."}
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "definition",
+          "name": "Cox.Frame.Refines",
+          "statement": "Refinement (weights w(x, j), j in J, decrease; axis radii are not compared; zero radii stay zero, equal, zero and nonpositive characters stay so); admissible comparisons; refining the comparisons of D over F. Refinement is reflexive and transitive; with bounds, indices j in J active for F stay active for a refinement.",
+          "hypotheses": ["frames as in 4.1"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Cox/Frame.lean: Refines, AdmissibleComparison, RefinesComparisons"},
+          "prerequisites": ["target:4.1"],
+          "api": ["for j in J, inactive for a refinement with bounds implies inactive for F (axes excluded)"],
+          "tests": [
+            {"name": "halved radii", "kind": "non-example", "statement": "deg_a = (-1,-1), rho = (1,1): halving radii raises the weight -2 to -1, not a refinement."},
+            {"name": "axes need not stay active", "kind": "non-example", "statement": "X, J singletons, T = T' = {1, 2}, v = 0, deg = deg' = (0, 0), radii (1, 0) for F and (0, 1) for F': both have bounds and F' refines F; active sets {j, 2} and {j, 1}; j stays active but axis 2 does not."}
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "theorem",
+          "name": "Cox.Frame.exists_subdivision",
+          "statement": "Rays (r >= 0 nonzero, q > 0), remainders, heights, subdivisions (projection, height = remainder, active stays active, an index of positive remainder becomes active, star active if an active index has positive remainder, star active implies every old index active for the subdivision was active before; old indices are the images of J + T in J + (T + {star})). A frame with bounds has along every ray a subdivision with bounds refining it, with unchanged weights when q = 1. If F has bounds, refines F0 and the comparisons of D over F0, every subdivision of F refines these comparisons.",
+          "hypotheses": ["frames as in 4.1"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Cox/Ray.lean: Ray, remainder, height, Subdivision; .../Cox/Subdivision.lean: exists_subdivision, refinesComparisons"},
+          "prerequisites": ["target:4.1", "target:4.2"],
+          "api": ["new weight = w - s(x) remainder", "vectors determined by projection and height"],
+          "tests": [
+            {"name": "rational subdivision with zero coordinate remainders", "kind": "example", "statement": "deg (-1,-1), (1,-1), rho (1,1), ray (1,1), q = 2: coordinate remainders 0, s = 1, radii (0,0,2), characters (-1,-1,-1), (1,-1,0), weights unchanged, axes active."},
+            {"name": "last clause reads old indices", "kind": "degenerate", "statement": "J empty, one axis tau with rho = 0, r = 1, q = 1: s = 0, new radii (0, 0), tau and star active, tau active before; read over all indices the last clause would ask star to have been active, and no subdivision would exist."}
+          ]
+        },
+        {
+          "id": "4.4",
+          "kind": "theorem",
+          "name": "Cox.Frame.exists_ray_of_degree_neg",
+          "statement": "Conflict count of d. If F has bounds, <d, w(x)> >= 0 and delta_t < 0 with rho(x)_t nonzero, some ray with q = 1 lowers the conflict count of d along every subdivision.",
+          "hypotheses": ["F with bounds"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Cox/Subdivision.lean: conflictCount, exists_ray_of_degree_neg"},
+          "prerequisites": ["target:4.1", "target:4.3"],
+          "api": ["with q = 1 the star entry is <deg_j, r>"],
+          "tests": [
+            {"name": "one conflict", "kind": "example", "statement": "rho (1,1), delta (-1,2): ray (2,1), q = 1, s = 1/2, radii (0,1/2,1/2), star entry 0, count 1 -> 0."}
+          ]
+        },
+        {
+          "id": "4.5",
+          "kind": "theorem",
+          "name": "Cox.Frame.Ample",
+          "statement": "Ample monomials, ample degrees, active lattices and monoids, ample frames. Anchored frames are ample; subdivisions of ample frames are ample; ample frames have active lattices of finite index; an ample frame whose active lattices are all Z^T has an ample degree.",
+          "hypotheses": ["frames as in 4.1"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Cox/Frame.lean: AmpleMonomial, HasAmpleDegree, activeLattice; .../Cox/Ampleness.lean: Ample, Anchored.ample, Ample.subdivide, Ample.fullRank, Ample.hasAmpleDegree"},
+          "prerequisites": ["target:4.1", "target:4.3", "mathlib:AddSubmonoid.closure", "mathlib:AddSubgroup.closure", "mathlib:AddSubgroup.index"],
+          "api": ["active monoid inside active lattice", "absorbing {0, a} gives N a in the lattice"],
+          "tests": [
+            {"name": "ample without degree", "kind": "non-example", "statement": "Lattice {u + v even} of index 2: ample with N = 2, theta = (-2, -2M), but e_1 has no lift, so no ample degree."},
+            {"name": "anchored", "kind": "example", "statement": "One-axis frame: theta = (-1), pi = e_m, lambda = -e_m."}
+          ]
+        },
+        {
+          "id": "4.6",
+          "kind": "theorem",
+          "name": "Cox.Frame.FullRank.exists_ray_decreasing_indexPair",
+          "statement": "Index pair: (largest index of an active lattice, number of active sets attaining it), (0, 0) when X is empty, ordered lexicographically. If every active lattice has finite index and one is proper, some ray lowers the index pair along every subdivision.",
+          "hypotheses": ["frames as in 4.1"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Cox/LatticeIndex.lean: indexPair, FullRank.exists_ray_decreasing_indexPair"},
+          "prerequisites": ["target:4.3", "target:4.5", "mathlib:AddCommGroup.equiv_directSum_zmod_of_finite'", "mathlib:AddSubgroup.index", "roadmap:ConeComplexesAndSubdivisions §3.1", "roadmap:ConeComplexesAndSubdivisions §3.2"],
+          "api": ["index depends only on the active set", "homomorphisms Z^T -> Z/q are pairings mod q"],
+          "tests": [
+            {"name": "index 2 to 1", "kind": "example", "statement": "The index-2 frame with ray (1,1), q = 2: pair (2,1) -> (1,1)."},
+            {"name": "cone comparison", "kind": "compatibility", "statement": "Positive quadrant in the dual lattice is GL2(Z)-equivalent to the cone <(1,0),(1,2)> of multiplicity 2 with box point (1,1); the index formula gives 1/2 * 2 = 1."}
+          ]
+        },
+        {
+          "id": "4.7",
+          "kind": "theorem",
+          "name": "Cox.Frame.exists_ample_refinement",
+          "statement": "A frame F0 with finitely many axes, bounds and anchored, and a finite D in Z^J, have a frame F with bounds refining F0 and the comparisons of D over F0, with an ample degree.",
+          "hypotheses": ["X a set", "J finite", "Gamma a linearly ordered Q-vector space", "F0 with bounds and anchored", "D finite"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Cox/Refinement.lean: Frame.exists_ample_refinement"},
+          "prerequisites": ["target:4.2", "target:4.3", "target:4.4", "target:4.5", "target:4.6"],
+          "api": ["closure of the admissible frames under q = 1 subdivisions"],
+          "tests": [
+            {"name": "already ample", "kind": "degenerate", "statement": "The anchored one-axis frame with D empty is its own ample refinement, theta = (-1)."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Presentations of a marked algebra",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "definition",
+          "name": "Presentation.Compatible",
+          "statement": "Presentation: finite family of nonzero homogeneous z_j in A with base and mark subsets mapping onto G and M; compatible frame: bounds, base characters 0, a common mark character beta <= 0, an active mark at every x, rho = 0 at depth 0. Then marks have weight -depth(x) and rho(x) = 0 exactly at depth 0.",
+          "hypotheses": ["a marked algebra"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Presentation.lean: Presentation, Compatible"},
+          "prerequisites": ["target:1.2", "target:1.3", "target:4.1"],
+          "api": ["base indices have weight 0"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "z = (1, t, t), base {j0, j1}, mark {m}, deg (0, 0, -e_tau), rho = depth: compatible and anchored; the mark needs its own index."}
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "definition",
+          "name": "Presentation.ScalarBounds",
+          "statement": "Cartier expansion at x under a condition: Y with at most n elements, each z_j a k-combination of Laurent monomials z^a with a >= 0 at inactive indices, p | a_i off Y, and the condition. Scalar bounds (finite D, <a, w(x)> <= w(x, j)); vector bounds ((sum a_i deg_i)_t <= (deg_j)_t where rho(x)_t nonzero); admits an anchored frame; covering a list; admitting scalar bounds.",
+          "hypotheses": ["k perfect of characteristic p prime", "a marked algebra with a valuation family"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Presentation.lean: CartierExpansion, ScalarBounds, VectorBounds, AdmitsAnchoredFrame; .../ValuationFamily/Basic.lean: CoversGenerators, AdmitsScalarBounds"},
+          "prerequisites": ["target:2.3", "target:2.4", "target:4.1", "target:5.1"],
+          "api": ["expansions persist under weaker conditions", "exponents extend by zero"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "Y = {m}, D = {0, e_m}: scalar and vector bounds; Y = {j1} fails at positive depth."}
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "theorem",
+          "name": "ValuationFamily.admitsScalarBounds_of_frames",
+          "statement": "Over a perfect field of characteristic p, a valuation family with a finite cover admits scalar bounds.",
+          "hypotheses": ["k perfect of characteristic p prime", "a finite cover"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/ValuationFamily/CartierExpansion.lean: admitsScalarBounds_of_frames"},
+          "prerequisites": ["target:2.1", "target:2.3", "target:3.3", "target:5.2"],
+          "api": ["lead of a frame monomial is the monomial of leads"],
+          "tests": []
+        },
+        {
+          "id": "5.4",
+          "kind": "theorem",
+          "name": "ValuationFamily.exists_anchored_presentation",
+          "statement": "Over a perfect field of characteristic p, if a valuation family over a marked algebra has a finite cover, some presentation admits an anchored frame.",
+          "hypotheses": ["k perfect of characteristic p prime", "a finite cover"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/ValuationFamily/ScalarPresentation.lean: exists_anchored_presentation_of_idealValues, exists_anchored_presentation"},
+          "prerequisites": ["target:2.4", "target:5.1", "target:5.2", "target:5.3"],
+          "api": ["lists with shared maxima are <= 0 and vanish at depth 0"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "Z = {1, t}: radii depth on M and {t}, 0 on {1}; t has character e_(b't) - e_(bt) and weight -depth = r_x(t)."}
+          ]
+        },
+        {
+          "id": "5.5",
+          "kind": "theorem",
+          "name": "AmplePresentation.exists_of_anchored",
+          "statement": "Ample presentation: presentation, compatible frame, theta < 0, an ample monomial of degree theta at every x. A presentation admitting an anchored frame has an ample presentation with vector bounds on the same presentation.",
+          "hypotheses": ["a presentation admitting an anchored frame"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Center/AmplePresentation.lean: AmplePresentation, exists_of_anchored"},
+          "prerequisites": ["target:4.2", "target:4.7", "target:5.1", "target:5.2"],
+          "api": ["compatibility survives refinement with bounds"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "The one-axis frame with theta = (-1) is an ample presentation with vector bounds."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "The centre and its blow-up points",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "theorem",
+          "name": "AmplePresentation.value_monomial_le",
+          "statement": "For a in Z^I with a >= 0 off I_x: x(z^a) <= <char a, rho(x)>, with equality exactly when a is supported on I_x; x(z^pi) = <theta, rho(x)> is the largest value of the character-theta monomials, zero exactly at depth 0.",
+          "hypotheses": ["an ample presentation"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Center/AmplePresentation.lean: value_monomial_le, value_monomial_eq_iff, dot_zero_iff"},
+          "prerequisites": ["target:4.1", "target:4.5", "target:5.1", "target:5.5"],
+          "api": ["x(u_i) <= 0 with equality on I_x"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "x(t) = -depth = <theta, rho>; t^2 = z^(e_j1 + e_m) has value -2 depth < -depth at positive depth."}
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "theorem",
+          "name": "AmplePresentation.exists_saturated_blowup",
+          "statement": "A finite set S of homogeneous elements of A with A span(S) = C nonzero (C spanned by the character-theta monomials), the boundary a unit for a local R containing A exactly when C is, and every blow-up point of C over A saturated for some centred x: (i) z^a in R for character-0 a >= 0 off I_x, (ii) inverses only for a supported on I_x, (iii) minimality among subalgebras closed under inverses in R. No finite-type hypothesis on K.",
+          "hypotheses": ["an ample presentation of a marked algebra"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Center/CharacterLift.lean: Coordinates, CharacterLift, Saturated; .../Center/Blowup.lean: exists_saturated_blowup"},
+          "prerequisites": ["target:1.2", "target:1.3", "target:5.1", "target:6.1", "roadmap:ResolutionInPositiveCharacteristic §3.1", "roadmap:ResolutionInPositiveCharacteristic §3.3", "roadmap:LocalUniformization §2.6"],
+          "api": ["principal spans generated by an element of largest value"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "C = (t); at the origin u_j1 = t, u_m = 1, u_tau = t."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Regularity and the resolving centre",
+      "targets": [
+        {
+          "id": "7.1",
+          "kind": "theorem",
+          "name": "AmplePresentation.exists_cartierExpansion",
+          "statement": "With vector bounds, at each x a set P containing T with at most n + |T| elements such that every z_i is a k-combination of z^a with char a = char_i, a >= 0 off I_x and p | a_l off P.",
+          "hypotheses": ["k perfect of characteristic p prime", "an ample presentation with vector bounds"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Center/AmplePresentation.lean: exists_cartierExpansion"},
+          "prerequisites": ["target:5.2", "target:5.5", "target:6.1"],
+          "api": ["axis exponents do not change z^a"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "P = {m, tau}, z_j1 = z^(e_m + e_tau)."}
+          ]
+        },
+        {
+          "id": "7.2",
+          "kind": "theorem",
+          "name": "exists_frobenius_generators",
+          "statement": "For R local saturated for x and P as in 7.1: lifts lambda' and Q with P minus I_x in Q, |Q| + |T| <= |P|, such that every subalgebra of R containing R^p and the u'_i, i in Q, is R.",
+          "hypotheses": ["k perfect of characteristic p prime", "R saturated for x"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Center/FrobeniusGenerators.lean: exists_frobenius_generators"},
+          "prerequisites": ["target:6.1", "target:6.2", "target:7.1"],
+          "api": ["subalgebras containing R^p contain inverses in R"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "B = {m}, Q = {tau}, lambda' = -e_m, u'_tau = t."}
+          ]
+        },
+        {
+          "id": "7.3",
+          "kind": "theorem",
+          "name": "AmplePresentation.resolves_boundary",
+          "statement": "An ample presentation with vector bounds gives a resolving centre: A span(S) of 6.2 resolves the boundary over A (blow-up points formally smooth over k with monomial boundary ideal).",
+          "hypotheses": ["k perfect of characteristic p prime", "an ample presentation with vector bounds"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Center/Resolution.lean: formallySmooth_and_isMonomial, resolves_boundary; lean/OAI/RingTheory/Frobenius/RegularLocalRing.lean: isPBasis_of_isPSpanning, regular_of_isPSpanning, IsPBasis.partialParameters; lean/OAI/RingTheory/Frobenius/Etale.lean: IsPBasis.formallySmooth"},
+          "prerequisites": ["target:6.2", "target:7.1", "target:7.2", "roadmap:ResolutionInPositiveCharacteristic §3.3", "roadmap:LocalUniformization §2.6", "roadmap:SchemeAndStackFoundations §4.26", "roadmap:DerivedDeRhamCohomology §0.27"],
+          "api": ["p-spanning iff generation over R^p"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "u'_tau = t is a p-basis in the maximal ideal; boundary ideal (t)."},
+            {"name": "perfectness", "kind": "non-example", "statement": "k = F_p(s), R = k[t]_(t): t does not p-span R."}
+          ]
+        },
+        {
+          "id": "7.4",
+          "kind": "theorem",
+          "name": "MarkedAlgebra.hasResolvingCenter_of_hasFiniteCover",
+          "statement": "Let k be perfect of prime characteristic p and K essentially of finite type over k. If some valuation family over a marked algebra has a finite cover, the marked algebra has a resolving centre: A span(S), nonzero, resolves the boundary A span(M) over A for a finite set S of homogeneous elements of A. The second named input of ResolutionInPositiveCharacteristicPartII.",
+          "hypotheses": ["k perfect of characteristic p prime", "K essentially of finite type over k (follows from 1.2)", "a valuation family with a finite cover"],
+          "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/AffineResolution.lean: proof of affine_resolution, applying exists_anchored_presentation, AmplePresentation.exists_of_anchored and AmplePresentation.resolves_boundary in turn; no single declaration"},
+          "prerequisites": ["target:1.2", "target:2.3", "target:5.4", "target:5.5", "target:7.3", "roadmap:ResolutionInPositiveCharacteristic §3.3"],
+          "api": ["the finite-type hypothesis follows from the others"],
+          "tests": [
+            {"name": "line", "kind": "example", "statement": "k[t] with marks {t} and the family -depth ord_t: resolving centre S = {t}."},
+            {"name": "marks {1}", "kind": "degenerate", "statement": "Depth 0 everywhere, radii 0, C a unit everywhere; blow-up points the local localisations of A."}
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "ResolutionInPositiveCharacteristic",
+      "sections": ["§3.1", "§3.2", "§3.3"],
+      "what": "spans, units for R, principal spans and the cut ideal; localisations and domination; smoothness off a subspace, blow-up points, resolving, regular iff formally smooth; through its additions LocalUniformization §2.6 (blow-up points: clauses (a), (d), minimality) and SchemeAndStackFoundations §4.26 (monomial ideals, part of a regular system of parameters)."
+    },
+    {
+      "roadmap": "LocalFieldsRamificationPartII",
+      "sections": ["§5.3"],
+      "what": "the Abhyankar inequality, used over a trivially valued base field in the domination theorem 1.3."
+    },
+    {
+      "roadmap": "DerivedDeRhamCohomology",
+      "sections": ["§0.23", "§0.27"],
+      "what": "p-bases of fields (2.1); planned addition §0.27 at the end of Layer 0, p-bases of local rings and regularity over a perfect field (7.3)."
+    },
+    {
+      "roadmap": "PurityForFlatCohomology",
+      "sections": ["§5.11"],
+      "what": "planned addition §5.11 at the end of Layer 5, semilinear systems over a field with finite fixed field (3.2)."
+    },
+    {
+      "roadmap": "ConeComplexesAndSubdivisions",
+      "sections": ["§3.1", "§3.2"],
+      "what": "multiplicity, box points and the index formula, compared in 4.6, not used."
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "ResolutionInPositiveCharacteristicPartII",
+      "what": "planned: 7.4 is its second named input; its vocabulary is Layers 1 and 2."
+    },
+    {
+      "roadmap": "ResolutionInPositiveCharacteristicPartIII",
+      "what": "planned: the C_e-stable subspace of 3.1(c), Cartier frames and valuation families (Layer 2)."
+    }
+  ],
+  "gaps": [
+    {
+      "slug": "semilinear-systems",
+      "title": "Semilinear systems over a field with finite fixed field",
+      "neededBy": ["3.2"],
+      "detail": "Planned addition PurityForFlatCohomology §5.11, a new section at the end of Layer 5 after §5.10 (the next free id there); §5.6 is Katz's fixed basis, a different statement, which the new section does not change. Cited from 3.2 (README: Needs line in the layer form, the id in the route, Dependencies and contracts). Unit, as the package writes it into the supplier:\n### 5.11 Semilinear systems over a field with finite fixed field\n\nLet `σ` be an automorphism of a field `k` whose fixed field is finite, and `C_i` (`i ∈ ι`) `σ`-semilinear\nendomorphisms of a finite-dimensional `k`-space `E`. Prove: (a) for finite-dimensional `E` and `F` with\n`σ`-semilinear operators `C_i` on `E` and `D_i` on `F`, where the `D_i` have joint kernel `0`, the\n`k`-linear maps `f : E → F` with `f ∘ C_i = D_i ∘ f` for every `i` are finitely many; (b) the subspaces `W`\nof `E` with `W = {v : C_i v ∈ W for all i}` are finitely many; (c) for `ι` finite, one finite set of\nsubspaces of `E` contains every chain `S` of subspaces each of whose members is `{v : C_i v ∈ r(i) for all\ni}` for members `r(i)` of `S` (OAI26lib, LA/Semilinear.lean: finite_equivariant_maps,\nfinite_saturated_subspaces, exists_finite_cover_of_chains). It sits beside the Frobenius-fixed vectors of\n§5.6, which it does not change. Route: (a) in a basis of their span made of such maps, the coordinates of\na solution are fixed by `σ`, by the joint-kernel condition; (b) induction on `dim E` through a maximal\nproper stable subspace `U`: either `W ⊆ U`, or `W` is the kernel of such a map to `U/(W ∩ U)`; (c) index\nthe chain by dimension and apply (b) to `E^(1 + dim E)`.\n*Needs:* Mathlib `LinearMap` (semilinear maps `→ₛₗ[σ]`), `FiniteDimensional`, `Module.finrank`,\n`Submodule`.\n\n**Checks.**\n- Let `σ` be the Frobenius of `𝔽̄_p` acting coordinatewise on `E = 𝔽̄_p²`. For the line `W` spanned by\n  `(1, a)`, `{v : C v ∈ W}` is the line spanned by `(1, a^(1/p))`, which equals `W` exactly when\n  `a ∈ 𝔽_p`. So exactly `p + 3` subspaces satisfy (b): `0`, `E`, and the `p + 1` lines defined over `𝔽_p`.\n- Finiteness of the fixed field is needed: with `σ = id` over an infinite field and `C = id`, every\n  subspace satisfies (b).",
+      "needs": "Mathlib semilinear maps, FiniteDimensional, Module.finrank and Submodule; the finiteness of the fixed field is a hypothesis.",
+      "supplier": "PurityForFlatCohomology",
+      "section": "Layer 5: Perfectoid rings: Dieudonné modules and the key formula (new section §5.11 at its end, after §5.10)"
+    },
+    {
+      "slug": "p-bases-of-local-rings",
+      "title": "p-bases of local rings and regularity over a perfect field",
+      "neededBy": ["7.3"],
+      "detail": "Planned addition DerivedDeRhamCohomology §0.27, a new section at the end of Layer 0 after §0.26 (the next free id there; §0.23 covers fields only). Filed as clauses (e) and (g) of an addition written in ResolutionInPositiveCharacteristicPartII's filing. Cited from 7.3 (README: Needs line in the layer form, the id in the route, Dependencies and contracts). Unit, as the package writes it into the supplier:\n### 0.27 p-bases of local rings and regularity over a perfect field\n\nLet `R` be a commutative ring with `p = 0` in `R`, and `x = (x_i)_(i ∈ ι)` a family in `R`. The family is\n*p-independent*, *p-spanning* or a *p-basis* when the map `(c_e) ↦ Σ_e c_e^p·x^e`, on finitely supported\nfamilies indexed by exponents `e` with `0 ≤ e_i < p`, is injective, surjective or bijective. For a field\nthis is the p-basis of §0.23. The inverse of a p-basis gives the *Cartier coefficients* `c_e`, which are\nadditive and satisfy `c_e(a^p·r) = a·c_e(r)`. Prove:\n\n- (a) a ring with a p-basis is formally smooth over every perfect ring of characteristic `p` of which it\n  is an algebra;\n- (b) in a local ring with a p-basis, the members of the p-basis lying in the maximal ideal `𝔪` are part\n  of a regular system of parameters: their classes in `𝔪/𝔪²` are linearly independent over the residue\n  field;\n- (c) for a perfect field `k` of characteristic `p` and a local `k`-algebra `R` essentially of finite type,\n  with residue field `κ`, `dim_κ Der(R, κ) = embdim R + trdeg_k κ`; `R` is regular exactly when this\n  dimension is at most `trdeg_k R`; and a finite p-spanning family with at most `trdeg_k R` members is a\n  p-basis, and then `R` is regular.\n\nRoute: (a) lift through square-zero extensions: the `p`-th power of a lift does not depend on the lift, so\n`r ↦ Σ_e ĉ_e(r)^p·y^e` is a ring map for arbitrary lifts `y_i` of the images of the `x_i`, where `ĉ_e(r)`\nis any lift of the image of `c_e(r)`. (b) Derivations into the residue field may be prescribed freely on a\np-basis, and they kill `𝔪²`. (c) The second fundamental sequence `0 → 𝔪/𝔪² → Ω_R ⊗ κ → Ω_κ → 0` is exact\non the left because `κ` is separable over the perfect `k`, and `dim_κ Ω_κ = trdeg_k κ` by §0.23; a\np-spanning family bounds the dimension of the derivations from above (OAI26lib, FR/PBasis.lean:\nIsPIndependent, IsPSpanning, IsPBasis, coeff; FR/Etale.lean: IsPBasis.formallySmooth;\nFR/RegularLocalRing.lean: finrank_absoluteDerivation_eq_embeddingDim_add_trdeg,\nregular_iff_finrank_absoluteDerivation_le, isPBasis_of_isPSpanning, isPBasis_of_isPSpanning_local,\nregular_of_isPSpanning, IsPBasis.partialParameters).\n\n*Needs:* §0.23; Mathlib `Algebra.FormallySmooth`, `IsRegularLocalRing`, `Ideal.toCotangent`,\n`Algebra.EssFiniteType`, `Derivation`, `KaehlerDifferential`, `Algebra.trdeg`.\n\n**Checks.**\n\n- For `k` perfect and `R = k[t]_(t)`, `{t}` p-spans `R`, `1 = trdeg_k R`, and `t ∈ 𝔪` is a parameter.\n- For the local ring `R` of `k[t², t³]` at the origin, `dim_κ Der(R, κ) = 2 > 1 = trdeg_k R`, so no\n  single element p-spans `R`: `t³` is not in the subring generated by `R^p` and `t²`, for every `p`.\n- The base must be perfect in (a): `𝔽_p(s^(1/p))` has the p-basis `{s^(1/p)}` but is not formally smooth\n  over `𝔽_p(s)`, being purely inseparable.",
+      "needs": "DerivedDeRhamCohomology §0.23; Mathlib Algebra.FormallySmooth, IsRegularLocalRing, Ideal.toCotangent, Algebra.EssFiniteType, Derivation, KaehlerDifferential, Algebra.trdeg.",
+      "supplier": "DerivedDeRhamCohomology",
+      "section": "Layer 0: André–Quillen criteria and local differential algebra (new section §0.27 at its end, after §0.26)"
+    },
+    {
+      "slug": "graded-marked-vocabulary",
+      "title": "Weights, marked algebras, centred valuations, domination and tilts",
+      "neededBy": ["1.2", "1.3", "1.4"],
+      "detail": "Recorded as this roadmap's own sections (supplier ResolutionInPositiveCharacteristicPartV, no unit file): 1.1 Weights, 1.2 Marked algebras and resolving centres, 1.3 Centred valuations and domination, 1.4 Tilts; later sections cite them by these ids (target: prerequisites). The filing cites ResolutionInPositiveCharacteristicPartII §§1(a) and 2 for these notions; that roadmap is on neither content main nor the merge order and has no design, so the notions are moved down and stated here, once for this part and for Part II.",
+      "needs": "Mathlib valuations and hyperreals; LocalFieldsRamificationPartII §5.3; ResolutionInPositiveCharacteristic §§3.1 and 3.3.",
+      "supplier": "ResolutionInPositiveCharacteristicPartV",
+      "section": "Layer 1: Weights, marked algebras and centred valuations (this roadmap's sections 1.1-1.4)"
+    },
+    {
+      "slug": "valuation-family-vocabulary",
+      "title": "Cartier frames, common-maximum formulas, valuation families, finite covers and ideal values",
+      "neededBy": ["2.1", "2.2", "2.3", "2.4"],
+      "detail": "Recorded as this roadmap's own sections (supplier ResolutionInPositiveCharacteristicPartV, no unit file): 2.1 Cartier frames, 2.2 Common-maximum formulas, 2.3 Valuation families and finite covers, 2.4 Shared maxima and ideal values; later sections cite them by these ids (target: prerequisites). The filing cites ResolutionInPositiveCharacteristicPartII §§3 and 8 for these notions and for the theorem that common-maximum formulas give ideal values; that roadmap is on neither content main nor the merge order and has no design, so they are moved down and stated here.",
+      "needs": "DerivedDeRhamCohomology §0.23; this roadmap's Layer 1 (sections 1.1-1.4).",
+      "supplier": "ResolutionInPositiveCharacteristicPartV",
+      "section": "Layer 2: Cartier frames, valuation families and ideal values (this roadmap's sections 2.1-2.4)"
+    }
+  ]
+}
