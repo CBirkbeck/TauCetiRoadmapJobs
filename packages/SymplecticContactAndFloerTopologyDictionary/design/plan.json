@@ -1158,6 +1158,16 @@
               "statement": "the chord formula gives m(a₋) − m(a₊) at a front crossing"
             },
             {
+              "name": "constant_difference",
+              "kind": "characterisation",
+              "statement": "two Maslov potentials of a connected knot, or two base-pointed potentials with the same base points and equal jumps, differ by a constant, so chord degrees of one component do not depend on the choice"
+            },
+            {
+              "name": "jump_dependence",
+              "kind": "non-example",
+              "statement": "two base points on the unknot's upper strand and +2 on the arc between them containing the chord's upper endpoint: jumps 0, 0 become −2, 2 and the chord degree 1 becomes 3"
+            },
+            {
               "name": "mixed_chords",
               "kind": "non-example",
               "statement": "on a two-component link mixed degrees depend on relative shifts"
@@ -2230,7 +2240,7 @@
           "id": "10.3",
           "kind": "construction",
           "name": "Seiberg–Witten Floer homotopy type",
-          "statement": "SWF(Y, s) = (Σ^{−V^0_λ} I^µ_λ, 0, n(Y, s, g)) from the Conley index of the flow of the cut-off downward field −u(l + p^µ_λ c) of the finite-dimensional approximation on the Coulomb slice; Pin(2) and S¹ × ℤ/p versions; invariance cited.",
+          "statement": "SWF(Y, s) = (Σ^{−V^0_λ} I^µ_λ, 0, n(Y, s, g)) from the Conley index of the flow of the cut-off downward field −u(l + p^µ_λ c) of the finite-dimensional approximation on the Coulomb slice, the cutoff u invariant under the acting group (the circle, Pin(2) or S¹ × ℤ/p); Pin(2) and S¹ × ℤ/p versions; invariance cited.",
           "hypotheses": [
             "Y rational homology three-sphere",
             "s Spinᶜ structure",
@@ -2280,6 +2290,11 @@
               "name": "S3",
               "kind": "computation",
               "statement": "SWF(S³) = S⁰ (n = 0 cited)"
+            },
+            {
+              "name": "invariant_cutoff",
+              "kind": "non-example",
+              "statement": "on V = ℂ with l = id, c = 0, a cutoff with u(a) = 1/2, u(ia) = 1/4 gives F(ia) = −ia/4 ≠ iF(a) = −ia/2, so the flow is not equivariant; u = ρ(|x|²) gives F(ia) = iF(a)"
             }
           ]
         }

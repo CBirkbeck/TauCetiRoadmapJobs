@@ -404,7 +404,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v4"
-cited_for = ["§10.2 (Pin(2)-equivariant suspensions)", "§10.3 (Pin(2)-equivariant homotopy type)"]
+cited_for = ["§10.2 (Pin(2)-equivariant suspensions)", "§10.3 (Pin(2)-equivariant homotopy type and its invariant cutoff)"]
 
 [[source]]
 id = "LM18"
@@ -422,7 +422,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["Conventions (normalizations of the functional)", "§8.3 (normalized gauge group, global Coulomb slice)", "§8.4 (Manolescu's form of the functional and its gradient)", "§8.5 (blow-up in Coulomb gauge)", "§9.1 (tame, very tame and admissible perturbations)", "§9.2 (orientations and dimensions)", "§9.3 (the integral differential of the to-complex)", "§9.4 (invariance)", "§10.3 (finite-dimensional approximation and invariance)"]
+cited_for = ["Conventions (normalizations of the functional)", "§8.3 (normalized gauge group, global Coulomb slice)", "§8.4 (Manolescu's form of the functional and its gradient)", "§8.5 (blow-up in Coulomb gauge)", "§9.1 (tame, very tame and admissible perturbations)", "§9.2 (orientations and dimensions)", "§9.3 (the integral differential of the to-complex)", "§9.4 (invariance)", "§10.3 (finite-dimensional approximation, the circle-invariant cutoff and invariance)"]
 
 [[source]]
 id = "KLMM26"

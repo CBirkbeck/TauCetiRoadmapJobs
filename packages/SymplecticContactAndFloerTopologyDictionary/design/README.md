@@ -727,9 +727,18 @@ degree `m(a₋) − m(a₊)`, with `a₋` the strand of more negative slope, and
 - Just left of a front crossing the strand of more negative slope is on top; the chord of the
   resolution sits at a local maximum of the difference, and the degree formula gives
   `m(a₋) − m(a₊)`, matching EN18 Remark 3.4.
-- Two potentials of a connected knot differ by a constant, so degrees of chords of one component do
-  not depend on the choice; on a two-component link the potentials can be shifted independently,
-  which shifts the degrees of mixed chords by the difference of the shifts.
+- Two Maslov potentials of a connected knot differ by a constant: their difference is constant on
+  each strand, and the cusp rule makes it agree on the two strands meeting at a cusp. So degrees of
+  chords of one component do not depend on the choice. The same holds for two base-pointed
+  potentials with the same set of base points and the same jump at every base point: their
+  difference is locally constant off the cusps and base points and extends continuously across
+  both, so it is constant on each component. On a two-component link the potentials can be shifted
+  independently, which shifts the degrees of mixed chords by the difference of the shifts.
+- Without equal jumps the degrees change. Put two base points on the upper strand of the standard
+  unknot, one on each side of the upper endpoint of its chord, and add `2` to the potential of the
+  first Check on the arc between them that contains that endpoint. The cusp rule still holds, and
+  the jumps change from `0, 0` to `−2, 2`, both even as §5.4 asks; the chord's degree changes from
+  `1` to `3 − 0 + 1 − 1 = 3`.
 - Reducing a base-pointed potential mod `2r` and forgetting the base points gives a Maslov
   potential exactly when the jump `m(t⁻) − m(t⁺)` at every base point `t` is a multiple of `2r`
   (zero when `r = 0`). The jumps at the base points of one component sum to `−2` times its rotation
@@ -1493,9 +1502,13 @@ On the global Coulomb slice `W` of §8.3 the downward gradient flow of `CSD` is 
 circle acting on spinors (LM18 §3.3). Let `V^µ_λ` be the span of the eigenvectors of `l` with
 eigenvalues in `(λ, µ]`, and `p^µ_λ` the projection onto it. For `λ ≪ 0 ≪ µ` and `R` with every
 finite-energy trajectory in the ball `B(R)`, let `u^µ_λ` be a compactly supported smooth function
-on `V^µ_λ`, equal to `1` on `B(3R)`, and `φ^µ_λ` the flow on `V^µ_λ` of the downward field
-`−u^µ_λ (l + p^µ_λ c)`, whose trajectories in `B(3R)` solve `ẋ(t) = −(l + p^µ_λ c)(x(t))` (Man03 §1,
-printed p. 891, and §6). It has the isolated invariant set `S^µ_λ = Inv(V^µ_λ ∩ B(2R))`, and
+on `V^µ_λ`, equal to `1` on `B(3R)` and invariant under the circle, for example `ρ(‖x‖²)` with `ρ`
+smooth, compactly supported and equal to `1` on `[0, 9R²]`, the constant circle acting by
+isometries of the Sobolev norm that defines the balls (LM18 §3.5). Let `φ^µ_λ` be the flow on
+`V^µ_λ` of the downward field `−u^µ_λ (l + p^µ_λ c)`, whose trajectories in `B(3R)` solve
+`ẋ(t) = −(l + p^µ_λ c)(x(t))` (Man03 §1, printed p. 891, and §6). Since `l`, `c` and the projection
+`p^µ_λ` commute with the circle and `u^µ_λ` is invariant, the field is circle-equivariant, and so is
+its flow, as §10.1 requires. It has the isolated invariant set `S^µ_λ = Inv(V^µ_λ ∩ B(2R))`, and
 `I^µ_λ = I_{S¹}(φ^µ_λ, S^µ_λ)` (Man03 §§3–4, 6; LM18 §§3.4–3.5). With
 `n(Y, s, g) = ind_ℂ(D⁺) − (c₁(s_X)² − σ(X))/8 ∈ (1/8|H₁(Y; ℤ)|) ℤ`, computed on a Spinᶜ
 four-manifold `(X, s_X)` bounded by `(Y, s)` and expressible through eta invariants of `Y` (Man03
@@ -1506,10 +1519,12 @@ and `g` is cited (Man03 Theorem 1; LM18 Theorem 3.5.1).
 For a spin structure, the action of `j` on spinors extends the circle to
 `Pin(2) = S¹ ∪ S¹j ⊂ S(ℍ)`, an extension of `ℤ/2` by `S¹`, with the real representations `ℝ`, the
 sign representation `ℝ̃` (on which `S¹` acts trivially and `j` by `−1`) and `ℍ` (by left
-multiplication) (Man16 §2.1); forms carry `ℝ̃` and spinors `ℍ`, and the same construction in
-`𝒞_{Pin(2)}((ℝ, ℝ̃, ℍ), Q)` gives the `Pin(2)`-equivariant homotopy type (Man16 §§3.2 and 3.4),
+multiplication) (Man16 §2.1); forms carry `ℝ̃` and spinors `ℍ`, and the same construction, with a
+`Pin(2)`-invariant cutoff (Man16 §3.2), in `𝒞_{Pin(2)}((ℝ, ℝ̃, ℍ), Q)` gives the
+`Pin(2)`-equivariant homotopy type (Man16 §§3.2 and 3.4),
 whose circle-fixed points form a sphere `(ℝ̃^s)⁺` (Man16 §3). For a `ℤ/p`-action
-on `Y` preserving `s` and `g`, the circle and `ℤ/p` act together and the construction gives the
+on `Y` preserving `s` and `g`, the circle and `ℤ/p` act together and the construction, with a
+cutoff invariant under `S¹ × ℤ/p`, gives the
 `(S¹ × ℤ/p)`-equivariant homotopy type, a space of type `ℤ_p`-SWF in the sense of KPT26
 Definition 5.1 (KPT26 §3).
 
@@ -1528,6 +1543,10 @@ Definition 5.1 (KPT26 §3).
   the only critical point is `0`, whose index is `(V^0_λ)⁺` by the linear Check of §10.1 and
   continuation, and `n = 0`, so `SWF(S³) = (S⁰, 0, 0)` with trivial action (Man03 §1); the vanishing
   of `n` rests on cited eta-invariant computations.
+- The cutoff must be invariant. On `V = ℂ` with the weight-one circle action, `l = id` and `c = 0`,
+  a cutoff equal to `1` on `B(3R)` with `u(a) = 1/2` and `u(ia) = 1/4` at two points `a` and `ia` of
+  one circle outside `B(3R)` gives the field `F = −u l` with `F(ia) = −ia/4` but `iF(a) = −ia/2`,
+  so its flow is not circle-equivariant; for `u = ρ(|x|²)`, `u(ia) = u(a)` and `F(ia) = iF(a)`.
 
 *Needs:* §§8.1, 8.3–8.4, 10.1–10.2; SpinGeometry §6.3.
 
