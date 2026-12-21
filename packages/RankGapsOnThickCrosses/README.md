@@ -46,8 +46,9 @@ The roadmap sits in Tau Ceti as follows.
 - SchemeAndStackFoundations supplies scheme Frobenius, étale and coherent cohomology, Godement
   cochains on the étale site, direct images along finite and integral maps, divisor sequences and
   top cohomology.
-- The proposed continuations RankGapsOnThickCrossesPartII and TwistedBundlesAndHermitianPencils
-  are intended to build on the cochain model, boards and the uniform estimates.
+- The proposed continuation RankGapsOnThickCrossesPartII and the later parts of
+  TwistedBundlesAndHermitianPencils, whose first part treats the ℓ-adic Kummer theory of the Brauer
+  group, are intended to build on the cochain model, boards and the uniform estimates.
 
 Layer 1 defines boards, and Layer 2 the cochain model and the bridge. Layer 3 moves bounds along
 pushes, and Layer 4 regularises alphabets. Layer 5 holds the threshold and the barrier, Layer 6 the
@@ -266,11 +267,12 @@ API:
   scale 1 with `φ_x = id` and also with `φ_x = 2·id`: both send `T^*x = 0` to `0 = x`. The two
   differ at 1 (values 1 and 2). On the point flag of the second Check, where `x = 1`, the equation
   `c·1 = 1` forces the multiplier `c = 1`.
-- *A tilt of a general flag need not fix any point.* On `X = 𝔸¹ = Spec 𝔽₃[t]` with
+- *A tilt of a general flag need not fix its rational points.* On `X = 𝔸¹ = Spec 𝔽₃[t]` with
   `H_x = H = O`, `x = 0`, `y = 1`, `w = 0` and all marks 0 (a flag, since `y` has no zero), the
   translation `t ↦ t + 1` with `φ_x = φ = id` meets the four equations (`0 = 0`, `1 = 1`, `0 = 0`,
   `1 = 1`) and is an automorphism, of rank `1 = 1²`. It is a tilt of scale 1, and it moves each of
-  the three `𝔽₃`-rational points.
+  the three `𝔽₃`-rational points (it fixes the closed point `t³ − t − 1`, since
+  `(t + 1)³ − (t + 1) − 1 = t³ − t − 1` in characteristic 3).
 - *On a panel the marked-point condition is not implied by the others.* On `ℙ²` over `𝔽̄_p`, `p`
   odd, with coordinates `(X : Y : Z)`, `H_x = H = O(2)`, `x = Y² − XZ`, `y = X² − Z²` and
   `w = X² + Z²` (no common zero), the curve `D` is the conic `(s : t) ↦ (s² : st : t²)`, on which
@@ -436,9 +438,13 @@ OAI26lib for §1.4 (absTilt, high_tilt) are tilts in families.
 ### Examples
 
 - `X = ℙ²` over `𝔽̄_p` with `H_x = H = O(2)`, and `x`, `y`, `w` conics defined over a finite field
-  `𝔽` as in the Check of §1.2. Then `d = 4`, and the marked points are the four points of `D` on
-  each of the conics `y = 0` and `w = 0`. The marks are functions on the affine open `U_z` taking
-  the values `δ_{ij}` there. The `p^n`-power Frobenius over `𝔽` is the tilt.
+  `𝔽` as in the Check of §1.2, with the eight marked points `𝔽`-rational. Then `d = 4`, and the
+  marked points are the four points of `D` on each of the conics `y = 0` and `w = 0`. The marks are
+  functions on the affine open `U_z` taking the values `δ_{ij}` there. For `p^n` a power of `#𝔽`,
+  the `p^n`-power Frobenius over `𝔽` is the tilt. For the conic panel of the Check of §1.3 with
+  `p = 3`, the conics are defined over `𝔽₃`, but the marked points, at `t/s = u` with `u⁸ = 1`, are
+  rational over `𝔽₉` and not over `𝔽₃`: the Frobenius over `𝔽₃` sends `u ↦ u³` and fixes only
+  `u = ±1`. So `𝔽 = 𝔽₉`, and `n₀ = 2` serves in §1.4(ii).
 - A panel over `𝔽̄_p` whose surface `X` and curve `D` are smooth carries boards of scale `p^n` for
   every positive multiple `n` of some `n₀`, by §1.4(ii). The panel is a hypothesis: a smooth
   projective surface with a smooth ample curve need not carry one, and on `ℙ²` a line gives none,
@@ -820,7 +826,8 @@ immersion), and `n ≥ 1` invertible on `Y`. Prove:
 - `g ∈ Gerb(X)` with `g^N = 1` and `g|_D = 1`;
 - a twisted line `c` on `X` with `c^N = 1`, `c|_D = 1` and `curv c = g^q/Q^*g`.
 
-Through §2.7, this is a `μ_N`-gerbe trivialised along `D`, together with an isomorphism from
+Read through the bridge of §2.7, which no statement of this section uses, this is a `μ_N`-gerbe
+trivialised along `D`, together with an isomorphism from
 `Q^*𝒢_g` to `𝒢_g` (band changed by the `q`-th power), trivial along `D`. This is the form taken
 here of the manuscript's lift of Frobenius to the pointed gerbe (OAI26TCD Section 3.5.1, p. 22).
 
@@ -861,7 +868,8 @@ Route ((EB) used).
 
 **Checks.**
 
-- On a board with `N = 1`, the only level is `(1, 1, 1)`, and no class is bad anywhere.
+- On a board with `N = 1`, the only level is `(1, 1, 1)`, and it is bad at no `x`, since
+  `1^x = 1 = curv 1`.
 - For `f` the inclusion `D → D_2` and `n = 2` in characteristic `≠ 2`, the unit `1 + ε` with
   `ε²= 0` on `D_2` has the square root `1 + ε/2`, and a root of unity on `D` lifts uniquely, as
   (L1) and (L2) say.
@@ -1351,7 +1359,8 @@ bundles `M`, `N` on `X` over `k`:
 - `M` has *split evaluation* if, for some `k`-basis `v_1, …, v_r` of `H⁰(M)`, the map
   `O_X^r → M`, `e_i ↦ v_i`, has a left inverse at every stalk.
 
-A *reservoir with data `(b, T, ρ)`* is a vector bundle `E` on `X` such that:
+A *reservoir with data `(b, T, ρ)`*, for `b ∈ ℤ` and `T ∈ ℕ`, is a vector bundle `E` on `X` such
+that:
 
 - `E` has bound `b`;
 - `H¹(E) = 0` and `H¹(E(3T)) = 0`;
@@ -1445,10 +1454,10 @@ For `A ≥ 1` and `V` on `D_{qA}`, `V` is a *vacuum base with data `(A, C, ρ)`*
 - `ρ ≤ nh⁰(V)`;
 - restriction of sections from `D_{qA}` to `D_{rA}` is bijective for `1 ≤ r ≤ q`.
 
-`V` is *evaluation-good with data `(A, T)`* if:
+`V` is *evaluation-good with data `(A, T)`*, for `T ∈ ℕ`, if:
 
 - restriction of sections of `H^{3mT}` from `D_n` to `D_A` is bijective for `A ≤ n ≤ qA` and
-  `m ≤ 4`;
+  `m ∈ ℕ` with `m ≤ 4`;
 - for every basis `(b_c)` of the sections of `V`, every index `a` and every `t ∈ {x, y, z}`, some
   section `v` of `V^∨(T)` has `⟨v, b_c⟩ = t^T` for `c = a` and `0` otherwise;
 - a class of `H¹(V)` killed by multiplication by `x^{3T}`, `y^{3T}` and `z^{3T}` into
@@ -1466,8 +1475,8 @@ Prove:
 Route.
 
 - A shadow on `D_{qA}` of a reservoir `E` of bound `b` is bounded by `C` for all large `C`: by
-  §3.1(vii) along `ι_{qA}` with `q = 1` and `K = H|_{D_{qA}}`, `E|_{D_{qA}}` has bound `b + C′`
-  for a `C′` that depends on `A` only, and bounds are monotone (§2.6).
+  §3.1(vii) along `ι_{qA}` with `K = H|_{D_{qA}}` and exponent 1 there, `E|_{D_{qA}}` has bound
+  `b + C′` for a `C′` that depends on `A` only, and bounds are monotone (§2.6).
 - The sections of a reservoir are stable under restriction to all large thickenings and back: `H⁰`
   of the kernels `E ⊗ H^{−j}|_D` vanishes for large `j` (SchemeAndStackFoundations §2.28 and
   AlgebraicModuliForArithmeticGeometry §1.9).
@@ -1653,19 +1662,19 @@ AlgebraicModuliForArithmeticGeometry §1.9 and SchemeAndStackFoundations §§2.5
 
 ## Downstream consumers
 
-The roadmaps below are proposed continuations of this one. The sections listed are their intended
-inputs; the gap, its detection and the existence of positive-rank twisted bundles are their
-subjects, and none of them is supplied here.
+The roadmaps below are proposed continuations, of this roadmap or of the series that
+TwistedBundlesAndHermitianPencils opens. The sections listed are their intended inputs; the gap,
+its detection and the existence of positive-rank twisted bundles are their subjects, and none of
+them is supplied here.
 
 - *RankGapsOnThickCrossesPartII* is intended to carry the comparisons on boards to the gap itself,
   using §§1.2–1.4 (panels, tilts, boards), 2.1 and 2.3 (the cochain model), 2.8–2.9 (lifting,
   levels, warps and batches), 4.1–4.2 (regular alphabets), 5.1–5.2 (the threshold and the barrier),
   6.2–6.4 (supply, vacuum, correction), 7.1–7.2 (the comparisons) and Convention (iii).
-- *TwistedBundlesAndHermitianPencils* is intended to use Layer 1, §§2.1–2.2, 2.7–2.8 and the
-  Conventions.
 - *TwistedBundlesAndHermitianPencilsPartII* is intended to use §§1.1–1.2 and Convention (ii).
 - *TwistedBundlesAndHermitianPencilsPartIII* is intended to use §§1.1–1.2, 1.4 and Convention (iii).
-- *TwistedBundlesAndHermitianPencilsPartIV* is intended to use Layer 1 and §§2.1, 2.3 and 2.7.
+- *TwistedBundlesAndHermitianPencilsPartIV* is intended to use Layer 1, §§2.1–2.3 and 2.7–2.8 and
+  the Conventions, for its pair classes, pointings and positive-rank twisted bundles.
 - *TwistedBundlesAndHermitianPencilsPartV* is intended to use §§1.2, 1.4, 2.3, 2.6, 2.8 and 3.1.
   Its Frobenius on thickenings is SchemeAndStackFoundations §0.34.
 
@@ -1723,8 +1732,8 @@ Not in this roadmap:
   are the subject of the proposed continuation RankGapsOnThickCrossesPartII.
 - *Readout through a root of unity.* The passage from cochains of `ℤ/n` to unit cochains, pair
   classes and pointings are outside this roadmap; they are the subject of the proposed
-  TwistedBundlesAndHermitianPencils. §2.7 does not use them: it computes classes in the Godement
-  complex of `μ_n` (SchemeAndStackFoundations §2.27) and compares with
+  TwistedBundlesAndHermitianPencilsPartIV. §2.7 does not use them: it computes classes in the
+  Godement complex of `μ_n` (SchemeAndStackFoundations §2.27) and compares with
   AlgebraicModuliForArithmeticGeometry §4.20.
 - *Existence of positive-rank twisted bundles.* Gabber's theorem in cochain form is outside this
   roadmap, which does not use it; it is the subject of the proposed
