@@ -254085,10 +254085,26 @@
    "reported": "2026-12-21",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41345#issuecomment-7918309454"
+  },
+  {
+   "kind": "error",
+   "source": "GLG22",
+   "locator": "Fact 2.1(b), proof, p. 3",
+   "says": "completeness passes to the image of a uniformly continuous surjection",
+   "should": "lift a controlled Cauchy sequence to representatives, since `arctan : ℝ → (−π/2, π/2)` is a 1-Lipschitz surjection onto an incomplete space",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "MetricUltraproductsOfNormedRings",
+   "job": "RT-MetricUltraproductsOfNormedRings~1b",
+   "board_pr": 41345,
+   "head": "e62dde3",
+   "reported": "2026-12-21",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41345#issuecomment-7918905651"
   }
  ],
- "scanned_to": "2026-12-21T16:05:14Z",
- "updated": "2026-12-21T16:14:21Z",
+ "scanned_to": "2026-12-21T16:23:07Z",
+ "updated": "2026-12-21T16:28:11Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
