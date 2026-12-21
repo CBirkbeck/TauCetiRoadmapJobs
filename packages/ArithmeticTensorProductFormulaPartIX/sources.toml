@@ -1,0 +1,74 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticTensorProductFormulaPartIX"
+
+[[source]]
+id = "ATG"
+authors = "OpenAI"
+title = "Arithmetic tensor geometry"
+year = 2026
+venue = "OpenAI Math Release preprint, December 11, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 5.1 (p. 12); Proposition 5.7 (p. 15); Theorem 5.8 and Corollary 5.9 (p. 16); Corollary 8.5 (p. 33); Section 9 (p. 34); Section 15.4 (pp. 72-73)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_at = "2026-12-21T23:18:17Z"
+sha256 = "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Folder preprints/Arithmetic-tensor-geometry-December-11-2026 of the authors' repository openai/math at commit 25d68c0 (title page dated December 9, 2026), Apache-2.0; machine-written, not refereed. Printed page numbers equal the page positions. Same file and key as in Parts V and VII. Compared only (filed sections 2 and 8)."
+cited_for = ["2", "8"]
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 3.1 (p. 113); Theorem 3.5 (p. 114); Definition 3.22 (p. 121); Theorem 3.27 and Definition 3.28 (p. 125); Section 3.2.1.2 (p. 126); Section 3.2.2 (p. 141); Definition 3.53 (p. 175); Section 3.10 (p. 301); Definition 3.151 and Lemma 3.152 (p. 304); Section 4.47 (pp. 462-463)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-21T23:19:54Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed; printed page numbers equal the page positions. Same file and key as in Parts I and III. Compared only (filed sections 3, 4, 7 and 8)."
+cited_for = ["3", "4", "7", "8"]
+
+[[source]]
+id = "ACT"
+authors = "OpenAI"
+title = "Adelic comparison for tensors and Hodge filtrations"
+year = 2026
+venue = "OpenAI Math Release preprint, December 11, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem A.1 (p. 6)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf"
+fetched_at = "2026-12-21T23:20:15Z"
+sha256 = "aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Folder preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026 of openai/math at commit 25d68c0 (title page dated December 9, 2026), Apache-2.0; machine-written, not refereed. Same file and key as in Part III, whose 16.1 makes the comparison this part repeats without the flat. Compared only (filed section 8(c))."
+cited_for = ["8"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/HeckeWeil/Flats (Goal, Spec, Proof, Induction, Scale, TripSpec, Barrier, the folder Diag, Press/Result, Speed/Assemble); HeckeWeil/T (Arithmetic, Prices, API, Proof, System, ReductionAPI, Reduction, VolAPI, Compare, Strip, Exact/Laws and the folders Cool, Backing, Strip, Middle, Bridge, Apply); Transcendence/Schanuel/TensorPrice/Basic.lean; BSD/RADCOM/Join/Part02.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/Flats/Diag/Close.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/Flats/Diag/Close.lean"
+fetched_at = "2026-12-21T23:20:54Z"
+sha256 = "a06e93d5e4cfe4226ec841d9bec5b39dca9e1ebde6b58834e7e46913ace90a00"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Commit 25d68c0 of openai/math, Apache-2.0; machine-written, not refereed; read as text, not built. Same work and key as in Parts I, III, V and VII. The fetched file is Flats/Diag/Close.lean; 29 other files were read at the same commit and their filed line locators match. Cited by path and declaration name."
+cited_for = ["1", "2", "3", "4", "5", "6", "7"]
