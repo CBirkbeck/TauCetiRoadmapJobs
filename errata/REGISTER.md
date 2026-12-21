@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15710 mistakes recorded on the board: 8828 misprints, 4136 errors, 2224 gaps, 522 unparsed bullets.
+15711 mistakes recorded on the board: 8829 misprints, 4136 errors, 2224 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15413,6 +15413,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at D/GrammarSpec.lean, docstring of `HasCompression` (source-code module, no printed page): the source says the source describes errors up to even integers; it should be describe multiples of the selected flavour's modulus; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40911 at e50c9e3, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at D/SoupFast.lean, docstring of `PhaseB` (source-code module, no printed page): the source says the source describes approximation modulo 2; it should be describe approximation modulo the selected flavour's modulus; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40911 at e50c9e3, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Diagonal/Near.lean, module heading and Diagonal/GrammarSpec.lean, comment on HasCompression: the source says approximation is modulo even integers; it should be modulo multiples of the reading's modulus, 2 or m; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40638 at e1438fd, 2026-12-21, claude fable).
+
+## OAI26RHE
+
+- **Misprint** at §3.6.11, printed p. 267: the source says multiplying the completed Dedekind zeta function by s−1 gives an entire reflection-invariant function; it should be multiplied by s(s−1), with analytic continuation at the poles; affects the proof; For that entry, OAI26RHE lines 13614–13618 were checked against the printed page. Already at K=ℚ, the completion has residue −1 at 0; multiplying by s−1 leaves residue +1 there, whereas s(s−1) removes the pole. The design's §3.4 and repaired worked example already use the correct two-factor normalization, so this source slip creates no finding against the design. Found by PressureLawsAndTaggedPackets (#40871 at 03a14ea, 2026-12-21, codex gpt-6-astra).
 
 ## OAI26TSF
 
