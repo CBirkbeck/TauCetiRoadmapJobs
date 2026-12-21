@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~7",
+  "head": "36ed10dc4f5ba57b988b0c101b487dc339ff76b8",
+  "pr": 7654,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-21",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since be383f1; checked section 9.4, all route steps and Checks, added dependency line, five supplier sections, affected conventions, prior findings, ACT locators, overlap and fingerprint reports; repeated dependency and section checks, direct Lean elaboration and 31 signature checks; seeded sample restricted to changed or affected text. Upward supplier remains. Verified empty-site scalar-restriction counterexample in Lean; proof route needs a separate empty-space case.",
+  "text": "a1b9ee28c9ad8e2b",
+  "supplier_gaps": "add"
+ }
+}
