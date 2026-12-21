@@ -22,10 +22,17 @@ The headline theorems of the README's Summary stated here:
 
 * counting and measure (2.6): `Alphabet.isCountingUniform_iff` and, for independence,
   `Alphabet.IsCountingIndependent.indepFun` and `Alphabet.isCountingIndependent_iff_indepFun`;
-* the product inequality (5.4): `sum_primeWeight_mul_primeOrder_le`;
+* the product inequality in the weights and orders at the primes, with its bound by the house
+  (5.4(b)): `sum_primeWeight_mul_primeOrder_le`. Its first inequality and its equality are the
+  product inequality and the product formula of ArithmeticTensorPrices 2.1, read through the
+  dictionary 5.4(a) between the weights and orders at the primes and the weighted absolute values
+  of the places; the bound by the house is this roadmap's;
 * raising the shifts (6.2(b)): `ConvexLogVolumeFunction.vol_addShift`;
 * the realisation of a convex log volume by its lattices (8.1) with the action of shifts and
   symmetries by exact maps (8.3), in existence form: `ConvexLogVolumeFunction.exists_realisation`.
+  This is the realisation of a log-volume function of DimensionModulesAndDefinableSubspacesPartII
+  (13.4 and 13.5) for the labels of 4.1 and the monoid `ℝ × S`; its hypothesis is 3.4(b), 6.2(b)
+  and (C2).
 
 Further results the roadmap is built to reach, stated here:
 
@@ -342,7 +349,9 @@ def productLaw (A : Alphabet.{u}) : Measure A.Space :=
 
 /-- README 2.6(a): a variable `E : Ω → α`, with `α` discrete, is uniform if and only if `α` is
 finite, `E` depends on finitely many coordinates, and the law of `E` under `μ` is the uniform law
-of `α`. -/
+of `α`. The conjunct `Finite α` follows from the other two: a variable that depends on finitely
+many coordinates is measurable, so its law is a probability measure, while `uniformOn Set.univ` is
+the zero measure on an infinite discrete type. -/
 theorem isCountingUniform_iff (A : Alphabet.{u}) {α : Type v} [MeasurableSpace α]
     [DiscreteMeasurableSpace α] (E : A.Space → α) :
     A.IsCountingUniform E ↔
@@ -478,10 +487,13 @@ def primeOrder (K : Type*) [Field K] [NumberField K]
     (𝔭 : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) (z : K) : ℤ :=
   (𝔭.valuation K).ord z
 
-/-- README 5.4, the product inequality: for a nonzero algebraic integer `z` of a number field `K`
-of degree `d` and every finite set `P` of nonzero primes,
-`Σ_(𝔭 ∈ P) w_𝔭 · ord_𝔭 z ≤ log |N z| / d ≤ log house z`, with equality on the left when `P`
-contains every prime of positive order. -/
+/-- README 5.4(b), the product inequality in the weights and orders at the primes: for a nonzero
+algebraic integer `z` of a number field `K` of degree `d` and every finite set `P` of nonzero
+primes, `Σ_(𝔭 ∈ P) w_𝔭 · ord_𝔭 z ≤ log |N z| / d ≤ log house z`, with equality on the left when
+`P` contains every prime of positive order. The first inequality and the equality are those of
+ArithmeticTensorPrices 2.1, stated there with `log₂` and the weights of the places, read through
+the dictionary of README 5.4(a); the second inequality, the bound by the house, is this
+roadmap's. -/
 theorem sum_primeWeight_mul_primeOrder_le (K : Type*) [Field K] [NumberField K] {z : 𝓞 K}
     (hz : z ≠ 0) (P : Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 K))) :
     ∑ 𝔭 ∈ P, primeWeight K 𝔭 * primeOrder K 𝔭 (z : K) ≤
@@ -533,7 +545,9 @@ theorem vol_addShift (f : ConvexLogVolumeFunction O τ) {κ ρ : Type} [Fintype 
 `p`, such that `val(v(∏_i U(p_i)) + ∏_j U(q_j)) = f([v | 1], (p, q))` for every matrix `v` and all
 labellings `p`, `q`. The monoid `ℝ × S`, with `ℝ` under addition, acts on `C` by exact maps `Φ`,
 with `Φ(c, φ) U(x, β) = U(φ x, β + c)` and `val Φ(c, φ) X = val X + #ι · c` for every subspace `X`
-of arity `ι`. -/
+of arity `ι`. This is the realisation of DimensionModulesAndDefinableSubspacesPartII 13.4 and 13.5
+for the labels of 4.1 and the monoid `ℝ × S` with `d(c, φ) = c`; its hypothesis, that `(c, φ)`
+moves the value at a surjective `κ × ι` matrix by `#κ · c`, is 3.4(b), 6.2(b) and (C2). -/
 theorem exists_realisation (f : ConvexLogVolumeFunction O τ) :
     ∃ (C : CalculusData.{v, max v u 1} O) (U : A.PathLabel → C.Object Unit),
       C.IsStrict ∧ C.IsComplete ∧

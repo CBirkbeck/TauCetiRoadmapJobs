@@ -1,15 +1,15 @@
 # Roadmap: log volumes of labelled matrices and their models
 
-**Summary.** This roadmap builds log volumes of matrices with labelled columns, with the counting probability and number-field arithmetic they rest on. The sample space Ω is the product of the alphabets {0, …, s(n) − 1} over the coordinates n of a coordinate alphabet, and the renaming group permutes Ω by renaming finitely many coordinates. A variable is uniform when it is a function with fibres of equal size of finitely many coordinates, and two variables are independent when they are functions of the members of a uniform pair. The coefficient path of finitely supported real coefficients ξ has at level t the partition "agree at every n with t ≤ ξ_n"; with its transports by renamings it plays a centred Gaussian variable of variance var(ξ) = Σ_n ξ_n²·log s(n). A label is a coefficient path with a real shift. A convex log volume over a commutative ring O is a log-volume function of labelled matrices over O with three further laws: at an identity matrix its value is the total of the shifts of the column labels; the symmetries of coefficient paths leave its values at surjective matrices unchanged; and at a surjective matrix it is a convex function of the labels.
+**Summary.** This roadmap builds log volumes of matrices with labelled columns, with the counting probability and number-field arithmetic they rest on. The sample space Ω is the product of the alphabets {0, …, s(n) − 1} over the coordinates n of a coordinate alphabet, and the renaming group permutes Ω by renaming finitely many coordinates. A variable is uniform when it is a map, with fibres all of one size, of the values at finitely many coordinates, and two variables are independent when they factor through E and E′ for one uniform pair (E, E′). The coefficient path of finitely supported real coefficients ξ has at level t the partition "agree at every n with t ≤ ξ_n"; with its transports by renamings it plays a centred Gaussian variable of variance var(ξ) = Σ_n ξ_n²·log s(n). A label is a coefficient path with a real shift. A convex log volume over a commutative ring O is a log-volume function of labelled matrices over O with three further laws: at an identity matrix its value is the total of the shifts of the column labels; the symmetries of coefficient paths leave its values at surjective matrices unchanged; and at a surjective matrix it is a convex function of the labels.
 
 The headline theorems:
 
 - *Counting and measure.* A variable on Ω is uniform if and only if it depends on finitely many coordinates and its law under the product of the uniform laws of the coordinates is uniform. When every size of the alphabet occurs at infinitely many coordinates, two variables are independent by counting if and only if they depend on finitely many coordinates and are independent under that product law.
-- *The product inequality.* For a nonzero algebraic integer z of a number field K of degree d and every finite set P of nonzero primes, Σ_(𝔭∈P) (log N𝔭/d)·ord_𝔭(z) ≤ log abs(N(z))/d ≤ log house(z), with equality on the left when P contains every prime dividing z.
+- *The product inequality in weights and orders.* For a nonzero algebraic integer z of a number field K of degree d and every finite set P of nonzero primes, Σ_(𝔭∈P) (log N𝔭/d)·ord_𝔭(z) ≤ log abs(N(z))/d ≤ log house(z), with equality on the left when P contains every prime dividing z. Its first inequality and equality are those of ArithmeticTensorPrices, in the weights of the places; the bound by the house is this roadmap's.
 - *Raising.* For a convex log volume f over a commutative ring, a surjective matrix v with ρ rows, labels p of its columns and a real number c, raising every shift by c adds #ρ·c: f(v, p + c) = f(v, p) + #ρ·c.
 - *Realisation.* Every convex log volume f has subspaces U(p) of arity one, one for each label, in a strict calculus complete in every arity, with val(v(∏_i U(p_i)) + ∏_j U(q_j)) = f([v | 1], (p, q)) for every matrix v and all labels. The monoid ℝ × S of real shifts and symmetries has exactly one action on that calculus by exact maps under which each labelled formula follows its relabelling; the element (c, φ) takes U(x, β) to U(φ(x), β + c).
 
-EntropyProfilesAndGaussianModels provides the coordinate alphabets, the renaming group, paths of partitions with their copies, and the norm of a path, the square root of the variance. DimensionModulesAndDefinableSubspacesPartII provides log-volume functions, the calculus of their labelled formulas, its completion and the action of symmetries, on the subspaces and exact maps of DimensionModulesAndDefinableSubspaces. Mathlib provides the house, norms and valuations of number fields, product measures, independence and convexity.
+EntropyProfilesAndGaussianModels provides the coordinate alphabets, the renaming group, paths of partitions with their copies, and the norm of a path, the square root of the variance. DimensionModulesAndDefinableSubspacesPartII provides log-volume functions, the calculus of their labelled formulas, its completion, and the realisation theorem that the last headline applies to f, on the subspaces and exact maps of DimensionModulesAndDefinableSubspaces. Mathlib provides the house, norms and valuations of number fields, product measures, independence and convexity.
 
 ## How to read the build
 
@@ -37,7 +37,7 @@ Layer 5 is independent of Layers 1–4. Of Layers 1–2, Layers 3–4 need only 
 - **Words.** The words below keep the meaning fixed here, whatever they mean in neighbouring roadmaps. A *coefficient path* (3.1) is not the entropy profile of EntropyProfilesAndGaussianModels (§5.1 there). var(ξ) is a number, not the path predicate Q or the quadrants Q(a, b) of that roadmap. A *label* is a pair of a coefficient path and a shift, not a path alone as for the column systems of that roadmap (§8.1 there). A *row mass* (5.1) is not the mass of a finite-mass system, and a *Hadamard size* (5.2) is not the size of an integer polynomial. A *frame* (4.2) is not Mathlib's `Order.Frame`. The *lattices* of a convex log volume (8.1) are subspaces of a completed calculus, not lattices in a vector space.
 - **Generality.** Layers 1, 2 and 3.1–3.2 hold on every coordinate alphabet. The existence clauses of 2.2(c), 2.3(a), (b) and the converse of 2.6(b) ask for infinite size classes. Sections 2.5 and 3.3–3.5 and Layers 4, 6, 7 and 8 use a splitting of the alphabet (1.3), fixed from 3.3 on, through the rotations and the symmetries; Layer 5 uses no alphabet. The instance the consumers use is the mixed alphabet with the splitting τ_a(m, l) = (m, 2l + a). Layers 6 and 8 hold over every commutative ring, and Layer 7 over every number field, with local coefficients in any commutative 𝓞_K-algebras.
 - **Sources.** LSABC26 locates the statements, by file under its folder src/ at commit 6b1a33c and by declaration. Its structure names are not used, and no declaration name of the companion Lean file is one of its declaration names, with three exceptions: `symmetries` (`Alphabet.Splitting.symmetries` here, the symmetries of a place module in its New/Foundations/Place/Basic.lean), the field `vol` of `LogVolumeFunction`, also the field name of its log-volume structure in New/Foundations/RankModule/LogVolume.lean, and the field `shift` of `Alphabet.PathLabel`, there the shift of a real filtration in Lib/ValuedLattice/RealFiltration/Basic.lean. Its sites, sample space and local permutations are the coordinates, the sample space and the renaming group of the mixed alphabet here. Its partition profiles are coefficient paths moved by renamings, and its site variance is var. Its Gaussian log volumes are homogeneous convex log volumes with tail bounds, and its local log volume families are families of log volumes at all primes. Its sample space also has coordinates with a single letter: they are one-point factors of Ω, change no variable, coefficient path or variance, and are omitted here, as the alphabets of EntropyProfilesAndGaussianModels have sizes at least 2. The statements here are self-contained.
-- **Formal statements.** The companion Lean file states the headline theorems of the Summary in this roadmap's namespace, and each of its declarations is named at its section below: the comparison 2.6, the product inequality 5.4, raising 6.2(b), and the realisation 8.1 with the action 8.3, these two in existence form. It also states three further results the roadmap is built to reach: the moving and group-valued statements 2.3(b) and 2.4(b) and the rotation identity 3.3(c).
+- **Formal statements.** The companion Lean file states the headline theorems of the Summary in this roadmap's namespace, and each of its declarations is named at its section below: the comparison 2.6, the product inequality 5.4(b) in the weights and orders at the primes, whose first inequality and equality are those of ArithmeticTensorPrices §2.1 read through the dictionary 5.4(a), raising 6.2(b), and the realisation 8.1 with the action 8.3, in existence form: the realisation of DimensionModulesAndDefinableSubspacesPartII (§§13.4 and 13.5 there) for the labels of 4.1 and the monoid ℝ × S, whose hypothesis is 3.4(b), 6.2(b) and (C2). It also states three further results the roadmap is built to reach: the moving and group-valued statements 2.3(b) and 2.4(b) and the rotation identity 3.3(c).
   - The uniqueness of the action in 8.3 is not stated there. It asks that the action move the image of every labelled formula in the completed calculus of f to the image of the relabelled formula. These images come from the calculus of formulas of a log-volume function and its completion (DimensionModulesAndDefinableSubspacesPartII, §§13.3 and 13.4 there), a construction that the pinned libraries lack. They are not values of formulas taken against least subspaces (DimensionModulesAndDefinableSubspaces, §8.2 there): the completed calculus of a convex log volume has no least subspace of arity one, since the values β of the U(zero, β) are unbounded below.
   - The definitions of EntropyProfilesAndGaussianModels, DimensionModulesAndDefinableSubspaces, DimensionModulesAndDefinableSubspacesPartII and RealisationOfMatrixRankFunctionals that the statements use are restated there with identical bodies, together with the transport and the copies of paths that EntropyProfilesAndGaussianModels defines in its README: `CalculusData`, `CalculusData.IsSubmoduleCalculus`, `CalculusData.objDist`, `CalculusData.IsComplete`, `CalculusData.IsStrict`, `CalculusData.IsBox` and `CalculusData.IsExactMap` for the calculi, and the declarations named under Alphabets, Renamings, Paths and Labels above.
   - There, the symmetries act on all paths, and a symmetry φ moves a label p to every label with the path φ(x) and the shift of p. On coefficient paths these are the symmetries and the action of 3.4 and 4.1, which map coefficient paths to coefficient paths by 3.4(b).
@@ -269,7 +269,7 @@ Give each Fin s(n) its uniform law (Mathlib `ProbabilityTheory.uniformOn` of the
 - (a) A variable E : Ω → α is uniform if and only if α is finite, E depends on finitely many coordinates, and the law of E under μ is the uniform law of α.
 - (b) If Z and Z′ are independent (2.2), then both depend on finitely many coordinates and they are independent under μ (Mathlib `ProbabilityTheory.IndepFun`). On an alphabet with infinite size classes the converse holds.
 
-Lean: `Alphabet.productLaw` for μ, `Alphabet.isCountingUniform_iff` for (a), and `Alphabet.IsCountingIndependent.indepFun` and `Alphabet.isCountingIndependent_iff_indepFun` for (b); the σ-algebras of the values are any discrete ones (Mathlib `DiscreteMeasurableSpace`).
+Lean: `Alphabet.productLaw` for μ, `Alphabet.isCountingUniform_iff` for (a), and `Alphabet.IsCountingIndependent.indepFun` and `Alphabet.isCountingIndependent_iff_indepFun` for (b); the σ-algebras of the values are the discrete σ-algebra, through Mathlib `DiscreteMeasurableSpace`.
 
 Route:
 
@@ -322,7 +322,7 @@ Route:
 
 **Checks.**
 
-- *The coin.* One coordinate n of size 2 and ξ = 1_n: x_ξ is ⊥ for t ≤ 0, π_({n}) for 0 < t ≤ 1 and ⊤ for t > 1, that is F(π_({n})).
+- *The coin.* A coordinate n of size 2 of any alphabet and ξ = 1_n: x_ξ is ⊥ for t ≤ 0, π_({n}) for 0 < t ≤ 1 and ⊤ for t > 1, that is F(π_({n})).
 - *A negative coefficient.* For distinct coordinates m and n, let ξ = 1_m − 1_n: x_ξ is ⊥ for t ≤ −1, π^({n}) for −1 < t ≤ 0, π_({m}) for 0 < t ≤ 1 and ⊤ for t > 1. For m = n the coefficients cancel, ξ = 0, and x_ξ is zero instead: ⊥ for t ≤ 0 and ⊤ for t > 0.
 - *Dilation by zero.* D_c is defined for c > 0 only. The meet formula at c = 0 gives equality for t ≤ 0 and one class for t > 0, which is zero = x_0, as 0·x_ξ = x_(0·ξ) requires.
 - *Injectivity uses the sizes.* A coordinate with a single letter would be compared at no level, so its coefficient would not be seen; the alphabets here have none (Conventions).
@@ -424,7 +424,7 @@ Route:
 
 ### Examples
 
-The coin x_(1_n) with its rotations x_ξ′ and its copies; on the binary alphabet with three coordinates, the coefficient path F(π_({0})) and its transport F(Y) where Y is the partition by the majority of ω(0), ω(1), ω(2), a balanced function of Ω_({0,1,2}) and hence a transport of ω(0) (2.1(c)).
+The coin x_(1_n) with its rotations x_ξ′ and its copies; on the coordinates 0, 1, 2 of the binary alphabet, the coefficient path F(π_({0})) and its transport F(Y) where Y is the partition by the majority of ω(0), ω(1), ω(2), a balanced function of Ω_({0,1,2}) and hence a transport of ω(0) (2.1(c)).
 
 ### Dependencies
 
@@ -434,15 +434,14 @@ The coin x_(1_n) with its rotations x_ξ′ and its copies; on the binary alphab
 
 ### 4.1 Labels
 
-A *label* is a pair p = (x, β) of a coefficient path x ∈ 𝒫 and a real *shift* β; Lab is the set of labels. A symmetry φ ∈ S acts by φ·(x, β) = (φ(x), β), which is a label by 3.4(b), a real c ≥ 0 by c·(x, β) = (c·x, cβ), and a real c *raises*: p + c = (x, β + c). On families of labels these act coordinatewise. Labels are preordered by (x, β) ≤ (x′, β′) if and only if x = x′ and β ≤ β′. Prove:
+A *label* is a pair p = (x, β) of a coefficient path x ∈ 𝒫 and a real *shift* β; Lab is the set of labels. A symmetry φ ∈ S acts by φ·(x, β) = (φ(x), β), which is a label by 3.4(b), a real c ≥ 0 by c·(x, β) = (c·x, cβ), and a real c *raises*: p + c = (x, β + c). On families of labels these act coordinatewise. Labels are preordered by (x, β) ≤ (x′, β′) if and only if x = x′ and β ≤ β′. So, by the definitions, a matrix over a ring is label-increasing from a to b (RealisationOfMatrixRankFunctionals §1.1) if and only if each nonzero entry t_ki joins labels a_i and b_k with the same coefficient path and with the shift of a_i at most that of b_k. Prove:
 
 - (a) These are actions of the monoid S, of the multiplicative monoid of the reals c ≥ 0 and of the additive group ℝ. Symmetries commute with dilations and with raising, and c·(p + c′) = c·p + cc′.
 - (b) The preorder is a partial order. It is kept by symmetries, dilations and raising, and p ≤ p + c for c ≥ 0.
-- (c) A matrix over a ring is label-increasing from a to b (RealisationOfMatrixRankFunctionals §1.1) if and only if each nonzero entry t_ki joins labels a_i and b_k with the same coefficient path and with the shift of a_i at most that of b_k.
 
 Lean: `Alphabet.PathLabel`, with its partial order, and `Alphabet.PathLabel.addShift` for raising.
 
-Route: (a) 3.4(a), (b) and 3.1(c). (b), (c) from the definitions.
+Route: (a) 3.4(a), (b) and 3.1(c). (b) from the definitions.
 
 *Needs:* §§3.1 and 3.4; RealisationOfMatrixRankFunctionals 1.1.
 
@@ -469,10 +468,10 @@ Route: (a) 3.1(b), (c). (b) 3.3(c), (d) and 3.4(b). (c) by (b) and (a), F compos
 
 **Checks.**
 
-- *Two frames give one label.* The flip g of the value at n is a renaming on {n} and fixes F(π_({n})) = x_(1_n) (3.1(e)), so frame_g(1_n, β) = frame_1(1_n, β): the label does not determine g.
-- *Two labels need not lie in one frame.* On the binary alphabet, let x = x_(1_0) and y = g·x_(1_0) with y at levels in (0, 1] the partition by the majority of ω(0), ω(1), ω(2) (Layer 3, Examples). In one frame k, their levels at t ∈ (0, 1] would be k·π_A and k·π_B for single coordinates A and B: the same partition or two independent bits. The bits ω(0) and the majority agree with probability 3/4, so neither holds.
+- *Two frames give one label.* The flip g of the value at n is a renaming on {n} and fixes F(π_({n})) = x_(1_n) (3.1(e)), so frame_g(1_n, β) = frame_1(1_n, β), and g cannot be read off the label.
+- *Labels without a common frame.* Binary alphabet. The majority m(ω) of ω(0), ω(1), ω(2) is a balanced map of Ω_({0,1,2}) onto {0, 1}, so some g ∈ 𝒢 has g·(ω ↦ ω(0)) = m (2.1(c)); with Y the partition by m, (F(Y), 0) = (g·x_(1_0), 0) is a label. Suppose that one k ∈ 𝒢 has x_(1_0) = k·x_ξ and F(Y) = k·x_η. Each of these paths is ⊥ for t ≤ 0, has two classes for 0 < t ≤ 1 and is ⊤ for t > 1, and so are x_ξ and x_η; so ξ = 1_A and η = 1_B for coordinates A and B (3.1(a)), and π_({0}) = k·π_({A}), Y = k·π_({B}). Count on Ω_J for a finite J containing 0, 1, 2, A and B on which k induces a permutation (1.2(c)). For A = B the two partitions coincide, and their classes meet in #Ω_J/2, 0, 0 and #Ω_J/2 points; for A ≠ B every class of one meets every class of the other in #Ω_J/4 points. But the classes of ω(0) and of m meet in 3, 1, 1 and 3 of the 8 points of Ω_({0,1,2}), hence in 3/8, 1/8, 1/8 and 3/8 of Ω_J: neither pattern occurs, and the two labels lie in no common frame.
 
-(LSABC26, New/Model/Gaussian/Profile/Frame.lean: frame, exists_frame, frames, exists_frames, frame_smul, frames_smul, frame_zero, frames_zero and exists_map_rotate_frame. Both Checks are examples in the description of frame.)
+(LSABC26, New/Model/Gaussian/Profile/Frame.lean: frame, exists_frame, frames, exists_frames, frame_smul, frames_smul, frame_zero, frames_zero and exists_map_rotate_frame. Both Checks rework the examples in the description of frame; the second is argued here by counting.)
 
 ### 4.3 The exponential value
 
@@ -551,7 +550,7 @@ Lean: `primeWeight` for w_𝔭, and `primeOrder` for ord_𝔭, defined as `Valua
 
 Route: (a) Mathlib `NumberField.HeightOneSpectrum.one_lt_absNorm`. (b) Tau Ceti `Valuation.valuation_eq_exp_neg_ord` and `Valuation.ord_zero` turn statements on the valuation into statements on ord_𝔭; then Mathlib `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap`, `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`, `Ideal.finite_factors` and `Ideal.finprod_heightOneSpectrum_factorization`.
 
-*Needs:* Mathlib `IsDedekindDomain.HeightOneSpectrum.valuation`, `WithZero.log`, `NumberField.HeightOneSpectrum.one_lt_absNorm`, `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap`, `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`, `Ideal.finite_factors`, `Ideal.finprod_heightOneSpectrum_factorization`, `Ideal.absNorm`; Tau Ceti `Valuation.ord`, `Valuation.ord_zero`, `Valuation.valuation_eq_exp_neg_ord`, `Valuation.ord_mul`.
+*Needs:* Mathlib `IsDedekindDomain.HeightOneSpectrum.valuation`, `WithZero.log`, `NumberField.HeightOneSpectrum.one_lt_absNorm`, `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap`, `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`, `Ideal.finite_factors`, `Ideal.finprod_heightOneSpectrum_factorization`, `Ideal.absNorm`; Tau Ceti `Valuation.ord`, `Valuation.ord_zero`, `Valuation.valuation_eq_exp_neg_ord`, `Valuation.ord_mul`, `Valuation.ord_pow`.
 
 **Checks.**
 
@@ -563,21 +562,25 @@ Route: (a) Mathlib `NumberField.HeightOneSpectrum.one_lt_absNorm`. (b) Tau Ceti 
 
 ### 5.4 The product inequality
 
-Prove: for z ∈ 𝓞_K with z ≠ 0 and every finite set P of nonzero primes,
+ArithmeticTensorPrices (§2.1 there) weighs the place v of K above the place p ≤ ∞ of ℚ by n_v = [K_v : ℚ_p]/d, with |·|_v the absolute value on K that extends the usual one of ℚ_p. It states the product formula Σ_v n_v·log₂|x|_v = 0 for x ∈ K^×, and, for a nonzero algebraic integer x and every finite set s of finite places, Σ_(v∈s) n_v·log₂|x|_v ≥ −Σ_(w|∞) n_w·log₂|x|_w. Its places are those of Tau Ceti `TauCeti.GlobalNumberFields.Place`, the nonzero primes of 𝓞_K followed by the infinite places, and n_v·log|x|_v is the logarithm of `TauCeti.GlobalNumberFields.normAbs` v x. Prove:
 
-    Σ_(𝔭∈P) w_𝔭·ord_𝔭(z) ≤ log abs(N(z))/d ≤ log house(z),
+- (a) *The dictionary.* For z ∈ K with z ≠ 0 and the place v of a nonzero prime 𝔭, n_v·log|z|_v = −w_𝔭·ord_𝔭(z). For z ∈ K with z ≠ 0, Σ_(w|∞) n_w·log|z|_w = log abs(N(z))/d.
+- (b) For z ∈ 𝓞_K with z ≠ 0 and every finite set P of nonzero primes,
 
-with equality in the first inequality when P contains every 𝔭 with ord_𝔭(z) > 0. For a positive integer n and such a P the sum is log n. For z = 0 every term of the sum is 0.
+      Σ_(𝔭∈P) w_𝔭·ord_𝔭(z) ≤ log abs(N(z))/d ≤ log house(z),
 
-Lean: `sum_primeWeight_mul_primeOrder_le`, the two inequalities and the equality.
+  with equality in the first inequality when P contains every 𝔭 with ord_𝔭(z) > 0. The first inequality and the equality are those of ArithmeticTensorPrices §2.1 read through (a); the second inequality, the bound by the house, is this roadmap's. For a positive integer n and such a P the sum is log n. For z = 0 every term of the sum is 0.
+
+Lean: `sum_primeWeight_mul_primeOrder_le` for (b), the two inequalities and the equality.
 
 Route:
 
-- First inequality: by 5.3(b) and the multiplicativity of the absolute norm of ideals, with abs(N(z)) the absolute norm of z𝓞_K (Mathlib `Ideal.absNorm_span_singleton`), log abs(N(z)) = Σ_𝔭 ord_𝔭(z)·log N𝔭, a finite sum of nonnegative terms. Equivalently, Mathlib `NumberField.FinitePlace.prod_eq_inv_abs_norm_int` with `NumberField.HeightOneSpectrum.embedding_mul_absNorm`.
+- (a) At the place of 𝔭, Tau Ceti `TauCeti.GlobalNumberFields.normAbs_inl` gives the d-th root of Mathlib's 𝔭-adic absolute value, which is N𝔭 raised to the `WithZero.log` of the 𝔭-adic valuation (Mathlib `NumberField.HeightOneSpectrum.adicAbv_def`), that is N𝔭^(−ord_𝔭(z)) for z ≠ 0 (Tau Ceti `Valuation.ord`). At an infinite place w, `TauCeti.GlobalNumberFields.normAbs_inr` gives w(z)^(mult(w)/d), and the w(z)^(mult w) multiply to abs(N(z)) (Mathlib `NumberField.InfinitePlace.prod_eq_abs_norm`).
+- First inequality: the inequality of ArithmeticTensorPrices §2.1 at the places of the primes of P, multiplied by −log 2 and read through (a). Equality: its product formula with (a), as the primes off P have ord_𝔭(z) = 0 (5.3(b)). A route from Mathlib alone: by 5.3(b) and the multiplicativity of the absolute norm of ideals, with abs(N(z)) the absolute norm of z𝓞_K (Mathlib `Ideal.absNorm_span_singleton`), log abs(N(z)) = Σ_𝔭 ord_𝔭(z)·log N𝔭, a finite sum of nonnegative terms. Equivalently, Mathlib `NumberField.FinitePlace.prod_eq_inv_abs_norm_int` with `NumberField.HeightOneSpectrum.embedding_mul_absNorm`.
 - Second inequality: abs(N(z)) is the product of the w(z)^(mult w) over the infinite places w (Mathlib `NumberField.InfinitePlace.prod_eq_abs_norm`), w(z) ≤ house(z) (Mathlib `NumberField.norm_embedding_le_house`), the multiplicities add up to d (Mathlib `NumberField.InfinitePlace.sum_mult_eq`), w(z) > 0, and log is increasing. A shorter route: Mathlib `NumberField.norm_norm_le_norm_mul_house_pow` bounds abs(N(z)) by one conjugate of z times house(z)^(d−1), and `NumberField.norm_embedding_le_house` bounds that conjugate by house(z). The shortest route: every conjugate of z is at most house(z) (`NumberField.norm_embedding_le_house`), so Tau Ceti `NumberField.abs_norm_le_pow` gives abs(N(z)) ≤ house(z)^d, and N(z) ≠ 0 as z ≠ 0.
 - For n: N(n) = n^d (Mathlib `Algebra.norm_algebraMap`).
 
-*Needs:* §§5.1 and 5.3; Mathlib `Ideal.absNorm_span_singleton`, `NumberField.FinitePlace.prod_eq_inv_abs_norm_int`, `NumberField.HeightOneSpectrum.embedding_mul_absNorm`, `NumberField.InfinitePlace.prod_eq_abs_norm`, `NumberField.norm_embedding_le_house`, `NumberField.norm_norm_le_norm_mul_house_pow`, `NumberField.InfinitePlace.sum_mult_eq`, `Algebra.norm_algebraMap`; Tau Ceti `NumberField.abs_norm_le_pow`.
+*Needs:* §5.3; ArithmeticTensorPrices §2.1; Mathlib `NumberField.HeightOneSpectrum.adicAbv`, `NumberField.HeightOneSpectrum.adicAbv_def`, `Ideal.absNorm_span_singleton`, `NumberField.FinitePlace.prod_eq_inv_abs_norm_int`, `NumberField.HeightOneSpectrum.embedding_mul_absNorm`, `NumberField.InfinitePlace.prod_eq_abs_norm`, `NumberField.norm_embedding_le_house`, `NumberField.norm_norm_le_norm_mul_house_pow`, `NumberField.InfinitePlace.sum_mult_eq`, `Algebra.norm_algebraMap`; Tau Ceti `TauCeti.GlobalNumberFields.Place`, `TauCeti.GlobalNumberFields.normAbs`, `TauCeti.GlobalNumberFields.normAbs_inl`, `TauCeti.GlobalNumberFields.normAbs_inr`, `Valuation.ord`, `NumberField.abs_norm_le_pow`.
 
 **Checks.**
 
@@ -585,9 +588,9 @@ Route:
 - K = ℚ(i) and z = 1 + i: the prime (1 + i) has N𝔭 = 2, w_𝔭 = (log 2)/2 and ord_𝔭(z) = 1, and both inequalities are equalities: (log 2)/2 = (log abs(N(z)))/2 = log √2 = log house(z).
 - *The second inequality can be strict.* K = ℚ(√2) and the unit z = 1 + √2: every order is 0 and N(z) = −1, so 0 = 0 < log(1 + √2).
 - *Integrality is needed.* For z = 2/3 ∈ ℚ and P = {(2)}, the sum is log 2 > log(2/3) = log house(2/3).
-- *An equivalent form.* In the normalisation of ArithmeticTensorPrices (§2.1 there), with log₂ and the weights n_v of the places, the first inequality is its inequality for a nonzero algebraic integer over the finite places of P, multiplied by −log 2.
+- *The dictionary, computed.* K = ℚ(i) and z = 1 + i. At the place v of (1 + i), n_v = 1 and |z|_v = 2^(−1/2), so n_v·log|z|_v = −(log 2)/2 = −w_𝔭·ord_𝔭(z). At the complex place w, n_w = 1 and |z|_w = √2, so n_w·log|z|_w = (log 2)/2 = log abs(N(z))/2. In log₂ these are the values −1/2 and 1/2 of the Checks of ArithmeticTensorPrices §2.1, and the first inequality multiplied by −1/log 2 is its inequality. A dictionary with +w_𝔭·ord_𝔭(z) at the finite place would make the product formula read (log 2)/2 + (log 2)/2 = 0, which is false.
 
-(LSABC26, Lib/NumberField/Prime/Weight.lean: normalizedLogAbsNorm_eq_sum_of_subset and sum_normalizedLogNorm_mul_divisor_le; Lib/NumberField/House/MeanLogNorm.lean; New/Model/Gaussian/ProductFormula/LocalFunctional.lean. The route from Mathlib is this roadmap's.)
+(LSABC26, Lib/NumberField/Prime/Weight.lean: normalizedLogAbsNorm_eq_sum_of_subset and sum_normalizedLogNorm_mul_divisor_le; Lib/NumberField/House/MeanLogNorm.lean; New/Model/Gaussian/ProductFormula/LocalFunctional.lean. The dictionary (a) and the route from Mathlib are this roadmap's.)
 
 ### Examples
 
@@ -595,7 +598,7 @@ K = ℚ with the integer 12 and the primes 2, 3; K = ℚ(i) with 1 + i; K = ℚ(
 
 ### Dependencies
 
-5.1 uses Mathlib and Tau Ceti only. 5.2 uses 5.1 and Mathlib. 5.3 uses Mathlib and Tau Ceti. 5.4 uses 5.1, 5.3, Mathlib and Tau Ceti.
+5.1 uses Mathlib and Tau Ceti only. 5.2 uses 5.1 and Mathlib. 5.3 uses Mathlib and Tau Ceti. 5.4 uses 5.3, ArithmeticTensorPrices §2.1, Mathlib and Tau Ceti.
 
 ## Layer 6: Convex log volumes
 
@@ -836,8 +839,8 @@ J₀ over a field, whose lattices U(zero, β) form a chain indexed by ℝ on whi
 
 ## Downstream consumers
 
-- LogVolumesOfLabelledMatricesAndTheirModelsPartII (planned) builds, on the completion Ĉ_f of 8.1, the lattice system with base lattice U(zero, 0) and the powers Φ(−s, 1) of 8.3, and the steps of labels. It uses frames (4.2), symmetries (3.4), pair values and orders (6.3), homogeneity (6.4), families (Layer 7) and the realisation (Layer 8).
-- PrimePowerFiltrationSystems (planned) works with uniform variables on the mixed alphabet; Layer 2 defines them by counting, and 2.6 identifies them with variables of uniform law under the product measure.
+- LogVolumesOfLabelledMatricesAndTheirModelsPartII builds, on the completion Ĉ_f of 8.1, the lattice system with base lattice U(zero, 0) and the powers Φ(−s, 1) of 8.3, and the steps of labels. It uses frames (4.2), symmetries (3.4), pair values and orders (6.3), homogeneity (6.4), families (Layer 7) and the realisation (Layer 8).
+- PrimePowerFiltrationSystems works with uniform variables on the mixed alphabet; Layer 2 defines them by counting, and 2.6 identifies them with variables of uniform law under the product measure.
 
 ## Scope and ownership
 
@@ -847,7 +850,7 @@ This roadmap owns:
 - uniform and independent variables defined by counting, fresh uniform variables, moving and combining independent variables, variables with values in abelian groups, copies of variables, and the comparison with Mathlib's product laws and independence;
 - coefficient paths, their dilations by every c ≥ 0, blocks, the variance and its identity with the norm, unit pairs and rotations with zero weights allowed, copies, the monoid of symmetries, and the relabelling laws of 3.5;
 - labels, frames, convexity in the labels and the exponential value;
-- row masses, Hadamard sizes, weights and orders at the primes of a number field, and the product inequality in the form of 5.4;
+- row masses, Hadamard sizes, weights and orders at the primes of a number field, the dictionary between these and the weighted absolute values of the places, the form of the product inequality in the weights and orders, and its bound by the house (5.4);
 - convex log volumes, raising, pair values, orders of scalars, homogeneity and the tail bounds;
 - families of log volumes at all primes of a number field, with local coefficients in any 𝓞_K-algebras, and the product inequality they imply;
 - the realisation of a convex log volume by its lattices and the action of ℝ × S by exact maps.
@@ -858,7 +861,8 @@ Stated elsewhere and used here, not restated:
 - DimensionModulesAndDefinableSubspacesPartII: log-volume functions and their laws (§13.1), the calculus of a log-volume function (§13.3), completions (§10.2), the realisation (§13.4) and the action of a monoid that shifts values by a constant per row (§13.5). The convex log volumes here are its log-volume functions with labels in Lab and the laws (C1)–(C3).
 - DimensionModulesAndDefinableSubspaces: the lattice of subspaces (§3.1), products and boxes (§3.2), the metric (§4.1) and exact maps (§7.3).
 - RealisationOfMatrixRankFunctionals: label-increasing matrices (§1.1).
-- Mathlib: balanced fibre decompositions, product measures and independence, finitely supported functions and partitions, convexity and derivatives, and the house with its inequalities (nonnegativity, subadditivity, submultiplicativity, powers, integer values and the lower bound 1 at nonzero algebraic integers, used in 5.1), norms, valuations and factorisation of ideals of number fields. Tau Ceti: the field-independent house, the bound of the norm by the conjugates, the order of a `ℤᵐ⁰`-valued valuation with its laws (used in 5.3 and 7.2), and the constancy of a convex function bounded above (used in 6.2).
+- ArithmeticTensorPrices: the product formula and the product inequality for nonzero algebraic integers, with log₂ and the weights of the places (§2.1). The first inequality and the equality of 5.4(b) are these, read through the dictionary 5.4(a); the bound by the house is not stated there.
+- Mathlib: balanced fibre decompositions, product measures and independence, finitely supported functions and partitions, convexity and derivatives, and the house with its inequalities (nonnegativity, subadditivity, submultiplicativity, powers, integer values and the lower bound 1 at nonzero algebraic integers, used in 5.1), norms, valuations and factorisation of ideals of number fields. Tau Ceti: the field-independent house, the bound of the norm by the conjugates, the places of a number field with their degree-normalised absolute values (used in 5.4), the order of a `ℤᵐ⁰`-valued valuation with its laws (used in 5.3 and 7.2), and the constancy of a convex function bounded above (used in 6.2).
 
 Neighbours, with no statement taken from them:
 
@@ -866,11 +870,10 @@ Neighbours, with no statement taken from them:
 - InformationTheoreticCryptography (§1.3 there) states the one-time pad for a probability measure on a finite group; 2.3(c) is a counting form on Ω, and 2.6 relates the two notions of independence.
 - RandomMatrices (§§0.1 and 0.3 there) obtains independent copies on product spaces; 2.3 and 2.5 obtain them inside Ω by renamings.
 - The completed roadmap Exchangeability extends strictly increasing selections of indices to finite permutations; 1.3(d) extends size-preserving injections, on each finite set, to renamings.
-- ArithmeticTensorPrices (§2.1 there) states the product formula with log₂ and the weights of the places; 5.4 is an equivalent form (Checks there).
 
 Outside this roadmap:
 
-- The lattice system of a convex log volume on Ĉ_f, with its base lattice and the powers of a uniformiser, and the steps of labels are outside this roadmap and planned for LogVolumesOfLabelledMatricesAndTheirModelsPartII.
+- The lattice system of a convex log volume on Ĉ_f, with its base lattice and the powers of a uniformiser, and the steps of labels are outside this roadmap and belong to LogVolumesOfLabelledMatricesAndTheirModelsPartII.
 - The existence of a family of log volumes at all primes of every number field, Gaussian models of a log volume and adelic models built from a family belong to planned roadmaps of the same source development; none of them is stated here, and no headline here is quantified only over families or over the lower tail bound.
 - The further probability files of the source (LatticeBox, Quantile, Resampling, Shear, SmallCarry and Uniform) and its families of rank functions of labelled matrices are not part of this roadmap.
 
@@ -888,7 +891,7 @@ Outside this roadmap:
 - `Analysis/SpecialFunctions/ExpDeriv.lean`: `HasDerivAt.exp`; `Analysis/Calculus/Deriv/Add.lean`: `HasDerivAt.sum`; `Analysis/Calculus/Deriv/Slope.lean`: `HasDerivAt.tendsto_slope_zero_right`; `Real.exp`; used in 4.3.
 - `NumberTheory/NumberField/House.lean`: `NumberField.house`, and its inequalities on a number field `NumberField.house_nonneg`, `NumberField.house_add_le`, `NumberField.house_sum_le_sum_house`, `NumberField.house_mul_le`, `NumberField.house_pow`, `NumberField.house_nat_mul`, `NumberField.house_intCast` and `NumberField.one_le_house_of_isIntegral` (for a nonzero algebraic integer), which are inputs here and not targets, `NumberField.norm_embedding_le_house` and `NumberField.norm_norm_le_norm_mul_house_pow`; used in 5.1, 5.2, 5.4 and 7.2.
 - `RingTheory/DedekindDomain/AdicValuation/Valuation.lean`: `IsDedekindDomain.HeightOneSpectrum.valuation`, `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap`, `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_mem`; `Algebra/GroupWithZero/WithZero.lean`: `WithZero.log`, with log 0 = 0; used in 5.3.
-- `NumberTheory/NumberField/Completion/FinitePlace.lean`: `NumberField.HeightOneSpectrum.one_lt_absNorm` and `NumberField.HeightOneSpectrum.embedding_mul_absNorm`; `RingTheory/DedekindDomain/Factorization.lean`: `Ideal.finite_factors` and `Ideal.finprod_heightOneSpectrum_factorization`; used in 5.3 and 5.4.
+- `NumberTheory/NumberField/Completion/FinitePlace.lean`: `NumberField.HeightOneSpectrum.one_lt_absNorm`, `NumberField.HeightOneSpectrum.embedding_mul_absNorm`, and the 𝔭-adic absolute value `NumberField.HeightOneSpectrum.adicAbv` with `NumberField.HeightOneSpectrum.adicAbv_def` (N𝔭 raised to the `WithZero.log` of the 𝔭-adic valuation); `RingTheory/DedekindDomain/Factorization.lean`: `Ideal.finite_factors` and `Ideal.finprod_heightOneSpectrum_factorization`; used in 5.3 and 5.4.
 - `RingTheory/Ideal/Norm/AbsNorm.lean`: `Ideal.absNorm` and `Ideal.absNorm_span_singleton`; `NumberTheory/NumberField/ProductFormula.lean`: `NumberField.FinitePlace.prod_eq_inv_abs_norm_int`; `NumberTheory/NumberField/InfinitePlace/Basic.lean`: `NumberField.InfinitePlace.prod_eq_abs_norm` and `NumberField.InfinitePlace.sum_mult_eq`; `RingTheory/Norm/Defs.lean`: `Algebra.norm_algebraMap`; used in 5.4.
 - `LinearAlgebra/Matrix/NonsingularInverse.lean`: `Matrix.mulVec_surjective_iff_exists_right_inverse`; `Data/Matrix/ColumnRowPartitioned.lean`: `Matrix.fromCols`, `Matrix.fromRows`; `LinearAlgebra/Matrix/Determinant/Basic.lean`: `Matrix.det_fromBlocks_zero₂₁`, in a Check of 6.1; used in Layers 5–8.
 - `NumberTheory/NumberField/Basic.lean`: `NumberField.RingOfIntegers`; `FieldTheory/IsAlgClosed/AlgebraicClosure.lean`: `AlgebraicClosure`; used in 7.1.
@@ -898,6 +901,7 @@ Outside this roadmap:
 
 - `NumberTheory/Height/House.lean`: `TauCeti.house_eq_numberField_house` (on a number field the house is Mathlib's) and `TauCeti.house_map` (field embeddings keep the house); used in 5.1(b).
 - `NumberTheory/NumberField/RingOfIntegers/Norm.lean`: `NumberField.abs_norm_le_pow` (if every complex embedding of x ∈ K has absolute value at most C, then abs(N(x)) ≤ C^d); used in 5.4.
+- `NumberTheory/NumberField/Global/Places/Basic.lean`: `TauCeti.GlobalNumberFields.Place` (the nonzero primes of 𝓞_K followed by the infinite places), `TauCeti.GlobalNumberFields.normAbs`, `TauCeti.GlobalNumberFields.normAbs_inl` (at the place of 𝔭, the d-th root of Mathlib's 𝔭-adic absolute value) and `TauCeti.GlobalNumberFields.normAbs_inr` (at an infinite place w, w(x)^(mult(w)/d)); used in 5.4(a).
 - `RingTheory/Valuation/Discrete/Order.lean`: `Valuation.ord` (for a valuation v with values in `ℤᵐ⁰`, ord_v(f) = −`WithZero.log`(v(f)), with the value 0 where v vanishes), `Valuation.ord_zero`, `Valuation.valuation_eq_exp_neg_ord` (v(f) = exp(−ord_v(f)) when v(f) ≠ 0), `Valuation.ord_mul` (ord_v(fg) = ord_v(f) + ord_v(g) when v(f), v(g) ≠ 0) and `Valuation.ord_pow` (ord_v(fⁿ) = n·ord_v(f)); used in 5.3, 5.4 and 7.2, and for `primeOrder` in the companion Lean file.
 - `Analysis/Convex/BddAbove.lean`: `ConvexOn.eq_of_bddAbove` (a convex function on a whole real vector space whose values are bounded above takes the same value at any two points); used in 6.2.
 
@@ -941,7 +945,7 @@ The pinned Tau Ceti has no balanced maps, uniform or independent variables by co
 
 ### From TauCetiRoadmap.ArithmeticTensorPrices
 
-- §2.1: the product formula and the inequality for nonzero algebraic integers in the normalisation with log₂; in a Check of 5.4 only.
+- §2.1: the product formula and the inequality for nonzero algebraic integers in the normalisation with log₂ and the weights n_v = [K_v : ℚ_p]/[K : ℚ], with n_v·log₂|x|_v = log₂ `TauCeti.GlobalNumberFields.normAbs` v x at the places of Tau Ceti; used in 5.4(b), read through 5.4(a).
 
 ## References
 
