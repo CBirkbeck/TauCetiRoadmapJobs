@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-DimensionModulesAndDefinableSubspaces~1",
+  "head": "e84eda9d042a93ef1afcdfb26c91230621631021",
+  "pr": 7645,
+  "folder": "DimensionModulesAndDefinableSubspaces",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0, the scope check. Field: math.RA, which passes. Published mathematics fails. The headlines 2.4, 4.3, 6.1-6.2 and 8.5 rest only on LSABC26 (lsernau/abc-lean at 6b1a33c; Points.lean and Definable.lean opened, with points_injective, exists_cover_sub_mem, PPFormula.exists_eval_eq and IsDefinableFrom present) or are the roadmap's own. Decision 1 was weighed: the alpoge-anon-claude release at 91ea0fd was searched for Premodule, RankModule, ValuedModule, PPFormula, IsDefinableFrom, CompatibleRows, exists_cover_sub_mem, eventually_of_extend, relVal_le_sum and exists_mapAlgebraMap_eq_smul, with no hits; it has submodule, measured and finite-mass systems only. Li21's venue was verified on arXiv (J. Lond. Math. Soc. (2) 103 (2021) 222-249); it serves a Check only. No cited author matches CBirkbeck. The worker's automatic checks all passed (build, dependency and section checks); none was rerun because the review stopped at step 0.",
+  "text": "daec3a2aa604643f",
+  "supplier_gaps": "add"
+ }
+}
