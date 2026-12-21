@@ -11,17 +11,23 @@ public import TauCeti.Topology.MetricSpace.SphericallyComplete
 # Metric ultraproducts of normed rings: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the two simple
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the three simple
 definitions they need: the subgroup `nullAddSubgroup E F` of the families in Mathlib's bounded
-product `lp E ∞` whose norms tend to `0` along a filter `F`, and the same families as the closed
-two-sided ideal `nullIdeal B F` when the factors are normed rings. The reduced product of the
-README is the quotient `lp E ∞ ⧸ nullAddSubgroup E F` with Mathlib's quotient norm, and for rings
-the quotient `lp B ∞ ⧸ nullIdeal B F` with Tau Ceti's quotient ring structure.
+product `lp E ∞` whose norms tend to `0` along a filter `F`; the same families as the closed
+two-sided ideal `nullIdeal B F` when the factors are normed rings; and the ring structure
+`inftyRingOfMemℓp B h1` of `lp B ∞`, with the family of identities as its identity, when the
+identities of the factors have bounded norm. The reduced product of the README is the quotient
+`lp E ∞ ⧸ nullAddSubgroup E F` with Mathlib's quotient norm, and for rings the quotient
+`lp B ∞ ⧸ nullIdeal B F` with Tau Ceti's quotient ring structure.
 
-The factors here are normed at every index, and unital rings have `‖1‖ = 1` at every index, as
-Mathlib's `lp` and its ring structure require. The README states the theorems for seminormed
-factors and for hypotheses on the factors at most indices; it reduces them to this case through
-separation quotients and restriction to a member of the filter (README §§1.3 and 1.6).
+The factors here are normed at every index, as Mathlib's `lp` requires. Unital factors have
+identities of bounded norm, the README's standing hypothesis: Mathlib's ring structure
+`lp.inftyRing` asks `‖1‖ = 1` at every index, which normed division rings have, while
+`inftyRingOfMemℓp` asks only the bound, so that the units theorem admits zero rings and factors
+with `‖1‖ > 1` among its factors. The README states the theorems for seminormed factors and for
+hypotheses on the factors at most indices; it reduces them to normed factors through separation
+quotients (README §1.6), and the hypotheses of the theorems on division rings and fields at most
+indices to hypotheses at every index through restriction to a member of the filter (README §1.3).
 
 Stated here: the norm formula (README §1.2), completeness for complete factors (§1.4), the units
 of a reduced product of complete normed rings (§2.6), ultraproducts of normed division rings
@@ -117,13 +123,36 @@ instance isClosed_nullIdeal (B : ι → Type*) [∀ i, NonUnitalNormedRing (B i)
   rw [h]
   exact lp.isClosed_setOf_tendsto_norm F
 
-/-- **Units of a reduced product** (README §2.6). Let `B i` be normed rings with `‖1‖ = 1` that
-are complete for `F`-most `i`. The class of a bounded family `x` is a unit of the reduced product
-exactly when, for `F`-most `i`, `x i` is a unit whose inverse has norm at most one constant `C`. -/
+/-- The ring `ℓ∞(B)` of README §2.1 when the identities of the normed rings `B i` have bounded
+norm (`h1`): `lp B ∞` with its coordinatewise operations and with the family of identities as its
+identity. Mathlib's ring structure `lp.inftyRing` is the case `‖1‖ = 1` at every index; here zero
+rings and factors with `‖1‖ > 1` are allowed. With it the reduced product
+`lp B ∞ ⧸ nullIdeal B F` is a ring whose identity is the class of the family of identities (Tau
+Ceti's `TwoSidedIdeal.Quotient.ring`). -/
+noncomputable abbrev inftyRingOfMemℓp (B : ι → Type*) [∀ i, NormedRing (B i)]
+    (h1 : Memℓp (1 : ∀ i, B i) ∞) : Ring (lp B ∞) :=
+  inferInstanceAs <| Ring
+    ({ lp B ∞ with
+        carrier := {f | Memℓp f ∞}
+        one_mem' := h1
+        mul_mem' := Memℓp.infty_mul } : Subring (PreLp B))
+
+/-- When `‖1‖ = 1` at every index, `inftyRingOfMemℓp` is Mathlib's ring structure on `lp B ∞`. -/
+example {B : ι → Type*} [∀ i, NormedRing (B i)] [∀ i, NormOneClass (B i)] :
+    inftyRingOfMemℓp B one_memℓp_infty = lp.inftyRing :=
+  rfl
+
+/-- **Units of a reduced product** (README §2.6). Let `B i` be normed rings whose identities have
+bounded norm, and suppose that for `F`-most `i`, `B i` is complete with `‖1‖ ≤ 1`; zero rings are
+allowed among the factors. In the ring `lp B ∞ ⧸ nullIdeal B F`, whose identity is the class of
+the family of identities, the class of a bounded family `x` is a unit exactly when, for `F`-most
+`i`, `x i` is a unit whose inverse has norm at most one constant `C`. -/
 theorem isUnit_mk_nullIdeal_iff {B : ι → Type*} [∀ i, NormedRing (B i)]
-    [∀ i, NormOneClass (B i)] {F : Filter ι} (hB : ∀ᶠ i in F, CompleteSpace (B i))
-    (x : lp B ∞) :
-    IsUnit (TwoSidedIdeal.Quotient.mk (nullIdeal B F) x) ↔
+    (h1 : Memℓp (1 : ∀ i, B i) ∞) {F : Filter ι}
+    (hB : ∀ᶠ i in F, CompleteSpace (B i) ∧ ‖(1 : B i)‖ ≤ 1) (x : lp B ∞) :
+    @IsUnit (lp B ∞ ⧸ nullIdeal B F)
+        (@TwoSidedIdeal.Quotient.ring _ (inftyRingOfMemℓp B h1) (nullIdeal B F)).toMonoid
+        (TwoSidedIdeal.Quotient.mk (nullIdeal B F) x) ↔
       ∃ C : ℝ, ∀ᶠ i in F, ∃ u : (B i)ˣ, (u : B i) = x i ∧ ‖((u⁻¹ : (B i)ˣ) : B i)‖ ≤ C := by
   sorry
 

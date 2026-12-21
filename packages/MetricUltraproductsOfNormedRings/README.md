@@ -98,14 +98,18 @@ complete extensions, polynomial norms and p-bases.
   null families are its closed subgroup `nullAddSubgroup E F` and, for normed rings, its closed
   two-sided ideal `nullIdeal B F`; and the reduced product is the quotient by them, with
   Mathlib's quotient norm and Tau Ceti's quotient ring structure
-  (`TwoSidedIdeal.Quotient.normedRing`). The factors there are normed at every index, and unital
-  factors have `‖1‖ = 1` at every index, as Mathlib's `lp` and its ring structure require.
-  Seminormed factors reduce to this case through separation quotients (§1.6), and hypotheses on
-  the factors at `F`-most indices to hypotheses at every index through restriction to a member of
-  `F` (§1.3). The pinned libraries put no field structure on the quotient ring, its being a field
-  being the theorem of §3.4; where Tau Ceti's p-basis predicate `TauCeti.IsPBasis` needs one
-  (§6.5(c)), the statement asserts `IsField` and takes the field structure of Mathlib's
-  `IsField.toField`. The other sections are specified here only.
+  (`TwoSidedIdeal.Quotient.normedRing`). The factors there are normed at every index, as
+  Mathlib's `lp` requires, and unital factors have identities of bounded norm, the standing
+  hypothesis above. Mathlib's ring structure on `lp B ∞` (`lp.inftyRing`) asks `‖1‖ = 1` at every
+  index, which normed division rings have; `inftyRingOfMemℓp B h1` is the ring structure of
+  `lp B ∞` with the family of identities as identity under the bound alone (§2.1), and with it
+  the units theorem of §2.6 admits zero rings and factors with `‖1‖ > 1`. Seminormed factors
+  reduce to normed ones through separation quotients (§1.6), and the hypotheses of the theorems on
+  division rings and fields at `U`-most indices to hypotheses at every index through restriction
+  to a member of `U` (§1.3). The pinned libraries put no field structure on the quotient ring,
+  its being a field being the theorem of §3.4; where Tau Ceti's p-basis predicate
+  `TauCeti.IsPBasis` needs one (§6.5(c)), the statement asserts `IsField` and takes the field
+  structure of Mathlib's `IsField.toField`. The other sections are specified here only.
 - **Sources.** HEI80 is Heinrich, DAW07 Daws, GLG22 García-Lirola–Grelier, MIH26 Mihara, HL22
   Hils–Ludwig and FHS10 Farah–Hart–Sherman, with the numbering of the versions named under
   References. They treat Banach spaces, Banach algebras or valued fields along ultrafilters; the
@@ -350,8 +354,14 @@ and `N_F` a closed two-sided ideal of it, so the quotient is a non-unital normed
 sets, `‖xy − x′y′‖ ≤ R(‖x − x′‖ + ‖y − y′‖)` on the `R`-balls, so §1.5 computes ring identities
 coordinatewise; the formula for `‖1‖` is §1.2.
 
-For normed rings `B_i`, `ℓ∞(B)` is Mathlib's ring `lp B ∞` and the null families form its closed
-two-sided ideal `nullIdeal B F`; the reduced product is the quotient ring `lp B ∞ ⧸ nullIdeal B F`.
+For normed rings `B_i`, `ℓ∞(B)` is Mathlib's non-unital normed ring `lp B ∞` and the null families
+form its closed two-sided ideal `nullIdeal B F`; the reduced product is the quotient ring
+`lp B ∞ ⧸ nullIdeal B F`. When the identities have bounded norm, `sup_i ‖1_{B_i}‖ < ∞` (in
+Mathlib's terms `h1 : Memℓp (1 : ∀ i, B i) ∞`), `inftyRingOfMemℓp B h1` is the ring structure of
+`lp B ∞` whose identity is the family of identities, and with it the quotient is a ring with unit
+`[1]` (Tau Ceti `TwoSidedIdeal.Quotient.ring`). It is Mathlib's `lp.inftyRing` when `‖1‖ = 1` at
+every index, which that structure requires; the bound alone admits zero rings, where `‖1‖ = 0`,
+and the rings `ℝ` with the norms `c_n|·|` of the Checks below.
 
 The API:
 
@@ -360,8 +370,9 @@ The API:
   submultiplicative norm on it.
 
 *Needs:* §§1.2 and 1.5; Mathlib `NonUnitalNormedRing`, `NormedRing`, `limsup_mul_le`, `lp`,
-`TwoSidedIdeal`; Tau Ceti `TwoSidedIdeal.Quotient.nonUnitalNormedRing`,
-`TwoSidedIdeal.Quotient.normedRing`.
+`Memℓp`, `Memℓp.infty_mul`, `Subring`, `TwoSidedIdeal`; Tau Ceti
+`TwoSidedIdeal.Quotient.nonUnitalNormedRing`, `TwoSidedIdeal.Quotient.normedRing`,
+`TwoSidedIdeal.Quotient.ring`.
 
 **Checks.**
 
@@ -514,9 +525,11 @@ Prove:
   `NormedRing.inverse_one_sub`) with inverses of norm at most `‖1‖ − 1 + 2 ≤ 2`
   (`tsum_geometric_le_of_norm_lt_one`), and `x_i^(−1) = b_i (x_i b_i)^(−1)`.
 
-For normed rings with `‖1‖ = 1` at every index, `isUnit_mk_nullIdeal_iff` states (a) and (b)
-together: if `B_i` is complete for `F`-most `i`, the class of `x` in `lp B ∞ ⧸ nullIdeal B F` is a
-unit exactly when, for some `C` and `F`-most `i`, `x_i` is a unit with `‖x_i^(−1)‖ ≤ C`.
+For normed rings whose identities have bounded norm, with the ring structure `inftyRingOfMemℓp`
+of §2.1 on `lp B ∞`, `isUnit_mk_nullIdeal_iff` states (a) and (b) together: if `B_i` is complete
+with `‖1_{B_i}‖ ≤ 1` for `F`-most `i`, the class of `x` in `lp B ∞ ⧸ nullIdeal B F` is a unit
+exactly when, for some `C` and `F`-most `i`, `x_i` is a unit with `‖x_i^(−1)‖ ≤ C`. Zero rings may
+be among the factors.
 
 *Needs:* §§1.3 and 2.1; Mathlib `Units.oneSub`, `NormedRing.inverse_one_sub`,
 `tsum_geometric_le_of_norm_lt_one`.
@@ -530,6 +543,14 @@ unit exactly when, for some `C` and `F`-most `i`, `x_i` is a unit with `‖x_i^(
 - *Normed factors are needed in (b).* In `ℤ × ℝ` with the ring seminorm `‖(m, s)‖ = |s|`, complete
   and with `‖1‖ = 1`, the constant family `(2, 1)` has `‖(2, 1)(1, 1) − 1‖ = ‖(1, 0)‖ = 0`, so its
   class is a unit along every filter, but `(2, 1)` is not a unit.
+- *Zero rings are allowed in (b).* Take a one-point index set, the principal ultrafilter at its
+  point, and the zero ring, complete with `‖1‖ = 0 ≤ 1`. Both sides of (b) hold: the reduced
+  product is the zero ring, whose one element is a unit, and `0` is a unit of the factor with
+  inverse `0` of norm `0`, so `C = 0` serves. A hypothesis `‖1‖ = 1` (Mathlib `NormOneClass`) would
+  exclude this factor, since it forces `1 ≠ 0`. The bound `‖1‖ ≤ 1` is asked at `F`-most indices
+  only: with `R_n = ℝ` normed by `|·|` for even `n` and by `2|·|` for odd `n`, (b) applies along
+  every filter containing the even numbers, the constant family `1` being a unit with
+  `‖x_n^(−1)‖ = 1` at the even indices.
 
 ### Examples
 
@@ -1300,7 +1321,10 @@ It leaves to named roadmaps, by section:
   `QuotientAddGroup.norm_lt_iff`, `QuotientAddGroup.norm_mk_eq_zero` (for a closed subgroup),
   `SeparationQuotient` (a normed group, and a normed ring for a seminormed ring), `lp` (which
   requires `NormedAddCommGroup` factors and, for its unital ring structure, factors with
-  `‖1‖ = 1`; it serves the comparison of §1.6 and the formal statements), `TwoSidedIdeal`,
+  `‖1‖ = 1`; it serves the comparison of §1.6 and the formal statements), `Memℓp`,
+  `Memℓp.infty_mul`, `PreLp` and `Subring` (from which `inftyRingOfMemℓp` builds the unital ring
+  structure of `lp B ∞` for identities of bounded norm), `lp.inftyRing` and `one_memℓp_infty`
+  (the case `‖1‖ = 1`), `TwoSidedIdeal`,
   `LinearIsometryEquiv`, `NormedAddGroupHom`,
   `NormedAddGroupHom.opNorm_le_bound` (for a nonnegative bound), `LinearMap`,
   `LinearMap.mkContinuous` (a linear map with a bound is continuous, over any ring of scalars),
@@ -1349,7 +1373,8 @@ It leaves to named roadmaps, by section:
   for normed rings, along the cofinite filter), `lp.isClosed_c0Ideal` and `lp.norm_mk_c0Ideal`
   (the quotient norm is the `limsup` along the cofinite filter), in
   `TauCeti/Analysis/Normed/Lp/C0Ideal.lean`.
-- Quotient rings: `TwoSidedIdeal.Quotient.mk` (the quotient map of a ring by a two-sided ideal), in
+- Quotient rings: `TwoSidedIdeal.Quotient.mk` (the quotient map of a ring by a two-sided ideal) and
+  `TwoSidedIdeal.Quotient.ring` (the quotient of a unital ring by a two-sided ideal is a ring), in
   `TauCeti/RingTheory/TwoSidedIdeal/Quotient.lean`; `TwoSidedIdeal.Quotient.nonUnitalNormedRing`,
   `TwoSidedIdeal.Quotient.normedRing` and `TwoSidedIdeal.Quotient.normedCommRing` (the quotient of
   a seminormed ring, possibly nonunital and noncommutative, by a closed two-sided ideal, with the
