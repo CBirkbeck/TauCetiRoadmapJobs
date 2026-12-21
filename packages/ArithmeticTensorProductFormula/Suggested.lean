@@ -9,7 +9,6 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import TauCeti.Geometry.Euclidean.IntegralGeometry.IntrinsicVolume
 public import TauCeti.LinearAlgebra.CoordTensor.Basic
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
-public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 
 /-!
 # Arithmetic tensor product formula: target signatures
@@ -30,8 +29,9 @@ the hub axis, and the plane is `EuclideanSpace ℝ (Fin 2)`.
 `firstIntrinsicVolume` restates the first intrinsic volume of SpectralPointsOfPlacedTensors 8.1,
 `groupAlong` its grouping of legs of 1.1 (with its own numbering of index tuples), and `IsNonzero`,
 `pad`, `softMaxBits`, `IsIntegralRestriction`, `IsCoordBlockFamily`, `IsFlexiblePrice` and
-`IsLocalPrice` restate the local prices of ArithmeticTensorPrices 8.1–8.4, which a roadmap file
-cannot import. `l2OpNorm` and `IsArchLocalPrice` are the archimedean local prices of README 2.5.
+`IsLocalPrice` restate the local prices of ArithmeticTensorPrices 8.1–8.4, and `l2OpNorm` and
+`IsArchLocalPrice` its archimedean local prices of 8.6 (README 2.5), which a roadmap file cannot
+import.
 
 Stated here:
 
@@ -42,12 +42,10 @@ Stated here:
   `isPrice_iff_isLocalPrice`);
 * the dictionary between prices at an archimedean tariff and archimedean local prices (README 2.5,
   `isPrice_iff_isArchLocalPrice`);
-* integrals of positively homogeneous functions against invariant measures (README 9.2,
-  `integral_eq_integral_norm_mul_integral_uniformSphereMeasure`);
 * the hinge integrals of the Bose measures and their homogeneous integrals (README 9.5,
   `integral_hinge_boseMeasure` and `integral_boseMeasure_of_homogeneous`);
-* the determination of a measure by its hinge integrals (README 11.5,
-  `measure_eq_of_integral_hinge_eq`);
+* the determination of the Bose measure `B_0` by its hinge integrals (README 11.5,
+  `eq_boseMeasure_zero_of_integral_hinge_eq`);
 * the weighted bound on the Bose density near its Gaussian limit (README 12.1,
   `boseDensity_bound`);
 * the two-wire estimate (README 13.1, `exists_abs_volumePerRow_switch_sub_le`).
@@ -325,20 +323,20 @@ def groupAlong {I J : Type*} [Fintype I] (σ : I → J) (T : CoordTensor K I) : 
   coeff x := T.coeff fun i =>
     (Fintype.equivFin (∀ k : {k // σ k = σ i}, Fin (T.dim k))).symm (x (σ i)) ⟨i, rfl⟩
 
-/-- README 2.5: the operator norm `sup_x ‖A x‖ / ‖x‖` of a matrix for the norms
-`‖x‖ = (Σ_i v(x_i)²)^(1/2)` built from an absolute value `v` (the term at `x = 0` is `0`, and the
-norm is `0` when there are no columns). -/
+/-- ArithmeticTensorPrices 8.6 (restated, README 2.5): the operator norm `sup_x ‖A x‖ / ‖x‖` of a
+matrix for the norms `‖x‖ = (Σ_i v(x_i)²)^(1/2)` built from an absolute value `v` (the term at
+`x = 0` is `0`, and the norm is `0` when there are no columns). -/
 def l2OpNorm (v : AbsoluteValue K ℝ) {X Y : Type*} [Fintype X] [Fintype Y] (A : Matrix Y X K) : ℝ :=
   ⨆ x : X → K, √(∑ i, v ((A *ᵥ x) i) ^ 2) / √(∑ i, v (x i) ^ 2)
 
-/-- README 2.5: an archimedean local price at `(v, λ, W)`, for an absolute value `v` that may be
-archimedean, a scale `λ` and a width function `W`: a value in `ℝ ∪ {−∞}` for every tensor on every
-finite set of sites, unchanged by padding (a function of placed tensors), `−∞` exactly at zero
-tensors, additive under the Kronecker product, moving by `λ · log₂ v(c)` under scaling by `c ≠ 0`,
-raised by at most `λ · log₂ ‖c · ⊗_s A_s‖` (`−∞` when that norm is `0`) by the operator
-`c · ⊗_s A_s` for the `ℓ²` norms, with the direct-sum law at width `W(S) + λ/2` in bits for block
-families on every nonempty finite `S`, and raised by at most `W({a, b}) · log₂ q` when a leg of
-dimension `q` moves from the site `a` to the site `b`. -/
+/-- ArithmeticTensorPrices 8.6 (restated, README 2.5): an archimedean local price at `(v, λ, W)`,
+for an absolute value `v` that may be archimedean, a scale `λ` and a width function `W`: a value in
+`ℝ ∪ {−∞}` for every tensor on every finite set of sites, unchanged by padding (a function of
+placed tensors), `−∞` exactly at zero tensors, additive under the Kronecker product, moving by
+`λ · log₂ v(c)` under scaling by `c ≠ 0`, raised by at most `λ · log₂ ‖c · ⊗_s A_s‖` (`−∞` when
+that norm is `0`) by the operator `c · ⊗_s A_s` for the `ℓ²` norms, with the direct-sum law at
+width `W(S) + λ/2` in bits for block families on every nonempty finite `S`, and raised by at most
+`W({a, b}) · log₂ q` when a leg of dimension `q` moves from the site `a` to the site `b`. -/
 structure IsArchLocalPrice (v : AbsoluteValue K ℝ) (lam : ℝ) (W : Finset ι → ℝ)
     (F : (S : Finset ι) → CoordTensor K S → WithBot ℝ) : Prop where
   /-- The width function is nonnegative on nonempty sets. -/
@@ -530,20 +528,6 @@ diverges. -/
 def occupationPartition (q : ℕ) (a : ℝ) : ℝ :=
   ∑' n : {n : ℕ // q = 0 ∨ n < q}, Real.exp (-a * n)
 
-/-- README 9.2(i): let `μ` be a Borel measure on a finite-dimensional real inner product space `V`,
-invariant under every linear isometry of `V`, with `∫ ‖x‖ dμ < ∞`, and let `f` be a Borel function
-on `V`, positively homogeneous of degree one and bounded on the unit sphere. Then
-`∫ f dμ = (∫ ‖x‖ dμ) · ∫ f dσ_V`, `σ_V` the uniform law on the unit sphere. -/
-theorem integral_eq_integral_norm_mul_integral_uniformSphereMeasure {V : Type*}
-    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
-    [BorelSpace V] (μ : Measure V) (hμ : ∀ T : V ≃ₗᵢ[ℝ] V, μ.map T = μ)
-    (hint : Integrable (fun x => ‖x‖) μ) (f : V → ℝ) (hf : Measurable f)
-    (hhom : ∀ t : ℝ, 0 < t → ∀ x, f (t • x) = t * f x)
-    (hbdd : ∃ M, ∀ x : V, ‖x‖ = 1 → |f x| ≤ M) :
-    ∫ x, f x ∂μ =
-      (∫ x, ‖x‖ ∂μ) * ∫ x, f (x : V) ∂(Probability.uniformSphereMeasure V) := by
-  sorry
-
 /-- README 9.5(f): for `u` in the site space and `a > 0`, or for `q ≥ 1` and `a ≥ 0`, the hinge
 integral `∫ (⟪u, x⟫ − a)⁺ dB_q(x)` is `‖u‖ · ln Z_q(a / ‖u‖)` (both sides `0` at `u = 0`). -/
 theorem integral_hinge_boseMeasure (q : ℕ) (u : Site) {a : ℝ} (ha : 0 < a ∨ (1 ≤ q ∧ 0 ≤ a)) :
@@ -563,21 +547,16 @@ theorem integral_boseMeasure_of_homogeneous {q : ℕ} (hq : 1 ≤ q) (f : Site �
 
 end Bose
 
-/-! ## Layer 11: the determination of a measure by its hinge integrals -/
+/-! ## Layer 11: test profiles, taps, masks and reads -/
 
-/-- README 11.5(6): on a separable real Hilbert space, two s-finite Borel measures with no mass at
-`0` are equal when every hinge `k ↦ (⟪x, k⟫ − a)⁺` with `a > 0` is integrable for both, with a
-common integral `f(x, a)`, and `a ↦ f(x, a)` is integrable on `(0, ∞)` for every `x`. -/
-theorem measure_eq_of_integral_hinge_eq {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [CompleteSpace E] [SecondCountableTopology E] [MeasurableSpace E]
-    [BorelSpace E] (μ ν : Measure E) [SFinite μ] [SFinite ν] (hμ0 : μ {0} = 0)
-    (hν0 : ν {0} = 0)
-    (hμ : ∀ (x : E) (a : ℝ), 0 < a → Integrable (fun k => max (⟪x, k⟫ - a) 0) μ)
-    (hν : ∀ (x : E) (a : ℝ), 0 < a → Integrable (fun k => max (⟪x, k⟫ - a) 0) ν)
-    (heq : ∀ (x : E) (a : ℝ), 0 < a →
-      ∫ k, max (⟪x, k⟫ - a) 0 ∂μ = ∫ k, max (⟪x, k⟫ - a) 0 ∂ν)
-    (hint : ∀ x : E, IntegrableOn (fun a => ∫ k, max (⟪x, k⟫ - a) 0 ∂μ) (Set.Ioi 0)) :
-    μ = ν := by
+/-- README 11.5(6), the determination of the Bose measure by its hinge integrals: an s-finite Borel
+measure `μ` on the site space with no mass at `0`, for which every hinge `k ↦ (⟪x, k⟫ − a)⁺` with
+`a > 0` is integrable with the same integral as for `B_0`, is `B_0`. -/
+theorem eq_boseMeasure_zero_of_integral_hinge_eq (μ : Measure Site) [SFinite μ] (h0 : μ {0} = 0)
+    (h : ∀ (x : Site) (a : ℝ), 0 < a →
+      Integrable (fun k => max (⟪x, k⟫ - a) 0) μ ∧
+        ∫ k, max (⟪x, k⟫ - a) 0 ∂μ = ∫ k, max (⟪x, k⟫ - a) 0 ∂(boseMeasure 0)) :
+    μ = boseMeasure 0 := by
   sorry
 
 /-! ## Layer 12: the limit of the Bose density -/
