@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteStratifications~3",
+  "head": "d317311ef24de07bfbea0db47ec05675c0b1c3d7",
+  "pr": 7637,
+  "folder": "FiniteStratifications",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 105 changed lines since 9f47ead. Checked: R01 of the previous report repaired (bundle definition of 2.2 against Dorn-Douglas B.64 and B.51, double cover recomputed); the new pullback bullet (finiteness under local connectedness proved by a local-constancy count; the topologist's sine curve counterexample recomputed); constructible subsets in 2.2, 3.2, 3.3 (reduction to U = X); locators B.51, B.64, B.66, B.68, B.74, 1.206 read in the text; three Tau Ceti declarations opened at the pin; cross-roadmap citations of 2.1 and 3.2 resolved; dependency check, section check, signs check with 0 problems; all automatic checks passed; Suggested.lean elaborates with 11 sorry warnings only; title and description agree with the head. One small correction (the finiteness clause is not in Observation B.68).",
+  "text": "7d960bc0e8c3dd3f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d317311ef24de07bfbea0db47ec05675c0b1c3d7",
+   "head": "382df5c97ec9b0a0a8c17b8c03d0570b9938f5d5",
+   "findings": 1,
+   "lines": 11,
+   "folders": [
+    "FiniteStratifications"
+   ],
+   "corrections": true
+  }
+ }
+}
