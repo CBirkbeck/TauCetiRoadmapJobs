@@ -11,12 +11,13 @@ public import TauCeti.Topology.MetricSpace.SphericallyComplete
 # Metric ultraproducts of normed rings: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the three simple
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the simple
 definitions they need: the subgroup `nullAddSubgroup E F` of the families in Mathlib's bounded
 product `lp E ∞` whose norms tend to `0` along a filter `F`; the same families as the closed
-two-sided ideal `nullIdeal B F` when the factors are normed rings; and the ring structure
+two-sided ideal `nullIdeal B F` when the factors are normed rings; the ring structure
 `inftyRingOfMemℓp B h1` of `lp B ∞`, with the family of identities as its identity, when the
-identities of the factors have bounded norm. The reduced product of the README is the quotient
+identities of the factors have bounded norm; and the words `Word k S J` of README §4.1 with their
+values `Word.eval φ a`, defined by recursion. The reduced product of the README is the quotient
 `lp E ∞ ⧸ nullAddSubgroup E F` with Mathlib's quotient norm, and for rings the quotient
 `lp B ∞ ⧸ nullIdeal B F` with Tau Ceti's quotient ring structure.
 
@@ -31,14 +32,16 @@ indices to hypotheses at every index through restriction to a member of the filt
 
 Stated here: the norm formula (README §1.2), completeness for complete factors (§1.4), the units
 of a reduced product of complete normed rings (§2.6), ultraproducts of normed division rings
-(§3.4), countable saturation for norm conditions (§5.3), centre-nested and spherical completeness
-along countably incomplete filters (§5.5), algebraic closedness (§6.1), and spherically complete
-algebraically closed valued fields with value group `ℝ_{>0}` (§6.3), and the transfer of finite
-p-bases of bounded distortion to ultraproducts (§6.5(c)). Not stated: the compactness of sets of
-norm profiles (README §4.3). It quantifies over classes of structures and their ultraproducts, and
-the pins lack its carriers: the reduced product of a family of seminormed algebras over a
-seminormed ring of scalars (Mathlib's `lp` asks normed factors), with the operators it induces, and
-the words of README Layer 4. The pinned libraries put no `Field` instance on the quotient ring,
+(§3.4), the compactness of the set of norm profiles of all structures (§§4.3–4.4), countable
+saturation for norm conditions (§5.3), centre-nested and spherical completeness along countably
+incomplete filters (§5.5), algebraic closedness (§6.1), and spherically complete algebraically
+closed valued fields with value group `ℝ_{>0}` (§6.3), and the transfer of finite p-bases of
+bounded distortion to ultraproducts (§6.5(c)). Not stated: the compactness theorem of README §4.3
+for an arbitrary class of structures closed under ultraproducts up to profile. Its hypothesis
+quantifies over the ultraproducts of members of the class, and the pins lack that carrier: the
+reduced product of a family of seminormed algebras over a seminormed ring of scalars (Mathlib's
+`lp` asks normed factors), with the operators it induces. Its case of all structures mentions no
+reduced product and is stated. The pinned libraries put no `Field` instance on the quotient ring,
 whose being a field is a theorem (§3.4); where Tau Ceti's p-basis predicate `TauCeti.IsPBasis`
 needs one, the statement asserts `IsField` and uses Mathlib's `IsField.toField`, which keeps the
 ring structure. The other targets of the README, with their API and Checks, are specified there
@@ -173,6 +176,43 @@ theorem nontrivial_normMulClass_isUnit_ultraproduct {K : ι → Type*}
     Nontrivial (lp K ∞ ⧸ nullIdeal K (U : Filter ι)) ∧
       NormMulClass (lp K ∞ ⧸ nullIdeal K (U : Filter ι)) ∧
       ∀ x : lp K ∞ ⧸ nullIdeal K (U : Filter ι), x ≠ 0 → IsUnit x := by
+  sorry
+
+/-! ## Layer 4: Compactness of norm profiles -/
+
+/-- The words of README §4.1 over the ring of scalars `k`, with operator symbols indexed by `S` and
+letters indexed by `J`: the terms built from the letters, the constants `0` and `1`, sums,
+products, multiplication by a scalar and the operators. -/
+inductive Word (k S J : Type u) : Type u
+  | letter (j : J)
+  | zero
+  | one
+  | add (v w : Word k S J)
+  | mul (v w : Word k S J)
+  | smul (c : k) (w : Word k S J)
+  | op (s : S) (w : Word k S J)
+
+/-- The value `w(a)` of a word `w` in a `k`-algebra `A` with `k`-linear operators `φ s` and
+elements `a j` (README §4.1), by recursion on the word. -/
+def Word.eval {k S J : Type u} {A : Type*} [CommSemiring k] [Semiring A] [Algebra k A]
+    (φ : S → A →ₗ[k] A) (a : J → A) : Word k S J → A
+  | .letter j => a j
+  | .zero => 0
+  | .one => 1
+  | .add v w => v.eval φ a + w.eval φ a
+  | .mul v w => v.eval φ a * w.eval φ a
+  | .smul c w => c • w.eval φ a
+  | .op s w => φ s (w.eval φ a)
+
+/-- **Compactness of norm profiles** (README §§4.3–4.4, for the class of all structures). Let `k`
+be a seminormed commutative ring with `‖1‖ ≤ 1`. A structure is a seminormed `k`-algebra `A` with
+`‖1‖ ≤ 1`, in the universe of `k`, `S` and `J`, with `k`-linear operators `φ s` satisfying
+`‖φ s x‖ ≤ ‖x‖` and elements `a j` of norm at most `1`. The profiles `w ↦ ‖w(a)‖` of all
+structures form a compact set of real functions on the words, in the product topology. -/
+theorem isCompact_setOf_profile (k S J : Type u) [SeminormedCommRing k] (hk : ‖(1 : k)‖ ≤ 1) :
+    IsCompact {p : Word k S J → ℝ | ∃ (A : Type u) (_ : SeminormedRing A) (_ : Algebra k A)
+      (_ : IsBoundedSMul k A) (φ : S → A →ₗ[k] A) (a : J → A), ‖(1 : A)‖ ≤ 1 ∧
+      (∀ s x, ‖φ s x‖ ≤ ‖x‖) ∧ (∀ j, ‖a j‖ ≤ 1) ∧ ∀ w, p w = ‖w.eval φ a‖} := by
   sorry
 
 /-! ## Layer 5: Countably incomplete filters -/

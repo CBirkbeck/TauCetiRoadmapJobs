@@ -39,11 +39,11 @@ The headline theorems are these.
   valued field, trivially valued or not, embeds isometrically in such a field.
 
 LengthSpacesAndPointedLimitsDictionary supplies ultralimits of pointed pseudometric spaces, of
-which the metric ultraproduct is the case `(E_i, 0)`. Tau Ceti supplies bounded products of normed
-rings, their `c₀` ideals, normed quotient rings and spherically complete spaces. CStarClassification
-treats the C*-algebra sequence algebras, the C*-cases along `ℕ`. DerivedDeRhamCohomology and
-PadicDifferentialEquationsAndRigidCohomology supply p-bases and valuation p-bases, which the last
-layer carries to ultraproducts.
+which the metric ultraproduct is the case `(E_i, 0)`. Mathlib supplies bounded products of normed
+groups and rings; Tau Ceti their `c₀` ideals, normed quotient rings and spherically complete
+spaces. CStarClassification treats the C*-algebra sequence algebras, the C*-cases along `ℕ`.
+DerivedDeRhamCohomology and PadicDifferentialEquationsAndRigidCohomology supply p-bases and
+valuation p-bases, which the last layer carries to ultraproducts.
 
 ## How to read the build
 
@@ -109,8 +109,9 @@ complete extensions, polynomial norms and p-bases.
   `B̄(q_n, 2^(−n))` about the truncations `q_n` of the binary expansion of `√2` decrease and have no
   rational common point; its ultrapower along a countably incomplete ultrafilter is (§5.5).
 - **Valued fields.** A valued field is a normed field whose norm is ultrametric (Mathlib
-  `IsUltrametricDist`), that is, a field with a nonarchimedean absolute value of rank one. Its value
-  group is `|K^×| = {‖x‖ : x ≠ 0} ⊆ ℝ_{>0}`; it is nontrivially valued if `|K^×| ≠ {1}`.
+  `IsUltrametricDist`), that is, a field with a nonarchimedean absolute value of rank at most one,
+  the trivial absolute value included. Its value group is `|K^×| = {‖x‖ : x ≠ 0} ⊆ ℝ_{>0}`; it is
+  nontrivially valued if `|K^×| ≠ {1}`.
 - **p-bases.** For a field `K` of characteristic `p`, a family `x = (x_1, …, x_r)` is a p-basis if
   the monomials `x^e = x_1^(e_1) ⋯ x_r^(e_r)`, `0 ≤ e_j < p`, form a basis of `K` over its subfield
   `K^p` (DerivedDeRhamCohomology §0.23). `λ_e(y) ∈ K^p` denotes the coordinate of `y` at `x^e`.
@@ -118,12 +119,12 @@ complete extensions, polynomial norms and p-bases.
   where the ring of scalars, the index sets of letters and operators, and the algebras live in one
   universe.
 - **Formal statements.** `Suggested.lean` states the headline theorems of §§1.2, 1.4, 2.6, 3.4,
-  5.3, 5.5, 6.1, 6.3 and 6.5(c) for normed factors. There `ℓ∞(E)` is Mathlib's `lp E ∞`; the
-  null families are its closed subgroup `nullAddSubgroup E F` and, for normed rings, its closed
-  two-sided ideal `nullIdeal B F`; and the reduced product is the quotient by them, with
-  Mathlib's quotient norm and Tau Ceti's quotient ring structure
-  (`TwoSidedIdeal.Quotient.normedRing`). The factors there are normed at every index, as
-  Mathlib's `lp` requires, and unital factors have identities of bounded norm, the standing
+  5.3, 5.5, 6.1, 6.3 and 6.5(c) for normed factors, and that of §§4.3–4.4 for the class of all
+  structures. There `ℓ∞(E)` is Mathlib's `lp E ∞`; the null families are its closed subgroup
+  `nullAddSubgroup E F` and, for normed rings, its closed two-sided ideal `nullIdeal B F`; and the
+  reduced product is the quotient by them, with Mathlib's quotient norm and Tau Ceti's quotient
+  ring structure (`TwoSidedIdeal.Quotient.normedRing`). The factors there are normed at every
+  index, as Mathlib's `lp` requires, and unital factors have identities of bounded norm, the standing
   hypothesis above. Mathlib's ring structure on `lp B ∞` (`lp.inftyRing`) asks `‖1‖ = 1` at every
   index, which normed division rings have; `inftyRingOfMemℓp B h1` is the ring structure of
   `lp B ∞` with the family of identities as identity under the bound alone (§2.1), and with it
@@ -133,10 +134,12 @@ complete extensions, polynomial norms and p-bases.
   to a member of `U` (§1.3). The pinned libraries put no field structure on the quotient ring,
   its being a field being the theorem of §3.4; where Tau Ceti's p-basis predicate
   `TauCeti.IsPBasis` needs one (§6.5(c)), the statement asserts `IsField` and takes the field
-  structure of Mathlib's `IsField.toField`. The compactness theorem of §4.3 has no formal
-  statement: it quantifies over classes of structures and their ultraproducts, and the pins have
-  neither the reduced product of a family of seminormed algebras over a seminormed ring of scalars,
-  which Mathlib's `lp` does not cover, with the operators it induces, nor the words of Layer 4. The
+  structure of Mathlib's `IsField.toField`. The compactness theorem of §4.3 for an arbitrary class
+  closed under ultraproducts up to profile has no formal statement: its hypothesis quantifies over
+  the ultraproducts of members of the class, and the pins lack the reduced product of a family of
+  seminormed algebras over a seminormed ring of scalars, which Mathlib's `lp` does not cover, with
+  the operators it induces. Its case of all structures (§4.4) mentions no reduced product: it is
+  stated with the words of §4.1 as the inductive type `Word k S J` and their values `Word.eval`. The
   other sections are specified here only.
 - **Sources.** HEI80 is Heinrich, DAW07 Daws, GLG22 García-Lirola–Grelier, MIH26 Mihara, HL22
   Hils–Ludwig, FHS10 Farah–Hart–Sherman and BBHU08 Ben Yaacov–Berenstein–Henson–Usvyatsov, with
@@ -162,10 +165,10 @@ DAW07, §1.1, for Banach spaces along ultrafilters; MIH26, Proposition 2.7(1), p
 nonarchimedean Banach spaces). Route: subadditivity is `limsup_add_le` for bounded real families;
 the Lipschitz bound follows from subadditivity and `p_F ≤ ‖·‖_∞`, and a Lipschitz function has a
 closed zero set. For normed factors `ℓ∞(E)` is Mathlib's `lp E ∞`, the null families form its
-subgroup `nullAddSubgroup E F`, and their closedness is Tau Ceti's `lp.isClosed_setOf_tendsto_norm`,
-which holds along every filter. The name lives in this roadmap's namespace: Mathlib's root namespace
-has a declaration of the same name for another object, the subgroup of the elements of norm `0` of
-one seminormed group.
+subgroup `nullAddSubgroup E F`, and their closedness, the instance `isClosed_nullAddSubgroup`, is
+Tau Ceti's `lp.isClosed_setOf_tendsto_norm`, which holds along every filter. The name lives in this
+roadmap's namespace: Mathlib's root namespace has a declaration of the same name for another
+object, the subgroup of the elements of norm `0` of one seminormed group.
 OAI26lib defines the limsup seminorm along every filter on the bounded families of ultrametric
 power-multiplicative algebras over a normed field, in
 NumberTheory/RankCircuits/Virtual/Profiles.lean (Bundle.yard).
@@ -357,9 +360,9 @@ Prove:
   `‖q_i(y)‖ = ‖y‖` and every bounded family of the quotients lifts to a bounded family with the
   same norms.
 
-*Needs:* §§1.2 and 1.3; Mathlib `Filter.limsup_top_eq_ciSup`, `lp`, `SeparationQuotient`,
-`LinearIsometryEquiv`, `Ultrafilter.eq_pure_of_finite`; Tau Ceti `lp.c0Ideal`,
-`lp.norm_mk_c0Ideal`.
+*Needs:* §§1.2 and 1.3, and §2.1 for the clauses on rings; Mathlib `Filter.limsup_top_eq_ciSup`,
+`lp`, `SeparationQuotient`, `LinearIsometryEquiv`, `Ultrafilter.eq_pure_of_finite`; Tau Ceti
+`lp.c0Ideal`, `lp.norm_mk_c0Ideal`.
 
 **Checks.**
 
@@ -386,8 +389,8 @@ Prove:
 1.1 uses Mathlib's filters, `limsup` and group seminorms, and Tau Ceti's closedness of the null
 families in `lp E ∞`. 1.2 uses 1.1 and Mathlib's quotient norms. 1.3 uses 1.1 and 1.2. 1.4 uses
 1.2, 1.3, Mathlib's criterion by controlled sequences and, for a Check, 1.6. 1.5 uses 1.1, 1.2
-and 1.3. 1.6 uses 1.2, 1.3,
-Mathlib's `lp` and separation quotient, and Tau Ceti's `c₀` ideal.
+and 1.3. 1.6 uses 1.2, 1.3, 2.1 for its clauses on rings, Mathlib's `lp` and separation
+quotient, and Tau Ceti's `c₀` ideal.
 
 ## Layer 2: Rings, modules, algebras and bounded maps
 
@@ -412,7 +415,8 @@ Analysis/Nonarchimedean/Ultraproduct/Basic.lean (boundedSubring, the instance No
 Ultraproduct).
 
 For normed rings `B_i`, `ℓ∞(B)` is Mathlib's non-unital normed ring `lp B ∞` and the null families
-form its closed two-sided ideal `nullIdeal B F`; the reduced product is the quotient ring
+form its two-sided ideal `nullIdeal B F`, closed by the instance `isClosed_nullIdeal` (Tau Ceti
+`lp.isClosed_setOf_tendsto_norm`); the reduced product is the quotient ring
 `lp B ∞ ⧸ nullIdeal B F`. When the identities have bounded norm, `sup_i ‖1_{B_i}‖ < ∞` (in
 Mathlib's terms `h1 : Memℓp (1 : ∀ i, B i) ∞`), `inftyRingOfMemℓp B h1` is the ring structure of
 `lp B ∞` whose identity is the family of identities, and with it the quotient is a ring with unit
@@ -429,7 +433,7 @@ The API:
 *Needs:* §§1.2 and 1.5; Mathlib `NonUnitalNormedRing`, `NormedRing`, `limsup_mul_le`, `lp`,
 `Memℓp`, `Memℓp.infty_mul`, `Subring`, `TwoSidedIdeal`; Tau Ceti
 `TwoSidedIdeal.Quotient.nonUnitalNormedRing`, `TwoSidedIdeal.Quotient.normedRing`,
-`TwoSidedIdeal.Quotient.ring`.
+`TwoSidedIdeal.Quotient.ring`, `lp.isClosed_setOf_tendsto_norm`.
 
 **Checks.**
 
@@ -651,9 +655,10 @@ rescaled norms `c_n|·|`; `ℤ × ℝ` with the seminorm of the second coordinat
 
 ### Dependencies
 
-2.1 uses 1.2, 1.5 and Tau Ceti's quotient rings. 2.2 uses 1.4, 1.5, 2.1 and Tau Ceti's quotient
-algebras. 2.3 uses 1.5 and 2.2. 2.4 uses 1.2, 2.1 and 2.3. 2.5 uses 1.5, 2.1, 2.2 and, for
-C*-algebras, Tau Ceti's quotient C*-algebras. 2.6 uses 1.3 and 2.1.
+2.1 uses 1.2, 1.5, Tau Ceti's quotient rings and Tau Ceti's closedness of the null families. 2.2
+uses 1.4, 1.5, 2.1 and Tau Ceti's quotient algebras. 2.3 uses 1.5 and 2.2. 2.4 uses 1.2, 2.1 and
+2.3. 2.5 uses 1.5, 2.1, 2.2 and, for C*-algebras, Tau Ceti's quotient C*-algebras. 2.6 uses 1.3
+and 2.1.
 
 ## Layer 3: Ultraproducts
 
@@ -716,7 +721,7 @@ the map induced into `∏_U ℝ` followed by `[r] ↦ lim_U r_i`, which is an is
   Analysis/Nonarchimedean/Ultraproduct/Basic.lean (the instance NormMulClass of Ultraproduct).
 - *The parallelogram law* `‖x + y‖² + ‖x − y‖² = 2‖x‖² + 2‖y‖²` passes.
 
-*Needs:* §§1.5 and 3.1, and §2.5 for a Check; Mathlib `NormMulClass`.
+*Needs:* §§1.5, 2.1 and 3.1, and §2.5 for a Check; Mathlib `NormMulClass`.
 
 **Checks.**
 
@@ -808,7 +813,7 @@ valued fields.) Route: if every set `{i : ‖x_i‖ > n}` were in `U`, so would 
 intersection; and the sets `{i : |‖x_i‖ − ‖[x]‖| < 1/k}` of `U` have their intersection in `U`
 (Mathlib `Filter.countable_iInter_mem`).
 
-*Needs:* §§1.3 and 3.1; Mathlib `CountableInterFilter`, `Filter.countable_iInter_mem`,
+*Needs:* §§1.3, 2.1 and 3.1; Mathlib `CountableInterFilter`, `Filter.countable_iInter_mem`,
 `Filter.Product`.
 
 **Checks.**
@@ -889,10 +894,10 @@ the primes; the hyperreals as the algebraic ultrapower of `ℝ`; `ℚ` with the 
 
 ### Dependencies
 
-3.1 uses 1.2 and 1.3, and 1.6 for a Check. 3.2 uses 1.5 and 3.1, and 2.5 for a Check. 3.3 uses
-1.4, 2.2 and 3.2, and 2.4 and 2.5 for Checks. 3.4 uses 1.3, 2.4, 2.5, 2.6, 3.1 and 3.2. 3.5 uses
-1.3 and 3.1. 3.6 uses 1.3, 2.1, 3.1, 3.4 and 3.5, and ArcTopologyAndDescent §3.6 for a Check.
-3.7 uses 1.2, 2.4, 3.1 and LengthSpacesAndPointedLimitsDictionary §1.7.
+3.1 uses 1.2 and 1.3, and 1.6 for a Check. 3.2 uses 1.5, 2.1 and 3.1, and 2.5 for a Check. 3.3
+uses 1.4, 2.2 and 3.2, and 2.4 and 2.5 for Checks. 3.4 uses 1.3, 2.4, 2.5, 2.6, 3.1 and 3.2. 3.5
+uses 1.3, 2.1 and 3.1. 3.6 uses 1.3, 2.1, 3.1, 3.4 and 3.5, and ArcTopologyAndDescent §3.6 for a
+Check. 3.7 uses 1.2, 2.4, 3.1 and LengthSpacesAndPointedLimitsDictionary §1.7.
 
 ## Layer 4: Compactness of norm profiles
 
@@ -912,7 +917,9 @@ map is at most `1` (`ContinuousLinearMap.opNorm_le_bound`, `ContinuousLinearMap.
 other rings of scalars Mathlib's continuous linear maps carry no operator norm. The *words* are the
 terms built from
 letters `a_j`, the constants `0` and `1`, sums, products, multiplication by scalars `c ∈ k` and the
-operators `φ_s`; `w(a)` is the value of `w` in a structure. Define the bound `b(w)` by
+operators `φ_s`; `w(a)` is the value of `w` in a structure. Formally the words form the inductive
+type `Word k S J`, and `w(a)` is `Word.eval φ a w`, defined by recursion on `w`. Define the bound
+`b(w)` by
 `b(a_j) = b(1) = 1`, `b(0) = 0`, `b(w + w′) = b(w) + b(w′)`, `b(ww′) = b(w)b(w′)`,
 `b(c·w) = ‖c‖b(w)` and `b(φ_s(w)) = b(w)`. Prove that `‖w(a)‖ ≤ b(w)`, so that the *profile*
 `π(A, φ, a) = (‖w(a)‖)_w` lies in `P = ∏_w [0, b(w)]`, which is compact (Mathlib
@@ -961,7 +968,9 @@ limit along `U` in `P` of the profiles of the factors.
 Let `𝒞` be a class of structures. Say that `𝒞` is *closed under ultraproducts up to profile* if for
 every index set, ultrafilter and family of members of `𝒞`, some member of `𝒞` has the profile of the
 ultraproduct. Prove that then the set `π(𝒞)` of profiles of members of `𝒞` is closed in `P`, hence
-compact. Route: let `p ∈ P` and `𝒱` an ultrafilter on `P` converging to `p` with `π(𝒞) ∈ 𝒱` (Mathlib
+compact, and that it contains the limit along every ultrafilter of the profiles of every family of
+members of `𝒞`: by §4.2 that limit is the profile of their ultraproduct, which some member of `𝒞`
+has. Route: let `p ∈ P` and `𝒱` an ultrafilter on `P` converging to `p` with `π(𝒞) ∈ 𝒱` (Mathlib
 `isClosed_iff_ultrafilter`). Index a family of members of `𝒞` by `π(𝒞)` itself, one member with each
 profile, and restrict `𝒱` to `π(𝒞)`; by §4.2 the profile of the ultraproduct is `p`.
 
@@ -994,6 +1003,11 @@ the following are closed under ultraproducts: those with multiplicative norm, an
 `Z ⊆ P`, those whose profile lies in `Z`. Intersections of classes closed under ultraproducts are
 closed under ultraproducts, and §4.3 applies to all of them. No printed source among the References
 states these closure properties for classes of structures.
+
+For the class of all structures, `isCompact_setOf_profile` states the compactness of §4.3: the
+profiles of all structures form a compact set of real functions on the words, in the product
+topology. The bound `b` and the space `P` of §4.1 do not enter its statement, and its structures
+live in the universe of `k`, `S` and `J` (Conventions).
 
 *Needs:* §§1.4, 2.5, 3.2, 4.2 and 4.3.
 
@@ -1531,9 +1545,10 @@ It leaves to named roadmaps, by section:
   spaces), LocallyAnalyticDistributions §0.2 (the nonarchimedean Hahn–Banach theorem) and
   EnhancedDerivedSheaves §E1.7 (finite freeness of saturated lattices, for
   `TauCeti.SphericallyCompleteSpace`).
-- *Bounded products and quotient rings in Tau Ceti.* The bounded product `lp B ∞` of normed rings,
-  its `c₀` ideal along the cofinite filter with closedness and the `limsup` formula for the
-  quotient norm (`lp.c0Ideal`, `lp.isClosed_c0Ideal`, `lp.norm_mk_c0Ideal`), the closedness of the
+- *Bounded products and quotient rings in Tau Ceti.* The bounded product `lp B ∞` of normed rings
+  is Mathlib's (`lp`, with the ring structure `lp.inftyRing` when `‖1‖ = 1` at every index). Its
+  `c₀` ideal along the cofinite filter with closedness and the `limsup` formula for the quotient
+  norm (`lp.c0Ideal`, `lp.isClosed_c0Ideal`, `lp.norm_mk_c0Ideal`), the closedness of the
   null families along any filter (`lp.isClosed_setOf_tendsto_norm`), and the normed quotient rings,
   algebras and C*-algebras of a seminormed ring by a two-sided ideal
   (`TwoSidedIdeal.Quotient.nonUnitalNormedRing`, `TwoSidedIdeal.Quotient.normedRing`,
