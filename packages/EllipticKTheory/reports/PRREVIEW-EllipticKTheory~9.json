@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticKTheory~9",
+  "head": "ef89d56ca2ca085804295331b50bf406d6699b87",
+  "pr": 7211,
+  "folder": "EllipticKTheory",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 1 changed lines since 1580e81: the only change in the folder is core = true in metadata.toml, equal to main; README and Suggested.lean unchanged. Re-resolved the citations of KTheoryFiniteLocalFields 3.0a-3.0b, NormResidueIsomorphism 7.3-7.4 and SchemeKTheoryOperations 2.7, 4.5, 6.8, 6.9 at this head, since those suppliers changed in the pull request; all still state what is used. Fingerprint record: 12 Layer 5 units editorial, confirmed against main. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only. Seeded sample lies in untouched text and was not re-checked. Carried: C01 (three supplier gaps inherited from main), N01 (five undeclared code-font names).",
+  "text": "ee8aa83f17f6d2ff",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ef89d56ca2ca085804295331b50bf406d6699b87",
+   "head": "5e38a36424d65edf18db6345c6ad8dbdb2028baf",
+   "findings": 1,
+   "lines": 39,
+   "folders": [
+    "EllipticKTheory"
+   ],
+   "corrections": true,
+   "onto": "1e86af315d9b584fc3c61ccfdffb2cd76deda3cf"
+  }
+ }
+}

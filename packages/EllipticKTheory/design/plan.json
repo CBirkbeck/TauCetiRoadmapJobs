@@ -1,12 +1,6 @@
 {
   "gaps": [
     {
-      "slug": "field-motivic-comparisons",
-      "supplier": "MotivesAndAlgebraicCycles",
-      "section": "§§4.4, 4.7–4.8",
-      "needs": "On the imported Bloch complexes for every field, identify weight one with the supplied Suslin–Tate units complex and prove filtered-subfield compatibility of the diagonal and characteristic-p logarithmic comparisons."
-    },
-    {
       "slug": "motivic-k-comparisons",
       "supplier": "SchemeKTheoryOperations",
       "section": "§§4.5, 6.9",
