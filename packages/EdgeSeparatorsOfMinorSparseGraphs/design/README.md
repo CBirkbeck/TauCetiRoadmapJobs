@@ -23,7 +23,7 @@ Layers 1–3 give minor-sparsity and its two sources, Layers 4–5 balanced sepa
 
 ## How to read the build
 
-Layer 1 defines minor-sparsity through connected families of vertex sets, proves the minor form and the closure properties, and computes examples. Layers 2 and 3 produce minor-sparse classes: an excluded complete minor, and a bound on the genus of a rotation system. Layer 4 sets up weights, flaps, balanced vertex and edge separators and separations, and the passages between them. Layer 5 proves the separator theorem of Alon, Seymour and Thomas through havens. Layer 6 owns tree decompositions as far as Layer 7 needs them. Layer 7 gives edge separators at bounded degree: one bound by passing from vertex separators, and the sharper bound of Joret, Lochet and Seweryn through the treewidth of line graphs. Layers 8 and 9 merge the parts of a partition round by round and prove the partition theorem. Layer 10 iterates separators into a division into small pieces.
+Layer 1 defines minor-sparsity through connected families of vertex sets, proves the minor form and the closure properties, and computes examples. Layers 2 and 3 produce minor-sparse classes: an excluded complete minor, and a bound on the genus of a rotation system. Layer 3 rests on deleting and contracting an edge of a combinatorial map, stated in its last section, 3.5, which is read first. Layer 4 sets up weights, flaps, balanced vertex and edge separators and separations, and the passages between them. Layer 5 proves the separator theorem of Alon, Seymour and Thomas through havens. Layer 6 owns tree decompositions as far as Layer 7 needs them. Layer 7 gives edge separators at bounded degree: one bound by passing from vertex separators, and the sharper bound of Joret, Lochet and Seweryn through the treewidth of line graphs. Layers 8 and 9 merge the parts of a partition round by round and prove the partition theorem. Layer 10 iterates separators into a division into small pieces.
 
 Layers 8–9 use only Layer 1, apart from the examples of 9.3, which use 2.1 and 3.4. Layer 10 uses only 4.1, apart from the instances of 10.3. So once Layer 1 stands, Layers 8–9 can be built alongside Layers 2–7.
 
@@ -114,7 +114,7 @@ Prove:
   - The simplification of `Graph.ofSimpleGraph H` is isomorphic to H (`Graph.toSimpleGraphOfSimpleGraphIso`).
 - *Complete minors.* G has a K_t minor iff some connected family with t members has a complete quotient graph.
 
-Locator: written here. The minor form is the classical definition; compare the K_t-models of [JLS] §2 (p. 4).
+Locator: written here. The minor form is the classical definition; compare the K_t-models of [JLS] §2 (pp. 3–4).
 
 *Needs:* 1.1; LaplacianSpectraAndSpanningTrees §11.3 (`MinorModel`, `IsMinor`, `IsMinor.of_injective`, `IsMinor.trans`); Mathlib `Graph.toSimpleGraphOfSimpleGraphIso`, `completeGraph`.
 
@@ -247,7 +247,7 @@ Locator: [AKS] Theorem 1 (p. 1), Lemma 2 (pp. 1–2), and the proof of Theorem 1
 **Checks.**
 
 - *The consequence's arithmetic.* For t = 3, 4, 5, 10, 100 and 10⁵, d = ⌈20t√(ln t)⌉ satisfies d ≤ t⁴ and d/(10√(ln d)) ≥ t. At t = 3, d = 63 and the ratio is 3.095.
-- *Comparison with 2.1.* At t = 10, 2.1 gives 2⁷ = 128 and this section gives ⌈200√(ln 10)⌉ = 304. For small t the exponential bound is better, which is why this section is stated for t ≥ t₀ only.
+- *Comparison with 2.1.* At t = 10, 2.1 gives 2⁷ = 128 and this section gives ⌈200√(ln 10)⌉ = 304. For small t the exponential bound is better. The restriction t ≥ t₀ comes from [AKS] Theorem 1, which holds only for d ≥ d₀.
 
 ### Examples
 
@@ -259,7 +259,7 @@ Trees against cycles at t = 3; complete graphs, which meet neither bound; the ar
 
 ## Layer 3: Rotation genus
 
-The genus of a graph is defined combinatorially, by rotation systems on its darts read as PlanarMaps combinatorial maps. This layer proves Euler's edge bound and closure under minors, and so places graphs of bounded rotation genus among the minor-sparse multigraphs. Drawings in surfaces are not used. Closure under minors rests on deleting and contracting an edge of a combinatorial map, which 3.5 states for maps of any genus.
+The genus of a graph is defined combinatorially, by rotation systems on its darts read as PlanarMaps combinatorial maps. This layer proves Euler's edge bound and closure under minors, and so places graphs of bounded rotation genus among the minor-sparse multigraphs. Drawings in surfaces are not used. Closure under minors rests on deleting and contracting an edge of a combinatorial map, which 3.5 states for maps of any genus. Section 3.5 is read first: 3.1 and 3.3 rest on it, and it rests on no other section of this layer.
 
 ### 3.1 Rotation systems and rotation genus
 
@@ -461,7 +461,7 @@ Prove:
   - The heavy flap at the new vertex, if any, is a proper subset of the old one, so the walk stops.
   - For a forest, ∅ or a single vertex is a balanced vertex separator.
 
-Locator: flaps as in [AST] §1 (p. 2). The centroid is the choice of node in the proof of [JLS] Theorem 1 (p. 8).
+Locator: flaps as in [AST] §1. The centroid is the choice of node in the proof of [JLS] Theorem 1 (p. 8).
 
 *Needs:* GraphConnectivityAndFlows §§1.1 and 1.2 (components, `Graph.componentCount`, deletion of edges); Mathlib `Graph.deleteVerts`, `Graph.deleteEdges`, `SimpleGraph.IsTree`; Tau Ceti `Graph.toSimpleGraphDeleteVertsIso`, `Graph.toSimpleGraph_reachable_iff`.
 
@@ -483,7 +483,7 @@ Prove:
   - Take a single flap of weight at least W/3 if there is one. Otherwise add flaps until their total reaches W/3.
   - Conversely, if a separation (A, B) has w(A ∖ B), w(B ∖ A) ≤ 2W/3, every (A ∩ B)-flap weighs at most 2W/3.
 
-Locator: (c) is the remark after [AST] Theorem 1.2 (p. 2). (a) and (b) are written here; compare the introduction of [JLS] (p. 1).
+Locator: (c) is the remark after [AST] Theorem 1.2. (a) and (b) are written here; compare the introduction of [JLS] (p. 1).
 
 *Needs:* 4.1; Tau Ceti `Graph.nonloopIncidenceCount`.
 
@@ -500,7 +500,7 @@ Locator: (c) is the remark after [AST] Theorem 1.2 (p. 2). (a) and (b) are writt
 Prove:
 
 - *Stars.* Let n ≥ 2 and take the uniform weight. The centre of the star K_(1,n−1) is a balanced vertex separator. The least balanced edge separator has ⌈n/2⌉ edges, since the component of the centre keeps every leaf whose edge stays. So an edge separator has no bound in terms of vertex separators alone, without a bound on degrees.
-- *Isoperimetric bound.* Let H be a simple graph on n ≥ 2 vertices and F a balanced edge separator for the uniform weight. Then h(H) ≤ 3|F|/n, where h is the isoperimetric constant `SimpleGraph.isoperimetricConstant` of ExpanderGraphs §1.1.
+- *Isoperimetric bound.* Let H be a simple graph on n ≥ 2 vertices and F a balanced edge separator for the uniform weight. Then i(H) ≤ 3|F|/n, where i(H) is the isoperimetric constant `SimpleGraph.isoperimetricConstant` H of ExpanderGraphs §1.1. ExpanderGraphs writes it h(H); here h counts the vertices of an excluded complete minor.
   - The components of H − F have at most n/2 vertices.
   - A union S of them, or its complement, has between n/3 and n/2 vertices.
   - Its edge boundary lies in F, and `SimpleGraph.isoperimetricConstant_le` applies.
@@ -511,8 +511,8 @@ Locator: the star is in the introduction of [JLS] (p. 1). The isoperimetric boun
 
 **Checks.**
 
-- *K_(1,3).* The least balanced edge separator has ⌈4/2⌉ = 2 edges. h(K_(1,3)) = 1 ≤ 3·2/4.
-- *K₄.* The least balanced edge separator has 4 edges, splitting the vertices two and two. h(K₄) = 2 ≤ 3·4/4.
+- *K_(1,3).* The least balanced edge separator has ⌈4/2⌉ = 2 edges. i(K_(1,3)) = 1 ≤ 3·2/4.
+- *K₄.* The least balanced edge separator has 4 edges, splitting the vertices two and two. i(K₄) = 2 ≤ 3·4/4.
 
 ### Examples
 
@@ -540,7 +540,7 @@ Route: for k = 1, a vertex of A₁ or Z = ∅ works. For k ≥ 2, stack k − 1 
 - If d(u) ≤ r for some u in the copy of A_k in the last copy, a shortest path (`SimpleGraph.exists_walk_of_edist_eq_coe`) projects to a connected set of at most r vertices meeting every A_i.
 - Otherwise d > r on that copy, unreachable vertices included. The layers {d = j} for 1 ≤ j ≤ ⌈r⌉ are disjoint, so one of them has at most (k − 1)n/r vertices, and every path from the first copy of A₁ to the last copy of A_k meets it. Its projection Z meets every path that a Z-flap meeting all the A_i would provide.
 
-Locator: [AST] Lemma 2.1 (p. 3) and its proof (p. 3), where the connected set is a tree.
+Locator: [AST] Lemma 2.1 and its proof, where the connected set is a tree.
 
 *Needs:* 4.1; Mathlib `SimpleGraph.edist`, `SimpleGraph.edist_eq_top_of_not_reachable`, `SimpleGraph.exists_walk_of_edist_eq_coe`, `SimpleGraph.Walk`.
 
@@ -581,7 +581,7 @@ The orders fit: |X| ≤ k√(hn), and |T| ≤ √(hn) or |Z| ≤ (k − 1)n/√(
 
 Either way minimality is contradicted, so |𝒞| = h.
 
-Locator: [AST] Theorem 1.5 (p. 2) and its proof (§3, pp. 3–4).
+Locator: [AST] Theorem 1.5 and its proof in §3.
 
 *Needs:* 1.2, 5.1.
 
@@ -608,7 +608,7 @@ Route:
 
 Flaps and minors are read in G^s (4.1), which gives the multigraph form.
 
-Locator: [AST] Proposition 1.3 and Theorem 1.2 (pp. 1–2), with the reduction to havens (p. 2).
+Locator: [AST] Proposition 1.3 and Theorem 1.2, with the reduction to havens in §1.
 
 *Needs:* 1.2, 4.1, 4.2, 5.2; LaplacianSpectraAndSpanningTrees §11.3 (`IsMinor.of_injective`, `IsMinor.trans`).
 
@@ -733,14 +733,14 @@ Prove: let h ≥ 1, and let G be a multigraph on n vertices with degrees at most
 
 Route: 5.3(a) gives a vertex separator, and 4.2(a) passes to edges.
 
-Locator: written here, from [AST] Proposition 1.3 (p. 2).
+Locator: written here, from [AST] Proposition 1.3.
 
 *Needs:* 4.2, 5.3.
 
 **Checks.**
 
 - *h = 2.* Every edge is a loop, so F = ∅ works: the components are single vertices of weight at most W/2.
-- *The factor Δ.* The star K_(1,n−1) has no K₃ minor and Δ = n − 1. Its least balanced edge separator has ⌈n/2⌉ edges (4.3), while its least vertex separator has one vertex. The bound (n − 1)·3^(3/2)·n^(1/2) covers it.
+- *The factor Δ.* The star K_(1,n−1) has no K₃ minor and Δ = n − 1. Under the uniform weight its least balanced edge separator has ⌈n/2⌉ edges (4.3), while its least balanced vertex separator has one vertex. The bound (n − 1)·3^(3/2)·n^(1/2) covers it.
 
 ### 7.2 An edge form of the connecting lemma
 
@@ -804,6 +804,7 @@ Prove: let t ≥ 3, and let G be a simple graph on n vertices without a K_t mino
 
 Route:
 
+- If m = 0, F = ∅ works: every component is a single vertex, of weight at most W/2. Otherwise Δ ≥ 1 too, since a vertex with an edge has degree at least 1, and 7.3 applies.
 - Take the tree decomposition of the line graph from 7.3(c).
 - The edges at a vertex x form a clique of the line graph, so they lie in a bag B_(u(x)) by 6.1(i).
 - The anchored centroid of 6.2 gives a node v. Put F = B_v.
@@ -818,7 +819,7 @@ Locator: [JLS] Theorem 1 (p. 2) and its proof (p. 8).
 **Checks.**
 
 - *t = 3: forests.* The bound is 2Δ. The weighted centroid (4.1) with its at most Δ edges already gives Δ.
-- *The reading of the formula.* Δ lies outside the square root. On the star K_(1,100), with the uniform weight, every balanced edge separator has ⌈101/2⌉ = 51 edges (4.3). The bound 2⌊√0 + 100⌋ = 200 covers it. Reading Δ under the root would give 2⌊√100⌋ = 20, which is false.
+- *The reading of the formula.* Δ lies outside the square root. On the star K_(1,100), with the uniform weight, every balanced edge separator has at least ⌈101/2⌉ = 51 edges (4.3). The bound 2⌊√0 + 100⌋ = 200 covers it. Reading Δ under the root would give 2⌊√100⌋ = 20, which is false.
 
 ### 7.5 Rotation genus, planar forms and the isoperimetric constant
 
@@ -828,7 +829,7 @@ Prove, with h = 5 + ⌊√(12g)⌋:
 - *(b) Edge separators.* If moreover its degrees are at most Δ and w(v) ≤ W/2 for every vertex, it has a balanced edge separator of at most Δ·h^(3/2)·n^(1/2) edges (7.1).
 - *(c) Simple graphs.* A simple graph satisfying (b) also has one of at most (h − 1)⌊√((h − 3)·3(n + 2g)·Δ) + Δ⌋ edges, by 7.4 with m ≤ 3(n + 2g) (3.2).
 - *(d) Rotation genus 0.* The bounds are 5^(3/2)·n^(1/2) vertices, Δ·5^(3/2)·n^(1/2) edges, and, for simple graphs, 4⌊√(6nΔ) + Δ⌋ edges.
-- *(e) Isoperimetric constant.* For t ≥ 3 and a simple graph on n ≥ 2 vertices without a K_t minor, with maximum degree at most Δ, h(G) ≤ 3(t − 1)⌊√((t − 3)e(G)Δ) + Δ⌋/n. This follows from 7.4 with the uniform weight and 4.3.
+- *(e) Isoperimetric constant.* For t ≥ 3 and a simple graph on n ≥ 2 vertices without a K_t minor, with maximum degree at most Δ, i(G) ≤ 3(t − 1)⌊√((t − 3)e(G)Δ) + Δ⌋/n. This follows from 7.4 with the uniform weight and 4.3.
 
 Locator: written here. (e) is the explicit form of [JLS] Corollary 4 (p. 3).
 
@@ -836,8 +837,8 @@ Locator: written here. (e) is the explicit form of [JLS] Corollary 4 (p. 3).
 
 **Checks.**
 
-- *K₄, rotation genus 0.* With n = 4 and Δ = 3, the simple-graph bound is 4⌊√72 + 3⌋ = 44 edges, and the true value is 4 edges. The vertex bound 5^(3/2)·2 = 22.4 exceeds the true value 2.
-- *(e) on K₄ (t = 5).* The bound is 3·4·⌊√(2·6·3) + 3⌋/4 = 27, against h(K₄) = 2.
+- *K₄, rotation genus 0.* With n = 4 and Δ = 3, the simple-graph bound is 4⌊√72 + 3⌋ = 44 edges. Under the uniform weight the least balanced edge separator has 4 edges (4.3); under the weight 1, 1, 1, 0 it has 5, since the three heavy vertices must lie in three components. The vertex bound 5^(3/2)·2 = 22.4 exceeds 2, the least balanced vertex separator under the uniform weight.
+- *(e) on K₄ (t = 5).* The bound is 3·4·⌊√(2·6·3) + 3⌋/4 = 27, against i(K₄) = 2.
 
 ### Examples
 
@@ -1057,7 +1058,7 @@ Route: delete nothing to begin with. While some component D is too heavy, or too
   - The other components weigh less than w(D)/2.
 - *In (c),* only connected members are needed, because the split components are connected.
 
-Locator: written here. Compare [AST] Proposition 4.1 (p. 5), which states the weighted vertex form for an excluded minor with an O-bound and no written proof.
+Locator: written here. Compare [AST] Proposition 4.1, which states the weighted vertex form for an excluded minor with an O-bound and no written proof.
 
 *Needs:* 4.1, 10.1.
 
@@ -1099,7 +1100,7 @@ Dyadic blocks for the laminar count; graphs of rotation genus 0 and degree at mo
 - *NoPatchRuleByDiagonalizationPartIII* takes merging rounds on labelled partitions with empty parts, their progress inequality and the iteration (8.1–8.3 and 9.1), with C = 1024, c = 100 and Δ = 4. It builds its certified separator on them.
 - *NoPatchRuleByDiagonalizationPartIX* uses this roadmap through Part III.
 
-All three must come after this roadmap in the merge order.
+All three are planned roadmaps that take this roadmap as a supplier, and each must come after it in the merge order.
 
 ## Scope and ownership
 
@@ -1166,7 +1167,7 @@ Here the constants are general, the partitions are labelled with possibly empty 
 - `TauCeti/Combinatorics/Graph/Union.lean`: `Graph.Compatible.union`; used in 1.3.
 - `TauCeti/Combinatorics/Graph/Incidence/Basic.lean`: `Graph.nonloopIncidenceCount` (the non-loop edges at a vertex, parallel edges counted separately); used in 4.2 and 8.1.
 - `TauCeti/GroupTheory/Perm/OrbitCount/Basic.lean`: `TauCeti.orbitCount` (the number of cycles of a permutation, fixed points included); used in 3.1.
-- `TauCeti/Combinatorics/SimpleGraph/Isoperimetric.lean`: `SimpleGraph.isoperimetricConstant`, `SimpleGraph.isoperimetricConstant_le` (h(G) ≤ |∂S|/|S| for nonempty S with 2|S| ≤ n); used in 4.3.
+- `TauCeti/Combinatorics/SimpleGraph/Isoperimetric.lean`: `SimpleGraph.isoperimetricConstant`, `SimpleGraph.isoperimetricConstant_le` (i(G) ≤ |∂S|/|S| for nonempty S with 2|S| ≤ n); used in 4.3.
 - Through PlanarMaps §1.2, and in 3.5: `TauCeti.PermutationTriple.eulerChar`, `TauCeti.PermutationTriple.genus`, `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits` (χ is at most twice the number of monodromy orbits), `TauCeti.PermutationTriple.even_eulerChar` (χ is even).
 - `TauCeti/GroupTheory/Perm/SwapFactors.lean`: the transposition lemmas `TauCeti.orbitCount_swap_mul_add_one_of_not_sameCycle` and `TauCeti.orbitCount_swap_mul_of_sameCycle` (multiplying on the left by the transposition of two distinct points merges their cycles when they lie in different cycles, and splits their common cycle otherwise), and `TauCeti.orbitCount_mul_swap_add_one_of_not_sameCycle` (the merge for multiplication on the right); used in 3.5.
 
@@ -1191,7 +1192,7 @@ Here the constants are general, the partitions are labelled with possibly empty 
 
 ## References
 
-- [AST] N. Alon, P. Seymour, R. Thomas, *A Separator Theorem for Graphs with an Excluded Minor and its Applications*, copy on the first author's page, which prints no venue. Cited by theorem and by the page of that copy. The journal version is *A separator theorem for nonplanar graphs*, J. Amer. Math. Soc. 3 (1990), DOI 10.1090/S0894-0347-1990-1065053-0.
+- [AST] N. Alon, P. Seymour, R. Thomas, *A Separator Theorem for Graphs with an Excluded Minor and its Applications*, copy on the first author's page, which prints no venue and no page numbers. Cited by theorem, proposition, lemma and section numbers. The journal version is *A separator theorem for nonplanar graphs*, J. Amer. Math. Soc. 3 (1990), DOI 10.1090/S0894-0347-1990-1065053-0.
 - [JLS] G. Joret, W. Lochet, M. T. Seweryn, *Edge Separators for Graphs Excluding a Minor*, Electron. J. Combin. 30(4) (2023), #P4.12, DOI 10.37236/11744. Printed page numbers.
 - [AKS] N. Alon, M. Krivelevich, B. Sudakov, *Complete minors and average degree – a short proof*, arXiv:2202.08530v2.
 - [Diestel6Ch7] R. Diestel, *Graph Theory*, sixth edition, Chapter 7 (Extremal graph theory), free preview on the author's page. Printed page numbers.
