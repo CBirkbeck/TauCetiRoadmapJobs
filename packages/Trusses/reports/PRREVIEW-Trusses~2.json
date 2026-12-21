@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-Trusses~2",
+  "head": "0b21e459288359a70454555f7bbba67942c6517f",
+  "pr": 7636,
+  "folder": "Trusses",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only; the review stopped there. Read the README, Suggested.lean and the pull request's description at the head. Checked in the cached texts: Dorn-Douglas Terminology 2.214, Definition 5.3 and Proposition 5.69; Dorn's thesis Theorem S.3.4.1; the related-work passages of Reutter-Vicary and Heidemann-Reutter-Vicary; the cached page of Wei's repository. Venues checked on the arXiv records and the authors' Oxford pages; a web search found no published statement of the truss-zigzag equivalence. The earlier findings, the adversarial pass and the other steps were not made. The worker's automatic checks all passed at this head.",
+  "text": "776edd34cba0faf0",
+  "supplier_gaps": "add"
+ }
+}
