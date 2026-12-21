@@ -254,13 +254,13 @@ For a quiver Q (a set of vertices, and a set of arrows each with a source and a 
 
 Prove:
 
-- (a) E_(x·c) ≅ E_c for every nonzero x ∈ k, through (u, v) ↦ (x·u, v);
+- (a) for every nonzero x ∈ k, the map φ(u, v) = (x·u, v) is an isomorphism E_c → E_(x·c), so E_(x·c) ≅ E_c;
 - (b) E_0 = U × V;
 - (c) *For tuples.* For tuples on Λ, the representations of the quiver with one vertex and one loop per letter (1.1): for every short exact sequence t → u → v there are endomorphisms d(a) of V_t × V_v such that the tuple t × v with operators op(a) + x·d(a) is isomorphic to u for every x ≠ 0.
 
 The isomorphism of (a) does not fix U, so it is not an instance of the classification above. Together, (a)–(c) put u on a punctured line whose centre is t × v, which the line closure of 3.2 uses.
 
-Route: (a) both E_(x·c)(α) ∘ φ and φ ∘ E_c(α), for φ(u, v) = (x·u, v), send (u, v) to (x·U_α(u) + x·c_α(v), V_α(v)), and φ is invertible as x ≠ 0. (b) with c = 0 the arrow maps are U_α × V_α; the pinned section `TauCeti.QuiverRep.arrowExtensionSection` splits the sequence of E_0. (c) a short exact sequence of tuples is one of representations of the one-vertex quiver, exactness being checked at the vertex. The classification gives c with u ≅ E_c; put d(a)(w, z) = (c_a(z), 0), so that op(a) + x·d(a) is E_(x·c)(a), and apply (a).
+Route: (a) both E_(x·c)(α) ∘ φ and φ ∘ E_c(α), for φ(u, v) = (x·u, v), send (u, v) to (x·U_α(u) + x·c_α(v), V_α(v)), so φ is a map of representations from E_c to E_(x·c), and φ is invertible as x ≠ 0. (b) with c = 0 the arrow maps are U_α × V_α; the pinned section `TauCeti.QuiverRep.arrowExtensionSection` splits the sequence of E_0. (c) a short exact sequence of tuples is one of representations of the one-vertex quiver, exactness being checked at the vertex. The classification gives c with u ≅ E_c; put d(a)(w, z) = (c_a(z), 0), so that op(a) + x·d(a) is E_(x·c)(a), and apply (a).
 
 Locator: OAI26lib, MatrixTuples/Border.lean (Border.split), for tuples.
 
@@ -270,6 +270,7 @@ Locator: OAI26lib, MatrixTuples/Border.lean (Border.split), for tuples.
 
 - On one loop, with U = V = k with the zero operator and c = 1, E_c is J_2 (1.2) in the basis (0, 1), (1, 0), E_0 is the zero operator on k², and E_x ≅ J_2 for every x ≠ 0.
 - *Non-example.* The line does not stay in one isomorphism class at x = 0. J_2 has rank 1 and E_0 rank 0, so (a) cannot be extended to x = 0.
+- *Direction of φ.* On one loop with U = V = k, zero operators, c = 1 and x = 2, so that φ(u, v) = (2u, v): φ(E_1(0, 1)) = φ(1, 0) = (2, 0) = E_2(φ(0, 1)), while φ(E_2(0, 1)) = (4, 0) and E_1(φ(0, 1)) = (1, 0). So φ intertwines E_c with E_(x·c), and it is not a map E_(x·c) → E_c; that direction is carried by (u, v) ↦ (x⁻¹·u, v).
 
 ### 3.2 Depth and stability
 
@@ -681,7 +682,7 @@ Prove: suppose the recipe exclusion holds over k (6.2). Let R be a finite set, s
 
 Route:
 
-0. *Nonempty registers.* As n > 1, a tester has rank fraction at least 1 − n^(−10) > 0 at the zero array, so its run is not the empty matrix: W is nonempty, and M is nonempty when R is. So the set S of step 4 is nonempty.
+0. *Nonempty registers.* If R is empty, the only array is the empty one. Its rows all sum to 0, and, with d = 1, each of its rows sums to s(r)·d, so (zero) and (gap) give 1 − n^(−10) ≤ ρ ≤ α. Then α^(n²) ≥ (1 − n^(−10))^(n²) ≥ 1 − n^(−8) (Mathlib `one_add_mul_le_pow`), and as n ≥ 2, n⁴·2^n·α^(n²) ≥ 2⁴·2²·(1 − 2^(−8)) = 255/4 > τ, against the third condition of largeness. So R is nonempty. As n > 1, a tester has rank fraction at least 1 − n^(−10) > 0 at the zero array, so its run is not the empty matrix: W is nonempty, and so is M, as R is. So the set S of step 4 is nonempty, and 2.3(a) applies in step 1 with M nonempty.
 1. *Protocol.* Let C and σ come from lightness (1.7). For a point p and a digit string j, let G(p, j) be the program on R × (cells of the book) with workspace W^F obtained from g by the parallel product (2.3(a)) along the injection ψ of 7.1(c), followed by the twist by σ (2.3(b)).
 2. *Reading.* For every message x and point p, the family j ↦ run(G(p, j); σ(L ∘ enc_x)) reads x(p) with errors (n²·n^(−10), α^(n²)). At j = x(p) every block of rows sums to 0 (7.1(c)), so the rank fraction is at least (1 − n^(−10))^(n²) ≥ 1 − n²·n^(−10) (Mathlib `one_add_mul_le_pow`). At j ≠ x(p) the block sums are s(r)·d with 0 < |d| < 2^n (7.1, Checks), so it is at most α^(n²).
 3. *Approximability.* For each message x, the letters σ(L(enc_x(c), ·)) at the cells c are approximable over C with error n^(−30). By 2.2 the tuple (p, j) ↦ run(G(p, j); ·) is approximable over the family repertoire, of size #W^(n²)·(size C)^(3·#R·n⁴) ≤ cap(D, K₀, #R, n), with error 3·#R·n⁴·n^(−30).
@@ -755,7 +756,7 @@ Locator: OAI26lib, Theorem.lean (Vault, Vault.Good, Vault.Correct, Vault.Gap, Le
 **Checks.**
 
 - *The idempotent.* With e = 1, injectivity on N and N⁺ holds for all subspaces. With e = 0 it holds only for N = N⁺ = 0, and then goodness forces dim vac.H ≤ #I/n^20 and dim vac.H⁺ ≤ #I/n^20.
-- *Constant words.* For w constant equal to z, word_G(w) is the n²-fold Kronecker power of G(z). It has row sum zero only for z = 0.
+- *Constant words.* For the input w : [n²] → ℤ constant equal to z, word_G(w) is the n²-fold Kronecker power of G(z), and Σ_m w(m) = n²·z. For n ≥ 1 this sum is zero exactly when z = 0. For n = 0 every input has sum zero, and its word is the empty Kronecker product, the 1 × 1 identity on M^∅.
 - *Gap and scores.* The output of D lies in a space of dimension #Row·(dim C·#ι)^(q+1), so scores lie between 0 and #Row·(dim C)^(q+1). A gap δ > #Row·(dim C)^(q+1) is never attained.
 
 ### 8.3 Base change of detectors
@@ -771,7 +772,7 @@ Locator: no counterpart in OAI26lib; the definitions are those of Theorem.lean a
 **Checks.**
 
 - *Degenerate.* For K = k the statement is the identity.
-- *Scores are kept.* The full test of 8.1 has score (dim C)^(q+1) over k and (dim_K (K ⊗ C))^(q+1), the same number, over K.
+- *Scores are kept.* For ι nonempty, the full test of 8.1 has score (dim C)^(q+1) over k and (dim_K (K ⊗ C))^(q+1), the same number, over K. For ι empty both scores are 0, by the convention of 8.1.
 
 ### 8.4 Observation by simple quotients
 
@@ -837,7 +838,7 @@ Prove, with b(D) = 1 + #Col·(2·(dim C + 1))^(q+1) (Lean: `DetectorTest.bound`)
 Routes:
 
 - (a) For a column j and v_i in the vacuum spaces of the slots at the tags, the element with the tensor of the chart⁻¹(v_i) at column j lies in 𝒴. Through chart, which is C-linear, Δ of it maps to the run of D at (j, v). Multiplication by e is injective on N and N⁺, and tensor products of injective linear maps are injective, so the mask is injective on 𝒳.
-- (b) h ≤ dim 𝒴 ≤ #Col·(dim R)^(q+1) = #Col·(dim C·#I)^(q+1). For the second bound, write dim 𝒴 − dim 𝒳 = Σ_j (Π_i dim V_(t_i) − Π_i dim N_(t_i)), each factor between 0 and r₀ = (dim C + 1)·#I. By goodness, dim V_t − dim N_t ≤ #I/n^20 ≤ n^(−20)·r₀, as chart is an isomorphism. A product of q + 1 factors in [0, r₀], each moved by at most ε·r₀, moves by at most ε·(2r₀)^(q+1), by induction on the factors.
+- (b) h ≤ dim 𝒴 ≤ #Col·(dim R)^(q+1) = #Col·(dim C·#I)^(q+1). For the second bound, write dim 𝒴 − dim 𝒳 = Σ_j (Π_i dim V_(t_i) − Π_i dim N_(t_i)), each factor between 0 and r₀ = (dim C + 1)·#I. By goodness, dim V_t − dim N_t ≤ #I/n^20 ≤ n^(−20)·r₀, as chart is an isomorphism. A product of q + 1 factors in [0, r₀], each moved by at most ε·r₀ for some ε ≥ 0 (here ε = n^(−20)), moves by at most ε·(2r₀)^(q+1), by induction on the factors.
 - (c) Let S_i correct T_i. Then for each tag t, multiplication by the entries of S_i·T_i, or of S_i at the tags full and V, sends N_t into V_t. The mask commutes with it up to an invertible matrix: e·(S_i·T_i)(a, b) = (S_i·U_i)(a, b)·e. For x ∈ 𝒳^Reg let y be the Kronecker product of the S_i, an invertible matrix over A, applied to P_T(x). Then y ∈ 𝒴^Reg. The masks of x and y are linked over Z by 8.5(vi), and Δ(P_T(x)) and Δ(y) are linked over A because Δ is A-linear. Then 8.5(iv).
 - (d) The isomorphism f and the slots S_i of the gap carry Δ ∘ P_T on 𝒳^Reg into the image of output_D(S), pulled back through f in each register. By 8.5(v), rank Ω_T ≤ rank_D(S) = score_D(S)·(#I·#B′)^(q+1) ≤ (score_D(vac) − δ)·(#I·#B′)^(q+1) ≤ (h − δ·#I^(q+1))·#B′^(q+1), by (a), and #Reg = #B′^(q+1).
 - (e) The charged array with w(i, 0) = sign(i), all other entries 0, and d = 1 < 2^n has a gap: score_D(S) + δ ≤ score_D(vac, …, vac) for some slots S. Scores are nonnegative, so δ ≤ score_D(vac, …, vac) = rank_D(vac, …, vac)/#I^(q+1) ≤ h/#I^(q+1) by (a), I being nonempty.
@@ -850,7 +851,7 @@ Locator: OAI26lib, Compression/Tensor.lean (dim_tensor, tensor_inj, box, box_mem
 **Checks.**
 
 - *The constant.* For q = 0, #Col = 1 and C = k, b(D) = 1 + 1·4 = 5 ≥ #Col·(dim C)^(q+1) = 1.
-- *Products move little.* For one column and q + 1 = 2 factors with r₀ = 1, f = (1/2, 1/2) and g = (1/2 + ε, 1/2 + ε), the product moves by ε + ε², and ε·(2r₀)² = 4ε bounds it for ε ≤ 1/2.
+- *Products move little.* For one column and q + 1 = 2 factors with r₀ = 1, f = (1/2, 1/2) and g = (1/2 + ε, 1/2 + ε), the product moves by ε + ε², and ε·(2r₀)² = 4ε bounds it for 0 ≤ ε ≤ 1/2: at ε = 0, 1/4 and 1/2 the bound reads 0 ≤ 0, 5/16 ≤ 1 and 3/4 ≤ 2. For ε < 0 it fails: at ε = −1/4 the product moves by −3/16, which is not at most 4ε = −1.
 - *Vacuum at the full test.* For the full test (8.1, Checks), 𝒴 = A, Δ is the identity of A (act(1) = 1), and h = dim A = (dim C·#I)^(q+1). This is the rank of the full test at the vacuum, so (a) holds with equality.
 
 ### 8.7 The detector exclusion
