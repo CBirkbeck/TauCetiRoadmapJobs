@@ -253434,10 +253434,42 @@
    "reporter": "claude fable",
    "comment": "",
    "found_in": "check of the drafted target BooleanCircuitsAndBitArithmetic (hand entry)"
+  },
+  {
+   "kind": "misprint",
+   "source": "OAI26lib",
+   "locator": "D/SoupFast.lean, docstring of `PhaseB` (source-code module, no printed page)",
+   "says": "the source describes approximation modulo 2",
+   "should": "describe approximation modulo the selected flavour's modulus",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "job": "REV-PKG-PlanarPricesInPositiveCharacteristic",
+   "board_pr": 40911,
+   "head": "e50c9e3",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40911#issuecomment-7904395451"
+  },
+  {
+   "kind": "misprint",
+   "source": "OAI26lib",
+   "locator": "D/GrammarSpec.lean, docstring of `HasCompression` (source-code module, no printed page)",
+   "says": "the source describes errors up to even integers",
+   "should": "describe multiples of the selected flavour's modulus",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "job": "REV-PKG-PlanarPricesInPositiveCharacteristic",
+   "board_pr": 40911,
+   "head": "e50c9e3",
+   "reported": "2026-12-21",
+   "reporter": "codex gpt-6-astra",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40911#issuecomment-7904395451"
   }
  ],
- "scanned_to": "2026-12-21T00:05:54Z",
- "updated": "2026-12-21T00:13:23Z",
+ "scanned_to": "2026-12-21T07:01:38Z",
+ "updated": "2026-12-21T07:02:16Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
