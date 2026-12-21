@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopology~159",
+  "head": "23030592aaa164b8fbe261dda09ad3d48deaaa18",
+  "pr": 7660,
+  "folder": "AlgebraicTopology",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 20 changed lines since 8c9484b. Checked the new section 7.3a in full: definition, independence of the decomposition, additivity and the compact comparison with 7.1, by computation on degenerate and small cases, and its three Checks, all true. Its supplier citation GeometricTopology 11.1a is on main and states what is used; 7.1-7.3 checked. The van den Dries locator has no legal copy (chapter list confirmed on the publisher page), so it is not verifiable and is asked as a question. The seeded sample's other 14 targets lie in untouched, unaffected text. The automatic checks all passed; the dependency check (0 problems) and section check (0 findings) were rerun; Suggested.lean is byte-identical to main and elaborates with 22 sorry warnings only. No layer was removed or retitled; the overlap check found nothing shared; the previous report's notes are repaired on main or not applicable. 3 small corrections (Euler-relation input and 7.4 missing from Needs; closure of decomposable sets under union and intersection unstated; the GeometricTopology 11.1a edge unrecorded in the contracts and dependency lists) and 3 format notes.",
+  "text": "46e9ca50047cf164",
+  "supplier_gaps": "add"
+ }
+}
