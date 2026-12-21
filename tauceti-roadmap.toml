@@ -132,12 +132,13 @@ rounds = 2
 # The passes of one round: two different agents, so that the reviews are independent. When Codex
 # is out of usage credit the operator may run the first pass on Claude as well
 # (`{ agent = "claude", model = "fable" }` twice) until it answers again.
-# Codex is out of usage credit until 2026-11-20 10:55 UTC: both passes run on Fable until it answers again
-# (owner, 2026-11-15: Astra's work goes to the other workers). Then the first pass goes back to
+# Codex is out of usage credit until 2026-11-20 10:55 UTC: both passes run on the Claude review model until it
+# answers again (owner, 2026-11-15: Astra's work goes to the other workers). Then the first pass goes back to
 # `{ agent = "codex", model = "gpt-6-astra" }`.
+# Owner, 2026-12-21: the Claude review model is Opus 5.6 (it was Fable).
 passes = [
-  { agent = "claude", model = "fable" },
-  { agent = "claude", model = "fable" },
+  { agent = "claude", model = "claude-opus-5-6" },
+  { agent = "claude", model = "claude-opus-5-6" },
 ]
 # Add section-sharded passes: after its whole-document pass, every red-team job runs one more pass
 # per top-level README section that states targets (`## Layer ...`), instantiating every statement
@@ -192,8 +193,10 @@ max_folders = 100   # a pull request that repairs the dependency loops of main t
 review_changes_of_merged = true   # a folder that is on the base branch is reviewed for its change, not in full: the text on the base branch was reviewed when it merged (2026-11-24)
 # A changes-needed review of a pool author's pull request is repaired in the same job; the repaired head is re-reviewed by another worker.
 repair_pool = true
-# Fable reviews, Opus repairs (user 2026-11-11): a worker that reviews with fable runs the repair with Opus.
-repair_models = { fable = "claude-opus-5-5" }
+# The reviewing model does not repair (user 2026-11-11): a worker that reviews with Opus 5.6 runs the repair with
+# Opus 5.5, so that the next review, on Opus 5.6 again, is independent of the repair (`[review] separation`).
+# `fable` stays listed for rounds a Fable reviewer still holds (the review model until 2026-12-21).
+repair_models = { claude-opus-5-6 = "claude-opus-5-5", fable = "claude-opus-5-5" }
 # Small repairs (the P3 findings of an accepting review) pushed onto an accepted head keep `ai-found-no-errors` and get no
 # re-review when a reply records `tauceti-roadmap-carried {from, head}` and the folders changed by at most
 # small_change_lines lines (owner decision 2026-11-04).
@@ -241,16 +244,17 @@ timeout_minutes = 360
 # Per-lane overrides: `agent` pins the family, `model` its model; `codex_model` and `claude_model` pin
 # the model per family and leave the family to the worker. Reviews run only on the review models.
 [agents.lanes.review]
-# Package and design reviews: Astra on Codex, Fable on Claude. Reviews are by Fable or Astra only (owner's
-# rule, restated 2026-11-15): a Claude worker started on another model leaves these jobs.
+# Package and design reviews: Astra on Codex, Opus 5.6 on Claude, and no other model: a Claude worker started
+# on another model leaves these jobs. (Owner, 2026-12-21: Opus 5.6 in place of Fable. The authoring lanes stay
+# on `[agents] claude_model`, another model, which is what `[review] separation = "agent"` asks for.)
 codex_model = "gpt-6-astra"
-claude_model = "fable"
+claude_model = "claude-opus-5-6"
 
 [agents.lanes.prreview]
-# Pull-request reviews: Astra on Codex, Fable on Claude, and no other model (owner's rule, restated
-# 2026-11-15). The repair a Fable review hands over still runs on Opus (`[prreview] repair_models`).
+# Pull-request reviews: Astra on Codex, Opus 5.6 on Claude, and no other model (owner, 2026-12-21: Opus 5.6
+# in place of Fable). The repair such a review hands over runs on Opus 5.5 (`[prreview] repair_models`).
 codex_model = "gpt-6-astra"
-claude_model = "fable"
+claude_model = "claude-opus-5-6"
 
 [review]
 # Who counts as independent of an author. "operator": another operator login (projects with several
