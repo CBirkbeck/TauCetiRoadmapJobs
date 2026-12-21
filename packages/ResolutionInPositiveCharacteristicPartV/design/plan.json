@@ -45,13 +45,13 @@
           "id": "1.3",
           "kind": "theorem",
           "name": "CenteredValuation.exists_dominating",
-          "statement": "Centred valuation: log valuation x of K in the hyperreals, infinitesimal at nonzero elements, x <= 0 on A; depth(x) = -max over marks of x; parameters: depth and the constants W(f). A centred valuation is trivial on k with infinitesimal depth >= 0; the zero valuation is centred of depth 0. Domination: for trdeg(K/k) finite and R a local k-subalgebra of K, some log valuation x of K with infinitesimal hyperreal values has x <= 0 on R and f^-1 in R whenever f in R and x(f) = 0; it is centred when R contains A.",
+          "statement": "Centred valuation: log valuation x of K in the hyperreals, infinitesimal at nonzero elements, x <= 0 on A; depth(x) = -max over marks of x; parameters: depth and the constants W(f). The centre of x on A, {f in A : x(f) < 0}, is imported: Tau Ceti Valuation.centerIdeal of x on A (bound x <= 0 on A), prime by Valuation.isPrime_centerIdeal. A centred valuation is trivial on k with infinitesimal depth >= 0; the zero valuation is centred of depth 0. Domination: for trdeg(K/k) finite and R a local k-subalgebra of K, some log valuation x of K with infinitesimal hyperreal values has x <= 0 on R and f^-1 in R whenever f in R and x(f) = 0; it is centred when R contains A.",
           "hypotheses": ["trdeg(K/k) finite", "R a local k-subalgebra of K"],
           "locator": {"source": "OAI26lib", "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/MarkedAlgebra/Basic.lean: CenteredValuation, depth, exists_depth_eq_zero, exists_dominating, parameters; lean/OAI/RingTheory/LogValuation/Center.lean: exists_dominating (the route here replaces the saturation of the library's value field by the Hahn embedding of a finite-rank group)"},
-          "prerequisites": ["target:1.2", "roadmap:LocalFieldsRamificationPartII §5.3", "mathlib:LocalSubring.exists_le_valuationSubring", "mathlib:ValuationSubring.valuation", "mathlib:FiniteArchimedeanClass", "mathlib:hahnEmbedding_isOrderedAddMonoid", "mathlib:Hyperreal.epsilon", "mathlib:Hyperreal.archimedeanClassMk_epsilon_pos"],
-          "api": ["depth 0 exactly when some mark has value 0", "the centre of x on A is a prime ideal"],
+          "prerequisites": ["target:1.2", "roadmap:LocalFieldsRamificationPartII §5.3", "mathlib:LocalSubring.exists_le_valuationSubring", "mathlib:ValuationSubring.valuation", "mathlib:FiniteArchimedeanClass", "mathlib:hahnEmbedding_isOrderedAddMonoid", "mathlib:Hyperreal.epsilon", "mathlib:Hyperreal.archimedeanClassMk_epsilon_pos", "tauceti:Valuation.centerIdeal", "tauceti:Valuation.mem_centerIdeal", "tauceti:Valuation.isPrime_centerIdeal"],
+          "api": ["depth 0 exactly when some mark has value 0"],
           "tests": [
-            {"name": "curve", "kind": "example", "statement": "x = -epsilon ord_t dominates k[t] localised at (t)."},
+            {"name": "curve", "kind": "example", "statement": "x = -epsilon ord_t dominates k[t] localised at (t); its centre on A = k[t] is (t), and the zero valuation has centre (0)."},
             {"name": "rank two", "kind": "compatibility", "statement": "The lexicographic valuation of k(s,t) gives x(s) = -epsilon, x(t) = -epsilon^2; x(s/t^m) = -epsilon + m epsilon^2 < 0 for all m; no embedding into R epsilon exists."}
           ]
         },

@@ -174,6 +174,8 @@ Fix a marked algebra. A *centred valuation* is a log valuation x of K with value
 
 Its *depth* is depth(x) = −max_(f ∈ M) x(f). The *parameters* are the function x ↦ depth(x) and the constant functions x ↦ W(f), for f ∈ K nonzero. (OAI26lib, G/MarkedAlgebra/Basic.lean: CenteredValuation, depth, exists_depth_eq_zero, exists_dominating, parameters; LV/Center.lean: exists_dominating.)
 
+The *centre* of x on A is the ideal {f ∈ A : x(f) < 0}. In the multiplicative carrier of the Conventions it is Tau Ceti `Valuation.centerIdeal` of x on A: x ≤ 0 on A is the bound by 1 on A that it takes, and x(f) < 0 is a value below 1. It is prime by Tau Ceti `Valuation.isPrime_centerIdeal`.
+
 Prove:
 
 - (a) A centred valuation is trivial on k, and its depth is infinitesimal and ≥ 0.
@@ -184,11 +186,10 @@ Prove:
 
   For R ⊇ A of a marked algebra, x is centred.
 
-*Needs:* 1.2; LocalFieldsRamificationPartII §5.3 (the Abhyankar inequality); Mathlib `LocalSubring.exists_le_valuationSubring`, `ValuationSubring.valuation`, `FiniteArchimedeanClass`, `hahnEmbedding_isOrderedAddMonoid`, `Hyperreal.epsilon`, `Hyperreal.archimedeanClassMk_epsilon_pos`.
+*Needs:* 1.2; LocalFieldsRamificationPartII §5.3 (the Abhyankar inequality); Mathlib `LocalSubring.exists_le_valuationSubring`, `ValuationSubring.valuation`, `FiniteArchimedeanClass`, `hahnEmbedding_isOrderedAddMonoid`, `Hyperreal.epsilon`, `Hyperreal.archimedeanClassMk_epsilon_pos`; Tau Ceti `Valuation.centerIdeal`, `Valuation.mem_centerIdeal`, `Valuation.isPrime_centerIdeal`.
 
 *API.*
 - depth(x) = 0 exactly when some mark has value 0 at x.
-- {f ∈ A : x(f) < 0} is a prime ideal of A, the centre of x on A.
 
 Route:
 
@@ -200,7 +201,7 @@ Route:
 
 **Checks.**
 
-- *A curve.* For K = k(t) and R = k[t] localised at (t), x = −ε·ord_t dominates R. It has x(t) = −ε < 0, and x = 0 at the units of R.
+- *A curve.* For K = k(t) and R = k[t] localised at (t), x = −ε·ord_t dominates R. It has x(t) = −ε < 0, and x = 0 at the units of R. On A = k[t] its centre is (t), whereas the valuation 0 on K^× of (b) has centre (0); the wrong sign, {f : x(f) > 0}, would contain no element of A.
 - *Rank two needs two infinitesimal scales.* Take K = k(s, t), R = k[s, t] localised at (s, t), and O the ring of the lexicographic valuation with values (1, 0) at s and (0, 1) at t.
   - The route gives x(s) = −ε and x(t) = −ε².
   - Every s/tᵐ lies in O, and x(s/tᵐ) = −ε + m·ε² < 0.
@@ -250,7 +251,7 @@ Route:
 
 ### Dependencies
 
-1.1 uses Mathlib valuations and ℝ*. 1.2 uses 1.1, ResolutionInPositiveCharacteristic §§3.1 and 3.3, and Mathlib's finiteness results for finitely generated algebras. 1.3 uses 1.2, the Abhyankar inequality of LocalFieldsRamificationPartII §5.3, and Mathlib's valuation subrings, Hahn embedding and ℝ*. 1.4 uses 1.1–1.3.
+1.1 uses Mathlib valuations and ℝ*. 1.2 uses 1.1, ResolutionInPositiveCharacteristic §§3.1 and 3.3, and Mathlib's finiteness results for finitely generated algebras. 1.3 uses 1.2, the Abhyankar inequality of LocalFieldsRamificationPartII §5.3, Mathlib's valuation subrings, Hahn embedding and ℝ*, and Tau Ceti's centres of valuations. 1.4 uses 1.1–1.3.
 
 ## Layer 2: Cartier frames, valuation families and ideal values
 
@@ -1251,6 +1252,7 @@ Elsewhere:
 - *Semilinear systems over a field with finite fixed field* belong to the addition PurityForFlatCohomology §5.11. Katz's fixed basis, PurityForFlatCohomology §5.6, is a different statement.
 - *Multiplicities and star subdivisions of cones* belong to ConeComplexesAndSubdivisions §§3.1–3.3. Here they are compared, not used: a frame's rays subdivide a family of lattices of characters over a set of points, with radii, not a fan.
 - *The Abhyankar inequality* belongs to LocalFieldsRamificationPartII §5.3.
+- *Centres of valuations on a subring*, the prime ideal of the elements of value below 1, are already in the library: Tau Ceti `Valuation.centerIdeal` and `Valuation.isPrime_centerIdeal`. 1.3 names the centre of a centred valuation through them.
 - *Valuation subrings and Hahn embeddings* belong to Mathlib.
 
 ## Exact supplier contracts
@@ -1268,6 +1270,7 @@ Elsewhere:
 
 ### From Tau Ceti
 
+- `Valuation.centerIdeal`, `Valuation.mem_centerIdeal` and `Valuation.isPrime_centerIdeal`. For a commutative ring R, an R-algebra K and a valuation w of K with values in a linearly ordered commutative group with zero, bounded by 1 on the image of R: the ideal of the elements of R of value below 1, its membership criterion, and its primality, with no nontriviality hypothesis. 1.3 takes R = A and w the multiplicative form of a centred valuation x, whose bound is x ≤ 0 on A.
 - `TauCeti.formallySmooth_of_isRegularLocalRing` and `TauCeti.IsRegularLocalRing.of_formallySmooth`. These are reached through ResolutionInPositiveCharacteristic §3.3, which identifies regular and formally smooth local algebras essentially of finite type over a perfect field.
 
 ### From TauCetiRoadmap.ResolutionInPositiveCharacteristic
