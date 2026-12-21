@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ThetaKernelsForUnitaryDualPairs~23",
+  "head": "c72263eda2c6b2d9df92358cfbc9d3a7bbc9ab53",
+  "pr": 7284,
+  "folder": "RiemannHypothesisForDirichletLFunctions/ThetaKernelsForUnitaryDualPairs",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 11 changed lines since 5d4d636: R01, R02 and C01-C03 of the previous report verified repaired against the needs lines of 3.47, 5.7c, 5.7e and the supplier sections AL.1.2.3 and AL.2.1.4 at the head; the new factor formula of 3.47 computed for a = 1, 2 with an unramified control; depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with no output, automatic checks all pass; fingerprint kinds (editorial) confirmed; description read against the head; seeded sample checked where it falls in changed text (3.47).",
+  "text": "b6aef966fd5b10ac",
+  "supplier_gaps": "add"
+ }
+}
