@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-FiniteStratifications~1",
+  "head": "f06c2cfee1c0ce9aade98100b3fa7a44ae6181b5",
+  "pr": 7637,
+  "folder": "FiniteStratifications",
+  "date": "2026-12-21",
+  "findings": 5,
+  "blocking": 5,
+  "corrections": 7,
+  "format_notes": 3,
+  "notes": "Full review. Scope passes (first form): algebraic topology; Treumann (Compositio 145, 2009) and Bjorner (EJC 5, 1984) verified via Crossref; Dorn-Douglas arXiv:2112.14700 has no journal reference; no cited author matches the PR author. Sampled sections 1.1-3.3 carry no locators (R04); each was checked against Dorn-Douglas Appendix B (pp. 235-252, read in full) and HA A.6 (Thm A.6.4, Prop A.6.8, Thm A.6.10). Suggested.lean elaborates (9 sorry warnings); a Lean refutation of isOpenMap_toLowerSet_iff compiles (R01); two absent 2.1 headlines elaborate (R05); isOpen_preimage_classifying_iff closes by one exact (C03). Dependency check: 0 problems; section check: 0 findings; the worker's gate passed. Supplier citations resolved: RegularCellComplexes 2.1 (this PR), GeometricTopology 11.1, AlgebraicTopologyPartII 16.1a, ImplicitAtlases 6.1. 7-gram and 6-gram copy checks against DD21, Treumann and HA A.5-A.8: only a bibliography title is shared.",
+  "text": "da899774ec160b44",
+  "supplier_gaps": "add"
+ }
+}

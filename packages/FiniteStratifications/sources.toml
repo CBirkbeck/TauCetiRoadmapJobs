@@ -1,0 +1,72 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "FiniteStratifications"
+
+[[source]]
+id = "DD21"
+authors = "Christoph Dorn, Christopher L. Douglas"
+title = "Framed combinatorial topology"
+year = 2021
+arxiv = "2112.14700v1"
+locator_scheme = "theorem"
+locator = "Appendix B"
+url = "https://arxiv.org/abs/2112.14700v1"
+fetched_from = "https://arxiv.org/pdf/2112.14700v1"
+fetched_at = "2026-12-21T03:21:22Z"
+sha256 = "8c97711ac7cb5bd008ef273f9fb198a8d7d90fbb33131033e2dfa5b69008db58"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1"
+cited_for = ["1.1"]
+
+[[source]]
+id = "Lur17HA"
+authors = "Jacob Lurie"
+title = "Higher Algebra"
+year = 2017
+locator_scheme = "theorem"
+locator = "Theorem A.6.4"
+url = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
+fetched_from = "https://www.math.ias.edu/~lurie/papers/HA.pdf"
+fetched_at = "2026-12-21T03:22:36Z"
+sha256 = "112b145a95a62daefb8275851cac9ab6430004cfc8f751a33a8d981fd7ad68c3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "version of September 18, 2017 on the author's page; pages are the printed page numbers"
+cited_for = ["3.1"]
+
+[[source]]
+id = "Tre09"
+authors = "David Treumann"
+title = "Exit paths and constructible stacks"
+year = 2009
+venue = "Compositio Mathematica 145"
+doi = "10.1112/S0010437X09004229"
+arxiv = "0708.0659"
+locator_scheme = "section"
+locator = "§1"
+url = "https://arxiv.org/abs/0708.0659"
+fetched_from = "https://arxiv.org/pdf/0708.0659"
+fetched_at = "2026-12-21T03:23:06Z"
+sha256 = "1fb6a610e4d2e4d04071cbf4a4fada9a88edf4e9cc2dbb9aaba3b7c68e6a95eb"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "arXiv v1 (5 Aug 2007), the only version"
+cited_for = ["References"]
+
+[[source]]
+id = "Bjo84"
+authors = "A. Björner"
+title = "Posets, Regular CW Complexes and Bruhat Order"
+year = 1984
+venue = "European Journal of Combinatorics 5"
+doi = "10.1016/S0195-6698(84)80012-8"
+locator_scheme = "section"
+locator = "§3"
+url = "https://doi.org/10.1016/S0195-6698(84)80012-8"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["2.1"]
