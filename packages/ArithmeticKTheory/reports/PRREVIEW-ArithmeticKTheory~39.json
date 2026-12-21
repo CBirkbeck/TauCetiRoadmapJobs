@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticKTheory~39",
+  "head": "9b45194f29fb2dbc195a12e5c42de46e23b56b56",
+  "pr": 7211,
+  "folder": "ArithmeticKTheory",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since ef89d56; this round read the pull request's title and description against the head and the 38-line change against the merge base: they agree, except that the paragraph on the fingerprint record names two of the seven roadmaps whose changes the record no longer classifies (C01). Rechecked NormResidueIsomorphism §§7.3-7.4 and KTheoryFiniteLocalFields §§3.0a-3.0b at this head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; the 63 fingerprint entries of this roadmap are read as editorial. The seeded sample lies in unchanged text and was not rechecked. Two format notes carried.",
+  "text": "ebe0c9b3b368caaa",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9b45194f29fb2dbc195a12e5c42de46e23b56b56",
+   "head": "9b45194f29fb2dbc195a12e5c42de46e23b56b56",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d084fa2b077115a1",
+   "to": "ebe0c9b3b368caaa"
+  }
+ }
+}
