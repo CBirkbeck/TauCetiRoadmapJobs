@@ -602,7 +602,7 @@
       {
        "name": "spheroid_meridian",
        "kind": "compatibility",
-       "statement": "The meridian of the spheroid with semi-axes R, R, R√(1 − e²) has eccentricity e."
+       "statement": "The meridian of the spheroid with semi-axes R, R, R√(1 − e²) has eccentricity e: the meridional eccentricity of EllipsoidalFiguresOfEquilibrium (Conventions) is this eccentricity."
       }
      ]
     }
@@ -818,7 +818,7 @@
       {
        "name": "TauCeti.DiscreteEuclidean.convexHull_add_convexHull",
        "role": "Minkowski sums",
-       "statement": "Minkowski sums of polytopes are polytopes."
+       "statement": "Minkowski sums of polytopes are polytopes, full-dimensional when one summand is full-dimensional and the other is nonempty."
       }
      ],
      "tests": [
@@ -836,6 +836,11 @@
        "name": "triangle_not_symmetric",
        "kind": "non-example",
        "statement": "A triangle is centrally symmetric about no point."
+      },
+      {
+       "name": "empty_summand",
+       "kind": "degenerate",
+       "statement": "[0,1]² + {q} has area 1; [0,1]² + convexHull ∅ = ∅ has empty interior."
       }
      ]
     },
@@ -2070,6 +2075,8 @@
      "prerequisites": [
       "target:7.1",
       "roadmap:SpecialFunctionsTheta §1.1",
+      "tauceti:TauCeti.IsCompletelyMonotoneOnIoi",
+      "tauceti:TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi",
       "tauceti:TauCeti.IsCompletelyMonotone",
       "tauceti:TauCeti.exists_representsLaplace_of_isCompletelyMonotone",
       "mathlib:Summable",
@@ -2099,7 +2106,7 @@
       {
        "name": "TauCeti.DiscreteEuclidean.ionicEnergy_bernstein",
        "role": "completely monotone",
-       "statement": "For p completely monotone on (0, ∞) (every shift p(· + δ) is TauCeti.IsCompletelyMonotone) and m the least squared norm of a nonzero vector of L, Bernstein gives p(s) = ∫e^{−ts}dν(t) for s ≥ m, dν = e^{tm}dν_m, and C_p = ∫C_{e^{−t·}}dν under joint absolute convergence."
+       "statement": "For p completely monotone on (0, ∞) (TauCeti.IsCompletelyMonotoneOnIoi, equivalently every positive shift is TauCeti.IsCompletelyMonotone), the open-half-line Bernstein theorem TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi gives p(s) = ∫e^{−ts}dν(t) for s > 0; squared distances are at least m > 0, and C_p = ∫C_{e^{−t·}}dν under joint absolute convergence; the shift by m is represented by the finite measure e^{−tm}dν."
       }
      ],
      "tests": [

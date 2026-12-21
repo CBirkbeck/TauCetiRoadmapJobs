@@ -394,7 +394,8 @@ API, proved here:
 - x²/4 + y²/3 = 1 has a = 2, b = √3, c = 1 and e = 1/2, with foci (±1, 0); it is the set
   {z : |z − 1| + |z + 1| = 4}.
 - The meridian section of the spheroid with semi-axes R, R and R√(1 − e²), for e ∈ [0, 1), is an
-  ellipse with a = R and b = R√(1 − e²), whose eccentricity is e.
+  ellipse with a = R and b = R√(1 − e²), whose eccentricity is e. So the meridional eccentricity of
+  that spheroid, in EllipsoidalFiguresOfEquilibrium (Conventions), is the eccentricity defined here.
 
 ### Examples
 
@@ -555,8 +556,9 @@ API, proved here:
   images of those of P, b(α(Q)) = α(b(Q)), and α(P) is centrally symmetric about α(c) when P is
   centrally symmetric about c.
 - *Minkowski sums.* convexHull S + convexHull T = convexHull (S + T) (Mathlib `convexHull_add`), so
-  the Minkowski sum of two convex polytopes is a convex polytope, full-dimensional when one summand
-  is.
+  the Minkowski sum of two convex polytopes is a convex polytope. It is full-dimensional when one
+  summand P is full-dimensional and the other summand Q is nonempty, since P + Q then contains the
+  translate P + q for any q ∈ Q.
 - *Agreement.* CombinatorialConvexPolytopes (Conventions) defines `IsConvexPolytope` as the convex
   hull of a finite set, faces as exposed sets and `IsFacet` by dimension, as here.
 
@@ -568,6 +570,9 @@ API, proved here:
 - A triangle is centrally symmetric about no point: a point reflection preserving it permutes its
   three vertices, so it fixes one of them, which is then the centre b(P), an interior point and not
   a vertex.
+- [0, 1]² + {q} is the unit square translated by q, of area 1, while [0, 1]² + convexHull ∅ is
+  empty and has empty interior: a full-dimensional summand gives a full-dimensional sum only when
+  the other summand is nonempty.
 
 ### 3.2 Parallelohedron
 
@@ -1351,8 +1356,10 @@ for its minimum over all periods N and all admissible ε, and it is not part of 
 papers' case is d = 2 with p completely monotone (BFS26, Corollary 1.5, p. 2, and Appendix A.4,
 equation (A.3), p. 48).
 
-*Needs:* §7.1; SpecialFunctionsTheta §1.1; Tau Ceti `TauCeti.IsCompletelyMonotone`,
-`TauCeti.exists_representsLaplace_of_isCompletelyMonotone`; Mathlib `Summable`, `tsum`.
+*Needs:* §7.1; SpecialFunctionsTheta §1.1; Tau Ceti `TauCeti.IsCompletelyMonotoneOnIoi`,
+`TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi`,
+`TauCeti.IsCompletelyMonotone`, `TauCeti.exists_representsLaplace_of_isCompletelyMonotone`; Mathlib
+`Summable`, `tsum`.
 
 API, proved here:
 
@@ -1364,14 +1371,20 @@ API, proved here:
 - *Diagonal.* When p is defined and finite at 0, the energy of BFS26 (A.3), which sums over all
   x ∈ L, is C_{p,L}(ε) + p(0), the diagonal contributing N^{−d} Σ_{y∈K_N} ε(y)² p(0) = p(0). So the
   two energies have the same minimisers.
-- *Completely monotone interactions.* Call p completely monotone on (0, ∞) if r ↦ p(r + δ) is
-  completely monotone on [0, ∞) (Tau Ceti `TauCeti.IsCompletelyMonotone`) for every δ > 0; the
-  inverse powers r^{−s}, s > 0, are examples. Let m > 0 be the least squared norm of a nonzero
-  vector of L, so that every squared distance in the energy is at least m. Bernstein's theorem
-  (Tau Ceti `TauCeti.exists_representsLaplace_of_isCompletelyMonotone`) gives a finite positive
-  measure ν_m with p(r + m) = ∫ e^{−tr} dν_m(t) for r ≥ 0. So p(s) = ∫ e^{−ts} dν(t) for s ≥ m,
-  with dν(t) = e^{tm} dν_m(t), and C_p = ∫ C_{e^{−t·}} dν(t) whenever the double sum and the
-  integral converge absolutely together.
+- *Completely monotone interactions.* p is completely monotone on (0, ∞) when it is smooth there
+  with (−1)ⁿ p⁽ⁿ⁾ ≥ 0 for every n (Tau Ceti `TauCeti.IsCompletelyMonotoneOnIoi`); the inverse
+  powers r^{−s}, s > 0, are examples. Equivalently, r ↦ p(r + δ) is completely monotone on [0, ∞)
+  (Tau Ceti `TauCeti.IsCompletelyMonotone`) for every δ > 0 (Tau Ceti
+  `TauCeti.IsCompletelyMonotoneOnIoi.isCompletelyMonotone_comp_add_const`, and conversely
+  `TauCeti.IsCompletelyMonotone.isCompletelyMonotoneOnIoi` with
+  `TauCeti.isCompletelyMonotoneOnIoi_of_forall_comp_add_const`). Bernstein's theorem on the open
+  half-line (Tau Ceti `TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi`) gives a
+  positive measure ν on [0, ∞), possibly infinite, with t ↦ e^{−ts} ν-integrable and
+  p(s) = ∫ e^{−ts} dν(t) for every s > 0. Every squared distance in the energy is at least the
+  least squared norm m > 0 of a nonzero vector of L, and C_p = ∫ C_{e^{−t·}} dν(t) whenever the
+  double sum and the integral converge absolutely together. Applied to the shift by m, these give
+  the finite measure e^{−tm} dν(t), of mass p(m), that represents r ↦ p(r + m) on [0, ∞) (Tau Ceti
+  `TauCeti.exists_representsLaplace_of_isCompletelyMonotone`).
 
 **Checks.**
 
@@ -1390,7 +1403,8 @@ e^{−tr}.
 ### Dependencies
 
 7.1 uses Mathlib's lattices, bases and quotients. 7.2 uses 7.1, Jacobi's θ₄ from
-SpecialFunctionsTheta §1.1, and Tau Ceti's completely monotone functions with Bernstein's theorem.
+SpecialFunctionsTheta §1.1, and Tau Ceti's completely monotone functions with Bernstein's theorem,
+on the closed and on the open half-line.
 
 ## Downstream consumers
 
@@ -1498,7 +1512,14 @@ Layer 8) and Hausdorff distance are used by no definition here.
   `TauCeti.PointMeasure.count`.
 - Completely monotone functions: `TauCeti.IsCompletelyMonotone`,
   `TauCeti.exists_representsLaplace_of_isCompletelyMonotone`, the completely monotone functions and
-  Bernstein's theorem of OneParameterSemigroups (Part B).
+  Bernstein's theorem of OneParameterSemigroups (Part B). On the open half-line:
+  `TauCeti.IsCompletelyMonotoneOnIoi`, smoothness on (0, ∞) with alternating derivatives there;
+  `TauCeti.IsCompletelyMonotoneOnIoi.isCompletelyMonotone_comp_add_const`,
+  `TauCeti.IsCompletelyMonotone.isCompletelyMonotoneOnIoi` and
+  `TauCeti.isCompletelyMonotoneOnIoi_of_forall_comp_add_const`, which identify it with complete
+  monotonicity of every positive shift on [0, ∞); and
+  `TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi`, a positive, possibly
+  infinite, measure `TauCeti.RepresentsLaplaceOnIoi` representing such a function on (0, ∞) (7.2).
 
 ### From TauCetiRoadmap.LatticePackingsAndPerfectForms
 
