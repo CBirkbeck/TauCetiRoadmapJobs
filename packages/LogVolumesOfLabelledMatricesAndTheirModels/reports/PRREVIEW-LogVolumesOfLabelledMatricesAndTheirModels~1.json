@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-LogVolumesOfLabelledMatricesAndTheirModels~1",
+  "head": "fe3a7a7ead998f60698699410e3815cc9e962900",
+  "pr": 7653,
+  "folder": "LogVolumesOfLabelledMatricesAndTheirModels",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review. Checked: the README's references (LSABC26 only, its README read at 6b1a33c: an unrefereed research artifact by Sernau with Claude); a web search for refereed texts on convex log volumes (none); the 813 AAC26 files read at 91ea0fd, searched by object for log volumes, rotations, unit pairs, symmetry monoids, balanced maps and counting uniformity (none; nearest are measure-theoretic uniform/independent variables and the Gaussian column functionals over integer matrices, which the README calls other objects); the authors against the pull request's author (no match); the label history of the sibling roadmaps of the same source. The automatic checks all passed at this head; no seeded sample, adversarial pass or elaboration was run.",
+  "text": "9bcd5deaef669f5b",
+  "supplier_gaps": "add"
+ }
+}
