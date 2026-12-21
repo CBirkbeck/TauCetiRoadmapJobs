@@ -31,7 +31,8 @@ lightness and the detector exclusion, and PlanarPricesInPositiveCharacteristic a
 system over every field. SchemeAndStackFoundations supplies coherent cohomology, the two-lattice
 sequence (H⁰ and H¹ of a quasi-coherent module on a noetherian scheme, through its sections off
 finitely many closed points with affine complement and its completions at them), monomial bases
-over subrings of R-th powers, and frames of finite locally free direct images. The proposed
+of power and Laurent series over their images under the substitution of R-th powers for the
+variables, and frames of finite locally free direct images. The proposed
 TwistedBundlesAndHermitianPencilsPartIV and TwistedBundlesAndHermitianPencilsPartV would consume
 frames and carriers, the score gap and bounded exponent.
 
@@ -124,8 +125,8 @@ This layer states a general fact at the generality its uses need, and says which
 belongs in. What that roadmap or the pinned libraries already contain is cited, and only the rest
 is stated. RankGapsOnThickCrosses has a §0.11 of its own (detection of cohomology on thickenings),
 always cited with its name; the section of this layer is cited by number only. The two-lattice
-sequence and the monomial bases over subrings of R-th powers, which Layer 8 uses, are
-SchemeAndStackFoundations §§2.26 and 0.32.
+sequence and the monomial bases over the images of the substitutions x_i ↦ x_i^R, which Layer 8
+uses, are SchemeAndStackFoundations §§2.26 and 0.32.
 
 ### 0.13 Factoring through free modules
 
@@ -976,7 +977,9 @@ Fix a stage over a finite-dimensional C and a finite set ι. Define:
 
 **Checks.**
 
-- *Nilpotence.* λ_i raises mass by at least 1, so λ_i^q = 0. The λ_i commute, and in characteristic
+- *Nilpotence.* Each application of λ_i reads the input at bags of strictly greater mass, at least
+  1 more (equivalently, it moves support to bags of smaller mass), and every bag has mass < q, so
+  q successive applications vanish: λ_i^q = 0. The λ_i commute, and in characteristic
   p, with q a power of p, u_i^q = 1 + λ_i^q = 1. So ν_i = u_i^(−1) for i ≠ 0. With q = 2 and one
   symbol of weight 1, 𝒟 = {0, {z}}, λ_i(w)(0) = ζ_z^((i))·w({z}) and λ_i(w)({z}) = 0.
 - *Position 0 keeps u_0.* ν_0 = u_0 need not equal u_0^(−1); the following q = 3 example
@@ -2052,10 +2055,11 @@ Stated elsewhere and used here, not restated:
   (§6.4(c)). Its route rests on inputs that its §2.2, or ArithmeticTensorPricesPartII §8.1, states
   with locators. 15.3(i) does not depend on them, and 15.3(ii) does.
 - SchemeAndStackFoundations: quasi-coherent cohomology (§2.6), used in 8.5 and 9.3; the
-  two-lattice sequence (§2.26), used in 8.5; monomial bases over R-th powers, with the completed
-  local rings of smooth schemes over a perfect field (§0.32), used in 8.2; frames of finite locally
-  free direct images and the projection formula in frames (§0.33), used in 15.1; the rank of the
-  relative Frobenius (§0.29), used in 15.2.
+  two-lattice sequence (§2.26), used in 8.5; monomial bases over the images of the substitutions
+  x_i ↦ x_i^R, and over the subring of R-th powers of the completed local ring at a rational point
+  of a smooth scheme over a perfect field of characteristic p, R a power of p (§0.32), used in 8.2;
+  frames of finite locally free direct images and the projection formula in frames (§0.33), used
+  in 15.1; the rank of the relative Frobenius (§0.29), used in 15.2.
 
 Not in this roadmap:
 
@@ -2249,9 +2253,14 @@ satisfies (15.3).
 - §2.26 (the two-lattice sequence: H⁰ and H¹ of a quasi-coherent module on a noetherian scheme
   through its sections off finitely many closed points with affine complement and its completions
   there); used in 8.5.
-- §0.32 (monomial bases over R-th powers: power series and Laurent series in finitely many
-  variables are free over the subring of R-th powers on the monomials with exponents < R, orders
-  multiply by R, and the two-variable truncations); used in 8.2.
+- §0.32 (monomial bases over R-th powers: over a commutative ring A, power series in finitely many
+  variables and Laurent series in one variable are free, on the monomials with all exponents < R,
+  over the image of the substitution that fixes the coefficients and sends each variable to its
+  R-th power; that substitution multiplies orders by R; and the two-variable truncations. Only
+  clause (iv) identifies such an image with the subring of actual R-th powers: for the completed
+  local ring at a k-rational point of a k-scheme smooth of relative dimension d, with k perfect of
+  characteristic p and R a power of p, where the rank is R^d); used in 8.2, through clauses (ii)
+  and (iii).
 - §0.33 (frames of finite locally free direct images: the products b_d·e_i form a frame of f_*M,
   and the projection formula and base change are the identity on coordinates); used in 15.1.
 - §0.29 (scheme Frobenius). Its Tau Ceti declarations
