@@ -1,0 +1,1489 @@
+{
+ "roadmap": "TwistedBundlesAndHermitianPencilsPartIII",
+ "title": "Twisted bundles and hermitian pencils, part III: transport of relative classes, dilated families and the geometric deformation statement",
+ "parent": "TwistedBundlesAndHermitianPencils",
+ "summary": "The third part of the TwistedBundlesAndHermitianPencils series, serving the Tate conjecture for divisors on surfaces over finite fields through the exclusion statement of Part I and the planned Parts IV and V. It proves the descent of curve-zero relative classes along finite maps, the extension of classes of a marked fibre over a finite cover of a curve, the depth statement for dilatations along the bad fibres of a family, the travel statement along families of sheets, and the geometric deformation statement: a panel mapping birationally onto a given smooth projective surface over an algebraic closure of a finite field, with deformation data sufficient at every power of every prime ℓ ≠ p.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Transport of relative classes along finite maps and marked covers",
+   "targets": [
+    {
+     "id": "17.1",
+     "kind": "definition",
+     "name": "MarkedCover",
+     "statement": "For a curve S over k, an open U ⊂ S and a k-point φ of S, a cover of (S, U) marked over φ is a curve B over k with f : B → S finite, flat, surjective and étale over U, an open W ⊂ B and a k-point m ∈ W with f(m) = φ and W = f⁻¹(U) ∪ {m}; its degree is the rank of f. (a) f is finite locally free of constant rank e ≥ 1, and over an algebraically closed k the fibre over each k-point of U has e distinct k-points; (b) a finite surjective k-morphism of curves is flat; (c) if φ ∈ U then W = f⁻¹(U).",
+     "hypotheses": [
+      "S a curve over k (smooth, projective, connected, of dimension one)",
+      "U ⊂ S open",
+      "φ a k-point of S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/Transport.lean (Cover)"
+     },
+     "prerequisites": [
+      "mathlib:AlgebraicGeometry.IsFinite",
+      "mathlib:AlgebraicGeometry.Flat",
+      "mathlib:AlgebraicGeometry.Etale"
+     ],
+     "api": [
+      {
+       "name": "MarkedCover",
+       "role": "carrier",
+       "statement": "the data (B, f, W, m) with the conditions above"
+      },
+      {
+       "name": "MarkedCover.degree",
+       "role": "degree",
+       "statement": "the rank e ≥ 1 of the finite locally free f"
+      },
+      {
+       "name": "MarkedCover.card_fibre",
+       "role": "fibre count",
+       "statement": "over algebraically closed k, the fibre over a k-point of U has e distinct k-points"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity cover",
+       "kind": "computation",
+       "statement": "B = S, f = id, m = φ, W = U ∪ {φ} is a marked cover of degree 1 when U is nonempty"
+      },
+      {
+       "name": "empty open",
+       "kind": "non-example",
+       "statement": "for U = ∅ no marked cover exists, a closed point of a curve not being open"
+      }
+     ]
+    },
+    {
+     "id": "17.2",
+     "kind": "definition",
+     "name": "MarkedCover.Extends",
+     "statement": "For a pair (X, Z) with p : X → S and a cover (B, f, W, m) of (S, U) marked over φ, with X_W = X ×_S W, Z_W its preimage and X_m, Z_m the fibres over m, the cover extends (X, Z, p) at level n if restriction H²(X_W, Z_W; ℤ/n) → H²(X_m, Z_m; ℤ/n) is onto; (a) the condition does not depend on the choice of fibre products.",
+     "hypotheses": [
+      "(X, Z) a pair, p : X → S",
+      "a cover of (S, U) marked over φ",
+      "n ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/Transport.lean (Cover.Extends); pairs at lean/OAI/NumberTheory/Transcendence/Deep/Et/SchPair.lean (SchPair)"
+     },
+     "prerequisites": [
+      "target:17.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.3"
+     ],
+     "api": [
+      {
+       "name": "MarkedCover.Extends",
+       "role": "predicate",
+       "statement": "surjectivity of restriction to the marked fibre on H² of pairs"
+      },
+      {
+       "name": "MarkedCover.extends_iff_of_isPullback",
+       "role": "invariance",
+       "statement": "the condition is the same for any cartesian squares"
+      }
+     ],
+     "tests": [
+      {
+       "name": "level one",
+       "kind": "degenerate",
+       "statement": "at n = 1, or with Z = X, every cover extends"
+      },
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "for X = S × F and Z = S × G the identity cover extends at every level"
+      }
+     ]
+    },
+    {
+     "id": "17.3",
+     "kind": "definition",
+     "name": "OneAffineFibre",
+     "statement": "(X, Z, p) has one affine fibre over U if for some k-point σ of U the fibre X_σ has X_σ ∖ Z_σ affine and smooth of relative dimension 2 over k.",
+     "hypotheses": [
+      "(X, Z) a pair, p : X → S",
+      "U ⊂ S open"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/Transport.lean (OneAffine)"
+     },
+     "prerequisites": [
+      "mathlib:AlgebraicGeometry.SmoothOfRelativeDimension",
+      "mathlib:AlgebraicGeometry.IsAffineHom"
+     ],
+     "api": [
+      {
+       "name": "OneAffineFibre",
+       "role": "predicate",
+       "statement": "some fibre over a k-point of U has affine smooth open part of dimension 2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "plane minus a line",
+       "kind": "computation",
+       "statement": "X = ℙ² × S, Z = line × S: the open part is 𝔸²"
+      },
+      {
+       "name": "no boundary",
+       "kind": "non-example",
+       "statement": "X = ℙ² × S, Z = ∅: ℙ² is not affine"
+      }
+     ]
+    },
+    {
+     "id": "17.4",
+     "kind": "theorem",
+     "name": "surjective_H1_and_vanishing_of_universalHomeomorphOver",
+     "statement": "Let k be separably closed and n ≥ 1, g : X → Y proper with Y of finite type over k and X irreducible of dimension at most 1, U ⊂ Y open with g⁻¹(U) → U a universal homeomorphism and g(X) ∩ U ≠ ∅, and Z = Y ∖ U reduced. Then (a) Z ≠ Y; (b) g^* : H¹(Y; ℤ/n) → H¹(X; ℤ/n) is onto; (c) a class y ∈ H²(Y; ℤ/n) with g^*y = 0 and y|_Z = 0 is 0.",
+     "hypotheses": [
+      "k separably closed",
+      "g proper, Y of finite type over k",
+      "X irreducible, dim X ≤ 1",
+      "g⁻¹(U) → U a universal homeomorphism, g(X) ∩ U ≠ ∅"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/TransportDescent.lean (Over, Over.exc, low, step), which has the case of k algebraically closed and g satisfying the lifting condition of (d) only; the statement for separably closed k and universal homeomorphisms is not in the library"
+     },
+     "prerequisites": [
+      "gap:proper-excision",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.0.4",
+      "mathlib:AlgebraicGeometry.IsProper",
+      "mathlib:AlgebraicGeometry.UniversallyInjective",
+      "mathlib:AlgebraicGeometry.UniversallyClosed"
+     ],
+     "api": [
+      {
+       "name": "ne_top_of_universalHomeomorphOver",
+       "role": "nondegeneracy",
+       "statement": "Z ≠ Y"
+      },
+      {
+       "name": "H1_surjective",
+       "role": "surjectivity",
+       "statement": "g^* onto on H¹"
+      },
+      {
+       "name": "H2_eq_zero_of_pullback_eq_zero",
+       "role": "vanishing",
+       "statement": "y = 0 when g^*y = 0 and y|_Z = 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "nodal cubic",
+       "kind": "computation",
+       "statement": "the normalisation ℙ¹ → Y of a nodal cubic, an isomorphism off the node: H¹(Y; ℤ/n) ≅ ℤ/n maps onto H¹(ℙ¹; ℤ/n) = 0, and H²(Y) → H²(node) ⊕ H²(ℙ¹) is injective"
+      },
+      {
+       "name": "elliptic curve over a point",
+       "kind": "non-example",
+       "statement": "Y = Spec k, X an elliptic curve and n > 1 invertible in k: g is a universal homeomorphism over U = ∅ only, and H¹(Y) = 0 does not map onto H¹(X; ℤ/n) ≅ (ℤ/n)² ≠ 0, so g(X) ∩ U ≠ ∅ is needed (at n = 1 every group is 0; at n = p in characteristic p, H¹(X; ℤ/p) has rank the p-rank of X, 0 or 1)"
+      }
+     ]
+    },
+    {
+     "id": "17.5",
+     "kind": "theorem",
+     "name": "restrict_eq_zero_of_dim_le_one",
+     "statement": "Let k be algebraically closed, P projective over k, n ≥ 1 and v ∈ H²(P; ℤ/n) vanishing on every curve on P. Then v|_Y = 0 for every closed subscheme Y ⊂ P of dimension at most 1.",
+     "hypotheses": [
+      "k algebraically closed",
+      "P projective over k",
+      "v vanishes on curves (TwistedBundlesAndHermitianPencils §4.4)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/TransportDescent.lean (remove, vanish), which has the case of positive characteristic only, with resolution as a class; the statement for every algebraically closed field is not in the library"
+     },
+     "prerequisites": [
+      "target:17.4",
+      "roadmap:SchemeAndStackFoundations §4.13",
+      "roadmap:EtaleCohomologyFoundations §F.0.4",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.4"
+     ],
+     "api": [
+      {
+       "name": "restrict_eq_zero_of_dim_le_one",
+       "role": "vanishing",
+       "statement": "v|_Y = 0 for closed Y of dimension ≤ 1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "degree one",
+       "kind": "non-example",
+       "statement": "on a nodal cubic and for n > 1 invertible in k, the loop class of H¹(·; ℤ/n) ≅ ℤ/n vanishes on every curve (every curve maps through a point or the normalisation ℙ¹, where H¹ = 0) but not on the cubic, so the analogue in degree 1 fails"
+      },
+      {
+       "name": "line class",
+       "kind": "computation",
+       "statement": "on ℙ² with char k ≠ 2 the class of a line in H²(ℙ²; ℤ/2) restricts to the generator on a line, so it does not vanish on curves"
+      }
+     ]
+    },
+    {
+     "id": "17.6",
+     "kind": "theorem",
+     "name": "germ_eq_of_constant_off_point",
+     "statement": "Let k be algebraically closed, W a smooth connected curve over k (not necessarily proper), m a closed point and F an abelian sheaf on the small étale site of W whose restriction to W ∖ {m} is constant. Then every element of the stalk F_m is the germ of a global section.",
+     "hypotheses": [
+      "k algebraically closed",
+      "W a smooth connected curve over k",
+      "F|_{W∖{m}} constant"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/Puncture.lean and SurfaceTate/Split.lean (the library maps F, injectively on stalks, to the product of a sheaf supported at m and a constant sheaf)"
+     },
+     "prerequisites": [
+      "mathlib:AlgebraicGeometry.Scheme.smallEtaleTopology",
+      "mathlib:AlgebraicGeometry.Etale"
+     ],
+     "api": [
+      {
+       "name": "germ_surjective_of_constant_off_point",
+       "role": "surjectivity",
+       "statement": "Γ(W, F) → F_m is onto"
+      }
+     ],
+     "tests": [
+      {
+       "name": "skyscraper",
+       "kind": "computation",
+       "statement": "a skyscraper sheaf at m: its stalk is its global sections"
+      },
+      {
+       "name": "double cover",
+       "kind": "non-example",
+       "statement": "char k ≠ 2, W = 𝔾_m, m = 1, F the pushforward of ℤ/2 along t ↦ t²: F is not constant off m, its stalk at m is (ℤ/2)² and its global sections are ℤ/2"
+      }
+     ]
+    },
+    {
+     "id": "18.1",
+     "kind": "theorem",
+     "name": "Transport.descend",
+     "statement": "Let k be algebraically closed and algebraic over a finite field, f : (P, ∂P) → (Q, ∂Q) a finite map of pairs over k with f⁻¹(∂Q) = ∂P, P projective, integral, of dimension 2, ∂P integral of dimension 1, Q separated of finite type, and an open V ⊂ Q with f⁻¹(V) → V an isomorphism and f(x) ∈ V for some x ∈ ∂P. For n ≥ 1 with n ≠ 0 in k, every curve-zero v ∈ H²(P, ∂P; ℤ/n) is f^*u for some u ∈ H²(Q, ∂Q; ℤ/n).",
+     "hypotheses": [
+      "k algebraically closed and algebraic over a finite field",
+      "n ≠ 0 in k",
+      "f finite, f⁻¹(∂Q) = ∂P",
+      "isomorphism over an open meeting f(∂P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/Transport.lean (Transport.descend), SurfaceTate/TransportDescent.lean (descend); class inputs at lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Assembly/TateSurface.lean"
+     },
+     "prerequisites": [
+      "target:18.2"
+     ],
+     "api": [
+      {
+       "name": "Transport.descend",
+       "role": "descent",
+       "statement": "curve-zero relative classes are pulled back from Q"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "f = id: every class descends"
+      },
+      {
+       "name": "conic in the plane",
+       "kind": "computation",
+       "statement": "P = ℙ², ∂P a smooth conic, char ≠ 2, n = 2: the curve-zero subgroup is 0"
+      }
+     ]
+    },
+    {
+     "id": "18.2",
+     "kind": "theorem",
+     "name": "descend_curveZero",
+     "statement": "Let k be algebraically closed of any characteristic and n ≥ 1, with (P, ∂P), (Q, ∂Q), f and V as in 18.1. Then every curve-zero v ∈ H²(P, ∂P; ℤ/n) is f^*u for some u ∈ H²(Q, ∂Q; ℤ/n). Route: 17.4(b) on the boundary; proper excision for Z = ∂Q ∪ (Q ∖ V); 17.5 on f⁻¹(Z); gluing and the sequence of the pair.",
+     "hypotheses": [
+      "k algebraically closed",
+      "n ≥ 1",
+      "hypotheses of 18.1 on f, P, Q, V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/TransportDescent.lean (descend, correct), which has the case 18.1 only; the general statement is not in the library"
+     },
+     "prerequisites": [
+      "target:17.4",
+      "target:17.5",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.3",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.4",
+      "gap:proper-excision"
+     ],
+     "api": [
+      {
+       "name": "descend_curveZero",
+       "role": "descent",
+       "statement": "curve-zero classes descend for every n ≥ 1 over every algebraically closed field"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "f = id"
+      },
+      {
+       "name": "level one",
+       "kind": "degenerate",
+       "statement": "n = 1: all groups vanish"
+      }
+     ]
+    },
+    {
+     "id": "19.1",
+     "kind": "theorem",
+     "name": "Transport.lift",
+     "statement": "Let k be algebraically closed and algebraic over a finite field, S a curve over k, U ⊂ S open, φ a k-point not in U, (X, Z) a pair with p : X → S proper and smooth over U, Z the image of D → X with D → S smooth over U, with one affine fibre over U, ℓ a prime with ℓ ≠ 0 in k and t ≥ 0. Then some cover of (S, U) marked over φ extends (X, Z, p) at level ℓ^t.",
+     "hypotheses": [
+      "k algebraically closed and algebraic over a finite field",
+      "p proper, smooth over U; D → S smooth over U",
+      "one affine fibre over U",
+      "ℓ ≠ 0 in k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/Transport.lean (Transport.lift), SurfaceTate/TransportProof.lean (transport)"
+     },
+     "prerequisites": [
+      "target:19.2"
+     ],
+     "api": [
+      {
+       "name": "Transport.lift",
+       "role": "extension",
+       "statement": "a marked cover extending the pair at level ℓ^t"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "the identity cover extends a constant family"
+      }
+     ]
+    },
+    {
+     "id": "19.2",
+     "kind": "theorem",
+     "name": "exists_markedCover_extends",
+     "statement": "Let k be algebraically closed and n ≥ 1 invertible in k, with S, U, φ, (X, Z), p and D as in 19.1. Then some cover of (S, U) marked over φ extends (X, Z, p) at level n. Route: the direct images R^i of the relative cochains are finite locally constant on U and vanish for i < 2 there (affine fibre, compact-support vanishing, local acyclicity); a connected finite étale cover trivialising R² and its normalisation give the marked cover; 17.6 and the Leray edge map extend the classes of the marked fibre.",
+     "hypotheses": [
+      "k algebraically closed",
+      "n invertible in k",
+      "hypotheses of 19.1 with level n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceTate/TransportProof.lean (one, lisse, transport), which has the case 19.1 only; the general statement is not in the library"
+     },
+     "prerequisites": [
+      "target:17.1",
+      "target:17.2",
+      "target:17.3",
+      "target:17.6",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.3",
+      "roadmap:EtaleCohomologyFoundations §0.7",
+      "roadmap:EtaleCohomologyFoundations §F.0.2",
+      "roadmap:EtaleCohomologyFoundations §F.2.1",
+      "roadmap:EtaleCohomologyFoundations §F.2.3",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleDualityAndPerverseSheaves §4.1",
+      "roadmap:SchemeAndStackFoundations §2.2",
+      "roadmap:SchemeAndStackFoundations §4.13",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:RankGapsOnThickCrosses Conventions"
+     ],
+     "api": [
+      {
+       "name": "exists_markedCover_extends",
+       "role": "extension",
+       "statement": "a marked cover extending the pair at every level n invertible in k"
+      },
+      {
+       "name": "relCohomology_locallyConstant",
+       "role": "lisse",
+       "statement": "R^i of the relative cochains is finite locally constant on U, zero for i < 2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "R² is constant and the identity cover serves"
+      },
+      {
+       "name": "Legendre family at p",
+       "kind": "non-example",
+       "statement": "for n = p the direct images are not locally constant (ordinary versus supersingular fibres), so the route needs n invertible"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Dilated families, dilatations and echoes",
+   "targets": [
+    {
+     "id": "20.1",
+     "kind": "definition",
+     "name": "Panel.Path",
+     "statement": "A path of a panel P of degree d is an affine smooth k-curve B with a regular function τ whose zero scheme is a k-point b, a proper π : X → B with a flag split over π in degree d, and i : P.X → X exhibiting P.X as the fibre over b with i^*F the flag of P. Its jets X_j are the thickenings cut out by (π^*τ)^j. (a) X_0 = ∅, X_j ⊂ X_{j+1}, X_1 is the fibre; (b) base change along an étale map with a point over b gives a path with isomorphic jets.",
+     "hypotheses": [
+      "P a panel of degree d over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceFlags/Path.lean (Panel.Path)"
+     },
+     "prerequisites": [
+      "roadmap:RankGapsOnThickCrosses §1.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "mathlib:AlgebraicGeometry.SmoothOfRelativeDimension",
+      "mathlib:AlgebraicGeometry.IsProper"
+     ],
+     "api": [
+      {
+       "name": "Panel.Path",
+       "role": "carrier",
+       "statement": "the path data"
+      },
+      {
+       "name": "Panel.Path.jet",
+       "role": "jets",
+       "statement": "the j-th thickening with the pulled-back flag"
+      },
+      {
+       "name": "Panel.Path.baseChange",
+       "role": "étale base change",
+       "statement": "jets are preserved along étale maps with a point over b"
+      }
+     ],
+     "tests": [
+      {
+       "name": "product path",
+       "kind": "computation",
+       "statement": "X = P.X × 𝔸¹: jets are P.X × Spec k[τ]/(τ^j)"
+      },
+      {
+       "name": "double point",
+       "kind": "non-example",
+       "statement": "τ = σ² would make the first jet nonreduced"
+      }
+     ]
+    },
+    {
+     "id": "20.2",
+     "kind": "definition",
+     "name": "Dilation",
+     "statement": "A dilated family of degree d over k is a base curve C, a line bundle Δ with section δ and deg Δ ≥ 0, a scheme X with an ample line bundle, π : X → C and a flag F over π in degree d with H ⊗ H_x⁻¹ ≅ π^*Δ; its pair is (L.X, D_L) = (X, D_1). (a) δ ≠ 0 makes δ regular and deg Δ ≥ 0 automatic; (b) over π⁻¹(good δ), δ identifies H_x with H.",
+     "hypotheses": [
+      "C a base curve over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Dilation.lean (Dilation); degree at lean/OAI/AlgebraicGeometry/FunctionFieldBSD/IntersectionTheory/Defs.lean"
+     },
+     "prerequisites": [
+      "roadmap:RankGapsOnThickCrosses §1.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.1",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple"
+     ],
+     "api": [
+      {
+       "name": "Dilation",
+       "role": "carrier",
+       "statement": "the dilated family"
+      },
+      {
+       "name": "Dilation.pair",
+       "role": "pair",
+       "statement": "(X, D_1)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant dilated family",
+       "kind": "computation",
+       "statement": "X = P.X × C, Δ = O, δ = 1"
+      },
+      {
+       "name": "negative degree",
+       "kind": "non-example",
+       "statement": "Δ = O(−1) on ℙ¹ with δ = 0 is excluded"
+      }
+     ]
+    },
+    {
+     "id": "20.3",
+     "kind": "definition",
+     "name": "Dilation.Eval",
+     "statement": "An evaluation of a dilated family L at a path R of P: a place c cut out by a regular section t_c of a degree-1 line bundle, ι : P.X → L.X exhibiting P.X as the fibre over c with ι^*F the flag of P, and closed immersions ι_j from the jets of R cut out by (π^*t_c)^j, compatible, with δ pulling back to 1 and the flags agreeing. (a) ι is a map of pairs with ι⁻¹(D_L) = D_P; (b) c ∈ good(δ).",
+     "hypotheses": [
+      "L a dilated family of degree d",
+      "R a path of a panel P of degree d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Dilation.lean (Dilation.Eval)"
+     },
+     "prerequisites": [
+      "target:20.1",
+      "target:20.2"
+     ],
+     "api": [
+      {
+       "name": "Dilation.Eval",
+       "role": "carrier",
+       "statement": "the evaluation"
+      },
+      {
+       "name": "Dilation.Eval.isMapOfPairs",
+       "role": "pairs",
+       "statement": "ι is a map of pairs"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant family",
+       "kind": "computation",
+       "statement": "the constant dilated family evaluates at the product path at every place"
+      },
+      {
+       "name": "zero of δ",
+       "kind": "non-example",
+       "statement": "no evaluation at a place where δ vanishes"
+      }
+     ]
+    },
+    {
+     "id": "20.4",
+     "kind": "definition",
+     "name": "Dilation.Travel",
+     "statement": "A travel of L from (A, R, κ): a path R_A of A, an evaluation φ of L at R_A with fibre map ι_φ, e ≥ 1, evaluations σ_1, …, σ_e of L at R at pairwise distinct points, and deg Δ ≤ κ·e.",
+     "hypotheses": [
+      "L a dilated family of degree d",
+      "A a panel of degree d",
+      "R a path of P",
+      "κ ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Dilation.lean (Dilation.Travel)"
+     },
+     "prerequisites": [
+      "target:20.3"
+     ],
+     "api": [
+      {
+       "name": "Dilation.Travel",
+       "role": "carrier",
+       "statement": "the travel"
+      },
+      {
+       "name": "Dilation.Travel.fibreMap",
+       "role": "fibre map",
+       "statement": "ι_φ : (A.X, D_A) → (L.X, D_L)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cost zero",
+       "kind": "computation",
+       "statement": "the constant dilated family with deg Δ = 0 has a travel of cost 0"
+      },
+      {
+       "name": "degree one",
+       "kind": "non-example",
+       "statement": "deg Δ = 1 admits no travel of cost 0"
+      }
+     ]
+    },
+    {
+     "id": "20.5",
+     "kind": "definition",
+     "name": "Family.Painted",
+     "statement": "For a family M of degree d over S and i : V → M.X, a flag on V is painted from M along i if s∘i maps into the good locus of the ink, H_x = H = i^*H_M, x, y, w are pulled back, and the marks are the marks of M pulled back and read through the trivialisation of the ink. (a) If s∘i maps into the good locus there is exactly one painted flag; (b) painting is stable under pullback; (c) the flags of TwistedBundlesAndHermitianPencilsPartII §3.1(e) are painted.",
+     "hypotheses": [
+      "M a family of degree d over S",
+      "i : V → M.X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Family.lean (Family.Painted, Painted.pull, Painted.unique)"
+     },
+     "prerequisites": [
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §1.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §3.1",
+      "roadmap:RankGapsOnThickCrosses §1.1",
+      "roadmap:RankGapsOnThickCrosses §1.2"
+     ],
+     "api": [
+      {
+       "name": "Family.Painted",
+       "role": "predicate",
+       "statement": "the flag is painted from M along i"
+      },
+      {
+       "name": "Family.Painted.pull",
+       "role": "pullback",
+       "statement": "painting is stable under pullback"
+      },
+      {
+       "name": "Family.Painted.unique",
+       "role": "uniqueness",
+       "statement": "at most one painted flag along a given map"
+      }
+     ],
+     "tests": [
+      {
+       "name": "corner sections",
+       "kind": "computation",
+       "statement": "painted marks take the values δ_ij on the corner sections"
+      }
+     ]
+    },
+    {
+     "id": "21.1",
+     "kind": "definition",
+     "name": "Sprout",
+     "statement": "A dilatation of x along r by δ (the notion of SchemeAndStackFoundations §5.14, added at the end of its Layer 5): (Y, f, b, y) with s∘f = r∘b and f^*x = b^*δ·y, universal among such data. Used: uniqueness up to unique isomorphism, restriction to opens, change of δ by a unit.",
+     "hypotheses": [
+      "s : X → S, L, x a section of L",
+      "r : T → S, (Δ, δ) a gauge on T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Sprout.lean (Sprout)"
+     },
+     "prerequisites": [
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §3.1",
+      "gap:dilatations-of-a-section",
+      "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf"
+     ],
+     "api": [
+      {
+       "name": "Sprout",
+       "role": "carrier",
+       "statement": "the dilatation with its universal property"
+      }
+     ],
+     "tests": [
+      {
+       "name": "basic example",
+       "kind": "computation",
+       "statement": "δ = t^N, x = v on 𝔸²: Y = Spec k[t, u] with v = t^N u"
+      },
+      {
+       "name": "not the blow-up",
+       "kind": "non-example",
+       "statement": "x = 0, δ = t: Y = Spec k[t, u]/(tu), unlike the blow-up of (t)"
+      }
+     ]
+    },
+    {
+     "id": "21.2",
+     "kind": "theorem",
+     "name": "sprout_exists",
+     "statement": "If s is flat and separated of finite type, x is regular and cuts out D with D → S flat, r is flat and affine, T is locally noetherian and δ is regular, then a dilatation of x along r by δ exists with f affine, b flat and separated of finite type and y regular; over good(δ) it is the base change, and {y = 0} = D ×_S T.",
+     "hypotheses": [
+      "s flat, separated of finite type",
+      "x regular, D flat over S",
+      "r flat and affine",
+      "T locally noetherian, δ regular"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/SproutExists.lean (sprout_exists), SurfaceDeformation/SproutBase.lean"
+     },
+     "prerequisites": [
+      "target:21.1",
+      "gap:dilatations-of-a-section",
+      "tauceti:TauCeti.AlgebraicGeometry.totalSpace"
+     ],
+     "api": [
+      {
+       "name": "sprout_exists",
+       "role": "existence",
+       "statement": "the dilatation exists with f affine, b flat of finite type, y regular"
+      },
+      {
+       "name": "sprout_baseChange_good",
+       "role": "good locus",
+       "statement": "over good(δ) it is X ×_S T"
+      },
+      {
+       "name": "sprout_zero",
+       "role": "zero scheme",
+       "statement": "{y = 0} = D ×_S T"
+      }
+     ],
+     "tests": [
+      {
+       "name": "basic example",
+       "kind": "computation",
+       "statement": "Y ≅ 𝔸² flat over the t-line"
+      },
+      {
+       "name": "x = 0",
+       "kind": "non-example",
+       "statement": "without x regular, Spec k[t, u]/(tu) is not flat"
+      }
+     ]
+    },
+    {
+     "id": "21.3",
+     "kind": "definition",
+     "name": "Hull",
+     "statement": "A hull of a family M over r : C → B with gauge δ: good(δ) nonempty, f : X → M.X affine, π : X → C, a flag F with (X, f, π, x_F) a dilatation of x_M along r by δ, F over π in degree d, H ⊗ H_x⁻¹ ≅ π^*Δ, and u^*F painted from M along f∘u wherever δ pulls back to 1. (a) if r^*ink | δ painting is possible there; (b) its dilated family is a dilated family of degree d.",
+     "hypotheses": [
+      "M a family of degree d over a base curve B",
+      "r : C → B a morphism of base curves",
+      "(Δ, δ) a gauge on C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Hull.lean (Hull, dilation)"
+     },
+     "prerequisites": [
+      "target:20.2",
+      "target:20.5",
+      "target:21.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §1.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §3.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.1"
+     ],
+     "api": [
+      {
+       "name": "Hull",
+       "role": "carrier",
+       "statement": "the hull"
+      },
+      {
+       "name": "Hull.dilation",
+       "role": "dilated family",
+       "statement": "the dilated family of a hull"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial hull",
+       "kind": "computation",
+       "statement": "unit ink, r = id, δ = 1: the hull is M.X"
+      }
+     ]
+    },
+    {
+     "id": "21.4",
+     "kind": "theorem",
+     "name": "hull_exists",
+     "statement": "If r is finite and flat, good(δ) is nonempty and r^*ink(M) | δ, a hull of M over r with gauge δ exists.",
+     "hypotheses": [
+      "r finite and flat",
+      "good(δ) ≠ ∅",
+      "r^*ink(M) | δ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Hull.lean (hull_exists)"
+     },
+     "prerequisites": [
+      "target:20.5",
+      "target:21.2",
+      "target:21.3",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §1.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §3.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.1"
+     ],
+     "api": [
+      {
+       "name": "hull_exists",
+       "role": "existence",
+       "statement": "a hull exists under the divisibility condition"
+      }
+     ],
+     "tests": [
+      {
+       "name": "degenerate",
+       "kind": "computation",
+       "statement": "r = id and δ = ink gives M itself with its painted flag"
+      }
+     ]
+    },
+    {
+     "id": "22.1",
+     "kind": "definition",
+     "name": "Echo",
+     "statement": "E echoes Y along a closed S at level n if restriction H^q_S(Y; ℤ/n) → H^q_{S∩E}(E; ℤ/n) is bijective for all q. (a) open excision; (b) étale excision along maps that are isomorphisms over S; (c) Mayer–Vietoris gluing.",
+     "hypotheses": [
+      "i : E → Y a closed immersion",
+      "S ⊂ Y closed",
+      "n ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Echo.lean (Echo, Echo.open_iff, Echo.excise_iff), SurfaceDeformation/EchoGlue.lean"
+     },
+     "prerequisites": [
+      "roadmap:EtaleCohomologyFoundations §0.7",
+      "roadmap:PurityForFlatCohomology §0.2"
+     ],
+     "api": [
+      {
+       "name": "Echo",
+       "role": "predicate",
+       "statement": "bijectivity of restriction with supports"
+      },
+      {
+       "name": "Echo.open_iff",
+       "role": "excision",
+       "statement": "echoes may be computed on an open containing S"
+      },
+      {
+       "name": "Echo.excise_iff",
+       "role": "étale excision",
+       "statement": "echoes transport along étale maps isomorphic over S"
+      },
+      {
+       "name": "Echo.glue",
+       "role": "gluing",
+       "statement": "Mayer–Vietoris for two opens"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty support",
+       "kind": "degenerate",
+       "statement": "S = ∅: always"
+      },
+      {
+       "name": "two points",
+       "kind": "non-example",
+       "statement": "for n > 1, {0, 1} does not echo 𝔸¹ along 𝔸¹ at level n: H⁰ restricts ℤ/n diagonally into (ℤ/n)² (at n = 1 every E echoes)"
+      },
+      {
+       "name": "level p",
+       "kind": "non-example",
+       "statement": "in characteristic p the origin does not echo 𝔸¹ at level p"
+      }
+     ]
+    },
+    {
+     "id": "22.2",
+     "kind": "theorem",
+     "name": "Echo.pair",
+     "statement": "If E echoes Y along S at level n, restriction H^q(Y, E; ℤ/n) → H^q(Y ∖ S, E ∖ S; ℤ/n) is bijective for every q.",
+     "hypotheses": [
+      "E echoes Y along S at level n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Echo.lean (Echo.pair)"
+     },
+     "prerequisites": [
+      "target:22.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.3",
+      "roadmap:EtaleCohomologyFoundations §0.7",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:RankGapsOnThickCrosses Conventions"
+     ],
+     "api": [
+      {
+       "name": "Echo.pair",
+       "role": "bijectivity",
+       "statement": "restriction to the complement is bijective on relative cohomology"
+      }
+     ],
+     "tests": [
+      {
+       "name": "S = Y",
+       "kind": "degenerate",
+       "statement": "the conclusion is H^q(Y, E) = 0, as the long exact sequence also gives"
+      }
+     ]
+    },
+    {
+     "id": "22.3",
+     "kind": "definition",
+     "name": "Deep",
+     "statement": "x is deep for g at N if for every base curve C, r : C → B, gauge δ on C with good(δ) nonempty and δ = (r^*g)^N near bad(δ), every dilatation (Y, f, b, y) of x along r by δ with f affine and b flat and locally of finite type, every E cut out by y and every n ≠ 0 in k, E echoes Y along b⁻¹(C ∖ good δ) at level n.",
+     "hypotheses": [
+      "B a base curve, s : X → B",
+      "x a section of a line bundle",
+      "g a gauge on B",
+      "N ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Sweep.lean (Deep), over the library's Sprout structures"
+     },
+     "prerequisites": [
+      "target:21.1",
+      "target:22.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §3.1"
+     ],
+     "api": [
+      {
+       "name": "Deep",
+       "role": "predicate",
+       "statement": "the echo property for all such dilatations"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit gauge",
+       "kind": "degenerate",
+       "statement": "good(g) = B: every x is deep"
+      }
+     ]
+    },
+    {
+     "id": "22.4",
+     "kind": "theorem",
+     "name": "eventually_deep",
+     "statement": "Let k be algebraically closed, s : X → B separated of finite type, x cutting out D, and g a gauge with nonempty good locus over which D → B is smooth. Then x is deep for g at N for all large N. Route: charts and a bound from uniform approximation; reduction to affine charts; approximation over the henselisation; an étale tube onto K′ × 𝔸¹; homotopy invariance on the cylinder; étale excision.",
+     "hypotheses": [
+      "k algebraically closed",
+      "s separated of finite type",
+      "D → B smooth over good(g)",
+      "good(g) ≠ ∅"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Sweep.lean (eventually_deep), with Deep.lean, EchoGlue.lean, Tube.lean, TubeLocal.lean, EchoTube.lean, Lift.lean, LiftRing.lean and Correction.lean"
+     },
+     "prerequisites": [
+      "target:21.1",
+      "target:21.2",
+      "target:22.1",
+      "target:22.3",
+      "roadmap:AdicEtaleGeometry §A1.0.4",
+      "gap:uniform-approximation-over-a-base",
+      "roadmap:SchemeAndStackFoundations §0.12",
+      "roadmap:SchemeAndStackFoundations §0.13",
+      "roadmap:SchemeAndStackFoundations §0.14",
+      "gap:dilatations-of-a-section",
+      "roadmap:LefschetzPencilsAndVanishingCycles §2.5",
+      "roadmap:AdicSpacesPartIII §R2.1",
+      "roadmap:EtaleCohomologyFoundations §0.7",
+      "roadmap:PurityForFlatCohomology §0.2",
+      "roadmap:RankGapsOnThickCrosses Conventions"
+     ],
+     "api": [
+      {
+       "name": "eventually_deep",
+       "role": "depth",
+       "statement": "x is deep for g at all large N, uniformly in C, r, δ and n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "basic example",
+       "kind": "computation",
+       "statement": "x = v, g = t: H^q with supports on {t = 0} in 𝔸² and at the origin of 𝔸¹ agree"
+      },
+      {
+       "name": "unit gauge",
+       "kind": "degenerate",
+       "statement": "good(g) = B: the first check of 22.3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Travel along families of sheets and the geometric deformation statement",
+   "targets": [
+    {
+     "id": "23.1",
+     "kind": "definition",
+     "name": "Family.Dock",
+     "statement": "A dock of a panel P in a family M over a base curve B at a place o: i : P.X → M.X exhibiting P.X as the fibre over o, with o in good(ink) and the flag of P painted from M along i. M is fair over V if s is smooth of relative dimension 2 and D_M → B smooth of relative dimension 1 over V. (a) a contained sheet has a dock; (b) i⁻¹(D_M) = D_P; (c) if P.X and D_P are smooth, M is fair over an open containing o.",
+     "hypotheses": [
+      "M a family of degree d over a base curve B",
+      "P a panel of degree d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Dock.lean (Dock), SurfaceDeformation/Fair.lean"
+     },
+     "prerequisites": [
+      "target:20.5",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §1.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §3.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.smoothLocus",
+      "mathlib:Algebra.IsSmoothAt.of_formallySmooth_fiber",
+      "mathlib:AlgebraicGeometry.SmoothOfRelativeDimension",
+      "mathlib:AlgebraicGeometry.IsProper"
+     ],
+     "api": [
+      {
+       "name": "Family.Dock",
+       "role": "carrier",
+       "statement": "the dock"
+      },
+      {
+       "name": "Family.Fair",
+       "role": "predicate",
+       "statement": "fairness over an open"
+      },
+      {
+       "name": "Family.Dock.fair_nhds",
+       "role": "fairness near a dock",
+       "statement": "M is fair over an open containing the place of a dock with smooth fibre"
+      }
+     ],
+     "tests": [
+      {
+       "name": "double planes",
+       "kind": "non-example",
+       "statement": "z² = xy − b·w² is fair over no open containing b = 0"
+      },
+      {
+       "name": "ink",
+       "kind": "non-example",
+       "statement": "no dock at a place where the ink vanishes"
+      }
+     ]
+    },
+    {
+     "id": "23.2",
+     "kind": "theorem",
+     "name": "Family.Dock.route",
+     "statement": "A route of M for P over u : C → B at a place c is a path of P with an étale map from its base to C sending its point to c, whose total space with its flag is the base change of M, painted from M. If P has a dock at u(c), for every open O ∋ u(c) a route exists whose base maps into O.",
+     "hypotheses": [
+      "P has a dock in M at u(c)",
+      "O ∋ u(c) open"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Route.lean (Route, Family.Dock.route)"
+     },
+     "prerequisites": [
+      "target:20.1",
+      "target:20.5",
+      "target:23.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §3.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "mathlib:AlgebraicGeometry.Etale"
+     ],
+     "api": [
+      {
+       "name": "Family.Route",
+       "role": "carrier",
+       "statement": "the route"
+      },
+      {
+       "name": "Family.Dock.route",
+       "role": "existence",
+       "statement": "a route through every neighbourhood"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "computation",
+       "statement": "u = id: the restriction of M near o"
+      },
+      {
+       "name": "bad ink",
+       "kind": "non-example",
+       "statement": "no route at a place outside good(ink)"
+      }
+     ]
+    },
+    {
+     "id": "23.3",
+     "kind": "theorem",
+     "name": "travel",
+     "statement": "Let k be algebraically closed and algebraic over a finite field, A and S panels of degree d with S.X and D_S smooth, docks of A at a and of S at b ≠ a in a family M over a base curve, and ℓ ≠ 0 in k. Then there are a path R of S with total space smooth of relative dimension 2 and κ ∈ ℕ such that for every t ≥ 0 some dilated family L has a travel from (A, R, κ) with ι_φ^* : H²(L.X, D_L; ℤ/ℓ^t) → H²(A.X, D_A; ℤ/ℓ^t) onto; R and κ do not depend on t.",
+     "hypotheses": [
+      "k algebraically closed and algebraic over a finite field",
+      "S.X, D_S smooth",
+      "docks at a ≠ b",
+      "ℓ ≠ 0 in k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Travel.lean (travel), with Passage.lean, Clip.lean, TravelEval.lean, JetShift.lean and Embark.lean"
+     },
+     "prerequisites": [
+      "target:23.4"
+     ],
+     "api": [
+      {
+       "name": "travel",
+       "role": "travel",
+       "statement": "the travel statement at the powers of ℓ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "level one",
+       "kind": "degenerate",
+       "statement": "t = 0: any travel works"
+      }
+     ]
+    },
+    {
+     "id": "23.4",
+     "kind": "theorem",
+     "name": "exists_travel_surjective",
+     "statement": "Let k be algebraically closed, with M, A, S, a, b as in 23.3. Then there are R and κ as there such that for every n ≥ 1 invertible in k some dilated family L has a travel from (A, R, κ) with ι_φ^* onto on H² of pairs at level n; R and κ do not depend on n. Route: gauge g = ink·O(F) with F = (B ∖ V) ∪ {a}; depth 22.4; path by 23.2; κ = N·deg g; marked cover by 19.2; clipping δ = r^*g^N·σ_m^{−μ}; hull 21.4; echo; evaluations; surjectivity by 22.2 and 19.2.",
+     "hypotheses": [
+      "k algebraically closed",
+      "n invertible in k",
+      "hypotheses of 23.3"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Travel.lean (travel), which has the case 23.3 only; the general statement is not in the library"
+     },
+     "prerequisites": [
+      "target:17.1",
+      "target:17.2",
+      "target:17.3",
+      "target:19.2",
+      "target:20.1",
+      "target:20.3",
+      "target:20.4",
+      "target:20.5",
+      "target:21.2",
+      "target:21.3",
+      "target:21.4",
+      "target:22.2",
+      "target:22.3",
+      "target:22.4",
+      "target:23.1",
+      "target:23.2",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.1"
+     ],
+     "api": [
+      {
+       "name": "exists_travel_surjective",
+       "role": "travel",
+       "statement": "the travel statement at every level invertible in k"
+      }
+     ],
+     "tests": [
+      {
+       "name": "degenerate",
+       "kind": "computation",
+       "statement": "fair family with unit ink extended by the identity cover: r = id, δ = 1"
+      },
+      {
+       "name": "strict bound",
+       "kind": "computation",
+       "statement": "μ ≥ 1 gives deg Δ ≤ κ·e − 1"
+      }
+     ]
+    },
+    {
+     "id": "24.1",
+     "kind": "definition",
+     "name": "DeformationData",
+     "statement": "Deformation data for a panel U of degree d: a panel A and ν : U.X → A.X with ν^*F_A = F_U, bijective on local rings at the 2d marked points; a panel S with S.X and D_S smooth and a path R_S with total space smooth of relative dimension 2; line bundles L_1, …, L_m on S.X trivial on D_S; c ≥ 1 and κ ∈ ℕ. (a) ν is a map of pairs with ν⁻¹(D_A) = D_U.",
+     "hypotheses": [
+      "U a panel of degree d over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Shape.lean (DeformationData)"
+     },
+     "prerequisites": [
+      "target:20.1",
+      "roadmap:RankGapsOnThickCrosses §1.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "tauceti:TauCeti.AlgebraicGeometry.InvertibleSheaf"
+     ],
+     "api": [
+      {
+       "name": "DeformationData",
+       "role": "carrier",
+       "statement": "the data"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity data",
+       "kind": "computation",
+       "statement": "A = S = U, ν = id, the product path, m = 0, c = 1, κ = 0"
+      },
+      {
+       "name": "not trivial on D",
+       "kind": "non-example",
+       "statement": "O(D_S) = H_x is not trivial on D_S"
+      }
+     ]
+    },
+    {
+     "id": "24.2",
+     "kind": "definition",
+     "name": "DeformationData.Sufficient",
+     "statement": "Data are sufficient at n if (lattice) for every root datum ζ of order n on Spec k, α ∈ H²(S.X, D_S; ℤ/n) and r prime to n there are digits v_i ∈ {0, …, n − 1} with c·π(α) = c₁^ζ((⊗ L_i^{v_i})^{⊗r}); and (transport) every curve-zero α ∈ H²(U.X, D_U; ℤ/n) is ν^*ι_φ^*w for a travel of some dilated family from (A, R_S, κ).",
+     "hypotheses": [
+      "deformation data for U",
+      "n ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Spec.lean (DeformationData.Sufficient); root data and c₁^ζ at lean/OAI/NumberTheory/Transcendence/Deep/ProjectiveLine/KummerRoot.lean and lean/OAI/NumberTheory/Transcendence/PeriodRelations/Picard/Etale.lean"
+     },
+     "prerequisites": [
+      "target:20.4",
+      "target:24.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §1.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.3",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.4"
+     ],
+     "api": [
+      {
+       "name": "DeformationData.Sufficient",
+       "role": "predicate",
+       "statement": "the lattice and transport clauses at level n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "level one",
+       "kind": "degenerate",
+       "statement": "n = 1: the lattice clause holds; transport asks for some travel"
+      },
+      {
+       "name": "root datum",
+       "kind": "computation",
+       "statement": "n = 5, u = 2: digits serving ζ at 3r serve ζ∘2 at r"
+      }
+     ]
+    },
+    {
+     "id": "25.1",
+     "kind": "theorem",
+     "name": "GeometricDeformation.move",
+     "statement": "For every algebraically closed k algebraic over a finite field of characteristic p and every smooth projective integral surface Y over k, there are d, a panel U of degree d with U.X and D_U smooth and f : U.X → Y an isomorphism over a nonempty open, such that for every prime ℓ ≠ p one set of deformation data for U is sufficient at ℓ^t for every t ≥ 0. Route: positioning, projected spectral sheet, endpoint and pencil of TwistedBundlesAndHermitianPencilsPartII; travel 23.3; descent 18.1.",
+     "hypotheses": [
+      "k algebraically closed, algebraic over a finite field, characteristic p",
+      "Y smooth projective integral of dimension 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SurfaceDeformation/Bridge.lean (GeometricDeformation.move), SurfaceDeformation/Main.lean (instance deformation); supplied at lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Assembly/TateSurface.lean"
+     },
+     "prerequisites": [
+      "target:18.1",
+      "target:23.1",
+      "target:23.3",
+      "target:24.1",
+      "target:24.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §1.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §1.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §2.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §2.3",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §3.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §3.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII §4.3",
+      "roadmap:RankGapsOnThickCrosses §1.2"
+     ],
+     "api": [
+      {
+       "name": "GeometricDeformation.move",
+       "role": "main statement",
+       "statement": "the geometric deformation statement"
+      }
+     ],
+     "tests": [
+      {
+       "name": "degree",
+       "kind": "computation",
+       "statement": "d = p^e + 1 ≥ 3"
+      },
+      {
+       "name": "ℓ = p",
+       "kind": "non-example",
+       "statement": "excluded: the travel needs ℓ invertible"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencils",
+   "sections": [
+    "Conventions (i)–(iii), (v)",
+    "§1.1",
+    "§4.3",
+    "§4.4"
+   ],
+   "what": "universe and curves, root data, the Kummer class and its sign, pairs and relative classes with their long exact sequence, curve-zero classes"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.2",
+    "§2.3",
+    "§3.1",
+    "§3.2",
+    "§4.3"
+   ],
+   "what": "at its triage ids: covers, books and spectral covers; sheets and the flag of a cover over every base; positioning; the projected spectral sheet; gauges, base curves, families, attached and contained sheets; the pencil; the lattice and the endpoint sheet"
+  },
+  {
+   "roadmap": "RankGapsOnThickCrosses",
+   "sections": [
+    "Conventions (ii)–(iii)",
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "line bundles and relations between their sections, and (EB) for integral direct images (Conventions (ii)–(iii)); flags and their pullback; flags over a base, split flags, panels and marked points"
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§0.7",
+    "§F.0.2",
+    "§F.0.4",
+    "§F.2.1",
+    "§F.2.3",
+    "§F.3",
+    "Layer EC.4 (added §F.2.8)"
+   ],
+   "what": "supports, localisation, excision and Mayer–Vietoris; finite lisse sheaves; topological invariance; proper base change; local acyclicity; finiteness and affine vanishing; and the added proper excision"
+  },
+  {
+   "roadmap": "EtaleDualityAndPerverseSheaves",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "compact-support vanishing on smooth affine schemes and weak Lefschetz"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.12",
+    "§0.13",
+    "§0.14",
+    "§2.2",
+    "§2.11",
+    "§4.13",
+    "Layer 5 (added §5.14)"
+   ],
+   "what": "the henselisation of a pair; Leray; finite and integral pushforward on small étale sites; resolution of curves; and the added dilatations"
+  },
+  {
+   "roadmap": "AdicEtaleGeometry",
+   "sections": [
+    "§A1.0.4",
+    "Layer A1 (added §A1.17)"
+   ],
+   "what": "approximate solutions over henselian pairs and the added uniform form over a base"
+  },
+  {
+   "roadmap": "LefschetzPencilsAndVanishingCycles",
+   "sections": [
+    "§2.5"
+   ],
+   "what": "homotopy invariance"
+  },
+  {
+   "roadmap": "PurityForFlatCohomology",
+   "sections": [
+    "§0.2"
+   ],
+   "what": "excision along étale maps isomorphic over the support"
+  },
+  {
+   "roadmap": "AdicSpacesPartIII",
+   "sections": [
+    "§R2.1"
+   ],
+   "what": "the local flatness criterion (adic-local-flatness-criterion), noetherian case"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometryPartII",
+   "sections": [
+    "§0.1"
+   ],
+   "what": "degrees of line bundles on curves"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartIV",
+   "what": "applies the compression statement to deformation data (24.1–24.2) and to dilated families, evaluations and travels (20.2–20.4), with Gabber's theorem on hulls (21.3)"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartV",
+   "what": "proves the exclusion statement of TwistedBundlesAndHermitianPencils §4.5 from 25.1 and Part IV"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "proper-excision",
+   "title": "Proper excision for proper morphisms that are universal homeomorphisms away from a closed set",
+   "neededBy": [
+    "17.4",
+    "18.2"
+   ],
+   "detail": "Unit, as the package writes it into EtaleCohomologyFoundations at the end of Layer EC.4, numbered F.2.8 (its README's form: a ### heading, the statement with its route, a Needs line, Checks):\n\n### F.2.8 Proper excision\n\nLet g : X′ → X be a proper morphism and Z ⊂ X a closed subscheme; put E = Z ×_X X′ with i : Z → X, i′ : E → X′ and g_E : E → Z. Suppose g⁻¹(X ∖ Z) → X ∖ Z is a universal homeomorphism, for instance an isomorphism. Prove that for every bounded-below complex K of torsion abelian sheaves on X_ét the square with corners K, Rg_*g^*K, Ri_*i^*K and Ri_*Rg_{E*}g_E^*i^*K is homotopy cartesian, and hence that there is a long exact sequence ⋯ → H^q(X, K) → H^q(Z, K) ⊕ H^q(X′, g^*K) → H^q(E, K) → H^{q+1}(X, K) → ⋯. Route: on stalks at a geometric point x̄ of Z, K → Ri_*i^*K is bijective and proper base change (§F.2.1) identifies both stalks of Rg_*g^*K → Ri_*Rg_{E*}g_E^*i^*K with the cohomology of g⁻¹(x̄); at x̄ outside Z the Z-corners vanish and proper base change with topological invariance (§F.0.4) identifies (Rg_*g^*K)_x̄ with K_x̄. Compare the Stacks Project, Étale Cohomology, Lemmas 0EW5 and 0EW3, and the abstract blow-up squares of PrismaticCohomology §2.0 and ArcTopologyAndDescent §1.4.\n\n*Needs:* §§F.0.4 and F.2.1.\n\nChecks: for the normalisation g : ℙ¹ → Y of a nodal cubic, Z the node and K = ℤ/n with n invertible, E is two points and the sequence 0 → H⁰(Y) → H⁰(Z) ⊕ H⁰(ℙ¹) → H⁰(E) → H¹(Y) → H¹(Z) ⊕ H¹(ℙ¹) = 0 gives H¹(Y; ℤ/n) ≅ ℤ/n, the cokernel of (a, b) ↦ (a − b, a − b) on (ℤ/n)²; the hypothesis over X ∖ Z is needed: for X = 𝔸¹, X′ = Z = {0}, g the inclusion and K = ℤ/n with n > 1, g⁻¹(X ∖ Z) is empty, and the square would make K → Ri_*i^*K an isomorphism, false off Z.",
+   "needs": "The homotopy cartesian square and the Mayer–Vietoris sequence for a proper morphism that is a universal homeomorphism over the complement of a closed set, for bounded-below torsion complexes on the small étale site.",
+   "supplier": "EtaleCohomologyFoundations",
+   "section": "Layer EC.4: Base change and local acyclicity (new section §F.2.8 at its end, after §F.2.3)"
+  },
+  {
+   "slug": "dilatations-of-a-section",
+   "title": "Dilatations of a section of a line bundle by a section of a line bundle on the base",
+   "neededBy": [
+    "21.1",
+    "21.2",
+    "22.4"
+   ],
+   "detail": "Unit, as the package writes it into SchemeAndStackFoundations at the end of Layer 5, numbered 5.14, the next free id of that layer on main, where the layer ends at §5.13 (the supplier addition of DonaldsonThomasTheoryDictionary, Segre classes of cones, also takes §5.14 there; the second to merge renumbers its unit and its citations):\n\n### 5.14 Dilatations of a section by a section of a line bundle on the base\n\nLet s : X → S and r : T → S be morphisms, L an invertible sheaf on X with a section x, and Δ an invertible sheaf on T with a section δ. A dilatation of x along r by δ is (Y, f, b, y) with f : Y → X, b : Y → T, s∘f = r∘b and y a section of f^*L ⊗ b^*Δ⁻¹ with f^*x = b^*δ·y, universal: for every scheme Z, all a : Z → X and c : Z → T with s∘a = r∘c, and every section u of a^*L ⊗ c^*Δ⁻¹ with a^*x = c^*δ·u, exactly one g : Z → Y has f∘g = a, b∘g = c and g^*y = u. Prove: (a) the closed subscheme {x = δ·u} of the total space of pr_X^*L ⊗ pr_T^*Δ⁻¹ over X ×_S T (Tau Ceti TauCeti.AlgebraicGeometry.totalSpace), u tautological, is a dilatation, affine over X ×_S T, unique up to unique isomorphism; dilatations restrict to opens of X and of T, and replacing δ by a·δ for a unit a replaces y by (b^*a)⁻¹·y; (b) over the open where δ generates Δ, Y → X ×_S T is an isomorphism, and the zero scheme of y is D ×_S T for D = {x = 0}; (c) where (δ, x) is locally a regular sequence on X ×_S T, Y is locally Spec O[u]/(δu − x) ≅ Spec O[x/δ] (the affine blow-up algebra, Tau Ceti Ideal.affineBlowup) and δ and y are regular on Y; (d) if s is flat and locally of finite presentation, x is regular with D flat over S, T is locally noetherian and δ is regular, then (δ, x) is locally a regular sequence on X ×_S T and Y is flat over T: Y/δY is (D ×_S {δ = 0}) × 𝔸¹, flat over {δ = 0}, δ is regular on Y, Y[1/δ] is X ×_S T over the good locus, and the local criterion of flatness along δ concludes. Compare PerfectoidQuotientsPartII §Q7.5 and Mayeux–Richarz–Romagny, Néron blowups: Definition 2.1 (p. 3), Lemma 2.5 (p. 4), Propositions 2.6 (p. 5), 2.9 (p. 6) and 2.16 (p. 11).\n\n*Needs:* Mathlib AlgebraicGeometry.Flat; Tau Ceti TauCeti.AlgebraicGeometry.totalSpace.\n\nChecks: S = T = 𝔸¹_t, X = 𝔸²_{t,v}, x = v, δ = t^N gives Y = 𝔸²_{t,u} with v = t^N u; x = 0, δ = t gives Spec k[t, u]/(tu), not flat over T and not the blow-up of (t).",
+   "needs": "The universal property, representability by {x = δu} in a total space over X ×_S T, the good locus, the zero scheme, the local form for regular pairs and flatness of dilatations.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 5: intersection theory and Riemann–Roch (new section §5.14 at its end, after §5.13)"
+  },
+  {
+   "slug": "uniform-approximation-over-a-base",
+   "title": "Approximate solutions over henselian pairs, uniformly over a base",
+   "neededBy": [
+    "22.4"
+   ],
+   "detail": "Unit, as the package writes it into AdicEtaleGeometry at the end of Layer A1, numbered A1.17:\n\n### A1.17 Uniform approximation over a base\n\nLet R be a ring, p ∈ R and A = R[X_1, …, X_m]/J a finitely presented R-algebra, with a finite generating family of J and its Elkik ideal H ⊆ R[X_1, …, X_m] (§A1.0.4). Suppose A[1/p] is smooth over R[1/p]. Prove: (a) some power p^h lies in H + J; (b) for every R-algebra V on which p is a nonzerodivisor with (V, pV) henselian, every n > 2h and every R-algebra map A → V/p^nV, some R-algebra map A → V agrees with it modulo p^{n−h}. The integer h depends only on the presentation. Route: (a) H + J defines the locus of Spec A where Spec A → Spec R is not smooth (the Jacobian criterion in Elkik's form), which lies in {p = 0}, so p lies in the radical of the finitely generated H + J; (b) for a lift a of the images of the X_i, p^h ∈ H(a) + p^nV, and 1 + pV consists of units with n > h, so p^h ∈ H(a); the Jacobian ideal of J·V[X] with the same generators contains the image of H and J(a) ⊆ p^nV, so the approximate-solutions statement of §A1.0.4 applies with t = p.\n\n*Needs:* §A1.0.4; SchemeAndStackFoundations §0.14.\n\nChecks: R = ℤ and A = ℤ[X]/(X² − 7), with J = (X² − 7) and Elkik ideal H = (2X): for p = 14, A[1/14] is étale over ℤ[1/14] and 14 = X·2X − 2(X² − 7) lies in H + J, so h = 1; for p = 2 the hypothesis fails at the prime 7, and no power of 2 lies in H + J, whose reduction modulo 7 is (X).",
+   "needs": "A power p^h in H + J for a finitely presented algebra smooth away from p, and approximation modulo p^{n−h} over every henselian (V, pV) with p regular, h depending only on the presentation.",
+   "supplier": "AdicEtaleGeometry",
+   "section": "Layer A1: finite étale and étale geometry (new section §A1.17 at its end, after §A1.16)"
+  }
+ ]
+}
