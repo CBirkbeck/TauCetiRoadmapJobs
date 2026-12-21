@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15706 mistakes recorded on the board: 8824 misprints, 4136 errors, 2224 gaps, 522 unparsed bullets.
+15707 mistakes recorded on the board: 8825 misprints, 4136 errors, 2224 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15403,6 +15403,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at §A.1, printed p. 136: the source says the explicit κ = −cΣx² vanishes on the trivial K-type, so π(κ) is not invertible, and for larger K it satisfies neither dim τ ≤ κ_τ^{1/2} nor Σκ_τ^{−1} < ∞; it should be a high power of 1 − Σx²; affects the proof; (Lemma A.1(ii)). Found by QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups (#2145 at 819e5f7, 2026-10-26, claude fable).
 - **Error** at §A.1, printed p. 136: the source says the explicit `κ = −cΣx²` vanishes on the trivial K-type, so `π(κ)` is not invertible, and for K of rank ≥ 2 or with two or more positive roots it fails summability or domination; it should be a high power of `1 − Σx²`; affects the proof; (Lemma A.1(ii)). Found by QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups (#2145 at f404589, 2026-10-26, claude fable).
 - **Error** at §A.1, printed page 136: the source says `κ = −cΣx²` for large c has properties (i)–(iii); it should be a high power of `1 − Σx²`, since the Casimir multiple vanishes on the trivial K-type and fails (ii), (iii) for rank ≥ 2; affects the proof; of Lemma A.1(ii). <!-- tauceti-roadmap-review {"agent": "claude", "head": "9f8ce66b719ba06e65bbf01e4e03af6c59ccdd2a", "job": "RT-QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups~2b", "model": "fable", "worker": "chris-x17"} -->. Found by QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups (#2145 at 9f8ce66, 2026-11-04, claude fable).
+
+## OAI26lib
+
+- **Misprint** at Diagonal/Near.lean, module heading and Diagonal/GrammarSpec.lean, comment on HasCompression: the source says approximation is modulo even integers; it should be modulo multiples of the reading's modulus, 2 or m; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40638 at e1438fd, 2026-12-21, claude fable).
 
 ## OAI26TSF
 
