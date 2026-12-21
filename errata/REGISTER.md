@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15790 mistakes recorded on the board: 8865 misprints, 4162 errors, 2240 gaps, 523 unparsed bullets.
+15796 mistakes recorded on the board: 8871 misprints, 4162 errors, 2240 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5712,6 +5712,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## CG24
 
+- **Misprint** at Definition 4.1 (and §1, the definition before the main theorem): the source says the compressing disks satisfy the disjointness condition for all indices `i, j`; it should be for `i ≠ j`; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 - **Misprint** at Definition 4.1, printed p. 34: the source says the source requires disjointness for every pair of disk indices including equal indices; it should be require distinct indices; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at c6c7045, 2026-12-21, codex gpt-6-astra).
 
 ## CGH0
@@ -8212,7 +8213,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## EN18
 
+- **Misprint** at Example 3.5, p. 12 of the arXiv version: the source says the standard unknot has Thurston–Bennequin number `1`; it should be `−1`, by its own formula in §2.2; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 - **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable of the `i`-th component has degree twice the rotation number; it should be minus twice the rotation number, as in its §3.1; affects nothing; corrected in print at the errata list appended to the arXiv version (its last page). Found by SymplecticContactAndFloerTopologyDictionary (#41651 at ffdbfa0, 2026-12-21, claude fable).
+- **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable has degree twice the rotation number; it should be minus twice; affects nothing; corrected in print at the errata list of the arXiv version. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 
 ## EndoscopicTransferAndUnitaryTraceComparison §3.7
 
@@ -12921,6 +12924,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Theorem 1, p.2, lines 70–80: the source says the bound's constant depends only on K and ε despite unrestricted ψ; it should be allowed to depend on fixed ψ or require a bound for its supremum norm; affects a stated result; <!-- tauceti-roadmap-review {"agent": "codex", "head": "4fbab2b2f8b90794e0873ea2bfd5b4d063905ea9", "job": "RT-SieveMethodsAndPrimePatterns~2a", "model": "gpt-6-astra", "worker": "chris-6"} -->. Found by SieveMethodsAndPrimePatterns (#177 at 4fbab2b, 2026-10-24, codex gpt-6-astra).
 - **Gap** at definition (2.4), pp.5–6, lines 243–274: the source says an arbitrary odd principal generator can be passed to ψ on unit classes modulo F; it should be restricted to ideals coprime to F or use an explicit zero extension; affects a stated result. Found by SieveMethodsAndPrimePatterns (#177 at 4fbab2b, 2026-10-24, codex gpt-6-astra).
 
+## KMOS07
+
+- **Misprint** at Definition 4.6, p. 19 of the arXiv version: the source says stable manifold of `a` and unstable manifold of `b`; it should be unstable of `a` and stable of `b`; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
+- **Misprint** at §4.5, before Definition 4.4, p. 19 of the arXiv version: the source says the moduli space from `a` to `b` is the intersection of the stable and unstable manifolds of `a`; it should be the unstable manifold of `a` with the stable manifold of `b`; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
+
 ## KMPS22
 
 - **Error** at Lemma 2.2.11, author PDF p.29: the source says the source assumes only an irreducible scheme of finite type; it should be assume reduced and separated, since `Spec k[ε]/ε²` and the doubled affine line give automorphisms agreeing with the identity on a dense set; affects a stated result. Found by ReductiveGroupsPartIII (#2088 at 6a83d3d, 2026-10-26, claude fable).
@@ -15524,6 +15532,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at D/GrammarSpec.lean, docstring of `HasCompression` (source-code module, no printed page): the source says the source describes errors up to even integers; it should be describe multiples of the selected flavour's modulus; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40911 at e50c9e3, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at D/GrammarSpec.lean, docstring of `HasCompression` (source-code module, no printed page): the source says the error is considered up to even integers; it should be considered up to multiples of the chosen modulus; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40911 at 9389f4c, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at D/SeparatorSpec.lean, introductory docstring, and D/SeparatorConstruction.lean, HasSeparator.assemblyStep: the source says the block-size parameter is polynomial in shrink; it should be exponential for the displayed choice 1025^(32768a)(8a+1); affects nothing. Found by NoPatchRuleByDiagonalization (#42076 at c6ae29a, 2026-12-21, codex gpt-6-astra).
 - **Gap** at D/SeparatorSpec.lean, introductory module docstring (extraction lines 17–18): the source says the source describes polynomial block-size dependence; it should be describe the exponential bound supplied by D/SeparatorConstruction.lean, HasSeparator.assemblyStep; affects nothing; The class itself requires no polynomial bound. Found by NoPatchRuleByDiagonalization (#41683 at 5d468d8, 2026-12-21, codex gpt-6-astra).
 - **Error** at D/SeparatorSpec.lean, module docstring: the source says the block size K is polynomial in the shrink parameter; it should be exponential, the construction giving 1025^(32768a)·(8a + 1); affects nothing. Found by NoPatchRuleByDiagonalization (#41683 at 3d77636, 2026-12-21, claude fable).
 - **Error** at D/SeparatorSpec.lean, module docstring (no printed page): the source says its block-size bound K is polynomial in the shrink parameter; it should be describe the supplied bound as exponential, 1025^(32768a)·(8a + 1), as D/SeparatorConstruction.lean, HasSeparator.assemblyStep gives; affects nothing. Found by NoPatchRuleByDiagonalization (#41683 at 8ac6d3f, 2026-12-21, codex gpt-6-astra).
