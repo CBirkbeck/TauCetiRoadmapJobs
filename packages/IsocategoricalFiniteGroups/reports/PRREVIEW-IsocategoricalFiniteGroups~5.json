@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IsocategoricalFiniteGroups~5",
+  "head": "8b49b62ae8c5c7ff41a2385c01554aed329c8958",
+  "pr": 7021,
+  "folder": "IsocategoricalFiniteGroups",
+  "date": "2026-12-21",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review of all sections and 15 seeded targets against EG v1, plus EG1 v1, EG2 v2 and EGNO. Previous R01 and R02 repaired. All worker automatic checks passed; independent dependency and section checks passed; original Suggested.lean elaborated with seven sorry warnings. Compared all 17 elaborated signatures, ran one-tactic probes, resolved supplier citations, audited eight closest roadmaps and pinned libraries. Verified parabolic cocycle counterexample and order-four differential-sign witness. R and LS remain uncertified/paywalled; no failed automatic check was set aside.",
+  "text": "28a057da4d6c094d",
+  "supplier_gaps": "add"
+ }
+}
