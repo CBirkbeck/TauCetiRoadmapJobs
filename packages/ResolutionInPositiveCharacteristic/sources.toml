@@ -16,7 +16,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "commit 25d68c0 (the update of December 19, 2026), Apache-2.0; machine-written and not refereed, consulted as text; the other files named in the locator were read at the same commit"
-cited_for = ["1.1", "1.2", "1.3", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3", "3.4", "4.1", "4.2", "4.3", "5.1", "5.2", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "7.1", "7.2", "7.3", "8.1", "8.2", "9.1", "9.2", "10.1", "10.2", "10.3", "10.4", "10.5"]
+cited_for = ["1.1", "2.1", "2.2", "2.3", "3.1", "3.2", "3.4", "5.1", "5.2", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "7.1", "7.2", "7.3", "8.1", "8.2", "9.2", "10.2", "10.3", "10.4", "10.5", "addition to SchemeAndStackFoundations Layer 0", "addition to SchemeAndStackFoundations Layer 4", "addition to LocalUniformization Layer 0", "addition to LocalUniformization Layer 2", "additions to IntegralClosureOfIdealsAndReductionsPartII Layer 6", "addition to IntegralClosureOfIdealsAndReductionsPartII Layer 10", "addition to StableReduction Layer 2"]
 
 [[source]]
 id = "Jan16"
@@ -42,7 +42,7 @@ authors = "The Stacks Project Authors"
 title = "The Stacks Project, chapter Morphisms of Schemes"
 year = 2026
 locator_scheme = "tag"
-locator = "Tag 01VW; Tag 01W8; Tag 01W9; Tag 01WE; Tag 01WF; Tag 081I; Tag 056B"
+locator = "Tag 01VW; Tag 01W8; Tag 01W9; Tag 01WE; Tag 01WF"
 url = "https://stacks.math.columbia.edu/download/morphisms.pdf#nameddest=01W8"
 fetched_from = "https://stacks.math.columbia.edu/download/morphisms.pdf#nameddest=01W8"
 fetched_at = "2026-12-21T04:05:07Z"
@@ -50,5 +50,5 @@ sha256 = "d4496f8db47d0e29940d8724b3669491e8e14c2925cc76d42881208e30fad1a7"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "the chapter PDF Morphisms of Schemes, fetched as one file; tags 01VW, 01W8, 01W9, 01WE, 01WF, 081I and 056B read there"
-cited_for = ["9.1", "10.1"]
+version_note = "the chapter PDF Morphisms of Schemes, fetched as one file; tags 01VW, 01W8, 01W9, 01WE and 01WF read there"
+cited_for = ["addition to StableReduction Layer 2"]

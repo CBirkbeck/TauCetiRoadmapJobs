@@ -10,129 +10,37 @@
  "layers": [
   {
    "key": "1",
-   "title": "Monomial ideals and simple normal crossings",
+   "title": "Monomial ideals under retractions",
    "targets": [
     {
      "id": "1.1",
-     "kind": "definition",
-     "name": "Ideal.IsMonomial",
-     "statement": "An ideal of a local ring is monomial when it is (x_1^e_1 ... x_n^e_n) with n >= 0, x_i part of a regular system of parameters and e_i >= 1. In a regular local ring: (a) parameters generate pairwise non-associate primes, the minimal primes of a monomial ideal are the (x_i) and its radical is (x_1 ... x_n); (b) a factor b of a monomial ideal (b c = a) is monomial in the same parameters, with exponents <= e_i; (c) if eps : R' -> R, phi : R -> R' are local with phi o eps = id and R' Noetherian local, an ideal a of R' with aR monomial is monomial.",
+     "kind": "theorem",
+     "name": "Ideal.IsMonomial.of_retract",
+     "statement": "Descent along a retraction: let R be a regular local ring, R' a Noetherian local ring, and eps : R' -> R, phi : R -> R' local ring homomorphisms with phi o eps = id. If a is an ideal of R' and aR is monomial (monomial ideals of the section this roadmap adds to SchemeAndStackFoundations Layer 4), then a is monomial.",
      "hypotheses": [
-      "R a local ring; R regular local in (a)-(c)",
-      "(c): eps, phi local ring homomorphisms with phi o eps = id, R' Noetherian local"
+      "R a regular local ring, R' a Noetherian local ring",
+      "eps, phi local ring homomorphisms with phi o eps = id"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/RingTheory/LocalAlgebra/MonomialIdeal.lean (IsMonomial, IsMonomial.of_retract, dvd_monomial_span, minimalPrimes_monomial, radical_monomial); lean/OAI/RingTheory/LocalAlgebra/Parameters.lean (PartialParameters)"
+      "where": "lean/OAI/RingTheory/LocalAlgebra/MonomialIdeal.lean (IsMonomial, IsMonomial.of_retract); lean/OAI/RingTheory/LocalAlgebra/Parameters.lean (PartialParameters)"
      },
      "prerequisites": [
-      "tauceti:TauCeti.IsRegularLocalRing.span_singleton_isPrime_of_notMem_sq",
-      "tauceti:TauCeti.IsRegularLocalRing.quotient_span_singleton",
+      "gap:snc-monomial-stalks",
       "tauceti:TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid",
       "mathlib:Ideal.toCotangent"
      ],
      "api": [],
      "tests": [
       {
-       "name": "unit and zero",
-       "kind": "degenerate",
-       "statement": "R is monomial (n = 0); the zero ideal is not, R being a domain."
-      },
-      {
-       "name": "cusp",
-       "kind": "non-example",
-       "statement": "(y^2 - x^3) in k[x,y]_(x,y) is not monomial: an irreducible generator in m^2."
-      },
-      {
-       "name": "three lines",
-       "kind": "non-example",
-       "statement": "(xy(x+y)) has three non-associate prime factors, more than dim R = 2 parameters."
-      },
-      {
        "name": "retraction needed",
        "kind": "non-example",
        "statement": "R' = k[t^2,t^3]_(t^2,t^3) in R = k[t]_(t): m'R = (t^2) is monomial, m' is not principal; no retraction exists."
-      }
-     ]
-    },
-    {
-     "id": "1.2",
-     "kind": "definition",
-     "name": "SNCWithMonomials",
-     "statement": "SNC(D, M) for a closed D in a scheme Y and a set M of ideal sheaves: Y regular; every irreducible component of D regular in its reduced structure; every y has an affine open V and t_1..t_r in Gamma(V) with I(C_i)(V) = (t_i) for the distinct components C_i through y, germs part of a regular system of parameters, t_1...t_r a nonzerodivisor generating I(D)(V), and every J in M equal on V to a monomial in the t_i. (a) SNC(empty, M) iff Y regular and M consists of unit ideal sheaves. (b) For Y regular Noetherian, SNC(D, empty) iff D is a strict normal crossings support (Tau Ceti Scheme.IsSNCSupport). Belongs with SchemeAndStackFoundations Layer 4.",
-     "hypotheses": [
-      "Y a scheme, D closed, M a set of ideal sheaves",
-      "(b): Y regular and Noetherian"
-     ],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/Resolution/Statement.lean (SimpleNormalCrossingsWithMonomials, ExtendsToParameters, IsComponentOf, RegularScheme); (b) is not in the source"
-     },
-     "prerequisites": [
-      "target:1.1",
-      "tauceti:AlgebraicGeometry.Scheme.IsSNCSupport",
-      "tauceti:AlgebraicGeometry.Scheme.SNCData.exists_stalkIdeal_eq_span",
-      "tauceti:TauCeti.IsRegularLocalRing.quotient_span_singleton"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "two lines marked",
-       "kind": "example",
-       "statement": "SNC(V(xy), {(x^2 y)}) on A^2 with t = (x, y) at the origin."
       },
-      {
-       "name": "three lines",
-       "kind": "non-example",
-       "statement": "SNC(V(xy(x-y)), empty) fails at the origin."
-      },
-      {
-       "name": "marked ideal not monomial",
-       "kind": "non-example",
-       "statement": "SNC(V(x), {(x, y)}) fails: (x, y) is not principal at the origin."
-      },
-      {
-       "name": "node",
-       "kind": "non-example",
-       "statement": "SNC(V(y^2 - x^2(x+1)), empty) fails, char k != 2: the component is singular."
-      }
-     ]
-    },
-    {
-     "id": "1.3",
-     "kind": "theorem",
-     "name": "SNCWithMonomials.of_monomial_stalks",
-     "statement": "Let Y be integral and regular, I an ideal sheaf with every stalk monomial, and M a finite set of ideal sheaves whose stalks divide those of I. Then SNC(V(I), M). Belongs with SchemeAndStackFoundations Layer 4.",
-     "hypotheses": [
-      "Y integral and regular",
-      "I_y monomial for every y",
-      "J_y divides I_y for J in M, every y"
-     ],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/Resolution/NormalCrossings.lean (SimpleNormalCrossingsWithMonomials.of_monomial_stalks); lean/OAI/AlgebraicGeometry/IdealSheaf/PrimeStalk.lean"
-     },
-     "prerequisites": [
-      "target:1.1",
-      "target:1.2",
-      "tauceti:TauCeti.IsRegularLocalRing.quotient_span_singleton"
-     ],
-     "api": [],
-     "tests": [
       {
        "name": "unit ideal",
        "kind": "degenerate",
-       "statement": "I = O_Y: M consists of unit ideals and the conclusion is 1.2(a)."
-      },
-      {
-       "name": "monomial stalks needed",
-       "kind": "non-example",
-       "statement": "(xy(x+y)) on A^2."
-      },
-      {
-       "name": "divisibility needed",
-       "kind": "non-example",
-       "statement": "I = (x), M = {(x, y)} on A^2: (x, y) does not divide (x) at the origin."
+       "statement": "a = R': aR = R is monomial with n = 0, and so is a."
       }
      ]
     }
@@ -146,7 +54,7 @@
      "id": "2.1",
      "kind": "definition",
      "name": "IdealSheafData.IsIntegrallyClosed",
-     "statement": "An ideal sheaf is integrally closed when every I(U), U affine, and every I(U)O_X,x is integrally closed. (a) This holds iff every stalk I_x is integrally closed; (b) (I^n)_x = (I_x)^n.",
+     "statement": "An ideal sheaf is integrally closed when every I(U), U affine, and every I(U)O_X,x is integrally closed. This holds iff every stalk I_x is integrally closed. The stalks of powers are Tau Ceti's stalkIdeal_pow.",
      "hypotheses": [
       "X a scheme, I an ideal sheaf"
      ],
@@ -157,8 +65,7 @@
      "prerequisites": [
       "roadmap:IntegralClosureOfIdealsAndReductions §1.1",
       "roadmap:IntegralClosureOfIdealsAndReductionsPartII §5.2",
-      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_eq_map",
-      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_pow"
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_eq_map"
      ],
      "api": [],
      "tests": [
@@ -178,11 +85,10 @@
      "id": "2.2",
      "kind": "theorem",
      "name": "isReesBlowup_iff",
-     "statement": "(a) f : Y -> X is a blow-up of I in Rees-chart form (cartesian squares with Proj R[I(U)t] over every nonempty affine U) iff f is isomorphic over X to Tau Ceti's blowupToBase. (b) For X integral Noetherian and I != 0, the blow-up is integral, proper, an isomorphism over X - V(I), with dense preimage. (c) For U affine, T a local domain and Gamma(X,U) -> T injective, Spec T -> X lifts iff I(U)T is principal, and then uniquely.",
+     "statement": "(a) f : Y -> X is a blow-up of I in Rees-chart form (cartesian squares with Proj R[I(U)t] over every nonempty affine U) iff f is isomorphic over X to Tau Ceti's blowupToBase. (b) For U affine with I(U) != 0, T a local domain and Gamma(X,U) -> T injective, Spec T -> X lifts iff I(U)T is principal, and then uniquely. Integrality, properness and the isomorphism off V(I) are Tau Ceti's isIntegral_blowup, isProper_blowupToBase_of_isLocallyNoetherian and isIso_blowupToBase_restrict_compl_support.",
      "hypotheses": [
       "X a scheme, I an ideal sheaf",
-      "(b): X integral and Noetherian, I != 0",
-      "(c): T a local domain, Gamma(X, U) -> T injective"
+      "(b): I(U) != 0, T a local domain, Gamma(X, U) -> T injective"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -191,10 +97,7 @@
      "prerequisites": [
       "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isPullback_blowupChart",
       "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_comp_blowupToBase_eq_of_isEffectiveCartier",
-      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase",
-      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_blowup",
-      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase_of_isLocallyNoetherian",
-      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_compl_support"
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase"
      ],
      "api": [],
      "tests": [
@@ -207,6 +110,11 @@
        "name": "lifting on the plane",
        "kind": "example",
        "statement": "I = (x, y): no lift from k[x,y]_(x,y); a lift from k[x, y/x]_(x, y/x), where I T = (x)."
+      },
+      {
+       "name": "zero ideal excluded",
+       "kind": "non-example",
+       "statement": "X = U = Spec k, T = k, I = 0: I(U)T = 0 is principal, but Proj of the Rees algebra k is empty and there is no lift."
       }
      ]
     },
@@ -224,10 +132,10 @@
       "where": "lean/OAI/AlgebraicGeometry/Resolution/Statement.lean (LogResolutionWithMonomials, SupportedLogResolution)"
      },
      "prerequisites": [
-      "target:1.2",
       "target:2.1",
       "target:2.2",
-      "mathlib:AlgebraicGeometry.Scheme.Hom.smoothLocus"
+      "mathlib:AlgebraicGeometry.Scheme.Hom.smoothLocus",
+      "gap:snc-monomial-stalks"
      ],
      "api": [],
      "tests": [
@@ -321,57 +229,22 @@
      ]
     },
     {
-     "id": "3.3",
-     "kind": "definition",
-     "name": "IsBlowupPoint",
-     "statement": "A local R is a blow-up point of M over A when A <= R, M != 0, M principal over R, and R <= S for every local S >= A with M principal over S and S dominated by R. (a) A blow-up point has RM = Rg, g in M, and is a localisation of the chart A[M/g]; (b) every local localisation of a chart is a blow-up point; (c) M and M^n have the same blow-up points; (d) charts are finitely generated and blow-up points essentially of finite type when A and M are finitely generated; (e) every local S >= A with M principal and nonzero dominates a blow-up point. Belongs with LocalUniformization Layer 2.",
-     "hypotheses": [
-      "k <= K fields, A an algebra, M a subspace",
-      "(d): A finitely generated over k, M finitely generated over A"
-     ],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/Blowup/LocalRings.lean (IsPoint, chart, IsPoint.localizationOf_chart, IsPoint.of_localization, IsPoint.pow, IsPoint.of_pow, IsPoint.essFiniteType, exists_point_dominatedBy)"
-     },
-     "prerequisites": [
-      "target:3.1",
-      "target:3.2"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "origin of the plane",
-       "kind": "example",
-       "statement": "A = k[x,y], M = span{x,y}: charts k[x, y/x], k[x/y, y]; k[x,y/x]_(x,y/x) is a blow-up point."
-      },
-      {
-       "name": "minimality needed",
-       "kind": "non-example",
-       "statement": "The order valuation ring of k[x,y/x]_(x,y/x) contains A, makes M principal, and is not a blow-up point."
-      },
-      {
-       "name": "powers",
-       "kind": "example",
-       "statement": "The chart of M^2 at x^2 is k[x, y/x]."
-      }
-     ]
-    },
-    {
      "id": "3.4",
      "kind": "definition",
      "name": "Resolves",
-     "statement": "A is smooth off a when every local localisation of A with a a unit is formally smooth over k. I resolves a over A when (support) a is a unit for a local R >= A iff I is, and every blow-up point of I over A is formally smooth with the ideal cut by a monomial. For k perfect, a local k-algebra essentially of finite type is formally smooth iff regular.",
+     "statement": "Blow-up points and charts of a subspace M over A are those of A·M in the section this roadmap adds to LocalUniformization Layer 2. A is smooth off a when every local localisation of A with a a unit is formally smooth over k. I resolves a over A when (support) a is a unit for a local R >= A iff I is, and every blow-up point of I over A is formally smooth with the ideal cut by a monomial. For k perfect, a local k-algebra essentially of finite type is formally smooth iff regular.",
      "hypotheses": [
       "k <= K fields",
       "k perfect for the comparison"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Basic.lean (SmoothOff, Resolves); lean/OAI/RingTheory/LocalAlgebra/RegularSmooth.lean (regular_iff_formallySmooth)"
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Basic.lean (SmoothOff, Resolves); lean/OAI/RingTheory/LocalAlgebra/RegularSmooth.lean (regular_iff_formallySmooth); lean/OAI/AlgebraicGeometry/Blowup/LocalRings.lean (IsPoint, chart)"
      },
      "prerequisites": [
-      "target:1.1",
-      "target:3.3",
+      "target:3.1",
+      "target:3.2",
+      "gap:snc-monomial-stalks",
       "gap:blowup-points-of-submodules",
       "tauceti:TauCeti.formallySmooth_of_isRegularLocalRing",
       "tauceti:TauCeti.IsRegularLocalRing.of_formallySmooth",
@@ -387,119 +260,12 @@
       {
        "name": "cusp",
        "kind": "example",
-       "statement": "A = k[t^2,t^3], a = (t^2,t^3): I = a resolves a; charts k[t], k[t, 1/t]."
+       "statement": "A = k[t^2,t^3], a = (t^2,t^3): at a blow-up point R, Ra is principal and nonzero, generated by t^2 and t^3, so by one of them as R is local; charts k[t], k[t, 1/t]; I = a resolves a."
       },
       {
        "name": "right support, not resolving",
        "kind": "non-example",
        "statement": "I = A t^2: its chart A has a singular blow-up point."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "key": "4",
-   "title": "Colons, multi-Rees algebras and integrally closed large powers",
-   "targets": [
-    {
-     "id": "4.1",
-     "kind": "theorem",
-     "name": "colon_localization",
-     "statement": "For a domain A with fraction field K and (A : M) = {x : xM <= A}: (a) for a localisation B of A and M finitely generated, B(A : M) = (B : BM); (b) for A factorial and M != 0 finitely generated, (A : M) = dA and (A : (A : M)) = d^-1 A. Belongs with IntegralClosureOfIdealsAndReductionsPartII Layer 10.",
-     "hypotheses": [
-      "A a domain with fraction field K",
-      "M a finitely generated A-submodule of K",
-      "(b): A factorial, M != 0"
-     ],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/Resolution/Atlas/PolarIdeals.lean (polar, mem_polar, mul_polar_le, polar_polar_eq); lean/OAI/RingTheory/LocalAlgebra/Factorial.lean (mem_map_colon_of_flat)"
-     },
-     "prerequisites": [
-      "target:3.2",
-      "mathlib:UniqueFactorizationMonoid"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "computed colon",
-       "kind": "example",
-       "statement": "A = k[x,y], M = A + A x/y: (A : M) = yA, (A : yA) = y^-1 A."
-      },
-      {
-       "name": "factoriality needed",
-       "kind": "non-example",
-       "statement": "On the cone xz = y^2, (A : A + A x/y) = (y, z), not principal."
-      }
-     ]
-    },
-    {
-     "id": "4.2",
-     "kind": "theorem",
-     "name": "multiRees_grading",
-     "statement": "For a domain A with fraction field K and nonzero submodules M_j of K: A[M_j t_j] is N^J-graded with degree-d part (prod M_j^d_j) t^d; over a local R >= A with R M_j = R g_j, g_j != 0, R[M_j t_j] = R[g_j t_j], a polynomial ring. Belongs with IntegralClosureOfIdealsAndReductionsPartII Layer 6.",
-     "hypotheses": [
-      "A a domain, K its fraction field, J finite",
-      "M_j nonzero A-submodules of K",
-      "(b): R local, A <= R <= K, R M_j = R g_j"
-     ],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/Resolution/Atlas/CoxEnvelope.lean (multi-Rees charts); lean/OAI/RingTheory/CommonField/RationalExtension.lean (term, homogeneousPart, iSupIndep_homogeneousPart)"
-     },
-     "prerequisites": [
-      "mathlib:MvPolynomial",
-      "mathlib:DirectSum.Decomposition"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "one ideal",
-       "kind": "example",
-       "statement": "A = k[x,y], M = (x,y): degree-2 part (x,y)^2 t^2; over k[x,y/x]_(x,y/x), R[Mt] = R[xt]."
-      },
-      {
-       "name": "principality needed",
-       "kind": "non-example",
-       "statement": "Over k[x,y]_(x,y), the degree-one part (x,y)t is not R g t for any g."
-      }
-     ]
-    },
-    {
-     "id": "4.3",
-     "kind": "theorem",
-     "name": "pow_colon_stable",
-     "statement": "(a) For A Noetherian and an ideal i containing a nonzerodivisor, there is N with (i^(d+m) : i^m) = i^d for d >= N and m >= 0. (b) For A a Noetherian domain and i != 0 with every chart A[i/g] integrally closed, i^d is integrally closed for d >= N. Belongs with IntegralClosureOfIdealsAndReductionsPartII Layer 6.",
-     "hypotheses": [
-      "A Noetherian, i an ideal containing a nonzerodivisor",
-      "(b): A a Noetherian domain, i != 0, charts integrally closed"
-     ],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "lean/OAI/RingTheory/IdealClosure.lean (eventually_mem_pow_of_generators); lean/OAI/AlgebraicGeometry/Resolution/Atlas/NormalCenter.lean (private lemmas mem_extended_pow, integrallyClosed_large_pow)"
-     },
-     "prerequisites": [
-      "roadmap:IntegralClosureOfIdealsAndReductions §1.1",
-      "mathlib:Ideal.exists_pow_inf_eq_pow_smul",
-      "mathlib:reesAlgebra"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "nonzerodivisor needed",
-       "kind": "non-example",
-       "statement": "k[e]/(e^2), i = (e): (i^(d+1) : i) = (e) != 0 = i^d for d >= 2."
-      },
-      {
-       "name": "normal charts needed",
-       "kind": "non-example",
-       "statement": "(x^2, y^2): x^(2d-1) y is integral over i^d and not in i^d, for every d."
-      },
-      {
-       "name": "origin",
-       "kind": "example",
-       "statement": "(x, y): polynomial charts, every power integrally closed."
       }
      ]
     }
@@ -523,8 +289,8 @@
       "where": "lean/OAI/AlgebraicGeometry/Resolution/Graded/Basic.lean (IsGrading, FiniteHomogeneousSpan); lean/OAI/RingTheory/CommonField/RationalExtension.lean (RationalExtension, term, homogeneousPart)"
      },
      "prerequisites": [
-      "target:4.2",
-      "gap:multi-rees-grading"
+      "mathlib:MvPolynomial",
+      "mathlib:DirectSum.Decomposition"
      ],
      "api": [],
      "tests": [
@@ -544,7 +310,7 @@
      "id": "5.2",
      "kind": "definition",
      "name": "GAR",
-     "statement": "GAR_k: for every field K over k, finite J, finitely generated A <= K with fraction field K, N^J-grading of A and nonzero finite homogeneous span a with A smooth off a, some nonzero finite homogeneous span I resolves a over A. For J empty its instances are the affine case of (R)_k inside K. Named, never asserted.",
+     "statement": "GAR_k: for every field K over k, finite J, finitely generated A <= K with fraction field K, N^J-grading of A and nonzero finite homogeneous span a with A smooth off a, some nonzero finite homogeneous span I resolves a over A. Through the trivial grading (J empty), GAR_k includes the affine case of (R)_k inside K. Named, never asserted.",
      "hypotheses": [
       "k a field",
       "K, J in the universe of k"
@@ -634,7 +400,6 @@
       "target:3.1",
       "target:3.2",
       "target:3.4",
-      "target:4.1",
       "target:6.1",
       "gap:colons-localisation-factorial",
       "tauceti:TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid"
@@ -665,7 +430,6 @@
      "prerequisites": [
       "target:3.2",
       "target:3.4",
-      "target:4.2",
       "target:5.1",
       "target:6.1",
       "target:6.2",
@@ -732,7 +496,6 @@
       "target:1.1",
       "target:3.1",
       "target:3.2",
-      "target:3.3",
       "target:3.4",
       "target:6.2",
       "target:6.3",
@@ -768,9 +531,7 @@
       "where": "lean/OAI/AlgebraicGeometry/Resolution/Atlas/ResolvingCenter.lean (exists_resolving_center); lean/OAI/AlgebraicGeometry/Resolution/Atlas/NormalCenter.lean (exists_normal_center)"
      },
      "prerequisites": [
-      "target:3.3",
       "target:3.4",
-      "target:4.3",
       "target:5.2",
       "target:6.1",
       "target:6.2",
@@ -779,7 +540,8 @@
       "target:6.5",
       "gap:stable-large-powers",
       "tauceti:TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid",
-      "mathlib:IsIntegrallyClosed.of_localization_maximal"
+      "mathlib:IsIntegrallyClosed.of_localization_maximal",
+      "gap:blowup-points-of-submodules"
      ],
      "api": [],
      "tests": [
@@ -792,6 +554,11 @@
        "name": "smoothness off a_i needed",
        "kind": "non-example",
        "statement": "A = k[t^2,t^3], a = A: the local ring at the singular point is a blow-up point of any I and not formally smooth."
+      },
+      {
+       "name": "exponent at least 1",
+       "kind": "non-example",
+       "statement": "A = k[x], a = I = xA, N = 0: the exponent 0 gives I^0 = k, whose span A is a unit at x = 0 while a is not; so d = max(1, max N_i)."
       }
      ]
     }
@@ -805,19 +572,19 @@
      "id": "7.1",
      "kind": "theorem",
      "name": "exists_realisation",
-     "statement": "For X integral, separated, of finite type over k with function field K: centres (points x with T dominating O_X,x) of local subrings containing A_i exist in U_i and are unique; O_x is a localisation of A_i for x in U_i, every local localisation of A_i is a unique O_x, and A_i <= O_x forces x in U_i; X has a realisation, and (A_i) is a birational atlas. Belongs with LocalUniformization Layer 0.",
+     "statement": "For X integral, separated, of finite type over k with function field K: X has a realisation (finitely many nonempty affine opens U_i covering X, with A_i the image of Gamma(X, U_i) in K), and in every realisation (A_i) is a birational atlas. Centres are those of the section this roadmap adds to LocalUniformization Layer 0.",
      "hypotheses": [
       "X integral, separated, of finite type over k"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/Resolution/Atlas/FunctionField.lean (Realization, Center, Center.unique, exists_center, Center.dominatedBy, Realization.exists_of_separated)"
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Atlas/FunctionField.lean (Realization, Center, Realization.exists_of_separated)"
      },
      "prerequisites": [
       "target:3.2",
       "target:6.1",
-      "mathlib:AlgebraicGeometry.Scheme.functionField",
-      "mathlib:AlgebraicGeometry.ext_of_isDominant_of_isSeparated"
+      "gap:centres-of-local-subrings",
+      "mathlib:AlgebraicGeometry.Scheme.functionField"
      ],
      "api": [],
      "tests": [
@@ -827,9 +594,9 @@
        "statement": "(k[x], k[1/x]) in k(x)."
       },
       {
-       "name": "separatedness needed",
+       "name": "why separated",
        "kind": "non-example",
-       "statement": "On the line with a doubled origin, k[x]_(x) has two centres."
+       "statement": "On the line with a doubled origin both charts give k[x], an atlas that forgets the doubling; k[x]_(x) has two centres."
       }
      ]
     },
@@ -837,22 +604,24 @@
      "id": "7.2",
      "kind": "theorem",
      "name": "markingEquiv",
-     "statement": "(a) Ideals on an affine cover whose stalks agree on overlaps glue uniquely to an ideal sheaf. (b) For a realisation, nonzero ideal sheaves correspond bijectively to markings of (A_i), with x not in V(I) iff b_i is a unit for O_x, and products to products. (a) belongs with SchemeAndStackFoundations Layer 0.",
+     "statement": "For a realisation, nonzero ideal sheaves correspond bijectively to markings of (A_i), with x not in V(I) iff b_i is a unit for O_x, and products to products. The inverse glues the ideal sheaves of the b_i on the U_i with Tau Ceti's existsUnique_comap_ι_eq, after agreement of their stalks on overlaps.",
      "hypotheses": [
-      "X a scheme with an affine open cover",
-      "(b): X integral, separated, of finite type over k, with a realisation"
+      "X integral, separated, of finite type over k, with a realisation"
      ],
      "locator": {
       "source": "OAI26lib",
       "where": "lean/OAI/AlgebraicGeometry/IdealSheaf/Gluing.lean (exists_of_stalks_agree); lean/OAI/AlgebraicGeometry/Resolution/Atlas/IdealSheaves.lean (exists_marking, exists_idealSheaf)"
      },
      "prerequisites": [
+      "target:3.2",
       "target:6.1",
       "target:7.1",
-      "gap:centres-realisations",
+      "gap:centres-of-local-subrings",
       "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_eq_map",
       "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.le_iff_forall_stalkIdeal_le",
-      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_eq_bot_iff"
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_eq_bot_iff",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_comap_ι_eq",
+      "mathlib:AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine"
      ],
      "api": [],
      "tests": [
@@ -862,7 +631,7 @@
        "statement": "(x k[x], k[1/x]) is the ideal of 0, (x k[x], 1/x k[1/x]) that of {0, infinity}."
       },
       {
-       "name": "agreement needed",
+       "name": "compatibility needed",
        "kind": "non-example",
        "statement": "x k[x] and (1/x - 1) k[1/x] disagree at x = 1."
       }
@@ -883,11 +652,13 @@
      },
      "prerequisites": [
       "target:2.2",
-      "target:3.3",
+      "target:3.4",
       "target:7.1",
       "target:7.2",
       "gap:blowup-points-of-submodules",
-      "gap:centres-realisations"
+      "gap:centres-of-local-subrings",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_blowup",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_compl_support"
      ],
      "api": [],
      "tests": [
@@ -929,10 +700,11 @@
       "target:7.1",
       "target:7.2",
       "target:7.3",
-      "gap:centres-realisations",
-      "gap:ideal-gluing-from-stalks",
+      "gap:centres-of-local-subrings",
       "roadmap:IntegralClosureOfIdealsAndReductionsPartII §5.2",
-      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_comap"
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_comap",
+      "gap:snc-monomial-stalks",
+      "gap:blowup-points-of-submodules"
      ],
      "api": [],
      "tests": [
@@ -961,7 +733,6 @@
       "where": "lean/OAI/AlgebraicGeometry/Resolution/Supported.lean (supported_log_resolution; private lemmas combine_marks, integrallyClosed_of_stalk)"
      },
      "prerequisites": [
-      "target:1.3",
       "target:2.1",
       "target:2.2",
       "target:2.3",
@@ -971,7 +742,11 @@
       "tauceti:AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing_stalk",
       "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_mul",
       "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_comap",
-      "mathlib:AlgebraicGeometry.Scheme.IdealSheafData.support_comap"
+      "mathlib:AlgebraicGeometry.Scheme.IdealSheafData.support_comap",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_pow",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_blowup",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isProper_blowupToBase_of_isLocallyNoetherian",
+      "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isIso_blowupToBase_restrict_compl_support"
      ],
      "api": [],
      "tests": [
@@ -994,52 +769,10 @@
    "title": "Projectivity and the function-field form",
    "targets": [
     {
-     "id": "9.1",
-     "kind": "definition",
-     "name": "IsHProjective",
-     "statement": "f : X -> S is H-projective when it has a closed immersion over S into some P^n_S = S x_Z P^n_Z, H-quasi-projective with a quasi-compact immersion. (a) H-projective implies Tau Ceti IsProjective, hence proper; (b) stable under composition and base change, closed immersions are H-projective; (c) over Spec R it is Tau Ceti IsProjectiveOver R; (d) an S-morphism from an H-projective Y to a separated X is H-projective; (e) it is the source's strong projectivity. Belongs with StableReduction Layer 2.",
-     "hypotheses": [
-      "schemes in one universe",
-      "(d): Y -> S H-projective, X -> S separated"
-     ],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "lean/OAI/NumberTheory/Transcendence/Geo/Proj/Defs.lean (PSpace, IsProjective, IsQuasiProjective, IsProjective.isProper, isProjective_iff)"
-     },
-     "prerequisites": [
-      "tauceti:TauCeti.AlgebraicGeometry.IsProjective",
-      "tauceti:TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPullback_relativeProjPullbackHom",
-      "tauceti:AlgebraicGeometry.Proj.isPullback_baseChange",
-      "tauceti:AlgebraicGeometry.Proj.isClosedImmersion_segre",
-      "tauceti:AlgebraicGeometry.Scheme.isProjectiveOver_proj",
-      "tauceti:AlgebraicGeometry.Scheme.IsProjectiveOver.of_isClosedImmersion",
-      "tauceti:AlgebraicGeometry.Scheme.IsProjectiveOver.exists_isClosedImmersion_pi",
-      "mathlib:AlgebraicGeometry.IsClosedImmersion.of_comp"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "projective, not H-projective",
-       "kind": "non-example",
-       "statement": "The union of the P^n_k over the union of points s_n: Tau Ceti projective, not H-projective."
-      },
-      {
-       "name": "not proper",
-       "kind": "non-example",
-       "statement": "A^1_k -> Spec k is H-quasi-projective, not H-projective."
-      },
-      {
-       "name": "empty coordinate set",
-       "kind": "degenerate",
-       "statement": "S x Proj Z = empty; the empty scheme is H-projective."
-      }
-     ]
-    },
-    {
      "id": "9.2",
      "kind": "theorem",
      "name": "R0_of_R",
-     "statement": "(R0)_k: for X integral projective over k and U nonempty open smooth over k, there are Y integral smooth over k and f : Y -> X H-projective, dominant, an isomorphism over U. For every perfect k, (R)_k implies (R0)_k.",
+     "statement": "(R0)_k: for X integral projective over k and U nonempty open smooth over k, there are Y integral smooth over k and f : Y -> X H-projective (section this roadmap adds to StableReduction Layer 2), dominant, an isomorphism over U. For every perfect k, (R)_k implies (R0)_k. The source's Available bundles (R0)_k over all perfect fields of positive characteristic, in universe 0.",
      "hypotheses": [
       "k perfect"
      ],
@@ -1048,9 +781,7 @@
       "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution/Spec.lean (Available); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution/Instance.lean; lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution/Blowup.lean (projective_of_blowup)"
      },
      "prerequisites": [
-      "target:2.2",
       "target:2.3",
-      "target:9.1",
       "gap:h-projective-morphisms",
       "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isProjectiveOver_blowup",
       "tauceti:TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth",
@@ -1077,38 +808,6 @@
    "title": "Consequences",
    "targets": [
     {
-     "id": "10.1",
-     "kind": "theorem",
-     "name": "Flat.stalkMap_isIso_of_mono",
-     "statement": "(a) A flat monomorphism induces isomorphisms of local rings. (b) The scheme-theoretic image of a quasi-compact morphism commutes with flat base change; through a monomorphism with a closed immersion lift, Z x_P P' = X. (c) The image of an integral scheme is integral. Belongs with SchemeAndStackFoundations Layer 0.",
-     "hypotheses": [
-      "(a): j flat monomorphism",
-      "(b): h quasi-compact, u flat",
-      "(c): source integral, h quasi-compact"
-     ],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution/Image.lean (integral_image); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution/Projective.lean (lift_restrict_iso, preserving)"
-     },
-     "prerequisites": [
-      "mathlib:AlgebraicGeometry.Flat.isIso_of_surjective_of_mono",
-      "mathlib:AlgebraicGeometry.Scheme.Hom.image"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "monomorphism needed",
-       "kind": "non-example",
-       "statement": "Squaring on A^1, char k != 2: flat, x |-> x^2 not an isomorphism of local rings at 0."
-      },
-      {
-       "name": "flatness needed",
-       "kind": "non-example",
-       "statement": "G_m in A^1 base-changed to the origin: empty, while the image A^1 base-changes to a point."
-      }
-     ]
-    },
-    {
      "id": "10.2",
      "kind": "theorem",
      "name": "resolution_over_regular_locus",
@@ -1122,10 +821,10 @@
      },
      "prerequisites": [
       "target:9.2",
-      "target:10.1",
-      "gap:flat-monomorphisms-images",
+      "gap:flat-monomorphisms-local-rings",
       "tauceti:AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing_stalk",
-      "mathlib:AlgebraicGeometry.Scheme.Hom.smoothLocus"
+      "mathlib:AlgebraicGeometry.Scheme.Hom.smoothLocus",
+      "gap:h-projective-morphisms"
      ],
      "api": [],
      "tests": [
@@ -1154,11 +853,12 @@
       "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution/Relative.lean (projective_closure, relative_modification, relative_model, smooth_model)"
      },
      "prerequisites": [
-      "target:9.1",
-      "target:10.1",
       "target:10.2",
       "gap:h-projective-morphisms",
-      "tauceti:TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth"
+      "tauceti:TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.isIntegral_image",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.imagePullbackIso",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.image"
      ],
      "api": [],
      "tests": [
@@ -1166,6 +866,11 @@
        "name": "trivial base change",
        "kind": "degenerate",
        "statement": "S = B, u = id: Z = X, and Y = X when X is smooth over k."
+      },
+      {
+       "name": "flatness needed for images",
+       "kind": "non-example",
+       "statement": "h : A^1 - {0} -> A^1, u the origin Spec k -> A^1 (not flat): the image A^1 base-changes to a point, the base change of h is empty."
       }
      ]
     },
@@ -1182,11 +887,13 @@
       "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution/Field.lean (compactify, projective_field_model, field_model); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution/Compactify.lean (lift_valuation)"
      },
      "prerequisites": [
-      "target:9.1",
-      "target:10.1",
       "target:10.2",
-      "gap:flat-monomorphisms-images",
-      "mathlib:AlgebraicGeometry.IsProper.eq_valuativeCriterion"
+      "mathlib:AlgebraicGeometry.IsProper.eq_valuativeCriterion",
+      "gap:h-projective-morphisms",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.isIntegral_image",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.imagePullbackIso",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.isDominant_toImage_of_isReduced",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.image"
      ],
      "api": [],
      "tests": [
@@ -1215,16 +922,17 @@
       "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Resolution/Compactify.lean (smooth_compactify), without the boundary clause; Jan16 Definition 4.18 (arXiv v2, pp. 39-40)"
      },
      "prerequisites": [
-      "target:1.2",
-      "target:2.2",
       "target:2.3",
-      "target:9.1",
-      "target:10.1",
       "gap:snc-monomial-stalks",
       "tauceti:AlgebraicGeometry.Scheme.IdealSheafData.isProjectiveOver_blowup",
       "tauceti:AlgebraicGeometry.Scheme.IsProjectiveOver.sigma",
       "tauceti:TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth",
-      "tauceti:AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing_stalk"
+      "tauceti:AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing_stalk",
+      "gap:h-projective-morphisms",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.isIntegral_image",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.range_imageι_of_isReduced",
+      "tauceti:AlgebraicGeometry.Scheme.Hom.imagePullbackIso",
+      "mathlib:AlgebraicGeometry.Scheme.Hom.image"
      ],
      "api": [],
      "tests": [
@@ -1259,19 +967,40 @@
   {
    "roadmap": "IntegralClosureOfIdealsAndReductionsPartII",
    "sections": [
-    "§5.2"
+    "§5.2",
+    "Layer 6 (additions)",
+    "Layer 10 (addition)"
    ],
-   "what": "integral closure commutes with localisation; integral closedness is local"
+   "what": "integral closure commutes with localisation and integral closedness is local; planned additions: multi-Rees algebras of fractional modules and stable large powers (end of Layer 6), colons by finitely generated fractional modules (end of Layer 10)."
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "Layer 0 (addition)",
+    "Layer 4 (addition)"
+   ],
+   "what": "planned additions: flat monomorphisms induce isomorphisms of local rings (end of Layer 0); ideal sheaves monomial along a strict normal crossings support (end of Layer 4)."
+  },
+  {
+   "roadmap": "LocalUniformization",
+   "sections": [
+    "Layer 0 (addition)",
+    "Layer 2 (addition)"
+   ],
+   "what": "planned additions: centres of local subrings on integral schemes (end of Layer 0); points of the blow-up of a submodule of a field (end of Layer 2)."
+  },
+  {
+   "roadmap": "StableReduction",
+   "sections": [
+    "Layer 2 (addition)"
+   ],
+   "what": "planned addition: H-projective and H-quasi-projective morphisms (end of Layer 2)."
   }
  ],
  "consumers": [
   {
    "roadmap": "ResolutionInPositiveCharacteristicPartII",
-   "what": "to be filed: proves GAR_k in positive characteristic in the language of Layers 3 and 5, and concludes (R)_k, (R0)_k and the consequences through 8.2, 9.2 and Layer 10; also models over a curve"
-  },
-  {
-   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
-   "what": "its provenance paragraph names the source's resolution statement, which is (R)_k of 2.3; (R)_k holds given GAR_k (8.2) and implies (R0)_k (9.2)"
+   "what": "planned Part II: proves GAR_k in positive characteristic in the language of Layers 3 and 5, and concludes (R)_k, (R0)_k and the consequences through 8.2, 9.2 and Layer 10; also models over a curve"
   },
   {
    "roadmap": "LogicAndDefinabilityInNumberTheoryPartII",
@@ -1281,15 +1010,44 @@
  "gaps": [
   {
    "slug": "snc-monomial-stalks",
-   "title": "Simple normal crossings with monomials, its comparison with strict normal crossings, and monomial stalks",
+   "title": "Ideal sheaves monomial along a strict normal crossings support",
    "neededBy": [
+    "1.1",
+    "2.3",
+    "3.4",
+    "8.1",
     "8.2",
     "10.5"
    ],
-   "detail": "SNC(D, M) of 1.2; on a regular Noetherian scheme SNC(D, empty) iff D is a strict normal crossings support (Tau Ceti Scheme.IsSNCSupport); on an integral regular scheme, monomial stalks of I and divisors in M give SNC(V(I), M) (1.3). Route: parameters are pairwise non-associate primes, minimal primes of monomial ideals, factors of monomial ideals in a factorial local ring, spreading stalk equalities.",
-   "needs": "SchemeAndStackFoundations §4.17 states strict normal crossings divisors but neither the condition with marked monomial ideals nor its derivation from monomial stalks.",
-   "supplier": "ResolutionInPositiveCharacteristic",
-   "section": "Layer 1: 1.2 and 1.3; belongs with SchemeAndStackFoundations Layer 4"
+   "detail": "Monomial ideals of a regular local ring (parameters are pairwise non-associate primes; minimal primes and radical of a monomial ideal; divisors of a monomial ideal are monomial); the condition SNC(D, M) with marked monomial ideals, its empty case and, on a regular Noetherian scheme, SNC(D, empty) iff D is a strict normal crossings support (Tau Ceti Scheme.IsSNCSupport, the divisors of §4.17); on an integral regular scheme, monomial stalks of I and divisors in M give SNC(V(I), M). Route: Tau Ceti regular local rings (primality of a parameter, quotient by a parameter, factoriality), SNCData.exists_stalkIdeal_eq_span, spreading stalk equalities.",
+   "needs": "SchemeAndStackFoundations §4.17 states strict normal crossings divisors but neither monomial ideals of regular local rings, nor the condition with marked monomial ideals, nor its derivation from monomial stalks.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 4: deformations, formal schemes, models and alterations (a new section at its end, after §4.25)"
+  },
+  {
+   "slug": "flat-monomorphisms-local-rings",
+   "title": "Flat monomorphisms induce isomorphisms of local rings",
+   "neededBy": [
+    "10.2"
+   ],
+   "detail": "For a flat monomorphism j : X -> Z and x in X, O_Z,j(x) -> O_X,x is an isomorphism. Route: Spec O_X,x -> Spec O_Z,j(x) is a flat, quasi-compact, surjective monomorphism (Mathlib Flat.isIso_of_surjective_of_mono). Witness: squaring on A^1 is flat, not a monomorphism, and x -> x^2 is not an isomorphism of local rings.",
+   "needs": "SchemeAndStackFoundations Layer 0 states closed subschemes and ideal sheaves but not the local rings of flat monomorphisms; Mathlib has only that a flat, quasi-compact, surjective monomorphism is an isomorphism.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 0: schemes and morphisms (a new section at its end, after §0.31)"
+  },
+  {
+   "slug": "centres-of-local-subrings",
+   "title": "Centres of local subrings on integral schemes",
+   "neededBy": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "8.1"
+   ],
+   "detail": "On an integral scheme with function field K, a centre of a local subring T of K is a point whose local ring T dominates; existence in an affine open whose sections lie in T; uniqueness on a separated scheme (Mathlib ext_of_isDominant_of_isSeparated); local rings of an affine open as the localisations of its sections at primes, and Gamma(U) <= O_X,x forces x in U on a separated scheme.",
+   "needs": "LocalUniformization §0.1 states domination of local rings, not centres of local subrings of the function field on an integral scheme.",
+   "supplier": "LocalUniformization",
+   "section": "Layer 0: valuations dominating Noetherian local domains (a new section at its end, after §0.4)"
   },
   {
    "slug": "blowup-points-of-submodules",
@@ -1297,35 +1055,25 @@
    "neededBy": [
     "3.4",
     "6.5",
-    "7.3"
+    "6.6",
+    "7.3",
+    "8.1"
    ],
-   "detail": "Blow-up points of M over A (local R >= A, M principal over R, minimal for domination); they are the localisations of the charts A[M/g]; same points for M and M^n; essentially of finite type; every local ring making M principal dominates one (3.3).",
+   "detail": "For a subring A of a field K and a nonzero A-submodule M: blow-up points (local R >= A with RM principal, minimal for domination); each is the localisation of a chart A[M/g] at a prime, and every such localisation is one; same points for M and M^n; essentially of finite type when A and M are finitely generated; every local S >= A making M principal dominates one. Route: a local ring making M principal is generated by an element of M; minimality.",
    "needs": "LocalUniformization §2.1 has local blow-ups along a valuation, not the set of points of the blow-up of a submodule inside the fraction field.",
-   "supplier": "ResolutionInPositiveCharacteristic",
-   "section": "Layer 3: 3.3; belongs with LocalUniformization Layer 2"
-  },
-  {
-   "slug": "colons-localisation-factorial",
-   "title": "Colons by finitely generated modules: localisation and factorial domains",
-   "neededBy": [
-    "6.2"
-   ],
-   "detail": "For a domain A and M finitely generated: B(A : M) = (B : BM) for a localisation B; over a factorial A, (A : M) = dA and (A : (A : M)) = d^-1 A (4.1).",
-   "needs": "IntegralClosureOfIdealsAndReductionsPartII Layer 10 treats Krull domains but does not state colons by finitely generated modules under localisation or their principality over factorial domains.",
-   "supplier": "ResolutionInPositiveCharacteristic",
-   "section": "Layer 4: 4.1; belongs with IntegralClosureOfIdealsAndReductionsPartII Layer 10"
+   "supplier": "LocalUniformization",
+   "section": "Layer 2: local blow-ups along a valuation (a new section at its end, after §2.5)"
   },
   {
    "slug": "multi-rees-grading",
-   "title": "The grading of a multi-Rees algebra and its polynomial form where the modules are principal",
+   "title": "Multi-Rees algebras of fractional modules",
    "neededBy": [
-    "5.1",
     "6.3"
    ],
-   "detail": "A[M_j t_j] is N^J-graded with degree-d part (prod M_j^d_j) t^d; over a local R making every M_j principal it is the polynomial ring R[g_j t_j] (4.2).",
+   "detail": "For a domain A with fraction field K and nonzero A-submodules M_j of K: A[M_j t_j] is N^J-graded with degree-d part (prod M_j^d_j) t^d; over a local R >= A with R M_j = R g_j it is the polynomial ring R[g_j t_j], because g_j is an R-combination of elements of M_j. Witness: A = M = k[x], R = k[x]_(x), g = 1/(1 + x) is not in M and R[Mt] = R[t] = R[gt].",
    "needs": "IntegralClosureOfIdealsAndReductionsPartII §6.3 treats the integral closure of multi-Rees algebras, not their grading by degree or their polynomial form.",
-   "supplier": "ResolutionInPositiveCharacteristic",
-   "section": "Layer 4: 4.2; belongs with IntegralClosureOfIdealsAndReductionsPartII Layer 6"
+   "supplier": "IntegralClosureOfIdealsAndReductionsPartII",
+   "section": "Layer 6: graded and relative closure, Rees algebras and monomial ideals (a new section at its end, after §6.7)"
   },
   {
    "slug": "stable-large-powers",
@@ -1333,58 +1081,36 @@
    "neededBy": [
     "6.6"
    ],
-   "detail": "For a Noetherian ring and an ideal containing a nonzerodivisor, (i^(d+m) : i^m) = i^d for d >= N; with integrally closed charts, i^d is integrally closed for d >= N (4.3). Route: Artin-Rees and the bounded torsion of the associated graded ring.",
+   "detail": "For a Noetherian ring and an ideal containing a nonzerodivisor, (i^(d+m) : i^m) = i^d for d >= N; with integrally closed charts A[i/g], i^d is integrally closed for d >= N. Route: Artin-Rees and the bounded torsion of the associated graded ring. Witness for the charts: i = (x^2, y^2), x^(2d-1) y is integral over i^d and divisible by none of the generators x^(2(d-j)) y^(2j).",
    "needs": "IntegralClosureOfIdealsAndReductionsPartII §6.6 states stability of the integral closure filtration, not the colon stability of large powers or the normal-chart criterion.",
-   "supplier": "ResolutionInPositiveCharacteristic",
-   "section": "Layer 4: 4.3; belongs with IntegralClosureOfIdealsAndReductionsPartII Layer 6"
+   "supplier": "IntegralClosureOfIdealsAndReductionsPartII",
+   "section": "Layer 6: graded and relative closure, Rees algebras and monomial ideals (a new section at its end, after the section on multi-Rees algebras of fractional modules)"
   },
   {
-   "slug": "centres-realisations",
-   "title": "Centres of local subrings of the function field and realisations of integral separated schemes",
+   "slug": "colons-localisation-factorial",
+   "title": "Colons by finitely generated fractional modules",
    "neededBy": [
-    "7.2",
-    "7.3",
-    "8.1"
+    "6.2"
    ],
-   "detail": "Centres on an integral scheme of local subrings of the function field; existence over an affine open, uniqueness on a separated scheme; realisation of an integral separated scheme of finite type by a birational atlas (7.1).",
-   "needs": "LocalUniformization §0.1 states domination of local rings, not centres of local subrings on an integral scheme or realisations by birational atlases.",
-   "supplier": "ResolutionInPositiveCharacteristic",
-   "section": "Layer 7: 7.1; belongs with LocalUniformization Layer 0"
-  },
-  {
-   "slug": "ideal-gluing-from-stalks",
-   "title": "Gluing ideals on an affine cover from agreement of stalks",
-   "neededBy": [
-    "8.1"
-   ],
-   "detail": "Ideals on the members of an affine open cover whose extensions to the local rings agree on overlaps are the sections of a unique ideal sheaf (7.2(a)).",
-   "needs": "SchemeAndStackFoundations §0.28 states ideal sheaves and their quotients but not gluing from agreement of stalks.",
-   "supplier": "ResolutionInPositiveCharacteristic",
-   "section": "Layer 7: 7.2(a); belongs with SchemeAndStackFoundations Layer 0"
+   "detail": "For a domain A with fraction field K and a finitely generated A-submodule M of K: S^-1(A : M) = (S^-1 A : S^-1 M) for a multiplicative S; over a factorial A and M != 0, (A : M) = dA and (A : (A : M)) = d^-1 A. Route: common denominators; Tau Ceti IsLocalization.map_colon for ideals; greatest common divisors.",
+   "needs": "IntegralClosureOfIdealsAndReductionsPartII Layer 10 treats Krull domains but does not state colons by finitely generated modules under localisation or their principality over factorial domains.",
+   "supplier": "IntegralClosureOfIdealsAndReductionsPartII",
+   "section": "Layer 10: Krull domains and formally equidimensional local rings (a new section at its end, after §10.3)"
   },
   {
    "slug": "h-projective-morphisms",
    "title": "H-projective and H-quasi-projective morphisms",
    "neededBy": [
     "9.2",
-    "10.3"
-   ],
-   "detail": "Closed (quasi-compact) immersions into P^n_S over S; H-projective implies Tau Ceti IsProjective; composition (Segre) and base change; over Spec R it is projectivity over R; morphisms from H-projective to separated schemes are H-projective; the source's strong projectivity (9.1).",
-   "needs": "StableReduction §2.5 states relative Proj and projective morphisms but not H-projectivity, its comparison with projectivity over a ring, or the graph argument.",
-   "supplier": "ResolutionInPositiveCharacteristic",
-   "section": "Layer 9: 9.1; belongs with StableReduction Layer 2"
-  },
-  {
-   "slug": "flat-monomorphisms-images",
-   "title": "Flat monomorphisms and scheme-theoretic images under flat base change",
-   "neededBy": [
     "10.2",
-    "10.4"
+    "10.3",
+    "10.4",
+    "10.5"
    ],
-   "detail": "Flat monomorphisms induce isomorphisms of local rings; scheme-theoretic images commute with flat base change, and through a monomorphism with a closed immersion lift the image restricts back; images of integral schemes are integral (10.1).",
-   "needs": "SchemeAndStackFoundations Layer 0 states closed subschemes and ideal sheaves but not these statements.",
-   "supplier": "ResolutionInPositiveCharacteristic",
-   "section": "Layer 10: 10.1; belongs with SchemeAndStackFoundations Layer 0"
+   "detail": "Closed (quasi-compact) immersions into P^n_S over S; H-projective implies Tau Ceti IsProjective, hence proper; composition (Segre) and base change; over Spec R it is projectivity over R; morphisms from H-projective to separated schemes are H-projective; H-projective iff (f, g) : X -> S x Proj Z[x_i] is a closed immersion for some finite I. Mathlib IsClosedImmersion.of_comp (Morphisms/Separated.lean); Stacks 01W8, 01VW, 01W9, 01WE, 01WF.",
+   "needs": "StableReduction §2.5 states relative Proj and projective morphisms but not H-projectivity, its comparison with projectivity over a ring, or the graph argument.",
+   "supplier": "StableReduction",
+   "section": "Layer 2: coherent curve theory, duality, and positivity (a new section at its end, after §2.8)"
   }
  ]
 }
