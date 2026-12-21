@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwistedAutomorphicDescents~7",
+  "head": "c72263eda2c6b2d9df92358cfbc9d3a7bbc9ab53",
+  "pr": 7284,
+  "folder": "TwistedAutomorphicDescents",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 20 changed lines since 7bd4391. Checked: all ten changed citation lines (sections 3.3, 4.2, 4.3, 5.1, Dependencies of Layers 3-5, scope sentence, supplier contract); every cited section of AutomorphicLFunctionsAndLocalFactors (AL.3.2.3, AL.3.3.2, AL.3.6.1-AL.3.6.3, AL.4.2.1, AL.4.2.5, AL.4.2.6) opened at the head and on main and compared with its use; the sampled targets 3.3, 4.3 and 5.1 against JZ2020 at their printed pages; adversarial table with computed values; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates (unchanged, no declarations); 25 fingerprint changes all editorial and rightly so; pull request text consistent with the head. Two small corrections (summaries of the supplier's use out of step with the Needs lines; inherited supplier gaps, two partly out of date) and two format notes.",
+  "text": "b6aef966fd5b10ac",
+  "supplier_gaps": "add"
+ }
+}
