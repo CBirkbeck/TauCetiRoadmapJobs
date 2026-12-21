@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticTensorProductFormulaPartIV"
+
+[[source]]
+id = "ATG"
+authors = ["OpenAI"]
+title = "Arithmetic tensor geometry"
+year = 2026
+locator_scheme = "theorem"
+locator = "Definition 5.1 (p. 12); Lemma 5.10 and Corollary 5.11 (p. 17); Sections 6-8 (pp. 18-33); Section 9 (p. 34) with Section 9.1 and its parameters (p. 35), Theorem 9.1 (p. 35), the paragraph on verifying a bounded computation by sorting (p. 36), Section 9.2 and Lemma 9.2 (p. 37); Lemma 10.1 (p. 39); Section 10.6 (p. 47); Section 10.7 (p. 50); Section 11 (p. 50)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_at = "2026-12-21T22:51:20Z"
+sha256 = "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "December 11, 2026 edition (title page dated December 9, 2026) in the authors' own repository openai/math, folder preprints/Arithmetic-tensor-geometry-December-11-2026, at commit 25d68c0. Machine-written OpenAI Math Release preprint, not peer reviewed. Same work as the key ATG of ArithmeticTensorPricesPartII, which records the copy on main. Printed page numbers agree with the PDF's own running heads. Compared only: no route of this roadmap rests on it. Its Section 11 takes the tagged permutation from its reference [32, Definition 8.1] (Euclidean geometry in the asymptotic spectrum of tensors, key OAI26 in ArithmeticTensorPricesPartII)."
+cited_for = ["§1", "§2", "§3", "§6", "§7", "§9", "§10"]
+
+[[source]]
+id = "OAI26lib"
+authors = ["OpenAI"]
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+locator_scheme = "section"
+locator = "HeckeWeil/Flats (Scale, Near, Balance, Sign, CheckSpec, Paid, FeedbackSpec, SpeedSpec, TripSpec, TaskSpec, StampSpec, Stamp, Goal, Proof, Barrier, Euc/Frame, Press/FeedbackAPI, Press/Result, Speed/Assemble, Speed/Box, Diag/Close; folders Wire, Sort, Deploy, Stamp); ExtendedRiemannHypothesis/Price/View/Defs.lean; Transcendence/Schanuel/TensorPrice/Basic.lean; HeckeWeil/T/Exact/Laws.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/Flats/Goal.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/HeckeWeil/Flats/Goal.lean"
+fetched_at = "2026-12-21T22:52:05Z"
+sha256 = "a80bab5b2d99ed9c2f94eb7b14aed3251ea03f006606740f6a6b99df1e2c185e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Commit 25d68c0 of the public repository openai/math (Apache License 2.0, lean/LICENSE). Machine-written Lean 4 development, unrefereed, consulted as text and not built. The fetched file is HeckeWeil/Flats/Goal.lean; the filed file:line locators of the headline declarations were checked at this commit (Goal, Proof, Barrier, Diag/Close, Speed/Assemble, Press/Result, Press/FeedbackAPI, Stamp, Deploy/Result, Scale, Euc/Frame, Near, Balance, CheckSpec). Same work and key as in the manifests of ArithmeticTensorProductFormula and its Parts II and III."
+cited_for = ["§1", "§2", "§3", "§4", "§5", "§6", "§7", "§8", "§9", "§10"]
