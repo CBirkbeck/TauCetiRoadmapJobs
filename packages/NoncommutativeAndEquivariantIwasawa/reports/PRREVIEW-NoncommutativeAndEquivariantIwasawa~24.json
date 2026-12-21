@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoncommutativeAndEquivariantIwasawa~24",
+  "head": "56452b5d7412d4c773f23a329bff840564e7a7f8",
+  "pr": 7290,
+  "folder": "NoncommutativeAndEquivariantIwasawa",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 13 changed lines since ead5979. Checked: the two changed passages of §F.6 (the four-term exact sequence of the finite complex, rederived from the companion period sequence; the dimension formula, computed on 0, Q_p, Q_p(1), Q_p(r), Q_p(-1), at p=2 and over an unramified quadratic base); the citations of §F.6 from SelmerIwasawaCohomology §4.9, PadicHodgeRegulators §1.5 and ShortGRH; the Needs line of §F.6 resolved at this head; the fingerprint kind (strengthened, right); the pull request text. No seeded-sample target falls in the change. Automatic checks all passed; depcheck 0 problems, section check 0 findings; Suggested.lean elaborates with 7 sorry warnings only. Bloch-Kato (1990) is paywalled: its locator was not read.",
+  "text": "c40d93dcbb51c627",
+  "supplier_gaps": "add"
+ }
+}
