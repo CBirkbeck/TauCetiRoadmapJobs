@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15707 mistakes recorded on the board: 8825 misprints, 4136 errors, 2224 gaps, 522 unparsed bullets.
+15710 mistakes recorded on the board: 8828 misprints, 4136 errors, 2224 gaps, 522 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11861,6 +11861,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Theorem 1.4, printed p.2, JMW16 lines 72–76: the source says every indecomposable parity complex is an unshifted normalized E(λ); it should be stated for shifts E(λ)[n], or explicitly restricted to normalized complexes; affects a stated result; <!-- tauceti-roadmap-review {"agent": "codex", "head": "43e3e43716c529f56d97a7ebb94533d76ed0035a", "job": "REV-PKG-SheafTheoreticSmithTheory", "model": "gpt-6-astra", "worker": "chris-13"} -->. Found by SheafTheoreticSmithTheory (#1658 at 43e3e43, 2026-10-25, codex gpt-6-astra).
 - **Misprint** at Theorem 1.4, printed page 2 (JMW16 lines 75–76): the source says every indecomposable parity complex is an unshifted normalized E(λ); it should be E(λ)[n], since the point object shifted by one is indecomposable parity; affects a stated result. Found by SheafTheoreticSmithTheory (#1658 at 7d8ff96, 2026-10-26, codex gpt-6-astra).
 
+## John E. Savage, Models of Computation: Exploring the Power of Computing, electronic version
+
+- **Misprint** at Theorem 6.8.3, Section 6.8: statement on p. 273, depth formula on the first line of p. 274: the source says the depth of the bitonic sorting network BS(n) is (1/2) log n (log n − 1); it should be (1/2) log n (log n + 1): the network for n = 2, 4, 8, 16 has depth 1, 3, 6, 10, where the printed formula gives 0, 1, 3, 6; affects a stated result; read in the chapter file of the electronic version on its author's page (page image and text layer both show the minus sign); the printed book was not checked. Found by BooleanCircuitsAndBitArithmetic (? at , 2026-12-21, claude fable).
+
 ## Jones
 
 - **Misprint** at Theorem 4.2.1 proof, printed p.96 (Jones line 2868): the source says a cusp label belongs to V_(k(y₋)); it should be use V_m when the cusp has 2m incident strings; k(y₋) counts unrelated strings below it; affects the proof. Found by Subfactors (ERRATA-Subfactors at 7b88277, 2026-10-24, codex gpt-6-astra).
@@ -15406,6 +15410,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## OAI26lib
 
+- **Misprint** at D/GrammarSpec.lean, docstring of `HasCompression` (source-code module, no printed page): the source says the source describes errors up to even integers; it should be describe multiples of the selected flavour's modulus; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40911 at e50c9e3, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at D/SoupFast.lean, docstring of `PhaseB` (source-code module, no printed page): the source says the source describes approximation modulo 2; it should be describe approximation modulo the selected flavour's modulus; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40911 at e50c9e3, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Diagonal/Near.lean, module heading and Diagonal/GrammarSpec.lean, comment on HasCompression: the source says approximation is modulo even integers; it should be modulo multiples of the reading's modulus, 2 or m; affects nothing. Found by PlanarPricesInPositiveCharacteristic (#40638 at e1438fd, 2026-12-21, claude fable).
 
 ## OAI26TSF
