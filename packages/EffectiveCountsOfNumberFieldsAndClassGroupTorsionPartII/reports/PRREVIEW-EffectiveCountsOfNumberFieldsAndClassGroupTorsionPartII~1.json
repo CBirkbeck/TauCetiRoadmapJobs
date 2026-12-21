@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII~1",
+  "head": "96e24eae27ab6f7a0e5b1968867845e8235afe9c",
+  "pr": 7644,
+  "folder": "EffectiveCountsOfNumberFieldsAndClassGroupTorsionPartII",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Scope: in by maintainers' decision 1 (Alpöge–Anonymous–Claude release, project 11); Layer 7 notions are carried only through step names, left to humans. All 35 LSABC26 locators resolve; 19 compared at statement level, including all 15 sampled targets. Adversarial pass over every section, recomputing every numerical Check exactly (13.3 counts, 7.7/11.3 margins, U(2,m) for m<=300, class groups at -15,-23,-84,-420,-3299,-5460); no defect. 118 library names resolve at the pins; 62 supplier citations found and adequate; Suggested.lean elaborates (7 sorry warnings only), its repeated base definitions are identical to the base's; dependency check 0 problems, section check 0 findings; the automatic checks passed; overlap read against 6 nearest roadmaps, nothing shared beyond cited owners. C01: 10.3 Check overclaims; N01: PR description dependency sentence lists nothing.",
+  "text": "fa49c662b2c2e8ad",
+  "supplier_gaps": "add"
+ }
+}
