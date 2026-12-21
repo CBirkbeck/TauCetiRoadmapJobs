@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CongruenceSpectralGap~31",
+  "head": "c72263eda2c6b2d9df92358cfbc9d3a7bbc9ab53",
+  "pr": 7284,
+  "folder": "CongruenceSpectralGap",
+  "date": "2026-12-21",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "incremental re-review of 22 changed lines since 5d4d636: the previous R01 and C01 are repaired, C02 partly (carried as C01); every supplier citation of the changed lines opened in AutomorphicLFunctionsAndLocalFactors and the other cited roadmaps at this head; adversarial rows computed for the statements the changed citations serve; dependency check 0 problems, section check 0 findings, targeted build passed in the worker's checks; fingerprint changes of 14 units read as editorial; title and description agree with the change; lrs95 and rs96 not readable, so no source locator was checked.",
+  "text": "b6aef966fd5b10ac",
+  "supplier_gaps": "add"
+ }
+}
