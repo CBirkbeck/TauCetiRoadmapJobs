@@ -50,8 +50,8 @@ sha256 = "d28f46284d807b53973698ef882791697d2c316d5fb3012242e6b84d366b1108"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "chapter PDF as served on 2026-12-21; cite by tag. Lemma 0EW5 is the stalkwise proper-base-change proof that the filed proper-excision addition generalises; used only if the design keeps that addition (target.md, D4)."
-cited_for = ["18"]
+version_note = "chapter PDF as served on 2026-12-21; cited by tag. Lemma 0EW5 is the stalkwise proper-base-change proof that the proper-excision addition to EtaleCohomologyFoundations (its added section F.2.8) generalises to universal homeomorphisms away from the closed set; the design keeps that addition (target.md, D4)."
+cited_for = ["17", "18", "Exact supplier contracts (EtaleCohomologyFoundations, added section F.2.8)"]
 
 [[source]]
 id = "MRR20"
@@ -71,4 +71,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "read in arXiv v4 and cited with its numbering and printed pages; the numbering of the published version (Algebr. Geom. 2023) was not checked. Comparison source for the dilatation addition (target.md, D7)."
-cited_for = ["21"]
+cited_for = ["21", "Exact supplier contracts (SchemeAndStackFoundations, added section 5.15)"]
