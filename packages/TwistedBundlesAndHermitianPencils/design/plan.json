@@ -1,0 +1,1008 @@
+{
+ "roadmap": "TwistedBundlesAndHermitianPencils",
+ "title": "Twisted bundles and hermitian pencils",
+ "parent": null,
+ "summary": "The l-adic Kummer theory of the cohomological Brauer group H^2(X, G_m) of a scheme (exact limit sequence, strictness, kernel of kappa), curve detection and the eigen-lift on surfaces over algebraically closed fields, injectivity at the generic point of regular schemes, Frobenius germs, the strong property, relative classes, the bound and the exclusion statement over an algebraic closure of F_p, and the deductions: bound => strong (5.1), exclusion => strong in dimension <= 2 (5.2), strong => Tate conjecture for divisors over finite fields (5.3).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Numerically trivial line bundles",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "theorem",
+     "name": "c1_eq_zero_rat_of_numericallyTrivial",
+     "statement": "There is m >= 1, depending only on X, such that for every numerically trivial line bundle L on X and every n >= 0, L^m lies in l^n Pic(X). Hence m c1(L) = 0 in every H^2(X, mu_(l^n)) and in H^2(X, Z_l(1)), c1(L) = 0 in H^2(X, Q_l(1)), and c1 tensor Q_l factors through Num(X) tensor Q_l.",
+     "hypotheses": [
+      "k an algebraically closed field",
+      "X a proper k-scheme",
+      "l a prime different from char k"
+     ],
+     "locator": {
+      "source": "KLE05",
+      "where": "Theorem 6.3, pp. 52-53 (tau-equivalence = numerical equivalence); Remark 5.25, p. 51 (abelian variety (Pic^0)_red for X normal integral projective)"
+     },
+     "prerequisites": [
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.4",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §2.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §2.4",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §2.5",
+      "roadmap:GroupSchemesOverABase §4.6",
+      "gap:multiplication-by-n-surjective-on-connected-commutative-groups",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:EtaleCohomologyFoundations §0.9",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass"
+     ],
+     "api": [
+      {
+       "name": "m from pi0",
+       "role": "uniform exponent",
+       "statement": "m can be taken to be the order of the finite group pi0(Pic^tau_(X/k)); m = 1 when Pic^tau is connected."
+      },
+      {
+       "name": "pullback",
+       "role": "functoriality",
+       "statement": "For a k-morphism f : Y -> X of proper k-schemes, f^* preserves numerical triviality and the factorisation through Num is compatible with f^*."
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite field case",
+       "kind": "compatibility",
+       "statement": "Over a field algebraic over a finite field a numerically trivial line bundle has finite order (AlgebraicModuliForArithmeticGeometryPartII §2.12(b)); over C, O(P - Q) on an elliptic curve has infinite order yet is l^n-divisible for all n."
+      },
+      {
+       "name": "Enriques surface",
+       "kind": "non-example",
+       "statement": "On an Enriques surface Y in characteristic != 2 with l = 2, omega_Y is numerically trivial, not in 2 Pic(Y), so c1(omega_Y) != 0 in H^2(Y, Z_2(1)); m = 2 works and c1(omega_Y) = 0 rationally."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "The l-adic Kummer sequence",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "kummer_c1_eq_zero_iff",
+     "statement": "0 -> Pic(X)/n -> H^2(X, mu_n) -> H^2(X, G_m)[n] -> 0 is exact; c1(L) = 0 iff L in n Pic(X); a class dies in H^2(X, G_m) iff it is a c1; c1 and the maps are natural under pullback; mu_(mn) -> mu_n (zeta -> zeta^m) sends c1 to c1 and induces multiplication by m on the torsion of H^2(X, G_m), and mu_n in mu_(mn) sends c1(L) to m c1(L).",
+     "hypotheses": [
+      "X a scheme",
+      "n >= 1 invertible on X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file KummerCohomology/Kummer.lean, declarations toPic_zero_iff, toBr_zero_iff, toBr_c"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §2.1",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:SchemeAndStackFoundations §2.22",
+      "roadmap:EtaleCohomologyFoundations §0.9",
+      "roadmap:EtaleCohomologyFoundations §F.0.3",
+      "tauceti:CategoryTheory.Sheaf.H.pullback",
+      "tauceti:AlgebraicGeometry.Scheme.GmEtale",
+      "tauceti:AlgebraicGeometry.Scheme.muEtale",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass",
+      "mathlib:CategoryTheory.Sheaf.H"
+     ],
+     "api": [
+      {
+       "name": "naturality",
+       "role": "pullback",
+       "statement": "f^* c1(L) = c1(f^* L) and f^* commutes with H^2(mu_n) -> H^2(G_m)."
+      },
+      {
+       "name": "change of level",
+       "role": "tower",
+       "statement": "zeta -> zeta^m sends c1 to c1; the inclusion mu_n in mu_(mn) sends c1(L) to m c1(L)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "Q_p",
+       "kind": "non-example",
+       "statement": "On Spec Q_p with n = 2, H^2(Q_p, mu_2) = Z/2 = Br(Q_p)[2] while Br(Q_p)/2 = 0: the right term is the n-torsion."
+      },
+      {
+       "name": "P1",
+       "kind": "computation",
+       "statement": "On P^1 over an algebraically closed field, Pic/n = Z/n maps isomorphically onto H^2(P^1, mu_n) and H^2(P^1, G_m) = 0."
+      },
+      {
+       "name": "inclusion vs power",
+       "kind": "characterisation",
+       "statement": "On P^1 the inclusion mu_l in mu_(l^2) sends c1(O(1)) (trace 1) to a class of trace l; zeta -> zeta^l sends c1(O(1)) to c1(O(1))."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "ladicKummer_exact",
+     "statement": "(a) 0 -> lim Pic(X)/l^n -> H^2(X, Z_l(1)) -> T_l H^2(X, G_m) -> 0 is exact; (b) for all i, m the kernel of H^i(X, Z_l(1)) -> H^i(X, mu_(l^m)) is l^m H^i(X, Z_l(1)); (c) if H^i(X, mu_l) is finite then H^i(X, Z_l(1)) is finitely generated over Z_l; (d) naturality of c1 and kappa.",
+     "hypotheses": [
+      "X a scheme",
+      "l a prime invertible on X",
+      "for (c): H^i(X, mu_l) finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "files KummerCohomology/LimExact.lean (exact_toUTower, toUTower_lim_surjective, strict, finite_Z_of_level) and KummerCohomology/Strict.lean (Strict.extension)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "tauceti:TauCeti.TateModule",
+      "mathlib:PadicInt",
+      "mathlib:Padic",
+      "mathlib:CategoryTheory.Sheaf.H"
+     ],
+     "api": [
+      {
+       "name": "inverse limit lemma",
+       "role": "Mittag-Leffler",
+       "statement": "For an N-indexed system of exact sequences A_n -> B_n -> C_n -> 0 whose images of A_n have surjective transitions, lim B_n -> lim C_n is surjective."
+      },
+      {
+       "name": "completeness",
+       "role": "topology",
+       "statement": "H^i(X, Z_l(1)) is l-adically separated and complete, and H^i(X, Z_l(1))/l^m embeds in H^i(X, mu_(l^m))."
+      },
+      {
+       "name": "proper case",
+       "role": "finiteness",
+       "statement": "For X proper over a separably closed field of characteristic != l every H^i(X, Z_l(1)) is finitely generated."
+      }
+     ],
+     "tests": [
+      {
+       "name": "P1",
+       "kind": "computation",
+       "statement": "H^2(P^1, Z_l(1)) = Z_l generated by c1(O(1)) and T_l H^2(P^1, G_m) = 0."
+      },
+      {
+       "name": "Spec R",
+       "kind": "degenerate",
+       "statement": "For Spec R and l = 2 every level H^2(R, mu_(2^n)) is Z/2 and the limit is 0 = T_2 Br(R)."
+      },
+      {
+       "name": "C(t)",
+       "kind": "non-example",
+       "statement": "For Spec C(t) and i = 1, H^1(mu_l) is infinite and H^1(Z_l(1)) is not finitely generated."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "ker_kappa_eq_span_c1",
+     "statement": "ker kappa is the Z_l-span S of c1(Pic X); S is saturated; ker kappa_Q = N(X) and H^2(X, Q_l(1))/N(X) = V_l H^2(X, G_m); T_l H^2(X, G_m) is free of rank dim H^2(X, Q_l(1)) - dim N(X).",
+     "hypotheses": [
+      "X a scheme",
+      "l a prime invertible on X",
+      "H^2(X, Z_l(1)) finitely generated over Z_l"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file KummerCohomology/Tate.lean, declarations toBrZ_surjective, mem_spanZ, saturated"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "tauceti:TauCeti.TateModule.instIsTorsionFreePadicInt",
+      "mathlib:Ideal.iInf_pow_smul_eq_bot_of_isLocalRing",
+      "mathlib:PadicInt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Enriques",
+       "kind": "computation",
+       "statement": "On an Enriques surface with l = 2, S contains the nonzero torsion class c1(omega) and kappa = 0."
+      },
+      {
+       "name": "infinite union",
+       "kind": "non-example",
+       "statement": "For a disjoint union of countably many P^1 over C, lim Pic/l^n = prod Z_l is larger than the Z_l-span of Pic."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Curves and the detection of divisor classes",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "curve_H2_equiv_padicInt",
+     "statement": "The trace gives H^2(C, Z_l(1)) = Z_l with c1(L) -> deg L; C has a line bundle of degree one; H^2(C, Z_l(1)) injects into H^2(C, Q_l(1)) = N(C); H^2(C, G_m) = 0, so T_l H^2(C, G_m) = 0 and Pic^0(C) is l-divisible.",
+     "hypotheses": [
+      "k algebraically closed",
+      "l != char k",
+      "C a smooth projective connected curve over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file KummerCohomology/CurveDetection.lean, declarations curve_Q, curve_inj"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:EtaleCohomologyFoundations §0.11",
+      "roadmap:EtaleCohomologyFoundations §F.0.3",
+      "roadmap:EtaleDualityAndPerverseSheaves §1.3",
+      "roadmap:SchemeAndStackFoundations §2.16",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.1"
+     ],
+     "api": [
+      {
+       "name": "components",
+       "role": "disjoint unions",
+       "statement": "For a smooth projective k-scheme of pure dimension one, H^2(C, Z_l(1)) = Z_l^(pi0 C) through the degrees on components."
+      }
+     ],
+     "tests": [
+      {
+       "name": "P1 sign",
+       "kind": "computation",
+       "statement": "On P^1, c1(O(1)) maps to 1 (EtaleCohomologyFoundations §0.9), not -1."
+      },
+      {
+       "name": "disconnected",
+       "kind": "non-example",
+       "statement": "For P^1 disjoint union P^1, the bundle O(1) on one component and O(-1) on the other has total degree 0 and nonzero class."
+      },
+      {
+       "name": "pointless conic",
+       "kind": "non-example",
+       "statement": "A real conic without real points has only even degrees: algebraic closedness is needed for (b)."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "curveDetection",
+     "statement": "An element of N(X) whose pullback to every curve on X vanishes is zero; c1 tensor Q_l induces Num(X) tensor Q_l = N(X), so dim N(X) = rho(X); finitely many curves suffice.",
+     "hypotheses": [
+      "k algebraically closed",
+      "l != char k",
+      "X a proper k-scheme"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file KummerCohomology/CurveDetection.lean, declaration separate"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "target:2.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.4",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "finite fields",
+       "kind": "compatibility",
+       "statement": "Over the algebraic closure of a finite field this is the injectivity of WeilConjectures §7.12."
+      },
+      {
+       "name": "abelian surface",
+       "kind": "non-example",
+       "statement": "On an abelian surface with rho < 6 the nonzero classes of N^perp vanish on curves: the restriction to N(X) is needed."
+      },
+      {
+       "name": "integral coefficients",
+       "kind": "non-example",
+       "statement": "c1(omega) on an Enriques surface with l = 2 is nonzero integrally and vanishes on every curve."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "vanishOnCurves_iff_orthogonal",
+     "statement": "tr_C(h^* y) = tr_X(y cup cl(h_*[C])) for every curve h on X; y vanishes on curves iff it is orthogonal to the span A_1(X) of curve classes; for a surface A_1(X) = N(X), the trace pairing is nondegenerate on N(X) and H^2(X, Q_l(1)) = N(X) + N(X)^perp (direct).",
+     "hypotheses": [
+      "k algebraically closed",
+      "l != char k",
+      "X smooth projective of pure dimension d over k",
+      "for the decomposition: d = 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file KummerCohomology/SurfaceDecomposition.lean, declarations orthogonal, obstruction"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:EtaleCohomologyFoundations §0.11",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.6",
+      "roadmap:EtaleDualityAndPerverseSheaves §1.3",
+      "roadmap:SchemeAndStackFoundations §5.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §0.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "P2",
+       "kind": "computation",
+       "statement": "On P^2, tr(c1(O(1)) cup c1(O(1))) = 1."
+      },
+      {
+       "name": "P1xP1",
+       "kind": "characterisation",
+       "statement": "On P^1 x P^1 the pairing matrix is [[0,1],[1,0]]; a - b is orthogonal to a + b but pulls back with degree -1 to a fibre."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "surface_eigenLift",
+     "statement": "kappa_Q restricts to an isomorphism from the subspace W(X) of classes vanishing on curves onto V_l H^2(X, G_m); W is preserved by pullback along k-morphisms of surfaces; for an endomorphism f and f^* x = lambda x, the lift y in W(X) satisfies f^* y = lambda y.",
+     "hypotheses": [
+      "k algebraically closed",
+      "l != char k",
+      "X a surface over k (smooth projective, pure dimension 2)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file KummerCohomology/RationalBound.lean, declaration eigen_lift"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.2",
+      "target:2.3",
+      "roadmap:EtaleCohomologyFoundations §F.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rational surfaces",
+       "kind": "degenerate",
+       "statement": "On P^2 and P^1 x P^1, W = 0 = V_l."
+      },
+      {
+       "name": "abelian surface",
+       "kind": "computation",
+       "statement": "dim W(A) = 6 - rho(A); for E x E' with Hom(E, E') = 0 it is 4."
+      },
+      {
+       "name": "multiplication",
+       "kind": "computation",
+       "statement": "[m]^* = m^2 on H^2(A, Q_l(1)); every lift is an eigenvector with eigenvalue m^2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The cohomological Brauer group at the generic point",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "brauer_injective_genericPoint",
+     "statement": "eta^* : H^2(X, G_m) -> H^2(Spec K, G_m) is injective, H^2(X, G_m) is torsion, and T_l eta^* is injective for every prime l; a flat monomorphism from the spectrum of a field is the generic point.",
+     "hypotheses": [
+      "X noetherian, integral, with regular local rings",
+      "K the function field, eta the generic point"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file FinitelyGeneratedFields/Generic.lean, class Generic (special case)"
+     },
+     "prerequisites": [
+      "roadmap:PurityForFlatCohomology §7.4",
+      "roadmap:PurityForFlatCohomology §7.9",
+      "roadmap:SchemeAndStackFoundations §2.22",
+      "tauceti:TauCeti.TateModule.map_injective_of_injective",
+      "mathlib:IsRegularLocalRing",
+      "mathlib:AlgebraicGeometry.IsIntegral",
+      "mathlib:AlgebraicGeometry.IsNoetherian",
+      "mathlib:AlgebraicGeometry.Flat"
+     ],
+     "api": [
+      {
+       "name": "opens",
+       "role": "restriction",
+       "statement": "For a nonempty open U of X, H^2(X, G_m) -> H^2(U, G_m) is injective."
+      }
+     ],
+     "tests": [
+      {
+       "name": "DVR",
+       "kind": "computation",
+       "statement": "For X = Spec R, R a DVR, this is Br(R) -> Br(K) injective."
+      },
+      {
+       "name": "flatness",
+       "kind": "non-example",
+       "statement": "Spec C -> P^1_R at a closed point is a non-flat monomorphism and kills the class from Br(R) = Z/2."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "brauer_injective_of_isIsoOver",
+     "statement": "If g : X -> Y is an isomorphism over a nonempty open subset of Y, then g^* is injective on H^2(Y, G_m) and on every T_l.",
+     "hypotheses": [
+      "Y noetherian, integral, with regular local rings",
+      "g : X -> Y an isomorphism over a nonempty open V of Y"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file KummerCohomology/Birational.lean, declaration br_birational"
+     },
+     "prerequisites": [
+      "target:3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "finite cover",
+       "kind": "non-example",
+       "statement": "Spec C -> Spec R is not an isomorphism over a nonempty open and Br(R) -> Br(C) is not injective."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Frobenius germs, the strong property and the bound",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "construction",
+     "name": "frobeniusGerm",
+     "statement": "For a k-scheme X with a model (F, X0, phi), F_n = phi (Frob_(X0)^n x id) phi^-1 and nu_n = phi (id x Spec sigma^n) phi^-1 for e | n; up to agreement for sufficiently divisible n they do not depend on the model, are natural for k-morphisms, preserve closed subschemes, and satisfy nu_n F_n = F_n nu_n = absolute p^n-Frobenius; absolute Frobenius acts by p on H^i(X, G_m) and H^i(X, mu_m), so nu_n^* x = x iff F_n^* x = p^n x on T_l H^2(X, G_m).",
+     "hypotheses": [
+      "p a prime",
+      "k algebraically closed of characteristic p, algebraic over F_p",
+      "X a k-scheme (separated, finite type)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file NumberTheory/Transcendence/PeriodRelations/EffectivePlaces/FrobeniusGerm.lean, declarations highFrob, highFrob_absPower, highFrob_isFrob; file KummerCohomology/Strong.lean, declarations motion, motion_comm"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §0.9",
+      "roadmap:SchemeAndStackFoundations §0.29",
+      "roadmap:EtaleCohomologyFoundations §F.0.4",
+      "roadmap:EtaleCohomologyFoundations §F.10.2",
+      "target:1.2",
+      "tauceti:AlgebraicGeometry.Scheme.frobenius",
+      "tauceti:AlgebraicGeometry.Scheme.frobenius_naturality",
+      "tauceti:TauCeti.TateModule.instIsTorsionFreePadicInt"
+     ],
+     "api": [
+      {
+       "name": "model independence",
+       "role": "well-definedness",
+       "statement": "Two models give the same F_n and nu_n for all sufficiently divisible n."
+      },
+      {
+       "name": "naturality",
+       "role": "functoriality",
+       "statement": "g F_n = F_n g and g nu_n = nu_n g for every k-morphism g, for sufficiently divisible n."
+      },
+      {
+       "name": "absolute Frobenius",
+       "role": "composition",
+       "statement": "nu_n F_n = F_n nu_n = absolute Frobenius^n; F_(mn) = F_n^m, nu_(mn) = nu_n^m."
+      },
+      {
+       "name": "cohomology",
+       "role": "action",
+       "statement": "Absolute Frobenius acts by p on H^i(X, G_m) and H^i(X, mu_m), by 1 on H^i(X, Z/m)."
+      },
+      {
+       "name": "Galois",
+       "role": "comparison",
+       "statement": "On X0 x_F k, Gal(k/F)-fixed classes are nu_n^*-fixed for every positive multiple n of [F : F_p]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "affine line",
+       "kind": "computation",
+       "statement": "On A^1 with the model over F_p, F_n is T -> T^(p^n) fixing scalars, nu_n raises scalars to p^n-th powers, the composite is absolute Frobenius^n."
+      },
+      {
+       "name": "two points",
+       "kind": "non-example",
+       "statement": "For Spec k disjoint union Spec k, the models Spec F_p x 2 and Spec F_(p^2) give F_1 = id and F_1 = swap, equal for even n."
+      },
+      {
+       "name": "library motion",
+       "kind": "compatibility",
+       "statement": "The formal library's chosen lifts (motion) define the same germ."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "StrongAt",
+     "statement": "X is strong at l if for all sufficiently divisible n the only x in T_l H^2(X, G_m) with nu_n^* x = x is 0.",
+     "hypotheses": [
+      "k as in 4.1",
+      "X a k-scheme",
+      "l != p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file KummerCohomology/Strong.lean, declarations StrongTate, StrongTate.of_injective, StrongTate.detect"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.1",
+      "target:4.1",
+      "tauceti:TauCeti.TateModule.instIsTorsionFreePadicInt"
+     ],
+     "api": [
+      {
+       "name": "equivalent forms",
+       "role": "characterisation",
+       "statement": "Equivalent with F_n^* x = p^n x, and with V_l in place of T_l; depends only on the germs."
+      },
+      {
+       "name": "transfer",
+       "role": "injective pullback",
+       "statement": "Jointly injective pullbacks from strong schemes make the target strong."
+      },
+      {
+       "name": "disjoint unions",
+       "role": "additivity",
+       "statement": "X disjoint union Y is strong iff X and Y are."
+      },
+      {
+       "name": "vanishing",
+       "role": "degenerate",
+       "statement": "T_l H^2(X, G_m) = 0 implies strong (empty scheme, Spec k, curves)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "n = 0",
+       "kind": "non-example",
+       "statement": "Admitting n = 0 would make strong mean T_l = 0, since nu_0 = id."
+      },
+      {
+       "name": "wrong eigenvalue",
+       "kind": "non-example",
+       "statement": "The variant F_n^* x = x => x = 0 holds for every surface by weights and tests nothing."
+      },
+      {
+       "name": "rational surfaces",
+       "kind": "computation",
+       "statement": "P^2 and P^1 x P^1 are strong at every l != p since T_l H^2 = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "construction",
+     "name": "relativeCohomology",
+     "statement": "For a pair (X, Z), H^i(X, Z; A) = H^i(X, j_! j^* A) with pi : H^i(X, Z; A) -> H^i(X, A), pullback along maps of pairs (f(Z') in Z), the long exact sequence of the pair, root-datum transport, l-adic versions with strictness and finite generation, and the action of the Frobenius germs.",
+     "hypotheses": [
+      "X a scheme, Z a closed subscheme, j the open complement",
+      "A an abelian sheaf on X_et"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file SurfaceTate/CurveZero.lean, declaration pair"
+     },
+     "prerequisites": [
+      "roadmap:EtaleCohomologyFoundations §0.7",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:SchemeAndStackFoundations §2.1",
+      "target:1.1",
+      "target:1.2",
+      "target:4.1",
+      "tauceti:CategoryTheory.Sheaf.H.pullback"
+     ],
+     "api": [
+      {
+       "name": "long exact sequence",
+       "role": "exactness",
+       "statement": "... -> H^(i-1)(Z) -> H^i(X, Z) -> H^i(X) -> H^i(Z) -> ..., natural in maps of pairs."
+      },
+      {
+       "name": "degenerate pairs",
+       "role": "degenerate",
+       "statement": "pi is an isomorphism for Z empty; H^i(X, X; A) = 0."
+      },
+      {
+       "name": "proper finiteness",
+       "role": "finiteness",
+       "statement": "For X proper over an algebraically closed field the levels are finite and the sequence stays exact for Z_l(1) and Q_l(1)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "P1 two points",
+       "kind": "computation",
+       "statement": "For Z = {0, infinity} in P^1: H^1(X, Z; Z/m) = Z/m and H^2(X, Z; Z/m) = Z/m."
+      },
+      {
+       "name": "P1 one point",
+       "kind": "characterisation",
+       "statement": "H^1(P^1, {0}; Z/m) = 0 and the identity (P^1, {0}) -> (P^1, {0, infinity}) induces Z/m -> 0 on H^1."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "definition",
+     "name": "BrauerBound",
+     "statement": "v in H^2(X, Z; Z/m) is curve-zero if pi v vanishes on curves; beta_zeta(v) = exp_zeta(pi v); the bound holds for (f, l, q) if there is B such that for all t, all root data zeta of order l^t on Spec k and all curve-zero v with f^* v = q v, some 1 <= b <= B kills beta_zeta(v).",
+     "hypotheses": [
+      "k algebraically closed",
+      "(X, Z) a pair of k-schemes",
+      "f an endomorphism of the pair",
+      "l != char k",
+      "q a natural number"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file SurfaceTate/Exclusion.lean, declarations Bound, absBr; file SurfaceTate/CurveZero.lean, declaration CurveZero"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:4.1",
+      "target:4.3"
+     ],
+     "api": [
+      {
+       "name": "subgroup",
+       "role": "structure",
+       "statement": "Curve-zero classes form a subgroup preserved by maps of pairs."
+      },
+      {
+       "name": "root data",
+       "role": "independence",
+       "statement": "beta_(zeta u)(v) = beta_zeta(u v); the bound for one root datum per t gives it for all."
+      },
+      {
+       "name": "components of kappa",
+       "role": "compatibility",
+       "statement": "The t-th component of kappa(pi z) is beta_(zeta_t)(zeta_t^-1 z_t)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "t-dependence",
+       "kind": "non-example",
+       "statement": "A bound allowed to depend on t holds always, since b = l^t kills beta."
+      },
+      {
+       "name": "b = 0",
+       "kind": "non-example",
+       "statement": "Allowing b = 0 makes the bound vacuous."
+      },
+      {
+       "name": "P2",
+       "kind": "computation",
+       "statement": "For P^2 and Z empty only v = 0 is curve-zero and B = 1 works; for Z = X the group is zero."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "definition",
+     "name": "Exclusion",
+     "statement": "Excl(k): for every integral surface Y over k and every prime l != p there are an integral surface X, a k-morphism g : X -> Y that is an isomorphism over a nonempty open of Y, and a curve D in X such that for all sufficiently divisible n the bound holds for (F_n, l, p^n) on (X, D). Excl(p): Excl(k) for every such k of characteristic p. Never asserted.",
+     "hypotheses": [
+      "p a prime",
+      "k algebraically closed of characteristic p, algebraic over F_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file SurfaceTate/Exclusion.lean, class Exclusion"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.3",
+      "target:4.4"
+     ],
+     "api": [
+      {
+       "name": "isomorphism invariance",
+       "role": "transport",
+       "statement": "Excl(k) depends only on the isomorphism class of k, so Excl(p) iff Excl(k) for one algebraic closure k of F_p."
+      }
+     ],
+     "tests": [
+      {
+       "name": "library class",
+       "kind": "compatibility",
+       "statement": "The library class Exclusion quantifies over all k and p with the bound depending on n but not on t; Excl(p) is its restriction to characteristic p."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "From the bound to the Tate conjecture for divisors",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "strongAt_of_bound",
+     "statement": "If for all sufficiently divisible n the bound holds for (F_n, l, p^n) on (X, Z), then X is strong at l.",
+     "hypotheses": [
+      "k as in 4.1",
+      "l != p",
+      "X a surface over k",
+      "Z a closed subscheme of X smooth over k of dimension at most one (possibly empty)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file KummerCohomology/SurfaceStrongProof.lean, declaration strong_of_bound"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:2.4",
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "target:4.4",
+      "roadmap:DeligneWeightsAndPurity §0.12",
+      "roadmap:DeligneWeightsAndPurity §1.7",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.10.2",
+      "tauceti:TauCeti.TateModule.instIsTorsionFreePadicInt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n >= 1",
+       "kind": "degenerate",
+       "statement": "For n = 0 the weight step fails: p^0 = 1 = p^(0/2)."
+      },
+      {
+       "name": "P1xP1",
+       "kind": "computation",
+       "statement": "For P^1 x P^1 and Z empty the hypothesis holds with B = 1 and T_l = 0."
+      },
+      {
+       "name": "dimension of Z",
+       "kind": "non-example",
+       "statement": "A two-dimensional component of Z would not receive y = 0 by restriction."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "strongAt_of_exclusion",
+     "statement": "Given Excl(k), every smooth projective k-scheme of dimension at most two, possibly disconnected or empty, is strong at every prime l != p.",
+     "hypotheses": [
+      "k as in 4.1",
+      "Excl(k)",
+      "X smooth projective over k of dimension <= 2",
+      "l != p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "file KummerCohomology/SurfaceStrong.lean, class SurfaceStrong; file KummerCohomology/SurfaceStrongProof.lean, declaration surface_piece"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.2",
+      "target:4.1",
+      "target:4.2",
+      "target:4.5",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "The empty scheme and Spec k are strong without Excl(k)."
+      },
+      {
+       "name": "curves",
+       "kind": "degenerate",
+       "statement": "Disjoint unions of curves are strong unconditionally by 2.1."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "tateDivisor_of_strongAt",
+     "statement": "(a) If X0 x_F Fbar is strong at l, then CH^1(X0) tensor Q_l -> H^2(X0 x_F Fbar, Q_l(1))^Gal(Fbar/F) is surjective (Tate in codimension one, MotivesAndAlgebraicCycles §7.2). (b) Excl(p) implies the conclusion of (a) for every smooth projective X0 of dimension <= 2 over every finite field of characteristic p and every l != p.",
+     "hypotheses": [
+      "F a finite field of characteristic p",
+      "X0 smooth projective over F",
+      "l != p",
+      "for (b): Excl(p) and dim X0 <= 2"
+     ],
+     "locator": {
+      "source": "OAI26TCD",
+      "where": "Lemma 3.1, proof (first paragraph: norm argument), p. 18"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:4.1",
+      "target:4.2",
+      "target:5.2",
+      "roadmap:MotivesAndAlgebraicCycles §2.7",
+      "roadmap:MotivesAndAlgebraicCycles §7.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §2.8",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:SchemeAndStackFoundations §2.15",
+      "roadmap:SchemeAndStackFoundations §3.5",
+      "roadmap:SchemeAndStackFoundations §5.1",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:EtaleCohomologyFoundations §F.4.2",
+      "roadmap:EtaleDualityAndPerverseSheaves §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two points",
+       "kind": "degenerate",
+       "statement": "For X0 = Spec F disjoint union Spec F, H^2 = 0."
+      },
+      {
+       "name": "non-split quadric",
+       "kind": "computation",
+       "statement": "For a quadric surface with rulings swapped by Gal(F_(q^2)/F_q), the invariants are spanned by a + b, the c1 of the norm of O(1,0); a alone is not defined over F_q."
+      },
+      {
+       "name": "converse",
+       "kind": "characterisation",
+       "statement": "If (a)'s conclusion holds over every finite extension and Frobenius acts semisimply on H^2, then X is strong at l."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.9",
+    "§0.29",
+    "§2.1",
+    "§2.11",
+    "§2.15",
+    "§2.16",
+    "§2.22",
+    "§3.5",
+    "§5.1"
+   ],
+   "what": "Limits and spreading out, scheme Frobenius, cohomology pullback, Hilbert 90 and Kummer, cohomology of limits, G_m on curves, Br' and the finite-level Kummer sequence, norms of line bundles, CH^1 = Pic."
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§0.7",
+    "§0.9",
+    "§0.11",
+    "§F.0.3",
+    "§F.0.4",
+    "§F.3",
+    "§F.4.2",
+    "§F.6",
+    "§F.10.2"
+   ],
+   "what": "Extension by zero, Kummer c1 and its normalisation, trace and curve duality, Tate twists, topological invariance, finiteness, finite-level limits, projection formula, Frobenius comparisons."
+  },
+  {
+   "roadmap": "EtaleDualityAndPerverseSheaves",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "Cycle class: cl(D) = c1(O(D)), proper pushforward, Tr o cl = deg."
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometryPartII",
+   "sections": [
+    "§0.1",
+    "§0.4",
+    "§1.1",
+    "§1.2",
+    "§2.1",
+    "§2.4",
+    "§2.5",
+    "§2.8"
+   ],
+   "what": "Curve degrees, numerical triviality and its normalisation form, Num and its finite rank, the Picard scheme, its points, Pic^tau, norms."
+  },
+  {
+   "roadmap": "GroupSchemesOverABase",
+   "sections": [
+    "§4.1",
+    "§4.5",
+    "§4.6",
+    "Layer 4 (addition)"
+   ],
+   "what": "Quotients, reduced subgroup, monomorphisms, identity component; the addition: [n] surjective on connected commutative groups for n invertible."
+  },
+  {
+   "roadmap": "PurityForFlatCohomology",
+   "sections": [
+    "§7.4",
+    "§7.9"
+   ],
+   "what": "Injectivity of H^2(X, G_m) at the generic point of a noetherian integral regular scheme."
+  },
+  {
+   "roadmap": "DeligneWeightsAndPurity",
+   "sections": [
+    "§0.12",
+    "§1.7"
+   ],
+   "what": "H^1 of a curve over a finite field is pure of weight one."
+  },
+  {
+   "roadmap": "MotivesAndAlgebraicCycles",
+   "sections": [
+    "§2.7",
+    "§7.2"
+   ],
+   "what": "Etale realisation and the Tate predicate in codimension one."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencils, Part II",
+   "what": "§§1.1-1.3, 3.1, 4.3 and Conventions (iii)."
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencils, Part III",
+   "what": "§§3.1, 4.3-4.5 and Conventions (ii)-(iii)."
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencils, Part IV",
+   "what": "§§4.3-4.5 and Conventions (iii); also owns the cochain-gerbe sections left out of Part I."
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencils, Part V",
+   "what": "§§3.1, 4.1-4.5 and 5.2; holds the instance of the exclusion statement."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "multiplication-by-n-surjective-on-connected-commutative-groups",
+   "title": "Multiplication by an invertible integer on a connected commutative group scheme over a field",
+   "neededBy": [
+    "0.1"
+   ],
+   "detail": "Let k be a field, G a commutative group scheme locally of finite type over k that is connected, and n invertible in k. Then [n] : G -> G is surjective, etale when G is smooth, and G(k) is n-divisible when k is algebraically closed. Route: base change to an algebraic closure (§4.6), G_red smooth (§4.5), d[n] = n invertible so [n] etale hence open on G_red, image closed via quotient by the kernel (§4.1) and monomorphisms being closed immersions (§4.5), connectedness; Nullstellensatz for points.",
+   "needs": "Surjectivity of [n] on a connected commutative group scheme of finite type over a field with n invertible, and n-divisibility of its points over an algebraically closed field.",
+   "supplier": "GroupSchemesOverABase",
+   "section": "Layer 4: groups over a field and their ranks"
+  }
+ ]
+}
