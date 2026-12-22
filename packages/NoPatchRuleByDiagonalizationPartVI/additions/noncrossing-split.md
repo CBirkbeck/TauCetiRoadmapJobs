@@ -1,6 +1,6 @@
 ### 6.6 A triangle on every pair that crosses no member of a non-crossing set
 
-*Needs:* 6.1.
+*Needs:* §6.1.
 
 - **Crossing pairs.** Pairs `(a, b)` and `(i, j)` of integers with `a < b` and `i < j` cross when
   `a < i < b < j` or `i < a < j < b`; for vertices of the convex `N`-gon this is `Polygon.Crosses`.
