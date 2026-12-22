@@ -404,7 +404,7 @@ bounded sets to relatively compact sets, and for some `ρ > 0` all of `γ⁺, γ
   `ind_FR(h(ξ) ∩ S⁺) = ind_FR(ξ ∩ h⁻¹(S⁺))`, so the variant `inf_h ind_FR(h(ξ) ∩ S⁺)`, which moves
   `ξ` instead of `S⁺`, is the same pseudo-index once `Γ_H` is closed under inverses (EH90, cited).
 
-*Needs:* §2.3; DGFloer §6.1; Mathlib `AddCircle`, `fourierCoeff`.
+*Needs:* §2.3; DGFloer §6.1; Mathlib `AddCircle`, `AddCircle.fourierCoeff`.
 
 ### 2.5 Ekeland–Hofer capacities
 
@@ -727,11 +727,11 @@ suffice, and the definition's exclusion of multiple points of higher order is a 
 ### 5.2 Rotation and Thurston–Bennequin numbers
 
 For an oriented component `K`, the **rotation number** `rot(K)` is the degree of the unit tangent
-map of the immersed oriented curve that is the Lagrangian projection of `K`; in the front,
-`rot(K) = ½(D − U)`, with `D` and `U` the numbers of cusps traversed downwards and upwards. For
-chord-generic `Λ` the **Thurston–Bennequin number** `tb(Λ)` is the writhe of the Lagrangian
-projection; for front-generic `Λ` it is the writhe of the front, with the strand of smaller slope
-passing in front, minus half the number of cusps (EN18 §2.2; Ng03 §2.2).
+map of the immersed oriented curve that is the Lagrangian projection of `K`; for front-generic `Λ`,
+`rot(K) = ½(D − U)` in the front, with `D` and `U` the numbers of cusps traversed downwards and
+upwards. For chord-generic `Λ` the **Thurston–Bennequin number** `tb(Λ)` is the writhe of the
+Lagrangian projection; for front-generic `Λ` it is the writhe of the front, with the strand of
+smaller slope passing in front, minus half the number of cusps (EN18 §2.2; Ng03 §2.2).
 
 **Checks.**
 - The standard unknot has `tb = −1` and `rot = 0`: its front has writhe `0` and two cusps, one
@@ -746,22 +746,27 @@ passing in front, minus half the number of cusps (EN18 §2.2; Ng03 §2.2).
 
 ### 5.3 Maslov potentials and degrees of chords
 
-Let `r = gcd(rot(Λ₁), …, rot(Λ_c)) ≥ 0`, with `ℤ/0ℤ = ℤ`. A **Maslov potential** is a function `µ`
-from `Λ` minus its cusp points (§5.1) to `ℤ/2r`, constant on each strand, such that at each cusp
-point, of the two strands that end there, the upper one in the front has potential one larger than
-the lower. A **base-pointed Maslov potential** is, for a finite set `B ⊂ Λ` of base points with at
-least one on each component and none at cusp points or chord endpoints, a locally constant
-`m : Λ ∖ (cusp points ∪ B) → ℤ` with the same rule at cusp points (EN18 Remark 3.4). Both are
-functions on `Λ`, not on the front: the two strands through a crossing of the front carry values of
-their own.
+Let `Λ` be front-generic, so that each cusp point lies over a semicubical cusp of the front (§5.1):
+the two strands that end there lie over the same side of the cusp, one above the other near it, and
+they are different strands, since each component has at least two cusp points (where `x` is
+largest and where it is smallest on it). Let `r = gcd(rot(Λ₁), …, rot(Λ_c)) ≥ 0`, with
+`ℤ/0ℤ = ℤ`. A **Maslov potential** is a function `µ` from `Λ` minus its cusp points (§5.1) to
+`ℤ/2r`, constant on each strand, such that at each cusp point, of the two strands that end there,
+the upper one in the front has potential one larger than the lower. A **base-pointed Maslov
+potential** is, for a finite set `B ⊂ Λ` of base points with at least one on each component and
+none at cusp points or chord endpoints, a locally constant `m : Λ ∖ (cusp points ∪ B) → ℤ` with the
+same rule at cusp points (EN18 Remark 3.4). Both are functions on `Λ`, not on the front: the two
+strands through a crossing of the front carry values of their own.
 
-For a chord `a` of a chord-generic `Λ` whose endpoints lie on strands `f₊ > f₋`, its **degree** is
-`|a| = m(a⁺) − m(a⁻) + I(a) − 1`, where `I(a) = 1` if `x(a)` is a local maximum of `f₊ − f₋` and
-`I(a) = 0` if it is a local minimum. A base point `t ∈ B` has degree `|t| = m(t⁻) − m(t⁺)`, the
-values just before and just after `t` in the orientation of `Λ`. For a front-generic `Λ`, the
-generators of Ng's resolution are the crossings and right cusps of the front; a crossing `a` has
-degree `m(a₋) − m(a₊)`, with `a₋` and `a₊` the strands through `a` of more negative and of more
-positive slope, and right cusps have degree `1` (EN18 Remark 3.4 and §3.3; Ng03 §2.2).
+When `Λ` is also chord-generic and no Reeb chord ends at a cusp point, the endpoints of each chord
+`a` lie on strands `f₊ > f₋` and `x(a)` is a nondegenerate critical point of `f₊ − f₋` (§5.1); the
+**degree** of `a` is `|a| = m(a⁺) − m(a⁻) + I(a) − 1`, where `I(a) = 1` if `x(a)` is a local
+maximum of `f₊ − f₋` and `I(a) = 0` if it is a local minimum. A base point `t ∈ B` has degree
+`|t| = m(t⁻) − m(t⁺)`, the values just before and just after `t` in the orientation of `Λ`. For a
+front-generic `Λ`, the generators of Ng's resolution are the crossings and right cusps of the
+front; a crossing `a` has degree `m(a₋) − m(a₊)`, with `a₋` and `a₊` the strands through `a` of
+more negative and of more positive slope, and right cusps have degree `1` (EN18 Remark 3.4 and
+§3.3; Ng03 §2.2).
 
 **Checks.**
 - On the standard unknot the potential is `1` on the upper strand and `0` on the lower one, up to a
@@ -799,13 +804,25 @@ positive slope, and right cusps have degree `1` (EN18 Remark 3.4 and §3.3; Ng03
   holds. With two base points on one strand of the standard unknot (`r = 0`), adding `1` to `m` on
   the arc between them keeps the cusp rule and gives jumps `−1` and `1`: their sum is `0`, neither
   is, and the reduced function is not constant on that strand.
+- The cusp rule needs a front-generic `Λ`. Alter the upper strand of the standard unknot near
+  `x₀ = ±1/2`, away from `x = 0` and the cusps, so that its Lagrangian projection there is
+  `t ↦ (x₀ + t³, y₀ − t)`, with the enclosed area compensated elsewhere on that strand; the
+  projection keeps its one double point, so `Λ` is chord-generic with the same chord. Since
+  `dx|_Λ = 3t² dt`, the points `t = 0` are two further cusp points, but the front there is the
+  graph `z = z₀ + y₀(x − x₀) − ¾(x − x₀)^{4/3}`, which is `C¹` and not smooth, and no cusp: the two
+  strands ending there lie over opposite sides of `x₀`, and neither is the upper one. The upper
+  strand splits into three, the rule at the two cusps leaves the middle value free, and the
+  potentials `(1, 1, 1, 0)` and `(1, 7, 1, 0)` would give the chord, whose upper end is on the
+  middle strand, degrees `1` and `7`. This `Λ` is excluded: its front has a singular point that is
+  neither a semicubical cusp nor a crossing, so it is not front-generic.
 
 *Needs:* §§5.1–5.2.
 
 ### 5.4 The Chekanov–Eliashberg algebra
 
-Fix a chord-generic `Λ` with Reeb chords `a₁, …, a_N`, base points `t₁, …, t_m` with at least one on
-each component, and a base-pointed Maslov potential whose jump at every base point is even, as it is
+Fix a `Λ` that is chord-generic and front-generic, with no Reeb chord ending at a cusp point
+(§5.3), with Reeb chords `a₁, …, a_N`, base points `t₁, …, t_m` with at least one on each
+component, and a base-pointed Maslov potential whose jump at every base point is even, as it is
 when each component carries exactly one base point (§5.3). Let `R_Λ = ℤ[t₁^{±1}, …, t_m^{±1}]`,
 graded by §5.3, so that every `|t_i|` is even. The **Chekanov–Eliashberg algebra** `A_Λ` is the
 unital free graded associative algebra over `R_Λ` on the chords, the `t_i` being central (ENS02
@@ -1145,7 +1162,10 @@ completion of a compact Liouville domain: there is a compact codimension-zero su
 `TauCeti.IsLiouvilleCompletion`; outside `X₀` the manifold is the positive half of the
 symplectization of the contact manifold `(∂X₀, λ|_{∂X₀})` (ContactGeometry §§4.1, 4.3; DGFloer
 §6.2). GPS20 §2.2 reserves the name Liouville manifold for the finite-type case, so that `T*Q` with
-`Q` noncompact is not one there (GPS20 Example 2.3); such cotangent bundles are reached instead
+`Q` noncompact is not one there (GPS20 Example 2.3); WrappedFukayaCategoriesDictionary §1.1 uses
+the name in the same way, so a Liouville manifold in its sense is a Liouville manifold of finite
+type here, and its Checks that `T*ℝ` and the symplectization are not Liouville manifolds say that
+they are not of finite type. Such cotangent bundles are reached instead
 through the Liouville sectors of WrappedFukayaCategoriesDictionary §3.1. This section states the
 general notion, with finite type as a property.
 
@@ -1400,7 +1420,7 @@ of the perturbed gradient on `B(Y, s)`, in the same sense (LM18 Proposition 4.5.
 critical point is nondegenerate, every reducible one is boundary-stable or boundary-unstable. In the
 **Morse–Bott** version, the critical set is a union of closed submanifolds of `B^σ(Y, s)`, each
 consisting entirely of reducibles or of irreducibles, whose normal Hessians are invertible (Lin18
-Chapter 2, Definitions 1.1 and 1.2; KLMM26 Definition 3.6).
+Chapter 2, Definitions 1.1 and 1.2; KLMM26 Definitions 3.6 and 3.8).
 
 **Checks.**
 - For `b₁(Y) = 0` and `q = 0`, the reducible zeros downstairs are the `[B, 0]` with `F_{B^t} = 0`,
@@ -1861,7 +1881,7 @@ SeibergWittenTheory has four-dimensional moduli spaces and no three-dimensional 
   integral of a loop (§2.1).
 - `Manifold.IsSmoothEmbedding` (`Mathlib/Geometry/Manifold/SmoothEmbedding.lean`): smooth embeddings,
   of which symplectic embeddings are the form-preserving ones (§1.2).
-- `AddCircle` (`Mathlib/Topology/Instances/AddCircle/Defs.lean`) and `fourierCoeff`
+- `AddCircle` (`Mathlib/Topology/Instances/AddCircle/Defs.lean`) and `AddCircle.fourierCoeff`
   (`Mathlib/Analysis/Fourier/AddCircle.lean`): loops parametrized by the circle and their Fourier
   coefficients, which define `H^{1/2}` (§2.4).
 - `FreeAlgebra` (`Mathlib/Algebra/FreeAlgebra.lean`) and `LaurentPolynomial`

@@ -510,7 +510,7 @@
             "target:2.3",
             "roadmap:DGFloer §6.1",
             "mathlib:AddCircle",
-            "mathlib:fourierCoeff"
+            "mathlib:AddCircle.fourierCoeff"
           ],
           "api": [
             {
@@ -1075,7 +1075,7 @@
           "id": "5.2",
           "kind": "definition",
           "name": "rotation and Thurston–Bennequin numbers",
-          "statement": "rot(K) as the degree of the Lagrangian projection, equal to ½(D − U) in the front; tb as the writhe of the Lagrangian projection, or front writhe minus half the cusps.",
+          "statement": "rot(K) as the degree of the Lagrangian projection, equal to ½(D − U) in the front when Λ is front-generic; tb as the writhe of the Lagrangian projection, or front writhe minus half the cusps.",
           "hypotheses": [
             "Λ chord-generic or front-generic"
           ],
@@ -1125,9 +1125,10 @@
           "id": "5.3",
           "kind": "definition",
           "name": "Maslov potentials and degrees",
-          "statement": "ℤ/2r-valued Maslov potentials on Λ minus its cusp points, constant on strands (r the gcd of rotation numbers), base-pointed ℤ-valued potentials on Λ minus cusp points and base points, degrees of chords |a| = m(a⁺) − m(a⁻) + I(a) − 1, of base points m(t⁻) − m(t⁺), and of crossings and right cusps of Ng's resolution.",
+          "statement": "For front-generic Λ, so that every cusp point lies over a semicubical cusp with an upper and a lower strand: ℤ/2r-valued Maslov potentials on Λ minus its cusp points, constant on strands (r the gcd of rotation numbers), base-pointed ℤ-valued potentials on Λ minus cusp points and base points, degrees of chords |a| = m(a⁺) − m(a⁻) + I(a) − 1 when Λ is also chord-generic with no Reeb chord ending at a cusp point, of base points m(t⁻) − m(t⁺), and of crossings and right cusps of Ng's resolution.",
           "hypotheses": [
-            "Λ chord-generic or front-generic"
+            "Λ front-generic",
+            "for chord degrees, Λ also chord-generic with no Reeb chord ending at a cusp point"
           ],
           "locator": {
             "source": "EN18",
@@ -1194,6 +1195,11 @@
               "name": "descent",
               "kind": "characterisation",
               "statement": "a base-pointed potential reduces mod 2r to a Maslov potential iff every jump is a multiple of 2r; two base points on one unknot strand with jumps −1, 1 give no descent"
+            },
+            {
+              "name": "nongeneric_front",
+              "kind": "non-example",
+              "statement": "an unknot whose Lagrangian projection is t ↦ (x₀ + t³, y₀ − t) near x₀ = ±1/2 is chord-generic, but dx|_Λ has two further zeros over which the front is a C¹ graph and no cusp; the cusp rule there names no upper strand and leaves the middle potential free, giving the chord degree 1 or 7; its front is not generic, so it is excluded"
             }
           ]
         },
@@ -1203,7 +1209,7 @@
           "name": "Chekanov–Eliashberg algebra",
           "statement": "The free graded algebra A_Λ over R_Λ = ℤ[t_i^{±1}] on the Reeb chords, with ∂a = Σ ε(u) w(u) over immersed polygons and the signed Leibniz rule; the noncommutative version A′_Λ of EN18 and its quotient; ∂² = 0 and invariance cited.",
           "hypotheses": [
-            "Λ chord-generic with base points and a base-pointed Maslov potential whose jumps are all even"
+            "Λ chord-generic and front-generic, with no Reeb chord ending at a cusp point, with base points and a base-pointed Maslov potential whose jumps are all even"
           ],
           "locator": {
             "source": "EN18",
