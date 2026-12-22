@@ -245,7 +245,7 @@ Route:
 1. (b) Put m = 2^(b+d+2) and read the rows φ(x, ·) in G = (ℤ/m)^T. A dissociated set u of rows has 2^#u ≤ m^#T = 2^((b+d+2)·#T) ≤ 2^(2^d) by (a), so #u ≤ 2^d, and (a) gives at most 2^d rows ρ_i spanning every row modulo m. The integer φ(x, t) − Σ_i φ(ρ_i, t)·c_i is divisible by m and of absolute value at most 2^b + 2^d·2^b < m, so it is 0.
 2. (c) For each t with π_t not identically 0 fix p_t with π_t(p_t) ≠ 0 (any p_t when π_t = 0), and apply (b) to φ(x, t) = π_t(splice_l(x, p_t)). The rectangle identity at (splice_l(y, z), p_t) gives π_t(splice_l(y, z))·π_t(p_t) = φ(y, t)·π_t(splice_l(p_t, z)); so π_t(splice_l(x, z))·π_t(p_t) = Σ_i c_i·π_t(splice_l(ρ_i, z))·π_t(p_t). Cancel π_t(p_t), sum over t, and use 2.4(d).
 
-Route detail: in full, given AlmostPeriodicityAndBohrSets §5.6.
+Route detail: in full, given AlmostPeriodicityAndBohrSets §5.6 (the size of a dissociated set).
 
 **Checks.**
 
@@ -270,10 +270,10 @@ Locator: OAI26lib, D/PatchCut.lean (Noncrossing, Allowed, Allowed.split, interva
 
 Route:
 
-1. (a) SymbolicMethodAndCombinatorialClasses §6.5, read as stated. Its route takes m largest with a < m < b and m = a + 1 or χ(a, m).
+1. (a) SymbolicMethodAndCombinatorialClasses §6.5 (a triangle on every pair that crosses no member of a non-crossing set), read as stated. Its route takes m largest with a < m < b and m = a + 1 or χ(a, m).
 2. (b) Induction on b − a: every compatible (a, b) with a < s and a < b is decodable along the positions in [a, b). For b = a + 1 this is the leaf of 2.4(a), the only position being a. Otherwise split at m by (a); [a, m) is decodable by induction; if m < s, so is [m, b), and the fork of 2.4(a) with the spanning across [a, b) applies, the two lists of positions being disjoint and concatenating to that of [a, b); if m ≥ s, [m, b) holds no position and [a, b) and [a, m) hold the same. The pair (0, N) is compatible, as every chord ends below N, and its positions are 0, …, s − 1 as s ≤ N.
 
-Route detail: in full, given SymbolicMethodAndCombinatorialClasses §6.5.
+Route detail: in full, given SymbolicMethodAndCombinatorialClasses §6.5 (a triangle on every pair that crosses no member of a non-crossing set).
 
 **Checks.**
 
@@ -286,7 +286,7 @@ Dissociated subsets of ℤ/4; the equality table as a sum of 4^w rectangles; the
 
 ### Dependencies
 
-3.1 uses 2.4, AlmostPeriodicityAndBohrSets §5.6 (the section this roadmap adds at the end of AlmostPeriodicityAndBohrSets Layer 5) and Mathlib. 3.2 uses 2.4 and SymbolicMethodAndCombinatorialClasses §6.5 (the section this roadmap adds at the end of SymbolicMethodAndCombinatorialClasses Layer 6).
+3.1 uses 2.4, AlmostPeriodicityAndBohrSets §5.6 (the section on the size of a dissociated set that this roadmap adds at the end of AlmostPeriodicityAndBohrSets Layer 5) and Mathlib. 3.2 uses 2.4 and SymbolicMethodAndCombinatorialClasses §6.5 (the section on a triangle on every pair that crosses no member of a non-crossing set that this roadmap adds at the end of SymbolicMethodAndCombinatorialClasses Layer 6).
 
 ## Layer 4: Webs, polygons and uncrossing
 
