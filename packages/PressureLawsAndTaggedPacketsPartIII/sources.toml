@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PressureLawsAndTaggedPacketsPartIII"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Definition 3.12 (p. 118); Definitions 3.64 and 3.65 (p. 187); 3.4.10 (p. 188); 3.4.11 (p. 190); 3.4.12 (p. 191), its paragraph Outer limits (p. 192); 3.4.13 (p. 192); 3.4.14 (p. 194); Definition 3.76 (p. 195); 3.4.15 (p. 196); 3.4.16 (p. 197); 3.4.17 (p. 198); Definition 3.108 (p. 233); Definition 3.117 (p. 246)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T06:57:21Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. The same key and file as PressureLawsAndTaggedPackets and its Part II. Printed page numbers equal page positions (checked on the running heads). Cited by printed theorem, definition, section and page numbers only, never by lines of build/main.tex."
+cited_for = ["1", "2", "4", "5", "6", "8", "9", "10"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: Virtual/ (Profiles, Yard, Completion, Arena, Pool, Quote, Logic, Prices, Mix, Mesh, Charge, Bit, InstallSensor and the files named by statement), Spectrum/{Model, Test, Arena}.lean, WBase.lean, WAction.lean, W/ (Adic, Depth, Xi, Rules, Transport, Slope, Carry, Digit, Shell, Mesh, Quiet, Branch, Tag, Tint, Layers), Place/, Prism.lean, Spindle/, Over/Embeddings.lean, Sharp/Layers.lean; EllipticRank/Production.lean (the composition of WAPI); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Virtual/Arena.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Virtual/Arena.lean"
+fetched_at = "2026-12-22T06:57:53Z"
+sha256 = "02b604079c18ca7ac8f87218c41a4ca57e2f591129b4db0091c836545ae5fb7f"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; the same key as PressureLawsAndTaggedPackets and its Part II. Keyed by RankCircuits/Virtual/Arena.lean (Pool.arena, theorem arena). At the same commit and through the same service the triage also read Spectrum/Arena.lean (Arena, Arenas), Virtual/Profiles.lean (realize_filter, realize_sup, realize_lift, compact), W/Rules.lean (worldRules, wapi_of_prism), W/Tag.lean (tagRules), W/Branch.lean, Prism.lean (WPrism, PrismAPI), Spindle/Prism.lean (prismAPI), Sharp/Layers.lean (Layers, Local), W/Layers.lean (encoderLocal) and EllipticRank/Production.lean (production). Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
