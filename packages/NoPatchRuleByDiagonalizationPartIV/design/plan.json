@@ -1,0 +1,1191 @@
+{
+ "roadmap": "NoPatchRuleByDiagonalizationPartIV",
+ "title": "No patch rule by diagonalization, Part IV — the bit language, emissions, slabs and pairwise lifting",
+ "parent": "NoPatchRuleByDiagonalization",
+ "summary": "The calculus of the bit language of NoPatchRuleByDiagonalization (rules of derivation, presentations, arithmetic on two's-complement digits, emissions) with the costs of the formal library, and three constructions from it: derivations as equation systems with one solution, grid realisations and the slab theorem (with grids as panels), and pairwise lifting with permissions at short addresses; with the order of monomials in the scale quantities. It serves the end goals of DivisorClassesOnSurfacesOverFiniteFields, ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through the failure of the patch rule.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Rules of derivation",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "derivable_iff_circuit",
+     "statement": "(a) A ⊢ₖ E (width w) iff E is derivable from A in k steps over B_r, r = max(4, w), in the sense of BooleanCircuitsAndBitArithmetic §1.5; for finite E, iff some bits a_1..a_n of A and a circuit over B_r with n inputs and at most k gates compute E. (b) Weakening: A ⊢ₖ E gives A′ ⊢_{k′} E′ at width w′ when w ≤ w′, k ≤ k′, every bit of A is constant or in A′, and every bit of E′ is in E, in A′ or constant.",
+     "hypotheses": [
+      "Σ any set; A, E, A′, E′ sets of bits on Σ",
+      "w ≤ w′, k ≤ k′ for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSL.lean (Makes, Makes.weaken, Makes.mono, Makes.widen, Makes.more, Makes.sub, Makes.keep, Bit.const, Bit.input)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.5"
+     ],
+     "api": [
+      {
+       "name": "weaken",
+       "role": "monotonicity",
+       "statement": "the general weakening (b); the case A ⊆ A′, E′ ⊆ E and cost 0 of A and constants are NoPatchRuleByDiagonalization §1.4"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cost_zero",
+       "kind": "degenerate",
+       "statement": "On {0,1}² with A the coordinates, cost-0 bits are x, y and the constants; x ∧ y costs 1."
+      },
+      {
+       "name": "width_witness",
+       "kind": "non-example",
+       "statement": "At w = 0 (r = 4) on {0,1}⁵ the parity of five coordinates costs exactly 2; reading the width as the arity would derive nothing at w = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Derivable.iUnion",
+     "statement": "Through 1.1, the laws of BooleanCircuitsAndBitArithmetic §1.5: A ⊢ₖ E and E ⊢ₗ F give A ⊢_{k+l} F; A ⊢ₖ E and A ⊢ₗ F give A ⊢_{k+l} E ∪ F. Prove: A ⊢ₖ E_i for all i in a finite I gives A ⊢_{#I·k} ⋃E_i; the code bits of a map easy at cost k cost len c·k together.",
+     "hypotheses": [
+      "I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSL.lean (Makes.trans, Makes.union); D/DSLLogic.lean (Makes.iUnion, Makes.range, Codec.Easy.make)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.4",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Derivable.gate",
+     "statement": "If A ⊢ₖ E, a_1..a_n ∈ E, n ≤ r and f : {0,1}^n → {0,1}, then f(a_1..a_n) costs k + 1. Hence: f((a_i)) of bits of cost k with #I ≤ r costs #I·k + 1; negation k + 1; ∧, ∨, =, →, ↔ cost k + l + 1; the selector costs k + l + m + 1 for bits, predicates, integer functions and easy maps.",
+     "hypotheses": [
+      "n ≤ r",
+      "#I ≤ r for the gate on a family"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLogic.lean (Makes.gateFin, Bit.gate, Bit.map, Bit.map₂, Bit.map₃, Bit.not, Bit.and, Bit.or, Bit.eq, Test.map, Test.map₂, Test.not, Test.and, Test.or, Test.imp, Test.iff, Bit.ite, Test.ite, Digits.ite, Codec.Easy.ite)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gate_needs_r",
+       "kind": "non-example",
+       "statement": "At width 0 the parity of five coordinates of cost 0 costs 2, not 5·0 + 1."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Derivable.forall_exists",
+     "statement": "If each R_i (i in a finite I) costs k, then ∀i R_i and ∃i R_i cost #I·(k + 1).",
+     "hypotheses": [
+      "I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLogic.lean (Test.ball, Test.bex, Test.all, Test.ex)"
+     },
+     "prerequisites": [
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty",
+       "kind": "degenerate",
+       "statement": "For I empty, true and false cost 0."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "Derivable.comp_easy",
+     "statement": "Pullback along f : Σ′ → Σ at the same cost (BooleanCircuitsAndBitArithmetic §1.5 through 1.1). (a) b on Y of cost k from the code bits of c and g easy at cost l give b∘g of cost len c·l + k (also predicates, integer functions, easy maps). (b) P on {0,1}^I of cost k from the coordinates and u with coordinates of cost l give P∘u of cost #I·l + k.",
+     "hypotheses": [
+      "c presents Y",
+      "I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLogic.lean (Makes.pull, Bit.pull, Test.pull, Digits.pull, Codec.Easy.pull, Bit.comp, Test.comp, Digits.comp, Codec.Easy.comp, Bit.comp_word, Test.comp_word, Test.rewire)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.5",
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "factor_len",
+       "kind": "non-example",
+       "statement": "At width 0 on {0,1}⁸, the parity of all eight coordinates as b∘g with g the two half parities costs 3 = 2·1 + 1, and not k + l = 2."
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "Derivable.extend",
+     "statement": "If every bit of A is a′∘f for some a′ ∈ A′ (f : Σ → Σ′) and A ⊢ₖ E, then there is E′ with A′ ⊢ₖ E′ and every bit of E of the form e′∘f, e′ ∈ E′; a bit on Y of cost k from the code bits of c is the restriction to codes of a bit on all words of cost k.",
+     "hypotheses": [
+      "f : Σ → Σ′",
+      "A ⊆ {a′∘f : a′ ∈ A′}"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLogic.lean (Makes.extend, Bit.extend, Test.extend, Bit.extend_src, Test.extend_src)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lift_no_test",
+       "kind": "non-example",
+       "statement": "The constant 1 on {0,1}² lifts the bit 1 on the codes of {0,1,2} and accepts the non-code 11."
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "Derivable.by_cases",
+     "statement": "(a) P of cost k, restriction of a to {P} of cost l and to {¬P} of cost m (from the restrictions of A) give a of cost k + l + m + 1. (b) A cover by predicates P_i (i ∈ I finite) of cost k with branches of cost l gives a of cost #I·(k + l + 2). For bits, predicates, integer functions and easy maps.",
+     "hypotheses": [
+      "P_i cover Σ",
+      "I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLogic.lean (Bit.by_cases, Test.by_cases, Digits.by_cases, Codec.Easy.by_cases, Bit.cover, Test.cover, Digits.cover, Codec.Easy.cover)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_cover",
+       "kind": "degenerate",
+       "statement": "An empty cover forces Σ empty, where (b) gives cost 0."
+      }
+     ]
+    },
+    {
+     "id": "1.8",
+     "kind": "theorem",
+     "name": "Presentation.Easy.eq_lookup",
+     "statement": "For c presenting Y and g, g′ easy at costs k, l: g = g′ costs len c·(k + l + 2), g = y₀ costs len c·(k + 2); if len c ≤ r, h∘g costs len c·k + 1; lookup σ ↦ a_{i(σ)}(σ) with i easy into a finite I at cost k and a_j of cost l costs #I·(len c·(k + 2) + l + 2).",
+     "hypotheses": [
+      "c presents Y (for lookup, a finite set I)",
+      "len c ≤ r for h∘g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLogic.lean (Codec.Easy.eq, Codec.Easy.eq_const, Codec.Easy.gate, Codec.Easy.gate_test, Codec.Easy.gate_digits, Codec.Easy.gate_easy, Bit.lookup, Test.lookup, Digits.lookup, Codec.Easy.lookup)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_point",
+       "kind": "degenerate",
+       "statement": "len c = 0: g = g′ is constant true at cost 0."
+      },
+      {
+       "name": "short_needed",
+       "kind": "non-example",
+       "statement": "{0,1}⁵ by itself at width 0: the parity of the identity costs 2, not 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Presentations",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "construction",
+     "name": "Presentation.option",
+     "statement": "Presentations with their lengths: word set (#I), one bit (1), at most one element (0), injective image/subset/equivalent set (len c), product (len c + len d), finite family (Σ len c_i), option with flag 1 on Y and ⊥ ↦ 0 (1 + len c), sum as the restricted product of options (2 + len c + len d), {0..m−1} by ⌈log₂ m⌉ digits, a finite set through a fixed bijection (⌈log₂ #Y⌉), {|z| ≤ 2^n} by z_0..z_{n+1} (n + 2); each injective.",
+     "hypotheses": [
+      "I finite",
+      "f injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSL.lean (Codec.word, Codec.bool, Codec.trivial, Codec.restrict, Codec.equiv, Codec.subtype, Codec.prod, Codec.pi, Codec.option, Codec.sum, Codec.fin, Codec.tiny, Codec.signed)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:BooleanCircuitsAndBitArithmetic §4.2",
+      "mathlib:Nat.clog",
+      "mathlib:Int.testBit"
+     ],
+     "api": [
+      {
+       "name": "len_option",
+       "role": "length",
+       "statement": "the option has length 1 + len c and the sum 2 + len c + len d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "option_point",
+       "kind": "computation",
+       "statement": "The option of a one-point set has codes (0) and (1); the sum of two one-point sets has length 2 and codes (1,0), (0,1)."
+      },
+      {
+       "name": "signed_n0",
+       "kind": "computation",
+       "statement": "For n = 0 the codes of 0, 1, −1 are 00, 10, 11."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Presentation.Fast.constructions",
+     "statement": "Fastness: word set #I; one bit 1; at most one element 0; equivalent set k; injective image or subset k + l + 1 (membership of cost l); product k + l + 1; family #I·(k + 1); option 3k + 1; sum 3(k + l) + 5; len c ≤ r at len c + 1.",
+     "hypotheses": [
+      "constituents fast at k, l with width w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLogic.lean (Codec.fast_word, Codec.fast_bool, Codec.fast_trivial, Codec.Fast.equiv, Codec.Fast.restrict, Codec.Fast.subtype, Codec.Fast.prod, Codec.Fast.pi, Codec.Fast.option, Codec.Fast.sum, Codec.fast_short)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:1.8",
+      "target:2.1",
+      "target:2.4",
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sum_points",
+       "kind": "computation",
+       "statement": "The sum of two one-point sets is fast at 5."
+      },
+      {
+       "name": "zero_payload",
+       "kind": "non-example",
+       "statement": "For {0,1} by one bit the option test accepts 00, 10, 11 and rejects 01; ignoring the payload at flag 0 would accept 01."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Presentation.easy_constructions",
+     "statement": "Identity easy at 0; easy into an image presentation iff the composite is; into a product or family iff the components are; inclusions into options and sums, flags, sides and present values keep the cost.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSL.lean (Codec.Easy.id); D/DSLLogic.lean (Codec.easy_restrict_iff, Codec.easy_prod_iff, Codec.easy_pi_iff, Codec.Easy.some, Codec.Easy.isSome, Codec.Easy.get, Codec.Easy.inl, Codec.Easy.inr, Codec.Easy.isLeft, Codec.Easy.getLeft, Codec.Easy.getRight)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "Presentation.Fast.test_exists",
+     "statement": "(a) c fast at k and R of cost l from the code bits: 'u = c(y) with R(y)' costs k + l + 1 from the coordinates. (b) u with coordinates of cost l: 'u(σ) is a code' costs len c·l + k.",
+     "hypotheses": [
+      "c fast at cost k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLogic.lean (Codec.Fast.test_exists, Codec.Fast.check, Codec.Fast.check_input)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "target:1.6",
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "test_needed",
+       "kind": "non-example",
+       "statement": "For {0,1,2} by two digits, (a) with R true rejects 11, which the lift of 1.6 accepts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Arithmetic on two's-complement digits",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "LowDerivable.of_digits",
+     "statement": "z_0..z_{n−1} of cost k give z|n at n·k; z|(n+2) at k with |z| ≤ 2^n gives z of cost k; (2z + a)|(n+1) at l + k; masking z by a bit at k + l + n on n digits; z|0 and constants cost 0.",
+     "hypotheses": [
+      "|z| ≤ 2^n where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLArithmetic.lean (Low, Low.empty, Low.const, Low.of_bit, Digits.low, Digits.of_small, Digits.of_low, Low.cons, Low.mask)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §4.2",
+      "mathlib:Int.testBit"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n_plus_two",
+       "kind": "non-example",
+       "statement": "1 and −1 share z_0 = 1; one digit does not determine z for n = 0, two do."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "LowDerivable.add_mul",
+     "statement": "On n digits: x + y + c at k + l + m + 2n; x + y at k + l + 2n; −x − 1 at k + n; x − y at k + l + 3n; x·y at k + l + 3n²; finite sums #t·(k + 2n), products #t·(k + 3n²).",
+     "hypotheses": [
+      "A ⊢ₖ x|n, A ⊢ₗ y|n, c of cost m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLArithmetic.lean (Low.add_carry, Low.add, Low.lnot, Low.sub, Low.mul, Low.sum, Low.prod)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:3.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "low_digits",
+       "kind": "computation",
+       "statement": "For |x|, |y| < 20, c ∈ {0,1}, n ≤ 4 the n low digits of x + y + c and of xy depend only on those of x, y."
+      },
+      {
+       "name": "bound_3n2",
+       "kind": "computation",
+       "statement": "Σ_{j≤n} 3j = 0, 3, 9, 18, 30 ≤ 3n² = 0, 3, 12, 27, 48."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "IntDerivable.bounded",
+     "statement": "Bounded results: x + y at (n + 2)(k + l + 2) under |x + y| ≤ 2^n; x − y at (n + 2)(k + l + 3); xy at (n + 2)(k + l + 3(n + 2)); −x at (n + 2)(k + 3), x < 0 at k, max(x,0) at 2k + 1, |x| at 2k + 1 + (n + 2)(k + 3) under |x| ≤ 2^n; x < y at (n + 3)(k + l + 3), x ≤ y one more, x = y at (n + 2)(k + l + 2) under |x|, |y| ≤ 2^n; sums #t·(n + 2)(k + 2), products #t·(n + 2)(k + 3(n + 2)), products of |z_i| ≤ 1 at #t·2(k + 6); naturals under x + y ≤ 2^n, xy ≤ 2^n, x, y ≤ 2^n; truncated difference 2(n + 2)(k + l + 3) + 1.",
+     "hypotheses": [
+      "bounds as stated, everywhere on Σ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLArithmetic.lean (Digits.add, Digits.sub, Digits.mul, Digits.neg, Digits.sign_test, Digits.toNat, Digits.natAbs, Digits.lt, Digits.le, Digits.eq, Digits.sum, Digits.prod, Digits.prod_sign, NDigits.add, NDigits.mul, NDigits.sum, NDigits.prod, NDigits.lt, NDigits.le, NDigits.eq, NDigits.sub)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:2.1",
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n_plus_three",
+       "kind": "non-example",
+       "statement": "n = 0, x = 1, y = −1: two digits of x − y = 2 read −2; three digits 010 give the correct sign."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "Presentation.fast_fin_signed",
+     "statement": "Easy into {0..m−1} iff the natural value costs k; fast at 3(⌈log₂ m⌉ + 3), finite sets at 3(⌈log₂ #Y⌉ + 3); g < g′ at (⌈log₂ m⌉ + 3)(k + l + 3), ≤ one more; easy into {|z| ≤ 2^n} iff the value costs k, fast at 7n + 37; Σ a_i 2^i costs k iff every a_i does.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLArithmetic.lean (Codec.easy_fin_iff, Codec.range_fin, Codec.fast_fin, Codec.fast_tiny, Codec.Easy.fin_lt, Codec.Easy.fin_le, Codec.easy_signed_iff, Codec.range_signed, Codec.fast_signed, NDigits.ofBits_iff)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.1",
+      "target:2.2",
+      "target:3.1",
+      "target:3.3",
+      "mathlib:Nat.clog",
+      "mathlib:Nat.ofBits"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "signed_test",
+       "kind": "computation",
+       "statement": "For n ≤ 5 exactly 2^(n+1) + 1 words of n + 2 bits pass (3, 5, 9, 17, 33, 65); for n = 0 they are 00, 10, 11 and 01 fails."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "Presentation.order_lt",
+     "statement": "With ν(y) = Σ c(y)_i 2^i in a numbering of the index set: g ≺_c g′ costs (len c + 3)(k + l + 3), ⪯ one more; ν∘g into {0..m−1}, m ≥ 2^{len c}, is easy at k iff g is; membership in the image of ν costs 3(⌈log₂ m⌉ + 3) + k + 1 when c is fast at k.",
+     "hypotheses": [
+      "m ≥ 2^{len c}"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLArithmetic.lean (Codec.pos, Codec.encNat, Codec.embedFin, Codec.order, Codec.easy_encNat_iff, Codec.easy_embedFin_iff, Codec.Easy.order_lt, Codec.Easy.order_le, Codec.Fast.range_embedFin)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.3",
+      "target:3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "numbering",
+       "kind": "characterisation",
+       "statement": "On {0,1}² by itself, ν(10) = 1 < ν(01) = 2; reversing the numbering reverses the order."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Emissions and fast soups",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "Emits.comp_pad",
+     "statement": "Emission monotone in k, w, A (NoPatchRuleByDiagonalization §1.4); after A′ ⊢ₜ A at t + k; pullback at the same cost; q∘g at len d·l + k; for C nonempty, exactly k slots.",
+     "hypotheses": [
+      "C nonempty for padding"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SoupFast.lean (Codec.Emissions, Codec.Emits, Codec.Emits.mono, Codec.Emits.widen, Codec.Emits.more, Codec.Emits.after, Codec.Emits.pad); D/SoupCalculus.lean (Codec.Emits.pull, Codec.Emits.comp)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.5",
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cost_zero",
+       "kind": "degenerate",
+       "statement": "At k = 0 only q = 0 is emitted."
+      },
+      {
+       "name": "pad_needs_coordinate",
+       "kind": "degenerate",
+       "statement": "For C empty and Σ one point there is no destination Σ → C, so the zero vector is emitted with no slot but not with exactly one; for Σ empty the unique map ∅ → ∅ is a destination."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Emits.formation",
+     "statement": "Zero at 0 (cited); single entry at k when g easy at k, z of cost k, |z| ≤ 2^k, k ≥ 1; dense q with #C ≤ k at k; sums at summed costs; transport along injective send_σ; instances into sums, products with an easy tag, relabelling.",
+     "hypotheses": [
+      "k ≥ 1 for the single entry",
+      "#C ≤ k for the dense vector",
+      "send_σ injective and easy-preserving"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SoupFast.lean (Codec.Emits.zero, Codec.Emits.single, Codec.Emits.dense, Codec.Emits.add, Codec.Emits.finset_sum, Codec.Emits.sum, Codec.Emits.embed, Codec.Emits.inl, Codec.Emits.inr, Codec.Emits.sumElim, Codec.Emits.tag, Codec.Emits.equiv)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "target:4.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "single_needs_k",
+       "kind": "non-example",
+       "statement": "At k = 0 the single entry 1 is not emitted although its parts cost 0."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "Emits.by_cases_neg",
+     "statement": "Case analysis at k + l + m + 1; selector likewise; −q at (k + 2)(k + 3); option and sum extensions at +1 and k + l + 1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SoupCalculus.lean (Codec.Emits.by_cases, Codec.Emits.ite, Codec.Emits.neg, Digits.optionElim, Codec.Emits.optionElim, Codec.Easy.optionMap, Bit.sumElim)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:1.7",
+      "target:2.3",
+      "target:3.3",
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "neg_loose",
+       "kind": "degenerate",
+       "statement": "At k = 0 the rule gives cost 6 for −0, which costs 0: costs are upper bounds."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "Emits.load_entry_le",
+     "statement": "q emitted at k: load ≤ k, entries ≤ k·2^k ≤ 2^(2k).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SoupFast.lean (Codec.Emits.support_bound, Codec.Emits.bound); D/SoupCalculus.lean (Codec.Emits.bound_two)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "attained",
+       "kind": "computation",
+       "statement": "At k = 2, two slots of amount 4 at one coordinate give the entry 8 = 2·2² with load 1."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "Emits.eval_cost",
+     "statement": "q(σ)(g(σ)) costs E(len c, k, l) = k·((2k + 2)·(len c·(l + k + 2) + k + 3)); q(σ) = 0 costs k·((2k + 2)·(E(len c, k, k) + 2) + 1); independent of #C.",
+     "hypotheses": [
+      "g easy into C at cost l"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SoupCalculus.lean (Codec.Emits.evalCost, Codec.Emits.eval, Codec.Emits.zeroCost, Codec.Emits.test_zero)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.8",
+      "target:3.3",
+      "target:4.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "E(len c, 0, l) = 0; E(1,1,0) = 28; E(1,1,1) = 32; the zero test at len c = 1, k = 1 costs 137."
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "theorem",
+     "name": "Soup.Fast.load_charges",
+     "statement": "Fast soups are monotone in (w, k); a finite multiset μ of rows has total charge of load ≤ #μ·k and entries ≤ #μ·k·2^k, and |e(μ)| ≤ #μ·2^k; loads are subadditive, at most 1 for a single entry, invariant under negation, additive on C ⊔ D and on slices of D × C.",
+     "hypotheses": [
+      "soup of NoPatchRuleByDiagonalization §3.1 fast with width w and cost k (ArithmeticTensorPricesPartII §8.1)",
+      "C, D finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SoupFast.lean (Soup.FastData.mono, load, load_add_le, load_multiset_sum_le, load_postAt_le, load_neg, load_sum_elim, load_prod, Soup.FastData.load_charges, Soup.FastData.charges_bound, Soup.FastData.exponent_bound)"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "mathlib:Multiset"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cancel",
+       "kind": "computation",
+       "statement": "Entries 1 and −1 at one coordinate: load of the sum 0 < 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Derivations as equation systems",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "EquationSystem",
+     "statement": "An equation system with inputs I, outputs J, width w and k unknowns: r-ary op_j and argument references (constants, inputs, any unknowns), output references, and τ with t = τ(u) iff t_j = op_j(args at (u, t)) for all j; value reads outputs at (u, τ(u)).",
+     "hypotheses": [
+      "r = max(4, w)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLRealize.lean (WirePlan, WirePlan.Ref, WirePlan.read, WirePlan.trace_iff, WirePlan.eval)"
+     },
+     "prerequisites": [],
+     "api": [
+      {
+       "name": "value",
+       "role": "evaluation",
+       "statement": "the value at u reads the output references at (u, τ(u))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "self_reference",
+       "kind": "non-example",
+       "statement": "t₀ = ¬t₀ has no solution and t₀ = t₀ two; neither is an equation system."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "EquationSystem.of_derivable",
+     "statement": "Bits y on {0,1}^I of joint cost k from the coordinates are the value of an equation system with k unknowns; more generally for x : Σ → {0,1}^I with A among the coordinates of x and y with coordinates in E, A ⊢ₖ E, some system with k unknowns has value y(σ) at x(σ).",
+     "hypotheses": [
+      "A ⊆ coordinates of x",
+      "every coordinate of y in E, A ⊢ₖ E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLRealize.lean (Makes.realize_from, Makes.realize)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:5.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §3.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "EquationSystem.of_fast",
+     "statement": "c presenting α fast at k, y with bits of joint cost l, k + l ≤ m: some system with inputs I, outputs J ⊔ {∗} and m unknowns has value 1 at ∗ iff u is a code and value y(a)_j at c(a).",
+     "hypotheses": [
+      "c fast at k",
+      "k + l ≤ m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLRealize.lean (Codec.Fast.realize, Codec.Fast.realize_easy)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.6",
+      "target:5.2",
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "star_needed",
+       "kind": "non-example",
+       "statement": "In the example of 6.2, dropping ∗ admits a fourth consistent row assignment from the non-code 11."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Grid realisations, grids as panels and the slab theorem",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "GridRealisation",
+     "statement": "A grid realisation of (λ, γ) with n + 1 rows, m + 1 columns: b ≤ m + 1, finite W, consistent pairs C_ij ⊆ {0,1} × W, ℓ : W → {0,1}, s : W → ℤ with |s| ≤ 1, row and column assignments ρ_a, κ_a with ρ injective, consistency, onto, s(κ_a(j)) = γ(a), ℓ(κ_a(j)) = λ(a)_j for j < b.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLRealize.lean (RealizationLoom)"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "forces_bounds",
+       "kind": "characterisation",
+       "statement": "A realisation forces |γ| ≤ 1 and α finite."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "GridRealisation.of_fast",
+     "statement": "c fast at k, bits of λ and γ of cost k, |γ| ≤ 1, b ≤ m + 1, k + (2 + b)k ≤ m + 1: a grid realisation with 3 + len c + m rows, m + 1 columns and at most 2^(r+5) words.",
+     "hypotheses": [
+      "c fast at k",
+      "|γ| ≤ 1",
+      "b ≤ m + 1",
+      "k + (2 + b)k ≤ m + 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLRealize.lean (Codec.Fast.loom)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1",
+      "target:5.3",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three_codes",
+       "kind": "computation",
+       "statement": "α = {0,1,2}, γ = (1, −1, 1), λ = [a = 2], 8 unknowns, 12 rows: exactly 3 of 4096 row assignments are consistent, each with one column assignment; values 0 and 1 at x = 0, 1."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "GridRealisation.slab_value",
+     "statement": "Installed on G(n, m) with rules of states C_ij, messages (η(v), η(v)) vertical and (η′(h), η′(h)) horizontal, weight s(v) at (0,0) and 1 elsewhere, bit ℓ(v): a slab with b terminals of value Σ_{λ(a) = x} γ(a); within size (n + 1)(m + 1) and width w′ + 1 when #W ≤ 2^{w′}.",
+     "hypotheses": [
+      "#W ≤ 2^{w′} for the size and width"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLGrid.lean (LoomGrid.rule, LoomGrid.slab, LoomGrid.run, LoomGrid.valid_run, LoomGrid.range_of_valid, LoomGrid.term_run, LoomGrid.weight_run, LoomGrid.value, LoomGrid.small)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.5",
+      "gap:grids-are-panels",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "mathlib:finsum",
+      "mathlib:finprod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degenerate",
+       "kind": "degenerate",
+       "statement": "b = 0 gives Σ_a γ(a); α empty gives 0."
+      },
+      {
+       "name": "weight_once",
+       "kind": "non-example",
+       "statement": "Weights s(v) at every vertex would give γ(a)^((n+1)(m+1)) = 1 for γ(a) = −1 with an even grid."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "exists_slab_of_fast",
+     "statement": "c fast with width w and cost k, bits of λ : α → {0,1}^b and γ : α → ℤ of cost k, |γ| ≤ 1: some slab with b terminals within size (b + k + 6)^4 and width w + 10 has value Σ_{a : λ(a) = x} γ(a) at every x.",
+     "hypotheses": [
+      "c fast with width w and cost k",
+      "|γ| ≤ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLGrid.lean (Codec.Fast.slab)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:6.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "inequalities",
+       "kind": "computation",
+       "statement": "For b, k ≤ 60 and len c ≤ k with m = (3 + b)(k + 1) all inequalities of the route hold; r + 6 ≤ w + 10."
+      },
+      {
+       "name": "weight_two",
+       "kind": "characterisation",
+       "statement": "A weight 2 on a one-point α is reached through α × {0,1} with weights 1, b = 0: value 2."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "grid_isPanel",
+     "statement": "(a) area(a ++ b) = area(a) + area(b) + wedge(Σa, Σb), area(reverse a) = −area(a), area(−a) = area(a). (b) The grid G(n, m) is connected, a disk along ((0,0),0), …, ((0,b−1),0), and a panel with b terminals for b ≤ m + 1.",
+     "hypotheses": [
+      "n, m ≥ 0",
+      "b ≤ m + 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskBasic.lean (area_append, area_reverse, area_map_neg); D/DSLGrid.lean (LoomGrid.grid, LoomGrid.connected, LoomGrid.row_sweep, LoomGrid.disk, LoomGrid.terminal, LoomGrid.panel)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "disks",
+       "kind": "computation",
+       "statement": "For n, m ≤ 2 and b ≤ m + 1 the identity holds (exact linear algebra); for m = 2, b = 3 the reversed list fails; for b = 2 it passes."
+      },
+      {
+       "name": "b_bound",
+       "kind": "degenerate",
+       "statement": "b = m + 2 leaves terminal m + 1 without a vertex."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Pairwise lifting and permissions",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "AgreesPairwise",
+     "statement": "A row x agrees pairwise with R in a table t ↦ r_t when for all columns i, j some t with R(t) has r_t(i) = x_i and r_t(j) = x_j.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLift.lean (JointPairs, JointPairs.of_mem)"
+     },
+     "prerequisites": [],
+     "api": [
+      {
+       "name": "of_mem",
+       "role": "constructor",
+       "statement": "every accepted row agrees pairwise"
+      }
+     ],
+     "tests": [
+      {
+       "name": "parity_no_helpers",
+       "kind": "non-example",
+       "statement": "On {0,1}³ the row 000 agrees pairwise with the odd-parity rows though rejected."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "exists_helpers_agreesPairwise_iff",
+     "statement": "c presents Ξ, R costs k from the code bits, q ≥ r, I ⊔ {0..k−1} nonempty: there is H : Ξ → ({0,1}^q)^k such that V(x, y) agrees pairwise with R in the table V(t, H(t)) iff R(x) and H(x) = y.",
+     "hypotheses": [
+      "q ≥ max(4, w)",
+      "I ⊔ Fin k nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLift.lean (JointPairs.Script, JointPairs.view, JointPairs.lift)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.6",
+      "target:7.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §3.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exhaustive",
+       "kind": "computation",
+       "statement": "Three derivations (two of two steps on {0,1}³, one of three steps on {0,1}²), q = 4: agreement iff R(x) and H(x) = y for all x, y."
+      },
+      {
+       "name": "nonempty_needed",
+       "kind": "non-example",
+       "statement": "One-point Ξ, no code bit, k = 0, R false: every row agrees vacuously."
+      },
+      {
+       "name": "codes_only",
+       "kind": "non-example",
+       "statement": "Ξ = nonzero words of length 3 with R true: the non-code 000 agrees pairwise."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "exists_permissions",
+     "statement": "With k ≥ 1 and n ≥ ⌈log₂((len c + k)²)⌉ + 2q, and Q_i(x, y) the padded word of i and the two entries at the pair numbered i: there are P : {0,1}^n → {0,1} and H with P(Q_i(x, y)) = 1 for all i iff R(x) and H(x) = y; Q_i of easy x(·), y(·) is easy at the same cost.",
+     "hypotheses": [
+      "k ≥ 1",
+      "n ≥ ⌈log₂((len c + k)²)⌉ + 2q",
+      "positions of the padding fixed but arbitrary"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLift.lean (JointPairs.count_eq, JointPairs.width, JointPairs.request, JointPairs.easy_request, JointPairs.realize)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.3",
+      "target:7.2",
+      "target:7.4",
+      "mathlib:Nat.clog"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "length",
+       "kind": "computation",
+       "statement": "len c = 3, k = 2, q = 4: 25 pairs, ⌈log₂ 25⌉ = 5, n ≥ 13."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "Presentation.Fast.test_image",
+     "statement": "c fast at k, f easy at p, code bits of x of cost q′ from d(f(x)): 'y = f(x) with R(x)' costs len c·q′ + k + s + len d·(p + 2) + 2; membership in f(α) without s; extension by 0 of an integer function of cost s at the first cost; padding along an injection is injective and keeps easiness both ways.",
+     "hypotheses": [
+      "c fast at k",
+      "f easy at p",
+      "every code bit of x of cost q′ from d(f(x))",
+      "e injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLLift.lean (Codec.Easy.decoder, Codec.Easy.injective, Codec.Fast.test_image_exists, Codec.Fast.test_image, Codec.Fast.digits_extend, Codec.patch, Codec.patch_injective, Codec.Easy.patch, Codec.Easy.of_patch)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:1.6",
+      "target:2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "doubling",
+       "kind": "computation",
+       "statement": "α = {0,1}, β = {0,1,2,3}, f(a) = 2a: the rule bounds membership in {0,2} by 7; it costs 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Grades and the order of monomials",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "Grade.value_lt_of_dom",
+     "statement": "(a) For h < T, T^h ≤ B, B^h ≤ N and grades with e′ ≥ 1, each of the five cases (e = 0; n < n′ with b, t < h, e ≤ h; n = n′, b < b′ with t < h, e ≤ h; n = n′, b = b′, t < t′ with e ≤ h; equal (n, b, t), e < e′) gives e·T^t·B^b·N^n < e′·T^{t′}·B^{b′}·N^{n′}. (b) At every scale with h = 10^5000 and B = B(1), the same.",
+     "hypotheses": [
+      "h < T, T^h ≤ B, B^h ≤ N (tower form)",
+      "e′ ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/BoundCore.lean (BoundCore.G, BoundCore.dom, BoundCore.v, BoundCore.v_eq, BoundCore.lt_of_dom); D/Scale.lean (horizon, Scale, Scale.B_far_lt_N)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3"
+     ],
+     "api": [
+      {
+       "name": "value",
+       "role": "definition",
+       "statement": "v(g) = e·T^t·B^b·N^n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "toy_scale",
+       "kind": "computation",
+       "statement": "h = 2, f = 2, T = 5, N = 2^(B(2)): 12,768 hypothesis pairs among 57,600, none failing."
+      },
+      {
+       "name": "tower_needed",
+       "kind": "non-example",
+       "statement": "h = 2, T = 3, B = 2, N = 4: (0,0,0,2) vs (0,1,0,1) both of value 2."
+      },
+      {
+       "name": "coefficient_bound",
+       "kind": "non-example",
+       "statement": "h = 2, T = 3, B = 9, N = 81: (0,0,1,3) vs (0,1,0,1) both of value 9."
+      },
+      {
+       "name": "small_towers",
+       "kind": "computation",
+       "statement": "(h, T) = (1,2), (2,3), (3,4), B = T^h, N = B^h: no counterexample among small grades."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "Grade.value_mul",
+     "statement": "v(g·g′) = v(g)v(g′), v(g^j) = v(g)^j, coefficients add; constants, T, B^i, N are values of grades; at a scale B(i) = 2^{v(0,0,1,i)} and N = 2^{v(0,10⁶,0,1)}. Remark (not a statement): the formal library proves the budget inequalities of the later parts by bounding both sides by grade values and comparing by 8.1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/BoundCore.lean (BoundCore.G.mul, BoundCore.v_mul, BoundCore.G.pow, BoundCore.v_pow, BoundCore.v_add, BoundCore.v_lit, BoundCore.v_T, BoundCore.v_B, BoundCore.v_N, BoundCore.L_B, BoundCore.L_N); D/Bound.lean (the procedure of the remark)"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coefficients_multiply",
+       "kind": "non-example",
+       "statement": "(0,0,0,3)·(0,0,0,3) has value 9; adding coefficients would give 6."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§2.1",
+    "§3.1",
+    "§3.2",
+    "§3.4"
+   ],
+   "what": "scales; derivability, presentations, easy maps, fastness, emissions, standard presentations and their monotonicity; port maps, areas, disks and panels with b terminals for every b; soups; local rules with integer weights and smallness; slabs, size, width and value"
+  },
+  {
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§3.1",
+    "§3.5",
+    "§4.2",
+    "§5.1"
+   ],
+   "what": "composition, juxtaposition and derivations over a basis with their laws and circuit form; unique solution of gate equations; the pairwise form of the gate equations; two's complement on n + 2 bits; the adder over B_r with 2n gates"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§8.1"
+   ],
+   "what": "fastness of soups with width w and cost k"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartV",
+   "what": "Layers 1–3, 4.1, 7.3, 7.4 and 8.1: rules, presentations, arithmetic, exact slot counts, permissions by which one fixed host checks a small fast soup, image tests, the order of monomials"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIX",
+   "what": "2.2, 3.3, 3.5, Layer 4, 6.4 and Layer 8: the slab of a fast host and the graded arithmetic of separator tests"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartX",
+   "what": "1.8, 2.1, 2.2, 3.3, 3.4, 4.2, 4.5, 4.6, 6.4, 7.4 and 8.2: the slabs of phase B and the bounds of fast soups"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartII",
+   "what": "6.5: grids as panels, moved down from its plan"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "grids-are-panels",
+   "title": "Grids are panels",
+   "neededBy": [
+    "6.3"
+   ],
+   "detail": "NoPatchRuleByDiagonalizationPartII plans the grid G(n, m) as a panel (its filed seventh section) together with the identities of the area form; that roadmap has no design and is not earlier than this one, so the statement is planned here as 6.5, with a sentence saying it belongs with that roadmap's disc theory, and that roadmap cites 6.5.",
+   "needs": "The grid G(n, m) with terminals (0, j), j < b ≤ m + 1, is connected, a disk along the up stubs of its first b top vertices, and a panel with b terminals, with the identities of the area form its proof uses.",
+   "supplier": "NoPatchRuleByDiagonalizationPartIV",
+   "section": "Layer 6: Grid realisations, grids as panels and the slab theorem (6.5)"
+  }
+ ]
+}
