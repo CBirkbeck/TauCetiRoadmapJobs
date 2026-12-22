@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LanglandsParametersAndPacketsDictionary~13",
+  "head": "c25122ecc6792cff50f274416e5620c4f683f573",
+  "pr": 7670,
+  "folder": "LanglandsParametersAndPacketsDictionary",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 9a25a96: the References entry for Buzzard-Gee now names the published volume (the previous format note, answered); DOI, publisher, year and pages checked against the DOI's registration record; §3.4 recomputed on GL1; title and description read against this head and the new roadmap's head; automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with no error and no warning; 5 fingerprint entries editorial, untouched by the change; no change outside the two roadmap folders and the record file.",
+  "text": "8ae1799e0833db61",
+  "supplier_gaps": "add"
+ }
+}
