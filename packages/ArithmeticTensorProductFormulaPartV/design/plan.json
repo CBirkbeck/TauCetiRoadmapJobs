@@ -1,0 +1,1175 @@
+{
+ "roadmap": "ArithmeticTensorProductFormulaPartV",
+ "title": "Arithmetic tensor product formula, part V",
+ "parent": "ArithmeticTensorProductFormula",
+ "summary": "Fifth of ten parts restating the collection's tensor library; the family serves zeros of elliptic L-functions on Re s = 1, rank = order of vanishing and finite Ш (given named inputs), through Parts VI–VIII (press, speed) and Part IX (flats over ℚ in every dimension). For classes of pseudometrics as in ArithmeticTensorPricesPartII §6.2, on sets of any size: a cube forces a flat, uniform separation, parallel flats, the gain of translation energies on groups of exponent 2, concentration on words, meshes and orientation frames for classes that exclude a cube (with the classes C_K of wire pseudometrics of dual-test prices, and the line class for non-vacuity); and, given a flat over ℚ, soundness of paid certificates, the two-place obstruction and the barrier (no trip at any scale).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "classes of pseudometrics and their tools",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.PseudometricClass",
+     "statement": "(a) A class of pseudometrics as in ArithmeticTensorPricesPartII §6.2: for every nonempty finite I a closed set C(I) ⊆ ℝ^(I×I), stable under pull-backs along maps of nonempty finite sets and under multiplication by reals > 0, allowing insertion of a point at every fraction t ∈ [0,1] between two points, whose members are pseudometrics with Busemann convexity and the crossing inequality. A member on a nonempty set S of any size is a function on S × S all of whose pull-backs along maps of nonempty finite sets into S are members; a metric space lies in C if its distance is a member; C excludes the k-cube if the distance |s Δ t|^(1/2) of Q_k is not a member.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Transcendence/Tensor/WireGeometry/Defs.lean, Between, WireLaws, Family"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §6.1",
+      "roadmap:ArithmeticTensorPricesPartII §6.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ArithmeticTensor.PseudometricClass.mem_iff_finite",
+       "role": "agreement for finite sets",
+       "statement": "For finite S, the members on S are exactly C(S)."
+      },
+      {
+       "name": "TauCeti.ArithmeticTensor.PseudometricClass.IsMember.comp",
+       "role": "functoriality",
+       "statement": "Members pull back to members along every map of nonempty sets; positive multiples of members are members."
+      },
+      {
+       "name": "TauCeti.ArithmeticTensor.PseudometricClass.ExcludesCube.mono",
+       "role": "monotonicity",
+       "statement": "If C excludes the k-cube it excludes the j-cube for every j ≥ k."
+      }
+     ],
+     "tests": [
+      {
+       "name": "emptyClass",
+       "kind": "degenerate",
+       "statement": "C(I) = ∅ for all I is a class and excludes every cube, Q_0 included; every other class contains the zero functions and does not exclude Q_0."
+      },
+      {
+       "name": "l1Square",
+       "kind": "non-example",
+       "statement": "ℓ¹ on the unit square fails the crossing inequality (6 > 1 + 2 + √5 ≈ 5.236), so it is a member of no class."
+      },
+      {
+       "name": "cornerDist",
+       "kind": "computation",
+       "statement": "For k = 3, ‖corner({1}) − corner({2,3})‖² = 3 = |{1} Δ {2,3}| and ‖corner({1})‖ = √3/2 ≈ 0.866025."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.PseudometricClass.tools",
+     "statement": "(i) Pull-backs and positive multiples of members are members; every member on S is a pseudometric and Busemann convex. (ii) CN: if z is at fraction t between a and b, d(z,y)² ≤ (1−t)d(a,y)² + t d(b,y)² − t(1−t) d(a,b)². (iii) d(a,b)² + d(c,e)² ≤ d(a,c)² + d(b,c)² + d(b,e)² + d(a,e)². (iv) Extension: for I nonempty finite, J finite, i : I → J injective, φ : J → a finite-dimensional real inner product space and d ∈ C(I) dominated by ‖φ(i·) − φ(i·)‖, some d′ ∈ C(J) extends d along i and is dominated by ‖φ(·) − φ(·)‖. (v) Limits: u-eventually bounded members on S converge pointwise along an ultrafilter u, and the limit is a member.",
+     "hypotheses": [
+      "C a class",
+      "S a nonempty set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Tools.lean, wl, d_cmp, d_quad, kirsz, ultralimit; WireGeometry/Comparison.lean, Family.cat; WireGeometry/Kirsz.lean, extend"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII 4.5",
+      "roadmap:ArithmeticTensorPricesPartII §6.2",
+      "mathlib:Ultrafilter",
+      "mathlib:isCompact_Icc"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "euclideanEquality",
+       "kind": "compatibility",
+       "statement": "In ℝ^n the right side of (iii) minus the left is ‖a + b − c − e‖²; at the unit square both sides are 4."
+      },
+      {
+       "name": "l1FailsQuad",
+       "kind": "non-example",
+       "statement": "ℓ¹ on the unit square: 8 > 4 in (iii)."
+      },
+      {
+       "name": "limitNeedsBound",
+       "kind": "non-example",
+       "statement": "j·d₀ for d₀ ≠ 0 diverges along a free ultrafilter on ℕ."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.wirePseudometricClass",
+     "statement": "(b) C_ℚ(I) = wire pseudometrics of dual-test prices over ℚ on I. (c) For a field K, C_K(I) = wire pseudometrics of dual-test prices over K on I; C_K is a class. (vi) For every nonempty set S, C_ℚ(S) is the set of wire pseudometrics of dual-test prices over ℚ on S; so ℝ^k lies in C_ℚ iff (F_k). (vii) For every field K and nonempty S, C_K(S) is the set of wire pseudometrics of dual-test prices over K on S; ℝ^k lies in C_K iff there is a flat over K on ℝ^k; (vi) is the case K = ℚ.",
+     "hypotheses": [
+      "K a field",
+      "S a nonempty set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Transcendence/Schanuel/Cube/Geodesic.lean, Geometry, geometry, proper, stretch, addSite, family; no single declaration of (vi)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §1.2",
+      "roadmap:PlanarPricesInPositiveCharacteristic §4.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 2.1",
+      "mathlib:IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ArithmeticTensor.mem_wirePseudometricClass_iff",
+       "role": "characterisation",
+       "statement": "(vii): members on any set are exactly wire pseudometrics of dual-test prices on that set."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constantMap",
+       "kind": "degenerate",
+       "statement": "Pull-back along a constant map is the zero price; 0 ∈ C_K(I)."
+      },
+      {
+       "name": "planeCharZero",
+       "kind": "compatibility",
+       "statement": "For char K = 0, ArithmeticTensorPricesPartII §8.4(d) and (vii) put ℝ² in C_K."
+      },
+      {
+       "name": "retractionBound",
+       "kind": "computation",
+       "statement": "S = ℝ, a = 0, t = {0,1}: ρ(2) = 1, ρ(−1) = 0, distance 1 ≤ D(2,−1) = 6."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.lineClass",
+     "statement": "(viii) A class excludes the 1-cube iff all its members vanish, and the 2-cube iff all members satisfy the four-point condition. (ix) The pull-backs |φ(x) − φ(y)| of the distance of ℝ form a class, which excludes the k-cube exactly when k ≥ 2. (x) Given a flat over K on ℝ^j, the pull-backs of the Euclidean distance of ℝ^j form a class contained in C_K, which excludes the k-cube exactly when k > j.",
+     "hypotheses": [
+      "K a field and j ≥ 0 in (x)",
+      "a flat over K on ℝ^j in (x)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Transcendence/Tensor/WireGeometry/Defs.lean, Family (the structure the instances satisfy); the instances are written in this roadmap"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:ArithmeticTensorPricesPartII §6.1",
+      "roadmap:ArithmeticTensorPricesPartII §6.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §1.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ArithmeticTensor.lineClass_crossing",
+       "role": "law",
+       "statement": "Every pseudometric with the four-point condition satisfies the crossing inequality of ArithmeticTensorPricesPartII §6.1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "fourReals",
+       "kind": "computation",
+       "statement": "For 0, 1, 3, 7 the pair sums are 5, 9, 9: the two largest are equal."
+      },
+      {
+       "name": "q2NotOnLine",
+       "kind": "non-example",
+       "statement": "Q_2 has pair sums 2, 2, 2√2 ≈ 2.828: the largest is attained once, so Q_2 is not a line metric."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "a cube forces a flat",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.IsDominated.exact",
+     "statement": "For a member q of C on a real inner product space E: q is dominated if q ≤ ‖x − y‖; v is exact if q(x, x + t v) = ‖t v‖ for all x, t; v is hit if 2t‖v‖ ≤ q(−t v, t v) for t ≥ 0. (a) If q is dominated, 0 is exact, multiples and sums of exact vectors are exact, and every hit vector is exact. (b) If members q_j → q pointwise along a filter ≠ ⊥, M_j → ∞, ε_j → 0, eventually 2M_j‖v‖ ≤ q_j(−M_j v, M_j v) + ε_j and for each x eventually q_j(±M_j v, x) ≤ ‖±M_j v − x‖ + ε_j, then v is hit for q. (c) A dominated member on ℝ^k for which every e_i is exact is the Euclidean distance.",
+     "hypotheses": [
+      "q a member of a class C on E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Fill.lean, Contract, Exact, AxisHit, Contract.add, Contract.exact, axis_limit, Contract.fill"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ArithmeticTensor.IsDominated.exactSubspace",
+       "role": "structure",
+       "statement": "The exact vectors of a dominated member form a linear subspace on which q is the norm."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zeroMember",
+       "kind": "degenerate",
+       "statement": "The zero member: only 0 is exact or hit."
+      },
+      {
+       "name": "lineOnPlane",
+       "kind": "computation",
+       "statement": "q = |x₁ − y₁| on ℝ²: exact vectors are ℝe₁; e₂ not hit."
+      },
+      {
+       "name": "linfty",
+       "kind": "non-example",
+       "statement": "ℓ∞ on ℝ²: e₁, e₂ exact, e₁ + e₂ not (|t| < √2|t|); ℓ∞ fails CN, so it lies in no class."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_dominated_extension",
+     "statement": "(d) For S nonempty finite, d ∈ C(S) and f : S → ℝ^k injective with d(a,b) ≤ ‖f a − f b‖, some dominated member q on ℝ^k has q(f a, f b) = d(a, b).",
+     "hypotheses": [
+      "S nonempty and finite",
+      "f injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Cube.lean, complete"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:Ultrafilter",
+      "mathlib:Ultrafilter.of"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "clamp",
+       "kind": "computation",
+       "statement": "S = {a,b}, d = 1, f(a) = 0, f(b) = 2 in ℝ: q = |c(x) − c(y)| with c the clamp onto [0,1]."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.liesIn_of_cube_mem",
+     "statement": "(e) If the distance of Q_k is a member of C then ℝ^k lies in C; so C excludes the k-cube iff ℝ^k does not lie in C; C_K excludes it iff there is no flat over K on ℝ^k, C_ℚ iff (F_k) fails; equivalently a member with the distances of a cube of positive side forces every finite subset of ℝ^k to be a member (the k-dimensional form of ArithmeticTensorPricesPartII §6.2(a)). (f) If C excludes the k-cube, some η > 0 has: no member d on Q_k satisfies |d(s,t)² − |s Δ t|| ≤ η for all s, t. (g) Every class with a nonzero member contains the line class.",
+     "hypotheses": [
+      "k ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Cube.lean, corner, corner_neg, corner_sq, cube; HeckeWeil/Flats/Euc/Gain.lean, exclusion"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.ArithmeticTensor.exists_cube_separation",
+       "role": "uniformity",
+       "statement": "(f): a uniform η > 0 separating members on Q_k from the cube."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dimZero",
+       "kind": "degenerate",
+       "statement": "k = 0: Q_0 and ℝ^0 are points."
+      },
+      {
+       "name": "dimTwo",
+       "kind": "compatibility",
+       "statement": "At k = 2 ArithmeticTensorPricesPartII §6.2(a) needs only a violation of the four-point condition."
+      },
+      {
+       "name": "separationNeedsExclusion",
+       "kind": "non-example",
+       "statement": "In the Euclidean class of ℝ^k the corners realise d² = |s Δ t| exactly."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "parallel flats",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.IsStrip.cross_dist_sq",
+     "statement": "A strip of a member d of C on S is f, g : ℝ^k → S isometric with d(f x, g x) ≤ 1. (a) d(f(x+z), g(y+z)) = d(f x, g y). (b) Some o minimises y ↦ d(f 0, g y), and for every such o, with D = d(f 0, g o), d(f x, g(o + y))² = D² + ‖x − y‖².",
+     "hypotheses": [
+      "(f, g) a strip of a member of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Parallel.lean, Strip, priced_between, drift_eq, closest, separation, cross"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "gap:flat-strip-two-flats",
+      "mathlib:ProperSpace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "parallelLines",
+       "kind": "computation",
+       "statement": "f(x) = (x,0), g(y) = (y + 0.3, 0.8) in ℝ²: o = −0.3, D = 0.8, cross distance² = 0.64 + (x−y)²."
+      },
+      {
+       "name": "unboundedWidth",
+       "kind": "non-example",
+       "statement": "f(x) = (x,0), g(x) = (0,x): d(f z, g z) = √2|z| ≠ 0."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.IsStrip.exists_axis_lamp",
+     "statement": "(c) If C excludes the (k+1)-cube, then D = 0 and some o has d(f 0, g y) = ‖o − y‖; if moreover k ≥ 1, for every real l some axis a has d(f 0, g 0) + k l ≤ k d(f 0, g(lamp_l a)).",
+     "hypotheses": [
+      "C excludes the (k+1)-cube",
+      "k ≥ 1 for the axis clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Parallel.lean, meet, displacement, lamp, Strip.lit"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equalityDimOne",
+       "kind": "computation",
+       "statement": "k = 1, o = 1/2, axis (−1,1): equality for l ≥ −1/2."
+      },
+      {
+       "name": "exclusionNeeded",
+       "kind": "non-example",
+       "statement": "The parallel lines at height 0.8 have D > 0 in a class that does not exclude Q_2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "translation energies and the gain",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.IsSquareFunction.shiftEnergy_add_le",
+     "statement": "On a finite abelian group G with x + x = 0: shift_D(a) = 𝔼_x D(x, x+a); square functions are symmetric, vanish on the diagonal and satisfy the quadrilateral inequality; scatter(f) = 𝔼|f − 𝔼 f|. (a) shift_D(a + b) ≤ shift_D(a) + shift_D(b), and over finite families; (g(x) − g(y))² and d² for members d are square functions. (b) 𝔼_x|f(x) − f(x+a)| ≤ e for all a gives scatter(f) ≤ e; N functions of scatter ≤ e have a common x within N e of their means; scatter is translation invariant.",
+     "hypotheses": [
+      "G a finite abelian group of exponent 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Translation.lean, Square, shift, Square.subadd, Square.grid, scatter, scatter_le, find_near, scatter_shift"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "gap:averaged-quadrilateral-inequality",
+      "mathlib:Finset.expect",
+      "mathlib:Finset.exists_le_of_expect_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cyclicNonExample",
+       "kind": "non-example",
+       "statement": "ℤ/8 with the eighth roots of unity: shift(2) = 2 > 2·0.585786; the averaged form 2 ≤ 2.343146 holds."
+      },
+      {
+       "name": "square",
+       "kind": "computation",
+       "statement": "(ℤ/2)² with the unit square: shift = 1, 1, 2 with equality."
+      },
+      {
+       "name": "scatterHalf",
+       "kind": "computation",
+       "statement": "The indicator of half of G has scatter 1/2."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.IsConcentratedMember.sample_cube",
+     "statement": "A member is concentrated at e if scatter(x ↦ d(x, x+a)²) ≤ e for all a. (c) Then for a_1..a_k some x makes the pull-back d′ along s ↦ x + Σ_(i∈s) a_i satisfy |d′(s,t)² − shift_(d²)(Σ_(i∈sΔt) a_i)| ≤ 4^k e. (d) If shift_(d²)(a_i) ≤ w and k w − δ ≤ shift_(d²)(Σ a_i), δ ≥ 0, then |shift_(d²)(Σ_(i∈s) a_i) − |s| w| ≤ δ for all s.",
+     "hypotheses": [
+      "G of exponent 2",
+      "d a member of C on G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Gain.lean, Concentrated, sample_cube, near_max"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "invariant",
+       "kind": "degenerate",
+       "statement": "Translation-invariant members are concentrated at 0."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_hasGain",
+     "statement": "Gain_C(k, ρ, τ): for every G of exponent 2, member d on G, w > 0 with d concentrated at τ w and a_1..a_k with shift_(d²)(a_i) ≤ w, shift_(d²)(Σ a_i) ≤ ρ k w. (e) If k ≥ 1 and C excludes the k-cube, Gain_C(k, ρ, τ) holds with ρ = 1 − θ/(2k), τ = θ/(2·4^k) for 0 < θ < min(η, k), η of 2.3(f).",
+     "hypotheses": [
+      "k ≥ 1",
+      "C excludes the k-cube"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Gain.lean, Gain, gain"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:4.1",
+      "target:4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kOne",
+       "kind": "non-example",
+       "statement": "k = 1, G = ℤ/2, d(0,1) = 1: concentrated at 0, shift = 1 = w, so Gain fails for ρ < 1."
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "k = 2, η = 1/2, θ = 1/4: ρ = 0.9375, τ = 0.0078125."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "concentration on words",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.card_portSet_le",
+     "statement": "W(n,b) words of n symbols in (ℤ/2)^b, wt, H = Hamming distance of symbols, P(n,b,m) ports of weight ≤ m, A-smooth members d² ≤ (A²/n) H. (a) H is translation invariant, H(x, x+y) = wt(y); weight splits into p + q and into k parts of weight ≤ m; |P(n,b,m)| ≤ 2^(n + bm).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Word.lean, Symbol, Word, card, wt, H, H_offset, H_step, cut, partition, Ports, degree"
+     },
+     "prerequisites": [
+      "mathlib:hammingDist",
+      "mathlib:ZMod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ports",
+       "kind": "computation",
+       "statement": "|P(3,1,1)| = 4 ≤ 16; |W(3,1)| = 8."
+      },
+      {
+       "name": "symbols",
+       "kind": "non-example",
+       "statement": "In W(2,2), ((1,1),(0,0)) has weight 1 though two nonzero bits."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.meanDeviation_le_of_lipschitz",
+     "statement": "(b) If c ≥ 0 and g(x) − g(y) ≤ c H(x,y), then 𝔼_x (g(x) − g(x+a))² ≤ n c². (c) If e > 0, c ≥ 0, n c² ≤ e²/2 and f(x) − f(y) ≤ c H(x,y) + e/8, then scatter(f) ≤ e.",
+     "hypotheses": [
+      "c ≥ 0",
+      "e > 0 in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Scatter.lean, lip_step, concentration"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "attained",
+       "kind": "computation",
+       "statement": "n = b = 1, g = c x: equality c² = n c²."
+      },
+      {
+       "name": "varianceRoute",
+       "kind": "compatibility",
+       "statement": "Efron–Stein route: scatter ≤ e/√2 + e/8 ≈ 0.832 e."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.IsSmoothMember.concentrated",
+     "statement": "(d) For A > 0, n > 0 and an A-smooth member: d ≤ A and d(x,x+a)² − d(y,y+a)² ≤ (32A⁴/(e n)) H(x,y) + e/8. (e) For A, e > 0, all n > 0 with n e⁴ ≥ 2(32A⁴)², every b and every A-smooth member on W(n,b), d is concentrated at e.",
+     "hypotheses": [
+      "A > 0",
+      "n > 0",
+      "e > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Scatter.lean, Smooth, diameter, modulus, calm"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.2",
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "threshold",
+       "kind": "computation",
+       "statement": "A = e = 1: n ≥ 2048."
+      },
+      {
+       "name": "diameter",
+       "kind": "computation",
+       "statement": "A 1-smooth member on W(4,1) has d ≤ 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "meshes",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.IsClassMesh",
+     "statement": "A C-mesh with N ports and d routes: d involutions of {1..N}, connected, such that every member p of C on {1..N} with p(x, σ_i x) ≤ 1 has a port y with 𝔼_x p(y,x) ≤ 3.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Mesh.lean, Mesh"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePort",
+       "kind": "degenerate",
+       "statement": "N = 1, d = 0 is a mesh for every class."
+      },
+      {
+       "name": "hypercube",
+       "kind": "non-example",
+       "statement": "{0,1}^e with coordinate flips and the line-class member |wt x − wt y|: min mean distance 3.1791 > 3 at e = 64, 4.5047 at e = 128."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_small_mean",
+     "statement": "Let k ≥ 1, A > 0. (a) If ρ, τ > 0 and Gain_C(k, ρ, τ), then for all j ≥ 0, r ≥ 1 and all large n: every b, A-smooth d on W(n,b), m with n = r k^j m and x with wt x ≤ k^j m have shift_(d²)(x) ≤ ρ^j A²/r. (b) If C excludes the k-cube, some q ≥ 1 has: for all large n divisible by q, every b and every A-smooth d on W(n,b), some x has 𝔼_y d(x,y) ≤ 1.",
+     "hypotheses": [
+      "k ≥ 1",
+      "A > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Iterate.lean, stage, small_mean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.3",
+      "target:5.1",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "baseCase",
+       "kind": "computation",
+       "statement": "j = 0, r = 2, n = 8, m = 4, A = 1: shift ≤ 1/2."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_smooth_majorant",
+     "statement": "Let n ≥ 1. (c) If d² ≤ (A²/n) H + 1, some A-smooth member d′ has d ≤ d′ + 2. (d) If r ≥ 1, n ≤ r m and d(x, x+a) ≤ 1 for ports a ∈ P(n,b,m), every word is a sum of r ports and d² ≤ (r⁴/n) H + 1.",
+     "hypotheses": [
+      "n ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Polish.lean, loc, loc_sq, loc_one, polish, walk, prepay"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "placement",
+       "kind": "computation",
+       "statement": "n = 2, b = 1, A² = 2: ‖φ_1(00) − φ_1(11)‖² = 4 ≥ 3."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_classMesh",
+     "statement": "(e) If k ≥ 1 and C excludes the k-cube, for all r ≥ 1 and s₀ there are e ≥ s₀ and d with d^r ≤ 2^e and a C-mesh with 2^e ports and d routes; in particular for C_ℚ when there is no flat over ℚ on ℝ^k.",
+     "hypotheses": [
+      "k ≥ 1",
+      "C excludes the k-cube"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Mesh.lean, MeshAPI; HeckeWeil/Flats/Euc/MeshProof.lean, transport and the instance of MeshAPI"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.3",
+      "target:5.1",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponents",
+       "kind": "computation",
+       "statement": "r = 3, l = 6, n = 6m: d³ ≤ 2^(6n) = 2^e."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "the orientation frame",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_beacon",
+     "statement": "(a) Palettes (M ≥ L, ε > 0, finite t ∋ 0, lamps, ±M e_i), members on {1,2} × ℝ^k holding for them (caps with ε, links ≤ 1, saturation 2M ≤ d + ε), η-beacons. (ii) If k ≥ 1 and C excludes the (k+1)-cube, palettes with M_j → ∞, ε_j → 0 and eventually covering every point contain an η-beacon; hence for every L and η > 0 some palette is an η-beacon.",
+     "hypotheses": [
+      "k ≥ 1",
+      "C excludes the (k+1)-cube"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Beacon.lean, Palette, Palette.Holds, Beacon, beacon_limit, paint, beacon"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:3.2",
+      "mathlib:Ultrafilter"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "euclideanCopies",
+       "kind": "non-example",
+       "statement": "Two copies of ℝ^k at height 1 in ℝ^(k+1): 1 + kL ≤ k√(L²+1) + η fails for small η and large L; that class does not exclude the (k+1)-cube."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.OrientationFrame.sum_probe_le",
+     "statement": "(b) Frames of dimension k (M ≥ L ≥ 1, h, m ≥ 1, finite Σ with centre, diodes, antipodes, marks, positive rational caps dominating the marks with c(π⁺,π⁻) = 2M, splice ς > 0), fitting rows, pairs, chains, catalyst, credit = 2kM, probe, η-validity (edge, chain). (i) For every class, frame with c(o, δ_a) ≤ L, m ς ≤ 1 and 4m³ ≤ L, member and chain: Σ_i probe(r_i, s_i, a) ≤ m L + 3.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Frame.lean, Frame, Valid; HeckeWeil/Flats/Euc/Cycle.lean, Costs, Chain.probes, Costs.valid"
+     },
+     "prerequisites": [
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "onePair",
+       "kind": "computation",
+       "statement": "m = 1: probe ≤ 1 + L ≤ L + 3."
+      },
+      {
+       "name": "credit",
+       "kind": "characterisation",
+       "statement": "Fitting rows have catalyst ≤ credit."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.exists_valid_frame",
+     "statement": "(iii) If k ≥ 1 and C excludes the (k+1)-cube, for every η > 0 some frame of dimension k is η-valid for C; in particular for every dual-test price over ℚ on every set when there is no flat over ℚ on ℝ^(k+1).",
+     "hypotheses": [
+      "k ≥ 1",
+      "C excludes the (k+1)-cube",
+      "η > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Frame.lean, FrameAPI; HeckeWeil/Flats/Euc/Orientation.lean, the instance of FrameAPI"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.3",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "parameters",
+       "kind": "computation",
+       "statement": "k = 1, η = 1/2: m = 7, L = 1372, chain bound L + 3/7 ≤ L + η."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "soundness of paid certificates",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.price_joint_one",
+     "statement": "(c) For nonempty finite s ⊂ ℝ^k within R ≥ 0 of a point, w(s) ≤ 2kR; for every price P on ℝ^k at a tariff C and nonempty Y, the all-ones tensor on Y seen exactly at p and q has P-price (‖p − q‖ + c_C) ln|Y|.",
+     "hypotheses": [
+      "Y nonempty finite",
+      "s nonempty finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Barrier/Bit.lean, wire, wire_le, pi_one, width_ball; HeckeWeil/T/Width/Basic.lean, ball"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "roadmap:ArithmeticTensorProductFormula §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "widthEquality",
+       "kind": "computation",
+       "statement": "s = {0,1} within 1/2 of 1/2: w = 1 = 2·1·1/2."
+      },
+      {
+       "name": "onePointFlagOn",
+       "kind": "compatibility",
+       "statement": "p = q with flag on: (λ/2) ln|Y| = λ ln ‖1‖₂."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.HasPriceTrace.extend_layout",
+     "statement": "Pure functions; H-traces of cost a (finite Z, view U, T : Z → K with H(U,T) ≤ a ln 2, F pure for V × U, f = Σ_z T(z) F(·, z)). (b) If f has an H-trace of cost a on V and V sees at most what the view of a layout L sees through s : X → Y, some g has H(L, g) ≤ a ln 2 and g∘s = f; in particular over ℚ.",
+     "hypotheses": [
+      "H an exact price on ℝ^k over a field K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Barrier/Sound.lean, Trace, Trace.extend, Trace.realize"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §2.1",
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "roadmap:ArithmeticTensorProductFormula §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pureCostsNothing",
+       "kind": "degenerate",
+       "statement": "A pure f has a trace of cost 0."
+      },
+      {
+       "name": "coldTariff",
+       "kind": "compatibility",
+       "statement": "Every nonzero local matrix has operator norm 1 at the cold tariff over every field."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.HasPriceTrace.of_paid",
+     "statement": "(a) If f : X → ℚ is paid at a on V (ArithmeticTensorProductFormulaPartIV Layer 5), f has an H-trace of cost a on V for every exact price H on ℝ^k over ℚ; with (b), H(L, f) ≤ a ln 2 whenever f is paid at a on the view of a layout L.",
+     "hypotheses": [
+      "H an exact price on ℝ^k over ℚ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Paid.lean, Paid; HeckeWeil/Flats/Barrier/Sound.lean, Trace.mix, Trace.erase, Trace.sound, Trace.bound; HeckeWeil/T/Core/Direct.lean, pad"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "target:8.2",
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "roadmap:ArithmeticTensorProductFormula §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wire",
+       "kind": "computation",
+       "statement": "|Y| = 3, ‖p−q‖ = 1: paid bound 2 ln 2 ≈ 1.386 ≥ price ln 3 ≈ 1.099."
+      },
+      {
+       "name": "negativeCost",
+       "kind": "degenerate",
+       "statement": "Only 0 is paid at a negative cost, matching H(L, 0) = −∞."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "the two-place obstruction",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.price_returnRail_eq",
+     "statement": "For a price P on ℝ^k at a tariff C over a field K and tensors on the deck (product of atoms at the poles of the 2k tips, alphabet A with |A| = 2^n): (i) if c_C ≤ 1, a sum of two tensors of price ≤ b ln 2 has price ≤ (b + 4k + 2) ln 2; (ii) P(T) ≤ charge‖T‖_C + 2kn ln 2; (iii) if c_C = 0 and ι : ℚ → K is a ring map, P(ι∘ret) = 2kn ln 2.",
+     "hypotheses": [
+      "|A| = 2^n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/TripSpec.lean, pole, railView, returnRail; HeckeWeil/Flats/Barrier/Rail.lean, deck, arena, pad, join, upper, rail"
+     },
+     "prerequisites": [
+      "target:8.1",
+      "roadmap:ArithmeticTensorProductFormula §2.1",
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §4.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "railPaid",
+       "kind": "compatibility",
+       "statement": "ret is paid at 2kn and (iii) gives exactly 2kn ln 2."
+      },
+      {
+       "name": "kZero",
+       "kind": "degenerate",
+       "statement": "k = 0: one word, ret = 1, price 0."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.price_le_of_integral_of_thermal",
+     "statement": "(iv) For P compatible with an exact H over ℚ at v and |T_x|_v ≤ 2^w: P(ι_v∘T) ≤ H(T) + t w ln 2 at finite v; ≤ H(T) + t(w + d) ln 2 at the infinite place when |X| = 2^(2d); ≤ H(T) at finite v for integer T. (v) With a thermal family D for (H, φ, t): if T is integral and every compatible price at the infinite place has P(ι∘T) ≤ b ln 2 then H(T) ≤ b ln 2; at every place some price is compatible. (vi) The same over every number field K, with all infinite places; (iv), (v) are its case K = ℚ.",
+     "hypotheses": [
+      "t > 0",
+      "D a thermal family for (H, φ, t)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Barrier/Adeled.lean, cost, mass, mass_fin, mass_inf, integral_fin, exists_good, integral_inf; HeckeWeil/T/Cloud/Support.lean, support_ae"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormulaPartIII 1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 1.3",
+      "mathlib:MeasureTheory.Measure.support",
+      "mathlib:MeasureTheory.Measure.support_mem_ae_of_regular",
+      "mathlib:MeasureTheory.Measure.Regular",
+      "mathlib:HasSum"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "placeTwo",
+       "kind": "computation",
+       "statement": "T = (3,4): ‖T‖₂ = 1 at the place 2, no correction."
+      },
+      {
+       "name": "infinitePlace",
+       "kind": "computation",
+       "statement": "|X| = 4, entries ≤ 1: correction t ln 2, ‖1‖ = 2."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.no_cheap_return_rail",
+     "statement": "Let k, n, z, m ∈ ℕ, a ∈ ℝ, 0 < t ≤ 1, |A| = 2^n, H exact on ℝ^k over ℚ, φ coefficient fields at the places of ℚ, D a thermal family for (H, φ, t). If a + t(m + kn) ≤ 2kn − 3(4k+2) and 3(4k+2) ≤ t(z − kn), no rational f on {tips} → A has Near_z(ret(x), f(x)), |f(x)| ≤ 2^m for all x and is paid at a on the rail view.",
+     "hypotheses": [
+      "0 < t ≤ 1",
+      "the two numerical hypotheses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Barrier/Obstruction.lean, obstruction"
+     },
+     "prerequisites": [
+      "target:8.3",
+      "target:9.1",
+      "target:9.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 5",
+      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "satisfiable",
+       "kind": "computation",
+       "statement": "k = 1, n = 100, t = 1: b = 182, z = 118, m = 0, a ≤ 82."
+      },
+      {
+       "name": "railExcluded",
+       "kind": "non-example",
+       "statement": "f = ret paid at 2kn violates the first hypothesis."
+      },
+      {
+       "name": "kZero",
+       "kind": "degenerate",
+       "statement": "k = 0: z ≥ 6, a < 0, and no f exists."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "the barrier",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.no_trip_of_flat",
+     "statement": "For every scale c of dimension k (ArithmeticTensorProductFormulaPartIV Layer 1), given a flat over ℚ on ℝ^k, there is no trip at c (ArithmeticTensorProductFormulaPartIV Layer 7); hence given (F_k), no trip at all large scales of dimension k; for k ≥ 2 this is the barrier class of ArithmeticTensorProductFormulaPartIV Layer 8, whose hypothesis k ≥ 2 is not used.",
+     "hypotheses": [
+      "(F_k)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Barrier.lean, loc, save, acc, no_trip, the instance of BarrierAPI; HeckeWeil/Flats/Goal.lean, BarrierAPI; HeckeWeil/Flats/TripSpec.lean, Trip"
+     },
+     "prerequisites": [
+      "target:9.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 7.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII 14.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 7",
+      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "threshold",
+       "kind": "computation",
+       "statement": "S = 11: 1000 S + 2 = 11002 ≤ 14641 = S⁴."
+      },
+      {
+       "name": "firstCondition",
+       "kind": "computation",
+       "statement": "r = 2^R ≥ 10^36 k ≥ 13k + 7."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§3.1",
+    "§3.2",
+    "§4.1"
+   ],
+   "what": "Gaussian width, tariffs, layouts, prices and exact prices, views and expansions, constant scores and reindexing"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartII",
+   "sections": [
+    "4.5"
+   ],
+   "what": "the CN inequality for classes, 4.5(f)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIII",
+   "sections": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "2.1",
+    "3.3",
+    "7.2",
+    "14.1"
+   ],
+   "what": "coefficient fields, compatible prices, thermal families, flats, Fold, anchors from flats, thermal families from an anchor"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIV",
+   "sections": [
+    "Layer 1",
+    "Layer 2",
+    "Layer 5",
+    "Layer 7",
+    "Layer 8"
+   ],
+   "what": "scales and largeness, closeness, paid certificates, rail view, return rail and trips, the barrier class (statement); tips and poles of its Conventions"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§6.1",
+    "§6.2",
+    "§8.4"
+   ],
+   "what": "wire laws, classes of pseudometrics and the extension theorem, dual-test prices"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§1.2",
+    "§4.2"
+   ],
+   "what": "pull-backs of dual-test prices; the class C_K and the passage to all sites"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§2.1",
+    "§5.1",
+    "§5.2"
+   ],
+   "what": "CN, quadrilateral and Busemann inequalities, flat rectangles and strips; two added sections (gaps)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVI",
+   "what": "Layer 1, 1.3(b),(vi), 2.3(e), 6.1 and 6.4(e) for C_ℚ"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVII",
+   "what": "Layer 1, 1.3(vi), Layer 2, 2.3(e), 6.1 and 6.4(e)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVIII",
+   "what": "1.3(b),(vi), 2.3(e), Layer 7, 7.2(b), 7.3(iii) for C_ℚ"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIX",
+   "what": "6.4(e), 7.3(iii) and 10.1"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "averaged-quadrilateral-inequality",
+   "title": "The averaged quadrilateral inequality on a finite abelian group",
+   "neededBy": [
+    "4.1"
+   ],
+   "detail": "Let G be a finite abelian group and D : G × G → ℝ symmetric, zero on the diagonal, with D(w,y) + D(x,z) ≤ D(w,x) + D(x,y) + D(y,z) + D(z,w) for all w, x, y, z (for instance D(x,y) = d(ψx, ψy)² for ψ : G → a CAT(0) pseudometric space, by §1.3). Then E(a) = |G|^(−1) Σ_x D(x, x+a) satisfies E(a+b) + E(b−a) ≤ 2E(a) + 2E(b); at exponent 2 this is E(a+b) ≤ E(a) + E(b). Route: the quadrilateral inequality at x, x+a, x+a+b, x+b (diagonals of displacements a+b and b−a), summed over x. Check: ℤ/8 with the eighth roots of unity: E(2) = 2 > 2E(1) ≈ 1.171573, while E(2) + E(0) = 2 ≤ 4E(1) ≈ 2.343146.",
+   "needs": "CATZeroSpaces states the quadrilateral inequality for quadruples but not its average over translations in a finite abelian group.",
+   "supplier": "CATZeroSpaces",
+   "section": "Layer 1: three definitions of CAT(0)"
+  },
+  {
+   "slug": "flat-strip-two-flats",
+   "title": "The flat strip for two flats",
+   "neededBy": [
+    "3.1"
+   ],
+   "detail": "Let E be a finite-dimensional real inner product space, X a pseudometric space and f, g : E → X isometric embeddings with sup d(f x, g x) = B < ∞, such that (H1) d(f((1−t)x + t x′), g((1−t)y + t y′)) ≤ (1−t) d(f x, g y) + t d(f x′, g y′), (H2) d(f x, g((1−t)y + t y′))² ≤ (1−t) d(f x, g y)² + t d(f x, g y′)² − t(1−t)‖y − y′‖², and (H3) the quadrilateral inequality of §1.3 hold at points of f(E) ∪ g(E). Then d(f(x+z), g(y+z)) = d(f x, g y); some o minimises y ↦ d(f 0, g y), and for every such o, with D = d(f 0, g o), d(f x, g(o+y))² = D² + ‖x − y‖². In a CAT(0) pseudometric space (H1)–(H3) hold (images of segments are geodesic segments: §2.1, TauCeti.IsGeodesicSegment.dist_sq_le, §1.3); for dim E = 1 this is §5.2. Route: invariance by (H1) against far translates (t → 0, error t(B + ‖x−y‖)); a nearest o on the closed ball of radius 2B (compact); the lower bound by (H2) along g((1−t)o + t a) and minimality, divided by t; equality by (H3) at f x, g(o+y), f y, g(o+x). Check: f(x) = (x,0), g(y) = (y + 0.3, 0.8) in ℝ² give o = −0.3, D = 0.8.",
+   "needs": "CATZeroSpaces §5.2 treats two geodesic lines in a CAT(0) metric space, not two isometric flats under hypotheses read only along the charts.",
+   "supplier": "CATZeroSpaces",
+   "section": "Layer 5: flatness"
+  }
+ ]
+}
