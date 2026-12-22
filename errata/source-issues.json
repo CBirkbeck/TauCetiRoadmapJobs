@@ -255653,10 +255653,42 @@
    "reported": "2026-12-22",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40568#issuecomment-7949754961"
+  },
+  {
+   "kind": "misprint",
+   "source": "EN18",
+   "locator": "Remark 3.4, printed p. 12",
+   "says": "the base-point variable of a component has degree twice its rotation number",
+   "should": "minus twice, as in its own §3.1",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "SymplecticContactAndFloerTopologyDictionary",
+   "job": "REV-DESIGN-SymplecticContactAndFloerTopologyDictionary~11",
+   "board_pr": 41651,
+   "head": "910e8bc",
+   "reported": "2026-12-22",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41651#issuecomment-7950748022"
+  },
+  {
+   "kind": "misprint",
+   "source": "KMOS07",
+   "locator": "Definition 4.6 and the display before it, §4.5",
+   "says": "the moduli space of trajectories from a to b is the stable manifold of a meeting the unstable manifold of a (then of b)",
+   "should": "the unstable manifold of a meeting the stable manifold of b, as its next paragraph uses",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "SymplecticContactAndFloerTopologyDictionary",
+   "job": "REV-DESIGN-SymplecticContactAndFloerTopologyDictionary~11",
+   "board_pr": 41651,
+   "head": "910e8bc",
+   "reported": "2026-12-22",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41651#issuecomment-7950748022"
   }
  ],
- "scanned_to": "2026-12-22T11:53:06Z",
- "updated": "2026-12-22T11:58:44Z",
+ "scanned_to": "2026-12-22T12:24:42Z",
+ "updated": "2026-12-22T12:27:53Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
