@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~10",
+  "head": "d367250fc2369da0dc939d60ed82872a57a21603",
+  "pr": 7719,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 37 changed lines since c3f1592. Checked: the added sections 8.6 and 8.7 in full with computed instances, their two citations of SpectralPointsOfPlacedTensors at its open head, the locators in ACT (pp. 5-7, 28) and OAI26lib, the five Mathlib lemmas at the pin, the previous findings, the pull request text; of the seeded sample 8.6 in full and 8.3, 8.4 against ACT, the rest being untouched text. Dependency check: one real upward edge, a roadmap on main citing a roadmap not on main, which 8.6 extends (R01). Section check 0 findings; Suggested.lean elaborates with sorry as the only warning; the outside-folder hit on the pull request's own new roadmap set aside.",
+  "text": "7cca70c19a9357d4",
+  "supplier_gaps": "add"
+ }
+}
