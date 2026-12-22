@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousFeasibilityOfPricesPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 9.9 'Simultaneous feasibility' (p. 238) in Section 9.2 (from p. 237); Section 9.3 (pp. 242-260) with Definitions 9.17 (p. 242), 9.18 (p. 243), 9.23 (p. 248), 9.25 (p. 249) and 9.26 (p. 257); the hypothesis 'A score bound for several demands on one input' (p. 241); Theorem 8.40 'Successive tests' (p. 196)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T11:06:44Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 196, 237, 238, 241, 242, 243, 248, 249, 257 and 259). Cited by printed number and page only, never by lines of build/main.tex, which the filing used. The same work is keyed OAI26TSF in other packages of the board."
+cited_for = ["17", "18"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/Inv: Theorem.lean (Palette.inventory), Lock.lean (Bank.seal), Lock/ (Plenty, Geometry, State, Score, Peel, Ready, Mint, Round, Layer, Tower, Seal, ClaimBatch), Quote/ (Masking, Mapped, Aligned, Pre, Smooth, Window, Heat), Route/ (Cargo, Route, Deficit, Grow, Schedule), Execute/ (File, Represents, Split, Piece, Resets, Batch, Deck, Proceeds, Target, Rebate, Hold, Move, Equity, Stock, Checkpoint, Run, Close, Face, Redeem); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Inv/Theorem.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Inv/Theorem.lean"
+fetched_at = "2026-12-22T11:07:18Z"
+sha256 = "68bf703affa09914e67ad59004e7b30c95d611507d2042990d981979aff30f88"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/Inv/Theorem.lean (Palette.inventory). Inv/Lock.lean, Inv/Lock/Score.lean, Inv/Lock/Seal.lean, Inv/Lock/State.lean, Inv/Quote/Smooth.lean, Inv/Route/Schedule.lean and Inv/Execute/Close.lean were read at the same commit through the sources service to check the filed locators. Consulted as text, not built. The same library is keyed OAI26lib in other packages of the board."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
