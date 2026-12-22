@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~176",
+  "head": "56573881508a8f9eac77a08054cd9d39dfe6ac5a",
+  "pr": 8015,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 36 changed lines since d6212b7. Checked the one added section, 2.26 (universe invariance of sheaf cohomology), against Mathlib and Tau Ceti at the pins (neither compares Sheaf.H across coefficient universes), against its consumer DivisorClassesOnSurfacesOverFiniteFields 10.2, and against the supplier-addition rules (the gate run under the consumer's name accepts the addition). A Lean statement of it on the small etale site elaborates once an IsGrothendieckAbelian.{u+1} instance is supplied. Dependency check: 0 problems. Section check: 0 findings. The seeded sample lies wholly in untouched text and was not re-checked. One P2: the hypothesis does not put the site's morphism sets in universe u, so the route's refinement to u-indexed coverings fails (explicit two-object site). Three small corrections: the pullback comparison isomorphism is not stated; the second Check cannot fail; three other open pull requests also add a 2.26. One format note: the Needs line omits three library inputs.",
+  "text": "39526701babf412b",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: The collision is real.",
+    "where": "renumbering by whichever pull request adding §2.26 merges second",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~176"
+   }
+  ]
+ }
+}
