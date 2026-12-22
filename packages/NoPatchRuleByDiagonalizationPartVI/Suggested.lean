@@ -15,9 +15,10 @@ Stated here:
 
 * the step from the crossing rule to the patch rule in the dyadic reading, with `M = 12000 K + 3`
   and at most `2 ^ w + 2 (M w + 1) ≤ 2 ^ (2 w)` pieces (README 5.4(b),
-  `crossingRule_imp_patchRule`); its form for legs that are any distinct darts and all `L, H`
-  (README 5.4(c), `crossingRule_imp_patchRule_darts`); and its form for the two-error crossing
-  rule of ArithmeticTensorPrices §5.1 (README 5.4(d), `twoErrorCrossingRule_imp_patchRule`);
+  `crossingRule_imp_patchRule`); and its form for legs that are any distinct darts and all `L, H`
+  (README 5.4(c), `crossingRule_imp_patchRule_darts`). Its form for the two-error crossing rule of
+  ArithmeticTensorPrices §5.1 (README 5.4(d)) is the composition of README 1.1(a) and 5.4(b), and
+  is not stated again;
 * the comparison of the crossing rule on labels with the rule of ArithmeticTensorPrices §5.1
   (README 1.1(a), `crossingRule_iff_twoErrorCrossingRule`);
 * straightening: under the crossing rule, every small polygon has an approximation by at most
@@ -137,7 +138,10 @@ def SquareTerm.contract {w : ℕ} (τ : SquareTerm w) (x₁ x₂ x₃ x₄ : Wor
 integers `A ≥ 0` and `D ≥ 1` there is an integer `C` such that for all large `w` the crossing
 tensor `X_w`, with coordinate `[x₁ = x₃ ∧ x₂ = x₄]`, is `(A w)`-close to a sum of at most
 `2 ^ ⌊w / D⌋` terms `2 ^ e τ` of height `C` at width `w`: `τ` a square term of load at most `w`
-whose tables are bounded by `2 ^ (C w)` in absolute value, and `|e| ≤ C w`. -/
+whose tables are bounded by `2 ^ (C w)` in absolute value, and `|e| ≤ C w`.
+ArithmeticTensorPricesPartII states the same rule on coordinate tensors under the name
+CrossingRule of its own namespace; in this file that name is the rule on labels of README 1.1,
+equivalent to this one by README 1.1(a). -/
 def TwoErrorCrossingRule : Prop :=
   ∀ A D : ℕ, 1 ≤ D → ∃ C : ℤ, ∀ᶠ w in atTop,
     ∃ (r : ℕ) (τ : Fin r → SquareTerm w) (e : Fin r → ℤ), r ≤ 2 ^ (w / D) ∧
@@ -155,7 +159,7 @@ crossing rule of ArithmeticTensorPrices §5.1 holds. -/
 theorem crossingRule_iff_twoErrorCrossingRule : CrossingRule ↔ TwoErrorCrossingRule := by
   sorry
 
-/-! ## Layer 2: Port maps, local rules, pieces and thin tables -/
+/-! ## Layer 2: Networks, decoders and decodable tables -/
 
 /-- A port map on `V` (NoPatchRuleByDiagonalization §2.1, restated): an involution of the darts
 `V × {0, 1, 2, 3}`; a dart it fixes is a stub. -/
@@ -274,14 +278,14 @@ def IsThin {w s : ℕ} (τ : BoundaryValue w s → ℤ) (d : ℕ) : Prop :=
         ∃ P : Piece s, P.exponent = e ∧ (∀ v, (P.rule v).Small (3 * d + 2 * w)) ∧
           ∀ x, P.value x.toSignals = ∑ i, g i * M x i
 
-/-! ## Layer 3: Non-crossing relations -/
+/-! ## Layer 3: Signed representatives and interval trees -/
 
 /-- A relation `χ` on `ℕ`, its pairs read as chords, is non-crossing (README 3.2) when no
 `a < i < b < j` has `χ a b` and `χ i j`. -/
 def Noncrossing (χ : ℕ → ℕ → Prop) : Prop :=
   ∀ a i b j : ℕ, a < i → i < b → b < j → χ a b → ¬ χ i j
 
-/-! ## Layer 4: Polygons -/
+/-! ## Layer 4: Webs, polygons and uncrossing -/
 
 /-- A mixing on a type (README 4.1): for every set `S` of sites a map `mix_S` with
 `mix_S(mix_S(x, y), mix_S(y, x)) = x`. -/
@@ -431,7 +435,9 @@ def ExpandsByPieces (K M L H w : ℕ) {V : Type} [Fintype V] (G : PortMap V)
 `w`, every patch with at most `K` vertices, rules small at width `w` and `s ≥ 1` distinct stubs as
 legs has partition function `Σ_j 2 ^ (e_j) Z_j` in `ℝ` at every value of the legs, over at most
 `2 ^ w + 2 (M w + 1) ≤ 2 ^ (2 w)` pieces meeting the bounds `(K, M, L, H, w)`: the patch rule of
-NoPatchRuleByDiagonalization §3.2 in the dyadic reading, with this `M`. -/
+NoPatchRuleByDiagonalization §3.2 in the dyadic reading, with this `M`. It is the case of
+`crossingRule_imp_patchRule_darts` for legs that are stubs and `L, H > 2 M`, kept as the form the
+patch rule asks for. -/
 theorem crossingRule_imp_patchRule (hCR : CrossingRule) (K L H : ℕ)
     (hL : 2 * (12000 * K + 3) < L) (hH : 2 * (12000 * K + 3) < H) :
     ∀ᶠ w in atTop, ∀ (V : Type) [Fintype V], Fintype.card V ≤ K →
@@ -450,18 +456,6 @@ theorem crossingRule_imp_patchRule_darts (hCR : CrossingRule) (K L H : ℕ) :
     ∀ᶠ w in atTop, ∀ (V : Type) [Fintype V], Fintype.card V ≤ K →
       ∀ (G : PortMap V) (ρ : V → LocalRule), (∀ v, (ρ v).Small w) →
         ∀ (s : ℕ), 0 < s → ∀ leg : Fin s → V × Fin 4, Function.Injective leg →
-          ExpandsByPieces K (12000 * K + 3) L H w G ρ leg := by
-  sorry
-
-/-- **The form of ArithmeticTensorPrices** (README 5.4(d)). The two-error crossing rule of
-ArithmeticTensorPrices §5.1 implies the patch rule in the dyadic reading, with `M = 12000 K + 3`
-and the count of README 5.4(b). -/
-theorem twoErrorCrossingRule_imp_patchRule (hCR : TwoErrorCrossingRule) (K L H : ℕ)
-    (hL : 2 * (12000 * K + 3) < L) (hH : 2 * (12000 * K + 3) < H) :
-    ∀ᶠ w in atTop, ∀ (V : Type) [Fintype V], Fintype.card V ≤ K →
-      ∀ (G : PortMap V) (ρ : V → LocalRule), (∀ v, (ρ v).Small w) →
-        ∀ (s : ℕ), 0 < s → ∀ leg : Fin s → V × Fin 4, Function.Injective leg →
-          (∀ i, G.partner (leg i) = leg i) →
           ExpandsByPieces K (12000 * K + 3) L H w G ρ leg := by
   sorry
 

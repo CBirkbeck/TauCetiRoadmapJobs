@@ -1,4 +1,4 @@
-### 6.5 A triangle on every pair that crosses no member of a non-crossing set
+### 6.6 A triangle on every pair that crosses no member of a non-crossing set
 
 *Needs:* 6.1.
 

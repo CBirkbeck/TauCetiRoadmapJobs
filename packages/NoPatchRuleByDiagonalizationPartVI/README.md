@@ -23,7 +23,7 @@ Below, Layer 1 reads the crossing rule on labels; Layer 2 builds networks, graft
 - **Words and labels.** ArithmeticTensorPrices §5.1 indexes the crossing tensor X_w and the tables of square terms by words in {0, 1}^n; here they are indexed by n-labels, a label being identified with the word of its binary digits, the digit of 2^j at coordinate j. Witness: the 2-label 2 is the word (0, 1).
 - **Notation.** [P] is 1 if P holds and 0 otherwise; #X is the number of elements of X; ⌊w/D⌋ is the integer quotient; "for all large w" means for all w beyond some w₀ (Mathlib `Filter.atTop`); ++ concatenates lists, (k) is the list with the single entry k, and |l| is the length of a list.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, and D is its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. Every statement below with a locator is proved there by the declarations named, and its route is written here in full from Mathlib, the cited sections and earlier sections ("Route detail: in full"). The library is machine-written and unrefereed; it is read as text and cited by file and declaration. A statement without a locator is written here.
-- **Formal statements.** `Suggested.lean` states, against the pinned Mathlib and in the namespace of this roadmap, the headline theorems: the step from the crossing rule to the patch rule in its three forms (5.4(b), (c) and (d)), the comparison of the crossing rule with that of ArithmeticTensorPrices (1.1(a)), straightening (5.2(c)) and the decoder of a small polygon without fat crossings in the form of thinness (4.2(b) with 2.4(e)). Each section below names its declarations in a sentence "Lean: …". A roadmap file imports no other, so the objects of NoPatchRuleByDiagonalization §§2.1 and 3.2 that these statements use (`PortMap`, `PortMap.Connected`, `PortMap.IsFlow`, `wedge`, `area`, `totalArea`, `PortMap.IsDisk`, `LocalRule`, `LocalRule.Small`, `PortMap.partitionFunction`, `Piece` and `Piece.value`) and the P-closeness, words, square terms and two-error crossing rule of ArithmeticTensorPrices §§3.1 and 5.1 (`IsPClose`, `Word`, `SquareTerm`, `SquareTerm.contract` and `TwoErrorCrossingRule`) are restated there as those sections define them. Boundary values are `BoundaryValue`, read in (ℕ²)^s by `BoundaryValue.toSignals`, and d-labels are `Label`. Networks, decoders, signed families, interval trees, tags, quads, spots, children, the calculus of closeness, clipping and masks are not stated there: no headline needs them.
+- **Formal statements.** `Suggested.lean` states, against the pinned Mathlib and in the namespace of this roadmap, the headline theorems: the step from the crossing rule to the patch rule in two of its three forms (5.4(b) and (c); its form (d) is the composition of 1.1(a) and 5.4(b)), the comparison of the crossing rule with that of ArithmeticTensorPrices (1.1(a)), straightening (5.2(c)) and the decoder of a small polygon without fat crossings in the form of thinness (4.2(b) with 2.4(e)). Each section below names its declarations in a sentence "Lean: …". A roadmap file imports no other, so the objects of NoPatchRuleByDiagonalization §§2.1 and 3.2 that these statements use (`PortMap`, `PortMap.Connected`, `PortMap.IsFlow`, `wedge`, `area`, `totalArea`, `PortMap.IsDisk`, `LocalRule`, `LocalRule.Small`, `PortMap.partitionFunction`, `Piece` and `Piece.value`) and the P-closeness, words, square terms and two-error crossing rule of ArithmeticTensorPrices §§3.1 and 5.1 (`IsPClose`, `Word`, `SquareTerm`, `SquareTerm.contract` and `TwoErrorCrossingRule`) are restated there as those sections define them. Boundary values are `BoundaryValue`, read in (ℕ²)^s by `BoundaryValue.toSignals`, and d-labels are `Label`. Networks, decoders, signed families, interval trees, tags, quads, spots, children, the calculus of closeness, clipping and masks are not stated there: no headline needs them.
 
 ## Layer 1: The crossing rule on labels
 
@@ -126,7 +126,7 @@ Comparison. For a connected port map G on a finite set and a nonempty list l of 
 
 Locator: OAI26lib, D/PatchNetwork.lean (Network, Legal, eval, Good, Joint, Joint.graft, Joint.good, Joint.small, Joint.eval_graft, rename, good_rename, eval_rename, eval_ofFn, to_piece) and D/PatchLocal.lean (LocalRule.card_states, Map.abs_partition_le), where they are proved. Lean: the objects of NoPatchRuleByDiagonalization §§2.1 and 3.2 that the headline theorems use, restated (Conventions): `PortMap`, `PortMap.Connected`, `PortMap.IsFlow`, `wedge`, `area`, `totalArea`, `PortMap.IsDisk`, `LocalRule`, `LocalRule.Small`, `PortMap.partitionFunction`, at legs that are any distinct darts, and `Piece` with `Piece.value`; networks and grafting are not stated there.
 
-*Needs:* 2.1; NoPatchRuleByDiagonalization §§2.1 and 3.2; NoPatchRuleByDiagonalizationPartII §§1.2, 1.3, 2.3 and 2.6.
+*Needs:* 2.1; NoPatchRuleByDiagonalization §§2.1 and 3.2; NoPatchRuleByDiagonalizationPartII §§1.2 and 1.3.
 
 Route:
 
@@ -220,7 +220,7 @@ The two discs with one boundary stub and the graft of two one-vertex networks in
 
 ### Dependencies
 
-2.1 uses NoPatchRuleByDiagonalizationPartII §1.1. 2.2 uses 2.1, NoPatchRuleByDiagonalization §§2.1 and 3.2, and NoPatchRuleByDiagonalizationPartII §§1.2 and 1.3, with NoPatchRuleByDiagonalizationPartII §§2.3 and 2.6 for its Comparison. 2.3 uses 2.2, NoPatchRuleByDiagonalization §§2.1 and 3.2, and NoPatchRuleByDiagonalizationPartII §§1.1 and 1.2. 2.4 uses 2.3, BooleanCircuitsAndBitArithmetic §4.4 and PlanarPricesInPositiveCharacteristic §2.3.
+2.1 uses NoPatchRuleByDiagonalizationPartII §1.1. 2.2 uses 2.1, NoPatchRuleByDiagonalization §§2.1 and 3.2, and NoPatchRuleByDiagonalizationPartII §§1.2 and 1.3. 2.3 uses 2.2, NoPatchRuleByDiagonalization §§2.1 and 3.2, and NoPatchRuleByDiagonalizationPartII §§1.1 and 1.2. 2.4 uses 2.3, BooleanCircuitsAndBitArithmetic §4.4 and PlanarPricesInPositiveCharacteristic §2.3.
 
 ## Layer 3: Signed representatives and interval trees
 
@@ -259,7 +259,7 @@ Define, for a relation χ on ℕ whose pairs are read as chords: χ is *non-cros
 
 Prove:
 
-- (a) *Splitting.* If χ is non-crossing, (a, b) is compatible and a + 1 < b, then some m with a < m < b has (a, m) and (m, b) compatible. This is SymbolicMethodAndCombinatorialClasses §6.5 (a triangle on every pair that crosses no member of a non-crossing set), applied to the set D of the pairs (i, j) of χ with i < j: the other pairs of χ occur in neither pattern, χ is non-crossing exactly when no two members of D cross, and a pair (a, b) with a < b is compatible exactly when it crosses no member of D.
+- (a) *Splitting.* If χ is non-crossing, (a, b) is compatible and a + 1 < b, then some m with a < m < b has (a, m) and (m, b) compatible. This is SymbolicMethodAndCombinatorialClasses §6.6 (a triangle on every pair that crosses no member of a non-crossing set), applied to the set D of the pairs (i, j) of χ with i < j: the other pairs of χ occur in neither pattern, χ is non-crossing exactly when no two members of D cross, and a pair (a, b) with a < b is compatible exactly when it crosses no member of D.
 - (b) *Interval trees.* Let 1 ≤ s ≤ N, every chord (i, j) have j < N, χ be non-crossing, and τ : Msg_w^s → ℤ be spanned at depth d across the positions in [a, b) for every compatible (a, b). Then τ is decodable at depth d along (0, …, s − 1).
 
 Comparison. For a < b and i < j, the pairs (a, b) and (i, j) cross in the sense of the definition exactly when the half-open intervals [a, b) and [i, j) are neither nested nor disjoint (computed for all pairs below 10). So χ is non-crossing exactly when the intervals [i, j) of its pairs with i < j are pairwise nested or disjoint in the sense of Tau Ceti's `TauCeti.NestedOrDisjoint`, a laminar family, and (a, b) is compatible exactly when [a, b) is nested or disjoint with each of them; this is why the positions in [a, b) appear in (b). Closed intervals would not do: (0, 2) and (2, 4) do not cross, but [0, 2] and [2, 4] meet without nesting.
@@ -270,10 +270,10 @@ Locator: OAI26lib, D/PatchCut.lean (Noncrossing, Allowed, Allowed.split, interva
 
 Route:
 
-1. (a) SymbolicMethodAndCombinatorialClasses §6.5 (a triangle on every pair that crosses no member of a non-crossing set), read as stated. Its route takes m largest with a < m < b and m = a + 1 or χ(a, m).
+1. (a) SymbolicMethodAndCombinatorialClasses §6.6 (a triangle on every pair that crosses no member of a non-crossing set), read as stated. Its route takes m largest with a < m < b and m = a + 1 or χ(a, m).
 2. (b) Induction on b − a: every compatible (a, b) with a < s and a < b is decodable along the positions in [a, b). For b = a + 1 this is the leaf of 2.4(a), the only position being a. Otherwise split at m by (a); [a, m) is decodable by induction; if m < s, so is [m, b), and the fork of 2.4(a) with the spanning across [a, b) applies, the two lists of positions being disjoint and concatenating to that of [a, b); if m ≥ s, [m, b) holds no position and [a, b) and [a, m) hold the same. The pair (0, N) is compatible, as every chord ends below N, and its positions are 0, …, s − 1 as s ≤ N.
 
-Route detail: in full, given SymbolicMethodAndCombinatorialClasses §6.5 (a triangle on every pair that crosses no member of a non-crossing set).
+Route detail: in full, given SymbolicMethodAndCombinatorialClasses §6.6 (a triangle on every pair that crosses no member of a non-crossing set).
 
 **Checks.**
 
@@ -286,7 +286,7 @@ Dissociated subsets of ℤ/4; the equality table as a sum of 4^w rectangles; the
 
 ### Dependencies
 
-3.1 uses 2.4, AlmostPeriodicityAndBohrSets §5.6 (the size of a dissociated set) and Mathlib. 3.2 uses 2.4 and SymbolicMethodAndCombinatorialClasses §6.5 (a triangle on every pair that crosses no member of a non-crossing set).
+3.1 uses 2.4, AlmostPeriodicityAndBohrSets §5.6 (the size of a dissociated set) and Mathlib. 3.2 uses 2.4 and SymbolicMethodAndCombinatorialClasses §6.6 (a triangle on every pair that crosses no member of a non-crossing set).
 
 ## Layer 4: Webs, polygons and uncrossing
 
@@ -516,7 +516,7 @@ Prove:
 
 Uses. (b) gives ArithmeticTensorPricesPartII §8.1(b), with an explicit constant: input (b) of the failure of the two-error crossing rule there, and NoPatchRuleByDiagonalization §5.2 names this part as its route. With the failure of the patch rule in the dyadic reading (NoPatchRuleByDiagonalization §5.2) it gives the failure of CR, and with the first step of the route of ArithmeticTensorPricesPartII §8.1, or with (d), the failure of the rule of ArithmeticTensorPrices §5.1, which is the statement of ArithmeticTensorPricesPartII §8.1. PlanarPricesInPositiveCharacteristic §3.2, the residue counterpart (an exact resolution modulo m gives the patch rule at m), derives it from PlanarPricesInPositiveCharacteristic §2.3, whose statements (a), (b), (c), (e) and (f) have their complete routes here (4.2–4.4 and (a)). The library's proof of that counterpart (FF/Exact.lean, in the folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices) uses, of this part, the terms and their height (1.1), the bounds of pieces (5.3), the masks ((a)), the initial polygon and s ≤ 4K (4.3), the decoders of small polygons without fat crossings (4.2(b), with Layers 2 and 3 and the finish of 2.3), the spot, its child and the formula for the evaluation (4.4), the energy bound (4.1(e)) and the growth lemmas (5.2(a)); it replaces 5.1, 5.2(b)–(c) and 5.3 by exact expansions modulo m, with all exponents 0.
 
-Locator: OAI26lib, D/PatchFinish.lean (Keeps, mask, mask_small, mask_id, Legal, to_bdy, partition_mask, Piece.masked, Piece.Bounds.masked, CrossingImpliesPatch.assemblyStep), D/PatchSpec.lean (Piece, Piece.Bounds, CanExpand, PatchRule, CrossingImpliesPatch), read in the default dyadic reading of D/Flavor.lean (Flavor, Working), where (a) and (b) are proved; (c) and (d) are written here, (c) by the same route. The uses: D/Final.lean (NoCrossing.assemblyStep), lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/TensorHeight.lean (noCrossing) and FF/Exact.lean (Resolution, Expanded, of_thin, of_spot, depth_lemma, straighten, impossible). Lean: an expansion by pieces meeting the bounds, with the count of (b), as `ExpandsByPieces`; (b) is `crossingRule_imp_patchRule`, (c) is `crossingRule_imp_patchRule_darts` and (d) is `twoErrorCrossingRule_imp_patchRule`.
+Locator: OAI26lib, D/PatchFinish.lean (Keeps, mask, mask_small, mask_id, Legal, to_bdy, partition_mask, Piece.masked, Piece.Bounds.masked, CrossingImpliesPatch.assemblyStep), D/PatchSpec.lean (Piece, Piece.Bounds, CanExpand, PatchRule, CrossingImpliesPatch), read in the default dyadic reading of D/Flavor.lean (Flavor, Working), where (a) and (b) are proved; (c) and (d) are written here, (c) by the same route. The uses: D/Final.lean (NoCrossing.assemblyStep), lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/TensorHeight.lean (noCrossing) and FF/Exact.lean (Resolution, Expanded, of_thin, of_spot, depth_lemma, straighten, impossible). Lean: an expansion by pieces meeting the bounds, with the count of (b), as `ExpandsByPieces`; (b) is `crossingRule_imp_patchRule` and (c) is `crossingRule_imp_patchRule_darts`; (d), which is `crossingRule_imp_patchRule` composed with `crossingRule_iff_twoErrorCrossingRule`, is not stated there.
 
 *Needs:* 1.1, 2.2, 4.3, 5.2, 5.3; NoPatchRuleByDiagonalization §§1.1 and 3.2; ArithmeticTensorPrices §5.1; ArithmeticTensorPricesPartII §8.1; PlanarPricesInPositiveCharacteristic §2.3.
 
@@ -570,7 +570,7 @@ Stated by other roadmaps and not restated here:
 - PlanarPricesInPositiveCharacteristic §2.3: polygons, smallness, load, energy, fat strands, spots and their kernels, pieces and thinness, and its statements (a), (b), (c), (e) and (f), whose routes are written here (4.2–4.4, 5.4(a)); §§3.1 and 3.2: exact resolutions modulo m and the residue step, compared in 5.4.
 - BooleanCircuitsAndBitArithmetic §4.4: signed digits.
 - AlmostPeriodicityAndBohrSets §5.6: the size of a dissociated set, 2^#Δ ≤ #F for a finite dissociated set whose subset products lie in a finite set F; §5.3: Chang's lemma, compared in 3.1.
-- SymbolicMethodAndCombinatorialClasses §6.5: the splitting of a pair of integers that crosses no member of a set of pairwise non-crossing pairs, and the triangles of a triangulation; §6.1: diagonals of the convex polygon, their crossing and triangulations.
+- SymbolicMethodAndCombinatorialClasses §6.6: the splitting of a pair of integers that crosses no member of a set of pairwise non-crossing pairs, and the triangles of a triangulation; §6.1: diagonals of the convex polygon, their crossing and triangulations.
 - Mathlib: dissociated sets, their spans and the span of a maximal dissociated subset.
 
 Not in this roadmap: the residue form of the step (PlanarPricesInPositiveCharacteristic §3.2), the assembly of the inputs of the diagonal argument (NoPatchRuleByDiagonalization §§5.1 and 5.2), and the failure of the crossing rule, which is the statement of ArithmeticTensorPricesPartII §8.1. Not proved and not used: a drawing of a disc, or any surface; "disc" means the area identity throughout.
@@ -630,7 +630,7 @@ Not in this roadmap: the residue form of the step (PlanarPricesInPositiveCharact
 
 ### From TauCetiRoadmap.SymbolicMethodAndCombinatorialClasses
 
-- §6.5 (a triangle on every pair that crosses no member of a non-crossing set): pairs (a, b) and (i, j) of integers with a < b and i < j cross when a < i < b < j or i < a < j < b; if D is a set of such pairs no two of which cross, and a + 2 ≤ b are integers such that (a, b) crosses no member of D, then some m with a < m < b has neither (a, m) nor (m, b) crossing a member of D (3.2(a)).
+- §6.6 (a triangle on every pair that crosses no member of a non-crossing set): pairs (a, b) and (i, j) of integers with a < b and i < j cross when a < i < b < j or i < a < j < b; if D is a set of such pairs no two of which cross, and a + 2 ≤ b are integers such that (a, b) crosses no member of D, then some m with a < m < b has neither (a, m) nor (m, b) crossing a member of D (3.2(a)).
 
 ## References
 

@@ -1,4 +1,4 @@
-/-- 6.5 Splitting: let `D` be a set of pairs `(i, j)` of integers with `i < j`, no two of which
+/-- 6.6 Splitting: let `D` be a set of pairs `(i, j)` of integers with `i < j`, no two of which
 cross (`p.1 < q.1 < p.2 < q.2`), and let `a + 2 ≤ b` be integers such that `(a, b)` crosses no
 member of `D`. Then some `m` with `a < m < b` has neither `(a, m)` nor `(m, b)` crossing a member of
 `D`; two pairs `(a, b)` and `(i, j)` cross when `a < i < b < j` or `i < a < j < b`. -/
