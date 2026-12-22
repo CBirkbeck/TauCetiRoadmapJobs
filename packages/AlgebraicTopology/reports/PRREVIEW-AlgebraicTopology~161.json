@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicTopology~161",
+  "head": "6565077c31b8e03fa594c2e4066f2c31d5b82d97",
+  "pr": 7660,
+  "folder": "AlgebraicTopology",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 24 changed lines since 2303059: the previous small corrections C01-C03 are repaired, N01-N03 carried; the added route text of 7.3a recomputed (value (-1)^d for d=0..3, the face argument, closure under union, intersection and difference), two library declarations opened at the pins, the supplier citation GeometricTopology 11.1a resolved on main; title and description read against the head (hold); dependency check and section check rerun (0 problems), Suggested.lean elaborated (sorry warnings only); automatic checks all passed; 5 fingerprint changes unclassified (C01); the seeded sample falls outside the changed text; van den Dries not readable.",
+  "text": "69d7490b5f3200e3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6565077c31b8e03fa594c2e4066f2c31d5b82d97",
+   "head": "6565077c31b8e03fa594c2e4066f2c31d5b82d97",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the pull request needs the record file `goals/fingerprint-changes/AlgebraicTopology-e5b2fd47.toml`, with five `[[section]]` entries of kind `editorial`: `AlgebraicTopology.Layer7` `036c340470fc` ",
+    "where": "goals/fingerprint-changes/AlgebraicTopology-e5b2fd47.toml, five editorial entries",
+    "raised": "PRREVIEW-AlgebraicTopology~161"
+   }
+  ]
+ }
+}
