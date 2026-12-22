@@ -1,0 +1,1523 @@
+{
+ "roadmap": "ArithmeticTensorProductFormulaPartVIII",
+ "title": "Arithmetic tensor product formula, part VIII: permutation calls, colour pairing and radix reduction, catalyst boxes, the advance and the speed theorem",
+ "parent": "ArithmeticTensorProductFormula",
+ "summary": "Eighth of ten parts restating the formal library behind the family's tensor induction; it serves, through ArithmeticTensorProductFormulaPartIX (flats in every dimension) and ArithmeticTensorProductFormulaPartIII (arithmetic statements from a flat), the end goals ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness, and proves the speed class of the induction step. It states the family's shared objects (Layer 0: scales, two errors, balance certificates, permutation calls, paid functions, workers and Speed, frames, stamps), the calculus of signed query lists, hiding and two-phase balance (Layers 1-3), colour pairing by circuits and exact radix reduction of permutation calls with unbalanced fans and unique-neighbour peeling (Layers 4-7), catalyst boxes from a valid frame (Layers 8-10), and the advance, its iteration and the speed theorem (Layers 11-14), with the speed class given the stamp and orientation classes in every dimension k >= 1. It adds unique-neighbour peeling and unbalanced random bipartite expanders to ExpanderGraphsPartII and sub-Gaussian sampling without replacement to ChernoffBoundsForBoundedSums.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "The shared objects of the induction on the dimension",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Scale",
+     "statement": "A scale: free values k, M, R0, R, dS and the tower S = 2^dS, dp = M·S, dJ = S², dH = 10·dJ, dT = S⁴, r0 = 2^R0, r = 2^R, s = 2^S, p = 2^dp, J, H, T, h = p^10000, P = ⌊2^h·h/s⁴⌋, E = T·P, q = ⌊H/p^20⌋ with 1 ≤ k ≤ M, M ≥ g, R0 ≥ gM, R ≥ gR0, dS ≥ gR (g = 10^18) and S ≥ g·dS, dp ≥ g·S, dJ ≥ g·dp, dT ≥ g·dJ, h ≥ g·dT. Large_k(Q): four nested eventualities in M, R0, R, dS. (i) Large_k is closed under conjunction and monotone; (ii) if k ≥ 1 and Large_k(Q), some scale of dimension k has Q.",
+     "hypotheses": [
+      "k ≥ 1 in (ii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Scale.lean (Scale, Large, Large.mono, Large.and, Large.exists_scale)"
+     },
+     "prerequisites": [
+      "mathlib:Filter.atTop",
+      "mathlib:Filter.Eventually",
+      "gap:specification-scales-and-largeness"
+     ],
+     "api": [
+      {
+       "name": "Large.and",
+       "role": "conjunction",
+       "statement": "Large_k(Q) and Large_k(Q′) give Large_k(Q ∧ Q′)."
+      },
+      {
+       "name": "Large.mono",
+       "role": "monotonicity",
+       "statement": "Large_k(Q) and Q ⇒ Q′ at every scale of dimension k give Large_k(Q′)."
+      },
+      {
+       "name": "Large.exists_scale",
+       "role": "existence",
+       "statement": "k ≥ 1 and Large_k(Q) give a scale of dimension k with Q."
+      }
+     ],
+     "tests": [
+      {
+       "name": "large_zero",
+       "kind": "degenerate",
+       "statement": "No scale has dimension 0, so Large_0(Q) holds for every Q."
+      },
+      {
+       "name": "dependent_thresholds",
+       "kind": "non-example",
+       "statement": "dS ≥ 2^(R0) holds at all large scales but fails under one threshold per free value fixed in advance (M = g, R = g·R0, dS = g²·R0)."
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Near",
+     "statement": "x ≈_z y iff x and y are P-close at P = z in the sense of ArithmeticTensorPrices §3.1, that is iff some integer d has |x − y − 2^z·d| ≤ 2^(−z); integer coefficients of n bits; e-divisibility. Rules (i)–(vii): reflexivity, symmetry and monotonicity (the last two from ArithmeticTensorPrices §3.1), sums with a loss of ⌈log₂|I|⌉, shifts, multiplication by coefficients, transitivity at r < min(m, n), far exponents, bit counts of coefficients.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Near.lean (Near, Coeff, small, divisible, refl, symm, add_right, cert, mono, mul_coeff, shift, sum, trans, far)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "mathlib:Nat.clog",
+      "mathlib:Nat.le_pow_clog",
+      "gap:specification-closeness"
+     ],
+     "api": [
+      {
+       "name": "Near.trans",
+       "role": "transitivity",
+       "statement": "x ≈_m y and y ≈_n u give x ≈_r u for r < min(m, n)."
+      },
+      {
+       "name": "Near.far",
+       "role": "far exponents",
+       "statement": "A coefficient a of m bits has 2^i·a ≈_n 0 when |i| ≥ n + m."
+      },
+      {
+       "name": "Near.sum",
+       "role": "sums",
+       "statement": "Termwise z-closeness over I gives z′-closeness of the sums when z′ + ⌈log₂|I|⌉ ≤ z."
+      }
+     ],
+     "tests": [
+      {
+       "name": "near_zero_everything",
+       "kind": "degenerate",
+       "statement": "Any two rationals are 0-close (d the nearest integer to x − y)."
+      },
+      {
+       "name": "near_not_transitive",
+       "kind": "non-example",
+       "statement": "0 ≈_z 2^(−z) ≈_z 2^(1−z) but 0 is not z-close to 2^(1−z) for z ≥ 1."
+      }
+     ]
+    },
+    {
+     "id": "0.3",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Balance",
+     "statement": "Balance(L, H, m; lo, hi; f): low clause |Σ f(i)·t(lo(i))| ≤ 2^(c+m) for tests |t(l)| ≤ 2^(c+L·l); high clause Σ f(i)·t(lo(i), hi(i)) ∈ 2^(c−L·m)ℤ for tests t(l,u) ∈ 2^(c−H·u)ℤ. (i) cut: z + m ≤ L(b+1) and z + Lm ≤ H(b+1) give Σ f ≈_z Σ over lo, hi ≤ b; (ii)–(vi) monotonicity, transfer, products, one term, sums, high clause from divisibility; (vii) meaning by grouped coefficients.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Balance.lean (Ent, Balance, mono, transfer, zero, cut, pair, unit, scalar, pi, sigma, sum, high_of_ent)"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "gap:specification-balance-certificates"
+     ],
+     "api": [
+      {
+       "name": "Balance.cut",
+       "role": "cut",
+       "statement": "As (i)."
+      },
+      {
+       "name": "Balance.pair",
+       "role": "products",
+       "statement": "Masses and counters add."
+      },
+      {
+       "name": "Balance.sum",
+       "role": "sums",
+       "statement": "Mass n with ⌈log₂|J|⌉ + m ≤ n."
+      }
+     ],
+     "tests": [
+      {
+       "name": "counter_forces_mass",
+       "kind": "computation",
+       "statement": "f = 1 with lo = 5, L = 1 needs m ≥ 5; the cut at b ≤ 4 gives only 1 ≈_0 0."
+      }
+     ]
+    },
+    {
+     "id": "0.4",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Call",
+     "statement": "Encodings into words on pins, width; Gates(f, k) by derivations over B₂; Checks(f, g, k); permutation calls Call(n, w) = (dst, src, tgt), valid iff dst bijective and tgt∘dst = src, eval = [valid], the idle call; Tagged(f, n, w, N, g, k).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Wire/Deck.lean (Bus, width, Gates); HeckeWeil/Flats/CheckSpec.lean (Checks, Call, Call.Valid, Call.eval, Call.idle, Tagged)"
+     },
+     "prerequisites": [
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.5",
+      "roadmap:BooleanCircuitsAndBitArithmetic §4.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §7.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §7.3",
+      "mathlib:Nat.card",
+      "mathlib:SignType",
+      "gap:specification-calls-and-circuits"
+     ],
+     "api": [
+      {
+       "name": "Call.valid_idle",
+       "role": "constructor",
+       "statement": "The idle call is valid."
+      },
+      {
+       "name": "Call.eval",
+       "role": "evaluation",
+       "statement": "eval(c) = 1 if c is valid and 0 otherwise."
+      }
+     ],
+     "tests": [
+      {
+       "name": "count_valid",
+       "kind": "computation",
+       "statement": "n!·2^(nw) valid calls; 8 of 64 at n = 2, w = 1."
+      },
+      {
+       "name": "direction_of_dst",
+       "kind": "non-example",
+       "statement": "For dst a 3-cycle the reading tgt = src∘dst differs from the valid tgt."
+      },
+      {
+       "name": "checks_integral",
+       "kind": "non-example",
+       "statement": "The constant 1/2 is no sign sum."
+      }
+     ]
+    },
+    {
+     "id": "0.5",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Paid",
+     "statement": "Paid(V, f, a) generated by the rules mono, zero, here, mul, pull, wires, mix, place on views of finite sets on ℝ^k; derived: constants at 0, scalar multiples, finer views, finite products.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Paid.lean (Point, joint, Paid, const, congr, mul_left, weaker, prod)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "gap:specification-paid-functions"
+     ],
+     "api": [
+      {
+       "name": "Paid.const",
+       "role": "constants",
+       "statement": "Constants are paid at 0."
+      },
+      {
+       "name": "Paid.prod",
+       "role": "products",
+       "statement": "A finite product is paid at the sum of the costs."
+      }
+     ],
+     "tests": [
+      {
+       "name": "negative_cost",
+       "kind": "characterisation",
+       "statement": "Only the zero function is paid at a negative cost."
+      },
+      {
+       "name": "wire",
+       "kind": "computation",
+       "statement": "[y = y′] with y at p and y′ at q is paid at ‖p − q‖·⌈log₂|Y|⌉; 2E for |Y| = 2^E and q = −p unit."
+      }
+     ]
+    },
+    {
+     "id": "0.6",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Worker",
+     "statement": "At a scale: pages, slots, sockets, settings, inputs, workers, ticks, tapes; taggable workers Tagged(w, 2^h, h·s^104, s, P·s^128, P·s^128); partitions; the socket view; the rail view; the return rail.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/FeedbackSpec.lean; HeckeWeil/Flats/SpeedSpec.lean (Tip, Partition, Tick, Input); HeckeWeil/Flats/TripSpec.lean (pole, railView, returnRail, slotPole, socketView)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.4",
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "mathlib:EuclideanSpace",
+      "gap:specification-objects-at-a-scale"
+     ],
+     "api": [
+      {
+       "name": "returnRail",
+       "role": "evaluation",
+       "statement": "ret(z) = 1 iff z(−, i) = z(+, i) for every i."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rail_dimension_one",
+       "kind": "computation",
+       "statement": "k = 1, A = {0,1}: ret = 1 on 2 of 4 assignments, paid directly at 2."
+      }
+     ]
+    },
+    {
+     "id": "0.7",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Frame.Valid",
+     "statement": "(F_d) of ArithmeticTensorProductFormulaPartIII §2.1 (a flat over ℚ on ℝ^d), recalled. Frames of dimension k; rows fit, pairs, chains, catalyst, credit = 2k·M_F, probe; η-validity (edge) and (chain) for every dual-test price over ℚ on every set; the orientation class (statement).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Frame.lean (Flat, Axis, Frame, Fits, Joins, Pair, Chain, catalyst, credit, probe, Valid, FrameAPI)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "mathlib:EuclideanSpace",
+      "gap:specification-frames-and-orientation",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1"
+     ],
+     "api": [
+      {
+       "name": "Frame.credit",
+       "role": "evaluation",
+       "statement": "credit = 2k·M_F."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_price",
+       "kind": "degenerate",
+       "statement": "The zero price satisfies (edge) and (chain) for k ≥ 1, as L ≤ M_F; for k = 0 (edge) fails at every pair."
+      }
+     ]
+    },
+    {
+     "id": "0.8",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Speed",
+     "statement": "Fast forms (C_f = T^100000, e_f = E·s^300, C_loc = e_f/H); Speed(c); the speed class: for k ≥ 2, not (F_(k+1)) gives Large_k(Speed).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/SpeedSpec.lean (Fast, Fast.eval); HeckeWeil/Flats/TripSpec.lean (fullPrice, speedSave, Speed); HeckeWeil/Flats/Goal.lean (SpeedAPI)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.2",
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "target:0.7",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
+      "gap:specification-fast-forms-and-speed"
+     ],
+     "api": [
+      {
+       "name": "Fast.eval",
+       "role": "evaluation",
+       "statement": "Sum over controller words of 2^e·Π_lanes ℓ(κ_i, y∘ρ_i)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "full_price",
+       "kind": "computation",
+       "statement": "A return rail of E bits on k axes is paid directly at 2kE."
+      }
+     ]
+    },
+    {
+     "id": "0.9",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Stamp.Offers",
+     "statement": "Markets, requests, ask, quotes, keys, loads, forms, tickets, marked, charge, hw; soundness (total, balance, locality, widths, mark, price, test, gate); Offers(M, D, N, L, H, B); the stamp class (statement).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/StampSpec.lean (Market, Request, ask, Quote, Key, pad, Form, Form.ticket, marked, charges, hardware, Sound, Offers, API)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:0.4",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "gap:specification-stamps"
+     ],
+     "api": [
+      {
+       "name": "Request.mass",
+       "role": "evaluation",
+       "statement": "mass = Σ widths + mark allowance."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_request",
+       "kind": "degenerate",
+       "statement": "D empty, μ = 0: ask = 1; the zero key has ticket 1 and charge 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Signed query lists and their weights",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.weight_combine",
+     "statement": "Queries, signed query lists, weight, visits, combine, resize. (a) weight ∈ {−1,0,1}; (b) weight and visits of combine, the visit bound, the sum over u of combined weights is σ·Π_i Σ_κ weight; (c) resize keeps the product of validities when the dropped slots are disabled; (d) combine has Gates with 2^32·(1 + |I|) gates.",
+     "hypotheses": [
+      "I, K finite",
+      "(c): every slot of index ≥ l disabled"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Run.lean (Query, called, valid, Finish, weight, visits); Speed/Assemble/Finish.lean (resize, prod_resize, combine, combine_gates, weight_combine, visits_combine_le, sum_weight_combine, weight_coeff)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.4"
+     ],
+     "api": [
+      {
+       "name": "valid_none",
+       "role": "evaluation",
+       "statement": "A disabled query has valid = 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "disabled_valid",
+       "kind": "non-example",
+       "statement": "Padding keeps product 1; reading disabled as invalid would give 0."
+      },
+      {
+       "name": "resize_hypothesis",
+       "kind": "non-example",
+       "statement": "Dropping an enabled invalid slot changes the product from 0 to 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Hiding summed variables",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Hide.paidEq",
+     "statement": "Views hiding at a fee: (a) monotone; (b) joint(p, q, Y) hides at ‖p − q‖·⌈log₂|Y|⌉, one point at 0; (c) pull-back along bijections; (d) products; (e) equality tests paid at ‖p − q‖·⌈log₂|Y|⌉.",
+     "hypotheses": [
+      "Y finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Hide.lean (Hide, free, mono, edge, atom, via, prod, pi, piZero, paidEq)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "roadmap:ArithmeticTensorProductFormula §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "whole_bits",
+       "kind": "computation",
+       "statement": "|Y| = 1 costs 0; |Y| = 3 costs 2·‖p − q‖."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Two-phase balance, tallies and contracts",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Twin.cut",
+     "statement": "Side and Twin_c with L1 = r0^(10^9), H1 = r0^(3·10^9), L2 = r^(10^9), H2 = r^(3·10^9), boost = r^(10^5); rules (a′); cut (b′): Twin_c(m; μ; f) and z + m ≤ r0^(5·10^8)·(b+1) give Near_z(Σ f, Σ over counters ≤ b).",
+     "hypotheses": [
+      "c a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Twin.lean (Side, Twin, L1, H1, L2, H2, boost, transfer, zero, pair, unit, scalar, sigma, sum, pi, cut)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.2",
+      "target:0.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponent_margin",
+       "kind": "computation",
+       "statement": "10^9 + 10^5 + 5·10^8 = 1 500 100 000 < 3·10^9."
+      },
+      {
+       "name": "trivial_cut",
+       "kind": "degenerate",
+       "statement": "b above every counter: the cut is reflexivity."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Contract.push",
+     "statement": "Tallies, aggregates, fee_hop; Contract_c. (c′) exponents multiply, meters, ticks, rooms and fees add, Σ(base + fee) = |I|·base + fee(aggregate), aggregation gates; (d′) contracts multiply, add, take signs and push onto tallies.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Common.lean (Score, Score.meter, ticks); Speed/Assemble/Aggregate.lean; Speed/Assemble/Contract.lean (Contract, pi, sum, sign, push)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:3.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fees_add",
+       "kind": "computation",
+       "statement": "Fees −4 and −10 aggregate to −14 at r0 = 2, hop = 10."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Colour pairing and compaction",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.PairingClass",
+     "statement": "The pairing class: for finite I and encoded C with finitely many pins, permutations π(a, b) with b∘π(a, b) = a under equal populations and payload circuits of c_pair(I, C, α) gates.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/RadixSpec.lean (pairCost, PairAPI)"
+     },
+     "prerequisites": [
+      "target:0.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "populations",
+       "kind": "non-example",
+       "statement": "a = (1,1,0), b = (1,0,0): no π; a = (0,0,1), b = (1,0,0): π(2) = 0 forced."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.weight_squeeze",
+     "statement": "Given the pairing class: (b) size of a subset in 4096·|I|·(1 + ⌈log₂|I|⌉) gates; (c) compaction with pack/unpack in c_pack gates; (d) squeeze_k keeps weight when nonzero weight forces visits ≤ k, with its gate count.",
+     "hypotheses": [
+      "the pairing class (holds by 6.3)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Compact.lean (pop, compact, compact_lt, pack, unpack, pack_gates, unpack_gates); Speed/Assemble/Finish.lean (squeeze, weight_squeeze, squeeze_gates)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:1.1",
+      "target:4.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.4",
+      "roadmap:BooleanCircuitsAndBitArithmetic §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "compaction_pairing",
+       "kind": "computation",
+       "statement": "p = {2} in [3]: compact_p(2) = 0."
+      },
+      {
+       "name": "squeeze_hypothesis",
+       "kind": "non-example",
+       "statement": "Two enabled valid calls, k = 1: weight 1 becomes 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Unbalanced fans and unique-neighbour peeling",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.fan_exists",
+     "statement": "sparse(I) = ⌊|I|/2^256⌋, children(I) = ⌊|I|/2^100⌋. (a) A fan I × [16] → J exists for nonempty J with |J| = children(I); (b) for a fan and |a| ≤ sparse(I), 2·|next(a)| ≤ |a|.",
+     "hypotheses": [
+      "I finite",
+      "J nonempty, |J| = children(I)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Radix/Expand.lean (sparse, children, Fan, fan_exists); Speed/Radix/Peel.lean (privateMask, nextMask)"
+     },
+     "prerequisites": [
+      "roadmap:ExpanderGraphsPartII Layer 2",
+      "roadmap:ExpanderGraphsPartII Layer 3",
+      "gap:unique-neighbours-and-peeling",
+      "gap:unbalanced-random-bipartite-expanders"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "union_bound_margin",
+       "kind": "computation",
+       "statement": "log₂(e^14·2197) ≈ 31.30: left side ≤ 2^(−480.7)n³ against 2^(−304.6)n³."
+      },
+      {
+       "name": "thresholds",
+       "kind": "degenerate",
+       "statement": "|I| < 2^100: vacuous; |I| < 2^256: every map is a fan."
+      },
+      {
+       "name": "one_image",
+       "kind": "non-example",
+       "statement": "Sixteen edges with one image have no private edge; the fan condition excludes it."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.peel",
+     "statement": "Switchboards; (c) a switchboard I → J with selection cost ≤ 2^100·|I| and a selector of 2^100·|I|·(1 + ⌈log₂|I|⌉) gates giving each a with |a| ≤ sparse(I) a matching with domain a.",
+     "hypotheses": [
+      "|J| = children(I), J nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Radix/Peel.lean (take, drop, rounds, states, pick, finish, matching, dom, peel); Speed/Radix/Fabric.lean (Fabric)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:5.1",
+      "roadmap:ExpanderGraphsPartII Layer 2",
+      "gap:unique-neighbours-and-peeling"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rounds",
+       "kind": "computation",
+       "statement": "2^R ≥ 2|I| > |a|, so a_R = ∅."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Exact matchings and the pairing instance",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.rich_exists",
+     "statement": "A list of 2^520·|I| pairs meets a × b for all a, b with |a|, |b| > sparse(I).",
+     "hypotheses": [
+      "I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Radix/Expand.lean (richSize, Rich, rich_exists)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "mathlib:Real.one_sub_le_exp_neg"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "counting",
+       "kind": "computation",
+       "statement": "(1 − 2^(−512))^(2^520|I|) ≤ e^(−256|I|) and ln 4 < 256."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.pair",
+     "statement": "(b) greedy matchings by a switchboard of selection cost ≤ 2^600·|I|, at most sparse(I) unmatched on each side; (c) exact matchings with domain a and range b by a switchboard of selection cost ≤ 2^1000·|I| and 2^1000·|I|·(1 + ⌈log₂|I|⌉) gates.",
+     "hypotheses": [
+      "|a| = |b|"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Radix/Greedy.lean (Almost, greedy); Speed/Radix/Pair.lean (pair)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:5.2",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equal_sizes",
+       "kind": "non-example",
+       "statement": "|a| ≠ |b| admits no matching with domain a and range b."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.pairingClass",
+     "statement": "(d) The pairing class holds; hence 4.2(b)–(d) without hypothesis.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Radix/Pair.lean (pair, balanced, glue, transport, instance pairAPI)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:6.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Mixing permutations and radix reduction",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.RadixClass",
+     "statement": "The radix class: for 2^(10^9) ≤ D ≤ d powers of two, g = Dd, n = 2^g, b = 2^d, w a power of two or 0 with 2^(10^9)·g ≤ w and w^(10^6) ≤ b, an exact signed sum over a guess space of width ≤ Φ(D)·n·w of products of eval of ⌊2^20·D·n/b⌋ calls in Call(b, 4w), with Φ(D)·n·w gates, equals eval(x).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/RadixSpec.lean (radixFee, radixExtra, radixSlots, RadixAPI)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sizes",
+       "kind": "computation",
+       "statement": "The hypotheses force d ≥ 10^15."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.exists_perm_discrepancy",
+     "statement": "(b) For 0 < t ≤ 1 and |K| ≤ e^v some σ has t·(|σ⁻¹(x_k) ∩ z_k| − |x_k||z_k|/|I|) ≤ v + t²|I|/2 for all k; (b⁺) for every real t with v + t²|I|/8.",
+     "hypotheses": [
+      "I nonempty finite, K finite",
+      "|K| ≤ e^v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Radix/Potential.lean (gap, potential)"
+     },
+     "prerequisites": [
+      "roadmap:ChernoffBoundsForBoundedSums §5.2",
+      "roadmap:ChernoffBoundsForBoundedSums Layer 5",
+      "tauceti:TauCeti.Probability.blockLaw_permutedPopulation_of_embedding",
+      "mathlib:Equiv.Perm",
+      "mathlib:Real.exp",
+      "gap:sub-gaussian-sampling-without-replacement"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "some_not_every",
+       "kind": "non-example",
+       "statement": "I = {0,1}, x = z = {0}, t = 1, v = 0: identity gives 1/2 > 1/4, the swap −1/2."
+      },
+      {
+       "name": "empty_K",
+       "kind": "degenerate",
+       "statement": "K empty: nothing to prove."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.mixer",
+     "statement": "(c) For t ≥ 256, b = t^128, some permutation of I × [b] leaves at most ⌊|I|·b/t^8⌋ mismatches between the row-sorted y and u.",
+     "hypotheses": [
+      "t ≥ 256",
+      "b = t^128"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Radix/Mixer.lean (Mixer, mixer)"
+     },
+     "prerequisites": [
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_row",
+       "kind": "degenerate",
+       "statement": "|I| = 1: y = u for every σ."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.reduction",
+     "statement": "(d) For t ≥ 256 a power of two, b = t^128, n = t^k·b, ⌈log₂ n⌉ ≤ w: a guess space of width ≤ cost_k, canonical witnesses and a map V of cost_k gates whose truth value and (2k + 1)·t^k calls in Call(b, 4w) all pass iff u = W(x) and x is valid.",
+     "hypotheses": [
+      "t ≥ 256 power of two",
+      "⌈log₂ n⌉ ≤ w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Radix/Local.lean (verify); Radix/Repair.lean (repair, prefix_size); Radix/Step.lean (Frame, frame, run, run_verify); Radix/Proof.lean (cost, Reduced, base, step, routes)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:1.1",
+      "target:4.2",
+      "target:6.3",
+      "target:7.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §9.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §9.2",
+      "mathlib:Tuple.sort"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "counts",
+       "kind": "computation",
+       "statement": "2t^k + (2k − 1)t^k = (2k + 1)t^k; one call at k = 0."
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.radixClass",
+     "statement": "(e) The radix class holds.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Radix/Proof.lean (realise, instance radixAPI)"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "slots_and_sizes",
+       "kind": "computation",
+       "statement": "2^20·D·t^k ≥ (256(D − 1) + 1)t^k; 2·10^6·(1 + 128(D − 1)) + 9 ≤ 10^15·D."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Catalyst boxes",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Focus",
+     "statement": "Foci (d, b = 2^d, w = d·s^104, v = 4·D_M·w, hop = b·w), catalyst placements (M′, factor, capacity, contacts), slots, g_box, c_box, box tallies.",
+     "hypotheses": [
+      "c a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Common.lean (radixD, Focus, Layout, Focus.hop, Layout.capacity, slots, boxGuess, boxCost, boxScore, toll, BoxScore)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.6",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Boxed",
+     "statement": "Catalyst boxes (total, balance, price, hardware), Boxed(c), the box class.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/BoxSpec.lean (Layout.contact, Layout.portView, Catalyst, BoxInput, boxView, Box, Boxed, BoxAPI); HeckeWeil/Flats/TripSpec.lean (returnRail)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.5",
+      "target:0.6",
+      "target:0.7",
+      "target:1.1",
+      "target:3.1",
+      "target:3.2",
+      "target:8.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
+      "roadmap:ArithmeticTensorProductFormula §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rail_price",
+       "kind": "computation",
+       "statement": "The direct rail costs 2M′·k·capacity by 2.1(e)."
+      },
+      {
+       "name": "total_idle",
+       "kind": "computation",
+       "statement": "At the idle call the total is 1 iff antipodal catalyst words agree."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "The box market of a frame and its two quotes",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Base.market",
+     "statement": "margin(M) = 1/(4·D_M); bases (a frame margin(M)-valid with d₀, h, P), the market of rows and sites with moves, links, closing links and bridges, ε = P^(−1000); data at a scale with offers for the two demand sets.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Box/Market.lean (margin, Base, has_base, market, Data, data_large, layout)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.7",
+      "target:0.9",
+      "target:3.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.charge_pair",
+     "statement": "Orders order₁, order₂(C), colours, stamps; rates rate₁, rate₂, excess. (i) v·rate₁ quotes order₁; (ii) (v + excess)·rate₂ quotes order₂(C) when Σ_a m·C(a)·lot ≤ k(v + excess), true for C_K; (iii) v·rate₁ + (v + excess)·rate₂ ≤ credit·(2vh + 2mvh_F) + 3w; (iv) charge(K) + charge(H) ≤ credit·(2vh + 2mvh_F) + 7w + r0·ticks(K, H).",
+     "hypotheses": [
+      "data at the scale",
+      "a focus"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Box/Orders.lean (order₁, lot, order₂, stamp₁, stamp₂, color); Speed/Box/Quote.lean (rate₁, rate₂, quote₁, quote₂, credit, charge_pair)"
+     },
+     "prerequisites": [
+      "target:0.7",
+      "target:0.9",
+      "target:3.1",
+      "target:3.2",
+      "target:8.1",
+      "target:9.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "margin_pays_w",
+       "kind": "computation",
+       "statement": "v·margin(M) = w; excess·rate₂ ≤ 12w/P^95 ≤ w."
+      },
+      {
+       "name": "lot_positive",
+       "kind": "degenerate",
+       "statement": "w ≥ s^105 ≥ r0 ≥ P^100, so lot ≥ 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "The box theorem",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.not_valid_of_flat",
+     "statement": "(c) If (F_(k+1)) holds, no frame of dimension k is η-valid with η < 1/2.",
+     "hypotheses": [
+      "(F_(k+1))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Frame.lean (Valid, Flat); the statement is written here and has no declaration"
+     },
+     "prerequisites": [
+      "target:0.7",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "mathlib:EuclideanSpace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "frame_on_the_line",
+       "kind": "computation",
+       "statement": "k = 1, L = M_F = 1, diodes at ±e_0: (chain) needs η ≥ 0.414, (edge) η ≥ 0.586."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.boxed_large",
+     "statement": "Let k ≥ 1, given the stamp and orientation classes. (a) If for every M some frame of dimension k is margin(M)-valid, Large_k(Boxed). (b) If (F_(k+1)) fails, Large_k(Boxed); the box class is k ≥ 2.",
+     "hypotheses": [
+      "k ≥ 1",
+      "the stamp class",
+      "the orientation class"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Box/Market.lean (has_base, data_large); Speed/Box/Coeff.lean (coeff, total); Box/Transfer.lean (balance); Box/Price.lean (price); Box/Bill.lean; Box/Machine.lean; Speed/Box.lean (boxed, boxAPI)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.5",
+      "target:0.7",
+      "target:0.9",
+      "target:1.1",
+      "target:2.1",
+      "target:3.1",
+      "target:3.2",
+      "target:6.3",
+      "target:8.2",
+      "target:9.2",
+      "target:10.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "placement_factor",
+       "kind": "computation",
+       "statement": "credit·b·(2vh + 2mvh_F) = 2M′·k·capacity = 16·k·M_F·(h + m·h_F)·D_M·b·w."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Levels, representations, advance stages and savings",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Representation",
+     "statement": "Levels (d, t, G with budgets) and representations (indices, keys, guesses, issue, run, block values, terms, eval).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Assemble/Level.lean (Level); Speed/Assemble/Representation.lean (Tape, Command, Ticket, Rep, block, term, eval)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.4",
+      "target:0.6",
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.Saving.sum",
+     "statement": "Advance stages, savings at (a, g), the advance. Savings d_i (i ∈ I) at (a, g) sum to a saving at (b, g′) when ⌈log₂|I|⌉ + a ≤ b and g′ + 8k⌈log₂|I|⌉ ≤ g.",
+     "hypotheses": [
+      "I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Assemble/Level.lean (Stage, focus); Speed/Assemble/Advance.lean (Saving, Saving.sum, savingBits, savingGap, Advance)"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:0.5",
+      "target:0.6",
+      "target:8.1",
+      "target:11.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "stage_focus",
+       "kind": "computation",
+       "statement": "src.w = D_M·dst.w, so v = 4·D_M·w."
+      },
+      {
+       "name": "three_savings",
+       "kind": "computation",
+       "statement": "Three savings: two more bits and 16k less gap."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "The advance lemma",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.advance",
+     "statement": "For a scale with Φ(D_M) ≤ r0, a partition π and an advance stage s with a catalyst box for its placement and focus, the advance holds for (π, s).",
+     "hypotheses": [
+      "Φ(D_M) ≤ r0",
+      "a catalyst box for the stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Assemble/Refine.lean (Mid, mid); Speed/Assemble/{CellProof, Paths, Lengths, GridView, GridProof, Cut, Waste, Deal, Compile}.lean; Speed/Assemble.lean (advance)"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:0.5",
+      "target:0.6",
+      "target:1.1",
+      "target:2.1",
+      "target:3.1",
+      "target:3.2",
+      "target:4.2",
+      "target:6.3",
+      "target:7.5",
+      "target:8.2",
+      "target:11.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cyclic_deal",
+       "kind": "computation",
+       "statement": "(1,1,2,5) into 2 columns: sums 3 and 6, 12 ≤ 19."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "Start, close and iteration",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.start_and_close",
+     "statement": "(a) A taggable worker has a representation at d = h, t = 1 with eval = Π_ticks w; (b) at d = s every representation is a fast form with the same values.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Assemble/Start.lean (start); Assemble/Solve.lean (valid_test, settle_gates); Assemble/End.lean (fast, exact_eval)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:0.6",
+      "target:0.8",
+      "target:11.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §9.2",
+      "mathlib:Tuple.sort"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "validity_by_sorting",
+       "kind": "computation",
+       "statement": "dst a 3-cycle sorts to the identity; src = (0,0,1) sorted by dst is (1,0,0); dst = (0,0,2) does not sort to the identity."
+      }
+     ]
+    },
+    {
+     "id": "13.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.iterate",
+     "statement": "(c) If the advance holds for every partition and every advance stage with placement l₀, then Speed(c).",
+     "hypotheses": [
+      "c a scale",
+      "l₀ a catalyst placement"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Assemble/Iterate.lean (Track, first, nextStage, last, iterate)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.2",
+      "target:0.6",
+      "target:0.8",
+      "target:11.2",
+      "target:13.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "track_ends",
+       "kind": "computation",
+       "statement": "d = h at i = 0 and d = s at i = S."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "14",
+   "title": "The speed theorem",
+   "targets": [
+    {
+     "id": "14.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.speed",
+     "statement": "(a) Φ(D_M) ≤ r0 and Boxed(c) give Speed(c); (b) Φ(D_M) ≤ r0 at all large scales of every dimension.",
+     "hypotheses": [
+      "Φ(D_M) ≤ r0",
+      "Boxed(c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Assemble.lean (speed, large)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.8",
+      "target:8.2",
+      "target:12.1",
+      "target:13.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "14.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartVIII.speedClass",
+     "statement": "(c) The speed class for k ≥ 2 given the box class, and given the stamp and orientation classes; (d) frame form for k ≥ 1; (e) for k ≥ 1, given the stamp and orientation classes, not (F_(k+1)) gives Large_k(Speed).",
+     "hypotheses": [
+      "the stamp class",
+      "the orientation class"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Speed/Assemble.lean (speedAPI); HeckeWeil/Flats/Goal.lean (SpeedAPI)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.7",
+      "target:0.8",
+      "target:0.9",
+      "target:8.2",
+      "target:10.1",
+      "target:10.2",
+      "target:14.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dimension_one",
+       "kind": "degenerate",
+       "statement": "(F_2) holds (ArithmeticTensorPricesPartII §8.4(d)), so (e) and (d) are empty at k = 1."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "P-closeness of complex numbers with its symmetry, monotonicity, sum of two and real case (0.2 restricts it to rationals)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "views of finite sets on ℝ^k with products, push-forward, pull-back and atoms"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIII",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "flats over ℚ and the statements (F_d), used through (F_(k+1)) in 0.7, 0.8, 8.2, 10.1, 10.2 and 14.2"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§8.4"
+   ],
+   "what": "dual-test prices over ℚ on any set of sites, the wire pseudometric and its laws, the plane (d)"
+  },
+  {
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§2.1",
+    "§4.3",
+    "§7.2",
+    "§7.3",
+    "§9.1",
+    "§9.2"
+   ],
+   "what": "composition and juxtaposition of circuits, derivations over B₂ (the meaning of Gates), truth tables, the offset code, encodings and validity tests, stable sorting and its circuits"
+  },
+  {
+   "roadmap": "ExpanderGraphsPartII",
+   "sections": [
+    "Layer 1",
+    "Layer 2",
+    "§3.1"
+   ],
+   "what": "multidigraphs and neighbourhoods, bipartite vertex expansion, the sample space of tuples; with the planned additions §2.1 and §3.3"
+  },
+  {
+   "roadmap": "ChernoffBoundsForBoundedSums",
+   "sections": [
+    "§5.1",
+    "§5.2"
+   ],
+   "what": "Hoeffding's comparison and the Poisson bounds without replacement; with the planned addition §5.3"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIX",
+   "what": "the speed class 14.2(c) (and 14.2(e)) in its induction step, with the instances 6.3(d) and 7.5(e)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIV",
+   "what": "the shared objects of Layer 0 (scales, errors, calls, paid functions, workers, Speed, stamps) and the route of the speed class it names"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartV",
+   "what": "frames and validity (0.7), scales, closeness, paid functions and the rail (Layer 0)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVI",
+   "what": "shared objects of Layer 0"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVII",
+   "what": "shared objects of Layer 0 and the stamps of 0.9"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "specification-scales-and-largeness",
+   "title": "Scales and largeness",
+   "neededBy": [
+    "0.1",
+    "0.8",
+    "3.1",
+    "8.1",
+    "14.1"
+   ],
+   "detail": "Filed citation of ArithmeticTensorProductFormulaPartIV §1 (scales, Large_k and its conjunction), refused by the section check: that roadmap is neither on main nor in a pull request nor in the merge order. Planned here as 0.1, saying that its home is the family's specification of the induction.",
+   "needs": "A tower of scale parameters with the predicate Large_k and its conjunction, monotonicity and existence rules.",
+   "supplier": "ArithmeticTensorProductFormulaPartVIII",
+   "section": "§0.1"
+  },
+  {
+   "slug": "specification-closeness",
+   "title": "Closeness of rationals",
+   "neededBy": [
+    "0.2",
+    "3.1",
+    "11.2",
+    "12.1",
+    "13.2"
+   ],
+   "detail": "Filed citation of ArithmeticTensorProductFormulaPartIV §2(a), refused by the section check. The relation itself is the P-closeness of ArithmeticTensorPrices §3.1 (cited for the definition, symmetry, monotonicity, the sum of two and the real case); 0.2 restricts it to rationals and states here the further rules (reflexivity, finite sums, shifts, coefficients, transitivity, far exponents, bit counts).",
+   "needs": "Rules of z-closeness of rationals beyond ArithmeticTensorPrices §3.1: finite sums, shifts, coefficients, transitivity and far exponents.",
+   "supplier": "ArithmeticTensorProductFormulaPartVIII",
+   "section": "§0.2"
+  },
+  {
+   "slug": "specification-balance-certificates",
+   "title": "Balance certificates",
+   "neededBy": [
+    "0.3",
+    "3.1",
+    "0.9"
+   ],
+   "detail": "Filed citation of ArithmeticTensorProductFormulaPartIV §2(b), refused by the section check. Planned here as 0.3.",
+   "needs": "Balance certificates with two counters, their cut, product, sum and meaning.",
+   "supplier": "ArithmeticTensorProductFormulaPartVIII",
+   "section": "§0.3"
+  },
+  {
+   "slug": "specification-calls-and-circuits",
+   "title": "Encodings, Gates, sign sums and permutation calls",
+   "neededBy": [
+    "0.4",
+    "1.1",
+    "4.1",
+    "7.1"
+   ],
+   "detail": "Filed citation of ArithmeticTensorProductFormulaPartIV §3, refused by the section check. Planned here as 0.4 on BooleanCircuitsAndBitArithmetic §1.5; the library's cost rules are not stated, and the gate counts resting on them keep status T2.",
+   "needs": "Encodings on pins, Gates by derivations over B₂, Checks, permutation calls with validity and the idle call, Tagged.",
+   "supplier": "ArithmeticTensorProductFormulaPartVIII",
+   "section": "§0.4"
+  },
+  {
+   "slug": "specification-paid-functions",
+   "title": "Paid functions",
+   "neededBy": [
+    "0.5",
+    "2.1",
+    "8.2",
+    "11.2"
+   ],
+   "detail": "Filed citation of ArithmeticTensorProductFormulaPartIV §5, refused by the section check. Planned here as 0.5 with its derived rules; the soundness statement is not needed here.",
+   "needs": "Certificates of an upper price generated by eight rules on views of ℝ^k.",
+   "supplier": "ArithmeticTensorProductFormulaPartVIII",
+   "section": "§0.5"
+  },
+  {
+   "slug": "specification-objects-at-a-scale",
+   "title": "Workers, partitions and the return rail",
+   "neededBy": [
+    "0.6",
+    "8.2",
+    "11.1",
+    "13.1"
+   ],
+   "detail": "Filed citations of ArithmeticTensorProductFormulaPartIV, Notation, §§6(a)–(b) and 7(b), refused by the section check. Planned here as 0.6 (only the objects this roadmap uses: no exteriors, commands, plans or prepared networks).",
+   "needs": "Pages, slots, sockets, settings, inputs, workers, taggable workers, partitions, the socket and rail views and the return rail.",
+   "supplier": "ArithmeticTensorProductFormulaPartVIII",
+   "section": "§0.6"
+  },
+  {
+   "slug": "specification-fast-forms-and-speed",
+   "title": "Fast forms, Speed and the speed class",
+   "neededBy": [
+    "0.8",
+    "13.1",
+    "14.1",
+    "14.2"
+   ],
+   "detail": "Filed citations of ArithmeticTensorProductFormulaPartIV §§7(a), 7(c) and 8(S), refused by the section check. Planned here as 0.8.",
+   "needs": "Fast forms, the predicate Speed and the statement of the speed class.",
+   "supplier": "ArithmeticTensorProductFormulaPartVIII",
+   "section": "§0.8"
+  },
+  {
+   "slug": "specification-stamps",
+   "title": "Markets, quotes, forms, Offers and the stamp class",
+   "neededBy": [
+    "0.9",
+    "9.1",
+    "9.2",
+    "10.2"
+   ],
+   "detail": "Filed citation of ArithmeticTensorProductFormulaPartIV §10, refused by the section check. Planned here as 0.9 (definitions and the statement of the stamp class, taken as a hypothesis as filed; its proof stays with the specification of the induction).",
+   "needs": "Markets, requests, quotes, keys, forms, soundness, Offers and the statement of the stamp class.",
+   "supplier": "ArithmeticTensorProductFormulaPartVIII",
+   "section": "§0.9"
+  },
+  {
+   "slug": "specification-frames-and-orientation",
+   "title": "Frames, validity and the orientation class",
+   "neededBy": [
+    "0.7",
+    "9.1",
+    "10.1",
+    "10.2"
+   ],
+   "detail": "Filed citations of ArithmeticTensorProductFormulaPartV §§1(b), 1(vi), 2(e), 7(b) and 7(iii), refused by the section check. Planned here as 0.7 for the wire pseudometrics of dual-test prices over ℚ, as the library states them; the orientation class is a statement taken as a hypothesis, as filed.",
+   "needs": "Frames of dimension k, η-validity for dual-test prices over ℚ on every set, and the statement of the orientation class.",
+   "supplier": "ArithmeticTensorProductFormulaPartVIII",
+   "section": "§0.7"
+  },
+  {
+   "slug": "unique-neighbours-and-peeling",
+   "title": "Unique neighbours and peeling in left-regular bipartite multigraphs",
+   "neededBy": [
+    "5.1",
+    "5.2"
+   ],
+   "detail": "Filed addition to ExpanderGraphsPartII Layer 2, written in that roadmap's own terms (bare ids are its own; no status line). For a left-regular bipartite multigraph E : [n] × [r] → [m] with expansion A > 0 up to size K and |S| ≤ K: |N(S)| + |N(S′)| ≤ r·|S|, S′ the vertices of S with no edge at a unique neighbour, hence |S′| ≤ ((r − A)/A)·|S|; for A ≥ 2r/3, peeling empties S in ⌊log₂|S|⌋ + 1 rounds and the chosen edges form a matching saturating S. Route: double counting of the edges of S; halving; a chosen edge's end receives no other edge of the current set, and later sets are subsets. Needs line in the supplier: `*Needs:* Layers 1 and 2.`",
+   "needs": "ExpanderGraphsPartII Layer 2 defines bipartite vertex expansion with equal sides and states no unique-neighbour inequality or peeling.",
+   "supplier": "ExpanderGraphsPartII",
+   "section": "Layer 2: Vertex Expansion Theory (new §2.1 at the end of the layer)"
+  },
+  {
+   "slug": "unbalanced-random-bipartite-expanders",
+   "title": "Unbalanced random bipartite expanders",
+   "neededBy": [
+    "5.1"
+   ],
+   "detail": "Filed addition to ExpanderGraphsPartII §3.1, placed at the end of its Layer 3 and written in that roadmap's own terms (bare ids are its own; no status line). For integers n, m, K ≥ 1, r ≥ 2 with K ≤ n and real 1 ≤ A < r − 1 with e^(1+A)·A^(r−A)·n·K^(r−A−1) ≤ m^(r−A)/3, at least half of the uniform tuples M : [r] → ([n] → [m]) give a left-regular bipartite multigraph with expansion A up to size K. Route: union bound over s, S and T with C(n, s) ≤ (en/s)^s and C(m, t) ≤ (em/(As))^(As). Needs line in the supplier: `*Needs:* 2.1; 3.1; Mathlib `Nat.choose_le_pow_div`, `Real.exp`.`",
+   "needs": "ExpanderGraphsPartII §3.1 treats equal sides with its own constants (K = n/(e³r⁴), A = r − 2), not a case of this statement.",
+   "supplier": "ExpanderGraphsPartII",
+   "section": "Layer 3: Random regular graphs are good expanders (new §3.3 at the end of the layer)"
+  },
+  {
+   "slug": "sub-gaussian-sampling-without-replacement",
+   "title": "Sampling without replacement in sub-Gaussian and permutation form",
+   "neededBy": [
+    "7.2"
+   ],
+   "detail": "Filed addition to ChernoffBoundsForBoundedSums Layer 5, after §5.2, written in that roadmap's own terms (bare ids are its own; no status line). (1) For x : κ → [a, b] with mean μ and ι embedding into κ, E exp(t·(Y − |ι|·μ)) ≤ exp(t²·|ι|·(b − a)²/8) for every real t, Y the sample sum without replacement; (2) for finitely many pairs (x_k, z_k) on a nonempty finite I and |K| ≤ e^v, some permutation σ of I has t·(Σ_(i∈z_k) x_k(σ(i)) − |z_k|·μ_k) ≤ v + t²·|I|·(b − a)²/8 for every k. Route: 5.1 with exp, Hoeffding's lemma (Mathlib ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc); for (2), a uniform permutation read along z_k is a sample without replacement (Tau Ceti TauCeti.Probability.blockLaw_permutedPopulation_of_embedding), then (1) and a union bound over k. Needs line in the supplier: `*Needs:* 5.1; 5.2; Tau Ceti ...; Mathlib ...` as in its units.",
+   "needs": "ChernoffBoundsForBoundedSums §§5.1–5.2 give the comparison and the Poisson bounds without replacement, not the sub-Gaussian form for every real t or the permutation form with a union bound.",
+   "supplier": "ChernoffBoundsForBoundedSums",
+   "section": "Layer 5: sampling without replacement (new §5.3 at the end of the layer)"
+  }
+ ]
+}
