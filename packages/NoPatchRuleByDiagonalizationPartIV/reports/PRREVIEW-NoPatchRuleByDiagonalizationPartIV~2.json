@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartIV~2",
+  "head": "c6307c47e0d3b1bde434ed5adcddad6984ef8b8d",
+  "pr": 7992,
+  "folder": "NoPatchRuleByDiagonalizationPartIV",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change in the folder). Seeded sample 1.5, 1.7, 2.1, 3.3, 3.4, 3.5, 4.2, 4.4, 4.5, 4.6, 5.1, 5.2, 6.1, 6.2, 6.4 and the six headlines read against OAI26lib at 25d68c0, cost by cost; all 322 cited declaration names exist in the files named. Numeric Checks recomputed (8.1 toy scale and towers, 3.4 signed test, 6.4 inequalities, 7.2 exhaustive cases, 4.5 costs). 25 supplier citations resolved at the open heads of NoPatchRuleByDiagonalization, NoPatchRuleByDiagonalizationPartII, BooleanCircuitsAndBitArithmetic and ArithmeticTensorPricesPartII. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with six sorry warnings only; one-tactic probe closes none. Filed text: 15 sections compared, no departure. Scope: in scope by maintainers' decision 1. Three small corrections (description, Summary wording), one format note, one licence question for the human reviewers.",
+  "text": "57107f38105fada8",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c6307c47e0d3b1bde434ed5adcddad6984ef8b8d",
+   "head": "ebd31d135f4509ef06c433b8250913a76c72ea15",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "NoPatchRuleByDiagonalizationPartIV"
+   ],
+   "corrections": true
+  }
+ }
+}
