@@ -740,7 +740,7 @@ Route. Induction on the certificate.
 - Products: Z × Z′, T ⊗ T′ and F·F′, by law (2). Pull-back: pure functions pull back.
 - Moving: the moved U has H-price r·H(U, T), by exactness (dilation and translation).
 - Summed indices: let U be the view in which p_i and q_i see y_i. Summing a trace on V × U over the indices of U gives a trace on V with tensor 1 ⊗ T on (indices of U) × Z, of cost a + H(U, 1)/ln 2. Here H(U, 1) = Σ_i ‖p_i − q_i‖·ln|Y_i| by (c) at c_C = 0 and law (2), which is at most the stated cost times ln 2. If some Y_i is empty the tensor is 0, of price −∞.
-- Sums of N:
+- Sums of N (for N = 0 the sum is the zero function, with the trace T = 0):
   - By (b), each summand extends to the layout of the expansion of V, with price at most a·ln 2.
   - Let s = {p} ∪ (support of V). The Fold of ArithmeticTensorProductFormulaPartIII §3.3(ii), at the width w(s) + (|s| + 1)·c_C with c_C = 0, bounds the sum by a·ln 2 + w(s)·⌈log₂ N⌉·ln 2.
   - w(s) ≤ 2k·r ≤ 8k·r by (c), and the sum is a trace through the layout itself.
@@ -758,7 +758,7 @@ Locators: OAI26lib HeckeWeil/Flats/Paid.lean (Paid, the eight rules), HeckeWeil/
 
 ### 8.4 Paid certificates
 
-This definition belongs in ArithmeticTensorProductFormulaPartIV, with its certificates of an upper price (its Layer 5). It is stated here because the soundness statement 8.3(a) is about it.
+This definition belongs in ArithmeticTensorProductFormulaPartIV, with its certificates of an upper price. It is stated here because the soundness statement 8.3(a) is about it.
 
 Fix k ∈ ℕ. Points are those of ℝ^k, and views are those of ArithmeticTensorProductFormula §3.1 on the points of ℝ^k. A function on X is *seen at* a point p under a view V if it is constant on the classes of ~_p. For s : Y → X, a view W of Y *sees at least what V sees through s* if y ~_q y′ under W implies s(y) ~_q s(y′) under V, at every point q. For a finite set X, a view V of X, f : X → ℚ and a ∈ ℝ, f is *paid at a on V* if this follows by finitely many applications of eight rules:
 - (mono) if f is paid at a on V and a ≤ b, then f is paid at b on V;
@@ -782,7 +782,7 @@ Locators: OAI26lib HeckeWeil/Flats/Paid.lean (joint; Paid and its eight construc
 
 **Checks.**
 
-- *Negative costs.* Only the zero function is paid at a negative cost. By induction on the rules: (zero) concludes with the zero function and (here) at cost 0; every other rule that concludes at a negative cost has a premise at a negative cost, since (mono) and (pull) do not lower the cost of their premise, (wires) and (mix) add costs at least 0, (mul) adds two costs, and (place) multiplies one by r > 0; and these rules send a premise that is the zero function to the zero function.
+- *Negative costs.* Only the zero function is paid at a negative cost. By induction on the rules: (zero) concludes with the zero function, (here) concludes at cost 0, and (mix) over an empty index set has no premise and concludes with the empty sum, the zero function. Every other rule that concludes at a negative cost has a premise at a negative cost, the zero function by induction, and then concludes with the zero function: (mono) and (pull) do not lower the cost of their one premise, (wires) adds a cost at least 0 to it and (place) multiplies it by r > 0, and these four carry the zero function to the zero function; (mul) adds two costs, so one factor is the zero function, and so is the product; (mix) over a nonempty index set adds a cost at least 0 to the cost a that all its premises share, so every f_i is the zero function, and so is their sum. For instance (mix) with I empty and a = −5 pays the empty sum at −5 + 8k·r·⌈log₂ 0⌉ = −5, as ⌈log₂ 0⌉ = 0, and that sum is the zero function.
 - *A wire.* For a finite Y and points p, q, the wire indicator [y = y′] on Y × Y, under the view in which p sees y and q sees y′, is paid at ‖p − q‖·⌈log₂|Y|⌉. Add z ∈ Y, seen at p and at q: then [y = z] is seen at p and [z = y′] at q, their product is paid at 0 (here, mul), and (wires) sums out z, since Σ_z [y = z]·[z = y′] = [y = y′]. For |Y| = 3 and ‖p − q‖ = 1 the cost is ⌈log₂ 3⌉ = 2.
 - *Moving multiplies the cost.* Take |Y| = 2 and the wire between p = e_1/2 and q = −e_1/2 in ℝ¹, paid at 1 by the previous Check. (place) with x ↦ 2x carries it to the wire between the poles e_1 and −e_1, paid at 2, the cost the previous Check gives there directly. That wire is the return rail at k = n = 1, of price 2·ln 2 for every exact price over ℚ (9.1(iii)). A rule that divided the cost by r would pay it at 1/2, below its price, against the soundness 8.3.
 
@@ -892,7 +892,7 @@ Locators: OAI26lib HeckeWeil/Flats/Barrier/Obstruction.lean (obstruction).
 
 ### 9.4 Tips, closeness, the rail view and the return rail
 
-The rail view, the deck and the return rail belong in ArithmeticTensorProductFormulaPartIV, with its trips (its Layer 7), and tips with its conventions. They are stated here because the obstruction 9.3 is about them. Closeness is that of ArithmeticTensorPrices §3.1.
+The rail view, the deck and the return rail belong in ArithmeticTensorProductFormulaPartIV, with its trips, and tips with its conventions. They are stated here because the obstruction 9.3 is about them. Closeness is that of ArithmeticTensorPrices §3.1.
 
 - A *tip* of dimension k is an axis t = (σ, i) of dimension k (Conventions), placed at pole(t) = σ·e_i. There are 2k tips, at 2k distinct points.
 - *Closeness.* For z ∈ ℕ and rationals x and y, Near_z(x, y) says that x and y are z-close in the sense of ArithmeticTensorPrices §3.1. By its clause on real numbers, this holds exactly when some integer j has |x − y − 2^z·j| ≤ 2^(−z).
@@ -955,7 +955,7 @@ Locators: OAI26lib HeckeWeil/Flats/Barrier.lean (loc, the completions of ℚ; sa
 
 ### 10.2 Scales and largeness
 
-This definition belongs in ArithmeticTensorProductFormulaPartIV, with its scales and errors (its Layer 1). It is stated here because the barrier 10.1 is a statement about scales.
+This definition belongs in ArithmeticTensorProductFormulaPartIV, with its scales and errors. It is stated here because the barrier 10.1 is a statement about scales.
 
 Let g = 10^18. A *scale* c consists of natural numbers k, M, R0, R, dS, S, dp, dJ, dH, dT, r0, r, s, p, J, H, T, h, P, E and q such that:
 - 1 ≤ k ≤ M, M ≥ g, R0 ≥ g·M, R ≥ g·R0 and dS ≥ g·R;
@@ -983,7 +983,7 @@ Locators: OAI26lib HeckeWeil/Flats/Scale.lean (Scale, Large; Large.exists_scale,
 
 ### 10.3 Trips
 
-This definition belongs in ArithmeticTensorProductFormulaPartIV, with its fast functions, speed and trips (its Layer 7). It is stated here because the barrier 10.1 is a statement about trips.
+This definition belongs in ArithmeticTensorProductFormulaPartIV, with its fast functions, speed and trips. It is stated here because the barrier 10.1 is a statement about trips.
 
 Let c be a scale of dimension k (10.2). A *trip at c* consists of:
 - n ∈ ℕ with n ≤ E and E ≤ n + ⌊E/r^900⌋;
@@ -1043,9 +1043,9 @@ Owned here:
 
 Sections owned here that belong beside a section of another roadmap:
 - 2.3(e), the k-dimensional form of ArithmeticTensorPricesPartII §6.2(a), belongs beside that section; it is stated here in that section's generality, for every class.
-- 8.4 (paid certificates), 9.4 (tips, the rail view, the deck and the return rail), 10.2 (scales and largeness) and 10.3 (trips) belong in ArithmeticTensorProductFormulaPartIV, the specification of the family's induction: 8.4 with its certificates of an upper price (its Layer 5), 10.2 with its scales (its Layer 1), the rest with its trips (its Layer 7) and its conventions. They are stated here, where the barrier first needs them. 8.3(a), the soundness of paid certificates, and 10.1, for k ≥ 2 the barrier class of the induction, are the single statements of both, and ArithmeticTensorProductFormulaPartIV takes them from here.
+- 8.4 (paid certificates), 9.4 (tips, the rail view, the deck and the return rail), 10.2 (scales and largeness) and 10.3 (trips) belong in ArithmeticTensorProductFormulaPartIV, the specification of the family's induction: 8.4 with its certificates of an upper price, 10.2 with its scales, the rest with its trips and its conventions. They are stated here, where the barrier first needs them. 8.3(a), the soundness of paid certificates, and 10.1, for k ≥ 2 the barrier class of the induction, are the single statements of both, and ArithmeticTensorProductFormulaPartIV takes them from here.
 
-Sections this roadmap adds to a roadmap on main, written out in the supplier contracts:
+Sections this roadmap adds to CATZeroSpaces, written out in the supplier contracts:
 - CATZeroSpaces §1.4, the averaged quadrilateral inequality on a finite abelian group;
 - CATZeroSpaces §5.3, the flat strip for two flats.
 
@@ -1119,7 +1119,7 @@ Comparisons, not dependencies: 4.1(a) at exponent 2 with the cube inequality of 
 - §§5.1, 5.2: flat rectangles and the flat strip of two lines, generalised by the section added after them.
 
 Sections this roadmap adds to CATZeroSpaces:
-- **§1.4 (end of Layer 1), the averaged quadrilateral inequality.** Let G be a finite abelian group and D a real function on G × G that is symmetric, vanishes on the diagonal, and satisfies D(w, y) + D(x, z) ≤ D(w, x) + D(x, y) + D(y, z) + D(z, w) for all w, x, y, z. An example is D(x, y) = d(ψ x, ψ y)² for a map ψ of G into a CAT(0) pseudometric space, by §1.3. Then E(a) = |G|^(−1)·Σ_(x∈G) D(x, x + a) satisfies E(a + b) + E(b − a) ≤ 2E(a) + 2E(b) for all a, b. If x + x = 0 for every x, this reads E(a + b) ≤ E(a) + E(b). Route: the quadrilateral inequality at x, x + a, x + a + b, x + b, whose two diagonals have displacements a + b and b − a, summed over x. Check: on ℤ/8 with D the squared distance of the eighth roots of unity, E(2) = 2 exceeds E(1) + E(1) ≈ 1.171573, while E(2) + E(0) = 2 ≤ 4E(1) ≈ 2.343146.
+- **§1.4 (end of Layer 1), the averaged quadrilateral inequality.** Let G be a finite abelian group and D a real function on G × G that is symmetric, vanishes on the diagonal, and satisfies D(w, y) + D(x, z) ≤ D(w, x) + D(x, y) + D(y, z) + D(z, w) for all w, x, y, z. An example is D(x, y) = d(ψ x, ψ y)² for a map ψ of G into a CAT(0) pseudometric space, by §1.3. Then E(a) = |G|^(−1)·Σ_(x∈G) D(x, x + a) satisfies E(a + b) + E(b − a) ≤ 2E(a) + 2E(b) for all a, b. If x + x = 0 for every x, this reads E(a + b) ≤ E(a) + E(b). Route: the quadrilateral inequality at x, x + a, x + a + b, x + b, whose two diagonals have displacements a + b and b − a, summed over x. Check: on ℤ/8 with D the squared distance of the eighth roots of unity, E(2) = 2 exceeds E(1) + E(1) ≈ 1.171573, while E(2) + E(0) = 2 ≤ 4E(1) ≈ 2.343146. Its needs line, in the form CATZeroSpaces writes: 1.3 (quadrilateral inequality).
 - **§5.3 (end of Layer 5), the flat strip for two flats.** Let X be a CAT(0) pseudometric space, E a finite-dimensional real inner product space and f, g : E → X isometric embeddings at bounded distance, B = sup_x d(f x, g x) < ∞. Then d(f(x + z), g(y + z)) = d(f x, g y) for all x, y, z. Moreover some o ∈ E minimises y ↦ d(f 0, g y), and for every such o, with D = d(f 0, g o), d(f x, g(o + y))² = D² + ‖x − y‖² for all x, y: after the translation y ↦ o + y of g, the two flats have the distances of E × {0} and E × {D} in E × ℝ. For dim E = 1 this is §5.2. The route uses only three inequalities at points of f(E) ∪ g(E), which hold in a CAT(0) space because f and g map segments to geodesic segments:
   - (H1) d(f((1 − t)x + t·x′), g((1 − t)y + t·y′)) ≤ (1 − t)·d(f x, g y) + t·d(f x′, g y′), by Busemann convexity (§2.1);
   - (H2) d(f x, g((1 − t)y + t·y′))² ≤ (1 − t)·d(f x, g y)² + t·d(f x, g y′)² − t(1 − t)·‖y − y′‖², by the CN inequality along a geodesic (`TauCeti.IsGeodesicSegment.dist_sq_le`);
@@ -1132,6 +1132,8 @@ Sections this roadmap adds to CATZeroSpaces:
   - (equality) d(f z, g(o + z)) = D by translation invariance, so (H3) at f x, g(o + y), f y, g(o + x) bounds the sum of the two squared cross distances by 2D² + 2‖x − y‖², while each is at least D² + ‖x − y‖².
 
   Check: two parallel lines at height 0.8 in ℝ², f(x) = (x, 0) and g(y) = (y + 0.3, 0.8), give o = −0.3, D = 0.8 and d(f x, g(o + y))² = 0.64 + (x − y)².
+
+  Its needs line, in the form CATZeroSpaces writes: 1.3 (quadrilateral inequality), 2.1; Tau Ceti `TauCeti.IsGeodesicSegment.dist_sq_le`, `TauCeti.isGeodesicSegment_lineMap`, `TauCeti.IsGeodesicSegment.comp_isometry`; Mathlib `ProperSpace`, `IsCompact.exists_isMinOn`. The route does not use §5.2, its case dim E = 1.
 
 ## References
 

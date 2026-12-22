@@ -907,7 +907,7 @@
      "id": "8.4",
      "kind": "definition",
      "name": "TauCeti.ArithmeticTensor.IsPaidAt",
-     "statement": "Paid certificates (belongs in ArithmeticTensorProductFormulaPartIV, with its certificates of an upper price, its Layer 5): for k ∈ ℕ, views of finite sets on ℝ^k (ArithmeticTensorProductFormula §3.1), f : X → ℚ is paid at a ∈ ℝ on V if this follows by finitely many applications of eight rules: mono (raise the cost), zero (the zero function at every cost), here (a function seen at one point at cost 0), mul (costs add), pull (along s : Y → X to a view seeing at least what V sees through s), wires (summing out Π_i Y_i, Y_i seen whole at p_i and q_i, adds Σ_i ‖p_i − q_i‖·⌈log₂|Y_i|⌉), mix (a sum over a finite I of functions paid at a, support of V within r ≥ 0 of one point, at a + 8k·r·⌈log₂|I|⌉), place (moving by x ↦ r·x + p, r > 0, multiplies the cost by r). Constants are paid at 0; c·f and finer views keep the cost; finite products add costs.",
+     "statement": "Paid certificates (belongs in ArithmeticTensorProductFormulaPartIV, with its certificates of an upper price): for k ∈ ℕ, views of finite sets on ℝ^k (ArithmeticTensorProductFormula §3.1), f : X → ℚ is paid at a ∈ ℝ on V if this follows by finitely many applications of eight rules: mono (raise the cost), zero (the zero function at every cost), here (a function seen at one point at cost 0), mul (costs add), pull (along s : Y → X to a view seeing at least what V sees through s), wires (summing out Π_i Y_i, Y_i seen whole at p_i and q_i, adds Σ_i ‖p_i − q_i‖·⌈log₂|Y_i|⌉), mix (a sum over a finite I of functions paid at a, support of V within r ≥ 0 of one point, at a + 8k·r·⌈log₂|I|⌉), place (moving by x ↦ r·x + p, r > 0, multiplies the cost by r). Constants are paid at 0; c·f and finer views keep the cost; finite products add costs.",
      "hypotheses": [
       "X, Y, Y_i finite",
       "r ≥ 0 in mix, r > 0 in place"
@@ -925,7 +925,7 @@
       {
        "name": "negativeCost",
        "kind": "degenerate",
-       "statement": "Only the zero function is paid at a negative cost (induction on the rules)."
+       "statement": "Only the zero function is paid at a negative cost (induction on the rules: zero gives 0; mix over an empty I has no premise and gives the empty sum, 0, e.g. at a = −5; every other rule concluding below 0 has a premise below 0, which is 0, and then concludes with 0; mix over a nonempty I has all premises at the same cost a)."
       },
       {
        "name": "wire",
@@ -1061,7 +1061,7 @@
      "id": "9.4",
      "kind": "definition",
      "name": "TauCeti.ArithmeticTensor.returnRailWord",
-     "statement": "Tips, closeness, the rail view and the return rail (the rail view, deck and return rail belong in ArithmeticTensorProductFormulaPartIV, with its trips, its Layer 7; tips with its conventions): a tip of dimension k is an axis (σ, i) placed at pole σ·e_i; Near_z(x, y) for rationals is z-closeness of ArithmeticTensorPrices §3.1, i.e. some integer j has |x − y − 2^z·j| ≤ 2^(−z); the rail view of x : {tips} → A is the product of atom_(pole t)(A); the deck is the dense layout with the letter of t at pole(t); ret(x) = 1 if x(1, i) = x(−1, i) for every i, else 0.",
+     "statement": "Tips, closeness, the rail view and the return rail (the rail view, deck and return rail belong in ArithmeticTensorProductFormulaPartIV, with its trips; tips with its conventions): a tip of dimension k is an axis (σ, i) placed at pole σ·e_i; Near_z(x, y) for rationals is z-closeness of ArithmeticTensorPrices §3.1, i.e. some integer j has |x − y − 2^z·j| ≤ 2^(−z); the rail view of x : {tips} → A is the product of atom_(pole t)(A); the deck is the dense layout with the letter of t at pole(t); ret(x) = 1 if x(1, i) = x(−1, i) for every i, else 0.",
      "hypotheses": [
       "A finite"
      ],
@@ -1138,7 +1138,7 @@
      "id": "10.2",
      "kind": "definition",
      "name": "TauCeti.ArithmeticTensor.InductionScale",
-     "statement": "Scales and largeness (belongs in ArithmeticTensorProductFormulaPartIV, with its scales and errors, its Layer 1): g = 10^18; a scale is k, M, R0, R, dS, S, dp, dJ, dH, dT, r0, r, s, p, J, H, T, h, P, E, q ∈ ℕ with 1 ≤ k ≤ M, M ≥ g, R0 ≥ gM, R ≥ gR0, dS ≥ gR; S = 2^dS, dp = MS, dJ = S², dH = 10dJ, dT = S⁴, r0 = 2^R0, r = 2^R, s = 2^S, p = 2^dp, J = 2^dJ, H = 2^dH, T = 2^dT, h = p^10000, P = ⌊2^h h/s⁴⌋, E = TP, q = ⌊H/p^20⌋; S ≥ g dS, dp ≥ gS, dJ ≥ g dp, dT ≥ g dJ, h ≥ g dT. Large_k(Q): for all large M, then R0, then R, then dS (nested eventually), every scale of dimension k with these values has Q. Bounds: R ≥ 10^36 k, S ≥ R, S ≥ 11, r ≤ s, r ≥ 13k + 7, r^400 ≥ 4k, h ≥ S⁴ ≥ 4S, P ≥ 1, E ≥ 2^(S⁴). Q at every scale of dimension k gives Large_k(Q).",
+     "statement": "Scales and largeness (belongs in ArithmeticTensorProductFormulaPartIV, with its scales and errors): g = 10^18; a scale is k, M, R0, R, dS, S, dp, dJ, dH, dT, r0, r, s, p, J, H, T, h, P, E, q ∈ ℕ with 1 ≤ k ≤ M, M ≥ g, R0 ≥ gM, R ≥ gR0, dS ≥ gR; S = 2^dS, dp = MS, dJ = S², dH = 10dJ, dT = S⁴, r0 = 2^R0, r = 2^R, s = 2^S, p = 2^dp, J = 2^dJ, H = 2^dH, T = 2^dT, h = p^10000, P = ⌊2^h h/s⁴⌋, E = TP, q = ⌊H/p^20⌋; S ≥ g dS, dp ≥ gS, dJ ≥ g dp, dT ≥ g dJ, h ≥ g dT. Large_k(Q): for all large M, then R0, then R, then dS (nested eventually), every scale of dimension k with these values has Q. Bounds: R ≥ 10^36 k, S ≥ R, S ≥ 11, r ≤ s, r ≥ 13k + 7, r^400 ≥ 4k, h ≥ S⁴ ≥ 4S, P ≥ 1, E ≥ 2^(S⁴). Q at every scale of dimension k gives Large_k(Q).",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -1171,7 +1171,7 @@
      "id": "10.3",
      "kind": "definition",
      "name": "TauCeti.ArithmeticTensor.HasTrip",
-     "statement": "Trips (belongs in ArithmeticTensorProductFormulaPartIV, with its fast functions, speed and trips, its Layer 7): a trip at a scale c of dimension k is n ≤ E with E ≤ n + ⌊E/r^900⌋, a finite A with 2^n elements and f : ({tips} → A) → ℚ with Near_(rE)(ret(x), f(x)) and |f(x)| ≤ 2^(E s^500) for every x, and f paid at 2kE − ⌊E/r^500⌋ on the rail view.",
+     "statement": "Trips (belongs in ArithmeticTensorProductFormulaPartIV, with its fast functions, speed and trips): a trip at a scale c of dimension k is n ≤ E with E ≤ n + ⌊E/r^900⌋, a finite A with 2^n elements and f : ({tips} → A) → ℚ with Near_(rE)(ret(x), f(x)) and |f(x)| ≤ 2^(E s^500) for every x, and f paid at 2kE − ⌊E/r^500⌋ on the rail view.",
      "hypotheses": [
       "c a scale (10.2)"
      ],
@@ -1296,7 +1296,7 @@
    "neededBy": [
     "4.1"
    ],
-   "detail": "Let G be a finite abelian group and D : G × G → ℝ symmetric, zero on the diagonal, with D(w,y) + D(x,z) ≤ D(w,x) + D(x,y) + D(y,z) + D(z,w) for all w, x, y, z (for instance D(x,y) = d(ψx, ψy)² for ψ : G → a CAT(0) pseudometric space, by §1.3). Then E(a) = |G|^(−1) Σ_x D(x, x+a) satisfies E(a+b) + E(b−a) ≤ 2E(a) + 2E(b); at exponent 2 this is E(a+b) ≤ E(a) + E(b). Route: the quadrilateral inequality at x, x+a, x+a+b, x+b (diagonals of displacements a+b and b−a), summed over x. Check: ℤ/8 with the eighth roots of unity: E(2) = 2 > 2E(1) ≈ 1.171573, while E(2) + E(0) = 2 ≤ 4E(1) ≈ 2.343146.",
+   "detail": "Let G be a finite abelian group and D : G × G → ℝ symmetric, zero on the diagonal, with D(w,y) + D(x,z) ≤ D(w,x) + D(x,y) + D(y,z) + D(z,w) for all w, x, y, z (for instance D(x,y) = d(ψx, ψy)² for ψ : G → a CAT(0) pseudometric space, by §1.3). Then E(a) = |G|^(−1) Σ_x D(x, x+a) satisfies E(a+b) + E(b−a) ≤ 2E(a) + 2E(b); at exponent 2 this is E(a+b) ≤ E(a) + E(b). Route: the quadrilateral inequality at x, x+a, x+a+b, x+b (diagonals of displacements a+b and b−a), summed over x. Check: ℤ/8 with the eighth roots of unity: E(2) = 2 > 2E(1) ≈ 1.171573, while E(2) + E(0) = 2 ≤ 4E(1) ≈ 2.343146. Needs line of the unit, in CATZeroSpaces's form: 1.3 (quadrilateral inequality).",
    "needs": "CATZeroSpaces states the quadrilateral inequality for quadruples but not its average over translations in a finite abelian group.",
    "supplier": "CATZeroSpaces",
    "section": "Layer 1: three definitions of CAT(0)"
@@ -1307,7 +1307,7 @@
    "neededBy": [
     "3.1"
    ],
-   "detail": "Let X be a CAT(0) pseudometric space, E a finite-dimensional real inner product space and f, g : E → X isometric embeddings with B = sup_x d(f x, g x) < ∞. Then d(f(x+z), g(y+z)) = d(f x, g y); some o minimises y ↦ d(f 0, g y), and for every such o, with D = d(f 0, g o), d(f x, g(o+y))² = D² + ‖x − y‖². For dim E = 1 this is §5.2. The route uses only (H1) d(f((1−t)x + t x′), g((1−t)y + t y′)) ≤ (1−t) d(f x, g y) + t d(f x′, g y′) (Busemann convexity, §2.1), (H2) d(f x, g((1−t)y + t y′))² ≤ (1−t) d(f x, g y)² + t d(f x, g y′)² − t(1−t)‖y − y′‖² (TauCeti.IsGeodesicSegment.dist_sq_le) and (H3) the quadrilateral inequality of §1.3, at points of f(E) ∪ g(E); so the conclusion holds in any pseudometric space where (H1)–(H3) hold there. Route: translation invariance by (H1) at (f x, g y), (f(x+v), g(y+v)), v = z/t, error t(B + ‖x−y‖), t → 0; a nearest o on the compact closed ball of radius 2B (outside it d(f 0, g y) ≥ ‖y‖ − B > B); the lower bound D² + ‖o − a‖² ≤ d(f 0, g a)² by (H2) at f 0, g o, g a and minimality, divided by t; equality by (H3) at f x, g(o+y), f y, g(o+x). Check: f(x) = (x,0), g(y) = (y + 0.3, 0.8) in ℝ² give o = −0.3, D = 0.8.",
+   "detail": "Let X be a CAT(0) pseudometric space, E a finite-dimensional real inner product space and f, g : E → X isometric embeddings with B = sup_x d(f x, g x) < ∞. Then d(f(x+z), g(y+z)) = d(f x, g y); some o minimises y ↦ d(f 0, g y), and for every such o, with D = d(f 0, g o), d(f x, g(o+y))² = D² + ‖x − y‖². For dim E = 1 this is §5.2. The route uses only (H1) d(f((1−t)x + t x′), g((1−t)y + t y′)) ≤ (1−t) d(f x, g y) + t d(f x′, g y′) (Busemann convexity, §2.1), (H2) d(f x, g((1−t)y + t y′))² ≤ (1−t) d(f x, g y)² + t d(f x, g y′)² − t(1−t)‖y − y′‖² (TauCeti.IsGeodesicSegment.dist_sq_le) and (H3) the quadrilateral inequality of §1.3, at points of f(E) ∪ g(E); so the conclusion holds in any pseudometric space where (H1)–(H3) hold there. Route: translation invariance by (H1) at (f x, g y), (f(x+v), g(y+v)), v = z/t, error t(B + ‖x−y‖), t → 0; a nearest o on the compact closed ball of radius 2B (outside it d(f 0, g y) ≥ ‖y‖ − B > B); the lower bound D² + ‖o − a‖² ≤ d(f 0, g a)² by (H2) at f 0, g o, g a and minimality, divided by t; equality by (H3) at f x, g(o+y), f y, g(o+x). Check: f(x) = (x,0), g(y) = (y + 0.3, 0.8) in ℝ² give o = −0.3, D = 0.8. Needs line of the unit, in CATZeroSpaces's form: 1.3 (quadrilateral inequality), 2.1; Tau Ceti TauCeti.IsGeodesicSegment.dist_sq_le, TauCeti.isGeodesicSegment_lineMap, TauCeti.IsGeodesicSegment.comp_isometry; Mathlib ProperSpace, IsCompact.exists_isMinOn (the route does not use §5.2, its case dim E = 1).",
    "needs": "CATZeroSpaces §5.2 treats two geodesic lines in a CAT(0) metric space, not two isometric flats under hypotheses read only along the charts.",
    "supplier": "CATZeroSpaces",
    "section": "Layer 5: flatness"
