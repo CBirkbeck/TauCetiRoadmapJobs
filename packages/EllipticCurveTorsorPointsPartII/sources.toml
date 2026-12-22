@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticCurveTorsorPointsPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§2.2 Discriminant and height estimates for points on a torsor (p. 20); its paragraph Choosing small integral coefficients with Definition 2.8 (Log house), display (2.2) and the paragraph on scaling by one element of the field (p. 21)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T20:55:01Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked on the running heads of pp. 20 and 21). The section title, Definition 2.8 and display (2.2) agree with the filing. Same key and file as in the manifests of LocalDifferentsThroughEmbeddings and its Part II on the board. A comparison only (the closing subsection and the remarks introduced by 'the manuscript states'), never a route input."
+cited_for = ["Scope", "1.2", "1.3", "1.4", "1.7", "8"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory. Restated: ShaFiniteness/Adelic/{CRT, Modulus, Small, Round, Discriminant, World, Sections, Conjugate, Covariant, Entropy}; located only: RankCircuits/Place/{Complete (placeAPI, AdFrame.approx), Lattice (realizes)}, ShaFiniteness/Section/Discriminant (module docstring); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Adelic/CRT.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Adelic/CRT.lean"
+fetched_at = "2026-12-22T20:55:02Z"
+sha256 = "8caf2a571d16805be764958d5d54e6caf35d6c1bc1b9cff9456be4f77ca688be"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed. Keyed by ShaFiniteness/Adelic/CRT.lean (padV, IsRep, exists_rep, IsRep.unique, adelic_target). The 12 further files of the locator were read at the same commit through the same service; every declaration the filing names is where it says (its line ranges are lines of the files), and the three uses of the instance placeAPI are where the filing says. Consulted as text for definitions and routes, nothing built. The roadmap cites the library by file path and declaration name, never by line. Same key as in the family's other manifests on the board."
+cited_for = ["Scope", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]
