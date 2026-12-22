@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15847 mistakes recorded on the board: 8897 misprints, 4176 errors, 2250 gaps, 524 unparsed bullets.
+15849 mistakes recorded on the board: 8899 misprints, 4176 errors, 2250 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -8237,6 +8237,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Example 3.5, p. 12 of the arXiv version: the source says the standard unknot has Thurston–Bennequin number `1`; it should be `−1`, by its own formula in §2.2; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 - **Misprint** at Example 3.5, printed p. 12: the source says the standard Legendrian unknot has Thurston–Bennequin number 1; it should be −1; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 09c55d0, 2026-12-22, codex gpt-6-astra).
 - **Misprint** at Remark 3.4, printed p. 12: the source says the basepoint degree is twice the rotation number; it should be minus twice the rotation number; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 09c55d0, 2026-12-22, codex gpt-6-astra).
+- **Misprint** at Remark 3.4, printed p. 12: the source says the base-point variable of a component has degree twice its rotation number; it should be minus twice, as in its own §3.1; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 910e8bc, 2026-12-22, claude fable).
 - **Misprint** at Remark 3.4, printed p. 12 (published p. 114): the source says the basepoint degree is twice the rotation number; it should be minus twice that number, as the appended errata confirm; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at fe5bb77, 2026-12-22, codex gpt-6-astra).
 - **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable of the `i`-th component has degree twice the rotation number; it should be minus twice the rotation number, as in its §3.1; affects nothing; corrected in print at the errata list appended to the arXiv version (its last page). Found by SymplecticContactAndFloerTopologyDictionary (#41651 at ffdbfa0, 2026-12-21, claude fable).
 - **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable has degree twice the rotation number; it should be minus twice; affects nothing; corrected in print at the errata list of the arXiv version. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
@@ -12981,6 +12982,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## KMOS07
 
+- **Misprint** at Definition 4.6 and the display before it, §4.5: the source says the moduli space of trajectories from a to b is the stable manifold of a meeting the unstable manifold of a (then of b); it should be the unstable manifold of a meeting the stable manifold of b, as its next paragraph uses; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 910e8bc, 2026-12-22, claude fable).
 - **Misprint** at Definition 4.6, p. 19 of the arXiv version: the source says stable manifold of `a` and unstable manifold of `b`; it should be unstable of `a` and stable of `b`; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 - **Misprint** at §4.5, before Definition 4.4, p. 19 of the arXiv version: the source says the moduli space from `a` to `b` is the intersection of the stable and unstable manifolds of `a`; it should be the unstable manifold of `a` with the stable manifold of `b`; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 
