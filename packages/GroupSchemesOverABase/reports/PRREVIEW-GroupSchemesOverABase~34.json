@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroupSchemesOverABase~34",
+  "head": "825b153a109bd58e9c8bd2919cab9f8326e8d395",
+  "pr": 7673,
+  "folder": "GroupSchemesOverABase",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 89 changed lines since 784cd2c. Checked the new section 4.10 in full (three statements, route, five Checks, recomputed), the sections 4.5 and 4.6 it rests on, its two Suggested.lean declarations (elaboration: 27 sorry warnings, no error; one-tactic probe closes neither), 15 library declarations opened at the pins, duplication against Tau Ceti, Mathlib and the roadmaps on main and at open heads, the consumer citation from TwistedBundlesAndHermitianPencils 0.1. Automatic checks all passed; dependency check 0 problems, section check 0 findings. Same head as the previous review, whose four non-blocking remarks stand.",
+  "text": "064a0f885882de33",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "825b153a109bd58e9c8bd2919cab9f8326e8d395",
+   "head": "9f7a07aa2d1fb36d4537f657762198e995ed0f1c",
+   "findings": 2,
+   "lines": 46,
+   "folders": [
+    "GroupSchemesOverABase"
+   ],
+   "corrections": true
+  }
+ }
+}
