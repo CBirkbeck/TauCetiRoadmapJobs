@@ -52,7 +52,7 @@ This layer fixes the coefficient fields at the places of a number field, the pri
 (a) Let K be a number field and v a place of K. A *coefficient field* at v is a nontrivially normed field F with a ring map ι : K → F such that ‖ι(x)‖ = |x|_v for x ∈ K, with F ultrametric unless v is infinite. At a temperature t > 0 its tariff C_t (ArithmeticTensorProductFormula 2.1) has the norm of F as absolute value, the flag on exactly when v is infinite, and scale t. So c_(C_t) = t/2 at infinite v and 0 at finite v, and ‖ι∘T‖_(C_t) = ‖T‖_v for T over K. A family k = (F_v, ι_v)_v of coefficient fields at all places is *dense at infinity* if ι_v has dense range at every infinite v. Three families:
 - *The completions K_v.* At infinite v, Mathlib `NumberField.InfinitePlace.Completion` with its norm, in which K is dense (`AbsoluteValue.Completion.denseRange_coe` at the absolute value of v). At finite v, the v-adic completion with Mathlib `NumberField.FinitePlace.embedding`, whose norm is |·|_v^(d_v) with d_v = [K_v : ℚ_p] (`NumberField.FinitePlace.norm_embedding`); its power 1/d_v is again an ultrametric absolute value with the same topology, and with it the completion is a coefficient field at v. This family is dense at infinity for every K.
 - *The ℂ-family.* At infinite v, ℂ through an embedding inducing v (Mathlib `NumberField.InfinitePlace.embedding`); at finite v, K_v. It is dense at infinity exactly when K is totally complex (Mathlib `NumberField.IsTotallyComplex`): at a complex place the completion maps isometrically onto ℂ (`NumberField.InfinitePlace.Completion.extensionEmbedding`, `NumberField.InfinitePlace.Completion.isometry_extensionEmbedding`, `NumberField.InfinitePlace.Completion.surjective_extensionEmbedding_of_isComplex`), so the image of K is dense; at a real place the image lies in ℝ.
-- *The extended family.* The ℂ-family at infinite v, and at finite v an algebraic closure of K_v (Mathlib `AlgebraicClosure`) with its spectral norm, a nontrivially normed ultrametric field (`spectralNorm.nontriviallyNormedField`, `isNonarchimedean_spectralNorm`) whose norm extends that of K_v (`spectralNorm_extends`).
+- *The extended family.* The ℂ-family at infinite v, and at finite v an algebraic closure of K_v (Mathlib `AlgebraicClosure`) with the spectral norm over K_v carrying the normalised absolute value |·|_v of the first bullet, a nontrivially normed ultrametric field (`spectralNorm.nontriviallyNormedField`, `isNonarchimedean_spectralNorm`) whose norm extends |·|_v (`spectralNorm_extends`). Over Mathlib's completion, whose norm is |·|_v^(d_v), this is the 1/d_v power of the spectral norm: the spectral norm of a positive power of the norm is that power of the spectral norm, and a positive power of an ultrametric absolute value is again one.
 
 Lean: `CoeffField` (with the ring map ι, the identity ‖ι(x)‖ = |x|_v and ultrametricity at finite places), `CoeffField.tariff` (the tariff C_t), `CoeffFamily` and `CoeffFamily.DenseAtInfinity`.
 
@@ -66,6 +66,7 @@ Locators: OAI26lib HeckeWeil/T/Defs.lean (Coeff, Coeff.tariff, completion, big),
 
 - *Weights over ℚ(i).* ℚ(i) has one complex place, with n = [ℂ : ℝ]/2 = 1, and one place above 2, at 1 + i, with n = [ℚ₂(i) : ℚ₂]/2 = 1. For T = (1, i): ‖T‖_∞ = √2 ≈ 1.414214 and ‖T‖_v = 1 at every finite v.
 - *Normalisation at a finite place.* For K = ℚ(i) and v above 2, d_v = 2. Mathlib's norm gives |1 + i| = 1/2, and its square root gives |1 + i|_v = 2^(−1/2) ≈ 0.707107, the value extending |2|₂ = 1/2, since (1 + i)² = 2i.
+- *The extended family is normalised too.* For the same v, the spectral norm over Mathlib's completion extends Mathlib's norm and gives 1/2 at 1 + i, so with it the algebraic closure is no coefficient field at v; its square root gives 2^(−1/2) ≈ 0.707107. At √2, which lies outside ℚ₂(i), the minimal polynomial X² − 2 gives the spectral value 2^(−1/2) for the normalised norm and (1/4)^(1/2) = 1/2 for Mathlib's, again the square.
 - *Density fails at a real place.* For K = ℚ the ℂ-family takes ℚ into ℂ, with closure ℝ; so it is not dense at infinity, while the completions (ℝ at the real place) are.
 - *Ultrametricity is forced.* No coefficient field at a finite v is archimedean: ‖ι(2)‖ = |2|_v ≤ 1 and ‖ι(n)‖ = |n|_v ≤ 1 for every integer n, and a normed field whose integers are bounded is ultrametric.
 
@@ -110,7 +111,7 @@ Clause 5 follows from clause 1 and 1.4: P ↦ P°(L, T) is continuous by the def
 
 Lean: `PriceSpace` (the space of prices at a tariff, Conventions, "Formal statements") and `IsThermalFamily`, whose clause (4) asks for a continuous map of prices with the formula of τ_e that preserves μ_v.
 
-*Needs:* §§1.1, 1.2; ArithmeticTensorProductFormula 1.3; ArithmeticTensorProductFormula 2.3; Mathlib `MeasureTheory.Measure.Regular`, `MeasureTheory.Measure.support`, `MeasureTheory.Integrable`, `HasSum`; Tau Ceti `TauCeti.GlobalNumberFields.finprod_normAbs_eq_one`.
+*Needs:* §§1.1, 1.2, 1.4; ArithmeticTensorProductFormula 1.3; ArithmeticTensorProductFormula 2.3; Mathlib `MeasureTheory.Measure.Regular`, `MeasureTheory.Measure.support`, `MeasureTheory.Integrable`, `HasSum`; Tau Ceti `TauCeti.GlobalNumberFields.finprod_normAbs_eq_one`.
 
 Locators: OAI26lib HeckeWeil/T/Defs.lean (Thermal, ArithmeticPrices, BigArithmeticPrices).
 
@@ -142,7 +143,7 @@ Route.
 
 This clause belongs beside ArithmeticTensorProductFormula 2.3. Part I bounds scored prices in ArithmeticTensorProductFormula 4.5 at full tariffs; the route here uses no fullness.
 
-*Needs:* ArithmeticTensorProductFormula 2.1; ArithmeticTensorProductFormula 2.2; ArithmeticTensorProductFormula 2.3; Mathlib `isCompact_univ_pi`, `T2Space`.
+*Needs:* §§1.1, 3.1; ArithmeticTensorProductFormula 2.1; ArithmeticTensorProductFormula 2.2; ArithmeticTensorProductFormula 2.3; Mathlib `isCompact_univ_pi`, `T2Space`.
 
 Locators: OAI26lib HeckeWeil/T/Core/Compact.lean (the compactness of prices and of the books that obey the rules).
 
@@ -160,7 +161,7 @@ The weights and norms over ℚ(i) (1.1, 1.3); the one-site prices (1.4).
 
 ### Dependencies
 
-1.1 needs ArithmeticTensorProductFormula 2.1. 1.2 needs 1.1, ArithmeticTensorProductFormula 2.1, ArithmeticTensorProductFormula 2.2 and ArithmeticTensorProductFormula 2.3. 1.3 needs 1.1, 1.2, ArithmeticTensorProductFormula 1.3 and ArithmeticTensorProductFormula 2.3. 1.4 needs ArithmeticTensorProductFormula 2.1, ArithmeticTensorProductFormula 2.2 and ArithmeticTensorProductFormula 2.3.
+1.1 needs ArithmeticTensorProductFormula 2.1. 1.2 needs 1.1, ArithmeticTensorProductFormula 2.1, ArithmeticTensorProductFormula 2.2 and ArithmeticTensorProductFormula 2.3. 1.3 needs 1.1, 1.2, 1.4, ArithmeticTensorProductFormula 1.3 and ArithmeticTensorProductFormula 2.3. 1.4 needs 1.1, 3.1, ArithmeticTensorProductFormula 2.1, ArithmeticTensorProductFormula 2.2 and ArithmeticTensorProductFormula 2.3.
 
 ## Layer 2: flats
 
@@ -262,7 +263,7 @@ Route.
 
 Comparison. ArithmeticTensorProductFormula 4.3 gives, at full tariffs and for scored prices, the value of copies_u and the sum bound soft_(W(u)+c_C) + |u|·c_C·ln m. The Fold form here is stronger, since soft_(v+d)(x) ≤ soft_v(x) + d·ln m for m entries; the second step of the route gives that unscored sum bound directly at every tariff.
 
-*Needs:* §§3.1, 3.2; ArithmeticTensorProductFormula 1.3; ArithmeticTensorProductFormula 2.3; ArithmeticTensorProductFormula 3.1; ArithmeticTensorProductFormula 3.2.
+*Needs:* §§1.4, 3.1, 3.2; ArithmeticTensorProductFormula 1.3; ArithmeticTensorProductFormula 2.3; ArithmeticTensorProductFormula 3.1; ArithmeticTensorProductFormula 3.2.
 
 Locators: OAI26lib HeckeWeil/T/Core/Fold.lean (Direct.split, Split.rate, Split.crude), HeckeWeil/T/Core/Direct.lean (the price case).
 
@@ -279,13 +280,13 @@ The entry size and the ℓ² size at one site (3.1, 3.2); the wire (3.3).
 
 ### Dependencies
 
-3.1 needs ArithmeticTensorProductFormula 2.2, ArithmeticTensorProductFormula 2.3, ArithmeticTensorProductFormula 3.1 and ArithmeticTensorProductFormula 3.2. 3.2 needs 3.1, ArithmeticTensorProductFormula 2.3, ArithmeticTensorProductFormula 3.2 and LargeDeviations §6.1. 3.3 needs 3.1, 3.2, ArithmeticTensorProductFormula 1.3, ArithmeticTensorProductFormula 2.3, ArithmeticTensorProductFormula 3.1 and ArithmeticTensorProductFormula 3.2.
+3.1 needs ArithmeticTensorProductFormula 2.2, ArithmeticTensorProductFormula 2.3, ArithmeticTensorProductFormula 3.1 and ArithmeticTensorProductFormula 3.2. 3.2 needs 3.1, ArithmeticTensorProductFormula 2.3, ArithmeticTensorProductFormula 3.2 and LargeDeviations §6.1. 3.3 needs 1.4, 3.1, 3.2, ArithmeticTensorProductFormula 1.3, ArithmeticTensorProductFormula 2.3, ArithmeticTensorProductFormula 3.1 and ArithmeticTensorProductFormula 3.2.
 
 ## Layer 4: the adelic height inequality and anchors
 
 ### 4.1 The adelic height inequality
 
-(a) Let Q be a function of tensors over a number field K on layouts, with values in ℝ ∪ {−∞}. Q has the *adelic height inequality* if, for every L, every nonzero integral T on L, every finite set s of places of K containing all infinite places, all reals a_v (v ∈ s) and every δ > 0, the following holds: if for infinitely many n every v ∈ s has a tensor Z over K on L^n with Q(L^n, Z) ≤ n·(Q(L, T) − δ) and ‖T^⊗n − Z‖_v ≤ e^(n·a_v), then Σ_(v∈s) n_v·a_v ≥ 0. Z may depend on v and n. Replacing e by 2 multiplies every rate by ln 2 and gives the same predicate.
+(a) Let Q be a function of tensors over a number field K on layouts, with values in ℝ ∪ {−∞}. Q has the *adelic height inequality* if, for every L, every nonzero integral T on L, every finite set s of places of K containing all infinite places, all reals a_v (v ∈ s) and every δ > 0, the following holds: if for infinitely many n every v ∈ s has a tensor Z over K on L^n with Q(L^n, Z) ≤ n·(Q(L, T) − δ) and ‖T^⊗n − Z‖_v ≤ e^(n·a_v), then Σ_(v∈s) n_v·a_v ≥ 0. Z may depend on v and n. With 2 in place of e the predicate is the same: a rate a′ in base 2 is the rate a′·ln 2 in base e, since 2^(n·a′) = e^(n·a′·ln 2), and the sign of Σ_(v∈s) n_v·a_v does not change.
 
 Lean: `HasAdelicHeightInequality`, with the power L^n of the layout as `powData` and ‖·‖_v as `tensorNorm`; the inequality Q(L^n, Z) ≤ n·(Q(L, T) − δ) is read in ℝ ∪ {−∞}.
 
@@ -490,7 +491,7 @@ Route detail: Micro, MicroConclusion, Grid and Pins were read by statement only.
 
 **Checks.**
 
-- *The plane.* For E = ℝ² this is the square-device part of ArithmeticTensorPricesPartII §9.0(b), for each minimal element.
+- *The plane.* For E = ℝ², ArithmeticTensorPricesPartII §9.0(b) states square devices for one dual-test price with Euclidean wires, which its route takes minimal (its route steps 3 and 5); (iii) gives them to each minimal element.
 - *Positive dimension.* For E = {0}, 𝒫_K is the zero price, minimal and homogeneous, without square devices (5.1, Checks); so (iii) needs dim E ≥ 1 and (i)–(ii) do not.
 
 ### Examples
@@ -873,7 +874,7 @@ Fullness. The route uses 3.2, 9.1, 9.2, 13.2 and the laws of ArithmeticTensorPro
 
 The statement does not decide families that are not dense at infinity, such as the ℂ-family of a field with a real place: density enters through 10.1.
 
-*Needs:* §§1.1, 1.2, 1.3, 1.4, 3.2, 9.1, 9.2, 11.2, 11.3, 12.1, 13.2; ArithmeticTensorProductFormula 2.3; Mathlib `MeasureTheory.Measure.support`, `MeasureTheory.Measure.support_mem_ae_of_regular`, `MeasureTheory.Measure.Regular`, `MeasureTheory.Measure.InnerRegularCompactLTTop.map_of_continuous`, `MeasureTheory.Measure.map`.
+*Needs:* §§1.1, 1.2, 1.3, 1.4, 3.2, 4.2, 9.1, 9.2, 11.2, 11.3, 12.1, 13.2; ArithmeticTensorProductFormula 2.3; Mathlib `MeasureTheory.Measure.support`, `MeasureTheory.Measure.support_mem_ae_of_regular`, `MeasureTheory.Measure.Regular`, `MeasureTheory.Measure.InnerRegularCompactLTTop.map_of_continuous`, `MeasureTheory.Measure.map`.
 
 Locators: OAI26lib HeckeWeil/T/Cloud/Close.lean (exact rates, prices on the support, compatibility, stationarity, thermal), HeckeWeil/T/Cloud/Support.lean, HeckeWeil/T/Parity/Correction.lean (Anchor.thermal, proved there, with no hypothesis on K beyond being a number field and none on E beyond finite dimension).
 
@@ -890,7 +891,7 @@ K = ℚ (14.1).
 
 ### Dependencies
 
-14.1 needs 1.1, 1.2, 1.3, 1.4, 3.2, 9.1, 9.2, 11.2, 11.3, 12.1, 13.2 and ArithmeticTensorProductFormula 2.3.
+14.1 needs 1.1, 1.2, 1.3, 1.4, 3.2, 4.2, 9.1, 9.2, 11.2, 11.3, 12.1, 13.2 and ArithmeticTensorProductFormula 2.3.
 
 ## Layer 15: the arithmetic statements given flats
 
@@ -902,7 +903,7 @@ Route. 7.2 gives an anchor H and 14.1 the families. The completions are dense at
 
 The version for every number field with its completions is no declaration of the library; it is written here from HeckeWeil/T/Prices.lean and the lemmas behind 7.2 and 14.1. The library also applies 7.2 and 14.1 over ℚ with the completions of ℚ, for a flat of dimension k (HeckeWeil/Flats/Barrier.lean), using clauses 1–3, 5 and 6 of 1.3(d), not 4.
 
-*Needs:* §§1.1, 7.2, 14.1.
+*Needs:* §§1.1, 1.3, 7.2, 14.1.
 
 Locators: OAI26lib HeckeWeil/T/Prices.lean (actual, actual_dense, anchor), HeckeWeil/Flats/Barrier.lean.
 
@@ -957,7 +958,7 @@ Locators: ACT Theorem A.1 (p. 6), compared in 16.1.
 
 ### Dependencies
 
-15.1 needs 1.1, 7.2 and 14.1. 15.2 needs 1.1, 1.3, 2.1 and 15.1. 15.3 needs 2.1, 15.1, 15.2 and ArithmeticTensorPricesPartII §8.4.
+15.1 needs 1.1, 1.3, 7.2 and 14.1. 15.2 needs 1.1, 1.3, 2.1 and 15.1. 15.3 needs 2.1, 15.1, 15.2 and ArithmeticTensorPricesPartII §8.4.
 
 ## Layer 16: what the manuscripts state
 
@@ -971,7 +972,7 @@ Locators: ACT Theorem A.1 (p. 6), compared in 16.1.
 - ACT Lemma A.11 (Contribution of shared bits, p. 23: Σ_v n_v·(p_v(T) − H(T)) ≥ (1/2)·kλ·log 2 for k shared binary labels) corresponds to 13.2, where the library has an upper bound by (burst) and a lower bound by subadditivity and the tilt lemma, without its cut formula and random signs.
 - Its paragraph "Simultaneous selection" (p. 24) and Section A9 (p. 25) correspond to 11.3: one separation, with the invariance built in.
 
-*Needs:* §§1.3, 4.1, 9.1, 10.1, 11.3, 13.2, 15.1.
+*Needs:* §§1.3, 4.1, 7.2, 9.1, 10.1, 11.3, 13.2, 15.1.
 
 Locators: ACT Theorem A.1 (p. 6), Lemma A.6 (p. 12), Section A7 (p. 20), Lemma A.10 (p. 21), Section A8 (p. 22), Lemma A.11 (p. 23), "Simultaneous selection" (p. 24), Section A9 (p. 25).
 
@@ -1016,7 +1017,7 @@ Scalars and units (16.1, 16.2).
 
 ### Dependencies
 
-16.1 needs 1.3, 4.1, 9.1, 10.1, 11.3, 13.2 and 15.1. 16.2 needs 1.2, 1.3, 4.2 and 15.1.
+16.1 needs 1.3, 4.1, 7.2, 9.1, 10.1, 11.3, 13.2 and 15.1. 16.2 needs 1.2, 1.3, 4.2 and 15.1.
 
 ## Worked examples
 
