@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~16",
+  "head": "c84b58a9f97b332eb9fe9f472455b04566cfb519",
+  "pr": 7833,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 28e3d98. Checked: the six previous remarks against this head (none repaired; R01 carried: the upward edge to SpectralPointsOfPlacedTensors, absent from main at 0511a23, is real); the change outside the folder (two Checks of ArithmeticTensorProductFormulaPartIII, which rest on 2.1 here; recomputed at x = 2 + i in Q(i)); the pull request's text (one omission, C04); elaboration of Suggested.lean (ten sorry warnings, nothing else, no set_option); the dependency check (1 UPWARD line, real) and the section check (0 findings). The seeded sample falls in untouched text.",
+  "text": "e35a17e228280345",
+  "supplier_gaps": "add"
+ }
+}
