@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PartitionProductsAndShapes~3",
+  "head": "2b09c677be20b9e9f6478616e3f2adb4cec4a614",
+  "pr": 6060,
+  "folder": "PartitionProductsAndShapes",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 55 changed lines since b831d87: previous R01, R02 and C01 all repaired; changed passages (2.2 source line, 3.1 Check, 4.1 ownership paragraph and Needs, Scope, new From DifferentialPosets contract, three docstrings) read and recomputed; DifferentialPosets 4.2 opened on main (README and Suggested.lean); dependency check 0 problems, section check 0 findings, no supplier gap, Suggested.lean elaborates with 35 sorry warnings only; pull request text agrees with the head; one small correction on the wording of 4.1; no source locator re-opened this round.",
+  "text": "cc5b59e5400e9a63",
+  "supplier_gaps": "add"
+ }
+}
