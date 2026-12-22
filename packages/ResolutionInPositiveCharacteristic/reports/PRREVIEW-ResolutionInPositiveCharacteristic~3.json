@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristic~3",
+  "head": "afffa68ffa9f46d4a6946c3671f9e13353d4d026",
+  "pr": 7690,
+  "folder": "ResolutionInPositiveCharacteristic",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since adf8bb9: both changed passages (the one-chart Check of 5.3 and the characteristic-zero scope exclusion) checked with computed instances and, for 5.3, against the source's envelope theorem; previous R01 and C01 repaired, C02 (shared supplier id 0.32) carried as C01. Of the seeded sample only 5.3 falls in the change. All automatic checks passed; dependency and section checks and the elaboration rerun.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "Licence/attribution: the requested human determination of the adaptation's licence obligations belongs to the repository's licence review; `TauCetiRoadmap/ResolutionInPositiveCharacteristic/README.md`",
+    "where": "repository licence and attribution review",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristic~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: whichever of #4629, #7685, #7690 and #7710 merges second renumbers its SchemeAndStackFoundations §0.32 addition to the next free id of Layer 0 on main and makes its own citations follow.",
+    "where": "SchemeAndStackFoundations Layer 0, at the merge of the second §0.32 addition",
+    "raised": "PRREVIEW-ResolutionInPositiveCharacteristic~3"
+   }
+  ],
+  "text": "6f2b8397e62ca518",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "afffa68ffa9f46d4a6946c3671f9e13353d4d026",
+   "head": "afffa68ffa9f46d4a6946c3671f9e13353d4d026",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
