@@ -11,7 +11,7 @@ The headline theorems:
 - *The pin form.* At every scale one fast host V has, for every soup S small and fast of type B, an input x at which its pin counts are C_i(x) = [i = 0] + c_i(x) for every pin i, c_i(x) being the signed count of the multisets valid at x of exponent sum −i.
 - *The host diagonal.* Hence, for every reading φ, the host V and every soup S small and fast of type B have an input x with V_φ(x) = 1 + S_φ(x).
 
-NoPatchRuleByDiagonalization supplies scales, the bit language, soups, hosts, their values and the reduction of the host diagonal to pin counts; NoPatchRuleByDiagonalizationPartIV the calculus of costs, permissions at short addresses and the order of monomials; BooleanCircuitsAndBitArithmetic the bitonic sorting network, cell-by-cell checking and totals per key; Tau Ceti comparator networks and the connectivity of the hypercube.
+NoPatchRuleByDiagonalization supplies scales, the bit language, soups, hosts, their values and the reduction of the host diagonal to pin counts; NoPatchRuleByDiagonalizationPartIV the calculus of costs, permissions at short addresses and the order of monomials; BooleanCircuitsAndBitArithmetic the bitonic sorting network, cell-by-cell checking and totals per key; NoPatchRuleByDiagonalizationPartII the constancy on the hypercube of a function unchanged across every coordinate; Tau Ceti comparator networks.
 
 Below, Layer 0 states the size budgets at a scale; Layer 1 the bitonic list and its trace; Layer 2 networks on the hypercube checked from the neighbours, the sorter and the cyclic shift; Layer 3 totals per address by sorting and one scan; Layer 4 packets, plans and the universal signed count; Layer 5 the host and its pin counts; Layer 6 tapes, faithful emissions and capsules; Layer 7 the simulation of a soup by an input of permissions; Layer 8 the host diagonal.
 
@@ -163,7 +163,7 @@ Throughout, α is a linear order, b ∈ ℕ, and an array is x ∈ α^(2^b), ind
 
 Define, for j < b and a ∈ ℕ, the *layer* (j, a): it sends x to x′ with x′_i = min(x_i, x_(i⊕2^j)) when bits j and a of i agree and x′_i = max(x_i, x_(i⊕2^j)) otherwise. Define the *bitonic list* Λ_b: for a = 1, …, b in turn, the layers (a − 1, a), (a − 2, a), …, (0, a); it has b(b + 1)/2 ≤ b² layers. The *trace* of x is x^(0) = x and x^(t+1) = the t-th layer of Λ_b applied to x^(t), for t < b(b + 1)/2.
 
-A layer (j, a) acts as the composition, in any order, of the 2^(b−1) comparators joining i and i + 2^j for the i < 2^b whose bit j is 0, each putting the minimum on i when bit a of i is 0 and on i + 2^j otherwise; their wires are disjoint (Tau Ceti `TauCeti.ComparatorNetwork.apply_append` composes them). So read, Λ_b is the directed form of the bitonic sorting network of BooleanCircuitsAndBitArithmetic §8.4 with its h equal to b and its m equal to a: in phase a the strides run a − 1, …, 0, and bit a is the same on the two wires of a comparator since a > j.
+A layer (j, a) with a ≠ j, in particular every layer of Λ_b, where j < a, acts as the composition, in any order, of the 2^(b−1) comparators joining i and i + 2^j for the i < 2^b whose bit j is 0, each putting the minimum on i when bit a of i is 0 and on i + 2^j otherwise: as a ≠ j, bit a is the same at i and i + 2^j, so exactly one of the two positions has bits j and a in agreement. Their wires are disjoint (Tau Ceti `TauCeti.ComparatorNetwork.apply_append` composes them). The layer (j, j) is no comparator: its two bits coincide, so every position takes the minimum of itself and its partner. So read, Λ_b is the directed form of the bitonic sorting network of BooleanCircuitsAndBitArithmetic §8.4 with its h equal to b and its m equal to a: in phase a the strides run a − 1, …, 0, and bit a is the same on the two wires of a comparator since a > j.
 
 Prove: the last array of the trace of x is ascending, and it is x∘π for a permutation π of the positions; for every monotone f : α → α′ into a linear order, the last array of the trace of f∘x is f applied to the last array of the trace of x.
 
@@ -178,7 +178,8 @@ Route: by the identification above, the last array of the trace is the output of
 - *A computed trace.* Λ_2 = (0, 1), (1, 2), (0, 2), and the trace of (3, 1, 2, 0) is (1, 3, 2, 0), (1, 0, 2, 3), (0, 1, 2, 3).
 - *Small sizes.* For b ≤ 4, Λ_b sorts every Boolean array (all 2^16 arrays at b = 4), and Λ_b has 0, 1, 3, 6, 10 layers; b = 0 has no layer, and the trace of x is (x) (computed).
 - *The direction bit.* Putting the minimum on the smaller index in every layer, whatever bit a says, does not sort: with the strides of Λ_2 the trace of (3, 1, 2, 0) ends at (0, 2, 1, 3) (computed).
-- *Layers as comparators.* For b ≤ 3 and values in {0, 1, 2}, each layer equals the composition of its 2^(b−1) directed comparators on every array (computed).
+- *Layers as comparators.* For b ≤ 3 and values in {0, 1, 2}, each layer (j, a) with a ≠ j and a ≤ b + 1, every layer of Λ_b among them, equals the composition of its 2^(b−1) directed comparators on every array (computed).
+- *A layer that is no comparator.* For b = 1 the layer (0, 0) sends (0, 1) to (0, 0), both positions taking the minimum, while the layer (0, 1) of Λ_1 sends it to (0, 1). For b ≤ 3, j < b, a ≤ b + 1 and values in {0, 1, 2}, the layer (j, a) keeps the multiset of values of every array exactly when a ≠ j (computed). The sorting theorem never meets this case: Λ_b has no layer with a = j.
 
 ### 1.2 Traces are determined by their steps
 
@@ -207,7 +208,7 @@ Route: the binary digits of 2^h·s + r are those of r below h and those of s fro
 
 ### Examples
 
-The trace of (3, 1, 2, 0) under Λ_2, and under the same strides directed upwards only; the sorting of all Boolean arrays for b ≤ 4; the partners of 5 at h = 2.
+The trace of (3, 1, 2, 0) under Λ_2, and under the same strides directed upwards only; the sorting of all Boolean arrays for b ≤ 4; the layer (0, 0), which is no comparator; the partners of 5 at h = 2.
 
 ### Dependencies
 
@@ -345,7 +346,7 @@ Route: this is the totals per key of BooleanCircuitsAndBitArithmetic §10.2, wit
 
 - *Random arrays.* On 1600 random ascending arrays of 1, 2, 4 and 8 letters over three addresses with limits 0, 1 and 0 and amounts in {−2, …, 2}, the steps hold for the running sums exactly when the totals fit, and fail for every other accumulator tried (computed).
 - *The last run is checked at position 0.* For the array ((d, 0), (d′, 2)) with ℓ(d′) = 1, the only cut whose bound sees d′ is at position 0, where 0⁻ = 1 and z_1 = 2 > 1: the steps fail, and the cargo does not fit.
-- *Ascending is needed.* For the unsorted array ((d, 1), (d′, 1), (d, 1)) with ℓ(d) = ℓ(d′) = 1, the accumulators (1, 1, 1) satisfy the step at every position, although the total at d is 2 > 1 (computed).
+- *Ascending is needed.* For b = 2 and the unsorted array ((d, 1), (d′, 1), (d, 1), (d′, 0)) with ℓ(d) = ℓ(d′) = 1, every position is a cut, and the accumulators (1, 1, 1, 0) satisfy the step at every position, although the totals are 2 at d and 1 at d′, and 2 > ℓ(d) = 1 (computed).
 - *One letter.* For b = 0, 0⁻ = 0 and the step says z_0 = amount(a_0) ≤ ℓ(address of a_0).
 
 ### 3.3 Certificates and the cargo check
@@ -514,9 +515,9 @@ Prove: for every input x and pin i, the pin counts of V (NoPatchRuleByDiagonaliz
 
 Proved in OAI26lib at D/HostVerify.lean (encode, table, verifier, table_pack, table_hot, in_support, hotWire, wire, wire_ne, wire_injective, wire_cases, verifier_count) and D/DiskCable.lean (Scale.neighbor_induct).
 
-*Needs:* 5.1, 5.2; NoPatchRuleByDiagonalization §§1.3 and 3.1; Tau Ceti `SimpleGraph.hypercube`, `SimpleGraph.hammingGraph_adj`, `SimpleGraph.hammingGraph_connected`; Mathlib `Fintype.sum_of_injective`.
+*Needs:* 5.1, 5.2; NoPatchRuleByDiagonalization §§1.3 and 3.1; NoPatchRuleByDiagonalizationPartII §5.1; Mathlib `Fintype.sum_of_injective`.
 
-Route: a wiring with nonzero product carries at each p hot contents or a packing. If p is hot and its neighbour p′ = ν(p, j) carried a packing, the cable j would read 1 at the slot n − 1 − ℓ from p and 0 at the slot ℓ from p′, against c_p(j, k) = c_(p′)(j, n − 1 − k). So the set of hot processors is closed under neighbours; p and ν(p, j) differ in exactly one coordinate, which is adjacency in the hypercube (Tau Ceti `SimpleGraph.hypercube` L, `SimpleGraph.hammingGraph_adj`), and the hypercube is connected (`SimpleGraph.hammingGraph_connected`), so either all processors are hot or none is. If none is, p carries the packing of a star z^p, and the pairing condition gives z^p_j = z^(ν(p,j))_∘: the wiring is that of the family (z^p_∘), and each family of states gives one wiring. The all-hot wiring contributes Π_p [i = 0] = [i = 0], the others Σ_z Π_p sign = score(x, i) by 5.1 (`Fintype.sum_of_injective`). Route detail: in full.
+Route: a wiring with nonzero product carries at each p hot contents or a packing. If p is hot and its neighbour p′ = ν(p, j) carried a packing, the cable j would read 1 at the slot n − 1 − ℓ from p and 0 at the slot ℓ from p′, against c_p(j, k) = c_(p′)(j, n − 1 − k). So the set of hot processors is closed under neighbours, and as ν(ν(p, j), j) = p, the function "p is hot" is unchanged across every coordinate; such a function on the processors is constant (NoPatchRuleByDiagonalizationPartII §5.1(a)), so either all processors are hot or none is. That constancy is the connectivity of the hypercube: p and ν(p, j) differ in exactly one coordinate, which is adjacency in Tau Ceti's `SimpleGraph.hypercube` L (`SimpleGraph.hammingGraph_adj`), and that graph is connected (`SimpleGraph.hammingGraph_connected`). If none is, p carries the packing of a star z^p, and the pairing condition gives z^p_j = z^(ν(p,j))_∘: the wiring is that of the family (z^p_∘), and each family of states gives one wiring. The all-hot wiring contributes Π_p [i = 0] = [i = 0], the others Σ_z Π_p sign = score(x, i) by 5.1 (`Fintype.sum_of_injective`). Route detail: in full.
 
 **Checks.**
 
@@ -538,7 +539,7 @@ Packing with ℓ = 2 and n = 5 or 6, and the hot word at n = 2ℓ; the toy host 
 
 ### Dependencies
 
-5.1 uses 2.3, 3.3, 4.3, 4.4 and Mathlib. 5.2 uses 0.4 and 5.1. 5.3 uses 5.1, 5.2, NoPatchRuleByDiagonalization §§1.3 and 3.1, Tau Ceti and Mathlib. 5.4 uses 0.1, 0.4, 2.5, 3.4, 4.5, 5.3, ArithmeticTensorPricesPartII §8.1 and NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8, 2.2, 3.3 and 7.4.
+5.1 uses 2.3, 3.3, 4.3, 4.4 and Mathlib. 5.2 uses 0.4 and 5.1. 5.3 uses 5.1, 5.2, NoPatchRuleByDiagonalization §§1.3 and 3.1, NoPatchRuleByDiagonalizationPartII §5.1 and Mathlib. 5.4 uses 0.1, 0.4, 2.5, 3.4, 4.5, 5.3, ArithmeticTensorPricesPartII §8.1 and NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8, 2.2, 3.3 and 7.4.
 
 ## Layer 6: Tapes, faithful emissions and capsules
 
@@ -748,7 +749,8 @@ Stated by other roadmaps and not restated here:
 - NoPatchRuleByDiagonalization §1.3: scales; §1.4: derivability, presentations and fastness, easy maps and emissions; §3.1: soups, their validity, values, signed counts, hosts, wirings, pin counts and values in a reading, the regrouping by pins, and the comparison of soups without coordinates; §4.2: the host diagonal HD_φ and its pin form; ArithmeticTensorPricesPartII §8.1: hosts, fast hosts, soups, smallness and fastness of type B.
 - NoPatchRuleByDiagonalizationPartIV: the calculus of the bit language with its costs (its Layers 1–3), emissions with exactly k slots (its §4.1), requests and permissions at short addresses (its §7.3), image tests, extension by 0 and padding (its §7.4), and the order of monomials (its §8.1).
 - ComparisonSortingAndSelection §§4.1–4.2: comparator networks, the permutation of a network's output and the commutation with monotone maps; BooleanCircuitsAndBitArithmetic §8.4: the bitonic sorting network, its depth and its partner coordinates; §3.4: cell-by-cell checking over finite sets; §4.2: two's complement; §10.2: totals per key. Its §§10.1, 10.3 and 10.4 are compared in 4.4 and not used.
-- Tau Ceti: comparator networks (`TauCeti.ComparatorNetwork`) and the connectivity of the hypercube (`SimpleGraph.hammingGraph_connected`). The constancy of a function on processors that is unchanged across every coordinate, which NoPatchRuleByDiagonalizationPartII states for its cable assemblies from the same connectivity, is taken here from the library directly.
+- NoPatchRuleByDiagonalizationPartII §5.1(a): the constancy of a function on the processors {0, 1}^L that is unchanged across every coordinate (5.3).
+- Tau Ceti: comparator networks (`TauCeti.ComparatorNetwork`) and the connectivity of the hypercube (`SimpleGraph.hammingGraph_connected`), from which NoPatchRuleByDiagonalizationPartII §5.1(a) derives that constancy.
 
 The bitonic list is the directed form of BooleanCircuitsAndBitArithmetic §8.4; ArithmeticTensorProductFormulaPartIV uses its mirror form for another language of the formal library, and the two share no object. NoPatchRuleByDiagonalization §1.4 lists sorting among the calculus of the bit language that NoPatchRuleByDiagonalizationPartIV writes; the sorting of the diagonal argument, on the hypercube with its traces, is written here (Layers 1–3), and that part has none. Two write-ups that docstrings of the formal library name as models (a write-up on stabilizer rank, for the host, and one titled "VP and VNP differ over every field", for the sorting by phases) are not cited: no statement here needs them.
 
@@ -765,7 +767,7 @@ The bitonic list is the directed form of BooleanCircuitsAndBitArithmetic §8.4; 
 ### From Tau Ceti
 
 - `TauCeti.ComparatorNetwork`, with `TauCeti.ComparatorNetwork.apply_append`, `TauCeti.ComparatorNetwork.exists_perm_apply` and `TauCeti.ComparatorNetwork.apply_comp_of_monotone` (`TauCeti/Combinatorics/ComparatorNetwork/Basic.lean`): a layer of Λ_b as a composition of comparators, the permutation of the output and the commutation with monotone maps (1.1).
-- `SimpleGraph.hammingGraph`, `SimpleGraph.hypercube`, `SimpleGraph.hammingGraph_adj` and `SimpleGraph.hammingGraph_connected` (`TauCeti/Combinatorics/SimpleGraph/Hamming.lean`): the hypercube on `Fin L → Bool`, adjacency as Hamming distance 1, and its connectivity (5.3).
+- `SimpleGraph.hammingGraph`, `SimpleGraph.hypercube`, `SimpleGraph.hammingGraph_adj` and `SimpleGraph.hammingGraph_connected` (`TauCeti/Combinatorics/SimpleGraph/Hamming.lean`): the hypercube on `Fin L → Bool`, adjacency as Hamming distance 1, and its connectivity, the route of NoPatchRuleByDiagonalizationPartII §5.1(a) recalled in 5.3.
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalization
 
@@ -774,6 +776,10 @@ The bitonic list is the directed form of BooleanCircuitsAndBitArithmetic §8.4; 
 - §1.4: derivability with width w and cost k, presentations, their length and fastness, easy maps and emissions (2.5, 7.1).
 - §3.1: soups, their validity and signed counts c_i(x), hosts, wirings, pin counts C_i(x) and values in a reading, the regrouping by pins (its (a)), and its Comparison: a soup without coordinates has the same valid multisets, signed counts, smallness and fastness as the soup with one added coordinate of threshold 0 and no charge (Layer 7, 8.1).
 - §4.2: the host diagonal HD_φ, and its pin form (b): if at every scale some fast host has, for every soup small and fast of type B, an input at which C_i(x) = [i = 0] + c_i(x) for every pin, then HD_φ holds in every reading with the same host (7.5, 8.1).
+
+### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartII
+
+- §5.1(a): for every L ∈ ℕ, a function f on the processors {0, 1}^L with f(ν(p, i)) = f(p) for every p and every i < L is constant (5.3).
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartIV
 
