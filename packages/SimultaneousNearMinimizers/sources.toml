@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousNearMinimizers"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§3.3.2 (p. 45); Definition 3.25, Theorem 3.26 with (3.9) and Lemma 3.27 (p. 46); the proof of Lemma 3.27 (pp. 47–49); the proof of Theorem 3.26 (pp. 49–50)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T15:38:31Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 45, 46, 50). Cited by printed number and page, not by build/main.tex lines. M1, comparisons only."
+cited_for = ["Scope", "8", "12", "21"]
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§7.3.2 with Definition 7.5 and Theorem 7.6 with (7.1) (p. 130); the proof of Theorem 7.6 (pp. 130–131)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T15:39:42Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 130, 131). Cited by printed number and page, not by build/main.tex lines. M2, comparisons only."
+cited_for = ["Scope", "10", "13", "21"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/Particle (all 27 files; Ready.lean has the headline Oracle.ready) and RankCircuits/NSA/ShelfQueue.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Particle/Ready.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Particle/Ready.lean"
+fetched_at = "2026-12-22T15:40:13Z"
+sha256 = "be73c3ce5751dc96e8b1613962427fe5be1f750c47d27ae54d2608475d5cdcd4"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Particle/Ready.lean; 12 other restated files read at the same commit. Consulted as text, nothing built; cited by file path and declaration name."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]
