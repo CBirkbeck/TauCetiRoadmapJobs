@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicGroups~8",
+  "head": "b1012cc514b8e73a8831f0010653473a0d696d0d",
+  "pr": 6802,
+  "folder": "HyperbolicGroups",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "Full review. Previous R01 (ownership shared with CoarseGeometryOfGroupsDictionary) repaired. All 15 sampled sections and section 4.2 recomputed on instances; 6 statements read in Drutu-Kapovich (Clay-Margalit, Bridson-Haefliger, Gromov unreadable); 36 supplier citations resolved on main and at the open heads of QuasiIsometries and DehnFunctions; 24 library declarations opened at the pins. Dependency check 0 problems; section check 28 UNRESOLVED lines, all for the dictionary, which is on main but not at the branch point (set aside); direct elaboration passes with 22 sorry warnings only; one-tactic probe closes no theorem.",
+  "text": "ca14ee87fb52b81b",
+  "supplier_gaps": "add"
+ }
+}
