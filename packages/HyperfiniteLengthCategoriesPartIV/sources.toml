@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HyperfiniteLengthCategoriesPartIV"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+locator_scheme = "theorem"
+locator = "§3, p. 42: Definitions 3.1 and 3.3 (p. 43), Definition 3.5 and Proposition 3.7 (p. 44), Example 3.8, Lemma 3.9 and Definition 3.10 (p. 45), Definition 3.15 and Lemma 3.16 (p. 47); Definition 5.1 (p. 73); §7.3.6 with Definition 7.17, Lemma 7.18 and Definition 7.19 (p. 138), Definitions 7.20 and 7.21 (p. 139), the sentence on rescaled distances after Definition 7.21 (p. 141); §7.3.7 with Definition 7.24 (p. 142) and Definition 7.26 (p. 143)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T13:20:11Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 43, 73, 138 and 143). Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the manifest of HyperfiniteLengthCategories (Part I) and of other packages of this collection on the board. A comparison in Classification lines only, never a route input."
+cited_for = ["Scope", "2", "3", "4", "6", "7", "8", "9", "10", "11", "13"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Flags (Grain, Flag, Zip, Combine, Cone, Move, Line, Piece, Layer, Lift, Leakage, Frame, Code, Apartment, Supermodular, Pair, Score, Via, Chart, Show, ShowOps, ShowPair); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Flags/Flag.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Flags/Flag.lean"
+fetched_at = "2026-12-22T13:21:28Z"
+sha256 = "1ac38fd3b672b4d02a3d488f222fa9b347f9c68aa970ccb22bce37d7b4884b3c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed here by Flags/Flag.lean; Grain, Zip, Combine, Cone, Move, Line, Piece, Layer, Lift, Leakage, Frame, Apartment, Supermodular, Pair, Score, Via, Chart, Show, ShowOps and ShowPair were read at the same commit through the same service, and the filed line ranges in them agree with the files. The service refuses Flags/Code.lean as an unrecognised file; it is located only. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name. Same key as in the manifests of HyperfiniteLengthCategories (Part I) and NonstandardExtensionsAndTransfer."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
