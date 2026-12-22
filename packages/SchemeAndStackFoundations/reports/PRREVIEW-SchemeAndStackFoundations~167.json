@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~167",
+  "head": "adf8bb9bd1ee6893ca4c3124d76f48abff635a52",
+  "pr": 7690,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 113 changed lines since 18fd259. Checked the two added supplier sections (0.32, 4.26): every statement and Check recomputed on explicit instances, 15 library declarations opened at the pins, placement and ids against the merge base, overlaps with open heads (0.32 and 4.26 also added by other pull requests: C01). Dependency check 0 problems, section check 0 findings, no supplier gap, Suggested.lean elaborates with sorry the only warning; one identifier check set aside as a false positive. No seeded-sample target lies in the changed text. Scope by maintainers' decision 1, question left to the human reviewers.",
+  "text": "6f2b8397e62ca518",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "adf8bb9bd1ee6893ca4c3124d76f48abff635a52",
+   "head": "dc6fc6c5451d2f0e8b94b201889d8d6c42950314",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "afffa68ffa9f46d4a6946c3671f9e13353d4d026"
+  }
+ }
+}
