@@ -1,0 +1,344 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GeometricCalculusOfVariationsDictionary"
+
+[[source]]
+id = "DeLellisSpadaro2011"
+authors = "Camillo De Lellis, Emanuele Nunzio Spadaro"
+title = "Q-valued functions revisited"
+year = 2008
+venue = "Memoirs of the AMS 211 (2011), no. 991"
+doi = "10.1090/S0065-9266-10-00607-1"
+arxiv = "0803.0060v4"
+locator_scheme = "theorem"
+locator = "Definitions 0.1, 0.2, 0.5, 0.6, 0.7, 0.10, 1.9, 3.13; Proposition 0.4; Theorem 3.15; Corollary 3.16; Remark 1.10"
+url = "https://arxiv.org/abs/0803.0060v4"
+fetched_from = "https://arxiv.org/pdf/0803.0060v4"
+fetched_at = "2026-12-22T08:19:04Z"
+sha256 = "1a8ec7f82271e525af00728c2ea492fe54b72a6981246826fbb12c08421ff4fe"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4"
+cited_for = ["Layer 1: Q-points, Q-valued maps, regular and singular points, differentiability, Sobolev maps, Dirichlet energy, trace, Dir-minimizers, homogeneity, frequency function"]
+
+[[source]]
+id = "DeLellisHirschMarcheseSpolaorStuvard2026"
+authors = "Camillo De Lellis, Jonas Hirsch, Andrea Marchese, Luca Spolaor, Salvatore Stuvard"
+title = "Fine structure of the singular set of area-minimizing hypersurfaces modulo $p$"
+year = 2026
+venue = "Acta Mathematica 237"
+doi = "10.4310/acta.2026.v237.n1.a1"
+arxiv = "2201.10204v2"
+locator_scheme = "section"
+locator = "Section 3 (special Q-points, the maps u^± and η∘u, (3.1), the Sobolev class and Dirichlet energy, regular points, frequency function)"
+url = "https://arxiv.org/abs/2201.10204v2"
+fetched_from = "https://arxiv.org/pdf/2201.10204v2"
+fetched_at = "2026-12-22T08:19:37Z"
+sha256 = "a6970b3ecb8ccab8a8b89245a75f80b468324087f9b5468d1ed90f347f565623"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 1: special Q-points, special Sobolev maps, homogeneous maps, frequency; census paper"]
+
+[[source]]
+id = "DeLellisHirschMarcheseStuvard2022"
+authors = "Camillo De Lellis, Jonas Hirsch, Andrea Marchese, Salvatore Stuvard"
+title = "Area minimizing currents mod $2Q$: linear regularity theory"
+year = 2019
+venue = "Comm. Pure Appl. Math. Volume 75 Issue 1 (2022) pp. 83-127"
+doi = "10.1002/cpa.21964"
+arxiv = "1909.03305v3"
+locator_scheme = "theorem"
+locator = "Definitions 2.2, 2.4, 2.7, 3.1, 6.2, 9.1, 10.1; Remark 2.3; (2.3)-(2.6), (3.1); Section 7.2"
+url = "https://arxiv.org/abs/1909.03305v3"
+fetched_from = "https://arxiv.org/pdf/1909.03305v3"
+fetched_at = "2026-12-22T08:20:49Z"
+sha256 = "039fc1b55c4762c089d1abe5e9df31925aafdc550ddb55a021b079fa080200b4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["Layer 1: special Q-points, special Sobolev maps and Dirichlet energy, Dir-minimizers, frequency, regular points; Layer 3: inner variations of Q-valued maps"]
+
+[[source]]
+id = "Zhou2020"
+authors = "Xin Zhou"
+title = "On the Multiplicity One Conjecture in Min-max theory"
+year = 2019
+arxiv = "1901.01173v2"
+locator_scheme = "theorem"
+locator = "Section 1 (Notations; Section 1.1 relative (X,Z)-homotopy classes); Definitions 1.10, 5.1; Section 5 (double cover remark)"
+url = "https://arxiv.org/abs/1901.01173v2"
+fetched_from = "https://arxiv.org/pdf/1901.01173v2"
+fetched_at = "2026-12-22T08:21:04Z"
+sha256 = "59008e1d1eed17bf638163cc931415d8af86d28cbe71f5aee33199316bca62cf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 2: F-metric, no concentration of mass, relative homotopy classes, volume spectrum; census paper"]
+
+[[source]]
+id = "LiWang2025"
+authors = "Yangyang Li, Zhihan Wang"
+title = "Minimal hypersurfaces for generic metrics in dimension 8"
+year = 2022
+arxiv = "2205.01047v1"
+locator_scheme = "section"
+locator = "Section 5 (applications: min-max minimal hypersurfaces, volume spectrum)"
+url = "https://arxiv.org/abs/2205.01047v1"
+fetched_from = "https://arxiv.org/pdf/2205.01047v1"
+fetched_at = "2026-12-22T08:21:16Z"
+sha256 = "18e0f0a8025527a9b54156d1c360a3fa363910ca5af77efd57a2f76ea04acc76"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["census paper (Layer 2 vocabulary in its applications)"]
+
+[[source]]
+id = "MarquesNeves2017"
+authors = "Fernando C. Marques, Andr'e Neves"
+title = "Existence of infinitely many minimal hypersurfaces in positive Ricci curvature"
+year = 2013
+arxiv = "1311.6501v2"
+locator_scheme = "theorem"
+locator = "Sections 2.1-2.6, Definitions 2.3, 2.4, 2.6, 2.9, 2.10, Proposition 2.7, Lemma 3.2, Sections 3.3 and 3.7, Definition 3.4, Theorem 3.10, Lemma 3.8, Section 4 (Almgren isomorphism), Definitions 4.1, 4.3, 4.4"
+url = "https://arxiv.org/abs/1311.6501v2"
+fetched_from = "https://arxiv.org/pdf/1311.6501v2"
+fetched_at = "2026-12-22T08:21:50Z"
+sha256 = "5a54aa731ed050ba081aa68c83736f4e19c766dc78a6292d46797d7530a2d4b9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 2: F-metric, discrete min-max data, width, critical sets, almost minimizing varifolds, Almgren map, sweepouts, p-sweepouts, p-widths, no concentration of mass"]
+
+[[source]]
+id = "MarquesNeves2014"
+authors = "Fernando C. Marques, André Neves"
+title = "Min-Max theory and the Willmore conjecture"
+year = 2012
+arxiv = "1202.6036v2"
+locator_scheme = "section"
+locator = "Section 4 (mass, flat metric, F-metric on varifolds and on currents)"
+url = "https://arxiv.org/abs/1202.6036v2"
+fetched_from = "https://arxiv.org/pdf/1202.6036v2"
+fetched_at = "2026-12-22T08:22:02Z"
+sha256 = "0883144a55cf857c2de850c08c2c1e67de2c06b661b399154a3a20538c585294"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 2: F-metric"]
+
+[[source]]
+id = "MarquesNeves2016"
+authors = "Fernando C. Marques, André Neves"
+title = "Morse index and multiplicity of min-max minimal hypersurfaces"
+year = 2015
+arxiv = "1512.06460v2"
+locator_scheme = "theorem"
+locator = "Section 2 (F-metric with coefficients G); Section 3, Definitions 3.1, 3.3, 3.4, 3.5 (continuous min-max: width, min-max sequences, image and critical sets)"
+url = "https://arxiv.org/abs/1512.06460v2"
+fetched_from = "https://arxiv.org/pdf/1512.06460v2"
+fetched_at = "2026-12-22T08:22:11Z"
+sha256 = "aaaf5cb6988b9b8b3319b355f16a72954bf58fb0ac32260699a2894bd7c32e87"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 2: F-metric, continuous min-max data, G-almost minimizing in annuli"]
+
+[[source]]
+id = "DeFilippisMingione2025"
+authors = "Cristiana De Filippis, Giuseppe Mingione"
+title = "The sharp growth rate in nonuniformly elliptic Schauder theory"
+year = 2024
+venue = "Duke Math. J. 174, no. 9 (2025), 1775-1848"
+doi = "10.1215/00127094-2024-0075"
+arxiv = "2401.07160v3"
+locator_scheme = "equation"
+locator = "(1.10)-(1.15), Definitions 1-3 and the Lavrentiev gap functional after Definition 3"
+url = "https://arxiv.org/abs/2401.07160v3"
+fetched_from = "https://arxiv.org/pdf/2401.07160v3"
+fetched_at = "2026-12-22T08:23:09Z"
+sha256 = "43811a7a5af4c6aa426803884b4c073877ef00d56e6df27a71742ef253dd0117"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["Layer 3: integral functionals, (p,q)-growth, (p,q)-ellipticity, ellipticity ratio, local and relaxed minimizers, LSM relaxation, Lavrentiev gap; census paper"]
+
+[[source]]
+id = "MinterWickramasekera2024"
+authors = "Paul Minter, Neshan Wickramasekera"
+title = "A structure theory for stable codimension 1 integral varifolds with applications to area minimising hypersurfaces mod 𝑝"
+year = 2023
+venue = "Journal of the American Mathematical Society 37"
+doi = "10.1090/jams/1032"
+arxiv = "2111.11202v3"
+locator_scheme = "theorem"
+locator = "Section 1.4 (graph f and v(g); isometric embedding of A_Q(R) in R^Q); Definitions 1.1-1.4 (classical singularities, generalised-C1 and generalised-C1,alpha)"
+url = "https://arxiv.org/abs/2111.11202v3"
+fetched_from = "https://arxiv.org/pdf/2111.11202v3"
+fetched_at = "2026-12-22T08:23:28Z"
+sha256 = "1f6864570f07c24c0f3bb1d8217f5085d2ea3c24155fbaba3c6aadbe3a519fb2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["Layer 1: Q-points (n = 1), graphs and graph varifolds, generalised-C1 variant; census paper"]
+
+[[source]]
+id = "HirschSpolaor2026"
+authors = "Jonas Hirsch, Luca Spolaor"
+title = "Dimension of the singular set for $2$-valued stationary Lipschitz graphs"
+year = 2023
+venue = "Duke Math. J. 175, no. 8 (2026), 1453-1518"
+doi = "10.1215/00127094-2025-0060"
+arxiv = "2401.00279v1"
+locator_scheme = "theorem"
+locator = "Section 1, Definition 1.1 (regular and singular points), the graph current G_f"
+url = "https://arxiv.org/abs/2401.00279v1"
+fetched_from = "https://arxiv.org/pdf/2401.00279v1"
+fetched_at = "2026-12-22T08:23:39Z"
+sha256 = "ee1074c93378ea878fbe42208cb8619e8ecd8b6cf7a825dcb0645e46177c38a7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["Layer 1: regular and singular points, graph current; census paper"]
+
+[[source]]
+id = "ChanFernandezRealFigalliSerra2026"
+authors = "Hardy Chan, Xavier Fernández-Real, Alessio Figalli, Joaquim Serra"
+title = "Global Stable Solutions to the Free Boundary Allen--Cahn and Bernoulli Problems in 3D are One-Dimensional"
+year = 2025
+doi = "10.1090/jams/1074"
+arxiv = "2503.21245v2"
+locator_scheme = "equation"
+locator = "(1.1), Section 3.1, (3.2)-(3.3), Definitions 3.1 and 10.1"
+url = "https://arxiv.org/abs/2503.21245v2"
+fetched_from = "https://arxiv.org/pdf/2503.21245v2"
+fetched_at = "2026-12-22T08:55:28Z"
+sha256 = "3be7ab2022d6ddc6a918f9b66e2eaa21b6f939207dc1a63e83bd2a35b39be916"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 3: inner variations, stationary and stable points under inner variations; census paper"]
+
+[[source]]
+id = "DeLellisSpadaro2015"
+authors = "Camillo De Lellis, Emanuele Spadaro"
+title = "Multiple valued functions and integral currents"
+year = 2013
+arxiv = "1306.1188v1"
+locator_scheme = "theorem"
+locator = "Definitions 1.2, 1.3, 1.6, 1.10; Lemma 1.9; Theorem 2.1"
+url = "https://arxiv.org/abs/1306.1188v1"
+fetched_from = "https://arxiv.org/pdf/1306.1188v1"
+fetched_at = "2026-12-22T08:38:34Z"
+sha256 = "66534b80da8a95434d690f527712e80e24af9295686b0477b98c42ef8ead638b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["Layer 1: graph current of a Lipschitz Q-valued function (Q-valued push-forward, area formula, boundary)"]
+
+[[source]]
+id = "Guaraco2018"
+authors = "Marco A. M. Guaraco"
+title = "Min-max for phase transitions and the existence of embedded minimal hypersurfaces"
+year = 2015
+arxiv = "1505.06698v2"
+locator_scheme = "section"
+locator = "Section 3.1 (assumption A on the double-well potential, the energy E_epsilon), Section 3.4 (the associated varifolds and the constant sigma)"
+url = "https://arxiv.org/abs/1505.06698v2"
+fetched_from = "https://arxiv.org/pdf/1505.06698v2"
+fetched_at = "2026-12-22T08:38:55Z"
+sha256 = "d3047af4365407fe70470be82373d3f96d523dac15ca1f2ece4728d2ce8ea91a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 2: Allen-Cahn variant (energy, double-well hypotheses, energy varifold)"]
+
+[[source]]
+id = "GasparGuaraco2018"
+authors = "Pedro Gaspar, Marco A. M. Guaraco"
+title = "The Allen-Cahn equation on closed manifolds"
+year = 2016
+arxiv = "1608.06575v1"
+locator_scheme = "theorem"
+locator = "Sections 1-2 (E_epsilon, the families F_p, the min-max values c_epsilon(p), the phase-transition spectrum l_p), Definition 3.1 (topological Z/2-index), Section 6"
+url = "https://arxiv.org/abs/1608.06575v1"
+fetched_from = "https://arxiv.org/pdf/1608.06575v1"
+fetched_at = "2026-12-22T08:39:09Z"
+sha256 = "26754079c4c6975484e40d1157d9f08bf52993e1afa9e27ba08020fdddd1050f"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["Layer 2: Allen-Cahn variant (phase-transition spectrum)"]
+
+[[source]]
+id = "Bishop2025"
+authors = "Christopher J. Bishop"
+title = "Weil-Petersson curves, β-numbers, and minimal surfaces"
+year = 2025
+venue = "Annals of Mathematics 202 (2025), no. 1"
+doi = "10.4007/annals.2025.202.1.2"
+version_note = "published version, as posted on the author's page"
+locator_scheme = "theorem"
+locator = "(1.1) and Theorem 1.2 (Section 1); Definition 8 (p. 17)"
+url = "https://www.math.stonybrook.edu/~bishop/papers/wp_annals_bw.pdf"
+fetched_from = "https://www.math.stonybrook.edu/~bishop/papers/wp_annals_bw.pdf"
+fetched_at = "2026-12-22T08:57:28Z"
+sha256 = "91d7444a417f577b2e154fa0f98ed05a3d1670fbf6c704f6730e367736d2b0f2"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["Layer 4: Moebius energy; census paper"]
+
+[[source]]
+id = "HeWentworthZhang2026"
+authors = "Siqi He, Richard Wentworth, Boyu Zhang"
+title = "Z/2 harmonic 1-forms, R-trees, and the Morgan-Shalen compactification"
+year = 2024
+venue = "Inventiones mathematicae 245"
+doi = "10.1007/s00222-026-01425-5"
+arxiv = "2409.04956v2"
+locator_scheme = "theorem"
+locator = "Section 3.1, Definition 3.1 (Z/2 harmonic 1-forms through two-valued sections)"
+url = "https://arxiv.org/abs/2409.04956v2"
+fetched_from = "https://arxiv.org/pdf/2409.04956v2"
+fetched_at = "2026-12-22T08:55:39Z"
+sha256 = "d1f6b04bed9ad92c23913c3afc83057a6046527e4f502b53a473a7707128bc9c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["census paper: two-valued sections, owned by HarmonicMapsDictionary 7.1"]
+
+[[source]]
+id = "Bellettini2025"
+authors = "Costante Bellettini"
+title = "Extensions of Schoen–Simon–Yau and Schoen–Simon theorems via iteration à la De Giorgi"
+year = 2025
+venue = "Inventiones mathematicae"
+doi = "10.1007/s00222-025-01317-0"
+arxiv = "2310.01340v2"
+locator_scheme = "theorem"
+locator = "Theorem 5 and the remarks after it (q-valued graph description of stable minimal immersions)"
+url = "https://arxiv.org/abs/2310.01340v2"
+fetched_from = "https://arxiv.org/pdf/2310.01340v2"
+fetched_at = "2026-12-22T08:53:17Z"
+sha256 = "1ffa7bca333203f764c58bca2b3ca3dad2b26f47a414be46a08445dc48ef1304"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["census paper: Q-valued functions (Layer 1)"]
