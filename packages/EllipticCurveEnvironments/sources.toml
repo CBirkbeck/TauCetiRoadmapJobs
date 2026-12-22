@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticCurveEnvironments"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 3.2 (p. 24); Definitions 3.4-3.6 and Theorem 3.7 'Elliptic transfer' (p. 25); Section 3.3 (p. 30); Section 3.3.1, Section 3.3.1.1 and Definition 3.8 (p. 31); Definitions 3.9 and 3.10 and Lemma 3.11 (p. 32); Section 3.3.1.5 with display (3.5) (p. 36); Definition 3.15 (p. 37)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T16:00:23Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0 (the repository head on 2026-12-22), file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 25, 32 and 36 checked). The printed numbers of Sections 3.2, 3.3, 3.3.1.1, 3.3.1.5, Definitions 3.4-3.6, 3.8-3.10, 3.15, Theorem 3.7 and Lemma 3.11 agree with the filing. Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the RankAndOrderOfVanishingForRationalEllipticCurves manifest. Comparison only (filed Section 15), never a route input."
+cited_for = ["Scope", "15"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory, by path and declaration name: RankCircuits/EC/Torus, Bichar, Phase, Theta, Section, Sigma, Division, Factor, Coord, Curve, Model, Atlas, Job (restated); RankCircuits/Place, RankCircuits/EC/World and Extend (located); RankCircuits/EC/Existence (existence, a locator only); RankCircuits/Analytic/HW (arithmetic_of_window, a locator only); Transcendence/MixedTate/Elliptic/Theta, Weierstrass, Fay and Upper (known results, located only)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Atlas.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Atlas.lean"
+fetched_at = "2026-12-22T16:00:24Z"
+sha256 = "012ff45f406551a006a14771103f67feab132e6db4cd298d34f3423db33f6894"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/EC/Atlas.lean; the 21 further files of the locator were read at the same commit through the same service, and every filed line range lies inside its file. EC/Monomial.lean (a proof tactic, by the filing) was not read. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same key as in the GlobalAndLocalRegisters and RankAndOrderOfVanishingForRationalEllipticCurves manifests."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]
