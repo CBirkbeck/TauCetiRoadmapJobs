@@ -19,35 +19,40 @@ families, pushed forward by Frobenius. The headline theorems:
   by some g ∈ Gerb(X), every g with g^n = 1 carries exactly one class, g is a curvature exactly when
   the Brauer image of x vanishes, and g is the curvature of an n-th root of the twisted line of a line
   bundle L exactly when x = c₁(L); likewise for pairs (X, Z), the carriers being trivial over Z.
-- **Codes of good modules.** Let U be a panel of degree d over a field k and q a setup. If M on D_m is
+- **Codes of good modules.** Let U be a panel of degree d over a field k and q a setup, and suppose
+  the extraction statement on codes holds over k. If M on D_m is
   flat over k[x]/(x^m) at every point and M|_D is finitely presented, with χ ≤ c·r·d, acyclic after
   twisting by H^n for n ≥ c, and free of rank r at the marked points, and if
   max(c, 0)·d + |χ(O_D)| + 1 ≤ q.c, then the code of M at the marked points is good of rank r.
 - **Common rank.** If X has an ample invertible sheaf and g_1, …, g_m ∈ Gerb(X) are torsion, some
   r ≥ 1 admits, for every i, a twisted bundle of rank r and charge g_i.
-- **Compression.** Let k be algebraically closed of characteristic p > 0, U a panel over k with U.X
-  smooth and D deformation data for U, and suppose three named statements hold over k (availability
-  of jet templates, goodness of Frobenius pushforwards, vanishing on dilated families). Then some
-  A ∈ ℕ has this property: for every n prime to p at which D is sufficient, every root datum z of
-  order n on Spec k and every curve-zero α ∈ H²(U.X, D_U; ℤ/n), some g carrying c_D·α along z and
-  twisted bundles G_0, …, G_(n−1) of one rank, G_i of charge g^i, form a family compressed of degree A.
+- **Compression.** Let k be algebraically closed of characteristic p > 0, U a panel over k and D
+  deformation data for U, and suppose four named statements hold over k (availability of jet
+  templates, goodness of Frobenius pushforwards, vanishing on dilated families, and the extraction
+  statement on codes). Then some A ∈ ℕ has this property: for every n prime to p at which D is
+  sufficient, every root datum z of order n on Spec k and every curve-zero α ∈ H²(U.X, D_U; ℤ/n),
+  some g carrying c_D·α along z and twisted bundles G_0, …, G_(n−1) of one rank, G_i of charge g^i,
+  form a family compressed of degree A, their Frobenius pushes being read as modules on the
+  thickened curve; when U.X is smooth over k, the family is compressed of degree A in the sense of
+  RankGapsOnThickCrossesPartII.
 
 RankGapsOnThickCrosses supplies panels and the cochain model; RankGapsOnThickCrossesPartII the frames,
 hits and compressed families that the output reads off; RankTestsAndBlockApproximationPartII codes,
-goodness and the extraction of tuples; TwistedBundlesAndHermitianPencilsPartIII paths, dilated families,
-travels and deformation data; PurityForFlatCohomology, with the twisted modules of
-HeightsRationalPointsAndObstructions, the common rank.
+goodness and the extraction statement, a hypothesis here; TwistedBundlesAndHermitianPencilsPartIII
+paths, dilated families, travels and deformation data; PurityForFlatCohomology, with the twisted
+modules of HeightsRationalPointsAndObstructions, the common rank.
 
 ## How to read the build
 
 Layer 0 below defines carried classes and pair classes, relates cochain gerbes to banded gerbes and
 to gerbes neutralised along a closed subscheme, and proves the generic-line vanishing. Layer 1
 defines flat, fit and good modules, jet templates and their sampling, and states the three named
-endpoint statements. Layer 2 builds codes of sheaves at marked points and proves that the code of a
-good module is good, on thick curves and on jets. Layer 3 constructs packets of carriers on dilated
-families, interpolates codes along the base curve and synthesises one repertoire for all carriers.
-Layer 4 reads frames and letters off extracted tuples and proves the compression statement from the
-three named statements.
+endpoint statements. Layer 2 builds codes of sheaves at marked points and proves, given the
+extraction statement, that the code of a good module is good, on thick curves and on jets. Layer 3
+constructs packets of carriers on dilated families, interpolates codes along the base curve and
+synthesises one repertoire for all carriers. Layer 4 reads frames and letters off extracted tuples,
+compares hits read through modules with hits on smooth panels, and proves the compression statement
+from the four named statements.
 
 ## Conventions
 
@@ -107,31 +112,42 @@ RankGapsOnThickCrosses §§2.1–2.3; the twisted line of a line bundle M with f
 L_M = d₀(e)/d₁(e), whose vector bundle is M. A twisted bundle G on a scheme with a flag is *calm* if
 G|_(D_m) is neutral for every m ≥ 1 (RankGapsOnThickCrosses §2.8, there on a board). The *module* of
 a neutral twisted bundle A is V(A). Every module of a twisted bundle used below is that of a
-neutral restriction: of a calm bundle on D_m (7.1, 9.1, 10.4), or of a bundle whose charge is a
-cochain of order prime to p trivial on D (2.3); no module is attached to a twisted bundle that is
-not neutral. Root data of order n on a scheme, ζ_*, exp_ζ and the Kummer class c₁, with
-c₁^ζ(L) = ζ_*⁻¹c₁(L), are those of TwistedBundlesAndHermitianPencils Conventions (iii) and §1.1;
-pairs (X, Z), the relative groups H²(X, Z; ℤ/n) = H²(X, j_!j^*ℤ/n), the map π to H²(X; ℤ/n) and
-maps of pairs are those of TwistedBundlesAndHermitianPencils §4.3, and curve-zero classes those of
-TwistedBundlesAndHermitianPencils §4.4, read over the field of the statement as in
-TwistedBundlesAndHermitianPencilsPartIII §24.2.
+neutral restriction: of a bundle whose restriction to a thickening D_m is neutral, for instance a
+calm bundle (7.1, 9.1, 10.3, 10.4), or of a bundle on a jet whose restriction to a (j, m)-curve is
+neutral (2.3); no module is attached to a twisted bundle that is not neutral. The formal library
+attaches to every twisted bundle its sheaf of sections, which is V(A) when A is neutral; where it
+states a definition or a statement for every bundle through that sheaf (sampling, 2.3, and the
+output, 10.4), the form here quantifies over, or assumes, the bundles with neutral restriction,
+which are the ones every use of it concerns. Root data of order n on a scheme, ζ_*, exp_ζ and the
+Kummer class c₁, with c₁^ζ(L) = ζ_*⁻¹c₁(L), are those of TwistedBundlesAndHermitianPencils
+Conventions (iii) and §1.1; pairs (X, Z), the relative groups H²(X, Z; ℤ/n) = H²(X, j_!j^*ℤ/n), the
+map π to H²(X; ℤ/n) and maps of pairs are those of TwistedBundlesAndHermitianPencils §4.3, and
+curve-zero classes those of TwistedBundlesAndHermitianPencils §4.4, read over the field of the
+statement as in TwistedBundlesAndHermitianPencilsPartIII §24.2.
 
 **(v) Codes and tuples.** Setups q = (c, h, l, N, b) with P = b², m = hP, B = lP and s = (h + 6)P,
 corners, codes, their laws, size, layering and goodness, morphisms, extensions, iterated extensions
 Iter, products, framing, agreement and extractors are those of RankTestsAndBlockApproximationPartII
 §§2.1 and 3.1–3.5, which writes L for the setup's l. Tuples, repertoires and their size, nearness
 and approximability App(C, e, t) over a repertoire C are those of RankTestsAndBlockApproximation
-§§1.1–1.3; the formal library (HermitianEndpoint/Catalog.lean) names a repertoire otherwise. The goodness theorems
-(RankTestsAndBlockApproximationPartII §§4.1–4.4), which hold over every field, and the extraction
-theorem (RankTestsAndBlockApproximationPartII §6.4), which gives an extractor over every field with
-at least 2d elements, are cited theorems, never hypotheses: the formal library's class bundling them
-("the extraction statement") is discharged by them.
+§§1.1–1.3; the formal library (HermitianEndpoint/Catalog.lean) names a repertoire otherwise. *The
+extraction statement Extract(k)*, for a field k, says that for every setup q and codes over k: (i) a
+code of size (q, r) layered for q is good of rank r; (ii) goodness passes to extensions whose
+corners obey the laws, the ranks added; (iii) to finite products, the ranks added; (iv) to iterated
+extensions of n copies, the rank multiplied by n; (v) an extractor for k and q exists. These are the
+statements of RankTestsAndBlockApproximationPartII §§4.1, 4.2, 4.3, 4.4 and 6.4 read over k; that
+roadmap proves (i)–(iv) over every field and (v) over every field with at least 2d elements. The
+formal library bundles them as one class; here Extract(k) is a hypothesis of the statements that use
+it (Conventions (vi)), as in the formal library.
 
-**(vi) The named statements.** Three statements are interfaces: availability (2.4), good pushes
-(3.1) and vanishing on dilated families (3.2). Each is stated exactly; no statement of this roadmap
-asserts one, and the statements that use them (6.2 second clause, 6.3, 7.1, 8.4, 9.1, 9.4, 9.5, 12.1,
-12.2) take them as hypotheses. TwistedBundlesAndHermitianPencils, Part V, a planned continuation of
-this series, is to prove them. Every other classical input is a cited theorem.
+**(vi) The named statements.** Four statements are interfaces: availability (2.4), good pushes
+(3.1), vanishing on dilated families (3.2) and the extraction statement (Conventions (v)). Each is
+stated exactly; no statement of this roadmap asserts one, and the statements that use them take them
+as hypotheses: the first three in 6.2 (second clause), 6.3, 7.1, 8.4, 9.1, 9.4, 9.5, 12.1 and 12.2,
+the extraction statement in 5.3, 6.2, 6.3, 8.3(ii), 9.1, 9.4, 9.5, 12.1 and 12.2.
+TwistedBundlesAndHermitianPencils, Part V, a planned continuation of this series, is to prove the
+first three; the extraction statement is the subject of RankTestsAndBlockApproximationPartII. Every
+other classical input is a cited theorem.
 
 **(vii) Section ids.** Sections are numbered k.n; a citation §k(x), x the j-th letter of the
 alphabet, means §k.j, as in TwistedBundlesAndHermitianPencils, so that §2(d) is 2.4 and §12(a) is
@@ -313,8 +329,8 @@ units u of C⁰(U) with d₁(u)·T = T′·d₀(u), so that T′ = T·∂u. Prov
 - (ii) Sending a twisted bundle A of index I and charge g to the module on 𝒢_g whose value at T is
   V(A·T⁻¹), pullback along u : T → T′ being multiplication by u, is an equivalence from the twisted
   bundles of index I and charge g, with their morphisms, onto the locally free twisted modules of
-  constant rank #I and weight one on 𝒢_g (the section of HeightsRationalPointsAndObstructions Layer
-  2 on twisted modules on 𝔾_m-banded gerbes, which this roadmap adds), weight one meaning that an
+  constant rank #I and weight one on 𝒢_g (HeightsRationalPointsAndObstructions §2.30, which this
+  roadmap adds at the end of its Layer 2), weight one meaning that an
   automorphism t of an object acts by pullback as multiplication by t, as in RankGapsOnThickCrosses
   §2.7.
 
@@ -350,8 +366,8 @@ rank as in RankGapsOnThickCrosses §2.7(ii).
 Locator: no formal counterpart. Ingredients in OAI26lib: Gerbes/Gerb.lean, Gerbes/SheafUnit.lean,
 Gerbes/Line.lean (tl, curv_tl, tl_iso_iff), Gerbes/Rings.lean, Gerbes/Operations.lean,
 Gerbes/Cover.lean and Gerbes/Neutral.lean.
-Status: T1 given the cited sections and the section this roadmap adds to
-HeightsRationalPointsAndObstructions; no Lean counterpart.
+Status: T1 given the cited sections and HeightsRationalPointsAndObstructions §2.30; no Lean
+counterpart.
 
 *Needs:* RankGapsOnThickCrosses §§2.1, 2.2, 2.3 and 2.7; AlgebraicModuliForArithmeticGeometry
 §§4.1, 4.2, 4.3 and 4.20; HeightsRationalPointsAndObstructions §2.6a and
@@ -366,19 +382,20 @@ RankGapsOnThickCrosses §2.7(i) (objects the twisted lines T with curv T = g and
 
 - (a) g|_Z = 1 (0.3), so the twisted line 1 on Z is an object of the restriction of 𝒢 to Z: a
   neutralisation s_Z of 𝒢 along Z;
-- (b) the class of (𝒢, s_Z) in H²(X, j_!j^*μ_n) (the section of EtaleCohomologyFoundations Layer
-  EC.3 on gerbes neutralised along a closed subscheme, which this roadmap adds) is −ζ_*x, the
+- (b) the class of (𝒢, s_Z) in H²(X, j_!j^*μ_n) (EtaleCohomologyFoundations §F.9, which this roadmap
+  adds at the end of its Layer EC.3) is −ζ_*x, the
   relative form of class(𝒢) = [g] = −ζ_*π(x) of RankGapsOnThickCrosses §2.7(i) and 0.1;
 - (c) for every closed subscheme Z′ ⊇ Z of X with Z → Z′ a universal homeomorphism, g|_(Z′) = 1,
-  and the twisted line 1 on Z′ is the unique extension of s_Z along Z′ given by that added section.
+  and the twisted line 1 on Z′ is the unique extension of s_Z along Z′ given by
+  EtaleCohomologyFoundations §F.9.
 
 Route (T2). (a) is 0.3. (b) Both classes are read from one cocycle of the Godement complex of
 j_!j^*μ_n: the class of a neutralised gerbe is computed on Godement terms as in
 RankGapsOnThickCrosses §2.7(i), the neutralisation fixing the primitive 1 over Z, and the pair class
 of g is the class of ζ(c) = g⁻¹ in that complex. (c) g^n = 1 and g|_Z = 1 give g|_(Z′) = 1 by the
 lifting statement (L2) of RankGapsOnThickCrosses §2.8 along the universal homeomorphism Z → Z′; the
-extension of a neutralisation is unique up to unique isomorphism (the added section, with
-EtaleCohomologyFoundations §F.0.4), and 1 is one.
+extension of a neutralisation is unique up to unique isomorphism (EtaleCohomologyFoundations §F.9,
+with its §F.0.4), and 1 is one.
 
 **Checks.**
 
@@ -389,7 +406,7 @@ EtaleCohomologyFoundations §F.0.4), and 1 is one.
 
 Locator: no formal counterpart; OAI26lib states the boards' levels in this form
 (UniformRankGap/Level.lean), and OAI26TCD defines pointed gerbes in Definitions 3.2–3.3 (p. 19).
-Status: T2 given the section this roadmap adds to EtaleCohomologyFoundations.
+Status: T2 given EtaleCohomologyFoundations §F.9.
 
 *Needs:* §§0.1 and 0.3; RankGapsOnThickCrosses §§2.7 and 2.8; AlgebraicModuliForArithmeticGeometry
 §4.20; EtaleCohomologyFoundations §F.0.4 and EtaleCohomologyFoundations Layer EC.3 (its section on
@@ -464,9 +481,9 @@ API.
 - x-flatness to order m is local, is kept by direct sums and summands, and for x a nonzerodivisor of
   O_X every vector bundle on D_m is x-flat to order m (the kernel of x^b on O_X/x^m is x^(m−b)O_X/x^m).
 - If M on D_m is x-flat to order m, multiplication by x^a induces M|_D ⊗ H_x^(−a) ≅ x^aM/x^(a+1)M for
-  a < m, so M is filtered with layers the direct images of the M|_D ⊗ H_x^(−a) (the section of
-  SchemeAndStackFoundations Layer 2 on layers of modules flat along a multiple divisor, which this
-  roadmap adds); in particular a good module is finitely presented.
+  a < m, so M is filtered with layers the direct images of the M|_D ⊗ H_x^(−a)
+  (SchemeAndStackFoundations §2.26, which this roadmap adds at the end of its Layer 2); in particular
+  a good module is finitely presented.
 - A good module of rank r on D_m is free of rank r at every marked point, over the local ring of D_m
   (5.3, route).
 
@@ -556,20 +573,26 @@ Status: definition.
 
 ### 2.3 Sampling
 
-Let k, U, R, j, m be as in 2.1, X = U.X, n ≥ 1 prime to p, and g ∈ Gerb(X) with g|_D = 1. Jet
-templates on C_(j,m) *sample* g at n if, for every nonempty finite I and every twisted bundle G of
-index I and charge g on X, for all large q with p^q ≡ 1 mod n the following holds: for every
-g′ ∈ Gerb(X_(j p^q)) with g′^n = 1 and every twisted bundle G′ of index I and charge g′ on X_(j p^q)
-whose restrictions to the closed fibre X are g and G (equalities of cochains), the templates cover
-(Fr_(q,j,m))_* of the module of G′|_(C_(j p^q, m p^q)) with multiplicity #I·p^(3q). The threshold in q
-may depend on G.
+Let k, U, R, j, m be as in 2.1, X = U.X, n ∈ ℕ and g ∈ Gerb(X). Jet templates on C_(j,m) *sample*
+g at n if, for every nonempty finite I and every twisted bundle G of index I and charge g on X, for
+all large q with p^q ≡ 1 mod n the following holds: for every g′ ∈ Gerb(X_(j p^q)) with g′^n = 1 and
+every twisted bundle G′ of index I and charge g′ on X_(j p^q) whose restrictions to the closed fibre X
+are g and G (equalities of cochains) and whose restriction to C_(j p^q, m p^q) is neutral, the
+templates cover (Fr_(q,j,m))_* of the module of G′|_(C_(j p^q, m p^q)) with multiplicity #I·p^(3q).
+The threshold in q may depend on G.
 
-The module is defined: g′|_D = g|_D = 1 and g′^n = 1 with n invertible, and D → C_(j p^q, m p^q) is a
-universal homeomorphism, so g′ is 1 on C_(j p^q, m p^q) (RankGapsOnThickCrosses §2.8, (L2)) and G′ is
-neutral there. Every admissible g has g|_D = 1 (2.2), and sampling is used only for admissible g
-(2.4, 9.2).
+The neutrality of G′|_(C_(j p^q, m p^q)) asks nothing when g|_D = 1 and n is prime to p: then
+g′|_D = g|_D = 1 and g′^n = 1 with n invertible, and D → C_(j p^q, m p^q) is a universal
+homeomorphism, so g′ is 1 on C_(j p^q, m p^q) (RankGapsOnThickCrosses §2.8, (L2)) and G′ is neutral
+there. Every admissible g has g|_D = 1 (2.2), and sampling is used only for admissible g and n prime
+to p (2.4, 9.2); there the module of G′|_(C_(j p^q, m p^q)) is the sheaf of sections through which the
+formal library states sampling for every g (Conventions (iv)).
 
 **Checks.**
+
+- *g nontrivial on D.* If g|_D ≠ 1, every G′ as above has a restriction to C_(j p^q, m p^q) whose
+  charge restricts to g|_D ≠ 1 on D ⊂ C_(j p^q, m p^q), so none is neutral, and any jet templates
+  sample g at n. If g^n ≠ 1, no g′ restricts to g, and sampling at n again asks nothing.
 
 - The multiplicity is the rank of Fr_(q,j,m) on a path whose total space is smooth of relative
   dimension 2 over its base curve: the total space is then smooth of dimension 3 over k, so F_q is
@@ -758,10 +781,11 @@ Fix a setup q and a node on X. Prove:
 - (ii) if x_σ^m = 0 at every site, M is suitable and M′ is an iterated extension of a copies of M,
   then M′ is suitable and Iter(code M, a, code M′);
 - (iii) let f : Y → X carry the node of X to that of Y, that is f is a k-morphism with
-  f(p^Y_σ) = p^X_σ whose map of local rings sends x^X_σ, t^X_σ to x^Y_σ, t^Y_σ. A morphism
-  f^*M → M′ of modules on Y bijective on the stalks at the p^Y_σ gives a morphism code(M) → code(M′)
-  with bijective corner maps. If f is a closed immersion and T on Y is suitable, f_*T is suitable
-  and code(T) ≅ code(f_*T);
+  f(p^Y_σ) = p^X_σ whose map of local rings sends x^X_σ, t^X_σ to x^Y_σ, t^Y_σ. Let u : M → f_*M′ be
+  a morphism of modules on X (equivalently f^*M → M′ on Y) whose stalk maps M_(p^X_σ) → M′_(p^Y_σ),
+  semilinear along O_(X,p^X_σ) → O_(Y,p^Y_σ), are bijective at every site. Then u gives a morphism
+  code(M) → code(M′) with bijective corner maps. If f is a closed immersion and T on Y is suitable,
+  f_*T is suitable and code(T) ≅ code(f_*T);
 - (iv) code(⊕_(i∈I) M_i) ≅ Π_i code(M_i) for I finite, and a homomorphism M^(⊕I) → M′^(⊕J) bijective
   on the stalks at the p_σ gives, for every line bundle L, a site-injective morphism
   code(M ⊗ L)^I → code(M′ ⊗ L)^J.
@@ -772,7 +796,9 @@ exact, since t is a nonzerodivisor on R_p (Mathlib
 `QuotSMulTop.map_first_exact_on_four_term_exact_of_isSMulRegular_last`), and t is a nonzerodivisor on
 M_p because it is one on L_p and on R_p. (ii) Induction over the iterated extension, with (i) and,
 for the extension clause of Iter, the laws, which hold as x_σ^m = 0; isomorphic modules have
-isomorphic codes. (iii) Stalk maps pass to the quotients by t^B. Direct image along a closed
+isomorphic codes. (iii) A semilinear bijection u_σ with u_σ(t^X_σ·v) = t^Y_σ·u_σ(v) maps
+(t^X_σ)^B·M_(p^X_σ) onto (t^Y_σ)^B·M′_(p^Y_σ), so it passes to a bijection of the quotients by t^B,
+compatible with x and t and k-linear as f is over k. Direct image along a closed
 immersion keeps global sections and cohomology (Tau Ceti
 `AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom`), and the stalk of f_*T at
 f(p) is T_p. (iv) Finite sums commute with sections, stalks and quotients.
@@ -782,9 +808,15 @@ f(p) is T_p. (iv) Finite sums commute with sections, stalks and quotients.
 - *t must be regular on R in (i).* On the local ring k[t]_(t) with one site, x = 0, t the
   parameter, the sequence 0 → tO → O → k → 0 has suitable-looking ends except that t kills k:
   modulo t^B the corners have dimensions B, B and 1, and B → B → 1 is not left exact.
+- *Bijectivity is asked of the stalk maps before base change in (iii).* Let X = Spec k with
+  M = O_X, Y = Spec k[ε]/(ε²) with M′ = O_Y, f the structure map, every site at the one point and
+  x = t_σ = 0 on both. The map f^*M → M′ is the identity, bijective on every stalk, but the stalk map
+  M_(f(y)) = k → k[ε]/(ε²) = M′_y is not onto, and the corner map k → k[ε]/(ε²) goes from dimension 1
+  to dimension 2 for every B ≥ 1.
 
 Locator: OAI26lib, JetCompression/CornerCodes/Exact.lean, JetCompression/CornerCodes/Iter.lean,
-JetCompression/CornerCodes/Pi.lean and JetCompression/Nodes.lean.
+JetCompression/CornerCodes/Code.lean (Node.Change.hom, for (iii)), JetCompression/CornerCodes/Pi.lean
+and JetCompression/Nodes.lean.
 Status: T1; proved in the collection's Lean development.
 
 *Needs:* §4.1; RankTestsAndBlockApproximationPartII §§2.1, 3.2 and 3.3; SchemeAndStackFoundations
@@ -805,7 +837,9 @@ H_m^s. x^m = 0 on both, as they are cut out by x^m, x being a section of H_x
 **Checks.**
 
 - At a mark of side Y, a_Y = y vanishes and w = 1 in the coordinates of z, so the axis read there is
-  y; reading a_W there would give a unit, and t^B would not cut the corner down to finite dimension.
+  y; reading a_W there would give a unit t, with t^B·M_p = M_p, so the unit axis kills the corner,
+  giving dimension 0 instead of r·m·B (for M free of rank 1, m = 2 and B = 3: 0 instead of 6, the
+  monomials 1, y, y², x, xy, xy² of the axis y).
 
 Locator: OAI26lib, JetCompression/Nodes.lean and JetCompression/PanelCode.lean.
 Status: definitions.
@@ -835,18 +869,18 @@ Status: definition.
 Let U be a panel of degree d over k, q a setup and c ∈ ℤ; put margin = |χ(O_D)| + 1 and
 cost(c) = max(c, 0)·d + margin. Prove: if cost(c) ≤ q.c, then U supports (q, c).
 
-Route (T1, given the section this roadmap adds at the end of SchemeAndStackFoundations Layer 3). As
-q.c ≤ b ≤ P and s − j > 6P (RankTestsAndBlockApproximationPartII §3.1),
-c ≤ max(c, 0)·d ≤ q.c ≤ s − j. (small) M ⊗ H^(s−j) is acyclic (fit, s − j ≥ c), so
-h⁰ = χ = χ(M) + (s − j)·r·d ≤ r·(d(s − j) + q.c), by clause (1) of the added section for the
-section y of H, whose zero scheme on D is the d marked points of side Y, reduced (D → ℙ¹ is finite
-and flat of rank d and the fibre over y = 0 contains the d distinct marked points), with Γ(O) of
-dimension d, and where M is free of rank r. (lift) h⁰(H^(s−j−c)) ≥ χ(O_D) + (s − j − c)·d > Σ_σ l_σ,
-as Σ_σ l_σ ≤ (s − j − c)·d − margin. By clause (2), the local ring of D at a mark modulo t_σ^l having
-dimension l over k (D is étale over ℙ¹ at the marks, so t_σ is a uniformiser), some nonzero section
-z of H^(s−j−c), a nonzerodivisor at every point since D is integral, has germ divisible by t_σ^(l_σ)
-at every mark. M ⊗ H^c is acyclic, so by clause (3) the sections of M ⊗ H^(s−j) map onto those of
-its restriction to the zero scheme of z, and so match any germs modulo z, hence modulo t_σ^(l_σ).
+Route (T1, given SchemeAndStackFoundations §3.9, which this roadmap adds at the end of its Layer 3).
+As q.c ≤ b ≤ P and s − j > 6P (RankTestsAndBlockApproximationPartII §3.1), c ≤ max(c, 0)·d ≤ q.c ≤ s
+− j. (small) M ⊗ H^(s−j) is acyclic (fit, s − j ≥ c), so h⁰ = χ = χ(M) + (s − j)·r·d ≤ r·(d(s − j) +
+q.c), by clause (1) of SchemeAndStackFoundations §3.9 for the section y of H, whose zero scheme on D
+is the d marked points of side Y, reduced (D → ℙ¹ is finite and flat of rank d and the fibre over y
+= 0 contains the d distinct marked points), with Γ(O) of dimension d, and where M is free of rank r.
+(lift) h⁰(H^(s−j−c)) ≥ χ(O_D) + (s − j − c)·d > Σ_σ l_σ, as Σ_σ l_σ ≤ (s − j − c)·d − margin. By
+clause (2), the local ring of D at a mark modulo t_σ^l having dimension l over k (D is étale over ℙ¹
+at the marks, so t_σ is a uniformiser), some nonzero section z of H^(s−j−c), a nonzerodivisor at
+every point since D is integral, has germ divisible by t_σ^(l_σ) at every mark. M ⊗ H^c is acyclic,
+so by clause (3) the sections of M ⊗ H^(s−j) map onto those of its restriction to the zero scheme of
+z, and so match any germs modulo z, hence modulo t_σ^(l_σ).
 
 **Checks.**
 
@@ -857,7 +891,7 @@ its restriction to the zero scheme of z, and so match any germs modulo z, hence 
 
 Locator: OAI26lib, JetCompression/Support.lean, SurfaceFlags/Interpolate.lean (margin) and
 SurfaceFlags/FitEuler.lean.
-Status: T1 given the added section; proved in the collection's Lean development.
+Status: T1 given SchemeAndStackFoundations §3.9; proved in the collection's Lean development.
 
 *Needs:* §5.1; RankGapsOnThickCrosses §1.2; RankTestsAndBlockApproximationPartII §3.1;
 SchemeAndStackFoundations §§2.6 and 3.3 and SchemeAndStackFoundations Layer 3 (its section on
@@ -865,9 +899,10 @@ Riemann–Roch along a divisor and interpolation of germs on curves, which this 
 
 ### 5.3 The code of a good module is good
 
-Let U be a panel of degree d over k, q a setup, c ∈ ℤ and r ∈ ℕ. Prove: if M on D_m is good (c, r)
-and U supports (q, c), then M ⊗ H_m^s is suitable and code_U(M) is good of rank r
-(RankTestsAndBlockApproximationPartII §3.2).
+Let U be a panel of degree d over k, q a setup, c ∈ ℤ and r ∈ ℕ, and suppose the extraction
+statement Extract(k) (Conventions (v)). Prove: if M on D_m is good (c, r) and U supports (q, c),
+then M ⊗ H_m^s is suitable and code_U(M) is good of rank r (RankTestsAndBlockApproximationPartII
+§3.2).
 
 Route (T2, with every step written). *Stalks.* At a mark p, M_p is free of rank r over the local
 ring O_(D_m,p): a basis of (M|_D)_p lifts by Nakayama (Mathlib
@@ -885,7 +920,8 @@ dim Γ ≤ r·Σ_(a<m)(d(s − a) + q.c), and the code has size (q, r). *Layered
 Σ_σ κ_σ ≤ d(s − j) − q.c and v ∈ Π_σ J_σ: interpolate the classes of the v_σ in the j-th layer by
 (lift), with l = κ, to a section w of M|_D ⊗ H_1^(s−j); lift w to a section u of x^j·(M ⊗ H_m^s),
 possible as the later layers are acyclic; then ev_σ(u) − x^j·v_σ ∈ x^(j+1)J_σ + x^j t^(κ_σ)J_σ. So the
-code is layered, and good of rank r by RankTestsAndBlockApproximationPartII §4.1. *Suitable.*
+code is layered, and good of rank r by clause (i) of Extract(k) (RankTestsAndBlockApproximationPartII
+§4.1). *Suitable.*
 Acyclic as above; t_σ is a nonzerodivisor on the free stalk, (x^m, t) being a regular sequence of
 O_(X,p).
 
@@ -898,7 +934,7 @@ O_(X,p).
 
 Locator: OAI26lib, JetCompression/PanelCode.lean, SurfaceFlags/Basis.lean (the monomial basis) and
 SurfaceFlags/Interpolate.lean.
-Status: T2; proved in the collection's Lean development.
+Status: T2 given the extraction statement; proved in the collection's Lean development.
 
 *Needs:* §§1.1, 4.2, 4.3 and 5.1; RankGapsOnThickCrosses §1.2; RankTestsAndBlockApproximationPartII
 §§2.1, 3.2 and 4.1; WeightedBlowUps §6.2; SchemeAndStackFoundations §2.6 and SchemeAndStackFoundations
@@ -917,7 +953,8 @@ Status: definition.
 
 ### 6.2 Iterated extensions on jets
 
-Let U, R, j, q be as in 6.1, c ∈ ℤ, and suppose U supports (q, c). Prove:
+Let U, R, j, q be as in 6.1, c ∈ ℤ, and suppose U supports (q, c) and Extract(k) holds
+(Conventions (v)). Prove:
 
 - if L on D_m is good (c, r) and M on C_(j,m) is an iterated extension of a copies of the direct
   image of L, then M is strong of rank a·r and Iter(code_U(L), a, code_R(M));
@@ -925,34 +962,36 @@ Let U, R, j, q be as in 6.1, c ∈ ℤ, and suppose U supports (q, c). Prove:
   tame (c, r) on C_(j,m) is strong of rank j·r.
 
 Route (T1). 5.3 for L; along the closed immersion D_m → C_(j,m), 4.2(iii) makes the direct image
-suitable with code isomorphic to code_U(L); 4.2(ii) gives Iter and suitability, and
-RankTestsAndBlockApproximationPartII §4.4 the rank a·r. A tame module is an iterated extension of j
-copies of the direct image of its restriction to D_m (the clause (layers) of the push laws), which is
-good.
+suitable with code isomorphic to code_U(L); 4.2(ii) gives Iter and suitability, and clause (iv) of
+Extract(k) (RankTestsAndBlockApproximationPartII §4.4) the rank a·r. A tame module is an iterated
+extension of j copies of the direct image of its restriction to D_m (the clause (layers) of the push
+laws), which is good.
 
 Locator: OAI26lib, JetCompression/EndpointCode.lean.
-Status: T1 given the cited sections; proved in the collection's Lean development.
+Status: T1 given the extraction statement and the cited sections; proved in the collection's Lean
+development.
 
 *Needs:* §§1.2, 2.1, 3.1, 4.2, 4.3, 5.3 and 6.1; RankTestsAndBlockApproximationPartII §4.4.
 
 ### 6.3 The repertoire of jet templates
 
-Let k be algebraically closed of characteristic p > 0, U a panel over k for which the push laws hold,
-R a path of U, j ≥ 1, q a setup, c ∈ ℤ with U supporting (q, c), T jet templates on C_(j,m) with
-allowance c and limit λ, and x an extractor for k and q (RankTestsAndBlockApproximationPartII §3.5).
-The *repertoire* of T has the templates x(code_R(model_i)), i = 1, …, z. Prove:
+Let k be algebraically closed of characteristic p > 0, U a panel over k for which the push laws
+hold, R a path of U, j ≥ 1, q a setup, c ∈ ℤ with U supporting (q, c), T jet templates on C_(j,m)
+with allowance c and limit λ, and x an extractor for k and q (RankTestsAndBlockApproximationPartII
+§3.5); suppose Extract(k) (Conventions (v)). The *repertoire* of T has the templates
+x(code_R(model_i)), i = 1, …, z. Prove:
 
 - (i) its size is at most λ·(j·λ·P²);
 - (ii) if code_R(M) is good of rank j·r and T covers M with multiplicity r, then
   App(repertoire, 5/N, x(code_R(M))), where N = q.N.
 
 Route (T1). (i) Each model_i is strong of rank j·b·a (6.2), so its extracted tuple has dimension
-j·b·a·P² ≤ j·λ·P² by the property (dim) of extractors, and there are z ≤ λ of them. (ii) Let
-(Q, B, i) witness the covering. Q is strong of rank j·a and Iter(code_R Q, b, code_R B) (6.2), so
-code_R(B) is good of rank j·b·a, the rank of code_R(model_i); B → model_i gives a site-injective
-morphism (4.2(iii)), so x(code_R B) is (1/N)-near a template (RankTestsAndBlockApproximationPartII
-§6.5(a)): error 1/N (RankTestsAndBlockApproximation §1.3). Descent to Q: 2/N
-(RankTestsAndBlockApproximationPartII §3.5, (descent)). r copies: 3/N
+j·b·a·P² ≤ j·λ·P² by the property (dim) of extractors, and there are z ≤ λ of them. (ii) Let (Q, B,
+i) witness the covering. Q is strong of rank j·a and Iter(code_R Q, b, code_R B) (6.2), so code_R(B)
+is good of rank j·b·a (clause (iv) of Extract(k)), the rank of code_R(model_i); B → model_i gives a
+site-injective morphism (4.2(iii)), so x(code_R B) is (1/N)-near a template
+(RankTestsAndBlockApproximationPartII §6.5(a)): error 1/N (RankTestsAndBlockApproximation §1.3).
+Descent to Q: 2/N (RankTestsAndBlockApproximationPartII §3.5, (descent)). r copies: 3/N
 (RankTestsAndBlockApproximationPartII §6.5(c)). Q^(⊕r) → M^(⊕a) gives a site-injective morphism
 between codes good of rank r·j·a (4.2(iv)): 4/N. Descent from the a copies of M: 5/N
 (RankTestsAndBlockApproximationPartII §6.5(c)).
@@ -967,7 +1006,8 @@ between codes good of rank r·j·a (4.2(iv)): 4/N. Descent from the a copies of 
   both have rank r·j·a, as the property (agree) of extractors requires.
 
 Locator: OAI26lib, JetCompression/EndpointCode.lean.
-Status: T1 given the cited sections; proved in the collection's Lean development.
+Status: T1 given the extraction statement and the cited sections; proved in the collection's Lean
+development.
 
 *Needs:* §§2.1, 4.2 and 6.2; RankTestsAndBlockApproximationPartII §§3.3, 3.5, 4.3, 4.4 and 6.5;
 RankTestsAndBlockApproximation §§1.1, 1.2 and 1.3.
@@ -1003,11 +1043,12 @@ synthesises one repertoire that approximates every carrier.
 
 ### 7.1 Calm bundles and their Frobenius pushes
 
-Let k have characteristic p > 0. For a panel U, a twisted bundle G of index [r] on X = U.X and
-e, m ∈ ℕ, when G is calm, pushed(G, e, m) = (Fr_(e,m))_* of the module of G|_(D_(m p^e)), a module on
-D_m; for a dilated family L, a setup q and a calm G on L.X, pushed_L(G, e) is the same on the D_m of
-L, m = q.m. Prove: if k is algebraically closed, the push laws hold for U (3.1), G is calm and
-r ≥ 1, then for every m ≥ 1, pushed(G, e, m) is good (3, r·p^(2e)) for all large e.
+Let k have characteristic p > 0. For a panel U, a twisted bundle G of index [r] on X = U.X and e, m
+∈ ℕ, when G|_(D_(m p^e)) is neutral, for instance when G is calm, pushed(G, e, m) = (Fr_(e,m))_* of
+the module of G|_(D_(m p^e)), a module on D_m; for a dilated family L, a setup q and G on L.X with
+neutral restriction to the D_(m p^e) of L, for instance a calm G, pushed_L(G, e) is the same on the
+D_m of L, m = q.m. Prove: if k is algebraically closed, the push laws hold for U (3.1), G is calm
+and r ≥ 1, then for every m ≥ 1, pushed(G, e, m) is good (3, r·p^(2e)) for all large e.
 
 Route (T1). G|_D is neutral, and its module E is a vector bundle of rank r on D; the module of
 G|_(D_(m p^e)) is a vector bundle restricting to E on D (RankGapsOnThickCrosses §2.3(i), compatible
@@ -1015,8 +1056,9 @@ with pullbacks); apply (good).
 
 **Checks.**
 
-- *Calm is needed for the definition.* A twisted bundle of index [1] whose charge restricted to D_m
-  is not 1 is not neutral there, and has no module (Conventions (iv)).
+- *A neutral restriction is needed for the definition.* A twisted bundle of index [1] whose charge
+  restricted to D_(m p^e) is not 1 is not neutral there, and has no module (Conventions (iv)); a calm
+  bundle has a neutral restriction to every D_(m p^e).
 - The threshold in e from (good) does not depend on m.
 
 Locator: OAI26lib, JetCompression/Boundary.lean.
@@ -1093,9 +1135,11 @@ c_D·π(i·w_s) = c₁^z((⊗_j L_j^(v_j))^r), which 0.2(c) turns into the twist
 
 - *n = 1.* All groups H²(−; ℤ/1) vanish, α = 0, g = 1 carries 0, and the packet has one carrier GU_0
   of charge 1; the transport clause still asks a dilated family with a travel.
-- *Independence of z.* Replacing z by z∘u for a unit u of ℤ/n replaces the carried class by u·c_D·α
-  for the same g (0.1), consistently with the lattice clause, which does not depend on the root datum
-  (TwistedBundlesAndHermitianPencilsPartIII §24.2, Checks).
+- *Independence of z.* Replacing z by z∘u for a unit u of ℤ/n replaces the carried class by
+  u⁻¹·c_D·α for the same g (0.1: if z(c) = g⁻¹, then (z∘u)(u⁻¹c) = z(c) = g⁻¹); for n = 5 and u = 2
+  a carried class x becomes 3x, as 2·3 = 1 mod 5, not 2x. This is the inverse rule
+  c₁^(z∘u) = u⁻¹·c₁^z of TwistedBundlesAndHermitianPencilsPartIII §24.2, Checks, consistently with
+  the lattice clause, which does not depend on the root datum.
 
 Locator: OAI26lib, JetCompression/Packet.lean (packet), with the common rank used through the class
 Gabber.
@@ -1112,7 +1156,7 @@ g_i^(n_i) = 1 for some n_i ≥ 1. Prove: there are r ≥ 1 and, for each i, a tw
 and charge g_i.
 
 Route (T1). By 0.5(i), n_i kills the class of the 𝔾_m-gerbe 𝒢_(g_i). X has an ample invertible sheaf,
-so the section this roadmap adds at the end of PurityForFlatCohomology Layer 7, clause (b), gives
+so PurityForFlatCohomology §7.16 (which this roadmap adds at the end of its Layer 7), clause (b), gives
 r ≥ 1 and twisted sheaves E_i of constant rank r on the 𝒢_(g_i), locally free of weight one; by
 0.5(ii) each comes from a twisted bundle of index [r] and charge g_i. Noetherianity and finite
 dimension are not used.
@@ -1124,9 +1168,8 @@ dimension are not used.
   of that class (RankGapsOnThickCrosses §2.7(iii)) has no twisted bundle of positive rank: the
   determinant of one of rank r would make r·[g] = 0. The family hypothesis g_i^(n_i) = 1 excludes it.
 
-Status: T1 given the sections this roadmap adds to PurityForFlatCohomology and
-HeightsRationalPointsAndObstructions. The formal library's own route is compared in Scope and
-ownership below.
+Status: T1 given PurityForFlatCohomology §7.16 and HeightsRationalPointsAndObstructions §2.30. The
+formal library's own route is compared in Scope and ownership below.
 
 *Needs:* §0.5; PurityForFlatCohomology §7.10 and PurityForFlatCohomology Layer 7 (its section on
 twisted sheaves of a common rank on gerbes with torsion classes, which this roadmap adds);
@@ -1183,8 +1226,9 @@ torsion-free over C (3.2), M ⊗ moving(ℓ_φ) is acyclic, and M fades for φli
 - *Why padding ends in + 2.* With κ = 0 and ε = 1, short = padding; the fading degree of 8.4 is
   (m + B)·deg Δ − short + 1 with deg Δ = 0, which is negative only if short ≥ 2. With + 1 in place of
   + 2, short = 1 and the degree is 0, not < −m·deg Δ = 0.
-- *The codimension budget.* short·r·Σ_(i<m)(d(s − i) + q.c) ≤ short·r·m·(d·s + q.c) < long·r, as
-  long = short·(m·(d·s + q.c) + 1); this is the bound used in 8.3.
+- *The codimension budget.* short·r·Σ_(i<m)(d(s − i) + q.c) ≤ short·r·m·(d·s + q.c) ≤ long·r, as
+  long = short·(m·(d·s + q.c) + 1); the last step is strict exactly when r ≥ 1 (short ≥ 2, as ε ≥ 1),
+  and for r = 0 all three terms are 0. The weak bound is the one used in 8.3.
 
 Locator: OAI26lib, JetCompression/SheafCodes/Cuts.lean, JetCompression/SheafCodes/Marker.lean and
 JetCompression/SheafCodes/Signal.lean.
@@ -1200,14 +1244,15 @@ Keep the notation of 8.2. Prove:
 - (i) if M is ready and, for some r, every code_(φ,j)(M) (j ≥ 1) is good of rank j·r, then outbound
   agrees with Π_i inbound_i at rank long·r (RankTestsAndBlockApproximationPartII §3.4(b)), through
   S′ = Γ(D_m, M ⊗ moving(route)), f = deliver_(φ,long) and g = (deliver_(σ_i,J))_i;
-- (ii) if moreover x is an extractor for k and q, K a repertoire, every inbound_i is good of rank
-  J·r and App(K, v, x(inbound_i)) for all i, then App(K, v + 2/N, x(outbound)), N = q.N.
+- (ii) if moreover Extract(k) holds (Conventions (v)), x is an extractor for k and q, K a
+  repertoire, every inbound_i is good of rank J·r and App(K, v, x(inbound_i)) for all i, then
+  App(K, v + 2/N, x(outbound)), N = q.N.
 
 Route (T2, in the order of the formal library). (1) *Codimension.* For (j, ξ) = (long, route) and
 (short, ℓ_φ), multiplication by t_φ^j gives exact sequences
 0 → M ⊗ moving(ℓ_φ^(1−short)) → M ⊗ moving(ξ) → (ι_j)_*(slice ⊗ H^s) → 0: t_φ^j is a nonzerodivisor
-on M by torsion-freeness and cuts out the image of C_(j,m) (clause (restriction) of the section this
-roadmap adds at the end of SchemeAndStackFoundations Layer 2). The middle term of the second
+on M by torsion-freeness and cuts out the image of C_(j,m) (clause (restriction) of
+SchemeAndStackFoundations §2.26). The middle term of the second
 sequence is acyclic, so H¹ of the common kernel has dimension at most that of the sections of
 code_(φ,short)(M), at most short·r·Σ_(i<m)(d(s − i) + q.c) ≤ long·r (8.2, Checks), and the cokernel of
 deliver_(φ,long) injects into that H¹ (SchemeAndStackFoundations §2.6). (2) *Relations.* For
@@ -1224,9 +1269,9 @@ at every point of C is 0 when M fades for F and is torsion-free on the corner; t
 z_F = t_φ^long, and F = σline, z_F = Π_i t_(σ_i)^J (divisibility by each factor gives it for the
 product, the points of the σ_i being distinct). So a relation holds at outbound exactly when the signal
 is 0, exactly when it holds at every inbound_i, that is in the product. (ii) Π_i inbound_i is good of
-rank ε·J·r = long·r (RankTestsAndBlockApproximationPartII §4.3), and App of its extracted tuple holds
-with error v + 1/N (property (product) and RankTestsAndBlockApproximation §1.3); (agree), with the
-symmetry of nearness, gives v + 2/N.
+rank ε·J·r = long·r (clause (iii) of Extract(k), RankTestsAndBlockApproximationPartII §4.3), and
+App of its extracted tuple holds with error v + 1/N (property (product) and
+RankTestsAndBlockApproximation §1.3); (agree), with the symmetry of nearness, gives v + 2/N.
 
 **Checks.**
 
@@ -1237,7 +1282,7 @@ symmetry of nearness, gives v + 2/N.
 
 Locator: OAI26lib, JetCompression/SheafCodes/Interpolate.lean, JetCompression/SheafCodes/Signal.lean
 and JetCompression/SheafCodes/Tube.lean.
-Status: T2; proved in the collection's Lean development.
+Status: T2, (ii) given the extraction statement; proved in the collection's Lean development.
 
 *Needs:* §§4.2, 4.3, 6.1, 8.1 and 8.2; RankTestsAndBlockApproximationPartII §§3.4, 3.5 and 4.3;
 RankTestsAndBlockApproximation §§1.2 and 1.3; SchemeAndStackFoundations §2.6 and
@@ -1269,19 +1314,21 @@ Status: T1 given the dilation laws; proved in the collection's Lean development.
 
 Let k be algebraically closed of characteristic p > 0; let L be a dilated family of degree d over k,
 q a setup, E an evaluation of L at a path R of a panel V supporting (q, 3), G a calm twisted bundle
-of index [r], r ≥ 1, on L.X, and G_V its pullback along the fibre map V.X → L.X. Suppose the push laws
-hold for V. Prove: for all large e, code_V(pushed(G_V, e, m)) is good of rank r·p^(2e); for every
-j ≥ 1, code_(E,j)(pushed_L(G, e)) is good of rank j·r·p^(3e); and
-Iter(code_V(pushed(G_V, e, m)), j·p^e, code_(E,j)(pushed_L(G, e))).
+of index [r], r ≥ 1, on L.X, and G_V its pullback along the fibre map V.X → L.X. Suppose the push
+laws hold for V and Extract(k) holds (Conventions (v)). Prove: for all large e, code_V(pushed(G_V,
+e, m)) is good of rank r·p^(2e); for every j ≥ 1, code_(E,j)(pushed_L(G, e)) is good of rank
+j·r·p^(3e); and Iter(code_V(pushed(G_V, e, m)), j·p^e, code_(E,j)(pushed_L(G, e))).
 
 Route (T1). G_V is calm, flags pulling back, so 7.1 and 5.3 give the first clause.
 slice_(E,j)(pushed_L(G, e)) ≅ (Fr_(e,j,m))_* of the module of G pulled back to C_(j p^e, m p^e) (8.1),
 an iterated extension of j·p^e copies of the direct image of pushed(G_V, e, m) (the clause (Frobenius
-layers) of the push laws); 6.2 concludes, with RankTestsAndBlockApproximationPartII §4.4 for the rank
-j·p^e·r·p^(2e).
+layers) of the push laws); 6.2 concludes, with clause (iv) of Extract(k)
+(RankTestsAndBlockApproximationPartII §4.4) for the rank j·p^e·r·p^(2e).
 
-Locator: OAI26lib, JetCompression/Boundary.lean.
-Status: T1 given the cited sections; proved in the collection's Lean development.
+Locator: OAI26lib, JetCompression/Boundary.lean (the push and iterated-extension ingredients) and
+JetCompression/Synthesis.lean (Stable, stable).
+Status: T1 given the extraction statement and the cited sections; proved in the collection's Lean
+development.
 
 *Needs:* §§3.1, 5.3, 6.2, 7.1 and 8.1; RankTestsAndBlockApproximationPartII §4.4.
 
@@ -1310,8 +1357,10 @@ Route (T2). ν commutes with the Frobenius maps, and ν⁻¹(D^A_m) = D^U_m (ν^
 square. The marked points of U map to those of A (ν^*F_A = F_U with marks, and the marks separate the
 marked points of a side). The direct images along the Frobenius maps have at a mark the stalk
 upstairs, the absolute Frobenius being a homeomorphism (SchemeAndStackFoundations §0.29), and ν is
-bijective on local rings at the marks (TwistedBundlesAndHermitianPencilsPartIII §24.1); 4.2(iii)
-concludes, H^s pulling back to H^s.
+bijective on local rings at the marks (TwistedBundlesAndHermitianPencilsPartIII §24.1), hence on
+those of D^U_(m p^e) → D^A_(m p^e), the quotients by x_U^(m p^e) and x_A^(m p^e). So the stalk map
+M_(ν(p)) → (ν^*M)_p ≅ N_p, semilinear along that bijection, is bijective at every mark p, and so is
+the stalk map of the direct images; 4.2(iii) concludes, H^s pulling back to H^s.
 
 Locator: OAI26lib, JetCompression/Project.lean.
 Status: T2; proved in the collection's Lean development.
@@ -1321,12 +1370,12 @@ Status: T2; proved in the collection's Lean development.
 
 ### 9.4 Reach
 
-Let k be algebraically closed of characteristic p > 0 with PushGood(k) and DilateVanish(k); let U, D
-and n be as in 7.3, with a packet (L, (φ; σ_1, …, σ_ε), r, G_i, g_i) of D at n; q a setup; J and long
-as in 8.2. Let U, A and S support (q, 3), S support (q, c), T be jet templates on C_(J,m) of R_S with
-allowance c, x an extractor for k and q, and i < n with T sampling at n the pullback of g_i along every
-σ_s. Prove: for all large e with p^e ≡ 1 mod n, code_U(pushed(GU_i, e, m)) is good of rank r·p^(2e)
-and App(repertoire of T, 9/N, x(code_U(pushed(GU_i, e, m)))), N = q.N.
+Let k be algebraically closed of characteristic p > 0 with PushGood(k), DilateVanish(k) and
+Extract(k); let U, D and n be as in 7.3, with a packet (L, (φ; σ_1, …, σ_ε), r, G_i, g_i) of D at n;
+q a setup; J and long as in 8.2. Let U, A and S support (q, 3), S support (q, c), T be jet templates
+on C_(J,m) of R_S with allowance c, x an extractor for k and q, and i < n with T sampling at n the
+pullback of g_i along every σ_s. Prove: for all large e with p^e ≡ 1 mod n, code_U(pushed(GU_i, e,
+m)) is good of rank r·p^(2e) and App(repertoire of T, 9/N, x(code_U(pushed(GU_i, e, m)))), N = q.N.
 
 Route (T1). For e beyond the finitely many thresholds, with M = pushed_L(G_i, e): code_U is good
 (7.1, 5.3); M is ready (8.4, with E the module of G_i|_D); 9.1 at φ (V = A) and at every σ_s (V = S);
@@ -1337,14 +1386,16 @@ site-injective between codes good of rank r·p^(2e): 9/N (RankTestsAndBlockAppro
 §6.5(a)).
 
 Locator: OAI26lib, JetCompression/Synthesis.lean.
-Status: T1 given the cited sections; proved in the collection's Lean development.
+Status: T1 given the extraction statement and the cited sections; proved in the collection's Lean
+development.
 
 *Needs:* §§3.1, 3.2, 5.3, 6.3, 7.1, 7.3, 8.3, 8.4, 9.1, 9.2 and 9.3; RankTestsAndBlockApproximationPartII
 §§3.5 and 6.5.
 
 ### 9.5 Synthesis
 
-Keep k, U, D, n and the packet of 9.4, with PushGood(k) and DilateVanish(k); let x be an extractor.
+Keep k, U, D, n and the packet of 9.4, with PushGood(k), DilateVanish(k) and Extract(k); let x be an
+extractor.
 For c ∈ ℤ put overhead(D, c) = cost_U(3) + cost_A(3) + cost_S(3) + cost_S(c), with cost_V of 5.2 for
 the panel V, and for A ∈ ℕ and a setup q put ceiling(D, A, q) = a·(J·a·P²) with a = (J + m)^A; in the
 ceiling and in abundance, A is the exponent of 2.4, not the panel A of D, which enters through cost_A
@@ -1364,7 +1415,8 @@ p^e ≡ 1 mod n (Mathlib `Nat.ModEq.pow_totient`), and all large ones satisfy 9.
   and the ceiling is 2·(1·2·1) = 4 = λ·(j·λ·P²) for λ = 2, j = 1, as in 6.3(i).
 
 Locator: OAI26lib, JetCompression/Synthesis.lean and JetCompression/Project.lean.
-Status: T1 given the cited sections; proved in the collection's Lean development.
+Status: T1 given the extraction statement and the cited sections; proved in the collection's Lean
+development.
 
 *Needs:* §§2.4, 5.2, 6.3, 7.3 and 9.4; Mathlib `Nat.ModEq.pow_totient`.
 
@@ -1400,8 +1452,9 @@ RankTestsAndBlockApproximationPartII §§3.5 and 6.5. 9.5 uses §§2.4, 5.2, 6.3
 ## Layer 4: output and compression
 
 An extracted tuple of a good code of a Frobenius push is read back, after a last Frobenius, as
-letters framing the push in the sense of RankGapsOnThickCrossesPartII; with the parameters of a
-request this proves the compression statement from the three named statements.
+letters framing the push, read as a module, with the frames of RankGapsOnThickCrossesPartII; on a
+panel with smooth total space these are the hits of RankGapsOnThickCrossesPartII. With the
+parameters of a request this proves the compression statement from the four named statements.
 
 ### 10.1 Channels and models
 
@@ -1418,8 +1471,10 @@ read(germ of lift(v)) = ev(v).
 
 - *The identity channel.* For P = 1 and σ = id, the quotient map M → M/t^l M is a channel (id, l, 1)
   to the corner M/t^l M with the actions of x and t; its kernel is exactly t^l M.
-- A channel is not k-linear unless σ = id: for k = 𝔽_4, P = 2 and σ the Frobenius, read(ω·v) =
-  ω²·read(v).
+- A channel to a corner J ≠ 0 is not k-linear unless σ = id: some v has read(v) ≠ 0, by
+  surjectivity, and for c with σ(c) ≠ c, read(c·v) = σ(c)·read(v) ≠ c·read(v). For k = 𝔽_4, P = 2
+  and σ the Frobenius, read(ω·v) = ω²·read(v) ≠ ω·read(v). For M = J = 0 the zero map is a channel
+  and is k-linear for every σ.
 
 Locator: OAI26lib, JetCompression/Channel.lean.
 Status: definitions.
@@ -1456,9 +1511,11 @@ Prove:
   (T, H, V) for N indexed by I and an isomorphism of τ with the tuple of the matrices σ(T(λ));
 - (ii) if E is a neutral twisted bundle of index I on D_h and (T, H, V) is a section transition for
   the vector bundle of E ⊗ H_h^(h+6), then E is framed by T (RankGapsOnThickCrossesPartII §15.2);
-- (iii) if P = p^a, then (Fr_(a,h))_*pushed(G, e, m) ≅ pushed(G, e + a, h) for every calm G; if
-  moreover σ(c) = c^P for all c ∈ k, then for every M on D_m and N ≅ (Fr_(a,h))_*M ⊗ H_h^(h+6),
-  code_U(M) is modelled on N with σ.
+- (iii) if P = p^a, then (Fr_(a,h))_*(Fr_(e,m))_*Q ≅ (Fr_(e+a,h))_*Q for every module Q on
+  D_(m p^e) = D_(h p^(e+a)), so (Fr_(a,h))_*pushed(G, e, m) ≅ pushed(G, e + a, h) for every G whose
+  restriction to D_(m p^e) is neutral, the two sides being defined together (7.1); if moreover
+  σ(c) = c^P for all c ∈ k, then for every M on D_m and N ≅ (Fr_(a,h))_*M ⊗ H_h^(h+6), code_U(M) is
+  modelled on N with σ.
 
 Route. (i) T1: take a basis (β_j)_(j∈I) of τ, T(λ) = σ⁻¹ of the matrix of op_τ(λ), and H_j, V_j the
 lifts of the frame sections of β_j. Spanning: the reads of the germs of the H_j span the corner modulo
@@ -1468,7 +1525,8 @@ clause, with x, t non-units and l ≥ 1); Nakayama's lemma on the finite stalk (
 scalar and monomial rules, and the kernel clause. (ii) T2: the coordinate columns of H and V at
 geometric points (RankGapsOnThickCrosses §2.3(i)) are sections of E ⊗ H^(h+6), invertible at the
 geometric points centred at the marks by spanning, and y^l divides H − V·Tr_i(T) there.
-(iii) T2: Fr_(a,h) ∘ Fr_(e,m) = Fr_(e+a,h) (Conventions (iii), m = h·p^a); Fr_(a,h)^*H_h = H_m^P and
+(iii) T2: Fr_(a,h) ∘ Fr_(e,m) = Fr_(e+a,h) (Conventions (iii), m = h·p^a), and direct images
+compose; Fr_(a,h)^*H_h = H_m^P and
 s = (h + 6)·P give (Fr_(a,h))_*M ⊗ H_h^(h+6) ≅ (Fr_(a,h))_*(M ⊗ H_m^s) by the projection formula (Tau
 Ceti `AlgebraicGeometry.Scheme.Hom.pushforwardTensorPullbackIso`), with the same sections; at a mark
 the stalk of the direct image is the stalk upstairs with x and t acting as x^P and t^P and scalars
@@ -1477,8 +1535,8 @@ through c ↦ c^P, so its quotient by t^l is the corner modulo t^(lP) = t^B: a c
 **Checks.**
 
 - *Dimensions match.* For the code of a calm G of index [r] pushed at e, framing gives a tuple of
-  dimension r·p^(2e)·P² = r·p^(2(e+a)), which is #M for the pushes of RankGapsOnThickCrossesPartII
-  §15.2 at e + a over a perfect field.
+  dimension r·p^(2e)·P² = r·p^(2(e+a)), which is #M for the hits through modules of 10.4 at e + a, and
+  for the pushes of RankGapsOnThickCrossesPartII §15.2 at e + a over a perfect field.
 
 Locator: OAI26lib, JetCompression/Reify.lean, JetCompression/Coordinates.lean and
 JetCompression/Channel.lean.
@@ -1492,30 +1550,78 @@ fibres); Tau Ceti `AlgebraicGeometry.Scheme.Hom.pushforwardTensorPullbackIso`; M
 
 ### 10.4 The output
 
-Let k be a perfect field of characteristic p > 0, U a panel of degree d over k with U.X smooth over k,
-q a setup with h = q.h and l = q.l, P = p^a, σ the automorphism c ↦ c^P of k, x an extractor for k
-and q, G a calm twisted bundle of index [r] on X, K a repertoire on Λ_(d,h,l) and N ≥ 1 any integer
-(not q.N). Prove: if code_U(pushed(G, e, m)) is good of rank r·p^(2e) and
-App(K, 1/N, x(code_U(pushed(G, e, m)))), then G is hit by (h, N, K, σ, e + a)
-(RankGapsOnThickCrossesPartII §15.2).
+Let k be a field of characteristic p > 0, U a panel of degree d over k, h ≥ 1, l ∈ ℕ, C a repertoire
+on Λ_(d,h,l), N ≥ 1, σ a ring automorphism of k, e ∈ ℕ and G a twisted bundle of index [r] on X = U.X
+whose restriction to D_(h p^e) is neutral. Define: G is *hit through modules* by (h, N, C, σ, e) if,
+for every finite M with #M = r·p^(2e) and every neutral twisted bundle E of index M on D_h whose
+vector bundle V(E) is isomorphic to pushed(G, e, h) (7.1), some letters T frame E
+(RankGapsOnThickCrossesPartII §15.2) and the tuple λ ↦ σ(T(λ)) is approximable over C with error 1/N
+(RankTestsAndBlockApproximation §1.3). A family (G_i) of calm twisted bundles of index [r] on X is
+*compressed through modules of degree c* if, for all h ≥ 1, l ≥ d(h + 6) and N ≥ 1, there are
+infinitely many e for each of which one σ and one repertoire C of size ≤ (h + l + N)^c make every G_i
+hit through modules by (h, N, C, σ, e). These are the hits and compressed families of the formal
+library, read for bundles with neutral restriction (Conventions (iv)). Nothing asks pushed(G, e, h)
+to be locally free of rank r·p^(2e); when it is not, no E exists and the hit asks nothing.
 
-Route (T1, given 10.3). For M with #M = r·p^(2(e+a)) and a push E of index M of G|_(D_(h p^(e+a))) along
-F_(e+a), V(E) is the direct image (RankGapsOnThickCrossesPartII §15.1(iii)), so
-V(E) ≅ pushed(G, e + a, h) ≅ (Fr_(a,h))_*pushed(G, e, m), and 10.3(iii) models
+Now let k be perfect, q a setup with h = q.h and l = q.l, P = p^a, σ the automorphism c ↦ c^P of k,
+x an extractor for k and q, G a twisted bundle of index [r] on X whose restriction to D_(m p^e) is
+neutral, K a repertoire on Λ_(d,h,l) and N ≥ 1 any integer (not q.N). Prove: if
+code_U(pushed(G, e, m)) is good of rank r·p^(2e) and App(K, 1/N, x(code_U(pushed(G, e, m)))), then G is
+hit through modules by (h, N, K, σ, e + a).
+
+Route (T1, given 10.3). D_(m p^e) = D_(h p^(e+a)), as m = h·p^a, so G has neutral restriction there.
+Let #M = r·p^(2(e+a)) and let E be neutral of index M on D_h with
+V(E) ≅ pushed(G, e + a, h) ≅ (Fr_(a,h))_*pushed(G, e, m) (10.3(iii)). Then 10.3(iii) models
 code_U(pushed(G, e, m)) on the vector bundle of E ⊗ H^(h+6). x frames its tuple, of dimension
 r·p^(2e)·P² = #M (properties (frames) and (dim)); 10.3(i)–(ii) give letters T framing E and an
 isomorphism of tuples, along which App passes (RankTestsAndBlockApproximation §1.3).
 
 **Checks.**
 
-- *Smoothness is used.* RankGapsOnThickCrossesPartII §15.2 defines pushes along F_e, hence hits, for
-  panels with π smooth, where F_e is finite and flat of rank ρ_e = p^(2e) over a perfect field.
+- *Perfectness enters the size of M.* Over k = K(s), K perfect of characteristic 2 and s
+  transcendental over K, on a panel with U.X smooth over k, the direct image along Fr_(1,h) of a
+  bundle of rank r has rank 8r (RankGapsOnThickCrossesPartII §15.2, Checks: ρ_1 = 8), so no neutral E
+  of index of size r·p² = 4r has it as vector bundle, and every hit through modules at e = 1 holds
+  with no condition. Over a perfect field the two sizes agree (10.5).
 
-Locator: OAI26lib, JetCompression/Output.lean (Panel.output).
-Status: T1 given the cited sections; proved in the collection's Lean development.
+Locator: OAI26lib, JetCompression/Output.lean (Panel.output) and JetCompression/Spec.lean
+(HitsCarrier, Compressed).
+Status: definitions, and T1 given the cited sections; proved in the collection's Lean development.
 
 *Needs:* §§7.1 and 10.3; RankTestsAndBlockApproximationPartII §3.5; RankTestsAndBlockApproximation
-§1.3; RankGapsOnThickCrossesPartII §§15.1 and 15.2.
+§§1.1 and 1.3; RankGapsOnThickCrossesPartII §15.2; RankGapsOnThickCrosses §2.3.
+
+### 10.5 Hits on smooth panels
+
+Let k be a perfect field of characteristic p > 0 and U a panel of degree d over k with U.X smooth over
+k. Prove: for every calm twisted bundle G of index [r] on X and all h, N, C, σ and e as in 10.4, G is
+hit through modules by (h, N, C, σ, e) (10.4) if and only if G is hit by (h, N, C, σ, e)
+(RankGapsOnThickCrossesPartII §15.2). Hence a family of calm twisted bundles of index [r] on X is
+compressed through modules of degree c if and only if it is compressed of degree c
+(RankGapsOnThickCrossesPartII §15.2), and under the hypotheses of 10.4 with U.X smooth and G calm, G
+is hit by (h, N, K, σ, e + a).
+
+Route (T1). F_e = Fr_(e,h) is finite and flat of rank ρ_e = p^(2e), k being perfect and π smooth
+(RankGapsOnThickCrossesPartII §15.2, the route of the Frobenius rank), so #M = r·p^(2e) = r·ρ_e on
+both sides. A push of G|_(D_(h p^e)) of index M along F_e is a neutral twisted bundle of index M whose
+vector bundle is (F_e)_*V(G|_(D_(h p^e))) = pushed(G, e, h) (RankGapsOnThickCrossesPartII,
+Conventions, and §15.1(iii)), and one of each index M of that size exists
+(RankGapsOnThickCrossesPartII §15.2). Conversely, a neutral E of index M with V(E) ≅ pushed(G, e, h)
+has the vector bundle of such a push F; every morphism V(F) → V(E) comes from a unique morphism
+F → E (RankGapsOnThickCrosses §2.3(i)), so E ≅ F, E has the class of F, and E is a push. So both
+conditions quantify over the same bundles E and ask the same of each; the statement on families
+follows clause by clause, and the last sentence is 10.4.
+
+**Checks.**
+
+- *Smoothness is used.* RankGapsOnThickCrossesPartII §15.2 defines pushes along F_e, hence hits,
+  only for panels with π smooth, where F_e is finite and flat; hits through modules are defined on
+  every panel, and the two are compared only where both are defined.
+
+Status: T1 given the cited sections; no formal counterpart (the formal library states only the
+hits through modules).
+
+*Needs:* §§7.1 and 10.4; RankGapsOnThickCrossesPartII §§15.1 and 15.2; RankGapsOnThickCrosses §2.3.
 
 ### 11.1 Requests and parameters
 
@@ -1549,74 +1655,84 @@ Status: T1; proved in the collection's Lean development.
 ### 12.1 The compression statement
 
 *The compression statement Comp(k)*, for k algebraically closed of characteristic p > 0: for every
-panel U of degree d over k with U.X smooth over k and all deformation data D for U
-(TwistedBundlesAndHermitianPencilsPartIII §24.1), there is A ∈ ℕ such that for every n ≥ 1 prime to p
-with D sufficient at n (TwistedBundlesAndHermitianPencilsPartIII §24.2), every root datum z of order n
-on Spec k and every curve-zero α ∈ H²(U.X, D_U; ℤ/n), there are g ∈ Gerb(U.X) carrying the pair class
-c_D·α along z, pulled back to U.X (0.3), r ≥ 1 and twisted bundles G_i (i < n) of index [r] on U.X with
-G_i of charge g^i, the family (G_i) compressed of degree A (RankGapsOnThickCrossesPartII §15.2). A
-depends on (U, D) only. The G_i are calm: g carries a pair class of (U.X, D_U), so it restricts to 1
-on every D_m (0.3), and the caution of RankGapsOnThickCrossesPartII §15.2 does not bear on them.
+panel U of degree d over k and all deformation data D for U (TwistedBundlesAndHermitianPencilsPartIII
+§24.1), there is A ∈ ℕ such that for every n ≥ 1 prime to p with D sufficient at n
+(TwistedBundlesAndHermitianPencilsPartIII §24.2), every root datum z of order n on Spec k and every
+curve-zero α ∈ H²(U.X, D_U; ℤ/n), there are g ∈ Gerb(U.X) carrying the pair class c_D·α along z,
+pulled back to U.X (0.3), r ≥ 1 and twisted bundles G_i (i < n) of index [r] on U.X with G_i of
+charge g^i, the family (G_i) compressed through modules of degree A (10.4). A depends on (U, D) only.
+The G_i are calm: g carries a pair class of (U.X, D_U), so it restricts to 1 on every D_m (0.3), and
+the caution of RankGapsOnThickCrossesPartII §15.2 does not bear on them. *The geometric form of
+Comp(k)* is the same statement for the panels U with U.X smooth over k, with the family (G_i)
+compressed of degree A in the sense of RankGapsOnThickCrossesPartII §15.2.
 
-Prove: if Avail(k) (2.4), PushGood(k) (3.1) and DilateVanish(k) (3.2) hold, then Comp(k) holds.
+Prove: Comp(k) implies its geometric form; and if Avail(k) (2.4), PushGood(k) (3.1), DilateVanish(k)
+(3.2) and Extract(k) (Conventions (v)) hold, then Comp(k) holds.
 
-Route (T1). 12.2 gives A for (U, D). For n, z and α as stated, 7.4 gives g carrying c_D·α and a
-packet of D at n whose carriers have charge g^i; they are calm of index [r] (7.3, API), and 12.2 makes
-them compressed of degree A.
+Route (T1). The geometric form: the G_i are calm and k is perfect, so on a panel with U.X smooth
+compression through modules of degree A is compression of degree A (10.5). The implication: 12.2
+gives A for (U, D). For n, z and α as stated, 7.4 gives g carrying c_D·α and a packet of D at n whose
+carriers have charge g^i; they are calm of index [r] (7.3, API), and 12.2 makes them compressed
+through modules of degree A.
 
 **Checks.**
 
 - *A does not depend on n.* For n = 1 the statement asks one calm twisted bundle of charge 1
-  compressed of degree A; the same A serves every n.
-- *The specified form for every k.* The formal library's class asserts Comp(k) for every algebraically
-  closed field of prime characteristic, given its classes for the three named statements, the
-  extraction statement and the common rank.
+  compressed through modules of degree A; the same A serves every n.
+- *The specified form for every k.* The formal library's class asserts Comp(k), for every panel and
+  with the compression of 10.4, for every algebraically closed field of prime characteristic, given its
+  classes for the three named statements of Layer 1, the extraction statement and the common rank.
 
-Locator: OAI26lib, JetCompression/Spec.lean (Compression); the instance compression in
-JetCompression/Proof.lean, and the closed term Carrier.Compression.functionBSD in
+Locator: OAI26lib, JetCompression/Spec.lean (Compression, Compressed, HitsCarrier); the instance
+compression in JetCompression/Proof.lean, and the closed term Carrier.Compression.functionBSD in
 Assembly/TateSurface.lean, which is among the inputs of the formal library's exclusion term there.
-Status: named statement, with the implication T1 given the cited sections; proved in the collection's
-Lean development.
+Status: named statement, with the implication T1 given the four named statements and the cited
+sections, proved in the collection's Lean development; the geometric form T1 given 10.5, with no
+formal counterpart.
 
-*Needs:* §§0.3, 2.4, 3.1, 3.2, 7.3, 7.4 and 12.2; RankGapsOnThickCrossesPartII §15.2;
+*Needs:* §§0.3, 2.4, 3.1, 3.2, 7.3, 7.4, 10.4, 10.5 and 12.2; RankGapsOnThickCrossesPartII §15.2;
 TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2; TwistedBundlesAndHermitianPencils §4.4.
 
 ### 12.2 Compression of packets
 
-Let k be algebraically closed of characteristic p > 0 with Avail(k), PushGood(k) and DilateVanish(k).
-Prove: for every panel U of degree d over k with U.X smooth and all deformation data D for U, there is
-A ∈ ℕ such that for every n and every packet of D at n, the carriers are compressed of degree A.
+Let k be algebraically closed of characteristic p > 0 with Avail(k), PushGood(k), DilateVanish(k)
+and Extract(k). Prove: for every panel U of degree d over k and all deformation data D for U, there is
+A ∈ ℕ such that for every n and every packet of D at n, the carriers are compressed through modules
+of degree A (10.4), and compressed of degree A (RankGapsOnThickCrossesPartII §15.2) when U.X is
+smooth over k.
 
 Route (T1). Availability for (S, R_S, L_•) — D gives R_S smooth of relative dimension 2, S.X and D_S
 smooth, the L_j trivial along D_S — gives c ≥ 3 and A₀; 11.1(ii) for overhead(D, c) and A₀ gives A. For
 a request (h, l, N): q = setup(p, overhead(D, c)), P = p^a (11.1(i)); k is perfect, so the a-th power
-σ of Frobenius is an automorphism with σ(c) = c^P (Mathlib `iterateFrobeniusEquiv`); k is infinite, so
-an extractor x exists (RankTestsAndBlockApproximationPartII §6.4); 9.5 gives K of size
-≤ ceiling ≤ (h + l + N)^A and infinitely many e with goodness and App(K, 9/(9N)) for every carrier;
-10.4 makes every carrier hit by (h, N, K, σ, e + a).
+σ of Frobenius is an automorphism with σ(c) = c^P (Mathlib `iterateFrobeniusEquiv`); an extractor x
+for k and q exists by clause (v) of Extract(k) (which RankTestsAndBlockApproximationPartII §6.4 proves
+for every infinite field); 9.5 gives K of size ≤ ceiling ≤ (h + l + N)^A and infinitely many e with
+goodness and App(K, 9/(9N)) for every carrier; 10.4 makes every carrier hit through modules by
+(h, N, K, σ, e + a), and 10.5 makes it hit by (h, N, K, σ, e + a) when U.X is smooth.
 
 **Checks.**
 
 - *The error budget.* 5 (6.3(ii)) + 2 (8.3(ii)) + 1 (descent) + 1 (the fibre morphism) (9.4) = 9 steps
   of 1/N′ with N′ = q.N = 9N, so 9/N′ = 1/N, the error that 10.4 asks.
-- *Uses of the extraction theorem.* Goodness from layers (RankTestsAndBlockApproximationPartII §4.1)
-  in 5.3; iterated extensions (§4.4 there) in 6.2, 6.3(ii) and 9.1; products (§4.3 there) through
-  copies in 6.3(ii) and in 8.3(ii); an extractor (§6.4 there) in 12.2; the properties (dim) in 6.3(i)
-  and 10.4, (frames) in 10.4, (agree) in 8.3 with the interpolation as witness and through
-  site-injective morphisms in 6.3(ii) and 9.4, (product) in 6.3(ii) and 8.3, and (descent) in 6.3(ii)
-  and 9.4. Extensions of two codes (§4.2 there) are used only through §4.4.
+- *Uses of the extraction statement.* Clause (i), goodness from layers
+  (RankTestsAndBlockApproximationPartII §4.1), in 5.3; clause (iv), iterated extensions (§4.4 there),
+  in 6.2, 6.3(ii) and 9.1; clause (iii), products (§4.3 there), through copies in 6.3(ii) and in
+  8.3(ii); clause (v), an extractor (§6.4 there), in 12.2. The properties of an extractor (§3.5
+  there): (dim) in 6.3(i) and 10.4, (frames) in 10.4, (agree) in 8.3 with the interpolation as witness
+  and through site-injective morphisms in 6.3(ii) and 9.4, (product) in 6.3(ii) and 8.3, and (descent)
+  in 6.3(ii) and 9.4. Clause (ii), extensions of two codes (§4.2 there), is used only through (iv).
 
 Locator: OAI26lib, JetCompression/Proof.lean (compressed).
-Status: T1 given the three named statements and the cited sections; proved in the collection's Lean
-development.
+Status: T1 given the four named statements and the cited sections, proved in the collection's Lean
+development; the clause for U.X smooth T1 given 10.5.
 
-*Needs:* §§2.4, 3.1, 3.2, 7.3, 9.5, 10.4 and 11.1; RankTestsAndBlockApproximationPartII §6.4; Mathlib
-`iterateFrobeniusEquiv`.
+*Needs:* §§2.4, 3.1, 3.2, 7.3, 9.5, 10.4, 10.5 and 11.1; RankTestsAndBlockApproximationPartII §6.4;
+Mathlib `iterateFrobeniusEquiv`.
 
 ### Examples
 
-- For d = 2 and the request (1, 14, 1), the setup over p = 3 has b = 729, P = 531441, m = 531441 and
-  B = 14·531441 (11.1).
+- For d = 2, c = 0 and the request (1, 14, 1), the setup over p = 3 has b = 729, P = 531441,
+  m = 531441 and B = 14·531441 (11.1).
 - A channel of the coarse form, P = p^a with σ the a-th power of Frobenius, reads the corner of the
   code on D_m as a corner on D_h modulo t^l (10.3(iii)).
 
@@ -1627,28 +1743,33 @@ uses RankGapsOnThickCrosses §1.2 and RankGapsOnThickCrossesPartII §15.2. 10.3 
 and 10.2, RankTestsAndBlockApproximationPartII §3.4, RankTestsAndBlockApproximation §1.1,
 RankGapsOnThickCrosses §2.3, RankGapsOnThickCrossesPartII §15.2, the section of
 SchemeAndStackFoundations Layer 0 on Frobenius, Tau Ceti and Mathlib. 10.4 uses §§7.1 and 10.3,
-RankTestsAndBlockApproximationPartII §3.5, RankTestsAndBlockApproximation §1.3 and
-RankGapsOnThickCrossesPartII §§15.1 and 15.2. 11.1 uses §9.5 and RankTestsAndBlockApproximationPartII
-§3.1. 12.1 uses §§0.3, 2.4, 3.1, 3.2, 7.3, 7.4 and 12.2, RankGapsOnThickCrossesPartII §15.2,
-TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2 and TwistedBundlesAndHermitianPencils §4.4.
-12.2 uses §§2.4, 3.1, 3.2, 7.3, 9.5, 10.4 and 11.1 and RankTestsAndBlockApproximationPartII §6.4.
+RankTestsAndBlockApproximationPartII §3.5, RankTestsAndBlockApproximation §§1.1 and 1.3,
+RankGapsOnThickCrossesPartII §15.2 and RankGapsOnThickCrosses §2.3. 10.5 uses §§7.1 and 10.4,
+RankGapsOnThickCrossesPartII §§15.1 and 15.2 and RankGapsOnThickCrosses §2.3. 11.1 uses §9.5 and
+RankTestsAndBlockApproximationPartII §3.1. 12.1 uses §§0.3, 2.4, 3.1, 3.2, 7.3, 7.4, 10.4, 10.5 and
+12.2, RankGapsOnThickCrossesPartII §15.2, TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2
+and TwistedBundlesAndHermitianPencils §4.4. 12.2 uses §§2.4, 3.1, 3.2, 7.3, 9.5, 10.4, 10.5 and 11.1
+and RankTestsAndBlockApproximationPartII §6.4.
 
 ## Downstream consumers
 
 - TwistedBundlesAndHermitianPencils, Part V, a planned continuation of this series, is to prove the
-  three named statements 2.4, 3.1 and 3.2, hence the compression statement 12.1 with no hypothesis,
+  three named statements 2.4, 3.1 and 3.2, hence, with the extraction statement that
+  RankTestsAndBlockApproximationPartII proves, the compression statement 12.1 with no hypothesis,
   and from it, the geometric deformation statement of TwistedBundlesAndHermitianPencilsPartIII §25.1
   and the bounded exponent of RankGapsOnThickCrossesPartII §15.3, the exclusion statement of
   TwistedBundlesAndHermitianPencils §4.5. It is planned to cite 0.3–0.4, §1, 2.1–2.4, 3.1–3.2, 7.5 and
   12.1.
-- RankGapsOnThickCrossesPartII §15.3 quantifies over compressed families, which 12.1 produces; it
-  reaches this roadmap only through Part V.
+- RankGapsOnThickCrossesPartII §15.3 quantifies over compressed families, which the geometric form
+  of 12.1 produces; it reaches this roadmap only through Part V.
 - Any roadmap that needs classes and pair classes on the cochain model (Layer 0), the 𝔾_m-gerbe of a
   cochain gerbe (0.5), twisted bundles of a common rank (7.5), or codes of coherent modules at marked
   points (§§4–5), and the general sections this roadmap adds to its suppliers: twisted modules on
-  𝔾_m-banded gerbes, twisted sheaves of a common rank, layers of modules flat along a multiple
-  divisor, Riemann–Roch along a divisor with interpolation of germs, and gerbes neutralised along a
-  closed subscheme.
+  𝔾_m-banded gerbes (HeightsRationalPointsAndObstructions §2.30), twisted sheaves of a common rank
+  (PurityForFlatCohomology §7.16), layers of modules flat along a multiple divisor
+  (SchemeAndStackFoundations §2.26), Riemann–Roch along a divisor with interpolation of germs
+  (SchemeAndStackFoundations §3.9), and gerbes neutralised along a closed subscheme
+  (EtaleCohomologyFoundations §F.9).
 
 ## Scope and ownership
 
@@ -1660,8 +1781,10 @@ here, on the cochain model of RankGapsOnThickCrosses, and the series cites 0.1�
 It owns flat, fit and good modules, iterated extensions and hits on jets (§1), jet templates,
 admissibility and sampling with the three named statements (§§2–3), codes of sheaves at marked
 points and their goodness (§§4–6), calm Frobenius pushes, packets and the common rank (§7), slices,
-readiness and interpolation (§8), stability, reach and synthesis (§9), channels, section transitions
-and the output (§10), requests (§11) and the compression statement (§12).
+readiness and interpolation (§8), stability, reach and synthesis (§9), channels, section transitions,
+the output, hits and compression through modules and their comparison with the hits of
+RankGapsOnThickCrossesPartII on smooth panels (§10), requests (§11) and the compression statement
+with its geometric form (§12).
 
 It leaves:
 
@@ -1674,8 +1797,8 @@ It leaves:
   evaluations (§20.3), travels (§20.4), deformation data (§24.1), sufficiency (§24.2) and the geometric
   deformation statement (§25.1).
 - *TwistedBundlesAndHermitianPencils, Part V*, the planned continuation: the routes of the three named
-  statements, the unconditional compression statement and the instance of the exclusion statement.
-  No statement here asserts any of them.
+  statements of Layer 1, the unconditional compression statement and the instance of the exclusion
+  statement. No statement here asserts any of them.
 - *RankGapsOnThickCrosses.* Flags, panels and marked points (§§1.1–1.2); the cochain rings, twisted
   lines, curvature, Gerb(X), generic lines, twisted bundles, charge, neutrality and V(A) (§§2.1–2.3);
   direct images of classes (§2.5); the μ_n bridge (§2.7); lifting of roots and calm bundles (§2.8); the
@@ -1684,7 +1807,8 @@ It leaves:
   and compressed families with their caution (§15.2); bounded exponent (§15.3).
 - *RankTestsAndBlockApproximation* (§§1.1–1.3) and *RankTestsAndBlockApproximationPartII* (§§2.1,
   3.1–3.5, 4.1–4.4, 6.4–6.5): tuples, repertoires, nearness and approximability; corners, setups,
-  codes, goodness, extractors and the extraction theorem.
+  codes, goodness, extractors, and the proof of the extraction statement, which is a hypothesis here
+  (Conventions (v)).
 - *The libraries.* Nakayama's lemma, Euler's theorem, perfect fields and their Frobenius
   automorphisms, the logarithm of naturals, the exact sequences of reduction modulo a regular element
   (Mathlib); quasi-coherent cohomology, affine direct images with their base change and projection
@@ -1693,13 +1817,15 @@ It leaves:
 
 The general statements that the routes need and the suppliers lack are added to them, each as a new
 section at the end of a layer, stated in full under the supplier contracts below:
-HeightsRationalPointsAndObstructions (twisted modules on 𝔾_m-banded gerbes over any scheme, the
-tautological module of a splitting gerbe), PurityForFlatCohomology (twisted sheaves of a common rank on
-𝔾_m-gerbes with torsion classes over a scheme with an ample invertible sheaf),
-SchemeAndStackFoundations (layers of modules flat along a multiple divisor and the restriction sequence
-of a regular section, in its Layer 2; Riemann–Roch along a divisor with interpolation of germs, in its
-Layer 3) and EtaleCohomologyFoundations (gerbes neutralised along a closed subscheme, classified by the
-relative group H²(X, j_!j^*A)). No roadmap, and neither pinned library, states them.
+HeightsRationalPointsAndObstructions §2.30, at the end of its Layer 2 (twisted modules on 𝔾_m-banded
+gerbes over any scheme, the tautological module of a splitting gerbe); PurityForFlatCohomology §7.16,
+at the end of its Layer 7 (twisted sheaves of a common rank on 𝔾_m-gerbes with torsion classes over a
+scheme with an ample invertible sheaf); SchemeAndStackFoundations §2.26, at the end of its Layer 2
+(layers of modules flat along a multiple divisor and the restriction sequence of a regular section),
+and §3.9, at the end of its Layer 3 (Riemann–Roch along a divisor with interpolation of germs); and
+EtaleCohomologyFoundations §F.9, at the end of its Layer EC.3 (gerbes neutralised along a closed
+subscheme, classified by the relative group H²(X, j_!j^*A)). No roadmap, and neither pinned library,
+states them.
 TwistedBundlesAndHermitianPencils names AlgebraicModuliForArithmeticGeometry, beside its gerbes, as
 the home of that classification; it is added to EtaleCohomologyFoundations instead, which comes later
 in the merge order and owns the extension by zero and the topological invariance that the
@@ -1710,7 +1836,10 @@ order, fit or good modules, codes of sheaves at marked points, jet templates, di
 compressed families from deformation data, classes carried by cochain gerbes or pair classes on the
 cochain model. RankTestsAndBlockApproximationPartII names this series as the home of codes of sheaves
 at marked points and of the compression of jets, and RankGapsOnThickCrosses names it as the home of
-the readout through a root of unity and of the common rank in cochain form.
+the readout through a root of unity and of the common rank in cochain form. Hits and compression
+through modules (10.4) are the formal library's form of the notions of RankGapsOnThickCrossesPartII
+§15.2, which that roadmap's caution sets aside; they are stated here because the compression statement
+is specified for every panel, and 10.5 identifies them with that roadmap's notions on smooth panels.
 
 *The formal library's route for the common rank.* OAI26lib proves 7.2 by its own route
 (GabberTheorem): a finite set lies in an affine open; over a finite free extension a cochain gerbe is
@@ -1810,8 +1939,9 @@ level.
 
 ### From TauCetiRoadmap.RankGapsOnThickCrossesPartII
 
-- §15.1: pushes along finite flat maps, whose vector bundle is the direct image (10.4).
-- §15.2: letters Λ_(d,h,l), frames, framing, hits, compressed families and the caution (10.2–10.4, 12.1).
+- §15.1: pushes along finite flat maps, whose vector bundle is the direct image (10.5).
+- §15.2: letters Λ_(d,h,l), frames and framing on every panel (10.2–10.4); the Frobenius rank, hits
+  and compressed families on panels with π smooth, and the caution (10.5, 12.1, 12.2).
 
 ### From TauCetiRoadmap.RankTestsAndBlockApproximation
 
@@ -1823,10 +1953,11 @@ level.
 - §2.1: corners and their laws; §3.1: setups and their numerology; §3.2: codes, size, layering,
   goodness; §3.3: morphisms, extensions, Iter, products; §3.4: framing and agreement; §3.5: extractors
   and their five properties (Layers 2–4).
-- §§4.1–4.4: goodness from layers, extensions, products and iterated extensions, over every field
-  (5.3, 6.2, 6.3, 8.3, 9.1).
-- §6.4: the extraction theorem over fields with at least 2d elements (12.2); §6.5: its consequences for
-  any extractor (6.3, 9.4).
+- §§4.1–4.4 and 6.4: goodness from layers, extensions, products and iterated extensions, and the
+  existence of extractors, which state the five clauses of the extraction statement (Conventions (v));
+  here that statement is a hypothesis (5.3, 6.2, 6.3, 8.3, 9.1, 9.4, 9.5, 12.1, 12.2), and that
+  roadmap proves it, (v) over fields with at least 2d elements. §6.5: the consequences for any
+  extractor (6.3, 9.4).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1837,8 +1968,8 @@ level.
 - The sections of SchemeAndStackFoundations Layers 0 and 2 that RankGapsOnThickCrosses adds: Frobenius
   on line bundles, thickenings and fibres (clauses (a), (b), (e); Conventions (iii), 2.3, 3.1, 7.1, 8.1,
   10.3) and Godement cochains on the small étale site (0.1).
-- **Section this roadmap adds at the end of SchemeAndStackFoundations Layer 2: layers of modules flat
-  along a multiple divisor.** (restriction) Let s be a section of a line bundle A on a scheme X, with
+- **§2.26, which this roadmap adds at the end of SchemeAndStackFoundations Layer 2: layers of modules
+  flat along a multiple divisor.** (restriction) Let s be a section of a line bundle A on a scheme X, with
   zero scheme i : Z → X, and M a quasi-coherent module on X on whose stalks s, read in a local
   trivialisation of A, is a nonzerodivisor. Then 0 → M ⊗ A⁻¹ → M → i_*i^*M → 0, the first map
   multiplication by s, is exact. (layers) Let D be an effective Cartier divisor on X with local
@@ -1855,8 +1986,8 @@ level.
   x·O_D = 0; for s = 0 and M ≠ 0, s is no nonzerodivisor and multiplication by 0 is not injective. It
   extends §2.28 of the same roadmap, which RankGapsOnThickCrosses adds, from vector bundles on X to
   quasi-coherent modules on nD. Used above in 1.1, 5.3 and 8.3.
-- **Section this roadmap adds at the end of SchemeAndStackFoundations Layer 3: Riemann–Roch along a
-  divisor and interpolation of germs on curves.** Let X be proper of dimension at most one over a field
+- **§3.9, which this roadmap adds at the end of SchemeAndStackFoundations Layer 3: Riemann–Roch along
+  a divisor and interpolation of germs on curves.** Let X be proper of dimension at most one over a field
   k, M a coherent module, and s a section of a line bundle A that is a nonzerodivisor of O_X at every
   point, with zero scheme Z, finite over k. (1) If M is free of rank r at the points of Z, then
   χ(M ⊗ A^n) = χ(M) + n·r·dim_k Γ(Z, O_Z) for every n ∈ ℤ. (2) For a line bundle L, finitely many
@@ -1882,11 +2013,11 @@ level.
 ### From TauCetiRoadmap.PurityForFlatCohomology
 
 - §7.10: the Brauer comparison of Gabber and de Jong for schemes with an ample invertible sheaf.
-- **Section this roadmap adds at the end of PurityForFlatCohomology Layer 7: twisted sheaves of a
+- **§7.16, which this roadmap adds at the end of PurityForFlatCohomology Layer 7: twisted sheaves of a
   common rank on gerbes with torsion classes.** Let X have an ample invertible sheaf and 𝒢_1, …, 𝒢_m
   be 𝔾_m-gerbes on X_ét with torsion classes α_i (AlgebraicModuliForArithmeticGeometry §4.3); a
-  twisted sheaf on 𝒢_i is a locally free module of weight one in the sense of the section this roadmap
-  adds to HeightsRationalPointsAndObstructions. (a) The r ≥ 1 for which 𝒢_i carries a twisted sheaf of
+  twisted sheaf on 𝒢_i is a locally free module of weight one in the sense of
+  HeightsRationalPointsAndObstructions §2.30. (a) The r ≥ 1 for which 𝒢_i carries a twisted sheaf of
   constant rank r form a nonempty set R_i closed under positive multiples. (b) Some r lies in every
   R_i. (c) For such E of rank r, End(E) descends to an Azumaya algebra of degree r whose class under
   `SchemeBrauerGroup.toCohomologicalBrauer` (SchemeAndStackFoundations §2.22) is α_i or −α_i, the sign
@@ -1895,8 +2026,8 @@ level.
   splittings of class α_i, which is equivalent to 𝒢_i (AlgebraicModuliForArithmeticGeometry §4.3); its
   tautological module pulls back to a twisted sheaf of rank the degree of B, which is constant on
   finitely many open and closed pieces, X being quasi-compact; copies on the pieces give constant rank
-  and (a), a product of ranks gives (b), and (c) is the endomorphism algebra of the added
-  HeightsRationalPointsAndObstructions section. Checks: on X = Spec ℝ with the gerbe of the quaternions,
+  and (a), a product of ranks gives (b), and (c) is the endomorphism algebra of
+  HeightsRationalPointsAndObstructions §2.30. Checks: on X = Spec ℝ with the gerbe of the quaternions,
   R = {2, 4, 6, …}; on a neutral gerbe R = {1, 2, …}. It cites only roadmaps earlier in the merge order
   than PurityForFlatCohomology. Used in 7.5.
 
@@ -1905,21 +2036,30 @@ level.
 - §2.6a: twisted modules on μ_n-banded gerbes over noetherian schemes, with pullback, tensor, dual,
   hom, weight-zero descent and the Azumaya endomorphism algebra; the content of §§2.6b–2.6d is compared
   in Scope and ownership above.
-- **Section this roadmap adds at the end of HeightsRationalPointsAndObstructions Layer 2 (after the
-  section RankGapsOnThickCrosses adds there): twisted modules on 𝔾_m-banded gerbes.** For a
-  𝔾_m-banded gerbe 𝒢 on X_ét, X any scheme, and w ∈ ℤ, define the twisted modules of weight w on 𝒢:
-  quasi-coherent modules on 𝒢 on which an automorphism t of an object acts by pullback as
-  multiplication by t^w. Prove, as §2.6a does for μ_n-bands over noetherian X: pullback along maps of
-  gerbes over maps of schemes; tensor products add weights; duals negate them; Hom from weight v to
-  weight w has weight w − v; weight-zero modules descend to X (weightZero_descent); the endomorphism
-  algebra of a locally free module of weight one and constant positive rank r descends to an Azumaya
-  algebra of degree r on X (endomorphismAzumaya), whose class is ± the class of 𝒢. On the gerbe of
-  local splittings of an Azumaya algebra of degree r (SchemeAndStackFoundations §2.22) the tautological
-  module is locally free of weight one and rank r. Route: as §2.6a, with the band 𝔾_m acting on stalks
-  through its character t ↦ t^w and descent along an étale presentation in place of an fppf one;
-  noetherianity is not used. Checks: on the trivial gerbe B𝔾_m, weight-zero modules are the modules on
-  X and weight-one modules of rank r are the vector bundles of rank r, with End the matrix algebra; a
-  weight-one module of rank 0 is 0 and represents no class. Used in 0.5 and 7.5.
+- **§2.30, which this roadmap adds at the end of HeightsRationalPointsAndObstructions Layer 2:
+  twisted modules on 𝔾_m-banded gerbes.** For a 𝔾_m-banded gerbe 𝒢 on X_ét, X any scheme, and
+  w ∈ ℤ, define the twisted modules of weight w on 𝒢: quasi-coherent modules on 𝒢 on which an
+  automorphism t of an object acts by pullback as multiplication by t^w. Prove, as §2.6a does for
+  μ_n-bands over noetherian X: pullback along maps of gerbes over maps of schemes; tensor products add
+  weights; the dual of a finite locally free module of weight w is finite locally free of weight −w;
+  for modules F of weight v and E of weight w, the sheaf Hom(F, E), a module sheaf on 𝒢 on which
+  automorphisms act with weight w − v, is quasi-coherent, hence a twisted module of weight w − v, when F
+  is of finite presentation, for instance finite locally free; weight-zero modules descend to X
+  (weightZero_descent); the endomorphism algebra of a locally free module of weight one and constant
+  positive rank r descends to an Azumaya algebra of degree r on X (endomorphismAzumaya), whose class
+  is ± the class of 𝒢. On the gerbe of local splittings of an Azumaya algebra of degree r
+  (SchemeAndStackFoundations §2.22) the tautological module is locally free of weight one and rank r.
+  Route: as §2.6a, with the band 𝔾_m acting on stalks through its character t ↦ t^w and descent along
+  an étale presentation in place of an fppf one; noetherianity is not used. For F of finite
+  presentation, locally the cokernel of O^a → O^b, Hom(F, E) is locally the kernel of E^b → E^a, so it
+  is quasi-coherent. Checks: on the trivial gerbe B𝔾_m, weight-zero modules are the modules on X and
+  weight-one modules of rank r are the vector bundles E of rank r on X, with End(E) an Azumaya algebra
+  of trivial Brauer class that is locally, not globally, a matrix algebra: on X = ℙ¹ with
+  E = O ⊕ O(2), End(E) = O² ⊕ O(2) ⊕ O(−2) has 2 + 3 + 0 = 5 global sections, while Mat₂(O_X) has 4;
+  End(E) is Mat_r(O_X) when E = O_X^r. The finiteness in the Hom clause is needed: on B𝔾_m over
+  X = Spec k[t], in weight 0, F = ⊕_(i≥0) O_X and E = O_X give a Hom(F, E) with sections ∏_i k[t] on X
+  and ∏_i k[t, t⁻¹] on D(t), and (t⁻ⁱ)_i is not in (∏_i k[t])[1/t], so Hom(F, E) is not
+  quasi-coherent. A weight-one module of rank 0 is 0 and represents no class. Used in 0.5 and 7.5.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
@@ -1935,7 +2075,7 @@ level.
 
 - §0.7: extension by zero and the open–closed sequence (0.3); §F.0.4: topological invariance of the
   étale site (0.6).
-- **Section this roadmap adds at the end of EtaleCohomologyFoundations Layer EC.3: gerbes
+- **§F.9, which this roadmap adds at the end of EtaleCohomologyFoundations Layer EC.3: gerbes
   neutralised along a closed subscheme.** Let A be an abelian sheaf on the small étale site of a scheme
   X and i : Z → X a closed immersion with open complement j. The A-gerbes on X with a neutralisation of
   their inverse image on Z (banded by i⁻¹A), up to equivalence carrying neutralisations to isomorphic
