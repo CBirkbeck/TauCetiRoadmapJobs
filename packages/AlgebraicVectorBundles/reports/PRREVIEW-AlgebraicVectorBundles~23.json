@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicVectorBundles~23",
+  "head": "77b9f38b572da108e25efc3e16594cc9a633fffc",
+  "pr": 7915,
+  "folder": "AlgebraicVectorBundles",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 60 changed lines since 8894460; the supplier addition §4.3 (spectral covers, characteristic polynomials, local isomorphism criterion) checked: statements (a)-(c), route and four Checks computed on degenerate and arithmetic instances (d=0,1,2, T^2, Z[omega] over Z[sqrt -3] at 2 and 7, char 2), every cited Tau Ceti and Mathlib name opened at the pins, consumer TwistedBundlesAndHermitianPencilsPartII §1.1 clauses matched to §4.3; seeded sample: §4.3 has no source locator, 1.1-4.2 lie in untouched text (context rows only); previous review's R01/C01 concern another pull request's Layer 5, not applicable; automatic checks all passed, own depcheck 0 problems, sections 0 findings, Suggested.lean elaborates with sorry warnings only; overlap with the other open revision (Layer 5) none; one small correction (Needs line of §4.3 vs its route), one format note (bookkeeping lists); filed text none",
+  "text": "07b0e459955e2128",
+  "supplier_gaps": "add"
+ }
+}
