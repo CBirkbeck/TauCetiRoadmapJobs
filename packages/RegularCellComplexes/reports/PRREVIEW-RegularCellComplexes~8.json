@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-RegularCellComplexes~8",
+  "head": "accf2d5cbbd43f8fed1324b3e9209917c54bb982",
+  "pr": 7637,
+  "folder": "RegularCellComplexes",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 42 changed lines since d317311: the Dorn-Douglas citations renumbered to the book version in the README (Conventions, 2.1, 2.2, References) and three docstrings of Suggested.lean; no statement changed. Each cited result read in arXiv v1 under its old number (Definition 1.204, Proposition 1.206, Lemma 3.27, Proposition 3.28, Terminology 3.29); the book numbers are not verifiable (no legal copy). The previous report had no remark to account for. Elaboration of Suggested.lean: 14 sorry warnings only. Dependency check 0 problems, section check 0 findings, citation-form check 0 problems. One finding (P2): four compiled Python files committed under .github/scripts/__pycache__ by d6f631a. One small correction: the book reference lacks publisher and year. Title and description checked against this head and the head of #7635.",
+  "text": "404c65d825af493f",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The pull request commits four compiled Python files outside the roadmap folders",
+    "where": "delete the four committed `.github/scripts/__pycache__` files from the branch",
+    "raised": "PRREVIEW-RegularCellComplexes~8"
+   }
+  ]
+ }
+}
