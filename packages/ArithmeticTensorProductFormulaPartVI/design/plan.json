@@ -1,0 +1,1326 @@
+{
+ "roadmap": "ArithmeticTensorProductFormulaPartVI",
+ "title": "Arithmetic tensor product formula, part VI",
+ "parent": "ArithmeticTensorProductFormula",
+ "summary": "Sixth of ten parts restating the collection's tensor library; its end goals (zeros of elliptic L-functions on Re s = 1, rank = order of vanishing, finite Ш) are reached through ArithmeticTensorProductFormulaPartVII (the press), ArithmeticTensorProductFormulaPartIX (flats in every dimension) and ArithmeticTensorProductFormulaPartIII. This part holds the geometric half of the press: fabrics on lane groups and their potential, patterns, stencils, quotes against a class of pseudometrics, sound moves and strategies; bills that certify soundness; shrinking by a midpoint discount (the waist for every class) and refreshing from a mesh; strategies from meshes for every class; a deterministic short deck of linear mixers over 𝔽₂ that makes every fabric mixed; and the comparison with the manuscripts. Nothing is stated under the failure of a flat.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Packets and lane fabrics",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.dyadicPacket",
+     "statement": "For u ≤ k, τ_u clears the coordinates of index below u on 𝔽₂^k; H_u = {r : τ_u r = r}, P_u(r) = {x : τ_u x = r}. (iii) For u ≤ k and r ∈ H_u: #P_u(r) = 2^u, #H_u·2^u = 2^k, the packets P_u(r) (r ∈ H_u) partition 𝔽₂^k, P_u(0) is a subgroup, P_u(r) = r + P_u(0), and P_(u+1)(0) = P_u(0) ⊔ (e_u + P_u(0)) for u < k.",
+     "hypotheses": [
+      "u ≤ k",
+      "r ∈ H_u"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Lane.lean (top, heads, packet, card_packet, card_heads, sum_packet_succ)"
+     },
+     "prerequisites": [
+      "mathlib:ZMod.card",
+      "mathlib:Fintype.card_fun"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.clearLow",
+       "role": "construction",
+       "statement": "τ_u is additive, τ_0 = id, τ_u = 0 for u ≥ k, τ_v∘τ_u = τ_(max(u,v))."
+      },
+      {
+       "name": "TauCeti.LaneFabric.sum_packets",
+       "role": "theorem",
+       "statement": "Summing over r ∈ H_u the sums over P_u(r) gives the sum over 𝔽₂^k; the sum over P_u(τ_u x) of f is the sum over P_u(0) of z ↦ f(z + x)."
+      },
+      {
+       "name": "TauCeti.LaneFabric.dyadicPacket_zero",
+       "role": "theorem",
+       "statement": "P_0(x) = {x}; P_u(r) is empty for r ∉ H_u."
+      }
+     ],
+     "tests": [
+      {
+       "name": "which bits vary",
+       "kind": "non-example",
+       "statement": "k = 2: P_1(0) = {0, e_0}; clearing the coordinates of index ≥ u instead gives {0, e_1} and breaks the recursion through e_u."
+      },
+      {
+       "name": "k = 0",
+       "kind": "degenerate",
+       "statement": "H_0 = P_0(0) = {0} and #H_0·2^0 = 1 = 2^0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.PortFrame",
+     "statement": "Finite D, B and a finite abelian group X; ports (d, out), (d, in); a frame assigns to (b, p) a base b′ and lane x′ and send_p(b, x) = (b′, x′ + x); good if send_(rev p)∘send_p = id. A fabric adds widths w(z, p) ∈ ℕ; good if its frame is good and w(z, p) = w(send_p z, rev p).",
+     "hypotheses": [
+      "D, B finite",
+      "X a finite abelian group"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Net.lean (Port, rev, Frame, Fabric, send, Good, walk)"
+     },
+     "prerequisites": [
+      "mathlib:AddCommGroup",
+      "mathlib:Fintype"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.PortFrame.send_bijective",
+       "role": "theorem",
+       "statement": "On a good frame send_p is a bijection with inverse send_(rev p); ν(·, p) is a bijection of B with inverse ν(·, rev p)."
+      },
+      {
+       "name": "TauCeti.LaneFabric.PortFrame.send_add",
+       "role": "theorem",
+       "statement": "send_p(b, x + y) = send_p(b, x) + (0, y)."
+      },
+      {
+       "name": "TauCeti.LaneFabric.PortFrame.walk_append",
+       "role": "theorem",
+       "statement": "Walks concatenate; on a good frame the reversed walk undoes a walk."
+      }
+     ],
+     "tests": [
+      {
+       "name": "goodness of a frame",
+       "kind": "non-example",
+       "statement": "One base, X = ℤ/3: lanes 1 at (d,out) and 2 at (d,in) give a good frame; lane 1 at both does not."
+      },
+      {
+       "name": "goodness of a fabric",
+       "kind": "non-example",
+       "statement": "Widths 1 at (d,out), 0 at (d,in) on that good frame are not a good fabric."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.LaneFabric.weightedPotential",
+     "statement": "load, W, total, mean, live bases, n = #live·#X, level = ⌊Σ total/n⌋ + 1, energy = Σ load², V = (n·energy)^(1/2); weights (a, b) with a ≥ 1, b ≥ 0 and potential a·W + b·V; roles (ports and ∗), vol and rate. (i) On a good fabric Σ_z load(z) = 2W. (ii) W ≤ potential at every weight and n ≤ #(B × X).",
+     "hypotheses": [
+      "a ≥ 1",
+      "b ≥ 0",
+      "(i): the fabric is good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Net.lean (load, W, total, mean, live, n, level, energy, V, potential, vol, rate); Press/Facts.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:Real.sqrt"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.LaneFabric.rate_rev",
+       "role": "theorem",
+       "statement": "On a good fabric total(ν(b,p), rev p) = total(b,p), so rates are symmetric along cables."
+      },
+      {
+       "name": "TauCeti.LaneFabric.LaneFabric.sum_rate_roles",
+       "role": "theorem",
+       "statement": "Σ_ρ rate(b, ρ) = 2·rate(b, ∗)."
+      },
+      {
+       "name": "TauCeti.LaneFabric.LaneFabric.n_mul_level_le",
+       "role": "theorem",
+       "statement": "On a good fabric n·level ≤ 2W + n, and Σ_b rate(b, ∗) ≤ level·#(live bases)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two-lane loop",
+       "kind": "computation",
+       "statement": "One base, X = ℤ/2, lane 1 at both ports, widths 1: Σ load = 4 = 2W, n = 2, level = 3, energy = 8, V = 4, potential at (1,1) = 6; counting both ports in W would give 4."
+      },
+      {
+       "name": "empty fabric",
+       "kind": "degenerate",
+       "statement": "All widths 0: n = 0, level = 1, V = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.LaneFabric.IsMixed",
+     "statement": "Lanes Y × 𝔽₂^k. Packet error Δ(b, ρ, u, y, r) = Σ_(i∈P_u(r)) (vol((b,y,i),ρ) − rate(b,ρ)); loss = Σ Δ² over b, ρ, u ≤ k, y, r ∈ H_u; mixed if loss ≤ 8(k + 1)·energy.",
+     "hypotheses": [
+      "Y a finite abelian group"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Net.lean (err, loss, Mixed)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.LaneFabric.sum_packetError",
+       "role": "theorem",
+       "statement": "For each b, ρ, u the errors summed over y and r vanish."
+      },
+      {
+       "name": "TauCeti.LaneFabric.LaneFabric.packetLoss_le",
+       "role": "theorem",
+       "statement": "Level-u squared errors are at most 2^u·Σ_x vol², so loss ≤ 2^(k+1)·Σ vol²."
+      }
+     ],
+     "tests": [
+      {
+       "name": "lane-independent widths",
+       "kind": "degenerate",
+       "statement": "loss = 0, mixed."
+      },
+      {
+       "name": "half-loaded pack",
+       "kind": "non-example",
+       "statement": "Y = 0, one base, widths 1 on both ports at slots with last pack bit 0: loss = (3/2)·2^k·(2^k − 1), energy = 2^(k+1); mixed at k = 6 (6048 ≤ 7168), not mixed at k = 7 (24384 > 16384)."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "construction",
+     "name": "TauCeti.LaneFabric.LaneFabric.repack",
+     "statement": "For an additive bijection σ : X′ → X, f repacked by σ has frame lanes σ⁻¹(x′) and widths w((b, σ x), p). (iv) Repacking keeps goodness, totals, means, rates, W, energy, n, level, V and every potential.",
+     "hypotheses": [
+      "σ an additive bijection"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Pack.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "mathlib:AddEquiv"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.LaneFabric.repack_refl",
+       "role": "theorem",
+       "statement": "Repacking along the identity is the identity; repacking along σ then σ′ is repacking along σ∘σ′."
+      }
+     ],
+     "tests": [
+      {
+       "name": "additivity is used",
+       "kind": "non-example",
+       "statement": "On ℤ/4 the bijection exchanging 1 and 2 conjugates x ↦ x + 1 into a non-translation, so no frame realises it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Walsh sums and linear mixers",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.laneTransform",
+     "statement": "On Γ = 𝔽₂^h × 𝔽₂^l, χ_x(y) = (−1)^(x·y) and f̂(x) = Σ_y χ_x(y) f(y) (= 2^(h+l)·TauCeti.walshCoeff f at the support of x). (i) multiplicativity, symmetry, orthogonality, inversion Σ_w χ_w(x) f̂(w) = #Γ f(x), correlation #Γ Σ_x f(x) f(a + x) = Σ_w χ_w(a) f̂(w)², Plancherel Σ_w f̂(w)² = #Γ Σ f², f̂(0) = Σ f. (ii) If s is a finite subset of an abelian group with s + y = s for y ∈ s and c(x + y) = c(x)c(y), then Σ_(x∈s) c(x) ∈ {0, #s}, in particular ≥ 0.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Walsh.lean (ch_vanish, delta, inversion, corr, energy, ch_positive)"
+     },
+     "prerequisites": [
+      "roadmap:BooleanFunctionAnalysis §1.1",
+      "roadmap:BooleanFunctionAnalysis §1.2",
+      "roadmap:BooleanFunctionAnalysis §1.3",
+      "roadmap:BooleanFunctionAnalysis §1.4",
+      "tauceti:TauCeti.walsh",
+      "tauceti:TauCeti.walshCoeff",
+      "tauceti:TauCeti.sum_walshCoeff_mul_walsh",
+      "tauceti:TauCeti.expect_mul_eq_sum_walshCoeff",
+      "mathlib:Equiv.sumArrowEquivProdArrow"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.laneTransform_eq_walshCoeff",
+       "role": "compatibility",
+       "statement": "f̂(x) = 2^(h+l)·TauCeti.walshCoeff (f ∘ e) (support x) for the bijection e of Fin h ⊕ Fin l → 𝔽₂ with Γ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one bit",
+       "kind": "computation",
+       "statement": "f = (3, 1): f̂ = (4, 2); Plancherel 20 = 2·10; correlation at 1: 12 = 16 − 4; the averaged coefficients (2, 1) would give 5."
+      },
+      {
+       "name": "(ii) needs closure",
+       "kind": "non-example",
+       "statement": "s = {1} ⊂ ℤ/2, c = χ_1 gives −1."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.laneTransform_coset_sum",
+     "statement": "For a subgroup H of Γ and H^⊥ = {w : χ_w = 1 on H}: (a) Σ_(h∈H) χ_w(h) = #H·[w ∈ H^⊥]; (b) g(x) = Σ_(h∈H) f(x + h) has ĝ = #H·f̂ on H^⊥ and 0 elsewhere; (c) #Γ·Σ_K (Σ_(x∈K) f)² = #H·Σ_(w∈H^⊥) f̂(w)² over the cosets K of H.",
+     "hypotheses": [
+      "H a subgroup of Γ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Discrepancy.lean (dispersion_eq, which uses these sums; deduced here)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:BooleanFunctionAnalysis §1.4",
+      "roadmap:FourierDeligneTransform §0.2",
+      "tauceti:Submodule.sum_addChar_dotProduct",
+      "mathlib:AddSubgroup.toZModSubmodule"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "extreme subgroups",
+       "kind": "degenerate",
+       "statement": "H = 0 gives Plancherel; H = Γ gives (Σf)² = f̂(0)²."
+      },
+      {
+       "name": "H^⊥ not H",
+       "kind": "non-example",
+       "statement": "Γ = 𝔽₂², H = {00, 10}, f = 1_H: both sides 16; summing over H gives 8."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.LaneMixer",
+     "statement": "A mixer of type (n,h,k,l) is an additive bijection μ : (𝔽₂^h × 𝔽₂^l) × 𝔽₂^k → 𝔽₂^n × 𝔽₂^l with μ((0,s),0) = (0,s); ℓ_u(μ,w) = Σ_(i∈P_u(0)) χ_w(μ((0,0),i)), L = Σ_(u≤k) ℓ_u. Mixers exist iff n = h + k; ℓ_u ∈ {0, 2^u} (2^u iff χ_w ≡ 1 on μ({0}×P_u(0))); (i) 0 ≤ ℓ_u ≤ 2^u, 0 ≤ L ≤ (k+1)·2^k, L(μ, 0) = 2^(k+1) − 1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Lane.lean (Mix, Mix.nonempty); Press/Greedy.lean (loss, total)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:2.2",
+      "mathlib:AddEquiv",
+      "mathlib:Equiv.sumArrowEquivProdArrow"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.LaneMixer.penalty_eq",
+       "role": "theorem",
+       "statement": "ℓ_u(μ, w) = 2^u·[χ_w = 1 on μ({0} × P_u(0))]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one pack bit",
+       "kind": "computation",
+       "statement": "n = k = 1: L(id, 1) = 1, L(id, 0) = 3; summing over all of 𝔽₂^k would not depend on u."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.exists_laneMixer_penalty_le",
+     "statement": "(ii) Let n = h + k. For every p ≥ 0 on the nonzero characters some mixer has Σ_(w≠0) p(w)·L(μ,w) ≤ (k+1)·Σ_(w≠0) p(w).",
+     "hypotheses": [
+      "n = h + k",
+      "p ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Greedy.lean (greedy)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two pack bits",
+       "kind": "computation",
+       "statement": "k = 2, h = l = 0, p = 1 on the three nonzero characters: every mixer has Σ_w L = 5 ≤ 9."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.exists_laneMixer_deck",
+     "statement": "(iii) Let n = h + k and N = (n + l + 1)·2^k. Some mixers μ_1, …, μ_N have Σ_t L(μ_t, w) ≤ 4N(k + 1) for every w ≠ 0. A deck is a fixed choice of such mixers.",
+     "hypotheses": [
+      "n = h + k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Deck.lean (rounds, short_deck)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "gap:multiplicative-weights-against-best-responses",
+      "mathlib:Real.add_one_le_exp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "multiplicative deck size",
+       "kind": "computation",
+       "statement": "n = k = 10: N = 11264, while Hedge's additive bound needs about 9.08·10⁵ rounds."
+      },
+      {
+       "name": "k = 0",
+       "kind": "degenerate",
+       "statement": "Every nonzero penalty is 1, so any n + l + 1 mixers form a deck."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.LaneMixer.card_mul_dispersion",
+     "statement": "Packet sums Σ_(i∈P_u(r)) f(μ(y,i)); dispersion = Σ of their squares; centred dispersion = dispersion of f − mean. With n = h + k: (i) #Γ·dispersion(μ,f) = Σ_w L(μ,w) f̂(w)²; (ii) differences of dispersions equal differences of centred dispersions; (iii) a mixer whose total centred dispersion over a finite family f_a is at most every deck member's has it ≤ 4(k + 1)·Σ_a Σ_z f_a(z)².",
+     "hypotheses": [
+      "n = h + k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Discrepancy.lean (dispersion_eq, deck, best_variance); HeckeWeil/Flats/Press/Score.lean (diff)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "target:2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one pack bit",
+       "kind": "computation",
+       "statement": "f = (3, 1), μ = id: dispersion 26, 2·26 = 52 = 3·16 + 1·4; centred dispersion 2 and 26 − 2 = 24 = 3·16/2."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.isMixed_repack_of_bank_le",
+     "statement": "score(q) = Σ_ρ Σ_(u≤k) Σ_(r∈H_u) (Σ_(i∈P_u(r)) q(i,ρ))²; bank(μ, b) = Σ_y score(i ↦ w((b, μ(y,i)), ·)). (v) If n = h + k and Σ_b bank(μ, b) ≤ Σ_b bank(μ_t, b) for every deck member μ_t, then f repacked by μ is mixed.",
+     "hypotheses": [
+      "n = h + k",
+      "μ a mixer",
+      "the bank condition against a deck"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Score.lean (score, bank, mixed_pack); Press/Pack.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "repairing the half-loaded pack",
+       "kind": "computation",
+       "statement": "k = 7, repack by the permutation moving coordinate 6 to 0: loss 192 ≤ 16384, energy 256."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Patterns, quotes and sound moves",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.SupplyMarket",
+     "statement": "A market: finite sites S (#S ≥ 2), finite supplies A with ends e(a,0), e(a,1) and costs c(a) ∈ ℚ, c(a) > 0, connected along supplies, and ε ∈ ℚ, ε > 0. A shape adds finite R, L, C, T. A cost is a map from markets to ℕ.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Pattern.lean (Market, Shape)"
+     },
+     "prerequisites": [
+      "mathlib:Fintype"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "connectedness follows the supplies",
+       "kind": "non-example",
+       "statement": "Two sites with one supply s → t are not connected; adding t → s makes them connected."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.RegroupPattern",
+     "statement": "Layouts (active slots, body and exit sites), traces (emitted along a new direction or internal; a tag), routes, plans (a frame on B × L with lanes Y, pulls with lane shifts, routes) and patterns (layouts, an owner map, a plan per mode); the box of (b, y, i) is ((b, owner(b,i)), y).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Pattern.lean (Layout, Trace, Routes, Plan, Pattern, pullNode, box)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.RegroupPattern.IsValid",
+     "statement": "Valid on an old frame: partition, good frames in both modes, bijective pulls, and for each mode a hosting map making pulls host-respecting, in-pin addresses the shifted out-pin addresses, supply ends shifted along their traces, and source addresses injective.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Pattern.lean (shift, oldAt, supplyAt, Hosted, Valid)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.FabricMove",
+     "statement": "Windows (means, pack shifts, a level), local data, stencils (finite H, walks, a rule), the window at b read along the walks, the pattern of a stencil on a fabric; a move is a shape with a stencil.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Stencil.lean (Window, Local, Stencil, loc, assemble, window, pattern); Press/Technique.lean (Move)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.IsClassQuote",
+     "statement": "Demand of a box (widths at active slots), mass, out-part. For a pseudometric family 𝒞, x is a 𝒞-quote if x ≥ 0 and every member d on S with d(e(a,0), e(a,1)) ≤ c(a) for all supplies has Σ_i Σ_p q(i,p) d(body i, exit(i,p)) ≤ x. For 𝒞 = 𝒞_ℚ this is the quote against all prices (dual-test prices over ℚ) on S.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Fee.lean (Pattern.ask, mass); Press/Technique.lean (Quote)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §1.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.isClassQuote_iff",
+       "role": "theorem",
+       "statement": "The quotes form [x₀, ∞) with x₀ ≥ 0 finite (connected market, triangle inequality); all x ≥ 0 at the zero demand."
+      },
+      {
+       "name": "TauCeti.LaneFabric.IsClassQuote.add",
+       "role": "theorem",
+       "statement": "Quotes add over demands at one layout."
+      },
+      {
+       "name": "TauCeti.LaneFabric.IsClassQuote.mono",
+       "role": "theorem",
+       "statement": "A 𝒞-quote is a 𝒞′-quote when 𝒞′ ⊆ 𝒞."
+      }
+     ],
+     "tests": [
+      {
+       "name": "caps bind",
+       "kind": "computation",
+       "statement": "Two sites, supplies both ways of cost 1, demand 1 from s to t, family of all pseudometrics: quotes are x ≥ 1; with costs 1/2, x ≥ 1/2."
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.SupplyFee.IsFair",
+     "statement": "A fee: widths φ(a) ∈ ℕ and a counter κ ∈ ℕ; fair for 𝒞 with constants A, B if Σφ ≤ A·mass and every 𝒞-quote x has Σ φ(a) c(a) ≤ x + ε·mass + A·κ + B.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Fee.lean (Fee); Press/Technique.lean (Fair)"
+     },
+     "prerequisites": [
+      "target:3.5"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.SupplyFee.IsFair.mono",
+       "role": "theorem",
+       "statement": "Fair for 𝒞′ ⊆ 𝒞 implies fair for 𝒞."
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero demand",
+       "kind": "degenerate",
+       "statement": "A fee is fair exactly when all widths vanish, whatever the counter."
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.RegroupPattern.IsOutcome",
+     "statement": "kept_m (emitted demand plus emitted supply widths), the best mode (1 iff kept_1 < kept_0), pile = mass + 2Σφ; an outcome has load′(z) ≤ Σ_c pile(box pulled at (z,c) in the best mode) and W′ ≤ kept_m for both modes.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Fee.lean (Routes.kept, kept, best, pile, Outcome)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.2",
+      "target:3.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "both modes bound W′",
+       "kind": "computation",
+       "statement": "kept_0 = 3, kept_1 = 5: an outcome needs W′ ≤ 3 and its loads are bounded by the piles of mode 0; one mode only would allow W′ = 5, the larger mode would use the piles of mode 1."
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.FabricMove.IsSound",
+     "statement": "(d) Sound for 𝒞, const, before, after, factor: valid on every good fabric, and some C ∈ ℕ with potential_after(f′) ≤ factor·potential_before(f) + C·Σκ + C·(tax + 1)·#(B × Y × 𝔽₂^k) for good mixed f, fees fair for 𝒞 with constants const(market) and tax, and outcomes f′. (e) A strategy: k, last, D_0..D_last with #D_0 ≥ 6, weights, and moves D_i → D_(i+1) sound with factor 1, and 1/4 at i = last. (f) OAI26lib's strategy class asks a strategy for 𝒞_ℚ and every cost for every n > 0 with no flat over ℚ in dimension n.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Technique.lean (Sound, ratio, nextPhase, Strategy, Technique)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:3.3",
+      "target:3.4",
+      "target:3.6",
+      "target:3.7"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.FabricMove.IsSound.mono_family",
+       "role": "theorem",
+       "statement": "Sound for 𝒞 implies sound for 𝒞′ ⊆ 𝒞; likewise strategies."
+      },
+      {
+       "name": "TauCeti.LaneFabric.FabricMove.IsSound.mono_factor",
+       "role": "theorem",
+       "statement": "Soundness passes to larger factors."
+      }
+     ],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Bills, which certify soundness",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.PatternBill",
+     "statement": "q₀ = 99999/100000, ε₀ = 10⁻⁶, Ξ = 2^k·level, power, drift, busy boxes, N; a bill (r, G) for 𝒞: (1) r ∈ {0,1}; (2) G ≥ 0; (3) ε = ε₀; (4) valid; (5) N·2^k ≤ 8n; (6) busy boxes have the 𝒞-quote q₀·out + G·drift + 100rΞ; (7) r = 1 ⇒ mass ≤ Ξ + drift on busy boxes; (8) r = 0 ⇒ no old out-pin emitted; (9) [em0] + [em1] ≤ 2c(a). δ(k) = (72(k+1)/2^k)^(1/2), α = (1 + 2A)·#S·(#C)^(1/2), rates c_W, c_V, c_n. Packet estimate: |Σ_(j∈P_u(i)) vol − 2^u rate| ≤ drift and load ≤ drift at active slots.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Bill.lean (rate, xscale, power, drift, Busy, N, wt, ow, Bill, drift_load, packet_vol)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.4",
+      "target:3.3",
+      "target:3.5",
+      "target:3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "δ(k)",
+       "kind": "computation",
+       "statement": "δ(0) ≈ 8.485, δ(10) ≈ 0.8795, δ(20) ≈ 0.0380."
+      },
+      {
+       "name": "α",
+       "kind": "computation",
+       "statement": "#S = 4, #C = 1, A = 2: α = 20."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.potential_outcome_le",
+     "statement": "(i) If f is good and mixed, p has a bill (r, G) for 𝒞, all fees are fair for 𝒞 with constants A and tax, and f′ is an outcome, then for every weight (a, b): potential(f′) ≤ c_W·W + c_V(δ(k))·V + a·A·Σκ + c_n·n + a·#boxes·tax, with α = α(shape, A).",
+     "hypotheses": [
+      "f good and mixed",
+      "a bill",
+      "fair fees",
+      "f′ an outcome"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Energy.lean; Geo/Bill.lean; Geo/Rates.lean (weighted)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:3.6",
+      "target:3.7",
+      "target:4.1",
+      "mathlib:Finset.sum_mul_sq_le_sq_mul_sq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shrink rates",
+       "kind": "computation",
+       "statement": "r = 0: c_W = a·0.999992, c_V(δ) = aGδ + 3bα, c_n = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.FabricMove.isSound_of_quality",
+     "statement": "Quality (𝒞, cost, r, G, C): α(shape, cost(market)) = C and a bill on every good fabric; series: G, α ≥ 0 with moves of quality for all large k. (ii) Quality with c_W(after) ≤ factor·a_before and c_V(δ(k), after) ≤ factor·b_before gives soundness. (iii) A series with c_W(after) ≤ factor·a_before and b_after·α·3(1 − r) < factor·b_before gives, for all large k, a sound move.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Rates.lean (Quality, Quality.sound, Series, Series.eventually_sound)"
+     },
+     "prerequisites": [
+      "target:3.8",
+      "target:4.1",
+      "target:4.2",
+      "mathlib:exists_nat_ge",
+      "mathlib:tendsto_pow_const_div_const_pow_of_one_lt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "refresh rates",
+       "kind": "computation",
+       "statement": "r = 1: c_W = a·1601.999992 + 32bα; c_V(δ) = (aG + 2bα)δ → 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Shrinking by a midpoint discount",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.IsFairMotion",
+     "statement": "(a) Sites Σ_D = (D ∪ {∗})², placement walks, edges, the market 𝔐_D with caps 1/2 or 1 and ε = ε₀, the shape at pack size k, new directions the (#D+1)⁴ edges. (b) Fair motions m : s → D ∪ {∗}: (few) at most #s/4 moved; (enough) (#s/8) Σ μ_d w(d) ≤ (Σμ) Σ_i w(m i). (d) If 8·#D ≤ #s and μ ≥ 0, a fair motion exists.",
+     "hypotheses": [
+      "D finite nonempty",
+      "(d): 8·#D ≤ #s, μ ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Shrink.lean; Geo/Motion.lean (FairMotion, exists_motion)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:4.1",
+      "mathlib:Nat.ceil"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "caps",
+       "kind": "computation",
+       "statement": "o,(∗,e) and (e,∗),(∗,e) have cap 1/2; o,(e,∗) cap 1."
+      },
+      {
+       "name": "a fair motion",
+       "kind": "non-example",
+       "statement": "#s = 16, μ = (3,1): 2 + 1 labels work; four labels of direction 1 fail (enough) at w = [· = 2]."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.dist_le_of_far_pair",
+     "statement": "(e) For a class 𝒞, a member d ≤ 1 on finite S and a, b, c with d(a,b) ≥ 999/1000, d(a,c) ≤ 1/2, d(b,c) ≤ 1/2: d(c, y) ≤ 99/100 for all y. (e′) The same for every price p on S with d_p ≤ 1 (𝒞 = 𝒞_ℚ).",
+     "hypotheses": [
+      "𝒞 a class as in ArithmeticTensorPricesPartII §6.2",
+      "d ≤ 1",
+      "the three distance bounds"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Discount.lean (waist, for prices); Flats/Euc/Tools.lean (d_mid); Transcendence/Schanuel/Cube/Geodesic.lean (addSite)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §6.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.5",
+      "roadmap:PlanarPricesInPositiveCharacteristic §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Euclidean lens",
+       "kind": "computation",
+       "statement": "a = (0,0), b = (0.999,0), c the midpoint: the lens lies within 0.8663 of c."
+      },
+      {
+       "name": "ℓ∞ excluded",
+       "kind": "non-example",
+       "statement": "ℓ∞ on (0,0), (1,0), (1/2,1/2), (1/2,−1/2): hypotheses hold, d(c, y) = 1 > 0.99; no class contains it."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.exists_shrinkCostTable",
+     "statement": "Cost tables: c(d,x,y) ∈ [0,1], w ≥ 0, w(∗) = 0, c + w(x) ≤ 1, c(d,∗,∗) ≤ 1 − 8(1 − q₀) + w(d). (f) Every member of a class on Σ_D within the caps (every price within the caps) has a cost table with c(d,x,y) = d((∗,x),(d,y)). (g) The segment bound Σ_i (c − q₀) ≤ (#s/8)w(d) − Σ w(x_i), and with a fair motion and |W − μ| ≤ δ, Σ_d Σ_i W(c − q₀) ≤ #D·#s·δ.",
+     "hypotheses": [
+      "𝒞 a class",
+      "members within the caps"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Motion.lean (Cost, Cost.segment, match_price); Geo/Discount.lean (discount)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "8(1 − q₀) = 8·10⁻⁵; non-far c(d,∗,∗) < 0.999 < 0.99992; 0.99 + 0.01 = 1."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "construction",
+     "name": "TauCeti.LaneFabric.shrinkStencil",
+     "statement": "(c) The shrink stencil at level u: walks undoing and following placement walks, labels λ_b = φ_b∘τ_u with φ_b a fair motion of the forecasts, layout, placement plan, internal old pins, supplies internal or emitted. (h) For a class 𝒞, if u ≤ k and 8·#D ≤ #H_u, every box has the 𝒞-quote q₀·out + #D·#H_u·drift on every fabric. (i) On a good fabric the pattern is valid.",
+     "hypotheses": [
+      "u ≤ k",
+      "(h): 8·#D ≤ #H_u",
+      "(i): the fabric is good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Shrink.lean; Geo/ShrinkRoutes.lean; Geo/ShrinkMove.lean (quoted)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:3.3",
+      "target:3.4",
+      "target:3.5",
+      "target:4.1",
+      "target:5.1",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one direction",
+       "kind": "computation",
+       "statement": "#D = 1, #H_u = 8: one head labelled."
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.shrinkSeries",
+     "statement": "(j) For every class 𝒞, finite nonempty D and cost, a series (𝒞, cost, 0, D, edges): with 8·#D < 2^b, G = #D·2^b, α = (#D+1)³(1 + 2·cost(𝔐_D)), for k ≥ b the move at level k − b has a bill with r = 0 and surcharge G on every good fabric; in particular for 𝒞_ℚ.",
+     "hypotheses": [
+      "𝒞 a class",
+      "D finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/ShrinkMove.lean (quoted, exists_series)"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:5.1",
+      "target:5.3",
+      "target:5.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sizes",
+       "kind": "computation",
+       "statement": "#D = 1: b = 4, G = 16, 16 directions; #D = 6: b = 6, G = 384, 2401 directions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Meshes and refreshing",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.ClassMesh",
+     "statement": "(a) A 𝒞-mesh on M points with d directions: connected involutions with the centre property (every member with unit steps has a point of mean distance ≤ 3). Batch: M ≥ 2; room for D: 16(2#D + 1)² ≤ M; its market (supplies along steps, cost 1, ε₀) and shape (R = 𝔽₂^k, L = 𝔽₂^k × P, C a point, T), new directions six connector copies and the d mesh directions.",
+     "hypotheses": [
+      "𝒞 a pseudometric family"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Mesh.lean (Mesh, for prices); Press/Geo/Bundle.lean (Batch, Room)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:4.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §1.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.LaneFabric.ClassMesh.market",
+       "role": "construction",
+       "statement": "The market of a batch is connected with M ≥ 2 sites."
+      },
+      {
+       "name": "TauCeti.LaneFabric.ClassMesh.mono",
+       "role": "theorem",
+       "statement": "A 𝒞-mesh is a 𝒞′-mesh for 𝒞′ ⊆ 𝒞."
+      }
+     ],
+     "tests": [
+      {
+       "name": "translation meshes",
+       "kind": "computation",
+       "statement": "𝔽₂^e with its 2^e − 1 translations is a mesh for every family; batches with room exist; max(2,d)^r > M for r ≥ 2."
+      },
+      {
+       "name": "a path is not a mesh",
+       "kind": "non-example",
+       "statement": "Path on 25 points with two alternating involutions: mean path distance ≥ 6.24 from every point."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.refreshDiffusion",
+     "statement": "(b) π = rate/level, ν, P_0 = min(2^k, π(·,∗)), P_(j+1) = s + (1/2g)Σ_ρ P_j∘ν(·,ρ), cut, span = cut(P_k). (i) P_(j+1) − P_j ≤ 2^k/2^(j+1); P_k(ν(b,ρ)) ≤ 2g(P_k(b) + 1); Σ_b P_j ≤ 2·#live. (ii) span ≠ 0 ⇒ 2^span π(b,∗) ≤ 2^k; 2^span(b) ≤ 8g·2^span(ν(b,ρ)); Σ_live #H_span ≤ 8·#live.",
+     "hypotheses": [
+      "the fabric is good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Diffuse.lean (tail, nearby, total_P, cut, span, span_ratio, span_count)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "mathlib:Nat.findGreatest"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cut",
+       "kind": "computation",
+       "statement": "k = 3: cut(0) = cut(1) = 3, cut(3) = 1, cut(9) = 0; the least admissible t would always be 0."
+      },
+      {
+       "name": "single base",
+       "kind": "computation",
+       "statement": "P_j = 2s(1 − 2^(−(j+1)))."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.refreshSchedule",
+     "statement": "(c) Schedules t = span(b), u_ρ = min(span b, span ν(b,ρ), cut(Mπ(b,ρ)/16)); bundles, reservations, an encoder injective when at most M. (iii) u_(rev ρ) at ν(b,ρ) = u_ρ at b; u_ρ ≠ 0 ⇒ 2^(u_ρ) π ≤ 16·2^k/M; 2^span/2^(u_ρ) ≤ 8g + πM2^span/(8·2^k); with room at most M reservations per subpack.",
+     "hypotheses": [
+      "a batch",
+      "the fabric is good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Bundle.lean (encoder, spot, schedule, schedule_ok); Geo/Probe.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "room",
+       "kind": "computation",
+       "statement": "8g² + M/4 ≤ 3M/4 ≤ M with room; g ≤ M."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "construction",
+     "name": "TauCeti.LaneFabric.refreshPattern",
+     "statement": "(d) The refresh pattern (subpacks, bundle points, mesh steps, connector copies, emitted cables and supplies, pulls). (iv) With room it is valid on a good fabric. (v) Busy boxes have mass ≤ Ξ + drift; with room the ψ-weighted volume bound (16·2^k·level/M + drift)·Σψ. (vi) For a 𝒞-mesh with room every busy box has the 𝒞-quote q₀·out + 3M·drift + 100Ξ.",
+     "hypotheses": [
+      "a batch with room",
+      "the fabric is good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Refresh.lean; Geo/RefreshRoutes.lean; Geo/RefreshMove.lean (cap, hub, quoted)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.3",
+      "target:3.4",
+      "target:3.5",
+      "target:4.1",
+      "target:6.1",
+      "target:6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the constant 100",
+       "kind": "computation",
+       "statement": "(16Ξ/M + drift)·3M = 48Ξ + 3M·drift."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.refreshSeries",
+     "statement": "(vii) For a pseudometric family 𝒞, a batch with room for D and every cost, a series (𝒞, cost, 1, D, new directions) with G = 3M and α = M(1 + 2·cost(market)); bills exist for every k; in particular for 𝒞_ℚ.",
+     "hypotheses": [
+      "a batch with room for D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/RefreshMove.lean (billing, exists_series)"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "target:6.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a smallest batch",
+       "kind": "computation",
+       "statement": "Translation meshes have room for #D = 6 from e = 12 (4096 ≥ 2704), not at e = 11."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Strategies from meshes",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "TauCeti.LaneFabric.MeshHypothesis",
+     "statement": "(M_𝒞): for every r ≥ 1 some 𝒞-mesh has at least max(2, d)^r points; (M) is (M_𝒞) for 𝒞_ℚ. The zero class satisfies (M_𝒞); translation meshes do not give it for r ≥ 2.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Euc/Mesh.lean (Mesh, MeshAPI); Press/Result.lean; Press/Tune.lean; Press/Iteration.lean; Press/FeedbackAPI.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:ArithmeticTensorPricesPartII §6.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero class",
+       "kind": "computation",
+       "statement": "Paths on 2^r points with two involutions are meshes for the zero class with d = 2."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.phaseSize_le",
+     "statement": "D_0 = new directions of a batch (#D_0 = 6 + d), D_(i+1) = edges of D_i, size_i = 16(#D_i + 1). (i) size_i ≤ max(2,d)^(10·4^i). (ii) max(2,d)^(20·4^i) ≤ M ⇒ room for D_i.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Strategy.lean (dirs, size_le, batch_exists)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "d = 2",
+       "kind": "computation",
+       "statement": "size_0 = 144 ≤ 1024; size_1 = 104992 ≤ 144⁴."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.phase_isSound",
+     "statement": "rise = 1.000001, β_0 = 1/(α_R + 1), β_(i+1) = β_i/(3α_i + 1), w_i = (rise^i, β_i). (iii) For a class 𝒞, rise^last ≥ 10⁴ and a batch with room for D_last, every phase has, for all large k, a sound move (factor 1, and 1/4 at last).",
+     "hypotheses": [
+      "𝒞 a class",
+      "rise^last ≥ 10⁴",
+      "room for D_last"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Strategy.lean (weight, step)"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:5.5",
+      "target:6.5",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the rise",
+       "kind": "non-example",
+       "statement": "1.000001·0.999992 < 1 but 1.00001·0.999992 > 1; 1633.999992 ≤ 2500."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "TauCeti.LaneFabric.exists_moveStrategy_of_mesh",
+     "statement": "(iv) For a class 𝒞: if for some last with rise^last > 10⁴ a batch has max(2,d)^(20·4^last) ≤ M, in particular under (M_𝒞), every cost has a strategy for 𝒞. (iv′) Under (M), every cost has a strategy for 𝒞_ℚ, the conclusion of OAI26lib's strategy class.",
+     "hypotheses": [
+      "𝒞 a class"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Geo/Strategy.lean (the instance of the strategy class)"
+     },
+     "prerequisites": [
+      "target:3.8",
+      "target:7.1",
+      "target:7.2",
+      "target:7.3",
+      "mathlib:Filter.eventually_all"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cycle length",
+       "kind": "computation",
+       "statement": "last > ln(10⁴)/ln(1.000001) ≈ 9.21·10⁶."
+      },
+      {
+       "name": "an instance",
+       "kind": "compatibility",
+       "statement": "The zero class has strategies for every cost."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "What the manuscripts state",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "example",
+     "name": "",
+     "statement": "ATG Lemma 10.1 (compression to prescribed precision) under a modular k-flat and no modular (k+1)-flat; Sections 10.3, 10.4; its uses in Lemma 11.1 and Section 15.3; its sources in OAI26 Section 11, Theorem 12.1, Lemma 12.2, Theorem 13.1, Lemmas 13.2, 13.3.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ATG",
+      "where": "Lemma 10.1 and Section 10.1 (pp. 38–39), Sections 10.3–10.4 (pp. 41–44), Lemma 11.1 (p. 51), Section 15.3 (p. 71)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:5.5",
+      "target:6.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2",
+     "kind": "example",
+     "name": "",
+     "statement": "Seventeen differences between Layers 1–7 and ATG Sections 10.3–10.4, one line each.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26",
+      "where": "Definition 11.1, Proposition 11.2, Theorem 12.1, Lemma 12.2, Theorem 13.1, Lemmas 13.2, 13.3 (pp. 54–68)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.5",
+      "target:2.7",
+      "target:5.2",
+      "target:5.5",
+      "target:6.1",
+      "target:6.5",
+      "target:7.4"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§6.2",
+    "§8.4"
+   ],
+   "what": "classes of pseudometrics (§6.2); dual-test prices, wire pseudometrics, laws, compactness and insertion (§8.4(a), (c)), for the family's case 𝒞_ℚ"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§1.2",
+    "§4.2"
+   ],
+   "what": "d_p is a pseudometric and pull-backs/multiples of dual-test prices (§1.2); 𝒞_K is a class (route step 1 of §4.2)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartII",
+   "sections": [
+    "§4.5"
+   ],
+   "what": "the CN inequality for every class, its clause (f), cited there from ArithmeticTensorProductFormulaPartIII §6.1(a)"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "the form of the CN inequality (prose citation in 5.2)"
+  },
+  {
+   "roadmap": "BooleanFunctionAnalysis",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4"
+   ],
+   "what": "Walsh characters, coefficients, expansion, Plancherel, convolution"
+  },
+  {
+   "roadmap": "FourierDeligneTransform",
+   "sections": [
+    "§0.2"
+   ],
+   "what": "the transform of the indicator of a subspace"
+  },
+  {
+   "roadmap": "RegretMinimizationAndEquilibria",
+   "sections": [
+    "§1.2",
+    "§2.3"
+   ],
+   "what": "Hedge (comparison) and the added section on multiplicative weights against best responses"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVII",
+   "what": "Layers 1 and 3, 1.5, 2.5, 2.7, 7.1, 7.4 and 8.2: the protocol layers, iteration, last pass and the instance of the feedback class"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIX",
+   "what": "the Remark of 7.1 on how the press uses the failure of a flat"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "multiplicative-weights-against-best-responses",
+   "title": "Multiplicative weights against best responses",
+   "neededBy": [
+    "2.5"
+   ],
+   "detail": "(a) Let J be finite and nonempty, I a set of rows, R > 0, 0 < ε ≤ 1 and M(i, j) ∈ [0, R]. For rows i_1, …, i_N let q_t be the probability vector on J proportional to exp((ε/R)·Σ_(s<t) M(i_s, j)) (Hedge of §1.2 at η = ε/R for the payoffs M(i_t, ·)). Then every j has Σ_t M(i_t, j) ≤ (1 + ε)·Σ_t Σ_l q_t(l) M(i_t, l) + (R/ε)·ln #J. Hence if v > 0 and every probability vector q on J has a row i with Σ_j q_j M(i, j) ≤ v, then for every integer N ≥ max(1, R·ln #J/(ε²v)) some rows have (1/N)·Σ_t M(i_t, j) ≤ (1 + 2ε)·v for every j; at ε = 1, at most 3v for N ≥ max(1, (R/v)·ln #J). Route: η = ε/R; e^y ≤ 1 + y + y² ≤ 1 + (1 + ε)y on [0, ε], so round t multiplies Σ_j exp(η Σ_(s<t) M(i_s, j)), which starts at #J, by at most exp((1 + ε)η Σ_l q_t(l) M(i_t, l)); each term is at most the sum; choose each i_t of mean at most v against q_t. Not a consequence of §1.2: its additive bound needs T ≥ (R/v)²·ln #J/8 rounds. ArithmeticTensorProductFormulaPartIV's target plans the same addition together with balanced splits (its part (b)); whichever package reaches RegretMinimizationAndEquilibria first writes (a), and the other cites it.",
+   "needs": "RegretMinimizationAndEquilibria states Hedge with an additive regret bound only (§1.2), not the multiplicative (1 + ε) bound against best responses that gives decks of size (R/v)·ln #J.",
+   "supplier": "RegretMinimizationAndEquilibria",
+   "section": "Layer 2: two-player zero-sum matrix games (a new §2.3 at its end)"
+  }
+ ]
+}
