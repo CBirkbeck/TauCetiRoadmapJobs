@@ -1,0 +1,57 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticCurveTorsorPointsPartIII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "§2.2 'Discriminant and height estimates for points on a torsor' and Definition 2.7 'Log root discriminant' (p. 20); Definition 2.9 'Canonical metric', Definition 2.10 'Height of a cycle' and the bound stated after it (p. 22); §2.4 and Lemma 2.13 'An origin of small height' (p. 28); §2.6 (p. 33) and Lemma 2.16 'Spanning by sections of small height' (p. 34)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T20:48:27Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf, commit 25d68c0, Apache-2.0; machine-written, not refereed. Same file (sha256) and key as the other roadmaps of the family. Printed page numbers equal page positions (running heads of pp. 22 and 23 checked). Cite printed numbers and pages only, never lines of build/main.tex. Comparison only (filed §12 and the Remarks of filed §§4, 9, 10), never a route input."
+cited_for = ["4", "9", "10", "12"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory, by path and declaration name: ShaFiniteness/Section/{Basic, Split, Operations, Balance, Height, Eigen, Monomials, Pencil, Eval, Perturb, Twist, Descent, Small, Relative, Discriminant}, ShaFiniteness/Green/Scale, ShaFiniteness/Pad/{Grid, Iso} (restated); RankCircuits/Place/Complete (placeAPI, located); ShaAV/Seed/Ram/Orbit (the general orbit lemmas, located)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Section/Height.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Section/Height.lean"
+fetched_at = "2026-12-22T20:53:21Z"
+sha256 = "b863c0f3c27d282f44afbe20a19d1fe6b85c129f6208ce4ce9cfd75644f18c14"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaFiniteness/Section/Height.lean (SplitS.sum_height_le, the headline of filed §4). The 19 further files of the locator were read at the same commit through the same service; every declaration named on a filed Source line was found in its file. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same key as in the other manifests of the family."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+
+[[source]]
+id = "chambertloirthuillier2009"
+authors = "Antoine Chambert-Loir, Amaury Thuillier"
+title = "Mesures de Mahler et équidistribution logarithmique"
+year = 2006
+venue = "Ann. Inst. Fourier (Grenoble) 59 (2009), no. 3, 977-1014"
+arxiv = "math/0612556v2"
+locator_scheme = "theorem"
+locator = "Théorème 1.4 (p. 5 of arXiv v2)"
+url = "https://arxiv.org/abs/math/0612556v2"
+fetched_from = "https://arxiv.org/pdf/math/0612556v2"
+fetched_at = "2026-12-22T20:57:00Z"
+sha256 = "16259f1cd06f5e1de5ccbbb5417d724d3018c2f5614a2d06bd07aa2e17d05ec5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2; the key and file the HeightsRationalPointsAndObstructions manifest on the board uses for this paper. Théorème 1.4 is the divisor formula for an admissible metrized bundle and a section; M2 cites it as [8, Theorem 1.4] for the bound after its Definition 2.10. For the addition to HeightsRationalPointsAndObstructions §5.17b that filed §4 asks (its source line), not for a route of this roadmap. Printed page = page position (running head of p. 6 checked)."
+cited_for = ["4"]
