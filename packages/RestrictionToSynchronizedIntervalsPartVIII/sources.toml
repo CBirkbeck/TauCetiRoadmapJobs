@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RestrictionToSynchronizedIntervalsPartVIII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 17.16 'Passing the tests on the tape' and Theorem 17.17 'Synchronization' with clause (ii) 'Repetition and change of lane index' (p. 472); Definition 18.1 'Mesh slots and their probability menu' (p. 476); Definition 18.2 'Normalized degree increment' and Proposition 18.3 'Choice of the intervals' (p. 477); Theorem 18.5 'Simultaneous intervals' (p. 484)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T19:53:29Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 472, 476, 477 and 484). Same key as the manifests of the other parts of this family. Cited as M2, in the comparison section only (its lines on the relays of section 5, the synchronization of section 12(b) and the carts of section 10); never an input of a route."
+cited_for = ["22"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 3.65 'A common interval with matching' (p. 88); Theorem 3.75 'Optimization along increasing paths' (p. 96); Theorem 3.80 'Final restriction theorem' (p. 102); Theorem 3.82 'Restrictions and optimization in one system' (p. 107)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T19:54:55Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads read on pp. 88, 96, 102 and 107). Same key as in the other packages of this family. Cited as M1, in the comparison section only; never an input of a route."
+cited_for = ["22"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/{Shuttle/{Cable, Send, Run, Fold, Relay}, Desk/{Roost, Connection, Pair, Carry, Charge, Order, Request, Threshold, Dress, Curtain, Box, Style, Hit, Ask, Redeem, Exit, Finale}, Ambient/Pool, Arrow/{Jam, AtHome, Little, Keeps, Session, SetList, Activate}, Production}.lean; located only: Desk/{Result, Premium}.lean, Main.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Desk/Finale.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Desk/Finale.lean"
+fetched_at = "2026-12-22T19:55:04Z"
+sha256 = "ecbf6df6322a55d66098b7f5c8a095aa2bc0cd56a2f372bf45bad443ae79b509"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed. Keyed by EllipticRank/Desk/Finale.lean (sections 19-20); the 32 other restated or located files were read at the same commit through the same service. Consulted as text, nothing built; cited by file path and declaration name. Same work as the key OAI26lib of the other manifests of this family."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]
