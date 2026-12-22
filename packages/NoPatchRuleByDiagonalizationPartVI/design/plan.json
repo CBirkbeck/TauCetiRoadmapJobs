@@ -1,0 +1,1196 @@
+{
+ "roadmap": "NoPatchRuleByDiagonalizationPartVI",
+ "title": "No patch rule by diagonalization, part VI: from the crossing rule to the patch rule",
+ "parent": "NoPatchRuleByDiagonalization",
+ "summary": "Serves the statements of DivisorClassesOnSurfacesOverFiniteFields (modulo a prime, through PlanarPricesInPositiveCharacteristic) and of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness (dyadic, through ArithmeticTensorPricesPartII §8.1 and ArithmeticTensorProductFormula). Proves that the crossing rule with integer errors implies the patch rule in the dyadic reading with M = 12000K + 3, through networks and grafting, decoder trees, signed representatives from dissociated sets, interval trees from non-crossing chords, polygons on mixing spaces with webs of strands, uncrossing by two potentials, straightening by induction on the energy, clipping and masks; writes in full the polygon calculus of PlanarPricesInPositiveCharacteristic §2.3.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The crossing rule on labels",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "CrossingRule",
+     "statement": "A term at width w: u, v in N with u+v <= w, tables t_1..t_4 : (w-labels) x (u-labels) x (v-labels) -> Z, exponent e in Z; contraction c(x_1..x_4) = sum_{i,j,a,b} t_1(x_1,i,b) t_2(x_2,i,a) t_3(x_3,j,a) t_4(x_4,j,b); height C when |e| <= Cw and entries <= 2^(Cw). CR: for all A, D >= 1 there is C in N such that for all large w there are r <= 2^floor(w/D) terms at width w of height C with |[x_1=x_3 and x_2=x_4] - sum_i 2^(e_i) c_i(x) - 2^(Aw) z| <= 2^(-Aw) for some integer z, at all w-labels.",
+     "hypotheses": [
+      "labels are numbers below 2^w",
+      "no reading parameter"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchCrossing.lean (Label, Table, Term, Term.contract, Term.Small, CrossingRule, NoCrossing)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §5.1",
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [
+      {
+       "name": "height monotone",
+       "role": "API",
+       "statement": "height C implies height C' for C' >= C; height 0 means e = 0 and entries in {-1,0,1}"
+      },
+      {
+       "name": "integer C",
+       "role": "API",
+       "statement": "allowing C in Z gives the same rule"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one bit",
+       "kind": "computation",
+       "statement": "at w = 1 the indicator equals eps(x1,x2)eps(x3,x4) + [x1=x4][x2=x3], two terms of widths (1,0) and (0,1), height 0 (all 16 quadruples)"
+      },
+      {
+       "name": "sides not diagonals",
+       "kind": "non-example",
+       "statement": "a term of widths (u,v) has flattening ranks <= 4^v across 12|34 and <= 4^u across 14|23, the indicator 4^w across both; no single term at width w >= 1 is the indicator, while diagonal sharing would make CR trivial"
+      },
+      {
+       "name": "precision zero",
+       "kind": "degenerate",
+       "statement": "at A = 0 the condition holds with no term"
+      }
+     ]
+    },
+    {
+     "id": "1.1a",
+     "kind": "theorem",
+     "name": "crossingRule_iff",
+     "statement": "CR holds iff the two-error crossing rule of ArithmeticTensorPrices §5.1 holds.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; D/PatchCrossing.lean (CrossingRule) states CR"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "roadmap:ArithmeticTensorPrices §5.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Networks, decoders and decodable tables",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "area_append",
+     "statement": "For lists a, b, c of vectors in Q^2 and x, y: (a) area(a++b) = area(a)+area(b)+wedge(sum a, sum b); (b) inserting or deleting zero vectors keeps the area; (c) if x = -y and y + sum c = 0 then area(a++(x)++b) + area((y)++c) = area(a++c++b).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskBasic.lean (area_append, area_append_zero, area_concat_zero); D/PatchNetwork.lean (area_subst)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cross term",
+       "kind": "computation",
+       "statement": "area(((1,0)) ++ ((0,1))) = 1 = 0 + 0 + wedge"
+      },
+      {
+       "name": "closing condition",
+       "kind": "non-example",
+       "statement": "a=b=(), c=((1,0)), y=(0,1), x=-y: left side -1, right side 0"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "Network.eval",
+     "statement": "A network on a finite V is a port map with a local rule at each vertex; ev(A; l; xi) sums the weights of state assignments with swapped messages across partners of darts not in l and messages xi along l; good along l: l a duplicate-free list of stubs, Disk(G,l), G connected; the partition function at distinct darts is ev along the legs.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchNetwork.lean (Network, Legal, eval, Good, eval_ofFn)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §2.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.2"
+     ],
+     "api": [
+      {
+       "name": "length",
+       "role": "API",
+       "statement": "ev = 0 when |xi| != |l|; empty network evaluates to 1"
+      },
+      {
+       "name": "size bound",
+       "role": "API",
+       "statement": "rules small at w on n vertices: |ev| <= 2^(wn)"
+      },
+      {
+       "name": "stubs",
+       "role": "compatibility",
+       "statement": "for distinct stubs, Z is the partition function of NoPatchRuleByDiagonalization §3.2"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.2a",
+     "kind": "theorem",
+     "name": "Joint.graft",
+     "statement": "If A is good along l++(p)++r and B along (q)++t, the graft is good along l++t++r and small at w when A and B are; if Lambda : I -> signals is injective and every state of B sends at q a signal in Lambda(I), then for |xi|=|l|, |eta|=|t|: ev(A graft B; l++t++r; xi++eta++zeta) = sum_i ev(A; l++(p)++r; xi++(swap Lambda(i))++zeta) ev(B; (q)++t; (Lambda(i))++eta).",
+     "hypotheses": [
+      "A good along l++(p)++r",
+      "B good along (q)++t",
+      "Lambda injective",
+      "B sends at q into Lambda(I)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchNetwork.lean (Joint, Joint.graft, Joint.good, Joint.small, Joint.eval_graft)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order of legs",
+       "kind": "non-example",
+       "statement": "graft of two one-vertex networks: flow with total area 0 has area 0 along l++t++r and 2 along l++r++t"
+      },
+      {
+       "name": "Lambda injective",
+       "kind": "non-example",
+       "statement": "Lambda(1)=Lambda(2) doubles the right side"
+      },
+      {
+       "name": "one-stub discs",
+       "kind": "degenerate",
+       "statement": "two vertices with four stubs grafted at their ports 0 are good along the empty list"
+      }
+     ]
+    },
+    {
+     "id": "2.2b",
+     "kind": "theorem",
+     "name": "Network.eval_rename",
+     "statement": "Renaming the vertices along a bijection preserves goodness along the image list and the evaluation.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchNetwork.lean (rename, good_rename, eval_rename)"
+     },
+     "prerequisites": [
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2c",
+     "kind": "theorem",
+     "name": "Network.to_piece",
+     "statement": "A network good along l of length s with rules small at w, #V <= 3s, and z in Z give a piece for s legs with exponent z, rules small at w and partition function ev(A; l; .).",
+     "hypotheses": [
+      "good along l",
+      "|l| = s",
+      "#V <= 3s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchNetwork.lean (to_piece)"
+     },
+     "prerequisites": [
+      "target:2.2b",
+      "roadmap:NoPatchRuleByDiagonalization §3.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3",
+     "kind": "construction",
+     "name": "Decoder",
+     "statement": "Box of (f,g): one vertex with four stubs, states Q, state a sends the entries of f(a) at the first k <= 4 ports and (0,0) elsewhere, weight g(a). Decoder for M on l: network good along (p)++t, rules small at 3d+2w, root signals diag(i), |t|=|l|, #V+1 <= 2|l|, ev(A;(p)++t;(diag i)++(x_j)_{j in l}) = M(x,i).",
+     "hypotheses": [
+      "f injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchDecoder.lean (Node.box, Decoder)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [
+      {
+       "name": "box",
+       "role": "API",
+       "statement": "good along the first k ports; small at b if #Q <= 2^b, signals fit, |g| <= 1; ev at f(a) is g(a)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "injectivity",
+       "kind": "non-example",
+       "statement": "f(a)=f(b) gives g(a)+g(b)"
+      },
+      {
+       "name": "unused ports",
+       "kind": "non-example",
+       "statement": "a signal (1,0) at an unused port leaves no legal state"
+      },
+      {
+       "name": "leaf count",
+       "kind": "computation",
+       "statement": "d=0, w=1: 4 = 2^(2w+d) = 2^(3d+2w) states"
+      }
+     ]
+    },
+    {
+     "id": "2.3b",
+     "kind": "construction",
+     "name": "Decoder.leaf",
+     "statement": "Leaf decoder for (x,i) -> g(x_k,i) on (k), |g| <= 1.",
+     "hypotheses": [
+      "|g| <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchDecoder.lean (Decoder.leaf)"
+     },
+     "prerequisites": [
+      "target:2.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3c",
+     "kind": "construction",
+     "name": "Decoder.fork",
+     "statement": "Decoders for L on l and R on r with g : (d-labels)^3 -> Z, |g| <= 1, give a decoder on l++r for M(x,k) = sum_i (sum_j g(i,j,k) R(x,j)) L(x,i).",
+     "hypotheses": [
+      "|g| <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchDecoder.lean (Decoder.fork)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.2a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3d",
+     "kind": "construction",
+     "name": "Decoder.finish",
+     "statement": "A decoder for L on (0..s-1), |g| <= 1 and z give a piece for s legs, exponent z, rules small at 3d+2w, partition function sum_i g(i) L(x,i).",
+     "hypotheses": [
+      "|g| <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchDecoder.lean (Decoder.finish)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.2a",
+      "target:2.2c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "Decodable",
+     "statement": "tau : Msg_w^s -> Z is spanned at depth d across l if representatives rho_i (d-labels) give tau(splice_l(x,z)) = sum_i tau(splice_l(rho_i,z)) c_i with c in {-1,0,1}; decodable at depth d along l if tau(splice_l(x,z)) = sum_i tau(splice_l(rho_i,z)) M(x,i) for a decoder of M on l.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchDecoder.lean (splice, Spanned, Thin)"
+     },
+     "prerequisites": [
+      "target:2.3"
+     ],
+     "api": [
+      {
+       "name": "splice",
+       "role": "API",
+       "statement": "splices on disjoint lists commute; splice_(l++r)(x,z) = splice_l(x, splice_r(x,z))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "splices",
+       "kind": "computation",
+       "statement": "s=3: splice_(0,2)(x,z) = (x0,z1,x2)"
+      },
+      {
+       "name": "s = 0",
+       "kind": "degenerate",
+       "statement": "no table is decodable along the empty list"
+      }
+     ]
+    },
+    {
+     "id": "2.4a",
+     "kind": "theorem",
+     "name": "Thin.fork",
+     "statement": "Spanned across (k) implies decodable along (k); decodable along disjoint l and r and spanned across l++r implies decodable along l++r.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchDecoder.lean (Thin.leaf, Thin.fork)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.3b",
+      "target:2.3c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4c",
+     "kind": "theorem",
+     "name": "Thin.expand",
+     "statement": "Decodable at depth d along (0..s-1), |tau| <= 2^n and e in Z give pieces P_0..P_n, rules small at 3d+2w, exponents e+k, with 2^e tau(x) = sum_k 2^(e+k) Z_(P_k)(x).",
+     "hypotheses": [
+      "|tau| <= 2^n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchDecoder.lean (exists_digits, Thin.expand)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.3d",
+      "roadmap:BooleanCircuitsAndBitArithmetic §4.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4d",
+     "kind": "theorem",
+     "name": "thin_wide",
+     "statement": "Index sets of at most 2^d elements suffice for spanning; for s >= 1 every table is decodable at depth 2ws along (0..s-1).",
+     "hypotheses": [
+      "s >= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchDecoder.lean (spanned_of_small_family, card_bdy, thin_wide)"
+     },
+     "prerequisites": [
+      "target:2.4a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4e",
+     "kind": "theorem",
+     "name": "Decodable.thin",
+     "statement": "Decodable at depth d along (0..s-1) implies thin at depth d in the sense of PlanarPricesInPositiveCharacteristic §2.3.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; D/PatchDecoder.lean (Decoder.finish)"
+     },
+     "prerequisites": [
+      "target:2.3d",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.3"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Signed representatives and interval trees",
+   "targets": [
+    {
+     "id": "3.1a",
+     "kind": "theorem",
+     "name": "dissociated_card",
+     "statement": "A dissociated subset u of a finite abelian group G has 2^#u <= #G; with Mathlib's maximal dissociated span lemma.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchCut.lean (dissociated_size)"
+     },
+     "prerequisites": [
+      "mathlib:AddDissociated",
+      "mathlib:Finset.addSpan",
+      "mathlib:Finset.exists_subset_addSpan_card_le_of_forall_addDissociated",
+      "gap:dissociated-size"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Z/4",
+       "kind": "computation",
+       "statement": "{1,2} dissociated with 2^2 = 4 = #(Z/4); {1,3} not"
+      }
+     ]
+    },
+    {
+     "id": "3.1b",
+     "kind": "theorem",
+     "name": "signed_family",
+     "statement": "X, T finite, |phi| <= 2^b, (b+d+2)#T <= 2^d: at most 2^d rows rho_i with phi(x,t) = sum_i phi(rho_i,t) c_i, c in {-1,0,1}^I.",
+     "hypotheses": [
+      "(b+d+2)#T <= 2^d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchCut.lean (signed_family)"
+     },
+     "prerequisites": [
+      "target:3.1a",
+      "mathlib:ZMod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "margin",
+       "kind": "computation",
+       "statement": "2^b(1+2^d) < 2^(b+d+2) for all b, d"
+      }
+     ]
+    },
+    {
+     "id": "3.1c",
+     "kind": "theorem",
+     "name": "spanned_of_decomp",
+     "statement": "tau = sum_t pi_t with |pi_t| <= 2^b, each pi_t satisfying the rectangle identity across l, (b+d+2)#T <= 2^d: tau spanned at depth d across l.",
+     "hypotheses": [
+      "rectangle identity",
+      "(b+d+2)#T <= 2^d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchCut.lean (spanned_of_decomp)"
+     },
+     "prerequisites": [
+      "target:3.1b",
+      "target:2.4d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equality",
+       "kind": "non-example",
+       "statement": "[x0 = x1] violates the rectangle identity at x=((0,0),(0,0)), y=((1,0),(1,0))"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "Noncrossing",
+     "statement": "chi on N non-crossing: no a<i<b<j with chi(a,b), chi(i,j); (a,b) compatible: no chord (i,j) with a<i<b<j or i<a<j<b.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchCut.lean (Noncrossing, Allowed)"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "laminar",
+       "kind": "compatibility",
+       "statement": "for a<b, i<j: cross iff [a,b) and [i,j) neither nested nor disjoint (TauCeti.NestedOrDisjoint); closed intervals fail at (0,2),(2,4)"
+      }
+     ]
+    },
+    {
+     "id": "3.2a",
+     "kind": "theorem",
+     "name": "Allowed.split",
+     "statement": "chi non-crossing, (a,b) compatible, a+1<b: some a<m<b with (a,m), (m,b) compatible.",
+     "hypotheses": [
+      "chi non-crossing"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchCut.lean (Allowed.split)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "gap:noncrossing-split"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "route choice",
+       "kind": "computation",
+       "statement": "chi={(0,3)}, (0,5): m=3 works, m=1 fails"
+      }
+     ]
+    },
+    {
+     "id": "3.2b",
+     "kind": "theorem",
+     "name": "thin_noncrossing",
+     "statement": "1 <= s <= N, chords end below N, chi non-crossing, tau spanned at depth d across [a,b) for every compatible (a,b): tau decodable at depth d along (0..s-1).",
+     "hypotheses": [
+      "1 <= s <= N",
+      "chords end below N",
+      "non-crossing"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchCut.lean (interval, interval_append, thin_noncrossing)"
+     },
+     "prerequisites": [
+      "target:3.2a",
+      "target:2.4a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no chords",
+       "kind": "degenerate",
+       "statement": "comb of leaves"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Webs, polygons and uncrossing",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "Web",
+     "statement": "Mixing space: finite Omega with mix_S, mix_S(mix_S(x,y),mix_S(y,x)) = x; local, separable; edges src <= tgt < N; strands (width d, alpha local at src, beta local at tgt); webs, cost, load inc_i, potential (tgt-src)(N-(tgt-src)), energy, Fat_k.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchPolygon.lean (Space, Local, Separable, Edge, Strand, Web, inc, potential, Web.Fat)"
+     },
+     "prerequisites": [
+      "target:3.2"
+     ],
+     "api": [
+      {
+       "name": "products, atoms, families",
+       "role": "constructors",
+       "statement": "mix componentwise / by membership of the site"
+      }
+     ],
+     "tests": [
+      {
+       "name": "strand not separable",
+       "kind": "non-example",
+       "statement": "[x0=x1] at S={0}: 0 vs 1; with tag fixed separable at every S"
+      },
+      {
+       "name": "axiom",
+       "kind": "non-example",
+       "statement": "constant mixing violates the axiom"
+      },
+      {
+       "name": "potentials N=4",
+       "kind": "computation",
+       "statement": "loop: 0; (0,2): 4; (0,3): 3"
+      }
+     ]
+    },
+    {
+     "id": "4.1a_e",
+     "kind": "theorem",
+     "name": "Web.rect",
+     "statement": "(a) separability closed under products, pull-backs, partial sums, indicators of mixing-closed predicates; (b) adding and splitting strands; (c) 2^(sum d_e) tags across S, rectangle property; (d) for (a,b) compatible with Fat_k, cut width <= load(a)+load(b)+N^2 k; (e) loads <= lambda imply energy <= N^2 lambda N^2.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchPolygon.lean (Separable.mul, Separable.pull, SeparableAt.trace, SeparableAt.mask, Web.add, Web.split, Web.card_tag, Web.rect, thin_cut_bound, energy_le)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random webs",
+       "kind": "computation",
+       "statement": "(d) at 37,427 compatible pairs and (e) on 2,000 webs"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "Polygon",
+     "statement": "Polygon with N sites, width w, s terminals: mixing space Omega, web on Msg_w^s x Omega (position i at site i), separable kernel g; eval(x) = sum_y [web holds](x,y) g(x,y); small with constant C: #Omega <= 2^(Cw), |g| <= 2^(Cw), loads <= 32w; then |eval| <= 2^(2Cw).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchPolygon.lean (terminal, Joint, Polygon, Polygon.eval, Polygon.Small, Polygon.energy, Small.eval_bound)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.3"
+     ],
+     "api": [
+      {
+       "name": "PP polygons",
+       "role": "compatibility",
+       "statement": "the polygons of PlanarPricesInPositiveCharacteristic §2.3 are those over spliced families of local parts; PP §2.3(b) is 4.1(e)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "4.2b",
+     "kind": "theorem",
+     "name": "Polygon.Small.thin",
+     "statement": "P small with constant C, N^2 k <= w, 2Cw+100w+2 <= 2^(35w): eval spanned at depth 100w across [a,b) for (a,b) compatible with Fat_k; if 1 <= s <= N and Fat_k non-crossing, eval decodable at depth 100w along (0..s-1), hence thin (PlanarPricesInPositiveCharacteristic §2.3(c)).",
+     "hypotheses": [
+      "small with constant C",
+      "N^2 k <= w",
+      "2Cw+100w+2 <= 2^(35w)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchPolygon.lean (Small.interval_span, Small.thin)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:3.1c",
+      "target:3.2b",
+      "target:4.1a_e",
+      "target:2.4e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "budget N=4",
+       "kind": "computation",
+       "statement": "k=floor(w/17): tags <= 2^(65w), pieces small at 302w"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "initial",
+     "statement": "#V <= K, rules small at w, distinct darts leg_1..leg_s: s <= 4K and a polygon with 4K sites, width w, s terminals, small with constant K, eval = Z on Msg_w^s (PlanarPricesInPositiveCharacteristic §2.3(a)).",
+     "hypotheses": [
+      "#V <= K",
+      "rules small at w",
+      "legs distinct darts"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchInitial.lean (Web.link, few_hits, Web.links, leg_bound, initial)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:2.2",
+      "target:4.1a_e",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one vertex two legs",
+       "kind": "computation",
+       "statement": "loads 14w at site 0 and 2w at site 1"
+      },
+      {
+       "name": "empty patch",
+       "kind": "degenerate",
+       "statement": "K=0: one state, eval 1"
+      }
+     ]
+    },
+    {
+     "id": "4.4a",
+     "kind": "theorem",
+     "name": "Quad.potential_diff",
+     "statement": "For a<b<c<d<N: horiz(inc_i)=vert(inc_i)=cross(inc_i); cross(p)-horiz(p) = 2(c-b)(N-(d-a)) > 0; cross(p)-vert(p) = 2(b-a)(d-c) > 0; u+v <= k gives u horiz(p) + v vert(p) + k <= k cross(p).",
+     "hypotheses": [
+      "a<b<c<d<N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchUncross.lean (Quad.horiz_inc, Quad.vert_inc, Quad.horiz_potential, Quad.vert_potential, Quad.drop); closed forms written here"
+     },
+     "prerequisites": [
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "N=4",
+       "kind": "computation",
+       "statement": "cross 8, horiz 6, vert 6"
+      },
+      {
+       "name": "N=5",
+       "kind": "computation",
+       "statement": "12, 8, 10"
+      },
+      {
+       "name": "length potential",
+       "kind": "non-example",
+       "statement": "quad 0<1<3<5: cross-vert = 0"
+      },
+      {
+       "name": "all quads",
+       "kind": "computation",
+       "statement": "3,003 quads with N <= 14"
+      }
+     ]
+    },
+    {
+     "id": "4.4b",
+     "kind": "theorem",
+     "name": "Polygon.spot",
+     "statement": "If Fat_k is not non-crossing, P has a spot at width k; a spot gives k <= energy(P); eval(x) = sum_y kappa(x,y)[alpha=gamma and beta=delta].",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchUncross.lean (Polygon.Spot, Polygon.spot, Spot.floor, Spot.eval_test)"
+     },
+     "prerequisites": [
+      "target:4.4a",
+      "target:4.1a_e",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.4c",
+     "kind": "construction",
+     "name": "Spot.child",
+     "statement": "P small with constant C, spot at width k <= w, tau a term at width k of height B: child Q small with constant C+4B+4, energy(Q)+k <= energy(P), eval_Q(x) = sum_y kappa(x,y) c_tau(alpha,beta,gamma,delta) (PlanarPricesInPositiveCharacteristic §2.3(e)).",
+     "hypotheses": [
+      "k <= w",
+      "height B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchUncross.lean (Spot.contract, Spot.aux_card, Spot.weight_bound, Spot.sep, Spot.new_web, Spot.child)"
+     },
+     "prerequisites": [
+      "target:4.4b",
+      "target:1.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "drop",
+       "kind": "computation",
+       "statement": "N=5, widths (1,1), k=3: 36 -> 18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Approximation, straightening and the patch rule",
+   "targets": [
+    {
+     "id": "5.1a",
+     "kind": "theorem",
+     "name": "Almost.scale",
+     "statement": "(i) above k and below k+n: x = 2^k z, |z| <= 2^n; (ii) m-closeness reflexive, monotone, (m+1)+(m+1) -> m; (iii) z above -k, below k, k+n <= m: zx n-close to zy; (iv) at most 2^k terms, k+n <= m: sums n-close.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchStraighten.lean (Below, Above, strip, Almost, Almost.refl, Almost.mono, Almost.trans, Almost.scale, Almost.sum)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "k+n <= m",
+       "kind": "non-example",
+       "statement": "1/4 is 2-close to 0; 2*(1/4) is 1-close but not 2-close"
+      }
+     ]
+    },
+    {
+     "id": "5.1b",
+     "kind": "definition",
+     "name": "Polygon.Approx",
+     "statement": "Approximation (n,d): at most 2^d pieces with rules small at 1000w, any exponents, eval n-close to sum_j 2^(e_j) Z_(P_j). From decoders: decodable at depth 100w, small at C, 2Cw+1 <= 2^d give (n,d) for all n. Combination; approximation at a spot.",
+     "hypotheses": [
+      "2Cw+1 <= 2^d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchStraighten.lean (Polygon.Approx, Approx.of_thin, Approx.combine, Spot.approx)"
+     },
+     "prerequisites": [
+      "target:5.1a",
+      "target:2.4c",
+      "target:4.2",
+      "target:4.4c",
+      "roadmap:NoPatchRuleByDiagonalization §3.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.2a",
+     "kind": "theorem",
+     "name": "eventually_exp",
+     "statement": "a w + b <= 2^floor(w/D) for large w; w <= 2D floor(w/D) for 1 <= D <= w.",
+     "hypotheses": [
+      "D >= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchStraighten.lean (tendsto_div_const, eventually_exp, div_lower)"
+     },
+     "prerequisites": [
+      "mathlib:Filter.atTop"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "growth",
+       "kind": "computation",
+       "statement": "2w+2 <= 2^w from w=3; w=2, D=3 gives 0"
+      }
+     ]
+    },
+    {
+     "id": "5.2b",
+     "kind": "theorem",
+     "name": "depth_lemma",
+     "statement": "Assume CR; N^2 <= J, J >= 1; for every h and C, A, D >= 1, for large w every polygon with N sites, 1 <= s <= N, small at C, energy < h floor(w/J) has an approximation (Aw, floor(w/D)).",
+     "hypotheses": [
+      "CR",
+      "N^2 <= J"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchStraighten.lean (depth_lemma)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:5.1b",
+      "target:5.2a",
+      "target:4.2b",
+      "target:4.4b",
+      "target:4.4c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.2c",
+     "kind": "theorem",
+     "name": "straighten",
+     "statement": "Assume CR. For all N, C, A, for large w, every polygon with N sites, width w, 1 <= s <= N, small at C, has an approximation (Aw, w).",
+     "hypotheses": [
+      "CR"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchStraighten.lean (straighten)"
+     },
+     "prerequisites": [
+      "target:5.2b",
+      "target:4.1a_e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth K=1",
+       "kind": "computation",
+       "statement": "N=4, J=17, h=278,529; energy bound 139,264 at w=17"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "Polygon.Approx.exact_expansion",
+     "statement": "(a) clipping: |x| <= 2^b, f_i above e_i below e_i+b, #I <= 2^w, b+w+2 <= m, x (l+h)-close to sum f_i: x = sum_{-l<=e_i<=h} f_i + 2^(-l) y + 2^h z, |y|,|z| <= 2^m; (b) edge expansions at e = -Lw, Hw: Mw+1 pieces meeting the bounds; (c) P small at K with approximation ((L+H)w, w), 1 <= s <= 4K, 12000Kw+w+2 <= Mw: at most 2^w + 2(Mw+1) pieces meeting the bounds with eval = sum 2^(e_i) Z_i.",
+     "hypotheses": [
+      "1 <= s <= 4K",
+      "12000Kw+w+2 <= Mw"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchFinish.lean (clip, edge_expansion, Polygon.Approx.exact_expansion); D/PatchSpec.lean (Piece.Bounds)"
+     },
+     "prerequisites": [
+      "target:5.1a",
+      "target:2.4c",
+      "target:2.4d",
+      "target:4.2",
+      "target:2.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "clipping",
+       "kind": "computation",
+       "statement": "x=5, f=4+3/4, l=h=1: y=z=2"
+      },
+      {
+       "name": "windows",
+       "kind": "characterisation",
+       "statement": "edge exponents miss ((-L+M)w, Hw)"
+      },
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "12000Kw+w+2 <= (12000K+3)w iff w >= 1"
+      }
+     ]
+    },
+    {
+     "id": "5.4a",
+     "kind": "theorem",
+     "name": "partition_mask",
+     "statement": "Masks: small rules stay small; masks of rules small at w are the rules; masked partition function is Z on fitting x and 0 elsewhere; masking a piece keeps it and its bounds (PlanarPricesInPositiveCharacteristic §2.3(f)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchFinish.lean (Keeps, mask, mask_small, mask_id, Legal, to_bdy, partition_mask, Piece.masked, Piece.Bounds.masked)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mask",
+       "kind": "computation",
+       "statement": "(5,1) masked at width 2"
+      }
+     ]
+    },
+    {
+     "id": "5.4b",
+     "kind": "theorem",
+     "name": "crossingRule_imp_patchRule",
+     "statement": "CR implies the patch rule in the dyadic reading with M = 12000K+3: for all L, H > 2M and large w, every port map on #V <= K vertices with rules small at w and s >= 1 distinct stubs as legs has at most 2^w + 2(Mw+1) <= 2^(2w) pieces meeting the bounds (K,M,L,H,w) with Z(x) = sum_j 2^(e_j) Z_(P_j)(x) at every x in (N^2)^s.",
+     "hypotheses": [
+      "CR",
+      "L, H > 2M",
+      "s >= 1",
+      "legs distinct stubs",
+      "#V <= K",
+      "rules small at w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchFinish.lean (CrossingImpliesPatch.assemblyStep); D/PatchSpec.lean (CanExpand, PatchRule, CrossingImpliesPatch); D/Flavor.lean (Working)"
+     },
+     "prerequisites": [
+      "target:5.4c",
+      "roadmap:NoPatchRuleByDiagonalization §1.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "threshold K=1",
+       "kind": "computation",
+       "statement": "M=12003, 2Mw+2 <= 2^w from w=19"
+      },
+      {
+       "name": "K=0",
+       "kind": "degenerate",
+       "statement": "vacuous"
+      },
+      {
+       "name": "s >= 1",
+       "kind": "non-example",
+       "statement": "closed partition function -1 is no sum of 2^(e_j)"
+      }
+     ]
+    },
+    {
+     "id": "5.4c",
+     "kind": "theorem",
+     "name": "crossingRule_imp_patchRule_darts",
+     "statement": "Assume CR. For every K, M = 12000K+3, all L, H in N and large w, every port map on #V <= K vertices with rules small at w and s >= 1 distinct darts as legs has at most 2^w + 2(Mw+1) <= 2^(2w) pieces meeting the bounds with Z = sum_j 2^(e_j) Z_(P_j) on (N^2)^s.",
+     "hypotheses": [
+      "CR",
+      "s >= 1",
+      "legs distinct darts"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; by the route of D/PatchFinish.lean (CrossingImpliesPatch.assemblyStep)"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:5.2c",
+      "target:5.3",
+      "target:5.4a",
+      "target:5.2a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.4d",
+     "kind": "theorem",
+     "name": "twoErrorCrossingRule_imp_patchRule",
+     "statement": "The two-error crossing rule of ArithmeticTensorPrices §5.1 implies the patch rule in the dyadic reading, with M = 12000K+3 and the count of 5.4(b).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:5.4b",
+      "roadmap:ArithmeticTensorPrices §5.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§3.2"
+   ],
+   "what": "dyadic reading and expansions; port maps, flows, area identity, boundary sums; local rules, smallness, partition functions, pieces, the patch rule (and §5.2 for the uses only)"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§3.1",
+    "§5.1"
+   ],
+   "what": "P-closeness and its calculus; square terms, terms of height C, the two-error crossing rule"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§8.1"
+   ],
+   "what": "bounds of the pieces of the patch rule; input (b) as a statement; first route step"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§2.3"
+   ],
+   "what": "polygons and their vocabulary, thinness, statements (a), (b), (c), (e), (f) whose routes are written here; §§3.1-3.2 compared in 5.4"
+  },
+  {
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "sections": [
+    "§4.4"
+   ],
+   "what": "signed digits (i)"
+  },
+  {
+   "roadmap": "AlmostPeriodicityAndBohrSets",
+   "sections": [
+    "Layer 5"
+   ],
+   "what": "addition at the end of Layer 5: size of a dissociated set (extends §5.2); §5.3 comparison"
+  },
+  {
+   "roadmap": "SymbolicMethodAndCombinatorialClasses",
+   "sections": [
+    "Layer 6"
+   ],
+   "what": "addition at the end of Layer 6: splitting of a pair crossing no member of a non-crossing set (extends §6.1)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "what": "§8.1 input (b) is 5.4(b); 5.4(d) is the implication after its route step 1"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "what": "§5.2 names this part as the route of ArithmeticTensorPricesPartII §8.1(b)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartX",
+   "what": "the failure of CR in the dyadic reading cites 1.1 and 5.4(b)"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "what": "§2.3 (a), (b), (c), (e), (f) have their complete routes in 4.2-4.4 and 5.4(a); §3.2 uses the statements listed under Uses in 5.4"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "what": "through ArithmeticTensorPricesPartII §8.1"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "dissociated-size",
+   "title": "Size of a dissociated set",
+   "neededBy": [
+    "3.1a",
+    "3.1b"
+   ],
+   "detail": "If Delta is a finite dissociated subset of a commutative group and F a finite set containing the product of every subset of Delta, then 2^#Delta <= #F; in particular a dissociated subset of a finite commutative group A has 2^#Delta <= #A. Extends §5.2 (dissociated sets of characters). Route: subsets inject into F by their products. Checks: {1,2} in Z/4 attains the bound; {1,3} not dissociated.",
+   "needs": "A counting bound 2^#Delta <= #F for a finite dissociated set whose subset products lie in a finite set F.",
+   "supplier": "AlmostPeriodicityAndBohrSets",
+   "section": "Layer 5: compact abelian groups, Chang's lemma and the quasi-polynomial Bogolyubov–Ruzsa lemma"
+  },
+  {
+   "slug": "noncrossing-split",
+   "title": "A triangle on every pair that crosses no member of a non-crossing set",
+   "neededBy": [
+    "3.2a"
+   ],
+   "detail": "Pairs (a,b), (i,j) of integers with a<b, i<j cross when a<i<b<j or i<a<j<b. If D is a set of pairwise non-crossing pairs and a+2 <= b with (a,b) crossing no member, some a<m<b has (a,m), (m,b) crossing no member; hence in a triangulation of the convex N-gon, N >= 3, every diagonal and the side (0,N-1) bounds a triangle of it. Route: m largest with m = a+1 or (a,m) in D. Extends §6.1.",
+   "needs": "The splitting of a pair that crosses no member of a non-crossing set of pairs, with its triangulation corollary.",
+   "supplier": "SymbolicMethodAndCombinatorialClasses",
+   "section": "Layer 6: Catalan families and Narayana numbers"
+  }
+ ]
+}
