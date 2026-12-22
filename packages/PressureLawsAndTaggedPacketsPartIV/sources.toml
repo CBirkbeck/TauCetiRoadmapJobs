@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PressureLawsAndTaggedPacketsPartIV"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Theorem 3.24 (p. 122); 3.4.18 (p. 200) to 3.4.34 (p. 228), with 3.4.24 (p. 209), 3.4.30 (p. 222) and 3.4.31 (p. 223); Section 3.5 (p. 231); Section 3.9 (p. 288) with 3.9.2.1 and Definition 3.141 (p. 288), 3.9.2.4 and Definition 3.144 (p. 290), Definition 3.145 (p. 291), 3.9.2.5 (p. 293), 3.9.2.6 (p. 295), 3.9.2.7 (p. 297) and 3.9.2.8 (p. 300)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T07:11:11Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, folder preprints/...-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 200 and 288). Cited by printed numbers only, never by lines of build/main.tex."
+cited_for = ["2", "3", "6", "7", "9", "10", "11"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: Flow/ (Motion, Test, TestLemmas), DeskTheory/ (Clock to Laws, Current to Rate, InverseSum, Sweep, Shadow to Bloom, Traffic), Analytic/ (PNT, Tiling, Box, Hartley, RMSVol, Shuffle, Gaussian, Alphabet, Certificate, Scan, Factor, Gauge, ExpAvg, Step), Rectangle/Probe/ and Rectangle/Local/ (Annex, Rix, Gap); lean/OAI/NumberTheory/EllipticRank/Apex/Wind/ (Sector to Fresh); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/DeskTheory/Laws.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/DeskTheory/Laws.lean"
+fetched_at = "2026-12-22T07:11:45Z"
+sha256 = "fd287163bd49b9e11cdbbad5f75924b3ec7d5a951de59f4024d9955285af8fd3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0 (repository head on 2026-12-21), Apache-2.0. Keyed by RankCircuits/DeskTheory/Laws.lean (exists_laws); DeskTheory/Bloom.lean, DeskTheory/Estate.lean, DeskTheory/Sweep.lean, Flow/Motion.lean, Rectangle/Probe/Rebate.lean, Analytic/Gaussian.lean, Analytic/Step.lean and EllipticRank/Apex/Wind/Fresh.lean were read at the same commit. Consulted as text, not built."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
