@@ -1,0 +1,427 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RepresentationTheoryOfGroupsAndAlgebrasDictionary"
+
+[[source]]
+id = "CG24"
+authors = "Roger Casals, Honghao Gao"
+title = "A Lagrangian filling for every cluster seed"
+year = 2023
+venue = "Inventiones Math. (2024)"
+doi = "10.1007/s00222-024-01268-y"
+arxiv = "2308.00043v3"
+locator_scheme = "section"
+locator = "§1 (footnote 1: quivers with potential in the sense of DWZ08); §2 (the curve quiver with potential, right-equivalence), §2.2.4 (bigon removal and the reduced part); §3.3 (rigidity)"
+url = "https://arxiv.org/abs/2308.00043v3"
+fetched_from = "https://arxiv.org/pdf/2308.00043v3"
+fetched_at = "2026-12-22T09:23:37Z"
+sha256 = "860fe0f33262f7e52df5ad21fa9103ef6ed16f367559aca7d5dc32088046cde1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3, read; published Invent. Math. 237 (2024), no. 2, 809-868; the design checks section numbers against the published version"
+cited_for = ["4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.11"]
+
+[[source]]
+id = "FR25"
+authors = "Joakim Faergeman, Sam Raskin"
+title = "Non-vanishing of geometric Whittaker coefficients for reductive groups"
+year = 2022
+venue = "J. Amer. Math. Soc. 38 (2025), no. 4"
+doi = "10.1090/jams/1051"
+arxiv = "2207.02955v1"
+locator_scheme = "section"
+locator = "§1.2.1-1.2.7 (setting; enhanced coefficient functor; cuspidal D-modules, Remark 1.2.7.1); §2.2.1 (D-modules on prestacks), §2.2.3 (ind-constructible sheaves), §2.2.4 (singular support); §2.5 (global nilpotent cone); §2.6 (tempered and anti-tempered D-modules); §2.7.1 (normalization of exp); §5.1 (Bun_N^Omega and the character psi); §5.2.1 (the primary Whittaker coefficient)"
+url = "https://arxiv.org/abs/2207.02955v1"
+fetched_from = "https://arxiv.org/pdf/2207.02955v1"
+fetched_at = "2026-12-22T09:24:03Z"
+sha256 = "9336d1df58a7d64f5d0863cc1dfd97b7f16866454ddeab6c63017793291c5604"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1, read; published J. Amer. Math. Soc. 38 (2025); numbering to be checked against the published version"
+cited_for = ["5.1", "5.3", "5.5", "5.6", "5.7", "5.10", "5.12"]
+
+[[source]]
+id = "BDT20"
+authors = "Olivier Brunat, Olivier Dudas, Jay Taylor"
+title = "Unitriangular Shape of Decomposition Matrices of Unipotent Blocks"
+year = 2019
+venue = "Ann. of Math. 192 (2020), no. 2"
+doi = "10.4007/annals.2020.192.2.7"
+arxiv = "1910.08830v3"
+locator_scheme = "section"
+locator = "§1.2 (families of Irr(W) and F-stable families, after Lusztig 1984 §4), §1.3 (the dual family F* = F ⊗ sgn); §3.1 (cocharacters and gradings), §3.4 (associated cocharacters, Lemma 3.6); §4.1 (Springer morphisms), Definition 4.2 (proximate groups); Definition 6.1 (Kawanaka datum); §6.2 with Lemma 6.5, (6.4) and Definition 6.6 (generalised Gelfand-Graev characters)"
+url = "https://arxiv.org/abs/1910.08830v3"
+fetched_from = "https://arxiv.org/pdf/1910.08830v3"
+fetched_at = "2026-12-22T09:24:24Z"
+sha256 = "82b874a407390267d8fb3a84a17dfa7b0c409672fc9ef99b81e0026ebcc33c23"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3, read; published Ann. of Math. 192 (2020); numbering to be checked against the published version"
+cited_for = ["1.5", "1.6", "1.11", "1.12"]
+
+[[source]]
+id = "LNY24"
+authors = "Penghui Li, David Nadler, Zhiwei Yun"
+title = "Functions on the commuting stack via Langlands duality"
+year = 2023
+venue = "Ann. of Math. 200 (2024), no. 2"
+doi = "10.4007/annals.2024.200.2.5"
+arxiv = "2301.02618v3"
+locator_scheme = "section"
+locator = "§1.3.2-1.3.3 (parabolic induction as the transition functors between character-sheaf categories of Levi quotients); §1.6.3 (sheaves on complex algebraic stacks and singular support); §2.7.8 (horocycle correspondence)"
+url = "https://arxiv.org/abs/2301.02618v3"
+fetched_from = "https://arxiv.org/pdf/2301.02618v3"
+fetched_at = "2026-12-22T09:24:54Z"
+sha256 = "71606746011d0d2ba7efd7bb81d1006e3c71e9a8ac51034bcc396c0185e0661d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3, read; published Ann. of Math. 200 (2024)"
+cited_for = ["1.10"]
+
+[[source]]
+id = "Spa25"
+authors = "Britta Späth"
+title = "Extensions of characters in type D and the inductive McKay condition, II"
+year = 2023
+venue = "Invent. Math. 242 (2025), no. 1"
+doi = "10.1007/s00222-025-01354-9"
+arxiv = "2304.07373v2"
+locator_scheme = "section"
+locator = "§2.4 (adjoint groups as dual groups); §2.6 (rational and geometric Lusztig series, (2.6)-(2.9)); Theorem B and §3.3 (Out(G)-equivariant Jordan decomposition of characters)"
+url = "https://arxiv.org/abs/2304.07373v2"
+fetched_from = "https://arxiv.org/pdf/2304.07373v2"
+fetched_at = "2026-12-22T09:25:10Z"
+sha256 = "233fdf268de0fb95f6292e30bd345d61ba0bd8271ce46c5c27726f9ecc533f9d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read; published Invent. Math. 242 (2025)"
+cited_for = ["1.7", "1.8", "1.9"]
+
+[[source]]
+id = "CS26"
+authors = "Marc Cabanes, Britta Späth"
+title = "The McKay Conjecture on character degrees"
+year = 2024
+venue = "Ann. of Math. 203 (2026), no. 3"
+doi = "10.4007/annals.2026.203.3.5"
+arxiv = "2410.20392v2"
+locator_scheme = "section"
+locator = "§2.B: Definition 2.5 (centrally isomorphic character triples, the relation ≥_c), Lemma 2.6, Definition 2.7 (the inductive McKay condition)"
+url = "https://arxiv.org/abs/2410.20392v2"
+fetched_from = "https://arxiv.org/pdf/2410.20392v2"
+fetched_at = "2026-12-22T09:23:50Z"
+sha256 = "9f95e88fb175cf3e82d2ab9e7cfa167cddb154ec8388d103f1a5c34e2543754e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read; published Ann. of Math. 203 (2026)"
+cited_for = ["2.1", "2.4", "2.5"]
+
+[[source]]
+id = "Ruh25"
+authors = "Lucas Ruhstorfer"
+title = "The Alperin-McKay conjecture for the prime 2"
+year = 2022
+venue = "Ann. of Math. 201 (2025), no. 2 (published as: The Alperin-McKay and Brauer's height zero conjecture for the prime 2)"
+doi = "10.4007/annals.2025.201.2.2"
+arxiv = "2204.06373v1"
+locator_scheme = "section"
+locator = "§9.1: Definition 9.1 (AM-good blocks, strong iAM-bijections) and Remark 9.2"
+url = "https://arxiv.org/abs/2204.06373v1"
+fetched_from = "https://arxiv.org/pdf/2204.06373v1"
+fetched_at = "2026-12-22T09:24:14Z"
+sha256 = "7671f4b36fe0b1908ec620ae1ff5f3006573b7142a0e7db1112e3fe45d70246a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1, read (its title lacks the words on Brauer's height zero conjecture that the Annals title has); the design checks the definition number against the published version"
+cited_for = ["2.6"]
+
+[[source]]
+id = "BAL24"
+authors = "Pablo Boixeda Alvarez, Ivan Losev"
+title = "Affine Springer Fibers, Procesi bundles, and Cherednik algebras"
+year = 2021
+venue = "Duke Math. J. 173 (2024), no. 5"
+doi = "10.1215/00127094-2023-0027"
+arxiv = "2104.09543v1"
+locator_scheme = "section"
+locator = "§2.3 (the rational Cherednik algebra H_{hbar,c} over C[hbar], with the roles of h and h* exchanged relative to EG02)"
+url = "https://arxiv.org/abs/2104.09543v1"
+fetched_from = "https://arxiv.org/pdf/2104.09543v1"
+fetched_at = "2026-12-22T09:24:39Z"
+sha256 = "b6b1ad81784e4309b2e7669ae6a6906e7684780b97e9bbc0916c0d6efd9f035d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1, read; published Duke Math. J. 173 (2024)"
+cited_for = ["3.2"]
+
+[[source]]
+id = "BW25"
+authors = "Gavin Brown, Michael Wemyss"
+title = "Local Normal Forms of Noncommutative Functions"
+year = 2021
+venue = "Forum Math. Pi 13 (2025)"
+doi = "10.1017/fmp.2025.2"
+arxiv = "2111.05900v4"
+locator_scheme = "section"
+locator = "§1.8 (conventions: over C); §2.1, Definition 2.5 (closure), Notation 2.6 and Definition 2.7 (cyclic equivalence); §3, Definition 3.1 (Jacobi algebra); §4.1: Lemma 4.1 (abelianisation), Definition 4.3 and Remark 4.4 (corank), Theorem 4.5 (splitting lemma for the d-loop quiver)"
+url = "https://arxiv.org/abs/2111.05900v4"
+fetched_from = "https://arxiv.org/pdf/2111.05900v4"
+fetched_at = "2026-12-22T09:24:57Z"
+sha256 = "87e86751b7e8fbe77f359d470bdfab024435a5649460c54aa2a479c9778cb351"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4, read; published Forum Math. Pi 13 (2025)"
+cited_for = ["4.1", "4.2", "4.4", "4.8", "4.12"]
+
+[[source]]
+id = "RY24"
+authors = "David Yang, Sam Raskin"
+title = "Affine Beilinson-Bernstein localization at the critical level"
+year = 2022
+venue = "Ann. of Math. 200 (2024), no. 2"
+doi = "10.4007/annals.2024.200.2.2"
+arxiv = "2203.13885v1"
+locator_scheme = "section"
+locator = "§1.3 (conventions: DG categories, D-modules on infinite-dimensional spaces, strong group actions and the convolution functor D(G/K) ⊗ C^K -> C)"
+url = "https://arxiv.org/abs/2203.13885v1"
+fetched_from = "https://arxiv.org/pdf/2203.13885v1"
+fetched_at = "2026-12-22T09:25:09Z"
+sha256 = "1ece14d52f9473dec3b386304fac1660249047606c1a086bc044a3788440cbd7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1, read; published Ann. of Math. 200 (2024)"
+cited_for = ["5.1", "5.2"]
+
+[[source]]
+id = "DWZ08"
+authors = "Harm Derksen, Jerzy Weyman, Andrei Zelevinsky"
+title = "Quivers with potentials and their representations I: Mutations"
+year = 2007
+venue = "Selecta Math. (N.S.) 14 (2008)"
+arxiv = "0704.0649v4"
+locator_scheme = "section"
+locator = "§2: Definitions 2.1-2.2 (path algebra, complete path algebra), Definition 2.5; §3: Definition 3.1 (potentials, cyclic derivative (3.1), Jacobian ideal and algebra), Definition 3.2 (cyclic equivalence), Proposition 3.3, Definition 3.4 (trace space), Proposition 3.5; §4: Definition 4.1 (QP; condition (4.1) excludes loops), Definition 4.2 (right-equivalence, direct sums), Definition 4.3 and Proposition 4.4 (trivial QPs), (4.4) (reduced QPs), Theorem 4.6 (splitting theorem), Definitions 4.13-4.14 (reduced part, 2-acyclic); §5: (5.1)-(5.9) (premutation), Theorem 5.2, Corollary 5.4, Definition 5.5 (mutation); Definitions 6.7 and 6.10 (deformation space, rigid); Definition 7.2 (nondegenerate); (8.1), Examples 8.4-8.5"
+url = "https://arxiv.org/abs/0704.0649v4"
+fetched_from = "https://arxiv.org/pdf/0704.0649v4"
+fetched_at = "2026-12-22T09:23:47Z"
+sha256 = "63ae60dae03c6cbcf799dd59862b15797cdc60d7eeda3d8b5277d78f9c109c97"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4, read; published Selecta Math. 14 (2008); the design checks numbering against the published version"
+cited_for = ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "4.10", "4.11"]
+
+[[source]]
+id = "EG02"
+authors = "Pavel Etingof, Victor Ginzburg"
+title = "Symplectic reflection algebras, Calogero-Moser space, and deformed Harish-Chandra homomorphism"
+year = 2000
+venue = "Invent. Math. 147 (2002)"
+arxiv = "math/0011114v6"
+locator_scheme = "section"
+locator = "§1: Definition 1.2 (symplectic reflections), the paragraph before (1.15) (complex reflection groups acting on h ⊕ h*), (1.15) (rational Cherednik algebra of a Weyl group); §4 (rational Cherednik algebra of a real reflection group, the normalization of alpha_s and alpha_s^vee)"
+url = "https://arxiv.org/abs/math/0011114v6"
+fetched_from = "https://arxiv.org/pdf/math/0011114v6"
+fetched_at = "2026-12-22T09:24:13Z"
+sha256 = "ed416a8b8d8979fab9794d5bf43972002cd2d4179a0bee36621bae9ffb4675c7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v6, read; published Invent. Math. 147 (2002)"
+cited_for = ["3.1", "3.2"]
+
+[[source]]
+id = "AGKRRV"
+authors = "D. Arinkin, D. Gaitsgory, D. Kazhdan, S. Raskin, N. Rozenblyum, Y. Varshavsky"
+title = "The stack of local systems with restricted variation and geometric Langlands theory with nilpotent singular support"
+year = 2020
+arxiv = "2010.01906v2"
+locator_scheme = "section"
+locator = "§1.2-1.4 (lisse sheaves, QLisse, the prestack LocSys^restr_G as a functor, §1.4.2, Main Theorem 1.4.5 cited); §4.1 (relation to the de Rham LocSys); §8 and §9.8 (spectral decomposition; de Rham and Betti spectral actions); §14.1 (Shv_Nilp(Bun_G)); §F.2.5 and §H.1.2 (Verdier duality, singular support on stacks, as cited by FR25)"
+url = "https://arxiv.org/abs/2010.01906v2"
+fetched_from = "https://arxiv.org/pdf/2010.01906v2"
+fetched_at = "2026-12-22T09:24:58Z"
+sha256 = "4910555c0e2b6ba1bd2d8ef6107019e48f9b28b2c8af0bd872d971476c1837fe"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read"
+cited_for = ["5.6", "5.7", "5.8", "5.9"]
+
+[[source]]
+id = "AG15"
+authors = "Dima Arinkin, Dennis Gaitsgory"
+title = "Singular support of coherent sheaves, and the geometric Langlands conjecture"
+year = 2012
+venue = "Selecta Math. (N.S.) 21 (2015)"
+arxiv = "1201.6343v4"
+locator_scheme = "section"
+locator = "§2 (quasi-smooth DG schemes, the scheme of singularities); §4.1 (singular support of ind-coherent sheaves); §8 (singular support on stacks); §10 (LocSys_G); §11.1 (global nilpotent cone); §12.2 (the spherical Hecke category), §12.7-12.8 (action on D-mod(Bun_G), singular support via the Hecke action); §13.1 (Eisenstein series)"
+url = "https://arxiv.org/abs/1201.6343v4"
+fetched_from = "https://arxiv.org/pdf/1201.6343v4"
+fetched_at = "2026-12-22T09:25:24Z"
+sha256 = "f8d2473ac52e40b32cf241af2da731ce39f497f9e9af18f061b1df32a8d031de"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4, read; published Selecta Math. 21 (2015)"
+cited_for = ["5.3", "5.4", "5.6", "5.9", "5.11", "5.12"]
+
+[[source]]
+id = "Ber21"
+authors = "Dario Beraldo"
+title = "Tempered D-modules and Borel-Moore homology vanishing"
+year = 2019
+venue = "Invent. Math. 225 (2021)"
+doi = "10.1007/s00222-021-01036-2"
+arxiv = "1904.10903v4"
+locator_scheme = "section"
+locator = "§1.3 (tempered objects), §1.4 (the tempered unit of the spherical category); §2.3 (ind-coherent sheaves and singular support), §2.5 (strong group actions on DG categories), §2.6 (shearing); §3 (the tempered unit)"
+url = "https://arxiv.org/abs/1904.10903v4"
+fetched_from = "https://arxiv.org/pdf/1904.10903v4"
+fetched_at = "2026-12-22T09:25:34Z"
+sha256 = "451e94abba564bd2f55578123d0337cb87b7a51e2e64b7c0238eb88f23b1ebf9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4, read; published Invent. Math. 225 (2021)"
+cited_for = ["5.11", "5.12"]
+
+[[source]]
+id = "DG16"
+authors = "V. Drinfeld, D. Gaitsgory"
+title = "Geometric constant term functor(s)"
+year = 2013
+arxiv = "1311.2071v4"
+locator_scheme = "section"
+locator = "§0.2 (the functors Eis_* and Eis_!), §0.6 (D-modules on stacks), §1.1-1.2 (Eis_! and CT_!), Theorem 0.3.4 cited"
+url = "https://arxiv.org/abs/1311.2071v4"
+fetched_from = "https://arxiv.org/pdf/1311.2071v4"
+fetched_at = "2026-12-22T09:23:48Z"
+sha256 = "343130a7c971566d46046201d93fdd442dfdc72a82ffb7f86ef21f6822fa7c24"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4, read"
+cited_for = ["5.4", "5.5"]
+
+[[source]]
+id = "Bei16"
+authors = "Alexander Beilinson"
+title = "Constructible sheaves are holonomic"
+year = 2015
+venue = "Selecta Math. (N.S.) 22 (2016)"
+arxiv = "1505.06768v8"
+locator_scheme = "section"
+locator = "§1.2-1.3 (micro-support on a closed conical subset, the singular support SS(F) and its existence, Theorem in §1.3 cited)"
+url = "https://arxiv.org/abs/1505.06768v8"
+fetched_from = "https://arxiv.org/pdf/1505.06768v8"
+fetched_at = "2026-12-22T09:24:07Z"
+sha256 = "ae8644dc0ca2571b274df9e55ce4d47365c0e109270029523ae623f6eff934b7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v8, read; published Selecta Math. 22 (2016)"
+cited_for = ["5.6"]
+
+[[source]]
+id = "GLC1"
+authors = "Dennis Gaitsgory, Sam Raskin"
+title = "Proof of the geometric Langlands conjecture I: construction of the functor"
+year = 2024
+arxiv = "2405.03599v3"
+locator_scheme = "section"
+locator = "§1.1 (the automorphic category), §1.2 (the spectral action), §1.3-1.4 (vacuum Poincaré sheaf, coarse functor), §1.5 (the case G = T); §3.1 (the category with nilpotent singular support, Betti); §5.2 (full vs tempered)"
+url = "https://arxiv.org/abs/2405.03599v3"
+fetched_from = "https://arxiv.org/pdf/2405.03599v3"
+fetched_at = "2026-12-22T09:24:29Z"
+sha256 = "a9a1bc11ad0b2749e7cb33d4e2faa2a86b8b511ebd36fd4f005e9e758834e7a0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3, read"
+cited_for = ["5.9", "5.10", "5.12"]
+
+[[source]]
+id = "Gec17"
+authors = "Meinolf Geck"
+title = "A first guide to the character theory of finite groups of Lie type"
+year = 2017
+arxiv = "1705.05083v4"
+locator_scheme = "section"
+locator = "§3.3 (degree polynomials D_rho and the invariant a_rho), §3.4; §4 opening paragraph (unipotent characters: <R_w^1, rho> ≠ 0 for some w); Theorem 5.10 (Jordan decomposition, connected centre)"
+url = "https://arxiv.org/abs/1705.05083v4"
+fetched_from = "https://arxiv.org/pdf/1705.05083v4"
+fetched_at = "2026-12-22T09:25:27Z"
+sha256 = "1146d28e0526feeee7e0f033c299b21204cd74413ff5738d266f775e1f8f0743"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4, read"
+cited_for = ["1.2", "1.3", "1.8", "1.9"]
+
+[[source]]
+id = "Lus03"
+authors = "G. Lusztig"
+title = "Hecke algebras with unequal parameters"
+year = 2002
+venue = "CRM Monograph Series 18, Amer. Math. Soc., 2003 (revised 2014)"
+arxiv = "math/0208154v2"
+locator_scheme = "section"
+locator = "§19.1-19.2 (symmetrizing trace, dual bases, Schur elements f_E, Proposition 19.2); §20 (finite W with a weight function L): Proposition 20.6 and Corollary 20.7 (the integer a_E and the lowest term of f_E), Proposition 20.14 (restriction to standard parabolic subgroups and a-values), Lemma 20.18 (a) (a_sgn = L(w_0))"
+url = "https://arxiv.org/abs/math/0208154v2"
+fetched_from = "https://arxiv.org/pdf/math/0208154v2"
+fetched_at = "2026-12-22T09:26:12Z"
+sha256 = "6329366ceac9317cb3883c4cc8a807ff1e974fb96135e2bb5653677f1702fc1e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2 (2014 revision), read; the design cites this revised numbering"
+cited_for = ["1.1", "1.2", "1.3", "1.4"]
+
+[[source]]
+id = "Lus14"
+authors = "G. Lusztig"
+title = "Families and Springer's correspondence"
+year = 2012
+venue = "Pacific J. Math. 267 (2014), no. 2"
+arxiv = "1201.5593v3"
+locator_scheme = "section"
+locator = "Introduction (families of Irr W as in Lusztig 1984 §4.2; a_E, b_E as in Lusztig 1984 §4.1; special representations)"
+url = "https://arxiv.org/abs/1201.5593v3"
+fetched_from = "https://arxiv.org/pdf/1201.5593v3"
+fetched_at = "2026-12-22T09:26:47Z"
+sha256 = "5148f47319f96dac7e5fc784a48639b37e91beb6277ef2834eb8d51e533d2912"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3, read; used as the open witness of the locators of Lusztig 1984 (Annals of Math. Studies 107), which was not read"
+cited_for = ["1.3", "1.5"]
+
+[[source]]
+id = "Ruh22"
+authors = "Lucas Ruhstorfer"
+title = "Jordan Decomposition for the Alperin-McKay Conjecture"
+year = 2020
+venue = "Adv. Math. 394 (2022), 108031"
+arxiv = "2010.04499v2"
+locator_scheme = "section"
+locator = "§1: Definition 1.1 (the relation ≥ on character triples), Definition 1.2 (≥_c), Theorem 1.3 and Lemmas 1.4-1.5 (cited), Definition 1.6 (≥_b), Definitions 1.8-1.9 (iAM-bijections, strong iAM-bijections)"
+url = "https://arxiv.org/abs/2010.04499v2"
+fetched_from = "https://arxiv.org/pdf/2010.04499v2"
+fetched_at = "2026-12-22T09:28:03Z"
+sha256 = "dd5c124990cf4700c0deabb45753c30d830ea273c4e8ff3e50ac97f096ed5d8c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read; published Adv. Math. 394 (2022)"
+cited_for = ["2.1", "2.2", "2.6"]
