@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RegularCellComplexes~7",
+  "head": "6ee6ae488097d9f3ae0c10e5d23f0711067676d4",
+  "pr": 7635,
+  "folder": "RegularCellComplexes",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 45 changed lines since 958401a; checked the renumbered Dorn-Douglas citations against arXiv v1 at the corresponding items (the book version's numbers could not be read and are listed as not verifiable), the new two-element-chain sentence by computation, the unchanged Lean signatures, the PR title and description, and GeometricTopology 11.1b on main for overlap; seeded sample checked in the changed sections 2.1 and 2.2; gate passed every check including the targeted build and supplier gaps, dependency and section checks rerun with 0 problems, direct Lean elaboration with sorry warnings only.",
+  "text": "3aa3a9fd7bee1f37",
+  "supplier_gaps": "add"
+ }
+}
