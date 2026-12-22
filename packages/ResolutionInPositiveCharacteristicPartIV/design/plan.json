@@ -1,0 +1,1375 @@
+{
+ "roadmap": "ResolutionInPositiveCharacteristicPartIV",
+ "title": "Resolution in positive characteristic, part IV",
+ "parent": "ResolutionInPositiveCharacteristic",
+ "summary": "Normed algebra of the route to the named input of ResolutionInPositiveCharacteristicPartIII: unitriangular frames over ultrametric normed rings with norm and reduction; bounded series and motions; p-bases with distortion (residue p-bases, small distortion, dense subrings, perturbation, contractive radius); anisotropic additive presentations and splitting of characters of retract subgroups; frame actions, wound reduction, unipotent descent, norm gap and integral ratios; potent arcs, metric ultrapowers and diagonal data; defect fields, their comparison with inseparable defect and the strict bound; Plücker data, monomial grids and Cartier data; the named statements DE_p (no defect field in a complete algebraically closed field) and PA_p (potent arcs on fields with inseparable defect), never asserted.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Unitriangular frames over normed rings",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "framesOver",
+     "statement": "For a commutative ring R, a subring S and n >= 0, the frames over S are the image of U_n(S) in U_n(R) (Tau Ceti upperUnitriangularGroup): the frames whose entries above the diagonal lie in S. U_n(f) acts entrywise, U_n(id) = id, U_n(f o f') = U_n(f) o U_n(f'), a frame is its family of entries above the diagonal, and U_n(f)(g) f(v) = f(g v) for column vectors.",
+     "hypotheses": [
+      "R commutative ring, S a subring, n >= 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/LinearAlgebra/Unitriangular/Basic.lean (Unitriangular, map, actVec); lean/OAI/LinearAlgebra/Unitriangular/Character.lean (framesOver, mem_framesOver)"
+     },
+     "prerequisites": [
+      "roadmap:ProfiniteCohomologyPartII §1.1",
+      "roadmap:ProfiniteCohomologyPartII §1.3",
+      "tauceti:TauCeti.upperUnitriangularGroup",
+      "tauceti:TauCeti.UpperUnitriangularGroup.map",
+      "tauceti:TauCeti.UpperUnitriangularGroup.map_apply",
+      "tauceti:TauCeti.upperUnitriangularGroupEquivFun"
+     ],
+     "api": [
+      {
+       "name": "mem_framesOver",
+       "role": "characterisation",
+       "statement": "g is a frame over S iff all its entries above the diagonal lie in S"
+      }
+     ],
+     "tests": [
+      {
+       "name": "commutator",
+       "kind": "computation",
+       "statement": "In U_3, e01(a) e12(b) has corner ab, e12(b) e01(a) has corner 0, and their ratio is e02(ab)."
+      },
+      {
+       "name": "small n",
+       "kind": "degenerate",
+       "statement": "U_0 and U_1 are trivial; g -> g01 is an isomorphism U_2(R) = (R, +)."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "Frame.norm",
+     "statement": "For a normed commutative ring R with ||1|| <= 1 and g in U_n(R), ||g|| = least r >= 1 with ||g_ij|| <= r^(j-i) for i < j = max(1, max_(i<j) ||g_ij||^(1/(j-i))). (a) ||g|| >= 1, ||1|| = 1; (b) ||U_n(f) g|| <= ||g|| for contractive f, equality for isometric f; (c) ||g|| <= 1 iff g integral; (d) for ultrametric R: ||gh|| <= max(||g||, ||h||), ||g^-1|| = ||g||, ||x/z|| <= max(||x/y||, ||y/z||), ||x/z|| = ||y/z|| when ||x/y|| <= 1; balls {||g|| <= r}, r >= 1, are subgroups and log||g/h|| is a right-invariant ultrametric pseudodistance.",
+     "hypotheses": [
+      "R normed commutative ring with ||1|| <= 1",
+      "(d): R ultrametric"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/LinearAlgebra/Unitriangular/Norm.lean (norm_le_iff_upper, one_le_norm, norm_one, norm_map_le, norm_map, norm_le_one_iff, norm_mul_le_max, norm_inv, norm_div_trans, norm_div_eq_of_le_one)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:IsUltrametricDist"
+     ],
+     "api": [
+      {
+       "name": "norm_le_iff",
+       "role": "characterisation",
+       "statement": "||g|| <= r iff 1 <= r and ||g_ij|| <= r^(j-i) for all i < j"
+      },
+      {
+       "name": "norm_mul_le_max",
+       "role": "ultrametric product bound",
+       "statement": "||gh|| <= max(||g||, ||h||) for ultrametric R"
+      }
+     ],
+     "tests": [
+      {
+       "name": "value",
+       "kind": "computation",
+       "statement": "Over Q_p, g in U_3 with g01 = 1/p, g12 = 1, g02 = p^-3 has ||g|| = p^(3/2)."
+      },
+      {
+       "name": "root needed",
+       "kind": "non-example",
+       "statement": "e01(1/p) e12(1/p) has corner p^-2 and frame norm p = max of factors; the largest entry norm gives p^2, no product bound."
+      },
+      {
+       "name": "ultrametric needed",
+       "kind": "non-example",
+       "statement": "Over R (reals), e01(1) has norm 1 and its square e01(2) has norm 2."
+      },
+      {
+       "name": "n <= 1",
+       "kind": "degenerate",
+       "statement": "Every frame is 1 and has norm 1."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "construction",
+     "name": "Frame.reduction",
+     "statement": "For an ultrametric normed commutative ring R with ||1|| <= 1, the reduction g-bar in U_n(kappa_R) has entries the residues of the integral entries of g and 0 for entries of norm > 1; g is congruent to one if ||g_ij|| < 1 for i < j. On integral frames the reduction is multiplicative, (g^-1)-bar = g-bar^-1, onto U_n(kappa_R), g-bar = 1 iff g congruent to one, g-bar = h-bar iff g/h congruent to one; congruent-to-one frames form a normal subgroup of the integral frames; compatible with contractive maps; (g v)-bar = g-bar v-bar for integral g and v.",
+     "hypotheses": [
+      "R ultrametric normed commutative ring with ||1|| <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/LinearAlgebra/Unitriangular/Congruence.lean (CongruentOne, reduction, reduction_mul, reduction_inv, exists_reduction, reduction_map, reduction_eq_one, residue_actVec)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "tauceti:Subring.unitClosedBall",
+      "tauceti:TauCeti.unitBallIdeal",
+      "tauceti:TauCeti.UpperUnitriangularGroup.map"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not multiplicative off integral frames",
+       "kind": "non-example",
+       "statement": "Over Q_p, g = e01(1/p), h = e01(1 - 1/p) have g-bar = h-bar = 1 but gh = e01(1) reduces to e01(1)."
+      },
+      {
+       "name": "kernel",
+       "kind": "computation",
+       "statement": "e01(p) is congruent to one and reduces to 1; e01(1) does not."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Bounded series and motions",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "construction",
+     "name": "BoundedSeries.red",
+     "statement": "For an ultrametric normed commutative ring R with ||1|| <= 1, B(R) = Tau Ceti PowerSeries.HasGaussNorm.subring R 1 with sup norm; C : R -> B(R) isometric, constant term contractive; polynomial series are Tate and Tate series (Mathlib PowerSeries.IsRestricted) form a closed subring. For ||f|| <= 1, red(f) in kappa_R[[T]] is the coefficientwise residue. (a) red is additive and multiplicative on the unit ball, red(C a) = a-bar, constant terms correspond, red is onto, natural in contractive maps; (b) for ||f|| <= 1, red(f) = 0 iff every coefficient has norm < 1, iff ||f|| < 1 for Tate f; reductions of Tate series are polynomials; (c) coefficientwise reduction of integral frames over B(R) is multiplicative and compatible with inverses.",
+     "hypotheses": [
+      "R ultrametric normed commutative ring with ||1|| <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/Analysis/Nonarchimedean/BoundedSeries/{Basic, TateSubring, CoefficientReduction}.lean (BoundedSeries, C, constantCoeff, IsPolynomial, tateSubring, IsTate, reduceCoeff, reduceCoeff_mul, reduceCoeff_eq_zero, IsTate.reduceCoeff_eq_zero, IsTate.reduceCoeff, exists_reduceCoeff, reduceCoeff_map); lean/OAI/LinearAlgebra/Unitriangular/CoefficientReduction.lean (reduceCoeff_mul)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:RestrictedPowerSeries §0.1",
+      "roadmap:RestrictedPowerSeries §1.1",
+      "roadmap:RestrictedPowerSeries §3.3",
+      "roadmap:RestrictedPowerSeries §7.1",
+      "tauceti:PowerSeries.HasGaussNorm.subring",
+      "tauceti:TauCeti.PowerSeries.HasGaussNorm.norm_le_iff",
+      "tauceti:TauCeti.PowerSeries.HasGaussNorm.isometry_inclusion_isRestrictedSubring",
+      "mathlib:PowerSeries.IsRestricted"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bounded not Tate",
+       "kind": "non-example",
+       "statement": "sum T^m has norm 1, is not Tate (TauCeti.PowerSeries.not_isRestricted_mk_one), and reduces to a non-polynomial."
+      },
+      {
+       "name": "norm one reducing to zero",
+       "kind": "non-example",
+       "statement": "Over a field with all radii, f = sum a_m T^m with ||a_m|| = 1 - 1/(m+2) has ||f|| = 1 and red(f) = 0."
+      },
+      {
+       "name": "integrality needed",
+       "kind": "non-example",
+       "statement": "C(1/p) C(p) = 1 over Q_p; extending red by 0 off the unit ball gives 0 * 0 != 1."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "Motion",
+     "statement": "For a subfield D of Z and an ultrametric normed field M containing D, a motion of D in M is a contractive ring map sigma : D -> B(M) with constant term the inclusion; Tate on a set if Tate valued there; distance from the constants dist(sigma, C) <= 1. A motion of D in D has trivial reduction if red(sigma(x)) is the constant x-bar for integral x. dist(sigma, C) < 1 implies trivial reduction.",
+     "hypotheses": [
+      "D a subfield of Z, M an ultrametric normed field containing D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/Analysis/Nonarchimedean/ContractiveHom.lean (ContractiveHom); lean/OAI/Analysis/Nonarchimedean/ContractiveHom/Metric.lean (dist_le_iff, dist_le_one)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:JetSchemesAndArcSpaces §0.2"
+     ],
+     "api": [
+      {
+       "name": "constant motion",
+       "role": "example",
+       "statement": "C is a motion at distance 0 with trivial reduction"
+      },
+      {
+       "name": "composition",
+       "role": "functoriality",
+       "statement": "composition with a contractive ring map M -> M' over D is a motion with no larger distance"
+      }
+     ],
+     "tests": [
+      {
+       "name": "converse fails",
+       "kind": "non-example",
+       "statement": "f -> f(t + tT) on F_p((t)) is a motion at distance 1 with trivial reduction."
+      },
+      {
+       "name": "nontrivial reduction",
+       "kind": "computation",
+       "statement": "f -> f(s + T, t) on F_p(s)((t)) has red(sigma(s)) = s + T and distance 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "p-bases of normed fields of characteristic p",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "distortion",
+     "statement": "For a normed field F of characteristic p and a finite family x, x has distortion <= a if ||c_e^p x^e|| <= a ||sum c_e'^p x^e'|| for all coefficient families and exponents e; the distortion is the least such a (attained) or infinity. An orthonormal p-basis is a finite p-basis of norm-one elements with distortion 1. (a) distortion >= 1; for p-bases it is MUNR 6.5's; distortion 1 p-basis = valuation p-basis. (b) nonzero members and finite distortion imply p-independent. (c) F complete: finite p-independent families have finite distortion. (d) reindexing invariant; subfamilies have no larger distortion.",
+     "hypotheses": [
+      "F normed field of characteristic p",
+      "(c): F complete"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/RingTheory/Frobenius/MonomialBound.lean (PMonomialBound); lean/OAI/RingTheory/Frobenius/OrthonormalBasis.lean (IsOrthonormalPBasis); lean/OAI/RingTheory/Frobenius/PBasis.lean (pSum, IsPIndependent); lean/OAI/RingTheory/Frobenius/Completion.lean (IsPIndependent.exists_pMonomialBound)"
+     },
+     "prerequisites": [
+      "roadmap:DerivedDeRhamCohomology §0.23",
+      "roadmap:MetricUltraproductsOfNormedRings §6.5",
+      "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.0.48",
+      "tauceti:TauCeti.IsPIndependent",
+      "tauceti:TauCeti.IsPBasis",
+      "tauceti:TauCeti.pMonomial",
+      "mathlib:LinearMap.continuous_of_finiteDimensional",
+      "mathlib:frobenius"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "family (0)",
+       "kind": "non-example",
+       "statement": "(0) has distortion 1 and is not p-independent."
+      },
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "In F_p((t)), (t) has distortion 1 (distinct cosets 2^-e 2^(pZ)); (1+t) has distortion >= 2 (p-sum 1 - (1+t) = -t)."
+      },
+      {
+       "name": "completeness",
+       "kind": "non-example",
+       "statement": "MUNR 6.5 Checks: (t, s) in F_p(t, s) has infinite distortion."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "residuePBasis_orthonormal",
+     "statement": "(a) Units of an ultrametric normed field F of characteristic p with p-independent residues satisfy ||sum c_e^p u^e|| = max ||c_e||^p: p-independent of distortion 1; p-rank(kappa_F) <= p-rank(F). (b) If F is spherically complete with all radii, finitely many units whose residues form a p-basis of kappa_F form an orthonormal p-basis, and p-rank(kappa_F) = p-rank(F) in N u {inf}.",
+     "hypotheses": [
+      "F normed field of characteristic p",
+      "(b): F spherically complete with all radii"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/RingTheory/Frobenius/ResidueBasis.lean (exists_best_pSum, isOrthonormalPBasis_spherical, pRank_residue_eq, exists_isOrthonormalPBasis_spherical)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "gap:distortion-of-finite-families",
+      "roadmap:MetricUltraproductsOfNormedRings §5.4",
+      "tauceti:TauCeti.SphericallyCompleteSpace",
+      "tauceti:Submodule.exists_infDist_eq_dist_of_sphericallyComplete",
+      "tauceti:TauCeti.IsPBasis",
+      "tauceti:TauCeti.exists_isPBasis_of_isPIndependent"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "all radii needed",
+       "kind": "non-example",
+       "statement": "F_p((t)) is spherically complete with p-rank 1 and residue field F_p of p-rank 0."
+      },
+      {
+       "name": "instance",
+       "kind": "computation",
+       "statement": "In the Hahn field F_p(s)((t^R)), (s) is an orthonormal p-basis."
+      },
+      {
+       "name": "sufficient only",
+       "kind": "non-example",
+       "statement": "(t) is a p-basis of F_p((t)) of distortion 1 not made of units."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "exists_pBasis_distortion_le",
+     "statement": "If F is complete of finite p-rank n, a p-independent family of distortion <= b extends, for every a > b, to a p-basis of distortion <= a with new members in any prescribed dense subset; in particular F has p-bases of distortion <= a for every a > 1.",
+     "hypotheses": [
+      "F complete ultrametric normed field of characteristic p of finite p-rank n",
+      "a > b",
+      "S dense in F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/RingTheory/Frobenius/AlmostOrthogonal.lean (PMonomialBound.adjoin_eigenvector, PMonomialBound.extend, PMonomialBound.extend_mem, exists_isPBasis_pMonomialBound_mem)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "gap:distortion-of-finite-families",
+      "mathlib:Derivation",
+      "mathlib:LinearMap.continuous_of_finiteDimensional"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dense subset",
+       "kind": "computation",
+       "statement": "(t + t^2) in F_p(t) has distortion 1 in F_p((t)); (1 + t) has distortion >= 2."
+      },
+      {
+       "name": "completeness needed",
+       "kind": "non-example",
+       "statement": "F_p(t, s) has p-rank 2 and no p-basis of finite distortion: the bound would pass to F_p((t)), of p-rank 1."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "exists_orthonormalPBasis_mem",
+     "statement": "Let R be a subring with all radii whose fraction field is dense in F. (a) If F has a p-basis of length n and kappa_F has n p-independent elements, F has an orthonormal p-basis of length n in R. (b) If F has finite p-rank, kappa_F has a finite p-basis of residues of norm-one elements of R; in particular a residue p-basis of the closure of the field generated by k (all radii) and s lifts into the ring generated by k and s.",
+     "hypotheses": [
+      "F ultrametric normed field of characteristic p",
+      "R subring with all radii and dense fraction field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/RingTheory/Frobenius/ResidueBasis.lean (exists_norm_one_denominator, residue_generates, exists_residue_pBasis_in_subring, exists_residue_pBasis_in_closure, exists_isOrthonormalPBasis_dense)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "gap:distortion-of-finite-families",
+      "tauceti:TauCeti.exists_isPIndependent_subset_adjoin_eq",
+      "tauceti:TauCeti.IsPBasis.finrank_fieldRange_frobenius"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "residue hypothesis necessary",
+       "kind": "characterisation",
+       "statement": "Residues of an orthonormal p-basis are p-independent."
+      },
+      {
+       "name": "n = 0",
+       "kind": "degenerate",
+       "statement": "A perfect F has the empty orthonormal p-basis."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "perturbation",
+     "statement": "E normed field of characteristic p with a finite p-basis x of distortion <= a, A ultrametric normed commutative ring. (a) contractive f, g with a dist(g,f) < 1 and ||g(x_i) - f(x_i)|| <= r ||x_i|| give dist(g,f) <= a r; (b) if they agree on x, g = f; (c) A complete, ||Y_i - f(x_i)|| <= r ||x_i||, a^2 r < 1: some contractive g has g(x_i) = Y_i, dist(g,f) <= a r, and e o g = e o f for a contractive e with e(Y_i) = e(f(x_i)); for a = 1, ||Y_i - f(x_i)|| < ||x_i|| suffices; (d) distortion 1: Y_i in B(A) with constant term f(x_i) and ||Y_i|| <= ||x_i|| determine exactly one ring map E -> A[[T]] with constant term f, contractive into B(A); maps into B(A) agreeing on a p-spanning family with the same constant term are equal; (e) Tate motions: perturbation within the Tate subring.",
+     "hypotheses": [
+      "E normed field of characteristic p, x finite p-basis of distortion <= a",
+      "A ultrametric normed commutative ring; complete in (c), (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/RingTheory/Frobenius/NormedLift.lean (IsPBasis.dist_le_of_near, IsPBasis.ext_of_near, IsPBasis.exists_contractive_perturbation, IsPBasis.exists_contractive_perturbation_over, IsPBasis.exists_contractive_perturbation_of_orthogonal, IsPSpanning.boundedSeries_ext, IsPBasis.exists_boundedSeries); lean/OAI/Analysis/Nonarchimedean/BoundedSeries/Perturbation.lean (exists_tate_perturbation)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:3.1",
+      "gap:distortion-of-finite-families",
+      "mathlib:PowerSeries",
+      "mathlib:frobenius"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a^2 r < 1 needed",
+       "kind": "non-example",
+       "statement": "E = A = F_p((t)), x = (t), f = id, Y = 0, r = 1: no ring map of a field kills t."
+      },
+      {
+       "name": "norm bound needed in (d)",
+       "kind": "non-example",
+       "statement": "t -> t + T sends 1/t to sum (-1)^m t^(-1-m) T^m, unbounded."
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "contractiveRadius",
+     "statement": "F complete with all radii and a finite p-basis x; sigma : F -> F[[T]] a ring map with constant term id and polynomial values on x. (a) The radii at which sigma is contractive (||sigma_m(y)|| r^m <= ||y||) form a closed set containing 0 and closed downwards. (b) If sigma is not contractive at some r > 0, there is a largest contractive radius s in (0, r); rescaling by c with ||c|| = s gives a motion of F in F, polynomial on x, that is not both Tate everywhere and at distance < 1 from the constants.",
+     "hypotheses": [
+      "F complete ultrametric normed field of characteristic p with all radii and finite p-basis x",
+      "sigma polynomial on x with constant term id"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/Analysis/Nonarchimedean/ContractiveRadius.lean (ContractiveRadius, ContractiveRadius.mono, ContractiveRadius.isClosed, ContractiveRadius.exists_greatest, ContractiveRadius.exists_boundary_rescaling)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.3",
+      "target:3.5",
+      "gap:perturbation-along-p-bases"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "translations bound the radius",
+       "kind": "computation",
+       "statement": "If sigma(y) = y + T, contractive at r only if r <= ||y||."
+      },
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "y -> y is contractive at every radius."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Additive presentations and characters of unitriangular groups",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "AnisotropicPresentation",
+     "statement": "Over a field k of characteristic p: additive polynomials (p-polynomials), anisotropic leading terms (sum lc(P_i) y_i^(deg P_i) = 0 on k^iota only at 0), anisotropic presentations (additive, nonzero, anisotropic leading terms), the column map A^iota -> A. (a) If x in k[X]^iota and sum P_i(x_i) is constant, every x_i is constant; with x(0) = 0 and sum = 0, x = 0. (b) A finite p-basis of k staying p-independent in L makes P an anisotropic presentation over L.",
+     "hypotheses": [
+      "k field of characteristic p",
+      "(b): z finite p-basis of k, p-independent in L"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/RingTheory/AdditivePolynomial.lean (IsAdditivePolynomial); lean/OAI/RingTheory/AnisotropicPresentation.lean (AnisotropicLeadingTerms, AnisotropicPresentation, columnMap, AnisotropicLeadingTerms.natDegree_eq_zero, eq_zero_of_columnMap_eq_zero, eq_zero_of_leading_sum_eq_zero, map_of_isPIndependent)"
+     },
+     "prerequisites": [
+      "roadmap:AdditivePolynomialsAndWoundUnipotentGroups §1.1",
+      "roadmap:AdditivePolynomialsAndWoundUnipotentGroups §3.6",
+      "roadmap:DerivedDeRhamCohomology §0.23",
+      "tauceti:TauCeti.IsPBasis",
+      "tauceti:TauCeti.IsPIndependent",
+      "mathlib:LinearMap.exists_extend",
+      "mathlib:Module.forall_dual_apply_eq_zero_iff",
+      "mathlib:Polynomial.leadingCoeff",
+      "mathlib:Polynomial.natDegree"
+     ],
+     "api": [
+      {
+       "name": "columnMap",
+       "role": "construction",
+       "statement": "x -> sum P_i(x_i), additive and natural in the k-algebra"
+      }
+     ],
+     "tests": [
+      {
+       "name": "anisotropy needed",
+       "kind": "non-example",
+       "statement": "(X^p, -X^p) with x = (X, X) gives sum 0 with x nonconstant."
+      },
+      {
+       "name": "inseparable extension",
+       "kind": "non-example",
+       "statement": "(X^p, a X^p), a in a p-basis of k, is anisotropic over k and has the zero (a^(1/p), -1) over k(a^(1/p))."
+      },
+      {
+       "name": "empty family",
+       "kind": "degenerate",
+       "statement": "The empty family is an anisotropic presentation."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "eq_zero_of_anisotropic_presentation",
+     "statement": "For an anisotropic presentation P over a field k of characteristic p and a set sigma, a family F_A : A^sigma -> A^iota natural in k-algebras A with F_k(0) = 0 and values in the kernel of the column map is zero; in particular for k infinite.",
+     "hypotheses": [
+      "k field of characteristic p (filed form: k infinite)",
+      "P anisotropic presentation"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/RingTheory/AnisotropicPresentation.lean (eq_zero_of_based_paths, eq_zero_of_anisotropic_presentation)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "mathlib:MvPolynomial",
+      "mathlib:MvPolynomial.aeval"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lines need infinite k",
+       "kind": "non-example",
+       "statement": "x^p y - x y^p vanishes on all lines over F_p but not on the based path (T, T^2)."
+      },
+      {
+       "name": "F_k(0) = 0 needed",
+       "kind": "non-example",
+       "statement": "Over F_p(t), P = (X^p - X) and the constant law 1 has values in the kernel."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "exists_anisotropicPresentation",
+     "statement": "For an infinite field k of characteristic p, finite sigma and f in k[x_sigma] with f(0) = 0, some anisotropic presentation on a finite index set presents f: for every k-algebra A and additive subgroup G, all values of f lie in G iff all values of all P_i do.",
+     "hypotheses": [
+      "k infinite of characteristic p",
+      "sigma finite",
+      "f(0) = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/RingTheory/AnisotropicPresentation.lean (Presents, exists_presentation, exists_anisotropicPresentation)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "roadmap:AdditivePolynomialsAndWoundUnipotentGroups §3.6",
+      "mathlib:MvPolynomial",
+      "mathlib:AddSubgroup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "f = 0 is presented by the empty family."
+      },
+      {
+       "name": "xy",
+       "kind": "computation",
+       "statement": "f = xy is presented by (X)."
+      },
+      {
+       "name": "shear needed",
+       "kind": "non-example",
+       "statement": "x^p + b^p y^p groups to (X^p, b^p X^p), not anisotropic; X^p presents it."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "exists_splitting",
+     "statement": "Retract subgroups H of U_n over k (natural subgroups with natural retractions), characters (natural maps additive on H), splittings (c, s) through an anisotropic presentation. (a) Given a splitting, ker c with retraction g -> pi(g) s(c(pi(g)))^-1 is a retract subgroup on which chi vanishes; c and s respect subalgebras. (b) For k infinite of characteristic p, every character of every retract subgroup splits through some anisotropic presentation.",
+     "hypotheses": [
+      "k field of characteristic p; (b): k infinite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/LinearAlgebra/Unitriangular/Character.lean (RetractSubgroup, Character, CharacterLift, PolynomialSlice, CharacterSplitting, exists_splitting)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "tauceti:TauCeti.upperUnitriangularGroupEquivFun"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero character",
+       "kind": "degenerate",
+       "statement": "Splits through the empty presentation."
+      },
+      {
+       "name": "U_2",
+       "kind": "computation",
+       "statement": "g -> g01 splits through (X) with c(g) = g01, s(y) = e01(y); g -> g01^p through (X^p)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Frame actions, wound reduction and unipotent descent",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "FrameAction",
+     "statement": "A frame action of U_n on iota-tuples (iota finite): a rank function and natural triangular actions of U_n(R) on R^iota for every commutative ring R. (a) A degree N with deg (g x)_i <= N d for g in U_n(R[X]) with deg g_ij <= (j-i) d and deg x_i <= d. (b) For ultrametric R with ||1|| <= 1, integral g and x: g x integral and (g x)-bar = g-bar x-bar; over B(M), red(g x) = red(g) red(x). (c) Frames over a subring preserve tuples in it.",
+     "hypotheses": [
+      "iota finite",
+      "(b): R ultrametric normed with ||1|| <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/FrameAction.lean (FrameAction, act_mem, norm_act_le, residue_act); lean/OAI/LinearAlgebra/Unitriangular/Degree.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "standard action",
+       "kind": "computation",
+       "statement": "U_n on column vectors with rank n-1-i is a frame action of degree <= n; with rank i it is not triangular."
+      },
+      {
+       "name": "trivial action",
+       "kind": "degenerate",
+       "statement": "g x = x is a frame action of degree 1."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "WoundStabilizer",
+     "statement": "x has wound stabiliser if every based path g in U_n(R[X]) fixing x is 1; wound reduction if x integral and x-bar has wound stabiliser. (a) Passes to g x, descends along injective maps; (b) wound reduction passes to g x for integral g, descends along isometric contractive maps; (c) equivalently with polynomial power-series paths. Property (W) of APW 5.1 for the stabiliser functor.",
+     "hypotheses": [
+      "a frame action"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/FrameAction.lean (WoundStabilizer, WoundStabilizer.act, WoundStabilizer.of_map, WoundReduction, WoundReduction.act, WoundReduction.of_map)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:5.1",
+      "roadmap:AdditivePolynomialsAndWoundUnipotentGroups §5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial action",
+       "kind": "characterisation",
+       "statement": "Over nonzero R a tuple has wound stabiliser iff n <= 1."
+      },
+      {
+       "name": "standard U_2",
+       "kind": "characterisation",
+       "statement": "(x0, x1) over a field has wound stabiliser iff x1 != 0."
+      },
+      {
+       "name": "wound reduction stronger",
+       "kind": "non-example",
+       "statement": "(0, p) over Q_p has wound stabiliser, not wound reduction."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "descendsModuloConstants",
+     "statement": "Descent diagrams over a field k of characteristic p (field C, algebras R, S, c : C -> R, subalgebras R0, S0, maps lambda, rho' agreeing on c(C), additive test); compatible frames; descent modulo constants. (a) k infinite: a compatible g with g c(w) in R0^iota for w in C^iota with wound stabiliser descends modulo constants. (b) k infinite, w in k^iota with wound stabiliser, B a subalgebra closed under anisotropic sums: g w in B^iota implies g is a frame over B.",
+     "hypotheses": [
+      "k infinite of characteristic p",
+      "w with wound stabiliser"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/UnipotentDescent.lean (DescentDiagram, Compatible, DescendsModuloConstants, descendsModuloConstants, entries_mem_of_woundStabilizer)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.2",
+      "target:4.4",
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wound stabiliser needed",
+       "kind": "non-example",
+       "statement": "Trivial action of U_2: e01(r) fixes w but is over B only if r in B."
+      },
+      {
+       "name": "B = R",
+       "kind": "degenerate",
+       "statement": "Every frame is over R."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "WoundReduction.map",
+     "statement": "K ultrametric of characteristic p with infinite residue field, x with wound reduction. (a) contractive f : K -> L keeping a finite residue p-basis p-independent: f(x) has wound reduction; (b) k infinite with finite p-basis staying p-independent under phi: phi(w) has wound stabiliser; (c) an orthonormal p-basis b with f(b) of distortion <= 1 has p-independent residues in kappa_L.",
+     "hypotheses": [
+      "K ultrametric normed field of characteristic p, kappa_K infinite",
+      "x with wound reduction"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/WoundReduction.lean (WoundStabilizer.map, WoundReduction.map, isPIndependent_map_residue)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.4",
+      "target:4.1",
+      "target:5.2",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "WoundReduction.exists_norm_gap",
+     "statement": "Norm gap: for a finite p-basis z of kappa_K there is Delta > 1 such that for every ultrametric normed L (universe of K), every contractive f : K -> L with residues of f(z) p-independent and every g in U_n(L) with ||g|| <= Delta and g f(x) integral, g is integral; likewise for an orthonormal p-basis b with f(b) of distortion <= 1. Coarse reduction of (L_m): sequences with limsup <= 1 modulo limsup < 1.",
+     "hypotheses": [
+      "K ultrametric of characteristic p with infinite residue field",
+      "x with wound reduction"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/WoundReduction.lean (WoundReduction.exists_norm_gap_of_residue_pBasis, WoundReduction.exists_norm_gap); lean/OAI/AlgebraicGeometry/Resolution/Arcs/CoarseReduction.lean (asymptoticBall, smallIdeal)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:4.1",
+      "target:5.3",
+      "target:5.4",
+      "roadmap:MetricUltraproductsOfNormedRings §1.2",
+      "roadmap:MetricUltraproductsOfNormedRings §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wound reduction needed",
+       "kind": "non-example",
+       "statement": "Trivial action of U_2: e01(c) with 1 < ||c|| <= Delta fixes x."
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "WoundReduction.exists_integral_ratio",
+     "statement": "K subfield of an ultrametric M is closed under additive roots modulo the unit ball if anisotropic-after-reduction additive sums within 1 of K force inputs within 1 of K. (a) M is closed in M. (b) M of characteristic p, K closed with kappa_K infinite, x in K^iota, g in U_n(M) with g x of wound reduction: if for every eps > 1 some frame a over K has ||a/g|| <= eps, some has ||a/g|| <= 1.",
+     "hypotheses": [
+      "M ultrametric of characteristic p",
+      "K closed under additive roots, kappa_K infinite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/UnipotentDescent.lean (ClosedUnderAdditiveRoots); lean/OAI/AlgebraicGeometry/Resolution/Arcs/WoundReduction.lean (WoundReduction.exists_integral_ratio)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.2",
+      "target:5.3",
+      "target:5.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K = M",
+       "kind": "degenerate",
+       "statement": "a = g has ratio 1."
+      },
+      {
+       "name": "ratio not congruent to one",
+       "kind": "computation",
+       "statement": "K = M, g = e01(c), ||c|| = 1: a = 1 has ||a/g|| = 1 and a/g reduces to e01(-c-bar) != 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Potent arcs, metric ultrapowers and diagonal data",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "IsPotentArc",
+     "statement": "Potent arcs of radius r from E to an E-algebra Omega (r > 0, constant term the algebra map, ||a_m(f)|| r^m <= ||f||, -> 0, displacement supremum 1); specialisation of polynomial norms (MUNR 6.4); potent extensions. (a) For ultrametric F, a ring map F -> F[[T]] is a potent arc of radius 1 iff it is a motion of F in F, Tate everywhere, at distance 1 from the constants. (b) Rescaling T -> cT, ||c|| = r, gives radius 1. (c) Every normed field specialises its own polynomial norms.",
+     "hypotheses": [
+      "E, Omega normed fields, Omega an E-algebra"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/Analysis/Nonarchimedean/PotentArc.lean (SpecializesPolynomialNorms, IsPotentArc, HasPotentExtension, specializesPolynomialNorms_self)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:JetSchemesAndArcSpaces §0.2",
+      "roadmap:MetricUltraproductsOfNormedRings §6.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "non-example",
+       "statement": "The constant motion has displacement 0."
+      },
+      {
+       "name": "not Tate",
+       "kind": "non-example",
+       "statement": "f -> f(t + tT) on F_p((t)) sends 1/t to a series with coefficients of norm 2."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "IsMetricUltrapower.hasNormApproximation",
+     "statement": "j : E -> Omega is a metric ultrapower if an isometric ring isomorphism E^U = Omega carries the diagonal to j. Then (a) norm approximation by ring maps (A, i, f_m, surjective g with ||f_m(a)|| -> ||g(a)|| along U); (b) j specialises polynomial norms; (c) distortion bounds pass to j(x); (d) for complete E of characteristic p, finite p-bases go to p-bases.",
+     "hypotheses": [
+      "j metric ultrapower along U = hyperfilter N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/Analysis/Nonarchimedean/Saturation/Ultrapower.lean (IsMetricUltrapower, HasNormApproximation, IsMetricUltrapower.hasNormApproximation); lean/OAI/Analysis/Nonarchimedean/Saturation/PBasis.lean (HasNormApproximation.monomialBound, IsMetricUltrapower.pBasis)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "gap:distortion-of-finite-families",
+      "roadmap:MetricUltraproductsOfNormedRings §2.4",
+      "roadmap:MetricUltraproductsOfNormedRings §3.1",
+      "roadmap:MetricUltraproductsOfNormedRings §3.6",
+      "roadmap:MetricUltraproductsOfNormedRings §6.4",
+      "roadmap:MetricUltraproductsOfNormedRings §6.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "diagonal",
+       "kind": "degenerate",
+       "statement": "E -> E^U is a metric ultrapower."
+      },
+      {
+       "name": "not every embedding",
+       "kind": "non-example",
+       "statement": "Q_p -> C_p is not: ultrapowers along U are spherically complete."
+      },
+      {
+       "name": "approximate",
+       "kind": "computation",
+       "statement": "For E = Q, Omega = R, ||sqrt2^2 - 2|| = 0 is a limit of positive values."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "DiagonalDatum",
+     "statement": "Diagonal datum on Z: a proper countably complete filter Phi on N^N and a diagonal relation (existence for U-bounded sequences, constants, differences, products, norms converge along U for Phi-most i); diagonal-stable subfields. (a) Countable intersections are diagonal-stable, Z is; (b) diagonal-stable implies spherically complete (centre-nested complete); (c) a ball meeting each of a decreasing sequence of diagonal-stable subfields meets the intersection.",
+     "hypotheses": [
+      "Z normed field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/Analysis/Nonarchimedean/Saturation/Diagonal.lean (Saturation, DiagonalStable, DiagonalStable.iInf, DiagonalStable.exists_mem_iInf, DiagonalStable.sphericallyComplete)"
+     },
+     "prerequisites": [
+      "roadmap:MetricUltraproductsOfNormedRings §5.3",
+      "roadmap:MetricUltraproductsOfNormedRings §5.4",
+      "mathlib:CountableInterFilter",
+      "mathlib:Filter.hyperfilter"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no datum on Q",
+       "kind": "non-example",
+       "statement": "Q would be spherically complete."
+      },
+      {
+       "name": "countable completeness",
+       "kind": "non-example",
+       "statement": "The cofinite filter on N^N is not closed under countable intersections."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "exists_metricUltrapower",
+     "statement": "For a complete, nontrivially normed, ultrametric F there are, in its universe, an ultrametric, algebraically closed, complete Z, subfields E <= Omega, a diagonal datum and an isometric isomorphism F = E with E <= Omega a metric ultrapower and Omega diagonal-stable.",
+     "hypotheses": [
+      "F complete nontrivially normed ultrametric field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/Analysis/Nonarchimedean/Saturation/Ultrapower.lean (exists_metricUltrapower); lean/OAI/Analysis/Nonarchimedean/Saturation/Diagonal.lean (diagonal filter)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:6.3",
+      "roadmap:MetricUltraproductsOfNormedRings §2.4",
+      "roadmap:MetricUltraproductsOfNormedRings §5.1",
+      "roadmap:MetricUltraproductsOfNormedRings §5.5",
+      "roadmap:MetricUltraproductsOfNormedRings §6.1",
+      "mathlib:AlgebraicClosure",
+      "mathlib:spectralNorm.normedField",
+      "mathlib:isNonarchimedean_spectralNorm",
+      "mathlib:spectralNorm_extends"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "locally compact F",
+       "kind": "computation",
+       "statement": "For F = F_p((t)) the diagonal is onto, E = Omega; Z is the ultrapower of an algebraic closure."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Defect fields",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "DefectField",
+     "statement": "A defect field of p-degree n in an ultrametric Z: subfields k <= F <= Omega, coordinates t in F^n, a diagonal datum, markers mu in O_F; k perfect with all radii; F = closure of k(t), t a p-basis of F; (defect) no n p-independent residues; (no potent arc) no potent arc F -> F[[T]] of radius 1; F <= Omega a metric ultrapower, Omega diagonal-stable; markers in k[t] with residues a p-basis of kappa_F. Derived: k[X], D-hat, powered coordinates, coordinate bases, full residue rank, complete and admissible bases. For a coordinate basis (X; D): (a) D, D-hat have all radii, k[t] <= F <= D-hat <= Omega; (b) char p and D spherically complete: orthonormal p-basis of length |X|; (c) Z complete of char p: t is a p-basis of D-hat.",
+     "hypotheses": [
+      "Z ultrametric normed field; (b), (c): characteristic p; (c): Z complete"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/DefectField.lean (DefectField, coordinateRing, completedField, PoweredCoordinates, CoordinateBasis, FullResidueRank, CompleteCoordinateBasis, AdmissibleBasis, completedField_ground, radii_of_le, completedField_le_ultrapower, CoordinateBasis.exists_orthonormalPBasis, CoordinateBasis.pBasis_completedField)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "gap:distortion-of-finite-families",
+      "mathlib:PerfectRing",
+      "mathlib:Subfield.topologicalClosure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = 0 impossible",
+       "kind": "degenerate",
+       "statement": "The empty family is p-independent, so (defect) fails."
+      },
+      {
+       "name": "F not spherically complete",
+       "kind": "characterisation",
+       "statement": "All radii and residue p-rank < n = p-rank contradict 3.2(b); so F != Omega."
+      },
+      {
+       "name": "(t; Omega)",
+       "kind": "computation",
+       "statement": "A coordinate basis when Z is complete of characteristic p."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "defect_iff_not_inseparablyDefectless",
+     "statement": "For a defect field in Z of characteristic p (more generally any ultrametric F of characteristic p with all radii and a p-basis of length n): [F : F^p] = p^n, (Gamma : p Gamma) = 1, and (defect) holds iff F, valued by -log||.||, is not inseparably defectless (DVF 2.1).",
+     "hypotheses": [
+      "Z of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/DefectField.lean (DefectField.defect, the residue p-rank defect); comparison with inseparable defect written here"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "roadmap:DefectOfValuedFields §1.1",
+      "roadmap:DefectOfValuedFields §2.1",
+      "roadmap:DefectOfValuedFields §2.5",
+      "tauceti:TauCeti.IsPBasis.finrank_fieldRange_frobenius",
+      "mathlib:NormedField.valuation"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "defectless instance",
+       "kind": "computation",
+       "statement": "F_p(s)((t^R)): m = n = 1, inseparably defectless, (defect) fails."
+      },
+      {
+       "name": "all radii needed",
+       "kind": "non-example",
+       "statement": "F_p((t)): no p-independent residue, yet [K:K^p] = p = (Gamma:pGamma)*1, inseparably defectless."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "exists_strict_bound_of_frobenius_twist",
+     "statement": "Z complete, algebraically closed, ultrametric, characteristic p; a defect field; L complete with F <= L <= Omega; b an orthonormal p-basis of L of length n; e >= 0; sigma : L -> B(L) ring map with ||sigma(x)|| <= ||x||^(p^e) and constant term x^(p^e), sigma(t_i) Tate, red(sigma(mu_j)) = constant mu_j-bar^(p^e), red(sigma(b_i)) a p^e-th power twist. Then sigma(x) is Tate for all x and some 0 < c < 1 has ||sigma(x) - C(x^(p^e))|| <= c ||x||^(p^e).",
+     "hypotheses": [
+      "Z complete algebraically closed ultrametric of characteristic p",
+      "defect field in Z",
+      "L complete, F <= L <= Omega",
+      "b orthonormal p-basis of L of length n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/StrictDisplacement.lean (exists_strict_bound_of_frobenius_twist); lean/OAI/Analysis/Nonarchimedean/ContractiveRadius.lean (exists_boundary_rescaling)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:3.3",
+      "target:3.5",
+      "target:3.6",
+      "target:6.1",
+      "target:6.2",
+      "target:7.1",
+      "gap:perturbation-along-p-bases"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant motion",
+       "kind": "degenerate",
+       "statement": "C(x^(p^e)) satisfies all hypotheses; the conclusion holds for every c."
+      },
+      {
+       "name": "perfect elements",
+       "kind": "computation",
+       "statement": "tau(w^(p^m)) = sum tau_j(w)^(p^m) T^(j p^m): no coefficients in degrees 1..p^m - 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Cartier data of a coordinate basis",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "PluckerData",
+     "statement": "Words, word values, Plücker data, marks, slot equations, spanning of relations, the dual frame action (ranks: sum of letters, j - 1). (a) m(g w, gY) = m(w, Y) and equations pass. (b) Given f : D -> L, Lambda <= D with all norms of D, Y = f(g) y with the integrality test, relations over D spanned by those over Lambda, integral mu_i = sum f(c_ij) y_j with c_ij in Lambda: data u over Lambda with w = g u integral, marks mu, equations at Y, spanning the relations at Y.",
+     "hypotheses": [
+      "D, L normed fields, f : D -> L ring map, Lambda subring with all norms of D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/Plucker.lean (Word, word, mark, SatisfiesEquations, SpansRelations, action, mark_act, SatisfiesEquations.act, minors, exists_integral_coordinates)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:5.1",
+      "mathlib:Matrix.det",
+      "mathlib:Matrix.adjugate",
+      "mathlib:Matrix.cramer"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "smallest case",
+       "kind": "computation",
+       "statement": "n = d = r = 1: w = (-Y_1, 1) satisfies the equation and spans the relations; Plücker coordinates of the line of relations."
+      },
+      {
+       "name": "marks",
+       "kind": "computation",
+       "statement": "For g (Y1, Y2) = (Y1 + c Y2, Y2), marks (w1, w2) -> (w1, w2 - c w1) are invariant."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "definition",
+     "name": "MonomialGrid",
+     "statement": "Monomial grid on a p-basis r of L over D (sides 0 or p^k, parameters q_i with r_i^(s_i) = q_i p-spanning D), windows W_R(N), grid polynomials. (i) reduced monomials are linearly independent and span windows; (ii) Cartier coefficients of r map W_D(pN) into W_D(N); (iii) a common denominator J for the Cartier coefficients of a grid-polynomial p-basis; (iv) D-linear relations among grid polynomials over R are spanned by R-relations; (v) D spherically complete, R with unit scalars of every norm: Y = g y with g unitriangular over D, Y orthonormal, W_R(N) = R-span of y, W_D(N) = D-span of Y.",
+     "hypotheses": [
+      "D <= L fields of characteristic p, r a p-basis of L",
+      "(v): D, L ultrametric, D spherically complete, L a normed D-algebra"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/MonomialGrid.lean (MonomialGrid, fundamental, window, polynomial, linearIndependent, window_eq_span, coeff_mem_window, exists_cartier_denominator, mem_span_relations, exists_orthonormal_frame)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.1",
+      "gap:shear-orthogonalisation",
+      "tauceti:TauCeti.IsPBasis",
+      "mathlib:Matrix.det",
+      "mathlib:Matrix.adjugate",
+      "mathlib:LinearIndependent"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "horizontal grid",
+       "kind": "computation",
+       "statement": "F_p(t^p) <= F_p(t): reduced monomials 1..t^(p-1)."
+      },
+      {
+       "name": "vertical axis",
+       "kind": "computation",
+       "statement": "F_p(s) <= F_p(s, t): W_D(N) = D + Dt + ... + Dt^N; Cartier coefficient of t^(pf+e) is t^f."
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "CartierData.exists_cover_of_finite",
+     "statement": "Cartier data of (X; D) for a defect field (m, d >= np + p + 1, r, g, original vectors in k[t], Y = g y orthonormal with span V, Plücker data u with entries in k[X], orthonormal p-basis a of D-hat in V, Cartier presentations). For Z complete of characteristic p and a complete coordinate basis: (i) for every finite T <= k[t] Cartier data exist whose original vectors cover T; (ii) integral x in V have integral coordinates in Y.",
+     "hypotheses": [
+      "Z complete of characteristic p",
+      "(X; D) a complete coordinate basis of a defect field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/CartierFrame.lean (CartierFrame, exists_cover_of_finite), at the lines the filing gives (file not readable through the sources service)"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:7.1",
+      "target:8.1",
+      "target:8.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "orthonormality needed",
+       "kind": "non-example",
+       "statement": "Y = ((1,1), (1,1+t)) in F_p((t))^2: (0,1) has coordinates (-1/t, 1/t)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "The emptiness of defect fields and the potent-arc theorem",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "DE",
+     "statement": "Named statement DE_p: for every n >= 0 and every complete, algebraically closed, ultrametric normed field Z of characteristic p, there is no defect field of p-degree n in Z. Never asserted here.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/BasisDescent.lean (DefectField.isEmpty)"
+     },
+     "prerequisites": [
+      "target:7.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = 0",
+       "kind": "degenerate",
+       "statement": "Holds outright: (defect) fails for the empty family."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "definition",
+     "name": "PA",
+     "statement": "Named statement PA_p: F complete ultrametric of characteristic p, k <= F perfect with all radii, x in F^n a p-basis with k(x) dense; if no n elements of kappa_F are p-independent, some ring map F -> F[[T]] is a potent arc of radius 1. The hypothesis holds iff F is not inseparably defectless (7.2). Never asserted here.",
+     "hypotheses": [
+      "p prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "lean/OAI/AlgebraicGeometry/Resolution/Arcs/RationalPotency.lean (exists_potent_arc_of_residue_rank_lt)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:6.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = 0",
+       "kind": "degenerate",
+       "statement": "Hypothesis fails; nothing asserted."
+      },
+      {
+       "name": "spherically complete F",
+       "kind": "non-example",
+       "statement": "By 3.2(b) the hypothesis fails."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "MetricUltraproductsOfNormedRings",
+   "sections": [
+    "§1.2",
+    "§2.1",
+    "§2.4",
+    "§3.1",
+    "§3.6",
+    "§5.1",
+    "§5.3",
+    "§5.4",
+    "§5.5",
+    "§6.1",
+    "§6.4",
+    "§6.5"
+   ],
+   "what": "reduced products and ultrapowers, diagonal choice and saturation, centre-nested completeness, algebraic closedness, specialisation of polynomial norms, distortion of p-bases"
+  },
+  {
+   "roadmap": "DefectOfValuedFields",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§2.5"
+   ],
+   "what": "fundamental inequality, inseparably defectless fields and the p-degree criterion"
+  },
+  {
+   "roadmap": "DerivedDeRhamCohomology",
+   "sections": [
+    "§0.23"
+   ],
+   "what": "p-bases of fields"
+  },
+  {
+   "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+   "sections": [
+    "§RD.0.48"
+   ],
+   "what": "valuation p-bases"
+  },
+  {
+   "roadmap": "ProfiniteCohomologyPartII",
+   "sections": [
+    "§1.1",
+    "§1.3"
+   ],
+   "what": "the unitriangular group and its base change"
+  },
+  {
+   "roadmap": "RestrictedPowerSeries",
+   "sections": [
+    "§0.1",
+    "§1.1",
+    "§3.3",
+    "§7.1"
+   ],
+   "what": "restricted series, Gauss norms, reduction of Tate series, bounded series"
+  },
+  {
+   "roadmap": "AdditivePolynomialsAndWoundUnipotentGroups",
+   "sections": [
+    "§1.1",
+    "§3.6",
+    "§5.1"
+   ],
+   "what": "additive polynomials, Tits' lemma, property (W)"
+  },
+  {
+   "roadmap": "JetSchemesAndArcSpaces",
+   "sections": [
+    "§0.2"
+   ],
+   "what": "Hasse–Schmidt derivations"
+  },
+  {
+   "roadmap": "PadicFunctionalAnalysis",
+   "sections": [
+    "§1.5"
+   ],
+   "what": "shear form of orthogonalisation (added by this roadmap)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartVI",
+   "what": "frames, motions, p-bases, defect fields, wound reduction, norm gap, integral ratios, Plücker and Cartier data, the strict bound 7.3"
+  },
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartVII",
+   "what": "proves 9.1 and 9.2 and from 9.2 the named input of ResolutionInPositiveCharacteristicPartIII; uses 3.4(b), 3.5, 6.2, 6.4, 7.1"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "shear-orthogonalisation",
+   "title": "Shear form of orthogonalisation",
+   "neededBy": [
+    "8.2"
+   ],
+   "needs": "PadicFunctionalAnalysis states orthogonal bases of finite-dimensional spaces over complete discretely valued fields (§1.3) but not the shear form, over a complete or spherically complete field, that keeps a given initial segment.",
+   "supplier": "PadicFunctionalAnalysis",
+   "section": "Layer 1: Bounded operators and finite modules (new section §1.5)",
+   "detail": "Planned addition PadicFunctionalAnalysis §1.5, a new section at the end of Layer 1 after §1.4 (the next free id there; no open pull request changes PadicFunctionalAnalysis). Cited from 8.2 (README: Needs line in the layer form, the id in the route, Dependencies and contracts). Unit, as the package writes it into the supplier:\n### 1.5 Shear form of orthogonalisation\n\nLet `K` be a complete ultrametric normed field and `E` an ultrametric seminormed `K`-space. For\n`C ≥ 1`, a finite family `b` of `E` is `C`-orthogonal if `‖a_i‖·‖b_i‖ ≤ C·‖Σ_j a_jb_j‖` for all\nscalars `a` and every `i`, that is `TauCeti.IsTOrthogonalFamily K (1/C) b`. A shear of a finite\nfamily `x = (x_1, …, x_m)` is a family `y` with each `y_i − x_i` in the span of the `x_j`, `j < i`.\n\nTarget: (a) for every `C > 1`, every finite family of `E` has a `C`-orthogonal shear, and an initial\nsegment that is `C′`-orthogonal for some `C′ < C` can be kept unchanged; (b) if `K` is spherically\ncomplete (`TauCeti.SphericallyCompleteSpace`), `C = 1` is allowed, an initial segment that is\n`1`-orthogonal being kept; (c) a shear of a basis is a basis, with a unitriangular change of basis\nand the same initial spans. This extends the orthogonal bases of §1.3 to the form in which a given\nfamily is changed by a unitriangular matrix, and to spherically complete fields.\n\nRoute: induction on the length, choosing at each step a near-best approximation of the next vector\nin the span of the previous ones and subtracting it; the constants stay below `C` along the\nfinitely many steps. Over a spherically complete field the distance is attained\n(`Submodule.exists_infDist_eq_dist_of_sphericallyComplete`) and\n`TauCeti.IsTOrthogonalFamily.finCons` keeps the constant `1`. For `C > 1` without a kept segment,\n`TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq` gives a family with the same initial spans,\nwhich rescaling makes a shear.\n\n*Needs:* Tau Ceti `TauCeti.IsTOrthogonalFamily`, `TauCeti.IsTOrthogonalFamily.finCons`,\n`Submodule.exists_infDist_eq_dist_of_sphericallyComplete`,\n`TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`, `TauCeti.SphericallyCompleteSpace`.\n\n**Checks.**\n\n- Over `ℚ_p`, with the max norm on `ℚ_p²`, `x = ((1, 1), (1, 1 + p))` is not `1`-orthogonal, as\n  `‖x_2 − x_1‖ = ‖p‖ < 1`; its shear `((1, 1), (0, p))` is, since\n  `max(‖a_1‖, ‖a_1 + a_2p‖) ≥ max(‖a_1‖, ‖a_2p‖)`.\n- A `1`-orthogonal family is its own shear for every `C ≥ 1`.\n"
+  },
+  {
+   "slug": "distortion-of-finite-families",
+   "title": "Distortion of a finite family of a normed field of characteristic p",
+   "neededBy": [
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "6.2",
+    "7.1"
+   ],
+   "needs": "MetricUltraproductsOfNormedRings §6.5 defines the distortion of a finite p-basis only; families that need not span, p-independence from finite distortion and finiteness for p-independent families in complete fields are not stated.",
+   "supplier": "ResolutionInPositiveCharacteristicPartIV",
+   "section": "Layer 3: 3.1; belongs with MetricUltraproductsOfNormedRings Layer 6 (not on main)",
+   "detail": "Own section 3.1, at MetricUltraproductsOfNormedRings' generality (normed fields of characteristic p, finite families), with a sentence saying it belongs with that roadmap's Layer 6."
+  },
+  {
+   "slug": "perturbation-along-p-bases",
+   "title": "Perturbation of ring maps along a p-basis of small distortion",
+   "neededBy": [
+    "3.6",
+    "7.3"
+   ],
+   "needs": "No roadmap states the bound, uniqueness and existence of contractive ring maps out of a normed field with a finite p-basis of small distortion with prescribed values near a given map, nor the lift to bounded series for distortion one.",
+   "supplier": "ResolutionInPositiveCharacteristicPartIV",
+   "section": "Layer 3: 3.5; belongs with MetricUltraproductsOfNormedRings Layer 6 (not on main)",
+   "detail": "Own section 3.5, general (any ultrametric normed commutative target ring), with a sentence saying it belongs with MetricUltraproductsOfNormedRings Layer 6, beside the distortion of a p-basis. ResolutionInPositiveCharacteristicPartVII cites it."
+  }
+ ]
+}
