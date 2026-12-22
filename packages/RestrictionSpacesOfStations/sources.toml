@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RestrictionSpacesOfStations"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§7.5.5 and Definition 7.52 (p. 160); §10.2.1 (p. 277); Definition 10.13 and the height requirements after it (p. 279); Definitions 10.19 (p. 282) and 10.20 (p. 283); §16.1 (p. 436); 16.1.2 and Definitions 16.1–16.2 (p. 437); Definition 16.3 (p. 438); Definitions 16.4–16.6 and Example 16.7 (p. 439); Definition 16.8 (p. 440); Definition 16.9 (p. 441); Definition 16.11 (p. 442); §16.3 (p. 446); Definition 16.14 (p. 447)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T14:06:27Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 436–442, 446, 447). Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the manifests of HyperfiniteLengthCategories, ActivationOfProjectedProducts and SimultaneousFeasibilityOfPrices on the board. A comparison and locator only, never a route input."
+cited_for = ["Scope", "1", "4", "6", "7", "8", "9", "11", "12", "14", "15", "17", "19"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§3.4.1 and Definitions 3.28–3.29 (p. 50; 3.29 continues on p. 51); Definition 3.30 (p. 51); Definitions 3.31–3.33 (p. 52); Definition 3.81 (p. 104)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T14:07:58Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. The printed page numbers equal the page positions (checked against the running heads of pp. 50–52 and 104). Cited by the PDF's own numbers and printed pages; build/main.tex is not cited. Same key and file as in the SimultaneousArithmeticRealization and RankAndOrderOfVanishingForRationalEllipticCurves manifests. A comparison and locator only, never a route input."
+cited_for = ["Scope", "1", "2", "4", "6", "7", "9", "17"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: Square/{RowHt, RowPrice, Kit, Fields, HPrime, Stamp, Roof, Station}, Glaze/{Guard, Trim}, HX/{Roll, RollOps, Bar, BarDepth, BarExact}, Lens/{Cell, Projector, Radial, Eye, Split, Sized}, Flow/{Rebate, Height, Marginal}; lean/OAI/NumberTheory/EllipticRank: HX/{Lucid, ZoneImage}, QBar/{Base, Reduction, Rebate, Flat}; located only: RankCircuits/Analytic/Hartley, Place, Place/{Calibrate, Frame}, Flow/{Pack, Pi, Rank}; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Square/Station.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Square/Station.lean"
+fetched_at = "2026-12-22T14:07:59Z"
+sha256 = "4a636f7f7a46e16dee2bfe0e07aae148aed3b9a70222dfd4c1847198971820c7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Square/Station.lean; twenty further restated files (at least one for every section except §18) and the located files Place/Calibrate.lean, Place/Frame.lean, Place.lean and Analytic/Hartley.lean were read at the same commit through the same service, and the filed line ranges in them enclose the declarations they name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name. Same key as in the HyperfiniteLengthCategories and ActivationOfProjectedProducts manifests."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
