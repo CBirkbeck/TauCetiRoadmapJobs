@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NoPatchRuleByDiagonalizationPartIX"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal at commit 25d68c0: SeparatorGraded and SeparatorNumeric (filed section 1), SeparatorFast (section 2), SeparatorMeso and MesoSpec (section 3), SocketCharge (section 4), PhaseALoom (section 5), PhaseABus (section 6), PhaseAWeave (section 7), PhaseA (sections 8 and 11), PhaseALoomHost (section 9), PhaseASpeed (sections 9 and 10); with DSLArithmetic, HostCodec, SeparatorConstruction, SeparatorSpec, GrammarSocket, DiskCable and Final for the notions and steps they take from earlier parts; the terms of sections 1, 3 and 11 applied in lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/NoPatch.lean (no_patch); files and declarations as each section's Source line names them"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseA.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseA.lean"
+fetched_at = "2026-12-22T07:34:11Z"
+sha256 = "74ec8db505c8624dce335f0416ae1a3653dc64039f860dfefbeb34aaead9afad"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+version_note = "Machine-written Lean 4 development in the publisher's own repository openai/math (Apache-2.0), unrefereed and not pinned; read as text, nothing built. Commit 25d68c0 merges the December 19, 2026 update the filing names; Part I, Parts II-VIII of this family and PlanarPricesInPositiveCharacteristic record the same work under this key at that commit. Fetched file: Diagonal/PhaseA.lean. SeparatorGraded, SeparatorNumeric, SeparatorFast, SeparatorMeso, MesoSpec, SocketCharge, PhaseALoom, PhaseABus, PhaseAWeave, PhaseALoomHost, PhaseASpeed, Final, DSLArithmetic, SeparatorSpec, HostCodec, DiskCable, GrammarSocket, SeparatorConstruction and FunctionFieldBSD/SpectralPrices/NoPatch.lean were read through the sources service at the same commit; every declaration the filed Source lines anchor to a line sits at that line there. cited_for: the filed sections 1-11. Cite modules by file and declaration; line numbers move with every commit."
