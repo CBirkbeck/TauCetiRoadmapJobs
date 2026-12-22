@@ -831,7 +831,6 @@
      "prerequisites": [
       "target:6.1",
       "target:6.5",
-      "gap:grids-are-panels",
       "roadmap:NoPatchRuleByDiagonalization §3.2",
       "roadmap:NoPatchRuleByDiagonalization §3.4",
       "mathlib:finsum",
@@ -1175,17 +1174,5 @@
    "what": "6.5: grids as panels, moved down from its plan"
   }
  ],
- "gaps": [
-  {
-   "slug": "grids-are-panels",
-   "title": "Grids are panels",
-   "neededBy": [
-    "6.3"
-   ],
-   "detail": "NoPatchRuleByDiagonalizationPartII plans the grid G(n, m) as a panel (its filed seventh section) together with the identities of the area form; that roadmap has no design and is not earlier than this one, so the statement is planned here as 6.5, with a sentence saying it belongs with that roadmap's disc theory, and that roadmap cites 6.5.",
-   "needs": "The grid G(n, m) with terminals (0, j), j < b ≤ m + 1, is connected, a disk along the up stubs of its first b top vertices, and a panel with b terminals, with the identities of the area form its proof uses.",
-   "supplier": "NoPatchRuleByDiagonalizationPartIV",
-   "section": "Layer 6: Grid realisations, grids as panels and the slab theorem (6.5)"
-  }
- ]
+ "gaps": []
 }
