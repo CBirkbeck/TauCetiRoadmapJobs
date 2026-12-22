@@ -23,16 +23,22 @@ subtrees of `T` at depth below `n`, one entry for each position, the tree itself
   depth below `n`.
 - (c) *Running a tree.* Prove `ValuedDecisionTree.step_iterate_of_cost_le`: for `t ≥ T.cost x` the
   `t`-th iterate of `step x` from `T` is the leaf of `x`, labelled `T.eval x`. More generally, for
-  every `t` that iterate is the subtree at depth `min t (T.cost x)` on the path of `x`. Let `Q` be a set of
-  trees and `σ` a map from `Q × Bool` to `Q` with `σ (S, b) = S` for every leaf `S ∈ Q`, and with
-  `σ (S, b)` the subtree of `S` at the answer `b` whenever `S ∈ Q` is a node and that subtree lies
-  in `Q`. For every input `x` such that `T` and all the subtrees on the path of `x` lie in `Q`,
-  the iteration from `T` that sends a node `S` querying `v` to `σ (S, x v)` and fixes the leaves
-  agrees with `step x` at every step, and reaches the leaf of `x` after `T.cost x` steps.
+  every `t` that iterate is the subtree at depth `min t (T.cost x)` on the path of `x`. Let `Q` be
+  a set of trees and `σ` a map from `Q × Bool` to `Q` with `σ (S, b) = S` for every leaf
+  `S ∈ Q`, and with `σ (S, b)` the subtree of `S` at the answer `b` whenever `S ∈ Q` is a node
+  and that subtree lies in `Q`. For every input `x` such that `T` and all the subtrees on the
+  path of `x` lie in `Q`, the iteration from `T` that sends a node `S` querying `v` to
+  `σ (S, x v)` and fixes the leaves agrees with `step x` at every step, and reaches the leaf of
+  `x` after `T.cost x` steps.
 - The trees of 1.1 are the case `V = Fin n` and `α = Bool`: their output is the value, and their
   depth is at least the largest cost, with equality when no path queries a variable twice (a path
   that queries one variable twice with different answers is followed by no input). The depth of
   1.1 and these costs concern one given tree; they define no new measure of a function.
+- A comparison tree on `n` items, which at a node `(i, j)` asks whether item `i` is smaller than
+  item `j`, is the case `V = Fin n × Fin n`: its node becomes the node querying `(i, j)` whose
+  subtree `t₁` is the one followed on the answer yes, and it is run on the input whose bit at
+  `(i, j)` is that answer. Its value, its cost and its grafting are then the ones defined here,
+  and (a) holds for it at those inputs. A tree on bits is not a comparison tree.
 
 Route: (a) by induction on `T`. (b) by induction on `n`, with the bound `2^n − 1`: the positions at
 depth below `n + 1` are the root and the positions at depth below `n` of its two subtrees, at most

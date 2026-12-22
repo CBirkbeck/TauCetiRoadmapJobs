@@ -9,8 +9,9 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, with only the definitions
 they need. None of the headline theorems is statable at the pins, so the file declares nothing.
 Its one import provides `EuclideanSpace ℝ (Fin n)`, the space `ℝ^n` on which the flats in the
-hypotheses of 9.4 and 11.1 live. Every headline is about the press at a scale of the family, and neither pinned library has a
-scale, the objects at a scale, or the classes of the family's induction.
+hypotheses of 9.4 and 11.1 live. Every headline is about the press at a scale of the family,
+and neither pinned library has a scale, the objects at a scale, or the classes of the family's
+induction.
 
 Not statable at the pins:
 
@@ -23,8 +24,9 @@ Not statable at the pins:
 * *One layer* (8.4) and *one step of a strategy* (8.5). Besides the carriers above, they need the
   fabrics, potentials, patterns, fees, outcomes and sound moves of
   ArithmeticTensorProductFormulaPartVI Layers 1 and 3, the stamp offers of
-  ArithmeticTensorProductFormulaPartIV §10.3, and the dual-test prices of ArithmeticTensorPricesPartII
-  §8.4, against which quotes and fair fees are taken. None of these is at the pins.
+  ArithmeticTensorProductFormulaPartIV §10.3, and the dual-test prices of
+  ArithmeticTensorPricesPartII §8.4, against which quotes and fair fees are taken. None of these
+  is at the pins.
 * *The press at one scale* (9.3 and 10.5). Besides the above, they need prepared networks,
   unlanings, taggable workers and plans, the property Feedback
   (ArithmeticTensorProductFormulaPartIV §§6.2–6.4) and the property Deploy (§9.4 there).

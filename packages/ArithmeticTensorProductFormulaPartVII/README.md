@@ -16,7 +16,7 @@ Layers 1–3 below build the protocol calculus and the jobs (protocols, query tr
 
 ## Conventions
 
-- **Family.** Parts II, …, X of this family are ArithmeticTensorProductFormulaPartII, …, ArithmeticTensorProductFormulaPartX. Parts IV, V, VI and IX keep, inside their sections, the clause labels of the statements they hold, and are cited here by section and clause: ArithmeticTensorProductFormulaPartIV §2.2(i) is clause (i) of its section 2.2. AP2 is ArithmeticTensorPricesPartII.
+- **Family.** Parts II, …, X of this family are ArithmeticTensorProductFormulaPartII, …, ArithmeticTensorProductFormulaPartX. Parts IV, V, VI and IX keep, inside their sections, the clause labels of the statements they hold, and are cited here by section and clause: ArithmeticTensorProductFormulaPartIV §2.2(i) is clause (i) of its section 2.2.
 - **Statuses.** *T1*: the route written in the section is complete from Mathlib, Tau Ceti, the cited sections of other roadmaps and earlier sections. *T2*: the statement is exact and the route is the library's, its main steps named in order with what each takes; the Locators line says how far the proofs beneath were read, and the detailed proof is the library's, at the files named. "Proved in the library" means that OAI26lib has a closed term for the statement. The forms under meshes (9.5, 11.2) and the per-scale forms (9.3, 10.5) are written here from the library's proofs and are not library declarations. Inequalities between the numbers of a scale are written out in the routes, with the relations of ArithmeticTensorProductFormulaPartIV §1.1 that they use.
 - **Scales.** c is a scale (ArithmeticTensorProductFormulaPartIV §1.1) with free values k, M, R0, R, dS and the derived numbers S, dp, dJ, dH, dT, r0, r, s, p, J, H, T, h, P, E, q; among them r = 2^R, s = 2^S, p = 2^dp, H = 2^dH, T = 2^dT, E = T·P and q = H/p^20. k is the dimension of the scale. Large_k(Q), "Q holds at all large scales of dimension k", is ArithmeticTensorProductFormulaPartIV §1.2. x ≈_z y is the closeness of ArithmeticTensorProductFormulaPartIV §2.1, and Bal_(L,H,m)(f; lo, hi) the balance certificate of ArithmeticTensorProductFormulaPartIV §2.2.
 - **Rates and the tax.** In balance certificates, stamps and protocols, L and H are the low and the high rate of ArithmeticTensorProductFormulaPartIV §2.2 (in 8.5 and Layer 9, L = r^10000 and H = r^30000), and tax is the additive constant of the stamp offers (the constant B of ArithmeticTensorProductFormulaPartIV §10.3). Elsewhere H is the scale's number 2^dH.
@@ -168,7 +168,7 @@ A query tree is a decision tree of DecisionTreeComplexity §1.5 over the variabl
 
 Route. Graft the trees of the g_a at the leaves of the tree of f: values and times compose by DecisionTreeComplexity §1.5(a). Pairs graft a tree of g at every leaf of a tree of f; families follow by induction on the finite set I.
 
-*Needs:* DecisionTreeComplexity Layer 1 (its section on decision trees with values in any set, which this roadmap adds); ArithmeticTensorProductFormulaPartIV 9.1.
+*Needs:* DecisionTreeComplexity Layer 1; ArithmeticTensorProductFormulaPartIV 9.1.
 
 Locators: OAI26lib Pr/Tree.lean (Inbox, Tree, Tree.eval, Tree.time, Tree.bind, Tree.eval_bind, Tree.time_bind, Read, Read.const, Read.bit, Read.le, Read.bind, Read.map, Read.pair, Read.pi, Read.array), read in full; proved in the library.
 
@@ -185,7 +185,7 @@ Locators: OAI26lib Pr/Tree.lean (Inbox, Tree, Tree.eval, Tree.time, Tree.bind, T
 
 Route. Code Q injectively in the states {0,1}^(p^4096) of a processor. In the state of a subtree the processor queries the bit that this subtree queries and moves to the code of the subtree at the answer, as long as that subtree lies in Q; at a leaf it stays put, and the finish map reads the leaf's label. This is the run of a tree through a coded pool, DecisionTreeComplexity §1.5(c): after t steps from T, on an inbox at which T stays in Q, the processor is at the subtree at depth min(t, time(y)) on the path of y, so after 8·m·q ≥ time(y) steps it is at the leaf of y.
 
-*Needs:* §2.1; DecisionTreeComplexity Layer 1 (its section on decision trees with values in any set, which this roadmap adds); ArithmeticTensorProductFormulaPartIV 9.1.
+*Needs:* §2.1; DecisionTreeComplexity Layer 1; ArithmeticTensorProductFormulaPartIV 9.1.
 
 Locators: OAI26lib Pr/Scan.lean (Stays, Stays.mono, next, test, hull, card_hull, bind_stays, value, processor), read in full; proved in the library.
 
@@ -264,7 +264,7 @@ A *cable* is a pair (z, d) of a position and a direction, of width w_z(d, out). 
 
 Route. There are Π over cables of 2^width = 2^W assignments, and each product of ternary signs lies in {−1, 0, 1}.
 
-*Needs:* §3.1; ArithmeticTensorProductFormulaPartVI 1.2; ArithmeticTensorProductFormulaPartVI 1.3; ArithmeticTensorProductFormulaPartVI 1.4.
+*Needs:* §3.1; ArithmeticTensorProductFormulaPartVI 1.2; ArithmeticTensorProductFormulaPartVI 1.3.
 
 Locators: OAI26lib Pr/Row.lean (gates, rows, cables, assignments, eval and its bound), read by statement.
 
@@ -298,7 +298,7 @@ For a weight (a, b) of ArithmeticTensorProductFormulaPartVI §1.3 and a natural 
 
 Route. |eval| ≤ 2^W by 3.2(i), and W is at most the potential (ArithmeticTensorProductFormulaPartVI §1.3(ii)), hence at most limit. So the value is 2^exponent times an integer coefficient of limit bits, and ArithmeticTensorProductFormulaPartIV §2.1(vi) applies with m = limit and n = aim.
 
-*Needs:* §§1.1, 1.3, 3.1–3.3; ArithmeticTensorProductFormulaPartIV 2.1; ArithmeticTensorProductFormulaPartIV 3.1; ArithmeticTensorProductFormulaPartVI 1.2; ArithmeticTensorProductFormulaPartVI 1.3; ArithmeticTensorProductFormulaPartVI 1.4.
+*Needs:* §§1.1, 1.3, 3.1–3.3; ArithmeticTensorProductFormulaPartIV 2.1; ArithmeticTensorProductFormulaPartIV 3.1; ArithmeticTensorProductFormulaPartVI 1.2; ArithmeticTensorProductFormulaPartVI 1.3.
 
 Locators: OAI26lib Pr/Table.lean (word, strip, Offset, Placement), Pr/Stock.lean (Stock, Valid, value, stage, far), read in full; proved in the library.
 
@@ -315,7 +315,7 @@ Let υ₀ be the unlaning (ArithmeticTensorProductFormulaPartIV §6.3) that spli
 
 Route (the library's steps). The seed is the exponent j ∈ ℤ(E·s^400). The header has the frame of g: the 2^bl lanes of a block become one position, each cable carries a letter of 2^bl bits, and the block shifts of the arcs move into the gates. Its lines place the pinned exterior cells by their slices, and its exponent is j. The file codes, at each position, the sign table, the block shifts, the coordinate index and the flag of its row, together with the lane of the position; one validator job per base (2.4) checks it. The gate at a position is the product over its block of the prepared signs, and reindexing the assignments shows that the row has value coeff_g(υ₀, x, j) (ArithmeticTensorProductFormulaPartIV §6.3); so the children's values sum, over j with weight 2^j, to g(υ₀, x) exactly. Every load is 12·2^bl, which bounds the potential by E·s^500.
 
-*Needs:* §§1.3, 3.1–3.4; for its route, §2.4; ArithmeticTensorProductFormulaPartIV 2.1; ArithmeticTensorProductFormulaPartIV 3.1; ArithmeticTensorProductFormulaPartIV 6.3; ArithmeticTensorProductFormulaPartVI 1.2; ArithmeticTensorProductFormulaPartVI 1.3; ArithmeticTensorProductFormulaPartVI 1.4.
+*Needs:* §§1.3, 3.1–3.4; for its route, §2.4; ArithmeticTensorProductFormulaPartIV 2.1; ArithmeticTensorProductFormulaPartIV 3.1; ArithmeticTensorProductFormulaPartIV 6.3; ArithmeticTensorProductFormulaPartVI 1.2; ArithmeticTensorProductFormulaPartVI 1.3.
 
 Locators: OAI26lib Pr/Block.lean (unlane, air), Pr/Seed.lean (eval), Pr/Start.lean (origin, start), read by statement; proved in the library.
 
@@ -330,7 +330,7 @@ A self-looped position (3.2); the zero exterior (3.3); the sharp bound of far ex
 
 ### Dependencies
 
-3.1 needs ArithmeticTensorProductFormulaPartIV 1.1 and ArithmeticTensorProductFormulaPartIV 3.1. 3.2 needs 3.1 and ArithmeticTensorProductFormulaPartVI 1.2, ArithmeticTensorProductFormulaPartVI 1.3 and ArithmeticTensorProductFormulaPartVI 1.4. 3.3 needs 3.1 and ArithmeticTensorProductFormulaPartIV 6.1. 3.4 needs 1.1, 1.3, 3.1–3.3, ArithmeticTensorProductFormulaPartIV 2.1 and ArithmeticTensorProductFormulaPartIV 3.1, and ArithmeticTensorProductFormulaPartVI 1.2, ArithmeticTensorProductFormulaPartVI 1.3 and ArithmeticTensorProductFormulaPartVI 1.4. 3.5 needs 1.3, 2.4, 3.1–3.4, ArithmeticTensorProductFormulaPartIV 2.1, ArithmeticTensorProductFormulaPartIV 3.1 and ArithmeticTensorProductFormulaPartIV 6.3, and ArithmeticTensorProductFormulaPartVI 1.2, ArithmeticTensorProductFormulaPartVI 1.3 and ArithmeticTensorProductFormulaPartVI 1.4.
+3.1 needs ArithmeticTensorProductFormulaPartIV 1.1 and ArithmeticTensorProductFormulaPartIV 3.1. 3.2 needs 3.1 and ArithmeticTensorProductFormulaPartVI 1.2 and ArithmeticTensorProductFormulaPartVI 1.3. 3.3 needs 3.1 and ArithmeticTensorProductFormulaPartIV 6.1. 3.4 needs 1.1, 1.3, 3.1–3.3, ArithmeticTensorProductFormulaPartIV 2.1 and ArithmeticTensorProductFormulaPartIV 3.1, and ArithmeticTensorProductFormulaPartVI 1.2 and ArithmeticTensorProductFormulaPartVI 1.3. 3.5 needs 1.3, 2.4, 3.1–3.4, ArithmeticTensorProductFormulaPartIV 2.1, ArithmeticTensorProductFormulaPartIV 3.1 and ArithmeticTensorProductFormulaPartIV 6.3, and ArithmeticTensorProductFormulaPartVI 1.2 and ArithmeticTensorProductFormulaPartVI 1.3.
 
 ## Layer 4: stamps in a layer
 
@@ -469,7 +469,7 @@ Let a packed row be good, with a pattern valid on its frame, ternary gates, a se
 
 Route (the library's steps). (i) The product of the tiles is the value of the row, by the partition of the slots among the boxes, and each tile is the sum of its cash by goodness of its panel. The balance is ArithmeticTensorProductFormulaPartIV §2.2(iii) over the boxes, with masses (N + 1)·mass summing to (N + 1)·Σ loads = (N + 1)·2W (ArithmeticTensorProductFormulaPartVI §1.3(i)), and ArithmeticTensorProductFormulaPartIV §2.2(v) over the 2^W assignments, which adds W. (ii) The cut is ArithmeticTensorProductFormulaPartIV §2.2(i) applied to (i); for accepted z, 5.1(ii) and 5.3 rewrite cash(z) as the inner sum.
 
-*Needs:* §§3.2, 4.1, 5.1 and 5.3; ArithmeticTensorProductFormulaPartIV 2.2; ArithmeticTensorProductFormulaPartVI 1.2; ArithmeticTensorProductFormulaPartVI 1.3; ArithmeticTensorProductFormulaPartVI 1.4; ArithmeticTensorProductFormulaPartVI 3.1; ArithmeticTensorProductFormulaPartVI 3.2; ArithmeticTensorProductFormulaPartVI 3.3; ArithmeticTensorProductFormulaPartVI 3.4; ArithmeticTensorProductFormulaPartVI 3.5; ArithmeticTensorProductFormulaPartVI 3.6; ArithmeticTensorProductFormulaPartVI 3.7; ArithmeticTensorProductFormulaPartVI 3.8.
+*Needs:* §§3.2, 4.1, 5.1 and 5.3; ArithmeticTensorProductFormulaPartIV 2.2; ArithmeticTensorProductFormulaPartVI 1.2; ArithmeticTensorProductFormulaPartVI 1.3; ArithmeticTensorProductFormulaPartVI 3.1; ArithmeticTensorProductFormulaPartVI 3.2; ArithmeticTensorProductFormulaPartVI 3.3; ArithmeticTensorProductFormulaPartVI 3.5; ArithmeticTensorProductFormulaPartVI 3.6; ArithmeticTensorProductFormulaPartVI 3.7.
 
 Locators: OAI26lib Pr/Auction.lean (risk, panel, change, Wins, product, total, balance, rewrite, cut), read in full; proved in the library.
 
@@ -485,7 +485,7 @@ The risk of small rows (6.1).
 
 ### Dependencies
 
-6.1 needs 3.2, 4.1, 5.1, 5.3, ArithmeticTensorProductFormulaPartIV 2.2 and ArithmeticTensorProductFormulaPartVI 1.2, ArithmeticTensorProductFormulaPartVI 1.3, ArithmeticTensorProductFormulaPartVI 1.4, ArithmeticTensorProductFormulaPartVI 3.1, ArithmeticTensorProductFormulaPartVI 3.2, ArithmeticTensorProductFormulaPartVI 3.3, ArithmeticTensorProductFormulaPartVI 3.4, ArithmeticTensorProductFormulaPartVI 3.5, ArithmeticTensorProductFormulaPartVI 3.6, ArithmeticTensorProductFormulaPartVI 3.7 and ArithmeticTensorProductFormulaPartVI 3.8.
+6.1 needs 3.2, 4.1, 5.1, 5.3, ArithmeticTensorProductFormulaPartIV 2.2 and ArithmeticTensorProductFormulaPartVI 1.2, ArithmeticTensorProductFormulaPartVI 1.3, ArithmeticTensorProductFormulaPartVI 3.1, ArithmeticTensorProductFormulaPartVI 3.2, ArithmeticTensorProductFormulaPartVI 3.3, ArithmeticTensorProductFormulaPartVI 3.5, ArithmeticTensorProductFormulaPartVI 3.6 and ArithmeticTensorProductFormulaPartVI 3.7.
 
 ## Layer 7: the turn, its protocol and the survey
 
@@ -502,7 +502,7 @@ Fix a format f (3.1) with n high bits, bases B and directions D. A *turn* consis
 
 Its *packed lanes* are Z = (𝔽₂^h × 𝔽₂^lo) × 𝔽₂^k. Its *mixers* are a deck μ_0, …, μ_(N₀−1) of mixers of type (n, h, k, lo), N₀ = (n + lo + 1)·2^k (ArithmeticTensorProductFormulaPartVI §§1.5 and 2.5–2.7). The *next format* has h high bits, progress τ^100·progress, bases B × L, directions D′ and socket names C × 𝔽₂^k × J.
 
-*Needs:* §3.1; ArithmeticTensorProductFormulaPartVI 1.5; ArithmeticTensorProductFormulaPartVI 2.3; ArithmeticTensorProductFormulaPartVI 2.4; ArithmeticTensorProductFormulaPartVI 2.5; ArithmeticTensorProductFormulaPartVI 2.6; ArithmeticTensorProductFormulaPartVI 2.7; ArithmeticTensorProductFormulaPartVI 3.1; ArithmeticTensorProductFormulaPartVI 3.4.
+*Needs:* §3.1; ArithmeticTensorProductFormulaPartVI 1.5; ArithmeticTensorProductFormulaPartVI 2.3; ArithmeticTensorProductFormulaPartVI 2.5; ArithmeticTensorProductFormulaPartVI 2.6; ArithmeticTensorProductFormulaPartVI 2.7; ArithmeticTensorProductFormulaPartVI 3.1; ArithmeticTensorProductFormulaPartVI 3.4.
 
 Locators: OAI26lib Pr/Format.lean (Turn, Turn.Y, Turn.Z, Turn.mix, Turn.next, Turn.progress_next), read in full.
 
@@ -567,7 +567,7 @@ The bound of reported totals (7.4).
 
 ### Dependencies
 
-7.1 needs 3.1 and ArithmeticTensorProductFormulaPartVI 1.5, ArithmeticTensorProductFormulaPartVI 2.3, ArithmeticTensorProductFormulaPartVI 2.4, ArithmeticTensorProductFormulaPartVI 2.5, ArithmeticTensorProductFormulaPartVI 2.6, ArithmeticTensorProductFormulaPartVI 2.7, ArithmeticTensorProductFormulaPartVI 3.1 and ArithmeticTensorProductFormulaPartVI 3.4. 7.2 needs 4.1, 6.1, 7.1 and ArithmeticTensorProductFormulaPartVI 1.3, ArithmeticTensorProductFormulaPartVI 1.4, ArithmeticTensorProductFormulaPartVI 3.3, ArithmeticTensorProductFormulaPartVI 3.6 and ArithmeticTensorProductFormulaPartVI 3.7. 7.3 needs 3.4, 7.1, 7.2, ArithmeticTensorProductFormulaPartIV 4.2(iv) and ArithmeticTensorProductFormulaPartVI 1.5, ArithmeticTensorProductFormulaPartVI 2.6, ArithmeticTensorProductFormulaPartVI 2.7 and ArithmeticTensorProductFormulaPartVI 3.4. 7.4 needs 3.2, 3.4, 7.1–7.3 and ArithmeticTensorProductFormulaPartVI 1.2, ArithmeticTensorProductFormulaPartVI 1.3, ArithmeticTensorProductFormulaPartVI 1.4, ArithmeticTensorProductFormulaPartVI 1.5, ArithmeticTensorProductFormulaPartVI 2.6, ArithmeticTensorProductFormulaPartVI 2.7 and ArithmeticTensorProductFormulaPartVI 3.4. 7.5 needs 2.4, 3.4, 7.1, 7.3 and ArithmeticTensorProductFormulaPartVI 1.5, ArithmeticTensorProductFormulaPartVI 2.6 and ArithmeticTensorProductFormulaPartVI 2.7.
+7.1 needs 3.1 and ArithmeticTensorProductFormulaPartVI 1.5, ArithmeticTensorProductFormulaPartVI 2.3, ArithmeticTensorProductFormulaPartVI 2.5, ArithmeticTensorProductFormulaPartVI 2.6, ArithmeticTensorProductFormulaPartVI 2.7, ArithmeticTensorProductFormulaPartVI 3.1 and ArithmeticTensorProductFormulaPartVI 3.4. 7.2 needs 4.1, 6.1, 7.1 and ArithmeticTensorProductFormulaPartVI 1.3, ArithmeticTensorProductFormulaPartVI 1.4, ArithmeticTensorProductFormulaPartVI 3.3, ArithmeticTensorProductFormulaPartVI 3.6 and ArithmeticTensorProductFormulaPartVI 3.7. 7.3 needs 3.4, 7.1, 7.2, ArithmeticTensorProductFormulaPartIV 4.2(iv) and ArithmeticTensorProductFormulaPartVI 1.5, ArithmeticTensorProductFormulaPartVI 2.6, ArithmeticTensorProductFormulaPartVI 2.7 and ArithmeticTensorProductFormulaPartVI 3.4. 7.4 needs 3.2, 3.4, 7.1–7.3 and ArithmeticTensorProductFormulaPartVI 1.2, ArithmeticTensorProductFormulaPartVI 1.3, ArithmeticTensorProductFormulaPartVI 1.4, ArithmeticTensorProductFormulaPartVI 1.5, ArithmeticTensorProductFormulaPartVI 2.6, ArithmeticTensorProductFormulaPartVI 2.7 and ArithmeticTensorProductFormulaPartVI 3.4. 7.5 needs 2.4, 3.4, 7.1, 7.3 and ArithmeticTensorProductFormulaPartVI 1.5, ArithmeticTensorProductFormulaPartVI 2.6 and ArithmeticTensorProductFormulaPartVI 2.7.
 
 ## Layer 8: verification, one layer and one step
 
@@ -669,7 +669,7 @@ The by-hand inequalities of one step at x = E/r^4000 (8.5).
 
 ## Layer 9: parameters and the iteration
 
-### 9.1 Rates, tuned strategies and the compression property
+### 9.1 Rates, tuned strategies and the property Compressed
 
 Let N be a map from markets to ℕ (the *rates*) and fix a strategy for N (ArithmeticTensorProductFormulaPartVI §3.8) with pack size k₀, phases 0, …, last, direction sets D_i, weights w_i = (a_i, b_i), and moves sound with the factors ρ_i = 1 for i < last and ρ_last = 1/4 (phase indices modulo last + 1). Its *complexity* Θ is the largest of the sizes of its moves (as in 8.5), #D_0, last + 1, ⌈a_0⌉, ⌈b_0⌉, 10⁶ and 2^(k₀).
 
@@ -953,7 +953,7 @@ This roadmap owns:
 - formats, gates, rows and their evaluation, lines, letters and socket data, headers, stocks, files, validity and the stage of a stock, the bound for far exponents, and the seed (Layer 3);
 - tiles, tickets, sheets, panels and honest sellers from offers (Layer 4); packed rows, exchanges, cells, raw rows, piles and signed-digit rows (Layer 5); the auction and its cut (Layer 6);
 - turns, protocols of a turn, the survey, the vote among mixers and the design (Layer 7); the draft of a layer with its three reports and two files, the one-layer theorem and one step of a strategy (Layer 8);
-- rates, complexity, tuned and armed scales, the iteration and the compression property (Layer 9); the indexed stage, the last pass, tasks from a run and feedback at one scale (Layer 10);
+- rates, complexity, tuned and armed scales, the iteration and the property Compressed (Layer 9); the indexed stage, the last pass, tasks from a run and feedback at one scale (Layer 10);
 - the instance of the feedback class in the library's form and under meshes, with the press at one scale (9.3, 10.5) (Layer 11); the comparison with the manuscripts (Layer 12).
 
 The feedback class is stated in ArithmeticTensorProductFormulaPartIV §8.1, whose status names this roadmap as the place of its proof; 11.1 is that proof, the instance of the class. The press theorem under meshes, 11.2, has its one owner here. ArithmeticTensorProductFormulaPartVI owns the hypothesis (M) (its §7.1) and the strategies from meshes (its §7.4), and leaves the conclusion under (M) to this roadmap, which proves it in Layers 9–11 from those two sections.
@@ -965,9 +965,9 @@ Left to other roadmaps, by section, and not restated here:
 - ArithmeticTensorPricesPartII §8.4: dual-test prices, their wire pseudometric, laws, compactness and insertion.
 - BooleanCircuitsAndBitArithmetic §4.4: signed digits.
 - DecisionTreeComplexity §1.1: decision trees on n Boolean variables and their depth.
-- Already in the libraries: finite sums and products, expansion of a product of sums, extension of functions along injections, choice, the ceiling logarithm and signs (From Mathlib, below); Boolean decision trees with their output and depth (From Tau Ceti, below).
+- Already in the libraries: finite sums and products, expansion of a product of sums, extension of functions along injections, choice, the ceiling logarithm and signs (From Mathlib, below); Boolean decision trees with their output and depth, and comparison trees with their value, cost and grafting laws (From Tau Ceti, below).
 
-Decision trees with values in any set, their cost on an input, grafting, the count of subtrees at bounded depth and the run of a tree through a coded pool are general objects that DecisionTreeComplexity does not state; this roadmap adds them as the section DecisionTreeComplexity §1.5 (Exact supplier contracts, below). The added section serves every roadmap that runs query algorithms on bits. The size of decision trees, which DecisionTreeComplexity leaves out, stays out: the count concerns the subtrees of one given tree and defines no measure of a function. The comparison trees of ComparisonSortingAndSelection query comparisons, not bits, and neither kind of tree is a case of the other.
+Decision trees with values in any set, their cost on an input, grafting, the count of subtrees at bounded depth and the run of a tree through a coded pool are general objects that DecisionTreeComplexity does not state; this roadmap adds them as the section DecisionTreeComplexity §1.5 (Exact supplier contracts, below). The added section serves every roadmap that runs query algorithms on bits. The size of decision trees, which DecisionTreeComplexity leaves out, stays out: the count concerns the subtrees of one given tree and defines no measure of a function. A comparison tree of ComparisonSortingAndSelection is such a tree over the pairs (i, j) of items, run on the input whose bit at (i, j) says whether item i is smaller than item j; its value, its cost and its grafting are those of DecisionTreeComplexity §1.5 at that input, and the Tau Ceti declarations of comparison trees are the case of DecisionTreeComplexity §1.5(a) that the library has (From Tau Ceti, below). That roadmap's statements concern those inputs only, and none of them is restated here. A tree on bits is not a comparison tree.
 
 ## Exact supplier contracts
 
@@ -984,6 +984,7 @@ Decision trees with values in any set, their cost on an input, grafting, the cou
 ### From Tau Ceti
 
 - `TauCeti.DecisionTree`, `TauCeti.DecisionTree.eval` and `TauCeti.DecisionTree.depth` (TauCeti/Combinatorics/DecisionTree/Basic.lean): decision trees on the variables Fin n with outputs in Bool, their output and their depth. They are the case of DecisionTreeComplexity §1.5 with V = Fin n and α = Bool.
+- `TauCeti.CompTree`, `TauCeti.CompTree.eval`, `TauCeti.CompTree.cost`, `TauCeti.CompTree.bind`, `TauCeti.CompTree.eval_bind` and `TauCeti.CompTree.cost_bind` (TauCeti/Combinatorics/ComparisonTree/Basic.lean): comparison trees on n items with values in α, which follow the left subtree of a node (i, j) when x i < x j and the right one otherwise, their value and cost at x : Fin n → β for a linear order β, and grafting at the leaves, which composes the values and adds the costs. Sending a node (i, j) with subtrees l, r to the node of DecisionTreeComplexity §1.5 that queries (i, j) with t₀ = r and t₁ = l makes such a tree the case V = Fin n × Fin n of DecisionTreeComplexity §1.5, run on the input (i, j) ↦ [x i < x j]; the two grafting laws are then DecisionTreeComplexity §1.5(a) at that input.
 
 ### From TauCetiRoadmap.DecisionTreeComplexity
 
@@ -1011,7 +1012,7 @@ Decision trees with values in any set, their cost on an input, grafting, the cou
 - §1.1: packets P_u(r) and heads H_u of 𝔽₂^k (Conventions).
 - §§1.2–1.4 with 1.3(i) and 1.3(ii): frames, fabrics, good fabrics, loads, W, the potential of a weight and mixedness; Σ_z load = 2W on a good fabric, and W is at most the potential (3.2, 3.4, 6.1, 7.4).
 - §1.5: repacking along an additive bijection, which keeps goodness, W, loads and potentials (7.4).
-- §§2.3–2.7: mixers, the short deck, dispersion, scores, banks and the mixed repacking by a least bank (7.1, 7.3–7.5).
+- §§2.3 and 2.5–2.7: mixers, the short deck, dispersion, scores, banks and the mixed repacking by a least bank (7.1, 7.3–7.5).
 - §§3.1–3.8: markets and shapes, layouts, plans and patterns, validity, stencils and moves, quotes, fair fees, kept widths, the best mode, piles, outcomes, sound moves, strategies and the strategy class (4.1–4.3, 5.1, 7.1, 7.2, 8.5, 9.1, 9.4).
 - §6.1: 𝒞-meshes, which at 𝒞 = 𝒞_ℚ are the meshes of ArithmeticTensorProductFormulaPartV §6.1 (11.2).
 - §7.1: the hypothesis (M), that is (M_𝒞) at 𝒞 = 𝒞_ℚ (9.5, 11.2); §7.4: strategies from meshes, under (M) (9.5, 11.2).
