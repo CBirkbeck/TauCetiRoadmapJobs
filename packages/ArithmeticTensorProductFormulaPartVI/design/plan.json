@@ -408,7 +408,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "HeckeWeil/Flats/Press/Discrepancy.lean (dispersion_eq, deck, best_variance)"
+      "where": "HeckeWeil/Flats/Press/Discrepancy.lean (dispersion_eq, deck, best_variance); HeckeWeil/Flats/Press/Score.lean (diff)"
      },
      "prerequisites": [
       "target:1.1",
@@ -621,9 +621,9 @@
      "api": [],
      "tests": [
       {
-       "name": "ties",
-       "kind": "degenerate",
-       "statement": "kept_0 = kept_1 gives the best mode 0."
+       "name": "both modes bound W′",
+       "kind": "computation",
+       "statement": "kept_0 = 3, kept_1 = 5: an outcome needs W′ ≤ 3 and its loads are bounded by the piles of mode 0; one mode only would allow W′ = 5, the larger mode would use the piles of mode 1."
       }
      ]
     },
@@ -1265,7 +1265,7 @@
    "sections": [
     "§4.5"
    ],
-   "what": "the CN inequality for every class (cited on Needs lines without the sign while the roadmap has no content pull request)"
+   "what": "the CN inequality for every class, its clause (f), cited there from ArithmeticTensorProductFormulaPartIII §6.1(a)"
   },
   {
    "roadmap": "CATZeroSpaces",
