@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularCategoryCongruenceAndGalois~10",
+  "head": "4e02ff3024e40c0c7036f06902d5dadbdaa99575",
+  "pr": 7706,
+  "folder": "ModularCategoryCongruenceAndGalois",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 155 changed lines since 75ec326. The three findings of the previous review (linear invariance of the signature, citation of PivotalSpherical 6.9, the Deligne-product dimension formula) are repaired; every identity and Check of Layer 6 recomputed; [NRWZ] Definition 3.1, Lemma 3.3, Theorem 3.5, proof of Theorem 4.1 and [DLN] Theorem II(iii) read in the sources; 19 supplier citations resolved; dependency, section and citation-form checks clean; Suggested.lean elaborates with four sorry warnings only; automatic checks all passed. Two small corrections: the fingerprint record entry is stale after the reworded Summary sentence; the product formula of 6.3 is also stated by an open revision of PivotalSpherical (#6759). The pull request's head has since moved to e30e9f5, which changes only PivotalSpherical.",
+  "text": "657f393b1b4b225a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4e02ff3024e40c0c7036f06902d5dadbdaa99575",
+   "head": "34618803c6657107cd9b709e5f3bafe0fecac7f5",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "ModularCategoryCongruenceAndGalois"
+   ],
+   "corrections": true,
+   "onto": "e30e9f5cfab0a025f7a87a0ed10bd08a5e87a34b"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in that record file, the `[[roadmap]]` entry for ModularCategoryCongruenceAndGalois must change `digest = \"1606d396ff20…\"` to `digest = \"c59f67d0f1182c729d3fdfc1e698d4fd6d7f2a22836b71b6ad80878ae7",
+    "where": "goals/fingerprint-changes/PivotalSpherical-galois-conjugation.toml, its ModularCategoryCongruenceAndGalois [[roadmap]] entry",
+    "raised": "PRREVIEW-ModularCategoryCongruenceAndGalois~10"
+   }
+  ]
+ }
+}
