@@ -1,16 +1,16 @@
 # Roadmap: twisted bundles and hermitian pencils, part V: Frobenius on jets, the endpoint statements and the exclusion statement
 
-**Summary.** The results this roadmap serves are two theorems in positive characteristic that
-DivisorClassesOnSurfacesOverFiniteFields states given named inputs: for a smooth projective scheme
-of dimension at most two over a finite field F and a prime ℓ other than the characteristic, classes
-of line bundles span the part of H²(X_F̄, ℚ_ℓ(1)) fixed by Frobenius; and, for an abelian variety
-over a global function field, the Tate–Shafarevich group is finite and the Birch and
+**Summary.** The results this roadmap serves are two theorems in positive characteristic that the
+planned roadmap DivisorClassesOnSurfacesOverFiniteFields is to state given named inputs: for a smooth
+projective scheme of dimension at most two over a finite field F and a prime ℓ other than the
+characteristic, classes of line bundles span the part of H²(X_F̄, ℚ_ℓ(1)) fixed by Frobenius; and, for
+an abelian variety over a global function field, the Tate–Shafarevich group is finite and the Birch and
 Swinnerton-Dyer formula holds. They are reached through TwistedBundlesAndHermitianPencils, which
-derives the first from its exclusion statement, a uniform bound on Brauer images of relative
-classes on surfaces over an algebraic closure of 𝔽_p. This fifth part of that series derives the
-exclusion statement from bounded exponent of boards (RankGapsOnThickCrossesPartII), the geometric
-deformation statement (Part III) and the compression statement (Part IV), and proves the three
-endpoint statements from which Part IV derives compression.
+derives the first from its exclusion statement, a uniform bound on Brauer images of relative classes on
+surfaces over an algebraic closure of 𝔽_p. This fifth part of that series derives the exclusion
+statement from bounded exponent of boards (RankGapsOnThickCrossesPartII), the geometric deformation
+statement (Part III) and the compression statement (Part IV), and proves the three endpoint statements
+from which Part IV derives compression.
 
 The objects are a panel U over a field k of characteristic p > 0, a surface X with an ample curve
 D = {x = 0} carrying 2d marked points, with the thickenings D_m = {x^m = 0}, the jets X_j of a path of
@@ -156,17 +156,18 @@ hypotheses supplied by its own terms. A statement written "given X" names, as X,
 cited section; the statement here is the implication, and its conclusion is not asserted here
 without X.
 
-**(vi) Section ids and statuses.** Sections are numbered k.j, the j-th lettered item of the
-specification's §k being k.j, as in TwistedBundlesAndHermitianPencils; the specification's
-numbering is kept, so there are no sections 2.j, 5.j and 13.j: the notions of its §2 are those of
-Part IV named in Convention (ii), the availability statement of its §5 is 11.1, and its §13 is the
-comparison under Scope and ownership. Layer 0 and 11.2 are added. Status lines carry the words of
-TwistedBundlesAndHermitianPencils: "definition"; "T1", the route written is complete from Mathlib,
-Tau Ceti and the cited sections; "T2", the statement is exact and the route names the formal
-library's steps in order, the detailed proof being the formal library's at the files named;
-"applied", a cited section applied to the data; and "proved in the collection's Lean development",
-the formal library has a declaration with a closed proof at the locator. Nothing was built for this
-roadmap.
+**(vi) Section ids and statuses.** The statements from which this roadmap was made form a list numbered
+§1–§13, and the j-th lettered item of its §k is section k.j here (an unlettered §k is k.1), as in
+TwistedBundlesAndHermitianPencils. That numbering is kept, so there are no sections 2.j, 5.j and 13.j:
+the notions of its §2 are those of Part IV named in Convention (ii), the availability statement of its
+§5 is 11.1, and its §13 is the comparison under Scope and ownership. Layer 0 and 11.2 are added. A
+clause "in particular (the formal library's form)" states a section's result in the form in which the
+formal library states it. Status lines carry the words of TwistedBundlesAndHermitianPencils:
+"definition"; "T1", the route written is complete from Mathlib, Tau Ceti and the cited sections; "T2",
+the statement is exact and the route names the formal library's steps in order, the detailed proof
+being the formal library's at the files named; "applied", a cited section applied to the data; and
+"proved in the collection's Lean development", the formal library has a declaration with a closed proof
+at the locator. Nothing was built for this roadmap.
 
 **(vii) Sources.** OAI26lib is cited by file, relative to the folder
 lean/OAI/AlgebraicGeometry/FunctionFieldBSD of its repository, and by declaration; library
@@ -272,7 +273,7 @@ is affine because i_j∘ρ = F_a^(X_j) is affine and i_j is separated.
 
 *Needs:* SchemeAndStackFoundations §0.29; SchemeAndStackFoundations Layer 0 (its section on Frobenius
 on line bundles, thickenings and fibres); SchemeAndStackFoundations Layer 0 (its section on Frobenius
-through a thickening); TwistedBundlesAndHermitianPencilsPartIII 20.1; Tau Ceti
+through a thickening); TwistedBundlesAndHermitianPencilsPartIII §20.1; Tau Ceti
 `AlgebraicGeometry.Scheme.iterateFrobenius_naturality`.
 
 **Checks.**
@@ -311,7 +312,7 @@ and cancellation of the closed immersions ι_R, i_j, κ and D ⊂ X, the last tw
 Frobenius is the identity on points, and the marks are the images of the marked points.
 (v) F_a∘F_q = F_(q+a), with the cartesian squares of 1.1(i).
 
-*Needs:* 1.1; TwistedBundlesAndHermitianPencilsPartIII 20.1; RankGapsOnThickCrosses §1.2.
+*Needs:* 1.1; TwistedBundlesAndHermitianPencilsPartIII §20.1; RankGapsOnThickCrosses §1.2.
 
 **Checks.**
 
@@ -341,7 +342,7 @@ TwistedBundlesAndHermitianPencilsPartIV §3.1 hold for U:
   (Fr_(q,j,m))_*M is an iterated extension of j·p^q copies of the direct image along i_(j,m) of
   (Fr_(q,m))_*(M|_(D_(mp^q))).
 
-In particular (the specified form, the named statement of TwistedBundlesAndHermitianPencilsPartIV
+In particular (the formal library's form, the named statement of TwistedBundlesAndHermitianPencilsPartIV
 §3.1): the push laws hold for every panel over every algebraically closed field of characteristic p.
 
 Route (T2).
@@ -378,7 +379,7 @@ Route (T2).
   image is exact, using Fr_(q,j,m)∘i_(jp^q,mp^q) = i_(j,m)∘Fr_(q,m).
 
 *Needs:* 1.1; TwistedBundlesAndHermitianPencilsPartIV §§1.1, 1.2 and 3.1;
-TwistedBundlesAndHermitianPencilsPartIII 20.1; RankGapsOnThickCrosses §1.2; SchemeAndStackFoundations
+TwistedBundlesAndHermitianPencilsPartIII §20.1; RankGapsOnThickCrosses §1.2; SchemeAndStackFoundations
 Layer 0 (its section on fibres, the projection formula, ranks and duality of direct images along
 affine and finite locally free morphisms); SchemeAndStackFoundations Layer 0 (its section on
 Frobenius on line bundles, thickenings and fibres); SchemeAndStackFoundations Layer 2 (its section on
@@ -399,7 +400,7 @@ bundle, with uniform constants); NashBlowups §5.3.
 
 Locator: OAI26lib, HermitianEndpoint/PushSpec.lean (PushLaws, PushGood); HermitianEndpoint/PushProof.lean
 (laws, for every panel over a perfect field, and the instance of PushGood). Status: T2; proved in the
-collection's Lean development, the general form by the lemma laws and the specified form closed in
+collection's Lean development, the general form by the lemma laws and the named statement closed in
 Assembly/TateSurface.lean (Endpoint.PushGood.functionBSD).
 
 ### 4.1 Vanishing on dilated families
@@ -420,7 +421,7 @@ Prove that the dilation laws of TwistedBundlesAndHermitianPencilsPartIV §3.2 ho
   for every such M and every corner K_(b,m,n), the restriction of (Fr_(q,m))_*M to K_(b,m,n), twisted
   by the pull-back of A, has no nonzero global section.
 
-In particular (the specified form, the named statement of TwistedBundlesAndHermitianPencilsPartIV
+In particular (the formal library's form, the named statement of TwistedBundlesAndHermitianPencilsPartIV
 §3.2): the dilation laws hold for every dilated family over every algebraically closed field of
 characteristic p.
 
@@ -453,12 +454,13 @@ Route (T2).
   thickenings are filtered by flat layers), so M is flat over C; a nonzerodivisor s of O_C acts on the
   direct image through s^(p^q), again a nonzerodivisor of the domain O_C.
 
-*Needs:* 0.1; 1.1; TwistedBundlesAndHermitianPencilsPartIV §3.2; TwistedBundlesAndHermitianPencilsPartIII
-20.2; RankGapsOnThickCrosses §§1.1 and 1.2; SchemeAndStackFoundations Layer 0 (its section on fibres,
-the projection formula, ranks and duality of direct images along affine and finite locally free
-morphisms); SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings
-and fibres); SchemeAndStackFoundations Layer 2 (its section on divisor sequences and Euler
-characteristics along nilpotent ideals); SchemeAndStackFoundations §§2.6, 3.2 and 3.3;
+*Needs:* 0.1; 1.1; TwistedBundlesAndHermitianPencilsPartIV §3.2;
+TwistedBundlesAndHermitianPencilsPartIII §20.2; RankGapsOnThickCrosses §§1.1 and 1.2;
+SchemeAndStackFoundations Layer 0 (its section on fibres, the projection formula, ranks and duality
+of direct images along affine and finite locally free morphisms); SchemeAndStackFoundations Layer 0
+(its section on Frobenius on line bundles, thickenings and fibres); SchemeAndStackFoundations
+Layer 2 (its section on divisor sequences and Euler characteristics along nilpotent ideals);
+SchemeAndStackFoundations §§2.6, 3.2 and 3.3;
 SchemeAndStackFoundations Layer 3 (its section on negative twists and kernel bundles on curves);
 AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle,
 with uniform constants).
@@ -475,7 +477,7 @@ Locator: OAI26lib, HermitianEndpoint/DilateSpec.lean (TorsionFreeOver, DilateLaw
 HermitianEndpoint/DilateProof.lean (laws, for every dilated family over a perfect field, and the
 instance of DilateVanish); HermitianEndpoint/DilatePolarize.lean, RegularPull.lean,
 DilateCorner.lean and Vanishing.lean. Status: T2; proved in the collection's Lean development, the
-general form by the lemma laws and the specified form closed in Assembly/TateSurface.lean
+general form by the lemma laws and the named statement closed in Assembly/TateSurface.lean
 (Endpoint.DilateVanish.functionBSD).
 
 ### Examples
@@ -489,14 +491,15 @@ general form by the lemma laws and the specified form closed in Assembly/TateSur
 
 1.1 uses SchemeAndStackFoundations §0.29, SchemeAndStackFoundations Layer 0 (its sections on Frobenius
 on line bundles, thickenings and fibres and on Frobenius through a thickening) and
-TwistedBundlesAndHermitianPencilsPartIII 20.1. 1.2 uses 1.1, TwistedBundlesAndHermitianPencilsPartIII
-20.1 and RankGapsOnThickCrosses §1.2. 3.1 uses 1.1, TwistedBundlesAndHermitianPencilsPartIV §§1.1, 1.2
-and 3.1, TwistedBundlesAndHermitianPencilsPartIII 20.1, RankGapsOnThickCrosses §1.2,
+TwistedBundlesAndHermitianPencilsPartIII §20.1. 1.2 uses 1.1,
+TwistedBundlesAndHermitianPencilsPartIII §20.1 and RankGapsOnThickCrosses §1.2. 3.1 uses 1.1,
+TwistedBundlesAndHermitianPencilsPartIV §§1.1, 1.2 and 3.1,
+TwistedBundlesAndHermitianPencilsPartIII §20.1, RankGapsOnThickCrosses §1.2,
 SchemeAndStackFoundations Layer 0 (its sections on direct images along affine morphisms and on
 Frobenius on line bundles), SchemeAndStackFoundations Layer 2 (its section on divisor sequences),
 SchemeAndStackFoundations §§2.6 and 3.3, AlgebraicModuliForArithmeticGeometry Layer 1 (its section on
 regularity for an ample line bundle) and NashBlowups §5.3. 4.1 uses 0.1, 1.1,
-TwistedBundlesAndHermitianPencilsPartIV §3.2, TwistedBundlesAndHermitianPencilsPartIII 20.2,
+TwistedBundlesAndHermitianPencilsPartIV §3.2, TwistedBundlesAndHermitianPencilsPartIII §20.2,
 RankGapsOnThickCrosses §§1.1 and 1.2, SchemeAndStackFoundations Layer 0 (the same two sections),
 SchemeAndStackFoundations Layer 2 (its section on divisor sequences), SchemeAndStackFoundations
 §§2.6, 3.2 and 3.3, SchemeAndStackFoundations Layer 3 (its section on negative twists and kernel
@@ -505,10 +508,12 @@ an ample line bundle).
 
 ## Layer 2: roots, rounding and comparison
 
-Throughout, U is a panel of degree d over k, of characteristic p, R a path of U and j, m ≥ 1; in 6.1–6.3
-and 7.3, n ≥ 1 with p ∤ n; no smoothness is assumed in 6.1–8.2. Roots of twisted lines lift along
-returns; the charges of admissible gerbes are rounded by Euclidean division of digits; and a uniform
-regularity budget compares the Frobenius pushes of twisted bundles with the templates at the marks.
+Throughout, U is a panel of degree d over k, of characteristic p, R a path of U and j, m ≥ 1. 6.2, the
+existence statement of 6.3 and 7.3 take n ∈ ℕ with p ∤ n (so n ≥ 1); 6.1 holds for every n ∈ ℕ on
+every scheme, and matching (6.3), smallness (7.2), 8.2 and 8.4 are for every n ∈ ℕ. No smoothness is
+assumed in 6.1–8.2. Roots of twisted lines lift along returns; the charges of admissible gerbes are
+rounded by Euclidean division of digits; and a uniform regularity budget compares the Frobenius pushes
+of twisted bundles with the templates at the marks.
 
 ### 6.1 Roots of twisted lines
 
@@ -521,7 +526,8 @@ Prove, on a scheme X:
   ℓ^a-Frobenius F of X.
 
 (a) holds in every commutative group, here the group of isomorphism classes of twisted lines
-(Conventions (iii)).
+(Conventions (iii)). n ∈ ℕ is arbitrary; in particular 6.1 holds for n ≥ 1 with p ∤ n, the range in
+which 6.2, 6.3 and 7.3 apply it.
 
 Route (T1). (a) With α·r + β·n = 1 in ℤ (Bézout, Mathlib `Nat.gcd_eq_gcd_ab`),
 T = (T^r)^α·(T^n)^β ≅ (T₁^r)^α·(T₁^n)^β = T₁. (b) T^α has curvature 1, so it is neutral of index one and
@@ -595,10 +601,10 @@ Let G be a commutative group with elements L_1, …, L_β, n, r ≥ 1 and digits
 u_i = ⌊v_i·r/n⌋ and w_i = v_i·r − n·u_i. Prove that u_i < r, w_i < n and
 lattice(v)^r·(lattice(u)^(−1))^n = lattice(w).
 
-Route (T1). Euclidean division v_i·r = n·u_i + w_i (Mathlib `Nat.div_add_mod`); v_i < n gives
-u_i < r; then lattice(v)^r = lattice(u)^n·lattice(w) exponent by exponent.
+Route (T1). Euclidean division v_i·r = n·u_i + w_i (`Nat.div_add_mod`, of Lean's core library); v_i < n
+gives u_i < r; then lattice(v)^r = lattice(u)^n·lattice(w) exponent by exponent.
 
-*Needs:* Mathlib `Nat.div_add_mod`.
+*Needs:* Lean core `Nat.div_add_mod`.
 
 **Checks.**
 
@@ -704,8 +710,8 @@ proved in the collection's Lean development.
 
 Let k be infinite. Prove: for every D ∈ ℤ there is d₁ such that for all j ≥ 1, every line bundle C on X
 and all vector bundles B of rank a and E of rank e on X_j: if (i_j^*B)^∨ ⊗ C is regular at d₁ and
-i_j^*E ⊗ C^(−1) is regular at D, then B^⊕e hits E^⊕a at the marks of X_j. In particular (the specified
-form) this holds over every algebraically closed field.
+i_j^*E ⊗ C^(−1) is regular at D, then B^⊕e hits E^⊕a at the marks of X_j. In particular (the formal
+library's form) this holds over every algebraically closed field.
 
 Route (T2). d₁ = −g₀ − t₀ − D, with t₀ and g₀ the tensor and generation constants of the rules on X.
 By the tensor rule i_j^*(B^∨ ⊗ E) is regular at −g₀, hence globally generated and acyclic. So B^∨ ⊗ E is
@@ -716,21 +722,23 @@ globally generated, and the general position of SchemeAndStackFoundations Layer 
 general position and covers by unit loci), over the infinite k, gives a morphism bijective at every
 mark.
 
-*Needs:* TwistedBundlesAndHermitianPencilsPartIII 20.1; AlgebraicModuliForArithmeticGeometry Layer 1 (its
+*Needs:* TwistedBundlesAndHermitianPencilsPartIII §20.1; AlgebraicModuliForArithmeticGeometry Layer 1 (its
 section on regularity for an ample line bundle, with uniform constants); SchemeAndStackFoundations
 Layer 2 (its section on generation along thickenings); SchemeAndStackFoundations Layer 2 (its section on
 general position and covers by unit loci).
 
 **Checks.**
 
-- *k infinite is used.* Over 𝔽₂, on ℙ¹ with M = O, N = O(1) and the three rational points, every
-  morphism M → N is a nonzero linear form x, y or x + y, which vanishes at one of the three points; no
-  morphism is bijective at all three, although Hom(M, N) = O(1) is globally generated.
+- *k infinite is used.* Over 𝔽₂, on ℙ¹ with M = O, N = O(1) and the three rational points (0 : 1),
+  (1 : 0) and (1 : 1), Hom(M, N) = H⁰(ℙ¹, O(1)) has the four elements 0, x, y and x + y: the zero
+  morphism is bijective nowhere, and x, y and x + y vanish at (0 : 1), (1 : 0) and (1 : 1)
+  respectively. So no morphism is bijective at all three, although Hom(M, N) = O(1) is globally
+  generated.
 
 Locator: OAI26lib, HermitianEndpoint/LatticeRepresentatives/Compare.lean (compare_jet);
 HermitianEndpoint/LatticeRepresentatives/Jet.lean (eventually_bijective, hit_generated, hit_copies,
 generated_jet). Status: T2; proved in the collection's Lean development, its declaration compare_jet
-being stated over an algebraically closed field of any characteristic, the specified form; the
+being stated over an algebraically closed field of any characteristic, the form given in particular; the
 general-position lemmas it rests on (hit_generated, hit_copies) need only an infinite field, and the
 infinite-field statement here rests on the general position of SchemeAndStackFoundations Layer 2.
 
@@ -739,32 +747,31 @@ infinite-field statement here rests on the general position of SchemeAndStackFou
 Let k be algebraically closed, U a panel over k, R a path of U whose total space is smooth of relative
 dimension 2 over its base, and L_1, …, L_β line bundles on X. Prove: there is d₁ such that for all
 j, m ≥ 1, every return s for (j, m, a), all jet templates K on C_(j,m) with allowance c, proxy rank a_K
-and filtration length b_K, all n ≥ 1 with p ∤ n, twisted lines T, line bundles C on X and M on D, and
+and filtration length b_K, all n ∈ ℕ, twisted lines T, line bundles C on X and M on D, and
 every vector bundle B of rank a_K on X_j: if T is small for (L, n, C), s, T, M match at n,
 (i_j^*B)^∨ ⊗ C is regular at d₁, the proxy Y = B|_(C_(j,m)) ⊗ div^*M is tame (c, a_K) and Y tracks b_K
 copies into some model of K at the marks, then K samples curv T at n
-(TwistedBundlesAndHermitianPencilsPartIV §2.3). The specification states this for every n ∈ ℕ; sampling
-at n is defined in TwistedBundlesAndHermitianPencilsPartIV §2.3 for n ≥ 1 prime to p, and for every
-other n no q ≥ 1 has p^q ≡ 1 mod n, so its defining clause asks nothing beyond the threshold 1.
+(TwistedBundlesAndHermitianPencilsPartIV §2.3).
 
-Route (T2). d₁ is that of 8.3 for D = D₀ of 8.2. Given a twisted bundle G of index I and charge curv T,
-take q large for 8.2 with p^q ≡ 1 mod n, and g′, G′ on X_(jp^q) as in the sampling clause. Matching
-applies, since i_(jp^q)^*g′ = curv T = (curv T)^(p^q) ((curv T)^n = 1 by 7.2), and gives T′ with
-curv T′ = g′, i_(jp^q)^*T′ = T^(p^q) and T′|_(C′) ≅ tl(ψ^*div^*M), where C′ = C_(jp^q,mp^q) and
-ψ = Fr_(q,j,m). E′ = G′ ⊗ T′^(−1) is neutral. Its direct image E along the jet Frobenius is a vector
-bundle of rank #I·p^(3q): the total space is smooth of dimension 3 over the perfect k, so its absolute
-Frobenius is finite and flat of rank p^(3q) (SchemeAndStackFoundations Layer 0, its section on Frobenius
-on line bundles, (e)), and the jet Frobenius is its base change (1.1(i)). By base change over
-X ⊂ X_j, the closed fibre of E is the direct image along F_q^X of the restriction of E′ to X_(p^q), whose
-t-adic layers are p^q copies of E′|_X = V(G ⊗ T^(−p^q)) (the argument of 3.1, (layers), on the jet
-itself); so it is an iterated extension of p^q copies of F_(q*)V(G ⊗ T^(−p^q)), each regular at D₀ after
-⊗C^(−1) by 8.2, and so is the extension. 8.3 gives B^⊕(#I·p^(3q)) hitting
-E^⊕(a_K). Restricting to C_(j,m) and twisting by div^*M, Y^⊕(#I·p^(3q)) hits
-(E|_(C_(j,m)) ⊗ div^*M)^⊕(a_K), and base change in the cartesian square of 1.1(i) with the projection formula
-gives E|_(C_(j,m)) ⊗ div^*M ≅ ψ_*(E′|_(C′) ⊗ ψ^*div^*M) ≅ ψ_*(V(G′|_(C′))). G′|_(C′) is neutral, its charge
+Route (T2). d₁ is that of 8.3 for D = D₀ of 8.2. If n = 0, or if p divides n, no q ≥ 1 has p^q ≡ 1 mod
+n, and the threshold q ≥ 1 makes the sampling clause empty; so let n ≥ 1 be prime to p. Given a twisted
+bundle G of index I and charge curv T, take q large for 8.2 with p^q ≡ 1 mod n, and g′, G′ on X_(jp^q)
+as in the sampling clause. Matching applies, since i_(jp^q)^*g′ = curv T = (curv T)^(p^q)
+((curv T)^n = 1 by 7.2), and gives T′ with curv T′ = g′, i_(jp^q)^*T′ = T^(p^q) and
+T′|_(C′) ≅ tl(ψ^*div^*M), where C′ = C_(jp^q,mp^q) and ψ = Fr_(q,j,m). E′ = G′ ⊗ T′^(−1) is
+neutral. Its direct image E along the jet Frobenius is a vector bundle of rank #I·p^(3q): the total
+space is smooth of dimension 3 over the perfect k, so its absolute Frobenius is finite and flat of rank
+p^(3q) (SchemeAndStackFoundations Layer 0, its section on Frobenius on line bundles, (e)), and the jet
+Frobenius is its base change (1.1(i)). By base change over X ⊂ X_j, the closed fibre of E is the
+direct image along F_q^X of the restriction of E′ to X_(p^q), whose t-adic layers are p^q copies of E′|_X = V(G ⊗ T^(−p^q)) (the argument of 3.1,
+(layers), on the jet itself); so it is an iterated extension of p^q copies of F_(q*)V(G ⊗ T^(−p^q)),
+each regular at D₀ after ⊗C^(−1) by 8.2, and so is the extension. 8.3 gives B^⊕(#I·p^(3q)) hitting
+E^⊕(a_K). Restricting to C_(j,m) and twisting by div^*M, Y^⊕(#I·p^(3q)) hits (E|_(C_(j,m)) ⊗
+div^*M)^⊕(a_K), and base change in the cartesian square of 1.1(i) with the projection formula gives
+E|_(C_(j,m)) ⊗ div^*M ≅ ψ_*(E′|_(C′) ⊗ ψ^*div^*M) ≅ ψ_*(V(G′|_(C′))). G′|_(C′) is neutral, its charge
 g′|_(C′) being the curvature of T′|_(C′) ≅ tl(ψ^*div^*M), which is 1; so the module of the sampling
-clause is the vector bundle it presents, and RankGapsOnThickCrossesPartII §15.2's caution does not arise.
-With the proxy Y and the model it tracks into, this is the covering of
+clause is the vector bundle it presents, and RankGapsOnThickCrossesPartII §15.2's caution does not
+arise. With the proxy Y and the model it tracks into, this is the covering of
 TwistedBundlesAndHermitianPencilsPartIV §2.1.
 
 *Needs:* 1.1; 1.2; 3.1; 6.3; 7.2; 8.2; 8.3; TwistedBundlesAndHermitianPencilsPartIV §§2.1, 2.2 and 2.3;
@@ -793,11 +800,11 @@ development.
 6.1 uses RankGapsOnThickCrosses §§2.2 and 2.3, SchemeAndStackFoundations Layer 0 (its section on Frobenius
 on line bundles) and Mathlib. 6.2 uses 1.2, 6.1, RankGapsOnThickCrosses §§2.2, 2.3 and 2.8,
 RankGapsOnThickCrosses Conventions (iii) and EtaleCohomologyFoundations §F.0.4. 6.3 uses 1.2, 6.1 and 6.2.
-7.1 uses Mathlib. 7.2 uses RankGapsOnThickCrosses §2.2. 7.3 uses 6.3, 7.1, 7.2 and
+7.1 uses Lean's core library. 7.2 uses RankGapsOnThickCrosses §2.2. 7.3 uses 6.3, 7.1, 7.2 and
 TwistedBundlesAndHermitianPencilsPartIV §2.2. 8.1 uses AlgebraicModuliForArithmeticGeometry Layer 1 (its
 section on regularity for an ample line bundle). 8.2 uses 7.2, 8.1, RankGapsOnThickCrosses §2.3 and
 SchemeAndStackFoundations Layer 0 (its sections on direct images along affine morphisms and on Frobenius
-on line bundles). 8.3 uses TwistedBundlesAndHermitianPencilsPartIII 20.1,
+on line bundles). 8.3 uses TwistedBundlesAndHermitianPencilsPartIII §20.1,
 AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle) and
 SchemeAndStackFoundations Layer 2 (its sections on generation along thickenings and on general position).
 8.4 uses 1.1, 1.2, 3.1, 6.3, 7.2, 8.2, 8.3, TwistedBundlesAndHermitianPencilsPartIV §§2.1, 2.2 and 2.3,
@@ -1047,7 +1054,9 @@ Prove:
 Route (T1). (a) is 11.1, 3.1 and 4.1. (b) TwistedBundlesAndHermitianPencilsPartIV §12.1 derives the
 compression statement from the three named statements, which hold by (a).
 
-*Needs:* 3.1; 4.1; 11.1; TwistedBundlesAndHermitianPencilsPartIV §§2.4, 3.1, 3.2 and 12.1.
+*Needs:* 3.1; 4.1; 11.1; TwistedBundlesAndHermitianPencilsPartIV §§0.3, 2.4, 3.1, 3.2 and 12.1;
+TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2; TwistedBundlesAndHermitianPencils
+Conventions (iii); TwistedBundlesAndHermitianPencils §4.4; RankGapsOnThickCrossesPartII §15.2.
 
 Locator: OAI26lib, Assembly/TateSurface.lean (Endpoint.PushGood.functionBSD, Endpoint.DilateVanish.functionBSD,
 Endpoint.Available.functionBSD, Carrier.Compression.functionBSD). Status: added; T1; the closed terms
@@ -1073,26 +1082,29 @@ simultaneously nonspecial twists). 10.2 uses 10.1 and RankGapsOnThickCrosses §1
 SchemeAndStackFoundations §3.3, SchemeAndStackFoundations Layer 2 (its section on top cohomology) and
 AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle). 11.1
 uses 1.2, 7.3, 8.4, 9.2, 10.2, 10.3, TwistedBundlesAndHermitianPencilsPartIV §2.4,
-TwistedBundlesAndHermitianPencilsPartII Conventions (i) and Mathlib. 11.2 uses 3.1, 4.1, 11.1 and
-TwistedBundlesAndHermitianPencilsPartIV §§2.4, 3.1, 3.2 and 12.1.
+TwistedBundlesAndHermitianPencilsPartII Conventions (i) and Mathlib. 11.2 uses 3.1, 4.1, 11.1,
+TwistedBundlesAndHermitianPencilsPartIV §§0.3, 2.4, 3.1, 3.2 and 12.1,
+TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2, TwistedBundlesAndHermitianPencils
+Conventions (iii), TwistedBundlesAndHermitianPencils §4.4 and RankGapsOnThickCrossesPartII §15.2.
 
 ## Layer 4: the exclusion statement from bounded exponent
 
 Let k be a field of characteristic p and B a board of degree d and scale q_B over k
 (RankGapsOnThickCrosses §1.3, the integer it calls q) with surface X, curve D and tilt Q; the pair
 (X, D) is that of TwistedBundlesAndHermitianPencils §4.3. A board's panel has X and D smooth over k.
-β_ζ is the Brauer image of TwistedBundlesAndHermitianPencils §4.4, and exp_ζ the map of
-TwistedBundlesAndHermitianPencils Conventions (iii). The section shows that a level not bad at x kills a
-multiple of the Brauer image, turns bounded exponent and compression into the bound, and assembles the
-exclusion statement.
+exp_ζ is the map of TwistedBundlesAndHermitianPencils Conventions (iii), and, over an algebraically
+closed k, β_ζ is the Brauer image of TwistedBundlesAndHermitianPencils §4.4. The section shows that a
+level not bad at x kills a multiple of the Brauer image, turns bounded exponent and compression into the
+bound, and assembles the exclusion statement.
 
 ### 12.1 Levels that are not bad kill Brauer images
 
 Given injectivity at the generic point (TwistedBundlesAndHermitianPencils §3.1): if L = (N, g, c) is a
 level of B (RankGapsOnThickCrosses §2.8), ζ a root datum of order N on X, g carries the pair class u·v
 along ζ (TwistedBundlesAndHermitianPencilsPartIV §0.3; v ∈ H²(X, D; ℤ/N), u ∈ ℕ) and L is not bad at
-x ∈ ℤ, then (|x|·u)·exp_ζ(π v) = 0 in H²(X, 𝔾_m). For ζ pulled back from Spec k, exp_ζ(π v) = β_ζ(v).
-In particular (the specified form) this holds for every board over an algebraically closed field of
+x ∈ ℤ, then (|x|·u)·exp_ζ(π v) = 0 in H²(X, 𝔾_m). For k algebraically closed and ζ pulled back from
+Spec k, exp_ζ(π v) = β_ζ(v).
+In particular (the formal library's form) this holds for every board over an algebraically closed field of
 characteristic p.
 
 Route (T1 given the cited statements). g^x carries the pair class x·u·v, hence the class π(xuv)
@@ -1100,16 +1112,16 @@ Route (T1 given the cited statements). g^x carries the pair class x·u·v, hence
 and integral over k, hence noetherian and integral with regular local rings, and N ≠ 0 in k, so N is
 invertible on X and TwistedBundlesAndHermitianPencilsPartIV §0.7, through
 TwistedBundlesAndHermitianPencils §3.1, gives exp_ζ(π(xuv)) = x·u·exp_ζ(π v) = 0; the sign of x does
-not matter. Over an algebraically closed k, the specified form, this step is
+not matter. Over an algebraically closed k, the formal library's form, this step is
 TwistedBundlesAndHermitianPencilsPartIV §0.4, the case of §0.7 for smooth integral schemes.
 
-*Needs:* TwistedBundlesAndHermitianPencils §§3.1 and 4.3; TwistedBundlesAndHermitianPencilsPartIV §§0.3,
-0.4 and 0.7; RankGapsOnThickCrosses §§1.3 and 2.8.
+*Needs:* TwistedBundlesAndHermitianPencils §§3.1, 4.3 and 4.4; TwistedBundlesAndHermitianPencilsPartIV
+§§0.3, 0.4 and 0.7; RankGapsOnThickCrosses §§1.3 and 2.8.
 
 **Checks.**
 
 - With N = 1 the only level is (1, 1, 1), H²(X, D; ℤ/1) = 0, and the conclusion is 0 = 0.
-- x = 0 gives nothing: g^0 = 1 always has a generic line, and (0·u)·β = 0.
+- x = 0 gives nothing: g^0 = 1 always has a generic line, and (0·u)·exp_ζ(π v) = 0.
 
 Locator: OAI26lib, BoundedGerbeExponent/Arithmetic.lean (br_kill). Status: T1 given the cited statements;
 proved in the collection's Lean development.
@@ -1143,8 +1155,8 @@ Route (T1 given the cited statements).
 - (5) 12.1 with u = c_Δ: b = |x|·c_Δ has 1 ≤ b ≤ κ·c_Δ and b·β_ζ(v) = 0.
 
 *Needs:* 12.1; TwistedBundlesAndHermitianPencils §§3.1, 4.3 and 4.4; TwistedBundlesAndHermitianPencilsPartIV
-§§0.3 and 12.1; TwistedBundlesAndHermitianPencilsPartIII 24.1; TwistedBundlesAndHermitianPencilsPartIII 24.2;
-RankGapsOnThickCrosses §§1.3 and 2.8; RankGapsOnThickCrossesPartII §§15.2 and 15.3.
+§§0.3 and 12.1; TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2; RankGapsOnThickCrosses §§1.3
+and 2.8; RankGapsOnThickCrossesPartII §§15.2 and 15.3.
 
 **Checks.**
 
@@ -1161,7 +1173,7 @@ Let p be a prime. Given injectivity at the generic point (TwistedBundlesAndHermi
 compression statement (TwistedBundlesAndHermitianPencilsPartIV §12.1) and the geometric deformation
 statement (TwistedBundlesAndHermitianPencilsPartIII, its section 25.1): if every board over every
 algebraically closed field of characteristic p has bounded exponent, then Excl(p) holds
-(TwistedBundlesAndHermitianPencils §4.5). In particular (the specified form), given the same three
+(TwistedBundlesAndHermitianPencils §4.5). In particular (the formal library's form), given the same three
 statements and bounded exponent for every board over every algebraically closed field of prime
 characteristic, Excl(p) holds for every prime p.
 
@@ -1177,7 +1189,7 @@ the p^n-power Frobenius of a model, and models give the same germ for all suffic
 an endomorphism f of the pair with underlying morphism F_n, 12.2 gives the bound for (f, ℓ, p^n).
 
 *Needs:* 12.2; TwistedBundlesAndHermitianPencils §§3.1, 4.1, 4.3, 4.4 and 4.5; TwistedBundlesAndHermitianPencilsPartIV
-§12.1; TwistedBundlesAndHermitianPencilsPartIII 25.1; RankGapsOnThickCrosses §§1.2 and 1.4;
+§12.1; TwistedBundlesAndHermitianPencilsPartIII §25.1; RankGapsOnThickCrosses §§1.2 and 1.4;
 RankGapsOnThickCrossesPartII §15.3.
 
 **Checks.**
@@ -1208,7 +1220,7 @@ for every board over every algebraically closed field of characteristic p from i
 
 *Needs:* 12.3; RankGapsOnThickCrossesPartII §§8.3, 14.3, 15.1 and 15.3; RankTestsAndBlockApproximation
 §§6.2 and 8.7; PlanarPricesInPositiveCharacteristic §6.4; TwistedBundlesAndHermitianPencils §§3.1 and 4.5;
-TwistedBundlesAndHermitianPencilsPartIV §12.1; TwistedBundlesAndHermitianPencilsPartIII 25.1.
+TwistedBundlesAndHermitianPencilsPartIV §12.1; TwistedBundlesAndHermitianPencilsPartIII §25.1.
 
 Locator: OAI26lib, BoundedGerbeExponent/UniformBound.lean (boundedExponent, exclusion), with the inputs at
 their lines of use in BoundedGerbeExponent/Arithmetic.lean; closed in Assembly/TateSurface.lean
@@ -1218,32 +1230,31 @@ Lean development.
 ### Examples
 
 - On every board the level with N = 1 is (1, 1, 1) (RankGapsOnThickCrosses §2.8, Checks): 12.1 reads
-  0 = 0, and in 12.2 the case t = 0, the only one with a root datum of order a power of ℓ when ℓ = char k,
-  is met with b = 1.
+  0 = 0, and in 12.2 the case t = 0 is met with b = 1.
 
 ### Dependencies
 
-12.1 uses TwistedBundlesAndHermitianPencils §§3.1 and 4.3, TwistedBundlesAndHermitianPencilsPartIV
+12.1 uses TwistedBundlesAndHermitianPencils §§3.1, 4.3 and 4.4, TwistedBundlesAndHermitianPencilsPartIV
 §§0.3, 0.4 and 0.7 and RankGapsOnThickCrosses §§1.3 and 2.8. 12.2 uses 12.1,
 TwistedBundlesAndHermitianPencils §§3.1, 4.3 and 4.4, TwistedBundlesAndHermitianPencilsPartIV §§0.3 and
-12.1, TwistedBundlesAndHermitianPencilsPartIII 24.1, TwistedBundlesAndHermitianPencilsPartIII 24.2,
-RankGapsOnThickCrosses §§1.3 and 2.8 and RankGapsOnThickCrossesPartII §§15.2 and 15.3. 12.3 uses 12.2,
-TwistedBundlesAndHermitianPencils §§3.1, 4.1, 4.3, 4.4 and 4.5, TwistedBundlesAndHermitianPencilsPartIV
-§12.1, TwistedBundlesAndHermitianPencilsPartIII 25.1, RankGapsOnThickCrosses §§1.2 and 1.4 and
+12.1, TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2, RankGapsOnThickCrosses §§1.3 and 2.8
+and RankGapsOnThickCrossesPartII §§15.2 and 15.3. 12.3 uses 12.2, TwistedBundlesAndHermitianPencils
+§§3.1, 4.1, 4.3, 4.4 and 4.5, TwistedBundlesAndHermitianPencilsPartIV §12.1,
+TwistedBundlesAndHermitianPencilsPartIII §25.1, RankGapsOnThickCrosses §§1.2 and 1.4 and
 RankGapsOnThickCrossesPartII §15.3. 12.4 uses 12.3, RankGapsOnThickCrossesPartII §§8.3, 14.3, 15.1 and
 15.3, RankTestsAndBlockApproximation §§6.2 and 8.7, PlanarPricesInPositiveCharacteristic §6.4,
 TwistedBundlesAndHermitianPencils §§3.1 and 4.5, TwistedBundlesAndHermitianPencilsPartIV §12.1 and
-TwistedBundlesAndHermitianPencilsPartIII 25.1.
+TwistedBundlesAndHermitianPencilsPartIII §25.1.
 
 ## Downstream consumers
 
 - A roadmap that reaches the Tate conjecture for divisors on smooth projective schemes of dimension at
   most two over finite fields combines 12.3 or 12.4, with their named inputs, and the deductions of
-  TwistedBundlesAndHermitianPencils §§5.2 and 5.3(b), which take the exclusion statement as a hypothesis.
-  DivisorClassesOnSurfacesOverFiniteFields states that conjecture, finiteness of Tate–Shafarevich groups
-  and the Birch and Swinnerton-Dyer formula for abelian varieties over global function fields given named
-  inputs; the comparison under Scope and ownership below records which of those inputs this roadmap's
-  statements account for.
+  TwistedBundlesAndHermitianPencils §§5.2 and 5.3(b), which take the exclusion statement as a
+  hypothesis. The planned roadmap DivisorClassesOnSurfacesOverFiniteFields is to state that conjecture,
+  finiteness of Tate–Shafarevich groups and the Birch and Swinnerton-Dyer formula for abelian varieties
+  over global function fields given named inputs; the comparison under Scope and ownership below
+  records which of those inputs this roadmap's statements account for.
 - Any later roadmap that needs regularity under a fixed pull-back (0.1), the push and dilation laws over
   perfect fields (3.1, 4.1), one bundle tracking every degree-zero line on a curve (10.1), the
   unconditional compression statement (11.2), or the general sections this roadmap adds to
@@ -1277,8 +1288,8 @@ It leaves to named roadmaps:
 - to TwistedBundlesAndHermitianPencilsPartII: line bundles trivial along a closed subscheme (Convention
   (i)); the endpoint sheet of its section 4.3, to which the formal library applies availability through
   the deformation data, is named in prose only;
-- to TwistedBundlesAndHermitianPencilsPartIII: paths and jets (20.1), dilated families (20.2), deformation
-  data (24.1), sufficiency (24.2) and the geometric deformation statement (25.1);
+- to TwistedBundlesAndHermitianPencilsPartIII: paths and jets (§20.1), dilated families (§20.2),
+  deformation data (§24.1), sufficiency (§24.2) and the geometric deformation statement (§25.1);
 - to TwistedBundlesAndHermitianPencilsPartIV: its Conventions, including the maps Fr_(q,m) and
   Fr_(q,j,m); pair classes and the vanishing of exp_ζ on carried classes with a generic line
   (§§0.3, 0.4 and 0.7); x-flat, fit and good modules, iterated extensions and hits on C_(j,m)
@@ -1300,24 +1311,26 @@ This roadmap asserts neither the exclusion statement without those inputs, nor t
 TwistedBundlesAndHermitianPencils §5.2 without its hypothesis, nor the theorems of the manuscript
 OAI26TCD; compression (11.2) is asserted, as the three named statements it rests on are proved here.
 
-**The formal route to the surface statement.**
-DivisorClassesOnSurfacesOverFiniteFields records the formal library's route to its surface headline:
-the predicate (C_ℚ) from a strong form with further inputs, and the strong form from an exclusion
-statement whose closed term takes seven inputs, the Lean counterparts of three of its own statements (the
-fourth form of the rank test, the joint giving Brauer classes and twisted bundles from a non-algebraic
-class, and the score gap) and four more. TwistedBundlesAndHermitianPencils states the exclusion statement
-(§4.5) and derives the strong form from it (§5.2). 12.4 proves the exclusion statement, in the formal
-library's form, from the seven inputs, each stated in a section of this family or of its suppliers: the
-expansion law (RankGapsOnThickCrossesPartII §8.3), the push law (RankGapsOnThickCrossesPartII §15.1), the
-rank test with its planar input (RankTestsAndBlockApproximation §§6.2 and 8.7 with
-PlanarPricesInPositiveCharacteristic §6.4, through RankGapsOnThickCrossesPartII §15.3), the score gap
-(RankGapsOnThickCrossesPartII §14.3), injectivity at the generic point (TwistedBundlesAndHermitianPencils
-§3.1), compression (TwistedBundlesAndHermitianPencilsPartIV §12.1, with 11.2) and geometric deformation
-(TwistedBundlesAndHermitianPencilsPartIII, its section 25.1). So the exclusion statement of that route is
-discharged in the formal library's form from its seven inputs, and with TwistedBundlesAndHermitianPencils
-§5.2 so is the step from those inputs to the strong form. Not discharged here: the manuscript's forms of
-the three statements as DivisorClassesOnSurfacesOverFiniteFields writes them, the passage from the strong
-form to (C_ℚ), and the planar input, which is PlanarPricesInPositiveCharacteristic's.
+**The formal route to the surface statement.** The planned roadmap
+DivisorClassesOnSurfacesOverFiniteFields is to record the formal library's route to its surface
+headline: the predicate (C_ℚ) from a strong form with further inputs, and the strong form from an
+exclusion statement whose closed term takes seven inputs, the Lean counterparts of three of its own
+statements (the fourth form of the rank test, the joint giving Brauer classes and twisted bundles from
+a non-algebraic class, and the score gap) and four more. TwistedBundlesAndHermitianPencils states the
+exclusion statement (§4.5) and derives the strong form from it (§5.2). 12.4 proves the exclusion
+statement, in the formal library's form, from the seven inputs, each stated in a section of this family
+or of its suppliers: the expansion law (RankGapsOnThickCrossesPartII §8.3), the push law
+(RankGapsOnThickCrossesPartII §15.1), the rank test with its planar input
+(RankTestsAndBlockApproximation §§6.2 and 8.7 with PlanarPricesInPositiveCharacteristic §6.4, through
+RankGapsOnThickCrossesPartII §15.3), the score gap (RankGapsOnThickCrossesPartII §14.3), injectivity at
+the generic point (TwistedBundlesAndHermitianPencils §3.1), compression
+(TwistedBundlesAndHermitianPencilsPartIV §12.1, with 11.2) and geometric deformation
+(TwistedBundlesAndHermitianPencilsPartIII, its section 25.1). So the exclusion statement of that route
+is discharged in the formal library's form from its seven inputs, and with
+TwistedBundlesAndHermitianPencils §5.2 so is the step from those inputs to the strong form. Not
+discharged here: the manuscript's forms of the three statements as
+DivisorClassesOnSurfacesOverFiniteFields is to write them, the passage from the strong form to (C_ℚ),
+and the planar input, which is PlanarPricesInPositiveCharacteristic's.
 
 **Comparison with the manuscript.** The manuscript OAI26TCD reaches its surface theorem in §12
 (pp. 56–61), which Layers 1–3 replace; one line per difference.
@@ -1366,7 +1379,8 @@ library is consulted as text; it is not built against the pins.
 ### From Mathlib
 
 - `Nat.gcd_eq_gcd_ab` (Bézout coefficients; 6.1).
-- `Nat.div_add_mod` (Euclidean division; 7.1).
+- `Nat.div_add_mod` (Euclidean division; 7.1), a declaration of Lean's core library
+  (Init/Data/Nat/Div/Basic.lean) that Mathlib imports.
 - `exists_nat_pow_near` (a power of l between h^t and l·h^t; 11.1).
 - `Matrix.det` (determinants of transition matrices; 9.1).
 - Schemes and the morphism properties used: `AlgebraicGeometry.Smooth`, `AlgebraicGeometry.Flat`,
@@ -1392,7 +1406,7 @@ library is consulted as text; it is not built against the pins.
 
 - Conventions (ii) (surfaces and curves over k) and (iii) (root data and exp_ζ); §3.1 (injectivity at the
   generic point; 12.1–12.4); §4.1 (Frobenius germs; 12.3); §4.3 (pairs; 12.1–12.3); §4.4 (curve-zero
-  classes, Brauer images and the bound; 12.2–12.3); §4.5 (Excl(k) and Excl(p); 12.3–12.4).
+  classes, Brauer images and the bound; 11.2, 12.1–12.3); §4.5 (Excl(k) and Excl(p); 12.3–12.4).
 
 ### From TauCetiRoadmap.TwistedBundlesAndHermitianPencilsPartII
 
@@ -1401,8 +1415,9 @@ library is consulted as text; it is not built against the pins.
 
 ### From TauCetiRoadmap.TwistedBundlesAndHermitianPencilsPartIII
 
-- 20.1 (paths of a panel and their jets; Layers 1–3); 20.2 (dilated families; 4.1); 24.1 (deformation data;
-  11.2, 12.2); 24.2 (sufficiency; 11.2, 12.2); 25.1 (the geometric deformation statement; 12.3, 12.4).
+- §20.1 (paths of a panel and their jets; Layers 1–3); §20.2 (dilated families; 4.1); §24.1 (deformation
+  data; 11.2, 12.2); §24.2 (sufficiency; 11.2, 12.2); §25.1 (the geometric deformation statement; 12.3,
+  12.4).
 
 ### From TauCetiRoadmap.TwistedBundlesAndHermitianPencilsPartIV
 
@@ -1410,8 +1425,8 @@ library is consulted as text; it is not built against the pins.
   carried by cochain gerbes, with existence, uniqueness, products, pull-backs and the trivialising twisted
   line of the class 0; 11.2, 12.1, 12.2); §0.7 (carried classes with a generic line have zero image under
   exp_ζ on a noetherian integral scheme with regular local rings on which the order is invertible; 12.1);
-  §0.4 (its case over an algebraically closed field for smooth integral schemes; the specified form of
-  12.1); §1.1 (x-flat, fit and good modules; 3.1, 10.3); §1.2 (iterated extensions; hits on C_(j,m);
+  §0.4 (its case over an algebraically closed field for smooth integral schemes; the formal library's form
+  of 12.1); §1.1 (x-flat, fit and good modules; 3.1, 10.3); §1.2 (iterated extensions; hits on C_(j,m);
   3.1); §2.1 (tame modules, jet templates, proxies and covering; 8.4, 10.3); §2.2 (admissibility; 7.3,
   8.4); §2.3 (sampling; 8.4); §2.4 (abundance and the availability statement; 11.1, 11.2); §3.1 (the
   push laws and good pushes; 3.1, 11.2); §3.2 (the dilation laws and vanishing on dilated families;

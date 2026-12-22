@@ -2,7 +2,7 @@
  "roadmap": "TwistedBundlesAndHermitianPencilsPartV",
  "title": "Twisted bundles and hermitian pencils, part V: Frobenius on jets, the endpoint statements and the exclusion statement",
  "parent": "TwistedBundlesAndHermitianPencils",
- "summary": "Serves the Tate conjecture for divisors on surfaces over finite fields and finiteness of Ш with BSD over global function fields (stated given named inputs by DivisorClassesOnSurfacesOverFiniteFields), through TwistedBundlesAndHermitianPencils, which derives the first from its exclusion statement. This part derives the exclusion statement from bounded exponent, the geometric deformation statement and compression, and proves the three endpoint statements of Part IV (good pushes and vanishing over perfect fields, availability of jet templates), whence compression holds unconditionally. Its own lemmas: returns from jets, transport of roots, rounding of charges, a regularity budget, comparison at marked points, stabiliser bundles lifting to jets and a sampler on curves.",
+ "summary": "Serves the Tate conjecture for divisors on surfaces over finite fields and finiteness of Ш with BSD over global function fields (to be stated given named inputs by the planned roadmap DivisorClassesOnSurfacesOverFiniteFields), through TwistedBundlesAndHermitianPencils, which derives the first from its exclusion statement. This part derives the exclusion statement from bounded exponent, the geometric deformation statement and compression, and proves the three endpoint statements of Part IV (good pushes and vanishing over perfect fields, availability of jet templates), whence compression holds unconditionally. Its own lemmas: returns from jets, transport of roots, rounding of charges, a regularity budget, comparison at marked points, stabiliser bundles lifting to jets and a sampler on curves.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -69,7 +69,7 @@
       "roadmap:SchemeAndStackFoundations §0.29",
       "roadmap:SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and fibres)",
       "gap:frobenius-through-a-thickening",
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIII 20.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1",
       "tauceti:AlgebraicGeometry.Scheme.iterateFrobenius_naturality"
      ],
      "api": [],
@@ -102,7 +102,7 @@
      },
      "prerequisites": [
       "target:1.1",
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIII 20.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1",
       "roadmap:RankGapsOnThickCrosses §1.2"
      ],
      "api": [
@@ -139,7 +139,7 @@
      "id": "3.1",
      "kind": "theorem",
      "name": "pushLaws_of_perfectField",
-     "statement": "For every panel U over a perfect field k of characteristic p, the push laws of TwistedBundlesAndHermitianPencilsPartIV §3.1 hold: (flat) vector bundles on D_m are x-flat to order m; (good) for E of rank r on D, for all large q, (Fr_(q,m))_*M is good (3, r·p^(2q)) whenever M|_D ≅ E; (layers) a vector bundle on C_(j,m) is an iterated extension of j copies of i_(j,m)_*(M|_(D_m)); (Frobenius layers) (Fr_(q,j,m))_*M is an iterated extension of j·p^q copies of i_(j,m)_*(Fr_(q,m))_*(M|_(D_(mp^q))). In particular (specified form) the push laws hold over every algebraically closed field of characteristic p.",
+     "statement": "For every panel U over a perfect field k of characteristic p, the push laws of TwistedBundlesAndHermitianPencilsPartIV §3.1 hold: (flat) vector bundles on D_m are x-flat to order m; (good) for E of rank r on D, for all large q, (Fr_(q,m))_*M is good (3, r·p^(2q)) whenever M|_D ≅ E; (layers) a vector bundle on C_(j,m) is an iterated extension of j copies of i_(j,m)_*(M|_(D_m)); (Frobenius layers) (Fr_(q,j,m))_*M is an iterated extension of j·p^q copies of i_(j,m)_*(Fr_(q,m))_*(M|_(D_(mp^q))). In particular (the formal library's form) the push laws hold over every algebraically closed field of characteristic p.",
      "hypotheses": [
       "k perfect of characteristic p",
       "U a panel over k"
@@ -153,7 +153,7 @@
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §1.1",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §1.2",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §3.1",
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIII 20.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1",
       "roadmap:RankGapsOnThickCrosses §1.2",
       "roadmap:SchemeAndStackFoundations Layer 0 (its section on fibres, the projection formula, ranks and duality of direct images along affine and finite locally free morphisms)",
       "roadmap:SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and fibres)",
@@ -186,7 +186,7 @@
      "id": "4.1",
      "kind": "theorem",
      "name": "dilationLaws_of_perfectField",
-     "statement": "For every dilated family over a perfect field k of characteristic p, the dilation laws of TwistedBundlesAndHermitianPencilsPartIV §3.2 hold: (regular) and (corner) torsion-freeness over the base curve of Frobenius pushes and their restrictions to corners; (positive) acyclicity of (Fr_(q,m))_*M ⊗ H_m^s ⊗ π^*A for 0 < m < s, deg A > 0 and all large q; (negative) no nonzero section of the restriction to a corner twisted by π^*A when deg A < −m·deg Δ, for all large q. In particular (specified form) over every algebraically closed field of characteristic p.",
+     "statement": "For every dilated family over a perfect field k of characteristic p, the dilation laws of TwistedBundlesAndHermitianPencilsPartIV §3.2 hold: (regular) and (corner) torsion-freeness over the base curve of Frobenius pushes and their restrictions to corners; (positive) acyclicity of (Fr_(q,m))_*M ⊗ H_m^s ⊗ π^*A for 0 < m < s, deg A > 0 and all large q; (negative) no nonzero section of the restriction to a corner twisted by π^*A when deg A < −m·deg Δ, for all large q. In particular (the formal library's form) over every algebraically closed field of characteristic p.",
      "hypotheses": [
       "k perfect of characteristic p",
       "L a dilated family of degree d over k"
@@ -199,7 +199,7 @@
       "target:0.1",
       "target:1.1",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §3.2",
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIII 20.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.2",
       "roadmap:RankGapsOnThickCrosses §1.1",
       "roadmap:RankGapsOnThickCrosses §1.2",
       "roadmap:SchemeAndStackFoundations Layer 0 (its section on fibres, the projection formula, ranks and duality of direct images along affine and finite locally free morphisms)",
@@ -233,7 +233,7 @@
      "statement": "(a) For twisted lines T, T₁ and r prime to n, T^r ≅ T₁^r and T^n ≅ T₁^n imply T ≅ T₁ (in every commutative group). (b) If curv T = 1 and T^n = 1, for every r prime to n there is a line bundle M with tl(M)^n ≅ 1 and T ≅ tl(M)^r. (c) In characteristic ℓ, curv T = 1 gives F^*T ≅ T^(ℓ^a) for the absolute ℓ^a-Frobenius.",
      "hypotheses": [
       "X a scheme",
-      "n ≥ 1",
+      "n ∈ ℕ",
       "r prime to n"
      ],
      "locator": {
@@ -449,7 +449,7 @@
      "id": "8.3",
      "kind": "theorem",
      "name": "hits_on_jet",
-     "statement": "For k infinite and every D there is d₁ with: for all j ≥ 1, C on X and vector bundles B of rank a, E of rank e on X_j, if (i_j^*B)^∨ ⊗ C is regular at d₁ and i_j^*E ⊗ C^(−1) at D, then B^⊕e hits E^⊕a at the marks of X_j. In particular (specified form) over every algebraically closed field.",
+     "statement": "For k infinite and every D there is d₁ with: for all j ≥ 1, C on X and vector bundles B of rank a, E of rank e on X_j, if (i_j^*B)^∨ ⊗ C is regular at d₁ and i_j^*E ⊗ C^(−1) at D, then B^⊕e hits E^⊕a at the marks of X_j. In particular (the formal library's form) over every algebraically closed field.",
      "hypotheses": [
       "k infinite",
       "U a panel, R a path"
@@ -459,7 +459,7 @@
       "where": "HermitianEndpoint/LatticeRepresentatives/Compare.lean (compare_jet); LatticeRepresentatives/Jet.lean (eventually_bijective, hit_generated, hit_copies, generated_jet)"
      },
      "prerequisites": [
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIII 20.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1",
       "roadmap:AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle, with uniform constants)",
       "gap:generation-along-thickenings",
       "gap:general-position-and-unit-locus-covers"
@@ -469,7 +469,7 @@
       {
        "name": "finite field",
        "kind": "non-example",
-       "statement": "over 𝔽₂ on ℙ¹, O → O(1) at the three rational points: each nonzero linear form vanishes at one of them"
+       "statement": "over 𝔽₂ on ℙ¹, O → O(1) at the three rational points: Hom has the four elements 0, x, y, x + y; the zero morphism is bijective nowhere and x, y, x + y vanish at (0 : 1), (1 : 0), (1 : 1) respectively"
       }
      ]
     },
@@ -481,7 +481,7 @@
      "hypotheses": [
       "k algebraically closed of characteristic p",
       "total space smooth of relative dimension 2",
-      "p ∤ n"
+      "n ∈ ℕ"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -715,10 +715,16 @@
       "target:3.1",
       "target:4.1",
       "target:11.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.3",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §2.4",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §3.1",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §3.2",
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §12.1"
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §12.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.2",
+      "roadmap:TwistedBundlesAndHermitianPencils Conventions (iii)",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.4",
+      "roadmap:RankGapsOnThickCrossesPartII §15.2"
      ],
      "api": [],
      "tests": []
@@ -745,6 +751,7 @@
      "prerequisites": [
       "roadmap:TwistedBundlesAndHermitianPencils §3.1",
       "roadmap:TwistedBundlesAndHermitianPencils §4.3",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.4",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.3",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.4",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.7",
@@ -781,8 +788,8 @@
       "roadmap:TwistedBundlesAndHermitianPencils §4.4",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.3",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §12.1",
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIII 24.1",
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIII 24.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.2",
       "roadmap:RankGapsOnThickCrosses §1.3",
       "roadmap:RankGapsOnThickCrosses §2.8",
       "roadmap:RankGapsOnThickCrossesPartII §15.2",
@@ -801,7 +808,7 @@
      "id": "12.3",
      "kind": "theorem",
      "name": "exclusionStatement_of_boundedExponent",
-     "statement": "Given injectivity at the generic point, compression and the geometric deformation statement: if every board over every algebraically closed field of characteristic p has bounded exponent, Excl(p) holds. Specified form: with bounded exponent in every prime characteristic, Excl(p) for every p.",
+     "statement": "Given injectivity at the generic point, compression and the geometric deformation statement: if every board over every algebraically closed field of characteristic p has bounded exponent, Excl(p) holds. The formal library's form: with bounded exponent in every prime characteristic, Excl(p) for every p.",
      "hypotheses": [
       "p a prime"
      ],
@@ -817,7 +824,7 @@
       "roadmap:TwistedBundlesAndHermitianPencils §4.4",
       "roadmap:TwistedBundlesAndHermitianPencils §4.5",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §12.1",
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIII 25.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §25.1",
       "roadmap:RankGapsOnThickCrosses §1.2",
       "roadmap:RankGapsOnThickCrosses §1.4",
       "roadmap:RankGapsOnThickCrossesPartII §15.3"
@@ -849,7 +856,7 @@
       "roadmap:TwistedBundlesAndHermitianPencils §3.1",
       "roadmap:TwistedBundlesAndHermitianPencils §4.5",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §12.1",
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIII 25.1"
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §25.1"
      ],
      "api": [],
      "tests": []
@@ -991,7 +998,7 @@
  "consumers": [
   {
    "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
-   "what": "states the Tate conjecture for divisors on surfaces over finite fields and BSD over global function fields given named inputs; 12.3 and 12.4 with TwistedBundlesAndHermitianPencils §§5.2 and 5.3(b) account for the step from seven inputs to the strong form (prose only)"
+   "what": "planned; is to state the Tate conjecture for divisors on surfaces over finite fields and BSD over global function fields given named inputs; 12.3 and 12.4 with TwistedBundlesAndHermitianPencils §§5.2 and 5.3(b) account for the step from seven inputs to the strong form (prose only)"
   },
   {
    "roadmap": "any later roadmap",
