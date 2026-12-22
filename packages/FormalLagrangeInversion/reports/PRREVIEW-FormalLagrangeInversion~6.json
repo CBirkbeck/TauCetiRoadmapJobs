@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FormalLagrangeInversion~6",
+  "head": "2b09c677be20b9e9f6478616e3f2adb4cec4a614",
+  "pr": 6060,
+  "folder": "FormalLagrangeInversion",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since b831d87: the previous finding R01 is repaired (Suggested.lean elaborates with exit 0, 65 sorry warnings and no other warning); the Needs line of 7.4 now names Tau Ceti SimpleGraph.rootedForests, opened at the pin; two cross-roadmap citations of 7.4 resolved; dependency check 0 problems, section check 0 findings; no change outside the pull request's folders; fingerprints all classified; the pull request's text agrees with the head; the one failed automatic check (a primed Mathlib name read as the roadmap's own) set aside as a false positive; the seeded sample falls in no changed passage; two small corrections and one format note carried on untouched text.",
+  "text": "cc5b59e5400e9a63",
+  "supplier_gaps": "add"
+ }
+}
