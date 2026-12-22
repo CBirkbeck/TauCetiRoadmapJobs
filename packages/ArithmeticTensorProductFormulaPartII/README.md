@@ -15,7 +15,7 @@ Its headline theorems:
 
 Statements about prices quantify over all of them; later parts of the family construct the prices they need.
 
-ArithmeticTensorProductFormula supplies layouts, prices at a tariff, the Gaussian width and the Bose measure. PressureLawsAndTaggedPackets supplies the measure Λ. ArithmeticTensorPrices supplies soft maxima, local prices and their laws. ArithmeticTensorPricesPartII supplies joint convexity in the placement, the wire laws, the tensor-free metric theorem with the CN inequality its proof gives for classes of pseudometrics, and dual-test prices. StandardDistributions supplies the Laplace law; this roadmap adds to it Gaussian scale mixtures with an s-finite mixing measure and the Laplace law as a Gaussian variance mixture. InfinitelyDivisibleLawsAndTriangularArrays supplies the determination of a measure by its hinge integrals, LargeDeviations the method of types, CATZeroSpaces the CN inequality, and ArithmeticInterpolationDeterminants Hermite interpolation.
+ArithmeticTensorProductFormula supplies layouts, prices at a tariff, the Gaussian width, the Bose measure and the determination of a measure by its hinge integrals. PressureLawsAndTaggedPackets supplies the measure Λ. ArithmeticTensorPrices supplies soft maxima, local prices and their laws. ArithmeticTensorPricesPartII supplies joint convexity in the placement, the wire laws, the tensor-free metric theorem with the CN inequality its proof gives for classes of pseudometrics, and dual-test prices. StandardDistributions supplies the Laplace law; this roadmap adds to it Gaussian scale mixtures with an s-finite mixing measure and the Laplace law as a Gaussian variance mixture. LargeDeviations supplies the method of types, CATZeroSpaces the CN inequality, and ArithmeticInterpolationDeterminants Hermite interpolation.
 
 Below, Layer 1 is the measures ν_t and Λ, Layer 2 their relation to the Bose measure, Layer 3 prices and crude prices on a set of sites, Layer 4 the geometry of a price, Layer 5 sector prices, Layer 6 devices, Layer 7 the one-row formula, Layer 8 doubling and Layer 9 the width of a price on a Euclidean flat.
 
@@ -318,7 +318,7 @@ This layer restates the prices of ArithmeticTensorProductFormula on any set of s
 - *Layouts.*
   - A layout L of a set X, finite or not, on S is a family of equivalence relations ~_a on X (a ∈ S) that separates and glues, as in ArithmeticTensorProductFormula §2.2(b). The empty set is allowed.
   - Its support is the set of sites where ~_a is not the full relation.
-  - For finite X this is §2.2(b) there, and the support has at most log₂|X| sites.
+  - For finite X this is §2.2(b) there. For finite nonempty X the support has at most log₂|X| sites, and for X = ∅ it is empty.
   - For infinite X the support may be infinite. Statements that need a finite support say so (5.4(h), 6.3(a)).
   - A layout with finite support is a separating view of ArithmeticTensorProductFormula §3.1(a).
   - Products and atoms are as in §2.2(b) there.
@@ -864,7 +864,7 @@ Let D, E be devices, r, q, s pairs, and F, G, H finite sets of pairs.
 - tap(s, b, −x) ≡ tap(s, b, x).
 - tap(s, b, x ± y) ≤ tap(s, b, x)·tap(s, b, y).
 - tap(s, a, x) ≤ tap(s, ka, x^k)·tap(s, b, x) + |a − b|·k for k ≥ 1.
-- f(tap(s, b, x)) ≡ tap(s, b, f(x)) for a multiplicative map f of A into a commutative K-algebra.
+- f(tap(s, b, x)) ≡ tap(s, b, f(x)) for a multiplicative map f with f(1) = 1 of A into a commutative K-algebra.
 
 (d) *Bundles.*
 - bundle(F ∪ G, x) ≡ bundle(F, x)·bundle(G, x), bundle(∅, x) ≡ pure(1), and bundle({p}, x) ≡ tap(p, x).
@@ -897,6 +897,7 @@ Route detail: the definitions of Device.lean were read; the other files are cite
 **Checks.**
 
 - *Signs are free.* tap(s, b, −x) ≡ tap(s, b, x) because the value (−x)^n is (−1)^n·x^n, and the multiplier (−1)^n is pure with absolute value 1 at every v.
+- *f(1) = 1 is needed in the last tap rule.* Take A = K, f : K → K × K with f(c) = (c, 0), which is multiplicative with f(1) = (1, 0), and x = 0. The word n = 0 of f(tap(s, b, 0)) has value f(1) = (1, 0), and every other word the value (0, 0); the word n = 0 of tap(s, b, f(0)) has value (0, 0)⁰ = (1, 1). For the reader with one word of score 0 and value the second projection, the first bill is the price of the zero tensor, −∞, and the second is at least ln v(1) + 0 = 0 (5.2(a)). With f(1) = 1, f(x^n) = f(x)^n for every n ≥ 0 and the two devices coincide.
 
 ### 6.4 Models
 
@@ -1104,10 +1105,10 @@ Route (outline).
 - *Hinges.* Profiles homogenised on the unit sphere times [0, ∞) have compact support. Hinges are translation rays of the graph of U, by (b).
 - *A positive functional and a measure.* M. Riesz extension (Mathlib `riesz_extension`, packaged in Linearize.lean) gives a positive linear functional. The Riesz–Markov–Kakutani theorem (Mathlib `RealRMK.rieszMeasure`, Linearize.lean) gives a measure, with no mass at slope 0.
 - *Central projection.* This gives an s-finite μ on E with no mass at 0, ∫ gain dμ = U_r(F), and hinge integrals ∫ (⟨x, k⟩ − a)⁺ dμ(k) = hc(‖x‖, a/T) (Represent.lean).
-- *Identification.* 1.5(f) gives ν_T the same hinge integrals. They are integrable in a: substituting a = T‖x‖·y, ∫_0^∞ hc(‖x‖, a/T) da = T·‖x‖²·∫_0^∞ −ln(1 − e^(−y)) dy = T·‖x‖²·π²/6, which is ≈ 1.644934 at T = ‖x‖ = 1. The determination of a measure by its hinge integrals gives μ = ν_T (Formula.lean, Heat.formula).
+- *Identification.* 1.5(f) gives ν_T the same hinge integrals. They are integrable in a: substituting a = T‖x‖·y, ∫_0^∞ hc(‖x‖, a/T) da = T·‖x‖²·∫_0^∞ −ln(1 − e^(−y)) dy = T·‖x‖²·π²/6, which is ≈ 1.644934 at T = ‖x‖ = 1. The determination of a measure by its hinge integrals (ArithmeticTensorProductFormula §11.5(7)) gives μ = ν_T (Formula.lean, Heat.formula).
 - (d) Use constant airs (Formula.lean, Air.formula, thermal_formula, model_formula).
 
-*Needs:* §§1.4, 1.5, 7.1, 7.2, 7.3 and 7.5; InfinitelyDivisibleLawsAndTriangularArrays Layer 3 (its section on the determination of a measure by its hinge integrals, which ArithmeticTensorProductFormula adds); Mathlib `riesz_extension`, `RealRMK.rieszMeasure`, `geometric_hahn_banach_compact_closed`.
+*Needs:* §§1.4, 1.5, 7.1, 7.2, 7.3 and 7.5; ArithmeticTensorProductFormula 11.5; Mathlib `riesz_extension`, `RealRMK.rieszMeasure`, `geometric_hahn_banach_compact_closed`.
 
 Locators: OAI26RHE paragraphs "One row and one tap" (p. 179) and "A general profile on one row" (p. 180), with Definition 3.59 (p. 180), compared below; OAI26lib RankCircuits/Bose/Profile.lean (gain, U_excess_mono), RankCircuits/Bose/Linearize.lean (linearize, representing), RankCircuits/Bose/Represent.lean (represent), RankCircuits/Bose/Formula.lean (Heat.formula, Air.formula, Air.const, thermal_formula, model_formula, gain_le_iff).
 
@@ -1158,7 +1159,7 @@ For one tap of lower score than the row the formula is the hinge formula of Laye
 
 ### Dependencies
 
-7.1 needs 6.1, 6.7 and Mathlib. 7.2 needs 6.4, 6.5, 6.8 and 7.1. 7.3 needs 6.8, 7.1, 7.2 and 7.5. 7.4 needs 1.4, 1.5, 7.1–7.3, 7.5 and InfinitelyDivisibleLawsAndTriangularArrays Layer 3 (its section on the determination of a measure by its hinge integrals, which ArithmeticTensorProductFormula adds). 7.5 needs 6.6, 6.7, 7.1 and 7.2. So the order is: convergence (7.2), convexity (7.5), extrusion (7.3), the formula (7.4).
+7.1 needs 6.1, 6.7 and Mathlib. 7.2 needs 6.4, 6.5, 6.8 and 7.1. 7.3 needs 6.8, 7.1, 7.2 and 7.5. 7.4 needs 1.4, 1.5, 7.1–7.3, 7.5 and ArithmeticTensorProductFormula 11.5. 7.5 needs 6.6, 6.7, 7.1 and 7.2. So the order is: convergence (7.2), convexity (7.5), extrusion (7.3), the formula (7.4).
 
 ## Layer 8: doubling
 
@@ -1334,8 +1335,7 @@ This roadmap adds two sections to StandardDistributions, which is on main, and c
 The CN inequality for classes of pseudometrics, 4.5, is not an addition: it is stated here and its proof is cited from ArithmeticTensorPricesPartII §6.2, step 2 of its route.
 
 It cites, and does not restate:
-- layouts, views, tariffs and prices at a tariff, the dictionary with local prices, the Gaussian width and its Gaussian formula, the Bose measures with their scaling, splitting, integrability and hinge integrals, the countable soft maximum, and the determination of B_0 by its hinge integrals: ArithmeticTensorProductFormula §§1.1–1.3, 2.1–2.4, 3.1, 7.4, 9.1, 9.3, 9.5 and 11.5;
-- the determination of a measure by its hinge integrals, which ArithmeticTensorProductFormula adds to InfinitelyDivisibleLawsAndTriangularArrays Layer 3;
+- layouts, views, tariffs and prices at a tariff, the dictionary with local prices, the Gaussian width and its Gaussian formula, the Bose measures with their scaling, splitting, integrability and hinge integrals, the countable soft maximum, the determination of B_0 by its hinge integrals, and the determination of an s-finite measure with no mass at 0 on a separable real Hilbert space by its hinge integrals: ArithmeticTensorProductFormula §§1.1–1.3, 2.1–2.4, 3.1, 7.4, 9.1, 9.3, 9.5 and 11.5;
 - the measure Λ_E, with its σ-finiteness, isometry invariance, scaling and unit half-space masses: PressureLawsAndTaggedPackets §1.2;
 - soft maxima, block families, flexible and local prices, and the sum bound, labels, wires and moving legs: ArithmeticTensorPrices §§8.1–8.4 and 9.2;
 - joint convexity in the placement, the wire laws, the tensor-free metric theorem and dual-test prices: ArithmeticTensorPricesPartII §§1.1, 6.1, 6.2 and 8.4;
@@ -1411,6 +1411,7 @@ It restates the definitions of ArithmeticTensorProductFormula that these use, si
 - §§9.1 and 9.3(a)–(d): β, β_q, B_q, β*, σ_q, F_(q,s) and Z_q, with positivity, scaling, splitting and integrability (2.1).
 - §9.5(f), (g): hinge integrals of B_q and the values of Z_q (2.1).
 - §11.5(6): the determination of B_0 by its hinge integrals (2.1).
+- §11.5(7): the determination of an s-finite measure with no mass at 0 on a separable real Hilbert space by its hinge integrals, when they are integrable in a (7.4). Its case μ′ = B_0 is §11.5(6).
 - §11.7(5): the one-row formula for features, for comparison only (7.4).
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPackets
@@ -1483,10 +1484,6 @@ It restates the definitions of ArithmeticTensorProductFormula that these use, si
   *Needs:* §3.1; Mathlib `MeasureTheory.Measure.ext_of_charFun`, `ProbabilityTheory.gaussianReal`, `ProbabilityTheory.stdGaussian`, `ProbabilityTheory.expMeasure`; Tau Ceti `TauCeti.Probability.laplaceMeasure`, `TauCeti.Probability.charFun_laplaceMeasure`, `TauCeti.Probability.laplaceMeasure_of_nonpos`.
 
   Used here in 1.5.
-
-### From TauCetiRoadmap.InfinitelyDivisibleLawsAndTriangularArrays
-
-- §3.8, which ArithmeticTensorProductFormula adds: the determination of an s-finite measure with no mass at 0 on a separable real Hilbert space by its hinge integrals, when they are integrable in a (7.4). Its case μ′ = B_0 is ArithmeticTensorProductFormula §11.5(6) (2.1).
 
 ### From TauCetiRoadmap.LargeDeviations
 
