@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartV~1",
+  "head": "d995b123a413104bd89573e91495192361814d22",
+  "pr": 8014,
+  "folder": "NoPatchRuleByDiagonalizationPartV",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 sections (0.1, 0.2, 0.3, 1.1, 1.2, 1.3, 2.4, 2.5, 3.1, 3.3, 3.4, 6.2, 7.3, 7.4, 8.1) checked against OAI26lib at 25d68c0 (13 files read) and Batcher pp. 309-310: all hold. Computed Checks of Layers 1-7 and the Layer 0 budget inequalities recomputed: all reproduce. 76 supplier Needs citations resolved at the supplier heads; restated Lean definitions match NoPatchRuleByDiagonalization. Automatic checks: all passed; dependency check 0 problems and section check 0 findings on rerun; Suggested.lean elaborates with 5 sorry warnings only; one-tactic probe closes none. Filed text: 9 sections, no departures. Scope: in scope by maintainers' decision 1 (OAI26lib carries the headlines). Small corrections: truncated sentence in the PR description; pair count in a Check of 3.2.",
+  "text": "858a55c6047c0416",
+  "supplier_gaps": "add"
+ }
+}
