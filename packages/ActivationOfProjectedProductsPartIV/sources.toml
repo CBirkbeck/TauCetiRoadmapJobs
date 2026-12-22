@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ActivationOfProjectedProductsPartIV"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Proposition 8.43 (p. 203); Definition 8.44 and Theorem 8.45 with its rules and the Wishart estimate (p. 204); Section 8.6 and 8.6.1 (from p. 205); 8.6.2 (pp. 207-213, s = log(p)/(2p^2) on p. 207); Definition 8.61 and Assumption 8.62 (p. 222, in 8.7.3)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T10:52:31Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers are the running heads and equal the page positions (checked on pp. 203-207, 213, 222-223). Cite the PDF's numbering, never lines of build/main.tex. Same key and file as in the manifests of ActivationOfProjectedProducts and its Part II."
+cited_for = ["Scope", "1", "4", "7", "9", "13", "14", "15", "17"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/Apex: Weave/ (Stencil, Book, Chord, High, Miss, Local, Glass, Lens), Chorus/ (Base, Dial, Build, Slots, Flash, Tests, Lift), Bank/ (Loud, Reel, Tune, Rig, Ticket, Earn, API, FromScene), Prism/ (API, Cuts, Rect, Bins, Scale, Trace, Height, Beacon, Laser, Seek, Shine), Mist/ (Halo, Flux, Routing, Station), Hoist/ (Forward, Bool), Radar/ (Surface, API, Receiver, Spray, Mixer, Response, Charge, Rate); located: Burn/Hydro, ACT/Cert; lean/OAI/NumberTheory/RankCircuits/Virtual/ (Names, Acquire, Implement, Evaluation, Yard, Fence, Band, Project, Execute, Multiply, Value, Probe, Quote, Pull, Block, Pool, Arena); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Apex/Bank/API.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Apex/Bank/API.lean"
+fetched_at = "2026-12-22T10:52:43Z"
+sha256 = "2f0392ba3ad446d828496c05cb2ce09be04289f162b709e5ab88d3583ee881b3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/Apex/Bank/API.lean (Bank). At the same commit and through the same service the triage also read Bank/FromScene.lean (from_scene), Bank/Earn.lean (earn_literal, pool_bank), Weave/Stencil.lean, Weave/Book.lean, Weave/Miss.lean, Weave/Local.lean, Weave/Lens.lean, Chorus/Base.lean, Chorus/Dial.lean, Chorus/Lift.lean, Prism/API.lean, Prism/Bins.lean, Prism/Height.lean, Prism/Beacon.lean, Prism/Shine.lean, Mist/Halo.lean, Mist/Routing.lean, Hoist/Bool.lean, Radar/Surface.lean, Radar/API.lean, Radar/Rate.lean and RankCircuits/Virtual/{Acquire, Evaluation, Pool}.lean. Consulted as text for definitions and routes, not built; cited by path and declaration name only. Same key as in the manifests of ActivationOfProjectedProducts and PressureLawsAndTaggedPacketsPartIII."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
