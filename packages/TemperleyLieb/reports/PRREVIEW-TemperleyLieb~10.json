@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TemperleyLieb~10",
+  "head": "5e4111734e0f106530f80e9690c54cbc1816f5ba",
+  "pr": 8021,
+  "folder": "TemperleyLieb",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 5 changed lines since d6212b7. Checked: section 8.3's new double-braiding formula 1 - 2(p_X (x) p_Y) and its symmetry criterion, by computation (sound); the abelian 3-cocycle of Z/2 against EGNO (8.11); the EGNO locators Example 2.3.8 p. 28, Exercise 8.4.3 p. 204 and section 8.27.5 p. 266 against the cached text (verified); section 8.5, which uses beta^i: its 'neither braiding is symmetric' fails over the zero ring, which 8.5 admits (R01, P2, fixed by adding 'when R is nontrivial'). The record's 'strengthened' kind is correct (content check: 1 strengthened, 0 problems). Seeded sample: none in the changed or affected passages. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean unchanged, elaborates with five sorry warnings only. Overlap: QuantumGroupsAtRootsOfUnity, TemperleyLiebOperatorAlgebras, SpidersAndWebs, ConcreteFusionCategories; nothing shared beyond consumers. Filed text: none.",
+  "text": "642b9eead1ad29c0",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Over the zero ring both braidings of §8.5 are symmetric, so \"neither braiding is symmetric\" needs `R` nontrivial",
+    "where": "goals/fingerprint-changes/TemperleyLieb-0279fc26.toml needs 8.3's new `to_fp` and an 8.5 entry",
+    "raised": "PRREVIEW-TemperleyLieb~10"
+   }
+  ]
+ }
+}
