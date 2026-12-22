@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuadraticFormInvariants~88",
+  "head": "29d17d80aafc69de5c4a8901f0268d2bfcaacfd7",
+  "pr": 7831,
+  "folder": "QuadraticFormInvariants",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since 3f88161. Checked: the one changed Needs line of 7B's cyclic computation, with the parser on main (§2.8 unresolved) and at the head (resolves, no cycle); the 7B editorial fingerprint record; the pinned Tau Ceti declarations the item uses (inflateClass_quadratic_eq_h2MuToUnits_cup, quadraticNormQuotientEquiv_mk, cohomologyClass_quadratic_eq_zero_iff, brauerCohomologyEquiv_crossedProductClass, cohomologous_of_crossedProductClass_eq); EKM Examples 99.1, 99.5, 99.7, Fact 98.13 and Cor 34.12 locators; the section check (0 findings), the dependency check (0 problems), elaboration of Suggested.lean (clean); description against the head. The seeded sample lies in untouched, unaffected text apart from the EKM locators shared with 7B. Corrections: the description gives the needs of one item as the whole section's; the item's converse also uses milestone 3 (injective inflation). Two untouched-text format notes on 9E carried over.",
+  "text": "944ef83490a23be7",
+  "supplier_gaps": "add"
+ }
+}
