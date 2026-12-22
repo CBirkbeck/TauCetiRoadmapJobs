@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeakFactorizationSystems~10",
+  "head": "39f634fe6b53af1ea93427048818bd874b9c9015",
+  "pr": 7683,
+  "folder": "ModelCategoryTheory/WeakFactorizationSystems",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 177 changed lines since 784cd2c. Checked: the removed Layer 5 (nine items, two Checks, three Lean declarations) item by item against AlgebraicWeakFactorizationSystems at this head, where every statement was found; the new consumer sentence against that roadmap's citations (six ids, equal); GKR Thm 2.6 and Prop. 3.5 at the text; the fingerprint record (editorial for Layers 1-4, correct); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with four sorry warnings, targeted build succeeds; automatic checks all pass. One finding (P1): Layer 5 of a roadmap on main is removed. One small correction (unused Monad entry in the Mathlib contract). One question for the human reviewers: whether the agreed transfer of ownership stands.",
+  "text": "7a2fb1e89f09ed91",
+  "supplier_gaps": "add"
+ }
+}
