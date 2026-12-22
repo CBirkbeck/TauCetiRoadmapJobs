@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HyperfiniteLengthCategoriesPartIII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+locator_scheme = "theorem"
+locator = "Definition 5.1 (p. 73); Definition 7.10 (p. 132); §7.3.4 (pp. 134–135, with the paragraph on triangular matrices); Definition 7.12 and §7.3.5 (p. 136); Definitions 7.13, 7.15 and Lemma 7.16 (p. 137)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T13:22:03Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 73, 134, 135, 136 and 137). Cite printed numbers and pages only, never lines of build/main.tex or of the PDF, which the filing used. Comparison only: no route of this roadmap takes an input from it. Same key and file as in the manifests of HyperfiniteLengthCategories, ActivationOfProjectedProducts and SimultaneousFeasibilityOfPrices on the board."
+cited_for = ["Scope", "1", "4", "7", "8", "14", "15", "16", "17", "19", "20"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/HX (Obs, ObsOrder, Signature, Wire, Basic, Pin, WirePi, Zone, ZoneDim, Leak, Object, Sub, External, Prod, Rel, Graph, Hom, Image, Factor, Iso, Quotient, Pi, PiMap, Meet, DescPi, Codiag, Sum, SumHom, Join, Weight, DimPi) and lean/OAI/NumberTheory/EllipticRank/HX (Tel, HSum, Peel, Advance, Journey); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/HX/Basic.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/HX/Basic.lean"
+fetched_at = "2026-12-22T13:22:44Z"
+sha256 = "421422fb6bcff1dab7d5a65e5bc0e10011a063138fa7201dd6b8909af86fcef8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/HX/Basic.lean (the structure HX, the axioms of filed §4). Obs, ObsOrder, Signature, Wire, ZoneDim, Leak, Weight, DimPi, Codiag, Rel, Image, Iso, Join, Meet, Sub (RankCircuits/HX) and Tel, HSum, Peel, Advance, Journey (EllipticRank/HX) were read at the same commit through the same service; every other file the filing names exists at that commit. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line numbers. Same key as in the HyperfiniteLengthCategories, NonstandardExtensionsAndTransfer and ActivationOfProjectedProducts manifests."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
