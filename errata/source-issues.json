@@ -255621,10 +255621,42 @@
    "reported": "2026-12-22",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42363#issuecomment-7947469280"
+  },
+  {
+   "kind": "gap",
+   "source": "KAH23",
+   "locator": "Théorème 1, proof, printed p. 7",
+   "says": "an alteration with smooth projective source over any finitely generated field",
+   "should": "pass to a finite purely inseparable extension first, de Jong's theorem giving only a regular source otherwise",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "job": "REV-DESIGN-DivisorClassesOnSurfacesOverFiniteFields~9",
+   "board_pr": 40568,
+   "head": "6f6dd7c",
+   "reported": "2026-12-22",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40568#issuecomment-7949754961"
+  },
+  {
+   "kind": "gap",
+   "source": "MIL86",
+   "locator": "Proposition 1.15, proof, printed p. 310",
+   "says": "the source deduces the short exact sequences from degeneration alone",
+   "should": "also treat the other graded pieces, where `1 − p^(j)F` is bijective",
+   "affects": "the proof",
+   "note": "corrected in print at MIL88 §8, printed p. 100",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "job": "REV-DESIGN-DivisorClassesOnSurfacesOverFiniteFields~9",
+   "board_pr": 40568,
+   "head": "6f6dd7c",
+   "reported": "2026-12-22",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40568#issuecomment-7949754961"
   }
  ],
- "scanned_to": "2026-12-22T10:37:23Z",
- "updated": "2026-12-22T10:47:14Z",
+ "scanned_to": "2026-12-22T11:53:06Z",
+ "updated": "2026-12-22T11:58:44Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
