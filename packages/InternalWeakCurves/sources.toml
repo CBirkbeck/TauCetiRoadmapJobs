@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "InternalWeakCurves"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 5.7 (p. 75); Definition 5.12 and Lemma 5.13 (p. 76); Lemma 5.14 (p. 77); §7.5.2 and Definition 7.45 (p. 155); §7.5.3 and Definitions 7.46–7.47 (p. 156); Definition 7.49 (p. 157); §7.5.4 (p. 158); Definitions 7.50–7.51 (p. 159); §7.5.5 and Definition 7.52 (p. 160); Definition 7.53 (p. 161)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T22:08:55Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 75–77 and 154–161 checked). Cite printed numbers and pages only, never the lines of build/main.tex that the filing gives. Same key and file as in the manifests of HyperfiniteLengthCategories, RestrictionSpacesOfStations and the family's other packages. A comparison and locator only, never a route input."
+cited_for = ["Scope", "3", "6", "10", "12", "13", "15", "16", "22"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§3.7.3 (p. 90); Definitions 3.67–3.69 (p. 91; 3.69 continues on p. 92)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T22:10:16Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 90–92 checked). Cited by the PDF's own numbers and printed pages; build/main.tex is not cited. Same key and file as in the family's other manifests. A comparison and locator only, never a route input."
+cited_for = ["Scope", "6", "12", "15"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Square: WC/{Delta, GraphOver, Base, Red, Free, Clip, Tilt, Spec, Pi, Rebate, Grade, Pole, Reclip, DegreePi, PolePi, Shrink, Damage, Budget, BudgetShrink} and Budget; located only: Square/Roof and HX/Compact; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Square/WC/Base.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Square/WC/Base.lean"
+fetched_at = "2026-12-22T22:10:17Z"
+sha256 = "8409164a8cbcc0b886c859890d0425d9fbc3df1e1c47a7e0ca0455db894dbde0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by Square/WC/Base.lean; WC/Clip.lean, WC/Grade.lean, WC/Spec.lean, WC/Shrink.lean and WC/Delta.lean were read at the same commit through the same service (no sorry, no axiom), and their declarations are the ones the filed Source lines name. Cited by file path and declaration name, never by line. Same key as in the family's other manifests."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]
