@@ -2,7 +2,7 @@
  "roadmap": "ArithmeticTensorProductFormulaPartV",
  "title": "Arithmetic tensor product formula, part V",
  "parent": "ArithmeticTensorProductFormula",
- "summary": "Fifth of ten parts restating the collection's tensor library; the family serves zeros of elliptic L-functions on Re s = 1, rank = order of vanishing and finite Ш (given named inputs), through Parts VI–VIII (press, speed) and Part IX (flats over ℚ in every dimension). For classes of pseudometrics as in ArithmeticTensorPricesPartII §6.2, on sets of any size: a cube forces a flat, uniform separation, parallel flats, the gain of translation energies on groups of exponent 2, concentration on words, meshes and orientation frames for classes that exclude a cube (with the classes C_K of wire pseudometrics of dual-test prices, and the line class for non-vacuity); and, given a flat over ℚ, soundness of paid certificates, the two-place obstruction and the barrier (no trip at any scale).",
+ "summary": "Fifth of ten parts restating the collection's tensor library; the family serves zeros of elliptic L-functions on Re s = 1, rank = order of vanishing and finite Ш (given named inputs), through Parts VI–VIII (press, speed) and Part IX (flats over ℚ in every dimension). For classes of pseudometrics as in ArithmeticTensorPricesPartII §6.2, on sets of any size: a cube forces a flat, uniform separation, parallel flats, the gain of translation energies on groups of exponent 2, concentration on words, meshes and orientation frames for classes that exclude a cube (with the classes C_K of wire pseudometrics of dual-test prices, and the line class for non-vacuity); and, given a flat over ℚ, soundness of paid certificates, the two-place obstruction and the barrier (no trip at any scale), with the paid certificates, rail view, scales and trips of the family's induction stated here (ArithmeticTensorProductFormulaPartIV takes them from this roadmap).",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -76,7 +76,7 @@
      },
      "prerequisites": [
       "target:1.1",
-      "roadmap:ArithmeticTensorProductFormulaPartII 4.5",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.5",
       "roadmap:ArithmeticTensorPricesPartII §6.2",
       "mathlib:Ultrafilter",
       "mathlib:isCompact_Icc"
@@ -119,7 +119,7 @@
       "roadmap:ArithmeticTensorPricesPartII §8.4",
       "roadmap:PlanarPricesInPositiveCharacteristic §1.2",
       "roadmap:PlanarPricesInPositiveCharacteristic §4.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
       "mathlib:IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed"
      ],
      "api": [
@@ -166,7 +166,8 @@
       "roadmap:ArithmeticTensorPricesPartII §6.1",
       "roadmap:ArithmeticTensorPricesPartII §6.2",
       "roadmap:ArithmeticTensorPricesPartII §8.4",
-      "roadmap:PlanarPricesInPositiveCharacteristic §1.2"
+      "roadmap:PlanarPricesInPositiveCharacteristic §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1"
      ],
      "api": [
       {
@@ -250,6 +251,7 @@
      },
      "prerequisites": [
       "target:1.2",
+      "target:2.1",
       "mathlib:Ultrafilter",
       "mathlib:Ultrafilter.of"
      ],
@@ -475,6 +477,16 @@
        "name": "constants",
        "kind": "computation",
        "statement": "k = 2, η = 1/2, θ = 1/4: ρ = 0.9375, τ = 0.0078125."
+      },
+      {
+       "name": "zeroClass",
+       "kind": "degenerate",
+       "statement": "Zero class: every shift is 0, Gain holds for every ρ ≥ 0 and every τ; for ρ < 0 it fails (k = 1, G = ℤ/2, d = 0, w = 1: 0 ≤ ρ)."
+      },
+      {
+       "name": "concentrationNeeded",
+       "kind": "non-example",
+       "statement": "Line class, k = 2, G = (ℤ/2)², d = |wt x − wt y|: shifts of (1,0), (0,1) are 1, of (1,1) is (4+0+0+4)/4 = 2 = k·w; x ↦ d(x, x+(1,1))² has scatter 2, so d is not concentrated at τw for τ < 2."
       }
      ]
     }
@@ -723,7 +735,7 @@
       {
        "name": "euclideanCopies",
        "kind": "non-example",
-       "statement": "Two copies of ℝ^k at height 1 in ℝ^(k+1): 1 + kL ≤ k√(L²+1) + η fails for small η and large L; that class does not exclude the (k+1)-cube."
+       "statement": "For a class in which ℝ^(k+1) lies (k = 1: the Euclidean class of the plane over a field of characteristic 0, 1.4(x)), two copies of ℝ^k at height 1: 1 + kL ≤ k√(L²+1) + η fails for L ≥ k and η < 1/2; at k = 1, L = 10: 11 against √101 + η ≈ 10.0499 + η. Such a class does not exclude the (k+1)-cube."
       }
      ]
     },
@@ -859,7 +871,7 @@
      "id": "8.3",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensor.HasPriceTrace.of_paid",
-     "statement": "(a) If f : X → ℚ is paid at a on V (ArithmeticTensorProductFormulaPartIV Layer 5), f has an H-trace of cost a on V for every exact price H on ℝ^k over ℚ; with (b), H(L, f) ≤ a ln 2 whenever f is paid at a on the view of a layout L.",
+     "statement": "(a) If f : X → ℚ is paid at a on V (8.4), f has an H-trace of cost a on V for every exact price H on ℝ^k over ℚ; with (b), H(L, f) ≤ a ln 2 whenever f is paid at a on the view of a layout L.",
      "hypotheses": [
       "H an exact price on ℝ^k over ℚ"
      ],
@@ -870,12 +882,12 @@
      "prerequisites": [
       "target:8.1",
       "target:8.2",
+      "target:8.4",
       "roadmap:ArithmeticTensorProductFormula §1.3",
       "roadmap:ArithmeticTensorProductFormula §2.3",
       "roadmap:ArithmeticTensorProductFormula §3.1",
       "roadmap:ArithmeticTensorProductFormula §3.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 3.3",
-      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 5"
+      "roadmap:ArithmeticTensorProductFormulaPartIII §3.3"
      ],
      "api": [],
      "tests": [
@@ -888,6 +900,42 @@
        "name": "negativeCost",
        "kind": "degenerate",
        "statement": "Only 0 is paid at a negative cost, matching H(L, 0) = −∞."
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.IsPaidAt",
+     "statement": "Paid certificates (belongs in ArithmeticTensorProductFormulaPartIV, with its certificates of an upper price, its Layer 5): for k ∈ ℕ, views of finite sets on ℝ^k (ArithmeticTensorProductFormula §3.1), f : X → ℚ is paid at a ∈ ℝ on V if this follows by finitely many applications of eight rules: mono (raise the cost), zero (the zero function at every cost), here (a function seen at one point at cost 0), mul (costs add), pull (along s : Y → X to a view seeing at least what V sees through s), wires (summing out Π_i Y_i, Y_i seen whole at p_i and q_i, adds Σ_i ‖p_i − q_i‖·⌈log₂|Y_i|⌉), mix (a sum over a finite I of functions paid at a, support of V within r ≥ 0 of one point, at a + 8k·r·⌈log₂|I|⌉), place (moving by x ↦ r·x + p, r > 0, multiplies the cost by r). Constants are paid at 0; c·f and finer views keep the cost; finite products add costs.",
+     "hypotheses": [
+      "X, Y, Y_i finite",
+      "r ≥ 0 in mix, r > 0 in place"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Paid.lean, joint, Paid (mono, zero, here, mul, pull, wires, mix, place), const, mul_left, weaker, prod"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "mathlib:Nat.clog"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negativeCost",
+       "kind": "degenerate",
+       "statement": "Only the zero function is paid at a negative cost (induction on the rules)."
+      },
+      {
+       "name": "wire",
+       "kind": "computation",
+       "statement": "[y = y′] on Y × Y, y seen at p, y′ at q, is paid at ‖p − q‖·⌈log₂|Y|⌉ (here, mul, wires summing out z); |Y| = 3, ‖p − q‖ = 1: cost 2."
+      },
+      {
+       "name": "placeMultiplies",
+       "kind": "non-example",
+       "statement": "|Y| = 2, wire between ±e_1/2 paid at 1; x ↦ 2x gives the return rail at k = n = 1 paid at 2 = its price in bits (9.1(iii)); a rule dividing by r would pay 1/2, against 8.3."
       }
      ]
     }
@@ -911,12 +959,12 @@
      },
      "prerequisites": [
       "target:8.1",
+      "target:9.4",
       "roadmap:ArithmeticTensorProductFormula §2.1",
       "roadmap:ArithmeticTensorProductFormula §2.2",
       "roadmap:ArithmeticTensorProductFormula §2.3",
       "roadmap:ArithmeticTensorProductFormula §4.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 3.3",
-      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 7"
+      "roadmap:ArithmeticTensorProductFormulaPartIII §3.3"
      ],
      "api": [],
      "tests": [
@@ -946,9 +994,9 @@
       "where": "HeckeWeil/Flats/Barrier/Adeled.lean, cost, mass, mass_fin, mass_inf, integral_fin, exists_good, integral_inf; HeckeWeil/T/Cloud/Support.lean, support_ae"
      },
      "prerequisites": [
-      "roadmap:ArithmeticTensorProductFormulaPartIII 1.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 1.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.3",
       "mathlib:MeasureTheory.Measure.support",
       "mathlib:MeasureTheory.Measure.support_mem_ae_of_regular",
       "mathlib:MeasureTheory.Measure.Regular",
@@ -983,13 +1031,12 @@
      },
      "prerequisites": [
       "target:8.3",
+      "target:8.4",
       "target:9.1",
       "target:9.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 1.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 1.3",
-      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 2",
-      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 5",
-      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 7"
+      "target:9.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.3"
      ],
      "api": [],
      "tests": [
@@ -1009,6 +1056,42 @@
        "statement": "k = 0: z ≥ 6, a < 0, and no f exists."
       }
      ]
+    },
+    {
+     "id": "9.4",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.returnRailWord",
+     "statement": "Tips, closeness, the rail view and the return rail (the rail view, deck and return rail belong in ArithmeticTensorProductFormulaPartIV, with its trips, its Layer 7; tips with its conventions): a tip of dimension k is an axis (σ, i) placed at pole σ·e_i; Near_z(x, y) for rationals is z-closeness of ArithmeticTensorPrices §3.1, i.e. some integer j has |x − y − 2^z·j| ≤ 2^(−z); the rail view of x : {tips} → A is the product of atom_(pole t)(A); the deck is the dense layout with the letter of t at pole(t); ret(x) = 1 if x(1, i) = x(−1, i) for every i, else 0.",
+     "hypotheses": [
+      "A finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/TripSpec.lean, pole, railView, returnRail; HeckeWeil/Flats/Near.lean, Near; HeckeWeil/Flats/Barrier/Rail.lean, deck"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "roadmap:ArithmeticTensorPrices §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "twoErrors",
+       "kind": "non-example",
+       "statement": "Near_3(8, 0) (j = 1) and Near_3(1/16, 0) hold; Near_3(1, 0) fails since 1 − 8j is odd."
+      },
+      {
+       "name": "kZero",
+       "kind": "degenerate",
+       "statement": "k = 0: one word, the rail view sees nothing, ret = 1."
+      },
+      {
+       "name": "kOne",
+       "kind": "computation",
+       "statement": "k = 1: ret is the wire [x(1,1) = x(−1,1)] between e_1 and −e_1."
+      }
+     ]
     }
    ]
   },
@@ -1020,7 +1103,7 @@
      "id": "10.1",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensor.no_trip_of_flat",
-     "statement": "For every scale c of dimension k (ArithmeticTensorProductFormulaPartIV Layer 1), given a flat over ℚ on ℝ^k, there is no trip at c (ArithmeticTensorProductFormulaPartIV Layer 7); hence given (F_k), no trip at all large scales of dimension k; for k ≥ 2 this is the barrier class of ArithmeticTensorProductFormulaPartIV Layer 8, whose hypothesis k ≥ 2 is not used.",
+     "statement": "For every scale c of dimension k (10.2), given a flat over ℚ on ℝ^k, there is no trip at c (10.3); hence given (F_k), no trip at all large scales of dimension k; for k ≥ 2 this is the barrier class of the family's induction, whose hypothesis k ≥ 2 is not used.",
      "hypotheses": [
       "(F_k)"
      ],
@@ -1030,13 +1113,12 @@
      },
      "prerequisites": [
       "target:9.3",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 1.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 2.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 7.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIII 14.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 7",
-      "roadmap:ArithmeticTensorProductFormulaPartIV Layer 8"
+      "target:10.2",
+      "target:10.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §7.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §14.1"
      ],
      "api": [],
      "tests": [
@@ -1049,6 +1131,65 @@
        "name": "firstCondition",
        "kind": "computation",
        "statement": "r = 2^R ≥ 10^36 k ≥ 13k + 7."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.InductionScale",
+     "statement": "Scales and largeness (belongs in ArithmeticTensorProductFormulaPartIV, with its scales and errors, its Layer 1): g = 10^18; a scale is k, M, R0, R, dS, S, dp, dJ, dH, dT, r0, r, s, p, J, H, T, h, P, E, q ∈ ℕ with 1 ≤ k ≤ M, M ≥ g, R0 ≥ gM, R ≥ gR0, dS ≥ gR; S = 2^dS, dp = MS, dJ = S², dH = 10dJ, dT = S⁴, r0 = 2^R0, r = 2^R, s = 2^S, p = 2^dp, J = 2^dJ, H = 2^dH, T = 2^dT, h = p^10000, P = ⌊2^h h/s⁴⌋, E = TP, q = ⌊H/p^20⌋; S ≥ g dS, dp ≥ gS, dJ ≥ g dp, dT ≥ g dJ, h ≥ g dT. Large_k(Q): for all large M, then R0, then R, then dS (nested eventually), every scale of dimension k with these values has Q. Bounds: R ≥ 10^36 k, S ≥ R, S ≥ 11, r ≤ s, r ≥ 13k + 7, r^400 ≥ 4k, h ≥ S⁴ ≥ 4S, P ≥ 1, E ≥ 2^(S⁴). Q at every scale of dimension k gives Large_k(Q).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Scale.lean, Scale, Large; Large.exists_scale (construction of the first Check)"
+     },
+     "prerequisites": [
+      "mathlib:Filter.atTop",
+      "mathlib:Filter.Eventually"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scalesExist",
+       "kind": "compatibility",
+       "statement": "For k ≥ 1, M ≥ max(k, g), R0 = gM, R = gR0, dS = gR give a scale: 2^dS ≥ g dS (dS ≥ 67), S ≥ gM, S² ≥ g, 2^S ≥ g S⁴ (S ≥ 200)."
+      },
+      {
+       "name": "dimensionZero",
+       "kind": "degenerate",
+       "statement": "No scale has dimension 0, so Large_0(Q) holds for every Q."
+      },
+      {
+       "name": "quantifierOrder",
+       "kind": "non-example",
+       "statement": "Q: R ≥ 2^M holds at all large scales, though no single threshold N on M, R0, R, dS works (R = g²M < 2^M)."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.HasTrip",
+     "statement": "Trips (belongs in ArithmeticTensorProductFormulaPartIV, with its fast functions, speed and trips, its Layer 7): a trip at a scale c of dimension k is n ≤ E with E ≤ n + ⌊E/r^900⌋, a finite A with 2^n elements and f : ({tips} → A) → ℚ with Near_(rE)(ret(x), f(x)) and |f(x)| ≤ 2^(E s^500) for every x, and f paid at 2kE − ⌊E/r^500⌋ on the rail view.",
+     "hypotheses": [
+      "c a scale (10.2)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/TripSpec.lean, Scale.fullPrice, Scale.tripSave, Scale.Trip"
+     },
+     "prerequisites": [
+      "target:8.4",
+      "target:9.4",
+      "target:10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "returnRailNoTrip",
+       "kind": "non-example",
+       "statement": "ret with its certificate at 2kn exceeds 2kE − ⌊E/r^500⌋ by at least 2k⌊E/r^900⌋ ≥ 2, as ⌊E/r^500⌋ ≥ 4k⌊E/r^900⌋ and E ≥ r^900."
       }
      ]
     }
@@ -1073,33 +1214,29 @@
   {
    "roadmap": "ArithmeticTensorProductFormulaPartII",
    "sections": [
-    "4.5"
+    "§4.5"
    ],
    "what": "the CN inequality for classes, 4.5(f)"
   },
   {
    "roadmap": "ArithmeticTensorProductFormulaPartIII",
    "sections": [
-    "1.1",
-    "1.2",
-    "1.3",
-    "2.1",
-    "3.3",
-    "7.2",
-    "14.1"
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§3.3",
+    "§7.2",
+    "§14.1"
    ],
    "what": "coefficient fields, compatible prices, thermal families, flats, Fold, anchors from flats, thermal families from an anchor"
   },
   {
-   "roadmap": "ArithmeticTensorProductFormulaPartIV",
+   "roadmap": "ArithmeticTensorPrices",
    "sections": [
-    "Layer 1",
-    "Layer 2",
-    "Layer 5",
-    "Layer 7",
-    "Layer 8"
+    "§3.1"
    ],
-   "what": "scales and largeness, closeness, paid certificates, rail view, return rail and trips, the barrier class (statement); tips and poles of its Conventions"
+   "what": "P-closeness, read for rationals as Near_z (9.4)"
   },
   {
    "roadmap": "ArithmeticTensorPricesPartII",
@@ -1131,6 +1268,10 @@
   }
  ],
  "consumers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIV",
+   "what": "8.4, 9.4, 10.2, 10.3 (paid certificates, rail view, return rail, scales, trips) for its specification of the induction; 8.3(a) as soundness and 10.1 as its barrier class"
+  },
   {
    "roadmap": "ArithmeticTensorProductFormulaPartVI",
    "what": "Layer 1, 1.3(b),(vi), 2.3(e), 6.1 and 6.4(e) for C_ℚ"
@@ -1166,7 +1307,7 @@
    "neededBy": [
     "3.1"
    ],
-   "detail": "Let E be a finite-dimensional real inner product space, X a pseudometric space and f, g : E → X isometric embeddings with sup d(f x, g x) = B < ∞, such that (H1) d(f((1−t)x + t x′), g((1−t)y + t y′)) ≤ (1−t) d(f x, g y) + t d(f x′, g y′), (H2) d(f x, g((1−t)y + t y′))² ≤ (1−t) d(f x, g y)² + t d(f x, g y′)² − t(1−t)‖y − y′‖², and (H3) the quadrilateral inequality of §1.3 hold at points of f(E) ∪ g(E). Then d(f(x+z), g(y+z)) = d(f x, g y); some o minimises y ↦ d(f 0, g y), and for every such o, with D = d(f 0, g o), d(f x, g(o+y))² = D² + ‖x − y‖². In a CAT(0) pseudometric space (H1)–(H3) hold (images of segments are geodesic segments: §2.1, TauCeti.IsGeodesicSegment.dist_sq_le, §1.3); for dim E = 1 this is §5.2. Route: invariance by (H1) against far translates (t → 0, error t(B + ‖x−y‖)); a nearest o on the closed ball of radius 2B (compact); the lower bound by (H2) along g((1−t)o + t a) and minimality, divided by t; equality by (H3) at f x, g(o+y), f y, g(o+x). Check: f(x) = (x,0), g(y) = (y + 0.3, 0.8) in ℝ² give o = −0.3, D = 0.8.",
+   "detail": "Let X be a CAT(0) pseudometric space, E a finite-dimensional real inner product space and f, g : E → X isometric embeddings with B = sup_x d(f x, g x) < ∞. Then d(f(x+z), g(y+z)) = d(f x, g y); some o minimises y ↦ d(f 0, g y), and for every such o, with D = d(f 0, g o), d(f x, g(o+y))² = D² + ‖x − y‖². For dim E = 1 this is §5.2. The route uses only (H1) d(f((1−t)x + t x′), g((1−t)y + t y′)) ≤ (1−t) d(f x, g y) + t d(f x′, g y′) (Busemann convexity, §2.1), (H2) d(f x, g((1−t)y + t y′))² ≤ (1−t) d(f x, g y)² + t d(f x, g y′)² − t(1−t)‖y − y′‖² (TauCeti.IsGeodesicSegment.dist_sq_le) and (H3) the quadrilateral inequality of §1.3, at points of f(E) ∪ g(E); so the conclusion holds in any pseudometric space where (H1)–(H3) hold there. Route: translation invariance by (H1) at (f x, g y), (f(x+v), g(y+v)), v = z/t, error t(B + ‖x−y‖), t → 0; a nearest o on the compact closed ball of radius 2B (outside it d(f 0, g y) ≥ ‖y‖ − B > B); the lower bound D² + ‖o − a‖² ≤ d(f 0, g a)² by (H2) at f 0, g o, g a and minimality, divided by t; equality by (H3) at f x, g(o+y), f y, g(o+x). Check: f(x) = (x,0), g(y) = (y + 0.3, 0.8) in ℝ² give o = −0.3, D = 0.8.",
    "needs": "CATZeroSpaces §5.2 treats two geodesic lines in a CAT(0) metric space, not two isometric flats under hypotheses read only along the charts.",
    "supplier": "CATZeroSpaces",
    "section": "Layer 5: flatness"
