@@ -1,0 +1,967 @@
+{
+ "roadmap": "NoPatchRuleByDiagonalizationPartIII",
+ "title": "No patch rule by diagonalization, part III: local certificates, panel certificates and certified separators",
+ "parent": "NoPatchRuleByDiagonalization",
+ "summary": "The third part of the diagonal argument by which the patch rule fails, serving the planar and dyadic end goals named by NoPatchRuleByDiagonalization (DivisorClassesOnSurfacesOverFiniteFields; ZerosOfEllipticLFunctions, RankAndOrderOfVanishing, TateShafarevichFiniteness). On port maps with four ports it gives tests of radius one with unique passing labellings: parent labels, subtree totals and preorder numbers with the schemes of names and sums (NS); the panel criterion by runs read at radius one and the panel certificate (PC); merging steps on the multigraph of a port map with the library's constants, a deterministic merging rule from C quantiles, systems in block totals compiled to tests, certified rounds and the certified separator (CS).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Unique solutions on rooted trees",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "triangular_existsUnique",
+     "statement": "If r is well-founded on I, A is nonempty and Phi : A^I -> A^I has Phi(f)(i) = Phi(g)(i) whenever f and g agree on {j : r(j, i)}, then exactly one f satisfies f = Phi(f).",
+     "hypotheses": [
+      "r well-founded on I",
+      "A nonempty",
+      "Phi(f)(i) depends only on f restricted to {j : r(j, i)}"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorTree.lean (Separator.triangular)"
+     },
+     "prerequisites": [
+      "mathlib:WellFounded.fix",
+      "mathlib:WellFounded.fix_eq",
+      "mathlib:WellFounded.induction"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not_wellFounded",
+       "kind": "non-example",
+       "statement": "On I = N with i depending on i + 1, Phi(f)(i) = f(i + 1) over A = {0, 1} has the two constant solutions."
+      },
+      {
+       "name": "empty_A",
+       "kind": "degenerate",
+       "statement": "For I = {0} and A empty there is no f."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "ParentLabel.valid_unique_exists",
+     "statement": "For parent labels (delta, pi) in [M] x [4] and the parent test with root bits rho: (i) in a valid labelling rho(v) = 1 iff delta(v) = 0, and following the peer at pi reaches a root after delta(v) steps; (ii) at most one labelling is valid; (iii) with exactly one root, a valid labelling forces G connected; (iv) if V is finite, #V <= M, G is connected and r is the only root, the labelling by distances to r and least ports to a peer one step closer (pi(r) = 0) is valid.",
+     "hypotheses": [
+      "G a port map on V",
+      "rho : V -> {0, 1}",
+      "(iv): V finite, #V <= M, G connected, exactly one root"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorTree.lean (Parent.Label, Parent.Test, Parent.Valid, Valid.root_iff, Valid.path, Valid.preconn, Valid.depth_le, Valid.unique, exists_valid)"
+     },
+     "prerequisites": [
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [
+      {
+       "name": "parentTest",
+       "role": "definition",
+       "statement": "delta <= delta_i + 1 for all i; rho = 1 implies delta = 0 and pi = 0; rho = 0 implies delta = delta_pi + 1 and pi <= i whenever delta = delta_i + 1."
+      },
+      {
+       "name": "valid_rooted",
+       "role": "lemma",
+       "statement": "A nonempty map with a valid labelling has a root."
+      }
+     ],
+     "tests": [
+      {
+       "name": "exhaustive",
+       "kind": "computation",
+       "statement": "All 775 port maps with at most two vertices, M = #V, all root sets (3,077 cases): never two valid labellings; with one root exactly one valid labelling iff connected (1,338 cases), given by distances and least ports; 250 random three-vertex maps (2,000 cases) likewise."
+      },
+      {
+       "name": "least_port",
+       "kind": "non-example",
+       "statement": "Two vertices with (r,0)-(v,0) and (r,1)-(v,1): at v only (1,0) is valid; without the least-port clause (1,1) would also be."
+      },
+      {
+       "name": "depth_bound",
+       "kind": "degenerate",
+       "statement": "Path r - u - w with M = 2: no valid labelling."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "subtreeTotal_existsUnique",
+     "statement": "For a valid labelling: no stub and no dart paired at its own vertex receives, a child has depth delta(v) + 1, every non-root is the child at exactly one dart; for every w : V -> N exactly one s satisfies s(v) = w(v) + sum over receiving ports of s(peer); if V is finite with exactly one root r, s(r) = sum w and s(v) <= sum w.",
+     "hypotheses": [
+      "(delta, pi) valid for (G, rho)",
+      "w : V -> N",
+      "root value and bound: V finite, exactly one root"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorTree.lean (child, Valid.child_lt, Valid.topDown, Totals, totals, Totals.root_val, Totals.bound)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "path",
+       "kind": "computation",
+       "statement": "On the path r - u - w the totals of the constant 1 are 3, 2, 1."
+      },
+      {
+       "name": "all_peers",
+       "kind": "non-example",
+       "statement": "Summing over all peers on the edge r - u gives s(r) = 1 + s(u), s(u) = 1 + s(r): no solution."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "preorderNumbering_existsUnique",
+     "statement": "With start(v, i) = 1 + sum over receiving j < i of s(peer at j), exactly one n : V -> N has n = 0 at roots and n(peer at i) = n(v) + start(v, i) at receiving ports; if s is the subtree total of 1 and V is finite with exactly one root, n is a bijection onto [#V].",
+     "hypotheses": [
+      "(delta, pi) valid",
+      "s : V -> N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorTree.lean (start, Prefix, prefix_exists, Prefix.unique, Prefix.window, Prefix.numbering)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "375 random connected maps with at most five vertices: exactly one solution in [#V]^V, a bijection onto [#V]."
+      },
+      {
+       "name": "star",
+       "kind": "computation",
+       "statement": "Root with leaves at ports 1 and 3: numbers 0, 1, 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Schemes of names and sums",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "Row.check_iff",
+     "statement": "Rows (lambda, sigma, tau) for (M, t, u); row, sum and name checks. A labelling by rows passes the row check iff its parent labels are valid and sigma is the subtree total of w; the name check iff moreover tau is the preorder numbering for sigma; passing the sum check with one root on finite V gives tau = sum w everywhere; there are 4M(t+1)u <= X^7 rows when X >= 2, M <= X, t + 1 <= X^2, u <= X^2.",
+     "hypotheses": [
+      "rows for (M, t, u)",
+      "root bits and weights"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorTree.lean (Row, row_card, read, Check, CountCheck, NameCheck, checked, checkedPrefix, count)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4"
+     ],
+     "api": [
+      {
+       "name": "sendsHere",
+       "role": "definition",
+       "statement": "The peer at port i sends here when its depth is nonzero and its port entry is the port of flip(v, i); read_i is its sigma then, else 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_vertex",
+       "kind": "computation",
+       "statement": "One vertex with four stubs as root: sum rows ((0,0), w, w), name rows ((0,0), 1, 0)."
+      },
+      {
+       "name": "read_all",
+       "kind": "non-example",
+       "statement": "Reading every peer's sigma would need sigma = w + 4 sigma at that vertex: no solution for w >= 1."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "construction",
+     "name": "sumScheme",
+     "statement": "For all M, B: rows for (M, MB, MB+1), the sum check and total tau form a sum scheme for (M, B) (PlanarPricesInPositiveCharacteristic §2.2(c)) with 4M(MB+1)^2 <= (M+B+2)^7 <= (M+B+2)^10 letters; on connected maps with #V <= M, one root and w <= B the unique passing labelling is (parent labels, subtree totals, sum w); with one root every passing labelling has tau = sum w.",
+     "hypotheses": [
+      "M, B in N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorTree.lean (sumScheme); D/SeparatorSpec.lean (SumScheme)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exhaustive",
+       "kind": "computation",
+       "statement": "M = B = 1 on maps with at most one vertex and M = 2, B = 1 on 60 two-vertex maps, weights up to B + 1: 484 valid cases, 716 passing labellings with one root carry the total."
+      },
+      {
+       "name": "weight_above_B",
+       "kind": "degenerate",
+       "statement": "One root with M = 1 and weight B + 1: no passing labelling."
+      },
+      {
+       "name": "M_zero",
+       "kind": "degenerate",
+       "statement": "M = 0: empty alphabet, clauses vacuous."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "construction",
+     "name": "nameScheme",
+     "statement": "For every M: rows for (M, M, M), the name check and name tau form a name scheme for M with 4M^2(M+1) <= (M+2)^5 <= (M+2)^10 letters: unique passing labelling (parent labels, subtree sizes, preorder numbering) on connected maps with #V <= M and one root; with one root passing forces connected, tau injective, #V <= M; nonempty with a passing labelling has a root.",
+     "hypotheses": [
+      "M in N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorTree.lean (nameScheme); D/SeparatorSpec.lean (NameScheme)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:2.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exhaustive",
+       "kind": "computation",
+       "statement": "All 764 two-vertex maps, M = 2, all root sets: unique passing labelling iff connected with one root (1,328 cases), distinct names, none without a root; M = 1: none with one root on 60 two-vertex maps."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "hasNames",
+     "statement": "(NS) holds: name schemes for every M and sum schemes for all M, B; the class (NS) of NoPatchRuleByDiagonalization §4.1, which is PlanarPricesInPositiveCharacteristic §2.2(c).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorTree.lean (HasNames.assemblyStep); D/SeparatorSpec.lean (HasNames)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sizes",
+       "kind": "computation",
+       "statement": "M = B = 1: 16 <= 4^7 sum letters, 8 <= 3^5 name letters."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Panels at radius one",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "construction",
+     "name": "PanelChecker.runs",
+     "statement": "For M, b >= 1, terminals t and injective names nu into [M]: mark(v,p) = t(v) if p = 0 else none; key(v,p) = 4 nu(v) + p + 4M [mark = none] in [8M]; (phi, mark, key) is a run structure with b marks (injective keys, marked keys below unmarked); the darts marked i are the (v, 0) with t(v) = i.",
+     "hypotheses": [
+      "b >= 1",
+      "V finite",
+      "nu injective into [M]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskPanel.lean (PanelChecker.mark, PanelChecker.key, PanelChecker.runs, mark_eq, each_iff)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalizationPartII §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_vertex",
+       "kind": "computation",
+       "statement": "M = b = 1, one vertex with terminal 0: keys 0, 5, 6, 7."
+      },
+      {
+       "name": "no_shift",
+       "kind": "non-example",
+       "statement": "Without the 4M shift a marked key 4 exceeds an unmarked key 0."
+      },
+      {
+       "name": "names_injective",
+       "kind": "non-example",
+       "statement": "Two vertices with one name share keys."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "panel_iff_counts",
+     "statement": "If exactly one vertex has terminal 0 and G is connected, G is a panel for t iff port 0 of every terminal vertex is a stub, #{d : root d = d} + #V = #{d : d marked or key d < key(flip d)} + 1, and the run structure is ordered.",
+     "hypotheses": [
+      "setting of 3.1",
+      "exactly one vertex with terminal 0",
+      "G connected"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskPanel.lean (CountEq, criterion); D/DiskEuler.lean (Runs.Ordered.each, Net.criterion_runs); D/Disk.lean (Map.Panel)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §2.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §2.5",
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "1,500 random connected maps with at most four vertices, b <= 3: conditions hold iff panel (exact linear algebra), 364 panels."
+      },
+      {
+       "name": "disconnected",
+       "kind": "non-example",
+       "statement": "v with four stubs and terminal 0 beside a torus vertex w: count and order hold, not a panel, not a disk."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "generate_unique_and_verify",
+     "statement": "Data (t(v), nu(v), tags) with Generate, left, right, Verify read at radius one: exactly one family of tags passes Generate everywhere, the run labels; with exactly one terminal 0 and G connected, G is a panel iff Verify holds everywhere and sum left = sum right + 1; left <= 5 and right <= 4.",
+     "hypotheses": [
+      "setting of 3.1",
+      "(b): exactly one terminal 0, G connected, tags passing Generate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskPanel.lean (Tags, Data, code, nextLabel, Generate, left, right, Verify, generate_iff, gen_unique, verify)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_vertex",
+       "kind": "computation",
+       "statement": "M = b = 1, one vertex with terminal 0: left = 2, right = 1, ordered, a panel."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "panelCert_and_hasPanelCert",
+     "statement": "For b >= 1, a name scheme N for M and a sum scheme S for (M, 5): letters (x, tags, y, z), the test Fill and Accept and the N-names form a panel certificate for M and b with at most (M+b+2)^126 <= (M+b+2)^1000 letters; hence (PC) given (NS), and by 2.4 (PC) holds (NoPatchRuleByDiagonalization §4.1, PlanarPricesInPositiveCharacteristic §2.2(d)).",
+     "hypotheses": [
+      "b >= 1",
+      "N a name scheme for M",
+      "S a sum scheme for (M, 5)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskPanel.lean (PanelChecker.alphabet, PanelChecker.card, Fill, Accept, fill_unique, fill_sound, cert, HasPanelCert.assemblyStep); D/DiskSpec.lean (PanelCert, HasPanelCert)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.3",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "count",
+       "kind": "computation",
+       "statement": "M = b = 1: tags take 2^28 <= 4^36 values."
+      },
+      {
+       "name": "weights",
+       "kind": "characterisation",
+       "statement": "left <= 5 and right <= 4, so a sum scheme for (M, 5) serves both totals."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Merging steps",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "construction",
+     "name": "PortMap.multigraph",
+     "statement": "The multigraph of a port map (Mathlib Graph on V, edges {d, flip d} for distinct partners): loops are pairs at one vertex; non-loop incidences <= 4 per vertex and at most 2 #V non-loop edges; dart counts between blocks are e(P_i, P_j), deg(P_i), and cross(p) = 2 e(P); p is a partition into connected blocks iff a connected labelled partition; k-sparse implies (100, k)-sparse labelled partitions and (100, k)-minor-sparse.",
+     "hypotheses": [
+      "G a port map on a finite set",
+      "p : V -> I, I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; the library counts on darts in D/SeparatorProgress.lean (wt, degree, sum_degree) and D/SeparatorSpec.lean (Map.Sparse, Map.cross)"
+     },
+     "prerequisites": [
+      "mathlib:Graph",
+      "mathlib:Graph.edgeCut",
+      "mathlib:Graph.induce",
+      "mathlib:Sym2",
+      "tauceti:Graph.nonloopIncidenceCount",
+      "tauceti:Graph.Connected",
+      "tauceti:Graph.connected_iff_toSimpleGraph_connected",
+      "roadmap:EdgeSeparatorsOfMinorSparseGraphs §1.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "loop",
+       "kind": "degenerate",
+       "statement": "Ports 0 and 1 paired at one vertex: one loop, no non-loop incidence."
+      },
+      {
+       "name": "parallel",
+       "kind": "non-example",
+       "statement": "Two vertices joined at two port pairs: e = 2, cross = 4; the simplification would give 1."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "MergingStep.led_and_load_le",
+     "statement": "Merging steps with constant C for (G, p, Q) (f idempotent; load(i) < C Q wt(i, f i) when f i != i; C Q wt(i, j) <= load(i) for centres i, j): for C, Q >= 1 exactly the merging rounds of EdgeSeparatorsOfMinorSparseGraphs §8.1 on the multigraph; for Q = 0 or C = 0 only the identity; (a) if p is led by n so is f o p; (b) loads of f o p at most (C + 1) load(i), 1025 load(i) for merging steps (C = 1024); (c) injective n is led by itself with loads <= 4Q + 1.",
+     "hypotheses": [
+      "G a port map on a finite set",
+      "I finite",
+      "p : V -> I",
+      "Q, C in N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorProgress.lean (Led, Led.base, vol, wt, degree, load, Step, Step.led, load_singleton, load_coarsen_le, Step.load_le)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:EdgeSeparatorsOfMinorSparseGraphs §8.1",
+      "roadmap:EdgeSeparatorsOfMinorSparseGraphs §8.2",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [
+      {
+       "name": "led",
+       "role": "definition",
+       "statement": "p is led by n when it is a partition into connected blocks and every nonempty block i has a vertex named i."
+      }
+     ],
+     "tests": [
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "770 merging steps with C in {1, 2, 4, 1024} on random small maps satisfy (b)."
+      },
+      {
+       "name": "path",
+       "kind": "computation",
+       "statement": "Path a - b - c, Q = 1: loads 2, 3, 2; all to b is a step with constant 4, merged load 3 <= 15; none with constant 2."
+      },
+      {
+       "name": "idempotence",
+       "kind": "non-example",
+       "statement": "0 -> 1, 1 -> 2, 2 -> 2 on the path: block 1 = {a} has no vertex named 1."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "MergingStep.progress",
+     "statement": "If f is a merging step for (G, p, Q), p is a partition into connected blocks, all loads are at most m and G is k-sparse, then x + 4096 y <= 4096 x + #V + m k with x = Q cross(p), y = Q cross(f o p).",
+     "hypotheses": [
+      "p partition into connected blocks",
+      "loads <= m",
+      "G k-sparse"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorProgress.lean (Step.centers, Step.cross_le, Step.progress)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "roadmap:EdgeSeparatorsOfMinorSparseGraphs §8.3",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "(2^20 - 824)/256 = 130969/32 and 100/128 = 25/32."
+      },
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "369 merging steps on 0-sparse small maps satisfy the inequality with k = 0."
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "When the identity is a step the inequality reads x <= #V + m k."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "iterates_cut",
+     "statement": "If n : V -> I is injective, 2a <= Q, 4Q <= 2^b, 1025^(4096b)(4Q + 1) <= K, p_0 = n and p_(t+1) = f_t o p_t with f_t merging steps for t < 4096b, then p_(4096b) is a cut of shrink a and block size K for n (NoPatchRuleByDiagonalization §2.3).",
+     "hypotheses": [
+      "n injective",
+      "2a <= Q",
+      "4Q <= 2^b",
+      "1025^(4096b)(4Q+1) <= K",
+      "f_t merging steps for (G, p_t, Q)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorProgress.lean (load_singleton, decay, iterates); D/SeparatorSpec.lean (Cut)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "roadmap:EdgeSeparatorsOfMinorSparseGraphs §9.1",
+      "roadmap:NoPatchRuleByDiagonalization §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "decay",
+       "kind": "computation",
+       "statement": "lambda^4096 = 0.03995..., 16 lambda^4096 = 0.639 < 1 for lambda = 1 - 824/2^20."
+      },
+      {
+       "name": "small",
+       "kind": "computation",
+       "statement": "a = 1, Q = 2, b = 3 satisfy the hypotheses; R = 12288."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "A deterministic merging rule",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "quantile_existsUnique",
+     "statement": "For C >= 1, w : [M] -> N with total d, below(x) = sum_(j<x) w(j) and Hit_C (x = i if d = 0; C below <= k d < C (below + mass) if d != 0): for every fallback i and trial k in [C] exactly one x satisfies Hit_C(i, k, d, x, below(x), w(x)); every x with d < C w(x) is such a quantile for some k.",
+     "hypotheses": [
+      "C >= 1",
+      "M >= 1 (a fallback exists)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorDecision.lean (Hit, below, window, hit, quantile, hit_iff, heavy_quantile), C = 1024"
+     },
+     "prerequisites": [
+      "mathlib:Nat.div_lt_iff_lt_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "1,500 random vectors, C in {1, 2, 3, 1024}: unique quantiles, heavy names found (6,000 cases)."
+      },
+      {
+       "name": "small",
+       "kind": "computation",
+       "statement": "w = (1, 3), C = 4: trial 0 gives 0, trials 1-3 give 1; only 1 is heavy."
+      },
+      {
+       "name": "closed",
+       "kind": "non-example",
+       "statement": "Closed intervals would let k = 1 hit both names."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "pick_existsUnique",
+     "statement": "For i, q : [C] -> [M] and a predicate P on trials, exactly one x is picked: i if P never holds, else q(k) for the least k with P(k).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorDecision.lean (Pick, pick), C = 1024"
+     },
+     "prerequisites": [
+      "mathlib:Finset.min'"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "least",
+       "kind": "computation",
+       "statement": "q(0) = 2, q(1) = 3, P everywhere: pick 2; P nowhere: pick i."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "rule_existsUnique_step",
+     "statement": "For every C >= 1, exactly one f : [M] -> [M] follows the C-rule (pick among the C quantile targets of i the first target j that precedes i, is fixed by f and has load(i) < C Q wt(i, j)), and it is a merging step with constant C, hence for Q >= 1 a merging round of EdgeSeparatorsOfMinorSparseGraphs §8.1; at C = 1024, exactly one f follows the rule and it is a merging step.",
+     "hypotheses": [
+      "C >= 1",
+      "G a port map on a finite set",
+      "p : V -> [M]",
+      "Q in N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorDecision.lean (Before, before_wf, targets, Ok, Rule, rule, targeted, Rule.no, Rule.light, Rule.step), C = 1024"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.2",
+      "target:5.1",
+      "target:5.2",
+      "mathlib:Finite.wellFounded_of_trans_of_irrefl"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "150 random maps, C in {1, 2, 5, 1024} (600 cases, 157 with a merge): exactly one of the M^M maps follows the rule, a merging step; Q = 0 or C = 1 gives the identity."
+      },
+      {
+       "name": "path",
+       "kind": "computation",
+       "statement": "Path a - b - c, Q = 1: C = 4 gives (1, 1, 1), C = 2 the identity."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Block systems at radius one",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "blockSums_existsUnique",
+     "statement": "With injective names n into [M] and p led by n: the masked environment at v is the environment in the map induced on v's block; each nonempty block has exactly one vertex with n(v) = p(v); for a sum scheme S for (M, B) and w <= B exactly one labelling passes the masked S-tests with root bit [n = p] and weight w; for every w a passing labelling has S-total at v equal to the sum of w over the block of v.",
+     "hypotheses": [
+      "n injective into [M]",
+      "p led by n",
+      "S a sum scheme for (M, B)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorBlock.lean (Block.mask, masked, fiberRoot, Checks, checks_iff, chk, total)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "masking",
+       "kind": "non-example",
+       "statement": "Two joined singleton blocks with weights 1, 2: masked totals 1 and 2; unmasked no labelling passes."
+      },
+      {
+       "name": "singletons",
+       "kind": "degenerate",
+       "statement": "p = n: every vertex its own leader, total w(v)."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "compile",
+     "statement": "For a system (weights omega <= B on environments of (block name, header) and statistics, check chi) with solutions H : [M] -> A required at every i in [M]: the test (headers agree in blocks; masked S-tests per statistic; chi at the totals) has, if some solution exists, headers H o p of a solution on every passing labelling, and, if exactly one solution exists, exactly one passing labelling.",
+     "hypotheses": [
+      "n injective",
+      "p led by n",
+      "S a sum scheme for (M, B)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorBlock.lean (System, tot, Solution, Label, Test, Valid, Valid.agree, Valid.solution, compile)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_solution",
+       "kind": "non-example",
+       "statement": "M = 2, block 1 absent and chi(1, ., .) false: no solution, yet a labelling passes."
+      },
+      {
+       "name": "absent_blocks",
+       "kind": "characterisation",
+       "statement": "Without chi at absent blocks their headers are free and uniqueness fails."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Certified separators",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "round_solution_iff",
+     "statement": "Headers (kappa, vol, deg, theta) in [M] x [M+1] x [4M+1] x [M]^[1024] with 3074 statistics (volume, degree, less_k, mass_k, eligible_k): H is a solution of the round system (B = 4) iff vol, deg and theta of H(i) are the volume, degree and targets of i and i -> kappa(H(i)) follows the rule; with injective names into [M] exactly one solution.",
+     "hypotheses": [
+      "p : V -> [M]",
+      "Q in N",
+      "(b): injective n : V -> [M]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorRound.lean (Header, Stat, counts, weight, Check, system, census, solution_iff, solved); D/SeparatorProgress.lean (hist)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "target:6.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "absent",
+       "kind": "computation",
+       "statement": "An absent block i has header (i, 0, 0, (i, ..., i))."
+      },
+      {
+       "name": "census",
+       "kind": "computation",
+       "statement": "5,728 evaluations of the double count on random small maps."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "round_valid_step",
+     "statement": "Round labels (header, letters of the sum scheme of 2.2 for (M, 4) per statistic): if n is injective and p is led by n, exactly one labelling passes the round test, and the merge keys are f(p(v)) for the merging step f following the rule; at most (M + 2)^93248 round labels, 93248 = 1028 + 30 * 3074.",
+     "hypotheses": [
+      "n injective into [M]",
+      "p led by n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorRound.lean (sums, Label, merge, Test, valid, step, stat_card, card)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:5.3",
+      "target:6.2",
+      "target:7.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "counts",
+       "kind": "computation",
+       "statement": "1 + 1 + 3 * 1024 = 3074 and 1028 + 30 * 3074 = 93248."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "separator_certificate",
+     "statement": "Labels (kappa_0..kappa_t; c_0..c_(t-1)) with the test kappa_0 = name, round tests at (name, kappa_i, c_i) and kappa_(i+1) = merge key: if 2a <= Q, 4Q <= 2^b, 1025^(4096b)(4Q + 1) <= K and t = 4096b, then on every finite port map with injective names into [M] exactly one labelling passes and the keys of every passing labelling form a cut of shrink a and block size K; a separator scheme for (M, a, K) with at most (M + 2)^(t + 1 + 93248 t) labels.",
+     "hypotheses": [
+      "2a <= Q",
+      "4Q <= 2^b",
+      "1025^(4096b)(4Q+1) <= K",
+      "t = 4096b",
+      "names injective into [M]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorConstruction.lean (Separator.Label, Separator.Test, key, certificate, scheme, card); D/SeparatorSpec.lean (SepScheme, Cut)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.4",
+      "target:7.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.3",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "small",
+       "kind": "computation",
+       "statement": "200 random maps with at most six vertices, a = 1, Q = 2, b = 3, rounds by the rule: cut with a cross <= #V; 100 maps at a = 0."
+      },
+      {
+       "name": "shrink_12a",
+       "kind": "computation",
+       "statement": "Q = 24a, b = 96a: t = 393216a, K = 1025^(393216a)(96a + 1)."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "hasSeparator",
+     "statement": "With Q = 2a, b = 8a, t = 32768a and K = 1025^(32768a)(8a + 1) > 0, 7.3 gives (CS) with e = 3,055,583,232 a + 1: the class (CS) of NoPatchRuleByDiagonalization §4.1, which is PlanarPricesInPositiveCharacteristic §2.2(e).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorConstruction.lean (HasSeparator.assemblyStep); D/SeparatorSpec.lean (HasSeparator)"
+     },
+     "prerequisites": [
+      "target:7.3",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+      "mathlib:Nat.lt_two_pow_self"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a_zero",
+       "kind": "degenerate",
+       "statement": "a = 0: Q = b = t = 0, K = 1, e = 1, singleton blocks."
+      },
+      {
+       "name": "a_one",
+       "kind": "computation",
+       "statement": "a = 1: t = 32768, K = 9 * 1025^32768, about 2^327729; exponential in a."
+      },
+      {
+       "name": "exponent",
+       "kind": "computation",
+       "statement": "93249 * 32768 = 3,055,583,232."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§2.2"
+   ],
+   "what": "port maps, tests, partitions into connected blocks, sparseness, crossing number; clauses of the schemes; statements (c), (d), (e)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "sections": [
+    "§2.1",
+    "§2.3",
+    "§4.1"
+   ],
+   "what": "panels, cuts for any names and block size, the classes (NS), (PC), (CS)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartII",
+   "sections": [
+    "§2.4",
+    "§2.5"
+   ],
+   "what": "face permutation, run structures and labels, the disc criterion by labels"
+  },
+  {
+   "roadmap": "EdgeSeparatorsOfMinorSparseGraphs",
+   "sections": [
+    "§1.1",
+    "§8.1",
+    "§8.2",
+    "§8.3",
+    "§9.1"
+   ],
+   "what": "minor-sparsity and labelled partitions, merging rounds, loads, progress, iteration"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "what": "(NS), (PC), (CS) of its §4.1 in the input (I2_phi) and the failure of the patch rule"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "what": "complete routes of §2.2(c), (d), (e)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVIII",
+   "what": "2.4, 3.4 and 7.3 at shrink 12a in a compression round"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIX",
+   "what": "1.2, 2.2, 5.1, Layer 6, 7.1, 7.2 and 7.3 at scale-dependent constants"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartX",
+   "what": "2.4, 3.4, 7.4 as the closed classes"
+  }
+ ],
+ "gaps": []
+}
