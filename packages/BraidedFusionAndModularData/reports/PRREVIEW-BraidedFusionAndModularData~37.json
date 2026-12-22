@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BraidedFusionAndModularData~37",
+  "head": "e5ff18389f99bfdc2a90b1058c0668ff82f655f2",
+  "pr": 7707,
+  "folder": "BraidedFusionAndModularData",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 110 changed lines since 75ec326; checked the new §1.3 (DGNO Lemma 3.31(iii) at p. 28, EGNO Lemma 8.22.9, Ex. 4.7.16, Ex. 9.2.5, Cor. 7.21.8/7.21.10), the surjectivity route and its half-braiding signs, the pivotal-structure deductions against PivotalSpherical §§6.1, 6.7, 10.1 and FiniteTensorAndExactModuleCategories §0.4, the three new Lean theorems (elaborated types, one-tactic probe, PivotalCategory has RigidCategory as a parameter so Subsingleton is the torsor statement), the Checks, the description (trial merges with #6418, #6773, #6845); seeded sample checked where it falls in the change (§1.3; §1.2 as cited input); automatic checks: full gate OK, dependency check 0 problems, section check 0 findings, elaboration exit 0 with 18 sorry warnings only, no outside-folder change; previous report concerned another pull request's §3.4, not applicable",
+  "text": "e17e9ffdb88d83ea",
+  "supplier_gaps": "add"
+ }
+}
