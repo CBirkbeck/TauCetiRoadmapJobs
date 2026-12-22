@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AlmostPeriodicityAndBohrSets~6",
+  "head": "a7eb06539197db220940fdc0be621c75b8d7ec9e",
+  "pr": 8013,
+  "folder": "AlmostPeriodicityAndBohrSets",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 23 changed lines since d6212b7. The change is one supplier addition, section 5.6 (the size of a dissociated set), at the end of Layer 5. Checked: the statement is true; it is proved in Lean at the pin from Mathlib's MulDissociated (multiplicative and additive forms); its four Checks were recomputed, including an exhaustive search over Z/4 and Z/8. Mathlib, Tau Ceti and the roadmaps on main and at the open heads do not already state it. Placement and the id 5.6 follow the rule; no list line was added. The consumer NoPatchRuleByDiagonalizationPartVI 3.1 gets exactly what it cites. Scope: Sanders 2013 (Bull. AMS 50), proof of Lemma 5.2, carries the count. The seeded sample falls in no changed or affected passage. Automatic checks all passed; the dependency check (0 problems) and the section check (0 findings) were re-run; Suggested.lean elaborates with 20 sorry warnings only. One small correction on untouched text: two Tau Ceti names in the Conventions and in From Tau Ceti are absent at the current pin. One format note: the group is named A in 5.6.",
+  "text": "b542415f686a6fd5",
+  "supplier_gaps": "add"
+ }
+}
