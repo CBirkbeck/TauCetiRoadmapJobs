@@ -255749,10 +255749,26 @@
    "reported": "2026-12-22",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42846#issuecomment-7961369464"
+  },
+  {
+   "kind": "gap",
+   "source": "MOR19",
+   "locator": "Corollary 1.5, proof, pp. 8–9 (arXiv v2)",
+   "says": "a line in the linear system of the smooth ample divisor gives the pencil, and the blow-up has one exceptional class",
+   "should": "a pencil in a multiple, with one exceptional class for each component of the base locus",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "job": "RT-DivisorClassesOnSurfacesOverFiniteFields~2b",
+   "board_pr": 42846,
+   "head": "a809a76",
+   "reported": "2026-12-22",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42846#issuecomment-7962216929"
   }
  ],
- "scanned_to": "2026-12-22T17:44:54Z",
- "updated": "2026-12-22T17:46:35Z",
+ "scanned_to": "2026-12-22T18:11:16Z",
+ "updated": "2026-12-22T18:11:19Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
