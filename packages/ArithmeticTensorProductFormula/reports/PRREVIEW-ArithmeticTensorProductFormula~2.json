@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormula~2",
+  "head": "d367250fc2369da0dc939d60ed82872a57a21603",
+  "pr": 7719,
+  "folder": "ArithmeticTensorProductFormula",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at scope step 0. Checked source scope of the Hilbert-space uniqueness headline against OAI26lib Root/Unique.lean at 25d68c0 and searched for refereed coverage. Decision 1 does not establish coverage of this generalisation. Worker reports all automatic checks passed; none rerun. Seeded sample and full mathematical review not performed.",
+  "text": "7cca70c19a9357d4",
+  "supplier_gaps": "add"
+ }
+}
