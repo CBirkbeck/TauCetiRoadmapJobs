@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~17",
+  "head": "031ad26b707edf864c34aa8d29d3a34385e9eec0",
+  "pr": 7654,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since 36ed10d. Checked: the five previous remarks (R02, C01, C02, N01 repaired; R01, the upward supplier SpectralPointsOfPlacedTensors, not repaired and carried as the one P2 finding); the new empty-site case of step 2 of 9.4 recomputed on four instances; ACT Theorem A.1 (1), printed p. 6, read at the locator; the five supplier sections of 9.4 read at the open head of SpectralPointsOfPlacedTensors; the consumer sentence against PlanarPricesInPositiveCharacteristic; the fingerprint record (1 strengthened, 3 editorial, kinds right); the pull request's text against the head. Automatic checks: the dependency check fails (real, R01); the section check reports 0 findings; Suggested.lean elaborates with sorry as the only warning.",
+  "text": "b5f7292ef8f1ddcf",
+  "supplier_gaps": "add"
+ }
+}
