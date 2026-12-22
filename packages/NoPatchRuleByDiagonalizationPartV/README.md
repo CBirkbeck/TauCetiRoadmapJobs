@@ -23,8 +23,8 @@ Below, Layer 0 states the size budgets at a scale; Layer 1 the bitonic list and 
 - **Presentations and numbers.** Derivability with width w and cost k, presentations, their lengths and fastness, easy maps and emissions are those of NoPatchRuleByDiagonalization §1.4. An integer of absolute value at most 2^m is presented by its m + 2 low two's-complement digits (NoPatchRuleByDiagonalizationPartIV §2.1): weights with m = 0, amounts with m = span, accumulators with m = L + ch + span. Every set built below from words, bits, such integers, processors, pins and numbers below a bound, by pairs, finite families, an added element "none" and disjoint unions, carries the presentation that NoPatchRuleByDiagonalizationPartIV §2.1 builds from those of its components, in the order written. The *number* of an element of a presented set is the natural number whose binary digits, in a fixed numbering of the coordinates, are its presentation bits (NoPatchRuleByDiagonalizationPartIV §3.5); distinct elements have distinct numbers. Witness: on span + 2 digits the amount 1 has number 1 and the amount −1 has number 2^(span+2) − 1, so numbers do not order amounts by value.
 - **Generality.** Layer 1, 2.1–2.4, 3.1–3.3 and Layer 6 hold for all natural numbers L, h, ch and span (processors being then the words {0, 1}^L, with the same sites and neighbours), 2.1–2.2 for every set α of values, and 3.2(a) for every set of addresses with nonnegative limits; the scale's values are their instances in the later layers. The cost clauses 2.5 and 3.4 and everything in Layers 0, 4, 5, 7 and 8 are stated at a scale.
 - **Costs.** Every cost is an upper bound; the value stated is the one the formal library proves, and a sharper bound may stand beside a stated one, never in its place. A cost clause that names no width holds at every width w, the same in its hypotheses and its conclusion. ck(ℓ, k, k′; h, d) = 2^h(ℓ(2k + 2) + 1) + d(2^h(ℓ(k + k′ + 2) + 1) + 1) + 1 is the cost of the check of a network (2.5) and tr(k; h, d) = (d + 1)(2^h(k + 1) + 1) the cost at which the traces of a network of depth d on blocks of 2^h values are fast when the values are fast with cost k (NoPatchRuleByDiagonalizationPartIV §2.2).
-- **Routes.** "Route detail: in full" says that the route written in the section is complete from Mathlib, Tau Ceti, the cited sections and earlier sections. "Route detail: an outline" says that the statement is exact and that the route names the steps of the formal library in order: the cost clauses 2.5, 3.4, 4.5, 5.4 and 7.2 are outlines, each composing the rules of NoPatchRuleByDiagonalizationPartIV Layers 1–3 and §7.4 and closing with inequalities of Layer 0 named in it.
-- **Numbering.** Section N.m holds the statements that the other parts of this roadmap cite as Part V §N(x), x being the m-th letter: §2(b) is 2.2 and §6(c) is 6.3. Three places differ: the budgets §9 are Layer 0 (0.1–0.5), which the cost clauses need first; §5(c)(i), the fastness of the host, is 5.4; and 7.5, the pin form of the host diagonal, has no letter.
+- **Routes.** "Route detail: in full" says that the route written in the section is complete from Mathlib, Tau Ceti, the cited sections and earlier sections. "Route detail: an outline" says that the statement is exact and that the route names the steps of the formal library in order: the cost clauses 2.5, 3.4, 4.5, 5.4 and 7.2 are outlines, each composing the rules of NoPatchRuleByDiagonalizationPartIV Layers 1–3 and NoPatchRuleByDiagonalizationPartIV §7.4 and closing with inequalities of Layer 0 named in it.
+- **Numbering.** Section N.m holds the statements that the other parts of this roadmap cite as Part V §N(x), x being the m-th letter: §2(b) is 2.2 and §6(c) is 6.3. Four places differ: the budgets §9 are Layer 0 (0.1–0.5), which the cost clauses need first; §5(c)(i), the fastness of the host, is 5.4; 7.5, the pin form of the host diagonal, has no letter; and §8, which has no lettered parts, is 8.1.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0. Bat is its file lean/OAI/NumberTheory/Transcendence/Shared/Batcher.lean and D its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. It is machine-written and unrefereed, read as text and cited by file and declaration. "Proved in OAI26lib at …" says that the statement of the section has a declaration with a closed term there, at the declarations named. For 2.2, 2.3(b), 3.1, 3.2(b) and 3.3 those declarations are the instances at a scale (L the scale's L, and in 3.1–3.3 also ch and span the scale's), and the statements for all L, h, ch and span of the Generality above rest on the routes written here, which use no scale. Nothing here rests on a step that is not written here or in a cited section.
 - **Formal statements.** `Suggested.lean` states, against the pinned Mathlib and in the namespace of this roadmap, the headline theorems: the check from the neighbours 2.2 (`Network.check_iff`), the sorted check 2.3(b) (`checkSorted_iff`), the scan 3.2(a) (`scan_iff`), the pin form 7.5 (`exists_fast_host_pinCount`) and the host diagonal 8.1 with one host for every reading (`hostDiagonal`). The first three need only arrays on {0, …, 2^b − 1} and words in {0, 1}^L, with the definitions of 1.1 and Layer 2 named in their sections. The last two use the objects of NoPatchRuleByDiagonalization §§1.1, 1.3, 1.4 and 3.1 (readings and their exponent weights, scales, wirings, derivability, presentations with their fastness, easy maps and emissions, soups with their validity, values, smallness and fastness of type B, hosts with their pin counts, values and fastness), restated there as that roadmap restates them in its own Lean file, since a roadmap file imports no other; they remain that roadmap's. They are `Reading` with `Reading.weight`; `Scale` with `Scale.B`, `Scale.L`, `Scale.N`, `Scale.n`, `Scale.D`, `Scale.Processor`, `Scale.Input`, `Scale.Cables`, `Scale.IsWiring`, `Scale.inputBits` and `Scale.argumentBits`; `Derivable` and `IntDerivable`; `Presentation` with `Presentation.bitSet`, `Presentation.Fast`, `Presentation.Easy` and `Presentation.Emits`; `Soup` with `Soup.exponentSum`, `Soup.Valid`, `Soup.value`, `Soup.SmallB`, `Soup.Fast` and `Soup.FastB`; `Host` with `Host.pinCount`, `Host.value` and `Host.Fast`; and the signed counts of NoPatchRuleByDiagonalization §3.1, `Soup.signedCount`. The host V of 5.3 is not defined there: its table reads states through their presentations and the packing of 5.2, so the statements as they name V (5.3, 5.4, the host of 7.5 and the last clause of 8.1) are made in this README alone, and for 7.5 and 8.1 the Lean file states their consequence that some fast host, the same for every reading, has the property. No constant is evaluated there.
 
@@ -378,7 +378,7 @@ At a scale, with b = L + ch, prove: the presentation of certificates is fast wit
 
 Proved in OAI26lib at D/HostCargo.lean (fast_label, fast_box, fast_addr, fast_amt, fast_letter, Cargo.fast_acc, Cargo.fast_bundle, Cargo.sort_depth, Cargo.sh_depth, Cargo.fast_cert, bit_threshold, digits_limit, easy_letter_iff, Cargo.test_letter_le, Cargo.test_step, Cargo.test).
 
-*Needs:* 0.2, 2.5, 3.3; NoPatchRuleByDiagonalizationPartIV §§1.3, 1.4, 1.8, 2.2, 3.3, 3.4 and 3.5; BooleanCircuitsAndBitArithmetic §4.2.
+*Needs:* 0.2, 2.5, 3.3; NoPatchRuleByDiagonalization §1.4; NoPatchRuleByDiagonalizationPartIV §§1.3, 1.4, 1.8, 2.2, 3.3, 3.4 and 3.5; BooleanCircuitsAndBitArithmetic §4.2.
 
 Route, an outline of the library's steps. Certificates: the product of the presentations of the sorter trace, of the block of accumulators and of the shift trace (NoPatchRuleByDiagonalizationPartIV §2.2), with amounts and accumulators fast as signed integers (NoPatchRuleByDiagonalizationPartIV §3.4) and the first inequalities of 0.2 up to the certificates. The check: (i) 2.5 for the sorter at k = 1, the comparison of two letters being "the numbers of the addresses are in strict order, or the addresses are equal and the numbers of the amounts are in order" (NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8 and 3.5); (ii) 2.5 for the shift on pairs at k = 1; (iii) the 2^ch steps, each made of the cut ("the position is 0, or the addresses differ"), a selector, one addition and one equality of bounded integers for the recurrence, on two's-complement digits (NoPatchRuleByDiagonalizationPartIV §3.3, BooleanCircuitsAndBitArithmetic §4.2), and one comparison with the limit, which is the threshold bit of the address; (i)–(iii) are joined by ∧ and by ∀ over the positions (NoPatchRuleByDiagonalizationPartIV §1.4), and the inequalities of 0.2 close the count. Route detail: an outline.
 
@@ -388,7 +388,7 @@ The order of (d, 1) and (d, −1); random scans; the last run checked at positio
 
 ### Dependencies
 
-3.1 uses NoPatchRuleByDiagonalizationPartIV §§2.1 and 3.5. 3.2 uses 3.1 and BooleanCircuitsAndBitArithmetic §10.2. 3.3 uses 2.2, 2.3, 2.4, 3.1 and 3.2. 3.4 uses 0.2, 2.5, 3.3, NoPatchRuleByDiagonalizationPartIV §§1.3, 1.4, 1.8, 2.2, 3.3, 3.4 and 3.5 and BooleanCircuitsAndBitArithmetic §4.2.
+3.1 uses NoPatchRuleByDiagonalizationPartIV §§2.1 and 3.5. 3.2 uses 3.1 and BooleanCircuitsAndBitArithmetic §10.2. 3.3 uses 2.2, 2.3, 2.4, 3.1 and 3.2. 3.4 uses 0.2, 2.5, 3.3, NoPatchRuleByDiagonalization §1.4, NoPatchRuleByDiagonalizationPartIV §§1.3, 1.4, 1.8, 2.2, 3.3, 3.4 and 3.5 and BooleanCircuitsAndBitArithmetic §4.2.
 
 ## Layer 4: Packets, plans and the universal count
 
@@ -464,7 +464,7 @@ At a scale, prove: the presentations of payloads, packets, data and plans are fa
 
 Proved in OAI26lib at D/HostPacket.lean (fast_payload, fast_packet, fast_data, fast_plan, easy_payload_iff, easy_packet_iff, easy_post, easy_raw, easy_letters, easy_ordinary, digits_weight).
 
-*Needs:* 0.1, 0.2, 0.3, 4.1, 4.4; NoPatchRuleByDiagonalizationPartIV §§1.3, 2.2, 2.3, 3.3, 3.4 and 7.3.
+*Needs:* 0.1, 0.2, 0.3, 4.1, 4.4; NoPatchRuleByDiagonalization §1.4; NoPatchRuleByDiagonalizationPartIV §§1.3, 2.2, 2.3, 3.3, 3.4 and 7.3.
 
 Route, an outline of the library's steps. The presentations: NoPatchRuleByDiagonalizationPartIV §2.2 for products, families and the added element, with the headers fast with cost B(10^9) (0.1), the boxes, the amounts and the weights fast with costs B(10^611), B(10^612) and 37 (NoPatchRuleByDiagonalizationPartIV §§2.2 and 3.4, with "boxes" and "amounts" of 0.2), and the inequalities of 0.3. The weight is a product of 2^qh + 1 integers in {−1, 0, 1} (NoPatchRuleByDiagonalizationPartIV §3.3), with the last inequality of 0.3. The letters: notes and special amounts are read from the bits of the plan (NoPatchRuleByDiagonalizationPartIV §2.3); a request is easy at the cost of its tag, payload and script (NoPatchRuleByDiagonalizationPartIV §7.3); the credit is a selector on the bit of the header, one step more (NoPatchRuleByDiagonalizationPartIV §1.3); the positions outside the injection hold a constant letter. Route detail: an outline.
 
@@ -474,7 +474,7 @@ The credit against two requests at one processor.
 
 ### Dependencies
 
-4.1 uses 0.1, 0.2, 0.3, 2.2, 3.1, NoPatchRuleByDiagonalization §1.3 and NoPatchRuleByDiagonalizationPartIV §§2.1 and 3.5. 4.2 uses 0.3, 4.1 and NoPatchRuleByDiagonalizationPartIV §7.3. 4.3 uses 4.1 and 4.2. 4.4 uses 0.3, 3.1, 4.1, 4.2, 4.3 and Mathlib. 4.5 uses 0.1, 0.2, 0.3, 4.1, 4.4 and NoPatchRuleByDiagonalizationPartIV §§1.3, 2.2, 2.3, 3.3, 3.4 and 7.3.
+4.1 uses 0.1, 0.2, 0.3, 2.2, 3.1, NoPatchRuleByDiagonalization §1.3 and NoPatchRuleByDiagonalizationPartIV §§2.1 and 3.5. 4.2 uses 0.3, 4.1 and NoPatchRuleByDiagonalizationPartIV §7.3. 4.3 uses 4.1 and 4.2. 4.4 uses 0.3, 3.1, 4.1, 4.2, 4.3 and Mathlib. 4.5 uses 0.1, 0.2, 0.3, 4.1, 4.4, NoPatchRuleByDiagonalization §1.4 and NoPatchRuleByDiagonalizationPartIV §§1.3, 2.2, 2.3, 3.3, 3.4 and 7.3.
 
 ## Layer 5: The host
 
@@ -539,7 +539,7 @@ At a scale, prove: |V| ≤ 1, and V is derivable with width B(50) and cost B(10^
 
 Proved in OAI26lib at D/HostVerify.lean (queue_depth, fast_state, fast_site, length_ok, test_pass, digits_sign, easy_encode, easy_decode, table_abs, verifier_fast) and D/HostCodec.lean (Scale.fast_invocCodec, Scale.pin_len, Scale.cables_len).
 
-*Needs:* 0.1, 0.4, 2.5, 3.4, 4.5, 5.3; ArithmeticTensorPricesPartII §8.1; NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8, 2.2, 3.3, 3.4 and 7.4.
+*Needs:* 0.1, 0.4, 2.5, 3.4, 4.5, 5.3; NoPatchRuleByDiagonalization §1.4; ArithmeticTensorPricesPartII §8.1; NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8, 2.2, 3.3, 3.4 and 7.4.
 
 Route, an outline of the library's steps. |V| ≤ 1, a weight being a product of integers in {−1, 0, 1}. The site check is derivable from the presentation bits of the site with cost B(10^1030) (2.5, 3.4, 4.5 and the inequality of 0.4 for the site check), and sign with cost B(10^1100) (a selector, NoPatchRuleByDiagonalizationPartIV §1.3); states and sites are fast with costs B(peak − gap/40) and B(peak − gap/50) (NoPatchRuleByDiagonalizationPartIV §2.2 with the plans and packets of 4.5, the certificates of 3.4, the pins and headers of 0.1 by NoPatchRuleByDiagonalizationPartIV §3.4, and 0.4). The packing is easy with cost 0 from the bits of the site, and the site with cost 0 from the bits of its header and of its packing: the own state from the slots k < ℓ of cable 0, the neighbour across j from the reversed slots of cable j. The extension by 0 along an easy injection with an easy inverse (NoPatchRuleByDiagonalizationPartIV §7.4) gives V away from the hot contents; with the tests of hotness and of i = 0 (NoPatchRuleByDiagonalizationPartIV §§1.8 and 3.3) and the inequalities of 0.1 and 0.4, V is derivable with width B(50) and cost B(10^1200). Route detail: an outline.
 
@@ -549,7 +549,7 @@ Packing with ℓ = 2 and n = 5 or 6, and the hot word at n = 2ℓ; the toy host 
 
 ### Dependencies
 
-5.1 uses 0.2, 0.4, 2.3, 2.4, 3.3, 4.1, 4.3, 4.4, NoPatchRuleByDiagonalizationPartIV §2.1 and Mathlib. 5.2 uses 0.4 and 5.1. 5.3 uses 5.1, 5.2, NoPatchRuleByDiagonalization §§1.3 and 3.1, NoPatchRuleByDiagonalizationPartII §5.1 and Mathlib. 5.4 uses 0.1, 0.4, 2.5, 3.4, 4.5, 5.3, ArithmeticTensorPricesPartII §8.1 and NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8, 2.2, 3.3, 3.4 and 7.4.
+5.1 uses 0.2, 0.4, 2.3, 2.4, 3.3, 4.1, 4.3, 4.4, NoPatchRuleByDiagonalizationPartIV §2.1 and Mathlib. 5.2 uses 0.4 and 5.1. 5.3 uses 5.1, 5.2, NoPatchRuleByDiagonalization §§1.3 and 3.1, NoPatchRuleByDiagonalizationPartII §5.1 and Mathlib. 5.4 uses 0.1, 0.4, 2.5, 3.4, 4.5, 5.3, NoPatchRuleByDiagonalization §1.4, ArithmeticTensorPricesPartII §8.1 and NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8, 2.2, 3.3, 3.4 and 7.4.
 
 ## Layer 6: Tapes, faithful emissions and capsules
 
@@ -620,7 +620,7 @@ The tapes of length 4 over two letters; the jobs 0, 1, 2 with shared key 0; the 
 
 ## Layer 7: The simulation of a soup
 
-At a scale, let S be a soup (NoPatchRuleByDiagonalization §3.1, after ArithmeticTensorPricesPartII §8.1) that is small of type B (its cap is at most N·B(peak − gap/10)) and fast of type B (with width q̄ and cost ā). If S has no coordinate, replace it by the soup with one added coordinate of threshold 0 and no charge, which has the same valid multisets, signed counts, smallness and fastness (NoPatchRuleByDiagonalization §3.1, its Comparison); so S has a coordinate. Its row charges and its external charges are then emitted with exactly ā slots, numbered 0, …, ā − 1, each with a destination easy and an amount derivable with width q̄ and cost ā, the amounts of absolute value at most 2^ā (NoPatchRuleByDiagonalizationPartIV §4.1).
+At a scale, let S be a soup (NoPatchRuleByDiagonalization §3.1, after ArithmeticTensorPricesPartII §8.1) that is small of type B (its cap is at most N·B(peak − gap/10)) and fast of type B (with width q̄ and cost ā). If S has no coordinate, replace it by the soup with one added coordinate of threshold 0 and no charge, which has the same valid multisets, smallness and fastness (NoPatchRuleByDiagonalization §3.1, its Comparison), hence the same signed counts, the rows, their weights and their exponents being unchanged; so S has a coordinate. Its row charges and its external charges are then emitted with exactly ā slots, numbered 0, …, ā − 1, each with a destination easy and an amount derivable with width q̄ and cost ā, the amounts of absolute value at most 2^ā (NoPatchRuleByDiagonalizationPartIV §4.1).
 
 ### 7.1 Legal data
 
@@ -633,7 +633,7 @@ Define:
 - exterior(p, β, i) = (label 0, weight 1, specials (−cap, i, −i) if p is the all-zero processor and (0, 0, 0) otherwise, the notes of (p, β));
 - a datum (t, payload) is *legal* when t = none and the payload is the blank or row(r) for some row r, or t is a header h and the payload is exterior(h).
 
-Prove: the note amount of row(r) at box(c) is q(r, c), that of exterior(p, β, i) is q′(p, β, c), and both are 0 at the boxes outside the image of box; all the specials and note amounts above are amounts; the map from rows ∪ {none} to payloads, sending none to the blank and r to row(r), is injective.
+Prove: the note amount of row(r) at box(c) is q(r, c), that of exterior(p, β, i) is q′(p, β, c), and both are 0 at the boxes outside the image of box; all the specials above and the amounts of all the notes above are amounts; the map from rows ∪ {none} to payloads, sending none to the blank and r to row(r), is injective.
 
 Proved in OAI26lib at D/HostSimulate.lean (Sim, Sim.box, Sim.box_injective, Sim.notes, Sim.notes_box, Sim.notes_outside, Sim.rowEm, Sim.extEm, Sim.blank, Sim.three, Sim.exponent, Sim.row, Sim.padded, Sim.row_ne, Sim.padded_injective, Sim.base, Sim.cap, Sim.pin, Sim.exterior, Sim.Legal) and D/SoupFast.lean (Soup.FastData, Codec.Emits.pad).
 
@@ -651,7 +651,7 @@ At a scale, prove: legality is derivable with width q̄ and cost k̄ from the pr
 
 Proved in OAI26lib at D/HostSimulate.lean (Sim.easy_notes, Sim.easy_three, Sim.easy_row, Sim.easy_exterior, Sim.test_legal).
 
-*Needs:* 0.1, 0.5, 4.1, 7.1; NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8, 2.2, 2.3, 3.3, 3.4 and 7.4.
+*Needs:* 0.1, 0.5, 4.1, 7.1; NoPatchRuleByDiagonalization §1.4; NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8, 2.2, 2.3, 3.3, 3.4 and 7.4.
 
 Route, an outline of the library's steps, every cost at width q̄, the width at which the soup's data are given. "The datum is (none, blank)" is an equality with a constant (NoPatchRuleByDiagonalizationPartIV §1.8); "the datum is (none, row(r)) for some row r" and "the datum is (h, exterior(h)) for some header h" are tests of the image of a fast presentation (of the rows, cost ā; of the headers, cost B(10^9) by 0.1 with NoPatchRuleByDiagonalizationPartIV §§2.2 and 3.4) under an easy map with an easy inverse (NoPatchRuleByDiagonalizationPartIV §7.4). The map row is easy with cost B(10^620) from the bits of r: the label by padding; the weight and the exponent from the soup's data, the third special by one negation (NoPatchRuleByDiagonalizationPartIV §3.3); the box of a note from the threshold bit composed with its destination and from the padded destination, its amount from the emission (NoPatchRuleByDiagonalizationPartIV §2.3). The map exterior is easy with cost B(10^630) from the bits of h: the specials by a selector on "p is the all-zero processor" (NoPatchRuleByDiagonalizationPartIV §1.3), the notes by composition with (p, β). The row is read back from the label and the header from the tag, with cost 0. The three tests are joined by ∨, and the inequalities of 0.5, with ℓ_D ≤ B(10^620) (4.1), close the count. Route detail: an outline.
 
@@ -692,9 +692,9 @@ At every scale, prove: the host V of 5.3 is fast, and every soup S small and fas
 
 Proved in OAI26lib at D/HostVerify.lean (verifier_fast, verifier_count) and D/HostSimulate.lean (Sim.Session.score_pinCounts), assembled in Sim.Session.diagonal. Lean: `exists_fast_host_pinCount` states that some fast host (`Host.Fast`) has, for every soup small and fast of type B (`Soup.SmallB`, `Soup.FastB`), an input at which its pin counts (`Host.pinCount`) are [i = 0] plus the signed counts (`Soup.signedCount`) at every pin; the host V is not defined there (Conventions).
 
-*Needs:* 5.3, 5.4, 7.3, 7.4; NoPatchRuleByDiagonalization §3.1.
+*Needs:* 5.3, 5.4, 7.3, 7.4; NoPatchRuleByDiagonalization §§3.1 and 4.2.
 
-Route: V is fast by 5.4. Given S, add a coordinate if it has none (NoPatchRuleByDiagonalization §3.1, its Comparison, which keeps the signed counts), and take the input x of 7.3. By 5.3 and 7.4, C_i(x) = [i = 0] + score(x, i) = [i = 0] + c_i(x) at every pin i. Route detail: in full, given the outlines of 2.5, 3.4, 4.5, 5.4 and 7.2.
+Route: V is fast by 5.4. Given S, add a coordinate if it has none (NoPatchRuleByDiagonalization §3.1, its Comparison, which keeps the valid multisets, hence the signed counts), and take the input x of 7.3. By 5.3 and 7.4, C_i(x) = [i = 0] + score(x, i) = [i = 0] + c_i(x) at every pin i. Route detail: in full, given the outlines of 2.5, 3.4, 4.5, 5.4 and 7.2.
 
 **Checks.**
 
@@ -706,7 +706,7 @@ The specials at small caps and pins; one processor carrying the cap; the session
 
 ### Dependencies
 
-7.1 uses 0.5, 3.1, 4.1, NoPatchRuleByDiagonalization §§1.4 and 3.1, NoPatchRuleByDiagonalizationPartIV §§4.1 and 7.4 and ArithmeticTensorPricesPartII §8.1. 7.2 uses 0.1, 0.5, 4.1, 7.1 and NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8, 2.2, 2.3, 3.3, 3.4 and 7.4. 7.3 uses 0.3, 0.5, 4.1, 4.2, 7.2 and NoPatchRuleByDiagonalizationPartIV §7.3. 7.4 uses 4.2, 4.3, 6.1, 7.1, 7.3, NoPatchRuleByDiagonalization §3.1 and Mathlib. 7.5 uses 5.3, 5.4, 7.3, 7.4 and NoPatchRuleByDiagonalization §3.1.
+7.1 uses 0.5, 3.1, 4.1, NoPatchRuleByDiagonalization §§1.4 and 3.1, NoPatchRuleByDiagonalizationPartIV §§4.1 and 7.4 and ArithmeticTensorPricesPartII §8.1. 7.2 uses 0.1, 0.5, 4.1, 7.1, NoPatchRuleByDiagonalization §1.4 and NoPatchRuleByDiagonalizationPartIV §§1.3, 1.8, 2.2, 2.3, 3.3, 3.4 and 7.4. 7.3 uses 0.3, 0.5, 4.1, 4.2, 7.2 and NoPatchRuleByDiagonalizationPartIV §7.3. 7.4 uses 4.2, 4.3, 6.1, 7.1, 7.3, NoPatchRuleByDiagonalization §3.1 and Mathlib. 7.5 uses 5.3, 5.4, 7.3, 7.4 and NoPatchRuleByDiagonalization §§3.1 and 4.2.
 
 ## Layer 8: The host diagonal
 
@@ -716,7 +716,7 @@ Prove: for every reading φ (NoPatchRuleByDiagonalization §1.1), the host diago
 
 Proved in OAI26lib at D/HostSimulate.lean (Sim.Session.diagonal, stepFlavor, assemblyStep), D/Host.lean (Host.Fast, HostDiagonal) and D/Soup.lean (Host.val_eq_one_add), once for both readings, the reading being a parameter. Lean: `hostDiagonal`, with one host for every reading and the values `Host.value` and `Soup.value`; HD_φ of NoPatchRuleByDiagonalization §4.2 is its instance at φ.
 
-*Needs:* 7.5; NoPatchRuleByDiagonalization §§3.1 and 4.2.
+*Needs:* 7.5; NoPatchRuleByDiagonalization §§1.1, 3.1 and 4.2.
 
 Route: by 7.5, V satisfies at every scale the hypothesis of NoPatchRuleByDiagonalization §4.2(b), which gives HD_φ in every reading with the same host; that is the regrouping of NoPatchRuleByDiagonalization §3.1(a) at the input x. Neither the table of V nor the pin counts involve φ, so one argument serves every reading. Route detail: in full, given the outlines of 2.5, 3.4, 4.5, 5.4 and 7.2 and the permissions of NoPatchRuleByDiagonalizationPartIV §7.3.
 
@@ -731,13 +731,13 @@ The two readings at the same input.
 
 ### Dependencies
 
-8.1 uses 7.5 and NoPatchRuleByDiagonalization §§3.1 and 4.2.
+8.1 uses 7.5 and NoPatchRuleByDiagonalization §§1.1, 3.1 and 4.2.
 
 ## Downstream consumers
 
 - *NoPatchRuleByDiagonalizationPartIX*, planned as a roadmap of its own, is to take the budgets of the presentations of pins, headers, cables and arguments (0.1) for the fastness of the host of a loom.
 - *NoPatchRuleByDiagonalizationPartX*, planned as a roadmap of its own, is to take tapes, faithful emissions, aggregates, the re-indexing of sums and capsules (6.1, 6.2(i), (iii), (iv), 6.3) in phase B, and the host diagonal (8.1) as the route of the input (a_m) in its account of the final statements.
-- *NoPatchRuleByDiagonalization* names this part, in its §4.3, as the route of its input (I1_φ), the host diagonal; ArithmeticTensorPricesPartII §8.1(a) and PlanarPricesInPositiveCharacteristic §2.4 (a_m) state the host diagonal with locators only, and 8.1 is its route in the dyadic reading and modulo m.
+- *NoPatchRuleByDiagonalization* names this part as the route of the input (I1_φ) of NoPatchRuleByDiagonalization §4.3, the host diagonal; ArithmeticTensorPricesPartII §8.1(a) and PlanarPricesInPositiveCharacteristic §2.4 (a_m) state the host diagonal with locators only, and 8.1 is its route in the dyadic reading and modulo m.
 - *The end goals* of the Summary are reached through the failure of the patch rule of NoPatchRuleByDiagonalization §5.2, whose first input this part proves.
 
 ## Scope and ownership
@@ -756,9 +756,9 @@ This roadmap owns:
 
 Stated by other roadmaps and not restated here:
 
-- NoPatchRuleByDiagonalization §1.3: scales; §1.4: derivability, presentations and fastness, easy maps and emissions; §3.1: soups, their validity, values, signed counts, hosts, wirings, pin counts and values in a reading, the regrouping by pins, and the comparison of soups without coordinates; §4.2: the host diagonal HD_φ and its pin form; ArithmeticTensorPricesPartII §8.1: hosts, fast hosts, soups, smallness and fastness of type B.
-- NoPatchRuleByDiagonalizationPartIV: the calculus of the bit language with its costs (its Layers 1–3), emissions with exactly k slots (its §4.1), requests and permissions at short addresses (its §7.3), image tests, extension by 0 and padding (its §7.4), and the order of monomials (its §8.1).
-- ComparisonSortingAndSelection §§4.1–4.2: comparator networks, the permutation of a network's output and the commutation with monotone maps; BooleanCircuitsAndBitArithmetic §8.4: the bitonic sorting network, its depth and its partner coordinates; §3.4: cell-by-cell checking over finite sets; §4.2: two's complement; §10.2: totals per key. Its §§10.1, 10.3 and 10.4 are compared in 4.4 and not used.
+- NoPatchRuleByDiagonalization §1.1: readings; NoPatchRuleByDiagonalization §1.3: scales; NoPatchRuleByDiagonalization §1.4: derivability, presentations and fastness, easy maps and emissions; NoPatchRuleByDiagonalization §3.1: soups, their validity, values, signed counts, hosts, wirings, pin counts and values in a reading, the regrouping by pins, and the comparison of soups without coordinates; NoPatchRuleByDiagonalization §4.2: the host diagonal HD_φ and its pin form; ArithmeticTensorPricesPartII §8.1: hosts, fast hosts, soups, smallness and fastness of type B.
+- NoPatchRuleByDiagonalizationPartIV Layers 1–3: the calculus of the bit language with its costs; NoPatchRuleByDiagonalizationPartIV §4.1: emissions with exactly k slots; NoPatchRuleByDiagonalizationPartIV §7.3: requests and permissions at short addresses; NoPatchRuleByDiagonalizationPartIV §7.4: image tests, extension by 0 and padding; NoPatchRuleByDiagonalizationPartIV §8.1: the order of monomials.
+- ComparisonSortingAndSelection §§4.1–4.2: comparator networks, the permutation of a network's output and the commutation with monotone maps; BooleanCircuitsAndBitArithmetic §8.4: the bitonic sorting network, its depth and its partner coordinates; BooleanCircuitsAndBitArithmetic §3.4: cell-by-cell checking over finite sets; BooleanCircuitsAndBitArithmetic §4.2: two's complement; BooleanCircuitsAndBitArithmetic §10.2: totals per key. BooleanCircuitsAndBitArithmetic §§10.1, 10.3 and 10.4 are compared in 4.4 and not used.
 - NoPatchRuleByDiagonalizationPartII §5.1(a): the constancy of a function on the processors {0, 1}^L that is unchanged across every coordinate (5.3).
 - Tau Ceti: comparator networks (`TauCeti.ComparatorNetwork`) and the connectivity of the hypercube (`SimpleGraph.hammingGraph_connected`), from which NoPatchRuleByDiagonalizationPartII §5.1(a) derives that constancy.
 
@@ -784,8 +784,8 @@ The bitonic list is the directed form of BooleanCircuitsAndBitArithmetic §8.4; 
 
 - §1.1: readings (8.1).
 - §1.3: scales, with B(i), L, N, n, D, processors, inputs and neighbours (every layer at a scale).
-- §1.4: derivability with width w and cost k, presentations, their length and fastness, easy maps and emissions (2.5, 7.1).
-- §3.1: soups, their validity and signed counts c_i(x), hosts, wirings, pin counts C_i(x) and values in a reading, the regrouping by pins (its (a)), and its Comparison: a soup without coordinates has the same valid multisets, signed counts, smallness and fastness as the soup with one added coordinate of threshold 0 and no charge (Layer 7, 8.1).
+- §1.4: derivability with width w and cost k, presentations, their length and fastness, easy maps and emissions (2.5, 3.4, 4.5, 5.4, 7.1, 7.2).
+- §3.1: soups, their validity and signed counts c_i(x), hosts, wirings, pin counts C_i(x) and values in a reading, the regrouping by pins (its (a)), and its Comparison: a soup without coordinates has the same valid multisets, values, smallness and fastness as the soup with one added coordinate of threshold 0 and no charge, hence the same signed counts, the rows, their weights and their exponents being unchanged (Layer 7, 8.1).
 - §4.2: the host diagonal HD_φ, and its pin form (b): if at every scale some fast host has, for every soup small and fast of type B, an input at which C_i(x) = [i = 0] + c_i(x) for every pin, then HD_φ holds in every reading with the same host (7.5, 8.1).
 - Its definitions of §§1.1, 1.3, 1.4 and 3.1 that the statements 7.5 and 8.1 use are restated in `Suggested.lean`, as the Conventions say, with the same content as in its own Lean file; the signed counts of its §3.1, which its Lean file does not state, are restated there too.
 
