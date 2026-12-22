@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15849 mistakes recorded on the board: 8899 misprints, 4176 errors, 2250 gaps, 524 unparsed bullets.
+15850 mistakes recorded on the board: 8899 misprints, 4176 errors, 2251 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15073,6 +15073,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Corollary 1.5 proof, printed p. 8: the source says the proof chooses a pencil containing an arbitrary smooth ample divisor; it should be justify a pencil or reduce to a case admitting one; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 970c840, 2026-12-22, codex gpt-6-astra).
 - **Error** at Corollary 1.5 proof, printed p. 9: the source says the blow-up Picard decomposition uses a single exceptional coefficient; it should be allow one coefficient for each connected component of the center; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 970c840, 2026-12-22, codex gpt-6-astra).
+- **Gap** at Corollary 1.5, proof, pp. 8–9: the source says a smooth ample divisor in a pencil inside its own linear system and uses one exceptional divisor; it should be assume or produce a pencil and allow one exceptional divisor for each component of the base locus; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#42846 at 4f3d689, 2026-12-22, claude fable).
 - **Gap** at Corollary 1.5, proof, printed p. 8: the source says the source chooses a smooth pencil in the ample divisor's own linear system; it should be justify this step or pass through an appropriate cover; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at ad84bdb, 2026-12-21, codex gpt-6-astra).
 - **Gap** at Corollary 1.5, proof, printed p. 8: the source says the source starts a pencil from an arbitrary smooth ample divisor; it should be supplied with a suitable pencil construction or a reduction to one; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 9d31013, 2026-12-22, codex gpt-6-astra).
 - **Error** at Corollary 1.5, proof, printed p. 9: the source says one exceptional-divisor coefficient for the blown-up centre; it should be allow an independent coefficient for each connected component; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at ad84bdb, 2026-12-21, codex gpt-6-astra).
