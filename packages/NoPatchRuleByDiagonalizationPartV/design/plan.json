@@ -1,0 +1,1188 @@
+{
+ "roadmap": "NoPatchRuleByDiagonalizationPartV",
+ "title": "No patch rule by diagonalization, Part V — sorting on the cube and the host diagonal",
+ "parent": "NoPatchRuleByDiagonalization",
+ "summary": "The fifth of ten parts writing out the diagonal argument by which the patch rule fails, serving, given named inputs, the end goals of DivisorClassesOnSurfacesOverFiniteFields (modulo a prime, through PlanarPricesInPositiveCharacteristic) and of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness (dyadically, through ArithmeticTensorProductFormula). It proves the first input, the host diagonal, in every reading with one host V: networks on the hypercube checked from the neighbours with unique passing traces (the bitonic sorter and the cyclic shift, for every set of values), totals per address by sorting and one scan, a universal signed count of plans of packets, a host whose pin counts are [i = 0] plus that count, and the simulation of every soup small and fast of type B by an input of permissions, so that C_i(x) = [i = 0] + c_i(x); with the 48 size budgets at a scale and the tools on tapes, faithful emissions and capsules that the later Part X uses.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Size budgets at a scale",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "theorem",
+     "name": "budgets_presentations",
+     "statement": "At every scale: (⌈log₂(D+1)⌉ + 3)·3 ≤ B(10^8) with ⌈log₂(D+1)⌉ = 2L + 1; L + B(10^8) + 3 ≤ B(10^9); L(n + 1) ≤ B(peak + 10^8); B(10^9) + B(peak + 10^8) + 1 ≤ B(peak + 10^9).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostCodec.lean (Scale.pin_len, Scale.header_len, Scale.cables_len, Scale.fast_pinCodec, Scale.fast_headerCodec, Scale.fast_cablesCodec, Scale.fast_invocCodec)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cables_room",
+       "kind": "non-example",
+       "statement": "L·n = B(peak + 10^6), so L·n ≤ B(peak) is false; peak + 10^8 leaves room 10^8 − 10^6 (computed)"
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "theorem",
+     "name": "budgets_cargo",
+     "statement": "At every scale, with d_S ≤ (L+ch)², d_H = L+ch, ℓ_a, ℓ_m ≤ B(10^612), ℓ_l ≤ B(10^613), ℓ_b ≤ B(10^614), g = L+ch+span: span+2 ≤ B(10^611); 3(B(10^611)+3(15+L)+5)+5 ≤ B(10^612); 7·span+37 ≤ B(10^612); 2B(10^612)+1 ≤ B(10^613); 7(L+ch+span)+37 ≤ B(10^613); 2B(10^613)+1 ≤ B(10^614); tr(B(10^613); ch, d_S) + 2^ch(B(10^613)+1) + tr(B(10^614); ch, d_H) + 2 ≤ B(peak − gap/30); 9ℓ_a+5ℓ_m+33 ≤ B(10^615); 3(L+ch)+4ℓ_a+2 ≤ B(10^615); (g+3)((g+3)(B(10^615)+5)+3) + B(10^615) + 6(g+3) + 3 ≤ B(10^620); ck(ℓ_l,1,B(10^615)+7; ch, d_S) + ck(ℓ_b,1,3(L+ch)+3; ch, d_H) + 2^ch(B(10^620)+1) + 2 ≤ B(10^1020).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostCargo.lean (fast_box, fast_addr, fast_amt, fast_letter, Cargo.fast_acc, Cargo.fast_bundle, Cargo.fast_cert, Cargo.test_letter_le, Cargo.test_step, Cargo.test)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "certificate_room",
+       "kind": "computation",
+       "statement": "the largest index on the left is peak − gap/20 + 10^614 + 10^6 (the shift term); room gap/20 − gap/30 − 10^614 − 10^6 ≈ 1.7·10^898 (computed)"
+      }
+     ]
+    },
+    {
+     "id": "0.3",
+     "kind": "theorem",
+     "name": "budgets_packets",
+     "statement": "At every scale, with ℓ_D ≤ B(10^620) and κ = (ℓ_D + k̄)²: span+3(B(10^612)+1)+ā(B(10^611)+B(10^612)+2)+40 ≤ B(10^615); B(10^615)+B(10^700)(B(30000)+1)+1 ≤ B(10^710); 3B(10^9)+B(10^615)+2 ≤ B(10^620); κ ≤ B(10^710); κ ≤ 2^(B(1)); ⌈log₂κ⌉+2B(30000) ≤ L; (B(peak−gap/10)+1)(B(10^710)+1) ≤ B(peak−gap/15); (B(peak−gap/10)+1)(ā+3+κ)+1 ≤ B(peak−gap/20); N(B(peak−gap/10)+1)κ ≤ 2^span; 12(B(peak−gap/10)+1) ≤ B(10^1020).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostPacket.lean (fast_payload, fast_packet, fast_data, requests_le, width_le, fast_plan, allot, reqs_card_le, digits_weight)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.4",
+     "kind": "theorem",
+     "name": "budgets_host",
+     "statement": "At every scale, with d_Q ≤ (L+qh)², ℓ ≤ B(peak−gap/40), ℓ_p ≤ B(10^710): B(peak−gap/15)+tr(B(10^710); qh, d_Q)+B(peak−gap/30)+2 ≤ B(peak−gap/40); B(10^9)+(L+1)(B(peak−gap/40)+1)+1 ≤ B(peak−gap/50); 2ℓ < n; ck(ℓ_p,0,3ℓ_p+13; qh, d_Q)+2^qh(2ℓ_p+1)+B(10^1020)+2 ≤ B(10^1030); B(10^1030)+B(10^1020)+1 ≤ B(10^1100); 2Ln+4L+B(peak−gap/50)+B(10^1100)+2B(peak+10^9)+6 ≤ B(10^1200).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostVerify.lean (fast_state, fast_site, length_ok, test_pass, digits_sign, verifier_fast)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ladder",
+       "kind": "computation",
+       "statement": "rooms along the ladder ≈ 3.3·10^898, 5.0·10^898, 1.7·10^898, 8.3·10^897 and 5.0·10^897 (site, gap/200 − 10^6), the least at the site (computed)"
+      },
+      {
+       "name": "degree",
+       "kind": "computation",
+       "statement": "all 48 left sides have T-degree ≤ 2 and coefficient sums of at most 2002 digits (computed)"
+      }
+     ]
+    },
+    {
+     "id": "0.5",
+     "kind": "theorem",
+     "name": "budgets_simulation",
+     "statement": "At every scale, with ℓ_D ≤ B(10^620): ā ≤ span (six uses); ā·(length of coordinates) + ā ≤ B(10^610); N·B(peak−gap/10) ≤ 2^span; D+1 ≤ 2^span; ā ≤ B(10^620) (two uses); (span+2)(ā+3) ≤ B(10^620); B(10^610) ≤ B(10^620); 2L+B(10^620)+1 ≤ B(10^630); B(10^610) ≤ B(10^630); 2ℓ_D+ℓ_D(B(10^620)+2)+ℓ_D(B(10^630)+2)+ā+B(10^9)+6 ≤ B(10^700); 4 ≤ B(30000).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostSimulate.lean (Sim.box, Sim.notes, Sim.easy_notes, Sim.exponent, Sim.row, Sim.cap, Sim.pin, Sim.easy_three, Sim.easy_row, Sim.easy_exterior, Sim.test_legal, Sim.exists_session)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "least_room",
+       "kind": "computation",
+       "statement": "4 ≤ B(30000) has room exactly 30000, the least among the polynomial inequalities of Layer 0 (computed)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "The bitonic list and its trace",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "bitonicTrace_last",
+     "statement": "For a linear order α and b ∈ ℕ, with the layer (j, a) (x′_i = min(x_i, x_(i⊕2^j)) when bits j, a of i agree, max otherwise), Λ_b = for a = 1..b the layers (a−1, a), …, (0, a) (b(b+1)/2 ≤ b² layers) and the trace x^(0) = x, x^(t+1) = layer t of x^(t): the last array of the trace is ascending, equals x∘π for a permutation π, and commutes with every monotone f : α → α′ into a linear order.",
+     "hypotheses": [
+      "α a linear order",
+      "b ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Bat (Batcher.merge, Batcher.sort, Batcher.sort_map, Batcher.sort_perm, Batcher.sort_bits, Batcher.sort_monotone, Batcher.comparatorLayer_eq, Batcher.layers, Batcher.length_layers, Batcher.layers_fold)"
+     },
+     "prerequisites": [
+      "roadmap:BooleanCircuitsAndBitArithmetic §8.4",
+      "roadmap:ComparisonSortingAndSelection §4.1",
+      "roadmap:ComparisonSortingAndSelection §4.2",
+      "tauceti:TauCeti.ComparatorNetwork.apply_append",
+      "tauceti:TauCeti.ComparatorNetwork.exists_perm_apply",
+      "tauceti:TauCeti.ComparatorNetwork.apply_comp_of_monotone"
+     ],
+     "api": [
+      {
+       "name": "bitonicLayer",
+       "role": "definition",
+       "statement": "the layer (j, a) on α^(2^b)"
+      },
+      {
+       "name": "bitonicList",
+       "role": "definition",
+       "statement": "Λ_b, with length b(b+1)/2 ≤ b²"
+      },
+      {
+       "name": "bitonicTrace",
+       "role": "definition",
+       "statement": "the trace of x under Λ_b"
+      },
+      {
+       "name": "bitonicLayer_eq_comparators",
+       "role": "compatibility",
+       "statement": "a layer is the composition of its 2^(b−1) disjoint directed comparators of BooleanCircuitsAndBitArithmetic §8.4"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trace_3120",
+       "kind": "computation",
+       "statement": "Λ_2 = (0,1),(1,2),(0,2); trace of (3,1,2,0) is (1,3,2,0),(1,0,2,3),(0,1,2,3)"
+      },
+      {
+       "name": "bool_b_le_4",
+       "kind": "computation",
+       "statement": "Λ_b sorts every Boolean array for b ≤ 4; lengths 0,1,3,6,10; b = 0 has no layer"
+      },
+      {
+       "name": "direction_bit",
+       "kind": "non-example",
+       "statement": "minimum always on the smaller index: the trace of (3,1,2,0) ends at (0,2,1,3)"
+      },
+      {
+       "name": "layers_as_comparators",
+       "kind": "compatibility",
+       "statement": "each layer equals its directed comparators, b ≤ 3, values in {0,1,2} (computed)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "eq_bitonicTrace_iff",
+     "statement": "A sequence (w_t), t ≤ b(b+1)/2, is the trace of x iff w_0 = x and w_(t+1) is the t-th layer of Λ_b applied to w_t for every t.",
+     "hypotheses": [
+      "α a linear order"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Bat (Batcher.logbook, Batcher.logbook_succ, Batcher.eq_logbook_iff)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "xor_two_pow_block",
+     "statement": "For naturals s, h, j and r < 2^h, with i = 2^h·s + r: i ⊕ 2^j = 2^h·s + (r ⊕ 2^j) if j < h, and = 2^h·(s ⊕ 2^(j−h)) + r if j ≥ h (the partner clause of BooleanCircuitsAndBitArithmetic §8.4, for all s).",
+     "hypotheses": [
+      "r < 2^h"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Bat (Batcher.partner, Batcher.partner_local, Batcher.partner_cross)"
+     },
+     "prerequisites": [
+      "roadmap:BooleanCircuitsAndBitArithmetic §8.4",
+      "mathlib:Nat.testBit_xor",
+      "mathlib:Nat.testBit_two_pow_mul_add"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "partners_of_5",
+       "kind": "computation",
+       "statement": "h = 2, s = 1, r = 1: j = 0 → 4, j = 2 → 1, j = 3 → 13; identity checked for h < 4, s < 9, j < 6"
+      },
+      {
+       "name": "not_addition",
+       "kind": "non-example",
+       "statement": "i + 2^j at i = 5, j = 0 is 6, while 5 ⊕ 1 = 4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Networks on the hypercube, checked from the neighbours",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "Network",
+     "statement": "A network on 2^b positions over a set α: a depth d and, for t < d, a bit index j_t < b and an update u_t : {0..2^b−1} × α × α → α; run R_0 = X, R_(t+1)(i) = u_t(i, R_t(i), R_t(i ⊕ 2^(j_t))); output R_d.",
+     "hypotheses": [
+      "α any set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostNetwork.lean (Pos, Block, Net, Net.output)"
+     },
+     "prerequisites": [],
+     "api": [
+      {
+       "name": "Network.run",
+       "role": "definition",
+       "statement": "the run, by recursion on t"
+      },
+      {
+       "name": "Network.run_zero",
+       "role": "evaluation",
+       "statement": "R_0 = X; depth 0 has output X"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Network.check_iff",
+     "statement": "Let L, h ∈ ℕ, b = L + h. For a family x of blocks x_p ∈ α^(2^h), flattened by X(σ(p)·2^h + r) = x_p(r), true traces τ_p(t)(r) = R_t(σ(p)·2^h + r), and the check at p of y and a star v (v_∘(0) = y and v_∘(t+1)(r) = u_t(σ(p)·2^h + r, v_∘(t)(r), w) with w read in the own trace at r ⊕ 2^(j_t) if j_t < h and in v_(j_t−h)(t)(r) otherwise): for every family of traces (v_p), the check at every p of x_p and the star (v_p, v_(ν(p,0)), …, v_(ν(p,L−1))) holds iff v_p = τ_p for every p.",
+     "hypotheses": [
+      "α any set",
+      "L, h, d ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostNetwork.lean (bitEquiv, site, site_neighbor, slot, flatten, partnerIndex, xorBit_slot, Net.trace, Net.Check, Net.trace_check, Net.check_iff)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §3.4",
+      "mathlib:finFunctionFinEquiv",
+      "mathlib:finTwoEquiv",
+      "mathlib:finProdFinEquiv"
+     ],
+     "api": [
+      {
+       "name": "site_neighbour",
+       "role": "compatibility",
+       "statement": "σ(ν(p, j)) = σ(p) ⊕ 2^j"
+      },
+      {
+       "name": "flatten",
+       "role": "definition",
+       "statement": "the bijection (p, r) ↦ σ(p)·2^h + r"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exhaustive",
+       "kind": "characterisation",
+       "statement": "(L,h,d) = (1,0,1),(1,0,2),(1,1,1),(2,0,1),(0,1,2), α = {0,1}, and (1,0,1) with α = {0,1,2}: exactly one family passes, the true one (computed)"
+      },
+      {
+       "name": "star_needed",
+       "kind": "non-example",
+       "statement": "L = 1, h = 0, the exchange layer: reading the cross partner from the own trace rejects the true trace when x_0 ≠ x_1"
+      },
+      {
+       "name": "no_neighbour",
+       "kind": "degenerate",
+       "statement": "L = 0: the check is the run itself"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "checkSorted_iff",
+     "statement": "For α linearly ordered, the sorter (layer t = t-th layer of Λ_b) has run = trace of 1.1, ascending output, ≤ b² layers, Σ_i f(R_d(i)) = Σ_i f(X(i)) into any additive commutative monoid, and R_d = X iff X ascending; the sorted check (check of 2.2 and v_∘(d) = y) holds at every p iff v_p = τ_p for all p and the flattened X is ascending.",
+     "hypotheses": [
+      "α a linear order"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostNetwork.lean (sorter, sorter_depth, sorter_monotone, sorter_sum, sorter_eq_iff, CheckSorted, checkSorted_iff)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.2",
+      "mathlib:Equiv.sum_comp",
+      "mathlib:List.Perm.eq_of_sortedLE"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fixed_points",
+       "kind": "characterisation",
+       "statement": "b ≤ 3, values {0,1,2}: output = input iff ascending; multiset kept (computed)"
+      },
+      {
+       "name": "last_clause",
+       "kind": "non-example",
+       "statement": "without v_∘(d) = y, the true traces of an unsorted input pass"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "shift_output",
+     "statement": "The shift (depth b, j_t = t, u_t(i, own, partner) = partner if bits 0..t−1 of i are 0, else own) has output R_b(i) = X(i⁻): X(i − 1) for i ≥ 1 and X(2^b − 1) at 0.",
+     "hypotheses": [
+      "α any set",
+      "b ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostNetwork.lean (prev, shift, shift_depth, shift_output)"
+     },
+     "prerequisites": [
+      "target:2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "b_le_5",
+       "kind": "computation",
+       "statement": "for b ≤ 5 every array moves one place cyclically; (10,11,12,13) ↦ (13,10,11,12); b = 0 gives X"
+      },
+      {
+       "name": "one_bit_too_many",
+       "kind": "non-example",
+       "statement": "testing bits 0..t gives (13,11,13,13), not a rearrangement"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Network.check_cost",
+     "statement": "At a scale, with α presented with length ℓ: if y(·) and the star are easy with cost k from A and the update is quick at p(·) with cost k′, the check is derivable with width w and cost ck(ℓ,k,k′; h, d), the sorted check 2^h(ℓ(2k+2)+1) + 1 more; for p(·) easy with cost k, the sorter's update is quick with cost 4k + c + 3 (c the cost of comparing two values easy with cost k) and the shift's with cost (L+h)(k+2) + 2k + 1.",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)",
+      "w a width",
+      "A a set of bits on a set of situations"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostNetwork.lean (bit_slot, Net.testCost, Net.Quick, Net.test, sorter_quick, test_sorted, shift_quick, test_slot_zero)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.5",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.8"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Totals per address, by sorting and one scan",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "Letter",
+     "statement": "Labels (span bits), boxes (θ, label), addresses (box, special 0/1/2, processor in {0,1}^L), limits ℓ(d) (θ for a box, else 0), letters (address, amount |z| ≤ 2^span) with charge at d, ordered lexicographically by the numbers of address and amount; a cargo (blocks of 2^ch letters) fits when Σ_p Σ_r charge(x_p(r), d) ≤ ℓ(d) for every d.",
+     "hypotheses": [
+      "L, ch, span ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostCargo.lean (span, ch, Label, Box, Addr, Amt, Letter, threshold, limit, charge, Fits, Letter.rank, Letter.addr_middle)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.5"
+     ],
+     "api": [
+      {
+       "name": "Letter.addr_middle",
+       "role": "structure",
+       "statement": "l ≤ m ≤ n with equal addresses at l and n forces the same address at m"
+      },
+      {
+       "name": "limit_nonneg",
+       "role": "evaluation",
+       "statement": "limits are 0 or 1"
+      },
+      {
+       "name": "charge_self",
+       "role": "evaluation",
+       "statement": "the charge at the own address is the amount, elsewhere 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "numbers_not_values",
+       "kind": "non-example",
+       "statement": "(d, 1) precedes (d, −1): the number of −1 on span + 2 digits is 2^(span+2) − 1"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "scan_iff",
+     "statement": "For b = L + ch, a linear order on letters with consecutive addresses, an ascending array a of 2^b letters and accumulators z (|z| ≤ 2^(b+span)): the step (z_i = amount(a_i) + (0 if cut at i else z_(i⁻)), and z_(i⁻) ≤ ℓ(addr a_(i⁻)) at a cut) holds at every i iff z_i = Σ_(j≤i) charge(a_j, addr a_i) for all i and Σ_i charge(a_i, d) ≤ ℓ(d) for every d.",
+     "hypotheses": [
+      "array ascending",
+      "letters of one address consecutive in the order"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostCargo.lean (Cargo.Acc, Cargo.Cut, Cargo.Step, Cargo.running, Cargo.steps_iff)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random",
+       "kind": "characterisation",
+       "statement": "1600 random ascending arrays of 1,2,4,8 letters over 3 addresses: steps ⟺ running sums and fit; perturbed accumulators fail (computed)"
+      },
+      {
+       "name": "last_run_at_0",
+       "kind": "degenerate",
+       "statement": "((d,0),(d′,2)) with ℓ(d′) = 1: the bound for d′ is checked at position 0 and fails"
+      },
+      {
+       "name": "unsorted",
+       "kind": "non-example",
+       "statement": "((d,1),(d′,1),(d,1)), limits 1: z = (1,1,1) passes every step though the total at d is 2"
+      },
+      {
+       "name": "one_letter",
+       "kind": "degenerate",
+       "statement": "b = 0: z_0 = amount(a_0) ≤ ℓ(addr a_0)"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "cargoCheck_iff",
+     "statement": "Certificates = (sorter trace on letters, block of 2^ch accumulators, shift trace on pairs); the cargo check at p (sorter check of y, shift check of the pairs (sorted letter, accumulator), and the step at σ(p)·2^ch + r against the last array of the own shift trace) holds at every p iff the certificates are canonical and x fits.",
+     "hypotheses": [
+      "L, ch, span ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostCargo.lean (Cargo.Cert, Cargo.bundle, Cargo.Check, Cargo.sorted, Cargo.totals, Cargo.cert, Cargo.fits_sorted, Cargo.pass_iff, Cargo.check_iff)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.3",
+      "target:2.4",
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_letter",
+       "kind": "degenerate",
+       "statement": "L = ch = 0: the check says z_0 = amount(y_0) ≤ ℓ(addr y_0)"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "cargoCheck_cost",
+     "statement": "At a scale with b = L + ch: certificates are fast with cost B(peak − gap/30); if the processor, the block and every member of the star are easy with cost 1 from A at width w, the cargo check is derivable with width w and cost B(10^1020).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostCargo.lean (fast_label, fast_box, fast_addr, fast_amt, fast_letter, Cargo.fast_acc, Cargo.fast_bundle, Cargo.fast_cert, bit_threshold, digits_limit, easy_letter_iff, Cargo.test_letter_le, Cargo.test_step, Cargo.test)"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:2.5",
+      "target:3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.8",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.5",
+      "roadmap:BooleanCircuitsAndBitArithmetic §4.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Packets, plans and the universal count",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "Packet",
+     "statement": "Notes (box, amount); payloads (label, weight in {−1,0,1}, three special amounts, ā notes) with note amounts at boxes; data (tag none or header, payload); scripts (k̄ × q̄ bits); packets (payload, script) ordered by number; plans (exterior seat and 2^qh ordinary seats); queue (ordinary packets flattened with h = qh) and weight (product of all weights) of a family of plans.",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostPacket.lean (Weight, arity, Notes, Payload, Data, testBudget, arityGate, Script, Packet, Seat, Plan, notesAmt, ordinary, queue, weight, weights, weight_abs)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.5"
+     ],
+     "api": [
+      {
+       "name": "weight_abs",
+       "role": "structure",
+       "statement": "|weight| ≤ 1 for a plan and a family of plans"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "Permitted",
+     "statement": "κ = (ℓ_D + k̄)²; the m-th request of (δ, y) is the word Q_m(δ, y) of NoPatchRuleByDiagonalizationPartIV §7.3 (data, k = k̄, q = q̄, n = L), a processor; u is allowed by x under t when x is 1 at every request of ((t, payload of u), script of u); headers (p, x(p), i) tag the exterior seats, none the ordinary seats; v is permitted when every packet is allowed under its tag.",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostPacket.lean (requests, requests_le, width_le, request, Allowed, header, tag, Permitted); D/DSLLift.lean (JointPairs.count, JointPairs.count_eq, JointPairs.width, JointPairs.request)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §7.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "score",
+     "statement": "v is admissible at (x, i) when permitted, its queue ascending, Σ_p Σ_seats note amount at β ≤ θ at every box β = (θ, label), and Σ_p Σ_seats special amount j ≤ 0 for j < 3; score(x, i) = Σ of the weights of the admissible v (a finite sum).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostPacket.lean (Admissible, score)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "admissible_iff",
+     "statement": "With the letters of a packet under a tag (notes, specials, (request m, 1)), the credit (p, −2^span·β), the letters of (h, plan) in a block of 2^ch via a fixed injection (others (special 0, 0)) and the cargo of (x, i, v): (i) v is permitted iff the total charge of its cargo at every processor is ≤ 0; (ii) v is admissible iff its queue is ascending and its cargo fits.",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostPacket.lean (post, give, raw, allot, letters, cargo, balance, sum_letters, balance_box, balance_special, balance_pid, Reqs, hits, reqs_card_le, permitted_iff, admissible_iff)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:3.1",
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "mathlib:Fintype.sum_of_injective"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "credit_size",
+       "kind": "non-example",
+       "statement": "a credit of −1 with two requests at a processor with bit 1 gives total +1, rejecting a permitted family"
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "packet_costs",
+     "statement": "At a scale: payloads, packets, data and plans are fast with costs B(10^615), B(10^710), B(10^620), B(peak − gap/15); the weight of a plan easy with cost 0 is derivable with cost B(10^1020); the letters of (h, plan) are easy with cost k + 1 when h and the plan are easy with cost k.",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostPacket.lean (fast_payload, fast_packet, fast_data, fast_plan, easy_payload_iff, easy_packet_iff, easy_post, easy_raw, easy_letters, easy_ordinary, digits_weight)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:4.1",
+      "target:4.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §7.3"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The host",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "sum_sign_eq_score",
+     "statement": "States (plan, sorter trace at one processor on packets with b = L + qh, certificate); sites (header, star of states); site check (sorted check of the ordinary packets, cargo check of the letters of (h, plan)); sign = weight of the own plan if the check holds, else 0. The site check holds everywhere for a family z iff its plans are admissible and z is canonical; hence Σ_z Π_p sign(header of p, star of z at p) = score(x, i).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostVerify.lean (queueNet, State, Star, Site, Check, sign, sign_abs, stateTerm, Passed, certify, passed_iff, transport, state_count)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.3",
+      "target:4.3",
+      "target:4.4",
+      "mathlib:Fintype.sum_of_injective"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "pack_injective",
+     "statement": "With ℓ the length of states and 2ℓ < n: pair(a, a′)(k) = pair(a′, a)(n − 1 − k), slot ℓ holds 0; the packing c(j, ·) = pair(z_∘, z_j) is injective and never hot.",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostVerify.lean (pair, pair_rev, index, pair_index, pair_rev_index, middle, pair_middle, pack, hot, pack_ne_hot)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reversal",
+       "kind": "computation",
+       "statement": "(ℓ, n) = (2,5),(2,6),(3,7): reversal law and zero middle slot for all pairs (computed)"
+      },
+      {
+       "name": "two_l_lt_n",
+       "kind": "non-example",
+       "statement": "ℓ = 2, n = 4: pair of two all-ones states is hot"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "Host.pinCount_verifier",
+     "statement": "V(p, β, i, c) = [i = 0] if c is hot, sign((p,β,i), z) if c is the packing of z, 0 otherwise; for every input x and pin i, C_i(x) = [i = 0] + score(x, i).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostVerify.lean (encode, table, verifier, table_pack, table_hot, in_support, hotWire, wire, wire_ne, wire_injective, wire_cases, verifier_count); D/DiskCable.lean (Scale.neighbor_induct)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.1",
+      "tauceti:SimpleGraph.hypercube",
+      "tauceti:SimpleGraph.hammingGraph_adj",
+      "tauceti:SimpleGraph.hammingGraph_connected",
+      "mathlib:Fintype.sum_of_injective"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "toy_host",
+       "kind": "computation",
+       "statement": "2-cube, states {0,1}, n = 3, 2^12 wirings, random integer signs: e.g. C_0 = 12 = 1 + 11, C_(i≠0) = 11 (computed, four tables)"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "verifier_fast",
+     "statement": "At a scale: |V| ≤ 1 and V is derivable with width B(50) and cost B(10^1200) from the bits of its argument, so V is a fast host (ArithmeticTensorPricesPartII §8.1).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostVerify.lean (queue_depth, fast_state, fast_site, length_ok, test_pass, digits_sign, easy_encode, easy_decode, table_abs, verifier_fast); D/HostCodec.lean (Scale.fast_invocCodec)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.4",
+      "target:2.5",
+      "target:3.4",
+      "target:4.5",
+      "target:5.3",
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.8",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §7.4"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Tapes, faithful emissions and capsules",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "contents_inj",
+     "statement": "For a finite linear order I, a set α and any linear order on α ∪ {none}: two ascending tapes a : I → α ∪ {none} with the same contents are equal, and every multiset m on α with #m ≤ #I is the contents of an ascending tape.",
+     "hypotheses": [
+      "I finite and linearly ordered"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Jobs.lean (contents, mem_contents, contents_equiv, card_contents_le, sum_eq_of_contents_eq, contents_inj, exists_contents_eq)"
+     },
+     "prerequisites": [
+      "mathlib:Multiset",
+      "mathlib:Tuple.sort",
+      "mathlib:Tuple.monotone_sort",
+      "mathlib:List.Perm.eq_of_sortedLE"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "counts",
+       "kind": "computation",
+       "statement": "#I = 4, #α = 2: 15 ascending tapes, 15 contents, 15 multisets of ≤ 4 elements; #I = 0: one tape (computed)"
+      },
+      {
+       "name": "ascending_needed",
+       "kind": "non-example",
+       "statement": "(a, none) and (none, a) have equal contents"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "Faithful.tally",
+     "statement": "For faithful emissions (tagged, nonempty, separating, injective per job): (i) aggregates determine (p, c); (ii) a multiset whose tag fibres are empty or emissions is an aggregate (J finite); (iii) with valid/outer/inner as stated, valid multisets are finitely many and Σ_(m valid) f(m) = Σ_(p outer) Σ_(c inner) f(aggregate(p, c)); (iv) with inner true and multiplicative weights, Σ_(m valid) wt(m) = Σ_(p outer) factor(p)·Π_(j∈p) Σ_(s) weight(j, s).",
+     "hypotheses": [
+      "J and every St(j) finite in (iii), (iv)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Jobs.lean (Jobs.fiber, Jobs.Distinct, Jobs.Choices, Jobs.aggregate, Jobs.Faithful, Jobs.Faithful.read, Jobs.Faithful.profile_eq, Jobs.Faithful.choices_inj, Jobs.Faithful.realizes, Jobs.Faithful.tally, Jobs.Faithful.tally_prod); finiteness of (iii) not in the library's statement"
+     },
+     "prerequisites": [
+      "mathlib:Multiset",
+      "mathlib:Fintype.sum_bijective",
+      "mathlib:finsum"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "small_instance",
+       "kind": "computation",
+       "statement": "jobs 0,1,2 with keys 0,1,0, two states: 15 distinct aggregates = 1 + 3·2 + 2·4 (computed)"
+      },
+      {
+       "name": "nonempty_needed",
+       "kind": "non-example",
+       "statement": "an empty emission makes {j} and ∅ give the same aggregate 0"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "Capsule.profile_bound",
+     "statement": "For finite K, Q and a bound e: if every set of capsules (key, l < e, l+1 elements of Q) with P has distinct keys and volume ≤ t, at most (#K·e·#Q + 1)^t sets have P.",
+     "hypotheses": [
+      "K, Q finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Jobs.lean (Capsule, Capsule.volume, Capsule.serialize, Capsule.serialize_inj, Capsule.profile_bound); D/Soup.lean (Multiset.encoderOfCardBound, Multiset.card_of_cardBound)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "counts",
+       "kind": "computation",
+       "statement": "(2,2,2,2): 17 ≤ 81; (3,2,2,3): 87 ≤ 2197; t = 0: 1 ≤ 1; (1,1,1,1): 2 ≤ 2, attained (computed)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The simulation of a soup",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "Legal",
+     "statement": "For a soup S small and fast of type B with a coordinate (else Part I §3.1's comparison), charges emitted with exactly ā slots: box(c) = (θ(c), padded presentation of c); notes of rows and of (p, β); blank, row(r) = (padded r, weight, (1, e(r), −e(r)), notes), exterior(p, β, i) = (0, 1, (−cap, i, −i) at the all-zero processor else (0,0,0), notes of (p, β)); legal data. Note amounts at box(c) are q(r, c), q′(p, β, c), 0 off the image; all are amounts; none ↦ blank, r ↦ row(r) is injective.",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)",
+      "S small of type B and fast of type B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostSimulate.lean (Sim, Sim.box, Sim.box_injective, Sim.notes, Sim.notes_box, Sim.notes_outside, Sim.blank, Sim.row, Sim.padded, Sim.padded_injective, Sim.exterior, Sim.Legal); D/SoupFast.lean (Soup.FastData, Codec.Emits.pad)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:3.1",
+      "target:4.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §7.4",
+      "roadmap:ArithmeticTensorPricesPartII §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_processor_cap",
+       "kind": "non-example",
+       "statement": "(−cap, i, −i) at every processor would tie the exponent to −N·i"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "test_legal",
+     "statement": "At a scale, legality is derivable with width q̄ and cost k̄ from the presentation bits of data.",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostSimulate.lean (Sim.easy_notes, Sim.easy_three, Sim.easy_row, Sim.easy_exterior, Sim.test_legal)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:7.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.8",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §7.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "exists_session",
+     "statement": "There are an input x and scripts H(δ) such that for every tag t and packet u: u is allowed by x under t iff (t, payload of u) is legal and the script of u is H(t, payload of u).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)",
+      "S small of type B and fast of type B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostSimulate.lean (Sim.Session, Sim.exists_session); D/DSLLift.lean (JointPairs.realize)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:0.5",
+      "target:4.2",
+      "target:7.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §7.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_circularity",
+       "kind": "characterisation",
+       "statement": "legality is fixed for both bits at every processor before x; x then selects the header with its own bit"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "score_eq_signedCount",
+     "statement": "For (x, H) of 7.3 and a pin i: the families permitted at (x, i) are exactly plans(a), one tape each; weight(plans(a)) = weights of contents(a); plans(a) admissible iff a ascending, contents(a) valid at x and of exponent sum −i. Hence score(x, i) = c_i(x).",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)",
+      "S small of type B and fast of type B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostSimulate.lean (Sim.Session.plans, permitted_plans, plans_surj, plans_injective, weights_plans, box_plans, tally_spec, admissible_plans, score_eq, score_pinCounts)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.3",
+      "target:6.1",
+      "target:7.1",
+      "target:7.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.1",
+      "mathlib:Fintype.sum_of_injective"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "specials",
+       "kind": "computation",
+       "statement": "cap, i ≤ 3, ≤ 4 exponents in {−3..0}: the three totals ≤ 0 iff #contents ≤ cap and e = −i (computed)"
+      },
+      {
+       "name": "tape_room",
+       "kind": "degenerate",
+       "statement": "a tape has N·B(peak − gap/10) entries, the cap of type B"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "pinForm_hostDiagonal",
+     "statement": "At every scale, the host V of 5.3 is fast, and every soup S small and fast of type B has an input x with C_i(x) = [i = 0] + c_i(x) for every pin i ∈ {0, …, D}: the hypothesis of NoPatchRuleByDiagonalization §4.2(b) holds with V.",
+     "hypotheses": [
+      "a scale of NoPatchRuleByDiagonalization §1.3 (10^5000 ≤ f < T, T^f < 2^T)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostVerify.lean (verifier_fast, verifier_count); D/HostSimulate.lean (Sim.Session.score_pinCounts, Sim.Session.diagonal)"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:5.4",
+      "target:7.3",
+      "target:7.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quantifiers",
+       "kind": "characterisation",
+       "statement": "V is chosen before S with no threshold on T; x depends on S, not on V's values"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "The host diagonal",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "hostDiagonal",
+     "statement": "For every reading φ, HD_φ (NoPatchRuleByDiagonalization §4.2) holds: at every scale some fast host F has, for every soup S small and fast of type B, an input x with F_φ(x) = 1 + S_φ(x); F can be taken to be V, the same for all φ.",
+     "hypotheses": [
+      "φ a reading (dyadic or modulo m ≥ 2)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/HostSimulate.lean (Sim.Session.diagonal, stepFlavor, assemblyStep); D/Host.lean (Host.Fast, HostDiagonal); D/Soup.lean (Host.val_eq_one_add)"
+     },
+     "prerequisites": [
+      "target:7.5",
+      "roadmap:NoPatchRuleByDiagonalization §3.1",
+      "roadmap:NoPatchRuleByDiagonalization §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quantifiers",
+       "kind": "characterisation",
+       "statement": "host first, input after the soup: the order the diagonal of NoPatchRuleByDiagonalization §5.1(a) uses"
+      },
+      {
+       "name": "two_readings",
+       "kind": "compatibility",
+       "statement": "the dyadic value Σ 2^(−i)([i=0] + c_i) and the value modulo m, C_0 = 1 + c_0, come from the same pin counts"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4",
+    "§3.1",
+    "§4.2"
+   ],
+   "what": "readings, scales, the bit language (derivability, presentations, fastness, easy maps, emissions), soups, hosts, values, signed and pin counts with the regrouping and the comparison for soups without coordinates, and HD_φ with its pin form 4.2(b)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIV",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.8",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§3.3",
+    "§3.4",
+    "§3.5",
+    "§4.1",
+    "§7.3",
+    "§7.4",
+    "§8.1"
+   ],
+   "what": "the calculus of costs (gates, quantifiers, composition, presented values), presentations and their fastness, bounded arithmetic, recognition of numerals and signed integers, numbers and the code order, emissions with exactly k slots, permissions at short addresses (requests Q_m), image tests with extension by 0 and padding, and the order of monomials; cited at the ids of its design, which map its filed §N(x) to N.m"
+  },
+  {
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "sections": [
+    "§3.4",
+    "§4.2",
+    "§8.4",
+    "§10.2"
+   ],
+   "what": "cell-by-cell checking (the induction of 2.2), two's complement on n + 2 digits, the directed bitonic sorting network with its depth and partner clause, totals per key; §§10.1, 10.3, 10.4 are compared in prose only"
+  },
+  {
+   "roadmap": "ComparisonSortingAndSelection",
+   "sections": [
+    "§4.1",
+    "§4.2"
+   ],
+   "what": "comparator networks, outputs as permutations of inputs, commutation with monotone maps"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§8.1"
+   ],
+   "what": "fast hosts, soups, smallness and fastness of type B"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIX",
+   "what": "the budgets of presentations of pins, headers, cables and arguments (0.1), for the host of a loom"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartX",
+   "what": "tapes, faithful emissions, aggregates, re-indexing and capsules (6.1, 6.2, 6.3) in phase B, and the host diagonal (8.1) as the route of (a_m)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "what": "pointer only (earlier in the order): its §4.3 names this part as the route of (I1_φ)"
+  }
+ ],
+ "gaps": []
+}
