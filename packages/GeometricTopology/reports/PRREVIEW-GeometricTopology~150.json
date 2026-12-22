@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~150",
+  "head": "57693e6a8f689515cb948d58a560d91aa08d8785",
+  "pr": 7658,
+  "folder": "GeometricTopology",
+  "date": "2026-12-22",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 157 changed lines since 75ec326. Checked §2.1a and §2.1b statement by statement on computed instances, the pinned declarations of their Needs lines, the Layer 2 Dependencies edit and its editorial fingerprint record, the previous review's remarks (all repaired; D01 resolved). Three P2: four .pyc files committed under .github/scripts/__pycache__; the flat-chart bullet of §2.1b has no hypothesis on X; the marked set of the link at a flat vertex is undetermined. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 40 sorry warnings and no error; one sign defect in untouched text. Rourke–Sanderson and Hudson not readable; chapter titles confirmed on Crossref. No seeded-sample target lies in the changed text.",
+  "text": "0be1a25c998f480c",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The pull request commits four compiled Python cache files under `.github/scripts/__pycache__/`",
+    "where": "the pull request branch: delete the four committed `.github/scripts/__pycache__/*.pyc` files",
+    "raised": "PRREVIEW-GeometricTopology~150"
+   }
+  ]
+ }
+}
