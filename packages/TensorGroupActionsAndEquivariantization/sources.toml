@@ -68,3 +68,23 @@ status = "certified"
 accessed = "2026-12-09"
 version_note = "arXiv v1"
 cited_for = ["Layer 4"]
+
+[[source]]
+id = "EGa"
+authors = "Pavel Etingof, Shlomo Gelaki"
+title = "Descent and forms of tensor categories"
+year = 2011
+venue = "Int. Math. Res. Not. IMRN 2012, no. 13, 3040-3063"
+doi = "10.1093/imrn/rnr119"
+arxiv = "1102.0657v2"
+locator_scheme = "section"
+locator = "§3.5"
+url = "https://arxiv.org/abs/1102.0657v2"
+fetched_from = "https://arxiv.org/pdf/1102.0657v2"
+fetched_at = "2026-12-22T19:00:22Z"
+sha256 = "04003dd316b1d23d42bd428645bbb6f4a7cbdaa7b569ef0aecd74579eda2f354"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6"]
