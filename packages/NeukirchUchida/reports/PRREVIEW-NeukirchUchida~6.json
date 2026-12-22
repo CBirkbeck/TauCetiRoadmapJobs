@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeukirchUchida~6",
+  "head": "c1768231b129f49ce4fce7ae3839837f6355fe05",
+  "pr": 6839,
+  "folder": "NeukirchUchida",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 66 changed lines since 8062793. Checked: the three earlier remarks (C01, C02, N01), all repaired; the five new locators into Uchida 1979 against its text (pp. 359, 360-361, 361, range 359-362); the restated IsSolvablyClosed against the supplier's body and on Q, Q^ab and a separably closed field; the sentence on NSW VII §5 against Ishii's note; the description against the head. Hoshi-Nishio 2022 Lemma 2.4 p. 8 and NSW not readable (Not verifiable). Automatic checks all passed; dependency check 0 problems, section check 0 findings, signs 0 problems; Suggested.lean elaborates with sorry the only warning; nothing changed outside the pull request's own folders.",
+  "text": "7dedc593384106cf",
+  "supplier_gaps": "add"
+ }
+}
