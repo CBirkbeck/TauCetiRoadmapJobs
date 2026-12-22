@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ExtractionOfGaussianFlags"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§13 (p. 348); Definition 13.2 and Definition 13.3 (p. 349); Theorem 13.5 (p. 350); Definition 13.6 (p. 351); §13.2 with §§13.2.1–13.2.9 (pp. 352–382); Theorem 13.17 (p. 383); §7.3 (p. 130)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T17:05:26Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["Scope", "3", "5", "6", "7", "8", "9"]
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 130, 348-352, 382 and 383 checked). Cited by printed number and page, never by build/main.tex line. Comparison only."
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 3.63 (p. 87)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T17:07:21Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["6"]
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running head of p. 87 checked). Comparison only."
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: EllipticRank/HX/{Matrix, Biprod}, RankCircuits/Harp/Arity (§1); RankCircuits/Leaf/{NormalResidue, Normal} (§2); EllipticRank/XTR/{Vertical, Stack, BaseSpec, Input} (§§3–5); XTR/{Cert, Output, Sigma, Lanes} (§6); XTR/{FirstSpec, Located, FlagTransfer, Bad, Cross} (§7); EllipticRank/Flux/{Solver, Template}, EllipticRank/Desk/{Concert, Score} (§§8–9); RankCircuits/Flags/{Cell, Steps, Round, Mesh} (§10); XTR/Music/{Grid, Write, Audition, Stack, Tune, Lift, Echo, Read} and XTR/Music (§§11–14); located: XTR/{Main, Fields, Second}; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Vertical.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Vertical.lean"
+fetched_at = "2026-12-22T17:07:21Z"
+sha256 = "14a757dccf5f9484906f04ad2cadd838298d25e4c0846c104c31217a260489cb"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]
+version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed; consulted as text, nothing built. Keyed by EllipticRank/XTR/Vertical.lean; the other files of the locator read at the same commit. Cite by file and declaration name, never by line."
