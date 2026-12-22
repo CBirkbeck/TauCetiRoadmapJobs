@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartIII~2",
+  "head": "0bce930bc8b5e97c5c5ccdd1ab4a3fca2a6b5f2d",
+  "pr": 7833,
+  "folder": "ArithmeticTensorProductFormulaPartIII",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Earlier remarks C01, C02, N01 not repaired and raised again (none blocking); the one change, the 4.3 Check over Q(sqrt 2), recomputed and correct. Sample: 15 targets (1.1, 2.1, 4.1, 4.2, 5.1, 5.2, 6.2, 7.2, 8.1, 10.1, 11.2, 12.1, 15.2, 15.3, 16.2) against 26 files of OAI26lib at 25d68c0, ACT, OAI26RHE and FritzVS2; all found as cited. 28 supplier citations resolved against main and the heads of #6991, #7719, #7654. Automatic checks all passed (dependency check 0 problems, section check 0 findings, targeted build, supplier-gap check). Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the four theorems; a downstream probe for the plane elaborates. Filed text: 16 sections, no departure. Scope by maintainers' decision 1.",
+  "text": "1aacfa0a3abf8f7a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0bce930bc8b5e97c5c5ccdd1ab4a3fca2a6b5f2d",
+   "head": "28e3d98f48ec6a3fe71a6ad33d03f519501fc048",
+   "findings": 3,
+   "lines": 12,
+   "folders": [
+    "ArithmeticTensorProductFormulaPartIII"
+   ],
+   "corrections": true
+  }
+ }
+}
