@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ReductiveGroupsPartII~35",
+  "head": "5f649e20380c6d87721322c63011a266d8722b66",
+  "pr": 7669,
+  "folder": "ReductiveGroupsPartII",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 224 changed lines since 8c9484b. Checked RG2.5.3 statement by statement with every Check (GL_n, SL_2, PGL_2, PGL_3, tori, unitary groups for n up to 6, point sequences over Z/n for seven n); 6 Buzzard-Gee locators read in the text; 2 Springer locators not readable (no legal copy); 9 cross-roadmap citations on main; 6 Tau Ceti and 3 Mathlib declarations at the pin. Dependency check 0 problems, section check 0 findings; Suggested.lean (unchanged) elaborates with 11 sorry warnings and no error; nothing outside the folder changes. The seeded sample falls in no changed or affected passage. Filed text: none.",
+  "text": "48879dec0c56ba08",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5f649e20380c6d87721322c63011a266d8722b66",
+   "head": "0be2277ce55aa39e888061ea660b2006c1125b15",
+   "findings": 3,
+   "lines": 23,
+   "folders": [
+    "ReductiveGroupsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
