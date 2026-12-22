@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GlobalAndLocalRegistersPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§10.2.1 (from p. 277) with its four laws of test values (pp. 278–279); Theorem 10.14 (p. 280); the paragraph on projecting the solutions of linear equations (p. 281); Example 10.17 and the second paragraph after it, on simultaneous translation of bars and tests (p. 282); Definition 10.18 (p. 282); §10.2.3 with the triangular inequality and substitution into an additive test (p. 283); Definition 10.21 (p. 285); the paragraph on cutting and translating intervals (p. 286)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T15:11:23Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 277, 279, 280, 282, 283, 284 and 286). Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the manifests of HyperfiniteLengthCategoriesPartIII and RestrictionSpacesOfStations on the board. A comparison only: no route of this roadmap takes an input from it."
+cited_for = ["Scope", "4", "7", "14", "16"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/Engine, all 52 files (restated: Syntax, Capacity, Clock, Core, Regions, Rewrite, Claim, Localize, Support, Splice, Index, Budget, Market, Sweep, Channels, SSA, Entail, EntailLinear, EntailSum, Action, Decode, Board, Validity, Persist, Home, Live, Hop, Generic, LiveMany, Glue, Signals, Card, Toll, Solution, Hit, Point, Ticket, Detection, Band, Locked, Maps, Product, Pack, Tuple, Stack, Model, ModelAPI, Run, Move, Kernel, Motion, Roll); lean/OAI/NumberTheory/RankCircuits/HX/Roll.lean (located: the class of rolls, owned by RestrictionSpacesOfStations §8(a)); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Engine/Model.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Engine/Model.lean"
+fetched_at = "2026-12-22T15:11:58Z"
+sha256 = "94b911c5ccbf445984f77a06965c9b931d42a4e2b51284fc750c2bb9d1db70fd"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/Engine/Model.lean (Motor.model, the headline construction of filed §14). Engine/Market.lean, SSA.lean, Point.lean, Validity.lean, Roll.lean and RankCircuits/HX/Roll.lean were read at the same commit through the same service; the folder listing at that commit has exactly the 52 files the filed Source lines name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line numbers. Same key as in the HyperfiniteLengthCategoriesPartIII and RestrictionSpacesOfStations manifests."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
