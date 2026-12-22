@@ -10,14 +10,14 @@ The headline theorems:
 - *Straightening.* Assume CR. For all N, C, A and all large w, the evaluation of every polygon with N sites, width w and 1 ≤ s ≤ N terminals, small with constant C, is (Aw)-close at every boundary value to Σ_j 2^(e_j)·Z_(P_j) for at most 2^w pieces with rules small at width 1000w.
 - *Decoders without fat crossings.* If such a polygon has no two crossing strands of width at least k, N²k ≤ w and (2C + 100)w + 2 ≤ 2^(35w), its evaluation τ is Σ_i τ(ρ_i)·M(x, i) over 2^(100w) boundary values ρ_i, and each signed combination Σ_i g_i·M(x, i), g_i ∈ {−1, 0, 1}, is the partition function of a piece with rules small at width 302w.
 
-NoPatchRuleByDiagonalization supplies port maps, local rules, pieces and the patch rule; ArithmeticTensorPrices square terms, the two-error crossing rule and P-closeness; ArithmeticTensorPricesPartII states the step proved here as an input; PlanarPricesInPositiveCharacteristic states the polygon calculus and uses it modulo m; Mathlib supplies dissociated sets.
+NoPatchRuleByDiagonalization supplies port maps, local rules, pieces and the patch rule; NoPatchRuleByDiagonalizationPartII the calculus of signed areas of lists, flows, renaming and joins of port maps, and the disc criterion; ArithmeticTensorPrices square terms, the two-error crossing rule and P-closeness; ArithmeticTensorPricesPartII states the step proved here as an input; PlanarPricesInPositiveCharacteristic states the polygon calculus and uses it modulo m; Mathlib supplies dissociated sets.
 
 Below, Layer 1 reads the crossing rule on labels; Layer 2 builds networks, grafting, boxes, decoder trees and decodable tables; Layer 3 signed representatives across a cut and interval trees; Layer 4 webs, polygons, the polygon of a patch and uncrossing by two potentials; Layer 5 straightening by induction on the energy, clipping, masks and the patch rule.
 
 ## Conventions
 
 - **Labels, messages and boundary values.** For d ∈ ℕ a *d-label* is a number in {0, …, 2^d − 1}; there are 2^d of them, and 0 is the only 0-label. A *signal* is a pair of natural numbers, and a signal *fits in w bits* when both entries are below 2^w; a *w-message* is a pair of w-labels, so a signal that fits in w bits. diag(i) = (i, i) and swap(α, β) = (β, α). The positions of s legs are 0, …, s − 1; a *boundary value* for s legs is x = (x_0, …, x_(s−1)) with every x_i a w-message, Msg_w^s is their set, with 2^(2ws) elements, and a boundary value is read as an element of (ℕ²)^s. For a list l of positions, splice_l(x, y) agrees with x at the positions in l and with y elsewhere. Witness: for s = 2 and l = (0), splice_l((a, b), (c, d)) = (a, d).
-- **Inherited objects.** Port maps on finite sets, darts V × {0, 1, 2, 3}, partners, stubs, connectedness, flows exposed on a list of darts with values in ℚ², their total areas and the area identity Disk(G, l) along every list l of darts (G is a *disk along l*) are those of NoPatchRuleByDiagonalization §2.1. Local rules with integer weights, smallness at width w (at most 2^w states, both entries of every message below 2^w, every weight in {−1, 0, 1}), partition functions at legs that are distinct stubs, patches, pieces for s legs with their exponents and the patch rule in a reading are those of NoPatchRuleByDiagonalization §3.2, read in the dyadic reading of NoPatchRuleByDiagonalization §1.1, in which an integer x expands as (e_j, v_j)_j when x = Σ_j 2^(e_j)·v_j in ℝ; the bounds on the pieces of the patch rule are those of ArithmeticTensorPricesPartII §8.1. Square terms of widths (u, v), their load u + v, terms of height C at width w and the two-error crossing rule are those of ArithmeticTensorPrices §5.1, and P-closeness is that of ArithmeticTensorPrices §3.1. The polygons, smallness, load, energy, fat strands, spots, pieces and thinness of PlanarPricesInPositiveCharacteristic §2.3 are instances of the notions of 2.4 and Layer 4 (4.2, Comparison).
+- **Inherited objects.** Port maps on finite sets, darts V × {0, 1, 2, 3}, partners, stubs, connectedness, flows exposed on a list of darts with values in ℚ², their total areas and the area identity Disk(G, l) along every list l of darts (G is a *disk along l*) are those of NoPatchRuleByDiagonalization §2.1; the calculus of signed areas of lists is that of NoPatchRuleByDiagonalizationPartII §1.1, and renaming and joins of port maps are those of NoPatchRuleByDiagonalizationPartII §1.3. Local rules with integer weights, smallness at width w (at most 2^w states, both entries of every message below 2^w, every weight in {−1, 0, 1}), partition functions at legs that are distinct stubs, patches, pieces for s legs with their exponents and the patch rule in a reading are those of NoPatchRuleByDiagonalization §3.2, read in the dyadic reading of NoPatchRuleByDiagonalization §1.1, in which an integer x expands as (e_j, v_j)_j when x = Σ_j 2^(e_j)·v_j in ℝ; the bounds on the pieces of the patch rule are those of ArithmeticTensorPricesPartII §8.1. Square terms of widths (u, v), their load u + v, terms of height C at width w and the two-error crossing rule are those of ArithmeticTensorPrices §5.1, and P-closeness is that of ArithmeticTensorPrices §3.1. The polygons, smallness, load, energy, fat strands, spots, pieces and thinness of PlanarPricesInPositiveCharacteristic §2.3 are instances of the notions of 2.4 and Layer 4 (4.2, Comparison).
 - **Areas.** For x, y ∈ ℚ², wedge(x, y) = x₁y₂ − x₂y₁, and area(p_1, …, p_r) = Σ_(i<j) wedge(p_i, p_j), as in NoPatchRuleByDiagonalization (Conventions); Σa is the sum of the entries of a list a. Witness: the unit square (1, 0), (0, 1), (−1, 0), (0, −1) has area 2.
 - **Closeness, below and above.** For reals x, y and m ∈ ℕ, x is *m-close* to y when x − y = 2^m·g + e with g ∈ ℤ and |e| ≤ 2^(−m): the P-closeness of ArithmeticTensorPrices §3.1 at P = m, read on real numbers, where the Gaussian integer of that definition may be taken in ℤ (its third bullet). For k ∈ ℤ, a real x is *below k* when |x| ≤ 2^k and *above k* when x ∈ 2^k·ℤ; so x is m-close to y exactly when x − y − z is below −m for some z above m. Witness: 2^m + 2^(−m) is m-close to 0, with g = 1; for m ≥ 1, 1.5·2^(−m) is not.
 - **Words and labels.** ArithmeticTensorPrices §5.1 indexes the crossing tensor X_w and the tables of square terms by words in {0, 1}^n; here they are indexed by n-labels, a label being identified with the word of its binary digits, the digit of 2^j at coordinate j. Witness: the 2-label 2 is the word (0, 1).
@@ -84,24 +84,22 @@ A patch with legs is evaluated along a list of darts; grafting two such networks
 
 Prove, for lists a, b, c of vectors in ℚ² and x, y ∈ ℚ²:
 
-- (a) *Concatenation.* area(a ++ b) = area(a) + area(b) + wedge(Σa, Σb).
-- (b) *Zeros.* Inserting a zero vector anywhere in a list, or deleting one, does not change its area.
-- (c) *Substitution.* If x = −y and y + Σc = 0, then area(a ++ (x) ++ b) + area((y) ++ c) = area(a ++ c ++ b).
+- *Substitution.* If x = −y and y + Σc = 0, then area(a ++ (x) ++ b) + area((y) ++ c) = area(a ++ c ++ b).
 
-These identities belong with the area and the flows of NoPatchRuleByDiagonalization §2.1, on whose area identity they act; they are the part of the calculus of signed areas of lists that the grafting of 2.2 and the boxes of 2.3 use.
+The calculus of signed areas of lists is that of NoPatchRuleByDiagonalizationPartII §1.1: its concatenation identity area(a ++ b) = area(a) + area(b) + wedge(Σa, Σb) (NoPatchRuleByDiagonalizationPartII §1.1(a)) gives the substitution, which is the form the grafting of 2.2 uses; the boxes of 2.3 use its insertion and deletion of zero vectors (NoPatchRuleByDiagonalizationPartII §1.1(c)).
 
-Locator: OAI26lib, D/DiskBasic.lean (area_append, area_append_zero, area_concat_zero) and D/PatchNetwork.lean (area_subst), where they are proved.
+Locator: OAI26lib, D/PatchNetwork.lean (area_subst), where it is proved from D/DiskBasic.lean (area_cons, area_cons_closed, area_append).
 
-*Needs:* NoPatchRuleByDiagonalization §2.1.
+*Needs:* NoPatchRuleByDiagonalizationPartII §1.1.
 
-Route: (a) The pairs i < j of entries of a ++ b lie inside a, inside b, or have i in a and j in b; wedge is bilinear, so the last group sums to wedge(Σa, Σb). (b) A zero vector contributes wedge(0, p) = wedge(p, 0) = 0 to every pair. (c) From y + Σc = 0 and x = −y, Σc = x. By (a), area(a ++ (x) ++ b) = area(a) + area(b) + wedge(x, Σb) + wedge(Σa, x + Σb), and area((y) ++ c) = area(c) + wedge(y, Σc) = area(c), wedge being alternating; by (a) twice, area(a ++ c ++ b) = area(a) + area(c) + area(b) + wedge(Σc, Σb) + wedge(Σa, Σc + Σb), the same sum.
+Route: From y + Σc = 0 and x = −y, Σc = x. By the concatenation identity (NoPatchRuleByDiagonalizationPartII §1.1(a)), area(a ++ (x) ++ b) = area(a) + area(b) + wedge(x, Σb) + wedge(Σa, x + Σb), and area((y) ++ c) = area(c) + wedge(y, Σc) = area(c), wedge being alternating; by the concatenation identity twice, area(a ++ c ++ b) = area(a) + area(c) + area(b) + wedge(Σc, Σb) + wedge(Σa, Σc + Σb), the same sum.
 
 Route detail: in full.
 
 **Checks.**
 
-- *The cross term.* With a = ((1, 0)) and b = ((0, 1)), area(a ++ b) = 1 = 0 + 0 + wedge((1, 0), (0, 1)); dropping the cross term would give 0.
-- *Substitution needs the closing condition.* With a = b = (), c = ((1, 0)), y = (0, 1) and x = −y, the left side of (c) is 0 + wedge((0, 1), (1, 0)) = −1 and the right side area(c) = 0; here y + Σc = (1, 1) ≠ 0.
+- *Both summands on the left.* With a = ((1, 0)), b = ((0, 1)), c = ((0, 1), (1, 0)), x = (1, 1) and y = (−1, −1): area(a ++ (x) ++ b) = 3, area((y) ++ c) = −1 and area(a ++ c ++ b) = 2 = 3 + (−1) (computed); a variant without the second summand would give 3.
+- *Substitution needs the closing condition.* With a = b = (), c = ((1, 0)), y = (0, 1) and x = −y, the left side of the substitution is 0 + wedge((0, 1), (1, 0)) = −1 and the right side area(c) = 0; here y + Σc = (1, 1) ≠ 0.
 
 ### 2.2 Networks, grafting and pieces
 
@@ -124,15 +122,17 @@ API:
 - If the rules are small at width w and #V = n, then |ev(A; l; ξ)| ≤ 2^(wn): there are at most 2^(wn) state assignments, each of weight in {−1, 0, 1}.
 - For distinct stubs as legs, Z is the partition function of NoPatchRuleByDiagonalization §3.2.
 
+Comparison. For a connected port map G on a finite set and a nonempty list l of distinct stubs, Disk(G, l) holds exactly when #V − E + F₀ = 1 and the members of l lie in this cyclic order on one cycle of the face permutation, E being the number of edges and F₀ the number of face cycles that meet no member of l (NoPatchRuleByDiagonalizationPartII §2.3(c)); that is, exactly when (G, l) is a disc with boundary l, of Euler characteristic 2 with the members of l met in order along one face (NoPatchRuleByDiagonalizationPartII §2.6(c)). Read so, (a)(i) says, when l, t and r are not all empty, that two discs glued along one boundary stub of each form a disc whose boundary is l, t, r in this order. The route does not pass through that form: it is the area calculus of 2.1.
+
 Locator: OAI26lib, D/PatchNetwork.lean (Network, Legal, eval, Good, Joint, Joint.graft, Joint.good, Joint.small, Joint.eval_graft, rename, good_rename, eval_rename, eval_ofFn, to_piece) and D/PatchLocal.lean (LocalRule.card_states, Map.abs_partition_le), where they are proved.
 
-*Needs:* 2.1; NoPatchRuleByDiagonalization §§2.1 and 3.2.
+*Needs:* 2.1; NoPatchRuleByDiagonalization §§2.1 and 3.2; NoPatchRuleByDiagonalizationPartII §§1.2, 1.3, 2.3 and 2.6.
 
 Route:
 
-1. (a)(i) The vertices of p and of q make V and W nonempty; A and B are connected, and p, q join them, so A ⋈ B is connected. The members of l, t and r are distinct stubs of A ⋈ B, since only p and q change partners and neither is listed. A flow u on A ⋈ B exposed on l ++ t ++ r restricts to a flow on A exposed on l ++ (p) ++ r and to one on B exposed on (q) ++ t, since a dart of A other than p has the same partner in A and in A ⋈ B (none has partner p, p being a stub of A), and likewise for B; and u(p) = −u(q), p and q being partners outside the list. Put a = u(l), b = u(r), c = u(t), x = u(p) and y = u(q). The boundary sum of NoPatchRuleByDiagonalization §2.1(a), for B along the distinct stubs (q) ++ t, gives y + Σc = 0. The total area of u is the sum of the total areas of its two restrictions, which the disk identities of A and B make area(a ++ (x) ++ b) and area((y) ++ c); by 2.1(c) the sum is area(a ++ c ++ b). Smallness is a condition on each rule.
+1. (a)(i) A ⋈ B is the join of A and B along the involution exchanging the stubs p and q (NoPatchRuleByDiagonalizationPartII §1.3). The vertices of p and of q make V and W nonempty and A and B are connected, so A ⋈ B is connected (NoPatchRuleByDiagonalizationPartII §1.3(b)), and the total area of a function on its darts is the sum of the total areas of its restrictions to the darts of A and of B (NoPatchRuleByDiagonalizationPartII §1.3(c)). The members of l, t and r are distinct stubs of A ⋈ B, since only p and q change partners and neither is listed. A flow u on A ⋈ B exposed on l ++ t ++ r restricts to a flow on A exposed on l ++ (p) ++ r and to one on B exposed on (q) ++ t, since a dart of A other than p has the same partner in A and in A ⋈ B (none has partner p, p being a stub of A), and likewise for B; and u(p) = −u(q), p and q being partners outside the list. Put a = u(l), b = u(r), c = u(t), x = u(p) and y = u(q). The boundary sum of NoPatchRuleByDiagonalizationPartII §1.2(b) (for ℚ²-flows, NoPatchRuleByDiagonalization §2.1(a)), for B along the distinct stubs (q) ++ t, gives y + Σc = 0. The total area of u is the sum of the total areas of its two restrictions, which the disk identities of A and B make area(a ++ (x) ++ b) and area((y) ++ c); by 2.1 the sum is area(a ++ c ++ b). Smallness is a condition on each rule.
 2. (a)(ii) A state assignment of A ⋈ B is a pair (σ_A, σ_B), with the product of the weights. It is legal for (l ++ t ++ r, ξ ++ η ++ ζ) exactly when σ_B is legal for ((q) ++ t, (μ) ++ η) and σ_A for (l ++ (p) ++ r, ξ ++ (swap μ) ++ ζ), where μ is the message of σ_B at q, the lengths |ξ| = |l| and |η| = |t| splitting the list; and μ = Λ(i) for exactly one i ∈ I.
-3. (b) Every condition is carried dart by dart along e, the ports being kept.
+3. (b) Connectedness and the area identity are carried along e by renaming (NoPatchRuleByDiagonalizationPartII §1.3); stubs, duplicate-free lists, rules and legal state assignments are carried dart by dart, the ports being kept.
 4. (c) Number V by {0, …, #V − 1} with (b). The network is then a connected port map on at most 3s vertices with s distinct stubs as legs, a disk along them, and with the exponent z it is a piece; its partition function is the evaluation along l.
 
 Route detail: in full.
@@ -160,11 +160,11 @@ Prove:
 
 Locator: OAI26lib, D/PatchDecoder.lean (Msg, Bdy, diag, Fits, Node.box, Node.good, Node.small, Node.eval, Decoder, Decoder.leaf, Decoder.fork, Decoder.finish), where they are proved.
 
-*Needs:* 2.1, 2.2; NoPatchRuleByDiagonalization §§2.1 and 3.2.
+*Needs:* 2.2; NoPatchRuleByDiagonalization §§2.1 and 3.2; NoPatchRuleByDiagonalizationPartII §§1.1 and 1.2.
 
 Route:
 
-1. (a) A flow exposed on the first k ports vanishes at the other stubs, as u(d) = −u(d) there, so its total area is the area of its values at the four ports, which is that of its values at the first k ports by 2.1(b); the vertex is connected. The rule has #Q ≤ 2^b states, its messages are entries of the lists f(a) or (0, 0), all fitting b bits, and its weights lie in {−1, 0, 1}. The only state legal for f(a) is a: the messages at the first k ports are f(a), f is injective, and the other ports carry (0, 0), its own swap.
+1. (a) A flow exposed on the first k ports vanishes at the other stubs, as u(d) = −u(d) there (NoPatchRuleByDiagonalizationPartII §1.2(a)), so its total area is the area of its values at the four ports, which is that of its values at the first k ports, zero vectors being deleted (NoPatchRuleByDiagonalizationPartII §1.1(c)); the vertex is connected. The rule has #Q ≤ 2^b states, its messages are entries of the lists f(a) or (0, 0), all fitting b bits, and its weights lie in {−1, 0, 1}. The only state legal for f(a) is a: the messages at the first k ports are f(a), f is injective, and the other ports carry (0, 0), its own swap.
 2. (b) The box with states (a, i), a a w-message and i a d-label, sending diag(i) at port 0 and a at port 1, of weight g(a, i). It has 2^(2w+d) ≤ 2^(3d+2w) states, signals of at most max(w, d) bits, root port 0, t = (port 1), and 1 + 1 ≤ 2 vertices; (a) gives the evaluation.
 3. (c) The box C with states (k, i, j) of d-labels, sending diag(k), diag(i), diag(j) at the ports 0, 1, 2, of weight g(i, j, k), has 2^(3d) states. Graft the decoder of r at port 2 of C, then the decoder of l at port 1 (2.2(a)). The root is port 0 of C, and the legs are those of l followed by those of r. Twice 2.2(a)(ii) with Λ = diag, whose swap is itself, and (a) give M. There are 1 + #V_l + #V_r ≤ 2|l| + 2|r| − 1 vertices.
 4. (d) Graft the decoder at port 0 of the box with states the d-labels i, signal diag(i) at port 0 and weight g(i). It has 1 + #V ≤ 2s ≤ 3s vertices, its rules are small at width 3d + 2w, and 2.2(a)(ii) with (a) gives Σ_i g(i)·L(x, i); 2.2(c) makes it a piece.
@@ -173,7 +173,7 @@ Route detail: in full.
 
 **Checks.**
 
-- *Injectivity of f.* If f(a) = f(b) for a ≠ b, both states are legal at f(a) and the evaluation is g(a) + g(b), not g(a).
+- *Injectivity of f.* Without injectivity, the one-vertex network built in the same way evaluates at f(a) to the sum of g(c) over all states c with f(c) = f(a), every such state being legal there. With Q = {a, b}, k = 1, f(a) = f(b) = ((0, 0)) and g(a) = g(b) = 1, the evaluation at ((0, 0)) is 2, not g(a) = 1 (computed).
 - *Unused ports carry (0, 0).* A state sending (1, 0) at an unused port is legal for no list of signals, a stub outside the list asking its message to equal its swap; a box all of whose states did so would evaluate to 0 everywhere.
 - *Counts.* At d = 0 and w = 1 the leaf box has 2^(2·1+0) = 4 = 2^(3·0+2·1) states, the bound attained. A leaf is one box; the fork of two leaves has 1 + 1 + 1 = 3 vertices, and 3 + 1 = 2·(1 + 1), the bound #V + 1 ≤ 2|l ++ r| attained.
 
@@ -220,7 +220,7 @@ The two discs with one boundary stub and the graft of two one-vertex networks in
 
 ### Dependencies
 
-2.1 uses NoPatchRuleByDiagonalization §2.1. 2.2 uses 2.1 and NoPatchRuleByDiagonalization §§2.1 and 3.2. 2.3 uses 2.1, 2.2 and NoPatchRuleByDiagonalization §§2.1 and 3.2. 2.4 uses 2.3, BooleanCircuitsAndBitArithmetic §4.4 and PlanarPricesInPositiveCharacteristic §2.3.
+2.1 uses NoPatchRuleByDiagonalizationPartII §1.1. 2.2 uses 2.1, NoPatchRuleByDiagonalization §§2.1 and 3.2, and NoPatchRuleByDiagonalizationPartII §§1.2 and 1.3, with NoPatchRuleByDiagonalizationPartII §§2.3 and 2.6 for its Comparison. 2.3 uses 2.2, NoPatchRuleByDiagonalization §§2.1 and 3.2, and NoPatchRuleByDiagonalizationPartII §§1.1 and 1.2. 2.4 uses 2.3, BooleanCircuitsAndBitArithmetic §4.4 and PlanarPricesInPositiveCharacteristic §2.3.
 
 ## Layer 3: Signed representatives and interval trees
 
@@ -230,7 +230,7 @@ A table that is a short sum of rectangles across a cut is spanned there by few r
 
 Prove:
 
-- (a) *Dissociated sets.* In an abelian group a subset is dissociated (Mathlib `AddDissociated`) when distinct finite subsets of it have distinct sums. If every dissociated subset of a subset S of a finite abelian group has at most d elements, some S′ ⊆ S with #S′ ≤ d spans S with coefficients in {−1, 0, 1} (Mathlib `Finset.exists_subset_addSpan_card_le_of_forall_addDissociated`, with `Finset.addSpan`). A dissociated subset u of a finite abelian group G has 2^#u ≤ #G, its subsets injecting into G by their sums: the additive reading of the addition to AlmostPeriodicityAndBohrSets Layer 5 (Exact supplier contracts below).
+- (a) *Dissociated sets.* In an abelian group a subset is dissociated (Mathlib `AddDissociated`) when distinct finite subsets of it have distinct sums. If every dissociated subset of a subset S of a finite abelian group has at most d elements, some S′ ⊆ S with #S′ ≤ d spans S with coefficients in {−1, 0, 1} (Mathlib `Finset.exists_subset_addSpan_card_le_of_forall_addDissociated`, with `Finset.addSpan`). A dissociated subset u of a finite abelian group G has 2^#u ≤ #G, its subsets injecting into G by their sums: the additive reading of AlmostPeriodicityAndBohrSets §5.6, the section on the size of a dissociated set that this roadmap adds at the end of AlmostPeriodicityAndBohrSets Layer 5 (Exact supplier contracts below).
 - (b) *Signed family.* Let X, T be finite sets, φ : X × T → ℤ with |φ| ≤ 2^b, and (b + d + 2)·#T ≤ 2^d. There are a finite set I with #I ≤ 2^d and ρ : I → X such that for every x some c ∈ {−1, 0, 1}^I has φ(x, t) = Σ_i φ(ρ_i, t)·c_i for every t.
 - (c) *Rectangles.* Let τ = Σ_(t∈T) π_t on Msg_w^s with T finite, |π_t| ≤ 2^b, every π_t satisfying the rectangle identity π_t(splice_l(x, y))·π_t(splice_l(y, x)) = π_t(x)·π_t(y) for all x, y, and (b + d + 2)·#T ≤ 2^d. Then τ is spanned at depth d across l.
 
@@ -238,14 +238,14 @@ Comparison. AlmostPeriodicityAndBohrSets §5.3 (Chang's lemma) uses the multipli
 
 Locator: OAI26lib, D/PatchCut.lean (dissociated_size, signed_family, spanned_of_decomp), where they are proved.
 
-*Needs:* 2.4; AlmostPeriodicityAndBohrSets Layer 5, with its addition; Mathlib `AddDissociated`, `Finset.addSpan`, `Finset.exists_subset_addSpan_card_le_of_forall_addDissociated`, `ZMod`.
+*Needs:* 2.4; AlmostPeriodicityAndBohrSets Layer 5 (the section this roadmap adds at its end: the size of a dissociated set); Mathlib `AddDissociated`, `Finset.addSpan`, `Finset.exists_subset_addSpan_card_le_of_forall_addDissociated`, `ZMod`.
 
 Route:
 
 1. (b) Put m = 2^(b+d+2) and read the rows φ(x, ·) in G = (ℤ/m)^T. A dissociated set u of rows has 2^#u ≤ m^#T = 2^((b+d+2)·#T) ≤ 2^(2^d) by (a), so #u ≤ 2^d, and (a) gives at most 2^d rows ρ_i spanning every row modulo m. The integer φ(x, t) − Σ_i φ(ρ_i, t)·c_i is divisible by m and of absolute value at most 2^b + 2^d·2^b < m, so it is 0.
 2. (c) For each t with π_t not identically 0 fix p_t with π_t(p_t) ≠ 0 (any p_t when π_t = 0), and apply (b) to φ(x, t) = π_t(splice_l(x, p_t)). The rectangle identity at (splice_l(y, z), p_t) gives π_t(splice_l(y, z))·π_t(p_t) = φ(y, t)·π_t(splice_l(p_t, z)); so π_t(splice_l(x, z))·π_t(p_t) = Σ_i c_i·π_t(splice_l(ρ_i, z))·π_t(p_t). Cancel π_t(p_t), sum over t, and use 2.4(d).
 
-Route detail: in full, given the addition.
+Route detail: in full, given AlmostPeriodicityAndBohrSets §5.6.
 
 **Checks.**
 
@@ -259,21 +259,21 @@ Define, for a relation χ on ℕ whose pairs are read as chords: χ is *non-cros
 
 Prove:
 
-- (a) *Splitting.* If χ is non-crossing, (a, b) is compatible and a + 1 < b, then some m with a < m < b has (a, m) and (m, b) compatible. This is the addition to SymbolicMethodAndCombinatorialClasses Layer 6 (Exact supplier contracts below) applied to the set D of the pairs (i, j) of χ with i < j: the other pairs of χ occur in neither pattern, χ is non-crossing exactly when no two members of D cross, and a pair (a, b) with a < b is compatible exactly when it crosses no member of D.
+- (a) *Splitting.* If χ is non-crossing, (a, b) is compatible and a + 1 < b, then some m with a < m < b has (a, m) and (m, b) compatible. This is SymbolicMethodAndCombinatorialClasses §6.5, the section on a triangle on every pair that crosses no member of a non-crossing set that this roadmap adds at the end of SymbolicMethodAndCombinatorialClasses Layer 6 (Exact supplier contracts below), applied to the set D of the pairs (i, j) of χ with i < j: the other pairs of χ occur in neither pattern, χ is non-crossing exactly when no two members of D cross, and a pair (a, b) with a < b is compatible exactly when it crosses no member of D.
 - (b) *Interval trees.* Let 1 ≤ s ≤ N, every chord (i, j) have j < N, χ be non-crossing, and τ : Msg_w^s → ℤ be spanned at depth d across the positions in [a, b) for every compatible (a, b). Then τ is decodable at depth d along (0, …, s − 1).
 
 Comparison. For a < b and i < j, the pairs (a, b) and (i, j) cross in the sense of the definition exactly when the half-open intervals [a, b) and [i, j) are neither nested nor disjoint (computed for all pairs below 10). So χ is non-crossing exactly when the intervals [i, j) of its pairs with i < j are pairwise nested or disjoint in the sense of Tau Ceti's `TauCeti.NestedOrDisjoint`, a laminar family, and (a, b) is compatible exactly when [a, b) is nested or disjoint with each of them; this is why the positions in [a, b) appear in (b). Closed intervals would not do: (0, 2) and (2, 4) do not cross, but [0, 2] and [2, 4] meet without nesting.
 
 Locator: OAI26lib, D/PatchCut.lean (Noncrossing, Allowed, Allowed.split, interval, mem_interval, interval_append, thin_noncrossing), where they are proved.
 
-*Needs:* 2.4; SymbolicMethodAndCombinatorialClasses Layer 6, with its addition.
+*Needs:* 2.4; SymbolicMethodAndCombinatorialClasses Layer 6 (the section this roadmap adds at its end: a triangle on every pair that crosses no member of a non-crossing set).
 
 Route:
 
-1. (a) The addition, read as stated. Its route takes m largest with a < m < b and m = a + 1 or χ(a, m).
+1. (a) SymbolicMethodAndCombinatorialClasses §6.5, read as stated. Its route takes m largest with a < m < b and m = a + 1 or χ(a, m).
 2. (b) Induction on b − a: every compatible (a, b) with a < s and a < b is decodable along the positions in [a, b). For b = a + 1 this is the leaf of 2.4(a), the only position being a. Otherwise split at m by (a); [a, m) is decodable by induction; if m < s, so is [m, b), and the fork of 2.4(a) with the spanning across [a, b) applies, the two lists of positions being disjoint and concatenating to that of [a, b); if m ≥ s, [m, b) holds no position and [a, b) and [a, m) hold the same. The pair (0, N) is compatible, as every chord ends below N, and its positions are 0, …, s − 1 as s ≤ N.
 
-Route detail: in full, given the addition.
+Route detail: in full, given SymbolicMethodAndCombinatorialClasses §6.5.
 
 **Checks.**
 
@@ -286,7 +286,7 @@ Dissociated subsets of ℤ/4; the equality table as a sum of 4^w rectangles; the
 
 ### Dependencies
 
-3.1 uses 2.4, AlmostPeriodicityAndBohrSets Layer 5 with its addition, and Mathlib. 3.2 uses 2.4 and SymbolicMethodAndCombinatorialClasses Layer 6 with its addition.
+3.1 uses 2.4, AlmostPeriodicityAndBohrSets §5.6 (the section this roadmap adds at the end of AlmostPeriodicityAndBohrSets Layer 5) and Mathlib. 3.2 uses 2.4 and SymbolicMethodAndCombinatorialClasses §6.5 (the section this roadmap adds at the end of SymbolicMethodAndCombinatorialClasses Layer 6).
 
 ## Layer 4: Webs, polygons and uncrossing
 
@@ -554,16 +554,17 @@ The closeness of 1/2 to 0 at two precisions; the depth 278,529 at K = 1; the cli
 This roadmap owns:
 
 - the crossing rule with integer errors read on labels and tables, and its equivalence with the rule of ArithmeticTensorPrices §5.1 (1.1);
-- evaluation of networks along any list of darts, good networks, grafting with its evaluation formula, renaming and pieces from good networks (2.2); one-vertex boxes, decoders and their leaf, fork and finish (2.3); tables spanned or decodable along a list, their leaf and fork, binary expansion into pieces, wide decodability and the passage to thinness (2.4);
+- the substitution identity of signed areas that grafting uses (2.1); evaluation of networks along any list of darts, good networks, grafting with its evaluation formula, renaming and pieces from good networks (2.2); one-vertex boxes, decoders and their leaf, fork and finish (2.3); tables spanned or decodable along a list, their leaf and fork, binary expansion into pieces, wide decodability and the passage to thinness (2.4);
 - signed families from a maximal dissociated set of rows and the rectangle criterion for spanning (3.1); non-crossing relations on ℕ, compatible pairs and interval trees (3.2);
 - mixing spaces, locality, separability, strands, webs, tags, cut and energy bounds (4.1); polygons over mixing spaces, their spanning across compatible intervals and decoders without fat crossings (4.2); the initial polygon for legs that are any distinct darts (4.3); quads, the closed forms of the potential differences, spots and children (4.4);
 - the calculus of closeness beyond ArithmeticTensorPrices §3.1, approximations of polygons by pieces, their combination and the approximation at a spot (5.1); the growth lemmas, the depth lemma and straightening (5.2); clipping, edge expansions and the exact expansion (5.3); masks keeping the bounds of pieces, the step from the crossing rule to the patch rule with M = 12000K + 3, its form for legs that are darts and any L, H, and its form for the rule of ArithmeticTensorPrices (5.4).
 
-The identities 2.1 are the part of the calculus of signed areas of lists that this roadmap uses; NoPatchRuleByDiagonalizationPartII states that calculus at large, with joins of port maps, of which the graft of 2.2 is the join along the involution exchanging p and q, and with a criterion by which, for a connected port map and a nonempty list l of distinct stubs, the area identity along l says that the map is a disc with boundary l (Euler characteristic 2, the stubs met in order along one face). Read so, 2.2(a)(i) says, when l, t and r are not all empty, that two discs glued along one boundary stub of each form a disc whose boundary is l, t, r in this order. No statement here rests on that roadmap, which does not precede this one: 2.1 and 2.2 prove what they use directly, by the area calculus.
+The substitution 2.1 is the one identity of signed areas that this roadmap states, derived from the concatenation identity of NoPatchRuleByDiagonalizationPartII §1.1, which owns the calculus of signed areas of lists; the graft of 2.2 is the join of NoPatchRuleByDiagonalizationPartII §1.3 along the involution exchanging p and q, and its reading as two discs glued along one boundary stub of each is the Comparison of 2.2, through the disc criterion of NoPatchRuleByDiagonalizationPartII §§2.3 and 2.6.
 
 Stated by other roadmaps and not restated here:
 
 - NoPatchRuleByDiagonalization §§1.1, 2.1 and 3.2: the dyadic reading and expansions; port maps, connectedness, flows exposed on a list, the area identity and boundary sums; local rules, smallness, partition functions at distinct stubs, patches, pieces and the patch rule; §5.2: the failure of the patch rule, with the assembly of the inputs of the diagonal argument.
+- NoPatchRuleByDiagonalizationPartII §§1.1–1.3, 2.3 and 2.6: the calculus of signed areas of lists, with its concatenation identity and the insertion and deletion of zero vectors; flows with boundary a list, their vanishing at stubs off the list and their boundary sums; renaming and joins of port maps, the connectedness of joins and the additivity of total areas; the disc criterion in counts and as a disc with a boundary.
 - ArithmeticTensorPrices §§3.1 and 5.1: P-closeness with its symmetry, monotonicity and sum rule; square terms, terms of height C and the two-error crossing rule.
 - ArithmeticTensorPricesPartII §8.1: the patch rule in the dyadic reading with the bounds of its pieces, its input (b) as a statement, the first step of its route and its statement, the failure of the two-error crossing rule.
 - PlanarPricesInPositiveCharacteristic §2.3: polygons, smallness, load, energy, fat strands, spots and their kernels, pieces and thinness, and its statements (a), (b), (c), (e) and (f), whose routes are written here (4.2–4.4, 5.4(a)); §§3.1 and 3.2: exact resolutions modulo m and the residue step, compared in 5.4.
@@ -589,9 +590,16 @@ Not in this roadmap: the residue form of the step (PlanarPricesInPositiveCharact
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalization
 
 - §1.1: the dyadic reading and its expansion, x = Σ_j 2^(e_j)·v_j in ℝ (5.4).
-- §2.1: port maps on finite sets, connectedness, flows exposed on any list of darts with values in ℚ², total areas, the area identity Disk(G, l), and the boundary sums (a) along distinct stubs (2.1–2.3, 4.3).
+- §2.1: port maps on finite sets, connectedness, flows exposed on any list of darts with values in ℚ², total areas, the area identity Disk(G, l), and the boundary sums (a) along distinct stubs (2.2, 2.3, 4.3).
 - §3.2: local rules with integer weights and their smallness at a width, partition functions at distinct stubs, patches, pieces for s legs with exponents, and the patch rule PR_φ with the bounds of its pieces (2.2, 2.3, 4.3, 5.1, 5.3, 5.4).
 - §5.2: the failure of the patch rule and the pointer to this part, for the uses in 5.4 only.
+
+### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartII
+
+- §1.1: the signed area of lists of vectors in ℚ², its concatenation identity (a) and the insertion and deletion of zero vectors (c) (Conventions, 2.1, 2.3).
+- §1.2: flows with boundary a list, their vanishing at the stubs off the list (a) and their boundary sums along a duplicate-free list of stubs on a finite set (b), for values in ℚ² (2.2, 2.3).
+- §1.3: renaming port maps along a bijection, with connectedness and the area identity carried along it; joins of port maps along stubs, connected when the pieces are connected and nonempty and the indices are joined (b), with total areas adding over the pieces (c) (Conventions, 2.2).
+- §§2.3 and 2.6: for a connected port map on a finite set with distinct boundary stubs, the area identity as the count #V − E + F₀ = 1 with the stubs in order on one face cycle (§2.3(c)), and as a disc with a boundary (§2.6(c)), for the Comparison of 2.2 only.
 
 ### From TauCetiRoadmap.ArithmeticTensorPrices
 
@@ -614,11 +622,11 @@ Not in this roadmap: the residue form of the step (PlanarPricesInPositiveCharact
 ### From TauCetiRoadmap.AlmostPeriodicityAndBohrSets
 
 - §5.3: Chang's lemma and its use of the span of a maximal dissociated subset, for the comparison in 3.1 only.
-- **Addition to Layer 5 (compact abelian groups, Chang's lemma and the quasi-polynomial Bogolyubov–Ruzsa lemma), a section the package adds at the end of that layer: the size of a dissociated set.** It extends §5.2, which treats dissociated sets of characters. Let Δ be a finite dissociated subset of a commutative group (Mathlib `MulDissociated`) and F a finite set containing the product of every subset of Δ. Then 2^#Δ ≤ #F, the subsets of Δ having distinct products. In particular a dissociated subset Δ of a finite commutative group A is finite with 2^#Δ ≤ #A; in additive notation (`AddDissociated`) a dissociated subset of a finite abelian group G has 2^#Δ ≤ #G. Route: Δ is dissociated, so the map from the subsets of Δ to their products is injective, with values in F; there are 2^#Δ subsets. Checks: in ℤ/4, written additively, {1, 2} is dissociated with 2^2 = 4 = #(ℤ/4), so the bound is attained; {1, 3} is not dissociated, 1 + 3 ≡ 0 being the sum of the empty set; in ℤ/8 the largest dissociated subsets have 3 elements, 2^3 = 8. It rests on Mathlib `MulDissociated` alone. OAI26lib proves the additive form at D/PatchCut.lean (dissociated_size).
+- **Addition to Layer 5 (compact abelian groups, Chang's lemma and the quasi-polynomial Bogolyubov–Ruzsa lemma), §5.6, a section this roadmap adds at the end of that layer, after §5.5: the size of a dissociated set (3.1).** It extends §5.2, which treats dissociated sets of characters. Let Δ be a finite dissociated subset of a commutative group (Mathlib `MulDissociated`) and F a finite set containing the product of every subset of Δ. Then 2^#Δ ≤ #F, the subsets of Δ having distinct products. In particular a dissociated subset Δ of a finite commutative group A is finite with 2^#Δ ≤ #A; in additive notation (`AddDissociated`) a dissociated subset of a finite abelian group G has 2^#Δ ≤ #G. Route: Δ is dissociated, so the map from the subsets of Δ to their products is injective, with values in F; there are 2^#Δ subsets. Checks: in ℤ/4, written additively, {1, 2} is dissociated with 2^2 = 4 = #(ℤ/4), so the bound is attained; {1, 3} is not dissociated, 1 + 3 ≡ 0 being the sum of the empty set; in ℤ/8 the largest dissociated subsets have 3 elements, {1, 2, 4} among them, and 2^3 = 8 (computed). It rests on Mathlib `MulDissociated` alone. OAI26lib proves the additive form at D/PatchCut.lean (dissociated_size).
 
 ### From TauCetiRoadmap.SymbolicMethodAndCombinatorialClasses
 
-- **Addition to Layer 6 (Catalan families and Narayana numbers), a section the package adds at the end of that layer: a triangle on every pair that crosses no member of a non-crossing set.** It extends §6.1. Pairs (a, b) and (i, j) of integers with a < b and i < j *cross* when a < i < b < j or i < a < j < b; for vertices of the convex N-gon this is the crossing of §6.1. Let D be a set of such pairs no two of which cross, and a, b integers with a + 2 ≤ b such that (a, b) crosses no member of D. Then there is m with a < m < b such that neither (a, m) nor (m, b) crosses a member of D. Hence in a triangulation of the convex N-gon, N ≥ 3, every diagonal (a, b), and the side (0, N − 1), is a side of a triangle with vertices a < m < b whose two other sides are sides of the polygon or diagonals of the triangulation. Route: let m be the largest integer with a < m < b such that m = a + 1 or (a, m) ∈ D. The pair (a, m) crosses no member of D: for m = a + 1 no integer lies strictly between a and m, and otherwise (a, m) ∈ D. Let (i, j) ∈ D cross (m, b). If m < i < b < j, then (i, j) crosses (a, b). If i < m < j < b, then a < i makes (i, j) cross (a, m), i < a makes it cross (a, b), as a < m < j < b, and i = a gives (a, j) ∈ D with m < j < b, against the choice of m. In a triangulation take for D its set of diagonals: (a, b) crosses none of them (for the side (0, N − 1), because no vertex lies outside 0, …, N − 1), and a pair (a, m) or (m, b) that is not a side of the polygon is a diagonal, not being (0, N − 1) as a < m < b, that crosses no diagonal of the triangulation, so it belongs to it by maximality. Checks: for D = {(0, 3)} and (a, b) = (0, 5) the route takes m = 3, and (0, 3) and (3, 5) cross no member, while m = 1 would leave (1, 5), which crosses (0, 3); a split exists in all 13,210 cases given by a set of at most five pairs below 6 and an admissible (a, b), and the route's m splits all 81,630 admissible pairs of 6,000 random non-crossing sets of pairs below 10 (computed); in the pentagon triangulated by (0, 2) and (0, 3), the side (0, 4) lies in the triangle 0 < 3 < 4. It rests on §6.1 alone. OAI26lib proves the form for a relation on ℕ at D/PatchCut.lean (Allowed.split).
+- **Addition to Layer 6 (Catalan families and Narayana numbers), §6.5, a section this roadmap adds at the end of that layer, after §6.4: a triangle on every pair that crosses no member of a non-crossing set (3.2).** It extends §6.1. Pairs (a, b) and (i, j) of integers with a < b and i < j *cross* when a < i < b < j or i < a < j < b; for vertices of the convex N-gon this is the crossing of §6.1. Let D be a set of such pairs no two of which cross, and a, b integers with a + 2 ≤ b such that (a, b) crosses no member of D. Then there is m with a < m < b such that neither (a, m) nor (m, b) crosses a member of D. Hence in a triangulation of the convex N-gon, N ≥ 3, every diagonal (a, b), and the side (0, N − 1), is a side of a triangle with vertices a < m < b whose two other sides are sides of the polygon or diagonals of the triangulation. Route: let m be the largest integer with a < m < b such that m = a + 1 or (a, m) ∈ D. The pair (a, m) crosses no member of D: for m = a + 1 no integer lies strictly between a and m, and otherwise (a, m) ∈ D. Let (i, j) ∈ D cross (m, b). If m < i < b < j, then (i, j) crosses (a, b). If i < m < j < b, then a < i makes (i, j) cross (a, m), i < a makes it cross (a, b), as a < m < j < b, and i = a gives (a, j) ∈ D with m < j < b, against the choice of m. In a triangulation take for D its set of diagonals: (a, b) crosses none of them (for the side (0, N − 1), because no vertex lies outside 0, …, N − 1), and a pair (a, m) or (m, b) that is not a side of the polygon is a diagonal, not being (0, N − 1) as a < m < b, that crosses no diagonal of the triangulation, so it belongs to it by maximality. Checks: for D = {(0, 3)} and (a, b) = (0, 5) the route takes m = 3, and (0, 3) and (3, 5) cross no member, while m = 1 would leave (1, 5), which crosses (0, 3); for every set D of pairwise non-crossing pairs (i, j) with 0 ≤ i < j ≤ 6 (25,216 sets) and every (a, b) with 0 ≤ a and a + 2 ≤ b ≤ 6 that crosses no member of D (164,992 cases), the route's m splits (a, b) (computed); in the pentagon triangulated by (0, 2) and (0, 3), the side (0, 4) lies in the triangle 0 < 3 < 4. It rests on §6.1 alone. OAI26lib proves the form for a relation on ℕ at D/PatchCut.lean (Allowed.split).
 
 ## References
 

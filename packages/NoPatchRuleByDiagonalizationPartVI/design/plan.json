@@ -87,22 +87,25 @@
     {
      "id": "2.1",
      "kind": "theorem",
-     "name": "area_append",
-     "statement": "For lists a, b, c of vectors in Q^2 and x, y: (a) area(a++b) = area(a)+area(b)+wedge(sum a, sum b); (b) inserting or deleting zero vectors keeps the area; (c) if x = -y and y + sum c = 0 then area(a++(x)++b) + area((y)++c) = area(a++c++b).",
-     "hypotheses": [],
+     "name": "area_subst",
+     "statement": "For lists a, b, c of vectors in Q^2 and x, y in Q^2: if x = -y and y + sum c = 0 then area(a++(x)++b) + area((y)++c) = area(a++c++b); derived from the concatenation identity area(a++b) = area(a)+area(b)+wedge(sum a, sum b) of NoPatchRuleByDiagonalizationPartII §1.1(a).",
+     "hypotheses": [
+      "x = -y",
+      "y + sum c = 0"
+     ],
      "locator": {
       "source": "OAI26lib",
-      "where": "D/DiskBasic.lean (area_append, area_append_zero, area_concat_zero); D/PatchNetwork.lean (area_subst)"
+      "where": "D/PatchNetwork.lean (area_subst), proved from D/DiskBasic.lean (area_cons, area_cons_closed, area_append)"
      },
      "prerequisites": [
-      "roadmap:NoPatchRuleByDiagonalization §2.1"
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.1"
      ],
      "api": [],
      "tests": [
       {
-       "name": "cross term",
+       "name": "both summands",
        "kind": "computation",
-       "statement": "area(((1,0)) ++ ((0,1))) = 1 = 0 + 0 + wedge"
+       "statement": "a=((1,0)), b=((0,1)), c=((0,1),(1,0)), x=(1,1), y=(-1,-1): 3 + (-1) = 2 = area(a++c++b); without the second summand 3"
       },
       {
        "name": "closing condition",
@@ -162,7 +165,11 @@
      "prerequisites": [
       "target:2.1",
       "target:2.2",
-      "roadmap:NoPatchRuleByDiagonalization §2.1"
+      "roadmap:NoPatchRuleByDiagonalization §2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §2.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §2.6"
      ],
      "api": [],
      "tests": [
@@ -180,6 +187,11 @@
        "name": "one-stub discs",
        "kind": "degenerate",
        "statement": "two vertices with four stubs grafted at their ports 0 are good along the empty list"
+      },
+      {
+       "name": "disc comparison",
+       "kind": "compatibility",
+       "statement": "for nonempty l of distinct stubs on a connected port map, Disk(G,l) iff #V - E + F0 = 1 and l in order on one face cycle (NoPatchRuleByDiagonalizationPartII §2.3(c), §2.6(c)); (i) then glues two discs along one boundary stub of each into a disc with boundary l, t, r"
       }
      ]
     },
@@ -194,7 +206,8 @@
       "where": "D/PatchNetwork.lean (rename, good_rename, eval_rename)"
      },
      "prerequisites": [
-      "target:2.2"
+      "target:2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.3"
      ],
      "api": [],
      "tests": []
@@ -233,8 +246,11 @@
       "where": "D/PatchDecoder.lean (Node.box, Decoder)"
      },
      "prerequisites": [
-      "target:2.1",
-      "target:2.2"
+      "target:2.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.2"
      ],
      "api": [
       {
@@ -247,7 +263,7 @@
       {
        "name": "injectivity",
        "kind": "non-example",
-       "statement": "f(a)=f(b) gives g(a)+g(b)"
+       "statement": "without injectivity the evaluation at f(a) is the sum of g over the fibre of f(a): Q={a,b}, k=1, f(a)=f(b)=((0,0)), g=1 gives 2, not g(a)=1"
       },
       {
        "name": "unused ports",
@@ -1103,6 +1119,17 @@
    "what": "dyadic reading and expansions; port maps, flows, area identity, boundary sums; local rules, smallness, partition functions, pieces, the patch rule (and §5.2 for the uses only)"
   },
   {
+   "roadmap": "NoPatchRuleByDiagonalizationPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.3",
+    "§2.6"
+   ],
+   "what": "calculus of signed areas of lists (concatenation, zeros); flows with boundary a list, vanishing at stubs, boundary sums; renaming and joins of port maps; disc criterion (§§2.3, 2.6) for the comparison of 2.2"
+  },
+  {
    "roadmap": "ArithmeticTensorPrices",
    "sections": [
     "§3.1",
@@ -1134,16 +1161,17 @@
   {
    "roadmap": "AlmostPeriodicityAndBohrSets",
    "sections": [
-    "Layer 5"
+    "§5.6 (addition at the end of Layer 5)",
+    "§5.3"
    ],
-   "what": "addition at the end of Layer 5: size of a dissociated set (extends §5.2); §5.3 comparison"
+   "what": "§5.6, the section this roadmap adds at the end of Layer 5: the size of a dissociated set (extends §5.2); §5.3 comparison"
   },
   {
    "roadmap": "SymbolicMethodAndCombinatorialClasses",
    "sections": [
-    "Layer 6"
+    "§6.5 (addition at the end of Layer 6)"
    ],
-   "what": "addition at the end of Layer 6: splitting of a pair crossing no member of a non-crossing set (extends §6.1)"
+   "what": "§6.5, the section this roadmap adds at the end of Layer 6: splitting of a pair crossing no member of a non-crossing set, triangles of triangulations (extends §6.1)"
   }
  ],
  "consumers": [
@@ -1171,15 +1199,15 @@
  "gaps": [
   {
    "slug": "dissociated-size",
-   "title": "Size of a dissociated set",
+   "title": "The size of a dissociated set",
    "neededBy": [
     "3.1a",
     "3.1b"
    ],
-   "detail": "If Delta is a finite dissociated subset of a commutative group and F a finite set containing the product of every subset of Delta, then 2^#Delta <= #F; in particular a dissociated subset of a finite commutative group A has 2^#Delta <= #A. Extends §5.2 (dissociated sets of characters). Route: subsets inject into F by their products. Checks: {1,2} in Z/4 attains the bound; {1,3} not dissociated.",
+   "detail": "Unit, as the package writes it into the supplier:\n\n### 5.6 The size of a dissociated set\n\nLet `Δ` be a finite subset of a commutative group that is `MulDissociated` (distinct subsets of `Δ`\nhave distinct products), and `F` a finite set containing the product of every subset of `Δ`. Prove\n`2 ^ #Δ ≤ #F`. In particular a dissociated subset `Δ` of a finite commutative group `A` has\n`2 ^ #Δ ≤ #A`, and in additive notation (`AddDissociated`) a dissociated subset `Δ` of a finite\nabelian group `G` has `2 ^ #Δ ≤ #G`. This extends 5.2, which treats dissociated sets of characters.\n\nThe proof: `Δ` being dissociated, the map sending a subset of `Δ` to its product is injective, with\nvalues in `F`, and `Δ` has `2 ^ #Δ` subsets.\n\n*Needs:* Mathlib `MulDissociated`, `AddDissociated`.\n\n**Checks.**\n\n- In `ℤ/4`, written additively, `{1, 2}` is dissociated, its subset sums `0, 1, 2, 3` being\n  distinct, and `2 ^ 2 = 4 = #(ℤ/4)`: the bound is attained.\n- `{1, 3}` in `ℤ/4` is not dissociated: `1 + 3 = 0` is also the sum of the empty set.\n- In `ℤ/8` the largest dissociated subsets have three elements, `{1, 2, 4}` among them, and\n  `2 ^ 3 = 8`.",
    "needs": "A counting bound 2^#Delta <= #F for a finite dissociated set whose subset products lie in a finite set F.",
    "supplier": "AlmostPeriodicityAndBohrSets",
-   "section": "Layer 5: compact abelian groups, Chang's lemma and the quasi-polynomial Bogolyubov–Ruzsa lemma"
+   "section": "Layer 5: compact abelian groups, Chang's lemma and the quasi-polynomial Bogolyubov–Ruzsa lemma (a new section at its end, §5.6, after §5.5)"
   },
   {
    "slug": "noncrossing-split",
@@ -1187,10 +1215,10 @@
    "neededBy": [
     "3.2a"
    ],
-   "detail": "Pairs (a,b), (i,j) of integers with a<b, i<j cross when a<i<b<j or i<a<j<b. If D is a set of pairwise non-crossing pairs and a+2 <= b with (a,b) crossing no member, some a<m<b has (a,m), (m,b) crossing no member; hence in a triangulation of the convex N-gon, N >= 3, every diagonal and the side (0,N-1) bounds a triangle of it. Route: m largest with m = a+1 or (a,m) in D. Extends §6.1.",
+   "detail": "Unit, as the package writes it into the supplier:\n\n### 6.5 A triangle on every pair that crosses no member of a non-crossing set\n\n*Needs:* 6.1.\n\n- **Crossing pairs.** Pairs `(a, b)` and `(i, j)` of integers with `a < b` and `i < j` cross when\n  `a < i < b < j` or `i < a < j < b`; for vertices of the convex `N`-gon this is `Polygon.Crosses`.\n- **Splitting.** Let `D` be a set of such pairs no two of which cross, and `a + 2 ≤ b` integers\n  such that `(a, b)` crosses no member of `D`. Then some `m` with `a < m < b` has neither `(a, m)`\n  nor `(m, b)` crossing a member of `D`.\n- **Triangles of a triangulation.** In a triangulation of the convex `N`-gon, `N ≥ 3`, every\n  diagonal `(a, b)`, and the side `(0, N − 1)`, is a side of a triangle with vertices `a < m < b`\n  whose two other sides are sides of the polygon or diagonals of the triangulation. A prose\n  corollary.\n\nRoute: let `m` be the largest integer with `a < m < b` such that `m = a + 1` or `(a, m) ∈ D`. Then\n`(a, m)` crosses no member of `D`: for `m = a + 1` no integer lies strictly between `a` and `m`, and\notherwise `(a, m) ∈ D`. Let `(i, j) ∈ D` cross `(m, b)`. If `m < i < b < j`, then `(i, j)` crosses\n`(a, b)`. If `i < m < j < b`, then `a < i` makes `(i, j)` cross `(a, m)`, `i < a` makes it cross\n`(a, b)`, as `a < m < j < b`, and `i = a` gives `(a, j) ∈ D` with `m < j < b`, against the choice\nof `m`. For a triangulation take for `D` its diagonals: `(a, b)` crosses none of them (for the side\n`(0, N − 1)`, because no vertex lies outside `0, …, N − 1`), and each of `(a, m)` and `(m, b)` that\nis not a side of the polygon is a diagonal, not being `(0, N − 1)` as `a < m < b`, that crosses no\ndiagonal of the triangulation, so it belongs to it by maximality.\n\n**Checks.**\n- For `D = {(0, 3)}` and `(a, b) = (0, 5)` the route takes `m = 3`, and `(0, 3)` and `(3, 5)` cross\n  no member of `D`; `m = 1` would leave `(1, 5)`, which crosses `(0, 3)`.\n- For every set `D` of pairwise non-crossing pairs `(i, j)` with `0 ≤ i < j ≤ 6` (25,216 sets) and\n  every `(a, b)` with `0 ≤ a` and `a + 2 ≤ b ≤ 6` that crosses no member of `D` (164,992 cases), the\n  route's `m` splits `(a, b)`.\n- In the pentagon triangulated by `(0, 2)` and `(0, 3)`, the side `(0, 4)` lies in the triangle\n  `0 < 3 < 4`.",
    "needs": "The splitting of a pair that crosses no member of a non-crossing set of pairs, with its triangulation corollary.",
    "supplier": "SymbolicMethodAndCombinatorialClasses",
-   "section": "Layer 6: Catalan families and Narayana numbers"
+   "section": "Layer 6: Catalan families and Narayana numbers (a new section at its end, §6.5, after §6.4)"
   }
  ]
 }
