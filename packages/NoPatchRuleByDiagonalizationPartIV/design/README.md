@@ -405,7 +405,7 @@ Route: slot by slot through 1.2 and 1.5, concatenating the lists of slots. Route
 **Checks.**
 
 - *Cost 0.* With k = 0 there is no slot, and only q = 0 is emitted.
-- *Padding needs a coordinate.* For C empty, ℤ^C has one element, emitted with no slot; there is no destination for a padding slot.
+- *Padding needs a coordinate.* For C empty and Σ a single situation, ℤ^C has one element, emitted at cost 1 with no slot but not with exactly one slot: a destination is a map Σ → C, and there are 0 such maps. For Σ empty as well there is exactly 1 map Σ → C, and one slot with it as destination emits the vector; the hypothesis that C is not empty is needed only when Σ is not empty.
 
 ### 4.2 Formation and transport
 

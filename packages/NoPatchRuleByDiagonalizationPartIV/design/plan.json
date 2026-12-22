@@ -538,7 +538,7 @@
       {
        "name": "pad_needs_coordinate",
        "kind": "degenerate",
-       "statement": "For C empty there is no destination for a padding slot."
+       "statement": "For C empty and Σ one point there is no destination Σ → C, so the zero vector is emitted with no slot but not with exactly one; for Σ empty the unique map ∅ → ∅ is a destination."
       }
      ]
     },
