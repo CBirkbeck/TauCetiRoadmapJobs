@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "HyperfiniteLengthCategories"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+locator_scheme = "theorem"
+locator = "Definitions 5.21 and 5.24 (p. 80); §7.3.1 and Definition 7.4 (p. 130); Definitions 7.8 and 7.10 (p. 132)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T12:59:06Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 80, 130 and 132). Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the manifests of ActivationOfProjectedProducts and SimultaneousFeasibilityOfPrices on the board."
+cited_for = ["Scope", "4", "5", "6", "8", "9", "11", "13"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/NSA (Shelf, Fresh, Hull, RootCount, Boot, Sequences, Runtime, Internal, Cast, Algebra, Real, Analytic, Horizon, Solo, Law, InternalLaw, LegalRules, Legal, Sections, Opack, Present, Select, Saturation) and lean/OAI/NumberTheory/RankCircuits/Grid (Index, Array); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/NSA/Boot.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/NSA/Boot.lean"
+fetched_at = "2026-12-22T12:59:29Z"
+sha256 = "a84b87e23c2ce86d62f6cff960781c9b53fa71f288c51b8358cb251dc67639d3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by NSA/Boot.lean; NSA/Shelf.lean, Fresh.lean, Hull.lean, RootCount.lean, Runtime.lean, Saturation.lean, Law.lean and Horizon.lean were read at the same commit through the same service, and the filed line locators in them agree with the files. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name. Same key as in the NonstandardExtensionsAndTransfer and ActivationOfProjectedProducts manifests."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
