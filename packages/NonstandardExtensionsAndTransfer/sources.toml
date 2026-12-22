@@ -1,0 +1,18 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NonstandardExtensionsAndTransfer"
+
+[[source]]
+id = "GN"
+authors = "Isaac Goldbring"
+title = "Lecture notes on nonstandard analysis"
+year = 2014
+locator_scheme = "theorem"
+locator = "Theorems 1.9, 1.11, 2.19, 8.11, 8.21, 8.24–8.28; Exercises 1.10, 8.16, 8.19; §§8.1–8.2; Lemmas 8.6–8.7; Definitions 8.8, 8.14, 8.15, 8.17, 8.22; Example 8.9; Corollary 8.23"
+url = "https://webapps.math.uci.edu/~isaac/NSA%20notes.pdf"
+fetched_from = "https://webapps.math.uci.edu/~isaac/NSA%20notes.pdf"
+fetched_at = "2026-12-22T10:39:04Z"
+sha256 = "33b019cf3afd941b4b50d6d1a09647c9e64627b7bf00ce63ab4ba214a277c690"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/41519#issuecomment-7947195614"
