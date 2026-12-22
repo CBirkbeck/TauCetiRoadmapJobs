@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~166",
+  "head": "825b153a109bd58e9c8bd2919cab9f8326e8d395",
+  "pr": 7673,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 97 changed lines since 784cd2c. The one added section, 2.26, was recomputed statement by statement (transition morphisms, the l-adic sequence, strictness of the tower, the kernel of kappa, the four Checks) on P1, Spec R, Spec Q_p, Spec C(t), a countable disjoint union of P1 and the empty scheme; its Mathlib and Tau Ceti declarations were opened at the pins; the consumer's citations were read. Dependency check 0 problems, section check 0 findings, signs 0 problems, automatic checks all passed, Suggested.lean elaborates with sorry as the only warning (66). Seeded sample lies outside the change. Two small corrections (three pull requests add a section 2.26; the symbol for the plain limit) and one format note (downstream consumers).",
+  "text": "064a0f885882de33",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "825b153a109bd58e9c8bd2919cab9f8326e8d395",
+   "head": "2c3f8821f88f1b54adbc016c7ac3a9befdc8ca25",
+   "findings": 2,
+   "lines": 6,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "9f7a07aa2d1fb36d4537f657762198e995ed0f1c"
+  }
+ }
+}
