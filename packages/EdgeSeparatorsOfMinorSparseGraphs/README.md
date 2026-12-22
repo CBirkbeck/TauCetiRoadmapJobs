@@ -59,10 +59,10 @@ Layers 8–9 use only Layer 1, apart from the examples of 9.3, which use 2.1 and
   - C, Q, Δ, M, R, t, h and g are natural numbers.
   - √ is `Real.sqrt`, ⌊·⌋ and ⌈·⌉ are `Nat.floor` and `Nat.ceil`, and ln is `Real.log`.
 - **Widths.** A tree decomposition has width at most k when every bag has at most k + 1 elements. This avoids natural-number subtraction: the edgeless graph and the empty graph have width 0.
-- **The formal library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, folder `lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/`. It is machine-written and unrefereed, and is cited by file and declaration name. It states the forms compared in 1.1 and Layers 8–9 for port maps, with fixed constants, and the sparsity class named in Scope and ownership. Every route below is written out from cited statements and earlier sections, and no statement rests on the library.
+- **The formal library.** OAI26lib, called the collection below, is the formal library of the repository openai/math at commit 25d68c0, folder `lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/`. It is machine-written and unrefereed, and is cited by file and declaration name. It states the forms compared in 1.1 and Layers 8–9 for port maps, its multigraphs of degree at most 4, with fixed constants, and the sparsity class named in Scope and ownership. Every route below is written out from cited statements and earlier sections, and no statement rests on the library.
 - **Routes.** The route given with a statement is complete from Mathlib, Tau Ceti, the cited roadmaps and earlier sections, with two exceptions. For [AKS] Lemma 2 and Theorem 1 in 2.2, and for [JLS] Theorem 1 in 7.4 with the parts of its proof stated in 7.2 and 7.3, the statement is exact and the route is an outline of the proof in the source named. The consequences of these theorems in 2.2, 7.5 and 10.3 have complete routes from them.
 - **Formal statements.**
-  - The companion Lean file states the headline theorems: 2.1 (Mader's bound and its consequence), 2.2 (the theorem of Alon, Krivelevich and Sudakov), 3.4, 5.3(a), 7.1, 7.4, 9.2 and 10.2(a)–(c), with the definitions of 1.1, 3.1 and 4.1 that they use.
+  - The companion Lean file states the headline theorems: 2.1 (Mader's bound and its consequence), 2.2 (the theorem of Alon, Krivelevich and Sudakov), 3.4, 5.3(a), 7.1, 7.4, 9.2, 10.2(a), (b) and the edge form of 10.2(c), with the definitions of 1.1, 3.1 and 4.1 that they use.
   - A roadmap file cannot import another, and LaplacianSpectraAndSpanningTrees' `MinorModel` is not in Tau Ceti at the pin. The file therefore restates the minor relation as `HasMinor`, with the conditions of §11.3 field by field: pairwise disjoint branch sets, each inducing a connected subgraph, joined by an edge wherever the minor has one. §11.3 remains its owner.
   - The file states the rotation genus of simple graphs, the case of 3.1 that 3.4 uses, on an `Equiv.Perm` of `SimpleGraph.Dart`, counting faces with Tau Ceti's `TauCeti.orbitCount`, so it needs no map carrier.
   - A class of multigraphs in 10.2 is a set of multigraphs on fixed vertex and edge types, closed under `Graph.induce`.
@@ -219,6 +219,7 @@ Locator: [Diestel6Ch7] Proposition 7.2.1 (statement p. 185, proof pp. 185–186)
 **Checks.**
 
 - *t = 3 is sharp.* A tree on n vertices has n − 1 edges and no K₃ minor, so the threshold n cannot be lowered to n − 1. The n-cycle has n edges and a K₃ minor.
+- *K_(t−1).* K_(t−1) has no K_t minor, having too few vertices, and its (t − 1)(t − 2)/2 edges are fewer than 2^(t−3)·(t − 1), since t − 2 < 2^(t−2), as the density bound requires. At t = 4, K₃ has 3 < 6 edges. A constant of at most (t − 2)/2 in place of 2^(t−3) would be refuted by K_(t−1).
 - *t = 3 in the consequence.* The constant is (1, 0), the value 1.4 gives for forests. The multigraphs without a K₃ minor are exactly those whose simplification is a forest.
 - *Average degree.* For t = 5, K₅ has 10 < 4·5 edges, so the density bound does not apply, though K₅ is its own K₅ minor. The bound is sufficient, not necessary.
 
@@ -226,7 +227,7 @@ Locator: [Diestel6Ch7] Proposition 7.2.1 (statement p. 185, proof pp. 185–186)
 
 Prove:
 
-- *Lemma 2 of [AKS].* There is N₀ such that the following holds for N ≥ N₀. Let H be a graph on at most N vertices with minimum degree at least N/6, and let s ≤ N/√(ln N). Let A₁, …, A_s be vertex sets of at most N·e^(−√(ln N)/3) vertices each. Then some set B of at most 3.1√(ln N) vertices satisfies:
+- *Lemma 2 of [AKS].* There is N₀ such that the following holds for N ≥ N₀. Let H be a graph with at least one vertex and at most N vertices, in which every vertex has degree at least N/6, and let s ≤ N/√(ln N). Let A₁, …, A_s be vertex sets of at most N·e^(−√(ln N)/3) vertices each. Then some set B of at most 3.1√(ln N) vertices satisfies:
   - B dominates all but at most N·e^(−√(ln N)/3) vertices;
   - B meets the complement of every A_j;
   - B induces at most six components.
@@ -245,8 +246,8 @@ Route:
   - So every component of the chosen set has more than a seventh of its vertices, and there are at most six components.
 - *Theorem 1.* Take the minimal minor of 2.1 with d in place of 2^(t−2). It has exactly d times as many edges as vertices, so some vertex has degree at most 2d. Let H be the graph on its neighbourhood, which has at most 2d vertices and minimum degree at least d.
   - Either deleting fewer than d/3 vertices never disconnects H, or a split gives a side A of at most d vertices in which any two vertices have at least d/3 common neighbours.
-  - In that well-connected graph, d/(10√(ln d)) rounds each choose a connected branch set B_i. Each round applies Lemma 2 with the sets of non-neighbours of the earlier branch sets, then connects the at most six components of B_i through at most 65 further vertices, using paths in a graph of diameter at most 14.
-- *Consequence.* For t ≥ 3, d = ⌈20t√(ln t)⌉ satisfies d ≤ t⁴, so d/(10√(ln d)) ≥ 2t√(ln t / ln d) ≥ t. Take t₀ ≥ 3 with ⌈20t₀√(ln t₀)⌉ ≥ d₀; d increases with t.
+  - In that well-connected graph, d/(10√(ln d)) rounds each choose a connected branch set B_i. The graph left after removing the earlier branch sets stays connected, so it has a vertex, and its degrees exceed d/3 = N/6 for N = 2d. Each round applies Lemma 2 to it with the sets of non-neighbours of the earlier branch sets, then connects the at most six components of B_i through at most 65 further vertices, using paths in a graph of diameter at most 14.
+- *Consequence.* For t ≥ 3, d = ⌈20t√(ln t)⌉ satisfies d ≤ t⁴. For t ≥ 4, d ≤ 20t√(ln t) + 1 ≤ 21·t^(3/2) ≤ t⁴, since ln t ≤ t and 21 ≤ 4^(5/2) = 32; at t = 3, d = 63 ≤ 81. So ln d ≤ 4 ln t, and d/(10√(ln d)) ≥ 2t√(ln t / ln d) ≥ t. Take t₀ ≥ 3 with ⌈20t₀√(ln t₀)⌉ ≥ d₀; d increases with t.
   - A simple graph with n ≥ 1 vertices and at least d·n edges has a K_t minor by Theorem 1, so a graph without one has fewer.
   - Every quotient with s ≥ 1 members is a minor of G^s (1.2), so by transitivity it has no K_t minor, and it has fewer than d·s edges. The empty family has none.
 
@@ -259,6 +260,7 @@ Locator: [AKS] Theorem 1 (p. 1), Lemma 2 (pp. 1–2), and the proof of Theorem 1
 - *The consequence's arithmetic.* For t = 3, 4, 5, 10, 100 and 10⁵, d = ⌈20t√(ln t)⌉ satisfies d ≤ t⁴ and d/(10√(ln d)) ≥ t. At t = 3, d = 63 and the ratio is 3.095.
 - *Comparison with 2.1.* At t = 10, 2.1 gives 2⁷ = 128 and this section gives ⌈200√(ln 10)⌉ = 304. For small t the exponential bound is better. The restriction t ≥ t₀ comes from [AKS] Theorem 1, which holds only for d ≥ d₀.
 - *The strict form needs n ≥ 1.* The graph with no vertex has no K_t minor and 0 edges, and 0 < d·0 fails. The minor-sparse form has no such exception: for the empty family it asks only 0 ≤ 0.
+- *Lemma 2 needs a vertex.* Take H with no vertex, s = 1 and A₁ = ∅. The degree condition holds vacuously and every size bound holds, but the only candidate B = ∅ does not meet the complement of A₁, which is empty. With a vertex, the degree condition gives H more than N/6 vertices, which is what bounds the chance that B lies in some A_j. For s = 0 the graph with no vertex is no counterexample: B = ∅ satisfies every conclusion.
 
 ### Examples
 
@@ -359,7 +361,7 @@ Locator: written here.
 
 Prove: if H has rotation genus at most g and H′ is a minor of H (`IsMinor`), then H′ has rotation genus at most g.
 
-Route: by LaplacianSpectraAndSpanningTrees §11.3 (minors in steps), it suffices to treat four steps, with transport along isomorphisms (3.1).
+Route: by LaplacianSpectraAndSpanningTrees §11.3 (minors in steps), it suffices to treat three steps, with transport along isomorphisms (3.1).
 
 - *Deleting an isolated vertex* lowers c, n and F by one each and keeps Γ.
 - *Deleting an edge.* The first-return rotation of the deletion of PlanarMaps §1.8 is a rotation system of H minus the edge, and γ does not increase.
@@ -682,7 +684,7 @@ Prove:
 
 Locator: [JLS] §2 (p. 4), with the observation there that a graph with a (k, p)-partition is isomorphic to a subgraph of H ⊠ K_⌊p⌋; the strong product is defined after [JLS] Theorem 2 (p. 2).
 
-*Needs:* 6.1; LovaszThetaFunction §3.1 (`strongProd`); Mathlib `SimpleGraph.IsContained`, `completeGraph`.
+*Needs:* 6.1; LovaszThetaFunction §3.1 (`strongProd`); Tau Ceti `SimpleGraph.strongProd`, `SimpleGraph.eq_or_strongProd_adj_iff`; Mathlib `SimpleGraph.IsContained`, `completeGraph`.
 
 **Checks.**
 
@@ -769,7 +771,7 @@ Route for (b) and (c):
 
 Locator: [JLS] Lemma 8 (p. 5) with its proof (pp. 5–7); Theorems 2 and 3 (p. 2) with their proofs (pp. 7–8).
 
-*Needs:* 1.2, 6.1, 6.3, 7.2; Mathlib `SimpleGraph.lineGraph`.
+*Needs:* 1.2, 5.2, 6.1, 6.3, 7.2; Mathlib `SimpleGraph.lineGraph`.
 
 **Checks.**
 
@@ -799,6 +801,7 @@ Locator: [JLS] Theorem 1 (p. 2) and its proof (p. 8). The route, with those of 7
 
 - *t = 3: forests.* The bound is 2Δ. The weighted centroid (4.1) with its at most Δ edges already gives Δ.
 - *The reading of the formula.* Δ lies outside the square root. On the star K_(1,100), with the uniform weight, every balanced edge separator has at least ⌈101/2⌉ = 51 edges (4.3). The bound 2⌊√0 + 100⌋ = 200 covers it. Reading Δ under the root would give 2⌊√100⌋ = 20, which is false.
+- *Growth for fixed t.* At t = 4 the bound reads 3⌊√(mΔ) + Δ⌋. For n ≥ 1, 2.1 gives m < 2^(t−3)·n, so the bound is at most (t − 1)(√((t − 3)·2^(t−3)·Δn) + Δ), of order √(Δn) when Δ ≤ n. The degrees alone give only m ≤ Δn/2, hence order Δ√n, the form used in 7.5(e).
 
 ### 7.5 Rotation genus, planar forms and the isoperimetric constant
 
@@ -831,7 +834,7 @@ Stars against the factor Δ; forests at t = 3; the reading of p; K₄ against th
 
 ### Dependencies
 
-7.1 uses 4.2 and 5.3. 7.2 uses 5.1. 7.3 uses 1.2, 6.1, 6.3 and 7.2. 7.4 uses 4.1, 6.1, 6.2 and 7.3. 7.5 uses 3.2, 3.4, 4.3, 5.3, 7.1, 7.4 and Mathlib's degree sum, floor and limits.
+7.1 uses 4.2 and 5.3. 7.2 uses 5.1. 7.3 uses 1.2, the coveys of 5.2, 6.1, 6.3 and 7.2. 7.4 uses 4.1, 6.1, 6.2 and 7.3. 7.5 uses 3.2, 3.4, 4.3, 5.3, 7.1, 7.4 and Mathlib's degree sum, floor and limits.
 
 ## Layer 8: Merging rounds
 
@@ -1145,7 +1148,7 @@ Here the constants are general, the partitions are labelled with possibly empty 
 - `Mathlib/Combinatorics/Graph/Basic.lean`, `Mathlib/Combinatorics/Graph/Delete.lean` and `Mathlib/Combinatorics/Graph/Simple.lean`: `Graph`, `Graph.induce`, `Graph.deleteVerts`, `Graph.deleteEdges`, `Graph.toSimpleGraph`, `Graph.ofSimpleGraph`, `Graph.toSimpleGraphOfSimpleGraphIso` (the simplification of `Graph.ofSimpleGraph H` is isomorphic to H), `Graph.Compatible.of_disjoint_edgeSet` (multigraphs with disjoint edge sets are compatible), `Graph.Inc` (an edge and one of its ends, the darts of 3.1); used in 1.1–1.3, 3.1 and 4.1.
 - `Mathlib/Combinatorics/Graph/Connected/EdgeCut.lean`: `Graph.edgeCut` (the edges with one end in S and the other outside); used in 8.1.
 - Simple graphs: `SimpleGraph.Dart`, `SimpleGraph.Dart.symm`, `SimpleGraph.Dart.symm_involutive`, `SimpleGraph.ConnectedComponent` (3.1, and the components of 4.1 in the companion Lean file); `SimpleGraph.fromRel` (the quotient graph of 1.1); `SimpleGraph.IsTree`, `SimpleGraph.induce` (2.1, 4.1, 6.1); `SimpleGraph.IsAcyclic.ncard_edgeSet_add_one_le_card` (an acyclic graph on a finite nonempty type has fewer edges than vertices; 1.4, 2.1); `SimpleGraph.cycleGraph`, `completeGraph` (1.2, 1.4, 6.1, 6.3); `SimpleGraph.IsContained` (G is isomorphic to a subgraph of H; 6.3); `SimpleGraph.sum_degrees_eq_twice_card_edges` (7.5); `SimpleGraph.lineGraph` (7.2, 7.3); `SimpleGraph.edist`, `SimpleGraph.edist_eq_top_of_not_reachable` (unreachable pairs have extended distance ∞), `SimpleGraph.exists_walk_of_edist_eq_coe` (a finite extended distance is the length of a walk), `SimpleGraph.Walk` (5.1).
-- `Mathlib/GroupTheory/Perm/Cycle/Basic.lean`: `Equiv.Perm.SameCycle`; `Function.Involutive.toPerm`; used in 3.1.
+- `Mathlib/GroupTheory/Perm/Cycle/Basic.lean`: `Equiv.Perm.SameCycle`; `Mathlib/Logic/Equiv/Basic.lean`: `Function.Involutive.toPerm`; used in 3.1.
 - Counting and numbers: `Set.ncard`, `Nat.card` and `finsum` (the counts of 1.1, 3.1 and the weights of 4.1); `Nat.clog` (the least b with aΔ ≤ 2^b; 9.2); `Real.sqrt`, `Real.rpow` and `Real.log` (2.2, 5.3, 7.4, 10.2).
 - Probability, for 2.2:
   - `ProbabilityTheory.uniformOn` and `ProbabilityTheory.iIndepFun_pi` (the coordinates of a product measure are independent);
@@ -1162,6 +1165,7 @@ Here the constants are general, the partitions are labelled with possibly empty 
 - `TauCeti/Combinatorics/Graph/Incidence/Basic.lean`: `Graph.nonloopIncidenceCount` (the non-loop edges at a vertex, parallel edges counted separately); used in 4.2, 7.1 and 8.1.
 - `TauCeti/GroupTheory/Perm/OrbitCount/Basic.lean`: `TauCeti.orbitCount` (the number of cycles of a permutation, fixed points included); used in 3.1.
 - `TauCeti/Combinatorics/SimpleGraph/Isoperimetric.lean`: `SimpleGraph.isoperimetricConstant`, `SimpleGraph.isoperimetricConstant_le` (i(G) ≤ |∂S|/|S| for nonempty S with 2|S| ≤ n); used in 4.3.
+- `TauCeti/Combinatorics/SimpleGraph/StrongProduct.lean`: `SimpleGraph.strongProd`, the strong product of LovaszThetaFunction §3.1, and `SimpleGraph.eq_or_strongProd_adj_iff` (two pairs are equal or adjacent in the product exactly when they are equal or adjacent in each coordinate); used in 6.3.
 - Through PlanarMaps §§1.2 and 1.8: `TauCeti.PermutationTriple.eulerChar`, `TauCeti.PermutationTriple.genus`, `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits` (χ is at most twice the number of monodromy orbits), `TauCeti.PermutationTriple.even_eulerChar` (χ is even), and the transposition lemmas of `TauCeti/GroupTheory/Perm/SwapFactors.lean` on which PlanarMaps §1.8 rests; used in 3.1 and 3.3 through those sections.
 
 ### From TauCetiRoadmap.LaplacianSpectraAndSpanningTrees

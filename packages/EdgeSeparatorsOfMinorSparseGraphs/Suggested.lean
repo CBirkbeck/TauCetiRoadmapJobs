@@ -32,7 +32,7 @@ The headline theorems, all statable at the pins and all stated below:
   parts of bounded size whose cut edges are bounded by `n + K k / 2` for every `k` for which it is
   `(c, k)`-minor-sparse (README 9.2);
 * recursive division, in its weighted vertex and edge forms and its size form for edges
-  (README 10.2(a)–(c)).
+  (README 10.2(a), (b) and the edge form of 10.2(c)).
 
 A roadmap file cannot import another, so the minor relation of LaplacianSpectraAndSpanningTrees
 §11.3, the existence of a minor model with pairwise disjoint connected branch sets joined by an
@@ -254,11 +254,12 @@ weight `w ≥ 0` under which no vertex weighs more than `ε W`, some set of at m
 `(2 + √2) β √(n / ε) + 2 γ / ε` edges leaves only components of weight at most `ε W`. -/
 theorem division_weighted_edge {V E : Type*} (𝒢 : Set (Graph V E))
     (h𝒢 : ∀ G ∈ 𝒢, ∀ X ⊆ V(G), G.induce X ∈ 𝒢) (β γ : ℝ) (hβ : 0 ≤ β) (hγ : 0 ≤ γ)
-    (hsep : ∀ G' ∈ 𝒢, V(G').Finite → ∀ w : V → ℝ, (∀ v, 0 ≤ w v) →
+    (hsep : ∀ G' ∈ 𝒢, V(G').Finite → E(G').Finite → ∀ w : V → ℝ, (∀ v, 0 ≤ w v) →
       (∀ v ∈ V(G'), w v ≤ totalWeight G' w / 2) →
       ∃ F ⊆ E(G'), (F.ncard : ℝ) ≤ β * Real.sqrt V(G').ncard + γ ∧
         ComponentsWeighAtMost G' w F (totalWeight G' w / 2))
-    (G : Graph V E) (hG : G ∈ 𝒢) (hV : V(G).Finite) (ε : ℝ) (hε : 0 < ε) (w : V → ℝ)
+    (G : Graph V E) (hG : G ∈ 𝒢) (hV : V(G).Finite) (hE : E(G).Finite) (ε : ℝ) (hε : 0 < ε)
+    (w : V → ℝ)
     (hw : ∀ v, 0 ≤ w v) (hwε : ∀ v ∈ V(G), w v ≤ ε * totalWeight G w) :
     ∃ F ⊆ E(G), (F.ncard : ℝ) ≤ (2 + Real.sqrt 2) * β * Real.sqrt (V(G).ncard / ε) + 2 * γ / ε ∧
       ComponentsWeighAtMost G w F (ε * totalWeight G w) := by
@@ -272,10 +273,10 @@ vertices. Then every finite member on `n` vertices has a set of at most
 theorem division_size_edge {V E : Type*} (𝒢 : Set (Graph V E))
     (h𝒢 : ∀ G ∈ 𝒢, ∀ X ⊆ V(G), G.induce X ∈ 𝒢) (β γ r : ℝ) (hβ : 0 ≤ β) (hγ : 0 ≤ γ)
     (hr : 0 < r)
-    (hsep : ∀ G' ∈ 𝒢, V(G').Finite → G'.Connected → r < V(G').ncard →
+    (hsep : ∀ G' ∈ 𝒢, V(G').Finite → E(G').Finite → G'.Connected → r < V(G').ncard →
       ∃ F ⊆ E(G'), (F.ncard : ℝ) ≤ β * Real.sqrt V(G').ncard + γ ∧
         ComponentsWeighAtMost G' (fun _ ↦ 1) F (V(G').ncard / 2))
-    (G : Graph V E) (hG : G ∈ 𝒢) (hV : V(G).Finite) :
+    (G : Graph V E) (hG : G ∈ 𝒢) (hV : V(G).Finite) (hE : E(G).Finite) :
     ∃ F ⊆ E(G), (F.ncard : ℝ) ≤ (2 + Real.sqrt 2) * β * V(G).ncard / Real.sqrt r +
         2 * γ * V(G).ncard / r ∧
       ComponentsWeighAtMost G (fun _ ↦ 1) F r := by
