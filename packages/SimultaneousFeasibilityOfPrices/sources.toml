@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousFeasibilityOfPrices"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 9.9 (p. 238); Definition 8.3 (p. 168); Section 9.2 (p. 237) with Definition 9.8 (p. 237), Definition 9.11 (p. 238), conditions Q1-Q7 and H1-H5 (pp. 238-239), the hypotheses on successive tests (p. 240) and the score bound for several demands (p. 241); Section 9.3 (p. 242) with Definitions 9.17 (p. 242) and 9.18 (p. 243), Definitions 9.20 and 9.21 with (9.1) (p. 246), (9.2) and Definition 9.22 (p. 247), Definition 9.23 and the proof of (9.2) (p. 248)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T11:08:02Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal the page positions (checked on pp. 168 and 237-260). Same key as in the ActivationOfProjectedProducts manifest."
+cited_for = ["Scope", "7", "10", "12", "13", "17", "18", "19", "20"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank: Gems (Shape, Catalog, Token, Laws); Inv (Block, Bundle, Scale, Spacing, Palette, Contract, Wallet, Bank, Theorem, Book, Filing, BookReduction, Probe, Atom); Inv/API; Inv/Game; Inv/Quote (Mix, Convex, Expect); Inv/Price; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Inv/Theorem.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Inv/Theorem.lean"
+fetched_at = "2026-12-22T11:08:59Z"
+sha256 = "68bf703affa09914e67ad59004e7b30c95d611507d2042990d981979aff30f88"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by Inv/Theorem.lean; other files read at the same commit. Consulted as text, not built; cited by path and declaration name. Same key as in the ActivationOfProjectedProducts manifest."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
