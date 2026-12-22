@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ExtractionOfGaussianFlagsPartIV"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 13.5 (p. 350); §13.2 (p. 352); §13.2.5 (pp. 361–365): its paragraphs \"Finding a scale with positive mass away from zero\" (p. 361), \"Grading by the scores at one vertex\" (p. 362), \"Overlap forced by the Fano plane\" (pp. 364–365), \"Retaining a positive second moment on the interval\" (p. 365); Definition 13.11 (p. 361); Definition 13.13 (p. 365)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T17:44:28Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["Scope", "4", "7", "10", "11", "14", "16", "18", "20"]
+version_note = "openai/math commit 25d68c0, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 352, 361-365 checked). Cited by number, paragraph title and page; comparison only."
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/XTR: Grade/Pay (§1); Reef/{Surf, Ex, Drop} (§2); Reef/Ramp (§3); Reef/{Contest, Winner} (§4); Reef/{Zoom, Wake} (§5); Reef/{Route, Grid, Drag} (§6); Reef/Bundle (§7); Reef/Brake (§8); Reef/{Float, Center} (§9); Reef/Drop (§10); Reef/Two (§11); Reef/{Shoal, Mark, Overlap} (§12); Reef/{Trio, Beam} (§13); Reef/{Span, Chime} (§14); Reef/{Side, Splice, Roll} (§15); Reef/Pivot (§16); Reef/{Cool, Dock} (§17); Reef/{Reset, Locate} (§18); Reef/Produce (§19); Fields (§20); each section names its declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Fields.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Fields.lean"
+fetched_at = "2026-12-22T17:44:56Z"
+sha256 = "8a91c797a0d1b0d5752ee21619dc1914d275e61ec67ed9d9a04ab9a233d2a503"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed; read as text, nothing built. Keyed by XTR/Fields.lean; the other files read at the same commit. Cite by file and declaration name, not line."
