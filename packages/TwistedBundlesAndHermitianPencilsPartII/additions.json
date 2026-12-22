@@ -1,0 +1,32 @@
+{
+  "additions": [
+    {
+      "slug": "avb-spectral-covers",
+      "supplier": "AlgebraicVectorBundles",
+      "layer": "Layer 4: linear schemes and relative Spec",
+      "id": "4.3",
+      "title": "Spectral covers, characteristic polynomials and a local isomorphism criterion"
+    },
+    {
+      "slug": "ssf-blowup-embedding",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 4: deformations, formal schemes, models and alterations",
+      "id": "4.26",
+      "title": "The embedding of a blow-up by generators of its centre"
+    },
+    {
+      "slug": "ssf-ample-divisor-connected",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 4: deformations, formal schemes, models and alterations",
+      "id": "4.27",
+      "title": "Connectedness of zero schemes of regular sections of ample line bundles"
+    },
+    {
+      "slug": "amag-very-ample-composites",
+      "supplier": "AlgebraicModuliForArithmeticGeometry",
+      "layer": "Layer 1: projective parameter spaces",
+      "id": "1.10",
+      "title": "Powers and composites of relatively very ample line bundles"
+    }
+  ]
+}
