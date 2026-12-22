@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-JacobianChallenge~11",
+  "head": "56573881508a8f9eac77a08054cd9d39dfe6ac5a",
+  "pr": 8015,
+  "folder": "JacobianChallenge",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 6,
+  "format_notes": 1,
+  "notes": "review of the change against main: 52 changed lines since d6212b7. The supplier addition E.8 was checked: its statement, route (Bertini, Serre vanishing and duality, Koszul step, kernel and tangent argument), Checks and placement, with computed instances (g = 1, E1 x E2, a non-ample negative control, supersingular K(L), the g = 3 Koszul step). Its citations were checked: SchemeAndStackFoundations sections 2.6, 2.20 and 4.13 on main, OAI26TCD Proposition 13.2 p. 62 against the text, and Milne Abelian Varieties III Theorem 10.1. Seeded sample: the D.8 locators (Kleiman Ex. 4.4, 6.21, Answer 6.21, Thm 5.11; Milne AV III Rem. 1.4(b), Prop. 2.1) verified; C.2 is untouched and uncertified. Automatic checks: dependency check 0 problems; section check 0 findings; gate clean apart from this pull request's own new folder; lake env lean exit 0 with 14 sorry warnings. R01: E.8 uses E.6's Picard pullback without citing or needing it.",
+  "text": "39526701babf412b",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C04: the classification belongs in a new file under `goals/fingerprint-changes/`, outside the files this round may edit.",
+    "where": "a goals/fingerprint-changes/ record file in this pull request",
+    "raised": "PRREVIEW-JacobianChallenge~11"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C05: the clash is in `TauCetiRoadmap/SchemeAndStackFoundations/README.md`, outside this folder.",
+    "where": "SchemeAndStackFoundations README, §2.26 renumbered by the second pull request to merge",
+    "raised": "PRREVIEW-JacobianChallenge~11"
+   }
+  ]
+ }
+}
