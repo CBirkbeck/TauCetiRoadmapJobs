@@ -25,8 +25,7 @@ Stated here, for a reading `φ` that is dyadic or modulo an integer `m ≥ 2`:
 * clipping (README 4.4, `clip_expands`), with its dyadic form for real factors (README 4.3,
   `clip_dyadic`);
 * the plan at large scales (README 12.1, `plan_eventually`), the threshold that the compression
-  input consumes;
-* environment sockets (README 0.1, `realises_envSocket_iff`).
+  input consumes.
 
 The objects of NoPatchRuleByDiagonalization (readings, nearness, scales, port maps, flows, disks,
 open lifts, panels, cuts, local rules, partition functions, pieces, the patch rule, sockets,
@@ -625,22 +624,6 @@ def CompressionProperty (φ : Reading) : Prop :=
   ∀ p z t : ℕ, 100 ≤ t → ∃ T₀ : ℕ, ∀ s : Scale, T₀ ≤ s.T →
     ∀ (A : Type) (b : A → ℕ) (S : ∀ a, Slab (b a)), (∀ a, 1 ≤ b a) →
       (∀ a, (S a).Within (s.B p) (s.B t)) → HasCompression φ s z t S
-
-/-! ## Layer 0: Environment sockets -/
-
-/-- **Environment sockets** (README 0.1). The socket of an environment at the port `i` is the pair
-`((centre, i), (label, port) recorded at i)`. -/
-def envSocket {Λ : Type*} (E : Λ × (Fin 4 → Λ × Fin 4)) (i : Fin 4) :
-    (Λ × Fin 4) × (Λ × Fin 4) :=
-  ((E.1, i), E.2 i)
-
-/-- **Environment sockets** (README 0.1). A port map on a finite set realises the sockets of a
-family of environments over any alphabet exactly when each environment is the environment of the
-labelling by their centres. -/
-theorem realises_envSocket_iff {Λ V : Type*} [Fintype V] (G : PortMap V)
-    (E : V → Λ × (Fin 4 → Λ × Fin 4)) :
-    G.Realises envSocket E ↔ ∀ v, E v = G.env (fun u => (E u).1) v := by
-  sorry
 
 /-! ## Layer 1: Invariants and accounting -/
 

@@ -1,6 +1,6 @@
 # Roadmap: no patch rule by diagonalization, part VIII: one compression round and the schedule
 
-**Summary.** The end goals this roadmap serves are, given named inputs, the two statements that the planned roadmap DivisorClassesOnSurfacesOverFiniteFields is to make (for smooth projective schemes of dimension at most 2 over finite fields, the classes of line bundles span the Frobenius-fixed part of ℓ-adic H²(1); for abelian varieties over global function fields, Ш is finite and the rank and leading-coefficient formula holds) and the statements on zeros, rank and Ш of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. They are reached through the failure of the patch rule proved by the diagonal argument of NoPatchRuleByDiagonalization, modulo a prime through PlanarPricesInPositiveCharacteristic and dyadically through ArithmeticTensorProductFormula; this eighth part proves the compression input of that argument: given four classes on maps and certificates, the patch rule implies the compression property, in every reading.
+**Summary.** The end goals this roadmap serves are, given named inputs, the two statements of DivisorClassesOnSurfacesOverFiniteFields (for smooth projective schemes of dimension at most 2 over finite fields, the classes of line bundles span the Frobenius-fixed part of ℓ-adic H²(1); for abelian varieties over global function fields, Ш is finite and the rank and leading-coefficient formula holds) and the statements on zeros, rank and Ш of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. They are reached through the failure of the patch rule proved by the diagonal argument of NoPatchRuleByDiagonalization, modulo a prime through PlanarPricesInPositiveCharacteristic and dyadically through ArithmeticTensorProductFormula; this eighth part proves the compression input of that argument: given four classes on maps and certificates, the patch rule implies the compression property, in every reading.
 
 A slab is a panel with b ≥ 1 terminals and a local rule at each vertex; a compression replaces a family of slabs by kits of records with sockets, charged in one cost gate, whose bundle values reproduce every product of slab values up to a tiny error. The proof runs T rounds. A round resets each kit into a cut deck of certified tiles cut into small parts, replaces every part by a short list of alternatives, given by the patch rule or by cooling, and extends the gate by four coordinates that implement a clipping filter; it costs an error err(2N) and divides a volume by a = 2^(p+1). The headline theorems, for a reading φ (dyadic, or modulo an integer m ≥ 2):
 
@@ -11,7 +11,7 @@ A slab is a panel with b ≥ 1 terminals and a local rule at each vertex; a comp
 
 NoPatchRuleByDiagonalization supplies the readings, nearness, scales, panels, cuts, local rules and the patch rule, kits, decks, bundle values and compressions, and names the classes and the input proved here; the planned NoPatchRuleByDiagonalizationPartVII supplies the calculus of records with sockets: projections, refinements, cut decks, descriptors, exhibits, catalogs and their outputs; PlanarPricesInPositiveCharacteristic supplies environments, panel certificates and separator schemes; NoPatchRuleByDiagonalizationPartII supplies windows and substitution.
 
-Below, Layer 0 holds environment sockets; Layers 1–3 the invariants of kits and cut decks, the reset and slabs as kits; Layers 4 and 5 clipping and the extended gate; Layers 6–9 one round: alternatives and catalogs, their outputs, the joint estimates and the round on a bundle; Layers 10–13 the schedule, stages, the plan at large scales and the compression input.
+Below, Layer 0 holds environment sockets; Layers 1–3 the invariants of kits and cut decks, the reset and slabs as kits; Layers 4 and 5 clipping and the extended gate; Layers 6–9 one round: alternatives and catalogs, their outputs, the joint estimates and the round on a bundle; Layers 10–13 the schedule, stages, the plan at large scales and the compression input. The plan at large scales is the threshold of the compression input: for a = 2^(p+1), if the expansion clause of the patch rule holds at all large widths, then for all z, t and σ the eleven conditions of the plan hold at every scale with T large.
 
 ## Conventions
 
@@ -22,9 +22,9 @@ Below, Layer 0 holds environment sockets; Layers 1–3 the invariants of kits an
 - **Kits and decks.** Local rules, smallness at a width and partition functions are those of NoPatchRuleByDiagonalization §3.2; sockets, realisation, kits with heat on b ≥ 1 terminals over a set Δ of coordinates, decks and full kits those of its §3.3; configurations at x ∈ {0, 1}^b, costs, weights, cost gates (slopes g, limits l, a coordinate τ), acceptance, the exponent ex_Γ(j, c) = j + c(τ), the coefficient κ_Γ(j, c) (ω_φ(ex_Γ(j, c)) when Γ accepts (j, c), and 0 otherwise), bundle values BV_Γ, slabs within size n′ and width w, compressions and the compression property CP_φ those of its §3.4. The patch rule PR_φ is that of its §3.2. Lean: `LocalRule`, with `LocalRule.Small`, `PortMap.partitionFunction`, `Piece`, with `Piece.value`, and `PatchRule`; `sockets`, `Balanced` and `PortMap.Realises`; the assembly condition and configurations as `Assembles` and `IsConfiguration`; kits with heat as `Kit`, with `Kit.Assembles`, `Kit.IsConfig`, `Kit.cost` and `Kit.weightOf`; decks as `Deck`, with `Deck.Assembles`, `Deck.IsStructConfig` and the full kit `Deck.fullKit`; `CostGate`, with `CostGate.Accepts` and the coefficient `CostGate.coeff`; `bundleValue`; `Slab`, with `Slab.value` and `Slab.Within`; `HasCompression` and `CompressionProperty`.
 - **The calculus of records.** Masses, terminal records, projections, refinements, the four-port recoding, trimming, the aggregate weight of a structural configuration of a deck, cut decks, descriptors with their windows, ports, sizes and values, exhibits and their boundaries, alternatives, catalogs, the expanded deck and the bijection of choices are those of the planned NoPatchRuleByDiagonalizationPartVII §§1.1, 2.1, 2.2, 2.4, 3.1–3.3, 4.1–4.3, 7.1, 8.1, 8.2, 9.1–9.3, 11.1–11.4, 12.1–12.3, 13.1 and 13.2. The names here and there: mass_q(m) is μ_q(m) there; terms(m) is the number of terminal records of m; weight(c), for a structural configuration c of a deck, is its aggregate weight w_L(c); k(d) is the number of ports k_d of a descriptor d; the *output* of a catalog is its expanded deck; back(u) is u↓; expand(j) is the expansion of a choice j; boundary data at width l are the boundaries of width l. Windows with ports and substitution are those of NoPatchRuleByDiagonalizationPartII §3.3. Lean: refinements as `Kit.Refines` and cut decks as `CutDeck`.
 - **Notation.** #X is the number of elements of X; [P] is 1 if P holds and 0 otherwise; r ∸ s is truncated subtraction; logarithms are to base 2. In Layers 1–3 the numbers K, w, Z, A, σ and the rate ρ are arbitrary natural numbers; from Layer 5 on, parameters (a, K, M) are fixed (5.1) with ρ = 12a and q = 4a(K + 1); from Layer 10 on, a scale is fixed and N, B(i) and D are those of the scale.
-- **Numbering.** Layer N holds what the later parts of this roadmap cite as §N, and its section N.m the clause cited as §N(x), x being the m-th letter: §2(b)(i) is 2.2(i), §6(b) is 6.2, §9(d) is 9.4. Section 2.3 has no letter, and Layers 12 and 13 have no letters (§12 is 12.1, §13 is 13.1). Layer 0 and 13.2 are added to the cited sections.
+- **Numbering.** The planned NoPatchRuleByDiagonalizationPartIX and NoPatchRuleByDiagonalizationPartX cite this part by paragraph and lettered clause. In such a citation, §N means Layer N and §N(x) its section N.m, x being the m-th letter: §2(b)(i) is 2.2(i), §6(b) is 6.2, §9(d) is 9.4. Section 2.3 has no letter, and Layers 12 and 13 have no letters (§12 is 12.1, §13 is 13.1). Layer 0 and 13.2 have no lettered form.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, and D is its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. It is machine-written and unrefereed, read as text and cited by file and declaration; a Locator line names the declarations that prove the statement of its section there, one declaration for both readings. "Route detail: in full" says that the route written in the section is complete from Mathlib, the cited roadmaps and earlier sections.
-- **Formal statements.** `Suggested.lean` states, against the pinned Mathlib, in the namespace of this roadmap and with the reading as a parameter, the compression input 13.1 and its form 13.2 for every t, the reset 2.3, clipping 4.4 with its dyadic form 4.3 for real factors, the plan at large scales 12.1 (the threshold that 13.1 consumes) and environment sockets 0.1, each section naming its declaration in a sentence "Lean: …". One round on a bundle (9.3 and 9.4) is not stated there: its statement needs catalogs correct for a gate and their outputs, that is descriptors with layouts chosen by choice, windows and substitution (NoPatchRuleByDiagonalizationPartII §3.3), alternatives and the expanded deck of a catalog with its zipper sockets (NoPatchRuleByDiagonalizationPartVII Layers 9 and 12), the catalog construction of that roadmap rather than a few simple definitions. The integer-arithmetic lemmas 4.2, 5.4 and 8.2, the API, the Checks and the other targets are stated in this README only. A roadmap file imports no other, so the objects of the cited roadmaps that these statements use are restated there as simple definitions, named in the bullets above; a kit there carries a heat at every record, which a compression forgets, and the assembly condition is the separate predicate `Kit.Assembles` (`Deck.Assembles` for a deck), so that the full kit of a deck is a definition. No datum is left as `sorry`.
+- **Formal statements.** `Suggested.lean` states, against the pinned Mathlib, in the namespace of this roadmap and with the reading as a parameter, the compression input 13.1 and its form 13.2 for every t, the reset 2.3, clipping 4.4 with its dyadic form 4.3 for real factors, and the plan at large scales 12.1 (the threshold that 13.1 consumes), each section naming its declaration in a sentence "Lean: …". One round on a bundle (9.3 and 9.4) is not stated there: its statement needs catalogs correct for a gate and their outputs, that is descriptors with layouts chosen by choice, windows and substitution (NoPatchRuleByDiagonalizationPartII §3.3), alternatives and the expanded deck of a catalog with its zipper sockets (NoPatchRuleByDiagonalizationPartVII Layers 9 and 12), the catalog construction of that roadmap rather than a few simple definitions. The integer-arithmetic lemmas 4.2, 5.4 and 8.2, the API, the Checks and the other targets are stated in this README only. A roadmap file imports no other, so the objects of the cited roadmaps that these statements use are restated there as simple definitions, named in the bullets above; a kit there carries a heat at every record, which a compression forgets, and the assembly condition is the separate predicate `Kit.Assembles` (`Deck.Assembles` for a deck), so that the full kit of a deck is a definition. No datum is left as `sorry`.
 
 ## Layer 0: Environment sockets
 
@@ -38,7 +38,7 @@ Prove: let G be a port map on a finite set V and E_v (v ∈ V) environments over
 
 This statement belongs in NoPatchRuleByDiagonalization, Layer 3 (values in a reading), beside the realisation of sockets of its §3.3, read on the environments of PlanarPricesInPositiveCharacteristic §2.2; it is stated here for every alphabet.
 
-Locator: OAI26lib, D/GrammarSocket.lean (Env.sock, Map.match_env, Map.match_env_of). Lean: `envSocket` and `realises_envSocket_iff`.
+Locator: OAI26lib, D/GrammarSocket.lean (Env.sock, Map.match_env, Map.match_env_of).
 
 *Needs:* NoPatchRuleByDiagonalization §3.3; PlanarPricesInPositiveCharacteristic §2.2.
 
@@ -88,7 +88,7 @@ Let K, w, Z, A ∈ ℕ and ρ ∈ ℕ. Define: a cut deck 𝒟 with rate ρ and 
 
 API:
 
-- The width 2w at heat 0 is the width at which 6.3 applies the patch rule to a part; the width (K + 1)·2w is at most bits(w) (5.1), the common width of the alternatives.
+- Every rule of a ready deck is small at width 1000(K + 1)·2w, as (K + 1)·2w ≤ 1000(K + 1)·2w; when K is the cap of parameters (5.1), this width is bits(w), the width of the bounded alternatives of 6.1. The width 2w at heat 0 is the one at which 6.3 applies the patch rule to a part.
 
 Locator: OAI26lib, D/GrammarReset.lean (Ready). Lean: `CutDeck.Ready`.
 
@@ -144,7 +144,7 @@ Prove, for tuples as in 1.4:
 
 - (i) A kit well at (K, w, Z, A) has at most 2^((K+1)w) records.
 - (ii) For q ≥ 1, Σ_i #c_i ≤ volume_q(c).
-- (iii) Projections π_i from the unweighted kit of U_i to that of U′_i (NoPatchRuleByDiagonalizationPartVII §2.1), for kits with heat U_i and U′_i, keep volume and bill: the tuple of the images of the c_i has the volume_q and the bill of c. So if (U′_i) is budgeted at some data, (U_i) is budgeted at the same data.
+- (iii) Projections π_i from the unweighted kit of U_i to that of U′_i (NoPatchRuleByDiagonalizationPartVII §2.1), for kits with heat or decks U_i and U′_i, keep volume and bill: the tuple of the images of the c_i has the volume_q and the bill of c. So if (U′_i) is budgeted at some data, (U_i) is budgeted at the same data.
 - (iv) If the full kits of decks 𝒟_i are budgeted at (Γ, x, j, q, N, P), every tuple c of structural configurations at x with Γ accepting (j, bill(c)) and Π_i weight(c_i) ≠ 0 has volume_q(c) ≤ N.
 - (v) *Count.* Let the 𝒟_i be cut decks with rate ρ and cap K ≥ 1, ready at (w, Z, A), with q, w ≥ 1 and Σ_i b_i ≤ N. Then every set of tuples of structural configurations at fixed bits x, each of volume_q at most N, has at most 2^(2wN) elements.
 - (vi) *Trim.* If U is well at (K, w, Z, A), (K + 1)w + 3 ≤ W′ and Z ≤ 2^h, its trimmed kit (NoPatchRuleByDiagonalizationPartVII §3.3) has at most 2^(W′) records, a finite set of at most 2^(W′) keys and charges of absolute value at most 2^h. At W′ = B(t + 100) and h = B(1) these are the size conditions of a compression (NoPatchRuleByDiagonalization §3.4).
@@ -197,6 +197,10 @@ Locator: OAI26lib, D/GrammarReset.lean (Reset, Reset.profile, Reset.Label, Reset
 Route: the recoding of NoPatchRuleByDiagonalizationPartVII §3.2(c) gives numbers below 16·#records, and below 8·#{records of heat 0} at the records of heat 0. By 1.5(i), 16·#records ≤ 2^((K+1)w + 4) ≤ 2^((K+1)·2w), as (K + 1)w ≥ 4; by 1.1 at h = 0, 8·#{records of heat 0} ≤ 2^(w+3) ≤ 2^(2w), as w ≥ 3.
 
 Route detail: in full.
+
+**Checks.**
+
+- *The message bounds.* The step 2^((K+1)w + 4) ≤ 2^((K+1)·2w) asks (K + 1)w ≥ 4, which w ≥ 4 gives: at K = 1 and w = 1 a kit well at (1, 1, Z, A) may have 2^((K+1)w) = 4 records, all of heat 1, and the recoding bound 16·4 = 2^6 exceeds 2^((K+1)·2w) = 2^4, while at K = 0 and w = 4 the step is the equality 2^8 = 2^8. At heat 0 the step 2^(w+3) ≤ 2^(2w) holds from w = 3 on, with equality at w = 3.
 
 ### 2.2 Tiles certify panels and cuts
 
@@ -457,7 +461,7 @@ The constants at (a, K, M) = (2, 1, 0); the initial gate; the sign of the slope 
 
 ## Layer 6: Alternatives and the catalog of a round
 
-This layer gives every descriptor of a ready cut deck a short list of alternatives, bounded in size, heat, width and mass: the descriptor cooled by one degree when it touches a terminal or is hot, and the pieces of the patch rule otherwise, with heat deposited at the extremes of the exponent window. Parameters (a, K, M) are fixed (5.1), and 𝒟 is a cut deck with rate ρ = 12a and cap K, ready at (w, Z, A).
+This layer bounds the alternatives of a round: when the expansion clause of the patch rule holds at the patch width, every descriptor of a ready cut deck gets at most 2^(4w) alternatives whose values expand its value, each bounded in exponent, size, heat, width and mass. A descriptor with a terminal record or a record of positive heat keeps its window and every positive heat drops by one; a descriptor with neither is replaced by the pieces that the clause gives for its window, a piece whose exponent e has low_w(e) = 1 or high_w(e) = 1 (5.1) taking the heat K and every other piece the heat 0. Parameters (a, K, M) are fixed (5.1), and 𝒟 is a cut deck with rate ρ = 12a and cap K, ready at (w, Z, A).
 
 ### 6.1 Allowances and bounded alternatives
 
@@ -469,7 +473,7 @@ API:
 
 Locator: OAI26lib, D/GrammarExpand.lean (allowance, AltBounds, wide).
 
-*Needs:* 1.2, 5.1; NoPatchRuleByDiagonalizationPartVII 9.2; NoPatchRuleByDiagonalizationPartVII 12.1.
+*Needs:* 1.2, 5.1; NoPatchRuleByDiagonalization §3.2; NoPatchRuleByDiagonalizationPartVII 9.2; NoPatchRuleByDiagonalizationPartVII 12.1.
 
 Route detail: definitions; the API is the monotonicity of smallness in the width (NoPatchRuleByDiagonalization §3.2).
 
@@ -527,7 +531,7 @@ The window of the exponent of the pieces modulo m; the cooled mass bound on 1,02
 
 ### Dependencies
 
-6.1 uses 1.2, 5.1, NoPatchRuleByDiagonalizationPartVII 9.2 and NoPatchRuleByDiagonalizationPartVII 12.1. 6.2 uses NoPatchRuleByDiagonalization §1.1 and NoPatchRuleByDiagonalization §3.2. 6.3 uses 1.2, 5.1, 6.1, 6.2, NoPatchRuleByDiagonalization §1.1, NoPatchRuleByDiagonalization §3.2, NoPatchRuleByDiagonalizationPartII §3.3, NoPatchRuleByDiagonalizationPartVII 8.1, NoPatchRuleByDiagonalizationPartVII 9.2, NoPatchRuleByDiagonalizationPartVII 9.3, NoPatchRuleByDiagonalizationPartVII 11.4 and NoPatchRuleByDiagonalizationPartVII 12.1. 6.4 uses 5.3, 6.1, 6.2, 6.3 and NoPatchRuleByDiagonalizationPartVII 12.1.
+6.1 uses 1.2, 5.1, NoPatchRuleByDiagonalization §3.2, NoPatchRuleByDiagonalizationPartVII 9.2 and NoPatchRuleByDiagonalizationPartVII 12.1. 6.2 uses NoPatchRuleByDiagonalization §1.1 and NoPatchRuleByDiagonalization §3.2. 6.3 uses 1.2, 5.1, 6.1, 6.2, NoPatchRuleByDiagonalization §1.1, NoPatchRuleByDiagonalization §3.2, NoPatchRuleByDiagonalizationPartII §3.3, NoPatchRuleByDiagonalizationPartVII 8.1, NoPatchRuleByDiagonalizationPartVII 9.2, NoPatchRuleByDiagonalizationPartVII 9.3, NoPatchRuleByDiagonalizationPartVII 11.4 and NoPatchRuleByDiagonalizationPartVII 12.1. 6.4 uses 5.3, 6.1, 6.2, 6.3 and NoPatchRuleByDiagonalizationPartVII 12.1.
 
 ## Layer 7: The output of a correct catalog
 
@@ -857,7 +861,7 @@ Prove: let parameters (a, K, M) with a = 2^(p+1) be given, and suppose that E(K,
 
 Locator: OAI26lib, D/GrammarStep.lean (large, large_T, large_B, Cost, Cost.const, Cost.B, Cost.add, Cost.mul, Cost.pow, Cost.powT, Cost.below, Cost.close, dim_bound, width_end, width_slack, initial_slack, area_cost, cap_cost, label_slack, depth_slack, Params.plan). Lean: `plan_eventually`.
 
-*Needs:* 1.3, 5.1, 6.2, 10.1; NoPatchRuleByDiagonalization §1.3; Mathlib `Filter.atTop`; Mathlib `Filter.comap`.
+*Needs:* 1.3, 5.1, 6.2, 10.1; NoPatchRuleByDiagonalization §1.3; PlanarPricesInPositiveCharacteristic §2.2; Mathlib `Filter.atTop`; Mathlib `Filter.comap`.
 
 Route: say that a quantity x, a natural number at each scale, has *degree* d when x ≤ 2^(T^d) at every scale with T large. Constants have degree 1 (x ≤ T ≤ 2^T for T large); B(i) has degree 2 (iT ≤ T²); sums and products of quantities of degrees d and e have degree d + e + 1; a power by a constant or by T raises the degree by 1, and a power by an exponent at most T^e for T large raises it by e. At every scale T^d < B(1) for d ≤ 1000, since T^f < 2^T with f ≥ 10^5000 (NoPatchRuleByDiagonalization §1.3); so a quantity of degree at most 1000 is at most 2^(B(1)) for T large. The conditions: (1) holds; (2) and (4) once T ≥ 4aK and T ≥ 12K, as T ≤ B(1) ≤ B(t + 1); (3) once T ≥ p, as pT + 1 ≤ T² + 1 ≤ B(1) and pT + B(t) ≤ (pT + 1)·B(t); (5) once K·q^K + γ + 2(η + M) ≤ B(1), the left side of (5) being then at most B(1)·B(t + 13) = B(t + 14); (10) likewise once K + 4 ≤ B(1); (6): the quantity 4λ·B(t + 13)·a^T·B(z)·B(1) has degree 15, hence is at most 2^(B(1)) ≤ N; (7): overhead(K, σ, area(T), cap(T), dim(T)) has degree 101, with area(T) and cap(T) of degree 5 and dim(T) ≤ T² once T ≥ 5, and B(1) ≤ B(t + 1); (8) once B(1) ≥ W₀, the threshold of E, since then 2W ≥ W ≥ B(t + 1) ≥ W₀; (9): 1 + 4T ≤ T² < B(1) once T ≥ 5; (11): cap(T) has degree 5. Take T₀ beyond all these thresholds.
 
@@ -874,7 +878,7 @@ The degree count; the separator constant at p = 0.
 
 ### Dependencies
 
-12.1 uses 1.3, 5.1, 6.2, 10.1, NoPatchRuleByDiagonalization §1.3 and Mathlib.
+12.1 uses 1.3, 5.1, 6.2, 10.1, NoPatchRuleByDiagonalization §1.3, PlanarPricesInPositiveCharacteristic §2.2 (the separator constant of its Check) and Mathlib.
 
 ## Layer 13: The patch rule implies compression
 
@@ -897,7 +901,7 @@ Comparison. ArithmeticTensorPricesPartII §8.1(c), in the dyadic reading, and Pl
 **Checks.**
 
 - *Where the readings enter.* The same statement serves both readings; the reading enters only through ω_φ, expansions and nearness (NoPatchRuleByDiagonalization §§1.1 and 1.2), and the routes split by it only in 4.4 and in 6.3(i); every other route above is read once for both readings.
-- *Where the classes enter.* (PC) in Layer 2 (2.1–2.3) and 11.3; (OL) through the existence of exhibits, in 7.1, 7.4 and 9.2–9.4; (SR) through the bound on the ports of exhibits, in 9.1–9.4; (CS) in 13.1 only, through the separator schemes it gives for every A.
+- *Where the classes enter.* The sections that take a class as a hypothesis are these and no others: (PC) in Layer 2 (2.1–2.3), 11.3 and 11.5; (OL), through the existence of exhibits, in 7.1, 7.4, 9.2–9.4, 11.3 and 11.5; (SR), through the bound on the ports of exhibits, in 9.1–9.4, 11.3 and 11.5; (CS), through the separator schemes it gives for every A, in 13.1 and 13.2, which take all four.
 
 ### 13.2 Compression for every t
 
@@ -955,7 +959,7 @@ Stated by other roadmaps and not restated here:
 - ArithmeticTensorPricesPartII §8.1: its input (c), a comparison only.
 - The bound on partition functions used in 7.5 is a route step (at most 2^(W·n) choices of states, each a product of weights in {−1, 0, 1}), not a statement.
 
-Not in this part: the routes of the statements of NoPatchRuleByDiagonalizationPartVII; the routes of the classes (NoPatchRuleByDiagonalizationPartII §§3.2 and 4.3 for (OL) and (SR), the planned NoPatchRuleByDiagonalizationPartIII §§2.4, 3.4 and 7.4 for (NS), (PC) and (CS)); the use of the compression property in the two phases and the final assembly (the planned NoPatchRuleByDiagonalizationPartIX and NoPatchRuleByDiagonalizationPartX). No statement here is unconditional in the classes, and no explicit value of T₀ is stated.
+Not in this part: the routes of the statements of NoPatchRuleByDiagonalizationPartVII; the routes of the classes (NoPatchRuleByDiagonalizationPartII §§3.2 and 4.3 for (OL) and (SR), the planned NoPatchRuleByDiagonalizationPartIII §§2.4, 3.4 and 7.4 for (NS), (PC) and (CS)); the use of the compression property in the two phases and the final assembly (the planned NoPatchRuleByDiagonalizationPartIX and NoPatchRuleByDiagonalizationPartX). No statement here discharges a class: 13.1, 13.2 and the sections that say "given (PC)", "given (OL)" or "given (SR)" (Layer 2 says it in its setting) take the classes as hypotheses. No explicit value of T₀ is stated.
 
 ## Exact supplier contracts
 
@@ -977,7 +981,7 @@ Not in this part: the routes of the statements of NoPatchRuleByDiagonalizationPa
 - §1.2: nearness and its calculus (b)(i)–(iv) (4.3, 8.1, 9.4, 11.3).
 - §1.3: scales, B(i), N and D, and T^f < 2^T with f ≥ 10^5000 (Layers 10–12).
 - §2.1 and the opening of its Layer 2: port maps and panels with b terminals (3.1, 11.5); §2.3: cuts of shrink a and block size K (2.2).
-- §3.2: local rules, smallness, partition functions, pieces and PR_φ (2.1, 3.1, 6.2, 6.3, 7.5, 13.1).
+- §3.2: local rules, smallness, partition functions, pieces and PR_φ (1.2, 2.1, 3.1, 6.1, 6.2, 6.3, 7.5, 13.1, 13.2).
 - §3.3: sockets, realisation with (a)(ii), kits with heat and decks (0.1, Layers 1–3).
 - §3.4: configurations, costs, weights, cost gates, κ_φ, bundle values, slabs, compressions with their size conditions, and CP_φ (Layers 1, 3, 5, 11 and 13).
 - §4.1: the classes (PC), (OL), (SR) and (CS) as named hypotheses (Layers 2, 7, 9, 11 and 13); §4.3: the named input (I2_φ), whose route is 13.1.
