@@ -1065,9 +1065,23 @@ and `η ↦ A_η` is a homomorphism `H₁(L ∖ T, ∂L ∖ T; ℤ) → k^×`.
   (§6.2) form a skew-symmetric integer matrix, an exchange matrix in the sense of ClusterAlgebras
   §1.1 with symmetrizer `(1, …, 1)`. For the two curves meeting once on a once-punctured torus
   (§6.2) it is `±[[0, 1], [−1, 0]]`, the exchange matrix of the quiver with one arrow, of cluster
-  type `A₂`; for pairwise disjoint curves it would be `0`. That the merodromies along the dual
-  cycles `η_j` are the cluster `A`-coordinates of a seed in the sense of ClusterAlgebras §1.2 is a
-  cited theorem (CG24 §1; CW §4.6).
+  type `A₂`; for pairwise disjoint curves it would be `0`. This makes the matrix a possible exchange
+  matrix; it does not make the merodromies a seed. A merodromy is one value in `k^×` for one framed
+  local system: over `𝔽₂`, where `k^× = {1}`, the trivial local system has `A_η = 1` for every `η`,
+  a value on which the nonzero polynomial `X − 1` vanishes, whereas the cluster variables of a seed
+  (ClusterAlgebras §1.2) are algebraically independent.
+- The cluster comparison is a cited theorem for particular fillings and systems, about merodromies
+  as functions of the framed local system. For a complete grid plabic graph `G`, its Legendrian link
+  `Λ(G)` and a set `T` of marked points meeting every component, there are a canonical filling
+  `L(G)` and a canonical compressing system `S` such that, for every completion of `S` to a basis `B`
+  of `H₁(L(G), T)`, the merodromies along the dual basis, as functions on the open toric chart
+  `(ℂ^×)^{b₁(L(G), T)}` that `L(G)` defines in the moduli of decorated microlocal rank-one sheaves
+  with singular support in `Λ(G)`, extend to regular functions and form the initial seed of a
+  cluster `A`-structure with the intersection quiver of `B`: the duals of the curves of `S` are the
+  mutable variables, the other dual cycles give the frozen ones (CW Theorem 1.1, printed pp. 3–4).
+  For an arbitrary filling, compressing system and field nothing of the kind is asserted: CG24 §1
+  singles out, as a condition, the pairs of a filling and a compressing system
+  whose merodromies are cluster coordinates.
 
 *Needs:* §§6.1–6.2; SmoothBundlesConnections §B5.2; AlgebraicTopology §§2.1, 2.6, 6.4;
 ClusterAlgebras §§1.1–1.2.
@@ -1605,10 +1619,27 @@ isometries of the Sobolev norm that defines the balls (LM18 §3.5). Let `φ^µ_�
 `ẋ(t) = −(l + p^µ_λ c)(x(t))` (Man03 §1, printed p. 891, and §6). Since `l`, `c` and the projection
 `p^µ_λ` commute with the circle and `u^µ_λ` is invariant, the field is circle-equivariant, and so is
 its flow, as §10.1 requires. It has the isolated invariant set `S^µ_λ = Inv(V^µ_λ ∩ B(2R))`, and
-`I^µ_λ = I_{S¹}(φ^µ_λ, S^µ_λ)` (Man03 §§3–4, 6; LM18 §§3.4–3.5). With
-`n(Y, s, g) = ind_ℂ(D⁺) − (c₁(s_X)² − σ(X))/8 ∈ (1/8|H₁(Y; ℤ)|) ℤ`, computed on a Spinᶜ
-four-manifold `(X, s_X)` bounded by `(Y, s)` and expressible through eta invariants of `Y` (Man03
-§6), the **Seiberg–Witten Floer homotopy type** is `SWF(Y, s) = (Σ^{−V^0_λ} I^µ_λ, 0, n(Y, s, g))`
+`I^µ_λ = I_{S¹}(φ^µ_λ, S^µ_λ)` (Man03 §§3–4, 6; LM18 §§3.4–3.5).
+
+The correction term is
+`n(Y, s, g) = ind_ℂ(D⁺) − (c₁(s_X)² − σ(X))/8 ∈ (1/8|H₁(Y; ℤ)|) ℤ`. Its inputs are a compact
+oriented Riemannian four-manifold `X` with oriented boundary `Y`, whose metric is the product
+`dt² + g` on a collar `[0, 1] × Y` with `∂X = {1} × Y`, so that `∂_t` is the outward normal; a
+Spinᶜ structure `s_X` on `X` restricting to `s` (FourManifolds §4.1); and a unitary connection `Â`
+on `det s_X` equal on the collar to the pullback of `B₀^t`. Here `c₁(s_X)²` is the rational square,
+defined because `H²_c(X; ℚ) → H²(X; ℚ)` is an isomorphism when `H¹(Y; ℚ) = H²(Y; ℚ) = 0`, and
+`ind_ℂ(D⁺)` is the index of the chiral Dirac operator `D⁺_Â` of the Spinᶜ connection built from the
+Levi-Civita connection and `Â` (SpinGeometry §§3.3, 6.1), from positive to negative spinors, on the
+**spectral domain**: the positive spinors `φ̂` of class `L²₁` whose restriction to `Y`, a section of
+the spinor bundle of `s`, has no component along the eigenvectors of `D_{B₀}` with eigenvalue
+`≤ 0`, the kernel of `D_{B₀}` included. In the notation above this is `p^0_{−∞}(φ̂|_Y) = 0`; it is
+the Atiyah–Patodi–Singer condition, which Man03 states with the outward normal and so applies with
+`−D_{B₀}` as the boundary operator of the inward convention (Man03 §6, printed pp. 908 and 910; §9,
+printed p. 917). That `D⁺_Â` is Fredholm on this domain, and the formula for `n` through eta
+invariants of `Y`, which shows that `n` depends neither on `X` nor on `Â`, are cited (Man03 §6,
+printed pp. 909–910, from the index and signature theorems for manifolds with boundary; Man03 takes
+`X` simply connected, which these two theorems do not use). The **Seiberg–Witten Floer homotopy
+type** is `SWF(Y, s) = (Σ^{−V^0_λ} I^µ_λ, 0, n(Y, s, g))`
 in `𝒞_{S¹}((ℝ, ℂ), ℤ × ℚ)`, that is `Σ^{−n(Y,s,g)ℂ} Σ^{−V^0_λ} I^µ_λ`. Its independence of `λ`, `µ`
 and `g` is cited (Man03 Theorem 1; LM18 Theorem 3.5.1).
 
@@ -1617,12 +1648,31 @@ For a spin structure, the action of `j` on spinors extends the circle to
 sign representation `ℝ̃` (on which `S¹` acts trivially and `j` by `−1`) and `ℍ` (by left
 multiplication) (Man16 §2.1); forms carry `ℝ̃` and spinors `ℍ`, and the same construction, with a
 `Pin(2)`-invariant cutoff (Man16 §3.2), in `𝒞_{Pin(2)}((ℝ, ℝ̃, ℍ), Q)` gives the
-`Pin(2)`-equivariant homotopy type (Man16 §§3.2 and 3.4),
-whose circle-fixed points form a sphere `(ℝ̃^s)⁺` (Man16 §3). For a `ℤ/p`-action
-on `Y` preserving `s` and `g`, the circle and `ℤ/p` act together and the construction, with a
-cutoff invariant under `S¹ × ℤ/p`, gives the
-`(S¹ × ℤ/p)`-equivariant homotopy type, a space of type `ℤ_p`-SWF in the sense of KPT26
-Definition 5.1 (KPT26 §§4.1 and 5.2).
+`Pin(2)`-equivariant homotopy type (Man16 §§3.2 and 3.4), the formal desuspension
+`Σ^{−V^0_λ} I^µ_λ`, in general not a space. For suitable index pairs the index `I^µ_λ` itself is a
+space of type SWF: a pointed finite `Pin(2)`-CW complex whose circle-fixed points are `Pin(2)`-homotopy
+equivalent to a sphere `(ℝ̃^s)⁺` and on whose complement `Pin(2)` acts freely (Man16
+Definition 2.7 and Lemma 3.6).
+
+For an integer `p ≥ 2` and a smooth action of `ℤ/p` on `Y` preserving the orientation, the metric
+`g` and the isomorphism class of `s`, let `G_s` be the group of automorphisms of the Spinᶜ structure
+covering an element of the action (unitary maps of the spinor bundle intertwining Clifford
+multiplication with the differential of the covered diffeomorphism) that preserve `B₀`. Those
+covering the identity commute with Clifford multiplication, so are maps `Y → S¹`, and preserve `B₀`
+exactly when they are constant, `Y` being connected; so `G_s` is an extension
+`1 → S¹ → G_s → ℤ/p → 1`. The circle is central, so a lift `g̃` of a generator has `g̃^p = c ∈ S¹`,
+and `z g̃` with `z^p = c^{−1}` generates a complement: the extension splits (KPT26 §4.1). The
+product action is defined by a chosen splitting `G_s ≅ S¹ × ℤ/p`: two splittings differ by a
+character `χ : ℤ/p → S¹`, which twists the action of `ℤ/p` on spinors by `χ` and leaves its action
+on forms unchanged. With that splitting and a cutoff invariant under `S¹ × ℤ/p`, the construction
+gives the `(S¹ × ℤ/p)`-equivariant homotopy type `Σ^{−V^0_λ} I^µ_λ`, an object of the category of
+§10.2 for `S¹ × ℤ/p`, with `𝒱` the irreducible real representations on which the circle acts
+trivially or by its standard rotation, and with `n(Y, s, g)` kept beside it as a rational shift
+(KPT26 §4.1 and Definition 5.2). It too is a formal desuspension, in general not a space. For `p`
+prime, a suitable representation suspension of it is represented by a pointed finite
+`(S¹ × ℤ/p)`-CW complex `Z` of type `ℤ_p`-SWF in the sense of KPT26 Definition 5.1, so that
+`Z^{S¹}` is `ℤ/p`-homotopy equivalent to the sphere `V⁺` of a real representation `V` of `ℤ/p` and
+the circle acts freely on `Z ∖ Z^{S¹}` (KPT26 §§5.1–5.2, after Definition 5.1).
 
 **Checks.**
 - The sign of the flow, in the one-dimensional model `V = ℝ`, `l = −1`, `c = 0`, `λ < −1 < 0 < µ`:
@@ -1643,8 +1693,23 @@ Definition 5.1 (KPT26 §§4.1 and 5.2).
   a cutoff equal to `1` on `B(3R)` with `u(a) = 1/2` and `u(ia) = 1/4` at two points `a` and `ia` of
   one circle outside `B(3R)` gives the field `F = −u l` with `F(ia) = −ia/4` but `iF(a) = −ia/2`,
   so its flow is not circle-equivariant; for `u = ρ(|x|²)`, `u(ia) = u(a)` and `F(ia) = iF(a)`.
+- The spectral domain is part of the definition of `n`. On the flat unit four-ball with its spin
+  structure and trivial `Â`, write `ρ̂` for Clifford multiplication. On positive spinors
+  `ρ̂(e₁)ρ̂(e₂)` squares to `−1`, and `ρ̂(e₁)ρ̂(e₃)`, which preserves them and is invertible,
+  anticommutes with it, so both eigenvalues `±i` occur; take `v ≠ 0` with `ρ̂(e₁)ρ̂(e₂)v = −iv`,
+  that is `(ρ̂(e₁) + iρ̂(e₂))v = 0`. For `z = x₁ + ix₂`, `D⁺(z^m v) = m z^{m−1}(ρ̂(e₁) + iρ̂(e₂))v = 0`
+  for every `m ≥ 0`, so on `L²₁` with no boundary condition `D⁺` has an infinite-dimensional kernel
+  and no index. The flat ball has no product collar: it tests the domain, not the value of `n`.
+- A formal desuspension is not a space. In the category of §10.2 with `G` trivial and `𝒱 = (ℝ)`,
+  `(S⁰, 1)` corresponds to `Σ^{−1} Σ^∞ S⁰`, whose reduced integral homology is `ℤ` in degree `−1`,
+  while the suspension spectrum of a pointed CW complex has none in negative degrees; so `(S⁰, 1)`
+  is isomorphic to no object `(Z, 0)`, whereas its suspension `(S¹, 1) ≅ (S⁰, 0)` is one.
+- The splitting of `G_s` is part of the data. For `p = 3`, on a line of spinors on which a
+  generator of `ℤ/3` acts trivially under one splitting, it acts by the primitive cube root of
+  unity `χ(1)` under the splitting twisted by a nontrivial character `χ`, so the `ℤ/3`-fixed part of
+  that line drops from complex dimension `1` to `0`.
 
-*Needs:* §§8.1, 8.3–8.4, 10.1–10.2; SpinGeometry §6.3.
+*Needs:* §§8.1–8.4, 10.1–10.2; FourManifolds §4.1; SpinGeometry §§3.3, 6.1 and 6.3.
 
 ### Examples
 
@@ -1655,8 +1720,8 @@ Definition 5.1 (KPT26 §§4.1 and 5.2).
 
 ### Dependencies
 
-Layers 8–9; SpinGeometry §6.3; GeneralizedCohomology §§2.4, 5.1; Mathlib's flows; Tau Ceti's exit
-times.
+Layers 8–9; FourManifolds §4.1; SpinGeometry §§3.3, 6.1 and 6.3; GeneralizedCohomology §§2.4,
+5.1; Mathlib's flows; Tau Ceti's exit times.
 
 ## Scope and ownership
 
@@ -1735,10 +1800,16 @@ agreement on every convex body (AAO08 Theorem 1.3; AAO14 Lemma 2.4 and Propositi
 AK22, Corollary of the Introduction; GR24 Theorem 1.2); the failure of Viterbo's inequality (HKO26
 Theorem 1.3); full fillings and infinite staircases of specific targets (CGHMP; MSi25 Theorem A;
 CGHM18 §1.1); the invariance of the Chekanov–Eliashberg algebra under Legendrian isotopy (EN18
-§3.2, Theorem 3.10); the effect of disk surgery on fillings (CG24 §4.4); the transversality,
+§3.2, Theorem 3.10); the effect of disk surgery on fillings (CG24 §4.4); the cluster `A`-structure
+whose initial seed is formed by the merodromies of the canonical filling of a complete grid plabic
+graph (CW Theorem 1.1); the transversality,
 compactness and `∂² = 0` of monopole Floer theory and its invariance (KMOS07 §§4.5–4.7; LM18
 Theorem 4.7.1; KM07 Definition 22.1.3 for the signs); the existence of equivariant index pairs and
 the invariance of the Seiberg–Witten Floer homotopy type (Man03 Theorems 1 and 4; LM18 Theorem 3.5.1);
+the Fredholm property of the four-dimensional Dirac operator on the spectral domain and the formula
+for `n(Y, s, g)` through eta invariants (Man03 §§6 and 9); the splitting of the extension `G_s` and
+the finite equivariant CW representatives of type `ℤ_p`-SWF and of type SWF (KPT26 §§4.1 and 5.2;
+Man16 Lemma 3.6);
 and the equivalence of the two Seiberg–Witten Floer homologies (LM18 Theorem 1.2.1).
 
 Not owners of anything here: SymplecticFieldTheory has the orbit algebra of a contact manifold, not
@@ -1895,7 +1966,7 @@ FK2.1 (universal domains and gluing data) and FK2.2 (the nonlinear Cauchy–Riem
 
 ### From TauCetiRoadmap.FourManifolds
 
-§4.1 (Spinᶜ structures). Used in §8.2.
+§4.1 (Spinᶜ structures). Used in §§8.2, 10.3.
 
 ### From TauCetiRoadmap.SeibergWittenTheory
 

@@ -1461,7 +1461,7 @@
           "id": "6.3",
           "kind": "definition",
           "name": "merodromies",
-          "statement": "For a rank-one local system on a compact surface with framings on the arcs of ∂L ∖ T, the merodromy A_η of a relative path as a ratio of transported framings; a homomorphism from H₁(L ∖ T, ∂L ∖ T).",
+          "statement": "For a rank-one local system on a compact surface with framings on the arcs of ∂L ∖ T, the merodromy A_η of a relative path as a ratio of transported framings; a homomorphism from H₁(L ∖ T, ∂L ∖ T) to k^×. The comparison with cluster A-coordinates is cited only for the canonical filling and compressing system of a complete grid plabic graph, with merodromies as functions on its toric chart and frozen variables from a completion of the system (CW Theorem 1.1).",
           "hypotheses": [
             "L compact oriented surface with boundary",
             "T ⊂ ∂L finite meeting every component",
@@ -1469,7 +1469,7 @@
           ],
           "locator": {
             "source": "CW",
-            "where": "§4.6.1 and Definition 4.10; CG24 §1"
+            "where": "§4.6.1 and Definition 4.10; Theorem 1.1, printed pp. 3–4; CG24 §1"
           },
           "prerequisites": [
             "target:6.1",
@@ -1523,6 +1523,16 @@
               "name": "exchange_matrix_A2",
               "kind": "computation",
               "statement": "the intersection matrix of the two curves meeting once on a once-punctured torus is ±[[0, 1], [−1, 0]], the type A₂ exchange matrix; disjoint curves would give 0"
+            },
+            {
+              "name": "values_not_seed",
+              "kind": "non-example",
+              "statement": "over 𝔽₂ the trivial local system has A_η = 1 for every η, a value on which the nonzero polynomial X − 1 vanishes, whereas the cluster variables of a seed are algebraically independent; the intersection matrix is only a possible exchange matrix"
+            },
+            {
+              "name": "cluster_comparison_scope",
+              "kind": "compatibility",
+              "statement": "for the canonical filling L(G) and compressing system S of a complete grid plabic graph, the merodromies along the dual basis of a completion of S to a basis of H₁(L(G), T), as functions on the toric chart (ℂ^×)^{b₁(L(G), T)}, form the initial seed of a cluster A-structure with the intersection quiver, duals of S mutable and the others frozen (CW Theorem 1.1); for arbitrary pairs it is a condition (CG24 §1)"
             }
           ]
         }
@@ -2291,15 +2301,19 @@
           "id": "10.3",
           "kind": "construction",
           "name": "Seiberg–Witten Floer homotopy type",
-          "statement": "SWF(Y, s) = (Σ^{−V^0_λ} I^µ_λ, 0, n(Y, s, g)) from the Conley index of the flow of the cut-off downward field −u(l + p^µ_λ c) of the finite-dimensional approximation on the Coulomb slice, the cutoff u invariant under the acting group (the circle, Pin(2) or S¹ × ℤ/p); Pin(2) and S¹ × ℤ/p versions; invariance cited.",
+          "statement": "SWF(Y, s) = (Σ^{−V^0_λ} I^µ_λ, 0, n(Y, s, g)) from the Conley index of the flow of the cut-off downward field −u(l + p^µ_λ c) of the finite-dimensional approximation on the Coulomb slice, the cutoff u invariant under the acting group (the circle, Pin(2) or S¹ × ℤ/p); n(Y, s, g) = ind_ℂ(D⁺_Â) − (c₁(s_X)² − σ(X))/8 on a Spinᶜ four-manifold with product collar and Â pulled back from B₀^t, the index taken on the spectral domain p^0_{−∞}(φ̂|_Y) = 0 (eigenvalues ≤ 0 of D_{B₀} killed, kernel included); Pin(2) and S¹ × ℤ/p versions, the latter for a chosen splitting G_s ≅ S¹ × ℤ/p; the equivariant types are formal desuspensions, of which suitable representation suspensions are represented by spaces of type SWF, respectively ℤ_p-SWF; invariance cited.",
           "hypotheses": [
             "Y rational homology three-sphere",
             "s Spinᶜ structure",
-            "g metric"
+            "g metric",
+            "B₀ reference Spinᶜ connection with B₀^t flat",
+            "(X, s_X) compact oriented Riemannian Spinᶜ four-manifold with ∂X = Y, s_X|_Y = s, metric dt² + g on a collar [0, 1] × Y with ∂X = {1} × Y",
+            "Â unitary connection on det s_X equal to the pullback of B₀^t on the collar",
+            "for the cyclic version: p ≥ 2, a smooth ℤ/p-action preserving the orientation, g and the isomorphism class of s, and a chosen splitting of G_s; p prime for the representatives of type ℤ_p-SWF"
           ],
           "locator": {
             "source": "Man03",
-            "where": "§§3–4, 6–7 and Theorem 1; LM18 §§3.4–3.5 and Theorem 3.5.1; Man16 §§3.2, 3.4; KPT26 §§4.1, 5.2 and Definition 5.1"
+            "where": "§§3–4, 6–7 and 9 (printed pp. 908–910, 917) and Theorem 1; LM18 §§3.4–3.5 and Theorem 3.5.1; Man16 §§3.2, 3.4, Definition 2.7 and Lemma 3.6; KPT26 §§4.1, 5.1–5.2 and Definitions 5.1–5.2"
           },
           "prerequisites": [
             "gap:rational-homology-spheres",
@@ -2307,7 +2321,11 @@
             "target:8.4",
             "gap:equivariant-conley-index",
             "gap:equivariant-graded-suspension-categories",
-            "roadmap:SpinGeometry §6.3"
+            "roadmap:SpinGeometry §6.3",
+            "target:8.2",
+            "roadmap:FourManifolds §4.1",
+            "roadmap:SpinGeometry §3.3",
+            "roadmap:SpinGeometry §6.1"
           ],
           "api": [
             {
@@ -2346,6 +2364,26 @@
               "name": "invariant_cutoff",
               "kind": "non-example",
               "statement": "on V = ℂ with l = id, c = 0, a cutoff with u(a) = 1/2, u(ia) = 1/4 gives F(ia) = −ia/4 ≠ iF(a) = −ia/2, so the flow is not equivariant; u = ρ(|x|²) gives F(ia) = iF(a)"
+            },
+            {
+              "name": "spectral_domain",
+              "kind": "non-example",
+              "statement": "on the flat four-ball, with (ρ̂(e₁) + iρ̂(e₂))v = 0, the spinors z^m v (z = x₁ + ix₂, m ≥ 0) are independent and D⁺(z^m v) = 0, so D⁺ on L²₁ with no boundary condition has infinite-dimensional kernel and no index"
+            },
+            {
+              "name": "desuspension_not_space",
+              "kind": "non-example",
+              "statement": "with G trivial and 𝒱 = (ℝ), (S⁰, 1) = Σ^{−1}Σ^∞S⁰ has reduced homology ℤ in degree −1, so it is isomorphic to no (Z, 0); its suspension (S¹, 1) ≅ (S⁰, 0) is"
+            },
+            {
+              "name": "splitting_twist",
+              "kind": "non-example",
+              "statement": "for p = 3, twisting a splitting of G_s by a nontrivial character turns a line of spinors with trivial ℤ/3-action into one with fixed part 0"
+            },
+            {
+              "name": "splitting_exists",
+              "kind": "computation",
+              "statement": "a lift g̃ of a generator has g̃^p = c ∈ S¹ central; with z^p = c^{−1}, (z g̃)^p = 1, so z g̃ generates a complement of S¹ in G_s"
             }
           ]
         }
