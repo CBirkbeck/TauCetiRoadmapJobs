@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~23",
+  "head": "2ce376fc0335f98919c3cad6b9af7abc022b8d8c",
+  "pr": 7685,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 9 changed lines since 784cd2c. Checked the added section 2.30 (four clauses and two Checks recomputed on Bmu_3, disjoint covers, the empty cover, Frobenius), its three supplier citations (AlgebraicModuliForArithmeticGeometry 4.1 and 4.2, SchemeAndStackFoundations 0.32 at this head), both Lieblich locators in arXiv math/0511244v4, four Tau Ceti declarations at the pin, duplication by object, the record (no line removed). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; only the TeX-syntax scan failed (format note). No seeded sample target lies in the changed text. Head unchanged since the previous review; its corrections are carried.",
+  "text": "c8d4c5b23a89783b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2ce376fc0335f98919c3cad6b9af7abc022b8d8c",
+   "head": "c0f4f7ce89f8b2c7dac37843c868199dc476f9ad",
+   "findings": 4,
+   "lines": 4,
+   "folders": [
+    "HeightsRationalPointsAndObstructions"
+   ],
+   "corrections": true,
+   "onto": "16f87814f8d275382fa4e2e8000519e6b8033690"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C05: whichever of #4629, #7690, #7710 and this pull request merges second must renumber its SchemeAndStackFoundations §0.32 addition and the citations of it.",
+    "where": "SchemeAndStackFoundations §0.32, renumbered by whichever adder merges second",
+    "raised": "PRREVIEW-HeightsRationalPointsAndObstructions~23"
+   }
+  ]
+ }
+}
