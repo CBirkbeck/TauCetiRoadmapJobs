@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "GlobalAndLocalRegisters"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§7.3.2 and Definition 7.5 (p. 130); §7.3.3 (p. 131); §10.1.1 (p. 271) and Definition 10.4 (p. 273); §10.2.1 and Definition 10.8 (p. 277); Definitions 10.9–10.12 (p. 278); Definition 10.13 and the requirements after it (p. 279); §10.2.2 (p. 279); Theorem 10.14 (p. 280) and the paragraphs after it (pp. 280–281); Definition 10.15 (p. 281); Definition 10.19 (p. 282); Definition 10.20 (p. 283); §10.3 (pp. 290–292)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T15:03:07Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 130, 280 and 281). The printed numbers of Definitions 7.5, 10.4, 10.8–10.13, 10.15, 10.19, 10.20 and Theorem 10.14 agree with the filing. Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the manifests of HyperfiniteLengthCategories, SimultaneousFeasibilityOfPrices and RestrictionSpacesOfStations on the board. A comparison and locator only, never a route input."
+cited_for = ["Scope", "1", "3", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank: FQ/{ShelfSpace, GhostSpace, Frame, Qualified, Narrow, Countable, Digest, Reader, Input, Good, Bounded, Carrier, Ops, Wire, IndexLaw, Ore, Voice, Commands, Mill, Plant, Chute, Delivery}, XTR/Iter, Low/Compiler; located only: EllipticRank/FQ/Finish (the construction, Part V), EllipticRank/Particle/Ready (ready), RankCircuits/EC/Extend (the cases of §1's additions the library has); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/FQ/Delivery.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/FQ/Delivery.lean"
+fetched_at = "2026-12-22T15:03:56Z"
+sha256 = "938f93c77087c19823da87b600deed04da29120b27dc18e6bcdb2fc0fc13669e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/FQ/Delivery.lean; the 25 further files of the locator were read at the same commit through the same service, and the filed line ranges in them enclose the declarations they name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line. Same key as in the HyperfiniteLengthCategories, SimultaneousFeasibilityOfPrices and RestrictionSpacesOfStations manifests."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
