@@ -26,11 +26,11 @@ definitions:
   reducible critical point, and none arrives at a boundary-unstable one.
 
 Neighbouring roadmaps: DGFloer holds Hamiltonian dynamics, closed characteristics on smooth
-hypersurfaces and the `π₁`-sensitive capacity; HeegaardFloer holds nonsqueezing and the
-determinant lines of Fredholm operators; WrappedFukayaCategoriesDictionary holds finite-type
-Liouville manifolds, Lagrangian branes and Floer complexes in stopped sectors; ContactGeometry
-holds Legendrian submanifolds of one-jet spaces; SeibergWittenTheory holds the four-dimensional
-equations.
+hypersurfaces, the `π₁`-sensitive capacity and symplectic homology; HeegaardFloer holds
+nonsqueezing and the determinant lines of Fredholm operators; WrappedFukayaCategoriesDictionary
+holds finite-type Liouville manifolds, Lagrangian branes and Floer complexes in stopped sectors;
+ContactGeometry holds Legendrian submanifolds of one-jet spaces; SeibergWittenTheory holds the
+four-dimensional equations.
 
 Layers 1–3 below are the capacity strand: embeddings and capacities defined by embeddings or
 Hamiltonians (1), capacities from closed characteristics and equivariant minimax (2), and
@@ -52,8 +52,8 @@ homology (9), and the Seiberg–Witten Floer homotopy type (10).
    AAO14 and HK19 write `γ̇ = J∇H`; their Hamiltonian is this roadmap's `−H`.
 3. **Areas, not radii.** Domains in `ℂⁿ` are indexed by areas: `B²ⁿ(r) = E(πr², …, πr²)`. A
    capacity is normalized when the unit ball and the unit cylinder both have capacity `π`. CHLS07
-   normalizes them to `1` and MS12 indexes balls and ellipsoids by squared radii; §§1.2 and 3.1
-   state the conversions as checks.
+   fixes only the value on the unit ball, as `1`, and MS12 indexes balls and ellipsoids by squared
+   radii; §§1.2 and 3.1 state the conversions as checks.
 4. **Volume.** The volume of a `2n`-dimensional symplectic manifold is `∫ ωⁿ/n!`. On `ℂⁿ` it is
    Lebesgue measure, since `ω₀ⁿ/n! = dx₁ ∧ dy₁ ∧ ⋯ ∧ dx_n ∧ dy_n`.
 5. **The standard contact three-space.** `ℝ³` carries `α₀ = dz − y dx` and `ξ_st = ker α₀`, with
@@ -135,8 +135,13 @@ values on finite ellipsoids.
   ball `B((m/π)^{1/2})` lies in `E(a)`, and the coordinate permutation exchanging `z₁` and the
   coordinate of the least `a_j`, a unitary map, carries `E(a)` into `Z((m/π)^{1/2})`; so
   `m ≤ c(E(a)) ≤ m`.
-- A capacity normalized as in CHLS07 §2.1, with `c(B(1)) = 1`, becomes normalized here after
-  multiplication by `π`.
+- CHLS07 §2.1 normalizes a capacity by `c(B(1)) = 1` alone. A capacity with `c(B(1)) = 1` that
+  also has `c(Z(1)) = 1` becomes normalized here after multiplication by `π`; the ball condition
+  alone does not suffice. For `n ≥ 2`, let `d` be the relative capacity of the last Check of §1.4.
+  On open subsets of `ℂⁿ`, whose morphisms in CHLS07 §2.1 are restrictions of symplectomorphisms
+  of `ℂⁿ`, `d/π` is a capacity normalized in CHLS07's sense, with the value `1` on `B(1)` and `2`
+  on `Z(1)` (with the cited normalization of `c_Z`). Multiplying by `π` gives back `d`, whose value
+  on `Z(1)` is `2π`.
 - The map `A ↦ π ρ(A)²`, with `ρ(A)` the radius of the largest Euclidean ball inside `A`, is
   monotone under inclusion, conformal and equal to `π` on `B(1)` and `Z(1)`, but it is not a
   relative capacity: `S(x₁ + iy₁, z₂) = (2x₁ + i y₁/2, z₂)` is linear symplectic, and
@@ -286,11 +291,27 @@ closed characteristic on `∂K`: `c_EHZ(K) = min{A(γ)}`. That the minimum is at
 equals Clarke's dual minimum, is cited (AAO14 Proposition 2.7; HK19 §2.3).
 
 The **symplectic homology capacity** of Floer, Hofer and Wysocki is defined first on a smooth
-star-shaped domain `W` (a bounded open set, star-shaped about a point, whose smooth boundary is
-transverse to the rays from it): `c_SH(W)` is the infimum of the levels `a` at which the map from
-the filtered symplectic homology of `W` of action below a small `ε`, a copy of `𝔽₂` in degree `n`, to
-that of action below `a` vanishes (AK22, Introduction, the definition of `c_SH`). It is monotone
-under inclusion among such domains, and for a nonempty open `U ⊂ ℝ²ⁿ` we put
+star-shaped domain `W` (a bounded open set, star-shaped about a point `p`, whose smooth boundary is
+transverse to the rays from `p`), through the action-filtered symplectic homology of DGFloer
+§§7.4–7.5 with coefficients in `𝔽₂`. The closure of `W` is a Liouville domain for the primitive of
+`ω₀` whose Liouville field is `½(z − p)` (Tau Ceti's `TauCeti.IsLiouvilleDomain`), and the Reeb
+periods of its boundary are the actions of the closed characteristics on `∂W`. For `a ∈ ℝ`, the
+group `SH^{<a}_*(W)` is the direct limit, over the Hamiltonians of the direct system that defines
+`SH_*(W)` in DGFloer §7.5, of the homology of the subcomplexes `FC^{<a}(H)` of DGFloer §7.4. The
+continuation maps of that system can be taken along homotopies with `∂_s H_s ≥ 0`, the slopes
+increasing, and these map `FC^{<a}` into `FC^{<a}` (the case `c = 0` of the action estimate of
+DGFloer §7.4), so the limit is defined. For `a ≤ b` the inclusions `FC^{<a}(H) ⊂ FC^{<b}(H)`
+commute with the continuation maps and induce the structure maps `SH^{<a}_*(W) → SH^{<b}_*(W)`,
+which compose, and `SH_*(W)` is the direct limit of the `SH^{<a}_*(W)` as `a → ∞`. For `0 < ε`
+below every action of a closed characteristic on `∂W`, `SH^{<ε}_*(W)` is the zero-energy part
+`SH^{=0}_*(W) ≅ H_{*+n}(W, ∂W; 𝔽₂)` of DGFloer §7.5, whose tautological exact sequence divides the
+generators between the windows `(−ε, ε)` and `(ε, ∞)`; in degree `n` it is
+`H_{2n}(W, ∂W; 𝔽₂) = 𝔽₂`, spanned by the fundamental class of `(W, ∂W)`. Then `c_SH(W)` is the
+infimum of the `a > ε` for which the structure map `SH^{<ε}_n(W) → SH^{<a}_n(W)` is zero, the level
+at which the fundamental class dies (AK22, Introduction, (3)–(4) and the definition of `c_SH`; AK22
+§11 recalls the filtered groups as the direct limit over the Hamiltonians on `ℝ²ⁿ` that are
+negative on `W`). It is monotone under inclusion among such domains, and for a nonempty open
+`U ⊂ ℝ²ⁿ` we put
 `c_SH(U) = sup{c_SH(W) : W ⊂ U a smooth star-shaped domain}`, which extends it monotonically (AK22,
 Introduction, which cites Floer–Hofer–Wysocki for the extension to all open sets as a capacity).
 
@@ -323,8 +344,13 @@ where `c₁` is defined, by the same sandwich.
   embeddings preserve volume, so a ball `B(r) ↪ K` has `(πr²)ⁿ/n! ≤ vol(K)` (§1.1). For `c_EHZ` it
   fails for some convex `K` in every dimension `2n ≥ 4` (HKO26 Theorem 1.3, cited), so `c_EHZ` and
   the Gromov width differ on convex bodies.
+- For the ball, `SH^{<ε}_n(B(r)) = H_{2n}(B(r), ∂B(r); 𝔽₂) = 𝔽₂`, while `SH_*(W) = 0` for every
+  smooth star-shaped `W` (AK22 §11, cited; for the ball, a Check of DGFloer §7.5). A class that
+  vanishes in the direct limit vanishes at some finite level, so `c_SH(W) < ∞`, and
+  `c_SH(B(r)) = πr²` by the agreement above. The unfiltered group, zero on all these domains,
+  separates none of them: a definition through the vanishing of `SH_*(W)` alone gives no number.
 
-*Needs:* §§1.3, 1.5, 2.1.
+*Needs:* §§1.3, 1.5, 2.1; DGFloer §§7.4–7.5; Tau Ceti `TauCeti.IsLiouvilleDomain`.
 
 ### 2.3 The Fadell–Rabinowitz index
 
@@ -426,7 +452,8 @@ star-shaped domain `int K` (GR24 Theorem 1.2), hence with `c_EHZ(K)` as well.
 
 ConvexAnalysisAndDuality §3.7; DGFloer §§6.1, 6.4; GeneralizedCohomology §5.7;
 CharacteristicClasses §3.0; AlgebraicTopology §2.1; Layer 1; Mathlib's Fourier coefficients on
-`AddCircle` and integrals.
+`AddCircle` and integrals. §2.2 also needs DGFloer §§7.4–7.5 (filtered Floer complexes and
+symplectic homology) and Tau Ceti's Liouville domains.
 
 ## Layer 3: Ellipsoid embedding functions
 
@@ -1656,7 +1683,9 @@ Stated by other roadmaps and cited above:
 - DGFloer owns Hamiltonian flows, periodic orbits and the action functional (§§6.0–6.1), the
   completion of a Liouville domain (§6.2), hypersurfaces (§6.4), and almost existence with the
   capacity relative to a Liouville domain (§6.5). §1.5 here states the ordinary Hofer–Zehnder
-  capacity beside it.
+  capacity beside it. DGFloer also owns the action-filtered Floer complexes with the action
+  estimate for continuation maps (§7.4) and symplectic homology with its zero-energy part (§7.5);
+  §2.2 here reads the filtered groups and structure maps off them.
 - ContactGeometry owns Reeb fields (§2.1), the symplectization (§4.1), Liouville collars (§4.3) and
   Legendrian submanifolds (§5.3); CotangentLagrangian owns exact Lagrangians (§2.2) and Weinstein
   neighbourhoods (§4.7); HamiltonianReduction owns Hamiltonian paths on compact manifolds (§R1a.1)
@@ -1756,7 +1785,8 @@ SeibergWittenTheory has four-dimensional moduli spaces and no three-dimensional 
   where the flat map is invertible (Conventions, §1.5).
 - `TauCeti.IsLiouvilleDomain` (`TauCeti/Geometry/Symplectic/Liouville/Domain.lean`) and
   `TauCeti.IsLiouvilleCompletion` (`TauCeti/Geometry/Symplectic/Liouville/Completion.lean`):
-  compact Liouville domains and their completions, the finite-type case of §7.1.
+  compact Liouville domains and their completions, the finite-type case of §7.1; the closure of a
+  smooth star-shaped domain is one (§2.2).
 - `TauCeti.IsDGAlgebra` (`TauCeti/Algebra/Homology/DG/Algebra/Defs.lean`): a `ℤ`-graded algebra
   with a degree-raising differential satisfying the graded Leibniz rule (§5.4).
 - `TauCeti.DGAlgAugmentation` (`TauCeti/Algebra/Homology/DG/Algebra/Augmentation.lean`): augmentations
@@ -1774,6 +1804,13 @@ structures), §4.6f (nonsqueezing) and §5.2 (the strip complex). Used in §§1.
 §6.0 (Hamiltonian vector fields), §6.1 (periodic orbits and the action functional), §6.2
 (Liouville completions), §6.4 (hypersurfaces) and §6.5 (almost existence and relative capacities).
 Used in §§1.5, 2.1, 2.4, 7.1.
+
+§7.4 (the subcomplexes `FC^{<a}(H)` spanned by orbits of action below `a`, and the action estimate
+for continuation maps, which preserve them along homotopies with `∂_s H_s ≥ 0`) and §7.5
+(symplectic homology of a Liouville domain as a direct limit over slopes, with local coefficients,
+here the constant system `𝔽₂`, and its zero-energy part `SH^{=0}_*(W) ≅ H_{*+n}(W, ∂W)`). Used in
+§2.2 for the filtered groups `SH^{<a}_*(W)` of smooth star-shaped domains, their structure maps for
+`a ≤ b`, and the identification of the low-action group.
 
 ### From TauCetiRoadmap.HamiltonianReduction
 

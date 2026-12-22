@@ -121,7 +121,7 @@
             {
               "name": "CHLS_normalization",
               "kind": "compatibility",
-              "statement": "a capacity with c(B(1)) = 1 times π is normalized"
+              "statement": "a capacity with c(B(1)) = c(Z(1)) = 1 times π is normalized; CHLS07's ball condition c(B(1)) = 1 alone does not suffice: for n ≥ 2, d/π with d of 1.4 has values 1 on B(1) and 2 on Z(1)"
             },
             {
               "name": "inradius_not_capacity",
@@ -376,18 +376,21 @@
           "id": "2.2",
           "kind": "definition",
           "name": "Ekeland–Hofer–Zehnder capacity",
-          "statement": "c_EHZ(K) is the least action of a generalized closed characteristic on ∂K; attainment and Clarke duality are cited; the symplectic homology capacity c_SH of Floer–Hofer–Wysocki on smooth star-shaped domains, extended to open sets as the supremum over smooth star-shaped subdomains; for every convex body K, c_EHZ(K) = c_HZ(int K) = c_SH(int K), cited for smooth boundary and derived for general K by sandwiching between smooth convex bodies; the agreement with c₁ is stated in 2.5.",
+          "statement": "c_EHZ(K) is the least action of a generalized closed characteristic on ∂K; attainment and Clarke duality are cited; the symplectic homology capacity c_SH of Floer–Hofer–Wysocki on smooth star-shaped domains, defined through the filtered groups SH^{<a}_*(W; 𝔽₂), the direct limits over the slope system of DGFloer §7.5 of the homology of the subcomplexes FC^{<a}(H) of DGFloer §7.4, with structure maps for a ≤ b induced by inclusion and SH^{<ε} the zero-energy part ≅ H_{*+n}(W, ∂W), as the level at which the degree-n fundamental class dies, extended to open sets as the supremum over smooth star-shaped subdomains; for every convex body K, c_EHZ(K) = c_HZ(int K) = c_SH(int K), cited for smooth boundary and derived for general K by sandwiching between smooth convex bodies; the agreement with c₁ is stated in 2.5.",
           "hypotheses": [
             "K convex body"
           ],
           "locator": {
             "source": "AAO14",
-            "where": "Proposition 2.7 and Lemma 2.4; HK19 §2.3; AAO08 Theorem 1.3 and §2; AK22, Introduction (definition of c_SH, its extension to open sets, and the Corollary, proved in §11)"
+            "where": "Proposition 2.7 and Lemma 2.4; HK19 §2.3; AAO08 Theorem 1.3 and §2; AK22, Introduction, (3)–(4) (definition of c_SH, its extension to open sets, and the Corollary) and §11 (the filtered groups, and the proof of the Corollary)"
           },
           "prerequisites": [
             "target:1.3",
             "target:1.5",
-            "target:2.1"
+            "target:2.1",
+            "roadmap:DGFloer §7.4",
+            "roadmap:DGFloer §7.5",
+            "tauceti:TauCeti.IsLiouvilleDomain"
           ],
           "api": [
             {
@@ -431,6 +434,11 @@
               "name": "agreement_nonsmooth",
               "kind": "compatibility",
               "statement": "for K_s = p + s(K − p) and smooth convex K′, K″ with K_s ⊂ K′ ⊂ int K and K ⊂ int K″ ⊂ K″ ⊂ K_t, s² c_EHZ(K) ≤ c(int K) ≤ t² c_EHZ(K) for c = c_HZ, c_SH"
+            },
+            {
+              "name": "sh_ball_low_action",
+              "kind": "non-example",
+              "statement": "SH^{<ε}_n(B(r)) = H_{2n}(B(r), ∂B(r); 𝔽₂) = 𝔽₂ while SH_*(W) = 0 for every smooth star-shaped W (AK22 §11, cited): the degree-n class dies at a finite level, so c_SH(W) < ∞ and c_SH(B(r)) = πr²; the unfiltered group separates no two of these domains"
             }
           ]
         },
@@ -2363,9 +2371,11 @@
         "§6.1",
         "§6.2",
         "§6.4",
-        "§6.5"
+        "§6.5",
+        "§7.4",
+        "§7.5"
       ],
-      "what": "Hamiltonian flows, periodic orbits and action, Liouville completions, hypersurfaces, almost existence and relative capacities"
+      "what": "Hamiltonian flows, periodic orbits and action, Liouville completions, hypersurfaces, almost existence and relative capacities, action-filtered Floer complexes and continuation estimates, symplectic homology and its zero-energy part"
     },
     {
       "roadmap": "HamiltonianReduction",
