@@ -15,5 +15,23 @@ sha256 = "5240719c4b3b3aa51e69d8f17c88983eec10f330795cabe3d1af1634a938c67b"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
+version_note = "Machine-written Lean 4 development in the publisher's own public repository openai/math (LICENSE and lean/LICENSE: Apache-2.0), unrefereed and not a pinned library; read as text, nothing built. Same key, commit and licence class as NoPatchRuleByDiagonalization (Part I), its Parts II and IV, and PlanarPricesInPositiveCharacteristic. Fetched file: Tensor/Diagonal/HostSimulate.lean; Shared/Batcher.lean and the other twelve files of Tensor/Diagonal named in the locator were read through the sources service at the same commit, and every declaration named in a section's locator was read there. The 48 budget inequalities of Layer 0 are steps of the declarations named, six of them written in the source and 42 reconstructed. cited_for lists the sections of the README. Cite by file and declaration; line numbers move with every commit."
 cited_for = ["0.1", "0.2", "0.3", "0.4", "0.5", "1.1", "1.2", "1.3", "2.1", "2.2", "2.3", "2.4", "2.5", "3.1", "3.2", "3.3", "3.4", "4.1", "4.2", "4.3", "4.4", "4.5", "5.1", "5.2", "5.3", "5.4", "6.1", "6.2", "6.3", "7.1", "7.2", "7.3", "7.4", "7.5", "8.1"]
-version_note = "Machine-written Lean 4 development in the publisher's own public repository openai/math (LICENSE and lean/LICENSE: Apache-2.0), unrefereed and not a pinned library; read as text, nothing built. Same key, commit and licence class as NoPatchRuleByDiagonalization (Part I), its Parts II and IV, and PlanarPricesInPositiveCharacteristic. Fetched file: Tensor/Diagonal/HostSimulate.lean; Shared/Batcher.lean and the other twelve files of Tensor/Diagonal named in the locator were read through the sources service at the same commit, and every declaration named in a section's locator was read there. The 48 budget inequalities of Layer 0 are steps of the declarations named, six of them written in the source and 42 reconstructed. cited_for lists the design sections. Cite by file and declaration; line numbers move with every commit."
+
+[[source]]
+id = "batcher1968"
+authors = "Kenneth E. Batcher"
+title = "Sorting networks and their applications"
+year = 1968
+venue = "AFIPS Conference Proceedings vol. 32 (1968 Spring Joint Computer Conference), pp. 307-314"
+locator_scheme = "page"
+locator = "pp. 309-310 (the bitonic sorter of 2^p numbers in p levels, p. 309; sorting 2^p numbers by bitonic sorters in p(p + 1)/2 levels, p. 310)"
+url = "https://www.cs.kent.edu/~batcher/sort.pdf"
+fetched_from = "https://www.cs.kent.edu/~batcher/sort.pdf"
+fetched_at = "2026-12-22T13:50:04Z"
+sha256 = "a55966733ceb5e5a559e47b1c194b9771a2468aee0fad0e8e36ed786f86f267e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["1.1"]
+version_note = "Re-typeset copy on the author's page at Kent State University; it carries the original page numbers 307-314 of the proceedings, read from the running heads, which are the pages cited."
