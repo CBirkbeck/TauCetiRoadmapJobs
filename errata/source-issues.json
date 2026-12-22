@@ -255589,10 +255589,26 @@
    "reported": "2026-12-22",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/40568#issuecomment-7938541664"
+  },
+  {
+   "kind": "misprint",
+   "source": "Feuilloley2021",
+   "locator": "Sect. 4.2, p. 9",
+   "says": "the distances in the spanning-tree certificate range between 1 and n",
+   "should": "between 0 and n − 1, the root having distance 0",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "LocalCertificationOfGraphProperties",
+   "job": "REV-DESIGN-LocalCertificationOfGraphProperties",
+   "board_pr": 42361,
+   "head": "f9d7b46",
+   "reported": "2026-12-22",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42361#issuecomment-7942509578"
   }
  ],
- "scanned_to": "2026-12-22T05:45:19Z",
- "updated": "2026-12-22T05:45:28Z",
+ "scanned_to": "2026-12-22T08:04:23Z",
+ "updated": "2026-12-22T08:15:55Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
