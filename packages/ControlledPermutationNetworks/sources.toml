@@ -1,0 +1,93 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ControlledPermutationNetworks"
+
+[[source]]
+id = "SPMH03"
+authors = ["Vivek V. Shende", "Aditya K. Prasad", "Igor L. Markov", "John P. Hayes"]
+title = "Synthesis of Reversible Logic Circuits"
+year = 2003
+venue = "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems 22(6), June 2003, pp. 710-722 (journal reference as given on the arXiv listing)"
+arxiv = "quant-ph/0207001v4"
+locator_scheme = "theorem"
+locator = "Lemma 7; Lemma 8; Lemma 11; Theorem 12; Corollary 13; Lemmas 19, 20 and 21; Theorem 22; Theorem 31; Theorem 33; Corollary 34"
+url = "https://arxiv.org/abs/quant-ph/0207001v4"
+fetched_from = "https://arxiv.org/pdf/quant-ph/0207001v4"
+fetched_at = "2026-12-22T10:21:06Z"
+sha256 = "2f3ac5857d50eae1e0aba0d51e4ba80ab5d64d554fa3e062ea54d61527d5ffac"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4 (27 Feb 2003); the title is the one on its first page, the arXiv listing titles it 'Reversible Logic Circuit Synthesis'. Numbers are those of the arXiv v4 copy; the journal version was not compared. Theorem 31 there is stated for n = 3 and n > 4, and Lemma 20 takes its count from Barenco et al. Corollary 7.4, which is stated for n >= 7: the filed outline of section 3(b) covers n = 4, 5, 6 separately."
+cited_for = ["§3"]
+
+[[source]]
+id = "Bar95"
+authors = ["Adriano Barenco", "Charles H. Bennett", "Richard Cleve", "David P. DiVincenzo", "Norman Margolus", "Peter Shor", "Tycho Sleator", "John Smolin", "Harald Weinfurter"]
+title = "Elementary gates for quantum computation"
+year = 1995
+venue = "Physical Review A 52 (1995) 3457"
+doi = "10.1103/PhysRevA.52.3457"
+arxiv = "quant-ph/9503016v1"
+locator_scheme = "theorem"
+locator = "Section 7.1: Lemma 7.2 with the remark after its proof, Lemma 7.3, Corollary 7.4"
+url = "https://arxiv.org/abs/quant-ph/9503016v1"
+fetched_from = "https://arxiv.org/pdf/quant-ph/9503016v1"
+fetched_at = "2026-12-22T10:21:02Z"
+sha256 = "e329e6e56e234a4c572f8eb2d493b07864e308027fe142985fb76e62229e154d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1 (23 Mar 1995), the copy submitted to Physical Review A. Numbers are those of the arXiv copy; the journal version was not compared. Lemma 7.2 is on printed p. 18, Lemma 7.3 on p. 19, Corollary 7.4 on p. 20 of that copy."
+cited_for = ["§6", "§3"]
+
+[[source]]
+id = "Kan05"
+authors = ["Rajgopal Kannan"]
+title = "The KR-Benes Network: A Control-Optimal Rearrangeable Permutation Network"
+year = 2005
+venue = "IEEE Transactions on Computers 54(5), May 2005, pp. 534-544 (journal reference as given on the arXiv listing)"
+arxiv = "cs/0309006v4"
+locator_scheme = "section"
+locator = "Section II"
+url = "https://arxiv.org/abs/cs/0309006v4"
+fetched_from = "https://arxiv.org/pdf/cs/0309006v4"
+fetched_at = "2026-12-22T10:21:08Z"
+sha256 = "5e671038f5b1580f27f299d8237993ca7461121038b8a483cc2850761466e243"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4 (21 Jun 2004). Section II (Background) describes the Benes network as two outer stages joined to two half-size networks, 2 log N - 1 stages, and calls it rearrangeable without proof. The journal version was not compared."
+cited_for = ["§5"]
+
+[[source]]
+id = "Pip92"
+authors = ["Nicholas Pippenger"]
+title = "Rearrangeable Circuit-Switching Networks"
+year = 1992
+venue = "Technical Report 92-14, Department of Computer Science, University of British Columbia, June 1992"
+locator_scheme = "theorem"
+locator = "Theorem 2.1; Theorem 2.2; Section 3"
+fetched_at = "2026-12-22T10:23:34Z"
+sha256 = "e91c3d45f17343aaaca30a356cce04fd3034d850a8b2f8aac1e1a86f37e89799"
+licence_class = "operator-local"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "The operator's copy of the technical report (cover sheet plus 11 numbered pages). Theorem 2.1 (connectors with at most 4n log n edges, by two-colouring a 2-regular bipartite multigraph) and Theorem 2.2 (at least (n/4) log n edges for n >= 4 a power of 2) are in Section 2, printed pp. 2-3; Section 3 treats superconcentrators. The report's own web copy is on the department's technical-report pages, a host the sources service does not class."
+cited_for = ["§5"]
+
+[[source]]
+id = "OAI26lib"
+authors = ["OpenAI"]
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+locator_scheme = "section"
+locator = "EllipticRank/XTR/Lookup (Bisect, Local, Factors, Partition, Sequence, Compile, Line, H, Rep); ShaFiniteness/Flags/Gate.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Lookup/Bisect.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Lookup/Bisect.lean"
+fetched_at = "2026-12-22T10:24:53Z"
+sha256 = "517dba6b361ea3d032f2d277481f7363f83b93368334c425f6d4c8c55b443989"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0 of the public repository openai/math (Apache License 2.0, lean/LICENSE). Machine-written Lean 4 development, unrefereed, consulted as text and not built. The fetched file is EllipticRank/XTR/Lookup/Bisect.lean; the other nine cited files were read at the same commit, and every filed file:line locator was checked there (file lines, e.g. Bisect.lean:166 is the lemma factors). None of the ten files contains sorry, admit or axiom. Same work and key as in the manifests of ArithmeticTensorProductFormula and its later parts. Located only: no route of this roadmap rests on it."
+cited_for = ["§1", "§2", "§4", "§5", "§7", "§8"]
