@@ -105,15 +105,16 @@
      "id": "0.3",
      "kind": "definition",
      "name": "Window.glue",
-     "statement": "A window with b terminals and k ports: a nonempty finite set V, a connected port map on V, k distinct stubs as ordered ports, terminals with (v, 0) a stub and not a port at a terminal vertex. The glued map of windows W_i along an involution ψ of their ports. (a) It is a port map; a non-port dart has its partner in its window and is not a port; (v, 0) at a terminal vertex is a stub. (b) It is connected iff the indices are joined by chains of ports paired by ψ. (c) For I finite, total areas add over the windows.",
+     "statement": "A port map on a set S, finite or not: an involution of S × {0,1,2,3}, connected when any two elements are joined by a finite chain of partner steps, realising sockets dart by dart; on a finite S these are the port maps of NoPatchRuleByDiagonalization Layer 2. A window with b terminals and k ports: a nonempty finite set V, a connected port map on V, k distinct stubs as ordered ports, terminals with (v, 0) a stub and not a port at a terminal vertex. The glued map of windows W_i (I any set) along an involution ψ of their ports, a port map on the disjoint union, finite exactly when I is. (a) It is a port map, of NoPatchRuleByDiagonalization Layer 2 when I is finite; a non-port dart has its partner in its window and is not a port; (v, 0) at a terminal vertex is a stub. (b) It is connected iff the indices are joined by finite chains of ports paired by ψ. (c) For I finite, total areas add over the windows.",
      "hypotheses": [
       "b, k ∈ ℕ",
+      "I any set; the glued map is a port map on a set, of NoPatchRuleByDiagonalization Layer 2 when I is finite",
       "ψ an involution of the ports, fixed points allowed",
       "(c): I finite"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "D/DiskWindow.lean (Window, glue, terminals, flip_stub, flip_other, flip_term, glue_preconn_iff), D/DiskBasic.lean (join, join_flip_stub, join_flip_other, WiringReach, join_preconn_iff, totalArea_sigma)"
+      "where": "D/Map.lean (Map, Map.Reach, Map.Preconn), D/DiskWindow.lean (Window, glue, terminals, flip_stub, flip_other, flip_term, glue_preconn_iff), D/DiskBasic.lean (join, join_flip_stub, join_flip_other, WiringReach, join_preconn_iff, totalArea_sigma)"
      },
      "prerequisites": [
       "roadmap:NoPatchRuleByDiagonalization §2.1"
@@ -145,6 +146,11 @@
        "name": "nonempty_windows",
        "kind": "non-example",
        "statement": "An empty window beside a connected one would make (b) fail; windows are nonempty."
+      },
+      {
+       "name": "infinite_family",
+       "kind": "degenerate",
+       "statement": "I = ℕ, one-vertex windows with four stubs and no port, ψ empty: the glued map is a port map on an infinite set, not one of NoPatchRuleByDiagonalization Layer 2, and not connected, as no chain of indices joins 0 and 1."
       }
      ]
     },
@@ -466,9 +472,9 @@
        "statement": "2,000 random systems, ≤ 4 records, ≤ 6 keys: pattern kept, all bounds met (computed)."
       },
       {
-       "name": "tight_8P",
+       "name": "injective_code_8P",
        "kind": "computation",
-       "statement": "One record with eight distinct keys, P true: eight codes below 8."
+       "statement": "One record with sockets (0,1),(2,3),(4,5),(6,7), P true: the route's code, injective on the eight keys, uses the codes 0–7, all below 8 = 8·#P; the socket (0,1) at all four ports keeps the same matching pattern with two keys, so the bound is one of the injective construction, not of the matching pattern."
       },
       {
        "name": "merging_keys",
@@ -513,7 +519,7 @@
      "id": "4.1",
      "kind": "theorem",
      "name": "Deck.realises_full_iff",
-     "statement": "(a) Forgetting the state is a projection of the unweighted kit of L⁺ onto that of L. (b) A port map realises f : V → records of L⁺ iff it realises the first components and the messages match at every dart, stubs included.",
+     "statement": "(a) Forgetting the state is a projection of the unweighted kit of L⁺ to that of L. (b) A port map realises f : V → records of L⁺ iff it realises the first components and the messages match at every dart, stubs included.",
      "hypotheses": [
       "L a deck on b ≥ 1 terminals"
      ],
@@ -669,7 +675,7 @@
      "id": "5.3",
      "kind": "theorem",
      "name": "glue_realises_iff",
-     "statement": "(i) The glued map along ψ realises s iff s is inside-matched on every window and its port values fit ψ. (ii) For I finite, if ⟦s⟧ is balanced and a reversal-invariant P holds at s(d) exactly at the ports, the port values form a balanced multiset.",
+     "statement": "(i) For I any set, the glued map along ψ (a port map on a set, 0.3) realises s iff s is inside-matched on every window and its port values fit ψ. (ii) For I finite, if ⟦s⟧ is balanced and a reversal-invariant P holds at s(d) exactly at the ports, the port values form a balanced multiset.",
      "hypotheses": [
       "windows W_i, ψ an involution of the ports",
       "(ii): I finite"
@@ -1134,7 +1140,7 @@
      "id": "10.2",
      "kind": "theorem",
      "name": "glue_descriptors",
-     "statement": "(a) Terminals of ℓ_i(v) are those of (i, v); ports are exactly where the socket is outer. (b) Every fitting ψ glues to a realisation of (i, v) ↦ ℓ_i(v). (c) For I finite the records form Σ_i d_i, balanced iff the port sockets are.",
+     "statement": "(a) Terminals of ℓ_i(v) are those of (i, v); ports are exactly where the socket is outer. (b) For I any set, every fitting ψ glues (0.3) to a realisation of (i, v) ↦ ℓ_i(v). (c) For I finite the records form Σ_i d_i, balanced iff the port sockets are.",
      "hypotheses": [
       "(d_i) descriptors",
       "(c): I finite"
@@ -1145,6 +1151,7 @@
      },
      "prerequisites": [
       "target:0.1",
+      "target:0.3",
       "target:5.3",
       "target:9.1",
       "target:9.2",
@@ -1530,7 +1537,7 @@
     "12.3"
    ],
    "detail": "NoPatchRuleByDiagonalizationPartII plans renaming, joins, windows, glued maps and substitution in panels with its disc theory, and the filed text cites it there; that roadmap is a design not in the merge order and not earlier than this one, so a citation of it is refused, and the statements are planned here as 0.2–0.4, each saying that it belongs with that roadmap's disc theory.",
-   "needs": "Port maps renamed along bijections carry realisations, flows, total areas and panels; windows with any number of terminals glue along an involution of their ports with the expected partners, connectedness criterion and additivity of total areas; replacing terminal-free windows that lift openly along their ports by disks along their ports keeps a glued panel a panel.",
+   "needs": "Port maps renamed along bijections carry realisations, flows, total areas and panels; windows with any number of terminals, in families indexed by any set, glue along an involution of their ports into port maps on a set (port maps of NoPatchRuleByDiagonalization Layer 2 for finite families) with the expected partners, connectedness criterion and additivity of total areas; replacing terminal-free windows that lift openly along their ports by disks along their ports keeps a glued panel a panel.",
    "supplier": "NoPatchRuleByDiagonalizationPartVII",
    "section": "Layer 0: Multisets of values, renaming and glued windows (0.2–0.4)"
   }

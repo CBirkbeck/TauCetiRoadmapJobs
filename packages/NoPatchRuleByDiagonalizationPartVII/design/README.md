@@ -21,7 +21,7 @@ Below, Layer 0 holds multisets of values and glued windows; Layers 1–4 configu
 - **Multisets of values.** For f : V → X with V finite, ⟦f⟧ is the multiset of its values, Mathlib's `Multiset.map f Finset.univ.val`; for a map p and a multiset m, p(m) is the image multiset; for a finite multiset P of multisets, ΣP is their sum; #m is the number of elements of m counted with multiplicity.
 - **Kits and decks.** Kits, kits with heat and decks on b ≥ 1 terminals over a set Δ, their assembly condition, full kits, configurations at x ∈ {0, 1}^b, their costs in ℤ^Δ and weights, cost gates, the coefficients κ_φ(j, c) of a reading φ and bundle values are those of NoPatchRuleByDiagonalization §§3.3 and 3.4. An unweighted kit (1.1) is the data of a kit with heat without its weights. The *roots* of a multiset of records are its records at the terminal 0, counted with multiplicity. Windows (0.3) have any number b ∈ ℕ of terminals, and the statements of Layers 0 and 5–7 that involve no kit and no deck allow every b.
 - **Readings.** A reading of NoPatchRuleByDiagonalization §1.1 enters only through κ_φ, in 3.1 and 4.3, and both also hold with any function of the total cost in place of κ_φ(j, ·). Every other statement holds once for both readings.
-- **Maps.** Port maps, their darts V × {0, 1, 2, 3}, partners, stubs and connectedness are those of the opening of NoPatchRuleByDiagonalization Layer 2; flows exposed on a list of darts, disks and open lifts along a list, and panels with b terminals for every b ∈ ℕ are those of NoPatchRuleByDiagonalization §2.1. The map induced on a set of vertices (the darts whose partner leaves the set become stubs), partitions into connected blocks, k-sparseness and the crossing number are those of PlanarPricesInPositiveCharacteristic §2.2. Cuts of shrink a and block size K for given names, for all a, K ∈ ℕ, are those of NoPatchRuleByDiagonalization §2.3. Local rules, their messages (pairs of natural numbers), smallness at a width and partition functions with legs are those of NoPatchRuleByDiagonalization §3.2; the swap of a message (h, h′) is (h′, h).
+- **Maps.** Port maps, their darts V × {0, 1, 2, 3}, partners, stubs and connectedness are those of the opening of NoPatchRuleByDiagonalization Layer 2, on finite vertex sets; only the glued maps of infinite families of windows (0.3(a)–(b), 5.3(i), 10.2(a)–(b)) are port maps on infinite sets, as 0.3 defines them; flows exposed on a list of darts, disks and open lifts along a list, and panels with b terminals for every b ∈ ℕ are those of NoPatchRuleByDiagonalization §2.1. The map induced on a set of vertices (the darts whose partner leaves the set become stubs), partitions into connected blocks, k-sparseness and the crossing number are those of PlanarPricesInPositiveCharacteristic §2.2. Cuts of shrink a and block size K for given names, for all a, K ∈ ℕ, are those of NoPatchRuleByDiagonalization §2.3. Local rules, their messages (pairs of natural numbers), smallness at a width and partition functions with legs are those of NoPatchRuleByDiagonalization §3.2; the swap of a message (h, h′) is (h′, h).
 - **Classes.** (OL) and (SR) are the named statements of NoPatchRuleByDiagonalization §4.1, which are PlanarPricesInPositiveCharacteristic §2.2(a) and (b). A statement "given (OL)" or "given (SR)" takes the class as a hypothesis; the unconditional forms beside them (10.1(b), 11.1(b), 11.3(b)) cite PlanarPricesInPositiveCharacteristic §2.2. No input of NoPatchRuleByDiagonalization §4.3 is proved here.
 - **Numbering.** Section N.m of Layer N, for N = 1, …, 13, holds the statement that the later parts of this roadmap cite as §N(x), x being the m-th letter: §2(d) is 2.4, §8(b)(iii) is 8.2(iii), §11(d) is 11.4. Section 7.4 has no letter. Layer 0 holds the facts (M1)–(M6) on multisets, cited under these labels, and the windows.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, and D is its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. It is machine-written and unrefereed, read as text and cited by file and declaration. A Locator line names the declarations that prove the statement of its section there, one declaration for both readings; "Route detail: in full" says that the route written in the section is complete from Mathlib, the cited roadmaps and earlier sections. The library calls unweighted kits knits and configurations valid multisets; those names appear only in locators.
@@ -83,20 +83,21 @@ Route detail: in full.
 
 Define:
 
+- a *port map on a set S*, finite or not: an involution of the darts S × {0, 1, 2, 3}, with partners and stubs as for port maps; it is *connected* when any two elements of S are joined by a finite chain of elements, each holding a dart whose partner lies at the next, and it realises sockets at its darts, or records on S, as in the Conventions, dart by dart. On a finite set S these are the port maps of the opening of NoPatchRuleByDiagonalization Layer 2, with the same connectedness and realisation;
 - a *window* with b terminals and k ports, for b, k ∈ ℕ: a nonempty finite set V, a connected port map W on V, k distinct stubs s_0, …, s_(k−1) of W, its *ports* in this order, and a map terminal : V → {none, 0, …, b − 1} such that at every vertex v with a terminal the dart (v, 0) is a stub of W and not a port. A window is not asked to carry each terminal once;
-- for windows W_i (i ∈ I) with k_i ports and an involution ψ of the set {(i, j) : i ∈ I, j < k_i} of ports of the family, fixed points allowed, the *glued map*: the port map on the disjoint union of the vertex sets in which the partner of the port s_j of W_i is the port s_(j′) of W_(i′), where ψ(i, j) = (i′, j′), and the partner of every other dart of W_i is its partner in W_i. Every vertex keeps its terminal.
+- for windows W_i (i ∈ I), I any set, with k_i ports and an involution ψ of the set {(i, j) : i ∈ I, j < k_i} of ports of the family, fixed points allowed, the *glued map*: the port map on the disjoint union of the vertex sets in which the partner of the port s_j of W_i is the port s_(j′) of W_(i′), where ψ(i, j) = (i′, j′), and the partner of every other dart of W_i is its partner in W_i. Every vertex keeps its terminal. The disjoint union is finite exactly when I is, the windows being nonempty and finite.
 
 Prove:
 
-- (a) The glued map is a port map. The partner of a dart that is not a port lies in its own window and is not a port. At a vertex with a terminal, the dart (v, 0) is a stub of the glued map.
-- (b) The glued map is connected if and only if any two indices are joined by a chain of indices in which consecutive ones have ports paired by ψ.
+- (a) The glued map is a port map on the disjoint union, and a port map of NoPatchRuleByDiagonalization Layer 2 when I is finite. The partner of a dart that is not a port lies in its own window and is not a port. At a vertex with a terminal, the dart (v, 0) is a stub of the glued map.
+- (b) The glued map is connected if and only if any two indices are joined by a finite chain of indices in which consecutive ones have ports paired by ψ.
 - (c) If I is finite, the total area of a function on the darts of the glued map is the sum over i of the total areas of its restrictions to the darts of the W_i.
 
-Locator: OAI26lib, D/DiskWindow.lean (Window, glue, terminals, flip_stub, flip_other, flip_term, glue_preconn_iff) and D/DiskBasic.lean (join, join_flip_stub, join_flip_other, WiringReach, join_preconn_iff, totalArea_sigma).
+Locator: OAI26lib, D/Map.lean (Map, Map.Reach, Map.Preconn), D/DiskWindow.lean (Window, glue, terminals, flip_stub, flip_other, flip_term, glue_preconn_iff) and D/DiskBasic.lean (join, join_flip_stub, join_flip_other, WiringReach, join_preconn_iff, totalArea_sigma).
 
 *Needs:* NoPatchRuleByDiagonalization 2.1.
 
-Route: (a) ψ is an involution and so is the involution of each W_i; a dart that is not a port has its partner in W_i, and that partner is not a port, ports being stubs of W_i; the dart (v, 0) of a terminal vertex is a stub of W_i that is not a port, so the glued map keeps it a stub. (b) Along a dart the index changes only across ports paired by ψ; conversely, every W_i is connected and nonempty, so a chain of indices lifts to a chain of vertices. (c) The total area is a sum over the vertices of the disjoint union.
+Route: (a) ψ is an involution and so is the involution of each W_i, so the glued partner map is an involution of the darts of the disjoint union, a finite set when I is; a dart that is not a port has its partner in W_i, and that partner is not a port, ports being stubs of W_i; the dart (v, 0) of a terminal vertex is a stub of W_i that is not a port, so the glued map keeps it a stub. (b) Along a dart the index changes only across ports paired by ψ, so a finite chain of vertices gives a finite chain of indices; conversely, every W_i is connected and nonempty, so a finite chain of indices lifts to a finite chain of vertices. (c) The total area is a sum over the vertices of the disjoint union.
 
 Route detail: in full.
 
@@ -105,6 +106,7 @@ Route detail: in full.
 - *One window without ports.* The glued map of one window with no ports is the window itself.
 - *Nonempty windows.* If a family could contain a window with no vertex and no port, the glued map of it and a connected window would be connected while the two indices are joined by no chain; windows are nonempty, which (b) uses.
 - *A fixed port.* A port fixed by ψ stays a stub of the glued map.
+- *An infinite family.* For I = ℕ, every W_i the window on one vertex with four stubs, no terminal and no port, and ψ the empty involution, the glued map fixes every dart of a countably infinite set of vertices: a port map on that set, and no port map of NoPatchRuleByDiagonalization Layer 2. It is not connected, no finite chain joining the vertices of the indices 0 and 1, and no chain of indices joins 0 and 1, as (b) says.
 
 ### 0.4 Substitution keeps panels
 
@@ -315,7 +317,7 @@ Route detail: in full.
 **Checks.**
 
 - *Random systems.* On 2,000 random socket systems with at most four records and at most six keys, the code of the route keeps the matching pattern and meets the bounds 2·#D + 2·#D_P, 16·#X and 8·#P (computed).
-- *The bound 8·#P is attained.* One record with eight distinct keys at its ports, P true, needs eight codes, all below 8.
+- *The code on eight keys.* For one record with the sockets (0, 1), (2, 3), (4, 5), (6, 7) at its ports and P true, the code of the route is injective on the eight occurring keys, so it uses eight codes, all below 8 = 8·#P: they are 0, …, 7, so no smaller bound holds for an injective code. The bound is one of the injective construction, not of the matching pattern: no socket here is the reverse of another or of itself, and the socket (0, 1) at all four ports has the same matching pattern with the two keys 0 and 1.
 - *Injectivity on keys is needed.* The record with the sockets (a, b), (b, a), (c, c), (d, d), c ≠ d, recoded by a map sending c and d to one number, gets equal self-reverse sockets at the ports 2 and 3, and the map pairing these ports now realises it too: the matching pattern has changed.
 
 ### 3.3 Trimming
@@ -338,7 +340,7 @@ Route detail: in full.
 
 ### Examples
 
-Two lifts that make sums differ; random recodings; the tight bound 8·#P; a recoding that merges two keys; trimming ℕ to four keys.
+Two lifts that make sums differ; random recodings; the injective code on eight keys, against two keys for the same matching pattern; a recoding that merges two keys; trimming ℕ to four keys.
 
 ### Dependencies
 
@@ -346,7 +348,7 @@ Two lifts that make sums differ; random recodings; the tight bound 8·#P; a reco
 
 ## Layer 4: Decks and aggregate weights
 
-This layer projects the full kit of a deck onto its structural records, identifies the aggregate weight of a structural configuration with a closed partition function, and regroups bundle values over structural configurations.
+This layer projects the full kit of a deck to its structural records, identifies the aggregate weight of a structural configuration with a closed partition function, and regroups bundle values over structural configurations.
 
 ### 4.1 The full kit over its deck
 
@@ -354,7 +356,7 @@ For a deck L, its full kit L⁺ (NoPatchRuleByDiagonalization §3.3) has the rec
 
 Prove:
 
-- (a) Forgetting the state, (r, y) ↦ r, is a projection of the unweighted kit of L⁺ onto that of L.
+- (a) Forgetting the state, (r, y) ↦ r, is a projection of the unweighted kit of L⁺ to that of L.
 - (b) A port map realises f : V → records of L⁺ if and only if it realises the first components and the messages of the states match at every dart: the message at the partner of d is the swap of the message at d, stubs included.
 
 Locator: OAI26lib, D/GrammarProject.lean (Socket.pair, Socket.pair_swap, Deck, Deck.full, Deck.proj, Deck.match_full).
@@ -457,7 +459,7 @@ Define, for windows W_i (i ∈ I) with k_i ports (0.3) and the disjoint union of
 
 Prove:
 
-- (i) The glued map along ψ realises sockets s at the darts of the disjoint union if and only if s is inside-matched on every W_i and its values at the ports fit ψ.
+- (i) For I any set, the glued map along ψ, a port map on the disjoint union (0.3), realises sockets s at its darts if and only if s is inside-matched on every W_i and its values at the ports fit ψ.
 - (ii) If I is finite, the sockets s at the darts of the disjoint union form a balanced multiset, and P is a property of sockets, invariant under reversal, that holds at s(d) exactly when d is a port, then the multiset of the values of s at the ports is balanced.
 
 Locator: OAI26lib, D/GrammarZipper.lean (Fits, Window.Inside, flip_out, Vert, embedStub_injective, stub_bijective, inBal_boundary, match_glue_iff).
@@ -750,15 +752,15 @@ Route detail: in full.
 
 ### 10.2 Gluing descriptors
 
-Prove: for a family (d_i)_(i∈I) of descriptors with windows W_i, k_i ports and record maps ℓ_i:
+Prove: for a family (d_i)_(i∈I) of descriptors, I any set, with windows W_i, k_i ports and record maps ℓ_i:
 
 - (a) the terminal of the record ℓ_i(v) is that of (i, v) in the glued windows, and a dart of W_i is a port if and only if the socket of ℓ_i there is outer;
-- (b) for every involution ψ of the ports to which the port sockets e_(d_i)(j) fit, the glued map realises (i, v) ↦ ℓ_i(v);
+- (b) for every involution ψ of the ports to which the port sockets e_(d_i)(j) fit, the glued map, a port map on the disjoint union (0.3), realises (i, v) ↦ ℓ_i(v);
 - (c) if I is finite, the multiset of these records is Σ_i d_i, and it is balanced if and only if the multiset of the port sockets e_(d_i)(j) is.
 
 Locator: OAI26lib, D/GrammarReplace.lean (arity, windows, present, tab_present, terminal_present, stubs, cross, glue_match, bal_flat).
 
-*Needs:* 0.1, 5.3, 9.1, 9.2; NoPatchRuleByDiagonalization 3.3.
+*Needs:* 0.1, 0.3, 5.3, 9.1, 9.2; NoPatchRuleByDiagonalization 3.3.
 
 Route: (a) the conditions of a layout. (b) 5.3(i): the sockets are inside-matched by the layout and fit ψ by hypothesis. (c) (M5) for the multiset; for balance, "outer" is invariant under reversal and holds exactly at the ports by (a), so 5.3(ii) gives one direction; conversely (M6) gives a fitting ψ, (b) a realisation, and NoPatchRuleByDiagonalization §3.3(a)(i) balance.
 
@@ -786,7 +788,7 @@ The one-part decomposition.
 
 ### Dependencies
 
-10.1 uses 0.1, 0.3, 1.1, 9.1, 9.2, NoPatchRuleByDiagonalization 2.3, NoPatchRuleByDiagonalization 4.1 and PlanarPricesInPositiveCharacteristic §2.2. 10.2 uses 0.1, 5.3, 9.1, 9.2 and NoPatchRuleByDiagonalization 3.3. 10.3 uses 0.1, 1.1, 9.1, 9.3 and 10.2.
+10.1 uses 0.1, 0.3, 1.1, 9.1, 9.2, NoPatchRuleByDiagonalization 2.3, NoPatchRuleByDiagonalization 4.1 and PlanarPricesInPositiveCharacteristic §2.2. 10.2 uses 0.1, 0.3, 5.3, 9.1, 9.2 and NoPatchRuleByDiagonalization 3.3. 10.3 uses 0.1, 1.1, 9.1, 9.3 and 10.2.
 
 ## Layer 11: Exhibits
 
@@ -990,10 +992,10 @@ The n configurations over the one-part configuration, and their costs and weight
 
 This roadmap owns:
 
-- the facts (M1)–(M6) on multisets of values of functions on finite sets, (M1) being Mathlib's (0.1); renaming of port maps, windows with any number of terminals, glued maps and the theorem that substitution keeps panels (0.2–0.4);
+- the facts (M1)–(M6) on multisets of values of functions on finite sets, (M1) being Mathlib's (0.1); renaming of port maps, port maps on any set, windows with any number of terminals, glued maps of any family of windows and the theorem that substitution keeps panels (0.2–0.4);
 - unweighted kits, roots and masses, and the facts on configurations that NoPatchRuleByDiagonalization §3.4 does not state: realisations are panels with distinct sockets, a panel has one root, and a nonzero balanced multiset with at most one root is a configuration at exactly one input (Layer 1);
 - projections, the configuration criterion through a projection, the fibres over one realisation and the unique-lift criterion (Layer 2); refinements and their invariance of bundle values for every function of the total cost, matching patterns, recoding of keys on any finite set of slots and its four-port form, and trimming (Layer 3);
-- the projection of a full kit onto its deck, aggregate weights as closed partition functions, and the regrouping of bundle values over structural configurations (Layer 4);
+- the projection of a full kit to its deck, aggregate weights as closed partition functions, and the regrouping of bundle values over structural configurations (Layer 4);
 - transfer along equal multisets, socket counts, inside-matched sockets and the realisation and balance criteria for glued windows (Layer 5); the zipper (Layer 6); boundaries, their number, the factorisation over boundary messages for glued windows and for decks, and its form along any partition of the vertices of a port map (Layer 7); terminal observations, additivity and the counts of lists and multisets (Layer 8);
 - cut decks, outer sockets, layouts, descriptors and their bounds (Layer 9); unique decomposition into descriptors (Layer 10); exhibits, their discs, identities, bound and factorised weight (Layer 11); alternatives, catalogs, the expanded deck and its assembly theorem (Layer 12); choices, the bijection onto the configurations over a structural configuration, and the accounting (Layer 13).
 
