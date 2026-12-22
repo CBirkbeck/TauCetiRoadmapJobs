@@ -1164,12 +1164,12 @@
   },
   {
    "slug": "rme-mw-balanced-splits",
-   "title": "Multiplicative weights against best responses; balanced splits",
+   "title": "Balanced splits by multiplicative weights",
    "neededBy": [
     "9.2"
    ],
-   "detail": "(a) For payoffs in [0, R] and 0 < eps <= 1, Hedge at eta = eps/R gives sum_t M(i_t, j) <= (1+eps) sum_t <q_t, M(i_t, .)> + (R/eps) ln|J|, hence rows of mean at most (1 + 2 eps) v for N >= R ln|J|/(eps^2 v). (b) The sequential colouring minimising the potential Phi_j has Phi_n <= 2|S| and #{i in S : c_i = b} <= (1/2 + eps)|S| + ln(2|S|)/(2 eps). Not a corollary of RegretMinimizationAndEquilibria 1.2 (additive bound).",
-   "needs": "RegretMinimizationAndEquilibria states Hedge with an additive regret bound only; the multiplicative (1 + eps) form and the balanced split by a potential are missing.",
+   "detail": "The sequential colouring of 1, ..., n minimising the potential Phi_j of a finite nonempty family S of sets at 0 < eps < 1 has Phi_n <= 2|S| and #{i in S : c_i = b} <= (1/2 + eps)|S| + ln(2|S|)/(2 eps). Multiplicative weights against best responses, with the rows they give, is the section ArithmeticTensorProductFormulaPartVI adds to the same layer.",
+   "needs": "RegretMinimizationAndEquilibria states Hedge and its regret bounds; the balanced split by a multiplicative potential is missing.",
    "supplier": "RegretMinimizationAndEquilibria",
    "section": "Layer 2: two-player zero-sum matrix games (new §2.3)"
   }

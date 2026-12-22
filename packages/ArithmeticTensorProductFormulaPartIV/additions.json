@@ -1,0 +1,4 @@
+{"additions": [
+  {"slug": "ap-closeness-calculus", "supplier": "ArithmeticTensorPrices", "layer": "Layer 3: Integral determinants under two errors", "id": "3.6", "title": "Calculus of P-closeness"},
+  {"slug": "rme-mw-balanced-splits", "supplier": "RegretMinimizationAndEquilibria", "layer": "Layer 2: two-player zero-sum matrix games", "id": "2.3", "title": "Balanced splits by multiplicative weights"}
+]}
