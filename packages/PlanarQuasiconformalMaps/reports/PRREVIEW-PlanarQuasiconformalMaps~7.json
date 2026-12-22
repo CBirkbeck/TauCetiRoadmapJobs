@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PlanarQuasiconformalMaps~7",
+  "head": "eae86af6e88e0f3161644f46a278002fe7f98013",
+  "pr": 7280,
+  "folder": "PlanarQuasiconformalMaps",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 70d7067; this round checked the pull request's title and description against the folder's change and the head (two small corrections: the 'Left open' bullet names the last item of 2.5 instead of Mori's theorem; the Tau Ceti input swap of 1.2 and 7.1 and a removed Scope sentence are unstated). Re-ran the dependency check (0 problems), the section check (0 findings), the signs check (0 problems) and the elaboration of Suggested.lean (16 sorry warnings, no error); opened the two library declarations the change cites at the pins; fingerprint record kinds for the folder read against the text. Seeded-sample locators into paywalled books remain not verifiable.",
+  "text": "9082ecbfecc9dfca",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "eae86af6e88e0f3161644f46a278002fe7f98013",
+   "head": "eae86af6e88e0f3161644f46a278002fe7f98013",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "00686a490b836c94",
+   "to": "9082ecbfecc9dfca"
+  }
+ }
+}
