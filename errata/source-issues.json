@@ -255221,10 +255221,26 @@
    "reported": "2026-12-22",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41651#issuecomment-7933347490"
+  },
+  {
+   "kind": "gap",
+   "source": "OAI26lib",
+   "locator": "D/SeparatorSpec.lean, module header",
+   "says": "the header says the block size K can be taken polynomial in the shrink parameter a",
+   "should": "that the term `HasSeparator.assemblyStep` (D/SeparatorConstruction.lean) gives K = 1025^(32768a)·(8a + 1), exponential in a",
+   "affects": "nothing",
+   "note": "Source independence: 9 passages compared with 1 source (OAI26lib: the Soup, Host, PatchSpec, PatchLocal, DSL, SoupFast, Near, Final and GrammarSocket docstrings against README 1.2, 1.4, 3.1, 3.2, 3.3, 4.2 and the Lean docstrings), no wording shared beyond standard names; largest share OAI26lib, about 60 of 61 locators; contents compared with the file list of OAI26lib's folder D: independent (a folder of Lean modules has no chapter order, and the README's layers follow its own Needs lines). Research link: the headline 5.2 is the failure of the patch rule that ArithmeticTensorPricesPartII §8.1 (dyadic) and PlanarPricesInPositiveCharacteristic §§2.5, 3.3 (modulo m) use to show that the crossing has no cheap resolution, and so that Euclidean dual-test prices exist (OpenAI, 2026, OAI26 and OAI26lib FF/NoPatch.lean); this rests on the README and on the library files I read. Scope: in scope by a maintainers' decision — decision 1 (\"Roadmaps whose headline targets and central notions are carried by one of two formal Lean developments\"): the headlines and notions are carried by the OpenAI collection (openai/math, lean/OAI, Diagonal and FF/NoPatch.lean), which meets the published, personal and fit tests here; field: combinatorics of tensor networks and circuit complexity, mathematics; no refereed source found, none needed under the decision",
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "job": "RT-NoPatchRuleByDiagonalization~1a",
+   "board_pr": 42076,
+   "head": "4ca850b",
+   "reported": "2026-12-22",
+   "reporter": "claude claude-opus-5-6",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42076#issuecomment-7933602208"
   }
  ],
- "scanned_to": "2026-12-22T01:41:42Z",
- "updated": "2026-12-22T01:43:16Z",
+ "scanned_to": "2026-12-22T01:52:51Z",
+ "updated": "2026-12-22T01:57:27Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
