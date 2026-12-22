@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers equal the PDF positions (running heads checked on pp. 49-50). Cite printed numbers and pages only, never the lines of build/main.tex. Same file and key as in packages/TwistedBundlesAndHermitianPencils/sources.toml, packages/RankGapsOnThickCrosses/sources.toml and packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
-cited_for = ["Scope (comparison with the manuscript)", "Layer 4 (comparison: the endpoint surface and display (8.1))"]
+cited_for = ["Scope (relation to the manuscript)", "Layer 4 (comparison: the endpoint surface and display (8.1))", "Downstream consumers (Theorem 3.11)"]
 
 [[source]]
 id = "OAI26lib"
@@ -34,7 +34,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. Cite declarations by file and name, never by line. Same key as in packages/TwistedBundlesAndHermitianPencils/sources.toml, packages/RankGapsOnThickCrosses/sources.toml and packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
-cited_for = ["Layers 1-4 (Locator lines)", "Scope (relation to Part III)"]
+cited_for = ["Layers 1-4 (Locator lines)", "Conventions (iii) and (iv) (class hypotheses and the terms supplying them)", "Scope (relation to Part III)"]
 
 [[source]]
 id = "StacksVarieties"
@@ -51,4 +51,21 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "chapter PDF as downloaded on 2026-12-21; cite by tag"
-cited_for = ["Layer 2 (filed section 10(c) and its supplier addition to SchemeAndStackFoundations section 4.13)"]
+cited_for = ["Exact supplier contracts (the section this roadmap adds to SchemeAndStackFoundations Layer 4 on connectedness of ample divisors, used in 2.2)"]
+
+[[source]]
+id = "StacksMorphisms"
+authors = "The Stacks project authors"
+title = "The Stacks project, Chapter Morphisms of Schemes"
+year = 2026
+locator_scheme = "tag"
+locator = "Definition 39.1 (tag 01VM, p. 86: relatively very ample invertible modules); Lemma 38.7 (tag 0892, p. 85: the pullback of an ample invertible module along a quasi-affine morphism is ample); Lemma 44.7 (tag 01WE, p. 103: composites of H-projective morphisms, through the Segre embedding)"
+url = "https://stacks.math.columbia.edu/download/morphisms.pdf"
+fetched_from = "https://stacks.math.columbia.edu/download/morphisms.pdf"
+fetched_at = "2026-12-21T18:37:04Z"
+sha256 = "d4496f8db47d0e29940d8724b3669491e8e14c2925cc76d42881208e30fad1a7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "chapter PDF as downloaded on 2026-12-21; cite by tag, pages as printed in that PDF"
+cited_for = ["1.2 (route of (a))", "2.1 (relative very ampleness)", "2.2 (route of (f))", "Exact supplier contracts (the section this roadmap adds to AlgebraicModuliForArithmeticGeometry Layer 1)"]
