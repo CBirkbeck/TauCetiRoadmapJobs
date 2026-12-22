@@ -1025,7 +1025,7 @@
           "id": "5.1",
           "kind": "definition",
           "name": "Legendrian links, projections and Reeb chords",
-          "statement": "Legendrian links in (ℝ³, ker(dz − y dx)), fronts, Lagrangian projections, Reeb chords as double points, chord-generic and front-generic links, strands; the chords with no endpoint at a cusp are the critical points of differences of pairs of strands, transverse exactly when nondegenerate, so that, when no chord ends at a cusp and no three strands have equal slopes at the same x, chord-genericity is nondegeneracy of these critical points.",
+          "statement": "Legendrian links in (ℝ³, ker(dz − y dx)), fronts, Lagrangian projections, Reeb chords as double points, chord-generic and front-generic links, cusp points (the zeros of dx on Λ) and strands (the connected components of Λ minus its cusp points, each the lift (x, f′(x), f(x)) of a graph in the front, so that the two points of Λ over a front crossing lie on different strands); the chords with no endpoint at a cusp point are the critical points of differences of pairs of strands, transverse exactly when nondegenerate, so that, when no chord ends at a cusp point and no three strands have equal slopes at the same x, chord-genericity is nondegeneracy of these critical points.",
           "hypotheses": [
             "Λ compact one-dimensional submanifold tangent to ξ_st"
           ],
@@ -1050,7 +1050,7 @@
             {
               "name": "chords_eq_critical",
               "role": "characterisation",
-              "statement": "chords with no endpoint at a cusp are critical points of differences of strands, transverse double points exactly when nondegenerate"
+              "statement": "chords with no endpoint at a cusp point are critical points of differences of strands, transverse double points exactly when nondegenerate"
             }
           ],
           "tests": [
@@ -1125,7 +1125,7 @@
           "id": "5.3",
           "kind": "definition",
           "name": "Maslov potentials and degrees",
-          "statement": "ℤ/2r-valued Maslov potentials (r the gcd of rotation numbers), base-pointed ℤ-valued potentials, degrees of chords |a| = m(a⁺) − m(a⁻) + I(a) − 1, of base points m(t⁻) − m(t⁺), and of crossings and right cusps of Ng's resolution.",
+          "statement": "ℤ/2r-valued Maslov potentials on Λ minus its cusp points, constant on strands (r the gcd of rotation numbers), base-pointed ℤ-valued potentials on Λ minus cusp points and base points, degrees of chords |a| = m(a⁺) − m(a⁻) + I(a) − 1, of base points m(t⁻) − m(t⁺), and of crossings and right cusps of Ng's resolution.",
           "hypotheses": [
             "Λ chord-generic or front-generic"
           ],
@@ -1141,7 +1141,7 @@
             {
               "name": "MaslovPotential",
               "role": "definition",
-              "statement": "the ℤ/2r form"
+              "statement": "the ℤ/2r form, a function on Λ minus its cusp points"
             },
             {
               "name": "BasePointedMaslovPotential",
@@ -1174,6 +1174,11 @@
               "name": "constant_difference",
               "kind": "characterisation",
               "statement": "two Maslov potentials of a connected knot, or two base-pointed potentials with the same base points and equal jumps, differ by a constant, so chord degrees of one component do not depend on the choice"
+            },
+            {
+              "name": "potential_on_Lambda",
+              "kind": "non-example",
+              "statement": "over the crossing of the branches z = 0 and z = x lie the two points (0, 0, 0) and (0, 1, 0) of Λ, on different strands; on two rotation-zero components they may carry 0 and 1, giving crossing degree −1, whereas components of the front image minus cusps would join them and force degree 0"
             },
             {
               "name": "jump_dependence",

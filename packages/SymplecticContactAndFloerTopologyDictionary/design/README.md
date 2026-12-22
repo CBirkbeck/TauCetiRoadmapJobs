@@ -688,19 +688,26 @@ is a trajectory `{(x, y)} × [z₋, z₊]` of `∂_z` of positive length `z₊ �
 `a^± = (x, y, z_±)` on `Λ`; Reeb chords correspond to the double points of the Lagrangian projection
 (EN18 §3.1). `Λ` is **chord-generic** if its Lagrangian projection is an immersion whose only
 multiple points are finitely many transverse double points, and **front-generic** if its front has
-only semicubical cusps and transverse double points, with distinct `x`-coordinates (EN18 §2.1). A
-**strand** is a component of the front minus its cusps; over an interval in `x` it is the graph of a
-function `z = f(x)` whose slope is the `y`-coordinate.
+only semicubical cusps and transverse double points, with distinct `x`-coordinates (EN18 §2.1). The
+**cusp points** of `Λ` are the points at which the restriction of `dx` to `Λ` vanishes; when `Λ` is
+front-generic they are finitely many, one over each cusp of the front. A **strand** is a connected
+component of `Λ` minus its cusp points, seen through its front projection: `dx` does not vanish on
+it, so `x` is strictly monotone along it and the strand is `{(x, f′(x), f(x)) : x ∈ I}` for a
+function `f` on an open interval `I`; its front image is the graph of `z = f(x)`, whose slope is the
+`y`-coordinate. A strand lies in `Λ`, not in the front: over a crossing of the front lie two points
+of `Λ`, with the same `x` and `z` and different `y`, and they lie on two different strands (EN18
+Remark 3.4).
 
 The section states, to be proved: the Lagrangian projection restricted to `Λ` is an immersion, and
-`Λ` is recovered from its front by `y = dz/dx`; the Reeb chords with no endpoint at a cusp of the
-front are the pairs of strands `f₊ > f₋`, both defined near a point `x₀`, at which `x₀` is a critical
+`Λ` is recovered from its front by `y = dz/dx`; the Reeb chords with no endpoint at a cusp point
+are the pairs of strands `f₊ > f₋`, both defined near a point `x₀`, at which `x₀` is a critical
 point of `f₊ − f₋`, the chord lying over `(x₀, f₊′(x₀))`; and such a chord is a transverse double
 point of the Lagrangian projection exactly when `x₀` is a nondegenerate critical point. Hence, if no
-Reeb chord ends at a cusp and no three points of `Λ` have the same Lagrangian projection (no three
-strands with equal slopes at the same `x`), `Λ` is chord-generic exactly when these critical points
-are nondegenerate. Without the second assumption nondegeneracy of every pair does not suffice, and
-the definition's exclusion of multiple points of higher order is a separate condition (Checks).
+Reeb chord ends at a cusp point and no three points of `Λ` have the same Lagrangian projection (no
+three strands with equal slopes at the same `x`), `Λ` is chord-generic exactly when these critical
+points are nondegenerate. Without the second assumption nondegeneracy of every pair does not
+suffice, and the definition's exclusion of multiple points of higher order is a separate condition
+(Checks).
 
 **Checks.**
 - The **standard unknot** has front `z = ±(1 − x²)^{3/2}`, `|x| ≤ 1`, with two semicubical cusps
@@ -740,19 +747,21 @@ passing in front, minus half the number of cusps (EN18 §2.2; Ng03 §2.2).
 ### 5.3 Maslov potentials and degrees of chords
 
 Let `r = gcd(rot(Λ₁), …, rot(Λ_c)) ≥ 0`, with `ℤ/0ℤ = ℤ`. A **Maslov potential** is a function `µ`
-from the front minus its cusps to `ℤ/2r`, constant on each strand, such that at each cusp the upper
-strand has potential one larger than the lower. A **base-pointed Maslov potential** is, for a finite
-set `B ⊂ Λ` of base points with at least one on each component and none at cusps or chord
-endpoints, a locally constant `m : Λ ∖ (cusps ∪ B) → ℤ` with the same rule at cusps (EN18
-Remark 3.4).
+from `Λ` minus its cusp points (§5.1) to `ℤ/2r`, constant on each strand, such that at each cusp
+point, of the two strands that end there, the upper one in the front has potential one larger than
+the lower. A **base-pointed Maslov potential** is, for a finite set `B ⊂ Λ` of base points with at
+least one on each component and none at cusp points or chord endpoints, a locally constant
+`m : Λ ∖ (cusp points ∪ B) → ℤ` with the same rule at cusp points (EN18 Remark 3.4). Both are
+functions on `Λ`, not on the front: the two strands through a crossing of the front carry values of
+their own.
 
 For a chord `a` of a chord-generic `Λ` whose endpoints lie on strands `f₊ > f₋`, its **degree** is
 `|a| = m(a⁺) − m(a⁻) + I(a) − 1`, where `I(a) = 1` if `x(a)` is a local maximum of `f₊ − f₋` and
 `I(a) = 0` if it is a local minimum. A base point `t ∈ B` has degree `|t| = m(t⁻) − m(t⁺)`, the
 values just before and just after `t` in the orientation of `Λ`. For a front-generic `Λ`, the
 generators of Ng's resolution are the crossings and right cusps of the front; a crossing `a` has
-degree `m(a₋) − m(a₊)`, with `a₋` the strand of more negative slope, and right cusps have degree `1`
-(EN18 Remark 3.4 and §3.3; Ng03 §2.2).
+degree `m(a₋) − m(a₊)`, with `a₋` and `a₊` the strands through `a` of more negative and of more
+positive slope, and right cusps have degree `1` (EN18 Remark 3.4 and §3.3; Ng03 §2.2).
 
 **Checks.**
 - On the standard unknot the potential is `1` on the upper strand and `0` on the lower one, up to a
@@ -765,12 +774,19 @@ degree `m(a₋) − m(a₊)`, with `a₋` the strand of more negative slope, and
   resolution sits at a local maximum of the difference, and the degree formula gives
   `m(a₋) − m(a₊)`, matching EN18 Remark 3.4.
 - Two Maslov potentials of a connected knot differ by a constant: their difference is constant on
-  each strand, and the cusp rule makes it agree on the two strands meeting at a cusp. So degrees of
-  chords of one component do not depend on the choice. The same holds for two base-pointed
-  potentials with the same set of base points and the same jump at every base point: their
-  difference is locally constant off the cusps and base points and extends continuously across
-  both, so it is constant on each component. On a two-component link the potentials can be shifted
-  independently, which shifts the degrees of mixed chords by the difference of the shifts.
+  each strand, and the cusp rule makes it agree on the two strands meeting at a cusp point. So
+  degrees of chords of one component do not depend on the choice. The same holds for two
+  base-pointed potentials with the same set of base points and the same jump at every base point:
+  their difference is locally constant off the cusp points and base points and extends continuously
+  across both, so it is constant on each component. On a two-component link the potentials can be
+  shifted independently, which shifts the degrees of mixed chords by the difference of the shifts.
+- The potential lives on `Λ`, not on the front. Near a crossing at `x = 0` take the branches `z = 0`
+  and `z = x`; their points over the crossing are `(0, 0, 0)` and `(0, 1, 0)` of `Λ`, on two
+  strands. When the branches lie on different components of rotation number `0`, shifting one
+  component's potential (previous Check) gives them the values `0` and `1`, and the crossing has
+  degree `0 − 1 = −1`. Taking strands to be components of the front image minus its cusps would join
+  the two branches through the crossing point into one X, force equal values there, and give every
+  crossing degree `0`.
 - Without equal jumps the degrees change. Put two base points on the upper strand of the standard
   unknot, one on each side of the upper endpoint of its chord, and add `2` to the potential of the
   first Check on the arc between them that contains that endpoint. The cusp rule still holds, and
