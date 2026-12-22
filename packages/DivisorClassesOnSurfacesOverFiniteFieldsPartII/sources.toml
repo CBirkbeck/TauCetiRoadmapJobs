@@ -1,0 +1,110 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DivisorClassesOnSurfacesOverFiniteFieldsPartII"
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "theorem"
+locator = "Section 13.1, Lemma 13.1 (p. 62) and Proposition 13.2 with its proof (pp. 62-63)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T11:38:40Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); page numbers are the printed ones; the labels of build/main.tex are not the printed numbers, so only the PDF numbering is cited"
+cited_for = ["8", "9"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: PicardSchemes (Spec, Neutral, Eval, Morph, RepSpec with class Picard, Rep, TanSpec with class Tangent, Tangent, DegreeSpec with class DegreeDivisible, Degree, Projective, ReducedImage, Project, BertiniSpec with class Bertini, Bertini, ProjectSpec with classes PicVar, JacobianRetract and PicProjector, Torsion); AbelianVarieties (IsDual, DualSpec, IsogenySpec); Assembly/BirchSwinnertonDyer.lean (closed terms PicCore.Picard.functionBSD, PicVar.functionBSD, JacobianRetract.functionBSD); folder lean/OAI/NumberTheory/Transcendence (Geo, MixedTate/AV)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/PicardSchemes/ProjectSpec.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/PicardSchemes/ProjectSpec.lean"
+fetched_at = "2026-12-22T11:41:50Z"
+sha256 = "ef0eb9bf1930ed4f713e2aaa0b97617c37142850d65121dfeceb1385422d70e4"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "commit 25d68c0 of github.com/openai/math (lean/LICENSE: Apache License 2.0); machine-written, not refereed; read as text, nothing built"
+cited_for = ["2", "3", "4", "5", "6", "7", "8"]
+
+[[source]]
+id = "KLE05"
+authors = "Steven L. Kleiman"
+title = "The Picard scheme"
+year = 2005
+venue = "Fundamental Algebraic Geometry: Grothendieck's FGA Explained, Math. Surveys Monogr. 123, AMS, 2005, Chapter 9"
+arxiv = "math/0504020v1"
+locator_scheme = "theorem"
+locator = "Theorem 5.4 (p. 37); Remark 5.6 and Exercise 5.7 (p. 39); Definition 5.9 (p. 41); Proposition 5.10 (pp. 41-42); Theorem 5.11 (p. 42)"
+url = "https://arxiv.org/abs/math/0504020v1"
+fetched_from = "https://arxiv.org/pdf/math/0504020v1"
+fetched_at = "2026-12-22T11:39:12Z"
+sha256 = "cc14e62f0ebebb8617777651bbcd08bb7548cb9fe955f3a25bb6491c5f3beeaa"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1 numbering and pages (PDF page = printed page); the published chapter numbers the same statements 9.5.x"
+cited_for = ["A1", "4", "G2"]
+
+[[source]]
+id = "BRI16"
+authors = "Michel Brion"
+title = "Some structure theorems for algebraic groups"
+year = 2015
+venue = "Proceedings of Symposia in Pure Mathematics (notes of the 2015 Clifford Lectures)"
+arxiv = "1509.03059v3"
+locator_scheme = "theorem"
+locator = "Lemma 2.9.1 and Proposition 2.9.2 (p. 26); Theorem 5.2.2 and its proof (pp. 44-45)"
+url = "https://arxiv.org/abs/1509.03059v3"
+fetched_from = "https://arxiv.org/pdf/1509.03059v3"
+fetched_at = "2026-12-22T11:41:01Z"
+sha256 = "dd956bc2ef9b7d148be05fdabc92aefa5ace28582c721afc0f2e2ef8c2225ea7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3 numbering and pages (PDF page = printed page)"
+cited_for = ["A2", "6"]
+
+[[source]]
+id = "POO04"
+authors = "Bjorn Poonen"
+title = "Bertini theorems over finite fields"
+year = 2004
+venue = "Ann. of Math. (2) 160 (2004), no. 3, 1099-1127"
+doi = "10.4007/annals.2004.160.1099"
+arxiv = "math/0204002v1"
+locator_scheme = "theorem"
+locator = "Theorem 1.2 (p. 2); Corollary 3.4 (p. 10); Theorem 3.7 and Remarks 1-2 after it (p. 11)"
+url = "https://arxiv.org/abs/math/0204002v1"
+fetched_from = "https://arxiv.org/pdf/math/0204002v1"
+fetched_at = "2026-12-22T11:39:18Z"
+sha256 = "7d221287249075b517e900132599153d6faf2a17aa44005a02cf717baec3af4b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1 numbering and pages (PDF page = printed page)"
+cited_for = ["G1"]
+
+[[source]]
+id = "GAB01"
+authors = "O. Gabber"
+title = "On space filling curves and Albanese varieties"
+year = 2001
+venue = "Geometric And Functional Analysis 11 (2001), no. 6, 1192-1200"
+doi = "10.1007/s00039-001-8228-2"
+locator_scheme = "theorem"
+locator = "Corollary 1.6; Proposition 2.4 (as cited in POO04, p. 1 and Remarks after Theorem 3.7, p. 11)"
+url = "https://doi.org/10.1007/s00039-001-8228-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["G1"]
