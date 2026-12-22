@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15845 mistakes recorded on the board: 8897 misprints, 4176 errors, 2248 gaps, 524 unparsed bullets.
+15847 mistakes recorded on the board: 8897 misprints, 4176 errors, 2250 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12382,6 +12382,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §3.3, display following (3.8), printed p. 20 (Kadiri line 961): the source says the scaled rational expression has prefactor 1/ℒ; it should be ℒ, because each term before scaling is proportional to ℒ; affects the proof. Found by ZerosOfLFunctions (ERRATA-ZerosOfLFunctions at cce2e04, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at §§3.1–3.3, printed pp. 16, 17, 20 (Kadiri line 689, Kadiri line 777, Kadiri line 938): the source says to apply Lemma 2.5 using equations (2.32)–(2.34); it should be a reference to Lemma 2.6, which contains those equations; affects nothing. Found by ZerosOfLFunctions (ERRATA-ZerosOfLFunctions at cce2e04, 2026-10-23, codex gpt-6-astra).
 
+## KAH23
+
+- **Gap** at Théorème 1, proof, printed p. 7: the source says an alteration with smooth projective source over any finitely generated field; it should be pass to a finite purely inseparable extension first, de Jong's theorem giving only a regular source otherwise; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 6f6dd7c, 2026-12-22, claude fable).
+
 ## Kakde, arXiv:1008.0142v3
 
 - **Error** at Lemma 118, second case, p. 87: the source says a trace-multiplier equality that fails (checked on C_{p²} × C_{p²}); it should be the multiplier (|H̃|/|P′|)·|⟨h⟩|·i_P², using compatible generators and |P′| dividing |H̃|, after which the lemma's containment survives; affects the proof. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
@@ -14806,6 +14810,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Lemma 6.7 and the exponent in Theorem 0.2, printed pp. 337 and 299: the source says the torsion contribution omits a unipotent-dimension term; it should be use the corrected exponent and contribution; affects a stated result; corrected in print at MIL88 §6, Lemma 6.3 and Proposition 6.4, printed p. 94. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 970c840, 2026-12-22, codex gpt-6-astra).
 - **Error** at Lemma 6.7, printed p. 337: the source says the source omits a unipotent-dimension contribution to the exponent; it should be include that contribution and the corrected general exponent; affects a stated result; corrected in print at MIL88 §6, Lemma 6.3 and Proposition 6.4, printed p. 94. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 9d31013, 2026-12-22, codex gpt-6-astra).
 - **Gap** at Proposition 1.15, printed p. 310: the source says the source's argument omits the off-slope kernel and cokernel comparison; it should be include that comparison; affects the proof; corrected in print at MIL88 §8, printed p. 100. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at ad84bdb, 2026-12-21, codex gpt-6-astra).
+- **Gap** at Proposition 1.15, proof, printed p. 310: the source says the source deduces the short exact sequences from degeneration alone; it should be also treat the other graded pieces, where `1 − p^(j)F` is bijective; affects the proof; corrected in print at MIL88 §8, printed p. 100. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 6f6dd7c, 2026-12-22, claude fable).
 
 ## Miller–Sturmfels
 
