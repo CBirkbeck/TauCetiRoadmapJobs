@@ -490,6 +490,11 @@
        "name": "P3",
        "kind": "computation",
        "statement": "H^4(P^3, Q_l(2)) = Q_l spanned by a line, the image of a plane"
+      },
+      {
+       "name": "mixedDimension",
+       "kind": "non-example",
+       "statement": "X = P^2 disjoint union P^1 has dim 2 and H^2(X_kbar, Q_l(1))^F = Q_l + Q_l (a line on P^2, a point on P^1); curves in P^2 give the first summand and the cycle P^1 has its class in H^0, so one-cycles give only Q_l + 0 in degree 2 dim X - 2 = 2: pure dimension is needed. P^2 disjoint union P^2 (pure dimension 2): the two line classes span Q_l^2"
       }
      ]
     },

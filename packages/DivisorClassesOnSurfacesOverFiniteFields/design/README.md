@@ -16,10 +16,10 @@ headline theorems are these.
 
 - *Divisors and one-cycles.* Given SurfaceTate(p), for every smooth projective variety `X` over a
   field `K` finitely generated over `𝔽_p` and every `ℓ ≠ p`, `Pic(X) ⊗ ℚ_ℓ` maps onto the Galois
-  invariants of `H²(X_{K^sep}, ℚ_ℓ(1))`, one-dimensional cycles span the invariants in degree
-  `2 dim X − 2`, and over a finite field `Pic(X) ⊗ ℤ_ℓ` maps onto the invariants with `ℤ_ℓ`
-  coefficients and Frobenius acts semisimply on the generalized eigenspaces of `H²(X_k̄, ℚ_ℓ(1))` for
-  roots of unity.
+  invariants of `H²(X_{K^sep}, ℚ_ℓ(1))`, when `X` has pure dimension `e ≥ 2` one-dimensional cycles
+  span the invariants of `H^(2e−2)(X_{K^sep}, ℚ_ℓ(e − 1))`, and over a finite field `Pic(X) ⊗ ℤ_ℓ`
+  maps onto the invariants with `ℤ_ℓ` coefficients and Frobenius acts semisimply on the generalized
+  eigenspaces of `H²(X_k̄, ℚ_ℓ(1))` for roots of unity.
 - *One surface.* If a smooth projective surface `Y` over `𝔽_q` satisfies the divisor statement at one
   `ℓ ≠ p`, then its Brauer group is finite, the pole of `ζ(Y, s)` at `s = 1` has order the Picard
   number of `Y`, and, when `Y` is geometrically connected, the Artin–Tate formula holds.
@@ -571,6 +571,11 @@ homeomorphism `X_K̄ → X_(K^s)` (EtaleCohomologyFoundations §F.0.4), with `Ga
 
 - For `e = 2` the statement is §3.3 (a).
 - For `X = ℙ³`, `H⁴(ℙ³, ℚ_ℓ(2)) = ℚ_ℓ` is spanned by a line, the image of a plane under `η`.
+- *Pure dimension.* `X = ℙ² ⊔ ℙ¹` over a finite field has dimension `2`, and Frob fixes all of
+  `H²(X_k̄, ℚ_ℓ(1)) = ℚ_ℓ ⊕ ℚ_ℓ`, spanned by the class of a line in `ℙ²` and that of a point of `ℙ¹`.
+  A curve in `ℙ²` has its class in the first summand, and the one-dimensional cycle `ℙ¹` has its class
+  in `H⁰`, so one-cycles give only `ℚ_ℓ ⊕ 0` in degree `2 dim X − 2 = 2`: the statement needs pure
+  dimension. On `ℙ² ⊔ ℙ²`, of pure dimension `2`, the two line classes span `ℚ_ℓ²`.
 
 ### 3.5 Morrow's variational theorem for divisors and the lifting criterion
 
