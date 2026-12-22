@@ -1,11 +1,11 @@
 ### 3.6 Calculus of P-closeness
 
-Let P, P′, Q, R, k and m be integers ≥ 0, x, y and z complex numbers, and I a finite set; ⌈log₂ n⌉ is Mathlib `Nat.clog` 2 n, which is 0 for n ≤ 1.
+Let P, P′, Q, R, k and m be integers ≥ 0, x, y and u complex numbers, and I a finite set; ⌈log₂ n⌉ is Mathlib `Nat.clog` 2 n, which is 0 for n ≤ 1.
 
 - (a) *Sums.* If x_i is P-close to y_i for every i ∈ I and P′ + ⌈log₂|I|⌉ ≤ P, then Σ_i x_i is P′-close to Σ_i y_i.
 - (b) *Shifts.* If x is P-close to y, i ∈ ℤ and P′ + |i| ≤ P, then 2^i·x is P′-close to 2^i·y.
 - (c) *Gaussian coefficients.* If x is P-close to y, a is a Gaussian integer with |a| ≤ 2^k and P′ + k ≤ P, then a·x is P′-close to a·y.
-- (d) *Transitivity.* If x is P-close to y, y is Q-close to z and R < min(P, Q), then x is R-close to z.
+- (d) *Transitivity.* If x is P-close to y, y is Q-close to u and R < min(P, Q), then x is R-close to u.
 - (e) *Far terms.* If a is a Gaussian integer with |a| ≤ 2^m, i ∈ ℤ and |i| ≥ P′ + m, then 2^i·a is P′-close to 0.
 
 No published source is cited; OAI26lib (HeckeWeil/Flats/Near.lean, Near.sum, Near.shift, Near.mul_coeff, Near.trans and Near.far) has the rational forms, as context only.

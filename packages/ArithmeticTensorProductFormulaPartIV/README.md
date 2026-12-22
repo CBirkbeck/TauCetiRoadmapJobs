@@ -10,7 +10,7 @@ Headline theorems:
 - At every scale one taggable worker w realises every task t exactly: some plan p has t(x) = p(w, x) for every exterior x.
 - For every market there is N > 0 such that for every finite set of demand wires and all L, H > 0 some B > 0 gives every request, at all widths w ≥ N·mass and b ≥ B·mass, a sound form: its tickets sum exactly to the indicator that the pins agree, carry a balance certificate of mass N·mass, and are charged at most any quote plus ε·mass + N·(lo + hi) + B.
 
-ArithmeticTensorProductFormula supplies layouts, exact prices and views; ArithmeticTensorProductFormulaPartIII flats; ArithmeticTensorPricesPartII dual-test prices and their laws; ArithmeticTensorPrices P-closeness of complex numbers with its calculus of sums, shifts and products; BooleanCircuitsAndBitArithmetic circuits, codes, networks, stable sorting and lookup. RegretMinimizationAndEquilibria states, beside Hedge, multiplicative weights against best responses and balanced splits, with which the split of Layer 9 is compared. ArithmeticTensorProductFormulaPartVII builds the press on the objects at a scale and proves the feedback class from the stamp and deployment classes stated here and the strategy class of ArithmeticTensorProductFormulaPartVI.
+ArithmeticTensorProductFormula supplies layouts, exact prices and views; ArithmeticTensorProductFormulaPartIII flats; ArithmeticTensorPricesPartII dual-test prices and their laws; ArithmeticTensorPrices P-closeness of complex numbers with its calculus of sums, shifts and products; BooleanCircuitsAndBitArithmetic circuits, codes, networks, stable sorting and lookup. RegretMinimizationAndEquilibria states balanced splits by multiplicative weights, with which the split of Layer 9 is compared. ArithmeticTensorProductFormulaPartVII builds the press on the objects at a scale and proves the feedback class from the stamp and deployment classes stated here and the strategy class of ArithmeticTensorProductFormulaPartVI.
 
 Below, Layers 1–2 hold scales and the two errors, Layers 3–4 circuits, sorting and lookup, Layer 5 paid functions, Layers 6–7 the objects at a scale with Feedback, Speed and Trip, Layer 8 the four classes of the induction, Layer 9 exact deployment and Layer 10 the stamp class.
 
@@ -28,7 +28,7 @@ Below, Layers 1–2 hold scales and the two errors, Layers 3–4 circuits, sorti
 - **Views and prices.** Views of a set X on a set of points are those of ArithmeticTensorProductFormula §3.1: an equivalence relation ~_a on X for each point a, the full relation off a finite support. A function on X is *seen at* a under V when it is constant on the classes of ~_a. A view W *sees at least what* V sees when x ~_a y under W implies x ~_a y under V at every point a. Layouts and exact prices are those of ArithmeticTensorProductFormula §§2.2 and 2.3; exact prices are in nats. Dual-test prices are those of ArithmeticTensorPricesPartII §8.4, in bits, with value 0 at the zero object and wire pseudometric d_p(a, b) = p(E_ab(2)).
 - **Types** live in the lowest universe, as in the library; the statements of the companion Lean file allow types in any universe.
 - **Clause labels.** The definitions of a layer are lettered (a), (b), … through the layer, in the sections that state them; the numbered clauses (i), (ii), … run through their section, or through the layer in Layers 4 and 5. The later parts of the family cite a statement by its section and label, as 2.2(iii) or 4.2(iv). In Layer 3 the cost rules are numbered (1)–(11).
-- **Two general sections of other roadmaps.** The calculus of P-closeness of complex numbers, ArithmeticTensorPrices §3.6, is what the route of 2.1 uses: 2.1(ii)–(vi) are its rational case. Multiplicative weights against best responses with balanced splits, RegretMinimizationAndEquilibria §2.3, is what 9.2 is compared with: its part (b) is the rule of 9.2 without the rounding and the cap, and 9.2 carries its own potential argument; its part (a′), few rows of small mean, is applied by ArithmeticTensorProductFormulaPartVI to its short deck of mixers.
+- **Two general sections of other roadmaps.** The calculus of P-closeness of complex numbers, ArithmeticTensorPrices §3.6, is what the route of 2.1 uses: 2.1(ii)–(vi) are its rational case. Balanced splits by multiplicative weights, RegretMinimizationAndEquilibria §2.3, is what 9.2 is compared with: it is the rule of 9.2 without the rounding and the cap, and 9.2 carries its own potential argument.
 - **Formal statements.** The companion Lean file states the headline theorems that are statable at the pinned Mathlib and Tau Ceti, in the namespace of this roadmap: z-closeness of rationals is `Close`, a balance certificate `HasBalance`, and the cut `HasBalance.cut` (2.2(i)); the layers of the mirror network are `layerStep`, the merge and the network as lists of layers `mergeLayers` and `mirrorLayers`, a run of layers `runLayers`, and the statement of 4.1(i) on records compared through a key is `runLayers_mirrorLayers_sorts`. Positions are `Fin (2 ^ h)`, the partner i ⊕ m of a position is `partner`, and a mask m ≥ 2^h, which no layer of the network has, pairs nothing there.
 
 ## Layer 1: scales and largeness
@@ -411,7 +411,7 @@ Locators: OAI26lib HeckeWeil/Flats/FeedbackSpec.lean (pageCount, extFill, innerF
 
 the sum over all scratches u: each slot reads a chunk of its own page. A *plan* p consists of b ≤ C_pl and a map p_cmd from {0,1}^b to commands or none with Gates(p_cmd, C_pl), commands encoded field by field; p(w, x) is the sum over β ∈ {0,1}^b of d(w, x) for the β with p_cmd(β) = d, none contributing 0.
 
-*Needs:* §§3.1 and 6.1.
+*Needs:* §§1.1, 3.1 and 6.1.
 
 Locators: OAI26lib HeckeWeil/Flats/FeedbackSpec.lean (shellExp, planCost, Cmd, Plan, Cmd.socket, Cmd.eval, Plan.eval).
 
@@ -456,7 +456,7 @@ Locators: OAI26lib HeckeWeil/Flats/FeedbackSpec.lean (Lane, Slice, Unlane, card_
 
 The manuscript's compression lemma (ATG Lemma 10.1, p. 39) is the counterpart of Feedback; the comparison is made where its class is proved (8.1, (F)).
 
-*Needs:* §§2.1, 6.1, 6.2 and 6.3; BooleanCircuitsAndBitArithmetic §5.3.
+*Needs:* §§1.1, 2.1, 6.1, 6.2 and 6.3; BooleanCircuitsAndBitArithmetic §5.3.
 
 Locators: OAI26lib HeckeWeil/Flats/FeedbackSpec.lean (Feedback).
 
@@ -472,7 +472,7 @@ Integer values of workers and the scratch address (6.1); the empty plan and expo
 
 ### Dependencies
 
-6.1 needs 1.1, 3.1 and 3.2. 6.2 needs 3.1 and 6.1. 6.3 needs 1.1, 3.1 and 6.1. 6.4 needs 2.1, 6.1, 6.2 and 6.3, and its Check needs BooleanCircuitsAndBitArithmetic §5.3.
+6.1 needs 1.1, 3.1 and 3.2. 6.2 needs 1.1, 3.1 and 6.1. 6.3 needs 1.1, 3.1 and 6.1. 6.4 needs 1.1, 2.1, 6.1, 6.2 and 6.3, and its Check needs BooleanCircuitsAndBitArithmetic §5.3.
 
 ## Layer 7: fast functions, acceleration and trips
 
@@ -522,7 +522,7 @@ Locators: OAI26lib HeckeWeil/Flats/TripSpec.lean (pole, railView, returnRail, sl
 
 The manuscript's acceleration theorem (ATG Theorem 9.1, p. 35) is the counterpart of Speed; the comparison is made where its class is proved (8.1, (S)).
 
-*Needs:* §§2.1, 5.1, 6.1, 7.1 and 7.2.
+*Needs:* §§1.1, 2.1, 5.1, 6.1, 7.1 and 7.2.
 
 Locators: OAI26lib HeckeWeil/Flats/TripSpec.lean (fullPrice, speedSave, Speed).
 
@@ -546,7 +546,7 @@ Locators: OAI26lib HeckeWeil/Flats/TripSpec.lean (tripSave, Trip).
 
 **Checks.**
 
-- *The direct payment is no trip.* For d = ret, the payment of 7.2 costs 2k·n ≥ 2k·(E − E/r^900), which exceeds 2k·E − E/r^500, as 2k·E/r^900 < E/r^500 (2k < r^400, and these divisions are exact, 1.1). So a witness of Trip saves E/r^500 against the direct payment of the rail.
+- *The direct payment is no trip.* For d = ret, the payment of 7.2 costs 2k·n ≥ 2k·(E − E/r^900), which exceeds 2k·E − E/r^500, as 2k·E/r^900 < E/r^500 (2k < r^400, and these divisions are exact, 1.1). So the payment of a witness of Trip is below the direct payment 2k·n of the rail by E/r^500 − 2k·(E − n) ≥ E/r^500 − 2k·E/r^900 > 0, and below the full price 2k·E of 7.3 by E/r^500.
 
 ### Examples
 
@@ -554,7 +554,7 @@ The two tips of dimension 1 (7.1); the return rail of dimension 1 (7.2); a const
 
 ### Dependencies
 
-7.1 needs 1.1, 3.1, 3.2 and 6.1. 7.2 needs 5.1 and 7.1. 7.3 needs 2.1, 5.1, 6.1, 7.1 and 7.2. 7.4 needs 2.1, 5.1 and 7.2, and its Check needs 1.1.
+7.1 needs 1.1, 3.1, 3.2 and 6.1. 7.2 needs 5.1 and 7.1. 7.3 needs 1.1, 2.1, 5.1, 6.1, 7.1 and 7.2. 7.4 needs 1.1, 2.1, 5.1 and 7.2.
 
 ## Layer 8: the four classes of the induction
 
@@ -600,7 +600,7 @@ Fix a scale c and put m_in = p^128, n_key = p^512, n_st = p^4096 (p the value 2^
 
 (c) A *task* t consists of a dictionary D, n ≤ C_t, b ≤ C_t, a map t_plan from {0,1}^b to rosters of n jobs or none with Gates(t_plan, C_t), and the *quota clause*: if t_plan(β) = R and R(D, x) ≠ 0, then the jobs of R use every page at most quota times in total. Its value is t(x) = Σ_β R(D, x) over the β with t_plan(β) = R.
 
-*Needs:* §§3.1, 6.1 and 6.2; Mathlib `SignType`.
+*Needs:* §§1.1, 3.1, 6.1 and 6.2; Mathlib `SignType`.
 
 Locators: OAI26lib HeckeWeil/Flats/TaskSpec.lean (maxInputs, keyBits, stateBits, Size, TaskKey, TaskState, Processor, Dictionary, Job, Roster, taskCost, quota, Processor.run, Processor.eval, Job.uses, Job.input, Job.eval, Roster.eval, Tasks, Tasks.eval).
 
@@ -622,7 +622,7 @@ Let h ≥ 2, Σ and C finite sets, n ∈ ℕ and κ : Σ × {0, …, n − 1} �
 
 Route. The two choices raise the total of all weights by at most 4 per σ together, the terms ±⌊w/h⌋ cancelling between them, so the chosen one raises it by at most 2|Σ|. After i jobs the total is at most 2|Σ|·(|C| + i) < 2^(10h), so no weight reaches the cap. At a fixed cell, a visit replaces w by at least w·(1 + 1/h) if b = x_j and by at least w·(1 − 1/h) otherwise, and h²·ln(1 + 1/h) ≥ h − 2 and h²·ln(1 − 1/h) ≥ −(h + 2) for h ≥ 2; so h²·ln w rises at each visit by at least 2h·[b = x_j] − (h + 2), from 0, and ends at most 10h³·ln 2 ≤ 10h³. Each x_j depends only on x_0, …, x_(j−1), so the sequence (x_j) is the unique fixed point of the rule.
 
-The rule is the sequential colouring of RegretMinimizationAndEquilibria §2.3(b) at ε = 1/h, on the sets {j : κ(σ, j) = a}, with the increment ⌊w/h⌋ rounded down, 1 added at every visit, and the weights capped. The rounding and the cap change the potential, so the bound is not an instance of RegretMinimizationAndEquilibria §2.3(b): the route above carries its potential argument through for the rounded and capped weights, with its own constants.
+The rule is the sequential colouring of RegretMinimizationAndEquilibria §2.3 at ε = 1/h, on the sets {j : κ(σ, j) = a}, with the increment ⌊w/h⌋ rounded down, 1 added at every visit, and the weights capped. The rounding and the cap change the potential, so the bound is not an instance of RegretMinimizationAndEquilibria §2.3: the route above carries its potential argument through for the rounded and capped weights, with its own constants.
 
 *Needs:* Mathlib `Real.log`.
 
@@ -678,7 +678,7 @@ Locators: OAI26lib HeckeWeil/Flats/TaskSpec.lean (Deploy, DeployAPI); Deploy/Res
 **Checks.**
 
 - *The zero task.* The task whose plan gives none at every bit string has t = 0, and the empty plan (6.2) realises it on every worker.
-- *Every k.* The deployment class includes k = 0, where Large_0 holds for every property, and k ≥ 1, where it follows from Deploy at every scale by 1.2(i).
+- *Every k.* Deploy holds at every scale, so Large_k(Deploy) holds for every k by the definition of 1.2, each of its four eventualities being of a statement true for all values; at k = 0 it would hold for any property, as no scale has dimension 0.
 
 ### Examples
 
@@ -686,7 +686,7 @@ Uses, arity and the quota (9.1); rounding and ties (9.2); a wrong claim and the 
 
 ### Dependencies
 
-9.1 needs 3.1, 6.1 and 6.2. 9.2 needs only the libraries. 9.3 needs 3.2 and 3.3, and BooleanCircuitsAndBitArithmetic §10.4. 9.4 needs 1.1, 1.2, 3.2, 3.3, 4.2, 6.1, 6.2, 9.1, 9.2 and 9.3, and BooleanCircuitsAndBitArithmetic §10.4.
+9.1 needs 1.1, 3.1, 6.1 and 6.2. 9.2 needs only the libraries. 9.3 needs 3.2 and 3.3, and BooleanCircuitsAndBitArithmetic §10.4. 9.4 needs 1.1, 1.2, 3.2, 3.3, 4.2, 6.1, 6.2, 9.1, 9.2 and 9.3, and BooleanCircuitsAndBitArithmetic §10.4.
 
 ## Layer 10: wire templates against dual-test prices
 
@@ -805,7 +805,7 @@ This roadmap owns:
 - processors, jobs, rosters and tasks, the balanced split by multiplicative weights, lookups checked by a permutation call, and exact deployment with the deployment class (Layer 9);
 - markets, requests, quotes, keys, forms, sound forms and offers, and the stamp class (Layer 10).
 
-The calculus of P-closeness of complex numbers is ArithmeticTensorPrices §3.6, at the end of its Layer 3, and 2.1 is its rational case. Multiplicative weights against best responses with balanced splits are RegretMinimizationAndEquilibria §2.3, at the end of its Layer 2; its part (b) is the rule of 9.2 without the rounding and the cap. Both are stated there in the generality of their roadmaps' subjects. CombinatorialDiscrepancy owns colourings of small imbalance and places algorithms that find them outside its scope, so the sequential colouring of RegretMinimizationAndEquilibria §2.3(b) is not placed there.
+The calculus of P-closeness of complex numbers is ArithmeticTensorPrices §3.6, at the end of its Layer 3, and 2.1 is its rational case. Balanced splits by multiplicative weights are RegretMinimizationAndEquilibria §2.3, at the end of its Layer 2; they are the rule of 9.2 without the rounding and the cap. Both are stated there in the generality of their roadmaps' subjects. CombinatorialDiscrepancy owns colourings of small imbalance and places algorithms that find them outside its scope, so the sequential colouring of RegretMinimizationAndEquilibria §2.3 is not placed there.
 
 Stated by other roadmaps, and cited above:
 - layouts, exact prices and views: ArithmeticTensorProductFormula §§2.2, 2.3 and 3.1;
@@ -814,11 +814,11 @@ Stated by other roadmaps, and cited above:
 - P-closeness, its calculus and sup-norm transference: ArithmeticTensorPrices §§3.1, 3.6 and 1.3; tables with two exponents and trimming, ArithmeticTensorPrices §§6.1 and 6.2, are compared in 2.2;
 - circuits and derivations, codes, arithmetic circuits, validity tests, the bitonic merge with its clause on cyclic rotations and the bitonic sorting network with its mirror form, stable sorting, batched lookup and lookups checked by a permutation: BooleanCircuitsAndBitArithmetic Layers 1, 4–10;
 - comparator networks and the zero–one principle: ComparisonSortingAndSelection §§4.1 and 4.2;
-- Hedge, multiplicative weights against best responses and balanced splits: RegretMinimizationAndEquilibria §§1.2 and 2.3.
+- Hedge and balanced splits by multiplicative weights: RegretMinimizationAndEquilibria §§1.2 and 2.3; multiplicative weights against best responses and the rows they give against best responses: the section on them that ArithmeticTensorProductFormulaPartVI adds at the end of RegretMinimizationAndEquilibria Layer 2.
 
 The proofs of the soundness statement 5.2 and of the four classes of 8.1 are given in later parts of the family: 5.2 and the barrier class in ArithmeticTensorProductFormulaPartV, the feedback class in ArithmeticTensorProductFormulaPartVII, the speed class in ArithmeticTensorProductFormulaPartVIII and the diagonal class in ArithmeticTensorProductFormulaPartIX; the induction on the dimension is ArithmeticTensorProductFormulaPartIX's. Nothing here asserts a flat or one of the four classes.
 
-ArithmeticTensorProductFormulaPartVI comes before this roadmap in the build order and uses none of its sections. A market of ArithmeticTensorProductFormulaPartVI §3.1 (supplies with a direction, positive costs, connected along the directions of the supplies) is a market of 10.1 with no marked wire; conversely, a market of 10.1 with no marked wire, each wire taken as a supply in both directions, is one of ArithmeticTensorProductFormulaPartVI §3.1. The markets of 10.1 also allow marked wires, of cost 0, and undirected wires. ArithmeticTensorProductFormulaPartVI applies RegretMinimizationAndEquilibria §2.3(a′) at ε = 1 to its short deck of mixers (ArithmeticTensorProductFormulaPartVI §2.5).
+ArithmeticTensorProductFormulaPartVI comes before this roadmap in the build order and uses none of its sections. A market of ArithmeticTensorProductFormulaPartVI §3.1 (supplies with a direction, positive costs, connected along the directions of the supplies) is a market of 10.1 with no marked wire; conversely, a market of 10.1 with no marked wire, each wire taken as a supply in both directions, is one of ArithmeticTensorProductFormulaPartVI §3.1. The markets of 10.1 also allow marked wires, of cost 0, and undirected wires. ArithmeticTensorProductFormulaPartVI adds to the end of RegretMinimizationAndEquilibria Layer 2 a section on multiplicative weights against best responses and applies its rows against best responses at ε = 1 to its short deck of mixers (ArithmeticTensorProductFormulaPartVI §2.5).
 
 NoPatchRuleByDiagonalizationPartIV (a bit language of derivations of width w and cost k over B_r, r = max(4, w), with presentations and emissions) and NoPatchRuleByDiagonalizationPartV (Batcher's bitonic network with alternating directions on the cube, its traces checked from the neighbours) restate another development of the collection; this roadmap uses neither, and its derivations over B₂ (3.1) and its mirror network (4.1) are the cases of BooleanCircuitsAndBitArithmetic that the family's library uses.
 
@@ -883,7 +883,7 @@ Nothing directly; comparator networks, `TauCeti.ComparatorNetwork`, enter throug
 ### From TauCetiRoadmap.RegretMinimizationAndEquilibria
 
 - §1.2: Hedge, the strategy p_t(a) proportional to exp(η·Σ_(s<t) u_s(a)) in its payoff convention.
-- §2.3, at the end of Layer 2: (a) for payoffs in [0, R] and 0 < ε ≤ 1, Hedge at η = ε/R against a sequence of rows keeps the total of every column at most (1 + ε) times the expected payoff plus (R/ε)·ln|J|; (a′) with the same payoffs and ε, if every mixed strategy of the columns has a row of expected payoff at most v > 0, then for every N ≥ max(1, R·ln|J|/(ε²·v)) some N rows have mean at most (1 + 2ε)·v in every column, the statement ArithmeticTensorProductFormulaPartVI applies at ε = 1; (b) colouring 1, …, n in turn so as to minimise the potential Φ_j of a finite nonempty family 𝒮 at 0 < ε < 1 keeps Φ_n ≤ 2|𝒮| and gives each colour at most (1/2 + ε)·|S| + ln(2|𝒮|)/(2ε) elements of every S ∈ 𝒮. 9.2 is compared with (b).
+- §2.3, at the end of Layer 2: balanced splits by multiplicative weights; colouring 1, …, n in turn so as to minimise the potential Φ_j of a finite nonempty family 𝒮 at 0 < ε < 1 keeps Φ_n ≤ 2|𝒮| and gives each colour at most (1/2 + ε)·|S| + ln(2|𝒮|)/(2ε) elements of every S ∈ 𝒮. 9.2 is compared with it.
 
 ## References
 
