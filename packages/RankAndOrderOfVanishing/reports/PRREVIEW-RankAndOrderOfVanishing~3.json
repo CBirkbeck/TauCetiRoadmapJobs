@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankAndOrderOfVanishing~3",
+  "head": "8f1df4af1f27c775827d7739d0d5853ee07703dc",
+  "pr": 7620,
+  "folder": "RankAndOrderOfVanishing",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 8f1df4a; the previous report had no finding. This round read the pull request's title and description against the head: summary block, prose, dependency list (all six suppliers and their cited sections resolved on main, the three of 4.1 also at the head of #3027), validation lines. One small correction (the summary block announces later roadmaps for the proofs of the joint statements; README line 928 says none is planned). Adversarial rows computed for 4.1, 1.2 and 4.1 (c). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 7 sorry warnings only, no change outside the folder, automatic checks all passed.",
+  "text": "e247ad756eb9fca5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8f1df4af1f27c775827d7739d0d5853ee07703dc",
+   "head": "8f1df4af1f27c775827d7739d0d5853ee07703dc",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3b2e62eed35d132b",
+   "to": "e247ad756eb9fca5"
+  }
+ }
+}
