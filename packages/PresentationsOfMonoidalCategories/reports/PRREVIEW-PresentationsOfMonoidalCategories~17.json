@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PresentationsOfMonoidalCategories~17",
+  "head": "53264c27e74d00316ec2a021ca4a4e7550bd8bb9",
+  "pr": 7890,
+  "folder": "PresentationsOfMonoidalCategories",
+  "date": "2026-12-22",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 348 changed lines since 1fa9a99. Checked: sections 1.5, 2.5, 2.6, 4.5-4.8 and Layer 7 with every Check recomputed (all hold); 4 source locators (EGNO Def 8.1.4, Def 8.10.1, Prop 8.13.8; Kitaev (211), (213), (216)); the seeded sample where it falls in changed text (1.5, 4.6, 4.8, which cite no source); Mathlib and Tau Ceti declarations at the pins (TauCeti.sMatrix, leftPartialTrace and leftTrace_leftPartialTrace absent: R01, R02); supplier citations of PivotalSpherical 3.3; overlap with OcneanuRigidity, PivotalSpherical, BraidedFusionAndModularData and the other open revision of this roadmap; fingerprint record (34 editorial, correct); dependency check 0 problems; section check 0 findings; Suggested.lean unchanged, elaborates with 5 sorry warnings; the only failed automatic check (undeclared backticked names) is real and is N01.",
+  "text": "d72838bcc06aa2bb",
+  "supplier_gaps": "add"
+ }
+}
