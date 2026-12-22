@@ -195,7 +195,7 @@
           {"name": "random trees", "kind": "computation", "statement": "320 random trees with 1–8 vertices: times fill [2n], (D3), (D4), (D6) and the parenthesis criterion hold."}
         ]},
        {"id": "2.6", "kind": "theorem", "name": "sumScheme_graph",
-        "statement": "On finite connected graphs with identifiers and port numbers, labels (a,d,q,σ) with σ ∈ A, children read through pointers and σ(v) = w(v) + Σ σ(children), σ(root) ∈ S: (a) certifies Σ_V w ∈ S, labels in [N]×[n]×[max(Δ,1)]×[nB+1] for w ≤ B; (b) with names ν by the port order, ν is a bijection onto [n]; (c) without identifiers, on port maps or anonymous graphs with exactly one marked vertex, the same tests certify connectivity with a spanning tree rooted at the mark and distinct names in [n].",
+        "statement": "On finite connected graphs with identifiers and port numbers, labels (a,d,q,σ) with σ ∈ A, children read through pointers and σ(v) = w(v) + Σ σ(children), σ(root) ∈ S: (a) certifies Σ_V w ∈ S, labels in [N]×[n]×[max(Δ,1)]×[nB+1] for identifiers below N, maximum degree Δ and w ≤ B; (b) with names ν by the port order, ν is a bijection onto [n]; (c) without identifiers, on port maps or anonymous graphs with exactly one marked vertex, the same tests certify connectivity with a spanning tree rooted at the mark and distinct names in [n].",
         "hypotheses": ["G finite and connected for (a), (b)", "exactly one marked vertex for (c)"],
         "locator": {"source": "Feuilloley2021", "where": "Sect. 4.2, p. 9"},
         "prerequisites": ["target:1.2", "target:1.3", "target:1.5", "target:2.2", "target:2.3a", "target:2.4a"],
@@ -208,7 +208,7 @@
     {"key": "3", "title": "Universal schemes and lower bounds on label size",
      "targets": [
        {"id": "3.1", "kind": "theorem", "name": "universalScheme",
-        "statement": "On finite connected graphs with identifiers and inputs, every iso-closed property P is certified by the star test on descriptions D (every neighbour holds D, D connected, v's D-neighbourhood is its true neighbourhood with inputs, D ∈ P), with n⌈log₂ N⌉ + n(n−1)/2 + n⌈log₂ #X⌉ bits (plus ⌈log₂ #Y⌉ per pair for edge inputs).",
+        "statement": "On finite connected graphs with identifiers and inputs, every iso-closed property P is certified by the star test on descriptions D (every neighbour holds D, D connected, v's D-neighbourhood is its true neighbourhood with inputs, D ∈ P), with n⌈log₂ N⌉ + n(n−1)/2 + n⌈log₂ #X⌉ bits for identifiers below N and finite X (plus ⌈log₂ #Y⌉ per pair for edge inputs in a finite Y); of order n² when N is bounded by a polynomial in n and X, Y are finite.",
         "hypotheses": ["F finite connected graphs with identifiers", "P closed under isomorphism of instances"],
         "locator": {"source": "GoosSuomela2016", "where": "Sect. 6, p. 17"},
         "prerequisites": ["target:1.1", "target:1.3", "target:1.5", "target:1.6"],

@@ -357,7 +357,7 @@ Let G be a finite connected graph with identifiers and a port numbering, A a com
 
 Prove:
 
-- (a) *Sums.* This certifies Σ_V w ∈ S: in an accepted labelling σ is the subtree total of w for the pointer tree, whose root holds Σ_V w. With w ≡ 1 it certifies a property of the number of vertices (for instance, n odd); with w the input bits, of the number of marked vertices. For w with values in [B + 1] ⊆ ℕ the labels lie in [N] × [n] × [max(Δ, 1)] × [nB + 1].
+- (a) *Sums.* This certifies Σ_V w ∈ S: in an accepted labelling σ is the subtree total of w for the pointer tree, whose root holds Σ_V w. With w ≡ 1 it certifies a property of the number of vertices (for instance, n odd); with w the input bits, of the number of marked vertices. For identifiers below N, maximum degree Δ and w with values in [B + 1] ⊆ ℕ, the labels lie in [N] × [n] × [max(Δ, 1)] × [nB + 1].
 - (b) *Names.* With w ≡ 1 and S = ℕ, add ν ∈ ℕ to the labels and ask ν(v) = 0 if d(v) = 0 and, for the child u at port p of v, ν(u) = ν(v) + 1 + Σ σ over the children of v at ports below p. Then in every accepted labelling ν is a bijection from V onto [n].
 - (c) *Without identifiers.* On finite port maps with k ports, or on finite anonymous graphs with port numbers, whose input marks exactly one vertex (a condition on the class), take the same tests without the entry a, with d = 0 required exactly at the marked vertex; on port maps the pointer is a port in [k] and the children of v are the peers at the ports i of v whose own pointer is the back port at i and whose d is at least 1. An accepted labelling exists exactly when the instance is connected; in every accepted labelling the pointers form a spanning tree rooted at the marked vertex, σ is the subtree size, and ν is a bijection onto [n].
 
@@ -384,7 +384,7 @@ Locator: [F] Sect. 4.2, p. 9 (counting along a certified spanning tree); [GS] Se
 
 ## Layer 3: Universal schemes and lower bounds on label size
 
-Every property of finite connected graphs with identifiers has a scheme, with labels of order n² bits; with port numbers only, every property closed under lifts has one. Lower bounds come from gluing: by crossing two edges of a path at radius one, and by gluing two cycles at any radius, using a count of bipartite graphs without a four-cycle. Symmetry needs labels of order n².
+Every property of finite connected graphs with identifiers has a scheme, with labels of order n² bits when the identifiers are bounded by a polynomial in n and the inputs lie in finite sets; with port numbers only, every property closed under lifts has one. Lower bounds come from gluing: by crossing two edges of a path at radius one, and by gluing two cycles at any radius, using a count of bipartite graphs without a four-cycle. Symmetry needs labels of order n².
 
 ### 3.1 The universal scheme with identifiers
 
@@ -417,7 +417,7 @@ Locator: [GS] Theorem 7.1 with its proof, p. 26.
 
 **Checks.**
 
-- Bipartiteness is closed under lifts: compose a 2-colouring with the covering. Non-bipartiteness is not: the 6-cycle covers the triangle. So by 1.7 no local test certifies non-bipartiteness on a class containing both, while with identifiers it has a scheme with labels of order log n bits ([GS] Sect. 5.1, p. 12).
+- Bipartiteness is closed under lifts: compose a 2-colouring with the covering. Non-bipartiteness is not: the 6-cycle covers the triangle. So by 1.7 no local test certifies non-bipartiteness on a class containing both, while on connected graphs with identifiers bounded by a polynomial in n it has a scheme with labels of order log n bits ([GS] Sect. 2, p. 3 and Sect. 5.1, p. 12).
 - A scheme without identifiers does not make a property closed under lifts. Let P be the instances with port_v(u) = port_u(v) on every edge: it is closed under isomorphism, and the star verifier that reads no identifier and checks the equality on the incident edges certifies it with a single label. The 4-cycle v₀v₁v₂v₃ whose edges carry, in turn, the port 0 and the port 1 at both ends lies in P; with port 0 towards v_(i−1) and port 1 towards v_(i+1) it does not, the edge v₀v₁ being port 1 at v₀ and port 0 at v₁. The identity map, a covering (Tau Ceti `SimpleGraph.Hom.IsCovering`), makes the second a lift of the first, so P is not closed under lifts.
 
 ### 3.3 Paths at radius one: crossing edges
@@ -453,7 +453,7 @@ Locator: written here (the counting of pairs that bounds the Zarankiewicz number
 
 ### 3.5 Four properties of cycles at every radius
 
-Let F be a class of graphs with identifiers and inputs that contains, for every m ≥ 3, every cycle on m vertices with identifiers in {1, …, m²} and any inputs, and let the verifier have radius r. Consider the properties: (i) n is odd; (ii) the graph is not bipartite; (iii) the input bits mark exactly one vertex (leader election); (iv) the edges selected by edge inputs in {0, 1}, as in 2.1, form a spanning tree.
+Let F be a class of graphs with identifiers and inputs that contains, for every m ≥ 3, every cycle on m vertices with identifiers in {1, …, m²} and any inputs, and let the verifier have radius r. Consider the properties: (i) n is odd; (ii) the graph is not bipartite; (iii) the input bits mark exactly one vertex (leader election); (iv) the edges selected by edge inputs in {0, 1} form a spanning tree.
 
 Prove: for each of them, every scheme for it on F with labels in `List Bool` satisfies (q·2^(s(n)+1))^(4r+2) > (2/3)√n for all n ≥ 4r + 3 (n odd in (i) and (ii)), with q = 2 in (iii) and q = 1 otherwise, the left side read as ⊤ when s(n) = ⊤. So s(n) is not o(log n). The working form, for the same n: if β ∈ ℕ and every n-cycle of the property with identifiers in {1, …, n²} has an accepted labelling with labels of at most β bits, then (q·2^(β+1))^(4r+2) > (2/3)√n.
 
@@ -660,7 +660,7 @@ Locator: written here for k ports, any set of names and any sum scheme. The form
 
 - Parent labels on the path r – a – b and the forest of receiving ports (4.3, 4.4).
 - The name check on the path u – r – v (4.5).
-- A system with one header per block whose check asks that the header be the parity of the block size: with blocks of sizes 1 and 2 its unique solution is (1, 0), and exactly one labelling passes (4.8).
+- A system with one header per block whose check asks that the header be the parity of the block size: with blocks of sizes 1 and 2 its unique solution is 1 at the name leading the block of size 1 and 0 at every other name, the name leading the block of size 2 and the names leading no block (whose block sum is the empty sum 0) alike, and exactly one labelling passes (4.8).
 
 ### Dependencies
 
