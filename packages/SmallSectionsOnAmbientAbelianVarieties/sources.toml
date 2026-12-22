@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SmallSectionsOnAmbientAbelianVarieties"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§2, opening paragraphs (smooth flag by Bertini with good reduction by spreading out, p. 17); §2.2 (p. 20; the number of points cut by g sections, p. 22); Lemma 2.11 (p. 23); Lemma 2.13 (p. 28; reduced intersection of degree (π*L)^g in its proof, p. 30); Lemma 2.14 (p. 32; degree of exceptional loci polynomial in the twist in its proof, pp. 32–33); Definition 2.15 and Lemma 2.16 (p. 34; Koszul complex of g + 1 general members in its proof, p. 35); §2.7 (p. 35); Definition 24.1 (p. 536); Lemma 24.3 (p. 537)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T21:43:07Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 23 and 536 checked). The printed numbers and titles of Lemmas 2.11, 2.13, 2.14, 2.16, Definitions 2.15, 24.1 and Lemma 24.3 agree with the filing. The filing cites lines of the manuscript's source text; the roadmap cites printed numbers and pages only. Same key and file as in the manifests of AmbientAbelianVarieties, LocalDifferentsThroughEmbeddings and the family's other packages on the board. A comparison only (the closing section 14), never a route input."
+cited_for = ["Scope", "14"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaAV, by path and declaration name. Restated: AG/CI.lean and AG/CI/{Basic, Trace, Triangular, Macaulay, Transverse, Arc, BaseFree, Separator, Theory, Interpolation, Lower, Upper, Regularity, Count} (Layers 1–3); NN/{Basic, Theory, Growth, Tendsto} (Layer 3); Polar/{Bertini, Size}, AV/Linear, MX/RI/Words (Layer 4). Located only, for the instances of the classes: NN/Proof (nnData, nnTheory), Polar/Proof (instBertiniTheory), Smooth/Discharge (smoothKit), Smooth/VelocityArc (exists_regular_arc), Taylor/Weight (card_degree_eq, card_degree_le)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/AG/CI/Count.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/AG/CI/Count.lean"
+fetched_at = "2026-12-22T21:50:39Z"
+sha256 = "5e0fa7415187674f5db2bc3f28bd3f0f2b6fa97e43f38d35bf6d6d48fa35254e"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed. Keyed by ShaAV/AG/CI/Count.lean (count, the headline of filed §11(a)). The 27 further files of the locator were read at the same commit through the same service; every declaration the filing names is at the file line it gives. Consulted as text for definitions and routes, nothing built. The roadmap cites the library by file path and declaration name, never by line. Same key as in the family's other manifests on the board."
+cited_for = ["Scope", "1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "2.7", "3.8", "3.9", "3.10", "3.11", "4.12", "4.13"]
