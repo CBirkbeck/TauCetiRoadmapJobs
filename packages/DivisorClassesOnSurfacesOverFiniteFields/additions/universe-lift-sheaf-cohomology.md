@@ -8,8 +8,8 @@ abelian (Mathlib `CategoryTheory.IsGrothendieckAbelian`) and carry Mathlib's she
 `G↑` be its lift to universe `u + 1`, the image of `G` under Mathlib's `CategoryTheory.sheafCompose`
 with `AddCommGrpCat.uliftFunctor`. Prove *H_ulift_iso*: the lift induces isomorphisms
 `Hⁱ(C, G) ≅ Hⁱ(C, G↑)` for every `i ≥ 0`, natural in `G`, compatible with the connecting maps of
-short exact sequences of sheaves, and compatible with the pullback `Sheaf.H.pullback` of §2.1 along a
-morphism of sites whose sites both satisfy the hypothesis. In particular, for a scheme `X`, the
+short exact sequences of sheaves, and compatible with the pullback `CategoryTheory.Sheaf.H.pullback` of
+§2.1 along a morphism of sites whose sites both satisfy the hypothesis. In particular, for a scheme `X`, the
 étale cohomology of a sheaf of abelian groups on the small étale site of `X` does not depend on the
 universe in which its values are taken.
 
@@ -24,6 +24,7 @@ pullbacks being determined in degree zero by restriction of sections.
 
 *Needs:* §2.1, §2.2, §2.5; Mathlib `CategoryTheory.Sheaf.H`, `CategoryTheory.sheafCompose`,
 `AddCommGrpCat.uliftFunctor`, `CategoryTheory.IsGrothendieckAbelian`; Tau Ceti
+`CategoryTheory.Sheaf.H.pullback`,
 `AlgebraicGeometry.Scheme.preservesSheafification_smallEtaleTopology_addCommGrpCat_uliftFunctor`.
 
 **Checks.**
