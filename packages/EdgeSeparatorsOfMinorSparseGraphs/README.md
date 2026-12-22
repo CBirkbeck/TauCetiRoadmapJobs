@@ -29,6 +29,8 @@ Layer 1 defines minor-sparsity through connected families of vertex sets, proves
 
 Layers 8–9 use only Layer 1, apart from the examples of 9.3, which use 2.1 and 3.4. Layer 10 uses only 4.1, apart from the instances of 10.3. So once Layer 1 stands, Layers 8–9 can be built alongside Layers 2–7.
 
+A Check may quote another section of this roadmap, a later one included, as a test of the statement it accompanies. Such a quotation is no dependency, and the needs lines do not list it.
+
 ## Conventions
 
 - **Multigraphs.** A multigraph is Mathlib's `Graph` on a vertex type V and an edge type E, with finite V(G) and E(G). Loops and parallel edges are allowed, as in GraphConnectivityAndFlows Conventions 2. Minor-sparsity quantifies over finite families of vertex sets only, so the consequence in 2.1, whose proof does not use the finiteness of G, is stated for every multigraph, finite or not.
@@ -330,7 +332,7 @@ For loopless multigraphs, rotation genus 0 is planarity defined by plane maps: a
 
 ### 3.2 Euler's edge bound
 
-Prove:
+Let H be a finite simple graph with n vertices, σ a rotation system of H and M_σ its map (3.1). Prove:
 
 - *Short faces.*
   - No face of M_σ has degree 1, because H has no loops.
@@ -356,6 +358,7 @@ Locator: written here.
 - K₅ has 10 > 9 = 3·5 − 6 edges, so it has no rotation system with Γ = 0.
 - K₃,₃ passes the general bound (9 ≤ 12) but fails the triangle-free one (9 > 8 = 2·6 − 4), so it has none either. Both agree with the enumeration of 3.1.
 - n ≥ 3 is needed in the connected bound: K₂ has 1 > 3·2 − 6 edges. The general bound allows it: 1 ≤ 6.
+- *Simple graphs only.* Join two vertices by seven parallel edges, with opposite cyclic orders at the two ends. As for three edges in 3.1, this rotation system has seven faces of degree 2, so 2Γ = 2 − 2 + 7 − 7 = 0, yet 7 > 3·2. Neither bound holds for loopless multigraphs, and there a face of degree 2 need not be the face of a single edge.
 
 ### 3.3 Minors
 
@@ -862,7 +865,7 @@ Prove:
 
 Locator: written here. The collection's form, for port maps with C = 1024, is OAI26lib SeparatorProgress.lean (Step, sum_load), with rounds built by SeparatorDecision.lean (Rule.step).
 
-*Needs:* Mathlib `Graph.edgeCut`; Tau Ceti `Graph.nonloopIncidenceCount`.
+*Needs:* 1.1 (labelled partitions); Mathlib `Graph.edgeCut`; Tau Ceti `Graph.nonloopIncidenceCount`.
 
 **Checks.**
 
@@ -887,7 +890,7 @@ Prove, for a merging round f on p:
 
 Locator: written here. Compare OAI26lib SeparatorProgress.lean: Step.led for (b), Step.load_le for (c), and Step.cross_le for a weaker form of (d).
 
-*Needs:* 8.1.
+*Needs:* 1.1 (connected labelled partitions), 8.1.
 
 **Checks.**
 
@@ -929,7 +932,7 @@ The path a–b–c at C = 2 and C = 4; labelled partitions with empty parts; the
 
 ### Dependencies
 
-8.1 uses Mathlib's edge cuts and Tau Ceti's degrees. 8.2 uses 8.1. 8.3 uses 1.1, 8.1 and 8.2.
+8.1 uses 1.1, Mathlib's edge cuts and Tau Ceti's degrees. 8.2 uses 1.1 and 8.1. 8.3 uses 1.1, 8.1 and 8.2.
 
 ## Layer 9: The partition theorem
 
@@ -975,7 +978,7 @@ Route:
 
 Locator: written here. Compare OAI26lib SeparatorProgress.lean (iterates) and SeparatorSpec.lean (Cut), for port maps with Δ = 4.
 
-*Needs:* 8.1, 9.1; Mathlib `Real.one_sub_le_exp_neg`, `Real.exp_neg_one_lt_half`.
+*Needs:* 1.1 (minor-sparsity), 8.1, 9.1; Mathlib `Real.one_sub_le_exp_neg`, `Real.exp_neg_one_lt_half`.
 
 **Checks.**
 
@@ -1007,7 +1010,7 @@ Graphs without a K_t minor, graphs of rotation genus g, and graphs of rotation g
 
 ### Dependencies
 
-9.1 uses 1.1 and 8.1–8.3. 9.2 uses 8.1, 9.1 and Mathlib's exponential bounds. 9.3 uses 2.1, 3.4 and 9.2.
+9.1 uses 1.1 and 8.1–8.3. 9.2 uses 1.1, 8.1, 9.1 and Mathlib's exponential bounds. 9.3 uses 2.1, 3.4 and 9.2.
 
 ## Layer 10: Recursive division
 
@@ -1131,7 +1134,7 @@ Not in this roadmap:
 - drawings in surfaces, the comparison of rotation genus with the genus of drawings, and the Kuratowski–Wagner theorem;
 - further treewidth theory: minor monotonicity of treewidth, brambles and duality, grid minors, and strong products other than the products H ⊠ K_q of 6.3.
 
-The last two are natural Part IIs. The comparison of rotation genus with the genus of drawings belongs to a roadmap of surface topology.
+Further treewidth theory is a natural Part II. Drawings in surfaces, the comparison of rotation genus with the genus of drawings and the Kuratowski–Wagner theorem belong to a roadmap of surface topology.
 
 *Comparison with the collection.* OAI26lib states, for port maps (multigraphs of degree at most 4):
 
@@ -1166,7 +1169,7 @@ Here the constants are general, the partitions are labelled with possibly empty 
 - `TauCeti/GroupTheory/Perm/OrbitCount/Basic.lean`: `TauCeti.orbitCount` (the number of cycles of a permutation, fixed points included); used in 3.1.
 - `TauCeti/Combinatorics/SimpleGraph/Isoperimetric.lean`: `SimpleGraph.isoperimetricConstant`, `SimpleGraph.isoperimetricConstant_le` (i(G) ≤ |∂S|/|S| for nonempty S with 2|S| ≤ n); used in 4.3.
 - `TauCeti/Combinatorics/SimpleGraph/StrongProduct.lean`: `SimpleGraph.strongProd`, the strong product of LovaszThetaFunction §3.1, and `SimpleGraph.eq_or_strongProd_adj_iff` (two pairs are equal or adjacent in the product exactly when they are equal or adjacent in each coordinate); used in 6.3.
-- Through PlanarMaps §§1.2 and 1.8: `TauCeti.PermutationTriple.eulerChar`, `TauCeti.PermutationTriple.genus`, `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits` (χ is at most twice the number of monodromy orbits), `TauCeti.PermutationTriple.even_eulerChar` (χ is even), and the transposition lemmas of `TauCeti/GroupTheory/Perm/SwapFactors.lean` on which PlanarMaps §1.8 rests; used in 3.1 and 3.3 through those sections.
+- Through PlanarMaps §§1.2 and 1.8: `TauCeti.PermutationTriple.eulerChar`, `TauCeti.PermutationTriple.genus`, `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits` (χ is at most twice the number of monodromy orbits), `TauCeti.PermutationTriple.even_eulerChar` (χ is even), the transposition lemmas of `TauCeti/GroupTheory/Perm/SwapFactors.lean` on which PlanarMaps §1.8 rests, and `TauCeti.isPretransitive_closure_swap_mul_swap_mul` of `TauCeti/Combinatorics/RibbonGraph/Contraction.lean` (contracting a non-loop edge keeps a ribbon graph connected), which PlanarMaps §1.8 compares with its contraction; used in 3.1 and 3.3 through those sections.
 
 ### From TauCetiRoadmap.LaplacianSpectraAndSpanningTrees
 
@@ -1196,6 +1199,6 @@ Here the constants are general, the partitions are labelled with possibly empty 
 
 - [AST] N. Alon, P. Seymour, R. Thomas, *A Separator Theorem for Graphs with an Excluded Minor and its Applications*, copy on the first author's page, which prints no venue and no page numbers. Cited by theorem, proposition, lemma and section numbers. The journal version is *A separator theorem for nonplanar graphs*, J. Amer. Math. Soc. 3 (1990), DOI 10.1090/S0894-0347-1990-1065053-0.
 - [JLS] G. Joret, W. Lochet, M. T. Seweryn, *Edge Separators for Graphs Excluding a Minor*, Electron. J. Combin. 30(4) (2023), #P4.12, DOI 10.37236/11744. Printed page numbers.
-- [AKS] N. Alon, M. Krivelevich, B. Sudakov, *Complete minors and average degree – a short proof*, arXiv:2202.08530v2.
+- [AKS] N. Alon, M. Krivelevich, B. Sudakov, *Complete minors and average degree – a short proof*, arXiv:2202.08530v2. Published in J. Graph Theory 103 (2023), no. 3, 599–602. Cited by the theorem numbers and page numbers of the arXiv version.
 - [Diestel6Ch7] R. Diestel, *Graph Theory*, sixth edition, Chapter 7 (Extremal graph theory), free preview on the author's page. Printed page numbers.
 - [OAI26lib] OpenAI, the formal library of the repository openai/math at commit 25d68c0, folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal; machine-written and unrefereed, cited by file and declaration name.

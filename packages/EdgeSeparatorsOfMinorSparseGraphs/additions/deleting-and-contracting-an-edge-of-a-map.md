@@ -68,6 +68,15 @@ Route.
 The rotation of `M ∖ e` is the surviving rotation of 3.5: for the root edge of a rooted planar
 disk that is not a loop, `nextAfterRootDeletion` is its first-return map.
 
+Tau Ceti's ribbon graphs (`TauCeti/Combinatorics/RibbonGraph/Contraction.lean`) multiply in the
+opposite order: for the rotation `ρ = σ`, their faces are the cycles of `α * ρ = α σ`, conjugate
+to `φ` by `α`, and contracting `e` there gives the rotation `swap d (α d) * ρ = τ σ` and keeps `d`
+and `α d` as fixed points of the involution `τ α`. Since `τ` fixes `D′` pointwise and `σ τ = τ (τ σ) τ`, the first-return maps of `σ τ` and
+`τ σ` to `D′` agree, so removing the two darts from that contraction gives `M / e`, and
+`TauCeti.isPretransitive_closure_swap_mul_swap_mul` (contracting a non-loop edge of a connected
+ribbon graph leaves it connected) gives, on the component of `e`, the clause on the components of
+`M / e`.
+
 **Checks.**
 
 - *The single edge* deletes and contracts to the empty map: `F = 1 + 1 − 2 = 0` and
@@ -95,5 +104,6 @@ disk that is not a loop, `nextAfterRootDeletion` is its first-return map.
 *Needs:* 1.1, 1.2; Mathlib `Equiv.swap`, `Subgroup.closure`, `MulAction.orbitRel`; Tau Ceti
 `TauCeti.orbitCount_swap_mul_add_one_of_not_sameCycle`, `TauCeti.orbitCount_swap_mul_of_sameCycle`,
 `TauCeti.orbitCount_mul_swap_add_one_of_not_sameCycle`,
+`TauCeti.isPretransitive_closure_swap_mul_swap_mul`,
 `TauCeti.PermutationTriple.even_eulerChar`,
 `TauCeti.PermutationTriple.eulerChar_le_two_mul_card_monodromyOrbits` (BelyiMaps 0.6).
