@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PresentationsOfMonoidalCategories~18",
+  "head": "00e6b0e3f1ad32c4494a44c0a755f3a8023a9925",
+  "pr": 7930,
+  "folder": "PresentationsOfMonoidalCategories",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 188 changed lines since 19322f3. Recomputed every statement and Check of the new sections 3.5-3.8 (all true); 3.7 (a) states a backtracking enumeration procedure, a computational algorithm (R01, P2). Checked the ClassicalArithmeticCompletion citations 3.22, 3.24, 3.40 on main, the rewritten Dependencies of Layers 3 and 4, and the fingerprint record (34 editorial, correct). Seeded sample: 3.5 and 3.6 fall in changed text and cite no source; locators of 3.1, 3.2, 3.4, 1.2 and 4.1, on which the new text relies, hold. Dependency check 0 problems; section check 0 findings; Suggested.lean unchanged, elaborates with sorry warnings only; no change outside the folder. Previous report concerned another pull request's text, absent here.",
+  "text": "12af2128a2050fe3",
+  "supplier_gaps": "add"
+ }
+}
