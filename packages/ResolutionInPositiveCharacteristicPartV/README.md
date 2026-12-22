@@ -35,7 +35,7 @@ How to read the build. Layers 1 and 2 state the shared vocabulary, from weights 
   - e_i is the i-th unit vector.
   - a ≥ 0 means every entry is ≥ 0. "a is supported on S" means a_i = 0 for i ∉ S.
   - When each index i carries a character char_i ∈ ℤ^T, char(a) = Σ_i a_i char_i.
-- **The language of ResolutionInPositiveCharacteristic.** Algebras are k-subalgebras of K and subspaces are k-subspaces of K. Spans R·M, "a unit for R", "principal over R" and the ideal of A cut by M are those of ResolutionInPositiveCharacteristic §3.1. Localisations and domination are those of its §3.2. "Smooth off", blow-up points, charts and "resolves" are those of its §3.3, *smoothness off a subspace, resolving, and regularity*.
+- **The language of ResolutionInPositiveCharacteristic.** Algebras are k-subalgebras of K and subspaces are k-subspaces of K. Spans R·M, "a unit for R", "principal over R" and the ideal of A cut by M are those of ResolutionInPositiveCharacteristic §3.1. Localisations and domination are those of ResolutionInPositiveCharacteristic §3.2. "Smooth off", blow-up points, charts and "resolves" are those of ResolutionInPositiveCharacteristic §3.3, *smoothness off a subspace, resolving, and regularity*.
   - Its blow-up points are the section *points of the blow-up of a submodule of a field* that ResolutionInPositiveCharacteristic adds at the end of LocalUniformization Layer 2, as LocalUniformization §2.6.
   - Its monomial ideals and "part of a regular system of parameters" are the section *ideal sheaves monomial along a strict normal crossings support* that it adds at the end of SchemeAndStackFoundations Layer 4, as SchemeAndStackFoundations §4.26.
   - Formal smoothness is Mathlib `Algebra.FormallySmooth`.
@@ -45,7 +45,7 @@ How to read the build. Layers 1 and 2 state the shared vocabulary, from weights 
 
   *Needs:* lines cite each one as the supplier layer it ends, with the section's title.
 - **Vocabulary shared with ResolutionInPositiveCharacteristicPartII.** Layers 1 and 2 state the objects that this part and ResolutionInPositiveCharacteristicPartII both use: weights, marked algebras, centred valuations, tilts, Cartier frames, valuation families, finite covers and ideal values. Each is stated once, here.
-- **Formal statements.** The companion Lean file states, in the namespace `TauCetiRoadmap.ResolutionInPositiveCharacteristicPartV`, the headline theorems 1.3(c), 2.4(b), 3.3, 4.7, 5.4, 5.5, 7.3 and 7.4, with the definitions of Layers 1, 2, 4 and 5 that they need. Log valuations are read multiplicatively there, as above. Because a roadmap file cannot import another, the supplier notions the statements use are restated there under their names in this roadmap: `IsUnitFor`, `IsPrincipalOver` and `cutIdeal` (ResolutionInPositiveCharacteristic §3.1), `IsLocalizationOf` and `IsDominatedBy` (its §3.2), `IsSmoothOff` and `Resolves` (its §3.3), `IsBlowupPoint` (LocalUniformization §2.6) and `IsMonomialIdeal` (SchemeAndStackFoundations §4.26).
+- **Formal statements.** The companion Lean file states, in the namespace `TauCetiRoadmap.ResolutionInPositiveCharacteristicPartV`, the headline theorems 1.3(c), 2.4(b), 3.3, 4.7, 5.4, 5.5, 7.3 and 7.4, with the definitions of Layers 1, 2, 4 and 5 that they need. Log valuations are read multiplicatively there, as above. Because a roadmap file cannot import another, the supplier notions the statements use are restated there under their names in this roadmap: `IsUnitFor`, `IsPrincipalOver` and `cutIdeal` (ResolutionInPositiveCharacteristic §3.1), `IsLocalizationOf` and `IsDominatedBy` (ResolutionInPositiveCharacteristic §3.2), `IsSmoothOff` and `Resolves` (ResolutionInPositiveCharacteristic §3.3), `IsBlowupPoint` (LocalUniformization §2.6) and `IsMonomialIdeal` (SchemeAndStackFoundations §4.26).
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0. Module paths are under lean/OAI, with these short names:
   - G = AlgebraicGeometry/Resolution/Graded and S = AlgebraicGeometry/Resolution/Simultaneous;
   - FR = RingTheory/Frobenius, LV = RingTheory/LogValuation and VF = RingTheory/ValueField;
@@ -187,7 +187,7 @@ Route:
   - No order-embedding of ℤ² with the lexicographic order lands in ℝ·ε, which is Archimedean.
 - *Algebraic extensions.* If K is algebraic over k, (c) gives the valuation 0 on K^×, and the second condition says that R is a field: a local k-subalgebra of an algebraic extension is integral over k, hence a field.
 
-*Status:* definitions T1; (b) and (c) T1. The form of (c) for marked algebras in OAI26lib (G/MarkedAlgebra/Basic.lean: exists_dominating) assumes K essentially of finite type over k. The form here, like LV/Center.lean: exists_dominating, assumes only finite transcendence degree.
+*Status:* definitions T1; (b) and (c) T1. OAI26lib proves (c) another way (LV/Center.lean: exists_infinitesimal_of_subring, exists_dominating): the value group, countable by its finite rational rank, embeds into the library's own value field by countable saturation (VF/Embedding.lean: realizes_countable_cut, exists_infinitesimal_embedding). The route above replaces that embedding by Mathlib's Hahn embedding into ℝ*. The form of (c) for marked algebras in OAI26lib (G/MarkedAlgebra/Basic.lean: exists_dominating) assumes K essentially of finite type over k. The form here, like LV/Center.lean: exists_dominating, assumes only finite transcendence degree.
 
 ### 1.4 Tilts
 
@@ -344,7 +344,7 @@ Prove:
 - (b) If W(f) < W(h), then g(x)(f) < g(x)(h). Also g(x)(lead f) = g(x)(f) and r_x(lead f) = r_x(f).
 - (c) Let f lie in the k-span of a set S with g(x)(t) ≤ g(x)(f) for every t ∈ S. Then lead f lies in the k-span of {lead t : t ∈ S, r_x(t) ≤ r_x(f)}.
 
-*Needs:* 1.1, 1.3, 1.4, 2.1, 2.2.
+*Needs:* 1.1, 1.2, 1.3, 1.4, 2.1, 2.2.
 
 *API.*
 - r_x(fⁿ) = n·r_x(f).
@@ -425,7 +425,7 @@ Route:
 
 ### Dependencies
 
-2.1 uses DerivedDeRhamCohomology §0.23, Tau Ceti's p-bases of fields and Mathlib's Frobenius. 2.2 uses Mathlib's ordered ℚ-vector spaces. 2.3 uses 1.1, 1.3, 1.4, 2.1 and 2.2. 2.4 uses 1.3, 2.2 and 2.3.
+2.1 uses DerivedDeRhamCohomology §0.23, Tau Ceti's p-bases of fields and Mathlib's Frobenius. 2.2 uses Mathlib's ordered ℚ-vector spaces. 2.3 uses 1.1, 1.2, 1.3, 1.4, 2.1 and 2.2. 2.4 uses 1.3, 2.2 and 2.3.
 
 ## Layer 3: Cartier expansions of bounded value
 
@@ -764,7 +764,7 @@ Route:
   - L_x = {u + v even} has index 2, and the pair is (2, 1);
   - (u, v) ↦ u + v mod 2 is ⟨·, r⟩ mod q with r = (1, 1) and q = 2;
   - after subdivision, the active set is {a, b, 1, 2}, whose characters generate ℤ³, so the pair becomes (1, 1).
-- *Beside the cone complex.* In the basis (½, ½), (0, 1) of the dual lattice N = ℤ² + ℤ(½, ½), the positive quadrant is the cone ⟨(2, −1), (0, 1)⟩, which [[1, 1], [1, 0]] ∈ GL₂(ℤ) carries to ⟨(1, 0), (1, 2)⟩, of multiplicity 2. The box point r/q = (½, ½) goes to (1, 1), the box point of ConeComplexesAndSubdivisions §3.1, Checks. Replacing e_1 by it gives index ½·2 = 1, as in §3.2 there.
+- *Beside the cone complex.* In the basis (½, ½), (0, 1) of the dual lattice N = ℤ² + ℤ(½, ½), the positive quadrant is the cone ⟨(2, −1), (0, 1)⟩, which [[1, 1], [1, 0]] ∈ GL₂(ℤ) carries to ⟨(1, 0), (1, 2)⟩, of multiplicity 2. The box point r/q = (½, ½) goes to (1, 1), the box point of ConeComplexesAndSubdivisions §3.1, Checks. Replacing e_1 by it gives index ½·2 = 1, as in ConeComplexesAndSubdivisions §3.2.
 
 *Status:* T1.
 
@@ -933,7 +933,7 @@ Route:
 Route:
 
 1. *Ideal values.* Let Z be the list of 5.3. By 2.4(b), N_f·r_x(f) = b_f(x) − b′_f(x) for f ∈ Z, with lists of shared maxima.
-2. *Axes and radii.* The axes are the lists M, b_f and b′_f. Put N = ∏_f N_f and ρ(x)_b = −b(x)/N ≥ 0.
+2. *Axes and radii.* The axes are the lists M, b_f and b′_f, one per role: one for M and two for each f ∈ Z, kept apart even when two of these lists are equal. Put N = ∏_f N_f and ρ(x)_b = −b(x)/N ≥ 0.
 3. *Coordinates.* There are three kinds:
    - G, with character 0;
    - the members of Z: f has character (N/N_f)·(e_(b′_f) − e_(b_f)), with weight r_x(f);
@@ -950,7 +950,7 @@ Route:
 **Checks.**
 
 - *The line.* For the family of 2.3, Checks, the list of 5.3 is Z = {1, t}. Its ideal values are b_t = {t}, b′_t = {1} and b_1 = b′_1 = {1}, all with N = 1.
-  - The radii are depth(x) on the axes M and b_t, and 0 on the axes {1}.
+  - There are five axes, M, b_t, b′_t, b_1 and b′_1, although M and b_t are the same list. The radii are depth(x) on M and b_t, and 0 on the three axes whose list is {1}.
   - The coordinate t ∈ Z has character e_(b′_t) − e_(b_t) and weight 0 − depth(x) = r_x(t).
 
   The smaller frame of 5.1, Checks, with the single axis M, is also compatible and anchored with scalar bounds (5.2, Checks).
@@ -970,7 +970,7 @@ An *ample presentation* consists of:
 
 **Statement** (`Presentation.exists_ample_of_admitsAnchoredFrame`). If a presentation admits an anchored frame, there is an ample presentation with vector bounds on the same presentation. No hypothesis on k or on p is used.
 
-*Needs:* 4.2, 4.7, 5.1, 5.2.
+*Needs:* 4.2, 4.5, 4.7, 5.1, 5.2.
 
 *API.*
 - A compatible frame refined with bounds stays compatible.
@@ -1001,7 +1001,7 @@ The line k[t] with marks {t}:
 
 ### Dependencies
 
-5.1 uses 1.2, 1.3 and 4.1. 5.2 uses 2.3, 2.4, 4.1 and 5.1. 5.3 uses 2.1, 2.3, 3.3 and 5.2. 5.4 uses 2.4 and 5.1–5.3. 5.5 uses 4.2, 4.7, 5.1 and 5.2.
+5.1 uses 1.2, 1.3 and 4.1. 5.2 uses 2.3, 2.4, 4.1 and 5.1. 5.3 uses 2.1, 2.3, 3.3 and 5.2. 5.4 uses 2.4 and 5.1–5.3. 5.5 uses 4.2, 4.5, 4.7, 5.1 and 5.2.
 
 ## Layer 6: The centre and its blow-up points
 
@@ -1217,7 +1217,7 @@ The line k[t] with marks {t}, from the valuation family −depth(x)·ord_t to it
 ## Downstream consumers
 
 - **ResolutionInPositiveCharacteristicPartII** derives the graded affine statement of ResolutionInPositiveCharacteristic from two named inputs. 7.4 is the second input. Its vocabulary is that of Layers 1 and 2: weights, marked algebras, centred valuations, tilts, Cartier frames, valuation families, finite covers and ideal values.
-- **ResolutionInPositiveCharacteristicPartIII** uses, in its simultaneous refinement, the C_e-stable finite-dimensional subspace of 3.1(c), together with Cartier frames and valuation families (Layer 2).
+- **ResolutionInPositiveCharacteristicPartIII**: its simultaneous refinement needs Cartier frames, which 2.1 states, common-maximum formulas, which 2.2 states, and a C_e-stable finite-dimensional subspace, which 3.1(c) states.
 
 ## Scope and ownership
 
@@ -1232,7 +1232,7 @@ This roadmap owns six things:
 
 Elsewhere:
 
-- *ResolutionInPositiveCharacteristic.* Spans, localisations, domination, "smooth off", resolving and blow-up points belong to its §§3.1–3.3. It adds blow-up points of a submodule of a field as LocalUniformization §2.6 and monomial ideals along a strict normal crossings support as SchemeAndStackFoundations §4.26. The graded affine statement and its consequences are its own.
+- *ResolutionInPositiveCharacteristic.* Spans, localisations, domination, "smooth off", resolving and blow-up points belong to ResolutionInPositiveCharacteristic §§3.1–3.3. It adds blow-up points of a submodule of a field as LocalUniformization §2.6 and monomial ideals along a strict normal crossings support as SchemeAndStackFoundations §4.26. The graded affine statement and its consequences are its own.
 - *ResolutionInPositiveCharacteristicPartII.* It owns:
   - the existence of weights from multigradings and of homogeneous generating sets;
   - homogeneous frames off the boundary;

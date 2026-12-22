@@ -38,8 +38,9 @@ values in `WithZero (Multiplicative Γ)`: the log value of a nonzero element `f`
 
 A roadmap file cannot import another, so the supplier notions the statements use are restated
 here under their names in this roadmap: `IsUnitFor`, `IsPrincipalOver` and `cutIdeal`
-(ResolutionInPositiveCharacteristic §3.1), `IsLocalizationOf` and `IsDominatedBy` (its §3.2),
-`IsSmoothOff` and `Resolves` (its §3.3), the blow-up points `IsBlowupPoint` of LocalUniformization
+(ResolutionInPositiveCharacteristic §3.1), `IsLocalizationOf` and `IsDominatedBy`
+(ResolutionInPositiveCharacteristic §3.2), `IsSmoothOff` and `Resolves`
+(ResolutionInPositiveCharacteristic §3.3), the blow-up points `IsBlowupPoint` of LocalUniformization
 §2.6 and the monomial ideals `IsMonomialIdeal` of SchemeAndStackFoundations §4.26.
 
 The other targets of the README (among them subdivision along rays 4.3, the conflict count 4.4,
