@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartIV~1",
+  "head": "c6307c47e0d3b1bde434ed5adcddad6984ef8b8d",
+  "pr": 7992,
+  "folder": "NoPatchRuleByDiagonalizationPartIV",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Sample: the 15 seeded sections and the six headlines (5.2, 6.4, 7.2, 7.3, 8.1(a), 8.1(b)) checked against OAI26lib at 25d68c0 (DSL, DSLLogic, DSLArithmetic, SoupFast, SoupCalculus, DSLRealize, DSLGrid, DSLLift, BoundCore, Scale); 22 supplier citations resolved at the open heads of NoPatchRuleByDiagonalization, its Part II, BooleanCircuitsAndBitArithmetic and ArithmeticTensorPricesPartII. Automatic checks rerun: gate OK on every key, dependency check 0 problems, section check 0 findings, elaboration with sorry warnings only, one-tactic probe closes no headline. Toy-scale, tower, signed-test and size inequalities recomputed. Scope in by maintainers' decision 1. C01: the description's proof chain omits Parts II, III and VIII; N01: pointers to an unpublished lettered numbering.",
+  "text": "57107f38105fada8",
+  "supplier_gaps": "add"
+ }
+}
