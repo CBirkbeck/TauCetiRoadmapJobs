@@ -78,7 +78,7 @@
       {
        "name": "exhaustive",
        "kind": "computation",
-       "statement": "All 775 port maps with at most two vertices, M = #V, all root sets (3,077 cases): never two valid labellings; with one root exactly one valid labelling iff connected (1,338 cases), given by distances and least ports; 250 random three-vertex maps (2,000 cases) likewise."
+       "statement": "All 775 port maps with at most two vertices, M = #V, all root sets (3,077 cases): never two valid labellings; with one root exactly one valid labelling iff connected (1,338 cases), given by distances and least ports; likewise on all 140,152 three-vertex maps with M = 3 (1,121,216 cases, 357,696 connected with one root)."
       },
       {
        "name": "least_port",
@@ -120,7 +120,7 @@
       {
        "name": "all_peers",
        "kind": "non-example",
-       "statement": "Summing over all peers on the edge r - u gives s(r) = 1 + s(u), s(u) = 1 + s(r): no solution."
+       "statement": "On the edge r - u (ports 0 paired, six stubs), summing over all four peers, a stub counting its own vertex, gives s(r) = 1 + s(u) + 3 s(r), s(u) = 1 + s(r) + 3 s(u): no solution in N; the receiving ports give s(u) = 1, s(r) = 2."
       }
      ]
     },
@@ -144,9 +144,9 @@
      "api": [],
      "tests": [
       {
-       "name": "random",
+       "name": "exhaustive",
        "kind": "computation",
-       "statement": "375 random connected maps with at most five vertices: exactly one solution in [#V]^V, a bijection onto [#V]."
+       "statement": "Every connected map with at most three vertices and every root (359,034 cases), s the subtree sizes: exactly one solution in [#V]^V, a bijection onto [#V]."
       },
       {
        "name": "star",
@@ -222,7 +222,7 @@
       {
        "name": "exhaustive",
        "kind": "computation",
-       "statement": "M = B = 1 on maps with at most one vertex and M = 2, B = 1 on 60 two-vertex maps, weights up to B + 1: 484 valid cases, 716 passing labellings with one root carry the total."
+       "statement": "M = B = 1 on all 11 maps with at most one vertex and M = 2, B = 1 on all 764 two-vertex maps, all root sets, weights up to B + 1 (27,565 cases): the passing labelling of (a) is the only one in all 5,332 cases where (a) applies; all 7,988 passing labellings with one root carry the total."
       },
       {
        "name": "weight_above_B",
@@ -260,7 +260,7 @@
       {
        "name": "exhaustive",
        "kind": "computation",
-       "statement": "All 764 two-vertex maps, M = 2, all root sets: unique passing labelling iff connected with one root (1,328 cases), distinct names, none without a root; M = 1: none with one root on 60 two-vertex maps."
+       "statement": "All 764 two-vertex maps, M = 2, all root sets: unique passing labelling, that of (a), iff connected with one root (1,328 cases), distinct names, none without a root; M = 1: none with one root on any two-vertex map (1,528 cases)."
       }
      ]
     },
@@ -738,10 +738,11 @@
      "id": "6.2",
      "kind": "theorem",
      "name": "compile",
-     "statement": "For a system (weights omega <= B on environments of (block name, header) and statistics, check chi) with solutions H : [M] -> A required at every i in [M]: the test (headers agree in blocks; masked S-tests per statistic; chi at the totals) has, if some solution exists, headers H o p of a solution on every passing labelling, and, if exactly one solution exists, exactly one passing labelling.",
+     "statement": "In the setting of 6.1 (injective names n : V -> [M] on a finite set V, p led by n) with S a sum scheme for (M, B): for a system (weights omega <= B on environments of (block name, header) and statistics, check chi) with solutions H : [M] -> A required at every i in [M], the test on triples (n(v), p(v), label) (headers agree in blocks; masked S-tests per statistic; chi at the totals) has, if some solution exists, headers H o p of a solution on every passing labelling, and, if exactly one solution exists, exactly one passing labelling.",
      "hypotheses": [
-      "n injective",
-      "p led by n",
+      "V finite",
+      "n : V -> [M] injective",
+      "p : V -> [M] led by n",
       "S a sum scheme for (M, B)"
      ],
      "locator": {

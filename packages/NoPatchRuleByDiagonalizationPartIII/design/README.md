@@ -7,7 +7,7 @@ A *port map* has four darts at each vertex, at the ports 0, 1, 2, 3, paired by a
 - *Names and sums.* For every M a test with at most (M + 2)^5 letters certifies, on maps with exactly one root, that the map is connected with at most M vertices, and then gives distinct names in {0, …, M − 1}. For all M and B a test with at most (M + B + 2)^7 letters has exactly one passing labelling on connected maps with at most M vertices, one root and weights in {0, …, B}, and it gives every vertex the total of the weights.
 - *Panels.* For b ≥ 1, a test with at most (M + b + 2)^126 letters certifies panels with b terminals and at most M vertices. It reads at radius one a criterion: a connected port map with terminal marks, exactly one terminal 0 and distinct names is a panel exactly when port 0 of every vertex with a terminal is a stub, one count holds for the runs of its face permutation, and these runs satisfy a local order condition.
 - *Separators.* If 2a ≤ Q, 4Q ≤ 2^b and 1025^(4096b)·(4Q + 1) ≤ K, then on every finite port map with distinct names in {0, …, M − 1} exactly one labelling passes a test of radius one with at most (M + 2)^(1 + 93249·4096b) labels. Its keys split the vertices into connected blocks of at most K vertices, each containing the vertex named by its key, with a·(cut darts) ≤ #V + K·k whenever the map is k-sparse.
-- *A deterministic merging rule.* For every number C ≥ 1 of trials, the rule sending each block to the first earlier centre found among C quantiles of its edge weights has exactly one solution, a merging round with constant C.
+- *A deterministic merging rule.* For a partition of a port map into blocks and Q ∈ ℕ, let wt(i, j) be the number of darts from block i to another block j, and give block i the load Q·(number of darts leaving it) + (number of its vertices). For every number C ≥ 1 of trials, the rule sending each block i to the first of its C quantiles of wt(i, ·) that is a centre j coming before i (by decreasing load, ties broken by name) with load(i) < C·Q·wt(i, j), and keeping i where there is none, has exactly one solution. It is a merging step with constant C, and for Q ≥ 1 a merging round with constants (C, Q).
 
 NoPatchRuleByDiagonalization names the classes and supplies panels and cuts; PlanarPricesInPositiveCharacteristic states the classes, which receive complete routes here; NoPatchRuleByDiagonalizationPartII supplies run structures of the face permutation and the disc criterion by labels; EdgeSeparatorsOfMinorSparseGraphs supplies merging rounds, progress and iteration on multigraphs, read here on the multigraph of a port map.
 
@@ -78,7 +78,7 @@ Route detail: in full.
 
 **Checks.**
 
-- *Exhaustive and random runs (computed).* On every port map with at most two vertices (775 maps), with M = #V and every set of roots (3,077 cases), no two labellings are valid. With exactly one root, exactly one labelling is valid when the map is connected (1,338 cases), namely the distances and least ports of (iv), and none is valid otherwise. The same holds on 250 random port maps with three vertices (2,000 cases, 657 of them connected with one root).
+- *Exhaustive runs (computed).* On every port map with at most two vertices (775 maps), with M = #V and every set of roots (3,077 cases), no two labellings are valid. With exactly one root, exactly one labelling is valid when the map is connected (1,338 cases), namely the distances and least ports of (iv), and none is valid otherwise. The same holds on every port map with three vertices, with M = 3 and every set of roots (140,152 maps, 1,121,216 cases, 357,696 of them connected with one root).
 - *The least port is needed.* Take two vertices r and v with (r, 0) paired with (v, 0) and (r, 1) with (v, 1), and r the root. At v the labels (1, 0) and (1, 1) both satisfy δ = δ_π + 1; the last clause admits only (1, 0) (computed). Without it there would be two valid labellings.
 - *M bounds the depth.* On the path r – u – w rooted at r, with M = 2, no labelling by [2] × [4] is valid, since w needs depth 2.
 
@@ -100,7 +100,7 @@ Route detail: in full.
 **Checks.**
 
 - *A path.* On the path r – u – w (the port 0 of r paired with the port 0 of u, the port 1 of u with the port 0 of w, every other dart a stub) rooted at r, the valid labelling is (0, 0), (1, 0), (2, 0), and the subtree totals of the constant 1 are 3, 2, 1.
-- *Receiving ports, not peers.* Summing over all peers instead of the receiving ports has no solution on one edge r – u with weights 1, since s(r) = 1 + s(u) and s(u) = 1 + s(r).
+- *Receiving ports, not peers.* Take one edge r – u (port 0 of r paired with port 0 of u, the other six darts stubs), rooted at r, with weights 1. The receiving ports give s(u) = 1 and s(r) = 2. Summing over all four peers instead, each stub counting its own vertex, gives s(r) = 1 + s(u) + 3·s(r) and s(u) = 1 + s(r) + 3·s(u), which have no solution in ℕ, since the first says 2·s(r) + s(u) + 1 = 0.
 
 ### 1.4 Preorder numberings
 
@@ -116,7 +116,7 @@ Route detail: in full.
 
 **Checks.**
 
-- *Random maps (computed).* On 375 random connected port maps with at most five vertices and a random root, the equations have exactly one solution in [#V]^V, a bijection onto [#V].
+- *Exhaustive runs (computed).* On every connected port map with at most three vertices (10, 664 and 119,232 maps) and every choice of root (359,034 cases), with the valid labelling of 1.2(iv) for M = #V and s the subtree total of the constant 1, the equations have exactly one solution in [#V]^V, a bijection onto [#V].
 - *A star.* A root r whose ports 1 and 3 are paired with the port 0 of two leaves has the numbering 0 at r, 1 at the leaf of port 1 and 2 at the leaf of port 3; the leaf of port 3 starts after the subtree of the leaf of port 1.
 
 ### Examples
@@ -176,7 +176,7 @@ Route detail: in full.
 
 **Checks.**
 
-- *Exhaustive runs (computed).* For M = B = 1 on every map with at most one vertex, and for M = 2, B = 1 on 60 two-vertex maps, with weights up to B + 1: the passing labelling is the one of (a) in all 484 cases where (a) applies, and all 716 passing labellings with one root carry the total of the weights.
+- *Exhaustive runs (computed).* For M = B = 1 on every map with at most one vertex (11 maps), and for M = 2, B = 1 on every two-vertex map (764 maps), with every set of roots and every weight vector with entries up to B + 1 (27,565 cases): exactly one labelling passes, the one of (a), in each of the 5,332 cases where (a) applies, and all 7,988 passing labellings with exactly one root carry the total of the weights.
 - *Weights above B.* One vertex as root with M = 1 and weight B + 1 has no passing labelling: σ would be B + 1, outside [B + 1].
 - *M = 0.* The alphabet is empty. Both clauses hold vacuously, since a map with exactly one root is nonempty and has no labelling by an empty alphabet.
 
@@ -198,7 +198,7 @@ Route detail: in full.
 
 **Checks.**
 
-- *Exhaustive runs (computed).* On every two-vertex map (764 maps) with M = 2 and every set of roots: with one root, exactly one labelling passes when the map is connected (1,328 cases) and none otherwise. Every passing labelling with one root has distinct names, and no labelling passes without a root (764 cases). With M = 1, no labelling passes on 60 two-vertex maps with one root.
+- *Exhaustive runs (computed).* On every two-vertex map (764 maps) with M = 2 and every set of roots: with one root, exactly one labelling passes when the map is connected (1,328 cases), namely the one of (a), and none otherwise. Every passing labelling with one root has distinct names, and no labelling passes without a root (764 cases). With M = 1, no labelling passes on any two-vertex map with one root (1,528 cases).
 
 ### 2.4 The class (NS)
 
@@ -465,7 +465,7 @@ The two parallel edges and the loop as multigraph edges; the path a – b – c 
 
 ## Layer 5: A deterministic merging rule
 
-A block must decide which centre to join without recording the whole histogram of its edge weights. Any block holding more than a 1/C share of the edges of a given block is found among C quantiles, and a quantile is fixed by two sums. This layer states the quantiles, the choice of the first admissible trial, and the rule that results: its unique solution is a merging step. The number C of trials is any C ≥ 1; the library's rule has C = 1024.
+The rule of this layer fixes, for each block, the centre it joins, and its unique solution is a merging step with constant C (4.2). Section 5.1 assigns to a weight vector w on [M] with total d > 0 and a trial k ∈ [C] the name x whose interval [C·below(x), C·(below(x) + w(x))) contains k·d, and a given fallback when d = 0. Read on the weights wt(i, ·) of a block i, these names are the targets of i, and every j with degree(i) < C·wt(i, j) is one of them (5.1(b)). Section 5.2 takes the target of the least trial satisfying a predicate, or the fallback when no trial does, and 5.3 asks of the target j that it precede i, be a centre and satisfy load(i) < C·Q·wt(i, j). C is any number ≥ 1; the library's rule has C = 1024.
 
 ### 5.1 Quantiles
 
@@ -545,7 +545,7 @@ The weights (1, 3) with four trials; the path a – b – c under the rule with 
 
 ## Layer 6: Block systems at radius one
 
-A header per block, fixed by equations in block totals, can be certified at radius one. Copy the header to every vertex of the block, check that partners in the same block agree, and certify each total by a sum scheme run inside the block. A sum scheme sees its own block only when every peer in another block is masked.
+Section 6.1 restricts tests to the blocks of a partition led by injective names: once every peer in another block is masked, a sum scheme rooted at the leaders computes the total of a weight over each block. Section 6.2 uses these block sums for systems of equations in block totals. A label carries a header, which peers in one block must share, and a letter of the sum scheme for each statistic, and the test asks that the certified totals satisfy the equation of its block. When the system has exactly one solution, exactly one labelling passes.
 
 ### 6.1 Masked environments and block sums
 
@@ -569,12 +569,12 @@ Route detail: in full.
 
 ### 6.2 Systems in block totals compiled to tests of radius one
 
-A *system* for (M, B) with headers in a set A and statistics in a set St consists of:
+In the setting of 6.1 (injective names n : V → [M] on a finite set V, and p : V → [M] led by n), let S be a sum scheme for (M, B). A *system* for (M, B) with headers in a set A and statistics in a set St consists of:
 
 - weights ω(e, s) ≤ B, for environments e of pairs (block name, header) and s ∈ St;
 - a check χ(i, h, z), for i ∈ [M], h ∈ A and z : St → ℕ.
 
-A *solution* is H : [M] → A with χ(i, H(i), z_i) for every i ∈ [M], present or not, where z_i(s) is the sum, over the vertices v of block i, of ω at the environment of (p, H ∘ p) at v and s. A *label* is (h, (a_s)_(s∈St)), a header and a letter of S for each statistic. At an environment of triples (name, block name, label) the *test* asks:
+A *solution* is H : [M] → A with χ(i, H(i), z_i) for every i ∈ [M], present or not, where z_i(s) is the sum, over the vertices v of block i, of ω at the environment of (p, H ∘ p) at v and s. A *label* is (h, (a_s)_(s∈St)), a header and a letter of S for each statistic. A labelling by labels is read through the triples (n(v), p(v), label of v), and at an environment of such triples (name, block name, label) the *test* asks:
 
 - every peer with the same block name has the same header;
 - for every s, the S-test on the masked environment of the letters a_s, with root bit [name = block name] and weight ω(environment of (block name, header), s);
