@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AmbientAbelianVarietiesPartIV"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaAV, by path and declaration name: Analytic/Defs, Inf/{Aug, Basic, Arc}, Smooth/{Basic, ParamsLinear, Arc}, Disc/{Defs, Basic}, Torus/{Basic, API, Arch, Instance} (restated); Torus/{Transport, Uniform, Conj, Euclidean, Add, Chart, Exp, Lattice, Tools} (routes of §7); Disc/Eval (for AmbientAbelianVarietiesPartIII §5); Smooth/Discharge, Disc/Proof (located only)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Torus/Instance.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Torus/Instance.lean"
+fetched_at = "2026-12-22T21:22:53Z"
+sha256 = "1ae1d83fedaf0d42d0730a43dc119c220c896f095b29ee43f26bdb15cfc46268"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaAV/Torus/Instance.lean (SAV.Torus.baseUniform and the two instances of TorusKit and ArchTorusKit under DiscKit, the headline of filed §7). Seventeen further files of the locator (Analytic/Defs, Inf/{Aug, Basic, Arc}, Smooth/{Basic, ParamsLinear, Arc, Discharge}, Disc/{Defs, Basic, Proof, Eval}, Torus/{Basic, API, Arch, Transport, Uniform, Conj}) were read at the same commit through the same service. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same key as in the other manifests of the family."
+cited_for = ["1", "2", "3", "4", "5", "6", "7"]
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Lemma 2.13 'An origin of small height' (p. 28) and the paragraph 'Bounding the different of the field of definition' of its proof (p. 31)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T21:31:46Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf, commit 25d68c0, Apache-2.0; machine-written, not refereed. Same file (sha256) and key as the other roadmaps of the family. Printed page numbers equal page positions (running heads of pp. 28 and 31 checked). Cite printed numbers and pages only, never lines of build/main.tex. Comparison only (the closing subsection, filed §8), never a route input."
+cited_for = ["8"]
