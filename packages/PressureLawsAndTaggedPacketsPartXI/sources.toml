@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PressureLawsAndTaggedPacketsPartXI"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "3.6.9 'Comparing packets at different widths and orders' (p. 261) with Definition 3.127 'Infimum at a prescribed width' (p. 261); 3.6.10 'High orders with exponentially small entropy deficit' (p. 264) with Lemma 3.130 'Packets at high frequencies' (p. 264)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T08:04:24Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, folder preprints/...-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked at pp. 261 and 264). Cited by printed numbers only, never by lines of build/main.tex. The same work and file as the key OAI26RHE of PressureLawsAndTaggedPackets and of its Parts II-VII."
+cited_for = ["11", "12", "13"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: Sharp/Protocols/ (World, PowerTag, Overlap, Desk, Holds, Batches, Sealed, Chest, Tariff, Tape, Parcel, Ticketed, Shift, Dock, Mixing, Swap, Bid, Wings, Flying, Flight, Staining, Cashbox, Single, BandCost, Floor, Sink, Fold, Seeder, SeedRig, SeedExchange, Seed, CoarseShape); Sharp/LP.lean and Sharp/LP/ (Exchange, Seed, Reach, Coarse, Iterate, Solution); DeskTheory/Core.lean; DeskTheory/Vanish.lean; Analytic/Box.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Sharp/Protocols/Seed.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Sharp/Protocols/Seed.lean"
+fetched_at = "2026-12-22T08:04:52Z"
+sha256 = "5574d00f02b1202123fd5f9f7e7a9b915072243c2ad1bccaed82edf41d164af1"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by RankCircuits/Sharp/Protocols/Seed.lean; every other module named in the locator was read through the sources service at the same commit, except Sharp/LP/Seed.lean, which the service refuses as an unrecognised file (its locators are unchecked). Consulted as text, not built. The same work as the key OAI26lib of PressureLawsAndTaggedPackets and of its Parts II-VII."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14"]
