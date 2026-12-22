@@ -163,7 +163,7 @@ Comparison. The spaces of 2.1 are classical ones. ker B is the space of rational
 **Checks.**
 
 - *The key identity at m = 3.* For x = (1, 1, −2), y = (0, 1, −1) and c = (0, 1, 2), the left side is area((1, 0), (1, 1), (−2, −1)) = 1 − 1 + 1 = 1 and the right side is 1·0 + 3·1 + 2·(−1) = 1. The plausible variant Σ_i c_i·y_i gives 1 − 2 = −1.
-- *The count alone does not decide.* One vertex with four stubs and t = ((v, 0), (v, 2), (v, 1)) has dim A = 3, dim C = 3 and #V = 1, so dim C + #V = dim A + 1, yet it is not a disk along t (2.3, Checks): the boundary condition is not implied by the count.
+- *The count alone does not decide.* One vertex with four stubs and t = ((v, 0), (v, 2), (v, 1)) has dim A = 3, dim C = 3 and #V = 1, so dim C + #V = dim A + 1, yet it is not a disk along t: the indicator of (v, 1) lies in C and does not follow the boundary, since c(φ t_0) = c(v, 1) = 1 while c(t_1) = c(v, 2) = 0; directly, the flow with values (1, 0), (0, 1), (−1, −1), (0, 0) at the ports 0 to 3 has total area 1, while the area of its values along t is −1. The boundary condition is not implied by the count.
 
 ### 2.3 The criterion in counts
 
@@ -217,7 +217,7 @@ Prove: for a boundary net and a run structure on its darts with π = φ and m(d)
 
 Locator: OAI26lib, D/DiskEuler.lean (finrank_restrict, finrank_A, marked, mem_C, finrank_C, follows_iff, criterion_runs).
 
-*Needs:* 2.2, 2.4.
+*Needs:* 2.2, 2.4; 2.3 (for the second Check only).
 
 Route: c ∈ C exactly when c(d) = c(root d) for every d, c being constant along runs, so restriction to the roots identifies C with ℚ^(roots). Restriction to the darts that are marked or have a smaller key than their partner identifies A with ℚ^(those darts): a stub off t vanishes on A, and of an edge {d, flip d} exactly one dart has the smaller key. Every c ∈ C follows the boundary exactly when root(φ t_i) = t_(i+1) for all i (test with the indicator of the run ending at t_(i+1)), which is orderedness. Apply 2.2(b).
 
@@ -260,7 +260,7 @@ One vertex with four stubs, as a boundary net with one, three and four boundary 
 
 ### Dependencies
 
-2.1 uses 1.2 and NoPatchRuleByDiagonalization §2.1. 2.2 uses 1.1, 1.2, 2.1 and Mathlib's rank–nullity, and PlanarMaps §1.5 for its comparison. 2.3 uses 2.2. 2.4 uses Mathlib's permutations only. 2.5 uses 2.2 and 2.4. 2.6 uses 1.1, 2.1–2.3, PlanarMaps §1.2 and PlanarMaps Layer 1 (its section on maps with stubs and discs with a boundary).
+2.1 uses 1.2 and NoPatchRuleByDiagonalization §2.1. 2.2 uses 1.1, 1.2, 2.1 and Mathlib's rank–nullity, and PlanarMaps §1.5 for its comparison. 2.3 uses 2.2. 2.4 uses Mathlib's permutations only. 2.5 uses 2.2 and 2.4, and 2.3 for its second Check. 2.6 uses 1.1, 2.1–2.3, PlanarMaps §1.2 and PlanarMaps Layer 1 (its section on maps with stubs and discs with a boundary).
 
 ## Layer 3: Routing and substitution
 
@@ -361,7 +361,7 @@ Route detail: in full.
 
 **Checks.**
 
-- *A square of singletons.* For the grid G(1, 1) of 5.2, limited by 0, and the partition into single vertices with S all four, each l(i) lists the two neighbours of i, so Σ_i |l(i)| = 8, the number of arcs.
+- *A square of singletons.* Let G be the square on the vertices (i, j), i, j ∈ {0, 1}, with ((i, 0), 1) paired with ((i, 1), 3) and ((0, j), 2) with ((1, j), 0), every other dart a stub (the grid G(1, 1) of 5.2). It is connected with four edges on four vertices, so its closed flows with values in ℚ form a line; the values of a closed flow with values in ℚ² are then multiples of one vector, every wedge vanishes, and G is limited by 0. For the partition into single vertices with S all four, each l(i) lists the two neighbours of i, so Σ_i |l(i)| = 8, the number of arcs.
 
 ### 4.2 The slot bound
 
@@ -389,7 +389,7 @@ As 109·#S + 54k ≤ 200(#S + k), Limited(G, k) implies Sparse(G, k). This is th
 
 Locator: OAI26lib, D/DiskRouting.lean (SparseGenus.assemblyStep), D/DiskSpec.lean (SparseGenus, Map.Panel.sparse) and D/SeparatorSpec.lean (Map.Sparse); the library records the bound 200(#S + k). Lean: partitions into connected blocks `PortMap.IsConnectedPartition` and arcs `PortMap.arcs`; the bound is `PortMap.card_arcs_le_of_limited`.
 
-*Needs:* 1.2, 4.1, 4.2; NoPatchRuleByDiagonalization §4.1; PlanarPricesInPositiveCharacteristic §2.2; NoPatchRuleByDiagonalization §2.2; EdgeSeparatorsOfMinorSparseGraphs §1.1.
+*Needs:* 1.2, 4.1, 4.2; 2.3 (for the first Check only); NoPatchRuleByDiagonalization §4.1; PlanarPricesInPositiveCharacteristic §2.2; NoPatchRuleByDiagonalization §2.2; EdgeSeparatorsOfMinorSparseGraphs §1.1.
 
 Route: the arcs on S are the pairs (i, j) with j ∈ l(i) for the lists of 4.1, which satisfy the hypotheses of 4.2: they are duplicate-free, i ∉ l(i), and l(i) is empty off S.
 
@@ -399,7 +399,7 @@ Comparison. Sparse(G, k) is (100, k)-minor-sparsity of the multigraph of G (vert
 
 **Checks.**
 
-- *Grids.* The grid G(n, m) of 5.2 is a panel, hence limited by 0; for the partition into single vertices its arcs are the 2(2nm + n + m) ordered pairs of neighbours, within 109(n + 1)(m + 1); G(2, 3) has 17 edges and 34 arcs (computed).
+- *Grids.* The grid G(n, m) of 5.2 (the vertices (i, j), 0 ≤ i ≤ n and 0 ≤ j ≤ m, each paired with its neighbours at the ports 0 up, 1 right, 2 down and 3 left, a port pointing out being a stub) is connected and has (n + 1)(m + 1) vertices, 2nm + n + m edges and nm cycles of φ that avoid the stub ((0, 0), 0); so by 2.3(c) with b = 1 it is a disk along that stub, a panel with the one terminal 0 at (0, 0), and hence limited by 0 (1.2(d)). For the partition into single vertices its arcs are the 2(2nm + n + m) ordered pairs of neighbours, within 109(n + 1)(m + 1); G(2, 3) has 17 edges and 34 arcs (computed).
 - *The two constants.* 200(#S + k) − (109·#S + 54k) = 91·#S + 146k, which vanishes only at #S = k = 0; for four blocks and k = 0 the bound here is 436 arcs, against 800 for k-sparsity.
 
 ### 4.4 Limitation by the total genus
@@ -414,7 +414,7 @@ Prove:
 
 Lean: the number of components `PortMap.componentCount`; (b) with the integrality of (c) is `PortMap.exists_limited_twice_totalGenus`.
 
-*Needs:* 1.2, 2.1, 2.2, 4.3; PlanarMaps §§1.2 and 1.5; PlanarMaps Layer 1 (its section on maps with stubs and discs with a boundary); EdgeSeparatorsOfMinorSparseGraphs §§3.1 and 3.4.
+*Needs:* 1.2, 2.1, 2.2, 4.3; PlanarMaps §§1.2 and 1.5; PlanarMaps Layer 1 (its section on maps with stubs and discs with a boundary); EdgeSeparatorsOfMinorSparseGraphs §§3.1 and 3.4; PlanarPricesInPositiveCharacteristic §2.2 (for the first Check only).
 
 Route: (a) If τ is a test, the first coordinates allowed by τ on closed flows form a subspace of codimension at most k that lies in the radical of the form; conversely the quotient by the radical, extended to all functions on darts, is a test with as many coordinates as the rank. (b) Tests add over components, so let G be connected. The closed flows form a space of dimension E − #V + 1, the vertex-sum map being onto the vertex functions of sum 0 by the functions 1_d − 1_(flip d) of the route of 2.1(a). The functions ∂c with c constant on the cycles of φ form a subspace of dimension F − 1, the constants being the kernel, since such a c with ∂c = 0 is constant on each vertex and, by c(rot d) = c(φ(flip d)) = c(flip d), across each edge; these are the rational forms of the cycle space of dimension E − V + 1 and of the face boundaries spanning dimension F − 1 in the route of PlanarMaps §1.5, which works over the field with two elements. For such c and every closed flow y, c(rot d) = c(flip d), so f = (2c + ∂c)·y = (c + c ∘ flip)·y is odd under flip, and the total area of (∂c, y) is Σ_d f(d) = 0 by the key identity 2.2(a). So the subspace lies in the radical, which has codimension at most (E − #V + 1) − (F − 1) = 2 − χ, and (a) applies. (c) A component of G is a connected map with stubs; by PlanarMaps §1.8 it is one vertex without edges, with χ = 2, or its stub deletion is connected with the same Euler characteristic, so (2 − χ)/2 is the genus of that stub deletion (PlanarMaps §1.2), a natural number; the stub deletion of G is the disjoint union of those of its components.
 
@@ -435,7 +435,7 @@ The square of singletons in the grid G(1, 1); the family with a repeated target;
 
 ### Dependencies
 
-4.1 uses 1.1, 1.2, 3.2 and PlanarPricesInPositiveCharacteristic §2.2. 4.2 uses 1.1, 4.1 and Mathlib. 4.3 uses 1.2, 4.1, 4.2, NoPatchRuleByDiagonalization §4.1 and PlanarPricesInPositiveCharacteristic §2.2, and NoPatchRuleByDiagonalization §2.2 and EdgeSeparatorsOfMinorSparseGraphs §1.1 for its comparison. 4.4 uses 1.2, 2.1, 2.2, 4.3, PlanarMaps §1.2 and PlanarMaps Layer 1 (its section on maps with stubs and discs with a boundary), and PlanarMaps §1.5 and EdgeSeparatorsOfMinorSparseGraphs §§3.1 and 3.4 for its route and comparison.
+4.1 uses 1.1, 1.2, 3.2 and PlanarPricesInPositiveCharacteristic §2.2. 4.2 uses 1.1, 4.1 and Mathlib. 4.3 uses 1.2, 4.1, 4.2, NoPatchRuleByDiagonalization §4.1 and PlanarPricesInPositiveCharacteristic §2.2, and NoPatchRuleByDiagonalization §2.2 and EdgeSeparatorsOfMinorSparseGraphs §1.1 for its comparison. For its first Check, 4.3 also uses 2.3. 4.4 uses 1.2, 2.1, 2.2, 4.3, PlanarMaps §1.2 and PlanarMaps Layer 1 (its section on maps with stubs and discs with a boundary), and PlanarMaps §1.5 and EdgeSeparatorsOfMinorSparseGraphs §§3.1 and 3.4 for its route and comparison, and PlanarPricesInPositiveCharacteristic §2.2 for its first Check.
 
 ## Layer 5: Cable assemblies and grids
 
@@ -455,7 +455,7 @@ At a scale of NoPatchRuleByDiagonalization §1.3, with N = 2^L, (c) says that th
 
 Locator: OAI26lib, D/DiskCable.lean (neighbor_induct, neighbor_const, cableTerm, cableFlip, cableStub, joinCables, joinCables_preconn, blocks, area_rev_neg, joinCables_limited), D/Scale.lean (Scale, pid, N) and D/Soup.lean (neighbor, neighbor_neighbor); the library states (a)–(c) at a scale, with the N·L tests. Lean: `neighbour`, `cableTerminal` and the cable assembly as the property `IsCableAssembly` of its involution, which determines it when every (G_p, terminal_p) is a panel; (c), with one test for each cable, is `limited_of_isCableAssembly`.
 
-*Needs:* 1.1, 1.2, 1.3, 4.3; NoPatchRuleByDiagonalization §1.3; NoPatchRuleByDiagonalization §2.1; Tau Ceti `SimpleGraph.hypercube`, `SimpleGraph.hammingGraph_adj`, `SimpleGraph.hammingGraph_connected`; Mathlib `SimpleGraph.Connected`.
+*Needs:* 1.1, 1.2, 1.3, 4.3; 5.2 (for the Checks only); NoPatchRuleByDiagonalization §1.3; NoPatchRuleByDiagonalization §2.1; Tau Ceti `SimpleGraph.hypercube`, `SimpleGraph.hammingGraph_adj`, `SimpleGraph.hammingGraph_connected`; Mathlib `SimpleGraph.Connected`.
 
 Route: (a) p and ν(p, i) are at Hamming distance 1, so they are adjacent in Tau Ceti's `SimpleGraph.hypercube` L, which is connected (`SimpleGraph.hammingGraph_connected`); f is constant along every edge, hence along every walk. OAI26lib proves (a) by induction on the set of coordinates where two processors differ. (b) For L = 0 there is one processor and no cable, so every vertex of the assembly lies at the one index and, G_p being connected, the assembly is connected by 1.3(a); this includes a = 0 with G_p the empty map. For L ≥ 1 and n ≥ 1, every G_p is connected and has a + L·n ≥ 1 terminals, hence a vertex; a step p → ν(p, i) is the wire at the cable stub (p, i, 0); by 1.3(b) and (a) the assembly is connected. (c) Let u be a closed flow on the assembly with values in ℚ² whose tests vanish on its first coordinate. The first a terminals of each G_p are stubs of the assembly, so u vanishes there (1.2(a)). Restricted to G_p, u is a flow with boundary the terminal list, so its total area is the area of its terminal values, G_p being a panel. That list is a block of zeros followed by L blocks of n values whose first coordinates sum to 0, and wedge(x, y) = 0 when x₁ = y₁ = 0, so by 1.1(a) its area is the sum of the areas of the L blocks. The two ends of the cable (p, i) carry opposite values in reversed order, so their areas are opposite (1.1(c)). For fixed i, p ↦ ν(p, i) is an involution of P without fixed points, so Σ_p area(cable (p, i)) = −Σ_p area(cable (p, i)) = 0, and the total area vanishes (1.3(c)). The tests at the two ends of a cable are opposite on closed flows because the wired stubs carry opposite values.
 
@@ -477,7 +477,7 @@ Prove: G(n, m) is connected; it is a disk along (((0, 0), 0), …, ((0, b − 1)
 
 Locator: OAI26lib, D/DSLGrid.lean (turn, grid, connected, cell_glue, row_sweep, area_prefix, start, disk, terminal, terminal_iff, panel). Lean: the involution `gridPartner`, the grid `grid` and its terminals `gridTerminal`; the statement is `grid_isPanel`.
 
-*Needs:* 1.1, 1.2; NoPatchRuleByDiagonalization §2.1.
+*Needs:* 1.1, 1.2; 2.3 (for the first Check only); NoPatchRuleByDiagonalization §2.1.
 
 Route: connectedness along rows and columns. The row sweep: in row i, with up values u_j, right r_j, down d_j and left l_j, each cell closed (u_j + r_j + d_j + l_j = 0), l_(j+1) = −r_j and r_m = l_0 = 0 (stubs off the list, 1.2(a)), gluing cell by cell with 1.1 (area(u, r, d, l) + area(X) = area(u :: X ++ (d)) when ΣX = r) gives Σ_j area of the cell (i, j) = area(u_0, …, u_m) − area(d_0, …, d_m). The down values of row i are minus the up values of row i + 1, so the areas telescope, negation keeping area; the down values of row n and the up values of row 0 beyond the first b vanish; the total is the area of the first b top values in order.
 
@@ -495,7 +495,7 @@ The cable assembly at L = n = 2 with one-row grid panels, with and without the r
 
 ### Dependencies
 
-5.1 uses 1.1, 1.2, 1.3, 4.3, NoPatchRuleByDiagonalization §1.3, NoPatchRuleByDiagonalization §2.1, Tau Ceti's hypercube and Mathlib's connected graphs. 5.2 uses 1.1, 1.2 and NoPatchRuleByDiagonalization §2.1.
+5.1 uses 1.1, 1.2, 1.3, 4.3, NoPatchRuleByDiagonalization §1.3, NoPatchRuleByDiagonalization §2.1, Tau Ceti's hypercube and Mathlib's connected graphs. 5.2 uses 1.1, 1.2 and NoPatchRuleByDiagonalization §2.1. For their Checks, 5.1 also uses 5.2, and 5.2 uses 2.3.
 
 ## Downstream consumers
 
