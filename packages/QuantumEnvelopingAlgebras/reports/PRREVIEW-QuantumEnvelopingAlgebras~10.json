@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumEnvelopingAlgebras~10",
+  "head": "59f4328b6594105f7caff57fd54a59cffc14c20c",
+  "pr": 7717,
+  "folder": "QuantumEnvelopingAlgebras",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 7 changed lines since 7a5fe9e. Checked: the replaced last target of section 3.2 and the new A2 Check, recomputed against the conventions of 2.1-2.2 (transition matrix [[v,-v],[v-1/v,-v]], determinant -1, no zero entry; invertibility follows from the first bullet of 3.2). Also: the A1xA1, v = 1 and Ad(K)-twisted variants; the 12 citation lines of 3.2 in other roadmaps on main and at open heads (none uses the removed claim); Lentner2014 Thm 3.8 and LusztigJAMS1990 Thm 4.5; the fingerprint record (strengthened, read as such); and the pull request's text against the head. The seeded sample falls outside the changed or affected text. Automatic checks: gate OK, dependency check 0 problems, section check 0 findings; Suggested.lean elaborates (unchanged; 16 sorry warnings only). The one small correction, C01, is about untouched text: extraction line numbers used as locators.",
+  "text": "d9fc6347359a6569",
+  "supplier_gaps": "add"
+ }
+}
