@@ -42,7 +42,7 @@ authors = "The Stacks project authors"
 title = "The Stacks project, Chapter Varieties"
 year = 2026
 locator_scheme = "tag"
-locator = "Lemma 0FD9 (connectedness of the zero scheme of a regular section of an ample invertible module on a connected proper scheme with depth at least 2 at closed points); Lemma 0FD8 (Enriques-Severi-Zariski); Section 0FD4 with Lemmas 0FD5 and 0FD6 (Bertini, as SchemeAndStackFoundations section 4.13 cites them)"
+locator = "Lemma 33.48.3, tag 0FD9, p. 111 (connectedness of the zero scheme of a regular section of an ample invertible module on a connected proper scheme with depth at least 2 at closed points); Lemma 33.48.2, tag 0FD8 (Enriques-Severi-Zariski); Section 0FD4 with Lemmas 0FD5 and 0FD6 (Bertini, as SchemeAndStackFoundations section 4.13 cites them)"
 url = "https://stacks.math.columbia.edu/download/varieties.pdf"
 fetched_from = "https://stacks.math.columbia.edu/download/varieties.pdf"
 fetched_at = "2026-12-21T16:05:33Z"
@@ -51,7 +51,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "chapter PDF as downloaded on 2026-12-21; cite by tag"
-cited_for = ["Exact supplier contracts (the section this roadmap adds to SchemeAndStackFoundations Layer 4 on connectedness of ample divisors, used in 2.2)"]
+cited_for = ["Exact supplier contracts (SchemeAndStackFoundations §4.27, the section this roadmap adds at the end of its Layer 4 on connectedness of ample divisors, used in 2.2(f))", "SchemeAndStackFoundations §4.27 (the added section itself, clause (a))"]
 
 [[source]]
 id = "StacksMorphisms"
@@ -68,4 +68,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "chapter PDF as downloaded on 2026-12-21; cite by tag, pages as printed in that PDF"
-cited_for = ["1.2 (route of (a))", "2.1 (relative very ampleness)", "2.2 (route of (f))", "Exact supplier contracts (the section this roadmap adds to AlgebraicModuliForArithmeticGeometry Layer 1)"]
+cited_for = ["1.2 (route of (a))", "2.1 (relative very ampleness)", "2.2 (route of (f))", "AlgebraicModuliForArithmeticGeometry §1.10 (the section this roadmap adds at the end of its Layer 1: Lemma 29.44.7, tag 01WE, in its route)"]
