@@ -789,7 +789,6 @@
             "target:1.5",
             "target:2.2",
             "target:3.2",
-            "gap:light-countable-ab6",
             "roadmap:EnhancedDerivedSheaves E2:towers",
             "target:2.1"
           ],
@@ -1560,17 +1559,6 @@
       "needs": "For every pair of uncountable strong limit cutoffs κ≤λ and every common light presentation of total size less than κ as defined in Conventions, provide light, compact-Hausdorff and cutoff realization functors with coherent natural comparisons identifying the free integer objects, their solidification units and measure Dirac maps, preserving the specified colimit cocones, and commuting with derived tensor, internal Hom and compatible analytic scalar extension whenever the objects compared have such presentations.",
       "supplier": "VStackSheavesAndLisseCategories",
       "section": "VS2.2, Analytic measures and complete modules; VS2.1 integer free measures"
-    },
-    {
-      "slug": "light-countable-ab6",
-      "title": "Countable independent directed unions in the light abelian carrier",
-      "neededBy": [
-        "4.2"
-      ],
-      "detail": "The pinned Light/AB.lean supplies countable exact products and Grothendieck abelianness, not the independent-union law of RC Theorem 2.3.3(1), RC line 539. The additional contract is on all light condensed abelian groups. Its restriction to SolidAb_light follows here in §4.2 from §1.5, and requires no upstream compatibility with this roadmap’s inclusion.",
-      "needs": "For every countable family of light condensed abelian groups B_j with directed families of subobjects (B_(j,α))_(α∈A_j), the map colim_((α_j)∈∏_j A_j) ∏_j B_(j,α_j) → ∏_j colim_(α∈A_j) B_(j,α) is an isomorphism.",
-      "supplier": "VStackSheavesAndLisseCategories",
-      "section": "VS2.1; proposed VStackSheavesAndLisseCategoriesPartIII §1.1, light countable AB6"
     }
   ]
 }
