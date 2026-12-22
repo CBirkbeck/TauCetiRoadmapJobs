@@ -255685,10 +255685,26 @@
    "reported": "2026-12-22",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41651#issuecomment-7950748022"
+  },
+  {
+   "kind": "gap",
+   "source": "MOR19",
+   "locator": "Corollary 1.5, proof, pp. 8–9",
+   "says": "a smooth ample divisor in a pencil inside its own linear system and uses one exceptional divisor",
+   "should": "assume or produce a pencil and allow one exceptional divisor for each component of the base locus",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "job": "REV-PKG-DivisorClassesOnSurfacesOverFiniteFields",
+   "board_pr": 42846,
+   "head": "4f3d689",
+   "reported": "2026-12-22",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42846#issuecomment-7953510040"
   }
  ],
- "scanned_to": "2026-12-22T12:24:42Z",
- "updated": "2026-12-22T12:27:53Z",
+ "scanned_to": "2026-12-22T13:53:19Z",
+ "updated": "2026-12-22T13:54:30Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
