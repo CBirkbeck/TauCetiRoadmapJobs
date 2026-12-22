@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ObstructionToMixingPartIII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+locator_scheme = "theorem"
+locator = "Theorem 11.23 (p. 315); Theorem 11.24 (p. 316); Theorem 12.3 (p. 329); §12.3 (p. 338); Theorem 12.9 (pp. 338-339); Lemma 12.12 (p. 340); §12.4.2 (p. 341), with its paragraphs 'Lengths of repeated copies' (p. 345) and 'One matrix for all occurrences of a bit' (p. 346)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T15:51:15Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint (M2) in the authors' repository openai/math at commit 25d68c0, paper.pdf; Apache-2.0; not refereed. Printed pages equal PDF positions (running heads of pp. 315, 316, 329, 338-341, 345, 346 and 348 checked). A comparison only (section 22 and the Classification lines), never a route input."
+cited_for = ["Scope", "13", "18", "19", "22"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/Geo: Reel, Recipe, Glide, Rotor, Loop, Overpass, Cross, Speed, Solo, Beam, Farm, Cast, Shine, Scenes, Parade, Strobe, Band, Mural, Parallel, Trail, Console, Window, Wiring, Cars, Attic, Dial, Lens, Aperture, Loupe, Kine, Harness, Codec, Select, Rainbow, Sync, Avatar, Haze, Halt, Pocket, Assemble, Base, Clock, Env, Realize, Relative (theorem relative, NeedsSampling, Live.track), Goal (Goal, Can, Veto, Active); lean/OAI/NumberTheory/EllipticRank/Production.lean (theorem production, which applies relative)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Geo/Relative.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Geo/Relative.lean"
+fetched_at = "2026-12-22T15:51:42Z"
+sha256 = "8be42cceb1390193c1512b83d6c36e15e97640dabccb267ff2717ad7ebf949b0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Geo/Relative.lean; Production.lean and Geo/Goal, Reel, Console, Attic, Sync, Clock, Realize, Assemble, Kine, Rotor, Glide, Cross, Window and Select were read at the same commit. Consulted as text; cite by file and declaration name."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]
