@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankAndOrderOfVanishing~5",
+  "head": "12317da74167cb60adc326b84d526ee7204922e7",
+  "pr": 7620,
+  "folder": "RankAndOrderOfVanishing",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 79 changed lines since 8f1df4a. Checked: the previous small correction (repaired in the description's summary block); the changed passages of the Summary, Conventions, 2.3, 2.4, 4.1 (b), 5.3, 5.4, 6.3, Downstream consumers, Scope and the Lean module docstring; 9 new locators read in 5 texts (GZ86, BGZ85, Tunnell83, BSD65, OAI26BSD p. 2), Schoenfeld76 and Zhang14 unreadable (one question on Schoenfeld's page); the two consumers named, at their open heads; 12 supplier citations of the changed sections resolved on main; title and description against the head. Automatic checks all passed; dependency check 0 problems; section check 0 findings; elaboration with 7 sorry warnings only; nothing changed outside the folder.",
+  "text": "f8690043123e3c30",
+  "supplier_gaps": "add"
+ }
+}
