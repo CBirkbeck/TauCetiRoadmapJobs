@@ -7,7 +7,7 @@ Let `R > 0` and `0 < ε ≤ 1`. Prove:
   every `T`, `Σ_{t<T} u t a ≤ (1 + ε) Σ_{t<T} ⟨p t, u t⟩ + (R/ε) log n`;
 - **rows against best responses** (`exists_rows_sum_le_of_bestResponse`): let `M : Matrix ι κ ℝ`
   have entries in `[0, R]`, with `κ` finite and nonempty and `ι` any type of rows, and let `v > 0`.
-  If every `q ∈ simplex κ` has a row `i` with `M i ⬝ᵥ q ≤ v`, then for every integer `N ≥ 1` with
+  If every `q ∈ simplex κ` has a row `i` with `M i ⬝ᵥ q ≤ v`, then for every natural number `N` with
   `R log |κ| ≤ ε² v N` there are rows `i 1, …, i N` with `Σ_t M (i t) j ≤ (1 + 2ε) v N` for every
   column `j`. At `ε = 1`: every `N ≥ max(1, (R/v) log |κ|)` gives rows whose average in every
   column is at most `3v`.

@@ -6,7 +6,7 @@ A *fabric* is a finite port graph on positions (base, lane), the lanes forming a
 
 The headline theorems:
 
-- *Certificates.* A move whose pattern has, on every good fabric, a bill with refresh flag r ∈ {0, 1} and surcharge G is sound for a cost from the weight (a, b) to the weight (a′, b′) with factor ρ once a′(0.99999 + 1601r + 2·10⁻⁶) + 32b′αr ≤ ρa and a′Gδ(k) + b′α(2rδ(k) + 3(1 − r)) ≤ ρb. Here k is its pack size, δ(k) = (72(k + 1)/2^k)^(1/2), and α = (1 + 2c)·#S·(#C)^(1/2) for the value c of the cost at its market, with S the sites and C the nodes per cell.
+- *Certificates.* A move whose pattern has, on every good fabric, a bill with refresh flag r ∈ {0, 1} and surcharge G is sound for a cost from the weight (a, b) to the weight (a′, b′) with factor ρ once a′(0.99999 + 1601r + 2·10⁻⁶) + 32b′αr ≤ ρa and a′Gδ(k) + b′α(2rδ(k) + 3(1 − r)) ≤ ρb. Here k is its pack size, δ(k) = (72(k + 1)/2^k)^(1/2), and α = (1 + 2A)·#S·(#C)^(1/2) for the value A of the cost at its market, with S the sites and C the nodes per cell.
 - *The waist.* If d ≤ 1 is a member of a class on a nonempty finite set and d(a, b) ≥ 0.999, d(a, c) ≤ 1/2 and d(b, c) ≤ 1/2, then d(c, y) ≤ 0.99 for every point y.
 - *Strategies from meshes.* Let 𝒞 be a class and fix a cost. If some 𝒞-mesh on M ≥ 2 points with d directions has max(2, d)^(20·4^m) ≤ M for some m with 1.000001^m > 10⁴, in particular if 𝒞 has meshes on at least max(2, d)^r points for every r ≥ 1, there is a strategy: m shrinking moves and one move refreshing from the mesh, sound with factors 1 and 1/4.
 - *Mixers.* Let n = h + k. Some N = (n + l + 1)·2^k additive bijections (𝔽₂^h × 𝔽₂^l) × 𝔽₂^k → 𝔽₂^n × 𝔽₂^l fixing the low part form a deck: a fabric on the lanes 𝔽₂^n × 𝔽₂^l, repacked along any such bijection whose total bank is at most that of every member, is mixed (loss ≤ 8(k + 1)·energy).
@@ -27,7 +27,7 @@ Below, Layer 1 sets up packets of 𝔽₂^k, fabrics, their potential and mixedn
 - **Pseudometric families and classes.**
   - A *pseudometric family* 𝒞 assigns to each nonempty finite set S a set 𝒞(S) of pseudometrics on S, its *members* on S. A *class* is a pseudometric family with the four properties of ArithmeticTensorPricesPartII §6.2: closed in each ℝ^(S×S), stable under pull-back along maps of finite sets and under positive multiples, allowing a point to be inserted at every fraction of a segment, and with members satisfying the two laws of ArithmeticTensorPricesPartII §6.1, Busemann convexity and the crossing inequality. `Suggested.lean` restates these as `IsBusemannConvex`, `SatisfiesCrossingInequality` and `IsPseudometricClass`.
   - For a field K, 𝒞_K(S) is the set of wire pseudometrics d_p of the dual-test prices p over K on the set S of sites (ArithmeticTensorPricesPartII §8.4). Its members are pseudometrics (PlanarPricesInPositiveCharacteristic §1.2(a)), and 𝒞_K is a class: it is closed, by the compactness of ArithmeticTensorPricesPartII §8.4(c); stable under pull-backs and positive multiples, by the API of PlanarPricesInPositiveCharacteristic §1.2; it allows insertion at every fraction, by the extension of ArithmeticTensorPricesPartII §8.4(c) with the triangle inequality; and its members satisfy the two laws of ArithmeticTensorPricesPartII §6.1, by ArithmeticTensorPricesPartII §8.4(a). Step 1 of the route of PlanarPricesInPositiveCharacteristic §4.2 assembles these for every field K, and step 5 of the route of ArithmeticTensorPricesPartII §8.4 does the same for ℚ.
-  - A *price* on a finite set S is a dual-test price over ℚ on S. The family's statements about prices are those for 𝒞 = 𝒞_ℚ; each section states them beside its general form, and a quote against prices depends on a price only through its wire pseudometric.
+  - A *price* on a finite set S is a dual-test price over ℚ on S. The family's statements about prices are those for 𝒞 = 𝒞_ℚ. Sections 3.5, 5.2, 5.3, 5.5, 6.1, 6.5, 7.1 and 7.4 write that case out beside the general form; elsewhere it is read off by putting 𝒞 = 𝒞_ℚ. A quote against prices depends on a price only through its wire pseudometric.
 - **The law class of OAI26lib.** OAI26lib states shrinking and the strategies with its class of laws of dual-test prices as a hypothesis (TS/TensorPrice/Basic.lean, Laws). That class also contains the planar statement ArithmeticTensorPricesPartII §8.4(d), and OAI26lib installs it by a closed term (lean/OAI/NumberTheory/HeckeWeil/T/Exact/Laws.lean, Laws.hwAssembled, used in the file Proof.lean of the folder Flats). The press uses three of its fields, wire laws, compactness and insertion, which are ArithmeticTensorPricesPartII §8.4(a) and (c); here they enter only through the class properties of 𝒞_ℚ.
 - **Flats.** A flat over ℚ in dimension n is a dual-test price over ℚ on ℝ^n whose wire pseudometric is the Euclidean distance (Euc/Frame.lean, Flat). No statement of this roadmap has a flat, or the absence of one, among its hypotheses. OAI26lib's strategy class (3.8(f)) does, and 7.4 says what this roadmap proves about its conclusion.
 - **Lean.** Backticked names are Mathlib's, Tau Ceti's, or declarations of this roadmap's `Suggested.lean`, which states the short deck (2.5), the mixed repacking (2.7) and the waist (5.2) with the definitions they need. There 𝔽₂^k is `Fin k → ZMod 2`; a port of D is `Sum.inl d` for (d, out) or `Sum.inr d` for (d, in); a role is a port or `none` for ∗; a pseudometric family is a set `C I` of real functions of pairs on each nonempty finite type `I`.
@@ -260,7 +260,7 @@ Prove:
 
 A *deck* of type (n, h, k, l) is a fixed choice of such mixers (`IsMixerDeck`).
 
-Route. Apply rows against best responses at ε = 1 (RegretMinimizationAndEquilibria §2.3, multiplicative weights against best responses). The rows are the mixers, the columns the nonzero characters, the payoff is L ∈ [0, R] with R = (k + 1)·2^k by 2.3(i), and v = k + 1 by 2.4, applied to the weights of a probability vector on the columns. There are at most 2^(n+l) ≤ e^(n+l) columns (Mathlib `Real.add_one_le_exp`), so N ≥ (R/v)·ln #columns and N ≥ 1; hence some N mixers have Σ_t L(μ_t, w) ≤ 3N·v ≤ 4N·v for every w ≠ 0. If n + l = 0 there is no nonzero character and any N mixers do. OAI26lib runs the same potential argument directly, with step 1/(2(k + 1)·2^k) and e^x ≤ 1 + 2x on [0, 1/2].
+Route. Apply rows against best responses at ε = 1 (RegretMinimizationAndEquilibria §2.3, multiplicative weights against best responses). The rows are the mixers, the columns the nonzero characters, the payoff is L ∈ [0, R] with R = (k + 1)·2^k by 2.3(i), and v = k + 1 by 2.4, applied to the weights of a probability vector on the columns. There are at most 2^(n+l) ≤ e^(n+l) columns (Mathlib `Real.add_one_le_exp`), so N ≥ (R/v)·ln #columns; hence some N mixers have Σ_t L(μ_t, w) ≤ 3N·v ≤ 4N·v for every w ≠ 0. If n + l = 0 there is no nonzero character and any N mixers do. OAI26lib runs the same potential argument directly, with step 1/(2(k + 1)·2^k) and e^x ≤ 1 + 2x on [0, 1/2].
 
 The additive regret bound of Hedge (RegretMinimizationAndEquilibria §1.2) is not used: it bounds the average penalty by v + R·(ln #columns/(2T))^(1/2), which is at most 3v only for T ≥ (R/v)²·ln #columns/8.
 
@@ -373,7 +373,7 @@ A pattern is *valid* on an old frame if:
   - the address of the end e(a, 1) of a supply at a box is the address of its end e(a, 0) moved in the same way along its trace;
   - the addresses of the old out-pins and of the pairs (box, supply), taken at their first ends, are pairwise distinct.
 
-*Needs:* §§1.2, 3.2.
+*Needs:* §§1.2, 3.1, 3.2.
 
 Locators: Pr/Pattern.lean (shift, oldAt, supplyAt, Hosted, Valid), proved in OAI26lib.
 
@@ -412,7 +412,7 @@ API, proved here:
 
 - *Caps bind.* Against all pseudometrics, with sites s and t, supplies from s to t and from t to s of cost 1, and demand 1 at one pin with body s and exit t, x is a quote exactly when x ≥ 1. With both costs 1/2, exactly when x ≥ 1/2.
 
-*Needs:* §3.2; ArithmeticTensorPricesPartII §8.4; PlanarPricesInPositiveCharacteristic §1.2.
+*Needs:* §§3.1, 3.2; ArithmeticTensorPricesPartII §8.4; PlanarPricesInPositiveCharacteristic §1.2.
 
 Locators: Pr/Fee.lean (Pattern.ask, mass); Pr/Technique.lean (Quote, for prices), proved in OAI26lib.
 
@@ -428,7 +428,7 @@ API, proved here: if 𝒞′(S) ⊆ 𝒞(S) for every S, a fee fair for 𝒞′ 
 
 - *Zero demand.* At the zero demand a fee is fair exactly when every width φ(a) is 0, whatever its counter.
 
-*Needs:* §3.5.
+*Needs:* §§3.1, 3.5.
 
 Locators: Pr/Fee.lean (Fee); Pr/Technique.lean (Fair); Pr/Sale.lean (fee), proved in OAI26lib.
 
@@ -473,7 +473,7 @@ The two-site market with supplies both ways; the quote of one pin under caps 1 a
 
 ### Dependencies
 
-3.1 needs Mathlib only. 3.2 needs 1.2 and 3.1. 3.3 needs 1.2 and 3.2. 3.4 needs 1.2, 1.3 and 3.2. 3.5 needs 3.2, ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.2, the last two for the family's case only. 3.6 needs 3.5. 3.7 needs 1.3, 3.2 and 3.6. 3.8 needs 1.3, 1.4, 3.3, 3.4, 3.6 and 3.7.
+3.1 needs Mathlib only. 3.2 needs 1.2 and 3.1. 3.3 needs 1.2, 3.1 and 3.2. 3.4 needs 1.2, 1.3 and 3.2. 3.5 needs 3.1, 3.2, ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.2, the last two for the family's case only. 3.6 needs 3.1 and 3.5. 3.7 needs 1.3, 3.2 and 3.6. 3.8 needs 1.3, 1.4, 3.3, 3.4, 3.6 and 3.7.
 
 ## Layer 4: bills, which certify soundness
 
@@ -507,7 +507,7 @@ Route. Δ(b, ρ, u, y, i)² and load(b, y, i)² are terms of power(b, y, i) ≤ 
 - *δ(k).* δ(0) = 72^(1/2) ≈ 8.485, δ(10) = (792/1024)^(1/2) ≈ 0.8795 and δ(20) = (1512/1048576)^(1/2) ≈ 0.0380; δ(k) → 0.
 - *α.* For #S = 4, #C = 1 and A = 2, α = 5·4·1 = 20.
 
-*Needs:* §§1.1, 1.3, 1.4, 3.3, 3.5, 3.7.
+*Needs:* §§1.1, 1.3, 1.4, 3.1, 3.3, 3.5, 3.7.
 
 Locators: G/Bill.lean (rate, xscale, power, drift, Busy, N, wt, ow, Bill; drift_load, packet_vol), proved in OAI26lib.
 
@@ -568,7 +568,7 @@ The rates of a shrinking move (r = 0) and of a refreshing move (r = 1).
 
 ### Dependencies
 
-4.1 needs 1.1, 1.3, 1.4, 3.3, 3.5 and 3.7. 4.2 needs 1.3, 1.4, 3.6, 3.7 and 4.1. 4.3 needs 3.8, 4.1 and 4.2.
+4.1 needs 1.1, 1.3, 1.4, 3.1, 3.3, 3.5 and 3.7. 4.2 needs 1.3, 1.4, 3.6, 3.7 and 4.1. 4.3 needs 3.8, 4.1 and 4.2.
 
 ## Layer 5: shrinking by a midpoint discount
 
@@ -611,7 +611,7 @@ Route. Insert a point m at fraction 1/2 between a and b, a member on S ⊔ {m} r
 - *ℓ∞ is excluded.* With the ℓ∞ distance, a = (0, 0), b = (1, 0), c = (1/2, 1/2) and y = (1/2, −1/2) have all distances at most 1, d(a, b) = 1 and d(a, c) = d(b, c) = 1/2, but d(c, y) = 1 > 99/100. So the ℓ∞ distance on these four points is a member of no class, as the CN inequality already shows there (ArithmeticTensorProductFormulaPartII §4.5).
 - *The arithmetic.* (1 − 0.998001)/4 = 0.00049975 ≤ (1/20)² = 0.0025 and (4 − 0.998001)/4 = 0.75049975 ≤ (9/10)² = 0.81.
 
-*Needs:* ArithmeticTensorPricesPartII §§6.2, 8.4; ArithmeticTensorProductFormulaPartII §4.5; PlanarPricesInPositiveCharacteristic §§1.2, 4.2.
+*Needs:* ArithmeticTensorPricesPartII §§6.2, 8.4; ArithmeticTensorProductFormulaPartII §4.5; CATZeroSpaces §1.1; PlanarPricesInPositiveCharacteristic §§1.2, 4.2.
 
 Locators: G/Discount.lean (waist, for prices); Euc/Tools.lean (d_mid, the CN inequality at a midpoint); TS/Cube/Geodesic.lean (insertion, addSite), proved in OAI26lib.
 
@@ -675,7 +675,7 @@ Route. u = k − b gives #H_u = 2^b. The fields of the bill: (4) is (i); (5) hol
 
 - *Sizes.* For #D = 1, b = 4 (8 < 16), G = 16, there are 16 new directions and α = 8·(1 + 2·cost(𝔐_D)). For #D = 6, b = 6 (48 < 64), G = 384, there are 7⁴ = 2401 new directions and α = 343·(1 + 2·cost(𝔐_D)).
 
-*Needs:* §§4.2, 4.3, 5.1, 5.3, 5.4.
+*Needs:* §§4.1, 4.2, 4.3, 5.1, 5.3, 5.4.
 
 Locators: G/ShrinkMove.lean (quoted; exists_series), proved in OAI26lib.
 
@@ -687,7 +687,7 @@ The caps of 𝔐_D at the centre and at a labelled body; the waist in the Euclid
 
 ### Dependencies
 
-5.1 needs 3.1 and 4.1. 5.2 needs ArithmeticTensorPricesPartII §§6.2 and 8.4, ArithmeticTensorProductFormulaPartII §4.5, and PlanarPricesInPositiveCharacteristic §§1.2 and 4.2 for the family's case. 5.3 needs 5.1 and 5.2. 5.4 needs 1.1, 1.3, 3.3, 3.4, 3.5, 4.1, 5.1 and 5.3. 5.5 needs 4.2, 4.3, 5.1, 5.3 and 5.4.
+5.1 needs 3.1 and 4.1. 5.2 needs ArithmeticTensorPricesPartII §§6.2 and 8.4, ArithmeticTensorProductFormulaPartII §4.5, CATZeroSpaces §1.1, and PlanarPricesInPositiveCharacteristic §§1.2 and 4.2 for the family's case. 5.3 needs 5.1 and 5.2. 5.4 needs 1.1, 1.3, 3.3, 3.4, 3.5, 4.1, 5.1 and 5.3. 5.5 needs 4.1, 4.2, 4.3, 5.1, 5.3 and 5.4.
 
 ## Layer 6: meshes and refreshing
 
@@ -778,7 +778,7 @@ Route. (iv) By (iii) the connector pairs the bundles at the two ends of every ar
 
 - *The constant 100.* (16·Ξ/M + drift)·3M = 48·Ξ + 3M·drift, below the quote of (vi) with room to spare.
 
-*Needs:* §§1.4, 3.3, 3.4, 3.5, 4.1, 6.1, 6.3.
+*Needs:* §§1.4, 3.3, 3.4, 3.5, 4.1, 6.1, 6.2, 6.3.
 
 Locators: G/Refresh.lean; G/RefreshRoutes.lean; G/RefreshMove.lean (cap; hub; quoted), proved in OAI26lib.
 
@@ -798,7 +798,7 @@ Route. The fields of the bill: (4) is (iv); (5) follows from (ii), the busy boxe
 
 - *A smallest batch.* The translation mesh of 𝔽₂^e has room for D exactly when 16(2·#D + 1)² ≤ 2^e; for #D = 6 this asks 2^e ≥ 2704, so e = 12 suffices and e = 11 does not.
 
-*Needs:* §§4.2, 4.3, 6.1, 6.2, 6.3, 6.4.
+*Needs:* §§4.1, 4.2, 4.3, 6.1, 6.2, 6.3, 6.4.
 
 Locators: G/RefreshMove.lean (billing; exists_series), proved in OAI26lib.
 
@@ -810,7 +810,7 @@ The translation meshes of 𝔽₂^e; the path that is not a mesh; cuts and spans
 
 ### Dependencies
 
-6.1 needs 3.1 and 4.1, and ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.2 for the family's case. 6.2 needs 1.2 and 1.3. 6.3 needs 1.2, 1.3, 6.1 and 6.2. 6.4 needs 1.4, 3.3, 3.4, 3.5, 4.1, 6.1 and 6.3. 6.5 needs 4.2, 4.3, 6.1, 6.2, 6.3 and 6.4.
+6.1 needs 3.1 and 4.1, and ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.2 for the family's case. 6.2 needs 1.2 and 1.3. 6.3 needs 1.2, 1.3, 6.1 and 6.2. 6.4 needs 1.4, 3.3, 3.4, 3.5, 4.1, 6.1, 6.2 and 6.3. 6.5 needs 4.1, 4.2, 4.3, 6.1, 6.2, 6.3 and 6.4.
 
 ## Layer 7: strategies from meshes
 
@@ -945,7 +945,7 @@ The further differences of the press (one use of the lemma, tasks as branching p
 
 ### Examples
 
-The two potentials of difference 1 on the loop of 1.3.
+The two-lane loop of 1.3 under both measures of item 1 of 8.2: its potential at the weight (1, 1) is W + V = 2 + 4 = 6, and the formula Y² = nd·Σ w² of ATG Section 10.3 (p. 41), with n = 2 positions, d = 1 and two arcs of width 1, gives 2·1·2 = 4. The loop is no network of ATG, whose arcs join distinct bases; only the formula is evaluated.
 
 ### Dependencies
 
@@ -1050,7 +1050,7 @@ Left to later parts of the family, which are to state them:
 ### From TauCetiRoadmap.RegretMinimizationAndEquilibria
 
 - §1.2: Hedge with its additive regret bound, for the comparison in 2.5.
-- §2.3, multiplicative weights against best responses, in its Layer 2 (two-player zero-sum matrix games): for a matrix with entries in [0, R], R > 0, a nonempty finite set of columns and 0 < ε ≤ 1, if every probability vector q on the columns has a row of mean payoff at most v > 0 against q, then every integer N ≥ 1 with R·ln #columns ≤ ε²·v·N has rows i_1, …, i_N whose sum in every column is at most (1 + 2ε)·v·N. Used in 2.5 at ε = 1, where it gives column averages at most 3v once N ≥ max(1, (R/v)·ln #columns); the route there is the multiplicative bound of Hedge of the same section.
+- §2.3, multiplicative weights against best responses, in its Layer 2 (two-player zero-sum matrix games): for a matrix with entries in [0, R], R > 0, a nonempty finite set of columns and 0 < ε ≤ 1, if every probability vector q on the columns has a row of mean payoff at most v > 0 against q, then every natural number N with R·ln #columns ≤ ε²·v·N has rows i_1, …, i_N whose sum in every column is at most (1 + 2ε)·v·N. Used in 2.5 at ε = 1, where it gives column averages at most 3v once N ≥ max(1, (R/v)·ln #columns); the route there is the multiplicative bound of Hedge of the same section.
 
 ## References
 
