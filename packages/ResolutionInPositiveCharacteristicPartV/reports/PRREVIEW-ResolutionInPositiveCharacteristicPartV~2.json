@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartV~2",
+  "head": "4c4c733d2dbb00a1921e23c238431dbcb9f78290",
+  "pr": 7897,
+  "folder": "ResolutionInPositiveCharacteristicPartV",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (no finding then; its small correction and format note are still open). Sample: the 15 seeded sections and 7.4 checked against 33 OAI26lib files at commit 25d68c0 (99 declaration names, no sorry or axiom). Every statement, route and Check recomputed; the two supplier additions (DerivedDeRhamCohomology 0.27, PurityForFlatCohomology 5.11) checked where used and elaborated. 15 cross-roadmap citations resolved on main or at the open heads. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 8 sorry warnings only; one-tactic probe closes none; 5.4, 5.5 and 7.3 compose to 7.4 in Lean. Filed text: 7 sections, no departure. Scope: in scope by maintainers' decision 1.",
+  "text": "69a376d06b7fb788",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4c4c733d2dbb00a1921e23c238431dbcb9f78290",
+   "head": "0fcf12c489ea80e8e31376fadf9d2bbe0ee3fd49",
+   "findings": 2,
+   "lines": 14,
+   "folders": [
+    "ResolutionInPositiveCharacteristicPartV"
+   ],
+   "corrections": true
+  }
+ }
+}
