@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SemiclassicalAnalysis~1",
+  "head": "f4b4c57cac1415e2775db9ee0fc4503228ff6eb0",
+  "pr": 7689,
+  "folder": "SemiclassicalAnalysis",
+  "date": "2026-12-22",
+  "findings": 7,
+  "blocking": 7,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (mainstream mathematics). Sample: sections 1.1, 1.4, 2.1, 2.2, 2.3, 4.2, 4.3, 5.1, 5.3, 5.4, 6.1, 6.3, 7.4, 7.6, 9.2 recomputed; only Simon 1983 was legally readable (Theorem 1.1, (14), Theorem 3.2 read), the Zworski, Guillemin-Sternberg, Bates-Weinstein and Robbin-Salamon locators are not verifiable. Adversarial pass over every statement with computed values; Suggested.lean elaborates with sorry the only warning, one-tactic probe closes none of the 14 theorems, schrodinger_wkb refuted at h = 0 by elaboration. 31 Tau Ceti and 12 Mathlib names opened at the pins; 12 supplier sections of 7 roadmaps read on main. Dependency check 0 problems, section check 0 findings. Findings: R01 Helffer-Sjostrand sign (P1), R02 schrodinger_wkb false at h = 0 (P1), R03 signature cocycle factor two (P1), R04 Bohr-Sommerfeld window hypothesis (P2), R05 flow invariance without completeness (P2), R06 symbols from operator norms (P2), R07 false reason in a Check of 1.1 (P2).",
+  "text": "5b40b20e14c61ed7",
+  "supplier_gaps": "add"
+ }
+}
