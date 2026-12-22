@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalization~2",
+  "head": "bc4377da8db0997ff340906138a542efc1d963bb",
+  "pr": 7807,
+  "folder": "NoPatchRuleByDiagonalization",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of an unchanged head. Sample: the 15 seeded sections plus 5.1, each Locator checked against the OAI26lib modules fetched at commit 25d68c0 (33 modules read or searched) and OAI26 section 16; every Needs citation resolved on main or at the suppliers' open heads; adversarial table with computed values; filed text compared in 13 sections, no departure. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with three sorry warnings only; one-tactic probes close none of the three theorems. Scope by the maintainers' decision 1.",
+  "text": "7e6244f31fa64cb6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "bc4377da8db0997ff340906138a542efc1d963bb",
+   "head": "665c444367598aa834fea1fe1ff21e2048e043a1",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "NoPatchRuleByDiagonalization"
+   ],
+   "corrections": true
+  }
+ }
+}
