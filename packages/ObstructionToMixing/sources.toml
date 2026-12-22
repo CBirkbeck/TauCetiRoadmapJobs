@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ObstructionToMixing"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+locator_scheme = "theorem"
+locator = "Theorem 11.23 (p. 315); Theorem 12.9 (p. 338); Definition 12.10 (p. 339); Lemma 12.12 and Definition 12.13 (p. 340); §12.4.2 (pp. 341–343), with Definition 12.14 and the paragraphs on the widths and volumes of the boxes and on the volume lost on completing the spectator block (p. 342), and the paragraph on the convolution for a single bit (p. 343)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T15:34:35Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 315, 338–343). The filing cites lines of build/main.tex; the printed numbers it gives (11.23, 12.9, 12.10, 12.12, 12.13, 12.14, §12.4.2) agree with the PDF. Cite printed numbers and pages only. Comparison only: no route of this roadmap takes an input from it. Same key and file as in the manifests of HyperfiniteLengthCategories, ActivationOfProjectedProducts and SimultaneousArithmeticRealization on the board."
+cited_for = ["Scope", "3", "5", "6", "8", "12", "13", "15", "16", "25"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank: folders Geo, FW and Housing, the files XTR/Empirical.lean and Production.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/FW/Stencil.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/FW/Stencil.lean"
+fetched_at = "2026-12-22T15:35:46Z"
+sha256 = "0d45d008df7251abcd9146a40e8957ce6f4b6bdf215e9a95bcc378bc3b8917e7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/FW/Stencil.lean (finite_peel, the 49-slot code and Cube.absurd, the cube obstruction of filed §12). The other 44 files the filing names (Geo, FW, Housing, XTR/Empirical, Production) were read at the same commit through the same service; none contains sorry or axiom, and every filed File:line locator falls inside its file. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line numbers. Same key as in the HyperfiniteLengthCategories, SimultaneousArithmeticRealization and ActivationOfProjectedProducts manifests."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27"]
