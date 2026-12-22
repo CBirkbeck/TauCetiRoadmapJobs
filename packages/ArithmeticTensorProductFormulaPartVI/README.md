@@ -18,15 +18,15 @@ Below, Layer 1 sets up packets of 𝔽₂^k, fabrics, their potential and mixedn
 ## Conventions
 
 - **Sources and status.**
-  - OAI26lib is the collection's Lean library, read as text at commit 25d68c0. Locators are paths under lean/OAI/NumberTheory/HeckeWeil/Flats with declaration names: Pr is its folder Press, G is Press/Geo and Euc is Flats/Euc; TS is lean/OAI/NumberTheory/Transcendence/Schanuel. "Proved in OAI26lib" means a closed term there. Its identifiers appear only in locators, unbackticked; the names used here are this roadmap's own.
-  - *T1*: the route written in the section is complete from Mathlib, Tau Ceti, the cited roadmap sections and earlier sections. A status "T1 given X" inherits the status of X.
+  - OAI26lib is the collection's Lean library, read as text at commit 25d68c0. Locators are paths under lean/OAI/NumberTheory/HeckeWeil/Flats with declaration names: Pr is its folder Press, G is Press/Geo and Euc is Flats/Euc; TS is lean/OAI/NumberTheory/Transcendence/Schanuel. "Proved in OAI26lib" means a closed term there. Its identifiers appear only in locators, unbackticked; the declarations of `Suggested.lean` have names of this roadmap's own, and five of them, `LaneFabric.vol`, `LaneFabric.rate`, `LaneFabric.energy`, `LaneFabric.loss` and `LaneMixer.bank`, end in the word OAI26lib uses for the same quantity.
+  - *T1*: the route written in the section is complete from Mathlib, Tau Ceti, the cited roadmap sections and earlier sections.
   - *T2*, as a cited roadmap of the family uses it for one of its sections: the statement is exact and the route is that of its formal source, with the main steps named in order and what each takes; the detailed proof is the source's, at the files named there.
   - ATG and OAI26 are unrefereed manuscripts, cited by printed numbers in Layer 8 only; no statement rests on them.
 - **Bits and packets.** 𝔽₂ = ZMod 2, and 𝔽₂^k is the group of functions Fin k → 𝔽₂, with coordinates 0, …, k − 1 and unit vectors e_j. The maps τ_u, the heads H_u and the packets P_u(r) are defined in 1.1.
 - **Counting.** #X is the number of elements; empty sums are 0; for naturals a and b, ⌊a/b⌋ is their quotient rounded down, with ⌊a/0⌋ = 0, and a quotient written without these brackets is a quotient of real numbers; [P] is 1 if P holds and 0 otherwise.
 - **Pseudometric families and classes.**
   - A *pseudometric family* 𝒞 assigns to each nonempty finite set S a set 𝒞(S) of pseudometrics on S, its *members* on S. A *class* is a pseudometric family with the four properties of ArithmeticTensorPricesPartII §6.2: closed in each ℝ^(S×S), stable under pull-back along maps of finite sets and under positive multiples, allowing a point to be inserted at every fraction of a segment, and with members satisfying the two laws of ArithmeticTensorPricesPartII §6.1, Busemann convexity and the crossing inequality. `Suggested.lean` restates these as `IsBusemannConvex`, `SatisfiesCrossingInequality` and `IsPseudometricClass`.
-  - For a field K, 𝒞_K(S) is the set of wire pseudometrics d_p of the dual-test prices p over K on the set S of sites (ArithmeticTensorPricesPartII §8.4). Its members are pseudometrics (PlanarPricesInPositiveCharacteristic §1.2(a)), and 𝒞_K is a class (step 1 of the route of PlanarPricesInPositiveCharacteristic §4.2).
+  - For a field K, 𝒞_K(S) is the set of wire pseudometrics d_p of the dual-test prices p over K on the set S of sites (ArithmeticTensorPricesPartII §8.4). Its members are pseudometrics (PlanarPricesInPositiveCharacteristic §1.2(a)), and 𝒞_K is a class: it is closed, by the compactness of ArithmeticTensorPricesPartII §8.4(c); stable under pull-backs and positive multiples, by the API of PlanarPricesInPositiveCharacteristic §1.2; it allows insertion at every fraction, by the extension of ArithmeticTensorPricesPartII §8.4(c) with the triangle inequality; and its members satisfy the two laws of ArithmeticTensorPricesPartII §6.1, by ArithmeticTensorPricesPartII §8.4(a). Step 1 of the route of PlanarPricesInPositiveCharacteristic §4.2 assembles these for every field K, and step 5 of the route of ArithmeticTensorPricesPartII §8.4 does the same for ℚ.
   - A *price* on a finite set S is a dual-test price over ℚ on S. The family's statements about prices are those for 𝒞 = 𝒞_ℚ; each section states them beside its general form, and a quote against prices depends on a price only through its wire pseudometric.
 - **The law class of OAI26lib.** OAI26lib states shrinking and the strategies with its class of laws of dual-test prices as a hypothesis (TS/TensorPrice/Basic.lean, Laws). That class also contains the planar statement ArithmeticTensorPricesPartII §8.4(d), and OAI26lib installs it by a closed term (lean/OAI/NumberTheory/HeckeWeil/T/Exact/Laws.lean, Laws.hwAssembled, used in the file Proof.lean of the folder Flats). The press uses three of its fields, wire laws, compactness and insertion, which are ArithmeticTensorPricesPartII §8.4(a) and (c); here they enter only through the class properties of 𝒞_ℚ.
 - **Flats.** A flat over ℚ in dimension n is a dual-test price over ℚ on ℝ^n whose wire pseudometric is the Euclidean distance (Euc/Frame.lean, Flat). No statement of this roadmap has a flat, or the absence of one, among its hypotheses. OAI26lib's strategy class (3.8(f)) does, and 7.4 says what this roadmap proves about its conclusion.
@@ -273,7 +273,7 @@ The additive regret bound of Hedge (RegretMinimizationAndEquilibria §1.2) is no
 
 Locators: Pr/Deck.lean (rounds; short_deck), proved in OAI26lib.
 
-*Status:* T1 given RegretMinimizationAndEquilibria §2.3.
+*Status:* T1.
 
 ### 2.6 Dispersion
 
@@ -313,7 +313,7 @@ The protocol that ArithmeticTensorProductFormulaPartVII is to state applies (v) 
 
 - *Repairing the unmixed fabric of 1.4.* At k = 7 (n = 7, h = l = 0), repack by the linear bijection that moves pack coordinate 6 to coordinate 0. The loaded slots become those with coordinate 0 equal to 0, so every packet of level u ≥ 1 is half loaded and has error 0. The level-0 errors are ±1 for ∗ and ±1/2 for each port, so the loss is 128 + 2·32 = 192 ≤ 16384: the repacked fabric is mixed, with the same energy 256.
 
-*Needs:* §§1.3, 1.4, 1.5, 2.6.
+*Needs:* §§1.1, 1.3, 1.4, 1.5, 2.3, 2.5, 2.6.
 
 Locators: Pr/Score.lean (score; bank; mixed_pack); Pr/Pack.lean, proved in OAI26lib.
 
@@ -325,7 +325,7 @@ The penalties of the identity mixer on one pack bit; the six mixers of 𝔽₂²
 
 ### Dependencies
 
-2.1 needs BooleanFunctionAnalysis §§1.1–1.4 and the Tau Ceti Walsh declarations. 2.2 needs 2.1, BooleanFunctionAnalysis §1.4, FourierDeligneTransform §0.2 and Tau Ceti `Submodule.sum_addChar_dotProduct`. 2.3 needs 1.1, 2.1 and 2.2. 2.4 needs 1.1, 2.1 and 2.3. 2.5 needs 2.3, 2.4 and RegretMinimizationAndEquilibria §2.3. 2.6 needs 1.1, 2.1, 2.2, 2.3 and 2.5. 2.7 needs 1.3, 1.4, 1.5 and 2.6.
+2.1 needs BooleanFunctionAnalysis §§1.1–1.4 and the Tau Ceti Walsh declarations. 2.2 needs 2.1, BooleanFunctionAnalysis §1.4, FourierDeligneTransform §0.2 and Tau Ceti `Submodule.sum_addChar_dotProduct`. 2.3 needs 1.1, 2.1 and 2.2. 2.4 needs 1.1, 2.1 and 2.3. 2.5 needs 2.3, 2.4 and RegretMinimizationAndEquilibria §2.3. 2.6 needs 1.1, 2.1, 2.2, 2.3 and 2.5. 2.7 needs 1.1, 1.3, 1.4, 1.5, 2.3, 2.5 and 2.6.
 
 ## Layer 3: patterns, quotes and sound moves
 
@@ -611,11 +611,11 @@ Route. Insert a point m at fraction 1/2 between a and b, a member on S ⊔ {m} r
 - *ℓ∞ is excluded.* With the ℓ∞ distance, a = (0, 0), b = (1, 0), c = (1/2, 1/2) and y = (1/2, −1/2) have all distances at most 1, d(a, b) = 1 and d(a, c) = d(b, c) = 1/2, but d(c, y) = 1 > 99/100. So the ℓ∞ distance on these four points is a member of no class, as the CN inequality already shows there (ArithmeticTensorProductFormulaPartII §4.5).
 - *The arithmetic.* (1 − 0.998001)/4 = 0.00049975 ≤ (1/20)² = 0.0025 and (4 − 0.998001)/4 = 0.75049975 ≤ (9/10)² = 0.81.
 
-*Needs:* ArithmeticTensorPricesPartII §§6.2, 8.4; ArithmeticTensorProductFormulaPartII §4.5; PlanarPricesInPositiveCharacteristic §4.2.
+*Needs:* ArithmeticTensorPricesPartII §§6.2, 8.4; ArithmeticTensorProductFormulaPartII §4.5; PlanarPricesInPositiveCharacteristic §§1.2, 4.2.
 
 Locators: G/Discount.lean (waist, for prices); Euc/Tools.lean (d_mid, the CN inequality at a midpoint); TS/Cube/Geodesic.lean (insertion, addSite), proved in OAI26lib.
 
-*Status:* T1 given ArithmeticTensorProductFormulaPartII §4.5 (cited there from ArithmeticTensorProductFormulaPartIII §6.1(a), T2).
+*Status:* T1.
 
 ### 5.3 Cost tables
 
@@ -675,7 +675,7 @@ Route. u = k − b gives #H_u = 2^b. The fields of the bill: (4) is (i); (5) hol
 
 - *Sizes.* For #D = 1, b = 4 (8 < 16), G = 16, there are 16 new directions and α = 8·(1 + 2·cost(𝔐_D)). For #D = 6, b = 6 (48 < 64), G = 384, there are 7⁴ = 2401 new directions and α = 343·(1 + 2·cost(𝔐_D)).
 
-*Needs:* §§4.3, 5.1, 5.3, 5.4.
+*Needs:* §§4.2, 4.3, 5.1, 5.3, 5.4.
 
 Locators: G/ShrinkMove.lean (quoted; exists_series), proved in OAI26lib.
 
@@ -687,7 +687,7 @@ The caps of 𝔐_D at the centre and at a labelled body; the waist in the Euclid
 
 ### Dependencies
 
-5.1 needs 3.1 and 4.1. 5.2 needs ArithmeticTensorPricesPartII §§6.2 and 8.4, ArithmeticTensorProductFormulaPartII §4.5, and PlanarPricesInPositiveCharacteristic §4.2 for the family's case. 5.3 needs 5.1 and 5.2. 5.4 needs 1.1, 1.3, 3.3, 3.4, 3.5, 4.1, 5.1 and 5.3. 5.5 needs 4.3, 5.1, 5.3 and 5.4.
+5.1 needs 3.1 and 4.1. 5.2 needs ArithmeticTensorPricesPartII §§6.2 and 8.4, ArithmeticTensorProductFormulaPartII §4.5, and PlanarPricesInPositiveCharacteristic §§1.2 and 4.2 for the family's case. 5.3 needs 5.1 and 5.2. 5.4 needs 1.1, 1.3, 3.3, 3.4, 3.5, 4.1, 5.1 and 5.3. 5.5 needs 4.2, 4.3, 5.1, 5.3 and 5.4.
 
 ## Layer 6: meshes and refreshing
 
@@ -751,7 +751,7 @@ Route. On a good fabric π(ν(b, ρ), rev ρ) = π(b, ρ) and ν(ν(b, ρ), rev 
 
 - *Room.* With room, 8g² ≤ M/2, so 8g² + M/4 ≤ 3M/4 ≤ M; and g ≤ 16g² ≤ M covers a subpack of one slot.
 
-*Needs:* §§6.1, 6.2.
+*Needs:* §§1.2, 1.3, 6.1, 6.2.
 
 Locators: G/Bundle.lean (encoder; spot; schedule; schedule_ok); G/Probe.lean, proved in OAI26lib.
 
@@ -798,7 +798,7 @@ Route. The fields of the bill: (4) is (iv); (5) follows from (ii), the busy boxe
 
 - *A smallest batch.* The translation mesh of 𝔽₂^e has room for D exactly when 16(2·#D + 1)² ≤ 2^e; for #D = 6 this asks 2^e ≥ 2704, so e = 12 suffices and e = 11 does not.
 
-*Needs:* §§4.3, 6.1, 6.2, 6.3, 6.4.
+*Needs:* §§4.2, 4.3, 6.1, 6.2, 6.3, 6.4.
 
 Locators: G/RefreshMove.lean (billing; exists_series), proved in OAI26lib.
 
@@ -810,7 +810,7 @@ The translation meshes of 𝔽₂^e; the path that is not a mesh; cuts and spans
 
 ### Dependencies
 
-6.1 needs 3.1 and 4.1, and ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.2 for the family's case. 6.2 needs 1.2 and 1.3. 6.3 needs 6.1 and 6.2. 6.4 needs 1.4, 3.3, 3.4, 3.5, 4.1, 6.1 and 6.3. 6.5 needs 4.3, 6.1, 6.2, 6.3 and 6.4.
+6.1 needs 3.1 and 4.1, and ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.2 for the family's case. 6.2 needs 1.2 and 1.3. 6.3 needs 1.2, 1.3, 6.1 and 6.2. 6.4 needs 1.4, 3.3, 3.4, 3.5, 4.1, 6.1 and 6.3. 6.5 needs 4.2, 4.3, 6.1, 6.2, 6.3 and 6.4.
 
 ## Layer 7: strategies from meshes
 
@@ -887,9 +887,9 @@ Route. Since rise > 1, some last has rise^last > 10⁴; under (M_𝒞), take r =
 - *How long the cycle is.* rise^last > 10⁴ asks last > ln(10⁴)/ln(1.000001) ≈ 9.21·10⁶.
 - *An instance.* The class of zero pseudometrics satisfies (M_𝒞) (7.1), so (iv) gives it a strategy for every cost; against that class every x ≥ 0 is a quote.
 
-Remark (on the hypothesis (M)). The meshes of the first Check of 6.1 do not give (M). OAI26lib constructs meshes for prices only in its instance of the mesh class (Euc/MeshProof.lean, transport and the instance of the mesh class), under the failure of a flat. The family's part on classes that exclude a cube, ArithmeticTensorProductFormulaPartV, is to build 𝒞-meshes for every class that excludes a cube; for 𝒞_ℚ, excluding the n-cube amounts to having no flat over ℚ in dimension n, while the conclusion of the family's induction is that every ℝ^n carries one. So (M) is supplied only inside the proof by contradiction of that conclusion, where (iv′) and the instance of the feedback class are used. This roadmap does not say whether (M) holds. Statements (i)–(iii) of this layer and Layers 1–6 use no such hypothesis. OAI26lib's instance of the strategy class (G/Strategy.lean) is (iv′) with the batch that the mesh class gives at r = 20·4^last (G/Strategy.lean, batch_exists); it is the only occurrence of a flat in the press outside the statements of the classes and the steps listed in the Remark of 7.1.
+Remark (on the hypothesis (M)). The meshes of the first Check of 6.1 do not give (M). OAI26lib constructs meshes for prices only in its instance of the mesh class (Euc/MeshProof.lean, transport and the instance of the mesh class), under the failure of a flat. ArithmeticTensorProductFormulaPartV, the family's part on classes that exclude a cube, is to define when a class excludes the n-cube (the distance |s Δ t|^(1/2) on the subsets of {1, …, n} is not one of its members), to build 𝒞-meshes for every class that excludes a cube, and to show that 𝒞_ℚ excludes the n-cube exactly when there is no flat over ℚ in dimension n; the conclusion of the family's induction is that every ℝ^n carries one. So (M) is supplied only inside the proof by contradiction of that conclusion, where (iv′) and the instance of the feedback class are used. This roadmap does not say whether (M) holds. Statements (i)–(iii) of this layer and Layers 1–6 use no such hypothesis. OAI26lib's instance of the strategy class (G/Strategy.lean) is (iv′) with the batch that the mesh class gives at r = 20·4^last (G/Strategy.lean, batch_exists); it is the only occurrence of a flat in the press outside the statements of the classes and the steps listed in the Remark of 7.1.
 
-*Needs:* §§3.8, 7.1, 7.2, 7.3; Mathlib `Filter.eventually_all`.
+*Needs:* §§3.8, 5.5, 6.1, 6.5, 7.1, 7.2, 7.3; Mathlib `Filter.eventually_all`.
 
 Locators: G/Strategy.lean (the instance of the strategy class), proved in OAI26lib.
 
@@ -901,7 +901,7 @@ The direction sets of a batch with d = 2; the rise and the refresh rate.
 
 ### Dependencies
 
-7.1 needs 6.1 and ArithmeticTensorPricesPartII §6.2. 7.2 needs 5.1 and 6.1. 7.3 needs 4.3, 5.5, 6.5 and 7.2. 7.4 needs 3.8, 7.1, 7.2 and 7.3.
+7.1 needs 6.1 and ArithmeticTensorPricesPartII §6.2. 7.2 needs 5.1 and 6.1. 7.3 needs 4.3, 5.5, 6.5 and 7.2. 7.4 needs 3.8, 5.5, 6.1, 6.5, 7.1, 7.2 and 7.3.
 
 ## Layer 8: what the manuscripts state
 
@@ -986,7 +986,7 @@ This roadmap owns, for a pseudometric family or a class 𝒞, with 𝒞_ℚ as t
 - the mesh hypothesis, direction sets, sizes, phase weights and strategies from meshes for every class (Layer 7);
 - the comparison with ATG and OAI26 (Layer 8).
 
-𝒞-meshes are defined here, in 6.1, for every pseudometric family. The family's part on classes that exclude a cube, ArithmeticTensorProductFormulaPartV, is to construct them for such classes; this roadmap uses only the definition.
+𝒞-meshes are defined here, in 6.1, for every pseudometric family. ArithmeticTensorProductFormulaPartV, the family's part on classes that exclude a cube, is to define that notion and to construct 𝒞-meshes for such classes; this roadmap uses only the definition of a mesh.
 
 Left to other roadmaps, and stated there:
 
@@ -1028,7 +1028,7 @@ Left to later parts of the family, which are to state them:
 
 ### From TauCetiRoadmap.PlanarPricesInPositiveCharacteristic
 
-- §1.2: d_p is a pseudometric, and pull-backs and positive multiples of dual-test prices are dual-test prices (its API); used for the family's case in 3.5 and 6.1.
+- §1.2: d_p is a pseudometric, and pull-backs and positive multiples of dual-test prices are dual-test prices (its API); used for the family's case in the Conventions, 3.5, 5.2 and 6.1.
 - §4.2, route step 1: the wire pseudometrics of dual-test prices over a field K on nonempty finite sets form a class as in ArithmeticTensorPricesPartII §6.2; used in 5.2 for 𝒞_ℚ.
 
 ### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartII
