@@ -1,0 +1,1493 @@
+{
+ "roadmap": "NoPatchRuleByDiagonalizationPartVII",
+ "title": "No patch rule by diagonalization, part VII: projections, zippers and catalogs of records with sockets",
+ "parent": "NoPatchRuleByDiagonalization",
+ "summary": "Supplier part of NoPatchRuleByDiagonalization, serving the end goals of DivisorClassesOnSurfacesOverFiniteFields (modulo a prime, through PlanarPricesInPositiveCharacteristic) and of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness (dyadically, through ArithmeticTensorProductFormula) via the compression round of NoPatchRuleByDiagonalizationPartVIII. It states the calculus of records with sockets: multisets of values and realisations on the renamed and glued maps of NoPatchRuleByDiagonalizationPartII (Layer 0); configurations of unweighted kits, projections with the unique-lift criterion, refinements keeping bundle values for every function of the cost, recoding and trimming, decks with aggregate weights as closed partition functions (Layers 1–4); transfer, socket counts, glued windows, the zipper, factorisation of partition functions over boundary messages for glued windows, decks and any vertex partition, observations and counts (Layers 5–8); cut decks, descriptors, unique decomposition, exhibits with their identities, port bound and factorised weight, catalogs, the expanded deck and the bijection of choices with accounting (Layers 9–13).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Multisets of values, renaming and glued windows",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "theorem",
+     "name": "multiset_values_calculus",
+     "statement": "(M1) every finite multiset is ⟦f⟧ for f on a finite set (Mathlib Multiset.map_univ_coe); (M2) ⟦f⟧ = ⟦g⟧ iff g = f ∘ e for a bijection e : W → V; (M3) p(m) = ⟦f⟧ gives g with ⟦g⟧ = m and p ∘ g = f; (M4) f injective, p ∘ g = p ∘ g′ = f and ⟦g⟧ = ⟦g′⟧ give g = g′; (M5) ⟦f⟧ on a disjoint union is the sum over the pieces, #⟦f⟧ = #V, multiplicity of x is #f⁻¹(x), no repetition iff f injective; (M6) for sockets s on a finite set P, ⟦s⟧ is balanced iff some involution ψ of P has s(ψ(p)) the reverse of s(p).",
+     "hypotheses": [
+      "V, W finite sets; X, Y, K sets",
+      "(M5): a finite family of finite sets",
+      "(M6): P finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarSocket.lean (Multiset.tab, tab_eq_iff, exists_tab, exists_tab_of_map_eq, tab_ext, tab_sigma, card_tab, count_tab, nodup_tab, tab_involutive, inBal_tab)"
+     },
+     "prerequisites": [
+      "mathlib:Multiset.map_univ_coe",
+      "mathlib:Multiset.count_map",
+      "mathlib:Multiset.nodup_map_iff_inj_on",
+      "mathlib:Equiv.ofFiberEquiv",
+      "mathlib:Equiv.sigmaFiberEquiv",
+      "mathlib:Fintype.sum_sigma"
+     ],
+     "api": [
+      {
+       "name": "tab_eq_iff",
+       "role": "characterisation",
+       "statement": "(M2)"
+      },
+      {
+       "name": "exists_tab_of_map_eq",
+       "role": "lifting",
+       "statement": "(M3)"
+      },
+      {
+       "name": "tab_ext",
+       "role": "uniqueness of lifts",
+       "statement": "(M4)"
+      },
+      {
+       "name": "inBal_tab",
+       "role": "involution form of balance",
+       "statement": "(M6)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "direction_of_e",
+       "kind": "computation",
+       "statement": "f(a) = x, f(b) = y on {a, b}; g(1) = y, g(2) = x on {1, 2}: e(1) = b, e(2) = a with g = f ∘ e."
+      },
+      {
+       "name": "injectivity_needed",
+       "kind": "non-example",
+       "statement": "f and p constant on {1, 2}: g = (y₁, y₂), g′ = (y₂, y₁) have equal multisets and images but differ."
+      },
+      {
+       "name": "self_reverse_socket",
+       "kind": "computation",
+       "statement": "s = ((a, b), (b, a), (c, c)): balanced, the unique involution swaps 1, 2 and fixes 3; s = ((a, b), (b, a), (a, b)) is unbalanced and no involution works."
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "theorem",
+     "name": "PortMap.realises_rename_iff",
+     "statement": "For a port map G on V and a bijection e : W → V, the renamed map G^e pairs (w, i) with (w′, i′) iff G pairs (e(w), i) with (e(w′), i′); it is the renamed map of NoPatchRuleByDiagonalizationPartII §1.3 along e⁻¹, which carries flows, total areas, connectedness, disks, open lifts and panels. G realises sockets s iff G^e realises s ∘ (e × id); G realises f iff G^e realises f ∘ e.",
+     "hypotheses": [
+      "V, W finite",
+      "e : W → V a bijection"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Map.lean (Map.rename, rename_flip), D/GrammarSocket.lean (Map.Match.rename)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ports_kept",
+       "kind": "computation",
+       "statement": "G on {u, v} pairing (u, 1) with (v, 3), e(1) = v, e(2) = u: G^e pairs (2, 1) with (1, 3)."
+      }
+     ]
+    },
+    {
+     "id": "0.3",
+     "kind": "definition",
+     "name": "Window.glue_flip",
+     "statement": "Port maps on any set, windows with b terminals and k ports, substitution and the glued map of windows W_i (I any set) along an involution ψ of their ports are those of NoPatchRuleByDiagonalizationPartII (Conventions, §§1.3 and 3.3); connectedness of the glued map and additivity of total areas over a finite family are its §1.3(b), (c). A port map on any set realises sockets, or records, dart by dart (NoPatchRuleByDiagonalization §3.3 on finite sets). In the glued map, a non-port dart of W_i has its partner in W_i, and that partner is not a port; (v, 0) at a terminal vertex is a stub.",
+     "hypotheses": [
+      "b, k ∈ ℕ",
+      "I any set; the glued map is a port map on a set, of NoPatchRuleByDiagonalization Layer 2 when I is finite",
+      "ψ an involution of the ports, fixed points allowed"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Map.lean (Map), D/DiskWindow.lean (Window, glue, terminals, flip_stub, flip_other, flip_term)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §3.3"
+     ],
+     "api": [
+      {
+       "name": "glue_flip_port",
+       "role": "evaluation",
+       "statement": "the partner of the port (i, j) is the port ψ(i, j)"
+      },
+      {
+       "name": "glue_flip_other",
+       "role": "evaluation",
+       "statement": "the partner of a non-port dart is its partner in its window"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_window",
+       "kind": "degenerate",
+       "statement": "One window without ports glues to itself."
+      },
+      {
+       "name": "fixed_port",
+       "kind": "computation",
+       "statement": "A port fixed by ψ stays a stub of the glued map."
+      },
+      {
+       "name": "nonempty_windows",
+       "kind": "non-example",
+       "statement": "An empty window beside a connected one would make the connectedness criterion of NoPatchRuleByDiagonalizationPartII §1.3(b) fail; windows are nonempty."
+      },
+      {
+       "name": "infinite_family",
+       "kind": "degenerate",
+       "statement": "I = ℕ, one-vertex windows with four stubs and no port, ψ empty: the glued map is a port map on an infinite set, not one of NoPatchRuleByDiagonalization Layer 2, and not connected, as no chain of indices joins 0 and 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Configurations of unweighted kits",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "UnweightedKit",
+     "statement": "An unweighted kit on b ≥ 1 terminals over Δ is the data of a kit with heat without weights (keys; finite records with terminal, bit, charges in ℤ^Δ, heat, sockets; the assembly condition). Mass μ_q(m) = Σ_(r∈m) q^heat(r). If m = ⟦f⟧ is a configuration at x: V is nonempty, some port map realises f, and every realising port map is a panel for terminal ∘ f with distinct sockets at distinct darts; f is injective, m has no repeated record and there are at most 2^n configurations at x (NoPatchRuleByDiagonalization §3.4 for weights 1).",
+     "hypotheses": [
+      "b ≥ 1",
+      "f : V → records, V finite",
+      "m = ⟦f⟧ a configuration at x"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarKnit.lean (Knit, Knit.roots, Knit.Valid, Knit.Cfg, Knit.cost, Valid.nonempty, Valid.exists_match, Valid.sound, Valid.sock_inj, Valid.inj, Valid.nodup, Fintype (Knit.Cfg x)), D/GrammarProject.lean (Knit.mass)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "roadmap:NoPatchRuleByDiagonalization §2.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [
+      {
+       "name": "roots",
+       "role": "definition",
+       "statement": "the records at terminal 0, with multiplicity"
+      },
+      {
+       "name": "mass",
+       "role": "definition",
+       "statement": "μ_q(m) = Σ q^heat(r), 0⁰ = 1"
+      },
+      {
+       "name": "weights_one",
+       "role": "comparison",
+       "statement": "weight 1 everywhere makes an unweighted kit a kit with the same configurations"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_record_kit",
+       "kind": "computation",
+       "statement": "b = 1, one record r at terminal 0 with bit 1 and sockets (0,0),(1,1),(2,2),(3,3): an unweighted kit, {r} a configuration at x = 1 only."
+      },
+      {
+       "name": "two_roots",
+       "kind": "non-example",
+       "statement": "{r, r} is balanced, realised by two isolated vertices: not connected, repeated socket."
+      },
+      {
+       "name": "mass_q0",
+       "kind": "computation",
+       "statement": "μ_1(m) = #m; μ_0(m) counts records of heat 0 (0⁰ = 1)."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "roots_eq_one_of_isPanel",
+     "statement": "If some port map on V is a panel with b terminals for terminal ∘ f, ⟦f⟧ has exactly one root.",
+     "hypotheses": [
+      "b ≥ 1",
+      "V finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarKnit.lean (roots_eq_of_panel)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "existsUnique_configuration",
+     "statement": "A nonzero balanced finite multiset of records with at most one root is a configuration at exactly one x ∈ {0, 1}^b.",
+     "hypotheses": [
+      "unweighted kit on b ≥ 1 terminals",
+      "m ≠ 0, balanced, at most one root"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarKnit.lean (existsUnique_valid)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nonzero_needed",
+       "kind": "degenerate",
+       "statement": "The empty multiset is balanced with no root and a configuration at no x."
+      },
+      {
+       "name": "one_record_x",
+       "kind": "computation",
+       "statement": "{r} of the one-record kit: x = 1 forced by the bit of r."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Projections",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "UnweightedKit.Projection",
+     "statement": "A projection π : U → L of unweighted kits on b terminals over Δ is a map of records keeping terminals, bits, charges and heats, with sock(r, i) = rev sock(r′, i′) in U implying sock(π r, i) = rev sock(π r′, i′) in L.",
+     "hypotheses": [
+      "U, L unweighted kits on the same b and Δ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarProject.lean (Knit.Proj)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "id_comp",
+       "role": "category",
+       "statement": "identities and composites of projections are projections"
+      }
+     ],
+     "tests": [
+      {
+       "name": "incompatible_map",
+       "kind": "non-example",
+       "statement": "U with record u: sockets (7,7),(5,6),(6,5),(8,8), terminal 0, bit 1; u ↦ r of the one-record kit keeps all data but is not compatible ((5,6),(6,5) reverse; (1,1),(2,2) not)."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Projection.isConfiguration_iff",
+     "statement": "(a) A map realising f realises π ∘ f; π maps balanced multisets to balanced ones. (b) π keeps costs, masses, roots and the bits at terminals. (c) m is a configuration of U at x iff m is balanced and π(m) is a configuration of L at x; this defines π_*.",
+     "hypotheses": [
+      "π a projection U → L"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarProject.lean (Proj.matches_of, Proj.bal_of, Proj.cost_map, Proj.mass_map, Proj.roots_map, Proj.exposes_map, Proj.valid_iff, Proj.cfg)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "target:2.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Projection.fiberEquiv",
+     "statement": "For c = ⟦f⟧ a configuration of L at x and G realising f, g ↦ ⟦g⟧ is a bijection from the g with π ∘ g = f realised by G onto the configurations u of U at x with π_*(u) = c.",
+     "hypotheses": [
+      "c = ⟦f⟧ a configuration of L at x, V finite",
+      "G realises f"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarProject.lean (Proj.equiv_fiber)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "target:2.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "Projection.bijective_of_uniqueLift",
+     "statement": "If for every finite W, port map G on W and f : W → records of L with ⟦f⟧ a configuration of L at x realised by G exactly one g with π ∘ g = f is realised by G, then π_* is a bijection at x.",
+     "hypotheses": [
+      "x fixed",
+      "unique-lift hypothesis at x"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarProject.lean (Proj.bijective_cfg)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "target:2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_lifts",
+       "kind": "non-example",
+       "statement": "A two-state rule with message (0,0) everywhere on the one-record kit: two lifts, π_* onto and not injective."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Refinements, recoding and trimming",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "Refines.sum_eq",
+     "statement": "U refines L: a projection keeping weights with π_* bijective at every x. For I finite and U_i refining L_i: (a) for every commutative ring R and g : ℤ^Δ → R, Σ g(Σ_i cost(c_i))·Π_i weight(c_i) agrees for (U_i) and (L_i); (b) bundle values agree in either reading (g = κ_φ(j, ·)).",
+     "hypotheses": [
+      "kits with heat U_i, L_i on b_i ≥ 1 terminals over Δ",
+      "I finite",
+      "x_i ∈ {0, 1}^(b_i)",
+      "R a commutative ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarProject.lean (Kit.Refines, Refines.weight_map, Refines.value), D/GrammarKnit.lean (bundleValue)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "mathlib:Fintype.sum_equiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bijectivity_needed",
+       "kind": "non-example",
+       "statement": "Full kit of the two-state deck with weights 1, 1 over the one-record kit of weight 1: with g ≡ 1 the sums are 2 and 1."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "exists_recode",
+     "statement": "(a) The same matching pattern gives the same realisations. (b) For D finite, s : D → K × K and D_P ⊆ D there is t : D → ℕ × ℕ with the same matching pattern, keys below 2·#D + 2·#D_P, keys at D_P below 2·#D_P. (c) For records X finite and P ⊆ X: keys below 16·#X, keys at records of P below 8·#P.",
+     "hypotheses": [
+      "D finite (b)",
+      "X finite (c)",
+      "P any predicate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarProject.lean (code_one, code_two, SameMatches, Socket.recode, SameMatches.match_iff)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.3"
+     ],
+     "api": [
+      {
+       "name": "SameMatches",
+       "role": "definition",
+       "statement": "s(d) = rev s(d′) iff t(d) = rev t(d′)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "random_recodings",
+       "kind": "computation",
+       "statement": "2,000 random systems, ≤ 4 records, ≤ 6 keys: pattern kept, all bounds met (computed)."
+      },
+      {
+       "name": "injective_code_8P",
+       "kind": "computation",
+       "statement": "One record with sockets (0,1),(2,3),(4,5),(6,7), P true: the route's code, injective on the eight keys, uses the codes 0–7, all below 8 = 8·#P; the socket (0,1) at all four ports keeps the same matching pattern with two keys, so the bound is one of the injective construction, not of the matching pattern."
+      },
+      {
+       "name": "merging_keys",
+       "kind": "non-example",
+       "statement": "Sending c, d to one number in (a,b),(b,a),(c,c),(d,d) adds a realisation pairing ports 2 and 3."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "KitWithHeat.trim_refines",
+     "statement": "The trimmed kit (keys reduced to those occurring) has at most 8·#records keys, the matching pattern and assembly condition of U, and refines U by the identity.",
+     "hypotheses": [
+      "U a kit with heat"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarProject.lean (Kit.trim, card_trim_key, same_trim, trimRefines)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "infinite_keys",
+       "kind": "computation",
+       "statement": "The one-record kit with keys ℕ trims to the four keys 0, 1, 2, 3 ≤ 8."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Decks and aggregate weights",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "Deck.realises_full_iff",
+     "statement": "(a) Forgetting the state is a projection of the unweighted kit of L⁺ to that of L. (b) A port map realises f : V → records of L⁺ iff it realises the first components and the messages match at every dart, stubs included.",
+     "hypotheses": [
+      "L a deck on b ≥ 1 terminals"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarProject.lean (Socket.pair, Socket.pair_swap, Deck, Deck.full, Deck.proj, Deck.match_full)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Deck.aggregateWeight_eq_partitionFunction",
+     "statement": "w_L(c) = Σ_u Π_(r∈u) weight(r) over configurations u of L⁺ at x over c. (a) Finite; w_L(c) ≠ 0 implies some u over c. (b) If c = ⟦f⟧ and G realises f, w_L(c) is the closed partition function of G with the rule of f(v) at v.",
+     "hypotheses": [
+      "c a structural configuration at x",
+      "(b): V finite, G realises f"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarProject.lean (Deck.weight, lift_weight, weight_eq)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "target:2.3",
+      "target:4.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [
+      {
+       "name": "aggregateWeight",
+       "role": "definition",
+       "statement": "w_L(c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cancellation",
+       "kind": "non-example",
+       "statement": "Two states of weights 1, −1: two lifts and w = 0."
+      },
+      {
+       "name": "stub_messages",
+       "kind": "computation",
+       "statement": "States (0,0) everywhere and (0,1) at port 2, weights 1: w = 1, not 2."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "Deck.sum_full_eq",
+     "statement": "For I finite and decks L_i: (a) Σ g(Σ_i cost(u_i))·Π_i weight(u_i) over configurations of the L_i⁺ equals Σ g(Σ_i cost(c_i))·Π_i w_(L_i)(c_i) over structural configurations, for every g : ℤ^Δ → R; (b) the bundle value of (L_i⁺) is Σ κ_φ(j, Σ_i cost(c_i))·Π_i w_(L_i)(c_i), in either reading.",
+     "hypotheses": [
+      "I finite",
+      "L_i decks on b_i ≥ 1 terminals over Δ",
+      "R a commutative ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarProject.lean (Grammar.sum_pi_fiber, CostGate.coeff, Deck.bundle_eq)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "mathlib:Equiv.sigmaFiberEquiv",
+      "mathlib:Fintype.sum_sigma",
+      "mathlib:Fintype.prod_sum"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cancellation_sum",
+       "kind": "computation",
+       "statement": "Two-state deck with weights 1, −1, g ≡ 1: both sides 0."
+      },
+      {
+       "name": "no_deck",
+       "kind": "degenerate",
+       "statement": "I empty: both sides g(0)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Socket counts, transfer and glued windows",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "realises_transfer",
+     "statement": "If ⟦f⟧ = ⟦g⟧, G realises f, H realises g, f carries distinct sockets and G is a panel for terminal ∘ f, then g carries distinct sockets and H is a panel for terminal ∘ g.",
+     "hypotheses": [
+      "V, W finite",
+      "b ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarZipper.lean (Map.Match.transfer)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "distinct_sockets_needed",
+       "kind": "non-example",
+       "statement": "Record with terminal 0 and sockets (a,a),(a,a),(c,c),(d,d): the all-stub map is a panel, the map pairing ports 0, 1 realises it and is not."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "count_socket_eq",
+     "statement": "If σ is the socket of r at p and of no other (record, port), σ occurs among the sockets of m as often as r in m; if m is balanced and rev σ is carried only by r′ at p′, r and r′ have equal multiplicity.",
+     "hypotheses": [
+      "m a finite multiset of records"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarZipper.lean (sockets_count, Bal.count_eq)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_ports",
+       "kind": "non-example",
+       "statement": "r with (a,b) at ports 0 and 1: four occurrences in {r, r}."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "glue_realises_iff",
+     "statement": "(i) For I any set, the glued map along ψ (a port map on a set, 0.3) realises s iff s is inside-matched on every window and its port values fit ψ. (ii) For I finite, if ⟦s⟧ is balanced and a reversal-invariant P holds at s(d) exactly at the ports, the port values form a balanced multiset.",
+     "hypotheses": [
+      "windows W_i, ψ an involution of the ports",
+      "(ii): I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarZipper.lean (Fits, Window.Inside, flip_out, Vert, embedStub_injective, stub_bijective, inBal_boundary, match_glue_iff)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.3"
+     ],
+     "api": [
+      {
+       "name": "Inside",
+       "role": "definition",
+       "statement": "inside-matched sockets"
+      },
+      {
+       "name": "Fits",
+       "role": "definition",
+       "statement": "sockets fitting an involution"
+      }
+     ],
+     "tests": [
+      {
+       "name": "P_marks_ports",
+       "kind": "non-example",
+       "statement": "One vertex, port (v,0), sockets (a,b),(b,a),(c,c),(c,c): balanced, port values not; 'a is a key' marks a non-port."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The zipper",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "Zipper.flatten_typeMultiset",
+     "statement": "Zipper sockets of window types w_t with port sockets e_t: a balanced m has equal multiplicities on each type; τ(flattening of p) = p for every p, and the flattening of τ(m) is m for balanced m.",
+     "hypotheses": [
+      "w_t windows with b terminals and k_t ports",
+      "keys: darts of the disjoint union and K, kept apart"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarZipper.lean (Grammar.Zipper.rows, Key, external, socket, sock, socket_stub, inside, socket_unique, count_eq, leader, pack, pack_flat, flat_pack)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:5.2"
+     ],
+     "api": [
+      {
+       "name": "zipperSocket",
+       "role": "definition",
+       "statement": "port socket e_t(j) or internal socket ((t, d), (t, partner of d))"
+      },
+      {
+       "name": "flatten",
+       "role": "definition",
+       "statement": "Σ_(t∈p) C_t"
+      },
+      {
+       "name": "typeMultiset",
+       "role": "definition",
+       "statement": "τ(m)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "all_two_vertex_windows",
+       "kind": "computation",
+       "statement": "664 connected port maps on two labelled vertices, port sets of size ≤ 2, port sockets over two keys: 32,920 cases, 59,976 balanced multisets (multiplicities ≤ 2), all with equal multiplicities (computed)."
+      },
+      {
+       "name": "connectedness_needed",
+       "kind": "non-example",
+       "statement": "Two isolated vertices with only stubs: multiplicities 1 and 0 balanced; not a window."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "Zipper.balanced_iff",
+     "statement": "For f : I → T, I finite: (a) the flattening of ⟦f⟧ is balanced iff the port sockets are; (b) every fitting ψ glues the family to a realisation of (i, v) ↦ (f(i), v); (c) f injective and pairwise distinct port sockets give distinct sockets at distinct darts.",
+     "hypotheses": [
+      "I finite",
+      "f : I → T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarZipper.lean (present, tab_present, sock_stub, matches_glue, balanced, injective_present, injective_sock), D/GrammarSocket.lean (inBal_tab)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:5.3",
+      "target:6.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "repeated_type",
+       "kind": "non-example",
+       "statement": "f(1) = f(2): two copies carry the same internal sockets."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Factorisation over boundary messages",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "Boundary.card_le",
+     "statement": "Boundaries of width l: y on the ports with values below 2^l and y(ψ p) = swap y(p). There are at most 2^(2l·Σ_i k_i), exactly 2^(l·s₁ + 2l·s₂) for s₁ fixed ports and s₂ two-element orbits. Z_W(ρ; z) is the partition function of W with legs at its ports.",
+     "hypotheses": [
+      "I finite",
+      "l ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarZipper.lean (Window.Boundary, Boundary.get, Boundary.code, Boundary.card, Window.part)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.2"
+     ],
+     "api": [
+      {
+       "name": "Boundary",
+       "role": "definition",
+       "statement": "boundaries of width l"
+      },
+      {
+       "name": "windowPartition",
+       "role": "definition",
+       "statement": "Z_W(ρ; z)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exact_counts",
+       "kind": "computation",
+       "statement": "All involutions of ≤ 5 ports, l ≤ 2 (132 cases): exactly 2^(l·s₁+2l·s₂) (computed)."
+      },
+      {
+       "name": "no_ports",
+       "kind": "degenerate",
+       "statement": "One boundary, the empty one."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "glue_partitionFunction_eq",
+     "statement": "If every rule is small at width l, the closed partition function of the glued map is Σ_y Π_i Z_(W_i)(ρ|W_i; y_i) over the boundaries of width l.",
+     "hypotheses": [
+      "I finite",
+      "b ∈ ℕ",
+      "every ρ_v small at width l"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarZipper.lean (match_filter, factor)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:5.3",
+      "target:7.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "mathlib:Fintype.prod_sum",
+      "mathlib:Finset.sum_comm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random_families",
+       "kind": "computation",
+       "statement": "400 random families of ≤ 3 windows with 1–2 vertices, messages in {0,1}², weights in {−1,0,1}, wirings with fixed points: agree at l = 1, 95 nonzero (computed)."
+      },
+      {
+       "name": "empty_family",
+       "kind": "degenerate",
+       "statement": "I empty: both sides 1."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "Deck.aggregateWeight_eq_sum_boundary",
+     "statement": "For a deck L and c = ⟦f⟧ a structural configuration realised by a glued map, rules small at width l: w_L(c) = Σ_y Π_i Z_(W_i)(rules of f on W_i; y_i).",
+     "hypotheses": [
+      "I finite",
+      "glued map realises f",
+      "rules of f small at width l"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarZipper.lean (deck_factor)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "partitionFunction_eq_sum_blocks",
+     "statement": "For a port map G on finite V with rules, π : V → I finite and M a finite set of messages containing all messages states carry at crossing darts, the closed partition function of G is Σ_y Π_i Z_(G_i)(y|_i) over assignments y : crossing darts → M with y(partner d) = swap y(d), G_i the map induced on block i (opening of NoPatchRuleByDiagonalization Layer 2) with its crossing darts as legs. 7.2 is its case for glued windows.",
+     "hypotheses": [
+      "V finite",
+      "I finite; blocks need not be connected",
+      "M finite, containing the crossing messages"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "none in OAI26lib, written here; its case 7.2 is factor in D/GrammarZipper.lean"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+      "mathlib:Fintype.prod_sum",
+      "mathlib:Finset.sum_comm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random_partitions",
+       "kind": "computation",
+       "statement": "2,100 random port maps ≤ 4 vertices, 1–3 states, random maps to ≤ 3 blocks: agree, 111 nonzero (computed)."
+      },
+      {
+       "name": "M_too_small",
+       "kind": "non-example",
+       "statement": "Two vertices joined at port 0, one state carrying (1,1) there: Z = 1, right side 0 with M = {(0,0)}."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Observations and counts",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "isConfiguration_iff_observations",
+     "statement": "obs(m): pairs (i, bit(r)) over terminal records. (a) m is a configuration at x iff balanced, exactly one observation with first entry 0, and every (i, β) has β = x_i. (b) A configuration has b terminal records; no terminal record iff obs(m) = 0. (c) Observations, terminal counts, masses and costs are additive over sums. (d) #m ≤ μ_q(m) for q ≥ 1.",
+     "hypotheses": [
+      "unweighted kit on b ≥ 1 terminals",
+      "(d): q ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarZipper.lean (observations, mem_observations, observations_eq_zero, count_observations, observations_bind, Knit.obs, Knit.terms, roots_obs, exposes_obs, valid_obs, terms_zero, Valid.terms, terms_bind, mass_bind, cost_bind, card_le_mass)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [
+      {
+       "name": "observations",
+       "role": "definition",
+       "statement": "obs(m)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "q_zero",
+       "kind": "non-example",
+       "statement": "Heat 1: μ_0({r}) = 0 < 1."
+      },
+      {
+       "name": "one_record_obs",
+       "kind": "computation",
+       "statement": "obs({r}) = {(0, 1)}."
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "card_le_of_injective_lists",
+     "statement": "(i) Injective into lists over X of length ≤ n: Y finite, #Y ≤ (#X + 1)^n; same for multisets. (ii) Families of lists indexed by finite I with total length ≤ n: #Y ≤ (#X + 2)^(n + #I). (iii) Families of multisets on Z_i with #Z_i ≤ m, total size ≤ n: #Y ≤ (m + 2)^(n + #I). Y finite in each case.",
+     "hypotheses": [
+      "X finite",
+      "I finite",
+      "#Z_i ≤ m"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarZipper.lean (Grammar.finite_card_list, finite_card_soup, card_lists, card_soups)"
+     },
+     "prerequisites": [
+      "mathlib:Multiset.toList",
+      "mathlib:Nat.card"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exact_counts",
+       "kind": "computation",
+       "statement": "a ≤ 5, n ≤ 6, #I ≤ 3, m ≤ 3: exact counts within the bounds; (i) for lists equal iff n ≤ 1 or a = 0 (computed); over a 2-set, 7 lists and 6 multisets of length ≤ 2 against 9."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Cut decks and descriptors",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "CutDeck",
+     "statement": "A cut deck with rate a and cap K: a deck with part names, maps name, part on records and peer on keys, peer(first key of sock(r, i)) = part(r), and the guarantee that every realisation of a structural configuration has injective names and part ∘ f a cut of shrink a and block size K (NoPatchRuleByDiagonalization §2.3). Outer sockets: keys of different peers; outer iff the two records lie in different parts.",
+     "hypotheses": [
+      "b ≥ 1",
+      "a, K ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (Grammar.CutDeck, CutDeck.outer, outer_iff)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §2.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.3"
+     ],
+     "api": [
+      {
+       "name": "outer_iff",
+       "role": "characterisation",
+       "statement": "outer iff the records at the two ends lie in different parts"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cap_zero",
+       "kind": "degenerate",
+       "statement": "Cap 0: no structural configuration."
+      },
+      {
+       "name": "one_part",
+       "kind": "computation",
+       "statement": "The one-record deck with one part name is a cut deck of every rate and every cap K ≥ 1."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "definition",
+     "name": "CutDeck.Descriptor",
+     "statement": "Layout: k, a window W with k ports, ℓ : vertices → records, part name ι with part ∘ ℓ = ι, a leader named ι, terminals of ℓ, ≤ K vertices, outer exactly at ports, inside-matched, W lifts openly along its ports, k ≥ 1 if no terminal. Descriptor: ⟦ℓ⟧ for a layout, one layout chosen; its window, ports, port sockets e_d(j), rules, size, terminal records, mass, cost.",
+     "hypotheses": [
+      "L a cut deck"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (CutDeck.Layout, CutDeck.Desc, Desc.layout, Desc.k, Desc.W, Desc.row, Desc.edge, Desc.rule, Desc.size, Desc.terms, Desc.mass, Desc.cost)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:5.3",
+      "target:8.1",
+      "target:9.1",
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_part_descriptor",
+       "kind": "computation",
+       "statement": "{r} is a descriptor: one vertex with four stubs, terminal 0, no port, open lift along the empty list by the zero flow."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "Descriptor.bounds",
+     "statement": "W_d has size(d) vertices; 1 ≤ size(d) ≤ K; k_d ≤ 4·size(d); no terminal record iff W_d has no terminal, then k_d ≥ 1; at most (#records + 1)^K descriptors.",
+     "hypotheses": [
+      "d a descriptor of a cut deck with cap K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (Desc.card, Desc.small, Desc.k_le, Desc.size_pos, Desc.terms_zero, Desc.k_pos, card_desc)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:8.1",
+      "target:8.2",
+      "target:9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K_zero",
+       "kind": "degenerate",
+       "statement": "K = 0: no descriptor, within the bound 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Unique decomposition into descriptors",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "exists_descriptor_decomposition",
+     "statement": "(a) Given (OL), the records of a structural configuration in one part form a descriptor, so c = Σp. (b) The same without hypothesis, (OL) being PlanarPricesInPositiveCharacteristic §2.2(a).",
+     "hypotheses": [
+      "L a cut deck",
+      "⟦f⟧ a structural configuration at x",
+      "(a): (OL)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (realize, flat, cover), D/DiskSpec.lean (HasOpenLift)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.3",
+      "target:1.1",
+      "target:9.1",
+      "target:9.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.3",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "glue_descriptors",
+     "statement": "(a) Terminals of ℓ_i(v) are those of (i, v); ports are exactly where the socket is outer. (b) For I any set, every fitting ψ glues (0.3) to a realisation of (i, v) ↦ ℓ_i(v). (c) For I finite the records form Σ_i d_i, balanced iff the port sockets are.",
+     "hypotheses": [
+      "(d_i) descriptors",
+      "(c): I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (arity, windows, present, tab_present, terminal_present, stubs, cross, glue_match, bal_flat)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:0.3",
+      "target:5.3",
+      "target:9.1",
+      "target:9.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "descriptor_decomposition_unique",
+     "statement": "If Σp is a structural configuration, the descriptors of p have distinct part names, p has no repetition, each is the multiset of the records of Σp in its part, and Σq = Σp implies q = p.",
+     "hypotheses": [
+      "p, q finite multisets of descriptors",
+      "Σp a structural configuration at some x"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (id_injective, desc_injective, filter_flat, mem_flat, nodup, unique)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "target:9.1",
+      "target:9.3",
+      "target:10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_part_unique",
+       "kind": "computation",
+       "statement": "{r} = Σ{d} only for q = {d}."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Exhibits",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "theorem",
+     "name": "exists_exhibit",
+     "statement": "Exhibit: a finite family of descriptors summing to c with an involution of their ports fitting the port sockets. (a) Given (OL), every structural configuration has one. (b) Without hypothesis, by PlanarPricesInPositiveCharacteristic §2.2(a).",
+     "hypotheses": [
+      "c a structural configuration at x",
+      "(a): (OL)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (Exhibit, exhibit)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:10.1",
+      "target:10.2",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [
+      {
+       "name": "Exhibit",
+       "role": "definition",
+       "statement": "((d_i), ψ) with Σ_i d_i = c"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "Exhibit.disc_isPanel",
+     "statement": "(a) d injective, every p with Σp = c is ⟦d⟧. (b) The disc realises (i, v) ↦ ℓ_i(v) with distinct sockets and is a panel with b terminals; port sockets pairwise distinct. (c) Σ size = #c, #I ≤ #c, Σ terminal records = b, Σ μ_q = μ_q(c), Σ cost = cost(c).",
+     "hypotheses": [
+      "an exhibit of c at x"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (Exhibit.valid, inj, tab, tab_unique, disk, realized, panel, stubs_inj, size, parts, terms, mass, cost)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "target:8.1",
+      "target:9.3",
+      "target:10.2",
+      "target:10.3",
+      "target:11.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.3",
+     "kind": "theorem",
+     "name": "Exhibit.rate_mul_ports_le",
+     "statement": "(a) Given (SR), a·Σ_i k_(d_i) ≤ #c. (b) The same without hypothesis, a panel being 0-sparse by PlanarPricesInPositiveCharacteristic §2.2(b).",
+     "hypotheses": [
+      "an exhibit in a cut deck of rate a",
+      "(a): (SR)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (Exhibit.bound), D/DiskSpec.lean (SparseGenus)"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:10.2",
+      "target:11.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.3",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_wired_parts",
+       "kind": "computation",
+       "statement": "Two descriptors with one port each, paired: Σ k_i = 2, 2a ≤ #c."
+      }
+     ]
+    },
+    {
+     "id": "11.4",
+     "kind": "theorem",
+     "name": "Exhibit.aggregateWeight_eq",
+     "statement": "value(d)(z) = Z_(W_d)(rules of d; z). If every rule of L is small at width l, w_L(c) = Σ_y Π_i value(d_i)(y_i) over at most 2^(2l·Σ_i k_(d_i)) boundaries.",
+     "hypotheses": [
+      "an exhibit of c",
+      "rules of L small at width l"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (Desc.value, Exhibit.Data, data_card, Exhibit.weight)"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.3",
+      "target:11.2"
+     ],
+     "api": [
+      {
+       "name": "descriptorValue",
+       "role": "definition",
+       "statement": "value(d)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_part_weight",
+       "kind": "computation",
+       "statement": "One part, no port: one boundary; w_L({r}) = value({r})(())."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "Catalogs and the expanded deck",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "definition",
+     "name": "Catalog",
+     "statement": "Alternative for d: a window substituting for W_d with bits matching obs(d) at terminals, heats, rules with weights in {−1,0,1}, an exponent; size, mass, value. Catalog over Δ′: n_d alternatives per descriptor with charges χ(d, j) ∈ ℤ^(Δ′); tags t = (d, j).",
+     "hypotheses": [
+      "L a cut deck",
+      "Δ′ a set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (Alt, Alt.size, Alt.mass, Alt.value, Catalog, Catalog.J, Catalog.Tag, Catalog.win)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:7.1",
+      "target:8.1",
+      "target:9.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §3.3"
+     ],
+     "api": [
+      {
+       "name": "Alternative",
+       "role": "definition",
+       "statement": "an alternative window with bits, heats, rules and exponent"
+      }
+     ],
+     "tests": [
+      {
+       "name": "terminal_descriptor",
+       "kind": "computation",
+       "statement": "For {r}, the only substituting window is its own; the bit 1 is forced by obs({r}) = {(0, 1)}."
+      }
+     ]
+    },
+    {
+     "id": "12.2",
+     "kind": "definition",
+     "name": "Catalog.expandedDeck",
+     "statement": "Records (t, v) with the alternative's terminal, bit, heat and rule; zipper sockets of (W_t) with port sockets e_d; charge χ(t) at one fixed vertex of W_t. old(p) = Σ d, new(p) = flattening of p, τ the type multiset.",
+     "hypotheses": [
+      "a catalog"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (Catalog.R, Catalog.bit, Catalog.terminal, Catalog.sock, Catalog.before, Catalog.after, Catalog.pack, Catalog.output)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:9.3",
+      "target:12.1"
+     ],
+     "api": [
+      {
+       "name": "finite_records",
+       "role": "finiteness",
+       "statement": "finitely many descriptors (9.3), alternatives and vertices"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "12.3",
+     "kind": "theorem",
+     "name": "Catalog.expandedDeck_isDeck",
+     "statement": "The expanded deck satisfies the assembly condition (no class used). For every p: new(p) balanced iff old(p); obs(new p) = obs(old p); τ(new p) = p; new(p) a configuration at x iff old(p) a structural configuration at x. Balanced m: new(τ(m)) = m.",
+     "hypotheses": [
+      "a catalog of a cut deck"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (bal_after, obs_after, pack_after, after_pack, sound_valid, sound, output, valid_after)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.3",
+      "target:5.1",
+      "target:6.1",
+      "target:6.2",
+      "target:8.1",
+      "target:10.2",
+      "target:11.1",
+      "target:11.2",
+      "target:12.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_part_catalog",
+       "kind": "computation",
+       "statement": "n alternatives of {r} and none for any other descriptor: new(p) a configuration iff #p = 1; #p = 2 balanced with two roots. For K ≥ 2, {r, r} is a descriptor, and an alternative for it gives a single tag t with new({t}) not a configuration."
+      },
+      {
+       "name": "open_lift_needed",
+       "kind": "non-example",
+       "statement": "The substitution theorem used for the assembly needs the old window to lift openly (9.2 asks it of every layout): Terminal vertex r with ports (r,1),(r,2),(r,3) wired to a one-vertex window with ports (v,2),(v,1),(v,0): a panel (total area area(a,b,c) + area(c,b,a) = 0). The one-vertex window with ports (v′,0),(v′,1),(v′,2) is a disk but the old window does not lift openly; glued with it, a = (1,0), b = (0,1), c = (−1,−1) give total area 2 against 0: not a panel."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "Choices and accounting",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "theorem",
+     "name": "Catalog.choicesEquiv",
+     "statement": "u↓ = old(τ(u)). For an exhibit ((d_i), ψ) of c, choices j = (j_i) with 1 ≤ j_i ≤ n_(d_i); expansion new(⟦i ↦ (d_i, j_i)⟧). (expansion of j)↓ = c and j ↦ expansion is a bijection onto the u with u↓ = c.",
+     "hypotheses": [
+      "c a structural configuration at x with an exhibit"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (Catalog.back, Choices, tag, tags, before_tags, expand, back_expand, surj, injective, equiv)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:6.1",
+      "target:11.2",
+      "target:12.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_part_choices",
+       "kind": "computation",
+       "statement": "n choices give the n configurations over {r}; n = 0 gives none."
+      }
+     ]
+    },
+    {
+     "id": "13.2",
+     "kind": "theorem",
+     "name": "Catalog.expansion_accounting",
+     "statement": "#u = Σ size(α_i), μ_q(u) = Σ μ_q(α_i), cost(u) = Σ χ(d_i, j_i); if all alternative rules are small at width l, the aggregate weight of u is Σ_y Π_i value(α_i)(y_i) over the boundaries of 11.4.",
+     "hypotheses": [
+      "j a choice with expansion u",
+      "weight clause: alternative rules small at width l"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReplace.lean (charge_cases, cost_tag, Catalog.size, Catalog.mass, Catalog.cost, Catalog.weight)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:7.3",
+      "target:8.1",
+      "target:11.4",
+      "target:13.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_part_accounting",
+       "kind": "computation",
+       "statement": "#u = 1, cost(u) = χ(d, j), weight the closed partition function of the alternative's rule."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§2.3",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.1"
+   ],
+   "what": "readings (through κ_φ only); port maps, flows, disks, open lifts and panels for every b with boundary sums; cuts for every block size; local rules, smallness, partition functions; sockets, balance, realisation (a)(i)–(ii), kits, kits with heat, assembly condition, decks, full kits (b); configurations, costs, weights, cost gates, κ_φ, bundle values, no repeated record and at most 2^n configurations; the classes (OL) and (SR) as named hypotheses"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§2.2"
+   ],
+   "what": "induced maps, partitions into connected blocks, k-sparseness, crossing number; statements (a) open lifts and (b) sparse minors with a panel limited by 0, for the unconditional forms of 10.1, 11.1 and 11.3"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartII",
+   "sections": [
+    "§1.3",
+    "§3.3"
+   ],
+   "what": "port maps on any set (Conventions); renaming with the transfer of flows, total areas, connectedness, disks, open lifts and panels, joins of any family of port maps along stubs with connectedness and additivity of total areas (§1.3); windows, substitution, glued maps of any family of windows and the theorem that substitution keeps panels for a finite family (§3.3(a))"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVIII",
+   "what": "one compression round, the route of (I2_φ): Layer 1, 2.1, 2.2, 2.4, 3.1, 3.2(c), 3.3, Layer 4, 5.1, 5.2, 7.1, 8.1, 8.2(iii), Layer 9, Layer 11, Layers 12 and 13"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIX",
+   "what": "1.1, 1.3 and (M1)–(M5) of 0.1, (M3) in particular"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartX",
+   "what": "1.1 and 1.3"
+  }
+ ],
+ "gaps": []
+}
