@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousFeasibilityOfPricesPartIII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 9.9 (p. 238); Q7 (p. 239); the hypotheses on successive tests (p. 240), with Definition 9.16 and the capacity requirement after it (p. 240), Linearity and repeated translation (pp. 240-241) and the score bound for several demands on one input (p. 241); Definition 9.21 (p. 246); Definition 9.23 and the triangle inequality after it (p. 248); Definition 9.24 and interchangeable copies (p. 249)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T11:30:13Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked on pp. 238-249). Same key as the SimultaneousFeasibilityOfPrices manifest."
+cited_for = ["Scope", "6", "7", "8", "13"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank: LEX (Relabel, Thaw, Trampoline, Bounce); IPC (Machine, Expedition, TestCast, Stage, Box, Draw, Stock, Opens, Spectate, Cargo, Symmetry, Orbit, Value, Observe, Beam, Wire, Entropy, Fresh, Play, Core, Mist, Split, Reverse, Triangle, Diagonal, Cut, Through, Reflect, Sides, Draft, Deal, Receipt, Stationary, Redeem, Honor, Mask); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/IPC/Expedition.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/IPC/Expedition.lean"
+fetched_at = "2026-12-22T11:30:38Z"
+sha256 = "c311eb0a79a70e4eb515c4a7e1bf5bb95d017d633465959629bf659a9c36d0d0"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by IPC/Expedition.lean (Expedition, Ready, Quote); other files read at the same commit. Consulted as text, not built; cited by path and declaration name."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
