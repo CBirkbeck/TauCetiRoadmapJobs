@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IsocategoricalFiniteGroups~7",
+  "head": "82390a617d2ab99434da0421e961dd66441a4c9f",
+  "pr": 7021,
+  "folder": "IsocategoricalFiniteGroups",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 6 changed lines since 97bd4cd: the rewritten supplier paragraph for InductionRestriction was checked against the Needs line of 3.3 and against InductionRestriction 7.2 and 7.3 on main; previous C01 repaired; description read against the head; the seeded sample does not fall in the changed paragraph; dependency check (0 problems) and section check (0 findings) run again; Suggested.lean elaborates with six sorry warnings only; adversarial rows computed for the twisted-group-algebra contrast on (Z/2)^2 and the n=1 Weil factor set.",
+  "text": "af526369dcaaa84c",
+  "supplier_gaps": "add"
+ }
+}
