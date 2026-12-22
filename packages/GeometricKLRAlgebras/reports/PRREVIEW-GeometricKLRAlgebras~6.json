@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricKLRAlgebras~6",
+  "head": "b798c120e1e8329e59ddd1bf7759f5e9d5c70119",
+  "pr": 8023,
+  "folder": "GeometricKLRAlgebras",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 14 changed lines since d6212b7. Checked the three changed passages (3.3, 3.6, the KacMoodyPartII bullet of Scope and ownership) against KacMoodyPartII 5.5-5.6 on main, at this head and in its three open revisions, and against Schiffmann arXiv v1 Thms. 3.8, 4.3, 4.7 (v2 numbering agrees). Recomputed Lusztig's form in A2 and rank one for the leading-coefficient argument and the negative control. Confirmed the 3.6 route uses no integrality over A from KacMoodyPartII. Citation table of the 8 cross-roadmap citations resolved. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean unchanged, elaborates with one sorry warning. Fingerprints of 3.3 and 3.6 rightly editorial. One small correction: the owned list (line 1175) still claims integrality in symmetric type, which the edited bullet gives to KacMoodyPartII. Seeded sample not in the changed passages. Filed text: none.",
+  "text": "cc43a812f4d30448",
+  "supplier_gaps": "add"
+ }
+}
