@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "VerticalFluxReduction"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 7.15 and Lemma 7.16 (p. 137); §12.2 (from p. 330), with Definition 12.6 and the paragraph on additivity of flux on intervals (p. 333), Definition 12.7 (p. 334) and the paragraph on the quotient by objects of flux zero (p. 335)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T18:07:34Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["Scope", "7"]
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 137, 330, 333, 334 and 335 checked). Cited by printed number and page, never by build/main.tex line. Comparison only."
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 3.66 (p. 91)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T18:09:00Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["7"]
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running head of p. 91 checked). Comparison only."
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank: the folders HX (files Integer, Scalar, MatrixZ, ActZ, LittleIndex, LittleOps, LittleSig, Little, Spell, SpellMatrix, Travel, Splice, Tail, SectorOps, Envelope, Viewlift, Pavilion, Fares, Shine, IncGraph, Plate) and PlateBuild (all thirteen files); located only: Flux/Target, Flux/Predict, Flux/Main, Flux/Solver; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/HX/Plate.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/HX/Plate.lean"
+fetched_at = "2026-12-22T18:09:01Z"
+sha256 = "20debd66e130c3427dde6a654d50bab26f66621f5e78300f4c33495e925643c8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed; consulted as text, nothing built. Keyed by EllipticRank/HX/Plate.lean; the other files of the locator were read at the same commit. Cite by file and declaration name, never by line."
