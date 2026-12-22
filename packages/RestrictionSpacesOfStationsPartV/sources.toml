@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RestrictionSpacesOfStationsPartV"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§16.1 (p. 436); Definitions 16.5 and 16.6, the text after Definition 16.5, and Example 16.7 (p. 439); Definition 16.9 and Theorem 16.10 (p. 441)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T14:48:43Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 436, 439, 440 and 441). Cite printed numbers and pages only, never lines of build/main.tex, which the filing used. Same key and file as in the manifest of RestrictionSpacesOfStations (Part I) and the other packages of this family. A comparison and locator only, never a route input."
+cited_for = ["Scope", "6", "12", "13", "14", "19", "21"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 3.33 (p. 52); Theorem 3.34 (p. 53); Definition 3.81 (p. 104) and the inequality for killing a station bar after it (p. 105)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T14:50:22Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 52, 53, 104 and 105). Cited by the PDF's own numbers and printed pages; build/main.tex is not cited. Same key and file as in the RestrictionSpacesOfStations (Part I) manifest. A comparison and locator only, never a route input."
+cited_for = ["Scope", "14", "19", "21"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Rectangle: Engine/{Atlas, Measure, Land, Pulse, Mass, Volume, Rod}, Deck/{Ink, Wind, Gust, Nib, Planes, Box, Fog, Drizzle, Digits, BowGrid}, Dock/{Room, Berth, Clear, Totals, Altitude, Fares, Debt, Keel, Score, Exchange, Moored, Slack, Grid, Post, Tax, Visa}, Lens/{Match, Twin, Polaris, Rule, Columns, Measure, Depth}, Compass/Trim; lean/OAI/NumberTheory/EllipticRank/Ambient/Basin/Basin; located only: Rectangle/Probe/{Mesh, Active, Depth, Clip, Crate}, Rectangle/Local/{Rix, Gap}, lean/OAI/Algebra/Order/MultiplicationBounds; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Volume.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Rectangle/Engine/Volume.lean"
+fetched_at = "2026-12-22T14:50:51Z"
+sha256 = "243b4aa1523c2384529084a599d51bea9fc053bcfaa0b7332196e8a9324dd393"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/Rectangle/Engine/Volume.lean (the same work and key as in the RestrictionSpacesOfStations (Part I) manifest, which keys it by RankCircuits/Square/Station.lean). Thirty further files (at least one restated file for each of §§1–20, Basin.lean among them, and the located Probe/{Active, Clip, Depth}) were read at the same commit through the same service, and the filed line ranges in them enclose the declarations they name. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by file path and declaration name, never by line."
+cited_for = ["1", "2", "3", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
