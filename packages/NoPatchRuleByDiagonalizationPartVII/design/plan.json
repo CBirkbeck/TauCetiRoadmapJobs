@@ -2,7 +2,7 @@
  "roadmap": "NoPatchRuleByDiagonalizationPartVII",
  "title": "No patch rule by diagonalization, part VII: projections, zippers and catalogs of records with sockets",
  "parent": "NoPatchRuleByDiagonalization",
- "summary": "Supplier part of NoPatchRuleByDiagonalization, serving the end goals of DivisorClassesOnSurfacesOverFiniteFields (modulo a prime, through PlanarPricesInPositiveCharacteristic) and of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness (dyadically, through ArithmeticTensorProductFormula) via the compression round of NoPatchRuleByDiagonalizationPartVIII. It states the calculus of records with sockets: multisets of values and glued windows with substitution (Layer 0); configurations of unweighted kits, projections with the unique-lift criterion, refinements keeping bundle values for every function of the cost, recoding and trimming, decks with aggregate weights as closed partition functions (Layers 1–4); transfer, socket counts, glued windows, the zipper, factorisation of partition functions over boundary messages for glued windows, decks and any vertex partition, observations and counts (Layers 5–8); cut decks, descriptors, unique decomposition, exhibits with their identities, port bound and factorised weight, catalogs, the expanded deck and the bijection of choices with accounting (Layers 9–13).",
+ "summary": "Supplier part of NoPatchRuleByDiagonalization, serving the end goals of DivisorClassesOnSurfacesOverFiniteFields (modulo a prime, through PlanarPricesInPositiveCharacteristic) and of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness (dyadically, through ArithmeticTensorProductFormula) via the compression round of NoPatchRuleByDiagonalizationPartVIII. It states the calculus of records with sockets: multisets of values and realisations on the renamed and glued maps of NoPatchRuleByDiagonalizationPartII (Layer 0); configurations of unweighted kits, projections with the unique-lift criterion, refinements keeping bundle values for every function of the cost, recoding and trimming, decks with aggregate weights as closed partition functions (Layers 1–4); transfer, socket counts, glued windows, the zipper, factorisation of partition functions over boundary messages for glued windows, decks and any vertex partition, observations and counts (Layers 5–8); cut decks, descriptors, unique decomposition, exhibits with their identities, port bound and factorised weight, catalogs, the expanded deck and the bijection of choices with accounting (Layers 9–13).",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -77,20 +77,19 @@
     {
      "id": "0.2",
      "kind": "theorem",
-     "name": "PortMap.rename_isPanel_iff",
-     "statement": "For a port map G on V and a bijection e : W → V, the renamed map G^e pairs (w, i) with (w′, i′) iff G pairs (e(w), i) with (e(w′), i′). (a) G realises sockets s iff G^e realises s ∘ (e × id); G realises f iff G^e realises f ∘ e. (b) u is a flow of G exposed on l iff u ∘ (e × id) is a flow of G^e exposed on e⁻¹(l), with the same total area; connectedness, disks, open lifts and panels (every b) transfer.",
+     "name": "PortMap.realises_rename_iff",
+     "statement": "For a port map G on V and a bijection e : W → V, the renamed map G^e pairs (w, i) with (w′, i′) iff G pairs (e(w), i) with (e(w′), i′); it is the renamed map of NoPatchRuleByDiagonalizationPartII §1.3 along e⁻¹, which carries flows, total areas, connectedness, disks, open lifts and panels. G realises sockets s iff G^e realises s ∘ (e × id); G realises f iff G^e realises f ∘ e.",
      "hypotheses": [
       "V, W finite",
-      "e : W → V a bijection",
-      "b ∈ ℕ, terminals t : V → {none, 0, …, b − 1}"
+      "e : W → V a bijection"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "D/Map.lean (Map.rename, Preconn.rename), D/DiskBasic.lean (flow_rename_iff, Disk.rename, OpenLift.rename, Panel.rename), D/GrammarSocket.lean (Map.Match.rename)"
+      "where": "D/Map.lean (Map.rename, rename_flip), D/GrammarSocket.lean (Map.Match.rename)"
      },
      "prerequisites": [
-      "roadmap:NoPatchRuleByDiagonalization §2.1",
-      "roadmap:NoPatchRuleByDiagonalization §3.3"
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.3"
      ],
      "api": [],
      "tests": [
@@ -104,20 +103,21 @@
     {
      "id": "0.3",
      "kind": "definition",
-     "name": "Window.glue",
-     "statement": "A port map on a set S, finite or not: an involution of S × {0,1,2,3}, connected when any two elements are joined by a finite chain of partner steps, realising sockets dart by dart; on a finite S these are the port maps of NoPatchRuleByDiagonalization Layer 2. A window with b terminals and k ports: a nonempty finite set V, a connected port map on V, k distinct stubs as ordered ports, terminals with (v, 0) a stub and not a port at a terminal vertex. The glued map of windows W_i (I any set) along an involution ψ of their ports, a port map on the disjoint union, finite exactly when I is. (a) It is a port map, of NoPatchRuleByDiagonalization Layer 2 when I is finite; a non-port dart has its partner in its window and is not a port; (v, 0) at a terminal vertex is a stub. (b) It is connected iff the indices are joined by finite chains of ports paired by ψ. (c) For I finite, total areas add over the windows.",
+     "name": "Window.glue_flip",
+     "statement": "Port maps on any set, windows with b terminals and k ports, substitution and the glued map of windows W_i (I any set) along an involution ψ of their ports are those of NoPatchRuleByDiagonalizationPartII (Conventions, §§1.3 and 3.3); connectedness of the glued map and additivity of total areas over a finite family are its §1.3(b), (c). A port map on any set realises sockets, or records, dart by dart (NoPatchRuleByDiagonalization §3.3 on finite sets). In the glued map, a non-port dart of W_i has its partner in W_i, and that partner is not a port; (v, 0) at a terminal vertex is a stub.",
      "hypotheses": [
       "b, k ∈ ℕ",
       "I any set; the glued map is a port map on a set, of NoPatchRuleByDiagonalization Layer 2 when I is finite",
-      "ψ an involution of the ports, fixed points allowed",
-      "(c): I finite"
+      "ψ an involution of the ports, fixed points allowed"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "D/Map.lean (Map, Map.Reach, Map.Preconn), D/DiskWindow.lean (Window, glue, terminals, flip_stub, flip_other, flip_term, glue_preconn_iff), D/DiskBasic.lean (join, join_flip_stub, join_flip_other, WiringReach, join_preconn_iff, totalArea_sigma)"
+      "where": "D/Map.lean (Map), D/DiskWindow.lean (Window, glue, terminals, flip_stub, flip_other, flip_term)"
      },
      "prerequisites": [
-      "roadmap:NoPatchRuleByDiagonalization §2.1"
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §3.3"
      ],
      "api": [
       {
@@ -145,44 +145,12 @@
       {
        "name": "nonempty_windows",
        "kind": "non-example",
-       "statement": "An empty window beside a connected one would make (b) fail; windows are nonempty."
+       "statement": "An empty window beside a connected one would make the connectedness criterion of NoPatchRuleByDiagonalizationPartII §1.3(b) fail; windows are nonempty."
       },
       {
        "name": "infinite_family",
        "kind": "degenerate",
        "statement": "I = ℕ, one-vertex windows with four stubs and no port, ψ empty: the glued map is a port map on an infinite set, not one of NoPatchRuleByDiagonalization Layer 2, and not connected, as no chain of indices joins 0 and 1."
-      }
-     ]
-    },
-    {
-     "id": "0.4",
-     "kind": "theorem",
-     "name": "Window.glue_substitute_isPanel",
-     "statement": "W′ substitutes for W (same b, k) when W′ = W, or neither has a terminal, W lifts openly along its ports and W′ is a disk along its ports. For I finite, W′_i substituting for W_i and ψ an involution of the ports, if the glued map of (W_i) is a panel with b terminals, so is the glued map of (W′_i).",
-     "hypotheses": [
-      "I finite",
-      "W′_i substitutes for W_i for every i",
-      "the old glued map is a panel with b terminals"
-     ],
-     "locator": {
-      "source": "OAI26lib",
-      "where": "D/DiskWindow.lean (Window.Subs, Subs.exists_iff, Subs.unique, glue_subs)"
-     },
-     "prerequisites": [
-      "target:0.3",
-      "roadmap:NoPatchRuleByDiagonalization §2.1"
-     ],
-     "api": [],
-     "tests": [
-      {
-       "name": "terminals_kept",
-       "kind": "degenerate",
-       "statement": "A window with the terminal 0 cannot be replaced by one without terminals."
-      },
-      {
-       "name": "open_lift_needed",
-       "kind": "non-example",
-       "statement": "Terminal vertex r with ports (r,1),(r,2),(r,3) wired to a one-vertex window with ports (v,2),(v,1),(v,0): a panel (total area area(a,b,c) + area(c,b,a) = 0). The one-vertex window with ports (v′,0),(v′,1),(v′,2) is a disk but the old window does not lift openly; glued with it, a = (1,0), b = (0,1), c = (−1,−1) give total area 2 against 0: not a panel."
       }
      ]
     }
@@ -634,8 +602,8 @@
      "prerequisites": [
       "target:0.1",
       "target:0.2",
-      "gap:windows-and-substitution-in-panels",
-      "roadmap:NoPatchRuleByDiagonalization §3.3"
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §1.3"
      ],
      "api": [],
      "tests": [
@@ -686,8 +654,7 @@
      },
      "prerequisites": [
       "target:0.1",
-      "target:0.3",
-      "gap:windows-and-substitution-in-panels"
+      "target:0.3"
      ],
      "api": [
       {
@@ -730,8 +697,7 @@
      },
      "prerequisites": [
       "target:0.3",
-      "target:5.2",
-      "gap:windows-and-substitution-in-panels"
+      "target:5.2"
      ],
      "api": [
       {
@@ -780,7 +746,6 @@
       "target:0.1",
       "target:5.3",
       "target:6.1",
-      "gap:windows-and-substitution-in-panels",
       "roadmap:NoPatchRuleByDiagonalization §3.3"
      ],
      "api": [],
@@ -813,7 +778,6 @@
      },
      "prerequisites": [
       "target:0.3",
-      "gap:windows-and-substitution-in-panels",
       "roadmap:NoPatchRuleByDiagonalization §3.2"
      ],
      "api": [
@@ -859,7 +823,6 @@
       "target:0.3",
       "target:5.3",
       "target:7.1",
-      "gap:windows-and-substitution-in-panels",
       "roadmap:NoPatchRuleByDiagonalization §3.2",
       "mathlib:Fintype.prod_sum",
       "mathlib:Finset.sum_comm"
@@ -903,7 +866,7 @@
      "id": "7.4",
      "kind": "theorem",
      "name": "partitionFunction_eq_sum_blocks",
-     "statement": "For a port map G on finite V with rules, π : V → I finite and M a finite set of messages containing all messages states carry at crossing darts, the closed partition function of G is Σ_y Π_i Z_(G_i)(y|_i) over assignments y : crossing darts → M with y(partner d) = swap y(d), G_i the induced map on block i with its crossing darts as legs. 7.2 is its case for glued windows.",
+     "statement": "For a port map G on finite V with rules, π : V → I finite and M a finite set of messages containing all messages states carry at crossing darts, the closed partition function of G is Σ_y Π_i Z_(G_i)(y|_i) over assignments y : crossing darts → M with y(partner d) = swap y(d), G_i the map induced on block i (opening of NoPatchRuleByDiagonalization Layer 2) with its crossing darts as legs. 7.2 is its case for glued windows.",
      "hypotheses": [
       "V finite",
       "I finite; blocks need not be connected",
@@ -1063,7 +1026,6 @@
       "target:5.3",
       "target:8.1",
       "target:9.1",
-      "gap:windows-and-substitution-in-panels",
       "roadmap:NoPatchRuleByDiagonalization §2.1"
      ],
      "api": [],
@@ -1128,7 +1090,6 @@
       "target:1.1",
       "target:9.1",
       "target:9.2",
-      "gap:windows-and-substitution-in-panels",
       "roadmap:NoPatchRuleByDiagonalization §2.3",
       "roadmap:NoPatchRuleByDiagonalization §4.1",
       "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
@@ -1155,7 +1116,6 @@
       "target:5.3",
       "target:9.1",
       "target:9.2",
-      "gap:windows-and-substitution-in-panels",
       "roadmap:NoPatchRuleByDiagonalization §3.3"
      ],
      "api": [],
@@ -1244,8 +1204,7 @@
       "target:9.3",
       "target:10.2",
       "target:10.3",
-      "target:11.1",
-      "gap:windows-and-substitution-in-panels"
+      "target:11.1"
      ],
      "api": [],
      "tests": []
@@ -1333,12 +1292,12 @@
       "where": "D/GrammarReplace.lean (Alt, Alt.size, Alt.mass, Alt.value, Catalog, Catalog.J, Catalog.Tag, Catalog.win)"
      },
      "prerequisites": [
-      "target:0.4",
+      "target:0.3",
       "target:7.1",
       "target:8.1",
       "target:9.2",
-      "gap:windows-and-substitution-in-panels",
-      "roadmap:NoPatchRuleByDiagonalization §3.2"
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §3.3"
      ],
      "api": [
       {
@@ -1395,7 +1354,6 @@
      },
      "prerequisites": [
       "target:0.1",
-      "target:0.4",
       "target:1.3",
       "target:5.1",
       "target:6.1",
@@ -1405,15 +1363,20 @@
       "target:11.1",
       "target:11.2",
       "target:12.2",
-      "gap:windows-and-substitution-in-panels",
-      "roadmap:NoPatchRuleByDiagonalization §3.3"
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §3.3"
      ],
      "api": [],
      "tests": [
       {
        "name": "one_part_catalog",
        "kind": "computation",
-       "statement": "n alternatives of {r}: new(p) a configuration iff #p = 1; #p = 2 balanced with two roots."
+       "statement": "n alternatives of {r} and none for any other descriptor: new(p) a configuration iff #p = 1; #p = 2 balanced with two roots. For K ≥ 2, {r, r} is a descriptor, and an alternative for it gives a single tag t with new({t}) not a configuration."
+      },
+      {
+       "name": "open_lift_needed",
+       "kind": "non-example",
+       "statement": "The substitution theorem used for the assembly needs the old window to lift openly (9.2 asks it of every layout): Terminal vertex r with ports (r,1),(r,2),(r,3) wired to a one-vertex window with ports (v,2),(v,1),(v,0): a panel (total area area(a,b,c) + area(c,b,a) = 0). The one-vertex window with ports (v′,0),(v′,1),(v′,2) is a disk but the old window does not lift openly; glued with it, a = (1,0), b = (0,1), c = (−1,−1) give total area 2 against 0: not a panel."
       }
      ]
     }
@@ -1502,6 +1465,14 @@
     "§2.2"
    ],
    "what": "induced maps, partitions into connected blocks, k-sparseness, crossing number; statements (a) open lifts and (b) sparse minors with a panel limited by 0, for the unconditional forms of 10.1, 11.1 and 11.3"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartII",
+   "sections": [
+    "§1.3",
+    "§3.3"
+   ],
+   "what": "port maps on any set (Conventions); renaming with the transfer of flows, total areas, connectedness, disks, open lifts and panels, joins of any family of port maps along stubs with connectedness and additivity of total areas (§1.3); windows, substitution, glued maps of any family of windows and the theorem that substitution keeps panels for a finite family (§3.3(a))"
   }
  ],
  "consumers": [
@@ -1518,28 +1489,5 @@
    "what": "1.1 and 1.3"
   }
  ],
- "gaps": [
-  {
-   "slug": "windows-and-substitution-in-panels",
-   "title": "Renaming of port maps, windows, glued maps and substitution in panels",
-   "neededBy": [
-    "5.1",
-    "5.3",
-    "6.1",
-    "6.2",
-    "7.1",
-    "7.2",
-    "9.2",
-    "10.1",
-    "10.2",
-    "11.2",
-    "12.1",
-    "12.3"
-   ],
-   "detail": "NoPatchRuleByDiagonalizationPartII plans renaming, joins, windows, glued maps and substitution in panels with its disc theory, and the filed text cites it there; that roadmap is a design not in the merge order and not earlier than this one, so a citation of it is refused, and the statements are planned here as 0.2–0.4, each saying that it belongs with that roadmap's disc theory.",
-   "needs": "Port maps renamed along bijections carry realisations, flows, total areas and panels; windows with any number of terminals, in families indexed by any set, glue along an involution of their ports into port maps on a set (port maps of NoPatchRuleByDiagonalization Layer 2 for finite families) with the expected partners, connectedness criterion and additivity of total areas; replacing terminal-free windows that lift openly along their ports by disks along their ports keeps a glued panel a panel.",
-   "supplier": "NoPatchRuleByDiagonalizationPartVII",
-   "section": "Layer 0: Multisets of values, renaming and glued windows (0.2–0.4)"
-  }
- ]
+ "gaps": []
 }
