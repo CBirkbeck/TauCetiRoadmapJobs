@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticCurveTorsorPointsPartIV"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Definition 2.2 (p. 17); Proposition 2.4 and display (2.1) (p. 18); Proposition 2.6 (p. 19); Lemma 2.11 (p. 23); §2.4 with Lemma 2.13 (p. 28); §2.5 with Lemma 2.14 (p. 32); §2.6 with Lemma 2.16 (pp. 33–35); §2.7 (pp. 35–36); §2.8 with Definition 2.17 and the conclusion of the proof of Proposition 2.4 (pp. 36–37)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T20:50:02Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math commit 25d68c0, file paper.pdf, Apache-2.0; machine-written, not refereed. Same file and key as the rest of the family. Printed page numbers equal page positions."
+cited_for = ["5.21"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaFiniteness/Seed (23 files, with Seed/Auxiliary); ShaFiniteness/Twist/Approx.lean; RankCircuits/Place/Complete.lean (placeAPI)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Seed/Approx.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Seed/Approx.lean"
+fetched_at = "2026-12-22T20:50:59Z"
+sha256 = "c033b10d47a0d5b448fc1bda960b0b91eb37698498ad74a7f4bf79c9fe09d721"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math commit 25d68c0, Apache-2.0; same key as the rest of the family. Keyed by ShaFiniteness/Seed/Approx.lean; consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "2.9", "2.10", "3.11", "3.12", "4.13", "4.14", "4.15", "4.16", "4.17", "5.18", "5.19", "5.20", "5.21"]
