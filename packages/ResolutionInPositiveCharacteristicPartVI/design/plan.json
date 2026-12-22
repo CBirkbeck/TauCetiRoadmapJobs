@@ -1,0 +1,1585 @@
+{
+ "roadmap": "ResolutionInPositiveCharacteristicPartVI",
+ "title": "Resolution in positive characteristic, part VI: frame ratios, additive substitutions and the frame ratio criterion",
+ "parent": "ResolutionInPositiveCharacteristic",
+ "summary": "Supplier part of the resolution family serving the end goals of DivisorClassesOnSurfacesOverFiniteFields through ResolutionInPositiveCharacteristicPartVII: ratios of frames under pairs of embeddings (branch distances, perturbation bounds, frame gaps, confinement, algebraic frames), additive substitutions with decimation and jet cancellation, the factorisation of a transported frame, the Newton step for formal squares of Cartier data, the wound reduction of Cartier data and the frame ratio criterion; five general sections added to ProfiniteCohomologyPartII, AdicSpacesPartII, TropicalAndBerkovichArithmetic, SchemeAndStackFoundations and DefectOfValuedFields.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Superdiagonal approximation of frames",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "entriesThrough_mul_sub",
+     "statement": "Frames with entries in a subring S through distance d are closed under products and inverses, and (gh)_ij - g_ij - h_ij lies in S whenever j - i <= d.",
+     "hypotheses": [
+      "R a commutative ring",
+      "S a subring of R",
+      "d >= 0",
+      "g, h in U_n(R) with entries in S through distance d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UT/Superdiagonal.lean: EntriesIn, EntriesThrough (lines 28-33, 77-110, as filed)"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §1.1",
+      "gap:pcii-superdiagonal-quotients",
+      "tauceti:TauCeti.upperUnitriangularGroup"
+     ],
+     "api": [
+      {
+       "name": "entries in S through distance d",
+       "role": "definition",
+       "statement": "g_ij in S whenever j - i < d"
+      },
+      {
+       "name": "integral through distance d",
+       "role": "definition",
+       "statement": "|g_ij| <= 1 whenever j - i < d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sharp range",
+       "kind": "non-example",
+       "statement": "S = Z in Q, d = 1, g = h = e01(1/2)e12(1/2): (gh)_02 - g_02 - h_02 = 1/4 not in Z at distance 2"
+      },
+      {
+       "name": "d = 0",
+       "kind": "degenerate",
+       "statement": "every frame has entries in S through distance 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "exists_integral_ratio_of_entries",
+     "statement": "If for every member S_a of a family of subrings, every frame h over S_a and every i < j with g/h integral through distance j - i some larger S_a' has an element within 1 of (g/h)_ij, then some frame h over some S_a has ||g/h|| <= 1.",
+     "hypotheses": [
+      "R ultrametric normed commutative ring with ||1|| <= 1",
+      "(S_a) a family of subrings, a0 in the index set",
+      "g in U_n(R)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "UT/Superdiagonal.lean: IntegralThrough, exists_integral_ratio_of_entries (lines 122, 157-216, as filed)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "density",
+       "kind": "computation",
+       "statement": "R = Q_p, subring Z[1/p]: g = e01(c), h = e01(x) with |c - x| <= 1 has ||g/h|| = 1"
+      },
+      {
+       "name": "hypothesis needed",
+       "kind": "non-example",
+       "statement": "subring Z in Q_p, g = e01(1/p): every h over Z has |(g/h)_01| = p"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Ultrametric tensor products, pushouts and idempotents",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "spectrum_points_algClosed",
+     "statement": "(a) For a in R some contractive map into an ultrametric normed field has |f(a)| = inf_n ||a^n||^(1/n). (b) Every point of M(R) is the point of a contractive map into a complete algebraically closed ultrametric normed field.",
+     "hypotheses": [
+      "R an ultrametric normed commutative ring with ||1|| = 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NA/BerkovichSpectrum/{Basic, SpectralRadius}.lean; NA/Amalgamation.lean; RT/CompletedClosure.lean; AR/BranchDistance.lean: exists_hom_of_spectrumPoint"
+     },
+     "prerequisites": [
+      "roadmap:TropicalAndBerkovichArithmetic §0.1",
+      "roadmap:TropicalAndBerkovichArithmetic §0.7",
+      "roadmap:TropicalAndBerkovichArithmetic §0.13",
+      "roadmap:TropicalAndBerkovichArithmetic §0.14",
+      "roadmap:TropicalAndBerkovichArithmetic §0.15",
+      "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.0.33",
+      "mathlib:spectralNorm.normedField",
+      "mathlib:spectralNorm_extends",
+      "mathlib:AlgebraicClosure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "p-adic integers",
+       "kind": "computation",
+       "statement": "R = Z with |.|_p: points |.|_p^s (s >= 1) and the kernel-pZ point; at a = p the maximum p^-1 is attained by Z -> Q_p; the trivial absolute value is not a point"
+      },
+      {
+       "name": "kernel point",
+       "kind": "computation",
+       "statement": "the point with kernel pZ is realised by Z -> F_p in an algebraic closure of F_p, trivially normed"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "idempotent_separable_decomposition",
+     "statement": "Every idempotent z of S tensor_K T is a sum of r pure tensors x_i tensor y_i with every x_i separable over K, r the least number of pure tensors with sum z.",
+     "hypotheses": [
+      "K a field of characteristic p",
+      "S, T commutative K-algebras"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NA/Tensor/Idempotent.lean: the separable decomposition (lines 33-115)"
+     },
+     "prerequisites": [
+      "gap:ssf-idempotents-tensor-products",
+      "mathlib:TensorProduct",
+      "mathlib:IsIdempotentElem",
+      "mathlib:IsSeparable"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rank two",
+       "kind": "computation",
+       "statement": "F_{p^2} tensor_{F_p} F_{p^2}: the pure idempotents are 0 and 1 tensor 1; the two nontrivial idempotents have r = 2"
+      },
+      {
+       "name": "inseparable",
+       "kind": "degenerate",
+       "statement": "K = F_p(t), S = T = K(t^(1/p)): S tensor S is local, idempotents 0 and 1"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "idempotent_descends",
+     "statement": "Every idempotent of a normed commutative ring P receiving S tensor_K T isometrically (product seminorm) with dense image is the image of an idempotent of S tensor_K T.",
+     "hypotheses": [
+      "K complete ultrametric normed field of characteristic p",
+      "S, T complete ultrametric normed K-algebras",
+      "S tensor_K T -> P isometric with dense image"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NA/Tensor/Idempotent.lean: idempotent_descends (lines 137-162); NA/Tensor/Rank.lean: exists_limit_of_bounded_rank (line 342)"
+     },
+     "prerequisites": [
+      "roadmap:AdicSpacesPartII §R0.5",
+      "gap:asii-product-seminorm-any-field",
+      "roadmap:PadicFunctionalAnalysis §2.2",
+      "roadmap:PadicFunctionalAnalysis §2.4",
+      "mathlib:TensorProduct",
+      "mathlib:frobenius"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "density needed",
+       "kind": "non-example",
+       "statement": "S = T = K mapping diagonally into K x K: (1, 0) is not an image of an idempotent of K"
+      },
+      {
+       "name": "finite extensions",
+       "kind": "compatibility",
+       "statement": "S = T = L finite separable over K: L tensor_K L is complete and its idempotents are those of P"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Branch distances",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "SeparatedBranches.exists_lift",
+     "statement": "(a) Branches of a finite separable D/C over beta are finitely many, exist into algebraically closed targets, and an element on which all branches into an algebraically closed field agree lies in C. (b) If g has separated branches over C with gap Delta and the branch distance into an algebraic algebraically closed extension N of a complete M is d < Delta, it is attained by a branch into M.",
+     "hypotheses": [
+      "C a complete ultrametric normed field",
+      "D/C finite separable",
+      "beta : C -> M contractive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/BranchDistance.lean: Lift, minRatioNorm, SeparatedBranches, SeparatedBranches.exists_lift (lines 103-249)"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §1.2",
+      "mathlib:spectralNorm_unique",
+      "mathlib:IsAlgClosed",
+      "mathlib:Algebra.IsSeparable",
+      "mathlib:IntermediateField.fixedField"
+     ],
+     "api": [
+      {
+       "name": "branch over beta",
+       "role": "definition",
+       "statement": "contractive l : D -> M with l = beta on C"
+      },
+      {
+       "name": "branch distance",
+       "role": "definition",
+       "statement": "mu(g; beta, z) = inf over branches l of ||l(g)/z||, 0 if there is none"
+      },
+      {
+       "name": "separated branches with gap Delta",
+       "role": "definition",
+       "statement": "for contractive sigma, tau : D -> T agreeing on C, ||sigma(g)/tau(g)|| < Delta implies sigma = tau"
+      }
+     ],
+     "tests": [
+      {
+       "name": "a gap",
+       "kind": "computation",
+       "statement": "C = Q_p, D = Q_p(sqrt p), p odd: e01(1/sqrt p) has branch ratio norm p^(1/2); e01(sqrt p) has ratio norm 1"
+      },
+      {
+       "name": "separability needed",
+       "kind": "non-example",
+       "statement": "C = F_p((t)), D = C(t^(1/p)): one embedding, all agree at t^(1/p) not in C"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "exists_continuous_minRatioNorm",
+     "statement": "There is a continuous function d on M(R) whose value at the point of every contractive f : R -> M equals the branch distance mu(g; j i f_* beta, j i f_* alpha(g)) for every isometric i : M{X} -> N and contractive j : N -> L into an algebraically closed field.",
+     "hypotheses": [
+      "D/C finite separable",
+      "R ultrametric normed with ||1|| <= 1",
+      "alpha : D -> R{X_sigma}, beta : C -> R{X_sigma} contractive",
+      "g in U_n(D)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/BranchDistance.lean: exists_continuous_minRatioNorm (line 532)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.1",
+      "roadmap:TropicalAndBerkovichArithmetic §0.7",
+      "roadmap:TropicalAndBerkovichArithmetic §0.8",
+      "roadmap:TropicalAndBerkovichArithmetic §0.15a",
+      "roadmap:TropicalAndBerkovichArithmetic §0.16",
+      "gap:tba-nonarchimedean-pushouts",
+      "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.0.33",
+      "roadmap:RestrictedPowerSeries §0.1",
+      "roadmap:RestrictedPowerSeries §1.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial extension",
+       "kind": "degenerate",
+       "statement": "D = C, alpha = beta: d is identically 1"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "exists_separable_tests",
+     "statement": "If d is continuous on M(R), never equal to delta, and < delta at every contractive f into a complete algebraically closed field with f o j = f o i on C, then finitely many t_k in C separable over H suffice: agreement on the t_k already gives d < delta.",
+     "hypotheses": [
+      "H -> C -> D complete ultrametric fields, H of characteristic p",
+      "R complete ultrametric with ||1|| <= 1",
+      "i : C -> R, j : D -> R a pushout over H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/BranchDistance.lean: exists_separable_tests (line 570)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "roadmap:TropicalAndBerkovichArithmetic §0.25",
+      "gap:tba-nonarchimedean-pushouts"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial extension",
+       "kind": "degenerate",
+       "statement": "H = C = D, R = C: M(C) is a point (TropicalAndBerkovichArithmetic §0.11) and m = 0 works"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Frame ratios under pairs of embeddings",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "exists_perturbationBound",
+     "statement": "For every Delta > 1 there are t in D and reals a > 1, delta with a^2 ||t|| < 1, 1 < delta < Delta and (U, w, z, t, delta) a perturbation bound.",
+     "hypotheses": [
+      "D complete ultrametric of characteristic p with all radii and infinite residue field",
+      "z an orthonormal p-basis of D",
+      "iota finite",
+      "w in D^iota of wound reduction"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FrameRatios.lean: PerturbationBound (line 63), exists_perturbationBound (line 281)"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.5",
+      "roadmap:MetricUltraproductsOfNormedRings §1.5",
+      "roadmap:MetricUltraproductsOfNormedRings §2.4",
+      "roadmap:MetricUltraproductsOfNormedRings §2.5",
+      "roadmap:MetricUltraproductsOfNormedRings §3.1",
+      "roadmap:MetricUltraproductsOfNormedRings §3.4",
+      "roadmap:MetricUltraproductsOfNormedRings §5.5",
+      "roadmap:RestrictedPowerSeries §0.1",
+      "roadmap:RestrictedPowerSeries §1.1",
+      "mathlib:Filter.hyperfilter"
+     ],
+     "api": [
+      {
+       "name": "perturbation bound",
+       "role": "definition",
+       "statement": "for all contractive f : D -> M, alpha : D -> M{X} with alpha(z_i) = f(z_i) + f(t)X_i into complete algebraically closed M, some isometric k : M{X} -> N leaves no frame v with v.(k alpha(w)) integral and ||v|| = delta"
+      }
+     ],
+     "tests": [
+      {
+       "name": "n <= 1",
+       "kind": "degenerate",
+       "statement": "every frame has norm 1, so every (U, w, z, t, delta) with delta > 1 is a perturbation bound"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "norm_frame_ratio_le_one",
+     "statement": "||f(g)/f'(g)|| <= 1 for every complete algebraically closed ultrametric T and contractive f, f' : M -> T agreeing on H.",
+     "hypotheses": [
+      "M complete ultrametric of characteristic p with all radii and infinite residue field",
+      "H complete subfield containing every element of M separable over H",
+      "x finite family of H p-spanning H and an orthonormal p-basis of M",
+      "y in H^iota",
+      "g in U_n(M) with g.y of wound reduction"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FrameRatios.lean: norm_frame_ratio_le_one (line 561)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "target:4.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §1.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.2",
+      "gap:tba-nonarchimedean-pushouts"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "H = M",
+       "kind": "degenerate",
+       "statement": "maps agreeing on M are equal: ratio 1"
+      },
+      {
+       "name": "n <= 1",
+       "kind": "degenerate",
+       "statement": "ratio is 1"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "not_strictAnti_of_frame_gap",
+     "statement": "Under a uniform frame gap Delta > 1 over every C_i, the sequence (C_i) of complete subfields between H and D is not strictly decreasing.",
+     "hypotheses": [
+      "Z complete algebraically closed ultrametric of characteristic p",
+      "H <= C_i <= D complete subfields, D with all radii and infinite residue field, finite separable over every C_i",
+      "z finite orthonormal p-basis of D",
+      "b finite family p-spanning H, a p-basis of C_i of distortion <= a for large i, for every a > 1",
+      "y in D^iota with entries in H, g.y of wound reduction",
+      "g has separated branches over every C_i with gap Delta > 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FrameRatios.lean: not_strictAnti_of_frame_gap (line 585); steps at lines 461-553"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "target:4.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.2",
+      "gap:tba-nonarchimedean-pushouts"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n <= 1",
+       "kind": "degenerate",
+       "statement": "separated branches force C_i = D for every i: the sequence is constant"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Confinement and algebraic frames",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "confined",
+     "statement": "(a) An algebraically closed subfield is confined. (b) Over a spherically complete D, a subfield K containing D with a finite family x p-spanning every intermediate field containing x is confined.",
+     "hypotheses": [
+      "M a normed field, K a subfield",
+      "for (b): D spherically complete ultrametric of characteristic p, b finite p-spanning D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FR/Confinement.lean (lines 29-60, 256-265); FR/AdditiveApproximation.lean: CommonPBasis (line 43)"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:PadicFunctionalAnalysis §1.3",
+      "tauceti:TauCeti.sphericallyCompleteSpace_of_finiteDimensional",
+      "tauceti:Submodule.exists_infDist_eq_dist_of_sphericallyComplete",
+      "mathlib:IsAlgClosed"
+     ],
+     "api": [
+      {
+       "name": "confined",
+       "role": "definition",
+       "statement": "for every n, exponents r_i < p^n, additive G_i with G_i(s^(p^n) u) = s^(r_i) G_i(u) and G_i(K) <= K, c in K, y in M: if the recurrence u -> c - sum G_i(u) improves every u in K with ||y - u|| > 1, some u in K is within 1 of y"
+      },
+      {
+       "name": "common p-basis",
+       "role": "definition",
+       "statement": "a finite family of K that is an orthonormal p-basis of M and a p-basis of K"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty family",
+       "kind": "degenerate",
+       "statement": "with no G_i, taking u = c forces ||y - c|| <= 1"
+      },
+      {
+       "name": "n = 0",
+       "kind": "degenerate",
+       "statement": "r_i = 0 forces G_i constant and additive, hence 0"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "approx_of_additive",
+     "statement": "A confined subfield with all radii and a common p-basis is closed under additive roots modulo the unit ball.",
+     "hypotheses": [
+      "M ultrametric of characteristic p",
+      "K <= M with all radii, confined, with a common p-basis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FR/AdditiveApproximation.lean: approx_of_additive (line 247)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K = M",
+       "kind": "compatibility",
+       "statement": "M is closed under additive roots (ResolutionInPositiveCharacteristicPartIV §5.6(a))"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "exists_approx_frame_of_norm_ratio_le_one",
+     "statement": "If all pairs of contractive maps agreeing on K give integral ratios of g, then for every epsilon > 1 some frame a over K has ||a/g|| <= epsilon.",
+     "hypotheses": [
+      "M ultrametric of characteristic p",
+      "K <= M with a common p-basis",
+      "g in U_n(M)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/AlgebraicFrames.lean: exists_approx_frame_of_norm_ratio_le_one (line 151)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:AdicSpacesPartII §R0.5",
+      "gap:asii-product-seminorm-any-field",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §1.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "mathlib:smoothingSeminorm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K = M",
+       "kind": "degenerate",
+       "statement": "a = g has ratio 1"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "exists_algebraic_frame",
+     "statement": "(a) Some g' with ||g'/g|| <= 1 has all entries algebraic over H, the field generated by f(D) and x. (b) The same for M algebraically closed and H any subfield with all radii.",
+     "hypotheses": [
+      "(a) D spherically complete ultrametric with all radii and infinite residue field; M complete ultrametric of characteristic p; f : D -> M contractive; b finite p-spanning D; x finite orthonormal p-basis of M containing every f(b_k); y in H^iota; g.y of wound reduction",
+      "(b) M complete ultrametric algebraically closed of characteristic p; H with all radii"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/AlgebraicFrames.lean: exists_algebraic_frame (line 331), exists_algebraic_frame_of_isAlgClosed (line 364)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.6",
+      "roadmap:DefectOfValuedFields §4.1",
+      "gap:dvf-separably-closed-subfields",
+      "roadmap:PadicDifferentialEquationsAndRigidCohomology §RD.0.33",
+      "tauceti:TauCeti.IsPBasis",
+      "tauceti:TauCeti.IsPBasis.finrank_fieldRange_frobenius",
+      "mathlib:algebraicClosure",
+      "mathlib:Module.finrank_mul_finrank",
+      "mathlib:frobenius"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "algebraic data",
+       "kind": "degenerate",
+       "statement": "if g is algebraic over H, g' = g"
+      },
+      {
+       "name": "p-independence in the extension",
+       "kind": "non-example",
+       "statement": "H = F_p(t), L = F_p(t^(1/p)): (t) is not a p-basis of L, and not p-independent there"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Additive substitutions",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "AdditiveSubstitution",
+     "statement": "An additive substitution (e, c) over K has an injective twisted map alpha_A, a coordinate y_A with c(y_A) = T^q and alpha_A(y_A) = T^q, and a polynomial ring P_A generated by K, T and y_A; composites satisfy alpha_(A.B) = alpha_B o alpha_A, y_(A.B) = y_B(y_A), deg c_(A.B) = deg c_A deg c_B, P_A <= P_(A.B).",
+     "hypotheses": [
+      "K a field of characteristic p",
+      "c a separable p-polynomial"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AS/Basic.lean: AdditiveSubstitution, id, trans, natDegree_cover_trans; AS/FormalSeries.lean: coordinate, twistedMap, polynomialSubring, polynomialSubring_le"
+     },
+     "prerequisites": [
+      "roadmap:AdditivePolynomialsAndWoundUnipotentGroups §1.1",
+      "roadmap:AdditivePolynomialsAndWoundUnipotentGroups §1.5",
+      "mathlib:PowerSeries",
+      "mathlib:Polynomial",
+      "mathlib:iterateFrobenius"
+     ],
+     "api": [
+      {
+       "name": "twisted map",
+       "role": "construction",
+       "statement": "alpha_A raises coefficients to the q-th power and substitutes c for T"
+      },
+      {
+       "name": "coordinate",
+       "role": "construction",
+       "statement": "y_A with c(y_A) = T^q"
+      },
+      {
+       "name": "polynomial ring",
+       "role": "construction",
+       "statement": "P_A = series f with alpha_A(f) polynomial"
+      },
+      {
+       "name": "composite",
+       "role": "construction",
+       "statement": "A.B = (e_A + e_B, c_A^(q_B) o c_B)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "non-polynomial coordinate",
+       "kind": "computation",
+       "statement": "A = (0, X + X^p): y_A = sum (-1)^i T^(p^i), alpha_A(y_A) = T, so P_A is larger than K[T]"
+      },
+      {
+       "name": "order of composition",
+       "kind": "non-example",
+       "statement": "A = (0, X + tX^p), B = (1, X) over F_p(t): alpha_(A.B)(T) = T + t^p T^p, alpha_(B.A)(T) = T + t T^p"
+      },
+      {
+       "name": "twist alone",
+       "kind": "computation",
+       "statement": "A = (1, X): y_A = T^p, P_A = K[T]"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "Integral.tateSubring",
+     "statement": "For integral A: T_A is a closed subring of B(K) containing constants, T, y_A and P_A, monotone under composites; reduction commutes with alpha_A, y_A and composites, maps integral elements of T_A into P_Abar, and red f = red g iff ||f - g|| < 1 on integral elements of T_A; every substitution over the residue field and every element of P_Abar lifts.",
+     "hypotheses": [
+      "K ultrametric normed of characteristic p",
+      "A integral: integral cover with linear and leading coefficients of norm 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AS/Integral.lean: Integral, twistedMap, tateSubring, isClosed_tateSubring; AS/Reduction.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1",
+      "tauceti:PowerSeries.HasGaussNorm.subring",
+      "mathlib:PowerSeries.IsRestricted"
+     ],
+     "api": [
+      {
+       "name": "Tate ring",
+       "role": "construction",
+       "statement": "T_A = f in B(K) with alpha_A(f) Tate"
+      },
+      {
+       "name": "reduction",
+       "role": "construction",
+       "statement": "Abar = (e, cbar) over the residue field"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Tate ring needed",
+       "kind": "non-example",
+       "statement": "f = sum a_m T^m with |a_m| = 1 - 1/(m+2): red f = 0 but ||f|| = 1; f not Tate"
+      },
+      {
+       "name": "unit leading coefficient",
+       "kind": "non-example",
+       "statement": "c = X + tX^p over F_p((t)): cbar = X of degree 1"
+      },
+      {
+       "name": "norm",
+       "kind": "computation",
+       "statement": "A = (1, X), f = C(t): ||alpha_A(f)|| = ||t||^p"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Decimation, jet cancellation and polynomial factors",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "FormalAdditiveHom.polynomialTranslationRatio",
+     "statement": "A formal additive homomorphism v in U_n(R[[T]]) has v(0) = 1 and polynomial translation ratio.",
+     "hypotheses": [
+      "R a commutative ring (filed: a field of characteristic p)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/Decimation.lean: PolynomialTranslationRatio, FormalAdditiveHom (lines 41-71), jetCount, degreeBound"
+     },
+     "prerequisites": [
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.1",
+      "roadmap:DerivedDeRhamCohomology §0.23",
+      "mathlib:PowerSeries"
+     ],
+     "api": [
+      {
+       "name": "polynomial translation ratio",
+       "role": "definition",
+       "statement": "entries of v(T)^-1 v(T + S) are polynomials in T"
+      },
+      {
+       "name": "formal additive homomorphism",
+       "role": "definition",
+       "statement": "v(T + S) = v(T) v(S)"
+      },
+      {
+       "name": "jet count",
+       "role": "definition",
+       "statement": "J(p, n, k, m) = m n n (p^m)^rho, rho the p-rank (0 if infinite)"
+      },
+      {
+       "name": "degree bound",
+       "role": "definition",
+       "statement": "Lambda(p, U, k, d) = p^J(p, n, k, N(d+1))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "additive",
+       "kind": "computation",
+       "statement": "e01(T + T^p) is a formal additive homomorphism"
+      },
+      {
+       "name": "weaker notion",
+       "kind": "non-example",
+       "statement": "p odd, e01(T^2): ratio e01(2TS + S^2), polynomial in T, not additive"
+      },
+      {
+       "name": "no polynomial ratio",
+       "kind": "non-example",
+       "statement": "u = sum_{m>=1} T^m: translation difference not polynomial"
+      },
+      {
+       "name": "Lambda value",
+       "kind": "computation",
+       "statement": "k = F_p, n = 2, N = 2, d = 0: J = 8, Lambda = p^8"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "SplitsAt.split",
+     "statement": "(a) For every N, for large t, the coefficients of every entry vanish at the N indices below each multiple of p^t. (b) If v(0) = 1, for large t dec_t(v) is a formal additive homomorphism and v = dec_t(v)(T^(p^t)) H with entries of H of degree <= p^t.",
+     "hypotheses": [
+      "k a field of characteristic p",
+      "v in U_n(k[[T]]) with polynomial translation ratio"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/Decimation.lean: eventually_coefficientGap (182), eventually_splitsAt (212), SplitsAt.formal_tail (248), SplitsAt.split (279)"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "mathlib:Choose.choose_modEq_prod_range_choose",
+      "mathlib:PowerSeries.trunc",
+      "mathlib:PowerSeries.expand"
+     ],
+     "api": [
+      {
+       "name": "decimation",
+       "role": "construction",
+       "statement": "dec_t(v) has entries sum_a v_(ij, p^t a) T^a"
+      }
+     ],
+     "tests": [
+      {
+       "name": "decimates to 1",
+       "kind": "computation",
+       "statement": "p odd, v = e01(T^2): dec_t(v) = 1, H = v for large t"
+      },
+      {
+       "name": "formal homomorphism",
+       "kind": "computation",
+       "statement": "v = e01(T + T^p), t = 1: dec_1(v) = e01(T), v = e01(T^p) e01(T)"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "exists_jet_factorization",
+     "statement": "For every m there are an additive substitution A with twist e <= J(p, n, k, m) and deg c_A <= p^e, a formal additive homomorphism E with T^(m+1) | E_ij (i < j), and H of weighted degree <= p^e with alpha_A(v) = E^(p^e) H.",
+     "hypotheses": [
+      "k a field of characteristic p with a finite p-basis",
+      "v a formal additive homomorphism"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/JetCancellation.lean: exists_jet_factorization (line 327)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:7.1",
+      "target:7.2",
+      "roadmap:DerivedDeRhamCohomology §0.23",
+      "tauceti:TauCeti.IsPBasis",
+      "mathlib:Choose.choose_modEq_prod_range_choose"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "twist needed",
+       "kind": "computation",
+       "statement": "k = F_p, v = e01(T^p): m = 1 with A = id, E = v, H = 1; m = p needs A = (1, X), E = 1, H = v, twist 1 <= 4p"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "exists_stabilizer_factor",
+     "statement": "There are B and e with e(0) = 1, e.(C o w) = C o w and v^-1 e(y_(A.B)) over P_(A.B); if A is the identity, v formal additive and v^-1.(C o w) of degree <= d, then deg c_B <= Lambda(p, U, k, d).",
+     "hypotheses": [
+      "k of characteristic p with a finite p-basis",
+      "U a frame action on iota-tuples, iota finite",
+      "w in k^iota",
+      "A an additive substitution",
+      "alpha_A(v) has polynomial translation ratio",
+      "v^-1.(C o w) over P_A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/PolynomialFactors.lean: exists_stabilizer_factor (line 317)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:7.1",
+      "target:7.2",
+      "target:7.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial frame",
+       "kind": "degenerate",
+       "statement": "v = 1, A = id: B = id, e = 1"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "exists_substitution_of_additive_relation",
+     "statement": "(a) If P z^(p^m) is a polynomial for a nonzero polynomial P, z is a polynomial. (b) If k has a finite p-basis and sum_j P_j z^(p^j) is a polynomial (P_j polynomials, not all zero), then z lies in P_A for some additive substitution A.",
+     "hypotheses": [
+      "k a field of characteristic p",
+      "z in k[[T]] with z(T + S) - z(T) polynomial in T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/PolynomialFactors.lean: isPolynomial_of_mul_pow (392), exists_substitution_of_additive_relation (499)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:7.1",
+      "target:7.2",
+      "target:7.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "smallest case",
+       "kind": "computation",
+       "statement": "z = sum (-1)^i T^(p^i): z + z^p = T and z in P_A for A = (0, X + X^p)"
+      },
+      {
+       "name": "translation hypothesis",
+       "kind": "non-example",
+       "statement": "z = sum T^m: (1 - T) z = 1, z not a polynomial"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Additive relations and the factorisation of a transported frame",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "polynomial_reduction",
+     "statement": "Every z in the subring generated by X, R and y with all coefficients in B has almost all coefficients in I.",
+     "hypotheses": [
+      "R an integral domain of characteristic p",
+      "B <= R with common denominators",
+      "I an ideal of B",
+      "y in R[[X]] with coefficients in B, almost all in I, in the subring generated by X, B and y^p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RT/PowerSeries/PolynomialReduction.lean (lines 29-33, 65, 129, 179-207)"
+     },
+     "prerequisites": [
+      "mathlib:PowerSeries",
+      "mathlib:Ideal.exists_pow_inf_eq_pow_smul",
+      "mathlib:IsNoetherianRing",
+      "mathlib:Algebra.FiniteType"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "recursion",
+       "kind": "computation",
+       "statement": "B = F_p[c], I = (c), y = cX + y^p: all coefficients in I; z = 1 + y"
+      },
+      {
+       "name": "hypothesis needed",
+       "kind": "non-example",
+       "statement": "y' = X + y'^p has coefficients 1 not in I"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "approximate_additive_relation",
+     "statement": "(a) B(K) embeds isometrically in a complete field M with an orthonormal p-basis (T, C(b)) and tau(b) of distortion 1. (b) If j(z) is within 1 of an element algebraic over the field generated by images of polynomials, z satisfies an approximate additive relation.",
+     "hypotheses": [
+      "K ultrametric of characteristic p",
+      "tau : K -> B(K) contractive",
+      "A integral additive substitution",
+      "(a) b orthonormal p-basis, tau a motion",
+      "(b) K with all radii, j isometric"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NA/BoundedSeries/FractionField.lean; AR/AdditiveRelations.lean"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.2"
+     ],
+     "api": [
+      {
+       "name": "approximate additive relation",
+       "role": "definition",
+       "statement": "polynomials P_j, ||P_j|| <= 1, one of norm 1, with ||sum P_j z^(p^j)|| <= 1"
+      },
+      {
+       "name": "sparse rescalings",
+       "role": "definition",
+       "statement": "red alpha_A(az - d) has polynomial translation difference for a fixed by tau with ||a|| < 1 and d in P_A with ||az - d|| <= 1"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "z = C(a), ||a|| > 1: P_0 = -1, P_1 = C(a^(1-p)) gives 0"
+      },
+      {
+       "name": "polynomials",
+       "kind": "degenerate",
+       "statement": "polynomials have sparse rescalings for the identity"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "exists_polynomial_approximation",
+     "statement": "If z satisfies an approximate additive relation and has sparse rescalings for (B, tau) for every integral B with P_A <= P_B, then some integral B with P_A <= P_B and d in P_B have ||z - d|| <= 1.",
+     "hypotheses": [
+      "K ultrametric of characteristic p with all radii and an orthonormal p-basis",
+      "every r > 0 is ||c|| with tau(c) = C(c)",
+      "A integral"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/AdditiveRelations.lean (lines 296-443, 528-625; :578)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:7.5",
+      "target:8.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "already approximable",
+       "kind": "degenerate",
+       "statement": "z in P_A: B = A, d = z"
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "exists_frame_factorization",
+     "statement": "There are an integral additive substitution A and f in U_n(B(D)) with constant term g and entries in P_A, ||tau(g)/f|| <= 1, and alpha_Abar(red(tau(g)/f)) of polynomial translation ratio.",
+     "hypotheses": [
+      "D ultrametric of characteristic p, spherically complete, all radii, infinite residue field",
+      "x finite orthonormal p-basis of D",
+      "tau a motion of D in D with trivial reduction, scales fixed by tau",
+      "X finite p-spanning, translated by tau-fixed constants",
+      "l in D^iota with tau(l_i) polynomial",
+      "g.l of wound reduction"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FrameFactorization.lean: exists_frame_factorization (line 424)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:5.4",
+      "target:6.1",
+      "target:6.2",
+      "target:7.1",
+      "target:8.1",
+      "target:8.2",
+      "target:8.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant motion",
+       "kind": "degenerate",
+       "statement": "tau = C: A = id, f = C(g) satisfies the conclusion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "The Newton step",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "ImprovesFiltration.dist_lt_one_and_mem",
+     "statement": "dist(beta, iota_*) < 1, beta(P) <= Q, Y_j in Q and ||Y_j - C(Y_j(0))|| < 1.",
+     "hypotheses": [
+      "L of characteristic p",
+      "iota : D -> L contractive",
+      "beta(T) = T, beta(C(x)) of constant term iota(x), beta preserving scales",
+      "P, Q Tate subrings at p with iota_*(P) <= Q",
+      "dist(beta, iota_*) <= dist(beta o C, C o iota)",
+      "Y integral, (beta, Y) improving along P at r in (0, 1)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NA/BoundedSeries/Filtration.lean: FiltrationStep, IsTateSubring, PreservesScales, ImprovesFiltration.dist_lt_one_and_mem (line 428)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1"
+     ],
+     "api": [
+      {
+       "name": "step",
+       "role": "definition",
+       "statement": "S <= T in the unit ball, integral constants in S, products of constant-term-zero elements of T in S"
+      },
+      {
+       "name": "Tate subring at p",
+       "role": "definition",
+       "statement": "closed, constants and T, integral part generated topologically by T, integral constants and p-th powers"
+      },
+      {
+       "name": "preserves scales",
+       "role": "definition",
+       "statement": "every r > 0 is ||d|| with beta(C(d)) constant"
+      },
+      {
+       "name": "improves along P at r",
+       "role": "definition",
+       "statement": "improvement through every step compatible with beta(e), e in P, ||e|| <= r"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Tate rings",
+       "kind": "compatibility",
+       "statement": "T_A is a Tate subring at p; T_id is the Tate series"
+      },
+      {
+       "name": "coefficient map",
+       "kind": "degenerate",
+       "statement": "beta = iota_*: distance 0"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "FormalSquare",
+     "statement": "A formal square of (Pi, tau, v) exists (one with c_0 = 0); for a formal square, data w' with beta(w') satisfying the Plucker equations at Y' and C(w) - w' over P of norm <= r give improvement along P at r.",
+     "hypotheses": [
+      "Z of characteristic p",
+      "Pi Cartier data of (X; D) with vectors Y, axis a, data w",
+      "L = completed field",
+      "tau a motion of D in D",
+      "v in U_m(B(D)), v(0) = 1, ||v|| <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/Newton.lean: FormalSquare (line 288), lines 232-267, 347-449"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.5",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.3",
+      "mathlib:Matrix.cramer"
+     ],
+     "api": [
+      {
+       "name": "formal square",
+       "role": "definition",
+       "statement": "beta : B(D) -> B(L), chi motion of L with beta o tau = chi on D, integral Y' with Y'(0) = Y, beta(v) Y' = chi(Y), axis as beta-combinations of Y'"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant motion",
+       "kind": "degenerate",
+       "statement": "tau = C, v = 1: beta = iota_*, chi = C, Y' = C(Y)"
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "FormalSquare.dist_lt_one_and_mem",
+     "statement": "If dist(beta, iota_*) < 1, beta(P) <= Q, dist(chi, C) < 1, chi(L) <= Q and the extension of chi preserves scales, then dist(tau, C) < 1 and tau(D) <= P.",
+     "hypotheses": [
+      "a formal square",
+      "P over D, Q over L Tate subrings at p with x in P whenever iota_*(x) in Q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/Newton.lean; NA/BoundedSeries/Extension.lean (lines 34-44, 69, 160-181)"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant motion",
+       "kind": "degenerate",
+       "statement": "tau = C: dist 0, constants in P"
+      },
+      {
+       "name": "T fixed",
+       "kind": "non-example",
+       "statement": "identity and T -> T + T^2 agree on constants, not at T"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Moving ratios and the frame ratio criterion",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "reducedRatio_eq_one_of_fixesReduction",
+     "statement": "A moving ratio that fixes the reduction and is reparametrised has red(v) = 1, dist(tau, C) < 1 and tau(D) <= T_A.",
+     "hypotheses": [
+      "Z complete algebraically closed ultrametric of characteristic p",
+      "a defect field, a complete coordinate basis (X; D), Cartier data Pi"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FrameRatioCriterion.lean: Motion (line 50), FixesReduction (109), HasReparametrizedReduction (333), reducedRatio_eq_one_of_fixesReduction (393)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:9.1",
+      "target:9.2",
+      "target:9.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.3"
+     ],
+     "api": [
+      {
+       "name": "moving ratio",
+       "role": "definition",
+       "statement": "(A, tau, v): A integral, tau a motion with trivial reduction and Tate on X, v(0) = 1, ||v|| <= 1, v^-1 tau(g) over T_A"
+      },
+      {
+       "name": "fixes the reduction",
+       "role": "definition",
+       "statement": "red(v).(C o wbar) = C o wbar"
+      },
+      {
+       "name": "reparametrised",
+       "role": "definition",
+       "statement": "every entry of red(v) is f(y_Abar)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial moving ratio",
+       "kind": "degenerate",
+       "statement": "(id, C, 1): red(1) = 1, dist 0, C(D) <= T_A"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "changeRatio",
+     "statement": "dist(tau, C) < 1, tau(D) <= T_A' and every entry of red(v) lies in P_Abar'.",
+     "hypotheses": [
+      "(A, tau, v) a moving ratio",
+      "A' integral with T_A <= T_A'",
+      "e(0) = 1, e.(C o wbar) = C o wbar, red(v)^-1 e(y_Abar') over P_Abar'"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FrameRatioCriterion.lean: changeRatio (line 405); UT/CoefficientReduction.lean (line 61)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:10.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §1.3",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no change",
+       "kind": "degenerate",
+       "statement": "A' = A, e = 1 reduces to 10.1"
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "CartierFrame.woundReduction",
+     "statement": "The data w of Cartier data of a complete coordinate basis have wound reduction for the Plucker frame action.",
+     "hypotheses": [
+      "Z complete algebraically closed ultrametric of characteristic p",
+      "a defect field of p-degree n in Z",
+      "(X; D) a complete coordinate basis",
+      "Pi Cartier data of (X; D)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FrameRatioCriterion.lean: CartierFrame.woundReduction (line 461); UT/CoefficientReduction.lean (line 92)"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §2.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §5.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "p-degree 0",
+       "kind": "degenerate",
+       "statement": "no defect field of p-degree 0: the statement has content for n >= 1"
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "kind": "theorem",
+     "name": "CartierFrame.dist_lt_one_and_exists_tate_substitution",
+     "statement": "(a) Every entry of w' lies in P_Abar. (b) If alpha_Abar(v) has polynomial translation ratio, dist(tau, C) < 1 and some integral B has tau(D) <= T_B and v over P_Bbar. (c) If moreover A is the identity, v formal additive and w' of degree <= d, then deg c_B <= Lambda(p, U, kappa_D, d).",
+     "hypotheses": [
+      "Z, the defect field, (X; D), Pi as in 10.3, basis change g",
+      "tau a motion with trivial reduction, Tate on X",
+      "A integral",
+      "f with f(0) = g, entries in T_A, ||tau(g)/f|| <= 1",
+      "v = red(tau(g)/f), w' = v^-1.(C o wbar)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AR/FrameRatioCriterion.lean: CartierFrame.dist_lt_one_and_exists_tate_substitution (line 494); AR/Decimation.lean (lines 41-71)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:7.1",
+      "target:7.4",
+      "target:10.1",
+      "target:10.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.2",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §3.4",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §7.1",
+      "roadmap:ResolutionInPositiveCharacteristicPartIV §8.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant motion",
+       "kind": "degenerate",
+       "statement": "tau = C, A = id, f = C(g): v = 1, B = id, deg c_B = 1 <= Lambda"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§3.1",
+    "§3.2",
+    "§3.4",
+    "§3.5",
+    "§5.1",
+    "§5.2",
+    "§5.4",
+    "§5.5",
+    "§5.6",
+    "§7.1",
+    "§7.3",
+    "§8.1",
+    "§8.3"
+   ],
+   "what": "frames, their norm and reduction; bounded series and motions; distortion, orthonormal p-bases and perturbation along a p-basis; frame actions, wound reduction, the norm gap and integral ratios; defect fields, coordinate bases and the strict bound; Plucker data and Cartier data"
+  },
+  {
+   "roadmap": "MetricUltraproductsOfNormedRings",
+   "sections": [
+    "§1.5",
+    "§2.4",
+    "§2.5",
+    "§3.1",
+    "§3.4",
+    "§5.5"
+   ],
+   "what": "ultraproducts of normed fields along the hyperfilter"
+  },
+  {
+   "roadmap": "TropicalAndBerkovichArithmetic",
+   "sections": [
+    "§0.1",
+    "§0.7",
+    "§0.8",
+    "§0.11",
+    "§0.13",
+    "§0.14",
+    "§0.15",
+    "§0.15a",
+    "§0.16",
+    "§0.25",
+    "§0.33 (added)"
+   ],
+   "what": "Berkovich spectra, spectral points, residue fields, amalgamation, pushouts, idempotents of clopen sets"
+  },
+  {
+   "roadmap": "AdicSpacesPartII",
+   "sections": [
+    "§R0.5",
+    "§R0.18",
+    "§R0.24 (added)"
+   ],
+   "what": "the product seminorm and its cross norm"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.35 (added)"
+   ],
+   "what": "idempotents of tensor products over a field"
+  },
+  {
+   "roadmap": "ProfiniteCohomologyPartII",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.7 (added)"
+   ],
+   "what": "superdiagonal quotients of the unitriangular group"
+  },
+  {
+   "roadmap": "DefectOfValuedFields",
+   "sections": [
+    "§2.3",
+    "§4.1",
+    "§4.2 (added)"
+   ],
+   "what": "henselianity, completions and Krasner's lemma"
+  },
+  {
+   "roadmap": "PadicDifferentialEquationsAndRigidCohomology",
+   "sections": [
+    "§RD.0.33"
+   ],
+   "what": "completed algebraic closures are algebraically closed"
+  },
+  {
+   "roadmap": "RestrictedPowerSeries",
+   "sections": [
+    "§0.1",
+    "§1.1"
+   ],
+   "what": "restricted series in several variables and Gauss points"
+  },
+  {
+   "roadmap": "AdditivePolynomialsAndWoundUnipotentGroups",
+   "sections": [
+    "§1.1",
+    "§1.5",
+    "§1.6"
+   ],
+   "what": "separable additive polynomials; Russell's ring (comparison)"
+  },
+  {
+   "roadmap": "ClassicalArithmeticCompletion",
+   "sections": [
+    "§2.10"
+   ],
+   "what": "Cartier operators on Laurent series (comparison)"
+  },
+  {
+   "roadmap": "PadicFunctionalAnalysis",
+   "sections": [
+    "§1.3",
+    "§2.2",
+    "§2.4"
+   ],
+   "what": "orthogonal bases and countable type"
+  },
+  {
+   "roadmap": "DerivedDeRhamCohomology",
+   "sections": [
+    "§0.23"
+   ],
+   "what": "p-bases of fields"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartVII",
+   "what": "4.3, 5.4, 8.4, 10.3 and 10.4 in the routes of the named statements of ResolutionInPositiveCharacteristicPartIV, and the degree bound of 7.1"
+  },
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartIV",
+   "what": "names this roadmap in prose as the home of the frame statements of its routes"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "pcii-superdiagonal-quotients",
+   "title": "Superdiagonal quotients over a multiplicatively closed subgroup",
+   "neededBy": [
+    "1.1"
+   ],
+   "needs": "ProfiniteCohomologyPartII treats the adjacent and superdiagonal quotients of the unitriangular group only for the zero subgroup (entries vanishing), not for frames with entries in a multiplicatively closed additive subgroup.",
+   "supplier": "ProfiniteCohomologyPartII",
+   "section": "Layer 1: unitriangular quotients and Dwyer's criteria",
+   "detail": "Planned as §1.7 at the end of Layer 1, whose last section is §1.6. **Addition: §1.7, superdiagonal quotients over a multiplicatively closed subgroup.** A new section\n  at the end of Layer 1, after §1.6. Let `R` be a commutative ring, `S ⊆ R` an additive subgroup\n  with `S·S ⊆ S` (a subring, an ideal, or `0`), `n ≥ 1` and `1 ≤ d ≤ n`. Prove:\n\n  - (a) The frames `g ∈ U_(n+1)(R)` with `g_ij ∈ S` whenever `0 < j − i < d` form a subgroup\n    `G_d(S)`, and for `g, h ∈ G_d(S)` and `i < j` with `j − i ≤ d`, `(gh)_ij − g_ij − h_ij ∈ S`.\n  - (b) `g ↦ (g_(i,i+d) mod S)_(0≤i≤n−d)` is a surjective homomorphism `G_d(S) → (R/S)^(n+1−d)` with\n    kernel `G_(d+1)(S)`.\n\n  For `S = 0`, `G_d(0) = U^(d−1)` in the indexing of §1.2, (b) is a surjection `U^(d−1) → R^(n+1−d)`\n  with kernel `U^d`, and `d = 1` is §1.3.\n\n  Route: `(gh)_ij = g_ij + h_ij + Σ_(i<k<j) g_ik·h_kj`, and for `j − i ≤ d` both `k − i` and `j − k`\n  lie strictly between `0` and `d`, so the products lie in `S·S ⊆ S`. Inverses by induction on the\n  distance from `g·g⁻¹ = 1`; the elementary `e_(i,i+d)(r)` give surjectivity.\n\n  **Checks.**\n\n  - *Multiplicative closure is needed.* For the additive subgroup `S = ½ℤ` of `ℚ`, not closed under\n    multiplication, and `g = h = e₀₁(½)·e₁₂(½)` in `U_3(ℚ)`, `(gh)_02 − g_02 − h_02 = ¼ ∉ S`.\n  - *An ideal.* For `S = 2ℤ ⊆ ℤ` and `d = 2`, `g = h = e₀₁(2)·e₁₂(2)` has `g_02 = 4` and\n    `(gh)_02 = 4 + 4 + 2·2 = 12 ≡ 4 + 4` modulo `2`.\n\n  *Needs* of the added section: §§1.1 and 1.3; Tau Ceti `TauCeti.upperUnitriangularGroup`,\n  `TauCeti.UpperUnitriangularGroup.superdiagonalSubgroup`,\n  `TauCeti.UpperUnitriangularGroup.adjacentHom`. Used in 1.1. OAI26lib: UT/Superdiagonal.lean."
+  },
+  {
+   "slug": "asii-product-seminorm-any-field",
+   "title": "The product seminorm over an arbitrary nonarchimedean field",
+   "neededBy": [
+    "2.3",
+    "5.3"
+   ],
+   "needs": "AdicSpacesPartII §R0.18 proves the cross norm and separation of the product seminorm only over a complete nontrivially valued field and for complete spaces, without the projection lemma or the isometry of tensor products of isometric injections.",
+   "supplier": "AdicSpacesPartII",
+   "section": "Layer R0: morphisms and admissible affinoid products",
+   "detail": "Planned as §R0.24 at the end of Layer R0 (main ends at §R0.22; an open revision adds §R0.23). **Addition: §R0.24, the product seminorm over an arbitrary nonarchimedean field.** A new section\n  at the end of Layer R0, after §R0.22 and the §R0.23 that an open revision adds. Let `K` be a field\n  with a nonarchimedean absolute value, possibly trivial and not necessarily complete, and `V`, `W`\n  ultrametric seminormed `K`-spaces with `‖av‖ = |a|·‖v‖`. Prove, for the product seminorm `|·|_π` of\n  §R0.5 on `V ⊗_K W`:\n\n  - (a) *Projection lemma.* For a subspace `E ⊆ V` and finitely many `v_1, …, v_k ∈ V` there is a\n    `K`-linear projection `π` of `V` onto `E` with `‖π(v_i)‖ ≤ ‖v_i‖` for every `i`.\n  - (b) `|·|_π` is ultrametric and a cross norm: `|v ⊗ w|_π = ‖v‖·‖w‖`.\n  - (c) For isometric `K`-linear injections `f : V → V′` and `g : W → W′`, `f ⊗ g` is isometric for\n    the product seminorms.\n  - (d) If `K` is complete (trivially normed allowed) and `V`, `W` are normed, `|·|_π` is a norm on\n    `V ⊗_K W`.\n\n  Route: (a) induction on `k`. If some `v_i ∉ E`, take a linear form `λ` vanishing on `E` and not at\n  that `v_i`, and `j` minimising `‖v_i‖/|λ(v_i)|` among the `i` with `λ(v_i) ≠ 0`; the map\n  `u ↦ u − λ(u)λ(v_j)⁻¹v_j` fixes `E`, kills `v_j` and increases no `‖v_i‖`; compose with the\n  projection that induction gives for the other images. (b) For `v ≠ 0` and `v ⊗ w = Σ_i v_i ⊗ w_i`\n  with every `‖v_i‖·‖w_i‖ < r`, project onto `Kv` by (a): `π(v_i) = c_i v` with\n  `|c_i|·‖v‖ ≤ ‖v_i‖`, and `w = Σ_i c_i w_i`, so `‖v‖·‖w‖ < r`. (c) project the factors of a\n  decomposition of `(f ⊗ g)(z)` onto the images by (a). (d) By (c) reduce to finite-dimensional\n  subspaces; over a complete `K` they have `t`-orthogonal bases for every `t < 1` (Tau Ceti\n  `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`), and the coefficients of `z` in the product\n  basis are bounded by `t⁻²·|z|_π` after weighting.\n\n  **Checks.**\n\n  - *Completeness is needed in (d).* For `K = ℚ` with the `p`-adic absolute value and `V = W = ℚ_p`,\n    take `a ∈ ℚ_p ∖ ℚ`: `z = a ⊗ 1 − 1 ⊗ a ≠ 0`, as `1` and `a` are independent over `ℚ`, but\n    `z = (a − a_m) ⊗ 1 − 1 ⊗ (a − a_m)` for rationals `a_m → a` gives `|z|_π ≤ |a − a_m|_p → 0`.\n  - *A trivially normed field.* Over `𝔽_p` trivially normed, with `V = W = 𝔽_p` normed by `‖x‖ = 2`\n    for `x ≠ 0`, `|1 ⊗ 1|_π = 4 = ‖1‖·‖1‖`.\n\n  *Needs* of the added section: §R0.5; Tau Ceti `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`;\n  Mathlib `TensorProduct`, `Module.Dual`. It extends §R0.18(a) and Tau Ceti's\n  `TauCeti.Huber.BanachModule.productSeminorm_tmul` and `productSeminorm_eq_zero_iff`, which ask for\n  a complete nontrivially normed `K`; TropicalAndBerkovichArithmetic §0.17a's separation over a\n  trivially valued base for a field-extension factor is a case of (d). Used in 2.3 and 5.3. OAI26lib:\n  NA/Tensor/Seminorm.lean, NA/NormedSpace/HahnBanach.lean, NA/Tensor/Rank.lean."
+  },
+  {
+   "slug": "tba-nonarchimedean-pushouts",
+   "title": "Nonarchimedean contractive pushouts",
+   "neededBy": [
+    "3.2",
+    "3.3",
+    "4.2",
+    "4.3"
+   ],
+   "needs": "TropicalAndBerkovichArithmetic §0.16 computes pushouts with the projective l1 norm in the archimedean category; the pushout among complete ultrametric rings, through the product seminorm, and its characterisation by an isometric dense map are not stated.",
+   "supplier": "TropicalAndBerkovichArithmetic",
+   "section": "Layer 0: Berkovich spectra and analytic comparison",
+   "detail": "Planned as §0.33 at the end of Layer 0, whose last section is §0.32. **Addition: §0.33, nonarchimedean contractive pushouts.** A new section at the end of Layer 0,\n  after §0.32. Let `f : A → B` and `g : A → C` be contractive ring maps of seminormed commutative\n  rings with `‖1‖ ≤ 1`, no completeness, separation or ultrametric inequality being asked. Prove:\n\n  - (a) The separated completion `P` of `B ⊗_A C` for the product seminorm (AdicSpacesPartII §R0.5),\n    with `b ↦ b ⊗ 1` and `c ↦ 1 ⊗ c`, is a pushout among complete ultrametric normed commutative\n    rings with `‖1‖ ≤ 1` and contractive ring maps: every pair of contractive `a : B → X`,\n    `b : C → X` with `af = bg` factors as `a = l∘i`, `b = l∘j` through exactly one contractive\n    `l : P → X`.\n  - (b) A cocone `(P′, i′, j′)` of contractive maps into a complete ultrametric normed commutative\n    ring is a pushout exactly when `b ⊗ c ↦ i′(b)j′(c)` is isometric for the product seminorm with\n    dense image.\n  - (c) `M(P)` is the spectrum of the ℓ¹ completed tensor product of §0.16, so the map from `M(P)`\n    to the fibre product of `M(B)` and `M(C)` over `M(A)` is surjective.\n\n  Route: (a) in an ultrametric `X`, `‖Σ_i a(b_i)b(c_i)‖ ≤ max_i ‖b_i‖·‖c_i‖`, so the induced map is\n  bounded by the product seminorm and extends to the separated completion; uniqueness by density.\n  (b) an isometry with dense image identifies `P′` with `P`. (c) A multiplicative seminorm bounded\n  by the ℓ¹ seminorm takes values at most `‖1‖ ≤ 1` on the integers, hence is ultrametric and\n  bounded by the product seminorm, which is itself at most the ℓ¹ seminorm.\n\n  **Checks.**\n\n  - For `A = B = C`, `B ⊗_A C = A` and `P` is the separated completion of `A`.\n  - *Density is needed in (b).* For `A = B = C = K` a complete field, the diagonal `K → K × K` (max\n    norm) is isometric but not dense, and `K × K` is not a pushout: its two projections agree after\n    both coprojections and differ.\n\n  *Needs* of the added section: §§0.1, 0.16; AdicSpacesPartII §R0.5; Mathlib\n  `UniformSpace.Completion`, `TensorProduct`. Used in 3.2, 3.3, 4.2 and 4.3. OAI26lib:\n  NA/Tensor/Pushout.lean."
+  },
+  {
+   "slug": "ssf-idempotents-tensor-products",
+   "title": "Idempotents of tensor products over a field and geometric connectedness",
+   "neededBy": [
+    "2.2"
+   ],
+   "needs": "No roadmap on main states that every idempotent of S tensor_K T lies in S_s tensor_K T for arbitrary algebras over an arbitrary field, nor the resulting geometric connectedness when K is separably closed in S.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 0: schemes and morphisms",
+   "detail": "Planned as §0.35 at the end of Layer 0 (main ends at §0.31; open revisions add §§0.32-0.34). **Addition: §0.35, idempotents of tensor products over a field and geometric connectedness.** A new\n  section at the end of Layer 0, after §0.31 and the §§0.32–0.34 that open revisions add. For a field\n  `K` and commutative `K`-algebras `S` and `T`, let `S_s` be the set of elements of `S` separable over\n  `K` (algebraic with separable minimal polynomial). Prove:\n\n  - (a) `S_s` is a `K`-subalgebra of `S`.\n  - (b) Every idempotent of `S ⊗_K T` lies in `S_s ⊗_K T`.\n  - (c) If `S ≠ 0` and `S_s = K` (`K` is separably closed in `S`), the idempotents of `S ⊗_K T` are\n    the `1 ⊗ t`, `t` an idempotent of `T`, and `S` is geometrically connected over `K` (Stacks,\n    Definition 10.48.3): `S ⊗_K Ω` has no idempotent but `0` and `1` for every field `Ω ⊇ K`.\n\n  Route: (a) for separable `x` and `y`, `K[x, y]` is a quotient of the étale `K[x] ⊗_K K[y]`. (c)\n  First, for `L/K` finite Galois, the conjugates of an idempotent of `S ⊗_K L` generate a\n  Galois-stable `L`-subalgebra spanned by orthogonal idempotents, which descends to an étale\n  `K`-subalgebra of `S`, inside `S_s = K`: the idempotent is `0` or `1`. For `κ/K` finite, an\n  idempotent of `S ⊗_K κ` equals its `q`-th power for `q` a power of the characteristic exponent,\n  which lies in `S ⊗_K κ′`, `κ′` the separable closure of `K` in `κ`, inside some finite Galois `L`.\n  For a field `Ω ⊇ K`, an idempotent `e` of `S ⊗_K Ω` lies in `S ⊗_K R` for a finitely generated\n  `K`-algebra `R ⊆ Ω`, a domain; `Spec(S ⊗_K R) → Spec R` is open (Mathlib\n  `PrimeSpectrum.isOpenMap_comap_algebraMap_tensorProduct_of_field`), and were `e ≠ 0, 1` the images\n  of `D(e)` and `D(1 − e)`, nonempty and open in the irreducible `Spec R`, would share a closed point\n  `m` (`R` is Jacobson, Mathlib `IsJacobsonRing`), making `e` nontrivial in `S ⊗_K R/m` with `R/m`\n  finite over `K`. So `S` is geometrically connected; `Spec(S ⊗_K T) → Spec T` is open and onto with\n  connected fibres, so its clopen subsets are preimages, which gives the idempotents. (b) An\n  idempotent lies in `S′ ⊗_K T` for a finitely generated subalgebra `S′`, whose separable elements\n  form a finite product of finite separable field extensions `K_i` of `K`; `S′` is the product of\n  algebras `S′_i` with `K_i` separably closed in them, and `S′ ⊗_K T` is the product of the\n  `S′_i ⊗_(K_i) (K_i ⊗_K T)`, to which (c) applies.\n\n  **Checks.**\n\n  - *Separable closedness is needed in (c).* For `K = ℚ` and `S = T = ℚ(i)`,\n    `e = (1 ⊗ 1 − i ⊗ i)/2` satisfies `e² = (1 ⊗ 1 − 2 i ⊗ i + 1 ⊗ 1)/4 = e` and is not a `1 ⊗ t`;\n    it lies in `S_s ⊗ T`, `S_s = S`.\n  - *Nilpotents and inseparable elements are invisible.* For `S = K[x]/(x²)`, and for\n    `K = 𝔽_p(t)`, `S = K(t^(1/p))`, `S_s = K` and `S` is geometrically connected.\n  - *`S ≠ 0` is needed.* For `S = 0`, `S ⊗_K T = 0` has only the idempotent `0 = 1 ⊗ 0`, but\n    `Spec 0` is empty, which is not connected.\n\n  Comparisons: Stacks Lemmas 10.48.2 (geometric connectedness is tested on finite separable\n  extensions) and 10.48.6 (a geometrically connected algebra induces a bijection on idempotents);\n  GroupSchemesOverABase §4.7 (`π₀` of a scheme of finite type through its largest étale\n  subalgebra); Tau Ceti `IsIdempotentElem.exists_isIdempotentElem_eq_tmul_one` (`K` algebraically\n  closed). *Needs* of the added section: Mathlib\n  `PrimeSpectrum.isOpenMap_comap_algebraMap_tensorProduct_of_field`, `IsJacobsonRing`,\n  `Algebra.Etale`, `IsGalois`, `TensorProduct`, `IsIdempotentElem`. Used in 2.2 and, through it, in\n  3.3. OAI26lib: NA/Tensor/Idempotent.lean, in characteristic `p`."
+  },
+  {
+   "slug": "dvf-separably-closed-subfields",
+   "title": "Relatively separably closed subfields of henselian fields",
+   "neededBy": [
+    "5.4"
+   ],
+   "needs": "DefectOfValuedFields §4.1 shows that a henselian field is separably closed in its completion, but not that a subfield separably closed in a henselian field is henselian with a henselian, separably closed closure.",
+   "supplier": "DefectOfValuedFields",
+   "section": "Layer 4: completions of valued fields of arbitrary height",
+   "detail": "Planned as §4.2 at the end of Layer 4, whose only section is §4.1. **Addition: §4.2, relatively separably closed subfields of henselian fields.** A new section at the\n  end of Layer 4, after §4.1. Let `(M, W)` be a henselian valued field of any height (for instance\n  complete of height one) and `K ⊆ M` a subfield separably closed in `M`: every element of `M`\n  separable algebraic over `K` lies in `K` (for instance `K` relatively algebraically closed in `M`).\n  Prove: `K` and its closure `K̄` in `M` are henselian, and `K̄` is separably closed in `M`. With\n  `M = K̂` in height one this is the converse of the fourth bullet of §4.1: a field separably closed\n  in its henselian completion is henselian.\n\n  Route: a simple root in `M` of a monic polynomial over the valuation ring of `K` with a simple\n  residue root is separable over `K`, so lies in `K`: `K` is henselian. For a monic `f` over the\n  valuation ring of `K̄` with a simple residue root, the roots in `K` of monic polynomials over `K`\n  approaching `f` converge to the root of `f` in `M` (continuity of roots, §4.1), which thus lies in\n  `K̄`. For `x ∈ M` separable over `K̄` with minimal polynomial `f`, a monic `g` over `K` of the same\n  degree close to `f` is separable and has a root `β` close to `x`; Krasner's lemma over the\n  henselian `K̄` gives `x ∈ K̄(β)`, the degrees give `β ∈ K̄(x) ⊆ M`, so `β ∈ K` and `x ∈ K̄`.\n\n  **Checks.**\n\n  - For `M = ℚ_p` and `K = ℚ_p ∩ ℚ̄`, relatively algebraically closed, `K` is henselian and `K̄ = ℚ_p`.\n  - *The hypothesis is needed.* For `p` odd, `ℚ ⊆ ℚ_p` is not separably closed in `ℚ_p`:\n    `√(1 + p) ∈ ℚ_p ∖ ℚ`; and `ℚ` is not henselian.\n  - *Henselian, not complete.* `ℚ((t))` with the composite valuation of §4.1, Checks, is complete and\n    not henselian, so it is not an admissible `M`.\n\n  *Needs* of the added section: §4.1; LocalFieldsRamificationPartII §4.1; Mathlib\n  `HenselianLocalRing`. Used in 5.4. OAI26lib: RT/CompletedClosure.lean, for `K` relatively\n  algebraically closed in a field complete for a nontrivial real absolute value."
+  }
+ ]
+}
