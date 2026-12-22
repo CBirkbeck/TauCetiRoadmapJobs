@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~26",
+  "head": "c4fd0ee9729057bac2a0063cf92927db8a61585e",
+  "pr": 7803,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 22 changed lines since 7c6feff. The corrected route of 9.3 and its two counterexamples were recomputed: PGL2 at l = 4 has no weight on a wall; for E8 at l = 30 the only lower wall of theta + rho carries no dominant weight. The E8 replacement argument was checked on all 120 positive roots: omega_1-omega_3 lie on walls and omega_4-omega_7 have lower walls through 5omega_8-2omega_8 (+ rho); det(v*C) = Phi_60(v) at 20 points; the A7 minor is v^7[8]; Ext^1 = 1; d_theta(q) = -1; and the argument was checked over every field for the mixed-case sentence. Sawin's Theorem 2 and Lemmas 10-11 (gamma in the alcove) were read against the arXiv text, and the venue was verified through Crossref. Seeded sample: 9.3 is the only item that falls in the change. Fingerprint: 9.3 editorial, confirmed. Automatic checks: the full gate is OK (supplier-gap check included), the dependency check has 0 problems and the section check 0 findings; Suggested.lean (unchanged) elaborates with sorry warnings only. One small correction (C01), no format notes.",
+  "text": "ea2cd48ef142949b",
+  "supplier_gaps": "add"
+ }
+}
