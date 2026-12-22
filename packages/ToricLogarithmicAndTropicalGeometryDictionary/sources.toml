@@ -1,0 +1,22 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ToricLogarithmicAndTropicalGeometryDictionary"
+
+[[source]]
+id = "mihatsch-delta-forms-lubin-tate"
+authors = "Andreas Mihatsch"
+title = "δ-Forms on Lubin–Tate spaces"
+year = 2024
+venue = "Duke Math. J. 173, no. 14 (2024), 2809-2927"
+doi = "10.1215/00127094-2023-0069"
+arxiv = "2112.10018v4"
+locator_scheme = "section"
+locator = "§§2-4"
+url = "https://arxiv.org/abs/2112.10018v4"
+fetched_from = "https://arxiv.org/pdf/2112.10018v4"
+fetched_at = "2026-12-22T09:52:51Z"
+sha256 = "f2bf9a88d5dbc29aa908db6d2a3be3876b52e3032b2618cc6b879b16ddecf9ae"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4"
+resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/41468#issuecomment-7946048143"
