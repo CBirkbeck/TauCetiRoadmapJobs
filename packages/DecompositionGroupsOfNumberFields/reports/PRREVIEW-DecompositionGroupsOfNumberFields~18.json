@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~18",
+  "head": "c1768231b129f49ce4fce7ae3839837f6355fe05",
+  "pr": 6839,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 24 changed lines since 8062793: the previous C01 (uniqueness in existsUnique_le_stabilizer), C02 (description) and N01 (notation of the 4.2 Check) are repaired; the changed Lean statement compared with 3.2 and its elaborated type read; the 4.2 Check compared with Ishii's note (Thm. 1.3 and notation); Saidi-Tamagawa Lemma 1.8 read in arXiv v2 (journal page 163 and Hoshi-Nishio p. 8 not readable, asked as questions); dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with sorry the only warning; no change outside the pull request's own folders.",
+  "text": "7dedc593384106cf",
+  "supplier_gaps": "add"
+ }
+}
