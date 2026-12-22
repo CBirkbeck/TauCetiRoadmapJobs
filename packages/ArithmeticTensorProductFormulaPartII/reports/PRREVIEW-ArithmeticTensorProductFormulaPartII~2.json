@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartII~2",
+  "head": "b5ce270eae58054420adb8558ef0329d5af79ed7",
+  "pr": 7877,
+  "folder": "ArithmeticTensorProductFormulaPartII",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review at the unchanged head. Seeded sample (1.1, 1.5, 2.1, 3.2, 3.4, 4.1, 4.4, 4.6, 5.3, 6.1, 6.3, 6.5, 7.2, 8.2, 9.2) checked against OAI26RHE by printed page and OAI26lib at commit 25d68c0 by declaration; adversarial table with recomputed values for the sample and all 10 Lean theorems; 42 supplier citations resolved on main and at six open heads; supplier addition StandardDistributions 3.11 and 11.6 reviewed; filed text compared in 9 sections, no departure. Automatic checks all passed; dependency check (0 problems) and section check (0 findings) rerun; Suggested.lean elaborates with sorry as the only warning; #check of 44 declarations; one-tactic probe closes none. Scope in scope by maintainers' decision 1.",
+  "text": "839c8d0a5e6ad403",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b5ce270eae58054420adb8558ef0329d5af79ed7",
+   "head": "06f62f951e333d9cf2b4e6228f54d1dfc151f496",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "ArithmeticTensorProductFormulaPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
