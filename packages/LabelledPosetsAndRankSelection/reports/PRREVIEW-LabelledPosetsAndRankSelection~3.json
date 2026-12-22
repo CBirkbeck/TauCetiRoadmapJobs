@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LabelledPosetsAndRankSelection~3",
+  "head": "2b09c677be20b9e9f6478616e3f2adb4cec4a614",
+  "pr": 6060,
+  "folder": "LabelledPosetsAndRankSelection",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 14 changed lines since b831d87: previous R01 (injectivity added to two Lean theorems, antichain Check) and R02 (n = 0 route of 3.3) verified repaired by computation and a Lean probe; previous C01 carried; one new small correction (the chain at n = 0 is the empty chain). Suggested.lean elaborates with sorry warnings only; dependency check 0 problems; section check 0 findings; no supplier gap; five supplier citations of the changed sections resolved at the head; one form check on a backticked name set aside as a false positive.",
+  "text": "cc5b59e5400e9a63",
+  "supplier_gaps": "add"
+ }
+}
