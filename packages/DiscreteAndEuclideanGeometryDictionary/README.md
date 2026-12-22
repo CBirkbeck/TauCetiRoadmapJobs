@@ -25,11 +25,11 @@ papers. The deepest facts proved here are these.
 - *Hypocycloids.* For n ≥ 3 the map z ↦ z + z¹⁻ⁿ/(n − 1) is injective on |z| ≥ 1, the
   hypocycloid it makes of the unit circle is a Jordan curve, and the complement of the image of
   |z| > 1 is the filled hull of that curve.
-- *Ionic crystals.* For a lattice in ℝᵈ, a periodic charge distribution on it and an interaction
-  whose inner sums converge absolutely, the energy per site does not depend on the period used to
-  compute it. If a positive measure ν on [0, ∞) represents the interaction as a Laplace transform
-  on (0, ∞), as Bernstein's theorem gives for every completely monotone interaction, the energy is
-  the ν-mixture of the Gaussian energies.
+- *Ionic crystals.* For a lattice in ℝᵈ, a periodic charge distribution on it and an interaction,
+  the energy per site does not depend on the period used to compute it. If moreover the inner sums
+  converge absolutely and a positive measure ν on [0, ∞) represents the interaction as a Laplace
+  transform on (0, ∞), as Bernstein's theorem gives for every completely monotone interaction, the
+  energy is the ν-mixture of the Gaussian energies.
 
 The roadmap stands on Mathlib's Euclidean geometry, Riemann sphere, matroids and tempered
 distributions and on Tau Ceti's convex polyhedra, Jordan curves, point measures and completely
@@ -175,7 +175,8 @@ cyclically, that is a Mathlib `Polygon` in ℂ with n vertices. Its vertex set i
 c + r exp(iφ) under the rotations about c through multiples of 2π/n; for n = 2 it is the antipodal
 pair c ± r exp(iφ). For n ≥ 3 the polygon is the closed polygonal curve through the vertices in
 cyclic order (Mathlib `Polygon.boundary`) or its convex hull (GL26, abstract, p. 1, and §1, p. 2,
-where two concentric regular (d + 1)-gons, d ≥ 1, form a pinwheel).
+where the vertices of a regular (d + 1)-gon, d ≥ 1, and of a copy turned about its centre form a
+pinwheel).
 
 *Needs:* Mathlib `Polygon`, `Polygon.boundary`, `Complex.exp`, `IsPrimitiveRoot`,
 `Affine.Simplex.Equilateral`.
@@ -264,8 +265,8 @@ API, proved here:
   closed half-plane of the line.
 - *Boundary polygon.* Listing the vertices in their angular order about an interior point gives a
   vertex family v (Mathlib `Polygon P n`) whose edges are the sides. It is simple (Tau Ceti
-  `Polygon.IsSimple`), its boundary (`Polygon.boundary`) is the frontier of K. For P = ℂ, and for
-  another plane after an affine isometry of P onto ℂ, the simple polygon `TauCeti.SimplePolygon`
+  `Polygon.IsSimple`), and its boundary (`Polygon.boundary`) is the frontier of K. For P = ℂ, and
+  for another plane after an affine isometry of P onto ℂ, the simple polygon `TauCeti.SimplePolygon`
   it defines is a polygonal table of MathematicalBilliards §7.1 without holes, whose region is K.
 - *Agreement.* CombinatorialConvexPolytopes (Conventions and §2.4) treats a convex polygon as an
   `IsConvexPolytope` of face dimension two whose facets (`IsFacet`) are its sides; for a set in a
@@ -319,7 +320,7 @@ A convex polygon (1.6) is cyclic if its vertices are concyclic (Mathlib
 is both cyclic and tangential (1.7), and a bicentric quadrilateral is a bicentric convex 4-gon
 (KM26, Definition 1.3, p. 2).
 
-*Needs:* §§1.4, 1.6 and 1.7; Mathlib `EuclideanGeometry.Concyclic`,
+*Needs:* §§1.4–1.7; Mathlib `EuclideanGeometry.Concyclic`,
 `Affine.Simplex.circumsphere`.
 
 API, proved here:
@@ -426,10 +427,10 @@ and the astroid; the ellipse x²/4 + y²/3 = 1.
 reflections; 1.2 uses 1.1, and 1.3 uses 1.1 and 1.2. 1.4 uses Mathlib's polygons and complex
 exponentials. 1.5 uses orthonormal pairs and affine isometries, with Mathlib's axis-parallel
 rectangles in ℂ for comparison. 1.6 uses Tau Ceti's convex polyhedra, facets and simple polygons,
-and the polygonal tables of MathematicalBilliards §7.1. 1.7 uses 1.6, and 1.8 uses 1.4, 1.6 and 1.7,
-with Mathlib's spheres, tangency, inspheres and concyclic sets. 1.9 uses Tau Ceti's Jordan curves
-and filled hulls and the Jordan curve theorem of ConformalMapping §5.3. 1.10 uses
-EllipticIntegrals §8.1.
+and the polygonal tables of MathematicalBilliards §7.1. 1.7 uses 1.6, and 1.8 uses 1.4–1.7, the
+rectangles of 1.5 in a Check, with Mathlib's spheres, tangency, inspheres and concyclic sets. 1.9
+uses Tau Ceti's Jordan curves and filled hulls and the Jordan curve theorem of ConformalMapping
+§5.3. 1.10 uses EllipticIntegrals §8.1.
 
 ## Layer 2: Translational tilings and periodicity
 
@@ -514,12 +515,14 @@ API, proved here:
 ### 2.3 Aperiodic tile
 
 A finite subset F of an abelian group G, taken as a discrete group, is an aperiodic tile if
-A ⊕ F = G for some A ⊆ G (2.1(a)) and no A with A ⊕ F = G is periodic (2.2(a)). The periodic
-tiling conjecture takes F nonempty and G finitely generated (GT24, Conjecture 1.2, p. 2). A
-measurable Σ ⊆ ℝᵈ of positive finite measure is an aperiodic tile if Λ ⊕ Σ = ℝᵈ almost everywhere
-for some Λ (2.1(b)) and for no periodic point set Λ (2.2(d)). A finite set is a null set, so no set
-falls under both definitions. Aperiodicity is a property of the tile, not of one tiling, and the
-existence of aperiodic tiles in some groups is a theorem (GT24, §1.1, pp. 1–2).
+A ⊕ F = G for some A ⊆ G (2.1(a)) and no A with A ⊕ F = G is periodic (2.2(a); GT24, §1.1,
+p. 1). The periodic tiling conjecture takes F nonempty and G finitely generated (GT24,
+Conjecture 1.2, p. 2). A measurable Σ ⊆ ℝᵈ of positive finite measure is an aperiodic tile if
+Λ ⊕ Σ = ℝᵈ almost everywhere for some Λ (2.1(b)) and for no periodic point set Λ (2.2(d)). A
+finite set is a null set, so no set falls under both definitions. Aperiodicity is a property of the
+tile, not of one tiling. Aperiodic tiles exist: a finite nonempty one in ℤ² × G₀ for some finite
+abelian group G₀ and in ℤᵈ for d large, and a bounded measurable one of positive measure in ℝᵈ for
+d large (GT24, Theorem 1.4 and Corollaries 1.6 and 1.7, p. 3).
 
 *Needs:* §§2.1 and 2.2.
 
@@ -1450,7 +1453,9 @@ API, proved here:
 
 - *Period* (`ionicEnergy_mul_period`). `C_{p,L}(ε)` does not depend on the period used: for N ≥ 1
   and k ≥ 1, viewing ε as kN-periodic gives the same value, the inner sum being N-periodic in y,
-  and any set of representatives of L/NL can replace K_N.
+  and any set of representatives of L/NL can replace K_N. This needs no convergence of the inner
+  sums, each read as 0 when it does not converge absolutely (Mathlib `tsum`): the translation
+  x ↦ x + Nz maps {x ≠ y} onto {x ≠ y + Nz} and preserves every term.
 - *Symmetries.* `C_{p,L}(ε(· + z)) = C_{p,L}(ε)` for z ∈ L, and `C_{p,L}(−ε) = C_{p,L}(ε)`.
 - *Linearity.* C is linear in p on the absolutely summable interactions.
 - *Diagonal.* When p is defined and finite at 0, the energy of BFS26 (A.3), which sums over all
@@ -1519,7 +1524,7 @@ them supplies anything to it.
 | Hag26 | §2, p. 3 | 1.5 |
 | KM26 | Definition 1.3, p. 2 | 1.6–1.8 |
 | McM26 | the hypocycloid with n cusps | 1.9 |
-| GT24 | §1.1, pp. 1–2; Conjecture 1.2, p. 2 | 2.1–2.3 |
+| GT24 | §1.1, pp. 1–2; Conjecture 1.2, p. 2; Theorem 1.4 and Corollaries 1.6 and 1.7, p. 3 | 2.1–2.3 |
 | Gar25 | §1, p. 3; §2, pp. 5–10 | 2.1, 3.1–3.5 |
 | AKKV25 | Theorems 2.6 and 2.9 and Definition 2.8, pp. 6–8; Corollary 6.10, p. 27 | 2.2, 4.1–4.5 |
 | HKRS24 | §§1.1–1.2, p. 3; Proposition 2.1, p. 4; §3, p. 6 | 5.1–5.7 |
@@ -1610,7 +1615,7 @@ RulerAndCompassConstructions §2.2; 1.4 defines the regular polygon itself.
   `Filter.limsup`, `Filter.liminf`, `HasCompactSupport`, `closure`.
 - Analysis: `SchwartzMap`, `TemperedDistribution`,
   `MeasureTheory.Measure.toTemperedDistribution`, `Summable`, `tsum` (the energies of 7.2 are
-  `tsum`s, read under their absolute-convergence hypotheses), `MeasureTheory.integral`.
+  `tsum`s, which read a sum that does not converge absolutely as 0), `MeasureTheory.integral`.
 - Algebra and combinatorics: `Matrix.GeneralLinearGroup`, `Subgroup.closure`, `Matrix.mulVec`,
   `Matrix.map`, `Finset.gcd`, `ZMod`, `Relation.ReflTransGen`, `Set.ncard`, `SimpleGraph`,
   `SimpleGraph.edgeSet`, `SimpleGraph.fromEdgeSet`, `SimpleGraph.IsAcyclic`, `Sym2`,

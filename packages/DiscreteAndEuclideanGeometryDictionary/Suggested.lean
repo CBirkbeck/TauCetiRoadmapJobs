@@ -264,8 +264,8 @@ def IsPeriodicCharge {d : ℕ} (L : Submodule ℤ (EuclideanSpace ℝ (Fin d))) 
 /-- The energy per site
 `C_{p,L}(ε) = N^(-d) Σ_{y ∈ K_N} Σ_{x ∈ L, x ≠ y} ε(x) ε(y) p(‖x - y‖²)` of a charge distribution
 for the interaction `p` of the squared distance, computed with the period `N` (README 7.2). It is
-the energy when the inner sums converge absolutely, the hypothesis every statement about it
-carries. -/
+the energy when the inner sums converge absolutely; `tsum` reads an inner sum that does not as
+`0`. -/
 noncomputable def ionicEnergy {d : ℕ} (L : Submodule ℤ (EuclideanSpace ℝ (Fin d)))
     (b : Module.Basis (Fin d) ℤ L) (N : ℕ) (p : ℝ → ℝ) (ε : L → ℝ) : ℝ :=
   ((N : ℝ) ^ d)⁻¹ * ∑ y ∈ periodCell L b N,
@@ -273,12 +273,11 @@ noncomputable def ionicEnergy {d : ℕ} (L : Submodule ℤ (EuclideanSpace ℝ (
 
 /-- The energy per site does not depend on the period: an `N`-periodic distribution is
 `kN`-periodic, and computing its energy with the period `kN` gives the same value (README 7.2,
-*Period*). -/
+*Period*). No convergence is needed: the translation `x ↦ x + N • z` maps the inner sum at `y`
+term by term onto the one at `y + N • z`, and `tsum` is invariant under a bijection. -/
 theorem ionicEnergy_mul_period {d : ℕ} (L : Submodule ℤ (EuclideanSpace ℝ (Fin d)))
     [DiscreteTopology L] [IsZLattice ℝ L] (b : Module.Basis (Fin d) ℤ L) {N k : ℕ} (hN : 0 < N)
-    (hk : 0 < k) (p : ℝ → ℝ) {ε : L → ℝ} (hε : IsPeriodicCharge L N ε)
-    (hsum : ∀ y : L, Summable fun x : {x : L // x ≠ y} =>
-      |ε x * ε y * p (‖((x : L) : EuclideanSpace ℝ (Fin d)) - y‖ ^ 2)|) :
+    (hk : 0 < k) (p : ℝ → ℝ) {ε : L → ℝ} (hε : IsPeriodicCharge L N ε) :
     ionicEnergy L b (k * N) p ε = ionicEnergy L b N p ε := by
   sorry
 
