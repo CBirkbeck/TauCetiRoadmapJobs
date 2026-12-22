@@ -13,12 +13,12 @@ The headline theorems, for every reading φ:
 
 ArithmeticTensorPricesPartII supplies the objects of the argument in the dyadic reading and the dyadic inputs; PlanarPricesInPositiveCharacteristic supplies the reading modulo m, port maps, the seven classes, the inputs modulo m and the failure modulo m. PlanarMaps and LaplacianSpectraAndSpanningTrees are comparisons. The later parts of this roadmap write the routes of the classes and the inputs.
 
-Below, Layer 1 holds the readings, nearness, scales and the bit language; Layer 2 flows and the area identity on port maps; Layer 3 values in a reading, with sockets and decks; Layer 4 the classes and the four inputs as named statements; Layer 5 the diagonal and the failure of the patch rule.
+Below, Layer 1 holds the readings, nearness, scales and the bit language; Layer 2 flows, the area identity and cuts on port maps; Layer 3 values in a reading, with sockets and decks; Layer 4 the classes and the four inputs as named statements; Layer 5 the diagonal and the failure of the patch rule.
 
 ## Conventions
 
 - **Readings.** A reading φ is either dyadic or, for an integer m ≥ 2, modulo m (1.1). Exactly three definitions depend on it: the exponent weight ω_φ, the modulus μ_φ and expansion. Witness: ω_φ(−1) is 1/2 in the dyadic reading and 0 modulo 2, while μ_φ = 2 in both, so the reading modulo 2 is not the dyadic one.
-- **Inherited objects.** Scales, B(i) = 2^(iT), L = B(10⁶), N = 2^L, n = B(10^1000), D = N², processors, inputs and neighbours; derivability, two's complement digits, presentations and fast presentations; hosts, wirings and fast hosts; soups, validity, group sparsity, smallness and fastness of types A and B; maps with four darts at the ports 0, 1, 2, 3 of each vertex, an involution and its stubs, connectedness and the area identity ("disk") along a list of distinct stubs; the bounds of the patch rule; compressions: these are those of ArithmeticTensorPricesPartII §8.1. Local rules, their smallness at a width, partition functions at legs, patches and pieces (3.2), kits, configurations, costs and cost gates (3.3, 3.4) and slabs with their values (3.4) are taken on wider carriers than there: a local rule has integer weights, the bound |weight| ≤ 1 being part of smallness; kits and cost gates, and the decks of 3.3, are over any set Δ, which a compression takes finite; a slab carries such rules. Those of ArithmeticTensorPricesPartII §8.1 are the instances with weights in {−1, 0, 1} and finite Δ. Environments and tests, limited maps, partitions into connected blocks, arcs, sparseness up to k (written k-sparse), the crossing number (the cut size), cuts and amounts at grades are those of PlanarPricesInPositiveCharacteristic §2.2. Flows exposed on a list, with values in ℚ or ℚ², disks and open lifts are defined in 2.1 along every list of darts, a dart occurring more than once or not being a stub allowed; along a list of distinct stubs the flows with values in ℚ², the disks and the open lifts are those of ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.2. Panels with b terminals are defined in 2.1 for every b ∈ ℕ; for b ≥ 1 they are those of PlanarPricesInPositiveCharacteristic §2.2. Pieces for s legs with small rules are those of PlanarPricesInPositiveCharacteristic §2.3. The partner of a dart is its image under the involution.
+- **Inherited objects.** Scales, B(i) = 2^(iT), L = B(10⁶), N = 2^L, n = B(10^1000), D = N², processors, inputs and neighbours; derivability, two's complement digits, presentations and fast presentations; hosts, wirings and fast hosts; soups, validity, group sparsity, smallness and fastness of types A and B; maps with four darts at the ports 0, 1, 2, 3 of each vertex, an involution and its stubs, connectedness and the area identity ("disk") along a list of distinct stubs; the bounds of the patch rule; compressions: these are those of ArithmeticTensorPricesPartII §8.1. Local rules, their smallness at a width, partition functions at legs, patches and pieces (3.2), kits, configurations, costs and cost gates (3.3, 3.4) and slabs with their values (3.4) are taken on wider carriers than there: a local rule has integer weights, the bound |weight| ≤ 1 being part of smallness; kits and cost gates, and the decks of 3.3, are over any set Δ, which a compression takes finite; a slab carries such rules. Those of ArithmeticTensorPricesPartII §8.1 are the instances with weights in {−1, 0, 1} and finite Δ. Environments and tests, limited maps, partitions into connected blocks, arcs, sparseness up to k (written k-sparse), the crossing number (the cut size) and amounts at grades are those of PlanarPricesInPositiveCharacteristic §2.2. Cuts are defined in 2.3 for names and keys in any set, neither injective, and for all a, K ∈ ℕ; for distinct names and K ≥ 1 they are those of PlanarPricesInPositiveCharacteristic §2.2. Flows exposed on a list, with values in ℚ or ℚ², disks and open lifts are defined in 2.1 along every list of darts, a dart occurring more than once or not being a stub allowed; along a list of distinct stubs the flows with values in ℚ², the disks and the open lifts are those of ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.2. Panels with b terminals are defined in 2.1 for every b ∈ ℕ; for b ≥ 1 they are those of PlanarPricesInPositiveCharacteristic §2.2. Pieces for s legs with small rules are those of PlanarPricesInPositiveCharacteristic §2.3. The partner of a dart is its image under the involution.
 - **Notation.** [P] is 1 if P holds and 0 otherwise; #X is the number of elements of X; logarithms are to base 2; err(n) = 2^(−n) for n ∈ ℕ; peak = 10^1000 and gap = 10^900, so that gap/10 = 10^899; "for all large w" means for all w beyond some w₀ (Mathlib `Filter.atTop`). Vertex sets of maps are finite. A bit on a set Σ is a function Σ → {0, 1}.
 - **Areas.** For vectors p_1, …, p_r in ℚ², wedge(x, y) = x₁y₂ − x₂y₁ and area(p) = Σ_(i<j) wedge(p_i, p_j), which is twice the signed area of the closed polygon with these edge vectors when they sum to 0. Witness: the edge vectors (1, 0), (0, 1), (−1, 0), (0, −1) of the positively oriented unit square have area 2. ArithmeticTensorPricesPartII §8.1 speaks of signed areas; every area identity below is homogeneous, so the factor 2 changes nothing (as PlanarPricesInPositiveCharacteristic §2.2 notes).
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0. Module paths are under lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal (the folder D) or lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices (the folder FF). Its flavour is the reading, given as a parameter and selected by a class whose default instance is dyadic; its cash, modulus and Expands are ω_φ, μ_φ and expansion. The definitions of D that carry values or nearness take the flavour as a parameter; the scales, port maps, local rules and kits beneath them do not. So each statement below is one declaration there for both readings. The library is machine-written and unrefereed; it is read as text, cited by file and declaration at that commit, and nothing here rests on a step that is not written here or in a cited section.
@@ -140,7 +140,7 @@ Route detail: in full; a derivation from A at cost k is one from every A′ ⊇ 
 
 ## Layer 2: Port maps
 
-The maps of the argument are port maps: an involution of the darts V × {0, 1, 2, 3} of a finite set V, a dart it fixes being a stub. Their vocabulary is that of ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.2, except flows, disks and open lifts along an arbitrary list of darts, which 2.1 defines. A port map is connected when any two of its vertices are joined by a chain of vertices, each holding a dart whose partner lies at the next; so the empty map is connected (OAI26lib, D/Map.lean, Map.Preconn). For U ⊆ V the induced map on U keeps the partners lying in U and makes stubs of the darts whose partner leaves U; a map π : V → I is a partition into connected blocks when every fibre induces a connected map; for a finite set s of blocks, an arc is an ordered pair of distinct blocks of s such that some dart lies in the first and its partner in the second. This layer defines flows, disks and open lifts along any list of darts, proves the facts of the area identity used as degenerate cases below, and compares port maps with combinatorial maps and sparse partitions with minors.
+The maps of the argument are port maps: an involution of the darts V × {0, 1, 2, 3} of a finite set V, a dart it fixes being a stub. Their vocabulary is that of ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.2, except flows, disks and open lifts along an arbitrary list of darts, which 2.1 defines, and cuts for names that need not be distinct and for every block size, which 2.3 defines. A port map is connected when any two of its vertices are joined by a chain of vertices, each holding a dart whose partner lies at the next; so the empty map is connected (OAI26lib, D/Map.lean, Map.Preconn). For U ⊆ V the induced map on U keeps the partners lying in U and makes stubs of the darts whose partner leaves U; a map π : V → I is a partition into connected blocks when every fibre induces a connected map; for a finite set s of blocks, an arc is an ordered pair of distinct blocks of s such that some dart lies in the first and its partner in the second. This layer defines flows, disks and open lifts along any list of darts, proves the facts of the area identity used as degenerate cases below, compares port maps with combinatorial maps and sparse partitions with minors, and defines cuts.
 
 ### 2.1 Flows and the area identity
 
@@ -193,13 +193,38 @@ Route detail: in full.
 - *Two one-vertex maps.* With the ports 0, 1 paired and 2, 3 paired, α = (0 1)(2 3) and σ = (0 1 2 3) on the darts 0, …, 3 of the vertex: the faces of σα are {0, 2}, {1} and {3}, so V − E + F = 1 − 2 + 3 = 2, the planar figure eight of PlanarMaps §1.1. With 0, 2 paired and 1, 3 paired, α = (0 2)(1 3) and σα = (0 3 2 1) has one face: 1 − 2 + 1 = 0, a torus. The first is limited by 0 and the second is not limited by 1 (PlanarPricesInPositiveCharacteristic §2.2, Checks).
 - *Branch sets.* On the path u – v – w (the port 0 of u paired with the port 0 of v, the port 1 of v with the port 0 of w, every other dart a stub), the blocks {u, v} and {w} give two arcs and one edge of H; the blocks {u, w} and {v} are not a partition into connected blocks, since the map induced on {u, w} has no dart joining u to w.
 
+### 2.3 Cuts
+
+Let G be a port map on a finite set V, let ν and κ be maps from V to a set I, the *names* and the *keys* of the vertices, and let a, K ∈ ℕ. The blocks of κ are its fibres. Define: κ is a *cut of shrink a and block size K for ν* when
+
+- κ is a partition into connected blocks;
+- every block contains a vertex whose name is the key of the block: for every vertex v there is a vertex w with κ(w) = κ(v) and ν(w) = κ(v);
+- every block has at most K vertices;
+- for every k ∈ ℕ, if G is k-sparse then a·c(κ) ≤ #V + K·k, where the cut size c(κ) is the number of darts whose partner lies in another block.
+
+Neither ν nor κ is asked to be injective, and K = 0 is allowed. When the names are distinct and K ≥ 1, the cuts of shrink a and block size K for ν are exactly the cuts with shrink a and size K of PlanarPricesInPositiveCharacteristic §2.2, which asks for both conditions; the separator schemes of (CS) and (MS) in 4.1 give cuts for distinct names and K ≥ 1 only, where the two definitions agree. This definition belongs in PlanarPricesInPositiveCharacteristic, Layer 2, beside the cuts of its §2.2.
+
+Locator: OAI26lib, D/SeparatorSpec.lean (Cut, with Map.Sparse and Map.cross), on the partitions of D/Map.lean (Map.Part).
+
+*Needs:* ArithmeticTensorPricesPartII §8.1; PlanarPricesInPositiveCharacteristic §2.2.
+
+Route: for distinct names and K ≥ 1 the four conditions are, one by one, those of the cuts of PlanarPricesInPositiveCharacteristic §2.2: a connected partition by keys, a vertex of each part named by its key, at most K vertices in each part, and the bound for every k up to which the map is sparse, its crossing number being the cut size.
+
+Route detail: in full.
+
+**Checks.**
+
+- *Repeated names.* On two vertices u and v, the port 0 of u paired with the port 0 of v and every other dart a stub, take ν(u) = ν(v) = 0, κ(u) = κ(v) = 0, a = 1 and K = 2. The one nonempty block {u, v} is connected, contains u, whose name 0 is its key, and has 2 ≤ K vertices; no dart has its partner in another block, so the last condition reads 0 ≤ 2 + 2k. So κ is a cut for ν, with names that are not distinct, and PlanarPricesInPositiveCharacteristic §2.2 has no such cut.
+- *Block size 0.* On the empty map the empty function is a cut of every shrink a and of block size 0: no vertex or dart can fail a condition, and the last reads 0 ≤ 0 + 0·k. On a nonempty map there is no cut of block size 0, since the block of a vertex contains it.
+- *The leader lies in its own block.* On three vertices u, v and w, the port 0 of u paired with the port 0 of v and every other dart a stub, take the names ν(u), ν(v), ν(w) = 0, 1, 2 and K = 2. The keys 2, 2, 0 are not a cut, although every key is the name of some vertex: the block {u, v} of key 2 contains no vertex named 2. The keys 0, 0, 2 are a cut of every shrink a: the blocks {u, v} and {w} are connected, contain u, named 0, and w, named 2, have at most 2 vertices, and no dart crosses between them.
+
 ### Examples
 
-The vertex with four stubs in two orders of its ports, and as a panel with no terminal; flows along two paired darts and along a repeated dart; the figure eight and the one-vertex torus; the path on three vertices with two partitions.
+The vertex with four stubs in two orders of its ports, and as a panel with no terminal; flows along two paired darts and along a repeated dart; the figure eight and the one-vertex torus; the path on three vertices with two partitions; a cut of one block whose two vertices share a name; the empty cut of block size 0; keys naming a vertex of another block.
 
 ### Dependencies
 
-2.1 uses ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.2. 2.2 uses 2.1, PlanarMaps §§1.1 and 1.2, LaplacianSpectraAndSpanningTrees §11.3 and PlanarPricesInPositiveCharacteristic §2.2.
+2.1 uses ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.2. 2.2 uses 2.1, PlanarMaps §§1.1 and 1.2, LaplacianSpectraAndSpanningTrees §11.3 and PlanarPricesInPositiveCharacteristic §2.2. 2.3 uses ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.2.
 
 ## Layer 3: Values in a reading
 
@@ -350,7 +375,7 @@ This layer names the seven classes on maps and certificates and the four inputs 
 
 ### 4.1 The seven classes
 
-The seven classes are the statements (a)–(g) of PlanarPricesInPositiveCharacteristic §2.2, for the maps of ArithmeticTensorPricesPartII §8.1; none of them involves a reading.
+The seven classes are the statements (a)–(g) of PlanarPricesInPositiveCharacteristic §2.2, for the maps of ArithmeticTensorPricesPartII §8.1; none of them involves a reading. The separator schemes of (CS) and (MS) work on maps with distinct names and have block size K ≥ 1, so the cuts they give are the cuts of 2.3 for such names.
 
 - (OL) *Open lifts*, PlanarPricesInPositiveCharacteristic §2.2(a): every connected port map on a finite set has, for every set S of its stubs, an enumeration of S without repetition along which it lifts openly. Its route is written by Part II of this roadmap.
 - (SR) *Sparse minors*, PlanarPricesInPositiveCharacteristic §2.2(b): every port map on a finite set that is limited by k is k-sparse. Part II.
@@ -362,7 +387,7 @@ The seven classes are the statements (a)–(g) of PlanarPricesInPositiveCharacte
 
 Locator: OAI26lib, D/DiskSpec.lean (HasOpenLift, SparseGenus, PanelCert, HasPanelCert), D/SeparatorSpec.lean (Cut, SepScheme, HasSeparator, NameScheme, SumScheme, HasNames), D/SeparatorGraded.lean (budgets, grades, Numeric) and D/MesoSpec.lean (HasMeso); the library proves them in D/DiskRouting.lean, D/SeparatorTree.lean, D/DiskPanel.lean (taking (NS)), D/SeparatorConstruction.lean, D/SeparatorNumeric.lean and D/SeparatorMeso.lean (taking (GA)).
 
-*Needs:* PlanarPricesInPositiveCharacteristic §2.2; ArithmeticTensorPricesPartII §8.1.
+*Needs:* 2.3; PlanarPricesInPositiveCharacteristic §2.2; ArithmeticTensorPricesPartII §8.1.
 
 Route detail: named statements; their statements are those of the cited section.
 
@@ -429,7 +454,7 @@ The budget f(n) = B(10^24·32^n); the caps of types A and B; the classes taken b
 
 ### Dependencies
 
-4.1 uses PlanarPricesInPositiveCharacteristic §2.2 and ArithmeticTensorPricesPartII §8.1. 4.2 uses 1.2, 1.4, 3.1, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.4. 4.3 uses 3.2, 3.4, 4.1, 4.2, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §§2.2 and 2.4.
+4.1 uses 2.3, PlanarPricesInPositiveCharacteristic §2.2 and ArithmeticTensorPricesPartII §8.1. 4.2 uses 1.2, 1.4, 3.1, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.4. 4.3 uses 3.2, 3.4, 4.1, 4.2, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §§2.2 and 2.4.
 
 ## Layer 5: The failure of the patch rule
 
@@ -492,7 +517,7 @@ This roadmap owns:
 - nearness in every reading, its calculus and its comparison with the norm of Mathlib's circle group (1.2);
 - the existence of arbitrarily large scales (1.3), which ArithmeticTensorPricesPartII uses inside its route;
 - easy functions, emissions and the standard presentations, with their monotonicity (1.4);
-- flows with values in ℚ or ℚ² exposed on any list of darts, disks and open lifts along any list, and panels with any number of terminals, 0 included (2.1); the degenerate cases of the area identity and the comparisons of port maps with combinatorial maps and of sparse partitions with minors (Layer 2);
+- flows with values in ℚ or ℚ² exposed on any list of darts, disks and open lifts along any list, and panels with any number of terminals, 0 included (2.1); cuts for names and keys that need not be injective and for every block size, 0 included (2.3); the degenerate cases of the area identity and the comparisons of port maps with combinatorial maps and of sparse partitions with minors (Layer 2);
 - the values of soups and hosts in a reading and their regrouping by pins (3.1); local rules with integer weights, their partition functions, patches and pieces, and the patch rule in a reading (3.2); sockets, balance and realisation, kits over any set Δ, the heat, decks and their full kits (3.3); slabs with such rules, coefficients of cost gates, bundle values, compressions and the compression property in a reading (3.4); looms (3.5);
 - phase A, phase B and the host diagonal in a reading, with the pin form of the diagonal (4.2); the four inputs as named statements with the class hypotheses of the library's terms, and their relations with the suppliers (4.3);
 - the diagonal, the conditional failure and the failure of the patch rule in every reading (Layer 5).
@@ -500,7 +525,7 @@ This roadmap owns:
 Stated by other roadmaps and not restated here:
 
 - ArithmeticTensorPricesPartII §8.1: scales, derivability, presentations and their fastness, hosts, wirings, fast hosts, soups, validity, group sparsity, smallness and fastness of types A and B, maps, connectedness and the area identity along distinct stubs, local rules with weights in {−1, 0, 1} and their smallness, partition functions and patches, the bounds of the patch rule, kits over a finite Δ, configurations, cost gates, slabs and compressions, all in the dyadic reading (3.2–3.4 widen the carriers of the rules, kits and slabs); its inputs (a)–(e), among them (b), from the crossing rule with integer errors to the patch rule; the first step of its route; and its statement, the failure of the two-error crossing rule.
-- PlanarPricesInPositiveCharacteristic §2.1: the reading modulo m, whose five changes are the instances of 1.2, 3.1, 3.2 and 3.4, and its API, whose integrality of values and composition of nearness modulo m are the instances of 3.1(b) and 1.2(b)(i); §2.2: environments and tests, flows exposed on a list of distinct stubs and open lifts along such a list (the instances of 2.1), limited maps, partitions into connected blocks, arcs, k-sparseness, the crossing number, panels with b ≥ 1 terminals (and that a panel is limited by 0), cuts, amounts, and the seven classes; §2.3: pieces; §2.4: the inputs modulo m; §2.5: the failure of the patch rule modulo every m ≥ 2; Layer 3: exact resolutions of the crossing modulo m, which take the place of the crossing rule modulo m.
+- PlanarPricesInPositiveCharacteristic §2.1: the reading modulo m, whose five changes are the instances of 1.2, 3.1, 3.2 and 3.4, and its API, whose integrality of values and composition of nearness modulo m are the instances of 3.1(b) and 1.2(b)(i); §2.2: environments and tests, flows exposed on a list of distinct stubs and open lifts along such a list (the instances of 2.1), limited maps, partitions into connected blocks, arcs, k-sparseness, the crossing number, panels with b ≥ 1 terminals (and that a panel is limited by 0), cuts for distinct names and block size K ≥ 1 (the instances of 2.3), amounts, and the seven classes; §2.3: pieces; §2.4: the inputs modulo m; §2.5: the failure of the patch rule modulo every m ≥ 2; Layer 3: exact resolutions of the crossing modulo m, which take the place of the crossing rule modulo m.
 - PlanarMaps §§1.1–1.2 (combinatorial maps and their connectedness) and LaplacianSpectraAndSpanningTrees §11.3 (minors) are used for comparison only (2.2).
 - The routes of the classes and the inputs, the step from the crossing rule to the patch rule, the calculus of the bit language, grammars, and the regularity of looms are written by the later parts of this roadmap (Downstream consumers).
 
@@ -528,7 +553,7 @@ The manuscript OAI26 runs a different diagonal argument in its §16, "A diagonal
 
 ### From TauCetiRoadmap.PlanarPricesInPositiveCharacteristic
 
-- §2.1: the five changes (i)–(v) of the reading modulo m, which 1.2, 3.1, 3.2 and 3.4 reproduce as instances, and its API, of which 3.1(b) and 1.2(b)(i) are the instances; §2.2: the vocabulary of port maps (Layer 2, 3.5), its flows and open lifts along distinct stubs being the instances of 2.1, its panels with b ≥ 1 terminals (2.1) and the classes (a)–(g) (4.1); §2.3: pieces with small rules (3.2); §2.4: the inputs (a_m), (c_m), (d_m) and (e_m) (4.2, 4.3); §2.5: the failure of the patch rule modulo every m ≥ 2 (5.2).
+- §2.1: the five changes (i)–(v) of the reading modulo m, which 1.2, 3.1, 3.2 and 3.4 reproduce as instances, and its API, of which 3.1(b) and 1.2(b)(i) are the instances; §2.2: the vocabulary of port maps (Layer 2, 3.5), its flows and open lifts along distinct stubs being the instances of 2.1, its panels with b ≥ 1 terminals (2.1), its cuts, which are those of 2.3 for distinct names and K ≥ 1 (2.3, 4.1), and the classes (a)–(g) (4.1); §2.3: pieces with small rules (3.2); §2.4: the inputs (a_m), (c_m), (d_m) and (e_m) (4.2, 4.3); §2.5: the failure of the patch rule modulo every m ≥ 2 (5.2).
 
 ### From TauCetiRoadmap.PlanarMaps
 
