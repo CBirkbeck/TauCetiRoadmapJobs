@@ -1354,14 +1354,30 @@ Mathlib's objects. This layer defines those packages, shows that they are determ
 
 ### 10.1 Line packages and étale packages
 
+As in OAI26CC (TateDivisorsSurface.lean), lines are given by Zariski transition units, with one chart for
+each point. An *atlas* on a scheme `X`
+chooses, for every point `i` of `X`, an open `U_i` containing `i` and, for every two points `i, j`, a unit
+`g_ij` of `O_X(U_i ∩ U_j)`, read as the frame on `U_j` divided by the frame on `U_i`. A *line* is an atlas
+with `g_ij·g_jk = g_ik` in the stalk at every point of `U_i ∩ U_j ∩ U_k`. An atlas is a *coboundary* if
+there are units `u_i` of `O_X(U_i)` with `g_ij = u_j/u_i` in the stalk at every point of `U_i ∩ U_j`. The
+*ratio* of two lines `L` and `M` on `X` is the atlas with charts `U_i^L ∩ U_i^M` and units the restriction
+of `g^L_ij` divided by the restriction of `g^M_ij`. For `f : X → Y` and a line `L` on `Y`, the *inverse
+image* `f^*L` is the atlas on `X` whose chart at `i` is `f⁻¹(U_(f(i)))` and whose units are the pullbacks
+along `f` of the `g_(f(i)f(j))`. A morphism `f : X → Y` is *projective* if, for some finite set `I` and
+some morphism `g : X → Proj ℤ[x_i : i ∈ I]` (graded by degree), the morphism
+`(f, g) : X → Y × Proj ℤ[x_i : i ∈ I]` (product over `Spec ℤ`) is a closed immersion. For `Y = Spec k`, `k`
+a field, the target is `Proj k[x_i : i ∈ I]`, the projective space over `k` in the variables `x_i` (the
+empty scheme when `I` is empty), so this says that `X` is a closed subscheme of a projective space over
+`k`: the projectivity over `k` of the Conventions.
+
 Sheaves are sheaves of abelian groups on Mathlib's small étale site of a scheme in universe `0`, with
 values one universe up, and `Hⁱ` is Mathlib's `CategoryTheory.Sheaf.H`. Define, after OAI26CC
 (TateDivisorsSurface.lean, the definitions before `Comparator.tate_divisors_surface`):
 
 - a *Picard package*: an abelian group `Pic_P X` for every scheme `X`, additive pullbacks, and a class map
-  from lines (atlases of units satisfying the cocycle condition) onto `Pic_P X`, such that two lines have
-  the same class iff their ratio is a coboundary, some line with atlas the ratio of `L` and `M` has class
-  `cl L − cl M`, and some line with the pulled-back atlas has the pulled-back class;
+  `cl` from the lines on `X` (above) onto `Pic_P X`, such that two lines have the same class iff their
+  ratio is a coboundary, some line with atlas the ratio of `L` and `M` has class `cl L − cl M`, and, for
+  `f : X → Y` and a line `L` on `Y`, some line with atlas `f^*L` has class the pullback of `cl L` along `f`;
 - an *inverse-image package* for `f : X → Y`: an additive exact left adjoint of the push-forward, with
   generator-preserving isomorphisms on constant sheaves; it induces pullback on `Hⁱ`;
 - an *adic package* of degree `i` at `ℓ`: sheaves `F_n(X)` with transition maps `F_(n+1)(X) → F_n(X)`;
@@ -1381,19 +1397,29 @@ values one universe up, and `Hⁱ` is Mathlib's `CategoryTheory.Sheaf.H`. Define
   the coefficient maps are pullback of units: a section of `F_n(Y)` over `U`, carried to `X` by the
   coefficient map and included in `𝔾_m(X)`, is its unit pulled back along `U ×_Y X → U`; an additive
   bijection `Pic_P X ≅ H¹(X, 𝔾_m(X))` sending the class of a line with units `g_ij` to the class of an
-  extension `0 → 𝔾_m(X) → E → ℤ → 0` that has lifts of `1` on the charts of the line whose differences on
-  the overlaps are the `g_ij`; and, where `ℓ` is a unit on `X`, an additive `c₁ : Pic_P X → HZ_P(X)` whose
-  `n`-th projection is the Yoneda product of that class in `H¹(X, 𝔾_m(X))` with the extension class of the
-  `ℓⁿ`-th power sequence;
+  extension `0 → 𝔾_m(X) → E → ℤ → 0` that has lifts `λ_i` of `1` over the charts `U_i` of the line with
+  `λ_j − λ_i = g_ij` on `U_i ∩ U_j` (units written additively in `𝔾_m(X)`); and, where `ℓ` is a unit on
+  `X`, an additive `c₁ : Pic_P X → HZ_P(X)` whose `n`-th projection is the Yoneda product of that class in
+  `H¹(X, 𝔾_m(X))` with the extension class of the `ℓⁿ`-th power sequence;
 - for `X` smooth over a field `k` with `ℓ ≠ 0` in `k` and an algebraic closure `Ω`, the cycle maps
   `cycleZ : ℤ_ℓ ⊗ Pic_P X → HZ_P(X_Ω)` and `cycleQ`, and the action of `Frob_X` by `pullZ`, `pullQ`.
 
-*Needs:* §1.1; Mathlib `CategoryTheory.Sheaf.H`, `AlgebraicGeometry.Scheme.smallEtaleTopology`.
+*Needs:* §1.1; Mathlib `CategoryTheory.Sheaf.H`, `AlgebraicGeometry.Scheme.smallEtaleTopology`,
+`AlgebraicGeometry.Proj`, `AlgebraicGeometry.IsClosedImmersion`.
 
 **Checks.**
 
 - `F₀(X) = 0`, the kernel of `ℓ⁰ = 1`.
 - For `X` empty both sides of the divisor headline are zero.
+- *Direction of the transition units.* On `ℙ¹` over `k` with homogeneous coordinates `x₀, x₁`, put
+  `t = x₁/x₀` and `∞ = [0 : 1]`. Give `O(1)` the frame `x₀` on the chart `{x₀ ≠ 0}` of every point other
+  than `∞`, and the frame `x₁` on the chart `{x₁ ≠ 0}` of `∞`; then `g_(i∞) = x₁/x₀ = t` and
+  `g_(∞i) = t⁻¹` for `i ≠ ∞`. In the degree of §10.4 with `a = 1`, the generic point `η` has the chart
+  `{x₀ ≠ 0}`, so the order vanishes at every place but `∞`, and at `∞` it is the order of
+  `g_(∞η) = x₀/x₁`, a uniformizer there, which is `1`: the class of this line has degree `log q`, which is
+  `log q` times the degree `1` of `O(1)`. Read the other way, as the frame on `U_i` divided by the frame on
+  `U_j`, the same units describe `O(−1)`, and the units of `O(1)` have `g_(∞η) = t`, of order `−1` at `∞`,
+  which gives `O(1)` the degree `−log q`, against the comparison of §10.4.
 - *The pullback is pinned by the projections.* On `HZ_P(ℙ¹_k̄) = ℤ_ℓ` of a Kummer package the identity and
   the zero map are both `ℤ_ℓ`-linear, sending `1` to `1` and to `0`. For `f` the identity, the coefficient
   maps of a Kummer package are the identity (pullback of units along the identity, and the inclusions are
@@ -1412,7 +1438,8 @@ Prove:
   `c₁`, `cycleZ`, `cycleQ` and the Frobenius actions, `c₁` being determined in each by the extension
   classes of its Kummer sequences; so the headlines of §§10.3 and 10.5 hold for one choice iff for every
   choice;
-- (b) the standard packages exist: `Pic_P X` the line-bundle classes, `F_n(X) = μ_(ℓⁿ)`,
+- (b) the standard packages exist: `Pic_P X` the line-bundle classes, a line going to the class of the
+  bundle with a frame `e_i` on each chart `U_i` and `e_j = g_ij·e_i` on `U_i ∩ U_j`, `F_n(X) = μ_(ℓⁿ)`,
   `HZ_P(X) = lim_n H²(X, μ_(ℓⁿ))` and `c₁` the Kummer class of EtaleCohomologyFoundations §0.9, up to a
   universal sign fixed by the convention for connecting maps, which changes no image; through the
   universe comparison SchemeAndStackFoundations §2.26 (universe invariance of sheaf cohomology), which
@@ -1474,9 +1501,10 @@ for a Picard package `P` (§10.1):
   `O_(X,v)` at its maximal ideal, a fraction field `K_v` of `Ô_v`, and a ring map `K → K_v` agreeing with
   `O_(X,v) → Ô_v`;
 - *degrees* for `P`: a map `deg : Pic_P X → ℝ` such that, for every line `L` (§10.1) and every `a ∈ K^×`,
-  the order at `v` (Mathlib `AlgebraicGeometry.Scheme.ord`) of `a` times the transition unit of `L` from
-  its frame at `v` to its frame at `η` is nonzero for finitely many `v`, and `deg(cl L)` is the sum over
-  `v` of `log(q_v)` times that order;
+  the order at `v` (Mathlib `AlgebraicGeometry.Scheme.ord`) of `a·g_(vη)`, where the unit `g_(vη)` of `L`
+  is its frame at `η` divided by its frame at `v` (§10.1), so that `a·g_(vη)` is the rational section `a`
+  times the frame at `η` read in the frame at `v`, is nonzero for finitely many `v`, and `deg(cl L)` is the
+  sum over `v` of `log(q_v)` times that order;
 - an *abelian variety* over `K`: a `K`-scheme with a group-object structure, proper and geometrically
   integral; `A(K)` is its group of `K`-points, `rank A = finrank_ℤ A(K)`, and `A(K)_tors` its torsion;
 - *algebraic triviality*: a class `L` on a `K`-scheme `Z` is algebraically trivial if, for some connected,
