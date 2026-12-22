@@ -1,0 +1,72 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "DivisorClassesOnSurfacesOverFiniteFieldsPartIII"
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "theorem"
+locator = "Section 13.1, Lemma 13.1 (p. 62) and Proposition 13.2 with its proof (pp. 62-63)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T12:15:17Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); page numbers are the printed ones (running heads 62 and 63); the labels and lines of build/main.tex are not cited"
+cited_for = ["3", "10"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: TateShafarevich (Spec.lean with classes MinSha and ShaOpen; Definition, Nis, Approx, Cont, HenselCompare, Low, RelPic, Surface, Strict, StrictPush, Retract, Lift, PointSupport, PrimaryFiniteness); GlobalFunctionFields; EtaleCohomology; KummerCohomology; StatementComparison; Assembly/BirchSwinnertonDyer.lean (closed terms Mu.SurfaceBr.functionBSD, PicCore.JacobianRetract.functionBSD, MinSha.functionBSD); folder lean/OAI/NumberTheory/Transcendence (Deep/Et, Geo)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/TateShafarevich/Spec.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/TateShafarevich/Spec.lean"
+fetched_at = "2026-12-22T12:15:35Z"
+sha256 = "7b46929933f79bf39633ccd65b32eda885043b63989f9c96c5926d6946a48c77"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "commit 25d68c0 of github.com/openai/math (lean/LICENSE: Apache License 2.0); machine-written, not refereed; read as text, nothing built; the recorded file is TateShafarevich/Spec.lean, and the other files of the locator are cited by path and line from the same commit"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+[[source]]
+id = "MilneADT"
+authors = "James S. Milne"
+title = "Arithmetic Duality Theorems"
+year = 2006
+venue = "Second edition, BookSurge, 2006; electronic version on the author's page under CC BY-NC-ND 2.5"
+locator_scheme = "theorem"
+locator = "I, Remark 3.10 (p. 47); II, Lemma 5.5 and (5.5.1) with its proof (pp. 201-202); III, Proposition 9.2 with its proof (pp. 295-296)"
+url = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_from = "https://www.jmilne.org/math/Books/ADTnot.pdf"
+fetched_at = "2026-12-22T12:18:27Z"
+sha256 = "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "second edition as posted by the author; page numbers are the printed ones of that edition (the PDF has eight front pages, so PDF page = printed page + 8)"
+cited_for = ["4", "A5"]
+
+[[source]]
+id = "Stacks"
+authors = "The Stacks project authors"
+title = "The Stacks project, Chapter 59: Étale Cohomology"
+year = 2026
+locator_scheme = "tag"
+locator = "Lemma 59.55.1 (Tag 03QO); Lemma 59.57.6 (Tag 0DV3); Lemma 59.82.6 (Tag 09ZH); Theorem 59.82.7 (Tag 09ZI)"
+url = "https://stacks.math.columbia.edu/download/etale-cohomology.pdf"
+fetched_from = "https://stacks.math.columbia.edu/download/etale-cohomology.pdf"
+fetched_at = "2026-12-22T12:18:51Z"
+sha256 = "d28f46284d807b53973698ef882791697d2c316d5fb3012242e6b84d366b1108"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "chapter PDF as downloaded on 2026-12-22; cited by tag, which is stable; the chapter is number 59 of the full book"
+cited_for = ["A2", "A4"]
