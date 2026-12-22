@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DivisorClassesOnSurfacesOverFiniteFields~2",
+  "head": "b25a4d0091dba6c4e9cf8eb94053806ce961478b",
+  "pr": 8015,
+  "folder": "DivisorClassesOnSurfacesOverFiniteFields",
+  "date": "2026-12-22",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review; the folder is unchanged since the previous review (no finding there; its remarks are carried as C01, C02, C04, N01, N02). New: R01 (P2) the resolution statements (R), (R0) and (R) => (R0) of 10.6 are stated and owned by ResolutionInPositiveCharacteristic 2.3 and 8.1 (open pull request #7690, earlier in the merge order); R02 (P2) the relative groups of a pair and the pointed gerbe of a relative class used in 8.1 and 8.4 have no definition or cited provider. Sample: the 15 seeded targets (2.1, 2.2, 2.4, 3.1, 3.3, 3.5, 5.2, 5.4, 6.1, 8.1, 8.3, 8.4, 10.3, 10.5, 10.6) checked at their locators in OAI26TCD, OAI26CC, OAI26lib, MIL86, MIL88, MIL75, TAT66, MOR19, KAH23, GEI21, GS20, CTS09 and MILJV (52 locators; nine files of openai/math at commit 25d68c0); KT03 uncertified and GAB83 waived. Adversarial table of 30 rows with computed values; 163 supplier citations over 103 cited sections resolved and read. Automatic checks at this head: full gate with the supplier-gap check all 0, dependency check 0 problems, section check 0 findings, lake env lean on Suggested.lean clean (no declarations). Filed text: 14 sections compared, no departure. Scope: in scope by maintainers' decision 1.",
+  "text": "2690b0d0a79b32a3",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The id clash is real: overlaps.md lists §2.26 as added by #7673, #7685, #7710 and #8015.",
+    "where": "renumbering by whichever pull request adding SchemeAndStackFoundations §2.26 merges second",
+    "raised": "PRREVIEW-DivisorClassesOnSurfacesOverFiniteFields~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N02: The Downstream consumers of JacobianChallenge and of SchemeAndStackFoundations should each gain an entry naming DivisorClassesOnSurfacesOverFiniteFields as the user of the sections it cites (Jaco",
+    "where": "Downstream consumers of JacobianChallenge and SchemeAndStackFoundations",
+    "raised": "PRREVIEW-DivisorClassesOnSurfacesOverFiniteFields~2"
+   }
+  ]
+ }
+}
