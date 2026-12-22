@@ -1,0 +1,417 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RicciFlatManifoldsAndSpecialHolonomyDictionary"
+
+[[source]]
+id = "CGN25"
+authors = "Diarmuid Crowley, Sebastian Goette, Johannes Nordström"
+title = "An analytic invariant of G_2 manifolds"
+year = 2015
+venue = "Invent. math. 239, 865-907 (2025)"
+doi = "10.1007/s00222-024-01310-z"
+arxiv = "1505.02734v5"
+locator_scheme = "section"
+locator = "§1.1; §2.1, eqs. (7)–(8); §2.2, eq. (10); Definitions 2.2–2.3; Theorem 2.1"
+url = "https://arxiv.org/abs/1505.02734v5"
+fetched_from = "https://arxiv.org/pdf/1505.02734v5"
+fetched_at = "2026-12-22T09:13:55Z"
+sha256 = "60a0e3f06537166086b53672d6c5183a227a62999ab29618bf5537b27db4f4ea"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v5"
+cited_for = ["Layer 2: G2-structures, ACyl Calabi-Yau, polarising lattices, twisted connected sums"]
+
+[[source]]
+id = "CH24"
+authors = "Ronan J. Conlon, Hans-Joachim Hein"
+title = "Classification of asymptotically conical Calabi-Yau manifolds"
+year = 2022
+venue = "Duke Math. J. 173, no. 5 (2024), 949-1017"
+doi = "10.1215/00127094-2023-0030"
+arxiv = "2201.00870v1"
+locator_scheme = "theorem"
+locator = "Definitions 1.1–1.4, Remark 1.5, Proposition 1.6, Theorem C"
+url = "https://arxiv.org/abs/2201.00870v1"
+fetched_from = "https://arxiv.org/pdf/2201.00870v1"
+fetched_at = "2026-12-22T09:14:16Z"
+sha256 = "e3282256c5b193fa51a9f4ba95daac691bd8f6dbb0a3578158bbcdd3b929b32d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["Layer 1: Calabi-Yau cones, AC Calabi-Yau manifolds, Candelas-de la Ossa metrics"]
+
+[[source]]
+id = "DHMV24"
+authors = "Olivier Debarre, Daniel Huybrechts, Emanuele Macrì, Claire Voisin"
+title = "Computing Riemann-Roch polynomials and classifying hyper-Kähler fourfolds"
+year = 2022
+venue = "J. Amer. Math. Soc. 37 (2024), 151-185"
+doi = "10.1090/jams/1016"
+arxiv = "2201.08152v3"
+locator_scheme = "section"
+locator = "§2.1, eq. (3); §2.2, eq. (6) and properties (a)–(c); §3, opening paragraphs"
+url = "https://arxiv.org/abs/2201.08152v3"
+fetched_from = "https://arxiv.org/pdf/2201.08152v3"
+fetched_at = "2026-12-22T09:14:25Z"
+sha256 = "2e285b086984e5b94fa45708e27fb692e62700679f370868a27619ad2b8eddf0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["Layer 3: BBF form, Fujiki constant, Riemann-Roch polynomial, Lagrangian fibrations"]
+
+[[source]]
+id = "Cha16"
+authors = "François Charles"
+title = "Birational boundedness for holomorphic symplectic varieties, Zarhin's trick for $K3$ surfaces, and the Tate conjecture"
+year = 2014
+arxiv = "1407.0592v2"
+locator_scheme = "theorem"
+locator = "Theorem 2.4 (i)–(iii), eq. (2.1)"
+url = "https://arxiv.org/abs/1407.0592v2"
+fetched_from = "https://arxiv.org/pdf/1407.0592v2"
+fetched_at = "2026-12-22T09:14:32Z"
+sha256 = "37d2b945de77b8a40eb23c401335c91c51553d6c458931928ea05b5b16e6714d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 3: BBF form and its l-adic transport"]
+
+[[source]]
+id = "Kov03"
+authors = "Alexei Kovalev"
+title = "Twisted connected sums and special Riemannian holonomy"
+year = 2000
+venue = "J. Reine Angew. Math. 565 (2003), 125--160"
+arxiv = "math/0012189v4"
+locator_scheme = "theorem"
+locator = "§4, the Definition of matching K3 surfaces; Theorem 5.34"
+url = "https://arxiv.org/abs/math/0012189v4"
+fetched_from = "https://arxiv.org/pdf/math/0012189v4"
+fetched_at = "2026-12-22T09:14:41Z"
+sha256 = "078a61c5ba60f8dc1cb1515577a39fc1497760413c6bc88b46fb59a5390bb9ab"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4"
+cited_for = ["Layer 2: twisted connected sum"]
+
+[[source]]
+id = "LZ26"
+authors = "Chi Li, Zhengyi Zhou"
+title = "Kähler compactification of $\\mathbb{C}^n$ and Reeb dynamics"
+year = 2024
+venue = "Inventiones mathematicae 243"
+doi = "10.1007/s00222-025-01377-2"
+arxiv = "2409.10275v3"
+locator_scheme = "theorem"
+locator = "Definition 2.5"
+url = "https://arxiv.org/abs/2409.10275v3"
+fetched_from = "https://arxiv.org/pdf/2409.10275v3"
+fetched_at = "2026-12-22T09:15:35Z"
+sha256 = "e6e5aefb3e473e2341accc6c718afee4cf13c6e3b20e71e5317ec01ea6144a1c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["Layer 1: asymptotically conical Kähler metrics"]
+
+[[source]]
+id = "MSYZ25"
+authors = "Davesh Maulik, Junliang Shen, Qizheng Yin, Ruxuan Zhang"
+title = "The D-equivalence conjecture for hyper-Kähler varieties via hyperholomorphic bundles"
+year = 2024
+venue = "Inventiones mathematicae 241"
+doi = "10.1007/s00222-025-01339-8"
+arxiv = "2408.14775v5"
+locator_scheme = "section"
+locator = "§1, the K3^[n] lattice and footnote 1"
+url = "https://arxiv.org/abs/2408.14775v5"
+fetched_from = "https://arxiv.org/pdf/2408.14775v5"
+fetched_at = "2026-12-22T09:15:47Z"
+sha256 = "c56e222e5d16a822d810eded0d07e3cda3de58d5dc1d92738df0bec4433cc511"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v5"
+cited_for = ["Layer 3: K3^[n]-type"]
+
+[[source]]
+id = "Liu24"
+authors = "Hongyi Liu"
+title = "A compactness theorem for hyperkaehler 4-manifolds with boundary"
+year = 2022
+venue = "Duke Math. J. 173, no. 6 (2024), 1179-1225"
+doi = "10.1215/00127094-2023-0037"
+arxiv = "2202.07151v1"
+locator_scheme = "equation"
+locator = "eq. (1); Definition 2.1; §5.1, eq. (45)"
+url = "https://arxiv.org/abs/2202.07151v1"
+fetched_from = "https://arxiv.org/pdf/2202.07151v1"
+fetched_at = "2026-12-22T09:15:29Z"
+sha256 = "c5e7b057eed41a5e06aaf4a03f867eab84a0ffe4666a74a91905eabd5807a30a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["Layer 2: definite triples, hypersymplectic and torsion-free hypersymplectic structures"]
+
+[[source]]
+id = "CHNP15"
+authors = "Alessio Corti, Mark Haskins, Johannes Nordström, Tommaso Pacini"
+title = "G_2-manifolds and associative submanifolds via semi-Fano 3-folds"
+year = 2012
+venue = "Duke Math. J. 164, no. 10 (2015), 1971-2092"
+doi = "10.1215/00127094-3120743"
+arxiv = "1207.4470v3"
+locator_scheme = "theorem"
+locator = "eqs. (2.2)–(2.3); Proposition 2.4; Definitions 2.11, 2.12, 2.29, 2.31, 2.32, 3.1, 3.3, 3.5, 3.9; eqs. (3.10)–(3.11)"
+url = "https://arxiv.org/abs/1207.4470v3"
+fetched_from = "https://arxiv.org/pdf/1207.4470v3"
+fetched_at = "2026-12-22T09:16:12Z"
+sha256 = "7f178e8702462bfca400b533eff524021b051a44065d1c0c402a6f9610f4d237"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["Layer 2: building blocks, polarising lattices, hyperkähler rotations"]
+
+[[source]]
+id = "Nor23"
+authors = "Johannes Nordström"
+title = "Extra-twisted connected sum G_2-manifolds"
+year = 2018
+arxiv = "1809.09083v3"
+locator_scheme = "theorem"
+locator = "eqs. (1.6)–(1.7); Definition 1.8; Theorem 1.9; Construction 1.10"
+url = "https://arxiv.org/abs/1809.09083v3"
+fetched_from = "https://arxiv.org/pdf/1809.09083v3"
+fetched_at = "2026-12-22T09:16:22Z"
+sha256 = "f1576fd04feb00fb6f6b82b96a26d024ff92fe3c97343224bc1bbc29ca940e95"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["Layer 2: extra-twisted connected sums"]
+
+[[source]]
+id = "HHN15"
+authors = "Mark Haskins, Hans-Joachim Hein, Johannes Nordström"
+title = "Asymptotically cylindrical Calabi-Yau manifolds"
+year = 2012
+arxiv = "1212.6929v4"
+locator_scheme = "theorem"
+locator = "Definition 1.1, Remark 1.2, Theorem B"
+url = "https://arxiv.org/abs/1212.6929v4"
+fetched_from = "https://arxiv.org/pdf/1212.6929v4"
+fetched_at = "2026-12-22T09:16:33Z"
+sha256 = "9f0216417a84c9bba7a0b3697b7a49a180860300a07aade0bb4491793276e167"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4"
+cited_for = ["Layer 1: asymptotically cylindrical Calabi-Yau manifolds"]
+
+[[source]]
+id = "CH13"
+authors = "Ronan J. Conlon, Hans-Joachim Hein"
+title = "Asymptotically conical Calabi-Yau manifolds, I"
+year = 2012
+venue = "Duke Math. J. 162, no. 15 (2013), 2855-2902"
+doi = "10.1215/00127094-2382452"
+arxiv = "1205.6347v2"
+locator_scheme = "theorem"
+locator = "Definitions 1.5, 1.7, 1.9, 1.11"
+url = "https://arxiv.org/abs/1205.6347v2"
+fetched_from = "https://arxiv.org/pdf/1205.6347v2"
+fetched_at = "2026-12-22T09:16:41Z"
+sha256 = "16aa679eea5c0346a1d8af3deaa60d6482264f66500724f206d249fe8da83ecf"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 1: Calabi-Yau cones and AC Calabi-Yau manifolds"]
+
+[[source]]
+id = "Bry05"
+authors = "Robert L. Bryant"
+title = "Some remarks on G_2-structures"
+year = 2003
+venue = "Proceeding of Gokova Geometry-Topology Conference 2005 edited by S. Akbulut, T Onder, and R.J. Stern (2006), International Press, 75--109"
+arxiv = "math/0305124v5"
+locator_scheme = "theorem"
+locator = "eq. (2.1); Definitions 1–3; Proposition 2; Remark 6"
+url = "https://arxiv.org/abs/math/0305124v5"
+fetched_from = "https://arxiv.org/pdf/math/0305124v5"
+fetched_at = "2026-12-22T09:16:48Z"
+sha256 = "af0aff03e828e18dd9697bc2f9221538f23df3afc99097772a34ec5bb2d78eef"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v5"
+cited_for = ["Layer 2: positive 3-forms, G2-structures, torsion"]
+
+[[source]]
+id = "FY17"
+authors = "Joel Fine, Chengjian Yao"
+title = "Hypersymplectic 4-manifolds, the $G_2$-Laplacian flow and extension assuming bounded scalar curvature"
+year = 2017
+venue = "Duke Math. J. 167, no. 18 (2018), 3533-3589"
+doi = "10.1215/00127094-2018-0040"
+arxiv = "1704.07620v2"
+locator_scheme = "equation"
+locator = "§1, eq. (2); Lemma 2.2"
+url = "https://arxiv.org/abs/1704.07620v2"
+fetched_from = "https://arxiv.org/pdf/1704.07620v2"
+fetched_at = "2026-12-22T09:17:16Z"
+sha256 = "dce8c7d2d3b86c5382a4bacab34ba59d380272e24dae130b0b118717d7f10c23"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 2: hypersymplectic structures and the associated G2-structure on X x T^3"]
+
+[[source]]
+id = "Huy99"
+authors = "D. Huybrechts"
+title = "Compact Hyperkaehler Manifolds: Basic Results"
+year = 1997
+arxiv = "alg-geom/9705025v1"
+locator_scheme = "section"
+locator = "1.1, 1.9, 1.11"
+url = "https://arxiv.org/abs/alg-geom/9705025v1"
+fetched_from = "https://arxiv.org/pdf/alg-geom/9705025v1"
+fetched_at = "2026-12-22T09:17:24Z"
+sha256 = "147a126be99a66e9db7d5f691fb48c767d9d23196944956a7847022606af947a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["Layer 3: irreducible holomorphic symplectic manifolds, BBF form, Fujiki relation"]
+
+[[source]]
+id = "Mat99"
+authors = "Daisuke Matsushita"
+title = "On fibre space structures of a projective irreducible symplectic manifold"
+year = 1997
+arxiv = "alg-geom/9709033v1"
+locator_scheme = "theorem"
+locator = "Theorem 2 and the Example after it"
+url = "https://arxiv.org/abs/alg-geom/9709033v1"
+fetched_from = "https://arxiv.org/pdf/alg-geom/9709033v1"
+fetched_at = "2026-12-22T09:17:29Z"
+sha256 = "1c1ab8bcc2c4256851c2232c27245b2bf605c5dd1d09960354705a66058d2834"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["Layer 3: Lagrangian fibrations (Matsushita's theorem, cited)"]
+
+[[source]]
+id = "CdlO90"
+authors = "Philip Candelas, Xenia C. de la Ossa"
+title = "Comments on conifolds"
+year = 1990
+venue = "Nuclear Physics B 342"
+doi = "10.1016/0550-3213(90)90577-Z"
+locator_scheme = "page"
+locator = "246–268"
+url = "https://doi.org/10.1016/0550-3213(90)90577-Z"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["Layer 1: Candelas-de la Ossa metric"]
+
+[[source]]
+id = "SZ24"
+authors = "Song Sun, Ruobing Zhang"
+title = "Collapsing geometry of hyperkähler 4-manifolds and applications"
+year = 2021
+arxiv = "2108.12991v2"
+locator_scheme = "theorem"
+locator = "§2.4, Definitions 2.9–2.10"
+url = "https://arxiv.org/abs/2108.12991v2"
+fetched_from = "https://arxiv.org/pdf/2108.12991v2"
+fetched_at = "2026-12-22T09:18:09Z"
+sha256 = "c763eef853c57bf35dc15e1c08971fe5636507232aef75556c70145d2b5ccef6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Scope: hyperkähler manifold cited from HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1"]
+
+[[source]]
+id = "CVZ24"
+authors = "Gao Chen, Jeff Viaclovsky, Ruobing Zhang"
+title = "Torelli-type theorems for gravitational instantons with quadratic volume growth"
+year = 2021
+venue = "Duke Math. J. 173, no. 2 (2024), 227-275"
+doi = "10.1215/00127094-2023-0020"
+arxiv = "2112.07504v2"
+locator_scheme = "theorem"
+locator = "Definition 1.1"
+url = "https://arxiv.org/abs/2112.07504v2"
+fetched_from = "https://arxiv.org/pdf/2112.07504v2"
+fetched_at = "2026-12-22T09:18:21Z"
+sha256 = "cd6aa2728cca0de57a89a52214e8031c4e76ac5cd1cec208c24bf73a3b6168d7"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Scope: hyperkähler manifold cited from HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1"]
+
+[[source]]
+id = "KR24"
+authors = "Chris Kottke, Frédéric Rochon"
+title = "$L^2$-cohomology of quasi-fibered boundary metrics"
+year = 2021
+arxiv = "2103.16655v3"
+locator_scheme = "theorem"
+locator = "Theorems 4.5 and 6.5"
+url = "https://arxiv.org/abs/2103.16655v3"
+fetched_from = "https://arxiv.org/pdf/2103.16655v3"
+fetched_at = "2026-12-22T09:18:34Z"
+sha256 = "d9a722dade0a1fe193b36fb0320356135ae16516a9d8bf6d45f13f4b86c9264c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["Scope: hyperkähler manifold cited from HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1"]
+
+[[source]]
+id = "Mat01"
+authors = "Daisuke Matsushita"
+title = "Addendum to: On fibre space structures of a projective irreducible symplectic manifold"
+year = 1999
+arxiv = "math/9903045v1"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/math/9903045v1"
+fetched_from = "https://arxiv.org/pdf/math/9903045v1"
+fetched_at = "2026-12-22T09:20:56Z"
+sha256 = "cc793a5bf91ba116639948868e8ce7d1c91e0d0e807fa18474aba6c50f447067"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["Layer 3: Lagrangian fibrations (fibres Lagrangian, cited)"]
+
+[[source]]
+id = "Mat00"
+authors = "Daisuke Matsushita"
+title = "Equidimensionality of complex Lagrangian fibrations"
+year = 1999
+arxiv = "math/9911166v2"
+locator_scheme = "theorem"
+locator = "Theorem 1"
+url = "https://arxiv.org/abs/math/9911166v2"
+fetched_from = "https://arxiv.org/pdf/math/9911166v2"
+fetched_at = "2026-12-22T09:21:02Z"
+sha256 = "5b135b4298d2fcc9f3df27959c550dfe154e31de29832f1e138e1986bf771b05"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["Layer 3: Lagrangian fibrations (equidimensionality, cited)"]
