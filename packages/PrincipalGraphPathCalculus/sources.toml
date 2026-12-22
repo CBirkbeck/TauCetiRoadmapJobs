@@ -1,0 +1,156 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PrincipalGraphPathCalculus"
+
+[[source]]
+id = "LR97"
+authors = "Roberto Longo, John E. Roberts"
+title = "A Theory of Dimension"
+year = 1996
+venue = "K-Theory 11 1997, 103-159"
+arxiv = "funct-an/9604008v1"
+locator_scheme = "theorem"
+locator = "Lemma 2.1; §3, Lemmas 3.5–3.7"
+url = "https://arxiv.org/abs/funct-an/9604008v1"
+fetched_from = "https://arxiv.org/pdf/funct-an/9604008v1"
+fetched_at = "2026-12-22T14:06:55Z"
+sha256 = "23082fd538269b5e43e54d1d87679a2d41b958167386d605087b08239155a311"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["1.1", "1.2", "1.3", "2.2"]
+
+[[source]]
+id = "PEN20"
+authors = "David Penneys"
+title = "Unitary dual functors for unitary multitensor categories"
+year = 2020
+venue = "Higher Structures 4 (2020), 22-56"
+doi = "10.21136/hs.2020.09"
+arxiv = "1808.00323"
+locator_scheme = "theorem"
+locator = "Fact 3.22; Lemma 3.8; Proposition 3.24; Lemma 3.25; Corollary 3.26; Theorem 4.1"
+url = "https://arxiv.org/abs/1808.00323"
+fetched_from = "https://arxiv.org/pdf/1808.00323"
+fetched_at = "2026-12-22T14:07:18Z"
+sha256 = "b7cdbec57e1358774ad776cbb905b552d8587c9743fb61ce33ffde32e061dd1e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv, latest version"
+cited_for = ["1.2", "2.1", "5.2"]
+
+[[source]]
+id = "JON99"
+authors = "Vaughan F. R. Jones"
+title = "Planar algebras, I"
+year = 1999
+arxiv = "math/9909027v1"
+locator_scheme = "theorem"
+locator = "Theorem 3.1.3; Theorem 4.2.1"
+url = "https://arxiv.org/abs/math/9909027v1"
+fetched_from = "https://arxiv.org/pdf/math/9909027v1"
+fetched_at = "2026-12-22T14:08:00Z"
+sha256 = "e6cd544cdc141d3b7307b26452bc7b7ebe56768300982208f377fca04b6062e8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["2.2", "5.1", "5.2"]
+
+[[source]]
+id = "JON01"
+authors = "Vaughan F. R. Jones"
+title = "The Annular Structure of Subfactors"
+year = 2001
+venue = "Essays on geometry and related topics, Monogr. Enseign. Math. 38 (2001), 401-463"
+arxiv = "math/0105071v1"
+locator_scheme = "theorem"
+locator = "Lemma 3.8; Corollary 3.9"
+url = "https://arxiv.org/abs/math/0105071v1"
+fetched_from = "https://arxiv.org/pdf/math/0105071v1"
+fetched_at = "2026-12-22T14:08:19Z"
+sha256 = "ab507c1cb8f4bfa47d88d3f233e08007772d85780437aafa06ddf8d5bc33d5fd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["3.3"]
+
+[[source]]
+id = "JON12"
+authors = "Vaughan F. R. Jones"
+title = "Quadratic Tangles in Planar Algebras"
+year = 2010
+venue = "Duke Math. J. 161, no. 12 (2012), 2257-2295"
+doi = "10.1215/00127094-1723608"
+arxiv = "1007.1158v2"
+locator_scheme = "section"
+locator = "§2.6; §2.7; Definitions 3.2.1 and 3.3.1; §3.4"
+url = "https://arxiv.org/abs/1007.1158v2"
+fetched_from = "https://arxiv.org/pdf/1007.1158v2"
+fetched_at = "2026-12-22T14:08:27Z"
+sha256 = "c5d1f151861ebcec1526bc38b870ec9a34b085f6fb293ec054d63e70051cbae1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["2.2", "2.3", "3.3", "4.2"]
+
+[[source]]
+id = "JP11"
+authors = "Vaughan F. R. Jones, David Penneys"
+title = "The embedding theorem for finite depth subfactor planar algebras"
+year = 2010
+venue = "Quantum Topol. 2 (2011), 301-337"
+doi = "10.4171/qt/23"
+arxiv = "1007.3173v1"
+locator_scheme = "theorem"
+locator = "Corollaries 2.33 and 2.38; Definitions 3.17 and 3.20; Proposition 3.19"
+url = "https://arxiv.org/abs/1007.3173v1"
+fetched_from = "https://arxiv.org/pdf/1007.3173v1"
+fetched_at = "2026-12-22T14:08:34Z"
+sha256 = "a35726258ae52865f86a13e721a3fb185c654f4a691fb66b988ea2a2cbf61079"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["1.3", "4.1", "4.2", "4.3"]
+
+[[source]]
+id = "EGNO15"
+authors = "Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, Victor Ostrik"
+title = "Tensor categories"
+year = 2015
+venue = "Mathematical Surveys and Monographs 205, American Mathematical Society"
+version_note = "authors' final version; p. 69 is the printed page"
+locator_scheme = "theorem"
+locator = "Remark 4.3.4, p. 69"
+url = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_from = "https://math.mit.edu/~etingof/egnobookfinal.pdf"
+fetched_at = "2026-12-22T14:12:22Z"
+sha256 = "a40d076197b666d8b3b231ac59748a95f9b311d49ce57f4024c0da8308796db3"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["1.1"]
+
+[[source]]
+id = "MPPS"
+authors = "Kim Morrison, David Penneys, Emily Peters, Noah Snyder"
+title = "Subfactors of index less than 5, part 2: triple points"
+year = 2010
+venue = "International Journal of Mathematics, Vol. 23, No. 3 (2012), 1250016"
+doi = "10.1142/S0129167X11007586"
+arxiv = "1007.2240v3"
+locator_scheme = "section"
+locator = "§2.1; §2.2; Definition 2.2"
+url = "https://arxiv.org/abs/1007.2240v3"
+fetched_from = "https://arxiv.org/pdf/1007.2240v3"
+fetched_at = "2026-12-22T14:16:14Z"
+sha256 = "063a7b47b9ca9563954b5380b99fc9c658fdd8b6f14953e7a4fa6b1f5ae92444"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["2.2", "2.3", "3.3"]
