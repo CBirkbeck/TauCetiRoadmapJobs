@@ -21,13 +21,10 @@ Stated here, for a reading `φ` that is dyadic or modulo an integer `m ≥ 2`:
 * the patch rule fails in every reading (README 5.2, `not_patchRule`);
 * the diagonal: the host diagonal, phase A and phase B do not all hold in a reading (README 5.1(a),
   `not_hostDiagonal_and_phaseA_and_phaseB`);
-* the pin form: a host whose pin counts at an input are those of a soup plus `1` at the pin `0` has
-  value `1` plus the value of the soup there, in every reading (README 3.1(a),
-  `Host.value_eq_one_add_of_pinCount`);
 * sockets: records with an ordered pair of keys at each of the four ports of the vertices of a
   finite set are realised by some port map exactly when their multiset is balanced
-  (README 3.3(a)(i), `balanced_iff_exists_realises`), and by at most one when distinct darts carry
-  distinct pairs (README 3.3(a)(ii), `PortMap.Realises.unique`).
+  (README 3.3(a)(i), `balanced_iff_exists_realises`), a lemma of the formats whose proof needs a
+  matching of darts.
 
 The objects of ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.1 that
 these statements use (scales, derivability, presentations, soups, hosts, wirings, port maps, local
@@ -41,8 +38,10 @@ panel certificates, graded budgets and mesoscopic separators of PlanarPricesInPo
 §2.2) and the compression property of README 3.4 (kits with their assembly condition,
 configurations, cost gates, bundle values and slabs), whose restatement is not needed by any
 statement above. The other targets of the README (the calculus of nearness, the existence of large
-scales, the facts on flows of Layer 2, the instances of 3.2, 3.4 and 4.3, looms, and the Checks) are
-not restated here.
+scales, the facts on flows of Layer 2, the pin form of README 3.1(a), a regrouping of a finite sum,
+the uniqueness half of the socket theorem, README 3.3(a)(ii), which follows at once from the
+distinctness of the sockets, the instances of 3.2, 3.4 and 4.3, looms, and the Checks) are not
+restated here.
 -/
 
 @[expose] public section
@@ -313,12 +312,6 @@ def value (φ : Reading) (x : s.Input) : ℝ :=
   ∑ᶠ μ : {μ : Multiset S.Row // S.Valid x μ},
     φ.weight (S.exponentSum μ.1) * ((μ.1.map S.weight).prod : ℝ)
 
-/-- The signed count `c_i(x)` (README 3.1): the sum of the products of the weights over the
-multisets valid at `x` with exponent sum `-i`. -/
-def signedCount (x : s.Input) (i : ℕ) : ℤ :=
-  ∑ᶠ μ : {μ : Multiset S.Row // S.Valid x μ},
-    if S.exponentSum μ.1 = -(i : ℤ) then (μ.1.map S.weight).prod else 0
-
 /-- Group sparsity: the number of keys occurring in `μ` plus, over these keys, the number of
 coordinates at which the rows of `μ` with that key have nonzero total charge. -/
 def groupSparsity (μ : Multiset S.Row) : ℕ :=
@@ -339,7 +332,8 @@ def SmallA : Prop :=
 def SmallB : Prop :=
   S.cap ≤ s.N * s.B (10 ^ 1000 - 10 ^ 899)
 
-/-- Fastness with width `w` and cost `k` (README 1.4, as in ArithmeticTensorPricesPartII §8.1). -/
+/-- Fastness with width `w` and cost `k` (README 4.2, as in ArithmeticTensorPricesPartII §8.1;
+its clauses on keys and charges are read in README 1.4). -/
 def Fast (w k : ℕ) : Prop :=
   ∃ (R : Presentation S.Row) (K : Presentation S.Key) (C : Presentation S.Coord),
     R.Fast w k ∧ K.Fast w k ∧ C.Fast w k ∧
@@ -381,15 +375,6 @@ def Fast : Prop :=
   (∀ p β i c, |F p β i c| ≤ 1) ∧
     IntDerivable (s.B 50) s.argumentBits (s.B (10 ^ 1200))
       fun a => F a.1 a.2.1 a.2.2.1 a.2.2.2
-
-/-- **The pin form** (README 3.1(a)). If at an input `x` the pin counts of a host are those of a
-soup plus `1` at the pin `0`, then the value of the host at `x` is `1` plus the value of the soup,
-in every reading. -/
-theorem value_eq_one_add_of_pinCount (φ : Reading) (S : Soup s) (x : s.Input)
-    (h : ∀ i : Fin (s.D + 1),
-      F.pinCount x i = (if (i : ℕ) = 0 then 1 else 0) + S.signedCount x i) :
-    F.value φ x = 1 + S.value φ x := by
-  sorry
 
 end Host
 
@@ -492,13 +477,6 @@ def PortMap.Realises (G : PortMap V) (sock : R → Fin 4 → κ × κ) (r : V �
 realised by some port map if and only if their multiset is balanced. -/
 theorem balanced_iff_exists_realises [Fintype V] (sock : R → Fin 4 → κ × κ) (r : V → R) :
     Balanced sock ((Finset.univ : Finset V).val.map r) ↔ ∃ G : PortMap V, G.Realises sock r := by
-  sorry
-
-/-- **Sockets, uniqueness** (README 3.3(a)(ii)). If distinct darts carry distinct sockets, at most
-one port map realises the records. -/
-theorem PortMap.Realises.unique {sock : R → Fin 4 → κ × κ} {r : V → R} {G H : PortMap V}
-    (hinj : Function.Injective fun d : V × Fin 4 => sock (r d.1) d.2)
-    (hG : G.Realises sock r) (hH : H.Realises sock r) : G = H := by
   sorry
 
 end Sockets
