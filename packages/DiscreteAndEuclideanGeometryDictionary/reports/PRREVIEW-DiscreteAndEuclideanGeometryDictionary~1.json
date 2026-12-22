@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DiscreteAndEuclideanGeometryDictionary~1",
+  "head": "0128fa866d82fb3a3ba2ee786af8e309ee411a72",
+  "pr": 7843,
+  "folder": "DiscreteAndEuclideanGeometryDictionary",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 targets (1.3, 1.4, 1.5, 1.8, 1.9, 2.2, 3.2, 3.4, 3.5, 4.2, 4.5, 5.1, 5.4, 6.1, 7.1) read at their locators in CGY26, JM20, GL26, Hag26, KM26, GT24, AKKV25, Gar25, LMW02, HKRS24, GLMWY03, GLMWY05, GJKV25, BFS26 and DLMF; McM26 uncertified and not readable. Automatic checks all passed (dependency check 0 problems, section check 0 findings, no change outside the folder). Suggested.lean elaborates with 11 sorry warnings only; one-tactic probe closes none; 53 library declarations checked with #check at the pins plus 6 read in source. Apollonian curvatures, mod-24 orbits and missing curvatures recomputed. Venues of headline sources verified from Crossref. Finding R01 (P2): the converse of Descartes's theorem, asserted in 5.2, is stated by no section. Corrections: C01 Check of 1.10 cites a roadmap that does not exist; C02 description sentence on consumers; C03 page locators fit only the arXiv versions.",
+  "text": "41b0e8242008f929",
+  "supplier_gaps": "add"
+ }
+}
