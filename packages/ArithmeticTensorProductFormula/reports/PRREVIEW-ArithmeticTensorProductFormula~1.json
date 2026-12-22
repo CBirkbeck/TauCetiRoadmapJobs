@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormula~1",
+  "head": "901d7f4f09d5dc1643e944c10d827897a66d9e75",
+  "pr": 7719,
+  "folder": "ArithmeticTensorProductFormula",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Scope: in scope by maintainers' decision 1 (OpenAI collection). Seeded sample checked against OAI26RHE (Def 3.4, Sections 3.10-3.11, Defs 3.55-3.61, pp. 114, 177-182, 301-305) and the OAI26lib interface files (WidthAPI, ScoreAPI, GetsAPI, VolAPI, FeeAPI, KernelAPI, FeatureAPI, MaskAPI, Wire, Compare, Defs, Therm, Kernel, Mask, Mux, Sensor, Root/Unique, Wire/Radial, Wire/Conclusion): all locators as stated except the 2.5 archimedean remark (C02). Every README Check and every supplier-addition Check recomputed numerically. Suggested.lean elaborates with sorry only; MeanWidthAndCauchyFormulas Suggested.lean with its added declaration elaborates; the one-tactic probe closes none of the 10 theorems. Dependency check (0 problems) and section check (0 findings) rerun; all automatic checks passed at this head. Supplier citations resolved on main and at the heads of SpectralPointsOfPlacedTensors and ArithmeticTensorPricesPartII. Finding R01 (P2): the cover clause of routes (10.2) and of partial bijections (6.2(2)), as worded, is vacuous, and with it 10.3(2) fails at a cut price.",
+  "text": "b1832240a3545f75",
+  "supplier_gaps": "add"
+ }
+}
