@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~29",
+  "head": "d270d66641edaf1a3c2b1233753dbe4abcdc70e5",
+  "pr": 7972,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since 6555982. Checked the new C_l (0.3) and closed alcove (7.3) definitions, the new bullet, the SL2 x SL2 Check, the new Needs entry and the alcove docstring by computation (A1 x A1, B2 with m | l and m not dividing l, GL2, torus), against Tau Ceti fundamentalAlcove/highestRoot/componentPairing and Mathlib IsIrreducible at the pins, and against AST notes Definition 3.18 and Theorem 3.21 (sample target 7.3; 0.4 as affected text). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 19 sorry warnings only; fingerprint kinds (0.3 strengthened, 7.3 editorial) confirmed. Previous review was of #7892; its untouched-text remark carried as C04. Andersen 2003 and Jantzen 1987 not readable.",
+  "text": "6a74818f5c4c8627",
+  "supplier_gaps": "add"
+ }
+}
