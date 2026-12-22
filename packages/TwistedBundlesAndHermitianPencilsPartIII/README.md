@@ -602,9 +602,14 @@ fibre map ι_φ of φ is a map of pairs (A.X, D_A) → (L.X, D_L) (20.3(a)).
 
 **Checks.**
 
-- The constant dilated family of P over a base curve C, with deg Δ = 0, has a travel from
-  (P, R, 0) for the product path R, with φ an evaluation at any place and σ_1, …, σ_e evaluations at
-  e distinct places (20.3, Checks): the cost κ = 0 suffices because deg Δ = 0.
+- If the base curve C has a place, the constant dilated family of P over C, with deg Δ = 0, has a
+  travel from (P, R, 0) for the product path R, with φ an evaluation at a place and σ_1, …, σ_e
+  evaluations at e distinct places, for any e ≥ 1 such that C has e places (20.3, Checks): the cost
+  κ = 0 suffices because deg Δ = 0 ≤ 0·e.
+- Places are needed: over k = ℝ the conic C : u² + v² + w² = 0 in ℙ² is a base curve with
+  C(ℝ) = ∅, so it has no place. A dilated family over C, such as a constant one with deg Δ = 0, has
+  no evaluation, hence no travel from any (A, R, κ): the degree bound does not supply the e ≥ 1
+  evaluations.
 - κ·e bounds the degree: a dilated family with deg Δ = 1 has no travel from (A, R, 0).
 
 Locator: OAI26lib, SurfaceDeformation/Dilation.lean (Dilation.Travel). Status: definition.
@@ -667,9 +672,11 @@ f∘g = a, b∘g = c and g^*y = u. SchemeAndStackFoundations §5.14 proves, and 
   𝔸¹, the dilatation is Spec k[t, u]/(t·u), whose component {t = 0} is a line over the origin, while
   the blow-up of the ideal (t, 0) = (t) is X itself.
 
-Locator: OAI26lib, SurfaceDeformation/Sprout.lean (Sprout). The formal library's structure asks y
-regular and the lifting property only for regular u; under the hypotheses of 21.2 it has the same
-objects (21.2, route). Status: definition.
+Locator: OAI26lib, SurfaceDeformation/Sprout.lean (Sprout). The source represents sections by
+ambient functions satisfying its sheaf-membership predicate Reg (NumberTheory/Transcendence
+Geo/Proj/Line.lean of the same repository, which the zero section satisfies), not by the regularity
+of Conventions (iii); its structure asks this of y and of the test sections u, so its lifting and
+uniqueness clauses are the universal property above. Status: definition.
 *Needs:* TwistedBundlesAndHermitianPencilsPartII 3.1; SchemeAndStackFoundations Layer 5 (its section on
 dilatations); Tau Ceti
 `TauCeti.AlgebraicGeometry.InvertibleSheaf`.
@@ -836,7 +843,8 @@ in k: E echoes Y along b⁻¹(C ∖ good(δ)) at level n.
   echoes along ∅ always hold.
 
 Locator: OAI26lib, SurfaceDeformation/Sweep.lean (Deep). The formal library quantifies over its
-Sprout structures (21.1, Locator) rather than over all dilatations. Status: definition.
+Sprout structures, which are the dilatations of 21.1 with sections represented through its predicate
+Reg (21.1, Locator). Status: definition.
 *Needs:* §§21.1 and 22.1; TwistedBundlesAndHermitianPencilsPartII 3.1.
 
 ### 22.4 The depth statement
@@ -924,7 +932,8 @@ EtaleCohomologyFoundations §0.7; PurityForFlatCohomology §0.2; RankGapsOnThick
 ### Examples
 
 - The constant dilated family of a panel over a base curve, with the product path, carries
-  evaluations at every place and travels of cost 0 (20.2–20.4, Checks).
+  evaluations at every place and, when the base curve has a place (as ℙ¹ always does), travels of
+  cost 0 (20.2–20.4, Checks).
 - The dilatation of v by t^N over 𝔸¹ is the affine plane with coordinates (t, u), v = t^N u; its
   zero section echoes it along the line t = 0 (21.1 and 22.4, Checks).
 
@@ -1272,7 +1281,7 @@ RankGapsOnThickCrosses §1.2.
   identity cover travels with r = id, δ = 1 and cost 0 in the degree bound.
 - For a panel U with U.X and D_U smooth, the identity data (24.1, Checks) are sufficient at n = 1 as
   soon as a travel from (U, R_S, 0) exists, for instance that of the constant dilated family of U
-  (20.4, Checks).
+  over ℙ¹, which has places (20.4, Checks).
 
 ### Dependencies
 

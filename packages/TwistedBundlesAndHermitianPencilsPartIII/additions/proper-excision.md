@@ -10,14 +10,15 @@ is homotopy cartesian, naturally in `K` and in the square. Hence there is a long
 `⋯ → H^q(X, K) → H^q(Z, i^*K) ⊕ H^q(X′, g^*K) → H^q(E, K|_E) → H^(q+1)(X, K) → ⋯`, natural in `K`
 and in the square. No noetherian, finite-presentation or invertibility hypothesis is imposed.
 Route: check the square on stalks at a geometric point `x̄` of `X`. If `x̄` lies in `Z`, the map
-`K → Ri_* i^*K` is bijective on stalks, and so is `Rg_* g^*K → Ri_* Rg_E* g_E^* i^*K`, since proper
-base change (§F.2.1) identifies both stalks with the cohomology of the geometric fibre `g⁻¹(x̄)`,
-which lies in `E`. If `x̄` lies outside `Z`, the two corners supported on `Z` have zero stalks, and
-`K_x̄ → (Rg_* g^*K)_x̄` is bijective: proper base change identifies the target with the cohomology of
-`g⁻¹(x̄)`, which is universally homeomorphic to the spectrum of the separably closed field of `x̄`,
-so that topological invariance (§F.0.4) leaves only `K_x̄` in degree 0. In both cases the square of
-stalks is cartesian. The case of a blow-up along a closed subscheme of finite type is Stacks,
-Étale Cohomology, Lemmas 0EW5 and 0EW3. *Needs:* §§0.7, F.0.4 and F.2.1.
+`K → Ri_* i^*K` is a quasi-isomorphism on stalks, and so is `Rg_* g^*K → Ri_* Rg_E* g_E^* i^*K`,
+since proper base change (§F.2.1) identifies both stalks with `RΓ(g⁻¹(x̄), g^*K)` on the geometric
+fibre `g⁻¹(x̄)`, which lies in `E`. If `x̄` lies outside `Z`, the two corners supported on `Z` have
+zero stalks, and `K_x̄ → (Rg_* g^*K)_x̄` is a quasi-isomorphism: proper base change identifies the
+target with `RΓ(g⁻¹(x̄), g^*K)`, and `g⁻¹(x̄)` is universally homeomorphic to the spectrum of the
+separably closed field of `x̄`, so topological invariance (§F.0.4) identifies `RΓ(g⁻¹(x̄), g^*K)`
+with the complex `K_x̄`, in its own degrees: the fibre adds no higher direct images. In both cases
+the square of stalks is homotopy cartesian. The case of a blow-up along a closed subscheme of
+finite type is Stacks, Étale Cohomology, Lemmas 0EW5 and 0EW3. *Needs:* §§0.7, F.0.4 and F.2.1.
 
 **Checks.**
 
