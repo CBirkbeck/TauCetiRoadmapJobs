@@ -1,0 +1,1171 @@
+{
+ "roadmap": "ArithmeticTensorProductFormulaPartIV",
+ "title": "Arithmetic tensor product formula, part IV",
+ "parent": "ArithmeticTensorProductFormula",
+ "summary": "Specification layer of the induction on the dimension of flats (Parts IV-IX of the family serving the elliptic-curve and Tate-Shafarevich end goals): scales and largeness, closeness and balance certificates, circuits with sign sums, permutation calls and tagged functions, sorting and lookup bounds, paid functions, the objects at a scale with Feedback, Speed and Trip, the four classes of the induction (stated), exact deployment of tasks by one worker, and wire templates with the stamp class.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Scales and largeness",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Scale",
+     "statement": "A scale is a tuple of naturals k, M, R0, R, dS (free values) and S, dp, dJ, dH, dT, r0, r, s, p, J, H, T, h, P, E, q with 1 <= k <= M, M >= g, R0 >= g*M, R >= g*R0, dS >= g*R (g = 10^18), S = 2^dS, dp = M*S, dJ = S^2, dH = 10*dJ, dT = S^4, r0 = 2^R0, r = 2^R, s = 2^S, p = 2^dp, J = 2^dJ, H = 2^dH, T = 2^dT, h = p^10000, P = 2^h*h/s^4, E = T*P, q = H/p^20, and S >= g*dS, dp >= g*S, dJ >= g*dp, dT >= g*dJ, h >= g*dT.",
+     "hypotheses": [
+      "natural-number division is floor"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Scale.lean (Scale)"
+     },
+     "prerequisites": [],
+     "api": [
+      {
+       "name": "Scale.ofFree",
+       "role": "existence",
+       "statement": "For k, M, R0, R, dS with 1 <= k <= M, M >= g, R0 >= g*M, R >= g*R0, dS >= g*R there is exactly one scale with these free values: the last five inequalities follow."
+      },
+      {
+       "name": "Scale.pow_two",
+       "role": "structure",
+       "statement": "Every derived value is a power of two; P = 2^(h + 10000*dp - 4S), q = 2^(dH - 20*dp), and q divides H with H/q = 2^(20*dp)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_dim_zero",
+       "kind": "degenerate",
+       "statement": "No scale has dimension 0."
+      },
+      {
+       "name": "exact_divisions",
+       "kind": "computation",
+       "statement": "P/q/T is a power of two, so the page count 2k*(P/q/T) is exact."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Scale.Large",
+     "statement": "Large_k(Q): for all large M, then all large R0, then all large R, then all large dS (nested Filter.atTop eventualities), every scale of dimension k with these values has Q. (i) Large_k is closed under conjunction and monotone along implications at every scale of dimension k; (ii) if k >= 1 and Large_k(Q), some scale of dimension k has Q.",
+     "hypotheses": [
+      "k >= 1 in (ii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Scale.lean (Scale.Large, Scale.Large.mono, Scale.Large.and, Scale.Large.exists_scale)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Filter.atTop",
+      "mathlib:Filter.Eventually",
+      "mathlib:Filter.Eventually.and",
+      "mathlib:Filter.Eventually.mono"
+     ],
+     "api": [
+      {
+       "name": "Scale.Large.and",
+       "role": "conjunction",
+       "statement": "(i), first clause"
+      },
+      {
+       "name": "Scale.Large.mono",
+       "role": "monotonicity",
+       "statement": "(i), second clause"
+      },
+      {
+       "name": "Scale.Large.exists_scale",
+       "role": "nonemptiness",
+       "statement": "(ii)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "large_zero",
+       "kind": "degenerate",
+       "statement": "Large_0(Q) holds for every Q, so (ii) needs k >= 1."
+      },
+      {
+       "name": "order_matters",
+       "kind": "non-example",
+       "statement": "Q = [R0 >= M^2] satisfies Large_k but no fixed bound on R0 works for all M."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Two errors",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "Near",
+     "statement": "x ~_z y iff some integer d has |x - y - 2^z d| <= 2^(-z) (rationals). Clauses (i)-(vii): reflexive, symmetric, small and divisible differences, exponents e >= z, monotone in z, translation; finite sums lose ceil(log2|I|); shifts by 2^i lose |i|; integer coefficients of k bits lose k; transitivity at r < min(m, n); 2^i a ~_n 0 for |i| >= n + m; bit counts of products and sums of coefficients.",
+     "hypotheses": [
+      "rationals x, y, u; naturals z, z', k, m, n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Near.lean (Near, Coeff, Near.sum, Near.shift, Near.mul_coeff, Near.trans, Near.far)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "gap:ap-closeness-calculus",
+      "mathlib:Nat.clog",
+      "mathlib:Nat.le_pow_clog"
+     ],
+     "api": [
+      {
+       "name": "Near.sum",
+       "role": "sums",
+       "statement": "(ii)"
+      },
+      {
+       "name": "Near.shift",
+       "role": "shifts",
+       "statement": "(iii)"
+      },
+      {
+       "name": "Near.mul_coeff",
+       "role": "coefficients",
+       "statement": "(iv)"
+      },
+      {
+       "name": "Near.trans",
+       "role": "transitivity",
+       "statement": "(v)"
+      },
+      {
+       "name": "Near.far",
+       "role": "far terms",
+       "statement": "(vi)"
+      },
+      {
+       "name": "Coeff.mul",
+       "role": "bit counts",
+       "statement": "(vii)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "not_near",
+       "kind": "characterisation",
+       "statement": "2^z + 2^(-z) ~_z 0 with d = 1."
+      },
+      {
+       "name": "log_loss",
+       "kind": "non-example",
+       "statement": "1/4 ~_2 0 three times but 3/4 is not 2-close to 0."
+      },
+      {
+       "name": "strict_trans",
+       "kind": "non-example",
+       "statement": "0 ~_1 1/2 ~_1 1 but 0 is not 1-close to 1."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Balance",
+     "statement": "Bal_(L,H,m)(f; lo, hi): low clause |sum f(i) t(lo i)| <= 2^(c+m) for tests |t(l)| <= 2^(c+L l); high clause sum f(i) t(lo i, hi i) in 2^(c-Lm) Z for t(l,u) in 2^(c-Hu) Z. (i) cut: z + m <= L(b+1), z + Lm <= H(b+1) give sum f ~_z the sum over lo, hi <= b; (ii) monotone, zero, transfer; (iii) products add masses and counters; (iv) one term; (v) sums over J at mass n >= ceil(log2|J|) + m; (vi) high clause from divisibility; (vii) Bal iff sum_l 2^(Ll)|F_l| <= 2^m and F_(l,u) in 2^(Hu-Lm) Z.",
+     "hypotheses": [
+      "L, H, m naturals; I finite; lo, hi : I -> N; f : I -> Q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Balance.lean (Ent, Balance, Balance.cut, Balance.pair, Balance.pi, Balance.sigma, Balance.sum, Balance.unit, Balance.scalar, Balance.high_of_ent)"
+     },
+     "prerequisites": [
+      "target:2.1"
+     ],
+     "api": [
+      {
+       "name": "Balance.cut",
+       "role": "cut",
+       "statement": "(i)"
+      },
+      {
+       "name": "Balance.pair",
+       "role": "products",
+       "statement": "(iii)"
+      },
+      {
+       "name": "Balance.sum",
+       "role": "sums",
+       "statement": "(v)"
+      },
+      {
+       "name": "Balance.meaning",
+       "role": "characterisation",
+       "statement": "(vii), no library counterpart"
+      },
+      {
+       "name": "comparison",
+       "role": "compatibility",
+       "statement": "A certificate gives a table of ArithmeticTensorPrices 6.1; a table with these exponents gives a certificate at mass m + ceil(log2|R|)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cut_edge",
+       "kind": "computation",
+       "statement": "f = 1, lo = 5, L = 1 forces m >= 5; the cut at b = 4 gives only z = 0."
+      },
+      {
+       "name": "weights",
+       "kind": "non-example",
+       "statement": "f = (1, -1), lo = (0, 1): sum 0 but least mass 2; a mass-0 certificate would make the cut claim 0 ~_1 1."
+      },
+      {
+       "name": "denominator",
+       "kind": "computation",
+       "statement": "1/2 with counters 0 has mass m iff L m >= 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Circuits on encoded types",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "Gates",
+     "statement": "An encoding of alpha is an injective map into words on a set of pins; width = number of pins (0 if infinite). Standard encodings: bits, numerals on ceil(log2 n) bits, Z(m) by the offset code, options by the option code, signs as options of a bit, products and families by concatenation, naturals and integers on infinitely many pins. Gates(f, k): the pin bits of f(a) are derivable over B2 from those of a in at most k steps (derivations with situations alpha, constants free).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Wire/Deck.lean (Bus, width, Cost, Gates); Sign.lean (signEquiv)"
+     },
+     "prerequisites": [
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.5",
+      "roadmap:BooleanCircuitsAndBitArithmetic §4.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §7.3",
+      "mathlib:Nat.card",
+      "mathlib:Nat.clog"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "codes_only",
+       "kind": "characterisation",
+       "statement": "On {0, 3} with 2-bit numerals [a = 3] is a bit, 0 gates; on all codes it needs 1."
+      },
+      {
+       "name": "sign_code",
+       "kind": "computation",
+       "statement": "Signs 0, -1, +1 are (0,0), (1,1), (1,0); (0,1) is no code."
+      },
+      {
+       "name": "widths",
+       "kind": "computation",
+       "statement": "Naturals width 0, signs 2, Z(2) 3."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "Tagged",
+     "statement": "Checks(f, g, k): f(x) = sum over u in {0,1}^b of s(x, u), b <= g, Gates(s, k). Permutation calls (dst, src, tgt) of arity n, width w; valid iff dst bijective and tgt(dst i) = src i; idle call. Tagged(f, n, w, N, g, k): f(x) = sum over t-tuples of calls of F(x, c) * prod [c_i valid] with t <= N and Checks(F, g, k).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/CheckSpec.lean (Checks, Call, Call.Valid, Call.eval, Call.idle, Tagged)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "mathlib:SignType",
+      "mathlib:Function.Bijective"
+     ],
+     "api": [
+      {
+       "name": "Call.valid_idle",
+       "role": "example",
+       "statement": "The idle call is valid."
+      },
+      {
+       "name": "Call.card_valid",
+       "role": "counting",
+       "statement": "The valid calls number n! 2^(n w)."
+      },
+      {
+       "name": "Tagged.int",
+       "role": "integrality",
+       "statement": "Sign sums and tagged functions take integer values."
+      }
+     ],
+     "tests": [
+      {
+       "name": "valid_count",
+       "kind": "computation",
+       "statement": "n = w = 1: 2 of 4 triples are valid."
+      },
+      {
+       "name": "no_calls",
+       "kind": "degenerate",
+       "statement": "t = 0 reduces Tagged to Checks."
+      },
+      {
+       "name": "half",
+       "kind": "non-example",
+       "statement": "1/2 is not a sign sum."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "Gates.rules",
+     "statement": "Cost rules: composition and pairing add; projections and changes of encoding along equalities free; one gate per binary or unary function; maps between finite types 64(1+|alpha|)(width beta + width alpha); products of signs 65536|iota|; addition, comparison, truncated subtraction 16n beyond inputs; multiplication span(x)*2048*(1+span x+span y); quotient and remainder span(x)*65536*(1+span x+span y); integer of Z(m) 65536(1+ceil(log2 m)); ready encodings (validity and all-zero updated with 1024*width gates) closed under options, products and families.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Sign.lean (Gates.truth, Gates.prod_sign); Wire/Nat.lean (addNat, ltNat, subNat); Wire/Arith.lean (mulNat, qrNat); Wire/Int.lean (Signed.svalue); Wire/Bus.lean (Ready, Ready.test)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.4",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.5",
+      "roadmap:BooleanCircuitsAndBitArithmetic §5.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §5.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §5.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §6.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §6.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §7.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §7.3",
+      "mathlib:Nat.clog"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sign_mask",
+       "kind": "non-example",
+       "statement": "Product of (0, -1) needs the flag mask, else the non-code (0,1)."
+      },
+      {
+       "name": "truncation",
+       "kind": "computation",
+       "statement": "3 - 5 truncates to 0 while the difference mod 8 is 6."
+      },
+      {
+       "name": "nested_options",
+       "kind": "characterisation",
+       "statement": "The all-zero bit keeps validity linear in the width for nested options."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Sorting and batched lookup",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "Bitonic.network_sorted",
+     "statement": "N_h: N_0 empty; N_(h+1) = N_h on both halves, the layer with mask 2^(h+1)-1 and bit h, then the merge M_h on both halves. (i) N_h has at most h^2 layers; for every relation on records its output is x o pi for a permutation pi; for every key into a linear order the keys of the output are nondecreasing.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Sort/Pass.lean (Pass, network, length_network, perm, sorted)"
+     },
+     "prerequisites": [
+      "roadmap:BooleanCircuitsAndBitArithmetic §8.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §8.4",
+      "roadmap:ComparisonSortingAndSelection §4.1",
+      "roadmap:ComparisonSortingAndSelection §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "h2",
+       "kind": "computation",
+       "statement": "h = 2: 1,0,1,0 -> 0,1,0,1 -> 0,0,1,1; all 0-1 inputs for h <= 4 sorted."
+      },
+      {
+       "name": "mirror_vs_directed",
+       "kind": "non-example",
+       "statement": "The directed form puts the minimum of {2,3} on 3 in phase 1; N_2 never on the larger position."
+      },
+      {
+       "name": "any_relation",
+       "kind": "degenerate",
+       "statement": "The empty relation exchanges every pair; output still a permutation."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Gates.reorder_wire",
+     "statement": "With C_sort(n, w) = 2^64 (1+n)(1+ceil log2 n)^2 (1+ceil log2 n + w): (ii) (kappa, delta) -> delta o Tuple.sort kappa has Gates C_sort(n, k + width alpha + width beta), kappa -> sigma C_sort(n, k + width alpha + ceil log2 n), kappa -> sigma^-1 2^32 C_sort(n, k + width alpha); (iii) forward fill 65536(1+width alpha) n; (iv) batched lookup (d, a) -> d o a with 2^80 C_sort(|iota|+|K|, width iota + width alpha).",
+     "hypotheses": [
+      "alpha linearly ordered with finite-width encoding and comparison of k gates; beta finite width"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Sort/Reorder.lean (sortCost, Gates.reorder_wire, Gates.sortIdx_wire, Gates.sortRank_wire); Sort/Batch.lean (fill, Gates.fill_wire, batch, Gates.batch_wire)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §7.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §8.4",
+      "roadmap:BooleanCircuitsAndBitArithmetic §9.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §9.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §10.1",
+      "mathlib:Tuple.sort",
+      "mathlib:Tuple.eq_sort_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "stability",
+       "kind": "non-example",
+       "statement": "Keys (1,0,1): sort is (1,0,2); (1,2,0) is monotone but not stable."
+      },
+      {
+       "name": "forward",
+       "kind": "non-example",
+       "statement": "Fill of (none,a,none,b,none) is (none,a,a,b,b), not the backward fill."
+      },
+      {
+       "name": "lookup",
+       "kind": "computation",
+       "statement": "d = (x, y), a = (1,0,1) gives (y, x, y)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Certificates of an upper price",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "Paid",
+     "statement": "Paid(V, f, a) for views on R^k of finite X, f : X -> Q, a real: least relation closed under mono, zero, here (f seen at one point, cost 0), mul (costs add), pull (along s with W seeing at least the pull-back), wires (sum over Y_i seen at p_i, q_i, cost + sum |p_i - q_i| ceil log2|Y_i|), mix (cost + 8 k r ceil log2|I| when the support lies within r of a point), place (push-forward along x -> r x + p, cost times r). (i) constants at 0; scalar multiples; finer views; finite products add costs.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Paid.lean (Paid, Paid.const, Paid.mul_left, Paid.weaker, Paid.prod)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §3.1",
+      "mathlib:EuclideanSpace",
+      "mathlib:Nat.clog"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "negative",
+       "kind": "characterisation",
+       "statement": "Only 0 is paid at a negative cost."
+      },
+      {
+       "name": "wire",
+       "kind": "computation",
+       "statement": "[y = y'] with y at p, y' at q is paid at |p - q| ceil log2|Y|."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "Paid.sound",
+     "statement": "(ii) If L is a layout of finite X on R^k and Paid(view of L, f, a), then H(L, f) <= a ln 2 for every exact price H on R^k over Q. Stated here; proved in ArithmeticTensorProductFormulaPartV.",
+     "hypotheses": [
+      "exact price over Q (nats)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Barrier/Sound.lean (Trace, Trace.sound, bound)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "f = 0 has H = -infinity."
+      },
+      {
+       "name": "not_tight",
+       "kind": "computation",
+       "statement": "|Y| = 3: 2 ln 2 against ln 3 per unit length; equal for |Y| = 4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The objects at a scale and the compression property",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "Scale.Taggable",
+     "statement": "Pages {0..n_pg-1}, exteriors, scratches, addresses, fetch, slots, sockets, settings, inputs, workers, ticks at a scale; w is taggable if Tagged(w, 2^h, h s^104, s, P s^128, P s^128).",
+     "hypotheses": [
+      "a scale c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/FeedbackSpec.lean (Page, Exterior, Scratch, Socket, Worker, Taggable, fetch)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "integer",
+       "kind": "non-example",
+       "statement": "1 is taggable, 1/2 is not."
+      },
+      {
+       "name": "fetch",
+       "kind": "computation",
+       "statement": "fetch at n_ex reads scratch 0."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "Scale.Plan",
+     "statement": "Commands (settings per tick, addresses per tick and slot, exponent in Z(r^3 E)) with value 2^e sum_u prod_t w(...); plans (b <= C_pl bits, gate-bounded map to commands or none) with value the sum over bit strings.",
+     "hypotheses": [
+      "a scale c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/FeedbackSpec.lean (Cmd, Plan, Cmd.eval, Plan.eval)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_plan",
+       "kind": "degenerate",
+       "statement": "The plan giving none has value 0."
+      },
+      {
+       "name": "exponent",
+       "kind": "computation",
+       "statement": "Exponent e+1 doubles the value."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "Scale.Prepared",
+     "statement": "Lanes (Z/2)^dH, slices, unlanings; prepared networks (rows, pin injection, six step permutations and shifts, coordinates, flags with Gates h^2, sign tables) and their values g(upsilon, x) = sum_j 2^j coeff_g(upsilon, x, j). An unlaning exists as q divides H.",
+     "hypotheses": [
+      "a scale c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/FeedbackSpec.lean (Lane, Slice, Unlane, Prepared, Prepared.coeff, Prepared.eval)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.1",
+      "target:6.1",
+      "mathlib:ZMod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unlaning",
+       "kind": "computation",
+       "statement": "H/q = 2^(20 dp)."
+      },
+      {
+       "name": "zero_network",
+       "kind": "degenerate",
+       "statement": "A zero sign table gives value 0."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "definition",
+     "name": "Scale.Feedback",
+     "statement": "Feedback(c): some taggable w and unlaning upsilon such that every prepared network g has a plan p with g(upsilon, x) ~_(10 r E) p(w, x) for all exteriors x.",
+     "hypotheses": [
+      "a scale c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/FeedbackSpec.lean (Feedback)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "high_terms",
+       "kind": "computation",
+       "statement": "A network supported on j >= 10 r E is approximated by the empty plan."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Fast functions, acceleration and trips",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "Scale.Fast",
+     "statement": "Partitions (pages onto Tip_k x {0..P/q/T-1}); fast functions: a, b <= T^100000, gate-bounded instruction map (exponent in Z(E s^300), codes and tick lists per lane), local function with Checks(C_loc, C_loc); value as filed.",
+     "hypotheses": [
+      "a scale c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/SpeedSpec.lean (Partition, FastInst, Fast, Fast.eval)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.1",
+      "target:3.2",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "k1",
+       "kind": "computation",
+       "statement": "For k = 1 a partition splits pages between the poles +-e_0."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "railView",
+     "statement": "Socket view of a partition, rail view on Tip_k -> A, return rail ret(z) = [z(-,i) = z(+,i) for all i]; the return rail on 2^n letters is paid at 2 k n.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/TripSpec.lean (pole, railView, returnRail, socketView)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:7.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "k1",
+       "kind": "computation",
+       "statement": "k = 1: the wire between -e_0 and +e_0, paid at 2n."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "definition",
+     "name": "Scale.Speed",
+     "statement": "Speed(c): for every partition and taggable worker there are a fast function f and d with prod_t w(y_t) ~_(r^5 E) f(y) + d(y), |d| <= 2^(E s^400), and d paid under the socket view at 2kE - E/r^100 for every family of settings.",
+     "hypotheses": [
+      "a scale c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/TripSpec.lean (Speed)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:5.1",
+      "target:6.1",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_worker",
+       "kind": "degenerate",
+       "statement": "w = 1 satisfies the clauses with d = 0 and a one-instruction fast function."
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "definition",
+     "name": "Scale.Trip",
+     "statement": "Trip(c): n <= E <= n + E/r^900, |A| = 2^n, d with ret ~_(r E) d, |d| <= 2^(E s^500), Paid(rail view, d, 2kE - E/r^500).",
+     "hypotheses": [
+      "a scale c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/TripSpec.lean (Trip)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:5.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "direct_payment",
+       "kind": "non-example",
+       "statement": "The direct payment of the rail costs more than 2kE - E/r^500."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "The four classes of the induction",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "definition",
+     "name": "FeedbackClass",
+     "statement": "(F) k >= 1, not F_(k+1) => Large_k(Feedback); (S) k >= 2, not F_(k+1) => Large_k(Speed); (D) k >= 2 => Large_k(Feedback => Speed => Trip); (B) k >= 2, F_k => Large_k(not Trip). Stated here; proved in Parts VII (F), VIII (S), IX (D), V (B).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Goal.lean (SpeedAPI, DiagonalAPI, BarrierAPI); Press/FeedbackAPI.lean (FeedbackAPI); Euc/Frame.lean (Flat)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:6.4",
+      "target:7.3",
+      "target:7.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "k0",
+       "kind": "degenerate",
+       "statement": "Large_0(false) holds, so the meeting of the classes needs k >= 1."
+      },
+      {
+       "name": "scalewise",
+       "kind": "characterisation",
+       "statement": "(D) is scale-wise and gives Large_k(Trip) from Large_k(Feedback), Large_k(Speed)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Exact deployment of tasks by one worker",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "Scale.Tasks",
+     "statement": "Processors (state machines reading one bit per step, 8 m q steps at arity m), dictionaries, jobs (size, key, sources; uses of a page), rosters (jobs and exponent; value 2^e sum_u prod outputs), tasks (dictionary, n, b <= C_t, gate-bounded plan of rosters, quota clause) and their values.",
+     "hypotheses": [
+      "a scale c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/TaskSpec.lean (Processor, Dictionary, Job, Roster, Tasks, Tasks.eval)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:6.1",
+      "target:6.2",
+      "mathlib:SignType"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "multiplicity",
+       "kind": "computation",
+       "statement": "Two sources on one page count twice."
+      },
+      {
+       "name": "arity",
+       "kind": "degenerate",
+       "statement": "A job of size 0 reads one chunk."
+      },
+      {
+       "name": "quota",
+       "kind": "characterisation",
+       "statement": "The quota binds only rosters of nonzero value."
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "ballot_balanced",
+     "statement": "For h >= 2, finite Sigma, C, columns kappa(sigma, j), the rounded and capped multiplicative-weights vote x_j: if 2|Sigma|(|C| + n) < 2^(10h) then 2h #{j : kappa(sigma,j) = a, x_j = b} <= (h+2) #{j : kappa(sigma,j) = a} + 10 h^3.",
+     "hypotheses": [
+      "h >= 2",
+      "2|Sigma|(|C| + n) < 2^(10h)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Deploy/Ballot.lean"
+     },
+     "prerequisites": [
+      "gap:rme-mw-balanced-splits",
+      "mathlib:Real.log"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rounding",
+       "kind": "computation",
+       "statement": "h = 2: 1 -> 2 either way; 4 -> 7 or 3."
+      },
+      {
+       "name": "ties",
+       "kind": "computation",
+       "statement": "h = 2, one sigma, one column, three jobs: x = (0, 0, 1)."
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "LoadTag.verify_iff",
+     "statement": "For finite nonempty iota, finite K, ready finite-width encodings, n >= |iota| + |K| and w at least a record's width: the call passes the order-and-agreement test and is valid iff v = d o a and the call is that of the stable sorting permutation; the test has Gates 2^50 (1+n)(1+w).",
+     "hypotheses": [
+      "iota nonempty",
+      "n >= |iota| + |K|"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Deploy/LoadTag.lean (test, test_gates, verify_iff)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §10.4",
+      "mathlib:Tuple.sort",
+      "mathlib:Tuple.eq_sort_iff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "wrong_claim",
+       "kind": "non-example",
+       "statement": "d = (5,7), a = (1): v = (5) fails every call; v = (7) passes exactly one valid call."
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "Scale.deploy",
+     "statement": "Deploy(c) holds at every scale: one taggable worker w has, for every task t, a plan p with t(x) = p(w, x) exactly; hence Large_k(Deploy) for every k (the deployment class).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Deploy/Result.lean (deploy, deployAPI); TaskSpec.lean (Deploy, DeployAPI)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.2",
+      "target:3.3",
+      "target:4.2",
+      "target:6.1",
+      "target:6.2",
+      "target:9.1",
+      "target:9.2",
+      "target:9.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §10.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_task",
+       "kind": "degenerate",
+       "statement": "The task with no rosters is realised by the empty plan."
+      },
+      {
+       "name": "every_k",
+       "kind": "degenerate",
+       "statement": "k = 0 is vacuous; k >= 1 from Deploy at every scale."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Wire templates against dual-test prices",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "Stamp.Quote",
+     "statement": "Markets (finite sites, supply wires with costs >= 0, marked wires of cost 0, tolerance eps > 0, connected by paid wires), requests on demand wires (ends, widths, mark allowance, mass), pins and ask, quotes against dual-test prices over Q.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/StampSpec.lean (Market, Request, ask, Quote)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §8.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "paid_connectivity",
+       "kind": "non-example",
+       "statement": "Two sites joined only by a marked wire are no market."
+      },
+      {
+       "name": "marked_demand",
+       "kind": "computation",
+       "statement": "A demand along a marked wire with mu = omega has quote 0."
+      },
+      {
+       "name": "paid_demand",
+       "kind": "computation",
+       "statement": "A demand of width 1 along a paid wire of cost gamma has quote gamma."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "definition",
+     "name": "Stamp.Form",
+     "statement": "Keys (widths <= w, exponent in Z(b), counters <= b), loads padded to w bits, forms (valid predicate, sign maps per site), tickets 2^e sum_load prod_s sign_s, marked, charge, hw(w, b, B) = B (1+w+b)(1+ceil log2(w+b))^100.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/StampSpec.lean (Key, Load, Form, Form.ticket, marked, charges, hardware)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_load",
+       "kind": "degenerate",
+       "statement": "Widths 0 give one load and ticket 2^e prod sign_s."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "definition",
+     "name": "Stamp.Offers",
+     "statement": "Sound forms (total, balance at mass N mass(r), locality, widths, mark, price, test and gate clauses), Offers(M, D, N, L, H, B), and the stamp class: for every market some N > 0 such that for every finite D and L, H > 0 some B > 0 has Offers.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/StampSpec.lean (Sound, Offers, API)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.1",
+      "target:10.1",
+      "target:10.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_request",
+       "kind": "degenerate",
+       "statement": "D empty, mu = 0: the one-key form is sound when B >= 2|A| + 6."
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "kind": "theorem",
+     "name": "Stamp.api",
+     "statement": "The stamp class holds. Route T2 (the library's six steps) given ArithmeticTensorPricesPartII 8.4(a)-(b), ArithmeticTensorPrices 1.3(a) and BooleanCircuitsAndBitArithmetic 4.4; the law class is used only through comparison and the pseudometric wire laws.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Stamp.lean (Engine.sound, API instance); Stamp/Minimum.lean; Stamp/Buy.lean; Stamp/Grid.lean"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.3",
+      "target:10.3",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:ArithmeticTensorPrices §1.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §4.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "diameter",
+       "kind": "computation",
+       "statement": "Paid wires a-b, b-c of costs 1, 2 give d_p(a, c) <= 3."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§2.2",
+    "§2.3",
+    "§3.1"
+   ],
+   "what": "layouts, exact prices on R^k over Q, views"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIII",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "flats and (F_d)"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§8.4"
+   ],
+   "what": "dual-test prices, their laws (a) and separation (b)"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§1.3",
+    "§3.1",
+    "§3.6"
+   ],
+   "what": "sup-norm transference, P-closeness, and the added calculus of P-closeness"
+  },
+  {
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§1.5",
+    "§4.3",
+    "§4.4",
+    "§5.1",
+    "§5.2",
+    "§5.3",
+    "§6.1",
+    "§6.2",
+    "§7.2",
+    "§7.3",
+    "§8.3",
+    "§8.4",
+    "§9.2",
+    "§9.3",
+    "§10.1",
+    "§10.4"
+   ],
+   "what": "circuits, derivations, codes, arithmetic, validity tests, bitonic networks, stable sorting, batched lookup, lookups checked by a permutation"
+  },
+  {
+   "roadmap": "ComparisonSortingAndSelection",
+   "sections": [
+    "§4.1",
+    "§4.2"
+   ],
+   "what": "comparator networks and the zero-one principle"
+  },
+  {
+   "roadmap": "RegretMinimizationAndEquilibria",
+   "sections": [
+    "§1.2",
+    "§2.3"
+   ],
+   "what": "Hedge, and the added multiplicative weights against best responses with balanced splits"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartV",
+   "what": "Layer 1, 2.1, 5.1, the proof of 5.2, 7.2, 7.4, the barrier class (B)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVI",
+   "what": "1.2, 6.4, the feedback class (outline), 9.4, 10.1, 10.3, RegretMinimizationAndEquilibria 2.3(a)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVII",
+   "what": "Layers 1-4, 6.1, 6.3, 6.4, the feedback class (F), Layers 9-10"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVIII",
+   "what": "Layers 1-7, the speed class (S), Layer 9, 10.3"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIX",
+   "what": "1.2, 2.1, 5.2, 6.4, 7.3, 7.4, Layer 8 (induction step, diagonal class), Layers 9-10"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "ap-closeness-calculus",
+   "title": "Calculus of P-closeness",
+   "neededBy": [
+    "2.1"
+   ],
+   "detail": "For complex numbers and integers P, P', Q, R, k, m >= 0: (1) finite sums lose ceil(log2|I|); (2) shifts by 2^i lose |i|; (3) Gaussian-integer coefficients with |a| <= 2^k lose k; (4) transitivity at R < min(P, Q); (5) 2^i a is P'-close to 0 for |i| >= P' + m, |a| <= 2^m. Route written in the README contract.",
+   "needs": "ArithmeticTensorPrices §3.1 proves only symmetry, monotonicity and the sum of two; the general calculus of P-closeness for complex numbers is missing.",
+   "supplier": "ArithmeticTensorPrices",
+   "section": "Layer 3: Integral determinants under two errors (new §3.6)"
+  },
+  {
+   "slug": "rme-mw-balanced-splits",
+   "title": "Multiplicative weights against best responses; balanced splits",
+   "neededBy": [
+    "9.2"
+   ],
+   "detail": "(a) For payoffs in [0, R] and 0 < eps <= 1, Hedge at eta = eps/R gives sum_t M(i_t, j) <= (1+eps) sum_t <q_t, M(i_t, .)> + (R/eps) ln|J|, hence rows of mean at most (1 + 2 eps) v for N >= R ln|J|/(eps^2 v). (b) The sequential colouring minimising the potential Phi_j has Phi_n <= 2|S| and #{i in S : c_i = b} <= (1/2 + eps)|S| + ln(2|S|)/(2 eps). Not a corollary of RegretMinimizationAndEquilibria 1.2 (additive bound).",
+   "needs": "RegretMinimizationAndEquilibria states Hedge with an additive regret bound only; the multiplicative (1 + eps) form and the balanced split by a potential are missing.",
+   "supplier": "RegretMinimizationAndEquilibria",
+   "section": "Layer 2: two-player zero-sum matrix games (new §2.3)"
+  }
+ ]
+}
