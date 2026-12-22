@@ -215,7 +215,7 @@
         "api": [],
         "tests": [
           {"name": "exhaustive", "kind": "computation", "statement": "383,985 pairs on ≤ 3 vertices with identifiers in [5]: acceptance iff the description is the instance."},
-          {"name": "connectivity of D needed", "kind": "non-example", "statement": "P = at least three vertices: the path 1–2 with D = path ⊔ {7} would be accepted."}
+          {"name": "connectivity of D needed", "kind": "non-example", "statement": "'D connected' follows from D ∈ P ⊆ F; it is needed when the last clause reads a predicate Q on all descriptions with P = Q ∩ F: for Q = at least three vertices, the path 1–2 with D = path ⊔ {7} would be accepted without it."}
         ]},
        {"id": "3.2", "kind": "theorem", "name": "universalScheme_portNumbers",
         "statement": "On finite connected anonymous graphs with port numbers, every P closed under lifts (hence independent of the port numbering) is certified by the identifier-free star test on (D, g) (same D, deg v = deg_D g(v), g(N(v)) = N_D(g(v)), D ∈ P), with m(m−1)/2 + ⌈log₂ m⌉ bits, m = n.",
@@ -224,7 +224,8 @@
         "prerequisites": ["target:1.1", "target:1.3", "target:1.4", "target:1.5", "roadmap:ExpanderGraphs §5.1", "tauceti:SimpleGraph.Hom.IsCovering"],
         "api": [],
         "tests": [
-          {"name": "bipartiteness", "kind": "characterisation", "statement": "Bipartiteness is closed under lifts; non-bipartiteness is not (the 6-cycle covers the triangle)."}
+          {"name": "bipartiteness", "kind": "characterisation", "statement": "Bipartiteness is closed under lifts; non-bipartiteness is not (the 6-cycle covers the triangle)."},
+          {"name": "converse fails", "kind": "non-example", "statement": "P = port_v(u) = port_u(v) on every edge has a one-label star scheme reading no identifier, but is not closed under lifts: by the identity, the 4-cycle with port 0 back and 1 forward (not in P) is a lift of the alternately numbered 4-cycle (in P)."}
         ]},
        {"id": "3.3", "kind": "theorem", "name": "pathLowerBound",
         "statement": "For verifiers reading id(v), λ(v), deg v and per port the neighbour's label and far port, on finite connected graphs with any identifiers and port numberings, every scheme for paths and every n ≥ 3: every accepted labelling of the path with ports 0 back, 1 forward takes at least √⌊n/3⌋ values; s(n) ≥ ½ log₂⌊n/3⌋ − 1.",
@@ -238,7 +239,7 @@
        {"id": "3.4", "kind": "theorem", "name": "zarankiewicz_two_two_le",
         "statement": "For n ≥ 1, a bipartite graph between two n-sets without a four-cycle has at most (n/2)(1 + √(4n − 3)) ≤ (3/2)n^(3/2) edges; SimpleGraph.zarankiewicz n n 2 2 ≤ (n/2)(1 + √(4n − 3)).",
         "hypotheses": ["n ≥ 1"],
-        "locator": {"source": "GoosSuomela2016", "where": "Sect. 5.3, pp. 13–15 (a cycle in a colour class; the four-cycle count replaces the Bondy–Simonovits theorem)"},
+        "locator": {"source": null, "where": "written here (the counting of pairs that bounds the Zarankiewicz number for the four-cycle; [GS] Sect. 5.3 uses the Bondy–Simonovits theorem instead and does not contain this count)"},
         "prerequisites": ["mathlib:SimpleGraph.zarankiewicz", "mathlib:SimpleGraph.completeBipartiteGraph", "mathlib:SimpleGraph.Free", "mathlib:sq_sum_le_card_mul_sum_sq", "mathlib:Real.sqrt"],
         "api": [],
         "tests": [
@@ -251,7 +252,8 @@
         "prerequisites": ["target:1.1", "target:1.3", "target:1.5", "target:3.4"],
         "api": [],
         "tests": [
-          {"name": "numeric witness", "kind": "computation", "statement": "r = 0, q = 1, n = 2^20: 4^(s+1) > 682.7 forces s ≥ 4."}
+          {"name": "numeric witness", "kind": "computation", "statement": "r = 0, q = 1, n = 2^20 + 1 (odd): 4^(s+1) > 682.7 forces s ≥ 4 in (i), (ii), (iv)."},
+          {"name": "n odd needed", "kind": "degenerate", "statement": "(i) at even n: no instance, s(n) = 0, and at r = 0 the bound 4 > (2/3)√n fails for even n ≥ 36; likewise (ii) on the cycles alone."}
         ]},
        {"id": "3.6", "kind": "theorem", "name": "symmetryLowerBound",
         "statement": "On finite connected graphs with identifiers, the property of having an automorphism other than the identity has no scheme of any radius with labels of o(n²) bits. Status: exact statement, outline route.",

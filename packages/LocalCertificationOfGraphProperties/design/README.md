@@ -7,7 +7,7 @@ In local certification a prover writes a label at each vertex of a graph and a v
 The headline theorems:
 
 - *Spanning trees.* On a connected graph with identifiers and a selected set T of edges, the radius-one test on pairs (root identifier, distance) has an accepted labelling exactly when T is a spanning tree, and then its accepted labellings are the maps v ↦ (id(r), dist_T(v, r)), one for each vertex r.
-- *Lower bounds.* For "n is odd", "not bipartite", "exactly one marked vertex" and "the selected edges form a spanning tree", every scheme of radius r on a class containing all m-cycles with identifiers at most m² satisfies (q·2^(s(n)+1))^(4r+2) > (2/3)√n for n ≥ 4r + 3, with q = 2 for marks and 1 otherwise; so s(n) is not o(log n).
+- *Lower bounds.* For "n is odd", "not bipartite", "exactly one marked vertex" and "the selected edges form a spanning tree", every scheme of radius r on a class containing all m-cycles with identifiers at most m² satisfies (q·2^(s(n)+1))^(4r+2) > (2/3)√n for n ≥ 4r + 3, with n odd for the first two properties, and q = 2 for marks and 1 otherwise; so s(n) is not o(log n).
 - *Exactly one accepted labelling.* On a port map with k ≥ 1 ports and roots R, on any vertex set, at most one labelling by a depth and a port passes the parent test, by the distances to R and the least ports towards R, and one passes exactly when every vertex reaches R. On a finite connected map with one root exactly one labelling passes the sum check, for weights in any commutative monoid, and every vertex then holds the total weight.
 - *Block systems at radius one.* On a finite port map partitioned into connected blocks led by names, a system of equations in the block totals with exactly one solution compiles to a radius-one test that exactly one labelling passes, and its headers are that solution.
 
@@ -28,7 +28,7 @@ Layer 1 sets up instances, views, environments and coverings, the models of veri
 - **Ports.** Ports are numbered from 0: a vertex of degree d has the ports 0, …, d − 1, and a port map with k ports has the ports [k] at every vertex.
 - **Routes.** Every route is complete from Mathlib, Tau Ceti, the cited roadmaps and earlier sections, except that of 3.6, whose statement is exact and whose route is an outline of the proof of [GS] Theorem 6.1.
 - **The formal library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, folder `lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/`. It is machine-written and unrefereed and is cited by file and declaration name. It proves forms of 1.2–1.3, 2.3–2.4 and Layer 4 with four ports, names in [M] and values in ℕ; each locator says which form. No route below rests on it.
-- **Formal statements.** The companion Lean file declares the definitions `PortMap`, `PortMap.induce` (1.2), `PortMap.env` (1.3), `IsRootedForest`, `IsSubtreeTotal` (2.3), `IsIntervalNumbering` (2.4), `ParentTest` (4.3), `SumCheck` and `NameCheck` (4.5), and states 2.1(b), 2.3(a), 2.4(a), 3.4, 4.1, 4.3(b)–(c) and 4.5(a)–(b).
+- **Formal statements.** The companion Lean file declares the definitions `PortMap`, `PortMap.induce` (1.2), `PortMap.env` (1.3), `IsRootedForest`, `IsSubtreeTotal` (2.3), `IsIntervalNumbering` (2.4), `ParentTest` (4.3), `SumCheck` and `NameCheck` (4.5), and states 2.1(b), 2.3(a), 2.4(a), 3.4, 4.1, 4.3(b)–(c) and 4.5(a)–(b). It also states the two other headlines: the working form of 3.5, with instances with identifiers (1.1), their views of radius r (1.3) and verifiers of radius r (1.5) as definitions; and 4.8(a)–(c) for every sum scheme, with sum schemes (4.6), masked environments (4.7) and the systems of 4.8 with their test as definitions.
 
 ## Layer 1: Instances, schemes and locally checkable labellings
 
@@ -146,7 +146,7 @@ Define:
 - A verifier on instances of 1.1 has *radius r* when its decisions at v and at v′ agree whenever the views of radius r at v and v′ are isomorphic. It is a *star verifier* when they agree whenever the stars are isomorphic, and a *proof-labelling verifier* when they agree whenever the proof-labelling stars are isomorphic.
 - On port maps, a *local test* is a predicate T on pairs (environment over Λ, input); its verifier accepts λ at v when T holds at (environment of λ at v, x(v)).
 - (Λ, A) is a *scheme* for P on F when it is *complete* (every I ∈ P has an accepted labelling) and *sound* (on every I ∈ F not in P no labelling is accepted); the scheme *certifies* P on F. A *prover* is a map choosing an accepted labelling on each instance of P.
-- For Λ ⊆ `List Bool`, the *label size* of a scheme is s : ℕ → ℕ∞, where s(n) is the supremum, over the instances of P with n vertices, of the least size of an accepted labelling (which exists by completeness). The supremum of the empty family is 0, and s(n) may be ⊤. As P is closed under isomorphism it suffices to range over instances on [n].
+- For Λ ⊆ `List Bool`, the *label size* of a scheme is s : ℕ → ℕ∞, where s(n) is the supremum, over the instances of P with n vertices, of the least size of an accepted labelling (which exists by completeness). The supremum of the empty family is 0, and s(n) may be ⊤. For a verifier of radius r, a star verifier or a local test it suffices to range over instances on [n], as P is closed under isomorphism and such verifiers carry accepted labellings along isomorphisms (API below).
 
 The verifiers of radius r are the local verifiers of [GS] Sect. 2.1, which [GS] Definition 2.2 uses, and the locally checkable proofs of [F] Definition 4; the proof-labelling verifiers are the proof-labelling schemes of [F] Definition 3 and [GS] Sect. 3.1, with the ports and edge inputs of the incident edges added.
 
@@ -384,7 +384,7 @@ Locator: [F] Sect. 4.2, p. 9 (counting along a certified spanning tree); [GS] Se
 
 ## Layer 3: Universal schemes and lower bounds on label size
 
-Every property of finite connected graphs with identifiers has a scheme, with labels of order n² bits; with port numbers only, exactly the properties closed under lifts have one. Lower bounds come from gluing: by crossing two edges of a path at radius one, and by gluing two cycles at any radius, using a count of bipartite graphs without a four-cycle. Symmetry needs labels of order n².
+Every property of finite connected graphs with identifiers has a scheme, with labels of order n² bits; with port numbers only, every property closed under lifts has one. Lower bounds come from gluing: by crossing two edges of a path at radius one, and by gluing two cycles at any radius, using a count of bipartite graphs without a four-cycle. Symmetry needs labels of order n².
 
 ### 3.1 The universal scheme with identifiers
 
@@ -401,7 +401,7 @@ Locator: [GS] Sect. 6, p. 17 (any property of connected graphs, with proofs of O
 **Checks.**
 
 - All connected graphs on at most three vertices with identifiers in [5], against all graphs on subsets of [5] as descriptions (383,985 pairs): every vertex accepts exactly when the description is the instance.
-- Without "the graph of D is connected", take P = "at least three vertices": on the path 1 – 2, the description D = (path 1 – 2) ⊔ (isolated vertex 7) lies in P and passes every other condition at both vertices, so the path, which is not in P, would be accepted.
+- The clause "the graph of D is connected" follows from D ∈ P, as P ⊆ F and the graphs of F are connected. It is needed when the last clause is read through a predicate Q on all finite descriptions with P = Q ∩ F: for Q = "at least three vertices", on the path 1 – 2 the description D = (path 1 – 2) ⊔ (isolated vertex 7) satisfies Q and passes every other condition at both vertices, so without the clause the path, which is not in P, would be accepted.
 
 ### 3.2 The universal scheme with port numbers only
 
@@ -418,6 +418,7 @@ Locator: [GS] Theorem 7.1 with its proof, p. 26.
 **Checks.**
 
 - Bipartiteness is closed under lifts: compose a 2-colouring with the covering. Non-bipartiteness is not: the 6-cycle covers the triangle. So by 1.7 no local test certifies non-bipartiteness on a class containing both, while with identifiers it has a scheme with labels of order log n bits ([GS] Sect. 5.1, p. 12).
+- A scheme without identifiers does not make a property closed under lifts. Let P be the instances with port_v(u) = port_u(v) on every edge: it is closed under isomorphism, and the star verifier that reads no identifier and checks the equality on the incident edges certifies it with a single label. The 4-cycle v₀v₁v₂v₃ whose edges carry, in turn, the port 0 and the port 1 at both ends lies in P; with port 0 towards v_(i−1) and port 1 towards v_(i+1) it does not, the edge v₀v₁ being port 1 at v₀ and port 0 at v₁. The identity map, a covering (Tau Ceti `SimpleGraph.Hom.IsCovering`), makes the second a lift of the first, so P is not closed under lifts.
 
 ### 3.3 Paths at radius one: crossing edges
 
@@ -454,7 +455,7 @@ Locator: written here (the counting of pairs that bounds the Zarankiewicz number
 
 Let F be a class of graphs with identifiers and inputs that contains, for every m ≥ 3, every cycle on m vertices with identifiers in {1, …, m²} and any inputs, and let the verifier have radius r. Consider the properties: (i) n is odd; (ii) the graph is not bipartite; (iii) the input bits mark exactly one vertex (leader election); (iv) the edges selected by edge inputs in {0, 1}, as in 2.1, form a spanning tree.
 
-Prove: for each of them, every scheme for it on F with labels in `List Bool` satisfies (q·2^(s(n)+1))^(4r+2) > (2/3)√n for all n ≥ 4r + 3 (n odd in (i) and (ii)), with q = 2 in (iii) and q = 1 otherwise, the left side read as ⊤ when s(n) = ⊤. So s(n) is not o(log n). The working form: if β ∈ ℕ and every n-cycle of the property with identifiers in {1, …, n²} has an accepted labelling with labels of at most β bits, then (q·2^(β+1))^(4r+2) > (2/3)√n.
+Prove: for each of them, every scheme for it on F with labels in `List Bool` satisfies (q·2^(s(n)+1))^(4r+2) > (2/3)√n for all n ≥ 4r + 3 (n odd in (i) and (ii)), with q = 2 in (iii) and q = 1 otherwise, the left side read as ⊤ when s(n) = ⊤. So s(n) is not o(log n). The working form, for the same n: if β ∈ ℕ and every n-cycle of the property with identifiers in {1, …, n²} has an accepted labelling with labels of at most β bits, then (q·2^(β+1))^(4r+2) > (2/3)√n.
 
 Route. Split {1, …, n²} into blocks a₁, …, a_n of ⌊n/2⌋ identifiers and b₁, …, b_n of ⌈n/2⌉; C(a, b) is the n-cycle through a in increasing and b in decreasing order, a[1] adjacent to b[1]. Make it a yes-instance (in (iii) mark one vertex; in (iv) select every edge but the one joining the last vertices of a and b) and fix an accepted labelling with at most β bits. Colour the edge ab of the complete bipartite graph on {a_i} and {b_j} by the inputs and labels at a[1..2r+1] and b[1..2r+1] (in (iv) every edge there is selected): fewer than (q·2^(β+1))^(4r+2) colours. If the bound failed, some colour class would have more than (3/2)n^(3/2) of the n² edges and by 3.4 contain a four-cycle a₁b₁a₂b₂. Delete the edges a₁[1]b₁[1] and a₂[1]b₂[1] of C(a₁, b₁) and C(a₂, b₂), and join b₁[1] to a₂[1] and b₂[1] to a₁[1] (selected in (iv)): every vertex of the 2n-cycle C sees at radius r what it sees in one of C(a₁, b₁), C(a₂, b₂), C(a₂, b₁), C(a₁, b₂). The ball of a₂[t] or b₁[t] with t ≤ r lies in a₂[1..2r] ∪ b₁[1..2r] and carries the identifiers, inputs and labels it has in C(a₂, b₁), as the colours agree; likewise a₁[t] and b₂[t] with t ≤ r, in C(a₁, b₂). Any other vertex of a_i ∪ b_i has the ball it has in C(a_i, b_i), which does not contain both ends of the deleted edge. Here n ≥ 4r + 3 gives every block 2r + 1 recorded vertices, makes balls paths, and keeps the unselected edge of (iv) out of the recorded part. So C, whose identifiers lie in {1, …, (2n)²}, is accepted; but C has 2n vertices, is bipartite, has two marked vertices, and has 2n − 2 selected edges: a no-instance in each case.
 
@@ -464,7 +465,8 @@ Locator: [GS] Theorem 5.1, p. 12, proved in Sects. 5.3–5.4, pp. 13–17. The r
 
 **Checks.**
 
-- At r = 0 and q = 1 the inequality reads 4^(s(n)+1) > (2/3)√n; for n = 2^20 the right side is (2/3)·1024 ≈ 682.7, so s(n) ≥ 4.
+- At r = 0 and q = 1 the inequality reads 4^(s(n)+1) > (2/3)√n; for the odd n = 2^20 + 1 the right side is (2/3)·√(2^20 + 1) ≈ 682.7, so s(n) ≥ 4 in (i), (ii) and (iv), as 4^4 = 256 < 682.7 < 4^5.
+- For (i) at an even n no instance has n vertices, so s(n) = 0, and at r = 0 the inequality 4 > (2/3)√n fails for every even n ≥ 36; the same holds for (ii) on the class of cycles alone. This is why (i) and (ii) take n odd.
 - At r = 0 and n = 3: blocks a_i of one identifier and b_j of two, C(a, b) a triangle, and the glued cycle a hexagon, even and bipartite.
 
 ### 3.6 Symmetry needs quadratic labels
@@ -688,18 +690,18 @@ Left to other roadmaps:
 - BooleanCircuitsAndBitArithmetic §3.1 states the unique solution of the gate equations of a circuit, the case of 4.1 for gates.
 - ArithmeticTensorPricesPartII §8.1 owns the maps with four ports of the diagonal argument, the case k = 4 of 1.2 on finite vertex sets. PlanarPricesInPositiveCharacteristic §2.2 owns the classes of the diagonal argument on those maps (open lifts, sparse minors, panel certificates, separators, amounts and mesoscopic separators); its environments and tests are those of 1.3 and 1.5 at k = 4, and its names and sums, its clause (c), is the case k = 4, A = ℕ of 4.5 with the comparison there. The panel certificates, merging rounds and certified separators of the diagonal argument belong to the NoPatchRuleByDiagonalization family.
 
-Not treated here: the lower bounds for non-3-colourability and for trees with a fixed-point-free automorphism ([GS] Theorems 6.3 and 6.4); the certification of minimum spanning trees; the classes of properties with schemes of a given label size and their relations to complements, to NP and to definability in logic ([GS] Sects. 7.3–7.5); self-stabilising algorithms that build certificates; and the cost of the tests of 4.5–4.8 as circuits.
+Not treated here: the lower bounds for non-3-colourability ([GS] Theorem 6.4) and for trees with a fixed-point-free automorphism ([GS] Theorem 6.3); the certification of minimum spanning trees; the classes of properties with schemes of a given label size and their relations to complements, to NP and to definability in logic ([GS] Sects. 7.3–7.5); self-stabilising algorithms that build certificates; and the cost of the tests of 4.5–4.8 as circuits.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-- `SimpleGraph`, `SimpleGraph.Adj`, `SimpleGraph.neighborSet`, `SimpleGraph.edgeSet`, `SimpleGraph.Walk`, `SimpleGraph.Reachable`, `SimpleGraph.Preconnected` (any two vertices reachable), `SimpleGraph.Connected` (nonempty and preconnected) (`Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean`).
+- `SimpleGraph`, `SimpleGraph.Adj`, `SimpleGraph.neighborSet`, `SimpleGraph.edgeSet` (`Mathlib/Combinatorics/SimpleGraph/Basic.lean`), `SimpleGraph.Walk` (`Mathlib/Combinatorics/SimpleGraph/Walk/Basic.lean`), `SimpleGraph.Reachable`, `SimpleGraph.Preconnected` (any two vertices reachable), `SimpleGraph.Connected` (nonempty and preconnected) (`Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean`).
 - `SimpleGraph.edist` (values in ℕ∞, ⊤ between unreachable vertices), `SimpleGraph.dist` and `SimpleGraph.dist_eq_zero_of_not_reachable` (`Mathlib/Combinatorics/SimpleGraph/Metric.lean`).
 - `SimpleGraph.induce` and `SimpleGraph.Iso` (`Mathlib/Combinatorics/SimpleGraph/Maps.lean`); `SimpleGraph.LocallyFinite`, `SimpleGraph.degree`, `SimpleGraph.neighborFinset` (`Mathlib/Combinatorics/SimpleGraph/Finite.lean`).
 - `SimpleGraph.IsTree` (connected and acyclic), `SimpleGraph.IsAcyclic`, `SimpleGraph.isTree_iff_existsUnique_path`, `SimpleGraph.Connected.exists_isTree_le` (`Mathlib/Combinatorics/SimpleGraph/Acyclic.lean`).
 - `SimpleGraph.cycleGraph` (`Mathlib/Combinatorics/SimpleGraph/CycleGraph.lean`), `SimpleGraph.Coloring`, `SimpleGraph.Colorable` (`Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean`), `SimpleGraph.IsBipartite` (`Mathlib/Combinatorics/SimpleGraph/Bipartite.lean`).
-- `SimpleGraph.zarankiewicz` (the largest number of edges of a K_(s,t)-free bipartite graph with parts of sizes m and n, `Mathlib/Combinatorics/SimpleGraph/Extremal/Zarankiewicz.lean`), `SimpleGraph.completeBipartiteGraph`, `SimpleGraph.Free` (`Mathlib/Combinatorics/SimpleGraph/Copy.lean`), `sq_sum_le_card_mul_sum_sq` (the square of a sum over a finite set s is at most #s times the sum of the squares, `Mathlib/Algebra/Order/Chebyshev.lean`), `Real.sqrt`.
+- `SimpleGraph.zarankiewicz` (the largest number of edges of a K_(s,t)-free bipartite graph with parts of sizes m and n, `Mathlib/Combinatorics/SimpleGraph/Extremal/Zarankiewicz.lean`), `SimpleGraph.completeBipartiteGraph` (`Mathlib/Combinatorics/SimpleGraph/Basic.lean`), `SimpleGraph.Free` (`Mathlib/Combinatorics/SimpleGraph/Copy.lean`), `sq_sum_le_card_mul_sum_sq` (the square of a sum over a finite set s is at most #s times the sum of the squares, `Mathlib/Algebra/Order/Chebyshev.lean`), `Real.sqrt`.
 - `Function.Involutive` (`Mathlib/Logic/Function/Basic.lean`), `Relation.ReflTransGen`, `WellFounded`, `Nat.find`, `Nat.clog`, `Real.logb`, `Finset.sum` over an `AddCommMonoid`, `ENat`, `List`.
 - `Prefunctor.IsCovering` (`Mathlib/Combinatorics/Quiver/Covering.lean`), cited in Scope and ownership only.
 - From Lean's core library: `WellFounded.fix`, `WellFounded.fix_eq`, `WellFounded.induction` (`Init/WF.lean`).
