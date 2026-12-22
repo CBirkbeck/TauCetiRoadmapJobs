@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ResolutionInPositiveCharacteristicPartV~1",
+  "head": "4c4c733d2dbb00a1921e23c238431dbcb9f78290",
+  "pr": 7897,
+  "folder": "ResolutionInPositiveCharacteristicPartV",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Scope: in scope by maintainers' decision 1 (openai/math lean/OAI at 25d68c0; graded resolution input of family 386). Seeded sample of 15 targets checked against the cached OAI26lib files (all sorry-free); 37 further OAI names checked by script. Adversarial pass over every section with computed instances (line k[t], cusp, index-2 frame, dimension zero). Automatic checks: full gate OK, dependency check 0 problems (79 roadmaps, 291 edges), section check 0 findings; lake env lean gives 8 sorry warnings only; #check of all 61 declarations; one-tactic probe closes none of the 8 theorems. Supplier citations resolved (ResolutionInPositiveCharacteristic §§3.1-3.3, LocalUniformization §2.6 and SchemeAndStackFoundations §4.26 at the open head; LocalFieldsRamificationPartII §5.3, DerivedDeRhamCohomology §0.23, ConeComplexesAndSubdivisions §§3.1-3.2 on main; PurityForFlatCohomology §5.11 and DerivedDeRhamCohomology §0.27 in this PR). Filed text: 7 sections compared, no departure. C01: Statuses gloss calls T2 'outlined in OAI26lib' though the cited files prove them. N01: whole-layer Needs citations for LocalUniformization §2.6 and SchemeAndStackFoundations §4.26. Human question: attribution of Lean names adapted from OAI26lib (Apache-2.0).",
+  "text": "69a376d06b7fb788",
+  "supplier_gaps": "add"
+ }
+}
