@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-SingularPoissonGeometry~1",
+  "head": "7354ce260f061e9edc32be3ac460f7a489968217",
+  "pr": 7688,
+  "folder": "SingularPoissonGeometry",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review: the smoothness criterion (README 2.5, a headline) has no source locator and no refereed statement was found in three web searches. Read: README, Suggested.lean, metadata, the automatic checks (all passed); Sniatycki, Ann. Inst. Fourier 53 (2003) section 8 at the journal's open archive. The book, Sjamaar-Lerman, Arms-Cushman-Gotay, Pflaum, Field and Schwarz could not be read through the sources service. No other step of the review was made.",
+  "text": "3edb0ab71cda7dc2",
+  "supplier_gaps": "add"
+ }
+}

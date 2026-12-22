@@ -1,0 +1,10 @@
+# Review of SingularPoissonGeometry (pull request #7688 at 7354ce2)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the tests of published and of personal mathematics fail for one of the four headline theorems. The smoothness criterion (README §2.5, repeated as clause (iii) of §4.6 and in the Summary) carries no source locator, and three web searches found no refereed statement of it. The field is symplectic geometry; the other three headlines are carried by Śniatycki (Ann. Inst. Fourier 53, 2003; Cambridge University Press, 2013), Schwarz (Topology 14, 1975), Arms–Cushman–Gotay (MSRI Publ. 22, Springer, 1991) and Sjamaar–Lerman (Ann. of Math. 134, 1991).
+
+The field: mathematics (singular symplectic and Poisson geometry). Sources and venues: the leaf theorem and the notion of a subcartesian Poisson space whose Hamiltonian derivations are vector fields are in Śniatycki, Ann. Inst. Fourier 53 (2003), 2257–2296, §8, Lemmas 13–14 and Theorem 9 (read at the journal's open archive; the README cites only the 2013 book). The book, Sjamaar–Lerman, Arms–Cushman–Gotay and Schwarz were verified by where their DOIs resolve, not read. The smoothness criterion: README §2.5 gives a route and no locator, although the neighbouring results all have one, and the description lists it as something the roadmap "adds"; the same holds for §1.3 (differential structures from dense subalgebras of `C₀(X)`) and the maximality clause of §1.6. Authors: none of the cited authors (Śniatycki, Sjamaar, Lerman, Arms, Cushman, Gotay, Pflaum, Field, Schwarz, Mather, Sikorski) matches the pull request's author, and no manuscript or repository of the author is cited. Line of research: singular reduction (Sjamaar–Lerman 1991). Lowest rung: the Sikorski carrier is defined directly on Mathlib's `TopologicalSpace` and `ContDiff`.
+
+## For the human reviewers
+
+- Does the roadmap belong with §2.5's smoothness criterion as a headline? It is a short corollary of the leaf theorem and Śniatycki's Zariski-dimension theorem, and the route given is correct as far as checked, but no refereed source states it.
