@@ -1,0 +1,53 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "LocalDifferentsThroughEmbeddingsPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Definition 2.3 (p. 18); Definition 2.7 and the paragraph after it (pp. 20–21), §2.2"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T20:15:12Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf, commit 25d68c0, Apache-2.0; machine-written, not refereed. Same file (sha256) and key as the other roadmaps of the family. Printed page numbers equal page positions (running heads checked: p. 21). Cite printed numbers only, never lines of build/main.tex."
+cited_for = ["3"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaFiniteness/Pad/{API, Global, Orbit, Radius, North, Expansion, Contact, Columns, Det, Discr, Fiber, Relative, Extension, Join}.lean; RankCircuits/Place/Wild.lean"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Pad/Global.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaFiniteness/Pad/Global.lean"
+fetched_at = "2026-12-22T20:16:03Z"
+sha256 = "575aeaf60d891513cbd151bcfe7c8812d5c135204f2bf7973709fe380f366d71"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; the same key as the other roadmaps of the family. Keyed by ShaFiniteness/Pad/Global.lean (the closed term pads : Pads). At the same commit and through the same service the triage also read ShaFiniteness/Pad/{API, Orbit, Radius, North, Expansion, Contact, Columns, Det, Discr, Fiber, Relative, Extension, Join}.lean and RankCircuits/Place/Wild.lean. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1", "2"]
+
+[[source]]
+id = "Serre1979"
+authors = "Jean-Pierre Serre"
+title = "Local Fields"
+year = 1979
+venue = "Graduate Texts in Mathematics"
+doi = "10.1007/978-1-4757-5673-9"
+locator_scheme = "chapter"
+locator = "Ch. I §6, Proposition 18; Ch. III §6, Proposition 13; Ch. IV §1, Propositions 2 and 4"
+url = "https://doi.org/10.1007/978-1-4757-5673-9"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1", "2"]
