@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15830 mistakes recorded on the board: 8889 misprints, 4171 errors, 2247 gaps, 523 unparsed bullets.
+15833 mistakes recorded on the board: 8892 misprints, 4171 errors, 2247 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -6975,6 +6975,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## CW
 
 - **Misprint** at equation (2.4), p.9, CW lines 392–398: the source says the gamma factor is Γ(b) for 0≤−b<a; it should be Γ(a); a=1,b=0 otherwise introduces a pole instead of Γ(1)=1; affects a stated result. Found by AutomorphicCongruences (#129 at bfa3205, 2026-10-27, codex gpt-6-astra).
+- **Misprint** at §4.8, printed p. 57, paragraph after Definition 4.26: the source says the second completeness condition is in Definition 4.26; it should be refer to Definition 4.25; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 09c55d0, 2026-12-22, codex gpt-6-astra).
 
 ## Cwikel
 
@@ -8232,6 +8233,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## EN18
 
 - **Misprint** at Example 3.5, p. 12 of the arXiv version: the source says the standard unknot has Thurston–Bennequin number `1`; it should be `−1`, by its own formula in §2.2; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
+- **Misprint** at Example 3.5, printed p. 12: the source says the standard Legendrian unknot has Thurston–Bennequin number 1; it should be −1; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 09c55d0, 2026-12-22, codex gpt-6-astra).
+- **Misprint** at Remark 3.4, printed p. 12: the source says the basepoint degree is twice the rotation number; it should be minus twice the rotation number; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 09c55d0, 2026-12-22, codex gpt-6-astra).
 - **Misprint** at Remark 3.4, printed p. 12 (published p. 114): the source says the basepoint degree is twice the rotation number; it should be minus twice that number, as the appended errata confirm; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at fe5bb77, 2026-12-22, codex gpt-6-astra).
 - **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable of the `i`-th component has degree twice the rotation number; it should be minus twice the rotation number, as in its §3.1; affects nothing; corrected in print at the errata list appended to the arXiv version (its last page). Found by SymplecticContactAndFloerTopologyDictionary (#41651 at ffdbfa0, 2026-12-21, claude fable).
 - **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable has degree twice the rotation number; it should be minus twice; affects nothing; corrected in print at the errata list of the arXiv version. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
