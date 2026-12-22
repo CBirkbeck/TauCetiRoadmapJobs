@@ -1,0 +1,18 @@
+{
+ "additions": [
+  {
+   "slug": "dissociated-size",
+   "supplier": "AlmostPeriodicityAndBohrSets",
+   "layer": "Layer 5: compact abelian groups, Chang's lemma and the quasi-polynomial Bogolyubov–Ruzsa lemma",
+   "id": "5.6",
+   "title": "The size of a dissociated set"
+  },
+  {
+   "slug": "noncrossing-split",
+   "supplier": "SymbolicMethodAndCombinatorialClasses",
+   "layer": "Layer 6: Catalan families and Narayana numbers",
+   "id": "6.5",
+   "title": "A triangle on every pair that crosses no member of a non-crossing set"
+  }
+ ]
+}
