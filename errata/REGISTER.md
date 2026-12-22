@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15839 mistakes recorded on the board: 8896 misprints, 4172 errors, 2247 gaps, 524 unparsed bullets.
+15843 mistakes recorded on the board: 8896 misprints, 4175 errors, 2248 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -14800,6 +14800,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## MIL86
 
 - **Error** at Lemma 6.7 and the exponent in Theorem 0.2, printed pp. 337 and 299: the source says the torsion contribution omits a unipotent-dimension term; it should be use the corrected exponent and contribution; affects a stated result; corrected in print at MIL88 §6, Lemma 6.3 and Proposition 6.4, printed p. 94. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 970c840, 2026-12-22, codex gpt-6-astra).
+- **Error** at Lemma 6.7, printed p. 337: the source says the source omits a unipotent-dimension contribution to the exponent; it should be include that contribution and the corrected general exponent; affects a stated result; corrected in print at MIL88 §6, Lemma 6.3 and Proposition 6.4, printed p. 94. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 9d31013, 2026-12-22, codex gpt-6-astra).
 - **Gap** at Proposition 1.15, printed p. 310: the source says the source's argument omits the off-slope kernel and cokernel comparison; it should be include that comparison; affects the proof; corrected in print at MIL88 §8, printed p. 100. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at ad84bdb, 2026-12-21, codex gpt-6-astra).
 
 ## Miller–Sturmfels
@@ -15062,7 +15063,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Corollary 1.5 proof, printed p. 8: the source says the proof chooses a pencil containing an arbitrary smooth ample divisor; it should be justify a pencil or reduce to a case admitting one; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 970c840, 2026-12-22, codex gpt-6-astra).
 - **Error** at Corollary 1.5 proof, printed p. 9: the source says the blow-up Picard decomposition uses a single exceptional coefficient; it should be allow one coefficient for each connected component of the center; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 970c840, 2026-12-22, codex gpt-6-astra).
 - **Gap** at Corollary 1.5, proof, printed p. 8: the source says the source chooses a smooth pencil in the ample divisor's own linear system; it should be justify this step or pass through an appropriate cover; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at ad84bdb, 2026-12-21, codex gpt-6-astra).
+- **Gap** at Corollary 1.5, proof, printed p. 8: the source says the source starts a pencil from an arbitrary smooth ample divisor; it should be supplied with a suitable pencil construction or a reduction to one; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 9d31013, 2026-12-22, codex gpt-6-astra).
 - **Error** at Corollary 1.5, proof, printed p. 9: the source says one exceptional-divisor coefficient for the blown-up centre; it should be allow an independent coefficient for each connected component; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at ad84bdb, 2026-12-21, codex gpt-6-astra).
+- **Error** at Corollary 1.5, proof, printed p. 9: the source says one exceptional-divisor coefficient for a possibly disconnected base locus; it should be use one coefficient per component and justify their restricted classes; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 9d31013, 2026-12-22, codex gpt-6-astra).
+- **Error** at Remark 1.6, printed p. 9: the source says the source proposes the power `deg L` of `O(Y)` on a surface; it should be use `deg L/(Y·Y)`; affects the proof; A conic in `ℙ²` gives restricted degree 4 instead of 1 for a degree-one `L`. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at 9d31013, 2026-12-22, codex gpt-6-astra).
 - **Gap** at the proof of Corollary 1.5, printed p. 8: the source says the source starts a pencil in the linear system of an arbitrary smooth ample divisor; it should be justify this step or supply another argument when the linear system has dimension zero; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at d6bf4bd, 2026-12-21, codex gpt-6-astra).
 - **Error** at the proof of Corollary 1.5, printed p. 9: the source says an arbitrary extended line bundle as a pullback times one power of the total exceptional divisor; it should be allow separate exceptional components when the centre is disconnected; affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFields (#40568 at d6bf4bd, 2026-12-21, codex gpt-6-astra).
 
