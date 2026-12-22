@@ -8,8 +8,17 @@ Jacobian) is a closed immersion of abelian varieties.
 
 Route. *The curve.* Take `H` a large multiple of a very ample divisor on `A^∨`, so large that
 `Hⁱ(A^∨, O(jH)) = 0` for every `i > 0` and `j ≥ 1` (Serre vanishing, SchemeAndStackFoundations §2.6),
-and let `Γ` be the intersection of `g − 1` general members of `|H|` through `0`, a smooth curve by
-Bertini's theorem over the infinite field `k` (SchemeAndStackFoundations §4.13); this is the curve of the
+and let `Γ` be the intersection of `g − 1` general members of `|H|` through `0`. Write `H = H₀ + H₁`
+with `H₀` very ample and `H₁` a positive multiple of `H₀`. Away from `0`, `Γ` is smooth by Bertini's
+theorem over the infinite field `k` (SchemeAndStackFoundations §4.13), applied on `A^∨ ∖ {0}` to the
+sections of `O(H)` vanishing at `0`: they contain the products `s₀s₁` of a section `s₀` of `O(H₀)`
+vanishing at `0` and a section `s₁` of `O(H₁)`, which give the pair of the morphism defined by the `s₀`,
+defined away from `0`, and the embedding defined by `O(H₁)`, followed by the Segre embedding, an
+immersion of `A^∨ ∖ {0}`. At `0`, `Γ` is smooth of dimension one, since `g − 1` general sections of
+`O(H)` vanishing at `0` have linearly independent differentials there, those differentials filling the
+cotangent space at `0` as `H` is very ample. Both conditions are open and nonempty on the space of
+`(g − 1)`-tuples of sections vanishing at `0`, which has `k`-points in their intersection as `k` is
+infinite. So `Γ` is a smooth curve; this is the curve of the
 classical proof that `A^∨` is a quotient of the Jacobian of `Γ` (Milne, *Jacobian Varieties*, Theorem
 10.1 and its proof, pp. 198–200). *Vanishing on twists.* Work over an algebraic closure of `k`. For an
 ample `L` on `A^∨`, the homomorphism `φ_L : x ↦ t_x^*L ⊗ L⁻¹` from `A^∨` to `Pic⁰(A^∨)` (E.5) has

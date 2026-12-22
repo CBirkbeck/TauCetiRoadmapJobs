@@ -320,8 +320,8 @@ EtaleCohomologyFoundations §F.3.
 
 - `Br(ℙ²_(𝔽_q)) = 0`. In dimension zero, `H²(Spec 𝔽_q, 𝔾_m) = Br(𝔽_q) = 0`, in agreement with Tau
   Ceti's `TauCeti.subsingleton_brauerGroup_of_finite`.
-- For elliptic curves `E`, `E′` over `𝔽_q` with traces `a ≠ b`, §2.3 gives `#Br(E × E′) = (a − b)²`, a
-  finite square.
+- For elliptic curves `E`, `E′` over `𝔽_q` with traces `a ≠ b`, `(C_ℚ)(E × E′, ℓ)` holds by §2.1 (b)
+  (second Check of §2.3), and §2.3 gives `#Br(E × E′) = (a − b)²`, a finite square.
 
 ### 2.3 The Artin–Tate formula
 
@@ -362,8 +362,10 @@ the determinant; and `α₁(Y) = χ(Y, O_Y) − 1 + dim Pic⁰` (MIL88, Remark 6
   so the right side is `1`.
 - Let `E`, `E′` be elliptic curves over `𝔽_q` with traces `a ≠ b`, so not isogenous, and
   `Y = E × E′`. Then `ρ = 2`, `N = ℤ²` with intersection matrix `((0, 1), (1, 0))`, of absolute
-  determinant `1`, and `α(Y) = 0 − 1 + 2 = 1`. The four products of Frobenius eigenvalues give the left
-  side `∏_(i,j)(1 − α_iβ_j/q) = q^(−4)·q²·Res(x² − ax + q, x² − bx + q) = q^(−4)·q²·q(a − b)² = (a − b)²/q`,
+  determinant `1`, and `α(Y) = 0 − 1 + 2 = 1`. The hypothesis `(C_ℚ)(Y, ℓ)` holds: a product `α_iβ_j` of
+  Frobenius eigenvalues of `E` and `E′` equal to `q` would force `β_j = ᾱ_i`, hence `b = a`, so `q` has
+  multiplicity `2 = ρ` in `P_2(Y, T)` and §2.1 (b) applies. The four products of Frobenius eigenvalues
+  give the left side `∏_(i,j)(1 − α_iβ_j/q) = q^(−4)·q²·Res(x² − ax + q, x² − bx + q) = q^(−4)·q²·q(a − b)² = (a − b)²/q`,
   so `#Br(Y) = (a − b)²`. With `q^α(Y)` in the numerator instead, `#Br(Y)` would be `(a − b)²/q²`, not an
   integer when `a − b = ±1`: the exponent belongs in the denominator.
 
@@ -965,7 +967,8 @@ Let `Γ` be a smooth projective geometrically connected curve over `K` with a `K
   normalization of the closure of `Γ` in a projective space over `B` and a resolution of it
   (AdicCoefficientsAndComparisonsPartII §0.11). `Y` is integral and dominates the Dedekind scheme `B`, so
   `π` is flat. `π_*O_Y` is a finite `O_B`-algebra inside `H⁰(Γ, O_Γ) = K`, hence equal to `O_B` because
-  `B` is normal, and Stein factorization gives connected geometric fibres. `Y` is regular and of finite
+  `B` is normal, and Zariski's connectedness theorem for the proper `π` with `π_*O_Y = O_B` (Stein
+  factorization, SchemeAndStackFoundations §4.9) gives connected geometric fibres. `Y` is regular and of finite
   type over the perfect field `𝔽_q`, hence smooth (SchemeAndStackFoundations §4.13), and the valuative
   criterion of properness extends the `K`-point to a section.
 - (b) For every `π` as in (a), with `J` the Jacobian of `Γ` (JacobianChallenge §D.8), `Br(Y) ≅ Ш(J/K)`
@@ -974,7 +977,7 @@ Let `Γ` be a smooth projective geometrically connected curve over `K` with a `K
   `𝔾_m` (SchemeAndStackFoundations §2.2), with the local conditions of §4.2.
 
 *Needs:* §4.2; AdicCoefficientsAndComparisonsPartII §0.11; JacobianChallenge §D.8;
-SchemeAndStackFoundations §§2.1, 2.2, 2.22 and 4.13.
+SchemeAndStackFoundations §§2.1, 2.2, 2.22, 4.9 and 4.13.
 
 **Checks.**
 
@@ -1021,7 +1024,9 @@ place `v` put on `K_v` the Haar measure giving its ring of integers measure `1`,
 `Lie(A)(K_v)` and to `A(K_v)`, and let `vol(∏_(v∉U) A(K_v))` be the product of the measures of the
 `A(K_v)`, `v ∉ U`, divided by the measure of `Lie(𝒜)(𝔸_K)/Lie(𝒜)(K)`. It does not depend on `ω` among the
 forms that generate `det ω_𝒜` over the same `U`: two of them differ by a unit `f` of `O(U)`, which
-multiplies the measure at `v` by `|f|_v`, and `∏_(v∉U) |f|_v = ∏_v |f|_v = 1` by the product formula.
+multiplies the measure at `v` by `|f|_v`, and `∏_(v∉U) |f|_v = ∏_v |f|_v = 1` by the product formula: with
+`|f|_v = q_v^(−ord_v(f)) = q^(−deg v · ord_v(f))` the product is `q` to the power minus the degree of the
+principal divisor of `f`, which is zero (Tau Ceti `TauCeti.Divisor.degree_principal`).
 Prove, for every such pair `(U, ω)`:
 
 - (a) if for some prime `ℓ`, `ℓ = p` allowed, the `ℓ`-primary part of `Ш(A/K)` is finite, then `Ш(A/K)`
@@ -1061,7 +1066,9 @@ colimit over them is exact: it gives `H⁰(B, E)` and `H¹(B, E)` as the kernel 
 (SchemeAndStackFoundations §2.6). So `E(𝒪_𝔸)/H⁰(B, E)` is an open subgroup of index `#H¹(B, E)` in
 `E(𝔸_K)/E(K)`, and the measure of `E(𝔸_K)/E(K)` is that of `E(𝒪_𝔸)` times
 `#H¹/#H⁰ = q^(−χ(B, E))`; for `E = Lie 𝒜` this is the factor `q^(−χ(B, Lie 𝒜))` in the measure of
-`Lie(𝒜)(𝔸_K)/Lie(𝒜)(K)`. At each place `v`, `𝒜(𝒪_v) → 𝒜(κ(v))` is onto with kernel of measure
+`Lie(𝒜)(𝔸_K)/Lie(𝒜)(K)`. At each place `v`, with `𝒪_v` the ring of integers of `K_v`, `𝒜(𝒪_v) → 𝒜(κ(v))`
+is onto, by henselian lifting along an affine open of the smooth `𝒜` over the complete, hence henselian,
+`𝒪_v` (SchemeAndStackFoundations §0.14), with kernel of measure
 `q_v^(−g)` times that of `Lie(𝒜)(𝒪_v)`, and that measure is `1` at every `v ∈ U`, where `ω` generates
 `det ω_𝒜`, so the product over `v ∉ U` of the measures of the `Lie(𝒜)(𝒪_v)` is that of `Lie(𝒜)(𝒪_𝔸)` (GS20, Proposition
 4.2); `#𝒜(κ(v)) = c_v · #𝒜⁰(κ(v))` by Lang's theorem for the identity component
@@ -1073,7 +1080,8 @@ equal to `q_v` to the power of its dimension and an abelian-variety factor (GS20
 Haar measures are Mathlib's `MeasureTheory.Measure.addHaarMeasure`.
 
 *Needs:* §§4.2–4.5; NeronModelsAndSemistableAbelianVarieties §§1.11, 2.2 and 2.3; ReductiveGroupsPartII
-§RG2.3.7; SchemeAndStackFoundations §§2.6 and 2.7; Mathlib `MeasureTheory.Measure.addHaarMeasure`.
+§RG2.3.7; SchemeAndStackFoundations §§0.14, 2.6 and 2.7; Mathlib `MeasureTheory.Measure.addHaarMeasure`;
+Tau Ceti `TauCeti.Divisor.degree_principal`.
 
 **Checks.**
 
@@ -1115,11 +1123,12 @@ Constant elliptic curves over `𝔽_q(t)`; Jacobians of curves with a rational p
 ### Dependencies
 
 §5.1 uses §4.2, AdicCoefficientsAndComparisonsPartII §0.11, JacobianChallenge §D.8 and
-SchemeAndStackFoundations §§2.1, 2.2, 2.22 and 4.13. §5.2 uses §§1.2, 2.2, 4.2, 4.4 and 5.1,
+SchemeAndStackFoundations §§2.1, 2.2, 2.22, 4.9 and 4.13. §5.2 uses §§1.2, 2.2, 4.2, 4.4 and 5.1,
 JacobianChallenge §§E.3 and E.8 (abelian varieties in Jacobians of curves) and
 AbelianSchemesAndArithmeticModuli §§A6.3 and A6.5. §5.3 uses §§4.2–4.5,
 NeronModelsAndSemistableAbelianVarieties §§1.11, 2.2 and 2.3, ReductiveGroupsPartII §RG2.3.7,
-SchemeAndStackFoundations §§2.6 and 2.7 and Mathlib's Haar measures. §5.4 uses §§5.2–5.3.
+SchemeAndStackFoundations §§0.14, 2.6 and 2.7, Mathlib's Haar measures and Tau Ceti's product formula
+`TauCeti.Divisor.degree_principal`. §5.4 uses §§5.2–5.3.
 
 ## Layer 6: The planar input
 
@@ -1288,9 +1297,11 @@ an isomorphism from `⊕_k V_(τ^(k))` onto `M_t`, and the map `v ↦ (R₁v, �
 
 **Checks.**
 
-- With `π_j = diag(I_j, 0)` on `κ^16`, replacing `diag(π₅, π₆)` on `κ^32` by two copies of one block,
-  `I₂ ⊗ π₈`, costs rank distance `(3 + 2)/32 = 5/32`.
-- `ρ(id) = 1` and `ρ(0) = 0`; for `D = π_j ⊗ π_k` on `κ^16 ⊗ κ^16`, `ρ = jk/256`.
+- With `π_j = diag(I_j, 0)` on `κ^8`, the rank distance from `diag(π₃, π₇)` on `κ^16` to two copies of
+  one block, `I₂ ⊗ π_j`, is `(abs(j − 3) + abs(7 − j))/16`: it is `1/4` for every `3 ≤ j ≤ 7` and larger
+  outside (`6/16` at `j = 2` and at `j = 8`). The difference of the rank fractions, `abs(10 − 2j)/16`, is
+  no substitute: it vanishes at `j = 5`, where the two operators differ by an operator of rank `4`.
+- `ρ(id) = 1` and `ρ(0) = 0`; for `D = π_j ⊗ π_k` on `κ^8 ⊗ κ^8`, `ρ = jk/64`.
 
 ### 7.2 Rank tests and their inputs
 
@@ -1313,7 +1324,8 @@ an input is *zero-sum* if `ξ = 0` and *charged* if `ξ ∉ H_t` (OAI26TCD, Defi
 
 ### 7.3 The rank-test exclusion
 
-The joint statement J6 at `p` says: assume `(P′)_p`. Let `h ≥ 1` and the signs be fixed, let `#H_t` be
+The joint statement J6 at `p` says, for every prime `ℓ ≠ p`, with `n = ℓ^t` and the letters and tests of
+§§7.1 and 7.2 for that `ℓ`: assume `(P′)_p`. Let `h ≥ 1` and the signs be fixed, let `#H_t` be
 bounded, let `s = s_t` be a prime power with `s ≍ t²`, and let `δ > 0`. If the letters admit
 simultaneous approximation, there is no family of tests, over an unbounded set of levels, with
 `log dim W = o(st)`, `ρ(T(a)) ≥ 1 − t^(−10)` on every zero-sum input and `ρ(T(a)) ≤ 1 − δ` on every
@@ -1324,7 +1336,8 @@ Theorem 2.20, p. 15). It is a named input: no statement here asserts it.
 
 ### Examples
 
-Rounding two diagonal blocks to one; tests with `n = 27` and a subgroup of order three.
+Two diagonal blocks replaced by two copies of one block; tests with `n = 27` and a subgroup of order
+three.
 
 ### Dependencies
 
@@ -1471,8 +1484,8 @@ order at most `1/c`. Let `s` be the power of `2` in `[t², 2t²)` and `R` the le
 `R ≥ t^13`. With the constants `A, C, δ` of J8: `qAR < q²A·t^13 ≤ t^14 = d` once `t ≥ q²A`, and
 `Cs/R < 2C·t^(−11) ≤ t^(−10)` once `t ≥ 2C`. J8 then gives tests with `q + 1` rows whose workspace has
 dimension `O(R^(2(q+1))) = O(t^(26(q+1)))`, so `log dim W = O(log t) = o(st)`, with the gap `1 − t^(−10)`
-against `1 − δ`, in letters that admit simultaneous approximation by J7 (iv). J6, which uses `(P′)_p`,
-excludes such tests.
+against `1 − δ`, in letters that admit simultaneous approximation by J7 (iv). J6 at that odd `ℓ`, which
+uses `(P′)_p`, excludes such tests.
 
 *Needs:* §§1.2–1.4, 6.1, 6.2, 7.3, 8.4 and 8.5; ArithmeticTensorPrices §8.5.
 
@@ -1967,11 +1980,13 @@ It leaves to other roadmaps, by section:
   projective `Y` over a finite field, fibred or not, of every dimension; §5.1 (b) proves the isomorphism
   `Br(Y) ≅ Ш(J/K)` for regular models with a section; and §5.3 proves that finiteness of one primary part
   of `Ш(A/K)` gives BSD(A) for every abelian variety `A`, with the L-function, `Ш` and the formula of
-  Layer 4, which §7.2 does not define. The converse arrows, from finiteness of the Brauer group or of
+  Layer 4, which MotivesAndAlgebraicCycles §7.2 does not define. The converse arrows, from finiteness of
+  the Brauer group or of
   `Ш(J)` back to divisor Tate and from BSD for `J` to the other three, and the equivalence itself remain
-  MotivesAndAlgebraicCycles §7.2's. §7.2's domain is smooth projective; §3.3 (b) carries the integral
+  MotivesAndAlgebraicCycles §7.2's. The domain of MotivesAndAlgebraicCycles §7.2 is smooth projective;
+  §3.3 (b) carries the integral
   statement over finite fields to smooth proper varieties by the Kummer argument from the open-variety
-  statement of §3.2 (b), and through §7.2 only in the projective case;
+  statement of §3.2 (b), and through MotivesAndAlgebraicCycles §7.2 only in the projective case;
 - Weil cohomology, cycle classes and the étale and crystalline realizations: MotivesAndAlgebraicCycles
   §§2.2, 2.4, 2.7 and 2.9; Kummer classes, traces, finite traces, finite-coefficient cohomology, adic
   realizations, continuous actions, topological invariance, purity, weak Lefschetz and Nagata
@@ -1999,8 +2014,8 @@ It leaves to other roadmaps, by section:
 - geometric prices: ArithmeticTensorPrices §§8.5, 9.2 and 9.3; spectral points: AsymptoticSpectra §§1.2
   and 3.1. SpectralPointsOfPlacedTensors defines spectral points on a party set and the wires `E_ab(q)`
   in the same way; this roadmap uses those definitions through the two roadmaps, and its grouping of
-  legs, wires and placed tensors (§§1.1–1.3) for `(P_L)`; dual-test prices, their objects, dual tests,
-  asymptotic order and laws, over every field and set of sites: ArithmeticTensorPricesPartII §8.4, of
+  legs, wires and placed tensors (SpectralPointsOfPlacedTensors §§1.1–1.3) for `(P_L)`; dual-test
+  prices, their objects, dual tests, asymptotic order and laws, over every field and set of sites: ArithmeticTensorPricesPartII §8.4, of
   which §6.3 states the case of a field of characteristic `p` on `ℝ²`, and `(P_L)` the existence there of one
   with Euclidean wire pseudometric; the description of a dual test over a field that is not a number field
   as membership in a span: Mathlib `Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff`, read through
@@ -2011,10 +2026,11 @@ It leaves to other roadmaps, by section:
   §1.21; limits of schemes, strict local rings, the recognition of henselizations, henselian lifting and
   Néron–Popescu desingularization,
   quasi-coherent cohomology, the comparison of fppf and étale cohomology, the Kummer sequences,
-  Hochschild–Serre, cohomology with supports, norms of line bundles, generic flatness, regular schemes and
+  Hochschild–Serre, cohomology with supports, norms of line bundles, Stein factorization, generic flatness,
+  regular schemes and
   Bertini's theorem, alterations, de Jong's alteration theorem, G-rings under henselization and
   completion, and the Chow blow-up formula: SchemeAndStackFoundations §§0.9, 0.12, 0.13, 0.14, 0.15,
-  0.31, 2.6, 2.7, 2.10, 2.11, 2.15, 3.5, 4.12, 4.13, 4.16, 4.19 and 5.7, and the universe invariance of sheaf
+  0.31, 2.6, 2.7, 2.10, 2.11, 2.15, 3.5, 4.9, 4.12, 4.13, 4.16, 4.19 and 5.7, and the universe invariance of sheaf
   cohomology, SchemeAndStackFoundations §2.26.
 
 Outside this roadmap: the proofs of the joint statements J6–J8, which occupy the manuscript's Parts I
@@ -2063,6 +2079,9 @@ theorems, and that of Layer 9 the planar input `(P′)_p` of §6.1, the one the 
   `TauCeti.Place.degree` (FieldTheory/FunctionField/Place/Basic.lean), `TauCeti.Place.Completion`
   (FieldTheory/FunctionField/Place/Completion/Basic.lean): global function fields, places, degrees
   and completions.
+- `TauCeti.Divisor.degree_principal` (FieldTheory/FunctionField/Divisor/ProductFormula.lean): the
+  principal divisor of a nonzero element of a function field has degree zero, with places weighted by
+  their degrees; the product formula used in §5.3.
 - `TauCeti.CoordTensor` and `TauCeti.CoordTensor.restrictLE` (LinearAlgebra/CoordTensor/Basic.lean),
   `TauCeti.asymptoticSpectrum` (Algebra/Order/AsymptoticSpectrum/Spectrum.lean): tensors on a finite
   party set, restriction and spectral points (Layer 6).
@@ -2106,7 +2125,9 @@ cohomology), §2.7 (cohomology with supports: the localization sequence, excisio
 in §5.3), §2.10 (fppf and étale cohomology of smooth groups), §2.11 (the Kummer sequences, fppf
 included), §2.15 (Hochschild–Serre), §2.22 (the cohomological Brauer group), §3.4 (Picard groups and
 divisor classes), §3.5 (norms of line bundles along finite locally free morphisms, with `sectionNorm`),
-§4.12 (generic flatness over an integral base), §4.13 (regular schemes, the regular locus of a scheme
+§4.9 (Stein factorization and Zariski's connectedness theorem, `f_*O_X = O_Y` for a proper `f` of
+Noetherian schemes giving geometrically connected fibres; used in §5.1), §4.12 (generic flatness over
+an integral base), §4.13 (regular schemes, the regular locus of a scheme
 locally of finite type over a perfect field is its smooth locus, resolution of curves and Bertini's
 theorem over an infinite field), §4.16 (alterations, finite over a nonempty open subscheme of the base),
 §4.19 (de Jong's alteration theorem), §5.1 (Chow groups and `Pic = CH¹`), §5.7
