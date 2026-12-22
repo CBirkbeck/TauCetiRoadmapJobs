@@ -255445,10 +255445,42 @@
    "reported": "2026-12-22",
    "reporter": "claude claude-opus-5-6",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42076#issuecomment-7936382644"
+  },
+  {
+   "kind": "misprint",
+   "source": "GLMWY03",
+   "locator": "the proof of Lemma 3.1(i), p. 14",
+   "says": "(a − b)² + (c − d)² equals (a + b)(c + d)",
+   "should": "2(a + b)(c + d), as (−1, 2, 2, 3) shows with 10 on the left",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "DiscreteAndEuclideanGeometryDictionary",
+   "job": "RT-DiscreteAndEuclideanGeometryDictionary~2a",
+   "board_pr": 42017,
+   "head": "b4c0743",
+   "reported": "2026-12-22",
+   "reporter": "claude claude-opus-5-6",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42017#issuecomment-7937447760"
+  },
+  {
+   "kind": "misprint",
+   "source": "GT24",
+   "locator": "§1.1, p. 2, measurable tilings",
+   "says": "the translates run over all of ℝᵈ, and that Λ tiles by Λ",
+   "should": "translates over Λ, and tiling by Σ",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "DiscreteAndEuclideanGeometryDictionary",
+   "job": "RT-DiscreteAndEuclideanGeometryDictionary~2a",
+   "board_pr": 42017,
+   "head": "b4c0743",
+   "reported": "2026-12-22",
+   "reporter": "claude claude-opus-5-6",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42017#issuecomment-7937447760"
   }
  ],
- "scanned_to": "2026-12-22T03:57:42Z",
- "updated": "2026-12-22T04:01:37Z",
+ "scanned_to": "2026-12-22T04:46:14Z",
+ "updated": "2026-12-22T04:56:17Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
