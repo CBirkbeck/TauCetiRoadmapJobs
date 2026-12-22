@@ -142,7 +142,7 @@ venue = "Essential Number Theory 2 (2023), 83-92"
 doi = "10.2140/ent.2023.2.83"
 arxiv = "2205.05287v3"
 locator_scheme = "theorem"
-locator = "Théorème 1, Proposition 3 and its proof, Théorème 2 and its proof, and Remarque 1 (arXiv v3)"
+locator = "Proposition 2, Lemme 3, Théorème 1 and its proof, Proposition 3 and its proof, Théorème 2 and its proof, and Remarque 1 (arXiv v3)"
 url = "https://arxiv.org/abs/2205.05287v3"
 fetched_from = "https://arxiv.org/pdf/2205.05287v3"
 fetched_at = "2026-12-20T20:02:03Z"
@@ -160,7 +160,7 @@ title = "Autour de la conjecture de Tate à coefficients Z_l pour les variétés
 year = 2009
 arxiv = "0902.1666v3"
 locator_scheme = "section"
-locator = "§2, its last paragraph (p. 5)"
+locator = "§2, its last paragraph, and Remarques 2.2, 3 (p. 5)"
 url = "https://arxiv.org/abs/0902.1666v3"
 fetched_from = "https://arxiv.org/pdf/0902.1666v3"
 fetched_at = "2026-12-20T20:02:09Z"
@@ -169,7 +169,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-20"
 version_note = "arXiv v3"
-cited_for = ["1.2"]
+cited_for = ["1.2", "3.3"]
 
 [[source]]
 id = "TAT66"

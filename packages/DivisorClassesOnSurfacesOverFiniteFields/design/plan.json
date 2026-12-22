@@ -406,39 +406,60 @@
      ],
      "locator": {
       "source": "AMB18",
-      "where": "Corollaries 1.2.2 and 1.2.3; KAH23 Proposition 3 and Theoreme 1 (arXiv v3)"
+      "where": "Corollaries 1.2.2 and 1.2.3; KAH23 Proposition 2, Lemme 3, Theoreme 1 and its proof, and Proposition 3 (arXiv v3)"
      },
      "prerequisites": [
       "target:1.2",
       "roadmap:MotivesAndAlgebraicCycles §7.2",
       "roadmap:DeligneWeightsAndPurity §9.6",
+      "roadmap:SchemeAndStackFoundations §0.9",
+      "roadmap:SchemeAndStackFoundations §3.5",
+      "roadmap:SchemeAndStackFoundations §4.12",
+      "roadmap:SchemeAndStackFoundations §4.13",
+      "roadmap:SchemeAndStackFoundations §4.16",
       "roadmap:SchemeAndStackFoundations §4.19",
+      "roadmap:EtaleCohomologyFoundations §0.8",
       "roadmap:EtaleCohomologyFoundations §F.0.4",
       "roadmap:EtaleCohomologyFoundations §F.6",
+      "roadmap:EtaleCohomologyFoundations §G.2",
       "roadmap:DeligneWeightsAndPurity §7.12",
       "roadmap:DeligneWeightsAndPurity §8.3"
      ],
      "api": [],
-     "tests": []
+     "tests": [
+      {
+       "name": "degreeOfCover",
+       "kind": "computation",
+       "statement": "q odd, l = 2, pi : P^1 -> P^1, [x:y] -> [x^2:y^2], finite flat of degree 2: pullback followed by the trace multiplies cl(O(1)) by 2 (trace of cl(pi^*O(1)) = cl(Norm pi^*O(1)) = cl(O(1)^2)), although the fibre over [0:1] has one geometric point; 1/2 exists in Q_2, not in Z_2, so the step from pi^-1(U) to U is rational only"
+      }
+     ]
     },
     {
      "id": "3.3",
      "kind": "theorem",
      "name": "tateDivisor_charP_of_surfaceTate",
-     "statement": "Given SurfaceTate(p): (a) Tate in codimension one (MotivesAndAlgebraicCycles §7.2) at every l != p for every smooth projective variety over every field finitely generated over F_p, and the open-variety form of 3.2 (b); (b) over a finite field, (C_Z)(X,l) for every smooth projective X; (c) over a finite field k, for every smooth projective X, every l != p and every root of unity zeta of order n, Frob acts semisimply on the generalized eigenspace of HQ(X) for zeta, which lies in the Q_l-span of the classes of line bundles on X over the degree-n extension k_n of k.",
+     "statement": "Given SurfaceTate(p): (a) Tate in codimension one (MotivesAndAlgebraicCycles §7.2) at every l != p for every smooth projective variety over every field finitely generated over F_p, and the open-variety form of 3.2 (b); (b) over a finite field k, for every smooth proper X over k (not necessarily projective) and every l != p, the Z_l-span of the image of the Kummer class cl_X : Pic X -> H^2(X_kbar, Z_l(1)) (the limit of the finite-level Kummer first Chern classes, pulled back to X_kbar, as in 1.1) is the Frob-fixed submodule; for X projective this is (C_Z)(X,l); (c) over a finite field k, for every smooth projective X, every l != p and every root of unity zeta of order n, Frob acts semisimply on the generalized eigenspace of HQ(X) for zeta, which lies in the Q_l-span of the classes of line bundles on X over the degree-n extension k_n of k.",
      "hypotheses": [
       "p prime",
-      "SurfaceTate(p)"
+      "SurfaceTate(p)",
+      "(b): X smooth and proper over a finite field of characteristic p; (c): X smooth projective"
      ],
      "locator": {
       "source": "OAI26TCD",
-      "where": "Main Theorem, p. 1; Corollary 14.1, pp. 74-75 (for (c) its statement, p. 74, and the end of its proof, p. 75); GEI21 Corollary 5.4, (1)<=>(2)"
+      "where": "Main Theorem, p. 1; Corollary 14.1, pp. 74-75 (for (b) its statement, p. 74, for smooth proper varieties, and the Kummer argument at the end of its proof, p. 75; for (c) its statement, p. 74, and the end of its proof, p. 75); CTS09 §2, Remarques 2.2, 3, p. 5; GEI21 Corollary 5.4, (1)<=>(2)"
      },
      "prerequisites": [
       "target:1.2",
       "target:2.1",
       "target:3.1",
-      "target:3.2"
+      "target:3.2",
+      "roadmap:EtaleCohomologyFoundations §0.9",
+      "roadmap:EtaleCohomologyFoundations §F.4.2",
+      "roadmap:EtaleCohomologyFoundations §F.4.4",
+      "roadmap:EtaleCohomologyFoundations §F.4.6",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:SchemeAndStackFoundations §2.15",
+      "roadmap:DeligneWeightsAndPurity §7.15"
      ],
      "api": [],
      "tests": [
@@ -451,6 +472,11 @@
        "name": "enriques",
        "kind": "computation",
        "statement": "(b) contains the torsion class of omega_X of an Enriques surface at l = 2"
+      },
+      {
+       "name": "properness",
+       "kind": "non-example",
+       "statement": "X = G_m over F_q: H^1(X_kbar, Z_l(1)) = Z_l spanned by the Kummer class of t, Frob trivial (untwisted eigenvalue q, weight 2), so H^1(Gamma, H^1) = Z_l is infinite; HZ = 0, E = Z_l, P = 0, E/P = Z_l = T_l Br(G_m) != 0: the route's step E/P = 0 needs the weight of H^1 of a proper smooth variety, not the bound 'weights >= 1' for smooth ones"
       },
       {
        "name": "nonsplitQuadric",
@@ -1554,9 +1580,11 @@
     "§F.4.6",
     "§F.0.4",
     "§F.6",
-    "§F.7"
+    "§F.7",
+    "§0.8",
+    "§G.2"
    ],
-   "what": "Kummer classes, traces, finiteness, adic and rational realizations, continuous actions, topological invariance, purity, weak Lefschetz"
+   "what": "Kummer classes, traces, finite traces, finiteness, adic and rational realizations, continuous actions, topological invariance, purity, weak Lefschetz, Nagata compactification"
   },
   {
    "roadmap": "SchemeAndStackFoundations",
@@ -1579,9 +1607,12 @@
     "§0.14",
     "§0.15",
     "§3.5",
-    "§4.13"
+    "§4.13",
+    "§0.9",
+    "§4.12",
+    "§4.16"
    ],
-   "what": "root stacks, pullback on sites, quasi-coherent cohomology, fppf/etale comparison, Kummer sequences, Hochschild-Serre, Brauer groups, Riemann-Roch on curves, Picard and Chow groups, alterations, blow-up formula, Hodge index; universe comparison §2.26 (addition); strict local rings, henselian lifting, Neron-Popescu desingularization, norms of line bundles, Bertini"
+   "what": "root stacks, pullback on sites, quasi-coherent cohomology, fppf/etale comparison, Kummer sequences, Hochschild-Serre, Brauer groups, Riemann-Roch on curves, Picard and Chow groups, alterations, blow-up formula, Hodge index; universe comparison §2.26 (addition); strict local rings, henselian lifting, Neron-Popescu desingularization, norms of line bundles, Bertini; limits, generic flatness, alterations finite over a dense open"
   },
   {
    "roadmap": "PurityForFlatCohomology",
@@ -1604,9 +1635,10 @@
     "§9.6",
     "§7.12",
     "§8.3",
-    "§9.12"
+    "§9.12",
+    "§7.15"
    ],
-   "what": "weights over finite fields, generic mixedness, hard Lefschetz, orthogonality of invariant and vanishing cohomology"
+   "what": "weights over finite fields, purity for proper smooth varieties, generic mixedness, hard Lefschetz, orthogonality of invariant and vanishing cohomology"
   },
   {
    "roadmap": "InverseGaloisAndArithmeticFundamentalGroups",

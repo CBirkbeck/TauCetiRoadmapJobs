@@ -14,12 +14,12 @@ Write SurfaceTate(p) for the assertion that divisor classes span the Frobenius-f
 every smooth projective surface over every finite field of characteristic `p`, at every `ℓ ≠ p`. The
 headline theorems are these.
 
-- *Divisors and one-cycles.* Given SurfaceTate(p), for every smooth projective variety `X` over a
-  field `K` finitely generated over `𝔽_p` and every `ℓ ≠ p`, `Pic(X) ⊗ ℚ_ℓ` maps onto the Galois
-  invariants of `H²(X_{K^sep}, ℚ_ℓ(1))`, when `X` has pure dimension `e ≥ 2` one-dimensional cycles
-  span the invariants of `H^(2e−2)(X_{K^sep}, ℚ_ℓ(e − 1))`, and over a finite field `Pic(X) ⊗ ℤ_ℓ`
-  maps onto the invariants with `ℤ_ℓ` coefficients and Frobenius acts semisimply on the generalized
-  eigenspaces of `H²(X_k̄, ℚ_ℓ(1))` for roots of unity.
+- *Divisors and one-cycles.* Given SurfaceTate(p), for every smooth proper variety `X` over a field `K`
+  finitely generated over `𝔽_p` and every `ℓ ≠ p`, `Pic(X) ⊗ ℚ_ℓ` maps onto the Galois invariants of
+  `H²(X_{K^sep}, ℚ_ℓ(1))`, and over a finite field `Pic(X) ⊗ ℤ_ℓ` maps onto the invariants with `ℤ_ℓ`
+  coefficients; when `X` is moreover projective of pure dimension `e ≥ 2`, one-dimensional cycles span
+  the invariants of `H^(2e−2)(X_{K^sep}, ℚ_ℓ(e − 1))`, and when `X` is projective over a finite field,
+  Frobenius acts semisimply on the generalized eigenspaces of `H²(X_k̄, ℚ_ℓ(1))` for roots of unity.
 - *One surface.* If a smooth projective surface `Y` over `𝔽_q` satisfies the divisor statement at one
   `ℓ ≠ p`, then its Brauer group is finite, the pole of `ζ(Y, s)` at `s = 1` has order the Picard
   number of `Y`, and, when `Y` is geometrically connected, the Artin–Tate formula holds.
@@ -490,17 +490,31 @@ finite field of characteristic `p`, then
 - (b) for every smooth `K`-variety `X`, not necessarily proper, `Pic(X) ⊗ ℚ_ℓ → H²(X_(K^s), ℚ_ℓ(1))^(G_K)`
   is onto.
 
-Locators: AMB18, Corollaries 1.2.2 and 1.2.3; KAH23, Proposition 3 and Théorème 1 (arXiv v3
-numbering).
+Locators: AMB18, Corollaries 1.2.2 and 1.2.3; KAH23, Proposition 2, Lemme 3, Théorème 1 and its proof,
+and Proposition 3 (arXiv v3 numbering).
 
-Route: Kahn's. Extend the statement to smooth open varieties over the same field (KAH23, Théorème 1). Its
-inputs are an alteration of a smooth compactification by a smooth projective variety
-(SchemeAndStackFoundations §4.19, after a finite purely inseparable extension of the field, which changes
-neither `Pic(X) ⊗ ℚ_ℓ` nor the Galois module `H²`), semi-purity for the cohomology with supports along a
-closed subset (EtaleCohomologyFoundations §F.6, applied to a stratification by smooth pieces), and the
-vanishing of the Galois invariants of `H¹` of a smooth variety, whose weights are at least `1`
-(DeligneWeightsAndPurity §7.12 (ii), at the closed points of a model of the field,
-DeligneWeightsAndPurity §8.3). Then spread a smooth projective `K`-variety out to a smooth projective
+Route: Kahn's. Extend the statement to smooth open varieties over the same field (KAH23, Théorème 1 and
+its proof), one connected, hence integral, `X` at a time. By Nagata's theorem (EtaleCohomologyFoundations
+§G.2) `X` is a dense open subscheme of a proper integral variety `X₀`, which need not be smooth or
+projective. Over the perfect closure of the field, SchemeAndStackFoundations §4.19 alters `X₀` by a
+regular projective variety, which is smooth there (SchemeAndStackFoundations §4.13), and the alteration
+descends to a finite purely inseparable extension of the field (limits, SchemeAndStackFoundations §0.9).
+That extension changes neither `Pic(X) ⊗ ℚ_ℓ` nor the Galois module `H²`; after it, and after replacing
+`X₀` by its reduced base change, there is an alteration `π : X̃ → X₀` with `X̃` smooth and projective. It
+is finite over a dense open subscheme of `X₀` (SchemeAndStackFoundations §4.16) and flat over a smaller
+one (generic flatness, SchemeAndStackFoundations §4.12); let `U ⊆ X` be a dense open subscheme over which
+`π` is finite and flat, of degree `d`. The statement then passes from the smooth projective `X̃` to its
+open subscheme `π⁻¹(U)` (KAH23, Proposition 2 (b), which needs `X̃` projective); from `π⁻¹(U)` to `U`
+(KAH23, Lemme 3), since pullback followed by the trace of the finite locally free `π⁻¹(U) → U`
+(EtaleCohomologyFoundations §0.8) is multiplication by `d` and the trace carries the Kummer class of a
+line bundle to that of its norm (SchemeAndStackFoundations §3.5), so that `d⁻¹` times the trace is a
+Galois-equivariant retraction of pullback on `H²(−, ℚ_ℓ(1))` compatible with the Kummer classes; and from
+the dense open `U` to `X` (KAH23, Proposition 2 (a)). The two steps between an open subscheme and the
+whole use semi-purity for the cohomology with supports along a closed subset (EtaleCohomologyFoundations
+§F.6, applied to a stratification by smooth pieces) and, for Proposition 2 (b), the vanishing of the
+Galois invariants of `H¹` of a smooth variety, whose weights are at least `1` (DeligneWeightsAndPurity
+§7.12 (ii), at the closed points of a model of the field, DeligneWeightsAndPurity §8.3). Then spread a
+smooth projective `K`-variety out to a smooth projective
 family `𝒳 → S` over a smooth model `S` of `K` over its field of constants, and use the degeneration of
 the Leray spectral sequence given by hard Lefschetz (DeligneWeightsAndPurity §9.6; KAH23, proof of
 Proposition 3, step 3) to make `H²(𝒳, ℚ_ℓ(1))^G → H²(X, ℚ_ℓ(1))^(G_K)` onto. Hard Lefschetz is stated
@@ -508,8 +522,18 @@ over an algebraically closed field; it applies over `K^s` because `X_K̄ → X_(
 homeomorphism, so that the two have the same étale cohomology (EtaleCohomologyFoundations §F.0.4), and
 `Gal(K^s/K) = Aut(K̄/K)`.
 
-*Needs:* §1.2; MotivesAndAlgebraicCycles §7.2; SchemeAndStackFoundations §4.19;
-EtaleCohomologyFoundations §§F.0.4 and F.6; DeligneWeightsAndPurity §§7.12, 8.3 and 9.6.
+*Needs:* §1.2; MotivesAndAlgebraicCycles §7.2; SchemeAndStackFoundations §§0.9, 3.5, 4.12, 4.13, 4.16
+and 4.19; EtaleCohomologyFoundations §§0.8, F.0.4, F.6 and G.2; DeligneWeightsAndPurity §§7.12, 8.3 and
+9.6.
+
+**Checks.**
+
+- *The degree of the cover.* Let `q` be odd, `ℓ = 2` and `π : ℙ¹ → ℙ¹`, `[x : y] ↦ [x² : y²]`, finite and
+  flat of degree `d = 2`. Pullback sends `cl(O(1))` to `cl(π^*O(1)) = cl(O(2))`, twice the generator of
+  `H²(ℙ¹_k̄, ℤ_2(1)) = ℤ_2`, and the trace sends `cl(π^*O(1))` to `cl(Norm_π(π^*O(1))) = cl(O(1)^(⊗2))`, so
+  pullback followed by the trace is multiplication by `2`, although the fibre over `[0 : 1]` has one
+  geometric point. It is inverted by `d⁻¹ = 1/2` in `ℚ_2` and not in `ℤ_2`: the step from `π⁻¹(U)` to `U`
+  holds with rational coefficients only.
 
 ### 3.3 Divisor Tate in characteristic p
 
@@ -518,18 +542,42 @@ Prove, for every prime `p`, given SurfaceTate(p):
 - (a) every smooth projective variety over every field finitely generated over `𝔽_p` satisfies Tate in
   codimension one (MotivesAndAlgebraicCycles §7.2) at every `ℓ ≠ p`, and (b) of §3.2 holds for every
   smooth variety over such a field;
-- (b) over a finite field of characteristic `p`, `(C_ℤ)(X, ℓ)` holds for every smooth projective `X` and
-  every `ℓ ≠ p`;
+- (b) over a finite field `k` of characteristic `p`, for every smooth proper `X` over `k`, not necessarily
+  projective, and every `ℓ ≠ p`, the `ℤ_ℓ`-span of the image of the Kummer class
+  `cl_X : Pic X → H²(X_k̄, ℤ_ℓ(1))` is the Frob-fixed submodule of `H²(X_k̄, ℤ_ℓ(1))`. Here
+  `H²(X_k̄, ℤ_ℓ(1))`, `cl_X` and the action of Frob are those of §1.1, whose definitions use of `X` only
+  that it is a `k`-scheme: `cl_X` is the limit over `n` of the Kummer first Chern classes
+  `Pic X → H²(X, μ_(ℓⁿ))` (EtaleCohomologyFoundations §0.9), followed by pullback along `X_k̄ → X`. For
+  `X` projective the assertion is `(C_ℤ)(X, ℓ)`;
 - (c) over a finite field `k` of characteristic `p`, for every smooth projective `X` over `k`, every
   `ℓ ≠ p` and every root of unity `ζ`, Frob acts semisimply on the generalized eigenspace of `HQ(X)` for
   `ζ`, and that eigenspace lies in the `ℚ_ℓ`-span of the classes of line bundles on `X_(k_n)`, where
   `k_n` is the extension of `k` of degree the order `n` of `ζ`.
 
-Locators: OAI26TCD, Main Theorem, p. 1, and Corollary 14.1, pp. 74–75 (for (c), its statement on p. 74
-and the end of its proof, p. 75); GEI21, Corollary 5.4, (1) ⇔ (2), pp. 21–22, for the equivalence of (a)
-over finite fields with SurfaceTate(p).
+Locators: OAI26TCD, Main Theorem, p. 1, and Corollary 14.1, pp. 74–75 (for (b), its statement on p. 74,
+for smooth proper varieties, and the Kummer argument at the end of its proof, p. 75; for (c), its
+statement on p. 74 and the end of its proof, p. 75); CTS09, §2, Remarques 2.2, 3, p. 5, for the Kummer
+argument; GEI21, Corollary 5.4, (1) ⇔ (2), pp. 21–22, for the equivalence of (a) over finite fields with
+SurfaceTate(p).
 
-Route: (a) is §3.1 for each finite field, then §3.2. (b) is (a) with §1.2 (c). (c): `HQ(X_(k_n)) = HQ(X)`
+Route: (a) is §3.1 for each finite field, then §3.2. (b) for `X` projective is (a) with §1.2 (c). For `X`
+smooth and proper, the Kummer argument (CTS09, §2, Remarques 2.2, 3, written there for `X` projective,
+uses only that `X` is smooth and proper) runs over `k` itself. Put `Γ = Gal(k̄/k)`,
+`HZ = H²(X_k̄, ℤ_ℓ(1))` and `E = lim_n H²(X, μ_(ℓⁿ))`, the adic cohomology of `X` over `k`
+(EtaleCohomologyFoundations §F.4.2). As `Γ ≅ Ẑ` has cohomological dimension one, the Hochschild–Serre
+sequences (SchemeAndStackFoundations §2.15) at the finite levels, all finite, give in the limit an exact
+sequence `0 → H¹(Γ, H¹(X_k̄, ℤ_ℓ(1))) → E → HZ^Γ → 0`. Its first term is the cokernel of `Frob − 1` on
+`H¹(X_k̄, ℤ_ℓ(1))`, and it is finite: Frobenius on `H¹(X_k̄, ℚ_ℓ)` has eigenvalues of absolute value
+`q^(1/2)`, `q = #k`, because `X` is proper and smooth (DeligneWeightsAndPurity §7.15 (ii)), so `1` is not an
+eigenvalue of Frob on `H¹(X_k̄, ℚ_ℓ(1))`. Hence `E` is finitely generated, `HZ` being so
+(EtaleCohomologyFoundations §F.4.4). The Kummer sequences on `X` (SchemeAndStackFoundations §2.11) make the
+`ℤ_ℓ`-span `P` of the Kummer classes of `Pic X` in `E` the kernel of `E → T_ℓ H²(X, 𝔾_m)`: an element of
+that kernel lies in `P + ℓⁿE` for every `n`, and the submodule `P` of the finitely generated `E` is
+closed. So `E/P` is torsion-free. The image of `P` in `HZ^Γ` is the `ℤ_ℓ`-span `M` of `cl_X(Pic X)`, and
+`HZ^Γ/M` is torsion by (a), which includes §3.2 (b) over the finite field `k`, since `ℚ_ℓ ⊗ HZ^Γ` is the
+`Γ`-invariant part of `H²(X_k̄, ℚ_ℓ(1))`. So `E/P` is torsion modulo the image of a finite group, hence
+torsion, hence zero, and `M = HZ^Γ`. Frob-fixed and `Γ`-invariant vectors agree
+(EtaleCohomologyFoundations §F.4.6). (c): `HQ(X_(k_n)) = HQ(X)`
 with Frobenius `F^n`, where `F` is Frob over `k`, and `(C_ℚ)(X_(k_n), ℓ)` holds by (a) over the finite
 field `k_n` and §1.2 (a). So §2.1 (b) over `k_n` makes the generalized eigenspace `W` of `F^n` for `1`
 equal to the `F^n`-fixed space, spanned by classes of line bundles on `X_(k_n)`, and `F^n = 1` on `W`.
@@ -537,13 +585,22 @@ The generalized eigenspace of `F` for `ζ` lies in `W`, since `T^n − 1` is div
 preserves `W` and satisfies there `T^n − 1`, whose roots are distinct in characteristic zero, so `F` is
 semisimple on `W` and on every `F`-stable subspace of it.
 
-*Needs:* §§1.2, 2.1, 3.1 and 3.2.
+*Needs:* §§1.2, 2.1, 3.1 and 3.2; EtaleCohomologyFoundations §§0.9, F.4.2, F.4.4 and F.4.6;
+SchemeAndStackFoundations §§2.11 and 2.15; DeligneWeightsAndPurity §7.15.
 
 **Checks.**
 
 - Over a finite field, the surfaces case of (a) is SurfaceTate(p) itself, so (a) over finite fields is
   equivalent to SurfaceTate(p).
 - For an Enriques surface at `ℓ = 2`, (b) includes the torsion class of `ω_X` (§1.2, Checks).
+- *Why the route of (b) needs properness.* For the smooth affine `X = 𝔾_m` over `k = 𝔽_q`,
+  `H¹(X_k̄, ℤ_ℓ(1)) = ℤ_ℓ` is spanned by the Kummer class of the coordinate `t`, which is defined over `k`,
+  so Frob acts trivially (on untwisted `H¹` with eigenvalue `q`, weight two), and the first term of the
+  Hochschild–Serre sequence is `ℤ_ℓ`, not finite. As `HZ = 0`, `E = ℤ_ℓ`, while `Pic X = 0` gives `P = 0`:
+  `E/P = ℤ_ℓ` is torsion-free and not zero, matching `T_ℓ Br(𝔾_(m,k)) = ℤ_ℓ`. The equality asserted in (b)
+  holds for `𝔾_m` too, both sides being zero, but the step `E/P = 0` fails: it needs the weight of `H¹` of
+  a proper smooth variety, and the bound "weights at least `1`" for smooth varieties
+  (DeligneWeightsAndPurity §7.12) does not exclude the eigenvalue `q`.
 - *Other roots of unity.* Let `X ⊂ ℙ³` be a smooth quadric surface over `𝔽_q` whose two rulings are
   swapped by Frobenius (it exists over every `𝔽_q`: the restriction of scalars of `ℙ¹` from `𝔽_(q²)`).
   On `HQ(X) = ℚ_ℓ²`, with the ruling classes as basis, `F = [[0, 1], [1, 0]]`, with eigenvalues `1` and
@@ -679,17 +736,20 @@ EtaleCohomologyFoundations §F.7; SchemeAndStackFoundations §§0.12, 0.14, 0.15
 
 ### Examples
 
-`ℙ³` with a smooth quadric section; an Enriques surface at `ℓ = 2`; a line in `ℙ²` for the lifting
-criterion; two conics through four points of `ℙ²` for the exceptional divisors of a pencil; the theta
-divisor of a Jacobian of genus `3`, an ample divisor in no pencil.
+`ℙ³` with a smooth quadric section; the squaring map of `ℙ¹` at `ℓ = 2` for the degree of a finite flat
+cover; an Enriques surface at `ℓ = 2`; `𝔾_m` for the role of properness in the Kummer argument; a line in
+`ℙ²` for the lifting criterion; two conics through four points of `ℙ²` for the exceptional divisors of a
+pencil; the theta divisor of a Jacobian of genus `3`, an ample divisor in no pencil.
 
 ### Dependencies
 
 §3.1 uses §§1.2–1.4, 2.1, 2.4 and 3.5, LefschetzPencilsAndVanishingCycles §§3.4, 3.5 and 5.11,
 DeligneWeightsAndPurity §9.12, EtaleCohomologyFoundations §F.7, CrystallineCohomology §CR.3.5,
 PadicDifferentialEquationsAndRigidCohomology §RD.7.7 and MotivesAndAlgebraicCycles §2.9. §3.2 uses §1.2,
-MotivesAndAlgebraicCycles §7.2, SchemeAndStackFoundations §4.19, EtaleCohomologyFoundations §§F.0.4 and
-F.6 and DeligneWeightsAndPurity §§7.12, 8.3 and 9.6. §3.3 uses §§1.2, 2.1, 3.1 and 3.2. §3.4 uses §3.3,
+MotivesAndAlgebraicCycles §7.2, SchemeAndStackFoundations §§0.9, 3.5, 4.12, 4.13, 4.16 and 4.19,
+EtaleCohomologyFoundations §§0.8, F.0.4, F.6 and G.2 and DeligneWeightsAndPurity §§7.12, 8.3 and 9.6. §3.3
+uses §§1.2, 2.1, 3.1 and 3.2, EtaleCohomologyFoundations §§0.9, F.4.2, F.4.4 and F.4.6,
+SchemeAndStackFoundations §§2.11 and 2.15 and DeligneWeightsAndPurity §7.15. §3.4 uses §3.3,
 DeligneWeightsAndPurity §9.6, EtaleCohomologyFoundations §F.0.4 and MotivesAndAlgebraicCycles §2.7. §3.5
 uses MotivesAndAlgebraicCycles §2.9, CrystallineCohomology §§CR.3.2, CR.3.3 and CR.3.4,
 EtaleCohomologyFoundations §F.7 and SchemeAndStackFoundations §§0.12, 0.14, 0.15, 3.5, 4.13, 4.19, 5.1
@@ -1807,16 +1867,20 @@ It leaves to other roadmaps, by section:
   of `Ш(A/K)` gives BSD(A) for every abelian variety `A`, with the L-function, `Ш` and the formula of
   Layer 4, which §7.2 does not define. The converse arrows, from finiteness of the Brauer group or of
   `Ш(J)` back to divisor Tate and from BSD for `J` to the other three, and the equivalence itself remain
-  MotivesAndAlgebraicCycles §7.2's;
+  MotivesAndAlgebraicCycles §7.2's. §7.2's domain is smooth projective; §3.3 (b) carries the integral
+  statement over finite fields to smooth proper varieties by the Kummer argument from the open-variety
+  statement of §3.2 (b), and through §7.2 only in the projective case;
 - Weil cohomology, cycle classes and the étale and crystalline realizations: MotivesAndAlgebraicCycles
-  §§2.2, 2.4, 2.7 and 2.9; Kummer classes, traces, adic realizations, continuous actions, topological
-  invariance, purity and weak Lefschetz: EtaleCohomologyFoundations §§0.9, 0.11, F.0.4, F.3, F.4.2–F.4.6,
-  F.6 and F.7; numerical classes and the finiteness of numerically trivial classes over finite fields:
-  AlgebraicModuliForArithmeticGeometryPartII §§1.2 and 2.12; crystalline cohomology, crystalline weak
+  §§2.2, 2.4, 2.7 and 2.9; Kummer classes, traces, finite traces, adic realizations, continuous actions,
+  topological invariance, purity, weak Lefschetz and Nagata compactification: EtaleCohomologyFoundations
+  §§0.8, 0.9, 0.11, F.0.4, F.3, F.4.2–F.4.6, F.6, F.7 and G.2; numerical classes and the finiteness of
+  numerically trivial classes over finite fields: AlgebraicModuliForArithmeticGeometryPartII §§1.2 and
+  2.12; crystalline cohomology, crystalline weak
   Lefschetz, base change and the logarithmic Hodge–Witt sheaves: CrystallineCohomology §§CR.3.2–CR.3.5,
   CR.4.7 and CR.4.8;
-- zeta factors and purity: WeilConjectures §§1.4 and 3.2; weights, hard Lefschetz and the orthogonality
-  of invariant and vanishing cohomology: DeligneWeightsAndPurity §§7.12, 8.3, 9.6 and 9.12; Lefschetz
+- zeta factors and purity: WeilConjectures §§1.4 and 3.2; weights, purity for proper smooth varieties,
+  hard Lefschetz and the orthogonality of invariant and vanishing cohomology: DeligneWeightsAndPurity
+  §§7.12, 7.15, 8.3, 9.6 and 9.12; Lefschetz
   pencils and Deligne's least common multiple theorem: LefschetzPencilsAndVanishingCycles §§3.4, 3.5 and
   5.11; the trace formula: InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3; Lang's theorem:
   ReductiveGroupsPartII §RG2.3.7;
@@ -1839,10 +1903,11 @@ It leaves to other roadmaps, by section:
 - the blow-up of an ideal sheaf: Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`, projective
   over a projective base by StableReduction §4.1;
 - gerbes and root stacks: AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and SchemeAndStackFoundations
-  §1.21; strict local rings, henselian lifting and Néron–Popescu desingularization, quasi-coherent
-  cohomology, the comparison of fppf and étale cohomology, the Kummer sequences, Hochschild–Serre,
-  Riemann–Roch on curves, norms of line bundles, Bertini's theorem, de Jong's alterations and the Chow
-  blow-up formula: SchemeAndStackFoundations §§0.12, 0.14, 0.15, 2.6, 2.10, 2.11, 2.15, 3.3, 3.5, 4.13,
+  §1.21; limits of schemes, strict local rings, henselian lifting and Néron–Popescu desingularization,
+  quasi-coherent cohomology, the comparison of fppf and étale cohomology, the Kummer sequences,
+  Hochschild–Serre, Riemann–Roch on curves, norms of line bundles, generic flatness, regular schemes and
+  Bertini's theorem, alterations, de Jong's alteration theorem and the Chow blow-up formula:
+  SchemeAndStackFoundations §§0.9, 0.12, 0.14, 0.15, 2.6, 2.10, 2.11, 2.15, 3.3, 3.5, 4.12, 4.13, 4.16,
   4.19 and 5.7, and the universe invariance of sheaf cohomology, SchemeAndStackFoundations §2.26, which
   this roadmap adds.
 
@@ -1910,21 +1975,27 @@ fields, assumed as stated there).
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
-§0.9 (Kummer first Chern classes at finite level), §0.11 (the smooth trace and curve duality), §F.0.4
+§0.8 (the trace of a finite locally free morphism: composed with pullback it is multiplication by the
+rank, and it carries Kummer classes to Kummer classes of norms; used in §3.2), §0.9 (Kummer first Chern
+classes at finite level), §0.11 (the smooth trace and curve duality), §F.0.4
 (étale topological invariance), §F.3 (finiteness), §F.4.2 (classical adic realization and finite-level
 limits), §F.4.4 (integral finiteness), §F.4.5 (rational realization and finite dimension), §F.4.6
 (continuous Galois actions), §F.6 (smooth purity and Gysin maps), §F.7 (weak Lefschetz, used in degree
-zero in §3.5).
+zero in §3.5), §G.2 (Nagata compactification: a separated morphism of finite type to a quasi-compact
+quasi-separated scheme factors as an open immersion followed by a proper morphism; used in §3.2).
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
-§0.12 (étale neighbourhoods and strict local rings), §0.14 (henselian pairs and lifting along smooth
-algebras), §0.15 (Néron–Popescu desingularization), §1.21 (root stacks), §2.1 (pullback on sites), §2.6
-(quasi-coherent cohomology), §2.10 (fppf and étale cohomology of smooth groups), §2.11 (the Kummer
-sequences, fppf included), §2.15 (Hochschild–Serre), §2.22 (the cohomological Brauer group), §3.3
-(Riemann–Roch for vector bundles on curves), §3.4 (Picard groups and divisor classes), §3.5 (norms of
-line bundles, with `sectionNorm`), §4.13 (regular schemes, resolution of curves and Bertini's theorem
-over an infinite field), §4.19 (de Jong's alteration theorem), §5.1 (Chow groups and `Pic = CH¹`), §5.7
+§0.9 (limits of schemes and spreading out), §0.12 (étale neighbourhoods and strict local rings), §0.14
+(henselian pairs and lifting along smooth algebras), §0.15 (Néron–Popescu desingularization), §1.21 (root
+stacks), §2.1 (pullback on sites), §2.6 (quasi-coherent cohomology), §2.10 (fppf and étale cohomology of
+smooth groups), §2.11 (the Kummer sequences, fppf included), §2.15 (Hochschild–Serre), §2.22 (the
+cohomological Brauer group), §3.3 (Riemann–Roch for vector bundles on curves), §3.4 (Picard groups and
+divisor classes), §3.5 (norms of line bundles along finite locally free morphisms, with `sectionNorm`),
+§4.12 (generic flatness over an integral base), §4.13 (regular schemes, the regular locus of a scheme
+locally of finite type over a perfect field is its smooth locus, resolution of curves and Bertini's
+theorem over an infinite field), §4.16 (alterations, finite over a nonempty open subscheme of the base),
+§4.19 (de Jong's alteration theorem), §5.1 (Chow groups and `Pic = CH¹`), §5.7
 (the Chow blow-up formula `chow_blowup_formula`), §5.10 (Hodge index on surfaces), and §2.26, the
 addition below.
 
@@ -1962,7 +2033,9 @@ reciprocal roots of absolute value `q^(i/2)`).
 
 ### From TauCetiRoadmap.DeligneWeightsAndPurity
 
-§7.12 (weight bounds for `Hⁱ_c` and `Hⁱ` over a finite field), §8.3 (generic mixedness of `R^i f_*`),
+§7.12 (weight bounds for `Hⁱ_c` and `Hⁱ` over a finite field), §7.15 (purity for proper smooth
+varieties over a finite field: the Frobenius eigenvalues on `Hⁱ` are Weil numbers of weight `i`; used in
+§3.3), §8.3 (generic mixedness of `R^i f_*`),
 §9.6 (hard Lefschetz over an algebraically closed field, Galois-equivariant for a model over a subfield),
 §9.12 (invariant and vanishing cohomology of a hyperplane section are orthogonal complements).
 
