@@ -288,7 +288,7 @@ Route.
 - (d) ArithmeticTensorProductFormula §9.3(c) gives B_q + F_(0,q) = B_0 and F_(q,s) + F_(0,qs) = F_(0,s). By (a) and (b), F_(0,q) = ν_(1/q), F_(0,qs) = ν_(1/(qs)) and F_(0,s) = ν_(1/s).
 - (e) j carries γ_Site to γ_E (Mathlib `ProbabilityTheory.stdGaussian_map`). Being linear, it commutes with (g, r) ↦ r·g, so it carries M_Site(ρ) to M_E(ρ) for every ρ.
 
-*Needs:* §§1.4 and 1.5; ArithmeticTensorProductFormula 9.1; ArithmeticTensorProductFormula 9.3; ArithmeticTensorProductFormula 9.5; ArithmeticTensorProductFormula 11.5; Mathlib `ProbabilityTheory.stdGaussian_map`.
+*Needs:* §§1.4 and 1.5; ArithmeticTensorProductFormula §§9.1, 9.3, 9.5 and 11.5; Mathlib `ProbabilityTheory.stdGaussian_map`.
 
 Locators: derived here. The library statements used are at OAI26lib RankCircuits/Momentum/Tails.lean (integral_hinge_ν), HeckeWeil/Prism/KernelAPI.lean (bose_hinge, partition_full), HeckeWeil/Prism/Root/Unique.lean and RankCircuits/Bose/Hinge.lean (determination by hinge integrals), and HeckeWeil/Prism/Pupil/Kernel.lean (the instance behind Layer 9 of ArithmeticTensorProductFormula).
 
@@ -306,7 +306,7 @@ Locators: derived here. The library statements used are at OAI26lib RankCircuits
 
 ### Dependencies
 
-2.1 needs 1.4, 1.5, ArithmeticTensorProductFormula 9.1, ArithmeticTensorProductFormula 9.3, ArithmeticTensorProductFormula 9.5 and ArithmeticTensorProductFormula 11.5.
+2.1 needs 1.4, 1.5 and ArithmeticTensorProductFormula §§9.1, 9.3, 9.5 and 11.5.
 
 ## Layer 3: prices and crude prices on a set of sites
 
@@ -330,7 +330,7 @@ This layer restates the prices of ArithmeticTensorProductFormula on any set of s
 - *Pure kernels.* A pure kernel from a layout L of X to a layout M of Y is a function f : X × Y → K of the form c·Π_(a∈s₀) f_a, with s₀ ⊆ S finite, c ∈ K and each f_a seen at a by L × M. Its image of T : X → K is U(y) = Σ_x T(x)·f(x, y). The pure kernels are the local matrices of ArithmeticTensorProductFormula §2.2(b), read as kernels: add factors 1 at the points of the supports outside s₀.
 - *Block families.* Tensors T_i on L form a block family on a nonempty finite s if, at every a ∈ s, no two different members are nonzero at elements with the same data at a.
 
-*Needs:* ArithmeticTensorProductFormula 2.2; ArithmeticTensorProductFormula 3.1.
+*Needs:* ArithmeticTensorProductFormula §§2.2 and 3.1.
 
 Locators: OAI26lib Transcendence/Tensor/Layout.lean (Layout, atom, prod, map, supp, At, Local, Pure, Res, shared), ExtendedRiemannHypothesis/Price/Defs.lean (IsBlock). The library's layouts are of any type and ask no finiteness of the support.
 
@@ -362,7 +362,7 @@ Route.
 - Law (6) of §2.3(c) follows from the other five (ArithmeticTensorProductFormula §2.4(d)).
 - The last paragraph of (b) is the first three clauses of ArithmeticTensorProductFormula §2.4(d).
 
-*Needs:* §3.1; ArithmeticTensorProductFormula 2.1; ArithmeticTensorProductFormula 2.3; ArithmeticTensorProductFormula 2.4; ArithmeticTensorPrices §§8.1, 8.2, 8.3 and 8.4.
+*Needs:* §3.1; ArithmeticTensorProductFormula §§2.1, 2.3 and 2.4; ArithmeticTensorPrices §§8.1, 8.2, 8.3 and 8.4.
 
 Locators: OAI26lib ExtendedRiemannHypothesis/Price/Defs.lean (soft, IsBlock, FlexPrice, Price). The comparison with ArithmeticTensorProductFormula is written here.
 
@@ -488,7 +488,7 @@ The entry size at the zero width function is a price for every nonarchimedean v.
 
 ### Dependencies
 
-3.1 needs ArithmeticTensorProductFormula 2.2 and ArithmeticTensorProductFormula 3.1. 3.2 needs 3.1, ArithmeticTensorProductFormula 2.1, ArithmeticTensorProductFormula 2.3, ArithmeticTensorProductFormula 2.4 and ArithmeticTensorPrices §§8.1–8.4. 3.3 needs 3.1. 3.4 needs 3.3 and LargeDeviations §6.1. 3.5 needs 3.2–3.4, ArithmeticTensorPrices §9.2, ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.4.
+3.1 needs ArithmeticTensorProductFormula §§2.2 and 3.1. 3.2 needs 3.1, ArithmeticTensorProductFormula §§2.1, 2.3 and 2.4, and ArithmeticTensorPrices §§8.1–8.4. 3.3 needs 3.1. 3.4 needs 3.3 and LargeDeviations §6.1. 3.5 needs 3.2–3.4, ArithmeticTensorPrices §9.2, ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.4.
 
 ## Layer 4: the geometry of a price
 
@@ -767,7 +767,7 @@ Route (outline).
 - (g) Words of one type in the n-th power are local copies of one word. So the n-th power of the identity costs the soft maximum, over types, of the type's score plus D·ln(number of words) (Wire.lean, LargeDeviations §6.1). The series cases follow by finite subsets and the geometric series (Wire.lean; the countable soft maximum of ArithmeticTensorProductFormula §7.4(m)).
 - (h) Use the moving-leg bound of ArithmeticTensorPrices §9.2(c) and the convexity of the price of each trial (Move.lean).
 
-*Needs:* §§5.1, 5.2 and 5.3; ArithmeticTensorPrices §9.2; ArithmeticTensorProductFormula 7.4; LargeDeviations §6.1.
+*Needs:* §§5.1, 5.2 and 5.3; ArithmeticTensorPrices §9.2; ArithmeticTensorProductFormula §7.4; LargeDeviations §6.1.
 
 Locators: OAI26lib RankCircuits/ScoreSector/Wire.lean, RankCircuits/ScoreSector/Move.lean, and the list RankCircuits/ScoreSector.lean.
 
@@ -784,7 +784,7 @@ A wire with a linear score on ℕ has sector price D·(−ln(1 − e^(−c/D))).
 
 ### Dependencies
 
-5.1 needs 3.1 and 3.2. 5.2 needs 3.2, 5.1 and LargeDeviations §6.1. 5.3 needs 3.2, 5.1, 5.2 and ArithmeticTensorPrices §9.2. 5.4 needs 5.1–5.3, ArithmeticTensorPrices §9.2, ArithmeticTensorProductFormula 7.4 and LargeDeviations §6.1.
+5.1 needs 3.1 and 3.2. 5.2 needs 3.2, 5.1 and LargeDeviations §6.1. 5.3 needs 3.2, 5.1, 5.2 and ArithmeticTensorPrices §9.2. 5.4 needs 5.1–5.3, ArithmeticTensorPrices §9.2, ArithmeticTensorProductFormula §7.4 and LargeDeviations §6.1.
 
 ## Layer 6: devices
 
@@ -1108,7 +1108,7 @@ Route (outline).
 - *Identification.* 1.5(f) gives ν_T the same hinge integrals. They are integrable in a: substituting a = T‖x‖·y, ∫_0^∞ hc(‖x‖, a/T) da = T·‖x‖²·∫_0^∞ −ln(1 − e^(−y)) dy = T·‖x‖²·π²/6, which is ≈ 1.644934 at T = ‖x‖ = 1. The determination of a measure by its hinge integrals (ArithmeticTensorProductFormula §11.5(7)) gives μ = ν_T (Formula.lean, Heat.formula).
 - (d) Use constant airs (Formula.lean, Air.formula, thermal_formula, model_formula).
 
-*Needs:* §§1.4, 1.5, 7.1, 7.2, 7.3 and 7.5; ArithmeticTensorProductFormula 11.5; Mathlib `riesz_extension`, `RealRMK.rieszMeasure`, `geometric_hahn_banach_compact_closed`.
+*Needs:* §§1.4, 1.5, 7.1, 7.2, 7.3 and 7.5; ArithmeticTensorProductFormula §11.5; Mathlib `riesz_extension`, `RealRMK.rieszMeasure`, `geometric_hahn_banach_compact_closed`.
 
 Locators: OAI26RHE paragraphs "One row and one tap" (p. 179) and "A general profile on one row" (p. 180), with Definition 3.59 (p. 180), compared below; OAI26lib RankCircuits/Bose/Profile.lean (gain, U_excess_mono), RankCircuits/Bose/Linearize.lean (linearize, representing), RankCircuits/Bose/Represent.lean (represent), RankCircuits/Bose/Formula.lean (Heat.formula, Air.formula, Air.const, thermal_formula, model_formula, gain_le_iff).
 
@@ -1159,7 +1159,7 @@ For one tap of lower score than the row the formula is the hinge formula of Laye
 
 ### Dependencies
 
-7.1 needs 6.1, 6.7 and Mathlib. 7.2 needs 6.4, 6.5, 6.8 and 7.1. 7.3 needs 6.8, 7.1, 7.2 and 7.5. 7.4 needs 1.4, 1.5, 7.1–7.3, 7.5 and ArithmeticTensorProductFormula 11.5. 7.5 needs 6.6, 6.7, 7.1 and 7.2. So the order is: convergence (7.2), convexity (7.5), extrusion (7.3), the formula (7.4).
+7.1 needs 6.1, 6.7 and Mathlib. 7.2 needs 6.4, 6.5, 6.8 and 7.1. 7.3 needs 6.8, 7.1, 7.2 and 7.5. 7.4 needs 1.4, 1.5, 7.1–7.3, 7.5 and ArithmeticTensorProductFormula §11.5. 7.5 needs 6.6, 6.7, 7.1 and 7.2. So the order is: convergence (7.2), convexity (7.5), extrusion (7.3), the formula (7.4).
 
 ## Layer 8: doubling
 
@@ -1231,7 +1231,7 @@ Route.
 - *From ν_t to Λ.* By 1.3(b), ∫ κ(ρ) dν_t is within 1/t of ∫ κ(ρ) dΛ. So W_i(σ_i(s))·ln 2 is eventually within (c + 2)/t of ∫ κ(ρ) dΛ, for every t > 0, and tends to it.
 - *The value.* ρ is positively homogeneous of degree 1. So the tail formula StandardDistributions §11.6(d), which this roadmap adds, gives Λ({ρ > a}) = (√(2π)/a)·∫ ρ dγ_E = w(s)/a, since ∫ ⟨o, g⟩ dγ_E = 0. Hence ∫ κ(ρ) dΛ = ∫_0^1 Λ({ρ > 1 + y}) dy = w(s)·ln 2.
 
-*Needs:* §§1.3, 1.4, 3.2, 6.7, 7.4 and 8.2; ArithmeticTensorProductFormula 1.1; ArithmeticTensorProductFormula 1.3; StandardDistributions Layer 11 (its section on Gaussian scale mixtures with an s-finite mixing measure, which this roadmap adds).
+*Needs:* §§1.3, 1.4, 3.2, 6.7, 7.4 and 8.2; ArithmeticTensorProductFormula §§1.1 and 1.3; StandardDistributions Layer 11 (its section on Gaussian scale mixtures with an s-finite mixing measure, which this roadmap adds).
 
 Locators: OAI26lib RankCircuits/GWidth.lean (gwidth), RankCircuits/Bose/Echo.lean (Echo, echo, defect_bound, pin), RankCircuits/Bose/Width.lean (ridge_tail, integral_cap, Air.width_of_doubling), RankCircuits/Bose/Assembly.lean (Air.width_limit).
 
@@ -1254,7 +1254,7 @@ Route.
 - (b) Apply (a) to the constant air.
 - (c) Let V be the span of s, which is finite-dimensional. Restricting σ, or the maps σ_i of the air, to V gives an air on V with the same distances. By (a) and (b) on V, the limit is √(2π)·∫ max_(x∈s) ⟨x, g⟩ dγ_V(g), which is W(s) by ArithmeticTensorProductFormula §1.2(c).
 
-*Needs:* §9.1; ArithmeticTensorProductFormula 1.2; ArithmeticTensorProductFormula 1.3; SpectralPointsOfPlacedTensors §8.1.
+*Needs:* §9.1; ArithmeticTensorProductFormula §§1.2 and 1.3; SpectralPointsOfPlacedTensors §8.1.
 
 Locators: OAI26RHE §3.2.1.2, the paragraph on the width on a Euclidean flat (p. 130), compared below; OAI26lib RankCircuits/Bose/Assembly.lean (width_formula). Clause (c) is written here.
 
@@ -1277,7 +1277,7 @@ At every nonarchimedean v, a price whose pair distances are Euclidean on a flat 
 
 ### Dependencies
 
-9.1 needs 1.3, 1.4, 3.2, 6.7, 7.4, 8.2, ArithmeticTensorProductFormula 1.1, ArithmeticTensorProductFormula 1.3 and StandardDistributions §11.6, the section on Gaussian scale mixtures with an s-finite mixing measure that this roadmap adds. 9.2 needs 9.1, ArithmeticTensorProductFormula 1.2, ArithmeticTensorProductFormula 1.3 and SpectralPointsOfPlacedTensors §8.1.
+9.1 needs 1.3, 1.4, 3.2, 6.7, 7.4, 8.2, ArithmeticTensorProductFormula §§1.1 and 1.3, and StandardDistributions §11.6, the section on Gaussian scale mixtures with an s-finite mixing measure that this roadmap adds. 9.2 needs 9.1, ArithmeticTensorProductFormula §§1.2 and 1.3, and SpectralPointsOfPlacedTensors §8.1.
 
 ## Worked examples
 
