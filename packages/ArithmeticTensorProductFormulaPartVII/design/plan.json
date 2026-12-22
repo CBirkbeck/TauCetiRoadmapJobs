@@ -1,0 +1,1563 @@
+{
+ "roadmap": "ArithmeticTensorProductFormulaPartVII",
+ "title": "Arithmetic tensor product formula, part VII",
+ "parent": "ArithmeticTensorProductFormula",
+ "summary": "Seventh of ten parts restating the collection's tensor library. The family's end goals (zeros of elliptic L-functions on Re s = 1, rank = order of vanishing, finite Ш) take its modular prices as a hypothesis, and its arithmetic statements need flats over Q in every dimension, which Part IX obtains by induction on the dimension with the feedback class as one input. This part proves the feedback class by completing the press: a protocol calculus of stages and drafts with eleven soundness clauses, Advance and Run and their composition; query trees, processors from trees, scans and validators; formats, stocks and the seed; one layer (stamps at every box, regrouping, signed digits, the auction and its cut, the survey and the voted mixer, verification by three reports); one step of a strategy; the iteration to the limit E/r^4000; the last pass into tasks; feedback at one scale; the instance of the class given a failure of a flat, and the form under the mesh hypothesis (M).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Protocols, soundness, advances and runs",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Tape",
+     "statement": "A tape reading a finite set X: a finite set I of distinct scratch bits with a bijection {0,1}^I ≃ X; get(u), fee = #I, before/after depth d, join. (i) #{u : get(u) = x} = 2^(vol − fee). (ii) A tape before depth d has fee ≤ #pages·d·q.",
+     "hypotheses": [
+      "c a scale",
+      "X a finite set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Tape.lean (Tape, get, fee, card, Before, After, fee_le, fiber, uniform, join, get_join, fee_join)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.1",
+      "mathlib:Nat.card_fun"
+     ],
+     "api": [
+      {
+       "name": "Tape.fiber",
+       "role": "theorem",
+       "statement": "each value is read by exactly 2^(vol − fee) scratches"
+      },
+      {
+       "name": "Tape.join",
+       "role": "construction",
+       "statement": "a tape before d and a tape after d join to a tape of X × Y with fee the sum"
+      },
+      {
+       "name": "Tape.fee_le",
+       "role": "theorem",
+       "statement": "a tape before depth d has fee ≤ #pages·d·q"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty tape",
+       "kind": "degenerate",
+       "statement": "I = ∅ reads a one-element set at fee 0 and all 2^vol scratches read it"
+      },
+      {
+       "name": "distinct bits",
+       "kind": "non-example",
+       "statement": "one scratch bit used for both coordinates of {0,1}² reads only 00 and 11, so 01 has no scratch instead of 2^(vol−2)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Reserved",
+     "statement": "Slots of keys (first coordinate of a fixed injection {0..p−1} × {0,1}^(p^500) ↪ keys, 0 off the image); 𝒫 reserved in [l, h): l ≤ h and some D₀ such that every D agreeing with D₀ on keys of slot in [l, h) has 𝒫. (i) conjunction over [l, m), [m, h); (ii) a reserved property holds for some dictionary; (iii) dedicated keys: A finite, ⌈log₂ #A⌉ ≤ p^500, n < p, each 𝒫_a met by some processor ⇒ keys κ(a) with 'D(σ, κ(a)) has 𝒫_a for all σ, a' reserved in [n, n+1).",
+     "hypotheses": [
+      "c a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Keys.lean (keyspace, slots, part, Reserved, Reserved.exists_dict, Reserved.and, dedicate)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.1",
+      "mathlib:Function.extend",
+      "mathlib:Function.Injective.extend_apply",
+      "mathlib:Function.Embedding.nonempty_of_card_le",
+      "mathlib:Nat.clog"
+     ],
+     "api": [
+      {
+       "name": "Reserved.and",
+       "role": "theorem",
+       "statement": "(i)"
+      },
+      {
+       "name": "Reserved.exists_dict",
+       "role": "theorem",
+       "statement": "(ii)"
+      },
+      {
+       "name": "dedicate",
+       "role": "theorem",
+       "statement": "(iii)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty range",
+       "kind": "degenerate",
+       "statement": "reserved in [l, l) iff every dictionary has 𝒫; nothing is reserved in [l, h) for l > h"
+      },
+      {
+       "name": "no keys",
+       "kind": "degenerate",
+       "statement": "A = ∅: Nat.clog 2 0 = 0 and the empty family is reserved in [n, n+1)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Draft.Sound",
+     "statement": "Stages (public data with an encoding, private data with a view, ok, value), drafts (seeds with a ready encoding, secrets read by a tape, test indices, need, valid, info, hide, jobs), audit, pay; soundness on [σ, σ+λ) at precision z by clauses 1–11; Advance(s,t;σ,λ) at precision aim; Run(s,t;n): n > 0 and soundness on [0,n) at qual(n). (i) n > 0 and Advance(s,t;0,n) give Run(s,t;n).",
+     "hypotheses": [
+      "c a scale",
+      "s, t stages at c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Stage.lean (charge, rent, floorAt, aim, quality, Stage, audit, Draft, Draft.pay, Draft.Sound, Advance, Run); Wire/Bus.lean (Ready); Press/Run.lean (Advance.run)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.1"
+     ],
+     "api": [
+      {
+       "name": "Advance.run",
+       "role": "theorem",
+       "statement": "(i): qual(n) ≤ aim and closeness is monotone"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity draft",
+       "kind": "degenerate",
+       "statement": "one seed on no pins, one secret on the empty tape, no tests, trivial need, valid true, identities: sound on every range at every precision, so Advance(s,s;σ,λ) and Run(s,s;n) for n > 0; Run(s,s;0) is false"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Run.trans",
+     "statement": "Composition: Run(s,t;n), Advance(t,u;n,l), l > 0 and n + l ≤ p give Run(s,u;n+l).",
+     "hypotheses": [
+      "c a scale",
+      "s, t, u stages",
+      "l > 0",
+      "n + l ≤ p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Run.lean (Draft.append, pay_next, next_near, append_sound, Run.trans); Press/Stage.lean (serialTest, audit_serial, rent_serial)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.1",
+      "mathlib:Fintype.sum_prod_type",
+      "mathlib:Fintype.prod_sum_type"
+     ],
+     "api": [
+      {
+       "name": "Draft.append",
+       "role": "construction",
+       "statement": "the composed draft: pairs of seeds and secrets, joined tape, both needs, serial tests"
+      }
+     ],
+     "tests": [
+      {
+       "name": "why l > 0",
+       "kind": "non-example",
+       "statement": "l = 0: gate budget 0 (truncated) and the composed count (n·charge − 1) + 0 + 1 exceeds n·charge − 1; qual(n+0) is not below qual(n)"
+      },
+      {
+       "name": "invalid first child",
+       "kind": "degenerate",
+       "statement": "where v rejects, every composed child pays 0, so w's clause 11 is used only at valid children"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Query trees, processors and validators",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Read",
+     "statement": "Query trees with values in α on the bits (σ, j) of an inbox; value, time(y); f read in n. (i) constants in 0, a bit in 1, monotone, bind y ↦ g_(f(y))(y) in n(y) + m_(f(y))(y), pairs in n + m, finite families in Σ m_i.",
+     "hypotheses": [
+      "c a scale",
+      "α a type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Tree.lean (Inbox, Tree, Tree.eval, Tree.time, Tree.bind, eval_bind, time_bind, Read, Read.const, Read.bit, Read.le, Read.bind, Read.map, Read.pair, Read.pi, Read.array)"
+     },
+     "prerequisites": [
+      "roadmap:DecisionTreeComplexity §1.1",
+      "gap:dtc-decision-trees-with-values",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.1"
+     ],
+     "api": [
+      {
+       "name": "Read.bind",
+       "role": "theorem",
+       "statement": "times add along grafting"
+      },
+      {
+       "name": "Read.pi",
+       "role": "theorem",
+       "statement": "finite families in the sum of times"
+      }
+     ],
+     "tests": [
+      {
+       "name": "parity",
+       "kind": "non-example",
+       "statement": "the parity of two bits is read in 2 but not in 1"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Scan.processor",
+     "statement": "(i) Fewer than 2^n subtrees lie at depth below n. (ii) A {−1,0,1}-valued tree T and a pool Q of at most 2^(p^4096) trees give a processor whose output at arity m is T's value at every inbox y with time ≤ 8·m·q at which T stays in Q.",
+     "hypotheses": [
+      "c a scale",
+      "#Q ≤ 2^(p^4096)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Scan.lean (Stays, next, test, hull, card_hull, bind_stays, value, processor)"
+     },
+     "prerequisites": [
+      "roadmap:DecisionTreeComplexity §1.1",
+      "gap:dtc-decision-trees-with-values",
+      "target:2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.1"
+     ],
+     "api": [
+      {
+       "name": "card_hull",
+       "role": "theorem",
+       "statement": "(i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "small depths",
+       "kind": "computation",
+       "statement": "n = 0: 0 < 1; n = 1: 1 < 2; two levels on distinct bits: 3 < 4"
+      },
+      {
+       "name": "pool holds the path",
+       "kind": "non-example",
+       "statement": "Q = {T} for a node T: the run leaves Q after one step"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Scan.scan",
+     "statement": "A commutative monoid A coded by a finite C (step(code a, v) = code(a + v)), finish C → {−1,0,1}, laps f_i read in t_i: if (1 + #I·2^ℓ)·#C ≤ 2^(p^4096), some processor outputs finish(code(Σ f_i(y))) at arity m whenever every t_i(y) ≤ ℓ and Σ t_i(y) ≤ 8·m·q.",
+     "hypotheses": [
+      "I finite",
+      "C finite",
+      "(1 + #I·2^ℓ)·#C ≤ 2^(p^4096)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Scan.lean (scan)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "parity scan",
+       "kind": "computation",
+       "statement": "A = C = 𝔽₂, finish(c) = 1 − 2c, laps single bits: output (−1)^(sum); bits 1, 0, 1 give 1"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Validator.build",
+     "statement": "Reports below rad, marks, claims; validators (names to input positions, keys per (parameter, report)) meeting a lap test. (i) Laps read in probe queries under every labelling, #laps ≤ q/p^300, #K ≤ p^32, ⌈log₂ #A⌉ ≤ p^400, 1 ≤ #S ≤ p^128, n < p ⇒ some validator has 'meets the test on D' reserved in [n, n+1).",
+     "hypotheses": [
+      "c a scale",
+      "A, S, K finite",
+      "n < p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Check.lean (rad, Report, Mark, Claims, Check.clip, Check.finish_clip, probe, scan_check); Ports.lean (Ports, job, full); Validator.lean (Validator, Need, build); File.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.1"
+     ],
+     "api": [
+      {
+       "name": "Claims",
+       "role": "definition",
+       "statement": "all propositions hold and the report is the sum of the statistics"
+      },
+      {
+       "name": "scan_check",
+       "role": "theorem",
+       "statement": "a processor outputs [the laps claim r] by a clipped scan"
+      }
+     ],
+     "tests": [
+      {
+       "name": "claims",
+       "kind": "computation",
+       "statement": "statistics 3 and 3 claim 6, not 5"
+      },
+      {
+       "name": "clipping",
+       "kind": "characterisation",
+       "statement": "sums ≥ rad claim no report, and the clipped accumulator agrees"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Formats, stocks and the seed",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Format",
+     "statement": "n ≤ hi high bits; 1 ≤ progress ≤ p; bases B encoded, #B ≤ progress·(E·s^400/H), width ≤ progress·h²; directions #D ≤ M; sockets #J ≤ progress; lanes 𝔽₂^n × 𝔽₂^lo; loadCap = progress·p^2001.",
+     "hypotheses": [
+      "c a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Format.lean (Format, loadCap, codeBits, X)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Row.eval",
+     "statement": "Gates (widths at ports, integer sign of socket and pin data; ternary if |σ| ≤ 1), rows (a frame on B × X with a gate at each position), cables, assignments, eval(e) = Σ_assignments Π_z σ_z(e(z), pins). (i) Ternary gates give |eval| ≤ 2^W.",
+     "hypotheses": [
+      "D, B finite",
+      "X a finite abelian group"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Row.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.4"
+     ],
+     "api": [
+      {
+       "name": "eval bound",
+       "role": "theorem",
+       "statement": "(i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "self-looped position",
+       "kind": "computation",
+       "statement": "one position, one direction with send = id, width 1: sign [y_out = y_in] gives 2 = 2^W, sign (−1)^(y_out) gives 0"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Lines",
+     "statement": "Lines (nothing or (exterior cell, shift) per base, high part, socket), thinness; γ : 𝔽₂^lo × 𝔽₂^bl ≃ {0..q−1}; letters (blocks of 2^bl bits, zero block ↦ 0); socket data.",
+     "hypotheses": [
+      "c a scale",
+      "a format"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Line.lean; Block.lean (hi, block, lo, blockEquiv)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero exterior",
+       "kind": "degenerate",
+       "statement": "all letters and socket data are 0"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Stock.stage",
+     "statement": "Headers (frame, lines, exponent in ℤ(E·H^20)), stocks (scratch cells per base in [start, start + strip), word-bit injection, codes, decoding into gates), files, rows, Valid(weight, limit), value 2^exponent·eval(socket data), the stage of a stock. (i) Valid and |exponent| ≥ aim + limit give value ≈_aim 0.",
+     "hypotheses": [
+      "c a scale",
+      "a format",
+      "(a, b) a weight",
+      "limit ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Table.lean (word, strip, Offset, Placement); Stock.lean (Stock, Valid, value, stage, far)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.4"
+     ],
+     "api": [
+      {
+       "name": "Stock.far",
+       "role": "theorem",
+       "statement": "(i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sharp window",
+       "kind": "non-example",
+       "statement": "limit 0, eval 1: exponent −aim gives an aim-close term, exponent aim − 1 does not"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Seed.start",
+     "statement": "υ₀ splits 𝔽₂^dH as (𝔽₂^hi × 𝔽₂^lo) × 𝔽₂^bl; origin stage of a prepared network g has value g(υ₀, x). For #D ≤ M receiving the six prepared directions, a, b ≤ M and limit ≥ E·s^500, some stock of the initial format has Advance(origin, its stage at ((a,b), limit); 0, 1).",
+     "hypotheses": [
+      "g a prepared network",
+      "#D ≤ M",
+      "a, b ≤ M",
+      "limit ≥ E·s^500"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Block.lean (unlane, air); Seed.lean (eval); Start.lean (origin, start)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:3.1",
+      "target:3.2",
+      "target:3.3",
+      "target:3.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unlaning",
+       "kind": "computation",
+       "statement": "hi + lo + bl = dH and H/q = 2^hi slices"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Stamps in a layer",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Seller.Honest",
+     "statement": "Tiles (layout with gates at slots), demand, mass, tv; tickets (stamp keys with w = b = cap), fees; sheets (node tables), OK sheets; panels, cash; good panels for (N, L, H, tax): fair fees, OK sheets, Σ cash = tv, Bal_(L,H,(N+1)·mass); honest sellers at capacity cap.",
+     "hypotheses": [
+      "a shape",
+      "k a pack size"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Tile.lean; Sale.lean (Panel, Good); Offer.lean (Honest)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty tile",
+       "kind": "degenerate",
+       "statement": "no active slot: mass 0, value 1; one ticket of exponent 0 with sheet 1 gives a good panel"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Sale.quote",
+     "statement": "x is a quote for a tile's layout and demand (ArithmeticTensorProductFormulaPartVI §3.5) iff it is a quote (ArithmeticTensorProductFormulaPartIV §10.1) for the request with one wire per (slot, port), body to exit, demand as widths, no marks.",
+     "hypotheses": [
+      "a shape",
+      "a tile"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Sale.lean (quote)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Offer.seller",
+     "statement": "Offers(market, 𝔽₂^k × ports, N, L, H, tax) gives, for every J and cap, a seller honest for (N, L, H, tax) at capacity cap.",
+     "hypotheses": [
+      "Offers(market, 𝔽₂^k × ports, N, L, H, tax)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Offer.lean (Honest, seller)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.5",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.6"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Regrouping and signed digits",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "construction",
+     "name": "TauCeti.ArithmeticTensor.Press.Exchange.raw",
+     "statement": "Packed rows (bases B, lanes Y × 𝔽₂^k), exchanges (good packed row, valid pattern, sheets), mode and plan, nodes, cells, gates of cells, the raw row, piles, new sockets. (i) The raw fabric is good, W = kept width of the mode, an outcome for the fees. (ii) With OK sheets the raw row at the new socket data is Σ_old assignments Π_boxes sheet values.",
+     "hypotheses": [
+      "B finite",
+      "Y a finite abelian group",
+      "k a pack size"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Tile.lean (packed rows); Cell.lean; Exchange.lean; Routes.lean; Transfer.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:4.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Row.digits",
+     "statement": "(i) |m₀| < 2^m ⇒ m₀ = Σ_(i<m) 2^i d_i with d_i ∈ {−1,0,1}. (ii) Digit gates and digit rows are ternary with the same fabric, and if all signs are below 2^m in absolute value, eval = Σ_ι 2^(Σι)·eval(digit row ι).",
+     "hypotheses": [
+      "m ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Digit.lean (digits_exist, Gate.digit, Row.digit, Row.digit_small, Row.digits)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §4.4",
+      "mathlib:Finset.prod_univ_sum"
+     ],
+     "api": [
+      {
+       "name": "digits_exist",
+       "role": "theorem",
+       "statement": "(i)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sharpness",
+       "kind": "non-example",
+       "statement": "m = 1: 2 is not a digit"
+      },
+      {
+       "name": "non-uniqueness",
+       "kind": "computation",
+       "statement": "m = 2: 1 = 1 + 2·0 = −1 + 2·1"
+      },
+      {
+       "name": "m = 0",
+       "kind": "degenerate",
+       "statement": "all signs 0; no ι if a position exists, one empty ι otherwise"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Digit.next",
+     "statement": "With OK sheets and 2·pile < m at every cell, the value of 5.1(ii) is Σ_ι 2^(Σι)·(digit raw row ι at the new socket data); signs of a cell are at most 2^(2·pile).",
+     "hypotheses": [
+      "OK sheets",
+      "2·pile < m at every cell"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Cell.lean; Digit.lean (next)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "The auction and its cut",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Auction.cut",
+     "statement": "Good packed row, valid pattern, ternary gates, seller honest for (N, L, H, tax), N·mass, tax·mass ≤ cap: (i) Σ_z cash(z) = eval(e) and Bal_(L,H,risk(N,W)) with risk(N,W) = W + (N+1)·2W; (ii) if ζ + risk ≤ L·(budget+1), ζ + L·risk ≤ H·(budget+1) and 2·pile < m for accepted z, then eval(e) ≈_ζ Σ_winning z Σ_ι 2^(change(z) + Σι)·(digit row ι of the exchange of z at the new socket data).",
+     "hypotheses": [
+      "a good packed row with a valid pattern",
+      "ternary gates",
+      "an honest seller",
+      "N·mass ≤ cap and tax·mass ≤ cap at every box"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Auction.lean (risk, panel, change, Wins, product, total, balance, rewrite, cut)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:4.1",
+      "target:5.1",
+      "target:5.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.5",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.6",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.7",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.8"
+     ],
+     "api": [
+      {
+       "name": "Auction.total",
+       "role": "theorem",
+       "statement": "(i), exact total"
+      },
+      {
+       "name": "Auction.balance",
+       "role": "theorem",
+       "statement": "(i), certificate"
+      }
+     ],
+     "tests": [
+      {
+       "name": "risk",
+       "kind": "computation",
+       "statement": "risk(N, 0) = 0, risk(0, 1) = 3"
+      },
+      {
+       "name": "high clause",
+       "kind": "computation",
+       "statement": "W = 1, N = 0, L = 1, ζ = 0: budget ≥ 2 and H·(budget + 1) ≥ 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The turn, its protocol and the survey",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Turn",
+     "statement": "τ with 10⁶ ≤ τ ≤ M, τ^100·progress ≤ p; a shape with six sets of size ≤ τ; D′ with #D′ ≤ M; 2^k ≤ τ, n = h + k; a stencil with ≤ τ walks of length ≤ τ; packed lanes Z; a deck of N₀ = (n + lo + 1)·2^k mixers; the next format (h, τ^100·progress, B × L, D′, C × 𝔽₂^k × J).",
+     "hypotheses": [
+      "f a format"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Format.lean (Turn, Turn.next, progress_next)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.5",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.5",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.6",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Protocol",
+     "statement": "Weights before/after; limit, next, budget, N, L, H, tax; an honest seller; N ≤ τ, tax ≤ p, limit, budget ≤ E·p; (low), (high) with goal = aim + (aim + limit); (valid); (bound).",
+     "hypotheses": [
+      "a turn"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Protocol.lean (cap, goal, Protocol)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:6.1",
+      "target:7.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.6",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.3",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Protocol.summary",
+     "statement": "The summary (port totals and the banks of the deck per old base, below rad), vote (least total bank, fixed choice), the design (public map from packed frame and totals to a pattern).",
+     "hypotheses": [
+      "a turn",
+      "a protocol"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Protocol.lean (Point, summary); Design.lean; Path.lean; Maps.lean"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:7.1",
+      "target:7.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §4.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.5",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.6",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.7",
+      "mathlib:Classical.choice"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Protocol.mixed",
+     "statement": "For (a, b) valid at (before, limit): the summary is true; ρ repacked by μ_vote is good, ternary, loads ≤ loadCap, W and potential_before ≤ limit, mixed, with ρ's value; the design gives the stencil's pattern, which is valid.",
+     "hypotheses": [
+      "(a, b) valid at (before, limit)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Pack.lean; Protocol.lean (mixed, net_eq, valid); Design.lean"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.4",
+      "target:7.1",
+      "target:7.2",
+      "target:7.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.5",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.6",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rad",
+       "kind": "computation",
+       "statement": "a port total is below H·p^2002 ≤ H² < H⁸"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Survey.jobs",
+     "statement": "The survey jobs (one per old base) come from a validator reserved in one slot; on a dictionary meeting it, at every x and every u at which the tape reads b, their product for a claimed r is [r = true summary]; they use every page at most rent times.",
+     "hypotheses": [
+      "a turn",
+      "a protocol"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Survey.lean; File.lean"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.4",
+      "target:7.1",
+      "target:7.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §1.5",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.6",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §2.7"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Verification, one layer and one step",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "construction",
+     "name": "TauCeti.ArithmeticTensor.Press.Layer.draft",
+     "statement": "Seeds: summary, invoice, returns; secrets: box file (slot n), cell file (the file of a stock s′ of the next format, slot n + 1); filter |exponent| ≤ aim + limit and invoice totals ≤ budget; jobs: survey, cashier, builder; info (next header), hide (cell file); legal branches.",
+     "hypotheses": [
+      "a turn",
+      "a protocol",
+      "s a stock of the format",
+      "n a slot"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Cashier.lean; Builder.lean; Cache.lean (Memory, memory); Branch.lean (legal); Send.lean; Line.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:3.4",
+      "target:5.1",
+      "target:5.2",
+      "target:6.1",
+      "target:7.1",
+      "target:7.2",
+      "target:7.3",
+      "target:7.4",
+      "target:7.5",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §4.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Layer.correct",
+     "statement": "For a valid input (a, b), D meeting the three validators' needs (slots n, n+1, n+2) and u reading b: the audit of the jobs of (a, r) at (D, x, u) is [the branch of r and the files read from u is legal].",
+     "hypotheses": [
+      "(a, b) valid",
+      "D meets the needs",
+      "the tape of s reads b at u"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Layer.lean (staff, correct)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:7.5",
+      "target:8.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Branch.near_all",
+     "statement": "Children of legal branches are valid at (after, next), and the sum of their values over legal branches is aim-close to the parent's value.",
+     "hypotheses": [
+      "(a, b) valid at (before, limit)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Protocol.lean (near); Branch.lean (near_all); File.lean"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:4.1",
+      "target:5.1",
+      "target:5.2",
+      "target:6.1",
+      "target:7.2",
+      "target:7.4",
+      "target:8.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Layer.layer",
+     "statement": "One layer: if n + 3 ≤ p, some stock s′ of the next format has Advance(stage of s at (before, limit), stage of s′ at (after, next); n, 3).",
+     "hypotheses": [
+      "n + 3 ≤ p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Layer.lean (gates, draft, sound, layer)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:2.4",
+      "target:8.1",
+      "target:8.2",
+      "target:8.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Step.step",
+     "statement": "One step: a move D → D′ at pack size k sound for rates N, weights a, b, factor ρ ≥ 0, size ≤ τ (10⁶ ≤ τ ≤ M), 2^k ≤ τ, fitting (some tax ≤ p with Offers(market, 𝔽₂^k × ports, N(market), r^10000, r^30000, tax)); if τ^100·progress ≤ p, k ≤ n, n′ + 3 ≤ p, E/r^4000 ≤ x ≤ E·p and ρx + x/r⁶ ≤ y, some f′, s′ with directions D′, progress τ^100·progress, n − k high bits and Advance(stage of s at (a, x), stage of s′ at (b, y); n′, 3).",
+     "hypotheses": [
+      "the move is sound and fits",
+      "τ^100·progress ≤ p",
+      "k ≤ n",
+      "n′ + 3 ≤ p",
+      "E/r^4000 ≤ x ≤ E·p",
+      "ρ·x + x/r⁶ ≤ y"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Step.lean (step)"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "target:7.1",
+      "target:7.2",
+      "target:8.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "smallest limit",
+       "kind": "computation",
+       "statement": "x = E/r^4000 with r^4000 | E: goal = 128rE + x < r²E = r^4002·x for r ≥ 129"
+      },
+      {
+       "name": "protocol bounds",
+       "kind": "compatibility",
+       "statement": "limit = x ≤ E·p, budget = x/r⁹ ≤ E·p, N ≤ τ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Parameters and the iteration",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Tune.Armed",
+     "statement": "Rates N, a strategy (pack size k₀, phases 0..last, D_i, w_i, ρ_i = 1, ρ_last = 1/4), complexity Θ; Tuned(c, τ): Θ ≤ τ, τ⁸ ≤ M, every move fits; Armed(c); cycles = 501·S, steps, base(j) = target·2^j, drift, bar; Reached(l, i, x); Compressed(c).",
+     "hypotheses": [
+      "c a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Tune.lean (low, high, size, complexity, Fits, Tuned, Armed); Iteration.lean (cycles, steps, base, drift, bar, At); Compressed.lean (target, Compressed); Technique.lean (ratio, nextPhase, Strategy)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.4",
+      "target:3.5",
+      "target:8.5",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one phase",
+       "kind": "degenerate",
+       "statement": "last = 0: the only phase has factor 1/4 and steps = cycles"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Iteration.finish",
+     "statement": "Tuned(c, τ) ⇒ First: Reached(0, 0, base(cycles)); Advance: Reached(l, i, bar(base j, i)), l < steps, j ≤ cycles, ρ_i·bar + bar/r⁶ ≤ y ⇒ Reached(l+1, i+1 mod last+1, y); Cycle: Reached(l, 0, base(j+1)) ⇒ Reached(l + last + 1, 0, base j); Finish: Reached(steps, 0, target).",
+     "hypotheses": [
+      "Tuned(c, τ)",
+      "g a prepared network"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Iteration.lean (Tuned.room, first, advance, cycle, finish); Tune.lean (order of the parameters)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:3.5",
+      "target:8.5",
+      "target:9.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "first limit",
+       "kind": "computation",
+       "statement": "base(cycles) = target·s^501 ≥ E·s^500 as s ≥ 2r^4000 and s ≤ E"
+      },
+      {
+       "name": "one phase",
+       "kind": "computation",
+       "statement": "last = 0: from x = 2·base(j), y = base(j) = x/2 ≥ x/4 + x/r⁶"
+      }
+     ]
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.armed_compressed",
+     "statement": "At every scale c, Armed(c) gives Compressed(c).",
+     "hypotheses": [
+      "c a scale",
+      "Armed(c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Iteration.lean (compressed, its per-scale argument)"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Tune.compressed",
+     "statement": "Given the strategy class and the stamp class: for every k such that ℝ^(k+1) carries no flat over ℚ, Armed and Compressed hold at all large scales of dimension k.",
+     "hypotheses": [
+      "the strategy class",
+      "the stamp class",
+      "no flat over ℚ on ℝ^(k+1)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Tune.lean (armed); Iteration.lean (compressed); Technique.lean (Technique)"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "target:9.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.8",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.compressed_of_strategies",
+     "statement": "If every map of rates has a strategy (in particular under (M) of ArithmeticTensorProductFormulaPartVI §7.1, by its §7.4) and the stamp class holds, Armed and Compressed hold at all large scales of every dimension.",
+     "hypotheses": [
+      "a strategy for every rate map",
+      "the stamp class"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "the route of HeckeWeil/Flats/Press/Tune.lean (armed), with the strategy as data"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "target:9.2",
+      "target:9.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.3",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §7.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.8",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §7.4"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "The last pass and feedback at one scale",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensor.Press.Index.stage",
+     "statement": "Index data (stock, weight, placement); the indexed stage: public header and arc totals below rad, private file and offset file, ok = Valid at (w, target), |exponent| < aim + target, canonical offsets and totals; the value of s.",
+     "hypotheses": [
+      "a stock s",
+      "a weight w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Index.lean (stage); Table.lean (Offset, Placement)"
+     },
+     "prerequisites": [
+      "target:3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Index.advance",
+     "statement": "If n < p and the placement starts at fl(n): Advance(stage of s at (w, target), indexed stage; n, 1).",
+     "hypotheses": [
+      "n < p",
+      "the placement starts at fl(n)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Index.lean (draft, advance); Prefix.lean"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:3.4",
+      "target:10.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.Index.tasks",
+     "statement": "Payload tape (fee W ≤ target), evaluation jobs; if Run(origin, indexed stage; n) with n < p, there are tasks t with g(υ₀, x) ≈_(10·r·E) t(x) at every x.",
+     "hypotheses": [
+      "Run(origin, indexed stage; n)",
+      "n < p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Package.lean (payload); Ribbon.lean; Bench.lean; Assembly.lean; Meter.lean; Evaluate.lean; Order.lean (tasks); Finale.lean (order_gates, tasks)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:2.3",
+      "target:3.4",
+      "target:3.5",
+      "target:10.1",
+      "target:10.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "quota",
+       "kind": "computation",
+       "statement": "n·rent + T²/r^1500 + T²/r^1100 ≤ T²/r^1000 as n·rent ≤ T²/p⁴"
+      },
+      {
+       "name": "precision",
+       "kind": "computation",
+       "statement": "qual(n) ≥ 31·r·E ≥ 10·r·E for n < p"
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.feedback",
+     "statement": "Compressed(c) and Deploy(c) give Feedback(c), with the worker of Deploy(c) and υ₀.",
+     "hypotheses": [
+      "Compressed(c)",
+      "Deploy(c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Finale.lean (feedback); Stock.lean (place)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.5",
+      "target:9.1",
+      "target:10.2",
+      "target:10.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "10.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.armed_feedback",
+     "statement": "At every scale c, Armed(c) and Deploy(c) give Feedback(c); with Deploy at every scale (ArithmeticTensorProductFormulaPartIV §9.4), Armed(c) gives Feedback(c).",
+     "hypotheses": [
+      "c a scale",
+      "Armed(c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "the per-scale steps of HeckeWeil/Flats/Press/Iteration.lean (compressed) and Finale.lean (feedback)"
+     },
+     "prerequisites": [
+      "target:9.3",
+      "target:10.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.4"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "The instance of the feedback class",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.FeedbackAPI.instance",
+     "statement": "Given the strategy, stamp and deployment classes: for every k ≥ 1 such that ℝ^(k+1) carries no flat over ℚ, Feedback holds at all large scales of dimension k (the feedback class of ArithmeticTensorProductFormulaPartIV §8.1).",
+     "hypotheses": [
+      "the strategy class",
+      "the stamp class",
+      "the deployment class",
+      "k ≥ 1",
+      "no flat over ℚ on ℝ^(k+1)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/FeedbackAPI.lean (FeedbackAPI); Result.lean (its instance)"
+     },
+     "prerequisites": [
+      "target:9.4",
+      "target:10.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §8.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "k = 0",
+       "kind": "degenerate",
+       "statement": "no scale has dimension 0, so Large_0 holds for every property; the library does not use k ≥ 1"
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensor.Press.feedback_of_meshes",
+     "statement": "Assume (M) of ArithmeticTensorProductFormulaPartVI §7.1 (for every r ≥ 1 a mesh for the wire pseudometrics of dual-test prices over ℚ with at least max(2, d)^r points), the stamp class and the deployment class. Then for every k ≥ 0, Feedback holds at all large scales of dimension k.",
+     "hypotheses": [
+      "(M)",
+      "the stamp class",
+      "the deployment class"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "the route of HeckeWeil/Flats/Press/Result.lean with the strategies of Press/Geo/Strategy.lean taken from (M)"
+     },
+     "prerequisites": [
+      "target:9.5",
+      "target:10.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.4",
+      "roadmap:ArithmeticTensorProductFormulaPartV §6.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §7.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §7.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.3",
+     "kind": "example",
+     "name": "TauCeti.ArithmeticTensor.Press.whatEachFormGives",
+     "statement": "Remark: given ArithmeticTensorProductFormulaPartIX §2(c), 11.1 holds vacuously and serves the proof by contradiction of its §2(a); 11.2 has no flat among its hypotheses, its hypothesis (M) is available in the tree only where a flat fails, and whether (M) holds for prices is not decided here. The term of 11.1 and its inputs (strategy, stamp, deployment and law classes; circuits, sorting and tasks), each where the library uses it.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Press/Result.lean; Geo/Strategy.lean; Stamp.lean; Deploy/Result.lean; Euc/Mesh.lean; Euc/MeshProof.lean"
+     },
+     "prerequisites": [
+      "target:11.1",
+      "target:11.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "What the manuscripts state",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "example",
+     "name": "TauCeti.ArithmeticTensor.Press.manuscripts",
+     "statement": "ATG Lemma 10.1 (compression to prescribed precision), Section 9.2 and Lemma 9.2 (substitution at a prescribed exponent), Section 10.6 (bounded tasks), Section 15.3 with (15.2) and Section 15.4; OAI26 Lemma 13.3 builds the records of its Theorem 13.1 by a nondeterministic random-access procedure.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ATG",
+      "where": "Lemma 10.1 (p. 39); Section 9.2, Lemma 9.2 (p. 37); Section 10.6 (p. 47); Section 15.3 (p. 71); display (15.2) and Section 15.4 (p. 72)"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "12.2",
+     "kind": "example",
+     "name": "TauCeti.ArithmeticTensor.Press.differences",
+     "statement": "Nine differences of the press from the manuscripts: parameters, rounds, cut-offs, jobs, verification, uses of the compression lemma, precision, deployment, descriptors (those of shrink, refresh and the mixer are recorded in ArithmeticTensorProductFormulaPartVI Layer 8).",
+     "hypotheses": [],
+     "locator": {
+      "source": "ATG",
+      "where": "Section 9.1 (pp. 35–36), Section 10.1 (p. 38), Section 10.7 (p. 50), Lemma 11.1 (p. 51); OAI26 Theorem 13.1 (p. 63), Lemma 13.3 (pp. 68–69)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:6.1",
+      "target:8.1",
+      "target:8.2",
+      "target:9.2",
+      "target:10.3"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.1",
+    "§2.2",
+    "§3.1",
+    "§3.3",
+    "§4.2",
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§6.4",
+    "§8.1",
+    "§9.1",
+    "§9.4",
+    "§10.1",
+    "§10.2",
+    "§10.3"
+   ],
+   "what": "scales and Large_k; closeness and balance certificates; encodings, Gates and cost rules; batched lookup; pages, exteriors, scratches, workers, plans, prepared networks, unlanings, Feedback; the feedback class; processors, dictionaries, jobs, tasks, Deploy and the deployment class; stamp markets, requests, quotes, keys, forms, Offers and the stamp class (ids of its design in progress)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartV",
+   "sections": [
+    "§6.1"
+   ],
+   "what": "meshes (6.1); its 1.3(vi), 2.3(e) and 6.4(e) are named in the remark 11.3 (ids of its design in progress)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVI",
+   "sections": [
+    "§7.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.1",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§3.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§7.4",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§1.5",
+    "§2.6",
+    "§2.7"
+   ],
+   "what": "the hypothesis (M); fabrics and potentials; markets, shapes, layouts, patterns, stencils, moves; quotes, fees, outcomes, sound moves, strategies, the strategy class; strategies from meshes; the deck of mixers, banks and repacking (ids of its design in progress)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIII",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "flats over Q and (F_d)"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§8.4"
+   ],
+   "what": "dual-test prices and their wire pseudometric; laws (a), compactness and insertion (c)"
+  },
+  {
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "sections": [
+    "§4.4"
+   ],
+   "what": "signed digits, 4.4(ii) with m − 1 in place of m"
+  },
+  {
+   "roadmap": "DecisionTreeComplexity",
+   "sections": [
+    "§1.1",
+    "Layer 1"
+   ],
+   "what": "decision trees on n Boolean variables; the section §1.5 this roadmap adds at the end of Layer 1 (gap dtc-decision-trees-with-values)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIX",
+   "what": "11.1, the feedback class, in the induction on the dimension (its §2)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "dtc-decision-trees-with-values",
+   "title": "Decision trees with values in any set",
+   "neededBy": [
+    "2.1",
+    "2.2"
+   ],
+   "detail": "Filed addition (filed §2 Needs) to DecisionTreeComplexity §1.1, written as a new section §1.5 at the end of its Layer 1, 'Decision trees with values in any set'. Let V be a set of {0,1}-valued variables and α a set. A decision tree over V with values in α is a leaf labelled by a ∈ α or a node querying v ∈ V with a subtree for each answer. The path of x ∈ {0,1}^V passes from a node querying v to its subtree at x(v) until a leaf, the leaf of x; the value at x is its label and cost(x) is the number of nodes on the path. (a) Grafting: if T has value f and T_a has value g_a (values in β), T with each leaf a replaced by T_a has value x ↦ g_(f(x))(x) and cost cost_T(x) + cost_(T_(f(x)))(x); so finite families T_i combine into one tree with value (f_i(x))_i and cost Σ_i cost_(T_i)(x). (b) Fewer than 2^n subtrees lie at depth below n (the tree at depth 0). (c) step_x(S) = subtree at x(v) for a node querying v, S for a leaf; step_x^t(T) is the subtree at depth min(t, cost(x)) on the path of x. For a set Q of trees and σ : Q × {0,1} → Q with σ(S, b) = S at leaves and σ(S, b) = the subtree at b whenever S ∈ Q is a node and that subtree lies in Q: for every x at which T and all subtrees on its path lie in Q, iterating S ↦ σ(S, x(v_S)) from T gives step_x^t(T), the leaf of x for t ≥ cost(x). The trees of §1.1 (Tau Ceti TauCeti.DecisionTree) are the case α = Bool, V = Fin n; depth ≥ largest cost, with equality when no path queries a variable twice. Route: (a) induction on T, (b) on n, (c) on t. Checks: a tree querying v, then v again on answer 0 and w on the second answer 1, has depth 3 and largest cost 2; two levels on distinct variables give 3 < 4 subtrees at depth below 2. Status T1. Locator: OAI26lib HeckeWeil/Flats/Press/Tree.lean and Scan.lean (Tree, eval, time, bind, hull, card_hull, next, Stays, processor). Scope: DecisionTreeComplexity leaves out the size of decision trees; (b) and (c) concern the subtrees of one given tree and define no measure of a function.",
+   "needs": "DecisionTreeComplexity §1.1 has only Boolean decision trees on Fin n with their depth: no values in an arbitrary set, no cost per input, no grafting, no count of subtrees at bounded depth and no step-by-step run of a tree through a coded pool.",
+   "supplier": "DecisionTreeComplexity",
+   "section": "Layer 1: decision trees, certificates and sensitivity (new §1.5 at the end of the layer)"
+  }
+ ]
+}
