@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DiscreteAndEuclideanGeometryDictionary~2",
+  "head": "198dd7729a85b1b303ccd2b8cbfeb1e0d4f07a28",
+  "pr": 7843,
+  "folder": "DiscreteAndEuclideanGeometryDictionary",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Previous R01 and C01-C03 repaired. Sample of 15 targets plus further locators (31) read in the cached arXiv texts; all Checks of Layers 1-7 recomputed, the Apollonian curvatures, residues and missing values by enumeration; 12 Needs citations resolved on main or at the open head of GradedPosetsAndGeometricLattices; Suggested.lean elaborates with 12 sorry warnings only, one-tactic probe closes none; dependency check 0 problems, section check 0 findings, no supplier gap; filed text of board issue 41460 compared, no departure; scope: venues verified in Crossref. One small correction (the name 'affinely Voronoi' attributed to Gar25).",
+  "text": "3243ac4a89b82551",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "198dd7729a85b1b303ccd2b8cbfeb1e0d4f07a28",
+   "head": "682291aacebef1dd650cbfd5008f61d777df73a6",
+   "findings": 1,
+   "lines": 5,
+   "folders": [
+    "DiscreteAndEuclideanGeometryDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
