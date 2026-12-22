@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartII~2",
+  "head": "43e69c7c658fd0152b0db5a17b152d4367de6ceb",
+  "pr": 7944,
+  "folder": "NoPatchRuleByDiagonalizationPartII",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 made afresh and it stopped the review. Read README, Suggested.lean, the filed text (board issue 40722) and the earlier board reports. Read OAI26lib at commit 25d68c0 in the sources cache: Map.lean (darts V x Fin 4), DiskEuler.lean (criterion, criterion_runs), and searched every file of the folder Diagonal for genus (only the class SparseGenus and comments). 3.2(a), 4.3, 5.1(c), 5.2, 2.2(b) and 2.5 are carried and met by decision 1; 2.6(b) and 4.4(b), both marked Written here and both in Suggested.lean, are not, and two web searches found no refereed statement of either. The worker's automatic checks all passed at this head; none was rerun, no later step being made.",
+  "text": "acce600111aea8fa",
+  "supplier_gaps": "add"
+ }
+}
