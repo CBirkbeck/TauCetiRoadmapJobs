@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousArithmeticRealization"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 8.1 with Definitions 8.1 and 8.2 (p. 167), 8.3 and 8.4 (p. 168), 8.5 and 8.6 (p. 169), 8.7 and 8.8 (p. 170); Section 9.4 with Theorem 9.27 and Definition 9.28 (p. 260), Definitions 9.29 and 9.30 (p. 262)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T12:13:26Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 167, 168, 260 and 262). Cited by printed number and page only, never by lines of build/main.tex, which the filing used. Same key as in the other packages of this family."
+cited_for = ["Scope", "20"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Proposition 3.43 (p. 63)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T12:15:07Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked on p. 63). Same key as in the RankAndOrderOfVanishingForRationalEllipticCurves manifest."
+cited_for = ["20"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank: Housing (Basic, Ops, Region, Ready, Ratio, Bounds, Cell, Brick, Mass, Pin); Gate (Dial, Bound, Stage, Theater, Space, FSum, Measure, Hop, Script, Tone, Cast, Plain, Voice, Contract, House); Arrow (Lane, Lyric); ANG/SKU; Ambient (Host, Score, Toll, Fees); Apex/Hospitality; Apex/Huge; Apex/Wind; Apex/ACT/Knot; Star/Spec; Production; lean/OAI/NumberTheory/RankCircuits (Flow/Raw, Sharp/Flowering); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Gate/House.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Gate/House.lean"
+fetched_at = "2026-12-22T12:15:23Z"
+sha256 = "208bc751151a53527cb4e34709b1b74775fcb53702e4677535caa8196d11807c"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/Gate/House.lean (Theater.House, Audience). Ambient/Host.lean, Ambient/Score.lean, Ambient/Toll.lean, Ambient/Fees.lean, Apex/Hospitality.lean, Production.lean, Housing/Ready.lean, Gate/Voice.lean, Gate/Contract.lean and RankCircuits/DeskTheory/Estate.lean were read at the same commit through the sources service. Consulted as text, not built; cited by path and declaration name. The same library is keyed OAI26lib in the other packages of this family."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
