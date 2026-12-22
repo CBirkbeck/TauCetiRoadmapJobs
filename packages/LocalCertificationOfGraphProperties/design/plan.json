@@ -1,0 +1,370 @@
+{
+  "roadmap": "LocalCertificationOfGraphProperties",
+  "title": "Local certification of graph properties",
+  "parent": null,
+  "summary": "General graph theory written for the planned NoPatchRuleByDiagonalization programme (end goals in DivisorClassesOnSurfacesOverFiniteFields, ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness, reached through the planned NoPatchRuleByDiagonalizationPartIII). Instances with identifiers, port numberings and port maps with k ports; views, stars, environments and coverings; verifiers, schemes, label size and the passages between the models; locally checkable labellings; spanning trees certified by distances and parent pointers; rooted forests with subtree totals in any commutative monoid, interval numbers and depth-first times; schemes for sums, counts and names; universal schemes and lower bounds (crossing, gluing cycles with the four-cycle count, symmetry); schemes with a unique accepted labelling: triangular systems, composition, parent labels by depth and least port, sum and name schemes, sum schemes as a class, masked environments and block systems compiled to radius one.",
+  "baseline": {"mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52", "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"},
+  "layers": [
+    {"key": "1", "title": "Instances, schemes and locally checkable labellings",
+     "targets": [
+       {"id": "1.1", "kind": "definition", "name": "PortNumbering",
+        "statement": "An instance with identifiers on V is a graph G on V with an injective id : V → ℕ, vertex inputs x : V → X and edge inputs y : E(G) → Y; isomorphisms are graph isomorphisms keeping id, x, y. For locally finite G a port numbering is a family of bijections port_v : N(v) → [deg v]; instances with port numbers (with or without identifiers) carry one, and isomorphisms keep ports.",
+        "hypotheses": ["G locally finite for port numberings"],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 2, p. 3; Sect. 2.1, pp. 5–6; Sect. 7.1, pp. 25–26"},
+        "prerequisites": ["mathlib:SimpleGraph", "mathlib:SimpleGraph.Iso", "mathlib:SimpleGraph.LocallyFinite", "mathlib:SimpleGraph.degree", "mathlib:SimpleGraph.induce"],
+        "api": [
+          {"name": "transport", "role": "transport", "statement": "Instances transport along equivalences V ≃ W; every instance on a finite type with n elements is isomorphic to one on [n]."},
+          {"name": "induced instance", "role": "construction", "statement": "The instance induced on U ⊆ V has graph G.induce U, restricted identifiers and inputs, and for each of its edges the two ports it has in G."},
+          {"name": "existence of port numberings", "role": "existence", "statement": "Every locally finite graph has a port numbering."}
+        ],
+        "tests": [
+          {"name": "cycle ports", "kind": "computation", "statement": "On the m-cycle, m ≥ 3, port 0 of v_i towards v_(i−1) and port 1 towards v_(i+1) is a port numbering."},
+          {"name": "identifiers kept", "kind": "non-example", "statement": "On K₂ with identifiers 3 and 8 the swap is a graph automorphism but not an isomorphism of the instance."}
+        ]},
+       {"id": "1.2", "kind": "definition", "name": "PortMap",
+        "statement": "A port map with k ports on a type V is an involution flip of V × [k]; stubs are fixed darts; peer and back port at i are the vertex and port of flip(v, i) (v and i at a stub). The underlying graph joins distinct u, w when flip carries a dart of u to a dart of w; connectivity (preconnectedness) and hop distance are those of this graph. The map induced on U ⊆ V (PortMap.induce) keeps flip where it stays in U and makes the other darts of U stubs.",
+        "hypotheses": ["k ∈ ℕ", "V any type"],
+        "locator": {"source": "OAI26lib", "where": "Map.lean (Map, Map.Adj, Map.Reach, Map.Preconn, Map.induce, Map.Part), the form with k = 4"},
+        "prerequisites": ["target:1.1", "mathlib:Function.Involutive", "mathlib:SimpleGraph.Preconnected", "mathlib:SimpleGraph.induce", "mathlib:Relation.ReflTransGen", "tauceti:TauCeti.adjCount", "tauceti:TauCeti.isSymm_adjCount"],
+        "api": [
+          {"name": "flip_peer", "role": "evaluation", "statement": "flip(peer at i, back port at i) = (v, i)."},
+          {"name": "adjacency", "role": "structure", "statement": "Adjacency is symmetric; stubs and loops give no edge; reachability is the reflexive-transitive closure of dart partnership."},
+          {"name": "adjCount compatibility", "role": "compatibility", "statement": "For finite V and u ≠ w, u and w are adjacent iff TauCeti.adjCount flip u w ≠ 0, a symmetric count."},
+          {"name": "induce", "role": "construction", "statement": "PortMap.induce is a port map whose underlying graph is the induced subgraph; peers inside U are kept, peers outside become v with back port i."},
+          {"name": "isomorphism", "role": "transport", "statement": "Port maps transport along equivalences; isomorphisms keep ports, stubs, loops, adjacency and induced maps."}
+        ],
+        "tests": [
+          {"name": "loop", "kind": "computation", "statement": "One vertex, k = 2, flip(v,0) = (v,1): peer v at both ports, back ports 1 and 0; no edge; connected."},
+          {"name": "parallel edges", "kind": "non-example", "statement": "Two vertices with flip(u,0) = (w,0), flip(u,1) = (w,1): underlying K₂ with degree 1 but two non-stub ports."},
+          {"name": "empty map", "kind": "degenerate", "statement": "The empty map is connected while the empty graph is not SimpleGraph.Connected."}
+        ]},
+       {"id": "1.2a", "kind": "theorem", "name": "PortMap.ofPortNumbering",
+        "statement": "For a graph of maximum degree at most k with a port numbering, flip(v, port_v(u)) = (u, port_u(v)) for adjacent u, v and stubs at i ≥ deg v define a port map with k ports, without loops or parallel edges, whose underlying graph is G; for nonempty V it is connected iff G is connected.",
+        "hypotheses": ["G locally finite with deg v ≤ k for all v", "a port numbering of G", "V nonempty for the connectivity clause"],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 7.1, pp. 25–26"},
+        "prerequisites": ["target:1.1", "target:1.2", "mathlib:SimpleGraph.Connected"],
+        "api": [], "tests": []},
+       {"id": "1.2b", "kind": "theorem", "name": "PortMap.portNumbering",
+        "statement": "A port map with no loop and no parallel edges has an underlying graph of maximum degree at most k, deg v being the number of non-stub ports of v, and numbering the non-stub ports of each vertex in increasing order is a port numbering of it.",
+        "hypotheses": ["no flip(v,i) = (v,j) with j ≠ i", "no two darts of one vertex partnered with darts of one other vertex"],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 7.1, pp. 25–26"},
+        "prerequisites": ["target:1.1", "target:1.2"],
+        "api": [], "tests": []},
+       {"id": "1.3", "kind": "definition", "name": "PortMap.env",
+        "statement": "The view of radius r at v is the instance induced on B(v, r) = {u : edist(v,u) ≤ r} with v marked, identifiers, inputs, labels and the ports of its edges; the star at v is (id, x, λ at v) with, per neighbour u, (id(u), x(u), λ(u), y(vu), port_v(u), port_u(v)); the proof-labelling star omits id(u) and x(u). The environment of λ at v in a port map is λ(v) with, for each i ∈ [k], the label of the peer at i and the back port at i.",
+        "hypotheses": ["r ∈ ℕ", "λ : V → Λ"],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 2.1, pp. 5–6"},
+        "prerequisites": ["target:1.1", "target:1.2", "mathlib:SimpleGraph.edist", "mathlib:SimpleGraph.induce"],
+        "api": [
+          {"name": "invariance", "role": "transport", "statement": "Views, stars and environments are carried along isomorphisms."},
+          {"name": "radius monotone", "role": "structure", "statement": "The view of radius r determines those of radius r′ ≤ r; the radius-1 view determines both stars."},
+          {"name": "env_map", "role": "functoriality", "statement": "The environment of g ∘ λ is that of λ with g applied to the labels."},
+          {"name": "env_stub", "role": "evaluation", "statement": "At a stub (v,i) the entry at port i is (λ(v), i)."},
+          {"name": "env_induce", "role": "compatibility", "statement": "In the map induced on U, the environment at v ∈ U is that of the map with entries whose peer leaves U replaced by (λ(v), i)."},
+          {"name": "env_card", "role": "counting", "statement": "There are L·(L·k)^k environments over a set of L labels."}
+        ],
+        "tests": [
+          {"name": "ball uses edist", "kind": "non-example", "statement": "Two isolated vertices: B(u,0) = {u}, while the ball built with SimpleGraph.dist is {u, w}."},
+          {"name": "environment count", "kind": "computation", "statement": "k = 4, L = 2: 2·8⁴ = 8192 environments."}
+        ]},
+       {"id": "1.4", "kind": "theorem", "name": "PortMap.IsCovering.env_comp",
+        "statement": "A covering of port maps φ : V_H → V_G (flip_G(φu, i) = (φw, j) whenever flip_H(u,i) = (w,j), inputs pulled back) satisfies env of λ∘φ at u = env of λ at φ(u); coverings map stubs to stubs, loops to loops, and compose. A graph covering (SimpleGraph.Hom.IsCovering) onto a graph of maximum degree ≤ k with a port numbering pulls the numbering back to a port numbering of the cover and is a covering of the port maps of 1.2a.",
+        "hypotheses": ["G of maximum degree at most k with a port numbering for the last clause"],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 7.1, pp. 25–26"},
+        "prerequisites": ["target:1.2", "target:1.2a", "target:1.3", "roadmap:ExpanderGraphs §5.1", "tauceti:SimpleGraph.Hom.IsCovering", "tauceti:SimpleGraph.Hom.IsCovering.bijOn_neighborSet"],
+        "api": [],
+        "tests": [
+          {"name": "cycle cover", "kind": "computation", "statement": "For m ≥ 3, v ↦ v mod m from the 2m-cycle onto the m-cycle is a covering and environments agree."},
+          {"name": "not a covering", "kind": "non-example", "statement": "The path on three vertices onto K₂ is a surjective homomorphism but not a covering."}
+        ]},
+       {"id": "1.5", "kind": "definition", "name": "Scheme",
+        "statement": "For a kind of instance, a class F closed under isomorphism and P ⊆ F closed under isomorphism: a verifier assigns accept/reject to (I, λ, v); radius r, star and proof-labelling verifiers are invariant under isomorphisms of the corresponding local data; local tests on port maps are predicates on (environment, input). (Λ, A) is a scheme for P on F when complete and sound. For Λ ⊆ List Bool the label size s(n) ∈ ℕ∞ is the supremum over instances of P on n vertices of the least size of an accepted labelling (0 for an empty family).",
+        "hypotheses": ["F and P closed under isomorphism"],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 2.1 and Definition 2.2, pp. 5–6"},
+        "prerequisites": ["target:1.1", "target:1.2", "target:1.3", "mathlib:ENat", "mathlib:List"],
+        "api": [
+          {"name": "radius monotone", "role": "structure", "statement": "A verifier of radius r has every radius r′ ≥ r."},
+          {"name": "restriction", "role": "structure", "statement": "A scheme for P on F is one for P ∩ F′ on every iso-closed F′ ⊆ F."},
+          {"name": "transport", "role": "transport", "statement": "Accepted labellings of radius-r, star and local-test verifiers are carried along isomorphisms."}
+        ],
+        "tests": [
+          {"name": "least not largest", "kind": "non-example", "statement": "The accept-all scheme with Λ = List Bool has s(n) = 0; the largest accepted size would be ⊤."},
+          {"name": "empty family", "kind": "degenerate", "statement": "s(n) = 0 when P has no instance on n vertices."}
+        ]},
+       {"id": "1.6", "kind": "theorem", "name": "Scheme.passages",
+        "statement": "(a) Star and proof-labelling verifiers have radius 1; a local test on the port maps of graphs of maximum degree ≤ k has radius 1. (b) A star verifier with labels Λ on instances with identifiers and vertex inputs in X gives a proof-labelling verifier with labels Λ × ℕ × X certifying the same property. (c) Products of schemes of radii r₁, r₂ certify intersections at radius max(r₁, r₂).",
+        "hypotheses": [],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 2.1, Definition 2.2, pp. 5–6; Sect. 3.1, p. 8"},
+        "prerequisites": ["target:1.3", "target:1.5"],
+        "api": [],
+        "tests": [
+          {"name": "added identifiers", "kind": "computation", "statement": "On K₂ with identifiers 3, 8 the verifier of (b) rejects ((8,8,x),(8,8,x)) at 3 and accepts ((8,3,x),(8,8,x))."}
+        ]},
+       {"id": "1.7", "kind": "theorem", "name": "Scheme.mem_of_isCovering",
+        "statement": "If a local test certifies P on a class F of port maps with inputs, G ∈ P, H ∈ F and H covers G, then H ∈ P; hence no local test certifies 'exactly one vertex has input 1' on connected port maps with k ≥ 2 ports and inputs in {0,1}.",
+        "hypotheses": ["k ≥ 2 for the example"],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 7.1, p. 26"},
+        "prerequisites": ["target:1.4", "target:1.5"],
+        "api": [],
+        "tests": [
+          {"name": "hexagon over triangle", "kind": "computation", "statement": "The 6-cycle covers the triangle; one marked vertex below gives two above."}
+        ]},
+       {"id": "1.8", "kind": "theorem", "name": "LocallyCheckable.scheme",
+        "statement": "(a) A problem locally checkable at radius r by A gives the scheme (O, A) of radius r for {I : Π(I) ≠ ∅}, whose accepted labellings are the solutions. (b) The accepted labellings of a scheme of radius r form a problem locally checkable at radius r whose solvability set is P; so P has a scheme of radius r with labels Λ iff it is the solvability set of such a problem with outputs Λ. (c) 'The input is a solution' is certified at radius r with one label of zero bits.",
+        "hypotheses": ["inputs in O for (c)"],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 3, p. 7; Table 2, p. 5; Sect. 2.2, p. 6"},
+        "prerequisites": ["target:1.5"],
+        "api": [],
+        "tests": [
+          {"name": "colourings", "kind": "computation", "statement": "Proper c-colourings are locally checkable by a star verifier; c-colourability has labels of ⌈log₂ c⌉ bits, bipartiteness 1 bit."},
+          {"name": "triangle", "kind": "non-example", "statement": "Every labelling of the triangle by [2] is rejected somewhere."}
+        ]}
+     ]},
+    {"key": "2", "title": "Spanning trees, rooted forests and aggregates",
+     "targets": [
+       {"id": "2.1", "kind": "theorem", "name": "spanningTreeScheme",
+        "statement": "On a connected graph with identifiers, finite or infinite, with selected spanning subgraph T ≤ G, the star test on (a, d) ∈ ℕ² [(1) neighbours have first entry a; (2) d = 0 ⇒ a = id(v) and T-neighbours have d = 1; (3) d ≥ 1 ⇒ exactly one T-neighbour has d − 1, the others d + 1] satisfies: (a) if T is a tree, (id(r), dist_T(·, r)) is accepted for every r; (b) if some labelling is accepted, T is a tree, exactly one vertex r has d = 0 and the labelling is (id(r), dist_T(·, r)); (c) with n vertices and identifiers below N, labels lie in [N] × [n].",
+        "hypotheses": ["G connected", "id injective", "T ≤ G"],
+        "locator": {"source": "Feuilloley2021", "where": "Sect. 4.2, pp. 8–9"},
+        "prerequisites": ["target:1.1", "target:1.3", "target:1.5", "mathlib:SimpleGraph.IsTree", "mathlib:SimpleGraph.IsAcyclic", "mathlib:SimpleGraph.isTree_iff_existsUnique_path", "mathlib:SimpleGraph.dist"],
+        "api": [],
+        "tests": [
+          {"name": "exhaustive small", "kind": "computation", "statement": "On connected graphs with ≤ 4 vertices (624 graph-selection pairs on four vertices), accepted labellings exist iff the selection is a spanning tree, and then there are n."},
+          {"name": "connectivity needed", "kind": "non-example", "statement": "On two components with a spanning tree each, roots with distinct identifiers are accepted."}
+        ]},
+       {"id": "2.2", "kind": "theorem", "name": "parentPointerScheme",
+        "statement": "On a connected graph with identifiers, port numbering and marks m, the star test on (a, d, q) [(1) neighbours have first entry a; (2) d = 0 ⇒ a = id(v), m(v) = 1; (3) d ≥ 1 ⇒ m(v) = 0, q < deg v, neighbour at q has d − 1]: (a) with exactly one marked r, every spanning tree gives an accepted labelling; (b) an accepted labelling forces exactly one marked r, pointer edges forming a spanning tree, and pointer walks reaching r in d(v) steps; (c) labels in [N] × [n] × [max(Δ,1)]; (d) the variant with parent identifiers.",
+        "hypotheses": ["G connected", "id injective", "port numbering"],
+        "locator": {"source": "Feuilloley2021", "where": "Sect. 4.2, p. 9 and Sect. 2, p. 4"},
+        "prerequisites": ["target:1.1", "target:1.3", "target:1.5", "target:2.1", "mathlib:SimpleGraph.Connected.exists_isTree_le", "mathlib:SimpleGraph.dist"],
+        "api": [],
+        "tests": [
+          {"name": "exhaustive small", "kind": "computation", "statement": "Connected graphs with ≤ 3 vertices and the path, cycle and star on four: accepted labelling iff exactly one mark; pointer walks end at it."},
+          {"name": "condition 1 needed", "kind": "non-example", "statement": "Without condition 1 the triangle with two marked vertices is accepted."}
+        ]},
+       {"id": "2.3", "kind": "definition", "name": "IsRootedForest",
+        "statement": "A rooted forest is par : V → Option V such that every walk v, par v, … reaches a root after finitely many steps h(v); children of v are the u with par u = v; Desc(v) = {u : IsAncestor par v u}. A subtree total (IsSubtreeTotal) of w : V → A, A a commutative monoid, is s with s(v) = w(v) + Σ_(children u) s(u).",
+        "hypotheses": [],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (Totals), the form for parent labellings of four-port maps"},
+        "prerequisites": ["roadmap:GraphSearchStructure §1.1", "mathlib:Finset.sum", "mathlib:WellFounded"],
+        "api": [
+          {"name": "wellFounded iff", "role": "characterisation", "statement": "par is a rooted forest iff fun a b ↦ par b = some a is well-founded."},
+          {"name": "Desc decomposition", "role": "structure", "statement": "Desc(v) = {v} ⊔ ⨆_children Desc(u); V = ⨆_roots Desc(r); h(child) = h + 1."},
+          {"name": "finite Desc", "role": "existence", "statement": "Desc(v) is finite when V is finite, or when h is bounded and children sets are finite."}
+        ],
+        "tests": [
+          {"name": "ray", "kind": "non-example", "statement": "On the ray with infinite Desc, every constant s solves the equations for w = 0."},
+          {"name": "small tree", "kind": "computation", "statement": "Root r with children a, b and w = (1,2,4): s = (7,2,4)."}
+        ]},
+       {"id": "2.3a", "kind": "theorem", "name": "existsUnique_isSubtreeTotal",
+        "statement": "If every Desc(v) is finite, exactly one subtree total exists, s(v) = Σ_(u ∈ Desc(v)) w(u); for finite V the sum over roots is Σ_V w; for A = ℕ, s is monotone along Desc.",
+        "hypotheses": ["IsRootedForest par", "every Desc(v) finite", "A an AddCommMonoid"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (totals, Totals.root_val, Totals.bound)"},
+        "prerequisites": ["target:2.3", "mathlib:Finset.sum"],
+        "api": [],
+        "tests": [
+          {"name": "non-cancellative monoids", "kind": "computation", "statement": "In ℤ/3, ([3], max), ([4], or): exactly one solution, the closed form (540 cases)."}
+        ]},
+       {"id": "2.4", "kind": "definition", "name": "IsIntervalNumbering",
+        "statement": "With children ordered by a key κ injective on siblings, c(v) = #Desc(v), start(u) = 1 + Σ c(u′) over earlier siblings; ν is an interval numbering when ν = 0 at roots and ν(u) = ν(v) + start(u) for children u of v.",
+        "hypotheses": ["IsRootedForest par", "every Desc(v) finite", "κ injective on each set of children"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (start, Prefix)"},
+        "prerequisites": ["target:2.3", "target:2.3a"],
+        "api": [],
+        "tests": [
+          {"name": "subtree sizes not sibling counts", "kind": "non-example", "statement": "Root with children a < b and grandchild a′: ν = (0,1,3,2); counting siblings gives ν(b) = 2 = ν(a′)."},
+          {"name": "path", "kind": "computation", "statement": "Path r, a, b: ν = (0,1,2), c = (3,2,1)."}
+        ]},
+       {"id": "2.4a", "kind": "theorem", "name": "IsIntervalNumbering.bijOn",
+        "statement": "Exactly one interval numbering exists, and it maps Desc(v) bijectively onto [ν(v), ν(v) + c(v)); with any s in place of c the equations have exactly one solution; on each tree ν is a bijection onto [c(root)], u ∈ Desc(v) iff ν(v) ≤ ν(u) < ν(v) + c(v), and ν ≥ h.",
+        "hypotheses": ["as in 2.4"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (prefix_exists, Prefix.unique, Prefix.window, Prefix.numbering)"},
+        "prerequisites": ["target:2.4"],
+        "api": [],
+        "tests": [
+          {"name": "s = 0", "kind": "degenerate", "statement": "With s = 0 the unique solution on a root with two children is (0,1,1), not injective."}
+        ]},
+       {"id": "2.5", "kind": "theorem", "name": "isDFSForest_of_intervalNumbering",
+        "statement": "For finite V with one root, pre = 2ν − h and post = pre + 2c − 1 make (pre, post, par) an IsDFSForest of the relation u = par(v); the 2n times fill [2n]; u is an ancestor of v iff pre u ≤ pre v and post v ≤ post u.",
+        "hypotheses": ["V finite", "exactly one root"],
+        "locator": {"source": "GoosSuomela2016", "where": "Theorem 7.2 with its proof, pp. 26–27 (depth-first times as identifiers)"},
+        "prerequisites": ["target:2.4a", "roadmap:GraphSearchStructure §1.2", "roadmap:GraphSearchStructure §2.1"],
+        "api": [],
+        "tests": [
+          {"name": "small trees", "kind": "computation", "statement": "Root with one child: (0,3),(1,2); path of three: (0,5),(1,4),(2,3); root with two children: (0,5),(1,2),(3,4)."},
+          {"name": "random trees", "kind": "computation", "statement": "320 random trees with 1–8 vertices: times fill [2n], (D3), (D4), (D6) and the parenthesis criterion hold."}
+        ]},
+       {"id": "2.6", "kind": "theorem", "name": "sumScheme_graph",
+        "statement": "On finite connected graphs with identifiers and port numbers, labels (a,d,q,σ) with σ ∈ A, children read through pointers and σ(v) = w(v) + Σ σ(children), σ(root) ∈ S: (a) certifies Σ_V w ∈ S, labels in [N]×[n]×[max(Δ,1)]×[nB+1] for w ≤ B; (b) with names ν by the port order, ν is a bijection onto [n]; (c) without identifiers, on port maps or anonymous graphs with exactly one marked vertex, the same tests certify connectivity with a spanning tree rooted at the mark and distinct names in [n].",
+        "hypotheses": ["G finite and connected for (a), (b)", "exactly one marked vertex for (c)"],
+        "locator": {"source": "Feuilloley2021", "where": "Sect. 4.2, p. 9"},
+        "prerequisites": ["target:1.2", "target:1.3", "target:1.5", "target:2.2", "target:2.3a", "target:2.4a"],
+        "api": [],
+        "tests": [
+          {"name": "path of three", "kind": "computation", "statement": "Path u – r – v, r marked, ports 0 → u, 1 → v: σ = (1,3,1), ν = (1,0,2)."},
+          {"name": "parity", "kind": "computation", "statement": "S = odd numbers: the triangle is accepted, the 4-cycle rejected."}
+        ]}
+     ]},
+    {"key": "3", "title": "Universal schemes and lower bounds on label size",
+     "targets": [
+       {"id": "3.1", "kind": "theorem", "name": "universalScheme",
+        "statement": "On finite connected graphs with identifiers and inputs, every iso-closed property P is certified by the star test on descriptions D (every neighbour holds D, D connected, v's D-neighbourhood is its true neighbourhood with inputs, D ∈ P), with n⌈log₂ N⌉ + n(n−1)/2 + n⌈log₂ #X⌉ bits (plus ⌈log₂ #Y⌉ per pair for edge inputs).",
+        "hypotheses": ["F finite connected graphs with identifiers", "P closed under isomorphism of instances"],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 6, p. 17"},
+        "prerequisites": ["target:1.1", "target:1.3", "target:1.5", "target:1.6"],
+        "api": [],
+        "tests": [
+          {"name": "exhaustive", "kind": "computation", "statement": "383,985 pairs on ≤ 3 vertices with identifiers in [5]: acceptance iff the description is the instance."},
+          {"name": "connectivity of D needed", "kind": "non-example", "statement": "P = at least three vertices: the path 1–2 with D = path ⊔ {7} would be accepted."}
+        ]},
+       {"id": "3.2", "kind": "theorem", "name": "universalScheme_portNumbers",
+        "statement": "On finite connected anonymous graphs with port numbers, every P closed under lifts (hence independent of the port numbering) is certified by the identifier-free star test on (D, g) (same D, deg v = deg_D g(v), g(N(v)) = N_D(g(v)), D ∈ P), with m(m−1)/2 + ⌈log₂ m⌉ bits, m = n.",
+        "hypotheses": ["P closed under lifts in F"],
+        "locator": {"source": "GoosSuomela2016", "where": "Theorem 7.1 with its proof, p. 26"},
+        "prerequisites": ["target:1.1", "target:1.3", "target:1.4", "target:1.5", "roadmap:ExpanderGraphs §5.1", "tauceti:SimpleGraph.Hom.IsCovering"],
+        "api": [],
+        "tests": [
+          {"name": "bipartiteness", "kind": "characterisation", "statement": "Bipartiteness is closed under lifts; non-bipartiteness is not (the 6-cycle covers the triangle)."}
+        ]},
+       {"id": "3.3", "kind": "theorem", "name": "pathLowerBound",
+        "statement": "For verifiers reading id(v), λ(v), deg v and per port the neighbour's label and far port, on finite connected graphs with any identifiers and port numberings, every scheme for paths and every n ≥ 3: every accepted labelling of the path with ports 0 back, 1 forward takes at least √⌊n/3⌋ values; s(n) ≥ ½ log₂⌊n/3⌋ − 1.",
+        "hypotheses": ["n ≥ 3", "identifiers unbounded in F"],
+        "locator": {"source": "Feuilloley2021", "where": "Sect. 4.3 with Figure 4, p. 11"},
+        "prerequisites": ["target:1.1", "target:1.3", "target:1.5"],
+        "api": [],
+        "tests": [
+          {"name": "crossing data", "kind": "computation", "statement": "103,156 coincidences on paths of 5–39 vertices: crossed-cycle data agree; indices i ≡ 2 mod 3 in [2, n−1] number ⌊n/3⌋ for n < 200."}
+        ]},
+       {"id": "3.4", "kind": "theorem", "name": "zarankiewicz_two_two_le",
+        "statement": "For n ≥ 1, a bipartite graph between two n-sets without a four-cycle has at most (n/2)(1 + √(4n − 3)) ≤ (3/2)n^(3/2) edges; SimpleGraph.zarankiewicz n n 2 2 ≤ (n/2)(1 + √(4n − 3)).",
+        "hypotheses": ["n ≥ 1"],
+        "locator": {"source": "GoosSuomela2016", "where": "Sect. 5.3, pp. 13–15 (a cycle in a colour class; the four-cycle count replaces the Bondy–Simonovits theorem)"},
+        "prerequisites": ["mathlib:SimpleGraph.zarankiewicz", "mathlib:SimpleGraph.completeBipartiteGraph", "mathlib:SimpleGraph.Free", "mathlib:sq_sum_le_card_mul_sum_sq", "mathlib:Real.sqrt"],
+        "api": [],
+        "tests": [
+          {"name": "small values", "kind": "computation", "statement": "z(n,n;2,2) = 1, 3, 6, 9 for n = 1..4 against the bounds 1, 3.24, 6, 9.21."}
+        ]},
+       {"id": "3.5", "kind": "theorem", "name": "cycleLowerBound",
+        "statement": "On a class containing every m-cycle with identifiers in {1..m²} and any inputs, for (i) n odd, (ii) non-bipartite, (iii) exactly one marked vertex, (iv) selected edges a spanning tree: every scheme of radius r satisfies (q·2^(s(n)+1))^(4r+2) > (2/3)√n for n ≥ 4r + 3 (n odd in (i), (ii)), q = 2 in (iii), 1 otherwise; so s(n) is not o(log n).",
+        "hypotheses": ["n ≥ 4r + 3", "n odd in (i), (ii)"],
+        "locator": {"source": "GoosSuomela2016", "where": "Theorem 5.1, p. 12; Sects. 5.3–5.4, pp. 13–17"},
+        "prerequisites": ["target:1.1", "target:1.3", "target:1.5", "target:3.4"],
+        "api": [],
+        "tests": [
+          {"name": "numeric witness", "kind": "computation", "statement": "r = 0, q = 1, n = 2^20: 4^(s+1) > 682.7 forces s ≥ 4."}
+        ]},
+       {"id": "3.6", "kind": "theorem", "name": "symmetryLowerBound",
+        "statement": "On finite connected graphs with identifiers, the property of having an automorphism other than the identity has no scheme of any radius with labels of o(n²) bits. Status: exact statement, outline route.",
+        "hypotheses": [],
+        "locator": {"source": "GoosSuomela2016", "where": "Theorem 6.1, p. 17, with its proof, pp. 17–18"},
+        "prerequisites": ["target:1.1", "target:1.3", "target:1.5", "roadmap:GraphSymmetryAndCayleyGraphs §9.2"],
+        "api": [], "tests": []}
+     ]},
+    {"key": "4", "title": "Schemes with a unique accepted labelling",
+     "targets": [
+       {"id": "4.1", "kind": "theorem", "name": "existsUnique_eq_of_triangular",
+        "statement": "If ≺ is well-founded on I, A nonempty and Φ : A^I → A^I satisfies Φ(f)(i) = Φ(g)(i) whenever f = g below i, then exactly one f satisfies f = Φ(f).",
+        "hypotheses": ["WellFounded ≺", "Nonempty A"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (triangular)"},
+        "prerequisites": ["mathlib:WellFounded.fix", "mathlib:WellFounded.fix_eq", "mathlib:WellFounded.induction"],
+        "api": [],
+        "tests": [
+          {"name": "self-reading gate", "kind": "non-example", "statement": "v = ¬v has no solution, v = v two: not well-founded."},
+          {"name": "powers of two", "kind": "computation", "statement": "I = ℕ, Φ(f)(i) = 1 + Σ_(j<i) f(j): f(i) = 2^i."},
+          {"name": "empty codomain", "kind": "degenerate", "statement": "A empty, I nonempty: no f."}
+        ]},
+       {"id": "4.2", "kind": "theorem", "name": "existsUnique_conj",
+        "statement": "A scheme has a unique accepted labelling on C when exactly one labelling is accepted on each I ∈ C. Composition: if exactly one λ₁ passes T₁ and for it exactly one λ_s passes each T_s, exactly one labelling by Λ₁ × Π_s Λ_s passes the conjunction; forced properties combine.",
+        "hypotheses": [],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (sumScheme, nameScheme); SeparatorBlock.lean (compile)"},
+        "prerequisites": ["target:1.5"],
+        "api": [],
+        "tests": [
+          {"name": "two first components", "kind": "non-example", "statement": "If two λ₁ pass T₁, the conjunction with a T_s ignoring λ₁ has two passing labellings."}
+        ]},
+       {"id": "4.3", "kind": "definition", "name": "ParentTest",
+        "statement": "On a port map with k ≥ 1 ports and root bits ρ, a parent label (δ, π) ∈ ℕ × [k] passes at v when (P1) δ ≤ δ_i + 1 for all i, (P2) ρ(v) = 1 ⇒ δ = 0, π = 0, (P3) ρ(v) = 0 ⇒ δ = δ_π + 1 and π ≤ i whenever δ = δ_i + 1.",
+        "hypotheses": ["k ≥ 1"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (Parent.Label, Parent.Test, Parent.Valid)"},
+        "prerequisites": ["target:1.2", "target:1.3"],
+        "api": [],
+        "tests": [
+          {"name": "P1 needed", "kind": "non-example", "statement": "Triangle r, a, b: δ = (0,1,2) with b → a passes (P2),(P3) and fails (P1)."},
+          {"name": "least port needed", "kind": "non-example", "statement": "4-cycle r, a, c, b: without π ≤ i both pointers of c pass."},
+          {"name": "degenerate", "kind": "degenerate", "statement": "One root with k stubs: label (0,0); the rootless ray: no valid labelling."}
+        ]},
+       {"id": "4.3a", "kind": "theorem", "name": "ParentTest.valid_iff",
+        "statement": "(a) In a valid labelling ρ = 1 iff δ = 0 and π-walks reach R in δ steps; (b) δ is the hop distance to R and π the least port one step closer (0 on R), so at most one valid labelling, on any vertex set; (c) one exists iff every vertex reaches R, depths ≤ #(V ∖ R) for finite V, all below M iff all distances below M, labels in [M] × [k]; (d) one root and validity force connectivity.",
+        "hypotheses": ["k ≥ 1"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (Valid.root_iff, Valid.path, Valid.preconn, Valid.depth_le, Valid.le, Valid.unique, exists_valid)"},
+        "prerequisites": ["target:4.3", "mathlib:Nat.find"],
+        "api": [],
+        "tests": [
+          {"name": "random maps", "kind": "computation", "statement": "720 cases on random port maps (≤ 4 vertices, k ≤ 5): at most one valid; exists iff all reach R; depths are distances."}
+        ]},
+       {"id": "4.4", "kind": "theorem", "name": "ParentTest.receive",
+        "statement": "In a valid labelling no stub or loop receives; each u ∉ R is received at exactly one dart, at par(u) of depth δ(u) − 1; par is a rooted forest with h = δ, children the peers at receiving ports ordered by port; depths ≤ D give #Desc(v) ≤ 1 + k + … + k^D.",
+        "hypotheses": ["valid labelling"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (Parent.child, Valid.child_lt, Valid.topDown)"},
+        "prerequisites": ["target:2.3", "target:4.3a"],
+        "api": [],
+        "tests": [
+          {"name": "path", "kind": "computation", "statement": "Path r – a – b: port 0 of r receives a, port 1 of a receives b."}
+        ]},
+       {"id": "4.5", "kind": "definition", "name": "SumCheck",
+        "statement": "Rows (λ, σ, τ) with λ a parent label and σ, τ ∈ A; the peer at i sends here when its depth ≠ 0 and its π is the back port; read_i its σ or 0. Row check: parent test and σ = w + Σ read_i. Sum check (SumCheck): root ⇒ τ = σ, τ equal to every peer's τ. Name check (NameCheck, A = ℕ, w = 1): root ⇒ τ = 0, sending peers at i have τ + 1 + Σ_(j<i) read_j.",
+        "hypotheses": ["k ≥ 1", "V finite", "A an AddCommMonoid"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (Row, read, Check, CountCheck, NameCheck)"},
+        "prerequisites": ["target:4.3"],
+        "api": [], "tests": []},
+       {"id": "4.5a", "kind": "theorem", "name": "SumCheck.existsUnique",
+        "statement": "(a) One root and a labelling passing the sum check everywhere force connectivity and τ ≡ Σ_V w; connected with one root, exactly one labelling passes (parent labels, subtree totals, τ ≡ Σ w); for A = ℕ, w ≤ B, #V ≤ M its rows lie in [M]×[k]×[MB+1]×[MB+1]. (b) One root and the name check force connectivity and τ a bijection onto [#V]; connected with one root, exactly one passes (interval numbers by receiving port); rows in [M]×[k]×[M+1]×[M]; τ ∈ [M] forces #V ≤ M; nonempty V with a passing labelling has a root.",
+        "hypotheses": ["k ≥ 1", "V finite"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorTree.lean (checked, count, sumScheme, nameScheme, HasNames.assemblyStep); SeparatorSpec.lean (NameScheme, SumScheme, HasNames)"},
+        "prerequisites": ["target:2.3a", "target:2.4a", "target:4.2", "target:4.3a", "target:4.4", "target:4.5"],
+        "api": [],
+        "tests": [
+          {"name": "random maps", "kind": "computation", "statement": "504 sum cases over [2n+1], ℤ/3, ([3],max) and 168 name cases: the statements hold; never two passing labellings."},
+          {"name": "empty map", "kind": "degenerate", "statement": "On the empty map the empty labelling passes every check."},
+          {"name": "path", "kind": "computation", "statement": "Path u – r – v: σ = (1,3,1), τ = (1,0,2)."}
+        ]},
+       {"id": "4.6", "kind": "definition", "name": "SumSchemeClass",
+        "statement": "A sum scheme for (M, W) on k-port maps: labels Λ, a test T on (environment, root bit, weight) and a total t : Λ → A with (U) exactly one passing labelling on finite connected maps with ≤ M vertices, one root and weights in W, and (S) t = Σ_V w at every vertex of every passing labelling on finite maps with one root. The rows of 4.5 form one for (⊤, A); for ℕ the bounded rows form one for (M, [B+1]) with Mk(MB+1)² labels.",
+        "hypotheses": ["k ≥ 1", "M ∈ ℕ∞", "W ⊆ A"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorSpec.lean (SumScheme)"},
+        "prerequisites": ["target:4.5a"],
+        "api": [],
+        "tests": [
+          {"name": "inadmissible weight", "kind": "degenerate", "statement": "Bounded rows with M = 1: no passing labelling on one vertex of weight B + 1; (S) holds vacuously."}
+        ]},
+       {"id": "4.7", "kind": "theorem", "name": "masked_eq_env_induce",
+        "statement": "The masked environment of (p, a) at v is the environment of a restricted to the block of v in the induced map; any test on masked environments passes everywhere iff each block's restriction passes on its induced map; unique per block gives unique overall.",
+        "hypotheses": [],
+        "locator": {"source": "OAI26lib", "where": "SeparatorBlock.lean (mask, masked, Checks, onFiber, checks_iff)"},
+        "prerequisites": ["target:1.2", "target:1.3"],
+        "api": [],
+        "tests": [
+          {"name": "extreme partitions", "kind": "degenerate", "statement": "p constant: masked = environment; p injective: the map induced on {v}, loops kept, other ports stubs."}
+        ]},
+       {"id": "4.8", "kind": "theorem", "name": "blockSystem_compile",
+        "statement": "For a finite k-port map, injective names n, a partition p led by n into connected blocks, and a sum scheme S for (M, W) with #V ≤ M: (a) exactly one labelling passes S's test on masked environments with root bits [n = p] and weights w : V → W, and its totals are the block sums; for a system (H, St, ω with values in W, χ) compiled to labels H × Λ^St, if a solution exists the headers of every passing labelling are Hd ∘ p for a solution Hd, and if exactly one solution exists exactly one labelling passes. With the rows of 4.5 over A = ℕ, ω ≤ B, #V ≤ M, labels lie in H × ([M]×[k]×[MB+1]×[MB+1])^St.",
+        "hypotheses": ["k ≥ 1", "V finite", "n injective", "p led by n", "#V ≤ M"],
+        "locator": {"source": "OAI26lib", "where": "SeparatorBlock.lean (fiberRoot, chk, total, System, Solution, Test, Valid, Valid.agree, Valid.solution, compile); SeparatorProgress.lean (Led)"},
+        "prerequisites": ["target:1.2", "target:4.2", "target:4.5a", "target:4.6", "target:4.7"],
+        "api": [],
+        "tests": [
+          {"name": "random systems", "kind": "computation", "statement": "1,982 cases: (a) holds; one solution ⇒ one passing labelling (884); several ⇒ headers of solutions (571); none ⇒ a labelling still passes in 115 of 527."},
+          {"name": "singleton blocks", "kind": "degenerate", "statement": "p = n: passing rows ((0,0), w, w); z_i(s) = ω at the vertex named i, 0 for absent names."}
+        ]}
+     ]}
+  ],
+  "suppliers": [
+    {"roadmap": "GraphSearchStructure", "sections": ["§1.1", "§1.2", "§2.1"], "what": "IsAncestor for Desc(v); the depth-first forest axioms IsDFSForest and the parenthesis theorem IsDFSForest.isAncestor_iff, for 2.3 and 2.5"},
+    {"roadmap": "ExpanderGraphs", "sections": ["§5.1"], "what": "coverings of graphs (IsCovering, realised in Tau Ceti as SimpleGraph.Hom.IsCovering), for 1.4 and 3.2"},
+    {"roadmap": "GraphSymmetryAndCayleyGraphs", "sections": ["§9.2"], "what": "asymmetry of almost all isomorphism classes of graphs, for the outline of 3.6"}
+  ],
+  "consumers": [
+    {"roadmap": "NoPatchRuleByDiagonalizationPartIII", "what": "planned: port maps and environments (1.2, 1.3), rooted forests (2.3, 2.4), triangular systems and composition (4.1, 4.2), parent labels (4.3, 4.4), sum and name schemes (4.5), sum schemes as a class and block systems (4.6–4.8) at k = 4, names in [M], values in ℕ"}
+  ],
+  "gaps": []
+}
