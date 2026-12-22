@@ -1,0 +1,10 @@
+# Review of NoPatchRuleByDiagonalizationPartII (pull request #7944 at 43e69c7)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the published-mathematics and personal-mathematics tests fail for two headlines that no maintainers' decision covers: 2.6(b), the disc criterion for maps with stubs of any rotation (`MapWithStubs.isDisk_iff_counts`), and 4.4(b), limitation of every finite port map by twice its total genus (`PortMap.exists_limited_twice_totalGenus`). Both are marked "Written here"; the one source, OAI26lib, has four ports at every vertex and proves no genus bound, and no refereed source states either.
+
+Field: combinatorics of maps and linear algebra of flows: mathematics. The README's only reference is OAI26lib, the Lean library of github.com/openai/math (folder lean/OAI, commit 25d68c0), machine-written and unrefereed. Read at that commit: Map.lean fixes the darts as `V × Fin 4`; DiskEuler.lean proves `criterion` (the dimension form, README 2.2(b)) and `criterion_runs` (2.5); DiskRouting.lean, DiskCable.lean and DSLGrid.lean carry 3.2(a), 4.3, 5.1(c) and 5.2. Decision 1 ("Roadmaps whose headline targets and central notions are carried by one of two formal Lean developments") meets the tests for those, and I take 2.3(c) as `criterion` after a count. It does not reach 2.6(b) or 4.4(b): no file of the folder Diagonal treats a rotation other than the four ports, and "genus" occurs there only in the name of the class `SparseGenus` and in comments. That decision asks a refereed source for such headlines; the README cites none, and two web searches (the area form on the cycle space of a map and its rank; a planarity criterion by signed areas of flows) found none. Owner of the source: OpenAI, not CBirkbeck; the written-here statements are the roadmap's own. Served: the patch-rule programme of NoPatchRuleByDiagonalization. Lowest rung: `TauCeti.orbitCount` and Mathlib rank–nullity.
+
+## For the human reviewers
+
+- Do 2.6(b) and 4.4(b) belong in the project as headlines? Both are marked "Written here" (README lines 233 and 407), are stated in `Suggested.lean`, and neither OAI26lib nor any refereed source found carries them.
