@@ -1,13 +1,13 @@
 # Roadmap: no patch rule by diagonalization, part II: discs, routing and sparse minors of port maps
 
-**Summary.** The end goals this roadmap serves are two statements that the planned roadmap DivisorClassesOnSurfacesOverFiniteFields is to make given named inputs (for smooth projective schemes of dimension at most 2 over finite fields, line-bundle classes span the Frobenius-fixed part of ℓ-adic H²(1); for abelian varieties over global function fields, Ш is finite and the rank and leading-coefficient formula holds), and the statements on zeros, rank and Ш of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. The failure of the patch rule, which NoPatchRuleByDiagonalization proves given named classes and inputs, reaches the first two modulo a prime through PlanarPricesInPositiveCharacteristic and the others in the dyadic reading through ArithmeticTensorProductFormula; this second part supplies two of those classes, open lifts and sparse minors, with complete routes, and the theory of discs on port maps on which they rest.
+**Summary.** The end goals this roadmap serves are two statements that the planned roadmap DivisorClassesOnSurfacesOverFiniteFields is to make given named inputs (for smooth projective schemes of dimension at most 2 over finite fields, line-bundle classes span the Frobenius-fixed part of ℓ-adic H²(1); for abelian varieties over global function fields, Ш is finite and the rank and leading-coefficient formula holds), and the statements on zeros, rank and Ш of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. The failure of the patch rule, which NoPatchRuleByDiagonalization proves given named classes and inputs, reaches the first two modulo a prime through PlanarPricesInPositiveCharacteristic and the others in the dyadic reading through ArithmeticTensorProductFormula; this second part writes complete routes for two of those classes, open lifts and sparse minors, which PlanarPricesInPositiveCharacteristic states, through stronger statements of its own, and the theory of discs on port maps on which they rest.
 
 A *port map* has four darts (v, 0), …, (v, 3) at each vertex of a finite set, read in this cyclic order, and an involution of the darts, whose fixed points are stubs. A *flow* with boundary a list l of darts sums to 0 at each vertex and is odd on each pair outside l; the map is a *disk* along l when every flow in ℚ² has total vertex area equal to the signed area of its values along l. No surface is defined: this Stokes-type identity is planarity, and bounded genus is replaced by *limited* maps, where a few linear tests control the area form of closed flows. The headline theorems:
 
 - *The disc criterion.* A connected port map on a finite set with distinct stubs t_0, …, t_(b−1), b ≥ 1, is a disk along them if and only if #V − E + F₀ = 1 and the t_i lie in this cyclic order on one cycle of the face permutation, E being the number of edges and F₀ that of face cycles meeting no t_i; the same holds for connected maps with stubs of any rotation.
-- *Routing.* A connected port map on a finite set lifts openly along some enumeration without repetition of any set S of its stubs: every list of #S vectors with sum 0 is the list of boundary values of a flow whose total area is its signed area.
+- *Routing.* A connected port map on a finite set has, for every set S of its stubs, an enumeration without repetition along which a ℚ-linear map extends boundary values with sum 0 to flows, two such flows having as total area the signed area of their paired boundary values; so it lifts openly along that enumeration.
 - *Sparse minors.* A port map on a finite set limited by k has, for every partition into connected blocks and every set S of blocks, at most 109·#S + 54k ≤ 200(#S + k) ordered pairs of distinct blocks of S joined by an edge; every finite port map is limited by twice its total genus.
-- *Cables and grids.* Panels joined over the hypercube {0, 1}^L by cables of n wires, read in opposite orders at the two ends, form a map limited by 2^L·L; rectangular grids are panels.
+- *Cables and grids.* Panels joined over the hypercube {0, 1}^L by cables of n wires, read in opposite orders at the two ends, form a map limited by one test per cable, 2^L·L/2 in all; rectangular grids are panels.
 
 NoPatchRuleByDiagonalization supplies flows, disks, open lifts and panels and names the classes; PlanarPricesInPositiveCharacteristic and ArithmeticTensorPricesPartII state port maps, the area identity and the two classes; PlanarMaps receives maps with stubs and discs with a boundary; EdgeSeparatorsOfMinorSparseGraphs reads k-sparsity as minor-sparsity.
 
@@ -23,7 +23,7 @@ Below, Layer 1 holds areas, flows and joins; Layer 2 the disc criterion with its
 - **Maps with stubs.** A map with stubs (D, σ, α) is a finite set D of darts with a permutation σ, whose cycles are the vertices, and an involution α, whose fixed points are the stubs; its face permutation is φ = σα. They are defined in PlanarMaps §1.8, the section this roadmap adds at the end of PlanarMaps Layer 1, with their Euler characteristic, stub deletion and discs with a boundary. A port map is the map with stubs (V × ℤ/4, rot, flip).
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0; D is its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. It is machine-written and unrefereed, read as text and cited by file and declaration. Its area, flows (in any additive commutative group), disks, open lifts, limited maps and panels are those above.
 - **Routes.** Each section with a route has a line "Route detail"; "in full" means that every step is written here from Mathlib, Tau Ceti, the cited sections and earlier sections. A Locator line names the declarations of OAI26lib that prove the section's statements, and says so where the library proves them in a narrower form (a torsion-free group, a scale, the bound 200); a statement marked "written here" has no counterpart in OAI26lib.
-- **Formal statements.** `Suggested.lean` states, against the pinned Mathlib and Tau Ceti and in the namespace of this roadmap, the headline theorems 2.3(c), 2.6(b), 3.2(a) and (b), 4.3, 4.4(b) with the integrality of (c), 5.1(c) and 5.2, with the definitions they need. A roadmap file imports no other, so port maps, flows, areas, total areas, disks, open lifts, limited and sparse maps, partitions into connected blocks, arcs and panels are restated there as NoPatchRuleByDiagonalization §2.1 and PlanarPricesInPositiveCharacteristic §2.2 define them, and maps with stubs as PlanarMaps §1.8 defines them; no datum is left as `sorry`. Each section below names its declarations in a sentence "Lean: …".
+- **Formal statements.** `Suggested.lean` states, against the pinned Mathlib and Tau Ceti and in the namespace of this roadmap, the headline theorems 2.3(c), 2.6(b), 3.2(a), 4.3, 4.4(b) with the integrality of (c), 5.1(c) with one test for each cable, and 5.2, with the definitions they need. A roadmap file imports no other, so port maps, flows, areas, total areas, disks, limited maps, partitions into connected blocks, arcs and panels are restated there as NoPatchRuleByDiagonalization §2.1 and PlanarPricesInPositiveCharacteristic §2.2 define them, and maps with stubs as PlanarMaps §1.8 defines them; no datum is left as `sorry`. Each section below names its declarations in a sentence "Lean: …".
 
 ## Layer 1: Signed areas, flows and joins
 
@@ -64,9 +64,9 @@ Prove:
 - (c) *Torsion-free groups.* In particular (a) and (b) hold for every torsion-free abelian group A (Mathlib `IsAddTorsionFree`). For A = ℚ and ℚ², (b) is NoPatchRuleByDiagonalization §2.1(a).
 - (d) *From disks to closed disks and limited maps.* If the members of l are stubs and Disk(G, l), then Disk(G, ()) and Limited(G, k) for every k, with τ = 0. In particular every panel, with any number of terminals, is limited by 0; for panels with at least one terminal this is the statement of PlanarPricesInPositiveCharacteristic §2.2(b) that a panel is limited by 0.
 
-Locator: OAI26lib, D/Disk.lean (Flow, Disk, OpenLift, Limited, Panel) and D/DiskBasic.lean (Flow.mono, Flow.zero, sum_boundary_eq, Flow.boundary_sum, Disk.closed, Disk.limited, Panel.limited); the library asks A torsion-free. Lean: `PortMap` with `PortMap.Connected`, flows with values in any additive group as `PortMap.IsFlow`, `totalArea`, and `PortMap.IsDisk`, `PortMap.OpenLift`, `PortMap.Limited` and `PortMap.IsPanel`.
+Locator: OAI26lib, D/Disk.lean (Flow, Disk, OpenLift, Limited, Panel) and D/DiskBasic.lean (Flow.mono, Flow.zero, sum_boundary_eq, Flow.boundary_sum, Disk.closed, Disk.limited, Panel.limited); the library asks A torsion-free. Lean: `PortMap` with `PortMap.Connected`, flows with values in any additive group as `PortMap.IsFlow`, `totalArea`, and `PortMap.IsDisk`, `PortMap.Limited` and `PortMap.IsPanel`.
 
-*Needs:* 1.1; NoPatchRuleByDiagonalization 2.1; ArithmeticTensorPricesPartII §8.1; PlanarPricesInPositiveCharacteristic §2.2; Mathlib `IsAddTorsionFree`.
+*Needs:* 1.1; NoPatchRuleByDiagonalization §2.1; ArithmeticTensorPricesPartII §8.1; PlanarPricesInPositiveCharacteristic §2.2; Mathlib `IsAddTorsionFree`.
 
 Route: (a) At a stub d outside l, u(d) = u(flip d) = −u(d), so 2u(d) = 0 and u(d) = 0. (b) Sum u over all darts: each vertex contributes 0. The darts outside l that are not stubs pair off as d, flip d with opposite values, flip preserving the complement of l because the members of l are stubs; the stubs outside l contribute 0 by (a); what is left is the sum over l, each member counted once. (c) A torsion-free group has no element of order 2. (d) A closed flow u with values in ℚ² is a flow with boundary l, and vanishes on l by (a), every member of l being a stub; so Disk(G, l) gives total area area(0, …, 0) = 0 (1.1(c)), which is Disk(G, ()); with τ = 0 every closed flow is tested, and its total area is 0. A panel is a disk along a list of stubs.
 
@@ -93,7 +93,7 @@ Prove:
 
 Locator: OAI26lib, D/Map.lean (Map.rename, Map.Preconn.rename) and D/DiskBasic.lean (flow_rename_iff, totalArea_comp, Disk.rename, OpenLift.rename, Panel.rename, join, join_flip_stub, join_flip_other, WiringReach, join_reach_iff, join_preconn_iff, totalArea_sigma).
 
-*Needs:* 1.2; NoPatchRuleByDiagonalization 2.1.
+*Needs:* 1.2; NoPatchRuleByDiagonalization §2.1.
 
 Route: renaming transports every condition dart by dart. (a) Along a dart the index changes only across a wire s_i(β) ↔ s_j(β′), which is a step i → j, and steps are symmetric because ψ is an involution; conversely a wire joins its two vertices, and inside an index every G_i is connected. (b) Pick a vertex at every index. (c) The total area is a finite sum over the disjoint union of the vertex sets.
 
@@ -111,7 +111,7 @@ The unit square and its rotations and reversal; the flow 1, 1, 0, 0 in ℤ/2 and
 
 ### Dependencies
 
-1.1 uses Mathlib and, for its comparison, YoungIntegrationAndRoughPaths §3.1 and YoungIntegrationAndRoughPaths Layer 3. 1.2 uses 1.1, NoPatchRuleByDiagonalization 2.1, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §2.2 and Mathlib. 1.3 uses 1.2 and NoPatchRuleByDiagonalization 2.1.
+1.1 uses Mathlib and, for its comparison, YoungIntegrationAndRoughPaths §3.1 and YoungIntegrationAndRoughPaths Layer 3. 1.2 uses 1.1, NoPatchRuleByDiagonalization §2.1, ArithmeticTensorPricesPartII §8.1, PlanarPricesInPositiveCharacteristic §2.2 and Mathlib. 1.3 uses 1.2 and NoPatchRuleByDiagonalization §2.1.
 
 ## Layer 2: The disc criterion
 
@@ -132,7 +132,7 @@ Prove (a): ∂ maps C into ker B, 𝒟 is injective, and B is onto.
 
 Locator: OAI26lib, D/DiskEuler.lean (rot, face, Net, A, B, C, deriv, flow_deriv, D, D_injective, B_surjective).
 
-*Needs:* 1.2; NoPatchRuleByDiagonalization 2.1.
+*Needs:* 1.2; NoPatchRuleByDiagonalization §2.1.
 
 Route: the port sums of ∂c telescope to 0. For c ∈ C and d not in t, c(rot d) = c(φ(flip d)) = c(flip d), flip d not being in t, so ∂c(d) = c(flip d) − c(d) is odd under flip off t. If 𝒟c = 0, c is constant on the darts of each vertex, equal across every edge by the same identity, hence constant by connectedness, and 0 at t_0. The indicator of t_0 lies in A with image the indicator of v(t_0); for a dart d the function 1_d − 1_(flip d) lies in A with image 1_(v(d)) − 1_(v(flip d)); by connectedness these images span ℚ^V.
 
@@ -258,7 +258,7 @@ One vertex with four stubs, as a boundary net with one, three and four boundary 
 
 ### Dependencies
 
-2.1 uses 1.2 and NoPatchRuleByDiagonalization 2.1. 2.2 uses 1.1, 1.2, 2.1 and Mathlib's rank–nullity. 2.3 uses 2.2. 2.4 uses Mathlib's permutations only. 2.5 uses 2.2 and 2.4. 2.6 uses 1.1, 2.1–2.3, PlanarMaps §1.2 and PlanarMaps Layer 1 (its section on maps with stubs and discs with a boundary).
+2.1 uses 1.2 and NoPatchRuleByDiagonalization §2.1. 2.2 uses 1.1, 1.2, 2.1 and Mathlib's rank–nullity. 2.3 uses 2.2. 2.4 uses Mathlib's permutations only. 2.5 uses 2.2 and 2.4. 2.6 uses 1.1, 2.1–2.3, PlanarMaps §1.2 and PlanarMaps Layer 1 (its section on maps with stubs and discs with a boundary).
 
 ## Layer 3: Routing and substitution
 
@@ -272,7 +272,7 @@ Prove: if l is duplicate-free and G has a routing for l, then OpenLift(G, l).
 
 Locator: OAI26lib, D/DiskRouting.lean (Routing, Flow.pair, Routing.openLift). Lean: `PortMap.IsRouting`.
 
-*Needs:* 1.2; NoPatchRuleByDiagonalization 2.1.
+*Needs:* 1.2; NoPatchRuleByDiagonalization §2.1.
 
 Route: distinct darts can carry any prescribed values, so a list of vectors with sum 0 and of the length of l is (x(d), y(d))_(d∈l) for some x, y with vanishing sums over l; route both coordinates and pair them (1.2).
 
@@ -284,14 +284,14 @@ Route detail: in full.
 
 ### 3.2 The routing theorem and the class (OL)
 
-Prove:
+Prove (a), from which the cited statement (b) follows:
 
 - (a) *Routing.* Let G be a connected port map on a finite set V and S any set of stubs. There are a duplicate-free list l whose members are exactly the elements of S and a routing of G for l.
-- (b) *The class (OL).* Hence every connected port map on a finite set has, for every set S of its stubs, an enumeration of S without repetition along which it lifts openly. This is the class (OL) of NoPatchRuleByDiagonalization §4.1, which is PlanarPricesInPositiveCharacteristic §2.2(a); this section writes its complete route.
+- (b) *The class (OL).* By (a) and 3.1, every connected port map on a finite set has, for every set S of its stubs, an enumeration of S without repetition along which it lifts openly. This is the statement of PlanarPricesInPositiveCharacteristic §2.2(a), the class (OL) of NoPatchRuleByDiagonalization §4.1; that roadmap states and owns it, it is not restated here as a target, and (a) with 3.1 is its complete route.
 
-Locator: OAI26lib, D/DiskRouting.lean (Partial, partial_singleton, Partial.rotate, setEdge, Partial.insert, partial_univ, wipe, exists_routing, HasOpenLift.assemblyStep) and D/DiskSpec.lean (HasOpenLift). Lean: (a) is `PortMap.exists_routing` and (b) is `PortMap.exists_nodup_openLift`.
+Locator: OAI26lib, D/DiskRouting.lean (Partial, partial_singleton, Partial.rotate, setEdge, Partial.insert, partial_univ, wipe, exists_routing, HasOpenLift.assemblyStep) and D/DiskSpec.lean (HasOpenLift). Lean: (a) is `PortMap.exists_routing`; (b), a statement of PlanarPricesInPositiveCharacteristic, is not restated.
 
-*Needs:* 1.1, 1.2, 2.3, 3.1; NoPatchRuleByDiagonalization 4.1; PlanarPricesInPositiveCharacteristic §2.2; GraphSearchStructure §4.2.
+*Needs:* 1.1, 1.2, 2.3, 3.1; NoPatchRuleByDiagonalization §4.1; PlanarPricesInPositiveCharacteristic §2.2; GraphSearchStructure §4.2.
 
 Route: a *partial merger* on a set s of vertices is a pair (l, R): l a duplicate-free list of darts at vertices of s, every dart at s not in l being a non-stub whose partner lies at s; R linear, the identity at the darts off s and on l, keeping x(flip d) = −x(d) when x has it, such that for x, y whose sums over l vanish, Rx has vanishing port sums at s and Σ_(v∈s) area of the four values of (Rx, Ry) at v in port order equals area((x, y)(l)). One vertex with its four darts in port order and R the identity is a partial merger. To extend along a dart d of l whose partner e lies at a vertex w outside s: rotate l to begin with d, l = d·l′ (a closed list may be rotated, 1.1(b)), and the four darts of w to begin with e, e·k′; the new list is l′ ++ k′, and the new map is R ∘ Z, where Z sets the value at d to −Σ_(l′) x and at e to Σ_(l′) x. Then d and e carry opposite values, d·l′ and e·k′ are closed, and the areas add (1.1(b)). A partial merger on a largest set containing a fixed vertex covers V, since otherwise connectedness gives a dart of l leaving it; for V empty take l empty. Finally compose R with the map that sets x to 0 at every dart outside S and keep the members of S in their order in l. The zeroed input is odd under flip outside S (0 = −0, and flip preserves the complement of a set of stubs), so R keeps it odd there; its sum over l is its sum over the kept list; deleting zero vectors changes no area (1.1(c)); and every element of S occurs in l, as a dart missing from l is not a stub. (b) Enumerate the list of (a) and apply 3.1.
 
@@ -320,7 +320,7 @@ Prove:
 
 Locator: OAI26lib, D/DiskWindow.lean (Window, Subs, Subs.exists_iff, Subs.unique, glue, terminals, glue_preconn_iff, glue_subs); (b) is written here.
 
-*Needs:* 1.2, 1.3, 2.1; NoPatchRuleByDiagonalization 2.1.
+*Needs:* 1.2, 1.3, 2.1; NoPatchRuleByDiagonalization §2.1.
 
 Route: (a) Connectedness: by 1.3(b) each glued map is connected exactly when the same graph on I is, the windows being connected and nonempty. Each terminal value occurs exactly once: a substitute keeps the terminals, or has none where the old window had none. The port 0 of a terminal vertex is a stub of its window and not a port, hence a stub of the glued map. The area identity: let u be a flow on the new glued map with boundary its terminal list. On a replaced window u restricts to a flow with boundary s′, so by Disk(W′_i, s′) its total area is the area of its port values, which sum to 0 (1.2(b)); OpenLift(W_i, s) gives a flow on W_i with the same port values and that total area. Assembled with u on the other windows, this is a flow on the old glued map with boundary its terminal list, the wired ports carrying opposite values as before, and with the same terminal values; total areas agree window by window (1.3(c)), and the old panel's identity gives the new one. (b) A list of port values with sum 0 extends to a flow with boundary s: put the values at the ports, and correct the vertex sums, which add up to 0, by a combination of the functions 1_d − 1_(flip d) for non-stub darts d, which vanish at the ports and reach every vertex function of sum 0 by connectedness (the route of 2.1(a)); Disk(W, s) gives its total area.
 
@@ -337,7 +337,7 @@ The one-vertex routings in port order and along two opposite ports; the genus-on
 
 ### Dependencies
 
-3.1 uses 1.2 and NoPatchRuleByDiagonalization 2.1. 3.2 uses 1.1, 1.2 and 3.1, and 2.3 for its comparison; and NoPatchRuleByDiagonalization 4.1, PlanarPricesInPositiveCharacteristic §2.2 and, for its comparison, GraphSearchStructure §4.2. 3.3 uses 1.2, 1.3, 2.1 and NoPatchRuleByDiagonalization 2.1.
+3.1 uses 1.2 and NoPatchRuleByDiagonalization §2.1. 3.2 uses 1.1, 1.2 and 3.1, and 2.3 for its comparison; and NoPatchRuleByDiagonalization §4.1, PlanarPricesInPositiveCharacteristic §2.2 and, for its comparison, GraphSearchStructure §4.2. 3.3 uses 1.2, 1.3, 2.1 and NoPatchRuleByDiagonalization §2.1.
 
 ## Layer 4: Sparse minors
 
@@ -381,11 +381,13 @@ Route detail: in full.
 
 ### 4.3 The class (SR)
 
-Prove: for a port map G on a finite set, Limited(G, k) implies Sparse(G, k); more precisely, for every partition into connected blocks p : V → I with I finite and every S ⊆ I there are at most 109·#S + 54k arcs on S. This is the class (SR) of NoPatchRuleByDiagonalization §4.1, which is PlanarPricesInPositiveCharacteristic §2.2(b); this section writes its complete route. In particular every panel is 0-sparse (1.2(d)).
+Prove: let G be a port map on a finite set V with Limited(G, k). For every partition into connected blocks p : V → I with I finite and every S ⊆ I there are at most 109·#S + 54k arcs on S. In particular every panel, being limited by 0 (1.2(d)), has at most 109·#S arcs on every set S of blocks.
 
-Locator: OAI26lib, D/DiskRouting.lean (SparseGenus.assemblyStep), D/DiskSpec.lean (SparseGenus, Map.Panel.sparse) and D/SeparatorSpec.lean (Map.Sparse). Lean: partitions into connected blocks `PortMap.IsConnectedPartition`, arcs `PortMap.arcs` and k-sparsity `PortMap.Sparse`; the class is `PortMap.sparse_of_limited`.
+As 109·#S + 54k ≤ 200(#S + k), Limited(G, k) implies Sparse(G, k). This is the statement of PlanarPricesInPositiveCharacteristic §2.2(b), the class (SR) of NoPatchRuleByDiagonalization §4.1; that roadmap states and owns it, it is not restated here as a target, and the route of the bound above is its complete route.
 
-*Needs:* 1.2, 4.1, 4.2; NoPatchRuleByDiagonalization 4.1; PlanarPricesInPositiveCharacteristic §2.2; NoPatchRuleByDiagonalization 2.2; EdgeSeparatorsOfMinorSparseGraphs §1.1.
+Locator: OAI26lib, D/DiskRouting.lean (SparseGenus.assemblyStep), D/DiskSpec.lean (SparseGenus, Map.Panel.sparse) and D/SeparatorSpec.lean (Map.Sparse); the library records the bound 200(#S + k). Lean: partitions into connected blocks `PortMap.IsConnectedPartition` and arcs `PortMap.arcs`; the bound is `PortMap.card_arcs_le_of_limited`.
+
+*Needs:* 1.2, 4.1, 4.2; NoPatchRuleByDiagonalization §4.1; PlanarPricesInPositiveCharacteristic §2.2; NoPatchRuleByDiagonalization §2.2; EdgeSeparatorsOfMinorSparseGraphs §1.1.
 
 Route: the arcs on S are the pairs (i, j) with j ∈ l(i) for the lists of 4.1, which satisfy the hypotheses of 4.2: they are duplicate-free, i ∉ l(i), and l(i) is empty off S.
 
@@ -396,7 +398,7 @@ Comparison. Sparse(G, k) is (100, k)-minor-sparsity of the multigraph of G (vert
 **Checks.**
 
 - *Grids.* The grid G(n, m) of 5.2 is a panel, hence limited by 0; for the partition into single vertices its arcs are the 2(2nm + n + m) ordered pairs of neighbours, within 109(n + 1)(m + 1); G(2, 3) has 17 edges and 34 arcs (computed).
-- *The constant.* 200 is not sharp; the route gives 109#S + 54k.
+- *The two constants.* 200(#S + k) − (109·#S + 54k) = 91·#S + 146k, which vanishes only at #S = k = 0; for four blocks and k = 0 the bound here is 436 arcs, against 800 for k-sparsity.
 
 ### 4.4 Limitation by the total genus
 
@@ -431,7 +433,7 @@ The square of singletons in the grid G(1, 1); the family with a repeated target;
 
 ### Dependencies
 
-4.1 uses 1.1, 1.2, 3.2 and PlanarPricesInPositiveCharacteristic §2.2. 4.2 uses 1.1, 4.1 and Mathlib. 4.3 uses 1.2, 4.1, 4.2, NoPatchRuleByDiagonalization 4.1 and PlanarPricesInPositiveCharacteristic §2.2, and NoPatchRuleByDiagonalization 2.2 and EdgeSeparatorsOfMinorSparseGraphs §1.1 for its comparison. 4.4 uses 1.2, 2.1, 2.2, 4.3, PlanarMaps §1.2 and PlanarMaps Layer 1 (its section on maps with stubs and discs with a boundary), and PlanarMaps §1.5 and EdgeSeparatorsOfMinorSparseGraphs §§3.1 and 3.4 for its route and comparison.
+4.1 uses 1.1, 1.2, 3.2 and PlanarPricesInPositiveCharacteristic §2.2. 4.2 uses 1.1, 4.1 and Mathlib. 4.3 uses 1.2, 4.1, 4.2, NoPatchRuleByDiagonalization §4.1 and PlanarPricesInPositiveCharacteristic §2.2, and NoPatchRuleByDiagonalization §2.2 and EdgeSeparatorsOfMinorSparseGraphs §1.1 for its comparison. 4.4 uses 1.2, 2.1, 2.2, 4.3, PlanarMaps §1.2 and PlanarMaps Layer 1 (its section on maps with stubs and discs with a boundary), and PlanarMaps §1.5 and EdgeSeparatorsOfMinorSparseGraphs §§3.1 and 3.4 for its route and comparison.
 
 ## Layer 5: Cable assemblies and grids
 
@@ -445,24 +447,25 @@ Prove:
 
 - (a) *Constancy.* A function f on P with f(ν(p, i)) = f(p) for all p and i is constant.
 - (b) *Connectedness.* If n ≥ 1, the cable assembly is connected.
-- (c) *Limitation.* The cable assembly is limited by 2^L·L, with the tests x ↦ Σ_(j<n) x(cable stub (p, i, j)) for (p, i) ∈ P × {0, …, L − 1}. On closed flows the tests at the two ends of a cable are opposite, so for L ≥ 1 one test for each cable suffices and the assembly is limited by 2^(L−1)·L.
+- (c) *Limitation.* The cable assembly is limited by 2^L·L, with the tests x ↦ Σ_(j<n) x(cable stub (p, i, j)) for (p, i) ∈ P × {0, …, L − 1}. On closed flows the tests at the two ends of a cable are opposite, so one test for each cable suffices and the assembly is limited by 2^L·L/2, the number of cables, which is 2^(L−1)·L for L ≥ 1 and 0 for L = 0.
 
 At a scale of NoPatchRuleByDiagonalization §1.3, with N = 2^L, (c) says that the cable assembly is limited by N·L, and by 4.3 it is then (N·L)-sparse; this is how the later parts use it, and no genus is computed.
 
-Locator: OAI26lib, D/DiskCable.lean (neighbor_induct, neighbor_const, cableTerm, cableFlip, cableStub, joinCables, joinCables_preconn, blocks, area_rev_neg, joinCables_limited), D/Scale.lean (Scale, pid, N) and D/Soup.lean (neighbor, neighbor_neighbor); the library states (a)–(c) at a scale, with the N·L tests. Lean: `neighbour`, `cableTerminal` and the cable assembly as the property `IsCableAssembly` of its involution, which determines it; (c) is `limited_of_isCableAssembly`.
+Locator: OAI26lib, D/DiskCable.lean (neighbor_induct, neighbor_const, cableTerm, cableFlip, cableStub, joinCables, joinCables_preconn, blocks, area_rev_neg, joinCables_limited), D/Scale.lean (Scale, pid, N) and D/Soup.lean (neighbor, neighbor_neighbor); the library states (a)–(c) at a scale, with the N·L tests. Lean: `neighbour`, `cableTerminal` and the cable assembly as the property `IsCableAssembly` of its involution, which determines it when every (G_p, terminal_p) is a panel; (c), with one test for each cable, is `limited_of_isCableAssembly`.
 
-*Needs:* 1.1, 1.2, 1.3, 4.3; NoPatchRuleByDiagonalization 1.3; NoPatchRuleByDiagonalization 2.1; Tau Ceti `SimpleGraph.hypercube`, `SimpleGraph.hammingGraph_adj`, `SimpleGraph.hammingGraph_connected`; Mathlib `SimpleGraph.Connected`.
+*Needs:* 1.1, 1.2, 1.3, 4.3; NoPatchRuleByDiagonalization §1.3; NoPatchRuleByDiagonalization §2.1; Tau Ceti `SimpleGraph.hypercube`, `SimpleGraph.hammingGraph_adj`, `SimpleGraph.hammingGraph_connected`; Mathlib `SimpleGraph.Connected`.
 
-Route: (a) p and ν(p, i) are at Hamming distance 1, so they are adjacent in Tau Ceti's `SimpleGraph.hypercube` L, which is connected (`SimpleGraph.hammingGraph_connected`); f is constant along every edge, hence along every walk. OAI26lib proves (a) by induction on the set of coordinates where two processors differ. (b) Every G_p is connected and, for n ≥ 1, nonempty, as it has terminals; a step p → ν(p, i) is the wire at the cable stub (p, i, 0); by 1.3(b) and (a) the assembly is connected. (c) Let u be a closed flow on the assembly with values in ℚ² whose tests vanish on its first coordinate. The first a terminals of each G_p are stubs of the assembly, so u vanishes there (1.2(a)). Restricted to G_p, u is a flow with boundary the terminal list, so its total area is the area of its terminal values, G_p being a panel. That list is a block of zeros followed by L blocks of n values whose first coordinates sum to 0, and wedge(x, y) = 0 when x₁ = y₁ = 0, so by 1.1(a) its area is the sum of the areas of the L blocks. The two ends of the cable (p, i) carry opposite values in reversed order, so their areas are opposite (1.1(c)). For fixed i, p ↦ ν(p, i) is an involution of P without fixed points, so Σ_p area(cable (p, i)) = −Σ_p area(cable (p, i)) = 0, and the total area vanishes (1.3(c)). The tests at the two ends of a cable are opposite on closed flows because the wired stubs carry opposite values.
+Route: (a) p and ν(p, i) are at Hamming distance 1, so they are adjacent in Tau Ceti's `SimpleGraph.hypercube` L, which is connected (`SimpleGraph.hammingGraph_connected`); f is constant along every edge, hence along every walk. OAI26lib proves (a) by induction on the set of coordinates where two processors differ. (b) For L = 0 there is one processor and no cable, so every vertex of the assembly lies at the one index and, G_p being connected, the assembly is connected by 1.3(a); this includes a = 0 with G_p the empty map. For L ≥ 1 and n ≥ 1, every G_p is connected and has a + L·n ≥ 1 terminals, hence a vertex; a step p → ν(p, i) is the wire at the cable stub (p, i, 0); by 1.3(b) and (a) the assembly is connected. (c) Let u be a closed flow on the assembly with values in ℚ² whose tests vanish on its first coordinate. The first a terminals of each G_p are stubs of the assembly, so u vanishes there (1.2(a)). Restricted to G_p, u is a flow with boundary the terminal list, so its total area is the area of its terminal values, G_p being a panel. That list is a block of zeros followed by L blocks of n values whose first coordinates sum to 0, and wedge(x, y) = 0 when x₁ = y₁ = 0, so by 1.1(a) its area is the sum of the areas of the L blocks. The two ends of the cable (p, i) carry opposite values in reversed order, so their areas are opposite (1.1(c)). For fixed i, p ↦ ν(p, i) is an involution of P without fixed points, so Σ_p area(cable (p, i)) = −Σ_p area(cable (p, i)) = 0, and the total area vanishes (1.3(c)). The tests at the two ends of a cable are opposite on closed flows because the wired stubs carry opposite values.
 
 Route detail: in full.
 
 **Checks.**
 
 - *The reversal is needed.* With the wiring (p, i, j) ↦ (ν(p, i), i, j) instead, at L = n = 2 and a = 0, each panel a one-row grid G(0, 3) of 5.2, the area form on closed flows has rank 2 and does not vanish on the closed flows whose eight tests vanish; with the reversed wiring the form vanishes on them (computed).
-- *Half the tests.* For (L, n, a) among (1, 1, 0), (1, 2, 1), (2, 1, 0), (2, 2, 0), (2, 2, 1) and (2, 1, 1), with one- or two-row grid panels, the tests at the ends (p, i) with p_i = 0 alone already make the total area vanish (computed).
+- *Half the tests.* For (L, n, a) among (3, 1, 0), (3, 1, 1) and (3, 2, 0), with one-row grid panels, the area form on closed flows is not 0 (of rank 2), and the 12 tests at the ends (p, i) with p_i = 0 alone make it vanish, as do all 24. For L ≤ 2 with one- or two-row grid panels, as for (1, 2, 1), (2, 2, 0), (2, 2, 1) and (2, 1, 1), the form vanishes with no test at all, so these instances do not test the tests (computed).
 - *No wires.* For n = 0 and L ≥ 1 the assembly is the disjoint union of the 2^L panels, which is not connected when the panels are nonempty, so (b) needs n ≥ 1; (c) still holds, every panel being limited by 0.
-- *L = 0.* There is one processor, no cable and no test, and (c) is 1.2(d) for the one panel.
+- *L = 0.* There is one processor, no cable and no test, and (c) is 1.2(d) for the one panel. With a = 0 that panel has no terminal and may be the empty map, which is a panel with 0 terminals; the assembly is then the empty map, connected, so (b) cannot be routed through nonempty pieces at L = 0.
+- *Uniqueness needs panels.* The two conditions on the involution of the assembly (each cable stub sent to the cable stub across its cable, the involution of G_p on the other darts of G_p) determine it only when every piece is a panel. At L = n = 1 and a = 0, let the processor 0 have two vertices with only stubs, both carrying the terminal 0, and the processor 1 none: no cable stub has a vertex at the other end of its cable, and both the involution that fixes the two port-0 darts and the one that exchanges them satisfy the two conditions, agreeing on the six other darts.
 
 ### 5.2 Grids are panels
 
@@ -472,7 +475,7 @@ Prove: G(n, m) is connected; it is a disk along (((0, 0), 0), …, ((0, b − 1)
 
 Locator: OAI26lib, D/DSLGrid.lean (turn, grid, connected, cell_glue, row_sweep, area_prefix, start, disk, terminal, terminal_iff, panel). Lean: the involution `gridPartner`, the grid `grid` and its terminals `gridTerminal`; the statement is `grid_isPanel`.
 
-*Needs:* 1.1, 1.2; NoPatchRuleByDiagonalization 2.1.
+*Needs:* 1.1, 1.2; NoPatchRuleByDiagonalization §2.1.
 
 Route: connectedness along rows and columns. The row sweep: in row i, with up values u_j, right r_j, down d_j and left l_j, each cell closed (u_j + r_j + d_j + l_j = 0), l_(j+1) = −r_j and r_m = l_0 = 0 (stubs off the list, 1.2(a)), gluing cell by cell with 1.1 (area(u, r, d, l) + area(X) = area(u :: X ++ (d)) when ΣX = r) gives Σ_j area of the cell (i, j) = area(u_0, …, u_m) − area(d_0, …, d_m). The down values of row i are minus the up values of row i + 1, so the areas telescope, negation keeping area; the down values of row n and the up values of row 0 beyond the first b vanish; the total is the area of the first b top values in order.
 
@@ -490,7 +493,7 @@ The cable assembly at L = n = 2 with one-row grid panels, with and without the r
 
 ### Dependencies
 
-5.1 uses 1.1, 1.2, 1.3, 4.3, NoPatchRuleByDiagonalization 1.3, NoPatchRuleByDiagonalization 2.1, Tau Ceti's hypercube and Mathlib's connected graphs. 5.2 uses 1.1, 1.2 and NoPatchRuleByDiagonalization 2.1.
+5.1 uses 1.1, 1.2, 1.3, 4.3, NoPatchRuleByDiagonalization §1.3, NoPatchRuleByDiagonalization §2.1, Tau Ceti's hypercube and Mathlib's connected graphs. 5.2 uses 1.1, 1.2 and NoPatchRuleByDiagonalization §2.1.
 
 ## Downstream consumers
 
@@ -506,14 +509,14 @@ This roadmap owns:
 - the calculus of signed areas of lists, flows with boundary a list with values in any abelian group, their vanishing at stubs and their boundary sums for groups without elements of order 2, the passage from a disk to a closed disk and to limited maps, renaming, and joins of port maps along stubs with their connectedness and the additivity of total areas (Layer 1);
 - the spaces of the disc criterion, the criterion in its integrability, dimension and count forms, run structures with their labels and unique local checks, the criterion by labels, and the criterion for maps with stubs of any rotation with its identification with discs with a boundary (Layer 2);
 - routings, partial mergers and the routing theorem, the complete route of the class (OL), windows and substitution in panels (Layer 3);
-- families of lists of rank at most k, contraction, the slot bound, the complete route of the class (SR), and the limitation of every port map by twice its total genus (Layer 4);
+- families of lists of rank at most k, contraction, the slot bound, the bound 109·#S + 54k on the arcs of a map limited by k with the complete route of the class (SR), and the limitation of every port map by twice its total genus (Layer 4);
 - cable assemblies over the hypercube and grids as panels (Layer 5);
 - PlanarMaps §1.8, maps with stubs, their Euler characteristic and stub deletion, and discs with a boundary, which this roadmap adds at the end of PlanarMaps Layer 1.
 
 Stated by other roadmaps and not restated here:
 
 - NoPatchRuleByDiagonalization: scales (§1.3); flows exposed on any list with values in ℚ or ℚ², disks, open lifts, panels with any number of terminals, the boundary sums of ℚ- and ℚ²-flows along distinct stubs, the one-vertex and empty-map cases (§2.1); port maps without stubs as combinatorial maps and partitions as minors (§2.2); the classes (OL) and (SR) as named statements (§4.1). 1.2(b) generalises its §2.1(a) to groups without elements of order 2.
-- PlanarPricesInPositiveCharacteristic §2.2: limited maps, partitions into connected blocks, arcs, k-sparsity, panels with at least one terminal and that they are limited by 0, and the statements (a) and (b), whose routes are written here.
+- PlanarPricesInPositiveCharacteristic §2.2: limited maps, partitions into connected blocks, arcs, k-sparsity, panels with at least one terminal and that they are limited by 0, and the statements (a) and (b), the classes (OL) and (SR), which follow from 3.2(a) with 3.1 and from 4.3, and whose routes are written here.
 - ArithmeticTensorPricesPartII §8.1: port maps, connectedness and the area identity along distinct stubs, scales.
 - PlanarMaps §§1.1, 1.2 and 1.5 and BelyiMaps §§0.1 and 0.6: combinatorial maps, Euler characteristic and genus of permutation triples, the cycle-space count. They are used by the addition PlanarMaps §1.8 and by 2.6 and 4.4. The total genus of a combinatorial map, connected or not, with first-return maps and the deletion and contraction of edges, is the section "Deleting and contracting an edge" that EdgeSeparatorsOfMinorSparseGraphs adds at the end of PlanarMaps Layer 1; 4.4 counts the genus component by component and does not use it, and the rotation of the stub deletion in PlanarMaps §1.8 is the first-return map of that section to the darts that are not stubs.
 - EdgeSeparatorsOfMinorSparseGraphs §§1.1, 3.1 and 3.4: minor-sparsity, rotation genus and sparse minors from rotation genus, for the comparisons of 4.3 and 4.4.

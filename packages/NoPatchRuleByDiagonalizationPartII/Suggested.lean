@@ -18,17 +18,20 @@ Stated here:
   cyclic order along the face permutation (`PortMap.isDisk_iff_counts`);
 * the same criterion for every connected map with stubs, of any rotation (README 2.6(b),
   `MapWithStubs.isDisk_iff_counts`);
-* the routing theorem and the class (OL) (README 3.2, `PortMap.exists_routing` and
-  `PortMap.exists_nodup_openLift`);
-* the class (SR): a port map limited by `k` is `k`-sparse (README 4.3, `PortMap.sparse_of_limited`);
+* the routing theorem (README 3.2(a), `PortMap.exists_routing`);
+* sparse minors of limited maps with the constant of the route: a port map on a finite set limited
+  by `k` has at most `109 #S + 54 k` arcs on every set `S` of blocks of every partition into
+  connected blocks (README 4.3, `PortMap.card_arcs_le_of_limited`);
 * every port map on a finite set is limited by twice its total genus, a natural number
   (README 4.4(b) and (c), `PortMap.exists_limited_twice_totalGenus`);
-* cable assemblies of panels over the hypercube `{0, 1}^L` are limited by `2^L · L`
-  (README 5.1(c), `limited_of_isCableAssembly`);
+* cable assemblies of panels over the hypercube `{0, 1}^L` are limited by one test for each cable,
+  `2^L · L / 2` in all (README 5.1(c), `limited_of_isCableAssembly`);
 * rectangular grids are panels (README 5.2, `grid_isPanel`).
 
-Every headline theorem of the README is statable at the pins. A roadmap file imports no other, so
-port maps, flows, areas, total areas, disks, open lifts, limited and sparse maps, partitions into
+Every headline theorem of the README is statable at the pins. The classes (OL) and (SR) are the
+statements (a) and (b) of PlanarPricesInPositiveCharacteristic §2.2, which owns them; they follow
+from README 3.2(a) with README 3.1 and from README 4.3, and are not restated. A roadmap file
+imports no other, so port maps, flows, areas, total areas, disks, limited maps, partitions into
 connected blocks, arcs and panels are restated here as NoPatchRuleByDiagonalization §2.1 and
 PlanarPricesInPositiveCharacteristic §2.2 define them (flows with values in any additive group, as
 README 1.2 takes them), and maps with stubs as PlanarMaps §1.8 defines them. The identification of
@@ -90,12 +93,6 @@ area of its list of values along `l`. -/
 def IsDisk [Fintype V] (l : List (V × Fin 4)) : Prop :=
   ∀ u : V × Fin 4 → ℚ × ℚ, G.IsFlow l u → totalArea u = area (l.map u)
 
-/-- `G` lifts openly along `l`: every list of vectors in `ℚ²` of the length of `l` and with sum `0`
-is the list of values along `l` of a flow with boundary `l` whose total area is its area. -/
-def OpenLift [Fintype V] (l : List (V × Fin 4)) : Prop :=
-  ∀ w : List (ℚ × ℚ), w.length = l.length → w.sum = 0 →
-    ∃ u, G.IsFlow l u ∧ l.map u = w ∧ totalArea u = area w
-
 /-- `G` is limited by `k`: some `ℚ`-linear test `τ` with `k` coordinates is such that every closed
 flow with values in `ℚ²` whose first coordinate `τ` sends to `0` has total area `0`. -/
 def Limited [Fintype V] (k : ℕ) : Prop :=
@@ -113,12 +110,6 @@ def IsConnectedPartition {I : Type*} (p : V → I) : Prop :=
 some dart lies in the first and its partner in the second. -/
 def arcs {I : Type*} (p : V → I) (S : Finset I) : Finset (I × I) :=
   (S ×ˢ S).filter fun z => z.1 ≠ z.2 ∧ ∃ d : V × Fin 4, p d.1 = z.1 ∧ p (G.partner d).1 = z.2
-
-/-- `G` is `k`-sparse: for every partition into connected blocks with a finite set of blocks and
-every set `S` of blocks, there are at most `200 (#S + k)` arcs on `S`. -/
-def Sparse (k : ℕ) : Prop :=
-  ∀ (I : Type) [Fintype I] (p : V → I), G.IsConnectedPartition p →
-    ∀ S : Finset I, (G.arcs p S).card ≤ 200 * (S.card + k)
 
 /-- `(G, terminal)` is a panel with `b` terminals: `G` is connected, each `i < b` is the terminal of
 exactly one vertex `rᵢ`, the dart `(rᵢ, 0)` is a stub, and `G` is a disk along
@@ -247,20 +238,15 @@ theorem exists_routing [Fintype V] (hG : G.Connected) (S : Set (V × Fin 4))
     ∃ l : List (V × Fin 4), l.Nodup ∧ (∀ d, d ∈ l ↔ d ∈ S) ∧ ∃ R, G.IsRouting l R :=
   sorry
 
-/-- **The class (OL)** (README 3.2(b); NoPatchRuleByDiagonalization §4.1,
-PlanarPricesInPositiveCharacteristic §2.2(a)). A connected port map on a finite set has, for every
-set `S` of its stubs, an enumeration of `S` without repetition along which it lifts openly. -/
-theorem exists_nodup_openLift [Fintype V] (hG : G.Connected) (S : Set (V × Fin 4))
-    (hS : ∀ d ∈ S, G.partner d = d) :
-    ∃ l : List (V × Fin 4), l.Nodup ∧ (∀ d, d ∈ l ↔ d ∈ S) ∧ G.OpenLift l :=
-  sorry
-
 /-! ## Layer 4: Sparse minors -/
 
-/-- **The class (SR)** (README 4.3; NoPatchRuleByDiagonalization §4.1,
-PlanarPricesInPositiveCharacteristic §2.2(b)). A port map on a finite set limited by `k` is
-`k`-sparse. -/
-theorem sparse_of_limited [Fintype V] {k : ℕ} (h : G.Limited k) : G.Sparse k :=
+/-- **Sparse minors of limited maps** (README 4.3). Let `G` be a port map on a finite set limited
+by `k`. For every partition `p` into connected blocks with a finite set of blocks and every set `S`
+of blocks, there are at most `109 #S + 54 k` arcs on `S`. As `109 #S + 54 k ≤ 200 (#S + k)`, this
+gives the class (SR), the statement (b) of PlanarPricesInPositiveCharacteristic §2.2. -/
+theorem card_arcs_le_of_limited [Fintype V] {k : ℕ} (h : G.Limited k) {I : Type*} [Fintype I]
+    (p : V → I) (hp : G.IsConnectedPartition p) (S : Finset I) :
+    (G.arcs p S).card ≤ 109 * S.card + 54 * k :=
   sorry
 
 /-- The number of connected components of `G`: the classes of the equivalence relation generated by
@@ -295,8 +281,8 @@ def cableTerminal (a : ℕ) {L n : ℕ} (i : Fin L) (j : Fin n) : Fin (a + L * n
 (README 5.1): a port map on their disjoint union whose partner sends the cable stub, the dart at
 port `0` of the vertex of `p` with terminal `a + i n + j`, to the cable stub of `neighbour p i` with
 terminal `a + i n + (n - 1 - j)`, and agrees with the partner of `Gp p` on every other dart of `Gp p`.
-It determines `G`, and when every `(Gp p, terminal p)` is a panel the join of README 1.3 along the
-cable stubs satisfies it. -/
+When every `(Gp p, terminal p)` is a panel, it determines `G`, and the join of README 1.3 along the
+cable stubs satisfies it; without that hypothesis it need not determine `G` (README 5.1, Checks). -/
 def IsCableAssembly {L n a : ℕ} {V : (Fin L → Bool) → Type*} (Gp : ∀ p, PortMap (V p))
     (terminal : ∀ p, V p → Option (Fin (a + L * n))) (G : PortMap (Σ p, V p)) : Prop :=
   (∀ (p : Fin L → Bool) (i : Fin L) (j : Fin n) (v : V p) (w : V (neighbour p i)),
@@ -309,12 +295,14 @@ def IsCableAssembly {L n a : ℕ} {V : (Fin L → Bool) → Type*} (Gp : ∀ p, 
 
 /-- **Cable assemblies are limited** (README 5.1(c)). If every `(Gp p, terminal p)`,
 `p ∈ {0, 1}^L`, is a panel with `a + L n` terminals on a finite set, their cable assembly is limited
-by `2^L · L`, with one test for each end of each cable. -/
+by `2^L · L / 2`, with one test for each cable, the sum of the first coordinate over the cable
+stubs at one end. This is `2^(L-1) · L` for `L ≥ 1` and `0` for `L = 0`, and it gives limitation by
+`2^L · L`, with one test for each end of each cable. -/
 theorem limited_of_isCableAssembly {L n a : ℕ} {V : (Fin L → Bool) → Type*}
     [∀ p, Fintype (V p)] (Gp : ∀ p, PortMap (V p))
     (terminal : ∀ p, V p → Option (Fin (a + L * n))) (hp : ∀ p, (Gp p).IsPanel (terminal p))
     (G : PortMap (Σ p, V p)) (hG : IsCableAssembly Gp terminal G) :
-    G.Limited (2 ^ L * L) :=
+    G.Limited (2 ^ L * L / 2) :=
   sorry
 
 /-- The partner of a dart of the grid `G(n, m)` on the vertices `(i, j)`, `i ≤ n`, `j ≤ m`, with the
