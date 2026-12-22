@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~18",
+  "head": "595a181b3a28fde52ba7e66729cbd1f9dd33647c",
+  "pr": 7833,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 10 changed lines since c84b58a: the previous C01-C04, N01, N02 are repaired; R01 (inherited upward supplier SpectralPointsOfPlacedTensors, not on main) stands. Checked: the new Check of 11.4 over Q(sqrt 2) computed against the README and AdelicHeightInequality; the new locator against OAI26lib Anchor.lean (opened; one small correction on its wording); the Dependencies and consumer lines against the needs line and ArithmeticTensorProductFormulaPartIII; fingerprint kinds (12 editorial, 1 strengthened, right); elaboration (ten sorry warnings only); dependency check (1 UPWARD, real); section check (0 findings); outside-folder diff (none); description read against the head.",
+  "text": "9a57d9a22f56c077",
+  "supplier_gaps": "add"
+ }
+}
