@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~148",
+  "head": "2791f2e24e1abab7b45cc33bd722c7d8897fdbfe",
+  "pr": 7657,
+  "folder": "GeometricTopology",
+  "date": "2026-12-22",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 72 changed lines since 8c9484b. Checked: the new section 1.6a statement by statement (computed table), sections 1.6 and 11.3 it rests on, the nine pinned declarations it names, the previous review's eleven remarks (all repaired, one format note partly), ownership against open heads and main (SurgeryTheory 1.2 shares the PL collar: R02), the pinned Brown pushes (not PL: R01). No seeded-sample target lies in the change; Rourke-Sanderson is uncertified and unread. Dependency check 0 problems, section check 0 findings, sign check one problem in untouched text; Suggested.lean elaborates with 40 sorry warnings only; worker checks all passed.",
+  "text": "8c879e253f8b4d7a",
+  "supplier_gaps": "add"
+ }
+}
