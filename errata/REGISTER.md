@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15816 mistakes recorded on the board: 8882 misprints, 4166 errors, 2245 gaps, 523 unparsed bullets.
+15820 mistakes recorded on the board: 8885 misprints, 4167 errors, 2245 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1156,6 +1156,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Theorem 1.2, preprint p. 5: the source says every reachable field with decaying two-point function is Gaussian; it should be restrict to, or treat, parameter sequences beyond β ≤ β_c and L ≤ ξ(β), the range of its Proposition 1.4; affects a stated result. Found by ConstructiveFieldTheoryPhi4 (#13733 at ac16c7a, 2026-11-15, claude fable).
 - **Misprint** at the list after (5.2), p. 23: the source says a coordinate is sent to L minus itself with L a half-integer; it should be L an integer (the hyperplane is at L/2); affects nothing. Found by ConstructiveFieldTheoryPhi4 (#17768 at 961d8dd, 2026-11-16, claude fable).
 - **Misprint** at the list of reflections after (5.2), p. 23: the source says a coordinate is sent to L minus itself with L a half-integer; it should be 2L minus itself (the hyperplane at L), so that lattice points map to lattice points; affects nothing. Found by ConstructiveFieldTheoryPhi4 (#17768 at 961d8dd, 2026-11-16, claude fable).
+
+## AK22
+
+- **Misprint** at §11, printed p. 63: the source says the degree-n low-action group identifies with relative H_n; it should be relative H_{2n}, consistently with Introduction (4); affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at fe5bb77, 2026-12-22, codex gpt-6-astra).
 
 ## AKKV25
 
@@ -5725,6 +5729,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Definition 4.1 (and §1, the definition before the main theorem): the source says the compressing disks satisfy the disjointness condition for all indices `i, j`; it should be for `i ≠ j`; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 - **Misprint** at Definition 4.1, printed p. 34: the source says the source requires disjointness for every pair of disk indices including equal indices; it should be require distinct indices; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at c6c7045, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Definition 4.1, printed p. 34: the source says the source requires disjointness for every pair of indices; it should be exclude equal indices; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 808174c, 2026-12-22, codex gpt-6-astra).
+- **Misprint** at Definition 4.1, printed p. 34: the source says the disks are disjoint for every pair of indices, including equal indices; it should be quantify only over distinct indices; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at fe5bb77, 2026-12-22, codex gpt-6-astra).
 
 ## CGH0
 
@@ -8225,6 +8230,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## EN18
 
 - **Misprint** at Example 3.5, p. 12 of the arXiv version: the source says the standard unknot has Thurston–Bennequin number `1`; it should be `−1`, by its own formula in §2.2; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
+- **Misprint** at Remark 3.4, printed p. 12 (published p. 114): the source says the basepoint degree is twice the rotation number; it should be minus twice that number, as the appended errata confirm; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at fe5bb77, 2026-12-22, codex gpt-6-astra).
 - **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable of the `i`-th component has degree twice the rotation number; it should be minus twice the rotation number, as in its §3.1; affects nothing; corrected in print at the errata list appended to the arXiv version (its last page). Found by SymplecticContactAndFloerTopologyDictionary (#41651 at ffdbfa0, 2026-12-21, claude fable).
 - **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable has degree twice the rotation number; it should be minus twice; affects nothing; corrected in print at the errata list of the arXiv version. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 
@@ -14553,6 +14559,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Majid-Comments
 
 - **Misprint** at §4, equation (9), arXiv v1 p. 11 (Majid-Comments line 363): the source says the left crossed-module braiding uses the right-action symbol between v's H-component and w; it should be use the left-action symbol ▷, matching the action H⊗W→W in the same equation; affects nothing. Found by HopfologicalAlgebra (ERRATA-HopfologicalAlgebra at ae6ce67, 2026-10-23, codex gpt-6-astra).
+
+## Man03
+
+- **Error** at §6, printed p. 907: the source says formal desuspension can alternatively be represented by the corresponding loop space; it should be use the formal suspension-category object, as the appended erratum explains; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at fe5bb77, 2026-12-22, codex gpt-6-astra).
 
 ## Manning–Shotton
 
