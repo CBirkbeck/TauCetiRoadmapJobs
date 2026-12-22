@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RestrictionToSynchronizedIntervals"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definitions 3.58 'Word loss' and 3.59 'Proximal minimization' (pp. 74–75); §3.6.2.5 'Constructing the proximal minimizer by iteration' (p. 81); Definitions 3.63 'Ray certificate on a lane' and 3.64 'Matching on a register' (p. 87); Definition 3.69 'Rewards' (p. 91); Definition 3.71 'Score condition Q' (p. 92); §3.7.3.2 'Construction of rewards by simultaneous selection' (p. 94); Definition 3.74 'Roots and constant relations' (p. 95); Theorem 3.75 'Optimization along increasing paths' (p. 96); Definition 3.76 'Path tokens' (p. 97); Definitions 3.77 'Token relations' and 3.78 'Presented objects and arrows' (p. 98); Definition 3.79 'Degree envelope' (p. 100)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T18:29:37Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 74, 75, 92, 94, 96, 98, 100). Cited by printed number and page, not by PDF-text or build/main.tex lines. M1; comparisons only (Manuscript lines), never an input of a route."
+cited_for = ["4", "5", "6", "12", "15", "17", "18"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/Desk/Luxury.lean (Luxury, the rendering contract, §17) with Desk/Premium.lean (luxury, its term, located only); RankCircuits/Rich/{Club, Plots, Gates, Box, Stock, TupleMint, Round}, RankCircuits/Flags/{Iso, Loss, Tariff, Prox, GridCompact, Extract, ViewCompact}, RankCircuits/Dynamo/Weights, RankCircuits/HX/{Compact, RollPi, BarProduct}, RankCircuits/NSA/Pocket, RankCircuits/Rectangle/{Solvent, Port}, EllipticRank/Low/{Tune, Portal, Frames, Twin, Render, Result}, EllipticRank/Desk/Album and EllipticRank/Rebase/Raw (onDouble, located only); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Desk/Luxury.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Desk/Luxury.lean"
+fetched_at = "2026-12-22T18:30:09Z"
+sha256 = "1769a179fc27cb2dc948514d34443f62fa6a1c4552db8708dcf271fa29b8a575"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by Desk/Luxury.lean; the 30 other restated or located files were read at the same commit through the sources service. Consulted as text, nothing built; cited by file path and declaration name."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
