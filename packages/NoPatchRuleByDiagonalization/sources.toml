@@ -15,7 +15,7 @@ sha256 = "8ee249380f5f82ef4de7e22e73716525fcb355edf6a2945b9b761c8490da52fa"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "3.1", "3.2", "3.3", "3.4", "3.5", "4.1", "4.2", "4.3", "5.1", "5.2", "Conventions"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3", "3.4", "3.5", "4.1", "4.2", "4.3", "5.1", "5.2", "Conventions"]
 version_note = "Publisher's own repository openai/math, Apache-2.0; machine-written, unrefereed, not a pinned library; read as text, nothing built. Commit 25d68c0, the one PlanarPricesInPositiveCharacteristic records. Fetched file: Diagonal/Flavor.lean; the other files named in the README's Locator lines, ExtendedRiemannHypothesis/Price/TensorHeight.lean and CONTENTS.md were read through the sources service at the same commit. Cited by file and declaration; the comparison of 2.2 has no locator."
 
 [[source]]
