@@ -37,8 +37,7 @@ roadmap defines them in its §§1.3, 1.4, 2.1, 3.2 and 3.4; a roadmap file impor
 
 Not restated: the rules of derivation with their costs (README Layers 1–4), the equation systems
 of fast presentations (README 5.3), grid realisations and their installation (README 6.1–6.3),
-grids as panels (README 6.5), image tests and padding (README 7.4), grade arithmetic (README 8.2)
-and the Checks. They are the README's targets on the way to the statements above.
+image tests and padding (README 7.4), grade arithmetic (README 8.2) and the Checks. They are the README's targets on the way to the statements above.
 -/
 
 @[expose] public section
@@ -149,7 +148,7 @@ theorem EquationSystem.exists_of_derivable {X I J : Type*} {w k : ℕ} {A E : Se
     ∃ S : EquationSystem I J w k, ∀ σ, S.value (x σ) = y σ := by
   sorry
 
-/-! ## Layer 6: Grid realisations, grids as panels and the slab theorem -/
+/-! ## Layer 6: Grid realisations and the slab theorem -/
 
 /-- A port map on `V` (NoPatchRuleByDiagonalization Layer 2): an involution of the darts
 `V × {0, 1, 2, 3}`; a dart it fixes is a stub. -/
@@ -198,11 +197,12 @@ def IsDisk (b : List (V × Fin 4)) : Prop :=
   ∀ u, G.IsFlow b u → totalArea u = area (b.map u)
 
 /-- `(G, terminal)` is a panel with `b` terminals (NoPatchRuleByDiagonalization §2.1): `G` is
-connected, each `i < b` is the terminal of exactly one vertex `r_i`, the dart `(r_i, 0)` is a stub,
-and `G` is a disk along `(r_0, 0), …, (r_(b-1), 0)`. -/
+connected, each `i < b` is the terminal of exactly one vertex `r_i`, the dart at the port `0` of
+every vertex with a terminal is a stub, and `G` is a disk along `(r_0, 0), …, (r_(b-1), 0)`. -/
 def IsPanel {b : ℕ} (terminal : V → Option (Fin b)) : Prop :=
-  G.Connected ∧ ∃ r : Fin b → V, (∀ v i, terminal v = some i ↔ v = r i) ∧
-    (∀ i, G.partner (r i, 0) = (r i, 0)) ∧ G.IsDisk (List.ofFn fun i => (r i, 0))
+  G.Connected ∧ (∀ i, ∃! v, terminal v = some i) ∧
+    (∀ v, terminal v ≠ none → G.partner (v, 0) = (v, 0)) ∧
+    ∀ r : Fin b → V, (∀ i, terminal (r i) = some i) → G.IsDisk (List.ofFn fun i => (r i, 0))
 
 end PortMap
 

@@ -11,9 +11,9 @@ The headline theorems are these.
 - *Pairwise lifting.* Let a predicate R on a presented set Ξ be derivable in k steps from the code bits, with q ≥ r and at least one code bit or one step. Then there are helper words H(x) ∈ ({0, 1}^q)^k such that a row made of the code of x ∈ Ξ and words y agrees, in every pair of its columns, with some row (code of t, H(t)) with R(t), if and only if R(x) holds and y = H(x). For k ≥ 1 a single table of permissions on words of length ⌈log₂((ℓ + k)²)⌉ + 2q, ℓ being the length of the codes, decides this, one address per pair of columns.
 - *The order of monomials.* For natural numbers h < T with T^h ≤ B and B^h ≤ N, e·T^t·B^b·N^n < e′·T^(t′)·B^(b′)·N^(n′) whenever e′ ≥ 1 and either e = 0, or the first of the entries n, b, t, e at which (n, b, t, e) and (n′, b′, t′, e′) differ is smaller in the first, its later exponents being below h and its coefficient at most h (no bound is asked when the first difference is in the coefficient). At every scale this holds with h = 10^5000, B = 2^T and the scale's N.
 
-NoPatchRuleByDiagonalization defines the objects used here (scales, derivability, presentations, emissions, panels, local rules, slabs); BooleanCircuitsAndBitArithmetic supplies circuits, gate equations and their pairwise form, two's complement and the adder; ArithmeticTensorPricesPartII fixes fast soups; the later parts of NoPatchRuleByDiagonalization are to apply this calculus to hosts, separators, soups and phases.
+NoPatchRuleByDiagonalization defines the objects used here (scales, derivability, presentations, emissions, panels, local rules, slabs); NoPatchRuleByDiagonalizationPartII shows that rectangular grids are panels, the maps on which the slabs here are built; BooleanCircuitsAndBitArithmetic supplies circuits, gate equations and their pairwise form, two's complement and the adder; ArithmeticTensorPricesPartII fixes fast soups; the later parts of NoPatchRuleByDiagonalization are to apply this calculus to hosts, separators, soups and phases.
 
-Below, Layers 1–4 give the rules of derivation, presentations and their tests, arithmetic on two's-complement digits, and emissions and fast soups; Layer 5 derivations as equation systems; Layer 6 grid realisations, grids as panels and the slab theorem; Layer 7 pairwise lifting and permissions; Layer 8 the order of monomials.
+Below, Layers 1–4 give the rules of derivation, presentations and their tests, arithmetic on two's-complement digits, and emissions and fast soups; Layer 5 derivations as equation systems; Layer 6 grid realisations, their installation on grids and the slab theorem; Layer 7 pairwise lifting and permissions; Layer 8 the order of monomials.
 
 ## Conventions
 
@@ -22,9 +22,9 @@ Below, Layers 1–4 give the rules of derivation, presentations and their tests,
 - **Presentations.** A presentation c of a set Y is an injective map Y → {0, 1}^I for a finite set I (NoPatchRuleByDiagonalization §1.4); len c = #I, the code bits of c are the bits y ↦ c(y)_i on Y, and "from the code bits of c" means with Σ = Y and A the code bits. The coordinate bits of {0, 1}^I are the bits u ↦ u_i. A map g : Σ → Y is easy at cost k (also: g costs k) when every bit σ ↦ c(g(σ))_i costs k. The presentation c is fast with width w and cost k when len c ≤ k and the indicator of c(Y), its *test*, costs k from the coordinate bits. A presentation forces Y to be finite.
 - **Logarithms.** ⌈log₂ m⌉ is Mathlib's `Nat.clog` 2 m, which is 0 for m ≤ 1; witness: ⌈log₂ 5⌉ = 3 and ⌈log₂ 1⌉ = 0.
 - **Costs.** Every cost is an upper bound, and the value stated is the one the formal library proves; a sharper bound may stand beside a stated one, never in its place.
-- **Numbering.** Section N.m holds the statements that the later parts of this roadmap cite as §N(x), x being the m-th letter: §1(c) is 1.3, §6(d) is 6.4, §8(b) is 8.2. Section 6.5 has no letter.
+- **Numbering.** A section is cited by the id of its heading (1.3, 6.4, 8.2), and no heading carries a letter. The lettered numbering of the plan of the ten parts is keyed to these ids: its §N(x), x being the m-th letter, is section N.m here, so §1(c) is 1.3, §6(d) is 6.4 and §8(b) is 8.2.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0; D is its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. It is machine-written and unrefereed, read as text and cited by file and declaration. "Proved in OAI26lib at …" says that the statement of the section is proved there, at the declarations named; "Route detail: in full" says that the route written in the section is complete from Mathlib, the cited roadmaps and earlier sections. The formal library calls grid realisations "looms"; they are not the looms of NoPatchRuleByDiagonalization §3.5, and the name is used here only inside locators.
-- **Formal statements.** `Suggested.lean` states the headline theorems 5.2, 6.4, 7.2, 7.3, 8.1(a) and 8.1(b) against the pinned Mathlib, in the namespace of this roadmap, with the definitions they need. A roadmap file imports no other, so the objects of NoPatchRuleByDiagonalization that these statements use are restated there as its §§1.3, 1.4, 2.1, 3.2 and 3.4 define them: derivability `Derivable`; integer-valued functions derivable digit by digit, `IntDerivable`; presentations `Presentation`, with the code bits `Presentation.bitSet` and fastness `Presentation.Fast`; port maps `PortMap`, with `PortMap.Connected`, the flows `PortMap.IsFlow`, `wedge`, `area`, `totalArea`, disks `PortMap.IsDisk` and panels `PortMap.IsPanel`; local rules `LocalRule` with `LocalRule.Small`; slabs `Slab` with `Slab.value` and `Slab.Within` (within a size and a width); scales `Scale` with `Scale.B` and `Scale.N`. Each section below names its own declarations in a sentence "Lean: …". The rules of Layers 1–4, the constructions 5.3, 6.1–6.3, 6.5 and 7.4, the grade arithmetic 8.2 and the Checks are not stated there.
+- **Formal statements.** `Suggested.lean` states the headline theorems 5.2, 6.4, 7.2, 7.3, 8.1(a) and 8.1(b) against the pinned Mathlib, in the namespace of this roadmap, with the definitions they need. A roadmap file imports no other, so the objects of NoPatchRuleByDiagonalization that these statements use are restated there as its §§1.3, 1.4, 2.1, 3.2 and 3.4 define them: derivability `Derivable`; integer-valued functions derivable digit by digit, `IntDerivable`; presentations `Presentation`, with the code bits `Presentation.bitSet` and fastness `Presentation.Fast`; port maps `PortMap`, with `PortMap.Connected`, the flows `PortMap.IsFlow`, `wedge`, `area`, `totalArea`, disks `PortMap.IsDisk` and panels `PortMap.IsPanel`; local rules `LocalRule` with `LocalRule.Small`; slabs `Slab` with `Slab.value` and `Slab.Within` (within a size and a width); scales `Scale` with `Scale.B` and `Scale.N`. Each section below names its own declarations in a sentence "Lean: …". The rules of Layers 1–4, the constructions 5.3, 6.1–6.3 and 7.4, the grade arithmetic 8.2 and the Checks are not stated there.
 
 ## Layer 1: Rules of derivation
 
@@ -272,7 +272,7 @@ The option and the sum of one-point sets, and the signed codes for n = 0 (2.1); 
 
 ## Layer 3: Arithmetic on two's-complement digits
 
-Integer-valued functions on Σ are read through their digits. A joint derivation of the n low digits (z|n) carries sums and products without intermediate bounds; a bound on the result is needed only to return to all digits.
+Integer-valued functions on Σ are read through their two's-complement digits. Sums, differences and products are exact modulo 2^n, so the rules of 3.2 compute on z|n and ask nothing about the size of the integers involved; a bound enters only where all the digits of a result are recovered from its lowest n + 2 (3.1), as in 3.3.
 
 ### 3.1 Low digits
 
@@ -541,21 +541,17 @@ Proved in OAI26lib at D/DSLRealize.lean (Codec.Fast.realize, Codec.Fast.realize_
 
 Route: extend the derivation of y to all words (1.6), join the test of c (1.2, at cost k + l ≤ m by 1.1(b)), and apply 5.2 on {0, 1}^I, the output ∗ reading the test; the variant through 1.2. Route detail: in full.
 
-**Checks.**
-
-- *The output ∗.* In the example of 6.2, Checks, the word 11 is no code. Dropping the condition that ∗ reads 1 from the consistency of the grid admits a fourth consistent row assignment, made from the word 11, and the value at x = 0 becomes 1 instead of 0 (computed).
-
 ### Examples
 
-The two self-referential equations (5.1); the system of three gates for the codes of {0, 1, 2} (5.3 with 6.2, Checks).
+The two self-referential equations (5.1).
 
 ### Dependencies
 
 5.1 uses Mathlib only. 5.2 uses 1.1, 5.1 and BooleanCircuitsAndBitArithmetic §3.1. 5.3 uses 1.1, 1.2, 1.6, 5.2 and NoPatchRuleByDiagonalization §1.4.
 
-## Layer 6: Grid realisations, grids as panels and the slab theorem
+## Layer 6: Grid realisations and the slab theorem
 
-A fast weighted enumeration is laid on a grid: rows carry bits, columns carry words, and each condition involves one row and one column. Installed on the grid map, whose area identity 6.5 proves, it becomes a slab whose value is the enumeration.
+A fast weighted enumeration is laid on a grid: rows carry bits, columns carry words, and each condition involves one row and one column. Installed on the rectangular grid map, which is a panel by NoPatchRuleByDiagonalizationPartII §5.2, it becomes a slab whose value is the enumeration.
 
 ### 6.1 Grid realisations
 
@@ -585,17 +581,18 @@ Route: apply 5.3 with J the two digits γ_0, γ_1 and the b bits of λ, l = (2 +
 
 **Checks.**
 
-- *A computed realisation.* Take α = {0, 1, 2} presented by two binary digits, test "not both digits 1", λ(a) = [a = 2] (b = 1) and γ = (1, −1, 1), with a system of three gates (the test, the digit γ_1 = [a = 1] and λ = [a = 2], the digit γ_0 being the constant 1) padded to 8 unknowns, and the 12 rows of the route. Of the 2^12 row assignments exactly three are consistent, those of the codes 00, 10 and 01, each with exactly one column assignment; the values at x = 0 and x = 1 are 1 − 1 = 0 and 1 (computed exhaustively).
+- *A computed realisation.* Take α = {0, 1, 2} presented by two binary digits, test "not both digits 1", λ(a) = [a = 2] (b = 1) and γ = (1, −1, 1), with a system of three gates on the digits d₀, d₁ of a word (the test ¬(d₀ ∧ d₁), the digit γ_1 = d₀ ∧ ¬d₁ and λ = d₁ ∧ ¬d₀, which are [a = 1] and [a = 2] on the codes, the digit γ_0 being the constant 1) padded to 8 unknowns, and the 12 rows of the route. Of the 2^12 row assignments exactly three are consistent, those of the codes 00, 10 and 01, each with exactly one column assignment; the values at x = 0 and x = 1 are 1 − 1 = 0 and 1 (computed exhaustively).
+- *The condition on ∗.* In that example the word 11 is no code. Dropping from the consistent pairs the condition that the bit ∗ of v is 1 admits a fourth consistent row assignment, the run at 11, where γ_1 = λ = 0 and γ_0 = 1, and the value at x = 0 becomes 1 − 1 + 1 = 1 instead of 0 (computed). With the gates d₀ and d₁ for γ_1 and λ, equal to them on the codes, the fourth assignment would instead add −1 at x = 1.
 
 ### 6.3 Installation on the grid
 
-For a grid realisation with n + 1 rows and m + 1 columns, take the grid G(n, m) of 6.5 with the terminals (0, j), j < b, a panel with b terminals by 6.5, and at the vertex (i, j) the local rule (NoPatchRuleByDiagonalization §3.2) whose states are the pairs in C_ij, whose message at a state (h, v) is (η(v), η(v)) at the vertical ports 0 and 2 and (η′(h), η′(h)) at the horizontal ports 1 and 3, for fixed numberings η of W and η′ of {0, 1}, and whose weight is s(v) at the vertex (0, 0) and 1 elsewhere, the bit of the state being ℓ(v).
+For a grid realisation with n + 1 rows and m + 1 columns, take the grid G(n, m) of NoPatchRuleByDiagonalizationPartII §5.2, on the vertices (i, j), 0 ≤ i ≤ n and 0 ≤ j ≤ m, with the ports 0 up, 1 right, 2 down and 3 left, and with the terminals (0, j), j < b, a panel with b terminals by that section, and at the vertex (i, j) the local rule (NoPatchRuleByDiagonalization §3.2) whose states are the pairs in C_ij, whose message at a state (h, v) is (η(v), η(v)) at the vertical ports 0 and 2 and (η′(h), η′(h)) at the horizontal ports 1 and 3, for fixed numberings η of W and η′ of {0, 1}, and whose weight is s(v) at the vertex (0, 0) and 1 elsewhere, the bit of the state being ℓ(v).
 
 Prove: this is a slab with b terminals (NoPatchRuleByDiagonalization §3.4) whose value at every x ∈ {0, 1}^b is Σ_(a : λ(a) = x) γ(a). If #W ≤ 2^(w′), it is within size (n + 1)(m + 1) and width w′ + 1.
 
 Proved in OAI26lib at D/DSLGrid.lean (LoomGrid.State, LoomGrid.label, LoomGrid.rule, LoomGrid.slab, LoomGrid.run, LoomGrid.run_inj, LoomGrid.valid_run, LoomGrid.range_of_valid, LoomGrid.term_run, LoomGrid.weight_run, LoomGrid.value, LoomGrid.small).
 
-*Needs:* 6.1, 6.5; NoPatchRuleByDiagonalization §§3.2 and 3.4; Mathlib `finsum`, `finprod`.
+*Needs:* 6.1; NoPatchRuleByDiagonalizationPartII §5.2; NoPatchRuleByDiagonalization §§2.1, 3.2 and 3.4; Mathlib `finsum`, `finprod`.
 
 Route: equal messages along a row force one h, along a column one v; so a matched choice of states is (u_i, v_j) at (i, j), consistent everywhere, which is (ρ_a, κ_a) for exactly one a by 6.1; every such choice is matched. The terminal condition says ℓ(κ_a(j)) = x_j, that is λ(a) = x; the product of the weights is s(κ_a(0)) = γ(a). The states number at most 2·#W, every message is below #W or 2, and every weight lies in {−1, 0, 1}. Route detail: in full.
 
@@ -603,6 +600,7 @@ Route: equal messages along a row force one h, along a column one v; so a matche
 
 - *Degenerate enumerations.* For b = 0 the value is Σ_a γ(a); for α empty it is 0.
 - *The weight sits at one vertex.* Putting s(v) at every vertex would give each a the weight γ(a)^((n+1)(m+1)), which is 1, not −1, for γ(a) = −1 when (n + 1)(m + 1) is even.
+- *The order of the terminals.* The terminal j sits at (0, j), from left to right along the top row. For m = 2 and b = 3 the right-to-left numbering gives no panel: the flows along the three top stubs that vanish below the top row have top values u₀, u₁ and u₂ = −u₀ − u₁ and total area wedge(u₀, u₁), while the reversed list of top values has area −wedge(u₀, u₁), which differs for u₀ = (1, 0), u₁ = (0, 1). For b = 2 both numberings give panels: the two top values sum to 0 (NoPatchRuleByDiagonalization §2.1), and area(p, −p) = 0 = area(−p, p).
 
 ### 6.4 The slab theorem
 
@@ -617,37 +615,15 @@ Route: take m = (3 + b)(k + 1): then b ≤ m + 1 and k + (2 + b)k ≤ m + 1. 6.2
 **Checks.**
 
 - *The inequalities.* For all b, k ≤ 60 and len c ≤ k, with m = (3 + b)(k + 1), the inequalities of the route hold (computed exhaustively), and r + 6 ≤ w + 10 for every w.
-- *Weights beyond 1.* |γ| ≤ 1 is forced, since the rules of a slab within a width have weights in {−1, 0, 1} (NoPatchRuleByDiagonalization §3.2). A weight 2 at the one point of a one-point α is reached by enumerating α × {0, 1}, presented by one bit and fast at 1, with b = 0 and weight 1 at both elements: the value at the empty word is 2.
-
-### 6.5 Grids are panels
-
-For n, m ≥ 0 the *grid* G(n, m) is the port map on the vertices (i, j), 0 ≤ i ≤ n and 0 ≤ j ≤ m, with the ports 0 up, 1 right, 2 down and 3 left: the partner of ((i, j), 0) is ((i − 1, j), 2) for i ≥ 1, the partner of ((i, j), 1) is ((i, j + 1), 3) for j < m, with the inverse pairs, and a port pointing out of the rectangle is a stub. For b ≤ m + 1 the terminal of (0, j) is j for j < b, and the other vertices have none.
-
-Prove:
-
-- (a) *The area form.* For lists a, b of vectors in ℚ², area(a ++ b) = area(a) + area(b) + wedge(Σa, Σb); the area of the reversed list is −area(a); and area(−a) = area(a).
-- (b) G(n, m) is connected, it is a disk along ((0, 0), 0), …, ((0, b − 1), 0), and (G(n, m), terminal) is a panel with b terminals (NoPatchRuleByDiagonalization §2.1).
-
-This statement belongs with the disc theory of port maps of NoPatchRuleByDiagonalizationPartII, whose plan includes it; that part comes after this one in the order of the roadmaps, so the statement is made here, and that part is to cite it.
-
-Proved in OAI26lib at D/DiskBasic.lean (area_cons, area_append, area_append_closed, area_reverse, area_map_neg) and D/DSLGrid.lean (LoomGrid.turn, LoomGrid.grid, LoomGrid.connected, LoomGrid.cell_glue, LoomGrid.row_sweep, LoomGrid.area_prefix, LoomGrid.start, LoomGrid.disk, LoomGrid.terminal, LoomGrid.terminal_iff, LoomGrid.panel).
-
-*Needs:* NoPatchRuleByDiagonalization §2.1.
-
-Route: (a) by induction on a, from area(x :: a) = area(a) + wedge(x, Σa) and the bilinearity and antisymmetry of wedge. (b) Connectivity along rows and columns. Row sweep: in row i, with up values u_j, right values r_j, down values d_j and left values l_j, cells closed (u_j + r_j + d_j + l_j = 0), l_(j+1) = −r_j, and r_m = l_0 = 0 (stubs off the list), gluing cell by cell by (a), as area(u, r, d, l) + area(X) = area(u, X, d) when ΣX = r, gives Σ_j area at (i, j) = area(u_0, …, u_m) − area(d_0, …, d_m). The down values of row i are minus the up values of row i + 1, so the areas telescope, negation keeping area; the down values of row n and the up values of row 0 beyond the first b vanish (stubs off the list); the total is the area of the first b top values in order. Route detail: in full.
-
-**Checks.**
-
-- *Computed disks.* For n, m ≤ 2 and every b ≤ m + 1 the area identity holds, checked by exact rational linear algebra on a basis of the flows and its pairwise sums; for m = 2 and b = 3 the reversed top list fails it, for n = 0, 1, 2. For b = 2 the reversed list passes too: the two boundary values sum to 0 (NoPatchRuleByDiagonalization §2.1(a)) and area(p, −p) = 0 = area(−p, p).
-- *b ≤ m + 1.* For b = m + 2 the terminal m + 1 would have no vertex in row 0.
+- *Weights beyond 1.* The construction reads γ(a) as the weight s(κ_a(0)) of one state, which lies in {−1, 0, 1} (6.1, and NoPatchRuleByDiagonalization §3.2 for small rules), and without a bound on γ the statement fails: for a one-point α presented by no bit, b = 0, k = 0 and γ the constant M = 2^((w+10)·1296) + 1 (of cost 0), a slab within size 6⁴ = 1296 and width w + 10 has at most 2^((w+10)·1296) choices of states, each contributing −1, 0 or 1, so its value is not M. Larger weights are reached by enumerating more elements: a weight 2 at the one point of a one-point α is reached by enumerating α × {0, 1}, presented by one bit and fast at 1, with b = 0 and weight 1 at both elements; the value at the empty word is 2.
 
 ### Examples
 
-The realisation of the codes of {0, 1, 2} with three consistent row assignments (6.2); the enumeration with no terminal and the empty enumeration (6.3); the inequalities for b, k ≤ 60 and the weight 2 by enumeration (6.4); the grids with n, m ≤ 2 (6.5).
+The realisation of the codes of {0, 1, 2} with three consistent row assignments, and the fourth one when the condition on ∗ is dropped (6.2); the enumeration with no terminal, the empty enumeration and the two numberings of three terminals (6.3); the inequalities for b, k ≤ 60, a constant weight too large for any slab of the size, and the weight 2 by enumeration (6.4).
 
 ### Dependencies
 
-6.1 uses Mathlib only. 6.2 uses 1.2, 5.1, 5.3 and 6.1. 6.3 uses 6.1, 6.5, NoPatchRuleByDiagonalization §§3.2 and 3.4 and Mathlib. 6.4 uses 6.2, 6.3 and NoPatchRuleByDiagonalization §3.4. 6.5 uses NoPatchRuleByDiagonalization §2.1; it ends the layer because it has no letter in the lettered numbering, and 6.3 is the only section that uses it.
+6.1 uses Mathlib only. 6.2 uses 1.2, 5.1, 5.3 and 6.1. 6.3 uses 6.1, NoPatchRuleByDiagonalizationPartII §5.2, NoPatchRuleByDiagonalization §§2.1, 3.2 and 3.4 and Mathlib. 6.4 uses 6.2, 6.3 and NoPatchRuleByDiagonalization §3.4.
 
 ## Layer 7: Pairwise lifting and permissions
 
@@ -771,7 +747,7 @@ Proved in OAI26lib at D/BoundCore.lean (BoundCore.G.mul, BoundCore.v_mul, BoundC
 
 Route: exponents add under products and multiply under powers; B(i) = 2^(i·T) and N = 2^(B(10⁶)). Route detail: in full.
 
-Remark. The formal library proves the budget inequalities of the files of the later parts V, IX and X, between natural numbers built from constants, +, ·, max, powers, truncated subtraction, integer division and T, B(i) with i a constant, and N, by a procedure that bounds the left side above and the right side below by the value of one grade each (then the exponents are constants) or, if that fails, by 2 to the power of such a value, and compares the two grades by 8.1. It may use inequalities supplied as hints, and it produces ordinary proof terms. It is a means of proof, not a statement (OAI26lib, D/Bound.lean).
+Remark. A budget inequality x < y of the later parts V, IX and X compares two natural numbers formed from constants, T, N and the B(i) with i a constant by +, ·, max, powers, truncated subtraction and integer division. It follows from 8.1 when there are grades g and g′, g preceding g′ below 10^5000, with x ≤ v(g) and v(g′) ≤ y, and also when there are such grades with x ≤ 2^(v(g)) and 2^(v(g′)) ≤ y. Grades of either kind are found by recursion on the two expressions, from the identities of this section, elementary bounds for each operation and inequalities already proved. The formal library proves those budget inequalities in this way, by a tactic (OAI26lib, D/Bound.lean); the tactic is a means of proof, and this roadmap states no target for it.
 
 **Checks.**
 
@@ -788,7 +764,6 @@ The toy scale with 12,768 ordered pairs and the two negative controls (8.1); the
 ## Downstream consumers
 
 - *The later parts of NoPatchRuleByDiagonalization*, planned as roadmaps of their own. NoPatchRuleByDiagonalizationPartV is to apply the rules of derivation, presentations and arithmetic (Layers 1–3), emissions with exactly k slots (4.1), the permissions and image tests of pairwise lifting (7.3, 7.4) and the order of monomials (8.1): through 7.3 the input of one fixed host permits exactly what a given small fast soup makes legal. NoPatchRuleByDiagonalizationPartIX is to apply 2.2, 3.3, 3.5, Layer 4, the slab theorem 6.4 and Layer 8, for the slab that computes the table of a fast host and for the graded arithmetic of the separator tests. NoPatchRuleByDiagonalizationPartX is to apply 1.8, 2.1, 2.2, 3.3, 3.4, 4.2, 4.5, 4.6, the slab theorem 6.4 for the slabs of phase B, 7.4 and 8.2.
-- *NoPatchRuleByDiagonalizationPartII*, the disc theory of port maps, which comes after this roadmap: it is to cite 6.5 for grids as panels and for the identities of the area form.
 - *The end goals* of the Summary, through the failure of the patch rule of NoPatchRuleByDiagonalization, whose named inputs the later parts are to prove.
 
 ## Scope and ownership
@@ -800,13 +775,14 @@ This roadmap owns:
 - arithmetic on two's-complement digits with its costs, the recognition of numerals and signed integers, and the orders of codes (Layer 3);
 - the calculus of emissions and the bounds of fast soups and of loads (Layer 4);
 - equation systems and their construction from derivations and from fast presentations (Layer 5);
-- grid realisations, their construction, their installation on the grid, the slab theorem, and grids as panels with the area identities they use (Layer 6). Grids as panels (6.5) belong with the disc theory of port maps of NoPatchRuleByDiagonalizationPartII; that part comes after this one, so they are stated here, and that part is to cite them;
+- grid realisations, their construction, their installation on the grid and the slab theorem (Layer 6);
 - pairwise agreement, pairwise lifting, permissions at short addresses, and the image tests and padding used with them (Layer 7);
 - grades, the order of monomials in a tower and at a scale, and grade arithmetic (Layer 8).
 
 Stated by other roadmaps and not restated here:
 
 - NoPatchRuleByDiagonalization §1.3: scales; §1.4: derivability, two's-complement digits as derivable functions, presentations and their fastness, easy maps, emissions, the word, bit, numeral, product and family presentations, their monotonicity in width, cost and inputs, the cost 0 of the inputs and constants, the zero emission and the word presentation fast at #I; §2.1: port maps, areas, disks along lists and panels with b terminals for every b; §3.1: soups; §3.2: local rules with integer weights and their smallness; §3.4: slabs, their size, width and value; §3.5: looms, which grid realisations are not; §4.1: the class (GA) of graded arithmetic, whose route NoPatchRuleByDiagonalizationPartIX, a later part, is to write on the arithmetic of Layer 3. `Suggested.lean` restates the definitions of §§1.3, 1.4, 2.1, 3.2 and 3.4 that its statements use (Conventions); they remain that roadmap's.
+- NoPatchRuleByDiagonalizationPartII §5.2: the rectangular grid G(n, m), its connectedness, its area identity along the up stubs of its first b top vertices and its panel with b terminals, proved there with the identities of the area form of its §1.1; 6.3 installs grid realisations on it.
 - ArithmeticTensorPricesPartII §8.1: fastness of soups.
 - BooleanCircuitsAndBitArithmetic §§1.3–1.5: composition, juxtaposition, derivations over a basis and their laws, used through 1.1; §3.1: the unique solution of gate equations; §3.5: the pairwise form of the gate equations, from which 7.2 follows; §4.2: two's complement on n + 2 bits; §5.1: the adder over B_r. Its §§3.3, 3.4, 5.3–5.5, 6.1, 6.3, 7.1, 7.2 and 7.3 (the clauses of the gate equations, cell-by-cell checking, comparison, equality, two's-complement arithmetic, schoolbook multiplication and its low bits, lookup and the fixed-width encodings) are comparisons only, stated in prose above; the gate counts there are over B₂, the costs here are those of the language.
 - Sorting on the cube is planned for NoPatchRuleByDiagonalizationPartV, a later part, and the stable sorting of records is BooleanCircuitsAndBitArithmetic Layer 9; this part has no sorting.
@@ -831,11 +807,15 @@ Stated by other roadmaps and not restated here:
 
 - §1.3: scales, with B(i) = 2^(iT), L = B(10⁶) and N = 2^L (Layer 8).
 - §1.4: derivability with width w and cost k, integer-valued functions read through their digits, presentations of finite sets, easy maps, fastness, emissions, the standard presentations, and the monotonicity and cost-0 facts listed under Scope (Layers 1–5).
-- §2.1: port maps on finite sets, connectedness, flows, area and the area identity along a list of darts, and panels with b terminals for every b, b = 0 included (6.3, 6.5).
+- §2.1: port maps on finite sets, connectedness, flows, area and the area identity along a list of darts, and panels with b terminals for every b, b = 0 included (6.3).
 - Its definitions of §§1.3, 1.4, 2.1, 3.2 and 3.4 are restated in `Suggested.lean`, as the Conventions say, with the same content.
 - §3.1: soups and their rows, charges and exponents (4.6).
 - §3.2: local rules with integer weights, and their smallness at a width, which bounds states and messages by 2^w and the weights by 1 (6.3, 6.4).
 - §3.4: slabs with b terminals, their size and width, and their value at x ∈ {0, 1}^b (6.3, 6.4).
+
+### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartII
+
+- §5.2: for n, m ∈ ℕ and b ≤ m + 1, the grid G(n, m) on the vertices (i, j), 0 ≤ i ≤ n and 0 ≤ j ≤ m, with the ports 0 up, 1 right, 2 down and 3 left and the stubs pointing out of the rectangle, carrying the terminal j at (0, j) for j < b, is connected, a disk along ((0, 0), 0), …, ((0, b − 1), 0), and a panel with b terminals in the sense of NoPatchRuleByDiagonalization §2.1 (6.3).
 
 ### From TauCetiRoadmap.ArithmeticTensorPricesPartII
 
@@ -852,4 +832,4 @@ Stated by other roadmaps and not restated here:
 
 ## References
 
-- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI (Lean 4 with Mathlib), commit 25d68c0, 2026. Machine-written, unrefereed, Apache-2.0. Files of lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal cited by declaration: DSL.lean, DSLLogic.lean, DSLArithmetic.lean, SoupFast.lean, SoupCalculus.lean, DSLRealize.lean, DSLGrid.lean, DiskBasic.lean, DSLLift.lean, BoundCore.lean, Bound.lean and Scale.lean.
+- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI (Lean 4 with Mathlib), commit 25d68c0, 2026. Machine-written, unrefereed, Apache-2.0. Files of lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal cited by declaration: DSL.lean, DSLLogic.lean, DSLArithmetic.lean, SoupFast.lean, SoupCalculus.lean, DSLRealize.lean, DSLGrid.lean, DSLLift.lean, BoundCore.lean, Bound.lean and Scale.lean.
