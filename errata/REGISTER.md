@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15824 mistakes recorded on the board: 8887 misprints, 4168 errors, 2246 gaps, 523 unparsed bullets.
+15827 mistakes recorded on the board: 8889 misprints, 4169 errors, 2246 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1164,6 +1164,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## AKKV25
 
 - **Error** at Definition 2.8(1), p. 7: the source says the mean square deviation of the count ratio tending to 0 is hyperuniformity; it should be the number variance divided by the volume; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, claude claude-opus-5-6).
+- **Error** at Definition 2.8(1), p. 7: the source says the mean square of N_R/Vol(B_R) − C tends to 0; it should be Vol(B_R) times that mean, so that the variance is o(Vol(B_R)); affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, claude claude-opus-5-6).
 - **Error** at Definition 2.8(1), printed p. 7: the source says normalised count variance tending to zero characterises hyperuniformity; it should be use the number-variance scaling appropriate to hyperuniformity; affects a stated result; Uniform density alone forces its printed normalised expression to vanish, as README §4.4 observes. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at d1a237f, 2026-12-21, codex gpt-6-astra).
 - **Error** at Definition 2.8(1), printed p. 7: the source says the displayed averaged squared normalized count error defines hyperuniformity; it should be use a number-variance normalization and appropriate averaging hypotheses; affects a stated result; As the roadmap correctly observes, uniform density alone makes the displayed expression tend to zero. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 93f65cd, 2026-12-21, codex gpt-6-astra).
 - **Error** at Definition 2.8(1), printed p. 7: the source says the averaged squared density error tending to 0 is equivalent to the spectral condition; it should be a number variance divided by the volume; affects a stated result. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 565e763, 2026-12-21, claude claude-opus-5-6).
@@ -10267,6 +10268,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## GT24
 
 - **Misprint** at §1.1, p. 2, continuous tilings: the source says the translates run over all of ℝᵈ and Λ tiles by Λ; it should be translates over Λ, and tiling by Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, claude claude-opus-5-6).
+- **Misprint** at §1.1, p. 2, the definition of a measurable tiling: the source says the translates λ + Σ run over λ in ℝᵈ; it should be λ in Λ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, claude claude-opus-5-6).
+- **Misprint** at §1.1, p. 2, the same paragraph: the source says Λ is a tiling set of ℝᵈ by Λ; it should be by Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, claude claude-opus-5-6).
 - **Misprint** at §1.1, printed p. 2: the source says the translates are indexed by all of ℝᵈ; it should be the specified translation set Λ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at §1.1, printed p. 2: the source says Λ is a tiling set by Λ; it should be a tiling set by the tile Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at §1.1, printed p. 2: the source says the translates are indexed by all of Euclidean space and calls Λ a tiling set by Λ; it should be indexed by Λ, and a tiling set by Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 565e763, 2026-12-21, claude claude-opus-5-6).
