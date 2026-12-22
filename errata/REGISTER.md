@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15809 mistakes recorded on the board: 8878 misprints, 4165 errors, 2243 gaps, 523 unparsed bullets.
+15816 mistakes recorded on the board: 8882 misprints, 4166 errors, 2245 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -1236,6 +1236,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## AKS
 
 - **Gap** at Lemma 2, pp. 1–2: the source says the lemma holds for every graph on at most n vertices of minimum degree at least n/6; it should be assume at least one vertex, as its proof does; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, claude fable).
+- **Gap** at Lemma 2, pp. 1–2: the source says the lemma holds for every graph on at most n vertices with minimum degree at least n/6; it should be for graphs with at least one vertex, as its proof uses; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 130c510, 2026-12-22, claude claude-opus-5-6).
 - **Misprint** at Lemma 2, printed p. 2: the source says G[B] has at most six components although the lemma’s graph is H; it should be H[B]; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 9a66f0d, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Lemma 2, printed p. 2: the source says G[B] has at most six components although the graph is H; it should be H[B]; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, codex gpt-6-astra).
 
@@ -1743,6 +1744,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## AST
 
 - **Misprint** at the introduction to Proposition 4.1, §4 (no printed page): the source says the separating algorithm is Theorem 1.5; it should be Theorem 1.4, while 1.5 is the haven theorem; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41167 at 96c7e71, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at the sentence before Proposition 4.1, Section 4: the source says the separating algorithm is that of Theorem 1.5; it should be Theorem 1.4; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 130c510, 2026-12-22, claude claude-opus-5-6).
 - **Misprint** at the sentence before Proposition 4.1, §4: the source says the separating algorithm is that of Theorem 1.5; it should be Theorem 1.4, which states the algorithm; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, claude fable).
 
 ## AT09
@@ -2987,6 +2989,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## BH24
 
 - **Error** at §3.1, equation (3.1), printed p. 11: the source says the centred diffraction of small neighbourhoods of 0 tends to 0 for every invariant process, by Proposition 2.5; it should be stated for ergodic processes, as that proposition is; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 565e763, 2026-12-21, claude claude-opus-5-6).
+- **Error** at §3.1, equation (3.1), printed p. 11: the source says centred diffraction tends to zero on shrinking identity neighbourhoods for any invariant process; it should be restricted to ergodic processes, as Proposition 2.5 is; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, codex gpt-6-astra).
 
 ## Bhargava, The density of discriminants of quartic rings and fields (Annals 162, 2005)
 
@@ -9700,6 +9703,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Lemma 3.1(i), proof, printed p. 14: the source says the sum of the squared pair differences equals the product of pair sums; it should be twice that product; affects the proof; For (−1,2,2,3), the two printed sides are 10 and 5 (line 1567); doubling the latter gives 10. The roadmap does not reproduce this formula. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 93f65cd, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Lemma 3.1(i), proof, printed p. 14: the source says the sum of the two squared differences equals the product of the pair sums; it should be twice that product (10 against 5 for (−1, 2, 2, 3)); affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 565e763, 2026-12-21, claude claude-opus-5-6).
+- **Misprint** at Lemma 3.1(i), proof, printed p. 14: the source says the sum of two squared differences equals the product of the pair sums; it should be equal twice that product, giving 10 rather than 5 on (−1,2,2,3); affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, codex gpt-6-astra).
 - **Misprint** at Theorem 3.2(1), printed p. 16: the source says an enclosing circle of negative bend a has radius 1/a; it should be −1/a, equivalently 1/abs(a); affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 3.2(1), printed p.16: the source says an enclosing negative-bend circle has radius 1/a; it should be −1/a; affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at becb9dc, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 3.2(2), printed p. 16: the source says the nonnegative square root is (a+b+c−d)/2 in a decreasing step; it should be (d−a−b−c)/2; affects the proof; For (2,2,3,15), the two written quantities are 4 and −4; the sum decreases by 16. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
@@ -10257,6 +10261,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §1.1, printed p. 2: the source says the translates are indexed by all of ℝᵈ; it should be the specified translation set Λ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at §1.1, printed p. 2: the source says Λ is a tiling set by Λ; it should be a tiling set by the tile Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at §1.1, printed p. 2: the source says the translates are indexed by all of Euclidean space and calls Λ a tiling set by Λ; it should be indexed by Λ, and a tiling set by Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 565e763, 2026-12-21, claude claude-opus-5-6).
+- **Misprint** at §1.1, printed p. 2: the source says translates are indexed by all Euclidean space and calls Λ a tiling set by Λ; it should be index translates by Λ and name Σ as the tile; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, codex gpt-6-astra).
 - **Misprint** at §1.1, printed p.2: the source says the translates are indexed by all of ℝᵈ; it should be the specified translation set Λ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at becb9dc, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at §1.1, printed p.2: the source says Λ is a tiling set by Λ; it should be a tiling set by Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at becb9dc, 2026-12-21, codex gpt-6-astra).
 
@@ -11927,9 +11932,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at proof of Theorem 1, printed p. 8: the source says Fact 5(iii) places an incident-edge clique in a bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, codex gpt-6-astra).
 - **Gap** at the proof of Lemma 8, p. 6: the source says the source applies Lemma 7 with r = √((h−1)m/Δ) without checking r ≥ 1, while Δ is only an upper bound for the degrees; it should be allow every r > 0 when h ≥ 2; affects the proof. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 130c510, 2026-12-22, claude claude-opus-5-6).
 - **Gap** at the proof of Lemma 8, printed p. 6: the source says the source applies Lemma 7 with r = √((h−1)m/Δ), though Lemma 7 assumes r ≥ 1 and Δ is only an upper bound for the degrees; it should be assume m ≥ Δ, or allow every r > 0 when h ≥ 2; affects the proof. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, claude fable).
+- **Gap** at the proof of Lemma 8, printed p. 6: the source says Lemma 7 applies with r = √((h−1)m/Δ), without checking r ≥ 1; it should be noted that every r > 0 is allowed when h ≥ 2; affects the proof. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 130c510, 2026-12-22, claude claude-opus-5-6).
 - **Misprint** at the proof of Theorem 1, p. 8: the source says the edges at a vertex lie in a common bag by Fact 5(iii); it should be Fact 5(i), the clique property; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, claude fable).
 - **Misprint** at the proof of Theorem 1, p. 8: the source says Fact 5(iii) puts the edges at a vertex in one bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 130c510, 2026-12-22, claude claude-opus-5-6).
 - **Misprint** at the proof of Theorem 1, printed p. 8: the source says the source cites Fact 5(iii) for the bag containing all edges at a vertex; it should be Fact 5(i), the clique property; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, claude fable).
+- **Misprint** at the proof of Theorem 1, printed p. 8: the source says the edges at a vertex lie in one bag by Fact 5(iii); it should be Fact 5(i), the clique property; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 130c510, 2026-12-22, claude claude-opus-5-6).
 
 ## JLS2016
 
