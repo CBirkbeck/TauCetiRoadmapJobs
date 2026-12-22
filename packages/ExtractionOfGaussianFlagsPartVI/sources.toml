@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ExtractionOfGaussianFlagsPartVI"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 13.5 (p. 350); §13.2 (pp. 352–382) with §13.2.2 (p. 354), §13.2.6 (p. 365), Definition 13.14 (p. 367), §13.2.7 (p. 371), §13.2.8 (p. 375), §13.2.9 (p. 379)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T18:02:42Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["Scope", "3", "4", "5", "6", "7", "8", "9", "10", "12", "13", "14", "17"]
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 350, 365, 367, 371, 379 and 382 checked). Cited by printed number and page, never by build/main.tex line. Comparison only (the Manuscript and Differences lines)."
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/XTR: Play/{Dials, Page, Fits} (§1); Play/{Seat, Round, Target} (§2); Launch/{Keys, Stock, Skew, Silent} (§3); Launch/{Rack, Bounce, Anchor} (§4); Launch/{Rocking, Step, Wind, Track} (§5); Play/{Atom, Deck, Gain, Numbers, Act, Line, Linear, Melt} (§6); Play/{First, Melt, Cast}, Launch/{Pack, Rehearse, Keys} (§7); Play/Output, Launch/{Spool, Project} (§8); Play/{Tap, Find, Band} (§9); Play/{Move, Pay, Dance, Build, Screen, Tower} (§10); Play/{Late, Watch, Connect, Accent} (§11); Play/{Span, Predict} (§12); Play/{Local, Curves, Walk, Step} (§13); Play/{CLT, Field, Accent, Connect} (§14); Play/Output (§15); Play/{Run, Cast} and Second (§16); Main (§17); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Main.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Main.lean"
+fetched_at = "2026-12-22T17:55:53Z"
+sha256 = "3abaa7f45e8d178090e51bb2aa03a42bfbb339c5d645b2b4119fba6e6aa930ab"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
+version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed; consulted as text, nothing built. Keyed by EllipticRank/XTR/Main.lean; the other 55 files of the locator (Play/*, Launch/*, Second.lean) were read at the same commit. Cite by file and declaration name, never by line. Headlines: Main.lean solver (§17), Second.lean Fields.output (§16(c)), Play/Cast.lean finale (§16(b)), Play/Run.lean Deck.play (§16(a))."
