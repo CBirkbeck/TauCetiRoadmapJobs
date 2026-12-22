@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RestrictionToSynchronizedIntervalsPartVI"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 16.13 'Slicing' (p. 443) and its proof in §16.4 'Intersection lengths on invariant subquotients' (from p. 451): §16.4.2 'Induced maps and bundles' (pp. 451–452; twists and their inverses, p. 452), §16.4.3 'Restricting the local diagrams to invariant subobjects' (pp. 452–453; lifting basis matrices and local vertical matrices, p. 453), §16.4.4 'Lengths of products and common quotients' (p. 453), §16.4.5 'Passing from invariant subobjects to their quotient' (p. 455); §17.3.2 'A criterion for matrix invariance' with Theorem 17.15 'Matrix invariance, Dense' (p. 467) and, in its proof, the replacement of one variable by interpolation at q + 1 points (pp. 468–469); §18 'Simultaneous degree bounds by minimax' (from p. 476)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T19:12:47Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 443, 451, 452, 453, 455, 467, 469, 476). Cited by printed number and page, never by build/main.tex line. M2; comparisons only (§18), never an input of a route."
+cited_for = ["18"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "§3.7 'Uniform degree bounds on a common interval' (from p. 86); Theorem 3.80 'Final restriction theorem' (p. 102) and its proof in §3.7.5 'Interpolation on arbitrary intervals' (from p. 103)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T19:14:09Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads read on pp. 86, 102, 103). M1; named in the comparison of §18 only."
+cited_for = ["18"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/Rebase/{Toll, Shadow, Wind, SplitKit, Global, Count, Arbor, TreeZero, Worlds, Approx, Sky, Spread, Joint, Layer, Slope, Glaze, Ratio, CropGap}.lean and lean/OAI/NumberTheory/RankCircuits/{SQ/Units, Rectangle/Fly, HX/BarSaturation}.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Rebase/Global.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Rebase/Global.lean"
+fetched_at = "2026-12-22T19:14:09Z"
+sha256 = "d14c5f2ec8813d76c8522864e2d099f4710b0018f555eb46c5243df60286d166"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/Rebase/Global.lean; the 20 other restated files were read at the same commit through the sources service. Consulted as text, nothing built; cited by file path and declaration name."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
