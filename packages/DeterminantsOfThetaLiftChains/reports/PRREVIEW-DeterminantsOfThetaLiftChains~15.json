@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DeterminantsOfThetaLiftChains~15",
+  "head": "47e955e1c6764d27561d13674f819383b6ed758e",
+  "pr": 7725,
+  "folder": "ShortGRH/DeterminantsOfThetaLiftChains",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 179 changed lines since 549efe6. Checked: 3.6, 3.7, 3.8 (the seeded sample where it falls in the change) and the affected 3.9 against the files of [CommunityProof] at bc0e48a (18 declaration names, three statements read in full); the counts of planes, ranks and signs of 3.8 (b) recomputed; 8 supplier citations resolved at this head; the README at the merge base compared with the head (one statement, 3.6 (a), removed: R01, P1); fingerprint record (3 units, all strengthened, right); the pull request's text; automatic checks all passed (dependency check 0 problems, section check 0 findings, no new supplier gap); Suggested.lean elaborates, declares nothing.",
+  "text": "ec5f35b7d026308b",
+  "supplier_gaps": "add"
+ }
+}
