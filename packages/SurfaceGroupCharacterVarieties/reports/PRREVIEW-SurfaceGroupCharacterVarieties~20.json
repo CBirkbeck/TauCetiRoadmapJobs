@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SurfaceGroupCharacterVarieties~20",
+  "head": "8a065dbe94954e92a816926ed96dcb3d25abc79b",
+  "pr": 4629,
+  "folder": "SurfaceGroupCharacterVarieties",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 29 changed lines since 279a23c: the previous small correction (two inherited supplier gaps) is repaired by citing ReductiveGroups §3.6, read at this head and found to state what §6.3 and Layer 6's Example use; ArithmeticGaloisRepresentations §1.17 and ReductiveGroups §§5.1, 3A.5c resolved; adversarial rows computed for §6.3, the cited §3.6, the Γ = ℤ Example and the Borel–Tits remark; BateMartinRohrle2005 locators of §§6.3–6.4 reread; automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 32 sorry warnings only; fingerprint kinds not verifiable (worker's report unavailable).",
+  "text": "b875376a896adb60",
+  "supplier_gaps": "add"
+ }
+}
