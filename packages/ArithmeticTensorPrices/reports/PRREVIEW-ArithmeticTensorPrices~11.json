@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~11",
+  "head": "da1e5c202ec7e9dff948ba847ecd35a04a0be8f3",
+  "pr": 7833,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 39 changed lines since 8ad636a. Checked the added 11.4 and its declaration AdelicHeightInequality: README against Lean, both implications to the predicates of 11.1 (the obstruction implication also proved in a Lean probe against the file), both Checks recomputed, degenerate cases and a non-vacuity instance; OAI26lib HeckeWeil/T/Exact/Anchor.lean (height field) read at openai/math 25d68c0; ATG and ACT scanned for shared wording (none); overlaps with ArithmeticTensorPricesPartII, ArithmeticTensorProductFormulaPartIII, PlanarPricesInPositiveCharacteristic and ArithmeticTensorProductFormula. Dependency check: one upward edge to SpectralPointsOfPlacedTensors on untouched lines that main already has (R01, no text change asked). Section check: 0 findings. Elaboration: sorry warnings only. The seeded sample lies in untouched, unaffected text and was not re-checked. Previous review's R01 not repaired; its other remarks concern 8.6-8.7 of another pull request and do not apply.",
+  "text": "1aacfa0a3abf8f7a",
+  "supplier_gaps": "add"
+ }
+}
