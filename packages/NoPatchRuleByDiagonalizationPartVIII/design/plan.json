@@ -216,7 +216,8 @@
       "roadmap:NoPatchRuleByDiagonalizationPartVII §4.1",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §4.2",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §8.1",
-      "roadmap:NoPatchRuleByDiagonalizationPartVII §8.2"
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §8.2",
+      "mathlib:Nat.card"
      ],
      "api": [],
      "tests": [
@@ -593,7 +594,7 @@
       {
        "name": "smallest",
        "kind": "computation",
-       "statement": "(a, K, M) = (2, 1, 0): ρ = 24, q = 16, β = 1536, γ = 3072, F = 2000, C = 28004, λ = 688275456, η = 4228764401664"
+       "statement": "(a, K, M) = (2, 1, 0), the least parameters with a = 2^(p+1), the case of the plan: ρ = 24, q = 16, β = 1536, γ = 3072, F = 2000, C = 28004, λ = 688275456, η = 4228764401664; the least that 5.1 allows, (1, 1, 0), have q = 8, β = 384, γ = 768"
       }
      ]
     },
@@ -1038,16 +1039,20 @@
       "target:1.2",
       "target:1.4",
       "target:1.5",
+      "target:5.3",
       "target:6.1",
       "target:6.4",
       "target:7.5",
       "target:8.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
       "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §7.1",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §11.2",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §11.3",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §11.4",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §13.1",
-      "roadmap:NoPatchRuleByDiagonalizationPartVII §13.2"
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §13.2",
+      "mathlib:Fintype.prod_sigma"
      ],
      "api": [],
      "tests": []
@@ -1056,7 +1061,7 @@
      "id": "9.2",
      "kind": "theorem",
      "name": "Step.bounds",
-     "statement": "For u in the fibre of c with Γ⁺ accepting (j, bill(u)): (i) given (OL), Γ accepts (j, bill(c)) and volume_q(c) ≤ N; (ii) given (OL), (SR), if 4aK·Σ b_i ≤ N then a·volume_q(u) ≤ N and ex_Γ⁺(j, bill(u)) ≥ −depth(w, N).",
+     "statement": "For u in the fibre of c with Γ⁺ accepting (j, bill(u)): (i) given (OL), Γ accepts (j, bill(c)) and volume_q(c) ≤ N; (ii) given (OL), (SR), if 4aK·Σ b_i ≤ N then a·volume_q(u) ≤ N and ex_Γ⁺(j, bill(u)) ≥ −depth(w, N). Neither 9.2 nor 9.3 uses that Γ is sound, and 9.2(i) does not use w ≥ 1.",
      "hypotheses": [
       "(OL)",
       "(ii): (SR), 4aK·Σ b_i ≤ N"
@@ -1066,12 +1071,16 @@
       "where": "D/GrammarStep.lean (Step.accept_next, Step.bound_next, Step.descend, Step.bounds)"
      },
      "prerequisites": [
+      "target:1.4",
       "target:1.5",
+      "target:5.1",
+      "target:5.3",
       "target:5.4",
       "target:6.1",
       "target:6.4",
       "target:8.2",
       "target:9.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
       "roadmap:NoPatchRuleByDiagonalization §4.1",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §11.1",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §11.2",
@@ -1100,6 +1109,8 @@
      "prerequisites": [
       "target:1.4",
       "target:1.5",
+      "target:5.1",
+      "target:5.3",
       "target:9.2",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §4.1"
      ],
@@ -1128,10 +1139,13 @@
       "where": "D/GrammarStep.lean (Step.near), D/GrammarProject.lean (Grammar.sum_pi_fiber, CostGate.coeff, Deck.bundle_eq)"
      },
      "prerequisites": [
+      "target:1.4",
       "target:1.5",
+      "target:5.3",
       "target:9.1",
       "target:9.2",
       "roadmap:NoPatchRuleByDiagonalization §1.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §4.3",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §13.1"
      ],
@@ -1404,7 +1418,7 @@
       {
        "name": "threshold",
        "kind": "computation",
-       "statement": "with PlanarPricesInPositiveCharacteristic §2.2(e) at shrink 24 (p = 0), K = 1025^786432·193, log K = 7865435.0416: (5) fails at every scale with T ≤ K"
+       "statement": "with the separator schemes of NoPatchRuleByDiagonalizationPartIII §7.4 (constant recorded by PlanarPricesInPositiveCharacteristic §2.2(e)) at shrink 24 (p = 0), K = 1025^786432·193, log K = 7865435.0416: (5) fails at every scale with T ≤ K"
       }
      ]
     }
@@ -1524,6 +1538,7 @@
     "§4.3",
     "§5.1",
     "§5.2",
+    "§7.1",
     "§8.1",
     "§8.2",
     "§9.1",
@@ -1539,7 +1554,7 @@
     "§13.1",
     "§13.2"
    ],
-   "what": "the tools (G1)–(G10) of the filed text and its §5(a)–(b): masses, projections, the unique-lift criterion, refinements, four-port recoding, trimming, full kits over decks, aggregate weights and the regrouped bundle value, transfer and socket counts, terminal observations and #m ≤ mass_q(m), counts of families of multisets, cut decks, descriptors and their bounds, exhibits with their identities, port bound and factorised weight, alternatives, catalogs, the expanded deck, the bijection of choices and its accounting. A submitted design, not yet in the merge order: this roadmap goes after it."
+   "what": "the tools (G1)–(G10) of the filed text and its §5(a)–(b): masses, projections, the unique-lift criterion, refinements, four-port recoding, trimming, full kits over decks, aggregate weights and the regrouped bundle value, transfer and socket counts, boundaries of a width, terminal observations and #m ≤ mass_q(m), counts of families of multisets, cut decks, descriptors and their bounds, exhibits with their identities, port bound and factorised weight, alternatives, catalogs, the expanded deck, the bijection of choices and its accounting. A submitted design, not yet in the merge order: this roadmap goes after it."
   },
   {
    "roadmap": "NoPatchRuleByDiagonalizationPartII",
@@ -1547,6 +1562,15 @@
     "§3.3"
    ],
    "what": "windows with ports, substitution in panels and glued maps (6.3); §§3.2(b) and 4.3 (routes of (OL), (SR)) named in a comparison only"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIII",
+   "sections": [
+    "§2.4",
+    "§3.4",
+    "§7.4"
+   ],
+   "what": "the routes of (NS), (PC) and (CS), named in the comparison of 13.1 only; §7.4, the separator schemes with K = 1025^(32768a)·(8a+1) at shrink a, read at shrink 12a in the Check of 12.1; no statement rests on them"
   },
   {
    "roadmap": "PlanarPricesInPositiveCharacteristic",

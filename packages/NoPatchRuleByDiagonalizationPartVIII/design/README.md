@@ -20,11 +20,11 @@ Below, Layer 0 holds environment sockets; Layers 1–3 the invariants of kits an
 - **Maps and certificates.** Port maps, their darts, partners, stubs and connectedness are those of the opening of NoPatchRuleByDiagonalization Layer 2; panels with b terminals are those of its §2.1, and cuts of shrink a and block size K for given names those of its §2.3. Environments of labellings and tests on environments are those of PlanarPricesInPositiveCharacteristic §2.2. A *panel certificate for (M, b)*, b ≥ 1, is an alphabet of at most (M + b + 2)^1000 letters with a test on environments of pairs (terminal mark or none, letter) and a name in {0, …, M − 1} for every letter, with the three clauses of PlanarPricesInPositiveCharacteristic §2.2(d): on a panel with b terminals and at most M vertices exactly one labelling passes; on a map with terminal marks in which exactly one vertex carries the terminal 0, a passing labelling exists only if the map is a panel with at most M vertices, and then its names are distinct; no labelling passes on a nonempty map in which no vertex carries the terminal 0. A *separator scheme for (M, a, K)* is an alphabet with a test on environments of pairs (name in {0, …, M − 1}, letter) and a key in {0, …, M − 1} for every letter, such that on every finite map with distinct names exactly one labelling passes and the keys of every passing labelling form a cut of shrink a and block size K for the names (PlanarPricesInPositiveCharacteristic §2.2(e)).
 - **Classes.** (PC), (OL), (SR) and (CS) are the named statements of NoPatchRuleByDiagonalization §4.1, which are PlanarPricesInPositiveCharacteristic §2.2(d), (a), (b) and (e): panel certificates for all M and b ≥ 1; open lifts; sparse minors; for every shrink a some K ≥ 1 and σ with a separator scheme for (M, a, K) of at most (M + 2)^σ letters for every M. A statement "given (X)" takes the class as a hypothesis. The input (I2_φ) of NoPatchRuleByDiagonalization §4.3 is proved in 13.1.
 - **Kits and decks.** Local rules, smallness at a width and partition functions are those of NoPatchRuleByDiagonalization §3.2; sockets, realisation, kits with heat on b ≥ 1 terminals over a set Δ of coordinates, decks and full kits those of its §3.3; configurations at x ∈ {0, 1}^b, costs, weights, cost gates (slopes g, limits l, a coordinate τ), acceptance, the exponent ex_Γ(j, c) = j + c(τ), the coefficient κ_Γ(j, c) (ω_φ(ex_Γ(j, c)) when Γ accepts (j, c), and 0 otherwise), bundle values BV_Γ, slabs within size n′ and width w, compressions and the compression property CP_φ those of its §3.4. The patch rule PR_φ is that of its §3.2.
-- **The calculus of records.** Masses, terminal records, projections, refinements, the four-port recoding, trimming, the aggregate weight of a structural configuration of a deck, cut decks, descriptors with their windows, ports, sizes and values, exhibits and their boundaries, alternatives, catalogs, the expanded deck and the bijection of choices are those of NoPatchRuleByDiagonalizationPartVII §§1.1, 2.1–2.4, 3.1–3.3, 4.1–4.3, 7.1, 8.1, 8.2, 9.1–9.3, 11.1–11.4, 12.1–12.3, 13.1 and 13.2. The names here and there: mass_q(m) is μ_q(m) there; terms(m) is the number of terminal records of m; weight(c), for a structural configuration c of a deck, is its aggregate weight w_L(c); k(d) is the number of ports k_d of a descriptor d; the *output* of a catalog is its expanded deck; back(u) is u↓; expand(j) is the expansion of a choice j; boundary data at width l are the boundaries of width l. Windows with ports and substitution are those of NoPatchRuleByDiagonalizationPartII §3.3.
+- **The calculus of records.** Masses, terminal records, projections, refinements, the four-port recoding, trimming, the aggregate weight of a structural configuration of a deck, cut decks, descriptors with their windows, ports, sizes and values, exhibits and their boundaries, alternatives, catalogs, the expanded deck and the bijection of choices are those of NoPatchRuleByDiagonalizationPartVII §§1.1, 2.1, 2.2, 2.4, 3.1–3.3, 4.1–4.3, 7.1, 8.1, 8.2, 9.1–9.3, 11.1–11.4, 12.1–12.3, 13.1 and 13.2. The names here and there: mass_q(m) is μ_q(m) there; terms(m) is the number of terminal records of m; weight(c), for a structural configuration c of a deck, is its aggregate weight w_L(c); k(d) is the number of ports k_d of a descriptor d; the *output* of a catalog is its expanded deck; back(u) is u↓; expand(j) is the expansion of a choice j; boundary data at width l are the boundaries of width l. Windows with ports and substitution are those of NoPatchRuleByDiagonalizationPartII §3.3.
 - **Notation.** #X is the number of elements of X; [P] is 1 if P holds and 0 otherwise; r ∸ s is truncated subtraction; logarithms are to base 2. In Layers 1–3 the numbers K, w, Z, A, σ and the rate ρ are arbitrary natural numbers; from Layer 5 on, parameters (a, K, M) are fixed (5.1) with ρ = 12a and q = 4a(K + 1); from Layer 10 on, a scale is fixed and N, B(i) and D are those of the scale.
 - **Numbering.** Layer N holds what the later parts of this roadmap cite as §N, and its section N.m the clause cited as §N(x), x being the m-th letter: §2(b)(i) is 2.2(i), §6(b) is 6.2, §9(d) is 9.4. Section 2.3 has no letter, and Layers 12 and 13 have no letters (§12 is 12.1, §13 is 13.1). Layer 0 and 13.2 are added to the cited sections.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, and D is its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. It is machine-written and unrefereed, read as text and cited by file and declaration; a Locator line names the declarations that prove the statement of its section there, one declaration for both readings. "Route detail: in full" says that the route written in the section is complete from Mathlib, the cited roadmaps and earlier sections.
-- **Formal statements.** The companion Lean file will state, against the pinned Mathlib and in the namespace of this roadmap, the headline theorems 0.1, 4.2, 4.3, 4.4, 5.4, 8.2, 12.1, 13.1 and 13.2. A roadmap file imports no other, so readings, nearness, scales, port maps, environments, panels, open lifts, limited and sparse maps, cuts, panel certificates, separator schemes, local rules, partition functions, pieces, the patch rule, sockets, kits, gates, bundle values, slabs, compressions, the clipping predicate, the parameters, the extended gate, tariffs and the plan are restated there as simple definitions; no datum is left as `sorry`.
+- **Formal statements.** The companion Lean file will state, against the pinned Mathlib and in the namespace of this roadmap, the headline theorems of the Summary that simple definitions reach: the compression input 13.1, with its form 13.2 for every t, and clipping 4.4, with its dyadic form 4.3 for real factors. Beside them it states 12.1, the threshold of the plan that 13.1 consumes, and 0.1, the step on sockets that the reset and NoPatchRuleByDiagonalizationPartIX use. The reset (2.3) and one round (9.3, 9.4) are not stated there: their statements need cut decks with their full kits and readiness (NoPatchRuleByDiagonalizationPartVII §§4.1 and 9.1), refinements (its §3.1) and correct catalogs with their outputs (its §§12.1–12.3), heavy definitions of the calculus of records that are neither in Mathlib nor in Tau Ceti at the pins. The integer-arithmetic lemmas 4.2, 5.4 and 8.2 (the clipping lemma, the tariff lemma and the joint shrink) are README targets only. A roadmap file imports no other, so readings, nearness, scales, port maps, environments, panels, open lifts, limited and sparse maps, cuts, panel certificates, separator schemes, local rules, partition functions, pieces, the patch rule, sockets, kits, gates, bundle values, slabs, compressions, the clipping predicate, the parameters and the plan are restated there as simple definitions; no datum is left as `sorry`.
 
 ## Layer 0: Environment sockets
 
@@ -40,7 +40,7 @@ This statement belongs with the realisation of sockets of NoPatchRuleByDiagonali
 
 Locator: OAI26lib, D/GrammarSocket.lean (Env.sock, Map.match_env, Map.match_env_of).
 
-*Needs:* NoPatchRuleByDiagonalization 3.3; PlanarPricesInPositiveCharacteristic §2.2.
+*Needs:* NoPatchRuleByDiagonalization §3.3; PlanarPricesInPositiveCharacteristic §2.2.
 
 Route: write c_v for the centre of E_v, and let (v′, i′) be the partner of (v, i). The socket at (v′, i′) is the reverse of ((c_v, i), (λ, p)), the pair E_v records at i, exactly when E_v records (c_(v′), i′) at i and E_(v′) records (c_v, i) at i′. Over all darts the first condition says that every E_v records at every port the centre and port of the partner, which is the claim; the second is the first read at the partner, whose partner is (v, i). At a stub both say that E_v records (c_v, i) at i. The last claim is the converse for the environments of ℓ, whose centres are the values of ℓ.
 
@@ -57,7 +57,7 @@ The one-vertex map with two paired ports and its four sockets; keys that forget 
 
 ### Dependencies
 
-0.1 uses NoPatchRuleByDiagonalization 3.3 and PlanarPricesInPositiveCharacteristic §2.2.
+0.1 uses NoPatchRuleByDiagonalization §3.3 and PlanarPricesInPositiveCharacteristic §2.2.
 
 ## Layer 1: Invariants and accounting
 
@@ -74,7 +74,7 @@ API:
 
 Locator: OAI26lib, D/GrammarReset.lean (Well).
 
-*Needs:* NoPatchRuleByDiagonalization 3.3; NoPatchRuleByDiagonalization 3.4.
+*Needs:* NoPatchRuleByDiagonalization §3.3; NoPatchRuleByDiagonalization §3.4.
 
 Route detail: a definition; the monotonicity is read off it.
 
@@ -92,7 +92,7 @@ API:
 
 Locator: OAI26lib, D/GrammarReset.lean (Ready).
 
-*Needs:* NoPatchRuleByDiagonalization 3.2; NoPatchRuleByDiagonalizationPartVII 9.1.
+*Needs:* NoPatchRuleByDiagonalization §3.2; NoPatchRuleByDiagonalizationPartVII 9.1.
 
 Route detail: a definition.
 
@@ -129,7 +129,7 @@ API:
 
 Locator: OAI26lib, D/GrammarReset.lean (volume, bill, Budgeted).
 
-*Needs:* NoPatchRuleByDiagonalization 3.4; NoPatchRuleByDiagonalizationPartVII 1.1.
+*Needs:* NoPatchRuleByDiagonalization §3.4; NoPatchRuleByDiagonalizationPartVII 1.1.
 
 Route detail: a definition.
 
@@ -151,7 +151,7 @@ Prove, for tuples as in 1.4:
 
 Locator: OAI26lib, D/GrammarReset.lean (Well.card, size_le_volume, volume_proj, bill_proj, Budgeted.of_proj, Budgeted.on_deck, card_le_terms, Ready.count, Well.tiny_trim) and D/GrammarSpec.lean (Grammar.Tiny).
 
-*Needs:* 1.1, 1.2, 1.4; NoPatchRuleByDiagonalization 3.3; NoPatchRuleByDiagonalization 3.4; NoPatchRuleByDiagonalizationPartVII 2.1; NoPatchRuleByDiagonalizationPartVII 2.2; NoPatchRuleByDiagonalizationPartVII 3.3; NoPatchRuleByDiagonalizationPartVII 4.1; NoPatchRuleByDiagonalizationPartVII 4.2; NoPatchRuleByDiagonalizationPartVII 8.1; NoPatchRuleByDiagonalizationPartVII 8.2.
+*Needs:* 1.1, 1.2, 1.4; NoPatchRuleByDiagonalization §3.3; NoPatchRuleByDiagonalization §3.4; NoPatchRuleByDiagonalizationPartVII 2.1; NoPatchRuleByDiagonalizationPartVII 2.2; NoPatchRuleByDiagonalizationPartVII 3.3; NoPatchRuleByDiagonalizationPartVII 4.1; NoPatchRuleByDiagonalizationPartVII 4.2; NoPatchRuleByDiagonalizationPartVII 8.1; NoPatchRuleByDiagonalizationPartVII 8.2; Mathlib `Nat.card`.
 
 Route: (i) every record has heat at most K, so the record clause at h = K counts them all. (ii) #m ≤ mass_q(m) for q ≥ 1 (NoPatchRuleByDiagonalizationPartVII §8.1(d)), summed over i. (iii) A projection keeps masses and costs record by record (NoPatchRuleByDiagonalizationPartVII §2.2(b)) and sends configurations at x to configurations at x; an accepted tuple of the U_i gives an accepted tuple of the U′_i with the same volume and exponent. (iv) A nonzero aggregate weight gives, for each i, a configuration u_i of the full kit over c_i (NoPatchRuleByDiagonalizationPartVII §4.2(a)); forgetting the state is a projection (§4.1(a) there), so (u_i) has the volume and the bill of c by (iii), and the budget applies to it. (v) #records + 2 ≤ (#records + 2)^K ≤ 2^w as K ≥ 1, so each deck has at most 2^w − 2 records. A tuple is determined by its family of multisets of records, of total size at most its volume, so at most N by (ii); #I ≤ Σ_i b_i ≤ N as b_i ≥ 1; NoPatchRuleByDiagonalizationPartVII §8.2(iii) with m = 2^w − 2 gives at most (2^w)^(N + #I) ≤ 2^(2wN). (vi) By (i) there are at most 2^((K+1)w) ≤ 2^(W′) records; the trimmed kit has at most 8·#records ≤ 2^((K+1)w + 3) keys (NoPatchRuleByDiagonalizationPartVII §3.3); the charges are those of U.
 
@@ -168,7 +168,7 @@ The record clause with heats 0, 1, 1, 1; a ready deck with cap 0; overhead(1, 0,
 
 ### Dependencies
 
-1.1 uses NoPatchRuleByDiagonalization 3.3 and NoPatchRuleByDiagonalization 3.4. 1.2 uses NoPatchRuleByDiagonalization 3.2 and NoPatchRuleByDiagonalizationPartVII 9.1. 1.3 uses only the libraries. 1.4 uses NoPatchRuleByDiagonalization 3.4 and NoPatchRuleByDiagonalizationPartVII 1.1. 1.5 uses 1.1, 1.2, 1.4, NoPatchRuleByDiagonalization 3.3, NoPatchRuleByDiagonalization 3.4, NoPatchRuleByDiagonalizationPartVII 2.1, NoPatchRuleByDiagonalizationPartVII 2.2, NoPatchRuleByDiagonalizationPartVII 3.3, NoPatchRuleByDiagonalizationPartVII 4.1, NoPatchRuleByDiagonalizationPartVII 4.2, NoPatchRuleByDiagonalizationPartVII 8.1 and NoPatchRuleByDiagonalizationPartVII 8.2.
+1.1 uses NoPatchRuleByDiagonalization §3.3 and NoPatchRuleByDiagonalization §3.4. 1.2 uses NoPatchRuleByDiagonalization §3.2 and NoPatchRuleByDiagonalizationPartVII 9.1. 1.3 uses only the libraries. 1.4 uses NoPatchRuleByDiagonalization §3.4 and NoPatchRuleByDiagonalizationPartVII 1.1. 1.5 uses 1.1, 1.2, 1.4, NoPatchRuleByDiagonalization §3.3, NoPatchRuleByDiagonalization §3.4, NoPatchRuleByDiagonalizationPartVII 2.1, NoPatchRuleByDiagonalizationPartVII 2.2, NoPatchRuleByDiagonalizationPartVII 3.3, NoPatchRuleByDiagonalizationPartVII 4.1, NoPatchRuleByDiagonalizationPartVII 4.2, NoPatchRuleByDiagonalizationPartVII 8.1, NoPatchRuleByDiagonalizationPartVII 8.2 and Mathlib.
 
 ## Layer 2: The reset
 
@@ -192,7 +192,7 @@ API:
 
 Locator: OAI26lib, D/GrammarReset.lean (Reset, Reset.profile, Reset.Label, Reset.test, Reset.Tile, Reset.rule, Reset.deck, reset) and D/GrammarSocket.lean (Env.sock).
 
-*Needs:* 0.1, 1.1, 1.5; NoPatchRuleByDiagonalization 3.2; NoPatchRuleByDiagonalization 3.3; NoPatchRuleByDiagonalization 4.1; NoPatchRuleByDiagonalizationPartVII 3.2; NoPatchRuleByDiagonalizationPartVII 9.1; PlanarPricesInPositiveCharacteristic §2.2.
+*Needs:* 0.1, 1.1, 1.5; NoPatchRuleByDiagonalization §3.2; NoPatchRuleByDiagonalization §3.3; NoPatchRuleByDiagonalization §4.1; NoPatchRuleByDiagonalizationPartVII 3.2; NoPatchRuleByDiagonalizationPartVII 9.1; PlanarPricesInPositiveCharacteristic §2.2.
 
 Route: the recoding of NoPatchRuleByDiagonalizationPartVII §3.2(c) gives numbers below 16·#records, and below 8·#{records of heat 0} at the records of heat 0. By 1.5(i), 16·#records ≤ 2^((K+1)w + 4) ≤ 2^((K+1)·2w), as (K + 1)w ≥ 4; by 1.1 at h = 0, 8·#{records of heat 0} ≤ 2^(w+3) ≤ 2^(2w), as w ≥ 3.
 
@@ -210,7 +210,7 @@ Prove, in the setting of the layer:
 
 Locator: OAI26lib, D/GrammarReset.lean (Reset.realize, Reset.pass, Reset.sound, Reset.unique_lift, Reset.deck, Reset.proj, Reset.refines, Reset.deck_heat, Reset.states, Reset.footprint, Reset.ready).
 
-*Needs:* 0.1, 1.1, 1.3, 1.5, 2.1; NoPatchRuleByDiagonalization 2.1; NoPatchRuleByDiagonalization 2.3; NoPatchRuleByDiagonalization 3.3; NoPatchRuleByDiagonalizationPartVII 1.1; NoPatchRuleByDiagonalizationPartVII 2.1; NoPatchRuleByDiagonalizationPartVII 2.4; NoPatchRuleByDiagonalizationPartVII 3.1; NoPatchRuleByDiagonalizationPartVII 3.2; NoPatchRuleByDiagonalizationPartVII 9.1; PlanarPricesInPositiveCharacteristic §2.2.
+*Needs:* 0.1, 1.1, 1.3, 1.5, 2.1; NoPatchRuleByDiagonalization §2.1; NoPatchRuleByDiagonalization §2.3; NoPatchRuleByDiagonalization §3.3; NoPatchRuleByDiagonalizationPartVII 1.1; NoPatchRuleByDiagonalizationPartVII 2.1; NoPatchRuleByDiagonalizationPartVII 2.4; NoPatchRuleByDiagonalizationPartVII 3.1; NoPatchRuleByDiagonalizationPartVII 3.2; NoPatchRuleByDiagonalizationPartVII 9.1; PlanarPricesInPositiveCharacteristic §2.2.
 
 Route: (i) is 0.1 with the labels as alphabet. (ii) By (i) the labels of the centres form a labelling whose environments are the tiles, so its 𝒫-letters pass the test of 𝒫 and its 𝒮-letters that of 𝒮 at every vertex. V is nonempty, so the third clause of 𝒫 gives a vertex with the terminal 0, hence exactly one; the second clause makes G a panel for the terminals, with at most A vertices and distinct names; the clause of 𝒮 on passing labellings then makes the parts a cut of shrink ρ and block size K. Equal sockets at two darts have the same first key (centre, port), hence the same name, hence the same vertex, and the same port. (iii) The first clause of 𝒫 gives exactly one passing family c of 𝒫-letters on the panel marked by the terminals of a, and its names are distinct by the second clause; the first clause of 𝒮 gives exactly one passing family s of 𝒮-letters for these names; the environments of the labelling (a, c, s) are tiles realised by G (0.1). Every realised f with the profiles a has, by (i), centres forming a labelling that passes both tests, so its letters are c and s. (iv) The assembly condition and the guarantee of a cut deck are (ii), and the peer of a first key is the part (2.1). The map (tile, state r) ↦ r keeps terminal, bit, heat and charges, the state having the profile of the centre, keeps weights, and sends reverse sockets of the full kit to reverse sockets of U, by the matching pattern of the messages (2.1): it is a projection (NoPatchRuleByDiagonalizationPartVII §2.1). For bijectivity, apply the unique-lift criterion (NoPatchRuleByDiagonalizationPartVII §2.4): let a port map G on a finite set W realise f : W → records of U, with the multiset of the f(w) a configuration of U. It has at most A records (1.1), G is a panel for its terminals (NoPatchRuleByDiagonalizationPartVII §1.1), and (iii) gives the unique tiles t with the profiles of f; the lift (t, f) is realised, its messages being matched as the sockets of U are, and every realised lift has first components t by (iii). (v) Sizes by (ii); heats and charges by the profiles; the states of a tile of heat h are records of U of heat h, at most 2^((h+1)w) ≤ 2^((K+1)·2w) of them (1.1), and at most 2^w ≤ 2^(2w) at heat 0; messages by 2.1; weights are those of U. Labels number at most (b + 1)·2(K + 1)·(2Z + 1)^#Δ·(A + b + 2)^1000·(A + 2)^σ ≤ ℓ, as b ≤ A, and tiles at most ℓ·(4ℓ)^4, an environment being a centre and four pairs of a label and a port; so (#tiles + 2)^K ≤ overhead(K, σ, A, Z, #Δ) ≤ 2^w.
 
@@ -227,7 +227,7 @@ Prove: given (PC), let U be a kit with heat on b ≥ 1 terminals over a finite s
 
 Locator: OAI26lib, D/GrammarReset.lean (reset).
 
-*Needs:* 2.1, 2.2; NoPatchRuleByDiagonalization 4.1.
+*Needs:* 2.1, 2.2; NoPatchRuleByDiagonalization §4.1.
 
 Route: the reset deck of 2.1, by 2.2(iv) and (v).
 
@@ -239,7 +239,7 @@ A root forced by the third clause of the panel certificate; the empty family of 
 
 ### Dependencies
 
-2.1 uses 0.1, 1.1, 1.5, NoPatchRuleByDiagonalization 3.2, NoPatchRuleByDiagonalization 3.3, NoPatchRuleByDiagonalization 4.1, NoPatchRuleByDiagonalizationPartVII 3.2, NoPatchRuleByDiagonalizationPartVII 9.1 and PlanarPricesInPositiveCharacteristic §2.2. 2.2 uses 0.1, 1.1, 1.3, 1.5, 2.1, NoPatchRuleByDiagonalization 2.1, NoPatchRuleByDiagonalization 2.3, NoPatchRuleByDiagonalization 3.3, NoPatchRuleByDiagonalizationPartVII 1.1, NoPatchRuleByDiagonalizationPartVII 2.1, NoPatchRuleByDiagonalizationPartVII 2.4, NoPatchRuleByDiagonalizationPartVII 3.1, NoPatchRuleByDiagonalizationPartVII 3.2, NoPatchRuleByDiagonalizationPartVII 9.1 and PlanarPricesInPositiveCharacteristic §2.2. 2.3 uses 2.1, 2.2 and NoPatchRuleByDiagonalization 4.1.
+2.1 uses 0.1, 1.1, 1.5, NoPatchRuleByDiagonalization §3.2, NoPatchRuleByDiagonalization §3.3, NoPatchRuleByDiagonalization §4.1, NoPatchRuleByDiagonalizationPartVII 3.2, NoPatchRuleByDiagonalizationPartVII 9.1 and PlanarPricesInPositiveCharacteristic §2.2. 2.2 uses 0.1, 1.1, 1.3, 1.5, 2.1, NoPatchRuleByDiagonalization §2.1, NoPatchRuleByDiagonalization §2.3, NoPatchRuleByDiagonalization §3.3, NoPatchRuleByDiagonalizationPartVII 1.1, NoPatchRuleByDiagonalizationPartVII 2.1, NoPatchRuleByDiagonalizationPartVII 2.4, NoPatchRuleByDiagonalizationPartVII 3.1, NoPatchRuleByDiagonalizationPartVII 3.2, NoPatchRuleByDiagonalizationPartVII 9.1 and PlanarPricesInPositiveCharacteristic §2.2. 2.3 uses 2.1, 2.2 and NoPatchRuleByDiagonalization §4.1.
 
 ## Layer 3: Slabs as kits
 
@@ -256,7 +256,7 @@ Prove:
 
 Locator: OAI26lib, D/GrammarReset.lean (card_semidirect, Init.socket, Init.uniform, Init.canonical, Init.kit, Init.good_iff, Init.value, Init.size, Init.mass, Init.well, Init.cost).
 
-*Needs:* 1.1; NoPatchRuleByDiagonalization 2.1; NoPatchRuleByDiagonalization 3.2; NoPatchRuleByDiagonalization 3.3; NoPatchRuleByDiagonalization 3.4; NoPatchRuleByDiagonalizationPartVII 1.1; NoPatchRuleByDiagonalizationPartVII 5.1; NoPatchRuleByDiagonalizationPartVII 5.2.
+*Needs:* 1.1; NoPatchRuleByDiagonalization §2.1; NoPatchRuleByDiagonalization §3.2; NoPatchRuleByDiagonalization §3.3; NoPatchRuleByDiagonalization §3.4; NoPatchRuleByDiagonalizationPartVII 1.1; NoPatchRuleByDiagonalizationPartVII 5.1; NoPatchRuleByDiagonalizationPartVII 5.2.
 
 Route: (a) The socket of (v, i) is reversed only by that of its partner, which only records over the vertex of the partner carry. So in a balanced multiset the numbers of records over the two ends of an edge agree (NoPatchRuleByDiagonalizationPartVII §5.2, applied to the vertices of the records with the pairs of darts as sockets), and, the panel being connected, all these numbers are equal; a nonempty balanced multiset with at most one record over the vertex of the terminal 0 therefore has exactly one record over every vertex. For a placement f : W → records on a nonempty finite set W, realised by a port map and with at most one record at the terminal 0, the map w ↦ vertex of f(w) and the identity of V are therefore two placements of one multiset for the sockets ((v, i), partner of (v, i)). The second is realised by the map of S, a panel with distinct sockets at distinct darts, so the first is realised by a panel with distinct sockets (NoPatchRuleByDiagonalizationPartVII §5.1), and so is f, whose sockets extend these. A configuration is thus placed on V itself, one state at each vertex, and the map realising it is the map of S (NoPatchRuleByDiagonalization §3.3(a)(ii)), along which the messages of the states match; conversely such a choice is realised by the map of S. (b) There are at most A·2^u records, all of heat 0, and masses of records of heat 0 are 1.
 
@@ -273,7 +273,7 @@ Let Γ₀ be the cost gate on the one coordinate with slope 1 and limit 0. Prove
 
 Locator: OAI26lib, D/GrammarReset.lean (Init.gate, Init.bundle, Init.budgeted).
 
-*Needs:* 1.4, 3.1; NoPatchRuleByDiagonalization 1.1; NoPatchRuleByDiagonalization 3.4; Mathlib `Fintype.prod_sum`.
+*Needs:* 1.4, 3.1; NoPatchRuleByDiagonalization §1.1; NoPatchRuleByDiagonalization §3.4; Mathlib `Fintype.prod_sum`.
 
 Route: costs vanish, and Γ₀ accepts (j, 0) exactly when j ≤ 0, with exponent j; so the bundle value is ω_φ(j)·Π_i Σ_c weight(c), which is ω_φ(j)·Π_i S_i(x_i) by 3.1(a), after expanding the product of sums (`Fintype.prod_sum`). A tuple has volume Σ_i #c_i ≤ #I·A ≤ (Σ_i b_i)·A by 3.1(b).
 
@@ -290,7 +290,7 @@ The one-vertex slab with two states and its kit; a message that blocks a stub; �
 
 ### Dependencies
 
-3.1 uses 1.1, NoPatchRuleByDiagonalization 2.1, NoPatchRuleByDiagonalization 3.2, NoPatchRuleByDiagonalization 3.3, NoPatchRuleByDiagonalization 3.4, NoPatchRuleByDiagonalizationPartVII 1.1, NoPatchRuleByDiagonalizationPartVII 5.1 and NoPatchRuleByDiagonalizationPartVII 5.2. 3.2 uses 1.4, 3.1, NoPatchRuleByDiagonalization 1.1, NoPatchRuleByDiagonalization 3.4 and Mathlib.
+3.1 uses 1.1, NoPatchRuleByDiagonalization §2.1, NoPatchRuleByDiagonalization §3.2, NoPatchRuleByDiagonalization §3.3, NoPatchRuleByDiagonalization §3.4, NoPatchRuleByDiagonalizationPartVII 1.1, NoPatchRuleByDiagonalizationPartVII 5.1 and NoPatchRuleByDiagonalizationPartVII 5.2. 3.2 uses 1.4, 3.1, NoPatchRuleByDiagonalization §1.1, NoPatchRuleByDiagonalization §3.4 and Mathlib.
 
 ## Layer 4: Clipping a product of expansions
 
@@ -333,7 +333,7 @@ Prove: let B, w ≥ 1, 8B(C + 2) ≤ L, d ≤ 0 and #I ≤ N; for each i ∈ I l
 
 Locator: OAI26lib, D/Clip.lean (prod_two_zpow, err_eq_zpow, abs_prod_le_two_zpow, abs_sum_le_two_zpow, Near.omit_pos, Near.omit_pos_sum, clip_prod).
 
-*Needs:* 4.1; NoPatchRuleByDiagonalization 1.2; Mathlib `Fintype.prod_sum`.
+*Needs:* 4.1; NoPatchRuleByDiagonalization §1.2; Mathlib `Fintype.prod_sum`; Mathlib `Finset.abs_sum_le_sum_abs`.
 
 Route: if d < −LwN, no tuple is kept, and |2^d·Π_i x_i| ≤ 2^(d + CwN) ≤ 2^(−CwN), as L ≥ 2C. Otherwise 2^d·Π_i x_i is the sum over all tuples (`Fintype.prod_sum`). Call j *low* for i when 2e_i(j) ≤ −Lw, so that e_i(j) ≤ −4B(C + 2)w. The low part of x_i, the sum over its low j, has absolute value at most 2^(Cw)·2^(Cw − 4B(C+2)w) ≤ 2^(−2B(C+2)w), and the rest at most 2^(Cw + 1). Group the tuples whose set R of indices with a low choice has B·#R > N by R: a group sums to Π_(i∈R) (low part of x_i)·Π_(i∉R) (rest of x_i), of absolute value at most 2^(N(Cw+1) − 2N(C+2)w) ≤ 2^(−CwN − N); over at most 2^N sets R the dropped sum is at most 2^(−CwN), and 2^d ≤ 1. The tuples left satisfy the first two clauses of Clip; among them a tuple with d + Σ_i e_i(j_i) > 0 contributes an even integer, and dropping these changes the sum by an element of 2ℤ, with error 0. Add the errors (NoPatchRuleByDiagonalization §1.2(b)(i)).
 
@@ -350,7 +350,7 @@ Prove: in the setting of 4.3 with x_i ∈ ℤ and, in place of the identity x_i 
 
 Locator: OAI26lib, D/Clip.lean (expands_prod).
 
-*Needs:* 4.1, 4.3; NoPatchRuleByDiagonalization 1.1; NoPatchRuleByDiagonalization 1.2.
+*Needs:* 4.1, 4.3; NoPatchRuleByDiagonalization §1.1; NoPatchRuleByDiagonalization §1.2.
 
 Route: in the dyadic reading this is 4.3. Modulo m every e_i(j) is 0. If d = 0, Clip(B, L, w, N; 0, 0) holds for every tuple, as Lw ≥ 1, and Π_i x_i − Σ over all tuples of Π_i v_i(j_i) = Π_i x_i − Π_i Σ_j v_i(j) is divisible by m, the product of the congruences x_i ≡ Σ_j v_i(j); if d < 0, ω_φ vanishes on both sides. The bounds on x, v and J are not used modulo m. This is the first of the two proofs of this roadmap that split by the reading (NoPatchRuleByDiagonalization §1.1, where the readings act); the second is 6.3(i).
 
@@ -367,7 +367,7 @@ The empty product; a factor with an exponent below −Lw; a deep exponent d; the
 
 ### Dependencies
 
-4.1 uses only the libraries. 4.2 uses 4.1. 4.3 uses 4.1, NoPatchRuleByDiagonalization 1.2 and Mathlib. 4.4 uses 4.1, 4.3, NoPatchRuleByDiagonalization 1.1 and NoPatchRuleByDiagonalization 1.2.
+4.1 uses only the libraries. 4.2 uses 4.1. 4.3 uses 4.1, NoPatchRuleByDiagonalization §1.2 and Mathlib. 4.4 uses 4.1, 4.3, NoPatchRuleByDiagonalization §1.1 and NoPatchRuleByDiagonalization §1.2.
 
 ## Layer 5: Parameters, the extended gate and tariffs
 
@@ -389,7 +389,7 @@ Route detail: in full.
 
 **Checks.**
 
-- *The smallest parameters.* At (a, K, M) = (2, 1, 0): ρ = 24, q = 16, β = 1536, γ = 3072, F = 2000, C = 28004, λ = 8·3072·28006 = 688275456 and η = 2·3072·688275456 = 4228764401664 (computed).
+- *The smallest parameters of the plan.* At (a, K, M) = (2, 1, 0), the least parameters with a = 2^(p+1), the case the plan uses (10.1): ρ = 24, q = 16, β = 1536, γ = 3072, F = 2000, C = 28004, λ = 8·3072·28006 = 688275456 and η = 2·3072·688275456 = 4228764401664 (computed). The least parameters that 5.1 allows are (1, 1, 0), with q = 8, β = 384 and γ = 768.
 
 ### 5.2 Sound gates
 
@@ -399,7 +399,7 @@ Prove: if Γ is sound at S and accepts (j, c), then ex_Γ(j, c) ≤ 0.
 
 Locator: OAI26lib, D/GrammarExpand.lean (GateOK, GateOK.nonpos).
 
-*Needs:* NoPatchRuleByDiagonalization 3.4.
+*Needs:* NoPatchRuleByDiagonalization §3.4.
 
 Route: the condition of acceptance at τ reads c(τ) + j ≤ 0.
 
@@ -416,7 +416,7 @@ Define, for a cost gate Γ on Δ and w, N ∈ ℕ: the *extended coordinates* Δ
 
 Locator: OAI26lib, D/GrammarExpand.lean (Field4, Extended, extended_card, four, Params.gate, Params.tariff).
 
-*Needs:* 5.1; NoPatchRuleByDiagonalization 3.4.
+*Needs:* 5.1; NoPatchRuleByDiagonalization §3.4.
 
 Route detail: definitions; #Δ⁺ = #Δ + 4 for a finite Δ.
 
@@ -434,7 +434,7 @@ Prove: let Γ be a cost gate on Δ, w, N ∈ ℕ, j ∈ ℤ, and c_i ∈ ℤ^Δ,
 
 Locator: OAI26lib, D/GrammarExpand.lean (Params.gate_ok, Params.exponent_sum, Params.sum_low, Params.sum_high, Params.accept_sum).
 
-*Needs:* 4.1, 5.1, 5.2, 5.3; NoPatchRuleByDiagonalization 3.4.
+*Needs:* 4.1, 5.1, 5.2, 5.3; NoPatchRuleByDiagonalization §3.4.
 
 Route: coordinate by coordinate. On Δ the conditions are those of Γ at Σ_i c_i; at vol, Σ_i m_i ≤ N; at neg, −Σ_i c_i(τ) − j ≤ λ·2w·N, the first clause of Clip; at low, γ·#{i : low_w(e_i) = 1} ≤ N, the second; at exp, Σ_i c_i(τ) + Σ_i e_i + j ≤ 0, the third; and the exponent is read at exp. (iii) The new slopes have absolute value at most 1; the new limits are at most λ·2w·N ≤ depth(w, N) ≤ S, and N ≤ λ·2w·N as λ·2w ≥ 1; the slope and limit at τ = exp are 1 and 0.
 
@@ -452,7 +452,7 @@ The constants at (a, K, M) = (2, 1, 0); the initial gate; the sign of the slope 
 
 ### Dependencies
 
-5.1 uses only the libraries. 5.2 uses NoPatchRuleByDiagonalization 3.4. 5.3 uses 5.1 and NoPatchRuleByDiagonalization 3.4. 5.4 uses 4.1, 5.1, 5.2, 5.3 and NoPatchRuleByDiagonalization 3.4.
+5.1 uses only the libraries. 5.2 uses NoPatchRuleByDiagonalization §3.4. 5.3 uses 5.1 and NoPatchRuleByDiagonalization §3.4. 5.4 uses 4.1, 5.1, 5.2, 5.3 and NoPatchRuleByDiagonalization §3.4.
 
 ## Layer 6: Alternatives and the catalog of a round
 
@@ -478,7 +478,7 @@ Define, for K, M, λ′, η′, W ∈ ℕ, the *expansion clause* E(K, M, λ′,
 
 Locator: OAI26lib, D/PatchSpec.lean (Patch.Piece, Patch.Piece.Bounds, Patch.CanExpand, PatchRule) and D/GrammarExpand.lean (Params.CanPatch).
 
-*Needs:* NoPatchRuleByDiagonalization 1.1; NoPatchRuleByDiagonalization 3.2.
+*Needs:* NoPatchRuleByDiagonalization §1.1; NoPatchRuleByDiagonalization §3.2.
 
 Route detail: a definition; the reading of PR_φ is the definition of NoPatchRuleByDiagonalization §3.2 with its innermost clause named.
 
@@ -495,7 +495,7 @@ Prove: if E(K, M, λ, η, 2w) holds, every descriptor d of 𝒟 has c ≤ 2^(4w)
 
 Locator: OAI26lib, D/GrammarExpand.lean (cooled, cooled_shrink, cooled_bounds, fresh, mild, fresh_bounds, alternatives) and D/PatchSpec.lean (Patch.Piece.Bounds, Patch.CanExpand).
 
-*Needs:* 1.2, 5.1, 6.1, 6.2; NoPatchRuleByDiagonalization 1.1; NoPatchRuleByDiagonalization 3.2; NoPatchRuleByDiagonalizationPartII 3.3; NoPatchRuleByDiagonalizationPartVII 8.1; NoPatchRuleByDiagonalizationPartVII 9.2; NoPatchRuleByDiagonalizationPartVII 9.3; NoPatchRuleByDiagonalizationPartVII 11.4; NoPatchRuleByDiagonalizationPartVII 12.1.
+*Needs:* 1.2, 5.1, 6.1, 6.2; NoPatchRuleByDiagonalization §1.1; NoPatchRuleByDiagonalization §3.2; NoPatchRuleByDiagonalizationPartII 3.3; NoPatchRuleByDiagonalizationPartVII 8.1; NoPatchRuleByDiagonalizationPartVII 9.2; NoPatchRuleByDiagonalizationPartVII 9.3; NoPatchRuleByDiagonalizationPartVII 11.4; NoPatchRuleByDiagonalizationPartVII 12.1.
 
 Route: (i) The window of d substitutes for itself and value(α) = value(d); one term of exponent 0 is an expansion in both readings (x = 2^0·x, and e = 0 with x ≡ x): this is the second of the two proofs that split by the reading (NoPatchRuleByDiagonalization §1.1). Bounds: size(α) = size(d); rules small at (K + 1)·2w ≤ bits(w) (6.1); states at most 2^((h+1)w) ≤ 2^(1000((h ∸ 1) + 1)·2w). Mass: term by term q·q^(h ∸ 1) ≤ q^h + q, and size(d) ≤ K, so (K + 1)·4a·mass_q(α) = q·mass_q(α) ≤ mass_q(d) + qK, which is at most (K + 1)(mass_q(d) + 4aK·terms(d)): if terms(d) ≥ 1 because qK = 4a(K + 1)K, and if some heat is positive because then q ≤ mass_q(d). (ii) terms(d) = 0 gives no terminal and k(d) ≥ 1 (NoPatchRuleByDiagonalizationPartVII §9.3); heat 0 gives rules small at 2w (1.2); size(d) ≤ K. So E applies to the window of d, a patch with at most K vertices and k(d) distinct stubs as legs, and gives at most 2^(4w) pieces whose values expand value(d) (NoPatchRuleByDiagonalizationPartVII §11.4). The window of P_j substitutes for that of d (NoPatchRuleByDiagonalizationPartII §3.3): neither has a terminal, the window of d lifts openly along its ports (NoPatchRuleByDiagonalizationPartVII §9.2), and P_j is a disk along its legs; with no terminal its observations are those of d (NoPatchRuleByDiagonalizationPartVII §8.1). Bounds: P_j has at most 3k(d) ≤ 12·size(d) vertices; rules small at 1000(K + 1)·2w = bits(w); if low_w(e_j) + high_w(e_j) = 0 then 2e_j > −λ·2w, and λ > 2M gives (−λ + M)·2w < e_j, while e_j < η·2w, so the rules are small at 1000·2w, which is the state bound at heat 0; at heat K the width bits(w) gives it. Mass: at heat 0, 4a·n(P_j) ≤ 12a·k(d) = ρ·k(d); at heat K, n(P_j) ≤ 12K and 4a·n(P_j)·q^K ≤ 48aK·q^K = β ≤ β·(low_w(e_j) + high_w(e_j)).
 
@@ -526,7 +526,7 @@ The window of the exponent of the pieces modulo m; the cooled mass bound on 1,02
 
 ### Dependencies
 
-6.1 uses 1.2, 5.1, NoPatchRuleByDiagonalizationPartVII 9.2 and NoPatchRuleByDiagonalizationPartVII 12.1. 6.2 uses NoPatchRuleByDiagonalization 1.1 and NoPatchRuleByDiagonalization 3.2. 6.3 uses 1.2, 5.1, 6.1, 6.2, NoPatchRuleByDiagonalization 1.1, NoPatchRuleByDiagonalization 3.2, NoPatchRuleByDiagonalizationPartII 3.3, NoPatchRuleByDiagonalizationPartVII 8.1, NoPatchRuleByDiagonalizationPartVII 9.2, NoPatchRuleByDiagonalizationPartVII 9.3, NoPatchRuleByDiagonalizationPartVII 11.4 and NoPatchRuleByDiagonalizationPartVII 12.1. 6.4 uses 5.3, 6.1, 6.2, 6.3 and NoPatchRuleByDiagonalizationPartVII 12.1.
+6.1 uses 1.2, 5.1, NoPatchRuleByDiagonalizationPartVII 9.2 and NoPatchRuleByDiagonalizationPartVII 12.1. 6.2 uses NoPatchRuleByDiagonalization §1.1 and NoPatchRuleByDiagonalization §3.2. 6.3 uses 1.2, 5.1, 6.1, 6.2, NoPatchRuleByDiagonalization §1.1, NoPatchRuleByDiagonalization §3.2, NoPatchRuleByDiagonalizationPartII 3.3, NoPatchRuleByDiagonalizationPartVII 8.1, NoPatchRuleByDiagonalizationPartVII 9.2, NoPatchRuleByDiagonalizationPartVII 9.3, NoPatchRuleByDiagonalizationPartVII 11.4 and NoPatchRuleByDiagonalizationPartVII 12.1. 6.4 uses 5.3, 6.1, 6.2, 6.3 and NoPatchRuleByDiagonalizationPartVII 12.1.
 
 ## Layer 7: The output of a correct catalog
 
@@ -538,7 +538,7 @@ Prove: given (OL), every configuration of 𝒪 has at most 12A records.
 
 Locator: OAI26lib, D/GrammarExpand.lean (Correct.size).
 
-*Needs:* 1.2, 6.1, 6.4; NoPatchRuleByDiagonalization 4.1; NoPatchRuleByDiagonalizationPartVII 11.1; NoPatchRuleByDiagonalizationPartVII 11.2; NoPatchRuleByDiagonalizationPartVII 13.1; NoPatchRuleByDiagonalizationPartVII 13.2.
+*Needs:* 1.2, 6.1, 6.4; NoPatchRuleByDiagonalization §4.1; NoPatchRuleByDiagonalizationPartVII 11.1; NoPatchRuleByDiagonalizationPartVII 11.2; NoPatchRuleByDiagonalizationPartVII 13.1; NoPatchRuleByDiagonalizationPartVII 13.2.
 
 Route: for a configuration u of 𝒪, back(u) has an exhibit (NoPatchRuleByDiagonalizationPartVII §11.1(a)) and u = expand(j) for a choice j (§13.1 there); its records number Σ_i size(α_i) ≤ 12·Σ_i size(d_i) = 12·#back(u) ≤ 12A (§§13.2 and 11.2(c) there; 6.1; 1.2).
 
@@ -590,7 +590,7 @@ Prove: |value(d)(y)| and |value(α)(y)| are at most 2^(C·2w) for every descript
 
 Locator: OAI26lib, D/GrammarExpand.lean (Correct.factor_old, Correct.factor_alt, Correct.factor_count) and D/PatchLocal.lean (Map.partition_eq, Map.abs_partition_le).
 
-*Needs:* 5.1, 6.1, 6.4; NoPatchRuleByDiagonalization 3.2; NoPatchRuleByDiagonalizationPartVII 9.3; NoPatchRuleByDiagonalizationPartVII 11.4; NoPatchRuleByDiagonalizationPartVII 12.1.
+*Needs:* 5.1, 6.1, 6.4; NoPatchRuleByDiagonalization §3.2; NoPatchRuleByDiagonalizationPartVII 9.3; NoPatchRuleByDiagonalizationPartVII 11.4; NoPatchRuleByDiagonalizationPartVII 12.1; Mathlib `Finset.abs_sum_le_sum_abs`.
 
 Route: a partition function of a window with n vertices and rules small at width W is a sum over at most 2^(W·n) choices of states, each contributing a product of weights in {−1, 0, 1}, so its absolute value is at most 2^(W·n). Here W = bits(w), the rules of descriptors being small at bits(w) (6.1), and n ≤ 12K; as 12K·F ≤ C, 2^(bits(w)·12K) ≤ 2^(C·2w). The count: 2^(4w) ≤ 2^(C·2w).
 
@@ -606,7 +606,7 @@ The exponent arithmetic of 7.2; the factor bound of 7.5.
 
 ### Dependencies
 
-7.1 uses 1.2, 6.1, 6.4, NoPatchRuleByDiagonalization 4.1, NoPatchRuleByDiagonalizationPartVII 11.1, NoPatchRuleByDiagonalizationPartVII 11.2, NoPatchRuleByDiagonalizationPartVII 13.1 and NoPatchRuleByDiagonalizationPartVII 13.2. 7.2 uses 1.2, 6.1, 6.4, NoPatchRuleByDiagonalizationPartVII 9.3 and NoPatchRuleByDiagonalizationPartVII 12.2. 7.3 uses 1.2, 5.1, 5.3, 6.1, 6.4 and NoPatchRuleByDiagonalizationPartVII 9.3. 7.4 uses 1.1, 6.1, 7.1, 7.2, 7.3, NoPatchRuleByDiagonalizationPartVII 4.1 and NoPatchRuleByDiagonalizationPartVII 12.2. 7.5 uses 5.1, 6.1, 6.4, NoPatchRuleByDiagonalization 3.2, NoPatchRuleByDiagonalizationPartVII 9.3, NoPatchRuleByDiagonalizationPartVII 11.4 and NoPatchRuleByDiagonalizationPartVII 12.1.
+7.1 uses 1.2, 6.1, 6.4, NoPatchRuleByDiagonalization §4.1, NoPatchRuleByDiagonalizationPartVII 11.1, NoPatchRuleByDiagonalizationPartVII 11.2, NoPatchRuleByDiagonalizationPartVII 13.1 and NoPatchRuleByDiagonalizationPartVII 13.2. 7.2 uses 1.2, 6.1, 6.4, NoPatchRuleByDiagonalizationPartVII 9.3 and NoPatchRuleByDiagonalizationPartVII 12.2. 7.3 uses 1.2, 5.1, 5.3, 6.1, 6.4 and NoPatchRuleByDiagonalizationPartVII 9.3. 7.4 uses 1.1, 6.1, 7.1, 7.2, 7.3, NoPatchRuleByDiagonalizationPartVII 4.1 and NoPatchRuleByDiagonalizationPartVII 12.2. 7.5 uses 5.1, 6.1, 6.4, NoPatchRuleByDiagonalization §3.2, NoPatchRuleByDiagonalizationPartVII 9.3, NoPatchRuleByDiagonalizationPartVII 11.4, NoPatchRuleByDiagonalizationPartVII 12.1 and Mathlib.
 
 ## Layer 8: Joint estimates
 
@@ -618,7 +618,7 @@ Prove: let Y be a finite set with #Y ≤ 2^(2·bits(w)·N) and #I ≤ N; for i �
 
 Locator: OAI26lib, D/GrammarExpand.lean (joint_value).
 
-*Needs:* 4.4, 5.1, 5.2, 5.4; NoPatchRuleByDiagonalization 1.2; NoPatchRuleByDiagonalization 3.4.
+*Needs:* 4.4, 5.1, 5.2, 5.4; NoPatchRuleByDiagonalization §1.2; NoPatchRuleByDiagonalization §3.4.
 
 Route: both sides are sums over y. For a fixed y, 4.4 with (B, C, L, w) = (γ, C, λ, 2w), which is allowed as 8γ(C + 2) ≤ λ, and with d = ex_Γ(j, Σ_i c_i) ≤ 0 (5.2) gives err(C·2w·N)-nearness. Here κ_Γ(j, Σ_i c_i) = ω_φ(d), and by 5.4 the coefficient of Γ⁺ at z is ω_φ(d + Σ_i e_i(z_i)) when Clip holds and 0 otherwise, the other two conditions of 5.4(ii) holding. Sum over the #Y ≤ 2^(2F·2w·N) values of y (NoPatchRuleByDiagonalization §1.2(b)(ii)), with 2F·2wN + 4·2wN ≤ C·2wN as 2F + 4 ≤ C.
 
@@ -646,7 +646,7 @@ The error budget of 8.1 at (a, K, M) = (2, 1, 0).
 
 ### Dependencies
 
-8.1 uses 4.4, 5.1, 5.2, 5.4, NoPatchRuleByDiagonalization 1.2 and NoPatchRuleByDiagonalization 3.4. 8.2 uses 4.1, 4.2 and 5.1.
+8.1 uses 4.4, 5.1, 5.2, 5.4, NoPatchRuleByDiagonalization §1.2 and NoPatchRuleByDiagonalization §3.4. 8.2 uses 4.1, 4.2 and 5.1.
 
 ## Layer 9: One round on a bundle
 
@@ -660,7 +660,7 @@ Prove: given (SR), and given exhibits of the c_i: if Γ accepts (j, bill(c)) and
 
 Locator: OAI26lib, D/GrammarStep.lean (Step.Fiber, Step.Parts, Step.Choices, Step.equiv, Step.parts_le, Step.sum_mass, Step.sum_terms, Step.sum_cost, Step.arity, Step.data_count, Step.volume_next, Step.bill_next, Step.weight_old, Step.weight_next, Step.fiber).
 
-*Needs:* 1.2, 1.4, 1.5, 6.1, 6.4, 7.5, 8.1; NoPatchRuleByDiagonalization 4.1; NoPatchRuleByDiagonalizationPartVII 11.2; NoPatchRuleByDiagonalizationPartVII 11.3; NoPatchRuleByDiagonalizationPartVII 11.4; NoPatchRuleByDiagonalizationPartVII 13.1; NoPatchRuleByDiagonalizationPartVII 13.2.
+*Needs:* 1.2, 1.4, 1.5, 5.3, 6.1, 6.4, 7.5, 8.1; NoPatchRuleByDiagonalization §3.4; NoPatchRuleByDiagonalization §4.1; NoPatchRuleByDiagonalizationPartVII 7.1; NoPatchRuleByDiagonalizationPartVII 11.2; NoPatchRuleByDiagonalizationPartVII 11.3; NoPatchRuleByDiagonalizationPartVII 11.4; NoPatchRuleByDiagonalizationPartVII 13.1; NoPatchRuleByDiagonalizationPartVII 13.2; Mathlib `Fintype.prod_sigma`.
 
 Route: call the pairs (i, part of the exhibit of c_i) the *parts*. By NoPatchRuleByDiagonalizationPartVII §13.1 the fibre is in bijection with the choices z of one alternative per part, and by §13.2 there volume_q(u) is the sum of the masses of the chosen alternatives, bill(u) = Σ_parts tariff(cost(d), mass_q(d), e(chosen)) (6.4), and Π_i weight(u_i) = Σ_y Π_parts value(chosen)(y) over the boundary data y at width bits(w); also Π_i weight(c_i) = Σ_y Π_parts value(d)(y) (§11.4 there, the rules of a ready deck being small at bits(w), 6.1). Over the parts Σ mass_q(d) = volume_q(c), Σ cost(d) = bill(c) and Σ terms(d) = Σ_i b_i (§11.2(c) there); the parts number at most volume_q(c) (1.5(ii)), and ρ·Σ k(d) ≤ volume_q(c) by (SR) (§11.3(a) there), so there are at most 2^(2·bits(w)·volume_q(c)) boundary data (§11.4 there). Apply 8.1 with these data, 7.5 for the bounds and the expansions of correctness (6.4).
 
@@ -673,11 +673,11 @@ Prove: let u in the fibre of c have Γ⁺ accepting (j, bill(u)).
 - (i) Given (OL): Γ accepts (j, bill(c)) and volume_q(c) ≤ N.
 - (ii) Given (OL) and (SR): if 4aK·Σ_i b_i ≤ N, then a·volume_q(u) ≤ N and ex_(Γ⁺)(j, bill(u)) ≥ −depth(w, N).
 
-Neither (i) nor (ii) uses that Γ is sound, and (i) does not use w ≥ 1.
+Neither 9.2 nor 9.3 uses that Γ is sound, and 9.2(i) does not use w ≥ 1.
 
 Locator: OAI26lib, D/GrammarStep.lean (Step.accept_next, Step.bound_next, Step.descend, Step.bounds).
 
-*Needs:* 1.5, 5.4, 6.1, 6.4, 8.2, 9.1; NoPatchRuleByDiagonalization 4.1; NoPatchRuleByDiagonalizationPartVII 11.1; NoPatchRuleByDiagonalizationPartVII 11.2; NoPatchRuleByDiagonalizationPartVII 11.3; NoPatchRuleByDiagonalizationPartVII 13.1; NoPatchRuleByDiagonalizationPartVII 13.2.
+*Needs:* 1.4, 1.5, 5.1, 5.3, 5.4, 6.1, 6.4, 8.2, 9.1; NoPatchRuleByDiagonalization §3.4; NoPatchRuleByDiagonalization §4.1; NoPatchRuleByDiagonalizationPartVII 11.1; NoPatchRuleByDiagonalizationPartVII 11.2; NoPatchRuleByDiagonalizationPartVII 11.3; NoPatchRuleByDiagonalizationPartVII 13.1; NoPatchRuleByDiagonalizationPartVII 13.2.
 
 Route: exhibits of the c_i exist by (OL) (NoPatchRuleByDiagonalizationPartVII §11.1(a)), and u comes from a choice z, as in 9.1. (i) 5.4(ii) at bill(u) gives the acceptance by Γ, volume_q(c) ≤ N and Clip, with no use of (SR) or of a bound on Σ_i b_i. (ii) 8.2 with m = mass_q(d), k = k(d), t = terms(d), m′ = mass_q(chosen), d = ex_Γ(j, bill(c)) and e = e(chosen), the bounds of bounded alternatives (6.1) giving e ≥ −λ·2w and the local mass bounds, and (SR) giving ρ·Σ k(d) ≤ volume_q(c) ≤ N; then 5.4(i).
 
@@ -689,7 +689,7 @@ Prove: given (OL) and (SR), if 4aK·Σ_i b_i ≤ N ≤ a·N′ and depth(w, N) �
 
 Locator: OAI26lib, D/GrammarStep.lean (Step.budgeted).
 
-*Needs:* 1.4, 1.5, 9.2; NoPatchRuleByDiagonalizationPartVII 4.1.
+*Needs:* 1.4, 1.5, 5.1, 5.3, 9.2; NoPatchRuleByDiagonalizationPartVII 4.1.
 
 Route: a tuple of configurations of the full kits projects to configurations of the 𝒪_i with the same volume and bill (1.5(iii), NoPatchRuleByDiagonalizationPartVII §4.1); 9.2(ii) at its image gives a·volume ≤ N ≤ a·N′, so volume ≤ N′, and an exponent at least −depth(w, N) ≥ −S.
 
@@ -701,7 +701,7 @@ Prove: given (OL) and (SR), if Σ_i b_i ≤ N and the full kits of the 𝒟_i ar
 
 Locator: OAI26lib, D/GrammarStep.lean (Step.near) and D/GrammarProject.lean (Grammar.sum_pi_fiber, CostGate.coeff, Deck.bundle_eq).
 
-*Needs:* 1.5, 9.1, 9.2; NoPatchRuleByDiagonalization 1.2; NoPatchRuleByDiagonalizationPartVII 4.3; NoPatchRuleByDiagonalizationPartVII 13.1.
+*Needs:* 1.4, 1.5, 5.3, 9.1, 9.2; NoPatchRuleByDiagonalization §1.2; NoPatchRuleByDiagonalization §3.4; NoPatchRuleByDiagonalizationPartVII 4.3; NoPatchRuleByDiagonalizationPartVII 13.1.
 
 Route: by NoPatchRuleByDiagonalizationPartVII §4.3(b) both bundle values are sums over tuples c of structural configurations of the 𝒟_i, the new one grouped by back (§13.1 there): κ_Γ(j, bill(c))·Π_i weight(c_i) against the sum over the fibre of c of κ_(Γ⁺)(j, bill(u))·Π_i weight(u_i). Let ℬ be the set of c accepted by Γ with volume_q(c) ≤ N. Off ℬ both terms vanish: the old one by 1.5(iv), the new one by 9.2(i). On ℬ, 9.1 applies. By 1.5(v), #ℬ ≤ 2^(2wN), and 2wN + 2N ≤ 4·2wN, so NoPatchRuleByDiagonalization §1.2(b)(ii) gives err(2N).
 
@@ -718,7 +718,7 @@ The bundle of no deck; the volume factor at a = 1.
 
 ### Dependencies
 
-9.1 uses 1.2, 1.4, 1.5, 6.1, 6.4, 7.5, 8.1, NoPatchRuleByDiagonalization 4.1, NoPatchRuleByDiagonalizationPartVII 11.2, NoPatchRuleByDiagonalizationPartVII 11.3, NoPatchRuleByDiagonalizationPartVII 11.4, NoPatchRuleByDiagonalizationPartVII 13.1 and NoPatchRuleByDiagonalizationPartVII 13.2. 9.2 uses 1.5, 5.4, 6.1, 6.4, 8.2, 9.1, NoPatchRuleByDiagonalization 4.1, NoPatchRuleByDiagonalizationPartVII 11.1, NoPatchRuleByDiagonalizationPartVII 11.2, NoPatchRuleByDiagonalizationPartVII 11.3, NoPatchRuleByDiagonalizationPartVII 13.1 and NoPatchRuleByDiagonalizationPartVII 13.2. 9.3 uses 1.4, 1.5, 9.2 and NoPatchRuleByDiagonalizationPartVII 4.1. 9.4 uses 1.5, 9.1, 9.2, NoPatchRuleByDiagonalization 1.2, NoPatchRuleByDiagonalizationPartVII 4.3 and NoPatchRuleByDiagonalizationPartVII 13.1.
+9.1 uses 1.2, 1.4, 1.5, 5.3, 6.1, 6.4, 7.5, 8.1, NoPatchRuleByDiagonalization §3.4, NoPatchRuleByDiagonalization §4.1, NoPatchRuleByDiagonalizationPartVII 7.1, NoPatchRuleByDiagonalizationPartVII 11.2, NoPatchRuleByDiagonalizationPartVII 11.3, NoPatchRuleByDiagonalizationPartVII 11.4, NoPatchRuleByDiagonalizationPartVII 13.1, NoPatchRuleByDiagonalizationPartVII 13.2 and Mathlib. 9.2 uses 1.4, 1.5, 5.1, 5.3, 5.4, 6.1, 6.4, 8.2, 9.1, NoPatchRuleByDiagonalization §3.4, NoPatchRuleByDiagonalization §4.1, NoPatchRuleByDiagonalizationPartVII 11.1, NoPatchRuleByDiagonalizationPartVII 11.2, NoPatchRuleByDiagonalizationPartVII 11.3, NoPatchRuleByDiagonalizationPartVII 13.1 and NoPatchRuleByDiagonalizationPartVII 13.2. 9.3 uses 1.4, 1.5, 5.1, 5.3, 9.2 and NoPatchRuleByDiagonalizationPartVII 4.1. 9.4 uses 1.4, 1.5, 5.3, 9.1, 9.2, NoPatchRuleByDiagonalization §1.2, NoPatchRuleByDiagonalization §3.4, NoPatchRuleByDiagonalizationPartVII 4.3 and NoPatchRuleByDiagonalizationPartVII 13.1.
 
 ## Layer 10: The schedule and the plan
 
@@ -744,7 +744,7 @@ API (the unfolded conditions): width(T) = B(t + 13), and under (1) a^T = B(p + 1
 
 Locator: OAI26lib, D/GrammarStep.lean (Params.area, Params.width, Params.cap, Params.dim, Params.terminals, Params.quota, Params.Plan, Params.width_end) and D/GrammarExpand.lean (Params.CanPatch, Params.buffer).
 
-*Needs:* 1.3, 5.1, 6.2, 7.3; NoPatchRuleByDiagonalization 1.3.
+*Needs:* 1.3, 5.1, 6.2, 7.3; NoPatchRuleByDiagonalization §1.3.
 
 Route: 4096^T = B(12), so width(T) = B(12)·B(t + 1) = B(t + 13); a^T = 2^((p+1)T) = B(p + 1); D = N², and depth(width(T), quota(0)) = 2λ·2·B(t + 13)·B(p + 1)·N·B(z)·B(1) = 4λ·N·B(p + z + t + 15). The others are logarithms of the conditions.
 
@@ -762,7 +762,7 @@ Prove: width, area, cap and dim are nondecreasing in r and quota is nonincreasin
 
 Locator: OAI26lib, D/GrammarStep.lean (Params.width_mono, Params.start_width, Params.area_mono, Params.cap_mono, Params.dim_mono, Params.quota_anti, Params.quota_pos, Params.quota_step, Params.quota_end, Plan.quota_drop, Plan.quota_start, Plan.terminals_le_quota, Plan.basic_width, Plan.buffer_le_cap, Plan.labels_ok, Plan.depth_ok).
 
-*Needs:* 1.3, 5.1, 7.3, 10.1; NoPatchRuleByDiagonalization 1.3.
+*Needs:* 1.3, 5.1, 7.3, 10.1; NoPatchRuleByDiagonalization §1.3.
 
 Route: under (1), a ≥ 2 gives the strict drop, and a^T·B(1) = B(p + 2) ≥ B(p) gives the bound on quota(0); then (2) with a^(T∸r) ≥ 1 gives 4aK·N·B(z) ≤ N·B(z)·B(1) ≤ quota(r); (4) with B(t + 1) ≤ width(r) gives 12K ≤ width(r). Buffer and depth increase with their arguments, B(t + 50) ≤ cap(r), quota(r) ≤ quota(0) and width(r) ≤ width(T) for r ≤ T, and overhead is monotone (1.3) with 2^(B(t+1)) ≤ 2^(width(r)).
 
@@ -774,7 +774,7 @@ The unfolded conditions; the toy values; condition (11) at T = 8 and 9.
 
 ### Dependencies
 
-10.1 uses 1.3, 5.1, 6.2, 7.3 and NoPatchRuleByDiagonalization 1.3. 10.2 uses 1.3, 5.1, 7.3, 10.1 and NoPatchRuleByDiagonalization 1.3.
+10.1 uses 1.3, 5.1, 6.2, 7.3 and NoPatchRuleByDiagonalization §1.3. 10.2 uses 1.3, 5.1, 7.3, 10.1 and NoPatchRuleByDiagonalization §1.3.
 
 ## Layer 11: Stages and the compression
 
@@ -786,7 +786,7 @@ Define: a *stage* r consists of a finite set Δ with #Δ ≤ dim(r), a cost gate
 
 Locator: OAI26lib, D/GrammarStep.lean (Stage).
 
-*Needs:* 1.1, 1.4, 5.1, 5.2, 10.1; NoPatchRuleByDiagonalization 1.2; NoPatchRuleByDiagonalization 3.4.
+*Needs:* 1.1, 1.4, 5.1, 5.2, 10.1; NoPatchRuleByDiagonalization §1.2; NoPatchRuleByDiagonalization §3.4.
 
 Route detail: a definition.
 
@@ -808,7 +808,7 @@ Prove: given (PC), (OL) and (SR), if r < T, stage r exists, b_x ≤ area(r) for 
 
 Locator: OAI26lib, D/GrammarStep.lean (Plan.advance).
 
-*Needs:* 1.5, 2.3, 5.4, 6.4, 7.4, 9.3, 9.4, 10.1, 10.2, 11.1; NoPatchRuleByDiagonalization 1.2; NoPatchRuleByDiagonalization 4.1; NoPatchRuleByDiagonalizationPartVII 3.1.
+*Needs:* 1.5, 2.3, 5.4, 6.4, 7.4, 9.3, 9.4, 10.1, 10.2, 11.1; NoPatchRuleByDiagonalization §1.2; NoPatchRuleByDiagonalization §4.1; NoPatchRuleByDiagonalizationPartVII 3.1.
 
 Route: put w = width(r) ≥ 12K ≥ 12 (10.2). For each x, 2.3 with A = area(r), Z = cap(r) and the overhead bound of 10.2 at d = #Δ ≤ dim(r) gives a cut deck 𝒟_x, ready at (w, cap(r), area(r)), whose full kit refines U_x; 6.4 with condition (8) at W = w gives a catalog 𝒜_x correct for (w, cap(r), area(r), Γ). The new stage has Δ⁺, with #Δ + 4 ≤ dim(r + 1); the gate Γ⁺(w, quota(r)), sound at D by 5.4(iii) and 10.2; and the full kits of the outputs, well at (K, 4096w, (K + 2)·cap(r), 12·area(r)) = (K, width(r + 1), cap(r + 1), area(r + 1)) by 7.4, as buffer(w) ≤ cap(r) (10.2). For a family, 4aK·Σ b ≤ 4aK·N·B(z) ≤ quota(r) (10.2), so Σ b ≤ quota(r). The budget of the U descends to the full kits of the 𝒟 (1.5(iii)), and their bundle values agree (NoPatchRuleByDiagonalizationPartVII §3.1(b)); 9.4 with N = quota(r) gives err(2·quota(r)), and NoPatchRuleByDiagonalization §1.2(b)(iii) with quota(r + 1) < quota(r) gives err(quota(r + 1)). 9.3 with N′ = quota(r + 1), N = quota(r) = a·N′ and S = D gives the budget with P_(r+1).
 
@@ -820,7 +820,7 @@ Prove: a stage T gives a compression of (S_x)_(x∈X) with parameters z and t (N
 
 Locator: OAI26lib, D/GrammarStep.lean (Plan.finish).
 
-*Needs:* 1.5, 5.2, 10.1, 10.2, 11.1; NoPatchRuleByDiagonalization 3.4; NoPatchRuleByDiagonalizationPartVII 3.1; NoPatchRuleByDiagonalizationPartVII 3.3.
+*Needs:* 1.5, 5.2, 10.1, 10.2, 11.1; NoPatchRuleByDiagonalization §3.4; NoPatchRuleByDiagonalizationPartVII 3.1; NoPatchRuleByDiagonalizationPartVII 3.3.
 
 Route: take Δ, with #Δ ≤ dim(T) ≤ B(1) by (9), the gate Γ, whose slopes and limits are bounded by soundness at D, and the trimmed kits of the U_x (NoPatchRuleByDiagonalizationPartVII §3.3). 1.5(vi) with (10) and (11) gives the size conditions; the trimmed kits have the same bundle values (NoPatchRuleByDiagonalizationPartVII §3.1(b)), and quota(T) = N·B(z)·B(1) (10.2). An accepted tuple of trimmed configurations projects with the same volume and bill (1.5(iii)), so by the budget of stage T, with P_T as T ≥ 1 (every scale has T > 10^5000), it has volume at most N·B(z)·B(1), hence at most as many records (1.5(ii)), and exponent at least −D, and at most 0 by 5.2.
 
@@ -832,7 +832,7 @@ Prove: given (PC), (OL) and (SR), if for every A some separator scheme for (A, �
 
 Locator: OAI26lib, D/GrammarStep.lean (Plan.compress).
 
-*Needs:* 10.1, 10.2, 11.2, 11.3, 11.4; NoPatchRuleByDiagonalization 2.1; NoPatchRuleByDiagonalization 4.1.
+*Needs:* 10.1, 10.2, 11.2, 11.3, 11.4; NoPatchRuleByDiagonalization §2.1; NoPatchRuleByDiagonalization §4.1.
 
 Route: induction on r ≤ T from 11.2 by 11.3, using b_x ≤ #vertices of S_x ≤ B(p) ≤ area(r), the terminals of a panel sitting at distinct vertices (NoPatchRuleByDiagonalization §2.1); then 11.4.
 
@@ -844,7 +844,7 @@ Stage 0 from the slab kits; the count #Δ + 4 = dim(r + 1) − (dim(r) − #Δ);
 
 ### Dependencies
 
-11.1 uses 1.1, 1.4, 5.1, 5.2, 10.1, NoPatchRuleByDiagonalization 1.2 and NoPatchRuleByDiagonalization 3.4. 11.2 uses 3.1, 3.2, 5.2, 10.1, 10.2 and 11.1. 11.3 uses 1.5, 2.3, 5.4, 6.4, 7.4, 9.3, 9.4, 10.1, 10.2, 11.1, NoPatchRuleByDiagonalization 1.2, NoPatchRuleByDiagonalization 4.1 and NoPatchRuleByDiagonalizationPartVII 3.1. 11.4 uses 1.5, 5.2, 10.1, 10.2, 11.1, NoPatchRuleByDiagonalization 3.4, NoPatchRuleByDiagonalizationPartVII 3.1 and NoPatchRuleByDiagonalizationPartVII 3.3. 11.5 uses 10.1, 10.2, 11.2, 11.3, 11.4, NoPatchRuleByDiagonalization 2.1 and NoPatchRuleByDiagonalization 4.1.
+11.1 uses 1.1, 1.4, 5.1, 5.2, 10.1, NoPatchRuleByDiagonalization §1.2 and NoPatchRuleByDiagonalization §3.4. 11.2 uses 3.1, 3.2, 5.2, 10.1, 10.2 and 11.1. 11.3 uses 1.5, 2.3, 5.4, 6.4, 7.4, 9.3, 9.4, 10.1, 10.2, 11.1, NoPatchRuleByDiagonalization §1.2, NoPatchRuleByDiagonalization §4.1 and NoPatchRuleByDiagonalizationPartVII 3.1. 11.4 uses 1.5, 5.2, 10.1, 10.2, 11.1, NoPatchRuleByDiagonalization §3.4, NoPatchRuleByDiagonalizationPartVII 3.1 and NoPatchRuleByDiagonalizationPartVII 3.3. 11.5 uses 10.1, 10.2, 11.2, 11.3, 11.4, NoPatchRuleByDiagonalization §2.1 and NoPatchRuleByDiagonalization §4.1.
 
 ## Layer 12: The plan at large scales
 
@@ -856,7 +856,7 @@ Prove: let parameters (a, K, M) with a = 2^(p+1) be given, and suppose that E(K,
 
 Locator: OAI26lib, D/GrammarStep.lean (large, large_T, large_B, Cost, Cost.const, Cost.B, Cost.add, Cost.mul, Cost.pow, Cost.powT, Cost.below, Cost.close, dim_bound, width_end, width_slack, initial_slack, area_cost, cap_cost, label_slack, depth_slack, Params.plan).
 
-*Needs:* 1.3, 5.1, 6.2, 10.1; NoPatchRuleByDiagonalization 1.3; Mathlib `Filter.atTop`; Mathlib `Filter.comap`.
+*Needs:* 1.3, 5.1, 6.2, 10.1; NoPatchRuleByDiagonalization §1.3; Mathlib `Filter.atTop`; Mathlib `Filter.comap`.
 
 Route: say that a quantity x, a natural number at each scale, has *degree* d when x ≤ 2^(T^d) at every scale with T large. Constants have degree 1 (x ≤ T ≤ 2^T for T large); B(i) has degree 2 (iT ≤ T²); sums and products of quantities of degrees d and e have degree d + e + 1; a power by a constant or by T raises the degree by 1, and a power by an exponent at most T^e for T large raises it by e. At every scale T^d < B(1) for d ≤ 1000, since T^f < 2^T with f ≥ 10^5000 (NoPatchRuleByDiagonalization §1.3); so a quantity of degree at most 1000 is at most 2^(B(1)) for T large. The conditions: (1) holds; (2) and (4) once T ≥ 4aK and T ≥ 12K, as T ≤ B(1) ≤ B(t + 1); (3) once T ≥ p, as pT + 1 ≤ T² + 1 ≤ B(1) and pT + B(t) ≤ (pT + 1)·B(t); (5) once K·q^K + γ + 2(η + M) ≤ B(1), the left side of (5) being then at most B(1)·B(t + 13) = B(t + 14); (10) likewise once K + 4 ≤ B(1); (6): the quantity 4λ·B(t + 13)·a^T·B(z)·B(1) has degree 15, hence is at most 2^(B(1)) ≤ N; (7): overhead(K, σ, area(T), cap(T), dim(T)) has degree 101, with area(T) and cap(T) of degree 5 and dim(T) ≤ T² once T ≥ 5, and B(1) ≤ B(t + 1); (8) once B(1) ≥ W₀, the threshold of E, since then 2W ≥ W ≥ B(t + 1) ≥ W₀; (9): 1 + 4T ≤ T² < B(1) once T ≥ 5; (11): cap(T) has degree 5. Take T₀ beyond all these thresholds.
 
@@ -865,7 +865,7 @@ Route detail: in full.
 **Checks.**
 
 - *The degrees, recomputed.* area(T) and cap(T) have degree 5; the two factors of the label bound ℓ of 1.3 have degree 23 each, ℓ degree 47 and overhead degree 101; the quantity of (6) has degree 15; all are at most 1000 (computed by the rules of the route).
-- *The threshold is genuine.* By (5), 2(η + M)·B(t + 13) ≤ B(t + 50), so 2(η + M) ≤ B(37). As η = 2γλ ≥ 16γ²(C + 2) and γ = 96aK·q^K ≥ q^K > K^K, this forces 37T > 2K·log K, hence T > K once K ≥ 2^19. With the separator schemes of PlanarPricesInPositiveCharacteristic §2.2(e) at shrink ρ = 12a, K = 1025^(393216a)·(96a + 1); at p = 0 (a = 2), K = 1025^786432·193 and log K = 7865435.0416 (computed), a number of about 2.37·10^6 decimal digits, so (5) fails at every scale with T ≤ K. The statement asks for some T₀ only, and T₀ is not made explicit.
+- *The threshold is genuine.* By (5), 2(η + M)·B(t + 13) ≤ B(t + 50), so 2(η + M) ≤ B(37). As η = 2γλ ≥ 16γ²(C + 2) and γ = 96aK·q^K ≥ q^K > K^K, this forces 37T > 2K·log K, hence T > K once K ≥ 2^19. With the separator schemes of NoPatchRuleByDiagonalizationPartIII §7.4, whose constant at a shrink s is 1025^(32768s)·(8s + 1), as PlanarPricesInPositiveCharacteristic §2.2(e) records, taken at s = ρ = 12a, K = 1025^(393216a)·(96a + 1); at p = 0 (a = 2), K = 1025^786432·193 and log K = 7865435.0416 (computed), a number of about 2.37·10^6 decimal digits, so (5) fails at every scale with T ≤ K. The statement asks for some T₀ only, and T₀ is not made explicit.
 
 ### Examples
 
@@ -873,7 +873,7 @@ The degree count; the separator constant at p = 0.
 
 ### Dependencies
 
-12.1 uses 1.3, 5.1, 6.2, 10.1, NoPatchRuleByDiagonalization 1.3 and Mathlib.
+12.1 uses 1.3, 5.1, 6.2, 10.1, NoPatchRuleByDiagonalization §1.3 and Mathlib.
 
 ## Layer 13: The patch rule implies compression
 
@@ -885,13 +885,13 @@ Prove: given (PC), (OL), (SR) and (CS), in every reading φ, PR_φ implies CP_φ
 
 Locator: OAI26lib, D/GrammarStep.lean (PatchImpliesCompression.stepFlavor, PatchImpliesCompression.assemblyStep), with D/GrammarSpec.lean (HasCompression, PatchImpliesCompression) and D/PatchSpec.lean (PatchRule); the classes enter as the instance arguments HasPanelCert, HasOpenLift, SparseGenus and HasSeparator.
 
-*Needs:* 5.1, 6.2, 11.5, 12.1; NoPatchRuleByDiagonalization 3.2; NoPatchRuleByDiagonalization 3.4; NoPatchRuleByDiagonalization 4.1; NoPatchRuleByDiagonalization 4.3.
+*Needs:* 5.1, 6.2, 11.5, 12.1; NoPatchRuleByDiagonalization §3.2; NoPatchRuleByDiagonalization §3.4; NoPatchRuleByDiagonalization §4.1; NoPatchRuleByDiagonalization §4.3.
 
 Route: let p, z and t ≥ 100 be given; t ≥ 100 is not used. (CS) at the shrink 12·2^(p+1) gives K ≥ 1 and σ with a separator scheme for (A, 12·2^(p+1), K) of at most (A + 2)^σ letters for every A. PR_φ at K gives M (M > 0 is not used) such that E(K, M, λ′, η′, W) holds for all large W whenever λ′, η′ > 2M (6.2). Take the parameters (2^(p+1), K, M): then ρ = 12·2^(p+1), λ > 2M and η ≥ λ (5.1), so 12.1 gives T₀. At a scale with T ≥ T₀, every family of slabs, each with at least one terminal, within size B(p) and width B(t), has a compression by 11.5. T₀ depends on p, z and t, on K and σ from (CS), and on M and the threshold of PR_φ, and is not made explicit (12.1, Checks).
 
 Route detail: in full, given the classes.
 
-Comparison. ArithmeticTensorPricesPartII §8.1(c), in the dyadic reading, and PlanarPricesInPositiveCharacteristic §2.4 (c_m), modulo m, state the same implication without the four class hypotheses, with locators; the library's term carries the classes as hypotheses, and NoPatchRuleByDiagonalization §4.3(b) says how 13.1 and the classes give those inputs. The classes are closed in NoPatchRuleByDiagonalizationPartII §3.2(b) (OL) and §4.3 (SR), and in the planned NoPatchRuleByDiagonalizationPartIII, which writes the routes of (PC), given the names and sums of PlanarPricesInPositiveCharacteristic §2.2(c), and of (CS); with these terms supplied, the library applies the implication in its final statement (FF/NoPatch.lean, no_patch, FF being lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices). No statement here rests on these comparisons.
+Comparison. ArithmeticTensorPricesPartII §8.1(c), in the dyadic reading, and PlanarPricesInPositiveCharacteristic §2.4 (c_m), modulo m, state the same implication without the four class hypotheses, with locators; the library's term carries the classes as hypotheses, and NoPatchRuleByDiagonalization §4.3(b) says how 13.1 and the classes give those inputs. The classes are closed in NoPatchRuleByDiagonalizationPartII §3.2(b) (OL) and §4.3 (SR), and in NoPatchRuleByDiagonalizationPartIII §3.4 for (PC), given the class (NS) of its §2.4 (the names and sums of PlanarPricesInPositiveCharacteristic §2.2(c)), and §7.4 for (CS); with these terms supplied, the library applies the implication in its final statement (FF/NoPatch.lean, no_patch, FF being lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices). No statement here rests on these comparisons.
 
 **Checks.**
 
@@ -904,7 +904,7 @@ Prove: given (PC), (OL), (SR) and (CS), in every reading φ, if PR_φ holds, the
 
 Locator: OAI26lib, D/GrammarStep.lean (PatchImpliesCompression.stepFlavor, whose term discards the hypothesis t ≥ 100).
 
-*Needs:* 5.1, 6.2, 11.5, 12.1; NoPatchRuleByDiagonalization 3.2; NoPatchRuleByDiagonalization 3.4; NoPatchRuleByDiagonalization 4.1.
+*Needs:* 5.1, 6.2, 11.5, 12.1; NoPatchRuleByDiagonalization §3.2; NoPatchRuleByDiagonalization §3.4; NoPatchRuleByDiagonalization §4.1.
 
 Route: let p, z, t ∈ ℕ. (CS) at the shrink 12·2^(p+1) gives K ≥ 1 and σ with a separator scheme for (A, 12·2^(p+1), K) of at most (A + 2)^σ letters for every A; PR_φ at K gives M such that E(K, M, λ′, η′, W) holds for all large W whenever λ′, η′ > 2M (6.2). With the parameters (2^(p+1), K, M), λ > 2M and η ≥ λ (5.1), so 12.1 gives T₀, and at a scale with T ≥ T₀ every such family has a compression by 11.5. No step uses t ≥ 100.
 
@@ -920,7 +920,7 @@ The two readings in one statement; the classes taken by each layer; slabs of wid
 
 ### Dependencies
 
-13.1 uses 5.1, 6.2, 11.5, 12.1, NoPatchRuleByDiagonalization 3.2, NoPatchRuleByDiagonalization 3.4, NoPatchRuleByDiagonalization 4.1 and NoPatchRuleByDiagonalization 4.3. 13.2 uses 5.1, 6.2, 11.5, 12.1, NoPatchRuleByDiagonalization 3.2, NoPatchRuleByDiagonalization 3.4 and NoPatchRuleByDiagonalization 4.1.
+13.1 uses 5.1, 6.2, 11.5, 12.1, NoPatchRuleByDiagonalization §3.2, NoPatchRuleByDiagonalization §3.4, NoPatchRuleByDiagonalization §4.1 and NoPatchRuleByDiagonalization §4.3. 13.2 uses 5.1, 6.2, 11.5, 12.1, NoPatchRuleByDiagonalization §3.2, NoPatchRuleByDiagonalization §3.4 and NoPatchRuleByDiagonalization §4.1.
 
 ## Downstream consumers
 
@@ -947,13 +947,14 @@ This roadmap owns:
 Stated by other roadmaps and not restated here:
 
 - NoPatchRuleByDiagonalization: readings, ω_φ and expansions (§1.1); nearness and its calculus (§1.2); scales (§1.3); port maps (Layer 2), panels with b terminals (§2.1) and cuts (§2.3); local rules, smallness, partition functions, patches, pieces and the patch rule PR_φ (§3.2); sockets, realisation, kits with heat, decks and full kits (§3.3); configurations, costs, weights, cost gates, κ_φ, bundle values, slabs, compressions and the compression property CP_φ (§3.4); the classes (PC), (OL), (SR) and (CS) as named statements (§4.1); the input (I2_φ) as a named statement (§4.3), whose route is 13.1.
-- NoPatchRuleByDiagonalizationPartVII: masses and configurations of unweighted kits (§1.1), projections and the unique-lift criterion (§§2.1, 2.2 and 2.4), refinements, the four-port recoding and trimming (§§3.1–3.3), full kits over their decks, aggregate weights and the regrouped bundle value (§§4.1–4.3), transfer and socket counts (§§5.1 and 5.2), terminal observations, additivity and #m ≤ mass_q(m) (§8.1), the count of families of multisets (§8.2(iii)), cut decks, descriptors and their bounds (§§9.1–9.3), exhibits, their identities, the bound on ports and the factorised weight with its boundary count (§§11.1–11.4), alternatives, catalogs and the expanded deck (§§12.1–12.3), and the bijection of choices with its accounting (§§13.1 and 13.2): the statements the filed text lists as (G1)–(G10).
+- NoPatchRuleByDiagonalizationPartVII: masses and configurations of unweighted kits (§1.1), projections and the unique-lift criterion (§§2.1, 2.2 and 2.4), refinements, the four-port recoding and trimming (§§3.1–3.3), full kits over their decks, aggregate weights and the regrouped bundle value (§§4.1–4.3), transfer and socket counts (§§5.1 and 5.2), boundaries of a width (§7.1), terminal observations, additivity and #m ≤ mass_q(m) (§8.1), the count of families of multisets (§8.2(iii)), cut decks, descriptors and their bounds (§§9.1–9.3), exhibits, their identities, the bound on ports and the factorised weight with its boundary count (§§11.1–11.4), alternatives, catalogs and the expanded deck (§§12.1–12.3), and the bijection of choices with its accounting (§§13.1 and 13.2).
 - NoPatchRuleByDiagonalizationPartII: windows with ports and substitution (§3.3); the routes of (OL) and (SR) (§§3.2 and 4.3), a comparison only.
+- NoPatchRuleByDiagonalizationPartIII: the routes of (NS), (PC) and (CS) (§§2.4, 3.4 and 7.4), with the separator constant of (CS) (§7.4), a comparison only.
 - PlanarPricesInPositiveCharacteristic §2.2: environments and tests, panel certificates, separator schemes, the classes (a), (b), (d) and (e) and the constant of (e); §2.4: the input (c_m), a comparison only.
 - ArithmeticTensorPricesPartII §8.1: its input (c), a comparison only.
 - The bound on partition functions used in 7.5 is a route step (at most 2^(W·n) choices of states, each a product of weights in {−1, 0, 1}), not a statement.
 
-Not in this part: the routes of the statements of NoPatchRuleByDiagonalizationPartVII; the routes of the classes (NoPatchRuleByDiagonalizationPartII and the planned NoPatchRuleByDiagonalizationPartIII); the use of the compression property in the two phases and the final assembly (the planned NoPatchRuleByDiagonalizationPartIX and NoPatchRuleByDiagonalizationPartX). No statement here is unconditional in the classes, and no explicit value of T₀ is stated.
+Not in this part: the routes of the statements of NoPatchRuleByDiagonalizationPartVII; the routes of the classes (NoPatchRuleByDiagonalizationPartII §§3.2 and 4.3 for (OL) and (SR), NoPatchRuleByDiagonalizationPartIII §§2.4, 3.4 and 7.4 for (NS), (PC) and (CS)); the use of the compression property in the two phases and the final assembly (the planned NoPatchRuleByDiagonalizationPartIX and NoPatchRuleByDiagonalizationPartX). No statement here is unconditional in the classes, and no explicit value of T₀ is stated.
 
 ## Exact supplier contracts
 
@@ -962,7 +963,7 @@ Not in this part: the routes of the statements of NoPatchRuleByDiagonalizationPa
 - `Fintype.prod_sum` (`Mathlib/Algebra/BigOperators/Ring/Finset.lean`): a finite product of finite sums is the sum over the families of indices of the products (3.2, 4.3).
 - `Filter.atTop` (`Mathlib/Order/Filter/AtTopBot/Defs.lean`) and `Filter.comap` (`Mathlib/Order/Filter/Defs.lean`): "for all large W" and "at every scale with T large" (6.2, 12.1), with `Filter.eventually_atTop` (`Mathlib/Order/Filter/AtTopBot/Basic.lean`) and `Filter.eventually_comap` (`Mathlib/Order/Filter/Map.lean`) to extract thresholds.
 - `Finset.abs_sum_le_sum_abs` (`Mathlib/Algebra/Order/BigOperators/Group/Finset.lean`): the bound on partition functions and on low parts (4.3, 7.5).
-- `Fintype.prod_sigma` (`Mathlib/Data/Fintype/BigOperators.lean`) and `Nat.card`: regrouping over the parts of a bundle and the counts (9.1, 1.5).
+- `Fintype.prod_sigma` (`Mathlib/Data/Fintype/BigOperators.lean`) and `Nat.card` (`Mathlib/SetTheory/Cardinal/Finite.lean`): regrouping over the parts of a bundle and the counts (9.1, 1.5).
 
 ### From Tau Ceti
 
@@ -984,6 +985,7 @@ Not in this part: the routes of the statements of NoPatchRuleByDiagonalizationPa
 - §1.1: unweighted kits, structural configurations and masses (1.4, 3.1); §2.1, §2.2 and §2.4: projections, their action on configurations and the unique-lift criterion (1.5, 2.2); §3.1: refinements keep bundle values (2.2, 11.3, 11.4); §3.2: matching patterns and the four-port recoding (2.1, 2.2); §3.3: trimming (1.5, 11.4).
 - §4.1–§4.3: the projection of a full kit onto its deck, aggregate weights, and bundle values regrouped over structural configurations (1.5, 7.4, 9.3, 9.4).
 - §5.1 and §5.2: transfer along equal multisets and socket counts (3.1).
+- §7.1: boundaries of a width, over which the factorised weight is summed (9.1).
 - §8.1: terminal observations, additivity and #m ≤ mass_q(m) for q ≥ 1 (1.5, 6.3); §8.2(iii): the count of families of multisets (1.5).
 - §9.1–§9.3: cut decks, layouts, descriptors and their bounds (1.2, 2.1, 6.1, 6.3, 7.2, 7.3, 7.5).
 - §11.1–§11.4: exhibits given (OL), their identities, the bound on ports given (SR), the factorised weight and the count of boundaries (6.3, 7.1, 7.5, 9.1, 9.2).
@@ -992,6 +994,10 @@ Not in this part: the routes of the statements of NoPatchRuleByDiagonalizationPa
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartII
 
 - §3.3: windows with ports, substitution in panels and the glued map, for the fresh alternatives (6.3). §3.2(b) and §4.3, the routes of (OL) and (SR), are named in the comparison of 13.1 only.
+
+### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartIII
+
+- §§2.4, 3.4 and 7.4: the routes of (NS), (PC) and (CS), named in the comparison of 13.1 only; §7.4, the separator schemes with K = 1025^(32768a)·(8a + 1) at shrink a, read at shrink 12a in the Check of 12.1. No statement here rests on them.
 
 ### From TauCetiRoadmap.PlanarPricesInPositiveCharacteristic
 
