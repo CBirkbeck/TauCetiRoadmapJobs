@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GlobalShtukasAndFunctionFieldLanglands~25",
+  "head": "b41d2ab3836ed11adbef8c1f9d42ce677634d9ff",
+  "pr": 7284,
+  "folder": "GlobalShtukasAndFunctionFieldLanglands",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 33 changed lines since 7ae4c71: all in the generated STATUS.md and PROGRESS.md, merged from main; README and Suggested.lean unchanged; no sampled section changed; the cited sections AL.0.6.1 and AL.3.10 of AutomorphicLFunctionsAndLocalFactors identical to 7ae4c71; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no message; all automatic checks passed; one small correction (merge order with #6711 missing from the description); fingerprint report not available.",
+  "text": "bf62a7ab3c345ce3",
+  "supplier_gaps": "add"
+ }
+}
