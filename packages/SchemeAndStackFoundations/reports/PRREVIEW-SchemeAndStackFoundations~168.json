@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~168",
+  "head": "2ce376fc0335f98919c3cad6b9af7abc022b8d8c",
+  "pr": 7685,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 334 changed lines since 784cd2c; the seven supplier sections (0.32-0.34, 2.26-2.29) recomputed on explicit instances with an adversarial table; five Stacks tags read in the Stacks book; 19 Tau Ceti and 5 Mathlib declarations opened at the pins; dependency check (0 problems) and section check (0 findings) rerun; Suggested.lean elaborates with sorry warnings only; none of the 15 sampled targets lies in the change; all automatic checks passed",
+  "text": "c8d4c5b23a89783b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2ce376fc0335f98919c3cad6b9af7abc022b8d8c",
+   "head": "0eaa5754a7fa7d752c8b47169a46f9e0c9eb91d8",
+   "findings": 5,
+   "lines": 21,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true,
+   "onto": "c0f4f7ce89f8b2c7dac37843c868199dc476f9ad"
+  }
+ }
+}
