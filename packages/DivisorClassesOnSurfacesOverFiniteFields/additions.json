@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "universe-lift-sheaf-cohomology",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 2: sites and scheme cohomology",
+      "id": "2.26",
+      "title": "Universe invariance of sheaf cohomology"
+    },
+    {
+      "slug": "abelian-variety-in-jacobian",
+      "supplier": "JacobianChallenge",
+      "layer": "Layer E: abelian varieties",
+      "id": "E.8",
+      "title": "Abelian varieties in Jacobians of curves"
+    }
+  ]
+}
