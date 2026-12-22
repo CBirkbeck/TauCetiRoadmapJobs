@@ -255013,10 +255013,42 @@
    "reported": "2026-12-22",
    "reporter": "codex gpt-6-astra",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41651#issuecomment-7931697119"
+  },
+  {
+   "kind": "gap",
+   "source": "JLS",
+   "locator": "the proof of Lemma 8, p. 6",
+   "says": "the source applies Lemma 7 with r = √((h−1)m/Δ) without checking r ≥ 1, while Δ is only an upper bound for the degrees",
+   "should": "allow every r > 0 when h ≥ 2",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "EdgeSeparatorsOfMinorSparseGraphs",
+   "job": "RT-EdgeSeparatorsOfMinorSparseGraphs~2a",
+   "board_pr": 41973,
+   "head": "130c510",
+   "reported": "2026-12-22",
+   "reporter": "claude claude-opus-5-6",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41973#issuecomment-7932414646"
+  },
+  {
+   "kind": "misprint",
+   "source": "JLS",
+   "locator": "the proof of Theorem 1, p. 8",
+   "says": "Fact 5(iii) puts the edges at a vertex in one bag",
+   "should": "Fact 5(i)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "EdgeSeparatorsOfMinorSparseGraphs",
+   "job": "RT-EdgeSeparatorsOfMinorSparseGraphs~2a",
+   "board_pr": 41973,
+   "head": "130c510",
+   "reported": "2026-12-22",
+   "reporter": "claude claude-opus-5-6",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/41973#issuecomment-7932414646"
   }
  ],
- "scanned_to": "2026-12-22T00:29:10Z",
- "updated": "2026-12-22T00:37:11Z",
+ "scanned_to": "2026-12-22T01:00:42Z",
+ "updated": "2026-12-22T01:02:09Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
