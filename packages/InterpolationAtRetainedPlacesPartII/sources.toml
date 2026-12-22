@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "InterpolationAtRetainedPlacesPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 8.2 (p. 171) with Theorem 8.19 (p. 175); Section 15.1.1 (p. 398); Theorem 15.1 (p. 399); Section 15.1.4 (p. 401); the paragraph \"Cancellation of the discriminant in the height bound\" (p. 412)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T16:01:16Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 175, 399, 400 and 412). Cited by printed number and page only, never by lines of build/main.tex, which the filing used. Same key as in the other packages of this family."
+cited_for = ["Scope", "35"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 3.29 (p. 50), Definition 3.30 (p. 51), Section 3.5.1 (p. 62), Definition 3.42 and Proposition 3.43 (p. 63)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T16:02:55Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked on pp. 47, 62 and 63). Same key as in the other packages of this family."
+cited_for = ["35"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank: Ambient (Budget, Scenery, Production, Snapshot, Match, Ink, Performance, Playhouse, Drum, Pitch, Capacity, Premises, Booking, Provisions, Choreography, Menu, Supply, Offers); Arrow (Raw, Screen, Stencil, Refrain, Score); Dense/Canopy; and, for the comparison with Part I, lean/OAI/NumberTheory/RankCircuits/Frost (Spin, Coat, Twist); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Ambient/Premises.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Ambient/Premises.lean"
+fetched_at = "2026-12-22T16:11:08Z"
+sha256 = "e3c879f9814f523829895a36bdfb5bca98c8a9b9a3a30de0fcfc876e11b7c948"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/Ambient/Premises.lean (Scenery.Privileges, Premises, premises). Ambient/Booking, Provisions, Choreography, Scenery, Budget, Production, Snapshot, Match, Playhouse, Performance, Ink, Menu/Baskets, Menu/Placard, Supply/Roller, Supply/Tempo, Supply/Guest, Supply/Steps, Supply/Supply, Supply/LiftCurtain and RankCircuits/Frost/Spin, Twist, Coat were read at the same commit through the sources service. The filed line ranges are file lines (checked for Premises, Booking, Provisions, Choreography, Scenery and Roller). Consulted as text, not built; cited by path and declaration name. The same library is keyed OAI26lib in the other packages of this family."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34"]
