@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicWeakFactorizationSystems~4",
+  "head": "39f634fe6b53af1ea93427048818bd874b9c9015",
+  "pr": 7683,
+  "folder": "AlgebraicWeakFactorizationSystems",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 441 changed lines since 784cd2c. Checked every added or changed statement (2.1.1-2.1.4, 3.1.2, 3.2.2, 6.2.3, 7.2.1-7.2.3, 7.4.1, 7.4.2, the new Checks, three Lean declarations) against Bourke-Garner arXiv v3, Garner-Kedziorek-Riehl arXiv v1 and Rosicky arXiv v2, and the cited sections of WeakFactorizationSystems and AccessibleLimits; sampled sections 2.1, 2.2, 4.2, 7.1, 7.2, 7.4 fall in the change. One finding (P1): section numbers 2.1.1 and 7.2.2 change subject against main. Suggested.lean elaborates (sorry only), signatures printed, one-tactic probe run; dependency check 0 problems, section check 0 findings; the one automatic failure (import of another roadmap's module) is real and is a format note. Previous correction repaired.",
+  "text": "7a2fb1e89f09ed91",
+  "supplier_gaps": "add"
+ }
+}
