@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IntegralClosureOfIdealsAndReductionsPartII~6",
+  "head": "02752b86c0ff761407bceb663bdef3541fde2a6f",
+  "pr": 7690,
+  "folder": "IntegralClosureOfIdealsAndReductionsPartII",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since dfe5efa: the repair of the previous C01 (locality dropped from 6.8 (b)) recomputed on nonlocal instances, its Checks and its three citations in ResolutionInPositiveCharacteristic resolved; the pull request's title and description checked against this head and the change against main; all automatic checks passed, depcheck 0 problems and section check 0 findings on rerun, Suggested.lean elaborates with 18 sorry warnings only; seeded sample lies in untouched text and was not rechecked.",
+  "text": "42f497152fc01337",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "02752b86c0ff761407bceb663bdef3541fde2a6f",
+   "head": "02752b86c0ff761407bceb663bdef3541fde2a6f",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/ResolutionInPositiveCharacteristic/README.md`, line 918 (the §6.8 entry under \"From TauCetiRoadmap.IntegralClosureOfIdealsAndReductionsPartII\"), \"(b) if R ⊇ A is a local subrin",
+    "where": "ResolutionInPositiveCharacteristic README line 918, its supplier-contract entry for §6.8",
+    "raised": "PRREVIEW-IntegralClosureOfIdealsAndReductionsPartII~6"
+   }
+  ]
+ }
+}
