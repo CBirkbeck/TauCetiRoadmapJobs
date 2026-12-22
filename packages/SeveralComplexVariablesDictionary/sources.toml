@@ -1,0 +1,376 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SeveralComplexVariablesDictionary"
+
+[[source]]
+id = "GS26"
+authors = "Sam Gunningham, Pavel Safronov"
+title = "Deformation quantization and perverse sheaves"
+year = 2023
+venue = "Duke Math. J. 175, no. 6 (2026), 1067-1161"
+doi = "10.1215/00127094-2025-0041"
+arxiv = "2312.07595v3"
+locator_scheme = "section"
+locator = "§1.1–1.2 (symplectic and contact manifolds, contactification); §3.1 (formal and analytic microdifferential operators); Definitions 3.2–3.3 (holonomic, regular holonomic Ê-modules); §3.2 with Definition 3.6 (de Rham microlocalization along a Legendrian); §3.3 (half twists, the anti-involution); §3.4 with Definitions 3.8–3.9 (regular and simple along a Legendrian); §3.5 with Definitions 3.12–3.13 (quantized contact transformations); §3.6 (globalization: the microdifferential algebroid); §4.1 with Remark 4.3 (WKB-differential operators); §4.2 (globalization of the WKB algebroid)"
+url = "https://arxiv.org/abs/2312.07595v3"
+fetched_from = "https://arxiv.org/pdf/2312.07595v3"
+fetched_at = "2026-12-22T08:36:16Z"
+sha256 = "91219226dc6d33d87a6c6fe6bc4affa05d7a40296f3c31cc755b81d1850ebb7a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3, read; the Duke version (2026) is cited by the same section numbers, to be checked against the published numbering by the design"
+cited_for = ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]
+
+[[source]]
+id = "Kus24"
+authors = "Yuta Kusakabe"
+title = "Oka properties of complements of holomorphically convex sets"
+year = 2020
+arxiv = "2005.08247v2"
+locator_scheme = "theorem"
+locator = "Definition 1.1 (Oka manifold, convex approximation property); §1, the paragraphs after Theorem 1.2 (density property, ℂ-complete vector fields) and before Definition 1.1 (Gromov ellipticity, dominating sprays on vector bundles); Definitions 2.1–2.2 and the paragraph after Definition 2.2 (π-sprays, convex ellipticity, the Oka property of a holomorphic submersion in lifting–approximation form); Definition 3.1 (fibred density property)"
+url = "https://arxiv.org/abs/2005.08247v2"
+fetched_from = "https://arxiv.org/pdf/2005.08247v2"
+fetched_at = "2026-12-22T08:37:06Z"
+sha256 = "9bcf09ee05d8a2d883467abd8bcfe893e7bf08f69ead7c20f697e68ceb09f5e8"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read; published Ann. of Math. 199 (2024), no. 2"
+cited_for = ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7"]
+
+[[source]]
+id = "Kim25"
+authors = "Sung-Yeon Kim"
+title = "Rationality of proper holomorphic maps between bounded symmetric domains of the first kind"
+year = 2023
+arxiv = "2305.01875v1"
+locator_scheme = "section"
+locator = "§1 (statements on Shilov boundaries and Kobayashi metrics); §2.1 (the type-one domains D_{p,q}, their boundary orbits and the Shilov boundary as the closed orbit)"
+url = "https://arxiv.org/abs/2305.01875v1"
+fetched_from = "https://arxiv.org/pdf/2305.01875v1"
+fetched_at = "2026-12-22T08:37:14Z"
+sha256 = "04c332d82f808d00685f5bce77e88bb1f4878532082008aefdbaa093e8f79fe0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1 (titled 'of the first kind'), read; published Duke Math. J. 174 (2025), no. 8 as 'of type one'"
+cited_for = ["3.2", "3.3", "3.5"]
+
+[[source]]
+id = "KLMM26"
+authors = "Hokuto Konno, Jianfeng Lin, Anubhav Mukherjee, Juan Muñoz-Echániz"
+title = "On four-dimensional Dehn twists and Milnor fibrations"
+year = 2024
+arxiv = "2409.11961v1"
+locator_scheme = "section"
+locator = "§1.1 (isolated hypersurface singularities, links, the Milnor fibration and its monodromy, the geometric genus p_g)"
+url = "https://arxiv.org/abs/2409.11961v1"
+fetched_from = "https://arxiv.org/pdf/2409.11961v1"
+fetched_at = "2026-12-22T08:37:26Z"
+sha256 = "2e280fb5573e21dcf3e6ded90ccd4cf779b01e13d8a52ed94aba7a1e1c106b51"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1, read; published Duke Math. J. 175 (2026), no. 17"
+cited_for = ["4.1", "4.2", "4.3", "4.5"]
+
+[[source]]
+id = "BV24"
+authors = "Sayani Bera, Kaushal Verma"
+title = "Uniform non-autonomous basins of attraction"
+year = 2022
+arxiv = "2211.15169v4"
+locator_scheme = "equation"
+locator = "§1, the definition of the non-autonomous basin and the uniform attraction bounds (1.1); Theorem 1.1"
+url = "https://arxiv.org/abs/2211.15169v4"
+fetched_from = "https://arxiv.org/pdf/2211.15169v4"
+fetched_at = "2026-12-22T08:37:35Z"
+sha256 = "181cf878365228c47474d6b8d58baa32b30cd056f299881f6c5770f36f1008c9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v4, read; published Invent. Math. 238 (2024), no. 3"
+cited_for = ["2.8", "2.9"]
+
+[[source]]
+id = "SX25"
+authors = "Nikhil Savale, Ming Xiao"
+title = "Kähler-Einstein Bergman metrics on pseudoconvex domains of dimension two"
+year = 2023
+venue = "Duke Math. J. 174, no. 9 (2025), 1875-1899"
+doi = "10.1215/00127094-2024-0071"
+arxiv = "2309.10595v2"
+locator_scheme = "section"
+locator = "§2 (Levi form, pseudoconvexity, the Levi distribution and finite type in the sense of Kohn/Bloom–Graham, equation (2.2))"
+url = "https://arxiv.org/abs/2309.10595v2"
+fetched_from = "https://arxiv.org/pdf/2309.10595v2"
+fetched_at = "2026-12-22T08:37:45Z"
+sha256 = "88747c2d5be67d5cc4c3ceac320f95b681da9d9ad5e2af178e5a05e6eb75eeb9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read; published Duke Math. J. 174 (2025), no. 9"
+cited_for = ["3.6", "3.7"]
+
+[[source]]
+id = "FKW24"
+authors = "Benson Farb, Mark Kisin, Jesse Wolfson"
+title = "Essential dimension via prismatic cohomology"
+year = 2021
+venue = "Duke Math. J. 173, no. 15 (2024), 3059-3106"
+doi = "10.1215/00127094-2023-0071"
+arxiv = "2110.05534v2"
+locator_scheme = "theorem"
+locator = "Theorem 3 of the introduction and Corollary 3.3.19 (tube type used through the condition c(Σ) = Σ)"
+url = "https://arxiv.org/abs/2110.05534v2"
+fetched_from = "https://arxiv.org/pdf/2110.05534v2"
+fetched_at = "2026-12-22T08:37:55Z"
+sha256 = "f281f903f7a1836ef0eb7abe718c78e72f481d059cecb91dd237e6ecfe83b26b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read; published Duke Math. J. 173 (2024), no. 15"
+cited_for = ["3.4"]
+
+[[source]]
+id = "FT24"
+authors = "Soheyla Feyzbakhsh, Richard P. Thomas"
+title = "Rank $r$ DT theory from rank $0$"
+year = 2021
+venue = "Duke Math. J. 173, no. 11 (2024), 2063-2116"
+doi = "10.1215/00127094-2023-0050"
+arxiv = "2103.02915v3"
+locator_scheme = "equation"
+locator = "equation (67) and the paragraph around it (Behrend-weighted Euler characteristics; the paper's use of Milnor fibres is through the Behrend function)"
+url = "https://arxiv.org/abs/2103.02915v3"
+fetched_from = "https://arxiv.org/pdf/2103.02915v3"
+fetched_at = "2026-12-22T08:38:05Z"
+sha256 = "158e392e4d2d7f6b9d106e5b793a04b51c3e9ec695a7474380211f57254d9d60"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3, read"
+cited_for = ["4.3"]
+
+[[source]]
+id = "FdBP24"
+authors = "Javier Fernández de Bobadilla, Tomasz Pełka"
+title = "Symplectic monodromy at radius zero and equimultiplicity of $μ$-constant families"
+year = 2022
+venue = "Ann. of Math. (2) 200(1): 153-299 (2024)"
+doi = "10.4007/annals.2024.200.1.4"
+arxiv = "2204.07007v5"
+locator_scheme = "section"
+locator = "§1, Question 1.2 and the paragraph before it (topological type of germs); §8, the statement on embedded topological type of μ-constant families"
+url = "https://arxiv.org/abs/2204.07007v5"
+fetched_from = "https://arxiv.org/pdf/2204.07007v5"
+fetched_at = "2026-12-22T08:38:26Z"
+sha256 = "2ae607f33bbd05bf1a33c8c8d1c719bb539806fb84097b64804efccc1f51f82e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v5, read; published Ann. of Math. 200 (2024), no. 1"
+cited_for = ["4.4"]
+
+[[source]]
+id = "FL11"
+authors = "Franc Forstneric, Finnur Larusson"
+title = "Survey of Oka theory"
+year = 2010
+venue = "New York J. Math., 17a (2011), 1-28"
+arxiv = "1009.1934v3"
+locator_scheme = "section"
+locator = "the convex approximation property (CAP) and the definition of Oka manifolds; the definitions of sprays, dominating sprays and elliptic manifolds with the Lie group example"
+url = "https://arxiv.org/abs/1009.1934v3"
+fetched_from = "https://arxiv.org/pdf/1009.1934v3"
+fetched_at = "2026-12-22T08:38:51Z"
+sha256 = "17b0ca3f662a0163308f90e57fc239cc8cffdfe3b890135a56274605685ae1ca"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3, read; New York J. Math. 17a (2011)"
+cited_for = ["2.4", "2.5", "2.6"]
+
+[[source]]
+id = "FK22"
+authors = "Franc Forstneric, Frank Kutzschebauch"
+title = "The first thirty years of Andersen-Lempert theory"
+year = 2021
+venue = "Anal. Math., 48(2):489-544, 2022"
+doi = "10.1007/s10476-022-0130-1"
+arxiv = "2111.08802v2"
+locator_scheme = "theorem"
+locator = "Definition 1.2 (density property) and §1 (complete holomorphic vector fields and their flows)"
+url = "https://arxiv.org/abs/2111.08802v2"
+fetched_from = "https://arxiv.org/pdf/2111.08802v2"
+fetched_at = "2026-12-22T08:39:04Z"
+sha256 = "67f540af0077f6a325a7bbb6a3b13c09545c91971d5434197151e43da2d474f1"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read; Anal. Math. 48 (2022)"
+cited_for = ["2.2", "2.3"]
+
+[[source]]
+id = "AAF16"
+authors = "Alberto Abbondandolo, Leandro Arosio, John Erik Fornæss, Pietro Majer, Han Peters, Jasmin Raissy, Liz Vivas"
+title = "A survey on non-autonomous basins in several complex variables"
+year = 2013
+arxiv = "1311.3835v2"
+locator_scheme = "section"
+locator = "§1 (the basin of attraction of a sequence of automorphisms with a common attracting fixed point; uniform bounds)"
+url = "https://arxiv.org/abs/1311.3835v2"
+fetched_from = "https://arxiv.org/pdf/1311.3835v2"
+fetched_at = "2026-12-22T08:39:13Z"
+sha256 = "17596c9efad4504fa008bbedbbe16613975db7a5e58619050d8e3a034074988c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read"
+cited_for = ["2.8", "2.9"]
+
+[[source]]
+id = "PS04"
+authors = "Pietro Polesello, Pierre Schapira"
+title = "Stacks of quantization-deformation modules on complex symplectic manifolds"
+year = 2003
+venue = "Int. Math. Res. Not. 49 (2004), pp. 2637-2664"
+arxiv = "math/0305171v2"
+locator_scheme = "section"
+locator = "§8 (the ring of WKB-differential operators on T*X and its globalization on complex symplectic manifolds)"
+url = "https://arxiv.org/abs/math/0305171v2"
+fetched_from = "https://arxiv.org/pdf/math/0305171v2"
+fetched_at = "2026-12-22T08:39:21Z"
+sha256 = "24b0e816907fddcd4a48c6e826fbdb058f6f821e0900d65703e9773c7a9e17ec"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read; Int. Math. Res. Not. 2004"
+cited_for = ["1.9"]
+
+[[source]]
+id = "Dem20"
+authors = "Jean-Pierre Demailly"
+title = "Recent results on the Kobayashi and Green-Griffiths-Lang conjectures"
+year = 2018
+arxiv = "1801.04765v2"
+locator_scheme = "section"
+locator = "§1.A (chains of analytic discs, the Kobayashi pseudodistance on a complex space, Kobayashi hyperbolicity, monotonicity under holomorphic maps)"
+url = "https://arxiv.org/abs/1801.04765v2"
+fetched_from = "https://arxiv.org/pdf/1801.04765v2"
+fetched_at = "2026-12-22T08:39:44Z"
+sha256 = "9e3cc9b6f77e87a03f0c216309f946c2ab9ea265e0b9a132e705f1b17f15c1dd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read"
+cited_for = ["3.1"]
+
+[[source]]
+id = "KS12"
+authors = "Masaki Kashiwara, Pierre Schapira"
+title = "Deformation quantization modules"
+year = 2010
+arxiv = "1003.3304v3"
+locator_scheme = "section"
+locator = "§2.1 (algebroids over a commutative ring: stacks of linear categories locally equivalent to one-object categories)"
+url = "https://arxiv.org/abs/1003.3304v3"
+fetched_from = "https://arxiv.org/pdf/1003.3304v3"
+fetched_at = "2026-12-22T08:40:03Z"
+sha256 = "d28849c09ec06efb6f5ec7eb7ce4539622005eb46142c10ab6716a754eb6049e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3, read; Astérisque 345 (2012)"
+cited_for = ["1.5", "1.9"]
+
+[[source]]
+id = "DS07"
+authors = "Andrea D'Agnolo, Pierre Schapira"
+title = "Quantization of complex Lagrangian submanifolds"
+year = 2005
+venue = "Adv. Math. 213 no. 1 (2007), 358-379"
+doi = "10.1016/j.aim.2006.12.009"
+arxiv = "math/0506064v2"
+locator_scheme = "section"
+locator = "the definition of modules regular and simple along a Lagrangian, and the twisted simple modules along a Lagrangian"
+url = "https://arxiv.org/abs/math/0506064v2"
+fetched_from = "https://arxiv.org/pdf/math/0506064v2"
+fetched_at = "2026-12-22T08:40:15Z"
+sha256 = "6a39649a127478bebe688c0d63e6a211784aaeebd566d37d83e6a888fe93952c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read; Adv. Math. 213 (2007)"
+cited_for = ["1.6", "1.8"]
+
+[[source]]
+id = "MilSVI"
+authors = "James S. Milne"
+title = "Introduction to Shimura varieties"
+year = 2017
+locator_scheme = "section"
+locator = "§1 (Hermitian symmetric domains; the example of bounded symmetric domains; Theorem 1.21 and the classification Theorem 1.25)"
+url = "https://www.jmilne.org/math/xnotes/svi.pdf"
+fetched_from = "https://www.jmilne.org/math/xnotes/svi.pdf"
+fetched_at = "2026-12-22T08:41:01Z"
+sha256 = "f637e61735ff9cf9730c43d978d8f05185685a37d5e1920fc3347061c83d7c7e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "author's notes (jmilne.org), read; cited by section and statement numbers"
+cited_for = ["3.2", "3.3", "3.4"]
+
+[[source]]
+id = "BG77"
+authors = "Thomas Bloom, Ian Graham"
+title = "On type conditions for generic real submanifolds of C^n"
+year = 1977
+doi = "10.1007/BF01425739"
+locator_scheme = "section"
+locator = "the definition of type for generic real submanifolds of ℂⁿ and its agreement with Kohn's type for hypersurfaces in ℂ² (Invent. Math. 40 (1977), 217–243)"
+url = "https://doi.org/10.1007/BF01425739"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.7"]
+
+[[source]]
+id = "Sea19"
+authors = "José Seade"
+title = "On Milnor’s fibration theorem and its offspring after 50 years"
+year = 2018
+venue = "Bulletin of the American Mathematical Society 56"
+doi = "10.1090/bull/1654"
+arxiv = "1810.08673v1"
+locator_scheme = "section"
+locator = "§3 (local conical structure of analytic sets) and §4 (the classical fibration theorems for complex singularities)"
+url = "https://arxiv.org/abs/1810.08673v1"
+fetched_from = "https://arxiv.org/pdf/1810.08673v1"
+fetched_at = "2026-12-22T08:41:26Z"
+sha256 = "502055708b1071038f27d8f01b9a61e770ee2bfc583f0b48e37f87e6870103e3"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1, read; Bull. Amer. Math. Soc. 56 (2019), 281–348"
+cited_for = ["4.2", "4.3"]
+
+[[source]]
+id = "CNPP06"
+authors = "C. Caubel, A. Nemethi, P. Popescu-Pampu"
+title = "Milnor open books and Milnor fillable contact 3-manifolds"
+year = 2004
+venue = "Topology 45 (2006), 673-689"
+arxiv = "math/0409160v2"
+locator_scheme = "section"
+locator = "the canonical contact structure on the link of an isolated singularity (Milnor fillable contact manifolds) and its independence of the embedding"
+url = "https://arxiv.org/abs/math/0409160v2"
+fetched_from = "https://arxiv.org/pdf/math/0409160v2"
+fetched_at = "2026-12-22T08:41:32Z"
+sha256 = "c5efbe2271fe288250fc06b95e7983db09aaf631c33a0add1e166ccf40298895"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2, read; Topology 45 (2006)"
+cited_for = ["4.2"]
