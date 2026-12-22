@@ -1,6 +1,6 @@
 # Roadmap: arithmetic tensor product formula, part II
 
-**Summary.** The programme this roadmap serves ends in three results, reached in the source collection's formal assemblies from named inputs, among them modular prices that later parts of its family state: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions); the rank of such a curve equals the order of its L-function at s = 1 (RankAndOrderOfVanishingForRationalEllipticCurves); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TorsorPointsAndPairingIncrementsForTateShafarevichClasses). This roadmap is the second of ten parts, after ArithmeticTensorProductFormula, restating the formal library behind the tensor chapter of a machine-written manuscript on the Riemann hypothesis for elliptic curves over ℚ; the later parts of the family build their prices, flats and modular prices on it, and it proves none of the three results itself. It holds what needs neither a flat nor arithmetic:
+**Summary.** The programme this roadmap serves ends in three results, reached in the source collection's formal assemblies from named inputs, among them modular prices that later parts of its family state: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions); the rank of such a curve equals the order of its L-function at s = 1 (RankAndOrderOfVanishingForRationalEllipticCurves); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TorsorPointsAndPairingIncrementsForTateShafarevichClasses). This roadmap is the second of ten parts, after ArithmeticTensorProductFormula, on the tensor geometry that a machine-written manuscript on the Riemann hypothesis for elliptic curves over ℚ and its formal library use; the later parts of the family build their prices, flats and modular prices on it, and it proves none of the three results itself. It holds what needs neither a flat nor arithmetic:
 - a family of Gaussian scale mixtures ν_t and Λ on every finite-dimensional real inner product space;
 - prices on any set of sites at any width function, for every nonarchimedean absolute value of every field, and crude prices, which ask only a binary sum bound, at every absolute value;
 - the geometry of the pair distance of a price;
@@ -194,7 +194,7 @@ Route.
   - For a Borel set A ⊆ E ∖ {0}, Λ(A) = ∫_0^∞ γ_E({g : (√(2π)/r)·g ∈ A}) dr. Substitute g = (r/√(2π))·x at fixed r (Mathlib `MeasureTheory.Measure.integral_comp_smul`) and exchange the integrals (Mathlib `MeasureTheory.lintegral_prod`). This gives Λ(A) = ∫_A (2π)^(−n)·∫_0^∞ r^n·e^(−r²‖x‖²/(4π)) dr dx.
   - Mathlib `integral_rpow_mul_exp_neg_mul_rpow` at p = 2, q = n and b = ‖x‖²/(4π) evaluates the inner integral as (1/2)·Γ((n + 1)/2)·(4π/‖x‖²)^((n+1)/2). Multiplying by (2π)^(−n) gives the density.
 
-*Needs:* §§1.1 and 1.3; PressureLawsAndTaggedPackets §1.2; StandardDistributions Layer 11 (its section on Gaussian scale mixtures with an s-finite mixing measure, which this roadmap adds); Mathlib `ProbabilityTheory.stdGaussian_eq_map_pi_orthonormalBasis`, `ProbabilityTheory.gaussianReal_of_var_ne_zero`, `MeasureTheory.Measure.integral_comp_smul`, `MeasureTheory.lintegral_prod`, `integral_rpow_mul_exp_neg_mul_rpow`.
+*Needs:* §§1.1, 1.2 and 1.3; PressureLawsAndTaggedPackets §1.2; StandardDistributions Layer 11 (its section on Gaussian scale mixtures with an s-finite mixing measure, which this roadmap adds); Mathlib `ProbabilityTheory.stdGaussian_eq_map_pi_orthonormalBasis`, `ProbabilityTheory.gaussianReal_of_var_ne_zero`, `MeasureTheory.Measure.integral_comp_smul`, `MeasureTheory.lintegral_prod`, `integral_rpow_mul_exp_neg_mul_rpow`.
 
 Locators: OAI26lib RankCircuits/Momentum/Defect.lean (map_radialLaw, map_ν), RankCircuits/Momentum/Homogeneous.lean (map_Λ, Λ_tail), RankCircuits/Momentum/Absolute.lean. The library states no density of Λ; (g) is written here.
 
@@ -247,7 +247,7 @@ On ℝ, Λ has density 1/x² and ν_t has density (2t·sinh(|x|/(2t)))^(−2). O
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §1.2 and StandardDistributions §11.6, the section on Gaussian scale mixtures with an s-finite mixing measure that this roadmap adds. 1.2 needs Mathlib only. 1.3 needs 1.1, 1.2 and StandardDistributions §11.6. 1.4 needs 1.1, 1.3, PressureLawsAndTaggedPackets §1.2 and StandardDistributions §11.6. 1.5 needs 1.1, PressureLawsAndTaggedPackets §1.2 and StandardDistributions §§3.1, 3.11 and 11.6. StandardDistributions §3.11 is the section on the Laplace law as a Gaussian variance mixture that this roadmap adds.
+1.1 needs PressureLawsAndTaggedPackets §1.2 and StandardDistributions §11.6, the section on Gaussian scale mixtures with an s-finite mixing measure that this roadmap adds. 1.2 needs Mathlib only. 1.3 needs 1.1, 1.2 and StandardDistributions §11.6. 1.4 needs 1.1, 1.2, 1.3, PressureLawsAndTaggedPackets §1.2 and StandardDistributions §11.6. 1.5 needs 1.1, PressureLawsAndTaggedPackets §1.2 and StandardDistributions §§3.1, 3.11 and 11.6. StandardDistributions §3.11 is the section on the Laplace law as a Gaussian variance mixture that this roadmap adds.
 
 ## Layer 2: the Bose measure in the family ν_t
 
@@ -270,7 +270,7 @@ No single library statement says this. It is derived here from three library sta
 - the hinge integrals of B_0 and the values of Z_0, ArithmeticTensorProductFormula §9.5(f), (g);
 - the determination of B_0 by its hinge integrals, ArithmeticTensorProductFormula §11.5(6).
 
-It also uses 1.4(c), (d), (g) and ArithmeticTensorProductFormula §9.3.
+It also uses the mixtures of 1.1, 1.3(b), 1.4(c), (d), (g) and ArithmeticTensorProductFormula §9.3.
 
 Route.
 - (a)
@@ -288,7 +288,7 @@ Route.
 - (d) ArithmeticTensorProductFormula §9.3(c) gives B_q + F_(0,q) = B_0 and F_(q,s) + F_(0,qs) = F_(0,s). By (a) and (b), F_(0,q) = ν_(1/q), F_(0,qs) = ν_(1/(qs)) and F_(0,s) = ν_(1/s).
 - (e) j carries γ_Site to γ_E (Mathlib `ProbabilityTheory.stdGaussian_map`). Being linear, it commutes with (g, r) ↦ r·g, so it carries M_Site(ρ) to M_E(ρ) for every ρ.
 
-*Needs:* §§1.4 and 1.5; ArithmeticTensorProductFormula §§9.1, 9.3, 9.5 and 11.5; Mathlib `ProbabilityTheory.stdGaussian_map`.
+*Needs:* §§1.1, 1.3, 1.4 and 1.5; ArithmeticTensorProductFormula §§9.1, 9.3, 9.5 and 11.5; Mathlib `ProbabilityTheory.stdGaussian_map`.
 
 Locators: derived here. The library statements used are at OAI26lib RankCircuits/Momentum/Tails.lean (integral_hinge_ν), HeckeWeil/Prism/KernelAPI.lean (bose_hinge, partition_full), HeckeWeil/Prism/Root/Unique.lean and RankCircuits/Bose/Hinge.lean (determination by hinge integrals), and HeckeWeil/Prism/Pupil/Kernel.lean (the instance behind Layer 9 of ArithmeticTensorProductFormula).
 
@@ -306,7 +306,7 @@ Locators: derived here. The library statements used are at OAI26lib RankCircuits
 
 ### Dependencies
 
-2.1 needs 1.4, 1.5 and ArithmeticTensorProductFormula §§9.1, 9.3, 9.5 and 11.5.
+2.1 needs 1.1, 1.3, 1.4, 1.5 and ArithmeticTensorProductFormula §§9.1, 9.3, 9.5 and 11.5.
 
 ## Layer 3: prices and crude prices on a set of sites
 
@@ -402,7 +402,7 @@ Route.
   - These inequalities for all m and n, in both directions, with Y of two elements, give P(Δ_s(X)) = w_P(s)·ln|X|.
 - (ii) One site. With the flag on, the kernel from the one-point layout to the all-ones vector of atom_a(2) has entries 1. So w_P({a})·ln 2 ≤ 0.
 
-*Needs:* §3.1; Mathlib `AbsoluteValue`.
+*Needs:* §§3.1 and 3.2; Mathlib `AbsoluteValue`.
 
 Locators: OAI26lib RankCircuits/QPrice/Defs.lean (ColumnBound, QPrice, width, dist), RankCircuits/QPrice/Crude.lean (crude), RankCircuits/QPrice/Width.lean (width_nonneg, width_empty, val_shared), RankCircuits/QPrice/Bounds.lean (na_kernel, width_singleton_na).
 
@@ -488,7 +488,7 @@ The entry size at the zero width function is a price for every nonarchimedean v.
 
 ### Dependencies
 
-3.1 needs ArithmeticTensorProductFormula §§2.2 and 3.1. 3.2 needs 3.1, ArithmeticTensorProductFormula §§2.1, 2.3 and 2.4, and ArithmeticTensorPrices §§8.1–8.4. 3.3 needs 3.1. 3.4 needs 3.3 and LargeDeviations §6.1. 3.5 needs 3.2–3.4, ArithmeticTensorPrices §9.2, ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.4.
+3.1 needs ArithmeticTensorProductFormula §§2.2 and 3.1. 3.2 needs 3.1, ArithmeticTensorProductFormula §§2.1, 2.3 and 2.4, and ArithmeticTensorPrices §§8.1–8.4. 3.3 needs 3.1 and 3.2. 3.4 needs 3.3 and LargeDeviations §6.1. 3.5 needs 3.2–3.4, ArithmeticTensorPrices §9.2, ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.4.
 
 ## Layer 4: the geometry of a price
 
@@ -520,7 +520,7 @@ Locators: OAI26lib RankCircuits/PriceGeometry/Basic.lean (d, pull, Extends, scal
 
 ### 4.2 Wire laws
 
-(b) d is Busemann convex and satisfies the crossing inequality, both as in ArithmeticTensorPricesPartII §6.1.
+(b) d is Busemann convex and satisfies the crossing inequality, both as in ArithmeticTensorPricesPartII §6.1. Both laws hold also for every function on S × S that is a limit, entry by entry along an ultrafilter, of pair distances of prices on S, where the field, the nonarchimedean absolute value and the width function may change along the limit.
 
 Route (outline).
 - *Why the cited proof does not apply.* ArithmeticTensorPricesPartII §6.1 proves the two laws for functions that are monotone under every restriction. A price for a nontrivial v is monotone only under the kernels of law (4), so that proof is not quoted. The library proves the laws for the distance w_P({a, b}) of every crude price, and applies them to P through 3.5(v) at k = 1.
@@ -533,6 +533,10 @@ Route (outline).
   - the sum bound for two summands keeps one of them (Controls.lean);
   - the legs are treated one at a time (Grid.lean), and tensor powers make the loss vanish (Landscape.lean).
 - *Limits.* Assembly.lean carries both laws to limits of distances, which 4.6 needs.
+  - The pseudometric laws and the crossing inequality are inequalities among finitely many distances, so they pass to every limit.
+  - Busemann convexity is not a closed condition: its hypothesis, that a point lies at fraction t between two others, is a pair of equalities, which a limit can satisfy when no member does (Checks).
+  - The landscape estimate is robust instead. Let t ∈ (0, 1), and fix bounds on the wire values between the points of the two legs whose combination with weights 1 − t and t at the ends is below a number b. It gives η > 0 such that every price meeting these bounds, with bounded distances and with both legs at fraction t up to η, has wire value at most b between the middle points.
+  - Take as bounds the wire values of the limit plus ε/2, and b their combination plus ε. Along the limit the prices eventually qualify, so the limit satisfies the convexity inequality up to ε, for every ε > 0. At t = 0 and t = 1 the triangle inequality suffices (Assembly.lean, knot_convex, convex, laws).
 
 *Needs:* §§3.3, 3.4, 3.5 and 4.1; ArithmeticTensorPricesPartII §6.1.
 
@@ -545,6 +549,7 @@ Route detail: the statements of PriceGeometry/Assembly.lean were read; the other
 **Checks.**
 
 - *Metric midpoints are unique.* If z and z′ are both at fraction t between a and b, Busemann convexity with a = a′ and b = b′ gives d(z, z′) ≤ 0. In the ℓ¹ square {(0, 0), (1, 0), (0, 1), (1, 1)}, the points (1, 0) and (0, 1) are both at fraction 1/2 between (0, 0) and (1, 1), at ℓ¹ distance 2. So no price has these four ℓ¹ distances on four sites.
+- *Busemann convexity is not a closed condition.* On four points p, m, p′, m′ in this cyclic order, let d_n (n ≥ 1) give the four sides 1 and the two diagonals d_n(p, p′) = d_n(m, m′) = 2 − 1/n. Every triangle inequality among three distinct points is strict (1 + 1 > 2 − 1/n and 1 + (2 − 1/n) > 1). So a point at fraction t between two points a ≠ b is a with t = 0 or b with t = 1, a point at any fraction between a and a is a, and d_n is Busemann convex. As n → ∞, d_n tends to the ℓ¹ square of the Check above, which is not. By the second sentence of (b), d_n is the distance table of no price for all but finitely many n.
 
 ### 4.3 Limits
 
@@ -553,7 +558,7 @@ Route detail: the statements of PriceGeometry/Assembly.lean were read; the other
 - d_i(a, b) → d(a, b);
 - W_i(s) → W(s).
 
-Route. Values and widths are bounded along u through the pair distances (Compact.lean). So the limits exist in compact intervals. The laws are closed conditions, soft maxima being continuous in the width (Compact.lean).
+Route. Values and widths are bounded above along u through the pair distances (Compact.lean). Values of nonzero tensors are bounded below by the entry bound P_i(L, T) ≥ ln max_x v(T(x)), the same for every i since v is fixed. It follows from law (4), since restricting T to one entry is a pure kernel with entries 0 and 1, and from law (3), since the scalar 1 on the one-point layout has value 0 by laws (1) and (2); it is the entry bound of ArithmeticTensorPrices §9.1 in nats. So the limits exist in compact intervals, and law (1) passes to the limit. Laws (2)–(5) are closed conditions, soft maxima being continuous in the width (Compact.lean).
 
 *Needs:* §§3.2 and 4.1; Mathlib `Ultrafilter`, `Filter.limUnder`.
 
@@ -565,7 +570,7 @@ ArithmeticTensorPricesPartII §8.4(c) states compactness for dual-test prices; (
 
 **Checks.**
 
-- *The bound is needed.* Let P_0 be a cut price at the trivial absolute value on {a, b} with g = 1 (ArithmeticTensorProductFormula §2.3, Checks), and P_i = i·P_0, a price at i·W_0 for the same absolute value by 4.1(a). Then d_i(a, b) = i, and P_i(wire_ab(2)) = i·ln 2 has no limit in ℝ ∪ {−∞}.
+- *The bound is needed.* Let P_0 be a cut price at the trivial absolute value on {a, b} with g = 1 (ArithmeticTensorProductFormula §2.3, Checks), and, for integers i ≥ 1, P_i = i·P_0, a price at i·W_0 for the same absolute value by 4.1(a). Then d_i(a, b) = i. Along a nonprincipal ultrafilter u on the integers i ≥ 1, no C bounds d_i(a, b) for u-almost all i, and P_i(wire_ab(2)) = i·ln 2 tends to +∞, so it has no limit in ℝ ∪ {−∞}. Along the principal ultrafilter at one i the bound holds and every limit is the value at i.
 
 ### 4.4 Insertion
 
@@ -624,15 +629,15 @@ Locators: OAI26lib Transcendence/Tensor/WireGeometry/Comparison.lean (Family.cat
 
 Route. The tables of pair distances of all prices, over all fields, on nonempty finite sets of sites, closed up, form a class as in ArithmeticTensorPricesPartII §6.2:
 - it is closed by construction;
-- it is stable under pull-backs and positive multiples by 4.1(a);
-- it allows insertion by 4.4(d), passed to the closure through 4.3(e);
-- its members satisfy the laws by 4.2(b), which are closed conditions.
+- it is stable under pull-backs and positive multiples by 4.1(a), and both pass to limits, being continuous in the table;
+- it allows insertion by 4.4(d). For a limit d of tables d_n on a finite set I, with a, b ∈ I and t ∈ [0, 1], extend each d_n by 4.4(d) to a table e_n on I ⊔ {∗} with ∗ at fraction t between a and b. Then e_n(∗, x) ≤ t·d_n(a, b) + d_n(a, x) is bounded in n, so a subsequence of the e_n converges entry by entry. Its limit lies in the class, restricts to d on I and has ∗ at fraction t between a and b, since the two equalities pass to the limit (Assembly.lean, insert_cl);
+- its members satisfy the laws by the second sentence of 4.2(b), on limits of tables.
 
 So 4.5(f) applies on the finite set {a, b, m, z}, pulled back along the inclusion.
 
 In the library, 4.2(b), 4.4(d) and (c) are one proposition about all prices at once, proved by its own term. The library's forms of 6.6(j), and of the convexity and extrusion steps of Layer 7 (7.5, 7.3) on which 7.4 rests, take it as a hypothesis, which that term supplies. So no statement of Layers 6–9 carries a hypothesis here.
 
-*Needs:* §§4.1, 4.2, 4.3, 4.4 and 4.5.
+*Needs:* §§4.1, 4.2, 4.4 and 4.5.
 
 Locators: OAI26RHE §3.3.3 (p. 158), compared below; OAI26lib RankCircuits/PriceGeometry/Interface.lean (Geometry), RankCircuits/PriceGeometry/Assembly.lean (raw, pseudo, laws, insert_cl, family, geometry).
 
@@ -653,7 +658,7 @@ Cut prices at the trivial absolute value have the cut pseudometric. ln 2 times a
 
 ### Dependencies
 
-4.1 needs 3.1, 3.2 and ArithmeticTensorPrices §9.2. 4.2 needs 3.3, 3.4, 3.5, 4.1 and ArithmeticTensorPricesPartII §6.1. 4.3 needs 3.2 and 4.1. 4.4 needs 3.5, 4.1 and 4.3. 4.5 needs ArithmeticTensorPricesPartII §§6.1 and 6.2 and CATZeroSpaces §§1.1 and 6.2. 4.6 needs 4.1–4.5.
+4.1 needs 3.1, 3.2 and ArithmeticTensorPrices §9.2. 4.2 needs 3.3, 3.4, 3.5, 4.1 and ArithmeticTensorPricesPartII §6.1. 4.3 needs 3.2 and 4.1. 4.4 needs 3.5, 4.1 and 4.3. 4.5 needs ArithmeticTensorPricesPartII §§6.1 and 6.2 and CATZeroSpaces §§1.1 and 6.2. 4.6 needs 4.1, 4.2, 4.4 and 4.5.
 
 ## Layer 5: sector prices
 
@@ -1180,11 +1185,12 @@ Let Y be a set, r a pair and F a finite set of pairs on Y, good for r. Let b be 
 The statement: for every set S of sites, field K, width W, nonarchimedean absolute value v, price P on S at W for v, and σ : Y → S, the function t ↦ thermal_P(σ, t, r, F) doubles with width W(σ(sites of F ∪ {r})) and constant c.
 
 Route (outline).
-- *Coarse digits.* A model whose row and tap words are pairs (n, bit), with doubled scores, is the fine model at doubled scores times a binary label shared by all its sites. That label has price W(σ(sites))·ln 2 (3.3(ii); Digit.lean).
+- *Coarse digits.* A model whose row and tap words are pairs (n, bit), with doubled scores, is the fine model at doubled scores times a binary label shared by all its sites, and the prices of the two factors add (6.3(a)). That label has price W(σ(sites))·ln 2 (3.3(ii) through 3.5(v); Digit.lean).
 - *Fine ≤ coarse + Σ_(p∈F) (score p − b)/(2t).* Shift the scores by −b, so that all are ≥ 0.
   - Expand in the monic basis X^(n mod 2)·(X(X + 1))^(n div 2). Its jets of order ⌊n/2⌋ at 0 and at −1 have integral coefficients.
   - Read the top coefficient back from the two jets (Digit.lean, JetMove.lean, Jet.lean). This is a case of Hermite interpolation at two nodes, with integral inverse; the library proves it by induction along the basis.
 - *Coarse ≤ fine + Σ_(p∈F) (score r − score p)/(2t).* Shift the scores by −score r, so that all are ≤ 0. Encode a slot as a colour times (X(X + 1))^n (Digit.lean, JetMove.lean).
+- *The two comparisons* compare devices by the rules of 6.3, and pass from one tensor to the other by keeping degree 0 of a second score, the degeneration 5.2(d) (Digit.lean, thin_le and thick_le).
 - *Together.* thermal(2t) and thermal(t) + W(σ(sites))·ln 2 differ by at most c/t (Assembly.lean, doubling). The library's statement asserts that some c exists; its proof gives this c.
 
 *Hermite interpolation used.* For d ≥ 0 take the nodes 0 and −1 with multiplicities m = ⌊d/2⌋ + 1 and n = ⌈d/2⌉, so that m + n = d + 1.
@@ -1192,7 +1198,7 @@ Route (outline).
 - Hence each coefficient of a polynomial of degree at most d over K is an integral combination of these jets.
 - Integers have absolute value at most 1 for a nonarchimedean v. The library's jets at −1, the coefficients of p(−(X + 1)), are the Hasse derivatives at −1 up to signs.
 
-*Needs:* §§3.3, 6.4, 6.7 and 8.1; ArithmeticInterpolationDeterminants §§1.1 and 1.3.
+*Needs:* §§3.3, 3.5, 5.2, 6.3, 6.4, 6.7 and 8.1; ArithmeticInterpolationDeterminants §§1.1 and 1.3.
 
 Locators: OAI26lib RankCircuits/Bose/Doubling.lean (sites, Doubling), RankCircuits/Bose/Digit.lean (thin, thick, thick_le, thin_le, thick_eq), RankCircuits/Bose/Jet.lean (reconstruction), RankCircuits/Bose/JetMove.lean, RankCircuits/Bose/Assembly.lean (doubling).
 
@@ -1214,7 +1220,7 @@ For one tap at distance D > 0 from the row and score gap c₀ > 0 the doubling d
 
 ### Dependencies
 
-8.1 needs Mathlib only. 8.2 needs 3.3, 6.4, 6.7, 8.1 and ArithmeticInterpolationDeterminants §§1.1 and 1.3.
+8.1 needs Mathlib only. 8.2 needs 3.3, 3.5, 5.2, 6.3, 6.4, 6.7, 8.1 and ArithmeticInterpolationDeterminants §§1.1 and 1.3.
 
 ## Layer 9: the width of a price on a Euclidean flat
 
@@ -1326,7 +1332,7 @@ This roadmap owns:
 - doubling (Layer 8);
 - the width of a price on a Euclidean flat (Layer 9).
 
-One of its sections states a general fact whose subject is a layer of another roadmap: the CN inequality for classes of pseudometrics, 4.5(f). ArithmeticTensorPricesPartII owns it. Step 2 of the route of its §6.2 proves it for every member of a class as in that section, and 4.5 cites that step for its proof and plans none of its own. As a statement it belongs in ArithmeticTensorPricesPartII Layer 6, after §6.2. That roadmap is an open new roadmap, not on main, so it cannot receive an addition. 4.5 therefore states it in that layer's generality, for 4.6 and the later parts of the family, and says where it belongs.
+One of its sections states a general fact whose subject is a layer of another roadmap: the CN inequality for classes of pseudometrics, 4.5(f). ArithmeticTensorPricesPartII owns it. Step 2 of the route of its §6.2 proves it for every member of a class as in that section, and 4.5 cites that step for its proof and plans none of its own. As a statement it belongs in ArithmeticTensorPricesPartII Layer 6, after §6.2; 4.5 states it here in that layer's generality, for 4.6 and the later parts of the family, and says where it belongs.
 
 This roadmap adds two sections to StandardDistributions, which is on main, and cites them:
 - §11.6, Gaussian scale mixtures with an s-finite mixing measure, at the end of Layer 11. The mixture of its §11.1 has a probability as mixing law; ρ_∞ has infinite mass, since ρ_∞((x, ∞)) = √(2π)/x.
@@ -1373,7 +1379,7 @@ Flats over ℚ, anchors and thermal families, the classes of the induction, the 
 - 8.2 as `isDoubling_thermalValue`;
 - 9.2(b) as `width_image_eq_gaussianWidth`.
 
-It restates the definitions of ArithmeticTensorProductFormula that these use, since a roadmap file imports no other roadmap's file: layouts (`IsLayout`), pure kernels (`IsPureKernel`), block families (`IsBlockFamily`), soft maxima in nats (`softMax`), prices (`IsPrice`), the Gaussian width (`gaussianWidth`) and the Bose measure (`boseMeasure`). It defines ν_t (`nuMeasure`), Λ (`lambdaMeasure`), crude prices (`IsCrudePrice`) with their width (`crudeWidth`), the sector price (`sectorPrice`), model(r, F) directly as a sector price (`modelPrice`), which avoids the device calculus, thermal values (`thermalValue`), gains (`profileGain`) and doubling (`IsDoubling`). Data on a set of sites is a family of equivalence relations, one for each site, and a candidate price (`PriceFn`) is a function of such data and a tensor; the laws constrain it on layouts of finite sets.
+It restates the definitions of ArithmeticTensorProductFormula that these use, since a roadmap file imports no other roadmap's file: layouts (`IsLayout`), pure kernels (`IsPureKernel`), block families (`IsBlockFamily`), soft maxima in nats (`softMax`), prices (`IsPrice`), the Gaussian width (`gaussianWidth`) and the Bose measure (`boseMeasure`). It defines ν_t (`nuMeasure`), Λ (`lambdaMeasure`), crude prices (`IsCrudePrice`) with their width (`crudeWidth`), the sector price (`sectorPrice`), model(r, F) directly as a sector price (`modelPrice`), which avoids the device calculus, thermal values (`thermalValue`), gains (`profileGain`) and doubling (`IsDoubling`). Data on a set of sites is a family of equivalence relations, one for each site, and a candidate price (`PriceFn`) is a function of such data and a tensor; the laws constrain it on layouts of finite sets. The other definitions of the file serve these: the mixture M_E(ρ) (`gaussianScaleMixture`) and the mixing measures ρ_t and ρ_∞ (`radialMixing`, `inverseMixing`) of 1.1; the site space (`Site`) and the Bose density β (`boseDensity`) of 2.1; products of data (`prodData`), support in a finite set (`IsSupportedIn`), local maps (`IsLocalMap`), and the label Δ_s(2) with its data (`labelTensor`, `labelData`) of 3.1; the charge k·ln r, read as −∞ at r = 0 (`logCharge`), of 3.3; trials (`SectorTrial`) of 5.1; the data, score and tensor of a model (`modelData`, `modelScore`, `modelTensor`) and good sets (`IsGood`) of 6.2; and billed pairs (`billedPair`) of 6.7.
 
 ## Exact supplier contracts
 
