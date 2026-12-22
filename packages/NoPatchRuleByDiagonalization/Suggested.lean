@@ -37,11 +37,16 @@ seven classes of README 4.1 (open lifts, limited and sparse maps, name, sum and 
 panel certificates, graded budgets and mesoscopic separators of PlanarPricesInPositiveCharacteristic
 §2.2) and the compression property of README 3.4 (kits with their assembly condition,
 configurations, cost gates, bundle values and slabs), whose restatement is not needed by any
-statement above. The other targets of the README (the calculus of nearness, the existence of large
-scales, the facts on flows of Layer 2, the pin form of README 3.1(a), a regrouping of a finite sum,
-the uniqueness half of the socket theorem, README 3.3(a)(ii), which follows at once from the
-distinctness of the sockets, the instances of 3.2, 3.4 and 4.3, looms, and the Checks) are not
-restated here.
+statement above. The other targets of the README are not restated here either: the API of
+README 1.1 and 1.4; the comparison with the circle, the calculus and the API of nearness
+(README 1.2); the existence of large scales (README 1.3); the facts on flows of README 2.1, with its
+open lifts and panels, the comparisons with combinatorial maps and minors of README 2.2, and the
+cuts of README 2.3; the regrouping by pins of README 3.1(a), a regrouping of a finite sum, and the
+instances of README 3.1(b); the instances of README 3.2; the uniqueness half of the socket theorem,
+README 3.3(a)(ii), which follows at once from the distinctness of the sockets, and the full kits of
+decks, README 3.3(b); the instances of README 3.4; looms (README 3.5); the instances of
+README 4.2(a) and the pin form of the diagonal, README 4.2(b); the relations of README 4.3(a) and
+(b); and the Checks.
 -/
 
 @[expose] public section
@@ -435,8 +440,9 @@ def Piece.value {s : ℕ} (P : Piece s) (x : Fin s → ℕ × ℕ) : ℤ :=
   P.map.partitionFunction P.rule P.leg x
 
 /-- **The patch rule in a reading** (README 3.2): for every `K` there is `M > 0` such that for all
-`L, H > 2 M` and all large `w`, every patch with at most `K` vertices, rules small at width `w` and
-`s > 0` distinct stubs as legs has at most `2 ^ (2 w)` pieces `P_j` for `s` legs, with
+`L, H > 2 M` (bounds on the exponents, not the processor length `Scale.L`) and all large `w`,
+every patch with at most `K` vertices, rules small at width `w` and `s > 0` distinct stubs as legs
+has at most `2 ^ (2 w)` pieces `P_j` for `s` legs, with
 `-L w ≤ e_j ≤ (H + M) w`, rules small at width `1000 (K + 1) w`, and rules small at width `1000 w`
 when `(-L + M) w < e_j < H w`, such that at every value `x` of the legs the partition function of
 the patch expands as `(e_j, Z_j(x))` in the reading. -/
