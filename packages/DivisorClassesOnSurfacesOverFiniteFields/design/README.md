@@ -1055,25 +1055,25 @@ ArithmeticTensorPricesPartII §8.4, on the set of sites `ℝ²` over `K`, writte
 not a number field: a packet `(l, w)` for `U` is one of the pairs of a length and a restriction of a
 product of that many members of `U` there, a product `w₁ ⊗ ⋯ ⊗ w_r` with `l₁ + ⋯ + l_r = n` a word of
 length `n`, and since every element of such a `K` is short at every precision, the precision of that
-section plays no part. Prove, for a field `K` that is not a number
-field, in particular for every field of characteristic `p`:
+section plays no part. A dual test is then membership in a span, which this roadmap takes from Mathlib
+and does not state as a target: the vectors `f` on an index set `X` with `Σ_x f(x)·w(x) = 0` for all `w`
+in a finite set `Q` of tensors on `X` are the linear functionals on `K^X` vanishing on the `K`-span of
+`Q`, so a tensor `t` on `X` passes the test iff it lies in that span (Mathlib
+`Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff`), and `t` is dual-tested by a set `A` at any
+precision and entropy `b` iff it lies in the `K`-span of at most `2^b` objects of `A` in its placement.
+Prove, for a field `K` that is not a number field, in particular for every field of characteristic `p`:
 
-- (i) for a tensor `t` and a finite set `Q` of tensors, all with index set `X`, every vector `f` on `X`
-  with `Σ_x f(x)·w(x) = 0` for all `w ∈ Q` has `Σ_x f(x)·t(x) = 0` iff `t` lies in the `K`-span of `Q`; so
-  `t` is dual-tested by a set `A` at any precision and entropy `b` iff it lies in the `K`-span of at most
-  `2^b` objects of `A` in its placement;
-- (ii) a finite set `V` of placed tensors on `ℝ²` covers `x` iff `{x}` is asymptotically below `V` in the
+- (i) a finite set `V` of placed tensors on `ℝ²` covers `x` iff `{x}` is asymptotically below `V` in the
   sense of ArithmeticTensorPricesPartII §8.4;
-- (iii) the real functions `π` on placed tensors over `K` on `ℝ²` with `π(0) = 0`, `π ≥ 0`,
+- (ii) the real functions `π` on placed tensors over `K` on `ℝ²` with `π(0) = 0`, `π ≥ 0`,
   `π(x ⊗ y) = π(x) + π(y)` for nonzero `x` and `y`, `π(y) ≤ π(x)` whenever `y` is a restriction of `x`,
   and `π(x) ≤ π(y)` for some `y ∈ V` whenever a finite `V` with a nonzero member covers `x`, are exactly
   the dual-test prices on `ℝ²` over `K` of ArithmeticTensorPricesPartII §8.4.
 
-Route. (i) In the finite-dimensional space `K^X` a vector lies in a subspace iff every linear functional
-vanishing on the subspace vanishes on it. (ii) For `m ≥ 1` the two definitions have the same quantifiers,
-read through (i). The case `m = 0` of covering holds for every `V`: if `z` is a restriction of `s`, the
-single packet `(1, z)` makes `z^⊗n` one word of length `n`, and `1 ≤ 2^(εn)`. (iii) The first four laws
-are those of a dual-test price, and the covering law is its transaction law through (ii), a live set
+Route. (i) For `m ≥ 1` the two definitions have the same quantifiers, read through the span form of a dual
+test above. The case `m = 0` of covering holds for every `V`: if `z` is a restriction of `s`, the
+single packet `(1, z)` makes `z^⊗n` one word of length `n`, and `1 ≤ 2^(εn)`. (ii) The first four laws
+are those of a dual-test price, and the covering law is its transaction law through (i), a live set
 being one with a nonzero member.
 
 The statement `(P_L)` says: for every prime `p` and every field `K` of characteristic `p` (in `Type`) there
@@ -1084,7 +1084,7 @@ is a real function `π` on the placed tensors over `K` on `ℝ²` with `π(0) = 
 at `a` when `a = b` (OAI26lib, FunctionFieldBSD/SpectralPrices/Spec.lean, class `Prices.Existence`, with
 the laws of `IsPrice` in Schanuel/TensorPrice/Basic.lean). The library's text tests the span by linear
 functionals under a size condition that is empty unless `K` is a number field, so over a field of
-characteristic `p` it is the span condition above. By (iii), `(P_L)` says that over every field of
+characteristic `p` it is the span condition above. By (ii), `(P_L)` says that over every field of
 characteristic `p` some dual-test price on `ℝ²` has the Euclidean distance as its wire pseudometric.
 
 `(P_L)` is a named input: no statement here asserts it. ArithmeticTensorPricesPartII §8.4 (d) constructs such
@@ -1097,7 +1097,8 @@ has additivity under `⊕` at the widths `V₁`, and no homogeneity. Whether a g
 `(P_L)`, not `(P′)_p` (FunctionFieldBSD/Assembly/TateSurface.lean). §10.7 (b) and §10.8 take `(P_L)` as a
 hypothesis.
 
-*Needs:* SpectralPointsOfPlacedTensors §§1.1, 1.2 and 1.3; ArithmeticTensorPricesPartII §8.4.
+*Needs:* SpectralPointsOfPlacedTensors §§1.1, 1.2 and 1.3; ArithmeticTensorPricesPartII §8.4; Mathlib
+`Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff`.
 
 **Checks.**
 
@@ -1117,7 +1118,8 @@ Two points, three points and the unit square in `ℝ²`.
 
 §6.1 uses AsymptoticSpectra §§1.2 and 3.1 and Tau Ceti's coordinate tensors and asymptotic spectrum.
 §6.2 uses §6.1 and ArithmeticTensorPrices §§8.5, 9.2 and 9.3. §6.3 uses SpectralPointsOfPlacedTensors
-§§1.1, 1.2 and 1.3 and ArithmeticTensorPricesPartII §8.4.
+§§1.1, 1.2 and 1.3, ArithmeticTensorPricesPartII §8.4 and Mathlib's description of a subspace by the
+linear functionals vanishing on it.
 
 ## Layer 7: Rank tests and simultaneous approximation
 
@@ -1408,9 +1410,9 @@ Prove:
 - (b) the standard packages exist: `Pic_P X` the line-bundle classes, `F_n(X) = μ_(ℓⁿ)`,
   `HZ_P(X) = lim_n H²(X, μ_(ℓⁿ))` and `c₁` the Kummer class of EtaleCohomologyFoundations §0.9, up to a
   universal sign fixed by the convention for connecting maps, which changes no image; through the
-  universe comparison SchemeAndStackFoundations §2.26, which this roadmap adds at the end of that
-  roadmap's Layer 2 (Exact supplier contracts), their `HZ_P`, `cycleQ` and Frobenius are `HZ`, `cl` and
-  Frob of §1.1.
+  universe comparison SchemeAndStackFoundations §2.26 (universe invariance of sheaf cohomology), which
+  this roadmap adds at the end of that roadmap's Layer 2 (Exact supplier contracts), their `HZ_P`,
+  `cycleQ` and Frobenius are `HZ`, `cl` and Frob of §1.1.
 
 Route for (a): a Picard package is fixed by its class map, which is onto, and the coboundary criterion; an
 inverse-image package is a left adjoint of the push-forward, unique up to unique isomorphism, with its
@@ -1717,13 +1719,13 @@ curve for the resolution statements.
 ### Dependencies
 
 §10.1 uses §1.1 and Mathlib's sheaf cohomology on the small étale site. §10.2 uses §§1.1 and 10.1,
-EtaleCohomologyFoundations §0.9 and SchemeAndStackFoundations §§2.1 and 2.26, the latter added by this
-roadmap at the end of that roadmap's Layer 2. §10.3 uses §§1.2–1.4 and 10.2. §10.4 uses §§4.1–4.5, 10.1
-and 10.2, NeronModelsAndSemistableAbelianVarieties §§1.1 and 2.2 and Mathlib's orders of vanishing and
-unconditional products. §10.5 uses §§4.1, 4.3, 4.4, 5.4, 10.2 and 10.4 and
-NeronModelsAndSemistableAbelianVarieties §1.9. §10.6 uses SchemeAndStackFoundations §4.13, StableReduction
-§4.1 and Tau Ceti's blow-up of an ideal sheaf. §10.7 uses §§4.1, 4.3, 4.4, 5.3, 6.3, 10.2, 10.4 and 10.6
-and NeronModelsAndSemistableAbelianVarieties §1.9. §10.8 uses §§6.3, 10.6 and 10.7.
+EtaleCohomologyFoundations §0.9 and SchemeAndStackFoundations §§2.1 and 2.26, the latter (universe
+invariance of sheaf cohomology) added by this roadmap at the end of that roadmap's Layer 2. §10.3 uses
+§§1.2–1.4 and 10.2. §10.4 uses §§4.1–4.5, 10.1 and 10.2, NeronModelsAndSemistableAbelianVarieties §§1.1 and
+2.2 and Mathlib's orders of vanishing and unconditional products. §10.5 uses §§4.1, 4.3, 4.4, 5.4, 10.2 and
+10.4 and NeronModelsAndSemistableAbelianVarieties §1.9. §10.6 uses SchemeAndStackFoundations §4.13,
+StableReduction §4.1 and Tau Ceti's blow-up of an ideal sheaf. §10.7 uses §§4.1, 4.3, 4.4, 5.3, 6.3, 10.2,
+10.4 and 10.6 and NeronModelsAndSemistableAbelianVarieties §1.9. §10.8 uses §§6.3, 10.6 and 10.7.
 
 ## Downstream consumers
 
@@ -1798,7 +1800,9 @@ It leaves to other roadmaps, by section:
   legs, wires and placed tensors (§§1.1–1.3) for `(P_L)`; dual-test prices, their objects, dual tests,
   asymptotic order and laws, over every field and set of sites: ArithmeticTensorPricesPartII §8.4, of
   which §6.3 states the case of a field of characteristic `p` on `ℝ²`, and `(P_L)` the existence there of one
-  with Euclidean wire pseudometric;
+  with Euclidean wire pseudometric; the description of a dual test over a field that is not a number field
+  as membership in a span: Mathlib `Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff`, read through
+  the definition of short elements in ArithmeticTensorPricesPartII §8.4, which §6.3 uses and does not state;
 - the blow-up of an ideal sheaf: Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.blowup`, projective
   over a projective base by StableReduction §4.1;
 - gerbes and root stacks: AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and SchemeAndStackFoundations
@@ -1841,6 +1845,10 @@ theorems, and that of Layer 9 the planar input `(P′)_p` of §6.1, the one the 
 - `AlgebraicGeometry.Scheme.ord` (AlgebraicGeometry/OrderOfVanishing/Basic.lean), the order of a rational
   function at a point, and `HasProd`, unconditional convergence of products, for the degrees and
   continuations of §10.4.
+- `Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff` (LinearAlgebra/Dual/Lemmas.lean): for a subspace
+  `W` of a vector space `V` over a field and `v ∈ V`, every linear functional vanishing on `W` vanishes at
+  `v` iff `v ∈ W`; with `W` the span of a finite set of tensors on an index set `X`, the span form of a dual
+  test outside number fields (§6.3).
 
 ### From Tau Ceti
 
@@ -2024,10 +2032,11 @@ price `V₁`).
 
 ### From TauCetiRoadmap.ArithmeticTensorPricesPartII
 
-§8.4 (dual-test prices over a field on a set of sites: placed tensors as objects, words, dual tests,
-asymptotic spanning, the asymptotic order and the laws of a dual-test price, with its wire pseudometric),
-for the form of `(P_L)` in §6.3, over fields that are not number fields. Its part (d), an existence
-statement in characteristic `0`, is not used.
+§8.4 (dual-test prices over a field on a set of sites: placed tensors as objects, short elements, which
+are all elements of a field that is not a number field, words, dual tests, asymptotic spanning, the
+asymptotic order and the laws of a dual-test price, with its wire pseudometric), for the form of `(P_L)`
+in §6.3, over fields that are not number fields. Its part (d), an existence statement in characteristic
+`0`, is not used.
 
 ### From TauCetiRoadmap.AsymptoticSpectra
 
