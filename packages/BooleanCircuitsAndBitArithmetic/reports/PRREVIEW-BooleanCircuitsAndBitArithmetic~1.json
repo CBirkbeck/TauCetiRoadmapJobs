@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BooleanCircuitsAndBitArithmetic~1",
+  "head": "65baa15b5bf02151240bec1402df959be15f9282",
+  "pr": 7729,
+  "folder": "BooleanCircuitsAndBitArithmetic",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 targets checked against Savage (Chapters 2 and 3, printed pages), Batcher pp. 308-311 and 10 openai/math files; adversarial table of 25 rows covering every headline. Automatic checks all passed at this head; rerun of the gate OK with 0 supplier gaps, dependency check 0 problems, section check 0 findings. Suggested.lean elaborates with 17 sorry warnings only; #check of all declarations matches the README; one-tactic probe closes 0 of 17. Scope in scope by maintainers' decision 1; 10.3 has a refereed form in Ben-Sasson et al., ITCS 2013. Filed text: 11 sections, no departure.",
+  "text": "bf8e71229af117fd",
+  "supplier_gaps": "add"
+ }
+}
