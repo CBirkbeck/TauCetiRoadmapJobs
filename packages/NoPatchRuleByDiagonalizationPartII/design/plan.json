@@ -1,0 +1,914 @@
+{
+ "roadmap": "NoPatchRuleByDiagonalizationPartII",
+ "title": "No patch rule by diagonalization, part II: discs, routing and sparse minors of port maps",
+ "parent": "NoPatchRuleByDiagonalization",
+ "summary": "Supplier part of NoPatchRuleByDiagonalization, serving the end goals of DivisorClassesOnSurfacesOverFiniteFields (line-bundle classes and the Frobenius-fixed part of H²(1) for surfaces over finite fields; finite Ш and the rank and leading-coefficient formula over global function fields) and of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness, through the failure of the patch rule (modulo a prime via PlanarPricesInPositiveCharacteristic, dyadically via ArithmeticTensorProductFormula). It states the disc theory of port maps: signed areas, flows in abelian groups and joins; the disc criterion (area identity ⟺ Euler count of cut faces and cyclic boundary order), certified by labels with unique local checks and extended to maps with stubs of any rotation; routing and the class (OL); substitution in panels; contraction, the slot bound and the class (SR), with limitation by twice the total genus; cable assemblies over the hypercube and grids as panels. It adds maps with stubs and discs with a boundary to PlanarMaps Layer 1 (§1.9).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Signed areas, flows and joins",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "area_append",
+     "statement": "For lists a, b of vectors in ℚ² and p ∈ ℚ², with wedge(x, y) = x₁y₂ − x₂y₁ and area(p_1, …, p_m) = Σ_(i<j) wedge(p_i, p_j): (a) area(a ++ b) = area(a) + area(b) + wedge(Σa, Σb); (b) if Σa + Σb = 0 then area(a ++ b) = area(a) + area(b) = area(b ++ a), and if p + Σa = 0 then area(p :: a) = area(a); (c) reversal negates area, negating every vector keeps it, inserting or deleting zero vectors keeps it, and the empty list, a single vector and a list of zeros have area 0.",
+     "hypotheses": [
+      "a, b lists in ℚ²",
+      "(b) Σa + Σb = 0, resp. p + Σa = 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskBasic.lean (area_append, area_append_closed, area_cycle, area_cons_closed, area_reverse, area_map_neg, area_append_zero, area_concat_zero, area_replicate_zero, area_singleton)"
+     },
+     "prerequisites": [
+      "mathlib:List.sum",
+      "roadmap:YoungIntegrationAndRoughPaths §3.1",
+      "roadmap:YoungIntegrationAndRoughPaths Layer 3"
+     ],
+     "api": [
+      {
+       "name": "area_cycle",
+       "role": "rotation",
+       "statement": "a closed list may be rotated without changing its area"
+      },
+      {
+       "name": "area_reverse",
+       "role": "reversal",
+       "statement": "area of the reversed list is −area"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rotation needs closedness",
+       "kind": "non-example",
+       "statement": "area((1,0),(0,1)) = 1, area((0,1),(1,0)) = −1"
+      },
+      {
+       "name": "cross term",
+       "kind": "computation",
+       "statement": "area(((1,0)) ++ ((0,1))) = 1 = 0 + 0 + wedge((1,0),(0,1))"
+      },
+      {
+       "name": "square",
+       "kind": "computation",
+       "statement": "unit square has area 2, reversed −2, side 2 has area 8"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Flow.zero_of_stub",
+     "statement": "For a port map G on a set V, a list l of darts and an abelian group A, a flow with boundary l with values in A is u : darts → A with vertex sums 0 and u(flip d) = −u(d) for d not in l. (a) If A has no element of order 2, u vanishes at every stub not in l. (b) If moreover V is finite and l is a duplicate-free list of stubs, Σ_(d∈l) u(d) = 0. (c) In particular both hold for torsion-free A (the filed form); for ℚ, ℚ² (b) is NoPatchRuleByDiagonalization §2.1(a). (d) If the members of l are stubs and Disk(G, l), then Disk(G, ()) and Limited(G, k) for every k with τ = 0; every panel, with any number of terminals, is limited by 0.",
+     "hypotheses": [
+      "(a) A without elements of order 2; l any list; V any set",
+      "(b) V finite, l duplicate-free list of stubs",
+      "(d) members of l stubs"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Disk.lean (Flow, Disk, OpenLift, Limited, Panel); D/DiskBasic.lean (Flow.mono, Flow.zero, sum_boundary_eq, Flow.boundary_sum, Disk.closed, Disk.limited, Panel.limited)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:NoPatchRuleByDiagonalization §2.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+      "mathlib:IsAddTorsionFree"
+     ],
+     "api": [
+      {
+       "name": "Flow.mono",
+       "role": "monotonicity",
+       "statement": "a flow with boundary l is a flow with boundary any l′ containing the members of l"
+      },
+      {
+       "name": "Flow.prod",
+       "role": "coordinates",
+       "statement": "a function to A × A′ is a flow iff both coordinates are"
+      },
+      {
+       "name": "Disk.closed",
+       "role": "degenerate",
+       "statement": "a disk along a list of stubs is a disk along the empty list"
+      },
+      {
+       "name": "Panel.limited",
+       "role": "compatibility",
+       "statement": "a panel is limited by 0 (PlanarPricesInPositiveCharacteristic §2.2(b) for b ≥ 1)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Z/2 counterexample",
+       "kind": "non-example",
+       "statement": "one vertex, four stubs, values 1,1,0,0 in ℤ/2, l = ((v,0)): flow not vanishing at (v,1), sum over l is 1"
+      },
+      {
+       "name": "Z/3",
+       "kind": "characterisation",
+       "statement": "ℤ/3 has no element of order 2 though it is torsion"
+      },
+      {
+       "name": "torus non-stub list",
+       "kind": "non-example",
+       "statement": "the one-vertex torus is a disk along its four darts but not along the empty list (closed flow of total area 2)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "construction",
+     "name": "Map.join",
+     "statement": "Renaming along a bijection e : V → W transports flows, total areas, connectedness, Disk, OpenLift and panels. The join of port maps G_i on V_i along injective stub maps s_i : B_i → darts and an involution ψ of ⊔B_i (fixed points allowed): (a) if every G_i is connected, two vertices at indices i, j are joined iff i, j are joined by steps i → j (ψ(i, β) has index j); (b) if also every V_i is nonempty, the join is connected iff every two indices are so joined; (c) if I and every V_i are finite, the total area is the sum of the total areas of the restrictions.",
+     "hypotheses": [
+      "s_i injective with stub values",
+      "ψ involutive",
+      "(a) G_i connected",
+      "(b) V_i nonempty",
+      "(c) I, V_i finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Map.lean (Map.rename, Map.Preconn.rename); D/DiskBasic.lean (flow_rename_iff, totalArea_comp, Disk.rename, OpenLift.rename, Panel.rename, join, join_flip_stub, join_flip_other, WiringReach, join_reach_iff, join_preconn_iff, totalArea_sigma)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [
+      {
+       "name": "join_flip_stub",
+       "role": "evaluation",
+       "statement": "the join sends s_i(β) to s_j(β′) when ψ(i, β) = (j, β′)"
+      },
+      {
+       "name": "join_flip_other",
+       "role": "evaluation",
+       "statement": "on other darts the join agrees with G_i"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty piece",
+       "kind": "non-example",
+       "statement": "G_2 empty: join connected but indices not joined"
+      },
+      {
+       "name": "disconnected piece",
+       "kind": "non-example",
+       "statement": "G_1 two isolated vertices: one index but join disconnected"
+      },
+      {
+       "name": "fixed point of ψ",
+       "kind": "degenerate",
+       "statement": "a fixed point of ψ leaves its stub a stub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The disc criterion",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "construction",
+     "name": "Net.D",
+     "statement": "For a boundary net (G connected on finite V, pairwise distinct stubs t_0..t_(b−1), b ≥ 1): A = {x : x(flip d) = −x(d) for d ∉ t}; B : A → ℚ^V the port sums, with ker B the flows with boundary t; C = {c : c(φd) = c(d) for d ∉ t} with φ = rot ∘ flip; ∂c(d) = c(rot d) − c(d); 𝒟 : C → ker B × ℚ, c ↦ (∂c, c(t_0)). Then ∂ maps C into ker B, 𝒟 is injective and B is onto.",
+     "hypotheses": [
+      "V finite",
+      "G connected",
+      "b ≥ 1",
+      "t injective with stub values"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskEuler.lean (rot, face, Net, A, B, C, deriv, flow_deriv, D, D_injective, B_surjective)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [
+      {
+       "name": "Follows",
+       "role": "definition",
+       "statement": "c follows the boundary when c(φ t_i) = c(t_(i+1)) for every i"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one vertex",
+       "kind": "computation",
+       "statement": "one vertex, four stubs, t = ((v,0)): A, C one-dimensional, ker B = 0, 𝒟 an isomorphism"
+      },
+      {
+       "name": "connectedness needed",
+       "kind": "non-example",
+       "statement": "two vertices with only stubs: the indicator of the other vertex's darts is in ker 𝒟; B not onto"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Net.criterion",
+     "statement": "(a) For m ≥ 1, x_i, y_i (i ∈ ℤ/m) with Σy = 0 and c_(i+1) − c_i = x_i: area((x_i, y_i))_i = Σ_i (2c_i + x_i)y_i, the closed case of the open form area + (2c_0 + Σx)Σy = Σ(2c_i + x_i)y_i; every x of sum 0 has such c. (b) For a boundary net, Disk(G, t) iff 𝒟 is onto and every c ∈ C follows the boundary, iff dim C + #V = dim A + 1 and every c ∈ C follows the boundary.",
+     "hypotheses": [
+      "boundary net as in 2.1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskEuler.lean (potential_exists, area_formula, totalFormula, outerFormula, Follows, integrate, integrated_area, disk_iff, criterion)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.1",
+      "mathlib:LinearMap.finrank_range_add_finrank_ker",
+      "mathlib:LinearMap.injective_iff_surjective_of_finrank_eq_finrank",
+      "mathlib:Module.finrank_prod",
+      "mathlib:Module.finrank_pi"
+     ],
+     "api": [
+      {
+       "name": "area_formula",
+       "role": "key identity",
+       "statement": "area((x_i, y_i))_i = Σ(2c_i + x_i)y_i when Σy = 0 and c is a potential of x"
+      }
+     ],
+     "tests": [
+      {
+       "name": "key identity m=3",
+       "kind": "computation",
+       "statement": "x = (1,1,−2), y = (0,1,−1), c = (0,1,2): both sides 1; the variant Σ c_i y_i gives −1"
+      },
+      {
+       "name": "count alone",
+       "kind": "non-example",
+       "statement": "one vertex, t = ((v,0),(v,2),(v,1)): dim C + #V = dim A + 1 but not a disk"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Net.disk_iff_euler",
+     "statement": "For a boundary net with F cycles of φ and F₀ of them without t_i: dim A = b + E(G), dim C = b + F₀; every c ∈ C follows the boundary iff for each i the first t_j among φ(t_i), φ²(t_i), … is t_(i+1). Hence Disk(G, t) iff #V − E(G) + F₀ = 1 and t_0..t_(b−1) lie on one cycle of φ in this cyclic order; then F₀ = F − 1 and #V − E + F = 2.",
+     "hypotheses": [
+      "boundary net as in 2.1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no locator: written here; it rests on D/DiskEuler.lean (criterion)"
+     },
+     "prerequisites": [
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one vertex orders",
+       "kind": "computation",
+       "statement": "one vertex, four stubs: disk along stubs iff cyclic port order; t = (0,2,1) with flow (1,0),(0,1),(−1,−1),0: areas 1 and −1"
+      },
+      {
+       "name": "b = 1",
+       "kind": "degenerate",
+       "statement": "order condition empty"
+      },
+      {
+       "name": "random maps",
+       "kind": "compatibility",
+       "statement": "1,500 random connected port maps ≤ 4 vertices (690 disks): area identity ⟺ count and order (computed)"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "Runs.unique",
+     "statement": "A run structure on a finite set X with b marks: permutation π, marks m : X → {none} ∪ ℤ/b, injective keys κ : X → {0..M−1} with marked keys ≤ unmarked keys. step = π on unmarked, id on marked; root(d) least-key element of the forward step orbit; dist(d) least number of steps to root(d); label(d) = (κ(root d), dist(d), m(root d)). A labelling passes the check at d (λ′ = λ(πd)) when λ¹ ≤ κ(d); λ¹ = κ(d) ⇒ λ² = 0 ∧ λ³ = m(d); λ¹ ≠ κ(d) ⇒ d unmarked ∧ λ² = λ′² + 1; d unmarked ⇒ λ′¹ = λ¹ ∧ λ′³ = λ³. (a) root(d) is the mark ending the run of d or the least-key element of an unmarked cycle; dist(d) < M. (b) The labels pass the check everywhere and are the only labelling that does. (c) For b ≥ 1, if ordered (for d marked i, label(πd)³ = i + 1) and exactly one element is marked 0, each mark occurs exactly once.",
+     "hypotheses": [
+      "X finite",
+      "κ injective",
+      "κ(d) ≤ κ(e) for d marked, e unmarked",
+      "(c) b ≥ 1, ordered, exactly one element marked 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskEuler.lean (Runs, Check, step, root, root_step, root_root, distance, bounded, label, valid, unique, at_root, Ordered, Ordered.each)"
+     },
+     "prerequisites": [
+      "mathlib:Equiv.Perm",
+      "mathlib:Function.Injective"
+     ],
+     "api": [
+      {
+       "name": "Runs.root_step",
+       "role": "invariance",
+       "statement": "root(step d) = root(d)"
+      },
+      {
+       "name": "Runs.at_root",
+       "role": "characterisation",
+       "statement": "first entry of label(d) is κ(d) iff d is a root"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unmarked cycle",
+       "kind": "computation",
+       "statement": "π = (d e), no marks, keys 0,1: labels (0,0,none), (0,1,none)"
+      },
+      {
+       "name": "uniqueness brute force",
+       "kind": "compatibility",
+       "statement": "300 random structures (≤ 3 elements): exactly one passing labelling (computed)"
+      },
+      {
+       "name": "priority needed",
+       "kind": "non-example",
+       "statement": "π = (d e), e marked, κ(d) = 0 < κ(e): root(d) = d unmarked"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Net.criterion_runs",
+     "statement": "For a boundary net and a run structure on its darts with π = φ and m(d) = i iff d = t_i: Disk(G, t) iff #{d : root(d) = d} + #V = #{d : d marked or κ(d) < κ(flip d)} + 1 and the structure is ordered.",
+     "hypotheses": [
+      "boundary net",
+      "run structure with π = φ, marks exactly at t"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskEuler.lean (finrank_restrict, finrank_A, marked, mem_C, finrank_C, follows_iff, criterion_runs)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.4"
+     ],
+     "api": [
+      {
+       "name": "Net.mem_C",
+       "role": "characterisation",
+       "statement": "c ∈ C iff c(d) = c(root d) for all d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "port order",
+       "kind": "computation",
+       "statement": "one vertex, t = (v,0),(v,1),(v,2), keys 0..3: 3 + 1 = 3 + 1, ordered"
+      },
+      {
+       "name": "out of order",
+       "kind": "non-example",
+       "statement": "t = (v,0),(v,2),(v,1): same count, not ordered"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "MapWithStubs.disk_iff_disc",
+     "statement": "For a connected map with stubs M = (D, σ, α) (PlanarMaps §1.9) and pairwise distinct stubs t_0..t_(b−1), b ≥ 1, with flows summing to 0 over σ-cycles, odd under α off t, and total area the sum over σ-cycles of the area read from any dart: the spaces of 2.1 with σ for rot satisfy 2.1(a) and 2.2(b); Disk(M, t) iff V − E + F₀ = 1 and t in cyclic order on one cycle of φ = σα; iff (M, t) is a disc with boundary t (χ = 2 and the order). Port maps are the instance σ = rot; a connected port map on nonempty finite V is a disk along t iff it is one vertex without edges with t in cyclic port order, or its stub deletion is planar (PlanarMaps §1.2) and t is met in order along one cycle of φ.",
+     "hypotheses": [
+      "D finite",
+      "⟨σ, α⟩ transitive, D nonempty",
+      "α involutive",
+      "t injective with stub values, b ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no locator: written here; the port-map case is D/DiskEuler.lean (criterion) with 2.3"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "roadmap:PlanarMaps §1.2",
+      "roadmap:PlanarMaps Layer 1",
+      "gap:maps-with-stubs-and-discs-with-a-boundary"
+     ],
+     "api": [
+      {
+       "name": "MapWithStubs.totalArea",
+       "role": "definition",
+       "statement": "sum over σ-cycles of the area of the values read along the cycle, independent of the starting dart for flows"
+      }
+     ],
+     "tests": [
+      {
+       "name": "random maps with stubs",
+       "kind": "compatibility",
+       "statement": "1,500 random connected maps with stubs ≤ 9 darts: area identity ⟺ count and order ⟺ disc with boundary (computed)"
+      },
+      {
+       "name": "degree 3",
+       "kind": "computation",
+       "statement": "σ = (0 1 2), α = id: disc along (0,1,2), not along (0,2,1): areas wedge(p,q) and −wedge(p,q)"
+      },
+      {
+       "name": "degree 1",
+       "kind": "degenerate",
+       "statement": "D = {0}: disc along its stub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Routing and substitution",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "Routing.openLift",
+     "statement": "A routing of G for a list l of darts is a ℚ-linear R on functions on darts with (Rx)(d) = x(d) for d in l, such that for x, y of vanishing sums over l, Rx is a flow with boundary l and the total area of (Rx, Ry) is area((x(d), y(d)))_(d∈l). If l is duplicate-free and G has a routing for l, then OpenLift(G, l).",
+     "hypotheses": [
+      "l duplicate-free"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskRouting.lean (Routing, Flow.pair, Routing.openLift)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "duplicates",
+       "kind": "non-example",
+       "statement": "l = ((v,0),(v,0)) on one vertex: x ↦ (x(v,0),0,0,0) is a routing, no open lift"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "exists_routing",
+     "statement": "(a) For a connected port map G on a finite set V and any set S of stubs there are a duplicate-free list l whose members are exactly the elements of S and a routing of G for l. (b) Hence the class (OL) of NoPatchRuleByDiagonalization §4.1 (PlanarPricesInPositiveCharacteristic §2.2(a)): every such G lifts openly along an enumeration of S without repetition.",
+     "hypotheses": [
+      "V finite",
+      "G connected",
+      "S a set of stubs"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskRouting.lean (Partial, partial_singleton, Partial.rotate, setEdge, Partial.insert, partial_univ, wipe, exists_routing, HasOpenLift.assemblyStep); D/DiskSpec.lean (HasOpenLift)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.3",
+      "target:3.1",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+      "roadmap:GraphSearchStructure §4.2"
+     ],
+     "api": [
+      {
+       "name": "Partial",
+       "role": "invariant",
+       "statement": "partial mergers on a vertex set, extended along a dart leaving it"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one vertex",
+       "kind": "computation",
+       "statement": "S all four stubs: port order, R = id; S = {(v,0),(v,2)}: flows a,0,−a,0 of area 0"
+      },
+      {
+       "name": "random maps",
+       "kind": "compatibility",
+       "statement": "400 random connected port maps ≤ 5 vertices: the construction verified on random inputs (computed)"
+      },
+      {
+       "name": "genus one",
+       "kind": "non-example",
+       "statement": "two-vertex map with χ = 0: routing along ((v,0),(v,1)) exists, not a disk along any order"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "Window.glue_subs",
+     "statement": "Windows: finite nonempty V, connected W, k distinct stubs s (ports), terminals with port 0 a stub not a port. W′ substitutes for W if W′ = W or neither has terminals, OpenLift(W, s) and Disk(W′, s′). Glued map: join along ports by an involution ψ. (a) For finite I and W′_i substituting for W_i, if the glued map of the W_i is a panel, so is that of the W′_i. (b) Written here: a window with Disk(W, s) has OpenLift(W, s).",
+     "hypotheses": [
+      "I finite",
+      "W′_i substitutes for W_i",
+      "ψ involution of the ports"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskWindow.lean (Window, Subs, Subs.exists_iff, Subs.unique, glue, terminals, glue_preconn_iff, glue_subs); (b) written here"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.1",
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [
+      {
+       "name": "Window.glue_preconn_iff",
+       "role": "connectedness",
+       "statement": "the glued map is connected iff the wiring graph on I is"
+      }
+     ],
+     "tests": [
+      {
+       "name": "terminals kept",
+       "kind": "non-example",
+       "statement": "replacing a window carrying terminal 0 by one without terminals loses the terminal"
+      },
+      {
+       "name": "no ports",
+       "kind": "degenerate",
+       "statement": "one window, no ports, b = 0: any window W′ with Disk(W′, ()) may replace it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Sparse minors",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "Minor.contraction",
+     "statement": "For finite I and lists l(i) of elements of I: x : I × I → ℚ skew if x(j, i) = −x(i, j), balanced if Σ_(j∈l(i)) x(i, j) = 0; l has rank at most k if some linear ρ : ℚ^(I×I) → ℚ^k has Σ_i area((x(i,j), y(i,j)))_(j∈l(i)) = 0 for all skew balanced x, y with ρ(x) = 0. Contraction: V, I finite, Limited(G, k), p a partition into connected blocks, S ⊆ I: there are duplicate-free l(i) with j ∈ l(i) iff (i, j) is an arc on S, of rank at most k.",
+     "hypotheses": [
+      "V, I finite",
+      "Limited(G, k)",
+      "p partition into connected blocks"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskRouting.lean (Skew, Balanced, LowRank, representatives, contraction); D/SeparatorSpec.lean (Map.arcs, Map.Part)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.2",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "square of singletons",
+       "kind": "computation",
+       "statement": "grid G(1,1), singletons: Σ|l(i)| = 8 = number of arcs"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Minor.length_bound",
+     "statement": "For S ⊆ I and duplicate-free lists with i ∉ l(i), l(i) empty off S and rank at most k: Σ_i |l(i)| ≤ 109·#S + 54k ≤ 200(#S + k).",
+     "hypotheses": [
+      "l(i) duplicate-free",
+      "i ∉ l(i)",
+      "l(i) = [] for i ∉ S",
+      "rank at most k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskRouting.lean (slots, colors_count, slots_many, RowOk, row_push, rows, area_axis, checks, slot_bound, length_bound)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.1",
+      "mathlib:LinearMap.finrank_le_finrank_of_injective",
+      "mathlib:Module.finrank_pi"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "S empty",
+       "kind": "degenerate",
+       "statement": "all lists empty: 0 ≤ 54k"
+      },
+      {
+       "name": "duplicates",
+       "kind": "non-example",
+       "statement": "l(i) = 1,000 copies of j has rank 0 and length 1,000 > 200"
+      },
+      {
+       "name": "colour count",
+       "kind": "computation",
+       "statement": "#I = 3: one of 27 colourings makes (a, b) a slot; 54 ≤ 54 + 27"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "sparse_of_limited",
+     "statement": "For a port map G on a finite set, Limited(G, k) implies Sparse(G, k); indeed at most 109·#S + 54k arcs on every S for every partition into connected blocks with finite index set. This is the class (SR) of NoPatchRuleByDiagonalization §4.1 (PlanarPricesInPositiveCharacteristic §2.2(b)); every panel is 0-sparse. Comparison: Sparse(G, k) is (100, k)-minor-sparsity of the multigraph of G (EdgeSeparatorsOfMinorSparseGraphs §1.1).",
+     "hypotheses": [
+      "V finite",
+      "Limited(G, k)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskRouting.lean (SparseGenus.assemblyStep); D/DiskSpec.lean (SparseGenus, Map.Panel.sparse); D/SeparatorSpec.lean (Map.Sparse)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.2",
+      "roadmap:EdgeSeparatorsOfMinorSparseGraphs §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "grids",
+       "kind": "computation",
+       "statement": "G(n, m) singletons: 2(2nm + n + m) arcs ≤ 109(n+1)(m+1); G(2,3) has 34 (computed)"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "limited_two_mul_totalGenus",
+     "statement": "Written here. For a finite port map G with Γ(G) = Σ over components (2 − χ)/2, χ = #V − E + F with all cycles of φ: (a) Limited(G, k) iff the antisymmetric form (x, y) ↦ total area of (x, y) on closed rational flows has rank ≤ k; (b) G is limited by 2Γ(G), hence 2Γ(G)-sparse; (c) Γ(G) is the total genus (PlanarMaps §1.8) of the stub deletion (PlanarMaps §1.9). Comparison: the simple graph of G with the port rotation has rotation genus ≤ Γ (EdgeSeparatorsOfMinorSparseGraphs §3.1), so §3.4 there gives (3, 2Γ)-minor-sparsity; whether Limited(G, k) forces 2Γ ≤ k is not stated.",
+     "hypotheses": [
+      "V finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no locator: written here; OAI26lib applies 4.3 to panels and cable assemblies only"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.2",
+      "target:4.3",
+      "roadmap:PlanarMaps Layer 1",
+      "roadmap:PlanarMaps §1.5",
+      "roadmap:EdgeSeparatorsOfMinorSparseGraphs §3.1",
+      "roadmap:EdgeSeparatorsOfMinorSparseGraphs §3.4",
+      "gap:maps-with-stubs-and-discs-with-a-boundary"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "torus",
+       "kind": "computation",
+       "statement": "one-vertex torus: Γ = 1, form 2(st′ − ts′) of rank 2: limited by 2, not 1"
+      },
+      {
+       "name": "figure eight",
+       "kind": "computation",
+       "statement": "Γ = 0, closed flows of total area 0"
+      },
+      {
+       "name": "rank equals 2Γ",
+       "kind": "compatibility",
+       "statement": "800 random port maps ≤ 4 vertices: rank = 2Γ (computed), the converse not stated"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Cable assemblies and grids",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "joinCables_limited",
+     "statement": "For L, n, a ∈ ℕ, P = {0,1}^L, ν(p, i) the neighbour across i, panels (G_p, terminal_p) with a + L·n terminals on finite V_p: cable stub (p, i, j) = port 0 of the vertex of terminal a + i·n + j; the cable assembly is the join with wiring (p, i, j) ↦ (ν(p, i), i, n − 1 − j). (a) f with f(ν(p,i)) = f(p) is constant; (b) if n ≥ 1 the assembly is connected; (c) it is limited by 2^L·L with tests x ↦ Σ_(j<n) x(cable stub (p,i,j)), and for L ≥ 1 by 2^(L−1)·L with one test per cable. At a scale (NoPatchRuleByDiagonalization §1.3), limited by N·L.",
+     "hypotheses": [
+      "panels with a + L·n terminals",
+      "(b) n ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DiskCable.lean (neighbor_induct, neighbor_const, cableTerm, cableFlip, cableStub, joinCables, joinCables_preconn, blocks, area_rev_neg, joinCables_limited); D/Scale.lean (Scale, pid, N); D/Soup.lean (neighbor, neighbor_neighbor)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:4.3",
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalization §2.1",
+      "tauceti:SimpleGraph.hypercube",
+      "tauceti:SimpleGraph.hammingGraph_adj",
+      "tauceti:SimpleGraph.hammingGraph_connected",
+      "mathlib:SimpleGraph.Connected"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reversal needed",
+       "kind": "non-example",
+       "statement": "wiring j ↦ j at L = n = 2, a = 0, one-row grid panels: area form rank 2, not killed by the 8 tests (computed)"
+      },
+      {
+       "name": "half the tests",
+       "kind": "computation",
+       "statement": "seven small assemblies: tests at ends with p_i = 0 suffice (computed)"
+      },
+      {
+       "name": "no wires",
+       "kind": "non-example",
+       "statement": "n = 0, L ≥ 1: disconnected"
+      },
+      {
+       "name": "L = 0",
+       "kind": "degenerate",
+       "statement": "one panel, no test: 1.2(d)"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "grid_panel",
+     "statement": "For n, m ∈ ℕ the grid G(n, m) on {0..n} × {0..m} (ports 0 up, 1 right, 2 down, 3 left; outward ports stubs) is connected, is a disk along (((0,0),0), …, ((0,b−1),0)) for b ≤ m + 1, and with terminal j at (0, j), j < b, is a panel with b terminals.",
+     "hypotheses": [
+      "b ≤ m + 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/DSLGrid.lean (turn, grid, connected, cell_glue, row_sweep, area_prefix, start, disk, terminal, terminal_iff, panel)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.1"
+     ],
+     "api": [
+      {
+       "name": "row_sweep",
+       "role": "lemma",
+       "statement": "the sum of cell areas of a row is area(up values) − area(down values)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "small grids",
+       "kind": "computation",
+       "statement": "n, m ≤ 2, all b: identity holds; b = 3 reversed fails (computed)"
+      },
+      {
+       "name": "counts",
+       "kind": "computation",
+       "statement": "V = (n+1)(m+1), E = 2nm + n + m, F = nm + 1, χ = 2"
+      },
+      {
+       "name": "G(0,0)",
+       "kind": "degenerate",
+       "statement": "one vertex with four stubs, b ≤ 1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "sections": [
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§4.1"
+   ],
+   "what": "scales; flows exposed on any list in ℚ and ℚ², disks, open lifts, panels with any number of terminals, boundary sums of ℚ- and ℚ²-flows; k-sparsity and minors; the classes (OL) and (SR) as named statements"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§2.2"
+   ],
+   "what": "limited maps, partitions into connected blocks, arcs, k-sparsity, panels with b ≥ 1 and that they are limited by 0, the statements (a) and (b)"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§8.1"
+   ],
+   "what": "port maps, connectedness and the area identity along distinct stubs"
+  },
+  {
+   "roadmap": "PlanarMaps",
+   "sections": [
+    "§1.2",
+    "§1.5",
+    "Layer 1"
+   ],
+   "what": "combinatorial maps, Euler characteristic and genus, the cycle-space count; Layer 1 with the additions §1.8 (total genus, first-return maps; added by EdgeSeparatorsOfMinorSparseGraphs) and §1.9 (maps with stubs and discs with a boundary; added by this roadmap)"
+  },
+  {
+   "roadmap": "EdgeSeparatorsOfMinorSparseGraphs",
+   "sections": [
+    "§1.1",
+    "§3.1",
+    "§3.4"
+   ],
+   "what": "minor-sparsity and its labelled form; rotation genus; (3, 2g)-minor-sparsity (comparisons of 4.3 and 4.4)"
+  },
+  {
+   "roadmap": "GraphSearchStructure",
+   "sections": [
+    "§4.2"
+   ],
+   "what": "spanning trees (comparison of 3.2)"
+  },
+  {
+   "roadmap": "YoungIntegrationAndRoughPaths",
+   "sections": [
+    "§3.1",
+    "Layer 3"
+   ],
+   "what": "signatures, Chen's identity and the Lévy area (comparison of 1.1)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "what": "routes of the classes (OL) and (SR) of its §4.1, which enter (I2_φ) and (I3_φ) of its §4.3"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "what": "complete routes of its §2.2(a) and (b)"
+  },
+  {
+   "roadmap": "PlanarMaps",
+   "what": "receives §1.9, maps with stubs and discs with a boundary"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIII",
+   "what": "run structures and the criterion by labels (2.4, 2.5) for panel certificates"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIV",
+   "what": "grids are panels (5.2)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartV",
+   "what": "constancy on the hypercube (5.1(a))"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVI",
+   "what": "Layer 1, 2.3 and 2.6"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVII",
+   "what": "1.2, 1.3, Layer 3, 4.1–4.3"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVIII",
+   "what": "3.2, 3.3, 4.3"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIX",
+   "what": "4.3, 5.1"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartX",
+   "what": "3.2, 4.3"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "maps-with-stubs-and-discs-with-a-boundary",
+   "title": "Maps with stubs and discs with a boundary",
+   "neededBy": [
+    "2.6",
+    "4.4"
+   ],
+   "detail": "A map with stubs (D, σ, α): D finite, σ a permutation, α an involution whose fixed points are stubs; its triple (σ, α, (ασ)⁻¹) is a permutation triple (Tau Ceti PermutationTriple.ofTwo), whose connectedness, Euler characteristic and genus it takes; χ = V − E + F with V, E, F the cycles of σ, two-element cycles of α and cycles of φ = σα; for connected maps χ ≤ 2, even, = 2 − 2·genus. Stub deletion M°: darts that are not stubs, the first-return map of σ (PlanarMaps §1.8), α; a combinatorial map whose face permutation is the first-return map of φ; χ = χ(M°) + 2z with z the σ-cycles of stubs; a connected map with stubs is one vertex without edges or has M° connected with the same χ. A disc with boundary t (distinct stubs, b ≥ 1): χ = 2 and the first t_j after t_i along φ is t_(i+1). Route: at a stub φ = σ; a σ-cycle of stubs is closed under σ and α.",
+   "needs": "PlanarMaps does not define combinatorial maps whose involution may fix darts, their Euler characteristic and stub deletion, or discs with a boundary list.",
+   "supplier": "PlanarMaps",
+   "section": "Layer 1: combinatorial maps"
+  }
+ ]
+}
