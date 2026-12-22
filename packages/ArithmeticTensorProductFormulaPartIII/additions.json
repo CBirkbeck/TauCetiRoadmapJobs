@@ -1,0 +1,9 @@
+{"additions": [
+  {"slug": "adelic-height-inequality-for-flexible-prices", "supplier": "ArithmeticTensorPrices", "layer": "Layer 11: The archimedean obstruction and the height inequality", "id": "11.4", "title": "The adelic height inequality"},
+  {"slug": "descent-of-max-norm-distances", "supplier": "PadicFunctionalAnalysis", "layer": "Layer 1: Bounded operators and finite modules", "id": "1.5", "title": "Descent of max-norm distances"},
+  {"slug": "tilt-lemma", "supplier": "ConvexAnalysisAndDuality", "layer": "Layer 3: subgradients and calculus", "id": "3.9", "title": "A tilt lemma for subadditive homogeneous functions"},
+  {"slug": "composition-of-asymptotic-spans", "supplier": "ArithmeticTensorProductFormulaPartIII", "layer": "Layer 5: square devices and the adelic height inequality on a Euclidean space", "id": "5.2", "title": "Composition of asymptotic spans"},
+  {"slug": "invariant-probability-by-separation", "supplier": "ArithmeticTensorProductFormulaPartIII", "layer": "Layer 11: stationary laws by separation", "id": "11.1", "title": "An invariant probability by separation"},
+  {"slug": "cn-inequality-for-wire-classes", "supplier": "ArithmeticTensorProductFormulaPartIII", "layer": "Layer 6: minimal flats over a number field", "id": "6.1", "title": "The CN inequality for classes of wire pseudometrics"},
+  {"slug": "crude-prices-fold-at-every-tariff", "supplier": "ArithmeticTensorProductFormulaPartIII", "layer": "Layer 3: books and the recognition of the direct-sum law", "id": "3.2", "title": "Recognition from a crude bound"}
+]}
