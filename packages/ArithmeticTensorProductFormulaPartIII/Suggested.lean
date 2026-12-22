@@ -19,7 +19,8 @@ As in ArithmeticTensorProductFormula, the data of a type `X` on a type `ι` of s
 price or book (`PriceFn`) gives a value in `ℝ ∪ {−∞}` to every type `X`, every family of data on
 it and every tensor `T : X → K`. `Tariff`, `IsLayout`, `prodData`, `atomData`, `IsLocalMatrix`,
 `IsBlockFamily`, `soft`, `PriceFn`, `IsPrice` and `width` restate the definitions of
-ArithmeticTensorProductFormula 1.1 and 2.1–2.3, which a roadmap file cannot import; `ObeysRules`
+ArithmeticTensorProductFormula 1.1, 2.1–2.3 and its Conventions (`soft`), which a roadmap file
+cannot import; `ObeysRules`
 is its laws without the direct-sum law, and `mapData` moves data along a map of sites.
 
 The places of a number field `K` are Tau Ceti's `TauCeti.GlobalNumberFields.Place K`, the finite
@@ -34,15 +35,19 @@ Stated here:
   `split_and_fold_of_crude`);
 * the common eigenvector lemma for dominated functions on a commutative monoid (README 8.1,
   `exists_isDominated_monoidHom`);
-* thermal families from an anchor (README 14.1, `exists_isThermalFamily`).
+* thermal families from an anchor (README 14.1, `exists_isThermalFamily`);
+* the planar statement: in dimension one and two, an exact price with thermal families over every
+  number field (README 15.3(d), `exists_isExactPrice_isThermalFamily_of_finrank_le_two`).
 
 Not statable at the pins: the anchors from a flat (README 7.2) and the arithmetic statements given
-flats (README 15.1, the statements (AP) and (BAP) of 15.2, and the planar statement 15.3). Each
-takes a flat, a dual-test price of ArithmeticTensorPricesPartII 8.4 whose wire pseudometric is the
-Euclidean distance. That carrier is not at the pins: a dual-test price is a function on placed
-tensors up to relabelling subject to the transaction law, which quantifies over asymptotic spans
-defined by dual tests at a precision and an entropy, and neither Mathlib, Tau Ceti nor that
-roadmap's own Lean file defines these. The other targets of the README are not restated here.
+flats (README 15.1 and the statements (AP) and (BAP) of 15.2). Each takes as a hypothesis a flat, a
+dual-test price of ArithmeticTensorPricesPartII 8.4 whose wire pseudometric is the Euclidean
+distance. That carrier is not at the pins: a dual-test price is a function on placed tensors up to
+relabelling subject to the transaction law, which quantifies over asymptotic spans defined by dual
+tests at a precision and an entropy, and neither Mathlib, Tau Ceti nor that roadmap's own Lean file
+defines these. The planar statement takes no flat as a hypothesis, the planar dual-test price of
+ArithmeticTensorPricesPartII 8.4(d) supplying it, so it is stated. The other targets of the README
+are not restated here.
 -/
 
 @[expose] public section
@@ -490,6 +495,23 @@ theorem exists_isThermalFamily {E : Type} [NormedAddCommGroup E] [InnerProductSp
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {H : PriceFn K E}
     (hH : IsAnchor H) (k : CoeffFamily K) (hk : k.DenseAtInfinity) {t : ℝ} (ht : 0 < t) :
     ∃ μ, IsThermalFamily H k t ht μ := by
+  sorry
+
+/-! ## Layer 15: the arithmetic statements given flats -/
+
+/-- README 15.3(d), the plane: let `K` be a number field and `E` a real inner product space of
+dimension one or two. Then there is an exact price `H` on `E` over `K` such that for every family
+`k` of coefficient fields dense at infinity and every `t > 0` a thermal family for `(H, k, t)`
+exists. The flat is the dual-test price on `ℝ²` over `ℚ` with Euclidean wire pseudometric of
+ArithmeticTensorPricesPartII 8.4(d), pulled back to `E`; the anchor of README 7.2 and the thermal
+families of README 14.1 do the rest. For a totally complex `K` and `E = ℝ²`, the ℂ-family is
+dense at infinity, which gives the statement (AP) at `d = 2`, the setting of ACT Theorem A.1. -/
+theorem exists_isExactPrice_isThermalFamily_of_finrank_le_two {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    (hE₁ : 1 ≤ Module.finrank ℝ E) (hE₂ : Module.finrank ℝ E ≤ 2) :
+    ∃ H : PriceFn K E, IsExactPrice H ∧
+      ∀ k : CoeffFamily K, k.DenseAtInfinity → ∀ (t : ℝ) (ht : 0 < t),
+        ∃ μ, IsThermalFamily H k t ht μ := by
   sorry
 
 end Places

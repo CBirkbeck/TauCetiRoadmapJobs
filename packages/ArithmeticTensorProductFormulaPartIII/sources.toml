@@ -70,5 +70,5 @@ sha256 = "586493756a09183a5ffa09b9d452b549650c0d1d7a0a901df397002440e77dc9"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "arXiv v5; numbering and printed pages of this version. Theorem 2.4 (recalled from Part I of the series, Theorem 7.15) characterises the asymptotic preorder of a preordered semiring with a power universal element by monotone homomorphisms to the nonnegative reals and to the tropical reals. Compared with the common eigenvector lemma (section 8.1): that lemma is not a case of Theorem 2.4, since no semiring preorder with a power universal element is given there (the witness p(g^n) = 0 for n >= 1 has dominated eigenvalue 0); no statement rests on it."
+version_note = "arXiv v5; numbering and printed pages of this version. Theorem 2.4 (recalled from Part I of the series, Theorem 7.15) characterises the asymptotic preorder of a preordered semiring with 1 > 0 and a power universal element by monotone homomorphisms to the nonnegative reals and to the tropical reals. Compared with the common eigenvector lemma (section 8.1): that lemma is not a case of Theorem 2.4, since no semiring preorder with a power universal element is given there (the witness p(g^n) = 0 for n >= 1 has dominated eigenvalue 0); no statement rests on it."
 cited_for = ["8.1"]

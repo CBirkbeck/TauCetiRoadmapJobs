@@ -6,11 +6,11 @@ An *anchor* is an exact price over a number field K that is subadditive in the p
 
 Headline theorems:
 - If K is a number field, E finite-dimensional, H an anchor on E over K, k a family of coefficient fields with dense range at every infinite place and t > 0, then a thermal family for (H, k, t) exists.
-- Given a flat over ℚ on E with dim E ≥ 1, every number field K has an exact price H on E with thermal families for every such k and every t > 0, in particular for the completions of K; given flats in dimension d (respectively on E, dim E ≥ 2), the collection's statements (AP) and (BAP) hold at d (respectively at E) for every totally complex K.
+- Given a flat over ℚ on E with dim E ≥ 1, every number field K has an exact price H on E with thermal families for every such k and every t > 0, in particular for the completions of K; given flats in dimension d (respectively on E, dim E ≥ 2), the collection's statements (AP) and (BAP) hold at d (respectively at E) for every totally complex K. For dim E equal to 1 or 2 the planar dual-test price of ArithmeticTensorPricesPartII supplies the flat, so there the first statement holds with no flat assumed, and (AP) holds at d = 2.
 - A function of tensors at any tariff that obeys every law of a price except the direct-sum law, with a crude bound for sums on a nonempty finite set s of sites, splits block families on s at its shared-bit rate ρ and folds sums at width ρ + |s|·c_C.
 - If p ≥ 0 on a commutative monoid has p(1) = 1 and p(xy) ≤ C_x·p(y), then for every x₀ some p-dominated monoid homomorphism q to ℝ has q(x₀) ≥ lim sup_n p(x₀^n)^(1/n).
 
-ArithmeticTensorProductFormula (Part I) supplies tariffs, layouts, prices and views; ArithmeticTensorPricesPartII dual-test prices, wire geometry, means and square devices in the plane; PlanarPricesInPositiveCharacteristic minimal dual-test prices with Euclidean wires; ArithmeticTensorPrices heights and local prices; LargeDeviations, ClassicalErgodicTheory and AmenableGroups the method of types, Radon probabilities and the Markov–Kakutani theorem.
+ArithmeticTensorProductFormula (Part I) supplies tariffs, layouts, prices and views; ArithmeticTensorPricesPartII dual-test prices, wire geometry, means and square devices in the plane; PlanarPricesInPositiveCharacteristic minimal dual-test prices with Euclidean wires; ArithmeticTensorPrices heights and local prices; LargeDeviations, ClassicalErgodicTheory and AmenableGroups the count of types, Radon probabilities and the Markov–Kakutani theorem.
 
 Below, Layer 1 holds coefficient fields and thermal families, Layer 2 flats, Layer 3 the recognition of the direct-sum law, Layers 4–7 anchors from flats, Layers 8–14 thermal families from anchors, Layer 15 the arithmetic statements and Layer 16 the manuscripts.
 
@@ -24,7 +24,7 @@ Below, Layer 1 holds coefficient fields and thermal families, Layer 2 flats, Lay
   - "The manuscripts state": a statement only a manuscript makes.
   - A statement "given (F_E)" holds here only as far as (F_E) does. The library takes flats in all dimensions as one class and supplies it by a term of a separate development (HeckeWeil/Flats/Proof.lean), which this roadmap neither states nor uses.
 - **Units and values.**
-  - Natural logarithms; prices at tariffs are in nats; soft_w(x) = w·ln Σ_i e^(x_i/w), and max_i x_i at w = 0, as in ArithmeticTensorProductFormula 2.3: entries −∞ contribute nothing, and the empty family gives −∞. For w > 0 and a nonempty finite family of real inputs, soft_w agrees with Tau Ceti `TauCeti.softMaximum` at inverse temperature 1/w: on the family (0, 0) at w = 1 both give ln 2, while on the empty family that declaration gives 0 (`TauCeti.softMaximum_eq_zero_of_isEmpty`), not −∞.
+  - Natural logarithms; prices at tariffs are in nats; soft_w(x) = w·ln Σ_i e^(x_i/w), and max_i x_i at w = 0, as in the Conventions of ArithmeticTensorProductFormula ("Units"): entries −∞ contribute nothing, and the empty family gives −∞. For w > 0 and a nonempty finite family of real inputs, soft_w agrees with Tau Ceti `TauCeti.softMaximum` at inverse temperature 1/w: on the family (0, 0) at w = 1 both give ln 2, while on the empty family that declaration gives 0 (`TauCeti.softMaximum_eq_zero_of_isEmpty`), not −∞.
   - Values lie in ℝ ∪ {−∞} (Mathlib `WithBot ℝ`); Q° is the real value of Q, reading −∞ as 0.
   - Dual-test prices (ArithmeticTensorPricesPartII §8.4) are in bits and take the value 0 at the object 0. Read with values in ℝ ∪ {−∞}, they take −∞ there, and "ln 2·p" means ln 2 times p on nonzero objects and −∞ at 0.
 - **Spaces, layouts and tensors.**
@@ -37,11 +37,11 @@ Below, Layer 1 holds coefficient fields and thermal families, Layer 2 flats, Lay
 - **Full tariffs.** Part I states the rules of its Layer 4 at full tariffs. The routes here use from Part I only 1.3, 2.1–2.5, 3.1 and 3.2, and no clause of its Layer 4; 3.3 compares with ArithmeticTensorProductFormula 4.3 without using it. So no statement here needs fullness, and the real places of K, whose completion ℝ gives a tariff with the flag on that is not full, are covered.
 - **The word "flat".** GaussianModelsFromPlanarPrices calls an E-flat a tensor valuation on E whose pair distance is the Euclidean distance. A flat here is a dual-test price (2.1); through PlanarPricesInPositiveCharacteristic §1.2, ln 2 times its price system is such a valuation. The two words name different objects.
 - **Clause labels.** Layer k holds the k-th group of statements, under the labels by which the later parts of the family cite them, each label occurring once in its layer. Clauses this roadmap adds, and statements without a label of the family, carry letters not otherwise used in the layer.
-- **Formal statements.** Suggested.lean states three headline theorems: the recognition of the direct-sum law 3.2(i) (`split_and_fold_of_crude`), the common eigenvector lemma 8.1 (`exists_isDominated_monoidHom`) and thermal families from an anchor 14.1 (`exists_isThermalFamily`).
+- **Formal statements.** Suggested.lean states four headline theorems: the recognition of the direct-sum law 3.2(i) (`split_and_fold_of_crude`), the common eigenvector lemma 8.1 (`exists_isDominated_monoidHom`), thermal families from an anchor 14.1 (`exists_isThermalFamily`) and the planar statement 15.3(d) (`exists_isExactPrice_isThermalFamily_of_finrank_le_two`).
   - To state them it restates, under this roadmap's name, the definitions of Part I it needs: tariffs (`Tariff`, with `Tariff.corr`, `Tariff.charge`, `Tariff.vecNorm` and `Tariff.opNorm` for c_C, the charge, ‖·‖_C and ‖·‖_op, and the cold tariff `coldTariff`), layouts and their products, atoms and local matrices (`IsLayout`, `prodData`, `atomData`, `IsLocalMatrix`), block families (`IsBlockFamily`), soft_w (`soft`), candidate prices (`PriceFn`), prices (`IsPrice`), the Gaussian width (`width`) and exact prices (`IsExactPrice`). Data on an index set X are a family of equivalence relations on X, one for each site, as in Part I, and `mapData` moves data along a map of sites: the site b sees what every point over b sees. So f_*L is `mapData` along f, and translates and dilates are the moves along x ↦ x + e and x ↦ r·x.
   - The places of K are Tau Ceti `TauCeti.GlobalNumberFields.Place`; |·|_v is `placeAbv` (at a finite place the local-degree root `NumberField.FinitePlace.relativeAbsValue` of Mathlib's finite place, at an infinite place the infinite place itself), n_v is `weight` (Tau Ceti `NumberField.FinitePlace.localDegree` over ℚ, or Mathlib `NumberField.InfinitePlace.mult`, divided by [K : ℚ]), and ‖T‖_v is `tensorNorm`.
   - The space of prices at a tariff is `PriceSpace`: a price is recorded by its values at the layouts of finite index sets, with the value −∞ at every other argument, so that it is determined by its real values; the topology is that of pointwise convergence of the real values, with its Borel σ-algebra.
-  - Not statable at the pins: the anchors from flats 7.2(b) and the arithmetic statements given flats 15.1–15.3. Each takes a flat, a dual-test price of ArithmeticTensorPricesPartII §8.4, and that carrier is not at the pins: a dual-test price is a function on placed tensors up to relabelling subject to the transaction law, which quantifies over asymptotic spans defined by dual tests at a precision and an entropy, and neither Mathlib, Tau Ceti nor that roadmap's own Lean file defines them. The other targets are not restated in Lean.
+  - Not statable at the pins: the anchors from flats 7.2(b) and the arithmetic statements given flats 15.1 and 15.2. Each takes a flat as a hypothesis, a dual-test price of ArithmeticTensorPricesPartII §8.4, and that carrier is not at the pins: a dual-test price is a function on placed tensors up to relabelling subject to the transaction law, which quantifies over asymptotic spans defined by dual tests at a precision and an entropy, and neither Mathlib, Tau Ceti nor that roadmap's own Lean file defines them. The planar statement 15.3(d) takes no flat as a hypothesis, since ArithmeticTensorPricesPartII §8.4(d) supplies it, so it is stated; its conclusion is quantified over every family dense at infinity, and its clause on (AP) at d = 2 is the case of the ℂ-family of a totally complex K. The other targets are not restated in Lean.
 
 ## Layer 1: coefficient fields, compatible prices and thermal families
 
@@ -50,13 +50,13 @@ This layer fixes the coefficient fields at the places of a number field, the pri
 ### 1.1 Coefficient fields and three families
 
 (a) Let K be a number field and v a place of K. A *coefficient field* at v is a nontrivially normed field F with a ring map ι : K → F such that ‖ι(x)‖ = |x|_v for x ∈ K, with F ultrametric unless v is infinite. At a temperature t > 0 its tariff C_t (ArithmeticTensorProductFormula 2.1) has the norm of F as absolute value, the flag on exactly when v is infinite, and scale t. So c_(C_t) = t/2 at infinite v and 0 at finite v, and ‖ι∘T‖_(C_t) = ‖T‖_v for T over K. A family k = (F_v, ι_v)_v of coefficient fields at all places is *dense at infinity* if ι_v has dense range at every infinite v. Three families:
-- *The completions K_v.* At infinite v, Mathlib `NumberField.InfinitePlace.Completion` with its norm, in which K is dense (`NumberField.InfinitePlace.Completion.denseRange_coe`). At finite v, the v-adic completion with Mathlib `NumberField.FinitePlace.embedding`, whose norm is |·|_v^(d_v) with d_v = [K_v : ℚ_p] (`NumberField.FinitePlace.norm_embedding`); its power 1/d_v is again an ultrametric absolute value with the same topology, and with it the completion is a coefficient field at v. This family is dense at infinity for every K.
+- *The completions K_v.* At infinite v, Mathlib `NumberField.InfinitePlace.Completion` with its norm, in which K is dense (`AbsoluteValue.Completion.denseRange_coe` at the absolute value of v). At finite v, the v-adic completion with Mathlib `NumberField.FinitePlace.embedding`, whose norm is |·|_v^(d_v) with d_v = [K_v : ℚ_p] (`NumberField.FinitePlace.norm_embedding`); its power 1/d_v is again an ultrametric absolute value with the same topology, and with it the completion is a coefficient field at v. This family is dense at infinity for every K.
 - *The ℂ-family.* At infinite v, ℂ through an embedding inducing v (Mathlib `NumberField.InfinitePlace.embedding`); at finite v, K_v. It is dense at infinity exactly when K is totally complex (Mathlib `NumberField.IsTotallyComplex`): at a complex place the completion maps isometrically onto ℂ (`NumberField.InfinitePlace.Completion.extensionEmbedding`, `NumberField.InfinitePlace.Completion.isometry_extensionEmbedding`, `NumberField.InfinitePlace.Completion.surjective_extensionEmbedding_of_isComplex`), so the image of K is dense; at a real place the image lies in ℝ.
 - *The extended family.* The ℂ-family at infinite v, and at finite v an algebraic closure of K_v (Mathlib `AlgebraicClosure`) with its spectral norm, a nontrivially normed ultrametric field (`spectralNorm.nontriviallyNormedField`, `isNonarchimedean_spectralNorm`) whose norm extends that of K_v (`spectralNorm_extends`).
 
 Lean: `CoeffField` (with the ring map ι, the identity ‖ι(x)‖ = |x|_v and ultrametricity at finite places), `CoeffField.tariff` (the tariff C_t), `CoeffFamily` and `CoeffFamily.DenseAtInfinity`.
 
-*Needs:* ArithmeticTensorProductFormula 2.1; Mathlib `NumberField.InfinitePlace.Completion`, `NumberField.InfinitePlace.Completion.denseRange_coe`, `NumberField.InfinitePlace.Completion.extensionEmbedding`, `NumberField.InfinitePlace.Completion.isometry_extensionEmbedding`, `NumberField.InfinitePlace.Completion.surjective_extensionEmbedding_of_isComplex`, `NumberField.InfinitePlace.embedding`, `NumberField.IsTotallyComplex`, `NumberField.FinitePlace.embedding`, `NumberField.FinitePlace.norm_embedding`, `AlgebraicClosure`, `spectralNorm.nontriviallyNormedField`, `isNonarchimedean_spectralNorm`, `spectralNorm_extends`, `DenseRange`; Tau Ceti `TauCeti.GlobalNumberFields.Place`, `TauCeti.GlobalNumberFields.normAbs`.
+*Needs:* ArithmeticTensorProductFormula 2.1; Mathlib `NumberField.InfinitePlace.Completion`, `AbsoluteValue.Completion.denseRange_coe`, `NumberField.InfinitePlace.Completion.extensionEmbedding`, `NumberField.InfinitePlace.Completion.isometry_extensionEmbedding`, `NumberField.InfinitePlace.Completion.surjective_extensionEmbedding_of_isComplex`, `NumberField.InfinitePlace.embedding`, `NumberField.IsTotallyComplex`, `NumberField.FinitePlace.embedding`, `NumberField.FinitePlace.norm_embedding`, `AlgebraicClosure`, `spectralNorm.nontriviallyNormedField`, `isNonarchimedean_spectralNorm`, `spectralNorm_extends`, `DenseRange`; Tau Ceti `TauCeti.GlobalNumberFields.Place`, `TauCeti.GlobalNumberFields.normAbs`.
 
 Locators: OAI26lib HeckeWeil/T/Defs.lean (Coeff, Coeff.tariff, completion, big), HeckeWeil/T/Prices.lean (actual, actual_dense, completion_dense, big_dense; total complexity is used only in the density proof), Transcendence/Arith/Place/Defs.lean (the library's places, |·|_v and n_v, a locator only).
 
@@ -232,7 +232,7 @@ Lean: `split_and_fold_of_crude`.
 
 Route (outline, the library's steps).
 1. *Types.* Expand (Σ_i T_i)^⊗n over words and group the words by type a ∈ ℕ^I.
-2. *Block families.* For a block family, the words of one type are, after local reindexing at each point of s, ⊗_i T_i^⊗(a_i) times the label on s with multinomial(a) values, so the rules give their sum the value Σ_i a_i·p(T_i) + ρ_p(s)·ln multinomial(a). Each type class is a restriction of the power, which gives the lower bound. The crude bound over the at most (n + 1)^|I| types (LargeDeviations §6.1) gives the upper bound.
+2. *Block families.* For a block family, the words of one type are, after local reindexing at each point of s, ⊗_i T_i^⊗(a_i) times the label on s with multinomial(a) values, so the rules give their sum the value Σ_i a_i·p(T_i) + ρ_p(s)·ln multinomial(a). Each type class is a restriction of the power, which gives the lower bound. The crude bound over the types gives the upper bound: there are at most (n + 1)^|I| of them, since a type a has Σ_i a_i = n, so a ↦ a injects the types into {0, …, n}^I. This is the count of types that the route of LargeDeviations §6.1 uses (there for samples of size n + 1, at most (n + 2)^|α| types); its stated targets, the bounds on a type class and Sanov's theorem, are not used.
 3. *No entropy estimate.* By the multinomial theorem, n·soft_ρ(p(T_i))_i is exactly the soft maximum at width ρ, over the types a, of Σ_i a_i·p(T_i) + ρ·ln multinomial(a). The number of types enters each bound through a term O(ln(n + 1)); divide by n and let n → ∞.
 4. *Fold.* Tag each summand by a direct-sum tag seen at every point of s. Erasing the tags of a family indexed by I costs at most |s|·c_C·ln|I|, which gives Crude(s, ρ + |s|·c_C), and the same expansion without the block hypothesis gives Fold from Crude at the same width.
 
@@ -543,7 +543,7 @@ Locators: OAI26lib HeckeWeil/T/Exact/Exists.lean (anchor_exists, proved there: f
 **Checks.**
 
 - *Rates.* A rate of −1 bit per copy is −ln 2 ≈ −0.693147 nats, and the sign of Σ n_v·a_v does not change.
-- *Dimension 0 is excluded.* On E = {0}, the zero price is exact and has the adelic height inequality (first Check of 4.1 with Q(Z) ≤ −nδ forcing Z = 0), so an anchor exists there trivially; the route needs dim E ≥ 1 only for square devices.
+- *Dimension 0 needs no flat.* On E = {0}, the zero price is exact and has the adelic height inequality (first Check of 4.1 with Q(Z) ≤ −nδ forcing Z = 0), so an anchor exists there trivially; the route needs dim E ≥ 1 only for square devices.
 
 ### Examples
 
@@ -572,7 +572,7 @@ Known or new. The statement is a common eigenvector lemma for the commuting shif
 - AmenableGroups §9.2 (Markov–Kakutani) is for commuting continuous affine self-maps of a compact convex set, which the normalised shifts q ↦ q(y·)/q(y) are not.
 - ProbabilisticAndMetricNumberTheoryPartII §3.1 is the Schauder–Tychonoff theorem for one map; AsymptoticSpectra §§1.2–1.3 is Strassen's duality, with the asymptotic rank as the largest spectral value, for semirings with a Strassen preorder; ConesOfRankKAndMonotoneFlows names generalised Perron–Frobenius and Krein–Rutman theorems as out of scope.
 - ArithmeticTensorPricesPartII §5.2(i) separates compatible preorders with a power unit by tropical prices, max-plus homomorphisms; it gives no multiplicative homomorphism dominated by a linear cone.
-- FritzVS2 Theorem 2.4 (p. 10) characterises the asymptotic preorder of a preordered semiring with a power universal element by monotone homomorphisms to ℝ₊ and to the tropical reals. Here no semiring order is given, and the domination by p yields none with a power universal element: for p(1) = 1 and p(g^n) = 0 (n ≥ 1) on M = {g^n}, the hypotheses hold, every p-dominated q has q(g) = 0 (from p(gz) ≤ 0·p(z) and the reverse with signs), and no power of g dominates 1.
+- FritzVS2 Theorem 2.4 (p. 10) characterises the asymptotic preorder of a preordered semiring with 1 > 0 and a power universal element by monotone homomorphisms to ℝ₊ and to the tropical reals. Here no semiring order is given, and the domination by p yields none with a power universal element: for p(1) = 1 and p(g^n) = 0 (n ≥ 1) on M = {g^n}, the hypotheses hold, every p-dominated q has q(g) = 0 (from p(gz) ≤ 0·p(z) and the reverse with signs), and no power of g dominates 1.
 
 So no roadmap of the tree states it or a statement it follows from, and its own route stays.
 
@@ -937,6 +937,8 @@ Locators: OAI26lib HeckeWeil/T/Prices.lean (completion_dense, big_dense, TargetA
 
 (d) For 1 ≤ dim E ≤ 2 and every number field K, the conclusion of 15.1(a) holds with the flat supplied by ArithmeticTensorPricesPartII §8.4(d); in particular (AP) holds at d = 2 for every totally complex K. The status is that of ArithmeticTensorPricesPartII §8.4(d), whose route rests on the inputs of its §8.1 stated there with locators only, together with the T2 sections on the route of 15.1.
 
+Lean: `exists_isExactPrice_isThermalFamily_of_finrank_le_two`, the conclusion of 15.1(a) for 1 ≤ dim E ≤ 2 and every number field K.
+
 Route. ArithmeticTensorPricesPartII §8.4(d) at K = ℚ is (F_2); 2.1(i) gives (F_E) for dim E ≤ 2; then 15.1(a) and 15.2(c). This is the setting of ACT Theorem A.1 (p. 6): the plane and a totally imaginary K (16.1).
 
 *Needs:* §§2.1, 15.1, 15.2; ArithmeticTensorPricesPartII §8.4.
@@ -1027,9 +1029,11 @@ Scalars and units (16.1, 16.2).
 The later parts of the family cite this roadmap by layer and clause:
 - ArithmeticTensorProductFormulaPartIV uses the flats of Layer 2.
 - ArithmeticTensorProductFormulaPartV uses Layer 1 (clauses (a)–(d)), Layer 2, 3.3(ii), 7.2(b) and 14.1.
-- ArithmeticTensorProductFormulaPartVIII uses the flats of Layer 2.
-- ArithmeticTensorProductFormulaPartIX uses Layers 1 and 2 with 2.1(i), the adelic height inequality of 5.3, 7.2(b) at K = ℚ, 14.1, and Layers 15 and 16.
-- ArithmeticTensorProductFormulaPartX uses Layer 2 with 2.1(i), the eigenvector lemma 8.1 and the extraction route of 10.1.
+
+The planned Parts VIII–X of the family are to cite it as follows:
+- ArithmeticTensorProductFormulaPartVIII is to use the flats of Layer 2.
+- ArithmeticTensorProductFormulaPartIX is to use Layers 1 and 2 with 2.1(i), the adelic height inequality of 5.3, 7.2(b) at K = ℚ, 14.1, and Layers 15 and 16.
+- ArithmeticTensorProductFormulaPartX is to use Layer 2 with 2.1(i), the eigenvector lemma 8.1 and the extraction route of 10.1.
 
 The end-goal roadmaps named in the Summary are context for the collection's aims; none of them cites this family.
 
@@ -1070,7 +1074,7 @@ Not here:
 
 ### From Mathlib
 
-- Places and completions: `NumberField.InfinitePlace.Completion`, `NumberField.InfinitePlace.Completion.denseRange_coe`, `NumberField.InfinitePlace.Completion.extensionEmbedding`, `NumberField.InfinitePlace.Completion.isometry_extensionEmbedding`, `NumberField.InfinitePlace.Completion.surjective_extensionEmbedding_of_isComplex`, `NumberField.InfinitePlace.embedding`, `NumberField.IsTotallyComplex`, `NumberField.FinitePlace.embedding`, `NumberField.FinitePlace.norm_embedding`, `AlgebraicClosure`, `spectralNorm.nontriviallyNormedField`, `isNonarchimedean_spectralNorm`, `spectralNorm_extends`, `DenseRange` (1.1).
+- Places and completions: `NumberField.InfinitePlace.Completion`, `AbsoluteValue.Completion.denseRange_coe`, `NumberField.InfinitePlace.Completion.extensionEmbedding`, `NumberField.InfinitePlace.Completion.isometry_extensionEmbedding`, `NumberField.InfinitePlace.Completion.surjective_extensionEmbedding_of_isComplex`, `NumberField.InfinitePlace.embedding`, `NumberField.IsTotallyComplex`, `NumberField.FinitePlace.embedding`, `NumberField.FinitePlace.norm_embedding`, `AlgebraicClosure`, `spectralNorm.nontriviallyNormedField`, `isNonarchimedean_spectralNorm`, `spectralNorm_extends`, `DenseRange` (1.1).
 - Topology: `isCompact_univ_pi`, `T2Space` (1.4); `Ultrafilter`, `IsCompact.elim_finite_subfamily_closed` (8.1); `stdOrthonormalBasis`, `EuclideanSpace` (2.1).
 - Measures: `MeasureTheory.Measure.Regular`, `MeasureTheory.Measure.support`, `MeasureTheory.Integrable`, `HasSum` (1.3); `MeasureTheory.Measure.map` (11.1, 14.1); `MeasureTheory.Measure.support_mem_ae_of_regular`, `MeasureTheory.Measure.InnerRegularCompactLTTop.map_of_continuous`, with the instances that make a regular measure inner regular for compact sets and a finite such measure on a Hausdorff space regular (14.1).
 - Compared only: `geometric_hahn_banach_point_closed`, `RealRMK.rieszMeasure` (11.1, the library's route).
@@ -1100,7 +1104,7 @@ ArithmeticTensorProductFormula 1.3 (the laws of the Gaussian width: w = V₁, w(
 
 ### From TauCetiRoadmap.LargeDeviations
 
-§6.1 (the method of types: at most (n + 1)^|I| types of words of length n, 3.2).
+§6.1 (the count of types that the route of its method of types and Sanov's theorem uses: at most (n + 1)^|I| types of words of length n over I, by the injection into {0, …, n}^I; 3.2). Its stated bounds on a type class and Sanov's theorem are not used.
 
 ### From TauCetiRoadmap.ClassicalErgodicTheory
 
