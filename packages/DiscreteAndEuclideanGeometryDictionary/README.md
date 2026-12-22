@@ -264,9 +264,9 @@ API, proved here:
   closed half-plane of the line.
 - *Boundary polygon.* Listing the vertices in their angular order about an interior point gives a
   vertex family v (Mathlib `Polygon P n`) whose edges are the sides. It is simple (Tau Ceti
-  `Polygon.IsSimple`), its boundary (`Polygon.boundary`) is the frontier of K, and the simple
-  polygon `TauCeti.SimplePolygon` it defines is a polygonal table of MathematicalBilliards §7.1
-  without holes, whose region is K.
+  `Polygon.IsSimple`), its boundary (`Polygon.boundary`) is the frontier of K. For P = ℂ, and for
+  another plane after an affine isometry of P onto ℂ, the simple polygon `TauCeti.SimplePolygon`
+  it defines is a polygonal table of MathematicalBilliards §7.1 without holes, whose region is K.
 - *Agreement.* CombinatorialConvexPolytopes (Conventions and §2.4) treats a convex polygon as an
   `IsConvexPolytope` of face dimension two whose facets (`IsFacet`) are its sides; for a set in a
   Euclidean plane that notion and this one agree.
@@ -423,12 +423,13 @@ and the astroid; the ellipse x²/4 + y²/3 = 1.
 ### Dependencies
 
 1.1–1.3 use Mathlib's triangles, angles, the law of cosines, perpendicular bisectors and
-reflections. 1.4 uses Mathlib's polygons and complex exponentials. 1.5 uses orthonormal pairs and
-affine isometries, with Mathlib's axis-parallel rectangles in ℂ for comparison. 1.6 uses Tau Ceti's
-convex polyhedra, facets and simple polygons, and the polygonal tables of
-MathematicalBilliards §7.1. 1.7 and 1.8 use 1.6 with Mathlib's spheres, tangency, inspheres and
-concyclic sets. 1.9 uses Tau Ceti's Jordan curves and filled hulls and the Jordan curve theorem of
-ConformalMapping §5.3. 1.10 uses EllipticIntegrals §8.1.
+reflections; 1.2 uses 1.1, and 1.3 uses 1.1 and 1.2. 1.4 uses Mathlib's polygons and complex
+exponentials. 1.5 uses orthonormal pairs and affine isometries, with Mathlib's axis-parallel
+rectangles in ℂ for comparison. 1.6 uses Tau Ceti's convex polyhedra, facets and simple polygons,
+and the polygonal tables of MathematicalBilliards §7.1. 1.7 uses 1.6, and 1.8 uses 1.4, 1.6 and 1.7,
+with Mathlib's spheres, tangency, inspheres and concyclic sets. 1.9 uses Tau Ceti's Jordan curves
+and filled hulls and the Jordan curve theorem of ConformalMapping §5.3. 1.10 uses
+EllipticIntegrals §8.1.
 
 ## Layer 2: Translational tilings and periodicity
 
@@ -453,10 +454,11 @@ x − λ ∈ Σ; equivalently `Σ_{λ∈Λ} 1_Σ(x − λ) = 1` almost everywher
 
 API, proved here:
 
-- *Covariance.* If A ⊕ F = G then (A + x) ⊕ F = G, A ⊕ (F + x) = G after replacing A by A − x, and
+- *Covariance.* If A ⊕ F = G then (A + x) ⊕ F = G, A ⊕ (F + x) = G, and
   α(A) ⊕ α(F) = G for every automorphism α of G; similarly in form (b) for automorphisms
   preserving μ up to a scalar.
-- *Discrete groups.* In a discrete group with counting measure, form (b) is form (a).
+- *Discrete groups.* In a discrete group with counting measure, form (b) is form (a) for a finite
+  nonempty tile, the tiles of finite positive counting measure.
 - *Convex bodies.* For a compact convex Σ ⊆ ℝᵈ with nonempty interior, Λ ⊕ Σ = ℝᵈ almost
   everywhere exactly when the translates λ + Σ cover ℝᵈ and have pairwise disjoint interiors. The
   frontier of Σ is a null set, and in either case Λ meets every bounded set in finitely many
@@ -511,12 +513,13 @@ API, proved here:
 
 ### 2.3 Aperiodic tile
 
-A subset F of an abelian group G is an aperiodic tile if A ⊕ F = G for some A ⊆ G (2.1(a)) and no
-A with A ⊕ F = G is periodic (2.2(a)). The papers take F finite in a finitely generated discrete
-group. A measurable Σ ⊆ ℝᵈ of positive finite measure is an aperiodic tile if Λ ⊕ Σ = ℝᵈ almost
-everywhere for some Λ (2.1(b)) and for no periodic point set Λ (2.2(d)). Aperiodicity is a property
-of the tile, not of one tiling, and the existence of aperiodic tiles in some groups is a theorem
-(GT24, §1.1, pp. 1–2).
+A finite subset F of an abelian group G, taken as a discrete group, is an aperiodic tile if
+A ⊕ F = G for some A ⊆ G (2.1(a)) and no A with A ⊕ F = G is periodic (2.2(a)). The periodic
+tiling conjecture takes F nonempty and G finitely generated (GT24, Conjecture 1.2, p. 2). A
+measurable Σ ⊆ ℝᵈ of positive finite measure is an aperiodic tile if Λ ⊕ Σ = ℝᵈ almost everywhere
+for some Λ (2.1(b)) and for no periodic point set Λ (2.2(d)). A finite set is a null set, so no set
+falls under both definitions. Aperiodicity is a property of the tile, not of one tiling, and the
+existence of aperiodic tiles in some groups is a theorem (GT24, §1.1, pp. 1–2).
 
 *Needs:* §§2.1 and 2.2.
 
@@ -531,6 +534,13 @@ API, proved here:
 - {0, 1} ⊆ ℤ tiles with the periodic set 2ℤ, so it is not aperiodic.
 - The square {0, 1}² ⊆ ℤ² is not aperiodic, since it tiles with 2ℤ². It also has tilings that are
   not periodic: A = {(2m + s_k, 2k) : m, k ∈ ℤ} with s_k = 1 for k ≥ 0 and s_k = 0 for k < 0.
+- The half-open cube [0, 1)ᵈ ⊆ ℝᵈ is not an aperiodic tile: it is infinite, so only the measurable
+  definition applies, and it tiles with the periodic point set ℤᵈ. Read in the group ℝᵈ with the
+  periodicity of 2.2(a), it would have no periodic tiling set, the only such sets of ℝᵈ being ∅ and
+  ℝᵈ (2.2, *Why (d)*); this is why the first definition asks F finite.
+- {0, 1/2} ⊆ ℚ is an aperiodic tile of ℚ. It tiles with `A = ⋃_{k∈ℤ} ([k, k + 1/2) ∩ ℚ)`. ℚ is
+  divisible, so its only periodic subsets are ∅ and ℚ, and neither tiles ℚ by a two-point set. A is
+  one-periodic, A + 1 = A, but ℤ has infinite index in ℚ.
 
 ### Examples
 
@@ -724,7 +734,8 @@ hexagonal lattice; the brick tiling; the L-tromino as a non-example.
 
 3.1 uses Mathlib's convex hulls, exposed sets and point reflections and Tau Ceti's convex polyhedra
 and facets. 3.2 uses 2.1 and 3.1, with the Voronoi cells of LatticePackingsAndPerfectForms §3.1 in
-its Checks. 3.3 uses 3.2 and LatticePackingsAndPerfectForms §3.1. 3.4 and 3.5 use 3.1 and 3.2.
+its Checks. 3.3 uses 3.2 and LatticePackingsAndPerfectForms §3.1. 3.4 uses 3.1 and 3.2, and 3.5
+uses 3.1, 3.2 and 3.4.
 
 ## Layer 4: Density, autocorrelation and diffraction of point sets
 
@@ -907,7 +918,7 @@ A hyperuniform point set Λ (4.4) with diffraction measure μ is stealthy if 0 i
 of the support of μ: μ({0}) > 0 and μ(B_ε(0) ∖ {0}) = 0 for some ε > 0. Hyperuniformity is a
 hypothesis, as the name stealthy hyperuniform says. A diffraction that merely vanishes near 0
 does not make a set stealthy (AKKV25, p. 7, after Definition 2.8, and Theorem 2.9, p. 8, where
-Delone Fourier quasicrystals are stealthy hyperuniform).
+discrete Fourier quasicrystals are stealthy hyperuniform).
 
 *Needs:* §§4.3 and 4.4; Mathlib `MeasureTheory.Measure.support`; Tau Ceti `ZLattice.dual`.
 
@@ -941,7 +952,8 @@ without density.
 
 4.1 uses the point measures of SpatialPointProcessFoundations §1.1 and Mathlib's lattice-point
 counting. 4.2 uses 4.1 and the vague topology of SpatialPointProcessFoundations §1.2. 4.3 uses 4.2,
-Mathlib's tempered distributions and Poisson summation (ThetaSeries §1.1). 4.4 and 4.5 use 4.3.
+Mathlib's tempered distributions and Poisson summation (ThetaSeries §1.1). 4.4 uses 4.1 and 4.3,
+and 4.5 uses 4.3 and 4.4.
 
 ## Layer 5: Descartes configurations and Apollonian circle packings
 
@@ -998,7 +1010,9 @@ for the Descartes form Q_D(w) = (Σ w_i)² − 2 Σ w_i² (`descartesForm`, over
 ring). It is integral if it lies in ℤ⁴, and primitive if moreover
 gcd(a, b, c, d) = 1. That the Descartes quadruples are exactly the bend quadruples of the Descartes
 configurations of 5.3 is the Descartes circle theorem, not part of the definition (HKRS24, §1.1,
-p. 3; GLMWY03, Definition 2.1, p. 7, which imposes no sign; LMW02, Theorem 1.1, p. 1).
+p. 3; GLMWY03, Definition 2.1, p. 7, which imposes no sign and writes Q_D with the opposite sign;
+LMW02, Theorem 1.1, p. 1, for the relation, and Theorem 3.1, p. 7, for the converse, where the
+sign of the sum, proved in 5.3, selects the orientation with disjoint interiors).
 
 *Needs:* Mathlib `Finset.gcd`.
 
@@ -1025,24 +1039,35 @@ A Descartes configuration is an ordered quadruple (C₁, C₂, C₃, C₄) of or
 (5.1) that are pairwise tangent with disjoint interiors, no point of ℂ̂ lying on three of them, so
 that the six points of tangency are distinct (`IsDescartesConfiguration`, for a family indexed by
 Fin 4). Its bend quadruple is (bend C₁, …, bend C₄) (`bendQuadruple`) (LMW02, §1, pp. 1–2;
-HKRS24, §1.1, p. 3).
+HKRS24, §1.1, p. 3). The condition on three circles follows from the others: a Möbius map (5.1)
+sending a common point of three of them to ∞ would make their interiors three pairwise disjoint
+open half-planes, which do not exist (see the sign of the sum below).
 
 *Needs:* §§5.1 and 5.2.
 
 API, proved here:
 
 - *Descartes circle theorem* (`isDescartesQuadruple_bendQuadruple`). The bend quadruple of a
-  Descartes configuration is a Descartes quadruple (LMW02, Theorem 1.1, p. 1, a classical theorem;
-  route: the curvature-centre coordinates of LMW02, §3).
+  Descartes configuration is a Descartes quadruple. The relation Q_D = 0 is LMW02, Theorem 1.1,
+  p. 1, a classical theorem, with signed bends by the remark on oriented curvatures on p. 2 (route:
+  the curvature-centre coordinates of LMW02, §3). The relation also holds after reversing all four
+  orientations, so the sign of the sum is a separate step. Two disc exteriors both contain ∞, so at
+  most one C_i is an exterior. If one is, of radius R, its interior meets every half-plane, so the
+  other three are discs in the closed disc of radius R, with bends at least 1/R, and the sum is at
+  least 3/R − 1/R > 0. Otherwise every bend is at least 0, and the sum vanishes only for four
+  half-planes; but two disjoint open half-planes have opposite unit normals, so no three are
+  pairwise disjoint.
 - *Swap.* For each i there is exactly one oriented generalised circle C_i′ ≠ C_i such that replacing
   C_i by C_i′ gives a Descartes configuration. Its bend is `2Σ_{j≠i} bend C_j − bend C_i` (LMW02,
   equation (2.1), p. 3; GLMWY03, equation (2.2), p. 7). C_i′ is the image of C_i under the
   inversion in the circle through the three points of tangency that do not lie on C_i (GLMWY05,
   (4.2), p. 18).
 - *Congruence.* Two Descartes configurations with the same ordered bend quadruple are congruent by
-  an isometry of the plane, possibly reversing orientation. The radii fix the distances between
-  the centres of tangent circles, so C₁, C₂, C₃ are determined up to isometry. C₄ is one of the
-  two circles of the swap at 4. When the two bends 2(b₁ + b₂ + b₃) − b₄ and b₄ are equal, the
+  an isometry of the plane, possibly reversing orientation (LMW02, Theorem 3.1, p. 7, which
+  includes lines). The radii fix the distances between the centres of tangent circles, a circle of
+  radius r tangent to a line has its centre at distance r from it, and two lines of a configuration
+  are parallel, so C₁, C₂, C₃ are determined up to isometry. C₄ is one of the two circles of the
+  swap at 4. When the two bends 2(b₁ + b₂ + b₃) − b₄ and b₄ are equal, the
   circle through the three points of tangency of C₁, C₂, C₃ is a line, and the reflection in it
   exchanges the two circles.
 - *Symmetries.* Möbius maps (5.1) and reflections send Descartes configurations to Descartes
@@ -1208,7 +1233,7 @@ The bounded packing (−1, 2, 2, 3) in the unit disc and its mirror images, the 
 
 5.1 uses Mathlib's Riemann sphere, its topology and its GL₂(ℂ) action. 5.2 is arithmetic in ℝ⁴ and
 ℤ⁴. 5.3 uses 5.1 and 5.2, 5.4 uses 5.3 and Mathlib's reflexive transitive closure of a relation,
-5.5 uses 5.2, 5.4 and Mathlib's general linear groups, and 5.6 and 5.7 use 5.5.
+5.5 uses 5.2, 5.4 and Mathlib's general linear groups, 5.6 uses 5.5, and 5.7 uses 5.6.
 
 ## Layer 6: Bar-joint frameworks and generic rigidity
 
@@ -1371,7 +1396,7 @@ three elements as a row matroid.
 6.1 uses Mathlib's simple graphs and Euclidean spaces. 6.2 uses 6.1 and Mathlib's matrices. 6.3
 uses the linear matroid of GradedPosetsAndGeometricLattices §2.4 and Mathlib's matrix rank.
 6.4 uses 6.2, 6.3, algebraic independence, Mathlib's acyclic graphs and the cycle matroid of
-TuttePolynomialAndArrangements §4.1. 6.5 uses 6.4.
+TuttePolynomialAndArrangements §4.1. 6.5 uses 6.4 and TuttePolynomialAndArrangements §4.1.
 
 ## Layer 7: Periodic charge distributions and the energy of ionic crystals
 
@@ -1494,7 +1519,7 @@ them supplies anything to it.
 | Hag26 | §2, p. 3 | 1.5 |
 | KM26 | Definition 1.3, p. 2 | 1.6–1.8 |
 | McM26 | the hypocycloid with n cusps | 1.9 |
-| GT24 | §1.1, pp. 1–2 | 2.1–2.3 |
+| GT24 | §1.1, pp. 1–2; Conjecture 1.2, p. 2 | 2.1–2.3 |
 | Gar25 | §1, p. 3; §2, pp. 5–10 | 2.1, 3.1–3.5 |
 | AKKV25 | Theorems 2.6 and 2.9 and Definition 2.8, pp. 6–8; Corollary 6.10, p. 27 | 2.2, 4.1–4.5 |
 | HKRS24 | §§1.1–1.2, p. 3; Proposition 2.1, p. 4; §3, p. 6 | 5.1–5.7 |

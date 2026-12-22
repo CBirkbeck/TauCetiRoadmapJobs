@@ -156,8 +156,10 @@ noncomputable def bendQuadruple (D : Fin 4 → OrientedCircle) : Fin 4 → ℝ :
   fun i => (D i).bend
 
 /-- **Descartes' circle theorem.** The bend quadruple of a Descartes configuration is a Descartes
-quadruple (README 5.3; Lagarias–Mallows–Wilks, *Beyond the Descartes circle theorem*,
-Theorem 1.1). -/
+quadruple (README 5.3). The relation `Q_D = 0` is Lagarias–Mallows–Wilks, *Beyond the Descartes
+circle theorem*, Theorem 1.1, with signed bends; it also holds after reversing every orientation.
+The positivity of the sum comes from the disjoint interiors: at most one circle is an exterior,
+the other circles then lie inside it, and no three open half-planes are pairwise disjoint. -/
 theorem isDescartesQuadruple_bendQuadruple {D : Fin 4 → OrientedCircle}
     (hD : IsDescartesConfiguration D) : IsDescartesQuadruple (bendQuadruple D) := by
   sorry
