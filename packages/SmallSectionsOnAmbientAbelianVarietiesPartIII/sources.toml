@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SmallSectionsOnAmbientAbelianVarietiesPartIII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaAV: Bridge/Cycl, Seed/Auxiliary/Pads, Seed/Ram/{IntegralPoly, Intermediate, Continuation, Gauss, Enlarge, Orbit, Sampling}, Twist/{Action, Basic, Field}, Seed/Trap/{Frame, Continue, Transfer, Different, Graph, Approx}; ShaFiniteness/Pad/Expansion; RankCircuits/Place/Complete. Each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Seed/Ram/Gauss.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Seed/Ram/Gauss.lean"
+fetched_at = "2026-12-22T22:04:54Z"
+sha256 = "c99ecf6366e373ebc9715f4dbc889b76131b002f09621192556413a5d508eee2"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by Seed/Ram/Gauss.lean; 19 other files read at the same commit. Cited by file and declaration, never by line."
+cited_for = ["Conventions", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definition 2.7 and the paragraph after it (p. 20); §2.3 (p. 23); Lemma 2.13 (p. 28) and its proof (pp. 28–31: the cyclotomic step p. 30, the Jacobian bound p. 31); §2.5 (p. 32); Lemma 2.18 (p. 37) and its proof (p. 38)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T22:05:46Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 28, 30, 31, 32, 37, 38 checked). Comparison only (filed §10). Same key as the family's other manifests."
+cited_for = ["10"]
