@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~9",
+  "head": "901d7f4f09d5dc1643e944c10d827897a66d9e75",
+  "pr": 7719,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 37 changed lines since c3f1592. The supplier additions 8.6 (Archimedean local prices) and 8.7 (Soft maxima at large width and countable families) were checked in full: laws, routes and every Check computed (soft_(1/2)(log2 3, log2 4) = log2 5; F(e1+e2) = p + lambda/2 over R; covector norm sqrt 2 over R, 1 over F2; 8.7(a) values 1.003466, 1.000347; 8.7(b) 0.998590). Both SpectralPointsOfPlacedTensors citations (1.1, 1.3) resolved at its open head, and the consumer's use in ArithmeticTensorProductFormula 2.5 and 7.4 checked. Sample: 8.6 in full and 8.4 re-read; the other 13 sampled targets are untouched. Sources: ACT Thm A.1 pp. 5-6 and p. 28, and the OAI26lib T/Defs.lean, Gibbs.lean and Ghz.lean files compared. Elaboration exits 0 with sorry warnings only; dependency check 1 UPWARD (R01, inherited and extended by 8.6); section check 0; gate outside-folder hits for the pull request's own new roadmap set aside; the gate under the consumer's name accepts the supplier addition. Scope: decision 1.",
+  "text": "b1832240a3545f75",
+  "supplier_gaps": "add"
+ }
+}
