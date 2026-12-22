@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartV~2",
+  "head": "d995b123a413104bd89573e91495192361814d22",
+  "pr": 8014,
+  "folder": "NoPatchRuleByDiagonalizationPartV",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review at the head the previous review read (no change in the folder); its two small corrections are unrepaired and carried, one added (Summary gloss of a soup omits the exponent weight). Seeded sample of 15 sections read against 13 files of OAI26lib at 25d68c0 and Batcher 1968; all 344 locator declaration names found. Recomputed: all Layer 0 budgets as polynomials in T and B(i), every computed Check of Layers 1-7, exhaustive small cases of check_iff, scan (55,800 + 40,000 pairs), toy host, tapes, jobs, capsules. 76 supplier citations resolved at the open heads and main. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with 5 sorry warnings only; one-tactic probe closes none. Filed text: 9 sections, no departure. Scope: in scope by maintainers' decision 1.",
+  "text": "858a55c6047c0416",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d995b123a413104bd89573e91495192361814d22",
+   "head": "a5945091c1a39ce8c7f6954a9dcb6190eb6eec38",
+   "findings": 3,
+   "lines": 4,
+   "folders": [
+    "NoPatchRuleByDiagonalizationPartV"
+   ],
+   "corrections": true
+  }
+ }
+}
