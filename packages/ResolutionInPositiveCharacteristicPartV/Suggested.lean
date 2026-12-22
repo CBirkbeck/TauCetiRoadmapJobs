@@ -123,7 +123,8 @@ end Suppliers
 /-! ## Layer 1: Weights, marked algebras and centred valuations -/
 
 /-- A hyperreal `a` is *infinitesimal* when `|a| < r` for every real `r > 0` (README,
-Conventions). -/
+Conventions). This is Mathlib's measure `0 < ArchimedeanClass.mk a` of infinitesimals, as in
+`Hyperreal.archimedeanClassMk_epsilon_pos`. -/
 def IsInfinitesimal (a : Hyperreal) : Prop :=
   ∀ r : ℝ, 0 < r → |a| < (r : Hyperreal)
 
