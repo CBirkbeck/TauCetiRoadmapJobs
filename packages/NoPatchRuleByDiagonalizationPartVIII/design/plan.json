@@ -1,0 +1,1619 @@
+{
+ "roadmap": "NoPatchRuleByDiagonalizationPartVIII",
+ "title": "No patch rule by diagonalization, part VIII: one compression round and the schedule",
+ "parent": "NoPatchRuleByDiagonalization",
+ "summary": "Supplier part of NoPatchRuleByDiagonalization, serving the end goals of DivisorClassesOnSurfacesOverFiniteFields (modulo a prime, through PlanarPricesInPositiveCharacteristic) and of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness (dyadically, through ArithmeticTensorProductFormula). It proves the compression input (I2_φ): given (PC), (OL), (SR) and (CS), the patch rule implies the compression property in every reading, with the form for every t. Layer 0 environment sockets; Layers 1–3 invariants of kits and cut decks, the reset, slabs as kits; Layers 4–5 clipping a product of expansions and the extended gate; Layers 6–9 alternatives, correct catalogs, their outputs, joint estimates and one round on a bundle (error err(2N), volume divided by a); Layers 10–13 the schedule, stages, the plan at large scales and the compression input.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Environment sockets",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "theorem",
+     "name": "PortMap.realises_envSockets_iff",
+     "statement": "For a set Λ, a port map G on a finite set V and environments E_v over Λ (centre c_v, a pair (label, port) at each port), the dart (v, i) carrying the socket ((c_v, i), pair recorded by E_v at i): G realises these sockets iff every E_v is the environment at v of the labelling u ↦ c_u. In particular G realises the environments of every labelling.",
+     "hypotheses": [
+      "Λ any set",
+      "V finite",
+      "E_v environments over Λ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarSocket.lean (Env.sock, Map.match_env, Map.match_env_of)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [
+      {
+       "name": "envSockets_of_labelling",
+       "role": "existence",
+       "statement": "the environments of any labelling are realised by G"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_vertex",
+       "kind": "computation",
+       "statement": "one vertex labelled λ, ports 0–1 paired, 2 and 3 stubs: sockets ((λ,0),(λ,1)), ((λ,1),(λ,0)), ((λ,2),(λ,2)), ((λ,3),(λ,3)), distinct, realised by this map only"
+      },
+      {
+       "name": "ports_in_keys",
+       "kind": "non-example",
+       "statement": "keys forgetting ports: four stubs give (λ, λ) everywhere, also realised by the map pairing 0 and 1, whose environment records (λ, 1) at port 0: the converse fails"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Invariants and accounting",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Kit.Well",
+     "statement": "A kit with heat on b ≥ 1 terminals over Δ is well at (K, w, Z, A) when configurations have at most A records, heats are at most K, charges at most Z in absolute value, and for every h at most 2^((h+1)w) records have heat at most h.",
+     "hypotheses": [
+      "K, w, Z, A ∈ ℕ",
+      "b ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReset.lean (Well)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [
+      {
+       "name": "mono",
+       "role": "monotonicity",
+       "statement": "well at (K, w, Z, A) implies well at larger (K′, w′, Z′, A′)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "graded_by_heat",
+       "kind": "non-example",
+       "statement": "heats 0, 1, 1, 1 meet the record clause at w = 1 with 4 > 2^w records: the clause is graded by heat, not a flat bound 2^w"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "CutDeck.Ready",
+     "statement": "A cut deck with rate ρ and cap K is ready at (w, Z, A) when structural configurations have at most A records, heats ≤ K, charges ≤ Z in absolute value, (#records + 2)^K ≤ 2^w, every rule is small at width (K+1)·2w, rules of records of heat 0 are small at 2w, and the rule of r has at most 2^((heat(r)+1)w) states.",
+     "hypotheses": [
+      "w, Z, A, ρ, K ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReset.lean (Ready)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §9.1"
+     ],
+     "api": [
+      {
+       "name": "wide",
+       "role": "comparison",
+       "statement": "(K+1)·2w ≤ bits(w), the width of alternatives"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cap_zero",
+       "kind": "degenerate",
+       "statement": "at K = 0 the clause (#records + 2)^K ≤ 2^w reads 1 ≤ 2^w; the count 1.5(v) asks K ≥ 1"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "overhead",
+     "statement": "overhead(K, σ, A, Z, d) = (ℓ·(4ℓ)^4 + 2)^K with ℓ = (A+1)·2(K+1)·(2Z+1)^d·(2A+2)^1000·(A+2)^σ; nondecreasing in A, Z and d.",
+     "hypotheses": [
+      "K, σ, A, Z, d ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReset.lean (overhead, overhead_mono)"
+     },
+     "prerequisites": [],
+     "api": [
+      {
+       "name": "overhead_mono",
+       "role": "monotonicity",
+       "statement": "nondecreasing in A, Z, d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "value",
+       "kind": "computation",
+       "statement": "overhead(1, 0, 0, 0, 0) = 2^5018 + 2 (ℓ = 2^1002), so overhead ≤ 2^w asks w ≥ 5019"
+      },
+      {
+       "name": "K_zero",
+       "kind": "degenerate",
+       "statement": "overhead(0, σ, A, Z, d) = 1"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "Budgeted",
+     "statement": "volume_q(c) = Σ_i mass_q(c_i), bill(c) = Σ_i cost(c_i); (U_i) is budgeted at (Γ, x, j, q, N, P) when every tuple of configurations at x accepted with j has volume_q ≤ N and P(ex_Γ(j, bill(c))).",
+     "hypotheses": [
+      "I finite",
+      "U_i kits with heat or decks on b_i terminals over Δ",
+      "Γ a cost gate on Δ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReset.lean (volume, bill, Budgeted)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §1.1"
+     ],
+     "api": [
+      {
+       "name": "mono",
+       "role": "monotonicity",
+       "statement": "budgets pass to larger N and weaker P"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_family",
+       "kind": "degenerate",
+       "statement": "I empty: budgeted iff Γ rejects (j, 0) or P(j)"
+      },
+      {
+       "name": "q_zero",
+       "kind": "non-example",
+       "statement": "a record of heat 1 has volume_0 = 0: volume_0 does not bound sizes"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "accounting",
+     "statement": "(i) A well kit has at most 2^((K+1)w) records. (ii) For q ≥ 1, Σ_i #c_i ≤ volume_q(c). (iii) Projections keep volume and bill, so budgets pass back along projections. (iv) If the full kits of decks are budgeted at (Γ, x, j, q, N, P), every accepted tuple of structural configurations with nonzero product of aggregate weights has volume ≤ N. (v) For cut decks with cap K ≥ 1 ready at (w, Z, A), q, w ≥ 1 and Σ b_i ≤ N, a set of tuples at fixed bits, each of volume ≤ N, has at most 2^(2wN) elements. (vi) The trimmed kit of a kit well at (K, w, Z, A) has at most 2^(W′) records, a finite set of at most 2^(W′) keys and charges ≤ 2^h when (K+1)w + 3 ≤ W′ and Z ≤ 2^h.",
+     "hypotheses": [
+      "(ii) q ≥ 1",
+      "(v) K ≥ 1, q, w ≥ 1, Σ_i b_i ≤ N",
+      "(vi) (K+1)w + 3 ≤ W′, Z ≤ 2^h"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReset.lean (Well.card, size_le_volume, volume_proj, bill_proj, Budgeted.of_proj, Budgeted.on_deck, card_le_terms, Ready.count, Well.tiny_trim), D/GrammarSpec.lean (Grammar.Tiny)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §4.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §8.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §8.2",
+      "mathlib:Nat.card"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "count_N_zero",
+       "kind": "degenerate",
+       "statement": "N = 0 forces I empty: one tuple, 2^0"
+      },
+      {
+       "name": "nonzero_weight",
+       "kind": "non-example",
+       "statement": "a deck with one record (sockets (k,k)) whose only state carries (0,1) at port 2: {r} is structural of weight 0, the full kit has no configuration, budgeted at N = 0 while volume_1 = 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The reset",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "construction",
+     "name": "Reset.deck",
+     "statement": "Given (PC), for a kit U well at (K, w, Z, A) on b ≥ 1 terminals over a finite Δ with w ≥ 4, b ≤ A, a separator scheme 𝒮 for (A, ρ, K) with ≤ (A+2)^σ letters and overhead(K, σ, A, Z, #Δ) ≤ 2^w: a panel certificate 𝒫 for (A, b); recoded messages s(r, i) with the matching pattern of U's sockets, below 2^((K+1)·2w) and below 2^(2w) at heat 0; profiles, labels (profile, 𝒫-letter, 𝒮-letter), tiles (environments of labels passing both tests); the reset deck with tiles as records, environment sockets, rules whose states are records of U of the centre's profile with messages s and U's weights, names, parts and peers from 𝒫 and 𝒮.",
+     "hypotheses": [
+      "(PC)",
+      "Δ finite",
+      "b ≥ 1, b ≤ A",
+      "w ≥ 4",
+      "U well at (K, w, Z, A)",
+      "𝒮 a separator scheme for (A, ρ, K) with ≤ (A+2)^σ letters",
+      "overhead(K, σ, A, Z, #Δ) ≤ 2^w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReset.lean (Reset, Reset.profile, Reset.Label, Reset.test, Reset.Tile, Reset.rule, Reset.deck, reset), D/GrammarSocket.lean (Env.sock)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "target:1.5",
+      "gap:environment-sockets",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §9.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [
+      {
+       "name": "same_matches",
+       "role": "compatibility",
+       "statement": "messages have the matching pattern of U's sockets"
+      },
+      {
+       "name": "peer_first_key",
+       "role": "evaluation",
+       "statement": "the peer of the first key of a tile's socket is its part"
+      }
+     ],
+     "tests": [
+      {
+       "name": "message_bounds",
+       "kind": "computation",
+       "statement": "16·#records ≤ 2^((K+1)w+4) ≤ 2^((K+1)·2w) as (K+1)w ≥ 4; 8·2^w ≤ 2^(2w) as w ≥ 3; at K = 0, w = 3 the first fails"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Reset.tiles_certify",
+     "statement": "(i) G realises tiles iff each is the environment of the labelling by centres. (ii) For V finite nonempty, a realisation with at most one terminal 0 has distinct sockets, is a panel, has injective names, parts a cut of shrink ρ and block size K, and #V ≤ A. (iii) For #V ≤ A and G a panel for the terminals of profiles a, exactly one family of tiles with these profiles is realised. (iv) The reset deck is a cut deck with rate ρ and cap K whose full kit refines U through (tile, r) ↦ r. (v) It is ready at (w, Z, A), with (#tiles + 2)^K ≤ overhead(K, σ, A, Z, #Δ).",
+     "hypotheses": [
+      "the setting of 2.1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReset.lean (Reset.realize, Reset.pass, Reset.sound, Reset.unique_lift, Reset.deck, Reset.proj, Reset.refines, Reset.deck_heat, Reset.states, Reset.footprint, Reset.ready)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "target:1.3",
+      "target:1.5",
+      "target:2.1",
+      "gap:environment-sockets",
+      "roadmap:NoPatchRuleByDiagonalization §2.1",
+      "roadmap:NoPatchRuleByDiagonalization §2.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §1.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §2.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §3.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §9.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_root",
+       "kind": "non-example",
+       "statement": "two copies of the tile of the one-vertex panel on two isolated vertices: realised, not connected, names equal; (ii) needs at most one terminal 0"
+      },
+      {
+       "name": "nonempty",
+       "kind": "degenerate",
+       "statement": "the empty family is realised by the empty map, no panel for b ≥ 1"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "exists_reset",
+     "statement": "Given (PC), for U well at (K, w, Z, A) on b ≥ 1 terminals over a finite Δ, w ≥ 4, b ≤ A, a separator scheme for (A, ρ, K) with at most (A+2)^σ letters and overhead(K, σ, A, Z, #Δ) ≤ 2^w, some cut deck with rate ρ and cap K, ready at (w, Z, A), has a full kit refining U.",
+     "hypotheses": [
+      "(PC)",
+      "Δ finite",
+      "b ≥ 1, b ≤ A",
+      "w ≥ 4",
+      "overhead ≤ 2^w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReset.lean (reset)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:NoPatchRuleByDiagonalization §4.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Slabs as kits",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "construction",
+     "name": "Slab.kit",
+     "statement": "The kit of a slab S with b ≥ 1 terminals within size A and width u: records (v, state), sockets made of the dart pair ((v,i), partner) and the message, one coordinate, charge 0, heat 0, state weights. (a) Assembly condition; a configuration at x has one record over each vertex; configurations ↔ matched state choices with bits x; S(x) is the sum of their weights. (b) Configurations have ≤ A records, masses equal sizes, and the kit is well at (K, w, Z, A) for all K, Z when A·2^u ≤ 2^w.",
+     "hypotheses": [
+      "b ≥ 1",
+      "S within size A and width u",
+      "(b): A·2^u ≤ 2^w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReset.lean (card_semidirect, Init.socket, Init.uniform, Init.canonical, Init.kit, Init.good_iff, Init.value, Init.size, Init.mass, Init.well, Init.cost)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:NoPatchRuleByDiagonalization §2.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §1.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §5.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_vertex_slab",
+       "kind": "computation",
+       "statement": "one vertex, four stubs, terminal 0, states of weights 1 and −1 with bits 0 and 1: configurations at x = 0 and 1, S(0) = 1, S(1) = −1"
+      },
+      {
+       "name": "stub_message",
+       "kind": "non-example",
+       "statement": "a state carrying (0,1) at a stub lies in no configuration: S(1) = 0"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "Slab.bundleValue_initGate",
+     "statement": "With Γ₀ (one coordinate, slope 1, limit 0), for slabs S_i (i finite), bits x_i and j ≤ 0, the bundle value of their kits is ω_φ(j)·Π_i S_i(x_i); if (Σ b_i)·A ≤ N they are budgeted at (Γ₀, x, j, q, N, P) for every q and every P true everywhere.",
+     "hypotheses": [
+      "I finite",
+      "j ≤ 0",
+      "budget: (Σ_i b_i)·A ≤ N, P everywhere true"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarReset.lean (Init.gate, Init.bundle, Init.budgeted)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "mathlib:Fintype.prod_sum"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "j_positive",
+       "kind": "non-example",
+       "statement": "at j = 1, Γ₀ rejects and the bundle value is 0 while 2·Π S_i(x_i) need not be"
+      },
+      {
+       "name": "no_slab",
+       "kind": "degenerate",
+       "statement": "I empty: both sides ω_φ(j)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Clipping a product of expansions",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "Clip",
+     "statement": "Clip(B, L, w, N; d, e): −LwN ≤ d, B·#{i : 2e_i ≤ −Lw} ≤ N and d + Σ_i e_i ≤ 0.",
+     "hypotheses": [
+      "B, L, w, N ∈ ℕ",
+      "d ∈ ℤ",
+      "e : I → ℤ, I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Clip.lean (Clip)"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty",
+       "kind": "degenerate",
+       "statement": "I empty: Clip iff −LwN ≤ d ≤ 0"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "Clip.lower_and_high",
+     "statement": "If Clip(B, L, w, N; d, e), e_i ≥ −Lw and #I ≤ N, then d + Σ e_i ≥ −2LwN, and if L, w ≥ 1 then B·#{i : 2BLw ≤ e_i} ≤ N.",
+     "hypotheses": [
+      "Clip",
+      "e_i ≥ −Lw for all i",
+      "#I ≤ N",
+      "second part: L, w ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Clip.lean (Clip.lower, Clip.high_bound)"
+     },
+     "prerequisites": [
+      "target:4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "2,072 random instances satisfying Clip: both conclusions hold"
+      },
+      {
+       "name": "lower_bound_needed",
+       "kind": "non-example",
+       "statement": "I = {1}, N = B = L = w = 1, d = 0, e_1 = −5: Clip holds and d + e_1 = −5 < −2"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "clip_dyadic",
+     "statement": "Let B, w ≥ 1, 8B(C+2) ≤ L, d ≤ 0, #I ≤ N, #J_i ≤ 2^(Cw), |x_i| ≤ 2^(Cw) real, |v_i(j)| ≤ 2^(Cw), x_i = Σ_j 2^(e_i(j))·v_i(j). Then 2^d·Π_i x_i is err(CwN)-near modulo 2 to Σ over tuples with Clip(B, L, w, N; d, (e_i(j_i))) of 2^(d + Σ e_i(j_i))·Π_i v_i(j_i).",
+     "hypotheses": [
+      "B, w ≥ 1",
+      "8B(C+2) ≤ L",
+      "d ≤ 0",
+      "#I ≤ N",
+      "#J_i ≤ 2^(Cw)",
+      "|x_i|, |v_i(j)| ≤ 2^(Cw)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Clip.lean (prod_two_zpow, err_eq_zpow, abs_prod_le_two_zpow, abs_sum_le_two_zpow, Near.omit_pos, Near.omit_pos_sum, clip_prod)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.2",
+      "mathlib:Fintype.prod_sum",
+      "mathlib:Finset.abs_sum_le_sum_abs"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "2,940 random dyadic instances (B ∈ {1,2}, C = w = 1, L ∈ {24B, 24B+3}, N ≤ 3): nearness holds exactly"
+      },
+      {
+       "name": "deep_exponent",
+       "kind": "degenerate",
+       "statement": "B = C = w = N = 1, L = 24, x_1 = 1, d = −25: no tuple kept, 2^(−25) err(1)-near 0"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "clip_expands",
+     "statement": "The same as 4.3 with x_i ∈ ℤ expanding as (e_i(j), v_i(j)) in reading φ: ω_φ(d)·Π x_i is err(CwN)-near in φ to Σ over clipped tuples of ω_φ(d + Σ e_i(j_i))·Π v_i(j_i).",
+     "hypotheses": [
+      "the hypotheses of 4.3",
+      "x_i ∈ ℤ expanding in φ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Clip.lean (expands_prod)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.3",
+      "roadmap:NoPatchRuleByDiagonalization §1.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random_mod",
+       "kind": "computation",
+       "statement": "2,000 random instances modulo 2, 3, 5: error 0"
+      },
+      {
+       "name": "mod3",
+       "kind": "computation",
+       "statement": "x_1 = 4 ↦ ((0,1),(0,0)), x_2 = 5 ↦ ((0,2)) modulo 3, d = 0: 20 − 2 = 18 ≡ 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Parameters, the extended gate and tariffs",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "Params",
+     "statement": "Parameters a, K ≥ 1 and M; ρ = 12a, q = 4a(K+1), β = 48aK·q^K, γ = 2β, F = 1000(K+1), C = 12KF + 2F + 4, λ = max(8γ(C+2), 2M+1), η = 2γλ; bits(w) = F·2w, low_w(e) = [2e ≤ −λ·2w], high_w(e) = [η·2w ≤ e], depth(w, N) = 2λ·2w·N. Then q, γ, ρ ≥ 1 and 2M < λ ≤ η.",
+     "hypotheses": [
+      "a ≥ 1",
+      "K ≥ 1",
+      "M ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (Params, patchBits, Params.rate, Params.q, Params.damage, Params.B, Params.F, Params.C, Params.L, Params.H, Params.bits, Params.low, Params.high, Params.depth, Params.ML, Params.LH)"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "smallest",
+       "kind": "computation",
+       "statement": "(a, K, M) = (2, 1, 0), the least parameters with a = 2^(p+1), the case of the plan: ρ = 24, q = 16, β = 1536, γ = 3072, F = 2000, C = 28004, λ = 688275456, η = 4228764401664; the least that 5.1 allows, (1, 1, 0), have q = 8, β = 384, γ = 768"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "CostGate.Sound",
+     "statement": "Γ is sound at S when |g| ≤ 1, |l| ≤ S, g(τ) = 1, l(τ) = 0; then acceptance of (j, c) gives ex_Γ(j, c) ≤ 0.",
+     "hypotheses": [
+      "S ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (GateOK, GateOK.nonpos)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "initial_gate",
+       "kind": "computation",
+       "statement": "Γ₀ is sound at every S"
+      },
+      {
+       "name": "compression_gate",
+       "kind": "compatibility",
+       "statement": "soundness at D adds g(τ) = 1, l(τ) = 0 to the bounds of a compression's gate"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "extendedGate",
+     "statement": "Δ⁺ = Δ ⊔ {vol, neg, low, exp}; Γ⁺(w, N) has Γ's slopes and limits on Δ, slopes 0, −1, 0, 1 and limits N, λ·2w·N, N, 0 at vol, neg, low, exp, τ = exp; tariff(c, m, e) = c on Δ, m at vol, −c(τ) at neg, γ·low_w(e) at low, c(τ) + e at exp.",
+     "hypotheses": [
+      "Γ a cost gate on Δ",
+      "w, N ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (Field4, Extended, extended_card, four, Params.gate, Params.tariff)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sign_at_neg",
+       "kind": "non-example",
+       "statement": "at N = 0 the neg condition is ex_Γ ≥ 0; with slope +1 it would read j ≤ c(τ), accepting c(τ) = −3, j = −4 with ex = −7"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "tariff_lemma",
+     "statement": "For t = Σ_i tariff(c_i, m_i, e_i): (i) ex_Γ⁺(j, t) = ex_Γ(j, Σ c_i) + Σ e_i; (ii) Γ⁺ accepts (j, t) iff Γ accepts (j, Σ c_i), Σ m_i ≤ N and Clip(γ, λ, 2w, N; ex_Γ(j, Σ c_i), e); (iii) Γ sound at S, w ≥ 1, depth(w, N) ≤ S ⇒ Γ⁺ sound at S.",
+     "hypotheses": [
+      "I finite",
+      "(iii): Γ sound at S, w ≥ 1, depth(w, N) ≤ S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (Params.gate_ok, Params.exponent_sum, Params.sum_low, Params.sum_high, Params.accept_sum)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "20,000 random instances with two old coordinates: (i) and (ii) hold"
+      },
+      {
+       "name": "witness",
+       "kind": "computation",
+       "statement": "Δ = {τ}, c(τ) = −3, m = 2, e = −1, w = 1, N = 5, j = 1: accepted, exponent −3 = (1 − 3) + (−1)"
+      },
+      {
+       "name": "w_zero",
+       "kind": "non-example",
+       "statement": "w = 0, N = 1, S = 0: depth 0 ≤ 0 but the vol limit 1 > 0: not sound"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Alternatives and the catalog of a round",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "Alt.Bounded",
+     "statement": "allowance(d, e) = mass_q(d) + 4aK·terms(d) + ρ·k(d) + β·(low_w(e) + high_w(e)); an alternative α for d is bounded when −λ·2w ≤ e(α) ≤ (η+M)·2w, size(α) ≤ 12·size(d), heats ≤ K, rules small at bits(w), at most 2^(1000(heat(v)+1)·2w) states at v, and 4a·mass_q(α) ≤ allowance(d, e(α)).",
+     "hypotheses": [
+      "parameters (5.1)",
+      "𝒟 a cut deck with rate ρ, cap K, ready at (w, Z, A)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (allowance, AltBounds, wide)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §9.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §12.1"
+     ],
+     "api": [
+      {
+       "name": "wide",
+       "role": "comparison",
+       "statement": "rules of a ready deck are small at bits(w)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "ExpansionClause",
+     "statement": "E(K, M, λ′, η′, W): every patch with ≤ K vertices, rules small at W and s ≥ 1 distinct legs has ≤ 2^(2W) pieces P_j for s legs with −λ′W ≤ e_j ≤ (η′+M)W, rules small at 1000(K+1)W, and at 1000W when (−λ′+M)W < e_j < η′W, whose partition functions expand that of the patch in φ at every x. PR_φ: ∀K ∃M > 0, ∀λ′, η′ > 2M, E(K, M, λ′, η′, W) for all large W.",
+     "hypotheses": [
+      "K, M, λ′, η′, W ∈ ℕ",
+      "a reading φ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PatchSpec.lean (Patch.Piece, Patch.Piece.Bounds, Patch.CanExpand, PatchRule), D/GrammarExpand.lean (Params.CanPatch)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "window_mod_m",
+       "kind": "computation",
+       "statement": "modulo m, e_j = 0 and (−λ′+M)W < 0 < η′W for W ≥ 1: rules small at 1000W"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "theorem",
+     "name": "exists_bounded_alternatives",
+     "statement": "If E(K, M, λ, η, 2w) holds, every descriptor d of 𝒟 has c ≤ 2^(4w) bounded alternatives whose values expand value(d) in φ at every y: (i) the cooled alternative alone if terms(d) ≥ 1 or some heat is positive (heats lowered by 1, exponent 0); (ii) otherwise the fresh alternatives from the pieces of E for the window of d (no terminal, bits 0, heat 0 or K by low/high, exponent e_j).",
+     "hypotheses": [
+      "E(K, M, λ, η, 2w)",
+      "𝒟 ready at (w, Z, A)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (cooled, cooled_shrink, cooled_bounds, fresh, mild, fresh_bounds, alternatives), D/PatchSpec.lean (Patch.Piece.Bounds, Patch.CanExpand)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1",
+      "target:6.1",
+      "target:6.2",
+      "roadmap:NoPatchRuleByDiagonalization §1.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §8.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §9.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §9.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §11.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §12.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cooled_mass",
+       "kind": "computation",
+       "statement": "1,029 cases (a, K ≤ 3, size ≤ K, heats ≤ K): 4a·mass_q(cooled) ≤ mass_q(d) + 4aK·terms(d)"
+      },
+      {
+       "name": "cold_part",
+       "kind": "non-example",
+       "statement": "a = 1, K ≥ 5, w ≥ 1, five records of heat 0, no terminal, one port: cooled gives 20 > 17 = allowance(d, 0)"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "theorem",
+     "name": "exists_correct_catalog",
+     "statement": "A catalog of 𝒟 over Δ⁺ is correct for (w, Z, A, Γ) when 𝒟 is ready, every descriptor has ≤ 2^(4w) bounded alternatives expanding its value, and the charge of the i-th alternative is tariff(cost(d), mass_q(d), e(α_i)). If E(K, M, λ, η, 2w) holds, a correct catalog exists for every gate Γ on Δ.",
+     "hypotheses": [
+      "E(K, M, λ, η, 2w)",
+      "Γ a cost gate on Δ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (Correct, catalog)"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §12.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The output of a correct catalog",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "Correct.size",
+     "statement": "Given (OL), every configuration of the output has at most 12A records.",
+     "hypotheses": [
+      "(OL)",
+      "𝒜 correct for (w, Z, A, Γ)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (Correct.size)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:6.1",
+      "target:6.4",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §11.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §11.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §13.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §13.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "Correct.records",
+     "statement": "If 12K ≤ w, the output has at most 2^(6w) records, and at most 2^((h+1)·4096w) records of its full kit have heat at most h.",
+     "hypotheses": [
+      "12K ≤ w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (Correct.tiles, Correct.records)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:6.1",
+      "target:6.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §9.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §12.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponent",
+       "kind": "computation",
+       "statement": "6 + 2000(h+1) ≤ 4096(h+1) for every h (2006 ≤ 4096 at h = 0)"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "Correct.charge_bound",
+     "statement": "mass_q(d) ≤ K·q^K and |cost(d)(δ)| ≤ KZ; if buffer(w) = K·q^K + γ + (η+M)·2w ≤ Z, every charge of 𝒜 is at most (K+2)Z in absolute value.",
+     "hypotheses": [
+      "(charges) buffer(w) ≤ Z"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (buffer, Correct.desc_mass, Correct.desc_cost, Correct.charge_bound)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:5.1",
+      "target:5.3",
+      "target:6.1",
+      "target:6.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §9.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "Correct.well",
+     "statement": "Given (OL), if 12K ≤ w and buffer(w) ≤ Z, the full kit of the output is well at (K, 4096w, (K+2)Z, 12A).",
+     "hypotheses": [
+      "(OL)",
+      "12K ≤ w",
+      "buffer(w) ≤ Z"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (Correct.well)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:6.1",
+      "target:7.1",
+      "target:7.2",
+      "target:7.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §12.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.5",
+     "kind": "theorem",
+     "name": "Correct.factor_bounds",
+     "statement": "|value(d)(y)|, |value(α)(y)| ≤ 2^(C·2w) and every descriptor has at most 2^(C·2w) alternatives.",
+     "hypotheses": [
+      "𝒜 correct"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (Correct.factor_old, Correct.factor_alt, Correct.factor_count), D/PatchLocal.lean (Map.partition_eq, Map.abs_partition_le)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.1",
+      "target:6.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §9.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §11.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §12.1",
+      "mathlib:Finset.abs_sum_le_sum_abs"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "C_vs_12KF",
+       "kind": "computation",
+       "statement": "C − 12KF = 2F + 4 > 0 for every K"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Joint estimates",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "joint_value",
+     "statement": "With w ≥ 1, Γ sound at S, #Y ≤ 2^(2·bits(w)·N), #I ≤ N, #J_i ≤ 2^(C·2w), Γ accepting (j, Σ c_i), Σ m_i ≤ N, integers x(y,i), v(y,i,z) bounded by 2^(C·2w) with x(y,i) expanding as (e_i(z), v(y,i,z))_z in φ: κ_Γ(j, Σ c_i)·Σ_y Π_i x(y,i) is err(4·2w·N)-near Σ_z κ_Γ⁺(j, Σ_i tariff(c_i, m_i, e_i(z_i)))·Σ_y Π_i v(y,i,z_i).",
+     "hypotheses": [
+      "w ≥ 1",
+      "Γ sound at S",
+      "the bounds stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (joint_value)"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "target:5.1",
+      "target:5.2",
+      "target:5.4",
+      "roadmap:NoPatchRuleByDiagonalization §1.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "error_budget",
+       "kind": "computation",
+       "statement": "at (2, 1, 0): 2F + 4 = 4004 ≤ C = 28004"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "joint_shrink",
+     "statement": "If #I ≤ N, Σ m ≤ N, ρ·Σ k ≤ N, 4aK·Σ t ≤ N, Clip(γ, λ, 2w, N; d, e), e_i ≥ −λ·2w and 4a·m′_i ≤ m_i + 4aK·t_i + ρ·k_i + β·(low_w(e_i) + high_w(e_i)), then a·Σ m′ ≤ N and d + Σ e ≥ −depth(w, N).",
+     "hypotheses": [
+      "w ≥ 1",
+      "the budgets stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarExpand.lean (joint_shrink)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "One round on a bundle",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "Step.fiber",
+     "statement": "Given (SR) and exhibits of the c_i: if Γ accepts (j, bill(c)) and volume_q(c) ≤ N, then κ_Γ(j, bill(c))·Π weight(c_i) is err(4·2w·N)-near Σ over the fibre of c of κ_Γ⁺(j, bill(u))·Π weight(u_i).",
+     "hypotheses": [
+      "(SR)",
+      "w ≥ 1",
+      "Γ sound at S",
+      "𝒜_i correct for (w, Z, A, Γ)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Step.Fiber, Step.Parts, Step.Choices, Step.equiv, Step.parts_le, Step.sum_mass, Step.sum_terms, Step.sum_cost, Step.arity, Step.data_count, Step.volume_next, Step.bill_next, Step.weight_old, Step.weight_next, Step.fiber)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:1.5",
+      "target:5.3",
+      "target:6.1",
+      "target:6.4",
+      "target:7.5",
+      "target:8.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §7.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §11.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §11.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §11.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §13.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §13.2",
+      "mathlib:Fintype.prod_sigma"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "Step.bounds",
+     "statement": "For u in the fibre of c with Γ⁺ accepting (j, bill(u)): (i) given (OL), Γ accepts (j, bill(c)) and volume_q(c) ≤ N; (ii) given (OL), (SR), if 4aK·Σ b_i ≤ N then a·volume_q(u) ≤ N and ex_Γ⁺(j, bill(u)) ≥ −depth(w, N). Neither 9.2 nor 9.3 uses that Γ is sound, and 9.2(i) does not use w ≥ 1.",
+     "hypotheses": [
+      "(OL)",
+      "(ii): (SR), 4aK·Σ b_i ≤ N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Step.accept_next, Step.bound_next, Step.descend, Step.bounds)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "target:5.1",
+      "target:5.3",
+      "target:5.4",
+      "target:6.1",
+      "target:6.4",
+      "target:8.2",
+      "target:9.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §11.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §11.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §11.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §13.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §13.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "Step.budgeted",
+     "statement": "Given (OL), (SR): if 4aK·Σ b_i ≤ N ≤ a·N′ and depth(w, N) ≤ S, the full kits of the outputs are budgeted at (Γ⁺, x, j, q, N′, e ↦ e ≥ −S).",
+     "hypotheses": [
+      "(OL)",
+      "(SR)",
+      "4aK·Σ b_i ≤ N ≤ a·N′",
+      "depth(w, N) ≤ S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Step.budgeted)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "target:5.1",
+      "target:5.3",
+      "target:9.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a_one",
+       "kind": "non-example",
+       "statement": "at a = 1 the condition reads N ≤ N′: no shrink; the plan takes a ≥ 2"
+      }
+     ]
+    },
+    {
+     "id": "9.4",
+     "kind": "theorem",
+     "name": "Step.near",
+     "statement": "Given (OL), (SR): if Σ b_i ≤ N and the full kits of the 𝒟_i are budgeted at (Γ, x, j, q, N, P), then BV_Γ(𝒟_i⁺; x, j) is err(2N)-near BV_Γ⁺(𝒪_i⁺; x, j).",
+     "hypotheses": [
+      "(OL)",
+      "(SR)",
+      "Σ b_i ≤ N",
+      "budgeted full kits"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Step.near), D/GrammarProject.lean (Grammar.sum_pi_fiber, CostGate.coeff, Deck.bundle_eq)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.5",
+      "target:5.3",
+      "target:9.1",
+      "target:9.2",
+      "roadmap:NoPatchRuleByDiagonalization §1.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §4.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §13.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_deck",
+       "kind": "degenerate",
+       "statement": "I empty: κ_Γ(j, 0) vs κ_Γ⁺(j, 0) differ only for j < −λ·2w·N, by 2^j ≤ 2^(−2N) dyadically, 0 modulo m"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "The schedule and the plan",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "definition",
+     "name": "Params.Plan",
+     "statement": "area(r) = 12^r·B(p), width(r) = 4096^r·B(t+1), cap(r) = (K+2)^r·B(t+50), dim(r) = 1 + 4r, quota(r) = a^(T∸r)·N·B(z)·B(1); the plan (p, z, t, σ): (1) a = 2^(p+1); (2) 4aK ≤ B(1); (3) B(p)·2^(B(t)) ≤ 2^(B(t+1)); (4) 12K ≤ B(t+1); (5) buffer(width(T)) ≤ B(t+50); (6) depth(width(T), quota(0)) ≤ D; (7) overhead(K, σ, area(T), cap(T), dim(T)) ≤ 2^(B(t+1)); (8) E(K, M, λ, η, 2W) for W ≥ B(t+1); (9) dim(T) ≤ B(1); (10) (K+1)·width(T) + 3 ≤ B(t+100); (11) cap(T) ≤ 2^(B(1)).",
+     "hypotheses": [
+      "parameters (a, K, M)",
+      "p, z, t, σ ∈ ℕ",
+      "a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Params.area, Params.width, Params.cap, Params.dim, Params.terminals, Params.quota, Params.Plan, Params.width_end), D/GrammarExpand.lean (Params.CanPatch, Params.buffer)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:5.1",
+      "target:6.2",
+      "target:7.3",
+      "roadmap:NoPatchRuleByDiagonalization §1.3"
+     ],
+     "api": [
+      {
+       "name": "unfolded",
+       "role": "evaluation",
+       "statement": "width(T) = B(t+13); under (1) a^T = B(p+1); (6) is 4λ·B(p+z+t+15) ≤ N; (11) is T·log(K+2) + (t+50)T ≤ 2^T"
+      }
+     ],
+     "tests": [
+      {
+       "name": "toy_values",
+       "kind": "computation",
+       "statement": "5,184 toy values: width(T) = B(t+13), quota(r) = a·quota(r+1), the depth identity and the unfolded (5)"
+      },
+      {
+       "name": "sufficient",
+       "kind": "computation",
+       "statement": "(3) from pT + 1 ≤ B(1) (604 cases), (10) from K + 4 ≤ B(1) (333 cases), (5) from Kq^K + γ + 2(η+M) ≤ B(1) (72 cases)"
+      },
+      {
+       "name": "cond11",
+       "kind": "computation",
+       "statement": "K = 1, t = 0: (11) fails at T = 8 and holds at T = 9"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "theorem",
+     "name": "Params.Plan.schedule",
+     "statement": "Monotonicities; quota(r) ≥ 1, quota(r) = a·quota(r+1) for r < T, quota(T) = N·B(z)·B(1). Under the plan: strict drop; N·B(z)·B(p) ≤ quota(0); 4aK·N·B(z) ≤ quota(r), 12K ≤ width(r); for r ≤ T buffer(width(r)) ≤ cap(r), overhead(K, σ, area(r), cap(r), d) ≤ 2^(width(r)) for d ≤ dim(r), depth(width(r), quota(r)) ≤ D.",
+     "hypotheses": [
+      "parameters",
+      "a scale",
+      "the plan for the claims under it"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Params.width_mono, Params.start_width, Params.area_mono, Params.cap_mono, Params.dim_mono, Params.quota_anti, Params.quota_pos, Params.quota_step, Params.quota_end, Plan.quota_drop, Plan.quota_start, Plan.terminals_le_quota, Plan.basic_width, Plan.buffer_le_cap, Plan.labels_ok, Plan.depth_ok)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:5.1",
+      "target:7.3",
+      "target:10.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.3"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Stages and the compression",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "definition",
+     "name": "Stage",
+     "statement": "A stage r: finite Δ with #Δ ≤ dim(r), Γ sound at D, kits U_x well at (K, width(r), cap(r), area(r)), such that for every finite family with Σ b ≤ N·B(z), bits y and j ≤ 0, ω_φ(j)·Π S_(x_i)(y_i) is err(quota(r))-near BV_Γ(U; y, j) and the family is budgeted at (Γ, y, j, q, quota(r), P_r), P_0 true, P_r(e): e ≥ −D for r ≥ 1.",
+     "hypotheses": [
+      "the plan",
+      "slabs S_x with b_x ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Stage)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "target:5.1",
+      "target:5.2",
+      "target:10.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "Plan.start",
+     "statement": "If every S_x is within size B(p) and width B(t), stage 0 exists.",
+     "hypotheses": [
+      "the plan",
+      "S_x within size B(p), width B(t)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Plan.start)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:5.2",
+      "target:10.1",
+      "target:10.2",
+      "target:11.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.3",
+     "kind": "theorem",
+     "name": "Plan.advance",
+     "statement": "Given (PC), (OL), (SR): if r < T, stage r exists, b_x ≤ area(r) for all x and some separator scheme for (area(r), ρ, K) has at most (area(r)+2)^σ letters, then stage r+1 exists.",
+     "hypotheses": [
+      "(PC)",
+      "(OL)",
+      "(SR)",
+      "r < T",
+      "b_x ≤ area(r)",
+      "a separator scheme with ≤ (area(r)+2)^σ letters"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Plan.advance)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.3",
+      "target:5.4",
+      "target:6.4",
+      "target:7.4",
+      "target:9.3",
+      "target:9.4",
+      "target:10.1",
+      "target:10.2",
+      "target:11.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.2",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §3.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.4",
+     "kind": "theorem",
+     "name": "Plan.finish",
+     "statement": "A stage T gives a compression of (S_x) with parameters z and t.",
+     "hypotheses": [
+      "the plan",
+      "a stage T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Plan.finish)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:5.2",
+      "target:10.1",
+      "target:10.2",
+      "target:11.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §3.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §3.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.5",
+     "kind": "theorem",
+     "name": "Plan.compress",
+     "statement": "Given (PC), (OL), (SR): if for every A some separator scheme for (A, ρ, K) has at most (A+2)^σ letters and every S_x is within size B(p) and width B(t), the family (S_x) has a compression with parameters z and t.",
+     "hypotheses": [
+      "(PC)",
+      "(OL)",
+      "(SR)",
+      "separator schemes for every A",
+      "the plan"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (Plan.compress)"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "target:10.2",
+      "target:11.2",
+      "target:11.3",
+      "target:11.4",
+      "roadmap:NoPatchRuleByDiagonalization §2.1",
+      "roadmap:NoPatchRuleByDiagonalization §4.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "12",
+   "title": "The plan at large scales",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "theorem",
+     "name": "Params.plan_eventually",
+     "statement": "If a = 2^(p+1) and E(K, M, λ, η, W) holds for all large W, then for all z, t, σ there is T₀ such that the plan (p, z, t, σ) holds at every scale with T ≥ T₀.",
+     "hypotheses": [
+      "a = 2^(p+1)",
+      "E(K, M, λ, η, W) for all large W"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (large, large_T, large_B, Cost, Cost.const, Cost.B, Cost.add, Cost.mul, Cost.pow, Cost.powT, Cost.below, Cost.close, dim_bound, width_end, width_slack, initial_slack, area_cost, cap_cost, label_slack, depth_slack, Params.plan)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:5.1",
+      "target:6.2",
+      "target:10.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "mathlib:Filter.atTop",
+      "mathlib:Filter.comap",
+      "mathlib:Filter.eventually_atTop",
+      "mathlib:Filter.eventually_comap"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degrees",
+       "kind": "computation",
+       "statement": "area, cap 5; label factors 23, 23; ℓ 47; overhead 101; the quantity of (6) 15"
+      },
+      {
+       "name": "threshold",
+       "kind": "computation",
+       "statement": "with the separator schemes of NoPatchRuleByDiagonalizationPartIII §7.4 (constant recorded by PlanarPricesInPositiveCharacteristic §2.2(e)) at shrink 24 (p = 0), K = 1025^786432·193, log K = 7865435.0416: (5) fails at every scale with T ≤ K"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "13",
+   "title": "The patch rule implies compression",
+   "targets": [
+    {
+     "id": "13.1",
+     "kind": "theorem",
+     "name": "patchRule_implies_compression",
+     "statement": "Given (PC), (OL), (SR) and (CS), in every reading φ, PR_φ implies CP_φ: the input (I2_φ) of NoPatchRuleByDiagonalization §4.3.",
+     "hypotheses": [
+      "(PC)",
+      "(OL)",
+      "(SR)",
+      "(CS)",
+      "a reading φ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (PatchImpliesCompression.stepFlavor, PatchImpliesCompression.assemblyStep), D/GrammarSpec.lean (HasCompression, PatchImpliesCompression), D/PatchSpec.lean (PatchRule)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.2",
+      "target:11.5",
+      "target:12.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:NoPatchRuleByDiagonalization §4.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "readings",
+       "kind": "compatibility",
+       "statement": "the routes split by the reading only in 4.4 and 6.3(i)"
+      },
+      {
+       "name": "classes",
+       "kind": "compatibility",
+       "statement": "(PC) in Layer 2 and 11.3; (OL) in 7.1, 7.4, 9.2–9.4; (SR) in 9.1–9.4; (CS) in 13.1 only"
+      }
+     ]
+    },
+    {
+     "id": "13.2",
+     "kind": "theorem",
+     "name": "patchRule_implies_compression_all_t",
+     "statement": "Given (PC), (OL), (SR) and (CS), if PR_φ holds then for all p, z, t ∈ ℕ there is T₀ such that at every scale with T ≥ T₀ every family of slabs with ≥ 1 terminal each, within size B(p) and width B(t), has a compression with parameters z and t; 13.1 is the case t ≥ 100.",
+     "hypotheses": [
+      "(PC)",
+      "(OL)",
+      "(SR)",
+      "(CS)",
+      "a reading φ",
+      "PR_φ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/GrammarStep.lean (PatchImpliesCompression.stepFlavor, whose term discards t ≥ 100)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.2",
+      "target:11.5",
+      "target:12.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalization §4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "t_zero",
+       "kind": "degenerate",
+       "statement": "t = 0: slabs with rules small at width 1; kits with at most 2^(B(100)) records"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§2.3",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.1",
+    "§4.3"
+   ],
+   "what": "readings, ω_φ, expansion; nearness and its calculus; scales; port maps and panels; cuts; local rules, partition functions, pieces and PR_φ; sockets, kits with heat, decks, full kits; configurations, gates, κ_φ, bundle values, slabs, compressions and CP_φ; the classes (PC), (OL), (SR), (CS) as named hypotheses; the named input (I2_φ), whose route is 13.1"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVII",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§2.2",
+    "§2.4",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§5.1",
+    "§5.2",
+    "§7.1",
+    "§8.1",
+    "§8.2",
+    "§9.1",
+    "§9.2",
+    "§9.3",
+    "§11.1",
+    "§11.2",
+    "§11.3",
+    "§11.4",
+    "§12.1",
+    "§12.2",
+    "§12.3",
+    "§13.1",
+    "§13.2"
+   ],
+   "what": "the tools (G1)–(G10) of the filed text and its §5(a)–(b): masses, projections, the unique-lift criterion, refinements, four-port recoding, trimming, full kits over decks, aggregate weights and the regrouped bundle value, transfer and socket counts, boundaries of a width, terminal observations and #m ≤ mass_q(m), counts of families of multisets, cut decks, descriptors and their bounds, exhibits with their identities, port bound and factorised weight, alternatives, catalogs, the expanded deck, the bijection of choices and its accounting. A submitted design, not yet in the merge order: this roadmap goes after it."
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartII",
+   "sections": [
+    "§3.3"
+   ],
+   "what": "windows with ports, substitution in panels and glued maps (6.3); §§3.2(b) and 4.3 (routes of (OL), (SR)) named in a comparison only"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIII",
+   "sections": [
+    "§2.4",
+    "§3.4",
+    "§7.4"
+   ],
+   "what": "the routes of (NS), (PC) and (CS), named in the comparison of 13.1 only; §7.4, the separator schemes with K = 1025^(32768a)·(8a+1) at shrink a, read at shrink 12a in the Check of 12.1; no statement rests on them"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§2.2"
+   ],
+   "what": "environments and tests; panel certificates (d); separator schemes (e) with the constant K = 1025^(32768a)·(8a+1); the classes (a), (b), (d), (e); §2.4 (c_m) compared in 13.1"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "what": "13.1 is the route of its named input (I2_φ) (§4.3), entering §5.1(b) and §5.2"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartX",
+   "what": "13.1 for (I2_φ) with the classes supplied; 12.1 for the threshold of CP_φ, not made explicit"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIX",
+   "what": "0.1 (and its instance 2.2(i)) for the weaving of its tiles"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "what": "§8.1(c), the dyadic form without classes, follows from 13.1 and the classes (NoPatchRuleByDiagonalization §4.3(b)); comparison"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "what": "§2.4 (c_m), the form modulo m without classes, follows from 13.1 and the classes; comparison"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "environment-sockets",
+   "title": "Environment sockets over any alphabet",
+   "neededBy": [
+    "2.1",
+    "2.2"
+   ],
+   "detail": "The realisation of the sockets of a family of environments is a statement about the sockets and realisations of NoPatchRuleByDiagonalization §3.3 read on the environments of PlanarPricesInPositiveCharacteristic §2.2. Neither states it; NoPatchRuleByDiagonalization is a board package not on main and PlanarPricesInPositiveCharacteristic a roadmap pull request, so the statement is planned here as 0.1, for every alphabet, with a sentence saying where it belongs. NoPatchRuleByDiagonalizationPartIX uses the same step for its tiles.",
+   "needs": "A port map realises the sockets ((centre, i), recorded pair at i) of a family of environments over any alphabet exactly when each environment is the environment of the labelling by their centres.",
+   "supplier": "NoPatchRuleByDiagonalizationPartVIII",
+   "section": "Layer 0: Environment sockets (0.1)"
+  }
+ ]
+}
