@@ -52,7 +52,7 @@ sha256 = "09524cfa70fe09685022dae2737a1e947a8da10c1383a34fcfcf2bdb42e5c675"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "arXiv v2"
+version_note = "arXiv v2, whose theorem and page numbers are cited; published in J. Graph Theory 103 (2023), no. 3, 599-602, not compared"
 cited_for = ["2.1", "2.2"]
 
 [[source]]
@@ -65,7 +65,7 @@ locator = "Proposition 7.2.1"
 licence_class = "none"
 status = "waived"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/41369#issuecomment-7922928591"
-cited_for = ["2(a)"]
+cited_for = ["2.1"]
 
 [[source]]
 id = "OAI26lib"
