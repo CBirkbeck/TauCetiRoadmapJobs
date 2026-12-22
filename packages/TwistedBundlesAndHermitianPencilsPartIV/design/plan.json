@@ -1,0 +1,617 @@
+{
+ "roadmap": "TwistedBundlesAndHermitianPencilsPartIV",
+ "title": "Twisted bundles and hermitian pencils, part IV: carried classes, codes of sheaves at marked points and the compression of jets",
+ "parent": "TwistedBundlesAndHermitianPencils",
+ "summary": "The fourth part of the TwistedBundlesAndHermitianPencils series, serving the Tate conjecture for divisors on smooth projective schemes of dimension at most two over finite fields, which TwistedBundlesAndHermitianPencils deduces from its exclusion statement, and through it finite Tate–Shafarevich groups and the BSD formula for abelian varieties over global function fields, planned in DivisorClassesOnSurfacesOverFiniteFields; the planned Part V stands between, proving the exclusion statement from Part III's geometric deformation statement and the compression statement proved here. It defines the classes carried by cochain gerbes along a root datum, absolute and relative, with the 𝔾_m-gerbe of a cochain gerbe and the comparison with gerbes neutralised along a closed subscheme; flat, fit and good modules on thickened marked curves, jet templates and three named endpoint statements (availability, good pushes, vanishing on dilated families); codes of sheaves at marked points and the goodness of the code of a good module; packets of carriers on dilated families with a common rank from the Brauer comparison of Gabber and de Jong; interpolation of codes along the base curve and synthesis of one repertoire; the reading of frames and letters; and the compression statement, proved from the three named statements.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Classes carried by cochain gerbes",
+   "targets": [
+    {
+     "id": "0.1", "kind": "definition", "name": "Gerb.Carries",
+     "statement": "For a scheme X and a root datum ζ of order n on X, g ∈ Gerb(X) carries x ∈ H²(X, ℤ/n) along ζ if some 2-cocycle c of the Godement complex of ℤ/n with class x has ζ(c) = g⁻¹. Every x is carried by some g; every g with g^n = 1 carries exactly one x, and a carrier satisfies g^n = 1; 1 carries 0; carrying is multiplicative, compatible with integer powers and with pullback.",
+     "hypotheses": ["X a scheme", "ζ : ℤ/n ≅ μ_n a root datum of order n on X"],
+     "locator": {"source": "OAI26lib", "where": "Gerbes/AbsClass.lean (Gerb.HasClass, exists_hasClass, exists_class, HasClass.unique, HasClass.killed, HasClass.mul, HasClass.zpow, HasClass.pull); Gerbes/Carries.lean"},
+     "prerequisites": ["roadmap:RankGapsOnThickCrosses §2.1", "roadmap:RankGapsOnThickCrosses §2.2", "roadmap:SchemeAndStackFoundations §2.27", "roadmap:TwistedBundlesAndHermitianPencils Conventions (iii)"],
+     "api": [
+      {"name": "Gerb.Carries.exists", "role": "existence", "statement": "every x ∈ H²(X, ℤ/n) is carried by some g ∈ Gerb(X)"},
+      {"name": "Gerb.Carries.unique", "role": "uniqueness", "statement": "g carries at most one class, and every g with g^n = 1 carries one"},
+      {"name": "Gerb.Carries.mul", "role": "monoid", "statement": "if g carries x and g′ carries x′ then g·g′ carries x + x′; g^a carries a·x"},
+      {"name": "Gerb.Carries.pull", "role": "functoriality", "statement": "f^*g carries f^*x along f^*ζ"}
+     ],
+     "tests": [
+      {"name": "carries_n_one", "kind": "degenerate", "statement": "for n = 1 a g carries a class exactly when g = 1"},
+      {"name": "carries_sign_P1", "kind": "non-example", "statement": "on ℙ¹ with n ≥ 3, the curvature of an n-th root of L_(O(1)) carries c₁^ζ(O(1)); with ζ(c) = g in place of ζ(c) = g⁻¹ it would carry −c₁^ζ(O(1)) ≠ c₁^ζ(O(1))"}
+     ]
+    },
+    {
+     "id": "0.2", "kind": "theorem", "name": "Gerb.Carries.brauer_zero_iff",
+     "statement": "If g carries x along ζ: (a) exp_ζ(x) = 0 iff g = curv T for a twisted line T; (b) x = 0 iff g = curv T with T^n = 1; (c) x = c₁^ζ(M) iff g = curv T with T^n the twisted line of M for some frame, equivalently isomorphic to it.",
+     "hypotheses": ["ζ a root datum of order n on X", "g ∈ Gerb(X) carries x along ζ", "M a line bundle on X for (c)"],
+     "locator": {"source": "OAI26lib", "where": "Gerbes/AbsClass.lean (HasClass.br_zero_iff, HasClass.zero_iff, HasClass.of_curv, HasClass.c1_iff, HasClass.c1_iff_iso)"},
+     "prerequisites": ["target:0.1", "roadmap:RankGapsOnThickCrosses §2.1", "roadmap:RankGapsOnThickCrosses §2.2", "roadmap:RankGapsOnThickCrosses §2.7", "roadmap:TwistedBundlesAndHermitianPencils §1.1"],
+     "api": [],
+     "tests": [
+      {"name": "quaternion_no_curvature", "kind": "computation", "statement": "on Spec ℝ with n = 2, g of the quaternion class carries x ≠ 0 with exp_ζ(x) ≠ 0 and is no curvature"},
+      {"name": "zero_needs_root", "kind": "non-example", "statement": "on ℙ¹ the curvature of an n-th root of L_(O(1)) is a curvature but carries c₁^ζ(O(1)) ≠ 0, so (b) needs T^n = 1"}
+     ]
+    },
+    {
+     "id": "0.3", "kind": "definition", "name": "Gerb.CarriesPair",
+     "statement": "For a pair (X, Z) with open complement j and a root datum ζ of order n, g carries the pair class x ∈ H²(X, Z; ℤ/n) if some 2-cocycle c of the Godement complex of j_!j^*ℤ/n with class x has ζ(c) = g⁻¹. Every pair class is carried; a carrier of x carries π(x) and x is unique; pair classes multiply and pull back along maps of pairs; h^*g = 1 for every h with image in Z; the class 0 is carried only by curv T with T^n = 1 and h^*T = 1 for h with image in Z.",
+     "hypotheses": ["(X, Z) a pair", "ζ a root datum of order n on X"],
+     "locator": {"source": "OAI26lib", "where": "Gerbes/HasClass.lean; Gerbes/Carries.lean"},
+     "prerequisites": ["target:0.1", "target:0.2", "roadmap:TwistedBundlesAndHermitianPencils §4.3", "roadmap:EtaleCohomologyFoundations §0.7", "roadmap:RankGapsOnThickCrosses §2.2"],
+     "api": [
+      {"name": "Gerb.CarriesPair.carries", "role": "forgetful", "statement": "a carrier of the pair class x carries π(x)"},
+      {"name": "Gerb.CarriesPair.boundary", "role": "boundary", "statement": "h^*g = 1 for every h : Y → X with image in Z"}
+     ],
+     "tests": [
+      {"name": "pair_empty", "kind": "degenerate", "statement": "for Z = ∅ pair classes are the classes of 0.1"},
+      {"name": "pair_full", "kind": "degenerate", "statement": "for Z = X, H²(X, X; ℤ/n) = 0 and only g = 1 carries a pair class"}
+     ]
+    },
+    {
+     "id": "0.4", "kind": "theorem", "name": "Gerb.Carries.exp_eq_zero_of_genericLine_smooth",
+     "statement": "If k is algebraically closed, X a smooth integral k-scheme, n ≠ 0 in k, ζ a root datum of order n on X, g carries x along ζ and g has a generic line, then exp_ζ(x) = 0. Follows from 0.7.",
+     "hypotheses": ["k algebraically closed", "X smooth integral over k", "n ≠ 0 in k", "g carries x along ζ", "g has a generic line"],
+     "locator": {"source": "OAI26lib", "where": "Gerbes/GenericClass.lean"},
+     "prerequisites": ["target:0.7", "tauceti:TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.5", "kind": "construction", "name": "Gerb.gmGerbe",
+     "statement": "For a scheme X and g ∈ Gerb(X), the fibred category 𝒢_g of twisted lines T with curv T = g|_U, morphisms the units u of C⁰ with d₁(u)T = T′d₀(u), is a 𝔾_m-banded gerbe whose class is [g] ∈ H²(X, 𝔾_m), killed by n when g^n = 1; A ↦ (T ↦ V(A·T⁻¹)) is an equivalence from twisted bundles of index I and charge g onto locally free twisted modules of constant rank #I and weight one on 𝒢_g.",
+     "hypotheses": ["X a scheme", "g ∈ Gerb(X)"],
+     "locator": {"source": "OAI26lib", "where": "no counterpart; ingredients Gerbes/Gerb.lean, Gerbes/SheafUnit.lean, Gerbes/Line.lean, Gerbes/Rings.lean, Gerbes/Operations.lean, Gerbes/Cover.lean, Gerbes/Neutral.lean"},
+     "prerequisites": ["roadmap:RankGapsOnThickCrosses §2.1", "roadmap:RankGapsOnThickCrosses §2.2", "roadmap:RankGapsOnThickCrosses §2.3", "roadmap:RankGapsOnThickCrosses §2.7", "roadmap:AlgebraicModuliForArithmeticGeometry §4.1", "roadmap:AlgebraicModuliForArithmeticGeometry §4.2", "roadmap:AlgebraicModuliForArithmeticGeometry §4.3", "roadmap:AlgebraicModuliForArithmeticGeometry §4.20", "roadmap:HeightsRationalPointsAndObstructions §2.6a", "roadmap:SchemeAndStackFoundations §2.11", "gap:gm-banded-twisted-modules"],
+     "api": [
+      {"name": "Gerb.gmGerbe.isGerbe", "role": "structure", "statement": "𝒢_g is a gerbe banded by 𝔾_m"},
+      {"name": "Gerb.gmGerbe.class", "role": "compatibility", "statement": "its class is [g], killed by n when g^n = 1"},
+      {"name": "Gerb.gmGerbe.equiv", "role": "universal property", "statement": "twisted bundles of index I and charge g ≃ locally free weight-one twisted modules of rank #I"}
+     ],
+     "tests": [
+      {"name": "weight_one", "kind": "characterisation", "statement": "for n = 3 an automorphism ζ₃ acts by pullback as multiplication by ζ₃, weight 1, not 2 mod 3"},
+      {"name": "constant_rank", "kind": "non-example", "statement": "on Spec k ⊔ Spec k with g = 1 the module of ranks (1, 2) comes from no twisted bundle"}
+     ]
+    },
+    {
+     "id": "0.6", "kind": "theorem", "name": "Gerb.CarriesPair.neutralisedClass",
+     "statement": "For X noetherian, n invertible, ζ a root datum, and g carrying the pair class x of (X, Z): the twisted line 1 on Z neutralises the μ_n-gerbe 𝒢 of g along Z; the class of (𝒢, 1) in H²(X, j_!j^*μ_n) is −ζ_*x; for Z ⊆ Z′ with Z → Z′ a universal homeomorphism, g|_(Z′) = 1 and 1 is the unique extension of the neutralisation.",
+     "hypotheses": ["X noetherian", "n invertible on X", "ζ a root datum of order n", "g carries a pair class x of (X, Z)"],
+     "locator": {"source": "OAI26TCD", "where": "Definitions 3.2–3.3, p. 19 (banded gerbes and pointings); no formal counterpart"},
+     "prerequisites": ["target:0.1", "target:0.3", "roadmap:RankGapsOnThickCrosses §2.7", "roadmap:RankGapsOnThickCrosses §2.8", "roadmap:AlgebraicModuliForArithmeticGeometry §4.20", "roadmap:EtaleCohomologyFoundations §F.0.4", "gap:neutralised-gerbes-relative-class"],
+     "api": [],
+     "tests": [
+      {"name": "neutralised_empty", "kind": "degenerate", "statement": "for Z = ∅ it is RankGapsOnThickCrosses §2.7(i) read through 0.1"},
+      {"name": "neutralised_panel", "kind": "computation", "statement": "on a panel with Z = D, D → D_m is a universal homeomorphism and g is 1 on every D_m"}
+     ]
+    },
+    {
+     "id": "0.7", "kind": "theorem", "name": "Gerb.Carries.exp_eq_zero_of_genericLine",
+     "statement": "Let X be noetherian integral with regular local rings, n invertible on X, ζ a root datum of order n, and g carrying x along ζ. If g has a generic line, then exp_ζ(x) = 0.",
+     "hypotheses": ["X noetherian, integral, all local rings regular", "n invertible on X", "g carries x along ζ", "g has a generic line"],
+     "locator": {"source": "OAI26lib", "where": "Gerbes/GenericClass.lean (the case of 0.4)"},
+     "prerequisites": ["target:0.1", "target:0.2", "roadmap:RankGapsOnThickCrosses §2.2", "roadmap:RankGapsOnThickCrosses §2.7", "roadmap:TwistedBundlesAndHermitianPencils §3.1"],
+     "api": [],
+     "tests": [
+      {"name": "generic_line_needed", "kind": "non-example", "statement": "on Spec ℝ, n = 2, the quaternion g carries x with exp_ζ(x) ≠ 0 and has no generic line"}
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Modules and the endpoint statements",
+   "targets": [
+    {
+     "id": "1.1", "kind": "definition", "name": "Module.XFlat",
+     "statement": "M is x-flat to order m if at every point, for a + b = m, ker(x^b on M_y) = x^a·M_y. A module M on D of a panel of degree d is fit (c, r) if finitely presented, χ(M) ≤ c·r·d, M ⊗ H_1^n acyclic for n ≥ c, and free of rank r at the 2d marked points. M on D_m is good (c, r) if x-flat to order m and M|_D is fit (c, r).",
+     "hypotheses": ["U a panel of degree d over a field k"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Good.lean; SurfaceFlags/Fit.lean; CoherentSheaves/PowFlat.lean; CoherentSheaves/Bound.lean"},
+     "prerequisites": ["roadmap:RankGapsOnThickCrosses §1.1", "roadmap:RankGapsOnThickCrosses §1.2", "gap:flat-layers-multiple-divisor", "tauceti:TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology"],
+     "api": [
+      {"name": "Module.XFlat.vectorBundle", "role": "constructor", "statement": "for x a nonzerodivisor every vector bundle on D_m is x-flat to order m"},
+      {"name": "Module.XFlat.layers", "role": "structure", "statement": "an x-flat M on D_m is filtered by x^aM with layers M|_D ⊗ H_x^(−a)"},
+      {"name": "Module.Good.finitelyPresented", "role": "structure", "statement": "a good module is finitely presented"}
+     ],
+     "tests": [
+      {"name": "xflat_D1", "kind": "degenerate", "statement": "on D every module is x-flat to order 1; order 0 means M = 0"},
+      {"name": "xflat_nonexample", "kind": "non-example", "statement": "on ℙ² the direct image of O_D to D_2 is killed by x² but not x-flat to order 2; O_(D_2) is"},
+      {"name": "fit_allowance", "kind": "computation", "statement": "on the conic panel (d = 4) O_D is fit (1, 1) but not fit (0, 1), as χ(O_D) = 1 > 0"}
+     ]
+    },
+    {
+     "id": "1.2", "kind": "definition", "name": "Module.IterExt",
+     "statement": "M is an iterated extension of n copies of L (least relation: n = 1 and M ≅ L, or an extension of iterated extensions of a and b copies with a + b = n). On C_(j,m), M hits N if some homomorphism M → N is bijective on the stalks at the 2d marked points.",
+     "hypotheses": [],
+     "locator": {"source": "OAI26lib", "where": "CoherentSheaves/IterExt.lean; HermitianEndpoint/Catalog.lean"},
+     "prerequisites": ["target:1.1", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1"],
+     "api": [
+      {"name": "Module.IterExt.vectorBundle", "role": "structure", "statement": "an iterated extension of n copies of a vector bundle of rank r is a vector bundle of rank n·r"}
+     ],
+     "tests": [
+      {"name": "double_line_not_two_copies", "kind": "non-example", "statement": "O_(D_2) on ℙ² is not an iterated extension of two copies of O_D, Hom(O_D, O_D(−1)) = 0"}
+     ]
+    },
+    {
+     "id": "2.1", "kind": "definition", "name": "JetTemplates",
+     "statement": "On C_(j,m) of a path of a panel: M is tame (c, r) if a vector bundle of rank r with M|_(D_m) good (c, r). Jet templates with allowance c and limit λ: a, b ≥ 1, z ≤ λ, b·a ≤ λ, modules model_1..model_z tame (c, b·a). They cover E with multiplicity e if some proxy Q tame (c, a), B and i have Q^(⊕e) hits E^(⊕a), B an iterated extension of b copies of Q, and B hits model_i.",
+     "hypotheses": ["k of characteristic p > 0", "U a panel, R a path of U, j, m ≥ 1"],
+     "locator": {"source": "OAI26lib", "where": "HermitianEndpoint/Catalog.lean (tame, hits, templates, covers)"},
+     "prerequisites": ["target:1.1", "target:1.2", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1"],
+     "api": [],
+     "tests": [
+      {"name": "empty_templates", "kind": "degenerate", "statement": "jet templates with z = 0 cover nothing"}
+     ]
+    },
+    {
+     "id": "2.2", "kind": "definition", "name": "Gerb.Admissible",
+     "statement": "g ∈ Gerb(X) is admissible (L, n) if g^n = 1, g|_D = 1, and for every r prime to n there are digits v_i ∈ {0..n−1} and a twisted line T with curv T = g and T^n the twisted line of (⊗ L_i^(v_i))^r.",
+     "hypotheses": ["X a scheme with a flag", "L_1..L_β line bundles", "n ≥ 1"],
+     "locator": {"source": "OAI26lib", "where": "HermitianEndpoint/Spec.lean (Admissible)"},
+     "prerequisites": ["roadmap:RankGapsOnThickCrosses §1.1", "roadmap:RankGapsOnThickCrosses §2.2", "roadmap:RankGapsOnThickCrosses §2.3"],
+     "api": [],
+     "tests": [
+      {"name": "admissible_n_one", "kind": "degenerate", "statement": "for n = 1 admissibility forces g = 1, all digits 0"},
+      {"name": "admissible_one", "kind": "computation", "statement": "g = 1 is admissible (L, n) for every n, with digits 0 and T = 1"}
+     ]
+    },
+    {
+     "id": "2.3", "kind": "definition", "name": "JetTemplates.Samples",
+     "statement": "For g ∈ Gerb(U.X) with g|_D = 1 and n prime to p: jet templates on C_(j,m) sample g at n if for every nonempty finite I and twisted bundle G of index I and charge g, for all large q with p^q ≡ 1 mod n, for every g′ ∈ Gerb(X_(jp^q)) with g′^n = 1 and G′ of index I and charge g′ restricting to g and G on the closed fibre, the templates cover (Fr_(q,j,m))_* of the module of G′|_(C_(jp^q,mp^q)) with multiplicity #I·p^(3q).",
+     "hypotheses": ["k of characteristic p", "n prime to p", "g|_D = 1"],
+     "locator": {"source": "OAI26lib", "where": "HermitianEndpoint/Spec.lean (Samples); HermitianEndpoint/Frob.lean"},
+     "prerequisites": ["target:2.1", "target:2.2", "roadmap:RankGapsOnThickCrosses §2.3", "roadmap:RankGapsOnThickCrosses §2.8", "roadmap:SchemeAndStackFoundations §0.29", "roadmap:SchemeAndStackFoundations §0.34", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1"],
+     "api": [
+      {"name": "JetTemplates.Samples.neutral", "role": "well-definedness", "statement": "g′ is 1 on C_(jp^q, mp^q), so G′ is neutral there and its module is defined"}
+     ],
+     "tests": [
+      {"name": "totient_exponents", "kind": "computation", "statement": "p = 2, n = 3: q = 2 gives 4 ≡ 1, q = 1 gives 2 ≢ 1 mod 3"}
+     ]
+    },
+    {
+     "id": "2.4", "kind": "definition", "name": "Avail",
+     "statement": "Named statement Avail(k), k algebraically closed of characteristic p: for every panel U over k, every path R of U with total space smooth of relative dimension 2 over its base, U.X and D smooth over k, and line bundles L_1..L_β on U.X trivial along D, there are c ≥ 3 and A such that for all j, m ≥ 1, n prime to p and finite families of elements admissible (L, n), some jet templates on C_(j,m) with allowance c and limit (j + m)^A sample every member at n.",
+     "hypotheses": ["k algebraically closed of characteristic p > 0"],
+     "locator": {"source": "OAI26lib", "where": "HermitianEndpoint/Spec.lean (Abundant, Available); instance HermitianEndpoint/Proof.lean; Assembly/TateSurface.lean (Endpoint.Available.functionBSD)"},
+     "prerequisites": ["target:2.1", "target:2.2", "target:2.3", "roadmap:RankGapsOnThickCrosses §1.2", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1"],
+     "api": [],
+     "tests": [
+      {"name": "avail_empty_family", "kind": "degenerate", "statement": "for the empty family any templates sample"}
+     ]
+    },
+    {
+     "id": "3.1", "kind": "definition", "name": "PushGood",
+     "statement": "Named statement PushGood(k): for every panel U over k the push laws hold: (flat) vector bundles on D_m are x-flat to order m; (good) for E of rank r on D, for all large q, for all m ≥ 1 and M on D_(mp^q) with M|_D ≅ E, (Fr_(q,m))_*M is good (3, r·p^(2q)); (layers) a vector bundle on C_(j,m) is an iterated extension of j copies of the direct image of M|_(D_m); (Frobenius layers) (Fr_(q,j,m))_*M is an iterated extension of j·p^q copies of the direct image of (Fr_(q,m))_*(M|_(D_(mp^q))).",
+     "hypotheses": ["k algebraically closed of characteristic p > 0"],
+     "locator": {"source": "OAI26lib", "where": "HermitianEndpoint/PushSpec.lean (PushLaws, PushGood); instance HermitianEndpoint/PushProof.lean; Assembly/TateSurface.lean (Endpoint.PushGood.functionBSD)"},
+     "prerequisites": ["target:1.1", "target:1.2", "roadmap:RankGapsOnThickCrosses §1.2", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1", "roadmap:SchemeAndStackFoundations §0.29", "roadmap:SchemeAndStackFoundations §0.34"],
+     "api": [],
+     "tests": [
+      {"name": "layers_product_path", "kind": "computation", "statement": "on the product path the layers of a vector bundle on C_(j,m) are M|_(D_m), untwisted"}
+     ]
+    },
+    {
+     "id": "3.2", "kind": "definition", "name": "DilateVanish",
+     "statement": "Named statement DilateVanish(k): for every dilated family over k the dilation laws hold: (regular) (Fr_(q,m))_*M torsion-free over C; (corner) so on every corner K_(b,m,n); (positive) for 0 < m < s and A of positive degree, for all large q, (Fr_(q,m))_*M ⊗ H_m^s ⊗ π^*A acyclic when M|_D ≅ E; (negative) for m ≥ 1 and deg A < −m·deg Δ, for all large q, no nonzero section of (Fr_(q,m))_*M|_(K_(b,m,n)) ⊗ π^*A.",
+     "hypotheses": ["k algebraically closed of characteristic p > 0"],
+     "locator": {"source": "OAI26lib", "where": "HermitianEndpoint/DilateSpec.lean (DilateLaws, DilateVanish); instance HermitianEndpoint/DilateProof.lean; Assembly/TateSurface.lean (Endpoint.DilateVanish.functionBSD)"},
+     "prerequisites": ["target:1.1", "roadmap:RankGapsOnThickCrosses §1.1", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.2", "roadmap:SchemeAndStackFoundations §3.3", "roadmap:SchemeAndStackFoundations §0.34"],
+     "api": [],
+     "tests": [
+      {"name": "positive_degree_needed", "kind": "non-example", "statement": "for A = O_C on the constant family over C of positive genus, H¹(C, O_C) ≠ 0 obstructs acyclicity"}
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Codes of sheaves at marked points",
+   "targets": [
+    {
+     "id": "4.1", "kind": "definition", "name": "Node.code",
+     "statement": "A node on a k-scheme X: π, points p_σ for the 2d sites, germs x_σ, t_σ ∈ O_(X,p_σ). The code of a module M has sections Γ(X, M), corner M_(p_σ)/t_σ^B M_(p_σ) with x_σ, t_σ, evaluation germ then quotient. M is suitable if acyclic with t_σ a nonzerodivisor on M_(p_σ).",
+     "hypotheses": ["q a setup"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/CornerCodes/Local.lean; JetCompression/CornerCodes/Code.lean; JetCompression/Nodes.lean"},
+     "prerequisites": ["roadmap:RankTestsAndBlockApproximationPartII §3.1", "roadmap:RankTestsAndBlockApproximationPartII §3.2", "roadmap:RankTestsAndBlockApproximationPartII §3.3"],
+     "api": [
+      {"name": "Node.code.map", "role": "functoriality", "statement": "a homomorphism gives a morphism of codes, bijective at σ where the stalk map is"},
+      {"name": "Node.code.laws", "role": "laws", "statement": "if x_σ^m = 0 the code obeys the laws of q"}
+     ],
+     "tests": [
+      {"name": "code_affine", "kind": "computation", "statement": "on Spec k[x,t]/(x^m) the corner of O is k[x,t]/(x^m, t^B) of dimension mB, sections infinite-dimensional"}
+     ]
+    },
+    {
+     "id": "4.2", "kind": "theorem", "name": "Node.code_exact",
+     "statement": "(i) 0 → L → M → R → 0 with L, R suitable: M suitable and code(M) an extension of code(R) by code(L). (ii) x^m = 0, M suitable, M′ an iterated extension of a copies: M′ suitable and Iter(code M, a, code M′). (iii) base change along node-preserving f, and closed immersions keep suitability and codes. (iv) codes of finite sums are products; M^(⊕I) → M′^(⊕J) bijective at the marks gives a site-injective morphism code(M ⊗ L)^I → code(M′ ⊗ L)^J.",
+     "hypotheses": ["q a setup", "a node on X"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/CornerCodes/Exact.lean; Iter.lean; Pi.lean; JetCompression/Nodes.lean"},
+     "prerequisites": ["target:4.1", "roadmap:RankTestsAndBlockApproximationPartII §2.1", "roadmap:RankTestsAndBlockApproximationPartII §3.2", "roadmap:RankTestsAndBlockApproximationPartII §3.3", "roadmap:SchemeAndStackFoundations §0.4", "roadmap:SchemeAndStackFoundations §2.6", "mathlib:QuotSMulTop.map_first_exact_on_four_term_exact_of_isSMulRegular_last", "tauceti:AlgebraicGeometry.Scheme.Hom.cohomologyPushforwardIsoOfIsAffineHom"],
+     "api": [],
+     "tests": [
+      {"name": "regular_needed", "kind": "non-example", "statement": "0 → tO → O → k → 0 at a point: corners of dimensions B, B, 1 are not left exact"}
+     ]
+    },
+    {
+     "id": "4.3", "kind": "definition", "name": "Panel.code",
+     "statement": "The node of D_m of a panel (marked points, germs of x and of the side's axis through z) and code_U(M) = code of M ⊗ H_m^s; the node of C_(j,m) of a path and code_R(M) = code of M ⊗ H^s; the second restricts to the first; x^m = 0 on both.",
+     "hypotheses": ["U a panel of degree d", "q a setup"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Nodes.lean; JetCompression/PanelCode.lean"},
+     "prerequisites": ["target:4.1", "roadmap:RankGapsOnThickCrosses §1.1", "roadmap:RankGapsOnThickCrosses §1.2", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1"],
+     "api": [],
+     "tests": [
+      {"name": "axis_side", "kind": "non-example", "statement": "at a Y-mark the axis is y; a_W = w is a unit there and would not cut the corner to finite dimension"}
+     ]
+    },
+    {
+     "id": "5.1", "kind": "definition", "name": "Panel.Supports",
+     "statement": "U supports (q, c) if for every r, M on D fit (c, r) and j < m: (small) M ⊗ H_1^(s−j) acyclic with h⁰ ≤ r(d(s − j) + q.c); (lift) for l with Σ l_σ ≤ d(s − j) − q.c and germs v_σ, some global section u has u_(p_σ) − v_σ ∈ t_σ^(l_σ)·stalk.",
+     "hypotheses": ["U a panel of degree d", "q a setup", "c ∈ ℤ"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Support.lean"},
+     "prerequisites": ["target:1.1", "target:4.3", "roadmap:RankTestsAndBlockApproximationPartII §3.1"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.2", "kind": "theorem", "name": "Panel.supports_of_cost_le",
+     "statement": "With margin = |χ(O_D)| + 1 and cost(c) = max(c, 0)·d + margin: if cost(c) ≤ q.c then U supports (q, c).",
+     "hypotheses": ["U a panel of degree d over any field k", "q a setup", "c ∈ ℤ", "cost(c) ≤ q.c"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Support.lean; SurfaceFlags/Interpolate.lean (margin); SurfaceFlags/FitEuler.lean"},
+     "prerequisites": ["target:5.1", "roadmap:RankGapsOnThickCrosses §1.2", "roadmap:RankTestsAndBlockApproximationPartII §3.1", "roadmap:SchemeAndStackFoundations §2.6", "roadmap:SchemeAndStackFoundations §3.3", "gap:riemann-roch-along-divisor"],
+     "api": [],
+     "tests": [
+      {"name": "cost_conic", "kind": "computation", "statement": "conic panel: margin 2, cost(3) = 14, cost(−5) = 2"}
+     ]
+    },
+    {
+     "id": "5.3", "kind": "theorem", "name": "Panel.code_good",
+     "statement": "If M on D_m is good (c, r) and U supports (q, c), then M ⊗ H_m^s is suitable and code_U(M) is good of rank r.",
+     "hypotheses": ["U a panel over any field k", "q a setup", "M good (c, r) on D_m", "U supports (q, c)"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/PanelCode.lean; SurfaceFlags/Basis.lean; SurfaceFlags/Interpolate.lean"},
+     "prerequisites": ["target:1.1", "target:4.2", "target:4.3", "target:5.1", "roadmap:RankGapsOnThickCrosses §1.2", "roadmap:RankTestsAndBlockApproximationPartII §2.1", "roadmap:RankTestsAndBlockApproximationPartII §3.2", "roadmap:RankTestsAndBlockApproximationPartII §4.1", "roadmap:WeightedBlowUps §6.2", "roadmap:SchemeAndStackFoundations §2.6", "gap:flat-layers-multiple-divisor", "mathlib:Submodule.le_of_le_smul_of_le_jacobson_bot"],
+     "api": [],
+     "tests": [
+      {"name": "good_rank_zero", "kind": "degenerate", "statement": "M = 0 is good (c, 0) for every c and its code is the zero code"},
+      {"name": "corner_dim", "kind": "computation", "statement": "m = 2, B = 3, r = 1: corner basis 1, t, t², x, xt, xt², dimension 6"}
+     ]
+    },
+    {
+     "id": "6.1", "kind": "definition", "name": "Path.Strong",
+     "statement": "M on C_(j,m) is strong of rank r if M ⊗ H^s is suitable and code_R(M) is good of rank r.",
+     "hypotheses": [],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/EndpointCode.lean"},
+     "prerequisites": ["target:4.1", "target:4.3", "roadmap:RankTestsAndBlockApproximationPartII §3.2"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.2", "kind": "theorem", "name": "Path.strong_of_iterExt",
+     "statement": "If U supports (q, c), L on D_m is good (c, r) and M on C_(j,m) is an iterated extension of a copies of the direct image of L, then M is strong of rank a·r and Iter(code_U(L), a, code_R(M)); if moreover k is algebraically closed of characteristic p and the push laws hold for U, a tame (c, r) module is strong of rank j·r.",
+     "hypotheses": ["U supports (q, c)"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/EndpointCode.lean"},
+     "prerequisites": ["target:1.2", "target:2.1", "target:3.1", "target:4.2", "target:4.3", "target:5.3", "target:6.1", "roadmap:RankTestsAndBlockApproximationPartII §4.4"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.3", "kind": "theorem", "name": "JetTemplates.repertoire_app",
+     "statement": "For jet templates T with allowance c and limit λ and an extractor x: the repertoire (x(code_R(model_i)))_i has size ≤ λ·(j·λ·P²); if code_R(M) is good of rank j·r and T covers M with multiplicity r, then App(repertoire, 5/N, x(code_R(M))).",
+     "hypotheses": ["k algebraically closed of characteristic p", "push laws for U", "U supports (q, c)", "x an extractor for k and q"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/EndpointCode.lean"},
+     "prerequisites": ["target:2.1", "target:4.2", "target:6.2", "roadmap:RankTestsAndBlockApproximationPartII §3.3", "roadmap:RankTestsAndBlockApproximationPartII §3.5", "roadmap:RankTestsAndBlockApproximationPartII §4.3", "roadmap:RankTestsAndBlockApproximationPartII §4.4", "roadmap:RankTestsAndBlockApproximationPartII §6.5", "roadmap:RankTestsAndBlockApproximation §1.1", "roadmap:RankTestsAndBlockApproximation §1.2", "roadmap:RankTestsAndBlockApproximation §1.3"],
+     "api": [],
+     "tests": [
+      {"name": "error_budget_five", "kind": "computation", "statement": "one nearness, two descents, one product, one comparison: 5·(1/N)"}
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Carriers, interpolation and synthesis",
+   "targets": [
+    {
+     "id": "7.1", "kind": "theorem", "name": "Panel.pushed_good",
+     "statement": "pushed(G, e, m) = (Fr_(e,m))_* of the module of G|_(D_(mp^e)) for calm G; pushed_L(G, e) on a dilated family. If k is algebraically closed, the push laws hold for U, G is calm of index [r], r ≥ 1, then for every m ≥ 1, pushed(G, e, m) is good (3, r·p^(2e)) for all large e.",
+     "hypotheses": ["k algebraically closed of characteristic p", "push laws for U", "G calm"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Boundary.lean"},
+     "prerequisites": ["target:1.1", "target:3.1", "roadmap:RankGapsOnThickCrosses §2.3", "roadmap:RankGapsOnThickCrosses §2.8", "roadmap:SchemeAndStackFoundations §0.29", "roadmap:SchemeAndStackFoundations §0.34"],
+     "api": [],
+     "tests": [
+      {"name": "calm_needed", "kind": "non-example", "statement": "a bundle whose charge is not 1 on D_m has no module there"}
+     ]
+    },
+    {
+     "id": "7.2", "kind": "theorem", "name": "Gerb.commonRank_noetherian",
+     "statement": "For X noetherian of finite Krull dimension with an ample line bundle and a finite family of g_i ∈ Gerb(X) with g_i^(n_i) = 1, there are r ≥ 1 and twisted bundles of index [r] and charge g_i. Follows from 7.5.",
+     "hypotheses": ["X noetherian, finite Krull dimension, ample line bundle", "g_i torsion"],
+     "locator": {"source": "OAI26lib", "where": "GabberTheorem/Statement.lean (Gabber); instance GabberTheorem/TwistedVectorBundles.lean"},
+     "prerequisites": ["target:7.5"],
+     "api": [],
+     "tests": [
+      {"name": "reduced_prime_to_p", "kind": "characterisation", "statement": "on reduced X of characteristic p, g^(p^e m) = 1 forces g^m = 1"},
+      {"name": "quaternion_rank_two", "kind": "computation", "statement": "on Spec ℝ the quaternion g needs r even; r = 1 fails"}
+     ]
+    },
+    {
+     "id": "7.3", "kind": "definition", "name": "DeformationData.Packet",
+     "statement": "A packet of deformation data D at n: a dilated family L with a travel (φ; σ_1..σ_ε) from (A, R_S, κ); r ≥ 1; calm G_i (i < n) of index [r] on L.X with charges g_i, g_i^n = 1, the pullbacks along every σ_s admissible (L_•, n). Carriers GU_i = (ι_φ ∘ ν)^*G_i.",
+     "hypotheses": ["k of characteristic p", "n prime to p"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Packet.lean (Packet, Packet.GU)"},
+     "prerequisites": ["target:2.2", "target:7.1", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.2", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.4", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.1", "roadmap:RankGapsOnThickCrosses §2.3"],
+     "api": [
+      {"name": "DeformationData.Packet.GU_calm", "role": "structure", "statement": "the carriers are calm twisted bundles of index [r] on U.X"}
+     ],
+     "tests": []
+    },
+    {
+     "id": "7.4", "kind": "theorem", "name": "DeformationData.exists_packet",
+     "statement": "If z is a root datum of order n on Spec k, D sufficient at n and α ∈ H²(U.X, D_U; ℤ/n) curve-zero, there are g ∈ Gerb(U.X) carrying the pair class c_D·α along z and a packet of D at n whose carriers have charge g^i.",
+     "hypotheses": ["k of characteristic p", "n prime to p", "D sufficient at n", "α curve-zero"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Packet.lean (packet)"},
+     "prerequisites": ["target:0.2", "target:0.3", "target:7.3", "target:7.5", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.2", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.4", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.1", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.2", "roadmap:TwistedBundlesAndHermitianPencils §4.3", "roadmap:TwistedBundlesAndHermitianPencils §4.4"],
+     "api": [],
+     "tests": [
+      {"name": "packet_n_one", "kind": "degenerate", "statement": "n = 1: α = 0, g = 1, one carrier of charge 1"}
+     ]
+    },
+    {
+     "id": "7.5", "kind": "theorem", "name": "Gerb.commonRank",
+     "statement": "For every scheme X with an ample invertible sheaf and every finite family of g_i ∈ Gerb(X) with g_i^(n_i) = 1, there are r ≥ 1 and twisted bundles of index [r] and charge g_i.",
+     "hypotheses": ["X has an ample invertible sheaf", "g_i torsion"],
+     "locator": {"source": "OAI26lib", "where": "GabberTheorem/Statement.lean (Gabber), the noetherian finite-dimensional case"},
+     "prerequisites": ["target:0.5", "roadmap:PurityForFlatCohomology §7.10", "gap:common-rank-twisted-sheaves", "gap:gm-banded-twisted-modules", "roadmap:AlgebraicModuliForArithmeticGeometry §4.3", "roadmap:RankGapsOnThickCrosses §2.3", "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple"],
+     "api": [],
+     "tests": [
+      {"name": "torsion_needed", "kind": "non-example", "statement": "a non-torsion class has no twisted bundle of positive rank: the determinant would give r·[g] = 0"}
+     ]
+    },
+    {
+     "id": "8.1", "kind": "theorem", "name": "DilatedFamily.slice_pushforward",
+     "statement": "moving(ξ) = H_m^s ⊗ π_m^*ξ; slice_(E,j)(M) = ι_j^*M; code_(E,j)(M) = code_R(slice); deliver_(E,j) restricts sections. For M quasi-coherent on D_(mp^e) and N on C_(jp^e,mp^e) with ι_(jp^e)^*M ≅ N, slice_(E,j)((Fr_(e,m))_*M) ≅ (Fr_(e,j,m))_*N.",
+     "hypotheses": ["L a dilated family", "E an evaluation of L at a path R", "M quasi-coherent"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/SheafCodes/Base.lean; JetCompression/SheafCodes/Square.lean"},
+     "prerequisites": ["target:4.3", "target:7.1", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.2", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.3", "roadmap:SchemeAndStackFoundations §0.34", "tauceti:AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2", "kind": "definition", "name": "DilatedFamily.Ready",
+     "statement": "padding = (2m + B)κ + 2, J = padding·(m(ds + q.c) + 1), long = εJ, short = ε·padding, φline = ℓ_φ^long, σline = ⊗ℓ_(σ_i)^J, route = ℓ_φ^(long−short+1), toll = Δ^(m+B); signal module M|_(K_(b,m,B)) ⊗ π^*(toll ⊗ route); fades for F; ready: torsion-free over C (and on both corners), M ⊗ moving(ℓ_φ) acyclic, fades for φline and σline; outbound = code_(φ,long)(M), inbound_i = code_(σ_i,J)(M).",
+     "hypotheses": ["a travel of L from (A, R, κ)", "q a setup"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/SheafCodes/Cuts.lean; Marker.lean; Signal.lean"},
+     "prerequisites": ["target:3.2", "target:4.3", "target:8.1", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.2", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.3", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.4", "roadmap:RankTestsAndBlockApproximationPartII §3.1"],
+     "api": [],
+     "tests": [
+      {"name": "padding_plus_two", "kind": "non-example", "statement": "with + 1 instead of + 2, κ = 0, ε = 1: short = 1 and the fading degree is 0, not negative"},
+      {"name": "codimension_budget", "kind": "computation", "statement": "short·r·m(ds + q.c) < long·r"}
+     ]
+    },
+    {
+     "id": "8.3", "kind": "theorem", "name": "DilatedFamily.interpolate",
+     "statement": "(i) If M is ready and every code_(φ,j)(M) is good of rank j·r, outbound agrees with Π_i inbound_i at rank long·r through S′ = Γ(D_m, M ⊗ moving(route)), deliver_(φ,long) and (deliver_(σ_i,J))_i. (ii) With an extractor x, if every inbound_i is good of rank J·r and App(K, v, x(inbound_i)), then App(K, v + 2/N, x(outbound)).",
+     "hypotheses": ["M ready", "codes along φ good of rank j·r"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/SheafCodes/Interpolate.lean; Signal.lean; Tube.lean"},
+     "prerequisites": ["target:4.2", "target:4.3", "target:6.1", "target:8.1", "target:8.2", "roadmap:RankTestsAndBlockApproximationPartII §3.4", "roadmap:RankTestsAndBlockApproximationPartII §3.5", "roadmap:RankTestsAndBlockApproximationPartII §4.3", "roadmap:RankTestsAndBlockApproximation §1.2", "roadmap:RankTestsAndBlockApproximation §1.3", "roadmap:SchemeAndStackFoundations §2.6", "gap:flat-layers-multiple-divisor"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.4", "kind": "theorem", "name": "DilatedFamily.ready_of_large",
+     "statement": "Given the dilation laws for L: for every vector bundle E on D, for all large e, every M on D_(mp^e) with M|_D ≅ E has (Fr_(e,m))_*M ready.",
+     "hypotheses": ["k algebraically closed of characteristic p", "dilation laws for L"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/SheafCodes/Vanishing.lean"},
+     "prerequisites": ["target:3.2", "target:8.2", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.4", "roadmap:SchemeAndStackFoundations §3.3"],
+     "api": [],
+     "tests": [
+      {"name": "fading_degree_flat", "kind": "computation", "statement": "deg Δ = 0: fading degree 1 − short ≤ −1"}
+     ]
+    },
+    {
+     "id": "9.1", "kind": "theorem", "name": "Packet.stable",
+     "statement": "For E an evaluation of L at a path of V supporting (q, 3), G calm of index [r] on L.X, push laws for V: for all large e, code_V(pushed(G_V, e, m)) good of rank r·p^(2e), code_(E,j)(pushed_L(G, e)) good of rank j·r·p^(3e), and Iter(code_V(pushed(G_V,e,m)), j·p^e, code_(E,j)(pushed_L(G,e))).",
+     "hypotheses": ["k algebraically closed", "push laws for V", "V supports (q, 3)", "G calm"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Boundary.lean"},
+     "prerequisites": ["target:3.1", "target:5.3", "target:6.2", "target:7.1", "target:8.1", "roadmap:RankTestsAndBlockApproximationPartII §4.4"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.2", "kind": "theorem", "name": "Packet.covered",
+     "statement": "If moreover G has charge g with g^n = 1 and jet templates on C_(j,m) sample the pullback of g to V.X at n, then for all large e with p^e ≡ 1 mod n they cover slice_(E,j)(pushed_L(G, e)) with multiplicity r·p^(3e).",
+     "hypotheses": ["as 9.1", "g^n = 1", "templates sample at n"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Synthesis.lean"},
+     "prerequisites": ["target:2.3", "target:8.1", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.3"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.3", "kind": "theorem", "name": "DeformationData.fibreCode",
+     "statement": "For M on A's D_(mp^e) and N on U's D_(mp^e) with ν^*M ≅ N, there is a morphism code_A((Fr_(e,m))_*M) → code_U((Fr_(e,m))_*N) with bijective corner maps.",
+     "hypotheses": ["D deformation data for U"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Project.lean"},
+     "prerequisites": ["target:4.2", "target:4.3", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.1", "roadmap:SchemeAndStackFoundations §0.29", "roadmap:RankGapsOnThickCrosses §1.2"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.4", "kind": "theorem", "name": "Packet.reach",
+     "statement": "With PushGood(k), DilateVanish(k), U, A, S supporting (q, 3), S supporting (q, c), jet templates T on C_(J,m) of R_S with allowance c sampling the pullbacks of g_i along every σ_s, and an extractor x: for all large e with p^e ≡ 1 mod n, code_U(pushed(GU_i, e, m)) is good of rank r·p^(2e) and App(repertoire of T, 9/N, x(code_U(pushed(GU_i, e, m)))).",
+     "hypotheses": ["k algebraically closed", "PushGood(k)", "DilateVanish(k)", "supports", "sampling"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Synthesis.lean"},
+     "prerequisites": ["target:3.1", "target:3.2", "target:5.3", "target:6.3", "target:7.1", "target:7.3", "target:8.3", "target:8.4", "target:9.1", "target:9.2", "target:9.3", "roadmap:RankTestsAndBlockApproximationPartII §3.5", "roadmap:RankTestsAndBlockApproximationPartII §6.5"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.5", "kind": "theorem", "name": "Packet.synthesis",
+     "statement": "overhead(D, c) = cost_U(3) + cost_A(3) + cost_S(3) + cost_S(c); ceiling(D, A, q) = a·(J·a·P²), a = (J + m)^A. If (R_S, L_•) is abundant with (c, A) and overhead(D, c) ≤ q.c, one repertoire K on Λ_(d,h,l) of size ≤ ceiling(D, A, q) gives, for infinitely many e and every i < n, code_U(pushed(GU_i, e, m)) good of rank r·p^(2e) and App(K, 9/N, x(…)).",
+     "hypotheses": ["k algebraically closed", "PushGood(k)", "DilateVanish(k)", "abundance", "overhead(D, c) ≤ q.c"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Synthesis.lean; JetCompression/Project.lean"},
+     "prerequisites": ["target:2.4", "target:5.2", "target:6.3", "target:7.3", "target:9.4", "mathlib:Nat.ModEq.pow_totient"],
+     "api": [],
+     "tests": [
+      {"name": "ceiling_arithmetic", "kind": "computation", "statement": "J = m = A = P = 1: a = 2, ceiling 4 = λ·(jλP²) for λ = 2, j = 1"}
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Output and compression",
+   "targets": [
+    {
+     "id": "10.1", "kind": "definition", "name": "Channel",
+     "statement": "A channel (σ, l, P) from an R-module M to a corner J: an additive surjection read with kernel in t^l M, read(α(c)v) = σ(c)read(v), read(x^a t^b v) = x^(aP) t^(bP) read(v). A code is modelled on N on D_h with σ if lift : S → Γ(D_h, N) and channels at every site with read(germ lift v) = ev v.",
+     "hypotheses": [],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Channel.lean"},
+     "prerequisites": ["roadmap:RankTestsAndBlockApproximationPartII §2.1", "roadmap:RankTestsAndBlockApproximationPartII §3.2", "roadmap:RankGapsOnThickCrosses §1.2"],
+     "api": [],
+     "tests": [
+      {"name": "identity_channel", "kind": "degenerate", "statement": "P = 1, σ = id: the quotient map M → M/t^l M"},
+      {"name": "semilinear", "kind": "non-example", "statement": "k = 𝔽_4, P = 2, σ Frobenius: read(ω v) = ω² read(v), not k-linear"}
+     ]
+    },
+    {
+     "id": "10.2", "kind": "definition", "name": "SectionTransition",
+     "statement": "H, V : I → Γ(D_h, N) and letters T on Λ_(d,h,l) form a section transition if H spans at the W-marks, V at the Y-marks, T(i, a, b) = 0 for a + b < h, and at (Y, i) H_j − Σ x^a y^b Σ_(j′) T(i,a,b)_(j′j) V_(j′) ∈ y^l·stalk.",
+     "hypotheses": ["N a vector bundle on D_h"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Reify.lean"},
+     "prerequisites": ["roadmap:RankGapsOnThickCrosses §1.2", "roadmap:RankGapsOnThickCrossesPartII §15.2"],
+     "api": [],
+     "tests": [
+      {"name": "low_letters", "kind": "computation", "statement": "for h ≤ l, h(h + 1)/2 positions vanish for each i"}
+     ]
+    },
+    {
+     "id": "10.3", "kind": "theorem", "name": "Panel.reify",
+     "statement": "(i) A code modelled on a vector bundle N with σ framing τ with dim τ = #I gives a section transition indexed by I and τ ≅ tuple of σ(T(λ)). (ii) A section transition for V(E ⊗ H_h^(h+6)) makes the neutral E framed by T. (iii) If P = p^a, (Fr_(a,h))_*pushed(G, e, m) ≅ pushed(G, e + a, h); if σ(c) = c^P, code_U(M) is modelled on (Fr_(a,h))_*M ⊗ H_h^(h+6) with σ.",
+     "hypotheses": ["k of characteristic p", "q a setup"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Reify.lean; JetCompression/Coordinates.lean; JetCompression/Channel.lean"},
+     "prerequisites": ["target:4.3", "target:7.1", "target:10.1", "target:10.2", "roadmap:RankTestsAndBlockApproximationPartII §3.4", "roadmap:RankTestsAndBlockApproximation §1.1", "roadmap:RankGapsOnThickCrosses §2.3", "roadmap:RankGapsOnThickCrossesPartII §15.2", "roadmap:SchemeAndStackFoundations §0.34", "tauceti:AlgebraicGeometry.Scheme.Hom.pushforwardTensorPullbackIso", "mathlib:Submodule.le_of_le_smul_of_le_jacobson_bot"],
+     "api": [],
+     "tests": [
+      {"name": "dims_match", "kind": "computation", "statement": "r·p^(2e)·P² = r·p^(2(e+a))"}
+     ]
+    },
+    {
+     "id": "10.4", "kind": "theorem", "name": "Panel.output",
+     "statement": "Let k be perfect of characteristic p, U a panel with U.X smooth, P = p^a, σ(c) = c^P, x an extractor, G calm of index [r], K a repertoire on Λ_(d,h,l), N ≥ 1. If code_U(pushed(G, e, m)) is good of rank r·p^(2e) and App(K, 1/N, x(code_U(pushed(G, e, m)))), then G is hit by (h, N, K, σ, e + a).",
+     "hypotheses": ["k perfect of characteristic p", "U.X smooth over k", "G calm"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Output.lean (Panel.output)"},
+     "prerequisites": ["target:7.1", "target:10.3", "roadmap:RankTestsAndBlockApproximationPartII §3.5", "roadmap:RankTestsAndBlockApproximation §1.3", "roadmap:RankGapsOnThickCrossesPartII §15.1", "roadmap:RankGapsOnThickCrossesPartII §15.2"],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.1", "kind": "theorem", "name": "Request.polynomial",
+     "statement": "For d ≥ 2, a request (h, l, N) with h ≥ 1, l ≥ d(h + 6), N ≥ 1 has size h + l + N; target = (2ch + 2)(1 + dhl)·9N, setup(p, c) = (c, h, l, 9N, p^(⌊log_p target⌋ + 1)). (i) setup(p, c) is a setup with P a power of p. (ii) For deformation data D and c, A there is E with ceiling(D, A, setup(p, c)) ≤ size^E for every request.",
+     "hypotheses": ["p prime", "d ≥ 2"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Proof.lean (Request, Request.size, Request.target, Request.setup, Request.exists_pow, Request.polynomial)"},
+     "prerequisites": ["target:9.5", "roadmap:RankTestsAndBlockApproximationPartII §3.1", "mathlib:Nat.log", "mathlib:Nat.lt_pow_succ_log_self", "mathlib:Nat.pow_log_le_self"],
+     "api": [],
+     "tests": [
+      {"name": "setup_values", "kind": "computation", "statement": "d = 2, c = 0, (1, 14, 1): target 522; p = 2 gives b = 1024, p = 3 gives b = 729"},
+      {"name": "log_plus_one", "kind": "non-example", "statement": "b = 2^9 = 512 < 522 is no setup"}
+     ]
+    },
+    {
+     "id": "12.1", "kind": "theorem", "name": "Compression",
+     "statement": "Comp(k): for every panel U of degree d over k with U.X smooth and deformation data D, there is A such that for every n prime to p with D sufficient at n, root datum z of order n on Spec k and curve-zero α ∈ H²(U.X, D_U; ℤ/n), some g carrying the pair class c_D·α along z, r ≥ 1 and twisted bundles G_i (i < n) of index [r] and charge g^i form a family compressed of degree A. Theorem: Avail(k), PushGood(k) and DilateVanish(k) imply Comp(k).",
+     "hypotheses": ["k algebraically closed of characteristic p > 0", "Avail(k)", "PushGood(k)", "DilateVanish(k)"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Spec.lean (Compression); JetCompression/Proof.lean (compression); Assembly/TateSurface.lean (Carrier.Compression.functionBSD)"},
+     "prerequisites": ["target:0.3", "target:2.4", "target:3.1", "target:3.2", "target:7.3", "target:7.4", "target:12.2", "roadmap:RankGapsOnThickCrossesPartII §15.2", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.1", "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.2", "roadmap:TwistedBundlesAndHermitianPencils §4.4"],
+     "api": [],
+     "tests": [
+      {"name": "A_uniform", "kind": "degenerate", "statement": "n = 1 asks one calm bundle of charge 1 compressed of degree A; the same A serves every n"}
+     ]
+    },
+    {
+     "id": "12.2", "kind": "theorem", "name": "compressed",
+     "statement": "If Avail(k), PushGood(k), DilateVanish(k), then for every panel U over k with U.X smooth and deformation data D there is A such that for every n and every packet of D at n the carriers are compressed of degree A.",
+     "hypotheses": ["k algebraically closed of characteristic p > 0", "Avail(k)", "PushGood(k)", "DilateVanish(k)", "U.X smooth"],
+     "locator": {"source": "OAI26lib", "where": "JetCompression/Proof.lean (compressed)"},
+     "prerequisites": ["target:2.4", "target:3.1", "target:3.2", "target:7.3", "target:9.5", "target:10.4", "target:11.1", "roadmap:RankTestsAndBlockApproximationPartII §6.4", "mathlib:iterateFrobeniusEquiv"],
+     "api": [],
+     "tests": [
+      {"name": "error_budget_nine", "kind": "computation", "statement": "5 + 2 + 1 + 1 = 9 steps of 1/(9N) give 1/N"}
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {"roadmap": "TwistedBundlesAndHermitianPencils", "sections": ["Conventions (iii)", "§1.1", "§3.1", "§4.3", "§4.4"], "what": "root data, c₁, injectivity at the generic point, pairs and relative groups, curve-zero classes"},
+  {"roadmap": "TwistedBundlesAndHermitianPencilsPartII", "sections": ["Conventions (i)"], "what": "line bundles trivial along a closed subscheme (prose)"},
+  {"roadmap": "TwistedBundlesAndHermitianPencilsPartIII", "sections": ["§20.1", "§20.2", "§20.3", "§20.4", "§24.1", "§24.2"], "what": "paths and jets, dilated families, evaluations, travels, deformation data, sufficiency"},
+  {"roadmap": "RankGapsOnThickCrosses", "sections": ["Conventions (i)–(iii)", "§1.1", "§1.2", "§2.1", "§2.2", "§2.3", "§2.7", "§2.8"], "what": "flags, panels, marked points, cochain model, μ_n bridge, lifting of roots, calm bundles"},
+  {"roadmap": "RankGapsOnThickCrossesPartII", "sections": ["§15.1", "§15.2"], "what": "pushes along finite flat maps; letters, frames, hits, compressed families"},
+  {"roadmap": "RankTestsAndBlockApproximation", "sections": ["§1.1", "§1.2", "§1.3"], "what": "tuples, repertoires, nearness, approximability"},
+  {"roadmap": "RankTestsAndBlockApproximationPartII", "sections": ["§2.1", "§3.1", "§3.2", "§3.3", "§3.4", "§3.5", "§4.1", "§4.3", "§4.4", "§6.4", "§6.5"], "what": "corners, setups, codes, goodness, framing, agreement, extractors, extraction theorem"},
+  {"roadmap": "SchemeAndStackFoundations", "sections": ["§0.4", "§0.29", "§2.6", "§2.11", "§3.3", "§0.34", "§2.27"], "what": "direct images, Frobenius, quasi-coherent cohomology, Hilbert 90, degrees on curves; §0.34 and §2.27 are the sections RankGapsOnThickCrosses adds"},
+  {"roadmap": "PurityForFlatCohomology", "sections": ["§7.10"], "what": "the Brauer comparison of Gabber and de Jong"},
+  {"roadmap": "HeightsRationalPointsAndObstructions", "sections": ["§2.6a"], "what": "twisted modules on μ_n-banded gerbes"},
+  {"roadmap": "AlgebraicModuliForArithmeticGeometry", "sections": ["§4.1", "§4.2", "§4.3", "§4.20"], "what": "gerbes, bandings, neutralisations, derived classification"},
+  {"roadmap": "WeightedBlowUps", "sections": ["§6.2"], "what": "monomial ideals along regular parameters"},
+  {"roadmap": "EtaleCohomologyFoundations", "sections": ["§0.7", "§F.0.4"], "what": "extension by zero, topological invariance"}
+ ],
+ "consumers": [
+  {"roadmap": "TwistedBundlesAndHermitianPencilsPartV", "what": "planned: proves 2.4, 3.1, 3.2 and hence 12.1 unconditionally; cites 0.3–0.4, §1, 2.1–2.4, 3.1–3.2, 7.5, 12.1 for the exclusion statement"},
+  {"roadmap": "RankGapsOnThickCrossesPartII", "what": "its §15.3 quantifies over compressed families, which 12.1 produces; reached through Part V"}
+ ],
+ "gaps": [
+  {
+   "slug": "gm-banded-twisted-modules",
+   "title": "Twisted modules on 𝔾_m-banded gerbes",
+   "neededBy": ["0.5", "7.5"],
+   "detail": "For a 𝔾_m-banded gerbe 𝒢 on X_ét, X any scheme, and w ∈ ℤ: twisted modules of weight w (automorphisms act by pullback as t^w), with pullback, tensor (weights add), dual (negate), Hom (difference), weight-zero descent, and the Azumaya endomorphism algebra of a locally free weight-one module of constant positive rank r, of degree r and class ± that of 𝒢; the tautological module of the gerbe of local splittings of an Azumaya algebra of degree r is locally free of weight one and rank r. Route as §2.6a with the band 𝔾_m and étale descent; no noetherian hypothesis.",
+   "needs": "HeightsRationalPointsAndObstructions §2.6a treats μ_n-banded gerbes over noetherian schemes only; 𝔾_m-banded gerbes over arbitrary schemes need the same API.",
+   "supplier": "HeightsRationalPointsAndObstructions",
+   "section": "Layer 2: Adelic spaces and Brauer evaluation"
+  },
+  {
+   "slug": "common-rank-twisted-sheaves",
+   "title": "Twisted sheaves of a common rank on gerbes with torsion classes",
+   "neededBy": ["7.5"],
+   "detail": "For X with an ample invertible sheaf and 𝔾_m-gerbes 𝒢_1..𝒢_m with torsion classes α_i: (a) the r ≥ 1 for which 𝒢_i carries a twisted sheaf (locally free of weight one) of constant rank r form a nonempty set closed under positive multiples; (b) some r lies in every such set; (c) End(E) descends to an Azumaya algebra of degree r with class ±α_i under toH2. Route from §7.10, the classification of AlgebraicModuliForArithmeticGeometry §4.3 and the added HeightsRationalPointsAndObstructions section.",
+   "needs": "PurityForFlatCohomology §7.10 gives Azumaya algebras for torsion classes but not twisted sheaves of one common constant rank on several gerbes.",
+   "supplier": "PurityForFlatCohomology",
+   "section": "Layer 7: Global purity and the conjectures of Gabber"
+  },
+  {
+   "slug": "flat-layers-multiple-divisor",
+   "title": "Layers of modules flat along a multiple divisor",
+   "neededBy": ["1.1", "5.3", "8.3"],
+   "detail": "(restriction) For a section s of a line bundle A with zero scheme i : Z → X and a quasi-coherent M on whose stalks s is a nonzerodivisor, 0 → M ⊗ A⁻¹ → M → i_*i^*M → 0 is exact. (layers) For an effective Cartier divisor D with local equation x, n ≥ 1 and a quasi-coherent M on nD with ker(x^b) = x^a M for a + b = n, multiplication by x^j gives M|_D ⊗ O(−jD) ≅ x^jM/x^(j+1)M for j < n, and conversely.",
+   "needs": "SchemeAndStackFoundations has divisor sequences for vector bundles only (the section RankGapsOnThickCrosses adds), not for quasi-coherent modules flat along a multiple divisor.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 2: sites and scheme cohomology"
+  },
+  {
+   "slug": "riemann-roch-along-divisor",
+   "title": "Riemann–Roch along a divisor and interpolation of germs on curves",
+   "neededBy": ["5.2"],
+   "detail": "X proper of dimension ≤ 1 over k, M coherent, s a section of A that is a nonzerodivisor of O_X everywhere with zero scheme Z: (1) M free of rank r at the points of Z gives χ(M ⊗ A^n) = χ(M) + n·r·dim Γ(Z, O_Z); (2) h⁰(L) > Σ dim O_(x_i)/(u_i^(l_i)) gives a nonzero section with germs in u_i^(l_i)·L_(x_i); (3) H¹(M ⊗ A⁻¹) = 0 makes Γ(X, M) → Γ(Z, M|_Z) onto.",
+   "needs": "SchemeAndStackFoundations §3.3 has Riemann–Roch for vector bundles but not along a divisor for coherent modules free along it, nor interpolation of germs.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 3: curves, divisors and Picard objects"
+  },
+  {
+   "slug": "neutralised-gerbes-relative-class",
+   "title": "Gerbes neutralised along a closed subscheme",
+   "neededBy": ["0.6"],
+   "detail": "For an abelian sheaf A on X_ét and a closed immersion i : Z → X with complement j: A-gerbes with a neutralisation of their inverse image on Z are classified by H²(X, j_!j^*A), compatibly with the forgetful map, the five-term sequence H¹(X, A) → H¹(Z, i⁻¹A) → H²(X, j_!j^*A) → H²(X, A) → H²(Z, i⁻¹A) and pullback; for Z ⊆ Z′ with Z → Z′ a universal homeomorphism, neutralisations extend uniquely along Z′.",
+   "needs": "No roadmap classifies gerbes with a neutralisation along a closed subscheme by the relative group H²(X, j_!j^*A).",
+   "supplier": "EtaleCohomologyFoundations",
+   "section": "Layer EC.3: Derived sheaves and supports"
+  }
+ ]
+}
