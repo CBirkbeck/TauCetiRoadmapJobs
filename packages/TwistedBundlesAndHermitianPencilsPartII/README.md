@@ -825,7 +825,8 @@ Let k be a field and d ≥ 1.
 - (f) (*The hypersurface form.*) Let k be algebraically closed of characteristic p, q = p^e > 1,
   X_(q+1) ⊂ ℙ³_k the hypersurface {F_(q+1) = 0}, that is, the projective scheme of
   k[x, y, w, T]/(F_(q+1)) (`endpointForm` for F_d, `endpointIdeal` for the homogeneous ideal it
-  generates, `endpointSurface` for the hypersurface), K a field of characteristic p and
+  generates, `endpointSurface` for the hypersurface; the three are defined for every d ∈ ℕ, and for
+  d = 0 the hypersurface is all of ℙ³_k, as the Checks below show), K a field of characteristic p and
   s : Spec K → X_(q+1) a point of the chart y + w ≠ 0. Then there are β : Spec k[t_1, t_2] → X_(q+1)
   and a ring homomorphism γ : k[t_1, t_2] → K with s∘F^e = β∘Spec(γ)
   (`exists_frobenius_factorization`). By the remark of (a), (d) and (f) are one statement: the
@@ -885,6 +886,10 @@ definitions, the remark T1; (b) applied; (c), (d) T1; proved in the collection's
 - The hypothesis d ≠ 0 in k is needed in (b): in characteristic p, F_p = (T − x + y + w)^p, since
   (−w)^p = −w^p for p odd and −w² = w² for p = 2; the endpoint model of degree p is a p-fold plane,
   neither reduced nor smooth.
+- The standing hypothesis d ≥ 1 is needed for the remark of (a): at d = 0 the formula gives
+  F_0 = 1 − 1 + 1 − 1 = 0, not the book 1 of degree 0 (whose spectral cover is empty, 1.1, Checks),
+  and {F_0 = 0} is all of ℙ³_k, which contains (0 : 0 : 0 : 1), so the projection from that point
+  is not defined on it. For every d ≥ 1, F_d takes the value 1 at (0 : 0 : 0 : 1).
 - For d = 2 in characteristic ≠ 2 the endpoint model is the smooth quadric {T² = x² − y² + w²}; when
   k contains an element i with i² = −1 it is a spectral sheet with corner values ±1 at c_Y and ±i
   at c_W. Over 𝔽₃ the restriction T² + 1 at c_W has no root, so the model carries no sheet there:

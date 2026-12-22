@@ -228,9 +228,11 @@ noncomputable def endpointIdeal (k : Type u) [Field k] (d : ℕ) :
     exact (((isHomogeneous_X_pow _ d).sub (isHomogeneous_X_pow _ d)).add
       (isHomogeneous_X_pow _ d)).sub hw)⟩
 
-/-- **README 4.1(a), remark.** The endpoint surface `{F_d = 0} ⊆ ℙ³_k`, the projective scheme of
-`k[x, y, w, T] / (F_d)`; with the projection from `(0 : 0 : 0 : 1)` and the section `T` it is an
-endpoint model. -/
+/-- **README 4.1(a), remark.** The hypersurface `{F_d = 0} ⊆ ℙ³_k`, the projective scheme of
+`k[x, y, w, T] / (F_d)`. For `d ≥ 1` it is the endpoint surface: `F_d` takes the value `1` at
+`(0 : 0 : 0 : 1)`, which therefore does not lie on it, and the projection from that point together
+with the section `T` makes it an endpoint model. For `d = 0` the form `F_0 = 1 − 1 + 1 − 1` is zero
+and this is all of `ℙ³_k`, which contains `(0 : 0 : 0 : 1)`. -/
 noncomputable abbrev endpointSurface (k : Type u) [Field k] (d : ℕ) : Scheme.{u} :=
   Proj (endpointIdeal k d).quotientGrading
 
