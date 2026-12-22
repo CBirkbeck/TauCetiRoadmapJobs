@@ -937,15 +937,15 @@ Let `Γ` be a smooth projective geometrically connected curve over `K` with a `K
   (AdicCoefficientsAndComparisonsPartII §0.11). `Y` is integral and dominates the Dedekind scheme `B`, so
   `π` is flat. `π_*O_Y` is a finite `O_B`-algebra inside `H⁰(Γ, O_Γ) = K`, hence equal to `O_B` because
   `B` is normal, and Stein factorization gives connected geometric fibres. `Y` is regular and of finite
-  type over the perfect field `𝔽_q`, hence smooth, and the valuative criterion of properness extends the
-  `K`-point to a section.
+  type over the perfect field `𝔽_q`, hence smooth (SchemeAndStackFoundations §4.13), and the valuative
+  criterion of properness extends the `K`-point to a section.
 - (b) For every `π` as in (a), with `J` the Jacobian of `Γ` (JacobianChallenge §D.8), `Br(Y) ≅ Ш(J/K)`
   (TAT66, Theorem 3.1, p. 424, with `Br(B) = 0`; GEI21, Theorem 1.1 and formula (1), pp. 1–2, the
   section making all the indices one). Route: the source's, the Leray spectral sequence of `π` for
-  `𝔾_m`, with the local conditions of §4.2.
+  `𝔾_m` (SchemeAndStackFoundations §2.2), with the local conditions of §4.2.
 
 *Needs:* §4.2; AdicCoefficientsAndComparisonsPartII §0.11; JacobianChallenge §D.8;
-SchemeAndStackFoundations §§2.1 and 2.22.
+SchemeAndStackFoundations §§2.1, 2.2, 2.22 and 4.13.
 
 **Checks.**
 
@@ -1004,17 +1004,37 @@ Prove, for every such pair `(U, ω)`:
 - (b) for every `A` and `(U, ω)` as above,
   `vol(∏_(v∉U) A(K_v)) = ∏_v c_v · q^χ(B, Lie 𝒜) · ∏_(v∉U) P_v(q_v^(−1))`, and `L(A, s)/L(U, A, s)` tends
   to `∏_(v∉U) P_v(q_v^(−1))^(−1) ≠ 0` as `s → 1`; hence the order and the formula of (a) for one pair
-  `(U, ω)` are equivalent to those of BSD(A) (GS20, Propositions 3.2, 4.1–4.3 and 4.4).
+  `(U, ω)` are equivalent to those of BSD(A) (GS20, Propositions 3.2, 4.1–4.3 and 4.4). The factor
+  `q^χ(B, Lie 𝒜)` rests on the adelic description of the cohomology of a locally free sheaf, proved here
+  for every locally free sheaf `E` of finite rank on `B`. Write `E(K)` for its generic stalk,
+  `E(K_v) = E(K) ⊗_K K_v`, `E(Ô_v) = E_v ⊗ Ô_v`, `E(𝔸_K)` for the restricted product of the `E(K_v)`
+  with respect to the `E(Ô_v)` and `E(𝒪_𝔸) = ∏_v E(Ô_v)`. Then `H⁰(B, E)` and `H¹(B, E)` are finite and
+  are the kernel and the cokernel of the diagonal map `E(K) → E(𝔸_K)/E(𝒪_𝔸)`, so every Haar measure on
+  `E(𝔸_K)` gives `E(𝔸_K)/E(K)` the measure `q^(−χ(B, E))` times that of `E(𝒪_𝔸)` (GS20, Proposition 3.2
+  and its proof, stated there for `E = Lie 𝒜`).
 
 So if one primary part of `Ш(A/K)` is finite, BSD(A) holds.
 
 Route. (a) is the published theorem, used in the normalization that GS20 records (Conjecture 2.2, from
 KT03, 1.3.1, 1.4.1 and 1.8.1); its proof extends the theorem of Schneider recalled in GS20, §1, to all
-primes. (b) follows GS20, §§3–4. The measure of `Lie(𝒜)(𝔸_K)/Lie(𝒜)(K)` is `q^(−χ(B, Lie 𝒜))` times that
-of `Lie(𝒜)(𝒪_𝔸)`, by the adelic description of `H⁰` and `H¹` of `Lie 𝒜` on `B` (SchemeAndStackFoundations
-§§2.6 and 3.3). At each place `v`, `𝒜(𝒪_v) → 𝒜(κ(v))` is onto with kernel of measure `q_v^(−g)` times
-that of `Lie(𝒜)(𝒪_v)`, and that measure is `1` at every `v ∈ U`, where `ω` generates `det ω_𝒜`, so the
-product over `v ∉ U` of the measures of the `Lie(𝒜)(𝒪_v)` is that of `Lie(𝒜)(𝒪_𝔸)` (GS20, Proposition
+primes. (b) follows GS20, §§3–4. The adelic description comes from the localization sequences of
+cohomology with supports (SchemeAndStackFoundations §2.7). For a nonempty affine open `U′ ⊆ B` with
+complement `Z`, a finite set of closed points, the sequence for `Z` reads
+`0 → H⁰(B, E) → E(U′) → ⊕_(v∈Z) H¹_v(B, E) → H¹(B, E) → 0`: `H⁰_Z(B, E) = 0` because `E` is torsion-free
+on the integral `B`, `H¹(U′, E) = 0` because `U′` is affine (SchemeAndStackFoundations §2.6), and
+`H¹_Z(B, E)` is the sum of the `H¹_v(B, E)`, the sections supported on a disjoint union of closed sets
+splitting. Excision and flat excision (SchemeAndStackFoundations §2.7) identify `H¹_v(B, E)` with the local
+cohomology at the maximal ideal of the free `O_(B,v)`-module `E_v`, which is `E(K)/E(O_(B,v))`. The
+nonempty affine opens are cofinal among the dense opens, `B` being irreducible, and the filtered
+colimit over them is exact: it gives `H⁰(B, E)` and `H¹(B, E)` as the kernel and the cokernel of
+`E(K) → ⊕_v E(K)/E(O_(B,v))`. Each summand is `E(K_v)/E(Ô_v)`, since `K` is dense in `K_v` and
+`E(O_(B,v)) = E(K) ∩ E(Ô_v)`, so the sum is `E(𝔸_K)/E(𝒪_𝔸)`. Both groups are finite-dimensional over `𝔽_q`
+(SchemeAndStackFoundations §2.6). So `E(𝒪_𝔸)/H⁰(B, E)` is an open subgroup of index `#H¹(B, E)` in
+`E(𝔸_K)/E(K)`, and the measure of `E(𝔸_K)/E(K)` is that of `E(𝒪_𝔸)` times
+`#H¹/#H⁰ = q^(−χ(B, E))`; for `E = Lie 𝒜` this is the factor `q^(−χ(B, Lie 𝒜))` in the measure of
+`Lie(𝒜)(𝔸_K)/Lie(𝒜)(K)`. At each place `v`, `𝒜(𝒪_v) → 𝒜(κ(v))` is onto with kernel of measure
+`q_v^(−g)` times that of `Lie(𝒜)(𝒪_v)`, and that measure is `1` at every `v ∈ U`, where `ω` generates
+`det ω_𝒜`, so the product over `v ∉ U` of the measures of the `Lie(𝒜)(𝒪_v)` is that of `Lie(𝒜)(𝒪_𝔸)` (GS20, Proposition
 4.2); `#𝒜(κ(v)) = c_v · #𝒜⁰(κ(v))` by Lang's theorem for the identity component
 (ReductiveGroupsPartII §RG2.3.7; NeronModelsAndSemistableAbelianVarieties §2.2); and
 `#𝒜⁰(κ(v)) = q_v^g · P_v(q_v^(−1))`, because the inertia invariants of the Tate module of `A` are the
@@ -1024,9 +1044,16 @@ equal to `q_v` to the power of its dimension and an abelian-variety factor (GS20
 Haar measures are Mathlib's `MeasureTheory.Measure.addHaarMeasure`.
 
 *Needs:* §§4.2–4.5; NeronModelsAndSemistableAbelianVarieties §§1.11, 2.2 and 2.3; ReductiveGroupsPartII
-§RG2.3.7; SchemeAndStackFoundations §§2.6 and 3.3; Mathlib `MeasureTheory.Measure.addHaarMeasure`.
+§RG2.3.7; SchemeAndStackFoundations §§2.6 and 2.7; Mathlib `MeasureTheory.Measure.addHaarMeasure`.
 
 **Checks.**
+
+- The adelic description on `B = ℙ¹`, with the Haar measure giving `𝒪_𝔸` measure `1`. For `E = O` the
+  kernel of `K → 𝔸_K/𝒪_𝔸` is `𝔽_q` and the cokernel is `0` (`χ = 1`), so `𝔸_K/K` has measure `q^(−1)`.
+  For `E = O(−2·∞)`, `E(𝒪_𝔸)` is the lattice of the adeles integral everywhere and divisible by the
+  square of a uniformizer at `∞`, of measure `q^(−2)`; the kernel is `0` and the cokernel is
+  `H¹(ℙ¹, O(−2)) = 𝔽_q` (`χ = −1`), so the same group `𝔸_K/K` gets `q · q^(−2) = q^(−1)` again. With
+  `q^χ` in place of `q^(−χ)` the two lattices would give `q` and `q^(−3)`.
 
 - For `A = E₀ ⊗ 𝔽_q(t)` and `U = B = ℙ¹`, every place is good, so `vol` is `1` divided by the measure of
   `Lie(𝒜)(𝔸_K)/Lie(𝒜)(K)`; with `ω` the invariant differential of `E₀`, which generates `ω_𝒜` everywhere,
@@ -1059,11 +1086,11 @@ Constant elliptic curves over `𝔽_q(t)`; Jacobians of curves with a rational p
 ### Dependencies
 
 §5.1 uses §4.2, AdicCoefficientsAndComparisonsPartII §0.11, JacobianChallenge §D.8 and
-SchemeAndStackFoundations §§2.1 and 2.22. §5.2 uses §§1.2, 2.2, 4.2, 4.4 and 5.1, JacobianChallenge §§E.3
-and E.8 (abelian varieties in Jacobians of curves) and
+SchemeAndStackFoundations §§2.1, 2.2, 2.22 and 4.13. §5.2 uses §§1.2, 2.2, 4.2, 4.4 and 5.1,
+JacobianChallenge §§E.3 and E.8 (abelian varieties in Jacobians of curves) and
 AbelianSchemesAndArithmeticModuli §§A6.3 and A6.5. §5.3 uses §§4.2–4.5,
 NeronModelsAndSemistableAbelianVarieties §§1.11, 2.2 and 2.3, ReductiveGroupsPartII §RG2.3.7,
-SchemeAndStackFoundations §§2.6 and 3.3 and Mathlib's Haar measures. §5.4 uses §§5.2–5.3.
+SchemeAndStackFoundations §§2.6 and 2.7 and Mathlib's Haar measures. §5.4 uses §§5.2–5.3.
 
 ## Layer 6: The planar input
 
@@ -1652,8 +1679,11 @@ for a Picard package `P` (§10.1):
   `formula(R, D, reg, M, V) = (#Ш(A/K; R)·reg)/(#A(K)_tors·#D(K)_tors)·q^χ·∏_v c_v(M)`, with `Nat.card`
   for the orders and `finprod` for the product.
 
-Prove the comparison with Layer 4: a base is good iff it is a base in the sense of the Conventions; every
-place satisfies the setup conditions, because the relative algebraic closure of `K` in an algebraically
+Prove the comparison with Layer 4: every base is good, a smooth connected scheme of dimension one over
+a field being integral and noetherian with every closed point of coheight one, the residue fields of its
+closed points being finite over the finite field `k`; the bases are the curves `B` of the Conventions,
+with `K` their function field; every place satisfies the setup conditions, because the relative
+algebraic closure of `K` in an algebraically
 closed field is algebraically closed, the integral closure of a complete discrete valuation ring in an
 algebraic extension of its fraction field is local, and the Frobenius of the residue field lifts to the
 decomposition group; completions are the `K_v`; `deg` is `log q` times the degree of divisors; `Dual`
@@ -1938,10 +1968,10 @@ It leaves to other roadmaps, by section:
 - gerbes and root stacks: AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and SchemeAndStackFoundations
   §1.21; limits of schemes, strict local rings, henselian lifting and Néron–Popescu desingularization,
   quasi-coherent cohomology, the comparison of fppf and étale cohomology, the Kummer sequences,
-  Hochschild–Serre, Riemann–Roch on curves, norms of line bundles, generic flatness, regular schemes and
+  Hochschild–Serre, cohomology with supports, norms of line bundles, generic flatness, regular schemes and
   Bertini's theorem, alterations, de Jong's alteration theorem, G-rings under henselization and
   completion, and the Chow blow-up formula: SchemeAndStackFoundations §§0.9, 0.12, 0.14, 0.15, 0.31, 2.6,
-  2.10, 2.11, 2.15, 3.3, 3.5, 4.12, 4.13, 4.16, 4.19 and 5.7, and the universe invariance of sheaf
+  2.7, 2.10, 2.11, 2.15, 3.5, 4.12, 4.13, 4.16, 4.19 and 5.7, and the universe invariance of sheaf
   cohomology, SchemeAndStackFoundations §2.26.
 
 Outside this roadmap: the proofs of the joint statements J6–J8, which occupy the manuscript's Parts I
@@ -1990,10 +2020,11 @@ theorems, and that of Layer 9 the planar input `(P′)_p` of §6.1, the one the 
   `TauCeti.Place.degree` (FieldTheory/FunctionField/Place/Basic.lean), `TauCeti.Place.Completion`
   (FieldTheory/FunctionField/Place/Completion/Basic.lean): global function fields, places, degrees
   and completions.
-- `TauCeti.CoordTensor`, `TauCeti.CoordTensor.restrictLE`, `TauCeti.asymptoticSpectrum`: tensors on a
-  finite party set, restriction and spectral points (Layer 6).
-- `TauCeti.subsingleton_brauerGroup_of_finite`: the Brauer group of a finite field is trivial (a Check of
-  §2.2).
+- `TauCeti.CoordTensor` and `TauCeti.CoordTensor.restrictLE` (LinearAlgebra/CoordTensor/Basic.lean),
+  `TauCeti.asymptoticSpectrum` (Algebra/Order/AsymptoticSpectrum/Spectrum.lean): tensors on a finite
+  party set, restriction and spectral points (Layer 6).
+- `TauCeti.subsingleton_brauerGroup_of_finite` (Algebra/BrauerGroup/Trivial.lean): the Brauer group of a
+  finite field is trivial (a Check of §2.2).
 - `AlgebraicGeometry.Scheme.IdealSheafData.blowup` and `blowupToBase`
   (AlgebraicGeometry/Blowup/IdealSheaf.lean): the blow-up of an ideal sheaf, `Proj` of its Rees algebra
   (§10.6).
@@ -2023,9 +2054,10 @@ quasi-separated scheme factors as an open immersion followed by a proper morphis
 
 §0.9 (limits of schemes and spreading out), §0.12 (étale neighbourhoods and strict local rings), §0.14
 (henselian pairs and lifting along smooth algebras), §0.15 (Néron–Popescu desingularization), §1.21 (root
-stacks), §2.1 (pullback on sites), §2.6 (quasi-coherent cohomology), §2.10 (fppf and étale cohomology of
-smooth groups), §2.11 (the Kummer sequences, fppf included), §2.15 (Hochschild–Serre), §2.22 (the
-cohomological Brauer group), §3.3 (Riemann–Roch for vector bundles on curves), §3.4 (Picard groups and
+stacks), §2.1 (pullback on sites), §2.2 (the Leray spectral sequence; used in §5.1), §2.6 (quasi-coherent
+cohomology), §2.7 (cohomology with supports: the localization sequence, excision and flat excision; used
+in §5.3), §2.10 (fppf and étale cohomology of smooth groups), §2.11 (the Kummer sequences, fppf
+included), §2.15 (Hochschild–Serre), §2.22 (the cohomological Brauer group), §3.4 (Picard groups and
 divisor classes), §3.5 (norms of line bundles along finite locally free morphisms, with `sectionNorm`),
 §4.12 (generic flatness over an integral base), §4.13 (regular schemes, the regular locus of a scheme
 locally of finite type over a perfect field is its smooth locus, resolution of curves and Bertini's

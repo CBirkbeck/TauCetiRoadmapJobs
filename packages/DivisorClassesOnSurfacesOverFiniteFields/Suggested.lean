@@ -63,7 +63,7 @@ None of them is statable at the pins, so this file states no theorem:
 * The joint statements J7 and J8 (README §§8.4 and 8.5) need `μ_n`-gerbes over a scheme with twisted
   vector bundles of a given charge, their pointed restrictions, root stacks along a normal crossings
   divisor and the source bundles built from them; the pins have gerbes on a site
-  (`TauCeti.CategoryTheory` descent) but not twisted vector bundles with charges on a gerbe over a
+  (`CategoryTheory.Pseudofunctor.IsGerbe`) but not twisted vector bundles with charges on a gerbe over a
   scheme, nor root stacks. The planar input `(P′)_p` of README §6.1 is statable through
   `TauCeti.CoordTensor` and `TauCeti.asymptoticSpectrum`, but it is a named input, not a headline,
   and the conclusion SurfaceTate(p) of README §9.1 is not statable.
