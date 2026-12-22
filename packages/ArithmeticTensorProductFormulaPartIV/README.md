@@ -10,7 +10,7 @@ Headline theorems:
 - At every scale one taggable worker w realises every task t exactly: some plan p has t(x) = p(w, x) for every exterior x.
 - For every market there is N > 0 such that for every finite set of demand wires and all L, H > 0 some B > 0 gives every request, at all widths w ≥ N·mass and b ≥ B·mass, a sound form: its tickets sum exactly to the indicator that the pins agree, carry a balance certificate of mass N·mass, and are charged at most any quote plus ε·mass + N·(lo + hi) + B.
 
-ArithmeticTensorProductFormula supplies layouts, exact prices and views; ArithmeticTensorProductFormulaPartIII flats; ArithmeticTensorPricesPartII dual-test prices and their laws; ArithmeticTensorPrices P-closeness of complex numbers with its calculus of sums, shifts and products; BooleanCircuitsAndBitArithmetic circuits, codes, networks, stable sorting and lookup; RegretMinimizationAndEquilibria Hedge, with multiplicative weights against best responses and balanced splits. ArithmeticTensorProductFormulaPartVII builds the press on the objects at a scale and proves the feedback class from the stamp and deployment classes stated here and the strategy class of ArithmeticTensorProductFormulaPartVI.
+ArithmeticTensorProductFormula supplies layouts, exact prices and views; ArithmeticTensorProductFormulaPartIII flats; ArithmeticTensorPricesPartII dual-test prices and their laws; ArithmeticTensorPrices P-closeness of complex numbers with its calculus of sums, shifts and products; BooleanCircuitsAndBitArithmetic circuits, codes, networks, stable sorting and lookup. RegretMinimizationAndEquilibria states, beside Hedge, multiplicative weights against best responses and balanced splits, with which the split of Layer 9 is compared. ArithmeticTensorProductFormulaPartVII builds the press on the objects at a scale and proves the feedback class from the stamp and deployment classes stated here and the strategy class of ArithmeticTensorProductFormulaPartVI.
 
 Below, Layers 1–2 hold scales and the two errors, Layers 3–4 circuits, sorting and lookup, Layer 5 paid functions, Layers 6–7 the objects at a scale with Feedback, Speed and Trip, Layer 8 the four classes of the induction, Layer 9 exact deployment and Layer 10 the stamp class.
 
@@ -20,7 +20,7 @@ Below, Layers 1–2 hold scales and the two errors, Layers 3–4 circuits, sorti
   - OAI26lib is the collection's Lean library, read as text at commit 25d68c0; locators are files under lean/OAI/NumberTheory followed by declaration names in plain type. ATG is the manuscript *Arithmetic tensor geometry*, cited by printed number and page; it is compared, and no route rests on it.
   - *T1*: the route written in the section is complete from Mathlib, Tau Ceti, the cited roadmap sections and earlier sections.
   - *T2*: the statement is exact and the route is the library's, its main steps named in order with what each takes; the detailed proof beneath them is the library's, at the files named.
-  - *Stated; proved in a later part*: the statement is this roadmap's and is stated here in full, so that the parts between can cite it; its proof is given in the part of the family named, which comes after this roadmap in the build order. No section of this roadmap uses such a statement. This applies to 5.2 and to the four classes of 8.1.
+  - *Stated; proved in a later part*: the statement is this roadmap's and is stated here in full, so that the parts between can cite it; its proof is given in the part of the family named, which comes after this roadmap in the build order. No section of this roadmap uses such a statement. This applies to 5.2 and to the four classes of 8.1. 5.2 and 8.1 cite ArithmeticTensorProductFormulaPartV, ArithmeticTensorProductFormulaPartVIII and ArithmeticTensorProductFormulaPartIX in the numbering of the target statements that specify those parts, §n(x) being clause (x) of their section n.
   - A statement with a declaration and a closed term in OAI26lib is said to be proved in the collection's Lean development. No statement here rests on that development being free of sorry or of extra axioms: each is this roadmap's target, with the library's route as a guide.
 - **Numbers.** Divisions of natural numbers are floors and differences of natural numbers are truncated at 0, as in the library: E/r^100 is ⌊E/r^100⌋. ⌈log₂ m⌉ is Mathlib `Nat.clog` 2 m, which is 0 for m ≤ 1. |X| is the number of elements of a finite set X, [P] is 1 if P holds and 0 otherwise, and ℤ(m) = {z ∈ ℤ : |z| ≤ m}.
 - **Words.** {0,1}^n is the set of words of n bits; a numeral is read least significant bit first, as in BooleanCircuitsAndBitArithmetic (Conventions).
@@ -28,7 +28,7 @@ Below, Layers 1–2 hold scales and the two errors, Layers 3–4 circuits, sorti
 - **Views and prices.** Views of a set X on a set of points are those of ArithmeticTensorProductFormula §3.1: an equivalence relation ~_a on X for each point a, the full relation off a finite support. A function on X is *seen at* a under V when it is constant on the classes of ~_a. A view W *sees at least what* V sees when x ~_a y under W implies x ~_a y under V at every point a. Layouts and exact prices are those of ArithmeticTensorProductFormula §§2.2 and 2.3; exact prices are in nats. Dual-test prices are those of ArithmeticTensorPricesPartII §8.4, in bits, with value 0 at the zero object and wire pseudometric d_p(a, b) = p(E_ab(2)).
 - **Types** live in the lowest universe, as in the library; the statements of the companion Lean file allow types in any universe.
 - **Clause labels.** The definitions of a layer are lettered (a), (b), … through the layer, in the sections that state them; the numbered clauses (i), (ii), … run through their section, or through the layer in Layers 4 and 5. The later parts of the family cite a statement by its section and label, as 2.2(iii) or 4.2(iv). In Layer 3 the cost rules are numbered (1)–(11).
-- **Two general sections of other roadmaps.** The calculus of P-closeness of complex numbers, ArithmeticTensorPrices §3.6, is what the route of 2.1 uses: 2.1(ii)–(vi) are its rational case. Multiplicative weights against best responses with balanced splits, RegretMinimizationAndEquilibria §2.3, is what 9.2 is compared with: its part (b) is the rule of 9.2 without the rounding and the cap, and 9.2 carries its own potential argument; its part (a) is applied by ArithmeticTensorProductFormulaPartVI to its short deck of mixers.
+- **Two general sections of other roadmaps.** The calculus of P-closeness of complex numbers, ArithmeticTensorPrices §3.6, is what the route of 2.1 uses: 2.1(ii)–(vi) are its rational case. Multiplicative weights against best responses with balanced splits, RegretMinimizationAndEquilibria §2.3, is what 9.2 is compared with: its part (b) is the rule of 9.2 without the rounding and the cap, and 9.2 carries its own potential argument; its part (a′), few rows of small mean, is applied by ArithmeticTensorProductFormulaPartVI to its short deck of mixers.
 - **Formal statements.** The companion Lean file states the headline theorems that are statable at the pinned Mathlib and Tau Ceti, in the namespace of this roadmap: z-closeness of rationals is `Close`, a balance certificate `HasBalance`, and the cut `HasBalance.cut` (2.2(i)); the layers of the mirror network are `layerStep`, the merge and the network as lists of layers `mergeLayers` and `mirrorLayers`, a run of layers `runLayers`, and the statement of 4.1(i) on records compared through a key is `runLayers_mirrorLayers_sorts`. Positions are `Fin (2 ^ h)`, the partner i ⊕ m of a position is `partner`, and a mask m ≥ 2^h, which no layer of the network has, pairs nothing there.
 
 ## Layer 1: scales and largeness
@@ -78,7 +78,7 @@ Locators: OAI26lib HeckeWeil/Flats/Scale.lean (Scale.Large, Scale.Large.mono, Sc
 **Checks.**
 
 - *Dimension 0.* No scale has dimension 0, so Large_0(Q) holds for every Q, false ones included; (ii) needs k ≥ 1.
-- *The order of the eventualities matters.* Q(c) = [R0 ≥ M²] satisfies Large_k(Q): for each M every R0 ≥ M² works. But no single bound B on R0 works for all M: for M > max(B, g), the scale with R0 = g·M has R0 ≥ B and R0 < M². So Large_k is weaker than "every scale whose free values exceed fixed bounds has Q".
+- *The order of the eventualities matters.* Q(c) = [R0 ≥ M²] satisfies Large_k(Q): for each M every R0 ≥ M² works. But no single bound B on R0 works for all M: for M > max(B, g, k), the scale with R0 = g·M has R0 ≥ B and R0 < M². So Large_k is weaker than "every scale whose free values exceed fixed bounds has Q".
 
 ### Examples
 
@@ -135,7 +135,7 @@ Locators: OAI26lib HeckeWeil/Flats/Near.lean (Near, Coeff, abs_sum_bits, Coeff.m
 
 Route. (i) The low clause with t(l) = [l > b] and c = −(z + m) is admissible, as L·l ≥ L·(b + 1) ≥ z + m for l > b, so the terms with lo > b sum to at most 2^(−z) in absolute value. The high clause with t(l, u) = [l ≤ b < u] and c = z + L·m is admissible, as H·u ≥ z + L·m for u > b, so the terms with lo ≤ b < hi sum to a multiple of 2^z; conclude by 2.1(i). (iii) For fixed l the test b ↦ t(l + b) is admissible for g at c + L·l, so t′(l) = Σ_j g(j)·t(l + lo′(j)) has |t′(l)| ≤ 2^(c + n + L·l) and is a test for f at c + n. In the high clause, t′(l, u) = Σ_j g(j)·t(l + lo′(j), u + hi′(j)) is a test for f at c − L·n. Finite products follow by induction on the family. (v) 2.1(vii) for the low clause; multiples of 2^(c − L·m) are multiples of 2^(c − L·n) and add. (ii), (iv) and (vi) follow from the definitions. (vii) Σ_i f(i)·t(lo(i)) = Σ_l F_l·t(l) and Σ_i f(i)·t(lo(i), hi(i)) = Σ_(l,u) F_(l,u)·t(l, u). The low clause at c = 0 and t(l) = ±2^(L·l), with the sign of F_l, gives the first bound; the high clause at c = 0 with the test equal to 2^(−H·u) at one pair (l, u) and 0 elsewhere gives the second; the converse is the triangle inequality and the addition of multiples.
 
-Remark (tables with two exponents). The tables of ArithmeticTensorPrices §6.1 carry the same two-error bookkeeping in another packaging. By (vii), a certificate of (f; lo, hi) at (L, H, m) gives a table over ℂ with rows the values l of lo, columns the values u of hi, entries F_(l,u), row exponents L·l − m and column exponents H·u − L·m, whose total is Σ_i f(i). Conversely, a table of rationals with these exponents and rows R gives a certificate at mass m + ⌈log₂|R|⌉: a table bounds each row sum on its own, a certificate their sum weighted by 2^(L·l). The cut (i) asks no bound on the number of rows, where trimming (ArithmeticTensorPrices §6.2) asks |R| ≤ 2^b. The packaging by tests with counters, and the cut, are the library's.
+Remark (tables with two exponents). The tables of ArithmeticTensorPrices §6.1 carry the same two-error bookkeeping in another packaging. By (vii), for nonempty I, a certificate of (f; lo, hi) at (L, H, m) gives a table over ℂ with rows the values l of lo, columns the values u of hi, entries F_(l,u), row exponents L·l − m and column exponents H·u − L·m, whose total is Σ_i f(i). Conversely, a table of rationals with these exponents and rows R gives a certificate at mass m + ⌈log₂|R|⌉: a table bounds each row sum on its own, a certificate their sum weighted by 2^(L·l). The cut (i) asks no bound on the number of rows, where trimming (ArithmeticTensorPrices §6.2) asks |R| ≤ 2^b. The packaging by tests with counters, and the cut, are the library's.
 
 The manuscript compares tensor powers with two errors at a rate (ATG Definition 5.1, p. 12: X^⊗n = P_n + G_n + L_n with G_n ∈ 2^(cn)·ℤ and |L_n| ≤ 2^(−cn)), calls a term a high or a low error at a level (ATG Section 9.2, p. 37) and discards low and high corrections by two cutoffs (ATG Lemma 9.2, p. 37, and Corollary 5.11, p. 17); the library has one z for both errors on single rationals, and the two cutoffs become the counters of a certificate and its cut.
 
@@ -240,7 +240,7 @@ Route. (1)–(4) are laws of derivations (BooleanCircuitsAndBitArithmetic §1.5)
 - (7) The digits of the values beyond the n-th are constant 0, hence free; BooleanCircuitsAndBitArithmetic §§5.1, 5.3 and 5.2 give x + y, [x < y] and (x − y mod 2^n, [x < y]) with at most 5n − 3, 4n − 3 and 5n − 3 gates for n ≥ 1, and n conjunctions with the negated borrow truncate the difference; for n = 0 every value is 0.
 - (8) BooleanCircuitsAndBitArithmetic §6.1 with a = span(x) and b = span(y): at most a·b + (b − 1)(5a − 3) ≤ 6·a·b gates; if a or b is 0 the product is 0.
 - (10) The code is the numeral u = z + m on w = ⌈log₂(2m + 1)⌉ bits, and the positive and negative parts of z are the truncated differences u − m and m − u, at most 2·(6w − 3) gates by (7) with a constant operand; w ≤ ⌈log₂ m⌉ + 2 for m ≥ 1, and m = 0 needs no gate.
-- (11) By induction on the type, the validity bit and the all-zero bit together have at most 4·width α − 2 gates when width α ≥ 1, and are constants when width α = 0: for numerals and the offset code on w ≥ 1 bits, the test of BooleanCircuitsAndBitArithmetic §7.2 (at most w gates) and the negated disjunction of the w bits (at most w gates); for products and families, one conjunction for each bit; for an option with flag f, the bits (f ∧ valid) ∨ (¬f ∧ zero) and ¬f ∧ zero, three gates more for one pin more (BooleanCircuitsAndBitArithmetic §7.3). Two conjunctions with p and p′ then give at most 4·width α ≤ 1024·width α.
+- (11) By induction on the type, the validity bit and the all-zero bit together have at most 4·width α − 2 gates when width α ≥ 1, and are constants when width α = 0: for numerals and the offset code on w ≥ 1 bits, the test of BooleanCircuitsAndBitArithmetic §7.2 (at most w gates) and the negated disjunction of the w bits (at most w gates); for products and families, one conjunction for each bit and each factor of positive width after the first, the constant bits of a factor of width 0 entering free (rule (3)); for an option with flag f of a payload of width at least 1, the bits (f ∧ valid) ∨ (¬f ∧ zero) and ¬f ∧ zero, three gates more for one pin more (BooleanCircuitsAndBitArithmetic §7.3); for an option of a payload of width 0, whose two bits are constants, the validity bit 1 (or ¬f when the payload type is empty) and the all-zero bit ¬f, one gate for its one pin. Two conjunctions with p and p′ then give at most 4·width α ≤ 1024·width α, and none when the two bits are constants.
 - (9) BooleanCircuitsAndBitArithmetic §6.2 gives it when span(y) ≤ span(x), with at most 8a² + 5a − 1 gates for a = span(x) ≥ 1; in general the route is the library's: one loop over the binary digits of x, each turn a comparison and a conditional subtraction.
 
 The library's steps: a binary function is one step of a derivation; addition and subtraction by recursion on the number of digits, the carry or borrow of the lowest digits being a majority of three bits, within 16 gates per digit, and comparison the last borrow; multiplication and quotient with remainder by one loop over the binary digits of x, each turn a conditional addition for the product and a comparison with a conditional subtraction for the quotient; the product of signs by induction on the family from the truth table of one product; validity by the class of ready encodings, closed under products, finite families and options. BooleanCircuitsAndBitArithmetic §§1.3–1.4, 2.1, 5.1–5.3, 6.1–6.2 and 7.1–7.3 have these constructions on fixed-width words with exact counts; the constants (1)–(11) are the library's, the ones the family cites.
@@ -344,7 +344,7 @@ Fix k ∈ ℕ; points are those of ℝ^k, and views are views on the points of �
 
 Route. (i) A constant is seen at every point (here); c·f by (mul) with the constant; a view that sees more by (pull) with s the identity; products by induction on the family, with (mul) and the empty product a constant.
 
-The rules are the library's; the tree bounds prices from above by restrictions and moved legs (ArithmeticTensorPricesPartII §8.4(a)), not by this calculus.
+The rules are the library's; ArithmeticTensorPricesPartII §8.4(a) bounds prices from above by restrictions and moved legs, not by this calculus.
 
 *Needs:* ArithmeticTensorProductFormula §3.1; Mathlib `EuclideanSpace`, `Nat.clog`.
 
@@ -355,7 +355,7 @@ Locators: OAI26lib HeckeWeil/Flats/Paid.lean (Point, joint, Paid, Paid.const, Pa
 **Checks.**
 
 - *Negative costs.* Only the zero function is paid at a negative cost, by induction on the rules: (here) costs 0, the costs added by (wires) and (mix) are at least 0, and (place) multiplies by r > 0.
-- *A wire.* The wire (y, y′) ↦ [y = y′] on Y × Y, with y seen at p and y′ at q, is paid at ‖p − q‖·⌈log₂|Y|⌉: [y = z]·[z = y′] is paid at 0 under the view adding z at p and q (here, twice, and mul), and (wires) sums out z. It is seen at no single point when p ≠ q, so (here) alone does not pay it.
+- *A wire.* The wire (y, y′) ↦ [y = y′] on Y × Y, with y seen at p and y′ at q, is paid at ‖p − q‖·⌈log₂|Y|⌉: [y = z]·[z = y′] is paid at 0 under the view adding z at p and q (here, twice, and mul), and (wires) sums out z. When p ≠ q and |Y| ≥ 2 it is seen at no single point, so (here) alone does not pay it; for |Y| = 1 it is the constant 1, paid at 0.
 
 ### 5.2 Soundness of payments against exact prices
 
@@ -456,7 +456,7 @@ Locators: OAI26lib HeckeWeil/Flats/FeedbackSpec.lean (Lane, Slice, Unlane, card_
 
 The manuscript's compression lemma (ATG Lemma 10.1, p. 39) is the counterpart of Feedback; the comparison is made where its class is proved (8.1, (F)).
 
-*Needs:* §§2.1, 6.1, 6.2 and 6.3.
+*Needs:* §§2.1, 6.1, 6.2 and 6.3; BooleanCircuitsAndBitArithmetic §5.3.
 
 Locators: OAI26lib HeckeWeil/Flats/FeedbackSpec.lean (Feedback).
 
@@ -472,7 +472,7 @@ Integer values of workers and the scratch address (6.1); the empty plan and expo
 
 ### Dependencies
 
-6.1 needs 1.1, 3.1 and 3.2. 6.2 needs 3.1 and 6.1. 6.3 needs 1.1, 3.1 and 6.1. 6.4 needs 2.1, 6.1, 6.2 and 6.3.
+6.1 needs 1.1, 3.1 and 3.2. 6.2 needs 3.1 and 6.1. 6.3 needs 1.1, 3.1 and 6.1. 6.4 needs 2.1, 6.1, 6.2 and 6.3, and its Check needs BooleanCircuitsAndBitArithmetic §5.3.
 
 ## Layer 7: fast functions, acceleration and trips
 
@@ -538,7 +538,7 @@ Locators: OAI26lib HeckeWeil/Flats/TripSpec.lean (fullPrice, speedSave, Speed).
 
 The manuscript's lower bound for opposite terminals (ATG Sections 6–8, pp. 18–33) is the counterpart of the failure of Trip; the comparison is made where it is proved (8.1, (B)).
 
-*Needs:* §§2.1, 5.1 and 7.2.
+*Needs:* §§1.1, 2.1, 5.1 and 7.2.
 
 Locators: OAI26lib HeckeWeil/Flats/TripSpec.lean (tripSave, Trip).
 
@@ -554,7 +554,7 @@ The two tips of dimension 1 (7.1); the return rail of dimension 1 (7.2); a const
 
 ### Dependencies
 
-7.1 needs 1.1, 3.1, 3.2 and 6.1. 7.2 needs 5.1 and 7.1. 7.3 needs 2.1, 5.1, 6.1, 7.1 and 7.2. 7.4 needs 2.1, 5.1 and 7.2.
+7.1 needs 1.1, 3.1, 3.2 and 6.1. 7.2 needs 5.1 and 7.1. 7.3 needs 2.1, 5.1, 6.1, 7.1 and 7.2. 7.4 needs 2.1, 5.1 and 7.2, and its Check needs 1.1.
 
 ## Layer 8: the four classes of the induction
 
@@ -624,7 +624,7 @@ Route. The two choices raise the total of all weights by at most 4 per σ togeth
 
 The rule is the sequential colouring of RegretMinimizationAndEquilibria §2.3(b) at ε = 1/h, on the sets {j : κ(σ, j) = a}, with the increment ⌊w/h⌋ rounded down, 1 added at every visit, and the weights capped. The rounding and the cap change the potential, so the bound is not an instance of RegretMinimizationAndEquilibria §2.3(b): the route above carries its potential argument through for the rounded and capped weights, with its own constants.
 
-*Needs:* RegretMinimizationAndEquilibria Layer 2; Mathlib `Real.log`.
+*Needs:* Mathlib `Real.log`.
 
 Locators: OAI26lib HeckeWeil/Flats/Deploy/Ballot.lean.
 
@@ -669,7 +669,7 @@ Route (T2, the library's steps).
 
 The manuscript checks the runs of a signed random-access machine, which may interpret a program held in its memory, by sorting its memory accesses with a sorting network of Batcher (ATG Section 9, p. 36), and divides the computation into bounded tasks (ATG Section 10.6, p. 47); the library has one worker with two permutation calls, jobs as branching programs from a dictionary, reads checked by one call, a split by multiplicative weights, and exact equality.
 
-*Needs:* §§1.1, 3.2, 3.3, 4.2, 6.1, 6.2, 9.1, 9.2 and 9.3; BooleanCircuitsAndBitArithmetic §10.4.
+*Needs:* §§1.1, 1.2, 3.2, 3.3, 4.2, 6.1, 6.2, 9.1, 9.2 and 9.3; BooleanCircuitsAndBitArithmetic §10.4.
 
 Locators: OAI26lib HeckeWeil/Flats/TaskSpec.lean (Deploy, DeployAPI); Deploy/Result.lean (Theater.schedule, Theater.schedule_eval, deploy, deployAPI): the statement is proved in the collection's Lean development, the instance deployAPI taking no class; Deploy/Worker.lean (the worker, its taggability and the presentation of script values), Deploy/LoadTag.lean (9.3), Deploy/Ballot.lean (9.2); Deploy/Blocks.lean and Script.lean (keypads and scripts, step 3), Divide.lean, Pack.lean and Layout.lean (the plan, step 5), Scan.lean and Code.lean.
 
@@ -686,7 +686,7 @@ Uses, arity and the quota (9.1); rounding and ties (9.2); a wrong claim and the 
 
 ### Dependencies
 
-9.1 needs 3.1, 6.1 and 6.2. 9.2 needs RegretMinimizationAndEquilibria §2.3. 9.3 needs 3.2 and 3.3, and BooleanCircuitsAndBitArithmetic §10.4. 9.4 needs 1.1, 3.2, 3.3, 4.2, 6.1, 6.2, 9.1, 9.2 and 9.3, and BooleanCircuitsAndBitArithmetic §10.4.
+9.1 needs 3.1, 6.1 and 6.2. 9.2 needs only the libraries. 9.3 needs 3.2 and 3.3, and BooleanCircuitsAndBitArithmetic §10.4. 9.4 needs 1.1, 1.2, 3.2, 3.3, 4.2, 6.1, 6.2, 9.1, 9.2 and 9.3, and BooleanCircuitsAndBitArithmetic §10.4.
 
 ## Layer 10: wire templates against dual-test prices
 
@@ -788,7 +788,7 @@ Markets and quotes (10.1); one load (10.2); the empty request (10.3); a diameter
 Each entry names a later part of the family and what it uses here.
 
 - ArithmeticTensorProductFormulaPartV: scales and largeness (Layer 1), closeness (2.1), paid functions (5.1) and the proof of the soundness statement 5.2, the rail view and Trip (7.2, 7.4), and the barrier class (8.1, (B)), which it proves.
-- ArithmeticTensorProductFormulaPartVII: scales and largeness (1.1, 1.2), closeness and balance certificates (2.1, 2.2), encodings and the cost rules (3.1, 3.3), batched lookup (4.2), the objects at a scale and Feedback (6.1–6.4), the feedback class (8.1, (F)), which its 11.1 proves, processors, jobs and exact deployment (9.1, 9.4), and keys, forms, offers and the stamp class (10.2, 10.3).
+- ArithmeticTensorProductFormulaPartVII: scales and largeness (1.1, 1.2), closeness and balance certificates (2.1, 2.2), encodings and the cost rules (3.1, 3.3), batched lookup (4.2), the objects at a scale and Feedback (6.1–6.4), the feedback class (8.1, (F)), which ArithmeticTensorProductFormulaPartVII §11.1 proves, processors, jobs and exact deployment (9.1, 9.4), and keys, forms, offers and the stamp class (10.2, 10.3).
 - ArithmeticTensorProductFormulaPartVIII: Layers 1–7 (among them 2.1(v)–(vii), 2.2(i), Layer 3, 4.2(ii), Layer 5, 6.1, 7.1 and 7.3), the speed class (8.1, (S)), which it proves, Layer 9 and 10.3.
 - ArithmeticTensorProductFormulaPartIX: 1.2(i)–(ii), 2.1, 5.2, 6.4, 7.3, 7.4, Layer 8, which its induction step assembles and whose diagonal class (D) it proves, Layer 9 and Layer 10.
 
@@ -818,7 +818,7 @@ Stated by other roadmaps, and cited above:
 
 The proofs of the soundness statement 5.2 and of the four classes of 8.1 are given in later parts of the family: 5.2 and the barrier class in ArithmeticTensorProductFormulaPartV, the feedback class in ArithmeticTensorProductFormulaPartVII, the speed class in ArithmeticTensorProductFormulaPartVIII and the diagonal class in ArithmeticTensorProductFormulaPartIX; the induction on the dimension is ArithmeticTensorProductFormulaPartIX's. Nothing here asserts a flat or one of the four classes.
 
-ArithmeticTensorProductFormulaPartVI comes before this roadmap in the build order and uses none of its sections. A market of ArithmeticTensorProductFormulaPartVI §3.1 (supplies with a direction, positive costs, connected along the directions of the supplies) is a market of 10.1 with no marked wire; conversely, a market of 10.1 with no marked wire, each wire taken as a supply in both directions, is one of ArithmeticTensorProductFormulaPartVI §3.1. The markets of 10.1 also allow marked wires, of cost 0, and undirected wires. ArithmeticTensorProductFormulaPartVI applies RegretMinimizationAndEquilibria §2.3(a) at ε = 1 to its short deck of mixers (its 2.5).
+ArithmeticTensorProductFormulaPartVI comes before this roadmap in the build order and uses none of its sections. A market of ArithmeticTensorProductFormulaPartVI §3.1 (supplies with a direction, positive costs, connected along the directions of the supplies) is a market of 10.1 with no marked wire; conversely, a market of 10.1 with no marked wire, each wire taken as a supply in both directions, is one of ArithmeticTensorProductFormulaPartVI §3.1. The markets of 10.1 also allow marked wires, of cost 0, and undirected wires. ArithmeticTensorProductFormulaPartVI applies RegretMinimizationAndEquilibria §2.3(a′) at ε = 1 to its short deck of mixers (ArithmeticTensorProductFormulaPartVI §2.5).
 
 NoPatchRuleByDiagonalizationPartIV (a bit language of derivations of width w and cost k over B_r, r = max(4, w), with presentations and emissions) and NoPatchRuleByDiagonalizationPartV (Batcher's bitonic network with alternating directions on the cube, its traces checked from the neighbours) restate another development of the collection; this roadmap uses neither, and its derivations over B₂ (3.1) and its mirror network (4.1) are the cases of BooleanCircuitsAndBitArithmetic that the family's library uses.
 
@@ -883,7 +883,7 @@ Nothing directly; comparator networks, `TauCeti.ComparatorNetwork`, enter throug
 ### From TauCetiRoadmap.RegretMinimizationAndEquilibria
 
 - §1.2: Hedge, the strategy p_t(a) proportional to exp(η·Σ_(s<t) u_s(a)) in its payoff convention.
-- §2.3, at the end of Layer 2: (a) for payoffs in [0, R] and 0 < ε ≤ 1, Hedge at η = ε/R against a sequence of rows keeps the total of every column at most (1 + ε) times the expected payoff plus (R/ε)·ln|J|, and if every mixed strategy of the columns has a row of expected payoff at most v > 0, some N rows, for every N ≥ max(1, R·ln|J|/(ε²·v)), have mean at most (1 + 2ε)·v in every column; (b) colouring 1, …, n in turn so as to minimise the potential Φ_j of a finite nonempty family 𝒮 at 0 < ε < 1 keeps Φ_n ≤ 2|𝒮| and gives each colour at most (1/2 + ε)·|S| + ln(2|𝒮|)/(2ε) elements of every S ∈ 𝒮. 9.2 is compared with (b).
+- §2.3, at the end of Layer 2: (a) for payoffs in [0, R] and 0 < ε ≤ 1, Hedge at η = ε/R against a sequence of rows keeps the total of every column at most (1 + ε) times the expected payoff plus (R/ε)·ln|J|; (a′) with the same payoffs and ε, if every mixed strategy of the columns has a row of expected payoff at most v > 0, then for every N ≥ max(1, R·ln|J|/(ε²·v)) some N rows have mean at most (1 + 2ε)·v in every column, the statement ArithmeticTensorProductFormulaPartVI applies at ε = 1; (b) colouring 1, …, n in turn so as to minimise the potential Φ_j of a finite nonempty family 𝒮 at 0 < ε < 1 keeps Φ_n ≤ 2|𝒮| and gives each colour at most (1/2 + ε)·|S| + ln(2|𝒮|)/(2ε) elements of every S ∈ 𝒮. 9.2 is compared with (b).
 
 ## References
 

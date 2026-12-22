@@ -8,7 +8,7 @@ Prove:
   strategy of 1.2 at `η = ε/R` against the payoffs `M (row s)` of the times `s < t`. Then for
   every `N` and every `j ∈ J`,
   `Σ_{t<N} M (row t) j ≤ (1 + ε) Σ_{t<N} q t ⬝ᵥ M (row t) + (R/ε) log |J|`.
-- (a′) *Short decks* (`exists_rows_mean_le`). With `J`, `R`, `ε` and `M` as in (a), let `v > 0`
+- (a′) *Few rows of small mean* (`exists_rows_mean_le`). With `J`, `R`, `ε` and `M` as in (a), let `v > 0`
   and suppose that every `q ∈ simplex J` has a row `i` with `q ⬝ᵥ M i ≤ v`. Then for every
   integer `N ≥ 1` with `N ≥ R log |J| / (ε² v)` there are rows `row 0, …, row (N − 1)` with
   `(1/N) Σ_{t<N} M (row t) j ≤ (1 + 2ε) v` for every `j ∈ J`. At `ε = 1` the mean is at most

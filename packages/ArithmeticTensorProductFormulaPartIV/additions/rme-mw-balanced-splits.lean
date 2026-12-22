@@ -11,9 +11,9 @@ theorem TauCetiRoadmap.RegretMinimizationAndEquilibria.hedge_sum_le_mul_add
         R / ε * Real.log (Fintype.card J) :=
   sorry
 
-/-- 2.3(a′): short decks. If every mixed strategy of the columns has a row of expected payoff at
-most `v > 0`, then for every `N ≥ 1` with `N ≥ R log |J| / (ε² v)` some `N` rows have mean payoff
-at most `(1 + 2ε) v` in every column. -/
+/-- 2.3(a′): few rows of small mean. If every mixed strategy of the columns has a row of
+expected payoff at most `v > 0`, then for every `N ≥ 1` with `N ≥ R log |J| / (ε² v)` some `N`
+rows have mean payoff at most `(1 + 2ε) v` in every column. -/
 theorem TauCetiRoadmap.RegretMinimizationAndEquilibria.exists_rows_mean_le
     {I J : Type*} [Fintype J] [Nonempty J] {R ε v : ℝ} (hR : 0 < R) (hε₀ : 0 < ε)
     (hε₁ : ε ≤ 1) (hv : 0 < v) (M : I → J → ℝ) (hM : ∀ i j, 0 ≤ M i j ∧ M i j ≤ R)

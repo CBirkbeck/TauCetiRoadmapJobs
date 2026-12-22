@@ -112,8 +112,10 @@ def runLayers {R : Type*} (r : R → R → Prop) [DecidableRel r] (h : ℕ) (ls 
 
 /-- README 4.1(i): for every map `κ` from records to a linear order, the mirror network on
 `2 ^ h` positions, comparing records through `κ`, rearranges the records by a permutation of the
-positions, and the values of `κ` on its output are nondecreasing. Locator: OAI26lib,
-HeckeWeil/Flats/Sort/Pass.lean (network, sorted). -/
+positions, and the values of `κ` on its output are nondecreasing. The monotonicity is the
+sorting theorem of the mirror form, BooleanCircuitsAndBitArithmetic 8.4, read through `κ`; the
+layers acting on records and the permutation of the records are this roadmap's. Locator:
+OAI26lib, HeckeWeil/Flats/Sort/Pass.lean (network, sorted). -/
 theorem runLayers_mirrorLayers_sorts {R β : Type*} [LinearOrder β] (κ : R → β) (h : ℕ)
     (x : Fin (2 ^ h) → R) :
     (∃ π : Equiv.Perm (Fin (2 ^ h)),
