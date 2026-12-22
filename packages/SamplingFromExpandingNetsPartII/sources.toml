@@ -1,0 +1,36 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SamplingFromExpandingNetsPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/SAM: Mask, Paint, Ink, Walls, Return, Bend, Fill, Overlap, Traverse, Twist, Axle, Augment, Ray, SeedRay, Dawn, Merge, Temper, Reverb, Score, Transfer, Hinge, BarrierStd, Barrier, Pivot, Rise, Phase, Cool, Keyboard, Strum, Chords, Tremolo, Cue, Scorecard, March, Start, Sampling (theorem sampling, Cue.cash, Can.run); the statement in Spec (Sampling), Rig (Menu, Menu.Solves), Port"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/SAM/Sampling.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/SAM/Sampling.lean"
+fetched_at = "2026-12-22T14:06:26Z"
+sha256 = "4efa83daa3cb78e196381a2eddff325a432cec0d6a6945a55a0fb025d46e941d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by SAM/Sampling.lean; the other SAM files named in the locator were read at the same commit. Consulted as text; cite by file and declaration name."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+locator_scheme = "theorem"
+locator = "§11.1 (p. 294); §11.1.1 with Definitions 11.3, 11.4 and the graph inequality (11.1) (p. 295); Theorem 11.6 (p. 296); Definitions 11.11 and 11.12 (p. 301); Definition 11.13 (p. 302); Definitions 11.14 and 11.15 (p. 305); Lemma 11.16 (p. 307); Definition 11.19 (p. 309); Definition 11.20 (p. 312); Definition 11.21 (p. 313)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T14:08:34Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint (M2) in the authors' repository openai/math at commit 25d68c0, paper.pdf; Apache-2.0; not refereed. Printed pages equal PDF positions (running heads of pp. 294-313 checked). A comparison only, never a route input."
+cited_for = ["Scope", "2", "5", "9", "12", "18", "19"]
