@@ -1,0 +1,210 @@
+# TARGET-ValuationsOfOrderedFields: triage report
+
+Verdict: **design**, name **ValuationsOfOrderedFields** (unused on main, in the open roadmap pull
+requests and among the board's packages). The filed text (54 kB, `filed.md`) was read whole.
+
+## 0. Consolidation with open targets and designs
+
+Every open item was compared by object. The full issue texts of the nearest items were read
+(board issues #41519, #41552, #41553, #41566–#41568, #41528).
+
+- **NonstandardExtensionsAndTransfer** (#41519, target). This is the nearest item: ultrapowers of
+  many-sorted structures, Łoś, internal sets, overspill, hyperfinite sums, countable saturation of
+  internal sets (§7), and finite and infinitesimal elements with the standard part (§10). Its scope
+  states the boundary explicitly. Convex valuation rings other than the finite elements, ordered
+  residue fields and the ring at a scale "are the subject of ValuationsOfOrderedFields". Its §10
+  cites this target's §2 for `*ℝ`, its §11(e)–(f) cite §§3(b), 3(d), and its §7(c) describes this
+  target's §10(b) as the polynomial case of its §7(a), proved here from the same diagonal choice.
+  So it is a consumer with a clean division and no shared theory to plan twice. **No merge.**
+- **HyperfiniteLengthCategoriesPartII** (#41553) and **GlobalAndLocalRegistersPartII** (#41567).
+  Both state the collection's own universe (scales, residue fields at a scale, tiny elements). Both
+  cite this target as their general supplier: #41553 cites §§3, 5, 6(a), 8, 9, 10 and #41567 cites
+  §§3(b), 5(a). They are consumers. No merge.
+- **ResolutionInPositiveCharacteristicPartIII** (design #41610) defines O(R) ⊇ o(R) in a fixed
+  ultrapower of ℝ, with linear splittings. Its triage (`packages/ResolutionInPositiveCharacteristicPartIII/target.md`)
+  calls this target a neighbour whose balls it will cite if this one lands earlier. Parts II, VI
+  and VII of that roadmap also list it as a neighbour only. No merge.
+- **MetricUltraproductsOfNormedRings** (open PR #7675, design on the board). It owns metric and
+  algebraic ultraproducts and the diagonal choice. It is a supplier (§5.1 is the input of filed
+  §10(b)), not an overlap.
+- No other open target or design treats ordered fields with valuations. The dictionaries,
+  PressureLaws, ArithmeticTensorProductFormula, ExtractionOfGaussianFlags, RestrictionSpaces and
+  the remaining items are on unrelated objects.
+
+## 1. Is it planned already?
+
+- `roadmaps grep` over main and all open PR heads (scratch `grep1.txt`, `grep2.txt`) used these
+  patterns: `convex (valuation )?(sub)?rings?`, `natural valuation`, `ArchimedeanClass`,
+  `stdPart|standard part`, `convex hull of ℚ`, `real closed residue`, `FiniteResidueField|FiniteElement`,
+  `convex valuation|valuation rings? (is|are) convex|convex (sub)?rings? of`,
+  `ordered field.{0,40}valuation|valuation.{0,40}ordered field`,
+  `real closed.{0,60}henselian|henselian.{0,60}real closed`, `maximal subfield`.
+  - "Convex ring" hits are IntegralGeometryOfConvexBodies and RandomClosedSetsAndBooleanModels,
+    where the phrase means polyconvex sets. They are unrelated.
+  - `ArchimedeanClass`/`stdPart` occur only in MetricUltraproductsOfNormedRings §3.6, in a Check
+    identifying its finite part for `Hyperreal`.
+  - "ordered field … valuation": no match anywhere.
+  - "henselian … real closed": GaloisCharacterizationOfPadicallyClosedFields §3.3 (main). Its route
+    uses "henselian valuation rings are convex for every ordering" inline (Fact 2.55 there). That is
+    one implication of target 8, used and not owned there, so it is a possible later citation.
+- Local greps of the READMEs on main covered: RealAlgebraicGeometryPartII, Completed/RealAlgebraicGeometry,
+  DefectOfValuedFields, SaturationAndQuantifierElimination, RealRootCountingAndIsolation,
+  UniformQuantifierEliminationForRealClosedFields, RealAnalyticGeometry, MeasurableCardinalsAndUltrapowers,
+  AxKochenErshov, LogicAndDefinabilityInNumberTheory (Parts I–II) and QuadraticFormInvariantsPartII.
+  None of them has convex valuation rings, ordered residue fields, the natural valuation, growth
+  classes or saturation of ordered fields.
+  - QuadraticFormInvariantsPartII §6.0 owns real closures of ordered fields. Its §6.1 owns the
+    existence of coefficient fields and their algebraic closedness, but not "maximal subfields are
+    coefficient fields".
+  - LocalFieldsRamificationPartII §5.1 owns composites and the convex kernel, but not the bijection
+    between overrings and convex subgroups.
+- Mathlib, at the pin (all names in the filed "Owned elsewhere" were found):
+  - `ArchimedeanClass.addValuation` (`Algebra/Order/Ring/Archimedean.lean:132`), the
+    `LinearOrderedAddCommGroupWithTop` instance (:308), `mk_ratCast` (:325) and
+    `mk_eq_zero_of_archimedean` (:144);
+  - `mk_antitoneOn` (`Algebra/Order/Archimedean/Class.lean:324`) and `archimedean_of_mk_eq_mk`
+    (:504, generated by `to_additive`);
+  - `FiniteElement`, defined as `(addValuation K).toValuation.valuationSubring`
+    (`Algebra/Order/Ring/StandardPart.lean:49`), `FiniteResidueField` with its order through
+    `ordConnected_preimage_mk'` (:130, :140), `ofArchimedean`, `ofArchimedean_injective`,
+    `ofArchimedean_stdPart`, and the `stdPart` lemmas `stdPart_map_real`, `mk_sub_pos_iff`,
+    `mk_sub_stdPart_pos`, `stdPart_add`, `stdPart_mul`, `stdPart_monotoneOn`, `stdPart_eq_sSup`,
+    `stdPart_eq_zero`, `stdPart_le_of_le` and `lt_of_stdPart_lt`;
+  - `FiniteArchimedeanClass.closedBall`/`ball` (`Algebra/Order/Module/Archimedean.lean:68, 74`);
+  - `IsRealClosed`, `of_linearOrderedField`, `nonneg_iff_isSquare` and `exists_eq_pow_of_nonneg`
+    (`FieldTheory/IsRealClosed/Basic.lean`). The header TODO there (line 30) lists "hyperreals
+    form a real closed field" as not done.
+  - `Filter.Germ` instances and `coe_pos` (`Order/Filter/FilterProduct.lean:65, 72, 92, 95`),
+    `Polynomial.binomExpansion`, `zorn_le_nonempty₀`, `Subfield.mem_iSup_of_directed` and
+    `ValuationSubring.primeSpectrumOrderEquiv`.
+  - Mathlib has no convex valuation ring other than the finite elements and no coarsening of the
+    natural valuation.
+- Tau Ceti, at the pin:
+  - It has `Polynomial.exists_root_Ioo` and `exists_root_Ioo_of_mul_neg`
+    (`FieldTheory/RealClosure/IVT.lean:87, 98`), `TauCeti.ConvexSubgroup` (multiplicative), and
+    the composite API with `ValuationSubring.convexKerMapOfLE`.
+  - It has nothing on ordered fields with valuations: a grep of `RingTheory/Valuation` and
+    `FieldTheory/RealClosure` for convex, archimedean, FiniteElement, stdPart and Germ finds only
+    the convex-subgroup and microbial files.
+
+Conclusion: no owner. Not a duplicate.
+
+## 2. New roadmap or Part II?
+
+The target continues no existing roadmap. RealRootCountingAndIsolation and
+Completed/RealAlgebraicGeometry treat real closed fields without valuations, and
+LocalFieldsRamificationPartII and AxKochenErshov treat valuations without orders. The target joins
+the two and cites both. Verdict `design`.
+
+## 3. Generality
+
+The filed sections are already general: every ordered field, or every real closed field, or (S).
+The filing also records which hypothesis each implication needs (§§7(d), 8(e)). Three statements
+have a more general form; each is recorded in `target.md` under "General statements beside the
+filed ones":
+
+- G1: maximal subfields of any henselian valuation ring of residue characteristic zero are the
+  coefficient fields (ADH Proposition 3.3.8, ADH line 6494). Its owner is QuadraticFormInvariantsPartII
+  §6.1, as a planned addition, which the filed Needs line of §8 already proposes.
+- G2: the bijection between overrings of any valuation ring and convex subgroups of its value
+  group. Its owner is LocalFieldsRamificationPartII §5.1, as a planned addition.
+- G3: real closedness of `Germ U K_0` holds along every ultrafilter. The filed route does not use
+  countable incompleteness. It is stated here at that generality.
+
+## 4. Checks of the filed mathematics
+
+I followed every route by hand and found no error.
+
+- **§3(b).** All six implications hold, including (iii) ⇒ (iv) via `n/a ∈ m` with `n/a ≥ 1`, and
+  (iv) ⇒ (v).
+- **§3(d).** The converse argument gives `π(0) ≤ π(1) ≤ π(a) = 0`.
+- **§4(a)–(b).** The units are those of value in Δ, the inverse map is `A ↦ v(A^×)`, and its
+  convexity follows from `mk_le_mk`.
+- **§5(a), (c).** `P_g` is minimal among convex rings containing `g`. `m_g` is the intersection of
+  the `o(s_g^(−n))`; the filed Check shows that open balls are needed.
+- **§7(b).** With `δ = 2|f(a)|/|u|`: `|cδ| < |u|/4` because `cδ ∈ m` and `u/4` is a unit; then
+  `f(a + eδ) > 0 > f(a − eδ)`; uniqueness follows because `f′(b)` is a unit.
+- **§7(a).** (ii) ⇒ (i) is ADH Lemma 3.5.14, through `X² + X + a`; (iii) ⇒ (i) and (i) ⇒ (iv) use
+  square roots and odd-degree roots, with integrality over `O`.
+- **§7 Checks.** The three counterexamples (`ℚ(s)`, `ℚ`, `ℝ(x)` at 0) are correct.
+- **§8(b).** Steps 1–5 follow ADH Lemma 3.3.9 and Proposition 3.3.8 (ADH lines 6494–6506), and
+  ADH Corollary 3.5.17 gives `A = conv(C)`.
+- **§8 Checks.** For `ℚ(s)` with `s ↦ √2 + t`, the only subfield of `O_fin` is `ℚ`: a subfield
+  embeds through `π` into `ℚ(√2)`, so it is algebraic, and `ℚ` is algebraically closed in `ℚ(s)`.
+  The non-uniqueness via `ℚ(r + t)` and the `ℚ((t))` example are right.
+- **§9(b).** The map to `ArchimedeanClass Γ` is order-reversing, with the finite elements going to
+  `⊤`, as filed.
+- **§10(c).** `t = s_g^(N+1)` satisfies the first N conditions, and a common solution separates the
+  classes. The Check with `(n^⌈log₂ n⌉)` between `(n)` and `(2^n)` is right.
+- **§10(b).** The route uses the diagonal choice (MetricUltraproductsOfNormedRings §5.1) and
+  `Filter.Germ.coe_pos`.
+
+## 5. Suppliers and their ids
+
+- RealRootCountingAndIsolation §1.1 (main; `isRealClosed_iff_forall_exists_isRoot_Ioo`) was checked.
+- SaturationAndQuantifierElimination §0.1 and §0.4 (main) were checked.
+- LocalFieldsRamificationPartII §5.1 (main) was checked, and it is unchanged at the head of #7662.
+- AxKochenErshov Layer 4, first bullet "Lifting the residue field" (main; there are no numbered
+  subsections) was checked, and it is unchanged at the head of #7234.
+- QuadraticFormInvariantsPartII §6.1 (main) was checked, and it is unchanged at the head of #7211.
+- MetricUltraproductsOfNormedRings (#7675; merge order line 512) was read at the PR head through
+  `roadmaps show`. The filer's numbering maps to the README ids as follows:
+  - "§3(d)" is §3.6;
+  - "§6" is Conventions, "Countably incomplete filters";
+  - "§6(b)" is §5.1;
+  - "§7" is §5.3.
+
+  `target.md` tells the design to cite the README ids.
+
+## 6. Sources
+
+- **ADH** (arXiv:1509.02588v7, open-repository, certified) was fetched by the sources service and
+  recorded in `sources.toml`. Printed page = file page − 18; the running heads were checked at
+  ADH lines 4556 (p. 83), 6458 (p. 117), 8034 (p. 147), 8083 (p. 148), 8130 (p. 149) and 8175
+  (p. 150). The statements are at:
+  - §2.4 "Convex valuations and archimedean classes": ADH line 4602;
+  - Proposition 3.3.8: line 6494;
+  - Lemma 3.3.9: line 6497;
+  - Proposition 3.5.7: line 8058;
+  - Lemma 3.5.10: line 8110;
+  - Lemma 3.5.11: line 8118;
+  - the Example of the standard valuation: line 8144;
+  - Lemma 3.5.14: line 8168;
+  - Theorem 3.5.16: line 8186;
+  - Corollary 3.5.17: line 8209.
+
+  Every page the filing gives agrees. The extraction drops the overline marking the maximal ideal
+  in Lemma 3.5.11 (lines 8120–8122), which is harmless for these locators. The Princeton edition
+  was not read, and the manifest says so.
+- **OAI26lib**: openai/math at 25d68c0 (the repository head today). These files were fetched
+  through the service (scratch manifests under `man/`):
+  - `RankCircuits/NSA/StdPart.lean`: `EmbedStd` at line 13;
+  - `NSA/Scale.lean`;
+  - `NSA/Coefficient.lean`: `IsModField` :26, `coefficient` :41, `newton` :132, `lift_induct` :144,
+    `coefficient_surj` :176;
+  - `NSA/Residue.lean`;
+  - `NSA/Between.lean`: `dense_aux` :17, `mid_gap` :54;
+  - `Trop/Defs.lean`;
+  - `Trop/Basic.lean`.
+
+  In these extractions a line number equals the file's line number, and the locators the filing
+  gives fall where it says. The key is the same as in ArithmeticTensorProductFormula's family.
+- No text is missing, so no `needs-references.toml` was written.
+
+## 7. Risks passed to the design
+
+These are listed in `target.md`:
+
+- the letter clause ids versus the worker's `### k.n` targets;
+- the MetricUltraproducts ids;
+- keeping the comparison with ResolutionInPositiveCharacteristicPartIII (and every consumer) out
+  of Needs lines, to avoid a cycle;
+- G1 and G2 as planned additions to roadmaps on main;
+- Lean statability of the ordered residue field (no sorried instance; state it as existence and
+  uniqueness or build it via `Order/Quotient`);
+- the additive natural value group versus the multiplicative `TauCeti.ConvexSubgroup`.
+
+## 8. Untrusted text
+
+Nothing in the filed text, the sibling issues, the READMEs or the fetched files asked for any
+action outside this job. Nothing is quoted as suspicious.
