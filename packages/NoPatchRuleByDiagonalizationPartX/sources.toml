@@ -1,0 +1,19 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "NoPatchRuleByDiagonalizationPartX"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal at commit 25d68c0: PhaseBProfile (filed sections 1-4), PhaseBSlabs (sections 4-5), PhaseBRows (section 6), PhaseBOutput (sections 7-9), SocketCharge (sections 6, 8), with Jobs, Soup, SoupFast, GrammarKnit, Flavor and Final for the notions and statements taken from earlier parts; the class and input terms in DiskRouting, SeparatorTree, DiskPanel, SeparatorConstruction, SeparatorNumeric, SeparatorMeso, HostSimulate, GrammarStep, PhaseA, PatchFinish, PatchSpec and PatchCrossing (sections 10-11); lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/NoPatch.lean and Exact.lean (section 10); lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/TensorHeight.lean, lean/OAI/NumberTheory/Transcendence/PadicLogarithms/Theorems.lean and lean/OAI/NumberTheory/HeckeWeil/T/Exact/Laws.lean (section 11); files and declarations as each section's Source line names them"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBOutput.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBOutput.lean"
+fetched_at = "2026-12-22T07:30:37Z"
+sha256 = "c1e367547b13eb9be257a50bf3c83f90e003ad440100a32e841a482a83829d2f"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+version_note = "Machine-written Lean 4 development in the publisher's own repository openai/math (Apache-2.0), unrefereed and not pinned; read as text, nothing built. Commit 25d68c0 merges the December 19, 2026 update the filing names; Parts I-VIII of this family record the same work under this key. Fetched file: Diagonal/PhaseBOutput.lean; the other files of the locator were read at the same commit. Cite by file and declaration; line numbers move with every commit."
