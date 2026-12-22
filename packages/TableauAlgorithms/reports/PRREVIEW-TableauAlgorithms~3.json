@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TableauAlgorithms~3",
+  "head": "2b09c677be20b9e9f6478616e3f2adb4cec4a614",
+  "pr": 6060,
+  "folder": "TableauAlgorithms",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since b831d87: the previous C01 is repaired (the credit in 2.2 now cites DifferentialPosets §4.3, read on main; chain counts recomputed for the empty shape, (2,1) and (2,2,1)); the Needs citations of 2.2 resolved again; pull request text and outside changes checked; automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 41 sorry warnings only.",
+  "text": "cc5b59e5400e9a63",
+  "supplier_gaps": "add"
+ }
+}
