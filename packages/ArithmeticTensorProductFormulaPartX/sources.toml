@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArithmeticTensorProductFormulaPartX"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (authors' repository openai/math); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Section 3.3 (p. 156); Definition 3.41, Example 3.42 and Theorem 3.43 (p. 156); Definition 3.44 (p. 157); Definition 3.45 (p. 158); Definitions 3.46-3.48 (p. 166); the proof of Theorem 3.43 (from p. 172)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-21T23:47:11Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, Apache-2.0. Same file (same sha256) as the key OAI26RHE of ArithmeticTensorProductFormula and PressureLawsAndTaggedPackets. The printed page number in each running head equals the page position (checked at pp. 156, 157). The filing cites build/main.tex by line (l.13164-14591); this manifest cites only the PDF's printed numbers. Compared only (filed section 13); no statement rests on it."
+cited_for = ["13"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits (Modular, ModGeo, MNP.lean, Ports.lean, Fan/Trim.lean, Scene.lean, Scene, PriceGeometry/Interface.lean and Assembly.lean, Sharp/Tripods.lean, Spectrum/Action.lean; located only: PF.lean, Sharp/Flowering.lean, Sharp/Flourish.lean); EllipticRank/Star (Base, Power, Hub, Grove, Scene, Growth, CV, Capacity, Screen, Twist, Clone, Spec, Main); HeckeWeil/Flats/Spec.lean and Proof.lean; located only: EllipticRank/Apex/Hospitality.lean, BSD/RADCOM/C02/TPM"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Star/Main.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Star/Main.lean"
+fetched_at = "2026-12-21T23:47:31Z"
+sha256 = "2329be65955d00858fb3876537d83ec7bf35e3bbf66c0134ef59e9f91d815b6a"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Commit 25d68c0, the commit of the key OAI26lib in the other parts of this family. The fetched file is EllipticRank/Star/Main.lean (growAxes, prices, star_done); Star/Spec.lean, Star/Growth/Step.lean, Star/Screen/Test.lean, RankCircuits/Modular/Comparison.lean, RankCircuits/Scene/Prices.lean and RankCircuits/MNP.lean were read at the same commit through the same service, and the filed file:line locators agree with that commit. Read as text, not built; cited by path and declaration name only. Apache-2.0."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "Final targets"]
+
+[[source]]
+id = "ATG"
+authors = "OpenAI"
+title = "Arithmetic tensor geometry"
+year = 2026
+venue = "OpenAI Math Release preprint, December 11, 2026 edition (authors' repository openai/math, folder preprints/Arithmetic-tensor-geometry-December-11-2026); machine-written, not refereed"
+locator_scheme = "theorem"
+locator = "Definition 5.1 and Lemma 5.2 (p. 12); Lemma 5.3 (p. 13); Theorem 5.8 (p. 16)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf"
+fetched_at = "2026-12-21T23:48:13Z"
+sha256 = "532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-21"
+version_note = "Same file (same sha256) as the key ATG of ArithmeticTensorPrices, ArithmeticTensorPricesPartII and ArithmeticTensorProductFormulaPartVI. Printed page numbers in the running heads equal the page positions (checked at pp. 12, 13, 16). Apache-2.0. Compared only: its modular comparison of dyadic tensors (Definition 5.1) and its Euclidean flats for modular comparison (Theorem 5.8) are the manuscript counterparts of filed sections 1-2 and 6; no statement rests on it."
+cited_for = ["1", "6"]
