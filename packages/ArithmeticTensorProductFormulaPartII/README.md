@@ -1,6 +1,6 @@
 # Roadmap: arithmetic tensor product formula, part II
 
-**Summary.** The programme this roadmap serves ends in three results, reached in the source collection's formal assemblies from named inputs, among them modular prices that later parts of its family state: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions); the rank of such a curve equals the order of its L-function at s = 1 (RankAndOrderOfVanishingForRationalEllipticCurves); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TorsorPointsAndPairingIncrementsForTateShafarevichClasses). This roadmap is the second of ten parts, after ArithmeticTensorProductFormula, on the tensor geometry that a machine-written manuscript on the Riemann hypothesis for elliptic curves over ℚ and its formal library use; the later parts of the family build their prices, flats and modular prices on it, and it proves none of the three results itself. It holds what needs neither a flat nor arithmetic:
+**Summary.** The programme this roadmap serves ends in three results, reached in the source collection's formal assemblies from named inputs, among them modular prices that later parts of its family are planned to state: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions); the rank of such a curve equals the order of its L-function at s = 1 (RankAndOrderOfVanishingForRationalEllipticCurves); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TorsorPointsAndPairingIncrementsForTateShafarevichClasses). This roadmap is the second of ten parts, after ArithmeticTensorProductFormula, on the tensor geometry that a machine-written manuscript on the Riemann hypothesis for elliptic curves over ℚ and its formal library use; the planned later parts of the family are to build their prices, flats and modular prices on it, and it proves none of the three results itself. It holds what needs neither a flat nor arithmetic:
 - a family of Gaussian scale mixtures ν_t and Λ on every finite-dimensional real inner product space;
 - prices on any set of sites at any width function, for every nonarchimedean absolute value of every field, and crude prices, which ask only a binary sum bound, at every absolute value;
 - the geometry of the pair distance of a price;
@@ -13,9 +13,9 @@ Its headline theorems:
 - Let P be a price for a nonarchimedean absolute value on a set S at a width function W, and σ : E → S a map with W({σ(x), σ(y)}) = ‖x − y‖. Let r = (y_r, b_r) be a pair in E × ℝ and F a finite set of pairs, each of score below b_r or equal to r. Then the thermal value of P at temperature T of one row variable at r, tapped at the pairs of F, is ∫ max(0, max_((y,b)∈F) (b − b_r + ⟨y − y_r, k⟩)) dν_T(k). Moreover W(σ(s)) = √(2π)·∫ max_(x∈s) ⟨x, g⟩ dγ_E(g) for every nonempty finite s ⊆ E.
 - Thermal values double: |f(2t) − f(t) − W(σ(sites))·ln 2| ≤ c/t for all t > 0, with an explicit c depending only on the scores.
 
-Statements about prices quantify over all of them; later parts of the family construct the prices they need.
+Statements about prices quantify over all of them; the planned later parts of the family are to construct the prices they need.
 
-ArithmeticTensorProductFormula supplies layouts, prices at a tariff, the Gaussian width, the Bose measure and the determination of a measure by its hinge integrals. PressureLawsAndTaggedPackets supplies the measure Λ. ArithmeticTensorPrices supplies soft maxima, local prices and their laws. ArithmeticTensorPricesPartII supplies joint convexity in the placement, the wire laws, the tensor-free metric theorem with the CN inequality its proof gives for classes of pseudometrics, and dual-test prices. StandardDistributions supplies the Laplace law; this roadmap adds to it Gaussian scale mixtures with an s-finite mixing measure and the Laplace law as a Gaussian variance mixture. LargeDeviations supplies the method of types, CATZeroSpaces the CN inequality, and ArithmeticInterpolationDeterminants Hermite interpolation.
+ArithmeticTensorProductFormula supplies layouts, prices at a tariff, the Gaussian width, the Bose measure and the determination of a measure by its hinge integrals. PressureLawsAndTaggedPackets supplies the measure Λ. ArithmeticTensorPrices supplies soft maxima, local prices and their laws. ArithmeticTensorPricesPartII supplies joint convexity in the placement, the wire laws, the tensor-free metric theorem and dual-test prices, and ArithmeticTensorProductFormulaPartIII the CN inequality for classes of pseudometrics that the proof of that theorem gives. StandardDistributions supplies the Laplace law; this roadmap adds to it Gaussian scale mixtures with an s-finite mixing measure and the Laplace law as a Gaussian variance mixture. LargeDeviations supplies the method of types, CATZeroSpaces the CN inequality, and ArithmeticInterpolationDeterminants Hermite interpolation.
 
 Below, Layer 1 is the measures ν_t and Λ, Layer 2 their relation to the Bose measure, Layer 3 prices and crude prices on a set of sites, Layer 4 the geometry of a price, Layer 5 sector prices, Layer 6 devices, Layer 7 the one-row formula, Layer 8 doubling and Layer 9 the width of a price on a Euclidean flat.
 
@@ -26,7 +26,7 @@ Below, Layer 1 is the measures ν_t and Λ, Layer 2 their relation to the Bose m
   - Every section carries a status:
     - *T1*: the route written in the section is complete from Mathlib, Tau Ceti, the cited roadmaps and earlier sections.
     - *T2*: the statement is exact, and the route names the library's main steps in order with what each takes. The detailed proof is the library's, at the files named. A "Route detail" line says what was read.
-    - *cited*: the statement is exact, and its proof is another roadmap's, at the place named (4.5).
+    - *cited*: the statement and its proof are other roadmaps', at the places named (4.5).
   - The library proves the statements of Layers 1 and 3–9 except the following, which are written here:
     - Layer 2;
     - the relation in 3.2(b) and the corollary 3.5(vi);
@@ -62,7 +62,7 @@ Below, Layer 1 is the measures ν_t and Λ, Layer 2 their relation to the Bose m
   - A citation of the form "§k(x)" in the other parts of the family refers to Layer k here, and to its clause (x) in the section of Layer k that states it.
   - Each layer keeps one series of clause labels across its sections, the letters by which the other parts of the family cite it. Layer 3 has two series: (a)–(c) for its definitions and (i)–(vi) for its statements.
   - The clauses written here take new letters after those: 1.4(g), 4.5(f), 7.5(e) and 9.2(c).
-  - 4.5(f) is a general statement whose subject is a layer of another roadmap, which proves it; its proof is cited from there (Scope and ownership). 7.5(e) is the convexity of U that the route of 7.4(c) uses, stated as a clause of its own.
+  - 4.5(f) is a general statement whose subject is a layer of another roadmap. It is cited from ArithmeticTensorProductFormulaPartIII §6.1(a), which states it, and its proof is step 2 of the route of ArithmeticTensorPricesPartII §6.2 (Scope and ownership). 7.5(e) is the convexity of U that the route of 7.4(c) uses, stated as a clause of its own.
   - Clause (f) of Layer 6 is stated in two sections: its identities in 6.4, and its subadditivity and bound, which rest on the increment 6.5(g), in 6.8.
 - **Implications.** The statements of Layers 4–9 quantify over all prices. The Checks use prices that exist without later parts:
   - the entry size ln max_x v(T(x)) at the zero width function, and cut prices at the trivial absolute value (ArithmeticTensorProductFormula §2.3, Checks);
@@ -299,6 +299,7 @@ Locators: derived here. The library statements used are at OAI26lib RankCircuits
 - *Half-spaces.* For a unit vector e, 1.5(e) at t = 1 gives ν_1({⟨e, z⟩ > a}) = e^(−a)/(1 − e^(−a)). This is the mean occupation m_0(a), the B_0-mass of the same half-space in the route of ArithmeticTensorProductFormula §9.5(f). At a = 1 it is ≈ 0.581977 = Z_0(1) − 1.
 - *Below the limit density.* (b) at t = 2 and ‖x‖ = 1 gives the density 2^(−4)·β(1/2) ≈ 0.318229. This is below β*(1) = 1/π ≈ 0.318310, as ν_2 ≤ Λ (1.3(b)) requires.
 - *Integrability in a.* ∫_0^∞ −ln(1 − e^(−y)) dy = Σ_(n≥1) 1/n² = π²/6 ≈ 1.644934. So the hinge integrals are integrable in a, as the determination asks.
+- *The constant of β.* For a measure on Site with density β(‖x‖), the image under ⟨e, ·⟩ for a unit e has density 2π·∫_(|s|)^∞ β(r)·r dr at s, so its half-space mass m(a) has m″(a) = 2π·a·β(a). For m(a) = 1/(e^a − 1), the half-space mass of ν_1 in the first Check, m″(a) = cosh(a/2)/(4·sinh³(a/2)), which is 2π·a·β(a) for β(a) = cosh(a/2)/(8π·a·sinh³(a/2)); at a = 1 both are ≈ 1.992295. The constant 4π in place of 8π would double the right side.
 
 ### Examples
 
@@ -443,12 +444,12 @@ Locators: OAI26lib RankCircuits/QPrice/Block.lean (val_copies, val_block_subtype
 
 Route detail: the statements fold and direct were read; Block.lean is cited at val_copies and val_block_subtype.
 
-The tree has three cases of (iii) and (iv), all at the trivial absolute value, where every restriction is allowed:
+The tree has three cases of (iii) and (iv) at the trivial absolute value, where every restriction is allowed:
 - SpectralPointsOfPlacedTensors §§4.2 and 4.4: functions with a sum constant;
 - ArithmeticTensorPricesPartII §9.0, route step 2: profiles on the plane;
 - PlanarPricesInPositiveCharacteristic §1.4: dual-test prices.
 
-At every absolute value, charge and flag, (iii) and (iv) are stated here and nowhere else. 3.5(v) uses them at nontrivial v.
+ArithmeticTensorProductFormulaPartIII §§3.2(i) and 3.3(ii) state the two laws, from a crude bound on s, at every tariff of ArithmeticTensorProductFormula §2.1, for functions that obey every other law of a price at the tariff, the leg-moving law (6) of ArithmeticTensorProductFormula §2.3 included, with folding at the width equal to its shared-bit rate at s plus |s|·c_C. At a nonarchimedean tariff of scale k such a function is, on s, a crude price of charge k with the flag on, its shared-bit rate at s is its width w_P(s), and c_C = 0, so the two give the same laws. With the tariff's flag on they reach functions that are no crude price. The ℓ² size ln‖T‖₂ for the usual absolute value on ℚ rises from 0 to ln √2 under the kernel with entries 1 from the one-point layout to atom_a(2), which meets the flag-on bound. It rises from ln √2 to ln 2 under the kernel with entries 1 from atom_a(2) to the one-point layout, which meets the flag-off bound. Here no law (6) is assumed, and folding holds at w_P(s) itself. 3.5(v) uses (iii) and (iv) at nontrivial v.
 
 **Checks.**
 
@@ -538,7 +539,7 @@ Route (outline).
   - The landscape estimate is robust instead. Let t ∈ (0, 1), and fix bounds on the wire values between the points of the two legs whose combination with weights 1 − t and t at the ends is below a number b. It gives η > 0 such that every price meeting these bounds, with bounded distances and with both legs at fraction t up to η, has wire value at most b between the middle points.
   - Take as bounds the wire values of the limit plus ε/2, and b their combination plus ε. Along the limit the prices eventually qualify, so the limit satisfies the convexity inequality up to ε, for every ε > 0. At t = 0 and t = 1 the triangle inequality suffices (Assembly.lean, knot_convex, convex, laws).
 
-*Needs:* §§3.3, 3.4, 3.5 and 4.1; ArithmeticTensorPricesPartII §6.1.
+*Needs:* §§3.3, 3.4, 3.5 and 4.1; ArithmeticTensorPricesPartII §§1.1 and 6.1.
 
 Locators: OAI26lib RankCircuits/PriceGeometry (Cut.lean: estimate, val_join; Crossing.lean: finite_cross; Landscape.lean: landscape; Slant.lean: level_bound; Splice.lean: splice; Controls.lean: Controls.split; Grid.lean: bootstrap; Assembly.lean: knot_convex, convex, laws), Transcendence/Tensor/WireGeometry/Defs.lean (Between, WireLaws).
 
@@ -583,7 +584,7 @@ Route (outline).
 - *Adding the points.* The points of I are added one at a time, from the two pull-backs that put the new point at a_i and at b_i; all of them are added by 4.3(e).
 - *The fractions.* The bounds d(x, i) ≤ (1 − t_i)·d(x, a_i) + t_i·d(x, b_i) at x = a_i and x = b_i, with the triangle inequality, give the two fractions (Insert.lean).
 
-*Needs:* §§3.5, 4.1 and 4.3.
+*Needs:* §§3.5, 4.1 and 4.3; ArithmeticTensorPrices §8.3.
 
 Locators: OAI26lib RankCircuits/PriceGeometry/Insert.lean (insert_many), RankCircuits/PriceGeometry/Assembly.lean (insert_raw, insert_cl).
 
@@ -599,23 +600,23 @@ ArithmeticTensorPricesPartII §8.4(c) states insertion for dual-test prices.
 
 ### 4.5 The CN inequality for classes of pseudometrics
 
-This section states a general fact whose subject is ArithmeticTensorPricesPartII Layer 6, after its §6.2. That roadmap proves it, for every member of the class, as step 2 of the route of §6.2. It is cited from there and stated here for 4.6 and the later parts of the family (Scope and ownership).
+This section cites a general fact whose subject is ArithmeticTensorPricesPartII Layer 6, after its §6.2. ArithmeticTensorProductFormulaPartIII states it as its §6.1(a), with that placement, and proves it, for every member of the class, by step 2 of the route of ArithmeticTensorPricesPartII §6.2. It carries the label (f) here, under which 4.6 and the later parts of the family cite it (Scope and ownership).
 
-(f) Let 𝒞 be a class of pseudometrics on nonempty finite sets as in ArithmeticTensorPricesPartII §6.2:
+(f) The CN inequality for classes of pseudometrics, cited from ArithmeticTensorProductFormulaPartIII §6.1(a). It concerns a class 𝒞 of pseudometrics on nonempty finite sets as in ArithmeticTensorPricesPartII §6.2:
 - closed;
 - stable under pull-backs and positive multiples;
 - with insertion of a point at every fraction;
 - whose members satisfy the two laws of its §6.1.
 
-Let d ∈ 𝒞 be a pseudometric on I, and o ∈ I at fraction t between x and y. Then d(o, z)² ≤ (1 − t)·d(x, z)² + t·d(y, z)² − t(1 − t)·d(x, y)² for every z ∈ I. At t = 1/2 this is the CN inequality of CATZeroSpaces §1.1; at a general fraction t it is the inequality of Tau Ceti `TauCeti.IsGeodesicSegment.dist_sq_le` along a geodesic of a CAT(0) space.
+For d ∈ 𝒞 a pseudometric on I and o ∈ I at fraction t between x and y, in the sense of this layer (d(x, o) = t·d(x, y) and d(o, y) = (1 − t)·d(x, y), the convention of the cited section), it gives d(o, z)² ≤ (1 − t)·d(x, z)² + t·d(y, z)² − t(1 − t)·d(x, y)² for every z ∈ I. At t = 1/2 this is the CN inequality of CATZeroSpaces §1.1; at a general fraction t it is the inequality of Tau Ceti `TauCeti.IsGeodesicSegment.dist_sq_le` along a geodesic of a CAT(0) space.
 
-Proof: cited, ArithmeticTensorPricesPartII §6.2, step 2 of its route, which concludes this inequality for every member d with o at fraction t between x and y. It takes a member e ≤ d of least entry sum that agrees with d on the pairs containing o and on {x, y}. In a realisation of e the segments from o form sectors, which are Euclidean by step 1 there. Two laws of cosines then give the inequality for e, and so for d. No other proof is planned here.
+Proof: cited. ArithmeticTensorProductFormulaPartIII §6.1 proves it by step 2 of the route of ArithmeticTensorPricesPartII §6.2, which concludes this inequality for every member d with o at fraction t between x and y. That step takes a member e ≤ d of least entry sum that agrees with d on the pairs containing o and on {x, y}. In a realisation of e the segments from o form sectors, which are Euclidean by step 1 there. Two laws of cosines then give the inequality for e, and so for d. No other proof is planned here.
 
-*Needs:* ArithmeticTensorPricesPartII §§6.1 and 6.2; CATZeroSpaces §§1.1 and 6.2; Mathlib `InnerProductSpace.ofNorm`.
+*Needs:* ArithmeticTensorProductFormulaPartIII §6.1; ArithmeticTensorPricesPartII §§6.1 and 6.2; CATZeroSpaces §§1.1 and 6.2; Mathlib `InnerProductSpace.ofNorm`.
 
 Locators: OAI26lib Transcendence/Tensor/WireGeometry/Comparison.lean (Family.cat).
 
-*Status:* cited from ArithmeticTensorPricesPartII §6.2, step 2 of its route.
+*Status:* cited: the statement from ArithmeticTensorProductFormulaPartIII §6.1(a), its proof from step 2 of the route of ArithmeticTensorPricesPartII §6.2.
 
 **Checks.**
 
@@ -658,7 +659,7 @@ Cut prices at the trivial absolute value have the cut pseudometric. ln 2 times a
 
 ### Dependencies
 
-4.1 needs 3.1, 3.2 and ArithmeticTensorPrices §9.2. 4.2 needs 3.3, 3.4, 3.5, 4.1 and ArithmeticTensorPricesPartII §6.1. 4.3 needs 3.2 and 4.1. 4.4 needs 3.5, 4.1 and 4.3. 4.5 needs ArithmeticTensorPricesPartII §§6.1 and 6.2 and CATZeroSpaces §§1.1 and 6.2. 4.6 needs 4.1, 4.2, 4.4 and 4.5.
+4.1 needs 3.1, 3.2 and ArithmeticTensorPrices §9.2. 4.2 needs 3.3, 3.4, 3.5, 4.1 and ArithmeticTensorPricesPartII §§1.1 and 6.1. 4.3 needs 3.2 and 4.1. 4.4 needs 3.5, 4.1, 4.3 and ArithmeticTensorPrices §8.3. 4.5 needs ArithmeticTensorProductFormulaPartIII §6.1, ArithmeticTensorPricesPartII §§6.1 and 6.2 and CATZeroSpaces §§1.1 and 6.2. 4.6 needs 4.1, 4.2, 4.4 and 4.5.
 
 ## Layer 5: sector prices
 
@@ -1300,24 +1301,25 @@ At every nonarchimedean v, a price whose pair distances are Euclidean on a flat 
 
 ## Downstream consumers
 
-A citation of the form §k(x) in the later parts of the family refers to Layer k here, and to its clause (x) in the section of Layer k that states it.
+A citation of the form §k(x) in the later parts of the family refers to Layer k here, and to its clause (x) in the section of Layer k that states it. The consumers below are planned.
 
-- *ArithmeticTensorProductFormulaPartIII* uses Layers 3 and 4.
-- *ArithmeticTensorProductFormulaPartV* and *ArithmeticTensorProductFormulaPartVI* use the CN clause of Layer 4: 4.5(f), which Part V extends to classes on sets of any size, and 4.6(c).
-- *ArithmeticTensorProductFormulaPartX* uses:
+- *ArithmeticTensorProductFormulaPartV* and *ArithmeticTensorProductFormulaPartVI* are to use the CN clause of Layer 4: 4.5(f), which Part V is to extend to classes on sets of any size, and 4.6(c).
+- *ArithmeticTensorProductFormulaPartX* is to use:
   - 3.1(a), 3.2(b), 3.3(c), 3.5(v) and (vi);
   - 4.1(a), 4.2(b), 4.6(c), 4.4(d) and 4.3(e);
   - 6.5(g);
   - Layers 8 and 9.
-- Parts IV and VII–IX use this roadmap through these parts.
-- *PressureLawsAndTaggedPacketsPartII* uses:
+- Parts IV and VII–IX are to use this roadmap through these parts.
+- *PressureLawsAndTaggedPacketsPartII* is to use:
   - Layer 1;
   - Layer 3, for crude prices of charge k with a flag, their width and their distance;
   - 4.2(b), 4.6(c) and 4.4(d);
   - Layers 5, 6 and 7;
   - 9.1(a).
-- *PressureLawsAndTaggedPacketsPartIV* uses Layer 1, for Λ on every Euclidean space and its density 1.4(g). The measure Λ itself is PressureLawsAndTaggedPackets §1.2, so that citation is served by §1.2 there together with Layer 1 here.
+- *PressureLawsAndTaggedPacketsPartIV* is to use Layer 1, for Λ on every Euclidean space and its density 1.4(g). The measure Λ itself is PressureLawsAndTaggedPackets §1.2, so that citation is served by §1.2 there together with Layer 1 here.
 - Roadmaps on Lévy-type measures or Gaussian mixtures may cite the two additions to StandardDistributions. Continuations of ArithmeticTensorPrices at nontrivial absolute values may cite Layers 3 and 4.
+
+ArithmeticTensorProductFormulaPartIII comes before this roadmap and cites none of its sections: 4.5 cites its §6.1(a), and its §§3.2(i) and 3.3(ii), the direct-sum law and folding at every tariff, are compared with 3.4 above.
 
 ## Scope and ownership
 
@@ -1332,20 +1334,20 @@ This roadmap owns:
 - doubling (Layer 8);
 - the width of a price on a Euclidean flat (Layer 9).
 
-One of its sections states a general fact whose subject is a layer of another roadmap: the CN inequality for classes of pseudometrics, 4.5(f). ArithmeticTensorPricesPartII owns it. Step 2 of the route of its §6.2 proves it for every member of a class as in that section, and 4.5 cites that step for its proof and plans none of its own. As a statement it belongs in ArithmeticTensorPricesPartII Layer 6, after §6.2; 4.5 states it here in that layer's generality, for 4.6 and the later parts of the family, and says where it belongs.
+One of its sections cites a general fact whose subject is a layer of another roadmap: the CN inequality for classes of pseudometrics, 4.5(f). As a statement it belongs in ArithmeticTensorPricesPartII Layer 6, after §6.2, whose route proves it in step 2 for every member of a class as in that section. ArithmeticTensorProductFormulaPartIII, which comes before this roadmap, states it as its §6.1(a), in that layer's generality and with that placement. 4.5 cites it from there under the label (f), for 4.6 and the later parts of the family, and plans no statement or proof of its own.
 
 This roadmap adds two sections to StandardDistributions, which is on main, and cites them:
 - §11.6, Gaussian scale mixtures with an s-finite mixing measure, at the end of Layer 11. The mixture of its §11.1 has a probability as mixing law; ρ_∞ has infinite mass, since ρ_∞((x, ∞)) = √(2π)/x.
 - §3.11, the Laplace law as a Gaussian variance mixture, at the end of Layer 3. Its §3.1 has the Laplace law, and Tau Ceti has it as a difference of exponentials, but neither has this representation.
 
-The CN inequality for classes of pseudometrics, 4.5, is not an addition: it is stated here and its proof is cited from ArithmeticTensorPricesPartII §6.2, step 2 of its route.
+The CN inequality for classes of pseudometrics, 4.5, is not an addition: it is cited from ArithmeticTensorProductFormulaPartIII §6.1(a), and its proof is step 2 of the route of ArithmeticTensorPricesPartII §6.2.
 
 It cites, and does not restate:
 - layouts, views, tariffs and prices at a tariff, the dictionary with local prices, the Gaussian width and its Gaussian formula, the Bose measures with their scaling, splitting, integrability and hinge integrals, the countable soft maximum, the determination of B_0 by its hinge integrals, and the determination of an s-finite measure with no mass at 0 on a separable real Hilbert space by its hinge integrals: ArithmeticTensorProductFormula §§1.1–1.3, 2.1–2.4, 3.1, 7.4, 9.1, 9.3, 9.5 and 11.5;
 - the measure Λ_E, with its σ-finiteness, isometry invariance, scaling and unit half-space masses: PressureLawsAndTaggedPackets §1.2;
 - soft maxima, block families, flexible and local prices, and the sum bound, labels, wires and moving legs: ArithmeticTensorPrices §§8.1–8.4 and 9.2;
 - joint convexity in the placement, the wire laws, the tensor-free metric theorem and dual-test prices: ArithmeticTensorPricesPartII §§1.1, 6.1, 6.2 and 8.4;
-- the CN inequality for every member of a class of pseudometrics as in ArithmeticTensorPricesPartII §6.2: step 2 of the route of that section, stated in 4.5;
+- the CN inequality for every member of a class of pseudometrics as in ArithmeticTensorPricesPartII §6.2: ArithmeticTensorProductFormulaPartIII §6.1(a), proved by step 2 of the route of ArithmeticTensorPricesPartII §6.2, and cited in 4.5;
 - dual-test prices as local prices: PlanarPricesInPositiveCharacteristic §1.4;
 - the Laplace law: StandardDistributions §3.1;
 - the method of types: LargeDeviations §6.1;
@@ -1361,11 +1363,12 @@ It cites, and does not restate:
 
 *Cases elsewhere in the tree.*
 - The cases of 3.4(iii), (iv) at the trivial absolute value are SpectralPointsOfPlacedTensors §§4.2 and 4.4, ArithmeticTensorPricesPartII §9.0 and PlanarPricesInPositiveCharacteristic §1.4.
+- The same two laws at every tariff, for functions that obey every other law of a price there, are ArithmeticTensorProductFormulaPartIII §§3.2(i) and 3.3(ii). At nonarchimedean tariffs these functions are crude prices with the flag on and the laws agree; elsewhere the two statements assume different laws (3.4).
 - The case of 9.2(b) for dual-test prices is SpectralPointsOfPlacedTensors §8.3 with PlanarPricesInPositiveCharacteristic §5.2.
 
-These are comparisons, not suppliers.
+These citations are comparisons, not needs.
 
-Flats over ℚ, anchors and thermal families, the classes of the induction, the press, speed, the diagonal step, reduction, modular prices and stars are outside this roadmap and belong to the later parts of the family, Parts III–X (Downstream consumers). The packet calculus is outside it too and belongs to the later parts of PressureLawsAndTaggedPackets.
+Flats, anchors and thermal families are outside this roadmap: ArithmeticTensorProductFormulaPartIII owns them (its Layers 1, 2, 4–7 and 14). The existence of flats over ℚ in dimension at least 3, the classes of the induction, the press, speed, the diagonal step, reduction, modular prices and stars are outside it too, and the planned Parts IV–X of the family are to own them (Downstream consumers). The packet calculus is outside it as well, and the planned later parts of PressureLawsAndTaggedPackets are to own it.
 
 *Status of the statements.* The manuscript and its library are machine-written and unrefereed, and the library was not built (Conventions). Every statement of Layers 4–9 is an implication about all prices, or all airs. The Checks use prices that exist without later parts.
 
@@ -1428,15 +1431,15 @@ It restates the definitions of ArithmeticTensorProductFormula that these use, si
 
 - §8.1: soft maxima in bits (3.2).
 - §8.2: block families (3.2).
-- §8.3: flexible prices (3.2).
+- §8.3: flexible prices (3.2, 4.4).
 - §8.4: width functions and local prices (3.2).
 - §9.2: the sum bound, labels and wires, moving a leg, and consequences for W (3.5, 4.1, 5.3, 5.4).
 
 ### From TauCetiRoadmap.ArithmeticTensorPricesPartII
 
-- §1.1: joint convexity of local prices in the placement (6.6).
+- §1.1: joint convexity of local prices in the placement (6.6); step 3 of its route, the exterior decomposition of a doubled wire into two cut summands, which the route of 4.2 takes as its tool (4.2).
 - §6.1: Busemann convexity and the crossing inequality (4.2, 4.5).
-- §6.2: classes of pseudometrics and the tensor-free metric theorem. Step 2 of its route, with the Euclidean sectors of step 1, proves the CN inequality for every member, which 4.5(f) cites and 4.6 applies (4.5).
+- §6.2: classes of pseudometrics and the tensor-free metric theorem. Step 2 of its route, with the Euclidean sectors of step 1, proves the CN inequality for every member, which ArithmeticTensorProductFormulaPartIII §6.1(a) states, 4.5(f) cites and 4.6 applies (4.5).
 - §8.4: dual-test prices; their insertion and compactness for comparison (3.5, 4.3, 4.4).
 
 ### From TauCetiRoadmap.SpectralPointsOfPlacedTensors
@@ -1446,6 +1449,11 @@ It restates the definitions of ArithmeticTensorProductFormula that these use, si
 ### From TauCetiRoadmap.PlanarPricesInPositiveCharacteristic
 
 - §1.4: dual-test prices as local prices for the trivial absolute value at the width w_p (3.5(vi)).
+
+### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartIII
+
+- §6.1(a): the CN inequality d(o, z)² ≤ (1 − t)·d(x, z)² + t·d(y, z)² − t(1 − t)·d(x, y)² for every member d of a class of pseudometrics on nonempty finite sets as in ArithmeticTensorPricesPartII §6.2, with o at fraction t ∈ [0, 1] between x and y, in the convention of Layer 4 (4.5(f), applied in 4.6).
+- §§3.2(i) and 3.3(ii): the direct-sum law and folding at every tariff, for comparison only (3.4).
 
 ### From TauCetiRoadmap.StandardDistributions
 
