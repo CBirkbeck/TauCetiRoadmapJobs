@@ -58,6 +58,7 @@ LocallyAnalyticDistributions
 HomotopySpheres
 HabiroCyclotomicCompletions
 ZerosOfLFunctions
+RankAndOrderOfVanishing
 PressureLawsAndTaggedPackets
 FuchsianOrbifolds
 AnalyticNumberTheoryPartI
@@ -555,4 +556,3 @@ NoPatchRuleByDiagonalizationPartVIII
 NoPatchRuleByDiagonalizationPartIV
 NoPatchRuleByDiagonalizationPartV
 NoPatchRuleByDiagonalizationPartVI
-RankAndOrderOfVanishing
