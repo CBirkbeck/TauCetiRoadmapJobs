@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisorClassesOnSurfacesOverFiniteFields~1",
+  "head": "56573881508a8f9eac77a08054cd9d39dfe6ac5a",
+  "pr": 8015,
+  "folder": "DivisorClassesOnSurfacesOverFiniteFields",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Sample: the 15 seeded targets (1.2, 1.4, 2.1, 4.2, 4.3, 5.3, 5.4, 6.1, 6.2, 7.2, 8.1, 8.2, 8.3, 10.4, 10.5) checked at their locators in OAI26TCD, OAI26CC, MIL86, MIL88, MIL75, TAT66, MOR19, GS20 and CTS09 (about 50 locators, printed pages confirmed); KT03 uncertified and GAB83 waived. Adversarial table of 40 rows with computed values; 163 supplier citations over 103 cited sections resolved and read; both supplier additions (JacobianChallenge E.8, SchemeAndStackFoundations 2.26) reviewed. Automatic checks at this head: full gate OK with the supplier-gap check (all keys 0), dependency check 0 problems, section check 0 findings, lake env lean on Suggested.lean clean (no declarations). Filed text: 14 sections compared, no departure. Scope: in scope by maintainers' decision 1.",
+  "text": "39526701babf412b",
+  "supplier_gaps": "add"
+ }
+}
