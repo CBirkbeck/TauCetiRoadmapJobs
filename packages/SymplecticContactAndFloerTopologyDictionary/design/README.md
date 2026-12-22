@@ -1070,18 +1070,35 @@ and `η ↦ A_η` is a homomorphism `H₁(L ∖ T, ∂L ∖ T; ℤ) → k^×`.
   local system: over `𝔽₂`, where `k^× = {1}`, the trivial local system has `A_η = 1` for every `η`,
   a value on which the nonzero polynomial `X − 1` vanishes, whereas the cluster variables of a seed
   (ClusterAlgebras §1.2) are algebraically independent.
-- The cluster comparison is a cited theorem for particular fillings and systems, about merodromies
-  as functions of the framed local system. For a complete grid plabic graph `G`, its Legendrian link
-  `Λ(G)` and a set `T` of marked points meeting every component, there are a canonical filling
-  `L(G)` and a canonical compressing system `S` such that, for every completion of `S` to a basis `B`
-  of `H₁(L(G), T)`, the merodromies along the dual basis, as functions on the open toric chart
-  `(ℂ^×)^{b₁(L(G), T)}` that `L(G)` defines in the moduli of decorated microlocal rank-one sheaves
-  with singular support in `Λ(G)`, extend to regular functions and form the initial seed of a
-  cluster `A`-structure with the intersection quiver of `B`: the duals of the curves of `S` are the
-  mutable variables, the other dual cycles give the frozen ones (CW Theorem 1.1, printed pp. 3–4).
-  For an arbitrary filling, compressing system and field nothing of the kind is asserted: CG24 §1
-  singles out, as a condition, the pairs of a filling and a compressing system
-  whose merodromies are cluster coordinates.
+- The cluster comparison is a cited theorem for particular fillings and families of curves, about
+  merodromies as functions of the framed local system. For a complete grid plabic graph `G`, its
+  Legendrian link `Λ(G)` and a set `T` of marked points meeting every component, there are a
+  canonical filling `L(G)` and a canonical family `S` of `ℓ` embedded curves in `L(G)`, each bounding
+  a chosen compressing disk (`L(G)`-compressible curves, in CW's term), indexed by the sugar-free
+  hulls of `G`, whose classes are linearly independent in `H₁(L(G); ℤ)`, such that, for every
+  completion of `S` to a basis `B` of `H₁(L(G), T)`, the merodromies along the dual basis, as
+  functions on the open toric chart `(ℂ^×)^{b₁(L(G), T)}` that `L(G)` defines in the moduli of
+  decorated microlocal rank-one sheaves with singular support in `Λ(G)`, extend to regular
+  functions and form the initial seed of a cluster `A`-structure with the intersection quiver of
+  `B`: the duals of the curves of `S` are the mutable variables, the other dual cycles give the
+  frozen ones (CW Theorem 1.1, printed pp. 3–4). CW's name for `S` is `L(G)`-compressing system,
+  which in CW §1.2, printed p. 3, asks for a maximal linearly independent family of compressible
+  curves, not for a basis. For an arbitrary filling, compressing system and field nothing of the
+  kind is asserted: CG24 §1 singles out, as a condition, the pairs of a filling and a compressing
+  system whose merodromies are cluster coordinates.
+- The family `S` of CW need not be a compressing system in the sense of §6.2. The boundaries of the
+  faces of `G` form a basis of `H₁(L(G); ℤ)`, so `b = rank H₁(L(G); ℤ)` is the number of faces
+  (CW §3.5, printed p. 27), and the classes of `S` extend to a basis by adding such boundaries
+  (CW Proposition 3.31, printed p. 35); but several faces may share a sugar-free hull and a face may
+  have an empty one, so `ℓ < b` is possible (CW §3.7, after Definition 3.30). As the map
+  `H₁(L(G); ℤ) → H₁(L(G), T; ℤ)` is injective, with cokernel the free group
+  `ker(H₀(T) → H₀(L(G)))` (the exact sequence of the pair, AlgebraicTopology §2.1), `S` is
+  completed in two steps, first to a basis of `H₁(L(G); ℤ)` and then to one of `H₁(L(G), T; ℤ)`
+  (CW §3.9, printed p. 36). The frozen variables are then the duals of the `b − ℓ` absolute cycles
+  added first and of the relative cycles added second: for connected `L(G)` and `t = |T|`,
+  `rank H₁(L(G), T) = b + t − 1`, so there are `ℓ` mutable and `b − ℓ + t − 1` frozen variables.
+  Requiring `S` to be a basis, as §6.2 does, would force `ℓ = b` and lose the `b − ℓ` frozen
+  variables of absolute origin, which CW §1.2, printed p. 5, report for a Chekanov knot `m(5₂)`.
 
 *Needs:* §§6.1–6.2; SmoothBundlesConnections §B5.2; AlgebraicTopology §§2.1, 2.6, 6.4;
 ClusterAlgebras §§1.1–1.2.

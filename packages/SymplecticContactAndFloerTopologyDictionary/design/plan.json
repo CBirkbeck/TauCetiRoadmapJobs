@@ -1461,7 +1461,7 @@
           "id": "6.3",
           "kind": "definition",
           "name": "merodromies",
-          "statement": "For a rank-one local system on a compact surface with framings on the arcs of ∂L ∖ T, the merodromy A_η of a relative path as a ratio of transported framings; a homomorphism from H₁(L ∖ T, ∂L ∖ T) to k^×. The comparison with cluster A-coordinates is cited only for the canonical filling and compressing system of a complete grid plabic graph, with merodromies as functions on its toric chart and frozen variables from a completion of the system (CW Theorem 1.1).",
+          "statement": "For a rank-one local system on a compact surface with framings on the arcs of ∂L ∖ T, the merodromy A_η of a relative path as a ratio of transported framings; a homomorphism from H₁(L ∖ T, ∂L ∖ T) to k^×. The comparison with cluster A-coordinates is cited only for the canonical filling and the canonical family S of compressible curves of a complete grid plabic graph, with merodromies as functions on its toric chart (CW Theorem 1.1). The classes of S are linearly independent and extend to a basis of H₁(L(G); ℤ), but may be fewer than its rank, so S need not be a compressing system of §6.2; completing S first in H₁(L(G); ℤ) and then in H₁(L(G), T; ℤ), the added absolute cycles and the marked-point directions both give frozen variables (CW Proposition 3.31 and §3.9).",
           "hypotheses": [
             "L compact oriented surface with boundary",
             "T ⊂ ∂L finite meeting every component",
@@ -1469,7 +1469,7 @@
           ],
           "locator": {
             "source": "CW",
-            "where": "§4.6.1 and Definition 4.10; Theorem 1.1, printed pp. 3–4; CG24 §1"
+            "where": "§4.6.1 and Definition 4.10; Theorem 1.1, printed pp. 3–4; §1.2, printed pp. 3 and 5; §3.5; §3.7, Definition 3.30 and Proposition 3.31, printed p. 35; §3.9, printed p. 36; CG24 §1"
           },
           "prerequisites": [
             "target:6.1",
@@ -1532,7 +1532,12 @@
             {
               "name": "cluster_comparison_scope",
               "kind": "compatibility",
-              "statement": "for the canonical filling L(G) and compressing system S of a complete grid plabic graph, the merodromies along the dual basis of a completion of S to a basis of H₁(L(G), T), as functions on the toric chart (ℂ^×)^{b₁(L(G), T)}, form the initial seed of a cluster A-structure with the intersection quiver, duals of S mutable and the others frozen (CW Theorem 1.1); for arbitrary pairs it is a condition (CG24 §1)"
+              "statement": "for the canonical filling L(G) and canonical family S of compressible curves of a complete grid plabic graph, the merodromies along the dual basis of a completion of S to a basis of H₁(L(G), T), as functions on the toric chart (ℂ^×)^{b₁(L(G), T)}, form the initial seed of a cluster A-structure with the intersection quiver, duals of S mutable and the others frozen (CW Theorem 1.1); for arbitrary pairs of a filling and a compressing system it is a condition (CG24 §1)"
+            },
+            {
+              "name": "partial_basis",
+              "kind": "non-example",
+              "statement": "CW's family S is linearly independent and extends to a basis of H₁(L(G); ℤ) by face cycles (Proposition 3.31), but faces sharing a sugar-free hull or with an empty one give ℓ = |S| < b = rank H₁(L(G); ℤ), so S need not be a §6.2 compressing system; for connected L(G) and t = |T|, rank H₁(L(G), T) = b + t − 1 and there are b − ℓ + t − 1 frozen variables, whereas a basis S would force ℓ = b and leave t − 1"
             }
           ]
         }

@@ -319,7 +319,7 @@ title = "Microlocal Theory of Legendrian Links and Cluster Algebras"
 year = 2022
 arxiv = "2204.13244v3"
 locator_scheme = "theorem"
-locator = "Theorem 1.1; §§4.5–4.6, §4.6.1 and Definition 4.10"
+locator = "Theorem 1.1; §1.2; §3.5; §3.7, Definition 3.30 and Proposition 3.31; §3.9; §§4.5–4.6, §4.6.1 and Definition 4.10"
 url = "https://arxiv.org/abs/2204.13244v3"
 fetched_from = "https://arxiv.org/pdf/2204.13244v3"
 fetched_at = "2026-12-21T15:06:47Z"
@@ -328,7 +328,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["§6.3 (microlocal merodromies; the cluster comparison for the canonical filling of a complete grid plabic graph)"]
+cited_for = ["§6.3 (microlocal merodromies; the cluster comparison for the canonical filling of a complete grid plabic graph; its family of compressible curves as a partial basis and the two kinds of frozen variables)"]
 
 [[source]]
 id = "STZ19"
