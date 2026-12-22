@@ -1,0 +1,974 @@
+{
+ "roadmap": "PressureLawsAndTaggedPacketsPartII",
+ "title": "Pressure laws and tagged packets, part II",
+ "parent": "PressureLawsAndTaggedPackets",
+ "summary": "Second of twelve parts restating the formal library of a machine-written manuscript: over a scene and a number field, configurations of records and sensors, a class of costs with about twenty laws, means, engines and chip agreement, and modular prices of a scene (Layer 1); states and representatives of crude prices, menus and formulas, the decomposition of characters of the integers over places, and the product formula from modular prices (Layer 2); tolls of inner data with their engines, costs from a formula with chip agreement at every embedding into ℂ_p, and a comparison with the manuscript (Layer 3). It serves, through Parts III–XII, the three end goals of its family.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The cost class and its vocabulary",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "IsNominalStep",
+     "statement": "Sites of a scene S are points of ℝ × Y with 0, the scaling t·(r, y) = (tr, t·y), core(r) = (r, 0) and shift_r; site_a(p) = (p₁, a(p₂)) on the floor space ℝ × E (ℓ² norm) of an apartment a; Step(x, y, d) when x = site_a(p), y = site_a(q), d = ‖p − q‖ for some apartment; Mix_t(x, y, z) when moreover z = site_a((1 − t)p + tq).",
+     "hypotheses": [
+      "S a scene (PressureLawsAndTaggedPackets §1.1)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Scene.lean (Site, Apt, core, shift, Apt.site, Step, Mix)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "mathlib:WithLp"
+     ],
+     "api": [
+      {
+       "name": "siteOf",
+       "role": "constructor",
+       "statement": "site_a(p) = (p₁, a(p₂)); for a frame it is site_F."
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean scene",
+       "kind": "computation",
+       "statement": "For Y = ℝ² with linear isometric embeddings as apartments, Step(core 0, (0,(3,4)), d) holds exactly for d = 5."
+      },
+      {
+       "name": "linear functional scene",
+       "kind": "non-example",
+       "statement": "For Y = ℝ with linear functionals as apartments, Step((0,0),(0,1),d) holds for every d > 0."
+      }
+     ]
+    },
+    {
+     "id": "1.1(i)",
+     "kind": "theorem",
+     "name": "smul_site_laws",
+     "statement": "For s, t ≥ 0: 1·x = x, 0·x = 0, (st)·x = s·(t·x), t·core(r) = core(tr); for all real t, r: t·shift_r(x) = shift_(tr)(t·x), shift_r(core s) = core(s + r), shift_0 = id, shift_s ∘ shift_r = shift_(r+s).",
+     "hypotheses": [
+      "S a scene",
+      "s, t ≥ 0 for the scaling identities"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Scene.lean (smul_core, smul_shift, one_smul_site, zero_smul_site, mul_smul_site, shift_core, shift_shift)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1(ii)",
+     "kind": "theorem",
+     "name": "isNominalStep_laws",
+     "statement": "Step(x, x, 0); Step(x, y, d) gives d ≥ 0 and Step(y, x, d); Step((r, y), (r′, y), |r − r′|); Mix_t(x, x, x); Mix_t((r, y), (r′, y), ((1 − t)r + tr′, y)).",
+     "hypotheses": [
+      "S a scene"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Scene.lean (Step.refl, Step.symm, Step.horiz, Step.core, Mix.refl, Mix.horiz, Mix.core)"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "Configuration",
+     "statement": "rate(b) = log((a + b)²/(4ab)); records (a site with an equivalence relation on α) and sensors (band, reading α → O_K, centre, size); configurations as pairs of finite multisets, a commutative monoid; Sep, Good, valid; holding; record(p, f), sensor, mask; pull_g, prod, shift_r, scale_t; the least relation Mix_t; rangeLog.",
+     "hypotheses": [
+      "S a scene",
+      "K a field",
+      "α a set of labels"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Config/Syntax.lean (Band.rate, Record, Sensor, Config, Sep, Good, Valid, Holds, record, sensor, mask, pull, prod, shift, scale, Mix)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Multiset",
+      "mathlib:Setoid.ker",
+      "mathlib:NumberField.RingOfIntegers"
+     ],
+     "api": [
+      {
+       "name": "pull_comp",
+       "role": "functoriality",
+       "statement": "pull_id = id and pull_(g∘h) = pull_h ∘ pull_g; pull, shift, scale are monoid homomorphisms."
+      },
+      {
+       "name": "valid_add",
+       "role": "structure",
+       "statement": "x valid and y good give x + y valid; prod of valid configurations is valid; pull along a bijection, shift and scale by t ≥ 0 keep validity."
+      },
+      {
+       "name": "holds_add_record",
+       "role": "evaluation",
+       "statement": "x + record(p, f) holds f at p; holding f gives holding h∘f, and holding passes to x + y."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rate value",
+       "kind": "computation",
+       "statement": "rate(1, 2) = log(9/8) ≈ 0.117783, twice the AM/GM log-ratio."
+      },
+      {
+       "name": "zero not valid",
+       "kind": "degenerate",
+       "statement": "0 is valid only on a one-element label set."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "CostSystem",
+     "statement": "Costs over (S, K), K a number field: a real C_v(x) for every finite nonempty α, flavour v (cold, fin(v), arch(σ)) and configuration x, with the general laws nonneg, prod, pull, mono, free, shift, convex, move, diag, pair; at nonarchimedean flavours copy, held_sensor, mask_zero; and scale, arch_held, fees, fin_le, arch_le, pf, cert.",
+     "hypotheses": [
+      "S a scene",
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Config/Cost.lean (Flavor, Flavor.NA, Fees, Fees.total, cluster, Cert, Cert.bound, Costs)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:ArithmeticTensorProductFormula §1.1"
+     ],
+     "api": [
+      {
+       "name": "cost_record_one",
+       "role": "evaluation",
+       "statement": "C_v(record(p, id)) = 0, by diag at one point."
+      },
+      {
+       "name": "cost_eq_cold_of_no_sensors",
+       "role": "characterisation",
+       "statement": "On a valid configuration without sensors every flavour has the cold cost (arch_le, fin_le, pf at s = ∅ and s = {v})."
+      },
+      {
+       "name": "sum_excess_le_total",
+       "role": "structure",
+       "statement": "0 ≤ Σ_(v∈s)(C_cold − C_fin(v)) ≤ n_K·total(x) for valid x."
+      }
+     ],
+     "tests": [
+      {
+       "name": "diag vs pair",
+       "kind": "compatibility",
+       "statement": "w({p, q}) = ‖p − q‖, so diag and pair both give 5·log 2 ≈ 3.465736 for core 0 and (0,(3,4)) on two labels; without √(2π) diag would give ≈ 1.382629."
+      },
+      {
+       "name": "zero not costs",
+       "kind": "non-example",
+       "statement": "pair at Step(core 0, core 1, 1) on two labels forces log 2, so C ≡ 0 is not a cost system."
+      },
+      {
+       "name": "no costs on linear-functional scene",
+       "kind": "non-example",
+       "statement": "Steps of lengths 1 and 2 between the same sites force log 2 = 2·log 2."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "FunctionalMean",
+     "statement": "A mean on I: a map on all real functions with E(c) = c, additive, homogeneous, monotone between bounded functions; I is then nonempty; its image along m : I → J is f ↦ E(f∘m).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Mean.lean (Bounded, Mean, Mean.nonempty, Mean.map)"
+     },
+     "prerequisites": [],
+     "api": [
+      {
+       "name": "mean_finite",
+       "role": "characterisation",
+       "statement": "On a finite set the means are the convex combinations of point evaluations."
+      },
+      {
+       "name": "map_comp",
+       "role": "functoriality",
+       "statement": "Images along composites compose."
+      }
+     ],
+     "tests": [
+      {
+       "name": "two points",
+       "kind": "computation",
+       "statement": "On {1, 2} the means are λf(1) + (1 − λ)f(2), λ ∈ [0, 1]."
+      }
+     ]
+    },
+    {
+     "id": "1.4(a)",
+     "kind": "theorem",
+     "name": "exists_mean_of_tests",
+     "statement": "If 𝒯 contains 0, is closed under addition, and every upper bound of every member is ≥ 0, some mean is ≥ 0 on the bounded members of 𝒯.",
+     "hypotheses": [
+      "𝒯 ∋ 0",
+      "𝒯 closed under addition",
+      "every upper bound of every member of 𝒯 is ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Mean.lean (exists_by_tests)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §4.1",
+      "mathlib:LinearMap.exists_extend",
+      "target:1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "hypothesis needed",
+       "kind": "non-example",
+       "statement": "The constants {0, −1, −2, …} fail the upper-bound hypothesis and no mean has E(−1) ≥ 0."
+      }
+     ]
+    },
+    {
+     "id": "1.4(b)",
+     "kind": "theorem",
+     "name": "exists_invariant_mean",
+     "statement": "Every commutative monoid M has a mean with E(f(· + a)) = E(f) for every bounded f and every a.",
+     "hypotheses": [
+      "M a commutative monoid"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Mean.lean (invariant)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "gap:amenable-commutative-semigroup-means",
+      "roadmap:AmenableGroups §9.2",
+      "roadmap:AmenableGroups §6.3",
+      "mathlib:LinearMap.exists_extend"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "invariance kills finite sets",
+       "kind": "computation",
+       "statement": "On ℕ, E(1_{0}) = E(1_{0}(· + 1)) = E(0) = 0 for every invariant mean; the point mass at 0 is not invariant."
+      }
+     ]
+    },
+    {
+     "id": "1.4(c)",
+     "kind": "theorem",
+     "name": "exists_invariant_mean_of_semigroup",
+     "statement": "Every nonempty commutative semigroup has a mean invariant under all translations on bounded functions; (b) is its case.",
+     "hypotheses": [
+      "M a nonempty commutative semigroup"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Mean.lean (invariant, for commutative monoids; the telescoping uses a point and commutativity only)"
+     },
+     "prerequisites": [
+      "target:1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nonempty needed",
+       "kind": "degenerate",
+       "statement": "The empty semigroup has no mean; the positive integers under addition have one, with no neutral element."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "ChipEngine",
+     "statement": "Pairs(A), sites(A), fitting of books, carrying, splits; signals (MvPolynomial R (α → L)), extras tap and split, tapes, used, pull-back; Has, HasBook, Mix_u on tapes; minus(m), plus(m), split(m), reading_v(m); Free(c, t, n); tapBill, splitBill, TapGood, SplitGood, AtMost; engines over R at v : K → L with sixteen laws; chip agreement of costs C over (S, K) with v : K → ℂ_p.",
+     "hypotheses": [
+      "S a scene",
+      "K a field (a number field for chip agreement)",
+      "L a normed field",
+      "v : K → L a ring map",
+      "R a set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Chip/Book.lean, Chip/Syntax.lean, Chip/Engine.lean (tapBill, splitBill, TapGood, SplitGood, AtMost, Free, Engine), Chip/Interface.lean (Agree)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:ArithmeticTensorProductFormula §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.1",
+      "mathlib:MvPolynomial",
+      "mathlib:EReal"
+     ],
+     "api": [
+      {
+       "name": "tapBill_finite",
+       "role": "evaluation",
+       "statement": "Under TapGood (resp. SplitGood) the bill is a finite integral ≥ 0: the integrand is bounded and vanishes near 0, and Λ is finite off balls about 0."
+      },
+      {
+       "name": "atMost_iff",
+       "role": "characterisation",
+       "statement": "AtMost(x, b) iff limsup x_n ≤ b."
+      },
+      {
+       "name": "has_mono",
+       "role": "structure",
+       "statement": "Has is monotone in the tape; Free contains Has; used is additive and pull-back invariant."
+      }
+     ],
+     "tests": [
+      {
+       "name": "tap bill",
+       "kind": "computation",
+       "statement": "On M_F = ℝ, A with row (0, 1) and other (1, 0), p = (1, 1/2): tapBill = log 2 ≈ 0.693147."
+      },
+      {
+       "name": "trivial engines",
+       "kind": "non-example",
+       "statement": "The constants 0 and +∞ satisfy all engine laws, but witness no chip agreement (real values; pair gives log 2)."
+      },
+      {
+       "name": "sensor convention",
+       "kind": "computation",
+       "statement": "Band (1, 2), centre 0, size 1: minus = (core(−1), 2), plus = (core(1), −1)."
+      }
+     ]
+    },
+    {
+     "id": "1.13",
+     "kind": "definition",
+     "name": "HasModularPrices",
+     "statement": "Heights, pure kernels of height k, mixtures of height k and rank r, b-closeness to 2^b·ℤ, (b, k, r)-approximation; modular comparison (L, t) ⪯ (M, u); prices for the trivial absolute value of ℚ respecting ⪯; modular tables d(x, y) = W({x, y}); a scene has modular prices when every finite set of sites carries a modular table realising every step.",
+     "hypotheses": [
+      "S a set (finite for (c), (d))",
+      "tensors with rational entries on layouts of finite sets"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Modular/Comparison.lean (Small, Pure, Mixture, Error, Approx, Comparison), MNP.lean (Respects, Distances), Scene/Prices.lean (ModularPrices)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.1",
+      "mathlib:finprod"
+     ],
+     "api": [
+      {
+       "name": "isModularTable_pseudometric",
+       "role": "structure",
+       "statement": "A modular table is a pseudometric (pair distance of a price)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "reflexive",
+       "kind": "characterisation",
+       "statement": "The kernel Π_s [x ~_s y] gives (L, t) ⪯ (L, t) with height 0, rank 0, error 0."
+      },
+      {
+       "name": "not below zero",
+       "kind": "non-example",
+       "statement": "If t has an entry 1, (L, t) ⪯ (M, 0) fails since |1 − 2^n z| ≥ 1 > 2^(−n)."
+      },
+      {
+       "name": "steps determine distances",
+       "kind": "non-example",
+       "statement": "Step(x, y, r), Step(x, y, r′), r ≠ r′ exclude modular prices (the linear-functional scene)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The product formula",
+   "targets": [
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "Representative",
+     "statement": "States: a positive integer t with a crude price of charge k/t for v with a flag on the sites of S; good filters (t → ∞, distances on steps, exact core distances with the flag on, the rate condition); representatives = good ultrafilters; Cold(S), Hot(S, p, k), Warm(S, k); the cold, arch and finite modes.",
+     "hypotheses": [
+      "S a scene",
+      "L a field with an absolute value v",
+      "a flag",
+      "k ∈ ℝ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PF/Rep.lean (State, Good, Rep, Cold, Hot, Warm), PF/Menu.lean (Mode)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.3",
+      "mathlib:Ultrafilter",
+      "mathlib:AbsoluteValue",
+      "mathlib:PadicComplex"
+     ],
+     "api": [
+      {
+       "name": "Representative.bind",
+       "role": "constructor",
+       "statement": "An ultrafilter-limit of representatives at one (v, flag, k) is a representative."
+      },
+      {
+       "name": "Representative.zoom",
+       "role": "functoriality",
+       "statement": "Pulling back along x ↦ r·x and dividing by r maps representatives at k to representatives at k/r."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty without determined steps",
+       "kind": "degenerate",
+       "statement": "If Step(x,y,r), Step(x,y,r′) with r ≠ r′, there are no good filters, so Cold, Hot, Warm are empty and carry no mean."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "MenuFormula",
+     "statement": "Rounds, their cost at σ, sites and a state; cards (four conditions); menus with play, eval, pay_r, scale_r; a formula for (S, K): σ₀, means on Cold(S), Hot(S, p_v, 1), Warm(S, 1) with f ≤ c, a ≤ c(pay_1), the sum over places, scale invariance of c.",
+     "hypotheses": [
+      "S a scene",
+      "K a field (a number field for formulas)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PF/Menu.lean (Round, Card, Menu, play, eval, pay, scale, Means, Formula)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.6",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.3",
+      "mathlib:Filter.limUnder"
+     ],
+     "api": [
+      {
+       "name": "PriceMenu.pay",
+       "role": "constructor",
+       "statement": "pay_r m is a menu."
+      },
+      {
+       "name": "PriceMenu.scale",
+       "role": "constructor",
+       "statement": "scale_r m is a menu for r > 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty menu",
+       "kind": "degenerate",
+       "statement": "Without cards play = floor, and every family of means satisfies the four laws with equality."
+      },
+      {
+       "name": "constant round",
+       "kind": "computation",
+       "statement": "The round 1 on the one-point layout costs 0, so play = sc(t)."
+      }
+     ]
+    },
+    {
+     "id": "2.7(S)",
+     "kind": "theorem",
+     "name": "tendsto_play_eval",
+     "statement": "For σ in a mode and P a representative at it, play_σ(m, ·) → eval_σ(m, P) along P, and P ↦ eval_σ(m, P) is bounded.",
+     "hypotheses": [
+      "σ in a mode (v, flag, k)",
+      "P a representative at (v, flag, k)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PF/Menu.lean (tendsto, bounded), PF/Rep.lean (Rep.tendsto_bind, Rep.range_compact)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:2.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "IsAdmitted",
+     "statement": "L_w and |x|_w at a place w; spots(s) = Arch K ∪ s; χ : L → ℝ/ℤ admitted at β when ‖χ(z)‖ ≤ e^β|z|; gap(K) = 16^(2n_K).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PF/Characters.lean (spots, gap), PF/Query.lean (Admits)"
+     },
+     "prerequisites": [
+      "mathlib:UnitAddCircle",
+      "mathlib:PadicComplex"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.8(a)",
+     "kind": "theorem",
+     "name": "exists_character_decomposition",
+     "statement": "If Σ_(w∈spots(s)) β(w) ≥ #spots(s)·log gap(K), every additive χ : O_K → ℝ/ℤ is Σ_(w∈spots(s)) ψ_w(w(x)) with additive ψ_w : L_w → ℝ/ℤ admitted at β(w).",
+     "hypotheses": [
+      "K a number field",
+      "s a finite set of finite places",
+      "β a real function on places",
+      "χ additive",
+      "the budget condition"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PF/Characters.lean (decompose, extend_spaced, extend_character, spots_log_nonneg), Place/Product.lean (finsum_log)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "roadmap:GeometryOfNumbersAndQuadraticArithmetic §4.4.12",
+      "roadmap:GeometryOfNumbersAndQuadraticArithmetic §4.4.14",
+      "roadmap:LocallyCompactAbelianGroups §0.5",
+      "roadmap:LocallyCompactAbelianGroups §1.4",
+      "mathlib:Algebra.norm_eq_prod_embeddings",
+      "mathlib:NumberField.prod_abs_eq_one",
+      "mathlib:Module.Baer.of_divisible"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty s, x = 0",
+       "kind": "degenerate",
+       "statement": "For s empty every ψ_w is archimedean; at x = 0 both sides vanish."
+      },
+      {
+       "name": "rationals",
+       "kind": "computation",
+       "statement": "gap(ℚ) = 256; for χ(x) = x/2 on ℤ, β ≥ 0 suffices and β = −1 fails (e^(−1) ≈ 0.367879 < 1/2)."
+      }
+     ]
+    },
+    {
+     "id": "2.8(b)",
+     "kind": "theorem",
+     "name": "exists_character_decomposition_of_covering",
+     "statement": "The decomposition of (a) holds under the weaker budget Σ_(w∈spots(s)) β(w) ≥ 2n_K·log n_K; (a) follows since #spots(s)·log gap(K) ≥ 2n_K²·log 16 ≥ 2n_K·log n_K.",
+     "hypotheses": [
+      "K a number field",
+      "s a finite set of finite places",
+      "β a real function on places",
+      "χ additive",
+      "Σ_(spots(s)) β ≥ 2n_K log n_K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PF/Characters.lean (decompose; the general budget is this roadmap's, from the filed Classification)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "roadmap:ArithmeticTensorPrices §2.5",
+      "roadmap:LocallyCompactAbelianGroups §1.4",
+      "mathlib:Module.Baer.of_divisible",
+      "mathlib:FractionalIdeal.dual"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Gaussian field",
+       "kind": "computation",
+       "statement": "ℚ(i), s = ∅, equal budgets: β ≥ log 2 gives R_w = 1 > √2/4 ≈ 0.353553, the covering radius of the codifferent."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "exists_menuFormula_of_hasModularPrices",
+     "statement": "If a scene S has modular prices (1.13) and K is a number field, a formula for (S, K) exists.",
+     "hypotheses": [
+      "S a scene with modular prices",
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/PF.lean (exists_formula) and the files of PF named in the route"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.13",
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.5",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.5",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.6",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.4",
+      "mathlib:Ultrafilter"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "hypothesis needed",
+       "kind": "non-example",
+       "statement": "The linear-functional scene has no representatives, hence no formula, and no modular prices."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Costs from a formula and chip agreement",
+   "targets": [
+    {
+     "id": "3.10",
+     "kind": "definition",
+     "name": "innerToll",
+     "statement": "Inner data (σ in a mode with the flag on), cold(σ), fin(v); the price of a state at |·|^(k/t); assets (devices with values in a commutative L-algebra up to ≡) with sum and coin; ledgers (A = L^α) and their cost; stamps; front and rear of a sensor; raw ledgers; spot_x(i); toll_m(x).",
+     "hypotheses": [
+      "S a scene",
+      "K a field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Aero/Inner.lean (Inner, cold, fin, w, price), Aero/Asset.lean, Ledger.lean, Stamp.lean, Raw.lean, Hub.lean, Quote.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:2.6",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.5",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.5"
+     ],
+     "api": [
+      {
+       "name": "ledgerCost_congr",
+       "role": "compatibility",
+       "statement": "The cost of a ledger depends only on its ≡-class; sums of assets are well defined; coin(0) is the unit."
+      },
+      {
+       "name": "spot_tendsto",
+       "role": "evaluation",
+       "statement": "For valid x, the raw-ledger cost is real and ≥ 0, spot_x converges along every representative, and the limits are bounded."
+      }
+     ],
+     "tests": [
+      {
+       "name": "state price",
+       "kind": "computation",
+       "statement": "fin(v), p = 3, t_i = 2: w_i(3) = 3^(−1/2) ≈ 0.577350; cold(σ) gives the trivial absolute value."
+      },
+      {
+       "name": "two records",
+       "kind": "compatibility",
+       "statement": "The raw ledger of record(p, id) + record(q, id) is wire_pq(α), of cost d_i(p, q)·log#α → d·log#α: the pair law."
+      },
+      {
+       "name": "size-0 sensor",
+       "kind": "degenerate",
+       "statement": "plus = minus, distance 0, coin(−hc(0, 0)) = coin(0)."
+      }
+     ]
+    },
+    {
+     "id": "3.10(a)",
+     "kind": "theorem",
+     "name": "exists_chipEngine_of_rep",
+     "statement": "For every field K, prime p, ring map v : K → ℂ_p, representative r in Hot(S, p, 1) and set R there is an engine E_r over R at v with E_r(c, empty tape) = lim_r spot_c for valid c; for each c these limits are bounded in r. In particular for every number field K.",
+     "hypotheses": [
+      "K a field",
+      "p prime",
+      "v : K → ℂ_p",
+      "r ∈ Hot(S, p, 1)",
+      "R a set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Aero/Chipped.lean (engine, engine_empty)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:1.5",
+      "target:2.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10(b)",
+     "kind": "theorem",
+     "name": "chipAgreement_of_toll",
+     "statement": "If C_fin((p, v))(c) = toll_m(c) for fin(v) and every valid c, then C and v satisfy chip agreement.",
+     "hypotheses": [
+      "K a number field",
+      "C costs over (S, K)",
+      "v : K → ℂ_p",
+      "m a mean on Hot(S, p, 1)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Aero/Chipped.lean (agree)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "exists_costSystem_chipAgreement",
+     "statement": "(a) For a formula F for (S, K) there are costs C over (S, K) with chip agreement at every v : K → ℂ_p. (b) The library's C has C_cold = toll of cold(σ₀) under F's cold mean, C_fin(v) = toll of fin(ι_v) under F's mean at v, C_σ the warm cost, and the standard fees.",
+     "hypotheses": [
+      "K a number field",
+      "S a scene",
+      "F a formula for (S, K)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Aero/Result.lean (costs, Config.exists_costs)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "target:2.6",
+      "target:2.7",
+      "target:3.10",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.6",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.5",
+      "roadmap:ArithmeticTensorProductFormulaPartII §9.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fees nonnegative",
+       "kind": "computation",
+       "statement": "span(b, f) ≥ 1 and g_f ≥ 0; for band (1, 2) and a one-valued reading span = 4(log 2 + 1) ≈ 6.772589."
+      }
+     ]
+    },
+    {
+     "id": "3.11(c)",
+     "kind": "theorem",
+     "name": "exists_costSystem_of_hasModularPrices",
+     "statement": "For every scene S with modular prices and every number field K there are costs over (S, K) with chip agreement at every v : K → ℂ_p, p prime.",
+     "hypotheses": [
+      "S a scene with modular prices",
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Bank/FromScene.lean (from_scene: PF.exists_formula then AeroCost.costs)"
+     },
+     "prerequisites": [
+      "target:2.9",
+      "target:3.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.12",
+     "kind": "example",
+     "name": "manuscriptComparison",
+     "statement": "Comparison with OAI26RHE 3.1.2–3.1.4 and 3.4.1–3.4.8: nine differences (single tensors versus menus, laws versus construction, the cap, copying, the basis formula, free operations, ordered limits, the factor 2/t, partitions and embeddings). No target.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Theorem 3.5 (p. 114); 3.1.2–3.1.4 (pp. 115–120); 3.4.1–3.4.8 (pp. 173–184)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "target:2.7",
+      "target:2.9"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.5"
+   ],
+   "what": "scenes, frames, M_F, site_F; Λ; certificates and their bound; conventions on bands and places"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "the Gaussian width"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartII",
+   "sections": [
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§3.5",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§4.5",
+    "§4.6",
+    "§5.1",
+    "§5.2",
+    "§5.3",
+    "§5.4",
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§6.4",
+    "§6.5",
+    "§9.1"
+   ],
+   "what": "layouts, prices at a width, crude prices; geometry of a price; sector prices; devices, bills, ≤, ≡, models, masks, hc; widths along an air"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "the minimax lemma for means"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§2.5"
+   ],
+   "what": "covering by adelic balls"
+  },
+  {
+   "roadmap": "AmenableGroups",
+   "sections": [
+    "§6.3",
+    "§9.2",
+    "Layer 9 (addition)"
+   ],
+   "what": "amenability of abelian groups; Markov–Kakutani; the added section on invariant means on commutative semigroups"
+  },
+  {
+   "roadmap": "LocallyCompactAbelianGroups",
+   "sections": [
+    "§0.5",
+    "§1.4"
+   ],
+   "what": "discrete subgroups of ℝⁿ are lattices in their span; extension of characters"
+  },
+  {
+   "roadmap": "GeometryOfNumbersAndQuadraticArithmetic",
+   "sections": [
+    "§4.4.12",
+    "§4.4.14"
+   ],
+   "what": "transference between a lattice and its dual"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "what": "1.1–1.5; arenas from chip agreement (1.5, 3.10, 3.11)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "what": "1.2, 1.3 for its kits"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "what": "names 1.1"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "what": "Parts I–IV: 1.1–1.5, 1.13, 2.6, 2.9, 3.10 (assets, 3.10(a)), 3.11 and 3.11(c)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartX",
+   "what": "the moved-down definitions of 1.1 and 1.13"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "amenable-commutative-semigroup-means",
+   "title": "Invariant means on commutative semigroups",
+   "neededBy": [
+    "1.4(b)"
+   ],
+   "detail": "AmenableGroups §9.7 (new, end of Layer 9). Statement: every nonempty commutative semigroup M, written additively, has a mean on its bounded real functions (a positive linear functional with value 1 at the constant 1) invariant under every translation x ↦ x + a, a ∈ M. Route: the means form a nonempty convex set (evaluation at a point), weak-* compact in the dual of the bounded functions (WeakDual.isCompact_closedBall, as in §1.4 through §2.1); E ↦ (f ↦ E(f(· + a))) are continuous affine self-maps, restrictions of weak-* continuous linear maps, commuting pairwise since translations by a and b commute; §9.2 (Markov–Kakutani) gives a common fixed point. For a discrete commutative group this is §6.3. Checks: on ℕ every invariant mean vanishes on finitely supported functions; the empty semigroup has no mean. The filed route of 1.4(b) uses it; 1.4(b) and (c) also have a complete route through 1.4(a).",
+   "needs": "A translation-invariant mean on the bounded real functions of every nonempty commutative semigroup.",
+   "supplier": "AmenableGroups",
+   "section": "Layer 9: fixed points of affine actions"
+  }
+ ]
+}
