@@ -255,10 +255,12 @@ def componentCount : ℕ := Nat.card (Quot fun a c : V => ∃ i : Fin 4, (G.part
 
 /-- **Limitation by twice the total genus** (README 4.4(b) and (c)). For a port map on a finite set
 with `c` components, `#V` vertices, `E` edges and `F` cycles of the face permutation, `2c - χ`,
-`χ = #V - E + F`, is a natural number `k`, twice the total genus, and the map is limited by `k`. -/
+`χ = #V - E + F`, is twice a natural number `g`, the total genus, and the map is limited by
+`2g`. -/
 theorem exists_limited_twice_totalGenus [Fintype V] :
-    ∃ k : ℕ, (k : ℤ) = 2 * G.componentCount -
-        ((Fintype.card V : ℤ) - G.edgeCount + TauCeti.orbitCount G.facePerm) ∧ G.Limited k :=
+    ∃ g : ℕ, (2 * g : ℤ) = 2 * G.componentCount -
+        ((Fintype.card V : ℤ) - G.edgeCount + TauCeti.orbitCount G.facePerm) ∧
+      G.Limited (2 * g) :=
   sorry
 
 end PortMap
