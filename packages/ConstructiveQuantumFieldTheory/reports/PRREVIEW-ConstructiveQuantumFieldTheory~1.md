@@ -1,0 +1,10 @@
+# Review of ConstructiveQuantumFieldTheory (pull request #7674 at 572eff0)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the tests of personal mathematics and of published mathematics fail for the general framework: Layers 0–2 and 5–7 (regulators, runs and calibration, exact observable transport, selection of phases, comparison of prescriptions and regulators) carry no source locator, and the README's link "constructive QFT program" is a repository whose only commit is by the pull request's author and which lists this roadmap as its own draft. The field (mathematical physics with theorems) passes; the scalar extraction of §§4.4–4.6 has a refereed source.
+
+Field: constructive quantum field theory, with theorems on lattice laws and their limits. Sources: Sokal, Annales de l'IHP Phys. théor. 37 (1982), Lemma 2.2, pp. 337–338, read on Numdam, states the extraction of a subsequence and a law on tempered distributions from a uniform two-point bound, which carries §§4.4–4.6 in substance; Osterwalder–Schrader, Comm. Math. Phys. 31 (1973) and 42 (1975), and Aizenman–Duminil-Copin (arXiv:1912.07973) are cited for conventions only (venues as the README gives them, not opened). No section of Layers 0–8 cites a theorem of these; the one locator inside the layers is to `openai/math` (the classical O(n) files, unrefereed) for the hypothesis of §8.3. Authors and owners: `math-commons/constructive-qft` (GOALS.md linked under Downstream consumers) has one commit, by Michael R Douglas, login `mrdouglasny`, the pull request's author; its ROADMAPS.md names `ConstructiveQuantumFieldTheory`, Layers 0–8, as a draft of that program and cites no refereed paper for them. Decision 1 of the maintainers (OpenAI collection, tensor geometry) was weighed: it does not cover a framework that neither named development carries. Lowest rung: Mathlib linear algebra, filters and Schwartz space, close to what is formalised.
+
+## For the human reviewers
+
+- Whether the roadmap belongs in the project: its extraction theorem has a refereed source (Sokal 1982, Lemma 2.2), but its framework (Layers 0–2, 5–7) is the author's own program, with no refereed source cited.
