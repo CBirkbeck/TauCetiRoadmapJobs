@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DerivedDeRhamCohomology~15",
+  "head": "4c4c733d2dbb00a1921e23c238431dbcb9f78290",
+  "pr": 7897,
+  "folder": "DerivedDeRhamCohomology",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 117 changed lines since 53d7dd4; supplier addition 0.27 (p-bases of rings: formal smoothness over a perfect base, cotangent independence, derivation-count regularity criterion) and seven appended Lean declarations reviewed in full: statements, route and four Checks recomputed on explicit instances (F2[t], k[t]_(t), cusp, node, plane-union-line, purely inseparable and nonreduced negative controls); all cited Mathlib and Tau Ceti declarations opened at the pins; duplication searched in Mathlib, Tau Ceti, roadmaps on main and open pull requests (fields only elsewhere); scope checked against Berthelot-Messing 1990, de Jong 1995, Tyc 1988, Kimura-Niitsuma 1980 via arXiv:1810.11853 and arXiv:2510.10582; seeded sample outside the changed passages, not checked; automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with eleven sorry warnings only; one-tactic probes close none of the new theorems; a probe composing the three theorems as the consumer uses them elaborates.",
+  "text": "69a376d06b7fb788",
+  "supplier_gaps": "add"
+ }
+}
