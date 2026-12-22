@@ -549,7 +549,7 @@
      "id": "4.2",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensor.Press.Sale.quote",
-     "statement": "x is a quote for a tile's layout and demand (ArithmeticTensorProductFormulaPartVI §3.5) iff it is a quote (ArithmeticTensorProductFormulaPartIV §10.1) for the request with one wire per (slot, port), body to exit, demand as widths, no marks.",
+     "statement": "every quote x for a tile's layout and demand (ArithmeticTensorProductFormulaPartVI §3.5) is a quote (ArithmeticTensorProductFormulaPartIV §10.1) for the request with one wire per (slot, port), body to exit, demand as widths, no marks.",
      "hypotheses": [
       "a shape",
       "a tile"
@@ -969,10 +969,12 @@
       "target:5.1",
       "target:5.2",
       "target:6.1",
+      "target:7.1",
       "target:7.2",
       "target:7.4",
       "target:8.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV §2.1"
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.6"
      ],
      "api": [],
      "tests": []
@@ -1395,7 +1397,7 @@
      "id": "11.3",
      "kind": "example",
      "name": "TauCeti.ArithmeticTensor.Press.whatEachFormGives",
-     "statement": "Remark: given ArithmeticTensorProductFormulaPartIX §2(c), 11.1 holds vacuously and serves the proof by contradiction of its §2(a); 11.2 has no flat among its hypotheses, its hypothesis (M) is available in the tree only where a flat fails, and whether (M) holds for prices is not decided here. The term of 11.1 and its inputs (strategy, stamp, deployment and law classes; circuits, sorting and tasks), each where the library uses it.",
+     "statement": "Remark: given ArithmeticTensorProductFormulaPartIX §2.2(c), 11.1 holds vacuously and serves the proof by contradiction of ArithmeticTensorProductFormulaPartIX §2.1(a); 11.2 has no flat among its hypotheses, its hypothesis (M) is available in the tree only where a flat fails, and whether (M) holds for prices is not decided here. The term of 11.1 and its inputs (strategy, stamp, deployment and law classes; circuits, sorting and tasks), each where the library uses it.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -1543,7 +1545,7 @@
  "consumers": [
   {
    "roadmap": "ArithmeticTensorProductFormulaPartIX",
-   "what": "11.1, the feedback class, in the induction on the dimension (its §2)"
+   "what": "11.1, the feedback class, in the induction on the dimension (ArithmeticTensorProductFormulaPartIX §§2.1 and 2.2)"
   }
  ],
  "gaps": [
