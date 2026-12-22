@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankGapsOnThickCrossesPartII~2",
+  "head": "cda49c5c2076becb235cbd146cca9120083cf3fb",
+  "pr": 7710,
+  "folder": "RankGapsOnThickCrossesPartII",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review at the same head as round 1. The seeded sample of 15 sections was checked against 19 OAI26lib modules at commit 25d68c0, by declaration name and clause by clause for UniformGap, Better, RoundGap, MasterGap, BoundedExponent, Fit and room. Supplier citations were resolved against RankGapsOnThickCrosses (#7685), RankTestsAndBlockApproximation (#7661) and PlanarPricesInPositiveCharacteristic (#7654) at their heads, and against SchemeAndStackFoundations, EtaleCohomologyFoundations and AlgebraicModuliForArithmeticGeometry on main or at #7685. The SchemeAndStackFoundations additions §§0.32, 0.33 and 2.26 were reviewed and their Checks recomputed. Automatic checks all passed; the dependency check (0 problems) and the section check (0 findings) were rerun; Suggested.lean elaborates with sorry as the only warning. In scope by maintainers' decision 1.",
+  "text": "6ce75c4bdd92a270",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "cda49c5c2076becb235cbd146cca9120083cf3fb",
+   "head": "d83d5bb7d0a0b1cfde91616153e69f4719c9315f",
+   "findings": 2,
+   "lines": 18,
+   "folders": [
+    "RankGapsOnThickCrossesPartII"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: When this branch is rebased onto RankGapsOnThickCrosses, which comes earlier in the merge order and itself adds different sections §§0.32, 0.33 (and 0.34) and 2.26–2.29 to SchemeAndStackFoundatio",
+    "where": "SchemeAndStackFoundations §§0.32, 0.33, 2.26 of this pull request, renumbered at rebase",
+    "raised": "PRREVIEW-RankGapsOnThickCrossesPartII~2"
+   }
+  ]
+ }
+}
