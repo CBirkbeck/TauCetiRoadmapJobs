@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiIsometries~10",
+  "head": "667d8961aabb848d01c68fc61b0231ee73ecc20b",
+  "pr": 6800,
+  "folder": "QuasiIsometries",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review. Previous R01 (ownership against CoarseGeometryOfGroupsDictionary on main) repaired; one scope sentence left as C01. All 15 sampled targets and the headline theorems recomputed on instances; 13 locators of cornulierHarpe16 read at the text; Clay-Margalit, Bridson-Haefliger, Loeh, Milnor, Svarc not readable. 24 library declarations opened at the pins; 24 cross-roadmap citations resolved on main. Suggested.lean elaborates (11 sorry warnings only); one-tactic probe closes none. Dependency check 0 problems. Section check: 22 UNRESOLVED lines set aside as a false positive (the branch predates the dictionary on main; 0 with main's copy added, no cycle). Nine undeclared-name hits set aside (six library names, three marked proposed). Filed text: none.",
+  "text": "7f9e1209eef6399c",
+  "supplier_gaps": "add"
+ }
+}
