@@ -2,7 +2,7 @@
 
 **Summary.** The end goals this roadmap serves are, given named inputs, the two statements of DivisorClassesOnSurfacesOverFiniteFields (for smooth projective schemes of dimension at most 2 over finite fields, the classes of line bundles span the Frobenius-fixed part of ℓ-adic H²(1); for abelian varieties over global function fields, Ш is finite and the rank and leading-coefficient formula holds) and the statements on zeros, rank and Ш of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. They are reached through the failure of the patch rule proved by the diagonal argument of NoPatchRuleByDiagonalization, modulo a prime through PlanarPricesInPositiveCharacteristic and dyadically through ArithmeticTensorProductFormula; this seventh part supplies the calculus of records with sockets with which NoPatchRuleByDiagonalizationPartVIII writes one compression round, the route of the compression input of that argument.
 
-A record carries a socket, an ordered pair of keys, at each of the four ports of a vertex. A finite multiset of records is balanced, unchanged when every socket is reversed, exactly when the records can be placed on a port map whose partner darts carry reverse sockets. Kits and decks, on b ≥ 1 terminals, are finite sets of records whose assemblies with at most one root are panels; their configurations are the balanced multisets with one root. This part compares configurations along projections, splits them into windows and replaces windows by alternatives with exact bookkeeping.
+A record carries a socket, an ordered pair of keys, at each of the four ports of a vertex. A finite multiset of records is balanced, unchanged when every socket is reversed, exactly when the records can be placed on a port map whose partner darts carry reverse sockets. Kits and decks, on b ≥ 1 terminals, are finite sets of records whose nonempty assemblies with at most one root are panels with distinct sockets at distinct darts; their configurations are the balanced multisets with one root. This part compares configurations along projections, splits them into windows and replaces windows by alternatives with exact bookkeeping.
 
 The headline theorems:
 
@@ -137,7 +137,7 @@ The two presentations of {x, y} and the direction of e; the two lifts of a const
 
 ## Layer 1: Configurations of unweighted kits
 
-This layer names the data that projections compare, kits without their weights, and records three facts on their configurations: every realisation of a configuration is a panel with distinct sockets, a panel has one root, and a balanced multiset with at most one root is a configuration at exactly one input.
+This layer names the data that projections compare, kits without their weights, and records three facts on their configurations: every realisation of a configuration is a panel with distinct sockets, a panel has one root, and a nonzero balanced multiset with at most one root is a configuration at exactly one input.
 
 ### 1.1 Unweighted kits and the realisations of a configuration
 
