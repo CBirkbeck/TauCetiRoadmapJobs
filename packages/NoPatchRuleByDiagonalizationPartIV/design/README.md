@@ -197,7 +197,7 @@ Proved in OAI26lib at D/DSL.lean (Codec.word, Codec.bool, Codec.trivial, Codec.r
 
 Route: each code is injective because its parts are, the flags telling the cases of options and sums apart; the signed code by BooleanCircuitsAndBitArithmetic §4.2. Route detail: in full.
 
-Comparison. The numerals, products, options and sums are the fixed-width encodings of BooleanCircuitsAndBitArithmetic §§7.2 and 7.3 (its option code and disjoint-union code), whose options and sums have payloads of at least one bit; here len c = 0 is allowed. The last presentation is the two's-complement encoding of BooleanCircuitsAndBitArithmetic §7.2 with §4.2.
+Comparison. The numerals, products, options and sums are the fixed-width encodings of BooleanCircuitsAndBitArithmetic §§7.2 and 7.3 (its option code and disjoint-union code), whose options and sums have payloads of at least one bit; here len c = 0 is allowed. The last presentation is the two's-complement encoding of {z : |z| ≤ 2^n} on n + 2 bits of BooleanCircuitsAndBitArithmetic §§4.2 and 7.2: the restriction to {z : |z| ≤ 2^n} of its two's-complement encoding of [−2^(n+1), 2^(n+1)) on n + 2 bits, which uses every word.
 
 **Checks.**
 
@@ -235,6 +235,8 @@ Prove:
 - a map into a presentation c∘f of 2.1 is easy at cost k if and only if its composite with f is easy into Y at cost k;
 - a map into a product or a family is easy at cost k if and only if its components are;
 - the inclusions into options and sums keep the cost, and so do the flag of an option-valued map, the side of a sum-valued map, and the value of a map that is everywhere present (on one side).
+
+The first three hold by unfolding the definitions: the code bits of the identity are the inputs, which cost 0, those of a map into c∘f are those of its composite with f into c, and those of a map into a product or a family are those of its components. The content of 2.3 lies in the fourth, on options and sums.
 
 Proved in OAI26lib at D/DSL.lean (Codec.Easy.id) and D/DSLLogic.lean (Codec.easy_restrict_iff, Codec.easy_equiv_iff, Codec.easy_subtype_iff, Codec.easy_prod_iff, Codec.Easy.fst, Codec.Easy.snd, Codec.Easy.prod, Codec.easy_pi_iff, Codec.Easy.apply, Codec.Easy.pi, Codec.Easy.some, Codec.Easy.isSome, Codec.Easy.of_some, Codec.Easy.get, Codec.Easy.inl, Codec.Easy.inr, Codec.Easy.getLeft?, Codec.Easy.getRight?, Codec.Easy.isLeft, Codec.Easy.isRight, Codec.Easy.getLeft, Codec.Easy.getRight).
 
@@ -349,7 +351,7 @@ Proved in OAI26lib at D/DSLArithmetic.lean (Codec.easy_fin_iff, NDigits.fin, Cod
 
 Route: a word u of ⌈log₂ m⌉ bits is a code if and only if Σ u_i·2^i < m: one comparison of 3.3 with a constant. A word u of n + 2 bits codes an integer of absolute value at most 2^n if and only if Σ u_i·2^i ≤ 2^n or Σ (1 − u_i)·2^i < 2^n: two comparisons of 3.3 with n + 2 in place of n, both numbers being below 2^(n+2), at costs 3(n + 5) + 1 and, the complemented bits costing 1 each, 4(n + 5), and one ∨: 7n + 37 in all. Route detail: in full.
 
-Comparison. The tests here are the validity tests of the numeral encoding and of the two's-complement encoding on n + 2 bits of BooleanCircuitsAndBitArithmetic §7.2, counted there over B₂.
+Comparison. The test for {0, …, m − 1} is the validity test of the numeral encoding of BooleanCircuitsAndBitArithmetic §7.2. The signed test is the validity test of its two's-complement encoding of {z : |z| ≤ 2^n} on n + 2 bits, which accepts 2^(n+1) + 1 of the 2^(n+2) words; its two's-complement encoding of [−2^(n+1), 2^(n+1)) on the same n + 2 bits uses every word, and its test is the constant 1. Both tests are counted there over B₂.
 
 **Checks.**
 
