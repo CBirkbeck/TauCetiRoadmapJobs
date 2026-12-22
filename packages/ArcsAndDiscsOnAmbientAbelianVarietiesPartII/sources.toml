@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ArcsAndDiscsOnAmbientAbelianVarietiesPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "§2, the paragraph before Definition 2.2 (p. 17); Lemma 2.13 (p. 28) and its proof (p. 31); Definition 2.15 (p. 34); §24.3 with Definition 24.6 and the paragraph after it (p. 540); Theorem 24.12 (p. 543) and its proof (p. 544); Lemma 24.14 and its proof (p. 545); Definition 25.3 (pp. 546–547)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T21:39:52Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math commit 25d68c0, file paper.pdf, Apache-2.0; machine-written, not refereed. Same file and key as the rest of the family. Printed page numbers equal page positions."
+cited_for = ["Relation to the manuscript"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaAV: Inf/{Fraction, Eval, Push, Pair, Product, Group, Tracks, Standard, Action, ActEval}.lean; Smooth/{DPol, PDeriv, Affine, MultiDual, Velocity, DirsAff, Dimension, System, SystemUniq, SystemInf, SystemArith, Residual, ImplicitResidual, Discharge, VelocityArc, Arith}.lean; MX/Path/Formal.lean; Disc/Add.lean (instance SAV.smoothKit in Smooth/Discharge.lean)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Smooth/Discharge.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Smooth/Discharge.lean"
+fetched_at = "2026-12-22T21:40:43Z"
+sha256 = "e56afcd5012d3e7a797100c11310bd7e8fa2cdd899ace63228a92b7bd9ea4b96"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math commit 25d68c0, Apache-2.0; same key as the rest of the family. Keyed by ShaAV/Smooth/Discharge.lean; the 28 restated files were read through the sources service at the same commit. Consulted as text, not built; cited by file and declaration name only."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "2.10", "2.11", "2.12", "3.13", "3.14", "3.15", "4.16", "4.17", "4.18", "4.19", "4.20", "5.21"]
