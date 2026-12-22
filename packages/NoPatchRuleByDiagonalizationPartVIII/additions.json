@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "environment-sockets",
+      "supplier": "NoPatchRuleByDiagonalizationPartVIII",
+      "layer": "Layer 0: Environment sockets",
+      "id": "0.1",
+      "title": "Environment sockets over any alphabet"
+    }
+  ]
+}
