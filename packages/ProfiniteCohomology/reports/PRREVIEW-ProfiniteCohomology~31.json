@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProfiniteCohomology~31",
+  "head": "ec5c0abc5a1d13d20dece2a5231e838d44dc9489",
+  "pr": 1813,
+  "folder": "ProfiniteCohomology",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since ec5c0ab: the pull request's title and description were read against this head (this folder's diff, the supplier lists and Lean files of the other folders, the resolved gap in LocalFieldsRamificationPartII) and agree with it; previous report had no remark to carry; no seeded-sample target in a changed passage; dependency check 0 problems, section check 0 findings, the five Suggested.lean files the description names elaborate with sorry the only warning seen; fingerprint record editorial, right; Serre's text not readable (uncertified).",
+  "text": "423b95f987ef8e21",
+  "supplier_gaps": "add"
+ }
+}
