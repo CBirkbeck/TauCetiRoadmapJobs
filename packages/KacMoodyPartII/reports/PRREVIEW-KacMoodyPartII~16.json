@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KacMoodyPartII~16",
+  "head": "81ffe7cd102e063be12102468d691dc155060c2a",
+  "pr": 7743,
+  "folder": "KacMoodyPartII",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 26c2db5; the corrected 0.2 target A_Q ∩ A0 ∩ A_inf = Q was checked in both directions, with the counterexample v/(1+v^2) to the old target; the sections citing 0.2 (2.2, 5.1, 5.4, 7.7; the seeded sample 2.2, 5.4, 7.7) were rechecked against the corrected statement and their locators read in Kashiwara 1993, Banff and Bao-Wang 2016; the strengthened fingerprint record agrees; the pull request text was checked against the head and the pinned Tau Ceti LaurentRegular.lean; dependency check (0 problems), section check (0 findings) and direct elaboration (14 sorry warnings only) were rerun; every automatic check passed, none set aside; small corrections: name the pinned Tau Ceti theorems in 0.2, and unsigned QuantumEnvelopingAlgebras lists in untouched text",
+  "text": "b532182b1639e211",
+  "supplier_gaps": "add"
+ }
+}
