@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SimultaneousFeasibilityOfPricesPartIV"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 9.9 'Simultaneous feasibility' (p. 238); the hypotheses 'Realizing expressions on the chosen inputs', Definition 9.16 and 'Linearity and repeated translation' (p. 240) and 'A score bound for several demands on one input' (p. 241); Section 9.3 (from p. 242): Definition 9.20 with (9.1) (p. 246), Definition 9.24 (p. 249), the passages 'Rates within a tier and sums across tiers' with (9.3) and 'Isolating the contributions of one or two copies' (p. 251), 'Comparing two copies at the same tier' (p. 252), 'Passing to images and kernels simultaneously' and 'The local correction at a split' (p. 254), 'The discrepancy after a split' (p. 255)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T11:32:58Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 238, 240, 246, 249, 251, 252, 254 and 255). Cited by printed number and page only, never by lines of build/main.tex, which the filing used. The same work is keyed OAI26TSF in the manifests of Parts I and II of this family."
+cited_for = ["Scope", "1", "2", "7", "10", "11", "12", "13", "17", "18", "19", "20", "21"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/IPC: Bank.lean (Expedition.Ready.bank); Peel, Survey (sections 1-2); Slide, DPI, Plank, Shadow (3-5); Slice, Patch, Press, Tile, Carousel, Temper, Wedge, Flash, Together, Produce (6-12); Arm, Deck, Floor, Launch, Collect, Tab, Trio, Match, Recoup, Hybrid, Estimate, Execute (13-19); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/IPC/Bank.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/IPC/Bank.lean"
+fetched_at = "2026-12-22T11:33:03Z"
+sha256 = "65ee3decd20dfe6204d558130904f5987fcd86a9b9d4d14d9487b55f8a6a06c8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/IPC/Bank.lean (Expedition.Ready.bank, the headline). The other 28 IPC files of the Source lines were read at the same commit through the sources service to check the filed locators; all agree. Consulted as text, not built; cited by path and declaration name. The same library is keyed OAI26lib in the manifests of Parts I and II of this family."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
