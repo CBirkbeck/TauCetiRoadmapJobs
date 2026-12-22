@@ -269,3 +269,22 @@ locator = "C. R. Acad. Sci. Paris Sér. I Math. 297 (1983), no. 3, 179-182 (the 
 licence_class = "none"
 status = "waived"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/40618#issuecomment-7922930045"
+
+[[source]]
+id = "MILJV"
+authors = "J. S. Milne"
+title = "Jacobian varieties"
+year = 1986
+venue = "G. Cornell and J. H. Silverman (eds.), Arithmetic Geometry, Springer, Chapter VII"
+doi = "10.1007/978-1-4613-8655-1_7"
+locator_scheme = "theorem"
+locator = "Theorem 10.1 and its proof (pp. 198-200)"
+url = "https://www.jmilne.org/math/articles/1986c.pdf"
+fetched_from = "https://www.jmilne.org/math/articles/1986c.pdf"
+fetched_at = "2026-12-22T12:38:46Z"
+sha256 = "553ee26a78f33be6fd5bcfdd18966dfe93866338afa85bea71e269c2a41e7db4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "the author's scan of the published chapter (Milne's article 1986c); its page numbers are the printed pages of the book"
+cited_for = ["5.2"]
