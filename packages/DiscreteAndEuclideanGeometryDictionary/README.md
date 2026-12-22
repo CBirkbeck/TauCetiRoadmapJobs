@@ -869,9 +869,11 @@ API, proved here:
 
 A point set Λ with diffraction measure μ (4.3) is hyperuniform if
 μ(B_ε(0) ∖ {0})/vol(B_ε(0)) → 0 as ε → 0⁺ (AKKV25, Definition 2.8(2), p. 7; BH24, §1.1,
-pp. 1–2, and Definition 3.1, p. 11, for invariant point processes, whose centred diffraction is
-the diffraction without its atom at 0). In physical space, hyperuniformity is a number variance of
-balls of radius R that is o(R^d) (TS03, §I, equation (3), and §II, equation (41); BH24,
+pp. 1–2, and Definition 3.1, p. 11, for invariant point processes in terms of the centred
+diffraction, which for an ergodic process is the diffraction without its atom at 0 by BH24,
+Proposition 2.5, p. 9). In physical space, hyperuniformity is a number variance of balls of
+radius R that is o(R^d) (TS03, §II, equation (41), where the volume coefficient of the
+variance vanishes, and §I, equation (3), the stronger growth of order R^(d−1); BH24,
 Definition 3.2, pp. 11–12). The equivalence of the two forms for point processes is BH24,
 Theorem 1.1, p. 2, and is not stated here.
 
@@ -892,6 +894,12 @@ API, proved here:
   AKKV25, Definition 2.8(1): the mean over x ∈ B_R(0) of |#(Λ ∩ B_R(x))/vol(B_R) − C|² tends to 0,
   since the ratio tends to C uniformly. So that printed condition does not test hyperuniformity,
   and the spectral form is the definition.
+- The comparison with processes needs ergodicity. The invariant process that is ℤ + U or
+  2ℤ + 2U with probability 1/2 each, U uniform on [0, 1), is not ergodic. Its intensity is 3/4 and
+  its diffraction `(1/2)δ_ℤ + (1/8)δ_{(1/2)ℤ}` has the atom 5/8 at 0, so its centred diffraction
+  keeps the atom 5/8 − (3/4)² = 1/16 there, and the number variance of an interval of length ℓ
+  grows like ℓ²/16. Deleting the atom at 0 instead would leave no mass near 0 and call this
+  process hyperuniform. For the ergodic process ℤ + U the atom at 0 is 1 = 1², and the two agree.
 
 ### 4.5 Stealthy hyperuniform point set
 
@@ -1151,7 +1159,7 @@ API, proved here:
   circles. They are the bends of a configuration of the packing. They form the root quadruple of
   GLMWY03, Definition 3.2, p. 15: a ≤ 0 ≤ b ≤ c ≤ d and a + b + c ≥ d. That quadruple is unique in
   its orbit up to order (GLMWY03, Theorem 3.2, p. 16), and every other curvature is at least d
-  (GLMWY03, Lemma 3.1, pp. 13–15, and Theorem 3.3, p. 17).
+  (GLMWY03, Lemma 3.1, pp. 14–15, and Theorem 3.3, p. 17).
 
 **Checks.**
 
