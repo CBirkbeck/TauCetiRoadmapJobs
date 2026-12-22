@@ -1,0 +1,171 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AffineConformalEmbeddings"
+
+[[source]]
+id = "AKMPP"
+authors = "Drazen Adamovic, Victor G. Kac, Pierluigi Moseneder Frajria, Paolo Papi, Ozren Perse"
+title = "Finite vs infinite decompositions in conformal embeddings"
+year = 2015
+venue = "Communications in Mathematical Physics, 348, 445-473 (2016)"
+doi = "10.1007/s00220-016-2672-1"
+arxiv = "1509.06512v2"
+locator_scheme = "theorem"
+locator = "Corollary 2.2"
+url = "https://arxiv.org/abs/1509.06512v2"
+fetched_from = "https://arxiv.org/pdf/1509.06512v2"
+fetched_at = "2026-12-22T05:17:02Z"
+sha256 = "94ea439ad7a05a91a0f34ade0aede04e392f7b960b8a948019b3d868a388125a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["3.1"]
+
+[[source]]
+id = "DLM"
+authors = "Chongying Dong, Haisheng Li, Geoffrey Mason"
+title = "Regularity of rational vertex operator algebras"
+year = 1995
+arxiv = "q-alg/9508018v1"
+locator_scheme = "theorem"
+locator = "Definition 3.1; Proposition 3.3"
+url = "https://arxiv.org/abs/q-alg/9508018v1"
+fetched_from = "https://arxiv.org/pdf/q-alg/9508018v1"
+fetched_at = "2026-12-22T05:17:07Z"
+sha256 = "973e8b43d3a31b5e07fb1e7490d409b2f9e9c6a8d9bb61196d7183c6b7537ad2"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["1.1"]
+
+[[source]]
+id = "AdamovicPerse"
+authors = "Drazen Adamovic, Ozren Perse"
+title = "Some general results on conformal embeddings of affine vertex operator algebras"
+year = 2013
+venue = "Algebr. Represent. Theory 16 (2013), 51-64"
+arxiv = "1101.4484v2"
+locator_scheme = "theorem"
+locator = "Theorem 1.1 (proved as Theorem 2.2); Section 2; Remark 2.3"
+url = "https://arxiv.org/abs/1101.4484v2"
+fetched_from = "https://arxiv.org/pdf/1101.4484v2"
+fetched_at = "2026-12-22T05:17:21Z"
+sha256 = "4f67e5fa0049f506bf951187bbaa7b9532f87a4615eb6ec6f47ae2a2381508e9"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2; theorem numbers of the arXiv version"
+cited_for = ["2.1", "2.2", "3.1", "3.2"]
+
+[[source]]
+id = "McRae"
+authors = "Robert McRae"
+title = "Deligne tensor products of categories of modules for vertex operator algebras"
+year = 2023
+arxiv = "2304.14023v1"
+locator_scheme = "theorem"
+locator = "Section 2.4; Propositions 2.10 and 3.5; Theorems 4.11 and 5.1"
+url = "https://arxiv.org/abs/2304.14023v1"
+fetched_from = "https://arxiv.org/pdf/2304.14023v1"
+fetched_at = "2026-12-22T05:17:39Z"
+sha256 = "8fe6dcd322d19f8d8885cf911770e60a347c999c928b3c2d0d27782ff9365c96"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["1.1", "1.2"]
+
+[[source]]
+id = "HKL"
+authors = "Yi-Zhi Huang, Alexander Kirillov, James Lepowsky"
+title = "Braided tensor categories and extensions of vertex operator algebras"
+year = 2014
+doi = "10.1007/s00220-015-2292-1"
+arxiv = "1406.3420v1"
+locator_scheme = "theorem"
+locator = "Theorems 3.2 and 3.4"
+url = "https://arxiv.org/abs/1406.3420v1"
+fetched_from = "https://arxiv.org/pdf/1406.3420v1"
+fetched_at = "2026-12-22T05:17:53Z"
+sha256 = "a820ea3b268209f32b11a2be917d1a1da9fda1b26a79626156e2b13016bb2645"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["4.1", "4.2"]
+
+[[source]]
+id = "CKM"
+authors = "Thomas Creutzig, Shashank Kanade, Robert McRae"
+title = "Tensor categories for vertex operator superalgebra extensions"
+year = 2017
+venue = "Mem. Amer. Math. Soc. 295 (2024), no. 1472"
+doi = "10.1090/memo/1472"
+arxiv = "1705.05017v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.65"
+url = "https://arxiv.org/abs/1705.05017v2"
+fetched_from = "https://arxiv.org/pdf/1705.05017v2"
+fetched_at = "2026-12-22T05:18:17Z"
+sha256 = "5df2f05f8cb8f7399257fe05f1f1346e0619606ba194e83389c30fbc2baa2526"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v2"
+cited_for = ["4.2"]
+
+[[source]]
+id = "KO"
+authors = "Alexander Kirillov Jr., Viktor Ostrik"
+title = "On a q-analog of the McKay correspondence and the ADE classification of sl2 conformal field theories"
+year = 2002
+venue = "Adv. Math. 171 (2002), 183-227"
+arxiv = "math/0101219v3"
+locator_scheme = "theorem"
+locator = "Definition 1.11; Theorems 1.18, 3.3, 4.1 and 4.5"
+url = "https://arxiv.org/abs/math/0101219v3"
+fetched_from = "https://arxiv.org/pdf/math/0101219v3"
+fetched_at = "2026-12-22T05:18:56Z"
+sha256 = "a7b92a227b31e94802b65254ea33b5aca5bc74b32091619a65cf20bb616d7f5b"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["4.1", "4.3"]
+
+[[source]]
+id = "LZ"
+authors = "Hanlin Lin, Hao Zheng"
+title = "Fusion categories without pivotal structures"
+year = 2026
+arxiv = "2612.20629v1"
+locator_scheme = "theorem"
+locator = "Lemma 4.1 and its proof"
+url = "https://arxiv.org/abs/2612.20629v1"
+fetched_from = "https://arxiv.org/pdf/2612.20629v1"
+fetched_at = "2026-12-22T05:19:01Z"
+sha256 = "f59698fc74b6db7298e0c9c0ab65ee257dd10ce935ecf67e9f0ba0198a2400cd"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["5.1", "5.2"]
+
+[[source]]
+id = "LWZ"
+authors = "Hanlin Lin, Yilong Wang, Hao Zheng"
+title = "Pivotal and spherical structures on fusion categories"
+year = 2026
+arxiv = "2612.20813v1"
+locator_scheme = "theorem"
+locator = "Theorem 2.1"
+url = "https://arxiv.org/abs/2612.20813v1"
+fetched_from = "https://arxiv.org/pdf/2612.20813v1"
+fetched_at = "2026-12-22T05:19:08Z"
+sha256 = "3a67cc215d981fdc410aea5687ffda19fda94ac85009dfd0742b27164f42c61a"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v1"
+cited_for = ["Downstream consumers"]
