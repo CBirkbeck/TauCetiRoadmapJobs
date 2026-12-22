@@ -252,6 +252,7 @@
      "prerequisites": [
       "roadmap:BooleanCircuitsAndBitArithmetic §1.5",
       "roadmap:BooleanCircuitsAndBitArithmetic §4.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §7.2",
       "roadmap:BooleanCircuitsAndBitArithmetic §7.3",
       "mathlib:Nat.card",
       "mathlib:Nat.clog"
@@ -870,14 +871,14 @@
      "id": "9.3",
      "kind": "theorem",
      "name": "LoadTag.verify_iff",
-     "statement": "For finite nonempty iota, finite K, ready finite-width encodings, n >= |iota| + |K| and w at least a record's width: the call passes the order-and-agreement test and is valid iff v = d o a and the call is that of the stable sorting permutation; the test has Gates 2^50 (1+n)(1+w).",
+     "statement": "For finite nonempty iota (addresses compared by their codes read as numerals), finite K, ready finite-width encodings, n >= |iota| + |K| and w at least a record's width: a call passes the test (src(i) is the code of the i-th record with its position i; the records read off tgt increase in (address, position) and agree in value at equal addresses) and is valid iff v = d o a and the call is that of the stable sorting permutation (dst = sigma^-1, src the records, tgt = src o sigma); the test has Gates 2^50 (1+n)(1+w).",
      "hypotheses": [
       "iota nonempty",
       "n >= |iota| + |K|"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "HeckeWeil/Flats/Deploy/LoadTag.lean (test, test_gates, verify_iff)"
+      "where": "HeckeWeil/Flats/Deploy/LoadTag.lean (test, test_iff, test_gates, verify_iff); Sort/Batch.lean (serial)"
      },
      "prerequisites": [
       "target:3.2",
@@ -891,7 +892,12 @@
       {
        "name": "wrong_claim",
        "kind": "non-example",
-       "statement": "d = (5,7), a = (1): v = (5) fails every call; v = (7) passes exactly one valid call."
+       "statement": "d = (5,7), a = (1), n = 3: v = (5) fails every valid call (src forced, records (1,7) and (1,5) share an address); v = (7) passes exactly one valid call (dst the identity, tgt = src)."
+      },
+      {
+       "name": "src_clause",
+       "kind": "non-example",
+       "statement": "Without the clause on src, for v = (5) the valid call with dst the identity and src = tgt the codes of ((0,5),0), ((1,7),1), ((1,7),2) passes a test of tgt alone."
       }
      ]
     },
@@ -1151,7 +1157,7 @@
    "neededBy": [
     "2.1"
    ],
-   "detail": "For complex numbers and integers P, P', Q, R, k, m >= 0: (1) finite sums lose ceil(log2|I|); (2) shifts by 2^i lose |i|; (3) Gaussian-integer coefficients with |a| <= 2^k lose k; (4) transitivity at R < min(P, Q); (5) 2^i a is P'-close to 0 for |i| >= P' + m, |a| <= 2^m. Route written in the README contract.",
+   "detail": "For complex numbers and integers P, P', Q, R, k, m >= 0: (a) finite sums lose ceil(log2|I|); (b) shifts by 2^i lose |i|; (c) Gaussian-integer coefficients with |a| <= 2^k lose k; (d) transitivity at R < min(P, Q); (e) 2^i a is P'-close to 0 for |i| >= P' + m, |a| <= 2^m. Route written in the README contract.",
    "needs": "ArithmeticTensorPrices §3.1 proves only symmetry, monotonicity and the sum of two; the general calculus of P-closeness for complex numbers is missing.",
    "supplier": "ArithmeticTensorPrices",
    "section": "Layer 3: Integral determinants under two errors (new §3.6)"
