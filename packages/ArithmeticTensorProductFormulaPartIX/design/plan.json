@@ -16,10 +16,10 @@
      "id": "1.1",
      "kind": "definition",
      "name": "Diag.machine",
-     "statement": "Grid of positions {0..E/(H J^4)-1} x {0..H-1}; databases are bit maps on positions; a program assigns to each position an equation (two positions, a binary Boolean function); a database satisfies a program when every bit is the named function of its two named bits. A display (enable flag, exponent in Z(r^3 E), per tick a setting and slot addresses) is placed injectively at positions; M(a, w') = sum over databases satisfying a with flag 1 of w'(command of the database). Loading: for every plan p at the scale there is a program a with M(a, w') = sum_b w'(m_b) over the bit strings b at which p gives a command m_b, for every w'.",
+     "statement": "Grid of positions {0..E/(H J^4)-1} x {0..H-1} (rows x lanes); databases are bit maps on positions; a program assigns to each position an equation (two positions, a binary Boolean function); a database satisfies a program when every bit is the named function of its two named bits. A display (enable flag, exponent in Z(r^3 E), per tick a setting and slot addresses) is placed by lanes: a bijection stripe from ticks to batches {0..T/H-1} x lanes and an injection of the control bits and of the pairs (batch, field bit) into the rows put the flag and exponent on lane 0 and the setting and addresses of tick t on the lane of stripe(t), at the rows of its batch; M(a, w') = sum over databases satisfying a with flag 1 of w'(command of the database). Loading: for every plan p at the scale there is a program a with M(a, w') = sum_b w'(m_b) over the bit strings b at which p gives a command m_b, for every w'.",
      "hypotheses": [
-      "c a scale (ArithmeticTensorProductFormulaPartIV 1.1)",
-      "p a plan at c (ArithmeticTensorProductFormulaPartIV 6.2)",
+      "c a scale (ArithmeticTensorProductFormulaPartIV §1.1)",
+      "p a plan at c (ArithmeticTensorProductFormulaPartIV §6.2)",
       "w' : commands -> Q arbitrary"
      ],
      "locator": {
@@ -27,10 +27,11 @@
       "where": "HeckeWeil/Flats/Diag/Machine.lean (rows, Position, Base, Software, Display, location, command, runs, machine, load_plan); HeckeWeil/Flats/Diag/Program.lean (Eqn, Sat, program)"
      },
      "prerequisites": [
-      "roadmap:ArithmeticTensorProductFormulaPartIV 1.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 3.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 3.3",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 6.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.2",
       "roadmap:BooleanCircuitsAndBitArithmetic §3.2"
      ],
      "api": [
@@ -57,7 +58,7 @@
      "id": "1.2",
      "kind": "construction",
      "name": "Diag.plant",
-     "statement": "Rails are maps lanes -> {0,1}^m with n = m*H; (i) n <= E <= n + E/r^900; (ii) for every unlaning there are maps rails and software from exteriors, each output bit one exterior bit, and plant(a, rho) with rails(plant(a, rho)) = rho and software(plant(a, rho)) = a; (iii) plant(a, rho) and plant(a, rho') agree on every exterior cell of a page whose tip under the scale's partition is tau, whenever rho(tau) = rho'(tau); (iv) the echo (rails of the two tips of every axis agree at every lane) of plant(a, rho) is the return rail ret(rho).",
+     "statement": "Rails are maps lanes -> {0,1}^m with m = |Strips| - |Chip| and n = m*H, where per tip and lane |Strips| = (P/q/T)*(n_ex*q/H), one bit each, so |Strips|*H = E - E/r^1000; (i) is n = E - E/r^1000 - |Chip|*H with |Chip|*H + E/r^1000 <= E/r^900; (i) n <= E <= n + E/r^900; (ii) for every unlaning there are maps rails and software from exteriors, each output bit one exterior bit, and plant(a, rho) with rails(plant(a, rho)) = rho and software(plant(a, rho)) = a; (iii) plant(a, rho) and plant(a, rho') agree on every exterior cell of a page whose tip under the scale's partition is tau, whenever rho(tau) = rho'(tau); (iv) the echo (rails of the two tips of every axis agree at every lane) of plant(a, rho) is the return rail ret(rho).",
      "hypotheses": [
       "c a scale with its partition",
       "an unlaning of c"
@@ -68,11 +69,11 @@
      },
      "prerequisites": [
       "target:1.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 1.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 6.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 6.3",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 7.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 7.2"
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.2"
      ],
      "api": [
       {
@@ -108,11 +109,11 @@
      "id": "1.3",
      "kind": "theorem",
      "name": "Diag.compile",
-     "statement": "Lane derivations: derivations of BooleanCircuitsAndBitArithmetic 1.5 over B2 on situations Sigma x G (G the lanes) in which a step may also be a slide (s, l) -> u(s, l + delta) of an available signal by a fixed delta, lane codes free. (i) A lane derivation of n steps gives a lane rule system (b(v,l) = omega(b(v1, l + d1), b(v2, l + d2))) whose obeying assignments agreeing with the start signals are exactly one. (ii) A sign map on (exterior, exponent index in Z(E s^400), guesses) x lanes derived in at most E/H*s^360 lane steps from the exterior bits laid out by an unlaning, the index bits and the own lane's guesses compiles to a prepared network g with coeff_g(u, x, j) = sum over guesses of the product over lanes of the sign map.",
+     "statement": "Lane derivations: derivations of BooleanCircuitsAndBitArithmetic 1.5 over B2 on situations Sigma x G (G the lanes) in which a step may also be a slide (s, l) -> u(s, l + delta) of an available signal by a fixed delta, lane codes free. (i) A lane derivation of n steps gives a lane rule system with the start signals as start variables, which carry no rule, and n further variables, each with a rule b(v,l) = omega(b(v1, l + d1), b(v2, l + d2)), whose obeying assignments agreeing with the start signals are exactly one. (ii) For a guess set Gamma with |Gamma| <= E/H*s^360 and an injection pin of the exterior pairs into R x slices with |R| <= E/H*s^360 (exterior bit at r on lane l: bit u(l)_2 of x(o) if pin(o) = (r, u(l)_1), else 0), a sign map on (exterior, exponent index in Z(E s^400), guesses) x lanes derived in at most E/H*s^360 lane steps from the exterior bits at R, the index bits and the own lane's guesses compiles to a prepared network g with coeff_g(u, x, j) = sum over guesses of the product over lanes of the sign map.",
      "hypotheses": [
       "G an additive group (the lanes)",
       "c a scale, u an unlaning",
-      "budget E/H*s^360"
+      "budget E/H*s^360 on the steps, on |Gamma| and on |R| for the injection pin of the exterior pairs into R x slices"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -121,9 +122,9 @@
      "prerequisites": [
       "roadmap:BooleanCircuitsAndBitArithmetic §1.5",
       "roadmap:BooleanCircuitsAndBitArithmetic §3.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 1.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 3.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.3",
       "gap:lane-derivations-with-slides"
      ],
      "api": [
@@ -143,6 +144,11 @@
        "name": "one_lane",
        "kind": "compatibility",
        "statement": "For G = {0}, slides are identities and (i) is BooleanCircuitsAndBitArithmetic 3.1."
+      },
+      {
+       "name": "guesses_bounded",
+       "kind": "non-example",
+       "statement": "A prepared network has |coeff_g| <= 2^(6 E s^400) (at most E s^400 cells, six cabling bits each); the constant sign 1, derived with no step, has sum over guesses 2^(H |Gamma|), so (ii) fails for |Gamma| > 6 E s^400 / H without the bound; with |Gamma| <= E/H*s^360 the count is at most 2^(E s^360)."
       }
      ]
     },
@@ -154,7 +160,8 @@
      "hypotheses": [
       "c a scale",
       "u an unlaning",
-      "f a fast function (ArithmeticTensorProductFormulaPartIV 7.1)"
+      "f a fast function (ArithmeticTensorProductFormulaPartIV §7.1)",
+      "the guess set and the exterior rows of the dispatch map within the bounds of 1.3(ii)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -164,11 +171,11 @@
       "target:1.1",
       "target:1.2",
       "target:1.3",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 3.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 3.3",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 4.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 6.3",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 7.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §4.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.1",
       "roadmap:BooleanCircuitsAndBitArithmetic §8.3",
       "roadmap:BooleanCircuitsAndBitArithmetic §8.4",
       "roadmap:BooleanCircuitsAndBitArithmetic §10.1"
@@ -191,7 +198,7 @@
      "id": "1.5",
      "kind": "theorem",
      "name": "Diag.diagonal",
-     "statement": "For every scale c, Feedback(c) and Speed(c) imply Trip(c). Hence the diagonal class (D) of ArithmeticTensorProductFormulaPartIV 8.1: for every k (in particular k >= 2), Large_k(Feedback -> (Speed -> Trip)).",
+     "statement": "For every scale c, Feedback(c) and Speed(c) imply Trip(c). Hence the diagonal class (D) of ArithmeticTensorProductFormulaPartIV §8.1: for every k (in particular k >= 2), Large_k(Feedback -> (Speed -> Trip)).",
      "hypotheses": [
       "c any scale; no hypothesis on k"
      ],
@@ -203,15 +210,15 @@
       "target:1.1",
       "target:1.2",
       "target:1.4",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 1.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 1.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 2.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 5.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 6.4",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 7.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 7.3",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 7.4",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 8.1"
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §5.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §8.1"
      ],
      "api": [
       {
@@ -224,7 +231,7 @@
       {
        "name": "precisions",
        "kind": "computation",
-       "statement": "10rE-closeness twice gives rE-closeness by ArithmeticTensorProductFormulaPartIV 2.1(v) since rE < 10rE."
+       "statement": "10rE-closeness twice gives rE-closeness by ArithmeticTensorProductFormulaPartIV §2.1(v) since rE < 10rE."
       },
       {
        "name": "payment",
@@ -248,7 +255,7 @@
      "id": "2.1",
      "kind": "theorem",
      "name": "Flats.step",
-     "statement": "(a') Let k >= 1. If, at k: not (F_(k+1)) gives Large_k(Feedback) and Large_k(Speed); Large_k(Feedback -> (Speed -> Trip)); and (F_k) gives Large_k(not Trip); then (F_k) implies (F_(k+1)). (a) Given the classes (F), (S), (D), (B) of ArithmeticTensorProductFormulaPartIV 8.1: for every k >= 2, (F_k) implies (F_(k+1)). The law class (L) is the conjunction of ArithmeticTensorPricesPartII 8.4(a)-(d), 9.0(a) and ArithmeticTensorProductFormulaPartIII 5.2(a); no class is defined here.",
+     "statement": "(a') Let k >= 1. If, at k: not (F_(k+1)) gives Large_k(Feedback) and Large_k(Speed); Large_k(Feedback -> (Speed -> Trip)); and (F_k) gives Large_k(not Trip); then (F_k) implies (F_(k+1)). (a) Given the classes (F), (S), (D), (B) of ArithmeticTensorProductFormulaPartIV §8.1: for every k >= 2, (F_k) implies (F_(k+1)). The law class (L) has seventeen statements on dual-test prices, among them ArithmeticTensorPricesPartII §8.4(a)-(d), §9.0(a) and ArithmeticTensorProductFormulaPartIII §5.2(a); no class is defined here.",
      "hypotheses": [
       "k >= 1 in (a'), k >= 2 in (a)"
      ],
@@ -258,8 +265,8 @@
      },
      "prerequisites": [
       "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 1.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 8.1"
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §8.1"
      ],
      "api": [],
      "tests": [
@@ -274,7 +281,7 @@
      "id": "2.2",
      "kind": "theorem",
      "name": "Flats.api",
-     "statement": "(b) Given (F), (S), (D), (B) and the plane of (L) at Q (ArithmeticTensorPricesPartII 8.4(d)): (F_k) for every k >= 0. (c) For every integer k >= 0 some dual-test price over Q on R^k has the Euclidean distance as wire pseudometric; hence (F_E) for every finite-dimensional E (ArithmeticTensorProductFormulaPartIII 2.1(i)) and, over every field K' of characteristic 0, some dual-test price on R^k has Euclidean wires (ArithmeticTensorPricesPartII 8.4(c)). The classes: (F) ArithmeticTensorProductFormulaPartVII 11.1(i), (S) ArithmeticTensorProductFormulaPartVIII 14.2(c), (D) 1.5, (B) ArithmeticTensorProductFormulaPartV 10.1.",
+     "statement": "(b) Given (F), (S), (D), (B) and the plane of (L) at Q (ArithmeticTensorPricesPartII 8.4(d)): (F_k) for every k >= 0. (c) For every integer k >= 0 some dual-test price over Q on R^k has the Euclidean distance as wire pseudometric; hence (F_E) for every finite-dimensional E (ArithmeticTensorProductFormulaPartIII §2.1(i)) and, over every field K' of characteristic 0, some dual-test price on R^k has Euclidean wires (ArithmeticTensorPricesPartII 8.4(c)). The classes: (F) ArithmeticTensorProductFormulaPartVII §11.1(i), (S) ArithmeticTensorProductFormulaPartVIII §14.2(c), (D) 1.5, (B) ArithmeticTensorProductFormulaPartV §10.1.",
      "hypotheses": [
       "k >= 0",
       "K' any field of characteristic 0"
@@ -291,17 +298,17 @@
       "roadmap:ArithmeticTensorProductFormulaPartIII §14.1",
       "roadmap:ArithmeticTensorPricesPartII §8.4",
       "roadmap:PlanarPricesInPositiveCharacteristic §2.4",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 1.2",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 8.1",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 9.4",
-      "roadmap:ArithmeticTensorProductFormulaPartIV 10.4",
-      "roadmap:ArithmeticTensorProductFormulaPartV 6.4",
-      "roadmap:ArithmeticTensorProductFormulaPartV 7.3",
-      "roadmap:ArithmeticTensorProductFormulaPartV 10.1",
-      "roadmap:ArithmeticTensorProductFormulaPartVI 3.8",
-      "roadmap:ArithmeticTensorProductFormulaPartVI 7.4",
-      "roadmap:ArithmeticTensorProductFormulaPartVII 11.1",
-      "roadmap:ArithmeticTensorProductFormulaPartVIII 14.2"
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §8.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.4",
+      "roadmap:ArithmeticTensorProductFormulaPartV §6.4",
+      "roadmap:ArithmeticTensorProductFormulaPartV §7.3",
+      "roadmap:ArithmeticTensorProductFormulaPartV §10.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.8",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §7.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVII §11.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVIII §14.2"
      ],
      "api": [],
      "tests": [
@@ -1003,7 +1010,7 @@
      "id": "8.3",
      "kind": "example",
      "name": "manuscript_adelic",
-     "statement": "Comparison: ACT Theorem A.1 and OAI26RHE Theorem 3.27 as in ArithmeticTensorProductFormulaPartIII 16.1-16.2, without the hypothesis of a flat.",
+     "statement": "Comparison: ACT Theorem A.1 and OAI26RHE Theorem 3.27 as in ArithmeticTensorProductFormulaPartIII §§16.1-16.2, without the hypothesis of a flat.",
      "hypotheses": [],
      "locator": {
       "source": "ACT",
@@ -1111,7 +1118,7 @@
     "§9.4",
     "§10.4"
    ],
-   "what": "scales and largeness, closeness, circuits and cost rules, sorting and lookup, paid functions, the objects at a scale with Feedback, fast functions, views, Speed and Trip, the four classes, deployment and stamps (submitted design, not yet in the merge order; cited in bare form)"
+   "what": "scales and largeness, closeness, circuits and cost rules, sorting and lookup, paid functions, the objects at a scale with Feedback, fast functions, views, Speed and Trip, the four classes, deployment and stamps (a planned part of the family, ordered before this roadmap)"
   },
   {
    "roadmap": "ArithmeticTensorProductFormulaPartV",
@@ -1120,7 +1127,7 @@
     "§7.3",
     "§10.1"
    ],
-   "what": "meshes, valid frames (the orientation class) and the barrier (submitted design, cited in bare form)"
+   "what": "meshes, valid frames (the orientation class) and the barrier (a planned part of the family, ordered before this roadmap)"
   },
   {
    "roadmap": "ArithmeticTensorProductFormulaPartVI",
@@ -1129,21 +1136,21 @@
     "§7.1",
     "§7.4"
    ],
-   "what": "the strategy class and its instance under meshes (submitted design, cited in bare form)"
+   "what": "the strategy class and its instance under meshes (a planned part of the family, ordered before this roadmap)"
   },
   {
    "roadmap": "ArithmeticTensorProductFormulaPartVII",
    "sections": [
     "§11.1"
    ],
-   "what": "the feedback class (submitted design, cited in bare form)"
+   "what": "the feedback class (a planned part of the family, ordered before this roadmap)"
   },
   {
    "roadmap": "ArithmeticTensorProductFormulaPartVIII",
    "sections": [
     "§14.2"
    ],
-   "what": "the speed class (submitted design, cited in bare form)"
+   "what": "the speed class (a planned part of the family, ordered before this roadmap)"
   },
   {
    "roadmap": "ArithmeticTensorPricesPartII",
@@ -1233,7 +1240,7 @@
    "detail": "Filed addition (filed §5 Needs). For w, w' >= 0 and families c, c' in R u {-oo} on one finite index set: soft_(w+w')(c + c') <= soft_w(c) + soft_(w')(c'); for w, w' > 0 equality iff one of (2^(c_i/w)), (2^(c'_i/w')) is a nonnegative multiple of the other; for c not identically -oo and w, w' > 0 the normalised family c' has soft_(w')(c') = 0 and soft_(w+w')(c + c') = soft_w(c). Route: Hölder with exponents (w+w')/w, (w+w')/w' (Mathlib Real.inner_le_Lp_mul_Lq_of_nonneg), equality by Young term by term (Real.young_inequality_eq_iff_of_nonneg), w = 0 or w' = 0 by monotonicity and shifts. Status T1. Written out in the README contract.",
    "needs": "ArithmeticTensorPrices §8.1 has the bounds, monotonicity, homogeneity, associativity and the mean bound of soft maxima but no Hölder inequality and no case of equality.",
    "supplier": "ArithmeticTensorPrices",
-   "section": "§8.8 (new, at the end of Layer 8: Prices over a valued field)"
+   "section": "§8.8 (new, at the end of Layer 8: Prices over a valued field, after §§8.6-8.7, which ArithmeticTensorProductFormula adds there)"
   },
   {
    "slug": "dilation-limits-of-local-prices",
@@ -1254,7 +1261,7 @@
     "1.3",
     "1.4"
    ],
-   "detail": "Derivations of BooleanCircuitsAndBitArithmetic §1.5 on situations Sigma x G with slide steps (shifts of the lane by a fixed element), their rule systems with a unique solution (the lane form of its §3.1), and the compilation of such a sign map into a prepared network of ArithmeticTensorProductFormulaPartIV 6.3. BooleanCircuitsAndBitArithmetic is an open pull request, not on main, and its §1.5 notes that the library's moves are a kind of step it does not have; stated here as 1.3.",
+   "detail": "Derivations of BooleanCircuitsAndBitArithmetic §1.5 on situations Sigma x G with slide steps (shifts of the lane by a fixed element), their rule systems with a unique solution (the lane form of its §3.1), and the compilation of such a sign map into a prepared network of ArithmeticTensorProductFormulaPartIV §6.3. BooleanCircuitsAndBitArithmetic is an open pull request, not on main, and its §1.5 notes that the library's moves are a kind of step it does not have; stated here as 1.3.",
    "needs": "No roadmap states derivations with slide steps between lanes or their compilation into prepared networks.",
    "supplier": "ArithmeticTensorProductFormulaPartIX",
    "section": "1.3 (Layer 1: the diagonal step; belongs beside BooleanCircuitsAndBitArithmetic §1.5, Layer 1: circuits over a basis)"
