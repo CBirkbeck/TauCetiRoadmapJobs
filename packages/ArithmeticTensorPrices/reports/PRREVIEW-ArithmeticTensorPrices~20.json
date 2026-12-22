@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~20",
+  "head": "23a84420de244b48bd360ada387b01f9a45e3ec4",
+  "pr": 7833,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 595a181: the changed locator sentence of 11.4 read against OAI26lib (HeckeWeil/T/Exact/Anchor.lean and the definitions of Tariff, charge, magnitude, F, Coeff.tariff and mass at commit 25d68c0): true, so the previous C01 and N02 are repaired; previous N01 stands as a format note; previous R01 (upward supplier SpectralPointsOfPlacedTensors, not on main) carried, the dependency check's failure is real. Sampled target in the change: 11.4. Elaboration: ten sorry warnings only, no set_option. Section check: 0 findings. Fingerprints: 13 transitions, kinds right. No change outside the pull request's own folders.",
+  "text": "9a57d9a22f56c077",
+  "supplier_gaps": "add"
+ }
+}
