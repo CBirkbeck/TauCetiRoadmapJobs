@@ -404,8 +404,11 @@ section u replaces the sheet by a spectral sheet isomorphic to it near the corne
 ### 2.1 The degree adjusted by point blow-ups
 
 Let k be algebraically closed. A *surface over k* is an integral scheme, projective and smooth of
-relative dimension 2 over k (in Part I a surface need not be integral). For surfaces T and S over
-k, f : T → S is *birational over k* if it is a morphism over k and an isomorphism over a nonempty
+relative dimension 2 over k (in Part I a surface need not be integral). Over the algebraically
+closed k this is the smooth projective surface of EllipticSurfacesAndUniruledness (its
+Conventions), which asks geometric integrality: over such a field that is integrality, and both
+notions of projective mean a closed subscheme of a projective space over k. For surfaces T and S
+over k, f : T → S is *birational over k* if it is a morphism over k and an isomorphism over a nonempty
 open subset of S. For line bundles L, M on a surface, L·M is the intersection pairing of
 SchemeAndStackFoundations §5.9, symmetric and bilinear. A line bundle L on X is *very ample
 relative to* f : X → Y if for some finite set I there is g : X → ℙ^I with (f, g) : X → Y × ℙ^I an
@@ -630,11 +633,11 @@ collection's Lean development.
 
 2.1 needs SchemeAndStackFoundations §§0.3, 4.11 and 5.9 with the blow-up section this roadmap adds
 to SchemeAndStackFoundations Layer 4, StableReduction §4.1, AlgebraicModuliForArithmeticGeometry
-§1.4 with the section this roadmap adds to its Layer 1, CyclotomicClassGroupsAndStickelberger §4.3
-and NeronModelsAndSemistableAbelianVarietiesPartII §4.0. 2.2 needs 1.1, 1.2 and 2.1,
-SchemeAndStackFoundations §4.13 with the connectedness section this roadmap adds to its Layer 4,
-ModularCurves §0.9, StableReduction §2.5 and CyclotomicClassGroupsAndStickelberger §4.3. 2.3 needs
-1.1 and 1.2.
+§1.4 with the section this roadmap adds to AlgebraicModuliForArithmeticGeometry Layer 1,
+CyclotomicClassGroupsAndStickelberger §4.3 and NeronModelsAndSemistableAbelianVarietiesPartII
+§4.0. 2.2 needs 1.1, 1.2 and 2.1, SchemeAndStackFoundations §4.13 with the connectedness section
+this roadmap adds to SchemeAndStackFoundations Layer 4, ModularCurves §0.9, StableReduction §2.5
+and CyclotomicClassGroupsAndStickelberger §4.3. 2.3 needs 1.1 and 1.2.
 
 ## Layer 3: families of sheets and the pencil
 
@@ -844,8 +847,9 @@ Let k be a field and d ≥ 1.
 
 Route. (a) Definitions; the remark is T1, from the coordinates: on ℙ³_k minus (0 : 0 : 0 : 1),
 (x : y : w : T) ↦ (x : y : w) is the total space of O(1), with T its tautological section. (b)
-Applied: SchemeAndStackFoundations §0.9a's certificate N·X_i^m = Σ_j b_ij·∂F/∂X_j holds with N = d
-and m = d − 1, since d·X_i^(d−1) = ±∂F_d/∂X_i for each coordinate; N is a unit of k, so the
+Applied: SchemeAndStackFoundations §0.9a's hypersurface certificate
+N·X_i^m = a_i·F + Σ_j b_ij·∂F/∂X_j holds with a_i = 0, N = d and m = d − 1, since
+d·X_i^(d−1) = ±∂F_d/∂X_i for each coordinate; N is a unit of k, so the
 surface (n = 3) and the plane curve (n = 2) are smooth and geometrically integral. The formal
 library's route lifts points across square-zero extensions of local rings, solving for the d-th
 power of a unit coordinate, and obtains connectedness, hence integrality, from the fibre of the
@@ -888,7 +892,7 @@ HermitianSurfaces/Param.lean (D, solve, change_vars, param_form, Model.factor) f
 definitions, the remark T1; (b) applied; (c), (d) T1; proved in the collection's Lean development;
 (e) and (f) T1.
 
-*Needs:* §1.1; SchemeAndStackFoundations §0.9a.
+*Needs:* §§1.1 and 1.2; SchemeAndStackFoundations §0.9a.
 
 **Checks.**
 
@@ -974,7 +978,7 @@ Transcendence/Deep/ProjectiveLine/SmoothSpec.lean; FunctionFieldBSD/FinitelyGene
 (the class Generic). Status: (b) T1 given 4.1(d) and the cited sections; proved in the collection's
 Lean development; (a) T1; (c) T1 given (b); (d) T1 given (a), 4.1(b) and 4.1(f).
 
-*Needs:* §4.1; TwistedBundlesAndHermitianPencils §§1.1, 1.2, 1.3 and 3.1;
+*Needs:* §§1.2 and 4.1; TwistedBundlesAndHermitianPencils §§1.1, 1.2, 1.3 and 3.1;
 RankGapsOnThickCrosses §1.1;
 EtaleCohomologyFoundations §§0.9, F.0.4, F.3 and F.10.2; LefschetzPencilsAndVanishingCycles §2.5;
 SchemeAndStackFoundations §2.22; PurityForFlatCohomology §§7.9 and 8.10; Tau Ceti
@@ -1086,10 +1090,11 @@ EtaleCohomologyFoundations §F.3.
 
 ### Dependencies
 
-4.1 needs 1.1 and SchemeAndStackFoundations §0.9a. 4.2 needs 4.1, TwistedBundlesAndHermitianPencils
-§§1.1–1.3 and 3.1, RankGapsOnThickCrosses §1.1, EtaleCohomologyFoundations §§F.0.4, F.3 and F.10.2
-(and EtaleCohomologyFoundations §0.9 for the Check on ℙ²_k), LefschetzPencilsAndVanishingCycles
-§2.5, SchemeAndStackFoundations §2.22 and PurityForFlatCohomology §§7.9 and 8.10. 4.3 needs 1.2,
+4.1 needs 1.1, 1.2 and SchemeAndStackFoundations §0.9a. 4.2 needs 1.2, 4.1,
+TwistedBundlesAndHermitianPencils §§1.1–1.3 and 3.1, RankGapsOnThickCrosses §1.1,
+EtaleCohomologyFoundations §§F.0.4, F.3 and F.10.2 (and EtaleCohomologyFoundations §0.9 for the
+Check on ℙ²_k), LefschetzPencilsAndVanishingCycles §2.5, SchemeAndStackFoundations §2.22 and
+PurityForFlatCohomology §§7.9 and 8.10. 4.3 needs 1.2,
 4.1 and 4.2, TwistedBundlesAndHermitianPencils §§1.1 and 4.3, SchemeAndStackFoundations §3.3,
 AlgebraicModuliForArithmeticGeometryPartII §§1.7 and 2.12, and EtaleCohomologyFoundations §F.3.
 
@@ -1102,8 +1107,8 @@ AlgebraicModuliForArithmeticGeometryPartII §§1.7 and 2.12, and EtaleCohomology
   of 4.3(b) into its deformation data. It is also planned to use Conventions (i) and (ii), 1.1
   (spectral covers and the section this roadmap adds to AlgebraicVectorBundles), 1.2(a) over a base
   and 3.1(b)–(e). That statement is one of the three inputs behind the formal counterpart of the
-  manuscript's Theorem 3.11 (OAI26TCD p. 21), on which DivisorClassesOnSurfacesOverFiniteFields is
-  planned to rest (its §7); nothing here asserts it.
+  manuscript's Theorem 3.11 (OAI26TCD p. 21), on which the planned §7 of
+  DivisorClassesOnSurfacesOverFiniteFields is to rest; nothing here asserts it.
 - Any roadmap needing spectral covers of monic polynomials over a general base, the generic
   projection of a surface to ℙ², the adjustment of a self-intersection by point blow-ups, or the
   Kummer and Brauer consequences of a Frobenius-twisted generic point that factors through a scheme
@@ -1118,12 +1123,13 @@ gauges, families of sheets and their panels (3.1), the pencil (3.2), the endpoin
 parametrisation (4.1), the Chern-class statement 4.2(a) with its endpoint case, the digit lemma,
 the lattice and the endpoint specification (4.3).
 
-It adds four sections to suppliers on the content repository's main branch, each at the end of the
-layer named, summarised below under Exact supplier contracts: AlgebraicVectorBundles §4.3 (spectral covers, characteristic
-polynomials and the local isomorphism criterion), SchemeAndStackFoundations §4.26 (the embedding of
-a blow-up by generators of its centre), SchemeAndStackFoundations §4.27 (connectedness of zero
-schemes of regular sections of ample line bundles) and AlgebraicModuliForArithmeticGeometry §1.10
-(powers and composites of relatively very ample line bundles).
+It adds four sections to three of its supplier roadmaps, each at the end of the layer named,
+summarised below under Exact supplier contracts: AlgebraicVectorBundles §4.3 (spectral covers,
+characteristic polynomials and the local isomorphism criterion), SchemeAndStackFoundations §4.26
+(the embedding of a blow-up by generators of its centre), SchemeAndStackFoundations §4.27
+(connectedness of zero schemes of regular sections of ample line bundles) and
+AlgebraicModuliForArithmeticGeometry §1.10 (powers and composites of relatively very ample line
+bundles).
 
 What it leaves to other roadmaps, by section:
 
@@ -1188,10 +1194,10 @@ another route; against 2.1–4.3:
   purity on ℙ²; here every point of the chart y + w = 1 factors after Frobenius through 𝔸², and the
   route uses H²(𝔸², ℤ/n) = 0 and Brauer injectivity, without purity (4.2);
 - (v) at the right end the manuscript needs only that transported classes come from divisors
-  modulo n, uses this at the end of the proof of its Lemma 10.3 (p. 49), where the line bundle is
-  corrected to degree zero on both branches, and remarks that spanning by divisor classes would
-  suffice (Remark 10.4, p. 50); here the lattice of 4.3(b) asks for digits, line bundles trivial
-  along D, a fixed multiplier and every r prime to n;
+  modulo n, uses this at the end of the proof of its Lemma 10.3 (pp. 49–50), where the line
+  bundle is corrected to degree zero on both branches, and remarks that spanning by divisor
+  classes would suffice (Remark 10.4, p. 50); here the lattice of 4.3(b) asks for digits, line
+  bundles trivial along D, a fixed multiplier and every r prime to n;
 - (vi) its Definition 8.2, Proposition 8.3 (p. 41) and Lemmas 8.4 (p. 42) and 8.5 (p. 44) (full
   levels, the semistable threefold with its tower, pencils with nodal members, weights) have no
   counterpart in this part; the transport of TwistedBundlesAndHermitianPencilsPartIII takes their
@@ -1229,7 +1235,7 @@ another route; against 2.1–4.3:
 - Algebra: `Matrix.aeval_self_charpoly` (Cayley–Hamilton), `Matrix.det_vandermonde`,
   `AdjoinRoot.powerBasis'` (the power basis of R[T]/(P) for monic P), `Nat.sum_four_squares`,
   `IsAlgClosed`, `iterateFrobenius` (the e-th power of the absolute Frobenius of a ring of
-  characteristic p), `IsOfFinAddOrder`.
+  characteristic p).
 
 ### From Tau Ceti
 
@@ -1303,8 +1309,9 @@ another route; against 2.1–4.3:
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 - §0.3 (relative Proj and the closed immersion defined by generators of degree one), §0.9a (the
-  smoothness certificate N·X_i^m = Σ_j b_ij·∂F/∂X_j for complete intersections, with geometric
-  integrality when the codimension is less than n), §2.22 (the Brauer group inside H²(−, 𝔾_m)),
+  smoothness certificate of a projective hypersurface, N·X_i^m = a_i·F + Σ_j b_ij·∂F/∂X_j, the
+  case c = 1 of the certificate for complete intersections, with geometric integrality when the
+  codimension is less than n), §2.22 (the Brauer group inside H²(−, 𝔾_m)),
   §3.3 (degrees of line bundles on projective curves), §4.11 (modifications and strict transforms),
   §4.13 (regular schemes, Serre's criterion and Bertini's smoothness theorem over an infinite
   field), §5.9 (the intersection pairing on a smooth projective surface, symmetric and bilinear,
@@ -1384,13 +1391,13 @@ another route; against 2.1–4.3:
 ## References
 
 - OAI26TCD: OpenAI, *The Tate conjecture for divisors in positive characteristic*, preprint,
-  December 19, 2026 edition, OpenAI Math Release, repository openai/math, folder
+  December 19, 2026 edition, OpenAI Math Release, repository openai/math at commit 25d68c0, folder
   preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026 (PDF
   paper.pdf). Not peer reviewed. Cited for comparison: §8 (pp. 40–45), Definition 8.1 and display
   (8.1) (p. 40), Definition 8.2 and Proposition 8.3 (p. 41), Lemma 8.4 (p. 42), Lemma 8.5 (p. 44),
   Lemma 10.3 (p. 49), Remark 10.4 (p. 50), Theorem 3.11 (p. 21).
 - OAI26lib: OpenAI, formal library accompanying the OpenAI Math Release preprints, repository
-  openai/math, folder lean/OAI (Lean 4 with Mathlib), at the same commit; machine-written, not
+  openai/math at commit 25d68c0, folder lean/OAI (Lean 4 with Mathlib); machine-written, not
   refereed, consulted as text. Cited by file and declaration in the Locator lines.
 - StacksVarieties: The Stacks project authors, *The Stacks project*, Chapter Varieties, Lemmas 0FD8
   and 0FD9 (Section 0FVD).

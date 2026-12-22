@@ -2,8 +2,8 @@
 
 Let `S` be a scheme, `L` an invertible sheaf on `S` with total space `V(L) = Spec_S Sym(L^∨)`, the
 linear scheme of `L^∨` (§4.1), whose `T`-points over `S` are the sections of the pulled-back sheaf
-(Tau Ceti's `totalSpaceHomIso`), `π : V(L) → S` its projection and `t ∈ Γ(V(L), π^*L)` the
-tautological section. Let `d ≥ 0` and
+(Tau Ceti's `TauCeti.AlgebraicGeometry.totalSpaceHomIso`), `π : V(L) → S` its projection and
+`t ∈ Γ(V(L), π^*L)` the tautological section. Let `d ≥ 0` and
 `P = T^d + Σ_{i<d} a_i T^i` with `a_i ∈ Γ(S, L^{⊗(d−i)})`; for `q : T → S` and `v ∈ Γ(T, q^*L)` write
 `P(v) = v^d + Σ_{i<d} q^*a_i · v^i ∈ Γ(T, q^*L^{⊗d})`. Prove the following.
 
@@ -12,7 +12,11 @@ tautological section. Let `d ≥ 0` and
   with every base change `S′ → S`; and `X_P → S` is finite locally free of rank `d`. Where `L` has a
   generator `e` on an affine open `Spec R`, write `a_i = b_i e^{d−i}` with `b_i ∈ R`; over `Spec R`,
   `X_P` is `Spec R[T]/(P_e)` for the monic `P_e = T^d + Σ_{i<d} b_i T^i`, with `t = T·e`, free over `R`
-  with basis `1, T, …, T^{d−1}` (Mathlib's `AdjoinRoot.powerBasis'`).
+  with basis `1, T, …, T^{d−1}` (Mathlib's `AdjoinRoot.powerBasis'`). For `L = 𝒪_S` on
+  `S = Spec R` this local model is Tau Ceti's zero scheme of a polynomial on the affine line,
+  `Polynomial.zeroSchemeIsoAdjoinRoot`, finite over `Spec R` by
+  `Polynomial.Monic.isFinite_zeroIdealSheaf` and of constant rank `d` for nontrivial `R` by
+  `Polynomial.Monic.finrank_zeroIdealSheaf`.
 - (b) Let `p : X → S` be finite locally free of rank `d` and `u ∈ Γ(X, p^*L)`. Multiplication by `u` is
   a homomorphism `p_*𝒪_X → p_*𝒪_X ⊗ L`; where `L` has a generator `e` and `p_*𝒪_X` a basis, the
   characteristic polynomial `T^d + Σ_{i<d} c_i T^i` of the matrix of multiplication by `u/e` gives
@@ -35,9 +39,12 @@ elements whose values at `x_1, …, x_d` form the Vandermonde matrix of the dist
 flatness of `K` over `κ(s)` and Nakayama's lemma `φ` is surjective over a neighbourhood of `s`, and a
 surjection of locally free modules of the same finite rank is an isomorphism. `X` and `Y` being
 affine over `S`, `ν` is an isomorphism over that neighbourhood.
-*Needs:* §§4.1 and 4.2; Tau Ceti `totalSpace`, `totalSpaceHomIso`, `FiniteLocallyFreeSheaf`,
-`InvertibleSheaf.zeroIdealSheaf` (the zero scheme of a section of an invertible sheaf);
-Mathlib `AdjoinRoot.powerBasis'`, `Matrix.aeval_self_charpoly`, `Matrix.det_vandermonde`.
+*Needs:* §§4.1 and 4.2; Tau Ceti `TauCeti.AlgebraicGeometry.totalSpace`,
+`TauCeti.AlgebraicGeometry.totalSpaceHomIso`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.zeroIdealSheaf` (the zero scheme of a section of an
+invertible sheaf), `Polynomial.zeroSchemeIsoAdjoinRoot`, `Polynomial.Monic.isFinite_zeroIdealSheaf`,
+`Polynomial.Monic.finrank_zeroIdealSheaf`; Mathlib `AdjoinRoot.powerBasis'`,
+`Matrix.aeval_self_charpoly`, `Matrix.det_vandermonde`.
 
 **Checks.**
 - Over `Spec k` the polynomial `T²` gives `X_{T²} = Spec k[T]/(T²)`, finite of rank 2 with a single
