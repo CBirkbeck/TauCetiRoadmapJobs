@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AffineConformalEmbeddings~1",
+  "head": "2cdb6942cd8d2744f77166579e14879dd0faf08d",
+  "pr": 7705,
+  "folder": "AffineConformalEmbeddings",
+  "date": "2026-12-22",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 7,
+  "format_notes": 4,
+  "notes": "Full review. Sample 1.1-5.3 checked against AKMPP (arXiv:1509.06512), Adamovic-Perse (arXiv:1101.4484), HKL, CKM, Kirillov-Ostrik, DLM, McRae, Lin-Zheng, Lin-Wang-Zheng at their locators. Adversarial pass computed: conformal weights and label sets of all three Layer 5 tables, S^V b = b S^U verified numerically via Kac-Peterson for C3 and G2 levels 4 with negative controls, Casimir identity of Suggested.lean verified exactly for sl3 and sl2+sl2. Counterexample (Z = F_p[x,y]/(x^2,y^2) over Z) refutes existsUnique_tensorProduct_lift. Automatic checks: none failed; reran dependency check (0 problems), section check (0 findings), citation-sign reader (1 problem, line 167); Suggested.lean elaborates with sorry warnings only; #check of all declarations done. Overlap: VertexOperatorAlgebrasAndTensorCategories sections 10.5-10.6 at the head of #6778 restate 4.2 and part of 1.1. Filed text: none.",
+  "text": "869d1c9ace01da23",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The braided equivalence of §4.2 and the regularity of tensor products in §1.1 have a second owner in the open revision of VertexOperatorAlgebrasAndTensorCategories",
+    "where": "VertexOperatorAlgebrasAndTensorCategories §§10.5–10.6 must reach main (#6778) before §§1.1 and 4.2 cite them",
+    "raised": "PRREVIEW-AffineConformalEmbeddings~1"
+   }
+  ]
+ }
+}
