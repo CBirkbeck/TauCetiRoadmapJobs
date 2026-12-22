@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StandardDistributions~5",
+  "head": "b5ce270eae58054420adb8558ef0329d5af79ed7",
+  "pr": 7877,
+  "folder": "StandardDistributions",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 79 changed lines since 84f9f72. Checked the supplier additions §3.11 and §11.6: every statement and Check recomputed (13-row adversarial table), cited Mathlib and Tau Ceti declarations opened at the pins, ownership searched in Mathlib, Tau Ceti, main and open roadmaps (none shared), and the consumer ArithmeticTensorProductFormulaPartII's uses checked clause by clause. Automatic checks all passed; dependency check rerun with 0 problems; section check 0 findings; Suggested.lean unchanged and elaborates with sorry warnings only. Seeded sample not in changed text. Previous review had no findings. Corrections: Needs lines incomplete, §3.11 placement, scope list of open targets, x > 0 in the §11.6 tail formula, thirteen nonexistent library names in untouched text; one format note on bookkeeping lists.",
+  "text": "839c8d0a5e6ad403",
+  "supplier_gaps": "add"
+ }
+}
