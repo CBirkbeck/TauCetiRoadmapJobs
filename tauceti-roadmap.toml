@@ -137,8 +137,8 @@ rounds = 2
 # `{ agent = "codex", model = "gpt-6-astra" }`.
 # Owner, 2026-12-21: the Claude review model is Opus 5.6 (it was Fable).
 passes = [
-  { agent = "claude", model = "claude-opus-5-6" },
-  { agent = "claude", model = "claude-opus-5-6" },
+  { agent = "claude", model = "fable" },
+  { agent = "claude", model = "fable" },
 ]
 # Add section-sharded passes: after its whole-document pass, every red-team job runs one more pass
 # per top-level README section that states targets (`## Layer ...`), instantiating every statement
@@ -243,18 +243,20 @@ claude_model = "claude-opus-5-5"
 timeout_minutes = 360
 # Per-lane overrides: `agent` pins the family, `model` its model; `codex_model` and `claude_model` pin
 # the model per family and leave the family to the worker. Reviews run only on the review models.
+# Owner, 2026-12-22: Fable is the Claude review model again. The CLI can continue a session that started on Opus 5.6
+# on Opus 5.5, the authoring model, so a review recorded as Opus 5.6 was not always independent of its author.
 [agents.lanes.review]
 # Package and design reviews: Astra on Codex, Opus 5.6 on Claude, and no other model: a Claude worker started
 # on another model leaves these jobs. (Owner, 2026-12-21: Opus 5.6 in place of Fable. The authoring lanes stay
 # on `[agents] claude_model`, another model, which is what `[review] separation = "agent"` asks for.)
 codex_model = "gpt-6-astra"
-claude_model = "claude-opus-5-6"
+claude_model = "fable"
 
 [agents.lanes.prreview]
 # Pull-request reviews: Astra on Codex, Opus 5.6 on Claude, and no other model (owner, 2026-12-21: Opus 5.6
 # in place of Fable). The repair such a review hands over runs on Opus 5.5 (`[prreview] repair_models`).
 codex_model = "gpt-6-astra"
-claude_model = "claude-opus-5-6"
+claude_model = "fable"
 
 [review]
 # Who counts as independent of an author. "operator": another operator login (projects with several
