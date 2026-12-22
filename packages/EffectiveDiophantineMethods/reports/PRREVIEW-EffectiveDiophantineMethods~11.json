@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveDiophantineMethods~11",
+  "head": "c6c93b1466442b7fc1a721cf90e757b5a758bcde",
+  "pr": 7885,
+  "folder": "EffectiveDiophantineMethods",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 113 changed lines since 1fa9a99. Scope (step 0): new sections are classical algebraic number theory; passes. Every statement, Check and proof step of the new §0.12 (split-prime vanishing criterion) and §0.13 (denominator/conjugate bounds, verification by reduction, one good reduction) recomputed on instances (Q(sqrt2) at 7 and 17, Q(i) at 3 and 5, Q(sqrt3) at 3, Q at 2 and 7, 2x2 all-ones matrix); all true. The 9 Mathlib declarations on the new Needs lines exist at the pin; the Kummer-Dedekind, fundamental-identity and house declarations the routes use were opened (C01). Seeded sample lies outside the changed text. Record kept: no id removed or renumbered. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with 12 sorry warnings only. Overlap with ComputationalNumberTheory, DiophantineApproximationAndTranscendence, ClassicalArithmeticCompletion, ArithmeticDynamics, PresentationsOfMonoidalCategories: nothing shared. Previous review: C01 repaired on main, N01 untouched and carried as N02.",
+  "text": "bc15ccd466c9cc9c",
+  "supplier_gaps": "add"
+ }
+}
