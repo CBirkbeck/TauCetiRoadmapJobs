@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~173",
+  "head": "77b9f38b572da108e25efc3e16594cc9a633fffc",
+  "pr": 7915,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 82 changed lines since 8894460. Checked the two supplier-addition sections appended to Layer 4 (§4.26 blow-up embedding by generators of a twisted centre with the smooth rational-point case; §4.27 Enriques–Severi–Zariski connectedness): statements, routes and all eight Checks computed; the only source locators of the change (Stacks 33.48.3 (0FD9) and 33.48.2 (0FD8)) read in the cached Stacks book, pp. 2927–2929; seven Tau Ceti declarations opened at f98bd9c3; StableReduction §4.1 and own §§0.3, 0.8, 4.11, 4.13 resolved; consumer uses in TwistedBundlesAndHermitianPencilsPartII 2.1 and 2.2(f) fit the hypotheses; duplication search over main, open heads and closest roadmaps found no other owner; copy check (8-word runs vs Stacks book, OAI26lib blow-up files, Tau Ceti docstrings) clean. Automatic checks all passed; depcheck 0 problems; sections 0 findings; lake env lean on Suggested.lean exit 0, 66 sorry warnings only. Seeded sample not in the changed text. Corrections: §4.26 id collision with #7690, §4.27 Needs line incomplete, Tau Ceti m = 2 pointer imprecise, redundant 'projective'; format note: Downstream consumers sentence.",
+  "text": "07b0e459955e2128",
+  "supplier_gaps": "add"
+ }
+}
