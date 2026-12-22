@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NormResidueIsomorphism~5",
+  "head": "5a4b33030edb62ee59ed422d45b70ec06264c3ea",
+  "pr": 7211,
+  "folder": "NormResidueIsomorphism",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 17 changed lines since 01a1800. Checked: the previous small correction (the route of §5.1 through L^res of UnstableMotivicHomotopyTheory §0.3) is repaired, with the reflection computed on connected schemes and on stalks; the new citations of UnstableMotivicHomotopyTheory §§0.3 and 1.1 read at this head; HW Example 12.14.3 and Construction 12.19 read; the pull request's title and description read against this head (six added roadmaps, supplier sections, mutual citations with NormVarietiesAndRostVarieties), nothing contradicted; all automatic checks passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning. One small correction: metadata.toml lacks core = true. Deferred finding D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "This roadmap and two of its suppliers supply each other, so supply between them has no single direction",
+    "where": "NormVarietiesAndRostVarieties §§1.2, 1.4 and SeveriBrauerVarietiesAndMerkurjevSuslin §3.4",
+    "raised": "PRREVIEW-NormResidueIsomorphism~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: `TauCetiRoadmap/NormResidueIsomorphism/metadata.toml` needs the line `core = true` after `topic = \"math.KT\"`.",
+    "where": "`core = true` in TauCetiRoadmap/NormResidueIsomorphism/metadata.toml, a file this round may not edit",
+    "raised": "PRREVIEW-NormResidueIsomorphism~5"
+   }
+  ],
+  "text": "2f896ebf6b1b62d7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5a4b33030edb62ee59ed422d45b70ec06264c3ea",
+   "head": "5a4b33030edb62ee59ed422d45b70ec06264c3ea",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
