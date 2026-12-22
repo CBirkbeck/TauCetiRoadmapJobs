@@ -37,7 +37,8 @@ roadmap defines them in its §§1.3, 1.4, 2.1, 3.2 and 3.4; a roadmap file impor
 
 Not restated: the rules of derivation with their costs (README Layers 1–4), the equation systems
 of fast presentations (README 5.3), grid realisations and their installation (README 6.1–6.3),
-image tests and padding (README 7.4), grade arithmetic (README 8.2) and the Checks. They are the README's targets on the way to the statements above.
+image tests and padding (README 7.4), grade arithmetic (README 8.2) and the Checks.
+They are the README's targets on the way to the statements above.
 -/
 
 @[expose] public section
