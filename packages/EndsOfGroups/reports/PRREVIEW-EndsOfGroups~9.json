@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EndsOfGroups~9",
+  "head": "fdb56b581bb0d7b0337faba9c0a1c47b8adf92ff",
+  "pr": 6803,
+  "folder": "EndsOfGroups",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 129 changed lines since a35c89e: previous R01 (two owners of the count of ends) repaired by citing CoarseGeometryOfGroupsDictionary §1.5 in §§1.1, 2.1, 2.3, the Dependencies, scope and supplier contracts; supplier §1.5 and its scope read on main against the changed passages; Mathlib ends declarations opened at the pin for the universe claims; QuasiIsometries §5.2 resolved at its open head; sampled targets 1.1, 2.1, 2.3 fall in the change, no source locator changed and clayMargalit17 remains unreadable; dependency check 0 problems; section check 11 UNRESOLVED, all of a roadmap on main absent from the branch's tree, set aside by name; Suggested.lean elaborates with 17 sorry warnings only; description agrees with the head.",
+  "text": "b1026c087477125b",
+  "supplier_gaps": "add"
+ }
+}
