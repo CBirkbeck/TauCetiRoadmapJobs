@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PressureLawsAndTaggedPacketsPartIX"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "3.6.5 with Definition 3.120 and Lemma 3.121 (p. 250), Lemma 3.122 (p. 251) and the proof of the token lemma (p. 254); 3.6.8 (p. 257); Lemma 3.138 (p. 276); 3.6.14 with Definition 3.139 (p. 278) and Definition 3.140 (p. 279); 3.6.15 (p. 280); 3.6.16 (p. 282)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T07:55:53Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, folder preprints/...-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions. Cited by printed numbers only, never by lines of build/main.tex. The same work and file as the key OAI26RHE of PressureLawsAndTaggedPackets and of its Parts II-VI."
+cited_for = ["3", "8", "9", "11"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Sharp/Gate: Correction, Shares, Sharing, Reserve, Tokens, Vocabulary, Perturb (restated); Patch, Crown, Prefix, Lane, Game, Width and Sharp/Layout.lean, Sharp/Zoom.lean (statements taken from Parts V-VIII); Sharp/Test/Transmission, Perturbation, Homing and Sharp/Payload/Complete.lean (consumers); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Sharp/Gate/Tokens.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Sharp/Gate/Tokens.lean"
+fetched_at = "2026-12-22T07:55:58Z"
+sha256 = "a65dbfebb612d620f7b13698639495d08c08e59c3d4ba2e0ffd8c322dabc6939"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by RankCircuits/Sharp/Gate/Tokens.lean; the other modules named in the locator were read through the sources service at the same commit (Sharp/Gate/Correction.lean from its GitHub repository page, since the raw file was refused as not a document). Consulted as text, not built. The same work as the key OAI26lib of PressureLawsAndTaggedPackets and of its Parts II-VI."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
