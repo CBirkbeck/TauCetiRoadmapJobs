@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Rank24LatticeConstructions~7",
+  "head": "29d17d80aafc69de5c4a8901f0268d2bfcaacfd7",
+  "pr": 7831,
+  "folder": "Rank24LatticeConstructions",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 7 changed lines since 3f88161. Checked the rewritten route and needs of §3.1 against Chenevier 2020 §5.1 (a), (c) and the pinned isUnimodular_lattice_iff / isUnimodular_lattice proof (needs §2.1 only); fingerprint 3.1 editorial confirmed; description bullet agrees with the head; seeded sample checked where it falls in the change (§3.1; §2.1 generators against CS82 Table V); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with eight sorry warnings; worker's checks all passed. Remarks on untouched text: the pinned Tau Ceti proves all eight Suggested.lean theorems, and four cited names are gone.",
+  "text": "944ef83490a23be7",
+  "supplier_gaps": "add"
+ }
+}
