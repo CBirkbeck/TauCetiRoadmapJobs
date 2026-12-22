@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ObstructionToMixingPartII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Definitions 8.5 and 8.6 (p. 169); Definitions 8.7–8.9 (p. 170); Theorem 12.9 (p. 338) with its paragraph 'Repeating the matrices' (p. 339); Section 12.4.2 (from p. 341), its layers and link tag (p. 341); the paragraph 'Lengths of repeated copies' (p. 345)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T15:47:49Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 169, 170, 338, 339, 341, 342 and 345). Cited by printed number and page only, never by lines of build/main.tex, which the filing used. A comparison only: no route of this roadmap takes an input from it. Same key and file as in the other packages of this family."
+cited_for = ["Scope", "22"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank: Housing/{Action, Closure, Panel, Pack, Sums, Weight, Frame, PanelFrame, Canon, DeclareACT, Block, Cert, Activate} (sections 1–7); Geo/{Tower, Population, Paint, Booth, Lights, Inventory} (sections 8–10); Geo/{Bobbin, Drum, Limits, Yards, Routes, Pad, Walk} (sections 11–15); Geo/{Stake, Switch, Basket, Faces, Expose, Balance} (sections 16–21); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Housing/Activate.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Housing/Activate.lean"
+fetched_at = "2026-12-22T15:48:18Z"
+sha256 = "602892f80fb92ad0ceca810300b102aa2d9a1b9f339363e249e56cf3b07447e7"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by EllipticRank/Housing/Activate.lean (Piece.Packed.ready, panel activation, the first headline). Housing/{Action, Panel, Pack} and Geo/{Switch, Pad, Limits, Inventory, Balance, Stake, Walk, Tower, Drum, Basket, Faces, Expose, Routes, Yards} were read at the same commit through the same service. Consulted as text for definitions and routes; nothing built. The roadmap cites the library by file path and declaration name, never by line numbers. Same key as in the other packages of this family."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]
