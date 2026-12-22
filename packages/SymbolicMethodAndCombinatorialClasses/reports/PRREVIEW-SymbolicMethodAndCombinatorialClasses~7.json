@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymbolicMethodAndCombinatorialClasses~7",
+  "head": "a7eb06539197db220940fdc0be621c75b8d7ec9e",
+  "pr": 8013,
+  "folder": "SymbolicMethodAndCombinatorialClasses",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 48 changed lines since d6212b7. Checked the supplier addition §6.6 (splitting lemma and triangle corollary): the route by hand, a full Lean proof of exists_split_of_not_crosses elaborated at the pins (also without hD), the exhaustive Check recomputed (25,216 sets, 164,992 cases, 0 failures), the Polygon.Crosses agreement, duplication against Mathlib, Tau Ceti and roadmaps (none), and the consumer use in NoPatchRuleByDiagonalizationPartVI 3.2(a). Scope: decision 1 (OAI Allowed.split, PatchCut.lean at 25d68c0) plus Flajolet–Sedgewick pp. 35–36. Automatic checks: dependency check 0 problems, section check 0 findings, lake env lean 0 errors with sorry-only warnings; the untouched missing-name and choice-in-def flags were set aside as false positives. Seeded sample not in the changed passages. Filed text: none.",
+  "text": "b542415f686a6fd5",
+  "supplier_gaps": "add"
+ }
+}
