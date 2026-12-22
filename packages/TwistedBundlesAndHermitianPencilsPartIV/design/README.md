@@ -170,11 +170,11 @@ library's files carrying the detail; "applied", a cited theorem applied with the
 formal library has a declaration with a closed proof at the locator, nothing being built here.
 
 **(ix) Formal statements.** Panels, the Godement cochain rings and Gerb(X), twisted bundles, codes of
-sheaves, paths and dilated families are in neither pinned library. The acceptance test states the
-parameter statement 11.1, which is arithmetic of natural numbers: the setup attached to a request
-and the polynomial bound on the ceiling, written as functions of (p, d, κ, c, A, h, l, N). Its module
-docstring records, for each other headline statement (0.1–0.3, 5.3, 7.5, 12.1, 12.2), the carriers
-that the pinned libraries lack.
+sheaves, paths and dilated families are in neither pinned library, so no headline statement (0.1–0.3,
+5.3, 7.5, 12.1, 12.2) is statable at the pins. The acceptance test states no theorem: its module
+docstring records, for each headline statement, the carriers that the pinned libraries lack. The
+parameter statement 11.1, arithmetic of natural numbers, is no headline: it is a target of Layer 4
+and is not stated in the acceptance test.
 
 ## Layer 0: classes carried by cochain gerbes
 
@@ -354,9 +354,9 @@ rank as in RankGapsOnThickCrosses §2.7(ii).
 
 **Checks.**
 
-- *Weight one, not minus one.* For n = 3, an object T with an automorphism ζ₃ ∈ μ₃ and A of charge g:
+- *Weight one, not minus one.* For an object T with an automorphism ζ₃ of order 3 and A of charge g:
   pullback along ζ₃ acts on V(A·T⁻¹) as multiplication by ζ₃. In the convention where inertia acts by
-  push-forward, the same module has weight −1 ≡ 2 mod 3.
+  push-forward, the same module has weight −1, ζ₃ acting by ζ₃⁻¹ = ζ₃² ≠ ζ₃.
 - *Constant rank.* On X = Spec k ⊔ Spec k with g = 1, the module of rank 1 on one copy and 2 on the
   other is locally free of weight one, but no twisted bundle of one index gives it; the equivalence
   is for constant rank #I (RankGapsOnThickCrosses §2.7, Checks).
@@ -595,10 +595,12 @@ formal library states sampling for every g (Conventions (iv)).
   sample g at n. If g^n ≠ 1, no g′ restricts to g, and sampling at n again asks nothing.
 
 - The multiplicity is the rank of Fr_(q,j,m) on a path whose total space is smooth of relative
-  dimension 2 over its base curve: the total space is then smooth of dimension 3 over k, so F_q is
-  finite and flat of rank p^(3q) (the section of SchemeAndStackFoundations Layer 0 on Frobenius on
-  line bundles, thickenings and fibres, (e)), and the pushforward of a module of rank #I has rank
-  #I·p^(3q).
+  dimension 2 over its base curve, over a perfect field k (as in 2.4, where k is algebraically
+  closed): the total space is then smooth of dimension 3 over k, so F_q is finite and flat of rank
+  p^(3q) (the section of SchemeAndStackFoundations Layer 0 on Frobenius on line bundles, thickenings
+  and fibres, (e)), and the pushforward of a module of rank #I has rank #I·p^(3q). Perfectness is
+  needed: over 𝔽̄₂ the rank of F_1 is 2³ = 8, while over k = 𝔽₂(s), where [k : k²] = 2, it is
+  2³·2 = 16 on such a total space.
 - p^q ≡ 1 mod n for infinitely many q: every multiple of Euler's totient φ(n) (p prime to n). For
   p = 2, n = 3: q = 2 gives 4 ≡ 1, q = 1 gives 2 ≢ 1.
 
@@ -735,9 +737,10 @@ RankGapsOnThickCrosses §§1.1, 2.2 and 2.3. 2.3 uses §§2.1 and 2.2, RankGapsO
 Frobenius on line bundles, thickenings and fibres, and TwistedBundlesAndHermitianPencilsPartIII
 §20.1. 2.4 uses §§2.1–2.3, RankGapsOnThickCrosses §1.2 and TwistedBundlesAndHermitianPencilsPartIII
 §20.1. 3.1 uses §§1.1 and 1.2, RankGapsOnThickCrosses §1.2, TwistedBundlesAndHermitianPencilsPartIII
-§20.1 and SchemeAndStackFoundations §0.29 with the same section of its Layer 0. 3.2 uses §1.1,
-RankGapsOnThickCrosses §1.1, TwistedBundlesAndHermitianPencilsPartIII §20.2, SchemeAndStackFoundations
-§3.3 and the same section of its Layer 0.
+§20.1 and SchemeAndStackFoundations §0.29 with the section of SchemeAndStackFoundations Layer 0 on
+Frobenius on line bundles, thickenings and fibres. 3.2 uses §1.1, RankGapsOnThickCrosses §1.1,
+TwistedBundlesAndHermitianPencilsPartIII §20.2, SchemeAndStackFoundations §3.3 and the section of
+SchemeAndStackFoundations Layer 0 on Frobenius on line bundles, thickenings and fibres.
 
 ## Layer 2: codes of sheaves at marked points
 
@@ -859,7 +862,7 @@ module M on D fit (c, r) and every j < m:
 The difference d(s − j) − q.c is one of naturals with d(s − j) > 12P ≥ q.c
 (RankTestsAndBlockApproximationPartII §3.1).
 
-Locator: OAI26lib, JetCompression/Support.lean.
+Locator: OAI26lib, JetCompression/PanelCode.lean (Supports).
 Status: definition.
 
 *Needs:* §§1.1 and 4.3; RankTestsAndBlockApproximationPartII §3.1.
@@ -1014,9 +1017,10 @@ RankTestsAndBlockApproximation §§1.1, 1.2 and 1.3.
 
 ### Examples
 
-- The code of O_(D_m) on the conic panel for a setup with q.c ≥ 14 is good of rank 1 (5.2, 5.3).
-- On the product path of a panel, the code of O_(C_(j,m)) is an iterated extension of j copies of the
-  code of O_(D_m) (6.2).
+- Given Extract(k), the code of O_(D_m) on the conic panel for a setup with q.c ≥ 14 is good of rank 1
+  (5.2, 5.3).
+- Given Extract(k), on the product path of a panel supporting (q, c) with O_(D_m) good (c, 1), the code
+  of O_(C_(j,m)) is an iterated extension of j copies of the code of O_(D_m) (6.2).
 
 ### Dependencies
 
@@ -1339,13 +1343,16 @@ jet templates on C_(j,m) of R sample at n the pullback of g to V.X. Prove: for a
 p^e ≡ 1 mod n, the templates cover slice_(E,j)(pushed_L(G, e)) with multiplicity r·p^(3e).
 
 Route (T1). Sampling applied to G_V, with g′ and G′ the pullbacks of g and G to the jet X_(j p^e),
-which restrict to the pullbacks to V.X, ι_j extending the fibre map; then 8.1, covering being kept by
+which restrict to the pullbacks to V.X, ι_j extending the fibre map. G′ has neutral restriction to
+C_(j p^e, m p^e), as sampling asks: G is calm, so its restriction to the D_(m p^e) of L is neutral,
+ι_(j p^e) maps C_(j p^e, m p^e) into that D_(m p^e), and the pullback of a neutral bundle is neutral,
+with module the pullback of its module (RankGapsOnThickCrosses §2.3). Then 8.1, covering being kept by
 isomorphism.
 
 Locator: OAI26lib, JetCompression/Synthesis.lean.
 Status: T1; proved in the collection's Lean development.
 
-*Needs:* §§2.3 and 8.1; TwistedBundlesAndHermitianPencilsPartIII §20.3.
+*Needs:* §§2.3 and 8.1; TwistedBundlesAndHermitianPencilsPartIII §20.3; RankGapsOnThickCrosses §2.3.
 
 ### 9.3 Fibre codes
 
@@ -1443,9 +1450,9 @@ adds at the end of HeightsRationalPointsAndObstructions Layer 2, AlgebraicModuli
 RankTestsAndBlockApproximation §§1.2 and 1.3, SchemeAndStackFoundations §2.6 and the section this
 roadmap adds at the end of SchemeAndStackFoundations Layer 2. 8.4 uses §§3.2 and 8.2,
 TwistedBundlesAndHermitianPencilsPartIII §20.4 and SchemeAndStackFoundations §3.3. 9.1 uses §§3.1,
-5.3, 6.2, 7.1 and 8.1 and RankTestsAndBlockApproximationPartII §4.4. 9.2 uses §§2.3 and 8.1 and
-TwistedBundlesAndHermitianPencilsPartIII §20.3. 9.3 uses §§4.2 and 4.3,
-TwistedBundlesAndHermitianPencilsPartIII §24.1, SchemeAndStackFoundations §0.29 and
+5.3, 6.2, 7.1 and 8.1 and RankTestsAndBlockApproximationPartII §4.4. 9.2 uses §§2.3 and 8.1,
+TwistedBundlesAndHermitianPencilsPartIII §20.3 and RankGapsOnThickCrosses §2.3. 9.3 uses §§4.2 and
+4.3, TwistedBundlesAndHermitianPencilsPartIII §24.1, SchemeAndStackFoundations §0.29 and
 RankGapsOnThickCrosses §1.2. 9.4 uses §§3.1, 3.2, 5.3, 6.3, 7.1, 7.3, 8.3, 8.4 and 9.1–9.3 and
 RankTestsAndBlockApproximationPartII §§3.5 and 6.5. 9.5 uses §§2.4, 5.2, 6.3, 7.3 and 9.4.
 
@@ -1580,9 +1587,9 @@ isomorphism of tuples, along which App passes (RankTestsAndBlockApproximation §
 
 - *Perfectness enters the size of M.* Over k = K(s), K perfect of characteristic 2 and s
   transcendental over K, on a panel with U.X smooth over k, the direct image along Fr_(1,h) of a
-  bundle of rank r has rank 8r (RankGapsOnThickCrossesPartII §15.2, Checks: ρ_1 = 8), so no neutral E
-  of index of size r·p² = 4r has it as vector bundle, and every hit through modules at e = 1 holds
-  with no condition. Over a perfect field the two sizes agree (10.5).
+  bundle of rank r has rank 8r (RankGapsOnThickCrossesPartII §15.2, Checks: ρ_1 = 8), so for r ≥ 1 no
+  neutral E of index of size r·p² = 4r has it as vector bundle, and every hit through modules at e = 1
+  holds with no condition; for r = 0 both sizes are 0. Over a perfect field the two sizes agree (10.5).
 
 Locator: OAI26lib, JetCompression/Output.lean (Panel.output) and JetCompression/Spec.lean
 (HitsCarrier, Compressed).

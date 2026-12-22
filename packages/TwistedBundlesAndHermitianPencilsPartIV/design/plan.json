@@ -216,7 +216,7 @@
       {
        "name": "weight_one",
        "kind": "characterisation",
-       "statement": "for n = 3 an automorphism ζ₃ acts by pullback as multiplication by ζ₃, weight 1, not 2 mod 3"
+       "statement": "for an automorphism ζ₃ of order 3 of an object, pullback acts as multiplication by ζ₃, weight 1; with inertia acting by push-forward it would act by ζ₃⁻¹ = ζ₃² ≠ ζ₃"
       },
       {
        "name": "constant_rank",
@@ -482,6 +482,11 @@
        "name": "samples_off_D",
        "kind": "degenerate",
        "statement": "if g|_D ≠ 1 no G′ has neutral restriction to C_(jp^q,mp^q), and if g^n ≠ 1 no g′ restricts to g: any jet templates sample g at n"
+      },
+      {
+       "name": "multiplicity_perfect",
+       "kind": "computation",
+       "statement": "on a path whose total space is smooth of relative dimension 2 over its base curve, over a perfect field k, F_q has rank p^(3q), so the multiplicity #I·p^(3q) is the rank of the push; over 𝔽̄₂ the rank of F_1 is 8, over k = 𝔽₂(s), [k : k²] = 2, it is 16"
       }
      ]
     },
@@ -690,7 +695,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "JetCompression/Support.lean"
+      "where": "JetCompression/PanelCode.lean (Supports)"
      },
      "prerequisites": [
       "target:1.1",
@@ -1192,7 +1197,8 @@
      "prerequisites": [
       "target:2.3",
       "target:8.1",
-      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.3"
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.3",
+      "roadmap:RankGapsOnThickCrosses §2.3"
      ],
      "api": [],
      "tests": []
@@ -1411,7 +1417,7 @@
       {
        "name": "perfect_size",
        "kind": "non-example",
-       "statement": "k = K(s), K perfect of characteristic 2, U.X smooth: the direct image along Fr_(1,h) has rank 8r, so no E of index of size 4r exists and every hit through modules at e = 1 holds with no condition"
+       "statement": "k = K(s), K perfect of characteristic 2, U.X smooth: the direct image along Fr_(1,h) of a bundle of rank r has rank 8r, so for r ≥ 1 no E of index of size 4r exists and every hit through modules at e = 1 holds with no condition; for r = 0 both sizes are 0"
       }
      ]
     },
