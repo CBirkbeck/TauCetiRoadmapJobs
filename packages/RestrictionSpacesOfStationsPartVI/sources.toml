@@ -1,0 +1,55 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RestrictionSpacesOfStationsPartVI"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 15.1 (p. 399); §15.1.5 (p. 402); Example 16.7 (p. 439); 16.1.5 with Definition 16.8, and 16.1.6 (p. 440); Theorem 16.10 (p. 441); Definition 16.11 (p. 442)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T15:02:26Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (heads of pp. 399, 402, 439-442 checked). Same key as Parts I-IV. Comparison only."
+cited_for = ["Scope", "1", "2", "4", "17", "20", "22"]
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Theorem 3.34 (p. 53)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T15:03:50Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (head of p. 53 checked). Same key as Parts I-IV. Comparison only."
+cited_for = ["4"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/Ambient/Basin: Boat, Fair, Hoist, Regatta; lean/OAI/NumberTheory/RankCircuits/Rectangle: Engine/{Dye, Stage, Marks, MarksRoll, Paints, Prune, Project, Draw}, Deck/{Tight, Bars, Sign, Bow, Rainbow, Sheet, Spool, Cut, Arc}, Vessel/{Plot, Bisect, Fill, Tide, Port, Hull, Course, Carry, Curtain, Wide, Hoist, Basket, Lift, Radar, Inlet, Hold, Wake, WakeDigit}, Lens/{Joint, Rendezvous, Glass, Sight, Shrink, Shine, Spark, Kernel}, Mail/{Prepaid, Double, Light, Spill}, Compass/{True, Sword}, Install/{Casting, Flight, Trays, Digits, Masks, Polish, Bind}; located: EllipticRank/Ambient/Lighthouse/CastOff, RankCircuits/Spindle/Prism; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Ambient/Basin/Regatta.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Ambient/Basin/Regatta.lean"
+fetched_at = "2026-12-22T15:03:50Z"
+sha256 = "85a0c71289db5c777d57420d9f65649cf15fd4e923d3b8ad88ec8c19e3601909"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed. Keyed by Basin/Regatta.lean; the other files of the locator read at the same commit. Cite by file and declaration name. Same key as Parts I-IV."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31"]
