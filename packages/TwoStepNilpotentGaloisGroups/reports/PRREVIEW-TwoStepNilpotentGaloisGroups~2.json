@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwoStepNilpotentGaloisGroups~2",
+  "head": "01adbd36b94b42561d9b721a0d4294ba326d1700",
+  "pr": 7666,
+  "folder": "TwoStepNilpotentGaloisGroups",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full re-review. The four findings, six small corrections and three format notes of the previous review are repaired. Sample: 0.3, 1.1, 1.5, 1.6, 1.7, 2.2, 2.3, 2.4, 2.5, 2.8, 2.9, 3.1, 3.4, 3.5, 3.6 read against Koymans-Pagano (arXiv:2301.10342v1) and recomputed; Shimizu Conj. 7.12 and Rem. 7.15 read. Adversarial table of 22 rows with computed values (unit classes of Q_4 modulo 8, orders of H(S0, m), the Checks on Q(sqrt(-11))). 73 cross-roadmap section citations resolved on main; 8 library declarations opened at the pin. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 14 sorry warnings only; one-tactic probe closes none. Not verifiable: printed Math. Z. pagination, Miyake-Opolka, NSW.",
+  "text": "18e57dd1fd0b0deb",
+  "supplier_gaps": "add"
+ }
+}
