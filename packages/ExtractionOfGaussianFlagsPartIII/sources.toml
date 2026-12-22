@@ -1,0 +1,37 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ExtractionOfGaussianFlagsPartIII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "§13 (p. 348); Theorem 13.5 (p. 350); §13.2.2 with Definition 13.10 (p. 354); §13.2.3 (p. 356); §13.2.4 (p. 358)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T17:28:22Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["Scope", "8", "13", "14", "17"]
+version_note = "openai/math commit 25d68c0, preprints folder, paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions (running heads of pp. 350, 354, 355, 356 and 358 checked). Cited by printed number and page, never by build/main.tex line. Comparison only (the Difference lines of §§8, 13, 14, 17)."
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/EllipticRank/XTR: Current/{Air, Kit, Room} (§1); Current/Room (§2); Current/{Energy, Action} (§3); Current/{Flip, Grain} (§4); Current/{Mask, Cycle} (§5); Current/Fall (§6); Current/Power (§7); Current/{Split, Charge} (§8); Kayak/{Slot, Pad} (§9); Kayak/{Means, Initial} (§10); Kayak/{Board, Run} (§11); Kayak/Stable (§12); Kayak/{Road, Drift} (§13); Kayak/Signal (§14); Kayak/{Shift, Spread} (§15); Empirical and Kayak/Freeze (§16); Kayak/{Mix, Focus, Raw} (§17); located: Input, BaseSpec, Stack (Part I), DAG/Gossip, DAG/Time (Part II), Metric, Cube, Tape (HyperfiniteLengthCategoriesPartVI); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Kayak/Raw.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/XTR/Kayak/Raw.lean"
+fetched_at = "2026-12-22T17:28:53Z"
+sha256 = "9ab9217cdac3092a7805ef54e05b7c4cca2c69a1af192dcfb611cb788cef9cd8"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
+version_note = "openai/math commit 25d68c0, lean/OAI; Apache-2.0; machine-written, not refereed; consulted as text, nothing built. Keyed by EllipticRank/XTR/Kayak/Raw.lean; the other 37 files of the locator were read at the same commit. Cite by file and declaration name, never by line. Headlines: Kayak/Raw.lean raw (§17(c)), Current/Charge.lean charge (§8(b)), Current/Power.lean power_law (§7)."
