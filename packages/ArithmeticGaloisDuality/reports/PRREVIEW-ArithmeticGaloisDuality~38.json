@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticGaloisDuality~38",
+  "head": "962a306834aab4bc905e2083d8e23752df410891",
+  "pr": 7247,
+  "folder": "ArithmeticGaloisDuality",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 71 changed lines since 3eab654: previous R01 (Kummer step over a field outside the numerator field) repaired, each step of the new proof sketch of R02.7.2 recomputed (cyclotomic containment, Delta-invariants, Kummer sequence, omega-eigenspace of the class group, Hochschild-Serre return), N02 repaired in the module docstring; in-roadmap inputs R02.2.1, R02.3.3, R02.4.4 opened; dependency check, section check, signs check and elaboration rerun (0 problems, sorry warnings only); fingerprints all editorial; NSW locators not verifiable (text unreadable); seeded sample outside the changed passages not reopened.",
+  "text": "83c1298d1c0c0163",
+  "supplier_gaps": "add"
+ }
+}
