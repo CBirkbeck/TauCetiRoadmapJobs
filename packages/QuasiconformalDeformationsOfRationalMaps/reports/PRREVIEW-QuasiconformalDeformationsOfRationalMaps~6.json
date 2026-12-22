@@ -1,0 +1,31 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiconformalDeformationsOfRationalMaps~6",
+  "head": "eae86af6e88e0f3161644f46a278002fe7f98013",
+  "pr": 7280,
+  "folder": "QuasiconformalDeformationsOfRationalMaps",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 4cd81a7; this round checked the pull request's title and description against the folder's 19 changed lines against main and against the head (table row, 22 files, docstring-only Lean change, no id renumbered): no sentence contradicted, nothing left unstated. Pins, FatouComponentsOfRationalMaps and PlanarQuasiconformalMaps unchanged since 4cd81a7; the Tau Ceti Riemann-Hurwitz declaration of 4.1 opened at the pin; 3 cross-roadmap citations resolved. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 12 sorry warnings only. Previous report had no finding; its small correction C01 (untouched text) is carried.",
+  "text": "00686a490b836c94",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "eae86af6e88e0f3161644f46a278002fe7f98013",
+   "head": "0c998b946582968bb314026b01f0800ea00ff66c",
+   "findings": 1,
+   "lines": 32,
+   "folders": [
+    "QuasiconformalDeformationsOfRationalMaps"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "9082ecbfecc9dfca",
+   "to": "27e025ec99b9a0f7"
+  }
+ }
+}
