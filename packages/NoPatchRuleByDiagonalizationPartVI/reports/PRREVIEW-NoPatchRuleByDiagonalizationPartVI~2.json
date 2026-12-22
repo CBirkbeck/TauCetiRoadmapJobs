@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartVI~2",
+  "head": "a7eb06539197db220940fdc0be621c75b8d7ec9e",
+  "pr": 8013,
+  "folder": "NoPatchRuleByDiagonalizationPartVI",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change since; its two small corrections and format note are repeated, one small correction added on the Scope sentence about PlanarPricesInPositiveCharacteristic 2.3). Scope in by maintainers' decision 1. All 15 sections checked against the formal library at commit 25d68c0 (15 files, every named declaration present, key statements read). Every Check recomputed (3,003 quads, 25,216 non-crossing sets, thresholds, areas, digits). 30 supplier citations resolved at main and at the open heads; both supplier additions reviewed. Dependency check and section check rerun: 0 problems. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 5 theorems; downstream statement elaborates. Filed text: 14 sections, no departure.",
+  "text": "b542415f686a6fd5",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a7eb06539197db220940fdc0be621c75b8d7ec9e",
+   "head": "65875e201a29629162b1bf85a019df3dc6add649",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "NoPatchRuleByDiagonalizationPartVI"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the third bullet of the new §6.6 in `TauCetiRoadmap/SymbolicMethodAndCombinatorialClasses/README.md` (\"Triangles of a triangulation\") needs a prose clause after the corollary, such as \"it is the ",
+    "where": "SymbolicMethodAndCombinatorialClasses §6.6, the supplier addition of this pull request",
+    "raised": "PRREVIEW-NoPatchRuleByDiagonalizationPartVI~2"
+   }
+  ]
+ }
+}
