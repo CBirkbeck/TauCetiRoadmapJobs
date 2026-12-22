@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15834 mistakes recorded on the board: 8892 misprints, 4171 errors, 2247 gaps, 524 unparsed bullets.
+15836 mistakes recorded on the board: 8894 misprints, 4171 errors, 2247 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -9720,6 +9720,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Theorem 3.2(1), printed p.16: the source says an enclosing negative-bend circle has radius 1/a; it should be −1/a; affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at becb9dc, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 3.2(2), printed p. 16: the source says the nonnegative square root is (a+b+c−d)/2 in a decreasing step; it should be (d−a−b−c)/2; affects the proof; For (2,2,3,15), the two written quantities are 4 and −4; the sum decreases by 16. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at Theorem 3.2(2), printed p.16: the source says the nonnegative square root is (a+b+c−d)/2 in a decreasing step; it should be (d−a−b−c)/2; affects the proof. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at becb9dc, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at the proof of Lemma 3.1(i), p. 14: the source says (a − b)² + (c − d)² equals (a + b)(c + d); it should be 2(a + b)(c + d), as (−1, 2, 2, 3) shows with 10 on the left; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at b4c0743, 2026-12-22, claude claude-opus-5-6).
 
 ## GLMWY05
 
@@ -10272,6 +10273,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## GT24
 
 - **Misprint** at §1.1, p. 2, continuous tilings: the source says the translates run over all of ℝᵈ and Λ tiles by Λ; it should be translates over Λ, and tiling by Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, claude claude-opus-5-6).
+- **Misprint** at §1.1, p. 2, measurable tilings: the source says the translates run over all of ℝᵈ, and that Λ tiles by Λ; it should be translates over Λ, and tiling by Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at b4c0743, 2026-12-22, claude claude-opus-5-6).
 - **Misprint** at §1.1, p. 2, the definition of a measurable tiling: the source says the translates λ + Σ run over λ in ℝᵈ; it should be λ in Λ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, claude claude-opus-5-6).
 - **Misprint** at §1.1, p. 2, the same paragraph: the source says Λ is a tiling set of ℝᵈ by Λ; it should be by Σ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#42017 at 5bec7d1, 2026-12-22, claude claude-opus-5-6).
 - **Misprint** at §1.1, printed p. 2: the source says the translates are indexed by all of ℝᵈ; it should be the specified translation set Λ; affects nothing. Found by DiscreteAndEuclideanGeometryDictionary (#41714 at 33ae36a, 2026-12-21, codex gpt-6-astra).
