@@ -1,0 +1,56 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "EllipticCurveEnvironmentsPartIII"
+
+[[source]]
+id = "OAI26BSD"
+authors = "OpenAI"
+title = "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 3.2 (p. 24); Theorem 3.7 'Elliptic transfer' (p. 25); Section 3.2.2 'Canonical metrics on parameter disks' (p. 26); Section 3.2.4 'Recovering a section from its jets' (p. 28)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T20:28:04Z"
+sha256 = "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 26 and 28 read). The printed numbers of Sections 3.2, 3.2.2, 3.2.4 and Theorem 3.7 agree with the filing. Same key and file as in the EllipticCurveEnvironments and RankAndOrderOfVanishingForRationalEllipticCurves manifests. Comparison only (filed Section 18), never a route input."
+cited_for = ["Scope", "18"]
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate-Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "theorem"
+locator = "Section 2.2 'Discriminant and height estimates for points on a torsor' and Definition 2.7 'Log root discriminant' (p. 20); Definition 2.9 'Canonical metric' (p. 22)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T20:29:02Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads of pp. 20-22 read). Same key and file as in the other manifests of the board that cite this manuscript. Comparison only (filed Section 18), never a route input."
+cited_for = ["18"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits, by path and declaration name: EC/Parameter, EC/Sampling, EC/DiskMax, EC/Coefficient, EC/Relief, EC/Coin, EC/Height, EC/SmallSeed, EC/CoeffField, EC/Fix, EC/Standard; Analytic/HW/Variable, Analytic/HW/Reduction, Analytic/HW/Local, Analytic/HW/Model (exists_short, eventually_lp, exists_env); XL/Reef/Pt, XL/Reef/Transport; Arithmetic.lean (pointRank, localFactor and the predicates owned elsewhere)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Parameter.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/EC/Parameter.lean"
+fetched_at = "2026-12-22T20:29:03Z"
+sha256 = "7a6205dfeffeee42b96aba75c634eea17591427626a4f54c3f12a4fb36f30690"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by RankCircuits/EC/Parameter.lean; the 17 further files of the locator were read at the same commit through the same service, and every filed line range lies inside its file. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. The tactic files RankCircuits/Mist and RankCircuits/Cash, named by the filing, were not read and state nothing restated here. Same key as in the EllipticCurveEnvironments, GlobalAndLocalRegisters and RankAndOrderOfVanishingForRationalEllipticCurves manifests."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
