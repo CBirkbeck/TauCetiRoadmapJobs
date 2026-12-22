@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "SmallSectionsOnAmbientAbelianVarietiesPartII"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/ShaAV/NN, by path and declaration name: Cone, ConeHeight, Detect, Select (1.1–1.4); Rank, Space, Axes (2.5); Normal and Proof (2.6, 4.15); Line, Generic (3.7); Witness, Shear (3.8); Gap (3.9); Packet (3.10); Spread (4.11); Lift (4.12); Assembly (4.13–4.15); Basic and Theory (the classes of SmallSectionsOnAmbientAbelianVarieties §8, context only)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/NN/Proof.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/NN/Proof.lean"
+fetched_at = "2026-12-22T22:00:03Z"
+sha256 = "dee45bd436cfb9e148f018da9669ac5754fd8f13faef2769472e7ec258313fa2"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0; machine-written, not refereed. Keyed by ShaAV/NN/Proof.lean (exists_nnTheory, the instances nnData and nnTheory under SmoothKit, the headline 4.15). The nineteen other files of the locator were read at the same commit through the same service; none contains sorry, admit or an axiom. Consulted as text for definitions and routes, nothing built; the roadmap cites the library by path and declaration name, never by line. Same key as in the other manifests of the family."
+cited_for = ["1.1", "1.2", "1.3", "1.4", "2.5", "2.6", "3.7", "3.8", "3.9", "3.10", "4.11", "4.12", "4.13", "4.14", "4.15"]
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "§2, the paragraph before Definition 2.2 (p. 17); Lemma 2.11 (p. 23) and its proof (pp. 23–28: the choice of g + 1 sections by a Chow form and jet determinants, p. 27; the Euler characteristic by Riemann–Roch, p. 28); §2.6, standard monomials (p. 33); Definition 2.15 and Lemma 2.16 (p. 34), the Koszul step of the proof of Lemma 2.16 (p. 35); §2.7 (p. 35); Definition 24.1 (p. 536); Lemma 24.3 (p. 537) and its proof (pp. 537–538)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T22:02:24Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf, commit 25d68c0, Apache-2.0; machine-written, not refereed. Same file (sha256) and key as the other roadmaps of the family. Printed page numbers equal page positions (running heads of pp. 17, 23, 26, 34–36, 536 and 537 checked). Cite printed numbers and pages only, never lines of build/main.tex. Comparison only (the closing subsection, filed §16), never a route input."
+cited_for = ["Relation to the manuscript"]
