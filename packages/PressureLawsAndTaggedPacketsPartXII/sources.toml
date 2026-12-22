@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PressureLawsAndTaggedPacketsPartXII"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Theorem 3.24 (p. 122); Section 3.6 (p. 242); 3.6.9 with the paragraph 'Removing a lowest digit' and Definition 3.127 (p. 261), Definition 3.128 (p. 262); 3.6.10 with Lemma 3.130 (p. 264); 3.6.11 (p. 266); 3.6.12 with Definition 3.136 (p. 273) and Definition 3.137 (p. 274); 3.6.13 with Lemma 3.138 (p. 276); 3.6.14 with Definition 3.139 (p. 278) and Definition 3.140 (p. 279); 3.6.15 (p. 280); 3.6.16 (p. 282); 3.6.17 (p. 284); Section 3.8 (p. 287)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T08:12:18Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, folder preprints/...-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked at pp. 122, 261, 264, 266, 273, 274, 276, 278, 279, 280, 282, 284, 287). Cited by printed numbers only, never by lines of build/main.tex. The same work and file as the key OAI26RHE of PressureLawsAndTaggedPackets and of its Parts II-VI."
+cited_for = ["6", "7", "9", "10", "15", "16"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits/Sharp/Protocols: Plan, Padded, Address, Raw, Tally, Trial, Slim, Margin, Finance (Layer 1); Advance, Tune, Update, MarginSharp, Perturb, CoarseShape, Sink (declarations Wing.recover_e, Kite.sink), Coarse (Layer 2); Cut, Load, Dye, Payload, Recode, Spin (Layer 3); IField, Propagate (Layer 4); with Sharp/Flowering.lean (the statement Propagate), Sharp/Target.lean (Packets, discFactor) and Analytic/Marker.lean (target); each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Sharp/Protocols/Propagate.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Sharp/Protocols/Propagate.lean"
+fetched_at = "2026-12-22T08:13:13Z"
+sha256 = "31b89bbfd4e1561379d7ef58b8fb92d5689ac3aee263ea1759b34223c4065c56"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by RankCircuits/Sharp/Protocols/Propagate.lean; the other modules named in the locator (and Sharp/Flourish.lean, Sharp/Gates.lean) were read through the sources service at the same commit. Consulted as text, not built; cited by path and declaration name only. The same work as the key OAI26lib of PressureLawsAndTaggedPackets and of its Parts II-VI."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
