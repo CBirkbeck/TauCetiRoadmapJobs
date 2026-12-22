@@ -1,0 +1,14 @@
+{"additions": [
+  {"slug": "specification-scales-and-largeness", "supplier": "ArithmeticTensorProductFormulaPartVIII", "layer": "Layer 0: the shared objects of the induction on the dimension", "id": "0.1", "title": "Scales and largeness"},
+  {"slug": "specification-closeness", "supplier": "ArithmeticTensorProductFormulaPartVIII", "layer": "Layer 0: the shared objects of the induction on the dimension", "id": "0.2", "title": "Closeness of rationals"},
+  {"slug": "specification-balance-certificates", "supplier": "ArithmeticTensorProductFormulaPartVIII", "layer": "Layer 0: the shared objects of the induction on the dimension", "id": "0.3", "title": "Balance certificates"},
+  {"slug": "specification-calls-and-circuits", "supplier": "ArithmeticTensorProductFormulaPartVIII", "layer": "Layer 0: the shared objects of the induction on the dimension", "id": "0.4", "title": "Encodings, gate counts, sign sums and permutation calls"},
+  {"slug": "specification-paid-functions", "supplier": "ArithmeticTensorProductFormulaPartVIII", "layer": "Layer 0: the shared objects of the induction on the dimension", "id": "0.5", "title": "Paid functions"},
+  {"slug": "specification-objects-at-a-scale", "supplier": "ArithmeticTensorProductFormulaPartVIII", "layer": "Layer 0: the shared objects of the induction on the dimension", "id": "0.6", "title": "Workers, partitions and the return rail"},
+  {"slug": "specification-frames-and-orientation", "supplier": "ArithmeticTensorProductFormulaPartVIII", "layer": "Layer 0: the shared objects of the induction on the dimension", "id": "0.7", "title": "Flats, frames and the orientation class"},
+  {"slug": "specification-fast-forms-and-speed", "supplier": "ArithmeticTensorProductFormulaPartVIII", "layer": "Layer 0: the shared objects of the induction on the dimension", "id": "0.8", "title": "Fast forms, speed and the speed class"},
+  {"slug": "specification-stamps", "supplier": "ArithmeticTensorProductFormulaPartVIII", "layer": "Layer 0: the shared objects of the induction on the dimension", "id": "0.9", "title": "Markets, quotes, forms and the stamp class"},
+  {"slug": "unique-neighbours-and-peeling", "supplier": "ExpanderGraphsPartII", "layer": "Layer 2: Vertex Expansion Theory", "id": "2.1", "title": "Unique neighbours and peeling"},
+  {"slug": "unbalanced-random-bipartite-expanders", "supplier": "ExpanderGraphsPartII", "layer": "Layer 3: Random regular graphs are good expanders", "id": "3.3", "title": "Unbalanced random bipartite expanders"},
+  {"slug": "sub-gaussian-sampling-without-replacement", "supplier": "ChernoffBoundsForBoundedSums", "layer": "Layer 5: sampling without replacement", "id": "5.3", "title": "Sampling without replacement in sub-Gaussian and permutation form"}
+]}
