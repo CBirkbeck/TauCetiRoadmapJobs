@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "PressureLawsAndTaggedPacketsPartX"
+
+[[source]]
+id = "OAI26RHE"
+authors = "OpenAI"
+title = "The Riemann hypothesis for elliptic curves over Q and their symmetric powers"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "3.6.3 (p. 244); Lemma 3.122 with the paragraph 'Reduction to bits' of its proof (p. 251); 3.6.6 (p. 255); 3.6.8 (p. 257) with the paragraphs 'Combining tags on a packet' (p. 258), 'Multiplying the order at a prime P' and 'Encoding the initial digits' (p. 259), 'A uniform construction at order m' and 'Specializing the masks' (p. 260); 3.6.14 with Definition 3.139 (p. 278), Definition 3.140 and the paragraph 'Encoding the archimedean coordinates' (p. 279)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T07:58:22Z"
+sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed pages equal page positions. Same work and key as in Parts I-VI."
+cited_for = ["Scope", "1", "4", "5", "8", "9", "10", "11"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory/RankCircuits: Sharp/Test (Radio, Channel, Slots, Tags, Station, DepthGauge, Decoder, Frozen, Routing, Seeding, Homing, Purchase, Reports, SeedGate, Perturbation, Console, Transmission); Sharp/Payload (Peel, Supply and the layout files to Complete); Sharp/Realize (Barrier, Moves, Console); Sharp/Gates.lean; DeskTheory/Vanish.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Sharp/Test/Transmission.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Sharp/Test/Transmission.lean"
+fetched_at = "2026-12-22T07:58:48Z"
+sha256 = "ad3b18dc5b0b3072ffa08e0959803ad9673b535b71a78ff0f6ca0183a2395465"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by Sharp/Test/Transmission.lean; other modules read through the sources service at the same commit. Consulted as text, not built. Same work and key as in Parts I-VI."
+cited_for = ["Scope", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
