@@ -549,3 +549,4 @@ BooleanCircuitsAndBitArithmetic
 NoPatchRuleByDiagonalizationPartIV
 EdgeSeparatorsOfMinorSparseGraphs
 NoPatchRuleByDiagonalizationPartII
+NoPatchRuleByDiagonalizationPartVI
