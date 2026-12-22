@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecompositionGroupsOfNumberFields~19",
+  "head": "7cc1d11d2602a0e80d16b9f1055709ebe3f759c9",
+  "pr": 6684,
+  "folder": "DecompositionGroupsOfNumberFields",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 24 changed lines since 653ac2e. Checked: the restated uniqueness clause of existsUnique_le_stabilizer against README §3.2 and §1.2 (elaborated, eight sorry warnings only, binders kept); the rewritten Check of §4.2 against Ishii2026 Theorem 1.3 and its notation (previous N01 repaired); Saidi-Tamagawa Lemma 1.8 in arXiv v2 (printed page 163 and Hoshi-Nishio p. 8 not readable); the four supplier citations of §4.2; title and description against the head; no change outside the declared folders. Worker's automatic checks all passed; dependency check 0 problems, section check 0 findings, signs 0 problems.",
+  "text": "713e987881a8f92f",
+  "supplier_gaps": "add"
+ }
+}
