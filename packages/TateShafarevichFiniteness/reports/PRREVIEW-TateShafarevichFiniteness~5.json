@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TateShafarevichFiniteness~5",
+  "head": "43658bbd89e8f90d7c3aa3143a0e664d65a76148",
+  "pr": 7619,
+  "folder": "TateShafarevichFiniteness",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 38 changed lines since 2eda4ea; checked the previous C01 (repaired) and N01 (carried), the 14 new locators into MilneADT, MilneAV, MilneCFT and Tate66 against the texts (all correct), the wording of the added passages against those sources (one 15-word clause shared, a small correction), six statements by computed instances, the supplier citations of the changed sections on main, the title and description against the head; LangTate58, Mumford66 and OAI26TSF could not be read; automatic checks all passed, dependency and section checks rerun clean, Suggested.lean elaborates with only sorry warnings.",
+  "text": "e5c936797d50be3b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "43658bbd89e8f90d7c3aa3143a0e664d65a76148",
+   "head": "696163248d9050ba8587e65914e50d8de527a854",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "TateShafarevichFiniteness"
+   ],
+   "corrections": true
+  }
+ }
+}
