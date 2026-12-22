@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~19",
+  "head": "031ad26b707edf864c34aa8d29d3a34385e9eec0",
+  "pr": 7654,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 30 changed lines since be383f1. Checked: section 9.4 (statement, four route steps, three Checks, all recomputed), its five citations of SpectralPointsOfPlacedTensors at the open head ccb2323, the six added list lines, the ACT locator (Theorem A.1 (1), p. 6), the fingerprint record (1 strengthened, 3 editorial, correct), the description, elaboration of Suggested.lean (10 sorry warnings, no error). No seeded-sample target lies in the changed passages. Automatic checks: only the dependency check failed, and it is real: the upward edge to SpectralPointsOfPlacedTensors, not on main, extended by 9.4 (R01). Section check 0 findings.",
+  "text": "b5f7292ef8f1ddcf",
+  "supplier_gaps": "add"
+ }
+}
