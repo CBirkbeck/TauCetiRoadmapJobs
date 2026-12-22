@@ -294,29 +294,27 @@ under inclusion among such domains, and for a nonempty open `U ⊂ ℝ²ⁿ` we 
 `c_SH(U) = sup{c_SH(W) : W ⊂ U a smooth star-shaped domain}`, which extends it monotonically (AK22,
 Introduction, which cites Floer–Hofer–Wysocki for the extension to all open sets as a capacity).
 
-For every convex body `K`, the capacities of §1.5, §2.5 and this one agree with `c_EHZ`:
-`c_EHZ(K) = c_HZ(int K) = c₁(K) = c_SH(int K)`. For smooth boundary this is cited: AAO08 Theorem 1.3
-for `c_HZ` and `c₁`, and AK22, Introduction, the Corollary there, proved in §11, for `c_SH`. For
+For every convex body `K`, the capacity of §1.5 and this one agree with `c_EHZ`:
+`c_EHZ(K) = c_HZ(int K) = c_SH(int K)`. For smooth boundary this is cited: AAO08 Theorem 1.3
+for `c_HZ`, and AK22, Introduction, the Corollary there, proved in §11, for `c_SH`. For
 general `K` it follows by approximation. Fix `p ∈ int K` and put `K_s = p + s(K − p)`. For
 `0 < s < 1 < t` there are convex bodies `K′` and `K″` with smooth boundary and `K_s ⊂ K′ ⊂ int K`,
 `K ⊂ int K″ ⊂ K″ ⊂ K_t`, smooth convex bodies being dense in the Hausdorff metric (AAO08 §2). The
-three capacities `c` are monotone under inclusion of open sets (§1.5, §2.5, and the extension
-above, with `c₁(K) = c₁(int K)` since both are computed from neighbourhoods of `K`), and `c_EHZ` is
-monotone under inclusion of convex bodies with `c_EHZ(K_s) = s² c_EHZ(K)` (AAO14 Lemma 2.4 and
-Proposition 2.7), so
+two capacities `c` are monotone under inclusion of open sets (§1.5 and the extension above), and
+`c_EHZ` is monotone under inclusion of convex bodies with `c_EHZ(K_s) = s² c_EHZ(K)` (AAO14
+Lemma 2.4 and Proposition 2.7), so
 `s² c_EHZ(K) ≤ c_EHZ(K′) = c(int K′) ≤ c(int K) ≤ c(int K″) = c_EHZ(K″) ≤ t² c_EHZ(K)`. The same
 sandwich shows that any extension of `c_SH` monotone under inclusion takes the value `c_EHZ(K)` on
-`int K`. For smooth boundary and `0 ∈ int K` the first Gutt–Hutchings capacity, from positive
-`S¹`-equivariant symplectic homology, agrees with `c₁` on the star-shaped domain `int K` (GR24
-Theorem 1.2), hence with `c_EHZ(K)` as well.
+`int K`. The agreement `c_EHZ(K) = c₁(K)` with the first Ekeland–Hofer capacity is stated in §2.5,
+where `c₁` is defined, by the same sandwich.
 
 **Checks.**
 - `c_EHZ(B̄(r)) = πr²`, by the Hopf circles of §2.1, all of whose closed characteristics they are.
 - `c_EHZ(Ē(a)) = min_j a_j`, by the period computation of §2.1.
 - `c_EHZ(P̄(π, π)) = π`. The loop on a face in §2.1 gives `≤`. And `B⁴(1) ⊂ P(π, π) ⊂ Z(1)`, with
   `c_HZ` normalized (cited), gives `c_HZ(P(π, π)) = π`, so the agreement gives
-  `c_EHZ(P̄(π, π)) = c_SH(P(π, π)) = c₁(P̄(π, π)) = π`, the last matching EH90 Proposition 5. The
-  boundary of `P̄(π, π)` has corners, so the smooth case of the agreement does not reach it.
+  `c_EHZ(P̄(π, π)) = c_SH(P(π, π)) = π`. The boundary of `P̄(π, π)` has corners, so the smooth case
+  of the agreement does not reach it.
 - `c_EHZ(sK) = s² c_EHZ(K)`, and `c_EHZ` is invariant under translations and linear
   symplectic maps.
 - Reversing every loop changes the sign of every action; the minimum of `|A|` over unoriented
@@ -396,6 +394,13 @@ normalized and `c_k` is `k`-normalized, `c_k(Ē(a)) = N_k(a)` (EH90 Proposition 
 min_j a_j` (EH90 Proposition 5), and the `c_k` agree on ellipsoids with the Gutt–Hutchings
 capacities (GH18 Theorem 1.1 and §1 (1.3)) and on star-shaped domains in general (GR24 §1.1).
 
+For every convex body `K`, `c₁(K) = c_EHZ(K)`, so `c₁` joins the agreement of §2.2. For smooth
+boundary this is cited (AAO08 Theorem 1.3). For general `K` it follows by the sandwich of §2.2:
+`c₁` is monotone under inclusion, and `c₁(K) = c₁(int K)` since both are computed from Hamiltonians
+vanishing near `K`, the closure of `int K`. For smooth boundary and `0 ∈ int K` the first
+Gutt–Hutchings capacity, from positive `S¹`-equivariant symplectic homology, agrees with `c₁` on the
+star-shaped domain `int K` (GR24 Theorem 1.2), hence with `c_EHZ(K)` as well.
+
 **Checks.**
 - `c_k(H) ≤ c_{k+1}(H)`, since `ind_H(ξ) ≥ k + 1` implies `ind_H(ξ) ≥ k`; hence `c_k ≤ c_{k+1}`.
 - `A ⊂ A′` implies `c_k(A) ≤ c_k(A′)`: a Hamiltonian vanishing near `Ā′` vanishes near `Ā`.
@@ -404,6 +409,9 @@ capacities (GH18 Theorem 1.1 and §1 (1.3)) and on star-shaped domains in genera
 - With the cited values: `c_k(B(r)) = ⌈k/n⌉ πr² = ⌊(k + n − 1)/n⌋ πr²`, matching CHLS07 §2.3.1,
   so `c₁ = ⋯ = c_n = πr²` and `c_{n+1} = 2πr²`; `c_k(Z(r)) = N_k(πr², ∞, …, ∞) = kπr²`; and
   `c₁(Ē(a)) = min_j a_j = c_EHZ(Ē(a))`.
+- On the polydisc, the cited value `c₁(P̄(π, π)) = 1 · min(π, π) = π` (EH90 Proposition 5) agrees
+  with `c_EHZ(P̄(π, π)) = π` of §2.2, as the agreement on convex bodies requires there, where the
+  boundary has corners and only the approximation step applies.
 
 *Needs:* §§1.1–1.2, 2.2, 2.4.
 
@@ -875,9 +883,16 @@ Definition 1.1). The symplectization is that of ContactGeometry §4.1, with the 
 Let `L` be an embedded Lagrangian surface in a symplectic four-manifold `(W, ω)`, exact when `W` is.
 An **`L`-compressing disk** is an embedded Lagrangian disk `D ⊂ W` with `D ∩ L = ∂D`, an embedded
 circle `γ` in the interior of `L`, along which `D` meets `L` cleanly: `T_pD ∩ T_pL = T_pγ` for
-`p ∈ γ` (PT20 Definition 4.10; CG24 Definition 4.1). An **`L`-compressing system** is a family of
-pairwise disjoint `L`-compressing disks whose boundary curves form a basis of `H₁(L; ℤ)` (CG24
-Definition 4.1).
+`p ∈ γ` (PT20 Definition 4.10; CG24 Definition 4.1). For `L` oriented, an **`L`-compressing
+system** is a finite family of `L`-compressing disks `D₁, …, D_b` with oriented boundary curves
+`γ_i = ∂D_i` such that, for `i ≠ j`, `γ_i` and `γ_j` meet transversely in `L` and
+`D_i ∩ D_j = γ_i ∩ γ_j`, and the classes `[γ₁], …, [γ_b]` form a basis of `H₁(L; ℤ)`. Since the
+interior of each disk misses `L`, the condition on `D_i ∩ D_j` says that the interiors are pairwise
+disjoint; the boundary curves may cross. PT20 Definition 4.7 imposes the same disjointness, of the
+interiors only, on the disks of a Lagrangian seed in a torus. In CG24 Definition 4.1 the disks lie
+outside a neighbourhood of `L`, end on the Legendrian lifts of the `γ_i` to its boundary and are
+disjoint there; completed by the conormal cones of the `γ_i`, which over a transverse crossing meet
+only in the crossing point, they are disks of the kind above.
 
 *Local model.* On `(ℂ², ω₀)` let `π(x, y) = xy` and `µ(x, y) = ½(|x|² − |y|²)`, and for `S ⊂ ℂ` put
 `A_S = π^{−1}(S) ∩ µ^{−1}(0) = {(x, y) : xy ∈ S, |x| = |y|}`. Over an embedded curve in `ℂ ∖ {0}`,
@@ -979,8 +994,16 @@ construction needs `D` and `∂D` embedded.
 - The annulus over `ℓ₊([−T, T])` is replaced by the annulus over `ℓ₋([−T, T])`, with the same
   boundary circles and the same collars beyond them, so `µ_D(L)` is diffeomorphic to `L`; that they
   are smoothly isotopic relative to the boundary is cited (CG24 §4.4).
+- In positive genus the boundary curves of a compressing system cross. Pairwise disjoint disks
+  would have pairwise disjoint boundary curves, all of algebraic intersection `0`; on an oriented
+  surface of genus `g ≥ 1` the intersection form of `H₁(L; ℤ)` has rank `2g`, so it vanishes on no
+  basis, and that variant of the definition admits no compressing system. On a once-punctured torus,
+  the compact part of a genus-one filling of a Legendrian knot, two curves meeting transversely in
+  one point form a basis of `H₁(L; ℤ) ≅ ℤ²` with `γ₁ · γ₂ = ±1`, and two compressing disks on them
+  with disjoint interiors meet exactly in that point, as the definition allows.
 
-*Needs:* §6.1; CotangentLagrangian §§2.2, 4.7; HamiltonianReduction §§R1a.1 and R1a.4.
+*Needs:* §6.1; CotangentLagrangian §§2.2, 4.7; HamiltonianReduction §§R1a.1 and R1a.4;
+AlgebraicTopology §§2.1 and 6.4.
 
 ### 6.3 Merodromies of framed rank-one local systems
 
@@ -1011,12 +1034,15 @@ and `η ↦ A_η` is a homomorphism `H₁(L ∖ T, ∂L ∖ T; ℤ) → k^×`.
 - `H₁(L, P) → H₁(L, ∂L) ≅ Hom(H₁(L; ℤ), ℤ)` is onto, by the exact sequence of the triple
   `(L, ∂L, P)` and Lefschetz duality (AlgebraicTopology §6.4). So for curves `γ₁, …, γ_b` forming a
   basis of `H₁(L; ℤ)` there are relative cycles `η_j` with algebraic intersection `η_j · γ_i = δ_ij`.
-- The algebraic intersection numbers `γ_i · γ_j` of the curves of a compressing system form a
-  skew-symmetric integer matrix, an exchange matrix in the sense of ClusterAlgebras §1.1. That the
-  merodromies along the dual cycles `η_j` are the cluster `A`-coordinates of a seed in the sense of
-  ClusterAlgebras §1.2 is a cited theorem (CG24 §1; CW §4.6).
+- The algebraic intersection numbers `γ_i · γ_j` of the oriented curves of a compressing system
+  (§6.2) form a skew-symmetric integer matrix, an exchange matrix in the sense of ClusterAlgebras
+  §1.1 with symmetrizer `(1, …, 1)`. For the two curves meeting once on a once-punctured torus
+  (§6.2) it is `±[[0, 1], [−1, 0]]`, the exchange matrix of the quiver with one arrow, of cluster
+  type `A₂`; for pairwise disjoint curves it would be `0`. That the merodromies along the dual
+  cycles `η_j` are the cluster `A`-coordinates of a seed in the sense of ClusterAlgebras §1.2 is a
+  cited theorem (CG24 §1; CW §4.6).
 
-*Needs:* §6.1; SmoothBundlesConnections §§B5.2, B6.6; AlgebraicTopology §§2.1, 2.6, 6.4;
+*Needs:* §§6.1–6.2; SmoothBundlesConnections §B5.2; AlgebraicTopology §§2.1, 2.6, 6.4;
 ClusterAlgebras §§1.1–1.2.
 
 ### Examples
@@ -1030,7 +1056,7 @@ ClusterAlgebras §§1.1–1.2.
 ### Dependencies
 
 Layer 5; ContactGeometry §4.1; CotangentLagrangian §§2.2, 4.7; HamiltonianReduction §§R1a.1 and
-R1a.4; SmoothBundlesConnections §§B5.2, B6.6; AlgebraicTopology §§2.1, 2.6, 6.4; ClusterAlgebras
+R1a.4; SmoothBundlesConnections §B5.2; AlgebraicTopology §§2.1, 2.6, 6.4; ClusterAlgebras
 §§1.1–1.2.
 
 ## Layer 7: Liouville manifolds and pseudoholomorphic polygons
@@ -1221,7 +1247,7 @@ gauge-invariant function `f` (§9.1). On a rational homology sphere with `F_{B�
   three-dimensional Seiberg–Witten equations; for `Ψ = 0` they are the `B` with `F_{B^t} = 0`. In
   Manolescu's form this is `(∗da + ρ^{−1}(φφ*)₀, D_{B₀+a} φ)` (LM18 §3.3), as `½ ∗F_{B^t} = ∗da`.
 
-*Needs:* §§8.1–8.3; SpinGeometry §6.1; SeibergWittenTheory §1.4.
+*Needs:* §§8.1–8.3, 8.5; SpinGeometry §6.1; SeibergWittenTheory §1.4.
 
 ### 8.5 The blown-up configuration space
 
@@ -1656,8 +1682,7 @@ Stated by other roadmaps and cited above:
   chains (§2.1), local systems (§2.6), Poincaré–Lefschetz duality (§6.4) and linking forms (§6.5).
 - DGAInfinity owns DG algebras (§1.1); SymplecticFieldTheory the free supercommutative algebra and its
   odd derivations (§§0.3, 0.5); ClusterAlgebras exchange matrices and seeds (§§1.1–1.2);
-  SmoothBundlesConnections the gauge group (§B4.2), holonomy (§B5.2) and lattice local systems
-  (§B6.6).
+  SmoothBundlesConnections the gauge group (§B4.2) and holonomy (§B5.2).
 - SpinGeometry owns Clifford bundles, Hermitian Clifford modules and compatible connections
   (§§3.1–3.3), Dirac operators (§6.1) and the Lichnerowicz formula (§6.3); FourManifolds Spinᶜ
   structures on four-manifolds (§4.1); SeibergWittenTheory the four-dimensional spinor bundles,
@@ -1772,7 +1797,7 @@ Used in §§1.5 (§R1a.4) and 6.2 (both: compactly supported Hamiltonian isotopy
 ### From TauCetiRoadmap.AlgebraicTopology
 
 §2.1 (relative chains), §2.6 (local systems), §6.4 (Poincaré–Lefschetz duality) and §6.5 (linking
-forms). Used in §§2.3, 4.1–4.2, 6.3, 8.1.
+forms). Used in §§2.3, 4.1–4.2, 6.2–6.3, 8.1.
 
 ### From TauCetiRoadmap.ContactGeometry
 
@@ -1800,8 +1825,7 @@ dimension and for every complex bundle and agree with these sections in dimensio
 
 ### From TauCetiRoadmap.SmoothBundlesConnections
 
-§B4.2 (the gauge group), §B5.2 (holonomy and flat connections) and §B6.6 (lattice local systems).
-Used in §§6.3, 8.3.
+§B4.2 (the gauge group) and §B5.2 (holonomy and flat connections). Used in §§6.3, 8.3.
 
 ### From TauCetiRoadmap.ClusterAlgebras
 
@@ -1869,7 +1893,7 @@ completions), §4.3 (global Coulomb gauge) and §10.1 (the parametrized real blo
 - [HK19] P. Haim-Kislev, *On the symplectic size of convex polytopes*, Geom. Funct. Anal. 29
   (2019); arXiv:1712.03494.
 - [HKO26] P. Haim-Kislev, Y. Ostrover, *A counterexample to Viterbo's conjecture*,
-  arXiv:2405.16513.
+  Ann. of Math. 203 (2026), no. 2; doi:10.4007/annals.2026.203.2.5; arXiv:2405.16513.
 - [MS12] D. McDuff, F. Schlenk, *The embedding capacity of 4-dimensional symplectic ellipsoids*,
   Ann. of Math. 175 (2012); arXiv:0912.0532.
 - [CGHMP] D. Cristofaro-Gardiner, T. S. Holm, A. Mandini, A. R. Pires, *On infinite staircases in
@@ -1914,4 +1938,4 @@ completions), §4.3 (global Coulomb gauge) and §10.1 (the parametrized real blo
 - [Man16] C. Manolescu, *`Pin(2)`-equivariant Seiberg–Witten Floer homology and the Triangulation
   Conjecture*, J. Amer. Math. Soc. 29 (2016); arXiv:1303.2354.
 - [KPT26] S. Kang, J. Park, M. Taniguchi, *Exotic Dehn twists and homotopy coherent group
-  actions*, Invent. Math. 243; arXiv:2409.11806.
+  actions*, Invent. Math. 243 (2026), no. 1; arXiv:2409.11806.

@@ -35,7 +35,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
-cited_for = ["§2.1 (action of closed characteristics)", "§2.2 (agreement of the capacities on smooth convex bodies; approximation by smooth convex bodies)"]
+cited_for = ["§2.1 (action of closed characteristics)", "§2.2 (agreement of the capacities on smooth convex bodies; approximation by smooth convex bodies)", "§2.5 (agreement of the first Ekeland–Hofer capacity with c_EHZ on smooth convex bodies)"]
 
 [[source]]
 id = "GH18"
@@ -281,7 +281,7 @@ title = "The wall-crossing formula and Lagrangian mutations"
 year = 2017
 arxiv = "1711.03209v3"
 locator_scheme = "section"
-locator = "Definition 4.10, Lemmas 4.11–4.15, §4.5, Lemma 4.17 and Definition 4.18"
+locator = "Definitions 4.7 and 4.10, Lemmas 4.11–4.15, §4.5, Lemma 4.17 and Definition 4.18"
 url = "https://arxiv.org/abs/1711.03209v3"
 fetched_from = "https://arxiv.org/pdf/1711.03209v3"
 fetched_at = "2026-12-21T15:06:26Z"
@@ -290,7 +290,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["§6.2 (Lagrangian disk surgery: the model of Clifford- and Chekanov-type tori, the area condition for exactness, the neighbourhood theorem)"]
+cited_for = ["§6.2 (compressing systems with disjoint disk interiors, Definition 4.7; Lagrangian disk surgery: the model of Clifford- and Chekanov-type tori, the area condition for exactness, the neighbourhood theorem)"]
 
 [[source]]
 id = "CG24"
@@ -310,7 +310,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v3"
-cited_for = ["§6.2 (L-compressing disks and disk surgery)", "§6.3 (merodromies)"]
+cited_for = ["§6.2 (L-compressing disks, L-compressing systems and disk surgery)", "§6.3 (merodromies)"]
 
 [[source]]
 id = "CW"
@@ -449,7 +449,7 @@ id = "KPT26"
 authors = "Sungkyung Kang, JungHwan Park, Masaki Taniguchi"
 title = "Exotic Dehn twists and homotopy coherent group actions"
 year = 2025
-venue = "Inventiones mathematicae 243"
+venue = "Inventiones mathematicae 243 (2026), no. 1"
 doi = "10.1007/s00222-025-01378-1"
 arxiv = "2409.11806v2"
 locator_scheme = "section"
@@ -469,6 +469,8 @@ id = "HKO26"
 authors = "Pazit Haim-Kislev, Yaron Ostrover"
 title = "A Counterexample to Viterbo's Conjecture"
 year = 2024
+venue = "Annals of Mathematics 203 (2026), no. 2"
+doi = "10.4007/annals.2026.203.2.5"
 arxiv = "2405.16513v3"
 locator_scheme = "theorem"
 locator = "Definition 1.1 and Theorem 1.3"
@@ -479,7 +481,7 @@ sha256 = "392962378a10e4631e3d5d7e7067e9d4a60594f9aedca7d8501a9ad07d39d95c"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "arXiv v3"
+version_note = "arXiv v3; the locators are those of this version"
 cited_for = ["§1.2 (normalization of capacities)", "§2.2 (failure of Viterbo's inequality for the Ekeland–Hofer–Zehnder capacity)"]
 
 [[source]]
@@ -567,7 +569,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v1"
-cited_for = ["§2.2 (first Gutt–Hutchings capacity on convex domains, Theorem 1.2)", "§2.3 (index convention)", "§2.4 (the group of the loop space and the pseudo-index)", "§2.5 (Ekeland–Hofer capacities)"]
+cited_for = ["§2.3 (index convention)", "§2.4 (the group of the loop space and the pseudo-index)", "§2.5 (Ekeland–Hofer capacities; first Gutt–Hutchings capacity on convex domains, Theorem 1.2)"]
 
 [[source]]
 id = "Hut14"

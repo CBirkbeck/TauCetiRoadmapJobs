@@ -376,13 +376,13 @@
           "id": "2.2",
           "kind": "definition",
           "name": "Ekeland–Hofer–Zehnder capacity",
-          "statement": "c_EHZ(K) is the least action of a generalized closed characteristic on ∂K; attainment and Clarke duality are cited; the symplectic homology capacity c_SH of Floer–Hofer–Wysocki on smooth star-shaped domains, extended to open sets as the supremum over smooth star-shaped subdomains; for every convex body K, c_EHZ(K) = c_HZ(int K) = c₁(K) = c_SH(int K), cited for smooth boundary and derived for general K by sandwiching between smooth convex bodies; for smooth ∂K with 0 ∈ int K, agreement with the first Gutt–Hutchings capacity.",
+          "statement": "c_EHZ(K) is the least action of a generalized closed characteristic on ∂K; attainment and Clarke duality are cited; the symplectic homology capacity c_SH of Floer–Hofer–Wysocki on smooth star-shaped domains, extended to open sets as the supremum over smooth star-shaped subdomains; for every convex body K, c_EHZ(K) = c_HZ(int K) = c_SH(int K), cited for smooth boundary and derived for general K by sandwiching between smooth convex bodies; the agreement with c₁ is stated in 2.5.",
           "hypotheses": [
             "K convex body"
           ],
           "locator": {
             "source": "AAO14",
-            "where": "Proposition 2.7 and Lemma 2.4; HK19 §2.3; AAO08 Theorem 1.3 and §2; AK22, Introduction (definition of c_SH, its extension to open sets, and the Corollary, proved in §11); GR24 Theorem 1.2"
+            "where": "Proposition 2.7 and Lemma 2.4; HK19 §2.3; AAO08 Theorem 1.3 and §2; AK22, Introduction (definition of c_SH, its extension to open sets, and the Corollary, proved in §11)"
           },
           "prerequisites": [
             "target:1.3",
@@ -430,7 +430,7 @@
             {
               "name": "agreement_nonsmooth",
               "kind": "compatibility",
-              "statement": "for K_s = p + s(K − p) and smooth convex K′, K″ with K_s ⊂ K′ ⊂ int K and K ⊂ int K″ ⊂ K″ ⊂ K_t, s² c_EHZ(K) ≤ c(int K) ≤ t² c_EHZ(K) for c = c_HZ, c₁, c_SH"
+              "statement": "for K_s = p + s(K − p) and smooth convex K′, K″ with K_s ⊂ K′ ⊂ int K and K ⊂ int K″ ⊂ K″ ⊂ K_t, s² c_EHZ(K) ≤ c(int K) ≤ t² c_EHZ(K) for c = c_HZ, c_SH"
             }
           ]
         },
@@ -553,14 +553,14 @@
           "id": "2.5",
           "kind": "definition",
           "name": "Ekeland–Hofer capacities",
-          "statement": "For H in the class 𝓕 (H ≥ 0, vanishing on an open set, H = a|z|² at infinity with a > π, a ∉ πℕ), c_k(H) = inf{sup A_H(ξ) : ind_H(ξ) ≥ k}; c_k(A) for bounded A by Hamiltonians vanishing near Ā, and by exhaustion for unbounded A. Capacity axioms, normalization and the values on ellipsoids and polydiscs are cited.",
+          "statement": "For H in the class 𝓕 (H ≥ 0, vanishing on an open set, H = a|z|² at infinity with a > π, a ∉ πℕ), c_k(H) = inf{sup A_H(ξ) : ind_H(ξ) ≥ k}; c_k(A) for bounded A by Hamiltonians vanishing near Ā, and by exhaustion for unbounded A. Capacity axioms, normalization and the values on ellipsoids and polydiscs are cited. For every convex body K, c₁(K) = c_EHZ(K), cited for smooth boundary and derived in general by the sandwich of 2.2; for smooth ∂K with 0 ∈ int K, agreement with the first Gutt–Hutchings capacity.",
           "hypotheses": [
             "k ≥ 1",
             "A ⊂ ℝ²ⁿ"
           ],
           "locator": {
             "source": "CHLS07",
-            "where": "§2.3.1; EH90 Propositions 4–5; GR24 §1.2; GH18 Theorem 1.1"
+            "where": "§2.3.1; EH90 Propositions 4–5; GR24 §1.2; GH18 Theorem 1.1; AAO08 Theorem 1.3; GR24 Theorem 1.2"
           },
           "prerequisites": [
             "target:1.1",
@@ -605,6 +605,11 @@
               "name": "first_equals_ehz",
               "kind": "compatibility",
               "statement": "c₁(Ē(a)) = min_j a_j = c_EHZ(Ē(a))"
+            },
+            {
+              "name": "first_equals_ehz_polydisc",
+              "kind": "compatibility",
+              "statement": "c₁(P̄(π, π)) = π (EH90 Proposition 5) agrees with c_EHZ(P̄(π, π)) = π of 2.2, a boundary with corners"
             }
           ]
         }
@@ -1357,26 +1362,28 @@
           "id": "6.2",
           "kind": "construction",
           "name": "compressing disks and Lagrangian disk surgery",
-          "statement": "L-compressing disks meeting L cleanly along an embedded circle, compressing systems; the local model A_S = π⁻¹(S) ∩ µ⁻¹(0) for π = xy, µ = ½(|x|² − |y|²); surgery models (ℓ₊, ℓ₋, δ₊, δ₋) of proper curves agreeing outside a compact set, with loop C of winding number ±1 about 0 and balanced, ∫ wind_C |w|⁻¹ dA = 0; surgery data (U, Φ) with Φ⁻¹(L) = U ∩ A_{ℓ₊}, Φ⁻¹(D) = A_{δ₊}; µ_D(L) = (L ∖ Φ(U)) ∪ Φ(U ∩ A_{ℓ₋}) and D′ = Φ(A_{δ₋}); existence of data derived from the neighbourhood theorem, independence of the data up to Hamiltonian isotopy cited.",
+          "statement": "L-compressing disks meeting L cleanly along an embedded circle; for oriented L, L-compressing systems: finitely many L-compressing disks with oriented boundary curves meeting pairwise transversely, D_i ∩ D_j = γ_i ∩ γ_j for i ≠ j (disjoint interiors, crossing boundaries allowed), the classes [γ_i] a basis of H₁(L; ℤ); the local model A_S = π⁻¹(S) ∩ µ⁻¹(0) for π = xy, µ = ½(|x|² − |y|²); surgery models (ℓ₊, ℓ₋, δ₊, δ₋) of proper curves agreeing outside a compact set, with loop C of winding number ±1 about 0 and balanced, ∫ wind_C |w|⁻¹ dA = 0; surgery data (U, Φ) with Φ⁻¹(L) = U ∩ A_{ℓ₊}, Φ⁻¹(D) = A_{δ₊}; µ_D(L) = (L ∖ Φ(U)) ∪ Φ(U ∩ A_{ℓ₋}) and D′ = Φ(A_{δ₋}); existence of data derived from the neighbourhood theorem, independence of the data up to Hamiltonian isotopy cited.",
           "hypotheses": [
             "L embedded Lagrangian surface in a symplectic four-manifold"
           ],
           "locator": {
             "source": "CG24",
-            "where": "Definition 4.1, §4.4 and Remark 4.5; PT20 Definition 4.10, Lemmas 4.11–4.15, §4.5 and Definition 4.18"
+            "where": "Definition 4.1, §4.4 and Remark 4.5; PT20 Definitions 4.7 and 4.10, Lemmas 4.11–4.15, §4.5 and Definition 4.18"
           },
           "prerequisites": [
             "target:6.1",
             "roadmap:CotangentLagrangian §2.2",
             "roadmap:CotangentLagrangian §4.7",
             "roadmap:HamiltonianReduction §R1a.1",
-            "roadmap:HamiltonianReduction §R1a.4"
+            "roadmap:HamiltonianReduction §R1a.4",
+            "roadmap:AlgebraicTopology §2.1",
+            "roadmap:AlgebraicTopology §6.4"
           ],
           "api": [
             {
               "name": "IsCompressingDisk",
               "role": "definition",
-              "statement": "embedded Lagrangian disk with clean boundary on L"
+              "statement": "embedded Lagrangian disk with clean boundary on L; a compressing system has disjoint disk interiors and boundary curves, possibly crossing, forming a basis of H₁(L; ℤ)"
             },
             {
               "name": "modelAnnulus",
@@ -1434,6 +1441,11 @@
               "name": "balance_exactness",
               "kind": "compatibility",
               "statement": "with Φ*β − λ₀ exact on U, the primitive of β changes on the far collar by −½∫ wind_C |w|⁻¹ dA (Stokes on ℂ ∖ {0} outside a disc |w| < δ, then δ → 0), zero when balanced; the mirror gives a loop meeting ∂D once a nonzero period"
+            },
+            {
+              "name": "compressing_system_crossing",
+              "kind": "non-example",
+              "statement": "pairwise disjoint disks give disjoint boundary curves, and on genus g ≥ 1 the intersection form of rank 2g vanishes on no basis, so that variant admits no system; on a once-punctured torus two curves meeting once, γ₁ · γ₂ = ±1, carry disks with disjoint interiors meeting only at that point"
             }
           ]
         },
@@ -1453,8 +1465,8 @@
           },
           "prerequisites": [
             "target:6.1",
+            "target:6.2",
             "roadmap:SmoothBundlesConnections §B5.2",
-            "roadmap:SmoothBundlesConnections §B6.6",
             "roadmap:AlgebraicTopology §2.1",
             "roadmap:AlgebraicTopology §2.6",
             "roadmap:AlgebraicTopology §6.4",
@@ -1498,6 +1510,11 @@
               "name": "duals_exist",
               "kind": "characterisation",
               "statement": "dual relative cycles exist by Lefschetz duality"
+            },
+            {
+              "name": "exchange_matrix_A2",
+              "kind": "computation",
+              "statement": "the intersection matrix of the two curves meeting once on a once-punctured torus is ±[[0, 1], [−1, 0]], the type A₂ exchange matrix; disjoint curves would give 0"
             }
           ]
         }
@@ -1814,6 +1831,7 @@
           },
           "prerequisites": [
             "target:8.3",
+            "target:8.5",
             "gap:rational-homology-spheres",
             "roadmap:SpinGeometry §6.1",
             "roadmap:SeibergWittenTheory §1.4"
@@ -2438,10 +2456,9 @@
       "roadmap": "SmoothBundlesConnections",
       "sections": [
         "§B4.2",
-        "§B5.2",
-        "§B6.6"
+        "§B5.2"
       ],
-      "what": "the gauge group, holonomy, lattice local systems"
+      "what": "the gauge group, holonomy"
     },
     {
       "roadmap": "ClusterAlgebras",
