@@ -39,8 +39,8 @@ restated here as that roadmap restates them in its own file, together with the s
 
 Not statable at the pins, and not stated: the host `V` of README 5.3 and the statements that name
 it, namely its pin counts (README 5.3), its fastness (README 5.4) and the identification of the
-host of README 7.5 and 8.1 with `V`. The table of `V` reads states (a plan of packets with a trace of
-the sorter and a certificate, README 4.1 and 5.1) through their presentations, which are the
+host of README 7.5 and 8.1 with `V`. The table of `V` reads states (a plan of packets with a trace
+of the sorter and a certificate, README 4.1 and 5.1) through their presentations, which are the
 constructions of NoPatchRuleByDiagonalizationPartIV §2.1 (products, families, options and sums of
 presented sets) and which the pinned libraries lack, and through the packing of README 5.2.
 `exists_fast_host_pinCount` and `hostDiagonal` state the consequence that some fast host, the same
