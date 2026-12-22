@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15806 mistakes recorded on the board: 8876 misprints, 4165 errors, 2242 gaps, 523 unparsed bullets.
+15807 mistakes recorded on the board: 8877 misprints, 4165 errors, 2242 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5721,6 +5721,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Definition 4.1 (and §1, the definition before the main theorem): the source says the compressing disks satisfy the disjointness condition for all indices `i, j`; it should be for `i ≠ j`; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 - **Misprint** at Definition 4.1, printed p. 34: the source says the source requires disjointness for every pair of disk indices including equal indices; it should be require distinct indices; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at c6c7045, 2026-12-21, codex gpt-6-astra).
+- **Misprint** at Definition 4.1, printed p. 34: the source says the source requires disjointness for every pair of indices; it should be exclude equal indices; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 808174c, 2026-12-22, codex gpt-6-astra).
 
 ## CGH0
 
