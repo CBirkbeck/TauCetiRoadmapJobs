@@ -4,6 +4,9 @@ public import Mathlib.Algebra.CharP.Frobenius
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Basic
@@ -15,6 +18,7 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 public import TauCeti.AlgebraicGeometry.LineBundle.BaseIdeal.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
 public import TauCeti.AlgebraicGeometry.Morphisms.Projective
+public import TauCeti.AlgebraicGeometry.Sites.Etale.MultiplicativeGroup
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 
 /-!
@@ -28,13 +32,16 @@ Stated below:
 
 * the adjustment of the self-intersection of a very ample line bundle by point blow-ups
   (README 2.1(b)), `exists_birational_veryAmple_selfIntersection_eq`;
-* the positioning of a smooth projective surface as a sheet of every large degree, and of degree
-  `n ^ e + 1` (README 2.2(d)), `exists_planeSheet_birational` and
-  `exists_planeSheet_birational_pow_add_one`;
+* the positioning of a smooth projective surface as a sheet of every large degree (README 2.2(d)),
+  `exists_planeSheet_birational`; its form in degree `p ^ e + 1` follows from it at once and is
+  not stated separately;
 * the factorisation, after a power of Frobenius, of every point of the chart `y + w ≠ 0` of the
   endpoint surface of degree `p ^ e + 1` through the affine plane (README 4.1(f), the hypersurface
   form of 4.1(d)), `exists_frobenius_factorization`;
-* the digit lemma (README 4.3(a)), `exists_digit_decomposition`.
+* the vanishing of the `n`-torsion of `H²(X, 𝔾_m)` on the endpoint surface of degree `p ^ e + 1`
+  for `n` invertible in `k` (README 4.2(d), the hypersurface form of the `𝔾_m`-clause of 4.2(b)),
+  `endpointSurface_GmEtale_H_two_eq_zero_of_nsmul_eq_zero`, with `H²(X, 𝔾_m)` the cohomology
+  `CategoryTheory.Sheaf.H` of Tau Ceti's `AlgebraicGeometry.Scheme.GmEtale` on the small étale site.
 
 Headline theorems that are not statable at the pins, and the carrier each lacks:
 
@@ -51,15 +58,20 @@ Headline theorems that are not statable at the pins, and the carrier each lacks:
   but neither books, nor
   their evaluation at a section of a pulled-back bundle, nor spectral covers. Assembling these
   carriers here would be a long ad hoc encoding, so the acceptance test leaves them out.
-* The Chern classes of the endpoint surface and the criterion behind them (README 4.2(a)–(c)).
-  They need the Kummer Chern class `c₁ : Pic(X) → H²(X_ét, μ_n)` and root data `ℤ/n ≅ μ_n`. Tau
-  Ceti has the sheaves `AlgebraicGeometry.Scheme.GmEtale` and `AlgebraicGeometry.Scheme.muEtale` on
-  the small étale site, with `μ_n` the kernel of the `n`-th power map there, and the short exact
-  Kummer sequence only on the big étale site (`AlgebraicGeometry.Scheme.kummerSequence_shortExact`).
-  It does not compare `TauCeti.AlgebraicGeometry.LineBundleClass` with the abelian group
-  `H¹(X_ét, 𝔾_m)` of `CategoryTheory.Sheaf.H` on which a Kummer boundary map would be defined.
+* The Chern-class clauses of the endpoint surface and of the criterion behind them (README
+  4.2(a)–(c): every class of `H²(X, μ_n)` is the Chern class of a line bundle, and the `ℓ`-adic
+  spanning). They need the Kummer Chern class `c₁ : Pic(X) → H²(X_ét, μ_n)` and root data
+  `ℤ/n ≅ μ_n`. Tau Ceti has the sheaves `AlgebraicGeometry.Scheme.GmEtale` and
+  `AlgebraicGeometry.Scheme.muEtale` on the small étale site, with `μ_n` the kernel of the `n`-th
+  power map there, and the short exact Kummer sequence only on the big étale site
+  (`AlgebraicGeometry.Scheme.kummerSequence_shortExact`). It does not compare
+  `TauCeti.AlgebraicGeometry.LineBundleClass` with the abelian group `H¹(X_ét, 𝔾_m)` of
+  `CategoryTheory.Sheaf.H` on which a Kummer boundary map would be defined. The clause
+  `H²(X, 𝔾_m)[n] = 0` needs no Chern class and is stated above.
 * The lattice and the endpoint specification (README 4.3(b)–(e)). Besides the Chern class above,
-  they need the spectral sheet of README 4.1(c).
+  they need the spectral sheet of README 4.1(c). The digit lemma (README 4.3(a)) that the lattice
+  rests on is algebra on three arbitrary abelian groups and names no object of the roadmap, so it
+  is not stated here either.
 -/
 
 @[expose] public section
@@ -199,16 +211,6 @@ theorem exists_planeSheet_birational (k : Type u) [Field k] [IsAlgClosed k]
       Smooth (U.X ↘ Spec (.of k)) ∧ Smooth ((lineIdeal U.p).subschemeι ≫ U.X ↘ Spec (.of k)) := by
   sorry
 
-/-- **README 2.2(d), degree `n ^ e + 1`.** Let `k` be algebraically closed, `S` a surface over `k`
-and `n ≥ 2` an integer. There are `e > 0`, a sheet `U` of degree `n ^ e + 1` over `k` and a
-morphism `f : X_U ⟶ S` birational over `k`, with `X_U` and `D_U` smooth over `k`. -/
-theorem exists_planeSheet_birational_pow_add_one (k : Type u) [Field k] [IsAlgClosed k]
-    (S : Scheme.{u}) [S.Over (Spec (.of k))] (hS : IsSmoothProjectiveSurface k S)
-    (n : ℕ) (hn : 2 ≤ n) :
-    ∃ e : ℕ, 0 < e ∧ ∃ (U : PlaneSheet k (n ^ e + 1)) (f : U.X ⟶ S), IsBirationalOver k f ∧
-      Smooth (U.X ↘ Spec (.of k)) ∧ Smooth ((lineIdeal U.p).subschemeι ≫ U.X ↘ Spec (.of k)) := by
-  sorry
-
 /-! ## Layer 4: the endpoint surface and its divisor classes -/
 
 /-- **README 4.1(a).** The endpoint form `F_d = T^d − x^d + y^d − (−w)^d` in `k[x, y, w, T]`, the
@@ -254,20 +256,18 @@ theorem exists_frobenius_factorization (k : Type u) [Field k] [IsAlgClosed k] (p
         Spec.map (CommRingCat.ofHom γ) ≫ β := by
   sorry
 
-/-- **README 4.3(a), the digit lemma.** Let `A`, `B`, `C` be abelian groups with `C` finite,
-`ℓ ≥ 2`, `g : A →+ C` with kernel inside `ℓ A`, `j : A →+ B` and `deg : B →+ ℤ` such that every
-element of degree `0` has finite order, and `H ∈ A` with `deg (j H) > 0`. There are `m`, elements
-`L_1, …, L_m` of the kernel of `j` and `c > 0` such that for all `t`, all `r` prime to `ℓ ^ t` and
-all `x ∈ A`, `y ∈ B` with `ℓ ^ t • y = j x`, there are digits `0 ≤ v_i < ℓ ^ t` and `b ∈ A` with
-`c • x = r • Σ v_i • L_i + ℓ ^ t • b`. -/
-theorem exists_digit_decomposition {A B C : Type*} [AddCommGroup A] [AddCommGroup B]
-    [AddCommGroup C] [Finite C] (ℓ : ℕ) (hℓ : 2 ≤ ℓ) (g : A →+ C)
-    (hg : ∀ a, g a = 0 → ∃ b, a = ℓ • b) (j : A →+ B) (deg : B →+ ℤ)
-    (htors : ∀ b, deg b = 0 → IsOfFinAddOrder b) (H : A) (hH : 0 < deg (j H)) :
-    ∃ (m : ℕ) (L : Fin m → A) (c : ℕ), (∀ i, j (L i) = 0) ∧ 0 < c ∧
-      ∀ (t r : ℕ), Nat.Coprime r (ℓ ^ t) → ∀ (x : A) (y : B), (ℓ ^ t) • y = j x →
-        ∃ (v : Fin m → ℕ) (b : A), (∀ i, v i < ℓ ^ t) ∧
-          c • x = r • ∑ i, v i • L i + (ℓ ^ t) • b := by
+/-- **README 4.2(d), `H²(X, 𝔾_m)[n] = 0` on the endpoint surface.** Let `k` be algebraically closed
+of characteristic `p`, `q = p ^ e > 1` and `n` an integer with `n ≠ 0` in `k` (so `n ≥ 1`). On the
+endpoint surface `X = {F_(q+1) = 0} ⊆ ℙ³_k`, every class of the étale cohomology group
+`H²(X, 𝔾_m)` killed by `n` is zero. Here `H²(X, 𝔾_m)` is the sheaf cohomology of the multiplicative
+group `U ↦ Γ(U, 𝒪_U)ˣ` on the small étale site of `X`. The route applies the criterion of README
+4.2(a) at the generic point, which lies in the chart `y + w ≠ 0`: by
+`exists_frobenius_factorization` it factors after `F^e` through the affine plane, whose
+`H²(−, ℤ/n)` vanishes. -/
+theorem endpointSurface_GmEtale_H_two_eq_zero_of_nsmul_eq_zero (k : Type u) [Field k]
+    [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p] (e : ℕ) (he : 0 < e) (n : ℕ)
+    (hn : (n : k) ≠ 0) (x : (Scheme.GmEtale (endpointSurface k (p ^ e + 1))).H 2)
+    (hx : n • x = 0) : x = 0 := by
   sorry
 
 end TauCetiRoadmap.TwistedBundlesAndHermitianPencilsPartII

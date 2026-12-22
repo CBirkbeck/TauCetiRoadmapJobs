@@ -4,10 +4,10 @@
 projective schemes of dimension at most two over a finite field, that the classes of line bundles
 span the Frobenius-fixed part of ℓ-adic H²(1), and with it finiteness of the Tate–Shafarevich
 group and the rank and leading-coefficient formula for abelian varieties over global function
-fields, both stated by DivisorClassesOnSurfacesOverFiniteFields. It is reached through Part III of
-TwistedBundlesAndHermitianPencils (TwistedBundlesAndHermitianPencilsPartIII), whose geometric
-deformation statement joins any surface over an algebraic closure of 𝔽_p to one fixed surface by
-the positioning, the families and the endpoint built here.
+fields, both of which DivisorClassesOnSurfacesOverFiniteFields is planned to state. It is reached
+through Part III of TwistedBundlesAndHermitianPencils (TwistedBundlesAndHermitianPencilsPartIII),
+whose planned geometric deformation statement joins any surface over an algebraic closure of 𝔽_p
+to one fixed surface by the positioning, the families and the endpoint built here.
 
 This part builds the surface geometry below that statement. A *cover* of degree d is a finite
 locally free morphism of constant rank d. A *book* of degree d for a line bundle L on a scheme S is
@@ -48,8 +48,8 @@ How it sits in Tau Ceti:
 - SchemeAndStackFoundations supplies the hypersurface smoothness criterion, Bertini's theorem,
   blow-ups and the intersection pairing on surfaces, and receives two sections, on the embedding of
   a blow-up by generators of its centre and on connectedness of ample divisors;
-- TwistedBundlesAndHermitianPencilsPartIII consumes the positioning, the projected spectral sheet,
-  the families with their panels, the pencil and the endpoint.
+- TwistedBundlesAndHermitianPencilsPartIII is planned to consume the positioning, the projected
+  spectral sheet, the families with their panels, the pencil and the endpoint.
 
 The layers below run as follows. Layer 1 defines covers, books, spectral covers and sheets over
 the plane. Layer 2 positions a surface: point blow-ups adjust the self-intersection of a very ample
@@ -148,23 +148,27 @@ statement for schemes of every universe is this roadmap's.
 TwistedBundlesAndHermitianPencils are also cited in one continuous numbering, in which this part
 holds §§7–16: §7 is 1.1, §8 is 1.2 with Convention (ii), §9 is 2.1, §10 is 2.2, §11 is 2.3, §12 is
 3.1, §13 is 3.2, §14 is 4.1, §15 is 4.2(b) and §16 is 4.3, clause letters and numerals unchanged.
-The clauses 1.1(e)–(f), 1.2(a), 2.2(e)–(f), 4.1(e)–(f), 4.2(a) and 4.2(c) have no counterpart in
-that numbering.
+The clauses 1.1(e)–(f), 1.2(a), 2.2(e)–(f), 4.1(e)–(f), 4.2(a), 4.2(c) and 4.2(d) have no
+counterpart in that numbering.
 "Part I" is TwistedBundlesAndHermitianPencils, cited with its own ids (§1.1 for its §1(a), §3.1 for
 its §3(a), §4.3 for its §4(c)).
 
 **(vi) Formal statements.** `Suggested.lean` states, on the carriers of Conventions (i) and (ii),
 the degree adjustment 2.1(b) as `exists_birational_veryAmple_selfIntersection_eq`, the positioning
-2.2(d) as `exists_planeSheet_birational` and `exists_planeSheet_birational_pow_add_one`, the
+2.2(d) as `exists_planeSheet_birational` (its degree p^e + 1 form follows from it at once), the
 Frobenius factorisation on the endpoint hypersurface 4.1(f) as `exists_frobenius_factorization`,
-and the digit lemma 4.3(a) as `exists_digit_decomposition`. The other headline theorems are not
-stated there. The spectral cover of a book (1.1(c)), on which the projected sheet 2.3, the families
-of 3.1, the pencil 3.2(d) and the endpoint sheet 4.1(c) rest, is not a carrier at the pins: the
-pins have graded rings of sections of graded algebras and their pullbacks, and total spaces with
-their functor of points, but neither books, nor their evaluation at sections of pulled-back line
-bundles, nor spectral covers. The Chern-class statements 4.2 and the lattice 4.3(b)–(e) need the
-Kummer Chern class c₁ : Pic(X) → H²(X_ét, μ_n), which the pins lack as Part I's Convention (vi)
-says.
+and the vanishing of H²(−, 𝔾_m)[n] on the endpoint hypersurface 4.2(d) as
+`endpointSurface_GmEtale_H_two_eq_zero_of_nsmul_eq_zero`, with H²(X, 𝔾_m) the sheaf cohomology
+(Mathlib `CategoryTheory.Sheaf.H`) of the multiplicative group on the small étale site (Tau Ceti
+`AlgebraicGeometry.Scheme.GmEtale`). The other headline theorems are not stated there. The spectral
+cover of a book (1.1(c)), on which the projected sheet 2.3, the families of 3.1, the pencil 3.2(d)
+and the endpoint sheet 4.1(c) rest, is not a carrier at the pins: the pins have graded rings of
+sections of graded algebras and their pullbacks, and total spaces with their functor of points, but
+neither books, nor their evaluation at sections of pulled-back line bundles, nor spectral covers.
+The Chern-class clauses of 4.2(a)–(c) and the lattice 4.3(b)–(e) need the Kummer Chern class
+c₁ : Pic(X) → H²(X_ét, μ_n), which the pins lack as Part I's Convention (vi) says. The digit lemma
+4.3(a) is algebra on three arbitrary abelian groups and names no object of this roadmap; the
+lattice it serves is not statable, so it is a target of the README only.
 
 ## Layer 1: covers of the plane
 
@@ -504,8 +508,7 @@ Let k be algebraically closed; (e) and (f) hold over wider fields.
   with X_U and D_U smooth over k (`exists_planeSheet_birational`). Hence for every Y separated of
   finite type over k, projective, smooth and integral with dim Y = 2 (that is, a surface over k:
   an integral k-scheme smooth of dimension 2 is smooth of relative dimension 2), and every integer
-  p ≥ 2, there are e > 0 and such U and f for Y with degree p^e + 1
-  (`exists_planeSheet_birational_pow_add_one`).
+  p ≥ 2, there are e > 0 and such U and f for Y with degree p^e + 1.
 - (e) Statement (a) holds for every infinite field k, a surface over k being an integral scheme
   projective and smooth of relative dimension 2 over k.
 - (f) Let k be any field and p : X → ℙ²_k a cover of degree d with X connected. Then D_X is
@@ -630,7 +633,8 @@ to SchemeAndStackFoundations Layer 4, StableReduction §4.1, AlgebraicModuliForA
 §1.4 with the section this roadmap adds to its Layer 1, CyclotomicClassGroupsAndStickelberger §4.3
 and NeronModelsAndSemistableAbelianVarietiesPartII §4.0. 2.2 needs 1.1, 1.2 and 2.1,
 SchemeAndStackFoundations §4.13 with the connectedness section this roadmap adds to its Layer 4,
-ModularCurves §0.9 and CyclotomicClassGroupsAndStickelberger §4.3. 2.3 needs 1.1 and 1.2.
+ModularCurves §0.9, StableReduction §2.5 and CyclotomicClassGroupsAndStickelberger §4.3. 2.3 needs
+1.1 and 1.2.
 
 ## Layer 3: families of sheets and the pencil
 
@@ -787,7 +791,11 @@ AlgebraicVectorBundles §4.3); proved in the collection's Lean development.
   endpoint (book T² − x² + y² − w², corner values ±1 on Y and ±i on W) are joined by the family
   over ℙ¹_k of 3.2(d); its ink δ is
   ((2μ_A + 2μ_Z)·(−2μ_A − 2μ_Z))·((2μ_A + 2iμ_Z)·(−2μ_A − 2iμ_Z)), which vanishes at
-  (1 : −1) and (1 : i), where two corner roots of one side meet.
+  (1 : −1) and (1 : i), where two corner roots of one side meet. These zeros depend on how the
+  corner values of the two ends are listed: with the values of the endpoint on Y listed as
+  (−1, 1), the factor of Y becomes (2μ_A − 2μ_Z)·(−2μ_A + 2μ_Z) and the first zero moves to
+  (1 : 1). For every listing the ink is nonzero at (1 : 0) and (0 : 1), the corner values of each
+  end being distinct.
 
 ### Dependencies
 
@@ -798,9 +806,10 @@ AlgebraicVectorBundles §4.3); proved in the collection's Lean development.
 The endpoint is the spectral cover of the book T^d − x^d + y^d − (−w)^d. For d = q + 1, q = p^e, it is
 a Fermat surface whose points in the chart y + w = 1 factor, after Frobenius, through the affine
 plane (4.1). That factorisation kills H²(−, ℤ/n) at the generic point, which with the injectivity
-of the Brauer group at the generic point makes every class of H²(X, μ_n) a Chern class (4.2). Over
-an algebraic closure of 𝔽_p this gives, by an elementary lemma on abelian groups, the lattice of
-line bundles trivial along D that Part III carries into its deformation data (4.3).
+of the Brauer group at the generic point makes every class of H²(X, μ_n) a Chern class and kills
+H²(X, 𝔾_m)[n] (4.2). Over an algebraic closure of 𝔽_p this gives, by an elementary lemma on abelian
+groups, the lattice of line bundles trivial along D that Part III is planned to carry into its
+deformation data (4.3).
 
 ### 4.1 The endpoint surface
 
@@ -912,6 +921,13 @@ definitions, the remark T1; (b) applied; (c), (d) T1; proved in the collection's
   particular Br(X_S)[n] = 0.
 - (c) In the situation of (b), for every prime ℓ ≠ p, T_ℓ H²(X_S, 𝔾_m) = 0 and H²(X_S, ℤ_ℓ(1)) is
   the ℤ_ℓ-span of c₁(Pic X_S); so the classes of line bundles span H²(X_S, ℚ_ℓ(1)).
+- (d) (*The hypersurface form.*) Let k be algebraically closed of characteristic p, q = p^e > 1,
+  n ≥ 1 with n ≠ 0 in k, and X_(q+1) ⊂ ℙ³_k the hypersurface {F_(q+1) = 0} of 4.1(f). Then
+  H²(X_(q+1), 𝔾_m)[n] = 0: every class of the étale cohomology group H²(X_(q+1), 𝔾_m) killed by n
+  is 0 (`endpointSurface_GmEtale_H_two_eq_zero_of_nsmul_eq_zero`). By the remark of 4.1(a) the
+  hypersurface with the projection p and t = T is an endpoint model, and the surface X_S of every
+  spectral sheet S with book F_(q+1) is isomorphic to it over ℙ²_k, endpoint models being unique up
+  to unique isomorphism; so (d) is the clause H²(X_S, 𝔾_m)[n] = 0 of (b).
 
 Route. (a) T1. Let α ∈ H²(X, ℤ/n). Then ψ^*η^*α = γ^*β^*α = 0, and ψ^* is an isomorphism on
 H²(Spec K, ℤ/n), a universal homeomorphism inducing an equivalence of étale sites
@@ -931,7 +947,13 @@ unity of k gives a root datum of order n on X_S, so H²(X_S, μ_n) = c₁(Pic X_
 H²(X_S, 𝔾_m)[n] (SchemeAndStackFoundations §2.22). (c) T1 given (b). H²(X_S, 𝔾_m)[ℓ^t] = 0 for all
 t, so T_ℓ H²(X_S, 𝔾_m) = 0. X_S is proper over the algebraically closed k, so H²(X_S, μ_ℓ) is finite
 (EtaleCohomologyFoundations §F.3) and H²(X_S, ℤ_ℓ(1)) is finitely generated (Part I §1.2(c)); κ is
-then 0, and its kernel, the ℤ_ℓ-span of c₁(Pic X_S) (Part I §1.3(a)), is everything.
+then 0, and its kernel, the ℤ_ℓ-span of c₁(Pic X_S) (Part I §1.3(a)), is everything. (d) T1 given
+(a), 4.1(b) and 4.1(f). q + 1 is prime to p, so X_(q+1) is smooth over k and integral (4.1(b)), and
+its local rings are regular. The chart y + w ≠ 0 is a nonempty open subscheme (it contains the
+k-points over c_W = (0 : 1 : 0), where y + w = 1 and T^(q+1) = −1), so it contains the generic
+point η, and 4.1(f) with s = η gives η∘F^e = β∘Spec(γ) with β : 𝔸²_k → X_(q+1). As in the route of
+(b), F^e is a universal homeomorphism, H²(𝔸²_k, ℤ/n) = 0, and a primitive n-th root of unity of k
+gives a root datum of order n; (a) gives H²(X_(q+1), 𝔾_m)[n] = 0.
 
 Comparison: for unirational K3 surfaces the spanning of (c) is K3Surfaces §0.2, sub-target (i),
 whose route there, with ℚ_ℓ-coefficients, resolves a dominant rational map from ℙ² and pushes
@@ -950,12 +972,13 @@ Transcendence/PeriodRelations/FinitePlaces/EtaleRealization/GridDiagonal.lean (a
 the class EtHomotopy of
 Transcendence/Deep/ProjectiveLine/SmoothSpec.lean; FunctionFieldBSD/FinitelyGeneratedFields/Generic.lean
 (the class Generic). Status: (b) T1 given 4.1(d) and the cited sections; proved in the collection's
-Lean development; (a) T1; (c) T1 given (b).
+Lean development; (a) T1; (c) T1 given (b); (d) T1 given (a), 4.1(b) and 4.1(f).
 
 *Needs:* §4.1; TwistedBundlesAndHermitianPencils §§1.1, 1.2, 1.3 and 3.1;
 RankGapsOnThickCrosses §1.1;
-EtaleCohomologyFoundations §§F.0.4, F.3 and F.10.2; LefschetzPencilsAndVanishingCycles §2.5;
-SchemeAndStackFoundations §2.22; PurityForFlatCohomology §§7.9 and 8.10.
+EtaleCohomologyFoundations §§0.9, F.0.4, F.3 and F.10.2; LefschetzPencilsAndVanishingCycles §2.5;
+SchemeAndStackFoundations §2.22; PurityForFlatCohomology §§7.9 and 8.10; Tau Ceti
+`AlgebraicGeometry.Scheme.GmEtale`; Mathlib `CategoryTheory.Sheaf.H`.
 
 **Checks.**
 
@@ -977,8 +1000,7 @@ SchemeAndStackFoundations §2.22; PurityForFlatCohomology §§7.9 and 8.10.
   homomorphism with ker g ⊆ ℓA, j : A → B and deg : B → ℤ homomorphisms such that every element of
   B of degree 0 has finite order, and H ∈ A with deg j(H) > 0. There are m ≥ 0, L_1, …, L_m ∈ ker j
   and c > 0 such that for all t ≥ 0, all r ≥ 0 prime to ℓ^t, and all x ∈ A and y ∈ B with
-  ℓ^t·y = j(x), there are digits v_i ∈ {0, …, ℓ^t − 1} and b ∈ A with c·x = r·Σ_i v_i·L_i + ℓ^t·b
-  (`exists_digit_decomposition`).
+  ℓ^t·y = j(x), there are digits v_i ∈ {0, …, ℓ^t − 1} and b ∈ A with c·x = r·Σ_i v_i·L_i + ℓ^t·b.
 - (b) (*Lattice.*) A sheet S of degree d over k has the *lattice at* a prime ℓ if there are m ≥ 0,
   line bundles L_1, …, L_m on X_S trivial along D_S (Convention (i); equivalently, whose classes lie
   in the kernel of Pic X_S → Pic D_S) and c > 0 such that for every t ≥ 0, every root datum ζ of
@@ -1065,22 +1087,23 @@ EtaleCohomologyFoundations §F.3.
 ### Dependencies
 
 4.1 needs 1.1 and SchemeAndStackFoundations §0.9a. 4.2 needs 4.1, TwistedBundlesAndHermitianPencils
-§§1.1–1.3 and 3.1, EtaleCohomologyFoundations §§F.0.4, F.3 and F.10.2, and
-LefschetzPencilsAndVanishingCycles §2.5. 4.3 needs 1.2, 4.1 and 4.2, TwistedBundlesAndHermitianPencils
-§§1.1 and 4.3, SchemeAndStackFoundations §3.3, AlgebraicModuliForArithmeticGeometryPartII §§1.7 and
-2.12, and EtaleCohomologyFoundations §F.3.
+§§1.1–1.3 and 3.1, RankGapsOnThickCrosses §1.1, EtaleCohomologyFoundations §§F.0.4, F.3 and F.10.2
+(and EtaleCohomologyFoundations §0.9 for the Check on ℙ²_k), LefschetzPencilsAndVanishingCycles
+§2.5, SchemeAndStackFoundations §2.22 and PurityForFlatCohomology §§7.9 and 8.10. 4.3 needs 1.2,
+4.1 and 4.2, TwistedBundlesAndHermitianPencils §§1.1 and 4.3, SchemeAndStackFoundations §3.3,
+AlgebraicModuliForArithmeticGeometryPartII §§1.7 and 2.12, and EtaleCohomologyFoundations §F.3.
 
 ## Downstream consumers
 
-- TwistedBundlesAndHermitianPencilsPartIII assembles the geometric deformation statement from 2.2(d)
-  (a sheet U birational to a given surface), 2.3 (its projected spectral sheet A), 4.3(e) (the
-  endpoint sheet) and 3.2(d) (a family over ℙ¹_k containing both), with U attached to the family
-  through ν and taken as a panel (3.1(e)(i)–(ii)), and carries the lattice of 4.3(b) into its
-  deformation data. It also uses Conventions (i) and (ii), 1.1 (spectral covers and the section
-  this roadmap adds to AlgebraicVectorBundles), 1.2(a) over a base and 3.1(b)–(e). That statement
-  is one of the three inputs behind the formal counterpart of the manuscript's Theorem 3.11
-  (OAI26TCD p. 21), on which DivisorClassesOnSurfacesOverFiniteFields rests (its §7); nothing
-  here asserts it.
+- TwistedBundlesAndHermitianPencilsPartIII is planned to assemble the geometric deformation
+  statement from 2.2(d) (a sheet U birational to a given surface), 2.3 (its projected spectral
+  sheet A), 4.3(e) (the endpoint sheet) and 3.2(d) (a family over ℙ¹_k containing both), with U
+  attached to the family through ν and taken as a panel (3.1(e)(i)–(ii)), and to carry the lattice
+  of 4.3(b) into its deformation data. It is also planned to use Conventions (i) and (ii), 1.1
+  (spectral covers and the section this roadmap adds to AlgebraicVectorBundles), 1.2(a) over a base
+  and 3.1(b)–(e). That statement is one of the three inputs behind the formal counterpart of the
+  manuscript's Theorem 3.11 (OAI26TCD p. 21), on which DivisorClassesOnSurfacesOverFiniteFields is
+  planned to rest (its §7); nothing here asserts it.
 - Any roadmap needing spectral covers of monic polynomials over a general base, the generic
   projection of a surface to ℙ², the adjustment of a self-intersection by point blow-ups, or the
   Kummer and Brauer consequences of a Frobenius-twisted generic point that factors through a scheme
@@ -1123,8 +1146,10 @@ What it leaves to other roadmaps, by section:
   invertible sheaf (Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf.zeroIdealSheaf`), the
   pullback of sections (Tau Ceti `AlgebraicGeometry.Scheme.Hom.pullbackSections`), projective space
   over a field with its twisting sheaf (Mathlib `AlgebraicGeometry.Proj`, Tau Ceti
-  `AlgebraicGeometry.Proj.twistingSheaf`) and projective hypersurfaces (Tau Ceti
-  `HomogeneousIdeal.quotientGrading`).
+  `AlgebraicGeometry.Proj.twistingSheaf`), projective hypersurfaces (Tau Ceti
+  `HomogeneousIdeal.quotientGrading`), the multiplicative group on the small étale site (Tau Ceti
+  `AlgebraicGeometry.Scheme.GmEtale`) and the cohomology of abelian sheaves on a site (Mathlib
+  `CategoryTheory.Sheaf.H`).
 - The intersection pairing on surfaces, Bertini's theorem, the hypersurface smoothness criterion,
   relative Proj, modifications and degrees on curves: SchemeAndStackFoundations §§5.9, 4.13, 0.9a,
   0.3, 4.11 and 3.3. Blow-ups are projective: StableReduction §4.1. Relative ampleness:
@@ -1198,6 +1223,9 @@ another route; against 2.1–4.3:
 - Schematically dominant morphisms: `AlgebraicGeometry.IsSchemeTheoreticallyDominant`,
   `AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isPullback` (flat base change, for a
   quasi-compact morphism) and `AlgebraicGeometry.IsSchemeTheoreticallyDominant.isReduced`.
+- Étale cohomology: the small étale site `AlgebraicGeometry.Scheme.smallEtaleTopology` and the
+  cohomology `CategoryTheory.Sheaf.H` of an abelian sheaf on a site (the Ext groups from the
+  constant sheaf ℤ), used for H²(X, 𝔾_m) in 4.2(d).
 - Algebra: `Matrix.aeval_self_charpoly` (Cayley–Hamilton), `Matrix.det_vandermonde`,
   `AdjoinRoot.powerBasis'` (the power basis of R[T]/(P) for monic P), `Nat.sum_four_squares`,
   `IsAlgClosed`, `iterateFrobenius` (the e-th power of the absolute Frobenius of a ring of
@@ -1241,6 +1269,8 @@ another route; against 2.1–4.3:
   `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowupExceptionalIsoProjectiveLine_of_closedPoint`
   (at a closed point with regular local ring of dimension 2, the exceptional fibre is ℙ¹ over the
   residue field, the ideal of the exceptional divisor restricting to 𝒪(1)).
+- Étale sheaves: `AlgebraicGeometry.Scheme.GmEtale` (the multiplicative group U ↦ Γ(U, 𝒪_U)^× on
+  the small étale site, written additively), used for H²(X, 𝔾_m) in 4.2(d).
 
 ### From TauCetiRoadmap.TwistedBundlesAndHermitianPencils
 
@@ -1363,6 +1393,6 @@ another route; against 2.1–4.3:
   openai/math, folder lean/OAI (Lean 4 with Mathlib), at the same commit; machine-written, not
   refereed, consulted as text. Cited by file and declaration in the Locator lines.
 - StacksVarieties: The Stacks project authors, *The Stacks project*, Chapter Varieties, Lemmas 0FD8
-  and 0FD9 (Section 0FD4).
+  and 0FD9 (Section 0FVD).
 - StacksMorphisms: The Stacks project authors, *The Stacks project*, Chapter Morphisms of Schemes,
   Definition 39.1 (tag 01VM, p. 86), Lemma 38.7 (tag 0892, p. 85), Lemma 44.7 (tag 01WE, p. 103).

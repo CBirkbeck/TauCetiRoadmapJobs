@@ -16,7 +16,7 @@ sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers equal the PDF positions (running heads checked on pp. 49-50). Cite printed numbers and pages only, never the lines of build/main.tex. Same file and key as in packages/TwistedBundlesAndHermitianPencils/sources.toml, packages/RankGapsOnThickCrosses/sources.toml and packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
+version_note = "paper.pdf at commit 25d68c0 of openai/math (Apache-2.0); the printed page numbers equal the PDF positions (running heads checked on pp. 49-50). Cite printed numbers and pages only, never the lines of build/main.tex. Same file and key as in TwistedBundlesAndHermitianPencils, RankGapsOnThickCrosses and DivisorClassesOnSurfacesOverFiniteFields."
 cited_for = ["Scope (relation to the manuscript)", "Layer 4 (comparison: the endpoint surface and display (8.1))", "Downstream consumers (Theorem 3.11)"]
 
 [[source]]
@@ -33,7 +33,7 @@ sha256 = "110a7cdf0d89d12b645e06669c76dfeaa2307f7cd9998646ef3a51170febf15f"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. Cite declarations by file and name, never by line. Same key as in packages/TwistedBundlesAndHermitianPencils/sources.toml, packages/RankGapsOnThickCrosses/sources.toml and packages/DivisorClassesOnSurfacesOverFiniteFields/sources.toml."
+version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. Cite declarations by file and name, never by line. Same key as in TwistedBundlesAndHermitianPencils, RankGapsOnThickCrosses and DivisorClassesOnSurfacesOverFiniteFields."
 cited_for = ["Layers 1-4 (Locator lines)", "Conventions (iii) and (iv) (class hypotheses and the terms supplying them)", "Scope (relation to Part III)"]
 
 [[source]]
@@ -42,7 +42,7 @@ authors = "The Stacks project authors"
 title = "The Stacks project, Chapter Varieties"
 year = 2026
 locator_scheme = "tag"
-locator = "Lemma 33.48.3, tag 0FD9, p. 111 (connectedness of the zero scheme of a regular section of an ample invertible module on a connected proper scheme with depth at least 2 at closed points); Lemma 33.48.2, tag 0FD8 (Enriques-Severi-Zariski); Section 0FD4 with Lemmas 0FD5 and 0FD6 (Bertini, as SchemeAndStackFoundations section 4.13 cites them)"
+locator = "Lemma 33.48.3, tag 0FD9, p. 111 (connectedness of the zero scheme of a regular section of an ample invertible module on a connected proper scheme with depth at least 2 at closed points); Lemma 33.48.2, tag 0FD8 (Enriques-Severi-Zariski), both in Section 33.48, tag 0FVD; Section 0FD4 with Lemmas 0FD5 and 0FD6 (Bertini, as SchemeAndStackFoundations section 4.13 cites them)"
 url = "https://stacks.math.columbia.edu/download/varieties.pdf"
 fetched_from = "https://stacks.math.columbia.edu/download/varieties.pdf"
 fetched_at = "2026-12-21T16:05:33Z"

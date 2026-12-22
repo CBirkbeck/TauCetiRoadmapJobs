@@ -6,7 +6,7 @@ Here f and g are arbitrary morphisms of schemes; no properness or finiteness hyp
 
 For the proof, the Veronese embedding is a closed immersion by SchemeAndStackFoundations §0.3 (a surjection of graded algebras generated in degree one), with Tau Ceti's `AlgebraicGeometry.Proj.veroneseIso` identifying `Proj` of the Veronese subring with `P^I`, and the Segre embedding is Tau Ceti's `AlgebraicGeometry.Proj.segre` (a closed immersion, `AlgebraicGeometry.Proj.isClosedImmersion_segre`). Then `(f,v∘a)` is `(id_Y×v)∘(f,a)`, and `(g∘f,a,b∘f)` is the composite of `(f,a)` with the base change `(g,b)×id` of `(g,b)`, followed by `id_Z×σ`; base changes and composites of immersions are immersions (Mathlib `AlgebraicGeometry.IsImmersion`), as in the closed-immersion case of Stacks, Morphisms, Lemma 29.44.7 (01WE).
 
-*Needs:* §1.4, SchemeAndStackFoundations §0.3, Mathlib `AlgebraicGeometry.IsImmersion`, `ProjectiveBundles.projectiveBundle`, Tau Ceti `AlgebraicGeometry.Proj.segre`, `AlgebraicGeometry.Proj.isClosedImmersion_segre`, `AlgebraicGeometry.Proj.veroneseIso`.
+*Needs:* §1.4, SchemeAndStackFoundations §0.3, Mathlib `AlgebraicGeometry.IsImmersion`, Tau Ceti `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`, `AlgebraicGeometry.Proj.segre`, `AlgebraicGeometry.Proj.isClosedImmersion_segre`, `AlgebraicGeometry.Proj.veroneseIso`.
 
 **Checks.**
 
