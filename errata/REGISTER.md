@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15804 mistakes recorded on the board: 8875 misprints, 4165 errors, 2241 gaps, 523 unparsed bullets.
+15806 mistakes recorded on the board: 8876 misprints, 4165 errors, 2242 gaps, 523 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -11924,7 +11924,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at proof of Lemma 7, printed p. 5: the source says a tree in the line graph yields a tree with exactly its vertex-edge set; it should be a connected edge set, from which a spanning tree is taken; affects the proof. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 9a66f0d, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at proof of Theorem 1, printed p. 8: the source says Fact 5(iii) places a vertex’s incident-edge clique in a bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at 9a66f0d, 2026-12-21, codex gpt-6-astra).
 - **Misprint** at proof of Theorem 1, printed p. 8: the source says Fact 5(iii) places an incident-edge clique in a bag; it should be Fact 5(i); affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, codex gpt-6-astra).
+- **Gap** at the proof of Lemma 8, printed p. 6: the source says the source applies Lemma 7 with r = √((h−1)m/Δ), though Lemma 7 assumes r ≥ 1 and Δ is only an upper bound for the degrees; it should be assume m ≥ Δ, or allow every r > 0 when h ≥ 2; affects the proof. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, claude fable).
 - **Misprint** at the proof of Theorem 1, p. 8: the source says the edges at a vertex lie in a common bag by Fact 5(iii); it should be Fact 5(i), the clique property; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, claude fable).
+- **Misprint** at the proof of Theorem 1, printed p. 8: the source says the source cites Fact 5(iii) for the bag containing all edges at a vertex; it should be Fact 5(i), the clique property; affects nothing. Found by EdgeSeparatorsOfMinorSparseGraphs (#41973 at dca424a, 2026-12-21, claude fable).
 
 ## JLS2016
 
