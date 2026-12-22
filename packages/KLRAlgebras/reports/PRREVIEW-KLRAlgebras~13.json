@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KLRAlgebras~13",
+  "head": "b798c120e1e8329e59ddd1bf7759f5e9d5c70119",
+  "pr": 8023,
+  "folder": "KLRAlgebras",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 25 changed lines since d6212b7. Checked the overview supplier sentence, the §6.2 isomorphism item and the Scope paragraph against KacMoodyPartII §§1.2, 5.2, 5.3, 5.5 at this head and on main; the 9 Kang–Kashiwara locators of §6.2 (arXiv 1102.4677v4); the 22 editorial fingerprint entries; the layer and item record (7 layers, none removed). Dependency check 0 problems; section check 0 findings; no supplier gap; Suggested.lean unchanged and elaborates with only sorry warnings. Two form-check hits set aside as false positives (a TODO that describes Mathlib; Provenance names of an external formalization). One small correction: Scope credits KacMoodyPartII §5.5 with the global basis, which KacMoodyPartII builds in §5.3.",
+  "text": "cc43a812f4d30448",
+  "supplier_gaps": "add"
+ }
+}
