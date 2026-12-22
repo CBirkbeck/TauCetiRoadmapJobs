@@ -264,7 +264,6 @@
       "target:1.4",
       "gap:amenable-commutative-semigroup-means",
       "roadmap:AmenableGroups §9.2",
-      "roadmap:AmenableGroups §6.3",
       "mathlib:LinearMap.exists_extend"
      ],
      "api": [],
@@ -452,7 +451,7 @@
       {
        "name": "empty without determined steps",
        "kind": "degenerate",
-       "statement": "If Step(x,y,r), Step(x,y,r′) with r ≠ r′, there are no good filters, so Cold, Hot, Warm are empty and carry no mean."
+       "statement": "If Step(x,y,r), Step(x,y,r′) with r ≠ r′, there are no good proper filters, so Cold, Hot, Warm are empty and carry no mean."
       }
      ]
     },
@@ -559,7 +558,6 @@
      "prerequisites": [
       "target:2.8",
       "roadmap:GeometryOfNumbersAndQuadraticArithmetic §4.4.12",
-      "roadmap:GeometryOfNumbersAndQuadraticArithmetic §4.4.14",
       "roadmap:LocallyCompactAbelianGroups §0.5",
       "roadmap:LocallyCompactAbelianGroups §1.4",
       "mathlib:Algebra.norm_eq_prod_embeddings",
@@ -608,7 +606,7 @@
       {
        "name": "Gaussian field",
        "kind": "computation",
-       "statement": "ℚ(i), s = ∅, equal budgets: β ≥ log 2 gives R_w = 1 > √2/4 ≈ 0.353553, the covering radius of the codifferent."
+       "statement": "ℚ(i), s = ∅, equal budgets: the budget of (b) asks 2β ≥ 4·log 2, that is β ≥ 2·log 2 ≈ 1.386294, and then R_w = e^β/2 ≥ 2 > √2/4 ≈ 0.353553, the covering radius of the codifferent."
       }
      ]
     },
@@ -939,23 +937,23 @@
  "consumers": [
   {
    "roadmap": "PressureLawsAndTaggedPacketsPartIII",
-   "what": "1.1–1.5; arenas from chip agreement (1.5, 3.10, 3.11)"
+   "what": "planned: is to use 1.1–1.5 and to build arenas from chip agreement (1.5, 3.10, 3.11)"
   },
   {
    "roadmap": "PressureLawsAndTaggedPacketsPartIV",
-   "what": "1.2, 1.3 for its kits"
+   "what": "planned: is to use 1.2, 1.3 for its kits"
   },
   {
    "roadmap": "PressureLawsAndTaggedPacketsPartV",
-   "what": "names 1.1"
+   "what": "planned: is to name 1.1"
   },
   {
    "roadmap": "ActivationOfProjectedProducts",
-   "what": "Parts I–IV: 1.1–1.5, 1.13, 2.6, 2.9, 3.10 (assets, 3.10(a)), 3.11 and 3.11(c)"
+   "what": "planned: Parts I–IV are to use 1.1–1.5, 1.13, 2.6, 2.9, 3.10 (assets, 3.10(a)), 3.11 and 3.11(c)"
   },
   {
    "roadmap": "ArithmeticTensorProductFormulaPartX",
-   "what": "the moved-down definitions of 1.1 and 1.13"
+   "what": "planned: is to cite the definitions of 1.1 and 1.13 and state their calculus"
   }
  ],
  "gaps": [

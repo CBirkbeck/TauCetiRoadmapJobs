@@ -1,6 +1,6 @@
 # Roadmap: pressure laws and tagged packets, part II
 
-**Summary.** The programme this roadmap serves ends in three results that the source collection's formal assemblies reach from named inputs: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (TentSumsOfFrobeniusTracesAndZerosOfEllipticLFunctions); the rank of such a curve equals the order of its L-function at s = 1 (RankAndOrderOfVanishingForRationalEllipticCurves); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TorsorPointsAndPairingIncrementsForTateShafarevichClasses). It serves them through the later parts of its family, PressureLawsAndTaggedPacketsPartIII to PressureLawsAndTaggedPacketsPartXII, which build arenas, kits, decks and packet estimates on the cost class stated here; it proves none of these results.
+**Summary.** The programme this roadmap serves ends in three results that the source collection's formal assemblies reach from named inputs: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (ZerosOfEllipticLFunctions); the rank of such a curve equals the order of its L-function at s = 1 (RankAndOrderOfVanishing); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TateShafarevichFiniteness). It serves them through the later parts of its family, PressureLawsAndTaggedPacketsPartIII to PressureLawsAndTaggedPacketsPartXII, which build arenas, kits, decks and packet estimates on the cost class stated here; it proves none of these results.
 
 It is the second of twelve parts restating the formal library behind the pressure chapter of a machine-written manuscript on the Riemann hypothesis for elliptic curves over ℚ. Over a *scene* (a space Y with apartments) and a field K it defines *configurations* (finite multisets of records, a site with a partition of a finite set of labels, and of sensors, a band with a reading of the labels in O_K, a centre and a size); a class of *costs*, a real cost of each configuration at each flavour (cold, a finite place, an embedding into ℂ) with about twenty laws; *means* on a set; *engines*, the extended-real cost systems of one chip on configurations with tapes of polynomial signals, and *chip agreement* of costs with engines at an embedding K → ℂ_p; states and representatives of crude prices, menus and *formulas*, means over representatives at every place obeying a product formula; and tolls.
 
@@ -36,10 +36,10 @@ Below, Layer 1 states sites and steps, configurations, the cost class, means, en
 - **The circle.** ℝ/ℤ is Mathlib's `UnitAddCircle`, and ‖θ‖ is the distance from a representative of θ to ℤ.
 - **Values.** ℝ ∪ {−∞} is Mathlib's `WithBot` of ℝ, and the real value x° of x reads −∞ as 0. [−∞, ∞] is Mathlib's `EReal`, with x + ∞ = ∞ for x > −∞.
 - **Universes.** Sets of labels, legs, row names and words lie in the lowest universe. The index set of chip agreement (1.5) lies in the next one: it is a set of representatives (2.6), ultrafilters on states whose prices are functions on all layouts.
-- **Sets of sites.** ArithmeticTensorProductFormulaPartII states layouts, prices at a width function, crude prices and devices on a set S of sites; its definitions use no structure of S (its 4.4(d) forms S ⊔ I for any set I). Here they are read on the set ℝ × Y of sites of a scene and on its subsets.
+- **Sets of sites.** ArithmeticTensorProductFormulaPartII states layouts, prices at a width function, crude prices and devices on a set S of sites; its definitions use no structure of S (its §4.4(d) forms S ⊔ I for any set I). Here they are read on the set ℝ × Y of sites of a scene and on its subsets.
 - **Two meanings of "engine".** An engine here is the cost system of one chip (1.5). It is not the condition Engines(P, C) on setups of PressureLawsAndTaggedPackets §2.10.
 - **Two meanings of "modular price".** The modular tables and modular prices of a scene (1.13) are defined through prices that respect modular comparison. They are not the modular prices of ArithmeticTensorPrices §4.2.
-- **Junk values.** The bills of 1.5 are Lebesgue integrals, finite under the goodness conditions that the laws attach to them (1.5, API). eval (2.7) is Mathlib's `Filter.limUnder`; 2.7 proves that the limit exists at every mode. The one-wire value hc(D, c) of ArithmeticTensorProductFormulaPartII 6.2 is used at c > 0 or at D = 0, where it is 0.
+- **Junk values.** The bills of 1.5 are Lebesgue integrals, finite under the goodness conditions that the laws attach to them (1.5, API). eval (2.7) is Mathlib's `Filter.limUnder`; 2.7 proves that the limit exists at every mode. The one-wire value hc(D, c) of ArithmeticTensorProductFormulaPartII §6.2 is used at c > 0 or at D = 0, where it is 0.
 - **The sensor convention, with a witness.** A sensor m with band (a, b), centre c and size s has plus_m = c + s and minus_m = c − s; the pair minus(m) = (core(minus_m), b·s) carries the larger slope b, and plus(m) = (core(plus_m), −a·s) the smaller slope a (1.5). For the band (1, 2), c = 0 and s = 1: minus(m) = (core(−1), 2) and plus(m) = (core(1), −1), so the split of m has the book {minus(m)} and the lower pair plus(m), of score −1 < 2.
 
 ## Layer 1: the cost class and its vocabulary
@@ -48,7 +48,7 @@ This layer states the vocabulary that the later parts of the family take from th
 
 ### 1.1 Sites, steps and mixes
 
-The definitions and laws of this section, with the modular prices of 1.13, are the subject of ArithmeticTensorProductFormulaPartX (modular prices of site sets and scenes), which comes later in the order. This roadmap is the first to need them, so they are stated here, and that roadmap cites this section.
+The definitions and laws of this section, with the modular prices of 1.13, belong to the subject of ArithmeticTensorProductFormulaPartX (modular prices of site sets and scenes), a planned later part of the ArithmeticTensorProductFormula family that is to state their calculus; the definitions are stated here.
 
 Let S be a scene with space Y (PressureLawsAndTaggedPackets §1.1). A *site* is a point of ℝ × Y, with 0 = (0, 0) and t·(r, y) = (tr, t·y). Put core(r) = (r, 0) and shift_r(x₁, y) = (x₁ + r, y). For an apartment a : E → Y, the *floor space* is ℝ × E with the ℓ² norm (Mathlib `WithLp` 2), and site_a(p) = (p₁, a(p₂)); for a frame F this is site_F, and the floor space is the momentum space M_F (PressureLawsAndTaggedPackets §1.1).
 - Step(x, y, d) holds when some apartment a : E → Y and points p, q of its floor space have x = site_a(p), y = site_a(q) and d = ‖p − q‖.
@@ -102,7 +102,7 @@ Locators: OAI26lib CF/Syntax.lean (Band.rate, Record, Sensor, Sensor.plus, Senso
 **Checks.**
 
 - *The rate.* rate(1, 2) = log(9/8) ≈ 0.117783. In general rate(b) = 2·log((a + b)/(2√(ab))), twice the logarithm of the ratio of the arithmetic and the geometric mean; the variant without the factor 2 gives ≈ 0.058892 at (1, 2).
-- *Validity separates.* The configuration 0 is valid only when α has one element, since Sep(0) says that any two labels are equal. record(p, id) is valid on every α.
+- *Validity separates.* The configuration 0 is valid only when α has at most one element, since Sep(0) says that any two labels are equal. record(p, id) is valid on every α.
 - *Holding is local to the site.* record(p, id) holds every f at p. If q ≠ p, record(q, id) holds at p only the constant maps, since it has no record sited at p.
 
 ### 1.3 The cost class
@@ -183,14 +183,16 @@ Route.
   - Let 𝒮 be the set of bounded members of 𝒯. It contains 0 and is closed under addition, and for f ∈ 𝒮 the number sup f is an upper bound of f, hence ≥ 0.
   - Extend M linearly from the bounded functions to all functions (Mathlib `LinearMap.exists_extend`). The extension is normalised, additive and homogeneous, monotone between bounded functions, and ≥ 0 on the bounded members of 𝒯.
   - The library proves (a) directly, by M. Riesz extension (Mathlib `riesz_extension`) on the cone of the bounded x for which some c gives, for every r ≥ 0, a member f of 𝒯 with f ≤ r·x + c (Mean.lean, exists_by_tests).
-- (b), first route. Apply the section that this roadmap adds to AmenableGroups Layer 9 (AmenableGroups §9.7, *Invariant means on commutative semigroups*; Exact supplier contracts): it gives a normalised positive linear functional on the bounded functions on M invariant under every translation. Extend it linearly to all functions as in (a).
+- (b), first route. Apply AmenableGroups §9.7, *Invariant means on commutative semigroups*, at the end of its Layer 9 (Exact supplier contracts): it gives a normalised positive linear functional on the bounded functions on M invariant under every translation. Extend it linearly to all functions as in (a).
 - (b) and (c), second route, through (a). Take as tests the finite sums of functions g(· + a) − g, with g bounded and a ∈ M; they contain 0 (the empty sum) and are closed under addition. Let f = Σ_(k≤n) (g_k(· + a_k) − g_k), with |g_k| ≤ C_k, be bounded above by b. Fix x ∈ M and N ≥ 1, and average f over the N^n points x + Σ_k m_k·a_k with 0 ≤ m_k < N. The k-th summand telescopes along the k-th coordinate, so the average is at least −Σ_k 2C_k/N. Hence b ≥ 0. A mean from (a) has E(g(· + a) − g) ≥ 0 and E((−g)(· + a) + g) ≥ 0, so E(g(· + a)) = E(g). This uses a point of M and commutativity, not a neutral element (Mean.lean, invariant, for commutative monoids).
 
-*Needs:* ArithmeticTensorPricesPartII §4.1; Mathlib `LinearMap.exists_extend`; AmenableGroups §§6.3 and 9.2; AmenableGroups Layer 9 (its section on invariant means on commutative semigroups, which this roadmap adds).
+*Needs:* ArithmeticTensorPricesPartII §4.1; Mathlib `LinearMap.exists_extend`; AmenableGroups §9.2; AmenableGroups Layer 9 (its section on invariant means on commutative semigroups).
+
+The first route of (b) is the one that needs AmenableGroups §§9.2 and 9.7; (a), and (b) and (c) by the second route, need ArithmeticTensorPricesPartII §4.1 and `LinearMap.exists_extend` only.
 
 Locators: OAI26lib Mean.lean (Bounded, Mean, Mean.nonempty, Mean.map, exists_by_tests, invariant); proved in the collection's Lean development.
 
-*Status:* definitions; (a) T1; (b) T1 given the addition, and T1 by the second route; (c) T1 by the second route; the API T1.
+*Status:* definitions; (a) T1; (b) T1 by the second route, and by the first given AmenableGroups §9.7; (c) T1 by the second route; the API T1.
 
 For a commutative group with the discrete topology, (b) is the amenability of AmenableGroups §6.3, read on bounded functions.
 
@@ -205,7 +207,7 @@ For a commutative group with the discrete topology, (b) is the amenability of Am
 
 Let S be a scene, K a field, L a normed field, v : K → L a ring map and R a set of row names. The definitions are these.
 
-*Pairs, books and splits.* Pairs, their fitting, their profiles and books with their profiles are those of ArithmeticTensorProductFormulaPartII 6.1: a pair (y, b) has a site y and a score b; p fits q when they have the same site and the score of p is at most that of q; on a real inner product space the profile of (y, b) is k ↦ b + ⟨y, k⟩; a book is a row pair with a finite set of pairs of strictly lower score, and its profile is the maximum of the profiles of its pairs. Here:
+*Pairs, books and splits.* Pairs, their fitting, their profiles and books with their profiles are those of ArithmeticTensorProductFormulaPartII §6.1: a pair (y, b) has a site y and a score b; p fits q when they have the same site and the score of p is at most that of q; on a real inner product space the profile of (y, b) is k ↦ b + ⟨y, k⟩; a book is a row pair with a finite set of pairs of strictly lower score, and its profile is the maximum of the profiles of its pairs. Here:
 - pairs(A) is the row pair of a book A together with its other pairs, and sites(A) is the set of their sites;
 - A fits B when every pair of A fits some pair of B;
 - pairs and books are carried along a map of sites by mapping their sites and keeping their scores;
@@ -260,7 +262,7 @@ API.
 - *AtMost.* AtMost(x, b) holds exactly when lim sup x_n ≤ b; for a sequence of nonnegative bills it forces b ≥ 0.
 - *Tapes.* used(t + t′) = used(t) ∪ used(t′); pulling back a tape keeps used(t); Has(t, n, z, p) gives Has(t + t′, n, z, p), and Free(c, t, n) contains Has(t, n, ·, ·).
 
-*Needs:* §§1.1, 1.2, 1.3 and 1.4; PressureLawsAndTaggedPackets §§1.1 and 1.2; ArithmeticTensorProductFormula §1.1; ArithmeticTensorProductFormulaPartII 6.1; Mathlib `MvPolynomial`, `EReal`.
+*Needs:* §§1.1, 1.2, 1.3 and 1.4; PressureLawsAndTaggedPackets §§1.1 and 1.2; ArithmeticTensorProductFormula §1.1; ArithmeticTensorProductFormulaPartII §6.1; Mathlib `MvPolynomial`, `EReal`.
 
 Locators: OAI26lib CH/Book.lean (Pair, Fits, Pair.map, profile, Book, pairs, sites, Book.Fits, Book.map), CH/Syntax.lean (Split, Signal, ofFun, variableAt, vars, Extra, Extras, used, Has, HasBook, Mix, minus, plus, sensorSplit, reading), CH/Engine.lean (tapBill, splitBill, TapGood, SplitGood, AtMost, Free, Engine), CH/Interface.lean (Agree).
 
@@ -275,9 +277,9 @@ Locators: OAI26lib CH/Book.lean (Pair, Fits, Pair.map, profile, Book, pairs, sit
 
 ### 1.13 Modular comparison and modular prices of a scene
 
-This section, with 1.1, holds what the product formula of 2.9 assumes. Its definitions are the subject of ArithmeticTensorProductFormulaPartX (modular comparison of rational tensors, and modular prices of site sets and scenes), which comes later in the order; they are stated here, and that roadmap states their calculus, their duality against prices and the theorems on modular prices, citing this section.
+This section, with 1.1, holds what the product formula of 2.9 assumes. Its definitions are stated here. Their calculus, their duality against prices and the theorems on modular prices are planned for ArithmeticTensorProductFormulaPartX (modular comparison of rational tensors, and modular prices of site sets and scenes), a later part of the ArithmeticTensorProductFormula family, which is to cite this section.
 
-Let S be a set. A *tensor* on S is a layout L of a finite set X on S (ArithmeticTensorProductFormulaPartII 3.1) with a function t : X → ℚ; L^n is the n-th power of L, on X^n, and t^⊗n(x₁, …, x_n) = t(x₁)⋯t(x_n). The definitions are these.
+Let S be a set. A *tensor* on S is a layout L of a finite set X on S (ArithmeticTensorProductFormulaPartII §3.1) with a function t : X → ℚ; L^n is the n-th power of L, on X^n, and t^⊗n(x₁, …, x_n) = t(x₁)⋯t(x_n). The definitions are these.
 
 (a) *Approximation.*
 - A rational x has *height at most k* (k ∈ ℕ) if |x| ≤ 2^k and 2^k·x ∈ ℤ.
@@ -288,16 +290,16 @@ Let S be a set. A *tensor* on S is a layout L of a finite set X on S (Arithmetic
 
 (b) *Modular comparison.* (L, t) ⪯ (M, u) if for every integer c ≥ 1 there is k ≥ 0 such that, for all large n, (L^n, t^⊗n) is (cn, kn, ⌊n/c⌋)-approximated by (M^n, u^⊗n). One parameter c raises the precision and lowers the rate together.
 
-(c) *Respecting prices.* For finite S, a price P on S at a width function W for the trivial absolute value of ℚ (ArithmeticTensorProductFormulaPartII 3.2) *respects modular comparison* if P(L, t) ≤ P(M, u) whenever (L, t) ⪯ (M, u).
+(c) *Respecting prices.* For finite S, a price P on S at a width function W for the trivial absolute value of ℚ (ArithmeticTensorProductFormulaPartII §3.2) *respects modular comparison* if P(L, t) ≤ P(M, u) whenever (L, t) ⪯ (M, u).
 
 (d) *Modular tables.* For finite S, a function d on S × S is a *modular table* if d(x, y) = W({x, y}) for a width function W and a price at W that respects modular comparison.
 
 (e) *Modular prices of a scene.* A scene S has *modular prices* if every finite set s of sites carries a modular table d with d(x, y) = r for all x, y ∈ s and every r with Step(x, y, r) (1.1).
 
 API.
-- A modular table is a pseudometric: it is the pair distance of a price (ArithmeticTensorProductFormulaPartII 4.1(a)). In particular d(x, x) = 0, as Step(x, x, 0) asks.
+- A modular table is a pseudometric: it is the pair distance of a price (ArithmeticTensorProductFormulaPartII §4.1(a)). In particular d(x, x) = 0, as Step(x, x, 0) asks.
 
-*Needs:* §1.1; ArithmeticTensorProductFormulaPartII 3.1; ArithmeticTensorProductFormulaPartII 3.2; ArithmeticTensorProductFormulaPartII 4.1; Mathlib `finprod`.
+*Needs:* §1.1; ArithmeticTensorProductFormulaPartII §§3.1, 3.2 and 4.1; Mathlib `finprod`.
 
 Locators: OAI26lib Modular/Comparison.lean (Small, Pure, Mixture, Error, applyK, Approx, Comparison), MNP.lean (Respects, Distances), Scene/Prices.lean (ModularPrices).
 
@@ -315,7 +317,7 @@ The Euclidean scene, with Step the Euclidean distance on ℝ³ and Mix the affin
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §1.1. 1.2 needs 1.1. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPackets §2.5 and ArithmeticTensorProductFormula §1.1. 1.4 needs ArithmeticTensorPricesPartII §4.1, AmenableGroups §§6.3 and 9.2, and AmenableGroups Layer 9 (its section on invariant means on commutative semigroups, which this roadmap adds). 1.5 needs 1.1–1.4, PressureLawsAndTaggedPackets §§1.1 and 1.2, ArithmeticTensorProductFormula §1.1 and ArithmeticTensorProductFormulaPartII 6.1. 1.13 needs 1.1, ArithmeticTensorProductFormulaPartII 3.1, ArithmeticTensorProductFormulaPartII 3.2 and ArithmeticTensorProductFormulaPartII 4.1.
+1.1 needs PressureLawsAndTaggedPackets §1.1. 1.2 needs 1.1. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPackets §2.5 and ArithmeticTensorProductFormula §1.1. 1.4 needs ArithmeticTensorPricesPartII §4.1 for (a) and for the second route of (b) and (c), and AmenableGroups §9.2 and AmenableGroups Layer 9 (its section on invariant means on commutative semigroups) for the first route of (b). 1.5 needs 1.1–1.4, PressureLawsAndTaggedPackets §§1.1 and 1.2, ArithmeticTensorProductFormula §1.1 and ArithmeticTensorProductFormulaPartII §6.1. 1.13 needs 1.1 and ArithmeticTensorProductFormulaPartII §§3.1, 3.2 and 4.1.
 
 ## Layer 2: the product formula
 
@@ -324,7 +326,7 @@ This layer defines states and representatives of crude prices, menus of priced r
 ### 2.6 States, representatives and modes
 
 Let S be a scene, L a field with an absolute value v (Mathlib `AbsoluteValue`), a flag (on or off) and k ∈ ℝ. The definitions are these.
-- *States.* A state is a positive integer t together with a crude price of charge k/t for v with that flag on the set of sites of S (ArithmeticTensorProductFormulaPartII 3.3); its distance is the pair distance d(x, y) of that crude price.
+- *States.* A state is a positive integer t together with a crude price of charge k/t for v with that flag on the set of sites of S (ArithmeticTensorProductFormulaPartII §3.3); its distance is the pair distance d(x, y) of that crude price.
 - *Good filters.* A filter of states is good if t → ∞; d(x, y) → r for every Step(x, y, r); with the flag on, for every R, eventually d(core x, core y) = |x − y| for all x, y ∈ [−R, R]; and (d(core x, core y) − |x − y|)·log t → 0 for all reals x, y.
 - *Representatives.* A representative is a good ultrafilter of states. Cold(S) is the set of representatives for the trivial absolute value of ℂ, the flag on and k = 0; Hot(S, p, k) those for the absolute value of ℂ_p with the flag on; Warm(S, k) those for the usual absolute value of ℂ with the flag off.
 - *Modes.* A ring map σ from a field K is in mode (v, flag, k) when σ : K → ℂ, v is trivial, the flag on and k = 0 (*cold*); or σ : K → ℂ, v is the usual absolute value, the flag off and k > 0 (*arch*); or σ : K → ℂ_p, v is that of ℂ_p, the flag on and k > 0 (*finite*).
@@ -333,7 +335,7 @@ API.
 - *Binding.* For an ultrafilter u on a set J and representatives P_j (j ∈ J) at one (v, flag, k), the ultrafilter of the sets of states that, for u-most j, belong to P_j is a representative: each condition of goodness holds eventually along each P_j.
 - *Zoom.* If σ is in mode (v, flag, k), it is in mode (v, flag, k/r) for every r > 0. For r > 0, pulling the crude price of a state back along x ↦ r·x and dividing it by r gives a crude price of charge k/(rt) with distance d(r·x, r·y)/r; this zoom of states, applied to the members of a representative at (v, flag, k), gives a representative at (v, flag, k/r), since r·site_a(p) = site_a(r·p) turns steps into steps (1.1(i)) and r·core(x) = core(rx).
 
-*Needs:* §1.1; ArithmeticTensorProductFormulaPartII 3.3; Mathlib `Ultrafilter`, `AbsoluteValue`, `PadicComplex`.
+*Needs:* §1.1; ArithmeticTensorProductFormulaPartII §3.3; Mathlib `Ultrafilter`, `AbsoluteValue`, `PadicComplex`.
 
 Locators: OAI26lib PF/Rep.lean (State, Good, Rep, Cold, Hot, Warm, Rep.bind, Rep.bind_eventually, State.zoom, Rep.zoom), PF/Menu.lean (Mode, Mode.zoom).
 
@@ -342,13 +344,13 @@ Locators: OAI26lib PF/Rep.lean (State, Good, Rep, Cold, Hot, Warm, Rep.bind, Rep
 **Checks.**
 
 - *Charges.* At the cold mode every state has charge 0; at Hot(S, p, 1) the state with t = 2 has charge 1/2.
-- *No representatives without determined steps.* If Step(x, y, r) and Step(x, y, r′) with r ≠ r′, no filter of states is good, since d(x, y) cannot tend to both. Then Cold(S), every Hot(S, p, k) and every Warm(S, k) are empty, they carry no mean (1.4), and S has no formula (2.7).
+- *No representatives without determined steps.* If Step(x, y, r) and Step(x, y, r′) with r ≠ r′, no proper filter of states is good, since d(x, y) cannot tend to both. Then Cold(S), every Hot(S, p, k) and every Warm(S, k) are empty, they carry no mean (1.4), and S has no formula (2.7).
 - *The flag on the core line.* With the flag on, goodness asks the exact distance |x − y| eventually on every bounded interval of the core line; with the flag off it asks only (d(core x, core y) − |x − y|)·log t → 0.
 
 ### 2.7 Menus and formulas
 
 Let K be a field and S a scene. The definitions are these.
-- *Rounds.* A round on a finite set D of legs is a finite set X with a layout on D (ArithmeticTensorProductFormulaPartII 3.1) and a nonzero T : X → K whose entries are integral over ℤ. Its cost at σ : K → L, sites x : D → ℝ × Y and a state i is the real value (−∞ read as 0) of the price of i on (the layout carried by x, σ∘T).
+- *Rounds.* A round on a finite set D of legs is a finite set X with a layout on D (ArithmeticTensorProductFormulaPartII §3.1) and a nonzero T : X → K whose entries are integral over ℤ. Its cost at σ : K → L, sites x : D → ℝ × Y and a state i is the real value (−∞ read as 0) of the price of i on (the layout carried by x, σ∘T).
 - *Cards.* A card consists of finite legs D, rounds R_t (t ∈ ℕ), sites x of the legs, a rate > 0, scores sc(t) and a bill ≥ 0, such that:
   - for all large t, |σ(R_t(e))| ≤ exp(t·bill/rate) for every σ ∈ Arch K and every entry e;
   - some C has log#X_t ≤ C·log t for all large t;
@@ -368,7 +370,7 @@ Route.
 - Eventually along P the play lies between the floor and the largest of the upper bounds of the cards, so it converges along the ultrafilter P in that compact interval.
 - An ultrafilter on representatives binds to a representative (2.6, API), and eval at the bound representative is the limit of the evals along the ultrafilter. So every ultrafilter on the set of evals converges in it: that set is compact, hence bounded.
 
-*Needs:* §§1.4 and 2.6; ArithmeticTensorProductFormulaPartII 3.1; ArithmeticTensorProductFormulaPartII 3.3; Mathlib `Filter.limUnder`.
+*Needs:* §§1.4 and 2.6; ArithmeticTensorProductFormulaPartII §§3.1 and 3.3; Mathlib `Filter.limUnder`.
 
 Locators: OAI26lib PF/Menu.lean (Round, Round.cost, Card, Card.play, Menu, play, eval, tendsto, bounded, Card.pay, Menu.pay, Card.scale, Menu.scale, Means, Formula), PF/Rep.lean (Rep.tendsto_bind, Rep.range_compact); proved in the collection's Lean development.
 
@@ -379,7 +381,7 @@ So the means in the laws of a formula are taken of bounded functions, and the mo
 **Checks.**
 
 - *The empty menu.* A menu without cards has play equal to its floor at every state and mode, so c, f and a are all the floor, and the four laws hold with equality whatever the means. The content of a formula is in its cards.
-- *A constant round.* For the round on the one-point layout with entry 1, the price at every state is 0, by the product law (2) that crude prices satisfy (ArithmeticTensorProductFormulaPartII 3.3), since the one-point layout with entry 1 is its own square, so a card of such rounds has play sc(t_i) at every state and mode, and the menu of that card alone with floor φ has eval the limit of max(φ, sc(t_i)) along P.
+- *A constant round.* For the round on the one-point layout with entry 1, the price at every state is 0, by the product law (2) that crude prices satisfy (ArithmeticTensorProductFormulaPartII §3.3), since the one-point layout with entry 1 is its own square, so a card of such rounds has play sc(t_i) at every state and mode, and the menu of that card alone with floor φ has eval the limit of max(φ, sc(t_i)) along P.
 - *Paying.* pay_1 raises the play of each card by its bill, so a card of bill 0 is unchanged; the law a(m, σ) ≤ c(pay_1 m) compares the archimedean side of m with the cold side of the menu whose cards have paid their bills.
 
 ### 2.8 Characters of the integers over places
@@ -417,7 +419,7 @@ Route of (b) (T1), the covering by adelic balls of ArithmeticTensorPrices §2.5 
 
 The form of this section (a budget at each embedding into ℂ and into ℂ_p, characters of ℂ and of ℂ_p) and the threshold #spots(s)·log gap(K) of (a) are the library's. The covering asks 2n_K·log n_K. Steps 1–3 follow the library, with the transference of GeometryOfNumbersAndQuadraticArithmetic §§4.4.12 and 4.4.14 (constant n) where the library has an induction of its own (constant 16^n), and step 4 is the extension of characters.
 
-*Needs:* GeometryOfNumbersAndQuadraticArithmetic §§4.4.12 and 4.4.14; ArithmeticTensorPrices §2.5; LocallyCompactAbelianGroups §§0.5 and 1.4; Mathlib `Algebra.norm_eq_prod_embeddings`, `NumberField.prod_abs_eq_one`, `Module.Baer.of_divisible`, `FractionalIdeal.dual`, `UnitAddCircle`.
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §4.4.12; ArithmeticTensorPrices §2.5; LocallyCompactAbelianGroups §§0.5 and 1.4; Mathlib `Algebra.norm_eq_prod_embeddings`, `NumberField.prod_abs_eq_one`, `Module.Baer.of_divisible`, `FractionalIdeal.dual`, `UnitAddCircle`.
 
 Locators: OAI26lib PF/Characters.lean (extend_character, detect_one, extend_spaced, ball, localMap, local_admits, spots, spots_log_nonneg, gap, decompose), PF/Query.lean (Admits), Place/Product.lean (finsum_log, the product formula); proved in the collection's Lean development.
 
@@ -427,11 +429,11 @@ Locators: OAI26lib PF/Characters.lean (extend_character, detect_one, extend_spac
 
 - *Degenerate cases.* For s empty the budget of (a) reads Σ_σ β(σ) ≥ n_K·log gap(K), and every ψ_w is archimedean. At x = 0 both sides vanish.
 - *The rationals.* gap(ℚ) = 16² = 256. For K = ℚ, s = ∅ and χ(x) = x/2 modulo ℤ, every decomposition has ‖ψ(1)‖ = 1/2, so it needs e^β ≥ 1/2. The budget β ≥ 0 of (b) suffices, with ψ(z) = Re(z)/2 modulo ℤ; at β = −1 no decomposition exists (e^(−1) ≈ 0.367879 < 1/2), so some budget is needed. (a) asks β ≥ log 256 ≈ 5.545177.
-- *The Gaussian field.* For K = ℚ(i), s = ∅ and equal budgets β at the two embeddings, (b) asks 2β ≥ 4·log 2, that is β ≥ log 2, and then R_w = e^β/2 ≥ 1 exceeds √2/4 ≈ 0.353553, the covering radius of the codifferent (1/2)·ℤ[i]. gap(ℚ(i)) = 16⁴ = 65536.
+- *The Gaussian field.* For K = ℚ(i), s = ∅ and equal budgets β at the two embeddings, (b) asks 2β ≥ 4·log 2, that is β ≥ 2·log 2 ≈ 1.386294, and then R_w = e^β/2 ≥ 2 exceeds √2/4 ≈ 0.353553, the covering radius of the codifferent (1/2)·ℤ[i]. gap(ℚ(i)) = 16⁴ = 65536.
 
 ### 2.9 The product formula from modular prices
 
-**Theorem.** Let S be a scene with modular prices (1.13: every finite set s of sites carries a modular table d on s with d(x, y) = r for all x, y ∈ s and every r with Step(x, y, r)), and K a number field. Then a formula for (S, K) exists (2.7). Inside the proof the library uses, for all prices at once, the proposition made of ArithmeticTensorProductFormulaPartII 4.2(b), 4.6(c) and 4.4(d), with its own term.
+**Theorem.** Let S be a scene with modular prices (1.13: every finite set s of sites carries a modular table d on s with d(x, y) = r for all x, y ∈ s and every r with Step(x, y, r)), and K a number field. Then a formula for (S, K) exists (2.7). Inside the proof the library uses, for all prices at once, the proposition made of ArithmeticTensorProductFormulaPartII §§4.2(b), 4.6(c) and 4.4(d), with its own term.
 
 Route (outline; the library's steps in order).
 1. *Markets of character queries* (PF/Protocol.lean, Query.lean, Rules.lean, Digits.lean, Kernel.lean).
@@ -452,7 +454,7 @@ Route (outline; the library's steps in order).
 5. *Games* (PF/Game.lean, Reservoir.lean). Two-player games on simplices of goods have winners, differences of pots and the product of pots over places (Game.lean). The reservoir game of a chart forces a price that wins it to be sound, near the table on V, near |x − y| on the core, and at the right distances from core(±R), by a co-area cut on a segment (Reservoir.lean).
 6. *Books* (PF/Listings.lean, Books.lean, Cool.lean, Relocate.lean, Fit.lean, BooksLimit.lean).
    - The book of a listing of menus at a chart is the scaled pot of the reservoir against the listing's game, with the product and upper bounds over places, and differences bounded by plays at a local price (Books.lean).
-   - As the charge tends to 0, local prices become prices for the trivial absolute value (Cool.lean). Sound prices on a chart move to prices on the sites of S (Relocate.lean) by the CN inequality and insertion (ArithmeticTensorProductFormulaPartII 4.6(c) and 4.4(d)). Along the atlas the marks give a representative (Fit.lean).
+   - As the charge tends to 0, local prices become prices for the trivial absolute value (Cool.lean). Sound prices on a chart move to prices on the sites of S (Relocate.lean) by the CN inequality and insertion (ArithmeticTensorProductFormulaPartII §§4.6(c) and 4.4(d)). Along the atlas the marks give a representative (Fit.lean).
    - The value V of a bag (a finite multiset of menus) is the limit of books along the atlas, with differences bounded by profiles, the warm value at most the cold value after paying, and Σ_(spots(s)) V_cold ≤ Σ_w V_w (BooksLimit.lean).
 7. *Dilations* (PF/Dilation.lean, Ray.lean, Germ.lean). Scaling a menu by a factor in (0, 1] does not raise its eval at a cold representative (Ray.lean). The germ of a bag is the infimum of the cold V over its dilations (Germ.lean). Differences of germs are bounded by differences of cold profiles, germs are invariant under dilation of a summand, and the warm comparison passes to germs (Germ.lean).
 8. *Separation* (PF/Separate.lean).
@@ -461,13 +463,13 @@ Route (outline; the library's steps in order).
 
 Route detail: PF.lean, Rep.lean, Menu.lean, Characters.lean and Separate.lean were read in full, and Chart.lean in part; the other files of PF are cited at the declarations named.
 
-*Needs:* §§1.4, 1.13, 2.6, 2.7 and 2.8; ArithmeticTensorProductFormulaPartII 3.1; ArithmeticTensorProductFormulaPartII 3.2; ArithmeticTensorProductFormulaPartII 3.3; ArithmeticTensorProductFormulaPartII 3.4; ArithmeticTensorProductFormulaPartII 3.5; ArithmeticTensorProductFormulaPartII 4.1; ArithmeticTensorProductFormulaPartII 4.2; ArithmeticTensorProductFormulaPartII 4.3; ArithmeticTensorProductFormulaPartII 4.4; ArithmeticTensorProductFormulaPartII 4.5; ArithmeticTensorProductFormulaPartII 4.6; ArithmeticTensorProductFormulaPartII 5.1; ArithmeticTensorProductFormulaPartII 5.2; ArithmeticTensorProductFormulaPartII 5.3; ArithmeticTensorProductFormulaPartII 5.4; Mathlib `Ultrafilter`.
+*Needs:* §§1.4, 1.13, 2.6, 2.7 and 2.8; ArithmeticTensorProductFormulaPartII §§3.1–3.5, 4.1–4.6 and 5.1–5.4; Mathlib `Ultrafilter`.
 
 Locators: OAI26lib PF.lean (exists_formula) and the files of PF named in the route; proved in the collection's Lean development.
 
 *Status:* T2.
 
-The library's EllipticRank/Apex/Bank/FromScene.lean (from_scene) composes this theorem and 3.11 with the arenas that PressureLawsAndTaggedPacketsPartIII builds from chip agreement.
+The library's EllipticRank/Apex/Bank/FromScene.lean (from_scene) composes this theorem and 3.11 with arenas built from chip agreement, which are planned for PressureLawsAndTaggedPacketsPartIII.
 
 **Checks.**
 
@@ -479,26 +481,26 @@ Rounds of the constant tensor 1, whose cost is 0; the empty menu, on which every
 
 ### Dependencies
 
-2.6 needs 1.1 and ArithmeticTensorProductFormulaPartII 3.3. 2.7 needs 1.4, 2.6, ArithmeticTensorProductFormulaPartII 3.1 and ArithmeticTensorProductFormulaPartII 3.3. 2.8 needs GeometryOfNumbersAndQuadraticArithmetic §§4.4.12 and 4.4.14, ArithmeticTensorPrices §2.5 and LocallyCompactAbelianGroups §§0.5 and 1.4. 2.9 needs 1.4, 1.13, 2.6, 2.7, 2.8, ArithmeticTensorProductFormulaPartII 3.1, ArithmeticTensorProductFormulaPartII 3.2, ArithmeticTensorProductFormulaPartII 3.3, ArithmeticTensorProductFormulaPartII 3.4, ArithmeticTensorProductFormulaPartII 3.5, ArithmeticTensorProductFormulaPartII 4.1, ArithmeticTensorProductFormulaPartII 4.2, ArithmeticTensorProductFormulaPartII 4.3, ArithmeticTensorProductFormulaPartII 4.4, ArithmeticTensorProductFormulaPartII 4.5, ArithmeticTensorProductFormulaPartII 4.6, ArithmeticTensorProductFormulaPartII 5.1, ArithmeticTensorProductFormulaPartII 5.2, ArithmeticTensorProductFormulaPartII 5.3 and ArithmeticTensorProductFormulaPartII 5.4.
+2.6 needs 1.1 and ArithmeticTensorProductFormulaPartII §3.3. 2.7 needs 1.4, 2.6 and ArithmeticTensorProductFormulaPartII §§3.1 and 3.3. 2.8 needs GeometryOfNumbersAndQuadraticArithmetic §4.4.12, ArithmeticTensorPrices §2.5 and LocallyCompactAbelianGroups §§0.5 and 1.4. 2.9 needs 1.4, 1.13, 2.6, 2.7, 2.8 and ArithmeticTensorProductFormulaPartII §§3.1–3.5, 4.1–4.6 and 5.1–5.4.
 
 ## Layer 3: costs from a formula and chip agreement
 
-This layer defines tolls of inner data on the device calculus of ArithmeticTensorProductFormulaPartII, gives every finite inner datum an engine, builds costs from a formula with chip agreement at every embedding into ℂ_p, and compares the whole with the manuscript.
+This layer defines tolls of inner data on the device calculus of ArithmeticTensorProductFormulaPartII, gives an engine to every representative of each inner datum fin(v) of charge 1, builds costs from a formula with chip agreement at every embedding into ℂ_p, and compares the whole with the manuscript.
 
 ### 3.10 Inner tolls and chip agreement
 
 Let S be a scene and K a field. The definitions are these.
 - *Inner data.* An inner datum d is a ring map σ : K → L, an absolute value on L and a charge k, with σ in a mode with the flag on (2.6: cold, or finite with any k > 0). Its states and representatives are those of 2.6 for this absolute value, the flag on and k. The named data are cold(σ) for σ ∈ Arch K (the trivial absolute value of ℂ, k = 0) and fin(v) for v : K → ℂ_p (the absolute value of ℂ_p, k = 1). The inner data of charge 1 whose absolute value is the norm of L are exactly the data fin(v).
-- *The price of a state.* At a state i, with distance d_i, the crude price is a price P_i at the nonarchimedean absolute value w_i with w_i(c) = |c|^(k/t_i) for c ≠ 0 and w_i(0) = 0 (ArithmeticTensorProductFormulaPartII 3.5(v)).
-- *Assets.* For a commutative L-algebra A, an asset at i is a device on the sites of S with values in A (ArithmeticTensorProductFormulaPartII 6.1), taken up to the equivalence ≡ for P_i and ordered by ≤ (ArithmeticTensorProductFormulaPartII 6.2). The sum of two assets is the class of the product of the devices, and coin(c), for c real, is the class of pure(1) + c.
+- *The price of a state.* At a state i, with distance d_i, the crude price is a price P_i at the nonarchimedean absolute value w_i with w_i(c) = |c|^(k/t_i) for c ≠ 0 and w_i(0) = 0 (ArithmeticTensorProductFormulaPartII §3.5(v)).
+- *Assets.* For a commutative L-algebra A, an asset at i is a device on the sites of S with values in A (ArithmeticTensorProductFormulaPartII §6.1), taken up to the equivalence ≡ for P_i and ordered by ≤ (ArithmeticTensorProductFormulaPartII §6.2). The sum of two assets is the class of the product of the devices, and coin(c), for c real, is the class of pure(1) + c.
 - *Ledgers.* A ledger at i on α is an asset with A = L^α, the L-algebra of functions α → L. The cost of a ledger is the price, in [−∞, ∞], of the L-valued device obtained by composing the values with f ↦ Σ_a f(a).
 - *Stamps.* For finite α, the stamp of g : α → X at a site s is the device with one word for each value x of g, all seen at s, of score 0, with value the indicator function of g⁻¹(x).
 - *Front and rear.* For a sensor z with band (a, b), front_z = (core(plus_z), −s_z·a/t_i) and rear_z = (core(minus_z), s_z·b/t_i).
-- *Raw ledgers.* The raw ledger of a configuration x at i is the sum, with multiplicity, of: the stamp, at the site of each record of x, of the map from α to the classes of its relation; and, for each sensor z of x, of row(rear_z, tap(front_z, σ∘f_z + X)), which is mask(rear_z, ∅, {front_z}, σ∘f_z) of ArithmeticTensorProductFormulaPartII 6.1 up to ≡, plus coin(−hc(d_i(core(plus_z), core(minus_z)), s_z·(a + b)/t_i)), hc the one-wire value of ArithmeticTensorProductFormulaPartII 6.2.
+- *Raw ledgers.* The raw ledger of a configuration x at i is the sum, with multiplicity, of: the stamp, at the site of each record of x, of the map from α to the classes of its relation; and, for each sensor z of x, of row(rear_z, tap(front_z, σ∘f_z + X)), which is mask(rear_z, ∅, {front_z}, σ∘f_z) of ArithmeticTensorProductFormulaPartII §6.1 up to ≡, plus coin(−hc(d_i(core(plus_z), core(minus_z)), s_z·(a + b)/t_i)), hc the one-wire value of ArithmeticTensorProductFormulaPartII §6.2.
 - *Spots and tolls.* spot_x(i) is the cost of the raw ledger of x at i, with ±∞ read as 0. For a mean m on the representatives of d, toll_m(x) is the m-mean of r ↦ lim_r spot_x.
 
 API.
-- *Ledgers are well defined.* The cost of a ledger is the bill of the reader that sums over α, so it depends only on the class of the device; the sum of assets is well defined, products being monotone for ≤ (ArithmeticTensorProductFormulaPartII 6.3(a)); coin(0) is the unit of the sum.
+- *Ledgers are well defined.* The cost of a ledger is the bill of the reader that sums over α, so it depends only on the class of the device; the sum of assets is well defined, products being monotone for ≤ (ArithmeticTensorProductFormulaPartII §6.3(a)); coin(0) is the unit of the sum.
 - *Spots.* For valid x the cost of the raw ledger of x is real and ≥ 0, spot_x converges along every representative r of d, and these limits are bounded in r (AE/Hub.lean). So toll_m(x) is defined for valid x.
 
 **Statement.**
@@ -515,7 +517,7 @@ Route (outline).
 
 Route detail: Chipped.lean and Inner.lean were read in full; Hub.lean and Raw.lean in part; the other files of AE are cited at the declarations named.
 
-*Needs:* §§1.2, 1.3, 1.4, 1.5 and 2.6; ArithmeticTensorProductFormulaPartII 3.3; ArithmeticTensorProductFormulaPartII 3.5; ArithmeticTensorProductFormulaPartII 4.1; ArithmeticTensorProductFormulaPartII 5.1; ArithmeticTensorProductFormulaPartII 5.2; ArithmeticTensorProductFormulaPartII 5.3; ArithmeticTensorProductFormulaPartII 5.4; ArithmeticTensorProductFormulaPartII 6.1; ArithmeticTensorProductFormulaPartII 6.2; ArithmeticTensorProductFormulaPartII 6.3; ArithmeticTensorProductFormulaPartII 6.4; ArithmeticTensorProductFormulaPartII 6.5.
+*Needs:* §§1.2, 1.3, 1.4, 1.5 and 2.6; ArithmeticTensorProductFormulaPartII §§3.3, 3.5, 4.1, 5.1–5.4 and 6.1–6.5.
 
 Locators: OAI26lib AE/Inner.lean (Inner, cold, fin, w, price, market), AE/Sector.lean, AE/Asset.lean, AE/Ledger.lean, AE/Stamp.lean, AE/Notes.lean, AE/Raw.lean, AE/Scope.lean, AE/Hub.lean, AE/Quote.lean, AE/Chipped.lean (engine, engine_empty, agree); proved in the collection's Lean development.
 
@@ -524,9 +526,9 @@ Locators: OAI26lib AE/Inner.lean (Inner, cold, fin, w, price, market), AE/Sector
 **Checks.**
 
 - *The price of a state.* For fin(v) with p = 3 and a state with t_i = 2, w_i(3) = 3^(−1/2) ≈ 0.577350. For cold(σ), k = 0 and every w_i is the trivial absolute value.
-- *Two records give a wire.* On α, the product of the stamps of id at p and at q, composed with the sum over α, has value 1 at (a, b) when a = b and 0 otherwise: it is wire_pq(α) at score 0. Its cost is d_i(p, q)·log#α (ArithmeticTensorProductFormulaPartII 4.1(a) and 5.2(a)), and along a representative of fin(v) it tends to d·log#α for Step(p, q, d), by goodness (2.6): the pair law of 1.3 for the toll. One record record(p, id) gives the label at one site, of cost w_(P_i)({p})·log#α = 0, as diag at one point asks.
+- *Two records give a wire.* On α, the product of the stamps of id at p and at q, composed with the sum over α, has value 1 at (a, b) when a = b and 0 otherwise: it is wire_pq(α) at score 0. Its cost is d_i(p, q)·log#α (ArithmeticTensorProductFormulaPartII §§4.1(a) and 5.2(a)), and along a representative of fin(v) it tends to d·log#α for Step(p, q, d), by goodness (2.6): the pair law of 1.3 for the toll. One record record(p, id) gives the label at one site, of cost w_(P_i)({p})·log#α = 0, as diag at one point asks.
 - *Sensors of size 0.* Then plus_z = minus_z, the distance d_i(core(plus_z), core(minus_z)) is 0, and the coin is coin(−hc(0, 0)) = coin(0), the unit.
-- *One coin.* For d_i = 2 and s_z·(a + b)/t_i = 1 the coin subtracts hc(2, 1) ≈ 1.865504, the one-wire model of the sensor (ArithmeticTensorProductFormulaPartII 6.4(f)).
+- *One coin.* For d_i = 2 and s_z·(a + b)/t_i = 1 the coin subtracts hc(2, 1) ≈ 1.865504, the one-wire model of the sensor (ArithmeticTensorProductFormulaPartII §6.4(f)).
 
 ### 3.11 Costs from a formula
 
@@ -547,11 +549,11 @@ Let K be a number field, S a scene and F a formula for (S, K) (2.7). The library
 
 Route of (a) and (b) (outline).
 1. *Laws of tolls,* for every inner datum (AE/Hub.lean, Contact.lean, Moving.lean, Wire.lean, Decode.lean):
-   - nonnegativity, products, pull-backs, monotonicity, free records and held sensors, from the device calculus (ArithmeticTensorProductFormulaPartII 6.1–6.5; the scope uses the one-wire value and the free masks, AE/Scope.lean);
+   - nonnegativity, products, pull-backs, monotonicity, free records and held sensors, from the device calculus (ArithmeticTensorProductFormulaPartII §§6.1–6.5; the scope uses the one-wire value and the free masks, AE/Scope.lean);
    - moves, from the distances of the states;
-   - convexity, by extending the prices of the states with inserted points (AE/Lift.lean, through the proposition of ArithmeticTensorProductFormulaPartII 4.2(b), 4.6(c) and 4.4(d), with its own term);
+   - convexity, by extending the prices of the states with inserted points (AE/Lift.lean, through the proposition of ArithmeticTensorProductFormulaPartII §§4.2(b), 4.6(c) and 4.4(d), with its own term);
    - shifts, from convexity with boundedness along shifts;
-   - diag and copy, from the widths along the air of the prices of the states (ArithmeticTensorProductFormulaPartII 9.1(a); AE/Wire.lean), and pair from the distances of the states (AE/Wire.lean);
+   - diag and copy, from the widths along the air of the prices of the states (ArithmeticTensorProductFormulaPartII §9.1(a); AE/Wire.lean), and pair from the distances of the states (AE/Wire.lean);
    - mask_zero.
 2. Every valid configuration is shown by a position of a truss, and its ticket is the mean of the evals of the menu of script plays of that position (AE/Truss.lean, Playbill.lean, Ticket.lean). So the laws of F give, for tickets: fin ≤ cold; warm ≤ cold + total fee, paying the bill back; the sum over places; and homogeneity of the cold ticket (AE/Ticket.lean).
 3. For a configuration with positive sizes, the tickets of an inner datum tend to its toll as n → ∞ at every mesh that returns it: the standard mesh for the cold datum, and the flat meshes of large gap for every datum (AE/Return.lean). Tolls are continuous under swelling, which makes sizes positive (AE/Contact.lean, Strict.lean).
@@ -568,13 +570,13 @@ Route of (c) (T1 from 2.9 and (a)). By 2.9 there is a formula F for (S, K); (a) 
 
 Route detail: Result.lean and Ticket.lean were read in full, Cloud.lean in part; the other files of AE are cited at the declarations named.
 
-*Needs:* §§1.3, 1.5, 2.6, 2.7, 2.9 and 3.10; ArithmeticTensorProductFormulaPartII 4.2; ArithmeticTensorProductFormulaPartII 4.4; ArithmeticTensorProductFormulaPartII 4.6; ArithmeticTensorProductFormulaPartII 6.1; ArithmeticTensorProductFormulaPartII 6.2; ArithmeticTensorProductFormulaPartII 6.3; ArithmeticTensorProductFormulaPartII 6.4; ArithmeticTensorProductFormulaPartII 6.5; ArithmeticTensorProductFormulaPartII 9.1.
+*Needs:* §§1.3, 1.5, 2.6, 2.7, 2.9 and 3.10; ArithmeticTensorProductFormulaPartII §§4.2, 4.4, 4.6, 6.1–6.5 and 9.1.
 
 Locators: OAI26lib AE/Result.lean (cost, costs, Config.exists_costs) and the files of AE named in the route; EllipticRank/Apex/Bank/FromScene.lean (from_scene) composes 2.9 with (a) as in (c); proved in the collection's Lean development.
 
 *Status:* (a) and (b) T2; (c) T1 given 2.9 and (a).
 
-PressureLawsAndTaggedPacketsPartIII builds arenas from chip agreement, and the kits of PressureLawsAndTaggedPacketsPartIV take those arenas.
+Arenas built from chip agreement are planned for PressureLawsAndTaggedPacketsPartIII, and kits on those arenas for PressureLawsAndTaggedPacketsPartIV.
 
 **Checks.**
 
@@ -588,10 +590,10 @@ This section compares; it states no target. Sections 3.1.2–3.1.4 and 3.4.1–3
 2. The manuscript constructs the pressures; the library states laws (1.3) and builds one instance (3.11). States and stripping (3.4.1.2, p. 174; 3.4.7) and potentials (Definition 3.19, p. 120, in 3.1.4) are not at this level.
 3. The cap (3.2) (p. 116) becomes pf, arch_le with fees, arch_held and cert; there is no activation.
 4. diag and pair are equalities at every flavour; the manuscript states the copying inequality (3.1.4; 3.4.2, p. 175).
-5. The basis formula for several rows of 3.4.4 (p. 179), with its greedy choice of a basis, has no counterpart in the library restated here or in ArithmeticTensorProductFormulaPartII. The library has one row (ArithmeticTensorProductFormulaPartII 7.4), increment inequalities and two-part splits.
+5. The basis formula for several rows of 3.4.4 (p. 179), with its greedy choice of a basis, has no counterpart in the library restated here or in ArithmeticTensorProductFormulaPartII. The library has one row (ArithmeticTensorProductFormulaPartII §7.4), increment inequalities and two-part splits.
 6. The free operations of Definition 3.56 (p. 177) use linear programming duality in a whole apartment; Free (1.5) has weakening at one site, products at a common site, and convex combination on the core line only.
 7. 3.4.7 (Passing to ordered limits) and 3.4.8 (Exact pressure for equidistributed residues), p. 184, have no counterpart in the library restated here.
-8. The ν_t of Definition 3.57 (p. 178) has the factor 2/t, the measure of ArithmeticTensorProductFormulaPartII 1.1.
+8. The ν_t of Definition 3.57 (p. 178) has the factor 2/t, the measure of ArithmeticTensorProductFormulaPartII §1.1.
 9. Sensors sit on the core line, records keep only partitions, and places are embeddings.
 
 *Needs:* §§1.3, 1.5, 2.7 and 2.9.
@@ -606,23 +608,23 @@ The wire of two records, whose cost along a representative is the step distance 
 
 ### Dependencies
 
-3.10 needs 1.2–1.5, 2.6, ArithmeticTensorProductFormulaPartII 3.3, ArithmeticTensorProductFormulaPartII 3.5, ArithmeticTensorProductFormulaPartII 4.1, ArithmeticTensorProductFormulaPartII 5.1, ArithmeticTensorProductFormulaPartII 5.2, ArithmeticTensorProductFormulaPartII 5.3, ArithmeticTensorProductFormulaPartII 5.4, ArithmeticTensorProductFormulaPartII 6.1, ArithmeticTensorProductFormulaPartII 6.2, ArithmeticTensorProductFormulaPartII 6.3, ArithmeticTensorProductFormulaPartII 6.4 and ArithmeticTensorProductFormulaPartII 6.5. 3.11 needs 1.3, 1.5, 2.6, 2.7, 2.9, 3.10, ArithmeticTensorProductFormulaPartII 4.2, ArithmeticTensorProductFormulaPartII 4.4, ArithmeticTensorProductFormulaPartII 4.6, ArithmeticTensorProductFormulaPartII 6.1, ArithmeticTensorProductFormulaPartII 6.2, ArithmeticTensorProductFormulaPartII 6.3, ArithmeticTensorProductFormulaPartII 6.4, ArithmeticTensorProductFormulaPartII 6.5 and ArithmeticTensorProductFormulaPartII 9.1; its clause (c) is the one that needs 2.9. 3.12 needs 1.3, 1.5, 2.7 and 2.9.
+3.10 needs 1.2–1.5, 2.6 and ArithmeticTensorProductFormulaPartII §§3.3, 3.5, 4.1, 5.1–5.4 and 6.1–6.5. 3.11 needs 1.3, 1.5, 2.6, 2.7, 2.9, 3.10 and ArithmeticTensorProductFormulaPartII §§4.2, 4.4, 4.6, 6.1–6.5 and 9.1; its clause (c) is the one that needs 2.9. 3.12 needs 1.3, 1.5, 2.7 and 2.9.
 
 ## Downstream consumers
 
-A citation "§n" or "§n(x)" of this roadmap in the other parts of the family refers to the section with minor id n (Conventions).
-- *PressureLawsAndTaggedPacketsPartIII* uses 1.1–1.5 (its Notation and its section on signal algebras), and builds arenas from chip agreement (1.5, 3.10, 3.11).
-- *PressureLawsAndTaggedPacketsPartIV* uses 1.2 and 1.3 for its kits.
-- *PressureLawsAndTaggedPacketsPartV* names 1.1, to tell a step of desks from a step of a scene.
-- *ActivationOfProjectedProducts*: Part I uses 1.1–1.3; Part II uses 1.2 and 1.3; Part III uses 1.1, 1.2, 1.5, 2.6, 3.10 and 3.10(a), at every finite inner datum, with the assets of 3.10; Part IV uses 1.1–1.5, 2.9, 3.10, 3.11 and 3.11(c). Its parts take "S has modular prices" from 1.13.
-- *ArithmeticTensorProductFormulaPartX* takes from 1.1 and 1.13 the sites, steps and mixes, modular comparison, respecting prices, modular tables and modular prices of a scene, and states their calculus, their duality against prices and the theorem on modular prices of finite-support products of tripods.
-- The library's EllipticRank/Apex/Bank/FromScene.lean (from_scene) composes 2.9 and 3.11 with the arenas of PressureLawsAndTaggedPacketsPartIII.
-- Roadmaps that need invariant means on commutative semigroups may cite 1.4(c) or the section this roadmap adds to AmenableGroups Layer 9; roadmaps that decompose characters of rings of integers over places may cite 2.8.
+A citation "§n" or "§n(x)" of this roadmap in the other parts of the family refers to the section with minor id n (Conventions). The consumers below are planned, except the library's assembly and the citations by subject at the end.
+- *PressureLawsAndTaggedPacketsPartIII* is to use 1.1–1.5 (in its Notation and its section on signal algebras), and to build arenas from chip agreement (1.5, 3.10, 3.11).
+- *PressureLawsAndTaggedPacketsPartIV* is to use 1.2 and 1.3 for its kits.
+- *PressureLawsAndTaggedPacketsPartV* is to name 1.1, to tell a step of desks from a step of a scene.
+- *ActivationOfProjectedProducts*: Part I is to use 1.1–1.3; Part II 1.2 and 1.3; Part III 1.1, 1.2, 1.5, 2.6, 3.10 and 3.10(a), at every ring map v from a field into ℂ_p (the data fin(v) of charge 1), with the assets of 3.10; Part IV 1.1–1.5, 2.9, 3.10, 3.11 and 3.11(c). Its parts are to take "S has modular prices" from 1.13.
+- *ArithmeticTensorProductFormulaPartX* is to take from 1.1 and 1.13 the sites, steps and mixes, modular comparison, respecting prices, modular tables and modular prices of a scene, and to state their calculus, their duality against prices and the theorem on modular prices of finite-support products of tripods.
+- The library's EllipticRank/Apex/Bank/FromScene.lean (from_scene) composes 2.9 and 3.11 with arenas built from chip agreement, planned for PressureLawsAndTaggedPacketsPartIII.
+- Roadmaps that need invariant means on commutative semigroups cite AmenableGroups §9.7 for a translation-invariant normalised positive functional on the bounded functions, and 1.4(c) for an invariant mean in the sense of 1.4, defined on all real functions; roadmaps that decompose characters of rings of integers over places may cite 2.8.
 
 ## Scope and ownership
 
 This roadmap owns:
-- sites, core, shifts, site_a, Step and Mix_t of a scene, with their laws (1.1), and modular comparison of rational tensors on a set, respecting prices, modular tables and modular prices of a scene (1.13). These are the subject of ArithmeticTensorProductFormulaPartX, which comes later in the order; they move to this roadmap, where the product formula first needs them, and that roadmap cites them;
+- sites, core, shifts, site_a, Step and Mix_t of a scene, with their laws (1.1), and modular comparison of rational tensors on a set, respecting prices, modular tables and modular prices of a scene (1.13). Their calculus, their duality against prices and the theorems on modular prices are planned for ArithmeticTensorProductFormulaPartX, which is to cite these definitions;
 - configurations of records and sensors with their operations and the mixing relation (1.2);
 - the cost class with its flavours, fees, clusters and laws (1.3);
 - means on a set, tests and invariant means on commutative monoids and semigroups (1.4);
@@ -637,7 +639,7 @@ This roadmap owns:
 It cites and does not restate:
 - scenes, apartments, frames, M_F and site_F (PressureLawsAndTaggedPackets §1.1), Λ (PressureLawsAndTaggedPackets §1.2), certificates and their bound (PressureLawsAndTaggedPackets §2.5), and the conventions on bands, embeddings and finite places of PressureLawsAndTaggedPackets;
 - the Gaussian width (ArithmeticTensorProductFormula §1.1);
-- layouts, prices at a width function, crude prices, their width and distance, prices from crude prices (ArithmeticTensorProductFormulaPartII Layer 3), the geometry of a price (its Layer 4), sector prices (its Layer 5), pairs, books, profiles, devices, readers, bills, ≤, ≡, models, masks and the one-wire value (its Layer 6), the one-row formula (its 7.4) and widths along an air (its 9.1);
+- layouts, prices at a width function, crude prices, their width and distance, prices from crude prices (ArithmeticTensorProductFormulaPartII Layer 3), the geometry of a price (its Layer 4), sector prices (its Layer 5), pairs, books, profiles, devices, readers, bills, ≤, ≡, models, masks and the one-wire value (its Layer 6), the one-row formula (its §7.4) and widths along an air (its §9.1);
 - the minimax lemma for means (ArithmeticTensorPricesPartII §4.1);
 - the Markov–Kakutani theorem and amenability of abelian groups (AmenableGroups §§9.2 and 6.3), to which it adds AmenableGroups §9.7, invariant means on commutative semigroups;
 - closed subgroups of ℝⁿ and the extension of characters (LocallyCompactAbelianGroups §§0.5 and 1.4);
@@ -648,7 +650,7 @@ Already in the library: the extension of characters into the circle (Mathlib `Mo
 
 Boundaries:
 - An engine here is the cost system of one chip; Engines(P, C) of PressureLawsAndTaggedPackets §2.10 is a condition on setups and is not used.
-- The arenas built from chip agreement belong to PressureLawsAndTaggedPacketsPartIII, the kits and desks to PressureLawsAndTaggedPacketsPartIV, and the rest of the calculus to the later parts of the family.
+- Arenas built from chip agreement, kits and desks are outside this roadmap: the arenas are planned for PressureLawsAndTaggedPacketsPartIII, the kits and desks for PressureLawsAndTaggedPacketsPartIV, and the rest of the calculus for the later parts of the family.
 - The modular prices of a scene (1.13) are not the modular prices of ArithmeticTensorPrices §4.2, and the product formula of 2.9 is not the product formula for one geometric price of ArithmeticTensorPricesPartII §2.2: it concerns menus over a scene, with means over representatives.
 - Nothing here concerns zeros of zeta functions.
 
@@ -679,13 +681,13 @@ No declaration is consumed.
 
 ### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartII
 
-- 3.1: layouts of finite sets on a set of sites, products and powers, transport, labels and wires, pure kernels.
-- 3.2: prices on a set at a width function for a nonarchimedean absolute value, with laws (1)–(5) and pair distance.
-- 3.3: crude prices of charge k with a flag, their width and distance; 3.4: folding and direct sums; 3.5(v): a crude price with the flag on is a price at its width for the absolute value |·|^k.
-- 4.1–4.6: distances, pull-backs and extensions; Busemann convexity and the crossing inequality (4.2(b)); limits (4.3(e)); insertion (4.4(d)); the CN inequality for prices (4.6(c)). The library proves 4.2(b), 4.4(d) and 4.6(c) as one proposition about all prices, with its own term.
-- 5.1–5.4: sector prices, their values, products, sums and wires, among them the value hc of a wire on ℕ with a linear score.
-- 6.1–6.5: pairs, fitting, profiles and books; devices with values in a commutative algebra, pure, taps, products, rows, bundles and masks; prices of devices, readers, bills, ≤ and ≡; the rules of devices; models, the one-wire value hc, increments and masks.
-- 9.1(a): along an air, widths of prices tend to the Gaussian width.
+- §3.1: layouts of finite sets on a set of sites, products and powers, transport, labels and wires, pure kernels.
+- §3.2: prices on a set at a width function for a nonarchimedean absolute value, with laws (1)–(5) and pair distance.
+- §3.3: crude prices of charge k with a flag, their width and distance; §3.4: folding and direct sums; §3.5(v): a crude price with the flag on is a price at its width for the absolute value |·|^k.
+- §§4.1–4.6: distances, pull-backs and extensions; Busemann convexity and the crossing inequality (4.2(b)); limits (4.3(e)); insertion (4.4(d)); the CN inequality for prices (4.6(c)). The library proves 4.2(b), 4.4(d) and 4.6(c) as one proposition about all prices, with its own term.
+- §§5.1–5.4: sector prices, their values, products, sums and wires, among them the value hc of a wire on ℕ with a linear score.
+- §§6.1–6.5: pairs, fitting, profiles and books; devices with values in a commutative algebra, pure, taps, products, rows, bundles and masks; prices of devices, readers, bills, ≤ and ≡; the rules of devices; models, the one-wire value hc, increments and masks.
+- §9.1(a): along an air, widths of prices tend to the Gaussian width.
 
 ### From TauCetiRoadmap.ArithmeticTensorPricesPartII
 
@@ -709,7 +711,7 @@ No declaration is consumed.
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
 - §4.4.12: for a full Euclidean lattice L of rank n ≥ 1 with λ₁(L) > √n, every translate of L* meets the closed ball of radius √n.
-- §4.4.14: μ(L)·λ₁(L*) ≤ n for a full Euclidean lattice of rank n ≥ 1.
+- §4.4.14: μ(L)·λ₁(L*) ≤ n for a full Euclidean lattice of rank n ≥ 1 (named in 2.8 in the comparison of the two routes).
 
 ## References
 
