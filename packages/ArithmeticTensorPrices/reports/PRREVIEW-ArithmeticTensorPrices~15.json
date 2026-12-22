@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~15",
+  "head": "28e3d98f48ec6a3fe71a6ad33d03f519501fc048",
+  "pr": 7833,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-22",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 39 changed lines since 8ad636a. Checked: the added 11.4 (definition, its two implications, both Checks) recomputed with instances over Q, Q(sqrt 2) and Q(i); AdelicHeightInequality compared with 11.4 and elaborated (ten sorry warnings, nothing else); duplication search for the predicate; consumer citations from ArithmeticTensorProductFormulaPartIII resolved; dependency check (one UPWARD edge to SpectralPointsOfPlacedTensors, real, on main already: R01) and section check (0 findings) rerun; no seeded sample target falls in changed text; OAI26lib Anchor.lean not readable; no filed text.",
+  "text": "e35a17e228280345",
+  "supplier_gaps": "add"
+ }
+}
