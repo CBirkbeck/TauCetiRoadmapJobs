@@ -1240,8 +1240,10 @@ another route; against 2.1–4.3:
     is smooth of relative dimension m over k (on a chart the new coordinates form an étale map to
     affine space, Tau Ceti `TauCeti.AlgebraicGeometry.etale_coordinateBlowupChartMap`); and E, the
     fibre b⁻¹(x), is the fibre over the origin of that blow-up, ℙ^(m−1)_k, on which O(−E) restricts
-    to O(1). The charts of X′ are affine spaces over k, not over the charts of X: b is not smooth
-    (Checks). For m = 2 the second sentence is in Tau Ceti
+    to O(1). The charts of b⁻¹(V) are étale over affine m-space over k, not affine spaces over the
+    charts of X. For m ≥ 2, b is not smooth: its fibre dimension is m − 1 along E and 0 off E,
+    which is not locally constant on X′ (Checks); for m = 1, I is invertible (O_(X,x) being a
+    discrete valuation ring) and b is an isomorphism. For m = 2 the second sentence is in Tau Ceti
     (`AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp_of_closedPoint`,
     `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowupExceptionalIsoProjectiveLine_of_closedPoint`).
   - *Needs:* §§0.3, 0.8 and 4.11; StableReduction §4.1; Tau Ceti
@@ -1255,7 +1257,11 @@ another route; against 2.1–4.3:
     whereas O(1) of the untwisted Rees algebra restricts to O(−E); the blow-up of 𝔸²_k at the
     origin is smooth over k, its chart (u, t) ↦ (u, ut) being an affine plane over k, but the
     blow-up morphism is not: the fibres of that chart over (0, 0), (1, 0) and (0, 1) are a line, a
-    point and empty.
+    point and empty; for X = 𝔸¹_k and I = (t), the Rees algebra is k[t][U] with U ↦ t in degree
+    one, its relative Proj is 𝔸¹_k, b is the identity, smooth, and E is the reduced point ℙ⁰_k;
+    for X = Spec k[t, t⁻¹], I = (t − 1) and the generator t − 1, b is again the identity and X′ is
+    étale over 𝔸¹_k (by t − 1, an open immersion), but no nonempty open subscheme of X′ is an affine
+    line over k, since t is a nonconstant unit on it while the units of k[s] are constants.
 - **The section this roadmap adds, §4.28, at the end of Layer 4: connectedness of zero schemes of
   regular sections of ample line bundles.**
   - (a) Let k be a field, X a connected proper k-scheme, L an ample line bundle on X and s a
