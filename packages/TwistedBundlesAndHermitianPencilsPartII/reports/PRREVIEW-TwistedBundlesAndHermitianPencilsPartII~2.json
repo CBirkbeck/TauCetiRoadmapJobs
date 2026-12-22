@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencilsPartII~2",
+  "head": "77b9f38b572da108e25efc3e16594cc9a633fffc",
+  "pr": 7915,
+  "folder": "TwistedBundlesAndHermitianPencilsPartII",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read; its C01-C04 and N01-N02 are unrepaired and repeated, C05-C07 are new (description clause on the diff outside the roadmap folder, merge-order block against the two open-PR suppliers, two source paths). Seeded sample 1.1-4.3 checked against OAI26lib (148 declaration names in 58 files), OAI26TCD and Stacks. Adversarial table with computed values for every section and the four supplier additions. 49 supplier citations resolved on main and at the heads of #7673 and #7685. Dependency check and section check re-run: 0 problems. Suggested.lean elaborates with four sorry warnings only; no headline closes by one tactic. Filed text: 10 sections compared, no departure. Scope by the maintainers' decision 1.",
+  "text": "2a1b2882425c6a90",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "77b9f38b572da108e25efc3e16594cc9a633fffc",
+   "head": "ebd44f1b2aad5879fa7d4d0ffc26115e45a2cb5d",
+   "findings": 7,
+   "lines": 14,
+   "folders": [
+    "TwistedBundlesAndHermitianPencilsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
