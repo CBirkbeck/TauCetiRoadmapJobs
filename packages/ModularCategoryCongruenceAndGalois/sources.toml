@@ -130,3 +130,23 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["Layer 2"]
+
+[[source]]
+id = "NRWZ"
+authors = "Siu-Hung Ng, Eric C. Rowell, Yilong Wang, Qing Zhang"
+title = "Higher central charges and Witt groups"
+year = 2020
+venue = "Advances in Mathematics Volume 404, Part A, 6 August 2022, 108388"
+doi = "10.1016/j.aim.2022.108388"
+arxiv = "2002.03570v3"
+locator_scheme = "theorem"
+locator = "Definition 3.1, Lemma 3.3, Theorems 3.5 and 4.1"
+url = "https://arxiv.org/abs/2002.03570v3"
+fetched_from = "https://arxiv.org/pdf/2002.03570v3"
+fetched_at = "2026-12-22T00:31:51Z"
+sha256 = "be3b07872ddd5c8253202964c927c159d56967038b82c1a54cc97edb11f33b74"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "arXiv v3"
+cited_for = ["6.3"]
