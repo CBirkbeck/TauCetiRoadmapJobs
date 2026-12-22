@@ -1,0 +1,38 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "ActivationOfProjectedProductsPartIII"
+
+[[source]]
+id = "OAI26TSF"
+authors = "OpenAI"
+title = "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
+locator_scheme = "section"
+locator = "Definition 8.44 and Theorem 8.45 with its rules and the Wishart estimate (p. 204); 8.6.2 with Definitions 8.46-8.50 (pp. 207-210); 8.6.3 with Definitions 8.51 and 8.52 (p. 213) and Definition 8.53 (p. 215)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf"
+fetched_at = "2026-12-22T10:47:11Z"
+sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf, commit 25d68c0 (repository head on 2026-12-22), Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (running heads). Same file (sha256) and key as in TorsorPointsAndPairingIncrementsForTateShafarevichClasses. Cite printed numbers only, never build/main.tex lines."
+cited_for = ["17"]
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (openai/math, folder lean/OAI/NumberTheory)"
+year = 2026
+venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
+locator_scheme = "section"
+locator = "lean/OAI/NumberTheory: EllipticRank/Apex (Lead, Register, Twist, Pivot, Rotate, Loss, Shape) and its folders Burke, Gas, Burn; ExtendedRiemannHypothesis/Pressure/Tag/Valuation.lean; RankCircuits/Aero, RankCircuits/Virtual, RankCircuits/ScoreSector/Slice.lean; each section names its files and declarations"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Apex/Burn/Hot.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Apex/Burn/Hot.lean"
+fetched_at = "2026-12-22T10:47:45Z"
+sha256 = "b27e8f459a5e12b1801dd389572f203f70ee3bf3b471998b428d99e648209699"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Commit 25d68c0 (repository head on 2026-12-22), Apache-2.0. Keyed by EllipticRank/Apex/Burn/Hot.lean (the hydro theorem); 31 further modules named by the target were read through the sources service at the same commit. Consulted as text, not built; cited by path and declaration name."
+cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
