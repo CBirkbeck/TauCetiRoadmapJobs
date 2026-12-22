@@ -33,7 +33,7 @@ sha256 = "110a7cdf0d89d12b645e06669c76dfeaa2307f7cd9998646ef3a51170febf15f"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. The filing's file:line locators agree with this commit (checked for Transport.lean, Bridge.lean, Main.lean, Shape.lean, Spec.lean, Dilation.lean, Travel.lean, Sweep.lean). The design cites declarations by file and name, never by line. Same key as in packages/TwistedBundlesAndHermitianPencils/sources.toml."
+version_note = "commit 25d68c0; machine-written and not refereed, consulted as text only, nothing built. The filing's file:line locators agree with this commit (checked for Transport.lean, Bridge.lean, Main.lean, Shape.lean, Spec.lean, Dilation.lean, Travel.lean, Sweep.lean). The roadmap cites declarations by file and name, never by line. Same key as in packages/TwistedBundlesAndHermitianPencils/sources.toml."
 cited_for = ["17", "18", "19", "20", "21", "22", "23", "24", "25", "Scope and ownership"]
 
 [[source]]
@@ -50,8 +50,8 @@ sha256 = "d28f46284d807b53973698ef882791697d2c316d5fb3012242e6b84d366b1108"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "chapter PDF as served on 2026-12-21; cited by tag. Lemma 0EW5 is the stalkwise proper-base-change proof that the proper-excision addition to EtaleCohomologyFoundations (its added section F.2.8) generalises to universal homeomorphisms away from the closed set; the design keeps that addition (target.md, D4)."
-cited_for = ["17", "18", "Exact supplier contracts (EtaleCohomologyFoundations, added section F.2.8)"]
+version_note = "chapter PDF as served on 2026-12-21; cited by tag. Lemma 0EW5 is the stalkwise proper-base-change proof that the proper-excision addition to EtaleCohomologyFoundations (its added section F.2.8) generalises to universal homeomorphisms away from the closed set."
+cited_for = ["17.4", "18.2", "Exact supplier contracts (EtaleCohomologyFoundations §F.2.8)"]
 
 [[source]]
 id = "MRR20"
@@ -70,5 +70,23 @@ sha256 = "8434fad9a6baebd8cb32915f1d35a431c7e16237e88f01f7c19fc8a376cb0cda"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-version_note = "read in arXiv v4 and cited with its numbering and printed pages; the numbering of the published version (Algebr. Geom. 2023) was not checked. Comparison source for the dilatation addition (target.md, D7)."
-cited_for = ["21", "Exact supplier contracts (SchemeAndStackFoundations, added section 5.15)"]
+version_note = "read in arXiv v4 and cited with its numbering and printed pages; the numbering of the published version (Algebr. Geom. 2023) was not checked. Comparison source for the section on dilatations, SchemeAndStackFoundations §5.14."
+cited_for = ["21.1", "21.2", "Exact supplier contracts (SchemeAndStackFoundations §5.14)"]
+
+[[source]]
+id = "Elkik"
+authors = "Renée Elkik"
+title = "Solutions d'équations à coefficients dans un anneau hensélien"
+year = 1973
+venue = "Ann. Sci. École Norm. Sup. (4) 6, 553-603"
+locator_scheme = "section"
+locator = "§0.2 (p. 555): the Elkik ideal and its support, the non-smooth locus"
+url = "https://www.numdam.org/item/ASENS_1973_4_6_4_553_0/"
+fetched_from = "https://www.numdam.org/item/ASENS_1973_4_6_4_553_0.pdf"
+fetched_at = "2026-12-22T00:24:16Z"
+sha256 = "74ddbf6a04ca9fb4e6b9ef0da537231045a293d56242571749cda079349d40c5"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-22"
+version_note = "Numdam scan; printed page numbers read from the running heads (§0.2 on p. 555, PDF page 4). Cited for the route of AdicEtaleGeometry §A1.17, through the locator AdicEtaleGeometry already gives."
+cited_for = ["Exact supplier contracts (AdicEtaleGeometry §A1.17)"]

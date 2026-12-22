@@ -1,0 +1,25 @@
+{
+  "additions": [
+    {
+      "slug": "proper-excision",
+      "supplier": "EtaleCohomologyFoundations",
+      "layer": "Layer EC.4: Base change and local acyclicity",
+      "id": "F.2.8",
+      "title": "Proper excision"
+    },
+    {
+      "slug": "dilatations-of-a-section",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 5: intersection theory and Riemann–Roch",
+      "id": "5.14",
+      "title": "Dilatations of a section by a section of a line bundle on the base"
+    },
+    {
+      "slug": "uniform-approximation-over-a-base",
+      "supplier": "AdicEtaleGeometry",
+      "layer": "Layer A1: finite étale and étale geometry",
+      "id": "A1.17",
+      "title": "uniform approximation over a base"
+    }
+  ]
+}
