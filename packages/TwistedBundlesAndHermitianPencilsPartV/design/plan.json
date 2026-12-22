@@ -90,10 +90,10 @@
      "id": "1.2",
      "kind": "definition",
      "name": "JetReturn",
-     "statement": "A return for (j, m, a) is (jet : X_j → X, div : C_(j,m) → D) with ι_R∘jet = (X_j ⊂ 𝒳)∘F_a and (D ⊂ X)∘div = jet∘(C_(j,m) ⊂ X_j). (iii) A return exists if j ≤ p^a and m ≤ p^a. (iv) jet∘i_j = F_a^X, i_j∘jet = F_a^(X_j), div∘κ = F_a^D, κ∘div = F_a^(C_(j,m)), and div maps marks to marked points. (v) Composing with the jet Frobenius and Fr_(q,j,m) gives a return for (jp^q, mp^q, q + a).",
+     "statement": "A return for (j, m, a), j ≥ 1 and m ∈ ℕ, is (jet : X_j → X, div : C_(j,m) → D) with ι_R∘jet = (X_j ⊂ 𝒳)∘F_a and (D ⊂ X)∘div = jet∘(C_(j,m) ⊂ X_j); for m = 0, C_(j,0) is empty and div is the empty morphism. (iii) A return exists if j ≤ p^a and m ≤ p^a. (iv) jet∘i_j = F_a^X and i_j∘jet = F_a^(X_j); if m ≥ 1, div∘κ = F_a^D, κ∘div = F_a^(C_(j,m)), and div maps marks to marked points. (v) Composing with the jet Frobenius and Fr_(q,j,m) gives a return for (jp^q, mp^q, q + a).",
      "hypotheses": [
       "k of characteristic p",
-      "j, m ≥ 1, a ∈ ℕ",
+      "j ≥ 1, m ∈ ℕ, a ∈ ℕ; m ≥ 1 for the clauses of (iv) with κ and marks",
       "R a path of a panel U"
      ],
      "locator": {
@@ -122,6 +122,11 @@
        "name": "trivial return",
        "kind": "degenerate",
        "statement": "j = m = 1, a = 0 on the product path: (id_X, id_D)"
+      },
+      {
+       "name": "m = 0",
+       "kind": "degenerate",
+       "statement": "j = 1, m = 0, a = 0: C_(1,0) is empty and (id_X, the empty morphism to D) is the return; the κ clauses of (iv) need m ≥ 1"
       },
       {
        "name": "m ≤ p^a needed",
@@ -380,7 +385,7 @@
      "id": "8.1",
      "kind": "theorem",
      "name": "twistCost_lattice",
-     "statement": "Twisting by L^(−1) costs at most c if M ⊗ L^(−1) is regular at a + c for every vector bundle M regular at a. For L_1, …, L_β there is c ≥ 0 with: for every N and digits v_i < N, twisting by lattice(v)^(−1) costs at most N·c.",
+     "statement": "Twisting by L^(−1) costs at most c if M ⊗ L^(−1) is regular at a + c for every vector bundle M regular at a. For L_1, …, L_β there is c ≥ 0 with: for every N ∈ ℕ and digits v_i < N, twisting by lattice(v)^(−1) costs at most N·c.",
      "hypotheses": [
       "X proper over a noetherian ring",
       "H ample"
@@ -398,6 +403,11 @@
        "name": "ℙ¹",
        "kind": "computation",
        "statement": "H = O(1), L = O(1): twisting by O(−1) costs exactly 1"
+      },
+      {
+       "name": "N = 0",
+       "kind": "degenerate",
+       "statement": "for β ≥ 1 there is no digit vector below 0; for β = 0 the empty vector gives lattice O, whose twist costs 0 = 0·c"
       }
      ]
     },
@@ -405,7 +415,7 @@
      "id": "8.2",
      "kind": "theorem",
      "name": "regularityBudget",
-     "statement": "There is D₀ such that for every n, every T small for (L, n, C) and every twisted bundle G of finite index with charge curv T: for all large q with p^q ≡ 1 mod n, G ⊗ T^(−p^q) is neutral and F_(q*)V(G ⊗ T^(−p^q)) ⊗ C^(−1) is regular at D₀.",
+     "statement": "There is D₀ such that for every n ∈ ℕ, every T small for (L, n, C) and every twisted bundle G of finite index with charge curv T: for all large q with p^q ≡ 1 mod n, G ⊗ T^(−p^q) is neutral and F_(q*)V(G ⊗ T^(−p^q)) ⊗ C^(−1) is regular at D₀.",
      "hypotheses": [
       "U a panel over k of characteristic p",
       "L_1, …, L_β line bundles on X"
@@ -427,6 +437,11 @@
        "name": "arithmetic",
        "kind": "computation",
        "statement": "(c + 1)(nt + 1) − (d + tnc) = c + nt + 1 − d; c = 2, n = 3, t = 2, d = 7 gives 2"
+      },
+      {
+       "name": "n = 0 or p | n",
+       "kind": "degenerate",
+       "statement": "no q ≥ 1 has p^q ≡ 1 mod n (p^q = 1 for n = 0; 2^q ≢ 1 mod 4), so the clause is empty beyond the threshold 1"
       }
      ]
     },
@@ -732,6 +747,7 @@
       "roadmap:TwistedBundlesAndHermitianPencils §4.3",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.3",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.4",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.7",
       "roadmap:RankGapsOnThickCrosses §1.3",
       "roadmap:RankGapsOnThickCrosses §2.8"
      ],
