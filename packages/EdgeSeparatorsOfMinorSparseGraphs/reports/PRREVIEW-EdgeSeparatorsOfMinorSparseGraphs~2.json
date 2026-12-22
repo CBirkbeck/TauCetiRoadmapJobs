@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EdgeSeparatorsOfMinorSparseGraphs~2",
+  "head": "473b6465d9554baf4cd3d13b26b39f0e55a8ac55",
+  "pr": 7764,
+  "folder": "EdgeSeparatorsOfMinorSparseGraphs",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review of 33 sections and 22 Lean declarations; 15 seeded targets and available source texts checked; nine filed sections compared, with the previously settled forbidden-citation exception retained. All supplied automatic checks passed. Dependency and section checks rerun successfully; direct Lean elaboration and all signatures checked; 11 one-tactic probes and two downstream specializations run. Diestel locator waived; random experiment counts and two unavailable open-head directories not verified. No worktree edit.",
+  "text": "f0741c3aeedad0a3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "473b6465d9554baf4cd3d13b26b39f0e55a8ac55",
+   "head": "35a6ed363edb9b490aab8560b1559030bf29a3f1",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "EdgeSeparatorsOfMinorSparseGraphs"
+   ],
+   "corrections": true
+  }
+ }
+}
