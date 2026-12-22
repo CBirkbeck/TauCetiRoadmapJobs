@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FineStructureOfL~5",
+  "head": "0b303e21c73040e8c78b28f33d04e79c33fe1e81",
+  "pr": 7262,
+  "folder": "FineStructureOfL",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 0b303e2. Checked: the title and description sentence by sentence against the head and the three folders (no contradiction); the previous small corrections (C02 repaired, C01 written again); four headline statements the description names, with computed instances; no sampled target falls in a changed passage; the dependency check (0 problems), the section check (0 findings), the elaboration of Suggested.lean (15 sorry warnings only); a whole-text search for word runs shared with Schindler-Zeman. D01 stands.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C08: `TauCetiRoadmap/FineStructureOfL/metadata.toml` needs the line `core = true`.",
+    "where": "this roadmap's metadata.toml, not editable this round: add core = true",
+    "raised": "PRREVIEW-FineStructureOfL~2"
+   }
+  ],
+  "text": "f6e7a3f5333946eb",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0b303e21c73040e8c78b28f33d04e79c33fe1e81",
+   "head": "3e52c812bd25fc2f859be59fcb5b4907c06dc038",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "FineStructureOfL"
+   ],
+   "corrections": true,
+   "onto": "06e7563e7c105023d2c72487dfc240e70663d3b6"
+  }
+ }
+}
