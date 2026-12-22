@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PivotalSpherical~18",
+  "head": "12c990dd9ab2ff92cec497d4ffaf64dfac3691ac",
+  "pr": 7706,
+  "folder": "PivotalSpherical",
+  "date": "2026-12-22",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 9,
+  "format_notes": 2,
+  "notes": "review of the change against main: 246 changed lines since 75ec326. Checked Layer 12 (12.1-12.6) statement by statement with computed instances, its eight Lean declarations (elaborated: 20 sorry warnings only; one-step probe on a copy), the summary, consumer and supplier-contract sentences, the fingerprint record (37 units editorial, correct), the supplier citations of 12.4 into PresentationsOfMonoidalCategories, the seeded sample where cited by the change (6.4, 6.7, 11.3), and the closest roadmaps for ownership. Automatic checks all passed; dependency check 0 problems, section check 0 findings. Findings: 12.5's product pivotal structure is defined nowhere; the 12.4 Check denies an equivalence that 12.1's identity functor provides (only k-linear equivalence fails).",
+  "text": "657f393b1b4b225a",
+  "supplier_gaps": "add"
+ }
+}
