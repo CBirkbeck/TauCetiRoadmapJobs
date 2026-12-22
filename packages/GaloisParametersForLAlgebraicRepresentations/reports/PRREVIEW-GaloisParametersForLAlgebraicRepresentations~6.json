@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GaloisParametersForLAlgebraicRepresentations~6",
+  "head": "c25122ecc6792cff50f274416e5620c4f683f573",
+  "pr": 7670,
+  "folder": "GaloisParametersForLAlgebraicRepresentations",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 106 changed lines since 9a25a96. Checked: the rewritten 5.2 (definition of the Hodge-Tate cocharacter, class equality, equivalence with the graded-space test) and the retitled 7.4 against Buzzard-Gee 2.4 and Remark 3.2.3 and PadicHodgeTheory 4.6; every computation of the four new worked examples recomputed (Satake and Frobenius roots, infinity types, exponent classes modulo the centre, the non-CM argument, the Asai test, the real involution) and compared with Buzzard's note, Coleman-Edixhoven Theorem 2.1, Carayol 0.4-0.5 and 2.2, and Dembele-Loeffler-Pacetti Propositions 2.6, 2.8, Theorem 3.5, Proposition 3.6 and section 7; 8 cross-roadmap references resolved on main; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no message; two form checks report (a TeX display, a commit-pinned link), raised as format notes; title and description agree with the head. One small correction: the last example omits Frobenius semisimplicity among its inputs. The previous review had no finding; its format note is repaired.",
+  "text": "8ae1799e0833db61",
+  "supplier_gaps": "add"
+ }
+}
