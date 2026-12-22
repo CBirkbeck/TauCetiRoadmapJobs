@@ -255701,10 +255701,42 @@
    "reported": "2026-12-22",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42846#issuecomment-7953510040"
+  },
+  {
+   "kind": "gap",
+   "source": "MOR19",
+   "locator": "Corollary 1.5, proof, pp. 8–9 (arXiv v2)",
+   "says": "a line through the divisor in its linear system gives a pencil, and writes the Picard group of the blow-up with one exceptional divisor",
+   "should": "noted that an ample divisor may be the only member of its system and that the base locus may be disconnected",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "job": "RT-DivisorClassesOnSurfacesOverFiniteFields~1b",
+   "board_pr": 42846,
+   "head": "f3e4003",
+   "reported": "2026-12-22",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42846#issuecomment-7958289434"
+  },
+  {
+   "kind": "gap",
+   "source": "MOR19",
+   "locator": "Corollary 1.5, proof, pp. 8–9",
+   "says": "the smooth ample divisor is put in a pencil inside its own linear system and the blown-up Picard group has one exceptional class",
+   "should": "a pencil in a multiple of the divisor, since an ample divisor may move in no pencil, with one exceptional class for each component of the base locus",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "job": "RT-DivisorClassesOnSurfacesOverFiniteFields~1a",
+   "board_pr": 42846,
+   "head": "f3e4003",
+   "reported": "2026-12-22",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/42846#issuecomment-7958325349"
   }
  ],
- "scanned_to": "2026-12-22T15:46:28Z",
- "updated": "2026-12-22T16:11:05Z",
+ "scanned_to": "2026-12-22T16:14:48Z",
+ "updated": "2026-12-22T16:27:22Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
