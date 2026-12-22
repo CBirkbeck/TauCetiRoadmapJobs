@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-CompactGroups~15",
+  "head": "673f4bdec4886ee456d7230c06a86a64c4d83205",
+  "pr": 7671,
+  "folder": "RepresentationTheory/CompactGroups",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 72 changed lines since c1c913c. Stopped at the scope check: no refereed source found that states the projector factorization or the indicator product formula of the new section 6.6. The remaining steps of the review were not reported.",
+  "text": "15ec5b3f6cd4a567",
+  "supplier_gaps": "add"
+ }
+}
