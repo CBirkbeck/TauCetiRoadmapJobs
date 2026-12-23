@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math at commit 25d68c0, folder preprints/...-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 200 and 288). Cited by printed numbers only, never by lines of build/main.tex."
-cited_for = ["2", "3", "6", "7", "9", "10", "11"]
+cited_for = ["2.2", "2.3", "2.12", "3.6", "3.7", "4.9", "5.10", "5.11"]
 
 [[source]]
 id = "OAI26lib"
@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/RankCircuits: Flow/ (Motion, Test, TestLemmas), DeskTheory/ (Clock to Laws, Current to Rate, InverseSum, Sweep, Shadow to Bloom, Traffic), Analytic/ (PNT, Tiling, Box, Hartley, RMSVol, Shuffle, Gaussian, Alphabet, Certificate, Scan, Factor, Gauge, ExpAvg, Step), Rectangle/Probe/ and Rectangle/Local/ (Annex, Rix, Gap); lean/OAI/NumberTheory/EllipticRank/Apex/Wind/ (Sector to Fresh); each section names its files and declarations"
+locator = "lean/OAI/NumberTheory/RankCircuits: Flow/ (Raw, Motion, Test, TestLemmas), DeskTheory/ (Clock, Shot, Push, Roll, Behind, Ready, Chase, Capital, Budget, Credit, Liquidity, Lab, Run, Kit, Translator, Sees, Watch, Edge, Traffic, Estate, Laws, Current, Grading, Probing, Crown, Aperture, Sensors, InverseSum, Sweep, Shadow, Palette, Pitch, Offer, Sky, Hush, Soil, Graft, Bloom), Analytic/ (PNT, Tiling, Box, Hartley, RMSVol, Shuffle, Gaussian, Alphabet, Certificate, Scan, Factor, Gauge, ExpAvg, Step), Rectangle/Probe/ (Rebate and the files it imports) and Rectangle/Local/ (Annex, Rix, Gap); lean/OAI/NumberTheory/EllipticRank/Apex/Wind/ (Sector, Faces, Chart, Angular, Mass, Radial, Gaussian, Momentum, Polar, Tilt, Width, Rect, Fresh); each section names its files and declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/DeskTheory/Laws.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/DeskTheory/Laws.lean"
 fetched_at = "2026-12-22T07:11:45Z"
@@ -35,4 +35,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0 (repository head on 2026-12-21), Apache-2.0. Keyed by RankCircuits/DeskTheory/Laws.lean (exists_laws); DeskTheory/Bloom.lean, DeskTheory/Estate.lean, DeskTheory/Sweep.lean, Flow/Motion.lean, Rectangle/Probe/Rebate.lean, Analytic/Gaussian.lean, Analytic/Step.lean and EllipticRank/Apex/Wind/Fresh.lean were read at the same commit. Consulted as text, not built."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+cited_for = ["1.1", "2.2", "2.3", "2.12", "3.4", "3.5", "3.6", "3.7", "4.8", "4.9", "4.12", "5.10", "5.11"]
