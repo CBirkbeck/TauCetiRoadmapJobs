@@ -107,7 +107,7 @@
         "prerequisites": ["target:1.4", "target:1.5"],
         "api": [],
         "tests": [
-          {"name": "hexagon over triangle", "kind": "computation", "statement": "The 6-cycle covers the triangle; one marked vertex below gives two above."}
+          {"name": "hexagon over triangle", "kind": "computation", "statement": "With the ports 0 back and 1 forward on both cycles, the 6-cycle covers the triangle; one marked vertex below gives two above."}
         ]},
        {"id": "1.8", "kind": "theorem", "name": "LocallyCheckable.scheme",
         "statement": "(a) A problem locally checkable at radius r by A gives the scheme (O, A) of radius r for {I : Π(I) ≠ ∅}, whose accepted labellings are the solutions. (b) The accepted labellings of a scheme of radius r form a problem locally checkable at radius r whose solvability set is P; so P has a scheme of radius r with labels Λ iff it is the solvability set of such a problem with outputs Λ. (c) 'The input is a solution' is certified at radius r with one label of zero bits.",
@@ -225,7 +225,8 @@
         "prerequisites": ["target:1.1", "target:1.3", "target:1.4", "target:1.5", "roadmap:ExpanderGraphs §5.1", "tauceti:SimpleGraph.Hom.IsCovering"],
         "api": [],
         "tests": [
-          {"name": "bipartiteness", "kind": "characterisation", "statement": "Bipartiteness is closed under lifts; non-bipartiteness is not (the 6-cycle covers the triangle)."},
+          {"name": "bipartiteness", "kind": "characterisation", "statement": "Bipartiteness is closed under lifts; non-bipartiteness is not (the 6-cycle covers the triangle). By 1.7 no local test certifies non-bipartiteness on a class of port maps with k ≥ 2 ports containing the triangle under a numbering and the 6-cycle with the numbering and inputs pulled back along v ↦ v mod 3."},
+          {"name": "numbering matters", "kind": "non-example", "statement": "k = 2: the triangle with port 0 back and 1 forward, the 6-cycle with edges numbered (0,0) and (1,1) in turn; the one-label test 'back port at port 0 is 1' holds everywhere on the triangle and nowhere on the 6-cycle, so it certifies non-bipartiteness on their class; no covering of port maps joins them."},
           {"name": "converse fails", "kind": "non-example", "statement": "P = port_v(u) = port_u(v) on every edge has a one-label star scheme reading no identifier, but is not closed under lifts: by the identity, the 4-cycle with port 0 back and 1 forward (not in P) is a lift of the alternately numbered 4-cycle (in P)."}
         ]},
        {"id": "3.3", "kind": "theorem", "name": "pathLowerBound",

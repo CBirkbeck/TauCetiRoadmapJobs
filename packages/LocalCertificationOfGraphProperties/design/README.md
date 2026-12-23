@@ -196,7 +196,7 @@ Locator: [GS] Sect. 7.1, p. 26 (a port-numbering verifier is fooled by a lift).
 
 **Checks.**
 
-- The 6-cycle covers the triangle. With the input 1 at one vertex of the triangle, the 6-cycle gets the input 1 at two opposite vertices, so the two instances agree on every environment and input and differ on the property.
+- With the ports of the Checks of 1.1 on both cycles, the 6-cycle covers the triangle (the Checks of 1.4). With the input 1 at one vertex of the triangle, the 6-cycle gets the input 1 at two opposite vertices, so the two instances agree on every environment and input and differ on the property.
 
 ### 1.8 Locally checkable labellings
 
@@ -416,9 +416,12 @@ Locator: [GS] Theorem 7.1 with its proof, p. 26.
 
 *Needs:* 1.1, 1.3, 1.4, 1.5; ExpanderGraphs §5.1; Tau Ceti `SimpleGraph.Hom.IsCovering`.
 
+The first two Checks below also use 1.7; the statement and its route do not.
+
 **Checks.**
 
-- Bipartiteness is closed under lifts: compose a 2-colouring with the covering. Non-bipartiteness is not: the 6-cycle covers the triangle. So by 1.7 no local test certifies non-bipartiteness on a class containing both, while on connected graphs with identifiers bounded by a polynomial in n it has a scheme with labels of order log n bits ([GS] Sect. 2, p. 3 and Sect. 5.1, p. 12).
+- Bipartiteness is closed under lifts: compose a 2-colouring with the covering. Non-bipartiteness is not: the 6-cycle covers the triangle. So by 1.7 no local test certifies non-bipartiteness on a class of port maps with k ≥ 2 ports that contains the port map of the triangle, under a port numbering and inputs, and that of the 6-cycle with the numbering and the inputs pulled back along the covering v ↦ v mod 3 (1.4), while on connected graphs with identifiers bounded by a polynomial in n it has a scheme with labels of order log n bits ([GS] Sect. 2, p. 3 and Sect. 5.1, p. 12).
+- The numbering in the previous Check matters. Take k = 2 and no inputs, number the triangle v₀v₁v₂ with port 0 of v_i towards v_(i−1) and port 1 towards v_(i+1), and number the 6-cycle so that its edges carry, in turn, the port 0 at both ends and the port 1 at both ends. The local test "the back port at port 0 is 1", with a single label, holds at every vertex of the triangle and at no vertex of the 6-cycle, so it certifies non-bipartiteness on the class of the port maps isomorphic to one of these two. This does not contradict 1.7: no covering of port maps carries this 6-cycle to the triangle, since every port 0 of the triangle has back port 1 and every port 0 of the 6-cycle has back port 0.
 - A scheme without identifiers does not make a property closed under lifts. Let P be the instances with port_v(u) = port_u(v) on every edge: it is closed under isomorphism, and the star verifier that reads no identifier and checks the equality on the incident edges certifies it with a single label. The 4-cycle v₀v₁v₂v₃ whose edges carry, in turn, the port 0 and the port 1 at both ends lies in P; with port 0 towards v_(i−1) and port 1 towards v_(i+1) it does not, the edge v₀v₁ being port 1 at v₀ and port 0 at v₁. The identity map, a covering (Tau Ceti `SimpleGraph.Hom.IsCovering`), makes the second a lift of the first, so P is not closed under lifts.
 
 ### 3.3 Paths at radius one: crossing edges
