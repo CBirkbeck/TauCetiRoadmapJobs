@@ -213,7 +213,7 @@
      "id": "1.4",
      "kind": "construction",
      "name": "TauCeti.SeveralComplexVariables.microdifferentialOperators",
-     "statement": "The sheaf E_X ⊆ Ê_X of microdifferential operators consists of the formal operators Σ_{j ≤ m} p_j that satisfy the growth condition of Sato–Kawai–Kashiwara: for every compact subset K of the domain there is C_K > 0 with sup_K |p_{−j}| ≤ C_K^{j+1} j! for all j ≥ 0 (GS26 §3.1, Remark 3.1; PS04 §5, (5.3), which writes the same condition as sup_K |p_j| ≤ C_K^{−j} (−j)! for j < 0; the two define the same sheaf after enlarging the constant). Prove that E_X is a filtered subsheaf of rings of Ê_X, closed under the Leibniz product and under inverses of operators with nowhere vanishing principal symbol, containing π⁻¹D_X; that E_X(m) = E_X ∩ Ê_X(m) has the same graded pieces as Ê_X(m); and that Ê_X(m) is the completion lim_k E_X(m)/E_X(m − k) (PS04 §5; GS26 Remark 3.1). Define the microlocalization of a coherent D_X-module M as E_X ⊗_{π⁻¹D_X} π⁻¹M, and its formal version with Ê_X; a D_X-module is holonomic, or regular holonomic, exactly when its formal microlocalization is, in the sense of §1.7 (GS26 Remark 3.4).",
+     "statement": "The sheaf E_X ⊆ Ê_X of microdifferential operators consists of the formal operators Σ_{j ≤ m} p_j that satisfy the growth condition of Sato–Kawai–Kashiwara: for every compact subset K of the domain there is C_K > 0 with sup_K |p_{−j}| ≤ C_K^{j+1} j! for all j ≥ 0 (PS04 §5, (5.3), which writes the same condition as sup_K |p_j| ≤ C_K^{−j} (−j)! for j < 0; the two define the same sheaf after enlarging the constant). Prove that E_X is a filtered subsheaf of rings of Ê_X, closed under the Leibniz product and under inverses of operators with nowhere vanishing principal symbol, containing π⁻¹D_X; that E_X(m) = E_X ∩ Ê_X(m) has the same graded pieces as Ê_X(m); and that Ê_X(m) is the completion lim_k E_X(m)/E_X(m − k) (PS04 §5; GS26 Remark 3.1). Define the microlocalization of a coherent D_X-module M as E_X ⊗_{π⁻¹D_X} π⁻¹M, and its formal version with Ê_X.",
      "hypotheses": [
       "X a complex manifold"
      ],
@@ -376,12 +376,16 @@
       "where": "Definitions 3.2–3.3 and Remark 3.4"
      },
      "prerequisites": [
+      "target:1.1",
       "target:1.2",
       "target:1.3",
       "target:1.4",
       "target:1.6",
       "roadmap:ComplexComparisonPartII §C0.1",
-      "roadmap:SpringerResolutionAndCharacteristicCycles §9.4"
+      "roadmap:SpringerResolutionAndCharacteristicCycles §8.1",
+      "roadmap:SpringerResolutionAndCharacteristicCycles §8.5",
+      "roadmap:SpringerResolutionAndCharacteristicCycles §9.4",
+      "roadmap:SpringerResolutionAndCharacteristicCycles §9.7"
      ],
      "api": [
       {
@@ -392,7 +396,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic.api2",
        "role": "API",
-       "statement": "A coherent D_X-module is holonomic, respectively regular holonomic, exactly when its formal microlocalization (§1.4) is (GS26 Remark 3.4); holonomic D_X-modules are those of SpringerResolutionAndCharacteristicCycles §9.4 in the algebraic case."
+       "statement": "On a complex manifold X, a coherent D_X-module M is called holonomic, respectively regular holonomic, when its formal microlocalization Ê_X ⊗_{π⁻¹D_X} π⁻¹M (§1.4) is holonomic, respectively regular holonomic, on P*X; this is how GS26 Remark 3.4 characterizes the Kashiwara–Kawai notions. For a coherent module M over the algebraic differential operators D_Y of a smooth complex variety Y (SpringerResolutionAndCharacteristicCycles §8.1), its analytification 𝒪_{Y^an} ⊗_{𝒪_Y} M, a coherent D_{Y^an}-module by §1.1, is holonomic exactly when M is holonomic in the sense of SpringerResolutionAndCharacteristicCycles §9.4: by GS26 Remark 3.4 the condition on the microlocalization is the classical one, that the characteristic variety have dimension at most dim Y, and the characteristic variety of the analytification is the analytification of that of SpringerResolutionAndCharacteristicCycles §8.5. Regularity does not compare in the same way: the notion here is local on Y^an and does not see the points at infinity of the variety, which the regularity of SpringerResolutionAndCharacteristicCycles §9.7 does (Checks)."
       }
      ],
      "tests": [
@@ -410,6 +414,16 @@
        "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic.check3",
        "kind": "non-example",
        "statement": "Ê_X itself is not holonomic for n ≥ 1: its support is all of P*X, of dimension 2n − 1, not n − 1."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic.check4",
+       "kind": "computation",
+       "statement": "𝒪_X is a regular holonomic D_X-module: 𝒪_X = D_X/Σᵢ D_X ∂_{xᵢ} in a chart, and ∂_{x₁} has principal symbol ξ₁, so on the part of P*X where ξ₁ ≠ 0 it is invertible and kills the generator of the microlocalization; the other ξᵢ cover the rest of P*X, so the formal microlocalization is zero, with empty Legendrian support."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic.check5",
+       "kind": "non-example",
+       "statement": "On 𝔸¹, the module D/D(∂_x − 1) of eˣ is holonomic and not regular in the sense of SpringerResolutionAndCharacteristicCycles §9.7: in the coordinate w = 1/x at infinity, ∂_x = −w² ∂_w, so the connection form −dw/w² has a pole of order two. Its analytification is regular holonomic in the sense above, its formal microlocalization being zero as for 𝒪_X, since ∂_x − 1 has principal symbol ξ. A comparison claiming that the two regularities agree would fail here."
       }
      ]
     },
@@ -432,19 +446,13 @@
       "target:1.2",
       "target:1.3",
       "target:1.6",
-      "target:1.7",
-      "roadmap:MixedHodgeModulesAndIrregularHodgeTheory §4.2"
+      "target:1.7"
      ],
      "api": [
       {
        "name": "TauCeti.SeveralComplexVariables.deRhamMicrolocalization.api1",
        "role": "API",
        "statement": "μ_Λ^{dR} is a functor from regular holonomic modules to twisted D_{Λ̃}-modules, and an isomorphism of modules induces an isomorphism of microlocalizations."
-      },
-      {
-       "name": "TauCeti.SeveralComplexVariables.deRhamMicrolocalization.api2",
-       "role": "API",
-       "statement": "For Λ = P*_Z X the projectivized conormal of a submanifold Z, K_{Λ̃|X} ≅ π*K_{Z|X}^{⊗2} with K_{Z|X} = K_Z ⊗ K_X⁻¹, and the V-filtration of a D_X-module along Z (the Kashiwara–Malgrange filtration of MixedHodgeModulesAndIrregularHodgeTheory §4.2) and the microlocal one of its microlocalization along Λ are related on graded pieces of nonpositive degree by π⁻¹ gr_Z^k M ≅ K_{Z|X}⁻¹ ⊗ gr_Λ^k M̃ for α = codim Z/2 + 1 (GS26 §3.2, (5))."
       }
      ],
      "tests": [
@@ -464,7 +472,7 @@
      "id": "1.9",
      "kind": "definition",
      "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong",
-     "statement": "Let Λ ⊆ P*X be a Legendrian submanifold. A coherent Ê_X-module M supported on Λ is regular along Λ if locally there is a coherent Ê_{Λ/X}-submodule M₀ of M generating it over Ê_X (GS26 Definition 3.8); equivalently, a coherent Ê_X(0)-submodule M₀ generating M with M₀/Ê_X(−1)M₀ an 𝒪_Λ(0)-module (DS07 Definition 4.1). It is simple along Λ if it is locally generated by a section u whose annihilator ideal has principal symbols generating the reduced ideal of Λ̃ (DS07 Remark 4.2). Prove that this holds exactly when M is regular along Λ and μ_Λ^{dR}(M) has rank one (GS26 Definition 3.9 takes the second form as the definition), and exactly when M₀/Ê_X(−1)M₀ is locally free of rank one over 𝒪_Λ(0) for a lattice M₀ as above (DS07 Definition 4.1). A simple generator is a section u as in the first form. Its order is the eigenvalue λ ∈ ℂ with which θ′ of §1.8 acts on the symbol of u, and the order of M along Λ is the class of λ in ℂ/ℤ, which does not depend on the simple generator (GS26 §3.4; DS07 Definition 4.3). The definitions for Ê_X^{√v}, E_X, and over the algebroids of §1.6 are the same.",
+     "statement": "Let Λ ⊆ P*X be a Legendrian submanifold. A coherent Ê_X-module M supported on Λ is regular along Λ if locally there is a coherent Ê_{Λ/X}-submodule M₀ of M generating it over Ê_X (GS26 Definition 3.8); equivalently, a coherent Ê_X(0)-submodule M₀ generating M with M₀/Ê_X(−1)M₀ an 𝒪_Λ(0)-module (DS07 Definition 4.1). It is simple along Λ if it is locally generated by a section u whose annihilator ideal has principal symbols generating the reduced ideal of Λ̃ (DS07 Remark 4.2). Prove that this holds exactly when M is regular along Λ and μ_Λ^{dR}(M) has rank one (GS26 Definition 3.9 takes the second form as the definition), and exactly when M₀/Ê_X(−1)M₀ is locally free of rank one over 𝒪_Λ(0) for a lattice M₀ as above (DS07 Definition 4.1). A simple generator is a section u as in the first form. For a simple generator u, the order ord_Λ(u) of §1.8 is a single number λ ∈ ℂ, that is (θ′ − λ) u ∈ Ê_{Λ/X}(−1) u; this λ is the order of u, and the order of M along Λ is the class of λ in ℂ/ℤ, which does not depend on the simple generator (GS26 §§3.2 and 3.4; DS07 Definition 4.3). The definitions for Ê_X^{√v}, E_X, and over the algebroids of §1.6 are the same.",
      "hypotheses": [
       "Λ ⊆ P*X a Legendrian submanifold",
       "M a coherent module supported on Λ"
@@ -475,14 +483,20 @@
      },
      "prerequisites": [
       "target:1.3",
+      "target:1.6",
       "target:1.7",
       "target:1.8"
      ],
      "api": [
       {
+       "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong.api3",
+       "role": "API",
+       "statement": "The symbol. For P in I_Λ of Ê_X^{√v}, the transport operator L(P) acts on half-forms on Λ̃ as the Lie derivative along the Hamiltonian field H_{σ_1(P)} (with H_f g = {f, g} as in Conventions 3; it is tangent to Λ̃) plus multiplication by the restriction to Λ̃ of the subprincipal term p_0 − ½ Σᵢ ∂²p_1/∂xᵢ∂ξᵢ, where p_1 + p_0 + ⋯ is the total symbol of P in a chart; it extends to the algebra generated by I_Λ (DS07 §4, (4.3), the half-twisted form of the embedding of §1.8). For a simple generator u, the half-forms killed by L(P) for every P of that algebra with P u = 0 form a rank-one local system; a local generator, defined up to a locally constant factor, is the symbol σ_Λ(u), and it is homogeneous of degree λ for the Euler field, λ the order of u (DS07 (4.4) and Definition 4.3; GS26 §3.4)."
+      },
+      {
        "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong.api1",
        "role": "API",
-       "statement": "If u is a simple generator of order λ and P ∈ Ê_X(m) has principal symbol nowhere zero on Λ̃, then P u is a simple generator of order λ + m (GS26 §3.4)."
+       "statement": "If u is a simple generator of order λ and P ∈ Ê_X(m) has principal symbol nowhere zero on Λ̃, then P u is a simple generator of order λ + m, with symbol σ_m(P) σ_Λ(u) (GS26 §3.4; DS07 (4.5))."
       },
       {
        "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong.api2",
@@ -500,6 +514,11 @@
        "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong.check2",
        "kind": "non-example",
        "statement": "E/E·x² is not simple: x u generates a proper submodule isomorphic to E/E·x with quotient E/E·x, so the module has length two, and μ^{dR} has rank two; for the generator u the symbol ideal is generated by x², which is not reduced."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong.check3",
+       "kind": "computation",
+       "statement": "The order of the simple generator u of E/E·x, with K_ℂ trivialized by dx, is 1/2. The operator ∂_x x = x ∂_x + 1 kills u; its principal symbol xξ has Hamiltonian field x ∂_x − ξ ∂_ξ, equal to −ξ ∂_ξ on Λ̃ = {x = 0}, and its subprincipal term is 1 − ½ = ½, so its transport operator −ξ ∂_ξ + ½ kills exactly the constant multiples of (dξ)^{1/2}, homogeneous of degree 1/2. Equivalently, θ′ = −x ∂_x − ½ has transport operator the Euler field ξ ∂_ξ, and θ′ u = u − u/2 = u/2. The generator ∂_x u has order 3/2, as the second bullet predicts: x ∂_x² u = ∂_x² x u − 2∂_x u = −2∂_x u, so θ′ ∂_x u = (3/2) ∂_x u. The order of E/E·x is the class of 1/2, the weight n/2 of the half-forms in the Checks of §1.8; a lift of the Euler field that dropped the subprincipal term, −x ∂_x, would give the integer 1."
       }
      ]
     },
@@ -514,7 +533,7 @@
      ],
      "locator": {
       "source": "GS26",
-      "where": "§4.1, Example 4.2, Remark 4.3, §4.2"
+      "where": "§4.1, Remark 4.3, §4.2"
      },
      "prerequisites": [
       "target:1.2",
@@ -536,7 +555,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.wkbOperators.api3",
        "role": "API",
-       "statement": "The restriction of Ŵ_X to the zero section is D_X((ℏ)) (GS26 Example 4.2)."
+       "statement": "Along the zero section. Expanding total symbols in the fibre variable embeds the restriction of Ŵ_X to the zero section X ⊆ T*X in D_X((ℏ)), the formal Laurent series in ℏ with coefficients in D_X, as a subalgebra that contains D_X[ℏ, ℏ⁻¹] and, for n ≥ 1, is strictly smaller (for n = 0 both are ℂ((ℏ))). In a chart, with τ = ℏ⁻¹ and u = ξ/τ, a section has total symbol Σ_{j ≤ m} p̃_j(x; u) τ^j with every p̃_j holomorphic on one neighbourhood of the zero section (PS04 (8.3)), and the operator with symbol f(x) u^a τ^j is f(x) ℏ^{|a| − j} ∂_x^a; so the image consists of the series Σ_{k ≥ −m} ℏ^k P_k, for some m ∈ ℤ, with P_k = Σ_{|a| ≤ k + m} g_{k,a}(x) ∂_x^a of order at most k + m, such that the power series p̃_j = Σ_a g_{|a| − j, a}(x) u^a converge on a common neighbourhood of the zero section (PS04 (8.3)–(8.5); compare GS26 Example 4.2)."
       },
       {
        "name": "TauCeti.SeveralComplexVariables.wkbOperators.api4",
@@ -564,6 +583,11 @@
        "name": "TauCeti.SeveralComplexVariables.wkbOperators.check4",
        "kind": "computation",
        "statement": "ℏ* = −ℏ, since (∂_t)* = −∂_t and reverses products, so (∂_t⁻¹) = ((∂_t)*)⁻¹ = −∂_t⁻¹."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.wkbOperators.check5",
+       "kind": "non-example",
+       "statement": "Along the zero section of T*ℂ, x, ℏ ∂_x (symbol u) and ∂_x = ℏ⁻¹ · ℏ ∂_x (symbol u τ) are WKB operators, with m = 0, 0, 1. The series Σ_{k ≥ 0} ℏ^k ∂_x^{2k} of D_ℂ((ℏ)) is not: its term ℏ^k ∂_x^{2k} has symbol u^{2k} τ^k, so its total symbol has terms τ^k of every positive degree k, and P_k = ∂_x^{2k} has order 2k > k + m for k > m. Nor is Σ_{k ≥ 0} (k!)² ℏ^k ∂_x^k, which meets the order bound with m = 0 but has p̃_0 = Σ_k (k!)² u^k, convergent at no u ≠ 0. The same series in ∂_{x₁} show that for n ≥ 1 the restriction to the zero section is not all of D_X((ℏ))."
       }
      ]
     }
@@ -1200,7 +1224,7 @@
      "id": "3.6",
      "kind": "definition",
      "name": "TauCeti.SeveralComplexVariables.complexTangentSpace",
-     "statement": "Let Y be a complex manifold of dimension n ≥ 1. A real C¹ hypersurface X ⊆ Y is a subset such that each x ∈ X has an open neighbourhood U and a real C¹ function ρ : U → ℝ with X ∩ U = ρ⁻¹(0) and dρ ≠ 0 on X ∩ U (a local defining function). Its real tangent space is T_x X = ker dρ_x in the tangent space of the underlying real manifold, and its complex tangent space is H_x X = T_x X ∩ J(T_x X), the largest complex subspace of T_x X, of real dimension 2n − 2. Its (1,0) part is T^{1,0}_x X = {v : ∂ρ_x(v) = 0}, in ℂⁿ the vectors with Σⱼ ∂ρ/∂zⱼ(x) vⱼ = 0; the complexification of H_x X is T^{1,0}_x X ⊕ T^{0,1}_x X; and x ↦ H_x X is the Levi (CR) distribution HX (SX25 §2, (2.1), in the case Y = ℂⁿ). For C² defining functions, the Levi form at x is the restriction of the complex Hessian of ρ, Tau Ceti's TauCeti.leviForm ρ x in a chart, to T^{1,0}_x X (SX25 (2.1)).",
+     "statement": "Let Y be a complex manifold of dimension n ≥ 1. A real C¹ hypersurface X ⊆ Y is a subset such that each x ∈ X has an open neighbourhood U and a real C¹ function ρ : U → ℝ with X ∩ U = ρ⁻¹(0) and dρ ≠ 0 on X ∩ U (a local defining function). Its real tangent space is T_x X = ker dρ_x in the tangent space of the underlying real manifold, and its complex tangent space is H_x X = T_x X ∩ J(T_x X), the largest complex subspace of T_x X, of real dimension 2n − 2. Its (1,0) part is T^{1,0}_x X = {v : ∂ρ_x(v) = 0}, in ℂⁿ the vectors with Σⱼ ∂ρ/∂zⱼ(x) vⱼ = 0; the complexification of H_x X is T^{1,0}_x X ⊕ T^{0,1}_x X; and x ↦ H_x X is the Levi (CR) distribution HX (SX25 §2, (2.1), in the case Y = ℂⁿ). For C² defining functions, the Levi form at x is the restriction of the complex Hessian of ρ to T^{1,0}_x X (SX25 (2.1)): Tau Ceti's TauCeti.manifoldLeviForm of ρ at x, which is TauCeti.leviForm of ρ read in a holomorphic chart and does not depend on the chart.",
      "hypotheses": [
       "Y a complex manifold of dimension n ≥ 1",
       "X ⊆ Y a real C¹ hypersurface"
@@ -1212,6 +1236,7 @@
      "prerequisites": [
       "roadmap:ComplexKahlerGeometry §1.3",
       "tauceti:TauCeti.leviForm",
+      "tauceti:TauCeti.manifoldLeviForm",
       "mathlib:VectorField.mlieBracket"
      ],
      "api": [
@@ -1306,7 +1331,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.kohnType.check3",
        "kind": "non-example",
-       "statement": "The Levi-flat hypersurface {Im z₂ = 0} has infinite type everywhere: T^{1,0}X is spanned by ∂/∂z₁ and all brackets vanish."
+       "statement": "The Levi-flat hypersurface {Im z₂ = 0} has infinite type everywhere: T^{1,0}X is spanned by ∂/∂z₁, the frame ∂/∂z₁, ∂/∂z̄₁ of HX ⊗ ℂ has vanishing brackets, so every bracket of sections of T^{1,0}X ⊕ T^{0,1}X is again a section of it and H^j = HX for every j. Not every bracket vanishes: [z̄₁ ∂_{z₁}, ∂_{z̄₁}] = −∂_{z₁}."
       },
       {
        "name": "TauCeti.SeveralComplexVariables.kohnType.check4",
@@ -1335,7 +1360,7 @@
      },
      "prerequisites": [
       "roadmap:ComplexKahlerGeometry §3.4",
-      "roadmap:ComplexComparisonPartII §C-1.5"
+      "roadmap:DonaldsonThomasTheoryDictionary §0.3"
      ],
      "api": [
       {
@@ -1363,7 +1388,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.IsIsolatedHypersurfaceSingularity.check3",
        "kind": "compatibility",
-       "statement": "Multiplying f by a unit or composing with a biholomorphism of (ℂ^{n+1}, 0) preserves the property: the second by the chain rule; for the first, d(uf) = u df on f = 0, and a curve of critical points of uf through 0 (curve selection, ComplexComparisonPartII §C-1.5) would lie in uf = 0, where df would vanish along it."
+       "statement": "Multiplying f by a unit or composing with a biholomorphism of (ℂ^{n+1}, 0) preserves the property: the second by the chain rule; for the first, uf is constant on each irreducible component of its reduced critical locus (DonaldsonThomasTheoryDictionary §0.3), and near 0 every such component passes through 0, where uf vanishes; so f = 0 on the critical locus of uf near 0, there u df = d(uf) − f du = 0, and it lies in the critical locus {0} of f."
       },
       {
        "name": "TauCeti.SeveralComplexVariables.IsIsolatedHypersurfaceSingularity.check4",
@@ -1508,7 +1533,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.milnorFibration.api2",
        "role": "API",
-       "statement": "Tube form (any f). For 0 < δ ≪ ε small, f restricted to B_ε ∩ f⁻¹(∂D_δ) is a smooth locally trivial fibration over the circle ∂D_δ, isomorphic to Milnor's form after restriction to the open ball (Sea19 Theorem 4.2 and the paragraph after it)."
+       "statement": "Tube form (any f). For 0 < δ ≪ ε small, f restricted to B̄_ε ∩ f⁻¹(∂D_δ) is a smooth locally trivial fibration over the circle ∂D_δ with compact fibres, isomorphic to Milnor's form after restriction to the open ball (Sea19 Theorem 4.2 and the paragraph after it)."
       },
       {
        "name": "TauCeti.SeveralComplexVariables.milnorFibration.api3",
@@ -1579,7 +1604,7 @@
      "id": "4.6",
      "kind": "definition",
      "name": "TauCeti.SeveralComplexVariables.geometricGenus",
-     "statement": "A normal surface singularity is a germ (V, x) of a normal complex space of dimension 2; its local ring is an integrally closed domain and its singular point is isolated (PP16 Definition 2.19 and Theorem 2.20). A resolution of a representative V is a proper holomorphic map π : Ṽ → V from a complex manifold, biholomorphic over V ∖ Sing V and bijective on irreducible components (PP16 Definition 2.32). For a resolution of a sufficiently small representative (for instance V ∩ B_ε in a Milnor ball, a Stein space), the geometric genus is p_g = dim_ℂ (R¹π_* 𝒪_Ṽ)_x = dim_ℂ H¹(Ṽ, 𝒪_Ṽ), and the singularity is rational when p_g = 0 (PP16 Definitions 3.31–3.32; KLMM26 §2.2.1). The following theorems are targets:",
+     "statement": "A normal surface singularity is a germ (V, x) of a normal complex space of dimension 2: its local ring is an integrally closed domain (Mathlib IsIntegrallyClosed with IsDomain), and then its singular point is isolated (PP16 Definition 2.19 and Theorem 2.20). A resolution of a representative V is a proper holomorphic map π : Ṽ → V from a complex manifold, biholomorphic over V ∖ Sing V and bijective on irreducible components (PP16 Definition 2.32). For a resolution of a sufficiently small representative (for instance V ∩ B_ε in a Milnor ball, a Stein space), the geometric genus is p_g = dim_ℂ (R¹π_* 𝒪_Ṽ)_x = dim_ℂ H¹(Ṽ, 𝒪_Ṽ), and the singularity is rational when p_g = 0 (PP16 Definitions 3.31–3.32; KLMM26 §2.2.1). The following theorems are targets:",
      "hypotheses": [
       "(V, x) a normal surface singularity",
       "π : Ṽ → V a resolution of a sufficiently small representative"
@@ -1590,10 +1615,13 @@
      },
      "prerequisites": [
       "roadmap:ComplexKahlerGeometry §3.4",
+      "mathlib:IsIntegrallyClosed",
       "roadmap:ComplexComparisonPartII §C-1.1",
       "roadmap:ComplexComparisonPartII §C0.1",
       "roadmap:ComplexComparisonPartII §C0.5",
+      "roadmap:ComplexComparisonPartII §C1.9",
       "roadmap:JetSchemesAndArcSpaces §7.4",
+      "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.5",
       "gap:proper-direct-image-coherence",
       "gap:analytic-germ-resolution"
      ],
@@ -1633,7 +1661,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.geometricGenus.check4",
        "kind": "compatibility",
-       "statement": "For an algebraic normal surface singularity, rationality in the sense of JetSchemesAndArcSpaces §7.4 (R^i g_* 𝒪 = 0 for i > 0) is p_g = 0: the R^i vanish for i ≥ 2 because the fibres have dimension at most one, and R¹ analytifies to the sheaf above (ComplexComparisonPartII §C0.5)."
+       "statement": "For an algebraic normal surface singularity, rationality in the sense of JetSchemesAndArcSpaces §7.4 (R^i g_* 𝒪 = 0 for i > 0) is p_g = 0: the R^i vanish for i ≥ 2 because the fibres have dimension at most one, and R¹ analytifies to the sheaf above (the exchange map of ComplexComparisonPartII §C0.5, an isomorphism for proper maps by ComplexComparisonPartII §C1.9)."
       }
      ]
     }
@@ -1666,20 +1694,20 @@
    "sections": [
     "§C-1.1",
     "§C-1.3",
-    "§C-1.5",
     "§C0.1",
     "§C0.5",
+    "§C1.9",
     "Layer C-1 (added section)",
-    "Layer C0 (added section)"
+    "Layer C0 (two added sections)"
    ],
-   "what": "complex spaces, analytification, curve selection, coherent modules, the exchange map; and holomorphic vector fields and submersions of complex spaces and the coherence of proper direct images, which this roadmap adds"
+   "what": "complex spaces, analytification, coherent modules, the exchange map and its invertibility for proper morphisms; and holomorphic vector fields and submersions of complex spaces, the coherence of proper direct images and the resolution of complex analytic germs, which this roadmap adds"
   },
   {
    "roadmap": "ResolutionOfSingularitiesCharacteristicZero",
    "sections": [
-    "Layer 7 (added section)"
+    "§7.5"
    ],
-   "what": "the resolution of complex analytic germs, which this roadmap adds"
+   "what": "strong resolution of quasi-excellent schemes, the algebraic input of the resolution of complex analytic germs that this roadmap adds to ComplexComparisonPartII"
   },
   {
    "roadmap": "WrappedFukayaCategoriesDictionary",
@@ -1693,22 +1721,17 @@
    "sections": [
     "§0.3"
    ],
-   "what": "the Milnor fibre of a holomorphic function"
+   "what": "the Milnor fibre of a holomorphic function; local constancy of a holomorphic function on its reduced critical locus"
   },
   {
    "roadmap": "SpringerResolutionAndCharacteristicCycles",
    "sections": [
     "§8.1",
-    "§9.4"
+    "§8.5",
+    "§9.4",
+    "§9.7"
    ],
-   "what": "algebraic differential operators and holonomic D-modules, for comparisons"
-  },
-  {
-   "roadmap": "MixedHodgeModulesAndIrregularHodgeTheory",
-   "sections": [
-    "§4.2"
-   ],
-   "what": "the Kashiwara–Malgrange filtration, for a comparison"
+   "what": "algebraic differential operators, characteristic varieties, holonomic and regular holonomic D-modules, for comparisons and a Check"
   },
   {
    "roadmap": "SchemeAndStackFoundations",
@@ -1806,10 +1829,10 @@
    "neededBy": [
     "4.6"
    ],
-   "detail": "Every reduced complex analytic germ (V, x) has a representative with a resolution: a proper holomorphic map from a complex manifold, biholomorphic over the regular locus and bijective on irreducible components, obtained by blow-ups in smooth centres (Hironaka; PP16 Theorem 2.40 and the paragraph after it). ResolutionOfSingularitiesCharacteristicZero Layer 7 resolves quasi-excellent schemes and gives field and affinoid specializations (§7.8), but not complex analytic germs; the route applies §7.5 to the excellent local ring of the germ and realizes the blow-ups on a representative. §4.6 needs it so that the geometric genus is defined for every normal surface singularity.",
+   "detail": "Every reduced complex analytic germ (V, x) has a representative V with a resolution π : Ṽ → V, that is a proper holomorphic map from a complex manifold that is biholomorphic over the regular locus of V and bijective on irreducible components, obtained by finitely many blow-ups in smooth centres lying over the singular locus (Hironaka; PP16 Theorem 2.40 and the paragraph after it). The unit states this notion of resolution in its own text. Its route needs analytic blow-ups and the excellence of the analytic local ring ℂ{z}/I, which ResolutionOfSingularitiesCharacteristicZero cannot take from ComplexComparisonPartII (a later roadmap that consumes it), so the unit belongs in ComplexComparisonPartII Layer C0, with ResolutionOfSingularitiesCharacteristicZero §7.5 as its supplier: apply §7.5 to the spectrum of 𝒪_{V,x}, extend the ideals of the centres to coherent ideals on a small representative (ComplexComparisonPartII §C0.2) and realize the blow-ups there as analytic blow-ups. ComplexComparisonPartII has complex spaces (§C-1.1), completed stalks (§C-1.2) and coherent ideals (§C0.2) but no resolution of analytic germs. §4.6 needs it so that the geometric genus is defined for every normal surface singularity.",
    "needs": "The existence of a resolution of a representative of every reduced complex analytic germ.",
-   "supplier": "ResolutionOfSingularitiesCharacteristicZero",
-   "section": "Layer 7: quasi-excellent schemes and regular functoriality (a new section at its end, next to §7.8)"
+   "supplier": "ComplexComparisonPartII",
+   "section": "Layer C0: Coherent analytic modules and coherent analytification (a new section at its end)"
   }
  ]
 }
