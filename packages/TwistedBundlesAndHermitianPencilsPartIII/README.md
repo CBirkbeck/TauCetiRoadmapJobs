@@ -60,8 +60,13 @@ geometric deformation statement.
 ## Conventions
 
 **(i) Schemes, coefficients and pairs.** All schemes lie in one universe, as in
-TwistedBundlesAndHermitianPencils Conventions (i); k is a field. Cohomology is étale cohomology,
-Mathlib's `CategoryTheory.Sheaf.H` on the small étale site `AlgebraicGeometry.Scheme.smallEtaleTopology`.
+TwistedBundlesAndHermitianPencils Conventions (i); k is a field. The formal library states the
+statements of §§17–25 for fields and schemes in universe 0 (OAI26lib, SurfaceTate/Transport.lean,
+SurfaceDeformation/Bridge.lean and SurfaceDeformation/Dilation.lean): that case of each statement
+is a target of this roadmap beside the general one, and follows from it by specialisation; the
+status "proved in the collection's Lean development" (Conventions (v)) is that of this case.
+Cohomology is étale cohomology, Mathlib's `CategoryTheory.Sheaf.H` on the small étale site
+`AlgebraicGeometry.Scheme.smallEtaleTopology`.
 Coefficients are ℤ/n with n ≥ 1; n is invertible in k only where a statement says so. Pairs (X, Z),
 the relative groups H^i(X, Z; ℤ/n) := H^i(X, j_!j^*ℤ/n) for the open complement j of Z, the map
 π : H^i(X, Z; ℤ/n) → H^i(X; ℤ/n), maps of pairs and their long exact sequence are those of
@@ -128,8 +133,9 @@ finite lisse sheaves as π₁-sets (EtaleCohomologyFoundations §F.0.2); topolog
 (EtaleCohomologyFoundations §F.0.4); compact-support vanishing on smooth affine schemes and weak
 Lefschetz (EtaleDualityAndPerverseSheaves §4.1); proper excision (EtaleCohomologyFoundations
 §F.2.8); homotopy invariance (LefschetzPencilsAndVanishingCycles §2.5); resolution of curves
-(SchemeAndStackFoundations §4.13, the case in dimension at most one of the resolution statement (R₀)
-that the formal library takes as a class, DivisorClassesOnSurfacesOverFiniteFields §5(b); Scope and
+(SchemeAndStackFoundations §4.13, with the finiteness of normalisations in finite extensions of
+SchemeAndStackFoundations §0.20; the case in dimension at most one of the resolution statement (R₀)
+that the formal library takes as a class, DivisorClassesOnSurfacesOverFiniteFields §10.6; Scope and
 ownership below); the Leray spectral sequence (SchemeAndStackFoundations §2.2); the henselisation of
 a pair (SchemeAndStackFoundations §§0.12–0.14); excision along étale maps (PurityForFlatCohomology
 §0.2); degrees on curves (AlgebraicModuliForArithmeticGeometryPartII §0.1); dilatations
@@ -140,13 +146,13 @@ base (AdicEtaleGeometry §§A1.0.4 and A1.17); total spaces of line bundles (Tau
 **(v) Sources.** OAI26lib is cited by file, relative to the folder
 lean/OAI/AlgebraicGeometry/FunctionFieldBSD of its repository, and by declaration; library
 identifiers appear only in Locator lines. OAI26TCD is cited by printed number and page. Status lines
-carry the filed status words: "definition"; "T1", the route written is complete from Mathlib, Tau
+carry these status words: "definition"; "T1", the route written is complete from Mathlib, Tau
 Ceti and the cited sections; "T2", the statement is exact and the route names the formal library's
 steps in order, the detailed proof being the formal library's at the files named; "applied", the
 statement is a cited section applied to the data; and "proved in the collection's Lean
-development", the formal library has a declaration with a closed proof at the locator (nothing was
-built for this roadmap). An "added general form" is a section beyond the specification of this
-roadmap (Conventions (vi)).
+development", the formal library has a declaration with a closed proof at the locator, for fields
+and schemes in universe 0 (Conventions (i)); nothing in this roadmap rebuilds that proof. An "added
+general form" is a section stating a specified form at a greater generality (Conventions (vi)).
 
 **(vi) Section ids.** A citation §n(x), where x is the j-th letter of the alphabet, means the
 section §n.j, as in TwistedBundlesAndHermitianPencils; §n with 17 ≤ n ≤ 25 means the sections n.j
@@ -292,8 +298,9 @@ vanishes on curves. Prove: for every closed subscheme Y ⊂ P of dimension at mo
 Route. Noetherian induction on the closed set |Y|; by topological invariance
 (EtaleCohomologyFoundations §F.0.4) Y may be taken reduced. For Y ≠ ∅ take an irreducible component
 Y₀ with its reduced structure and a nonempty open S₀ ⊂ Y meeting no other component, so S₀ ⊂ Y₀.
-Resolution of curves (SchemeAndStackFoundations §4.13) gives the normalisation g : C → Y₀, finite and
-regular, hence smooth over the perfect k, and an isomorphism over a dense open V₀ ⊂ Y₀; C is
+Resolution of curves gives the normalisation g : C → Y₀, finite, as Y₀ is of finite type over k
+(SchemeAndStackFoundations §0.20), and regular (SchemeAndStackFoundations §4.13), hence smooth over
+the perfect k, and an isomorphism over a dense open V₀ ⊂ Y₀; C is
 projective, being finite over the projective Y₀; if dim Y₀ = 0, C = Y₀ is a point. Apply 17.4 to
 C → Y₀ ⊂ Y with U = S₀ ∩ V₀, an open of Y over which C → Y is an isomorphism, so a universal
 homeomorphism. If dim C = 1, C is a curve over k and c|_C = 0 as c vanishes on curves; if dim C = 0,
@@ -313,7 +320,7 @@ Locator: OAI26lib, SurfaceTate/TransportDescent.lean (remove, vanish). Status: T
 sections. The formal library proves the case of positive characteristic, with resolution as a class
 (Scope and ownership below); the statement here, for every algebraically closed k, goes beyond it,
 and its route uses resolution only for curves.
-*Needs:* §17.4; SchemeAndStackFoundations §4.13; EtaleCohomologyFoundations §F.0.4;
+*Needs:* §17.4; SchemeAndStackFoundations §§0.20 and 4.13; EtaleCohomologyFoundations §F.0.4;
 TwistedBundlesAndHermitianPencils §4.4.
 
 ### 17.6 Sheaves on a curve that are constant off a point
@@ -440,7 +447,11 @@ point s̄ of S is H^i(X_s̄, Z_s̄; ℤ/n).
 - (3) *The cover.* R²|_U is a finite locally constant sheaf on the connected U, so it corresponds to a
   finite continuous π₁(U)-set (EtaleCohomologyFoundations §F.0.2); the kernel of the action is open,
   and R² becomes constant on the corresponding connected finite étale cover U′ → U. Let B be the
-  normalisation of S in U′ (SchemeAndStackFoundations §4.13): a regular, hence smooth, projective
+  normalisation of S in U′, that is in the function field of U′, a finite separable extension of
+  that of S. It is finite over S, the coordinate rings of the affine opens of S being normal
+  Noetherian domains of finite type over k, whose integral closures in finite separable extensions
+  of their fraction fields are finite (SchemeAndStackFoundations §0.20); being normal of dimension 1,
+  B is regular (SchemeAndStackFoundations §4.13). So B is a regular, hence smooth, projective
   connected curve over k with f : B → S finite, surjective, flat (17.1(b)) and étale over U, where
   f⁻¹(U) = U′. Choose a k-point m of B over φ and put W = f⁻¹(U) ∪ {m}, open as its complement is a
   finite set of closed points. Then (B, f, W, m) is a cover of (S, U) marked over φ.
@@ -458,8 +469,8 @@ point s̄ of S is H^i(X_s̄, Z_s̄; ℤ/n).
   to c.
 
 Classes used: finiteness, compact-support vanishing, proper base change, smooth specialisation, the
-monodromy of finite lisse sheaves, resolution of curves in dimension 1, Leray, and (EB) for the
-relative cochains of a pair.
+monodromy of finite lisse sheaves, resolution of curves in dimension 1 with finite normalisation in
+a finite separable extension, Leray, and (EB) for the relative cochains of a pair.
 
 **Checks.**
 
@@ -479,7 +490,7 @@ Deep/ProjectiveLine/SmoothSpec.lean of the same repository. Status: added genera
 (vi)); the route is the formal library's route for 19.1, read at level n.
 *Needs:* §§17.1, 17.2, 17.3 and 17.6; TwistedBundlesAndHermitianPencils §4.3;
 EtaleCohomologyFoundations §§0.7, F.0.2, F.2.1, F.2.3 and F.3; EtaleDualityAndPerverseSheaves §4.1;
-SchemeAndStackFoundations §§2.2, 2.11 and 4.13; RankGapsOnThickCrosses Conventions (iii).
+SchemeAndStackFoundations §§0.20, 2.2, 2.11 and 4.13; RankGapsOnThickCrosses Conventions (iii).
 
 ### Examples
 
@@ -492,12 +503,12 @@ SchemeAndStackFoundations §§2.2, 2.11 and 4.13; RankGapsOnThickCrosses Convent
 
 17.1 uses Mathlib's morphism properties. 17.2 uses §17.1 and TwistedBundlesAndHermitianPencils
 §4.3. 17.3 uses Mathlib. 17.4 uses EtaleCohomologyFoundations §§F.2.8 and F.3. 17.5 uses §17.4,
-SchemeAndStackFoundations §4.13, EtaleCohomologyFoundations §F.0.4 and
+SchemeAndStackFoundations §§0.20 and 4.13, EtaleCohomologyFoundations §F.0.4 and
 TwistedBundlesAndHermitianPencils §4.4. 17.6 uses Mathlib's étale site. 18.2 uses §§17.4 and 17.5,
 TwistedBundlesAndHermitianPencils §§4.3 and 4.4 and EtaleCohomologyFoundations §F.2.8; 18.1 uses
 §18.2. 19.2 uses §§17.1, 17.2, 17.3 and 17.6, TwistedBundlesAndHermitianPencils §4.3,
 EtaleCohomologyFoundations §§0.7, F.0.2, F.2.1, F.2.3 and F.3, EtaleDualityAndPerverseSheaves §4.1,
-SchemeAndStackFoundations §§2.2, 2.11 and 4.13 and RankGapsOnThickCrosses Conventions (iii); 19.1
+SchemeAndStackFoundations §§0.20, 2.2, 2.11 and 4.13 and RankGapsOnThickCrosses Conventions (iii); 19.1
 uses §19.2.
 
 ## Layer 2: dilated families, dilatations and echoes
@@ -997,10 +1008,13 @@ smooth, their relative dimensions are 2 and 1.
 
 **Checks.**
 
-- Fairness is not automatic. For the double planes z² = xy − b·w² over the b-line (char k ≠ 2),
-  with z a section of O(1), the fibre over b ≠ 0 is smooth, being a double cover branched along a
-  smooth conic. The fibre over b = 0 is singular at z = x = y = 0, so the family is fair over no
-  open containing b = 0, and (c) needs the smoothness of the fibre.
+- Fairness is not automatic. Take the flat family of double planes z² = xy − b·w² over the b-line
+  (char k ≠ 2), with z a section of O(1): a family of covers of the projective plane, not a family
+  of sheets in the sense of TwistedBundlesAndHermitianPencilsPartII §3.1(c), since over the corner
+  x = y = 0 the roots ±√(−b) are not functions of b. The fibre over b ≠ 0 is smooth, being a double
+  cover branched along a smooth conic. The fibre over b = 0 is singular at z = x = y = 0, so the
+  smoothness that fairness asks of s fails on every open containing b = 0, and (c) needs the
+  smoothness of the fibre.
 - A dock needs o in the good locus of the ink: at a place where the ink vanishes, painting is
   undefined (20.5), and TwistedBundlesAndHermitianPencilsPartII §3.1(d) excludes such places from
   attachment.
@@ -1321,10 +1335,9 @@ This roadmap owns the following:
 - docks, fairness, routes and the travel statement (23.1–23.4);
 - deformation data, their sufficiency, and the geometric deformation statement (24.1–25.1).
 
-These are the source collection's own notions, specific to its route through families of sheets. No
-roadmap on the content repository's main branch and none of its open roadmap pull requests states a
-marked cover with extension of relative classes, a dilated family with evaluations at jets, a hull,
-an echo along bad fibres, a dock, a route or deformation data.
+These are the source collection's own notions, specific to its route through families of sheets, and
+this roadmap is the owner of marked covers with extension of relative classes, dilated families with
+evaluations at jets, hulls, echoes along bad fibres, docks, routes and deformation data.
 
 The roadmap leaves to its suppliers what is not special to this route:
 
@@ -1353,19 +1366,22 @@ excision for every proper morphism that is a universal homeomorphism over the co
 set, and every bounded-below torsion complex; dilatations over an arbitrary base scheme; and
 approximation for every finitely presented algebra smooth away from p, over every henselian pair
 (V, pV). The isomorphism case of proper excision, for finitely presented abstract blow-up squares of
-quasi-compact quasi-separated schemes, is also reached through h-descent (ArcTopologyAndDescent
-§§1.3–1.4); EtaleCohomologyFoundations §F.2.8 differs in allowing universal homeomorphisms off the
-closed set and no finite-presentation hypothesis, and in being proved directly from proper base
-change on stalks. The identity O[u]/(δu − x) = O[x/δ] for a regular pair, used in 21.2, is also
+quasi-compact quasi-separated schemes, is also reached through h-descent: torsion étale cohomology
+satisfies arc-descent, hence h-descent (PrismaticCohomology §2.0), and the criterion of
+ArcTopologyAndDescent §§1.3–1.4 turns h-descent into excision for such squares;
+EtaleCohomologyFoundations §F.2.8 differs in allowing universal homeomorphisms off the closed set and
+no finite-presentation hypothesis, and in being proved directly from proper base change on stalks.
+The identity O[u]/(δu − x) = O[x/δ] for a regular pair, used in 21.2, is also
 PerfectoidQuotientsPartII §Q7.5.
 
 Two general facts are cited at their homes rather than restated. Total spaces of line bundles are
 Tau Ceti's. Resolution enters only through curves. The source collection's formal library takes
 resolution of singularities as a class, the resolution statement (R₀) of
-DivisorClassesOnSurfacesOverFiniteFields §5(b), and applies it, on the routes stated here, only to
+DivisorClassesOnSurfacesOverFiniteFields §10.6, and applies it, on the routes stated here, only to
 schemes of dimension at most one. There (R₀) is the theorem that an integral curve over a perfect
 field has a finite, regular, hence smooth, normalisation that is an isomorphism over a dense open,
-which is SchemeAndStackFoundations §4.13, the section that 17.5 and 19.2 cite. (R₀) itself, in every
+which is SchemeAndStackFoundations §4.13 with the finiteness of SchemeAndStackFoundations §0.20, the
+sections that 17.5 and 19.2 cite. (R₀) itself, in every
 dimension, is not used. DivisorClassesOnSurfacesOverFiniteFields, which deduces its arithmetic
 headlines from the Tate conjecture that this series serves, is therefore named as the home of the
 class (R₀) and is not cited as a supplier: the case this roadmap needs is stated by an earlier
@@ -1417,19 +1433,23 @@ different means. Its sections 8–10 compare with this roadmap as follows.
   identify jets of paths with infinitesimal neighbourhoods of fibres (20.3, 23.4).
 
 **Relation to DivisorClassesOnSurfacesOverFiniteFields.** That roadmap states, in the manuscript's
-form, the joint statement producing Brauer classes and twisted bundles from a non-algebraic class,
-and gives the geometric deformation statement as its formal locator. It also counts that statement
-among the seven inputs of the formal exclusion term, the compression statement being among the four
-others. This roadmap states the geometric deformation statement exactly, in the formal library's
-form, with its route (25.1). Together with the compression statement of the fourth part and the
+form, the joint statement J7 producing Brauer classes and twisted bundles from a Frobenius-fixed
+class outside the span of divisors, as a named input with the manuscript's locators
+(DivisorClassesOnSurfacesOverFiniteFields §8.4). In the formal library the geometric deformation
+statement is one of the seven class hypotheses from which the exclusion statement is derived, the
+compression statement being another (OAI26lib, BoundedGerbeExponent/UniformBound.lean, instance
+exclusion, supplied in Assembly/TateSurface.lean; TwistedBundlesAndHermitianPencils §4.5, Checks).
+This roadmap states the geometric deformation statement exactly, in the formal library's form, with
+its route (25.1). Together with the compression statement of the fourth part and the
 bound clause of the exclusion statement of TwistedBundlesAndHermitianPencils §4.5, it makes up the
 formal counterpart of that joint statement. The counterpart is not the joint statement as written
 there: it has no failure hypothesis, no Frobenius-fixed class, no cross and no clause on orders.
 
-**Provenance.** The filed statements and statuses come from the source collection's formal library,
-a machine-written development that has not been refereed. It was read as text, and nothing was built
-for this roadmap. Statuses are carried as filed. The added general forms 18.2, 19.2 and 23.4 have
-routes written here, and the formal library proves their specified forms 18.1, 19.1 and 23.3.
+**Provenance.** The statements and statuses of §§17–25 come from the source collection's formal
+library, a machine-written development that has not been refereed. It is read as text, and nothing
+in this roadmap rebuilds its proofs. The statuses are those of Conventions (v). The added general
+forms 18.2, 19.2 and 23.4 have routes written here, and the formal library proves their specified
+forms 18.1, 19.1 and 23.3 for fields and schemes in universe 0.
 
 ## Exact supplier contracts
 
@@ -1522,6 +1542,9 @@ routes written here, and the formal library proves their specified forms 18.1, 1
 - §2.11: exactness of pushforward along finite morphisms, with no higher direct images, and base
   change of pushforward along integral morphisms on small étale sites, the facts of (EB) used for
   the relative cochains of a pair, for 19.2 and 22.2.
+- §0.20: Japanese and Nagata rings, with the finiteness of the integral closure of a Noetherian
+  normal domain in a finite separable extension of its fraction field and of the normalisation of a
+  scheme of finite type over a field, for 17.5 and 19.2.
 - §4.13: regular schemes and resolution of curves (normalisation), for 17.5 and 19.2; in dimension at
   most one it is the resolution statement (R₀) that the formal library takes as a class (Scope and
   ownership above).
@@ -1552,7 +1575,7 @@ routes written here, and the formal library proves their specified forms 18.1, 1
 
 ### From TauCetiRoadmap.LefschetzPencilsAndVanishingCycles
 
-- §2.5: homotopy invariance, for 22.1 and 22.4.
+- §2.5: homotopy invariance, for 22.4 and for a Check of 22.1.
 
 ### From TauCetiRoadmap.PurityForFlatCohomology
 
@@ -1566,8 +1589,9 @@ routes written here, and the formal library proves their specified forms 18.1, 1
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometryPartII
 
 - §0.1: the degree χ(L) − χ(O) of a line bundle on a curve, additive in L, multiplied by the degree
-  under a finite pullback, and nonnegative for a bundle with a nonzero section, for Conventions (ii),
-  20.2, 21.3, 23.4 and 25.1.
+  under a finite pullback, and nonnegative for a bundle with a nonzero section on a regular integral
+  proper curve (by its divisor formula, the divisor of a nonzero regular section being effective),
+  for Conventions (ii), 20.2, 21.3, 23.4 and 25.1.
 
 ### From TauCetiRoadmap.PerfectoidQuotientsPartII
 

@@ -54,7 +54,12 @@ Compare the Néron blowups of Mayeux–Richarz–Romagny: Definition 2.1 (p. 3),
 Proposition 2.6 (p. 5; the universal property on test schemes on which `δ` is regular, where `u` is
 determined by `a` and `c`), Proposition 2.9 (p. 6; the exceptional divisor) and Proposition 2.16
 (p. 11; flatness, under a noetherian or finite-presentation hypothesis that the route above does
-not use). *Needs:* Mathlib `AlgebraicGeometry.Flat`, `AlgebraicGeometry.IsAffineHom`; Tau Ceti
+not use). Tau Ceti's `TauCeti.AlgebraicGeometry.existsUnique_comp_affineBlowup_eq_iff` is the
+affine form of the comparison with Proposition 2.6: for an ideal `I` of a ring `R` containing an
+element `e`, a morphism `W → Spec R` along which `V(e)` pulls back to an effective Cartier divisor
+has exactly one lift to the chart `Spec R[I/e]` if and only if `I` and `(e)` pull back to the same
+ideal of `W`.
+*Needs:* Mathlib `AlgebraicGeometry.Flat`, `AlgebraicGeometry.IsAffineHom`; Tau Ceti
 `TauCeti.AlgebraicGeometry.InvertibleSheaf`, `TauCeti.AlgebraicGeometry.totalSpace`,
 `TauCeti.AlgebraicGeometry.totalSpaceHomEquiv`, `Ideal.affineBlowup`,
 `Ideal.adjoinRootEquivAffineBlowup`, `Ideal.affineBlowupQuotEquivPolynomial`,
