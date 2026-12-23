@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartXII~1",
+  "head": "579253bd839602a6e38c7655d0471eb6c8125fc3",
+  "pr": 8367,
+  "folder": "PressureLawsAndTaggedPacketsPartXII",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Scope: in scope by maintainers' decision 1 (OAI26lib carries the headlines). Sample of 15 sections (0.5, 0.6, 0.10, 0.12, 0.13, 1.1, 1.2, 2.6, 2.7, 2.8, 2.10, 3.11, 3.12, 4.15, 4.16) checked against OAI26lib at commit 25d68c0 (27 files) and OAI26RHE (15 printed locators); four headline theorems compared with Studio.coarse, Studio.cut, Propagate and LP.Solution; every Check in them recomputed. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with only sorry warnings; Lean probes: non-vacuity of Seed/Hard/Soft/Reach on a constant region, a negative control, and a failed one-tactic probe. 31 supplier citations resolved at the heads of PressureLawsAndTaggedPackets and RankAndOrderOfVanishing. Finding R01 (P2): Layer 0 and the Suggested.lean programme are also stated and claimed by the open PressureLawsAndTaggedPacketsPartXI pull request (#8338).",
+  "text": "3540d4f05c9623ed",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Layer 0 and the programme of `Suggested.lean` have two owners: this roadmap and the open PressureLawsAndTaggedPacketsPartXI pull request both state them, and each claims them.",
+    "where": "PressureLawsAndTaggedPacketsPartXI's pull request: cite Layer 0 and drop its restatement",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartXII~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "This is the second item of the review's notes for the human reviewers, which carries no number.",
+    "where": "PressureLawsAndTaggedPackets's consumers and scope: name Part XII, not Part III",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartXII~1"
+   }
+  ]
+ }
+}
