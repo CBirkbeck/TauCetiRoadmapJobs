@@ -256085,10 +256085,26 @@
    "reported": "2026-12-23",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43685#issuecomment-7995248337"
+  },
+  {
+   "kind": "gap",
+   "source": "OAI26lib",
+   "locator": "`Sharp/LP.lean`, the comment headed \"Intended proof of Solution\", part \"Coarse\"",
+   "says": "the middle hard step is taken at twenty times the logarithm of `t`",
+   "should": "the fourth root of `t`, as `Sharp/LP/Coarse.lean` proves it",
+   "affects": "nothing",
+   "note": "Source independence: 19 passages compared with 2 sources, none shared beyond lists of hypotheses (longest run 8 words, in the restatement of Lemma 3.130 in 2.10); largest share OAI26lib, cited in 29 of the 30 sections against 2 for OAI26RHE; contents compared with the file list of OAI26lib's `Sharp/Protocols` and with OAI26RHE 3.6.9–3.6.17: independent (each section gathers one to nine files in the order the Needs lines force; the manuscript's induction on the order and its oscillators have no section). Research link: the headline targets are the last stage of the packet estimates (Theorem 3.24, Lemma 3.130) of OpenAI's machine-written preprint of 2026 on the Riemann hypothesis for elliptic curves over `ℚ`, in the form its formal library proves; this rests on the README (Summary, 4.16) and on OAI26RHE and OAI26lib as I read them. No refereed publication states them. Scope: in scope by a maintainers' decision — decision 1 (\"Roadmaps whose headline targets and central notions are carried by one of two formal Lean developments\"): it meets published mathematics, personal mathematics and importance and fit for OAI26lib (github.com/openai/math, unrefereed), where I read the programme, the coarse step, the cut and the propagation theorem at commit 25d68c0; the field, analytic number theory, passes on its own",
+   "roadmap": "PressureLawsAndTaggedPacketsPartXII",
+   "job": "RT-PressureLawsAndTaggedPacketsPartXII~1b",
+   "board_pr": 43939,
+   "head": "2308123",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43939#issuecomment-7996545298"
   }
  ],
- "scanned_to": "2026-12-23T13:56:16Z",
- "updated": "2026-12-23T14:00:28Z",
+ "scanned_to": "2026-12-23T14:36:19Z",
+ "updated": "2026-12-23T14:38:05Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
