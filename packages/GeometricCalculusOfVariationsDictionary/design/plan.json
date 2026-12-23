@@ -1,0 +1,1748 @@
+{
+ "roadmap": "GeometricCalculusOfVariationsDictionary",
+ "title": "Geometric calculus of variations, a dictionary",
+ "parent": null,
+ "summary": "Definitions, with computed checks, for Almgren's multiple-valued functions (Q-points, special Q-points, Q-valued maps, graphs and graph currents, Sobolev maps, Dir-minimizers, frequency), Almgren-Pitts min-max (F-metric, nonconcentration, boundary double cover, sweepouts, volume spectrum, widths, almost minimizing varifolds, min-max hypersurfaces, Allen-Cahn energy varifolds), integral functionals with (p,q)-growth (local minimizers, relaxation, Lavrentiev gap, inner variations) and the Moebius energy.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Q-points and Q-valued maps",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "QPoints",
+     "statement": "For Q >= 1, n >= 1, A_Q(R^n) is the set of sums T = sum_i [[P_i]] of Q Dirac masses (R^n)^Q modulo permutations, with G(T,S) = min_sigma (sum_i |P_i - S_sigma(i)|^2)^(1/2), |T| = G(T, Q[[0]]), barycentre eta(T), translates, support and images F(T) under maps F.",
+     "hypotheses": [
+      "Q >= 1",
+      "n >= 1"
+     ],
+     "locator": {
+      "source": "DeLellisSpadaro2011",
+      "where": "Definitions 0.1-0.2"
+     },
+     "prerequisites": [
+      "mathlib:Sym",
+      "mathlib:Equiv.Perm",
+      "mathlib:EuclideanSpace",
+      "mathlib:LipschitzWith"
+     ],
+     "api": [
+      {
+       "name": "metric",
+       "role": "structure",
+       "statement": "G is a complete separable metric; the quotient map is 1-Lipschitz"
+      },
+      {
+       "name": "splitting",
+       "role": "theorem",
+       "statement": "G(T,S)^2 = G(T - eta T, S - eta S)^2 + Q|eta T - eta S|^2 (DLHMS22 (2.2))"
+      },
+      {
+       "name": "orderedEmbedding",
+       "role": "theorem",
+       "statement": "for n = 1 ordering is an isometric embedding of A_Q(R) into R^Q (MW §1.4)"
+      },
+      {
+       "name": "mapLipschitz",
+       "role": "theorem",
+       "statement": "Lipschitz F induces a Lipschitz map of Q-points with the same constant"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Q equals one",
+       "kind": "degenerate",
+       "statement": "A_1(R^n) = R^n, |T|^2 = sum |P_i|^2"
+      },
+      {
+       "name": "monotone matching",
+       "kind": "computation",
+       "statement": "G([[a]]+[[b]],[[c]]+[[d]])^2 = (a-c)^2+(b-d)^2 for a<=b, c<=d"
+      },
+      {
+       "name": "unordered",
+       "kind": "characterisation",
+       "statement": "[[0]]+[[1]] = [[1]]+[[0]] at distance 0, ordered representatives sqrt 2 apart"
+      },
+      {
+       "name": "splitting example",
+       "kind": "computation",
+       "statement": "T=[[0]]+[[2]], S=2[[1]]: G^2 = 2 both ways"
+      },
+      {
+       "name": "Hausdorff non-example",
+       "kind": "non-example",
+       "statement": "2[[0]]+[[1]] and [[0]]+2[[1]] share support, G = 1"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "SpecialQPoints",
+     "statement": "The special Q-points: (A_Q x {1,-1}) modulo (Q[[P]],1) ~ (Q[[P]],-1), with G_s = G on one sign and G_s^2 = |T - eta T|^2 + |S - eta S|^2 + Q|eta T - eta S|^2 across signs; quotient metric.",
+     "hypotheses": [
+      "Q >= 1",
+      "n >= 1"
+     ],
+     "locator": {
+      "source": "DeLellisHirschMarcheseStuvard2022",
+      "where": "Definition 2.2, (2.3)-(2.6), Remark 2.3, Definition 2.4, Proposition 2.6"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "isometricSheets",
+       "role": "theorem",
+       "statement": "T -> (T, eps) is an isometry"
+      },
+      {
+       "name": "iota",
+       "role": "theorem",
+       "statement": "iota is an isometry onto the product (DLHMS22 Proposition 2.6)"
+      },
+      {
+       "name": "parts",
+       "role": "theorem",
+       "statement": "barycentre Q^(-1/2)-Lipschitz, positive and negative parts 1-Lipschitz"
+      }
+     ],
+     "tests": [
+      {
+       "name": "opposite signs",
+       "kind": "computation",
+       "statement": "S = [[a]]+[[-a]]: G_s((S,1),(S,-1)) = 2a"
+      },
+      {
+       "name": "collapsed points",
+       "kind": "compatibility",
+       "statement": "G_s((Q[[P]],1),(S,-1)) = G(Q[[P]],S)"
+      },
+      {
+       "name": "sign-forgetting gluing",
+       "kind": "non-example",
+       "statement": "using G across signs collapses (S,1) and (S,-1)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "QValuedMap",
+     "statement": "Q-valued maps f : Omega -> A_Q(R^n) (or special) are measurable, continuous, Lipschitz or Holder for G; selections f = sum [[f_i]]; ordered selection for n = 1; multivalued graph set independent of the selection.",
+     "hypotheses": [
+      "Omega measurable"
+     ],
+     "locator": {
+      "source": "DeLellisSpadaro2011",
+      "where": "Introduction (Q-valued functions), Proposition 0.4, Proposition 1.6, Theorem 1.7"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "mathlib:LipschitzWith",
+      "mathlib:HolderWith",
+      "mathlib:Measurable",
+      "mathlib:LipschitzOnWith.extend_real"
+     ],
+     "api": [
+      {
+       "name": "measurableSelection",
+       "role": "theorem",
+       "statement": "measurable f has a measurable selection a.e. (DS11 Proposition 0.4)"
+      },
+      {
+       "name": "orderedSheets",
+       "role": "theorem",
+       "statement": "for n = 1 ordered sheets are 1-Lipschitz functions of the value"
+      },
+      {
+       "name": "splitting",
+       "role": "theorem",
+       "statement": "Lipschitz splitting when two values are far apart (DS11 Proposition 1.6)"
+      },
+      {
+       "name": "decomposition",
+       "role": "theorem",
+       "statement": "countable partition into pieces with Lipschitz sheets (DS15 Lemma 1.1 (a)-(b))"
+      },
+      {
+       "name": "lipschitzExtension",
+       "role": "theorem",
+       "statement": "Lipschitz extension with constant C(m,Q) Lip f (DS11 Theorem 1.7)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sum of Lipschitz sheets",
+       "kind": "computation",
+       "statement": "Lip(sum [[f_i]]) <= (sum Lip(f_i)^2)^(1/2)"
+      },
+      {
+       "name": "square root",
+       "kind": "non-example",
+       "statement": "z -> [[sqrt z]]+[[-sqrt z]] has no continuous decomposition near 0"
+      },
+      {
+       "name": "ordered sheets",
+       "kind": "computation",
+       "statement": "Lip(f_i) <= Lip(f) for n = 1; for [[x]]+[[-x]] they are -|x|, |x|"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "twoValuedSection_comparison",
+     "statement": "For the trivial bundle Omega x R^n, [a] -> [[a]] + [[-a]] maps R^n/+-1 injectively onto the 2-points of barycentre 0 and multiplies the fibre distance min(|a-b|,|a+b|) of HarmonicMapsDictionary §7.1 by sqrt 2.",
+     "hypotheses": [
+      "E = Omega x R^n trivial"
+     ],
+     "locator": {
+      "source": "DeLellisHirschMarcheseSpolaorStuvard2026",
+      "where": "Section 3 (special Q-points); HarmonicMapsDictionary §7.1"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HarmonicMapsDictionary §7.1",
+      "mathlib:IsCoveringMap"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sqrt 2",
+       "kind": "computation",
+       "statement": "G({v,-v},{w,-w}) = sqrt 2 d(+-v, +-w)"
+      },
+      {
+       "name": "Moebius",
+       "kind": "non-example",
+       "statement": "theta -> +-(cos theta/2, sin theta/2) on S^1 is not +-s for continuous s"
+      },
+      {
+       "name": "single-valued",
+       "kind": "degenerate",
+       "statement": "a section s gives +-s with trivial sign system"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "IsHomogeneous",
+     "statement": "On Omega star-shaped about 0, u is alpha-homogeneous if u(ty) = t^alpha . u(y) for t > 0 and y, ty in Omega, t^alpha acting on every sheet and keeping the sign; about x by translation.",
+     "hypotheses": [
+      "alpha >= 0"
+     ],
+     "locator": {
+      "source": "DeLellisSpadaro2011",
+      "where": "Corollary 3.16 and Remark 3.17"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "polarForm",
+       "role": "theorem",
+       "statement": "on a ball, homogeneous iff u(y) = |y|^alpha u(y/|y|)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "square root",
+       "kind": "computation",
+       "statement": "sum_{w^2=z}[[w]] is 1/2-homogeneous"
+      },
+      {
+       "name": "linear and constant",
+       "kind": "computation",
+       "statement": "sum [[L_i x]] 1-homogeneous; Q[[a]] 0-homogeneous"
+      },
+      {
+       "name": "value at origin",
+       "kind": "degenerate",
+       "statement": "alpha > 0 and 0 in Omega force u(0) = Q[[0]]"
+      },
+      {
+       "name": "rescalings",
+       "kind": "characterisation",
+       "statement": "homogeneous iff equal to rho^(-alpha) u(rho .)"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "QValuedDifferentiableAt",
+     "statement": "u is differentiable at x if there are linear L_j matched with an ordering of the values with G(u(x+h), sum [[u_j(x) + L_j h]]) = o(|h|), first jet sum [[(u_j(x), L_j)]]; C^1, C^{1,alpha} by continuity of the jet; strongly differentiable when moreover L_i = L_j at coinciding values (DS11 Definition 1.9).",
+     "hypotheses": [
+      "Omega open"
+     ],
+     "locator": {
+      "source": "MinterWickramasekera2024",
+      "where": "Section 1.4, Remark (2) after Definition 1.3; DeLellisSpadaro2011 Definition 1.9, Remark 1.10, Definition 2.6"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "mathlib:HasFDerivAt",
+      "mathlib:HolderWith",
+      "mathlib:LipschitzWith.ae_differentiableAt"
+     ],
+     "api": [
+      {
+       "name": "jetUnique",
+       "role": "theorem",
+       "statement": "the first jet is determined by u"
+      },
+      {
+       "name": "strongImplies",
+       "role": "theorem",
+       "statement": "strongly differentiable implies differentiable; equal at distinct values"
+      },
+      {
+       "name": "rademacher",
+       "role": "theorem",
+       "statement": "Lipschitz Q-valued maps are strongly differentiable a.e. (DS11 Theorem 1.13)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Q equals one",
+       "kind": "compatibility",
+       "statement": "both notions are Frechet differentiability"
+      },
+      {
+       "name": "crossing",
+       "kind": "computation",
+       "statement": "[[x]]+[[-x]] differentiable at 0 with differential [[1]]+[[-1]], C^1"
+      },
+      {
+       "name": "same map",
+       "kind": "characterisation",
+       "statement": "[[|x|]]+[[-|x|]] is the same map, differentiable at 0"
+      },
+      {
+       "name": "not strongly",
+       "kind": "non-example",
+       "statement": "[[x]]+[[-x]]: G(u(x),2[[Lx]])^2 = 2x^2(1+L^2)"
+      },
+      {
+       "name": "square root",
+       "kind": "non-example",
+       "statement": "G(u(h),2[[0]]) = sqrt2 |h|^(1/2): not differentiable at 0"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "graphVarifold",
+     "statement": "Graph Gamma_u = {(x,u_j(x))} with multiplicity theta(x,y) = #{j : u_j(x) = y}; when countably m-rectifiable with locally finite H^m (e.g. u Lipschitz) the graph varifold v(Gamma_u, theta) of Varifolds §2.2; factor order a convention.",
+     "hypotheses": [
+      "u : Omega -> A_Q(R^n)"
+     ],
+     "locator": {
+      "source": "MinterWickramasekera2024",
+      "where": "Section 1.4 (graph f and v(g))"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:Varifolds §2.2",
+      "roadmap:Varifolds §2.3",
+      "roadmap:Varifolds §3.1",
+      "roadmap:GeometricMeasureTheory §2.2",
+      "mathlib:MeasureTheory.Measure.euclideanHausdorffMeasure",
+      "tauceti:TauCeti.CountablyRectifiable"
+     ],
+     "api": [
+      {
+       "name": "lipschitzQualifies",
+       "role": "theorem",
+       "statement": "Lipschitz u has a countably rectifiable graph of locally finite measure"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Q equals one",
+       "kind": "compatibility",
+       "statement": "v(Gamma_u,1), Varifolds §2.3 for C^1 u"
+      },
+      {
+       "name": "multiplicity Q",
+       "kind": "computation",
+       "statement": "Q[[f]] has multiplicity Q"
+      },
+      {
+       "name": "crossing",
+       "kind": "computation",
+       "statement": "[[x]]+[[-x]]: two segments, multiplicity 2 at the null crossing"
+      },
+      {
+       "name": "swap",
+       "kind": "compatibility",
+       "statement": "swapping factors is push-forward by an isometry"
+      }
+     ]
+    },
+    {
+     "id": "1.8",
+     "kind": "definition",
+     "name": "graphCurrent",
+     "statement": "For Lipschitz f on open Omega, G_f = sum_k sum_i (x -> (x, f_i^k(x)))_#([[Omega]] restricted to Omega_k), an integer-rectifiable m-current of locally finite mass in Omega x R^n, independent of the decomposition.",
+     "hypotheses": [
+      "f Lipschitz",
+      "Omega open"
+     ],
+     "locator": {
+      "source": "DeLellisSpadaro2015",
+      "where": "Definitions 1.3, 1.6, 1.10; Proposition 1.4; Lemma 1.9; Corollary 1.11; Theorem 2.1"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.6",
+      "target:1.7",
+      "roadmap:GeometricCurrents §G2",
+      "roadmap:GeometricCurrents §G6.1",
+      "roadmap:GeometricMeasureTheory §2.2"
+     ],
+     "api": [
+      {
+       "name": "areaFormula",
+       "role": "theorem",
+       "statement": "M(G_f restricted to U x R^n) = int_U sum_i J f_i"
+      },
+      {
+       "name": "boundary",
+       "role": "theorem",
+       "statement": "boundary zero in Omega x R^n; over a Lipschitz closure it is the graph current of f on the boundary"
+      },
+      {
+       "name": "varifold",
+       "role": "theorem",
+       "statement": "the associated varifold is the graph varifold of 1.7"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Q equals one",
+       "kind": "compatibility",
+       "statement": "G_f = (id,f)_#[[Omega]]"
+      },
+      {
+       "name": "multiple",
+       "kind": "computation",
+       "statement": "f = Q[[g]] gives Q G_g"
+      },
+      {
+       "name": "crossing boundary",
+       "kind": "computation",
+       "statement": "boundary of the graph current over [-1,1] of [[x]]+[[-x]]"
+      },
+      {
+       "name": "crossing mass",
+       "kind": "computation",
+       "statement": "mass 4 sqrt 2"
+      },
+      {
+       "name": "associated varifold",
+       "kind": "compatibility",
+       "statement": "multiplicity one on each diagonal"
+      }
+     ]
+    },
+    {
+     "id": "1.9",
+     "kind": "definition",
+     "name": "IsRegularPoint",
+     "statement": "x is regular for f if near x, f = sum [[f_i]] a.e. with analytic f_i pairwise everywhere distinct or identical; Sing(f) the complement; special maps regular when locally (w, +-1) with w regular.",
+     "hypotheses": [
+      "Omega open"
+     ],
+     "locator": {
+      "source": "DeLellisSpadaro2011",
+      "where": "Definition 0.10; HirschSpolaor2026 Definition 1.1; DeLellisHirschMarcheseStuvard2022 Definition 10.1"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "mathlib:AnalyticOnNhd"
+     ],
+     "api": [
+      {
+       "name": "closed",
+       "role": "theorem",
+       "statement": "Sing(f) is relatively closed"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "Q[[a]] has no singular point"
+      },
+      {
+       "name": "crossing",
+       "kind": "non-example",
+       "statement": "0 is singular for [[x]]+[[-x]] though C^1"
+      },
+      {
+       "name": "square root",
+       "kind": "non-example",
+       "statement": "square-root map singular at 0"
+      }
+     ]
+    },
+    {
+     "id": "1.10",
+     "kind": "definition",
+     "name": "IsGeneralisedC1",
+     "statement": "For f : U -> A_Q(R), C_f the points of C^1 classical singularities of the graph with all values equal; f is generalised-C^1 if differentiable (ordered sense) off C_f with continuous derivative; R_f, B_f; generalised-C^{1,alpha}.",
+     "hypotheses": [
+      "U open in R^m"
+     ],
+     "locator": {
+      "source": "MinterWickramasekera2024",
+      "where": "Definitions 1.1-1.4 and Remark (1) after Definition 1.3"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.6",
+      "target:1.7"
+     ],
+     "api": [
+      {
+       "name": "disjoint",
+       "role": "theorem",
+       "statement": "R_f, C_f, B_f disjoint, R_f open, B_f closed"
+      }
+     ],
+     "tests": [
+      {
+       "name": "crossing",
+       "kind": "computation",
+       "statement": "[[x]]+[[-x]] is generalised-C^1 with C_f = {0}"
+      },
+      {
+       "name": "corner",
+       "kind": "non-example",
+       "statement": "[[0]]+[[|x|]] generalised-C^1 but not differentiable at 0"
+      },
+      {
+       "name": "tangent",
+       "kind": "non-example",
+       "statement": "[[sqrt|x|]]+[[-sqrt|x|]] is not generalised-C^1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Q-valued Sobolev maps, Dir-minimizers and the frequency function",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "QValuedSobolev",
+     "statement": "u in W^{1,p}(Omega, A_Q), 1 <= p <= infinity, if there are psi_j in L^p with G(u,T) in W^{1,p} and |d_j G(u,T)| <= psi_j for all T; |d_j u| least; Dir(u,U) = int_U |Du|^2; same-trace relation via scalar traces.",
+     "hypotheses": [
+      "Omega open"
+     ],
+     "locator": {
+      "source": "DeLellisSpadaro2011",
+      "where": "Definitions 0.5-0.7, (0.2)-(0.3), Propositions 4.1, 4.2, 4.4, 2.17, Corollary 2.7"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.6",
+      "roadmap:PDE §1.1",
+      "roadmap:PDE §1.2",
+      "roadmap:PDE §1.6",
+      "tauceti:TauCeti.W1p",
+      "tauceti:TauCeti.HasWeakFDerivOn",
+      "tauceti:TauCeti.mapDirichletEnergyOn"
+     ],
+     "api": [
+      {
+       "name": "leastBound",
+       "role": "theorem",
+       "statement": "least psi_j exists and equals sup over a dense set (DS11 Proposition 4.2)"
+      },
+      {
+       "name": "lipschitzTests",
+       "role": "theorem",
+       "statement": "for bounded Omega, equivalent to phi o u Sobolev for Lipschitz phi (DS11 Proposition 4.1)"
+      },
+      {
+       "name": "approxDiff",
+       "role": "theorem",
+       "statement": "approximately strongly differentiable a.e. with |d_j u|^2 = sum_i |d_j u_i|^2"
+      },
+      {
+       "name": "traceKernel",
+       "role": "theorem",
+       "statement": "maps equal off a compact subset have the same trace"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Q equals one",
+       "kind": "compatibility",
+       "statement": "for bounded Omega the classical W^{1,p}; Dir twice mapDirichletEnergyOn"
+      },
+      {
+       "name": "infinite measure",
+       "kind": "non-example",
+       "statement": "for |Omega| infinite and p finite the class is empty"
+      },
+      {
+       "name": "Lipschitz",
+       "kind": "computation",
+       "statement": "Lipschitz maps are in W^{1,p}_loc for all p"
+      },
+      {
+       "name": "ordered sheets",
+       "kind": "computation",
+       "statement": "n = 1: Dir = sum int |grad a_i|^2; Dir([[x]]+[[-x]]) = 4"
+      },
+      {
+       "name": "square root",
+       "kind": "computation",
+       "statement": "Dir of the square-root map on the unit disc is 2 pi"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "specialSobolev_iff",
+     "statement": "u in W^{1,p}(Omega, special A_Q) by the metric definition with G_s; for bounded Omega equivalent to eta o u in W^{1,p} and u^+- minus eta o u in W^{1,p}(Omega, A_Q), with Dir(u) = Dir(u+ - eta u) + Dir(u- - eta u) + Q Dir(eta u).",
+     "hypotheses": [
+      "Omega bounded open"
+     ],
+     "locator": {
+      "source": "DeLellisHirschMarcheseStuvard2022",
+      "where": "Definition 3.1, (3.1); DeLellisHirschMarcheseSpolaorStuvard2026 Section 3"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "roadmap:SobolevMapsBetweenManifolds §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one sheet",
+       "kind": "compatibility",
+       "statement": "u = (w,1): energy Dir(w)"
+      },
+      {
+       "name": "sign change",
+       "kind": "computation",
+       "statement": "([[x]]+[[-x]], sign x) has Dir 4"
+      },
+      {
+       "name": "collapsed passage",
+       "kind": "non-example",
+       "statement": "a continuous map into A_Q x {+-1} cannot change sign"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "IsDirMinimizing",
+     "statement": "u in W^{1,2}(Omega, A_Q) is Dir-minimizing if Dir(u,Omega') <= Dir(v,Omega') for every Lipschitz Omega' compactly in Omega and v with the same trace; equivalently every v equal to u off a compact subset; local and special forms.",
+     "hypotheses": [],
+     "locator": {
+      "source": "DeLellisSpadaro2011",
+      "where": "the definition after Definition 0.7; DeLellisHirschMarcheseStuvard2022 Definition 6.2"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:PDE §1.2",
+      "roadmap:PDE §1.6"
+     ],
+     "api": [
+      {
+       "name": "competitorClasses",
+       "role": "theorem",
+       "statement": "same-trace and compactly-differing competitor classes give the same notion"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Q equals one",
+       "kind": "compatibility",
+       "statement": "Dir-minimizers are the weakly harmonic maps"
+      },
+      {
+       "name": "restriction",
+       "kind": "degenerate",
+       "statement": "passes to open subsets"
+      },
+      {
+       "name": "symmetries",
+       "kind": "characterisation",
+       "statement": "rescalings, dilations of values and isometries preserve it"
+      },
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "Q[[a]] is Dir-minimizing"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "frequency",
+     "statement": "D_x(r) = Dir(u, B_r(x)), H_x(r) = int over the sphere of |u|^2, I_x(r) = r D/H; the frequency I_x(0) is the limit when it exists.",
+     "hypotheses": [],
+     "locator": {
+      "source": "DeLellisSpadaro2011",
+      "where": "Definition 3.13; DeLellisHirschMarcheseStuvard2022 Definition 9.1"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:2.3",
+      "roadmap:PDE §1.6",
+      "mathlib:MeasureTheory.Measure.toSphere"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "square root",
+       "kind": "computation",
+       "statement": "D = 2 pi r, H = 4 pi r^2, I = 1/2"
+      },
+      {
+       "name": "harmonic polynomial",
+       "kind": "computation",
+       "statement": "I = d for a degree-d homogeneous harmonic polynomial"
+      },
+      {
+       "name": "scaling",
+       "kind": "characterisation",
+       "statement": "I_{u_{x,rho},0}(r) = I_{u,x}(rho r)"
+      },
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "nonzero constant has frequency 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "cycle spaces, the F-metric and sweepouts",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "NoConcentrationOfMass",
+     "statement": "A family of measures has no concentration of mass if lim_{r->0} sup_{x,p} mu_x(B_r(p)) = 0; for currents via mass measures.",
+     "hypotheses": [],
+     "locator": {
+      "source": "MarquesNeves2017",
+      "where": "Section 3.7; Zhou2020 Definition 1.10"
+     },
+     "prerequisites": [
+      "roadmap:GeometricCurrents §G1",
+      "roadmap:GeometricCurrents §G4e",
+      "mathlib:Metric.ball",
+      "mathlib:MeasureTheory.Measure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point masses",
+       "kind": "non-example",
+       "statement": "delta_p concentrate"
+      },
+      {
+       "name": "atomless",
+       "kind": "computation",
+       "statement": "a single atomless finite measure on compact M does not"
+      },
+      {
+       "name": "circles",
+       "kind": "computation",
+       "statement": "circles of radius in (0,1] have length at most 2 pi r in r-balls"
+      },
+      {
+       "name": "subfamily",
+       "kind": "degenerate",
+       "statement": "subfamilies inherit it"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "FMetric",
+     "statement": "F(V,W) = sup{|int f dV - int f dW| : |f| <= 1, Lip f <= 1} on varifolds for a metric on G_n(M); on currents F(S,T) = flat(S-T) + F(|S|,|T|); on sets of finite perimeter vol(symmetric difference) + F of reduced boundaries.",
+     "hypotheses": [
+      "M compact",
+      "d a metric on G_n(M) inducing its topology"
+     ],
+     "locator": {
+      "source": "MarquesNeves2014",
+      "where": "Section 4; MarquesNeves2017 Section 2.1; Zhou2020 Section 1 (Notations)"
+     },
+     "prerequisites": [
+      "roadmap:Varifolds §1.2",
+      "roadmap:Varifolds §1.3",
+      "roadmap:Varifolds §1.4",
+      "roadmap:Varifolds §2.2",
+      "roadmap:Varifolds §3.1",
+      "roadmap:Varifolds §5.2",
+      "roadmap:MathematicalStatisticsHigherOrderAndResampling §1.2",
+      "roadmap:GeometricCurrents §G4c",
+      "roadmap:GeometricCurrents §G4e",
+      "roadmap:GeometricCurrents §G6.1",
+      "roadmap:GeometricCurrents §G6.7",
+      "roadmap:GeometricMeasureTheory Layer 5",
+      "roadmap:GeometricMeasureTheory §7.3",
+      "tauceti:MeasureTheory.boundedLipschitzDist"
+     ],
+     "api": [
+      {
+       "name": "metric",
+       "role": "theorem",
+       "statement": "F is a metric, inducing varifold convergence on bounded mass"
+      },
+      {
+       "name": "extrinsic",
+       "role": "theorem",
+       "statement": "for M in R^L with the standard metric, equal to the Marques-Neves formula (McShane extension)"
+      },
+      {
+       "name": "metricIndependence",
+       "role": "theorem",
+       "statement": "two admissible metrics give uniformly equivalent F on bounded mass"
+      }
+     ],
+     "tests": [
+      {
+       "name": "mass",
+       "kind": "computation",
+       "statement": "F(V,0) = ||V||(M)"
+      },
+      {
+       "name": "Dirac",
+       "kind": "computation",
+       "statement": "F(delta_a, delta_b) = min(2, d(a,b))"
+      },
+      {
+       "name": "mass continuity",
+       "kind": "characterisation",
+       "statement": "F(|S|,|T|) >= |M(S) - M(T)|"
+      },
+      {
+       "name": "bounded Lipschitz",
+       "kind": "compatibility",
+       "statement": "equal to boundedLipschitzDist"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "boundary_isCoveringMap",
+     "statement": "For M closed connected of dimension n+1, the boundary map from mod-2 integral (n+1)-currents to B_n(M; Z/2), flat topologies, is a two-sheeted covering map with fibres {U, U + [[M]]}; lambda-bar = w_1 of its line bundle.",
+     "hypotheses": [
+      "M closed",
+      "M connected",
+      "dim M = n + 1 >= 2"
+     ],
+     "locator": {
+      "source": "Zhou2020",
+      "where": "Section 5 (double cover remark); MarquesNeves2017 Lemma 3.2"
+     },
+     "prerequisites": [
+      "roadmap:GeometricCurrents §G4e",
+      "roadmap:GeometricCurrents §G4f",
+      "roadmap:GeometricCurrents §G4h",
+      "gap:mod-p-top-dimensional-constancy",
+      "gap:mod-p-small-fillings",
+      "roadmap:CharacteristicClasses §1.5",
+      "mathlib:IsCoveringMap"
+     ],
+     "api": [
+      {
+       "name": "lambdaBar",
+       "role": "definition",
+       "statement": "lambda-bar = w_1 of the associated line bundle (CharacteristicClasses §1.5)"
+      },
+      {
+       "name": "detectsLoops",
+       "role": "theorem",
+       "statement": "a loop is detected iff it does not lift to a loop"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sphere loop",
+       "kind": "computation",
+       "statement": "the slices of the round sphere give a detected loop"
+      },
+      {
+       "name": "constant loop",
+       "kind": "degenerate",
+       "statement": "constant loops are not detected"
+      },
+      {
+       "name": "free involution",
+       "kind": "characterisation",
+       "statement": "U + [[M]] = U impossible since vol M > 0"
+      },
+      {
+       "name": "disconnected",
+       "kind": "non-example",
+       "statement": "two spheres: four sheets"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "IsSweepout",
+     "statement": "For lambda in H^1(Z; Z/2), Phi : X -> Z is a k-sweepout if Phi*(lambda^k) != 0; hypersurface case Z = B_n(M; Z/2) flat, lambda = lambda-bar, X a finite cubical or simplicial complex; P_k the k-sweepouts without concentration of mass.",
+     "hypotheses": [
+      "M closed connected"
+     ],
+     "locator": {
+      "source": "MarquesNeves2017",
+      "where": "Definition 4.1, Remark 4.2 and Section 4; Zhou2020 Section 5"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.3",
+      "roadmap:GeometricCurrents §G4e",
+      "roadmap:GeometricCurrents §G4h",
+      "roadmap:AlgebraicTopology §6.2",
+      "roadmap:PolyhedralAndCubicalComplexesDictionary §4.2",
+      "tauceti:TopCat.singularCup"
+     ],
+     "api": [
+      {
+       "name": "homotopyInvariant",
+       "role": "theorem",
+       "statement": "flat homotopic maps are sweepouts together"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sphere slices",
+       "kind": "computation",
+       "statement": "the slices of the round sphere form a 1-sweepout"
+      },
+      {
+       "name": "constant",
+       "kind": "non-example",
+       "statement": "maps through contractible spaces are not 1-sweepouts"
+      },
+      {
+       "name": "lower k",
+       "kind": "characterisation",
+       "statement": "a k-sweepout is a j-sweepout for j <= k"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "definition",
+     "name": "volumeSpectrum",
+     "statement": "omega_k(M) = inf over P_k of sup_x M(Phi(x)), in [0, infinity].",
+     "hypotheses": [
+      "M closed connected",
+      "k >= 1"
+     ],
+     "locator": {
+      "source": "MarquesNeves2017",
+      "where": "Definition 4.3; Zhou2020 Definition 5.1"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:3.4",
+      "roadmap:GeometricCurrents §G1",
+      "roadmap:GeometricCurrents §G4e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "monotone",
+       "kind": "characterisation",
+       "statement": "omega_k <= omega_{k+1}"
+      },
+      {
+       "name": "scaling",
+       "kind": "computation",
+       "statement": "omega_k(M, c^2 g) = c^n omega_k(M, g)"
+      },
+      {
+       "name": "round sphere",
+       "kind": "computation",
+       "statement": "omega_1(S^{n+1}) <= |S^n|"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Almgren-Pitts widths, almost minimizing varifolds and min-max hypersurfaces",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "almgrenPittsWidth",
+     "statement": "Fineness, X-homotopy, (X,M)-homotopy sequences and classes (also relative), L(S), width L(Pi), critical sequences, K(S), C(S); continuous variant through flat homotopy classes of flat-continuous maps without concentration of mass.",
+     "hypotheses": [
+      "M closed",
+      "G = Z/2 or Z"
+     ],
+     "locator": {
+      "source": "MarquesNeves2017",
+      "where": "Sections 2.1-2.5, Definitions 2.3, 2.4, 2.6; MarquesNeves2016 Definitions 3.1, 3.3-3.5"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.4",
+      "target:3.5",
+      "roadmap:GeometricCurrents §G1",
+      "roadmap:GeometricCurrents §G4e",
+      "roadmap:GeometricCurrents §G4h",
+      "roadmap:Varifolds §1.4",
+      "roadmap:PolyhedralAndCubicalComplexesDictionary §4.1",
+      "roadmap:PolyhedralAndCubicalComplexesDictionary §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero class",
+       "kind": "degenerate",
+       "statement": "the constant sweepout 0 has width 0"
+      },
+      {
+       "name": "round sphere",
+       "kind": "computation",
+       "statement": "width at most |S^n|"
+      },
+      {
+       "name": "p-sweepout class",
+       "kind": "compatibility",
+       "statement": "omega_p <= L(Pi) for continuous classes of p-sweepouts"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "IsAlmostMinimizing",
+     "statement": "V is almost minimizing (mod two) in U if for every eps there are delta and T with F(|T|,V) < eps such that admissible sequences from T supported in U with mass steps <= delta and masses <= M(T)+delta end with mass >= M(T)-eps; in annuli.",
+     "hypotheses": [
+      "U open in M closed"
+     ],
+     "locator": {
+      "source": "MarquesNeves2017",
+      "where": "Definitions 2.9-2.10 (relative form); MarquesNeves2016 Section 3"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:Varifolds §1.3",
+      "roadmap:Varifolds §2.2",
+      "roadmap:GeometricCurrents §G1",
+      "roadmap:GeometricCurrents §G4e",
+      "roadmap:GeometricCurrents §G4h"
+     ],
+     "api": [
+      {
+       "name": "metricIndependent",
+       "role": "theorem",
+       "statement": "does not depend on the admissible metric on G_n(M)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "minimizer",
+       "kind": "compatibility",
+       "statement": "a mass minimizer in U is almost minimizing"
+      },
+      {
+       "name": "smaller set",
+       "kind": "degenerate",
+       "statement": "passes to smaller open sets"
+      },
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "V = 0 is almost minimizing"
+      },
+      {
+       "name": "isometry",
+       "kind": "characterisation",
+       "statement": "preserved by isometries"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "allenCahnEnergyVarifold",
+     "statement": "Double-well potentials W (C^3, three critical points, nondegenerate wells at +-1); E_eps(u) = int (eps|grad u|^2/2 + W(u)/eps); energy varifold V_eps(u) with weight sigma_W^{-1} sqrt(2W(u)) |grad u|; Allen-Cahn limit varifolds.",
+     "hypotheses": [
+      "(M,g) Riemannian",
+      "eps > 0"
+     ],
+     "locator": {
+      "source": "Guaraco2018",
+      "where": "Section 3.1 (assumptions A-C), Section 3.4"
+     },
+     "prerequisites": [
+      "roadmap:GeometricCurrents §G2",
+      "roadmap:Varifolds §1.3",
+      "roadmap:Varifolds §1.4",
+      "roadmap:SobolevMapsBetweenManifolds §4.1",
+      "tauceti:TauCeti.riemannianVolume"
+     ],
+     "api": [
+      {
+       "name": "levelSetAverage",
+       "role": "theorem",
+       "statement": "equals Guaraco's average of level-set varifolds by coarea"
+      }
+     ],
+     "tests": [
+      {
+       "name": "standard potential",
+       "kind": "computation",
+       "statement": "W = (1-u^2)^2/4: sigma_W = 2 sqrt2/3, Guaraco constant sqrt2/3"
+      },
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "+-1 energy 0; 0 energy vol/(4 eps)"
+      },
+      {
+       "name": "transition layer",
+       "kind": "computation",
+       "statement": "tanh profile has varifold mass one per unit area"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "definition",
+     "name": "minMaxMinimalHypersurface",
+     "statement": "A min-max varifold of a class with width L > 0 is a stationary integral varifold in the critical set; a min-max minimal hypersurface is its support when V = sum m_i v(Sigma_i,1) with closed minimal Sigma_i smooth off codimension 7; sum m_i area = L; Allen-Cahn route through limit varifolds normalised by sigma_W.",
+     "hypotheses": [
+      "M closed connected",
+      "L > 0"
+     ],
+     "locator": {
+      "source": "MarquesNeves2017",
+      "where": "Definition 2.6, Proposition 2.7; MarquesNeves2016 Theorem 3.8; Zhou2020 Section 5"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "target:3.5",
+      "target:4.1",
+      "target:4.3",
+      "roadmap:Varifolds §1.4",
+      "roadmap:Varifolds §2.2",
+      "roadmap:Varifolds §4.3",
+      "roadmap:Varifolds §9.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "critical set nonempty",
+       "kind": "characterisation",
+       "statement": "by compactness of varifolds of bounded mass"
+      },
+      {
+       "name": "multiplicity",
+       "kind": "computation",
+       "statement": "multiplicity-two sheets count twice"
+      },
+      {
+       "name": "normalisation",
+       "kind": "computation",
+       "statement": "sigma_W = 2 sqrt 2/3 for the standard potential"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "integral functionals with nonstandard growth",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "integralFunctional",
+     "statement": "For a Caratheodory integrand F >= 0, F(w,U) = int_U F(x, w, Dw) dx in [0, infinity] for w in W^{1,1}_loc.",
+     "hypotheses": [
+      "Omega open in R^n",
+      "N >= 1"
+     ],
+     "locator": {
+      "source": "DeFilippisMingione2025",
+      "where": "(1.10)"
+     },
+     "prerequisites": [
+      "roadmap:SobolevMapsBetweenManifolds §1.2",
+      "mathlib:MeasureTheory.lintegral",
+      "tauceti:TauCeti.mapDirichletEnergyOn"
+     ],
+     "api": [
+      {
+       "name": "measure",
+       "role": "theorem",
+       "statement": "U -> F(w,U) is a measure restricted to open sets"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Dirichlet",
+       "kind": "compatibility",
+       "statement": "F = |z|^2/2 gives mapDirichletEnergyOn; 5/2 for (2x1, x2)"
+      },
+      {
+       "name": "linear",
+       "kind": "computation",
+       "statement": "|z|^p with a unit linear function gives the volume"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "HasPQGrowth",
+     "statement": "nu(|z|^2+mu^2)^{p/2} <= F(x,z) <= L[(|z|^2+mu^2)^{q/2} + (|z|^2+mu^2)^{p/2}], 1 < p <= q, 0 <= mu <= 1, 0 < nu <= 1 <= L; loose variant; p = q standard.",
+     "hypotheses": [
+      "1 < p <= q"
+     ],
+     "locator": {
+      "source": "DeFilippisMingione2025",
+      "where": "(1.11)_2"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:PDE §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "double phase",
+       "kind": "computation",
+       "statement": "|z|^p + a(x)|z|^q with L = max(1, ||a||)"
+      },
+      {
+       "name": "p equals q",
+       "kind": "degenerate",
+       "statement": "standard p-growth with 2L"
+      },
+      {
+       "name": "logarithmic",
+       "kind": "non-example",
+       "statement": "|z|^p log(e+|z|) is (p,q) for q > p, not standard"
+      },
+      {
+       "name": "larger q",
+       "kind": "characterisation",
+       "statement": "(p,q) implies (p,q') with 2L"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "HasPQEllipticity",
+     "statement": "nu(|z|^2+mu^2)^{(p-2)/2}|xi|^2 <= <d^2F xi, xi> and |d^2F| <= L[(|z|^2+mu^2)^{(q-2)/2} + (|z|^2+mu^2)^{(p-2)/2}]; ellipticity ratio bounded by (L/nu)((|z|^2+mu^2)^{(q-p)/2} + 1).",
+     "hypotheses": [
+      "1 < p <= q"
+     ],
+     "locator": {
+      "source": "DeFilippisMingione2025",
+      "where": "(1.11)_3,4 and (1.12)"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "roadmap:EllipticSystemsAndElasticity §1.1",
+      "mathlib:fderiv",
+      "mathlib:ContDiffOn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "uniform",
+       "kind": "degenerate",
+       "statement": "p = q = 2, mu = 1: uniform ellipticity"
+      },
+      {
+       "name": "power",
+       "kind": "computation",
+       "statement": "|z|^p, p >= 2: nu = p, L = p(p-1)"
+      },
+      {
+       "name": "Marcellini",
+       "kind": "computation",
+       "statement": "ratio grows like t^{q-p} along te_1, n >= 2"
+      },
+      {
+       "name": "affine",
+       "kind": "characterisation",
+       "statement": "adding an affine function keeps it"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "definition",
+     "name": "IsLocalMinimizer",
+     "statement": "u is a local minimizer of G relative to X_0 if for every ball B compactly in Omega, G(u,B) < infinity and G(u,B) <= G(u+phi,B) for phi in X_0(B).",
+     "hypotheses": [],
+     "locator": {
+      "source": "DeFilippisMingione2025",
+      "where": "Definitions 1 and 3"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "roadmap:PDE §1.2",
+      "roadmap:SobolevMapsBetweenManifolds §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "smaller class",
+       "kind": "characterisation",
+       "statement": "W^{1,1}_0 minimizers are W^{1,p}_0 minimizers"
+      },
+      {
+       "name": "harmonic",
+       "kind": "compatibility",
+       "statement": "harmonic functions minimize the Dirichlet integral"
+      },
+      {
+       "name": "restriction",
+       "kind": "degenerate",
+       "statement": "passes to subdomains"
+      },
+      {
+       "name": "translation",
+       "kind": "characterisation",
+       "statement": "translates of minimizers of invariant functionals"
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "definition",
+     "name": "lsmRelaxation",
+     "statement": "Fbar(w,U) = inf{liminf F(w_j,U) : w_j in W^{1,q}(U), w_j weakly to w in W^{1,p}(U)}, inf of empty set infinite; relaxed minimizers.",
+     "hypotheses": [],
+     "locator": {
+      "source": "DeFilippisMingione2025",
+      "where": "Definition 2, (1.14), Definition 3"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.4",
+      "roadmap:PDE §1.1",
+      "roadmap:VariationalMethods §1.1",
+      "roadmap:VariationalMethods §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant sequence",
+       "kind": "characterisation",
+       "statement": "Fbar <= F on W^{1,q}"
+      },
+      {
+       "name": "p equals q",
+       "kind": "compatibility",
+       "statement": "Fbar = F for |z|^p"
+      },
+      {
+       "name": "monotone",
+       "kind": "characterisation",
+       "statement": "Fbar(w,U') <= Fbar(w,U)"
+      },
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "Fbar(w + c) = Fbar(w) on bounded U"
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "definition",
+     "name": "lavrentievGap",
+     "statement": "L(w,B) = Fbar(w,B) - F(w,B) if F(w,B) < infinity, else 0; no gap; the Lavrentiev phenomenon.",
+     "hypotheses": [],
+     "locator": {
+      "source": "DeFilippisMingione2025",
+      "where": "the display after Definition 3, (1.13), (1.15)"
+     },
+     "prerequisites": [
+      "target:5.5",
+      "roadmap:VariationalMethods §1.2",
+      "mathlib:Convex.toWeakSpace_closure"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "p equals q",
+       "kind": "degenerate",
+       "statement": "gap zero for |z|^p"
+      },
+      {
+       "name": "convex",
+       "kind": "characterisation",
+       "statement": "gap nonnegative for convex F"
+      },
+      {
+       "name": "Mania",
+       "kind": "non-example",
+       "statement": "Mania's functional vanishes at x^{1/3}, positive at Lipschitz competitors"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "inner variations",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "innerVariation",
+     "statement": "For xi in C_c^infinity, Psi_t = id + t xi; delta E(u)[xi] = d/dt E(u o Psi_t; D) and delta^2 E(u)[xi] = d^2/dt^2 at 0; the convention u o Psi_t^{-1} is a named variant.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ChanFernandezRealFigalliSerra2026",
+      "where": "Section 3.1, (3.2)-(3.3); DeLellisHirschMarcheseStuvard2022 Section 7.2"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:SobolevMapsBetweenManifolds §2.2",
+      "roadmap:PDE §1.1",
+      "mathlib:MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul",
+      "mathlib:ContDiff"
+     ],
+     "api": [
+      {
+       "name": "diffeomorphism",
+       "role": "theorem",
+       "statement": "Psi_t is a diffeomorphism for |t| sup|D xi| < 1, the identity off spt xi"
+      },
+      {
+       "name": "changeOfVariables",
+       "role": "theorem",
+       "statement": "formula for E(u o Psi_t; D) for integral functionals"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Dirichlet",
+       "kind": "computation",
+       "statement": "int(|grad u|^2 div xi - 2<grad u, D xi grad u>), -int u'^2 xi' in dimension one"
+      },
+      {
+       "name": "outer",
+       "kind": "compatibility",
+       "statement": "equals outer variation along -<xi, grad u> for C^2 u"
+      },
+      {
+       "name": "constraints",
+       "kind": "characterisation",
+       "statement": "u >= 0 and |u| <= 1 are preserved"
+      },
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "constant u has zero inner variations"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "IsInnerStationary",
+     "statement": "u is stationary if its first inner variation vanishes along every xi, stable if moreover the second is nonnegative; for F(Du) with F C^1 and u Lipschitz, stationarity iff the energy-momentum tensor F(Du)I - Du^T dF(Du) is divergence free.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ChanFernandezRealFigalliSerra2026",
+      "where": "Definition 3.1, Definition 10.1, (3.2)-(3.3)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.1",
+      "roadmap:RiemannianGeometry (MinimalSurfaces) §2.1",
+      "roadmap:GeometricMeasureTheory §2.2",
+      "mathlib:Distribution"
+     ],
+     "api": [
+      {
+       "name": "energyMomentum",
+       "role": "theorem",
+       "statement": "delta E(u)[xi] = -sum int T_ji d_i xi_j along u o Psi_t"
+      }
+     ],
+     "tests": [
+      {
+       "name": "harmonic",
+       "kind": "compatibility",
+       "statement": "C^2 harmonic functions are stationary"
+      },
+      {
+       "name": "Alt-Caffarelli",
+       "kind": "computation",
+       "statement": "lambda x_n^+ stationary iff lambda = Q"
+      },
+      {
+       "name": "area",
+       "kind": "computation",
+       "statement": "tensor sqrt(det g) g^{-1}"
+      },
+      {
+       "name": "restriction",
+       "kind": "degenerate",
+       "statement": "passes to subdomains"
+      },
+      {
+       "name": "harmonic maps",
+       "kind": "compatibility",
+       "statement": "HarmonicMapsDictionary §4.3 stress-energy tensor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "the Moebius energy",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "mobiusEnergy",
+     "statement": "E(gamma) = double integral over gamma x gamma of |x-y|^{-2} - d_gamma(x,y)^{-2} for arclength measure, in [0, infinity].",
+     "hypotheses": [
+      "gamma rectifiable simple closed curve"
+     ],
+     "locator": {
+      "source": "Bishop2025",
+      "where": "(1.1), Theorem 1.2, Definition 8"
+     },
+     "prerequisites": [
+      "roadmap:GeometricMeasureTheory §1.1",
+      "roadmap:GeometricMeasureTheory §1.2",
+      "mathlib:naturalParameterization",
+      "mathlib:eVariationOn",
+      "mathlib:MeasureTheory.lintegral"
+     ],
+     "api": [
+      {
+       "name": "imageOnly",
+       "role": "theorem",
+       "statement": "depends only on the image curve"
+      }
+     ],
+     "tests": [
+      {
+       "name": "nonnegative",
+       "kind": "characterisation",
+       "statement": "|x-y| <= d_gamma"
+      },
+      {
+       "name": "similarity",
+       "kind": "characterisation",
+       "statement": "invariant under similarities"
+      },
+      {
+       "name": "circle",
+       "kind": "computation",
+       "statement": "E = 4 for the unit circle"
+      },
+      {
+       "name": "square",
+       "kind": "non-example",
+       "statement": "a polygon has infinite energy"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "GeometricCurrents",
+   "sections": [
+    "§G1",
+    "§G2",
+    "§G4c",
+    "§G4e",
+    "§G4f",
+    "§G4h",
+    "§G6.1",
+    "§G6.7"
+   ],
+   "what": "integral currents, push-forward, coarea, flat norm, currents and mass modulo p, cycle spaces, associated varifolds"
+  },
+  {
+   "roadmap": "Varifolds",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.2",
+    "§2.3",
+    "§3.1",
+    "§4.3",
+    "§5.2",
+    "§9.1"
+   ],
+   "what": "Grassmann bundle, varifolds, convergence, integral varifolds, push-forward, stationarity, regular sets"
+  },
+  {
+   "roadmap": "GeometricMeasureTheory",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.2",
+    "Layer 5",
+    "§7.3"
+   ],
+   "what": "arclength, graph area, finite perimeter"
+  },
+  {
+   "roadmap": "PDE",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.6"
+   ],
+   "what": "scalar Sobolev spaces, zero extension, traces"
+  },
+  {
+   "roadmap": "SobolevMapsBetweenManifolds",
+   "sections": [
+    "§1.2",
+    "§2.1",
+    "§2.2",
+    "§4.1"
+   ],
+   "what": "local vector-valued Sobolev classes, chain rules, change of variables, Sobolev functions on manifolds"
+  },
+  {
+   "roadmap": "VariationalMethods",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "weak lower semicontinuity of convex energies"
+  },
+  {
+   "roadmap": "EllipticSystemsAndElasticity",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Legendre condition"
+  },
+  {
+   "roadmap": "MathematicalStatisticsHigherOrderAndResampling",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "bounded-Lipschitz distance"
+  },
+  {
+   "roadmap": "AlgebraicTopology",
+   "sections": [
+    "§6.2"
+   ],
+   "what": "cup products"
+  },
+  {
+   "roadmap": "CharacteristicClasses",
+   "sections": [
+    "§1.5"
+   ],
+   "what": "w_1 of real line bundles"
+  },
+  {
+   "roadmap": "RiemannianGeometry",
+   "sections": [
+    "MinimalSurfaces §2.1"
+   ],
+   "what": "codimension-one area integrand"
+  },
+  {
+   "roadmap": "HarmonicMapsDictionary",
+   "sections": [
+    "§7.1",
+    "§4.3"
+   ],
+   "what": "two-valued sections; stationary harmonic maps (Check)"
+  },
+  {
+   "roadmap": "PolyhedralAndCubicalComplexesDictionary",
+   "sections": [
+    "§4.1",
+    "§4.2"
+   ],
+   "what": "grid complexes I(m,j)"
+  }
+ ],
+ "consumers": [],
+ "gaps": [
+  {
+   "slug": "mod-p-top-dimensional-constancy",
+   "title": "Constancy modulo p",
+   "neededBy": [
+    "3.3"
+   ],
+   "detail": "On a connected open subset U of an m-manifold, a locally integral m-current modulo p in U with zero boundary is the class of c[[U]] when U is oriented, and for p = 2 is 0 or the class of an integer-rectifiable current with carrier U and multiplicity one.",
+   "needs": "The constancy theorem for top-dimensional currents modulo p, with the unoriented p = 2 case.",
+   "supplier": "GeometricCurrents",
+   "section": "Layer G4: Weak and flat convergence, deformation and compactness (new section after G4k)"
+  },
+  {
+   "slug": "mod-p-small-fillings",
+   "title": "Small fillings modulo p on a compact manifold",
+   "neededBy": [
+    "3.3"
+   ],
+   "detail": "For a compact boundaryless Riemannian M and 0 <= k < dim M there are nu > 0 and C such that every T in B_k(M; Z/p) with F^p_M(T) < nu is the boundary of some Q in I_{k+1}(M; Z/p) with M^p(Q) <= C F^p_M(T).",
+   "needs": "The mod-p form of the small-cycle filling on compact regions, with a linear mass bound in the flat norm.",
+   "supplier": "GeometricCurrents",
+   "section": "Layer G4: Weak and flat convergence, deformation and compactness (new section after G4k)"
+  }
+ ]
+}

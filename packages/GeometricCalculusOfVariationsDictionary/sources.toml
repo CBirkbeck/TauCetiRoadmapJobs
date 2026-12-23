@@ -10,7 +10,7 @@ venue = "Memoirs of the AMS 211 (2011), no. 991"
 doi = "10.1090/S0065-9266-10-00607-1"
 arxiv = "0803.0060v4"
 locator_scheme = "theorem"
-locator = "Definitions 0.1, 0.2, 0.5, 0.6, 0.7, 0.10, 1.9, 3.13; Proposition 0.4; Theorem 3.15; Corollary 3.16; Remark 1.10"
+locator = "Definitions 0.1, 0.2, 0.5, 0.6, 0.7, 0.10, 1.9, 2.6, 3.13; Propositions 0.4, 1.6, 2.17, 4.1, 4.2, 4.4; Theorems 1.7, 1.13, 3.15; Corollaries 2.7, 3.16; Lemma 1.8; Remarks 1.10, 3.17"
 url = "https://arxiv.org/abs/0803.0060v4"
 fetched_from = "https://arxiv.org/pdf/0803.0060v4"
 fetched_at = "2026-12-22T08:19:04Z"
@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4"
-cited_for = ["Layer 1: Q-points, Q-valued maps, regular and singular points, differentiability, Sobolev maps, Dirichlet energy, trace, Dir-minimizers, homogeneity, frequency function"]
+cited_for = ["1.1", "1.3", "1.5", "1.6", "1.9", "2.1", "2.3", "2.4"]
 
 [[source]]
 id = "DeLellisHirschMarcheseSpolaorStuvard2026"
@@ -30,7 +30,7 @@ venue = "Acta Mathematica 237"
 doi = "10.4310/acta.2026.v237.n1.a1"
 arxiv = "2201.10204v2"
 locator_scheme = "section"
-locator = "Section 3 (special Q-points, the maps u^± and η∘u, (3.1), the Sobolev class and Dirichlet energy, regular points, frequency function)"
+locator = "Section 3 (special Q-points, (3.1), the Sobolev class and Dirichlet energy, regular points, frequency function, Theorem 3.7)"
 url = "https://arxiv.org/abs/2201.10204v2"
 fetched_from = "https://arxiv.org/pdf/2201.10204v2"
 fetched_at = "2026-12-22T08:19:37Z"
@@ -39,7 +39,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 1: special Q-points, special Sobolev maps, homogeneous maps, frequency; census paper"]
+cited_for = ["1.2", "1.5", "1.9", "2.2", "2.3", "2.4"]
 
 [[source]]
 id = "DeLellisHirschMarcheseStuvard2022"
@@ -50,7 +50,7 @@ venue = "Comm. Pure Appl. Math. Volume 75 Issue 1 (2022) pp. 83-127"
 doi = "10.1002/cpa.21964"
 arxiv = "1909.03305v3"
 locator_scheme = "theorem"
-locator = "Definitions 2.2, 2.4, 2.7, 3.1, 6.2, 9.1, 10.1; Remark 2.3; (2.3)-(2.6), (3.1); Section 7.2"
+locator = "Definitions 2.1, 2.2, 2.4, 2.7, 3.1, 6.2, 9.1, 10.1; Remark 2.3; Proposition 2.6; Corollary 2.8; (2.1)-(2.6), (3.1); Section 7.2"
 url = "https://arxiv.org/abs/1909.03305v3"
 fetched_from = "https://arxiv.org/pdf/1909.03305v3"
 fetched_at = "2026-12-22T08:20:49Z"
@@ -59,7 +59,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3"
-cited_for = ["Layer 1: special Q-points, special Sobolev maps and Dirichlet energy, Dir-minimizers, frequency, regular points; Layer 3: inner variations of Q-valued maps"]
+cited_for = ["1.1", "1.2", "1.9", "2.2", "2.3", "2.4", "6.1"]
 
 [[source]]
 id = "Zhou2020"
@@ -68,7 +68,7 @@ title = "On the Multiplicity One Conjecture in Min-max theory"
 year = 2019
 arxiv = "1901.01173v2"
 locator_scheme = "theorem"
-locator = "Section 1 (Notations; Section 1.1 relative (X,Z)-homotopy classes); Definitions 1.10, 5.1; Section 5 (double cover remark)"
+locator = "Section 1 (Notations); Section 1.1 (relative (X,Z)-homotopy classes); Definition 1.10; Section 5 (double cover remark); Definition 5.1"
 url = "https://arxiv.org/abs/1901.01173v2"
 fetched_from = "https://arxiv.org/pdf/1901.01173v2"
 fetched_at = "2026-12-22T08:21:04Z"
@@ -77,7 +77,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 2: F-metric, no concentration of mass, relative homotopy classes, volume spectrum; census paper"]
+cited_for = ["3.1", "3.2", "3.3", "3.4", "3.5", "4.1", "4.4"]
 
 [[source]]
 id = "LiWang2025"
@@ -95,7 +95,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["census paper (Layer 2 vocabulary in its applications)"]
+cited_for = ["Downstream consumers"]
 
 [[source]]
 id = "MarquesNeves2017"
@@ -104,7 +104,7 @@ title = "Existence of infinitely many minimal hypersurfaces in positive Ricci cu
 year = 2013
 arxiv = "1311.6501v2"
 locator_scheme = "theorem"
-locator = "Sections 2.1-2.6, Definitions 2.3, 2.4, 2.6, 2.9, 2.10, Proposition 2.7, Lemma 3.2, Sections 3.3 and 3.7, Definition 3.4, Theorem 3.10, Lemma 3.8, Section 4 (Almgren isomorphism), Definitions 4.1, 4.3, 4.4"
+locator = "Sections 2.1-2.5; Definitions 2.3, 2.4, 2.6, 2.9, 2.10; Proposition 2.7; Lemma 3.2; Section 3.7; Definition 4.1; Remark 4.2; Definition 4.3; Section 4"
 url = "https://arxiv.org/abs/1311.6501v2"
 fetched_from = "https://arxiv.org/pdf/1311.6501v2"
 fetched_at = "2026-12-22T08:21:50Z"
@@ -113,7 +113,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 2: F-metric, discrete min-max data, width, critical sets, almost minimizing varifolds, Almgren map, sweepouts, p-sweepouts, p-widths, no concentration of mass"]
+cited_for = ["3.1", "3.2", "3.3", "3.4", "3.5", "4.1", "4.2", "4.4"]
 
 [[source]]
 id = "MarquesNeves2014"
@@ -131,7 +131,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 2: F-metric"]
+cited_for = ["3.2"]
 
 [[source]]
 id = "MarquesNeves2016"
@@ -140,7 +140,7 @@ title = "Morse index and multiplicity of min-max minimal hypersurfaces"
 year = 2015
 arxiv = "1512.06460v2"
 locator_scheme = "theorem"
-locator = "Section 2 (F-metric with coefficients G); Section 3, Definitions 3.1, 3.3, 3.4, 3.5 (continuous min-max: width, min-max sequences, image and critical sets)"
+locator = "Section 2 (F-metric with coefficients G); Section 3, Definitions 3.1, 3.3, 3.4, 3.5; Theorem 3.8"
 url = "https://arxiv.org/abs/1512.06460v2"
 fetched_from = "https://arxiv.org/pdf/1512.06460v2"
 fetched_at = "2026-12-22T08:22:11Z"
@@ -149,7 +149,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 2: F-metric, continuous min-max data, G-almost minimizing in annuli"]
+cited_for = ["3.2", "4.1", "4.2", "4.4"]
 
 [[source]]
 id = "DeFilippisMingione2025"
@@ -169,7 +169,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3"
-cited_for = ["Layer 3: integral functionals, (p,q)-growth, (p,q)-ellipticity, ellipticity ratio, local and relaxed minimizers, LSM relaxation, Lavrentiev gap; census paper"]
+cited_for = ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6"]
 
 [[source]]
 id = "MinterWickramasekera2024"
@@ -180,7 +180,7 @@ venue = "Journal of the American Mathematical Society 37"
 doi = "10.1090/jams/1032"
 arxiv = "2111.11202v3"
 locator_scheme = "theorem"
-locator = "Section 1.4 (graph f and v(g); isometric embedding of A_Q(R) in R^Q); Definitions 1.1-1.4 (classical singularities, generalised-C1 and generalised-C1,alpha)"
+locator = "Section 1.4 (ordered embedding of A_Q(R), graph and v(g)); Definitions 1.1-1.4; Remarks (1)-(2) after Definition 1.3"
 url = "https://arxiv.org/abs/2111.11202v3"
 fetched_from = "https://arxiv.org/pdf/2111.11202v3"
 fetched_at = "2026-12-22T08:23:28Z"
@@ -189,7 +189,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3"
-cited_for = ["Layer 1: Q-points (n = 1), graphs and graph varifolds, generalised-C1 variant; census paper"]
+cited_for = ["1.1", "1.3", "1.6", "1.7", "1.10"]
 
 [[source]]
 id = "HirschSpolaor2026"
@@ -200,7 +200,7 @@ venue = "Duke Math. J. 175, no. 8 (2026), 1453-1518"
 doi = "10.1215/00127094-2025-0060"
 arxiv = "2401.00279v1"
 locator_scheme = "theorem"
-locator = "Section 1, Definition 1.1 (regular and singular points), the graph current G_f"
+locator = "Definition 1.1; Remark 1.5, (1.1)-(1.2)"
 url = "https://arxiv.org/abs/2401.00279v1"
 fetched_from = "https://arxiv.org/pdf/2401.00279v1"
 fetched_at = "2026-12-22T08:23:39Z"
@@ -209,7 +209,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["Layer 1: regular and singular points, graph current; census paper"]
+cited_for = ["1.9", "6.2"]
 
 [[source]]
 id = "ChanFernandezRealFigalliSerra2026"
@@ -228,7 +228,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 3: inner variations, stationary and stable points under inner variations; census paper"]
+cited_for = ["Conventions", "6.1", "6.2"]
 
 [[source]]
 id = "DeLellisSpadaro2015"
@@ -237,7 +237,7 @@ title = "Multiple valued functions and integral currents"
 year = 2013
 arxiv = "1306.1188v1"
 locator_scheme = "theorem"
-locator = "Definitions 1.2, 1.3, 1.6, 1.10; Lemma 1.9; Theorem 2.1"
+locator = "Lemma 1.1; Definitions 1.3, 1.6, 1.10; Proposition 1.4; Lemma 1.9; Corollary 1.11; Theorem 2.1"
 url = "https://arxiv.org/abs/1306.1188v1"
 fetched_from = "https://arxiv.org/pdf/1306.1188v1"
 fetched_at = "2026-12-22T08:38:34Z"
@@ -246,7 +246,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["Layer 1: graph current of a Lipschitz Q-valued function (Q-valued push-forward, area formula, boundary)"]
+cited_for = ["1.3", "1.6", "1.8"]
 
 [[source]]
 id = "Guaraco2018"
@@ -255,7 +255,7 @@ title = "Min-max for phase transitions and the existence of embedded minimal hyp
 year = 2015
 arxiv = "1505.06698v2"
 locator_scheme = "section"
-locator = "Section 3.1 (assumption A on the double-well potential, the energy E_epsilon), Section 3.4 (the associated varifolds and the constant sigma)"
+locator = "Section 3.1 (assumptions A-C on the double-well potential and critical points), Section 3.4 (the associated varifolds and the constant)"
 url = "https://arxiv.org/abs/1505.06698v2"
 fetched_from = "https://arxiv.org/pdf/1505.06698v2"
 fetched_at = "2026-12-22T08:38:55Z"
@@ -264,7 +264,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 2: Allen-Cahn variant (energy, double-well hypotheses, energy varifold)"]
+cited_for = ["Conventions", "4.3"]
 
 [[source]]
 id = "GasparGuaraco2018"
@@ -273,7 +273,7 @@ title = "The Allen-Cahn equation on closed manifolds"
 year = 2016
 arxiv = "1608.06575v1"
 locator_scheme = "theorem"
-locator = "Sections 1-2 (E_epsilon, the families F_p, the min-max values c_epsilon(p), the phase-transition spectrum l_p), Definition 3.1 (topological Z/2-index), Section 6"
+locator = "Sections 1-2 and Definition 3.1 (the phase-transition spectrum, named outside the scope)"
 url = "https://arxiv.org/abs/1608.06575v1"
 fetched_from = "https://arxiv.org/pdf/1608.06575v1"
 fetched_at = "2026-12-22T08:39:09Z"
@@ -282,7 +282,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["Layer 2: Allen-Cahn variant (phase-transition spectrum)"]
+cited_for = ["Scope and ownership"]
 
 [[source]]
 id = "Bishop2025"
@@ -291,9 +291,8 @@ title = "Weil-Petersson curves, β-numbers, and minimal surfaces"
 year = 2025
 venue = "Annals of Mathematics 202 (2025), no. 1"
 doi = "10.4007/annals.2025.202.1.2"
-version_note = "published version, as posted on the author's page"
 locator_scheme = "theorem"
-locator = "(1.1) and Theorem 1.2 (Section 1); Definition 8 (p. 17)"
+locator = "(1.1), Theorem 1.2, Definition 8"
 url = "https://www.math.stonybrook.edu/~bishop/papers/wp_annals_bw.pdf"
 fetched_from = "https://www.math.stonybrook.edu/~bishop/papers/wp_annals_bw.pdf"
 fetched_at = "2026-12-22T08:57:28Z"
@@ -301,7 +300,8 @@ sha256 = "91d7444a417f577b2e154fa0f98ed05a3d1670fbf6c704f6730e367736d2b0f2"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["Layer 4: Moebius energy; census paper"]
+version_note = "published version, as posted on the author's page"
+cited_for = ["7.1"]
 
 [[source]]
 id = "HeWentworthZhang2026"
@@ -321,7 +321,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["census paper: two-valued sections, owned by HarmonicMapsDictionary 7.1"]
+cited_for = ["Downstream consumers (two-valued sections are HarmonicMapsDictionary 7.1)"]
 
 [[source]]
 id = "Bellettini2025"
@@ -332,7 +332,7 @@ venue = "Inventiones mathematicae"
 doi = "10.1007/s00222-025-01317-0"
 arxiv = "2310.01340v2"
 locator_scheme = "theorem"
-locator = "Theorem 5 and the remarks after it (q-valued graph description of stable minimal immersions)"
+locator = "Theorem 5 and the remarks after it (q-valued graph description)"
 url = "https://arxiv.org/abs/2310.01340v2"
 fetched_from = "https://arxiv.org/pdf/2310.01340v2"
 fetched_at = "2026-12-22T08:53:17Z"
@@ -341,4 +341,34 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["census paper: Q-valued functions (Layer 1)"]
+cited_for = ["Downstream consumers"]
+
+[[source]]
+id = "OHara1991"
+authors = "Jun O’Hara"
+title = "Energy of a knot"
+year = 1991
+venue = "Topology 30"
+doi = "10.1016/0040-9383(91)90010-2"
+locator_scheme = "section"
+locator = "the whole work, cited without a locator by Bishop2025 Section 1 for the introduction of the Moebius energy"
+url = "https://doi.org/10.1016/0040-9383(91)90010-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["7.1"]
+
+[[source]]
+id = "HutchinsonTonegawa2000"
+authors = "John E. Hutchinson, Yoshihiro Tonegawa"
+title = "Convergence of phase interfaces in the van der Waals-Cahn-Hilliard theory"
+year = 2000
+venue = "Calculus of Variations and Partial Differential Equations 10"
+doi = "10.1007/pl00013453"
+locator_scheme = "section"
+locator = "the whole work, cited without a locator by Guaraco2018 Section 3.4 for the associated varifolds"
+url = "https://doi.org/10.1007/pl00013453"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.3"]
