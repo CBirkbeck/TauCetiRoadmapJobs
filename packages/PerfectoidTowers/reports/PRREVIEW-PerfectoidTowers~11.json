@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectoidTowers~11",
+  "head": "26bb1fd9868e026fec7fc1ae07bbfdf7eed9103f",
+  "pr": 8211,
+  "folder": "PerfectoidTowers",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since 04add52; checked: the repaired negative control of P8.13 recomputed (two-point swap, V the whole space: 2 classes against 1), the renamed Mathlib lemma opened at the pin, Suggested.lean elaborated (9 sorry warnings only), dependency and section checks rerun with 0 problems, title and description read against the head, fingerprint record compared with the head (stale to_fp, C01), sign-less supplier lists in untouched text (C02). The seeded sample falls in no changed passage.",
+  "text": "9726eadab06b4944",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "26bb1fd9868e026fec7fc1ae07bbfdf7eed9103f",
+   "head": "a5a99137d8a4bd1c62ac628d50c077080953b2a2",
+   "findings": 2,
+   "lines": 10,
+   "folders": [
+    "PerfectoidTowers"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "8132f2a80df40984",
+   "to": "9726eadab06b4944"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in that record file, the `[[section]]` entry `PerfectoidTowers.P8.13` must have `to_fp = \"b69d40fde8b1\"` in place of `\"b778c4a3e52c\"`, keeping its kind `strengthened` and its note.",
+    "where": "goals/fingerprint-changes/PerfectoidTowers-a7997660.toml, P8.13 `to_fp` and a Layer P9 entry",
+    "raised": "PRREVIEW-PerfectoidTowers~11"
+   }
+  ]
+ }
+}
