@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15872 mistakes recorded on the board: 8909 misprints, 4182 errors, 2257 gaps, 524 unparsed bullets.
+15874 mistakes recorded on the board: 8911 misprints, 4182 errors, 2257 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4308,6 +4308,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at §2.7, p.4190 (brooks-2015 line 514): the source says an integral transferred differential is determined up to a unit; it should be a primitive generator of a specified integral eigenline; integrality alone allows nonunit multiples; affects a stated result. Found by RankOneConverse (#1780 at 9fd9f65, 2026-10-28, codex gpt-6-astra).
 - **Misprint** at §8.1, p.4230 (brooks-2015 line 1780): the source says ψ_t has infinity type (6h,−6h) although its defining exponents contain t; it should be (6ht,−6ht), which also makes the subsequent large-t argument work; affects the proof. Found by RankOneConverse (#1780 at 33cda60, 2026-10-27, codex gpt-6-astra).
 - **Misprint** at §8.1, p.4230 (brooks-2015 line 1780): the source says ψ_t has infinity type (6h,−6h); it should be (6ht,−6ht), consistently with its defining exponents and the subsequent large-t argument; affects the proof. Found by RankOneConverse (#1780 at 9fd9f65, 2026-10-28, codex gpt-6-astra).
+
+## BrooksSeiringer24
+
+- **Misprint** at §1, the definition of the Pekar functional before Theorem 1.1, printed p. 2: the source says the potential is minus twice the inverse square root of the Laplacian applied to the real part of the field; it should be minus twice the convolution with the coupling function of its own Hamiltonian, which is `2√π` times larger; affects a stated result; (the constant `m` as displayed). Found by MathematicalQuantumTheoryDictionary (#43685 at 37fe561, 2026-12-23, claude fable).
 
 ## Brouwer-Haemers
 
@@ -17445,6 +17449,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Example 2.7: the source says the fibre of the two-fold covering is the orientations of `Λ ⊗ ξ_x`; it should be those of `det Λ ⊗ ξ_x`, since for even `n` the former do not depend on `ξ`; affects nothing. Found by WrappedFukayaCategoriesDictionary (#35349 at 6dbaa95, 2026-12-15, claude fable).
 - **Error** at Example 2.7: the source says the twofold covering consists of orientations of the tensor product of the Lagrangian subspace with the line; it should be of its determinant tensored with the line, as for even rank the tensor product ignores the line; affects a stated result. Found by WrappedFukayaCategoriesDictionary (#35349 at 84a1a5b, 2026-12-15, claude fable).
 - **Error** at Example 2.7, printed page 7: the source says the two-fold covering of a real line bundle ξ records orientations of the Lagrangian tensored with ξ; it should be orientations of its determinant line tensored with ξ, since in even dimension the tensor product forgets ξ; affects a stated result. Found by WrappedFukayaCategoriesDictionary (#35349 at 84a1a5b, 2026-12-15, claude fable).
+
+## Sellke24
+
+- **Misprint** at §1, the Hamiltonian displayed before (1.1), printed p. 1: the source says the coupling function is `|k|⁻¹` with strength `√α`; it should be carry the constant for which the path weight is `α` times the double integral of (1.2), namely `(√2π|k|)⁻¹` with strength `√(2α)`; affects nothing. Found by MathematicalQuantumTheoryDictionary (#43685 at 37fe561, 2026-12-23, claude fable).
 
 ## SERIES05
 
