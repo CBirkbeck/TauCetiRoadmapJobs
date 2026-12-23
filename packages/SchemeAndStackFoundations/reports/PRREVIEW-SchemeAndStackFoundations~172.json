@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~172",
+  "head": "2c3f8821f88f1b54adbc016c7ac3a9befdc8ca25",
+  "pr": 7673,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 6 changed lines since 825b153: the sentence added to §2.26 (Milnor sequence relating the plain limit to the derived limit) recomputed on Spec C, Spec C(t), i = 0 and an abstract non-Mittag-Leffler tower; previous C02 repaired, C01 partly (a third pull request, #8015, now also adds a §2.26; the description names two), N01 open. Title and description read against the head. Dependency check 0 problems, section check 0 findings, worker's automatic checks all passed, Suggested.lean elaborates with sorry as the only warning (66). Seeded sample lies outside the change.",
+  "text": "6d7e32845ab422b9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c3f8821f88f1b54adbc016c7ac3a9befdc8ca25",
+   "head": "2c3f8821f88f1b54adbc016c7ac3a9befdc8ca25",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "76f2ab8b70e50b6d",
+   "to": "6d7e32845ab422b9"
+  }
+ }
+}
