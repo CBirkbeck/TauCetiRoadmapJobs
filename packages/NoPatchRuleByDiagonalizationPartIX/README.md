@@ -24,7 +24,7 @@ Layer 0 states the inequalities between scale quantities that the routes close w
 - **Constants.** The mesoscopic constants of NoPatchRuleByDiagonalization §4.1 are M° = 2^(B(10^20)) names, the shrink a° = B(2·gap), the block size K° = B(10^950), the width w° = B(1000) and the cost k° = B(10^100); further k_L = B(10^20), Q° = B(10^902), b° = 10^905·T and t° = 4096·b°. In Layer 0, Q₉ = B(10^9), R₁₀ = B(10^10) and Z₁₂ = B(10^12).
 - **The bit language.** Derivability with width w and cost k from a set A of bits on a set Σ, two's-complement digits, presentations with their length and code bits, fastness, easy maps and emissions are those of NoPatchRuleByDiagonalization §1.4; their calculus with costs is NoPatchRuleByDiagonalizationPartIV Layers 1–4. Every cost is an upper bound. {0, …, m − 1} = [m] is presented by its ⌈log₂ m⌉ binary digits (Mathlib `Nat.clog`), products and finite families by juxtaposition, and a finite set through a fixed bijection with [#Y] (NoPatchRuleByDiagonalizationPartIV §2.1); the *number* of a code is that of NoPatchRuleByDiagonalizationPartIV §3.5. The load of a vector is the number of its nonzero coordinates. Lean: `Derivable` and `IntDerivable` (each two's-complement digit by its own derivation); `Presentation`, with `Presentation.bitSet` (the presentation bits), `Presentation.Fast`, `Presentation.Easy` and `Presentation.Emits`; the binary presentation of [k] is `Presentation.fin`, juxtaposition of two presentations `Presentation.prod` and of the copies of one over a finite index set `Presentation.pi`.
 - **Grades.** A *budget* (w, f) is a width w with fuels f(0), f(1), … satisfying f(n) ≥ 4096 and f(n)^32 ≤ f(n + 1) (NoPatchRuleByDiagonalization §4.1, PlanarPricesInPositiveCharacteristic §2.2(f)); a *cubic budget* asks f(n) ≥ 4096 and f(n)³ ≤ f(n + 1). Every budget is cubic. The *grade* n of a budget is the index of the fuel f(n). NoPatchRuleByDiagonalizationPartIV Layer 8 calls a monomial e·T^t·B^b·N^n a grade; that notion enters only the routes of Layer 0, where it is called a monomial. Lean: the conditions on the fuels are `IsBudget` and `IsCubicBudget`; the width is a separate natural number.
-- **Maps and certificates.** Port maps on finite sets, their darts V × {0, 1, 2, 3}, partners (the involution flip), stubs and connectedness are those of the opening of NoPatchRuleByDiagonalization Layer 2; environments and tests, partitions into connected blocks, k-sparseness and the cut size cross(κ) (the number of darts whose partner lies in another block of κ) are those of PlanarPricesInPositiveCharacteristic §2.2; cuts of shrink a and block size K for given names are those of NoPatchRuleByDiagonalization §2.3. A *separator scheme for (M, a, K)* is a finite alphabet Λ, a test on environments of pairs (name in [M], letter) and a key in [M] for each letter, such that on every port map on a finite set with injective names exactly one labelling by Λ passes, and the keys of every passing labelling form a cut of shrink a and block size K for the names (PlanarPricesInPositiveCharacteristic §2.2(e)). The word "loom" always means a loom of NoPatchRuleByDiagonalization §3.5; the grid realisations of NoPatchRuleByDiagonalizationPartIV, which the formal library also calls looms, play no role here. Lean: `PortMap`, with `PortMap.Connected`; flows as `PortMap.IsFlow`, with `wedge`, `area` and `totalArea`; `PortMap.IsDisk` and `PortMap.IsPanel`, the terminal 0 being `IsRootMark`; `PortMap.LimitedBy`, `PortMap.IsConnectedPartition`, `PortMap.SparseUpTo` (k-sparseness) and `PortMap.IsCut`; environments and passing labellings as `PortMap.env` and `PortMap.Passes`; `SeparatorScheme`.
+- **Maps and certificates.** Port maps on finite sets, their darts V × {0, 1, 2, 3}, partners (the involution flip), stubs, connectedness and induced maps are those of the opening of NoPatchRuleByDiagonalization Layer 2; environments and tests, partitions into connected blocks, k-sparseness and the cut size cross(κ) (the number of darts whose partner lies in another block of κ) are those of PlanarPricesInPositiveCharacteristic §2.2; cuts of shrink a and block size K for given names are those of NoPatchRuleByDiagonalization §2.3. A *separator scheme for (M, a, K)* is a finite alphabet Λ, a test on environments of pairs (name in [M], letter) and a key in [M] for each letter, such that on every port map on a finite set with injective names exactly one labelling by Λ passes, and the keys of every passing labelling form a cut of shrink a and block size K for the names (PlanarPricesInPositiveCharacteristic §2.2(e)). The word "loom" always means a loom of NoPatchRuleByDiagonalization §3.5; the grid realisations of NoPatchRuleByDiagonalizationPartIV, which the formal library also calls looms, play no role here. Lean: `PortMap`, with `PortMap.Connected`; flows as `PortMap.IsFlow`, with `wedge`, `area` and `totalArea`; `PortMap.IsDisk` and `PortMap.IsPanel`, the terminal 0 being `IsRootMark`; `PortMap.LimitedBy`, `PortMap.IsConnectedPartition`, `PortMap.SparseUpTo` (k-sparseness) and `PortMap.IsCut`; environments and passing labellings as `PortMap.env` and `PortMap.Passes`; `SeparatorScheme`.
 - **Values.** Soups, their validity, values S_φ and group sparsity, smallness and fastness of types A and B, hosts, wirings, pin counts, values F_φ and fast hosts are those of ArithmeticTensorPricesPartII §8.1 with the values of NoPatchRuleByDiagonalization §3.1. Sockets, their reverses, balance and realisation are those of NoPatchRuleByDiagonalization §3.3; kits on b ≥ 1 terminals over a set Δ, configurations at x ∈ {0, 1}^b with their costs and weights, cost gates Γ = (g, l, τ) with acceptance and the coefficient κ_φ, bundle values BV_Γ, slabs within a size and a width, compressions at (z, t) and the compression property CP_φ are those of its §§3.3–3.4; looms, woven labellings, weavable and valid multisets and loom values ℒ_φ(x) are those of its §3.5; PA_φ and (I3_φ) are those of its §§4.2–4.3. Lean: `Soup`, with `Soup.exponentSum`, `Soup.Valid`, `Soup.value`, `Soup.groupSparsity`, `Soup.SmallA`, `Soup.Fast` and `Soup.FastA`; `Host`, with `Host.pinCount`, `Host.value` and `Host.Fast`; `sockets`, `Balanced` and `PortMap.Realises`; the assembly condition and configurations as `Assembles` and `IsConfiguration`; local rules as `LocalRule`, with `LocalRule.Small`; kits as `Kit`, with `Kit.Assembles`, `Kit.IsConfig`, `Kit.cost` and `Kit.weightOf`; `CostGate`, with `CostGate.Accepts` and the coefficient `CostGate.coeff`; `bundleValue`; `Slab`, with `Slab.value` and `Slab.Within`; `HasCompression` and `CompressionProperty`; looms as `Loom`, with `Loom.Weavable`, `Loom.exponentSum`, `Loom.Valid` and `Loom.value`; phase A as `PhaseA`. A kit there has no heat, which every definition of a compression forgets (NoPatchRuleByDiagonalization §3.3).
 - **Multisets.** ⟦f⟧ is the multiset of the values of a function f on a finite set, and #X the number of elements of X; the facts (M1)–(M5) on such multisets are those of NoPatchRuleByDiagonalizationPartVII §0.1. [P] is 1 if P holds and 0 otherwise.
 - **Classes.** (SR), (GA) and (MS) are the named statements of NoPatchRuleByDiagonalization §4.1, which are PlanarPricesInPositiveCharacteristic §2.2(b), (f) and (g). A statement "given (X)" takes the class as a hypothesis and holds as far as the class does. (GA) is proved in 1.3 and (MS), given (GA), in 3.3; the route of (SR) is NoPatchRuleByDiagonalizationPartII §4.3. Lean: `SparseMinorClass`, `GAClass` (1.1) and `MSClass` (3.3).
@@ -37,7 +37,7 @@ Layer 0 states the inequalities between scale quantities that the routes close w
 
 Every cost route below closes with an inequality between natural numbers built from the scale. This layer states the 46 such inequalities in the forms the routes use. Each section is a theorem: the inequalities it lists hold at every scale. Fourteen of them are written in the formal library (M1–M8, A1 and A2, and F1, F2, W1 and W2 inside the cost proofs); the other 32 are goals that the library's proofs close without printing them, and their forms here are reconstructions from the steps they close.
 
-Route, common to the five sections: replace the left side by an upper bound that is one monomial, and compare exponents. For natural numbers x ≤ y, B(x) ≤ B(y), and 2^u ≤ 2^v when u ≤ v; each remaining comparison is one between monomials e·T^t·B(b)·N^n at a scale, which the order of monomials decides (NoPatchRuleByDiagonalizationPartIV §8.1(b), with every coefficient e ≤ 10^5000 where that section asks it). The scale facts used are T > 10^5000, B(1) = 2^T ≥ 2T and L, N, n ≥ 1.
+Route, common to the five sections: replace the left side by an upper bound that is one monomial, and compare exponents. For natural numbers x ≤ y, B(x) ≤ B(y), and 2^u ≤ 2^v when u ≤ v; each remaining comparison is one between monomials e·T^t·B(b)·N^n at a scale, which the order of monomials decides (NoPatchRuleByDiagonalizationPartIV §8.1(b), with every coefficient e ≤ 10^5000 where that section asks it). The scale facts used are T > 10^5000, B(1) = 2^T ≥ T² ≥ 2T and L, N, n ≥ 1.
 
 ### 0.1 Budgets of the mesoscopic separator
 
@@ -259,7 +259,7 @@ Prove: the environment presentation has length len c + 4(len c + 2), and it is f
 
 Proved in OAI26lib at D/SeparatorFast.lean (Separator.Fast.port, Info, label, sumRow, header, round, roundInput, alphabet, input) and D/MesoSpec.lean (Codec.port, Codec.env, Codec.len_port, Codec.fast_port, Codec.easy_env_iff, Codec.Easy.self, Codec.Easy.nbr, Codec.Fast.env, Codec.len_env). Lean: the environment presentation is `Presentation.env`.
 
-*Needs:* NoPatchRuleByDiagonalizationPartIV §§2.1, 2.2 and 2.3; NoPatchRuleByDiagonalization §1.4; PlanarPricesInPositiveCharacteristic §2.2; NoPatchRuleByDiagonalizationPartIII §§1.2, 2.2, 7.1, 7.2 and 7.3.
+*Needs:* 1.1; NoPatchRuleByDiagonalizationPartIV §§2.1, 2.2 and 2.3; NoPatchRuleByDiagonalization §1.4; PlanarPricesInPositiveCharacteristic §2.2; NoPatchRuleByDiagonalizationPartIII §§1.2, 2.2, 7.1, 7.2 and 7.3.
 
 Route: the presentation of a port has 2 bits and is fast at 3 (NoPatchRuleByDiagonalizationPartIV §2.2, a presentation of length at most r); the product of c with it is fast at k + 4, the family of four such at 4(k + 5), and the product with c at 5k + 21 ≤ 5k + 24 (NoPatchRuleByDiagonalizationPartIV §2.2). The lengths add. Easiness into products and families is component by component (NoPatchRuleByDiagonalizationPartIV §2.3).
 
@@ -318,7 +318,7 @@ The environment presentation of a code of length 3; the 3074 statistics; the led
 
 ### Dependencies
 
-2.1 uses NoPatchRuleByDiagonalizationPartIV §§2.1, 2.2 and 2.3, NoPatchRuleByDiagonalization §1.4, PlanarPricesInPositiveCharacteristic §2.2 and NoPatchRuleByDiagonalizationPartIII §§1.2, 2.2, 7.1, 7.2 and 7.3. 2.2 uses 1.2, 1.3, 2.1 and NoPatchRuleByDiagonalizationPartIII §§1.2, 2.1, 2.2, 5.1, 6.1, 6.2, 7.1, 7.2 and 7.3.
+2.1 uses 1.1, NoPatchRuleByDiagonalizationPartIV §§2.1, 2.2 and 2.3, NoPatchRuleByDiagonalization §1.4, PlanarPricesInPositiveCharacteristic §2.2 and NoPatchRuleByDiagonalizationPartIII §§1.2, 2.2, 7.1, 7.2 and 7.3. 2.2 uses 1.2, 1.3, 2.1 and NoPatchRuleByDiagonalizationPartIII §§1.2, 2.1, 2.2, 5.1, 6.1, 6.2, 7.1, 7.2 and 7.3.
 
 ## Layer 3: The mesoscopic separator
 
@@ -451,7 +451,7 @@ The record with two equal stub sockets; the record with a repeated socket; a con
 
 ## Layer 5: Regular looms and the soup of a cut
 
-A loom (NoPatchRuleByDiagonalization §3.5) sums over multisets of labels that can be woven into some map. When every valid multiset weaves in exactly one way, on a connected sparse map, a separator scheme can label that map, and the environments of (label, letter) pairs, charged so that a soup's validity forces balance of their sockets, form a soup with the loom's value. This layer defines regularity, proves the count of values of a connected partition, builds the soup of a cut, and proves its value and its smallness.
+The value of a loom at an input (NoPatchRuleByDiagonalization §3.5) adds one weighted term for each multiset of labels that passes the loom's checks there and labels some port map on which the loom's test holds at every vertex. When every valid multiset weaves in exactly one way, on a connected sparse map, a separator scheme can label that map, and the environments of (label, letter) pairs, charged so that a soup's validity forces balance of their sockets, form a soup with the loom's value. This layer defines regularity, proves the count of values of a connected partition, builds the soup of a cut, and proves its value and its smallness.
 
 Fix a loom ℒ: labels R, a test on environments, marks, labels (p, β) ∈ P × {0, 1}, exponents, weights in {−1, 0, 1} and charges in ℤ^Δ, Δ finite.
 
@@ -469,7 +469,7 @@ Route detail: definitions; the API by unfolding them.
 
 **Checks.**
 
-- *Uniqueness of the map matters.* For the one-vertex loom whose test accepts every environment, the labelling of one vertex is woven on all ten port maps on one vertex, so it is not neat; regularity asks more than weavability.
+- *Uniqueness of the map matters.* For the loom with one label whose test accepts every environment, the labelling of one vertex is woven on all ten port maps on one vertex, so it is not neat; regularity asks more than weavability.
 
 ### 5.2 Values of a connected partition
 
@@ -516,7 +516,7 @@ In the setting of 5.3, prove:
 
 Proved in OAI26lib at D/PhaseALoom.lean (sum_money, sum_ticket, money_le_iff, soup_charges, soup_exponent, soup_term, soup_valid_iff, Certified, of_match, flatten_valid, flatten, lift_neat, bijective_flatten, soup_val, sum_key_load_le, money_sparse, sparsity_le, sparse_result, smallA), at the mesoscopic constants. Lean: `Loom.value_soupOfCut` ((ii), the equality of values) and `Loom.smallA_soupOfCut` ((iii)).
 
-*Needs:* 0.2, 4.1, 4.3, 5.1, 5.2, 5.3; NoPatchRuleByDiagonalization §§2.3, 3.3 and 3.5; NoPatchRuleByDiagonalizationPartVIII §0.1; NoPatchRuleByDiagonalizationPartVII §0.1; ArithmeticTensorPricesPartII §8.1; NoPatchRuleByDiagonalizationPartIV §4.6.
+*Needs:* 0.2, 4.1, 4.3, 5.1, 5.2, 5.3; NoPatchRuleByDiagonalization §§2.3, 3.1, 3.3 and 3.5; NoPatchRuleByDiagonalizationPartVIII §0.1; NoPatchRuleByDiagonalizationPartVII §0.1; ArithmeticTensorPricesPartII §8.1; NoPatchRuleByDiagonalizationPartIV §4.6.
 
 Route:
 
@@ -538,7 +538,7 @@ The loom whose test accepts everything; the connected maps on at most three vert
 
 ### Dependencies
 
-5.1 uses NoPatchRuleByDiagonalization §3.5 and PlanarPricesInPositiveCharacteristic §2.2. 5.2 uses NoPatchRuleByDiagonalization Layer 2, PlanarPricesInPositiveCharacteristic §2.2 and Mathlib. 5.3 uses 4.1, 5.1, NoPatchRuleByDiagonalization §§2.3, 3.3, 3.5 and 4.1, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.2. 5.4 uses 0.2, 4.1, 4.3, 5.1, 5.2, 5.3, NoPatchRuleByDiagonalization §§2.3, 3.3 and 3.5, NoPatchRuleByDiagonalizationPartVIII §0.1, NoPatchRuleByDiagonalizationPartVII §0.1, ArithmeticTensorPricesPartII §8.1 and NoPatchRuleByDiagonalizationPartIV §4.6.
+5.1 uses NoPatchRuleByDiagonalization §3.5 and PlanarPricesInPositiveCharacteristic §2.2. 5.2 uses NoPatchRuleByDiagonalization Layer 2, PlanarPricesInPositiveCharacteristic §2.2 and Mathlib. 5.3 uses 4.1, 5.1, NoPatchRuleByDiagonalization §§2.3, 3.3, 3.5 and 4.1, ArithmeticTensorPricesPartII §8.1 and PlanarPricesInPositiveCharacteristic §2.2. 5.4 uses 0.2, 4.1, 4.3, 5.1, 5.2, 5.3, NoPatchRuleByDiagonalization §§2.3, 3.1, 3.3 and 3.5, NoPatchRuleByDiagonalizationPartVIII §0.1, NoPatchRuleByDiagonalizationPartVII §0.1, ArithmeticTensorPricesPartII §8.1 and NoPatchRuleByDiagonalizationPartIV §4.6.
 
 ## Layer 6: Buses and deals on the cube
 
@@ -654,7 +654,7 @@ Let f : V → records be woven on G, V finite, and let its marked labels be the 
 
 Proved in OAI26lib at D/PhaseAWeave.lean (Bus.linked, Linked.slot, Snapshot, Local, inner, inner_flip, inner_match, rooted, roots, panel, pin, head_eq, line, pair, call, head_call, valid, deal, deal_records, extract).
 
-*Needs:* 6.1, 6.2, 6.3, 6.4; NoPatchRuleByDiagonalization §§3.3 and 3.4; NoPatchRuleByDiagonalizationPartII §5.1; PlanarPricesInPositiveCharacteristic §2.2; NoPatchRuleByDiagonalizationPartVII §0.1.
+*Needs:* 6.1, 6.2, 6.3, 6.4; NoPatchRuleByDiagonalization Layer 2; NoPatchRuleByDiagonalization §§3.3 and 3.4; NoPatchRuleByDiagonalizationPartII §5.1; PlanarPricesInPositiveCharacteristic §2.2; NoPatchRuleByDiagonalizationPartVII §0.1.
 
 Route detail: in full, as written in (i)–(v); (ii) reads the marked vertices through (M2) of NoPatchRuleByDiagonalizationPartVII §0.1.
 
@@ -696,7 +696,7 @@ The cable read from opposite ends at n = 2; the scale's n ≥ 1.
 
 ### Dependencies
 
-7.1 uses 6.1–6.4, NoPatchRuleByDiagonalization §§3.3 and 3.4, NoPatchRuleByDiagonalizationPartII §5.1, PlanarPricesInPositiveCharacteristic §2.2 and NoPatchRuleByDiagonalizationPartVII §0.1. 7.2 uses 5.1, 6.1–6.4, NoPatchRuleByDiagonalization §§3.3, 3.4 and 4.1, NoPatchRuleByDiagonalizationPartII §5.1 and NoPatchRuleByDiagonalizationPartVII §§0.1 and 1.1. 7.3 uses 7.1, 7.2 and NoPatchRuleByDiagonalization §4.1.
+7.1 uses 6.1–6.4, NoPatchRuleByDiagonalization Layer 2, NoPatchRuleByDiagonalization §§3.3 and 3.4, NoPatchRuleByDiagonalizationPartII §5.1, PlanarPricesInPositiveCharacteristic §2.2 and NoPatchRuleByDiagonalizationPartVII §0.1. 7.2 uses 5.1, 6.1–6.4, NoPatchRuleByDiagonalization §§3.3, 3.4 and 4.1, NoPatchRuleByDiagonalizationPartII §5.1 and NoPatchRuleByDiagonalizationPartVII §§0.1 and 1.1. 7.3 uses 7.1, 7.2 and NoPatchRuleByDiagonalization §4.1.
 
 ## Layer 8: One compression of a fast host
 
@@ -812,7 +812,7 @@ Prove: given (MS), if a loom ℒ is regular and fast with a presentation c of it
 
 Proved in OAI26lib at D/PhaseASpeed.lean (row_fast, ticket_easy, tiny_fast, fastA, Loom.exists_soup), taking the class HasMeso of D/MesoSpec.lean, which is (MS).
 
-*Needs:* 0.5, 2.1, 4.2, 5.3, 5.4, 9.2; NoPatchRuleByDiagonalization §4.1; NoPatchRuleByDiagonalizationPartIV §§1.5, 2.2, 2.3, 3.4, 3.5 and 4.2; ArithmeticTensorPricesPartII §8.1.
+*Needs:* 0.5, 2.1, 4.2, 5.3, 5.4, 9.2; NoPatchRuleByDiagonalization §§3.1 and 4.1; NoPatchRuleByDiagonalizationPartIV §§1.5, 2.2, 2.3, 3.4, 3.5 and 4.2; ArithmeticTensorPricesPartII §8.1.
 
 Route. *Value and smallness* (in full): len c ≤ k_L, so 2^(len c) ≤ M°, and the number of a code (NoPatchRuleByDiagonalizationPartIV §3.5) is an injection ν : R → [M°], easy at cost 0 together with the code. (MS) gives a scheme 𝒮; take A = S(𝒮, ν) of 5.3. Its value and its smallness are 5.4(ii) and (iii). *Fast of type A, width B(1000) and cost B(10^200)* (an outline, the library's steps in order): rows are presented by the environment presentation of colours (c followed by the presentation of the letters), restricted to the good ones: fast at 6·k_L + 6·k° + 31 ≤ B(10^200) (D1), the goodness test being the loom's test and the test of 𝒮 composed with maps easy at cost 0. Keys by binary digits, fast at 3(B(10^20) + 3) (D2). Coordinates: receipts at L + 4 ≤ k_L (D3), Δ by ⌈log₂ #Δ⌉ ≤ B(1) ≤ w° bits at B(1) + 1 ≤ k_L (W1, D4), and pairs of darts of colours, in all at most 30·k_L + 18·k° + 119 (D5). The key is that of 𝒮, of cost k° (D6); thresholds are constant; weight and exponent are read from the base, at cost k_L ≤ B(10^200) (W2). Charges: money by two single entries (2k_L + 2), the loom's charges by a dense emission (#Δ ≤ k_L, (D7)), socket charges by 4.2 at k = 1, cost 8, together 3k_L + 10 (D8); the charges of a processor 2k_L + 2 (D9).
 
@@ -824,7 +824,7 @@ The numbering of the labels of a fast loom into [M°], room for 2^(k_L) = M° co
 
 ### Dependencies
 
-10.1 uses 0.5, 2.1, 4.2, 5.3, 5.4, 9.2, NoPatchRuleByDiagonalization §4.1, NoPatchRuleByDiagonalizationPartIV §§1.5, 2.2, 2.3, 3.4, 3.5 and 4.2, and ArithmeticTensorPricesPartII §8.1.
+10.1 uses 0.5, 2.1, 4.2, 5.3, 5.4, 9.2, NoPatchRuleByDiagonalization §§3.1 and 4.1, NoPatchRuleByDiagonalizationPartIV §§1.5, 2.2, 2.3, 3.4, 3.5 and 4.2, and ArithmeticTensorPricesPartII §8.1.
 
 ## Layer 11: Phase A
 
@@ -890,7 +890,7 @@ This roadmap owns:
 
 Stated by other roadmaps and not restated here:
 
-- NoPatchRuleByDiagonalization: readings, nearness and its calculus (§§1.1–1.2), scales (§1.3), the bit language (§1.4), port maps and cuts (Layer 2, §2.3), values of soups and hosts (§3.1), sockets, balance and realisation (§3.3), kits, configurations, cost gates, bundle values, slabs, compressions and CP_φ (§3.4), looms (§3.5), the classes (SR), (GA), (MS) as named statements (§4.1), PA_φ (§4.2) and (I3_φ) with its relations to the suppliers (§4.3).
+- NoPatchRuleByDiagonalization: readings, nearness and its calculus (§§1.1–1.2), scales (§1.3), the bit language (§1.4), port maps, their induced maps and cuts (Layer 2, §2.3), values of soups and hosts (§3.1), sockets, balance and realisation (§3.3), kits, configurations, cost gates, bundle values, slabs, compressions and CP_φ (§3.4), looms (§3.5), the classes (SR), (GA), (MS) as named statements (§4.1), PA_φ (§4.2) and (I3_φ) with its relations to the suppliers (§4.3).
 - NoPatchRuleByDiagonalizationPartIV: the rules of derivation, presentations, arithmetic and emissions with their costs (Layers 1–4), the slab theorem (§6.4) and the order of monomials (§8.1).
 - NoPatchRuleByDiagonalizationPartII: cable assemblies over the cube, their constancy, connectedness and limitation (§5.1); the route of (SR) (§4.3).
 - NoPatchRuleByDiagonalizationPartV §0.1: the fastness of the presentations of pins, headers, cables and arguments of a host.
@@ -921,8 +921,8 @@ Not in this part: the supply of the classes and of the inputs to the final state
 - §1.1 and §1.2: readings, ω_φ, μ_φ, nearness and its calculus, in particular (b)(ii), the sum of at most 2^k terms each err(n)-near (8.3).
 - §1.3: scales and the existence of large ones (Layer 0, 3.2, 6.1).
 - §1.4: derivability, presentations, easy maps, emissions and their monotonicity (Layers 1, 2, 4, 6, 8 and 9).
-- Layer 2 and §2.3: port maps and cuts of shrink a and block size K for given names (Layer 5).
-- §3.1: wirings, pin counts and host values (6.1, 8.2).
+- Layer 2 and §2.3: port maps, their connectedness and induced maps, and cuts of shrink a and block size K for given names (Layer 5; Layer 2 also in 7.1).
+- §3.1: wirings, pin counts, and the values of soups and hosts in a reading (5.4, 6.1, 8.2, 10.1).
 - §3.3: sockets, balance and realisation, with (a)(i) (Layers 4–7).
 - §3.4: kits, configurations, costs, cost gates, κ_φ, bundle values, slabs, compressions and CP_φ (Layers 6–9, 11).
 - §3.5: looms, woven labellings, weavable and valid multisets and loom values (Layers 5, 6, 9).

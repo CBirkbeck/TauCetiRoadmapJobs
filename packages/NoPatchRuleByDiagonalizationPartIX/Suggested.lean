@@ -28,7 +28,7 @@ Stated here, for a reading `φ` that is dyadic or modulo an integer `m ≥ 2`:
 
 The objects of NoPatchRuleByDiagonalization (readings, nearness, scales, the bit language, port
 maps, panels and cuts, soups and hosts, sockets, kits, configurations, cost gates, bundle values,
-slabs, compressions, the compression property, looms and phase A), of
+slabs, compressions, the compression property, looms and phase A) and of
 PlanarPricesInPositiveCharacteristic §2.2 (environments and tests, limited and sparse maps,
 separator schemes, amounts and the classes (SR), (GA) and (MS)) that these statements use are
 restated here as those roadmaps define them; a roadmap file cannot import another. A kit here has
