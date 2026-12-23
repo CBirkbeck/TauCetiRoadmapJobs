@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencilsPartIII~1",
+  "head": "a6d41fb4d9d88c63e6c617906cb061e43ebe72f4",
+  "pr": 8113,
+  "folder": "TwistedBundlesAndHermitianPencilsPartIII",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Scope: decision 1 (OAI26lib carries every headline and notion). Seeded sample of 15 targets plus 17.1, 21.1, 24.1, 25.1 checked against OAI26lib at 25d68c0; OAI26TCD, MRR20, Elkik and StacksEtale locators checked; all correct. Automatic checks all passed; depcheck 0 problems, section check 0 findings; Suggested.lean elaborates with no declaration. R01 (P2): a probe shows descent 18.2 statable at the pins via the canonical exchange morphism of extension by zero (built from Tau Ceti adjunction and isomorphisms), contradicting the docstring and Conventions (vii). Corrections: SSF §5.14 id shared with #6898; PR description on the Lean file; 22.4 route nonconstancy reason. 80 supplier citations resolved; supplier additions F.2.8, 5.14, A1.17 checked as used. Filed text: no departures.",
+  "text": "a4a67bb78f7dc3e3",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: confirmed (main has `### 5.13` last; the open SchemeAndStackFoundations revision adds `### 5.14 Segre classes of cones and of closed subschemes`, this pull request adds `### 5.14 Dilatations of a",
+    "where": "SchemeAndStackFoundations §5.14, renumbered by whichever pull request merges second",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartIII~1"
+   }
+  ]
+ }
+}
