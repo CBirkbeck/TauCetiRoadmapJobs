@@ -44,10 +44,11 @@ Layer 1 below proves two general facts of linear algebra that later layers use i
     - Its class Extraction bundles 4.1, 4.2, 4.4, 4.3 and the existence of an extractor over infinite fields.
   - The following have no counterpart in the library, and their statements and routes are given in full, here or in DeformationAndDerivedPatchingAlgebra §7.11 and ZeroDimensionalIdeals §2.5:
     - the general statement 1.1 (the library has its case of an infinite field and a finite-dimensional space);
+    - the general statement 1.2 (the library has its case of X and Y finite-dimensional of the same dimension);
     - the length test for freeness (DeformationAndDerivedPatchingAlgebra §7.11) and the monomial ideals of truncated polynomial rings (ZeroDimensionalIdeals §2.5) in general; the library has their cases for the ring A_(m,B);
     - the staircases and tails of 2.4 for every κ and every n;
     - frames and extractors over finite fields with at least 2d elements.
-  - Transport along equal kernels (1.2) is the library's general statement Extraction/Near.lean, gauge, with the same hypotheses.
+  - Transport along equal kernels (1.2), for X and Y finite-dimensional of the same dimension, is the library's statement Extraction/Near.lean, gauge, with the same hypotheses.
   - The library is machine-written and unrefereed. It proves each statement at its Locator in the library's form, apart from the forms listed above as having no counterpart there. Every route below is written out from Mathlib, Tau Ceti, RankTestsAndBlockApproximation, DeformationAndDerivedPatchingAlgebra §7.11, ZeroDimensionalIdeals §2.5 and earlier sections, and no statement rests on the library.
 - **Formal statements.**
   - The companion Lean file states, against the pinned Mathlib and in the namespace of this roadmap, the headlines 1.1, 2.3(a), 2.4, 4.1, 4.2, 4.3, 4.4, 6.4, 6.5(a) and the second claim of 6.5(c); each declaration is named at its section. 6.5(b) follows in one step from the definitions of an extractor and of approximability, and the first claim of 6.5(c) is 6.5(b) for a constant family; neither is stated there.
@@ -58,7 +59,7 @@ Layer 1 below proves two general facts of linear algebra that later layers use i
 
 ## Layer 1: Common complements and transport along equal kernels
 
-This layer proves two general statements of linear algebra, each at the generality of its subject. Later layers use them in special cases: common complements for frames (5.3), and transport along equal kernels for the comparison of frames (5.6).
+This layer proves two general statements of linear algebra, for spaces of any dimension. Later layers use them in special cases: common complements for frames (5.3), and transport along equal kernels for the comparison of frames (5.6).
 
 ### 1.1 Common complements of finitely many subspaces
 
@@ -70,7 +71,7 @@ Route:
 - Suppose U_j is built, with j < n. Each f_i⁻¹(f_i(U_j)) is a proper subspace of X, because f_i is onto and f_i(U_j) ≠ Z_i. As #I < #K, X is not the union of these subspaces (Mathlib `Submodule.iUnion_ssubset_of_forall_ne_top_of_card_lt`), so some y lies in none of them. Then U_(j+1) = U_j + Ky has dimension j + 1. So has each f_i(U_(j+1)) = f_i(U_j) + K·f_i(y).
 - At j = n, each f_i restricted to U_n is onto a space of its own dimension, hence bijective (Mathlib `LinearMap.injective_iff_surjective_of_finrank_eq_finrank`).
 
-For two maps and X finite-dimensional, no hypothesis on K is needed: this case is Tau Ceti `Submodule.exists_isCompl_isCompl_of_finrank_eq`, over any division ring. The family form belongs with that two-subspace form in the linear algebra of Tau Ceti.
+For two maps and X finite-dimensional, no hypothesis on K is needed. In the form of subspaces this case is Tau Ceti `Submodule.exists_isCompl_isCompl_of_finrank_eq`, over any division ring. In the form of maps, for two surjective maps onto one space W, it is Tau Ceti `LinearMap.exists_injective_comp_of_surjective`, also over any division ring: some linear map L : W → X makes both composites with L injective, and its range is a common complement of the two kernels. The family form belongs with these two-map forms in the linear algebra of Tau Ceti.
 
 Locator: OAI26lib, Extraction/Frame.lean, simultaneous. This is the case K infinite, X finite-dimensional and I nonempty, through Mathlib `Submodule.exists_forall_notMem_of_forall_ne_top`; the form with #I < #K is not in the library.
 
@@ -79,31 +80,32 @@ Locator: OAI26lib, Extraction/Frame.lean, simultaneous. This is the case K infin
 **Checks.**
 
 - *The hypothesis on K cannot be dropped.* Over 𝔽₂, the three lines of 𝔽₂² have no common complement. A complement would be a line meeting each of the three lines only in 0, but every line of 𝔽₂² is one of them. Here #I = 3 > 2 = #K.
-- *The hypothesis is not necessary.* Two lines of 𝔽₂² have the third line as a common complement, although #I = 2 = #K. This is Tau Ceti's two-subspace form.
+- *The bound is not sharp.* Two lines of 𝔽₂² have the third line as a common complement, although #I = 2 = #K. In general #I ≤ #K suffices, because a vector space over K is not the union of #K or fewer proper subspaces. Indeed, take a cover by proper subspaces in which no member is redundant, take u in the first member and in no other, and v outside the first. The #K vectors v + cu (c ∈ K) avoid the first member, and each other member holds at most one of them, so the cover has at least #K + 1 members. The strict bound of 1.1 is that of the Mathlib avoidance lemma used in the route.
 - *Degenerate.* For n = 0, or I empty, U = 0 works.
 - *X need not be finite-dimensional.* Let K be infinite and X = K^(ℕ), the finitely supported sequences, with W_1 = {x : x_0 = 0} and W_2 = {x : x_1 = 0}, both of codimension 1. The line U = K·(e_0 + e_1) lies in neither, so it is a complement of each, as the statement for the quotient maps X → X/W_i gives. A form restricted to finite-dimensional X says nothing here.
 
 ### 1.2 Transport along equal kernels
 
-Prove: let Z be any space, and α : Z → X and β : Z → Y linear maps with ker α = ker β, where X and Y are finite-dimensional of the same dimension. Then β = u ∘ α for some linear isomorphism u : X → Y.
+Prove: let Z be any space, and α : Z → X and β : Z → Y linear maps with ker α = ker β, where X and Y are isomorphic and α(Z) is finite-dimensional. Then β = u ∘ α for some linear isomorphism u : X → Y. In particular, this holds when X and Y are finite-dimensional of the same dimension.
 
 Route:
 - α and β induce isomorphisms Z/ker α ≅ α(Z) and Z/ker β ≅ β(Z) (Mathlib `LinearMap.quotKerEquivRange`). Together they give an isomorphism φ : α(Z) → β(Z) with φ ∘ α = β.
-- Choose an isomorphism e : Y → X (Mathlib `LinearEquiv.ofFinrankEq`).
-- The isomorphism e ∘ φ between the subspaces α(Z) and e(β(Z)) of X extends to an automorphism g of X (Mathlib `Submodule.exists_linearEquiv_restrict_eq`). Take u = e⁻¹ ∘ g.
+- Choose an isomorphism e : Y → X. When X and Y are finite-dimensional of the same dimension, Mathlib `LinearEquiv.ofFinrankEq` gives one.
+- The isomorphism e ∘ φ between the subspaces α(Z) and e(β(Z)) of X extends to an automorphism g of X (Mathlib `Submodule.exists_linearEquiv_restrict_eq`, which asks only α(Z) to be finite-dimensional). Take u = e⁻¹ ∘ g.
 
-Locator: OAI26lib, Extraction/Near.lean, gauge.
+Locator: OAI26lib, Extraction/Near.lean, gauge. This is the case X and Y finite-dimensional of the same dimension; the form with isomorphic X and Y and α(Z) finite-dimensional is not in the library.
 
 *Needs:* Mathlib `LinearMap.quotKerEquivRange`, `LinearEquiv.ofFinrankEq`, `Submodule.exists_linearEquiv_restrict_eq`.
 
 **Checks.**
 
-- *Equal dimensions cannot be dropped.* Take Z = X = k, Y = k², α the identity and β the inclusion of the first axis. Both kernels are 0, but no isomorphism k → k² exists.
+- *Isomorphic targets cannot be dropped.* Take Z = X = k, Y = k², α the identity and β the inclusion of the first axis. Both kernels are 0, but no isomorphism k → k² exists.
+- *α(Z) finite-dimensional cannot be dropped.* Take Z = X = Y = k^(ℕ), the finitely supported sequences, α the identity and β the shift e_n ↦ e_(n+1). Both kernels are 0 and X = Y, but β = u ∘ α forces u = β, which misses e_0 and so is not an isomorphism.
 - *u is not unique.* For α = β = 0, every isomorphism X → Y works.
 
 ### Examples
 
-Three lines of 𝔽₂², and two of them; two hyperplanes of the infinite-dimensional space K^(ℕ); maps with equal kernels into spaces of different dimensions.
+Three lines of 𝔽₂², and two of them; two hyperplanes of the infinite-dimensional space K^(ℕ); maps with equal kernels into spaces of different dimensions; the identity and the shift of k^(ℕ).
 
 ### Dependencies
 
@@ -192,7 +194,7 @@ Locator: OAI26lib, Extraction/Corner.lean (Full, Full.head, flipMon, Laws.zero_c
 
 **Checks.**
 
-- *mB > 0 cannot be dropped.* For m = 0 the zero corner has size (0, B, r) for every r, but J/𝔪J = 0 has dimension 0, not r.
+- *mB > 0 cannot be dropped.* For m = 0 the zero corner has size (0, B, r) for every r, but for r ≥ 1 its J/𝔪J = 0 has dimension 0, not r.
 - The product of r copies of A_(m,B) has size (m, B, r), and the classes of the r unit vectors form a basis of J/𝔪J.
 - *The opposite monomial, not the monomial.* In A_(2,2) with f(1) = 1, the family z with z_11 = 1 and every other entry 0 has syn_f(z) = xt. The monomial xt of the position (1, 1) kills xt, yet z_11 ≠ 0. The opposite monomial of (1, 1) is 1, which does not kill xt.
 
@@ -279,7 +281,7 @@ Route: b ≥ (2ch + 2)N ≥ 2 and P = b² ≥ b. Then m = hP ≥ P, and c < 2ch 
 
 Locator: OAI26lib, Codes.lean (Setup, Setup.P, Setup.m, Setup.B, Setup.s, Setup.Λ, Site, Y, W, Setup.Allowed) and Extraction/Taper.lean (b_pos, b_le, Ppos, Pm, s_eq, ds, PB, Allowed.le).
 
-*Needs:* nothing beyond the libraries.
+*Needs:* 2.4 (for the last Check only).
 
 **Checks.**
 
@@ -355,7 +357,7 @@ Prove: a site-injective morphism φ : A → D gives that A agrees with D at ever
 
 Locator: OAI26lib, Codes.lean (Code.Frames, Code.Agrees, Corner.Hom.mon, Code.Hom.agrees).
 
-*Needs:* RankTestsAndBlockApproximation §1.1; 2.1, 3.1, 3.3.
+*Needs:* RankTestsAndBlockApproximation §1.1; 2.1, 3.1, 3.3; 2.4 and 3.2 (for the first Check only).
 
 **Checks.**
 
@@ -389,7 +391,7 @@ The smallest setup; the family equal to 1 at Y_0 and 0 elsewhere; the zero code;
 
 ### Dependencies
 
-3.1 uses only arithmetic. 3.2 uses 2.1, 2.3 and 3.1. 3.3 uses 2.1 and 3.2. 3.4 uses 2.1, 3.1 and 3.3, and RankTestsAndBlockApproximation §1.1. 3.5 uses 3.2, 3.3 and 3.4, and RankTestsAndBlockApproximation §§1.1–1.3.
+3.1 uses only arithmetic, and its last Check uses 2.4. 3.2 uses 2.1, 2.3 and 3.1. 3.3 uses 2.1 and 3.2. 3.4 uses 2.1, 3.1 and 3.3, and RankTestsAndBlockApproximation §1.1. Its first Check also uses 2.4 and 3.2. 3.5 uses 3.2, 3.3 and 3.4, and RankTestsAndBlockApproximation §§1.1–1.3.
 
 ## Layer 4: Goodness
 
@@ -686,11 +688,11 @@ Approximability descends along short exact sequences and iterated extensions onc
 Prove, for tuples t, u, v and x on an alphabet and finite sets I and J:
 
 - t × 0 ≅ t, t × u ≅ u × t, (t × u) × v ≅ t × (u × v), and t^(I ⊔ J) ≅ t^I × t^J;
-- if t ≅ u, then t × v ≅ u × v;
+- if t ≅ u, then t × v ≅ u × v (RankTestsAndBlockApproximation §1.1 for families of two: products of termwise isomorphic families are isomorphic);
 - if t → u → v is short exact through f and g, then t → u × x → v × x is short exact through w ↦ (f(w), 0) and (y, z) ↦ (g(y), z);
 - if t ≅ u and u is δ-near v, then t is δ-near v.
 
-These belong with RankTestsAndBlockApproximation §1.1 and are stated here because 6.2 uses them.
+The second item is cited from RankTestsAndBlockApproximation §1.1. The others belong with that section and are stated here because 6.2 uses them.
 
 Route: the linear isomorphisms of Mathlib `LinearEquiv.prodUnique`, `LinearEquiv.prodComm`, `LinearEquiv.prodAssoc` and `LinearEquiv.sumArrowLequivProdArrow` intertwine the operators, which act coordinatewise. The short exact sequence is checked coordinatewise. The last item holds because isomorphic tuples are 0-near and nearness composes with the errors added (RankTestsAndBlockApproximation §1.2).
 
@@ -806,11 +808,11 @@ Products with the zero tuple; descent along A → A × A → A; the extractor ov
 
 This roadmap owns:
 - *The two general statements of Layer 1.*
-  - The common complement of finitely many subspaces (1.1), which extends Tau Ceti's two-subspace form `Submodule.exists_isCompl_isCompl_of_finrank_eq`.
-  - Transport along equal kernels (1.2). Tau Ceti's `TauCeti.exists_linearEquiv_comp_eq_of_injective` is its case of injective maps from a finite-dimensional space into one space; 1.2 allows any Z, kernels, and two targets of equal dimension.
+  - The common complement of finitely many subspaces (1.1), which extends Tau Ceti's two-subspace form `Submodule.exists_isCompl_isCompl_of_finrank_eq` and its form for two maps `LinearMap.exists_injective_comp_of_surjective`.
+  - Transport along equal kernels (1.2). Over a field, Tau Ceti's `TauCeti.exists_linearEquiv_comp_eq_of_injective` is its case of injective maps from a finite-dimensional space into one space of any dimension; the Tau Ceti statement also holds over a division ring. 1.2 allows any Z, kernels, and two isomorphic targets.
 - *Corners and codes.* Corners, their staircases, tails and coarse corners (Layer 2); setups, codes, framing, agreement and extractors (Layer 3); goodness (Layer 4).
 - *Frames and extraction.* Strips and frames (Layer 5), and the extraction theorem with its consequences (Layer 6).
-- *Isomorphisms of products of tuples* (6.1). These belong with RankTestsAndBlockApproximation §1.1, which does not state them.
+- *Isomorphisms of products of tuples* (6.1). These belong with RankTestsAndBlockApproximation §1.1, which, of these, states only the compatibility of ≅ with products (the second item of 6.1).
 
 Two general statements of commutative algebra that Layer 2 above uses for corners are stated in the roadmaps of their subjects:
 - the length test for freeness over rings of finite length, with its local and algebra forms, is DeformationAndDerivedPatchingAlgebra §7.11, in its Layer 7 beside the freeness criteria over local rings of its §7.5;
@@ -833,7 +835,7 @@ Roadmaps with nearby words own neither these objects, nor the statements of Laye
 
 | Point | Manuscript | This roadmap |
 |---|---|---|
-| Frames | Lifts through a map W₁ ⊕ W₂ → V/X′Y′V ⊕ M whose kernel is O((d/P)N), giving isomorphisms R ⊗ M → V (Proposition 11.3, p. 54) | 2d sites, staircase interpolation, frames chosen in strip spaces, exact bounds (5.1–5.4) |
+| Frames | Lifts through a map W₁ ⊕ W₂ → V/X′Y′V ⊕ M whose kernel has dimension O((d/P)N), giving isomorphisms R ⊗ M → V (Proposition 11.3, p. 54) | 2d sites, staircase interpolation, frames chosen in strip spaces, exact bounds (5.1–5.4) |
 | Tuple | Read off from e₂⁻¹e₁ in the monomials (X′)^i (Y′)^j, i, j < d (Definition 11.4, p. 55) | Letters indexed by [d] × [h] × [L], read at the sites Y_i, zero below total degree h (3.4, 5.4) |
 | Comparison of tuples | Zariski closure of simultaneous conjugates, with errors on a common subspace of codimension O(Nd³/P) (Definition 11.5, p. 55) | Approximability over a repertoire with error 1/N; degeneration enters through the splitting rule of approximability |
 | Agreement | Maps between diagrams with small cokernel and defects (Lemma 11.6(i), p. 55) | Common sections with identical monomial relations and one-sided codimension r, concluding (1/N)-nearness (5.6) |
@@ -841,7 +843,7 @@ Roadmaps with nearby words own neither these objects, nor the statements of Laye
 | Sums | The remark after Definition 11.5 | The property (product) of an extractor |
 | Fields | An algebraic closure of a finite field | Goodness over every field; extraction over every field with at least 2d elements |
 
-*Fields.* Layers 1–4 hold over every field, except that 1.1 needs #I < #K. Layer 5 after 5.3, and 6.1–6.3, hold over every field once frames are given. Only 5.3 and 6.4 use #k ≥ 2d, and nothing is claimed over a field with fewer than 2d elements.
+*Fields.* Layers 1–4 hold over every field, except that 1.1 asks #I < #K. Layer 5 after 5.3, and 6.1–6.3, hold over every field once frames are given. Only 5.3 and 6.4 use #k ≥ 2d, and nothing is claimed over a field with fewer than 2d elements.
 
 ## Exact supplier contracts
 
@@ -850,7 +852,7 @@ Roadmaps with nearby words own neither these objects, nor the statements of Laye
 - `Mathlib/Algebra/Module/Submodule/Union.lean`:
   - `Submodule.iUnion_ssubset_of_forall_ne_top_of_card_lt`: a vector space over K is not the union of fewer than #K proper subspaces; used in 1.1;
   - `Submodule.exists_forall_notMem_of_forall_ne_top`: its form for infinite K, which the library uses; a locator only.
-- `Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean`: `Submodule.exists_linearEquiv_restrict_eq`, which extends an isomorphism between two finite-dimensional subspaces to an automorphism; used in 1.2.
+- `Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean`: `Submodule.exists_linearEquiv_restrict_eq`, which extends an isomorphism between two finite-dimensional subspaces of a space of any dimension to an automorphism of that space; used in 1.2.
 - `Mathlib/LinearAlgebra/Isomorphisms.lean`: `LinearMap.quotKerEquivRange`; used in 1.2.
 - `Mathlib/LinearAlgebra/Dimension/Free.lean`: `LinearEquiv.ofFinrankEq`; used in 1.2.
 - `Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean`: `LinearMap.injective_iff_surjective_of_finrank_eq_finrank` and `LinearMap.finrank_range_add_finrank_ker` (rank–nullity); used in 1.1, 2.3, 2.5, 4.2, 5.2 and 5.6.
@@ -868,8 +870,8 @@ Roadmaps with nearby words own neither these objects, nor the statements of Laye
 
 ### From Tau Ceti
 
-- `TauCeti/LinearAlgebra/Submodule/CommonComplement.lean`: `Submodule.exists_isCompl_isCompl_of_finrank_eq`. Over any division ring, two subspaces of equal dimension of a finite-dimensional space have a common complement. It is the case of two maps of 1.1, cited there and in its Checks.
-- `TauCeti/LinearAlgebra/FiniteDimensional/Extension.lean`: `TauCeti.exists_linearEquiv_comp_eq_of_injective`. Two injective linear maps from a finite-dimensional space into one space differ by an automorphism of the target; the case of 1.2 named under Scope and ownership.
+- `TauCeti/LinearAlgebra/Submodule/CommonComplement.lean`: `Submodule.exists_isCompl_isCompl_of_finrank_eq` and `LinearMap.exists_injective_comp_of_surjective`. Over any division ring, two subspaces of equal dimension of a finite-dimensional space have a common complement; in the form of maps, two surjective linear maps f, g : X → W out of a finite-dimensional space are both injective along one linear map L : W → X, whose range is a common complement of their kernels. They are the case of two maps of 1.1, the second with one target, cited after its route.
+- `TauCeti/LinearAlgebra/FiniteDimensional/Extension.lean`: `TauCeti.exists_linearEquiv_comp_eq_of_injective`. Over any division ring, two injective linear maps from a finite-dimensional space into one space, of any dimension, differ by an automorphism of the target. Over a field it is the case of 1.2 named under Scope and ownership.
 - `TauCeti/RingTheory/MvPolynomial/Groebner/Basic.lean`: `MonomialOrder.isGroebnerBasis_self`, every ideal is a Gröbner basis of itself; used in 2.1.
 - `TauCeti/RingTheory/MvPolynomial/Groebner/NormalForm.lean`: `MonomialOrder.standardMonomials`, the exponents above the leading exponent of no nonzero member of an ideal, and `MonomialOrder.IsGroebnerBasis.basisQuotient`, the basis of the quotient by that ideal formed by the classes of its standard monomials, given a Gröbner basis whose nonzero members have unit leading coefficients; used in 2.1.
 
