@@ -295,7 +295,7 @@
      ],
      "locator": {
       "source": "MinterWickramasekera2024",
-      "where": "Section 1.4, Remark (2) after Definition 1.3 (crosswise-matching generalised-C^1 maps are C^1 here); DeLellisSpadaro2011 Definition 1.9, Remark 1.10, Definition 2.6"
+      "where": "Section 1.4, Remark (2) after Definition 1.3 (compared in 1.10); DeLellisSpadaro2011 Definition 1.9, Remark 1.10, Definition 2.6"
      },
      "prerequisites": [
       "target:1.1",
@@ -518,7 +518,7 @@
      ],
      "locator": {
       "source": "MinterWickramasekera2024",
-      "where": "Definitions 1.1-1.4 and Remark (1) after Definition 1.3"
+      "where": "Definitions 1.1-1.4 and Remarks (1)-(2) after Definition 1.3"
      },
      "prerequisites": [
       "target:1.1",
@@ -531,6 +531,11 @@
        "name": "disjoint",
        "role": "theorem",
        "statement": "R_f, C_f, B_f disjoint, R_f open, B_f closed"
+      },
+      {
+       "name": "crosswiseC1",
+       "role": "theorem",
+       "statement": "generalised-C^1 maps whose one-sided derivatives match crosswise at C_f are C^1 in the sense of 1.6 (MW Remark (2) after Definition 1.3)"
       }
      ],
      "tests": [
@@ -1055,7 +1060,7 @@
       {
        "name": "round sphere",
        "kind": "computation",
-       "statement": "width at most |S^n|"
+       "statement": "slices F-continuous, not continuous in mass; width at most |S^n|"
       },
       {
        "name": "p-sweepout class",
@@ -1151,7 +1156,7 @@
       {
        "name": "constants",
        "kind": "degenerate",
-       "statement": "+-1 energy 0; 0 energy vol/(4 eps)"
+       "statement": "+-1 energy 0; for W = (1-u^2)^2/4 on closed M, 0 has energy vol(M)/(4 eps)"
       },
       {
        "name": "transition layer",
@@ -1390,7 +1395,7 @@
       {
        "name": "constant sequence",
        "kind": "characterisation",
-       "statement": "Fbar <= F on W^{1,q}"
+       "statement": "Fbar <= F on W^{1,p} cap W^{1,q}"
       },
       {
        "name": "p equals q",
@@ -1487,7 +1492,7 @@
       {
        "name": "outer",
        "kind": "compatibility",
-       "statement": "equals outer variation along -<xi, grad u> for C^2 u"
+       "statement": "equals outer variation along -<xi, grad u> for C^2 u (remainder o(t) in C^1, not O(t^2))"
       },
       {
        "name": "constraints",

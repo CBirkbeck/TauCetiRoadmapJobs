@@ -29,8 +29,8 @@ Four statements show what the definitions say.
    nondecreasing in k, it scales as cⁿ when the metric is scaled by c², and the slices of the
    round S^{n+1} by parallel hyperplanes give ω₁(S^{n+1}) ≤ |Sⁿ|.
 3. **Relaxation.** For an integrand F(x, z) with (p, q)-growth, the relaxed functional ℱ̄ is at
-   most ℱ on W^{1,q}; if F is convex in z the Lavrentiev gap ℱ̄ − ℱ is nonnegative, and for
-   F(z) = |z|^p it vanishes.
+   most ℱ on W^{1,p} ∩ W^{1,q}; if F is convex in z the Lavrentiev gap ℱ̄ − ℱ is nonnegative,
+   and for F(z) = |z|^p it vanishes.
 4. **Inner variations.** For E(u) = ∫ F(Du) with F of class C¹ and u Lipschitz, u is stationary
    under inner variations exactly when its energy–momentum tensor F(Du) I − Duᵀ ∂F(Du) is
    divergence free; the half-plane function λx_n⁺ is stationary for the Alt–Caffarelli energy
@@ -298,11 +298,10 @@ L₁, …, L_Q : ℝ^m → ℝⁿ, matched with an ordering u(x) = Σ_j [[u_j(x)
 the differential is the unordered collection Σ_j [[L_j]] matched with the values, recorded as the
 first jet `Ju(x) = Σ_j [[(u_j(x), L_j)]] ∈ A_Q(ℝⁿ × ℝ^{n×m})`, and different linear parts are
 allowed at coinciding values. u is C¹ (C^{1,α}) if it is differentiable at every point and
-x ↦ Ju(x) is continuous (locally α-Hölder) for the metric G of A_Q(ℝⁿ × ℝ^{n×m}). A
-generalised-C¹ map into A_Q(ℝ) (1.10) whose one-sided derivatives match crosswise at the points of
-C_f, which MinterWickramasekera2024 calls C¹ in the classical sense (Remark (2) after
-Definition 1.3), is C¹ in the sense here: near a point of C_f the crosswise-glued sheets are C¹
-(first Check of 1.10). Further, u is *strongly differentiable* at x if moreover L_i = L_j whenever
+x ↦ Ju(x) is continuous (locally α-Hölder) for the metric G of A_Q(ℝⁿ × ℝ^{n×m}). The maps
+MinterWickramasekera2024 calls C¹ in the classical sense (Remark (2) after Definition 1.3) are
+compared with this notion in 1.10, which proves that they are C¹ here. Further, u is *strongly
+differentiable* at x if moreover L_i = L_j whenever
 u_i(x) = u_j(x) (DeLellisSpadaro2011 Definition 1.9, where it is called differentiable, and
 Remark 1.10), and u is
 *approximately strongly differentiable* at x if its restriction to a measurable set of density one
@@ -449,6 +448,9 @@ on R_f ∪ B_f (MinterWickramasekera2024 Definition 1.4).
 
 - R_f, C_f and B_f are pairwise disjoint, R_f is open, and B_f is relatively closed in U
   (MinterWickramasekera2024, Remark (1) after Definition 1.3).
+- A generalised-C¹ map whose one-sided derivatives match crosswise at the points of C_f, which
+  MinterWickramasekera2024 calls C¹ in the classical sense (Remark (2) after Definition 1.3), is C¹
+  in the sense of 1.6: near a point of C_f the crosswise-glued sheets are C¹ (first Check below).
 
 **Checks.**
 
@@ -860,8 +862,11 @@ variants give the same widths is an interpolation theorem and not part of the de
 
 - The class of the constant sweepout 0 has width 0.
 - On the round S^{n+1}, the boundaries of {x_{n+2} < s}, s ∈ [−1, 1], form a sweepout, continuous in
-  mass and without concentration of mass, whose largest mass is |Sⁿ|, at the equator, so its class
-  has width at most |Sⁿ|.
+  the 𝐅-metric (3.2), hence in the flat topology, and without concentration of mass, whose largest
+  mass is |Sⁿ|, at the equator, so its class has width at most |Sⁿ|. It is not continuous in mass:
+  for s ≠ s′ the two slices are disjoint, so `M(Φ(s) − Φ(s′)) = |Sⁿ|((1 − s²)^{n/2} + (1 − s′²)^{n/2})`,
+  which tends to 2|Sⁿ| as s, s′ → 0, while the flat norm of the difference is at most the volume
+  of the slab between the slices.
 - If a continuous class Π of maps into B_n(M; ℤ/2) consists of p-sweepouts (3.4), the p-width
   ω_p(M) (3.5), an infimum over all p-sweepouts without concentration of mass, is at most L(Π),
   since Π ⊆ 𝒫_p.
@@ -932,8 +937,9 @@ tension ∫_{−1}^{1} √(2W) is σ_W.
 - W(u) = (1 − u²)²/4 is a double-well potential: W′(u) = −u(1 − u²) vanishes at −1, 0 and 1, with
   W″(±1) = 2 > 0 and W″(0) = −1 < 0. For it σ_W = ∫_{−1}^{1} (1 − s²)/√2 ds = 2√2/3 and Guaraco's
   constant is √2/3.
-- The constants ±1 have energy 0 and energy varifold 0; the constant 0 = γ has energy
-  vol(M)/(4ε) and energy varifold 0.
+- The constants ±1 have energy 0 and energy varifold 0; for the potential of the first Check, whose
+  local maximum is γ = 0 with W(0) = 1/4, the constant 0 on a closed M has energy vol(M)/(4ε) and
+  energy varifold 0.
 - Normalisation: on ℝ^{n+1}, u(x) = tanh(x₁/(√2 ε)) solves the equation with
   ε u′²/2 = W(u)/ε, and `∫_ℝ σ_W⁻¹ √(2W(u)) |u′| dx₁ = σ_W⁻¹ ∫_{−1}^{1} √(2W) = 1`, so
   ‖V_ε(u)‖(ℝ × A) = Hⁿ(A) for Borel A ⊆ ℝⁿ and V_ε(u) tends to the multiplicity-one varifold of
@@ -1098,7 +1104,8 @@ W^{1,p}_0 (5.4; DeFilippisMingione2025 Definition 3).
 
 **Checks.**
 
-- ℱ̄(w, U) ≤ ℱ(w, U) for w ∈ W^{1,q}(U), by the constant sequence.
+- ℱ̄(w, U) ≤ ℱ(w, U) for w ∈ W^{1,p}(U) ∩ W^{1,q}(U), by the constant sequence; when U has finite
+  measure the intersection is W^{1,q}(U).
 - For p = q and F(z) = |z|^p, ℱ̄ = ℱ on W^{1,p}(U): the constant sequence gives ≤, and weak lower
   semicontinuity of the Lᵖ norm of the gradient gives ≥ (VariationalMethods §1.2, norms).
 - For nonnegative F and open U′ ⊆ U, ℱ̄(w, U′) ≤ ℱ̄(w, U), by restricting approximating sequences.
@@ -1177,7 +1184,10 @@ u ≥ 0 or |u| ≤ 1.
   u ∘ Ψ_t it is +∫ u′² ξ′.
 - For u ∈ C² and E(u) = ∫ F(∇u) with F ∈ C¹, the first inner variation along ξ (convention
   u ∘ Ψ_t⁻¹) is the outer first variation along φ = −⟨ξ, ∇u⟩, since
-  u ∘ Ψ_t⁻¹ = u − t⟨ξ, ∇u⟩ + O(t²) in C¹.
+  u ∘ Ψ_t⁻¹ = u − t⟨ξ, ∇u⟩ + r_t with r_t supported in spt ξ and o(t) in C¹, and such a
+  perturbation changes E(·; D) by o(t), ∂F being bounded on the bounded set of gradients involved.
+  The remainder is O(t²) in C¹ when D²u is Lipschitz, but not for every u ∈ C²: for u(x) = |x|^{5/2}
+  on ℝ and ξ ≡ 1 near 0, r_t′(0) = u′(−t) = −(5/2)t^{3/2}.
 - If u ≥ 0, or |u| ≤ 1, then u ∘ Ψ_t has the same property for every t.
 - For constant u, u ∘ Ψ_t = u and all inner variations vanish.
 
@@ -1191,7 +1201,7 @@ stationary (an inner extremal, inner critical) if its first inner variation exis
 along every ξ ∈ C_c^∞(Ω; ℝⁿ), and stable if moreover its second inner variation exists and is
 nonnegative along every such ξ (ChanFernandezRealFigalliSerra2026 Definition 3.1 with (3.2)–(3.3),
 for the Alt–Caffarelli energy, and Definition 10.1, for the free-boundary Allen–Cahn energy of their
-(1.1)). For E(u) = ∫_Ω F(Du) dx with F ∈ C¹ and u : Ω → ℝ^m Lipschitz,
+(1.1)). For E(u) = ∫_Ω F(Du) dx with F ∈ C¹ and u : Ω → ℝ^N Lipschitz,
 
 `δE(u)[ξ] = −Σ_{i,j} ∫ T_{ji} ∂_i ξ_j dx`, `T = F(Du) I − Duᵀ ∂F(Du)`,
 
@@ -1207,14 +1217,14 @@ free-boundary condition.
   (convention u ∘ Ψ_t⁻¹) is (λ² − Q²) ∫_{x_n=0} ξ_n dH^{n−1}: the Dirichlet part contributes
   ∫_{x_n>0} λ²(div ξ − 2∂_n ξ_n) = λ² ∫_{x_n=0} ξ_n and the volume part Q² ∫_{x_n>0} div ξ =
   −Q² ∫_{x_n=0} ξ_n. So u is stationary exactly when λ = Q.
-- For the area integrand F(P) = √det(I + PᵀP) of maps from Ω ⊆ ℝ^k into ℝ^m, `∂F(P) = F(P) P g⁻¹`
+- For the area integrand F(P) = √det(I + PᵀP) of maps from Ω ⊆ ℝⁿ into ℝ^N, `∂F(P) = F(P) P g⁻¹`
   with g = I + PᵀP, so `F(P) I − Pᵀ ∂F(P) = √det g · g⁻¹`, and stationarity reads
   Σ_i ∂_i(√det g · g^{ij}) = 0 for each j, the inner variation of area of HirschSpolaor2026 (1.2); for
-  k = 2 these are the equations for maps of a planar domain.
+  n = 2 these are the equations for maps of a planar domain.
 - Stationarity on Ω implies stationarity on every open Ω′ ⊆ Ω.
-- For F(z) = ½|z|² and maps into ℝ^m, T = ½|Du|² I − DuᵀDu is the stress–energy tensor of
+- For F(z) = ½|z|² and maps into ℝ^N, T = ½|Du|² I − DuᵀDu is the stress–energy tensor of
   HarmonicMapsDictionary §4.3 for the Euclidean target, so stationarity here is that section's
-  stationarity of weakly harmonic maps into ℝ^m.
+  stationarity of weakly harmonic maps into ℝ^N.
 
 *Needs:* §§5.1 and 6.1; RiemannianGeometry/MinimalSurfaces §2.1; GeometricMeasureTheory §2.2;
 Mathlib `Distribution`.
@@ -1227,7 +1237,9 @@ area integrand of graphs in every codimension.
 ### Dependencies
 
 6.1 uses 5.1, SobolevMapsBetweenManifolds §2.2 and Mathlib's change of variables; 6.2 uses 5.1,
-6.1, RiemannianGeometry/MinimalSurfaces §2.1 and GeometricMeasureTheory §2.2.
+6.1, RiemannianGeometry/MinimalSurfaces §2.1 and GeometricMeasureTheory §2.2. The last Check of 6.2
+compares the energy–momentum tensor with the stress–energy tensor of HarmonicMapsDictionary §4.3;
+that Check is the only use of the section.
 
 ## Layer 7: the Möbius energy
 
