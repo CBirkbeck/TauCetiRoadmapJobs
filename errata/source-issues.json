@@ -256053,10 +256053,42 @@
    "reported": "2026-12-23",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43627#issuecomment-7992658003"
+  },
+  {
+   "kind": "misprint",
+   "source": "BrooksSeiringer24",
+   "locator": "§1, the definition of the Pekar functional before Theorem 1.1, printed p. 2",
+   "says": "the potential is minus twice the inverse square root of the Laplacian applied to the real part of the field",
+   "should": "minus twice the convolution with the coupling function of its own Hamiltonian, which is `2√π` times larger",
+   "affects": "a stated result",
+   "note": "(the constant `m` as displayed)",
+   "roadmap": "MathematicalQuantumTheoryDictionary",
+   "job": "REV-DESIGN-MathematicalQuantumTheoryDictionary",
+   "board_pr": 43685,
+   "head": "37fe561",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43685#issuecomment-7995248337"
+  },
+  {
+   "kind": "misprint",
+   "source": "Sellke24",
+   "locator": "§1, the Hamiltonian displayed before (1.1), printed p. 1",
+   "says": "the coupling function is `|k|⁻¹` with strength `√α`",
+   "should": "carry the constant for which the path weight is `α` times the double integral of (1.2), namely `(√2π|k|)⁻¹` with strength `√(2α)`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MathematicalQuantumTheoryDictionary",
+   "job": "REV-DESIGN-MathematicalQuantumTheoryDictionary",
+   "board_pr": 43685,
+   "head": "37fe561",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43685#issuecomment-7995248337"
   }
  ],
- "scanned_to": "2026-12-23T12:37:07Z",
- "updated": "2026-12-23T12:41:00Z",
+ "scanned_to": "2026-12-23T13:56:16Z",
+ "updated": "2026-12-23T14:00:28Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
