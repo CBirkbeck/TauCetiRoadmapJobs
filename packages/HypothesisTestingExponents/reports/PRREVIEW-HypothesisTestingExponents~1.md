@@ -1,78 +1,91 @@
-# Review of HypothesisTestingExponents (pull request #2993 at 618a29c)
-
+# Review of HypothesisTestingExponents (pull request #2993 at d9d5da8)
 **Verdict:** needs changes
 
-**Summary.** Changes are needed for one false sentence: a Check of 2.1 (and the Conventions and the description after it) says the Chernoff coefficient would come out wrong if the infimum ran over the closed interval of orders, whereas for probability measures the closed and open infima are equal. Every stated theorem, every numeric Check and the lower-bound route of Chernoff's theorem were recomputed and hold; `Suggested.lean` elaborates and states all six headlines. There are three small corrections and no format notes. The roadmap's only source could not be read through the project's sources service, so its locators are unverified; that, and the single-source basis, are left to the human reviewers.
+**Summary.** Changes are needed for one finding, which is about the supplier citations and not about the mathematics: the `*Needs:*` line of 2.1 and the Dependencies paragraph of Layer 2 list RenyiDivergenceAndPrivacy's sections without a section sign, and three of the listed numbers (1.2, 2.1, 2.2) are also sections of this roadmap, so the supplier edges are lost. Every statement, route and Check was recomputed and none was found false; `Suggested.lean` elaborates with `sorry` as its only warning. There are no small corrections and three format notes. The locators into Polyanskiy–Wu could not be checked against the text, which is left to the human reviewers.
 
-## R01 (P2) — The Check of 2.1 that the closed interval of orders "would give the wrong value" is false: the infimum over `[0, 1]` equals the infimum over `(0, 1)`
+## R01 (P2) — The supplier sections of RenyiDivergenceAndPrivacy are listed without a section sign, and three of them carry numbers this roadmap also uses, so the edges to that roadmap are dropped
 
-A reader is told that the open interval in `chernoffCoefficient` is forced, and an implementer who meets the closed-interval form in the literature will believe the two definitions differ; they do not, so the stated reason for a design choice is wrong.
+The project schedules work and builds the merge order from these lines. In the `*Needs:*` line of 2.1 (line 336) the list reads "RenyiDivergenceAndPrivacy 1.1 (definition; range and skew symmetry), 1.2 (`renyiDiv`), 2.1, 2.2, 3.1, 3.2", and the Dependencies paragraph of Layer 2 (line 439) reads "RenyiDivergenceAndPrivacy 1.1, 1.2, 2.1, 2.2, 3.1, 3.2". An id after the first that has no sign of its own is read as possibly this roadmap's, and this roadmap has sections 1.2, 2.1 and 2.2: the content repository's reader drops those three as supplier citations in both places (the sign check of the content repository's tools, run on the README, reports exactly these two lines, with those ids). The need of 2.1 for the Rényi divergence, its limit at order 1 and its monotonicity then appears nowhere in the scheduled graph, and 2.1 reads as needing itself and 2.2, which needs 2.1.
 
-In the Check of 2.1 on the non-attained infimum (README line 307): "The closed interval with the copied definition would give the wrong value: at `s = 0` it returns `1`, because `0^0 = 1` in `ℝ≥0∞`." For `P = (1/2, 1/2, 0)`, `Q = (1/4, 1/4, 1/2)` the copied definition gives `H_s = 2^(s−1)` on `(0, 1)` and `H_0 = H_1 = 1`, so the infimum over `[0, 1]` is `inf({2^(s−1) : 0 < s < 1} ∪ {1}) = 1/2`, the same as over `(0, 1)`. This is general: the range fact of the same section gives `H_s ≤ 1` for `0 < s < 1`, and the endpoint values of the copied definition are `Q(X) = P(X) = 1`, so adding the endpoints never changes the infimum. What is true is only that the value at the endpoint is `1` and not `Q(p > 0) = 1/2`, so the infimum is not attained on `[0, 1]` either.
+The smallest change is the sign: "RenyiDivergenceAndPrivacy §§1.1 (definition; range and skew symmetry), 1.2 (`renyiDiv`), 2.1, 2.2, 3.1 and 3.2" on line 336 and "RenyiDivergenceAndPrivacy §§1.1, 1.2, 2.1, 2.2, 3.1 and 3.2" on line 439. The single citations on the other `*Needs:*` lines and in the two Dependencies paragraphs would take `§` in the same pass (`MathematicalStatisticsFoundations §1.3`, `§6.2`, `MathematicalStatisticsNonparametric §1.3`); in the Dependencies paragraph of Layer 1 the name `MathematicalStatisticsNonparametric` ends line 254 and its `1.3` opens line 255, where a reader of single lines sees a bare `1.3`, this roadmap's own achievability section, so keep the name and the id on one line there.
 
-Smallest change: replace the sentence by, for example, "At `s = 0` the copied definition returns `1`, not `Q(p > 0) = 1/2`, because `0^0 = 1` in `ℝ≥0∞`; since `H_s ≤ 1`, the infimum over the closed interval is the same `1/2`, and it is attained at no order." In the Conventions (line 62), "which is why every infimum below runs over the open interval" then becomes a statement of choice ("the infima below run over the open interval, where no `0^0` occurs; the endpoints, of value `1`, would not change them").
+## N01 — A docstring line of `Suggested.lean` opens with the word `class`
 
-## C01 — Two "facts used below" of 2.1 restate what RenyiDivergenceAndPrivacy already states
+Line 47 of `Suggested.lean`, inside the docstring of `steinBeta`, begins "class is empty and the value is the junk `0`". Tools that list declarations by the first word of a line read a declaration named `is` there. Reflow the docstring so that no line starts with `class` (for example, break after "the class").
 
-In 2.1 the *Range* bullet (lines 283–285) proves that `hellingerIntegral s P Q ≤ 1` for `0 < s < 1`, with value `0` exactly for mutually singular laws; that is the *Range* bullet of RenyiDivergenceAndPrivacy 1.1 at its head. The *Products* bullet (lines 286–294) rebuilds `renyiDiv s Pⁿ Qⁿ = n · renyiDiv s P Q` by induction from 3.2 and 3.1 through `MeasurableEquiv.piFinSuccAbove`; RenyiDivergenceAndPrivacy 3.2 already states the finite form `renyiDiv α (Measure.pi P) (Measure.pi Q) = ∑ i, renyiDiv α (P i) (Q i)` for families indexed by `Fin n`, by that same induction. The symmetry `H_s(P, Q) = H_(1−s)(Q, P)` in the last Check is the skew symmetry of its 1.1.
+## N02 — The docstring of `hellingerIntegral` cites a source the References do not list
 
-Cite those three places and keep here only what is new (the translation from the additive Rényi form back to the power `H_s(P, Q)ⁿ`, with `0ⁿ` for `n ≥ 1`). The data-processing citation 3.1 and the two `piFinSuccAbove` declarations then leave the *Needs* line of 2.1.
+The copied docstring (lines 106–108 of `Suggested.lean`) cites van Erven–Harremoës, Definition 2 and Remark 1; the README's References hold Polyanskiy–Wu only. Either add the entry, or let the docstring cite RenyiDivergenceAndPrivacy §1.1 alone, which carries that locator.
 
-## C02 — The second Check of 1.2 holds only for `0 < D(P ‖ Q) < ∞`
+## N03 — The `*Needs:*` line of 1.2 lists a Tau Ceti declaration under Mathlib
 
-Line 138: "The bound alone gives `liminf −(1/n) log β_n ≤ D(P ‖ Q)/(1 − ε)`, which exceeds `D(P ‖ Q)` for every `ε > 0`". For `P = Q` both sides are `0`, and for infinite divergence both are `∞`, so nothing is exceeded. The bound also controls the `limsup`, which is the useful statement. Would read: "gives `limsup −(1/n) log β_n ≤ D(P ‖ Q)/(1 − ε)`, which for `0 < D(P ‖ Q) < ∞` exceeds `D(P ‖ Q)` for every `0 < ε < 1`".
-
-## C03 — The description repeats the claim of R01
-
-The description says: "the infimum runs over the open interval of orders, which is needed when it is not attained (Check of 2.1)". By R01 it is not needed. Text that would be right: "the infimum runs over the open interval of orders, where the copied definition has no `0^0`; it need not be attained (Check of 2.1)".
-
-## Questions for the author
-
-- The general form of Chernoff's theorem (2.3: no mutual absolute continuity, no finite log-moment generating function) has no source that states it; the README says so and gives a route, which I re-derived and found complete. Is there a refereed statement at this generality you could cite beside Polyanskiy–Wu (Chernoff's 1952 paper is the natural candidate)? I did not open it, so this is a question and not a request.
-- The same holds for the Hellinger bound 2.2, marked "proved here". I could not check whether Polyanskiy–Wu state it elsewhere, because the text was not readable (below).
+Line 131–132 reads "Mathlib `klDiv_self`, `klDiv_ne_top_iff`, `Measure.AbsolutelyContinuous.pi` (Tau Ceti)". The last is Tau Ceti's (`TauCeti/MeasureTheory/Measure/PiWithDensity.lean`); move it beside `klDiv_prod_prod_eq_add` on the same line.
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed | Result | Change |
+Adversarial table (P₀ = (1/2, 1/2), Q₀ = (1/4, 3/4); "swapped" = (1/4, 3/4) against (3/4, 1/4)).
+
+| statement | instances tried | values computed on each side | result | change |
 |---|---|---|---|---|
-| 1.1 `steinBeta`, Checks | `P=(1/2,1/2)`, `Q=(1/4,3/4)`, `ε=1/2`, `n=0..6`; `ε=1/4`, `n=1..6`; `P=Q`; `ε=0,1`; `ε<0` | `1/2,1/4,1/4,5/32,5/32,53/512,53/512`; `5/8,7/16,7/16,47/128,161/512,295/1024`; `1−ε`; `1` and `0`; empty class, `sInf ∅ = 0` | all as stated | none |
-| 1.1 randomized vs deterministic | `n=1`, `ε=1/4` | deterministic `1`; randomized `1−(1/2)(3/4)=5/8` | as stated | none |
-| 1.2 weak converse | `ε=1/2`: `1/β ≤ 4(4/3)ⁿ`, `n=0..6`; `ε=1/4`: `β⁻³ ≤ 16(4/3)^(2n)`, `n=1..6`; `D=∞`, `n=0`; `P=δ₀,Q=δ₁`, `n≥1` | `n=6`: `9.66 ≤ 22.5`; all hold exactly; `n=0`: `(1−ε)log(1/(1−ε)) ≤ 1/e < log 2`, RHS `0·∞+log 2`; `β=0`, `log 0=0`, RHS `∞` | true | none |
-| 1.2 route | `klBin(a,b) ≥ a log(1/b) − log 2`; event `{φ x ≤ u}` | `(Pⁿ⊗U)(B)=∫(1−φ)dPⁿ`; `klDiv_prod_prod_eq_add` gives `D(Pⁿ‖Qⁿ)+1·0` | sound | none |
-| 1.2 second Check | `P=Q` | `D/(1−ε)=0=D` | "exceeds" fails at `D=0` | C02 |
-| 1.3 achievability | not `≪`: `P=(1/2,1/2,0)`, `Q=(0,1/2,1/2)`; `P≪Q`, `D=∞`: `P(k)=1/(k(k+1))`, `Q(k)=2^(−k)`; `P=Q` | `Pⁿ(Aₙ)=2^(−n)`, `Qⁿ(Aₙᶜ)=0`; `ΣP(k)k=Σ1/(k+1)=∞`, `llr⁻ ≤ (dQ/dP−1)⁺` integrable; hypothesis `E<0` empty | true; truncated strong law route sound | none |
-| 1.4 strong converse | finite form `(1−ε)−γβ ≤ Pⁿ(dPⁿ/dQⁿ>γ)`, `ε∈{1/4,1/2}`, `n=1..6`, six `γ`; `ε=1`; `P(k)=4/(k(k+1)(k+2))` | all 72 inequalities hold exactly; always-reject has errors `1`, `0`; `ΣP=1`, `ΣP k²≈Σ4/k=∞`, `ΣP k<∞` | true; threshold uniform in `φ` | none |
-| 1.5 Stein's lemma | `ε=0`, `ε=1`; `P=Q`; `n=6` rate; `D=∞` with `E<0` | exponents `0` and junk `0` vs `½log(4/3)`; `−log(1−ε)/n→0`; `512·729=373248 > 53·4096=217088`; `E=max E' 0` | true | none |
-| 2.1 Bayes error formula | weights finite positive, `t=π₁/π₀`; `npTest P Q t 0` | risk `=π₀·npSumError`; on reject `p<tq` or `p=0`, integrand `p`; else `tq` | `∫min(π₀p,π₁q)` | none |
-| 2.1 `chernoffCoefficient`, Checks | `P=Q`; `δ₀,δ₁`; swapped `(1/4,3/4)`; `(1/2,1/2,0)` vs `(1/4,1/4,1/2)`; closed interval | `1`; `0`; `H_(1/2)=√3/2`, `C=½log(4/3) ≤ ½log 3`; `H_s=2^(s−1)`, inf `1/2`; inf over `[0,1]` also `1/2` | closed-interval sentence false | R01 |
-| 2.1 range and products | `H_s ≤ s+(1−s)=1`; `H=0`, `n=0` and `n≥1` | `0·∞=0` gives `H=1` at `n=0`; `n·∞=∞` gives `0ⁿ=0` | true; already in the Rényi roadmap | C01 |
-| 2.2 Hellinger bound | swapped pair, equal priors, `n=0..6`, `s=1/2`; priors `(0,∞)`, `(∞,1)`, `(∞,0)`, `(∞,∞)` with singular and non-singular laws | `Pe=1/2,1/4,1/4,5/32,5/32,53/512,53/512`, `Pe² ≤ ¼(3/4)ⁿ` each; RHS `0·∞=0` vs risk `0`; RHS `∞`; singular `n≥1`: both `0` | true for every measure on `Bool` | none |
-| 2.3 Chernoff's theorem | swapped pair `n=6`; non-attained pair, priors `(1/10,9/10)`; singular; `π₀=0`; `π₀=∞,π₁=1` | `53·64=3392 < 27·512=13824`; `Pe=min(π₀,π₁2^(−n))`, `=π₁2^(−n)` from `n=4`; `0`; `0` vs `√3/2`; `Qⁿ(pⁿ>0)=1` vs `√3/2` | true; both hypotheses on `π` needed | none |
-| 2.3 lower-bound route | `min(e^a,e^b) ≥ e^(sa+(1−s)b)e^(−|b−a|)`; `s*` interior; `s*=0` | exponent `(1−s)(a−b)` or `s(b−a) ≥ −|b−a|`; `h'(s*)=−h(s*)E_R[L]=0`; `0 ≤ ∫_S q log(p/q) ≤ P(S)−Q(S)`, so `E_R[L] ≤ 0` | complete | none |
-| Lean vs README | six theorems, five definitions | `E : ℝ≥0` equivalent to real `E > D ≥ 0`; `∀ᶠ n, ∀ φ` order; no section binder lost | agree | none |
+| 1.1 `steinBeta`, ε = 1/2 | P₀, Q₀, n = 0…6, Neyman–Pearson order | 1/2; 1/4, 1/4, 10/64, 40/256, 106/1024, 424/4096 = README's 1/4, 1/4, 5/32, 5/32, 53/512, 53/512 | agree | none |
+| 1.1 `steinBeta`, ε = 1/4 | P₀, Q₀, n = 1…6 | 5/8, 7/16, 28/64, 94/256, 322/1024, 1180/4096 = README's 5/8, 7/16, 7/16, 47/128, 161/512, 295/1024 | agree | none |
+| 1.1 degenerate levels | P = Q; ε = 0; ε = 1; ε < 0 | 1 − ε; 1 (full supports); 0; empty class, `sInf ∅ = 0` | agree | none |
+| 1.2 weak converse | ε = 1/2: 1/β ≤ 4(4/3)ⁿ; ε = 1/4: (1/β)³ ≤ 16(4/3)^(2n) | n = 6: 9.66 ≤ 22.5; n = 1: 4.096 ≤ 28.4; n = 0: (1−ε)log(1/(1−ε)) ≤ 1/e < log 2 | holds | none |
+| 1.2 junk values | D = ∞, n = 0 (`0 * ∞ = 0`); D = ∞, n ≥ 1, β = 0; ε = 0 | right side log 2, left (1−ε)log(1/(1−ε)); right side ∞; klBin(1, b) = log(1/b) ≤ nD | holds | none |
+| 1.3 achievability | P not ≪ Q: (1/2,1/2,0), (0,1/2,1/2); P ≪ Q, D = ∞: 1/(k(k+1)) vs 2^(−k); P = Q | Pⁿ(Aₙ) = 2^(−n), Qⁿ(Aₙᶜ) = 0; Σ P(k)k = Σ 1/(k+1) = ∞, negative part of llr integrable (∫ dQ/dP dP ≤ 1); hypothesis empty | holds | none |
+| 1.3 route, Markov step | Aₙᶜ = {g > e^(nτ)} | e^(nτ) Qⁿ(Aₙᶜ) ≤ Pⁿ(Aₙᶜ) ≤ 1 | holds | none |
+| 1.4 strong converse | ε = 1 (excluded); ε < 0; P = Q | always-reject: errors 1 and 0; no admissible test, vacuous; type II ≥ 1 − ε ≥ e^(−nE) eventually | holds | none |
+| 1.4 no second moment | P(k) = 4/(k(k+1)(k+2)), Q(k) = 2^(−k) | Σ P = 4·(1/4) = 1; D ~ Σ 4 log 2/k² < ∞; second moment ~ Σ 4(log 2)²/k = ∞ | as stated | none |
+| 1.5 Stein's lemma | ε ∈ {0, 1}; P = Q; n = 6 rate | exponents 0 and junk 0 ≠ ½log(4/3); −log(1−ε)/n → 0; 512·729 = 373248 > 53·4096 = 217088, ratio 0.378/0.144 = 2.6 | agree | none |
+| 1.5 infinite case, E < 0 | E' = max(E, 0) | e^(−nE) ≥ 1 ≥ β | holds | none |
+| 2.1 Hellinger integral | P = Q; δ₀, δ₁; swapped; (1/2,1/2,0) vs (1/4,1/4,1/2); s = 0 | 1; 0; H_(1/2) = 2√(3/16) = √3/2; 2·2^(−s)·4^(s−1) = 2^(s−1) ↓ 1/2; `0^0 = 1` gives Q(X) = 1 | agree | none |
+| 2.1 products via `renyiDiv` | n = 0; H = 0, n ≥ 1; H > 0 | Dirac: 2·(1/2)^s(1/2)^(1−s) = 1 = H⁰; both sides ∞ so Hₙ = 0 = Hⁿ; log Hₙ = n log H | holds | none |
+| 2.1 least Bayes error via `npTest` | t = π₁/π₀, η = 0 | where test is 1: p = 0 or tq > p, integrand p = min(p, tq); elsewhere tq ≤ p | holds | none |
+| 2.1 C ≤ min(D, D′) | swapped pair | C = ½log(4/3) = 0.144; D = ¼log(1/3) + ¾log 3 = ½log 3 = 0.549 | holds | none |
+| 2.2 Hellinger bound | swapped, equal priors, n = 0…6 | Σmin/2: 1/2, 1/4, 8/32, 20/128, 80/512, 212/2048, 848/8192 = README's values; n = 6: 0.0107 ≤ 0.0445; n = 0: 1/4 ≤ 1/4 | holds | none |
+| 2.2 extended weights | π₀ = 0; π₀ = ∞, π₁ = 0; π₀ = ∞, π₁ = 1, H = 0, n ≥ 1; same, H > 0 | 0 ≤ 0; risk 0, bound ∞·0 = 0; risk 0 (perfect test), bound 0; bound ∞ | holds | none |
+| 2.3 Chernoff's theorem | swapped, n = 6; non-attained pair; singular laws; π₀ = 0; π₀ = ∞ | 53·64 = 3392 < 27·512 = 13824; Pe = min(π₀, π₁2^(−n)), (1/10, 9/10): 1/10 for n < 4; 0 → 0; 0 vs √3/2; Qⁿ(pⁿ > 0) = 1 vs √3/2 | agree | none |
+| 2.3 route, s* = 0 | (h(s) − h(0))/s = ∫_S q(t^s − 1)/s, t = p/q | ≥ 0, decreasing in s to ∫_S q log t, bounded by ∫(p − q) at s = 1; so E_R[L] ≤ 0, L integrable | holds | none |
+| 2.3 route, tilting | min(e^a, e^b) vs e^(s*a + (1−s*)b − \|b − a\|) | s*a + (1−s*)b ≤ max(a, b) = min(a, b) + \|b − a\| | holds | none |
+| R01 lines 336, 439 | the tools' sign check on the README | 2 problems; ids 1.2, 2.1, 2.2 dropped on each line | defect | add `§§` |
 
-- Source locators checked against the text: 0 of 9 (the text was not readable; see below).
-- Library declarations opened at the pins: 30 (among them `klDiv_ne_top_iff` at `Mathlib/InformationTheory/KullbackLeibler/Basic.lean:96`, `bayesRisk` at `Mathlib/Probability/Decision/Risk/Defs.lean:54`, `Kernel.boolKernel` at `Mathlib/Probability/Kernel/Basic.lean:432`, `strong_law_ae` at `Mathlib/Probability/StrongLaw.lean:787`, `TauCeti.pi_withDensity` at `TauCeti/MeasureTheory/Measure/PiWithDensity.lean:81`, `TauCeti.klDiv_prod_prod_eq_add` at `TauCeti/InformationTheory/KullbackLeibler/ChainRule.lean:224`); all exist with the stated hypotheses.
-- Cross-roadmap citations resolved: 14 (MathematicalStatisticsFoundations 1.3 and 6.2 with four declarations, MathematicalStatisticsNonparametric 1.1, 1.3, 1.4 with six, on main; RenyiDivergenceAndPrivacy 1.1, 1.2, 2.1, 2.2, 3.1, 3.2 at its open head). The two copied definitions agree character for character with their originals.
-- Objects searched in the pinned libraries: Hellinger integral, Rényi divergence, Chernoff coefficient, least type II error, Neyman–Pearson, Bayes risk of a pair: none of this roadmap's targets is there.
-- Automatic checks: all passed. Dependency check output: `depcheck: 133 roadmaps, 1473 edges, 0 problem(s)`.
-- Elaboration of `TauCetiRoadmap/HypothesisTestingExponents/Suggested.lean`: six `sorry` warnings, nothing else. One-tactic probe (`simp`, `rfl`, `simp` with the five definitions unfolded) on a separate copy of the file: none of the six theorems closes.
-- Headlines: weak converse, achievability, strong converse, Stein's lemma, Hellinger bound, Chernoff's theorem; all six stated, none through a stand-in; no padding.
-- Pull request text: adds a new roadmap, 6 theorems and 5 definitions, supplier RenyiDivergenceAndPrivacy named; one sentence wrong (C03).
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| 1.1 | MathematicalStatisticsFoundations 1.3 | yes, on main | yes | `IsStatisticalTest`, identical body; 6.2 constrained form gives the attained infimum |
+| 1.2 | MathematicalStatisticsNonparametric 1.3 | yes, on main | yes | `klDiv_pi` (families over `Fin n`), `ofReal_klBin_le_klDiv` (probability measures, measurable set), `klBin` |
+| 2.1 | MathematicalStatisticsFoundations 6.2 | yes, on main | yes | `neyman_pearson` for finite measures, `t > 0`, `η ∈ [0, 1]`; `npSumError`, `npTest` as quoted |
+| 2.1 | RenyiDivergenceAndPrivacy 1.1 | yes, on main | yes | definition identical; Range and Skew symmetry are items there |
+| 2.1 | RenyiDivergenceAndPrivacy 1.2 | yes, on main | yes | `renyiDiv`: ∞ at H ∈ {0, ∞}, else `ofReal (log H / (α − 1))` |
+| 2.1 | RenyiDivergenceAndPrivacy 2.1, 2.2 | yes, on main | yes | limit from below; monotone for `0 < α ≤ β`, both ≠ 1 |
+| 2.1 | RenyiDivergenceAndPrivacy 3.1, 3.2 | yes, on main | yes | `renyiDiv_comp_le`, `renyiDiv_prod` (`0 < α`, `α ≠ 1`); the finite form is stated in 3.2's prose |
+| 2.3 | MathematicalStatisticsFoundations 6.2 | yes, on main | yes | through 2.1 |
 
-Overlap check: read RenyiDivergenceAndPrivacy, MathematicalStatisticsNonparametric, MathematicalStatisticsFoundations, MathematicalStatisticsAsymptotic, ChannelCoding (and searched PACBayesBounds, ImportanceSamplingAndVarianceReduction, RateDistortionTheory, EvidenceLowerBound for the objects); Hellinger integral, Rényi divergence and their range, symmetry and product forms: RenyiDivergenceAndPrivacy (cited; two facts restated, C01); randomized tests and Neyman–Pearson: MathematicalStatisticsFoundations (cited); testing affinity of one pair and `klDiv_pi`: MathematicalStatisticsNonparametric (cited); least type II error, Stein's lemma, Chernoff coefficient and Bayes exponent: this roadmap only (ChannelCoding puts error exponents outside its scope).
+- Source locators checked against the text: 0 of 9 citation places (Polyanskiy–Wu unreadable through the sources service; see Not verifiable).
+- Library declarations opened at the pin: 27 (Mathlib `klDiv_ne_top_iff` and `toReal_klDiv_of_measure_eq` in `InformationTheory/KullbackLeibler/Basic.lean`, `bayesRisk`, `avgRisk` in `Probability/Decision/Risk/Defs.lean`, `Kernel.boolKernel` in `Probability/Kernel/Basic.lean` with `false ↦ μ`, `strong_law_ae`, `infinitePi_map_restrict`, `iIndepFun_infinitePi`, the Radon–Nikodym lemmas, the parametric-integral and extremum lemmas; Tau Ceti `pi_withDensity`, `AbsolutelyContinuous.pi`, `klDiv_prod_prod_eq_add`); all exist as described. Neither pin has a Hellinger integral, a Chernoff coefficient, a least type II error or Stein's lemma.
+- Cross-roadmap citations resolved: 8 rows above, all on main.
+- Dependency check: `depcheck: 91 roadmaps, 372 edges, 0 problem(s)`; no UPWARD or CYCLE line. The section check is unavailable in this checkout and was not run.
+- Elaboration: `lake env lean` on `Suggested.lean`, six `sorry` warnings and nothing else. One-tactic probe (`simp`, `rfl`, `infer_instance`, `le_top`, `bot_le`) closes none of the six theorems. The 12 elaborated signatures were compared with the README statements: same hypotheses (`Ico 0 1` in 1.2, `Ioo 0 1` in 1.5, `ε < 1` in 1.4, `E : ℝ≥0`, finite prior with both weights nonzero in 2.3, any prior in 2.2).
+- Headline theorems: 1.2–1.5, 2.2, 2.3; all statable and stated; nothing is padding.
+- Downstream use: Stein's lemma, 5 clauses: randomized tests → 1.1 (MathematicalStatisticsFoundations 1.3); product laws → Mathlib `Measure.pi`; least type II error → 1.1 `steinBeta`; divergence → Mathlib `klDiv`; limit and infinite case → 1.5 from 1.3, 1.4. Chernoff's theorem, 4 clauses: Bayes error → Mathlib `bayesRisk`, `Kernel.boolKernel`, `testLoss` (2.1); prior finite and charging both → hypotheses of 2.3; coefficient → 2.1 `chernoffCoefficient` over RenyiDivergenceAndPrivacy 1.1; n-th root limit → 2.3 from 2.1, 2.2. The README names no consuming roadmap; its headlines are its own results.
+- Filed text: none found.
 
-Source independence: 0 passages compared with 1 source, because the text of PolyanskiyWu could not be read; largest share PolyanskiyWu, 9 of 9 locators; contents not compared (table of contents not read). The order weak converse, achievability, strong converse, limit in Layer 1 is forced by the *Needs* lines of 1.5 (1.3 and 1.4).
+Overlap check: read RenyiDivergenceAndPrivacy, MathematicalStatisticsFoundations, MathematicalStatisticsNonparametric, ChannelCoding (main), RefinedMinimaxLowerBounds, EntropyAndSourceCoding (open); nothing shared. The Hellinger integral is RenyiDivergenceAndPrivacy's, the tests and Neyman–Pearson lemma MathematicalStatisticsFoundations', the testing affinity MathematicalStatisticsNonparametric's, each cited; ChannelCoding places error exponents outside its scope; no roadmap states Stein's lemma or Chernoff's theorem.
 
-Research link: Stein's lemma and Chernoff's theorem on the Bayes exponent, as treated in Polyanskiy–Wu 2025, chapters 14 and 16 (README references); the README names no later research that uses them. Rests on the README alone.
+Source independence: 0 passages compared with 1 source (the text could not be read); largest share Polyanskiy–Wu, all 9 citation places; contents not compared with Polyanskiy–Wu.
+
+Research link: Stein's lemma and Chernoff's theorem are the two asymptotic regimes of binary hypothesis testing as treated in Polyanskiy–Wu, *Information Theory* (2025), Chapters 14 and 16, by the README's own citations; the text was not read. The README names no consuming roadmap.
+
+Scope: mainstream mathematics — information theory and statistics; headline targets cited to Polyanskiy–Wu, *Information Theory: From Coding to Learning*, Cambridge University Press (Crossref record of doi 10.1017/9781108966351: publisher and print date 2024-12-31 verified). No cited manuscript or repository is the pull request author's. Lowest rung: Mathlib's `klDiv`, `bayesRisk`, strong law.
+
+## Filed text
+
+Filed text: none found.
 
 ## Not verifiable
 
-- Every source locator (1.1: Theorem 14.3, p. 279; 1.2: Theorem 14.8, p. 282, and (14.18), pp. 287–288; 1.3: Theorem 14.14 with Corollary 14.12, pp. 285–288; 1.4: Lemma 14.9, Theorem 14.10, p. 283; 1.5: Definition 14.13, Theorem 14.14, pp. 286–288; 2.2: (14.1), p. 277, §14.4, p. 284; 2.3: Corollary 16.2, p. 315): the sources service refused the URL the README gives for the prepublication version, as not shown to be an author's page, and the published book is behind a paywall. I looked nowhere else.
-- The README's description of what Corollary 16.2 assumes (mutual absolute continuity, proofs under a finite log-moment generating function): same reason.
-- Wording and arrangement against the source: same reason.
-
-Automatic checks set aside as false positives: none failed; for the operator, the list of Lean declarations counts the words "class is empty" in the docstring of `steinBeta` as a class named `is`.
+- Every Polyanskiy–Wu locator (Theorems 14.3, 14.8, 14.10, 14.14, Lemma 14.9, Corollary 14.12, Definition 14.13, (14.1), (14.18), §14.4, Corollary 16.2, with their pages): the sources service refused the prepublication PDF on the first author's MIT page (the address names no author) and the DOI's landing page (host in no licence class); no other place was tried.
+- The comparison of wording and of arrangement with Polyanskiy–Wu, for the same reason.
+- The section check: unavailable in this checkout.
 
 ## Source issues
 
@@ -80,6 +93,6 @@ Automatic checks set aside as false positives: none failed; for the operator, th
 
 ## For the human reviewers
 
-- **Not tested.** PolyanskiyWu carries all 9 source locators and could not be read (the service did not accept the URL in the README's References as an author's page); wording and table of contents were not compared with it.
-- **Licence.** The README cites a prepublication PDF of 16 August 2024 on a host path that appears to be the first author's home directory; its status as an author's page was not settled.
-- **Scope.** One source, a textbook. 2.2 and the general form of 2.3 are stated wider than that source and marked "proved here" (README lines 329, 354–356); no refereed source for them at this generality is cited.
+- Not tested: Polyanskiy–Wu carries every locator of the README and could not be read through the sources service, so the locators, the wording and the arrangement (Layers 1 and 2 against its Chapters 14 and 16) were not compared.
+- Licence: the README cites the authors' prepublication PDF of a Cambridge University Press book, on the first author's MIT page, "free to view and download for personal use" (README References).
+- Reuse: an open roadmap (EntropyAndSourceCoding) names a public Lean development, gokhanmergen/agentic-information-theory, as proving a strong converse of Stein's lemma; `Suggested.lean` was not compared with it. The description says no outside formalization was used.
