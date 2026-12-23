@@ -1,0 +1,1464 @@
+# Roadmap: Ricci-flat manifolds and special holonomy, a dictionary
+
+**Summary.** This roadmap states the objects in which recent work on Ricci-flat manifolds with
+special holonomy states its theorems: Calabi–Yau manifolds with conical and cylindrical ends,
+G₂-structures and metrics with holonomy G₂, hypersymplectic four-manifolds, Kovalev's twisted
+connected sums with their polarising lattices, and compact irreducible holomorphic symplectic
+manifolds with their Beauville–Bogomolov–Fujiki form. Each object is defined in the generality those
+theorems use, with the short facts that make it meaningful and computed Checks that fix every
+convention. The existence, gluing, deformation and classification theorems of the subject are cited
+and are not targets. Manifolds are smooth, Hausdorff and second countable, and every complex
+structure is orthogonal for the metric it is paired with.
+
+Four statements show what the definitions say.
+
+1. **Linear G₂.** On a seven-dimensional real vector space, a 3-form that some linear isomorphism
+   carries to the standard form φ₀ determines a unique inner product g and orientation with
+   `(ι_u φ) ∧ (ι_v φ) ∧ φ = 6 g(u, v) vol`; the stabiliser of φ₀ in GL(7, ℝ) is a compact subgroup
+   G₂ of SO(7) of dimension 14, and the GL(7, ℝ)-orbit of φ₀ is open.
+2. **Hypersymplectic structures.** Let ω be a triple of closed 2-forms on an oriented four-manifold
+   X which at every point spans a positive-definite subspace for the wedge pairing and is carried to
+   an oriented hyperkähler triple by a matrix of positive determinant. Then
+   `dt¹²³ − Σ dtᵃ ∧ ωₐ` is a closed G₂-structure on X × T³ with metric `g_ω + Σ Q_ab dtᵃ dtᵇ`, and it
+   is coclosed exactly when `d(Σ_b (Q⁻¹)_ab ω_b) = 0` for each a.
+3. **The matching condition.** For two asymptotically cylindrical Calabi–Yau threefolds whose ends
+   are modelled on hyperkähler K3 surfaces Σ±, and a diffeomorphism r : Σ₊ → Σ₋, the map of the
+   seven-dimensional ends that exchanges the two circles, reverses the cylinder coordinate and acts
+   by r on the K3 factor pulls the product G₂-structure of one end back to that of the other exactly
+   when `r*ω^I₋ = ω^J₊`, `r*ω^J₋ = ω^I₊` and `r*ω^K₋ = −ω^K₊`; the rotated condition with an angle ϑ
+   describes the extra-twisted gluings, and every such r is an isometry.
+4. **Riemann–Roch.** For a compact irreducible holomorphic symplectic manifold X of complex dimension
+   2n and every holomorphic line bundle L, `χ(X, L) = Σ_i a_i q_X(c₁(L))ⁱ`, where `(2i)! a_i` is the
+   constant with `∫ α²ⁱ td_(2n−2i)(X) = (2i)! a_i q_X(α)ⁱ`; the top coefficient is `c_X / (2n)!`, c_X
+   the Fujiki constant.
+
+**How it sits in Tau Ceti.** CalibratedGeometry supplies Kähler metrics and normalised holomorphic
+volume forms, and HyperkahlerAndQuaternionKahlerGeometryDictionary the hyperkähler structures,
+definite triples and hyperkähler rotations, which are cited and not defined again. K3Surfaces
+supplies hyperkähler K3 surfaces and the K3 lattice; SmoothBundlesConnections and
+RiemannianGeometry frame bundles, reductions, warped products and holonomy; IndexTheory the
+Hirzebruch–Riemann–Roch theorem on compact complex manifolds.
+
+The layers below build, in order: G₂-forms on a vector space and the compact group G₂ (Layer 1);
+Calabi–Yau manifolds, Riemannian, Kähler and Calabi–Yau cones (Layer 2); asymptotically conical
+metrics and the Candelas–de la Ossa metrics (Layer 3); asymptotically cylindrical metrics and
+Calabi–Yau threefolds with a K3 cylinder (Layer 4); G₂-structures on manifolds, torsion-freeness and
+homotopy (Layer 5); metrics with holonomy G₂ and their moduli (Layer 6); hypersymplectic and
+torsion-free hypersymplectic four-manifolds (Layer 7); building blocks, polarising lattices,
+hyperkähler rotations between K3 surfaces and twisted connected sums (Layer 8); compact irreducible
+holomorphic symplectic manifolds, the Beauville–Bogomolov–Fujiki form and its ℓ-adic transport, the
+Fujiki constant, the Riemann–Roch polynomial, the K3^[n] deformation type and Lagrangian fibrations
+(Layer 9). Layer 9 uses none of Layers 1–8.
+
+## Conventions
+
+- **Manifolds and metrics.** Manifolds are Mathlib's `IsManifold` over a model with corners, smooth,
+  Hausdorff, second countable and without boundary unless a boundary is named. A Riemannian metric
+  is a smooth fibre metric on the tangent bundle (Mathlib `Bundle.RiemannianBundle`), its
+  Levi-Civita connection is Mathlib's `CovariantDerivative.leviCivitaConnection`, the Ricci tensor is
+  Tau Ceti's `CovariantDerivative.ricciTensor`, and completeness is completeness of the Riemannian
+  distance (Mathlib `IsRiemannianManifold`). Curvature signs are those of RiemannianGeometry.
+- **Forms.** Smooth forms are Tau Ceti's `TauCeti.SmoothForm`, with exterior derivative
+  `TauCeti.mextDeriv` and closedness `TauCeti.SmoothForm.IsClosed`. Pointwise, k-forms on a vector
+  space are Mathlib's continuous alternating maps, the wedge product is Tau Ceti's
+  `ContinuousAlternatingMap.wedge`, normalised so that the wedge of two covectors is their two-term
+  determinant, and the interior product is `ι_u φ = φ(u, ·, …)` (Mathlib
+  `ContinuousAlternatingMap.curryLeft`). On ℝ⁷ with dual basis e¹, …, e⁷ we write `e^ijk` for
+  `eⁱ ∧ eʲ ∧ eᵏ`; witness: `e¹² (e₁, e₂) = 1`.
+- **The standard 3-form.** `φ₀ = e¹²³ + e¹⁴⁵ + e¹⁶⁷ + e²⁴⁶ − e²⁵⁷ − e³⁴⁷ − e³⁵⁶` (CHNP15, eq. (2.2);
+  Bry05, eq. (2.1)), and `ψ₀ = e⁴⁵⁶⁷ + e²³⁶⁷ + e²³⁴⁵ + e¹³⁵⁷ − e¹³⁴⁶ − e¹²⁵⁶ − e¹²⁴⁷` (Bry05, eq. (2.3);
+  CHNP15, eq. (2.5)). For a 3-form φ the symmetric form `B_φ(u, v) = (1/6) ι_u φ ∧ ι_v φ ∧ φ` has values
+  in 7-forms (CHNP15, eq. (2.3); FY17, Section 1). Witness: `ι_(e₁) φ₀ = e²³ + e⁴⁵ + e⁶⁷`, its square is
+  `2(e²³⁴⁵ + e²³⁶⁷ + e⁴⁵⁶⁷)`, and the wedge with φ₀ is `6 e¹²³⁴⁵⁶⁷`, so `B_(φ₀)(e₁, e₁) = e¹²³⁴⁵⁶⁷`:
+  the metric of φ₀ is Euclidean and its orientation is `e¹²³⁴⁵⁶⁷`. A convention with
+  `−(1/6)` would give the opposite orientation.
+- **Kähler forms.** For a complex structure J orthogonal for g, `ω(u, v) = g(Ju, v)`, Tau Ceti's
+  `TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm` and the convention of CalibratedGeometry. On
+  ℂⁿ with `z_j = x_j + i y_j`, `ω₀ = (i/2) Σ dz_j ∧ dz̄_j = Σ dx_j ∧ dy_j`; witness at n = 1:
+  `ω₀(∂_x, ∂_y) = g(∂_y, ∂_y) = 1`.
+- **Holomorphic volume forms.** A holomorphic volume form Ω on a Kähler manifold of complex dimension
+  n is *normalised* when `|Ω(u)| = 1` for every unitary frame u, CalibratedGeometry §5.3's predicate,
+  equivalently `ωⁿ/n! = (−1)^(n(n−1)/2) (i/2)ⁿ Ω ∧ Ω̄`. CH13 and CH24 normalise by
+  `ωⁿ = i^(n²) Ω ∧ Ω̄` (CH24, Definition 1.3); since `(−1)^(n(n−1)/2) iⁿ = i^(n²)`, the form
+  `(n!/2ⁿ)^(1/2) Ω` is normalised in their sense exactly when Ω is normalised here. Witnesses: on ℂ,
+  `dz` is normalised here (`(i/2) dz ∧ dz̄ = dx ∧ dy`) and `dz/√2` there; on a hyperkähler
+  four-manifold, `ω_J + iω_K` is normalised here (`ω_I²/2 = (1/4)(ω_J + iω_K) ∧ (ω_J − iω_K)`, both
+  equal to the volume form) and `(ω_J + iω_K)/√2` there; for n = 3 the normalisation reads
+  `ω³/6 = (i/8) Ω ∧ Ω̄`. Every condition of Layers 2–4 that involves Ω is invariant under multiplying
+  all holomorphic volume forms by one constant, so the two normalisations define the same objects.
+- **Cones.** On a Kähler cone the Kähler form is `ω₀ = (i/2) ∂∂̄ r²`. With `d^c = (i/2)(∂̄ − ∂)` this is
+  `(1/2) dd^c r²`, the form written in the filed text; with ComplexKahlerGeometry's `d^c = i(∂̄ − ∂)`
+  it is `(1/4) dd^c r²`. Witness: on ℂ, `(i/2) ∂∂̄ |z|² = (i/2) dz ∧ dz̄ = dx ∧ dy`, while
+  `i ∂∂̄ |z|² = 2 dx ∧ dy`.
+- **Decay rates.** On a cone, a tensor is `O(r^a)` with g₀-derivatives when its j-th g₀-covariant
+  derivatives are `O(r^(a−j))` for every j ≥ 0 (CH13, after Lemma 1.6). Sections 3.1 and 3.2 write
+  rates as positive numbers λ with decay `r^(−λ−j)` (LZ26, Definition 2.5); Section 3.3 writes them as
+  negative numbers λ₁ with decay `r^(λ₁−j)` (CH24, Definition 1.4). Rate λ there is rate −λ here.
+- **Hyperkähler triples.** The standard triple on ℍ = ℝ⁴ with coordinates x⁰, …, x³ is
+  `ω_I = dx⁰¹ + dx²³`, `ω_J = dx⁰² − dx¹³`, `ω_K = dx⁰³ + dx¹²`, the convention of
+  HyperkahlerAndQuaternionKahlerGeometryDictionary (its Conventions) and of K3Surfaces §2.1, with
+  `σ = ω_J + iω_K` of type (2, 0) for I. CHNP15 (Section 2, SU(2)-structures) writes the same triple
+  in the coordinates `z₁ = x₁ + ix₂`, `z₂ = x₃ + ix₄`. A definite triple ω has
+  `ω_a ∧ ω_b = 2 Q_ab μ` (HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2); CVZ24 (remark after
+  (1.1)) allows unoriented hyperkähler triples, such as `(ω_I, ω_J, −ω_K)`.
+- **The hypersymplectic 3-form.** For a triple ω on X, `φ_ω = dt¹²³ − Σ_a dtᵃ ∧ ω_a` on X × T³
+  (FY17, eq. (2); Liu24, eq. (1), which writes `ω_a ∧ dtᵃ`, the same form), oriented by `dt¹²³ ∧ μ`.
+  Witness: for the standard triple on ℝ⁴, `φ_ω` is the pullback of φ₀ by
+  `(t¹, t², t³, x) ↦ (−t¹, −t², t³, x)` with `(e¹, …, e⁷) = (dt¹, dt², dt³, dx⁰, …, dx³)`, a map of
+  determinant 1; the filed form `dt¹²³ + Σ dtᵃ ∧ ω′_a` is φ₀ itself for `ω′ = (ω_I, ω_J, −ω_K)`.
+- **Cylinders and gluing.** On a Calabi–Yau cylinder `ℝ_(>0) × S¹ × Σ` with cylinder coordinate t
+  and circle coordinate u (ϑ in CHNP15), `ω_∞ = dt ∧ du + ω_I` and
+  `Ω_∞ = (du − i dt) ∧ (ω_J + iω_K)` (CHNP15, Definition 3.1; CGN25, eq. (7)); `t + iu` is holomorphic,
+  since `du − i dt = −i d(t + iu)`. With an external circle coordinate θ (v in CGN25 and Nor23),
+  `φ = dθ ∧ ω_∞ + Re Ω_∞ = dθ ∧ dt ∧ du + dθ ∧ ω_I + du ∧ ω_J + dt ∧ ω_K` (CHNP15, eq. (3.11); CGN25,
+  eq. (14)). Witness: for the standard triple on ℝ⁴, this is the pullback of φ₀ by the coordinates
+  `(e¹, e², e³) = (dθ, du, −dt)` and `(e⁴, …, e⁷) = (dx⁰, …, dx³)`, a map of determinant 1, so the
+  orientation is `dθ ∧ dt ∧ du ∧ vol_Σ`.
+- **Compact hyperkähler manifolds.** For an irreducible holomorphic symplectic manifold X of complex
+  dimension 2n, σ denotes a holomorphic symplectic form with `∫_X (σσ̄)ⁿ = 1`; `td_k(X)` is the
+  degree-2k component of the Todd class of the holomorphic tangent bundle in `H^(2k)(X; ℚ)`.
+
+## Layer 1: linear G₂-structures
+
+### 1.1 The standard 3-form and G₂-forms
+
+Let V be a real vector space of dimension 7. A 3-form φ on V is a *G₂-form* when some linear
+isomorphism `u : V → ℝ⁷` has `u*φ₀ = φ` (CHNP15, Definition 2.11; Bry05, Section 2.8, which calls
+these forms definite; the filed text calls them positive). For an orientation of V, a G₂-form is
+*positive* when u can be chosen orientation-preserving (CHNP15, Definition 2.12). Prove:
+
+- **Naturality.** `B_(h*φ) = h* B_φ` for every linear isomorphism h.
+- **The metric and the orientation.** For a G₂-form φ there are exactly one inner product g_φ and one
+  orientation such that `B_φ = g_φ ⊗ vol_φ`, with vol_φ the unit volume form of g_φ, positive for that
+  orientation (CHNP15, eq. (2.3b)); equivalently `(ι_u φ) ∧ (ι_v φ) ∧ φ = 6 g_φ(u, v) vol_φ`. For φ₀
+  these are the Euclidean metric and `e¹²³⁴⁵⁶⁷`. Route: a finite computation gives
+  `B_(φ₀)(e_i, e_j) = δ_ij e¹²³⁴⁵⁶⁷`; naturality transports it to `u*φ₀`; if `g ⊗ vol = g′ ⊗ vol′`
+  then `vol′ = c vol` and `g′ = g/c`, the unit volume form of `g/c` is `|c|^(−7/2)` times that of g,
+  so `|c| = 1`, and positivity of g′ forces `c = 1`.
+- **Equivariance and scaling.** `g_(h*φ) = h* g_φ` and `vol_(h*φ) = h* vol_φ`; for c > 0,
+  `g_(cφ) = c^(2/3) g_φ` and `vol_(cφ) = c^(7/3) vol_φ`, since `B_(cφ) = c³ B_φ`; `−φ` has the metric of φ
+  and the opposite orientation. A G₂-form is positive for an orientation exactly when vol_φ is
+  positive for it.
+- **The dual 4-form.** `∗_(φ₀) φ₀ = ψ₀` for the Euclidean metric and the orientation `e¹²³⁴⁵⁶⁷`, and
+  `∗_(h*φ) (h*φ) = h*(∗_φ φ)`.
+
+Comparison, cited and not a target: `φ₀(u, v, w)² + ¼ |χ₀(u, v, w)|² = |u ∧ v ∧ w|²`, with χ₀ the
+vector-valued 3-form of CHNP15, eq. (2.6) (CHNP15, Lemma 2.8, eq. (2.9c)), so φ₀ has comass 1 in the
+sense of CalibratedGeometry §1.1, attained at `(e₁, e₂, e₃)`.
+
+*Needs:* Mathlib `ContinuousAlternatingMap`, `ContinuousAlternatingMap.curryLeft`; Tau Ceti
+`ContinuousAlternatingMap.wedge`, `Orientation.hodgeStar`.
+
+**Checks.**
+
+- `(ι_(e₁) φ₀)² ∧ φ₀ = 6 e¹²³⁴⁵⁶⁷` (Conventions): `g_(φ₀)(e₁, e₁) = 1` and the orientation is the
+  standard one.
+- The decomposable form e¹²³ is not a G₂-form: `ι_u e¹²³` lies in the 2-forms of the span of
+  e¹, e², e³, whose square is a 4-form in three covectors and vanishes, so `B_(e¹²³) = 0`, whereas
+  `B_φ` is nondegenerate for every G₂-form.
+- `−φ₀ = (−Id)*φ₀` is a G₂-form with `B_(−φ₀) = −B_(φ₀)`: the Euclidean metric with the orientation
+  `−e¹²³⁴⁵⁶⁷`. It is not positive for the standard orientation.
+- `8φ₀ = (2 Id)*φ₀` has metric `4 g₀ = 8^(2/3) g₀` and volume form `2⁷ e¹²³⁴⁵⁶⁷ = 8^(7/3) e¹²³⁴⁵⁶⁷`.
+
+### 1.2 The compact group G₂
+
+Define `G₂ = {h ∈ GL(7, ℝ) : h*φ₀ = φ₀}` (Bry05, Definition 1; CHNP15, Section 2, where it is shown to
+be the stabiliser of φ₀). Prove:
+
+- **Compactness.** G₂ is a closed subgroup of SO(7), hence a compact Lie group: by §1.1, an element
+  fixing φ₀ fixes the Euclidean metric and the volume form `e¹²³⁴⁵⁶⁷`.
+- **Dimension.** Its Lie algebra `{a ∈ 𝔤𝔩(7) : a·φ₀ = 0}` lies in 𝔰𝔬(7) and has dimension 14; it is the
+  kernel of the map `a ↦ (Σ_(j,k) ε_ijk a_jk)_i` on 𝔰𝔬(7), where `φ₀ = (1/6) Σ ε_ijk e^ijk`
+  (Bry05, Sections 2.4–2.5). Route: an infinitesimal stabiliser of φ₀ preserves `B_(φ₀)`, hence lies
+  in 𝔰𝔬(7) plus scalars, and a scalar c acts on φ₀ by 3c; the map to ℝ⁷ is onto, `21 − 7 = 14`.
+- **The open orbit.** The differential at 1 of `h ↦ (h⁻¹)*φ₀` has rank `49 − 14 = 35 = dim Λ³(ℝ⁷)*`, so
+  the GL(7, ℝ)-orbit of φ₀, the set of G₂-forms, is open, and it is the homogeneous space
+  `GL(7, ℝ)/G₂` (CHNP15, Proposition 2.4 (iv)). The maps `φ ↦ g_φ`, `φ ↦ vol_φ` and `φ ↦ ∗_φ φ` are
+  smooth on it. There is ε₀ > 0 such that every 3-form φ′ with `|φ′ − φ|_(g_φ) < ε₀` is a G₂-form,
+  for every G₂-form φ on every V: by equivariance it suffices to take `φ = φ₀`.
+
+Cited facts, not targets: G₂ is connected and simply connected, indeed 2-connected, of dimension 14
+and simple of type G₂ (CHNP15, Proposition 2.4 (i); Bry05, Section 2.1, after a theorem of
+Schouten); it acts transitively on the unit sphere S⁶ with stabiliser SU(3) (CHNP15, Proposition 2.4
+(ii)–(iii)); and it is the group of algebra automorphisms of the octonions, acting on the imaginary
+octonions identified with ℝ⁷ (CHNP15, Section 2, opening). The octonions there are the division
+octonions, Tau Ceti's `TauCeti.DivisionOctonionReal`; ExceptionalThetaCorrespondencesForG2 §0.1
+treats the automorphism group of the split octonions over a field, another form of G₂.
+
+*Needs:* §1.1; Mathlib `Matrix.GeneralLinearGroup`, `Matrix.specialOrthogonalGroup`.
+
+**Checks.**
+
+- Dimension count: `dim GL(7, ℝ) − dim Λ³(ℝ⁷)* = 49 − 35 = 14 = dim G₂`, consistent with an open orbit.
+- `−Id` is not in G₂, since `(−Id)*φ₀ = −φ₀`; it fixes the 4-form ψ₀, so a definition of G₂ as the
+  stabiliser of ψ₀ would contain it (CHNP15, Remark 2.7 gives that stabiliser as `{±1} × G₂`).
+- With `z₁ = x₂ + ix₃`, `z₂ = x₄ + ix₅`, `z₃ = x₆ + ix₇`, the map fixing x₁ and multiplying `z_j` by
+  `e^(iα_j)` lies in G₂ when `α₁ + α₂ + α₃ = 0`: it fixes `dx¹`, `ω₀` and `dz₁ ∧ dz₂ ∧ dz₃` (§1.3). With
+  `α = (π, 0, 0)` it multiplies `dz₁ ∧ dz₂ ∧ dz₃` by −1, so it sends `e²⁴⁶` to `−e²⁴⁶` and is not in G₂.
+
+### 1.3 G₂-forms from SU(3)-structures and from definite triples
+
+Two splittings of ℝ⁷ give the G₂-forms used in Layers 5, 7 and 8.
+
+- **ℝ ⊕ ℂ³.** In the coordinates of the last Check of §1.2, `φ₀ = dx¹ ∧ ω₀ + Re Ω₀` and
+  `ψ₀ = ω₀²/2 − dx¹ ∧ Im Ω₀`, with `ω₀ = dx²³ + dx⁴⁵ + dx⁶⁷` and `Ω₀ = dz₁ ∧ dz₂ ∧ dz₃` (CHNP15, eqs.
+  (2.16)–(2.18)). Prove: for a six-dimensional real vector space with an orthogonal complex structure,
+  its Kähler form ω and a complex-linear 3-form Ω with `|Ω(u)| = 1` on unitary frames, and a unit
+  covector dt on ℝ, the form `dt ∧ ω + Re Ω` on `ℝ ⊕ V₆` is a G₂-form with metric `dt² + g` and
+  orientation `dt ∧ ω³/6`, and its dual 4-form is `ω²/2 − dt ∧ Im Ω`. Route: a unitary frame carries Ω
+  to `e^(iα) Ω₀`, and the diagonal unitary map `e^(−iα/3)` turns it into Ω₀.
+- **ℝ³ ⊕ ℝ⁴.** Let W be an oriented four-dimensional real vector space and ω a definite triple on W
+  (HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2). Put
+  `β_ω(v, v) = (1/6) Σ_(a,b,c) ε_abc ι_v ω_a ∧ ι_v ω_b ∧ ω_c` (FY17, eq. (5)). Call ω *positive* when
+  `β_ω(v, v)` is a positive multiple of the orientation for every v ≠ 0. Prove: for an oriented
+  hyperkähler triple θ (§0.2 there), `β_θ(v, v) = |v|² vol_θ`; for A ∈ GL(3, ℝ),
+  `β_(Aθ) = det(A) β_θ` (FY17, eq. (6)); so ω is positive exactly when `ω = Aθ` with det A > 0 for an
+  oriented hyperkähler triple θ, exactly when its normalised triple `det(Q)^(1/6) Q^(−1/2) ω` is
+  oriented, and exactly one of ω and −ω is positive. For positive ω and coordinates t¹, t², t³ on ℝ³,
+  the form `φ_ω = dt¹²³ − Σ_a dtᵃ ∧ ω_a` on `ℝ³ ⊕ W` is a G₂-form with metric
+  `g_ω ⊕ Σ Q_ab dtᵃ dtᵇ`, where `ω_a ∧ ω_b = 2 Q_ab μ_ω` with det Q = 1 and g_ω is the metric of §0.2
+  there with volume form μ_ω, and with volume form `dt¹²³ ∧ μ_ω` (FY17, Lemmas 2.2 and 2.5). Route:
+  write `ω = Aθ`; the coordinates `s = Aᵀ t` give `dt¹²³ = det(A)⁻¹ ds¹²³`, a rescaling of s by
+  `det(A)^(1/3)` and of θ by `det(A)^(1/3)` reduces φ_ω to `φ_θ`, which is the pullback of φ₀ in the
+  Conventions.
+
+The positivity of definite triples belongs with HyperkahlerAndQuaternionKahlerGeometryDictionary
+§0.2 and is stated here.
+
+*Needs:* §§1.1–1.2; HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2; CalibratedGeometry §5.3.
+
+**Checks.**
+
+- `Re(dz₁ ∧ dz₂ ∧ dz₃) = dx²⁴⁶ − dx²⁵⁷ − dx³⁴⁷ − dx³⁵⁶`, so `dx¹ ∧ ω₀ + Re Ω₀` is φ₀ term by term; with
+  `i dz₁ ∧ dz₂ ∧ dz₃` (also of modulus 1 on unitary frames) in place of Ω₀ the formula gives the
+  G₂-form whose pullback by the unitary map `z ↦ e^(−iπ/6) z` is φ₀, since that map multiplies
+  `dz₁ ∧ dz₂ ∧ dz₃` by `e^(−iπ/2) = −i`.
+- For θ = (ω_I, ω_J, ω_K), `ι_(∂₀) θ = (dx¹, dx², dx³)` and `β_θ(∂₀, ∂₀) = dx⁰¹²³`: θ is positive. For
+  `(ω_I, ω_J, −ω_K)`, `β(∂₀, ∂₀) = −dx⁰¹²³`: it is definite and not positive.
+- For θ the standard triple, `φ_θ = dt¹²³ − dt¹ ∧ ω_I − dt² ∧ ω_J − dt³ ∧ ω_K` has
+  `B(∂_(t¹), ∂_(t¹)) = B(∂_(x⁰), ∂_(x⁰)) = dt¹²³ ∧ dx⁰¹²³`, the Euclidean metric of ℝ⁷ with Q = Id.
+- For `ω = 2θ`: Q = Id, `μ_ω = 4 dx⁰¹²³` and `g_ω = 2 g_(ℝ⁴)`, and φ_ω is the pullback of φ_θ by
+  `Id_(ℝ³) ⊕ √2 Id_(ℝ⁴)`, with metric `dt² + 2 g_(ℝ⁴)`, as the formula `g_ω ⊕ Σ Q_ab dtᵃ dtᵇ` says.
+
+### Examples
+
+φ₀ on ℝ⁷ and its multiples cφ₀, c ≠ 0; the two splittings of §1.3; the non-examples e¹²³ and the
+products built from the triple `(ω_I, ω_J, −ω_K)`.
+
+### Dependencies
+
+§1.1 uses Mathlib's alternating maps and Tau Ceti's wedge and Hodge star; §1.2 uses §1.1; §1.3 uses
+§§1.1–1.2, HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2 and the pointwise normalisation of
+CalibratedGeometry §5.3.
+
+## Layer 2: Calabi–Yau manifolds and cones
+
+### 2.1 Calabi–Yau manifolds
+
+A *Calabi–Yau manifold* `(M, g, J, Ω)` of complex dimension n is a complex manifold (M, J) with a
+Kähler metric g, in the sense of CalibratedGeometry §4.3 and ComplexKahlerGeometry §6.1, and a
+normalised holomorphic volume form Ω of degree n, CalibratedGeometry §5.3's predicate (Conventions).
+This is the structure of CH24, Definition 1.4, and CH13, Definition 1.9, up to the constant of the
+Conventions. Prove:
+
+- Ω is parallel and vanishes nowhere, so the canonical bundle is trivial (CalibratedGeometry §5.3
+  proves parallelism).
+- g is Ricci-flat. Route: each curvature endomorphism `R(X, Y)` annihilates the parallel Ω, so its
+  complex trace vanishes; the Ricci form `ρ(X, Y) = Ric(JX, Y)` is a constant multiple of that trace by
+  the first Bianchi identity and `∇J = 0` (RiemannianGeometry §1.1).
+- `(M, g, J, e^(iθ) Ω)` is a Calabi–Yau manifold for every real θ, and `(M, c² g, J, cⁿ Ω)` for every
+  c > 0.
+
+Cited fact, not a target: a Kähler metric admits such an Ω on a neighbourhood of each point exactly
+when its restricted holonomy lies in SU(n), and HHN15 (Remark 1.2) defines Calabi–Yau by holonomy in
+SU(n).
+
+*Needs:* CalibratedGeometry §§4.3 and 5.3; ComplexKahlerGeometry §6.1; RiemannianGeometry §1.1; Tau
+Ceti `CovariantDerivative.ricciTensor`, `TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm`.
+
+**Checks.**
+
+- Flat ℂⁿ with ω₀ and `dz₁ ∧ ⋯ ∧ dzₙ` is a Calabi–Yau manifold; `2 dz₁ ∧ ⋯ ∧ dzₙ` is not normalised.
+- On ℂ², `e^(z₁) dz₁ ∧ dz₂` is holomorphic and vanishes nowhere but has modulus `|e^(z₁)|` on unitary
+  frames: it is not normalised, and a definition by "nowhere-vanishing holomorphic volume form" alone
+  would accept it with a non-parallel form.
+- A hyperkähler four-manifold with complex structure I and `Ω = ω_J + iω_K` is a Calabi–Yau manifold of
+  complex dimension 2 (Conventions).
+- Normalisation constant: `(n!/2ⁿ)^(1/2)` is `2^(−1/2)` for n = 1 and 2 and `(3/4)^(1/2)` for n = 3.
+
+### 2.2 Riemannian and Kähler cones
+
+Let (L, g_L) be a closed connected Riemannian manifold of dimension m − 1 ≥ 1. The *Riemannian cone*
+over L is `C = ℝ_(>0) × L` with `g₀ = dr² + r² g_L` (CH24, Definition 1.1; CH13, Definition 1.5), the
+warped product of RiemannianGeometry §1.3 with warping function r. The dilations are
+`δ_λ(r, x) = (λr, x)`. Prove:
+
+- `δ_λ* g₀ = λ² g₀`, and the Levi-Civita connection satisfies `∇_X (r∂_r) = X` for every X.
+- `Ric(g₀) = 0` exactly when `Ric(g_L) = (m − 2) g_L`, from the warped-product Ricci formulas of
+  RiemannianGeometry §1.3 with `f = r`.
+- The Riemannian distance of g₀ extends to the Euclidean cone of
+  LengthSpacesAndPointedLimitsDictionary §3.1 over L with its Riemannian distance, the apex added, and
+  r is the distance to the apex (CH13, Definition 1.5).
+
+A *Kähler cone* is a Riemannian cone with a complex structure J₀ that is orthogonal and parallel for
+g₀ (CH24, Definition 1.2; CH13, Definition 1.7). Prove: `r∂_r` is real holomorphic, the Reeb field
+`ξ = J₀(r∂_r)` is a Killing field tangent to the links `{r = const}`, `L_(r∂_r) ω₀ = 2ω₀`, and
+`ω₀ = (i/2) ∂∂̄ r²` (Conventions). Route: `ω₀ = (1/2) d ι_(r∂_r) ω₀` by Cartan's formula, and
+`ι_(r∂_r) ω₀ = −(1/2) d(r²) ∘ J₀`.
+
+*Needs:* RiemannianGeometry §1.3; LengthSpacesAndPointedLimitsDictionary §3.1; ComplexKahlerGeometry
+§6.1; Mathlib `CovariantDerivative.leviCivitaConnection`.
+
+**Checks.**
+
+- ℝᵐ minus the origin is the cone over the unit sphere, where `Ric(g_(Sᵐ⁻¹)) = (m − 2) g`; ℂⁿ minus
+  the origin is a Kähler cone with `r = |z|` and Reeb flow `z ↦ e^(it) z`.
+- The cone over the round sphere of radius 2 in dimension 3 is not Ricci-flat: its link has
+  `Ric = (1/4) g_L`, not `1 · g_L`.
+- The cone over a circle of length `2πβ` is a flat Kähler cone of complex dimension 1 for every β > 0;
+  the apex is excluded, so no smoothness at the apex is asked.
+
+### 2.3 Calabi–Yau cones
+
+A *Calabi–Yau cone* `(C, g₀, J₀, Ω₀)` is a Kähler cone of complex dimension n that is Ricci-flat, with
+a parallel holomorphic volume form Ω₀, a nowhere-vanishing section of the canonical bundle (so the
+canonical bundle is trivial), homogeneous of degree n under `r∂_r` (`L_(r∂_r) Ω₀ = n Ω₀`) and
+normalised against ω₀ as in the Conventions; that is, `(C, g₀, J₀, Ω₀)` is a Calabi–Yau manifold
+(§2.1) whose holomorphic volume form has degree n (CH24, Definition 1.3; CH13, Definition 1.9; both
+normalise by `ω₀ⁿ = i^(n²) Ω₀ ∧ Ω̄₀`, the rescaling of the Conventions). Prove:
+
+- The homogeneity follows from the other conditions: `L_(r∂_r) Ω₀ = ∇_(r∂_r) Ω₀ + n Ω₀ = n Ω₀`, from
+  `∇(r∂_r) = Id` (§2.2) and `∇Ω₀ = 0`; Ricci-flatness follows from §2.1.
+- J₀ is determined by Ω₀: the (1, 0)-covectors are the covectors α with `Ω₀ ∧ α = 0` (CH24, after
+  Definition 1.3).
+- `(C, c² g₀, J₀, cⁿ Ω₀)` and `(C, g₀, J₀, e^(iθ) Ω₀)` are Calabi–Yau cones.
+
+Cited facts, not targets: the completion `C ∪ {o}` is a normal affine variety with one singular point
+(CH13, Theorem 1.8); the links of Calabi–Yau cones are Sasaki–Einstein (CH24, after Definition 1.3).
+
+*Needs:* §§2.1–2.2; CalibratedGeometry §5.3.
+
+**Checks.**
+
+- Flat ℂⁿ is the Calabi–Yau cone over S²ⁿ⁻¹ with `r = |z|`, ω₀ and `Ω₀ = dz₁ ∧ ⋯ ∧ dzₙ`; the dilation
+  `z ↦ eᵗ z` multiplies Ω₀ by `e^(nt)`, as homogeneity of degree n requires.
+- `ℂ⁴/{±Id}` is a Calabi–Yau cone over ℝP⁷: −Id acts freely on `ℂ⁴ ∖ 0` and preserves ω₀ and Ω₀,
+  since `det(−Id₄) = 1`. `ℂ³/{±Id}` is a Ricci-flat Kähler cone over ℝP⁵ but not a Calabi–Yau cone:
+  `det(−Id₃) = −1` changes the sign of Ω₀, and a parallel holomorphic volume form of the quotient
+  would lift to a constant multiple of Ω₀ on the connected flat `ℂ³ ∖ 0`, invariant only if it is 0.
+- The conifold `{z₁² + z₂² + z₃² + z₄² = 0}`, with Kähler potential `r²` proportional to
+  `(Σ|z_i|²)^(2/3)`, has `r` proportional to `|z|^(2/3)`; the residue form Ω₀ of
+  `dz₁ ∧ ⋯ ∧ dz₄ / (Σ z_i²)` is homogeneous of degree `4 − 2 = 2` in z, hence of degree `3 = n` in r,
+  as homogeneity requires. That this potential defines a Calabi–Yau cone structure, invariant under
+  SO(4), is cited (CH24, Theorem C (1); CH13, Example 4.1 with D = ℙ¹ × ℙ¹).
+
+### Examples
+
+Flat ℂⁿ; `ℂ⁴/{±Id}` and the non-example `ℂ³/{±Id}`; the conifold; hyperkähler four-manifolds as
+Calabi–Yau surfaces.
+
+### Dependencies
+
+§2.1 uses CalibratedGeometry §§4.3 and 5.3, ComplexKahlerGeometry §6.1 and RiemannianGeometry §1.1;
+§2.2 uses RiemannianGeometry §1.3, LengthSpacesAndPointedLimitsDictionary §3.1 and
+ComplexKahlerGeometry §6.1; §2.3 uses §§2.1–2.2.
+
+## Layer 3: asymptotically conical metrics
+
+### 3.1 Asymptotically conical Riemannian manifolds
+
+Let (M, g) be a complete Riemannian manifold and `(C, g₀)` a Riemannian cone (§2.2). M is
+*asymptotically conical* (AC) with asymptotic cone C and rate λ > 0 when there are a compact K ⊂ M,
+R > 0 and a diffeomorphism `Φ : {r > R} → M ∖ K` with
+`|∇^j_(g₀)(Φ*g − g₀)|_(g₀) = O(r^(−λ−j))` for every j ≥ 0 (CH13, Definition 1.11, in the form of LZ26,
+Definition 2.5 and CH24, Definition 1.4). The iterated covariant derivatives are those of the bundle
+of symmetric bilinear forms with the connection induced by g₀. Prove:
+
+- **Scaling.** `(M, c² g)` is AC with cone `(C, c² g₀)`, which `r ↦ cr` identifies with `(C, g₀)`, and
+  the same rate.
+- **Euclidean ends.** If C is ℝᵐ minus the origin, then Φ is an asymptotically Euclidean end of order
+  λ in the sense of PositiveMass §0.1, whose decay conditions are those with at most two derivatives;
+  M with this single end is finite-ended there.
+
+Cited fact, not a target: an AC manifold with Ric ≥ 0 has one end (CH13, after Definition 1.11, by the
+splitting theorem).
+
+*Needs:* §2.2; PositiveMass §0.1; Tau Ceti `CovariantDerivative.iteratedCovariantDerivative`,
+`CovariantDerivative.continuousMultilinearMap`; Mathlib `IsRiemannianManifold`.
+
+**Checks.**
+
+- The definition does not count ends: on `ℝ × L` with `g = dt² + f(t)² g_L`, f smooth, positive and
+  equal to |t| for |t| ≥ 1, the map `Φ(r, x) = (ψ(r), x)` with ψ a diffeomorphism of `(R, ∞)` onto ℝ
+  equal to the identity on `[R + 2, ∞)` has `Φ*g − g₀ = 0` for r ≥ R + 2, so this two-ended manifold is
+  AC with K = ∅. Its Ricci curvature `Ric(∂_t, ∂_t) = −(m − 1) f″/f` is negative where f″ > 0, which
+  happens somewhere since f′ goes from −1 to 1, consistent with the cited fact.
+- On ℝᵐ, `g = (1 + h) g_(ℝᵐ)` with `h = |x|^(−λ−2) sin |x|` for large |x| has
+  `∂^α h = O(|x|^(−λ−2))` for every α, so it is an asymptotically Euclidean end of order λ in
+  PositiveMass §0.1's sense; but its j-th derivatives are not `O(|x|^(−λ′−j))` once
+  `j > λ − λ′ + 2`, so it is AC of no rate: AC with flat cone implies AE, not conversely.
+
+### 3.2 Asymptotically conical Kähler metrics
+
+Let (W, g, J) be a complete Kähler manifold and `(C, g₀, J₀)` a Kähler cone. W is *asymptotically
+conical* with asymptotic cone C when there are a compact K ⊂ W, R > 0 and a diffeomorphism
+`Φ : {r > R} → W ∖ K` with `|∇^j_(g₀)(Φ*g − g₀)|_(g₀) = O(r^(−λ−j))` and
+`|∇^j_(g₀)(Φ*J − J₀)|_(g₀) = O(r^(−λ′−j))` for every j ≥ 0, with rates λ, λ′ > 0 (one common rate or
+two, a parameter of the definition); here `Φ*J = dΦ⁻¹ ∘ J ∘ dΦ`, and Φ need not be holomorphic (LZ26,
+Definition 2.5). Prove: (W, g) is AC with cone (C, g₀) and rate λ in the sense of §3.1, through the
+same Φ; if (W, g, J) is AC with cone (C, g₀, J₀), so is (W, c² g, J) with cone (C, c² g₀, J₀).
+PositiveMass §0.1's asymptotically Euclidean ends are the Riemannian case with the flat cone ℝ²ⁿ and
+decay for |α| ≤ 2 (§3.1).
+
+*Needs:* §§2.2 and 3.1; ComplexKahlerGeometry §6.1; PositiveMass §0.1; HopfRinow Layer 3.
+
+**Checks.**
+
+- The Eguchi–Hanson metric on T*ℂP¹ is AC with cone ℂ²/{±1} and rate 4: it is Calabi's metric on the
+  total space of the canonical bundle of ℂP¹, whose potential differs from `r²` by terms in `r^(−2)` and
+  lower powers (CH13, discussion after Example 4.1); HyperkahlerAndQuaternionKahlerGeometryDictionary
+  §2.2 constructs it as a hyperkähler quotient.
+- Scaling: for c > 0, `c² g₀` is isometric to g₀ by `r ↦ cr`, so the same cone serves for `(W, c² g, J)`
+  with the same rates; c = 1 recovers the definition.
+
+### 3.3 Asymptotically conical Calabi–Yau manifolds
+
+Let `(M, g, J, Ω)` be a complete Calabi–Yau manifold (§2.1) and `(C, g₀, J₀, Ω₀)` a Calabi–Yau cone
+(§2.3). M is an *AC Calabi–Yau manifold* with tangent cone at infinity C when there are a compact
+K ⊂ M, R > 0, a diffeomorphism `Φ : {r > R} → M ∖ K` and rates λ₁, λ₂ < 0 with, for every j ≥ 0,
+`|∇^j_(g₀)(Φ*g − g₀)| = O(r^(λ₁−j))`, `|∇^j_(g₀)(Φ*J − J₀)| = O(r^(λ₂−j))` and
+`|∇^j_(g₀)(Φ*Ω − Ω₀)| = O(r^(λ₂−j))` (CH24, Definition 1.4, with R = 1 there); Φ is not required to be
+holomorphic (CH24, Remark 1.5 (1)). Prove:
+
+- (M, g, J) is AC with cone (C, g₀, J₀) in the sense of §3.2 with `λ = −λ₁` and `λ′ = −λ₂`.
+- The notion is unchanged when Ω and Ω₀ are multiplied by the same constant, so CH24's normalisation
+  defines the same AC Calabi–Yau manifolds (Conventions).
+- `(M, g, J, e^(iθ) Ω)` is AC with cone `(C, g₀, J₀, e^(iθ) Ω₀)`, through the same Φ.
+
+Cited facts, not targets: the decay of g implies decay of J and Ω towards some parallel J₀, Ω₀ with a
+rate at least as good (CH24, Remark 1.5 (2)); the fundamental group is finite (CH24, Proposition 1.6).
+
+*Needs:* §§2.1, 2.3 and 3.2; CalibratedGeometry §5.3.
+
+**Checks.**
+
+- The Eguchi–Hanson space T*S² with complex structure I and `Ω = ω_J + iω_K`, normalised here
+  (Conventions), is an AC Calabi–Yau manifold with cone ℂ²/{±1}, `Ω₀ = dz₁ ∧ dz₂` descended, and
+  rates −4.
+- The cone's Ω₀ is part of the data: multiplying Ω by `e^(iθ)` and keeping Ω₀ fixed makes
+  `Φ*Ω − Ω₀` tend to `(e^(iθ) − 1) Ω₀`, of constant nonzero length, unless θ ∈ 2πℤ.
+- A Calabi–Yau cone is not an AC Calabi–Yau manifold: it is not complete, the radial segment to the
+  apex having finite length.
+
+### 3.4 Candelas–de la Ossa metrics
+
+Let Y be the resolved conifold of MinimalModelProgramDictionary §6.2 over ℂ, the total space of
+`O_(ℙ¹)(−1)^(⊕2)` with its map to `Z = {xy − zw = 0}`, regarded as a complex manifold by
+analytification (ComplexComparisonPartII §C-1.1), and E ≅ ℙ¹ its zero section. The linear change
+`x = z₁ + iz₂`, `y = z₁ − iz₂`, `z = −(z₃ + iz₄)`, `w = z₃ − iz₄` carries Z to the conifold
+`{z₁² + ⋯ + z₄² = 0}` of §2.3. The group SU(2) × SU(2) acts on Z, written as the 2 × 2 matrices
+`[[x, z], [w, y]]` of determinant 0, by `A ↦ g A h⁻¹`, and this action lifts to Y. For a > 0, a
+*Candelas–de la Ossa metric of size a* is a complete Kähler metric g on Y that is invariant under
+SU(2) × SU(2), Ricci-flat, gives E the area `∫_E ω = a`, and makes `(Y, g, J, Ω)`, for a normalised
+holomorphic volume form Ω, an AC Calabi–Yau manifold (§3.3) whose tangent cone at infinity is the
+conifold's Calabi–Yau cone of §2.3, through the blow-down off E. Prove:
+
+- The action of SU(2) × SU(2) on Y is by biholomorphisms preserving E, on which it acts through the
+  transitive action of one factor on ℂP¹ and trivially through the other.
+- E is a compact complex curve, so for every Kähler metric on Y it is calibrated by ω and minimises
+  area in its homology class (CalibratedGeometry §4.3).
+- For λ > 0 the dilation `(x, y, z, w) ↦ λ(x, y, z, w)` lifts to a biholomorphism δ_λ of Y fixing E
+  pointwise and commuting with SU(2) × SU(2); if g is a Candelas–de la Ossa metric of size a, then
+  `λ^(−4/3) δ_λ* g` is one of size `λ^(−4/3) a`, because δ_λ multiplies the cone radius `r ∝ |z|^(2/3)`
+  by `λ^(2/3)`.
+
+Cited facts, not targets: for each a > 0 there is such a metric, given by an explicit Kähler potential
+in the radial variable (CdlO90, pp. 246–268; CH13, Example 4.4); these metrics are AC of rate −2,
+they form one metric up to scaling and diffeomorphism, and every AC Calabi–Yau structure on Y with the
+conifold's cone is one of them up to scaling and diffeomorphism (CH13, Example 4.4; CH24, Theorem C
+(1)).
+
+*Needs:* §§2.3 and 3.3; MinimalModelProgramDictionary §6.2; CalibratedGeometry §4.3;
+ComplexComparisonPartII §C-1.1.
+
+**Checks.**
+
+- Homothety: by the third bullet and the cited uniqueness, the metrics of the different sizes are
+  homothetic through the lifts of the dilations of ℂ⁴, so the family is one metric up to scale.
+- With the conifold's Calabi–Yau cone as tangent cone at infinity, a Candelas–de la Ossa metric is an
+  AC Calabi–Yau manifold by definition, and E is a holomorphic, hence calibrated and area-minimising,
+  curve.
+- SU(2) × SU(2) acts isometrically, preserving E: the point `([s : t], a·(s, t), b·(s, t))` of Y maps to
+  the rank-one matrix `(a, b)ᵀ (s, t)`, and the factor acting on the row `(s, t)` acts on E = ℂP¹
+  transitively.
+
+### Examples
+
+Eguchi–Hanson space; the Candelas–de la Ossa metrics; flat ℂⁿ as the degenerate AC Calabi–Yau manifold
+asymptotic to itself with K = ∅ and Φ the identity off a ball.
+
+### Dependencies
+
+§3.1 uses §2.2 and PositiveMass §0.1; §3.2 uses §3.1 and ComplexKahlerGeometry §6.1; §3.3 uses
+§§2.1, 2.3 and 3.2; §3.4 uses §§2.3 and 3.3, MinimalModelProgramDictionary §6.2 and
+CalibratedGeometry §4.3.
+
+## Layer 4: asymptotically cylindrical metrics
+
+### 4.1 Asymptotically cylindrical Riemannian manifolds
+
+A complete Riemannian manifold (M, g) is *asymptotically cylindrical* (ACyl) when there are a bounded
+open U ⊂ M, a closed, not necessarily connected, Riemannian manifold (X, h) and a diffeomorphism
+`Φ : [0, ∞) × X → M ∖ U` with `|∇^k(Φ*g − g_∞)| = O(e^(−δt))` for some δ > 0 and every k ≥ 0, in the
+product metric `g_∞ = dt² + h` (HHN15, Definition 1.1). X is the cross-section. Prove: the definition
+is unchanged by translating t, and `(M, c² g)` is ACyl with cross-section `(X, c² h)` and rate `δ/c`.
+
+Cited fact, not a target: a Ricci-flat ACyl manifold that is not a product cylinder has one end
+(HHN15, Remark 1.2 (i)).
+
+*Needs:* Tau Ceti `CovariantDerivative.iteratedCovariantDerivative`; Mathlib `IsRiemannianManifold`.
+
+**Checks.**
+
+- `dt² + (1 + e^(−t)) h` on `[0, ∞) × X`, glued to a compact piece, is ACyl with δ = 1, while
+  `dt² + (1 + t⁻¹) h` is ACyl for no δ: its k = 0 term is `t⁻¹ |h|`, not `O(e^(−δt))`.
+- The product ℝ × X is ACyl with the disconnected cross-section X ⊔ X and U = (−1, 1) × X.
+
+### 4.2 Calabi–Yau cylinders and asymptotically cylindrical Calabi–Yau threefolds
+
+Let `(Σ, ω_I, ω_J, ω_K)` be a hyperkähler K3 surface: a K3 surface with closed forms satisfying
+`ω_I² = ω_J² = ω_K²` nowhere zero and `ω_I ∧ ω_J = ω_J ∧ ω_K = ω_K ∧ ω_I = 0`, as in K3Surfaces §2.1 and
+CGN25 (Section 2.1); `ω_I²/2` is the volume form of its metric g_Σ. For ζ > 0, the *Calabi–Yau
+cylinder* over Σ is `V_∞ = ℝ_(>0) × S¹_ζ × Σ`, `S¹_ζ = ℝ/ζℤ`, with `ω_∞ = dt ∧ du + ω_I`,
+`Ω_∞ = (du − i dt) ∧ (ω_J + iω_K)`, `g_∞ = dt² + du² + g_Σ` and the complex structure for which `t + iu`
+and the I-holomorphic functions on Σ are holomorphic (CHNP15, Definition 3.1; CGN25, eq. (7)).
+
+A complete Calabi–Yau threefold `(V, ω, Ω)` is *asymptotically cylindrical* when there are a compact
+K ⊂ V, a hyperkähler K3 surface Σ and a diffeomorphism `Ψ : ℝ_(>0) × S¹_ζ × Σ → V ∖ K`, part of the
+data, with `Ψ*ω = ω_∞ + dα` and `Ψ*Ω = Ω_∞ + dβ`, where α and β and all their covariant derivatives
+are `O(e^(−λt))` in g_∞ for some λ > 0 (CHNP15, Definition 3.3; CGN25, eq. (7)). Prove:
+
+- The cylinder `(V_∞, g_∞, ω_∞, Ω_∞)` is a Calabi–Yau threefold (§2.1).
+- On an ACyl Calabi–Yau threefold, `Ψ*g − g_∞` and `Ψ*J − J_∞` and all their derivatives are
+  `O(e^(−λt))`, since g and J are determined pointwise and smoothly by (ω, Ω) (CHNP15, remark after
+  Definition 3.3); when `V ∖ Ψ([1, ∞) × S¹_ζ × Σ)` is bounded, (V, g) is ACyl in the sense of §4.1
+  with cross-section `S¹_ζ × Σ`.
+- Rotating `ω_J + iω_K` by a constant phase `e^(iθ)` gives again a hyperkähler K3 surface and an ACyl
+  structure with the same Ψ, with Ω replaced by `e^(iθ) Ω`.
+
+*Needs:* §§2.1 and 4.1; K3Surfaces §2.1; HyperkahlerAndQuaternionKahlerGeometryDictionary §1.2;
+CalibratedGeometry §5.3.
+
+**Checks.**
+
+- On the model, `ω_∞³/6 = (i/8) Ω_∞ ∧ Ω̄_∞ = dt ∧ du ∧ vol_Σ`, CalibratedGeometry's normalisation for
+  n = 3: `ω_∞³ = 3 dt ∧ du ∧ ω_I² = 6 dt ∧ du ∧ vol_Σ`, and
+  `Ω_∞ ∧ Ω̄_∞ = (du − i dt) ∧ (du + i dt) ∧ (ω_J² + ω_K²) = −2i dt ∧ du ∧ 4 vol_Σ`.
+- `ω_∞` and `Ω_∞` are closed, since ω_I, ω_J, ω_K are closed and dt, du are exact; so the model with
+  α = β = 0 is an ACyl Calabi–Yau end.
+- `du − i dt = −i d(t + iu)` is of type (1, 0), so `dt ∧ du ∧ vol_Σ` is the complex orientation; the
+  phase `(dt − i du)` instead would be of type (0, 1) for this complex structure.
+
+### Examples
+
+The Calabi–Yau cylinder itself; the complements `Z ∖ S` of the building blocks of §8.1, with the
+structures of CHNP15, Theorem 3.4 (cited there).
+
+### Dependencies
+
+§4.1 uses Tau Ceti's iterated covariant derivatives; §4.2 uses §§2.1 and 4.1, K3Surfaces §2.1 and
+HyperkahlerAndQuaternionKahlerGeometryDictionary §1.2.
+
+## Layer 5: G₂-structures on seven-manifolds
+
+### 5.1 G₂-structures
+
+A *G₂-structure* on a seven-manifold M is a smooth 3-form φ (a `TauCeti.SmoothForm` of degree 3)
+whose value at every point is a G₂-form (§1.1) on the tangent space (CHNP15, Definition 2.29, for the
+oriented case; Bry05, Definition 2). Prove:
+
+- **Metric and orientation.** `x ↦ g_(φ_x)` is a smooth Riemannian metric g_φ and `x ↦ vol_(φ_x)` a
+  nowhere-vanishing 7-form defining an orientation; the Hodge dual `ψ = ∗_φ φ` is smooth (§1.2).
+- **Reductions.** G₂-structures correspond bijectively to reductions of the frame bundle to G₂: since
+  the fibre of 3-forms that are G₂-forms is `GL(7, ℝ)/G₂` (§1.2), they are the sections of the
+  associated `GL(7, ℝ)/G₂`-bundle, and reductions to a closed subgroup are such sections
+  (SmoothBundlesConnections §B2.5; Bry05, Section 3.1.1).
+- **Naturality and openness.** `f*φ` is a G₂-structure for every diffeomorphism f, with
+  `g_(f*φ) = f* g_φ`; a 3-form φ′ with `|φ′ − φ|_(g_φ) < ε₀` everywhere is a G₂-structure (§1.2).
+
+Cited facts, not targets: a seven-manifold admits a G₂-structure exactly when it is orientable and
+spin (CHNP15, Remark 2.30); on a spin seven-manifold with a fixed metric, orientation and spin
+structure, the G₂-structures with that metric and orientation correspond to the unit sections of the
+rank-8 real spinor bundle up to sign, G₂ being the stabiliser in Spin(7) of a unit spinor (CHNP15,
+Remark 2.30; CGN25, Section 1.1). Spin structures and spinor bundles are SpinGeometry §§4.2 and 5.0.
+
+*Needs:* §§1.1–1.2; SmoothBundlesConnections §B2.5; DifferentialGeometry Layer 0; Tau Ceti
+`TauCeti.SmoothForm`.
+
+**Checks.**
+
+- φ₀ on ℝ⁷, being invariant under translations, descends to the torus `T⁷ = ℝ⁷/ℤ⁷`; both are
+  G₂-structures with the flat metric.
+- `x₁ φ₀` on ℝ⁷ is a G₂-form where x₁ ≠ 0 and vanishes on `{x₁ = 0}`: it is not a G₂-structure on ℝ⁷,
+  and on `{x₁ ≠ 0}` it is one whose orientation is the standard one on `{x₁ > 0}` and the opposite one
+  on `{x₁ < 0}`.
+
+### 5.2 Torsion-free G₂-structures
+
+A G₂-structure φ is *torsion-free* when `∇^(g_φ) φ = 0` for the Levi-Civita connection of g_φ (CHNP15,
+Definition 2.31). Prove:
+
+- A torsion-free φ is closed and coclosed: `dφ = 0` and `d(∗_φ φ) = 0`, because d is the
+  antisymmetrisation of the torsion-free ∇ and ∗_φ φ is parallel with φ.
+- `λ³ φ` is torsion-free exactly when φ is, for λ > 0: `g_(λ³φ) = λ² g_φ` (§1.1) has the same
+  Levi-Civita connection.
+- **Calabi–Yau threefolds.** For a Calabi–Yau threefold `(V, g, J, ω, Ω)` (§2.1), `φ = dθ ∧ ω + Re Ω` on
+  S¹ × V or ℝ × V is a torsion-free G₂-structure with the product metric `dθ² + g`, orientation
+  `dθ ∧ ω³/6` and `∗φ = ω²/2 − dθ ∧ Im Ω` (CHNP15, eqs. (2.17)–(2.18); CGN25, eq. (8)): pointwise by
+  §1.3, and parallel because dθ, ω and Ω are.
+
+Cited facts, not targets (theorems, not part of the definition): φ is torsion-free exactly when
+`dφ = 0` and `d(∗_φ φ) = 0`, the theorem of Fernández and Gray (CHNP15, Theorem 2.35; Bry05,
+Proposition 2 and Remark 6); a torsion-free φ has `Ric(g_φ) = 0` (CHNP15, after Definition 2.32). That
+its holonomy lies in G₂ is §6.1.
+
+*Needs:* §§1.1, 1.3, 2.1 and 5.1; DifferentialGeometry Layers 0 and 1; Mathlib
+`CovariantDerivative.leviCivitaConnection`.
+
+**Checks.**
+
+- φ₀ on ℝ⁷ is torsion-free with `g_(φ₀)` Euclidean, and its stabiliser in GL(7, ℝ) is the compact
+  14-dimensional group G₂ (§1.2).
+- For a Calabi–Yau threefold, `dθ ∧ ω + Re Ω` is torsion-free with the product metric; at a point with
+  a unitary frame in which `Ω = dz₁ ∧ dz₂ ∧ dz₃` it is φ₀ term by term (§1.3).
+- φ₀ descends to T⁷; replacing φ by `λ³ φ` scales g_φ by λ² and preserves torsion-freeness.
+
+### 5.3 Homotopy of G₂-structures
+
+Two G₂-structures φ₀, φ₁ on a seven-manifold M are *homotopic* when they are joined by a continuous
+path `s ↦ φ_s` of G₂-structures, continuous for the Fréchet topology on smooth 3-forms of
+ComplexKahlerGeometry §5.3, with no torsion condition along the path; they are *homotopic up to
+diffeomorphism* when φ₁ is homotopic to `f*φ₀` for a diffeomorphism f of M (Tau Ceti `TauCeti.Diff`;
+GeometricTopology §3.1) (CGN25, Introduction, the paragraph after questions (i)–(iii)). Replacing
+diffeomorphisms by spin diffeomorphisms (SpinGeometry Layer 4, Exact supplier
+contracts) gives homotopy up to spin diffeomorphism, the relation of CGN25, Section 1.1. Prove:
+
+- Both relations are equivalence relations; Diff(M) acts on homotopy classes by pullback.
+- Homotopic G₂-structures induce the same orientation: along a path, `vol_(φ_s)` is continuous in s
+  and nowhere zero.
+- If f is isotopic to the identity through a smooth isotopy f_s, then `s ↦ f_s* φ` is a homotopy from
+  φ to `f*φ`, so homotopy up to diffeomorphism depends only on mapping classes.
+
+Cited fact, not a target: on a closed spin seven-manifold with a fixed spin structure and metric,
+homotopy of G₂-structures is equivalent to homotopy of the corresponding nowhere-vanishing spinor
+fields up to sign (CGN25, Section 1.1).
+
+*Needs:* §5.1; ComplexKahlerGeometry §5.3; GeometricTopology §3.1; SpinGeometry Layer 4; Tau Ceti
+`TauCeti.Diff`.
+
+**Checks.**
+
+- φ is homotopic to cφ for every c > 0 through the G₂-structures `((1 − s) + sc) φ`.
+- On ℝ⁷, φ₀ and `−φ₀ = (−Id)*φ₀` are both G₂-structures with opposite orientations (§1.1), so they are
+  not homotopic, although they are homotopic up to diffeomorphism.
+- On T⁷, the translations are isotopic to the identity and fix φ₀, consistent with the third bullet.
+
+### Examples
+
+φ₀ on ℝ⁷ and T⁷; `S¹ × V` for a Calabi–Yau threefold V; the closed G₂-structures of §§7.1 and 8.4.
+
+### Dependencies
+
+§5.1 uses §§1.1–1.2 and SmoothBundlesConnections §B2.5; §5.2 uses §§1.1, 1.3, 2.1 and 5.1; §5.3 uses
+§5.1, ComplexKahlerGeometry §5.3, GeometricTopology §3.1 and, for the spin variant, SpinGeometry
+Layer 4.
+
+## Layer 6: holonomy G₂ and moduli
+
+Holonomy is the Riemannian holonomy group `Hol_x(g) ⊂ O(T_x M)` of a connected Riemannian manifold:
+the parallel transports of the Levi-Civita connection around piecewise C¹ loops at x, the holonomy of
+SmoothBundlesConnections §B5.2 for the Levi-Civita connection read on the orthonormal frame bundle
+(SmoothBundlesConnections §B3.3), with the holonomy principle that a tensor at x extends to a parallel
+tensor field exactly when it is fixed by `Hol_x(g)`. These are stated at the end of RiemannianGeometry
+Layer 1 (Exact supplier contracts).
+
+### 6.1 Metrics with holonomy G₂
+
+Let (M, g) be a connected Riemannian seven-manifold. Its holonomy is *contained in* G₂ (respectively
+*equal to* G₂) when for some point x and some linear isometry `u : ℝ⁷ → T_x M`,
+`u⁻¹ Hol_x(g) u ⊆ G₂` (respectively `= G₂`); a different x or u conjugates `u⁻¹ Hol_x(g) u` in O(7). A
+*G₂-holonomy metric* has holonomy equal to G₂ (CHNP15, Definition 2.32 and the remark before it).
+Prove:
+
+- The holonomy of g is contained in G₂ exactly when `g = g_φ` for a torsion-free G₂-structure φ
+  (CHNP15, remark before Definition 2.32). Route: if `∇φ = 0`, parallel transport fixes φ, so
+  `Hol_x(g)` lies in the stabiliser of `φ_x`, conjugate to G₂ by §1.1; conversely the G₂-form
+  `(u⁻¹)*φ₀` at x is fixed by `Hol_x(g)`, extends to a parallel 3-form by the holonomy principle, and
+  is a G₂-form with metric g at every point because parallel transport is a linear isometry.
+- The holonomy of `f*g` is conjugate to that of g, and `c² g` has the holonomy of g.
+
+Cited facts, not targets: on a spin seven-manifold the holonomy is contained in G₂ exactly when g
+carries a nonzero parallel spinor, G₂ being the stabiliser of a spinor (CHNP15, Remark 2.30); a compact
+manifold with holonomy contained in G₂ has holonomy equal to G₂ exactly when its fundamental group is
+finite (CHNP15, Proposition 2.33).
+
+*Needs:* §§1.1, 1.2, 5.1 and 5.2; RiemannianGeometry Layer 1; SmoothBundlesConnections §§B3.3 and
+B5.2.
+
+**Checks.**
+
+- Flat ℝ⁷ and T⁷ with φ₀ are torsion-free with trivial holonomy, contained in G₂ and not equal to it,
+  consistent with `π₁(T⁷) = ℤ⁷` being infinite.
+- A parallel φ is fixed by parallel transport, so the holonomy lies in its stabiliser G₂: the
+  holonomy principle in the direction used by the first bullet.
+- For a Calabi–Yau threefold V, the holonomy of `S¹ × V` fixes `∂_θ`, so it lies in the stabiliser of a
+  unit vector in G₂, which is SU(3) (§1.2, cited): contained in G₂ and not equal to it, consistent with
+  `π₁(S¹ × V)` being infinite.
+
+### 6.2 Moduli spaces of G₂-metrics
+
+Let M be a closed seven-manifold. The smooth Riemannian metrics form an open subset of the smooth
+sections of `Sym² T*M` with its Fréchet topology (ComplexKahlerGeometry §5.3), the C^∞ topology of
+smooth convergence. The *moduli space of G₂-metrics* is the set of metrics with holonomy G₂ (or, as
+specified, contained in G₂), with this topology, modulo pullback by Diff(M), with the quotient topology
+(CGN25, Introduction, questions (i)–(iii) and the paragraph after them). Its variants are:
+
+- for a homotopy class 𝔥 of G₂-structures (§5.3), the metrics `g_φ` with φ torsion-free in 𝔥 and
+  holonomy G₂, modulo the diffeomorphisms f with `f* 𝔥 = 𝔥`;
+- the quotient by spin diffeomorphisms (SpinGeometry Layer 4) instead of Diff(M);
+- the quotient by the identity component Diff₀(M) (GeometricTopology §3.1).
+
+Prove: the actions are well defined and continuous; `f* g_φ = g_(f*φ)`, so the first variant is well
+defined; the quotients by Diff₀(M), by spin diffeomorphisms and by Diff(M) map onto one another in
+that order. Joyce's theorem that torsion-free G₂-structures modulo diffeomorphisms isotopic to the
+identity form a smooth manifold of dimension b³(M), locally modelled on H³(M; ℝ) through `φ ↦ [φ]`,
+is not part of the definition.
+
+*Needs:* §§5.3 and 6.1; ComplexKahlerGeometry §5.3; GeometricTopology §3.1; SpinGeometry Layer 4;
+RiemannianGeometry Layer 1; Tau Ceti `TauCeti.Diff`.
+
+**Checks.**
+
+- Pullback by a diffeomorphism conjugates holonomy, so Diff(M) acts on G₂-metrics; `g ↦ c² g`
+  preserves holonomy, so ℝ_(>0) acts on the moduli space.
+- Diffeomorphisms isotopic to the identity preserve every spin structure, so they are spin
+  diffeomorphisms, and the three quotients map onto one another in the stated order.
+- The flat torus T⁷ has holonomy {1}: it lies in the variant "contained in G₂" and not in the moduli
+  space of G₂-metrics.
+
+### Examples
+
+T⁷ in the "contained in G₂" variant; the twisted connected sums of §8.4, whose torsion-free
+perturbations (cited there) have holonomy G₂.
+
+### Dependencies
+
+§6.1 uses §§1.1–1.2 and 5.1–5.2, the holonomy section of RiemannianGeometry Layer 1 and
+SmoothBundlesConnections §§B3.3 and B5.2; §6.2 uses §§5.3 and 6.1, ComplexKahlerGeometry §5.3,
+GeometricTopology §3.1 and the spin diffeomorphisms of SpinGeometry Layer 4.
+
+## Layer 7: hypersymplectic four-manifolds
+
+Definite triples of 2-forms on an oriented four-dimensional space are
+HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2 (SZ24, Definition 2.9), with
+`ω_a ∧ ω_b = 2 Q_ab μ`, and its Checks: the standard triple has Q = Id; an anti-self-dual form or a
+dependent triple gives a matrix that is not positive definite; the matrix does not depend on the
+volume form up to a positive factor and transforms as `Q ↦ AQAᵀ` under `ω ↦ Aω`. This layer cites
+it and adds the positivity of §1.3.
+
+### 7.1 Hypersymplectic structures
+
+A *hypersymplectic structure* on an oriented four-manifold X is a triple `ω = (ω₁, ω₂, ω₃)` of closed
+2-forms that is definite at every point (FY17, Section 1; Liu24, Section 2.2 and Definition 2.1).
+Prove:
+
+- Each ω_a is symplectic.
+- The pointwise metric g_ω, volume form μ_ω and normalised matrix Q of
+  HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2 are smooth, with det Q = 1.
+- The hyperkähler triples of K3Surfaces §2.1 and the oriented hyperkähler triples of
+  HyperkahlerAndQuaternionKahlerGeometryDictionary §1.2 are hypersymplectic; the hypersymplectic
+  structures whose matrix q is a positive multiple of the identity are the closed definite triples with
+  normalised matrix the identity, the hyperkähler triples of SZ24, Definition 2.10, oriented or not.
+- On `T³ × X` the 3-forms `dt¹²³ + Σ dtᵃ ∧ ω_a` and `dt¹²³ − Σ dtᵃ ∧ ω_a` are closed.
+- If ω is positive at every point (§1.3), `φ_ω = dt¹²³ − Σ dtᵃ ∧ ω_a` is a closed G₂-structure on
+  `X × T³` with metric `g_ω ⊕ Σ Q_ab dtᵃ dtᵇ` and volume form `dt¹²³ ∧ μ_ω` (FY17, Lemmas 2.2 and 2.5).
+- For a constant A ∈ GL(3, ℝ), Aω is hypersymplectic, and positive when ω is and det A > 0.
+
+*Needs:* §§1.3 and 5.1; HyperkahlerAndQuaternionKahlerGeometryDictionary §§0.2 and 1.2; K3Surfaces
+§2.1; DifferentialGeometry Layer 1; Tau Ceti `TauCeti.SmoothForm.IsClosed`.
+
+**Checks.**
+
+- Each ω_a is symplectic: `ω_a ∧ ω_a = 2 q_aa μ₀` with `q_aa > 0`, q positive definite.
+- The hyperkähler triples of K3Surfaces §2.1 (`ω_I² = ω_J² = ω_K²`, pairwise wedges zero) are
+  hypersymplectic, with q a positive multiple of the identity.
+- In coordinates `(t¹, t², t³, x⁰, …, x³)`,
+  `dt¹²³ + dt¹ ∧ (dx⁰¹ + dx²³) + dt² ∧ (dx⁰² − dx¹³) − dt³ ∧ (dx⁰³ + dx¹²)` is exactly φ₀ with
+  `(e¹, …, e⁷) = (dt¹, dt², dt³, dx⁰, …, dx³)`, and `dt¹²³ + Σ dtᵃ ∧ ω_a` is closed exactly when every
+  ω_a is: `d(dtᵃ ∧ ω_a) = −dtᵃ ∧ dω_a`, and the three summands are independent.
+
+### 7.2 Torsion-free hypersymplectic structures
+
+Let ω be a hypersymplectic structure, `ω_a ∧ ω_b = q_ab μ` for a volume form μ, with q positive
+definite. Put `Q = q / det(q)^(1/3)`, of determinant one and independent of μ, and let `(Q^(ab))` be its
+inverse. ω is *torsion-free* when `d(Σ_b Q^(ab) ω_b) = 0` for each a (Liu24, Definition 2.1 and
+Section 5.1, eq. (45)); equivalently (a lemma) the 3-form `dt¹ ∧ dt² ∧ dt³ − Σ_a ω_a ∧ dtᵃ` on
+`X × T³` is a torsion-free G₂-structure (Liu24, eq. (1) and the remark after Definition 2.1). Prove:
+
+- Q does not depend on μ or on a constant factor in the definition of q.
+- For a positive ω, `∗_(φ_ω) φ_ω = μ_ω − Σ_(a,b,c cyclic) dtᵇ ∧ dtᶜ ∧ (Σ_d Q^(ad) ω_d)`, so φ_ω is closed
+  and `d(∗_(φ_ω) φ_ω) = 0` exactly when ω is torsion-free; with the theorem of Fernández and Gray cited
+  in §5.2 this is the lemma above. Route: write `ω = Aθ` at a point and use the coordinates of §1.3, in
+  which `∗φ_θ = μ_θ − Σ dtᵇ ∧ dtᶜ ∧ θ_a`.
+
+*Needs:* §§5.2 and 7.1; HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2.
+
+**Checks.**
+
+- A hyperkähler triple has `ω_a ∧ ω_b = 2δ_ab vol`, so Q = Id and torsion-freeness reduces to
+  `dω_a = 0`, which holds.
+- Rescaling μ by a positive function f rescales q by 1/f and leaves Q unchanged.
+- The 3-form `dt¹²³ − Σ ω_a ∧ dtᵃ` is closed for every hypersymplectic triple, the ω_a being closed, so
+  torsion-freeness is the remaining condition `d∗φ = 0`.
+- On ℝ⁴ the triple `(ω_I, ω_J, (1 + ½ sin x⁰) dx⁰³ + dx¹²)` is closed, positive (it is joined to the
+  standard triple through definite triples), with `q = diag(1, 1, 1 + ½ sin x⁰)`; the first component
+  of `Q⁻¹ω` is `(1 + ½ sin x⁰)^(1/3) ω_I`, whose differential is
+  `(1/6)(1 + ½ sin x⁰)^(−2/3) cos x⁰ dx⁰²³ ≠ 0` where cos x⁰ ≠ 0: hypersymplectic and not torsion-free,
+  so `φ_ω` is closed and not coclosed.
+
+### Examples
+
+Hyperkähler triples, in particular the K3 triples of K3Surfaces §2.1; constant positive triples on
+ℝ⁴ and T⁴; the non-torsion-free triple of the last Check of §7.2.
+
+### Dependencies
+
+§7.1 uses §§1.3 and 5.1, HyperkahlerAndQuaternionKahlerGeometryDictionary §§0.2 and 1.2 and
+K3Surfaces §2.1; §7.2 uses §§5.2 and 7.1.
+
+## Layer 8: twisted connected sums
+
+### 8.1 Building blocks
+
+A *building block* is a nonsingular projective complex threefold Z with a holomorphic map
+`f : Z → ℙ¹` such that (CHNP15, Definition 3.5): the anticanonical class `c₁(Z) = −K_Z` is primitive
+in `H²(Z; ℤ)`; the fibre `S = f⁻¹(∞)` is a smooth K3 surface, f is a submersion along S, and the
+holomorphic line bundles `f*O(1)` and the anticanonical bundle are isomorphic (`S ∼ −K_Z`); the image N
+of the restriction `H²(Z; ℤ) → H²(S; ℤ)` is primitive in `H²(S; ℤ)` (the quotient is torsion-free);
+and `H³(Z; ℤ)` is torsion-free. Prove: the complement `V = Z ∖ S` has a cylindrical end
+`ℝ_(>0) × S¹ × S`, diffeomorphically, from a tubular neighbourhood of S whose normal bundle is trivial.
+
+Cited facts, not targets: Z is simply connected and `H^(2,0)(Z) = 0`, so N lies in the Picard lattice
+of S (CHNP15, Lemma 3.6); V carries ACyl Calabi–Yau structures asymptotic to the cylinder over S with
+a hyperkähler structure in the restriction of a Kähler class of Z (CHNP15, Theorem 3.4; Nor23,
+Theorem 1.1).
+
+*Needs:* ComplexComparisonPartII §§C-1.1 and C5.4; ComplexKahlerGeometry §4.1; K3Surfaces §2.1;
+Mathlib `IsManifold`.
+
+**Checks.**
+
+- The blow-up Z of ℙ³ along the base curve C of a pencil of quartic surfaces, with f the pencil, is a
+  building block: the fibre S is a quartic K3 surface, `S ∼ −K_Z` since `−K_(ℙ³) = 4H` and the
+  exceptional divisor E has `−K_Z = 4H − E`, the class of a fibre.
+- In that example the restriction of `−K_Z` to S is trivial: S has trivial normal bundle.
+
+### 8.2 Polarising lattices and configurations
+
+For an ACyl Calabi–Yau threefold V with cross-section `S¹ × Σ`, Σ a K3 surface (§4.2), the *polarising
+lattice* is the image N of the restriction `H²(V; ℤ) → H²(Σ; ℤ)` along `Σ → {t₀} × {u₀} × Σ → V`, with
+the restriction of the intersection form of Σ (CGN25, Definition 2.2); for a building block (Z, S) it
+is the image of `H²(Z; ℤ) → H²(S; ℤ)` (CHNP15, Definition 3.5 and the remark after Lemma 3.6). Through
+a marking `H²(Σ; ℤ) ≅ Λ` (K3Surfaces §2.1) N is a sublattice of the K3 lattice Λ, Tau Ceti's
+`TauCeti.IntegralLattice.k3Lattice`, well defined up to O(Λ). A *configuration* of two lattices N₊, N₋
+is a pair of embeddings into Λ, two pairs being equivalent when an element of O(Λ) relates them
+(CGN25, Definition 2.3). Prove:
+
+- N is an even lattice and the restriction does not depend on t₀, u₀.
+- A diffeomorphism `r : Σ₊ → Σ₋` together with a marking of Σ₋ and the transported marking `r*` of Σ₊
+  defines a configuration of N₊ and N₋, independent of the marking up to equivalence.
+
+Cited facts, not targets: under the usual hypotheses, full holonomy SU(3) or semi-Fano building
+blocks, N is primitive of signature `(1, rk N − 1)` (CGN25, discussion after Definition 2.2; CHNP15,
+Definition 3.5 (iii) as a hypothesis on building blocks).
+
+*Needs:* §§4.2 and 8.1; K3Surfaces §2.1; IntegralLattices Layer 0; IntegralLattices Layer 5; Tau Ceti
+`TauCeti.IntegralLattice.k3Lattice`, `TauCeti.IntegralLattice.IsPrimitiveEmbedding`.
+
+**Checks.**
+
+- N is a sublattice of the K3 lattice `H²(Σ; ℤ) ≅ U³ ⊕ E₈(−1)²`, which is even, hence N is even.
+- For the building block from ℙ³ of §8.1, H and the exceptional divisor restrict to `H|_S` and
+  `C ∼ 4H|_S`, so `N = ℤ H|_S ≅ ⟨4⟩`, of signature (1, 0).
+- An image of a lattice map need not be primitive (`2ℤ ⊂ ℤ`), so primitivity is a hypothesis to be
+  checked, not part of the definition.
+
+### 8.3 ϑ-hyperkähler rotations between K3 surfaces
+
+Let `Σ₊`, `Σ₋` be hyperkähler K3 surfaces (§4.2) and ϑ ∈ ℝ. A diffeomorphism `r : Σ₊ → Σ₋` is a
+*ϑ-hyperkähler rotation* when `r*ω^K₋ = −ω^K₊` and `r*(ω^I₋ + iω^J₋) = e^(iϑ)(ω^I₊ − iω^J₊)` (Nor23,
+eq. (1.7) and Definition 1.8; CGN25, eq. (10)). For ϑ = π/2 this reads `r*ω^I₋ = ω^J₊`,
+`r*ω^J₋ = ω^I₊`, `r*ω^K₋ = −ω^K₊`, the hyperkähler rotation of CHNP15, Definition 3.9. Prove:
+
+- r pulls the triple of Σ₋ back to `A_ϑ` times the triple of Σ₊, with
+  `A_ϑ = [[cos ϑ, sin ϑ, 0], [sin ϑ, −cos ϑ, 0], [0, 0, −1]]`, of determinant 1; so r is an isometry,
+  and an isomorphism of hyperkähler surfaces from Σ₊ with its triple rotated by A_ϑ, a hyperkähler
+  rotation in the sense of HyperkahlerAndQuaternionKahlerGeometryDictionary §1.3, onto Σ₋.
+- `r⁻¹` is a ϑ-hyperkähler rotation from Σ₋ to Σ₊, since `A_ϑ² = Id`.
+- r is a ϑ-hyperkähler rotation for the structures with ω^J, ω^K replaced by their negatives exactly
+  when it is a (−ϑ)-hyperkähler rotation for the original ones (Nor23, Section 1.3).
+
+This notion is distinct from the hyperkähler rotation of a single hyperkähler manifold in
+HyperkahlerAndQuaternionKahlerGeometryDictionary §1.3, which keeps the metric of one manifold and
+rotates its triple.
+
+*Needs:* §4.2; HyperkahlerAndQuaternionKahlerGeometryDictionary §§0.2 and 1.3.
+
+**Checks.**
+
+- ϑ = π/2: `e^(iπ/2)(ω^I₊ − iω^J₊) = ω^J₊ + iω^I₊`, giving CHNP15's relations; `A_(π/2)` swaps the first
+  two forms and negates the third.
+- The identity of a hyperkähler K3 surface is a ϑ-hyperkähler rotation for no ϑ: it would need
+  `ω^K = −ω^K`.
+- On flat ℝ⁴ with the standard triple, the linear map exchanging x¹ and x² and negating x³ pulls
+  `(ω_I, ω_J, ω_K)` back to `(ω_J, ω_I, −ω_K)`: it preserves ℤ⁴ and is a π/2-hyperkähler rotation of the
+  flat torus `ℝ⁴/ℤ⁴`, which is hyperkähler but not a K3 surface.
+
+### 8.4 Twisted and extra-twisted connected sums
+
+**Rectangular twisted connected sums.** Let V₊, V₋ be ACyl Calabi–Yau threefolds (§4.2) with K3
+cross-sections Σ±, decay primitives α±, β± and rate λ, and `r : Σ₊ → Σ₋` a hyperkähler rotation (§8.3,
+ϑ = π/2). On `S¹ × V±`, with external coordinate θ, put
+`ω_(T,±) = ω± − d(ρ(t − T + 1) α±)`, `Ω_(T,±) = Ω± − d(ρ(t − T + 1) β±)` and
+`φ_(T,±) = dθ ∧ ω_(T,±) + Re Ω_(T,±)`, for a cut-off ρ equal to 0 on (−∞, 0] and 1 on [1, ∞) (CHNP15,
+eqs. (3.7a)–(3.7b)). Truncate `S¹ × V±` at neck length T and glue the truncations along their
+boundaries `T² × Σ±` by the map exchanging the external circle with the circle of the cylindrical end,
+reversing the cylinder coordinate and acting by r on Σ: on the collars,
+`F(θ, t, u, x) = (u, c − t, θ, r(x))` with c constant (CHNP15, eq. (3.10); CGN25, eq. (16)), the gluing
+of GeometricTopology §1.3. The result is the closed seven-manifold `M_T` of the *twisted connected
+sum*, with the 3-form `φ_T` equal to `φ_(T,±)` on the two pieces (Kov03, Section 4; CHNP15, after
+Definition 3.9). Prove:
+
+- `F*φ_(T,−) = φ_(T,+)` on the collars, so φ_T is a well-defined closed 3-form; for T large it is a
+  G₂-structure, since `φ_(T,±) − φ±` is `O(e^(−λT))` and the G₂-forms are uniformly open (§1.2); and its
+  torsion is exponentially small: for every k, `d(∗_(φ_T) φ_T)` is `O(e^(−λT))` in C^k, because φ± is
+  torsion-free (§5.2) and `φ ↦ ∗_φ φ` is smooth (§1.2).
+
+**Extra-twisted connected sums.** In the extra-twisted version, finite cyclic groups `Γ± ≅ ℤ/k±` act on
+V± preserving the Calabi–Yau structure, freely by rotations on the external circle, trivially on Σ±
+and freely on the internal circle, the pieces are `(S¹ × V±)/Γ±` with torus factors
+`T²± = (S¹ × S¹)/Γ±`, and the gluing uses an angle ϑ ∈ (0, π), an orientation-reversing isometry
+`t : T²₊ → T²₋` with `∂_(v₋) = cos ϑ ∂_(v₊) + sin ϑ ∂_(u₊)` and `∂_(u₋) = sin ϑ ∂_(v₊) − cos ϑ ∂_(u₊)`, and
+a ϑ-hyperkähler rotation r, through `(−Id_ℝ) × t × r` (Nor23, eqs. (1.4)–(1.7) and Construction 1.10;
+CGN25, Section 2.2, eqs. (10)–(15)). The ϑ-twisted connected sum is the resulting closed seven-manifold
+with its closed G₂-structure. Prove:
+
+- In `z = v + iu`, the asymptotic G₂-structure is
+  `φ_∞ = Re(dz ∧ (ω^I − iω^J)) + dt ∧ (ω^K − (i/2) dz ∧ dz̄)` (Nor23, eq. (1.3)), and the map
+  `(−Id_ℝ) × t × r`, with `t(z) = e^(iϑ) z̄`, pulls `φ_∞,₋` back to `φ_∞,₊` exactly when r is a
+  ϑ-hyperkähler rotation (Nor23, Section 1.2).
+- With ϑ = π/2 and trivial groups the extra-twisted sum is the rectangular one.
+
+Cited facts, not targets (theorems, not part of the definition): for T large, φ_T can be perturbed to
+a torsion-free G₂-structure in its cohomology class, Kovalev's theorem (Kov03, Theorem 5.34; CHNP15,
+Theorem 3.12; CGN25, Theorem 2.1; Nor23, Theorem 1.9); when V± have holonomy SU(3), the resulting
+metric has holonomy G₂ (CHNP15, Proposition 2.33 and Section 3).
+
+*Needs:* §§1.2, 4.2, 5.1, 5.2 and 8.3; GeometricTopology §1.3; K3Surfaces §5.2.
+
+**Checks.**
+
+- On the cylinder with `φ = dθ ∧ ω + Re Ω`, `ω = dt ∧ du + ω^I` and `Ω = (du − i dt) ∧ (ω^J + iω^K)`, the
+  map `(θ, t, u, x) ↦ (u, −t, θ, r(x))` pulls φ₋ back to φ₊ exactly when r is a hyperkähler rotation:
+  the pullback is `dθ ∧ dt ∧ du + du ∧ r*ω^I₋ + dθ ∧ r*ω^J₋ − dt ∧ r*ω^K₋`, to be compared with
+  `dθ ∧ dt ∧ du + dθ ∧ ω^I₊ + du ∧ ω^J₊ + dt ∧ ω^K₊`.
+- With ϑ = π/2 and trivial cyclic groups, `t(z) = i z̄` sends `v + iu` to `u + iv`: it exchanges the
+  external and internal circles, and the extra-twisted gluing map reduces to the rectangular one of
+  the first Check.
+- With ϑ = 0, `t(z) = z̄` and r would have to satisfy `r*ω^K₋ = −ω^K₊` and `r*(ω^I₋ + iω^J₋) = ω^I₊ − iω^J₊`;
+  CGN25 (Section 2.2) excludes ϑ ∈ πℤ, the untwisted sums with infinite fundamental group.
+
+### Examples
+
+The rectangular twisted connected sums from pairs of building blocks (CHNP15, Section 3); the
+extra-twisted sums with `k± ≤ 2` (Nor23); the flat π/2-rotation of §8.3's last Check.
+
+### Dependencies
+
+§8.1 uses ComplexComparisonPartII §§C-1.1 and C5.4, ComplexKahlerGeometry §4.1 and K3Surfaces §2.1;
+§8.2 uses §§4.2 and 8.1, K3Surfaces §2.1 and IntegralLattices; §8.3 uses §4.2 and
+HyperkahlerAndQuaternionKahlerGeometryDictionary §§0.2 and 1.3; §8.4 uses §§1.2, 4.2, 5.1, 5.2 and
+8.3 and GeometricTopology §1.3.
+
+## Layer 9: compact irreducible holomorphic symplectic manifolds
+
+Hyperkähler manifolds in the Riemannian sense, the four-dimensional hyperkähler triples and the
+hyperkähler rotations with the twistor sphere are HyperkahlerAndQuaternionKahlerGeometryDictionary
+§§1.1, 1.2 and 1.3. The facts that test them are stated there: flat ℍ^k, its lattice quotients and
+products (its §1.1); the twistor sphere `aI + bJ + cK`, `a² + b² + c² = 1`, and the rotations of the
+triple (its §1.3); scaling of metric and triple (its §§0.2 and 4.1); and the K3 cases (K3Surfaces
+§§2.1 and 5.2). This layer cites them and defines the compact holomorphic objects.
+
+### 9.1 Holomorphic symplectic and irreducible holomorphic symplectic manifolds
+
+A *holomorphic symplectic manifold* `(X, σ)` is a complex manifold X with a closed holomorphic 2-form σ
+that is nondegenerate at every point; its complex dimension is even, 2n. A complex manifold X is
+*irreducible holomorphic symplectic* (IHS) when it is compact and admits a Kähler metric, is simply
+connected, and its space of holomorphic 2-forms is spanned by a form that is nondegenerate at every
+point (Huy99, 1.1; Mat99, Definition 1). Prove: an IHS manifold has `h^(2,0) = 1`, trivial canonical
+bundle (σⁿ trivialises it) and `c₁(X) = 0`; `H²(X; ℤ)` is torsion-free; the holomorphic symplectic form
+σ is unique up to a nonzero scalar, and `∫_X (σσ̄)ⁿ > 0`, so a unique `|λ|` makes `∫ (λσ · λ̄σ̄)ⁿ = 1`.
+
+Cited fact, not a target: with a Ricci-flat Kähler metric, an IHS manifold is an irreducible
+hyperkähler manifold with holonomy Sp(n) (Huy99, 1.2–1.3), a hyperkähler manifold in the sense of
+HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1.
+
+*Needs:* ComplexKahlerGeometry §§2.5 and 6.1; AlgebraicTopology Layer 6; Mathlib
+`SimplyConnectedSpace`.
+
+**Checks.**
+
+- A K3 surface is IHS with n = 1, and σ = dz₁ ∧ dz₂ in local coordinates has
+  `σ ∧ σ̄ = 4 dx₁ ∧ dy₁ ∧ dx₂ ∧ dy₂`, positive.
+- A complex torus of dimension 2 is holomorphic symplectic, with σ = dz₁ ∧ dz₂ spanning its
+  holomorphic 2-forms, but not IHS: it is not simply connected.
+- The product S₁ × S₂ of two K3 surfaces is holomorphic symplectic with `σ₁ + σ₂` but not IHS:
+  its holomorphic 2-forms have dimension 2.
+
+### 9.2 The Beauville–Bogomolov–Fujiki form
+
+Let X be IHS of complex dimension 2n and σ a holomorphic symplectic form with `∫ (σσ̄)ⁿ = 1`. For
+`α ∈ H²(X; ℝ)`, represented by closed forms (ComplexKahlerGeometry §5.5), define the *Beauville form*
+
+`f(α) = (n/2) ∫ α² (σσ̄)^(n−1) + (1 − n) (∫ α σ^(n−1) σ̄ⁿ)(∫ α σⁿ σ̄^(n−1))`
+
+(Huy99, 1.9; DHMV24, Section 2.1). The *Beauville–Bogomolov–Fujiki form* q_X is the positive real
+multiple of f that is integral and primitive (not divisible) on `H²(X; ℤ)`; it is positive on Kähler
+classes (Huy99, 1.9; DHMV24, Section 2.1). Prove: f does not depend on the choice of the normalised σ;
+for `α = λσ + β + λ̄σ̄` with β of type (1, 1), `f(α) = (n/2) ∫ (σσ̄)^(n−1) β² + λλ̄`; `H^(1,1)` is
+f-orthogonal to `H^(2,0) ⊕ H^(0,2)`, `f(σ) = 0` and `f(σ + σ̄) = 1`. The constant c > 0 with `c f` integral
+and primitive exists and is unique given that f is a real multiple of an integral form.
+
+Cited facts, not targets: f is a positive real multiple of an integral form of signature
+`(3, b₂(X) − 3)`, positive on Kähler classes, and of a form on which the decomposition of `H²(X; ℝ)` along
+a Kähler class is orthogonal (Huy99, 1.9, after Beauville and Fujiki).
+
+*Needs:* §9.1; ComplexKahlerGeometry §5.5; AlgebraicTopology Layer 6; K3Surfaces §2.1; Mathlib
+`QuadraticForm`.
+
+**Checks.**
+
+- When n = 1, `f(α) = ½ ∫ α²`, and its primitive integral normalisation on a K3 surface is the cup
+  product form, the even unimodular lattice of K3Surfaces §2.1, with Fujiki constant 1 (§9.4).
+- Replacing σ by `e^(iθ) σ` leaves f unchanged: the two factors of the second term pick up `e^(−iθ)` and
+  `e^(iθ)`, and `σσ̄` is unchanged.
+- Dropping the normalisation `∫ (σσ̄)ⁿ = 1` and using 2σ multiplies the first term by `4^(n−1)` and the
+  second by `4^(2n−1)`: for n ≥ 2 the unnormalised formula changes and is not even proportional to f,
+  while for n = 1 the second term is absent and the first does not change.
+
+### 9.3 Deformation equivalence and the K3^[n] type
+
+Compact complex manifolds X and X′ are *deformation equivalent* when there is a finite chain
+`X = X₀, X₁, …, X_k = X′` in which consecutive members are isomorphic to fibres of one proper
+holomorphic submersion `𝒳 → B` onto a connected complex manifold B (ComplexKahlerGeometry
+Layer 1, Exact supplier contracts); fibres need not be projective. For n ≥ 1, an IHS manifold
+X is *of K3^[n]-type* when it is deformation equivalent to the analytification of the Hilbert scheme
+`S^[n] = Hilb^n(S)` of length-n subschemes of a projective K3 surface S (SchemeAndStackFoundations
+§4.14; ComplexComparisonPartII §C-1.1) (MSYZ25, Section 1 and footnote 1; Cha16, Theorem 2.4 (i)).
+Prove: deformation equivalence is an equivalence relation; deformation equivalent manifolds are
+diffeomorphic, by Ehresmann's theorem along paths in B (SmoothBundlesConnections §B1.5), so their
+dimensions and Betti numbers agree; for n = 1 the class is that of the K3 surfaces.
+
+Cited facts, not targets: S^[n] is a smooth projective variety of dimension 2n, IHS for S a K3 surface
+(Mat99, Example after Theorem 2; Cha16, Theorem 2.4 (ii)); the lattice `H²(X; ℤ)` of K3^[n]-type with
+n ≥ 2 is `Λ ⊕ ⟨2 − 2n⟩` (MSYZ25, Section 1).
+
+*Needs:* §9.1; ComplexKahlerGeometry Layer 1; SchemeAndStackFoundations §4.14; ComplexComparisonPartII
+§C-1.1; SmoothBundlesConnections §B1.5; K3Surfaces §3.1.
+
+**Checks.**
+
+- S^[n] is of K3^[n]-type for every projective K3 surface S, through the constant family; for n = 1,
+  `S^[1] = S` and the class is the K3 surfaces.
+- A manifold of K3^[n]-type has complex dimension 2n, since dimension is constant in proper submersions
+  over connected bases and `dim S^[n] = 2n`; hence no manifold has two of these types, and for n ≥ 2 a
+  K3 surface is not of K3^[n]-type.
+- A K3 surface and a two-dimensional complex torus are not deformation equivalent, although both are
+  compact Kähler surfaces with trivial canonical bundle: they are not diffeomorphic, their second
+  Betti numbers being 22 (K3Surfaces §2.1) and 6.
+
+### 9.4 The Fujiki constant
+
+For X IHS of complex dimension 2n with Beauville–Bogomolov–Fujiki form q_X in its primitive integral
+normalisation, the *Fujiki constant* is the unique positive rational number c_X with
+`∫_X α²ⁿ = c_X q_X(α)ⁿ` for all `α ∈ H²(X)` (DHMV24, Section 2.1, eq. (3); Huy99, 1.11); its existence
+is Fujiki's relation, an input of this section (cited fact, not a target: Huy99, 1.11, eq. (2)). It
+depends on the normalisation of q_X. Prove: c_X is unique, because q_X is nonzero (there is α with
+`q_X(α) ≠ 0`); and for `q_X(α) = 0` the polarisation `(2n choose n) ∫ αⁿ βⁿ = 2ⁿ c_X q_X(α, β)ⁿ` holds
+(DHMV24, eq. (4)), by comparing the coefficients of tⁿ in the Fujiki relation for `tα + β`, whose right
+side is `c_X (2t q_X(α, β) + q_X(β))ⁿ`.
+
+*Needs:* §§9.2 and 9.3; HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1.
+
+**Checks.**
+
+- For a K3 surface (n = 1), q_X is the intersection form and c_X = 1.
+- Rescaling q_X by λ > 0 rescales c_X by `λ^(−n)`, which is why the primitive normalisation is fixed.
+- For K3^[n]-type the relation of Cha16, Theorem 2.4 (iii), eq. (2.1), `(2n)! q(α)ⁿ = (n!) 2ⁿ α²ⁿ`, is
+  the Fujiki relation with `c_X = (2n)!/(n! 2ⁿ)`, which is 1 for n = 1 and 3 for n = 2.
+
+### 9.5 The Riemann–Roch polynomial
+
+For X IHS of complex dimension 2n with Beauville–Bogomolov–Fujiki form q_X, the *Riemann–Roch
+polynomial* is `P_X(t) = Σ_(i=0)^n a_i tⁱ ∈ ℚ[t]`, whose coefficients are the generalised Fujiki
+constants of the Todd classes: `∫_X α²ⁱ td_(2n−2i)(X) = (2i)! a_i q_X(α)ⁱ` for all `α ∈ H²(X; ℚ)`
+(DHMV24, Section 2.2, eq. (6); Huy99, 1.11). Their existence is Fujiki's relation for classes in the
+subalgebra generated by the Chern classes (Huy99, 1.11, eq. (2); cited fact, not a target). Prove:
+
+- **Riemann–Roch.** `χ(X, L) = P_X(q_X(c₁(L)))` for every holomorphic line bundle L, by the
+  Hirzebruch–Riemann–Roch theorem of IndexTheory §7.3: `χ(X, L) = Σ_k (1/k!) ∫ c₁(L)ᵏ td_(2n−k)(X)`,
+  and the odd Chern classes, hence the odd Todd classes, vanish rationally because σ identifies the
+  tangent bundle with its dual.
+- **Top coefficient.** `a_n = c_X/(2n)!`, since `td₀ = 1` (DHMV24, Section 2.2 (b)).
+- **Constant term.** `a₀ = ∫ td_(2n)(X) = χ(X, O_X)`.
+
+Cited fact, not a target: `H^(0,q)(X)` is spanned by `σ̄^(q/2)` for even q ≤ 2n and vanishes for odd q,
+so `χ(X, O_X) = n + 1` (DHMV24, Section 2.2 (a)).
+
+*Needs:* §§9.2 and 9.4; IndexTheory §7.3; CharacteristicClasses §§3.2 and 6.1; SchemeAndStackFoundations
+§5.8.
+
+**Checks.**
+
+- For a K3 surface (n = 1), `P_X(t) = t/2 + 2`, which is Riemann–Roch `χ(L) = L²/2 + 2`.
+- `P_X(0) = χ(O_X) = n + 1`, from the cited Hodge numbers.
+- For K3^[2]-type, `P_X(t) = (t/2 + 3 choose 2) = (t + 6)(t + 4)/8` (DHMV24, Theorem 1.7), whose value at
+  0 is `3 = n + 1` and whose leading coefficient is `1/8 = 3/4!`, matching `c_X = 3` (§9.4).
+- The leading coefficient is `a_n = c_X/(2n)!`, with c_X the Fujiki constant, since td₀ = 1.
+
+### 9.6 The ℓ-adic transport of the Beauville–Bogomolov–Fujiki form
+
+Let k be a field, ℓ a prime invertible in k, k̄ an algebraic closure and X a smooth projective variety
+over k. A *complex lifting datum* for X consists of a henselian discrete valuation ring R with residue
+field k, a smooth proper scheme 𝔛 over R with an isomorphism of its special fibre with X, and a field
+embedding `ι : Frac(R) → ℂ`, such that the analytification of `𝔛 ⊗_(R,ι) ℂ` is IHS. The *transported
+form* on `H²_ét(X_k̄, ℤ_ℓ(1))` is the composite of the cospecialisation isomorphism
+`H²_ét(X_k̄, ℤ_ℓ(1)) ≅ H²_ét(𝔛_η̄, ℤ_ℓ(1))` of the smooth proper family (EtaleCohomologyFoundations
+§§F.2.1 and F.2.2), invariance under the extension of algebraically closed fields to ℂ given by ι
+(EtaleCohomologyFoundations §F.2.2), the Artin comparison with `H²(𝔛_ℂ^an; ℤ) ⊗ ℤ_ℓ`
+(ComplexComparisonPartII §C6.6) with `ℤ_ℓ(1) ≅ ℤ_ℓ` through `(e^(2πi/ℓᵐ))_m`, and the ℤ_ℓ-linear
+extension of q_X. The lifting and comparison data are part of the definition; no independence of the
+data is asserted here. Prove: the transported form satisfies the Fujiki relation
+`∫ α²ⁿ = c q(α)ⁿ` on `H²_ét(X_k̄, ℤ_ℓ(1))` with the Fujiki constant c of the complex fibre, since the
+comparisons respect cup products and the degree of the top class.
+
+**The filed instance.** For a K3 surface X over k, a polarisation H and a Mukai vector v satisfying
+condition (C) of Cha16, Definition 2.3, the moduli space `M_H(v)` of H-stable sheaves is a smooth
+projective variety deformation equivalent to `X^[n]` with a symplectic structure (Cha16, Theorem 2.4
+(i)), and `H²(M_H(v)_k̄, ℤ_ℓ(1))` carries a canonical quadratic form with
+`(2n)! q(α)ⁿ = (n!) 2ⁿ α²ⁿ` (Cha16, Theorem 2.4 (iii), eq. (2.1)); these are cited facts. For a complex
+lifting datum of `M_H(v)`, the transported form satisfies the same relation, the Fujiki constant of
+K3^[n]-type being `(2n)!/(n! 2ⁿ)` (§9.4); whether it equals Charles's canonical form is the independence
+question this section keeps explicit.
+
+*Needs:* §§9.2 and 9.4; EtaleCohomologyFoundations §§F.2.1, F.2.2 and F.4.2; ComplexComparisonPartII
+§C6.6; ComplexComparisonPartII §C-1.1.
+
+**Checks.**
+
+- For a K3 surface (n = 1), every complex lifting datum gives the ℓ-adic cup product pairing
+  `H²_ét(X_k̄, ℤ_ℓ(1)) × H²_ét(X_k̄, ℤ_ℓ(1)) → H⁴_ét(X_k̄, ℤ_ℓ(2)) ≅ ℤ_ℓ`, because q_X is the cup product
+  (§9.2) and the comparisons respect cup products: for n = 1 the form does not depend on the datum.
+- A lifting of an abelian surface whose complex fibre is a two-dimensional complex torus is not a
+  complex lifting datum, the torus not being IHS (§9.1, second Check): the transport is defined only
+  through IHS fibres.
+
+### 9.7 Lagrangian fibrations
+
+Let (X, σ) be a holomorphic symplectic manifold of complex dimension 2n, typically IHS. A *Lagrangian
+fibration* is a proper surjective holomorphic map `f : X → B` with connected fibres onto a normal
+complex space B of dimension n (often ℙⁿ), the normal complex spaces being those of
+ComplexComparisonPartII Layer C-1 (Exact supplier contracts), whose smooth fibres are Lagrangian: a fibre `X_b` along
+which f is a submersion is a compact complex submanifold of dimension n on which σ restricts to zero
+(DHMV24, Section 3, opening; Mat99, Definition 2 and Theorem 2). Prove: the smooth fibres of a
+Lagrangian fibration have dimension n, and the fibres over the points where f is a submersion form an
+open set of B.
+
+Cited facts, not targets: the smooth fibres of a Lagrangian fibration are complex tori, abelian
+varieties when X is projective (Mat01, Remark after Theorem 1, after Beauville; DHMV24, Section 3);
+every fibration of a projective IHS manifold onto a normal projective base of intermediate dimension
+is a Lagrangian fibration with base of dimension n (Matsushita: Mat99, Theorem 2; Mat01, Theorem 1),
+and is equidimensional (Mat00, Theorem 1 and Corollary 2).
+
+*Needs:* §9.1; ComplexComparisonPartII Layer C-1; ComplexTori §1.1; Tau Ceti
+`TauCeti.ComplexAnalyticSpace`.
+
+**Checks.**
+
+- An elliptic K3 surface `S → ℙ¹` is a Lagrangian fibration (n = 1): every holomorphic 2-form vanishes
+  on a curve.
+- For an elliptic K3 surface `S → ℙ¹`, the induced `S^[n] → Sym^n ℙ¹ = ℙⁿ` is a Lagrangian fibration of
+  the Hilbert scheme (Mat99, Example after Theorem 2): over n distinct points the fibre is a product of
+  n elliptic curves, on which `σ_(S^[n])` restricts to a sum of restrictions of σ_S to curves.
+- The projection `S₁ × S₂ → S₁` of a product of K3 surfaces has fibres of dimension n = 2 but is not
+  Lagrangian: its fibres `{s} × S₂` are symplectic surfaces, σ restricting to σ₂ ≠ 0.
+
+### Examples
+
+K3 surfaces; Hilbert schemes of points on projective K3 surfaces; moduli spaces of sheaves on K3
+surfaces (cited); elliptic K3 surfaces and their Hilbert schemes as Lagrangian fibrations.
+
+### Dependencies
+
+§9.1 uses ComplexKahlerGeometry §§2.5 and 6.1; §9.2 uses §9.1 and ComplexKahlerGeometry §5.5; §9.3
+uses §9.1, the deformation equivalence of ComplexKahlerGeometry Layer 1, SchemeAndStackFoundations §4.14 and
+SmoothBundlesConnections §B1.5; §9.4 uses §§9.2–9.3; §9.5 uses §§9.2 and 9.4 and IndexTheory §7.3;
+§9.6 uses §§9.2 and 9.4, EtaleCohomologyFoundations and ComplexComparisonPartII §C6.6; §9.7 uses §9.1
+and the normal complex spaces of ComplexComparisonPartII Layer C-1.
+
+## Downstream consumers
+
+The following results are stated in this vocabulary, and a roadmap on any of them consumes the
+sections named:
+
+- the analytic ν̄-invariant of G₂-manifolds and the disconnected G₂ moduli spaces (CGN25, Theorems 1,
+  4 and 5) use §§5.1–5.3, 6.1–6.2 and 8.2–8.4;
+- the classification and uniqueness of AC Calabi–Yau manifolds (CH24, Theorems A–C) use §§2.1–2.3 and
+  3.3–3.4;
+- the Kähler compactification of ℂⁿ and Reeb dynamics (LZ26) use §§2.2 and 3.2;
+- the compactness of hyperkähler and torsion-free hypersymplectic four-manifolds with boundary (Liu24)
+  uses §§7.1–7.2;
+- Riemann–Roch polynomials and the classification of hyper-Kähler fourfolds (DHMV24) use §§9.1–9.5 and
+  9.7;
+- the D-equivalence conjecture for K3^[n]-type (MSYZ25) uses §§9.2–9.3;
+- birational boundedness and the Tate conjecture for K3 surfaces (Cha16, Section 3) use §§9.2 and 9.6.
+
+The hyperkähler papers SZ24, CVZ24 and KR24 use hyperkähler manifolds in the sense of
+HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1, which they consume directly.
+
+## Scope and ownership
+
+**Owned here.** The thirty sections above:
+
+- G₂-forms on a seven-dimensional space with their metric and orientation (§1.1); the compact group
+  G₂ and the open orbit (§1.2); the G₂-forms of the two splittings and the positivity of definite
+  triples (§1.3), which belongs with HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2;
+- Calabi–Yau manifolds as Kähler manifolds with a normalised holomorphic volume form (§2.1); Riemannian
+  and Kähler cones (§2.2); Calabi–Yau cones (§2.3);
+- AC Riemannian manifolds (§3.1), AC Kähler metrics (§3.2), AC Calabi–Yau manifolds (§3.3) and the
+  Candelas–de la Ossa metrics (§3.4);
+- ACyl Riemannian manifolds (§4.1) and Calabi–Yau cylinders with ACyl Calabi–Yau threefolds (§4.2);
+- G₂-structures (§5.1), torsion-free G₂-structures (§5.2) and homotopy of G₂-structures (§5.3);
+- metrics with holonomy G₂ (§6.1) and the moduli spaces of G₂-metrics (§6.2);
+- hypersymplectic and torsion-free hypersymplectic structures (§§7.1–7.2);
+- building blocks (§8.1), polarising lattices and configurations (§8.2), ϑ-hyperkähler rotations
+  between K3 surfaces (§8.3), twisted and extra-twisted connected sums (§8.4);
+- holomorphic symplectic and IHS manifolds (§9.1), the Beauville–Bogomolov–Fujiki form (§9.2),
+  deformation equivalence classes of K3^[n]-type (§9.3), the Fujiki constant (§9.4), the
+  Riemann–Roch polynomial (§9.5), the ℓ-adic transport of the form (§9.6) and Lagrangian fibrations
+  (§9.7).
+
+**Cited, not redefined.**
+
+- Hyperkähler structures in every dimension, hyperkähler triples on four-manifolds, the twistor sphere
+  and hyperkähler rotations, definite triples: HyperkahlerAndQuaternionKahlerGeometryDictionary §§0.2,
+  1.1, 1.2 and 1.3; the Eguchi–Hanson space as a hyperkähler quotient: its §2.2.
+- Kähler metrics, normalised holomorphic volume forms, calibrations by powers of the Kähler form:
+  CalibratedGeometry §§4.3 and 5.3; Kähler metrics and ∇J = 0, Dolbeault and de Rham cohomology,
+  the Fréchet topology on sections: ComplexKahlerGeometry §§2.5, 5.3, 5.5 and 6.1.
+- Warped products and their curvature: RiemannianGeometry §1.3; Euclidean cones over metric spaces:
+  LengthSpacesAndPointedLimitsDictionary §3.1; asymptotically Euclidean ends: PositiveMass §0.1.
+- Frame bundles and reductions, induced connections, holonomy of principal connections, Ehresmann's
+  theorem: SmoothBundlesConnections §§B1.5, B2.5, B3.3 and B5.2.
+- Spin structures and spinor bundles: SpinGeometry §§4.2 and 5.0; diffeomorphism groups and gluing
+  along boundaries: GeometricTopology §§1.3 and 3.1.
+- Hyperkähler K3 surfaces, the K3 lattice, families and twistor families: K3Surfaces §§2.1, 3.1 and
+  5.2; lattices and primitive embeddings: IntegralLattices Layers 0 and 5 with Tau Ceti.
+- The resolved conifold: MinimalModelProgramDictionary §6.2.
+- Hilbert schemes and the algebraic Riemann–Roch theorem: SchemeAndStackFoundations §§4.14 and 5.8;
+  analytification, Chern classes of line bundles and the Artin comparison: ComplexComparisonPartII
+  §§C-1.1, C5.4 and C6.6; Hirzebruch–Riemann–Roch on compact complex manifolds: IndexTheory §7.3;
+  Chern and Todd classes: CharacteristicClasses §§3.2 and 6.1; base change and adic coefficients:
+  EtaleCohomologyFoundations §§F.2.1, F.2.2 and F.4.2.
+
+**Comparison only.** ExceptionalThetaCorrespondencesForG2 §0.1 (the split group G₂); Tau Ceti's
+`TauCeti.DivisionOctonionReal` (the compact form, through the octonions).
+
+**Outside this roadmap.** The existence theorems (Tian–Yau, Conlon–Hein, Joyce, Kovalev's gluing
+theorem); gluing and deformation theory and Joyce's moduli theorem; the G₂-Laplacian and
+hypersymplectic flows; Beauville's decomposition theorem and the global Torelli theorem; Matsushita's
+theorems, which §9.7 cites. Asymptotically Euclidean ends stay in PositiveMass; four-dimensional
+gravitational instantons and their model ends in HyperkahlerAndQuaternionKahlerGeometryDictionary
+Layer 4; K3 surfaces in K3Surfaces; calibrations in CalibratedGeometry; the resolved conifold as a
+variety in MinimalModelProgramDictionary.
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `IsManifold`, `Bundle.RiemannianBundle`, `IsRiemannianManifold`: manifolds, metrics and completeness
+  (Conventions, 3.1, 4.1).
+- `CovariantDerivative.leviCivitaConnection`: the Levi-Civita connection (Conventions, 2.2, 5.2).
+- `ContinuousAlternatingMap`, `ContinuousAlternatingMap.curryLeft`: pointwise forms and the interior
+  product (1.1).
+- `Matrix.GeneralLinearGroup`, `Matrix.specialOrthogonalGroup`: GL(7, ℝ) and SO(7) (1.2).
+- `SimplyConnectedSpace`: simple connectivity of IHS manifolds (9.1).
+- `QuadraticForm`: the Beauville–Bogomolov–Fujiki form (9.2).
+
+### From Tau Ceti
+
+- `ContinuousAlternatingMap.wedge`, `Orientation.hodgeStar`: wedge with the determinant normalisation
+  and the pointwise Hodge star (Conventions, 1.1).
+- `TauCeti.SmoothForm`, `TauCeti.mextDeriv`, `TauCeti.SmoothForm.IsClosed`: smooth forms, d and
+  closedness (5.1, 7.1).
+- `TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm`: `ω(u, v) = g(Ju, v)` (Conventions, 2.1).
+- `CovariantDerivative.ricciTensor`: Ricci-flatness (2.1).
+- `CovariantDerivative.iteratedCovariantDerivative`, `CovariantDerivative.continuousMultilinearMap`:
+  the derivatives in the decay conditions (3.1, 4.1).
+- `TauCeti.Diff`: the diffeomorphism group with its weak Whitney topology (5.3, 6.2).
+- `TauCeti.IntegralLattice.k3Lattice`, `TauCeti.IntegralLattice.IsPrimitiveEmbedding`: the K3 lattice
+  and primitive embeddings (8.2).
+- `TauCeti.ComplexAnalyticSpace`: complex analytic spaces, the bases of Lagrangian fibrations (9.7).
+- `TauCeti.DivisionOctonionReal`: the real division octonions (comparison in 1.2).
+
+### From TauCetiRoadmap.HyperkahlerAndQuaternionKahlerGeometryDictionary
+
+- §0.2 (definite triples, their metric, the hyperkähler and oriented conditions): 1.3, 7.1, 7.2, 8.3.
+- §1.1, §1.2 (hyperkähler structures and four-dimensional hyperkähler triples): 4.2, 7.1, 9.1, 9.4.
+- §1.3 (the twistor sphere and hyperkähler rotations): 8.3 (comparison), Layer 9.
+- §2.2 (the Eguchi–Hanson space): Checks of 3.2.
+
+### From TauCetiRoadmap.CalibratedGeometry
+
+- §1.1 (comass): the comparison of 1.1, φ₀ of comass 1.
+- §4.3 (Kähler metrics on complex manifolds; complex submanifolds calibrated by powers of ω): 2.1, 3.4.
+- §5.3 (normalised holomorphic volume forms, parallel on Kähler manifolds): Conventions, 1.3, 2.1, 2.3,
+  3.3, 4.2.
+
+### From TauCetiRoadmap.ComplexKahlerGeometry
+
+- §2.5 (holomorphic-form sheaves): 9.1. §4.1 (holomorphic bundles): 8.1. §5.3 (the Fréchet topology on
+  smooth sections): 5.3, 6.2. §5.5 (de Rham cohomology and integration with complex coefficients): 9.2.
+  §6.1 (Kähler metrics and ∇J = 0): 2.1, 2.2, 3.2, 9.1.
+- A section the package adds at the end of Layer 1: *deformation equivalence of compact complex
+  manifolds* — compact complex manifolds are deformation equivalent when a finite chain of proper
+  holomorphic submersions onto connected complex manifolds joins them through isomorphic fibres; it is
+  an equivalence relation, and deformation equivalent manifolds are diffeomorphic (through
+  SmoothBundlesConnections §B1.5). Used by 9.3.
+
+### From TauCetiRoadmap.RiemannianGeometry
+
+- §1.1 (curvature identities): 2.1. §1.3 (warped products and their curvature, constant scaling): 2.2,
+  6.1.
+- A section the package adds at the end of Layer 1: *the Riemannian holonomy group* — for a connected
+  Riemannian manifold and x ∈ M, the group `Hol_x(g) ⊂ O(T_x M)` of Levi-Civita parallel transports
+  around piecewise C¹ loops at x, the holonomy of SmoothBundlesConnections §B5.2 for the Levi-Civita
+  connection on the orthonormal frame bundle (SmoothBundlesConnections §B3.3); change of base point
+  conjugates it; `Hol(f*g)` is conjugate to `Hol(g)` and `Hol(c² g) = Hol(g)`; and the holonomy
+  principle: a tensor at x extends to a parallel tensor field exactly when it is fixed by `Hol_x(g)`,
+  and the extension is unique. Used by 6.1, 6.2.
+
+### From TauCetiRoadmap.SpinGeometry
+
+- §4.2 (spin structures) and §5.0 (real spinor bundles): the cited spinor comparisons of 5.1, 5.3, 6.1.
+- A section the package adds at the end of Layer 4: *spin diffeomorphisms* — for an oriented Riemannian
+  manifold with a spin structure P, a spin diffeomorphism is an orientation-preserving diffeomorphism
+  f with an isomorphism of P with the spin structure transported by df (after the metric-change
+  transport of §4.2); the diffeomorphisms admitting one form a subgroup containing the identity
+  component, and each admits exactly two lifts. Used by 5.3, 6.2.
+
+### From TauCetiRoadmap.ComplexComparisonPartII
+
+- §C-1.1 (scheme analytification): 3.4, 8.1, 9.3, 9.6. §C5.4 (Chern classes of line bundles): 8.1.
+  §C6.6 (integral Artin comparison): 9.6.
+- A section the package adds at the end of Layer C-1: *normal complex spaces* — a complex analytic
+  space (Tau Ceti `TauCeti.ComplexAnalyticSpace`) is normal when all its local rings are integral
+  domains integrally closed in their fraction fields (Mathlib `IsIntegrallyClosed`); complex manifolds
+  are normal. Used by 9.7.
+
+### From TauCetiRoadmap.SmoothBundlesConnections
+
+- §B1.5 (Ehresmann's fibration theorem): 9.3. §B2.5 (frame bundles and reductions): 5.1. §B3.3 and §B5.2
+  (the Levi-Civita connection on the frame bundle; holonomy): 6.1, through the RiemannianGeometry
+  addition.
+
+### From TauCetiRoadmap.DifferentialGeometry
+
+- Layer 0 (forms and the wedge), Layer 1 (the exterior derivative): 5.1, 5.2, 7.1.
+
+### From completed roadmaps
+
+- IntegralLattices, Layer 1 (lattices with forms, evenness, signature): 8.2, beside the active
+  IntegralLattices of the next subsection.
+- HopfRinow, Layer 3 (completeness of the Riemannian distance): 3.2.
+
+### From the other named roadmaps
+
+- LengthSpacesAndPointedLimitsDictionary §3.1 (the Euclidean cone over a metric space): 2.2.
+- PositiveMass §0.1 (asymptotically Euclidean ends): 3.1, 3.2.
+- MinimalModelProgramDictionary §6.2 (the resolved conifold): 3.4.
+- K3Surfaces §2.1 (hyperkähler K3 surfaces and the K3 lattice), §3.1 (families), §5.2 (twistor
+  families): 4.2, 7.1, 8.1, 8.2, 8.4, 9.2, 9.3.
+- GeometricTopology §1.3 (gluing along the boundary), §3.1 (Diff(M)): 5.3, 6.2, 8.4.
+- IntegralLattices Layers 0 and 5 (lattices, primitive embeddings): 8.2.
+- SchemeAndStackFoundations §4.14 (Hilbert schemes), §5.8 (Riemann–Roch, algebraic case): 9.3, 9.5.
+- IndexTheory §7.3 (Hirzebruch–Riemann–Roch on compact complex manifolds): 9.5.
+- CharacteristicClasses §3.2 (Chern classes), §6.1 (Todd classes): 9.5.
+- EtaleCohomologyFoundations §§F.2.1, F.2.2 (proper and smooth base change), §F.4.2 (adic
+  realization): 9.6.
+- ComplexTori §1.1 (complex tori as translation quotients): cited facts of 9.7.
+- AlgebraicTopology Layer 6 (singular cohomology and cup products): 9.1, 9.2.
+- ExceptionalThetaCorrespondencesForG2 §0.1: comparison in 1.2.
+- RepresentationTheory/SpinRepresentations, Layer 4 (the spin representations): the representation
+  behind the cited spinor comparisons of 5.1, 5.3 and 6.1.
+- ComplexCurveModuli, Layer 2 (restricted analytic families of nodal curves): the case of curves of the
+  families in 9.3, a comparison.
+
+## References
+
+Locators refer to the arXiv versions listed, whose numbering is used; CHNP15 is cited in the
+numbering of arXiv v3, where the hyperkähler rotation is Definition 3.9 (CGN25 and Nor23 cite it as
+Definition 3.10). CdlO90 is cited by its pages, its text not consulted.
+
+- D. Crowley, S. Goette, J. Nordström, *An analytic invariant of G₂ manifolds*, Invent. Math. 239
+  (2025); arXiv:1505.02734v5 (CGN25).
+- A. Corti, M. Haskins, J. Nordström, T. Pacini, *G₂-manifolds and associative submanifolds via
+  semi-Fano 3-folds*, Duke Math. J. 164 (2015); arXiv:1207.4470v3 (CHNP15).
+- A. Kovalev, *Twisted connected sums and special Riemannian holonomy*, J. Reine Angew. Math. 565
+  (2003); arXiv:math/0012189v4 (Kov03).
+- J. Nordström, *Extra-twisted connected sum G₂-manifolds*; arXiv:1809.09083v3 (Nor23).
+- R. Bryant, *Some remarks on G₂-structures*, Proceedings of Gökova Geometry-Topology Conference 2005
+  (2006); arXiv:math/0305124v5 (Bry05).
+- R. Conlon, H.-J. Hein, *Classification of asymptotically conical Calabi–Yau manifolds*, Duke Math. J.
+  173 (2024); arXiv:2201.00870v1 (CH24).
+- R. Conlon, H.-J. Hein, *Asymptotically conical Calabi–Yau manifolds, I*, Duke Math. J. 162 (2013);
+  arXiv:1205.6347v2 (CH13).
+- C. Li, Z. Zhou, *Kähler compactification of ℂⁿ and Reeb dynamics*, Invent. Math. 243 (2026);
+  arXiv:2409.10275v3 (LZ26).
+- M. Haskins, H.-J. Hein, J. Nordström, *Asymptotically cylindrical Calabi–Yau manifolds*;
+  arXiv:1212.6929v4 (HHN15).
+- P. Candelas, X. de la Ossa, *Comments on conifolds*, Nuclear Phys. B 342 (1990), 246–268 (CdlO90).
+- H. Liu, *A compactness theorem for hyperkähler 4-manifolds with boundary*, Duke Math. J. 173 (2024);
+  arXiv:2202.07151v1 (Liu24).
+- J. Fine, C. Yao, *Hypersymplectic 4-manifolds, the G₂-Laplacian flow and extension assuming bounded
+  scalar curvature*, Duke Math. J. 167 (2018); arXiv:1704.07620v2 (FY17).
+- S. Sun, R. Zhang, *Collapsing geometry of hyperkähler 4-manifolds and applications*, Acta Math. 232
+  (2024); arXiv:2108.12991v2 (SZ24).
+- G. Chen, J. Viaclovsky, R. Zhang, *Torelli-type theorems for gravitational instantons with quadratic
+  volume growth*, Duke Math. J. 173 (2024); arXiv:2112.07504v2 (CVZ24).
+- C. Kottke, F. Rochon, *L²-cohomology of quasi-fibered boundary metrics*, Invent. Math. 236 (2024);
+  arXiv:2103.16655v3 (KR24).
+- D. Huybrechts, *Compact hyperkähler manifolds: basic results*, Invent. Math. 135 (1999);
+  arXiv:alg-geom/9705025v1 (Huy99).
+- O. Debarre, D. Huybrechts, E. Macrì, C. Voisin, *Computing Riemann–Roch polynomials and classifying
+  hyper-Kähler fourfolds*, J. Amer. Math. Soc. 37 (2024); arXiv:2201.08152v3 (DHMV24).
+- F. Charles, *Birational boundedness for holomorphic symplectic varieties, Zarhin's trick for K3
+  surfaces, and the Tate conjecture*, Ann. of Math. 184 (2016); arXiv:1407.0592v2 (Cha16).
+- D. Maulik, J. Shen, Q. Yin, R. Zhang, *The D-equivalence conjecture for hyper-Kähler varieties via
+  hyperholomorphic bundles*, Invent. Math. 241 (2025); arXiv:2408.14775v5 (MSYZ25).
+- D. Matsushita, *On fibre space structures of a projective irreducible symplectic manifold*, Topology
+  38 (1999); arXiv:alg-geom/9709033v1 (Mat99).
+- D. Matsushita, *Addendum to: On fibre space structures of a projective irreducible symplectic
+  manifold*, Topology 40 (2001); arXiv:math/9903045v1 (Mat01).
+- D. Matsushita, *Equidimensionality of complex Lagrangian fibrations*, Math. Res. Lett. 7 (2000);
+  arXiv:math/9911166v2 (Mat00).

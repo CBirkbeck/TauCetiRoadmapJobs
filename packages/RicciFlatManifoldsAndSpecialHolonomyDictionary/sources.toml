@@ -10,7 +10,7 @@ venue = "Invent. math. 239, 865-907 (2025)"
 doi = "10.1007/s00222-024-01310-z"
 arxiv = "1505.02734v5"
 locator_scheme = "section"
-locator = "§1.1; §2.1, eqs. (7)–(8); §2.2, eq. (10); Definitions 2.2–2.3; Theorem 2.1"
+locator = "Introduction (questions (i)–(iii) and the paragraph after them); Section 1.1; Section 2.1, eqs. (7)–(8); Section 2.2, eqs. (10)–(16); Definitions 2.2–2.3; Theorem 2.1"
 url = "https://arxiv.org/abs/1505.02734v5"
 fetched_from = "https://arxiv.org/pdf/1505.02734v5"
 fetched_at = "2026-12-22T09:13:55Z"
@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v5"
-cited_for = ["Layer 2: G2-structures, ACyl Calabi-Yau, polarising lattices, twisted connected sums"]
+cited_for = ["Conventions", "4.2", "5.1", "5.2", "5.3", "6.2", "8.2", "8.3", "8.4"]
 
 [[source]]
 id = "CH24"
@@ -30,7 +30,7 @@ venue = "Duke Math. J. 173, no. 5 (2024), 949-1017"
 doi = "10.1215/00127094-2023-0030"
 arxiv = "2201.00870v1"
 locator_scheme = "theorem"
-locator = "Definitions 1.1–1.4, Remark 1.5, Proposition 1.6, Theorem C"
+locator = "Definitions 1.1–1.4; Remark 1.5; Proposition 1.6; Theorem C (1), (3)"
 url = "https://arxiv.org/abs/2201.00870v1"
 fetched_from = "https://arxiv.org/pdf/2201.00870v1"
 fetched_at = "2026-12-22T09:14:16Z"
@@ -39,7 +39,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["Layer 1: Calabi-Yau cones, AC Calabi-Yau manifolds, Candelas-de la Ossa metrics"]
+cited_for = ["Conventions", "2.1", "2.2", "2.3", "3.1", "3.3", "3.4"]
 
 [[source]]
 id = "DHMV24"
@@ -50,7 +50,7 @@ venue = "J. Amer. Math. Soc. 37 (2024), 151-185"
 doi = "10.1090/jams/1016"
 arxiv = "2201.08152v3"
 locator_scheme = "section"
-locator = "§2.1, eq. (3); §2.2, eq. (6) and properties (a)–(c); §3, opening paragraphs"
+locator = "Section 2.1, eqs. (3)–(4); Section 2.2, eq. (6) and properties (a)–(b); Theorem 1.7; Section 3, opening paragraphs"
 url = "https://arxiv.org/abs/2201.08152v3"
 fetched_from = "https://arxiv.org/pdf/2201.08152v3"
 fetched_at = "2026-12-22T09:14:25Z"
@@ -59,7 +59,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3"
-cited_for = ["Layer 3: BBF form, Fujiki constant, Riemann-Roch polynomial, Lagrangian fibrations"]
+cited_for = ["9.2", "9.4", "9.5", "9.7"]
 
 [[source]]
 id = "Cha16"
@@ -68,7 +68,7 @@ title = "Birational boundedness for holomorphic symplectic varieties, Zarhin's t
 year = 2014
 arxiv = "1407.0592v2"
 locator_scheme = "theorem"
-locator = "Theorem 2.4 (i)–(iii), eq. (2.1)"
+locator = "Definition 2.3; Theorem 2.4 (i)–(iii), eq. (2.1)"
 url = "https://arxiv.org/abs/1407.0592v2"
 fetched_from = "https://arxiv.org/pdf/1407.0592v2"
 fetched_at = "2026-12-22T09:14:32Z"
@@ -77,7 +77,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 3: BBF form and its l-adic transport"]
+cited_for = ["9.3", "9.4", "9.6"]
 
 [[source]]
 id = "Kov03"
@@ -87,7 +87,7 @@ year = 2000
 venue = "J. Reine Angew. Math. 565 (2003), 125--160"
 arxiv = "math/0012189v4"
 locator_scheme = "theorem"
-locator = "§4, the Definition of matching K3 surfaces; Theorem 5.34"
+locator = "Section 4; Theorem 5.34"
 url = "https://arxiv.org/abs/math/0012189v4"
 fetched_from = "https://arxiv.org/pdf/math/0012189v4"
 fetched_at = "2026-12-22T09:14:41Z"
@@ -96,7 +96,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4"
-cited_for = ["Layer 2: twisted connected sum"]
+cited_for = ["8.4"]
 
 [[source]]
 id = "LZ26"
@@ -116,7 +116,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3"
-cited_for = ["Layer 1: asymptotically conical Kähler metrics"]
+cited_for = ["Conventions", "3.1", "3.2"]
 
 [[source]]
 id = "MSYZ25"
@@ -127,7 +127,7 @@ venue = "Inventiones mathematicae 241"
 doi = "10.1007/s00222-025-01339-8"
 arxiv = "2408.14775v5"
 locator_scheme = "section"
-locator = "§1, the K3^[n] lattice and footnote 1"
+locator = "Section 1 and footnote 1"
 url = "https://arxiv.org/abs/2408.14775v5"
 fetched_from = "https://arxiv.org/pdf/2408.14775v5"
 fetched_at = "2026-12-22T09:15:47Z"
@@ -136,7 +136,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v5"
-cited_for = ["Layer 3: K3^[n]-type"]
+cited_for = ["9.3"]
 
 [[source]]
 id = "Liu24"
@@ -147,7 +147,7 @@ venue = "Duke Math. J. 173, no. 6 (2024), 1179-1225"
 doi = "10.1215/00127094-2023-0037"
 arxiv = "2202.07151v1"
 locator_scheme = "equation"
-locator = "eq. (1); Definition 2.1; §5.1, eq. (45)"
+locator = "eq. (1); Section 2.2 and Definition 2.1; Section 5.1, eq. (45)"
 url = "https://arxiv.org/abs/2202.07151v1"
 fetched_from = "https://arxiv.org/pdf/2202.07151v1"
 fetched_at = "2026-12-22T09:15:29Z"
@@ -156,7 +156,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["Layer 2: definite triples, hypersymplectic and torsion-free hypersymplectic structures"]
+cited_for = ["Conventions", "7.1", "7.2"]
 
 [[source]]
 id = "CHNP15"
@@ -167,7 +167,7 @@ venue = "Duke Math. J. 164, no. 10 (2015), 1971-2092"
 doi = "10.1215/00127094-3120743"
 arxiv = "1207.4470v3"
 locator_scheme = "theorem"
-locator = "eqs. (2.2)–(2.3); Proposition 2.4; Definitions 2.11, 2.12, 2.29, 2.31, 2.32, 3.1, 3.3, 3.5, 3.9; eqs. (3.10)–(3.11)"
+locator = "eqs. (2.2)–(2.5), (2.16)–(2.18); Proposition 2.4; Remark 2.7; Definitions 2.11, 2.12, 2.29, 2.31, 2.32; Remark 2.30; Proposition 2.33; Theorem 2.35; Definitions 3.1, 3.3, 3.5; Lemma 3.6; Theorem 3.4; Definition 3.9; eqs. (3.7)–(3.11); Theorem 3.12"
 url = "https://arxiv.org/abs/1207.4470v3"
 fetched_from = "https://arxiv.org/pdf/1207.4470v3"
 fetched_at = "2026-12-22T09:16:12Z"
@@ -175,8 +175,8 @@ sha256 = "7f178e8702462bfca400b533eff524021b051a44065d1c0c402a6f9610f4d237"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v3"
-cited_for = ["Layer 2: building blocks, polarising lattices, hyperkähler rotations"]
+version_note = "arXiv v3 numbering, used throughout; there the hyperkähler rotation is Definition 3.9 (CGN25 and Nor23 cite it as Definition 3.10)"
+cited_for = ["Conventions", "1.1", "1.2", "1.3", "4.2", "5.1", "5.2", "6.1", "8.1", "8.2", "8.3", "8.4"]
 
 [[source]]
 id = "Nor23"
@@ -185,7 +185,7 @@ title = "Extra-twisted connected sum G_2-manifolds"
 year = 2018
 arxiv = "1809.09083v3"
 locator_scheme = "theorem"
-locator = "eqs. (1.6)–(1.7); Definition 1.8; Theorem 1.9; Construction 1.10"
+locator = "Theorem 1.1; eqs. (1.3)–(1.7); Definition 1.8; Theorem 1.9; Construction 1.10; Section 1.3"
 url = "https://arxiv.org/abs/1809.09083v3"
 fetched_from = "https://arxiv.org/pdf/1809.09083v3"
 fetched_at = "2026-12-22T09:16:22Z"
@@ -194,7 +194,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3"
-cited_for = ["Layer 2: extra-twisted connected sums"]
+cited_for = ["8.1", "8.3", "8.4"]
 
 [[source]]
 id = "HHN15"
@@ -203,7 +203,7 @@ title = "Asymptotically cylindrical Calabi-Yau manifolds"
 year = 2012
 arxiv = "1212.6929v4"
 locator_scheme = "theorem"
-locator = "Definition 1.1, Remark 1.2, Theorem B"
+locator = "Definition 1.1; Remark 1.2"
 url = "https://arxiv.org/abs/1212.6929v4"
 fetched_from = "https://arxiv.org/pdf/1212.6929v4"
 fetched_at = "2026-12-22T09:16:33Z"
@@ -212,7 +212,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4"
-cited_for = ["Layer 1: asymptotically cylindrical Calabi-Yau manifolds"]
+cited_for = ["2.1", "4.1"]
 
 [[source]]
 id = "CH13"
@@ -223,7 +223,7 @@ venue = "Duke Math. J. 162, no. 15 (2013), 2855-2902"
 doi = "10.1215/00127094-2382452"
 arxiv = "1205.6347v2"
 locator_scheme = "theorem"
-locator = "Definitions 1.5, 1.7, 1.9, 1.11"
+locator = "Definitions 1.5, 1.7, 1.9, 1.11; Lemma 1.6 and the convention after it; Theorem 1.8; Example 4.1 and the discussion after it; Example 4.4"
 url = "https://arxiv.org/abs/1205.6347v2"
 fetched_from = "https://arxiv.org/pdf/1205.6347v2"
 fetched_at = "2026-12-22T09:16:41Z"
@@ -232,7 +232,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 1: Calabi-Yau cones and AC Calabi-Yau manifolds"]
+cited_for = ["Conventions", "2.2", "2.3", "3.1", "3.2", "3.4"]
 
 [[source]]
 id = "Bry05"
@@ -242,7 +242,7 @@ year = 2003
 venue = "Proceeding of Gokova Geometry-Topology Conference 2005 edited by S. Akbulut, T Onder, and R.J. Stern (2006), International Press, 75--109"
 arxiv = "math/0305124v5"
 locator_scheme = "theorem"
-locator = "eq. (2.1); Definitions 1–3; Proposition 2; Remark 6"
+locator = "eqs. (2.1), (2.3), (2.4); Definitions 1–3; Sections 2.4–2.5, 2.8, 3.1.1; Proposition 2; Remark 6"
 url = "https://arxiv.org/abs/math/0305124v5"
 fetched_from = "https://arxiv.org/pdf/math/0305124v5"
 fetched_at = "2026-12-22T09:16:48Z"
@@ -251,7 +251,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v5"
-cited_for = ["Layer 2: positive 3-forms, G2-structures, torsion"]
+cited_for = ["Conventions", "1.1", "1.2", "5.1", "5.2"]
 
 [[source]]
 id = "FY17"
@@ -262,7 +262,7 @@ venue = "Duke Math. J. 167, no. 18 (2018), 3533-3589"
 doi = "10.1215/00127094-2018-0040"
 arxiv = "1704.07620v2"
 locator_scheme = "equation"
-locator = "§1, eq. (2); Lemma 2.2"
+locator = "Section 1, eq. (2); eqs. (5)–(6); Lemmas 2.2 and 2.5"
 url = "https://arxiv.org/abs/1704.07620v2"
 fetched_from = "https://arxiv.org/pdf/1704.07620v2"
 fetched_at = "2026-12-22T09:17:16Z"
@@ -271,7 +271,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 2: hypersymplectic structures and the associated G2-structure on X x T^3"]
+cited_for = ["Conventions", "1.3", "7.1"]
 
 [[source]]
 id = "Huy99"
@@ -280,7 +280,7 @@ title = "Compact Hyperkaehler Manifolds: Basic Results"
 year = 1997
 arxiv = "alg-geom/9705025v1"
 locator_scheme = "section"
-locator = "1.1, 1.9, 1.11"
+locator = "1.1; 1.2–1.3; 1.9; 1.11, eq. (2)"
 url = "https://arxiv.org/abs/alg-geom/9705025v1"
 fetched_from = "https://arxiv.org/pdf/alg-geom/9705025v1"
 fetched_at = "2026-12-22T09:17:24Z"
@@ -289,7 +289,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["Layer 3: irreducible holomorphic symplectic manifolds, BBF form, Fujiki relation"]
+cited_for = ["9.1", "9.2", "9.4", "9.5"]
 
 [[source]]
 id = "Mat99"
@@ -298,7 +298,7 @@ title = "On fibre space structures of a projective irreducible symplectic manifo
 year = 1997
 arxiv = "alg-geom/9709033v1"
 locator_scheme = "theorem"
-locator = "Theorem 2 and the Example after it"
+locator = "Definitions 1–2; Theorem 2 and the Example after it"
 url = "https://arxiv.org/abs/alg-geom/9709033v1"
 fetched_from = "https://arxiv.org/pdf/alg-geom/9709033v1"
 fetched_at = "2026-12-22T09:17:29Z"
@@ -307,7 +307,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["Layer 3: Lagrangian fibrations (Matsushita's theorem, cited)"]
+cited_for = ["9.1", "9.3", "9.7"]
 
 [[source]]
 id = "CdlO90"
@@ -322,7 +322,7 @@ url = "https://doi.org/10.1016/0550-3213(90)90577-Z"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["Layer 1: Candelas-de la Ossa metric"]
+cited_for = ["3.4"]
 
 [[source]]
 id = "SZ24"
@@ -331,7 +331,7 @@ title = "Collapsing geometry of hyperkähler 4-manifolds and applications"
 year = 2021
 arxiv = "2108.12991v2"
 locator_scheme = "theorem"
-locator = "§2.4, Definitions 2.9–2.10"
+locator = "Definitions 2.9–2.10"
 url = "https://arxiv.org/abs/2108.12991v2"
 fetched_from = "https://arxiv.org/pdf/2108.12991v2"
 fetched_at = "2026-12-22T09:18:09Z"
@@ -340,7 +340,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Scope: hyperkähler manifold cited from HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1"]
+cited_for = ["Layer 7", "7.1"]
 
 [[source]]
 id = "CVZ24"
@@ -351,7 +351,7 @@ venue = "Duke Math. J. 173, no. 2 (2024), 227-275"
 doi = "10.1215/00127094-2023-0020"
 arxiv = "2112.07504v2"
 locator_scheme = "theorem"
-locator = "Definition 1.1"
+locator = "Definition 1.1 and the remark after (1.1)"
 url = "https://arxiv.org/abs/2112.07504v2"
 fetched_from = "https://arxiv.org/pdf/2112.07504v2"
 fetched_at = "2026-12-22T09:18:21Z"
@@ -360,7 +360,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Scope: hyperkähler manifold cited from HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1"]
+cited_for = ["Conventions"]
 
 [[source]]
 id = "KR24"
@@ -378,7 +378,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3"
-cited_for = ["Scope: hyperkähler manifold cited from HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1"]
+cited_for = ["Downstream consumers"]
 
 [[source]]
 id = "Mat01"
@@ -387,7 +387,7 @@ title = "Addendum to: On fibre space structures of a projective irreducible symp
 year = 1999
 arxiv = "math/9903045v1"
 locator_scheme = "theorem"
-locator = "Theorem 1"
+locator = "Theorem 1 and the Remark after it"
 url = "https://arxiv.org/abs/math/9903045v1"
 fetched_from = "https://arxiv.org/pdf/math/9903045v1"
 fetched_at = "2026-12-22T09:20:56Z"
@@ -396,7 +396,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["Layer 3: Lagrangian fibrations (fibres Lagrangian, cited)"]
+cited_for = ["9.7"]
 
 [[source]]
 id = "Mat00"
@@ -405,7 +405,7 @@ title = "Equidimensionality of complex Lagrangian fibrations"
 year = 1999
 arxiv = "math/9911166v2"
 locator_scheme = "theorem"
-locator = "Theorem 1"
+locator = "Theorem 1; Corollary 2"
 url = "https://arxiv.org/abs/math/9911166v2"
 fetched_from = "https://arxiv.org/pdf/math/9911166v2"
 fetched_at = "2026-12-22T09:21:02Z"
@@ -414,4 +414,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["Layer 3: Lagrangian fibrations (equidimensionality, cited)"]
+cited_for = ["9.7"]
