@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~25",
+  "head": "0205b7e5cf5d5801df2e45eb1e44b1afc661aad2",
+  "pr": 8224,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 10 changed lines since aac8359. Checked the added supplier section 2.30 (twisted modules on G_m-banded gerbes): its clauses and three Checks recomputed (B G_m, gerbe of the quaternions over Spec R, P^1 with O+O(2), Spec k[t] with an infinite direct sum, rank 0, the empty scheme), its five supplier citations on main (AlgebraicModuliForArithmeticGeometry 4.1, 4.2, 4.3, 4.20; SchemeAndStackFoundations 2.22) and the uncited descent input (SchemeAndStackFoundations 1.1), Lieblich arXiv math/0511244v4 section 3.1 and its venue, duplication by object on main and the open heads, the record (no line removed). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; every automatic check passed. No seeded sample target lies in the changed text. Findings: the weight of the tautological module of the splitting gerbe depends on an unfixed morphism direction (R01); etale descent of quasi-coherent modules uncited (R02).",
+  "text": "27f8557b78cc6107",
+  "supplier_gaps": "add"
+ }
+}
