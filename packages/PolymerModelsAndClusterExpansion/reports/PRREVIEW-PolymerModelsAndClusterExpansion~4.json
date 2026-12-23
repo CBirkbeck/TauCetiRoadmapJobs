@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PolymerModelsAndClusterExpansion~4",
+  "head": "cfd799c53f0457e7e1f8c0aa28604fc8f0ec1d8e",
+  "pr": 7608,
+  "folder": "PolymerModelsAndClusterExpansion",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 13 changed lines since fa72b38: the three changed README passages (overview cluster coefficient, 4.2 remark on Delta = 0, SS05 arXiv version) recomputed and found correct; previous R02 repaired, previous R01 (import of a Tau Ceti module absent at the pin, targeted build fails) not repaired and raised again; map_logOf attribution and the description's stale sentences are small corrections; dependency check 0 problems; section check unavailable; no supplier gap, no fingerprint change, nothing outside the folder.",
+  "text": "8c67f17c8c8a4e88",
+  "supplier_gaps": "add"
+ }
+}
