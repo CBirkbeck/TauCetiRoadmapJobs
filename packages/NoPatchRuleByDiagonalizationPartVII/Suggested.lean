@@ -419,7 +419,7 @@ theorem aggregateWeight_eq_closedPartitionFunction [Fintype R] (D : Deck b Δ R 
 
 end Deck
 
-/-! ## Layers 5 and 6: Windows, glued maps and the zipper -/
+/-! ## Layers 5 to 7: Windows, glued maps, factorisation and the zipper -/
 
 /-- A window with `b` terminals and `k` ports (NoPatchRuleByDiagonalizationPartII §3.3), on the
 vertex set `Fin n` with `0 < n`: a connected port map, `k` distinct stubs, its ports in this order,

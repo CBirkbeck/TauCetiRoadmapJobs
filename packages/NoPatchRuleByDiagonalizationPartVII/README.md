@@ -21,8 +21,8 @@ Below, Layers 0–4 treat multisets, renaming, configurations, projections, refi
 - **Readings.** A reading of NoPatchRuleByDiagonalization §1.1 enters only through κ_φ, in 3.1 and 4.3, and both also hold with any function of the total cost in place of κ_φ(j, ·). Every other statement holds once for both readings.
 - **Maps.** Port maps, their darts V × {0, 1, 2, 3}, partners, stubs and connectedness are those of the opening of NoPatchRuleByDiagonalization Layer 2, on finite vertex sets; only the glued maps of infinite families of windows (0.3, 5.3(i), 10.2(a)–(b)) are port maps on infinite sets, those of the Conventions of NoPatchRuleByDiagonalizationPartII, read in 0.3; flows exposed on a list of darts, disks and open lifts along a list, and panels with b terminals for every b ∈ ℕ are those of NoPatchRuleByDiagonalization §2.1. The map induced on a set of vertices (the darts whose partner leaves the set become stubs), partitions into connected blocks, k-sparseness and the crossing number are those of PlanarPricesInPositiveCharacteristic §2.2. Cuts of shrink a and block size K for given names, for all a, K ∈ ℕ, are those of NoPatchRuleByDiagonalization §2.3. Local rules, their messages (pairs of natural numbers), smallness at a width and partition functions with legs are those of NoPatchRuleByDiagonalization §3.2; the swap of a message (h, h′) is (h′, h).
 - **Classes.** (OL) and (SR) are the named statements of NoPatchRuleByDiagonalization §4.1, which are PlanarPricesInPositiveCharacteristic §2.2(a) and (b); their complete routes are written in NoPatchRuleByDiagonalizationPartII §§3.2 and 4.3. A statement "given (OL)" or "given (SR)" takes the class as a hypothesis; the unconditional forms beside them (10.1(b), 11.1(b), 11.3(b)) cite PlanarPricesInPositiveCharacteristic §2.2. No input of NoPatchRuleByDiagonalization §4.3 is proved here.
-- **Numbering.** Section N.m of Layer N, for N = 1, …, 13, is the clause §N(x) of the numbering of this part by paragraphs and letters, x being the m-th letter: §2(d) is 2.4, §8(b)(iii) is 8.2(iii), §11(d) is 11.4. Section 7.4 has no letter. Layer 0 holds the facts (M1)–(M6) on multisets, cited under these labels, and the windows.
-- **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, and D is its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. It is machine-written and unrefereed, read as text and cited by file and declaration. A Locator line names the declarations that prove the statement of its section there, one declaration for both readings; "Route detail: in full" says that the route written in the section is complete from Mathlib, the cited roadmaps and earlier sections. The library calls unweighted kits knits and configurations valid multisets; those names appear only in locators.
+- **Numbering.** Section N.m of Layer N, for N = 1, …, 13, is the clause §N(x) of the numbering by paragraphs and letters of the text this roadmap was written from, x being the m-th letter: §2(d) is 2.4, §8(b)(iii) is 8.2(iii), §11(d) is 11.4. Section 7.4 has no letter. Layer 0 holds the facts (M1)–(M6) on multisets, cited under these labels, and the windows.
+- **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, and D is its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. It is machine-written and unrefereed, read as text and cited by file and declaration. A Locator line names the declarations that prove the statement of its section there, one declaration for both readings, and says which part of the statement, if any, the library does not state and is written here; "Route detail: in full" says that the route written in the section is complete from Mathlib, the cited roadmaps and earlier sections. The library calls unweighted kits knits and configurations valid multisets; those names appear only in locators.
 - **Formal statements.** `Suggested.lean` states, against the pinned Mathlib and in the namespace of this roadmap, the headline theorems 2.4, 3.1(a), 4.2(b), 6.1 with 6.2(a), 7.2, 7.4, 10.1(b) with 10.3, 12.3 (the assembly condition) and 13.1, with the definitions they need. A roadmap file imports no other, so port maps, flows, areas, disks, open lifts, panels, cuts, local rules, partition functions, sockets, balance, realisation and the assembly condition (NoPatchRuleByDiagonalization §§2.1, 2.3, 3.2 and 3.3), partitions into connected blocks, arcs and sparseness (PlanarPricesInPositiveCharacteristic §2.2), and windows, substitution and glued maps (NoPatchRuleByDiagonalizationPartII §3.3) are restated there as those sections define them. A window there has the vertex set {0, …, n − 1} with n ≥ 1, which loses nothing as every notion here is carried along bijections (0.2); the glued map is given by a property that determines it; a configuration is a multiset with a property, so the bijections of 2.4 and 13.1 are stated as unique existence and as a bijection onto a set; the layouts of the descriptors are a datum, a layout choice (9.2), over which exhibits, alternatives and catalogs are taken, and no datum is left as `sorry`. Each section below names its declarations in a sentence "Lean: …". The other statements are not stated there: they are the facts on multisets and the API of the layers, regroupings of finite sums (4.3), compositions of stated theorems (7.3, 11.4, 13.2) and the Checks.
 
 ## Layer 0: Multisets of values, renaming and glued windows
@@ -113,7 +113,7 @@ Define an *unweighted kit* on b ≥ 1 terminals over a set Δ: the data of a kit
 
 Prove, for m = ⟦f⟧ with f : V → records and V finite: if m is a configuration at x, then V is nonempty, some port map on V realises f, and every port map on V realising f is a panel with b terminals for terminal ∘ f and carries distinct sockets at distinct darts. Moreover f is injective, m has no repeated record, and an unweighted kit with n records has at most 2^n configurations at each x: this is the statement of NoPatchRuleByDiagonalization §3.4 for the kit with every weight 1, together with (M5).
 
-Locator: OAI26lib, D/GrammarKnit.lean (Knit, Knit.roots, Knit.Valid, Knit.Cfg, Knit.cost, Valid.nonempty, Valid.exists_match, Valid.sound, Valid.sock_inj, Valid.inj, Valid.nodup, the instance Fintype (Knit.Cfg x)) and D/GrammarProject.lean (Knit.mass). Lean: `UnweightedKit` with `UnweightedKit.Config` and `UnweightedKit.cost`, on the configurations `IsConfig` and the assembly condition `AssemblyCondition` of records with terminals, bits and sockets; `sockets` and `Balanced`; panels as `PortMap.IsPanel`, with `PortMap.IsFlow`, `wedge`, `area`, `totalArea` and `PortMap.IsDisk`; kits with heat as `KitWithHeat` and decks as `Deck`. The type of records carries no finiteness, which the statements that need it assume.
+Locator: OAI26lib, D/GrammarKnit.lean (Knit, Knit.roots, Knit.Valid, Knit.Cfg, Knit.cost, Valid.nonempty, Valid.exists_match, Valid.sound, Valid.sock_inj, Valid.inj, Valid.nodup, the instance Fintype (Knit.Cfg x)) and D/GrammarProject.lean (Knit.mass); the library proves that the configurations at each x form a finite set, and the bound 2^n is the statement of NoPatchRuleByDiagonalization §3.4 named above. Lean: `UnweightedKit` with `UnweightedKit.Config` and `UnweightedKit.cost`, on the configurations `IsConfig` and the assembly condition `AssemblyCondition` of records with terminals, bits and sockets; `sockets` and `Balanced`; panels as `PortMap.IsPanel`, with `PortMap.IsFlow`, `wedge`, `area`, `totalArea` and `PortMap.IsDisk`; kits with heat as `KitWithHeat` and decks as `Deck`. The type of records carries no finiteness, which the statements that need it assume.
 
 *Needs:* 0.1; NoPatchRuleByDiagonalization §2.1; NoPatchRuleByDiagonalization §3.3; NoPatchRuleByDiagonalization §3.4.
 
@@ -178,7 +178,7 @@ Prove the following API.
 
 A projection need not be injective or onto, and distinct sockets may go to equal ones.
 
-Locator: OAI26lib, D/GrammarProject.lean (Knit.Proj). Lean: `UnweightedKit.Proj`.
+Locator: OAI26lib, D/GrammarProject.lean (Knit.Proj); the library states the definition, and the API is written here. Lean: `UnweightedKit.Proj`.
 
 *Needs:* 1.1.
 
@@ -253,7 +253,7 @@ Prove: let I be finite and, for every i ∈ I, U_i refine L_i, both on b_i termi
 - (a) For every commutative ring R and every function g : ℤ^Δ → R, the sum Σ g(Σ_i cost(c_i))·Π_i weight(c_i) over the families (c_i) of configurations c_i of U_i at x_i equals the same sum over the families of configurations of L_i at x_i.
 - (b) In particular, for every cost gate C on Δ and j ∈ ℤ, the bundle values of (U_i) and of (L_i) at (x_i) and j agree, in either reading: this is (a) with g = κ_φ(j, ·) (NoPatchRuleByDiagonalization §3.4).
 
-Locator: OAI26lib, D/GrammarProject.lean (Kit.Refines, Refines.weight_map, Refines.value), with D/GrammarKnit.lean (bundleValue). Lean: `KitWithHeat.Refines`, with the bijectivity of π_* written as in 2.4, and (a) as `KitWithHeat.finsum_eq_of_refines`; (b) is (a) with g = κ_φ(j, ·) and is not stated there.
+Locator: OAI26lib, D/GrammarProject.lean (Kit.Refines, Refines.weight_map, Refines.value), with D/GrammarKnit.lean (bundleValue); the library states (b), and (a) is written here, by the same route. Lean: `KitWithHeat.Refines`, with the bijectivity of π_* written as in 2.4, and (a) as `KitWithHeat.finsum_eq_of_refines`; (b) is (a) with g = κ_φ(j, ·) and is not stated there.
 
 *Needs:* 2.2; NoPatchRuleByDiagonalization §3.4; Mathlib `Fintype.sum_equiv`.
 
@@ -365,7 +365,7 @@ Prove: let I be finite, L_i decks on b_i terminals over Δ and x_i ∈ {0, 1}^(b
 - (a) For every commutative ring R and every function g : ℤ^Δ → R, Σ g(Σ_i cost(u_i))·Π_i weight(u_i), over the families (u_i) of configurations of L_i⁺ at x_i, equals Σ g(Σ_i cost(c_i))·Π_i w_(L_i)(c_i), over the families (c_i) of structural configurations of L_i at x_i.
 - (b) In particular, for a cost gate C on Δ and j ∈ ℤ, the bundle value of the full kits (L_i⁺) at (x_i) and j is Σ κ_φ(j, Σ_i cost(c_i))·Π_i w_(L_i)(c_i), in either reading.
 
-Locator: OAI26lib, D/GrammarProject.lean (Grammar.sum_pi_fiber, CostGate.coeff, Deck.bundle_eq).
+Locator: OAI26lib, D/GrammarProject.lean (Grammar.sum_pi_fiber, CostGate.coeff, Deck.bundle_eq); the library states (b), with the regrouping Grammar.sum_pi_fiber as its route, and (a) is written here, by the same route.
 
 *Needs:* 2.2, 4.1, 4.2; NoPatchRuleByDiagonalization §3.4; Mathlib `Equiv.sigmaFiberEquiv`, `Fintype.sum_sigma`, `Fintype.prod_sum`.
 
@@ -513,7 +513,7 @@ Define: let I be finite, W_i windows with k_i ports (i ∈ I), ψ an involution 
 
 Prove: there are at most 2^(2l·Σ_i k_i) boundaries of width l; for an involution with s₁ fixed ports and s₂ orbits of two ports there are exactly 2^(l·s₁ + 2l·s₂).
 
-Locator: OAI26lib, D/GrammarZipper.lean (Window.Boundary, Boundary.get, Boundary.code, Boundary.card, Window.part). Lean: smallness as `LocalRule.Small`; the boundaries of width l are the index of the sum in 7.2.
+Locator: OAI26lib, D/GrammarZipper.lean (Window.Boundary, Boundary.get, Boundary.code, Boundary.card, Window.part); the library states the bound, and the exact count is written here. Lean: smallness as `LocalRule.Small`; the boundaries of width l are the index of the sum in 7.2.
 
 *Needs:* 0.3; NoPatchRuleByDiagonalization §3.2.
 
@@ -574,7 +574,7 @@ Comparison. This is the distributive law, written after the choices of states ar
 **Checks.**
 
 - *Random maps and partitions.* On 2,100 random port maps with at most four vertices, one to three states per vertex, messages in {0, 1}², weights in {−1, 0, 1} and random maps to at most three blocks, connected or not, the two sides agree; 111 of these values are nonzero (computed).
-- *M must contain the crossing messages.* For two vertices with their ports 0 paired, every other dart a stub, and one state of weight 1 at each, carrying (1, 1) at the port 0 and (0, 0) elsewhere, the closed partition function is 1; with M = {(0, 0)} the right side is 0.
+- *M must contain the crossing messages.* For two vertices with their ports 0 paired, each vertex its own block, every other dart a stub, and one state of weight 1 at each, carrying (1, 1) at the port 0 and (0, 0) elsewhere, the closed partition function is 1; with M = {(0, 0)} the right side is 0.
 
 ### Examples
 
