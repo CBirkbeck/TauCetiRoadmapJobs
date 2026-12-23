@@ -2,7 +2,7 @@
  "roadmap": "MathematicalQuantumTheoryDictionary",
  "title": "Mathematical quantum theory, a dictionary",
  "parent": null,
- "summary": "A dictionary of the definitions that recent papers on the strong-coupling Frohlich polaron, conformal nets and their vertex operator algebras, Wehrl-type entropies of SU(N) coherent states and supersymmetric spanning-forest models need to state their main theorems: the Pekar functional and minimisers, the Frohlich Hamiltonian as a form limit with its Lee-Low-Pines fibres and effective masses, the retarded Coulomb interaction, polaron path measure and effective diffusion, conformal nets with representations, representation category, split property, strong additivity, mu-index and complete rationality, unitary energy-bounded VOAs and their nets, coherent states, Husimi functions and generalised Wehrl entropies, Grassmann algebras, functions of even elements and the Berezin integral; each with the facts and checks that pin the intended definition, and two sections added to QuantumFoundations Layer 8 (total momentum; energy-momentum effective mass).",
+ "summary": "A dictionary of the definitions that recent papers on the strong-coupling Frohlich polaron, conformal nets and their vertex operator algebras, Wehrl-type entropies of SU(N) coherent states and supersymmetric spanning-forest models need to state their main theorems: the Pekar functional and minimisers, the Frohlich Hamiltonian as a form limit with its Lee-Low-Pines fibres and effective masses, the retarded Coulomb interaction, polaron path measure and effective diffusion, conformal nets with representations, representation category, split property, strong additivity, mu-index and complete rationality, unitary energy-bounded VOAs and their nets, coherent states, Husimi functions and generalised Wehrl entropies, Grassmann algebras, functions of even elements and the Berezin integral; each with the facts and checks that pin the intended definition, and sections added to QuantumFoundations Layer 8 (total momentum; energy-momentum effective mass), WienerChaosAndMalliavinCalculus Layer 7 (the Clark-Ocone formula for a Brownian motion in R^d) and Subfactors Layer 2 (tensor products of operator-valued weights, spatial derivatives and inverse weights).",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -94,14 +94,14 @@
      "id": "1.2",
      "kind": "definition",
      "name": "TauCeti.MathematicalQuantumTheory.IsPekarMinimizer",
-     "statement": "At coupling α > 0, a particle minimiser is a normalised ψ ∈ H¹(ℝ³) with 𝒫_α(ψ) = e_Pek(α), a field minimiser is a φ ∈ L²(ℝ³) with F_α(φ) = e_Pek(α), and a minimising pair is a pair (ψ, φ) with E_α(ψ, φ) = e_Pek(α); the field of a particle minimiser ψ is √α v∗|ψ|², which depends on |ψ|² only (Brooks–Seiringer Part I, §1, (1.2) and the paragraph on minimisers after the proof strategy of Theorem 1.1; Brooks, §1, after (1.9)). A centred representative is a minimising pair (ψ, φ) with ψ ≥ 0 and φ radial; it is a datum, supplied when used, and neither its existence nor its uniqueness is part of any definition. At α = 1, φ_Pek denotes the field of a centred representative. Recorded, not assumed: minimisers exist, and every minimising pair at α = 1 is (e^(iθ)ψ_Pek(· − a), φ_Pek(· − a)) for one centred representative (ψ_Pek, φ_Pek), some a ∈ ℝ³ and θ ∈ ℝ (Lieb's theorem, as restated with its citation in Brooks–Seiringer Part I, §1, and in Brooks, §1, after (1.9)). API, proved here:",
+     "statement": "At coupling α > 0, a particle minimiser is a normalised ψ ∈ H¹(ℝ³) with 𝒫_α(ψ) = e_Pek(α), a field minimiser is a φ ∈ L²(ℝ³) with F_α(φ) = e_Pek(α), and a minimising pair is a pair (ψ, φ) with E_α(ψ, φ) = e_Pek(α); the field of a particle minimiser ψ is √α v∗|ψ|², which depends on |ψ|² only (Brooks–Seiringer Part I, §1, (1.2) and the opening of the paragraph headed \"Proof strategy of Theorem 1.1\"; Brooks, §1, after (1.9)). A centred representative is a minimising pair (ψ, φ) with ψ ≥ 0 and φ radial; it is a datum, supplied when used, and neither its existence nor its uniqueness is part of any definition. At α = 1, φ_Pek denotes the field of a centred representative. Recorded, not assumed: minimisers exist, and every minimising pair at α = 1 is (e^(iθ)ψ_Pek(· − a), φ_Pek(· − a)) for one centred representative (ψ_Pek, φ_Pek), some a ∈ ℝ³ and θ ∈ ℝ (Lieb's theorem, as restated with its citation in Brooks–Seiringer Part I, §1, and in Brooks, §1, after (1.9)). API, proved here:",
      "hypotheses": [
       "coupling alpha > 0",
       "centred representative supplied as data"
      ],
      "locator": {
       "source": "BrooksSeiringer22a",
-      "where": "§1, (1.2) and the paragraph on minimisers after the proof strategy of Theorem 1.1"
+      "where": "§1, (1.2) and the opening of the paragraph headed 'Proof strategy of Theorem 1.1'"
      },
      "prerequisites": [
       "target:1.1",
@@ -117,7 +117,7 @@
       {
        "name": "TauCeti.MathematicalQuantumTheory.IsPekarMinimizer.api2",
        "role": "API",
-       "statement": "ψ is a particle minimiser at coupling 1 exactly when ψ_α(x) = α^(3/2)ψ(αx) is one at coupling α, and the field of ψ_α is x ↦ α²φ(αx) for the field φ of ψ, by the scaling of 1.1."
+       "statement": "ψ is a particle minimiser at coupling 1 exactly when ψ_α(x) = α^(3/2)ψ(αx) is one at coupling α, and the field of ψ_α is x ↦ α^(5/2)φ(αx) for the field φ of ψ, by the scaling of 1.1: |ψ_α|²(y) = α³|ψ|²(αy) and v(x − z/α) = α²v(αx − z) give (v∗|ψ_α|²)(x) = α²(v∗|ψ|²)(αx), and the field at coupling α carries the further factor √α."
       }
      ],
      "tests": [
@@ -135,6 +135,11 @@
        "name": "TauCeti.MathematicalQuantumTheory.IsPekarMinimizer.check3",
        "kind": "non-example",
        "statement": "Scaling: if ψ₁ minimises at coupling 1, then ψ_α(x) = α^(3/2)ψ₁(αx) minimises at coupling α, and e_Pek(α) = α²e_Pek(1); the opposite dilation α^(−3/2)ψ₁(x/α) gives α⁻²‖∇ψ₁‖² − D(|ψ₁|², |ψ₁|²), which is not α²𝒫_1(ψ₁)."
+      },
+      {
+       "name": "TauCeti.MathematicalQuantumTheory.IsPekarMinimizer.check5",
+       "kind": "computation",
+       "statement": "Scaling of the pair: for φ_α(x) = α^(5/2)φ(αx), ‖φ_α‖² = α²‖φ‖² and √α⟨φ_α, v∗|ψ_α|²⟩ = α²⟨φ, v∗|ψ|²⟩, so E_α(ψ_α, φ_α) = α²E_1(ψ, φ) term by term; and ‖∇φ_α‖² = α⁴‖∇φ‖², so m_LP(φ_α) = α⁴m_LP(φ) for the functional m_LP of 2.4, the power of α in the Landau–Pekar formula (2.3, Checks). The power α²φ(αx) would give the field term α‖φ‖² and the gradient factor α³."
       },
       {
        "name": "TauCeti.MathematicalQuantumTheory.IsPekarMinimizer.check4",
@@ -338,7 +343,7 @@
      "id": "2.4",
      "kind": "definition",
      "name": "TauCeti.MathematicalQuantumTheory.landauPekarMass",
-     "statement": "For φ ∈ H¹(ℝ³) put m_LP(φ) = (2/3)‖∇φ‖². The Landau–Pekar mass constant is m_LP = m_LP(φ_Pek) = (2/3)∫_(ℝ³)|∇φ_Pek|² for the field φ_Pek of a centred representative at coupling 1 (1.2), in the strong-coupling normalisation of the field and the coupling, the normalisation of 1.1 and 2.1 (Brooks–Seiringer Part II, §1, the definition of m before Theorem 1.1; Brooks, §1, after (1.9)). A radial representative is used when one is supplied; its existence and uniqueness are not part of the definition. By the recorded Lieb theorem of 1.2 and the first two Checks, the value does not depend on the minimiser chosen.",
+     "statement": "For φ ∈ H¹(ℝ³) put m_LP(φ) = (2/3)‖∇φ‖². The Landau–Pekar mass constant is m_LP = m_LP(φ_Pek) = (2/3)∫_(ℝ³)|∇φ_Pek|² for the field φ_Pek of a centred representative at coupling 1 (1.2), in the strong-coupling normalisation of the field and the coupling, the normalisation of 1.1 and 2.1 (Brooks–Seiringer Part II, §1, the definition of m before Theorem 1.1, whose displayed Pekar potential −2(−Δ)^(−1/2)Re φ is to be read as −2v∗Re φ, as in Part I, (1.2), and in Brooks, (1.5): since v∗ = 2√π(−Δ)^(−1/2), the displayed potential defines another functional; Brooks, §1, after (1.9)). A radial representative is used when one is supplied; its existence and uniqueness are not part of the definition. By the recorded Lieb theorem of 1.2 and the first two Checks, the value does not depend on the minimiser chosen.",
      "hypotheses": [
       "phi in H^1(R^3)",
       "phi_Pek the field of a supplied centred representative at coupling 1"
@@ -441,19 +446,22 @@
      "id": "3.2",
      "kind": "definition",
      "name": "TauCeti.MathematicalQuantumTheory.polaronPathMeasure",
-     "statement": "Let W_T be three-dimensional Wiener measure on C₀([0, T]; ℝ³) (StochasticCalculus §1.2). For α ≥ 0 and T > 0 the partition function is Z_(α,T) = ∫exp(αI_T)dW_T ∈ [1, ∞], and the Fröhlich polaron path measure is the tilt dP̂_(α,T) = Z_(α,T)⁻¹ exp(αI_T) dW_T, Mathlib's MeasureTheory.Measure.tilted of W_T by αI_T (Sellke, §1, (1.2)). The tilt by exp(α∫∫_(s<t)e^(−(t−s))|B_t − B_s|⁻¹dsdt) is P̂_(α/2,T), by 3.1. Prove the exponential integrability of the retarded Coulomb interaction: Z_(α,T) < ∞ for every α ≥ 0 and T > 0, so that P̂_(α,T) is a probability measure (Bley–Thomas, Theorem 2.2, with d = 3, θ = 1 and the nonincreasing coupling f(r) = 2αe^(−r); Sellke, §1, after (1.2)). Route: Bley–Thomas's bound on the moment generating function of the double integral, through the Clark–Ocone representation and a martingale estimate (Bley–Thomas, §§4.1–4.2). API, proved here:",
+     "statement": "Let W_T be three-dimensional Wiener measure on C₀([0, T]; ℝ³) (StochasticCalculus §1.2). For α ≥ 0 and T > 0 the partition function is Z_(α,T) = ∫exp(αI_T)dW_T ∈ [1, ∞], and the Fröhlich polaron path measure is the tilt dP̂_(α,T) = Z_(α,T)⁻¹ exp(αI_T) dW_T, Mathlib's MeasureTheory.Measure.tilted of W_T by the real function α·(I_T).toReal, which equals αI_T W_T-almost surely because E_(W_T)I_T ≤ 2√2T < ∞ (3.1, Checks); tilted is the zero measure when exp(α·(I_T).toReal) is not integrable, and it is the displayed measure once Z_(α,T) < ∞ (Sellke, §1, (1.2)). The tilt by exp(α∫∫_(s<t)e^(−(t−s))|B_t − B_s|⁻¹dsdt) is P̂_(α/2,T), by 3.1. Prove the exponential integrability of the retarded Coulomb interaction: Z_(α,T) < ∞ for every α ≥ 0 and T > 0, so that P̂_(α,T) is a probability measure (Bley–Thomas, Theorem 2.2, with d = 3, θ = 1 and the nonincreasing coupling f(r) = 2αe^(−r); Sellke, §1, after (1.2)). Route: Bley–Thomas's bound on the moment generating function of the double integral (Bley–Thomas, §§4.1–4.2). The Clark–Ocone formula for the three-dimensional Brownian motion, WienerChaosAndMalliavinCalculus §7.4, the section this roadmap adds at the end of WienerChaosAndMalliavinCalculus Layer 7, writes A = αI_T as E A + ∫₀ᵀρ_t·dB_t with ρ_t = E[D_tA | 𝓕_t]; Hölder's inequality and the bound E exp(∫pρ·dB − (p²/2)∫|ρ_t|²dt) ≤ 1 for the nonnegative exponential supermartingale (StochasticCalculus §5.4) give, for p > 1, E e^A ≤ e^(E A)(E exp((p²/(2(p − 1)))∫₀ᵀ|ρ_t|²dt))^(1 − 1/p) (Bley–Thomas, Lemma 4.1); and the heat-kernel convolution estimate of Bley–Thomas, Lemma 4.2, bounds ∫₀ᵀ|ρ_t|²dt so that the last expectation is finite. API, proved here:",
      "hypotheses": [
       "alpha >= 0",
       "T > 0"
      ],
      "locator": {
       "source": "Sellke24",
-      "where": "§1, (1.2); finiteness: BleyThomas17 Theorem 2.2"
+      "where": "§1, (1.2); finiteness: BleyThomas17 Theorem 2.2, Lemmas 4.1–4.2"
      },
      "prerequisites": [
       "target:3.1",
       "roadmap:StochasticCalculus §1.2",
       "roadmap:StochasticCalculus §1.4",
+      "roadmap:StochasticCalculus §5.4",
+      "roadmap:WienerChaosAndMalliavinCalculus §7.3",
+      "gap:clark-ocone-brownian-rd",
       "mathlib:MeasureTheory.Measure.tilted"
      ],
      "api": [
@@ -495,7 +503,7 @@
      "id": "3.3",
      "kind": "definition",
      "name": "TauCeti.MathematicalQuantumTheory.effectiveDiffusion",
-     "statement": "Let d ≥ 1 and (Q_T)_(T>0) a family of probability measures, Q_T on C([0, T]; ℝ^d), with E_(Q_T)|B_T|² < ∞. Its effective diffusion coefficient is σ² = lim_(T→∞) (dT)⁻¹ E_(Q_T)|B_T|², when the limit exists (Sellke, §1, (1.3)). It belongs to the family, not to one process: the measure changes with T. For families of paths started at 0 it is lim (dT)⁻¹E_(Q_T)|B_T − B₀|².",
+     "statement": "Let d ≥ 1 and (Q_T)_(T>0) a family of probability measures, Q_T on C([0, T]; ℝ^d), with E_(Q_T)|B_T|² < ∞. Its effective diffusion coefficient is σ² = lim_(T→∞) (dT)⁻¹ E_(Q_T)|B_T|², when the limit exists (Sellke, §1, (1.3)). It belongs to the family, not to one process: the measure changes with T. For families of paths started at 0 it is lim (dT)⁻¹E_(Q_T)|B_T − B₀|². The Checks use 3.2 (the polaron family at α = 0), StochasticCalculus §1.2 (Wiener measure) and StochasticCalculus §1.4 (scaling and the Brownian bridge); the definition uses none of them.",
      "hypotheses": [
       "d >= 1",
       "Q_T probability measures on C([0,T]; R^d) with finite second moment of B_T",
@@ -506,9 +514,7 @@
       "where": "§1, (1.3)"
      },
      "prerequisites": [
-      "target:3.2",
-      "roadmap:StochasticCalculus §1.4",
-      "tauceti:TauCeti.brownianBridge"
+      "mathlib:MeasureTheory.integral"
      ],
      "api": [],
      "tests": [
@@ -525,7 +531,7 @@
       {
        "name": "TauCeti.MathematicalQuantumTheory.effectiveDiffusion.check3",
        "kind": "non-example",
-       "statement": "If Q_T is the Brownian bridge from 0 to 0 on [0, T] (StochasticCalculus §1.4; TauCeti.brownianBridge), then B_T = 0 and σ² = 0, although each Q_T is locally as rough as Brownian motion: the notion depends on the family, not on local path properties."
+       "statement": "If Q_T is the Brownian bridge from 0 to 0 on [0, T] (StochasticCalculus §1.4; in each coordinate, Tau Ceti's real-valued TauCeti.brownianBridge), then B_T = 0 and σ² = 0, although each Q_T is locally as rough as Brownian motion: the notion depends on the family, not on local path properties."
       }
      ]
     },
@@ -776,16 +782,17 @@
      "id": "4.5",
      "kind": "definition",
      "name": "TauCeti.MathematicalQuantumTheory.minimalIndex",
-     "statement": "Let N ⊆ M be a unital inclusion of factors of any type on a Hilbert space. For a faithful normal conditional expectation E : M → N the index is Ind(E) = E⁻¹(1) ∈ [1, ∞], with E⁻¹ the inverse operator-valued weight of Subfactors §2.5, whose construction does not use a trace or the II₁ hypothesis of that roadmap's Conventions. The minimal index is [M : N]_min = inf_E Ind(E) ∈ [1, ∞], over the faithful normal conditional expectations E : M → N, with [M : N]_min = ∞ when there is none (Kawahigashi–Longo–Müger, §2; Subfactors §2.5 for II₁ factors). The filed rule that a notion stated more narrowly elsewhere is stated here in general is the reason for this section: Subfactors §2.5 defines the minimal index for inclusions of II₁ factors, and the μ-index and the statistical dimension are minimal indices of inclusions of type III factors. API, proved here:",
+     "statement": "Let N ⊆ M be a unital inclusion of factors of any type on a Hilbert space. For a faithful normal conditional expectation E : M → N the index is Ind(E) = E⁻¹(1) ∈ [1, ∞], with E⁻¹ the inverse operator-valued weight of Subfactors §2.5, whose construction does not use a trace or the II₁ hypothesis of that roadmap's Conventions. The minimal index is [M : N]_min = inf_E Ind(E) ∈ [1, ∞], over the faithful normal conditional expectations E : M → N, with [M : N]_min = ∞ when there is none (Kawahigashi, §2.4, for factors of type III; Subfactors §2.5 for II₁ factors). The name is also that of Kawahigashi–Longo–Müger, §2, who define the index of an expectation through the best Pimsner–Popa constant instead; on ℂ ⊂ M_n(ℂ) with the normalised trace that constant is 1/n, tested on a rank-one projection, so their index is n where Kosaki's is n² (first Check below). The filed rule that a notion stated more narrowly elsewhere is stated here in general is the reason for this section: Subfactors §2.5 defines the minimal index for inclusions of II₁ factors, and the μ-index and the statistical dimension are minimal indices of inclusions of type III factors. API, proved here:",
      "hypotheses": [
       "N in M a unital inclusion of factors of any type"
      ],
      "locator": {
-      "source": "KLM01",
-      "where": "§2, the definition of [M : N]_min"
+      "source": "Kawahigashi15",
+      "where": "§2.4, the index of a subfactor of type III after Kosaki"
      },
      "prerequisites": [
       "roadmap:Subfactors §2.5",
+      "gap:tensor-operator-valued-weights",
       "roadmap:VonNeumannAlgebras §11.2",
       "roadmap:VonNeumannAlgebras §11.4"
      ],
@@ -803,7 +810,7 @@
       {
        "name": "TauCeti.MathematicalQuantumTheory.minimalIndex.api3",
        "role": "API",
-       "statement": "Tensor products of expectations. For faithful normal conditional expectations E_i : M_i → N_i between factors, E₁ ⊗ E₂ is a faithful normal conditional expectation of M₁ ⊗̄ M₂ onto N₁ ⊗̄ N₂ with (E₁ ⊗ E₂)⁻¹ = E₁⁻¹ ⊗ E₂⁻¹, so Ind(E₁ ⊗ E₂) = Ind(E₁)Ind(E₂). Route: the tensor product of the inverse weights satisfies the spatial-derivative identity that characterises the inverse weight in Subfactors §2.5 for product weights, by the tensor laws of weights and spatial derivatives (VonNeumannAlgebras §§11.2 and 11.4), and the inverse weight is unique."
+       "statement": "Tensor products of expectations. For faithful normal conditional expectations E_i : M_i → N_i between factors, E₁ ⊗ E₂ is a faithful normal conditional expectation of M₁ ⊗̄ M₂ onto N₁ ⊗̄ N₂ and (E₁ ⊗ E₂)⁻¹ = E₁⁻¹ ⊗ E₂⁻¹ for the tensor product of operator-valued weights, both by Subfactors §2.7, the section this roadmap adds at the end of Subfactors Layer 2; so Ind(E₁ ⊗ E₂) = E₁⁻¹(1) ⊗ E₂⁻¹(1) = Ind(E₁)Ind(E₂), a product of scalars because the M_i and N_i are factors."
       },
       {
        "name": "TauCeti.MathematicalQuantumTheory.minimalIndex.api4",
@@ -965,7 +972,7 @@
      "id": "4.9",
      "kind": "definition",
      "name": "TauCeti.MathematicalQuantumTheory.muIndex",
-     "statement": "For a Möbius covariant net A, E = I₁ ∪ I₃ with I₁, I₃ ∈ 𝓘 of disjoint closures, and E′ the interior of S¹ ∖ E, put A(E) = A(I₁) ∨ A(I₃). The μ-index of A at E is the minimal index μ_A(E) = [A(E′)′ : A(E)]_min ∈ [1, ∞] of 4.5, defined for each E; when it does not depend on E it is the μ-index μ_A (Kawahigashi–Longo–Müger, §2, Proposition 5, and §3, after Definition 8; Carpi–Kawahigashi–Longo–Weiner, §3.3, (44)). Recorded, not assumed: for split, strongly additive nets the index does not depend on E and the inclusion A(E) ⊆ A(E′)′ is irreducible (Kawahigashi–Longo–Müger, Proposition 5 (a) and (b)); for split conformal nets it does not depend on E (Carpi–Kawahigashi–Longo–Weiner, §3.3).",
+     "statement": "For a Möbius covariant net A, E = I₁ ∪ I₃ with I₁, I₃ ∈ 𝓘 of disjoint closures, and E′ the interior of S¹ ∖ E, put A(E) = A(I₁) ∨ A(I₃). The μ-index of A at E is the minimal index μ_A(E) = [A(E′)′ : A(E)]_min ∈ [1, ∞] of 4.5, defined at each E for which A(E) and A(E′) are factors (then so is A(E′)′, and the minimal index of 4.5, an index of inclusions of factors, applies); when it is defined at every E and does not depend on E it is the μ-index μ_A (Kawahigashi–Longo–Müger, §2, Proposition 5, and §3, after Definition 8; Carpi–Kawahigashi–Longo–Weiner, §3.3, (44)). Recorded, not assumed: for split, strongly additive nets the index does not depend on E and the inclusion A(E) ⊆ A(E′)′ is irreducible (Kawahigashi–Longo–Müger, Proposition 5 (a) and (b)); for split conformal nets it does not depend on E (Carpi–Kawahigashi–Longo–Weiner, §3.3).",
      "hypotheses": [
       "E = I_1 union I_3 with disjoint closures"
      ],
@@ -982,7 +989,7 @@
       {
        "name": "TauCeti.MathematicalQuantumTheory.muIndex.check1",
        "kind": "computation",
-       "statement": "Locality gives A(E) ⊆ A(E′)′, so the inclusion whose index is taken exists; for split nets of factors both sides are factors (Kawahigashi–Longo–Müger, §2), so 4.5 applies."
+       "statement": "Locality gives A(E) ⊆ A(E′)′, so the inclusion whose index is taken exists; for split nets of factors both sides are factors (Kawahigashi–Longo–Müger, §2), so 4.5 applies. So do both sides of an irreducible inclusion: the centres of A(E) and of A(E′)′ lie in A(E)′ ∩ A(E′)′."
       },
       {
        "name": "TauCeti.MathematicalQuantumTheory.muIndex.check2",
@@ -1025,7 +1032,7 @@
       {
        "name": "TauCeti.MathematicalQuantumTheory.IsCompletelyRational.check2",
        "kind": "computation",
-       "statement": "If A and B are completely rational, so is A ⊗ B, and μ_(A⊗B) = μ_A·μ_B. It is split and strongly additive (4.7 and 4.8, Checks); its two-interval inclusion is A(E) ⊗̄ B(E) ⊆ A(E′)′ ⊗̄ B(E′)′ (4.3); the three inclusions are irreducible (Kawahigashi–Longo–Müger, Proposition 5 (b)), so each has exactly one conditional expectation, the one for A ⊗ B is the tensor product of the two others, and its index is μ_A·μ_B (4.5)."
+       "statement": "By two recorded results, that A ⊗ B is a conformal net (4.3) and that the two-interval inclusions of a split, strongly additive net are irreducible (4.9, Kawahigashi–Longo–Müger, Proposition 5 (b)): if A and B are completely rational, so is A ⊗ B, and μ_(A⊗B) = μ_A·μ_B. It is split and strongly additive (4.7 and 4.8, Checks). At each E its two-interval inclusion is A(E) ⊗̄ B(E) ⊆ A(E′)′ ⊗̄ B(E′)′ (4.3), and this inclusion is irreducible: an inclusion A(E) ⊆ A(E′)′ is irreducible exactly when A(E) ∨ A(E′) = B(H_A), and (A ⊗ B)(E) ∨ (A ⊗ B)(E′) contains (A(E) ∨ A(E′)) ⊗ 1 = B(H_A) ⊗ 1 and 1 ⊗ B(H_B). So each of the three inclusions has exactly one conditional expectation, the one for A ⊗ B is the tensor product of the two others, and μ_(A⊗B)(E) = μ_A(E)·μ_B(E) = μ_A·μ_B for every E (4.5); in particular the index of A ⊗ B does not depend on E, with no appeal to Proposition 5 (a) for A ⊗ B. Without the two recorded results, 4.3, 4.5, 4.7 and 4.8 give that the split property and strong additivity pass to A ⊗ B and that μ_(A⊗B)(E) ≤ μ_A(E)·μ_B(E) at each E."
       }
      ]
     }
@@ -1356,7 +1363,7 @@
      "id": "7.1",
      "kind": "definition",
      "name": "TauCeti.MathematicalQuantumTheory.GrassmannAlgebra.body",
-     "statement": "For K = ℝ or ℂ and a finite-dimensional K-vector space V with ordered basis ξ₁, …, ξ_N, the Grassmann algebra is Λ = Λ_K(ξ₁, …, ξ_N), Mathlib's ExteriorAlgebra K V. Its ℤ/2-grading into even and odd parts is induced by ExteriorAlgebra.gradedAlgebra. The body a₀ ∈ K of a ∈ Λ is its degree-0 component, and its soul is n = a − a₀, the sum of the components of positive degree (Bauerschmidt–Brydges–Slade, §11.3.2; Bauerschmidt–Crawford–Helmuth–Swan, §2.1). API, proved here:",
+     "statement": "For K = ℝ or ℂ and a finite-dimensional K-vector space V with ordered basis ξ₁, …, ξ_N, the Grassmann algebra is Λ = Λ_K(ξ₁, …, ξ_N), Mathlib's ExteriorAlgebra K V. Its ℤ/2-grading into even and odd parts is induced by ExteriorAlgebra.gradedAlgebra. The body a₀ ∈ K of a ∈ Λ is its degree-0 component, and its soul is n = a − a₀, the sum of the components of positive degree. The decomposition is that of Bauerschmidt–Brydges–Slade, §11.3.2, and Bauerschmidt–Crawford–Helmuth–Swan, §2.1, which speak of the degree-zero part; the words body and soul are this roadmap's names for the two parts. API, proved here:",
      "hypotheses": [
       "K = R or C",
       "V finite-dimensional with an ordered basis"
@@ -1570,9 +1577,18 @@
    "roadmap": "StochasticCalculus",
    "sections": [
     "§1.2",
-    "§1.4"
+    "§1.4",
+    "§5.4"
    ],
-   "what": "Wiener measure on C_0([0,T]; V), orthogonal invariance, Brownian bridges"
+   "what": "Wiener measure on C_0([0,T]; V), orthogonal invariance, Brownian bridges; stochastic exponentials (supermartingale bound, Novikov)"
+  },
+  {
+   "roadmap": "WienerChaosAndMalliavinCalculus",
+   "sections": [
+    "§7.3",
+    "§7.4 (added)"
+   ],
+   "what": "the Clark-Ocone formula for a real Brownian motion; the added Clark-Ocone formula for a Brownian motion in R^d"
   },
   {
    "roadmap": "VonNeumannAlgebras",
@@ -1593,9 +1609,10 @@
    "sections": [
     "Layer 1",
     "§2.4",
-    "§2.5"
+    "§2.5",
+    "§2.7 (added)"
    ],
-   "what": "Connes fusion, statistical dimension of bifinite bimodules, inverse operator-valued weight and index of an expectation"
+   "what": "Connes fusion, statistical dimension of bifinite bimodules, inverse operator-valued weight and index of an expectation; the added tensor products of operator-valued weights, spatial derivatives and inverse weights"
   },
   {
    "roadmap": "CategoricalOperatorAlgebras",
@@ -1687,6 +1704,13 @@
     "§0.3"
    ],
    "what": "the free supercommutative algebra over Q"
+  },
+  {
+   "roadmap": "NoncompactQuantumSymmetry",
+   "sections": [
+    "§P.5"
+   ],
+   "what": "the unitary Fourier transform F_1 at hbar = 1, for the Conventions"
   }
  ],
  "consumers": [],
@@ -1709,10 +1733,32 @@
    "neededBy": [
     "2.3"
    ],
-   "detail": "For strongly commuting self-adjoint P_1..P_d and a self-adjoint H bounded below commuting strongly with each P_j: the energy-momentum relation E(p) = inf{E : (p, E) in sigma(P, H)} on the joint spectrum; for a function E : R^d -> R, the effective mass M_eff = lim_{p->0} |p|^2/(2(E(p) - E(0))) in [0, infinity] when E(p) > E(0) near 0 and the limit exists; M_eff = 1/E_r''(0) for rotation-invariant twice-differentiable E with E_r''(0) > 0. Filed text: QuantumFoundations 'planned momentum and dispersion units'.",
+   "detail": "For strongly commuting self-adjoint P_1..P_d and a self-adjoint H bounded below commuting strongly with each P_j: the joint spectrum sigma(P, H) as the support of the joint projection-valued measure of (P_1, ..., P_d, H) of UnboundedOperators 2.5, and the energy-momentum relation E(p) = inf{E : (p, E) in sigma(P, H)} in [inf sigma(H), infinity], equal to infinity when no point of sigma(P, H) lies above p; for a real-valued function E on a neighbourhood of 0 in R^d, the effective mass M_eff = lim_{p->0} |p|^2/(2(E(p) - E(0))) in [0, infinity] when E(p) > E(0) near 0 and the limit exists; M_eff = 1/E_r''(0) for rotation-invariant twice-differentiable E with E_r''(0) > 0. Filed text: QuantumFoundations 'planned momentum and dispersion units'.",
    "needs": "QuantumFoundations has no energy-momentum relation of a translation-invariant Hamiltonian and no effective mass.",
    "supplier": "QuantumFoundations",
    "section": "Layer 8: free particles and Euclidean-invariant Hamiltonians"
+  },
+  {
+   "slug": "clark-ocone-brownian-rd",
+   "title": "The Clark-Ocone formula for a Brownian motion in R^d",
+   "neededBy": [
+    "3.2"
+   ],
+   "detail": "For d >= 1, a Brownian motion B = (B^1, ..., B^d) in R^d on [0, T] started at 0 with its natural filtration, and the isonormal process on H = L^2([0, T]; R^d) given by the Wiener integrals of the coordinates: every F in D^{1,2} measurable for the Brownian sigma-algebra satisfies F = E F + sum_j int_0^T E[D_t^(j) F | F_t] dB_t^j (Bley-Thomas, Appendix A.1, (A.7)); at d = 1 it is WienerChaosAndMalliavinCalculus 7.3. Route: that of 7.3 with the martingale representation of square-integrable Brownian functionals (StochasticCalculus 6.1) and 7.2 for each coordinate. Check: F = |B_T|^2 gives Ito's formula |B_T|^2 = dT + 2 sum_j int_0^T B_t^j dB_t^j.",
+   "needs": "WienerChaosAndMalliavinCalculus states the Clark-Ocone formula (7.3) for a real Brownian motion only; the polaron route needs it for the three-dimensional Brownian motion.",
+   "supplier": "WienerChaosAndMalliavinCalculus",
+   "section": "Layer 7: the Brownian realization (prose)"
+  },
+  {
+   "slug": "tensor-operator-valued-weights",
+   "title": "Tensor products of operator-valued weights, spatial derivatives and inverse weights",
+   "neededBy": [
+    "4.5"
+   ],
+   "detail": "For unital inclusions N_i in M_i of von Neumann algebras (no factor or trace hypothesis) and normal faithful semifinite operator-valued weights T_i : (M_i)_+ -> extended positive part of N_i: the unique n.f.s. operator-valued weight T_1 (x) T_2 with (psi_1 (x) psi_2) o (T_1 (x) T_2) = (psi_1 o T_1) (x) (psi_2 o T_2) for all n.f.s. weights psi_i on N_i, equal to E_1 (x) E_2 on conditional expectations (route: Haagerup's theorem of Subfactors 2.5 and the tensor law of modular groups of VonNeumannAlgebras 11.2); the tensor law d(phi_1 (x) phi_2)/d(psi_1' (x) psi_2') = dphi_1/dpsi_1' (x) dphi_2/dpsi_2' of spatial derivatives (VonNeumannAlgebras 11.3, 11.4); and (E_1 (x) E_2)^{-1} = E_1^{-1} (x) E_2^{-1} for faithful normal conditional expectations. Check: Tr(h_1.) (x) Tr(h_2.) on M_m (x) M_n has inverse weight Tr(h_1^{-1}.) (x) Tr(h_2^{-1}.), value (25/4)*4 = 25 at h_1 = diag(1/5, 4/5), h_2 = diag(1/2, 1/2).",
+   "needs": "Subfactors 2.5 states Haagerup's theorem and the inverse operator-valued weight, and VonNeumannAlgebras 11.2 and 11.4 the tensor product of weights and spatial derivatives; neither states the tensor product of operator-valued weights, the tensor law of spatial derivatives or that of inverse weights. It goes to Subfactors, after Haagerup's theorem, because VonNeumannAlgebras precedes Subfactors.",
+   "supplier": "Subfactors",
+   "section": "Layer 2: Expectations, bases and the Jones tower"
   }
  ]
 }

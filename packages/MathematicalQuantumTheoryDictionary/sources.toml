@@ -159,7 +159,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§4.5 (minimal index)", "§4.7 (split property)", "§4.8 (strong additivity)", "§4.9 (μ-index)", "§4.10 (complete rationality; Theorem 33 and Corollary 37 recorded)"]
+cited_for = ["§4.5 (the name of the minimal index; their Pimsner–Popa definition compared)", "§4.7 (split property)", "§4.8 (strong additivity)", "§4.9 (μ-index)", "§4.10 (complete rationality; Theorem 33 and Corollary 37 recorded)"]
 
 [[source]]
 id = "LiebSolovej16"
@@ -197,7 +197,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§7.1 (body and soul)", "§7.2 (functions of even elements)", "§7.3 (Berezin integral)"]
+cited_for = ["§7.1 (the degree-zero part of a form)", "§7.2 (functions of even elements)", "§7.3 (Berezin integral)"]
 
 [[source]]
 id = "DybalskiSpohn20"
@@ -227,7 +227,7 @@ venue = "J. Phys. A 48 (2015), 303001"
 doi = "10.1088/1751-8113/48/30/303001"
 arxiv = "1503.05675v6"
 locator_scheme = "section"
-locator = "§2.7 (dimension of an endomorphism); §3.1 (local conformal nets); §3.2 (DHR endomorphisms, dimension, Theorem 3.11); §3.4 (complete rationality)"
+locator = "§2.4 (Kosaki's index for subfactors of type III); §2.7 (dimension of an endomorphism); §3.1 (local conformal nets); §3.2 (DHR endomorphisms, dimension, Theorem 3.11); §3.4 (complete rationality)"
 url = "https://arxiv.org/abs/1503.05675v6"
 fetched_from = "https://arxiv.org/pdf/1503.05675v6"
 fetched_at = "2026-12-22T09:43:53Z"
@@ -236,7 +236,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v6"
-cited_for = ["§4.2 (conformal nets)", "§4.4 (representations)", "§4.6 (localised endomorphisms, statistical dimension, braiding)", "§4.10 (complete rationality)"]
+cited_for = ["§4.2 (conformal nets)", "§4.4 (representations)", "§4.5 (the minimal index of inclusions of type III factors)", "§4.6 (localised endomorphisms, statistical dimension, braiding)", "§4.10 (complete rationality)"]
 
 [[source]]
 id = "BrooksSeiringer22a"
@@ -247,7 +247,7 @@ venue = "Commun. Math. Phys. 404, 287-337 (2023)"
 doi = "10.1007/s00220-023-04841-3"
 arxiv = "2207.03156v2"
 locator_scheme = "equation"
-locator = "§1, (1.1)–(1.2) and the paragraph on minimisers after the proof strategy of Theorem 1.1"
+locator = "§1, (1.1)–(1.2) and the opening of the paragraph headed 'Proof strategy of Theorem 1.1'"
 url = "https://arxiv.org/abs/2207.03156v2"
 fetched_from = "https://arxiv.org/pdf/2207.03156v2"
 fetched_at = "2026-12-22T09:45:18Z"
@@ -266,7 +266,7 @@ year = 2016
 venue = "Commun. Math. Phys. 350 (2017), 79–103"
 arxiv = "1512.00356v2"
 locator_scheme = "theorem"
-locator = "Theorem 2.2; §3.3; §§4.1–4.2"
+locator = "Theorem 2.2; §3.3; §§4.1–4.2, Lemmas 4.1 and 4.2; Appendix A.1, (A.1) and (A.7)"
 url = "https://arxiv.org/abs/1512.00356v2"
 fetched_from = "https://arxiv.org/pdf/1512.00356v2"
 fetched_at = "2026-12-22T09:45:31Z"
@@ -275,7 +275,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§3.2 (finiteness of the partition function)"]
+cited_for = ["§3.2 (finiteness of the partition function; Lemmas 4.1 and 4.2 in its route)", "WienerChaosAndMalliavinCalculus §7.4 (added: the Clark–Ocone formula for a Brownian motion in ℝ^d)"]
 
 [[source]]
 id = "BCHS21"
