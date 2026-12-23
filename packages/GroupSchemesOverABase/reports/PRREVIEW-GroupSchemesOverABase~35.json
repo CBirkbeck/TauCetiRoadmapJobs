@@ -1,0 +1,41 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroupSchemesOverABase~35",
+  "head": "2c3f8821f88f1b54adbc016c7ac3a9befdc8ca25",
+  "pr": 7673,
+  "folder": "GroupSchemesOverABase",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 46 changed lines since 825b153: the two repairs of 4.10 (route names the open flat and unramified loci and the regular stalk; divisibility clause stated as exists_comp_zsmul_id_eq) checked against the three library declarations at the pins; new theorem recomputed on six instances, elaborated (28 sorry warnings, no error), one-tactic probe closes nothing; title and description checked against this folder at the head; dependency check and section check run, 0 problems; all automatic checks passed; seeded sample checked where it falls in the change (4.10).",
+  "text": "76f2ab8b70e50b6d",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2c3f8821f88f1b54adbc016c7ac3a9befdc8ca25",
+   "head": "2c3f8821f88f1b54adbc016c7ac3a9befdc8ca25",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: A separate pull request revising GroupSchemesOverABase has to rewrite the misread citations in the *Needs:* lines of §6.1 and §6.2 (and, for form, the Layer 6 Dependencies and §7.4's *Needs:* lin",
+    "where": "a separate pull request revising GroupSchemesOverABase's Needs lines, with a fingerprint-change record",
+    "raised": "PRREVIEW-GroupSchemesOverABase~35"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: A separate pull request revising GroupSchemesOverABase has to make two changes: - extend the guide to the layers (README line 54) so that it mentions 4.10; - extend the module docstring's list of",
+    "where": "a separate pull request revising GroupSchemesOverABase's overview and module docstring, with a fingerprint-change record",
+    "raised": "PRREVIEW-GroupSchemesOverABase~35"
+   }
+  ]
+ }
+}
