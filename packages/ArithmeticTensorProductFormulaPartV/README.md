@@ -51,7 +51,7 @@ This layer fixes classes of pseudometrics and their members on sets of any size,
 - (insertion) for d ∈ 𝒞(I), a, b ∈ I and t ∈ [0, 1], some d′ ∈ 𝒞(I ⊔ {∗}) restricts to d on I and puts ∗ at fraction t between a and b;
 - every member is a pseudometric with the two laws of ArithmeticTensorPricesPartII §6.1, Busemann convexity and the crossing inequality.
 
-A point z is *at fraction t* between a and b for d if d(a, z) = t·d(a, b) and d(z, b) = (1 − t)·d(a, b). For a nonempty set S of any size, a *member of 𝒞 on S* is a function d on S × S whose pull-back along every map of a nonempty finite set into S lies in 𝒞, and 𝒞(S) is the set of these. A metric space X *lies in* 𝒞 if its distance is a member on X; for X = ℝ² this is "the plane lies in 𝒞" of ArithmeticTensorPricesPartII §6.2. 𝒞 *excludes the k-cube* if the distance of Q_k is not a member.
+A point z is *at fraction t ∈ [0, 1]* between a and b for d if d(a, z) = t·d(a, b) and d(z, b) = (1 − t)·d(a, b). For a nonempty set S of any size, a *member of 𝒞 on S* is a function d on S × S whose pull-back along every map of a nonempty finite set into S lies in 𝒞, and 𝒞(S) is the set of these. A metric space X *lies in* 𝒞 if its distance is a member on X; for X = ℝ² this is "the plane lies in 𝒞" of ArithmeticTensorPricesPartII §6.2. 𝒞 *excludes the k-cube* if the distance of Q_k is not a member.
 
 - For finite S, the members on S are exactly the elements of 𝒞(S): pull back along the identity in one direction, and use stability under pull-backs in the other.
 - Members on S pull back to members along every map T → S of nonempty sets, since pull-backs compose, and positive multiples of members are members.
@@ -162,13 +162,13 @@ Route.
 - (x) Closedness and insertion are as in (ix), with (1 − t)·x + t·y for insertion. Each member is the wire pseudometric of the pull-back of the flat (PlanarPricesInPositiveCharacteristic §1.2), so the class lies in 𝒞_K and has the laws (ArithmeticTensorPricesPartII §8.4(a)).
 - (x), exclusion: the corners embed Q_k isometrically in ℝ^k ⊆ ℝ^j when k ≤ j. Conversely, under an isometric embedding of Q_k into a Euclidean space, the vectors from the image of ∅ to the images of the singletons have Gram matrix the identity (lengths 1, and pairwise distances √2), so the image spans an affine space of dimension k.
 
-For K of characteristic 0 and j ≤ 2 the hypothesis of (x) holds, with the status of ArithmeticTensorPricesPartII §8.4(d): pull the planar flat back along an isometric embedding of ℝ^j into ℝ² (PlanarPricesInPositiveCharacteristic §1.2). No other instance is stated here.
+For every field K and j ≤ 2 the hypothesis of (x) holds: pull a flat over K on ℝ² back along an isometric embedding of ℝ^j into ℝ² (PlanarPricesInPositiveCharacteristic §1.2). That flat is given for K of characteristic 0 by ArithmeticTensorPricesPartII §8.4(d), and for K of characteristic p by PlanarPricesInPositiveCharacteristic §4.3, each with the status of its section. No other instance is stated here.
 
-*Needs:* §§1.1, 1.3; ArithmeticTensorPricesPartII §§6.1, 6.2 and 8.4; PlanarPricesInPositiveCharacteristic §1.2; ArithmeticTensorProductFormulaPartIII §2.1.
+*Needs:* §§1.1, 1.3; ArithmeticTensorPricesPartII §§6.1, 6.2 and 8.4; PlanarPricesInPositiveCharacteristic §1.2; PlanarPricesInPositiveCharacteristic §4.3 (for the paragraph after the route only); ArithmeticTensorProductFormulaPartIII §2.1.
 
 Locators: none in the library, which treats 𝒞_ℚ only.
 
-*Status:* (viii), (ix) T1; (x) T1, and for j ≤ 2 its hypothesis has the status of ArithmeticTensorPricesPartII §8.4(d).
+*Status:* (viii), (ix) T1; (x) T1, and for j ≤ 2 its hypothesis has the status of ArithmeticTensorPricesPartII §8.4(d) in characteristic 0 and that of PlanarPricesInPositiveCharacteristic §4.3 in characteristic p.
 
 **Checks.**
 
@@ -181,7 +181,7 @@ The empty, zero and line classes (1.1, 1.4); ℓ¹ on a square (1.1, 1.2); the p
 
 ### Dependencies
 
-1.1 needs ArithmeticTensorPricesPartII §§6.1 and 6.2. 1.2 needs 1.1, ArithmeticTensorProductFormulaPartII §4.5 and ArithmeticTensorPricesPartII §6.2. 1.3 needs 1.1, 1.2, ArithmeticTensorPricesPartII §8.4, PlanarPricesInPositiveCharacteristic §§1.2 and 4.2, and ArithmeticTensorProductFormulaPartIII §2.1. 1.4 needs 1.1, 1.3, ArithmeticTensorPricesPartII §§6.1, 6.2 and 8.4, PlanarPricesInPositiveCharacteristic §1.2 and ArithmeticTensorProductFormulaPartIII §2.1.
+1.1 needs ArithmeticTensorPricesPartII §§6.1 and 6.2. 1.2 needs 1.1, ArithmeticTensorProductFormulaPartII §4.5 and ArithmeticTensorPricesPartII §6.2. 1.3 needs 1.1, 1.2, ArithmeticTensorPricesPartII §8.4, PlanarPricesInPositiveCharacteristic §§1.2 and 4.2, and ArithmeticTensorProductFormulaPartIII §2.1. 1.4 needs 1.1, 1.3, ArithmeticTensorPricesPartII §§6.1, 6.2 and 8.4, PlanarPricesInPositiveCharacteristic §1.2 and ArithmeticTensorProductFormulaPartIII §2.1, and the paragraph after its route PlanarPricesInPositiveCharacteristic §4.3.
 
 ## Layer 2: a cube forces a flat
 
@@ -321,7 +321,7 @@ Route.
 - *Then* the triangle inequality through g o gives d(f 0, g y) = d(g o, g y) = ‖o − y‖.
 - *The axis.* Take i with |o_i| largest, so ‖o‖ ≤ k·|o_i| (k ≥ 1). Take σ = −1 if o_i ≥ 0 and σ = 1 otherwise. Then ‖o − σ·l·e_i‖ ≥ |o_i − σ·l| ≥ |o_i| + l, so d(f 0, g 0) + k·l = ‖o‖ + k·l ≤ k·‖o − lamp_l(σ, i)‖.
 
-*Needs:* §§1.2, 2.3, 3.1; 1.4 (for the Checks only).
+*Needs:* §§1.2, 3.1; 1.4 (for the Checks only).
 
 Locators: OAI26lib HeckeWeil/Flats/Euc/Parallel.lean (meet, displacement, lamp, Strip.lit).
 
@@ -339,7 +339,7 @@ Parallel lines in the plane (3.1, 3.2); charts in the line class (3.2).
 
 ### Dependencies
 
-3.1 needs 1.1, 1.2 and CATZeroSpaces §5.3, which this roadmap adds. 3.2 needs 1.2, 2.3 and 3.1, and its Checks 1.4.
+3.1 needs 1.1, 1.2 and CATZeroSpaces §5.3, which this roadmap adds. 3.2 needs 1.2 and 3.1, and its Checks 1.4.
 
 ## Layer 4: translation energies and the gain
 
@@ -707,7 +707,7 @@ Route.
 - The width bound: translate to the centre, since w is invariant (ArithmeticTensorProductFormula §1.3). Then max_(x∈s)⟨g, x⟩ ≤ R·Σ_i |g_i|, and √(2π)·∫ |g_i| dγ = 2.
 - The wire: the expansion of the all-ones tensor is the sum of the |Y| unit entries on the classes at {p, q}, a block family there. Each costs 0, being the image of 1 on a one-element layout under a local matrix of operator norm 1, and back. Law (5) of ArithmeticTensorProductFormula §2.3 gives soft at the width w({p, q}) + c_C = ‖p − q‖ + c_C of |Y| zeros. When p = q this is the all-ones vector at one point, of price c_C·ln|Y|.
 
-*Needs:* ArithmeticTensorProductFormula §§1.3, 2.1, 2.3, 3.1 and 3.2.
+*Needs:* ArithmeticTensorProductFormula §§1.3, 2.1, 2.2, 2.3, 3.1 and 3.2.
 
 Locators: OAI26lib HeckeWeil/Flats/Barrier/Bit.lean (bit, wire, wire_le, pi_one, width_ball), HeckeWeil/T/Width/Basic.lean (ball).
 
@@ -754,7 +754,7 @@ Route. Induction on the certificate.
   - Let s = {p} ∪ (support of V). The Fold of ArithmeticTensorProductFormulaPartIII §3.3(ii), at the width w(s) + (|s| + 1)·c_C with c_C = 0, bounds the sum by a·ln 2 + w(s)·⌈log₂ N⌉·ln 2.
   - w(s) ≤ 2k·r ≤ 8k·r by (c), and the sum is a trace through the layout itself.
 
-*Needs:* §§8.1, 8.2, 8.4; ArithmeticTensorProductFormula §§1.3, 2.3, 3.1 and 3.2; ArithmeticTensorProductFormulaPartIII §3.3; ArithmeticTensorProductFormulaPartIV §§5.1 and 5.2.
+*Needs:* §§8.1, 8.2, 8.4; ArithmeticTensorProductFormula §§1.3, 2.2, 2.3, 3.1 and 3.2; ArithmeticTensorProductFormulaPartIII §3.3; ArithmeticTensorProductFormulaPartIV §§5.1 and 5.2.
 
 Locators: OAI26lib HeckeWeil/Flats/Paid.lean (Paid, the eight rules), HeckeWeil/Flats/Barrier/Sound.lean (Trace.mix, Trace.erase, Trace.sound, Trace.bound), HeckeWeil/T/Core/Direct.lean (pad, the Fold width).
 
@@ -787,7 +787,7 @@ Balls and wires (8.1); pure functions (8.2); the wire certificate (8.3, 8.4).
 
 ### Dependencies
 
-8.1 needs ArithmeticTensorProductFormula §§1.3, 2.1, 2.3, 3.1 and 3.2. 8.2 needs ArithmeticTensorProductFormula §§2.1, 2.2, 2.3, 3.1 and 3.2. 8.3 needs 8.1, 8.2 and 8.4, ArithmeticTensorProductFormula §§1.3, 2.3, 3.1 and 3.2, ArithmeticTensorProductFormulaPartIII §3.3, and ArithmeticTensorProductFormulaPartIV §§5.1 and 5.2. 8.4 needs ArithmeticTensorProductFormulaPartIV §5.1 and ArithmeticTensorProductFormula §3.1. Its third Check uses 8.1.
+8.1 needs ArithmeticTensorProductFormula §§1.3, 2.1, 2.2, 2.3, 3.1 and 3.2. 8.2 needs ArithmeticTensorProductFormula §§2.1, 2.2, 2.3, 3.1 and 3.2. 8.3 needs 8.1, 8.2 and 8.4, ArithmeticTensorProductFormula §§1.3, 2.2, 2.3, 3.1 and 3.2, ArithmeticTensorProductFormulaPartIII §3.3, and ArithmeticTensorProductFormulaPartIV §§5.1 and 5.2. 8.4 needs ArithmeticTensorProductFormulaPartIV §5.1 and ArithmeticTensorProductFormula §3.1. Its third Check uses 8.1.
 
 ## Layer 9: the two-place obstruction
 
@@ -837,7 +837,7 @@ Route.
 - (v), the bound: suppose H(T) > b·ln 2, so T ≠ 0. In the product inequality of D (ArithmeticTensorProductFormulaPartIII §1.3(d), clause 6), the term at the infinite place is negative, since the mean of P(ι∘T) is at most b·ln 2, and the terms at the finite places are at most 0 by (iv). So the sum is negative, a contradiction.
 - (vi) The same route. Over K the weights n_v are positive, and the infinite places all have negative terms.
 
-*Needs:* ArithmeticTensorProductFormulaPartIII §§1.1, 1.2 and 1.3; Mathlib `MeasureTheory.Measure.support`, `MeasureTheory.Measure.support_mem_ae_of_regular`, `MeasureTheory.Measure.Regular`, `HasSum`.
+*Needs:* ArithmeticTensorProductFormula §§2.2 and 2.3; ArithmeticTensorProductFormulaPartIII §§1.1, 1.2 and 1.3; Mathlib `MeasureTheory.Measure.support`, `MeasureTheory.Measure.support_mem_ae_of_regular`, `MeasureTheory.Measure.Regular`, `HasSum`.
 
 Locators: OAI26lib HeckeWeil/Flats/Barrier/Adeled.lean (cost, mass, mass_fin, mass_inf, integral_fin, exists_good, integral_inf), HeckeWeil/T/Cloud/Support.lean (support_ae).
 
@@ -912,7 +912,7 @@ The return rail and its certificate (9.1, 9.3); the entries (3, 4) at the place 
 
 ### Dependencies
 
-9.1 needs 8.1, 9.4, ArithmeticTensorProductFormula §§2.1, 2.2, 2.3 and 4.1, ArithmeticTensorProductFormulaPartIII §3.3, and ArithmeticTensorProductFormulaPartIV §7.2. Its first Check uses 8.3 and 8.4. 9.2 needs ArithmeticTensorProductFormulaPartIII §§1.1, 1.2 and 1.3. 9.3 needs 8.3, 9.1, 9.2, 9.4, ArithmeticTensorProductFormulaPartIII §§1.1 and 1.3, and ArithmeticTensorProductFormulaPartIV §§2.1, 5.1 and 7.2. Its last Check uses 8.4. 9.4 needs ArithmeticTensorProductFormula §§2.2 and 3.1, ArithmeticTensorPrices §3.1, and ArithmeticTensorProductFormulaPartIV §§2.1 and 7.2.
+9.1 needs 8.1, 9.4, ArithmeticTensorProductFormula §§2.1, 2.2, 2.3 and 4.1, ArithmeticTensorProductFormulaPartIII §3.3, and ArithmeticTensorProductFormulaPartIV §7.2. Its first Check uses 8.3 and 8.4. 9.2 needs ArithmeticTensorProductFormula §§2.2 and 2.3 and ArithmeticTensorProductFormulaPartIII §§1.1, 1.2 and 1.3. 9.3 needs 8.3, 9.1, 9.2, 9.4, ArithmeticTensorProductFormulaPartIII §§1.1 and 1.3, and ArithmeticTensorProductFormulaPartIV §§2.1, 5.1 and 7.2. Its last Check uses 8.4. 9.4 needs ArithmeticTensorProductFormula §§2.2 and 3.1, ArithmeticTensorPrices §3.1, and ArithmeticTensorProductFormulaPartIV §§2.1 and 7.2.
 
 ## Layer 10: the barrier
 
@@ -1036,7 +1036,7 @@ Owned elsewhere and not restated:
 - ArithmeticTensorProductFormulaPartVIII: frames with their rows, pairs, chains, catalyst, credit and probe, their validity for prices, and the statement of the orientation class (§0.7); 7.2 reads the frames for a member of any class and defines their validity for a class;
 - ArithmeticTensorPrices: P-closeness (§3.1), of which Near_z is the case of rationals;
 - ArithmeticTensorPricesPartII: the wire laws (§6.1), classes and their extension theorem (§6.2), and dual-test prices with their laws, compactness, insertion and the plane (§8.4);
-- PlanarPricesInPositiveCharacteristic: pull-backs and multiples of dual-test prices (§1.2), and the passage from four sites to the plane (§4.2);
+- PlanarPricesInPositiveCharacteristic: pull-backs and multiples of dual-test prices (§1.2), the passage from four sites to the plane (§4.2), and the plane in characteristic p (§4.3);
 - CATZeroSpaces: the CN inequality (§1.1), the quadrilateral inequality (§1.3), Busemann convexity (§2.1), flat rectangles (§5.1) and the flat strip of two lines (§5.2).
 
 Left to the later parts of the family, outside this roadmap: the proof of (F_k) in every dimension (ArithmeticTensorProductFormulaPartIX), the press and its use of meshes (ArithmeticTensorProductFormulaPartVI and ArithmeticTensorProductFormulaPartVII), and the speed theorem and its use of frames (ArithmeticTensorProductFormulaPartVIII).
@@ -1113,6 +1113,7 @@ Comparisons, not dependencies: 4.1(a) at exponent 2 with the cube inequality of 
 
 - §1.2: pull-backs and positive multiples of dual-test prices, with the pulled-back wire pseudometric (1.3, 1.4).
 - §4.2: the class 𝒞_K (step 1 of its route) and the passage from finite sets of sites to the plane (step 3), which 1.3 reads for every set of sites.
+- §4.3: a flat on ℝ² over every field of characteristic p, which with ArithmeticTensorPricesPartII §8.4(d) gives the hypothesis of 1.4(x) for j ≤ 2 over every field (1.4).
 
 ### From TauCetiRoadmap.CATZeroSpaces
 
