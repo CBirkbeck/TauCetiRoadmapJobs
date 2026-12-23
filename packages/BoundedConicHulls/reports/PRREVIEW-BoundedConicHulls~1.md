@@ -1,161 +1,73 @@
-# Review of BoundedConicHulls (pull request #2215 at 4afba09)
+# Review of BoundedConicHulls (pull request #2215 at ccbb181)
 
 **Verdict:** needs changes
 
-## R01 (P2) — Only the boxed lift is stated; the sources' conic-union hull theorem is excluded
+**Summary.** Needs changes: one finding. Every statement, Check and example of the roadmap was recomputed and is true, and every sampled locator that could be read matches its source; but the hull theorem is planned only for branches cut out by a coordinate box, while the theorem its own sources state has no box, and the unboxed statement is excluded from scope with no owner. There is one small correction and one format note, neither blocking. A licence question about the author's own Lean repository is left for the human reviewers.
 
-- **Location:** `TauCetiRoadmap/BoundedConicHulls/README.md` lines 17–18, "Unbounded unions, common-recession theorems, general extended-valued perspectives … are outside this roadmap"; line 121 `P = convexHull ℝ U`; `Suggested.lean` line 84 `hull_exact`.
-- **Claim:** The roadmap's only hull theorem is for the box-scaled lift. The theorem the sources prove, for `Pᵢ = {x | Aᵢ x − bᵢ ∈ Kᵢ}` with no box, is excluded. So the library stops below the generality of its own sources, and the boxed case is just one instance of that theorem.
-- **Witness:** BG21 (v3) lines 349–385 and LTV19 lines 391–409 prove `conv ⋃Pᵢ ⊆ proj P` for proper cones, then the closure sandwich and the common-summand equality. `L` here is that lift for the rows `x ↦ (Aᵢx−bᵢ, x−l, u−x)` into `Kᵢ × ℝ₊ⁿ × ℝ₊ⁿ`.
-- **Repair:** In Layer 2, take pointed cones `Kᵢ` and the unboxed lift `P̂ = {∑ vᵢ | λ ∈ simplex, Aᵢ vᵢ − λᵢ bᵢ ∈ Kᵢ}`, and state four results:
-  - (a) `convexHull ℝ (⋃ Pᵢ) ⊆ P̂`.
-  - (b) `P̂ ⊆ closure (convexHull ℝ (⋃ Pᵢ))` when every `Pᵢ` is nonempty (BG21 Theorem 1(1)).
-  - (c) `P̂ = convexHull ℝ (⋃ Pᵢ)` when `{w | Aᵢ w ∈ Kᵢ} = {0}` for every `i`. Empty `Pᵢ` are allowed.
-  - (d) The common-summand equality (BG21 Theorem 1(2); BTN01 Proposition 3.3.5(ii)).
+## R01 (P2) — The hull theorem is stated only for the boxed lift, below the generality of the sources it cites
 
-  `hull_exact` is then (c) for the box-augmented rows, whose zero slice `{w | Aᵢw ∈ Kᵢ, w ≥ 0, −w ≥ 0}` is `{0}`. Remove "common-recession theorems" from the exclusions.
+A user whose branches are bounded by anything other than a coordinate box (a ball given by a second-order cone constraint, a simplex), or are unbounded with a common recession part, gets no theorem from this roadmap, and a later roadmap for the general conic-union theorem would have to restate 2.1 and 3.2 as corollaries. A roadmap plans the general statement and keeps the special case as a consequence.
 
-## R02 (P3) — Layer headings and title not in house form (gate `layer-ids`)
+The exclusion is explicit: in Scope and ownership (line 314), "Unbounded unions, common-summand theorems, … are outside this bounded roadmap", and in 2.1 (line 211), "this is the stated bounded variant, not their full unboxed theorem". No other roadmap is named as the owner, and none on main or among the open roadmaps states a hull of a union of conic sets. The cited theorem has no box: Bernal Neira–Grossmann, arXiv v3, Theorem 1, pp. 7–8 (BG21 lines 349–385), for `P i = {x | A i x ≽ b i}`, gives `conv ⋃ P i ⊆ proj` always, `proj ⊆ cl conv ⋃ P i` when every `P i` is nonempty, and equality when `P i = S i + W`; Lodi–Tanneau–Vielma Theorem 4 (p. 10) and Ben-Tal–Nemirovski Proposition 3.3.5 (pp. 99–100) say the same. The scaled bounds appear only in the HR-Cone model (BG21 line 401).
 
-- **Location:** `README.md` lines 84, 115 and 138, e.g. "## Layer 1. Scaled boxes and branch interfaces"; line 1, "# Roadmap: Finite boxed conic-union hulls".
-- **Claim:** A layer id must read `Layer N:`, and the title must be lower case.
-- **Witness:** The gate's `layer-ids` check fails at lines 84, 115 and 138 ("write `Layer N: title`").
-- **Repair:** Use these headings:
-  - `# Roadmap: finite boxed conic-union hulls`
-  - `## Layer 1: scaled boxes and branch interfaces`
-  - `## Layer 2: exact finite-union hull`
-  - `## Layer 3: compact lift and closed hull`
+The boxed statement is a special case of an unboxed one with the same proof. For pointed cones `K i` with `∀ i w, A i w ∈ K i → w = 0`, the set `{∑ i, v i | 0 ≤ w i, ∑ i, w i = 1, A i (v i) − w i • b i ∈ K i}` equals `convexHull ℝ (⋃ i, P i)`, empty branches allowed: a zero weight gives `A i (v i) ∈ K i`, so `v i = 0`; a positive weight normalizes into `P i`; one-hot points lift because `0 ∈ K j`. Taking the residual `(A x − b, x − l, u − x)` and the cone `K × ℝⁿ₊ × ℝⁿ₊` turns this lift into `lift D K` exactly, and the hypothesis holds because `w ≥ 0` and `−w ≥ 0` force `w = 0`. I wrote the unboxed statement over arbitrary real modules `E i` with `K i : PointedCone ℝ (E i)` as a test statement: it elaborates at the pin with `sorry` as its only warning.
 
-## R03 (P3) — No targets: undivided layers, and the definitions sit in Conventions (gate `target-ids`)
+The smallest change: add a section 2.2 to Layer 2 for the unboxed lift with (a) `convexHull ℝ (⋃ i, P i) ⊆` its projection; (b) the projection `⊆ closure (convexHull ℝ (⋃ i, P i))` when every `P i` is nonempty (Theorem 1(1)); (c) equality under `∀ i w, A i w ∈ K i → w = 0`; (d) equality with the closed hull when `P i = S i + W`, `S i` nonempty compact convex, `W` closed convex (Theorem 1(2)). Say in 2.1 that `hull_exact` follows from (c) with the augmented cone, state (b) and (c) in `Suggested.lean`, and drop "Unbounded unions, common-summand theorems" from line 314 with the qualifying clauses of lines 211 and 280. A negative control for (b) and (c): `P₁ = {0}` (`A = id`, `b = 0`, `K = {0}`) and `P₂ = ∅` (`A = 0`, `b = 1`, `K = {0}`) on ℝ give the whole line as projection (`w = (1,0)`, `v = (0,x)`), while the hull is `{0}`. Sections 2.1 and 3.2 keep their numbers.
 
-- **Location:** `README.md` lines 34–53: the definitions of `B`, `U`, `L`, `P` and `F`, followed by one prose `**Checks.**` paragraph. Lines 84–161: the layer bodies.
-- **Claim:** No layer has a `### k.n` target. No definition has an API bullet list. The Checks are a single paragraph covering four objects, and `U` and `sumBlocks` have none.
-- **Witness:** The gate's `target-ids` check fails at line 84: "layered README states no targets".
-- **Repair:**
-  - Move the definitions into `### 1.1 Branches and their union` (`branch`, `boundedUnion`) and `### 1.2 The scaled-box lift and its projections` (`lift`, `sumBlocks`, `projection`, `fullLift`).
-  - Give each definition API bullets (the membership equivalences and image identities) and a bulleted `**Checks.**` list of at least three.
-  - Split the theorems into `### 1.3 Weight and block bounds`, `### 1.4 Normalization and one-hot lifts`, `### 2.1 Exact hull`, `### 3.1 Compactness` and `### 3.2 Closed hull`, each with its own `*Needs:*` line.
+## C01 — The lift of 1.2 is one disjunction of HR-Cone with its binary variables relaxed, not HR-Cone itself
 
-## R04 (P3) — No Check is a negative control for a hypothesis
+In 1.2 (line 80) the text says of `L`: "This is the finite scaled-box HR-Cone construction of Bernal Neira–Grossmann". HR-Cone in the source (arXiv v3 p. 8, BG21 lines 388–405) is an optimization model over several disjunctions `k`, with an objective, global constraints, logic constraints and `y ∈ {0,1}`; `L` is the constraint set of a single disjunction with `y` replaced by weights `λ i ≥ 0`. A reader who opens the source finds a different object. Saying "the continuous relaxation of the constraints of one disjunction of HR-Cone" would make the sentence exact.
 
-- **Location:** `README.md` lines 48–53, 130–132 and 153–156 (the Checks and Examples).
-- **Claim:** No Check shows any of these failures:
-  - hull exactness failing without `0 ∈ Kᵢ`;
-  - "`P = ∅` for an all-empty family" failing for rows that are not cones;
-  - compactness and the closed-hull equality failing for a cone that is not closed.
-- **Witness:** Controls (i)–(iii) in the table give `P = ∅ ≠ [0,1]`; `0 ∈ P` while `U = ∅`; and `P = (0,1]`, which is not closed.
-- **Repair:** Add three Checks:
-  - (i) `n = 1`, box `[0,1]`. Branch 1: `A = 0`, `b = 0`, `K = {0}`. Branch 2: `A = 0`, `b = 0`, `K = (0,∞)`, which is not pointed. Then `L = ∅`, so `P = ∅ ≠ [0,1] = convexHull U`.
-  - (ii) `ι = Fin 2`, `Aᵢ = 0`, `bᵢ = −2`, `Kᵢ = {1}`, box `[0,1]`. Both branches are empty, yet `λ = (½,½)`, `v = 0` lies in `L`, so `P = {0}`.
-  - (iii) `n = 1`, `Y = ℝ²`, `A x = (x,0)`, `b = (0,−1)`, `K = {(a,c) | a > 0} ∪ {0}`, box `[0,1]`. Then `B = P = (0,1]`, which is not closed, and `closure (convexHull U) = [0,1] ≠ P`.
+## N01 — A few sentences describe how the text was prepared
 
-## R05 (P3) — No theorem carries a locator
-
-- **Location:** `README.md` line 121 "`P = convexHull ℝ U`." and line 149 "`closure (convexHull ℝ U) = P`.". Lines 84–161 contain no source citation at all.
-- **Claim:** Sources appear only under References. No target cites a theorem and page at the claim.
-- **Witness:** Grepping lines 84–161 for "Theorem", "Proposition", "p." or a year finds only "zero-block theorem" (line 125).
-- **Repair:**
-  - After the hull equality, add: "(the bounded case of Bernal Neira–Grossmann, Theorem 1(2) with `W = {0}`, arXiv v3 pp. 7–8; Ben-Tal–Nemirovski, Proposition 3.3.5(i), printed p. 100; the empty-branch and non-closed-cone cases are this roadmap's variant)".
-  - Do the same for the closed hull (Proposition 3.3.5, printed pp. 100–102) and for the lift (HR-Cone, arXiv v3 p. 8).
-
-## R06 (P3) — 18 of the 19 Lean names never appear in the README
-
-- **Location:** `Suggested.lean` lines 19–103. The README names only `sumBlocks` (line 40).
-- **Claim:** README and Lean disagree. `Data`, `branch`, `boundedUnion`, `lift`, `projection`, `fullLift` and all ten theorems are unnamed in the README.
-- **Witness:** Grepping the README for each backticked declaration name gives 1 hit (`sumBlocks`) and 0 for the other 18.
-- **Repair:** Name each declaration at its target, e.g. "Define `lift D K` as `L` …" and "Prove `hull_exact`: `projection D K = convexHull ℝ (boundedUnion D K)` for carriers of `PointedCone ℝ (Y i)`".
-
-## R07 (P3) — Padding in Suggested.lean
-
-- **Location:** `Suggested.lean` lines 55–82: `zero_block`, `normalized_block`, `empty_branch_weight_block`, `convex_lift`, `convex_projection`.
-- **Claim:** These are boundary cases, a mirrored README Check, or proof steps of `hull_exact`. None is a headline theorem.
-- **Witness:**
-  - `convex_projection` elaborates as `(hull_exact D K) ▸ convex_convexHull ℝ _`.
-  - `zero_block` mirrors the Check "forced zero block at zero weight" (line 51).
-  - `empty_branch_weight_block` is the empty-branch case.
-- **Repair:** Delete them from `Suggested.lean`. The README keeps the statements as Layer 1–2 targets.
-
-## R08 (P3) — Declarations without a mathematical docstring
-
-- **Location:** `Suggested.lean` lines 19, 20, 36, 39, 44 and 46, and all ten theorems (lines 55–103). The docstrings at lines 32 and 49 describe usage, not mathematics.
-- **Claim:** 16 declarations have no docstring, and the docstrings of `branch` and `fullLift` state no mathematics.
-- **Witness:** For example, `theorem hull_exact` (line 84) has no `/-- … -/` above it.
-- **Repair:** Add a docstring to each declaration. For example, before `hull_exact`: `/-- For pointed cones Kᵢ, the projection of the scaled-box lift is the convex hull of the union of the boxed conic sets; no branch need be nonempty. -/`
-
-## R09 (P3) — Supplier contracts name a Tau Ceti construction that does not exist, and leave APIs unnamed
-
-- **Location:** `README.md` lines 71–72, "Tau Ceti's scalar perspective monotonicity and closed carrier homogenization are neighboring constructions"; line 19, "Rational polyhedra, cone faces and finite-generator slice theory keep their existing APIs".
-- **Claim:** No declaration is named. There is no closed-carrier homogenization in Tau Ceti at `2fd255d`. The contracts also lack `### From Mathlib` and `### From Tau Ceti` headings.
-- **Witness:** Grepping for "homogeni" in `TauCeti/Analysis/Convex` and `TauCeti/Geometry/Convex` finds nothing. The perspective result is `ConvexOn.antitoneOn_mul_map_div` (`TauCeti/Analysis/Convex/Perspective.lean:35`).
-- **Repair:**
-  - Put the table under `### From Mathlib`.
-  - Add `### From Tau Ceti`: "Nothing is consumed; `ConvexOn.antitoneOn_mul_map_div` (`TauCeti/Analysis/Convex/Perspective.lean`) is a scalar perspective inequality and is not used."
-  - Delete "closed carrier homogenization".
-  - In Scope, name the declarations meant (e.g. `IsConvexPolyhedron`, `TauCeti/Analysis/Convex/Polyhedron/Basic.lean:56`) or delete the sentence.
-
-## R10 (P3) — Process and tooling text
-
-- **Location:** `README.md` lines 81–82, "Use the repository's pinned dependencies and documented `lake exe cache get` / `lake build` workflow, and run `python3 .github/scripts/check_roadmap_topics.py` for the metadata."; line 212, "No thesis, publisher PDF or source extract is part of this roadmap."
-- **Claim:** Build instructions and statements about the submission are process, not mathematics.
-- **Witness:** House rule: the README is timeless, and "How to read the build" is one paragraph on layer order and what each layer delivers.
-- **Repair:** Delete both sentences. Keep line 80, which gives the layer order.
-
-## R11 (P3) — Undefined vocabulary
-
-- **Location:** `README.md` line 89, "every copied coordinate"; line 98, "one-hot lift"; lines 11 and 144, "physical dimension" and "physical coordinate"; lines 25 and 43, "raw row sets"; lines 97 and 119, "native cone carriers".
-- **Claim:** These terms are neither the literature's nor defined in the README.
-- **Witness:** GN25 line 194 calls the `vᵢ` "disaggregated variables", copies of the original variables. The README defines none of "copied", "one-hot", "physical" or "native".
-- **Repair:** In Conventions, define once: "`x` is the original-space point, `vᵢ` the disaggregated variable of branch `i`, `λᵢ` its weight; the one-hot lift of `x ∈ Bᵢ` is `λ = Pi.single i 1`, `v = Pi.single i x`". Then replace "physical" by "original-space", "raw row sets" by "arbitrary sets `Kᵢ`", and "native cone carriers" by "carriers of `PointedCone ℝ (Y i)`".
+"with intentional admissions rather than proofs" (line 13), "the inspected 2001/6/18 layout" and "no identity of uninspected editions is assumed" (lines 360–362), and the last sentence of Software provenance (lines 378–380), which instructs an implementer, are process wording; the first two could give the edition cited, and the third could be left to the pull request's description.
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed | Result | Change |
+| Statement | Instances tried | Values computed on each side | Result | Change |
 | --- | --- | --- | --- | --- |
-| `zero_block` (arbitrary rows) | `λᵢ = 0`, `l = −1`, `u = 2`; `n = 0` | `−1·0 ≤ vᵢ ≤ 2·0`, so `vᵢ = 0`; for `n = 0`, `vᵢ ∈ {0}` | holds | R07 |
-| weight `λᵢ ∈ [0,1]` | `λ = (1,0)`, `(½,½)` | `0 ≤ λᵢ ≤ ∑λ = 1` | holds | none |
-| copied bound `min(lⱼ,0) ≤ vᵢⱼ ≤ max(uⱼ,0)` | `l = 1, u = 2, λ = 0`; `l = −1, u = 2, λ = ½` | `v = 0 ∈ [0,2]` (outside `[1,2]`); `v ∈ [−½,1] ⊆ [−1,2]` | holds; the `0` in min/max is needed | none |
-| projected point in `Icc l u` | two blocks | `∑vᵢ ∈ [l·∑λ, u·∑λ] = [l,u]` | holds | none |
-| product box contains `L` | as the two rows above | `λ ∈ [0,1]^ι`, `vᵢⱼ ∈ [min(lⱼ,0), max(uⱼ,0)]` | holds | none |
-| `normalized_block` | `A = 0`, `b = 0`, `K = {0}`, box `[0,1]`, `λ = ½`, `v = ¼` | `2·¼ = ½ ∈ [0,1]`; `A·½ − 0 = 0 ∈ {0}` | holds | R07 |
-| one-hot lift | `x = ½ ∈ B₁`; branch 2: `A = 0`, `b = 1`, `K = {0}` | `λ = (1,0)`, `v = (½,0)`; row 2: `0 − 0·1 = 0 ∈ {0}` (needs `0 ∈ K₂`) | holds for pointed cones | R04 (i) |
-| `empty_branch_weight_block` | branch 2 above | residual `−λ₂ ∈ {0}`, so `λ₂ = 0`, so `v₂ = 0` | holds | R07 |
-| `P = ∅` for empty `ι` | `ι = Empty` | `∑_∅ λ = 0 ≠ 1`, so `L = ∅`; `U = ∅` | holds | none |
-| `P = ∅` for an all-empty family | cones vs. `Kᵢ = {1}`, `bᵢ = −2`, `ι = Fin 2` | cones: all `λᵢ = 0`, contradicting `∑λ = 1`; raw rows: `Bᵢ = ∅` but `0 ∈ P` | holds only for cones, as scoped | R04 (ii) |
-| image identities for `P` and `F` | by definition | `x ∈ P ⇔ ∃ p ∈ L, x = sumBlocks p` | holds | none |
-| `convex_lift` | linear constraints, convex `Kᵢ` | preimage of `Kᵢ` under the linear map `(λ,v) ↦ Aᵢvᵢ − λᵢbᵢ` | holds | R07 |
-| `convex_projection` | via `hull_exact` | `hull_exact ▸ convex_convexHull` elaborates | holds | R07 |
-| `hull_exact` | `B₁ = [0,1]` (`A = id`, `b = 1`, `K = ℝ₋`), `B₂ = [2,3]` (`b = 2`, `K = ℝ₊`), box `[0,3]` | `λ = (½,½)`, `v = (½,1)` gives `1.5 ∉ U`; `P = [0,3] = convexHull U` | holds | R01 |
-| `hull_exact`, `0 ∉ K` control | `K₂ = (0,∞)`, `A₂ = 0`, `b₂ = 0` | `L = ∅`; `P = ∅ ≠ [0,1]` | pointedness needed | R04 (i) |
-| `isCompact_lift` | closed `Kᵢ`; empty `ι`; `l > u` | `L` is closed and inside the product box; in both degenerate cases `L = ∅` | holds | none |
-| closedness control | `K = {a > 0} ∪ {0}`, `Ax = (x,0)`, `b = (0,−1)` | `B = P = (0,1]`, not closed | closedness needed | R04 (iii) |
-| `isCompact_fullLift`, `isCompact_projection` | images of `L` | `p ↦ (sumBlocks p, p)` and `sumBlocks` are continuous | holds | none |
-| `closed_hull_exact` | `hull_exact` example; control (iii) | `[0,3]` is closed; control: `closure (0,1] = [0,1] ≠ P` | holds with closed cones | none |
-| Layer 1 example | `n = 1`, `A = 0`, `b = 0`, `K = {0}`, box `[0,1]` | `x = ½`: `λ = 1`, `v = ½ ∈ L` | consistent | none |
-| Layer 3 example, `n = 0` and `mᵢ = 0` | `X = {0}`, `Yᵢ = {0}`, `Kᵢ = ⊤` | `Bᵢ = {0}`, `P = {0}`; for empty `ι`, `P = ∅` | consistent | none |
-| `PointedCone` is not salient | `⊤ ⊆ ℝ²` | `⊤` is a `PointedCone` containing `±e₁` | as stated | none |
-| R01 repair (c) | boxed rows `(Ax−b, x−l, u−x)` in `K×ℝ₊ⁿ×ℝ₊ⁿ` | zero slice `= {0}`, so (c) gives `hull_exact` | repair consistent | — |
-| R01 (c) needs its hypothesis | unboxed `A = 0`, `b = 1`, `K = {0}` | zero slice `= ℝⁿ`; lift projection `= ℝ ≠ ∅` | hypothesis needed | — |
-| BG21 Theorem 1 and HR-Cone | v1 lines 384–418, 441; v3 lines 349–385, 405 | v1 pp. 10–11; v3 pp. 7–8 | locators match | none |
-| LTV19 Theorem 4 | line 391 | p. 10; proper cones, nonempty or common summand | matches | none |
-| BTN01 Proposition 3.3.5 | line 6636; printed pp. 99–102 | nonempty CQr sets; (i) bounded, (ii) common summand | matches README's qualification | none |
-| GN25 Propositions 1 and 2 | line 350; PDF p. 10 | Proposition 1 p. 8, Proposition 2 p. 10, 17 March 2026 | match | none |
+| 1.1 `branch`, `boundedUnion` | `n=1`, `A=0`, `K={0}`, `b=0` and `b=1`; `n=0`; empty `ι` | residual `0` in `{0}`: branch `[0,1]`; residual `−1`: `∅`; `n=0`: box is the point, residual `−b i`; union `∅` | Checks true | none |
+| 1.2 `lift`, `sumBlocks`, `projection`, `fullLift` | interval branch; empty `ι`; only the empty branch; wrong model "sum the weights" | `(1,1/2)`: residual `0`, `0 ≤ 1/2 ≤ 1`; empty sum `0 ≠ 1` so `L=∅`; `λ=1` gives residual `−1`, `L=P=∅`; weights give `{1}`, blocks `[0,1]` | Checks true, each excludes a wrong model | C01 (wording) |
+| 1.3 bounds and zero block | `λ i = 0`; `l<0`; `l j > u j`; `n = 0` | `0 ≤ v ≤ 0`; `l λ ≥ min(l,0)` both signs of `l`; `(l j − u j) λ i ≤ 0` forces `λ=0`, contradiction with sum `1`; `n=0` vacuous | true | none |
+| 1.4 normalization, one-hot, empty branch | `λ i>0`; one-hot at `i`; non-cone control `K={1}`, `b=−2` | `A(v/λ)−b = λ⁻¹(Av−λb) ∈ K`, `l ≤ v/λ ≤ u`; other blocks: residual `0 ∈ K k`, bounds `0≤0≤0`; control: `2λ=1`, `λ=(1/2,1/2)`, sums `0` and `1`, branches empty | true; control shows cone hypothesis needed | none |
+| 2.1 `hull_exact` | two intervals in `[0,3]`; `K₂=ℝ²`; `K=(0,∞)`; empty `ι`; `l>u`; non-closed cone | `(1/2,1/2)`, blocks `(1/2,1)`: residuals `0`, sum `3/2`; `U=P=[0,1]`; without `0∈K`: `U=[0,1]`, `L=∅`; `∅=conv ∅`; both sides `∅` | true both inclusions | R01 (generality) |
+| 2.1 Example | `1≤x≤2`, weights `(2−x,x−1)` | blocks `(2−x, 2(x−1))`, sum `x`; residuals `0` | true | none |
+| 3.1 compactness | two intervals; `n=0`, `m=(0,1)`; half-plane cone | `0≤v₁≤s`, `2(1−s)≤v₂≤3(1−s)`; `−λ₂≥0` gives `L={((1,0),0)}`; `(v,1)∈K` iff `v>0`, `P=(0,1]` not closed | true; closedness needed | none |
+| 3.2 `closed_hull_exact` | two intervals; empty `ι`; half-plane cone | `[0,3]` both sides; `∅` both sides; `closure = [0,1] ≠ (0,1] = P` | true; follows from 2.1 and 3.1 in two steps, not one tactic | R01 |
+| Unboxed statement (c) of R01 | augmented cone `K×ℝⁿ₊×ℝⁿ₊`; `P₁={0}`, `P₂=∅` unboxed | residual gives the four constraints of `lift`; `w≥0`, `−w≥0` gives `w=0` (Lean closes); control: projection `ℝ`, hull `{0}` | statable, elaborates | R01 |
+| One-tactic probe of the five theorems | `rfl`, `simp` with the definitions unfolded | none closes; `simp` leaves `IsCompact {…}` and the closure equality open | no padding | none |
 
-- **Sources:** BG21 = arXiv 2109.09657 (v1 and v3), LTV19 = arXiv 1912.03166v2, BTN01 = the author-hosted 2001/6/18 layout, GN25 = arXiv 2508.16093v2. 8 locators were checked against the text and all match.
-- **Library declarations:** 21 Mathlib names from the supplier table were opened at the pin. Examples: `PointedCone.convex` (Pointed.lean:125), `PointedCone.smul_mem_iff` (:131), `Convex.sum_mem` (Combination.lean:217), `IsCompact.of_isClosed_subset` (Compact.lean:105). All exist.
-- **Duplication:** neither pin states a lifted hull of a finite union. Mathlib has only `convexHull_union` for two nonempty sets (Join.lean:174); Tau Ceti has nothing.
-- **Overlap check:** read FiniteAffineBoundTightening and ExactPenalties; nothing shared. The main-closest and results-closest lists are empty.
-- **Dependency check:** `depcheck: 206 roadmaps, 1896 edges, 0 problem(s)`. There are no cross-roadmap citations, and nothing outside the folder changes.
-- **Gate:** FAIL, on `layer-ids` (3) and `target-ids` (1). Every other check is 0.
-- **Elaboration:** `lake env lean` on `Suggested.lean` gives only the 10 `sorry` warnings. The `#check @` types of all 19 declarations match the README. `branch` and `boundedUnion` drop `[Fintype ι]`, which they do not use.
-- **Probes:** `zero_block` is not closed by `simp_all [lift]` or `grind [lift]`; a four-tactic proof works. `closed_hull_exact` follows in two tactics from `hull_exact` and `isCompact_projection`, and is kept as a headline.
+- Sources: 9 locators checked against the text. BG21 arXiv v3 Theorem 1 (lines 349–385, printed pp. 7–8) and HR-Cone (lines 388–405, p. 8); Gusev–Bernal Neira arXiv v2 Proposition 1 with its zero-weight case (lines 350, 378, printed p. 8) and the passage before Proposition 2 (lines 460, 468, p. 10); Ben-Tal–Nemirovski Proposition 3.3.5 (line 6636, p. 99; (i) and (3.3.24) on p. 100; the positive-weight normalization on p. 101, lines 6755–6791); Lodi–Tanneau–Vielma Theorem 4 (line 391, p. 10). All match.
+- Library: 20 Mathlib supplier names of the contracts table looked up at `1b1ccf4`; `PointedCone.convex`, `smul_mem`, `smul_mem_iff` opened in `Mathlib/Geometry/Convex/Cone/Pointed.lean`. `Convex.convexHull_union` (`Mathlib/Analysis/Convex/Join.lean`) is the two-set join formula, not the lift: no duplication. Tau Ceti at `2fd255d` has no hull-of-union statement; `antitoneOn_mul_map_div` is in `TauCeti/Analysis/Convex/Perspective.lean` as the README says.
+- Cross-roadmap citations: the README cites no roadmap; no citation table is owed. Nothing outside the folder changes.
+- Overlap check: read ExponentialCone, ConvexLifting, FiniteAffineBoundTightening (main) and searched the open heads, ExactPenalties and IntegerHullsAndChvatalGomoryCuts among them, for hulls of unions and disjunctive lifts; nothing shared (ExponentialCone leaves boxed-union hulls to this roadmap; IntegerHullsAndChvatalGomoryCuts excludes disjunctive formulations).
+- Dependency check: `depcheck: 88 roadmaps, 363 edges, 0 problem(s)`; no UPWARD or CYCLE line. The section check is unavailable in this checkout.
+- Automatic checks: all passed at `ccbb181`. Elaboration: `lake env lean` on `Suggested.lean` gives 5 `sorry` warnings and nothing else; the elaborated types of the 14 declarations agree with the README (`branch` and `boundedUnion` carry no `[Fintype ι]` and do not use it).
+- Downstream use: `hull_exact`, 4 clauses: finite index → `[Fintype ι]`; data → `Data`; cones → Mathlib `PointedCone`; `projection`, `boundedUnion` → 1.1, 1.2. `closed_hull_exact`, 5 clauses: the same and closedness → `IsClosed`. `isCompact_lift`, 3 clauses: `Data`, closed sets, `lift` → 1.2. All stated in `Suggested.lean`.
+- Filed text: none found.
+
+Source independence: 8 passages compared with 4 sources (BG21, Gusev–Bernal Neira, Ben-Tal–Nemirovski, Lodi–Tanneau–Vielma), none shared; largest share BG21 and Ben-Tal–Nemirovski, 5 of 14 locator sites each; contents compared with BG21 (Section 3 and appendix): independent, the three layers follow the dependencies 1.1–1.4 → 2.1 → 3.2.
+
+Research link: `hull_exact` and `closed_hull_exact` are the boxed case of the hull theorem for unions of conic-representable sets (Ben-Tal–Nemirovski 2001, Proposition 3.3.5), which Lodi–Tanneau–Vielma (2020) and Bernal Neira–Grossmann (2024) use for disjunctive cuts and hull reformulations of generalized disjunctive programs; rests on the sources read.
+
+Scope: mainstream mathematics — convex optimisation; headline theorem in Ben-Tal–Nemirovski (SIAM, 2001), Bernal Neira–Grossmann (Comput. Optim. Appl. 88, 2024, pp. 251–312) and Ceria–Soares (Math. Program. 86, 1999), venues verified in Crossref. The pull request's author co-wrote the second; the theorem does not rest on it alone.
+
+## Filed text
+
+Filed text: none found.
 
 ## Not verifiable
 
-- BG21 published version (Comput. Optim. Appl. 88, 2024), Theorem 1, equation (2), pp. 259–260, and HR-Cone, p. 260: the DOI resolves only to a paywalled publisher page, so arXiv v1 and v3 were checked instead. Both number the display (3.2).
-- SXC+99 (Ceria–Soares, Math. Program. 86, 1999), Theorem 1, pp. 600–601: paywalled (uncertified).
-- LTV19 date "4 September 2020": the v2 PDF title page reads September 8, 2020 (LTV19 line 9). The arXiv listing date was not read.
+- Bernal Neira–Grossmann, published version, pp. 259–260: not read (publisher page); the arXiv v3 text was read instead.
+- Ceria–Soares, Theorem 1, pp. 600–601: paywalled; only the journal, volume and pages were confirmed in Crossref.
+- The description's statements about private checks, their axiom reports and the two CI runs: the checks are not in the pull request and the runs were not opened.
+- The section check: unavailable in this checkout.
 
 ## Source issues
 
-- **Gap** in BG21 at Theorem 1, arXiv v3 pp. 7–8: the source states the hull characterisation for arbitrary proper cones but proves it only by citing Ben-Tal–Nemirovski, whose proposition covers products of Lorentz cones; it should give the argument or a reference for general closed cones; affects the proof.
-- **Gap** in LTV19 at Theorem 4, p. 10: the source states the hull characterisation for arbitrary proper cones and cites only Ben-Tal–Nemirovski, whose proposition covers products of Lorentz cones; it should give the argument or a reference for general closed cones; affects the proof.
+- none
+
+## For the human reviewers
+
+- Licence: `Suggested.lean` shares the names `Data`, `LiftPoint`, `branch`, `boundedUnion`, `lift`, `projection`, `fullLift` with `lean-modern/Chapter08ContinuousHull.lean` of `bernalde/complete-retained-library`, the pull request author's repository, which README lines 374–380 describe as Apache-2.0.
+- Generality: R01 asks for the unboxed theorem; the description says the author chose to keep the bounded statement when the unboxed extension was proposed. Whether the roadmap may stay bounded is yours to decide.
