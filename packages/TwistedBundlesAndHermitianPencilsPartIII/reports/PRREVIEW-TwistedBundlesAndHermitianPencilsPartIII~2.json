@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencilsPartIII~2",
+  "head": "0f6964b2e584ac5a83e0a46f588d88b0fbf8a924",
+  "pr": 8113,
+  "folder": "TwistedBundlesAndHermitianPencilsPartIII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full review at 0f6964b. Previous R01, C02, C03 repaired; C01 deferred (D01 stands). Sample of 15 targets plus 23.3, 24.1, 25.1 checked against 17 files of the formal library at 25d68c0; manuscript, MRR20, Elkik and Stacks locators checked. 80 cross-roadmap citations resolved. Automatic checks all passed (dependency check 0 problems, section check 0 findings, no supplier gap); Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the four theorems. Filed text: no departure. Scope: in scope by maintainers' decision 1. One licence question for the human reviewers.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: confirmed (main has `### 5.13` last; the open SchemeAndStackFoundations revision adds `### 5.14 Segre classes of cones and of closed subschemes`, this pull request adds `### 5.14 Dilatations of a",
+    "where": "SchemeAndStackFoundations §5.14, renumbered by whichever pull request merges second",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartIII~1"
+   }
+  ],
+  "text": "bcc7f5a93d9c5a48",
+  "supplier_gaps": "add"
+ }
+}
