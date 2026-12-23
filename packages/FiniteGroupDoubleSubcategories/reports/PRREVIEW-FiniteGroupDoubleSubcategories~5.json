@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupDoubleSubcategories~5",
+  "head": "7b31adcbcbc6414b0ca3c9151e983fb0077c97f7",
+  "pr": 6847,
+  "folder": "FiniteGroupDoubleSubcategories",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 34 changed lines since 4176a8a. R01 repaired: the inverse-transpose statement now has the cocycle, normalization, normality and centralization hypotheses; its third law was tested numerically on S3, D4, Q8, A4 and cyclic groups with coboundary and nontrivial cocycles (holds on all normal centralizing pairs, fails for merely commuting pairs on S3 and A4, as the README says). C01, N01, N02 repaired; NNW Lemma 5.6, Propositions 5.7 and 6.5 read in arXiv v2. Dependency check 0 problems; Suggested.lean elaborates with sorry only; the section check's nine UNRESOLVED lines (sections of the declared open revision of BraidedFusionAndModularData, read at its head) set aside by name; one format note; one bullet for the human reviewers on that dependency.",
+  "text": "1c014076bd31ec10",
+  "supplier_gaps": "add"
+ }
+}
