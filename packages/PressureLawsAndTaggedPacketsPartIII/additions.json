@@ -1,0 +1,32 @@
+{
+  "additions": [
+    {
+      "slug": "ghost-map-of-witt-vectors-of-a-tilt",
+      "supplier": "PerfectoidQuotients",
+      "layer": "Layer 0: integral perfectoid algebra",
+      "id": "0.8",
+      "title": "The ghost map of Witt vectors of a tilt"
+    },
+    {
+      "slug": "teichmuller-digits-ideal",
+      "supplier": "PerfectoidSpaces",
+      "layer": "Layer P1: perfectoid Tate rings, tilts and untilts",
+      "id": "P1.34",
+      "title": "Teichmüller digits and the ideals `([a], p^k)`"
+    },
+    {
+      "slug": "kernels-of-frobenius-twists-of-theta",
+      "supplier": "PerfectoidSpaces",
+      "layer": "Layer P1: perfectoid Tate rings, tilts and untilts",
+      "id": "P1.35",
+      "title": "kernels of Frobenius twists of `θ` beyond perfectoid rings"
+    },
+    {
+      "slug": "branch-kernels-of-ainf-tensor-ok",
+      "supplier": "RelativeFarguesFontaine",
+      "layer": "Layer 3: effective divisors and ambient completions",
+      "id": "3.10",
+      "title": "Branch kernels of `A_inf ⊗ O_K`"
+    }
+  ]
+}
