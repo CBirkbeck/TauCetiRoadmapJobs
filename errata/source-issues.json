@@ -256181,10 +256181,42 @@
    "reported": "2026-12-23",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44001#issuecomment-8002347750"
+  },
+  {
+   "kind": "misprint",
+   "source": "BGSS23",
+   "locator": "(1.2.2), p. 4, and (1.3.6), p. 6",
+   "says": "the one-point collision measure with the positive part of `(w − v)·ω` and the pair measure with that of `(v₁ − v₂)·ω`",
+   "should": "use one sign in both, the two being images of each other under `ω ↦ −ω`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "FluidMechanicsAndKineticTheoryDictionary",
+   "job": "REV-DESIGN-FluidMechanicsAndKineticTheoryDictionary~2",
+   "board_pr": 43595,
+   "head": "b26a522",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43595#issuecomment-8008868787"
+  },
+  {
+   "kind": "gap",
+   "source": "CHNP15",
+   "locator": "Definition 3.3, printed page 18",
+   "says": "the forms decay as t → ∞ on the complement of a compact set",
+   "should": "also ask that the complement of each end piece be compact, which the full cylinder violates",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+   "job": "REV-DESIGN-RicciFlatManifoldsAndSpecialHolonomyDictionary~2",
+   "board_pr": 43627,
+   "head": "6a6803e",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43627#issuecomment-8008877257"
   }
  ],
- "scanned_to": "2026-12-23T19:11:36Z",
- "updated": "2026-12-23T19:12:44Z",
+ "scanned_to": "2026-12-23T21:07:36Z",
+ "updated": "2026-12-23T21:20:19Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
