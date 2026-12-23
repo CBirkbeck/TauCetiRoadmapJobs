@@ -350,8 +350,8 @@ label, such that (U) on every finite connected map with at most `M` vertices, ex
 weights in `W`, exactly one labelling passes, and (S) on every finite map with exactly one root,
 every labelling that passes with any weights has at every vertex the total of all the weights. -/
 structure SumScheme (k : ℕ) (A : Type*) [AddCommMonoid A] (M : ℕ∞) (W : Set A) where
-  /-- The labels. -/
-  Label : Type
+  /-- The labels, in a type of any universe. -/
+  Label : Type*
   /-- The test, on an environment, a root bit and a weight. -/
   test : Env k Label → Bool → A → Prop
   /-- The total of a label. -/
