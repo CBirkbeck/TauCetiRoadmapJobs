@@ -17,9 +17,9 @@ sha256 = "e9f23f4e355781cb120bd4703709ce59e506862b16d30037178502ed1f9b5892"
 licence_class = "publisher-open"
 status = "certified"
 accessed = "2026-12-21"
+version_note = "The publisher's open-access PDF of the journal article (Creative Commons Attribution licence, as the article page states), with the journal's printed page numbers 1-33. Cite by printed page, definition, theorem and section."
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/40836#issuecomment-7922927207"
 cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "2.1", "2.2", "2.5", "2.6", "3.1", "3.2", "3.5", "3.6"]
-version_note = "The publisher's open-access PDF of the journal article (Creative Commons Attribution licence, as the article page states), with the journal's printed page numbers 1-33; supplied in answer to this job's references request. Cite by printed page, definition, theorem and section."
 
 [[source]]
 id = "Feuilloley2021"
@@ -38,8 +38,8 @@ sha256 = "a302de3025723bb2fe94a6527f1a95fc78891dff995b98aa609e1875813406ff"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["1.1", "1.3", "1.5", "1.6", "1.8", "2.1", "2.2", "2.6", "3.1", "3.3"]
 version_note = "arXiv:1910.12747v5 (14 September 2021), set under the journal's header with the journal's printed page numbers; its section, definition and figure numbers and its pages are those of the DMTCS article. Licensed CC BY 4.0, as the copy states."
+cited_for = ["1.1", "1.3", "1.5", "1.6", "1.8", "2.1", "2.2", "2.6", "3.1", "3.3"]
 
 [[source]]
 id = "OAI26lib"
@@ -55,5 +55,23 @@ sha256 = "97fd19250e110773118bc7bf91fcdc08502019131b95514bd7b706a7d0f17b0f"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["1.2", "1.3", "2.3", "2.4", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8"]
 version_note = "Machine-written Lean 4 development in the publisher's own public repository openai/math (Apache-2.0), unrefereed; read as text, nothing built. Fetched file: Diagonal/Map.lean; SeparatorTree, SeparatorSpec, SeparatorBlock and SeparatorProgress of the same folder were read through the sources service at the same commit, and every declaration cited by name was found there. The same commit is the one PlanarPricesInPositiveCharacteristic and NoPatchRuleByDiagonalization record. It proves forms with four ports, names in [M] and values in N; it locates forms only and supplies no route this roadmap relies on. Cite modules by file and declaration; line numbers move with every commit."
+cited_for = ["1.2", "1.3", "2.3", "2.4", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8"]
+
+[[source]]
+id = "FurediSimonovits2013"
+authors = "Zoltán Füredi, Miklós Simonovits"
+title = "The history of degenerate (bipartite) extremal graph problems"
+year = 2013
+arxiv = "1306.5167v2"
+locator_scheme = "theorem"
+locator = "Theorem 3.2, inequality (3.4), p. 25"
+url = "https://arxiv.org/abs/1306.5167v2"
+fetched_from = "https://arxiv.org/pdf/1306.5167v2"
+fetched_at = "2026-12-23T17:57:05Z"
+sha256 = "bfb2904194902ad1710ab8fb50ccbca0f8f407697b51cde232f86f0d900322e6"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-23"
+version_note = "arXiv:1306.5167v2 (29 June 2013), cited by its own theorem and equation numbers and its printed page numbers (running head). Theorem 3.2 there is the bound of Reiman (1958) for the Zarankiewicz number, with the case of equal sides as inequality (3.4)."
+cited_for = ["3.4"]
