@@ -1,0 +1,11 @@
+{
+  "additions": [
+    {
+      "slug": "dtc-decision-trees-with-values",
+      "supplier": "DecisionTreeComplexity",
+      "layer": "Layer 1: decision trees, certificates and sensitivity",
+      "id": "1.5",
+      "title": "Decision trees with values in any set"
+    }
+  ]
+}
