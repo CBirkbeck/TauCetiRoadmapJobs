@@ -645,7 +645,7 @@ trivialisation of the ink. (c): compare the definitions.
 
 Locator: OAI26lib, SurfaceDeformation/Family.lean (Family.Painted, Painted.pull, Painted.unique).
 Status: definition; (a)–(c) T1.
-*Needs:* TwistedBundlesAndHermitianPencilsPartII 1.2; TwistedBundlesAndHermitianPencilsPartII 3.1;
+*Needs:* TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1;
 RankGapsOnThickCrosses §§1.1 and 1.2.
 
 ### 21.1 Dilatations
@@ -677,7 +677,7 @@ ambient functions satisfying its sheaf-membership predicate Reg (NumberTheory/Tr
 Geo/Proj/Line.lean of the same repository, which the zero section satisfies), not by the regularity
 of Conventions (iii); its structure asks this of y and of the test sections u, so its lifting and
 uniqueness clauses are the universal property above. Status: definition.
-*Needs:* TwistedBundlesAndHermitianPencilsPartII 3.1; SchemeAndStackFoundations Layer 5 (its section on
+*Needs:* TwistedBundlesAndHermitianPencilsPartII §3.1; SchemeAndStackFoundations Layer 5 (its section on
 dilatations); Tau Ceti
 `TauCeti.AlgebraicGeometry.InvertibleSheaf`.
 
@@ -733,8 +733,7 @@ M along f∘u (20.5). Prove:
   flag painted from M along the identity, and its dilated family is (B, O, 1, M.X, s, F).
 
 Locator: OAI26lib, SurfaceDeformation/Hull.lean (Hull, dilation). Status: definition.
-*Needs:* §§20.2, 20.5 and 21.1; TwistedBundlesAndHermitianPencilsPartII 1.2;
-TwistedBundlesAndHermitianPencilsPartII 3.1;
+*Needs:* §§20.2, 20.5 and 21.1; TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1;
 RankGapsOnThickCrosses §1.2; AlgebraicModuliForArithmeticGeometryPartII §0.1.
 
 ### 21.4 Existence of hulls
@@ -770,8 +769,7 @@ Classes used: those of 21.2 (SchemeAndStackFoundations §5.14) and degrees on cu
 
 Locator: OAI26lib, SurfaceDeformation/Hull.lean (hull_exists). Status: T2; proved in the collection's
 Lean development.
-*Needs:* §§20.5, 21.2 and 21.3; TwistedBundlesAndHermitianPencilsPartII 1.2;
-TwistedBundlesAndHermitianPencilsPartII 3.1;
+*Needs:* §§20.5, 21.2 and 21.3; TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1;
 RankGapsOnThickCrosses §§1.1 and 1.2; AlgebraicModuliForArithmeticGeometryPartII §0.1.
 
 ### 22.1 Echoes
@@ -845,7 +843,7 @@ in k: E echoes Y along b⁻¹(C ∖ good(δ)) at level n.
 Locator: OAI26lib, SurfaceDeformation/Sweep.lean (Deep). The formal library quantifies over its
 Sprout structures, which are the dilatations of 21.1 with sections represented through its predicate
 Reg (21.1, Locator). Status: definition.
-*Needs:* §§21.1 and 22.1; TwistedBundlesAndHermitianPencilsPartII 3.1.
+*Needs:* §§21.1 and 22.1; TwistedBundlesAndHermitianPencilsPartII §3.1.
 
 ### 22.4 The depth statement
 
@@ -941,17 +939,16 @@ EtaleCohomologyFoundations §0.7; PurityForFlatCohomology §0.2; RankGapsOnThick
 
 20.1 uses RankGapsOnThickCrosses §§1.1 and 1.2. 20.2 uses RankGapsOnThickCrosses §§1.1 and 1.2 and
 AlgebraicModuliForArithmeticGeometryPartII §0.1. 20.3 uses §§20.1 and 20.2; 20.4 uses §20.3. 20.5
-uses TwistedBundlesAndHermitianPencilsPartII 1.2, TwistedBundlesAndHermitianPencilsPartII 3.1 and
-RankGapsOnThickCrosses §§1.1 and 1.2. 21.1 uses TwistedBundlesAndHermitianPencilsPartII 3.1 and
-SchemeAndStackFoundations §5.14. 21.2 uses §21.1 and SchemeAndStackFoundations §5.14. 21.3 uses
-§§20.2, 20.5 and 21.1, TwistedBundlesAndHermitianPencilsPartII 1.2,
-TwistedBundlesAndHermitianPencilsPartII 3.1, RankGapsOnThickCrosses §1.2 and
-AlgebraicModuliForArithmeticGeometryPartII §0.1; 21.4 uses §§20.5, 21.2 and 21.3, the same
-TwistedBundlesAndHermitianPencilsPartII and AlgebraicModuliForArithmeticGeometryPartII sections, and
-RankGapsOnThickCrosses §§1.1 and 1.2. 22.1 uses EtaleCohomologyFoundations §0.7 and
+uses TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1 and RankGapsOnThickCrosses §§1.1 and 1.2.
+21.1 uses TwistedBundlesAndHermitianPencilsPartII §3.1 and SchemeAndStackFoundations §5.14. 21.2
+uses §21.1 and SchemeAndStackFoundations §5.14. 21.3 uses §§20.2, 20.5 and 21.1,
+TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1, RankGapsOnThickCrosses §1.2 and
+AlgebraicModuliForArithmeticGeometryPartII §0.1; 21.4 uses §§20.5, 21.2 and 21.3,
+TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1, AlgebraicModuliForArithmeticGeometryPartII
+§0.1 and RankGapsOnThickCrosses §§1.1 and 1.2. 22.1 uses EtaleCohomologyFoundations §0.7 and
 PurityForFlatCohomology §0.2. 22.2 uses §22.1, TwistedBundlesAndHermitianPencils §4.3,
 EtaleCohomologyFoundations §0.7, SchemeAndStackFoundations §2.11 and RankGapsOnThickCrosses
-Conventions (iii). 22.3 uses §§21.1 and 22.1 and TwistedBundlesAndHermitianPencilsPartII 3.1. 22.4
+Conventions (iii). 22.3 uses §§21.1 and 22.1 and TwistedBundlesAndHermitianPencilsPartII §3.1. 22.4
 uses §§21.1, 21.2, 22.1 and 22.3, AdicEtaleGeometry §§A1.0.4 and A1.17, SchemeAndStackFoundations
 §§0.12–0.14 and 5.14, LefschetzPencilsAndVanishingCycles §2.5, AdicSpacesPartIII §R2.1,
 EtaleCohomologyFoundations §0.7, PurityForFlatCohomology §0.2 and RankGapsOnThickCrosses
@@ -1010,7 +1007,7 @@ smooth, their relative dimensions are 2 and 1.
 
 Locator: OAI26lib, SurfaceDeformation/Dock.lean (Dock), SurfaceDeformation/Fair.lean (fairness and
 fairness near a dock). Status: definition; (a)–(c) T1.
-*Needs:* §20.5; TwistedBundlesAndHermitianPencilsPartII 1.2; TwistedBundlesAndHermitianPencilsPartII 3.1;
+*Needs:* §20.5; TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1;
 RankGapsOnThickCrosses §1.2;
 Mathlib `AlgebraicGeometry.Scheme.Hom.smoothLocus`, `Algebra.IsSmoothAt.of_formallySmooth_fiber`,
 `AlgebraicGeometry.SmoothOfRelativeDimension`, `AlgebraicGeometry.IsProper`.
@@ -1048,7 +1045,7 @@ Route.
 
 Locator: OAI26lib, SurfaceDeformation/Route.lean (Route, Family.Dock.route). Status: definition; the
 statement T2, proved in the collection's Lean development.
-*Needs:* §§20.1, 20.5 and 23.1; TwistedBundlesAndHermitianPencilsPartII 3.1; RankGapsOnThickCrosses
+*Needs:* §§20.1, 20.5 and 23.1; TwistedBundlesAndHermitianPencilsPartII §3.1; RankGapsOnThickCrosses
 §1.2; Mathlib `AlgebraicGeometry.Etale`.
 
 ### 23.3 The travel statement over an algebraic closure of a finite field
@@ -1269,11 +1266,8 @@ Locator: OAI26lib, SurfaceDeformation/Bridge.lean (GeometricDeformation.move), S
 SurfaceDeformation/Position.lean, Projected.lean, HermitianSpec.lean, Pencil.lean and Paint.lean;
 supplied at Assembly/TateSurface.lean. Status: T1 given the statements of
 TwistedBundlesAndHermitianPencilsPartII and §§18, 23; proved in the collection's Lean development.
-*Needs:* §§18.1, 23.1, 23.3, 24.1 and 24.2; TwistedBundlesAndHermitianPencilsPartII 1.1;
-TwistedBundlesAndHermitianPencilsPartII 1.2; TwistedBundlesAndHermitianPencilsPartII 2.2;
-TwistedBundlesAndHermitianPencilsPartII 2.3; TwistedBundlesAndHermitianPencilsPartII 3.1;
-TwistedBundlesAndHermitianPencilsPartII 3.2; TwistedBundlesAndHermitianPencilsPartII 4.3;
-RankGapsOnThickCrosses §1.2.
+*Needs:* §§18.1, 23.1, 23.3, 24.1 and 24.2; TwistedBundlesAndHermitianPencilsPartII §§1.1, 1.2,
+2.2, 2.3, 3.1, 3.2 and 4.3; RankGapsOnThickCrosses §1.2.
 
 ### Examples
 
@@ -1285,18 +1279,15 @@ RankGapsOnThickCrosses §1.2.
 
 ### Dependencies
 
-23.1 uses §20.5, TwistedBundlesAndHermitianPencilsPartII 1.2,
-TwistedBundlesAndHermitianPencilsPartII 3.1, RankGapsOnThickCrosses §1.2 and Mathlib's smooth locus
-and pointwise smoothness criterion. 23.2 uses §§20.1, 20.5 and 23.1,
-TwistedBundlesAndHermitianPencilsPartII 3.1 and RankGapsOnThickCrosses §1.2. 23.4 uses §§17.1–17.3,
+23.1 uses §20.5, TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1, RankGapsOnThickCrosses §1.2
+and Mathlib's smooth locus and pointwise smoothness criterion. 23.2 uses §§20.1, 20.5 and 23.1,
+TwistedBundlesAndHermitianPencilsPartII §3.1 and RankGapsOnThickCrosses §1.2. 23.4 uses §§17.1–17.3,
 19.2, 20.1, 20.3–20.5, 21.2–21.4, 22.2–22.4, 23.1 and 23.2, RankGapsOnThickCrosses §1.2 and
 AlgebraicModuliForArithmeticGeometryPartII §0.1; 23.3 uses §23.4. 24.1 uses §20.1 and
 RankGapsOnThickCrosses §§1.1 and 1.2. 24.2 uses §§20.4 and 24.1 and
 TwistedBundlesAndHermitianPencils §§1.1, 4.3 and 4.4. 25.1 uses §§18.1, 23.1, 23.3, 24.1 and 24.2,
-TwistedBundlesAndHermitianPencilsPartII 1.1, TwistedBundlesAndHermitianPencilsPartII 1.2,
-TwistedBundlesAndHermitianPencilsPartII 2.2, TwistedBundlesAndHermitianPencilsPartII 2.3,
-TwistedBundlesAndHermitianPencilsPartII 3.1, TwistedBundlesAndHermitianPencilsPartII 3.2,
-TwistedBundlesAndHermitianPencilsPartII 4.3 and RankGapsOnThickCrosses §1.2.
+TwistedBundlesAndHermitianPencilsPartII §§1.1, 1.2, 2.2, 2.3, 3.1, 3.2 and 4.3 and
+RankGapsOnThickCrosses §1.2.
 
 ## Downstream consumers
 
