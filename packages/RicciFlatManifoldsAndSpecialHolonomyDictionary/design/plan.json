@@ -134,20 +134,50 @@
         {
           "id": "1.3",
           "kind": "theorem",
-          "name": "TauCeti.G2.isG2Form_of_su3_and_triple",
-          "statement": "(a) For an SU(3)-structure (ω, Ω) on a 6-dimensional space (Ω normalised on unitary frames) and a unit covector dt, dt∧ω + Re Ω is a G₂-form with metric dt² + g, orientation dt∧ω³/6, dual ω²/2 − dt∧Im Ω. (b) A definite triple ω on an oriented 4-space is positive when β_ω(v,v) = (1/6)Σε_abc ι_vω_a∧ι_vω_b∧ω_c is positive for v ≠ 0; β_{Aθ} = det(A)β_θ; positive iff ω = Aθ with det A > 0 for an oriented hyperkähler triple θ; for positive ω, φ_ω = dt¹²³ − Σ dtᵃ∧ω_a is a G₂-form with metric g_ω ⊕ Σ Q_ab dtᵃdtᵇ and volume dt¹²³∧μ_ω.",
+          "name": "TauCeti.G2.isG2Form_of_su3",
+          "statement": "For an SU(3)-structure (ω, Ω) on a 6-dimensional space (Ω normalised on unitary frames) and a unit covector dt, dt∧ω + Re Ω is a G₂-form with metric dt² + g, orientation dt∧ω³/6, dual ω²/2 − dt∧Im Ω.",
           "hypotheses": [
-            "for (b): ω definite triple on an oriented 4-dimensional space, positive"
+            "(V₆, J, g) with Ω complex-linear of modulus 1 on unitary frames"
           ],
           "locator": {
-            "source": "FY17",
-            "where": "eqs. (5)–(6), Lemmas 2.2 and 2.5; CHNP15 eqs. (2.16)–(2.18)"
+            "source": "CHNP15",
+            "where": "eqs. (2.16)–(2.18)"
           },
           "prerequisites": [
             "target:1.1",
             "target:1.2",
+            "roadmap:CalibratedGeometry §5.3"
+          ],
+          "api": [
+            {
+              "name": "su3Form",
+              "role": "construction",
+              "statement": "the G₂-form dt∧ω + Re Ω of an SU(3)-structure"
+            }
+          ],
+          "tests": [
+            {
+              "name": "split",
+              "kind": "computation",
+              "statement": "dx¹∧ω₀ + Re Ω₀ = φ₀ term by term"
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "kind": "definition",
+          "name": "TauCeti.G2.DefiniteTriple.IsPositive",
+          "statement": "A definite triple ω on an oriented 4-space is positive when β_ω(v,v) = (1/6)Σε_abc ι_vω_a∧ι_vω_b∧ω_c is positive for v ≠ 0; β_{Aθ} = det(A)β_θ; positive iff ω = Aθ with det A > 0 for an oriented hyperkähler triple θ; exactly one of ω, −ω is positive; for positive ω, φ_ω = dt¹²³ − Σ dtᵃ∧ω_a is a G₂-form with metric g_ω ⊕ Σ Q_ab dtᵃdtᵇ and volume dt¹²³∧μ_ω. Belongs in HyperkahlerAndQuaternionKahlerGeometryDictionary Layer 0, beside §0.2; stated here.",
+          "hypotheses": [
+            "ω definite triple on an oriented 4-dimensional space"
+          ],
+          "locator": {
+            "source": "FY17",
+            "where": "eqs. (5)–(6), Lemmas 2.2 and 2.5"
+          },
+          "prerequisites": [
+            "target:1.1",
             "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2",
-            "roadmap:CalibratedGeometry §5.3",
             "gap:positive-definite-triples"
           ],
           "api": [
@@ -164,11 +194,6 @@
           ],
           "tests": [
             {
-              "name": "split",
-              "kind": "computation",
-              "statement": "dx¹∧ω₀ + Re Ω₀ = φ₀ term by term"
-            },
-            {
               "name": "positive",
               "kind": "computation",
               "statement": "β_θ(∂₀,∂₀) = dx⁰¹²³ for (ω_I,ω_J,ω_K); −dx⁰¹²³ for (ω_I,ω_J,−ω_K)"
@@ -177,6 +202,11 @@
               "name": "B_values",
               "kind": "computation",
               "statement": "B_{φ_θ}(∂_{t¹},∂_{t¹}) = B(∂_{x⁰},∂_{x⁰}) = dt¹²³∧dx⁰¹²³"
+            },
+            {
+              "name": "notPositive",
+              "kind": "non-example",
+              "statement": "for (ω_I, ω_J, −ω_K), dt¹²³ − dt¹∧ω_I − dt²∧ω_J + dt³∧ω_K has B of signature (3,4): a G₂-form for neither orientation"
             },
             {
               "name": "twoTheta",
@@ -351,7 +381,7 @@
           "id": "3.1",
           "kind": "definition",
           "name": "TauCeti.IsAsymptoticallyConical",
-          "statement": "A complete (M,g) is AC with cone (C,g₀) and rate λ > 0 if there are compact K, R > 0 and a diffeomorphism Φ : {r > R} → M∖K with |∇^j_{g₀}(Φ*g − g₀)|_{g₀} = O(r^{−λ−j}) for all j ≥ 0. Invariant under scaling; with flat cone ℝᵐ it gives an AE end of PositiveMass §0.1.",
+          "statement": "A complete (M,g) is AC with cone (C,g₀) and rate λ > 0 if there are compact K, R > 0, a diffeomorphism Φ : {r > R} → M∖K and constants C_j with |∇^j_{g₀}(Φ*g − g₀)|_{g₀} ≤ C_j r^{−λ−j} on the whole of {r > R}, for all j ≥ 0. Then M∖Φ({r > R′}) is compact for every R′ > R and M has one end. Invariant under scaling; with flat cone ℝᵐ, m ≥ 3, M connected, Φ is an AE end of PositiveMass §0.1 and M is finite-ended with it.",
           "hypotheses": [
             "(M,g) complete",
             "(C,g₀) Riemannian cone"
@@ -363,6 +393,7 @@
           "prerequisites": [
             "target:2.2",
             "roadmap:PositiveMass §0.1",
+            "roadmap:HopfRinow Layer 3",
             "tauceti:CovariantDerivative.iteratedCovariantDerivative",
             "tauceti:CovariantDerivative.continuousMultilinearMap",
             "mathlib:IsRiemannianManifold"
@@ -374,21 +405,26 @@
               "statement": "(M,c²g) AC with the same cone and rate"
             },
             {
+              "name": "oneEnd",
+              "role": "lemma",
+              "statement": "M∖Φ({r > R′}) compact for R′ > R; M has one end"
+            },
+            {
               "name": "AE",
               "role": "compatibility",
-              "statement": "flat cone gives an AE end"
+              "statement": "flat cone ℝᵐ, m ≥ 3, M connected: Φ is an AE end and M is finite-ended"
             }
           ],
           "tests": [
             {
-              "name": "twoEnds",
-              "kind": "degenerate",
-              "statement": "a doubled cone is AC with K = ∅: the definition does not count ends"
+              "name": "wholeDomain",
+              "kind": "non-example",
+              "statement": "a doubled cone with Φ the identity off a compact set satisfies the bound only as r → ∞; with the bound on the whole domain it is AC for no Φ, having two ends"
             },
             {
               "name": "AEnotAC",
               "kind": "non-example",
-              "statement": "(1 + |x|^{−λ−2} sin|x|)g_E is AE of order λ and AC of no rate"
+              "statement": "(1 + |x|^{−λ−2} sin|x|)g_E is AE of order λ and AC of no rate for any chart: |∇^j Rm| ~ |x|^{−λ−2} against O(d^{−2−j})"
             }
           ]
         },
@@ -550,7 +586,7 @@
           "id": "4.1",
           "kind": "definition",
           "name": "TauCeti.IsAsymptoticallyCylindrical",
-          "statement": "A complete (M,g) is ACyl if there are a bounded open U, a closed (X,h) and a diffeomorphism Φ : [0,∞)×X → M∖U with |∇^k(Φ*g − g_∞)| = O(e^{−δt}), g_∞ = dt² + h, some δ > 0, all k.",
+          "statement": "For a closed (X,h), not necessarily connected, and g_∞ = dt² + h on [0,∞)×X, a complete (M,g) is ACyl with cross-section X if there are a bounded open U and a diffeomorphism Φ : [0,∞)×X → M∖U with |∇^k(Φ*g − g_∞)| = O(e^{−δt}) in g_∞, some δ > 0, all k.",
           "hypotheses": [
             "(M,g) complete"
           ],
@@ -573,7 +609,7 @@
             {
               "name": "exp",
               "kind": "computation",
-              "statement": "dt² + (1+e^{−t})h ACyl; dt² + (1+t^{−1})h not"
+              "statement": "dt² + (1+e^{−t})h ACyl; dt² + (1+t^{−1})h not for the product chart, and for flat h for no chart (curvature of order t^{−3})"
             },
             {
               "name": "product",
@@ -914,7 +950,7 @@
             "where": "Section 1, eq. (2), Lemmas 2.2 and 2.5; Liu24 Definition 2.1"
           },
           "prerequisites": [
-            "target:1.3",
+            "target:1.4",
             "target:5.1",
             "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2",
             "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §1.2",
@@ -957,7 +993,7 @@
           "id": "7.2",
           "kind": "definition",
           "name": "TauCeti.IsHypersymplectic.IsTorsionFree",
-          "statement": "With ω_a∧ω_b = q_ab μ and Q = q/det(q)^{1/3}, ω is torsion-free if d(Σ_b Q^{ab}ω_b) = 0 for each a; equivalently (a lemma, as filed) dt¹∧dt²∧dt³ − Σω_a∧dtᵃ on X×T³ is a torsion-free G₂-structure. For positive ω, ∗φ_ω = μ_ω − Σ_cyclic dtᵇ∧dtᶜ∧(Q⁻¹ω)_a, so φ_ω is coclosed iff ω is torsion-free.",
+          "statement": "With ω_a∧ω_b = q_ab μ and Q = q/det(q)^{1/3}, ω is torsion-free if d(Σ_b Q^{ab}ω_b) = 0 for each a; equivalently, for ω positive at every point (§1.4), dt¹∧dt²∧dt³ − Σω_a∧dtᵃ on X×T³ is a torsion-free G₂-structure (a lemma). For positive ω, ∗φ_ω = μ_ω − Σ_cyclic dtᵇ∧dtᶜ∧(Q⁻¹ω)_a, so φ_ω is coclosed iff ω is torsion-free. Without positivity the 3-form is not a G₂-structure.",
           "hypotheses": [
             "ω hypersymplectic"
           ],
@@ -966,6 +1002,7 @@
             "where": "Definition 2.1, eq. (1), Section 5.1 eq. (45)"
           },
           "prerequisites": [
+            "target:1.4",
             "target:5.2",
             "target:7.1",
             "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2",
@@ -997,7 +1034,12 @@
             {
               "name": "closed",
               "kind": "computation",
-              "statement": "φ_ω closed"
+              "statement": "φ_ω closed; for positive ω torsion-freeness is d∗φ = 0"
+            },
+            {
+              "name": "notPositive",
+              "kind": "non-example",
+              "statement": "constant (ω_I, ω_J, −ω_K) on T⁴ is torsion-free and not positive; its 3-form is a G₂-form nowhere"
             },
             {
               "name": "notTF",
@@ -1250,7 +1292,7 @@
           "id": "9.2",
           "kind": "definition",
           "name": "TauCeti.beauvilleBogomolovFujikiForm",
-          "statement": "For X IHS of dimension 2n and ∫(σσ̄)ⁿ = 1, f(α) = (n/2)∫α²(σσ̄)^{n−1} + (1−n)(∫ασ^{n−1}σ̄ⁿ)(∫ασⁿσ̄^{n−1}); q_X is the positive multiple of f that is primitive integral on H²(X;ℤ), positive on Kähler classes. f is independent of σ and given by (n/2)∫(σσ̄)^{n−1}β² + λλ̄ on the Hodge decomposition.",
+          "statement": "For X IHS of dimension 2n and ∫(σσ̄)ⁿ = 1, f(α) = (n/2)∫α²(σσ̄)^{n−1} + (1−n)(∫ασ^{n−1}σ̄ⁿ)(∫ασⁿσ̄^{n−1}); q_X is the positive multiple of f whose symmetric bilinear form q_X(α,β) = ½(q_X(α+β) − q_X(α) − q_X(β)) is integral and primitive on H²(X;ℤ); positive on Kähler classes. f is independent of σ and given by (n/2)∫(σσ̄)^{n−1}β² + λλ̄ on the Hodge decomposition; the normalising constant exists and is unique.",
           "hypotheses": [
             "X IHS"
           ],
@@ -1276,7 +1318,7 @@
             {
               "name": "K3",
               "kind": "computation",
-              "statement": "n = 1: f = ½∫α², q = cup product"
+              "statement": "n = 1: f = ½∫α², q = ∫α² with bilinear form ∫αβ; integrality of the quadratic values would keep ½∫α² (Fujiki constant 2)"
             },
             {
               "name": "phase",
@@ -1339,10 +1381,9 @@
           "id": "9.4",
           "kind": "definition",
           "name": "TauCeti.fujikiConstant",
-          "statement": "For X IHS with q_X primitive, the Fujiki constant is the unique positive rational c_X with ∫α^{2n} = c_X q_X(α)ⁿ (existence: Fujiki's relation, an input). For q_X(α) = 0, (2n choose n)∫αⁿβⁿ = 2ⁿ c_X q_X(α,β)ⁿ.",
+          "statement": "For X IHS with q_X primitive, c > 0 is the Fujiki constant c_X when ∫α^{2n} = c q_X(α)ⁿ for all α ∈ H²(X;ℝ); at most one such c, and it is rational (existence: Fujiki's relation, a cited input). For q_X(α) = 0, (2n choose n)∫αⁿβⁿ = 2ⁿ c_X q_X(α,β)ⁿ.",
           "hypotheses": [
-            "X IHS",
-            "Fujiki's relation (cited input)"
+            "X IHS"
           ],
           "locator": {
             "source": "DHMV24",
@@ -1350,14 +1391,13 @@
           },
           "prerequisites": [
             "target:9.2",
-            "target:9.3",
-            "roadmap:HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1"
+            "target:9.3"
           ],
           "api": [
             {
               "name": "unique",
               "role": "lemma",
-              "statement": "uniqueness"
+              "statement": "uniqueness and rationality"
             },
             {
               "name": "polarisation",
@@ -1387,7 +1427,7 @@
           "id": "9.5",
           "kind": "definition",
           "name": "TauCeti.riemannRochPolynomial",
-          "statement": "P_X(t) = Σ a_i tⁱ with ∫α^{2i} td_{2n−2i}(X) = (2i)! a_i q_X(α)ⁱ; χ(X,L) = P_X(q_X(c₁L)) by Hirzebruch–Riemann–Roch; a_n = c_X/(2n)!, a₀ = χ(O_X) (= n + 1, cited).",
+          "statement": "P_X(t) = Σ a_i tⁱ ∈ ℚ[t] is a Riemann–Roch polynomial of X when ∫α^{2i} td_{2n−2i}(X) = (2i)! a_i q_X(α)ⁱ for all α and i (the a_i are then unique; existence by Fujiki's relation, cited); then χ(X,L) = P_X(q_X(c₁L)) by Hirzebruch–Riemann–Roch, a_n = c_X/(2n)!, a₀ = χ(O_X) (= n + 1, cited).",
           "hypotheses": [
             "X IHS of dimension 2n"
           ],
@@ -1400,8 +1440,7 @@
             "target:9.4",
             "roadmap:IndexTheory §7.3",
             "roadmap:CharacteristicClasses §3.2",
-            "roadmap:CharacteristicClasses §6.1",
-            "roadmap:SchemeAndStackFoundations §5.8"
+            "roadmap:CharacteristicClasses §6.1"
           ],
           "api": [
             {
@@ -1442,7 +1481,7 @@
           "id": "9.6",
           "kind": "construction",
           "name": "TauCeti.ellAdicBBFForm",
-          "statement": "For X smooth projective over k, ℓ invertible, a complex lifting datum (R henselian DVR with residue field k, 𝔛 smooth proper over R with special fibre X, ι : Frac R → ℂ with 𝔛_ℂ^an IHS) transports q_X to H²_ét(X_k̄, ℤ_ℓ(1)) through cospecialisation, change of algebraically closed field and Artin comparison; the data are explicit, no independence is asserted; the transported form satisfies the Fujiki relation. Instance: moduli spaces M_H(v) of sheaves on K3 surfaces (Cha16 Theorem 2.4, cited).",
+          "statement": "For X smooth projective over k, ℓ invertible, a complex lifting datum (R henselian DVR with residue field k and fraction field K, 𝔛 smooth proper over R with special fibre X, a separable closure K̄ of K with k̄ identified with the residue field of the integral closure of R in K̄, ι : K̄ → ℂ with 𝔛_ℂ^an IHS) transports q_X to H²_ét(X_k̄, ℤ_ℓ(1)) through the cospecialisation map (an isomorphism by proper and smooth base change), change of separably closed field and Artin comparison; the data are explicit, no independence is asserted; the transported form satisfies the Fujiki relation. Instance: moduli spaces M_H(v) of sheaves on K3 surfaces (Cha16 Theorem 2.4, cited).",
           "hypotheses": [
             "ℓ invertible in k",
             "complex lifting datum"
@@ -1456,6 +1495,7 @@
             "target:9.4",
             "roadmap:EtaleCohomologyFoundations §F.2.1",
             "roadmap:EtaleCohomologyFoundations §F.2.2",
+            "roadmap:EtaleCohomologyFoundations §F.2.3",
             "roadmap:EtaleCohomologyFoundations §F.4.2",
             "roadmap:ComplexComparisonPartII §C6.6",
             "roadmap:ComplexComparisonPartII §C-1.1"
@@ -1606,7 +1646,7 @@
       "sections": [
         "Layer 3"
       ],
-      "what": "completeness (completed roadmap)"
+      "what": "completeness and compactness of closed bounded sets (completed roadmap)"
     },
     {
       "roadmap": "DifferentialGeometry",
@@ -1654,7 +1694,7 @@
         "§4.14",
         "§5.8"
       ],
-      "what": "Hilbert schemes, algebraic Riemann–Roch"
+      "what": "Hilbert schemes; algebraic Riemann–Roch (comparison)"
     },
     {
       "roadmap": "ComplexComparisonPartII",
@@ -1686,9 +1726,10 @@
       "sections": [
         "§F.2.1",
         "§F.2.2",
+        "§F.2.3",
         "§F.4.2"
       ],
-      "what": "base change, adic realization"
+      "what": "base change, cospecialisation, adic realization"
     },
     {
       "roadmap": "ComplexTori",
@@ -1762,7 +1803,7 @@
         "5.3",
         "6.2"
       ],
-      "detail": "For an oriented Riemannian manifold with a spin structure P, a spin diffeomorphism is an orientation-preserving diffeomorphism with an isomorphism of P with its transport by df; those admitting one form a subgroup containing the identity component, each with two lifts.",
+      "detail": "For an oriented Riemannian manifold with a spin structure P, a spin diffeomorphism is an orientation-preserving diffeomorphism with an isomorphism of P with its transport by df; those admitting one form a subgroup containing the identity component; the lifts of one diffeomorphism form a torsor under H⁰(M; ℤ/2), two on a connected manifold.",
       "needs": "SpinGeometry states spin structures and their torsor of lifts but not the diffeomorphisms preserving a spin structure.",
       "supplier": "SpinGeometry",
       "section": "Layer 4: Spin lifts, obstruction and classification"
@@ -1796,10 +1837,10 @@
         "7.1",
         "7.2"
       ],
-      "detail": "The sign of β_ω for a definite triple on an oriented 4-space, β_{Aθ} = det(A)β_θ, and the G₂-form φ_ω of a positive triple. It belongs with HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2, which is not on main, and is stated here in §1.3.",
+      "detail": "The sign of β_ω for a definite triple on an oriented 4-space, β_{Aθ} = det(A)β_θ, and the G₂-form φ_ω of a positive triple. It belongs with HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2 (its Layer 0), which is not on main, and is stated here in §1.4.",
       "needs": "The definite triples of HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2 carry no orientation sign, which the T³ construction needs.",
       "supplier": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
-      "section": "Layer 1: linear G₂-structures (§1.3), belonging with HyperkahlerAndQuaternionKahlerGeometryDictionary §0.2"
+      "section": "Layer 1: linear G₂-structures (§1.4), belonging with HyperkahlerAndQuaternionKahlerGeometryDictionary Layer 0 (§0.2)"
     }
   ]
 }
