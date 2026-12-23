@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PurityForFlatCohomology~33",
+  "head": "0205b7e5cf5d5801df2e45eb1e44b1afc661aad2",
+  "pr": 8224,
+  "folder": "PurityForFlatCohomology",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 0,
+  "notes": "review of the change against main: 29 changed lines since aac8359 (the supplier addition §7.16 at the end of Layer 7, no list lines). Checked: scope of the addition (de Jong, A result of Gabber, §2.13, Lemma 2.14 and proof of Lemma 3.4 state (a) and (c); CS24 proof of Theorem 7.2.5 cites it); statement, route and three Checks of §7.16 with computed instances (Spec R with the quaternions, Spec(R x C), Q_p with invariants 1/2 and 1/3, the empty scheme, a non-quasi-compact counterexample, the Segre-cone punctured spectrum for the torsion Check); the four supplier citations (HeightsRationalPointsAndObstructions §2.30 at this head, AlgebraicModuliForArithmeticGeometry §§4.3 and 4.20, SchemeAndStackFoundations §2.22 on main); duplication against Mathlib, Tau Ceti at the pin and the closest roadmaps; the consumer's use in TwistedBundlesAndHermitianPencilsPartIV 7.5. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean (unchanged) elaborates with 15 sorry warnings and no error. Seeded sample: none of its targets lies in the changed or affected text. Corrections: lists not updated for §7.16, whole-layer citation of HeightsRationalPointsAndObstructions, clause (c) restating HeightsRationalPointsAndObstructions §2.30, inherited gap gap:prismatic-dieudonne-perfectoid (untouched text).",
+  "text": "27f8557b78cc6107",
+  "supplier_gaps": "add"
+ }
+}
