@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ZeroDimensionalIdeals~6",
+  "head": "7d47d0bff113e7633b9da082cb50215f3ef297a3",
+  "pr": 8265,
+  "folder": "ZeroDimensionalIdeals",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 77 changed lines since cf28db7. Checked the supplier addition §2.5 (monomial ideals of truncated polynomial rings) and its Lean statement: membership test, annihilator, quotient basis, free-module count and locality computed on e=(2,2), (2,2,2), e i = 0, no variables, generators outside the box and a non-monomial ideal; every Check evaluated (one does not separate the wrong test, C01); README and Lean generality agree; one-tactic probe fails, so no padding; the consumer RankTestsAndBlockApproximationPartII §2.4 uses exactly what §2.5 states. Seeded sample: only 2.5 falls in the change, and it has no locator; Miller math/9812095 Thm 2.1 read for the scope test. No duplicate in Mathlib, Tau Ceti or other roadmaps (4 Mathlib declarations opened). The previous review's four remarks are repaired on main. Dependency check 0 problems, section check 0 findings, lake env lean elaborates with sorry warnings only; the worker's automatic checks all passed. Filed text: none.",
+  "text": "2d3eb41ae27963dc",
+  "supplier_gaps": "add"
+ }
+}
