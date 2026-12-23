@@ -60,6 +60,7 @@ HabiroCyclotomicCompletions
 ZerosOfLFunctions
 RankAndOrderOfVanishing
 PressureLawsAndTaggedPackets
+PressureLawsAndTaggedPacketsPartIX
 FuchsianOrbifolds
 AnalyticNumberTheoryPartI
 AnalyticNumberTheoryPartII
