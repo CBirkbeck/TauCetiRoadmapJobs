@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumEnvelopingAlgebras~11",
+  "head": "59f4328b6594105f7caff57fd54a59cffc14c20c",
+  "pr": 7717,
+  "folder": "QuantumEnvelopingAlgebras",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 7 changed lines since 7a5fe9e. Recomputed the replaced target of 3.2 and the new A2 Check (matrix [[v,-v],[v-1/v,-v]], det -1, all entries nonzero; F side det -1; A1xA1 identity) against 2.1-2.2; opened Lentner2014 Thm 3.8 and LusztigJAMS1990 Thm 4.5; read the citations of 3.2 in KacMoodyPartII, QuantumGroupsAtRootsOfUnity and QuantumGroupModularData on main; fingerprint kind strengthened is right; gate all 0, depcheck 0 problems, section check 0 findings; Suggested.lean elaborates with 16 sorry warnings only. One small correction on untouched text (line-number locators).",
+  "text": "d9fc6347359a6569",
+  "supplier_gaps": "add"
+ }
+}
