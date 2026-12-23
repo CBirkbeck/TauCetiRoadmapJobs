@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-MultitensorFusionGraphs~1",
+  "head": "c287ac6821ebec5133037197ec425b019ea474ae",
+  "pr": 7893,
+  "folder": "MultitensorFusionGraphs",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Seeded sample 1.1-3.3: all statements and Checks recomputed, all hold; 9 of 9 EGNO locators checked against the authors' final version (AMS MSM 205). Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; one-tactic probes (leftFusionMatrix_repr closes by rfl); absent headline statements elaborated in scratch. Findings: R01 statable second-headline parts (matching, finiteness at two roots) absent from Suggested.lean; R02 unit decomposition and block rules also owned by FiniteTensorAndExactModuleCategories 0.6 in open revision #6418. Scope: mainstream (EGNO).",
+  "text": "7000f6f4d2447e42",
+  "supplier_gaps": "add"
+ }
+}
