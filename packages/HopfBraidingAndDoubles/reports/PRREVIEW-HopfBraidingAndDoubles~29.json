@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HopfBraidingAndDoubles~29",
+  "head": "a0ba99f9a1657438e2905f4bc150986a34451667",
+  "pr": 5469,
+  "folder": "HopfBraidingAndDoubles",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 1963 changed lines since 436aff4. Previous finding R01 repaired (complete L9 and 'precisely 33' are now literature remarks; owned targets are the displayed-model invariants, r<=50 => k<=9 and S-separation on the 33 displayed models); C01, N01, N02 repaired. Every added passage read; S matrices of all same-order sets in the 33-model list computed from CGR (2.12) and found pairwise inequivalent (diagonal multisets); ranks of 13 groups enumerated; rank reduction, order bounds, four corrected CGR counts, M(9) and PGL(2,7) sums recomputed. Locators checked at the text in CGR, PS20, VLnil85, EGNO; VLsocle86, VLproperties86, Landauer not readable. 7 supplier citations resolved on main, 14 library declarations opened at the pin; dependency check 0 problems, section check 0 findings, automatic checks all passed, Suggested.lean (unchanged) elaborates with two sorry warnings only. Three small corrections (VLnil85 called unread though readable and correct; unhedged page-level claims about unread articles; fingerprint kinds) and three format notes.",
+  "text": "21828ae567ae1a8c",
+  "supplier_gaps": "add"
+ }
+}
