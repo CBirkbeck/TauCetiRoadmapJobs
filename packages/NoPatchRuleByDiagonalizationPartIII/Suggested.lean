@@ -120,7 +120,9 @@ def IsConnectedPartition {I : Type*} (p : V → I) : Prop :=
 /-- `G` is sparse up to `k` (PlanarPricesInPositiveCharacteristic §2.2, written `k`-sparse in the
 README): every partition into connected blocks has at most `200 (#s + k)` arcs on every finite set
 `s` of blocks, an arc being an ordered pair of distinct blocks of `s` with a dart in the first
-whose partner lies in the second. -/
+whose partner lies in the second. The labels range over every type `I`, where the README takes `I`
+finite; for a finite `V` the two agree, since passing to the finite set of the values of `p` and
+the members of `s` keeps the blocks, `s` and the arcs. -/
 def SparseUpTo (k : ℕ) : Prop :=
   ∀ (I : Type) (p : V → I), G.IsConnectedPartition p → ∀ s : Finset I,
     ((s ×ˢ s).filter fun z => z.1 ≠ z.2 ∧

@@ -5,9 +5,9 @@
 A *port map* has four darts at each vertex, at the ports 0, 1, 2, 3, paired by an involution whose fixed darts are stubs. A *test* reads, at each vertex, its own label and the labels of its four peers with the ports by which they are reached. Every certificate here is such a test of radius one, and on the maps it certifies exactly one labelling passes it everywhere. The headline theorems:
 
 - *Names and sums.* For every M a test with at most (M + 2)^5 letters certifies, on maps with exactly one root, that the map is connected with at most M vertices, and then gives distinct names in {0, …, M − 1}. For all M and B a test with at most (M + B + 2)^7 letters has exactly one passing labelling on connected maps with at most M vertices, one root and weights in {0, …, B}, and it gives every vertex the total of the weights.
-- *Panels.* For b ≥ 1, a test with at most (M + b + 2)^126 letters certifies panels with b terminals and at most M vertices. It reads at radius one a criterion: a connected port map with terminal marks, exactly one terminal 0 and distinct names is a panel exactly when port 0 of every vertex with a terminal is a stub, one count holds for the runs of its face permutation, and these runs satisfy a local order condition.
+- *Panels.* For b ≥ 1, a test with at most (M + b + 2)^126 letters certifies panels with b terminals and at most M vertices. The test works by reading at radius one an intermediate criterion of the build: a connected port map with terminal marks, exactly one terminal 0 and distinct names is a panel exactly when port 0 of every vertex with a terminal is a stub, one count holds for the runs of its face permutation, and these runs satisfy a local order condition.
 - *Separators.* If 2a ≤ Q, 4Q ≤ 2^b and 1025^(4096b)·(4Q + 1) ≤ K, then on every finite port map with distinct names in {0, …, M − 1} exactly one labelling passes a test of radius one with at most (M + 2)^(1 + 93249·4096b) labels. Its keys split the vertices into connected blocks of at most K vertices, each containing the vertex named by its key, with a·(cut darts) ≤ #V + K·k whenever the map is k-sparse.
-- *A deterministic merging rule.* For a partition of a port map into blocks and Q ∈ ℕ, let wt(i, j) be the number of darts from block i to another block j, and give block i the load Q·(number of darts leaving it) + (number of its vertices). For every number C ≥ 1 of trials, the rule sending each block i to the first of its C quantiles of wt(i, ·) that is a centre j coming before i (by decreasing load, ties broken by name) with load(i) < C·Q·wt(i, j), and keeping i where there is none, has exactly one solution. It is a merging step with constant C, and for Q ≥ 1 a merging round with constants (C, Q).
+- *A deterministic merging rule.* For a partition of a port map into blocks and Q ∈ ℕ, let wt(i, j) be the number of darts from block i to another block j, and give block i the load Q·(number of darts leaving it) + (number of its vertices). For every number C ≥ 1 of trials, the rule sending each block i to the first of its C quantiles of wt(i, ·) that is a centre j coming before i (by decreasing load, ties broken by name) with load(i) < C·Q·wt(i, j), and keeping i where there is none, has exactly one solution. It is a merging step with constant C: an idempotent map f from blocks to blocks with load(i) < C·Q·wt(i, f(i)) whenever f(i) ≠ i, and C·Q·wt(i, j) ≤ load(i) whenever f fixes i and j; for Q ≥ 1 it is a merging round with constants (C, Q). Under the hypotheses on a, Q, b and K of the separators above, any 4096b merging steps with constant 1024, applied in turn starting from distinct names, end in a partition into connected blocks with all the properties of the separator's keys.
 
 NoPatchRuleByDiagonalization names the classes and supplies panels and cuts; PlanarPricesInPositiveCharacteristic states the classes, which receive complete routes here; NoPatchRuleByDiagonalizationPartII supplies run structures of the face permutation and the disc criterion by labels; EdgeSeparatorsOfMinorSparseGraphs supplies merging rounds, progress and iteration on multigraphs, read here on the multigraph of a port map.
 
@@ -28,7 +28,7 @@ Layer 1 holds unique solutions on rooted trees: triangular recursions, parent la
 
   Panels with b terminals are those of NoPatchRuleByDiagonalization §2.1 (here b ≥ 1), and cuts of shrink a and block size K for names ν are those of NoPatchRuleByDiagonalization §2.3. The classes (NS), (PC) and (CS) are those of NoPatchRuleByDiagonalization §4.1, which are PlanarPricesInPositiveCharacteristic §2.2(c), (d) and (e).
 - **Notation.** [m] = {0, …, m − 1}; #X is the number of elements of X; [P] is 1 if P holds and 0 otherwise. Ports are read modulo 4 and marks modulo b. Constants such as 1025^(4096b) and (M + 2)^93248 stay unevaluated natural numbers.
-- **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal (the folder D). It is machine-written and unrefereed, read as text and cited by file and declaration; the words Hit, Generate, Verify, Fill and Accept below are its names for the conditions of 5.1, 3.3 and 3.4. Where a locator names declarations, the statement is proved in the library by those declarations, with no `sorry`, at the library's constants (1024 trials where a number of trials occurs); the forms for every constant C in 4.2 and Layer 5, and 4.1, are written here. Every route below is written out here from Mathlib, Tau Ceti, the cited sections and earlier sections; none rests on the library.
+- **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal (the folder D). It is machine-written and unrefereed, read as text and cited by file and declaration; the words Hit, Generate, Verify, Fill and Accept below are its names for the conditions of 5.1, 3.3 and 3.4. Where a locator names declarations, the statement is proved in the library by those declarations, with no `sorry`, at the library's constants (1024 trials where a number of trials occurs; the exponent 10 in the bounds of 2.1(d), 2.2 and 2.3, and 1000 in that of 3.4). Written here are: the forms for every constant C in 4.2 and Layer 5; 4.2(o), with its comparison with the merging rounds of EdgeSeparatorsOfMinorSparseGraphs, and the same comparison in the last sentence of 5.3(a); the sharper exponents 7 of 2.1(d) and 2.2, 5 of 2.3 and 126 of 3.4(a); and 4.1. Every route below is written out here from Mathlib, Tau Ceti, the cited sections and earlier sections; none rests on the library.
 - **Routes.** Each section with a route has a line "Route detail"; "in full" means that every step is written here from Mathlib, Tau Ceti, the cited sections and earlier sections.
 - **Formal statements.** `Suggested.lean` states, against the pinned Mathlib and in the namespace of this roadmap, the headline theorems 2.2, 2.3, 3.4, 4.4, 5.3(a), 7.3 and 7.4, with the definitions they need; each section with a declaration names it in a sentence "Lean: …". A roadmap file imports no other, so the objects of the suppliers that these statements use are restated there: port maps as `PortMap` (an involution of V × {0, 1, 2, 3}), connectedness as `PortMap.Connected`, environments as `PortMap.env`, partitions into connected blocks as `PortMap.IsConnectedPartition` and sparseness up to k as `PortMap.SparseUpTo` (PlanarPricesInPositiveCharacteristic §2.2); flows exposed on a list, areas and disks as `PortMap.IsFlow`, `wedge`, `area`, `totalArea` and `PortMap.IsDisk`, panels as `PortMap.IsPanel` (NoPatchRuleByDiagonalization §2.1) and cuts as `PortMap.IsCut` (NoPatchRuleByDiagonalization §2.3); and the four kinds of scheme as the structures `NameScheme`, `SumScheme`, `PanelCertificate` and `SeparatorScheme`, with the clauses of PlanarPricesInPositiveCharacteristic §2.2(c)–(e) and, for the first three, the bounds (M + 2)^10, (M + B + 2)^10 and (M + b + 2)^1000 on the alphabet. The classes (NS), (PC) and (CS) are the existence of these structures, the fourth within a bound (M + 2)^e; the theorems of 2.2, 2.3, 3.4 and 7.4 give them and are stated in their place. No datum is left as `sorry`, and the constants stay symbolic.
 
@@ -358,13 +358,13 @@ The *multigraph* of a port map G on a finite set V is the Mathlib `Graph` on V w
 - (c) For U ⊆ V nonempty, the map induced on U is connected if and only if U is a connected set of the multigraph (Tau Ceti's `Graph.Connected` of `Graph.induce`). So p is a partition into connected blocks exactly when it is a connected labelled partition (EdgeSeparatorsOfMinorSparseGraphs §1.1).
 - (d) If G is k-sparse, every connected labelled partition of its multigraph is (100, k)-sparse, and the multigraph is (100, k)-minor-sparse (EdgeSeparatorsOfMinorSparseGraphs §1.1).
 
-This section belongs beside NoPatchRuleByDiagonalization §2.2, which compares port maps with combinatorial maps and with minors of simple graphs.
+This section belongs in NoPatchRuleByDiagonalizationPartII, Layer 4 (sparse minors), beside its §4.3, whose comparison reads k-sparseness as minor-sparseness of the same multigraph through NoPatchRuleByDiagonalization §2.2(b) and EdgeSeparatorsOfMinorSparseGraphs §1.1.
 
 Locator: written here. The library counts the same quantities on darts: OAI26lib, D/SeparatorProgress.lean (vol, wt, wt_symm, degree, degree_le, sum_degree) and D/SeparatorSpec.lean (Map.arcs, Map.Sparse, Map.cross).
 
-*Needs:* Mathlib `Graph`, `Graph.edgeCut`, `Graph.induce`, `Sym2`; Tau Ceti `Graph.nonloopIncidenceCount`, `Graph.Connected`, `Graph.connected_iff_toSimpleGraph_connected`; EdgeSeparatorsOfMinorSparseGraphs §§1.1 and 8.1; PlanarPricesInPositiveCharacteristic §2.2.
+*Needs:* Mathlib `Graph`, `Graph.edgeCut`, `Graph.induce`, `Sym2`; Tau Ceti `Graph.nonloopIncidenceCount`, `Graph.Connected`, `Graph.connected_iff_toSimpleGraph_connected`; EdgeSeparatorsOfMinorSparseGraphs §§1.1 and 8.1; PlanarPricesInPositiveCharacteristic §2.2; NoPatchRuleByDiagonalization §2.2.
 
-Route: (a) A vertex holds four darts. Each non-loop edge has two darts at distinct vertices, so there are at most 4·#V/2 of them. (b) A dart from block i to block j ≠ i is one end of exactly one edge between P_i and P_j, and each such edge has exactly one dart at P_i. Each edge between blocks has its two darts counted in cross(p). (c) A chain of peers inside U is a walk of the induced multigraph, and conversely; loops and stubs join nothing new, and connectedness is read in the simplification (`Graph.connected_iff_toSimpleGraph_connected`). Empty blocks are connected for port maps, and exempt for labelled partitions. (d) For a connected labelled partition p and a set T of labels, the unordered pairs of distinct labels of T joined by an edge are the pairs joined within T⁺, the labels with nonempty blocks. They are half the ordered pairs counted by k-sparseness on s = T⁺, so there are at most 100·(#T⁺ + k) of them. The converse of the labelled form of EdgeSeparatorsOfMinorSparseGraphs §1.1 gives minor-sparseness.
+Route: (a) A vertex holds four darts. Each non-loop edge has two darts at distinct vertices, so there are at most 4·#V/2 of them. (b) A dart from block i to block j ≠ i is one end of exactly one edge between P_i and P_j, and each such edge has exactly one dart at P_i. Each edge between blocks has its two darts counted in cross(p). (c) A chain of peers inside U is a walk of the induced multigraph, and conversely; loops and stubs join nothing new, and connectedness is read in the simplification (`Graph.connected_iff_toSimpleGraph_connected`). Empty blocks are connected for port maps, and exempt for labelled partitions. (d) For a connected labelled partition p and a set T of labels, the unordered pairs of distinct labels of T joined by an edge are the pairs joined within T⁺, the labels with nonempty blocks. By (b), these are the edges of the simple graph on the nonempty blocks of s = T⁺ in NoPatchRuleByDiagonalization §2.2(b), p being a partition into connected blocks by (c), so there are at most 100·(#T⁺ + k) of them. The converse of the labelled form of EdgeSeparatorsOfMinorSparseGraphs §1.1 gives minor-sparseness.
 
 Route detail: in full.
 
@@ -430,7 +430,7 @@ Route detail: in full.
 **Checks.**
 
 - *Constants (computed).* (2^20 − 824)/256 = 130969/32 = 4092.78125 and 100/128 = 25/32.
-- *Random steps (computed).* On random partitions into connected blocks of maps with at most five vertices, which are 0-sparse, all 369 merging steps satisfy x + 4096·y ≤ 4096·x + #V with m the largest load.
+- *Random steps (computed).* On random partitions into connected blocks of maps with at most five vertices, which are 0-sparse (the joined ordered pairs of blocks of s lie among its m ≤ 5 nonempty blocks, at most m(m − 1) ≤ 200·m ≤ 200·#s of them), all 369 merging steps satisfy x + 4096·y ≤ 4096·x + #V with m the largest load.
 - *The identity.* When the identity is a merging step, y = x and the inequality reads x ≤ #V + m·k.
 
 ### 4.4 Iteration
@@ -461,7 +461,7 @@ The two parallel edges and the loop as multigraph edges; the path a – b – c 
 
 ### Dependencies
 
-4.1 uses Mathlib's `Graph`, Tau Ceti's incidence counts and connectedness, EdgeSeparatorsOfMinorSparseGraphs §§1.1 and 8.1 and PlanarPricesInPositiveCharacteristic §2.2. 4.2 uses 4.1, EdgeSeparatorsOfMinorSparseGraphs §§8.1 and 8.2 and PlanarPricesInPositiveCharacteristic §2.2. 4.3 uses 4.1, 4.2, EdgeSeparatorsOfMinorSparseGraphs §8.3 and PlanarPricesInPositiveCharacteristic §2.2. 4.4 uses 4.1, 4.2, EdgeSeparatorsOfMinorSparseGraphs §9.1 and NoPatchRuleByDiagonalization §2.3.
+4.1 uses Mathlib's `Graph`, Tau Ceti's incidence counts and connectedness, EdgeSeparatorsOfMinorSparseGraphs §§1.1 and 8.1, PlanarPricesInPositiveCharacteristic §2.2 and NoPatchRuleByDiagonalization §2.2. 4.2 uses 4.1, EdgeSeparatorsOfMinorSparseGraphs §§8.1 and 8.2 and PlanarPricesInPositiveCharacteristic §2.2. 4.3 uses 4.1, 4.2, EdgeSeparatorsOfMinorSparseGraphs §8.3 and PlanarPricesInPositiveCharacteristic §2.2. 4.4 uses 4.1, 4.2, EdgeSeparatorsOfMinorSparseGraphs §9.1 and NoPatchRuleByDiagonalization §2.3.
 
 ## Layer 5: A deterministic merging rule
 
@@ -498,6 +498,8 @@ Route detail: in full.
 ### 5.2 Picks
 
 For i ∈ [M], q : [C] → [M] and a predicate P on trials, x is *picked* when either no k satisfies P and x = i, or x = q(k) for the least k satisfying P. Prove: exactly one x is picked.
+
+At C = 1024 these are the picks of the library.
 
 Locator: OAI26lib, D/SeparatorDecision.lean (Pick, pick), with C = 1024. Lean: `Picked`, the definition that 5.3 uses.
 
@@ -685,7 +687,7 @@ Route detail: in full.
 
 **Checks.**
 
-- *Small maps (computed).* On 200 random maps with at most six vertices and injective names, with a = 1, Q = 2 and b = 3, the rounds chosen by the rule of 5.3 reach a fixed point; the keys then form connected blocks with leaders, and a·cross ≤ #V. Such maps are 0-sparse, since at most #s(#s − 1) ≤ 200·#s ordered pairs exist for #s ≤ 6. The same holds on 100 maps at a = Q = b = 0, where the blocks are singletons.
+- *Small maps (computed).* On 200 random maps with at most six vertices and injective names, with a = 1, Q = 2 and b = 3, the rounds chosen by the rule of 5.3 reach a fixed point; the keys then form connected blocks with leaders, and a·cross ≤ #V. Such maps are 0-sparse: the joined ordered pairs of blocks of s lie among its m ≤ 6 nonempty blocks, so there are at most m(m − 1) ≤ 200·m ≤ 200·#s of them. The same holds on 100 maps at a = Q = b = 0, where the blocks are singletons.
 - *A larger shrink.* At shrink 12a, Q = 24a and b = 96a satisfy the hypotheses (4·24a = 96a ≤ 2^(96a)), with t = 393216a and K = 1025^(393216a)·(96a + 1).
 
 ### 7.4 The class (CS)
@@ -716,8 +718,8 @@ The absent block's header; the counts 3074 and 93248; the separator at a = 0 and
 
 ## Downstream consumers
 
-- *NoPatchRuleByDiagonalization.* The classes (PC) and (CS) of its §4.1 enter its input (I2_φ) (its §4.3), and (NS) enters through the route of (PC) (3.4(b)); through (I2_φ) they reach the failure of the patch rule in every reading (its §5.2). 2.4, 3.4 and 7.4 write their routes.
-- *PlanarPricesInPositiveCharacteristic §2.2(c), (d) and (e)* state the three classes with an outline of the library's steps; 2.4, 3.4 and 7.4 are their complete routes.
+- *NoPatchRuleByDiagonalization*, a supplier whose named statements receive their routes here. The classes (PC) and (CS) of its §4.1 enter its input (I2_φ) (its §4.3), and (NS) enters through the route of (PC) (3.4(b)); through (I2_φ) they reach the failure of the patch rule in every reading (its §5.2). 2.4, 3.4 and 7.4 write their routes.
+- *PlanarPricesInPositiveCharacteristic §2.2(c), (d) and (e)*, statements of a supplier whose routes are written here, state the three classes with an outline of the library's steps; 2.4, 3.4 and 7.4 are their complete routes.
 - *NoPatchRuleByDiagonalizationPartVIII* uses (NS), (PC) and the separator in a compression round: 2.4, 3.4 and 7.4, the last at shrink 12a, where K = 1025^(393216a)·(96a + 1) is the constant of 7.3 with Q = 24a and b = 96a.
 - *The later parts NoPatchRuleByDiagonalizationPartIX and NoPatchRuleByDiagonalizationPartX*, planned as roadmaps of their own. NoPatchRuleByDiagonalizationPartIX writes the costs of these tests in the bit language and the separator at the mesoscopic scale; it uses the parent test (1.2), the sum scheme (2.2), quantiles (5.1), block systems (Layer 6), the round (7.1, 7.2) and the separator at constants growing with the scale (7.3). NoPatchRuleByDiagonalizationPartX takes the three classes as closed (2.4, 3.4, 7.4).
 
@@ -728,7 +730,7 @@ This roadmap owns, on port maps with four ports:
 - triangular recursions, parent labels by depth with least-port ties, receiving ports, subtree totals and preorder numberings (Layer 1);
 - rows, the row, sum and name checks, the sum scheme for (M, B) and the name scheme for M with their alphabets, and the complete route of (NS) (Layer 2);
 - marks and keys of darts from terminals and names, the panel criterion in counts of runs, data of radius one with Generate and Verify, the panel certificate with Fill and Accept, and the complete route of (PC) (Layer 3);
-- the multigraph of a port map with its dictionary of counts, connectivity and sparseness (4.1), which belongs beside NoPatchRuleByDiagonalization §2.2; merging steps with any constant, leaders, the load bound, progress and iteration from injective names (4.2–4.4);
+- the multigraph of a port map with its dictionary of counts, connectivity and sparseness (4.1), which belongs in NoPatchRuleByDiagonalizationPartII, Layer 4; merging steps with any constant, leaders, the load bound, progress and iteration from injective names (4.2–4.4);
 - quantiles and picks for any number C ≥ 1 of trials, and the C-rule with its unique solution (Layer 5);
 - masked environments, block sums for any sum scheme, and systems in block totals compiled to tests of radius one (Layer 6);
 - the round system with its 3074 statistics, the certified round, the certified separator at every admissible (a, Q, b, K), and the complete route of (CS) (Layer 7).
@@ -736,7 +738,7 @@ This roadmap owns, on port maps with four ports:
 Stated by other roadmaps and not restated here:
 
 - PlanarPricesInPositiveCharacteristic §2.2: port maps, environments and tests, induced maps, partitions into connected blocks, sparseness up to k, the crossing number, and the statements (c), (d) and (e), whose routes are written here; the clauses of the four kinds of scheme are its clauses.
-- NoPatchRuleByDiagonalization: panels with b terminals (§2.1), cuts for names and keys in any set and every block size (§2.3), and the classes (NS), (PC) and (CS) as named statements (§4.1).
+- NoPatchRuleByDiagonalization: panels with b terminals (§2.1), the edge bound 100·(#s + k) for the simple graph on the nonempty blocks of a set s of blocks of a k-sparse map (§2.2(b)), cuts for names and keys in any set and every block size (§2.3), and the classes (NS), (PC) and (CS) as named statements (§4.1).
 - NoPatchRuleByDiagonalizationPartII: the face permutation, run structures with their labels, unique local checks and orderedness (§2.4), and the disc criterion by labels (§2.5).
 - EdgeSeparatorsOfMinorSparseGraphs: minor-sparsity and its labelled form (§1.1), merging rounds, their connectivity and loads (§§8.1–8.2), progress (§8.3) and iteration (§9.1). Layer 4 reads them on port maps; the leaders and the start from injective names are this roadmap's.
 
@@ -762,11 +764,11 @@ Not in this part: the costs of these tests in the bit language and the separator
 
 ### From TauCetiRoadmap.PlanarPricesInPositiveCharacteristic
 
-- §2.2: the vocabulary of port maps, tests, partitions into connected blocks, sparseness up to k and the crossing number (Conventions, Layers 1, 4 and 6), the clauses of name and sum schemes, panel certificates and separators (2.2, 2.3, 3.4, 6.1, 7.3), and the statements (c), (d) and (e), assumed as stated there (2.4, 3.4, 7.4).
+- §2.2: the vocabulary of port maps, tests, partitions into connected blocks, sparseness up to k and the crossing number (Conventions, Layers 1, 4 and 6), the clauses of name and sum schemes, panel certificates and separators (2.2, 2.3, 3.4, 6.1, 7.3), and the statements (c), (d) and (e), taken as worded there, whose routes are 2.4, 3.4 and 7.4.
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalization
 
-- §2.1: panels with b terminals (3.2). §2.3: cuts of shrink a and block size K for names that need not be injective (4.4, 7.3). §4.1: the classes (NS), (PC) and (CS) as named statements (2.4, 3.4, 7.4).
+- §2.1: panels with b terminals (3.2). §2.2(b): for a partition of a k-sparse map into connected blocks and a finite set s of blocks, the simple graph on the nonempty blocks of s has at most 100·(#s + k) edges (4.1). §2.3: cuts of shrink a and block size K for names that need not be injective (4.4, 7.3). §4.1: the classes (NS), (PC) and (CS) as named statements (2.4, 3.4, 7.4).
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartII
 
