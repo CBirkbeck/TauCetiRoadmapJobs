@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheoryPartII~26",
+  "head": "60b98fd88a535eeb66b1ca04640c16dd1f2084db",
+  "pr": 8208,
+  "folder": "AutomorphicSpectralTheoryPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 6 changed lines since 1203429. Checked the §0.10 change: the new locator BPLZZ §2.4 p.13 (W-invariant norm fixed) against the arXiv v3 text; the additive estimate under an invariant norm, the cM+M_S form for other norms and the new counterexample, by computation; §1.4, the only consumer, unaffected; fingerprint record (strengthened) correct; description against the head. Seeded sample lies in untouched text; only §0.5's p.13 locator, now relied on, was checked. Dependency check 0 problems, section check 0 findings, no new supplier gap, Suggested.lean elaborates cleanly (no declarations). One small correction to the description; one format note (brace exponent, line 316); two small corrections and two format notes in untouched text (seven inherited contracts, three citation lists with a singular or bare opener, §5.8 Check, SM3 label).",
+  "text": "fb7f40bf333ba758",
+  "supplier_gaps": "add"
+ }
+}
