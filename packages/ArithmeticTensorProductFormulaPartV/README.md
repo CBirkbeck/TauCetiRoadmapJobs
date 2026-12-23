@@ -1,6 +1,6 @@
 # Roadmap: arithmetic tensor product formula, part V
 
-**Summary.** The family of ten roadmaps to which this part belongs serves three end goals, each stated given named inputs: for an elliptic curve over ℚ, every zero of the completed L-function lies on the central line Re s = 1 (ZerosOfEllipticLFunctions) and the rank equals the order of the L-function at s = 1 (RankAndOrderOfVanishing); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TateShafarevichFiniteness). It reaches them through ArithmeticTensorProductFormulaPartIX, which closes the family's induction giving flats over ℚ in every dimension with three statements that earlier parts of the family state as hypotheses and this part proves: the barrier class of ArithmeticTensorProductFormulaPartIV, the mesh hypothesis of ArithmeticTensorProductFormulaPartVI and the orientation class of ArithmeticTensorProductFormulaPartVIII; the collection's formal proofs of the three end goals take the family's modular prices as a hypothesis, and its arithmetic statements, derived from flats over ℚ, enter the proof that the order is at most the rank.
+**Summary.** The family of ten roadmaps to which this part belongs serves three end goals, each stated given named inputs: for an elliptic curve over ℚ, every zero of the completed L-function lies on the central line Re s = 1 (ZerosOfEllipticLFunctions) and the rank equals the order of the L-function at s = 1 (RankAndOrderOfVanishing); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TateShafarevichFiniteness). It reaches them through ArithmeticTensorProductFormulaPartIX, which closes the family's induction giving flats over ℚ in every dimension with three statements that earlier parts of the family state as hypotheses and this part proves: the barrier class of ArithmeticTensorProductFormulaPartIV, the mesh hypothesis of ArithmeticTensorProductFormulaPartVI where some ℝ^k with k ≥ 1 carries no flat over ℚ, and the orientation class of ArithmeticTensorProductFormulaPartVIII; the collection's formal proofs of the three end goals take the family's modular prices as a hypothesis, and its arithmetic statements, derived from flats over ℚ, enter the proof that the order is at most the rank.
 
 Layers 1–7 involve no tensor. A *class* 𝒞 of pseudometrics (ArithmeticTensorPricesPartII) gives on every nonempty finite set a closed set of Busemann convex pseudometrics with the crossing inequality, stable under pull-backs and positive multiples and admitting a point at every fraction of a segment. A member on an arbitrary set is a function whose finite pull-backs are all members. 𝒞 *excludes the k-cube* when the distance |s Δ t|^(1/2) on the subsets of {1, …, k} is not a member. The wire pseudometrics of dual-test prices over a field K form a class 𝒞_K, and ℝ^k lies in 𝒞_K exactly when ℝ^k carries a flat over K.
 
@@ -272,7 +272,7 @@ Locators: OAI26lib HeckeWeil/Flats/Euc/Cube.lean (corner, corner_neg, corner_sq,
 - *k = 0.* Q_0 and ℝ^0 are one point each, and (e) holds trivially.
 - *k = 1.* With 1.4(viii), (e) says that if some member has a positive distance, then the line lies in 𝒞, which is (g).
 - *k = 2.* ArithmeticTensorPricesPartII §6.2(a) is stronger here: any violation of the four-point condition suffices, while (e) asks for the square.
-- *(f) needs exclusion.* In the Euclidean class of ℝ^k (1.4(x)), the corners realise d² = |s Δ t| exactly, so no η > 0 separates them.
+- *(f) needs exclusion.* At k = 1 in the line class, which does not exclude the 1-cube (1.4(ix)), the pull-back of the distance of ℝ along ∅ ↦ 0, {1} ↦ 1 realises d² = |s Δ t| exactly, so no η > 0 separates the members on Q_1 from it. The same happens for every k in a class in which ℝ^k lies, such as the Euclidean class of ℝ^k given a flat on ℝ^k (1.4(x)).
 - *(g) needs a nonzero member.* The zero class, with 𝒞(I) = {0} for every I, has no nonzero member and does not contain the line class: the distance of ℝ at the two points 0 and 1 is not 0.
 
 ### Examples
@@ -330,7 +330,7 @@ Locators: OAI26lib HeckeWeil/Flats/Euc/Parallel.lean (meet, displacement, lamp, 
 **Checks.**
 
 - *Equality in dimension 1.* For k = 1 and o = 1/2, the axis (−1, 1) gives ‖o + l‖ = 1/2 + l for l ≥ −1/2, so the bound d(f 0, g 0) + l ≤ ‖o − lamp_l(−1, 1)‖ is an equality.
-- *Exclusion is needed.* The two lines of 3.1's Check have D = 0.8 > 0, in the Euclidean class of the plane, which does not exclude the 2-cube.
+- *Exclusion is needed.* The two lines of 3.1's Check have D = 0.8 > 0, in the Euclidean class of the plane over a field of characteristic 0 (1.4(x), with the status 1.4 gives it), which does not exclude the 2-cube.
 - *The line class.* Two isometric charts of ℝ into a member of the line class at bounded distance compose with φ to translations of the same orientation, so D = 0, as (c) predicts at k = 1.
 
 ### Examples
@@ -417,8 +417,8 @@ Locators: OAI26lib HeckeWeil/Flats/Euc/Gain.lean (Gain, gain). OAI26 Lemma 11.3 
 
 **Checks.**
 
-- *k = 1 and a nonzero member.* On G = ℤ/2 let d(0, 1) = 1 (a multiple of the distance of Q_1, so a member of every class with a nonzero member). It is concentrated at 0, and shift_(d²)(1) = 1. At w = 1, Gain_𝒞(1, ρ, τ) would need 1 ≤ ρ, so it fails for every ρ < 1, as it must: such a class does not exclude the 1-cube.
-- *The zero class.* Every shift is 0, so Gain holds for every ρ ≥ 0 and every τ. It fails for ρ < 0: at k = 1, G = ℤ/2, d = 0 and w = 1 the conclusion reads 0 ≤ ρ.
+- *k = 1 and a nonzero member.* On G = ℤ/2 let d(0, 1) = 1 (a multiple of the distance of Q_1, so a member of every class with a nonzero member). It is concentrated at 0, and shift_(d²)(1) = 1. At w = 1, Gain_𝒞(1, ρ, τ) would need 1 ≤ ρ, so it fails for every ρ < 1 and τ ≥ 0, as it must: such a class does not exclude the 1-cube.
+- *The zero class.* Every shift is 0, so Gain holds for every ρ ≥ 0 and every τ. It fails for ρ < 0 and τ ≥ 0: at k = 1, G = ℤ/2, d = 0 and w = 1 the conclusion reads 0 ≤ ρ. For τ < 0 no member is concentrated at τ·w, since a scatter is at least 0, so Gain_𝒞(k, ρ, τ) holds for every class and every ρ.
 - *Concentration is needed.* In the line class, which excludes the 2-cube (1.4(ix)), take k = 2, G = (ℤ/2)², wt(x) the number of coordinates equal to 1, and d(x, y) = |wt(x) − wt(y)|. Then shift_(d²)((1, 0)) = shift_(d²)((0, 1)) = 1, while shift_(d²)((1, 1)) is the mean of 4, 0, 0, 4, which is 2 = k·w at w = 1. So without the concentration hypothesis no ρ < 1 works. This member is concentrated at e only for e ≥ 2: x ↦ d(x, x + (1, 1))² takes the values 4, 0, 0, 4 and has scatter 2, so it is not concentrated at τ·w for τ < 2, and the τ of (e) is less than 1.
 - *The constants.* For k = 2 and θ = η/2 with η = 1/2, ρ = 1 − 1/16 = 0.9375 and τ = 1/128 = 0.0078125.
 
@@ -991,7 +991,7 @@ The parameter inequalities at S = 11 (10.1); scales in every dimension k ≥ 1 a
 ## Worked examples
 
 - *The line class.* Pull-backs of the distance of ℝ form a class that contains the 1-cube and excludes every larger cube (1.4). Every class with a nonzero member contains it (2.3). In it, two isometric charts of ℝ at bounded distance coincide up to translation (3.2). The hypercube with coordinate flips is not a mesh for it once there are 2^64 ports (6.1).
-- *Two parallel lines in the plane* at height 0.8: the nearest offset is −0.3 and the cross distances are 0.64 + (x − y)², as 3.1 says. The configuration contains a square, so it lies in no class that excludes the 2-cube (3.2).
+- *Two parallel lines in the plane* at height 0.8: the nearest offset is −0.3 and the squared cross distances are 0.64 + (x − y)², as 3.1 says. The configuration contains a square, so it lies in no class that excludes the 2-cube (3.2).
 - *The return rail* on k axes with 2^n letters is paid at 2k·n, and every price at a tariff with c_C = 0 gives it exactly 2k·n·ln 2 (9.1). So the obstruction 9.3 forbids any cost below 2k·n − 3(4k + 2) − t·(m + k·n) for an approximation of it.
 
 ## Downstream consumers

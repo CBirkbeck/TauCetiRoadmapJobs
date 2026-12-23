@@ -47,10 +47,13 @@ Busemann convexity (2.1), (H2) is the CN inequality along a geodesic segment
   `d(f x, g(o + y))² = 0.64 + (x − y)²`.
 - The bound on `d(f x, g x)` is needed: in `ℝ²`, `f x = (x, 0)` and `g x = (0, x)` have
   `d(f z, g z) = √2 |z|`, while `d(f 0, g 0) = 0`, so translation invariance fails.
-- (H2) is needed: in `ℝ²` with the `ℓ∞` distance, `f x = (x, 0)` and `g y = (y, 1)` are isometric
-  embeddings at distance `1`, every `o` with `|o| ≤ 1` minimises `y ↦ d(f 0, g y)`, with `D = 1`,
-  and at `o = 0`, `d(f 1, g 0)² = 1` is not `D² + 1 = 2`. (H2) fails at `x = y = 0`, `y′ = 1`, `t = 1/2`:
-  `d(f 0, g(1/2))² = 1 > 3/4`.
+- (H1) alone is not enough: in `ℝ²` with the `ℓ∞` distance, `f x = (x, 0)` and
+  `g y = (y, 1)` are isometric embeddings at distance `1`, and (H1) holds, since
+  `d(f a, g b) = max(|a − b|, 1)` and `u ↦ max(|u|, 1)` is convex. Every `o` with `|o| ≤ 1`
+  minimises `y ↦ d(f 0, g y)`, with `D = 1`, and at `o = 0`, `d(f 1, g 0)² = 1` is not
+  `D² + 1 = 2`. (H2) fails at `x = y = 0`, `y′ = 1`, `t = 1/2`: `d(f 0, g(1/2))² = 1 > 3/4`; and
+  (H3) fails at `f 0, g 1, g 2, f 1`, whose squared diagonals sum to `4 + 1 = 5` while the four
+  squared sides sum to `4`.
 
 *Needs:* 1.3 (quadrilateral inequality), 2.1; Tau Ceti `TauCeti.IsGeodesicSegment.dist_sq_le`,
 `TauCeti.isGeodesicSegment_lineMap`, `TauCeti.IsGeodesicSegment.comp_isometry`; Mathlib
