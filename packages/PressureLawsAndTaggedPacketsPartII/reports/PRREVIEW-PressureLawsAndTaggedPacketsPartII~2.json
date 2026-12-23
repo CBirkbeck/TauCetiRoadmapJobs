@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartII~2",
+  "head": "fa88cf9f3cf562170ba0398e86c21414700ab299",
+  "pr": 8410,
+  "folder": "PressureLawsAndTaggedPacketsPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 made independently and stopped there; nothing else was reviewed. Opened in the cached OAI26lib extractions: Mean.lean, PF/Characters.lean, PF.lean, Aero/Chipped.lean, Aero/Result.lean, Config/Cost.lean, Chip/Interface.lean, Scene/Prices.lean; the filed text section 8; two web searches (a refereed statement of 2.8(b): none found; Day 1957 citation confirmed). The library carries 2.8(a) only; 2.8(b), the lead headline, is the README's own sharpening and decision 1 does not cover it. The automatic checks all passed at this head and were not weighed.",
+  "text": "83c4ef6bf2b39802",
+  "supplier_gaps": "add"
+ }
+}
