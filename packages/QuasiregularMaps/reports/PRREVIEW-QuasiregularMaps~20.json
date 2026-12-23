@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiregularMaps~20",
+  "head": "e177323693c4b2beb8bd97b9c64a8a3fe35d1c96",
+  "pr": 7280,
+  "folder": "QuasiregularMaps",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 196 changed lines since a13636c. Checked: every changed passage (Layer 1 Jacobian supplier moved to Tau Ceti's Orientation.orientedJacobian, eight In Tau Ceti lines, the Needs line of 2.7, the locators of 4.1-4.2, Suggested.lean); 21 library declarations opened at the pin; seeded targets 1.1, 1.5, 2.7, 3.2, 4.1 against MartioRickmanVaisala1969 and HeikkilaPankka2025; three supplier citations resolved on main; dependency check 0 problems, section check 0 findings, elaboration with one sorry warning only, one-tactic probe negative; fingerprint kinds read; all four remarks of the previous review repaired or no longer applicable. Three small corrections (description out of date after #5316 merged; two README sentences on what Suggested.lean states; Conventions still naming the former supplier of J(A)) and one format note.",
+  "text": "27e025ec99b9a0f7",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e177323693c4b2beb8bd97b9c64a8a3fe35d1c96",
+   "head": "caeb1e8895719cdfa4a862595c71be8ccb286348",
+   "findings": 3,
+   "lines": 18,
+   "folders": [
+    "QuasiregularMaps"
+   ],
+   "corrections": true
+  }
+ }
+}
