@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SUTypeUnitaryReconstruction~4",
+  "head": "fcf746934f9938058c9a25cf0da4971251bb1721",
+  "pr": 6723,
+  "folder": "SUTypeUnitaryReconstruction",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01 (deprecated import) repaired; C01-C04, C06, C07, N01-N04 repaired; C05 partly (continued as R01: 1.1 cites TypeAHeckeAlgebras 3.7 for a bound on *-representations it does not state). All nine sections sampled against Jordans arXiv v2 (TeX and text) and Neshveyev-Yamashita arXiv v2: 34 locators; the README's reading of the exponent printed in Jordans Theorems 6.7/7.7 confirmed from the TeX. 16 supplier citation rows resolved on main. Automatic checks all passed; dependency check 0 problems, section check 0 findings, sign check 0 problems; Suggested.lean elaborates with three sorry warnings only; one-tactic probe closes the third theorem by unfolding (C02). Kazhdan-Wenzl, Wenzl 1988, Fulton-Harris and the published Jordans not read.",
+  "text": "16cc6befeb24975f",
+  "supplier_gaps": "add"
+ }
+}
