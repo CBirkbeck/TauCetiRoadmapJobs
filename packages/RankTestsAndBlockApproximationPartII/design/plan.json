@@ -1,0 +1,1397 @@
+{
+  "roadmap": "RankTestsAndBlockApproximationPartII",
+  "title": "Rank tests and block approximation, Part II — codes, frames and the extraction of tuples",
+  "parent": "RankTestsAndBlockApproximation",
+  "summary": "End goal: the two theorems DivisorClassesOnSurfacesOverFiniteFields states given named inputs (line-bundle classes spanning the Frobenius-fixed part of ℓ-adic H²(1) for smooth projective schemes of dimension at most 2 over finite fields; finite Tate–Shafarevich groups and the Birch–Swinnerton-Dyer rank and leading-coefficient formula for abelian varieties over global function fields), served through the linear algebra of the manuscript's frames, which the formal library uses only to compress jets. Corners (spaces with two commuting nilpotent endomorphisms) and their freeness, staircases and tails; codes over 2d sites, goodness and its stability under extensions, direct sums and iterated extensions; strips, frames and the tuple of a frame; and the extraction theorem over every field with at least 2d elements: good codes give tuples, determined up to (1/N)-nearness, compatible with products and descending approximability along iterated extensions. Layer 1 proves common complements of finitely many subspaces and transport along equal kernels in general; the corners rest on the box-monomial basis of A_(m,B) = k[x, t]/(x^m, t^B), derived from Tau Ceti's standard-monomial bases, and on the length test for freeness and the monomial ideals of truncated polynomial rings, planned as the additions DeformationAndDerivedPatchingAlgebra §7.11 and ZeroDimensionalIdeals §2.5 at the ends of their Layer 7 and Layer 2; the formal library's direct routes (freeness by a count of dimensions, staircase quotients in synthesis coordinates) are written out beside them.",
+  "baseline": {
+    "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+    "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+  },
+  "layers": [
+    {
+      "key": "1",
+      "title": "Common complements and transport along equal kernels",
+      "targets": [
+        {
+          "id": "1.1",
+          "kind": "theorem",
+          "name": "Submodule.exists_common_complement_of_card_lt",
+          "statement": "Let f_i : X → Z_i, i in a finite set I, be surjective linear maps onto spaces of one finite dimension n over a field K with #I < #K. Then some subspace U ⊆ X is mapped bijectively onto Z_i by every f_i. In particular finitely many subspaces of one codimension of a finite-dimensional space have a common complement.",
+          "hypotheses": [
+            "K a field",
+            "X any K-space",
+            "I finite with #I < #K (every finite I when K is infinite)",
+            "f_i surjective onto spaces of one finite dimension n"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Frame.lean (simultaneous): K infinite, X finite-dimensional, I nonempty; the form with #I < #K is not in the library"
+          },
+          "prerequisites": [
+            "mathlib:Submodule.iUnion_ssubset_of_forall_ne_top_of_card_lt",
+            "mathlib:LinearMap.injective_iff_surjective_of_finrank_eq_finrank"
+          ],
+          "api": [
+            {
+              "name": "Submodule.exists_isCompl_forall_of_card_lt",
+              "role": "specialisation",
+              "statement": "finitely many subspaces of one codimension of a finite-dimensional space, fewer than #K, have a common complement"
+            },
+            {
+              "name": "Submodule.exists_bijOn_forall_of_infinite",
+              "role": "specialisation",
+              "statement": "the case K infinite, with no bound on #I"
+            }
+          ],
+          "tests": [
+            {
+              "name": "three lines over F₂",
+              "kind": "non-example",
+              "statement": "the three lines of F₂² have no common complement; here #I = 3 > 2 = #K"
+            },
+            {
+              "name": "two lines over F₂",
+              "kind": "compatibility",
+              "statement": "two lines of F₂² have the third as a common complement although #I = #K, as Tau Ceti Submodule.exists_isCompl_isCompl_of_finrank_eq gives for two subspaces"
+            },
+            {
+              "name": "degenerate",
+              "kind": "degenerate",
+              "statement": "for n = 0 or I empty, U = 0 works"
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "kind": "theorem",
+          "name": "LinearMap.exists_linearEquiv_comp_eq_of_ker_eq",
+          "statement": "Let α : Z → X and β : Z → Y be linear maps with ker α = ker β, where X and Y are finite-dimensional of the same dimension. Then β = u ∘ α for some linear isomorphism u : X → Y.",
+          "hypotheses": [
+            "Z any space",
+            "X, Y finite-dimensional with dim X = dim Y",
+            "ker α = ker β"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Near.lean (gauge)"
+          },
+          "prerequisites": [
+            "mathlib:LinearMap.quotKerEquivRange",
+            "mathlib:LinearEquiv.ofFinrankEq",
+            "mathlib:Submodule.exists_linearEquiv_restrict_eq"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "different dimensions",
+              "kind": "non-example",
+              "statement": "α the identity of k and β the inclusion k → k² have equal kernels but no isomorphism k → k² exists"
+            },
+            {
+              "name": "zero maps",
+              "kind": "degenerate",
+              "statement": "for α = β = 0 every isomorphism X → Y works"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "title": "Corners",
+      "targets": [
+        {
+          "id": "2.1",
+          "kind": "definition",
+          "name": "Corner",
+          "statement": "A corner is a space J with endomorphisms x and t; monomials x^i t^j, 𝔪J = xJ + tJ, tails tail_n = x^nJ + t^nJ with quotient map sq_n, staircases stair_κ = Σ_(i<m) x^i t^κ(i) J. It obeys the laws (m, B) if xt = tx, x^m = 0, t^B = 0, and has size (m, B, r) if J is finite-dimensional, dim J = rmB and dim J/𝔪J ≤ r. Morphisms commute with x and t. The coarse corner is (J, x^P, t^P); the opposite monomial of (i, j) is x^(m−1−i) t^(B−1−j); the synthesis map of f : V → J is z ↦ Σ x^i t^j f(z_ij). Under the laws J is a module over A_(m,B) = k[x, t]/(x^m, t^B), with tails and staircases monomial ideals times J. The classes of the box monomials x^i t^j (i < m, j < B) form a k-basis of A_(m,B), and for m, B ≥ 1 it is local with maximal ideal (x, t), residue field k and (x, t)^(m+B−1) = 0.",
+          "hypotheses": [
+            "k a field",
+            "m, B, r, P ∈ ℕ",
+            "κ : [m] → ℕ"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Codes.lean (Corner, Corner.mon, Corner.tail, Corner.square, Corner.stair, Corner.Laws, Corner.Size, Corner.Hom); Extraction/Corner.lean (Laws.vanish, Laws.add, synth, flipMon, coarse, Laws.coarse, coarse_mon, Hom.mon_map, Hom.mon_map_eq, Hom.stair, Hom.stair_map_eq, Hom.tail_map_eq, Hom.sq)"
+          },
+          "prerequisites": [
+            "tauceti:MonomialOrder.isGroebnerBasis_self",
+            "tauceti:MonomialOrder.IsGroebnerBasis.basisQuotient",
+            "tauceti:MonomialOrder.standardMonomials",
+            "mathlib:MvPolynomial.aeval",
+            "mathlib:Algebra.isMulCommutative_adjoin",
+            "mathlib:Module.compHom",
+            "mathlib:Ideal.Quotient.liftₐ",
+            "mathlib:MvPolynomial.mem_ideal_span_monomial_image",
+            "mathlib:MonomialOrder.degree_mem_support",
+            "mathlib:IsNilpotent.isUnit_add_left_of_commute",
+            "mathlib:IsNilpotent.not_isUnit",
+            "mathlib:IsLocalRing.of_nonunits_add"
+          ],
+          "api": [
+            {
+              "name": "Corner.Laws.module",
+              "role": "constructor",
+              "statement": "a corner obeying the laws (m, B) is an A_(m,B)-module with x and t acting as given; morphisms are the A_(m,B)-linear maps"
+            },
+            {
+              "name": "Corner.stair_antitone",
+              "role": "structure",
+              "statement": "κ ≤ κ′ pointwise gives stair_κ′ ⊆ stair_κ; for m ≥ 1, κ = 0 gives J"
+            },
+            {
+              "name": "Corner.Hom.map_stair",
+              "role": "structure",
+              "statement": "a morphism maps monomial images, staircases and tails into (onto, when onto) those of the target"
+            },
+            {
+              "name": "Corner.Laws.coarse",
+              "role": "constructor",
+              "statement": "the laws (aP, bP) give the laws (a, b) for the coarse corner, whose tail_1 is tail_P"
+            }
+          ],
+          "tests": [
+            {
+              "name": "A_(2,2)",
+              "kind": "computation",
+              "statement": "A_(2,2) by multiplication obeys the laws (2, 2) and has size (2, 2, 1)"
+            },
+            {
+              "name": "zero endomorphisms",
+              "kind": "non-example",
+              "statement": "k⁴ with x = t = 0 obeys the laws (2, 2) and has dimension 4 but dim J/𝔪J = 4 > 1"
+            },
+            {
+              "name": "two staircases",
+              "kind": "computation",
+              "statement": "in A_(2,2), κ = (1, 0) gives 𝔪J and κ = (0, 1) gives J"
+            },
+            {
+              "name": "the box is strict",
+              "kind": "computation",
+              "statement": "A_(2,3) has dimension 6 with basis 1, t, t², x, xt, xt²; xt² ≠ 0 while x² = 0, against 12 for exponents up to (m, B)"
+            },
+            {
+              "name": "m = 0",
+              "kind": "degenerate",
+              "statement": "X^0 = 1 lies in the ideal, so A_(0,B) = 0 with an empty box, and is not local"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "kind": "theorem",
+          "name": "Corner.Laws.synth_surjective",
+          "statement": "If J obeys the laws (m, B) and f : V → J is linear with sq_1 ∘ f onto J/𝔪J, then the synthesis map of f is onto.",
+          "hypotheses": [
+            "J obeys the laws (m, B)",
+            "sq_1 ∘ f surjective"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Corner.lean (Laws.generate)"
+          },
+          "prerequisites": [
+            "target:2.1"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "A_(2,2) with f(1) = 1",
+              "kind": "computation",
+              "statement": "the synthesis map is a bijection k⁴ → A_(2,2)"
+            },
+            {
+              "name": "f(1) = x",
+              "kind": "non-example",
+              "statement": "sq_1 ∘ f = 0 and the image is the ideal (x) = span{x, xt}"
+            },
+            {
+              "name": "m = 0",
+              "kind": "degenerate",
+              "statement": "the laws force J = 0"
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "kind": "theorem",
+          "name": "Corner.free_of_size",
+          "statement": "(a) If J obeys the laws (m, B) and has size (m, B, r) with mB > 0, then dim J/𝔪J = r, the synthesis map of every section of sq_1 is bijective, and J is free of rank r over A_(m,B) with every lift of a basis of J/𝔪J a basis. (b) If the synthesis map of f is bijective and the opposite monomial of p kills syn_f(z), then z_p = 0.",
+          "hypotheses": [
+            "J obeys the laws (m, B)",
+            "(a) J has size (m, B, r) and mB > 0",
+            "(b) syn_f bijective"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Corner.lean (Full, Full.head, flipMon, Laws.zero_coeff)"
+          },
+          "prerequisites": [
+            "gap:length-test-for-freeness",
+            "target:2.1",
+            "target:2.2",
+            "mathlib:LinearMap.exists_rightInverse_of_surjective",
+            "mathlib:LinearMap.finrank_le_finrank_of_surjective",
+            "mathlib:LinearMap.injective_iff_surjective_of_finrank_eq_finrank"
+          ],
+          "api": [
+            {
+              "name": "Corner.Size.finrank_head",
+              "role": "structure",
+              "statement": "dim J/𝔪J = r"
+            },
+            {
+              "name": "Corner.Size.synth_bijective",
+              "role": "structure",
+              "statement": "the synthesis map of a section of sq_1 is bijective"
+            },
+            {
+              "name": "Corner.Size.free",
+              "role": "constructor",
+              "statement": "J is a free A_(m,B)-module of rank r"
+            },
+            {
+              "name": "Corner.coeff_eq_zero_of_oppMon",
+              "role": "characterisation",
+              "statement": "the opposite monomial of p kills syn_f(z) only if z_p = 0"
+            }
+          ],
+          "tests": [
+            {
+              "name": "mB > 0",
+              "kind": "non-example",
+              "statement": "for m = 0 the zero corner has size (0, B, r) for every r"
+            },
+            {
+              "name": "r copies",
+              "kind": "computation",
+              "statement": "A_(m,B)^r has size (m, B, r) with the unit vectors a basis of J/𝔪J"
+            },
+            {
+              "name": "monomial against opposite monomial",
+              "kind": "non-example",
+              "statement": "in A_(2,2), xt kills syn_f(z) = xt with z_11 = 1; the opposite monomial 1 does not"
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "kind": "theorem",
+          "name": "Corner.finrank_quotient_stair",
+          "statement": "For J obeying the laws (m, B) of size (m, B, r) with mB > 0: (a) for κ : [m] → ℕ with hull κ̂(i) = min(B, min_(i′≤i) κ(i′)), stair_κ = stair_κ̂ and dim J/stair_κ = r·Σ_i κ̂(i), and v ∈ stair_κ exactly when the opposite monomials of the (i, j) with j < κ̂(i) kill v; (b) for every n, dim J/tail_n = r·min(n, m)·min(n, B), and v ∈ tail_n exactly when the opposite monomials of the (i, j) with i < min(n, m), j < min(n, B) kill v.",
+          "hypotheses": [
+            "J obeys the laws (m, B) and has size (m, B, r)",
+            "mB > 0",
+            "κ : [m] → ℕ arbitrary",
+            "n ∈ ℕ arbitrary"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Corner.lean (Full.info; Full.stair for κ antitone with values at most B; Full.tail for n ≤ m, B); general κ and n are not in the library"
+          },
+          "prerequisites": [
+            "gap:monomial-ideals-of-truncated-polynomial-rings",
+            "target:2.1",
+            "target:2.3"
+          ],
+          "api": [
+            {
+              "name": "Corner.stair_eq_stair_hull",
+              "role": "structure",
+              "statement": "stair_κ = stair_κ̂"
+            },
+            {
+              "name": "Corner.mem_stair_iff",
+              "role": "characterisation",
+              "statement": "the opposite-monomial test for staircases"
+            },
+            {
+              "name": "Corner.finrank_quotient_tail",
+              "role": "structure",
+              "statement": "dim J/tail_n = r·min(n, m)·min(n, B)"
+            },
+            {
+              "name": "Corner.mem_tail_iff",
+              "role": "characterisation",
+              "statement": "the opposite-monomial test for tails"
+            }
+          ],
+          "tests": [
+            {
+              "name": "the hull is needed",
+              "kind": "non-example",
+              "statement": "in A_(2,2), κ = (0, 1) has hull (0, 0), quotient 0, whereas Σκ = 1"
+            },
+            {
+              "name": "κ = (1, 0)",
+              "kind": "computation",
+              "statement": "the quotient has dimension 1, tested by the opposite monomial xt"
+            },
+            {
+              "name": "extremes",
+              "kind": "degenerate",
+              "statement": "κ = 0 gives J; κ ≥ B gives 0 and quotient rmB; tail_0 = J"
+            },
+            {
+              "name": "beyond the window",
+              "kind": "computation",
+              "statement": "for n = m + 1 ≤ B, tail_n = t^nJ has codimension rmn, not rn²"
+            }
+          ]
+        },
+        {
+          "id": "2.5",
+          "kind": "theorem",
+          "name": "Corner.coarse_synth_bijective",
+          "statement": "If J obeys the laws (aP, bP), f : V → J has sq_P ∘ f onto J/tail_P, and dim J = ab·dim V, then z ↦ Σ_(i<a, j<b) x^(iP) t^(jP) f(z_ij) is a bijection V^([a]×[b]) → J.",
+          "hypotheses": [
+            "J, V finite-dimensional",
+            "J obeys the laws (aP, bP)",
+            "sq_P ∘ f surjective",
+            "dim J = ab·dim V"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Corner.lean (Laws.coarse_bij)"
+          },
+          "prerequisites": [
+            "gap:length-test-for-freeness",
+            "target:2.1",
+            "target:2.2",
+            "mathlib:LinearMap.injective_iff_surjective_of_finrank_eq_finrank"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "A_(4,4) at P = 2",
+              "kind": "computation",
+              "statement": "with V = span{1, x, t, xt}, the monomials x^(2i+i′) t^(2j+j′) run once through the box; 16 = 2·2·4"
+            },
+            {
+              "name": "degenerate",
+              "kind": "degenerate",
+              "statement": "a, b or P = 0 forces J = 0 and both sides 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "title": "Setups and codes",
+      "targets": [
+        {
+          "id": "3.1",
+          "kind": "definition",
+          "name": "Setup",
+          "statement": "Fix d ≥ 2. A setup is (c, h, L, N, b) ∈ ℕ⁵ with h ≥ 1, L ≥ d(h + 6), N ≥ 1, b ≥ (2ch + 2)(1 + dhL)N; P = b², m = hP, B = LP, s = (h + 6)P; letters Λ = [d] × [h] × [L]; sites Y_i, W_i (i < d). A family κ_σ : [m] → ℕ, one per site, is allowed if each κ_σ is antitone and Σ_σ κ_σ(j) ≤ d(s − j) − c for j < m. Then 2 ≤ b ≤ P ≤ m, c ≤ P, s = m + 6P, ds ≤ B, d(s − j) > c for j < m, and every value of an allowed family is at most B.",
+          "hypotheses": [
+            "d ≥ 2",
+            "h ≥ 1",
+            "L ≥ d(h + 6)",
+            "N ≥ 1",
+            "b ≥ (2ch + 2)(1 + dhL)N"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Codes.lean (Setup, Setup.P, Setup.m, Setup.B, Setup.s, Setup.Λ, Site, Y, W, Setup.Allowed); Extraction/Taper.lean (b_pos, b_le, Ppos, Pm, s_eq, ds, PB, Allowed.le)"
+          },
+          "prerequisites": [],
+          "api": [
+            {
+              "name": "Setup.ds_le_B",
+              "role": "structure",
+              "statement": "ds ≤ B and P ≤ B"
+            },
+            {
+              "name": "Setup.Allowed.le_B",
+              "role": "structure",
+              "statement": "every value of an allowed family is at most B"
+            }
+          ],
+          "tests": [
+            {
+              "name": "smallest setup",
+              "kind": "computation",
+              "statement": "d = 2, c = 0, h = 1, L = 14, N = 1 gives least b = 58, P = m = 3364, B = 47096, s = 23548, ds = B"
+            },
+            {
+              "name": "an allowed family",
+              "kind": "computation",
+              "statement": "1 at Y_0 and 0 elsewhere is allowed"
+            },
+            {
+              "name": "hulls",
+              "kind": "compatibility",
+              "statement": "an allowed κ_σ is its own hull in the sense of 2.4"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "kind": "definition",
+          "name": "Code",
+          "statement": "A code has a corner J_σ at each site, a space S of sections and linear evaluations ev_σ : S → J_σ. For a setup q it obeys the laws if every corner obeys (m, B); it has size (q, r) if it obeys the laws of q, every corner has size (m, B, r), S is finite-dimensional and dim S ≤ r·Σ_(j<m)(d(s − j) + c); it is layered if for j < m, κ with Σ_σ κ_σ ≤ d(s − j) − c and v, some u has ev_σ(u) − x^j v_σ ∈ x^(j+1)J_σ + x^j t^(κ_σ)J_σ; it is good of rank r if it has size (q, r) and interpolates every v modulo stair_(κ_σ) for every allowed κ.",
+          "hypotheses": [
+            "q a setup",
+            "r ∈ ℕ"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Codes.lean (Code, Code.J, Code.Laws, Code.Size, Code.Layer, Code.Good); Extraction/Strips.lean (Good.full)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.3",
+            "target:3.1"
+          ],
+          "api": [
+            {
+              "name": "Code.Good.free",
+              "role": "structure",
+              "statement": "the corners of a code good of rank r are free of rank r over A_(m,B)"
+            },
+            {
+              "name": "Code.good_iff_surjective",
+              "role": "characterisation",
+              "statement": "for allowed κ, goodness says S → Π_σ J_σ/stair_(κ_σ) is onto"
+            }
+          ],
+          "tests": [
+            {
+              "name": "zero code",
+              "kind": "degenerate",
+              "statement": "the zero code is good of rank 0 for every setup"
+            },
+            {
+              "name": "no sections",
+              "kind": "non-example",
+              "statement": "A_(m,B) at every site with S = 0 has size (q, 1) but is not good of rank 1"
+            },
+            {
+              "name": "rank is determined",
+              "kind": "characterisation",
+              "statement": "a code with a nonzero corner is good of at most one rank"
+            },
+            {
+              "name": "identity operators",
+              "kind": "non-example",
+              "statement": "k^(mB) at every site with x = t the identity and S = 0: each corner has dimension mB, J/𝔪J = 0 and every staircase is J, so every value is interpolated; but x^m ≠ 0, so the laws fail, the code has no size (q, 1) and is not good of rank 1, as the freeness of good corners requires"
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "kind": "definition",
+          "name": "Code.Hom",
+          "statement": "Morphisms of codes (a map of sections and corner morphisms commuting with evaluations), isomorphisms, site-injective morphisms; D an extension of E by A when A → D → E is short exact on sections and at every corner; Iter(A, n, D), the least relation with Iter(A, 1, D) for an isomorphism A → D and Iter(A, n′ + n″, D) for D an extension of R by L with Iter(A, n′, L), Iter(A, n″, R) and D obeying the laws; products Π_i A_i and copies A^I.",
+          "hypotheses": [
+            "q a setup",
+            "I any type"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Codes.lean (Code.Hom, Hom.SiteInjective, Hom.Iso, Code.Short, Code.Ext, Code.Iter, Code.pi, Code.copies); CodeHom.lean; Extraction/Sum.lean (Code.single)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:3.2"
+          ],
+          "api": [
+            {
+              "name": "Code.Hom.comp",
+              "role": "constructor",
+              "statement": "morphisms compose; the inverse of an isomorphism is a morphism"
+            },
+            {
+              "name": "Code.pi.lift",
+              "role": "constructor",
+              "statement": "morphisms into a product are families of morphisms into the factors"
+            },
+            {
+              "name": "Code.Iter.pos",
+              "role": "structure",
+              "statement": "Iter(A, n, D) implies n ≥ 1"
+            }
+          ],
+          "tests": [
+            {
+              "name": "exactness without laws",
+              "kind": "non-example",
+              "statement": "k[x, t]/(x^(2m), t^B) is an extension of A_(m,B) by A_(m,B) but does not obey the laws (m, B)"
+            },
+            {
+              "name": "empty product",
+              "kind": "degenerate",
+              "statement": "the product over an empty type is the zero code"
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "kind": "definition",
+          "name": "Code.Frames",
+          "statement": "A frames a tuple τ on Λ when there are H, V : V_τ → S with sq_P ∘ ev_(W_i) ∘ H and sq_P ∘ ev_(Y_i) ∘ V bijective onto J/tail_P, ev_(Y_i)(H v) = Σ_(a<h, b<L) x^(aP) t^(bP) ev_(Y_i)(V(op(i, a, b)v)), and op(i, a, b) = 0 for a + b < h. A agrees with D at rank r when there are f : S′ → S_A, g : S′ → S_D with dim S_A ≤ dim f(S′) + r and, at every site, Σ x^a t^b ev^A(f u_ab) = 0 exactly when Σ x^a t^b ev^D(g u_ab) = 0.",
+          "hypotheses": [
+            "q a setup",
+            "τ a tuple on Λ (RankTestsAndBlockApproximation §1.1)",
+            "r ∈ ℕ"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Codes.lean (Code.Frames, Code.Agrees, Corner.Hom.mon, Code.Hom.agrees)"
+          },
+          "prerequisites": [
+            "roadmap:RankTestsAndBlockApproximation §1.1",
+            "target:2.1",
+            "target:3.1",
+            "target:3.3"
+          ],
+          "api": [
+            {
+              "name": "Code.Hom.agrees",
+              "role": "constructor",
+              "statement": "a site-injective morphism A → D gives agreement at every rank"
+            },
+            {
+              "name": "Code.Agrees.refl",
+              "role": "constructor",
+              "statement": "every code agrees with itself at every rank"
+            }
+          ],
+          "tests": [
+            {
+              "name": "framing fixes dimension",
+              "kind": "characterisation",
+              "statement": "if A frames τ then dim V_τ = dim J_(W_0)/tail_P, which is rP² for a code good of rank r"
+            },
+            {
+              "name": "low letters",
+              "kind": "degenerate",
+              "statement": "for h = 1, op(i, 0, 0) = 0"
+            },
+            {
+              "name": "no common sections",
+              "kind": "degenerate",
+              "statement": "with S′ = 0, A agrees with every D at every rank r ≥ dim S_A"
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "kind": "definition",
+          "name": "Extractor",
+          "statement": "An extractor for k and q maps codes to tuples on Λ with (dim) dim E(A) = rP² and (frames) A frames E(A) for A good of rank r; (agree) E(A) is (1/N)-near E(D) when A, D are good of rank r and agree at rank r; (product) Π_i E(A_i) is (1/N)-near E(Π_i A_i) for finite I and good A_i; (descent) if A is good, Iter(A, n, D), and E(D) is approximable over C with error e, then E(A) is approximable over C with error e + 1/N.",
+          "hypotheses": [
+            "k a field",
+            "q a setup"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Codes.lean (Extractor)"
+          },
+          "prerequisites": [
+            "roadmap:RankTestsAndBlockApproximation §1.1",
+            "roadmap:RankTestsAndBlockApproximation §1.2",
+            "roadmap:RankTestsAndBlockApproximation §1.3",
+            "target:3.2",
+            "target:3.3",
+            "target:3.4"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "empty product",
+              "kind": "degenerate",
+              "statement": "for I empty, (product) compares two tuples of dimension 0, which are 0-near"
+            },
+            {
+              "name": "one copy",
+              "kind": "compatibility",
+              "statement": "for n = 1, (descent) and (agree) through a site-injective isomorphism give the same conclusion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "title": "Goodness",
+      "targets": [
+        {
+          "id": "4.1",
+          "kind": "theorem",
+          "name": "Code.good_of_layered",
+          "statement": "A code of size (q, r) that is layered for q is good of rank r.",
+          "hypotheses": [
+            "q a setup",
+            "A has size (q, r)",
+            "A layered for q"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Proof.lean (Code.of_layer)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:3.1",
+            "target:3.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "rank 0",
+              "kind": "degenerate",
+              "statement": "a code of size (q, 0) is zero, layered and good of rank 0"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "kind": "theorem",
+          "name": "Code.Ext.good",
+          "statement": "Let A → D → E′ be short exact on sections and at every corner, A good of rank r, E′ good of rank t, D obeying the laws of q. Then (a) the quotients by tail_n form right exact sequences, (b) interpolations in E′ lift to D, and (c) D is good of rank r + t.",
+          "hypotheses": [
+            "A good of rank r",
+            "E′ good of rank t",
+            "D obeys the laws of q",
+            "short exact on sections and corners"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Extension.lean (RightExact, Short.lift_mod, ExactRows.right, ExactRows.correct, ExactRows.good, Code.Ext.good)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.3",
+            "target:3.2",
+            "target:3.3",
+            "mathlib:LinearMap.finrank_range_add_finrank_ker"
+          ],
+          "api": [
+            {
+              "name": "Code.Short.rightExact_tail",
+              "role": "structure",
+              "statement": "J^A/tail_n → J^D/tail_n → J^(E′)/tail_n is right exact"
+            },
+            {
+              "name": "Code.Short.lift_interp",
+              "role": "constructor",
+              "statement": "an interpolation of g(v) in E′ lifts to one of v in D"
+            }
+          ],
+          "tests": [
+            {
+              "name": "laws of D",
+              "kind": "non-example",
+              "statement": "the corner k[x, t]/(x^(2m), t^B) between two copies of A_(m,B) does not obey the laws (m, B)"
+            },
+            {
+              "name": "zero subobject",
+              "kind": "degenerate",
+              "statement": "with A = 0, a code obeying the laws and mapping bijectively onto a good code is good"
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "kind": "theorem",
+          "name": "Code.Direct.good",
+          "statement": "If f_i : A_i → D, i in a finite type, form a direct sum (bijective sums on sections and at every corner), then D obeys the laws when every A_i does and is good of rank Σ r_i when every A_i is good of rank r_i. Hence Π_i A_i is good of rank Σ r_i, A^I of rank #I·r, and isomorphisms preserve goodness.",
+          "hypotheses": [
+            "I a finite type",
+            "A_i good of rank r_i"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Sum.lean (Direct, Direct.laws, Direct.good, Hom.Iso.direct, Code.single, direct_pi); Codes.lean (Code.Good.copies)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.3",
+            "target:3.2",
+            "target:3.3"
+          ],
+          "api": [
+            {
+              "name": "Code.good_pi",
+              "role": "specialisation",
+              "statement": "Π_i A_i is good of rank Σ_i r_i"
+            },
+            {
+              "name": "Code.Good.copies",
+              "role": "specialisation",
+              "statement": "A^I is good of rank #I·r"
+            }
+          ],
+          "tests": [
+            {
+              "name": "empty family",
+              "kind": "degenerate",
+              "statement": "the empty product is the zero code, good of rank 0"
+            },
+            {
+              "name": "two copies",
+              "kind": "computation",
+              "statement": "A × A has corners of dimension 2rmB"
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "kind": "theorem",
+          "name": "Code.Iter.good",
+          "statement": "If A is good of rank r and Iter(A, n, D), then D is good of rank n·r; in particular codes isomorphic to a good code are good of the same rank.",
+          "hypotheses": [
+            "A good of rank r",
+            "Iter(A, n, D)"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Proof.lean (Code.Iter.good); Codes.lean (Code.Good.iso)"
+          },
+          "prerequisites": [
+            "target:3.3",
+            "target:4.2",
+            "target:4.3"
+          ],
+          "api": [
+            {
+              "name": "Code.Good.iso",
+              "role": "specialisation",
+              "statement": "goodness passes along isomorphisms"
+            }
+          ],
+          "tests": [
+            {
+              "name": "A × A",
+              "kind": "compatibility",
+              "statement": "Iter(A, 2, A × A) gives rank 2r, as 4.3 does"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "title": "Strips and frames",
+      "targets": [
+        {
+          "id": "5.1",
+          "kind": "construction",
+          "name": "Setup.strip",
+          "statement": "Root ρ = W_0; sides H (payer Y_0, weight 1 at every Y_i) and V (payer W_1, weight d at W_1); taper(j) = b ∸ (j ∸ P), credit(a) = 5dP − 2dab − c, strip_(s,a)(σ, j) = ab + weight_s(σ)(m + P − j) + [σ = payer_s](credit(a) − taper(j)), and bumps adding taper(j) at one site. Each strip and bump is allowed, Σ_σ strip + taper + c = d(s − j), credit ≥ P ≥ taper, Σ_j taper(j) ≤ Pb + P.",
+          "hypotheses": [
+            "q a setup",
+            "a < b",
+            "j < m"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Taper.lean (root, Side, payer, weight, query_root, query_H, query_V, payer_pos, sum_weight, taper, credit, strip, strip_query, strip_H, strip_cost, allowed, bump, bump_allowed, sum_taper)"
+          },
+          "prerequisites": [
+            "target:3.1"
+          ],
+          "api": [
+            {
+              "name": "Setup.strip_allowed",
+              "role": "structure",
+              "statement": "strip_(s,a) and its bumps are allowed"
+            },
+            {
+              "name": "Setup.strip_sum",
+              "role": "structure",
+              "statement": "Σ_σ strip_(s,a)(σ, j) + taper(j) + c = d(s − j)"
+            },
+            {
+              "name": "Setup.sum_taper_le",
+              "role": "structure",
+              "statement": "Σ_(j<m) taper(j) ≤ Pb + P"
+            }
+          ],
+          "tests": [
+            {
+              "name": "side H at the smallest setup",
+              "kind": "computation",
+              "statement": "a = 0, j = 0: strip 40310, 6728, 0, 0, sum 47038; 47038 + 58 = 47096 = ds"
+            },
+            {
+              "name": "side V at the smallest setup",
+              "kind": "computation",
+              "statement": "a = 1, j = 0: strip 58, 58, 58, 46864, sum 47038; 47038 + 58 = 47096"
+            },
+            {
+              "name": "taper at the smallest setup",
+              "kind": "computation",
+              "statement": "m = P so Σ_j taper(j) = Pb"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "kind": "construction",
+          "name": "Code.stripSpace",
+          "statement": "For A good of rank r: blank spaces Bl(κ), strip spaces St_s = ⊕_(a<b) Bl(strip_(s,a)) with sum map tot, queries Q_(s,σ) = sq_P ∘ ev_σ ∘ tot and memory M_A = J_ρ/tail_P. (a) dim Bl(κ) = dim S − r·ΣΣκ and dim M_A = rP²; (b) dim St_s ≤ rP² + br(P + 2cm); (c) Q_(s,σ) is onto at weight-0 sites; (d) the monomial x^((h−1−a)P) t^((L−1−b′)P), a + b′ < h, kills ev_(Y_i)(tot w) for w ∈ St_H; (e) morphisms induce maps of blank and strip spaces compatible with tot and queries.",
+          "hypotheses": [
+            "q a setup",
+            "A good of rank r"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Strips.lean (Good.sq_dim, interp, blank, Strips, total, query, blank_iff, Good.blank, Good.strip_dim, Good.grow, Good.query, Good.coarse_zero, Hom.blank, Hom.strips, Hom.total, Hom.query)"
+          },
+          "prerequisites": [
+            "target:2.1",
+            "target:2.4",
+            "target:3.1",
+            "target:3.2",
+            "target:3.3",
+            "target:5.1",
+            "mathlib:LinearMap.finrank_range_add_finrank_ker"
+          ],
+          "api": [
+            {
+              "name": "Code.Good.finrank_blank",
+              "role": "structure",
+              "statement": "rank–nullity for blank spaces"
+            },
+            {
+              "name": "Code.Good.finrank_stripSpace_le",
+              "role": "structure",
+              "statement": "dim St_s ≤ rP² + br(P + 2cm)"
+            },
+            {
+              "name": "Code.Good.query_surjective",
+              "role": "structure",
+              "statement": "weight-0 queries are onto"
+            },
+            {
+              "name": "Code.Hom.stripSpace",
+              "role": "constructor",
+              "statement": "morphisms induce maps of strip spaces commuting with queries"
+            }
+          ],
+          "tests": [
+            {
+              "name": "smallest setup, rank 1",
+              "kind": "computation",
+              "statement": "dim St_s ≤ 11511608 against dim M_A = 11316496"
+            },
+            {
+              "name": "root on both sides",
+              "kind": "compatibility",
+              "statement": "Q_(H,ρ) and Q_(V,ρ) are both onto M_A"
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "kind": "theorem",
+          "name": "Code.Good.exists_frame",
+          "statement": "A frame of A is a witness of goodness with, on each side, a subspace U_s ⊆ St_s on which every weight-0 query is bijective. If #k ≥ 2d, every code good of some rank has a frame.",
+          "hypotheses": [
+            "#k ≥ 2d (every infinite field)",
+            "A good of some rank"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Frame.lean (Frame, Good.frame): with k infinite; the form with #k ≥ 2d is not in the library"
+          },
+          "prerequisites": [
+            "target:1.1",
+            "target:5.1",
+            "target:5.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "counting sites",
+              "kind": "computation",
+              "statement": "for d = 2, side H has 2 sites of weight 0 and side V has 3, so frames exist over F₄ and larger fields"
+            },
+            {
+              "name": "rank 0",
+              "kind": "degenerate",
+              "statement": "the zero code has the frame U_s = 0 over every field"
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "kind": "construction",
+          "name": "Code.Frame.tuple",
+          "statement": "For a frame F of A good of rank r: sec_s = tot ∘ (root query on U_s)⁻¹ : M_A → S, Φ_i(z) = Σ x^(aP) t^(bP) ev_(Y_i)(sec_V(z_ab)), and op(i, a, b)v the (a, b) entry of Φ_i⁻¹(ev_(Y_i)(sec_H v)). Then the weight-0 maps sq_P ∘ ev_σ ∘ sec_s are bijective, every Φ_i is bijective, and the tuple has dimension rP² and is framed by A with H = sec_H and V = sec_V.",
+          "hypotheses": [
+            "F a frame of A",
+            "A good of rank r"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Frame.lean (Frame.root, Frame.launch, Frame.norm, Frame.uniq, Frame.sections, Frame.atY, Frame.sections_bij, Frame.synth_bij, Frame.coeff, Frame.tuple, Frame.synth_eq, Frame.solve, Frame.frames)"
+          },
+          "prerequisites": [
+            "roadmap:RankTestsAndBlockApproximation §1.1",
+            "target:2.3",
+            "target:2.5",
+            "target:3.4",
+            "target:5.2",
+            "target:5.3"
+          ],
+          "api": [
+            {
+              "name": "Code.Frame.synth_bijective",
+              "role": "structure",
+              "statement": "every Φ_i is bijective, by 2.5"
+            },
+            {
+              "name": "Code.Frame.frames",
+              "role": "structure",
+              "statement": "A frames the tuple of F, and its dimension is rP²"
+            }
+          ],
+          "tests": [
+            {
+              "name": "dimension",
+              "kind": "computation",
+              "statement": "smallest setup, rank 1: dimension 11316496 on 28 letters"
+            },
+            {
+              "name": "low letters",
+              "kind": "degenerate",
+              "statement": "for h = 1 the operators of the letters (i, 0, 0) are 0"
+            }
+          ]
+        },
+        {
+          "id": "5.5",
+          "kind": "theorem",
+          "name": "Code.Frame.compare",
+          "statement": "(a) For frames F, G of A, D, a map p : M_A → M_D, linear u_σ and subsets W_H, W_V with u_σ(x^a t^b ev_σ(sec^F_s v)) = x^a t^b ev_σ(sec^G_s(p v)) for v ∈ W_s: if v ∈ W_H and op^F(λ)v ∈ W_V for all λ, then p(op^F(λ)v) = op^G(λ)(p v). (b) A morphism carrying U^F_s into U^G_s induces a map of tuples on memories.",
+          "hypotheses": [
+            "F, G frames of A, D",
+            "(b) φ : A → D a morphism with φ(U^F_s) ⊆ U^G_s"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Frame.lean (Frame.compare, Hom.Preserves, Hom.Preserves.op)"
+          },
+          "prerequisites": [
+            "roadmap:RankTestsAndBlockApproximation §1.1",
+            "target:5.2",
+            "target:5.4"
+          ],
+          "api": [
+            {
+              "name": "Code.Hom.Preserves.tupleHom",
+              "role": "constructor",
+              "statement": "the induced map of memories is a map of tuples"
+            }
+          ],
+          "tests": [],
+          "boundaryCases": [
+            {
+              "name": "identity",
+              "statement": "for G = F and identities, (a) and (b) give identities. Every candidate family of operators passes it, so it does not test the comparison."
+            },
+            {
+              "name": "small subsets",
+              "statement": "for W_s = {0} and p(0) = 0 the conclusion is 0 = 0. Every candidate family of operators passes it, so it does not test the comparison."
+            }
+          ]
+        },
+        {
+          "id": "5.6",
+          "kind": "theorem",
+          "name": "Code.Frame.near_of_agrees",
+          "statement": "If A and D are good of rank r and agree at rank r, the tuples of any frames F of A and G of D are (1/N)-near; in particular two frames of one good code give (1/N)-near tuples.",
+          "hypotheses": [
+            "A, D good of rank r",
+            "A agrees with D at rank r",
+            "F, G frames"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Near.lean (gauge, retract, Link, Agrees.link, Link.memory, Link.blank, Link.Error, Link.cost_bound, Link.test, Link.Bill, Link.bill_bound, Link.near, Frame.near_of_agrees, Frame.near)"
+          },
+          "prerequisites": [
+            "roadmap:RankTestsAndBlockApproximation §1.2",
+            "target:1.2",
+            "target:2.4",
+            "target:3.1",
+            "target:3.4",
+            "target:5.1",
+            "target:5.2",
+            "target:5.4",
+            "target:5.5",
+            "mathlib:LinearMap.exists_rightInverse_of_surjective",
+            "mathlib:LinearMap.exists_leftInverse_of_injective",
+            "mathlib:LinearMap.finrank_range_add_finrank_ker"
+          ],
+          "api": [
+            {
+              "name": "Code.Frame.near",
+              "role": "specialisation",
+              "statement": "two frames of one good code give (1/N)-near tuples"
+            },
+            {
+              "name": "Code.Frame.pay_finrank_le",
+              "role": "structure",
+              "statement": "the pay map has target of dimension at most (1 + dhL)·brP·(2ch + 2) ≤ rP²/N"
+            }
+          ],
+          "tests": [
+            {
+              "name": "bound attained",
+              "kind": "computation",
+              "statement": "smallest setup, r = 1: 29·58·3364·2 = 11316496 = 3364² exactly"
+            }
+          ],
+          "boundaryCases": [
+            {
+              "name": "N = 1",
+              "statement": "1-nearness holds for any two tuples of equal dimension. Every pair of frames passes it, so it does not test the comparison; the statement has content only for N ≥ 2."
+            }
+          ]
+        },
+        {
+          "id": "5.7",
+          "kind": "theorem",
+          "name": "Code.Frame.ofExt",
+          "statement": "(a) If A → D → E′ is short exact on sections and corners, D obeys the laws, and F, G are frames of A, E′, then D has a frame K with f(U^F_s) ⊆ U^K_s and g(U^K_s) ⊆ U^G_s, and the tuples of F, K, G form a short exact sequence. (b) If f_i : A_i → D form a direct sum with frames F_i, then D has a frame G with Π_i (tuple of F_i) ≅ tuple of G.",
+          "hypotheses": [
+            "(a) A, E′ framed, D obeys the laws, short exact on sections and corners",
+            "(b) I a finite type, a direct sum with frames F_i"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Extension.lean (ExactRows.strips, ExactRows.sq, ExactRows.frame, Code.Ext.frame); Extraction/Sum.lean (Direct.square, Direct.frame); Extraction/Frame.lean (raw)"
+          },
+          "prerequisites": [
+            "roadmap:RankTestsAndBlockApproximation §1.1",
+            "target:2.4",
+            "target:4.2",
+            "target:4.3",
+            "target:5.2",
+            "target:5.3",
+            "target:5.4",
+            "target:5.5",
+            "mathlib:LinearMap.exists_rightInverse_of_surjective"
+          ],
+          "api": [
+            {
+              "name": "Code.Frame.ofDirect",
+              "role": "constructor",
+              "statement": "a frame of a direct sum whose tuple is the product"
+            },
+            {
+              "name": "Code.Frame.ofIso",
+              "role": "specialisation",
+              "statement": "frames transport along isomorphisms of codes"
+            }
+          ],
+          "tests": [
+            {
+              "name": "one summand",
+              "kind": "degenerate",
+              "statement": "for an isomorphism A → D, (b) transports the frame"
+            },
+            {
+              "name": "dimensions",
+              "kind": "compatibility",
+              "statement": "memories of dimensions rP², (r + t)P², tP² add up"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "title": "Extraction",
+      "targets": [
+        {
+          "id": "6.1",
+          "kind": "theorem",
+          "name": "Tuple.prodIso",
+          "statement": "For tuples t, u, v, x and finite I, J: t × 0 ≅ t, t × u ≅ u × t, (t × u) × v ≅ t × (u × v), t^(I ⊔ J) ≅ t^I × t^J; t ≅ u gives t × v ≅ u × v; a short exact t → u → v gives a short exact t → u × x → v × x; t ≅ u and u δ-near v give t δ-near v.",
+          "hypotheses": [
+            "tuples on one alphabet",
+            "I, J finite"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Proof.lean (Tuple.Iso.times, Tuple.Near.pre, Tuple.trivial, trivial_iso, prod_comm, assoc, copies_sum, SES.times)"
+          },
+          "prerequisites": [
+            "roadmap:RankTestsAndBlockApproximation §1.1",
+            "roadmap:RankTestsAndBlockApproximation §1.2",
+            "mathlib:LinearEquiv.prodUnique",
+            "mathlib:LinearEquiv.prodComm",
+            "mathlib:LinearEquiv.prodAssoc",
+            "mathlib:LinearEquiv.sumArrowLequivProdArrow"
+          ],
+          "api": [
+            {
+              "name": "Tuple.ShortExact.prod_right",
+              "role": "constructor",
+              "statement": "a short exact sequence times a spectator x is short exact"
+            }
+          ],
+          "tests": [
+            {
+              "name": "dimensions",
+              "kind": "computation",
+              "statement": "dim t^(I ⊔ J) = (#I + #J)·dim t"
+            },
+            {
+              "name": "zero kernel term",
+              "kind": "degenerate",
+              "statement": "for t = 0, short exactness of 0 → u → v makes (y, z) ↦ (g y, z) an isomorphism"
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "kind": "definition",
+          "name": "Tuple.Descends",
+          "statement": "u descends to v if for some finite nonempty I, for every repertoire C, real e and tuple x, approximability of u × x over C with error e gives that of v^I × x. (a) Descent carries approximability of u to v. (b) If t and v descend to w and t → u → v is short exact, then u descends to w. (c) Isomorphic tuples descend to each other.",
+          "hypotheses": [
+            "tuples on one alphabet",
+            "I finite and nonempty"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Proof.lean (Tuple.Desc, Desc.app, swap, Desc.ses)"
+          },
+          "prerequisites": [
+            "roadmap:RankTestsAndBlockApproximation §1.1",
+            "roadmap:RankTestsAndBlockApproximation §1.3",
+            "target:6.1"
+          ],
+          "api": [
+            {
+              "name": "Tuple.Descends.app",
+              "role": "structure",
+              "statement": "descent carries approximability with the same error"
+            },
+            {
+              "name": "Tuple.Descends.ses",
+              "role": "constructor",
+              "statement": "descent passes to the middle of a short exact sequence"
+            },
+            {
+              "name": "Tuple.Descends.of_iso",
+              "role": "constructor",
+              "statement": "isomorphic tuples descend to each other"
+            }
+          ],
+          "tests": [
+            {
+              "name": "reflexive",
+              "kind": "degenerate",
+              "statement": "every tuple descends to itself with I a point"
+            },
+            {
+              "name": "nonempty I",
+              "kind": "non-example",
+              "statement": "with I empty the zero tuple would descend to every v, making every v approximable over the zero template, whereas approximable tuples there have dimension 0"
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "kind": "theorem",
+          "name": "Code.Iter.exists_frame_descends",
+          "statement": "If Iter(A, n, D) and F is a frame of A, then D has a frame whose tuple descends to the tuple of F.",
+          "hypotheses": [
+            "Iter(A, n, D)",
+            "F a frame of A"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Proof.lean (Code.Iter.desc)"
+          },
+          "prerequisites": [
+            "target:3.3",
+            "target:5.3",
+            "target:5.4",
+            "target:5.7",
+            "target:6.2"
+          ],
+          "api": [],
+          "tests": [
+            {
+              "name": "one copy",
+              "kind": "degenerate",
+              "statement": "for n = 1 the tuples are isomorphic and I is a point"
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "kind": "theorem",
+          "name": "exists_extractor",
+          "statement": "If #k ≥ 2d (in particular if k is infinite), an extractor for k and q exists: send A to the tuple of a chosen frame when A has one, and to the zero tuple otherwise.",
+          "hypotheses": [
+            "#k ≥ 2d",
+            "q a setup"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Extraction/Proof.lean (Code.extract, Good.extract_spec, Code.extractor, instance Extraction): with k infinite; the form with #k ≥ 2d is not in the library"
+          },
+          "prerequisites": [
+            "roadmap:RankTestsAndBlockApproximation §1.2",
+            "roadmap:RankTestsAndBlockApproximation §1.3",
+            "target:3.5",
+            "target:4.3",
+            "target:4.4",
+            "target:5.3",
+            "target:5.4",
+            "target:5.6",
+            "target:5.7",
+            "target:6.1",
+            "target:6.2",
+            "target:6.3"
+          ],
+          "api": [
+            {
+              "name": "Code.extract",
+              "role": "constructor",
+              "statement": "the tuple of a chosen frame, or the zero tuple"
+            }
+          ],
+          "tests": [
+            {
+              "name": "small fields",
+              "kind": "computation",
+              "statement": "for d = 2 the theorem applies over F₄, F₅ and larger fields, not F₂, F₃"
+            },
+            {
+              "name": "codes that are not good",
+              "kind": "degenerate",
+              "statement": "the five properties say nothing about codes that are not good"
+            }
+          ]
+        },
+        {
+          "id": "6.5",
+          "kind": "theorem",
+          "name": "Extractor.approx_pi",
+          "statement": "For any extractor E: (a) a site-injective morphism between codes good of rank r gives (1/N)-near values; (b) if every E(A_i) is approximable with error e (I finite, A_i good) then E(Π_i A_i) is approximable with error e + 1/N; (c) approximability of E(A) gives that of E(A^I) with error + 1/N, and for I nonempty approximability of E(A^I) gives that of E(A) with error + 1/N.",
+          "hypotheses": [
+            "E an extractor for k and q",
+            "I finite",
+            "A, A_i good"
+          ],
+          "locator": {
+            "source": "OAI26lib",
+            "where": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/RankTests/Codes.lean (Tuple.Near.symm, Extractor.hom, Extractor.app_pi, Extractor.app_copies, Extractor.app_of_copies)"
+          },
+          "prerequisites": [
+            "roadmap:RankTestsAndBlockApproximation §1.2",
+            "roadmap:RankTestsAndBlockApproximation §1.3",
+            "target:3.3",
+            "target:3.4",
+            "target:3.5"
+          ],
+          "api": [
+            {
+              "name": "Extractor.near_of_hom",
+              "role": "structure",
+              "statement": "a site-injective morphism between codes good of rank r gives (1/N)-near values of E"
+            },
+            {
+              "name": "Extractor.approx_copies",
+              "role": "structure",
+              "statement": "approximability of E(A) with error e gives that of E(A^I) with error e + 1/N"
+            },
+            {
+              "name": "Extractor.approx_of_copies",
+              "role": "structure",
+              "statement": "for I nonempty, approximability of E(A^I) with error e gives that of E(A) with error e + 1/N"
+            }
+          ],
+          "tests": [
+            {
+              "name": "nonempty I",
+              "kind": "non-example",
+              "statement": "for I empty, E(A^I) has dimension 0 and is approximable with every error, which says nothing about E(A)"
+            }
+          ],
+          "boundaryCases": [
+            {
+              "name": "identity",
+              "statement": "for φ the identity, (a) says E(A) is (1/N)-near itself. It also follows from isomorphic tuples being 0-near; every extractor passes it, so it does not test E."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "roadmap": "RankTestsAndBlockApproximation",
+      "sections": [
+        "§1.1",
+        "§1.2",
+        "§1.3"
+      ],
+      "what": "tuples on an alphabet, their maps, isomorphisms, short exact sequences, products and copies, repertoires; δ-nearness with composition, products and symmetry; approximability over a repertoire with its five rules"
+    },
+    {
+      "roadmap": "DeformationAndDerivedPatchingAlgebra",
+      "sections": [
+        "§7.11 (addition at the end of Layer 7)"
+      ],
+      "what": "the length test for freeness over rings of finite length, with its local form; one planned addition at the end of Layer 7."
+    },
+    {
+      "roadmap": "ZeroDimensionalIdeals",
+      "sections": [
+        "§2.5 (addition at the end of Layer 2)"
+      ],
+      "what": "the monomial ideals of truncated polynomial rings, their quotient bases and annihilators, and the opposite-monomial test, also on free modules of finite rank; one planned addition at the end of Layer 2."
+    }
+  ],
+  "consumers": [
+    {
+      "roadmap": "TwistedBundlesAndHermitianPencils",
+      "what": "a planned name that no roadmap of the repository carries; its planned part on codes of sheaves at marked points is to construct those codes from the sheaves and to derive the compression of jets from 4.1, 4.3, 4.4, 6.4 (over an algebraically closed field of prime characteristic) and 6.5"
+    },
+    {
+      "roadmap": "RankGapsOnThickCrossesPartII",
+      "what": "a planned name that no roadmap of the repository carries; planned to take compression as a hypothesis of bounded exponent, reaching this roadmap only through the compression statement"
+    },
+    {
+      "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+      "what": "can name this roadmap as the linear algebra behind the manuscript's Section 11; needs none of its sections"
+    }
+  ],
+  "gaps": [
+    {
+      "slug": "length-test-for-freeness",
+      "title": "The length test for freeness",
+      "neededBy": [
+        "2.3",
+        "2.5"
+      ],
+      "detail": "A general fact of commutative algebra, beside the freeness criteria over local rings of DeformationAndDerivedPatchingAlgebra §7.5, which state none of it; no roadmap, Mathlib or Tau Ceti states it. Planned as a new section at the end of DeformationAndDerivedPatchingAlgebra Layer 7, the next free id §7.11, and cited from this roadmap as DeformationAndDerivedPatchingAlgebra §7.11 (the routes of 2.3 and 2.5, Layer 2 Dependencies, Scope and ownership, supplier contracts); the Needs lines of 2.3 and 2.5 name DeformationAndDerivedPatchingAlgebra Layer 7, at whose end it stands, until the section is on main. Statement: let A be a commutative ring of finite length as a module over itself and M an A-module generated by a finite family (m_1, …, m_n); then length_A(M) ≤ n·length_A(A), with equality exactly when the family is a basis of M. Local form: for (A, 𝔪) local of finite length, M finitely generated and ρ = dim_(A/𝔪) M/𝔪M, length_A(M) ≤ ρ·length_A(A), with equality exactly when M is free; then M is free of rank ρ and every family of ρ elements whose classes form a basis of M/𝔪M is a basis. If A is an algebra over a field k with k → A/𝔪 an isomorphism, lengths over A are dimensions over k. Route: additivity of length on 0 → K → A^n → M → 0 with length(A^n) = n·length(A) finite, so equality exactly when K = 0 (Mathlib Module.length_eq_add_of_exact, Module.length_pi, Module.length_eq_zero_iff); Nakayama (Mathlib IsLocalRing.map_mkQ_eq_top) and Module.length_of_free_of_finite for the local form; IsLocalRing.length_restrictScalars and Module.length_eq_finrank for the algebra form. Checks: over k[ε]/(ε²), of length 2, k has length 1 < 2 and A × k has length 3 < 4, neither free; over ℤ/9, which contains no field, ℤ/3, ℤ/9 × ℤ/3 and (ℤ/9)² have lengths 1 < 2, 3 < 4 and 4 = 4; over ℤ, of infinite length, ℤ × ℤ/2 has length ∞ = 2·length(ℤ) but its generators are not a basis; 𝔽₄ as an algebra over 𝔽₂ has length 1 over itself and dimension 2, so residue degree 1 is needed in the algebra form; for n = 0 both sides are 0. The library OAI26lib has the cases of the rings A_(m,B) and A_(a,b) (Extraction/Corner.lean, Full.head and Laws.coarse_bij), by a count of dimensions; this roadmap's 2.3 and 2.5 are those cases, and also give that count. Unit, as the package writes it into the supplier (its heading, statement, Checks and needs line in the supplier's form; it applies at the end of Layer 7 of the supplier on main under §7.11): ### 7.11 The length test for freeness\n\nLet `A` be a commutative ring of finite length as a module over itself, and let `M` be an `A`-module generated by a finite family `(m_1,…,m_n)`. Then `length_A(M) ≤ n·length_A(A)`, with **equality exactly when** `(m_1,…,m_n)` is a basis of `M`. Local form: if `(A,m)` is local of finite length, `M` is finitely generated and `ρ=dim_(A/m)(M/mM)`, then `length_A(M) ≤ ρ·length_A(A)`, with equality exactly when `M` is free; `M` is then free of rank `ρ`, and every family of `ρ` elements whose classes form a basis of `M/mM` is a basis of `M`. If moreover `A` is an algebra over a field `k` for which `k→A/m` is an isomorphism, the length over `A` of an `A`-module is its dimension over `k`. Length is additive on `0→K→A^n→M→0`, and `length(A^n)=n·length(A)` is finite, so equality holds exactly when `K=0`. By Nakayama's lemma lifts of a basis of `M/mM` generate `M`, and a free `M` of rank `ρ'` has `M/mM` of dimension `ρ'`, so `ρ'=ρ`. Restriction of scalars along `k→A`, whose residue extension has degree one, turns lengths over `A` into dimensions over `k`.\n\n**Checks.**\n\n- Over `A=k[ε]/(ε²)`, of length `2`, the module `k` has length `1<1·2` and `A×k`, generated by two elements, has length `3<2·2`; neither is free, while `A²` has length `4=2·2`.\n- `A` need not contain a field: over `A=ℤ/9`, of length `2`, the modules `ℤ/3`, `ℤ/9×ℤ/3` and `(ℤ/9)²`, generated by `1`, `2` and `2` elements, have lengths `1<1·2`, `3<2·2` and `4=2·2`; only the last is free, and the kernels of the corresponding maps from `A`, `A²` and `A²` have lengths `1`, `1` and `0`.\n- Over `ℤ`, of infinite length, `ℤ×ℤ/2` has length `∞=2·length(ℤ)` although its two generators are not a basis: finite length cannot be omitted.\n- Residue degree one is needed in the algebra form: `𝔽₄`, as an algebra over `𝔽₂`, is local of length `1` over itself but has dimension `2` over `𝔽₂`.\n- `n=0` gives `M=0`: both sides are `0`, and the empty family is a basis. Over the zero ring both sides are `0` and every family is a basis of `0`.\n\nNeeds: native module length, its additivity and its value on finite free modules (Mathlib `Module.length_eq_add_of_exact`, `Module.length_pi`, `Module.length_eq_zero_iff`, `Module.length_of_free_of_finite`, `Module.length_eq_finrank`), Nakayama's lemma for finite modules over a local ring (`IsLocalRing.map_mkQ_eq_top`) and length under restriction of scalars (`IsLocalRing.length_restrictScalars`). The supplier's Suggested.lean states headline theorems only, so the unit carries no declaration. The package also adds one line for this roadmap to the supplier's downstream consumers, naming §7.11.",
+      "needs": "For a commutative ring A of finite length and an A-module M generated by n elements, length(M) ≤ n·length(A) with equality exactly when the generators form a basis, with the local form through M/𝔪M and lengths equal to dimensions over a residue field k.",
+      "supplier": "DeformationAndDerivedPatchingAlgebra",
+      "section": "Layer 7: Finite complexes, signed duality and coefficient towers (a new section at its end, after §7.10: §7.11)"
+    },
+    {
+      "slug": "monomial-ideals-of-truncated-polynomial-rings",
+      "title": "Monomial ideals of truncated polynomial rings",
+      "neededBy": [
+        "2.4"
+      ],
+      "detail": "A general statement on the local ring of the zero-dimensional ideal (X_i^(e_i)) at its only point, beside the multiplication maps and joint eigenvectors of ZeroDimensionalIdeals Layer 2, which has no annihilators of monomial ideals; no roadmap, Mathlib or Tau Ceti states it (GroebnerGeometry §1.2 gives standard-monomial bases, not annihilators). Planned as a new section at the end of ZeroDimensionalIdeals Layer 2, the next free id §2.5, and cited from this roadmap as ZeroDimensionalIdeals §2.5 (the route of 2.4, the ring A_(m,B) of 2.1, Layer 2 Dependencies, Scope and ownership, supplier contracts); the Needs line of 2.4 names ZeroDimensionalIdeals Layer 2, at whose end it stands, until the section is on main. Statement: K a field, σ a finite type, e : σ → ℕ with every e_i ≥ 1, A_e = K[X_i : i ∈ σ]/(X_i^(e_i)); the box is the set of a with a_i < e_i, and e − 1 − a has entries e_i − 1 − a_i. The box monomials form a K-basis of A_e (dim A_e = ∏ e_i), and A_e is local with residue field K, its maximal ideal generated by the variables and nilpotent. For an ideal 𝔞 generated by monomials and N(𝔞) the box exponents a with X^a ∉ 𝔞: 𝔞 is spanned by its box monomials; the X^a, a ∈ N(𝔞), form a basis of A_e/𝔞; Ann(𝔞) is spanned by the X^(e−1−a), a ∈ N(𝔞); 𝔞 is the set of f killed by every X^(e−1−a), a ∈ N(𝔞); and for F free of finite rank ρ, 𝔞F is the set of v killed by those monomials and dim_K F/𝔞F = ρ·#N(𝔞). Route: Mathlib MvPolynomial.mem_ideal_span_monomial_image with MvPolynomial.basisMonomials for the bases; for a ∈ N(𝔞) and a box monomial X^c ∈ 𝔞 some c_i > a_i, so X^(e−1−a)X^c = 0; the coefficient of X^a in f is that of X^(e−1) in X^(e−1−a)f; a basis of F identifies 𝔞F with 𝔞^ρ. Checks: in K[x, y]/(x², y²), (x, y) has N = {(0, 0)} and annihilator K·xy, the common kernel of multiplication by x and y, and (x) has annihilator (x); in K[x, y, z]/(x², y², z²), (x, y, z) has annihilator K·xyz and is the 7-dimensional kernel of multiplication by xyz, and F = A_e² has dim F/𝔞F = 2; 𝔞 = 0 has annihilator A_e and 𝔞 = A_e has annihilator 0; the non-monomial ideal (x − y) has annihilator span{x + y, xy}, which contains only the monomial xy. If some e_i = 0, then 1 lies in the ideal and A_e = 0 is not local; with no variables A_e = K. The library OAI26lib has the two-variable cases for staircase and tail ideals (Extraction/Corner.lean, Full.info, Full.stair, Full.tail), by coordinates; this roadmap's 2.4 is that case and also gives the coordinate route, and its 2.1 derives the basis and locality of A_(m,B) directly. Unit, as the package writes it into the supplier (its heading, statement, route, Checks and needs line in the supplier's form; it applies at the end of Layer 2 of the supplier on main under §2.5): ### 2.5 Monomial ideals of truncated polynomial rings\n\nLet `σ` be finite, `e : σ → ℕ` with `e i ≥ 1` for every `i`, and `A_e = MvPolynomial σ K ⧸ (X_i ^ e_i : i ∈ σ)`, the quotient by a zero-dimensional ideal whose only point is `0`, with `x_i` the class of `X i`. The *box* is the set of exponents `a` with `a i < e i` for every `i`, and `e − 1 − a` is the exponent with entries `e i − 1 − a i`. Prove: the classes `x^a` of the box monomials form a `K`-basis of `A_e`, so `dim A_e = ∏ e_i`, and `A_e` is a local ring with residue field `K` whose maximal ideal is generated by the `x_i` and is nilpotent. For an ideal `𝔞` of `A_e` generated by classes of monomials, let `N(𝔞)` be the set of box exponents `a` with `x^a ∉ 𝔞`. Then:\n\n- `𝔞` is spanned by the box monomials it contains, and the `x^a` with `a ∈ N(𝔞)` form a basis of `A_e ⧸ 𝔞`;\n- the annihilator of `𝔞` is spanned by the `x^(e − 1 − a)` with `a ∈ N(𝔞)`;\n- `𝔞` is the set of `f` with `x^(e − 1 − a) f = 0` for every `a ∈ N(𝔞)`;\n- for a free `A_e`-module `F` of finite rank `ρ`, `𝔞F` is the set of `v` with `x^(e − 1 − a) v = 0` for every `a ∈ N(𝔞)`, and `dim F ⧸ 𝔞F = ρ · #N(𝔞)`.\n\nRoute. Membership in an ideal of `MvPolynomial σ K` generated by monomials is decided monomial by monomial (`MvPolynomial.mem_ideal_span_monomial_image`). Applied to the ideal generated by the `X_i ^ e_i` and lifts of the generators of `𝔞`, with the monomial basis (`MvPolynomial.basisMonomials`), this gives the two bases; the `x_i` are nilpotent, so every element with nonzero constant term is a unit. For `a ∈ N(𝔞)` and a box monomial `x^c ∈ 𝔞`, some `c i > a i`, since otherwise `x^a = x^(a − c) x^c ∈ 𝔞`; so `x^(e − 1 − a) x^c = 0`. Conversely, the coefficient of `x^a` in `f` is that of `x^(e − 1)` in `x^(e − 1 − a) f`, and `g` kills `𝔞` exactly when its coefficient at `b` vanishes whenever `x^(e − 1 − b) ∈ 𝔞`. A basis of `F` identifies `𝔞F` with `𝔞^ρ`.\n\n**Checks.**\n- For `e = (2, 2)`, that is `(x², y²)`, the maximal ideal `(x, y)` has `N = {(0, 0)}` and annihilator `K·xy`, the common kernel of multiplication by `x` and by `y`; the ideal `(x)` has `N = {(0, 0), (0, 1)}` and annihilator `(x)`.\n- Three variables: for `e = (2, 2, 2)`, in `K[x, y, z] ⧸ (x², y², z²)`, the maximal ideal `(x, y, z)` has `N = {(0, 0, 0)}` and annihilator `K·xyz`; it is the kernel of multiplication by `xyz`, of dimension `7`, and for `F = A_e²` the quotient `F ⧸ 𝔞F` has dimension `2 = 2·#N`.\n- `𝔞 = 0` has annihilator `A_e`, and `𝔞 = A_e` has `N(𝔞)` empty and annihilator `0`.\n- Generation by monomials is needed: for `e = (2, 2)` the ideal `(x − y)` is spanned by `x − y` and `xy`, and its annihilator, spanned by `x + y` and `xy`, contains the monomial `xy` only, so no set of monomials spans it.\n- `e i ≥ 1` is needed for locality: if some `e i = 0`, then `X_i ^ 0 = 1` lies in the ideal, and `A_e = 0` is not local.\n- With no variables `A_e = K`, the box has one exponent, and `dim A_e = 1` is the empty product.\n\n*Needs:* Mathlib `MvPolynomial.mem_ideal_span_monomial_image`, `MvPolynomial.basisMonomials`. The supplier's Suggested.lean states every headline of its README, one per section, so the package adds there one theorem for this section (the opposite-monomial membership test and the annihilator of an ideal of A_e generated by monomials, A_e written as MvPolynomial σ K modulo the span of the X i ^ e i), names it in the unit's first sentence in the supplier's form 'Prove <name>:', and elaborates it. The supplier has no list of downstream consumers.",
+      "needs": "For A_e = K[X_i]/(X_i^(e_i)) with every e_i ≥ 1: the box-monomial basis and locality with residue field K, and for an ideal generated by monomials the basis of the quotient, the annihilator spanned by reflected monomials, the opposite-monomial membership test, and their forms on free modules of finite rank.",
+      "supplier": "ZeroDimensionalIdeals",
+      "section": "Layer 2: multiplication maps and Stickelberger's theorem (a new section at its end, after §2.4: §2.5)"
+    }
+  ]
+}
