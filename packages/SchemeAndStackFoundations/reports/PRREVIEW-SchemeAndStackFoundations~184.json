@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~184",
+  "head": "0205b7e5cf5d5801df2e45eb1e44b1afc661aad2",
+  "pr": 8224,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 70 changed lines since aac8359. Checked: the two added sections, §2.26 (restriction sequence and layers on nD) and §3.9 (Riemann–Roch along a divisor, interpolation of germs, surjectivity onto Z), with adversarial instances for every statement and Check; the cited Tau Ceti declarations opened at the pin; Stacks §33.44 (Lemma 33.44.9, 0AYY) read at the tag; the id collision for §2.26 with #7673, #7685, #7710 and #8015, and #7685's overlapping §2.28 and §2.29(b); the consumer TwistedBundlesAndHermitianPencilsPartIV's uses (1.1, 5.2, 5.3, 8.3). The seeded sample lies outside the changed text. Automatic checks all passed: depcheck 0 problems, section check 0 findings, no supplier gap; Suggested.lean unchanged, elaborates with only sorry warnings (66).",
+  "text": "1978a74e7e7a47e2",
+  "supplier_gaps": "add"
+ }
+}
