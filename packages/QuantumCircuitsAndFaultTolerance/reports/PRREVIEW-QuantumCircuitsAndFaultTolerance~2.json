@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuantumCircuitsAndFaultTolerance~2",
+  "head": "33290e363168ac57c36b1be57f5029ff5238b935",
+  "pr": 6810,
+  "folder": "QuantumCircuitsAndFaultTolerance",
+  "date": "2026-12-23",
+  "findings": 4,
+  "blocking": 4,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full re-review. Scope check passed (five refereed sources, venues verified). All previous findings repaired. All 15 sampled sections checked against the five arXiv texts (51 locators); adversarial table with computed values; 9 cross-roadmap citations resolved; dependency check and section check clean; Suggested.lean elaborates with sorry only, one-tactic probes fail; automatic checks all passed, none set aside. Findings: false Fourier identity in 0.4 for p >= 3; false sentence on the source threshold value at k = 1 in 3.2; 'universal' undefined and 2.4 density false without scalars; hidden needs cycle from the qubit embedding in 3.1.",
+  "text": "850b103129350a23",
+  "supplier_gaps": "add"
+ }
+}
