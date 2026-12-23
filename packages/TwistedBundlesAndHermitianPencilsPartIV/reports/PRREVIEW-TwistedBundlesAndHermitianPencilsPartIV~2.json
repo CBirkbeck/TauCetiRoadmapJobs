@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencilsPartIV~2",
+  "head": "0205b7e5cf5d5801df2e45eb1e44b1afc661aad2",
+  "pr": 8224,
+  "folder": "TwistedBundlesAndHermitianPencilsPartIV",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "Scope passes by maintainers' decision 1 (headlines carried by OAI26lib, opened at 25d68c0). Sample: 15 targets (0.1, 0.3, 0.5, 1.2, 2.1, 2.4, 4.1, 4.3, 5.3, 7.2, 8.3, 8.4, 9.2, 11.1, 12.1) checked against 17 OAI26lib files, all matching; one library file (SurfaceFlags/Basis) could not be fetched and OAI26TCD was not reopened this round. 107 Needs citations resolved against main, the open heads #7685, #7710, #7673, #7915, #8113, #7661 and the board design of RankTestsAndBlockApproximationPartII; the five supplier additions were reviewed as changes. Dependency check 0 problems, section check 0 findings, the full gate passed, Suggested.lean elaborates with no output and declares nothing; library names checked by search at the pins. R01 (P2): the 31 citations of RankTestsAndBlockApproximationPartII on 17 Needs lines carry no section sign, so the repository's reader records none of them as an edge or as unresolved (probe: 0 read at this head, 30 with the supplier present, 31 once signed). Filed text: 14 sections compared, no departure.",
+  "text": "27f8557b78cc6107",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: once the earlier pull requests that add HeightsRationalPointsAndObstructions §2.30 and SchemeAndStackFoundations §2.26 have merged, this pull request's additions in those two folders take the nex",
+    "where": "the supplier additions, renumbered when the earlier adders of the same ids merge",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartIV~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N01: the third instance.",
+    "where": "this pull request's addition PurityForFlatCohomology §7.16, its *Needs:* line",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartIV~2"
+   }
+  ]
+ }
+}
