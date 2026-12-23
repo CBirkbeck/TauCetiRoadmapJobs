@@ -16,8 +16,8 @@ sha256 = "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "openai/math at commit 25d68c0, folder preprints/...-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions. Cited by printed numbers only, never by lines of build/main.tex. The same work and file as the key OAI26RHE of PressureLawsAndTaggedPackets and of its Parts II-VI."
-cited_for = ["3", "8", "9", "11"]
+version_note = "openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions; cited by printed numbers. Same work as the key OAI26RHE of PressureLawsAndTaggedPackets."
+cited_for = ["1.3", "3.8", "3.9", "4.11"]
 
 [[source]]
 id = "OAI26lib"
@@ -34,5 +34,5 @@ sha256 = "a65dbfebb612d620f7b13698639495d08c08e59c3d4ba2e0ffd8c322dabc6939"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0. Keyed by RankCircuits/Sharp/Gate/Tokens.lean; the other modules named in the locator were read through the sources service at the same commit (Sharp/Gate/Correction.lean from its GitHub repository page, since the raw file was refused as not a document). Consulted as text, not built. The same work as the key OAI26lib of PressureLawsAndTaggedPackets and of its Parts II-VI."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by Sharp/Gate/Tokens.lean; the other modules of the locator read at the same commit (Correction.lean from its GitHub page). Consulted as text, not built. Same work as the key OAI26lib of PressureLawsAndTaggedPackets."
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "3.7", "3.8", "3.9", "4.10", "4.11"]
