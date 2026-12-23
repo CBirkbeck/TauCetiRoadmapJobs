@@ -1,0 +1,5 @@
+{"additions": [
+  {"slug": "cat-rigidity-half-spaces", "supplier": "CATZeroSpaces", "layer": "Layer 5: flatness", "id": "5.3", "title": "Rigidity across two half-spaces"},
+  {"slug": "cat-wedge-of-rays", "supplier": "CATZeroSpaces", "layer": "Layer 6: examples", "id": "6.4", "title": "Wedges of rays"},
+  {"slug": "cat-finite-support-products", "supplier": "CATZeroSpaces", "layer": "Layer 6: examples", "id": "6.5", "title": "Finite-support ℓ² products"}
+]}
