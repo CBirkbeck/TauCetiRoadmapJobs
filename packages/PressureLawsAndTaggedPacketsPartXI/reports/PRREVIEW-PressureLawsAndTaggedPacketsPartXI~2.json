@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartXI~2",
+  "head": "820666fb6ed0b79cf441fdaeeaf07af828df9d1d",
+  "pr": 8338,
+  "folder": "PressureLawsAndTaggedPacketsPartXI",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review at an unchanged head. Sample: the fifteen seeded sections (0.15, 1.1-1.4, 2.5-2.7, 3.8-3.10, 4.11, 4.12, 5.13, 5.14) against the cached openai/math files at 25d68c0 and OAI26RHE pp. 261 and 264; constants and Checks recomputed; 78 supplier citations resolved at the PressureLawsAndTaggedPackets open head 4300cfd; 16 Mathlib names checked at the pin. Automatic checks: all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with two sorry warnings; one-tactic probe closes neither theorem. Finding R01 (P2): double ownership with open pull request #8367 (PressureLawsAndTaggedPacketsPartXII Layer 0). Filed text: no departures. Scope: in scope by maintainers decision 1.",
+  "text": "44dc46b7a2a7dcf9",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The calculus of Layers 1–5 has two owners: the open roadmap PressureLawsAndTaggedPacketsPartXII states it all again as its Layer 0 and says it owns it",
+    "where": "PressureLawsAndTaggedPacketsPartXII Layer 0 and Suggested.lean, to cite this roadmap's §§1.1–5.14",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartXI~2"
+   }
+  ]
+ }
+}
