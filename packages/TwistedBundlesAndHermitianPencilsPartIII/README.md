@@ -49,7 +49,8 @@ over a base curve with their gauges, the pencil joining two sheets and the endpo
 RankGapsOnThickCrosses supplies flags, split flags and panels. EtaleCohomologyFoundations supplies
 proper base change, local acyclicity, finiteness, monodromy and cohomology with supports, and gains
 a section on proper excision. SchemeAndStackFoundations supplies resolution of curves and the
-henselisation of a pair, and gains a section on dilatations.
+henselisation of a pair, and gains a section on dilatations. AdicEtaleGeometry supplies
+approximation over henselian pairs, and gains a section on its form uniform over a base.
 
 Below, Layer 1 defines marked covers and extension, proves three lemmas on curves and the descent
 and extension statements. Layer 2 defines paths, dilated families, evaluations, travels and painted
@@ -134,10 +135,12 @@ finite lisse sheaves as π₁-sets (EtaleCohomologyFoundations §F.0.2); topolog
 Lefschetz (EtaleDualityAndPerverseSheaves §4.1); proper excision (EtaleCohomologyFoundations
 §F.2.8); homotopy invariance (LefschetzPencilsAndVanishingCycles §2.5); resolution of curves
 (SchemeAndStackFoundations §4.13, with the finiteness of normalisations in finite extensions of
-SchemeAndStackFoundations §0.20; the case in dimension at most one of the resolution statement (R₀)
-that the formal library takes as a class, DivisorClassesOnSurfacesOverFiniteFields §10.6; Scope and
-ownership below); the Leray spectral sequence (SchemeAndStackFoundations §2.2); the henselisation of
-a pair (SchemeAndStackFoundations §§0.12–0.14); excision along étale maps (PurityForFlatCohomology
+SchemeAndStackFoundations §0.20 and the smoothness of regular schemes locally of finite type over a
+perfect field, Tau Ceti `AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`; the
+case in dimension at most one of the resolution statement (R₀) that the formal library takes as a
+class, DivisorClassesOnSurfacesOverFiniteFields §10.6; Scope and ownership below); the Leray
+spectral sequence (SchemeAndStackFoundations §2.2); the henselisation of a pair
+(SchemeAndStackFoundations §§0.12–0.14); excision along étale maps (PurityForFlatCohomology
 §0.2); degrees on curves (AlgebraicModuliForArithmeticGeometryPartII §0.1); dilatations
 (SchemeAndStackFoundations §5.14); approximation over henselian pairs with its uniform form over a
 base (AdicEtaleGeometry §§A1.0.4 and A1.17); total spaces of line bundles (Tau Ceti
@@ -152,12 +155,14 @@ steps in order, the detailed proof being the formal library's at the files named
 statement is a cited section applied to the data; and "proved in the collection's Lean
 development", the formal library has a declaration with a closed proof at the locator, for fields
 and schemes in universe 0 (Conventions (i)); nothing in this roadmap rebuilds that proof. An "added
-general form" is a section stating a specified form at a greater generality (Conventions (vi)).
+general form" is a section stating the formal library's form at a greater generality (Conventions
+(vi)).
 
 **(vi) Section ids.** A citation §n(x), where x is the j-th letter of the alphabet, means the
 section §n.j, as in TwistedBundlesAndHermitianPencils; §n with 17 ≤ n ≤ 25 means the sections n.j
-together. Where a statement is proved at a generality beyond its specified form, both are sections:
-the specified form (18.1, 19.1, 23.3) is said to follow from the general one (18.2, 19.2, 23.4).
+together. Where a statement is proved at a generality beyond the formal library's form, both are
+sections: the formal library's form (18.1, 19.1, 23.3) is said to follow from the general one (18.2,
+19.2, 23.4).
 
 **(vii) Formal statements.** The pinned libraries have schemes and the morphism properties used,
 étale cohomology on the small étale site with extension by zero along étale morphisms (so that the
@@ -300,8 +305,9 @@ Route. Noetherian induction on the closed set |Y|; by topological invariance
 Y₀ with its reduced structure and a nonempty open S₀ ⊂ Y meeting no other component, so S₀ ⊂ Y₀.
 Resolution of curves gives the normalisation g : C → Y₀, finite, as Y₀ is of finite type over k
 (SchemeAndStackFoundations §0.20), and regular (SchemeAndStackFoundations §4.13), hence smooth over
-the perfect k, and an isomorphism over a dense open V₀ ⊂ Y₀; C is
-projective, being finite over the projective Y₀; if dim Y₀ = 0, C = Y₀ is a point. Apply 17.4 to
+the perfect k (Tau Ceti `AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`, C
+being of finite type over k), and an isomorphism over a dense open V₀ ⊂ Y₀; C is projective, being
+finite over the projective Y₀; if dim Y₀ = 0, C = Y₀ is a point. Apply 17.4 to
 C → Y₀ ⊂ Y with U = S₀ ∩ V₀, an open of Y over which C → Y is an isomorphism, so a universal
 homeomorphism. If dim C = 1, C is a curve over k and c|_C = 0 as c vanishes on curves; if dim C = 0,
 H²(C; ℤ/n) = 0. By 17.4(c), c|_Y = 0 once c|_Z = 0 for Z = Y ∖ U ⊊ Y, which holds by induction.
@@ -321,7 +327,8 @@ sections. The formal library proves the case of positive characteristic, with re
 (Scope and ownership below); the statement here, for every algebraically closed k, goes beyond it,
 and its route uses resolution only for curves.
 *Needs:* §17.4; SchemeAndStackFoundations §§0.20 and 4.13; EtaleCohomologyFoundations §F.0.4;
-TwistedBundlesAndHermitianPencils §4.4.
+TwistedBundlesAndHermitianPencils §4.4; Tau Ceti
+`AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`.
 
 ### 17.6 Sheaves on a curve that are constant off a point
 
@@ -451,7 +458,8 @@ point s̄ of S is H^i(X_s̄, Z_s̄; ℤ/n).
   that of S. It is finite over S, the coordinate rings of the affine opens of S being normal
   Noetherian domains of finite type over k, whose integral closures in finite separable extensions
   of their fraction fields are finite (SchemeAndStackFoundations §0.20); being normal of dimension 1,
-  B is regular (SchemeAndStackFoundations §4.13). So B is a regular, hence smooth, projective
+  B is regular (SchemeAndStackFoundations §4.13). So B is a regular, hence smooth (Tau Ceti
+  `AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`, k being perfect), projective
   connected curve over k with f : B → S finite, surjective, flat (17.1(b)) and étale over U, where
   f⁻¹(U) = U′. Choose a k-point m of B over φ and put W = f⁻¹(U) ∪ {m}, open as its complement is a
   finite set of closed points. Then (B, f, W, m) is a cover of (S, U) marked over φ.
@@ -490,7 +498,8 @@ Deep/ProjectiveLine/SmoothSpec.lean of the same repository. Status: added genera
 (vi)); the route is the formal library's route for 19.1, read at level n.
 *Needs:* §§17.1, 17.2, 17.3 and 17.6; TwistedBundlesAndHermitianPencils §4.3;
 EtaleCohomologyFoundations §§0.7, F.0.2, F.2.1, F.2.3 and F.3; EtaleDualityAndPerverseSheaves §4.1;
-SchemeAndStackFoundations §§0.20, 2.2, 2.11 and 4.13; RankGapsOnThickCrosses Conventions (iii).
+SchemeAndStackFoundations §§0.20, 2.2, 2.11 and 4.13; RankGapsOnThickCrosses Conventions (iii);
+Tau Ceti `AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`.
 
 ### Examples
 
@@ -503,13 +512,14 @@ SchemeAndStackFoundations §§0.20, 2.2, 2.11 and 4.13; RankGapsOnThickCrosses C
 
 17.1 uses Mathlib's morphism properties. 17.2 uses §17.1 and TwistedBundlesAndHermitianPencils
 §4.3. 17.3 uses Mathlib. 17.4 uses EtaleCohomologyFoundations §§F.2.8 and F.3. 17.5 uses §17.4,
-SchemeAndStackFoundations §§0.20 and 4.13, EtaleCohomologyFoundations §F.0.4 and
-TwistedBundlesAndHermitianPencils §4.4. 17.6 uses Mathlib's étale site. 18.2 uses §§17.4 and 17.5,
+SchemeAndStackFoundations §§0.20 and 4.13, EtaleCohomologyFoundations §F.0.4,
+TwistedBundlesAndHermitianPencils §4.4 and Tau Ceti's smoothness of regular schemes over a perfect
+field. 17.6 uses Mathlib's étale site. 18.2 uses §§17.4 and 17.5,
 TwistedBundlesAndHermitianPencils §§4.3 and 4.4 and EtaleCohomologyFoundations §F.2.8; 18.1 uses
 §18.2. 19.2 uses §§17.1, 17.2, 17.3 and 17.6, TwistedBundlesAndHermitianPencils §4.3,
 EtaleCohomologyFoundations §§0.7, F.0.2, F.2.1, F.2.3 and F.3, EtaleDualityAndPerverseSheaves §4.1,
-SchemeAndStackFoundations §§0.20, 2.2, 2.11 and 4.13 and RankGapsOnThickCrosses Conventions (iii); 19.1
-uses §19.2.
+SchemeAndStackFoundations §§0.20, 2.2, 2.11 and 4.13, RankGapsOnThickCrosses Conventions (iii) and
+Tau Ceti's smoothness of regular schemes over a perfect field; 19.1 uses §19.2.
 
 ## Layer 2: dilated families, dilatations and echoes
 
@@ -624,7 +634,7 @@ fibre map ι_φ of φ is a map of pairs (A.X, D_A) → (L.X, D_L) (20.3(a)).
 - κ·e bounds the degree: a dilated family with deg Δ = 1 has no travel from (A, R, 0).
 
 Locator: OAI26lib, SurfaceDeformation/Dilation.lean (Dilation.Travel). Status: definition.
-*Needs:* §20.3.
+*Needs:* §§20.1, 20.2 and 20.3.
 
 ### 20.5 Flags painted from a family
 
@@ -707,7 +717,10 @@ regular on X ×_S T, so that by its clause (d) Y is locally Spec O[u]/(δu − x
 regular, and b is flat; and b is separated of finite type as s is. The identity
 O[u]/(δu − x) = O[x/δ] for a regular pair is also PerfectoidQuotientsPartII §Q7.5. The formal library
 builds the same scheme through its total spaces and proves flatness by the local criterion along (δ)
-(SurfaceDeformation/Principal.lean).
+(SurfaceDeformation/Principal.lean). The route uses of r only that it is affine, which makes f
+affine, and no noetherian hypothesis on T: the flatness of SchemeAndStackFoundations §5.14(e) needs
+neither the flatness of r nor a noetherian T. Its application in 21.4 has r finite and flat and T a
+curve.
 
 **Checks.**
 
@@ -920,7 +933,14 @@ regularity of y is not used: only that of q, which the flatness of b gives.
 - The basic example of 21.1 with B ⊃ 𝔸¹ = Spec k[t], X = B × 𝔸¹_v, x = v and g = t near 0: D = B × 0
   is smooth over B, Y ≅ 𝔸²_(t,u) near the origin, E = {u = 0}, Y_0 = {t = 0} and E_0 the origin. For
   n invertible, H^q_(Y_0)(𝔸²; ℤ/n) and H^q_0(𝔸¹; ℤ/n) are both H^(q−1)(𝔾_m; ℤ/n) for q ≥ 2 and 0
-  otherwise, by the localisation sequences, and restriction identifies them: x is deep at every N.
+  otherwise, by the localisation sequences, and restriction identifies them. That is the echo for r
+  the identity and δ = t^N only; depth asks it for every C, r and δ, and holds here at every N ≥ 1.
+  For X = B × 𝔸¹ and x = v, a test datum (a, c, u) of 21.1 is determined by (c, u), as
+  a = (r∘c, c^*δ·u); so every dilatation of x along r by δ is the total space of Δ⁻¹ over C, with y
+  its tautological section and E its zero section. The homotheties of the fibres make restriction to
+  the zero section bijective on the cohomology of that total space and of its part over good(δ)
+  (LefschetzPencilsAndVanishingCycles §2.5), hence, by the localisation sequences and the five lemma,
+  on cohomology with supports over bad(δ).
 - If good(g) = B the statement is the first Check of 22.3.
 
 Locator: OAI26lib, SurfaceDeformation/Sweep.lean (eventually_deep), SurfaceDeformation/Deep.lean,
@@ -935,8 +955,7 @@ Lean development.
 section on uniform approximation over a base); SchemeAndStackFoundations §§0.12, 0.13 and 0.14 and
 SchemeAndStackFoundations Layer 5 (its section on dilatations); LefschetzPencilsAndVanishingCycles
 §2.5; AdicSpacesPartIII §R2.1;
-EtaleCohomologyFoundations §0.7; PurityForFlatCohomology §0.2; RankGapsOnThickCrosses Conventions
-(iii).
+EtaleCohomologyFoundations §0.7; PurityForFlatCohomology §0.2.
 
 ### Examples
 
@@ -949,8 +968,9 @@ EtaleCohomologyFoundations §0.7; PurityForFlatCohomology §0.2; RankGapsOnThick
 ### Dependencies
 
 20.1 uses RankGapsOnThickCrosses §§1.1 and 1.2. 20.2 uses RankGapsOnThickCrosses §§1.1 and 1.2 and
-AlgebraicModuliForArithmeticGeometryPartII §0.1. 20.3 uses §§20.1 and 20.2; 20.4 uses §20.3. 20.5
-uses TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1 and RankGapsOnThickCrosses §§1.1 and 1.2.
+AlgebraicModuliForArithmeticGeometryPartII §0.1. 20.3 uses §§20.1 and 20.2; 20.4 uses §§20.1,
+20.2 and 20.3. 20.5 uses TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1 and
+RankGapsOnThickCrosses §§1.1 and 1.2.
 21.1 uses TwistedBundlesAndHermitianPencilsPartII §3.1 and SchemeAndStackFoundations §5.14. 21.2
 uses §21.1 and SchemeAndStackFoundations §5.14. 21.3 uses §§20.2, 20.5 and 21.1,
 TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1, RankGapsOnThickCrosses §1.2 and
@@ -962,8 +982,7 @@ EtaleCohomologyFoundations §0.7, SchemeAndStackFoundations §2.11 and RankGapsO
 Conventions (iii). 22.3 uses §§21.1 and 22.1 and TwistedBundlesAndHermitianPencilsPartII §3.1. 22.4
 uses §§21.1, 21.2, 22.1 and 22.3, AdicEtaleGeometry §§A1.0.4 and A1.17, SchemeAndStackFoundations
 §§0.12–0.14 and 5.14, LefschetzPencilsAndVanishingCycles §2.5, AdicSpacesPartIII §R2.1,
-EtaleCohomologyFoundations §0.7, PurityForFlatCohomology §0.2 and RankGapsOnThickCrosses
-Conventions (iii).
+EtaleCohomologyFoundations §0.7 and PurityForFlatCohomology §0.2.
 
 ## Layer 3: travel along families of sheets and the geometric deformation statement
 
@@ -1163,8 +1182,8 @@ through 21.4); (EB) through 22.2; and degrees on curves.
 Locator: OAI26lib, SurfaceDeformation/Travel.lean (travel), whose steps the route follows with ℓ^t
 replaced by n invertible in k. Status: added general form (Conventions (vi)); T1 given the cited
 sections.
-*Needs:* §§17.1, 17.2, 17.3, 19.2, 20.1, 20.3, 20.4, 20.5, 21.2, 21.3, 21.4, 22.2, 22.3, 22.4, 23.1 and
-23.2; RankGapsOnThickCrosses §1.2; AlgebraicModuliForArithmeticGeometryPartII §0.1.
+*Needs:* §§17.1, 17.2, 17.3, 19.2, 20.1, 20.2, 20.3, 20.4, 20.5, 21.2, 21.3, 21.4, 22.2, 22.3, 22.4,
+23.1 and 23.2; RankGapsOnThickCrosses §1.2; AlgebraicModuliForArithmeticGeometryPartII §0.1.
 
 ### 24.1 Deformation data
 
@@ -1217,7 +1236,7 @@ hold.
 Locator: OAI26lib, SurfaceDeformation/Spec.lean (Sufficient); root data and c₁^ζ,
 NumberTheory/Transcendence Deep/ProjectiveLine/KummerRoot.lean and PeriodRelations/Picard/Etale.lean
 of the same repository. Status: definition.
-*Needs:* §§20.4 and 24.1; TwistedBundlesAndHermitianPencils §§1.1, 4.3 and 4.4.
+*Needs:* §§20.2, 20.4 and 24.1; TwistedBundlesAndHermitianPencils §§1.1, 4.3 and 4.4.
 
 ### 25.1 The geometric deformation statement
 
@@ -1296,9 +1315,9 @@ TwistedBundlesAndHermitianPencilsPartII and §§18, 23; proved in the collection
 23.1 uses §20.5, TwistedBundlesAndHermitianPencilsPartII §§1.2 and 3.1, RankGapsOnThickCrosses §1.2
 and Mathlib's smooth locus and pointwise smoothness criterion. 23.2 uses §§20.1, 20.5 and 23.1,
 TwistedBundlesAndHermitianPencilsPartII §3.1 and RankGapsOnThickCrosses §1.2. 23.4 uses §§17.1–17.3,
-19.2, 20.1, 20.3–20.5, 21.2–21.4, 22.2–22.4, 23.1 and 23.2, RankGapsOnThickCrosses §1.2 and
+19.2, 20.1–20.5, 21.2–21.4, 22.2–22.4, 23.1 and 23.2, RankGapsOnThickCrosses §1.2 and
 AlgebraicModuliForArithmeticGeometryPartII §0.1; 23.3 uses §23.4. 24.1 uses §20.1 and
-RankGapsOnThickCrosses §§1.1 and 1.2. 24.2 uses §§20.4 and 24.1 and
+RankGapsOnThickCrosses §§1.1 and 1.2. 24.2 uses §§20.2, 20.4 and 24.1 and
 TwistedBundlesAndHermitianPencils §§1.1, 4.3 and 4.4. 25.1 uses §§18.1, 23.1, 23.3, 24.1 and 24.2,
 TwistedBundlesAndHermitianPencilsPartII §§1.1, 1.2, 2.2, 2.3, 3.1, 3.2 and 4.3 and
 RankGapsOnThickCrosses §1.2.
@@ -1380,9 +1399,10 @@ resolution of singularities as a class, the resolution statement (R₀) of
 DivisorClassesOnSurfacesOverFiniteFields §10.6, and applies it, on the routes stated here, only to
 schemes of dimension at most one. There (R₀) is the theorem that an integral curve over a perfect
 field has a finite, regular, hence smooth, normalisation that is an isomorphism over a dense open,
-which is SchemeAndStackFoundations §4.13 with the finiteness of SchemeAndStackFoundations §0.20, the
-sections that 17.5 and 19.2 cite. (R₀) itself, in every
-dimension, is not used. DivisorClassesOnSurfacesOverFiniteFields, which deduces its arithmetic
+which is SchemeAndStackFoundations §4.13 with the finiteness of SchemeAndStackFoundations §0.20 and
+the smoothness of regular schemes over a perfect field of Tau Ceti
+`AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`, which 17.5 and 19.2 cite. (R₀)
+itself, in every dimension, is not used. DivisorClassesOnSurfacesOverFiniteFields, which deduces its arithmetic
 headlines from the Tate conjecture that this series serves, is therefore named as the home of the
 class (R₀) and is not cited as a supplier: the case this roadmap needs is stated by an earlier
 supplier.
@@ -1448,8 +1468,8 @@ there: it has no failure hypothesis, no Frobenius-fixed class, no cross and no c
 **Provenance.** The statements and statuses of §§17–25 come from the source collection's formal
 library, a machine-written development that has not been refereed. It is read as text, and nothing
 in this roadmap rebuilds its proofs. The statuses are those of Conventions (v). The added general
-forms 18.2, 19.2 and 23.4 have routes written here, and the formal library proves their specified
-forms 18.1, 19.1 and 23.3 for fields and schemes in universe 0.
+forms 18.2, 19.2 and 23.4 have routes written here, and the formal library proves its own forms of
+them, 18.1, 19.1 and 23.3, for fields and schemes in universe 0.
 
 ## Exact supplier contracts
 
@@ -1478,6 +1498,10 @@ forms 18.1, 19.1 and 23.3 for fields and schemes in universe 0.
   total spaces, for 21.2 and SchemeAndStackFoundations §5.14.
 - `Ideal.affineBlowup` (`TauCeti/RingTheory/Ideal/AffineBlowup/Basic.lean`): the affine blow-up
   algebra A[I/a], the local form of SchemeAndStackFoundations §5.14.
+- `AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`
+  (`TauCeti/AlgebraicGeometry/Morphisms/Smooth/Regular.lean`): a scheme locally of finite type over a
+  perfect field all of whose local rings are regular is smooth over it, for the normalisations of
+  curves in 17.5 and 19.2.
 
 ### From TauCetiRoadmap.TwistedBundlesAndHermitianPencils
 
@@ -1503,7 +1527,7 @@ forms 18.1, 19.1 and 23.3 for fields and schemes in universe 0.
 ### From TauCetiRoadmap.RankGapsOnThickCrosses
 
 - Conventions (ii)–(iii): line bundles and relations between their sections, and the exactness and
-  base-change package (EB) for integral direct images, for 19.2, 22.2 and 22.4.
+  base-change package (EB) for integral direct images, for 19.2 and 22.2.
 - §1.1: flags, their marks over the open where z = y + w generates H, and their pullback, for 20.1,
   20.2, 20.5, 21.4 and 24.1.
 - §1.2: flags over a base in degree d, split flags, panels and marked points, throughout Layers 2
