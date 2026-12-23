@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartXI~1",
+  "head": "820666fb6ed0b79cf441fdaeeaf07af828df9d1d",
+  "pr": 8338,
+  "folder": "PressureLawsAndTaggedPacketsPartXI",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample 0.15, 1.1-1.4, 2.5-2.7, 3.8-3.10, 4.11, 4.12, 5.13, 5.14 checked against 31 cached OAI26lib files at 25d68c0 and OAI26RHE pp. 261, 264; 78 supplier citations resolved at the PressureLawsAndTaggedPackets head 4300cfd; dependency check 0 problems, section check 0 findings, every automatic check passed; Suggested.lean elaborates with sorry warnings only, binder check by #check, one-tactic probe fails, one-pair region Seed proved in Lean; filed text 23 parts, no departure; scope by maintainers' decision 1. C01: the description's headline list and dependency paragraph are empty.",
+  "text": "44dc46b7a2a7dcf9",
+  "supplier_gaps": "add"
+ }
+}
