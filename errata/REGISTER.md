@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15854 mistakes recorded on the board: 8899 misprints, 4176 errors, 2255 gaps, 524 unparsed bullets.
+15857 mistakes recorded on the board: 8901 misprints, 4177 errors, 2255 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -8236,11 +8236,13 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Example 3.5, p. 12 of the arXiv version: the source says the standard unknot has Thurston–Bennequin number `1`; it should be `−1`, by its own formula in §2.2; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 - **Misprint** at Example 3.5, printed p. 12: the source says the standard Legendrian unknot has Thurston–Bennequin number 1; it should be −1; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 09c55d0, 2026-12-22, codex gpt-6-astra).
+- **Misprint** at Remark 3.4, printed p. 114: the source says the base-point variable of a component has grading twice its rotation number; it should be minus twice the rotation number, as its §3.1 has for knots; affects nothing; corrected in print at the list of corrections that closes the arXiv version. Found by SymplecticContactAndFloerTopologyDictionary (#43469 at b42f57c, 2026-12-23, claude fable).
 - **Misprint** at Remark 3.4, printed p. 12: the source says the basepoint degree is twice the rotation number; it should be minus twice the rotation number; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 09c55d0, 2026-12-22, codex gpt-6-astra).
 - **Misprint** at Remark 3.4, printed p. 12: the source says the base-point variable of a component has degree twice its rotation number; it should be minus twice, as in its own §3.1; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 910e8bc, 2026-12-22, claude fable).
 - **Misprint** at Remark 3.4, printed p. 12 (published p. 114): the source says the basepoint degree is twice the rotation number; it should be minus twice that number, as the appended errata confirm; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at fe5bb77, 2026-12-22, codex gpt-6-astra).
 - **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable of the `i`-th component has degree twice the rotation number; it should be minus twice the rotation number, as in its §3.1; affects nothing; corrected in print at the errata list appended to the arXiv version (its last page). Found by SymplecticContactAndFloerTopologyDictionary (#41651 at ffdbfa0, 2026-12-21, claude fable).
 - **Misprint** at Remark 3.4, published p. 114: the source says the base-point variable has degree twice the rotation number; it should be minus twice; affects nothing; corrected in print at the errata list of the arXiv version. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
+- **Error** at §3.1, printed p. 112: the source says a nonempty disk space forces the degree of the positive chord minus the degrees of the negative ones to be one; it should be add twice the rotation number times the signed number of base-point crossings; affects nothing; corrected in print at the list of corrections that closes the arXiv version. Found by SymplecticContactAndFloerTopologyDictionary (#43469 at b42f57c, 2026-12-23, claude fable).
 
 ## EndoscopicTransferAndUnitaryTraceComparison §3.7
 
@@ -10076,6 +10078,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## GR24
 
+- **Misprint** at §1.2 and §2.2: the source says the Fadell–Rabinowitz index is the largest exponent with nonzero power of the Euler class; it should be one more than that exponent, so that the unit sphere of a k-dimensional complex space has index k; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#43469 at b42f57c, 2026-12-23, claude fable).
 - **Misprint** at §1.2, printed p. 3: the source says the pseudo-index formula uses X after introducing the subset ξ; it should be use ξ in that intersection; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at bf58371, 2026-12-21, codex gpt-6-astra).
 
 ## Graham–Lehrer-survey
