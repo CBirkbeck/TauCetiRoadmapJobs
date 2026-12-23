@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontaine~16",
+  "head": "914ad03a32252fcbaa305df589d9e9095ff2a12e",
+  "pr": 8323,
+  "folder": "RelativeFarguesFontaine",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 10 changed lines since e7f0446. Recomputed the revised 0.12 (ghost definition, transport law under Q(0)=0, Dwork route over O_E[X], new Check with Q=X^q+pi) and read FF (2017) Propositions 1.2.4, 1.2.7, Lemmes 1.2.5-1.2.6 and Exemple 1.2.8 at their locators; checked 0.14 and the RelativeFarguesFontainePartII citations of 0.11-0.12; no seeded-sample target lies in the changed or affected text. Automatic checks all passed; own runs: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 14 sorry warnings only. Fingerprint kind strengthened is right. One small correction (Conventions line 31 still says transported lift), two format notes.",
+  "text": "2767ed1949c3f792",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "914ad03a32252fcbaa305df589d9e9095ff2a12e",
+   "head": "34df710660a5cd790a47dbc03431692018d547be",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "RelativeFarguesFontaine"
+   ],
+   "corrections": true
+  }
+ }
+}
