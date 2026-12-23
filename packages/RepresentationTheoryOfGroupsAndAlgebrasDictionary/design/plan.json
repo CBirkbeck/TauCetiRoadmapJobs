@@ -397,8 +397,8 @@
       "G connected reductive with q-Frobenius F"
      ],
      "locator": {
-      "source": "Spa25",
-      "where": "§2.4, (2.6)"
+      "source": "DM20",
+      "where": "Definition 11.1.10; GM20 Definition 1.5.17; Car85 Chapter 4 (existence and uniqueness); Spa25 §2.4 (simple simply connected case), (2.6)"
      },
      "prerequisites": [
       "roadmap:ReductiveGroups Layer 7a",
@@ -493,13 +493,13 @@
      "id": "2.3",
      "kind": "definition",
      "name": "IsJordanDecomposition",
-     "statement": "A bijection J_s: E(G^F,[s]) -> Uch(C_{G*}(s)^{F*}) with <chi,R_{T*}^G(s)> = eps_G eps_{C°(s)} <J_s(chi), R_{T*}^{C(s)}(1)> and chi(1) = [G^F : C(s)^{F*}]_{p'} J_s(chi)(1); equivariance predicates for dual automorphisms and Out(G^F).",
+     "statement": "A bijection J_s: E(G^F,[s]) -> Uch(C_{G*}(s)^{F*}) with <chi,R_{T*}^G(s)> = eps_G eps_{C°(s)} <J_s(chi), R_{T*}^{C(s)}(1)> and chi(1) = [G^F : C(s)^{F*}]_{p'} J_s(chi)(1); for G simple simply connected, sigma-equivariance for a graph-field automorphism sigma with dual sigma* (delta(chi o sigma) = sigma* o delta(chi)), J_{sigma*^{-1}(s)}(chi o sigma^{-1}) = J_s(chi) o sigma*, and Out(G^F)-equivariance: sigma-equivariance for all graph-field sigma and J_s(z.chi) = omega_s(z) J_s(chi) for diagonal z.",
      "hypotheses": [
       "s semisimple in G*^{F*}"
      ],
      "locator": {
-      "source": "Spa25",
-      "where": "§2.6, Theorem B; Gec17 Theorem 5.10"
+      "source": "DM20",
+      "where": "§11.5; GM20 Theorem 2.6.22; Gec17 Theorem 5.10 (connected centre); Spa25 §§2.2, 2.4, 2.6, (2.1), Definitions 3.1 and 3.10, Proposition 3.11, Theorem B"
      },
      "prerequisites": [
       "target:2.1",
@@ -511,7 +511,7 @@
       {
        "name": "existence",
        "role": "cited theorem",
-       "statement": "every series has a Jordan decomposition (cited)"
+       "statement": "every series has a Jordan decomposition (cited: DM20 §11.5, GM20 Theorem 2.6.22)"
       },
       {
        "name": "equivariance_wellposed",
@@ -1409,7 +1409,7 @@
      "id": "5.6",
      "kind": "definition",
      "name": "IsReducedQP",
-     "statement": "W^{(1)} = 0 and W^{(2)} ~ 0, i.e. W ~ element of m^3; trivial and reduced arrow spans A_triv = dW^{(2)}, A_red = A/A_triv.",
+     "statement": "W^{(1)} = 0 and W^{(2)} ~ 0, i.e. W ~ element of the cyclic part of m^3; trivial and reduced arrow spans A_triv = dW^{(2)}, A_red = A/A_triv; reduced implies A_triv = 0, and conversely when Q has no loops or char k != 2.",
      "hypotheses": [
       "(Q,W) a quiver with potential"
      ],
@@ -1428,6 +1428,11 @@
        "name": "invariance",
        "role": "invariance",
        "statement": "reducedness and dim A_red are right-equivalence invariants"
+      },
+      {
+       "name": "reduced_iff_triv_zero",
+       "role": "characterisation",
+       "statement": "reduced implies A_triv = 0; the converse holds when Q has no loops or char k != 2"
       }
      ],
      "tests": [
@@ -1445,6 +1450,11 @@
        "name": "linear_term",
        "kind": "non-example",
        "statement": "W = x, phi(x) = x + x^2 shows why W^{(1)} = 0 is required"
+      },
+      {
+       "name": "loop_char2",
+       "kind": "non-example",
+       "statement": "one loop, char 2, W = x^2: A_triv = 0 but x^2 is not cyclically equivalent to 0, so not reduced"
       }
      ]
     },
@@ -1452,25 +1462,33 @@
      "id": "5.7",
      "kind": "definition",
      "name": "reducedPart",
-     "statement": "By the splitting theorem (cited; no loops any field, loops char != 2), (Q,W) with W^{(1)} = 0 is right-equivalent to trivial + reduced; the reduced part is the class of the reduced summand.",
+     "statement": "Splitting theorem: (Q,W) with W^{(1)} = 0, without loops (cited, DWZ08 Theorem 4.6) or with loops when char k != 2 (target of this section: the splitting theorem with loops, by the route of DWZ08 Lemmas 4.7-4.8 and Propositions 4.9-4.10 after diagonalizing the quadratic form on the loops), is right-equivalent to trivial + reduced with arrow spans A_triv, A_red, the classes of both summands determined; the reduced part is the class of the reduced summand.",
      "hypotheses": [
       "W^{(1)} = 0",
       "no loops, or char k != 2"
      ],
      "locator": {
       "source": "DWZ08",
-      "where": "Theorem 4.6, Definition 4.13; BW25 Theorem 4.5"
+      "where": "Theorem 4.6 with Lemmas 4.7-4.8, Propositions 4.9-4.10, Lemmas 4.11-4.12, Definition 2.5, Proposition 2.4, Definition 4.13; BW25 Theorem 4.5 (one vertex over C)"
      },
      "prerequisites": [
+      "target:5.2",
       "target:5.4",
       "target:5.5",
-      "target:5.6"
+      "target:5.6",
+      "gap:completed-path-algebra",
+      "mathlib:LinearMap.BilinForm.exists_orthogonal_basis"
      ],
      "api": [
       {
        "name": "jacobian",
        "role": "invariance",
        "statement": "P(Q,W) = P(Q_red,W_red)"
+      },
+      {
+       "name": "splitting_with_loops",
+       "role": "theorem",
+       "statement": "with loops and char k != 2, (Q,W) with W^{(1)} = 0 is right-equivalent to (Q_triv,W_triv) + (Q_red,W_red) with arrow spans A_triv and A_red, both classes determined by that of (Q,W); the trivial summand is fixed by the nondegenerate part of W^{(2)} up to isometry"
       }
      ],
      "tests": [
@@ -1488,6 +1506,11 @@
        "name": "count",
        "kind": "computation",
        "statement": "|Q1| - r arrows; xy + x^2 y has none"
+      },
+      {
+       "name": "real_sign",
+       "kind": "non-example",
+       "statement": "over R, x^2 and -x^2 are trivial, not right-equivalent, with the same (arrowless) reduced part; x^2 + x^3 splits as x^2"
       }
      ]
     },
@@ -1672,7 +1695,7 @@
      ],
      "locator": {
       "source": "BW25",
-      "where": "Definition 4.3, Remark 4.4, Theorem 4.5"
+      "where": "Definition 4.3, Remark 4.4; Theorem 4.5 for k = C; the splitting theorem with loops of §5.7"
      },
      "prerequisites": [
       "target:5.2",
@@ -1691,7 +1714,7 @@
       {
        "name": "reduced_part",
        "role": "comparison",
-       "statement": "number of loops of the reduced part (char != 2)"
+       "statement": "number of loops of the reduced part (char != 2), by the splitting theorem with loops of §5.7"
       }
      ],
      "tests": [
@@ -1822,20 +1845,21 @@
      "id": "6.3",
      "kind": "definition",
      "name": "singularSupport",
-     "statement": "Singular support on smooth stacks (characteristic variety, Beilinson SS, microsupport), defined smooth-locally; Shv_N(Y) for closed conical N.",
+     "statement": "Cotangent stack T*Y = Spec H^0(Sym T_Y) of a smooth algebraic stack (pullback to a smooth chart S -> Y the kernel of T*S -> T*(S/Y)); singular support of constructible objects (characteristic variety, Beilinson SS, microsupport) and of arbitrary objects through the constructible subobjects of their perverse cohomology sheaves; Shv_N(X) the objects whose perverse cohomology sheaves are filtered colimits of perverse sheaves with SS in N (Ind(Shv_N(X)_constr) in general a proper full subcategory); Shv_N(Y) on stacks smooth-locally.",
      "hypotheses": [
       "Y a smooth algebraic stack"
      ],
      "locator": {
-      "source": "FR25",
-      "where": "§2.2.4; Bei16 §1.3, Theorem 1.3; AGKRRV §E.5"
+      "source": "AGKRRV",
+      "where": "§§E.5.4-E.5.6, §E.2.6, §F.6.1, §F.6.3, §F.8.1, §G.2, §H.1.2; FR25 §2.2.4; Bei16 §§1.2-1.3, Theorem 1.3"
      },
      "prerequisites": [
       "target:6.1",
       "target:6.2",
       "roadmap:SpringerResolutionAndCharacteristicCycles §8.5",
       "roadmap:EtaleCohomologyFoundations §F.2.3",
-      "roadmap:SchemeAndStackFoundations §1.19"
+      "roadmap:SchemeAndStackFoundations §1.19",
+      "roadmap:SchemeAndStackFoundations §1.22"
      ],
      "api": [
       {
@@ -1848,7 +1872,7 @@
       {
        "name": "extremes",
        "kind": "degenerate",
-       "statement": "N = T*Y everything; zero section lisse"
+       "statement": "N = T*Y everything; zero section on a smooth scheme: QLisse"
       },
       {
        "name": "monotone",
@@ -1859,6 +1883,16 @@
        "name": "A1",
        "kind": "non-example",
        "statement": "support does not distinguish O from D/D(x d - 1/2)"
+      },
+      {
+       "name": "P1_readings",
+       "kind": "non-example",
+       "statement": "on P^1 with N the zero section, Ind(Shv_N constr) = IndLisse(P^1) = modules over e[eta]/eta^2 (eta in degree 2) is not left-complete; Shv_N(P^1) = QLisse(P^1) is its left completion"
+      },
+      {
+       "name": "cotangent_quotient",
+       "kind": "computation",
+       "statement": "T*(X/G) = mu^{-1}(0)/G; T*(pt/G) = pt/G, not g*/G"
       }
      ]
     },
@@ -2067,8 +2101,8 @@
       "X, G as in Layer 7"
      ],
      "locator": {
-      "source": "FR25",
-      "where": "Remark 1.2.7.1"
+      "source": "DG16",
+      "where": "§1.4.1 (*-cuspidality), §1.4.2 (right orthogonal of the Eisenstein images); FR25 Remark 1.2.7.1"
      },
      "prerequisites": [
       "target:7.2",
@@ -2124,7 +2158,7 @@
       {
        "name": "extremes",
        "kind": "degenerate",
-       "statement": "T*Bun_G everything; zero section lisse"
+       "statement": "T*Bun_G everything; zero section: objects whose pullbacks to smooth schemes lie in QLisse"
       },
       {
        "name": "monotone",
@@ -2154,10 +2188,11 @@
      ],
      "locator": {
       "source": "AGKRRV",
-      "where": "§1.4.2, Example 1.4.3, Main Theorem 1.4.5, §§4.1.3, 4.1.7"
+      "where": "§1.4.2, Example 1.4.3, Main Theorem 1.4.5 (H connected), §4.1.3, Lemma 4.1.4, Proposition 4.1.8 (H connected)"
      },
      "prerequisites": [
       "target:6.1",
+      "target:7.10",
       "roadmap:QuasicoherentSheavesOnPrestacks §2.1",
       "roadmap:QuasicoherentSheavesOnPrestacks §2.2",
       "roadmap:EnhancedDerivedSheaves E5:presentability.2"
@@ -2166,12 +2201,12 @@
       {
        "name": "etale_stack",
        "role": "cited theorem",
-       "statement": "an etale stack, union of quotients of ind-schemes (cited)"
+       "statement": "for H connected, an etale stack, union of quotients of ind-schemes (cited)"
       },
       {
        "name": "de_rham",
        "role": "comparison",
-       "statement": "maps to LS_H (cited)"
+       "statement": "maps to LS_H of §7.10 by a monomorphism, for H connected a formal isomorphism onto the formal completion (cited)"
       }
      ],
      "tests": [
@@ -2208,6 +2243,7 @@
       "target:7.1",
       "target:7.4",
       "target:7.5",
+      "target:7.10",
       "roadmap:QuasicoherentSheavesOnPrestacks §2.2",
       "roadmap:EnhancedDerivedSheaves E5:presentability.2",
       "roadmap:AutomorphicGaloisRepresentationsPartII AG2.6.13"
@@ -2253,6 +2289,7 @@
      "prerequisites": [
       "target:6.2",
       "target:7.6",
+      "target:7.10",
       "roadmap:VirtualFundamentalClass §0.2",
       "roadmap:EndoscopicTransferAndUnitaryTraceComparison §3.1"
      ],
@@ -2355,6 +2392,57 @@
        "name": "kernel",
        "kind": "characterisation",
        "statement": "anti-tempered = ker(P * -)"
+      }
+     ]
+    },
+    {
+     "id": "7.10",
+     "kind": "definition",
+     "name": "deRhamLocalSystems",
+     "statement": "For char k = 0, X of finite type and H affine algebraic, LS_H(X)(S) = Maps(S x X_dR, pt/H), equivalently right t-exact symmetric monoidal functors Rep(H) -> QCoh(S) tensor D(X); for X smooth its classical points are H-bundles with flat connection along X; tautological bundles V_x by pullback along LS_H(X) -> LS_H(pt) = pt/H.",
+     "hypotheses": [
+      "char k = 0, e = k",
+      "X a scheme of finite type over k",
+      "H an affine algebraic group over k"
+     ],
+     "locator": {
+      "source": "AG15",
+      "where": "§2.1 (quasi-smoothness), §10.1.1, Lemma 10.1.6, §10.2 with §10.2.5, Proposition 10.3.8, §10.4.3, Proposition 10.4.5; AGKRRV §4.1.1, Example 4.1.5"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:QuasicoherentSheavesOnPrestacks §2.1",
+      "roadmap:QuasicoherentSheavesOnPrestacks §2.2",
+      "roadmap:QuasicoherentSheavesOnPrestacks §7.4",
+      "roadmap:EnhancedDerivedSheaves E5:presentability.2"
+     ],
+     "api": [
+      {
+       "name": "laft",
+       "role": "cited theorem",
+       "statement": "locally almost of finite type; for a smooth complete connected curve a quasi-compact quasi-smooth algebraic stack (cited)"
+      },
+      {
+       "name": "functoriality",
+       "role": "functoriality",
+       "statement": "contravariant in X, covariant in H"
+      },
+      {
+       "name": "tautological_bundle",
+       "role": "construction",
+       "statement": "V_x pulled back from pt/H; V -> V_x symmetric monoidal"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "LS_H(pt) = pt/H, the value of LS^restr_H(pt)"
+      },
+      {
+       "name": "Gm_family",
+       "kind": "non-example",
+       "statement": "d + t omega on A^1 x X is an A^1-point of LS_Gm not factoring through LS^restr_Gm"
       }
      ]
     }
@@ -2593,9 +2681,10 @@
    "roadmap": "SchemeAndStackFoundations",
    "sections": [
     "§1.19",
-    "§1.21"
+    "§1.21",
+    "§1.22"
    ],
-   "what": "algebraic and quotient stacks"
+   "what": "algebraic and quotient stacks, quasi-coherent modules on stacks"
   },
   {
    "roadmap": "EnhancedDerivedSheaves",
@@ -2612,9 +2701,10 @@
    "sections": [
     "§2.1",
     "§2.2",
-    "Layer 7"
+    "Layer 7",
+    "§7.4"
    ],
-   "what": "prestacks, QCoh, quotients"
+   "what": "prestacks, QCoh, quotients, the classifying stack"
   }
  ],
  "consumers": [
@@ -2643,7 +2733,8 @@
     "5.1",
     "5.3",
     "5.4",
-    "5.6"
+    "5.6",
+    "5.7"
    ],
    "detail": "For a finite quiver Q over a field k, k<<Q>> = TauCeti.gradedCompletion of TauCeti.PathAlgebra.grade k Q, with m the series with zero constant term, the m-adic topology, closures as the intersection of U + m^n, kQ dense via TauCeti.toGradedCompletion with m^n meet kQ = TauCeti.pathSpan k Q n, the order of a series, m the unique maximal two-sided ideal meeting R in 0, and algebra maps fixing R continuous, determined by the arrows, isomorphisms iff their linear part is (DWZ08 Definition 2.2, (2.2)-(2.3), Proposition 2.4); Checks: one loop gives k[[x]], acyclic quivers give kQ, two loops give k<<x,y>>.",
    "needs": "RepresentationTheory/QuiverRepresentations states the path algebra but not its completion along the path-length grading with the m-adic topology.",
