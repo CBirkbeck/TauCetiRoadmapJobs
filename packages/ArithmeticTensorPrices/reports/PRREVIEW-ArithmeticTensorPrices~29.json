@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~29",
+  "head": "064e70762f4767778e3be366744b1c13557c1747",
+  "pr": 8262,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 4 changed lines since 8c735ef. Checked: the sentence added to the Dependencies of Layer 8 against the needs line and route of 8.6; the new Downstream-consumers entry against every citation of this roadmap in ArithmeticTensorProductFormulaPartIX at this head (sections 2.2, 8.1-8.4, 8.6, 9.1, 9.2 read); the four previous remarks (R01 not repaired, C01 not repaired, C02 and N01 partly repaired); the id 8.6 at the head of #7719; the fingerprint changes (6 units unclassified, a small correction); the pull request's text. Dependency check: 1 UPWARD edge to SpectralPointsOfPlacedTensors, real and inherited (R01). Section check: 0 findings. Elaboration of Suggested.lean: ten sorry warnings only, no set_option. The seeded sample lies in untouched text and was not rechecked.",
+  "text": "e4c1ddc8e1f784c6",
+  "supplier_gaps": "add"
+ }
+}
