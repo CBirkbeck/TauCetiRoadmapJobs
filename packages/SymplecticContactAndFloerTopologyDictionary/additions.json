@@ -1,0 +1,7 @@
+{"additions": [
+  {"slug": "relative-euler-number", "supplier": "SymplecticContactAndFloerTopologyDictionary", "layer": "Layer 4: Relative first Chern numbers", "id": "4.1", "title": "Relative Euler numbers over surfaces"},
+  {"slug": "weighted-links-relative-classes", "supplier": "SymplecticContactAndFloerTopologyDictionary", "layer": "Layer 4: Relative first Chern numbers", "id": "4.2", "title": "Weighted links and relative classes"},
+  {"slug": "rational-homology-spheres", "supplier": "SymplecticContactAndFloerTopologyDictionary", "layer": "Layer 8: Seiberg–Witten configurations on three-manifolds", "id": "8.1", "title": "Rational homology three-spheres"},
+  {"slug": "equivariant-conley-index", "supplier": "SymplecticContactAndFloerTopologyDictionary", "layer": "Layer 10: Seiberg–Witten Floer homotopy types", "id": "10.1", "title": "The equivariant Conley index"},
+  {"slug": "equivariant-graded-suspension-categories", "supplier": "SymplecticContactAndFloerTopologyDictionary", "layer": "Layer 10: Seiberg–Witten Floer homotopy types", "id": "10.2", "title": "Equivariant graded suspension categories"}
+]}
