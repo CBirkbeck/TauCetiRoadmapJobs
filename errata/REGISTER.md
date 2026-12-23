@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15878 mistakes recorded on the board: 8914 misprints, 4182 errors, 2258 gaps, 524 unparsed bullets.
+15880 mistakes recorded on the board: 8915 misprints, 4182 errors, 2259 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -8517,6 +8517,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Sect. 4.2, p. 9: the source says the distances in the spanning-tree certificate range between 1 and n; it should be between 0 and n − 1, the root having distance 0; affects nothing. Found by LocalCertificationOfGraphProperties (#42361 at f9d7b46, 2026-12-22, claude fable).
 - **Misprint** at Sect. 4.2, p. 9: the source says the distances to the root lie between 1 and n; it should be between 0 and n − 1, the root having distance 0; affects nothing. Found by LocalCertificationOfGraphProperties (#44001 at 8e29085, 2026-12-23, claude fable).
 - **Misprint** at Sect. 4.2, p. 9: the source says the distances in the spanning-tree certificates lie between 1 and n; it should be between 0 and n − 1, the root having distance 0; affects nothing. Found by LocalCertificationOfGraphProperties (#44001 at 8e29085, 2026-12-23, claude fable).
+- **Misprint** at Section 4.2, p. 9: the source says the distances in the spanning-tree certificates lie between 1 and n; it should be between 0 and n − 1, the root having distance 0; affects nothing. Found by LocalCertificationOfGraphProperties (#44001 at 8e29085, 2026-12-23, claude fable).
 
 ## FF17
 
@@ -9949,6 +9950,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Proposition 2.1 proof, printed p. 9 (Goodman-Wenzl line 751): the source says Hom(n,m) is multiplied on the right by zⁿⁱˡ_m and on the left by zⁿⁱˡ_n; it should be use Hom(n,m)zⁿⁱˡ_n + zⁿⁱˡ_m Hom(n,m); the printed products have incompatible objects when n≠m; affects the proof. Found by TemperleyLieb (ERRATA-TemperleyLieb at f3fd371, 2026-10-23, codex gpt-6-astra).
 - **Gap** at Proposition 2.1, final proof step, printed p. 10 (Goodman-Wenzl line 764): the source says the endomorphism argument extends to unequal objects through the retractions of §1.1, without excluding d=0; it should be give a separate argument for τ=±i, or restrict to d≠0; those retractions divide by d; affects the proof. Found by TemperleyLieb (ERRATA-TemperleyLieb at f3fd371, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at §2.4, property 3, printed p. 8 (Goodman-Wenzl line 695): the source says the generic corner uses zᴸ_{λ′}, although only λ and μ were introduced; it should be use zᴸ_μ as the right idempotent; affects nothing. Found by TemperleyLieb (ERRATA-TemperleyLieb at f3fd371, 2026-10-23, codex gpt-6-astra).
+
+## GoosSuomela2016
+
+- **Gap** at Theorem 6.1, proof, p. 17: the source says a nontrivial automorphism of the glued graph must swap the two copies, by construction; it should be argued, for instance from the bridges of the joining path having at least k vertices on each side; affects the proof. Found by LocalCertificationOfGraphProperties (#44001 at 8e29085, 2026-12-23, claude fable).
 
 ## gorin2021
 
