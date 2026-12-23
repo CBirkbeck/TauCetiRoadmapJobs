@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KacMoodyPartII~19",
+  "head": "06741eab006af635c9a3d6adaebe51ed69dfdf78",
+  "pr": 7840,
+  "folder": "KacMoodyPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 3 changed lines since b8c187e. Checked: the changed clause of 3.3 by recomputing the A2 counterexample (difference -v^2(1-v+v^2)/(1+v^2) f1^(2)f2u, nonzero, in vL(lambda)) and against Kashiwara 1991 Theorem 5 and Proposition 4.4.2; the sections that use it (3.5, 5.3, 5.5; GeometricKLRAlgebras 3.6); the description; the fingerprint record (3.3 strengthened, correct). Automatic checks all passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 14 sorry warnings only. Two small corrections on untouched text (0.2 intersection; unsigned QuantumEnvelopingAlgebras citations), two format notes. Banff (8.2)-(8.6) not re-read (scan not renderable).",
+  "text": "8ac08093d75835bd",
+  "supplier_gaps": "add"
+ }
+}
