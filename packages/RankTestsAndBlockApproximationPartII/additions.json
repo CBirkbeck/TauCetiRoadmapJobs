@@ -1,0 +1,4 @@
+{"additions": [
+  {"slug": "length-test-for-freeness", "supplier": "DeformationAndDerivedPatchingAlgebra", "layer": "Layer 7: Finite complexes, signed duality and coefficient towers", "id": "7.11", "title": "The length test for freeness"},
+  {"slug": "monomial-ideals-of-truncated-polynomial-rings", "supplier": "ZeroDimensionalIdeals", "layer": "Layer 2: multiplication maps and Stickelberger's theorem", "id": "2.5", "title": "Monomial ideals of truncated polynomial rings"}
+]}
