@@ -232,9 +232,10 @@ def AssemblyCondition (terminal : R → Option (Fin b)) (sock : R → Fin 4 → 
 
 end Configurations
 
-/-- An unweighted kit on `b ≥ 1` terminals over `Δ` (README 1.1): records `R` (a finite set in
-every statement below) with a terminal or none, a bit, charges in `ℤ^Δ`, a heat in `ℕ` and a
-socket over the keys `κ` at each port, subject to the assembly condition. -/
+/-- An unweighted kit on `b ≥ 1` terminals over `Δ` (README 1.1): records `R` with a terminal or
+none, a bit, charges in `ℤ^Δ`, a heat in `ℕ` and a socket over the keys `κ` at each port, subject
+to the assembly condition. The type of records carries no finiteness, which the statements that
+need it assume. -/
 structure UnweightedKit (b : ℕ) [NeZero b] (Δ R κ : Type*) where
   /-- The terminal of a record, or none. -/
   terminal : R → Option (Fin b)

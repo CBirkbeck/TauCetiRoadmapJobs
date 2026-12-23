@@ -21,7 +21,7 @@ Below, Layers 0–4 treat multisets, renaming, configurations, projections, refi
 - **Readings.** A reading of NoPatchRuleByDiagonalization §1.1 enters only through κ_φ, in 3.1 and 4.3, and both also hold with any function of the total cost in place of κ_φ(j, ·). Every other statement holds once for both readings.
 - **Maps.** Port maps, their darts V × {0, 1, 2, 3}, partners, stubs and connectedness are those of the opening of NoPatchRuleByDiagonalization Layer 2, on finite vertex sets; only the glued maps of infinite families of windows (0.3, 5.3(i), 10.2(a)–(b)) are port maps on infinite sets, those of the Conventions of NoPatchRuleByDiagonalizationPartII, read in 0.3; flows exposed on a list of darts, disks and open lifts along a list, and panels with b terminals for every b ∈ ℕ are those of NoPatchRuleByDiagonalization §2.1. The map induced on a set of vertices (the darts whose partner leaves the set become stubs), partitions into connected blocks, k-sparseness and the crossing number are those of PlanarPricesInPositiveCharacteristic §2.2. Cuts of shrink a and block size K for given names, for all a, K ∈ ℕ, are those of NoPatchRuleByDiagonalization §2.3. Local rules, their messages (pairs of natural numbers), smallness at a width and partition functions with legs are those of NoPatchRuleByDiagonalization §3.2; the swap of a message (h, h′) is (h′, h).
 - **Classes.** (OL) and (SR) are the named statements of NoPatchRuleByDiagonalization §4.1, which are PlanarPricesInPositiveCharacteristic §2.2(a) and (b); their complete routes are written in NoPatchRuleByDiagonalizationPartII §§3.2 and 4.3. A statement "given (OL)" or "given (SR)" takes the class as a hypothesis; the unconditional forms beside them (10.1(b), 11.1(b), 11.3(b)) cite PlanarPricesInPositiveCharacteristic §2.2. No input of NoPatchRuleByDiagonalization §4.3 is proved here.
-- **Numbering.** Section N.m of Layer N, for N = 1, …, 13, holds the statement that the later parts of this roadmap cite as §N(x), x being the m-th letter: §2(d) is 2.4, §8(b)(iii) is 8.2(iii), §11(d) is 11.4. Section 7.4 has no letter. Layer 0 holds the facts (M1)–(M6) on multisets, cited under these labels, and the windows.
+- **Numbering.** Section N.m of Layer N, for N = 1, …, 13, is the clause §N(x) of the numbering of this part by paragraphs and letters, x being the m-th letter: §2(d) is 2.4, §8(b)(iii) is 8.2(iii), §11(d) is 11.4. Section 7.4 has no letter. Layer 0 holds the facts (M1)–(M6) on multisets, cited under these labels, and the windows.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, and D is its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. It is machine-written and unrefereed, read as text and cited by file and declaration. A Locator line names the declarations that prove the statement of its section there, one declaration for both readings; "Route detail: in full" says that the route written in the section is complete from Mathlib, the cited roadmaps and earlier sections. The library calls unweighted kits knits and configurations valid multisets; those names appear only in locators.
 - **Formal statements.** `Suggested.lean` states, against the pinned Mathlib and in the namespace of this roadmap, the headline theorems 2.4, 3.1(a), 4.2(b), 6.1 with 6.2(a), 7.2, 7.4, 10.1(b) with 10.3, 12.3 (the assembly condition) and 13.1, with the definitions they need. A roadmap file imports no other, so port maps, flows, areas, disks, open lifts, panels, cuts, local rules, partition functions, sockets, balance, realisation and the assembly condition (NoPatchRuleByDiagonalization §§2.1, 2.3, 3.2 and 3.3), partitions into connected blocks, arcs and sparseness (PlanarPricesInPositiveCharacteristic §2.2), and windows, substitution and glued maps (NoPatchRuleByDiagonalizationPartII §3.3) are restated there as those sections define them. A window there has the vertex set {0, …, n − 1} with n ≥ 1, which loses nothing as every notion here is carried along bijections (0.2); the glued map is given by a property that determines it; a configuration is a multiset with a property, so the bijections of 2.4 and 13.1 are stated as unique existence and as a bijection onto a set; the layouts of the descriptors are a datum, a layout choice (9.2), over which exhibits, alternatives and catalogs are taken, and no datum is left as `sorry`. Each section below names its declarations in a sentence "Lean: …". The other statements are not stated there: they are the facts on multisets and the API of the layers, regroupings of finite sums (4.3), compositions of stated theorems (7.3, 11.4, 13.2) and the Checks.
 
@@ -37,14 +37,14 @@ Let V and W be finite sets and X, Y and K sets. Prove:
 - (M2) For f : V → X and g : W → X, ⟦f⟧ = ⟦g⟧ if and only if g = f ∘ e for some bijection e : W → V.
 - (M3) For p : Y → X, a multiset m over Y and f : V → X with p(m) = ⟦f⟧, there is g : V → Y with ⟦g⟧ = m and p ∘ g = f.
 - (M4) If f : V → X is injective and g, g′ : V → Y satisfy p ∘ g = p ∘ g′ = f and ⟦g⟧ = ⟦g′⟧, then g = g′.
-- (M5) For a finite family of finite sets V_i (i ∈ I) and f on their disjoint union, ⟦f⟧ = Σ_i ⟦f restricted to V_i⟧. Also #⟦f⟧ = #V, the multiplicity of x in ⟦f⟧ is the number of elements of f⁻¹(x), and ⟦f⟧ has no repeated element if and only if f is injective.
+- (M5) For a finite family of finite sets V_i (i ∈ I) and f on their disjoint union, ⟦f⟧ = Σ_i ⟦f restricted to V_i⟧. Also #⟦f⟧ = #V, the multiplicity of x in ⟦f⟧ is the number of elements of f⁻¹(x), and ⟦f⟧ has no repeated element if and only if f is injective: this last claim is Mathlib's `Fintype.nodup_map_univ_iff_injective`.
 - (M6) *Involutions on a finite index set.* For a finite set P and s : P → K × K, the multiset ⟦s⟧ of sockets is balanced (unchanged by reversing each socket) if and only if some involution ψ of P has s(ψ(p)) equal to the reverse of s(p) for every p ∈ P. This is the route of NoPatchRuleByDiagonalization §3.3(a)(i) on an arbitrary finite index set in place of the darts of a map.
 
 Locator: OAI26lib, D/GrammarSocket.lean (Multiset.tab, tab_eq_iff, exists_tab, exists_tab_of_map_eq, tab_ext, tab_sigma, card_tab, count_tab, nodup_tab, tab_involutive, inBal_tab).
 
-*Needs:* Mathlib `Multiset.map_univ_coe`, `Multiset.count_map`, `Multiset.nodup_map_iff_inj_on`, `Equiv.ofFiberEquiv`, `Equiv.sigmaFiberEquiv`, `Fintype.sum_sigma`.
+*Needs:* Mathlib `Multiset.map_univ_coe`, `Multiset.count_map`, `Fintype.nodup_map_univ_iff_injective`, `Equiv.ofFiberEquiv`, `Equiv.sigmaFiberEquiv`, `Fintype.sum_sigma`.
 
-Route: (M2) if ⟦f⟧ = ⟦g⟧, the fibres f⁻¹(x) and g⁻¹(x) have the same number of elements for every x (M5), and bijections between them assemble to e (`Equiv.ofFiberEquiv`); conversely, reindex along e. (M3) Write m = ⟦g₀⟧ on a finite set W₀ (M1); then ⟦p ∘ g₀⟧ = ⟦f⟧, so (M2) gives a bijection e : V → W₀ with f = p ∘ g₀ ∘ e, and g = g₀ ∘ e works. (M4) (M2) gives a bijection e of V with g = g′ ∘ e; then f = p ∘ g = f ∘ e, so e is the identity, f being injective. (M5) A finite sum over a disjoint union is the sum of the sums over the pieces (`Fintype.sum_sigma`); the multiplicity is `Multiset.count_map`; the last claim is `Multiset.nodup_map_iff_inj_on` for the elements of V, which have no repetition. (M6) If ⟦s⟧ is balanced, for every socket σ the indices carrying σ and those carrying its reverse are equally many (M5); number both sets and send the j-th index carrying σ to the j-th one carrying its reverse, and back. This is an involution, which fixes exactly the indices whose socket is its own reverse. Conversely, such an involution reindexes ⟦s⟧ onto the multiset of the reverses (M2).
+Route: (M2) if ⟦f⟧ = ⟦g⟧, the fibres f⁻¹(x) and g⁻¹(x) have the same number of elements for every x (M5), and bijections between them assemble to e (`Equiv.ofFiberEquiv`); conversely, reindex along e. (M3) Write m = ⟦g₀⟧ on a finite set W₀ (M1); then ⟦p ∘ g₀⟧ = ⟦f⟧, so (M2) gives a bijection e : V → W₀ with f = p ∘ g₀ ∘ e, and g = g₀ ∘ e works. (M4) (M2) gives a bijection e of V with g = g′ ∘ e; then f = p ∘ g = f ∘ e, so e is the identity, f being injective. (M5) A finite sum over a disjoint union is the sum of the sums over the pieces (`Fintype.sum_sigma`); the multiplicity is `Multiset.count_map`; the last claim is `Fintype.nodup_map_univ_iff_injective`. (M6) If ⟦s⟧ is balanced, for every socket σ the indices carrying σ and those carrying its reverse are equally many (M5); number both sets and send the j-th index carrying σ to the j-th one carrying its reverse, and back. This is an involution, which fixes exactly the indices whose socket is its own reverse. Conversely, such an involution reindexes ⟦s⟧ onto the multiset of the reverses (M2).
 
 Route detail: in full.
 
@@ -70,7 +70,7 @@ Route detail: in full.
 
 **Checks.**
 
-- *Ports are kept.* For G on {u, v} pairing (u, 1) with (v, 3), and e : {1, 2} → {u, v} with e(1) = v and e(2) = u, the renamed map pairs (2, 1) with (1, 3). Renaming along e⁻¹ instead would be a map on {u, v}, not on {1, 2}.
+- *Ports are kept.* For G on {u, v} pairing (u, 1) with (v, 3), and e : {1, 2} → {u, v} with e(1) = v and e(2) = u, the renamed map pairs (2, 1) with (1, 3). The superscript names the bijection W → V: G^e is the renamed map of NoPatchRuleByDiagonalizationPartII §1.3 along e⁻¹ : {u, v} → {1, 2}, and renaming G^e along e : {1, 2} → {u, v} in that sense gives back G, which pairs (e(2), 1) = (u, 1) with (e(1), 3) = (v, 3).
 
 ### 0.3 Windows and glued maps
 
@@ -472,6 +472,7 @@ Route detail: in full.
 **Checks.**
 
 - *All small windows.* For each of the 664 connected port maps on two labelled vertices, every set of at most two of its stubs as ports and every choice of port sockets over two keys of K (32,920 cases, each one window type), each of the 59,976 balanced multisets of records with multiplicities at most 2, the empty one counted in every case, has the same multiplicity at the two vertices (computed).
+- *Two window types.* On 200 random families of one or two connected windows, each with one or two vertices, at most two ports and port sockets over two keys of K (99 of the families having two windows), each of the 832 balanced multisets of records with multiplicities at most 2, the empty one counted for every family, has one multiplicity at all vertices of each window; in 386 of them the two windows have different multiplicities, and in 6 both windows occur and the records of neither form a balanced multiset alone, their port sockets balancing only against each other (computed). This tests that the darts of different types are kept apart as keys, which the count on one window type cannot see.
 - *Connectedness is needed.* On two vertices with only stubs and no ports, every internal socket is its own reverse, so the multiset with multiplicities 1 and 0 is balanced without being a whole copy; that map is not a window, not being connected.
 
 ### 6.2 Balance and realisation of flattenings
@@ -496,7 +497,7 @@ Route detail: in full.
 
 ### Examples
 
-The exhaustive count on two-vertex windows; two vertices with only stubs; a repeated window type.
+The exhaustive count on two-vertex windows; random families of two window types; two vertices with only stubs; a repeated window type.
 
 ### Dependencies
 
@@ -651,7 +652,7 @@ Prove: if G realises f : V → records, the socket at a dart d is outer if and o
 
 Locator: OAI26lib, D/GrammarReplace.lean (Grammar.CutDeck, CutDeck.outer, outer_iff). Lean: `CutDeck` with `CutDeck.Outer`; cuts as `PortMap.IsCut`, with `PortMap.IsConnectedPartition`, `PortMap.arcs`, `PortMap.Sparse` and `PortMap.cutSize`.
 
-*Needs:* NoPatchRuleByDiagonalization §2.3; NoPatchRuleByDiagonalization §3.3.
+*Needs:* 1.1; NoPatchRuleByDiagonalization §2.3; NoPatchRuleByDiagonalization §3.3.
 
 Route: the second key of the socket at d is the first key of the socket at d′, since G realises f; first keys give parts.
 
@@ -698,7 +699,7 @@ A cut deck with cap 0; the one-part deck and its descriptor.
 
 ### Dependencies
 
-9.1 uses NoPatchRuleByDiagonalization §2.3 and NoPatchRuleByDiagonalization §3.3. 9.2 uses 0.3, 5.3, 8.1, 9.1 and NoPatchRuleByDiagonalization §2.1. 9.3 uses 0.1, 8.1, 8.2 and 9.2.
+9.1 uses 1.1, NoPatchRuleByDiagonalization §2.3 and NoPatchRuleByDiagonalization §3.3. 9.2 uses 0.3, 5.3, 8.1, 9.1 and NoPatchRuleByDiagonalization §2.1. 9.3 uses 0.1, 8.1, 8.2 and 9.2.
 
 ## Layer 10: Unique decomposition into descriptors
 
@@ -885,9 +886,9 @@ For every balanced finite multiset m of records of the expanded deck, new(τ(m))
 
 Locator: OAI26lib, D/GrammarReplace.lean (bal_after, obs_after, pack_after, after_pack, sound_valid, sound, output, valid_after). Lean: the assembly condition is `CutDeck.Catalog.assemblyCondition`; (a)–(c) and the last claim are not stated there.
 
-*Needs:* 0.1, 1.3, 5.1, 6.1, 6.2, 8.1, 10.2, 11.1, 11.2, 12.2; NoPatchRuleByDiagonalization §3.3; NoPatchRuleByDiagonalizationPartII §3.3.
+*Needs:* 0.1, 1.3, 5.1, 6.1, 6.2, 8.1, 9.3, 10.2, 11.1, 11.2, 12.2; NoPatchRuleByDiagonalization §3.3; NoPatchRuleByDiagonalizationPartII §3.3.
 
-Route: (a) both sides are equivalent to the balance of the same multiset of port sockets (6.2(a), 10.2(c)). (b) Additivity (8.1(c)) and the condition on the bits of an alternative; τ by 6.1. (c) 8.1(a), from (a) and (b). The last claim is 6.1. Assembly: let G on a nonempty finite V realise g with at most one root. Then ⟦g⟧ is balanced (NoPatchRuleByDiagonalization §3.3(a)(i)), so ⟦g⟧ = new(p) for p = τ(⟦g⟧) (6.1); old(p) is balanced, has at most one root (the observations are equal) and is nonzero (V is nonempty and descriptors are nonempty), hence a structural configuration at some x (1.3). Write p = ⟦f⟧ with f : I → tags (M1). With ψ from the balance of the old port sockets (10.2(c), (M6)), the old descriptors form an exhibit of old(p) (11.1), so f is injective (11.2(a)). The glued family of the new windows along ψ realises (i, v) ↦ (f(i), v) with distinct sockets at distinct darts (6.2(b) and (c), the port sockets being distinct by 11.2(b)); it is a panel by NoPatchRuleByDiagonalizationPartII §3.3(a), each new window substituting for its old one and the old disc being a panel (11.2(b)). Its multiset of records is new(p) = ⟦g⟧, and 5.1 transfers both properties to G and g.
+Route: (a) both sides are equivalent to the balance of the same multiset of port sockets (6.2(a), 10.2(c)). (b) Additivity (8.1(c)) and the condition on the bits of an alternative; τ by 6.1. (c) 8.1(a), from (a) and (b). The last claim is 6.1. Assembly: let G on a nonempty finite V realise g with at most one root. Then ⟦g⟧ is balanced (NoPatchRuleByDiagonalization §3.3(a)(i)), so ⟦g⟧ = new(p) for p = τ(⟦g⟧) (6.1); old(p) is balanced, has at most one root (the observations are equal) and is nonzero (V is nonempty and descriptors are nonempty, 9.3), hence a structural configuration at some x (1.3). Write p = ⟦f⟧ with f : I → tags (M1). With ψ from the balance of the old port sockets (10.2(c), (M6)), the old descriptors form an exhibit of old(p) (of 11.1 only the definition of an exhibit is used, not its existence statements), so f is injective (11.2(a)). The glued family of the new windows along ψ realises (i, v) ↦ (f(i), v) with distinct sockets at distinct darts (6.2(b) and (c), the port sockets being distinct by 11.2(b)); it is a panel by NoPatchRuleByDiagonalizationPartII §3.3(a), each new window substituting for its old one and the old disc being a panel (11.2(b)). Its multiset of records is new(p) = ⟦g⟧, and 5.1 transfers both properties to G and g.
 
 Route detail: in full.
 
@@ -902,7 +903,7 @@ The alternatives of a descriptor with a terminal; the expanded deck of the one-p
 
 ### Dependencies
 
-12.1 uses 0.3, 7.1, 8.1, 9.2, NoPatchRuleByDiagonalization §3.2 and NoPatchRuleByDiagonalizationPartII §3.3. 12.2 uses 6.1, 9.3 and 12.1. 12.3 uses 0.1, 1.3, 5.1, 6.1, 6.2, 8.1, 10.2, 11.1, 11.2, 12.2, NoPatchRuleByDiagonalization §3.3 and NoPatchRuleByDiagonalizationPartII §3.3.
+12.1 uses 0.3, 7.1, 8.1, 9.2, NoPatchRuleByDiagonalization §3.2 and NoPatchRuleByDiagonalizationPartII §3.3. 12.2 uses 6.1, 9.3 and 12.1. 12.3 uses 0.1, 1.3, 5.1, 6.1, 6.2, 8.1, 9.3, 10.2, 11.1, 11.2, 12.2, NoPatchRuleByDiagonalization §3.3 and NoPatchRuleByDiagonalizationPartII §3.3.
 
 ## Layer 13: Choices and accounting
 
@@ -962,7 +963,7 @@ The n configurations over the one-part configuration, and their costs and weight
 
 This roadmap owns:
 
-- the facts (M1)–(M6) on multisets of values of functions on finite sets, (M1) being Mathlib's (0.1); realisation of sockets on renamed maps and on port maps on any set, and the partners of darts in glued maps of windows (0.2, 0.3);
+- the facts (M1)–(M6) on multisets of values of functions on finite sets, (M1) and the last claim of (M5) being Mathlib's (0.1); realisation of sockets on renamed maps and on port maps on any set, and the partners of darts in glued maps of windows (0.2, 0.3);
 - unweighted kits, roots and masses, and the facts on configurations that NoPatchRuleByDiagonalization §3.4 does not state: realisations are panels with distinct sockets, a panel has one root, and a nonzero balanced multiset with at most one root is a configuration at exactly one input (Layer 1);
 - projections, the configuration criterion through a projection, the fibres over one realisation and the unique-lift criterion (Layer 2); refinements and their invariance of bundle values for every function of the total cost, matching patterns, recoding of keys on any finite set of slots and its four-port form, and trimming (Layer 3);
 - the projection of a full kit to its deck, aggregate weights as closed partition functions, and the regrouping of bundle values over structural configurations (Layer 4);
@@ -971,11 +972,11 @@ This roadmap owns:
 
 Stated by other roadmaps and not restated here:
 
-- NoPatchRuleByDiagonalization: readings (§1.1); port maps, flows exposed on lists, disks, open lifts and panels with any number of terminals, with the boundary sums of §2.1(a) (§2.1); cuts for every block size (§2.3); local rules, smallness and partition functions (§3.2); sockets, balance and realisation with §3.3(a)(i)–(ii), kits, kits with heat, the assembly condition, decks and full kits with §3.3(b) (§3.3); configurations, costs, weights, cost gates, κ_φ and bundle values, that a configuration has no repeated record and the bound of 2^n configurations (§3.4); the classes (OL) and (SR) as named statements (§4.1); the inputs (§4.3), none proved here.
+- NoPatchRuleByDiagonalization: readings (§1.1); port maps, flows exposed on lists, disks, open lifts and panels with any number of terminals (§2.1); cuts for every block size (§2.3); local rules, smallness and partition functions (§3.2); sockets, balance and realisation with §3.3(a)(i)–(ii), kits, kits with heat, the assembly condition, decks and full kits with §3.3(b) (§3.3); configurations, costs, weights, cost gates, κ_φ and bundle values, that a configuration has no repeated record and the bound of 2^n configurations (§3.4); the classes (OL) and (SR) as named statements (§4.1); the inputs (§4.3), none proved here.
 - PlanarPricesInPositiveCharacteristic §2.2: induced maps, partitions into connected blocks, k-sparseness and the crossing number; its statements (a) and (b), with the fact that a panel with at least one terminal is limited by 0, which give the unconditional forms of 10.1, 11.1 and 11.3.
 - NoPatchRuleByDiagonalizationPartII: port maps on any set; that every panel, with any number of terminals, is limited by 0 (§1.2(d)); renaming of port maps, with the transfer of flows, total areas, connectedness, disks, open lifts and panels, and joins of any family of port maps along stubs, with their connectedness and the additivity of total areas (§1.3); windows with any number of terminals, substitution, glued maps of any family of windows and the theorem that substitution keeps panels (§3.3); the complete routes of (OL) and (SR) (§§3.2 and 4.3), whose statements are cited from PlanarPricesInPositiveCharacteristic §2.2.
 
-Not in this part: the construction of cut decks from panel certificates and separator schemes, the catalogs built from the patch rule, the gate and the schedule of the compression round, which the planned NoPatchRuleByDiagonalizationPartVIII treats. No class of NoPatchRuleByDiagonalization §4.1 and no input of §4.3 there is proved here.
+Not in this part: the construction of cut decks from panel certificates and separator schemes, the catalogs built from the patch rule, the gate and the schedule of the compression round, which the planned NoPatchRuleByDiagonalizationPartVIII treats. No class of NoPatchRuleByDiagonalization §4.1 and no input of NoPatchRuleByDiagonalization §4.3 is proved here.
 
 Compared in 7.4 and not used by its route: TemperleyLiebOperatorAlgebras §1.6, LowRankRandomizedAndTensorApproximation §6.1 and MeanFieldAndBeliefPropagation §2.2.
 
@@ -984,7 +985,7 @@ Compared in 7.4 and not used by its route: TemperleyLiebOperatorAlgebras §1.6, 
 ### From Mathlib
 
 - `Multiset.map_univ_coe` (`Mathlib/Data/Multiset/Fintype.lean`): (M1).
-- `Multiset.count_map` (`Mathlib/Data/Multiset/Filter.lean`) and `Multiset.nodup_map_iff_inj_on` (`Mathlib/Data/Multiset/MapFold.lean`): multiplicities and repetitions in (M5).
+- `Multiset.count_map` (`Mathlib/Data/Multiset/Filter.lean`): multiplicities in (M5); `Fintype.nodup_map_univ_iff_injective` (`Mathlib/Data/Fintype/Defs.lean`): the last claim of (M5), that ⟦f⟧ has no repeated element if and only if f is injective.
 - `Equiv.ofFiberEquiv` (`Mathlib/Logic/Equiv/Basic.lean`) and `Equiv.sigmaFiberEquiv` (`Mathlib/Logic/Equiv/Sum.lean`): (M2), (M6) and the regrouping of 4.3.
 - `Fintype.sum_sigma`, the additive form of `Fintype.prod_sigma` (`Mathlib/Data/Fintype/BigOperators.lean`); `Fintype.sum_equiv`, the additive form of `Fintype.prod_equiv` (`Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean`); `Fintype.prod_sum` (`Mathlib/Algebra/BigOperators/Ring/Finset.lean`), a product of finite sums as a sum over families; `Finset.sum_comm` (`Mathlib/Algebra/BigOperators/Group/Finset/Sigma.lean`): 3.1, 4.3, 7.2 and 7.4.
 - `Multiset.toList` (`Mathlib/Data/Multiset/Basic.lean`) and `Nat.card`: the counts of 8.2.
@@ -997,7 +998,7 @@ Compared in 7.4 and not used by its route: TemperleyLiebOperatorAlgebras §1.6, 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalization
 
 - §1.1: the readings, entering only through κ_φ (3.1, 4.3).
-- §2.1: port maps, flows exposed on a list, disks, open lifts and panels with b terminals for every b ∈ ℕ, and its statement (a), the boundary sums along distinct stubs (1.1, 1.2, 9.2).
+- §2.1: port maps, flows exposed on a list, disks, open lifts and panels with b terminals for every b ∈ ℕ (1.1, 1.2, 9.2).
 - §2.3: cuts of shrink a and block size K for names and keys that need not be injective, K = 0 allowed (9.1, 10.1, 11.3).
 - §3.2: local rules, smallness at a width, and partition functions with legs and closed (4.2, Layer 7, 11.4, 12.1).
 - §3.3: sockets, balance, realisation and its statements (a)(i) and (a)(ii); kits, kits with heat and the assembly condition; decks and full kits and its statement (b) (Layers 0–6, 9, 10, 12).
