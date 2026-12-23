@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15860 mistakes recorded on the board: 8904 misprints, 4177 errors, 2255 gaps, 524 unparsed bullets.
+15861 mistakes recorded on the board: 8904 misprints, 4177 errors, 2256 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15624,6 +15624,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at JetCompression/Spec.lean (HitsCarrier): the source says a hit examines neutral bundles of index size r·p^{2e} over any field of characteristic p; it should be r·p^{2e}·[k : k^p]^e, since over an imperfect field no push has the smaller size and every hit holds vacuously; affects nothing; (the library uses it over algebraically closed fields). Found by RankGapsOnThickCrossesPartII (#41007 at 219d7b2, 2026-12-21, claude fable).
 - **Gap** at JetCompression/Spec.lean, HitsCarrier: the source says a hit examines neutral bundles of index of size r·(char k^e)² over any field of prime characteristic; it should be r·(p²·[k : k^p])^e, or k perfect; affects a stated result. Found by RankGapsOnThickCrossesPartII (#41415 at febe888, 2026-12-21, claude fable).
 - **Gap** at JetCompression/Spec.lean, HitsCarrier: the source says a hit examines neutral bundles whose index has r·(char k^e)² elements, for every field of prime characteristic; it should be r·(p²·[k : k^p])^e elements, or k perfect; affects a stated result. Found by RankGapsOnThickCrossesPartII (#41415 at d554529, 2026-12-21, claude fable).
+- **Gap** at JetCompression/Spec.lean, definition HitsCarrier: the source says the source fixes the index size at r·p^(2e) for every field of characteristic p; it should be use the Frobenius rank p^(2e)·[k : k^p]^e, otherwise the condition is empty over imperfect fields; affects nothing; (its class takes k algebraically closed). Found by TwistedBundlesAndHermitianPencilsPartIV (#43507 at c86b6bd, 2026-12-23, claude fable).
 
 ## OAI26RHE
 
