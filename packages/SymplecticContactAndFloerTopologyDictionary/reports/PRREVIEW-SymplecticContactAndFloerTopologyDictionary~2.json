@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SymplecticContactAndFloerTopologyDictionary~2",
+  "head": "4f0ec79bb45b7df037d5b22506cdf4281e12c0a5",
+  "pr": 8127,
+  "folder": "SymplecticContactAndFloerTopologyDictionary",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Previous review's R01, C01, C02 and N01 all repaired (R01 confirmed with the repository's citation reader). Seeded sample of 15 sections: every readable locator read in 17 cached sources; Checks and the three headline facts recomputed; HZ94, EH90, FR78, Che02, KM07 uncertified and not read. 97 Needs citations resolved on main or at the EmbeddedContactHomologyDictionary head. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes neither theorem. Filed text: 25 sections, no departure. One small correction (a locator in 10.3).",
+  "text": "deffee2fe7085f1e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4f0ec79bb45b7df037d5b22506cdf4281e12c0a5",
+   "head": "2d2077712d5d91eeb024c096ddcc0f9ed4c31dc0",
+   "findings": 1,
+   "lines": 3,
+   "folders": [
+    "SymplecticContactAndFloerTopologyDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
