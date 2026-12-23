@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FiniteGroupCentralAlgebras~2",
+  "head": "95c386f923e61061d994d5c2738ca80b379d4591",
+  "pr": 6691,
+  "folder": "FiniteGroupCentralAlgebras",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. All four findings of the previous review are repaired. Seeded sample (0.1, 0.2, 1.1, 1.2, 2.1, 2.2) checked against Davydov arXiv:0908.1044v1 at 22 locators; adversarial table with computed values; 9 supplier citations resolved on main; Suggested.lean elaborated (two sorry warnings only) and both theorems probed with one tactic; dependency check 0 problems, section check 0 findings, all automatic checks passed. Three small corrections (core key in metadata.toml, Lean docstring omits TauCeti.VecTwisted, description does not say it adds a new roadmap) and one format note. For humans: withdraw the previous review's erratum on the p. 14 pairing.",
+  "text": "773cb3d46c59805f",
+  "supplier_gaps": "add"
+ }
+}
