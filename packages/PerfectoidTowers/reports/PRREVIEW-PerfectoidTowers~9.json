@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectoidTowers~9",
+  "head": "04add529333a52d7d7bdb4e4c825e12866651fa5",
+  "pr": 8211,
+  "folder": "PerfectoidTowers",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 19 changed lines since aa9bcef. Checked the corrected P8.13 finite_quotient_chart (stabilizer of f x) by hand on S3, on the reals with negation and on the two-point swap, with and without H-stable V; the stabilizer comparison, the clean-at-x case and its use in P8.16; HJ Theorem 5.3 statement, the paragraph after it and the proof pp. 28-29 (seeded target P8.16 and the P8.13 locator). Dependency check and section check clean; Suggested.lean unchanged, elaborates with 9 sorry warnings and one deprecation warning on an untouched line (the targeted build set aside, N01). Fingerprint record: P8.13 strengthened, correct. No change outside the folder besides its own record. One small correction: the new negative control leaves V unnamed.",
+  "text": "43dd7b969ab8ed76",
+  "supplier_gaps": "add"
+ }
+}
