@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~152",
+  "head": "9933fe45241b938e765f9fc9cfca22c20183a7ca",
+  "pr": 7219,
+  "folder": "GeometricTopology",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 263 changed lines since f1709ac. The folder's change against main is line for line the one accepted at 9aa30ab; since then main was merged (adding 11.1a, 11.1b) and the fingerprint record regenerated (D01 resolved; the repository's fingerprint check reports 0 problems). Changed passages (4.12, Layer 4 Dependencies, 11.6 and its pointers) re-read; 10 supplier citations resolved (GarsideTheory 3.2, 3.3, 6.1-6.3 at head; GeneralizedCohomology 2.9, AlgebraicTopology 4.10, 8.9, TypeAHeckeAlgebras Layers 1-2 on main); adversarial table of 15 rows with computed values. None of the 15 sampled targets lies in changed text. Automatic checks all passed; reruns: depcheck 0 problems, sections 0 findings, signs 0 problems; Suggested.lean elaborates with 40 sorry warnings only. One format note in untouched text (former TypeAHeckeAlgebras numbering). Worker's fingerprint report not made: listed under Not verifiable. Ownership of 11.6 left to the human reviewers.",
+  "text": "96cb7c4d01cf2e86",
+  "supplier_gaps": "add"
+ }
+}
