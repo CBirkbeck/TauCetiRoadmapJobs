@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-RankTestsAndBlockApproximationPartII~1",
+  "head": "7d47d0bff113e7633b9da082cb50215f3ef297a3",
+  "pr": 8265,
+  "folder": "RankTestsAndBlockApproximationPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review: headline 6.4 (extraction for #k >= 2d) and 1.1 (#I < #K, any X) go beyond what the OpenAI formal development carries (it assumes Infinite k; 1.1 also Module.Finite X), with no refereed source, so maintainers' decision 1 was weighed and found not to cover them. Checked before stopping: full gate OK at this head (every check 0, dependency check 0 problems, section check 0 findings, supplier-gap check 0); Suggested.lean elaborates with sorry as the only warning; library files Frame.lean, Proof.lean and Corner.lean of openai/math at 25d68c0 and the preprint OAI26TCD read. No other step was carried out.",
+  "text": "2d3eb41ae27963dc",
+  "supplier_gaps": "add"
+ }
+}
