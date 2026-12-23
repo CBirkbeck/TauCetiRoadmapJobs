@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FusionExtensionsAndBrauerPicard~15",
+  "head": "84c8bbcbdd584c67274af69efe22504a47aa9b32",
+  "pr": 6860,
+  "folder": "FusionExtensionsAndBrauerPicard",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 138 changed lines since b6fbffa: the previous finding R01 (normality of image of the boundary) and its six small corrections and four format notes were checked at this head, all repaired except the moved head of one supplier in the description (C01); 28 renumbered DN locators read in arXiv v1; the new Check witness C(Z/3,q=1) recomputed (Pic of order 1, Aut_br of order 2); narrowed needs of 1.1, 2.1, 3.3 compared with the merge base; supplier sections read on main and at the heads of #6631 and #6845; 17 editorial fingerprint units compared with main; dependency check 0 problems; the section check's 6 unresolved citations set aside (sections defined by the open supplier revisions the description names; 0 with those READMEs in place); Suggested.lean elaborates with four sorry warnings only.",
+  "text": "44ca2d7bded3431b",
+  "supplier_gaps": "add"
+ }
+}
