@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdicEtaleGeometry~1",
+  "head": "a6d41fb4d9d88c63e6c617906cb061e43ebe72f4",
+  "pr": 8113,
+  "folder": "AdicEtaleGeometry",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "review of the change against main: 41 changed lines since e30fd47; supplier addition A1.17 (uniform approximation over a base) checked: (a) and (b) verified by hand over an arbitrary base, the route checked against A1.0.4 and Gabber-Ramero 5.4.2, 5.4.6, 5.4.13 and the proof of 5.4.21 (arXiv v3, read), both Checks recomputed, the Mathlib names opened at the pin, and the consumer's use in TwistedBundlesAndHermitianPencilsPartIII 22.4 matched to the hypotheses; Elkik 0.2 not readable (Numdam connection reset); seeded sample does not fall in the change; dependency check 0 problems, section check 0 findings, supplier-gap check 0, Suggested.lean elaborates with only sorry warnings; one small correction (name Tau Ceti elkikJacobianIdeal and map_elkikJacobianIdeal_le), three format notes (two on untouched Suggested.lean text)",
+  "text": "a4a67bb78f7dc3e3",
+  "supplier_gaps": "add"
+ }
+}
