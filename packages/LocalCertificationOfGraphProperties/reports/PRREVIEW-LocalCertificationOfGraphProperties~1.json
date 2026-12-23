@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalCertificationOfGraphProperties~1",
+  "head": "9cd1e7dc0ff63d2071ac6f82630cfaf09e102b5f",
+  "pr": 8407,
+  "folder": "LocalCertificationOfGraphProperties",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 targets (1.1, 1.2, 1.4, 1.5, 1.6, 2.3, 2.6, 3.2, 3.3, 3.5, 3.6, 4.3, 4.4, 4.6, 4.7): locators checked at the text of GoosSuomela2016, Feuilloley2021, FurediSimonovits2013 and the five OAI26lib files; adversarial table of 19 rows covering the sample and the headlines 2.1, 3.4, 4.5, 4.8. Automatic checks rerun at this head: the targeted build, the dependency check (0 problems), the section check (0 findings) and the supplier-gap check (no gap) all pass; Suggested.lean elaborates with sorry warnings only; a one-tactic probe closes none of the 17 theorems; a SumScheme with k = 0 elaborates (C01). Filed text: 13 sections, no departures. Scope: third form, maintainers' decision 1 for the Layer 4 headlines.",
+  "text": "e18a4a2a2fa7f734",
+  "supplier_gaps": "add"
+ }
+}
