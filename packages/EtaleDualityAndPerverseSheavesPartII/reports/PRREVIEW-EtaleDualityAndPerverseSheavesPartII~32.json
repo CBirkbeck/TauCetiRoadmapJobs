@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheavesPartII~32",
+  "head": "70efd4cd4683cbd9df4558a7027d5e78036f5aa7",
+  "pr": 8202,
+  "folder": "EtaleDualityAndPerverseSheavesPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 6 changed lines since e73445f. The rewritten bullet of 0.1 (base change in alt; composition when f is maximally dominant and hits every maximal point of Y) and its two new Checks recomputed and read against ILO II 1.1.2, 1.1.8-1.1.10, 1.2.3, 1.2.7; uses of composition in 0.2-0.3 covered; no seeded target lies in changed or affected text. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with nine sorry warnings only; fingerprint record strengthened for 0.1 is right. Four small corrections (two in untouched text) and two format notes on untouched text.",
+  "text": "460560f4dbe656ca",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "70efd4cd4683cbd9df4558a7027d5e78036f5aa7",
+   "head": "0feae4660731d0bcdafff01f7f42e1f02773ed77",
+   "findings": 2,
+   "lines": 8,
+   "folders": [
+    "EtaleDualityAndPerverseSheavesPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
