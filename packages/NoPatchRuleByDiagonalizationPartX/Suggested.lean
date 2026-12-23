@@ -9,7 +9,8 @@ public import Mathlib.SetTheory.Cardinal.Finite
 # No patch rule by diagonalization, part X: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib, each with `sorry`, with the simple definitions they need.
+theorems against the pinned Mathlib, with the simple definitions they need: the first two with
+`sorry`, the third derived here from the second.
 Tau Ceti has none of these objects, so nothing is imported from it.
 
 Stated here, for a reading `φ` that is dyadic or modulo an integer `m ≥ 2`:
@@ -33,11 +34,14 @@ smallness (its §3.2), sockets, balance, realisation, the assembly condition and
 configurations, cost gates, bundle values, slabs and compressions (its §3.4). Kits are written
 without heat, which no definition of a compression reads (NoPatchRuleByDiagonalization §3.3).
 
-Not restated: the two statements that README Layer 4 closes. The failure of the patch rule in
-every reading (README 4.1(b)) is the statement of NoPatchRuleByDiagonalization §5.2, and the
-failure of the crossing rule with its two-error form (README 4.2) is the statement of
-ArithmeticTensorPricesPartII §8.1; both are stated in those roadmaps' files and are not stated
-twice. The other targets of the README are not restated either: sorted packet lists (README 1.1,
+Not restated: the statements that README Layer 4 closes. The failure of the patch rule in every
+reading (README 4.1(b)) is the statement of NoPatchRuleByDiagonalization §5.2, `not_patchRule` in
+that roadmap's file. The failure of the two-error crossing rule of ArithmeticTensorPrices §5.1, the
+corollary in README 4.2, is the statement of ArithmeticTensorPricesPartII §8.1, `not_crossingRule`
+in that roadmap's file. The failure of the crossing rule CR on labels, the first statement of
+README 4.2, is equivalent to it by NoPatchRuleByDiagonalizationPartVI §1.1(a),
+`crossingRule_iff_twoErrorCrossingRule` in that roadmap's file, and is not stated here. The other
+targets of the README are not restated either: sorted packet lists (README 1.1,
 short lemmas on linear orders from the Mathlib declarations of their route), the lemma on public
 sums (README 1.2), the clauses (a)–(c) and (e) of README 1.3, the slabs of one job length and the
 terminal bound (README 2.1), stages, the nearness of the compressed value and the bundle value as a
