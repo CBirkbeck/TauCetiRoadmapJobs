@@ -1,0 +1,1491 @@
+{
+ "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+ "title": "Pressure laws and tagged packets, part IV",
+ "parent": "PressureLawsAndTaggedPackets",
+ "summary": "Fourth of twelve parts restating the formal library of a machine-written manuscript on the Riemann hypothesis for elliptic curves over ℚ. It derives the calculus of the flow laws (Layer 1); builds clocks, reels, stations, labs, kits, their setups with heights from tight credits, estates and traffic, and proves the pressure laws for costs with arenas (Layer 2); proves primes in windows, a recurrence over periods from simultaneous Dirichlet approximation, the harvest and the rebates (Layer 3); counts lattice points by tilings, proves the Gaussian coupons and assembles every interface for the setup of a kit (Layer 4); and treats slope sectors, the angular measure (a multivariate t law), mass as chamber weight and fresh sector desks (Layer 5). It serves, through PressureLawsAndTaggedPackets and Parts V–XII, the three end goals of its family.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The flow calculus",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Test.Bounded / Test.shift / Test.Additive",
+     "statement": "For a test t on Ω (PressureLawsAndTaggedPackets §1.6): t is bounded by d if every read has depth ≤ d; t shifted by x adds x to every depth; for an abelian group A, t on A is additive if t pulled back along (y, y′) ↦ y − y′ is ≤ t∘pr₁ + t∘pr₂; f ⊕ g is (y, y′) ↦ f(y) + g(y′).",
+     "hypotheses": [
+      "Ω a type, A an abelian group"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/Test.lean (Test.pull, Test.shift, Test.Bounded, Test.Additive)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "mathlib:Multiset"
+     ],
+     "api": [
+      {
+       "name": "additive_exact_id",
+       "role": "example",
+       "statement": "exact(d, id_A) is additive"
+      },
+      {
+       "name": "Additive.add",
+       "role": "closure",
+       "statement": "sums, shifts and pull-backs along additive maps of additive tests are additive"
+      }
+     ],
+     "tests": [
+      {
+       "name": "indicator on Z/3",
+       "kind": "non-example",
+       "statement": "The exact read of the indicator of 0 on ℤ/3 is not additive: f(1 − 1) = 1, f(1 − 2) = 0 while f(1) = f(2) = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.1o",
+     "kind": "theorem",
+     "name": "Test.order_calculus",
+     "statement": "≤ on tests is reflexive and transitive; 0 ≤ T; S ≤ S + T, T ≤ S + T; S + T ≤ U iff S ≤ U and T ≤ U; pull-backs and shifts preserve ≤; T ≤ T shifted by x ≥ 0; exact(d, f) ≤ T iff T determines f at depth d; a pull-back along a constant map is ≤ every test; every test is bounded by some d.",
+     "hypotheses": [
+      "tests on a type Ω"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/TestLemmas.lean (Test.add_le, Test.exact_le, Test.pull_mono, Test.shift_mono, Test.le_shift, Test.pull_const, Test.exists_bounded)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1a",
+     "kind": "theorem",
+     "name": "Ctx.Q_mono",
+     "statement": "Q(v, s, t) ≥ 0; t ≤ u ⇒ Q(v, s, t) ≤ Q(v, s, u); t ≤ reveals(s) ⇒ Q(v, s, t) = 0; u ≤ t + reveals(s) ⇒ Q(v, s, t + u) = Q(v, s, t).",
+     "hypotheses": [
+      "a flow satisfying the flow laws",
+      "c a context, v a place or none, s starts"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/Motion.lean (Q_nonneg, Q_mono, Q_eq_zero, Q_add_eq)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "target:1.1o"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1b",
+     "kind": "theorem",
+     "name": "Ctx.Q_reveals",
+     "statement": "For s ≤ s′, Q(v, s, reveals(s′)) = Σ_i (s′_i − s_i)e_i; if s_i ≤ d for all i, Q(v, s, exact(d, f)) = Σ_i (d − s_i)e_i for injective f and Q(v, s, t) ≤ Σ_i (d − s_i)e_i for t bounded by d.",
+     "hypotheses": [
+      "flow laws",
+      "s ≤ s′ for the first clause; s_i ≤ d for the others"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/Motion.lean (Q_reveals, Q_exact_inj, Q_bound)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order of the starts",
+       "kind": "non-example",
+       "statement": "For s′ < s the formula would give (s′ − s)e < 0, while (a) gives 0."
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "Ctx.Q_shift",
+     "statement": "Q(v, s + x, t shifted by x) = Q(v, s, t) for every real x.",
+     "hypotheses": [
+      "flow laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/Motion.lean (Q_shift)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "target:1.1b",
+      "mathlib:ConvexOn"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "Ctx.Q_growth",
+     "statement": "Q(v, (d)_i, exact(d + x, f)) ≤ x·ent(f) for x ≥ 0; if u ≤ exact(d, f) and x ≥ 0, Q(v, s, t + u shifted by x) ≤ Q(v, s, t + u) + x·ent(f); if moreover u shifted by −x ≤ t + reveals(s), Q(v, s, t + u) ≤ Q(v, s, t) + x·ent(f).",
+     "hypotheses": [
+      "flow laws",
+      "x ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/Motion.lean (Q_aligned, Q_growth, Q_add_le)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "target:1.1c",
+      "mathlib:ConvexOn"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1e",
+     "kind": "theorem",
+     "name": "Ctx.Q_triangular",
+     "statement": "Products: t∘pr₁ costs Q_c(v, s, t), u∘pr₂ costs Q_c′(v, s′, u). For additive t on A: t∘h ≤ reveals(s) ⇒ Q(t∘(f + h) + u′) = Q(t∘f + u′); Q_c(v, s, t∘f) + Q_c′(v, s′, u) ≤ Q_(c×c′)(v, (s, s′), t∘(f ⊕ g) + u∘pr₂), with equality when t is bounded by d ≤ all s′_i.",
+     "hypotheses": [
+      "flow laws",
+      "t additive on an abelian group A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/Motion.lean (Q_prod_fst, Q_prod_snd, Q_pull_free, Q_free_snd, Q_triangular, Q_delete)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "target:1.1c",
+      "target:1.1a",
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "Ctx.ent_calculus",
+     "statement": "ent ≥ 0; monotone under factorisation; ent(h∘f) ≤ ent(f), equality for injective h; constants 0; ent(f) = Σ e_i for injective f, ≤ Σ e_i always; ent of a pair ≤ sum; additive on products; ent_c(f) + ent_c′(u) ≤ ent_(c×c′)((f(y) + g(y′), u(y′))); e ≥ 0.",
+     "hypotheses": [
+      "flow laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Flow/Motion.lean (ent_nonneg, ent_mono, ent_comp_eq, ent_const, ent_inj, ent_le, ent_pair_le, ent_prod, ent_triangular, e_nonneg)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "target:1.1a",
+      "target:1.1b",
+      "target:1.1d",
+      "target:1.1e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one desk",
+       "kind": "computation",
+       "statement": "ent of the identity of a one-desk context is e; of a product of two, e₁ + e₂."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Kits, estates and the pressure laws",
+   "targets": [
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "Kit / Kit.setup / Estate / Traffic",
+     "statement": "Clocks ℕ → ℝ, tick and horizon (a proper filter ≤ atTop fixed by tick), light maps; shots (configuration, charge) with bills C_w(c) − q and Adv; reels with ports, trials, quotes and prices (infimum over quotes); pulses, Joined, rolls, stocks; behind, rails, mobile, H(f), e(x), ready reels and stations; queries, tapes, legitimate pairs, labs with ten laws, the simple lab, the lab's price of a reel; kits (labs at none and each finite place, worlds for stations); flux, pot, budget, Classes(C), credits and tight credits, cap; the setup of a kit (desks = stations, costs = lab prices of placed products, certified rays, worlds, ht = pot(0) − cap, liquid = ht + wt Σ_σ(P_σ(t_σ) − P_σ(0))); hot labs of arenas, watching, estates (under WAPI); Inlet, residual, flight and traffic.",
+     "hypotheses": [
+      "K a number field, S a scene, C costs over (S, K)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Clock.lean, Shot.lean, Push.lean, Roll.lean, Behind.lean, Ready.lean, Chase.lean, Capital.lean, Budget.lean, Credit.lean, Liquidity.lean, Lab.lean, Run.lean, Kit.lean, Translator.lean, Sees.lean, Watch.lean, Edge.lean, Traffic.lean, Estate.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "mathlib:Ultrafilter.of",
+      "mathlib:Filter.atTop",
+      "mathlib:limUnder"
+     ],
+     "api": [
+      {
+       "name": "Roll.tendsto",
+       "role": "limit formula",
+       "statement": "for a roll and good T the price is the limit along the horizon of the bills of the trials"
+      },
+      {
+       "name": "Ready.move",
+       "role": "movement",
+       "statement": "price under send(a, id) + T shifted by a equals price under T plus a·e(x), a ≥ 0"
+      },
+      {
+       "name": "Ready.ht_nonneg",
+       "role": "height",
+       "statement": "ht ≥ 0, subadditive on products, liquid(0) = ht"
+      },
+      {
+       "name": "desk_e",
+       "role": "desk of a ready reel",
+       "statement": "the desk of a ready reel has height ht_x, entropy e(x), ent = H"
+      }
+     ],
+     "tests": [
+      {
+       "name": "atTop is no horizon",
+       "kind": "non-example",
+       "statement": "For A ∈ slow among ⋃[2n, 2n+1), ⋃[2n+1, 2n+2), the clocks with now in A form a set of tick(atTop) not in atTop."
+      },
+      {
+       "name": "additive budget",
+       "kind": "characterisation",
+       "statement": "Under an additive budget B the only tight credit is B; 0 is a credit but not tight once B > 0."
+      },
+      {
+       "name": "potential at no test",
+       "kind": "computation",
+       "statement": "pot_x(0) ≤ wt_K Σ_σ P_σ(0), the flux at s = ∅, since prices at fin(v) are ≤ the cold price 0."
+      }
+     ]
+    },
+    {
+     "id": "2.2o",
+     "kind": "theorem",
+     "name": "exists_horizon_and_tight_credit",
+     "statement": "A horizon exists; for every commutative monoid R and B : R → ℝ with B ≥ 0 there is a tight credit under B.",
+     "hypotheses": [
+      "none"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Clock.lean (exists_fixed), DeskTheory/Credit.lean (exists_credit)"
+     },
+     "prerequisites": [
+      "mathlib:zorn_le_nonempty₀",
+      "mathlib:Ultrafilter.of",
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2a",
+     "kind": "theorem",
+     "name": "exists_estate",
+     "statement": "Under WAPI, for costs C over (S, K) with Arenas for C, some kit of C has an estate: simple cold lab at none, hot lab of the arena at each finite place v, worlds watched by the reels.",
+     "hypotheses": [
+      "WAPI",
+      "Arenas for C (PressureLawsAndTaggedPacketsPartIII 1.2)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Estate.lean (exists_estate), DeskTheory/Watch.lean (Stock.exists_watch)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.2c",
+     "kind": "theorem",
+     "name": "exists_estate'",
+     "statement": "For costs C with Arenas for C some kit of C has an estate (no WAPI hypothesis).",
+     "hypotheses": [
+      "Arenas for C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "composition of exists_estate with WAPI"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3a",
+     "kind": "theorem",
+     "name": "Kit.flow_laws / Traffic.grading / Estate.traffic",
+     "statement": "The flow of the setup of every kit satisfies the flow laws; every kit with traffic has Grading; under WAPI every kit with an estate has traffic, hence Grading.",
+     "hypotheses": [
+      "a kit k of C; traffic, or WAPI and an estate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Current.lean (flow_laws), Grading.lean (Traffic.grading), Estate.lean (Estate.traffic, Estate.grading)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3b",
+     "kind": "theorem",
+     "name": "probing",
+     "statement": "Under WAPI the setup of a kit with an estate has Probing.",
+     "hypotheses": [
+      "WAPI",
+      "an estate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Probing.lean (probing)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:MetricUltraproductsOfNormedRings §4.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3c",
+     "kind": "theorem",
+     "name": "Estate.angular",
+     "statement": "Under WAPI the setup of a kit with an estate has Angular; chamber desks from the promoted crown reel crown(N, t, u) = record(site 0) + Σ_n (record(site(t n)) + record(site(t n + u H))).",
+     "hypotheses": [
+      "WAPI",
+      "an estate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Crown.lean (crown, reel, Estate.chamber, Estate.angular)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+      "roadmap:ArithmeticTensorProductFormula §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "chamber at N = ∅",
+       "kind": "compatibility",
+       "statement": "weight(∅) = 1 gives entropy log#α and height 0, as the fresh desk of Grading."
+      },
+      {
+       "name": "a wall",
+       "kind": "degenerate",
+       "statement": "N = {H}: the chamber is empty, weight 0, entropy 0."
+      }
+     ]
+    },
+    {
+     "id": "2.3d",
+     "kind": "theorem",
+     "name": "sensors",
+     "statement": "Under WAPI, for K Galois, the setup of a kit with an estate has Sensors.",
+     "hypotheses": [
+      "WAPI",
+      "an estate",
+      "K Galois"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Sensors.lean (sensors)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.12a",
+     "kind": "theorem",
+     "name": "exists_laws",
+     "statement": "For K Galois, S a scene, C with Arenas for C, under WAPI: some setup over (K, S) has Laws, the setup of the kit of 2.2(a).",
+     "hypotheses": [
+      "K Galois",
+      "Arenas for C",
+      "WAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Laws.lean (exists_laws)"
+     },
+     "prerequisites": [
+      "target:2.2a",
+      "target:2.3a",
+      "target:2.3b",
+      "target:2.3c",
+      "target:2.3d",
+      "roadmap:PressureLawsAndTaggedPackets §2.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.12b",
+     "kind": "theorem",
+     "name": "exists_laws'",
+     "statement": "The same without WAPI.",
+     "hypotheses": [
+      "K Galois",
+      "Arenas for C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "composition with WAPI"
+     },
+     "prerequisites": [
+      "target:2.12a",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Primes in windows, recurrence over periods, harvest and rebates",
+   "targets": [
+    {
+     "id": "3.4a",
+     "kind": "theorem",
+     "name": "tendsto_window_sum",
+     "statement": "For x ≤ y, e^(−t) Σ_(t+x<log p≤t+y) log p → e^y − e^x; for x < y all large t have a prime with t + x < log p < t + y.",
+     "hypotheses": [
+      "x ≤ y (x < y for the prime)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/PNT.lean (Basic.tendsto_add_sum, Basic.prime)"
+     },
+     "prerequisites": [
+      "mathlib:Chebyshev.theta",
+      "mathlib:Chebyshev.tendsto_theta_div_atTop"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty window",
+       "kind": "degenerate",
+       "statement": "x = y gives limit 0; y < x gives sum 0 = max(0, y − x)."
+      },
+      {
+       "name": "window at log 10",
+       "kind": "computation",
+       "statement": "10 < p ≤ 20: Σ log p = log 46189 ≈ 10.740497, e^(−t)Σ ≈ 1.074050 against the limit 1."
+      }
+     ]
+    },
+    {
+     "id": "3.4b",
+     "kind": "theorem",
+     "name": "tendsto_window",
+     "statement": "For all real x, y, Σ_(t+x<log p≤t+y) (log p)/p → max(0, y − x).",
+     "hypotheses": [
+      "none"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/InverseSum.lean (window, tendsto_window)"
+     },
+     "prerequisites": [
+      "target:3.4a",
+      "roadmap:AnalyticNumberTheoryPartI §0.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5a",
+     "kind": "theorem",
+     "name": "recur",
+     "statement": "For finite I, p_i > 0, ε > 0 and M there is t ≥ M with t ≈_ε p_i for every i.",
+     "hypotheses": [
+      "I finite",
+      "p_i > 0",
+      "ε > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Sweep.lean (recur)"
+     },
+     "prerequisites": [
+      "roadmap:DiophantineApproximationAndTranscendence §0.4",
+      "tauceti:TauCeti.simultaneous_dirichlet"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one period",
+       "kind": "degenerate",
+       "statement": "every t works iff ε ≥ p/2; at ε < p/2 the point p/2 fails."
+      }
+     ]
+    },
+    {
+     "id": "3.5b",
+     "kind": "theorem",
+     "name": "Source / prime",
+     "statement": "A source of periods: p : A → (0, ∞) with, for every δ > 0, all large t within δ of some p_a. For D > 0 and a cofinite set G of primes, p ↦ D log p on G is a source.",
+     "hypotheses": [
+      "D > 0",
+      "G cofinite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Sweep.lean (Source, prime)"
+     },
+     "prerequisites": [
+      "target:3.4a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5c",
+     "kind": "theorem",
+     "name": "dense_fin",
+     "statement": "For a source, finite I, finite s ⊆ I and ε > 0 there are a : I → A and R ≥ 0 with every x ∈ ℝ^I having t ∈ [0, R] with t − x_i ≈_ε p_(a_i) for i ∈ s.",
+     "hypotheses": [
+      "a source",
+      "ε > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Sweep.lean (Source.next, dense_fin)"
+     },
+     "prerequisites": [
+      "target:3.5a",
+      "target:3.5b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5d",
+     "kind": "theorem",
+     "name": "monochrome",
+     "statement": "For a source, ε > 0 and a finite colouring under which all large t are coloured, some i and a have: for all M, x some t ≥ M of colour i with t − x ≈_ε p_a.",
+     "hypotheses": [
+      "a source",
+      "ε > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Sweep.lean (monochrome)"
+     },
+     "prerequisites": [
+      "target:3.5c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5e",
+     "kind": "theorem",
+     "name": "cover",
+     "statement": "For a source, δ > 0 and such a colouring there are i, a and finite J with, for every M, f : J → [M, ∞) of colour i such that every x has j, k with x + k p_a ∈ (f_j, f_j + δ).",
+     "hypotheses": [
+      "a source",
+      "δ > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Sweep.lean (cover)"
+     },
+     "prerequisites": [
+      "target:3.5d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "long window",
+       "kind": "degenerate",
+       "statement": "δ > p_a: one interval suffices."
+      }
+     ]
+    },
+    {
+     "id": "3.6a",
+     "kind": "theorem",
+     "name": "norm_tag",
+     "statement": "Under PrismAPI, K Galois, p ∤ d_K: a tag of order m at p^j U along v ∘ Frob_v^j σ gives ‖e_(F,U)(val(v ∘ σ ∘ f))‖ ≤ exp(−m·toll(p, j)), toll(p, j) = p^(−max(j,0)) log p.",
+     "hypotheses": [
+      "K Galois",
+      "PrismAPI",
+      "p ∤ d_K",
+      "U a cell"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Shadow.lean (toll, norm_shift, norm_tag)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:PressureLawsAndTaggedPackets §1.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order 0",
+       "kind": "degenerate",
+       "statement": "m = 0 gives the bound 1, true for every f."
+      },
+      {
+       "name": "capped toll",
+       "kind": "non-example",
+       "statement": "toll is log p for j ≤ 0; p^(−j) log p would give p log p at j = −1."
+      }
+     ]
+    },
+    {
+     "id": "3.6b",
+     "kind": "theorem",
+     "name": "harvest / bloom",
+     "statement": "Under PrismAPI and the qualitative PNT, every setup over (K, S) with Laws has Harvest; for C with Arenas some setup has Laws and Harvest.",
+     "hypotheses": [
+      "K Galois",
+      "PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/DeskTheory/Bloom.lean (harvest, bloom)"
+     },
+     "prerequisites": [
+      "target:3.6a",
+      "target:3.4a",
+      "target:3.4b",
+      "target:3.5b",
+      "target:3.5e",
+      "target:1.1",
+      "target:2.12a",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:IdelicReciprocityCountsAndCyclotomicClassGroups §1.1",
+      "mathlib:orderOf_dvd_card",
+      "mathlib:lebesgue_number_lemma_of_metric"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6c",
+     "kind": "theorem",
+     "name": "harvest'",
+     "statement": "Without hypothesis: every setup over a Galois K with Laws has Harvest; for C with Arenas some setup has Laws and Harvest.",
+     "hypotheses": [
+      "K Galois"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "composition with PrismAPI holds"
+     },
+     "prerequisites": [
+      "target:3.6b",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "mathlib:Chebyshev.tendsto_theta_div_atTop"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7a",
+     "kind": "theorem",
+     "name": "rebates",
+     "statement": "Under PrismAPI, for a number field F, a scene S and a setup G over (F, S) whose flow satisfies the flow laws and which has Probing: Rebates(G).",
+     "hypotheses": [
+      "PrismAPI",
+      "flow laws",
+      "Probing"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Rectangle/Probe/Rebate.lean (multi_rebate, rebates)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.7",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "mathlib:AddSubgroup.relIndex",
+      "mathlib:AddSubgroup.relIndex_mul_relIndex"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "meshes",
+       "kind": "computation",
+       "statement": "p = 2, N = 10: err = 2^(1/10) − 1 ≈ 0.071773; a uniform mesh of (1, 2) has logarithmic lengths 0.095310 to 0.051293."
+      }
+     ]
+    },
+    {
+     "id": "3.7b",
+     "kind": "theorem",
+     "name": "rebates'",
+     "statement": "The same without PrismAPI.",
+     "hypotheses": [
+      "flow laws",
+      "Probing"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "composition with PrismAPI holds"
+     },
+     "prerequisites": [
+      "target:3.7a",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Tilings, lattice points and the Gaussian coupons",
+   "targets": [
+    {
+     "id": "4.8",
+     "kind": "definition",
+     "name": "Tiling",
+     "statement": "A tiling of volume e^v for e : G → E: a measurable T ⊆ E of volume e^v inside the closed ball of radius ρ ≥ 1 with every x having exactly one g with x − e(g) ∈ T; RMS(x, r); gv = (1 + log 2π)/2.",
+     "hypotheses": [
+      "E a finite-dimensional real normed space with Lebesgue measure"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Tiling.lean (Tiling)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.8a",
+     "kind": "theorem",
+     "name": "Tiling.card_upper / card_lower",
+     "statement": "Packing: #s e^v ≤ vol(B) when the ρ-neighbourhoods of the e(g), g ∈ s, lie in B; covering: vol(B) ≤ #s e^v when every g with e(g) within ρ of B lies in s.",
+     "hypotheses": [
+      "a tiling"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Tiling.lean (card_upper, card_lower)"
+     },
+     "prerequisites": [
+      "target:4.8",
+      "gap:tiling-counts"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.8b",
+     "kind": "theorem",
+     "name": "tiling_basis",
+     "statement": "A ℤ-basis (b_j) and additive e_i with |det(e_i(b_j))| = e^v give a tiling of volume e^v of radius 1 + Σ_j sup_i |e_i(b_j)| (sup norm).",
+     "hypotheses": [
+      "G with a ℤ-basis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Tiling.lean (tiling_basis)"
+     },
+     "prerequisites": [
+      "target:4.8",
+      "mathlib:ZSpan.fundamentalDomain",
+      "mathlib:ZSpan.exist_unique_vadd_mem_fundamentalDomain",
+      "mathlib:ZSpan.volume_fundamentalDomain"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "integers",
+       "kind": "degenerate",
+       "statement": "G = ℤ: tile [0, 1), volume 1, radius 2; least radius 1."
+      }
+     ]
+    },
+    {
+     "id": "4.8c",
+     "kind": "theorem",
+     "name": "hart_det / box_upper / box_lower",
+     "statement": "|det(har_σ(β_τ))|² = |disc(β)|; tilings of O_K in Hartley coordinates of volume |d_K|^(1/2); box bounds for log#box(c, s) with r_K.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Box.lean (hart_det, integerTiles_exists, box_upper, box_lower), Analytic/Hartley.lean (hart_pairing)"
+     },
+     "prerequisites": [
+      "target:4.8a",
+      "target:4.8b",
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "mathlib:Algebra.discr",
+      "mathlib:Algebra.trace",
+      "mathlib:NumberField.mixedEmbedding.covolume_integerLattice"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Gaussian field",
+       "kind": "computation",
+       "statement": "ℚ(i), basis (1, i): Hartley matrix ((1, 1), (1, −1)), det −2, |det|² = 4 = |disc|."
+      }
+     ]
+    },
+    {
+     "id": "4.8d",
+     "kind": "theorem",
+     "name": "rms_volume_upper / rms_volume_lower / clipped_vol",
+     "statement": "vol{RMS(x, r)} ≤ exp(#I(log r + gv)); ≥ exp(#I(log r + gv) − (log n + 1)) for #I = 2n; clipped region ≥ exp(#I(log r + gv − 4e^(−g))) for g ≥ 10, span(g) | #I.",
+     "hypotheses": [
+      "I nonempty",
+      "r > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/RMSVol.lean (rms_volume_upper, rms_volume_lower, clipped_vol)"
+     },
+     "prerequisites": [
+      "target:4.8",
+      "mathlib:InnerProductSpace.volume_ball",
+      "roadmap:PressureLawsAndTaggedPackets §2.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "disc of radius √2",
+       "kind": "computation",
+       "statement": "#I = 2, r = 1: volume 2π, upper 2πe ≈ 17.079468, lower 2π (equality)."
+      },
+      {
+       "name": "odd dimension",
+       "kind": "computation",
+       "statement": "#I = 1: 2 ≤ √(2πe) ≈ 4.132731."
+      }
+     ]
+    },
+    {
+     "id": "4.9a",
+     "kind": "theorem",
+     "name": "gaussian_of_place",
+     "statement": "For a setup P over (F, S) with Sensors, a finite place v = (p, ι_v) and a ring map r : O_F → ℤ/p with |ι_v(x) − r̃(x)| < 1: Gaussian(P) with B = 2(r_K + p).",
+     "hypotheses": [
+      "Sensors",
+      "a place with residues in ℤ/p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Gaussian.lean (gaussian_of_place)"
+     },
+     "prerequisites": [
+      "target:4.8c",
+      "target:4.8d",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "roadmap:PressureLawsAndTaggedPackets §1.11",
+      "mathlib:Complex.Gamma",
+      "mathlib:Real.Gamma_nat_eq_factorial",
+      "mathlib:Real.eulerMascheroniConstant"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gauge at s = 1",
+       "kind": "computation",
+       "statement": "free(1) = gauge_0(1) = −1/2."
+      },
+      {
+       "name": "exponential averages",
+       "kind": "computation",
+       "statement": "∫ e^(−x) x log x dx = 1 − γ ≈ 0.422784."
+      }
+     ]
+    },
+    {
+     "id": "4.9b",
+     "kind": "theorem",
+     "name": "gaussian",
+     "statement": "Every setup with Sensors over any number field has Gaussian.",
+     "hypotheses": [
+      "Sensors"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "composition with PressureLawsAndTaggedPacketsPartIII 3.6(b)"
+     },
+     "prerequisites": [
+      "target:4.9a",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12a",
+     "kind": "theorem",
+     "name": "kit_setup_all_interfaces",
+     "statement": "For K Galois, C with Arenas and a kit with an estate, its setup has Laws, Harvest, Rebates, Gaussian and satisfies Destruction.",
+     "hypotheses": [
+      "K Galois",
+      "Arenas for C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Analytic/Step.lean (analyticStep), DeskTheory/Bloom.lean, Rectangle/Probe/Rebate.lean"
+     },
+     "prerequisites": [
+      "target:2.2c",
+      "target:2.3a",
+      "target:2.3b",
+      "target:2.12b",
+      "target:3.6c",
+      "target:3.7b",
+      "target:4.9b",
+      "roadmap:PressureLawsAndTaggedPackets §5.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12b",
+     "kind": "theorem",
+     "name": "modular_prices_all_interfaces",
+     "statement": "For every scene with modular prices and every Galois K some setup over (K, S) has Laws, Harvest, Rebates, Gaussian and Destruction.",
+     "hypotheses": [
+      "S with modular prices",
+      "K Galois"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "composition"
+     },
+     "prerequisites": [
+      "target:4.12a",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.13"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Slope sectors, their mass and fresh sector desks",
+   "targets": [
+    {
+     "id": "5.10",
+     "kind": "definition",
+     "name": "Wind.Sector / angular / Sector.mass",
+     "statement": "Mom = ℝ^({∗} ⊔ ι), dir, slope; polyhedral sets; a sector is a compact K with interior and a defining finite A; cone(K); faces A ∖ {0} ∪ {−p_∗}; normals; angular = c·|dir x|^(−(d+2)) dx; mass(K) = angular(K).",
+     "hypotheses": [
+      "ι finite, d = #ι"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Wind/Sector.lean, Faces.lean, Angular.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "mathlib:MeasureTheory.Measure.withDensity"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.10a",
+     "kind": "theorem",
+     "name": "Sector.cone_faces",
+     "statement": "cone(K) is closed, convex, {p : f(p) ≤ 0 for every face}; interior by strict inequalities with p_∗ > 0; boxes are sectors.",
+     "hypotheses": [
+      "a sector"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Wind/Faces.lean (cone_faces, cone_closed, cone_convex, interior_cone_faces)"
+     },
+     "prerequisites": [
+      "target:5.10"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.10b",
+     "kind": "theorem",
+     "name": "angular_gaussian",
+     "statement": "angular is a probability measure with ∫ g d(angular) = √(2π)∫ max(p_∗, 0) g(slope p) dγ; 0 < mass ≤ 1; (1/10)^(d+2) ≤ c ≤ (d+1)^(d+2); convex sets have null boundary.",
+     "hypotheses": [
+      "a sector"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Wind/Mass.lean, Radial.lean, Tilt.lean"
+     },
+     "prerequisites": [
+      "target:5.10",
+      "target:5.10g",
+      "mathlib:ProbabilityTheory.stdGaussian",
+      "mathlib:Convex.addHaar_frontier"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no slopes",
+       "kind": "degenerate",
+       "statement": "ι empty: angular is a unit mass, c = 1, mass 1."
+      },
+      {
+       "name": "interval",
+       "kind": "computation",
+       "statement": "d = 1, K = [−1, 1]: mass 1/√2 ≈ 0.707107."
+      }
+     ]
+    },
+    {
+     "id": "5.10c",
+     "kind": "theorem",
+     "name": "Lambda_polar",
+     "statement": "Λ on Mom has density c/|p|^(d+2); ∫ f dΛ = ∫_0^∞ ∫ r^(−2) f(r dir x) d(angular) dr for f ≥ 0 vanishing on {p_∗ ≤ 0}.",
+     "hypotheses": [
+      "f measurable, ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Wind/Momentum.lean, Polar.lean"
+     },
+     "prerequisites": [
+      "target:5.10b",
+      "target:5.10g",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §1.4",
+      "mathlib:MeasureTheory.lintegral_prod"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.10d",
+     "kind": "theorem",
+     "name": "integral_cone",
+     "statement": "For H ≥ 0 continuous, positively homogeneous of degree 1: ∫_K H(dir x) d(angular) = √(2π)∫_(cone K) H dγ.",
+     "hypotheses": [
+      "H ≥ 0, continuous, 1-homogeneous"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Wind/Gaussian.lean"
+     },
+     "prerequisites": [
+      "target:5.10a",
+      "target:5.10b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.10e",
+     "kind": "theorem",
+     "name": "width_limit",
+     "statement": "For U ⊆ V finite sets of linear forms, U nonempty: w(t normals ∪ V′) − w(t normals ∪ U′) → ∫_K (h_V − h_U)(dir x) d(angular).",
+     "hypotheses": [
+      "U ⊆ V, U nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Wind/Width.lean (width_limit)"
+     },
+     "prerequisites": [
+      "target:5.10a",
+      "target:5.10d",
+      "roadmap:ArithmeticTensorProductFormula §1.1",
+      "gap:width-increment-cone"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mass from the width",
+       "kind": "compatibility",
+       "statement": "U = {0}, V = {0, p_∗}: the limit is mass(K)."
+      }
+     ]
+    },
+    {
+     "id": "5.10f",
+     "kind": "theorem",
+     "name": "weight_eq_mass",
+     "statement": "For a chart with frame G: weight(normals(K)) = mass(K).",
+     "hypotheses": [
+      "a chart of S on the Euclidean space of ι"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Wind/Fresh.lean (weight_eq_mass), Chart.lean"
+     },
+     "prerequisites": [
+      "target:5.10a",
+      "target:5.10d",
+      "roadmap:PressureLawsAndTaggedPackets §2.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "interval",
+       "kind": "compatibility",
+       "statement": "K = [−1, 1]: √(2π)∫_(|q₂|≤q₁) q₁ dγ = 1/√2 = mass(K); without √(2π), 0.282095."
+      }
+     ]
+    },
+    {
+     "id": "5.10g",
+     "kind": "theorem",
+     "name": "angular_eq_multivariateT",
+     "statement": "c = Γ((d+2)/2)/π^(d/2) and angular is the multivariate t law with location 0, scale I/2 and ν = 2.",
+     "hypotheses": [
+      "ι finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Wind/Angular.lean (normalizer, angular); the closed form and the t law written here"
+     },
+     "prerequisites": [
+      "target:5.10",
+      "mathlib:integral_rpow_mul_exp_neg_mul_rpow",
+      "roadmap:StandardDistributions §10.4",
+      "roadmap:StandardDistributions §11.1",
+      "tauceti:TauCeti.Probability.multivariateTMeasure",
+      "tauceti:TauCeti.Probability.hasLaw_multivariateT_of_gaussian_chiSquared",
+      "tauceti:TauCeti.Probability.multivariateTMeasure_eq_withDensity"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "c_0 = 1, c_1 = 1/2, c_2 = 1/π; c_1 equals the t density constant at ν = 2, d = 1, S = 1/2."
+      }
+     ]
+    },
+    {
+     "id": "5.11",
+     "kind": "definition",
+     "name": "sectorReel / sectorStation",
+     "statement": "The fresh sector reel: the crown reel of 2.3(c) for N = normals(K), promoted to a ready reel; the fresh sector station on α.",
+     "hypotheses": [
+      "C costs over (S, F)",
+      "a chart",
+      "K a sector",
+      "α finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Wind/Fresh.lean (sectorReel, sectorReady, sectorStation)"
+     },
+     "prerequisites": [
+      "target:2.3c",
+      "target:5.10"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.11a",
+     "kind": "theorem",
+     "name": "sectorChamber / sectorWall",
+     "statement": "Under WAPI, for a kit with an estate, the desk of the fresh sector station has ht = 0, e = mass(K) log#α, certified rays at the normals, the chamber clause on positive cells and the wall at every normal on horizontally bounded cells.",
+     "hypotheses": [
+      "WAPI",
+      "an estate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Wind/Fresh.lean (sectorChamber, sectorWall)"
+     },
+     "prerequisites": [
+      "target:5.11",
+      "target:5.10f",
+      "target:2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no slopes",
+       "kind": "compatibility",
+       "statement": "ι empty: height 0, entropy log#α, the fresh desk of Grading."
+      },
+      {
+       "name": "interval on two labels",
+       "kind": "computation",
+       "statement": "e = (1/√2) log 2 ≈ 0.490129."
+      }
+     ]
+    },
+    {
+     "id": "5.11b",
+     "kind": "theorem",
+     "name": "sectorChamber'",
+     "statement": "The same without WAPI.",
+     "hypotheses": [
+      "an estate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "composition with WAPI holds"
+     },
+     "prerequisites": [
+      "target:5.11a",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§1.8",
+    "§1.9",
+    "§1.10",
+    "§1.11",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§2.8",
+    "§2.11",
+    "§2.12",
+    "§5.8"
+   ],
+   "what": "scenes, frames, cells, Λ, worlds, Tag, Carries; tests, flows, the flow laws; setups, desks, tickets, batches; WAPI; the classes Probing, Grading, Angular, Sensors, Laws, Harvest, Rebates, Gaussian, Destruction; r_F; destruction"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "sections": [
+    "1.2",
+    "1.3",
+    "1.13"
+   ],
+   "what": "configurations and rate; the cost class with diag and cert; modular prices of a scene"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "3.6",
+    "3.7",
+    "3.8",
+    "4.9"
+   ],
+   "what": "compactness of realizable profiles; arenas and Arenas; arenas from modular prices; Frobenius elements and residue places; Witt prisms and PrismAPI; PrismAPI holds; branch kernels, WAPI from PrismAPI, WAPI"
+  },
+  {
+   "roadmap": "MetricUltraproductsOfNormedRings",
+   "sections": [
+    "§4.3"
+   ],
+   "what": "compactness of norm profiles, through PressureLawsAndTaggedPacketsPartIII 1.1"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "the Gaussian width w"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartII",
+   "sections": [
+    "§1.4"
+   ],
+   "what": "the density of Λ in every dimension (1.4(g))"
+  },
+  {
+   "roadmap": "DiophantineApproximationAndTranscendence",
+   "sections": [
+    "§0.4"
+   ],
+   "what": "simultaneous Dirichlet approximation"
+  },
+  {
+   "roadmap": "AnalyticNumberTheoryPartI",
+   "sections": [
+    "§0.8"
+   ],
+   "what": "the weighted prime sum, second route of 3.4(b)"
+  },
+  {
+   "roadmap": "StandardDistributions",
+   "sections": [
+    "§10.4",
+    "§11.1"
+   ],
+   "what": "chi and multivariate t laws"
+  },
+  {
+   "roadmap": "IdelicReciprocityCountsAndCyclotomicClassGroups",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Frobenius elements at valuation subrings"
+  },
+  {
+   "roadmap": "SieveMethodsAndPrimePatterns",
+   "sections": [
+    "Layer 0"
+   ],
+   "what": "the added section on counting by a tiling"
+  },
+  {
+   "roadmap": "LowRankRandomizedAndTensorApproximation",
+   "sections": [
+    "§3.1",
+    "Layer 3"
+   ],
+   "what": "gaussianWidth; the added section on the width increment along a polyhedral cone"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "what": "planned: 1.1(a)–(f), bounded/shifted/additive tests"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartX",
+   "what": "planned: 2.2, 2.3, 2.12, 4.8, 4.8(c)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartXI",
+   "what": "planned: 1.1(a), (d), (e), (f), 4.8(c)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartXII",
+   "what": "planned: 2.2, 2.3, 2.12, 3.6, 3.7, 4.8, 4.9"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "what": "planned (Parts I, II, IV): 1.1(a), (c), (d), 2.2, 2.3(a), 5.10, 5.11"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "what": "planned (Parts I–V): 2.2 with traffic, 2.3(a), 3.6(b), 3.7, 5.10, 5.11"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "what": "planned (Part I): 1.1(o)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "what": "planned (Parts IV, V): 3.7"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "what": "planned (Parts I, III, IV): Conventions, 1.1, 1.1(e)"
+  },
+  {
+   "roadmap": "ObstructionToMixing",
+   "what": "planned (Part II): 5.10"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "planned (Parts I–V): 1.1, 2.2, 2.3(a), 3.6, 3.7, 4.8(b)–(c), 5.10, 5.11"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "tiling-counts",
+   "title": "Counting by a tiling",
+   "neededBy": [
+    "4.8a"
+   ],
+   "detail": "SieveMethodsAndPrimePatterns, new section at the end of Layer 0 (after §0.11a). Filed addition, in general form. (i) E a normed additive commutative group with its Borel σ-algebra and a translation-invariant measure vol, (x_g)_(g∈G) points of E, T ⊆ E measurable inside the closed ρ-ball about 0 with every x ∈ E in x_g + T for exactly one g: for finite s ⊆ G and B ⊆ E, #s·vol(T) ≤ vol(B) when the closed ρ-ball about every x_g, g ∈ s, lies in B, and vol(B) ≤ #s·vol(T) when every g with x_g within ρ of B lies in s. (ii) E finite-dimensional real normed with an additive Haar measure, L a discrete full ℤ-lattice, T measurable in the closed ρ-ball with translates γ + T (γ ∈ L) partitioning E: vol(T) is the covolume of L (Mathlib ZLattice.covolume_eq_measure_fundamentalDomain) and (i) applies with x_γ = γ; for a ℤ-basis (b_j), Σ_j [0, 1)·b_j qualifies with ρ = Σ_j ‖b_j‖ (ZSpan.fundamentalDomain, ZSpan.isAddFundamentalDomain). Route: disjoint translates of measure vol(T) inside B; B covered by the translates over s. On the route of 4.8(a) and 4.8(c).",
+   "needs": "Packing and covering counts of the translates of a bounded measurable tile by a family of points, and the lattice case with the covolume.",
+   "supplier": "SieveMethodsAndPrimePatterns",
+   "section": "Layer 0: finite weighted sieves and local data"
+  },
+  {
+   "slug": "width-increment-cone",
+   "title": "The width increment along a polyhedral cone",
+   "neededBy": [
+    "5.10e"
+   ],
+   "detail": "LowRankRandomizedAndTensorApproximation, new section at the end of Layer 3 (after §3.5). Filed addition. V a finite-dimensional real inner product space with standard Gaussian γ, N a finite set of nonzero vectors, C = {q : ⟨n, q⟩ ≤ 0 for n ∈ N}, U ⊆ U′ finite with U nonempty, h_X(q) = max_(x∈X)⟨x, q⟩: gaussianWidth(t·N ∪ U′) − gaussianWidth(t·N ∪ U) → ∫_C (h_U′ − h_U) dγ as t → ∞. Route: N empty trivial; else the support function of t·N ∪ X is max(t·h_N, h_X), the difference lies in [0, h_U′ − h_U] (integrable), tends to h_U′ − h_U on {h_N < 0} and to 0 on {h_N > 0}, and {h_N = 0} lies in finitely many γ-null hyperplanes: dominated convergence. Case N = {e}, U = {0}, U′ = S ∪ {0}, S ⊥ e: gaussianWidth({te} ∪ S ∪ {0}) − t/√(2π) → gaussianWidth(S ∪ {0})/2, the far-point limit of ArithmeticTensorProductFormula §1.2(c).",
+   "needs": "The limit of the increment of the Gaussian width of a finite set when points go to infinity along the normals of a polyhedral cone.",
+   "supplier": "LowRankRandomizedAndTensorApproximation",
+   "section": "Layer 3: Gaussian widths and Gaussian embeddings"
+  }
+ ]
+}
