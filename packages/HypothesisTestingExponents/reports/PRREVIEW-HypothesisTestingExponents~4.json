@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HypothesisTestingExponents~4",
+  "head": "eb80063f816bf13f435027cf62021932998851dd",
+  "pr": 2993,
+  "folder": "HypothesisTestingExponents",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample 1.1-2.3: all 13 source locators read in the cited prepublication text of Polyanskiy-Wu and found to agree; every Check recomputed in exact rational arithmetic (least type II errors and Bayes errors for n <= 6, weak-converse and finite strong-converse inequalities, the non-attained Chernoff coefficient); routes of 1.2-1.5 and 2.1-2.3 read step by step, including the boundary-minimizer case of Chernoff's theorem. 10 supplier citations resolved on main; 36 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with six sorry warnings only; one-tactic probe closes none of the six theorems. Three small corrections: two copied definitions duplicate pinned Tau Ceti declarations (verified by rfl in a probe); three supplier items said to have no Lean declaration are declared in Tau Ceti; the credit to one outside development omits its randomized-test converses. One outside repository could not be opened; previous review's format note N01 unchanged, now covered by C02.",
+  "text": "bf0ff5b6f512d308",
+  "supplier_gaps": "add"
+ }
+}
