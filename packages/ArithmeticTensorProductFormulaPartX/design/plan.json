@@ -1,0 +1,1203 @@
+{
+ "roadmap": "ArithmeticTensorProductFormulaPartX",
+ "title": "Arithmetic tensor product formula, part X",
+ "parent": "ArithmeticTensorProductFormula",
+ "summary": "Tenth and last part of the family restating the collection's tensor library. The family's end goals (zeros of elliptic L-functions on Re s = 1, rank = order of vanishing, finite Ш) take as a hypothesis that the star scene has modular prices; this part proves it. It defines modular comparison of rational tensors placed on sites, proves its calculus and its duality against prices that respect it (with the duality on 0/1 tensors against the modular prices of ArithmeticTensorPrices §4.2), defines modular prices of site sets and scenes with their geometry and compactness, builds them from dual-test prices and flats (Euclidean modular prices in every dimension, using flats from ArithmeticTensorProductFormulaPartIX), and proves by capacity, clones and rigidity that richness passes from P to P × tripod, hence that products of lines and tripods are rich and the star scene over every set of axes has modular prices.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "modular comparison of placed rational tensors",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.IsApproximatedBy",
+     "statement": "(a) Height: x ∈ ℚ has height ≤ k if |x| ≤ 2^k and 2^k·x ∈ ℤ. A kernel f : X × Y → ℚ between tensors (L,t), (M,u) on S is pure of height k if f = Π_(s∈s₀) f_s over a finite set s₀ of sites, each f_s seen at s by L × M with values of height ≤ k (the library's finprod form defines the same class). A mixture of height k and rank r is a sum of ≤ 2^r such kernels. e is b-close to 2^b·ℤ if |e − 2^b z| ≤ 2^(−b) for some z ∈ ℤ. (L,t) is (b,k,r)-approximated by (M,u) if some mixture f of height k and rank r makes t(x) − Σ_y f(x,y)u(y) b-close to 2^b·ℤ for all x.",
+     "hypotheses": [
+      "S a set of sites",
+      "L, M layouts of finite sets X, Y on S (ArithmeticTensorProductFormulaPartII §3.1(a))",
+      "t : X → ℚ, u : Y → ℚ",
+      "k, r, b ≥ 0 integers"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Modular/Comparison.lean (Small, Pure, Mixture, Error, applyK, Approx)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.1",
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "mathlib:finprod"
+     ],
+     "api": [
+      {
+       "name": "heights",
+       "role": "API",
+       "statement": "height k ⇒ height k′ ≥ k; heights add under products; a sum has height ≤ max + 1 (ArithmeticTensorPrices §3.1 on ℚ)"
+      },
+      {
+       "name": "closeness",
+       "role": "API",
+       "statement": "b-close ⇒ b′-close for b′ ≤ b; b-close + b-close is (b−1)-close for b ≥ 1"
+      },
+      {
+       "name": "mixture products",
+       "role": "API",
+       "statement": "tensor product of mixtures of heights k, k′ and ranks r, r′ is a mixture of height k + k′ and rank r + r′"
+      },
+      {
+       "name": "identity kernel",
+       "role": "API",
+       "statement": "for L = M the kernel Π_s [x ~_s y] over the support is pure of height 0 and is the identity"
+      }
+     ],
+     "tests": [
+      {
+       "name": "heights",
+       "kind": "computation",
+       "statement": "3/4 has height 2 not 1; 5 has height 3 not 2; 1/3 has no height"
+      },
+      {
+       "name": "closeness to multiples",
+       "kind": "non-example",
+       "statement": "2^b + 2^(−b) is b-close to 2^b ℤ though far from 0; 1.5·2^(−b) is not b-close for b ≥ 1"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.ModularLE",
+     "statement": "(b) (L,t) ⪯ (M,u) iff for every integer c ≥ 1 there is k ≥ 0 with (L^n, t^⊗n) (cn, kn, ⌊n/c⌋)-approximated by (M^n, u^⊗n) for all large n. Remark (T1): for S finite with ≥ 2 points, one leg per site and dyadic t, u, (L,t) ⪯ (M,u) iff t ⪯₂ u (ArithmeticTensorPrices §4.1, J = S).",
+     "hypotheses": [
+      "tensors on the same set S of sites",
+      "for the Remark: S finite, |S| ≥ 2, one leg per site, dyadic entries"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Modular/Comparison.lean (Comparison); ATG Definition 5.1 and Lemma 5.2 (p. 12), compared"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorPrices §3.1",
+      "roadmap:ArithmeticTensorPrices §4.1",
+      "roadmap:ArithmeticTensorPrices §4.2"
+     ],
+     "api": [
+      {
+       "name": "relation to ⪯₂",
+       "role": "comparison",
+       "statement": "the Remark: ⪯ restricted to dyadic tensors with one leg per party is ⪯₂"
+      }
+     ],
+     "tests": [
+      {
+       "name": "reflexivity",
+       "kind": "degenerate",
+       "statement": "identity kernel: height 0, rank 0, error 0"
+      },
+      {
+       "name": "entry 1 vs 0",
+       "kind": "non-example",
+       "statement": "an entry 1 forces |1 − 2^n z| ≤ 2^(−n), impossible for n ≥ 1, so (L,t) ⋠ (M,0)"
+      },
+      {
+       "name": "wire vs scalar",
+       "kind": "non-example",
+       "statement": "wire_ab(2) ⋠ ⟨1⟩ on two sites: flattening rank 2 > 1 (ArithmeticTensorPrices §4.2)"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.modularLE_trans",
+     "statement": "Let S be finite nonempty, index sets finite. (i) exact restriction by a pure kernel of ArithmeticTensorProductFormulaPartII §3.1 gives ⪯; hence reflexive, t·d ⪯ t, t ⪯ t·d (d ≠ 0), 0 ⪯ u, t⊗u ⪯ u⊗t. (ii) ⪯ is transitive. (iii) transport along a : S → S′ with S′ finite (S possibly empty) preserves ⪯. (iv) spectator and product compatibility.",
+     "hypotheses": [
+      "S finite and nonempty (for (iii): S finite, possibly empty; S′ finite)",
+      "index sets finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Modular/Calculus.lean (map, of_pure, trans, of_res, refl, scalar, unscale, swap, spectator, spectator_left, tmul)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.1",
+      "roadmap:ArithmeticTensorPrices §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order of choices",
+       "kind": "non-example",
+       "statement": "with the second precision fixed before the first height, errors exceed 2^(−cn)"
+      },
+      {
+       "name": "one site",
+       "kind": "characterisation",
+       "statement": "on one site every rational matrix is a pure kernel, so t ⪯ u whenever u ≠ 0"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.modularLE_add",
+     "statement": "Let S be finite nonempty. (v) (L,t) ⪯ (M,u) and (L,t′) ⪯ (M,u) with u integral having an entry 1 give (L, t + t′) ⪯ (M × B, u ⊗ β), β = Δ_S(2). (vi) t ≠ 0 and (L,t) ⪯ (M,u) give u ≠ 0. (vii) every t ≠ 0 is ⪯-equivalent on L to an integral t′ with an entry 1. (viii) for t integral and u with an entry 1, approximation along multiples pn (p depending on c) gives (L,t) ⪯ (M,u); in particular (L^p, t^⊗p) ⪯ (M^p, u^⊗p) suffices.",
+     "hypotheses": [
+      "S finite and nonempty",
+      "index sets finite",
+      "(v): u integral with an entry 1",
+      "(viii): t integral, u with an entry 1, p ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Modular/Additivity.lean (comparison_add); RC/Modular/Normalization.lean (Comparison.ne_zero, Comparison.zero, normalize); RC/Modular/Padding.lean (Comparison.of_blocks, Comparison.root_base)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "why the label",
+       "kind": "non-example",
+       "statement": "on two sites e0⊗e0 ⪯ ⟨1⟩ and e1⊗e1 ⪯ ⟨1⟩ but I₂ ⋠ ⟨1⟩; (v) gives I₂ ⪯ Δ(2) = I₂"
+      },
+      {
+       "name": "normalisation",
+       "kind": "computation",
+       "statement": "t = (2,4) gives t′ = (1,2)"
+      },
+      {
+       "name": "one site",
+       "kind": "characterisation",
+       "statement": "on one site ⪯ is 't = 0 or u ≠ 0'"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.respects_zeroWidthPrice",
+     "statement": "(a) For finite S a price P on S respects ⪯ if P(L,t) ≤ P(M,u) whenever (L,t) ⪯ (M,u). (i) For finite nonempty S the function 0 on nonzero tensors, −∞ at zero, is a price at width 0 for the trivial absolute value of ℚ and respects ⪯.",
+     "hypotheses": [
+      "S finite (nonempty for (i))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/MNP.lean (Respects); RC/Modular/Normalization.lean (exists_price)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "entry size",
+       "kind": "compatibility",
+       "statement": "the price of (i) is the entry size ln max v(t(x)) at the trivial absolute value"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.modularLE_iff_forall_respects",
+     "statement": "(ii) For S finite nonempty and all tensors on S: (L,t) ⪯ (M,u) iff P(L,t) ≤ P(M,u) for every width function W and every price P on S at W (trivial absolute value of ℚ) that respects ⪯.",
+     "hypotheses": [
+      "S finite and nonempty",
+      "index sets finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Modular/Cost.lean (UnitData, cost, Point, separate); RC/Modular/Separate.lean (comparison_of_prices); RC/Modular/Criterion.lean (comparison_iff)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.5",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §8.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero tensors",
+       "kind": "degenerate",
+       "statement": "t = 0: both sides hold"
+      },
+      {
+       "name": "one site",
+       "kind": "characterisation",
+       "statement": "|S| = 1: both sides are 't = 0 or u ≠ 0'; every price on one site is 0 at nonzero tensors"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.dyadicLE_iff_forall_modularPrice",
+     "statement": "Let S be finite with ≥ 2 points. (a) A price on S at W respecting ⪯, divided by ln 2 and read as 0 at zero tensors on tensors with one leg per site, is a modular price of ArithmeticTensorPrices §4.2 with sum constant W(S). (b) For nonzero X, Y with entries 0 and 1, one leg per site: X ⪯₂ Y iff H(X) ≤ H(Y) for every modular price H of ArithmeticTensorPrices §4.2.",
+     "hypotheses": [
+      "S finite with at least two points",
+      "X, Y nonzero with entries 0 and 1, one leg per site"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Modular/Criterion.lean (comparison_iff); written here, no library declaration"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.6",
+      "roadmap:ArithmeticTensorPrices §4.1",
+      "roadmap:ArithmeticTensorPrices §4.2",
+      "roadmap:ArithmeticTensorPrices §9.3",
+      "roadmap:ArithmeticTensorPricesPartII §5.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "flattening ranks",
+       "kind": "compatibility",
+       "statement": "log₂ of the flattening rank across A is a modular price; it separates I₂ from ⟨1⟩"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "modular prices of site sets and scenes",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.ModularPrice",
+     "statement": "(a) A price P on S at W preserves ⪯ if P(f_*L,t) ≤ P(f_*M,u) for every finite I, f : I → S and (L,t) ⪯ (M,u) on I; a modular price on S is (W, P) with P preserving; pair distance d(a,b) = W({a,b}). (b) For finite S, d is a modular table if d(x,y) = W({x,y}) for a respecting price at W. (i) For finite S preserving = respecting; modular tables are the pair distances of modular prices.",
+     "hypotheses": [
+      "S any set (finite for (b), (i))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Modular/Preserves.lean (Preserves); RC/MNP.lean (Distances); RC/ModGeo/Basic.lean (Preserves.respects, Respects.preserves, MPrice, distances_iff)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.5",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.2"
+     ],
+     "api": [
+      {
+       "name": "pair distance",
+       "role": "API",
+       "statement": "d(a,b) = W({a,b})"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero table",
+       "kind": "degenerate",
+       "statement": "the zero-width price is a modular price on every S, with table 0"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.ModularPrice.dist_sq_le",
+     "statement": "(ii) d is a pseudometric, P(wire_ab(X)) = d(a,b)·ln|X|, d is Busemann convex, has the crossing inequality and the CN inequality at every fraction t ∈ [0,1]. (iii) pull-backs along f : T → S and positive multiples (r·W, r·P) are modular prices with distances d(f a, f b), r·d; extensions keep distances, compose and pull back.",
+     "hypotheses": [
+      "(W, P) a modular price on S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/ModGeo/Basic.lean (MPrice.d, laws, cat, real_pair, pull, scale, Extends, Extends.trans, Extends.pull); RC/PriceGeometry/Interface.lean (Geometry)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℓ∞ configuration",
+       "kind": "non-example",
+       "statement": "m = (1,1), a = (0,0), b = (2,0), z = (1,−1) in ℓ∞ would give 4 ≤ 0"
+      },
+      {
+       "name": "constant maps",
+       "kind": "degenerate",
+       "statement": "pull-back along a constant map has distance 0"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.ModularPrice.exists_tendsto",
+     "statement": "(iv) Modular prices (W_i,P_i) on S and an ultrafilter u with pairwise distances eventually bounded have a modular limit: values, distances and widths of nonempty sets converge along u. (v) For finite S the modular tables form a closed subset of ℝ^(S×S), stable under pull-backs between finite sets and positive multiples.",
+     "hypotheses": [
+      "u an ultrafilter on the index set",
+      "∀ a b ∃ C, d_i(a,b) ≤ C for u-almost all i"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/ModGeo/Basic.lean (Converges, compact, closed_d, closed_distances, Distances.pull, Distances.smul)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.3",
+      "mathlib:Ultrafilter",
+      "mathlib:isClosed_iff_ultrafilter"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.Scene.step_laws",
+     "statement": "Sites of a scene Y (PressureLawsAndTaggedPackets §1.1): ℝ × Y, core(r) = (r,0), shift_r, t·(x₁,x₂) = (t x₁, t·x₂); site_a(p) = (p₁, a(p₂)); Step(x,y,r): x = site_a(p), y = site_a(q), r = ‖p − q‖; Mix_t(x,y,z): moreover z = site_a((1−t)p + tq). (i) scaling laws for s,t ≥ 0: 1·x = x, 0·x = core(0), (st)x = s(tx), t·core(r) = core(tr), t·shift_r x = shift_(tr)(t x). (ii) Step(x,x,0); Step(x,y,r) ⇒ r ≥ 0, Step(y,x,r); Step((p,y),(q,y),|p−q|); Mix_t(x,x,x); Mix_t((p,y),(q,y),((1−t)p+tq, y)).",
+     "hypotheses": [
+      "Y a scene",
+      "s, t ≥ 0 in (i)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Scene.lean (Scene, FloorSpace, Site, Apt, core, shift, site, Step, Mix and their lemmas)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "midpoint mix",
+       "kind": "computation",
+       "statement": "Mix_(1/2)(site p, site q, site (p+q)/2) and Step to the midpoint at ‖p−q‖/2"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.Scene.HasModularPrices",
+     "statement": "A scene has modular prices if every finite set s of sites carries a modular table d with d(x,y) = r for all x,y ∈ s and every r with Step(x,y,r).",
+     "hypotheses": [
+      "Y a scene"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Scene/Prices.lean (ModularPrices)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two step values",
+       "kind": "non-example",
+       "statement": "ℝ² with apartments c·ι, c ∈ {1,2}: Step((0,0),(0,e)) at r = 1 and 1/2, so no modular prices"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.preserves_dualTestPrice",
+     "statement": "(a) For any set S and dual-test price p on S over ℚ (ArithmeticTensorPricesPartII §8.4), P = (ln 2)·p (−∞ at 0) at width w_p preserves ⪯; (w_p, P) is a modular price with pair distance d_p.",
+     "hypotheses": [
+      "S any set",
+      "p a dual-test price over ℚ on S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Base/Buy.lean (buy_comparison); St/Base/Bursa.lean (bursa_mono, qprice, mprice, dist); St/Power/{Punch, Balance, Keys}.lean; RC/Modular/Rates.lean; RC/Fan/Trim.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.4",
+      "target:2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.5",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two sites",
+       "kind": "computation",
+       "statement": "P(wire_ab(2)) = g·ln 2 for d_p(a,b) = g, so the pair distance is d_p"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.modularPrice_of_flat",
+     "statement": "If p is a flat over ℚ on a metric space E (ArithmeticTensorProductFormulaPartIII §2.1), (w_p, (ln 2)p) is a modular price on E with pair distance the metric; in particular (F_E) gives a modular price on E with pair distance ‖x − y‖.",
+     "hypotheses": [
+      "p a flat over ℚ on E"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Base/Euclidean.lean (euclidean, its last step)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the plane",
+       "kind": "computation",
+       "statement": "ArithmeticTensorPricesPartII §8.4(d) gives a modular price on ℝ² with Euclidean distance"
+      },
+      {
+       "name": "bound needed in 2.3",
+       "kind": "non-example",
+       "statement": "multiples i·P on the plane have distances i‖a−b‖ and no limit along a nonprincipal ultrafilter"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.exists_modularPrice_euclidean",
+     "statement": "(b) Every finite-dimensional real inner product space E carries a modular price whose pair distance is the Euclidean distance.",
+     "hypotheses": [
+      "E finite-dimensional real inner product space"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Base/Euclidean.lean (euclidean); HeckeWeil/Flats/Spec.lean (API); HeckeWeil/Flats/Proof.lean"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIX §2.2",
+      "mathlib:stdOrthonormalBasis"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero space",
+       "kind": "degenerate",
+       "statement": "E = 0: the zero dual-test price is a flat; 2.7 gives the zero-width price on a point"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "stars, groves, richness and the step",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.Star",
+     "statement": "(a) Star on ρ ∋ 0: origin and (r,δ), r > 0; d = |r − r′| on one direction, r + r′ otherwise; t·(r,δ) = (tr,δ) if tr > 0 else origin; ray_δ, line_(δ,δ′); the tripod T is the star on {0,1,2}. (i) the star is a metric space; for δ ≠ δ′ line_(δ,δ′) is an isometric embedding of ℝ with line(0) = origin; if |ρ| ≥ 2 any two points lie on one such line.",
+     "hypotheses": [
+      "ρ a set with an element 0",
+      "(i): δ ≠ δ′; |ρ| ≥ 2 for the last clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Hub.lean (Hub, ray, line, dist_ray, dist_ray_ne, isometry_line, pair_line, smul_line, line_neg)"
+     },
+     "prerequisites": [
+      "gap:cat-wedge-of-rays",
+      "mathlib:Isometry"
+     ],
+     "api": [
+      {
+       "name": "scaling",
+       "role": "API",
+       "statement": "(st)·x = s·(t·x), 1·x = x, 0·x = origin, d(tx,ty) = t d(x,y) for s,t ≥ 0"
+      },
+      {
+       "name": "lines",
+       "role": "API",
+       "statement": "t·line(τ) = line(tτ) for t ≥ 0; line_(δ,δ′)(−τ) = line_(δ′,δ)(τ)"
+      },
+      {
+       "name": "radius",
+       "role": "API",
+       "statement": "d(x, origin) is the radius of x"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tripod distances",
+       "kind": "computation",
+       "statement": "d((1,1),(2,2)) = 3, d((1,1),(2,1)) = 1, radius-1 points pairwise at 2"
+      },
+      {
+       "name": "same direction folds",
+       "kind": "non-example",
+       "statement": "line_(1,1)(1) = line_(1,1)(−1)"
+      },
+      {
+       "name": "one direction",
+       "kind": "degenerate",
+       "statement": "ρ = {0}: half-line, no isometric ℝ"
+      },
+      {
+       "name": "negative scalars",
+       "kind": "degenerate",
+       "statement": "(−1)·(1,1) is the origin"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.IsStarApartment",
+     "statement": "(b) Groves on a set I of axes: finitely supported I → T, scaled coordinatewise, gap(x,y) = Σ d(x_i,y_i)², tips tip_i(r); apartments of the star scene: a(0) = 0, a(tv) = t a(v) (t ≥ 0), gap(a v, a w) = ‖v − w‖², finitely many axes; charts from ℝ^ι along an injection e : ι → I with lines line_(r_i,s_i); D(x,y) = (|x₁−y₁|² + gap(x₂,y₂))^(1/2). (ii) closure under linear isometric embeddings, reindexing along injections I → I′, products on disjoint axis sets; charts with r_i ≠ s_i are apartments; two groves in e(ι) lie on one chart; for I nonempty every grove is a value of an apartment of ℝ.",
+     "hypotheses": [
+      "I a set of axes",
+      "E finite-dimensional real inner product space",
+      "ι finite, e : ι → I injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Grove.lean (Grove, sqGap, chart, pair_chart, overlay); St/Scene.lean (IsFlat, IsFlat.sub, IsFlat.reindex, IsFlat.prod, flat_chart, flat_cover); St/Spec.lean (tip)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "gap:cat-finite-support-products",
+      "mathlib:Finsupp",
+      "mathlib:LinearIsometry",
+      "mathlib:EuclideanSpace",
+      "mathlib:WithLp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "charts need two directions",
+       "kind": "non-example",
+       "statement": "r = s = 1 on one axis: gap 0 vs ‖2‖² = 4"
+      },
+      {
+       "name": "a gap",
+       "kind": "computation",
+       "statement": "gap(tip_0(1), tip_1(2)) = 2, matched by the chart at (1,0), (0,1)"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.starScene_step_iff",
+     "statement": "(iii) For nonempty I the star scene over I (groves, apartments of 3.2) is a scene; Step(x,y,r) iff r = D(x,y); every pair of sites is a step.",
+     "hypotheses": [
+      "I nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Scene.lean (scene); St/Main.lean (step)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.2",
+      "roadmap:PressureLawsAndTaggedPackets §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three tips",
+       "kind": "computation",
+       "statement": "(0, tip_i(r)), r = 0,1,2, pairwise at D = 2; no apartment contains them (⟨v_r, v_s⟩ = −1 impossible for three unit vectors) — OAI26RHE Example 3.42"
+      },
+      {
+       "name": "no axes",
+       "kind": "non-example",
+       "statement": "I = ∅: no apartment of ℝ, not a scene"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.IsRich",
+     "statement": "A metric space P is rich if for every finite-dimensional E some modular price on P × E has pair distance the metric; P has Euclidean charts through o if any two points lie on the image of a distance-preserving g : F → P with g(0) = o. (i) ℝ is rich. (ii) P rich ⇒ P × E rich and every Q with a distance-preserving Q → P rich; inner product spaces have charts through 0, the tripod through its origin, products through (o,o′).",
+     "hypotheses": [
+      "P, Q metric spaces",
+      "E finite-dimensional"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Growth/Fire.lean (Duo, Rich, Flats, Rich.ahead, Rich.sub, flats_inner, Flats.mul); St/Growth/Step.lean (flats_tripod)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:2.8",
+      "target:3.1",
+      "gap:cat-finite-support-products",
+      "mathlib:WithLp.prod_dist_eq_add"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a point",
+       "kind": "characterisation",
+       "statement": "a one-point space is rich iff 2.8"
+      },
+      {
+       "name": "base point matters",
+       "kind": "non-example",
+       "statement": "the tripod has no Euclidean chart through (1,1) containing (1,2) and (1,0): midpoints collide at the origin"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.HasCapacity",
+     "statement": "Capacity Hit(P,f,t,D,N): P(λ_a) + b·D·ln 2 < P(cv(v)) for some a, b ≥ N and integer v. (iv) If Hit fails, some price on S ⊔ {∗} has the pair distances of P on S, W′(f(I) ∪ {∗}) ≤ W′(f(I)) and d(t,∗) ≤ D. (v) W is monotone and intersecting submodular on nonempty sets; if W(J ∪ {z}) ≤ W(J) for J = f(I), then W(s ∪ {z}) − W(s) ≤ Σ_i (W(s ∪ {f i}) − W(s)) for nonempty finite s.",
+     "hypotheses": [
+      "P a price on S at W",
+      "I finite nonempty, f : I → S, t ∈ S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/CV.lean (cvLay, cv); St/Capacity/Sample.lean (Hit, hit_pull, sample); St/Capacity/Cone.lean (extend); St/Capacity/Contract.lean; St/Capacity/Dual.lean (dual); St/Screen/Margin.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.5",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §8.1",
+      "roadmap:ArithmeticTensorPrices §9.3",
+      "roadmap:SpectralPointsOfPlacedTensors §7.1",
+      "roadmap:SpectralPointsOfPlacedTensors §7.2",
+      "roadmap:SpectralPointsOfPlacedTensors §7.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no capacity at width 0",
+       "kind": "degenerate",
+       "statement": "the zero-width price never has Hit for D ≥ 0"
+      },
+      {
+       "name": "intersecting not submodular",
+       "kind": "non-example",
+       "statement": "W({x,y}) + W(∅) > W({x}) + W({y}) when d(x,y) > 0"
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.pow_le_sum_pow_of_gain_le",
+     "statement": "For finite ι, n = |ι|, Loft(ι) = ℝ^(ι ⊔ {∗}) with Gaussian γ, corners C_c = (±c)^ι at height 0 and gain(c,a) = w(C_c ∪ {a e_∗}) − w(C_c): gain(c,a) = √(2π)∫(aξ_∗ − cΣ|ξ_j|)⁺ dγ, gain(c,a) = a·gain(c/a,1); M = sup_(c>0) c^n gain(c,1) ∈ (0,∞); if D > 0, a_i > 0 and gain(c,D) ≤ Σ_i gain(c,a_i) for every c > 0 then D^(n+1) ≤ Σ_i a_i^(n+1).",
+     "hypotheses": [
+      "ι finite",
+      "D > 0, a_i > 0, I finite",
+      "the hypothesis for every c > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Screen/Cube.lean (corners, gain, amplification)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §1.1",
+      "mathlib:ProbabilityTheory.stdGaussian",
+      "mathlib:EuclideanSpace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no cube",
+       "kind": "degenerate",
+       "statement": "n = 0: gain(c,a) = a, statement D ≤ Σ a_i"
+      },
+      {
+       "name": "one c is not enough",
+       "kind": "non-example",
+       "statement": "n = 1, D = 1.9, a = (1,1): c = 0 gives 1.9 ≤ 2 but 3.61 > 2"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.hasCapacity_of_pillars",
+     "statement": "Pillar of height a over g : E → S with apex w. With ρ > 1, |I| ≤ ρ^(|ι|+1), g : Loft(ι) → S distance-preserving, f(i) apexes of pillars of heights in (0, A]: (iii) W(f(I) ∪ {z}) ≤ W(f(I)) ⇒ d(g(0), z) ≤ ρA; (ii) D + ρA < d(t, g(0)) ⇒ Hit(P,f,t,D,N) for every N.",
+     "hypotheses": [
+      "P a price on S at W with pair distance d",
+      "ρ > 1, ι finite, I finite nonempty, |I| ≤ ρ^(|ι|+1)",
+      "A ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Screen/Test.lean (Pillar, test); St/Screen/Tangent.lean; St/Screen/Chart.lean (Stationary); St/Screen/Cube.lean; St/Capacity/Dual.lean (screen)"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "target:3.6",
+      "roadmap:ArithmeticTensorProductFormula §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §4.6",
+      "roadmap:ArithmeticTensorProductFormulaPartII §9.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §9.2",
+      "roadmap:ArithmeticTensorPricesPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one apex",
+       "kind": "degenerate",
+       "statement": "ι = ∅, |I| = 1: z is at distance 0 from the apex, d(g(0),z) = a ≤ ρA"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.IsRich.hasCapacity",
+     "statement": "(i) P rich with Euclidean charts through o, I finite nonempty, 0 < d(z, w_i) ≤ A, D + A < d(t,z): some modular price on P with pair distance the metric has Hit(·, w, t, D, N) for every N.",
+     "hypotheses": [
+      "P a rich metric space with Euclidean charts through o",
+      "I finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Growth/Fire.lean (Rich.fire)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.4",
+      "target:3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "positive heights",
+       "kind": "degenerate",
+       "statement": "w_i = z has no pillar of positive height; excluded by 0 < d(z, w_i)"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.IsReady.exists_modularPrice",
+     "statement": "Cut (left, right, root), wall, together pairs, readiness of (d; a, b, v). If (d; a,b,v) is ready for C, some modular price on S has pair distance d on together pairs and distance 2 between a and b.",
+     "hypotheses": [
+      "C a cut of S",
+      "d a pseudometric on S"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Twist/Cut.lean (Cut, Cut.wall, Fork); St/Clone/Money.lean (Together, Good, mint, penalty); St/Clone/Pay.lean; St/Clone/Compact.lean (Ready, Ready.clone); St/Twist/{Transfer, Match, Shift, Route, Wire, Stage, Batch}.lean; RC/ModGeo/Detector.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.6",
+      "target:2.1",
+      "target:2.3",
+      "target:2.6",
+      "target:3.5",
+      "roadmap:ArithmeticTensorPrices §9.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "root together with all",
+       "kind": "characterisation",
+       "statement": "the root is together with every point"
+      },
+      {
+       "name": "cross pair",
+       "kind": "non-example",
+       "statement": "x ∈ left, y ∈ right are not together"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.ModularPrice.rigid",
+     "statement": "(a) For a modular price with distance d_p, f : E → S and continuous k : E → ℝ with f distance-preserving on {k ≥ 0}, on {k ≤ 0} and at one pair a, b with k(a) > 0 > k(b): d_p(f x, f y) = ‖x − y‖ whenever k(x) ≥ 0 ≥ k(y).",
+     "hypotheses": [
+      "(W,P) a modular price on S",
+      "E a real inner product space",
+      "k continuous"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Growth/Rigid.lean (transfer, rigid)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "gap:cat-rigidity-half-spaces"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cross pair needed",
+       "kind": "non-example",
+       "statement": "the fold τ ↦ ray_1(|τ|) of ℝ into the tripod"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.IsRich.prod_tripod",
+     "statement": "(iii) If a metric space P is rich and has Euclidean charts through o, then P × T is rich.",
+     "hypotheses": [
+      "P a metric space, rich, with Euclidean charts through o"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Growth/Step.lean (down, cut, fold, unfold_dist, ready, fill, grow, Rich.step)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.1",
+      "target:3.4",
+      "target:3.8",
+      "target:3.9",
+      "target:3.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "the tripod is rich",
+       "kind": "computation",
+       "statement": "P a point gives the tripod rich"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.exists_rich_of_axes",
+     "statement": "(iv) For every set I and finite A ⊆ I there are a rich metric space P with Euclidean charts through o and e : groves on I → P with d(e x, e y)² = Σ_(i∈A) d(x_i, y_i)².",
+     "hypotheses": [
+      "I a set",
+      "A ⊆ I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Main.lean (growAxes)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.4",
+      "target:3.11"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "modular prices on products of lines and tripods",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.isRich_euclidean_prod_tripods",
+     "statement": "For finite A and m ≥ 0, ℝ^m × T^A is rich, and so is every metric space Q with a distance-preserving map into it; every finite subset of such Q carries a price for the trivial absolute value of ℚ that respects ⪯ with W({x,y}) = d(x,y).",
+     "hypotheses": [
+      "A finite, m ≥ 0",
+      "Q a metric space with a distance-preserving map into ℝ^m × T^A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Main.lean (growAxes); St/Growth/Fire.lean (Rich, Rich.ahead, Rich.sub)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:3.4",
+      "target:3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "four-ray star",
+       "kind": "non-example",
+       "statement": "the star on {0,1,2,3} has no distance-preserving map into ℝ^m × T^A or a finite-support product of lines and tripods"
+      },
+      {
+       "name": "empty product",
+       "kind": "degenerate",
+       "statement": "m = 0, A = ∅: a point, the zero-width price"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.starScene_hasModularPrices",
+     "statement": "(a) The star scene over ℕ has modular prices: every finite set s of sites carries W and a price P on s at W (trivial absolute value of ℚ) respecting ⪯ with W({x,y}) = r whenever Step(x,y,r), i.e. W({x,y}) = D(x,y). (a′) For every set I and finite s ⊆ ℝ × groves on I the same with W({x,y}) = D(x,y); for nonempty I the star scene over I has modular prices. (a) is (a′) at I = ℕ.",
+     "hypotheses": [
+      "I a set (nonempty for the scene form)",
+      "s finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Main.lean (prices, star_done); St/Spec.lean (Goal); RC/Scene/Prices.lean (ModularPrices)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "target:2.5",
+      "target:3.3",
+      "target:3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "three tips",
+       "kind": "computation",
+       "statement": "table 2 on three pairs of tips on one axis, no common apartment (OAI26RHE Example 3.42)"
+      },
+      {
+       "name": "core line",
+       "kind": "compatibility",
+       "statement": "on sites (x₁, 0) the table is |x₁ − y₁|"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "TauCeti.ArithmeticTensorProductFormulaPartX.starScene_tripodsDatum",
+     "statement": "Tripods datum on J for a scene: points ray(i,r), lines through ray(i,r), ray(i,s) and frames through pairs on two axes. (b) The star scene over ℕ has the datum on J = {0,…,6} with ray(i,r) = tip_i(r). (b′) For nonempty I and every injection e : J → I the star scene over I has the datum ray(i,r) = tip_(e i)(r); (b) is (b′) at I = ℕ, J = {0,…,6}, e the inclusion.",
+     "hypotheses": [
+      "Y a scene, J a set",
+      "I nonempty, e : J → I injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "St/Spec.lean (tripodsOn, tripods); RC/Sharp/Tripods.lean (Tripods); RC/Spectrum/Action.lean (Frame)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.2",
+      "target:3.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "injection needed",
+       "kind": "non-example",
+       "statement": "e(i) = e(j): G(x) = G(y) = tip(0) forces tip(1) = tip(2)"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "example",
+     "name": "none",
+     "statement": "The manuscript states Definition 3.41 and Theorem 3.43 (stars, products of finite support, functional with laws); thirteen differences from 4.2; Definition 3.44 has no counterpart on this route.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Section 3.3 (p. 156); Definitions 3.41, 3.44-3.48; Example 3.42; Theorem 3.43 (pp. 156-166; proof from p. 172)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "the Gaussian width"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartII",
+   "sections": [
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§3.5",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§4.6",
+    "§9.1",
+    "§9.2"
+   ],
+   "what": "layouts, pure kernels, prices at a width function, crude prices, folding, dual-test prices as prices, the geometry of a price, widths on a Euclidean flat"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIII",
+   "sections": [
+    "§2.1",
+    "§8.1"
+   ],
+   "what": "flats over ℚ and their pull-backs; the common eigenvector lemma"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIX",
+   "sections": [
+    "§2.2"
+   ],
+   "what": "flats over ℚ on every ℝ^k (clause (c))"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§3.1",
+    "§4.1",
+    "§4.2",
+    "§9.2",
+    "§9.3"
+   ],
+   "what": "closeness and dyadic heights, ⪯₂, modular prices and flattening ranks, moving legs, price systems of local prices"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§1.1",
+    "§5.1",
+    "§5.2",
+    "§8.4"
+   ],
+   "what": "joint convexity, transitivity of ⪯₂, modular functionals, dual-test prices and the plane"
+  },
+  {
+   "roadmap": "SpectralPointsOfPlacedTensors",
+   "sections": [
+    "§7.1",
+    "§7.2",
+    "§7.3"
+   ],
+   "what": "intersecting submodularity of shared-bit prices"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "pull-backs of dual-test prices"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "scenes, apartments, frames, site maps"
+  },
+  {
+   "roadmap": "ContinuumRandomTrees",
+   "sections": [
+    "§1.1",
+    "§1.3"
+   ],
+   "what": "real trees and the four-point condition (for the added CATZeroSpaces §6.4)"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1",
+    "§6.1",
+    "Layer 5",
+    "Layer 6"
+   ],
+   "what": "the CN inequality, binary ℓ² products; added sections 5.3, 6.4, 6.5"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "what": "scenes with modular prices (2.5) and modular tables (2.1), sites, steps and mixes (2.4)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "what": "the tripods datum on seven axes (4.3)"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "what": "the hypothesis 'the scene has modular prices' (2.5), discharged for the star scene by 4.2"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "what": "2.4, 2.5, the star scene (3.3), 4.2 and 4.3"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlacesPartV",
+   "what": "4.2"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "cat-rigidity-half-spaces",
+   "title": "Rigidity across two half-spaces in spaces with the CN inequality at every fraction",
+   "neededBy": [
+    "3.10"
+   ],
+   "needs": "A pseudometric space with the CN inequality at every fraction, a map of a real inner product space preserving distances on both closed half-spaces of a continuous function and at one cross pair with strict signs, preserves all cross distances.",
+   "supplier": "CATZeroSpaces",
+   "section": "Layer 5: flatness (new section 5.3, after 5.2)",
+   "detail": "### 5.3 Rigidity across two half-spaces\n\nProve: let (X, d) be a pseudometric space with the CN inequality at every fraction, that is d(m, z)² ≤ (1 − t)·d(a, z)² + t·d(b, z)² − t(1 − t)·d(a, b)² for every z whenever d(a, m) = t·d(a, b) and d(m, b) = (1 − t)·d(a, b) with t ∈ [0, 1]. Every CAT(0) pseudometric space has it: a point m at fraction t between a and b has distance 0 from the point γ(t) of a geodesic segment γ from a to b, by `TauCeti.IsGeodesicSegment.dist_sq_le` at z = m, whose right side is 0, so its distances are those of γ(t). Let E be a real inner product space, k : E → ℝ continuous and f : E → X with d(f(x), f(y)) = ‖x − y‖ whenever k(x), k(y) ≥ 0, whenever k(x), k(y) ≤ 0, and at one pair a, b with k(a) > 0 > k(b). Then d(f(x), f(y)) = ‖x − y‖ whenever k(x) ≥ 0 ≥ k(y). (Proved here.)\n\nRoute. ≤: k vanishes at some point w of the segment [x, y] (Mathlib `intermediate_value_Icc` along `AffineMap.lineMap`), and d(f(x), f(y)) ≤ ‖x − w‖ + ‖w − y‖ = ‖x − y‖. ≥ at (x, b) with k(x) ≥ 0: for s > 1 close to 1, y = x + s(a − x) is close to a, so k(y) > 0, and a = (1 − t)x + t·y with t = 1/s, so f(a) is at fraction t between f(x) and f(y). The inequality at z = f(b), with d(f(a), f(b)) = ‖a − b‖, d(f(y), f(b)) ≤ ‖y − b‖ (the first part) and the identity ‖a − b‖² = (1 − t)‖x − b‖² + t‖y − b‖² − t(1 − t)‖x − y‖², gives (1 − t)·d(f(x), f(b))² ≥ (1 − t)·‖x − b‖². Then the same argument with the half-spaces exchanged, b interior to {k ≤ 0} and the pair (b, x), gives the conclusion for every y with k(y) ≤ 0.\n\n**Checks.**\n\n- *The CN hypothesis is needed.* In ℓ¹ on ℝ², f(τ) = (τ, 0) for τ ≥ 0, (0, −τ) for −1 ≤ τ ≤ 0 and (−1 − τ, 1) for τ ≤ −1, with k(τ) = τ, preserves distances on each half-line and at the pair (1, −1), but d(f(2), f(−3)) = d((2, 0), (2, 1)) = 1 against |2 − (−3)| = 5.\n- *The cross pair is needed.* The fold τ ↦ the point at distance |τ| on one leg of a tripod preserves distances on both half-lines and sends 1 and −1 to one point.\n\n*Needs:* §1.1; Tau Ceti `TauCeti.IsGeodesicSegment.dist_sq_le`; Mathlib `intermediate_value_Icc`, `AffineMap.lineMap`."
+  },
+  {
+   "slug": "cat-wedge-of-rays",
+   "title": "Wedges of rays",
+   "neededBy": [
+    "3.1"
+   ],
+   "needs": "The wedge of half-lines indexed by a nonempty set, with the tree distance, is a complete real tree and CAT(0), and with at least two rays any two points lie on an isometric line through the vertex.",
+   "supplier": "CATZeroSpaces",
+   "section": "Layer 6: examples (new section 6.4, after 6.3)",
+   "detail": "### 6.4 Wedges of rays\n\nProve: for a nonempty set ρ, the wedge X_ρ of copies of [0, ∞) indexed by ρ, glued at 0, with the distance |r − r′| between points on one ray and r + r′ between points on different rays, is a complete real tree (ContinuumRandomTrees §1.1) and a CAT(0) metric space. If ρ has at least two elements, any two points of X_ρ lie on the image of an isometry c : ℝ → X_ρ with c(0) the vertex. (Proved here.)\n\nRoute. Geodesic segments run along a ray or through the vertex. With m(x, y) the Gromov product at the vertex (Mathlib `Metric.gromovProduct`), min(r, r′) for points on one ray and 0 across, d(x, y) = r + r′ − 2m(x, y), and for four points the two smallest of the three sums m(x, y) + m(z, w) over the pairings are equal, by cases on the rays that carry the points: this is the four-point condition, so X_ρ is a real tree by ContinuumRandomTrees §1.3. A Cauchy sequence either has radii tending to 0, and converges to the vertex, or is eventually on one ray, which is complete. The CN inequality at a metric midpoint m of x, y against z follows from the four-point condition at x, y, z, m, as in the Examples of Layer 1: d(z, m) ≤ max(d(z, x), d(z, y)) − d(x, y)/2, and squaring gives the inequality by the triangle inequality. For two points take their rays, completed by another ray when they agree or a point is the vertex, and their union, parametrised by signed radius.\n\n**Checks.**\n\n- *One ray.* For ρ a single element, X_ρ is [0, ∞), which contains no isometric image of ℝ.\n- *Four rays.* The four points at radius 1 on four rays have all three pairing sums equal to 4.\n- *A tripod.* With legs of length 1 to x, y, z, the vertex is at fraction 1/2 between x and y, and the CN inequality reads 1 ≤ (1/2)·4 + (1/2)·4 − (1/4)·4 = 3.\n\n*Needs:* §1.1; ContinuumRandomTrees §§1.1 and 1.3; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.IsGeodesicSpace`; Mathlib `Metric.gromovProduct`, `Isometry`."
+  },
+  {
+   "slug": "cat-finite-support-products",
+   "title": "Finite-support ℓ² products",
+   "neededBy": [
+    "3.2",
+    "3.4"
+   ],
+   "needs": "Families of points of pointed pseudometric spaces equal to the base point off a finite set, with the ℓ² sum of squared distances, form a pseudometric space, CAT(0) when every factor is, with Euclidean charts through the base point when every factor has them.",
+   "supplier": "CATZeroSpaces",
+   "section": "Layer 6: examples (new section 6.5, after 6.4)",
+   "detail": "### 6.5 Finite-support ℓ² products\n\nProve: let (X_i, o_i), i ∈ I, be pointed pseudometric spaces, and X the set of families (x_i) with x_i = o_i for all but finitely many i, with d(x, y)² = Σ_i d_i(x_i, y_i)². Then X is a pseudometric space, a metric space when every X_i is one, and CAT(0) when every X_i is. If in each X_i any two points lie on the image of a distance-preserving map of a real inner product space sending 0 to o_i, the same holds in X with base point (o_i)_i. (Proved here.)\n\nRoute. For finite J ⊆ I the families equal to o_i off J form a subset isometric to the ℓ² product of the X_i, i ∈ J (Mathlib `PiLp`, `PiLp.dist_eq_sum`), CAT(0) by §6.1 and induction on |J|. Finitely many families lie in one such subset. A geodesic segment of the subset is one of X, and the CN inequality at a metric midpoint m of x, y against z is that of the subset for a J carrying x, y, m and z. For the charts, let J be the finite set off which x and y are at the base points, take maps g_i : F_i → X_i through x_i and y_i for i ∈ J, and send v in the ℓ² sum of the F_i, i ∈ J, to the family equal to g_i(v_i) on J and to o_i off J.\n\n**Checks.**\n\n- *Not complete.* For X_i = ℝ, o_i = 0 and I = ℕ, X is the space of finitely supported sequences with the ℓ² distance: CAT(0) and not complete.\n- *ℓ² and not ℓ¹.* The sum of the distances instead of the root of the sum of squares is not CAT(0) (§6.1, Checks).\n- *One factor.* For I = {1}, X is X_1.\n\n*Needs:* §6.1; Tau Ceti `TauCeti.IsCATZeroSpace`; Mathlib `PiLp`, `PiLp.dist_eq_sum`."
+  }
+ ]
+}
