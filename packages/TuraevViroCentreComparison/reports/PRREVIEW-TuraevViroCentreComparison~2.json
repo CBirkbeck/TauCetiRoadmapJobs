@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TuraevViroCentreComparison~2",
+  "head": "930351e06a4518cbe5e47b182e320d9f1a78132d",
+  "pr": 6718,
+  "folder": "TuraevViroCentreComparison",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings R01-R03 repaired. Sample: all seven sections checked against Turaev-Virelizier arXiv:1006.3501v5 (19 locators), Turaev 1993 on Numdam (3) and EGNO 8.27.9 (1); Turaev's 2010 book not readable. 20 cross-roadmap citations resolved at main and at the open heads of the three suppliers. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no warning, all automatic checks passed. Adversarial table of 15 rows with computed values.",
+  "text": "57fd5a42cec4eb1d",
+  "supplier_gaps": "add"
+ }
+}
