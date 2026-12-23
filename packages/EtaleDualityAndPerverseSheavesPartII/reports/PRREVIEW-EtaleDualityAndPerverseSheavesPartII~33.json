@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheavesPartII~33",
+  "head": "0feae4660731d0bcdafff01f7f42e1f02773ed77",
+  "pr": 8202,
+  "folder": "EtaleDualityAndPerverseSheavesPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "incremental re-review of 8 changed lines since 70efd4c: the changed bullet and route sentence of README 0.1 recomputed (l = 1, 2, 3, infinity; the Q(i) and blow-up Checks; products of degrees), Tau Ceti AlgebraicGeometry.Scheme.Hom.residueDegree_comp and Mathlib Scheme.Hom.residueDegree opened at the pins, the Needs citations of 0.1 resolved on main; previous C01 and C02 repaired, C03, C04, N01, N02 carried; title and description read against the head; dependency check 0 problems, section check 0 findings, signs 0 problems, Suggested.lean elaborates with nine sorry warnings only; the fingerprint record's entry for 0.1 is stale after the last commit (to_fp ab6979bd4db7, head f4b03d4ba649), a small correction; none of the seeded sample lies in changed text",
+  "text": "81dfd89511cee456",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "0feae4660731d0bcdafff01f7f42e1f02773ed77",
+   "head": "f4d0c3612d49af2564569b55783f561063d8f5bb",
+   "findings": 3,
+   "lines": 2,
+   "folders": [
+    "EtaleDualityAndPerverseSheavesPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "d60220382cce8bc8",
+   "to": "81dfd89511cee456"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the record file lies outside the roadmap folder, and this round may not edit it.",
+    "where": "the §0.1 entry's `to_fp` in `goals/fingerprint-changes/EtaleDualityAndPerverseSheavesPartII-b6e9238e.toml`",
+    "raised": "PRREVIEW-EtaleDualityAndPerverseSheavesPartII~33"
+   }
+  ]
+ }
+}
