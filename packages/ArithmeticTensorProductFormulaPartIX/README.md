@@ -395,7 +395,7 @@ Locators: OAI26lib T/Reduction.lean (near, val_near, score_near, nearLower, the 
 
 **Checks.**
 
-- *The norm hypothesis in (i) is needed.* On ℚ with the 3-adic norm (O = ℤ_(3), κ = 𝔽₃), let C be a nonarchimedean tariff of scale λ > 0 whose absolute value is |·|₂. For T = 2 at one point and the score 0, ‖T‖₃ = 1 and T̄ = 2 ≠ 0 in κ, so clause (1) of 4.2(a) would ask P↓(2̄) = 0, the value of a nonzero scalar for an exact price at the cold tariff, to be at most P(2) = λ·ln|2|₂ = −λ·ln 2 < 0, for every price P at C: no lower reduction of C exists. The construction fails visibly as well: |3|₂ = 1 although 3̄ = 0, so the near-end rate of the scalar 3 is 0, not −∞, and the limit would give 0 ∈ κ a finite value.
+- *The norm hypothesis in (i) is needed.* On ℚ with the 3-adic norm (O = ℤ_(3), κ = 𝔽₃), let C be a nonarchimedean tariff of scale λ > 0 whose absolute value is |·|₂. For T = 2 at one point and the score 0, ‖T‖₃ = 1 and T̄ = 2 ≠ 0 in κ, so clause (1) of 4.2(a) would ask P↓(2̄) = 0, the value of a nonzero scalar for an exact price at the cold tariff, to be at most P(2) = λ·ln|2|₂ = −λ·ln 2 < 0. So clause (1) fails at every price P on Site at C, and C has a lower reduction only if it has no price on Site. The construction fails visibly as well: |3|₂ = 1 although 3̄ = 0, so the near-end rate of the scalar 3 is 0, not −∞, and the limit would give 0 ∈ κ a finite value.
 - *(1′) on a scalar.* At one point with T = c and |c| ≤ 1, P(c) = λ·ln|c| ≤ 0 = P↑(c) (4.3, Checks); for |c| > 1 the inequality fails, which is why (1′) asks |T_x| ≤ 1.
 
 ### Examples
