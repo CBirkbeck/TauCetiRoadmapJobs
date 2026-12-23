@@ -255861,10 +255861,26 @@
    "reported": "2026-12-23",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43469#issuecomment-7978468247"
+  },
+  {
+   "kind": "gap",
+   "source": "OAI26lib",
+   "locator": "JetCompression/Spec.lean, definition HitsCarrier",
+   "says": "the source fixes the index size at r·p^(2e) for every field of characteristic p",
+   "should": "use the Frobenius rank p^(2e)·[k : k^p]^e, otherwise the condition is empty over imperfect fields",
+   "affects": "nothing",
+   "note": "(its class takes k algebraically closed)",
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartIV",
+   "job": "RT-TwistedBundlesAndHermitianPencilsPartIV~1b",
+   "board_pr": 43507,
+   "head": "c86b6bd",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43507#issuecomment-7983288102"
   }
  ],
- "scanned_to": "2026-12-23T05:59:36Z",
- "updated": "2026-12-23T06:03:08Z",
+ "scanned_to": "2026-12-23T07:07:23Z",
+ "updated": "2026-12-23T07:18:28Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
