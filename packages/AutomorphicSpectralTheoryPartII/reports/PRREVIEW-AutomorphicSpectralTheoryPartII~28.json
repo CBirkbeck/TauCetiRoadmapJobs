@@ -1,0 +1,40 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheoryPartII~28",
+  "head": "719f6eb6663b69ba9735954cc059d465a80fae5a",
+  "pr": 8208,
+  "folder": "AutomorphicSpectralTheoryPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 60b98fd, and of the title and description. Checked: the changed Check of §0.10 recomputed (counterexample holds; code spans only); BPLZZ §2.4 p.13 and Lemma 2.20 read for the changed section (the one seeded-sample target in the change); previous remarks accounted for (C01 and N01 repaired, four in untouched text carried); description read against the head (one sentence on the fingerprint record is stale: the record's to_fp no longer matches §0.10, C01); dependency check 0 problems, section check 0 findings, no new supplier gap (7 inherited), all automatic checks passed, Suggested.lean elaborates with no error or warning and declares nothing.",
+  "text": "40da2694a8cb7b35",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "719f6eb6663b69ba9735954cc059d465a80fae5a",
+   "head": "651708a63a5e9340be1c649373c12197f02ac256",
+   "findings": 3,
+   "lines": 22,
+   "folders": [
+    "AutomorphicSpectralTheoryPartII"
+   ],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "89789ed172fd6ddb",
+   "to": "40da2694a8cb7b35"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the record is right about its kind but stale.",
+    "where": "goals/fingerprint-changes/AutomorphicSpectralTheoryPartII-6cfbedbf.toml, redone at the new head",
+    "raised": "PRREVIEW-AutomorphicSpectralTheoryPartII~28"
+   }
+  ]
+ }
+}
