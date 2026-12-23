@@ -108,7 +108,7 @@ Locators: OAI26lib Gate/Stage.lean (Stage, Tot.eq_of, Tot.neg, Tot.sub, Tot.smul
 
 **Checks.**
 - *The value at 0.* under(n, 0) = A, so the product law of (c) holds trivially when c + d = 0; it is stated for c, d ≠ 0 because for such c, under(n, c) is the set of elements below (n, c), and 1.1(b) applies.
-- *Scalar is a condition.* In the point stage over ℚ (Examples), ℤ ⊂ ℚ contains 0 and is closed under sums, negatives, admissible sums, slices and horizontal cuts (which act as the identity or 0), so it is a port; it is not scalar, and it is not an ideal, as (b) requires of an ideal.
+- *Scalar is a condition.* In the point stage over ℚ (Examples), ℤ ⊂ ℚ contains 0 and is closed under sums, negatives, admissible sums, slices and horizontal cuts (which act as the identity or 0), so it is a port; it is not scalar (1/2·1 ∉ ℤ), hence not an ideal, since by (b) every ideal port is scalar.
 
 ### 1.3 Rates, slabs and markers
 
@@ -183,7 +183,7 @@ Locators: OAI26lib Gate/Boxes.lean (Line.turn, Line.other, Line.away, Line.meet,
 
 Let R be a stage over K. A map f : A → A is *linear for R* if it is additive, K-homogeneous and keeps admissible sums: Tot(g, x) gives Tot(f ∘ g, f(x)). A port is *Hardy* if it is safe for every line on the spindle axis ι. A *blade* is a map linear for R that maps every Hardy port into itself. A *form* is a map f : A × A → A, linear for R in each variable, such that f(x, y) ∈ V whenever x ∈ P, y ∈ Q, P, Q and V are Hardy ports and P·Q ⊆ V. *Join(i, j, a, b, r)* means that slices i and j are at rates a and b, with a ≥ 0, b ≥ 0 and a + b = r. For F : I × I → A, *Double(r, F, x)* means that some g : I → A has Tot(g, x) and Tot(F(i, ·), g_i) for every i, and F(i, j) = 0 for every pair (i, j) for which Join(i, j, a, b, r) holds for no a, b.
 
-**(a) Linear maps and blades.** The identity, composites, the zero map, sums and differences of maps linear for R, x ↦ xy, x ↦ yx, high(l, t) and s_i are linear for R. Every All port is Hardy, and Mark(l, a) is Hardy when the axis of l is not ι. The identity, differences and composites of blades, s_i, above(c) and below(c) for c ≠ 0, slab(a, b) for a, b ≠ 0, and high(l, t) and box(l, a, b) for l on the axis ι are blades.
+**(a) Linear maps and blades.** The identity, composites, the zero map, sums and differences of maps linear for R, x ↦ xy, x ↦ yx, high(l, t), s_i and e_(G,U) for every frame G and U ⊆ M_G, hence below(c), above(c) and slab(a, b) for all reals, are linear for R. Every All port is Hardy, and Mark(l, a) is Hardy when the axis of l is not ι. The identity, differences and composites of blades, s_i, above(c) and below(c) for c ≠ 0, slab(a, b) for a, b ≠ 0, and high(l, t) and box(l, a, b) for l on the axis ι are blades.
 
 **(b) Forms.** The zero map, multiplication (x, y) ↦ xy, the flip (x, y) ↦ f(y, x) of a form f, sums, differences and finite sums of forms, f(g(x), h(y)) for a form f and blades g, h, and g(f(x, y)) for a form f and a blade g are forms. For a form f:
 - Tot((f(s_i x, y))_i, f(x, y)) and Tot((f(x, s_j y))_j, f(x, y));
@@ -199,7 +199,7 @@ Let R be a stage over K. A map f : A → A is *linear for R* if it is additive, 
 **(f) Seven axes.** For J = {0, …, 6} and ι = 6, the spindle of OAI26lib, (a)–(e) hold as stated; this is the case the gate calculus of the family uses.
 
 Route.
-- (a) The laws of the stage: high cuts and slices keep admissible sums, and products keep them by 1.2(a). Ports are closed under s_i, above, below, slab (1.3(a)), high(l, t) when safe for l, and box(l, a, b) (1.4(c)). Mark(l, a) is safe for every line of another axis (1.3(e)).
+- (a) The laws of the stage: high cuts and slices keep admissible sums, and products and the e_(G,U) keep them by 1.2(a); the e_(G,U) are K-linear (Conventions), below(c) and above(c) are e_(G,U) in the frame of h, and slab(a, b) is their composite. Ports are closed under s_i, above, below, slab (1.3(a)), high(l, t) when safe for l, and box(l, a, b) (1.4(c)). Mark(l, a) is safe for every line of another axis (1.3(e)).
 - (b) The closure laws follow from (a). The expansions are linearity in one variable applied to Tot((s_i x)_i, x). Ge(a), Ge(b) and Ge(a + b) are All, hence Hardy, with Ge(a)·Ge(b) ⊆ Ge(a + b) (1.3(a)); likewise Le and, off the axis ι, Mark (1.3(e)).
 - (c) Location: apply 1.3(c) to slice i with the bounds 0 and r. If s_i x′ ∈ Le(c) for all x′, the nonzero s_i x lies in Ge(0) ∩ Le(c) (slices of positive elements are positive), so 0 ≤ c. If s_i x′ ∈ Ge(c) for all x′, then z ∈ Ge(c) by hypothesis, while z ∈ Le(r) and z ≠ 0, so c ≤ r. Hence slice i is at a rate a with 0 ≤ a ≤ r. Joins: put z = f(s_i x, s_j y). Then s_i x ≠ 0, since f(0, ·) = 0, and s_i x ∈ Ge(c) gives z ∈ Ge(c) by (b), as s_j y ∈ Ge(0); so slice i is at a rate a ≥ 0, and likewise slice j at a rate b ≥ 0; z has rate a + b by (b), and a + b = r by 1.3(b).
 - (d) The two expansions of (b), with (c) for the vanishing off joined pairs. Equality by uniqueness of admissible sums, twice, the terms off joined pairs being 0 on both sides. Membership by closure of P under admissible sums. Differences and sums by 1.2(a).
@@ -362,7 +362,7 @@ Route.
 - (a) abs(z − z′) ≤ 2e^a ≤ e^(a+1), since 2 ≤ e (Mathlib `Real.exp_one_gt_two`); abs(zz′) ≤ e^(a+b); abs(Σ z_i) ≤ #s·e^a ≤ e^b (Mathlib `Finset.abs_sum_le_sum_abs`), with 2 ≤ e^1 for two terms; the values lie in the image of the finitely many integers in [−e^a, e^a].
 - (b) The split move of liveness at t gives u + v = x, both of size 32g, with Slope_w(l, t + e^(−32g), u) and Slope_w(−l, −t + e^(−32g), v) at every watch. e is additive, and the separation of slopes (1.4(d)), with −(−t + e^(−32g)) < t < t + e^(−32g), gives Take_w(l, t, x, u): take y = u.
 - (c) The split at 0: f_false = u and f_true = v. Take_w(l, 0, x, u) as in (b). For u = true, x = v + u with Slope_w(−l, e^(−32g), v) and Slope_w(−(−l), e^(−32g), u), so the separation at 0 on the line −l gives Take_w(−l, 0, x, v). The slopes are those of the split.
-- (d) The b − a cuts of (b) at the levels t_k, a ≤ k < b, each at budget 2g (x has size g ≤ 2g, and 2g ≥ 1), run together at budget g since b − a ≤ e^(2g − g) (PressureLawsAndTaggedPacketsPartV §2.4(c)), and give y_k of size 64g with Take_w(l, t_k, x, y_k). Put z_k = x for k ≤ a, z_k = 0 for k ≥ b and z_k = y_k otherwise, and f_k = z_k − z_(k+1). The sum telescopes to z_a − z_b = x (induction on b); f_k = 0 outside [a, b); f_k has size 64g + 1 ≤ 65g, as g ≥ 1. At a watch with the two slopes, Take_w(l, t_k, x, z_k) for every k: for k ≤ a by 1.4(d), since t_k ≤ t_a < s, with output x; for k ≥ b by 1.4(d), since −r < t_b ≤ t_k, with output 0; otherwise from the cut. The difference of two takes is the box (1.4(d)).
+- (d) The b − a − 1 cuts of (b) at the levels t_k, a < k < b (none when b = a + 1), each at budget 2g (x has size g ≤ 2g, and 2g ≥ 1), run together at budget g since b − a − 1 ≤ e^(2g − g) (PressureLawsAndTaggedPacketsPartV §2.4(c)), and give y_k of size 64g with Take_w(l, t_k, x, y_k). Put z_k = x for k ≤ a, z_k = 0 for k ≥ b and z_k = y_k otherwise, and f_k = z_k − z_(k+1). The sum telescopes to z_a − z_b = x (induction on b); f_k = 0 outside [a, b); f_k has size 64g + 1 ≤ 65g, as g ≥ 1. At a watch with the two slopes, Take_w(l, t_k, x, z_k) for every k: for k ≤ a by 1.4(d), since t_k ≤ t_a < s, with output x; for k ≥ b by 1.4(d), since −r < t_b ≤ t_k, with output 0; otherwise from the cut. The difference of two takes is the box (1.4(d)).
 
 *Needs:* 1.4; PressureLawsAndTaggedPacketsPartV 2.4; Mathlib `Real.exp_one_gt_two`, `Finset.abs_sum_le_sum_abs`.
 
@@ -372,7 +372,7 @@ Locators: OAI26lib Gate/Game.lean (Integer, Integer.mono, Integer.zero, Integer.
 
 **Checks.**
 - *The + 1 of a difference.* Signals with values in {−1, 0, 1} have size 0; their difference can take the value 2, which has size 1, since 2 ≤ e. When K has characteristic 0 or at least 5, 2 does not have size 0: every integer with image 2 has absolute value at least 2 > e^0 = 1. In characteristic 3 the value 2 is the image of −1, and in characteristic 2 of 0, so there it has size 0; the + 1 of (a) is an upper bound.
-- *Bins telescope.* For a = 0, b = 2: f_0 = z_0 − z_1 = x − y_1 and f_1 = z_1 − z_2 = y_1 − 0, so f_0 + f_1 = x; f_0 is the box of x between t_0 and t_1, and f_1 the high cut of x at t_1.
+- *Bins telescope.* For a = 0, b = 2: f_0 = z_0 − z_1 = x − y_1 and f_1 = z_1 − z_2 = y_1 − 0, so f_0 + f_1 = x. At every watch, Take_w(l, t_1, x, f_1): f_1 matches the high cut of x at t_1. At a watch with the two slopes of (d), f_0 matches the box of x between t_0 and t_1, and f_1 the box between t_1 and t_2. Without the first slope the box fails: if a point slice s_p e(x) ≠ 0 lies in Mark(−l, −c·r_p) with c < t_0, then high(l, t_0) and high(l, t_1) both kill it (1.3(e), as c·r_p < t_0·r_p ≤ t_1·r_p), so the box of x between t_0 and t_1 is 0 at p, while s_p e(f_0) = s_p e(x) ≠ 0.
 
 ### 3.10 The selector on small integer signals
 
@@ -497,7 +497,7 @@ Locators: OAI26lib Gate/CutWord.lean (Cuts, Cuts.length, Cuts.pos, Cuts.Over, Cu
 ### Examples
 
 - *A small selector at q = 32* (3.10, Checks): the counts, binds and sizes at q = 32.
-- *A digit expansion in the wide mode* (3.11, Checks), and the fuel constant C = 10⁶ + D it gives at H = 10⁶ (3.12(a)).
+- *A digit expansion in the wide mode* (3.11, Checks); a mode z that digitizes at (10⁶, D) with D ≥ 1 has Fuel(z, 10⁶ + D) (3.12, Checks).
 
 ### Dependencies
 
