@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumEnvelopingAlgebras~12",
+  "head": "a3a30c26cdb54a396a4d034b8a43313f524a411b",
+  "pr": 8040,
+  "folder": "QuantumEnvelopingAlgebras",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 13 changed lines since afdb92c. Checked both §5.4 corrections by computing the braidings (the G2 kernel at order 4 has the braiding of A3 at zeta^-1; the C_n quotient for B_n at order 4 is braided exactly for n >= 3) against Lentner2014 Theorem 5.4 and its proof, Theorem 6.1 and Lemma 2.5, with the other braided markings recomputed. Seeded sample: no sampled target in the changed passage; 5.1, on which it rests, was checked against McGerty2006 and Lentner2014 Definition 2.3. Supplier citations KacMoody §0.1 and HopfologicalAlgebra §7.3 were resolved on main; no roadmap cites §5.4. The merge base was compared with the head: no layer, heading or declaration changed. Automatic checks all passed; the dependency check found 0 problems and the section check 0 findings; Suggested.lean (unchanged) elaborates with sorry warnings only. The fingerprint record (strengthened) is correct. The venues were verified (Crossref for Lentner 2016, Project Euclid for McGerty 2010). Two small corrections: the B_n numbering in the new parenthesis, and untouched extraction-line locators.",
+  "text": "f00bb4bba68ee307",
+  "supplier_gaps": "add"
+ }
+}
