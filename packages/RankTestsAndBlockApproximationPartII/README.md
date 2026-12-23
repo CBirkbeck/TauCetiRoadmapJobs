@@ -2,7 +2,7 @@
 
 **Summary.** The end goal is two theorems in positive characteristic that DivisorClassesOnSurfacesOverFiniteFields states given named inputs: over a finite field, the classes of line bundles span the Frobenius-fixed part of the ℓ-adic H²(1) of every smooth projective scheme of dimension at most 2, for ℓ prime to the characteristic; and over a global function field, every abelian variety has a finite Tate–Shafarevich group and satisfies the Birch–Swinnerton-Dyer formula for the rank and the leading coefficient. The extraction theorem proved here reaches them through the compression of jets of TwistedBundlesAndHermitianPencilsPartIV, which TwistedBundlesAndHermitianPencilsPartV uses to derive the exclusion statement from which TwistedBundlesAndHermitianPencils deduces the first theorem. The theorem is the linear algebra of the recovery of frames from branch sections in the unrefereed, machine-written manuscript on which those inputs rest; nothing here asserts the inputs.
 
-Fix a field k and an integer d ≥ 2. A *corner* is a vector space J over k with two endomorphisms x and t; when they commute and x^m = 0 and t^B = 0, it is a module over A_(m,B) = k[x, t]/(x^m, t^B). A *code* is a space of sections with linear evaluations into 2d corners. A setup fixes naturals c, h, L, N and b with h ≥ 1, L ≥ d(h + 6), N ≥ 1 and b ≥ (2ch + 2)(1 + dhL)N, and puts P = b², m = hP and B = LP. A code is *good of rank r* when its corners are free of rank r over A_(m,B), its space of sections is not too large, and its sections interpolate any prescribed values modulo every allowed staircase of cutoffs. This roadmap proves that a good code determines, up to an error 1/N, a tuple of endomorphisms in the sense of RankTestsAndBlockApproximation, with one endomorphism for each letter of [d] × [h] × [L].
+Fix a field k and an integer d ≥ 2. A *corner* is a vector space J over k with two endomorphisms x and t; when they commute and x^m = 0 and t^B = 0, it is a module over A_(m,B) = k[x, t]/(x^m, t^B). A *code* is a space of sections with linear evaluations into 2d corners. A setup fixes naturals c, h, L, N and b with h ≥ 1, L ≥ d(h + 6), N ≥ 1 and b ≥ (2ch + 2)(1 + dhL)N, and puts P = b², m = hP and B = LP. A code is *good of rank r* when its corners are free of rank r over A_(m,B), its space of sections is not too large, and its sections interpolate any prescribed values modulo every allowed staircase of cutoffs. This roadmap proves that, over a field with at least 2d elements, a good code determines, up to an error 1/N, a tuple of endomorphisms in the sense of RankTestsAndBlockApproximation, with one endomorphism for each letter of [d] × [h] × [L].
 
 The headline theorems:
 
@@ -47,7 +47,8 @@ Layer 1 below proves two general facts of linear algebra that later layers use i
     - the general statement 1.2 (the library has its case of X and Y finite-dimensional of the same dimension);
     - the length test for freeness (DeformationAndDerivedPatchingAlgebra §7.11) and the monomial ideals of truncated polynomial rings (ZeroDimensionalIdeals §2.5) in general; the library has their cases for the ring A_(m,B);
     - the staircases and tails of 2.4 for every κ and every n;
-    - frames and extractors over finite fields with at least 2d elements.
+    - frames and extractors over finite fields with at least 2d elements;
+    - the isomorphism t^I ≅ t of 6.1 for I a point.
   - Transport along equal kernels (1.2), for X and Y finite-dimensional of the same dimension, is the library's statement Extraction/Near.lean, gauge, with the same hypotheses.
   - The library is machine-written and unrefereed. It proves each statement at its Locator in the library's form, apart from the forms listed above as having no counterpart there. Every route below is written out from Mathlib, Tau Ceti, RankTestsAndBlockApproximation, DeformationAndDerivedPatchingAlgebra §7.11, ZeroDimensionalIdeals §2.5 and earlier sections, and no statement rests on the library.
 - **Formal statements.**
@@ -80,7 +81,7 @@ Locator: OAI26lib, Extraction/Frame.lean, simultaneous. This is the case K infin
 **Checks.**
 
 - *The hypothesis on K cannot be dropped.* Over 𝔽₂, the three lines of 𝔽₂² have no common complement. A complement would be a line meeting each of the three lines only in 0, but every line of 𝔽₂² is one of them. Here #I = 3 > 2 = #K.
-- *The bound is not sharp.* Two lines of 𝔽₂² have the third line as a common complement, although #I = 2 = #K. In general #I ≤ #K suffices, because a vector space over K is not the union of #K or fewer proper subspaces. Indeed, take a cover by proper subspaces in which no member is redundant, take u in the first member and in no other, and v outside the first. The #K vectors v + cu (c ∈ K) avoid the first member, and each other member holds at most one of them, so the cover has at least #K + 1 members. The strict bound of 1.1 is that of the Mathlib avoidance lemma used in the route.
+- *The bound is not sharp.* Two lines of 𝔽₂² have the third line as a common complement, although #I = 2 = #K. In general #I ≤ #K suffices, since I is finite: a vector space over K is not the union of n proper subspaces when n is finite and n ≤ #K. Indeed, a finite cover by proper subspaces contains one in which no member is redundant. Take u in its first member and in no other member, and v outside the first. The #K vectors v + cu (c ∈ K) avoid the first member, and each other member holds at most one of them, so this cover has at least #K + 1 members, more than n. Finiteness cannot be dropped: for K infinite, the plane K² is the union of its lines through 0, and there are #K of them. The strict bound of 1.1 is that of the Mathlib avoidance lemma used in the route.
 - *Degenerate.* For n = 0, or I empty, U = 0 works.
 - *X need not be finite-dimensional.* Let K be infinite and X = K^(ℕ), the finitely supported sequences, with W_1 = {x : x_0 = 0} and W_2 = {x : x_1 = 0}, both of codimension 1. The line U = K·(e_0 + e_1) lies in neither, so it is a complement of each, as the statement for the quotient maps X → X/W_i gives. A form restricted to finite-dimensional X says nothing here.
 
@@ -195,7 +196,7 @@ Locator: OAI26lib, Extraction/Corner.lean (Full, Full.head, flipMon, Laws.zero_c
 **Checks.**
 
 - *mB > 0 cannot be dropped.* For m = 0 the zero corner has size (0, B, r) for every r, but for r ≥ 1 its J/𝔪J = 0 has dimension 0, not r.
-- The product of r copies of A_(m,B) has size (m, B, r), and the classes of the r unit vectors form a basis of J/𝔪J.
+- For mB > 0, the product of r copies of A_(m,B) has size (m, B, r), and the classes of the r unit vectors form a basis of J/𝔪J.
 - *The opposite monomial, not the monomial.* In A_(2,2) with f(1) = 1, the family z with z_11 = 1 and every other entry 0 has syn_f(z) = xt. The monomial xt of the position (1, 1) kills xt, yet z_11 ≠ 0. The opposite monomial of (1, 1) is 1, which does not kill xt.
 
 ### 2.4 Staircases and tails
@@ -383,7 +384,7 @@ Locator: OAI26lib, Codes.lean (Extractor).
 **Checks.**
 
 - *The empty product.* For I empty, (product) compares the zero tuple with E of the zero code. The zero code is good of rank 0, so E of it has dimension 0 by (dim), and two tuples of dimension 0 are 0-near.
-- *One copy.* For n = 1, Iter(A, 1, D) says that some morphism A → D is an isomorphism. Then (descent) passes approximability from E(D) to E(A) at a cost 1/N. (agree) gives the same through nearness, since an isomorphism is site-injective (3.4).
+- *One copy.* For n = 1, Iter(A, 1, D) says that some morphism A → D is an isomorphism. Then (descent) passes approximability from E(D) to E(A) at a cost 1/N. When D is known to be good of rank r as well, (agree) gives the same through nearness, since an isomorphism is site-injective (3.4).
 
 ### Examples
 
@@ -617,7 +618,7 @@ Route:
 
 Locator: OAI26lib, Extraction/Frame.lean (Frame.compare, Hom.Preserves, Hom.Preserves.op).
 
-*Needs:* RankTestsAndBlockApproximation §1.1; 5.2, 5.4.
+*Needs:* RankTestsAndBlockApproximation §1.1; 5.2, 5.3, 5.4.
 
 **Boundary cases.** These record what (a) and (b) say in trivial cases. Every candidate family of operators passes them, so they do not test the comparison.
 
@@ -640,7 +641,7 @@ Route:
 
 Locator: OAI26lib, Extraction/Near.lean (gauge, retract, Link, Agrees.link, Link.memory, Link.blank, Link.Error, Link.cost_bound, Link.test, Link.Bill, Link.bill_bound, Link.near, Frame.near_of_agrees, Frame.near).
 
-*Needs:* RankTestsAndBlockApproximation §1.2; 1.2, 2.4, 3.1, 3.4, 5.1, 5.2, 5.4, 5.5; Mathlib `LinearMap.exists_rightInverse_of_surjective`, `LinearMap.exists_leftInverse_of_injective`, `LinearMap.finrank_range_add_finrank_ker`.
+*Needs:* RankTestsAndBlockApproximation §1.2; 1.2, 2.4, 3.1, 3.4, 5.1, 5.2, 5.3, 5.4, 5.5; Mathlib `LinearMap.exists_rightInverse_of_surjective`, `LinearMap.exists_leftInverse_of_injective`, `LinearMap.finrank_range_add_finrank_ker`.
 
 **Checks.**
 
@@ -668,7 +669,7 @@ Locator: OAI26lib, Extraction/Extension.lean (ExactRows.strips, ExactRows.sq, Ex
 
 **Checks.**
 
-- *One summand.* For a single isomorphism A → D, (b) gives a frame of D whose tuple is isomorphic to that of F: frames transport along isomorphisms of codes.
+- *One summand.* For a single isomorphism A → D, (b) gives a frame of D whose tuple is isomorphic to the product over a point of the tuple of F, and so to the tuple of F, since a product over a point is isomorphic to its one factor: frames transport along isomorphisms of codes.
 - *Dimensions.* In (a) the memories have dimensions rP², (r + t)P² and tP², and these add as a short exact sequence requires.
 
 ### Examples
@@ -677,7 +678,7 @@ The strips of the smallest setup on both sides; the zero code and its zero frame
 
 ### Dependencies
 
-5.1 uses 3.1. 5.2 uses 2.1, 2.4, 3.1, 3.2, 3.3 and 5.1. 5.3 uses 1.1, 5.1 and 5.2. 5.4 uses 2.3, 2.5, 3.4, 5.2 and 5.3, and RankTestsAndBlockApproximation §1.1. 5.5 uses 5.2 and 5.4, and RankTestsAndBlockApproximation §1.1. 5.6 uses 1.2, 2.4, 3.1, 3.4, 5.1, 5.2, 5.4 and 5.5, and RankTestsAndBlockApproximation §1.2. 5.7 uses 2.4, 4.2, 4.3, 5.2, 5.3, 5.4 and 5.5, and RankTestsAndBlockApproximation §1.1.
+5.1 uses 3.1. 5.2 uses 2.1, 2.4, 3.1, 3.2, 3.3 and 5.1. 5.3 uses 1.1, 5.1 and 5.2. 5.4 uses 2.3, 2.5, 3.4, 5.2 and 5.3, and RankTestsAndBlockApproximation §1.1. 5.5 uses 5.2, 5.3 and 5.4, and RankTestsAndBlockApproximation §1.1. 5.6 uses 1.2, 2.4, 3.1, 3.4, 5.1, 5.2, 5.3, 5.4 and 5.5, and RankTestsAndBlockApproximation §1.2. 5.7 uses 2.4, 4.2, 4.3, 5.2, 5.3, 5.4 and 5.5, and RankTestsAndBlockApproximation §1.1.
 
 ## Layer 6: Extraction
 
@@ -687,18 +688,18 @@ Approximability descends along short exact sequences and iterated extensions onc
 
 Prove, for tuples t, u, v and x on an alphabet and finite sets I and J:
 
-- t × 0 ≅ t, t × u ≅ u × t, (t × u) × v ≅ t × (u × v), and t^(I ⊔ J) ≅ t^I × t^J;
+- t × 0 ≅ t, t × u ≅ u × t, (t × u) × v ≅ t × (u × v), t^(I ⊔ J) ≅ t^I × t^J, and t^I ≅ t when I is a point;
 - if t ≅ u, then t × v ≅ u × v (RankTestsAndBlockApproximation §1.1 for families of two: products of termwise isomorphic families are isomorphic);
 - if t → u → v is short exact through f and g, then t → u × x → v × x is short exact through w ↦ (f(w), 0) and (y, z) ↦ (g(y), z);
 - if t ≅ u and u is δ-near v, then t is δ-near v.
 
-The second item is cited from RankTestsAndBlockApproximation §1.1. The others belong with that section and are stated here because 6.2 uses them.
+The second item is cited from RankTestsAndBlockApproximation §1.1. The others belong with that section and are stated here because 6.2 and 6.3 use them.
 
-Route: the linear isomorphisms of Mathlib `LinearEquiv.prodUnique`, `LinearEquiv.prodComm`, `LinearEquiv.prodAssoc` and `LinearEquiv.sumArrowLequivProdArrow` intertwine the operators, which act coordinatewise. The short exact sequence is checked coordinatewise. The last item holds because isomorphic tuples are 0-near and nearness composes with the errors added (RankTestsAndBlockApproximation §1.2).
+Route: the linear isomorphisms of Mathlib `LinearEquiv.prodUnique`, `LinearEquiv.prodComm`, `LinearEquiv.prodAssoc`, `LinearEquiv.sumArrowLequivProdArrow` and `LinearEquiv.funUnique` (evaluation at the point) intertwine the operators, which act coordinatewise. The short exact sequence is checked coordinatewise. The last item holds because isomorphic tuples are 0-near and nearness composes with the errors added (RankTestsAndBlockApproximation §1.2).
 
-Locator: OAI26lib, Extraction/Proof.lean (Tuple.Iso.times, Tuple.Near.pre, Tuple.trivial, trivial_iso, prod_comm, assoc, copies_sum, SES.times).
+Locator: OAI26lib, Extraction/Proof.lean (Tuple.Iso.times, Tuple.Near.pre, Tuple.trivial, trivial_iso, prod_comm, assoc, copies_sum, SES.times). The isomorphism t^I ≅ t for I a point is not in the library.
 
-*Needs:* RankTestsAndBlockApproximation §§1.1 and 1.2; Mathlib `LinearEquiv.prodUnique`, `LinearEquiv.prodComm`, `LinearEquiv.prodAssoc`, `LinearEquiv.sumArrowLequivProdArrow`.
+*Needs:* RankTestsAndBlockApproximation §§1.1 and 1.2; Mathlib `LinearEquiv.prodUnique`, `LinearEquiv.prodComm`, `LinearEquiv.prodAssoc`, `LinearEquiv.sumArrowLequivProdArrow`, `LinearEquiv.funUnique`.
 
 **Checks.**
 
@@ -720,7 +721,7 @@ Route:
   - The short exact sequence t → u × x → v × x (6.1) and the splitting rule of RankTestsAndBlockApproximation §1.3 make t × (v × x) approximable.
   - Descent of t, with spectator v × x, gives w^I × (v × x); reorder it to v × (w^I × x) (6.1).
   - Descent of v gives w^J × (w^I × x); reorder it to w^(J ⊔ I) × x.
-- (c) Take I a point.
+- (c) Let u ≅ v and take I a point. Then v^I × x ≅ v × x ≅ u × x (6.1), and approximability passes to isomorphic tuples.
 
 Locator: OAI26lib, Extraction/Proof.lean (Tuple.Desc, Desc.app, swap, Desc.ses).
 
@@ -736,12 +737,12 @@ Locator: OAI26lib, Extraction/Proof.lean (Tuple.Desc, Desc.app, swap, Desc.ses).
 Prove, over every field: if Iter(A, n, D) and F is a frame of A, then D has a frame whose tuple descends to the tuple of F.
 
 Route: induction over Iter.
-- Under the first rule, 5.7(b) with one summand gives a frame of D whose tuple is isomorphic to that of F; then use 6.2(c).
+- Under the first rule, 5.7(b) with one summand gives a frame of D whose tuple is isomorphic to the product over a point of the tuple of F, hence to the tuple of F (6.1); then use 6.2(c).
 - Under the second rule, the induction gives frames of L and R whose tuples descend to that of F. Since D obeys the laws, 5.7(a) glues them to a frame K of D, with a short exact sequence of tuples, and 6.2(b) applies.
 
 Locator: OAI26lib, Extraction/Proof.lean, Code.Iter.desc.
 
-*Needs:* 3.3, 5.3, 5.4, 5.7, 6.2.
+*Needs:* 3.3, 5.3, 5.4, 5.7, 6.1, 6.2.
 
 **Checks.**
 
@@ -795,7 +796,7 @@ Products with the zero tuple; descent along A → A × A → A; the extractor ov
 
 ### Dependencies
 
-6.1 uses Mathlib's linear isomorphisms of products, and RankTestsAndBlockApproximation §§1.1 and 1.2. 6.2 uses 6.1, and RankTestsAndBlockApproximation §§1.1 and 1.3. 6.3 uses 3.3, 5.3, 5.4, 5.7 and 6.2. 6.4 uses 3.5, 4.3, 4.4, 5.3, 5.4, 5.6, 5.7, 6.1, 6.2 and 6.3, and RankTestsAndBlockApproximation §§1.2 and 1.3. 6.5 uses 3.3, 3.4 and 3.5, and RankTestsAndBlockApproximation §§1.2 and 1.3.
+6.1 uses Mathlib's linear isomorphisms of products, and RankTestsAndBlockApproximation §§1.1 and 1.2. 6.2 uses 6.1, and RankTestsAndBlockApproximation §§1.1 and 1.3. 6.3 uses 3.3, 5.3, 5.4, 5.7, 6.1 and 6.2. 6.4 uses 3.5, 4.3, 4.4, 5.3, 5.4, 5.6, 5.7, 6.1, 6.2 and 6.3, and RankTestsAndBlockApproximation §§1.2 and 1.3. 6.5 uses 3.3, 3.4 and 3.5, and RankTestsAndBlockApproximation §§1.2 and 1.3.
 
 ## Downstream consumers
 
@@ -837,7 +838,7 @@ Roadmaps with nearby words own neither these objects, nor the statements of Laye
 |---|---|---|
 | Frames | Lifts through a map W₁ ⊕ W₂ → V/X′Y′V ⊕ M whose kernel has dimension O((d/P)N), giving isomorphisms R ⊗ M → V (Proposition 11.3, p. 54) | 2d sites, staircase interpolation, frames chosen in strip spaces, exact bounds (5.1–5.4) |
 | Tuple | Read off from e₂⁻¹e₁ in the monomials (X′)^i (Y′)^j, i, j < d (Definition 11.4, p. 55) | Letters indexed by [d] × [h] × [L], read at the sites Y_i, zero below total degree h (3.4, 5.4) |
-| Comparison of tuples | Zariski closure of simultaneous conjugates, with errors on a common subspace of codimension O(Nd³/P) (Definition 11.5, p. 55) | Approximability over a repertoire with error 1/N; degeneration enters through the splitting rule of approximability |
+| Comparison of tuples | Zariski closure of simultaneous conjugates, with errors that are zero on a common subspace of codimension O(Nd³/P) (Definition 11.5, p. 55) | Approximability over a repertoire with error 1/N; degeneration enters through the splitting rule of approximability |
 | Agreement | Maps between diagrams with small cokernel and defects (Lemma 11.6(i), p. 55) | Common sections with identical monomial relations and one-sided codimension r, concluding (1/N)-nearness (5.6) |
 | Jets | Copies of the tuple of a fibre reduce to the tuple of the jet (Lemma 11.6(ii), p. 55) | Descent from an iterated extension of n copies (6.2, 6.3) |
 | Sums | The remark after Definition 11.5 | The property (product) of an extractor |
@@ -850,7 +851,7 @@ Roadmaps with nearby words own neither these objects, nor the statements of Laye
 ### From Mathlib
 
 - `Mathlib/Algebra/Module/Submodule/Union.lean`:
-  - `Submodule.iUnion_ssubset_of_forall_ne_top_of_card_lt`: a vector space over K is not the union of fewer than #K proper subspaces; used in 1.1;
+  - `Submodule.iUnion_ssubset_of_forall_ne_top_of_card_lt`: a vector space over K is not the union of finitely many proper subspaces, fewer than #K in number; used in 1.1;
   - `Submodule.exists_forall_notMem_of_forall_ne_top`: its form for infinite K, which the library uses; a locator only.
 - `Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean`: `Submodule.exists_linearEquiv_restrict_eq`, which extends an isomorphism between two finite-dimensional subspaces of a space of any dimension to an automorphism of that space; used in 1.2.
 - `Mathlib/LinearAlgebra/Isomorphisms.lean`: `LinearMap.quotKerEquivRange`; used in 1.2.
@@ -859,7 +860,7 @@ Roadmaps with nearby words own neither these objects, nor the statements of Laye
 - `Mathlib/Algebra/Module/Projective.lean`: `LinearMap.exists_rightInverse_of_surjective`, applied over a field, where every module is projective; used in 2.3, 5.6 and 5.7.
 - `Mathlib/LinearAlgebra/Basis/VectorSpace.lean`: `LinearMap.exists_leftInverse_of_injective`; used in 5.6.
 - Polynomial evaluation in a commutative subalgebra: `MvPolynomial.aeval`, `Algebra.isMulCommutative_adjoin` (`Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean`; the subalgebra generated by pairwise commuting elements is commutative) and `Module.compHom`; used in 2.1.
-- `Mathlib/LinearAlgebra/Prod.lean` and `Mathlib/LinearAlgebra/Pi.lean`: `LinearEquiv.prodUnique`, `LinearEquiv.prodComm`, `LinearEquiv.prodAssoc` and `LinearEquiv.sumArrowLequivProdArrow`; used in 6.1.
+- `Mathlib/LinearAlgebra/Prod.lean` and `Mathlib/LinearAlgebra/Pi.lean`: `LinearEquiv.prodUnique`, `LinearEquiv.prodComm`, `LinearEquiv.prodAssoc`, `LinearEquiv.sumArrowLequivProdArrow` and `LinearEquiv.funUnique`, the last the evaluation (ι → M) ≅ M at the point of a one-point type ι; used in 6.1.
 - `Mathlib/LinearAlgebra/Dimension/StrongRankCondition.lean`: `LinearMap.finrank_le_finrank_of_surjective`, a linear map onto a space has a source of at least its dimension; used in 2.3.
 - `Mathlib/RingTheory/Ideal/Quotient/Operations.lean`: `Ideal.Quotient.liftₐ`, which factors an algebra map through the quotient by an ideal it kills; used in 2.1.
 - `Mathlib/RingTheory/MvPolynomial/Ideal.lean`: `MvPolynomial.mem_ideal_span_monomial_image`. A polynomial lies in the ideal generated by the monomials of a set of exponents exactly when every exponent of its support lies above one of them; used in 2.1.
