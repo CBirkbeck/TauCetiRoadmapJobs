@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-WindingQuotientsAndUniformTorsionBounds~4",
+  "head": "6a2a2c33300fa92cde8c8ab0ba50de2821fbd9d0",
+  "pr": 7206,
+  "folder": "WindingQuotientsAndUniformTorsionBounds",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "Full review of the repaired head. Sample of 15 targets read against DKSS (arXiv v2), Parent 1999 (arXiv) and Merel 1996 (31 locators); the three Alpöge–Anonymous–Claude statement files read at the cited commit. Recomputed: the §4.3 values at p = 11, the chord formula, the §4.6 table for every unit, the 87 rank claims of §5.3, the §5.4 polynomial products, interval brute force for 11 moduli, Kloosterman bounds, and every numeric Check of Layers 5 and 6 including the new comparisons. Every cited supplier section resolved on main (CharacterSumsOverFiniteFields §7.5 at this head). Dependency check 0 problems; section check 0 findings; citation-form check 0 problems; the worker's automatic checks all passed. Suggested.lean elaborates with 8 sorry warnings only. One small correction (metadata.toml lacks core = true) and two format notes.",
+  "text": "5f5451dc29e8f748",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6a2a2c33300fa92cde8c8ab0ba50de2821fbd9d0",
+   "head": "6a2a2c33300fa92cde8c8ab0ba50de2821fbd9d0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the folder's `metadata.toml` needs a second line `core = true` after `topic = \"math.NT\"`.",
+    "where": "`TauCetiRoadmap/WindingQuotientsAndUniformTorsionBounds/metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-WindingQuotientsAndUniformTorsionBounds~4"
+   }
+  ]
+ }
+}
