@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~181",
+  "head": "a6d41fb4d9d88c63e6c617906cb061e43ebe72f4",
+  "pr": 8113,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 77 changed lines since e30fd47. Checked: the one supplier addition, §5.14 (dilatations), clauses (a)-(e), the route including the non-noetherian flatness argument, both Checks, with computed instances and negative controls; the 5 Mayeux-Richarz-Romagny locators at arXiv v4 (all hold); every Tau Ceti and Mathlib name cited, opened at the pins; duplication by object across main, the open heads and the libraries (none); the README at the merge base against the head (nothing removed). The seeded sample falls outside the change. Automatic checks all passed; dependency check 0 problems; section check 0 findings; no supplier gap; Suggested.lean unchanged and elaborates with sorry warnings only. Small corrections: a second open pull request also adds §5.14 to this layer; no References entry for the source (its page numbers are arXiv v4's); the term dilatation is not said to differ from the source's outside regular pairs. Format notes: overloaded letters; no Downstream consumers line.",
+  "text": "a4a67bb78f7dc3e3",
+  "supplier_gaps": "add"
+ }
+}
