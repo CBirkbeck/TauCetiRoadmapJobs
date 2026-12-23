@@ -20,9 +20,9 @@ Below, Layer 1 proves compactness and least upper bounds of realizable profiles,
   - OAI26RHE is the manuscript, cited by printed numbers. OAI26lib is its formal library at commit 25d68c0; its locators are paths under lean/OAI/NumberTheory/RankCircuits, abbreviated V = Virtual, SPC = Spectrum, W = W, SD = Spindle, PL = Place, followed by declaration names in plain type. They are the library's names, not Lean names of this roadmap. Both texts are machine-written and unrefereed.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections and earlier sections. *T2*: the statement is exact; the route is an outline naming the library's steps in order with what each takes, and the detailed proof is the collection's at the files named. "Proved in the collection's Lean development" means that the library has a declaration with a closed term for the statement; nothing is built here, and no statement rests on the library being free of sorry. A section without a theorem has status *definitions*.
   - The names Arena, WAPI, PrismAPI, Local, Hit, Tag and Quiet are the library's and are kept so that the later parts of the family can cite them.
-- **Numbering.** The filed text of this roadmap numbers its sections §1–§10; other parts of the family cite those numbers. Here the minor id is the filed number:
+- **Numbering.** The other parts of the family cite the sections of this roadmap as §1–§10; here the minor id is that number:
 
-  | Filed | Here | Subject |
+  | Cited as | Here | Subject |
   | --- | --- | --- |
   | §§1–3 | 1.1–1.3 | realizable profiles; tests and arenas; arenas from chip agreement |
   | §§4–5 | 2.4–2.5 | the ghost ring; the world rules |
@@ -30,7 +30,7 @@ Below, Layer 1 proves compactness and least upper bounds of realizable profiles,
   | §§9–10 | 4.9–4.10 | branch kernels, the tag rule and WAPI; layer structures and Local |
   | — | 2.11 | the ghost ring as Witt vectors of a tilt |
 
-  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The filed clause labels and the names of the clauses of an arena (compact, stable, base, …, copy_bit) are kept; the added clauses are 3.6(d′), 3.6(e′), 4.10(b) and the API bullets.
+  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The clause labels and the names of the clauses of an arena (compact, stable, base, …, copy_bit) follow the same numbering; 3.6(d′), 3.6(e′), 4.10(b) and the API bullets lie outside it.
 - **Fields and places.** K is a number field, a type in the lowest universe, n_K = [K : ℚ], and Gal(K/ℚ) is the group of ℚ-automorphisms of K (for K not Galois, its automorphism group). An embedding v : K → ℂ_p is a ring map, ℂ_p being Mathlib's `PadicComplex`, and |·| on ℂ_p has |p| = 1/p; a finite place is a pair (p, v) (PressureLawsAndTaggedPackets, Conventions). For K Galois, e_p and f_p are the ramification index and the residue degree of p in K, and ρ_p = p^(−1/e_p). Unram(K, p) means p ∤ disc K, and diffLog(K, p) = −log|disc K|_p/n_K = v_p(disc K)·log p/n_K.
 - **Frobenius elements.** A *Frobenius at v* is σ ∈ Gal(K/ℚ) with |v(σx) − v(x)^p| < 1 for every x ∈ K with |v(x)| ≤ 1; Frob_v is a chosen one, any σ when none exists (for K Galois one exists, 3.6(a)). The *colour* σ of a node acts through v∘σ, and the product colour(k) = Frob_v^m·colour(i) is composition, x ↦ Frob_v^m(σ(x)).
 - **Two rings called A_inf, and two elements called ϖ.** A_inf is the ring of two-sided ghost sequences W(ℂ_p) of PressureLawsAndTaggedPackets §1.4, and ϖ ∈ A_inf a Teichmüller lift of p there, with ξ = p − ϖ; under the comparison of 2.11 it is the Teichmüller lift [p♭] of an element p♭ of the tilt with (p♭)♯ = p. Fontaine's ring is written W(O_C♭) for a complete algebraically closed field C, and 2.11 identifies W(O_(ℂ_p)♭) with A_inf. The element of O_K with |w(π)| = ρ_p at every w (3.6(d), 3.8, 4.10) is written π, a *uniformizing element above p*; the library writes it ϖ.
@@ -59,7 +59,7 @@ Let S be a scene (PressureLawsAndTaggedPackets §1.1) and L a normed field. A *s
 
 API.
 - Every realizable N is ≥ 0 and bounded on each word by its bound b(w): b(leaf f) = max_a |f(a)|, b(v + w) = b(v) + b(w), b(vw) = b(v)·b(w) and b(cut of w) = b(w), since symbols are bounded by the maximum of |f|, the norm is submultiplicative and cuts by cells are contractions.
-- If N is realizable on the words on α and f : β → α, then w ↦ N(w∘f) (leaves composed with f) is realizable on the words on β, by the symbol val∘(− ∘ f).
+- If N is realizable on the words on α and f : α → β, then w ↦ N(w∘f) (leaves composed with f) is realizable on the words on β, by the symbol g ↦ val(g∘f).
 - In (a), if l is improper (in particular if I is empty), n = 0, realized by the zero algebra; if l is proper, n(w) = limsup_l N_i(w).
 
 Route (T1).
@@ -87,13 +87,14 @@ Locators: OAI26lib V/Profiles.lean (Bundle.yard, Bundle.action, Bundle.symbol, r
 
 Let S be a scene, K a number field, p a prime and v : K → ℂ_p. The definitions are these.
 
+(a) *Tests,* with the tents of the Conventions.
 - *Windows and tests.* A *window* of a frame F is a cell of M_F contained in slab_F(b) for some band b (PressureLawsAndTaggedPackets §1.1). A *test* on α is t = (F, U, x, w, h, d): a frame F, a window U of F, a centre x ∈ ℝ, a word w on α over ℂ_p and reals h, d, the target being r ↦ h + d·r. A configuration c *holds* t if c holds every leaf of w at core(x).
 - *Operations on tests.* shift_m t moves the centre to x + m; pull_g t, for g : β → α, replaces w by its pullback along g (leaves composed with g). Mix_t on triples of finite multisets of tests is the least relation that contains (ts, ts, ts), is closed under sums, and contains the triple of single tests ({t₀}, {t₁}, {t′}) equal but for their targets, with h′ = (1 − t)h₀ + t·h₁ and d′ = (1 − t)d₀ + t·d₁.
 - *Validity.* Valid(c, ts) holds when c is valid and holds every member of ts.
 - *Meeting a target.* For a function N on the words on α: Meets(N, w, F, U, g) holds when N(w cut V) ≤ e^(−β) for every cell V ⊆ U and every real β with β ≤ g(q₁) on V; Slabs(N, w, F, a, b, g) holds when N(w cut slab_F(i)) ≤ e^(−β) for every band i with a ≤ a_i and b_i ≤ b and every β ≤ g on (a_i, b_i).
 - *Stability.* Stable(S, L), for a normed field L, holds when for every set β, every function N on the words on β over L, every window U of a frame F, every continuous g : ℝ → ℝ, every word w with Meets(N, w, F, U, g) and every ε > 0, every realizable N′ (1.1) in some neighbourhood of N in the product topology has Meets(N′, w, F, U, g − ε).
 
-**Definition.** Let C be costs over (S, K) (PressureLawsAndTaggedPacketsPartII §1.3). An *arena for C at v* gives, for every finite nonempty α, configuration c on α and finite multiset ts of tests on α, a real cost(c, ts), and for each centre x ∈ ℝ a function N(c, ts, x) on the words on α, with the clauses below. Valid(c, ts) is assumed in every clause except move, which assumes Valid(c + record(x, f), ts) and Valid(c + record(y, f), ts) instead; prod, mono, convex and extend assume besides the validity of the further pairs they name.
+**Definition (b).** Let C be costs over (S, K) (PressureLawsAndTaggedPacketsPartII §1.3). An *arena for C at v* gives, for every finite nonempty α, configuration c on α and finite multiset ts of tests on α, a real cost(c, ts), and for each centre x ∈ ℝ a function N(c, ts, x) on the words on α, with the clauses below. Valid(c, ts) is assumed in every clause except move, which assumes Valid(c + record(x, f), ts) and Valid(c + record(y, f), ts) instead; prod, mono, convex and extend assume besides the validity of the further pairs they name.
 - *compact*: the realizable functions on the words over ℂ_p on every finite set form a compact set (1.1(c)).
 - *stable*: Stable(S, ℂ_p).
 - *base*: cost(c, ∅) = C_v(c).
@@ -163,7 +164,7 @@ Route of (a) (T2), the library's steps in order.
 4. model, extend, transport, wall, test and sensor hold for N_P by its definition: model by 1.1 (API, maps of labels), extend because the restriction of a family for (c′, ts′) along shift and pull-back is a family for (c, ts) (V/Logic.lean, Theory.restrict).
 5. add_test: a test whose target is met with slack (a, b) is paid by its fee, through the preparation of a probe tape and the rule that a tap costs at most its limiting excess (V/Arena.lean, Pool.add_test; V/Quote.lean, quote_test; V/Charge.lean; V/Probe.lean; V/Dominated.lean).
 6. add_sensor and add_shift_sensor by the binary split at the crossing of the sensor (V/InstallSensor.lean; V/Sensor.lean); copy_bit through the engines' bit law (V/Bit.lean, copy_bit).
-7. Behind steps 4–6, a local world (V/Acquire.lean) has an evaluation algebra at each centre, the separation quotient of the bounded signals, completed (V/Evaluation.lean, V/Completion.lean), with cell projections from additive support subspaces (V/Project.lean, V/Band.lean) built by the binary split and steep taps on fences (V/Split.lean, V/Fence.lean), products (V/Multiply.lean) and transport between centres (V/Execute.lean). The proofs of V/Acquire, Tap, Evaluation, Fence, Split, Band, Execute, Dominated and Probe are cited at their statements and were not followed in writing this route.
+7. Behind steps 4–6, a local world (V/Acquire.lean) has an evaluation algebra at each centre, the separation quotient of the bounded signals, completed (V/Evaluation.lean, V/Completion.lean), with cell projections from additive support subspaces (V/Project.lean, V/Band.lean) built by the binary split and steep taps on fences (V/Split.lean, V/Fence.lean), products (V/Multiply.lean) and transport between centres (V/Execute.lean). The files V/Acquire, Tap, Evaluation, Fence, Split, Band, Execute, Dominated and Probe are cited by their statements.
 
 Route of (b) (T1 from (a)). Chip agreement applied to the infinite set R gives I, engines E_i over R at v and a mean m with the agreement of a pool (V/Pool.lean, pool); (a) gives the arena.
 
@@ -237,7 +238,7 @@ Route (T2), the library's lemma for each rule.
 - (ii) Restriction of the cell and of the bound (W/Slope.lean). (iii) A nonpositive depth bound is empty (W/Depth.lean, deep_nonpos).
 - (iv) For hits, a shear of Meets along the slope by subdivision of the cell, the mesh law of the action (W/Mesh.lean; W/Transport.lean); for Carries, a telescoping identity expressing D-iterates of projections as words, transported by Shift (W/Carry.lean).
 - (v) Closedness of vanishing and of ξ^n-divisibility under pointwise limits of profiles (W/Carry.lean), through 2.4(d).
-- (vi) A hit of slope d on the shell (a, pa) through k digits gives the slope filtration of every function of x modulo p^k: integers incongruent modulo p^k are separated by a unit among the D-iterates, and finite interpolation (a subring of the functions α → A_inf containing the constants contains every f such that any two labels with distinct f-values are separated by a member whose difference there is a unit) applied to the functions of slope d; then the projection of the indicator to slab_F(b) has norm at most e^(−d·a_b) (W/Digit.lean; W/Shell.lean).
+- (vi) For a forward world and d ≥ 0, a hit at height 0 of slope d on the shell (a, pa) through k digits gives the slope filtration of every function of x modulo p^k: integers incongruent modulo p^k are separated by a unit among the D-iterates, and finite interpolation (a subring of the functions α → A_inf containing the constants contains every f such that any two labels with distinct f-values are separated by a member whose difference there is a unit) applied to the functions of slope d; then the projection of the indicator to slab_F(b) has norm at most e^(−d·a_b) (W/Digit.lean; W/Shell.lean).
 - (vii) W/Slope.lean. (viii) For a forward world the functions quiet through k digits form a subring, and interpolation gives every function of the residues (W/Quiet.lean). (ix) Teichmüller lifts of the x_i, small on every slab, are quiet through one digit, and a separation argument gives every function of the residue classes (W/Quiet.lean).
 
 *Needs:* §2.4; PressureLawsAndTaggedPackets §§1.4, 1.5 and 2.1.
@@ -249,7 +250,7 @@ Locators: OAI26lib W/Rules.lean (World.worldRules), W/Transport.lean, W/Slope.le
 **Checks.**
 
 - *Rule (iii) at its boundary.* For h + q₁d ≤ 0 on U the only depth asked is Deep_k(c, ·) with c ≤ 0, and |ghost_j(y)| ≤ 1 ≤ exp(−p^j c) holds for every y ∈ W(A).
-- *The shell of rule (vi) at p = 2.* For a = 1 the shell is the cell {1 < q₁ < 2} = slab_F(1, 2), of mass 1/2 and moment log 2; a hit of slope d through k digits there bounds N_w(cut of z by slab_F(b)) by exp(−d·a_b) for every z : α → {0, 1} constant on the classes of x modulo 2^k.
+- *The shell of rule (vi) at p = 2.* For a = 1 the shell is the cell {1 < q₁ < 2} = slab_F(1, 2), of mass 1/2 and moment log 2; for a forward world, x : α → ℤ and d ≥ 0, a hit Hit((F, slab_F(1, 2), k), 0, d, x) bounds N_w(cut of z by slab_F(b)) by exp(−d·a_b) for every band b and every z : α → {0, 1} constant on the classes of x modulo 2^k.
 
 ### 2.11 The ghost ring as Witt vectors of a tilt
 
@@ -522,7 +523,7 @@ It cites and does not restate:
 - the tilt, θ, Witt vectors of perfect rings, primitive elements, the kernels of Frobenius twists of θ and ramified Witt vectors (PerfectoidSpaces §§P1.7, P1.16, P1.18 and P1.33, PerfectoidQuotients §0.2, PrismaticCohomology §0.65, AInfCohomology §§AI.0.1 and AI.0.2, RelativeFarguesFontaine §3.1, VectorBundlesAndIsocrystals Layer 0), for the comparison of 2.11;
 - the Breuil–Kisin and A_inf prisms (PrismaticCohomologyPartIII §7.12), compared with Witt prisms in 3.8; Schur's theorem (IrreducibilityCriteriaAndPrimeDivisors §6.2), Hilbert's formula for the different (RamificationOfCompleteDiscretelyValuedFields §3a.1) and weak approximation (AdelicAlgebraicGroups §4.1), compared in 3.6.
 
-It adds general statements to four sections of three roadmaps (Exact supplier contracts): the ghost map of Witt vectors of a tilt (PerfectoidQuotients Layer 0), Teichmüller digits and the ideals ([a], p^k) and the kernels of Frobenius twists of θ beyond perfectoid rings (PerfectoidSpaces Layer P1), and branch kernels of A_inf ⊗ O_K (RelativeFarguesFontaine Layer 3). Only 2.11 uses one of them.
+It adds four general sections to three roadmaps (Exact supplier contracts): the ghost map of Witt vectors of a tilt (PerfectoidQuotients Layer 0), Teichmüller digits and the ideals ([a], p^k) and the kernels of Frobenius twists of θ beyond perfectoid rings (PerfectoidSpaces Layer P1), and branch kernels of A_inf ⊗ O_K (RelativeFarguesFontaine Layer 3). Only 2.11 uses one of them.
 
 Already in the library: arithmetic Frobenius elements with their uniqueness at unramified primes (Mathlib `IsArithFrobAt.exists_of_isInvariant`, `AlgHom.IsArithFrobAt.eq_of_isUnramifiedAt`) and their order (Tau Ceti `Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt`), the discriminant criterion of unramifiedness (Mathlib `NumberField.not_dvd_discr_iff_isUnramifiedIn`), Dedekind's different theorem in the form used (Mathlib `pow_sub_one_dvd_differentIdeal`, `NumberField.absNorm_differentIdeal`), the Chinese remainder theorem in Dedekind domains (Mathlib `IsDedekindDomain.exists_forall_sub_mem_ideal`) and Fontaine's θ on W(R♭) (Mathlib `WittVector.fontaineTheta`).
 

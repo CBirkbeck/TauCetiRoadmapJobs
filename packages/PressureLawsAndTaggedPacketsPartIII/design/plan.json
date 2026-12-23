@@ -41,7 +41,7 @@
       {
        "name": "realizable_comp",
        "role": "functoriality",
-       "statement": "If N is realizable on the words on α and f : β → α, w ↦ N(w∘f) is realizable on the words on β."
+       "statement": "If N is realizable on the words on α and f : α → β, w ↦ N(w∘f) (leaves composed with f) is realizable on the words on β, by the symbol g ↦ val(g∘f)."
       }
      ],
      "tests": [
