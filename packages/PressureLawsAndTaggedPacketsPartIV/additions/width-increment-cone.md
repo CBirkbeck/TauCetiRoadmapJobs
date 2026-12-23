@@ -17,7 +17,7 @@
   `X ⊆ V` does not depend on `ι`, it is `∫ max_{x ∈ X} ⟪x, q⟫ dγ_V(q)`, and the limit above holds
   on `V` with `γ_V` in place of `γ`.
 
-*Needs:* 3.1; Mathlib `stdGaussian`, `ProbabilityTheory.stdGaussian_map`,
+*Needs:* 3.1; Mathlib `ProbabilityTheory.stdGaussian`, `ProbabilityTheory.stdGaussian_map`,
 `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
 
 **Checks.**
