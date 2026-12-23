@@ -1,0 +1,1284 @@
+{
+ "roadmap": "ArithmeticTensorProductFormulaPartIX",
+ "title": "Arithmetic tensor product formula, part IX: the diagonal step, flats in every dimension, the arithmetic statements without hypothesis, reduction, the strip theorem and systems",
+ "parent": "ArithmeticTensorProductFormula",
+ "summary": "Ninth of ten parts restating the collection's tensor library behind three end goals (zeros of elliptic L-functions on Re s = 1, rank = order of vanishing, finite Sha), reached from named inputs. Proves the diagonal step (Feedback and Speed give Trip at every scale), closes the induction on the dimension giving flats over Q on every R^k and on every real inner product space over every field of characteristic 0, the arithmetic statements (AP), (BAP) without hypothesis, lower and upper reductions of prices at nonarchimedean tariffs along every residue datum, backings and the strip theorem at every tariff, an inequality of volumes under thermal families, systems over totally complex fields and the collection's bundle of interfaces; compares with the manuscripts.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "the diagonal step",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Diag.machine",
+     "statement": "Grid of positions {0..E/(H J^4)-1} x {0..H-1} (rows x lanes); databases are bit maps on positions; a program assigns to each position an equation (two positions, a binary Boolean function); a database satisfies a program when every bit is the named function of its two named bits. A display (enable flag, exponent in Z(r^3 E), per tick a setting and slot addresses) is placed by lanes: a bijection stripe from ticks to batches {0..T/H-1} x lanes and an injection of the control bits and of the pairs (batch, field bit) into the rows put the flag and exponent on lane 0 and the setting and addresses of tick t on the lane of stripe(t), at the rows of its batch; M(a, w') = sum over databases satisfying a with flag 1 of w'(command of the database). Loading: for every plan p at the scale there is a program a with M(a, w') = sum_b w'(m_b) over the bit strings b at which p gives a command m_b, for every w'.",
+     "hypotheses": [
+      "c a scale (ArithmeticTensorProductFormulaPartIV §1.1)",
+      "p a plan at c (ArithmeticTensorProductFormulaPartIV §6.2)",
+      "w' : commands -> Q arbitrary"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Diag/Machine.lean (rows, Position, Base, Software, Display, location, command, runs, machine, load_plan); HeckeWeil/Flats/Diag/Program.lean (Eqn, Sat, program)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.2",
+      "roadmap:BooleanCircuitsAndBitArithmetic §3.2"
+     ],
+     "api": [
+      {
+       "name": "Diag.load_plan",
+       "role": "existence",
+       "statement": "Every plan has a program whose machine sums the plan's commands."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_plan",
+       "kind": "degenerate",
+       "statement": "The plan with b = 0 giving no command gives M(a, w') = 0 for every w'."
+      },
+      {
+       "name": "flag_needed",
+       "kind": "non-example",
+       "statement": "A one-bit plan giving m at 1 and none at 0 has M(a, w') = w'(m); without the flag M(a, 1) would be 2."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "Diag.plant",
+     "statement": "Rails are maps lanes -> {0,1}^m with m = |Strips| - |Chip| and n = m*H, where per tip and lane |Strips| = (P/q/T)*(n_ex*q/H), one bit each, so |Strips|*H = E - E/r^1000; (i) is n = E - E/r^1000 - |Chip|*H with |Chip|*H + E/r^1000 <= E/r^900; (i) n <= E <= n + E/r^900; (ii) for every unlaning there are maps rails and software from exteriors, each output bit one exterior bit, and plant(a, rho) with rails(plant(a, rho)) = rho and software(plant(a, rho)) = a; (iii) plant(a, rho) and plant(a, rho') agree on every exterior cell of a page whose tip under the scale's partition is tau, whenever rho(tau) = rho'(tau); (iv) the echo (rails of the two tips of every axis agree at every lane) of plant(a, rho) is the return rail ret(rho).",
+     "hypotheses": [
+      "c a scale with its partition",
+      "an unlaning of c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Diag/Plant.lean (tracks, length, length_bound, Rail, rail_card, rails, software, plant, rails_plant, software_plant, plant_local); HeckeWeil/Flats/Diag/Dispatch.lean (echo, echoAll); HeckeWeil/Flats/Diag/Close.lean (echo_plant)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.2"
+     ],
+     "api": [
+      {
+       "name": "Diag.rails_plant",
+       "role": "evaluation",
+       "statement": "rails(plant(a, rho)) = rho."
+      },
+      {
+       "name": "Diag.software_plant",
+       "role": "evaluation",
+       "statement": "software(plant(a, rho)) = a."
+      },
+      {
+       "name": "Diag.plant_local",
+       "role": "locality",
+       "statement": "Planted cells of pages of tip tau depend only on rho(tau)."
+      },
+      {
+       "name": "Diag.echo_plant",
+       "role": "evaluation",
+       "statement": "echo(plant(a, rho)) = ret(rho)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "dim_one",
+       "kind": "computation",
+       "statement": "For k = 1 the echo of a planted exterior is the wire [rho(-,0) = rho(+,0)] on 2^n letters."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Diag.compile",
+     "statement": "Lane derivations: derivations of BooleanCircuitsAndBitArithmetic 1.5 over B2 on situations Sigma x G (G the lanes) in which a step may also be a slide (s, l) -> u(s, l + delta) of an available signal by a fixed delta, lane codes free. (i) A lane derivation of n steps gives a lane rule system with the start signals as start variables, which carry no rule, and n further variables, each with a rule b(v,l) = omega(b(v1, l + d1), b(v2, l + d2)), whose obeying assignments agreeing with the start signals are exactly one. (ii) For a guess set Gamma with |Gamma| <= E/H*s^360 and an injection pin of the exterior pairs into R x slices with |R| <= E/H*s^360 (exterior bit at r on lane l: bit u(l)_2 of x(o) if pin(o) = (r, u(l)_1), else 0), a sign map on (exterior, exponent index in Z(E s^400), guesses) x lanes derived in at most E/H*s^360 lane steps from the exterior bits at R, the index bits and the own lane's guesses compiles to a prepared network g with coeff_g(u, x, j) = sum over guesses of the product over lanes of the sign map.",
+     "hypotheses": [
+      "G an additive group (the lanes)",
+      "c a scale, u an unlaning",
+      "budget E/H*s^360 on the steps, on |Gamma| and on |R| for the injection pin of the exterior pairs into R x slices"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Diag/Slide.lean (laneCode, slide, slide_cost, Slides); HeckeWeil/Flats/Diag/Clauses.lean (slideMoves, Rule, Obey); HeckeWeil/Flats/Diag/Net.lean; HeckeWeil/Flats/Diag/Compile.lean (compile)"
+     },
+     "prerequisites": [
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.5",
+      "roadmap:BooleanCircuitsAndBitArithmetic §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.3",
+      "gap:lane-derivations-with-slides"
+     ],
+     "api": [
+      {
+       "name": "Diag.obey_unique",
+       "role": "uniqueness",
+       "statement": "The rule system of a lane derivation has exactly one obeying assignment given the starts."
+      }
+     ],
+     "tests": [
+      {
+       "name": "self_reading",
+       "kind": "non-example",
+       "statement": "b(v,l) = not b(v,l) has no solution and b(v,l) = b(v,l+delta) (delta of order 2) has two per orbit; neither arises from a lane derivation."
+      },
+      {
+       "name": "one_lane",
+       "kind": "compatibility",
+       "statement": "For G = {0}, slides are identities and (i) is BooleanCircuitsAndBitArithmetic 3.1."
+      },
+      {
+       "name": "guesses_bounded",
+       "kind": "non-example",
+       "statement": "A prepared network has |coeff_g| <= 2^(6 E s^400) (at most E s^400 cells, six cabling bits each); the constant sign 1, derived with no step, has sum over guesses 2^(H |Gamma|), so (ii) fails for |Gamma| > 6 E s^400 / H without the bound; with |Gamma| <= E/H*s^360 the count is at most 2^(E s^360)."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Diag.test_graph",
+     "statement": "For every unlaning u and fast function f at a scale c there is a prepared network g with g(u, x) = echo_u(x) + M(software_u(x), omega_f(x, .)) for every exterior x, where omega_f(x, m) = 2^(e_m) * sum over scratches z of f(t -> (setting of m at t, slot -> fetch(x, z, page, address of m))).",
+     "hypotheses": [
+      "c a scale",
+      "u an unlaning",
+      "f a fast function (ArithmeticTensorProductFormulaPartIV §7.1)",
+      "the guess set and the exterior rows of the dispatch map within the bounds of 1.3(ii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Diag/Trial.lean (input, weight, Engine, engine, trial, trial_total); HeckeWeil/Flats/Diag/Dispatch.lean (Guesses, broadcast, echo, dispatch, dispatch_cost, dispatch_sum, test_graph)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §4.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §8.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §8.4",
+      "roadmap:BooleanCircuitsAndBitArithmetic §10.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "echo_alone",
+       "kind": "degenerate",
+       "statement": "For the fast function with no instruction, omega_f = 0 and g computes the echo."
+      },
+      {
+       "name": "exponents",
+       "kind": "computation",
+       "statement": "Commands differing only in exponents e and e+1 have omega_f values in ratio 2."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "Diag.diagonal",
+     "statement": "For every scale c, Feedback(c) and Speed(c) imply Trip(c). Hence the diagonal class (D) of ArithmeticTensorProductFormulaPartIV §8.1: for every k (in particular k >= 2), Large_k(Feedback -> (Speed -> Trip)).",
+     "hypotheses": [
+      "c any scale; no hypothesis on k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Diag/Close.lean (echo_plant, reads, observe, samples, observe_price, observe_bound, observe_two, diagonal, diagonalAPI); HeckeWeil/Flats/Goal.lean (DiagonalAPI); HeckeWeil/Flats/TripSpec.lean (pole, railView, returnRail, Speed, Trip)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §5.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §6.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §7.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §8.1"
+     ],
+     "api": [
+      {
+       "name": "Diag.diagonalAPI",
+       "role": "class instance",
+       "statement": "The diagonal class holds at every k and every scale."
+      }
+     ],
+     "tests": [
+      {
+       "name": "precisions",
+       "kind": "computation",
+       "statement": "10rE-closeness twice gives rE-closeness by ArithmeticTensorProductFormulaPartIV §2.1(v) since rE < 10rE."
+      },
+      {
+       "name": "payment",
+       "kind": "computation",
+       "statement": "k <= M <= R < r gives 8k E/r^1000 <= E/r^990 and E/r^500 + E/r^990 <= 2E/r^500 <= E/r^100; the direct payment 2kn >= 2k(E - E/r^900) exceeds 2kE - E/r^500."
+      },
+      {
+       "name": "every_k",
+       "kind": "degenerate",
+       "statement": "At k = 0 no scale exists and the class holds vacuously."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "the induction on the dimension",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "Flats.step",
+     "statement": "(a') Let k >= 1. If, at k: not (F_(k+1)) gives Large_k(Feedback) and Large_k(Speed); Large_k(Feedback -> (Speed -> Trip)); and (F_k) gives Large_k(not Trip); then (F_k) implies (F_(k+1)). (a) Given the classes (F), (S), (D), (B) of ArithmeticTensorProductFormulaPartIV §8.1: for every k >= 2, (F_k) implies (F_(k+1)). The law class (L) has seventeen statements on dual-test prices, among them ArithmeticTensorPricesPartII §8.4(a)-(d), §9.0(a) and ArithmeticTensorProductFormulaPartIII §5.2(a); no class is defined here.",
+     "hypotheses": [
+      "k >= 1 in (a'), k >= 2 in (a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Induction.lean (step); HeckeWeil/Flats/Goal.lean (SpeedAPI, DiagonalAPI, BarrierAPI); HeckeWeil/Flats/Press/FeedbackAPI.lean (FeedbackAPI); HeckeWeil/Flats/Scale.lean (Large.and, Large.exists_scale); Transcendence/Schanuel/TensorPrice/Basic.lean (Laws)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "why_k_ge_1",
+       "kind": "degenerate",
+       "statement": "Large_0(Q) holds for every Q, so at k = 0 the four hypotheses hold vacuously and no scale exists; (a') asks k >= 1."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Flats.api",
+     "statement": "(b) Given (F), (S), (D), (B) and the plane of (L) at Q (ArithmeticTensorPricesPartII 8.4(d)): (F_k) for every k >= 0. (c) For every integer k >= 0 some dual-test price over Q on R^k has the Euclidean distance as wire pseudometric; hence (F_E) for every finite-dimensional E (ArithmeticTensorProductFormulaPartIII §2.1(i)) and, over every field K' of characteristic 0, some dual-test price on R^k has Euclidean wires (ArithmeticTensorPricesPartII 8.4(c)). The classes: (F) ArithmeticTensorProductFormulaPartVII §11.1(i), (S) ArithmeticTensorProductFormulaPartVIII §14.2(c), (D) 1.5, (B) ArithmeticTensorProductFormulaPartV §10.1.",
+     "hypotheses": [
+      "k >= 0",
+      "K' any field of characteristic 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/Flats/Induction.lean (inductionAPI); HeckeWeil/Flats/Spec.lean (API); HeckeWeil/Flats/Proof.lean (api); HeckeWeil/Flats/Press/Result.lean; HeckeWeil/Flats/Speed/Assemble.lean (speedAPI); HeckeWeil/Flats/Barrier.lean; HeckeWeil/T/Exact/Laws.lean (hwAssembled)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §7.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §14.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §8.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §9.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIV §10.4",
+      "roadmap:ArithmeticTensorProductFormulaPartV §6.4",
+      "roadmap:ArithmeticTensorProductFormulaPartV §7.3",
+      "roadmap:ArithmeticTensorProductFormulaPartV §10.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §3.8",
+      "roadmap:ArithmeticTensorProductFormulaPartVI §7.4",
+      "roadmap:ArithmeticTensorProductFormulaPartVII §11.1",
+      "roadmap:ArithmeticTensorProductFormulaPartVIII §14.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dim_zero",
+       "kind": "degenerate",
+       "statement": "On R^0 the zero function is a dual-test price with wire pseudometric 0."
+      },
+      {
+       "name": "dim_one",
+       "kind": "computation",
+       "statement": "Along x -> (x1, 0) the wire on q letters between 0 and 3 costs 3 log2 q."
+      },
+      {
+       "name": "isometries_only",
+       "kind": "non-example",
+       "statement": "Pull-back along x -> (2 x1, 0) gives 2|a - b|, no flat."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Flats.exists_flat_innerProductSpace",
+     "statement": "For every real inner product space E of any dimension (complete or not) and every field K' of characteristic 0, some dual-test price over K' on the set of sites E has wire pseudometric ||a - b|| for all a, b in E. The consequences of 2.2(c) are its cases.",
+     "hypotheses": [
+      "E a real inner product space, any dimension",
+      "K' a field of characteristic 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no declaration of OAI26lib; written here"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §2.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §1.2",
+      "mathlib:FiniteDimensional.completeSpace",
+      "mathlib:Submodule.HasOrthogonalProjection.ofCompleteSpace",
+      "mathlib:Submodule.starProjection",
+      "mathlib:Submodule.starProjection_norm_le",
+      "mathlib:IsCompact.inter_iInter_nonempty",
+      "mathlib:Rat.castHom"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "projection",
+       "kind": "computation",
+       "statement": "In R^2 with V the first axis, a = (0,0), b = (3,4): ||pi(a) - pi(b)|| = 3 <= 5."
+      },
+      {
+       "name": "bound_needed",
+       "kind": "non-example",
+       "statement": "Without d_p <= ||. - .|| the pull-backs of c times a flat of the line along x -> x2 satisfy the condition on F = {0} for every c, with d_p((0,0),(0,1)) = c unbounded."
+      },
+      {
+       "name": "zero_space",
+       "kind": "degenerate",
+       "statement": "For E = 0 the zero price is the flat."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "the arithmetic statements without hypothesis",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "T.arithmetic",
+     "statement": "For every number field K and every finite-dimensional real inner product space E with dim E >= 1 there is an exact price H on E over K such that for every family of coefficient fields dense at infinity and every t > 0 a thermal family for (H, family, t) exists; in particular for the completions of K. (AP): for totally complex K and d >= 2, some exact H on R^d over K has a thermal family for (H, the C-family, t) at every t > 0. (BAP): for totally complex K and dim E >= 2, some exact H on E over K has a thermal family for (H, the extended family, t) at every t > 0.",
+     "hypotheses": [
+      "K a number field",
+      "dim E >= 1",
+      "K totally complex in (AP), (BAP)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Arithmetic.lean (arithmetic, extended, arithmeticPrices, bigArithmeticPrices); HeckeWeil/T/Prices.lean (actual, completion_dense, big_dense, anchor, TargetAPI instance)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §15.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §15.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "real_places",
+       "kind": "non-example",
+       "statement": "Q(sqrt 2): thermal families for its completions; its C-family is not dense at infinity and is not claimed."
+      },
+      {
+       "name": "totally_complex",
+       "kind": "computation",
+       "statement": "Q(i): (AP) at every d >= 2 and (BAP) on every E with dim E >= 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "reduction at a nonarchimedean tariff",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "Cool.dilation_limits",
+     "statement": "Let v be a nonarchimedean absolute value on a field A, lambda > 0, E finite-dimensional and F a local price for v^lambda on E at V1. (i) a -> F(T; a.x) is convex on [0, oo), and (F(T; a.x) - F(T; 0.x))/a is nondecreasing on a > 0 with absolute value at most sum_i ||x_i|| log2 q_i, so it converges at both ends. (ii) ArithmeticTensorPricesPartII 1.3 holds on E: the near-end limit J is a local price for the trivial absolute value of k on E at V1, positively homogeneous and translation invariant, J(j T; x) <= F(iota T; x). (iii) F+(T; x) = lim_(a -> oo) F(T; a.x)/a is a local price for the trivial absolute value of A on E at V1, positively homogeneous and translation invariant, with F(T; x) <= F+(T; x) + lambda log2 max_y v(T_y) for T != 0; so F <= F+ on tensors with entries of absolute value <= 1.",
+     "hypotheses": [
+      "v nonarchimedean, lambda > 0",
+      "E finite-dimensional real inner product space",
+      "residue datum (R, iota, j) in (ii): v(iota r) <= 1, j surjective onto a field, j(r) = 0 iff v(iota r) < 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Transcendence/Arith/Local/Basic.lean (integers, res); HeckeWeil/T/Cool/Slope.lean (ray, diff, ray_convex, diff_mono, diff_bound, diff_limit); HeckeWeil/T/Cool/Far.lean (far); ExtendedRiemannHypothesis/Price/Tangent.lean, Residue.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:ArithmeticTensorPrices §8.4",
+      "roadmap:ArithmeticTensorPrices §9.1",
+      "roadmap:ArithmeticTensorPrices §9.2",
+      "roadmap:ArithmeticTensorPricesPartII §1.1",
+      "roadmap:ArithmeticTensorPricesPartII §1.2",
+      "roadmap:ArithmeticTensorPricesPartII §1.3",
+      "mathlib:ConvexOn.monotoneOn_slope_gt",
+      "gap:dilation-limits-of-local-prices"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "diag_1_3",
+       "kind": "computation",
+       "statement": "A = Q, v = |.|_3, two sites at distance 1, T = diag(1,3): F(T; a.x) = a log2(1 + 3^(-1/a)); the quotient is 0.0177 at a = 1/4, 0.4150 at a = 1, 0.9921 at a = 100, between the limits 0 (rank 1 of diag(1,0)) and 1 (rank 2)."
+      },
+      {
+       "name": "far_loses_scalars",
+       "kind": "characterisation",
+       "statement": "F+(3T) = F+(T) while F(3T) = F(T) - log2 3."
+      },
+      {
+       "name": "residue_hypothesis",
+       "kind": "non-example",
+       "statement": "j: Z -> F_2 has j(3) = 1 although v(3) < 1; the near-end rate of 3 is -log2 3/a -> -oo."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "T.Lower",
+     "statement": "K a field with an ultrametric norm, O its valuation ring, kappa its residue field, x -> xbar the residue map extended by 0 off O. A lower reduction of a tariff C on K: maps P -> P_down (prices on Site at C to exact prices over kappa) and L -> L_down (laws to laws at the cold tariff of kappa) with (1) P_down(V, s; Tbar) <= P(V, s; T) for separating V, scores s, ||T_x|| <= 1; (2) L_down exact; (3) <f>_(L_down) = <P -> f(P_down)>_L; (4) v_(L_down)(r, gbar) <= v_L(r, g) for g with entries of norm <= 1, g and gbar full. An upper reduction (any field K): P -> P_up exact over K, L -> L_up at the cold tariff of K, with (2), (3), (1') P(V, s; T) <= P_up(V, s; T) for |T_x| <= 1, (4') v_L(r, g) <= v_(L_up)(r, g) for full g with |g_ix| <= 1.",
+     "hypotheses": [
+      "C a tariff on K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/ReductionAPI.lean (Residue, red, red_eq, Lower, Upper, ReductionAPI)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §2.1",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §3.3",
+      "roadmap:ArithmeticTensorProductFormula §5.1",
+      "roadmap:ArithmeticTensorProductFormula §5.3",
+      "roadmap:ArithmeticTensorProductFormula §5.4",
+      "mathlib:NormedField.valuation",
+      "mathlib:IsLocalRing.ResidueField",
+      "mathlib:IsLocalRing.residue"
+     ],
+     "api": [
+      {
+       "name": "T.red_eq",
+       "role": "characterisation",
+       "statement": "On O, xbar = ybar iff ||x - y|| < 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "junk_off_O",
+       "kind": "degenerate",
+       "statement": "xbar = 0 for ||x|| > 1 never enters (1), which asks ||T_x|| <= 1."
+      },
+      {
+       "name": "trivial_norm",
+       "kind": "degenerate",
+       "statement": "For the trivial norm, O = K, kappa = K, and both reductions are the identity on exact prices."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "Cool.Quench.limit",
+     "statement": "Let C be nonarchimedean with scale lambda on K, E finite-dimensional, P a price on E at C. (i) a -> P(L.a, T) is convex on R, q(a) = (P(L.a, T) - P(L.0, T))/a is nondecreasing on a > 0 and bounded by the cost of moving every leg to the origin, P(L.0, T) = charge||T||_C; q converges at both ends. (ii) For a limit datum (commutative ring R, i: R -> K, j: R -> F onto a field, an end, charge|i(r)|/a -> 0 if j(r) != 0 and -> -oo if j(r) = 0), P(L.a, i T)/a tends to the end value of q (or -oo when j T = 0); the limit depends only on j T, is an exact price over F, is measurable in P, and pushes laws forward to exact laws.",
+     "hypotheses": [
+      "C nonarchimedean",
+      "E finite-dimensional",
+      "limit datum as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Cool/Slope.lean (ray, diff, diff_mono, diff_bound, diff_limit, decompose, val_diff); HeckeWeil/T/Cool/Side.lean; HeckeWeil/T/Cool/Limit.lean (Quench, rate, quoteLim, limit); HeckeWeil/T/Cool/Price.lean; HeckeWeil/T/Cool/Law.lean"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §2.4",
+      "roadmap:ArithmeticTensorProductFormula §4.1",
+      "roadmap:ArithmeticTensorProductFormula §4.4",
+      "roadmap:ArithmeticTensorProductFormula §5.4",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "mathlib:ConvexOn.monotoneOn_slope_gt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_site",
+       "kind": "degenerate",
+       "statement": "With every point at the origin, q = 0 and the limit price is the entry size of the trivial absolute value."
+      },
+      {
+       "name": "non_datum",
+       "kind": "non-example",
+       "statement": "Q with the 3-adic tariff, R = Z, j onto F_2: charge|3|/a -> -oo although j(3) = 1; not a limit datum."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "T.reductionAPI",
+     "statement": "(i) If C is nonarchimedean and its absolute value is the norm of K, a lower reduction of C exists. (ii) For every field K and nonarchimedean tariff C, an upper reduction exists. (iii) For every residue datum (R, i, j) at a nonarchimedean C (|i(r)| <= 1, j onto a field, j(r) = 0 iff |i(r)| < 1) there are reductions to exact prices over F with (2), (3), P_down(V, s; j T) <= P(V, s; i T) and v_(L_down)(r, j g) <= v_L(r, i g) for i g, j g full. Construction (route): limits of P(L.a, T)/a at a -> 0 and a -> oo.",
+     "hypotheses": [
+      "C nonarchimedean; in (i) its absolute value is the norm of K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Reduction.lean (near, val_near, score_near, nearLower, ReductionAPI instance); HeckeWeil/T/Cool/Far.lean (far, score_far, farUpper); HeckeWeil/T/Score/Dominates.lean (sc_pair)"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.3",
+      "roadmap:ArithmeticTensorProductFormula §3.3",
+      "roadmap:ArithmeticTensorProductFormula §4.2",
+      "roadmap:ArithmeticTensorProductFormula §5.3",
+      "roadmap:ArithmeticTensorProductFormula §5.4",
+      "roadmap:ArithmeticTensorProductFormula §7.1"
+     ],
+     "api": [
+      {
+       "name": "T.Cool.nearLower",
+       "role": "construction",
+       "statement": "The near-end lower reduction."
+      },
+      {
+       "name": "T.Cool.farUpper",
+       "role": "construction",
+       "statement": "The far-end upper reduction."
+      }
+     ],
+     "tests": [
+      {
+       "name": "norm_hypothesis",
+       "kind": "non-example",
+       "statement": "Q with the 3-adic norm and a tariff with |.|_2: |3|_2 = 1 although 3bar = 0, so the near-end limit gives 0 a finite value."
+      },
+      {
+       "name": "scalar",
+       "kind": "computation",
+       "statement": "At one point, P(c) = lambda ln|c| <= 0 = P_up(c) for |c| <= 1; fails for |c| > 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "backings and the strip theorem",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "T.rules_every_tariff",
+     "statement": "For every field K and every tariff C on K (full or not): the scored-price rules of ArithmeticTensorProductFormula 4.1(b) (constant scores, single entries), 4.2(e), 4.3(f) (direct sums, sum bound), 4.4(g), 4.5(i), 4.5(j), and the volume rules 7.1(a) (limit, monotonicity, bound over all prices), 7.1(b) (isomorphisms, reindexing, determinants), 7.1(c) (shifts, product rule) hold at C.",
+     "hypotheses": [
+      "C any tariff"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Score/Base.lean, Product.lean, Direct.lean, Flux.lean, Transfer.lean; HeckeWeil/T/Volume/Transport.lean (net_lim, net_ge, vol_bnd, total_bnd), Law.lean (v_product, t_product), Determinant.lean (t_left), Mean.lean"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorProductFormula §4.1",
+      "roadmap:ArithmeticTensorProductFormula §4.2",
+      "roadmap:ArithmeticTensorProductFormula §4.3",
+      "roadmap:ArithmeticTensorProductFormula §4.4",
+      "roadmap:ArithmeticTensorProductFormula §4.5",
+      "roadmap:ArithmeticTensorProductFormula §7.1",
+      "gap:volume-rules-at-every-tariff"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not_full",
+       "kind": "computation",
+       "statement": "At R with the flag on (not full), v(wire_a) = 0 and wire_a (x) wire_a is the identity wire on R x D, consistent with the product rule 0 + 0."
+      },
+      {
+       "name": "single_entries",
+       "kind": "characterisation",
+       "statement": "3 e_1 has norm 3 in both norms; (3,4) has 5 and 4: the atom formula, reading the l2 norm, is the clause that needs fullness."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "T.Backing",
+     "statement": "(a) A backing of a price P on E at a tariff C on K: a field F, a ring map e: F -> K and a price Q on E at the cold tariff of F with P(M, e(A) T) <= P(L, T) + Q(A) + charge||e(A)||_op for all finite X, Y, layouts L, M, every matrix A in F^(Y x X) and T: X -> K, Q(A) the price of A read as a tensor on the product of the views of M and L. (b)(i) At a nonarchimedean tariff every price has the backing (K, id, P_up). (ii) For a number field K, exact H over K, coefficient field (F', iota) at v and t > 0, every price at C_t compatible with H has the backing (K, iota, H).",
+     "hypotheses": [
+      "C a tariff on K",
+      "in (b)(ii) K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Backing/Defs.lean (choi, Backing, dense_choi); HeckeWeil/T/Backing/Make.lean (far_mass, backing_nonarch, Compatible.backing)"
+     },
+     "prerequisites": [
+      "target:4.3",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §3.2",
+      "roadmap:ArithmeticTensorProductFormula §4.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.2"
+     ],
+     "api": [
+      {
+       "name": "T.Price.backing_nonarch",
+       "role": "existence",
+       "statement": "(b)(i)."
+      },
+      {
+       "name": "T.Compatible.backing",
+       "role": "existence",
+       "statement": "(b)(ii)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scalar",
+       "kind": "computation",
+       "statement": "X = Y a point, A = c: equality P(cT) = charge|e(c)| + P(T) with Q(c) = 0; without the operator-norm term it fails for |e(c)| > 1."
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "A the identity: P(L,T) <= P(L,T) + Q(identity), true as Q >= 0 at the cold tariff."
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "T.Strip.backed",
+     "statement": "Let C be any tariff on K and P a price on Site at C with a backing; I, O, B, D finite, g full with rows I + O, h full with rows B + D, both confined to finite s, h with as many columns as rows and tiled by k, r real, t = t_P(r, .): |B| t(g) + |D| t(g_I) + |I| t(h) + |O| t(h_B) - 1000 unit_C(r, s) ln(k + 2) |I + O| |B + D| <= t(g (x) h on the rows (I x (B + D)) + (O x B)).",
+     "hypotheses": [
+      "C any tariff",
+      "P has a backing"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Strip/Corner.lean (corner, corner_full, corner_swap, rect, backed), Complement.lean, Intermediate.lean, Archipelago.lean, Soft.lean (boost), Square.lean, Teleport.lean, Cargo.lean; HeckeWeil/T/Middle/Copy.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "roadmap:ArithmeticTensorProductFormula §3.3",
+      "roadmap:ArithmeticTensorProductFormula §4.3",
+      "roadmap:ArithmeticTensorProductFormula §5.1",
+      "roadmap:ArithmeticTensorProductFormula §5.2",
+      "roadmap:ArithmeticTensorProductFormula §5.3",
+      "roadmap:ArithmeticTensorProductFormula §5.4",
+      "roadmap:ArithmeticTensorProductFormula §6.2",
+      "roadmap:ArithmeticTensorProductFormula §7.1",
+      "roadmap:ArithmeticTensorPrices §8.1",
+      "roadmap:ArithmeticTensorPrices Layer 8",
+      "roadmap:OnlineConvexOptimization §3.2",
+      "gap:holder-inequality-for-soft-maxima"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gram",
+       "kind": "compatibility",
+       "statement": "For real G = [[1,0],[1,1]] (I first row) and H = diag(2,3) (B first row), with t = ln volume: left side ln 6 + ln 2 = ln 12, right side volume of (2,0,0,0), (0,3,0,0), (2,0,2,0) is 12."
+      },
+      {
+       "name": "empty_rows",
+       "kind": "degenerate",
+       "statement": "O and D empty: the product rule with equality and a nonnegative error."
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "T.stripAPI",
+     "statement": "(d) A law on Site at a tariff C whose support prices have backings and whose scored prices of separating views are invariant under translation by every e in Site is good. (e) The strip class: (i) for every field K and nonarchimedean tariff C, every law on Site at C is good; (ii) for full C and a good law L, the inequality of 5.3 holds for t_L with g (not h) square and tiled by k.",
+     "hypotheses": [
+      "(e)(ii) C full"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Strip.lean (mean_bound, Law.good_of_backing, StripAPI instance); HeckeWeil/T/VolAPI.lean (StripAPI); HeckeWeil/T/Compare.lean (stripIndex, Law.Good)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:ArithmeticTensorProductFormula §4.4",
+      "roadmap:ArithmeticTensorProductFormula §5.4",
+      "roadmap:ArithmeticTensorProductFormula §7.1"
+     ],
+     "api": [
+      {
+       "name": "T.Law.good_of_backing",
+       "role": "constructor",
+       "statement": "(d)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit",
+       "kind": "computation",
+       "statement": "unit_C(1, {(1,0)}) = 1 at a nonarchimedean tariff."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "volumes under a thermal family",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "construction",
+     "name": "T.Thermal.localLaw",
+     "statement": "For a number field K, an exact price H on Site over K, t > 0 and a thermal family (mu_v) for (H, the extended family, t), every place v has a law L_v on Site at the tariff of the extended coefficients at v and t with support that of mu_v, whose average is linear on all real functions, the integral on bounded mu_v-integrable functions and >= 0 on bounded functions >= 0 a.e.; its averages of bounded measurable functions (scored prices, volumes) are the integrals.",
+     "hypotheses": [
+      "K a number field",
+      "(mu_v) a thermal family for the extended family"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Apply/Prob.lean; HeckeWeil/T/Apply/Transfer.lean"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:ArithmeticTensorProductFormula §5.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.3",
+      "mathlib:riesz_extension",
+      "mathlib:MeasureTheory.Measure.support",
+      "mathlib:MeasureTheory.Measure.support_mem_ae_of_regular",
+      "mathlib:MeasureTheory.Measure.Regular"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point_mass",
+       "kind": "computation",
+       "statement": "For mu_v the point mass at P0, every such law averages bounded f to f(P0)."
+      },
+      {
+       "name": "positivity_bounded",
+       "kind": "characterisation",
+       "statement": "Positivity is asked only on bounded functions, as monotonicity on the support needs."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "T.Thermal.pf",
+     "statement": "With 6.1, R finite nonempty, I finite, r real, S finite containing the infinite places and the places above 2, g full over K with rows R, columns X, confined to s, |g_ix|_v <= 1 off S, tiled by b: X -> I, w: I -> R with sum_x e^(-w(b x)) <= |R|, eta > 0, u = s_g + eta (w o b), d > 0, U = |r| w({0} u s) + (|s| + 2) t: -(sum_S n_v)(2d (v_H(r, g rescored by u) - v_H(r, g))/eta + 20 U ln|I|) - (t^2/d) ln|X| <= sum_S n_v (v_(L_v)(r, iota_v g) - v_H(r, g)).",
+     "hypotheses": [
+      "K any number field",
+      "thermal family for the extended family",
+      "hypotheses as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Bridge/PF.lean (Thermal.paid, cold_two, Thermal.pf); Debt.lean, Gate.lean, Rebate.lean, Packet.lean, Array.lean, Rectangle.lean, Compress.lean, Sector.lean, Hub.lean"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:ArithmeticTensorProductFormula §3.3",
+      "roadmap:ArithmeticTensorProductFormula §4.3",
+      "roadmap:ArithmeticTensorProductFormula §4.4",
+      "roadmap:ArithmeticTensorProductFormula §4.5",
+      "roadmap:ArithmeticTensorProductFormula §5.3",
+      "roadmap:ArithmeticTensorProductFormula §5.4",
+      "roadmap:ArithmeticTensorProductFormula §6.2",
+      "roadmap:ArithmeticTensorProductFormula §7.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.3",
+      "roadmap:ArithmeticTensorPrices §2.2",
+      "roadmap:LargeDeviations §6.1",
+      "roadmap:BooleanFunctionAnalysis §1.1",
+      "mathlib:Real.cosh_le_exp_half_sq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coupon_above_2",
+       "kind": "computation",
+       "statement": "d = t = 1: soft_(1/2)(0, -ln 2) = 0.111572 <= 0.346574."
+      },
+      {
+       "name": "coupons_sum",
+       "kind": "computation",
+       "statement": "Q(i): t/2 + (-t + t^2/d) = -t/2 + t^2/d."
+      },
+      {
+       "name": "no_direction",
+       "kind": "degenerate",
+       "statement": "w = 0, |X| <= |R|: the difference quotient vanishes; for |I| = 1 the bound is -(t^2/d) ln|X|."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "systems and the collection's interfaces",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "T.System",
+     "statement": "A system over a number field K: an exact price H on Site over K and laws L_(v,t) at the tariffs of the extended coefficients with (good), (finite places: support prices below H on integral tensors and volumes below), (infinite places: v_L(r, iota g) - v_H(r, g) <= v_L(r, collapse of iota g)), (volumes: the inequality of 6.2), (realised: some thermal family for the extended family matches the laws).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/System.lean (Admissible, MatchesMeasure, System)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "roadmap:ArithmeticTensorProductFormula §3.3",
+      "roadmap:ArithmeticTensorProductFormula §5.1",
+      "roadmap:ArithmeticTensorProductFormula §5.3",
+      "roadmap:ArithmeticTensorProductFormula §5.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_element",
+       "kind": "computation",
+       "statement": "At one element and |c|_v <= 1 the finite-place clause reads t ln|c|_v <= 0; it fails for |c|_v > 1."
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "T.systems",
+     "statement": "For every totally complex number field K a system over K exists.",
+     "hypotheses": [
+      "K totally complex"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Proof.lean (make, systems); HeckeWeil/T/System.lean (SystemAPI); HeckeWeil/T/Apply/Transfer.lean, Coarse.lean, Arch.lean, Prob.lean"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:5.2",
+      "target:5.4",
+      "target:6.1",
+      "target:6.2",
+      "target:7.1",
+      "roadmap:ArithmeticTensorProductFormula §7.3",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "qi",
+       "kind": "computation",
+       "statement": "Q(i) has a system; its complex place has weight 1."
+      },
+      {
+       "name": "wire0",
+       "kind": "degenerate",
+       "statement": "For wire_0 the infinite-place clause reads 0 <= 0."
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "T.api",
+     "statement": "The bundle: (AP) and (BAP) (3.1), 7.2, the width rules (ArithmeticTensorProductFormula 1.3), the scored-price rules (4.1-4.6 there), comparison (6.2 there), volume rules (7.1-7.5 there), the strip class (5.4(e)), the reduction class (4.4(i)-(ii)) and fee rules (8.1-8.2 there) hold together.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HeckeWeil/T/Proof.lean (api); HeckeWeil/T/API.lean (TargetAPI, API); BSD/RADCOM/Join/Part02.lean (consumer)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:4.4",
+      "target:5.4",
+      "target:7.2",
+      "roadmap:ArithmeticTensorProductFormula §1.3",
+      "roadmap:ArithmeticTensorProductFormula §4.1",
+      "roadmap:ArithmeticTensorProductFormula §4.2",
+      "roadmap:ArithmeticTensorProductFormula §4.3",
+      "roadmap:ArithmeticTensorProductFormula §4.4",
+      "roadmap:ArithmeticTensorProductFormula §4.5",
+      "roadmap:ArithmeticTensorProductFormula §4.6",
+      "roadmap:ArithmeticTensorProductFormula §6.2",
+      "roadmap:ArithmeticTensorProductFormula §7.1",
+      "roadmap:ArithmeticTensorProductFormula §7.2",
+      "roadmap:ArithmeticTensorProductFormula §7.3",
+      "roadmap:ArithmeticTensorProductFormula §7.4",
+      "roadmap:ArithmeticTensorProductFormula §7.5",
+      "roadmap:ArithmeticTensorProductFormula §8.1",
+      "roadmap:ArithmeticTensorProductFormula §8.2"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "what the manuscripts state",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "example",
+     "name": "manuscript_flats",
+     "statement": "Comparison: ATG Theorem 5.8 (modular spectral d-flats for every d, proved by induction from the line, Proposition 5.7, against Corollary 8.5) with Layers 1-2, difference by difference (dual-test prices, base the plane, barrier instead of Corollary 8.5, paid certificates, step k -> k+1 by contradiction at one scale, explicit tower, no fixed point, z-closeness, Corollary 5.9 not in the library).",
+     "hypotheses": [],
+     "locator": {
+      "source": "ATG",
+      "where": "Definition 5.1 (p. 12), Proposition 5.7 (p. 15), Theorem 5.8 and Corollary 5.9 (p. 16), Corollary 8.5 (p. 33), Section 9 (p. 34), Section 15.4 (pp. 72-73)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:2.2",
+      "target:2.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2",
+     "kind": "example",
+     "name": "manuscript_product_formula",
+     "statement": "Comparison: OAI26RHE Theorem 3.5 (arithmetic tensor product formula) with 3.1 and 7.1-7.2, clause by clause.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Definition 3.1 (p. 113), Theorem 3.5 (p. 114)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:6.2",
+      "target:7.1",
+      "roadmap:ArithmeticTensorProductFormula §2.2",
+      "roadmap:ArithmeticTensorProductFormula §2.3",
+      "roadmap:ArithmeticTensorProductFormula §4.3",
+      "roadmap:ArithmeticTensorProductFormula §4.4",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.3",
+     "kind": "example",
+     "name": "manuscript_adelic",
+     "statement": "Comparison: ACT Theorem A.1 and OAI26RHE Theorem 3.27 as in ArithmeticTensorProductFormulaPartIII §§16.1-16.2, without the hypothesis of a flat.",
+     "hypotheses": [],
+     "locator": {
+      "source": "ACT",
+      "where": "Theorem A.1 (p. 6); OAI26RHE Theorem 3.27 (p. 125)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §16.1",
+      "roadmap:ArithmeticTensorProductFormulaPartIII §16.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.4",
+     "kind": "example",
+     "name": "manuscript_residue",
+     "statement": "Comparison: OAI26RHE Definitions 3.28 and 3.53 (near end of Layer 4) and Definition 3.22 (pressure system) with 4.4 and 7.1; the filer's searches of chapter 3 (no strip, backing, far end or volume inequality).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Definition 3.22 (p. 121), Definitions 3.28 (p. 125) and 3.53 (p. 175), Section 3.2.1.2 (p. 126), Section 3.10 (p. 301), Definition 3.151 and Lemma 3.152 (p. 304), Section 4.47 (pp. 462-463)"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "target:5.3",
+      "target:6.2",
+      "target:7.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§3.2",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§4.5",
+    "§4.6",
+    "§5.1",
+    "§5.2",
+    "§5.3",
+    "§5.4",
+    "§6.2",
+    "§7.1",
+    "§7.2",
+    "§7.3",
+    "§7.4",
+    "§7.5",
+    "§8.1",
+    "§8.2"
+   ],
+   "what": "Gaussian width, tariffs, prices, exact prices, the nonarchimedean dictionary, views and scored prices, their rules, generators, hub prices, volumes, laws and good laws, comparison, volume and fee rules"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§5.2",
+    "§7.2",
+    "§14.1",
+    "§15.1",
+    "§15.2",
+    "§16.1",
+    "§16.2"
+   ],
+   "what": "coefficient fields, compatible prices, thermal families, (AP), (BAP), flats and pull-backs, composition of spans, anchors, thermal families from anchors, the arithmetic statements given flats, comparisons"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.1",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§4.2",
+    "§5.1",
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§6.4",
+    "§7.1",
+    "§7.2",
+    "§7.3",
+    "§7.4",
+    "§8.1",
+    "§9.4",
+    "§10.4"
+   ],
+   "what": "scales and largeness, closeness, circuits and cost rules, sorting and lookup, paid functions, the objects at a scale with Feedback, fast functions, views, Speed and Trip, the four classes, deployment and stamps (a planned part of the family, ordered before this roadmap)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartV",
+   "sections": [
+    "§6.4",
+    "§7.3",
+    "§10.1"
+   ],
+   "what": "meshes, valid frames (the orientation class) and the barrier (a planned part of the family, ordered before this roadmap)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVI",
+   "sections": [
+    "§3.8",
+    "§7.1",
+    "§7.4"
+   ],
+   "what": "the strategy class and its instance under meshes (a planned part of the family, ordered before this roadmap)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVII",
+   "sections": [
+    "§11.1"
+   ],
+   "what": "the feedback class (a planned part of the family, ordered before this roadmap)"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartVIII",
+   "sections": [
+    "§14.2"
+   ],
+   "what": "the speed class (a planned part of the family, ordered before this roadmap)"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§8.1",
+    "§8.4",
+    "§9.0",
+    "§9.3"
+   ],
+   "what": "convexity, translation invariance and residue prices in the placement; dual-test prices with laws, compactness, insertion, change of field and the plane; inputs of the diagonal argument; profiles; spectral flats recorded"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§1.2",
+    "§2.4",
+    "§4.3"
+   ],
+   "what": "pull-backs of dual-test prices; inputs in both readings (status chain); the plane in prime characteristic (compared)"
+  },
+  {
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "sections": [
+    "§1.5",
+    "§3.1",
+    "§3.2",
+    "§8.3",
+    "§8.4",
+    "§10.1"
+   ],
+   "what": "derivations, gate equations, bitonic networks, batched lookup"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§2.2",
+    "§8.1",
+    "§8.4",
+    "§9.1",
+    "§9.2",
+    "Layer 8"
+   ],
+   "what": "weights of places, soft maxima, local prices and their laws; the section §8.8 this roadmap adds (gap holder-inequality-for-soft-maxima)"
+  },
+  {
+   "roadmap": "LargeDeviations",
+   "sections": [
+    "§6.1"
+   ],
+   "what": "the method of types"
+  },
+  {
+   "roadmap": "OnlineConvexOptimization",
+   "sections": [
+    "§3.2"
+   ],
+   "what": "the entropic regularizer and Hedge (Gibbs bounds)"
+  },
+  {
+   "roadmap": "BooleanFunctionAnalysis",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Walsh characters"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartX",
+   "what": "2.2(c), flats over Q on every R^k, for its Euclidean base and stars; the route of 2.2(b)"
+  },
+  {
+   "roadmap": "GaussianModelsFromPlanarPrices",
+   "what": "could name 2.3 for E-flats on every real inner product space (prose; earlier in the merge order)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "holder-inequality-for-soft-maxima",
+   "title": "Hölder's inequality for soft maxima",
+   "neededBy": [
+    "5.3"
+   ],
+   "detail": "Filed addition (filed §5 Needs). For w, w' >= 0 and families c, c' in R u {-oo} on one finite index set: soft_(w+w')(c + c') <= soft_w(c) + soft_(w')(c'); for w, w' > 0 equality iff one of (2^(c_i/w)), (2^(c'_i/w')) is a nonnegative multiple of the other; for c not identically -oo and w, w' > 0 the normalised family c' has soft_(w')(c') = 0 and soft_(w+w')(c + c') = soft_w(c). Route: Hölder with exponents (w+w')/w, (w+w')/w' (Mathlib Real.inner_le_Lp_mul_Lq_of_nonneg), equality by Young term by term (Real.young_inequality_eq_iff_of_nonneg), w = 0 or w' = 0 by monotonicity and shifts. Status T1. Written out in the README contract.",
+   "needs": "ArithmeticTensorPrices §8.1 has the bounds, monotonicity, homogeneity, associativity and the mean bound of soft maxima but no Hölder inequality and no case of equality.",
+   "supplier": "ArithmeticTensorPrices",
+   "section": "§8.8 (new, at the end of Layer 8: Prices over a valued field, after §§8.6-8.7, which ArithmeticTensorProductFormula adds there)"
+  },
+  {
+   "slug": "dilation-limits-of-local-prices",
+   "title": "Dilation limits of a local price on a Euclidean space, at both ends",
+   "neededBy": [
+    "4.1",
+    "4.3"
+   ],
+   "detail": "Filed addition (filed §4 Needs) to ArithmeticTensorPricesPartII §1.3, which is on R^2 and at the near end only. Stated as 4.1 here: convexity and the bounded monotone difference quotient on every finite-dimensional E, the near end on E, and the far end F+ with F <= F+ + lambda log2 max v(T). ArithmeticTensorPricesPartII is an open pull request, not on main, so the statement is planned in this roadmap at the generality of its home.",
+   "needs": "ArithmeticTensorPricesPartII §1.3 states the near-end limit on R^2 only and has no far end.",
+   "supplier": "ArithmeticTensorProductFormulaPartIX",
+   "section": "4.1 (Layer 4: reduction at a nonarchimedean tariff; belongs beside ArithmeticTensorPricesPartII §1.3, Layer 1: Local prices in the placement)"
+  },
+  {
+   "slug": "lane-derivations-with-slides",
+   "title": "Lane-parallel derivations with slides and their compilation",
+   "neededBy": [
+    "1.3",
+    "1.4"
+   ],
+   "detail": "Derivations of BooleanCircuitsAndBitArithmetic §1.5 on situations Sigma x G with slide steps (shifts of the lane by a fixed element), their rule systems with a unique solution (the lane form of its §3.1), and the compilation of such a sign map into a prepared network of ArithmeticTensorProductFormulaPartIV §6.3. BooleanCircuitsAndBitArithmetic is an open pull request, not on main, and its §1.5 notes that the library's moves are a kind of step it does not have; stated here as 1.3.",
+   "needs": "No roadmap states derivations with slide steps between lanes or their compilation into prepared networks.",
+   "supplier": "ArithmeticTensorProductFormulaPartIX",
+   "section": "1.3 (Layer 1: the diagonal step; belongs beside BooleanCircuitsAndBitArithmetic §1.5, Layer 1: circuits over a basis)"
+  },
+  {
+   "slug": "volume-rules-at-every-tariff",
+   "title": "Scored-price and volume rules at every tariff",
+   "neededBy": [
+    "5.1",
+    "5.3",
+    "5.4",
+    "6.1"
+   ],
+   "detail": "ArithmeticTensorProductFormula states the rules of its Layers 4 and 7 at full tariffs; the strip theorem (filed §5(c)-(d)) is stated at every tariff. The rules used (4.1(b) constant scores and single entries, 4.2(e), 4.3(f), 4.4(g), 4.5(i)-(j), 7.1(a)-(c)) do not use the lower bound of the atom formula, the one place fullness enters; the library's lemmas carry no fullness hypothesis. ArithmeticTensorProductFormula is an open pull request, not on main; stated here as 5.1.",
+   "needs": "ArithmeticTensorProductFormula §§4.1-4.5 and 7.1 are stated at full tariffs only.",
+   "supplier": "ArithmeticTensorProductFormulaPartIX",
+   "section": "5.1 (Layer 5: backings and the strip theorem; belongs beside ArithmeticTensorProductFormula §7.1, Layer 7: volume rules)"
+  }
+ ]
+}
