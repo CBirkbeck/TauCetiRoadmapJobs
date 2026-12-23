@@ -99,7 +99,8 @@
       "target:1.1",
       "roadmap:IncompressibleFluids §4.3",
       "roadmap:IncompressibleFluids §6.2",
-      "tauceti:Orientation.lambOseenVelocity"
+      "tauceti:Orientation.lambOseenVelocity",
+      "roadmap:CompressibleEulerEquations §1.2"
      ],
      "api": [
       {
@@ -213,7 +214,7 @@
       {
        "name": "biot_savart_reduction",
        "role": "compatibility",
-       "statement": "For such ω_θ the integral converges at every point and ψ solves the equation in distributions; curl(r⁻¹ψ e_θ) is the 3D Biot–Savart velocity of ω_θ e_θ (IncompressibleFluids §6.2)."
+       "statement": "For such ω_θ the integral converges at every point and ψ solves the equation in distributions on H. When moreover ω_θ e_θ ∈ L¹ ∩ L²(ℝ³) (∫_H (|ω_θ| + |ω_θ|²) r′ dr′ dz′ < ∞) and u = curl(r⁻¹ψ e_θ) ∈ H¹(ℝ³), u is the 3D Biot–Savart velocity of ω_θ e_θ (IncompressibleFluids §6.2): div u and curl u are L² functions equal to 0 and ω_θ e_θ off the null axis. The operator is the axisymmetric reduction of that law (GS24, after (2.5))."
       }
      ],
      "tests": [
@@ -241,6 +242,11 @@
        "name": "asymptotics",
        "kind": "computation",
        "statement": "F(s) = (π/2)s^(−3/2) + O(s^(−5/2)) at ∞ (F(100) ≈ 1.5251e−3) and log(8/√s) − 2 + O(s log s) at 0 (F(0.01) ≈ 2.38961)."
+      },
+      {
+       "name": "weighted_not_integrable",
+       "kind": "non-example",
+       "statement": "ω_θ = 1 on {z′ > 1, r′ < z′^0.6}: weighted integral ≤ 5/3, but ∫_H |ω_θ| r′ = ∞ and the 3D Biot–Savart integrand at x = 0 has ∫|ω|/|y|² ≥ (π/2)∫₁^∞ z′^(−0.8) = ∞; hence the L¹ ∩ L² and H¹ hypotheses."
       }
      ]
     },
@@ -255,7 +261,7 @@
      ],
      "locator": {
       "source": "HHM25",
-      "where": "(1.1)–(1.4), pp. 2–3, and Section 2"
+      "where": "(1.2), p. 3, and (2.1) in Section 2 (the symmetric four-vortex case); Section 1, p. 2 (Helmholtz's system)"
      },
      "prerequisites": [
       "roadmap:IncompressibleFluids §6.2",
@@ -482,7 +488,7 @@
      "id": "2.2",
      "kind": "definition",
      "name": "TauCeti.IsIdealMHDSolution",
-     "statement": "Classical solution (u, B, p), C¹, of ∂_tu + (u·∇)u − (B·∇)B + ∇p = 0, ∂_tB + (u·∇)B − (B·∇)u = 0, div u = div B = 0 on I × Ω (Ω open in ℝ^d or a slab). Planar form with u = (∂_yψ, −∂_xψ), B = (∂_yφ, −∂_xφ), ω = −Δψ, J = −Δφ: ∂_tφ = {ψ, φ}, ∂_tω = {ψ, ω} + {J, φ}; weak solutions of the planar form in a class X (parameter) by the stated distributional identities.",
+     "statement": "Classical solution (u, B, p), C¹, of ∂_tu + (u·∇)u − (B·∇)B + ∇p = 0, ∂_tB + (u·∇)B − (B·∇)u = 0, div u = div B = 0 on I × Ω (Ω open in ℝ^d or a slab), the classical incompressible ideal MHD system. Planar form with u = (∂_yψ, −∂_xψ), B = (∂_yφ, −∂_xφ), ω = −Δψ, J = −Δφ: ∂_tφ = {ψ, φ}, ∂_tω = {ψ, ω} + {J, φ} (LLZ26 (1.8)); weak solutions of the planar form in a class X (parameter): ∫∫ φ(∂_tη − ∇^⊥ψ·∇η) + ∫ φ₀η(0) = 0 and ∫∫ ω(∂_tη − ∇^⊥ψ·∇η) + ∫∫ J∇^⊥φ·∇η + ∫ ω₀η(0) = 0 for all test functions η, i.e. ∂_tφ = div(φ∇^⊥ψ), ∂_tω = div(ω∇^⊥ψ) − div(J∇^⊥φ); the transport terms are ∂_tη + u·∇η since u = −∇^⊥ψ.",
      "hypotheses": [
       "d ≥ 2",
       "Ω open in ℝ^d or in a periodic slab",
@@ -490,7 +496,7 @@
      ],
      "locator": {
       "source": "LLZ26",
-      "where": "Section 1.1.2, (1.8)–(1.9), p. 5; Theorem 1.6, p. 7"
+      "where": "Section 1.1.2, (1.8), p. 5 (planar form); Theorem 1.6, p. 7"
      },
      "prerequisites": [
       "target:2.1",
@@ -530,6 +536,11 @@
        "name": "compressible_induction",
        "kind": "compatibility",
        "statement": "(u·∇)B − (B·∇)u = −curl(u × B) for divergence-free u, B: the induction law of QuasilinearHyperbolicSystems §5.3."
+      },
+      {
+       "name": "weak_form_sign",
+       "kind": "computation",
+       "statement": "ψ = y, ω = 0, φ = f(x − t) (f smooth, 2π-periodic, nonconstant) is a classical solution; the first identity is ∫∫ f′η − ∫∫ f′η = 0, the second holds since J∇^⊥φ·∇η = −f″f′∂_yη; the opposite sign on ∇^⊥ψ·∇η gives 2∫∫ f′(x − t)η ≠ 0 (time-reversed system)."
       }
      ]
     },
@@ -543,7 +554,7 @@
      ],
      "locator": {
       "source": "LLZ26",
-      "where": "Section 1.1.1, (1.3)–(1.6), pp. 3–4; Section 1.1.2, p. 5"
+      "where": "Section 1.1.1, (1.3)–(1.6), pp. 3–4; Section 1.1.2, (1.9), p. 5"
      },
      "prerequisites": [
       "target:2.1",
@@ -644,7 +655,7 @@
      "id": "2.5",
      "kind": "definition",
      "name": "TauCeti.rayleighOperator",
-     "statement": "For real u ∈ C²([a, b]) and real k ≠ 0, R_{u,k}f = uf − u″Δ_k⁻¹f on L²(a, b; ℂ), Δ_k⁻¹ the inverse of ∂_y² − k² with Dirichlet conditions (weak solution through PDE §4.2). The linearised Euler vorticity equation in mode e^(ikx) is ∂_tω_k + ikR_{u,k}ω_k = 0; R_{u,k}f = cf is Rayleigh's equation for ψ = Δ_k⁻¹f.",
+     "statement": "For real u ∈ C²([a, b]) and real k ≠ 0, R_{u,k}f = uf − u″Δ_k⁻¹f on L²(a, b; ℂ), Δ_k⁻¹ the inverse of ∂_y² − k² with Dirichlet conditions (weak solution through PDE §4.2). The linearised Euler vorticity equation in mode e^(ikx) is ∂_tω_k + ikR_{u,k}ω_k = 0; R_{u,k}f = cf is Rayleigh's equation for ψ = Δ_k⁻¹f. On the periodic strip (whole line), for u, u″ bounded continuous, Δ_k⁻¹ is the Fourier multiplier −(k² + η²)⁻¹ on L²(ℝ; ℂ) (ĝ(η) = ∫ g e^(−iyη) dy; Mathlib MeasureTheory.Lp.fourierTransformₗᵢ), and R_{u,k} is given by the same formula.",
      "hypotheses": [
       "u ∈ C²([a, b]) real",
       "k ∈ ℝ ∖ {0}",
@@ -661,7 +672,8 @@
       "roadmap:PDE §4.2",
       "tauceti:TauCeti.PDE.existsUnique_isWeakSolutionDirichlet",
       "mathlib:MeasureTheory.Lp",
-      "mathlib:AddCircle.fourierCoeff"
+      "mathlib:AddCircle.fourierCoeff",
+      "mathlib:MeasureTheory.Lp.fourierTransformₗᵢ"
      ],
      "api": [
       {
@@ -756,7 +768,7 @@
      "id": "3.1",
      "kind": "definition",
      "name": "TauCeti.torusSobolevNorm",
-     "statement": "For 𝕋 = ℝ^d/Λ and s ∈ ℝ, ‖c‖²_{H^s} = |𝕋|⁻¹Σ_{ξ∈Λ*}(1 + 4π²|ξ|²)^s|c(ξ)|² on coefficient sequences; H^s(𝕋) the weighted ℓ² space with L² = H⁰ via f̂; homogeneous norm on mean-zero sequences; f̂(ξ) = |det A| mFourierCoeff(f ∘ A)(Aᵀξ).",
+     "statement": "For 𝕋 = ℝ^d/Λ and s ∈ ℝ, ‖c‖²_{H^s} = |𝕋|⁻¹Σ_{ξ∈Λ*}(1 + 4π²|ξ|²)^s|c(ξ)|² on coefficient sequences; H^s(𝕋) the weighted ℓ² space with L² = H⁰ via f̂; homogeneous norm on mean-zero sequences; f̂(ξ) = |det A| mFourierCoeff(f ∘ A)(Aᵀξ). On ℝ^d/ℤ^d this is, as a set, Tau Ceti's TauCeti.UnitAddTorus.MemSobolev s 2 (weight (1 + |n|²)^(s/2)); this target is the lattice-torus variant with the Hilbert norm normalised so that ‖f‖²_{H¹} = ‖f‖² + ‖∇f‖².",
      "hypotheses": [
       "Λ a lattice of ℝ^d (IsZLattice)",
       "s ∈ ℝ"
@@ -769,7 +781,8 @@
       "mathlib:UnitAddTorus.mFourierCoeff",
       "mathlib:AddCircle.fourierCoeff",
       "mathlib:IsZLattice",
-      "roadmap:CompressibleEulerEquations §4.1"
+      "roadmap:CompressibleEulerEquations §4.1",
+      "tauceti:TauCeti.UnitAddTorus.MemSobolev"
      ],
      "api": [
       {
@@ -787,7 +800,12 @@
       {
        "name": "parseval_H1",
        "kind": "computation",
-       "statement": "H⁰ = L²; ‖f‖²_{H¹} = ‖f‖² + ‖∇f‖²; e^(2πix) on ℝ/ℤ has H¹ norm² 1 + 4π² ≈ 40.478 (2 with the Euclidean Bessel weight)."
+       "statement": "H⁰ = L²; ‖f‖²_{H¹} = ‖f‖² + ‖∇f‖²."
+      },
+      {
+       "name": "library_unit_torus",
+       "kind": "compatibility",
+       "statement": "Against TauCeti.UnitAddTorus.MemSobolev s 2 on ℝ^d/ℤ^d: same set; ‖c‖_lib ≤ ‖c‖_{H^s} ≤ (2π)^s‖c‖_lib for s ≥ 0, reversed for s ≤ 0; e^(2πix) at s = 1: 1 + 4π² ≈ 40.478 against 2."
       },
       {
        "name": "integer_order",
@@ -878,7 +896,7 @@
      ],
      "locator": {
       "source": "JS24",
-      "where": "(1.2), p. 5"
+      "where": "(1.2), p. 5 (the forced system on 𝕋³ and the (2 + ½)-dimensional reduction); the Leray–Hopf conditions are IncompressibleFluids §4.1's"
      },
      "prerequisites": [
       "target:3.1",
@@ -932,6 +950,7 @@
      "prerequisites": [
       "target:3.1",
       "target:3.2",
+      "tauceti:TauCeti.UnitAddTorus.MemSobolev",
       "roadmap:ClassicalErgodicTheory §3.6",
       "tauceti:TauCeti.SquareChartPartition.sobolevSpace",
       "tauceti:TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le"
@@ -1124,7 +1143,7 @@
      "id": "4.2",
      "kind": "definition",
      "name": "TauCeti.IsRayleighBenardSolution",
-     "statement": "d ≥ 2, H > 0, Λ a lattice of ℝ^(d−1) or 0: classical (u, T, p) on (ℝ^(d−1)/Λ) × [0, H] with Pr⁻¹(∂_tu + u·∇u) + ∇p − Δu = Ra T e_d, div u = 0, ∂_tT + u·∇T = ΔT, u = 0 on the plates, T = 1 at the bottom, T = 0 at the top; infinite Prandtl: −Δu + ∇p = Ra T e_d. Unit-height (H = 1) and height-H (Ra = 1, cell [0, H]^(d−1)) conventions.",
+     "statement": "d ≥ 2, H > 0, Λ a lattice of ℝ^(d−1) or 0: classical (u, T, p) on (ℝ^(d−1)/Λ) × [0, H] with Pr⁻¹(∂_tu + u·∇u) + ∇p − Δu = Ra T e_d, div u = 0, ∂_tT + u·∇T = ΔT, u = 0 on the plates, T = 1 at the bottom, T = 0 at the top; infinite Prandtl: −Δu + ∇p = Ra T e_d. Unit-height (H = 1) and height-H (Ra = 1, cell [0, H]^(d−1)) conventions. For a lattice Λ the layer is the periodic slab of FluidInterfacesAndBoundaryLayersDictionary §1.1 with J = [0, H]; for Λ = 0 it is the unbounded layer ℝ^(d−1) × [0, H]. The infinite-Prandtl balance is the equation of EllipticSystemsAndElasticity §10.1's stationary Stokes system (posed there on bounded Lipschitz domains), here on the layer.",
      "hypotheses": [
       "d ≥ 2",
       "H > 0",
@@ -1259,11 +1278,10 @@
      ],
      "locator": {
       "source": "Arnold1966",
-      "where": "Sections 1 and 9, (66)–(67), p. 340"
+      "where": "Sections 1 and 9, (66)–(67), p. 340; Section 10, p. 344 (the geodesics)"
      },
      "prerequisites": [
       "roadmap:GeometricTopology §3.1",
-      "roadmap:DifferentialGeometry Layer 3",
       "roadmap:DifferentialGeometry Layer 12",
       "roadmap:IncompressibleFluids §6.1",
       "roadmap:OptimalTransport §5.9",
@@ -1316,7 +1334,7 @@
      "id": "6.1",
      "kind": "definition",
      "name": "TauCeti.Kinetic.collisionOperator",
-     "statement": "d ≥ 2, kernel B : [0, ∞) × [−1, 1] → [0, ∞] measurable, σ-representation; A(r) = ∫B dσ, Λ(r) = ∫B sin²(θ/2) dσ; Grad's cutoff A < ∞, non-cutoff integrability Λ < ∞; collision measure B dσ dv_* and increment Δψ. Q(g, f)(v) = ∫∫B(g′_*f′ − g_*f) dσ dv_* (cutoff, L¹ under ∫∫A|g_*||f| < ∞); non-cutoff: ⟨Q(g, f), φ⟩ = ∫∫g_*fK_φ on W^(2,∞), K_φ integrated over level sets, |K_φ| ≤ (|∇φ(v)||v − v_*| + ½‖∇²φ‖_∞|v − v_*|²)Λ.",
+     "statement": "d ≥ 2, kernel B : [0, ∞) × [−1, 1] → [0, ∞] measurable, σ-representation; A(r) = ∫B dσ, Λ(r) = ∫B sin²(θ/2) dσ; Grad's cutoff A < ∞, non-cutoff integrability Λ < ∞; collision measure B dσ dv_* and increment Δψ. Q(g, f)(v) = ∫∫B(g′_*f′ − g_*f) dσ dv_* (cutoff, L¹ under ∫∫A|g_*||f| < ∞); non-cutoff: ⟨Q(g, f), φ⟩ = ∫∫g_*fK_φ on W^(2,∞), K_φ integrated over level sets, |K_φ| ≤ (|∇φ(v)||v − v_*| + ½‖∇²φ‖_∞|v − v_*|²)Λ. On X × ℝ^d (X = ℝ^d or a flat torus), the collision measure on pairs is dμ(z₁, z₂, σ) = δ_{x₁−x₂} B(|v₁ − v₂|, cos θ) dσ dv₁ dv₂ dx₁ and the increment of ψ(x, v) is Δψ(z₁, z₂, σ) = ψ(x₁, v′₁) + ψ(x₂, v′₂) − ψ(z₁) − ψ(z₂); for hard spheres it agrees with the planned HardSphereDynamicsAndKineticLimits Layer 10 section on functions of the post-collisional velocities.",
      "hypotheses": [
       "d ≥ 2",
       "B ≥ 0 measurable",
@@ -1451,7 +1469,7 @@
       {
        "name": "relation_to_Lambda",
        "role": "comparison",
-       "statement": "Λ < ∞ implies the condition; equivalent for b supported in {c ≥ 0}; symmetrisation preserves Q(f, f) and the condition."
+       "statement": "For a product kernel α(r/2)b with α(r₀) > 0 for some r₀: Λ < ∞ implies the condition (α(r₀)∫(1 − c²)b ≤ 4Λ(2r₀)); equivalent for b supported in {c ≥ 0}; symmetrisation preserves Q(f, f) and the condition."
       }
      ],
      "tests": [
@@ -1479,6 +1497,11 @@
        "name": "weaker_than_Lambda",
        "kind": "non-example",
        "statement": "b(c) = (1 + c)⁻¹ in d = 3 satisfies the condition but not Λ < ∞."
+      },
+      {
+       "name": "zero_alpha",
+       "kind": "non-example",
+       "statement": "α ≡ 0 with the Rutherford b: B ≡ 0, Λ ≡ 0, yet b violates the condition; hence α(r₀) > 0."
       }
      ]
     },
@@ -1945,7 +1968,7 @@
     "6.6",
     "6.7"
    ],
-   "detail": "For ψ : X × E → ℝ, Δψ(z₁, z₂, ω) = ψ(x₁, v′₁) + ψ(x₂, v′₂) − ψ(z₁) − ψ(z₂), (v′₁, v′₂) = σ_ω(v₁, v₂); the collision measure dμ = δ_{x₁−x₂}⟨v₁ − v₂, ω⟩₊dσ_S dv₁dv₂dx₁ and its disintegration dμ_{z₁} (BGSS23 (1.2.2), (1.3.6)–(1.3.7)). Checks: Δψ = 0 on span{1, v, |v|²}; symmetric under the swap, odd under Θ, even in ω; §10.2's weak form ∫Q(g, g)ψ = ½∫∫∫⟨w − v, ω⟩₊ g g_w Δψ; d = 1: Δψ ≡ 0. Needs §§2.1, 2.2, 10.2. The filed text names this as the collision-increment unit after HardSphereDynamicsAndKineticLimits §10.2.",
+   "detail": "For ψ : X × E → ℝ, Δψ(z₁, z₂, ω) = ψ(x₁, v′₁) + ψ(x₂, v′₂) − ψ(z₁) − ψ(z₂), (v′₁, v′₂) = σ_ω(v₁, v₂); the collision measure dμ = δ_{x₁−x₂}⟨v₂ − v₁, ω⟩₊dσ_S dv₁dv₂dx₁, in the sign of §10.2's kernel ⟨w − v, ω⟩₊, and its disintegration dμ_{z₁} (BGSS23 (1.2.2), (1.3.6)–(1.3.7) write its image under ω ↦ −ω). Checks: Δψ = 0 on span{1, v, |v|²}; symmetric under the swap, odd under Θ, even in ω; §10.2's weak form ∫Q(g, g)ψ = ½∫∫∫⟨w − v, ω⟩₊ g g_w Δψ; d = 1: Δψ ≡ 0. Needs §§2.1, 2.2, 10.2. The filed text names this as the collision-increment unit after HardSphereDynamicsAndKineticLimits §10.2.",
    "needs": "A section defining the collision increment of a test function and the hard-sphere collision measure on pairs of phase-space points.",
    "supplier": "HardSphereDynamicsAndKineticLimits",
    "section": "Layer 10: The Boltzmann–Grad limit (a new section at its end)"

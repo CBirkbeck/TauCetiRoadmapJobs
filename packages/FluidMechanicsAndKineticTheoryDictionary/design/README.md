@@ -133,7 +133,7 @@ pp. 2–3; GS24, Section 2.1, (2.1), pp. 7–8.)
   radial function `∫₀^r u_r`, while the radial stream functions of §2.4 give fields with `u_r = 0`.
 
 *Needs:* Mathlib `Orientation.rotation`, `LinearIsometryEquiv`; Tau Ceti `Orientation.circularFlow`;
-CompressibleEulerEquations §§1.2 and 1.3; IncompressibleFluids §6.1.
+CompressibleEulerEquations §§1.2 and 1.3 (a Check); IncompressibleFluids §6.1.
 
 ### 1.2 The swirl velocity
 
@@ -159,7 +159,8 @@ speed; the angular speed is `u_θ/r` (CCSV26 (1.4) and (1.7), pp. 2–3).
   `u_θ e_θ · ∇(f e_r) = r⁻¹ u_θ f e_θ` and `u_θ e_θ · ∇(f e_θ) = −r⁻¹ u_θ f e_r` for radial `f` (CCSV26 (1.5)).
   For `u = x^⊥` (`u_θ = r`, `u_r = 0`) the centripetal term is `r`, the acceleration `−x` of rigid rotation.
 
-*Needs:* §1.1; IncompressibleFluids §§4.3 and 6.2; Tau Ceti `Orientation.lambOseenVelocity`.
+*Needs:* §1.1; IncompressibleFluids §§4.3 and 6.2; CompressibleEulerEquations §1.2 (a Check); Tau Ceti
+`Orientation.lambOseenVelocity`.
 
 ### 1.3 Axisymmetric flows without swirl
 
@@ -208,10 +209,12 @@ variables of `H` and need no definition of their own.
   `F′(s) = −⅛ ∫₀^(π/2) cos 2a · w_s(a)³ da` with `w_s(a) = (sin²a + s/4)^(−1/2)` decreasing in `a`, and `cos 2a`
   is odd about `π/4`.
 - For such ω_θ the integral converges absolutely at every point of `H`, and ψ solves the equation above in
-  the sense of distributions on `H`; the field `curl(r⁻¹ψ e_θ)` is then the three-dimensional Biot–Savart
-  velocity of the vorticity `ω_θ e_θ` (IncompressibleFluids §6.2), of which this operator is the
-  axisymmetric reduction: integrate the kernel `(4π)⁻¹ y × (x − y)/|x − y|³` over the circles of the
-  rotation group (GS24, the sentence after (2.5)).
+  the sense of distributions on `H`. When moreover `ω_θ e_θ ∈ L¹ ∩ L²(ℝ³)`, that is
+  `∫_H (|ω_θ| + |ω_θ|²) r′ dr′ dz′ < ∞`, and the field `u = curl(r⁻¹ψ e_θ)` lies in `H¹(ℝ³)`, u is the
+  three-dimensional Biot–Savart velocity of the vorticity `ω_θ e_θ` (IncompressibleFluids §6.2): `div u` and
+  `curl u` are `L²` functions equal to 0 and `ω_θ e_θ` off the axis, a null set, so u is solenoidal with
+  vorticity `ω_θ e_θ`. This operator is the axisymmetric reduction of that law: integrate the kernel
+  `(4π)⁻¹ y × (x − y)/|x − y|³` over the circles of the rotation group (GS24, the sentence after (2.5)).
 
 **Checks.**
 
@@ -230,6 +233,10 @@ variables of `H` and need no definition of their own.
   and the next gives `−4s^(−3/2)∫₀^(π/2) cos 2a sin²a da = (π/2) s^(−3/2)`. At `s = 100`, `F(s) ≈ 1.5251 × 10⁻³`
   against `(π/2) · 10⁻³ ≈ 1.5708 × 10⁻³`. Near 0, `F(s) = log(8/√s) − 2 + O(s log s)` (GS24 (2.7)): at
   `s = 0.01`, `F ≈ 2.38961` against `2.38203`.
+- The weighted condition does not make `ω_θ e_θ` integrable on ℝ³: `ω_θ = 1` on `{z′ > 1, r′ < z′^0.6}` and 0
+  elsewhere has weighted integral at most `⅓ ∫₁^∞ z′^(−3) z′^1.8 dz′ = 5/3`, so ψ is defined, but
+  `∫_H |ω_θ| r′ dr′ dz′ = ∫₁^∞ z′^1.2/2 dz′ = ∞`, and at `x = 0` the three-dimensional Biot–Savart integrand has
+  `∫ |ω_θ|/|y|² dy ≥ (π/2) ∫₁^∞ z′^(−0.8) dz′ = ∞`; hence the extra hypotheses of the identification above.
 
 *Needs:* §1.3; IncompressibleFluids §6.2; EllipticIntegrals §1.1; Tau Ceti `TauCeti.Real.legendreK`,
 `TauCeti.Real.legendreEc`.
@@ -242,8 +249,10 @@ equation `ż_j = (i/2π) Σ_{l≠j} Γ_l / conj(z_j − z_l)`, `j = 1, …, N`, 
 escape. Each vortex moves with the Biot–Savart velocity `Σ_{l≠j} Γ_l K₂(z_j − z_l)` of the others
 (IncompressibleFluids §6.2). With `z_j = x_j + i y_j` and
 `H(z) = −(2π)⁻¹ Σ_{j<l} Γ_jΓ_l log|z_j − z_l|`, the system reads `Γ_j ẋ_j = ∂H/∂y_j`,
-`Γ_j ẏ_j = −∂H/∂x_j` (HHM25 (1.1)–(1.4), pp. 2–3, and §2). The papers' case is `N = 4`,
-`Γ = (π, π, −π, −π)` with `z₃ = conj z₁`, `z₄ = conj z₂`.
+`Γ_j ẏ_j = −∂H/∂x_j`, as the third Check below computes. This is the classical point-vortex system,
+going back to Helmholtz (as HHM25 recall, Section 1, p. 2). The papers' case is `N = 4`,
+`Γ = (π, π, −π, −π)` with `z₃ = conj z₁`, `z₄ = conj z₂`, where the system becomes HHM25 (1.2), p. 3,
+and (2.1) in Section 2.
 
 - The vector field of the system is real-analytic on the configuration space, so the system has unique
   maximal solutions (Mathlib `IsPicardLindelof`).
@@ -333,8 +342,9 @@ Kelvin–Saffman speed.
 
 ### Dependencies
 
-§§1.1–1.3 need IncompressibleFluids §6.1 and CompressibleEulerEquations §§1.2–1.3 (for the Check on
-compressible flow); §1.2 needs IncompressibleFluids §§4.3 and 6.2; §1.4 needs IncompressibleFluids §6.2
+§§1.1 and 1.3 need IncompressibleFluids §6.1; §1.1 needs CompressibleEulerEquations §§1.2–1.3 (for the
+Check on the full system) and §1.2 needs CompressibleEulerEquations §1.2 (for the Check on the barotropic
+system); §1.2 needs IncompressibleFluids §§4.3 and 6.2; §1.4 needs IncompressibleFluids §6.2
 and EllipticIntegrals §1.1; §1.5 needs IncompressibleFluids §6.2; §1.6 needs IncompressibleFluids §6.1;
 §1.7 needs IncompressibleFluids Layer 4 (its section on Reynolds numbers). Within the layer:
 1.1 → 1.2 → 1.3 → 1.4, and 1.6 → 1.7.
@@ -394,9 +404,10 @@ for bounded u, so the period vanishes.
 - A steady Euler flow is a stationary velocity–pressure solution of
   FluidInterfacesAndBoundaryLayersDictionary §2.1 with zero force, by integration by parts.
 - The hypotheses of the stream-function form are needed. On the periodic strip `(ℝ/2πℤ) × ℝ` the
-  unbounded field `u = (−2y, 1)`, locally `∇^⊥(x − y²)`, has constant vorticity `−2`, so `{ψ, Δψ} = 0`,
-  but `(u·∇)u = (−2, 0)` is the gradient of no periodic function, and `∮ Δψ ∂_xψ dx = −4π`; on ℝ² it is
-  a steady Euler flow with `p = 2x₁`.
+  unbounded field `u = (−2y, 1)`, locally `∇^⊥(x + y²)`, has constant vorticity `2 = Δψ`, so `{ψ, Δψ} = 0`,
+  but `(u·∇)u = (−2, 0)` is the gradient of no periodic function, and `∮ Δψ ∂_xψ dx = 4π`, in agreement with
+  the strip identity of the route, `(y₂ − y₁) · 4π = ∮ u₁u₂(x, y₁) dx − ∮ u₁u₂(x, y₂) dx` for `u₁u₂ = −2y`;
+  on ℝ² it is a steady Euler flow with `p = 2x₁`.
 
 *Needs:* FluidInterfacesAndBoundaryLayersDictionary §§1.1, 1.2, 2.1, 2.2 and 6.1; IncompressibleFluids
 §6.1; Tau Ceti `Orientation.circularFlow`, `TauCeti.circularPressure`,
@@ -411,25 +422,27 @@ I, a classical solution of the incompressible ideal magnetohydrodynamic equation
 
     ∂_t u + (u·∇)u − (B·∇)B + ∇p = 0,    ∂_t B + (u·∇)B − (B·∇)u = 0,    div u = div B = 0,
 
-the magnetic field in Alfvén units and the magnetic pressure `|B|²/2` absorbed into p (LLZ26, Section 1.1.2,
-(1.8), p. 5). The planar form: on a planar domain write `u = (∂_yψ, −∂_xψ)`, `B = (∂_yφ, −∂_xφ)`,
+the magnetic field in Alfvén units and the magnetic pressure `|B|²/2` absorbed into p: the classical
+incompressible ideal MHD system, of which LLZ26 (Section 1.1.2, p. 5) write only the planar form below. The
+planar form: on a planar domain write `u = (∂_yψ, −∂_xψ)`, `B = (∂_yφ, −∂_xφ)`,
 `ω = −Δψ`, `J = −Δφ` (the steady convention of the Conventions); for `C³` stream and flux functions the
 equations are equivalent to
 
     ∂_t φ = {ψ, φ},      ∂_t ω = {ψ, ω} + {J, φ}
 
-up to adding to φ a function of t alone (LLZ26 (1.9), p. 5). A weak solution of the planar form on
+up to adding to φ a function of t alone (LLZ26 (1.8), p. 5). A weak solution of the planar form on
 `[0, T) × S`, S the periodic strip `(ℝ/2πℤ) × ℝ` or a planar domain, with data `(ω₀, φ₀)`, in a class X
 of pairs (a parameter: LLZ26 take perturbation spaces of a steady state, Theorem 1.6, p. 7), is a pair
 `(ω, φ) ∈ X` with stream and current functions ψ, J related by `ω = −Δψ`, `J = −Δφ`, such that `ω∇^⊥ψ`,
 `φ∇^⊥ψ` and `J∇^⊥φ` are locally integrable and, for every test function η compactly supported in
 `[0, T) × S`,
 
-    ∫∫ φ (∂_t η + ∇^⊥ψ·∇η) + ∫ φ₀ η(0) = 0,
-    ∫∫ ω (∂_t η + ∇^⊥ψ·∇η) − ∫∫ J ∇^⊥φ·∇η + ∫ ω₀ η(0) = 0,
+    ∫∫ φ (∂_t η − ∇^⊥ψ·∇η) + ∫ φ₀ η(0) = 0,
+    ∫∫ ω (∂_t η − ∇^⊥ψ·∇η) + ∫∫ J ∇^⊥φ·∇η + ∫ ω₀ η(0) = 0,
 
-which is the planar form written as `∂_tφ = div(φ∇^⊥ψ)`, `∂_tω = div(ω∇^⊥ψ) − div(J∇^⊥φ)`. A static
-equilibrium is a time-independent solution with `u = 0`.
+which is the planar form written as `∂_tφ = div(φ∇^⊥ψ)`, `∂_tω = div(ω∇^⊥ψ) − div(J∇^⊥φ)`, tested against η
+and integrated by parts in t and x; since the velocity is `u = −∇^⊥ψ`, the transport terms are
+`∂_tη + u·∇η`, as in §3.2. A static equilibrium is a time-independent solution with `u = 0`.
 
 - Classical planar solutions are weak solutions of the planar form; rotations, translations and the
   scaling `(u, B, p) ↦ (λu, λB, λ²p)` with `t ↦ λt` act on solutions.
@@ -449,6 +462,12 @@ equilibrium is a time-independent solution with `u = 0`.
   `∂_tB = curl(u × B)`, that of the compressible ideal MHD system of QuasilinearHyperbolicSystems §5.3
   with `div u = 0`; the momentum laws differ, the compressible one carrying the density and the
   Lorentz force `(curl B) × B = (B·∇)B − ∇(|B|²/2)`.
+- The sign of the weak form: on the strip take `ψ = y` (velocity `(1, 0)`), `ω = 0` and the travelling flux
+  function `φ = f(x − t)` with f smooth, 2π-periodic and nonconstant, so `J = −f″(x − t)`. It is a classical solution:
+  `{ψ, φ} = −f′(x − t) = ∂_tφ` and `{J, φ} = 0`. In the first identity `∇^⊥ψ = (−1, 0)`, and integrating by
+  parts gives `∫∫ f′η − ∫∫ f′η = 0`; the second holds since `J∇^⊥φ·∇η = −f″f′ ∂_yη` integrates to 0 in y.
+  With `+∇^⊥ψ·∇η` in place of `−∇^⊥ψ·∇η`, the first identity would equal `2∫∫ f′(x − t) η`, not 0 for
+  general η: that is the weak form of the time-reversed system.
 
 *Needs:* §2.1; IncompressibleFluids §6.1; FluidInterfacesAndBoundaryLayersDictionary §1.1;
 QuasilinearHyperbolicSystems §5.3.
@@ -464,7 +483,7 @@ pp. 3–4; Stuart's solution of 1967, as LLZ26 cite it). As a stream function in
 gives the Kelvin–Stuart vortex `u_ε = (∂_yψ_ε, −∂_xψ_ε)` with vorticity `ω_ε = −Δψ_ε = g(ψ_ε)`, a row of
 cat's-eye vortices, which for `ε = 0` is the hyperbolic-tangent shear layer; as a magnetic flux function
 `φ_ε = ψ_ε` with zero velocity and current `J_ε = g(φ_ε)` it is a static equilibrium of §2.2, a chain of
-magnetic islands (LLZ26, Section 1.1.2, p. 5).
+magnetic islands (LLZ26, Section 1.1.2, (1.9), p. 5).
 
 - `ψ_ε` is real-analytic on the strip, and `u_ε = (sinh y, ε sin x)/(cosh y + ε cos x)` is bounded, the
   denominator being at least `1 − ε`.
@@ -540,8 +559,16 @@ equation `R_{u,k} f = cf`, for `ψ = Δ_k⁻¹ f`, is Rayleigh's equation `(u �
 (FluidInterfacesAndBoundaryLayersDictionary §2.2), and MZ24's hypothesis 3 asks `R_{u,k}` to have no
 eigenvalue and no embedded eigenvalue.
 
-- `R_{u,k}` depends only on `k²`, commutes with complex conjugation, and is the sum of the self-adjoint
-  multiplication by u and the compact operator `−u″Δ_k⁻¹`; its essential spectrum is the range `u([a, b])`.
+On the periodic strip `(ℝ/Lℤ) × ℝ` the interval is the whole line. For a profile `u` with u and `u″` bounded
+and continuous on ℝ, `Δ_k⁻¹` is the bounded operator on `L²(ℝ; ℂ)` with Fourier multiplier `−(k² + η²)⁻¹`,
+for `ĝ(η) = ∫ g(y) e^(−iyη) dy` (with Mathlib's Plancherel transform `MeasureTheory.Lp.fourierTransformₗᵢ`, of
+kernel `e^(−2πiyξ)`, the multiplier `−(k² + 4π²ξ²)⁻¹`), the inverse of `∂_y² − k²` from `H²(ℝ)` onto
+`L²(ℝ)`; `R_{u,k}` is defined by the same formula on `L²(ℝ; ℂ)`, and the mode equation
+`∂_tω_k + ik R_{u,k} ω_k = 0` is the linearisation on the strip.
+
+- `R_{u,k}` depends only on `k²` and commutes with complex conjugation. On `[a, b]` it is the sum of the
+  self-adjoint multiplication by u and the compact operator `−u″Δ_k⁻¹`, and its essential spectrum is the
+  range `u([a, b])`.
 
 **Checks.**
 
@@ -550,14 +577,16 @@ eigenvalue and no embedded eigenvalue.
 - `Δ_k⁻¹` is bounded, self-adjoint and negative, with `‖Δ_k⁻¹‖ = (k² + π²/(b − a)²)⁻¹ ≤ 1/k²`: the
   eigenfunctions of `Δ_k` are `sin(nπ(y − a)/(b − a))` with eigenvalues `−k² − n²π²/(b − a)²`, and
   `∫|ψ′|² + k²∫|ψ|² ≥ k²∫|ψ|²` gives the cruder bound directly. For `k = 1` on `[0, 1]`,
-  `‖Δ_k⁻¹‖ = 1/(1 + π²) ≈ 0.0920`.
+  `‖Δ_k⁻¹‖ = 1/(1 + π²) ≈ 0.0920`. On the whole line `‖Δ_k⁻¹‖ = sup_η (k² + η²)⁻¹ = 1/k²`, the limit of the
+  interval values as `b − a → ∞`, and `Δ_k⁻¹` has no eigenvalue there.
 - Linearising `∂_tω + v·∇ω = 0` about `(u(y), 0)`, whose vorticity is `−u′`, with the perturbation
   `v = ∇^⊥ψ`, `ω = Δψ`, and taking the mode `e^(ikx)`, gives `∂_tω_k + ik(uω_k − u″ψ_k) = 0` with
   `ψ_k = Δ_k⁻¹ω_k`; no-penetration, `∂_xψ = 0` on the walls, is `ψ_k(a) = ψ_k(b) = 0` for `k ≠ 0`.
 - MZ24's operator `u Id − u″Δ⁻¹` (hypothesis 3) is `R_{u,k}` mode by mode.
 
 *Needs:* FluidInterfacesAndBoundaryLayersDictionary §§1.1, 1.2 and 2.2; PDE §4.2; Tau Ceti
-`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet`; Mathlib `MeasureTheory.Lp`, `AddCircle.fourierCoeff`.
+`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet`; Mathlib `MeasureTheory.Lp`, `AddCircle.fourierCoeff`,
+`MeasureTheory.Lp.fourierTransformₗᵢ`.
 
 ### 2.6 Inviscid damping
 
@@ -626,7 +655,10 @@ and `L²(𝕋) ⊆ H^s(𝕋)` for `s ≤ 0`. The mean-zero subspace `H^s₀(𝕋
 homogeneous norm uses the weight `(4π²|ξ|²)^s`. On `(ℝ/2πℤ)^d` the weight is `(1 + |k|²)^s` with
 `k = 2πξ ∈ ℤ^d`. The Fourier coefficients of a lattice torus are computed on Mathlib's unit torus: for a
 basis matrix A of Λ, `f̂(ξ) = |det A| · mFourierCoeff (f ∘ A) (Aᵀξ)` (Mathlib `UnitAddTorus.mFourierCoeff`,
-`IsZLattice`). The orders used are CR26's, (1.3)–(1.4), pp. 1–2.
+`IsZLattice`). The orders used are CR26's, (1.3)–(1.4), pp. 1–2. On the unit torus `ℝ^d/ℤ^d` the space is
+Tau Ceti's periodic Bessel-potential space `TauCeti.UnitAddTorus.MemSobolev s 2`, whose coefficient weight is
+`(1 + |n|²)^(s/2)`: the two are the same set of sequences, and this section is the variant on every lattice
+torus with a Hilbert norm normalised so that `‖f‖²_{H¹} = ‖f‖²_{L²} + ‖∇f‖²_{L²}`.
 
 - `H^t(𝕋) ⊆ H^s(𝕋)` with `‖·‖_{H^s} ≤ ‖·‖_{H^t}` for `s ≤ t`; the trigonometric polynomials are dense in
   every `H^s`; `∂_j` is bounded from `H^(s+1)` to `H^s`; translations act isometrically.
@@ -635,9 +667,13 @@ basis matrix A of Λ, `f̂(ξ) = |det A| · mFourierCoeff (f ∘ A) (Aᵀξ)` (M
 **Checks.**
 
 - `H⁰ = L²` with equal norms (Parseval on the unit torus after the change of variables `x = Ay`), and
-  `‖f‖²_{H¹} = ‖f‖²_{L²} + ‖∇f‖²_{L²}`, since `∇f` has coefficients `2πiξ f̂(ξ)`. On `ℝ/ℤ`, `f = e^(2πix)` has
-  `‖f‖²_{H¹} = 1 + 4π² ≈ 40.478`; the weight `(1 + |ξ|²)^s` of Mathlib's Bessel-potential scale on ℝ^d,
-  read on the torus, would give 2.
+  `‖f‖²_{H¹} = ‖f‖²_{L²} + ‖∇f‖²_{L²}`, since `∇f` has coefficients `2πiξ f̂(ξ)`.
+- Against `TauCeti.UnitAddTorus.MemSobolev s 2` on `ℝ^d/ℤ^d` (`ξ = n ∈ ℤ^d`, `|𝕋| = 1`): by Parseval, c lies
+  in it exactly when `‖c‖²_lib = Σ_n (1 + |n|²)^s |c(n)|²` is finite, and `1 + |n|² ≤ 1 + 4π²|n|² ≤ 4π²(1 + |n|²)`
+  gives `‖c‖_lib ≤ ‖c‖_{H^s} ≤ (2π)^s ‖c‖_lib` for `s ≥ 0` and `(2π)^s ‖c‖_lib ≤ ‖c‖_{H^s} ≤ ‖c‖_lib` for
+  `s ≤ 0`: the same space, with norms equal only at `s = 0`. On `ℝ/ℤ`, `f = e^(2πix)` at `s = 1` has
+  `‖f‖²_{H¹} = 1 + 4π² ≈ 40.478` against `‖f‖²_lib = 2`; a definition with the library's weight would lose the
+  identity `‖f‖²_{H¹} = ‖f‖²_{L²} + ‖∇f‖²_{L²}`, which gives `1 + 4π²` here.
 - Against CompressibleEulerEquations §4.1's `Hᵏ_Λ` for a full lattice Λ: the norms are equal for
   `k = 0, 1` and equivalent for `k ≥ 2`, since `Σ_{|α|≤k} |(2πξ)^α|²` and `(1 + 4π²|ξ|²)^k` are comparable
   with constants depending on d and k; for `d = 2`, `k = 2` and `2πξ = (1, 1)` the two weights are 6 and 9.
@@ -646,8 +682,8 @@ basis matrix A of Λ, `f̂(ξ) = |det A| · mFourierCoeff (f ∘ A) (Aᵀξ)` (M
 - Log-convexity: `‖c‖_{H^(θs₀+(1−θ)s₁)} ≤ ‖c‖^θ_{H^(s₀)} ‖c‖^(1−θ)_{H^(s₁)}` for `θ ∈ [0, 1]`, by Hölder's
   inequality on the coefficients.
 
-*Needs:* Mathlib `UnitAddTorus.mFourierCoeff`, `AddCircle.fourierCoeff`, `IsZLattice`;
-CompressibleEulerEquations §4.1.
+*Needs:* Mathlib `UnitAddTorus.mFourierCoeff`, `AddCircle.fourierCoeff`, `IsZLattice`; Tau Ceti
+`TauCeti.UnitAddTorus.MemSobolev`; CompressibleEulerEquations §4.1.
 
 ### 3.2 Transport and advection–diffusion on a flat torus
 
@@ -703,7 +739,8 @@ almost every time, with
 
 for every smooth divergence-free φ on `[0, T) × 𝕋` compactly supported in time: IncompressibleFluids §4.1's
 identity, read on the torus. A Leray–Hopf solution is a weak solution with `‖u(t) − u₀‖_{L²} → 0` as
-`t → 0⁺` and `‖u(t)‖² + 2ν∫₀^t ‖∇u‖² ≤ ‖u₀‖² + 2∫₀^t ⟨f, u⟩` for almost every t (JS24 (1.2), p. 5). The
+`t → 0⁺` and `‖u(t)‖² + 2ν∫₀^t ‖∇u‖² ≤ ‖u₀‖² + 2∫₀^t ⟨f, u⟩` for almost every t, the conditions of
+IncompressibleFluids §4.1 read on the torus; the forced system on `𝕋³` is JS24 (1.2), p. 5. The
 whole-space notion of IncompressibleFluids §4.1 is not periodic, and IncompressibleFluids states nothing
 periodic; this section is its periodic counterpart.
 
@@ -765,8 +802,8 @@ velocity of the two-dimensional Navier–Stokes equations with degenerate stocha
 - Mixing with exponent `s₁` implies it with every `s > 0`: for `s > s₁` trivially, and for `s < s₁` with
   rate `γs/s₁`, by log-convexity (§3.1) between `H^(−s₁)` and L² and `‖φ₀‖_{L²} ≤ ‖φ₀‖_{H^(s′)}` (CR26 p. 2).
 
-*Needs:* §§3.1 and 3.2; ClassicalErgodicTheory §3.6; Tau Ceti `TauCeti.SquareChartPartition.sobolevSpace`,
-`TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`.
+*Needs:* §§3.1 and 3.2; ClassicalErgodicTheory §3.6; Tau Ceti `TauCeti.UnitAddTorus.MemSobolev`,
+`TauCeti.SquareChartPartition.sobolevSpace`, `TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`.
 
 ### 3.5 Anomalous dissipation
 
@@ -879,9 +916,10 @@ the part of `Ra^(1/3)` (OttoSeis2011, Section 1.2, the paragraph before (7); CM2
 
 ### 4.2 Rayleigh–Bénard convection
 
-Let `d ≥ 2`, `H > 0`, and let Λ be a lattice of `ℝ^(d−1)` or `Λ = 0` (the unbounded layer); the layer is
-the periodic slab `Ω_H = (ℝ^(d−1)/Λ) × [0, H]` of FluidInterfacesAndBoundaryLayersDictionary §1.1, with
-horizontal variable `x′` and vertical variable `x_d`. For `Ra > 0` and `Pr ∈ (0, ∞]`, a classical solution of
+Let `d ≥ 2`, `H > 0`, and let Λ be a lattice of `ℝ^(d−1)` or `Λ = 0`. The layer `Ω_H = (ℝ^(d−1)/Λ) × [0, H]`
+is, for a lattice, the periodic slab of FluidInterfacesAndBoundaryLayersDictionary §1.1 with `J = [0, H]`,
+and, for `Λ = 0`, the unbounded layer `ℝ^(d−1) × [0, H]`, the closure of an open set of ℝ^d; its horizontal
+variable is `x′` and its vertical variable `x_d`. For `Ra > 0` and `Pr ∈ (0, ∞]`, a classical solution of
 Rayleigh–Bénard convection on a time interval `[0, T)` is a triple `(u, T, p)` of a velocity, a temperature
 and a pressure, continuously differentiable in time and twice in space on `(0, T) × Ω_H` and continuous up
 to `t = 0` and to the plates, with
@@ -890,8 +928,9 @@ to `t = 0` and to the plates, with
 
 `u = 0` on both plates (the no-slip condition of FluidInterfacesAndBoundaryLayersDictionary §1.3 in its
 pointwise form), `T = 1` on `{x_d = 0}` and `T = 0` on `{x_d = H}`. At infinite Prandtl number (`Pr = ∞`)
-the momentum equation is the quasi-static Stokes balance `−Δu + ∇p = Ra T e_d`, at each time the
-stationary Stokes system of EllipticSystemsAndElasticity §10.1 with viscosity 1 and force `Ra T e_d`. The
+the momentum equation is the quasi-static Stokes balance `−Δu + ∇p = Ra T e_d`, `div u = 0`, at each time
+the equation of the stationary Stokes system of EllipticSystemsAndElasticity §10.1 with viscosity 1 and force
+`Ra T e_d`, posed here on the layer (that section poses it on bounded Lipschitz domains with `u ∈ H¹₀`). The
 unit-height convention has `H = 1`; the height-H convention has buoyancy coefficient 1 (`Ra = 1`), period
 cell `[0, H]^(d−1)` and H as parameter (OttoSeis2011 (1)–(4), §1.1; CM25 (1)–(6), pp. 1–2). The papers'
 case is `d = 3` at infinite Prandtl number in the height-H convention.
@@ -989,7 +1028,7 @@ where `|·|` is the Riemannian norm and `u_s = (∂_sγ_s) ∘ γ_s⁻¹` is the
 `d(φ₀, φ₁)` is the infimum of the lengths of the paths from `φ₀` to `φ₁`, and `+∞` if there is none
 (Arnold1966, Sections 1 and 9, (66)–(67), p. 340). It is the path distance of the right-invariant Riemannian metric
 on `D_μ(M)` whose inner product at the identity is Arnold's `∫_M ⟨v₁, v₂⟩ dμ` on divergence-free fields tangent
-to the boundary, whose geodesics are the incompressible Euler flows on M (Arnold1966, Section 9); it is not the L²
+to the boundary, whose geodesics are the incompressible Euler flows on M (Arnold1966, Section 10, p. 344); it is not the L²
 norm of `φ₁ − φ₀`.
 
 - d is an extended pseudometric on `D_μ(M)`: symmetric (reverse the path), with the triangle inequality
@@ -1013,7 +1052,7 @@ norm of `φ₁ − φ₀`.
   OptimalTransport §7.4 for a connected compact boundaryless M with normalised volume) has `T = id` and
   `u = φ`: the identity is the optimal map from μ to itself.
 
-*Needs:* GeometricTopology §3.1; DifferentialGeometry Layers 3 and 12; IncompressibleFluids §6.1;
+*Needs:* GeometricTopology §3.1; DifferentialGeometry Layer 12; IncompressibleFluids §6.1;
 OptimalTransport §§5.9 and 7.4; Tau Ceti `TauCeti.Diff`, `TauCeti.riemannianVolume`.
 
 ### Examples
@@ -1023,8 +1062,8 @@ rotation path `x ↦ R_{as}x`, of length `|a|(∫|x|² dx)^(1/2)`.
 
 ### Dependencies
 
-§5.1 needs GeometricTopology §3.1, DifferentialGeometry Layers 3 and 12 (time-dependent flows, the Riemannian
-volume and divergence), IncompressibleFluids §6.1 (volume-preserving flows of divergence-free fields) and
+§5.1 needs GeometricTopology §3.1, DifferentialGeometry Layer 12 (the Riemannian volume and divergence; the
+paths are data, so no flow is used), IncompressibleFluids §6.1 (volume-preserving flows of divergence-free fields) and
 OptimalTransport §§5.9 and 7.4 (a Check).
 
 ## Layer 6: collisional kinetic equations
@@ -1041,7 +1080,14 @@ every r, and the non-cutoff integrability if `Λ(r) < ∞` for every r. A produc
 `B(r, cos θ) = α(r/2) b(cos θ)` with `α ≥ 0` and an angular kernel `b ≥ 0` (ISV26 p. 2). The collision measure
 of B at v is `dμ_v(v_*, σ) = B(|v − v_*|, cos θ) dσ dv_*`, and the collision increment of a function ψ of the
 velocity is `Δψ(v, v_*, σ) = ψ(v′) + ψ(v′_*) − ψ(v) − ψ(v_*)`, the increment of HardSphereDynamicsAndKineticLimits
-Layer 10 (its section on collision increments) read in the σ-representation.
+Layer 10 (its section on collision increments) read in the σ-representation. On a phase space `X × ℝ^d`, with
+position space X equal to ℝ^d or a flat torus and Lebesgue measure dx, the collision measure on pairs of
+phase-space points `z_i = (x_i, v_i)` is `dμ(z₁, z₂, σ) = δ_{x₁−x₂} B(|v₁ − v₂|, cos θ) dσ dv₁ dv₂ dx₁`, the image
+of `dx ⊗ dv₁ ⊗ dμ_{v₁}(v₂, σ)` under `(x, v₁, v₂, σ) ↦ ((x, v₁), (x, v₂), σ)`, and the increment of a function
+ψ on phase space is `Δψ(z₁, z₂, σ) = ψ(x₁, v′₁) + ψ(x₂, v′₂) − ψ(z₁) − ψ(z₂)`, `(v′₁, v′₂)` being the
+post-collisional pair of `(v₁, v₂, σ)`. For hard spheres, with the σ-kernel of the third Check below, μ and the
+collision measure of that section of HardSphereDynamicsAndKineticLimits Layer 10 give the same integral to every
+function of `(z₁, z₂)` and the post-collisional velocities, by the change of variables of that Check.
 
 The bilinear collision operator is
 
@@ -1136,11 +1182,12 @@ for one, equivalently every, unit vector e, that is `∫₀^π b(cos θ) sin²θ
 p. 2). Unlike Grad's cutoff `∫ b dσ < ∞`, it allows non-integrable grazing singularities, for which the
 collision operator is defined through cancellations (§6.1).
 
-- For a product kernel `α(r/2) b`, the non-cutoff integrability of §6.1 implies the condition, since
-  `sin²θ = 4 sin²(θ/2) cos²(θ/2) ≤ 4 sin²(θ/2)`; for b supported in `{c ≥ 0}` the two are equivalent, since
-  `sin²θ ≥ 2 sin²(θ/2)` there. The quadratic operator `Q(f, f)` is unchanged when b is replaced by its
-  symmetrisation `(b(c) + b(−c)) 1_{c≥0}`, because `σ ↦ −σ` exchanges `v′` and `v′_*`, and the symmetrisation
-  preserves the condition.
+- For a product kernel `α(r/2) b` with `α(r₀) > 0` for some `r₀ ≥ 0`, the non-cutoff integrability of §6.1
+  implies the condition, since `sin²θ = 4 sin²(θ/2) cos²(θ/2) ≤ 4 sin²(θ/2)` gives
+  `α(r₀) ∫ (1 − ⟨e, σ⟩²) b dσ ≤ 4Λ(2r₀)`; for such kernels with b supported in `{c ≥ 0}` the two are
+  equivalent, since `sin²θ ≥ 2 sin²(θ/2)` there and `Λ(r) = α(r/2) ∫ b sin²(θ/2) dσ`. The quadratic
+  operator `Q(f, f)` is unchanged when b is replaced by its symmetrisation `(b(c) + b(−c)) 1_{c≥0}`,
+  because `σ ↦ −σ` exchanges `v′` and `v′_*`, and the symmetrisation preserves the condition.
 
 **Checks.**
 
@@ -1153,6 +1200,9 @@ collision operator is defined through cancellations (§6.1).
 - Independence of e follows from the rotation invariance of dσ.
 - The condition is weaker than the non-cutoff integrability: in `d = 3`, `b(c) = (1 + c)⁻¹` has
   `∫(1 − c²) b(c) dc = ∫(1 − c) dc < ∞` but `∫ b(c)(1 − c)/2 dc = ∞`, the singularity sitting at `θ = π`.
+- The hypothesis `α(r₀) > 0` is needed: the product kernel with `α ≡ 0` and the Rutherford angular kernel
+  has `B ≡ 0`, so `Λ ≡ 0` and the non-cutoff integrability holds, while b violates the condition (previous
+  Checks).
 
 *Needs:* §6.1; HardSphereDynamicsAndKineticLimits §2.2; Mathlib `MeasureTheory.Measure.toSphere`.
 
@@ -1222,7 +1272,9 @@ ExponentialIntegrators §1.1 on a space of test functions, and `∂_s U^*(t, s)�
 
     C_t(h, k) = ½ ∫ f_t(z₁) f_t(z₂) Δh Δk dμ(z₁, z₂, σ)
 
-for binary collisions (BGSS23 (1.3.5)–(1.3.7), pp. 5–6). For a centred Gaussian initial field `ζ₀` with
+for binary collisions, with μ the collision measure on pairs of phase-space points and Δ the increment of
+§6.1 (BGSS23 (1.3.5)–(1.3.7), pp. 5–6, for hard spheres, where μ is that of HardSphereDynamicsAndKineticLimits
+Layer 10, its section on collision increments). For a centred Gaussian initial field `ζ₀` with
 covariance `C₀`, independent of η, a weak solution is a centred Gaussian process `(ζ_t(h))` indexed by times
 and test functions (Mathlib `ProbabilityTheory.IsGaussianProcess`; WienerChaosAndMalliavinCalculus §1.1)
 with
@@ -1267,7 +1319,7 @@ the sense of HardSphereDynamicsAndKineticLimits §10.3 with this right side in p
 - In dimension 1 the hard-sphere collision exchanges the two velocities, so `Δp = 0`, the collision term
   vanishes, and the equation is free transport.
 - The right side is the derivative in p of BGSS23's `H(φ, p) = ½ ∫ φ(z₁) φ(z₂)(e^(Δp) − 1) dμ`, formally, by the
-  change of variables of §6.1 (BGSS23 (1.4.4)–(1.4.6)).
+  change of variables of §6.1 (BGSS23 (1.4.2), p. 8, and (1.4.6), p. 9).
 
 *Needs:* §6.1; HardSphereDynamicsAndKineticLimits §§2.1, 3.4, 10.2 and 10.3; HardSphereDynamicsAndKineticLimits
 Layer 10 (its section on collision increments).
@@ -1337,7 +1389,11 @@ Theorem 1.2 and Corollaries 1.3–1.4: §§3.1, 3.2, 3.4 and 3.6); anomalous dis
 Shnirelman's and Brenier's theorems on the L² distance (§5.1); monotonicity of the Fisher information and
 global smooth solutions (ISV26 Theorem 1.1, GuillenSilvestre2025 Theorems 1.1–1.2: §§6.1–6.4 and 6.8); and
 fluctuations and large deviations of the hard-sphere gas (BGSS23 Theorems 2–3: §§6.5–6.7), the consumer
-that HardSphereDynamicsAndKineticLimits names among its own downstream consumers.
+that HardSphereDynamicsAndKineticLimits names among its own downstream consumers. The sections named are
+needed, not sufficient: a consumer still defines the solution concepts and function spaces its theorem uses
+beyond them, for instance the mild solutions of the axisymmetric vorticity equation with a Dirac mass as
+initial vorticity (GS24 (2.3), (2.8) and Theorem 2.1, pp. 8–9), and the Gevrey norms and the embedded
+eigenvalues of `R_{u,k}` of MZ24 Theorem 1.1.
 
 ## Scope and ownership
 
@@ -1347,7 +1403,9 @@ Biot–Savart operator, the point-vortex system, vortex filaments and the Kelvin
 steady Euler flows on open sets of ℝⁿ and of periodic slabs with their planar stream-function form, the
 incompressible ideal MHD equations with their planar flux-function form and its weak solutions, Kelvin–Stuart
 vortices, locally radial flows, the Rayleigh operator and inviscid damping (Layer 2); Sobolev norms of every
-real order, transport, advection–diffusion and Leray–Hopf solutions on flat tori (transport and mixing also on
+real order on lattice tori (on the unit torus the space is already in Tau Ceti as
+`TauCeti.UnitAddTorus.MemSobolev` at `p = 2`, and §3.1 differs from it by its Hilbert norm, normalised by the
+derivative), transport, advection–diffusion and Leray–Hopf solutions on flat tori (transport and mixing also on
 compact boundaryless Riemannian manifolds), exponential mixing,
 anomalous dissipation and the Batchelor laws with the white-in-time forced scalar (Layer 3); the Rayleigh and
 Prandtl numbers, Rayleigh–Bénard convection, long-time horizontal averages and the Nusselt number (Layer 4);
@@ -1396,7 +1454,7 @@ Boundaries with other roadmaps:
   axisymmetric Biot–Savart kernel through them.
 - DifferentialGeometry owns time-dependent flows (its item 3.5), divergence (12.3) and the Riemannian volume
   (12.4); GeometricTopology §3.1 owns the topological group `Diff(M)`; OptimalTransport §§5.9 and 7.4 own the
-  polar factorizations. §5.1 consumes them.
+  polar factorizations. §3.2 consumes the flows, and §5.1 the rest.
 - PDE §4.2 owns the coercive weak Dirichlet problem, used for `Δ_k⁻¹`; ExponentialIntegrators §1.1 owns
   evolution families and WienerChaosAndMalliavinCalculus §1.1 isonormal Gaussian processes, used in §6.6;
   StochasticCalculus §1.1 owns Brownian motion, used in §3.6; EllipticSystemsAndElasticity §10.1 owns the
@@ -1407,7 +1465,8 @@ Boundaries with other roadmaps:
 
 ### From Mathlib
 
-- `EuclideanSpace`, `LinearIsometryEquiv`, `Orientation.rotation` and `Orientation.rightAngleRotation`
+- `EuclideanSpace`, `LinearIsometryEquiv`, `Orientation.rotation`
+  (`Mathlib/Geometry/Euclidean/Angle/Oriented/Rotation.lean`) and `Orientation.rightAngleRotation`
   (`Mathlib/Analysis/InnerProductSpace/TwoDim.lean`): the plane, rotations and the quarter turn of §§1.1–1.5.
 - `crossProduct` (`Mathlib/LinearAlgebra/CrossProduct.lean`): §§1.3 and 1.6.
 - `curveIntegral` (`Mathlib/MeasureTheory/Integral/CurveIntegral/Basic.lean`) and
@@ -1418,12 +1477,15 @@ Boundaries with other roadmaps:
 - `AddCircle.fourierCoeff`, `UnitAddTorus.mFourierCoeff` (`Mathlib/Analysis/Fourier/AddCircleMulti.lean`) and
   `IsZLattice`: Fourier coefficients on lattice tori, §§2.5 and 3.1–3.6.
 - `MeasureTheory.Lp`, `intervalIntegral`, `Filter.limsup`, `MeasureTheory.integral`, `fderiv`: §§2.5, 4.3, 6.8.
+- `MeasureTheory.Lp.fourierTransformₗᵢ` (`Mathlib/Analysis/Fourier/LpSpace.lean`): the Plancherel transform on
+  `L²(ℝ)`, for the whole-line `Δ_k⁻¹` of §2.5.
 - `MeasureTheory.Measure.toSphere` (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean`): the sphere
   measure of Layer 6.
 - `Matrix.trace`, `Submodule.starProjection`: the Landau kernel of §6.4.
 - `ProbabilityTheory.IsGaussianProcess`: the Boltzmann–Langevin process of §6.6.
 - Mathlib's Bessel-potential spaces (`TemperedDistribution.MemSobolev`) live on Euclidean spaces and carry the
-  weight `(1 + |ξ|²)^s`; the torus norms of §3.1 are defined here, and a Check of §3.1 compares the two weights.
+  weight `(1 + |ξ|²)^s`; on the unit torus Tau Ceti has the periodic scale (below), and §3.1 defines the
+  Hilbert norms on lattice tori in the normalisation of the derivative.
 
 ### From Tau Ceti
 
@@ -1443,6 +1505,10 @@ At the pinned revision, all under `TauCeti/`:
   (`Analysis/SpecialFunctions/EllipticIntegral/Legendre.lean`): the complete elliptic integrals, §1.4.
 - `TauCeti.PDE.existsUnique_isWeakSolutionDirichlet` (`Analysis/PDE/DirichletProblem.lean`): the weak Dirichlet
   problem behind `Δ_k⁻¹`, §2.5.
+- `TauCeti.UnitAddTorus.MemSobolev` and `TauCeti.UnitAddTorus.memSobolev_zero_iff`
+  (`Analysis/Sobolev/Torus/Basic.lean`): the periodic Bessel-potential space `H^{s,p}` on the unit torus
+  `UnitAddTorus d`, for every real s, with the weight `(1 + |n|²)^(s/2)` on the coefficients; at `p = 2` it is,
+  as a set, §3.1's `H^s` of `ℝ^d/ℤ^d`, §3.1 being the lattice-torus variant with a Hilbert norm.
 - `TauCeti.timeDependentFlowOf` (`Geometry/Manifold/Flow/TimeDependent.lean`): time-dependent flows, §3.2.
 - `TauCeti.SquareChartPartition.sobolevSpace` and `TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`
   (`Geometry/Manifold/VectorBundle/Sobolev/BesselPotential.lean`): Sobolev spaces of every real order on a compact
@@ -1499,10 +1565,11 @@ Conventions.
 and the collision measure.** For `ψ : X × E → ℝ`, `z_i = (x_i, v_i)` and a unit vector ω, the collision
 increment is `Δψ(z₁, z₂, ω) = ψ(x₁, v′₁) + ψ(x₂, v′₂) − ψ(z₁) − ψ(z₂)` with `(v′₁, v′₂) = σ_ω(v₁, v₂)`, and for a
 function of the velocity alone `Δψ(v, w, ω) = ψ(v′) + ψ(w′) − ψ(v) − ψ(w)`. The collision measure on
-`(X × E)² × S^(d−1)` is `dμ(z₁, z₂, ω) = δ_{x₁−x₂} ⟨v₁ − v₂, ω⟩₊ dσ_S(ω) dv₁ dv₂ dx₁`, the image of
-`μ_X ⊗ vol ⊗ vol ⊗ ⟨v₁ − v₂, ω⟩₊σ_S` under `(x, v₁, v₂, ω) ↦ ((x, v₁), (x, v₂), ω)`, and its disintegration at
-`z₁` is `dμ_{z₁}(z₂, ω) = δ_{x₂−x₁} ⟨v₁ − v₂, ω⟩₊ dσ_S(ω) dv₂ dx₂` (BGSS23 (1.2.2) and (1.3.6)–(1.3.7), pp. 4
-and 6). Checks: `Δψ = 0` for `ψ ∈ span{1, v₁, …, v_d, |v|²}`, by HardSphereDynamicsAndKineticLimits §2.1's conservation laws; Δψ is invariant under
+`(X × E)² × S^(d−1)` is `dμ(z₁, z₂, ω) = δ_{x₁−x₂} ⟨v₂ − v₁, ω⟩₊ dσ_S(ω) dv₁ dv₂ dx₁`, with the sign of
+HardSphereDynamicsAndKineticLimits §10.2's kernel `⟨w − v, ω⟩₊`, the image of `μ_X ⊗ vol ⊗ vol ⊗ ⟨v₂ − v₁, ω⟩₊σ_S` under
+`(x, v₁, v₂, ω) ↦ ((x, v₁), (x, v₂), ω)`, and its disintegration at `z₁` is
+`dμ_{z₁}(z₂, ω) = δ_{x₂−x₁} ⟨v₂ − v₁, ω⟩₊ dσ_S(ω) dv₂ dx₂`; BGSS23 (1.2.2) and (1.3.6)–(1.3.7), pp. 4 and 6,
+write the image of this measure under `ω ↦ −ω`, with `⟨v₁ − v₂, ω⟩₊`. Checks: `Δψ = 0` for `ψ ∈ span{1, v₁, …, v_d, |v|²}`, by HardSphereDynamicsAndKineticLimits §2.1's conservation laws; Δψ is invariant under
 `ω ↦ −ω`, symmetric under the swap `(z₁, z₂, ω) ↦ (z₂, z₁, −ω)` and changes sign under the involution Θ of HardSphereDynamicsAndKineticLimits §2.2,
 so the measures with `⟨v₁ − v₂, ω⟩₊` and with `⟨v₂ − v₁, ω⟩₊` integrate Δψ, and every product of Δψ with an
 ω-even function, to the same value; HardSphereDynamicsAndKineticLimits §10.2's weak form reads
@@ -1539,8 +1606,8 @@ interval, for `Δ_k⁻¹`.
 
 ### From TauCetiRoadmap.DifferentialGeometry
 
-Layer 3, item 3.5 (time-dependent flows), and Layer 12, items 12.3 (divergence) and 12.4 (the Riemannian volume
-and `d(ι_X dV) = (div X) dV`), used by §§3.2 and 5.1.
+Layer 3, item 3.5 (time-dependent flows), used by §3.2, and Layer 12, items 12.3 (divergence) and 12.4 (the
+Riemannian volume and `d(ι_X dV) = (div X) dV`), used by §§3.2 and 5.1.
 
 ### From TauCetiRoadmap.GeometricTopology
 
