@@ -107,7 +107,7 @@
       {
        "name": "why t = 1/2",
        "kind": "non-example",
-       "statement": "d = (0.6, 0.1): lo(1) = 0.5, hi(1) = 0.7; rates 0.4 and 0.6 give select(x,y) = 0 with b in the band, so the tie need not vanish though a is not near"
+       "statement": "d = (0.6, 0.1): lo(1) = 0.5, hi(1) = 0.7; rates 0.4 and 0.6 give select(x,y) = 0 with b in the band, so the tie need not vanish though a is not near (for t > 1/2, a < lo(r) does not force b > hi(r)). d = (0.4, 0.1): lo(1) = 0.3, hi(1) = 0.5; a = 0.2 forces b = 0.8 > hi, but a = 0.6 > hi gives b = 0.4 in the band and the tie -select(y, x) (for t < 1/2, a > hi(r) does not force b < lo(r))"
       }
      ]
     },
@@ -1048,7 +1048,7 @@
     "§3.11",
     "§3.12"
    ],
-   "what": "port laws; horizontal cuts, slabs, laws of rates; Hardy ports, forms and their expansion over pairs of slices; Like and tracks; knives and the selector; widths; Fuel and the selector move (its filed §§2, 3, 5, 6, 7, 11, 12); triaged, not yet designed"
+   "what": "port laws; horizontal cuts, slabs, laws of rates; Hardy ports, forms and their expansion over pairs of slices; Like and tracks; knives and the selector; widths and Bound; Fuel and the selector move (its filed §§2, 3, 5, 6, 7, 11, 12); triaged, not yet designed"
   },
   {
    "roadmap": "Mathlib",
