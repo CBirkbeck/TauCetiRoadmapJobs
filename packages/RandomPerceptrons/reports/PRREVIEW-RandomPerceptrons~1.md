@@ -1,0 +1,10 @@
+# Review of RandomPerceptrons (pull request #7773 at 324baaf)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the test of published mathematics fails for two of the seven headline targets. The variational formula for the Ising perceptron (Layer 5) rests on OAI-I, a manuscript in the repository github.com/openai/math, and on Fu–Sohn (Hexagon); the spherical formula and the capacity at negative margins (Layer 6) rest on OAI-S, Fu–Sohn and Aronow–Lopatto (Hexagon). No refereed source states them. Maintainers' decision 1 ("Roadmaps whose headline targets…") was weighed and does not clearly cover them.
+
+Field: probability (mean-field spin glasses), mathematics with theorems. Refereed headline sources: Talagrand, Springer Ergebnisse 54 (2011); Shcherbina–Tirozzi, Comm. Math. Phys. 234 (2003); Wendel, Math. Scand. 11 (1962); Cover, IEEE Trans. EC-14 (1965); Xu, Ann. Probab. 49 (2021); Nakajima–Sun, SODA 2023; Ding–Sun, PTRF 193 (2025); Huang, FOCS 2024 (venues as the References give them, not opened). Unrefereed: the README of openai/math, read at the cited revision, calls its manuscripts raw research data, not polished papers; hexagonmath.org could not be opened (server error), and the README marks both Hexagon papers unrefereed and primarily AI-generated. Decision 1 names openai/math as tensor geometry and what is built on it: by the README's section "Related formal work", that repository formalises the spherical formula for bounded continuous potentials, but of the Ising formula only the finiteness of the variational value, and nothing of the negative-margin capacity. Personal mathematics: the author's repository anhhuyalex/LML is cited as related formal work only; no statement is sourced to it and no source author matches. Fit: the lowest rung stands on Tau Ceti's Gibbs laws and SherringtonKirkpatrickModel, on main.
+
+## For the human reviewers
+
+- Do Layers 5 and 6 belong in the project? Their headline formulas are carried only by September–October 2026 manuscripts (openai/math `preprints/`, Hexagon); decision 1 covers openai/math's Lean development, which carries the spherical formula but not the Ising one nor negative margins.

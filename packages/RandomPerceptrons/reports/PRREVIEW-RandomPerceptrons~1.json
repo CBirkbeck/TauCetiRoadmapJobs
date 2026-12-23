@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-RandomPerceptrons~1",
+  "head": "324baafb06a7e827486411c6888d83a1423392cd",
+  "pr": 7773,
+  "folder": "RandomPerceptrons",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 only: the four scope tests, from the README's Summary, References and Related formal work, the pull request's description, and the README of openai/math at the cited revision. hexagonmath.org could not be opened. No other step of the review was made.",
+  "text": "3461ee941a69dddb",
+  "supplier_gaps": "add"
+ }
+}
