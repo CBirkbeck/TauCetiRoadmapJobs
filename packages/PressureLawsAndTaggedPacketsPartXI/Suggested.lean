@@ -23,9 +23,11 @@ and excess of its §1.10, and the classes of its Layer 2, none of which is in Ma
 at the pins):
 
 * the swap balance (§3.8(c)): under the pressure laws, a swap of a desk `x` with injective signal
-  `X` into a rig `(y, Y)` has `combine(x, X, y, Y) + income + Σ_i e(S_i) = e_x + e_y` and price at
-  most `ht_x + liquid_y(ticket)` after the refund; it lacks desks, merges, reveals, cold costs
-  and the refundable mail of §§1.2 and 2.5–2.6, all built on those carriers;
+  `X` into a rig `(y, Y)` has `combine(x, X, y, Y) + income + Σ_i e(S_i) = e_x + e_y` and
+  `r + ρ·income + Σ_i r(S_i) ≤ ht_x + liquid_y(ticket)`, where `r` is the price of its reveal, `ρ`
+  the rate of the rig's refundable mail and `r(S_i)` the prices of its shots `S_i`; it lacks desks,
+  merges, reveals, cold costs and the refundable mail of §§1.2 and 2.5–2.6, all built on those
+  carriers;
 * the descent of widths (§4.11(b)): under the pressure laws, the world and tag rules and Harvest,
   for `K` Galois, a batch tagged on `(κ, b, m)` in the cube of width `w` gives one in the cube of
   width `v ≤ w` (with `4 r_K ≤ e^v`), of no larger excess and per-lane entropy lower by at most
