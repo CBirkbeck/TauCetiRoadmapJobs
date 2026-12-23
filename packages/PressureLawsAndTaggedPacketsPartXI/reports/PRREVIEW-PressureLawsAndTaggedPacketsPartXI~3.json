@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartXI~3",
+  "head": "820666fb6ed0b79cf441fdaeeaf07af828df9d1d",
+  "pr": 8338,
+  "folder": "PressureLawsAndTaggedPacketsPartXI",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full review at an unchanged folder. Earlier R01 is deferred (D01, stands); earlier C01 (description) repaired. All 15 sampled sections: 346 library declaration names located in OAI26lib at 25d68c0 and about 45 statements opened; OAI26RHE Definition 3.127 (p. 261) and Lemma 3.130 (p. 264) confirmed. Adversarial table of 28 rows with recomputed values. 78 supplier citations resolved at the open head of PressureLawsAndTaggedPackets. Dependency check 0 problems; section check 0 findings; every automatic check passed. Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes neither theorem. Filed text (board issue 40995): no departures. Scope: in scope by maintainers' decision 1.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The calculus of Layers 1–5 has two owners: the open roadmap PressureLawsAndTaggedPacketsPartXII states it all again as its Layer 0 and says it owns it",
+    "where": "PressureLawsAndTaggedPacketsPartXII Layer 0 and Suggested.lean, to cite this roadmap's §§1.1–5.14",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartXI~2"
+   }
+  ],
+  "text": "472e0d804f5dfea2",
+  "supplier_gaps": "add"
+ }
+}
