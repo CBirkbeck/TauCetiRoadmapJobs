@@ -227,7 +227,7 @@ Locator: OAI26lib, HermitianEndpoint/RegularPull.lean. Status: T1.
 
 ### Examples
 
-- On a panel U over k, the morphisms [y : w] : D_μ → ℙ¹ and π : D_μ → C of a dilated family are the
+- On a dilated family over k, the morphisms [y : w] : D_μ → ℙ¹ and π : D_μ → C are the
   two morphisms to which 4.1 applies 0.1, with K = H ⊗ π^*R ample on D_μ.
 
 ### Dependencies
@@ -396,9 +396,9 @@ bundle, with uniform constants); NashBlowups §5.3.
   χ = Σ_(i<8) (5 − 2i) = −16, well below 3·r·p^(2q)·d = 384.
 
 Locator: OAI26lib, HermitianEndpoint/PushSpec.lean (PushLaws, PushGood); HermitianEndpoint/PushProof.lean
-(laws, for every panel over a perfect field, and the instance of PushGood). Status: T2; proved in the
-collection's Lean development, the general form by the lemma laws and the named statement closed in
-Assembly/TateSurface.lean (Endpoint.PushGood.functionBSD).
+(laws, a private lemma, for every panel over a perfect field, and the instance of PushGood, through which
+it is reached). Status: T2; proved in the collection's Lean development, the general form by the private
+lemma laws and the named statement closed in Assembly/TateSurface.lean (Endpoint.PushGood.functionBSD).
 
 ### 4.1 Vanishing on dilated families
 
@@ -470,11 +470,11 @@ section on regularity for an ample line bundle, with uniform constants).
   not over powers of one ample bundle: Serre vanishing for H ⊗ π^*R alone does not give (1).
 
 Locator: OAI26lib, HermitianEndpoint/DilateSpec.lean (TorsionFreeOver, DilateLaws, DilateVanish);
-HermitianEndpoint/DilateProof.lean (laws, for every dilated family over a perfect field, and the
-instance of DilateVanish); HermitianEndpoint/DilatePolarize.lean, RegularPull.lean,
-DilateCorner.lean and Vanishing.lean. Status: T2; proved in the collection's Lean development, the
-general form by the lemma laws and the named statement closed in Assembly/TateSurface.lean
-(Endpoint.DilateVanish.functionBSD).
+HermitianEndpoint/DilateProof.lean (laws, a private lemma, for every dilated family over a perfect
+field, and the instance of DilateVanish, through which it is reached);
+HermitianEndpoint/DilatePolarize.lean, RegularPull.lean, DilateCorner.lean and Vanishing.lean.
+Status: T2; proved in the collection's Lean development, the general form by the private lemma laws
+and the named statement closed in Assembly/TateSurface.lean (Endpoint.DilateVanish.functionBSD).
 
 ### Examples
 
@@ -666,8 +666,8 @@ bundle, with uniform constants).
 - *N = 0.* For β ≥ 1 there is no digit vector with entries below 0, and the clause is empty; for β = 0
   the only digit vector is the empty one, lattice(v) = O, and twisting by O costs 0 = 0·c.
 
-Locator: OAI26lib, HermitianEndpoint/LatticeRepresentatives/Compare.lean (Le, box). Status: definition; T1;
-proved in the collection's Lean development.
+Locator: OAI26lib, HermitianEndpoint/LatticeRepresentatives/Compare.lean (Cost.Le, Cost.box).
+Status: definition; T1; proved in the collection's Lean development.
 
 ### 8.2 The regularity budget
 
@@ -1073,8 +1073,11 @@ library's term for the common rank of Part IV.
 - On ℙ¹ (g = 0), 10.1 is the statement that the dual of the kernel bundle of a line bundle of degree r,
   twisted by O(−1), is a bundle of degree 0 bijective at given points onto an iterated extension of r
   copies of O(y) ⊗ O(−1) = O.
-- For a single line bundle L_1 = O and n = 1, 9.2 with a = 0 gives a bundle of rank 3 on X_1 = X, and 11.1
-  asks templates with r^β = 1 model.
+- For a single line bundle L_1 = O and n = 1, 9.2 with a = 0 gives a bundle of rank 3 on X_1 = X (j ≤ p^0
+  forces j = 1, and the only digit is u = 0). The route of 11.1 never takes a = 0: it takes
+  r = p^a > (j + m)^t ≥ 2³ = 8, and with β = 1 its templates have r^β = r models div^*V ⊗ B_u|_(C_(j,m)),
+  one for each digit u < r. For p = 2, j = m = 1 and r₀ ≤ 3 (so t = 3) this is r = 16: sixteen models,
+  each B_u of rank 3·16 = 48 on X_1 = X. The statement of 11.1 asks only for at most (j + m)^A models.
 
 ### Dependencies
 
