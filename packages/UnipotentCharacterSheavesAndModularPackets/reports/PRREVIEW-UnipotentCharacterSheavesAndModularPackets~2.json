@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-UnipotentCharacterSheavesAndModularPackets~2",
+  "head": "e8b33d4a615be91f42390eee83bc38aa03110ea5",
+  "pr": 6721,
+  "folder": "UnipotentCharacterSheavesAndModularPackets",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 143 changed lines since 31eb8d8. Checked: the three previous findings (all repaired), five previous corrections and three format notes; the changed passages of 0.1, 0.2, 1.1, 1.2, 2.1, 2.2, 3.1, the contracts and the References against Boyarchenko-Drinfeld v3, Boyarchenko v3, Datta v2 and DGNO v3 at their locators (one new locator, [Bo10] §A.18, holds only in arXiv's HTML rendering: C01); the new supplier citations of FourierDeligneTransform §§1.1-1.2, 2.5, 3.2, 3.4, 3.6-3.7 and FiniteTensorAndExactModuleCategories §§0.1-0.2 on main; the norm-form Checks recomputed (-3 on F9, -2 on F4); scope check made in full (four refereed sources, venues from Crossref). Automatic checks: dependency check 0 problems, section check 0 findings, sign check 0 problems, Suggested.lean elaborates with the single sorry of expansion_eq; one TeX-syntax hit is the format note. No change outside the folder.",
+  "text": "52d13cda12f01fcf",
+  "supplier_gaps": "add"
+ }
+}
