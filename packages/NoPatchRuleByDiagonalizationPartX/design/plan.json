@@ -203,7 +203,7 @@
       {
        "name": "toy_instance",
        "kind": "computation",
-       "statement": "one coordinate, two keys, five rows, two processors, cap 3, D 2, b₀ 3, a₀ 2, P 4, Q 8: both sides 0, 1, 1, 7/4 (dyadic) and 0, 1, 1, 1 (mod 3); Q = 7 fails at one input, offsets from both processors at four."
+       "statement": "coordinate c, threshold 1; processors p₀ (all-zero), p₁ with q′(p₀,β,c) = β, q′(p₁,β,c) = 2β; cap 3, D 2; rows (key, charge, exponent, weight) (k,−1,1,1), (k,1,0,−1), (k,0,−1,1), (k′,1,−1,−1), (k′,−1,0,−1); b₀ 3, a₀ 2, P 4, Q 8: at x = (x(p₀),x(p₁)) = 00, 01, 10, 11 both sides −5/2, −5/4, 1/4, −1/2 (dyadic) and −2, −1, −1, −1 (mod 3); Q = 7: −2 and 5/4 at 00 and 10 (dyadic); offsets from both processors: −47/8, −69/16, −1, −3/2."
       },
       {
        "name": "count_exponents",
@@ -341,7 +341,7 @@
      "id": "3.1",
      "kind": "theorem",
      "name": "Stage.decode",
-     "statement": "Workers (k,n); tiles (n,ρ); colours (n,κ); anchors (position 0); blank packet (exp,0); rows (k,t,u), u blank off anchors; decoration of a record by a job; emit(j,c). Token charge at (i,b,z): [pos = b]·[bit = z] − [anchor]·[word(k,u)_b = z]; socket charge per pair of colours; good; roots. Lemma (NoPatchRuleByDiagonalizationPartIX §4(a)): balanced iff total socket charge ≤ 0. (a) emit faithful for workers. (b) decorations of a configuration at x have token charge ≤ 0 iff x = bits(j). (c) emit(j,c) good with one root; anchor sums = Σ_i h(u_i). (d) a nonzero good multiset of one worker with ≤ 1 root is emit(j,c), c at bits(j).",
+     "statement": "Workers (k,n); tiles (n,ρ); colours (n,κ); anchors (position 0); blank packet (exp,0); rows (k,t,u), u blank off anchors; decoration of a record by a job; emit(j,c). Token charge at (i,b,z): [pos = b]·[bit = z] − [anchor]·[word(k,u)_b = z]; socket charge per pair of colours; good; roots. Lemma (NoPatchRuleByDiagonalizationPartIX §4.1): balanced iff total socket charge ≤ 0. (a) emit faithful for workers. (b) decorations of a configuration at x have token charge ≤ 0 iff x = bits(j). (c) emit(j,c) good with one root; anchor sums = Σ_i h(u_i). (d) a nonzero good multiset of one worker with ≤ 1 root is emit(j,c), c at bits(j).",
      "hypotheses": [
       "a stage of a starter",
       "(b): c a configuration of K_(n(j)) at x",
@@ -361,7 +361,7 @@
       "roadmap:NoPatchRuleByDiagonalizationPartV §6.2",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §1.1",
       "roadmap:NoPatchRuleByDiagonalizationPartVII §1.3",
-      "roadmap:NoPatchRuleByDiagonalizationPartIX Layer 4"
+      "roadmap:NoPatchRuleByDiagonalizationPartIX §4.1"
      ],
      "api": [
       {
@@ -459,7 +459,7 @@
      "id": "3.3",
      "kind": "theorem",
      "name": "Stage.output_fast",
-     "statement": "O is fast with width B(30000) and cost B(10^600), so fast of type B (an outline in seven steps: presentations, coordinates and threshold, rows, posts and Δ-charges, the charge blocks with socket charges at cost 8 by NoPatchRuleByDiagonalizationPartIX §4(b), exterior charges, the fast data).",
+     "statement": "O is fast with width B(30000) and cost B(10^600), so fast of type B (an outline in seven steps: presentations, coordinates and threshold, rows, posts and Δ-charges, the charge blocks with socket charges at cost 8 by NoPatchRuleByDiagonalizationPartIX §4.2, exterior charges, the fast data).",
      "hypotheses": [
       "E a stage of a starter A"
      ],
@@ -490,7 +490,7 @@
       "roadmap:NoPatchRuleByDiagonalizationPartIV §4.6",
       "roadmap:NoPatchRuleByDiagonalizationPartIV §7.4",
       "roadmap:NoPatchRuleByDiagonalizationPartIV §8.2",
-      "roadmap:NoPatchRuleByDiagonalizationPartIX Layer 4"
+      "roadmap:NoPatchRuleByDiagonalizationPartIX §4.2"
      ],
      "api": [],
      "tests": [
@@ -565,7 +565,7 @@
      "id": "4.1",
      "kind": "theorem",
      "name": "patchRule_fails",
-     "statement": "(a) The eleven named statements of NoPatchRuleByDiagonalization §§4.1 and 4.3 hold, each proved in the part named: (OL) II §3.2(b); (SR) II §4.3; (NS) III 2.4; (PC) III 3.4; (CS) III 7.4; (GA) IX §1(c); (MS) IX §3(c); (I1_φ) V §8.1; (I2_φ) VIII §13.1; (I3_φ) IX §11; (I4_φ) 3.4(a). (b) Hence for every reading φ, dyadic or modulo m ≥ 2, PR_φ fails: the statement of NoPatchRuleByDiagonalization §5.2, closed with no hypothesis (cited, not restated).",
+     "statement": "(a) The eleven named statements of NoPatchRuleByDiagonalization §§4.1 and 4.3 hold, each proved in the part named: (OL) II §3.2(b); (SR) II §4.3; (NS) III §2.4; (PC) III §3.4; (CS) III §7.4; (GA) IX §1.3; (MS) IX §3.3; (I1_φ) V §8.1; (I2_φ) VIII §13.1; (I3_φ) IX §11.1; (I4_φ) 3.4(a). (b) Hence for every reading φ, dyadic or modulo m ≥ 2, PR_φ fails: the statement of NoPatchRuleByDiagonalization §5.2, closed with no hypothesis (cited, not restated).",
      "hypotheses": [
       "φ a reading (dyadic or modulo an integer m ≥ 2)"
      ],
@@ -589,9 +589,9 @@
       "roadmap:NoPatchRuleByDiagonalizationPartIII §7.4",
       "roadmap:NoPatchRuleByDiagonalizationPartV §8.1",
       "roadmap:NoPatchRuleByDiagonalizationPartVIII §13.1",
-      "roadmap:NoPatchRuleByDiagonalizationPartIX Layer 1",
-      "roadmap:NoPatchRuleByDiagonalizationPartIX Layer 3",
-      "roadmap:NoPatchRuleByDiagonalizationPartIX Layer 11"
+      "roadmap:NoPatchRuleByDiagonalizationPartIX §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIX §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIX §11.1"
      ],
      "api": [
       {
@@ -644,7 +644,7 @@
       {
        "name": "comparison",
        "role": "comparison",
-       "statement": "ArithmeticTensorPricesPartII §8.1 route: step 1 by real parts; inputs (a)–(e) are NoPatchRuleByDiagonalizationPartV §8.1, NoPatchRuleByDiagonalizationPartVIII §13.1, NoPatchRuleByDiagonalizationPartVI §5.4(b), NoPatchRuleByDiagonalizationPartIX (I3_φ) and 3.4(a) at φ dyadic"
+       "statement": "ArithmeticTensorPricesPartII §8.1 route: step 1 by real parts; inputs (a)–(e) are NoPatchRuleByDiagonalizationPartV §8.1, NoPatchRuleByDiagonalizationPartVIII §13.1, NoPatchRuleByDiagonalizationPartVI §5.4(b), NoPatchRuleByDiagonalizationPartIX §11.1 (I3_φ) and 3.4(a) at φ dyadic"
       }
      ],
      "tests": [
@@ -745,7 +745,7 @@
     "§1.1",
     "§1.3"
    ],
-   "what": "realisations of a configuration are panels; a nonzero balanced multiset with at most one root is a configuration at exactly one input (cited in the bare form: a board design in the merge order)"
+   "what": "realisations of a configuration are panels; a nonzero balanced multiset with at most one root is a configuration at exactly one input"
   },
   {
    "roadmap": "NoPatchRuleByDiagonalizationPartVIII",
@@ -770,23 +770,24 @@
     "§3.4",
     "§7.4"
    ],
-   "what": "the classes (NS), (PC), (CS) (design ids; cited in the bare form, not yet in the merge order)"
+   "what": "the classes (NS), (PC), (CS)"
   },
   {
    "roadmap": "NoPatchRuleByDiagonalizationPartIX",
    "sections": [
-    "Layer 1",
-    "Layer 3",
-    "Layer 4",
-    "Layer 11"
+    "§1.3",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§11.1"
    ],
-   "what": "socket charges and their emission (its §4(a)–(b)), (GA) (its §1(c)), (MS) (its §3(c)), (I3_φ) (its §11); cited by layer, its design not yet written"
+   "what": "the socket-charge lemma (§4.1) and the emission of socket charges at cost 8k (§4.2); (GA) (§1.3); (MS) given (GA) (§3.3); (I3_φ) given (SR) and (MS) (§11.1); the ids of its design"
   }
  ],
  "consumers": [
   {
    "roadmap": "NoPatchRuleByDiagonalization",
-   "what": "comparison: §4.3 (I4_φ) is proved by 3.4(a); §5.2 is closed by 4.1; earlier in the merge order, it lists this part in its Downstream consumers"
+   "what": "comparison: §4.3 (I4_φ) is proved by 3.4(a); §5.2 is closed by 4.1; it lists this part in its Downstream consumers"
   },
   {
    "roadmap": "ArithmeticTensorPricesPartII",
