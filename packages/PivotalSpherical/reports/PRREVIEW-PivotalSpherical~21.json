@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PivotalSpherical~21",
+  "head": "51785dd6a17e54e52eab4f4f48f6a394581d7406",
+  "pr": 8038,
+  "folder": "PivotalSpherical",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 229 changed lines since d6212b7. Checked the new sections 9.2 and 11.7 with their Checks, the six new Lean declarations (elaborated, #check of binders), the changed docstring line, the new Tau Ceti supplier contracts, the Scope bullet and the references. Sample: 9.2 and 11.7 in full (the other thirteen sampled targets are untouched); 10 locators against NS07 (cached arXiv v3), NS Def. 3.1 and EGNO 4.11.1/4.11.3/4.11.4; NS07 venue via Crossref. Sign of 11.7 computed on twisted Vec(Z/3) from pivotalRotate and the pinned centre twist: +n, nu_3(delta_1) = zeta_9^3 on both sides. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; scratch probe of the README-generality form of tensorGenerated_iff_tensorPow elaborates. Five small corrections (Lean narrower than 9.2; stale docstring line about the induction adjunctions; overview/consumers/Dependencies not updated; two on untouched text), no format notes. Source issue: error in the proof of NS07 Theorem 4.1.",
+  "text": "30bbf886ff2b673a",
+  "supplier_gaps": "add"
+ }
+}
