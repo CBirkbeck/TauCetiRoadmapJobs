@@ -1,0 +1,2487 @@
+{
+ "roadmap": "PressureLawsAndTaggedPacketsPartXII",
+ "title": "Pressure laws and tagged packets, part XII: the coarse step, the cut and packet estimates",
+ "parent": "PressureLawsAndTaggedPackets",
+ "summary": "Serves, through the packet estimates of PressureLawsAndTaggedPackets, the end goals ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness of the source collection. States the working calculus of tagged batches (Layer 0, the filed working layer of the planned eleventh part, moved down), perturbation plans on raw Gaussian sources (Layer 1), the advance, the hard and soft steps on a kite, margins from calibration and the coarse step Coarse(κ) (Layer 2), the cut, masks, payloads and recoding (Layer 3), and the propagation theorem giving Packets(P, D) and P(1/2) with D depending on the gate constant only (Layer 4).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "The working calculus of tagged batches",
+   "targets": [
+    {
+     "id": "0.1a",
+     "kind": "theorem",
+     "name": "Tag.closure",
+     "statement": "For a world w, frame G, cell U, embedding v : K → ℂ_p and n, the maps f : α → 𝒪_K with Tag_w(G, U, v, n, f) are closed under sums and differences; for α finite, under multiplication by a constant of 𝒪_K, and Tag_w(G, U, v, n, f) gives Tag_w(G, U, v′, n, j ∘ f) for ring maps j : K → L, v′ : L → ℂ_p with v′ ∘ j = v.",
+     "hypotheses": [
+      "α finite for the last two clauses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/World.lean: Tag.add, Tag.sub, Tag.mul_const, Tag.map"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.1b",
+     "kind": "theorem",
+     "name": "PowerTag.calculus",
+     "statement": "Vanish_x(f) gives PowerTag(κ, b, m, x, f); PowerTag(κ, b, m, x, ·) contains constants and is closed under sums, differences, finite sums and constant multiples; PowerTag and Vanish_x(g − f) give PowerTag for g; power tags pass to every c ⊆ b; along j : K → L, κ′ : L → F with κ′ ∘ j = κ they give PowerTag(κ′, b, m, x, j ∘ f); PowerTag(κ, b, 1, x, f) ⟺ Tag_x(b, κ ∘ f); under WAPI, for K Galois, PowerTag and Carries(x, f; y, g) give PowerTag(κ, b, m, y, g).",
+     "hypotheses": [
+      "WAPI and K Galois for the last clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/PowerTag.lean: Vanish.powerTag, carry, narrow, const, add, sub, of_vanish_sub, mul_const, sum, map, one_iff"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "target:0.1a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.1c",
+     "kind": "theorem",
+     "name": "Overlap.tag",
+     "statement": "Overlap(b; l, r) means a_l = a_b, b_r = b_b and a_r < b_l; then power tags on l and on r give a power tag on b, and a batch tagged (κ, l, m) and (κ, r, m) is tagged (κ, b, m).",
+     "hypotheses": [
+      "a_r < b_l (strict)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Overlap.lean: Overlap, Overlap.tag, Overlap.batch"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "target:0.1b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "overlap_strict",
+       "kind": "non-example",
+       "statement": "With a_r = b_l = 3/2 for b = (1, 2), a band inside b containing 3/2 in its interior cuts into pieces inside neither half: the strict inequality is needed."
+      }
+     ]
+    },
+    {
+     "id": "0.1d",
+     "kind": "theorem",
+     "name": "split_band",
+     "statement": "For a band b with b_b ≤ 2a_b, ε > 0 and y ∈ ℝ there are bands l, r with Overlap(b; l, r), b_c ≤ (3/2)a_c and ℓ_b ≤ 16ℓ_c for c = l, r, ℓ_l + ℓ_r ≤ ℓ_b + ε and (μ_l + μ_r)y ≤ μ_b(y + 1).",
+     "hypotheses": [
+      "b_b ≤ 2a_b",
+      "ε > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Overlap.lean: HalfBand, split_band"
+     },
+     "prerequisites": [
+      "target:0.1c",
+      "mathlib:Real.log"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "split_one_two",
+       "kind": "computation",
+       "statement": "b = (1, 2), l = (1, 3/2), r = (s, 2), s → 3/2: ℓ_l + ℓ_r → log 2, μ_l + μ_r → 1/2 = μ_b, 16ℓ_r > 4.6 > ℓ_b."
+      }
+     ]
+    },
+    {
+     "id": "0.2a",
+     "kind": "definition",
+     "name": "Reveal",
+     "statement": "Under Grading, a reveal of f on x is a kernel (k, r) of (x, f) with a block for every ε > 0; every (x, f) has one; Dom(k, id; x, id), Carries(x, id; k, id), e_k = e_x − H_x(f), Vanish_k(f), r ≥ 0, liquid_k(t) + r ≤ liquid_x(t), d·H_x(f) + cold_k(t) ≤ cold_x(t + exact(d, f)).",
+     "hypotheses": [
+      "Grading(P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Desk.lean: Reveal; DeskTheory/Core.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.2b",
+     "kind": "definition",
+     "name": "Merge",
+     "statement": "A merge of desks x on α and y on β is a desk z on α × β given by the merge clause of Grading; it carries both projections, has e_z = e_x + e_y, H_z(f ∘ pr₁) = H_x(f), H_z(g ∘ pr₂) = H_y(g), liquid of a sum of pulled-back tickets at most the sum, ht_z ≤ ht_x + ht_y; likewise for finite families; merges exist.",
+     "hypotheses": [
+      "Grading(P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Desk.lean: pair, merge_pair, pi, merge_pi, e_pair, ht_pi, e_pi"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "target:0.2e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.2c",
+     "kind": "definition",
+     "name": "Holds",
+     "statement": "Holds(x, y, π): Carries(x, id; y, π) and H_y(f ∘ π) ≤ H_x(f) for every f; reflexive, composes, carries maps and vanishing; from Carries and Dom; for a reveal's kernel, an upgrade and both projections of a merge.",
+     "hypotheses": [
+      "Grading(P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Holds.lean: Holds, refl, comp, signal, gone, of_dom, fst, snd"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "target:0.2a",
+      "target:0.2b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.2d",
+     "kind": "theorem",
+     "name": "vanish_of_sep",
+     "statement": "Vanishing passes to functions of a vanishing map; separation for forward worlds on a finite α; under Probing vanishing of pairs and families; under Probing and Grading, Vanish_x(f) gives H_x(f) = 0 and Vanish_x(id) gives e_x = 0.",
+     "hypotheses": [
+      "forward world, finite α for separation",
+      "Probing, Grading where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DeskTheory/Vanish.lean: mem_of_sep, ups, statics, vanish_of_sep, Vanish.prod, vanish_pi, Vanish.H_zero"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.2e",
+     "kind": "theorem",
+     "name": "flow_consequences",
+     "statement": "Under the flow laws: costs nonnegative and monotone; Q(v, s, t + u) ≤ Q(v, s, t) + x·ent(f) when u ≤ exact(d, f), x ≥ 0 and u shifted by −x lies below t + reveals(s); ent nonnegative, monotone under composition, invariant under injective maps, zero on constants, subadditive on pairs, additive on products; the triangular law ent_c(f) + ent_c′(u) ≤ ent_(c×c′)((y, y′) ↦ (f(y) + g(y′), u(y′))).",
+     "hypotheses": [
+      "flow laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Motion.lean (the consequences of the flow laws)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "mathlib:ConvexOn"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.3a",
+     "kind": "definition",
+     "name": "Out",
+     "statement": "Out(x, f, E, H; y) and Copy(x′, y); under WAPI, K Galois, Out and power tags of every f(·)(i) give Tagged(κ, b, m) of y; Out and Cube(w) of the values of f give Cube(w) of y.",
+     "hypotheses": [
+      "I finite nonempty",
+      "WAPI, K Galois for the tag clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Batches.lean: Out, Copy, Out.tagged, Out.cube"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "target:0.1b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.3b",
+     "kind": "construction",
+     "name": "Batch.spread",
+     "statement": "For a batch x and a bijection I ≃ (lanes of x) × J, a merge of #J copies with the signal read through the bijection is a batch y with lanes I and Copy(x, y).",
+     "hypotheses": [
+      "Grading(P)",
+      "J finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Batches.lean: spread, copy_spread"
+     },
+     "prerequisites": [
+      "target:0.2b",
+      "target:0.3a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.3c",
+     "kind": "construction",
+     "name": "Desk.image_batch",
+     "statement": "Image batch with Out(x, f, H_x(f)/#I, ht_x/#I; y) and Carries(x, f; y, signal); from a reveal (k, r) and ε > 0, a batch with Out(x, f, H_x(f)/#I, r/#I + ε; y).",
+     "hypotheses": [
+      "Grading(P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Batches.lean: Desk.image_batch, Reveal.out"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "target:0.2a",
+      "target:0.3a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.3d",
+     "kind": "theorem",
+     "name": "Sealed.batch",
+     "statement": "Under harvest, K Galois, tagged batches have excess ≥ 0; Mark closed under sums, differences, narrowing, holds for vanishing maps; under WAPI and the pressure laws, K Galois, marks pass along Holds and to joins on merges; Mark and Cubic give a sealed batch with #N·e(y) = H_x(X) and #N·h(y) ≤ ht_x, and with #N·h(y) ≤ r + ε from a reveal; under harvest (mμ_b/n_K)H_x(X) ≤ r.",
+     "hypotheses": [
+      "harvest, WAPI, pressure laws, K Galois as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Sealed.lean: Mark, Sealed, holds, joined, batch, harvest; Sharp/Protocols/Batches.lean: Tagged.harvest"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "target:0.1b",
+      "target:0.2c",
+      "target:0.3c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.3e",
+     "kind": "theorem",
+     "name": "Batch.lane_excess",
+     "statement": "#N·excess_y(b, m) = ht_y − (mμ_b/n_K)·e_y; Copy(x, y) gives excess_y ≤ excess_x.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Sealed.lean: lane_excess, copy_excess"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "target:0.3a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.4a",
+     "kind": "theorem",
+     "name": "alphabet_cap",
+     "statement": "Under the pressure laws, H_x(f) ≤ log#A, and H_x(f) ≤ #N·log#s for f valued in s^N.",
+     "hypotheses": [
+      "pressure laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Chest.lean: alphabet_cap, H_cap"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.4b",
+     "kind": "theorem",
+     "name": "chest_count",
+     "statement": "Lattice points of 𝒪_K in Hartley boxes: upper count when s_σ + 2r_K ≤ e^(w_σ), lower count and nonemptiness when e^(w_σ) + 2r_K ≤ s_σ; rounding within r_K; |log#chest(K, w) − n_K(w − R_K/2)| ≤ n_K·4r_K/e^w when 4r_K ≤ e^w.",
+     "hypotheses": [
+      "4r_K ≤ e^w for the chest"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Chest.lean: chest, chest_exp; Analytic/Box.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "mathlib:MeasureTheory.measure_biUnion_finset",
+      "mathlib:MeasureTheory.measure_mono",
+      "mathlib:Real.add_one_le_exp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "chest_Q",
+       "kind": "computation",
+       "statement": "chest(ℚ, log 100) has 101 elements; log 101 − log 100 ≈ 0.00995 ≤ 4r_ℚ/100; the cube read as |har| ≤ e^w would give 201 elements, off by ≈ 0.698."
+      }
+     ]
+    },
+    {
+     "id": "0.4c",
+     "kind": "theorem",
+     "name": "Cubic.cap",
+     "statement": "Under the pressure laws, Cubic(w, X) and 4r_K ≤ e^w give H_x(X) ≤ #N·n_K(w − R_K/2 + 4r_K/e^w); Cubic stable under composition, increase of w, negation, and sums and joins when e^u + e^v ≤ e^w.",
+     "hypotheses": [
+      "pressure laws",
+      "4r_K ≤ e^w"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Chest.lean: Cubic, comp, mono, neg, add, joined, cap"
+     },
+     "prerequisites": [
+      "target:0.4a",
+      "target:0.4b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.4d",
+     "kind": "construction",
+     "name": "full_batch",
+     "statement": "Under the pressure laws, a full batch on a finite nonempty s ⊆ 𝒪_K with lanes N: values in s, e_x = #N·log#s, ht_x = 0; cubic at w for the chest when 4r_K ≤ e^w.",
+     "hypotheses": [
+      "pressure laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Chest.lean: full, full_cube"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "target:0.4b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.5a",
+     "kind": "theorem",
+     "name": "cold_calculus",
+     "statement": "cold_x(0) = 0; monotone; cold_x(t + exact(d, f)) ≤ cold_x(t) + d·H_x(f); merges; cold of a pullback along pr₂; the stamped budget of a reveal.",
+     "hypotheses": [
+      "pressure laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Tariff.lean: cold, cold_zero, cold_mono, cold_add, cold_sum, cold_merge, cold_snd, stamp_budget"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "target:0.2a",
+      "target:0.2b",
+      "target:0.2e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.5b",
+     "kind": "construction",
+     "name": "Tape.make",
+     "statement": "Shots and tapes of (x, s, f) with the entropy, height, liquid and cold clauses; every (x, s, f) has a tape.",
+     "hypotheses": [
+      "pressure laws",
+      "s finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Tape.lean: Shot, Tape, make"
+     },
+     "prerequisites": [
+      "target:0.2a",
+      "target:0.2c",
+      "target:0.5a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.6a",
+     "kind": "definition",
+     "name": "Refundable",
+     "statement": "Receipts and Refundable(mail, ticket, ρ); passage to pullbacks; Refundable(mail, 0, 0); assembly from jointly injective post_j with postage(d_j) = ρ.",
+     "hypotheses": [
+      "pressure laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Parcel.lean: Receipt, Receipt.cap, Refundable, comp, zero, assemble"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "target:0.2c",
+      "target:0.2d",
+      "target:0.5a",
+      "target:0.5b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.6b",
+     "kind": "theorem",
+     "name": "equip",
+     "statement": "Full entropy of a signal when vanishing forces entropy 0; equip of an upgrade with a refundable mail and sensors; the cold cap u·cold_x(t) ≤ DM + Σ_i d_i v_i.",
+     "hypotheses": [
+      "pressure laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Ticketed.lean: full_signal, upgrade_holds, equip, cold_cap"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "target:0.2d",
+      "target:0.2e",
+      "target:0.5a",
+      "target:0.6a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.7",
+     "kind": "theorem",
+     "name": "dock",
+     "statement": "Joint cap H_x((f_i)_i) ≤ Σ_i H_x(f_i); under WAPI, K Galois, docks with order-one tags at loss Σ ℓ_(b_i); land: marks on the widened bands c_i at loss #N(#T·log 2 + ε).",
+     "hypotheses": [
+      "pressure laws",
+      "WAPI, K Galois for (b)-(c)",
+      "b_(b_i) ≤ 2a_(b_i), ε > 0 for (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Dock.lean: joint_cap, dock, land"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "target:0.1b",
+      "target:0.5a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.8a",
+     "kind": "definition",
+     "name": "combine",
+     "statement": "combine(x, X, y, Y) = ent of join(X, Y) on the two-desk context = H_z(join(X, Y)) for every merge z; symmetric, ≥ H_x(X), H_y(Y); Ruzsa inequality H_y(Y) + combine(x, X, z, Z) ≤ combine(x, X, y, Y) + combine(y, −Y, z, Z); domination; vanishing differences.",
+     "hypotheses": [
+      "pressure laws",
+      "A an abelian group"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Mixing.lean: join, combine, comm, left, right, ruzsa, dom_left, via_add"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "target:0.2b",
+      "target:0.2d",
+      "target:0.2e"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.8b",
+     "kind": "definition",
+     "name": "Rig",
+     "statement": "Rigs with the clearing clause, their test, standbys; an upgrade with a refundable mail and sensors gives a rig.",
+     "hypotheses": [
+      "pressure laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Swap.lean: Rig, Rig.test, Rig.Standby; Sharp/Protocols/Ticketed.lean: equip"
+     },
+     "prerequisites": [
+      "target:0.6a",
+      "target:0.6b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.8c",
+     "kind": "theorem",
+     "name": "Swap.make",
+     "statement": "Swaps exist; shots are standbys; balance, expense, paid and the free bound.",
+     "hypotheses": [
+      "pressure laws",
+      "X injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Swap.lean: Swap, make, standby, total, expense, paid, warm"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "target:0.2a",
+      "target:0.2d",
+      "target:0.5a",
+      "target:0.5b",
+      "target:0.6a",
+      "target:0.8a",
+      "target:0.8b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.9",
+     "kind": "theorem",
+     "name": "Bid.payout",
+     "statement": "Bids at (e₀, h₀, q, D, sp, E, C), credits and settlement; payout: losses ≥ 0 with sum ≤ Δ + E, Σ p_i·loss_i ≤ qΔ + DE, h₀r + Σ credit ≤ h₀ht_x + C + qΔ + DE + sp(Δ + E).",
+     "hypotheses": [
+      "e₀, h₀ > 0",
+      "D, sp ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Bid.lean: Bid, credit, Settled, payout, payout_settled"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "target:0.8c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.10a",
+     "kind": "definition",
+     "name": "Wing",
+     "statement": "Wings t = (b, m, L, a) with Scale and Fit; high band, p_t, q_t; 0 < q_t ≤ p_t ≤ 2, ℓ_b ≤ 2p_t ≤ 4ℓ_b, ℓ_high = ℓ_b, a·m·μ_high = q_t; e_t, h_t, cost_t = a·excess(high, m)/L, fuel_t, deficit_t, flying, lot_t(w); copies; fuel bounds; harvest gives cost ≥ 0; eu_N, hu_N.",
+     "hypotheses": [
+      "Scale(m, L, a)",
+      "Fit(a, b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Wings.lean: Wing, Wing.high, Wing.p, Wing.q, Wing.low; Sharp/Protocols/Flying.lean: Wing.eu, Wing.hu, Wing.fuel, Wing.e, Wing.h, Wing.cost, Wing.deficit, Wing.Fly, Wing.lot, cost_eq, fuel_bounds"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "target:0.3a",
+      "target:0.3d",
+      "mathlib:Real.log_le_sub_one_of_pos",
+      "mathlib:Real.one_sub_inv_le_log_of_pos"
+     ],
+     "api": [
+      {
+       "name": "cost_eq",
+       "role": "evaluation",
+       "statement": "cost_t(x) = a·excess_x(high(t), m)/L."
+      },
+      {
+       "name": "fuel_bounds",
+       "role": "bounds",
+       "statement": "w/L − R_K/2 − 1 ≤ fuel_t(w) ≤ w/L."
+      },
+      {
+       "name": "Fly.nonneg",
+       "role": "harvest",
+       "statement": "Under harvest, K Galois, a batch flying on t has cost_t ≥ 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "prices_m3_L4",
+       "kind": "computation",
+       "statement": "Band (1, 1.5), m = 3, L = 4, a = 1: p_t = 1/3, q_t = 1/4 = a·m·μ_high."
+      },
+      {
+       "name": "cost_high_band",
+       "kind": "non-example",
+       "statement": "Using excess on the low band b instead of high(t) changes the entropy coefficient by the factor L."
+      }
+     ]
+    },
+    {
+     "id": "0.10b",
+     "kind": "theorem",
+     "name": "Wing.step",
+     "statement": "Under WAPI, K Galois: cash-out of a mark with a reveal into a flying batch; gain(x, g) ≥ 0 and eu_N·H_y(Y) ≤ e_t(x) + gain; the flight to w′ with e_t(z) = e_t(x) + gain and the cost bound with credits.",
+     "hypotheses": [
+      "WAPI",
+      "K Galois",
+      "pressure laws",
+      "e^w + e^v ≤ e^(w′)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Flying.lean: cash_out; Sharp/Protocols/Flight.lean: gain, gain_nonneg, step"
+     },
+     "prerequisites": [
+      "target:0.3d",
+      "target:0.4c",
+      "target:0.8a",
+      "target:0.8c",
+      "target:0.9",
+      "target:0.10a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.10c",
+     "kind": "theorem",
+     "name": "Wing.clip",
+     "statement": "Slim(g, v, H); income H ≤ H_y(Y); the gap H + combine(x, u) ≤ combine(x, g) + #N·n_K(V′ − R_K/2 + 4r_K/e^(V′)); clip to v′ with h_t(y) ≤ h_t(x) and the deficit bound.",
+     "hypotheses": [
+      "WAPI",
+      "K Galois",
+      "pressure laws",
+      "e^v + e^(v′) ≤ e^(V′)",
+      "4r_K ≤ e^(v′)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Flight.lean: Slim, income, gap, Wing.clip"
+     },
+     "prerequisites": [
+      "target:0.4b",
+      "target:0.4c",
+      "target:0.4d",
+      "target:0.8a",
+      "target:0.10a",
+      "target:0.10b",
+      "target:0.10d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.10d",
+     "kind": "theorem",
+     "name": "stain",
+     "statement": "Under WAPI, K Galois: staining a batch v by a marked batch x gives y marked, carrying v's signal, with values among v's, e_y = e_x + e_v − combine(x, v), ht_y ≤ ht_x + ht_v.",
+     "hypotheses": [
+      "WAPI",
+      "K Galois",
+      "pressure laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Staining.lean: stain"
+     },
+     "prerequisites": [
+      "target:0.2a",
+      "target:0.3c",
+      "target:0.3d",
+      "target:0.6b",
+      "target:0.8a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.11a",
+     "kind": "theorem",
+     "name": "radix_decode",
+     "statement": "Radix register roll, mirror, digit for a rounding map approx within r_K: decoding, closeness e^w/(2(n − 1)), cube of roll(k), cubes of digits when e^w/(n − 1) + 2r_K ≤ e^v, tags of rolls and digits.",
+     "hypotheses": [
+      "n ≥ 2",
+      "k ≥ 1",
+      "approx with |har_σ(approx(c)) − c_σ| ≤ r_K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Cashbox.lean: roll, mirror, digit, decode, close, tag_roll, tag_digit"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "target:0.1b",
+      "target:0.4b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "register_34",
+       "kind": "computation",
+       "statement": "ℚ, n = 10, k = 2, f = (3, 4): roll = (0, 3, 34), mirrors 3.4 and 0.34, digits 0 and 0, decoding returns (3, 4); errors 0.4, 0.34 ≤ 10/18."
+      }
+     ]
+    },
+    {
+     "id": "0.11b",
+     "kind": "theorem",
+     "name": "descend",
+     "statement": "Under the pressure laws, WAPI, harvest, K Galois: descent of a sealed batch from w to v ≤ w (4r_K ≤ e^v) keeping excess and losing at most n_K(w − v + 4r_K/e^v + 3e^(v−w)) of entropy per lane; wing form.",
+     "hypotheses": [
+      "pressure laws",
+      "WAPI",
+      "harvest",
+      "K Galois",
+      "v ≤ w",
+      "4r_K ≤ e^v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Shift.lean: radix, descend; Sharp/Protocols/Flying.lean: Fly.descend"
+     },
+     "prerequisites": [
+      "target:0.3b",
+      "target:0.3d",
+      "target:0.4c",
+      "target:0.6b",
+      "target:0.10a",
+      "target:0.11a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.12a",
+     "kind": "definition",
+     "name": "LP.Hard",
+     "statement": "Exchange(k, g; h, l, h′, l′, t); AtWidth(H, J, X, Θ) with its high, low and exchange clauses; Seed(R, X, Θ): eventually AtWidth for some J; Reach(R, x, d): frequently a pair with h.x ≤ x, h.d ≤ d; Hard(R, M, C, c) and Soft(R, p, C) as in 0.12(a).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/LP.lean: Pair, Region, Exchange, AtWidth, Seed, Reach, Hard, Soft"
+     },
+     "prerequisites": [
+      "mathlib:Real.exp",
+      "mathlib:Real.log",
+      "mathlib:Filter.atTop",
+      "mathlib:Filter.Frequently"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_region",
+       "kind": "degenerate",
+       "statement": "R ≡ {(0, 0)}: Reach(R, 0, 0) and Hard(R, M, C, c) for C ≥ 0, M > 0, c ≥ 0; Reach(R, x, d) fails for d < 0."
+      }
+     ]
+    },
+    {
+     "id": "0.12b",
+     "kind": "theorem",
+     "name": "LP.solution",
+     "statement": "(coarse) every C ≥ 1 has D ≥ 1 with: for large t, M ≥ e^(t/10), 0 ≤ X ≤ Ct, 1 ≤ Θ ≤ Ct, Seed(R, X, Θ) and Hard(R, M, C, g ↦ C(t + g)) give Reach(R, Dt, e^(−10t)); (sharp) every C ≥ 1 has D ≥ 1 with: M ≥ 1, 0 < p ≤ 1, X ≥ 0, Θ ≥ 1, Seed, Hard(R, M, C, 0) and Soft(R, p, C) give Reach(R, X + D(p log(3/p) + g⁶/M), e^(−g)) for g ≥ 1.",
+     "hypotheses": [
+      "C ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/LP.lean: Solution; Sharp/LP/Solution.lean: solution; Sharp/LP/Coarse.lean; Sharp/LP/Iterate.lean"
+     },
+     "prerequisites": [
+      "target:0.12a",
+      "target:0.12c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.12c",
+     "kind": "theorem",
+     "name": "LP.width",
+     "statement": "Scalarisation B_A, its exchange inequality, and the width lemma with Y = X + 100z(X + Θ); consequences for Seed and Reach.",
+     "hypotheses": [
+      "0 < z < 1",
+      "0 < s ≤ 1",
+      "Θ ≥ 1",
+      "admissible sets"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/LP/Exchange.lean; Sharp/LP/Reach.lean"
+     },
+     "prerequisites": [
+      "target:0.12a",
+      "mathlib:sInf"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "envelope",
+       "kind": "computation",
+       "statement": "A = {(0, 0), (1, −1)}: B_A(s) = min(s, 1)."
+      }
+     ]
+    },
+    {
+     "id": "0.13a",
+     "kind": "theorem",
+     "name": "single",
+     "statement": "Under the pressure laws and Gaussian coupons, g ≥ 10, large v: order-one sealed batches at v + g + 1 with the entropy and height bounds; for a wing, cost_low ≤ a·target_K(b) + 210e^(−g), deficit_low ≤ g + 2.",
+     "hypotheses": [
+      "Gaussian(P)",
+      "g ≥ 10",
+      "b_b ≤ 2a_b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Single.lean: single, low_cost, low_deficit"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.11",
+      "roadmap:PressureLawsAndTaggedPackets §2.8",
+      "target:0.1b",
+      "target:0.10a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.13b",
+     "kind": "theorem",
+     "name": "coarse_target",
+     "statement": "Band costs: edge(b) ≤ μ_b(1 + log(1/(a_bμ_b)))/2, ℓ_b ≤ 1, target_K(b) ≤ μ_b(R_K/2 + 2 log(3/(a_bμ_b))), a_b·target_K(b) ≤ R_K/2 + 10; for a wing a·target_K(b) ≤ p_t(R_K/2 + 4 log(3/p₀)).",
+     "hypotheses": [
+      "b_b ≤ 2a_b",
+      "0 < p₀ ≤ min(1, p_t)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/BandCost.lean: edge, ell_one, target, coarse_target, Wing.target"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.11",
+      "target:0.10a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "refband",
+       "kind": "computation",
+       "statement": "ℚ(i), (1, 3/2): edge ≈ 0.318257 ≤ 0.349768; target ≈ 0.098844 ≤ 1.580."
+      }
+     ]
+    },
+    {
+     "id": "0.13c",
+     "kind": "theorem",
+     "name": "floor",
+     "statement": "Floor: Caps(κ, m, T) and ε > 0 give deficit ≥ −ε for all large w on wings of order m; under destruction, K Galois, with harvest, lot pairs have x ≥ 0, d ≥ −1; zero pair with x ≤ 0, d ≤ w/L; 4r_K/e^w → 0.",
+     "hypotheses": [
+      "Caps(κ, m, T)",
+      "destruction, harvest, K Galois for the lot bounds"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Floor.lean: debit, broad, floor, bounds, zero"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "target:0.10a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.14a",
+     "kind": "definition",
+     "name": "Kite",
+     "statement": "Narrow wings (p ≤ 1/3) and their existence for short bands; kites with 0 < r ≤ p/10000; drift, wing_k(u), monotone bands, price growth ≤ 8r(v − u), q(wing_k(u)) ≤ 2p; region_k; e_t ≤ (w + 1)/L; fold to the base.",
+     "hypotheses": [
+      "b_b ≤ (3/2)a_b",
+      "m ≤ L ≤ 2m, L a power of 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Wings.lean: Kite, Kite.drift, Kite.wing, Kite.increase, Kite.bounds; Sharp/Protocols/Sink.lean: Wing.Narrow, Wing.make; Sharp/Protocols/Fold.lean: entropy_bound, fold"
+     },
+     "prerequisites": [
+      "target:0.1b",
+      "target:0.4c",
+      "target:0.10a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kite_price",
+       "kind": "computation",
+       "statement": "Narrow band (1, 3/2), r = 1/30000: p = 1/3, p(wing_k(1)) ≈ 0.333381 ≤ p + 8r ≈ 0.333600."
+      }
+     ]
+    },
+    {
+     "id": "0.14b",
+     "kind": "definition",
+     "name": "Gap",
+     "statement": "Gap(t, s, ε), delay(t, D, ε) = D log(2L/ε); kites give Gap(wing_k(u), wing_k(v), r(v − u)).",
+     "hypotheses": [
+      "same a, m, L"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Seeder.lean: Gap, delay"
+     },
+     "prerequisites": [
+      "target:0.14a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.14c",
+     "kind": "theorem",
+     "name": "Gap.seed",
+     "statement": "Under Gap(t, s, ε) and SeedGate(D): for z flying for the low wing of s at v ≥ 0 with lanes N × {0, …, L − 1} and a filler f with Cubic(v), an upgrade of their merge at loss #N·L·ε with Y marked on high(t), Cubic(Lv + L·delay), the free read and the clearing clause; its rig carries the bid at (eu_N, hu_N, q_s + ε, 10, 0, ε, cost_low(z)) when ht_f = 0; e_low(z) ≤ eu_N H_y(Y) + 4 for the full chest filler; a swap gives a low pair with l.x ≤ credit + ε and l.d ≤ deficit_low(v, z) + gain + ε.",
+     "hypotheses": [
+      "WAPI",
+      "K Galois",
+      "pressure laws",
+      "SeedGate(D)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Seeder.lean: Seeder, Gap.seed; Sharp/Protocols/SeedRig.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "target:0.2c",
+      "target:0.4b",
+      "target:0.4c",
+      "target:0.6b",
+      "target:0.8b",
+      "target:0.9",
+      "target:0.10b",
+      "target:0.14b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.14d",
+     "kind": "theorem",
+     "name": "exchange",
+     "statement": "Under WAPI, harvest, K Galois: Exchange(λ, φ; h, l, h′, l′, Δ) between lot_t(Lv) and the low lot of s at v.",
+     "hypotheses": [
+      "WAPI",
+      "harvest",
+      "K Galois",
+      "SeedGate(D), D ≥ 1",
+      "delay + R_K + 20 ≤ λ",
+      "12ε ≤ φ",
+      "4r_K ≤ e^v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/SeedExchange.lean: exchange"
+     },
+     "prerequisites": [
+      "target:0.3b",
+      "target:0.4d",
+      "target:0.8c",
+      "target:0.10b",
+      "target:0.11b",
+      "target:0.14b",
+      "target:0.14c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.14e",
+     "kind": "theorem",
+     "name": "Kite.seed",
+     "statement": "starting(K) ∈ [0, R_K + 30], lag(K, D) ≥ 1; under WAPI, Gaussian, harvest, destruction, K Galois, SeedGate(D), D ≥ 1: Seed(region_k, starting(K), lag(K, D)).",
+     "hypotheses": [
+      "WAPI",
+      "Gaussian",
+      "harvest",
+      "destruction",
+      "K Galois",
+      "SeedGate(D)",
+      "D ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Seed.lean: lag, lag_pos, seed; Sharp/Protocols/Single.lean: starting; Sharp/Protocols/CoarseShape.lean: Kite.starting_bound"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "target:0.12a",
+      "target:0.13a",
+      "target:0.13b",
+      "target:0.13c",
+      "target:0.14a",
+      "target:0.14b",
+      "target:0.14d"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Perturbation plans on raw Gaussian sources",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "Plan",
+     "statement": "A plan over K: a design (PressureLawsAndTaggedPackets §2.10) with a wing t = (b, m, L, a), reals C, D, B, g and a mode, with 1 ≤ C, 1 ≤ D, 1 ≤ B, C ≤ g, Good(m, L, a, b, g, C, D, B) in that mode and B ≤ w_i for all i.",
+     "hypotheses": [
+      "design over K",
+      "wing"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Plan.lean: Plan"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "target:0.10a"
+     ],
+     "api": [
+      {
+       "name": "quantities",
+       "role": "definitions",
+       "statement": "uₑ, uₕ, ω, price_i, ε, size, error_i, shelf_i, limit_i, ref_i, cap, room_i, wall_i, d₀, ρ₀, parcel, cue, ticket, period, pads, U, v_in, v_out, toll, dep_i, quote, charge, spread, prem, Φ as in 1.1(b)."
+      },
+      {
+       "name": "Fits, Noise",
+       "role": "predicates",
+       "statement": "Fitting and noise envelopes of 1.1(c) through RMS."
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "Plan.price_bound",
+     "statement": "0 < ε ≤ 1; 0 < price_i ≤ C log 2; 0 ≤ error_i ≤ n_K; Σ_i uₑ·error_i ≤ ε; uₕ·excess_x(b_i, 1) = uₕ·h(x) − price_i·uₑ·e(x); feeG_(b_i)(w) = target_K(b_i) + wt_K μ_(b_i)(vol_K(w) − ℓ_(b_i)).",
+     "hypotheses": [
+      "a plan"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Plan.lean: eps_pos, price_bound, error_bound, errors, price_batch"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "roadmap:PressureLawsAndTaggedPackets §1.11",
+      "roadmap:PressureLawsAndTaggedPackets §2.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "feeG_identity",
+       "kind": "computation",
+       "statement": "ℚ(i), (1, 3/2), w = 0: both sides ≈ 0.388721; dropping −R_K/2 in vol_K gives ≈ 0.504246."
+      },
+      {
+       "name": "price_bound",
+       "kind": "computation",
+       "statement": "Sensor band (1, 2), a = 1: price 1/2 ≤ C log 2."
+      }
+     ]
+    },
+    {
+     "id": "1.2a",
+     "kind": "theorem",
+     "name": "Plan.addresses",
+     "statement": "Owner sums Σ_σ f(owner σ) = 2Σ_j f(j); parcels bijective; Σ_σ rangeLog(cue_σ) = 2·#N·size; uₕρ₀ = uₑω.",
+     "hypotheses": [
+      "a plan"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Address.lean: addresses, parcels, cue_cost, postage_eq"
+     },
+     "prerequisites": [
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_owner",
+       "kind": "computation",
+       "statement": "ℚ(i), one owner: 2f(j); over ℚ no design exists."
+      }
+     ]
+    },
+    {
+     "id": "1.2b",
+     "kind": "theorem",
+     "name": "Plan.refund",
+     "statement": "Under the pressure laws, Refundable(msg, ticket(ι, msg), ρ₀).",
+     "hypotheses": [
+      "pressure laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Address.lean: refund"
+     },
+     "prerequisites": [
+      "target:0.6a",
+      "target:1.2a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2c",
+     "kind": "theorem",
+     "name": "Plan.eventually_comfortable",
+     "statement": "For K Galois and P with destruction, every B has W with every plan with that B and all w_i ≥ W comfortable.",
+     "hypotheses": [
+      "K Galois",
+      "destruction"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Padded.lean: Comfortable, eventually_comfortable"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2d",
+     "kind": "theorem",
+     "name": "Plan.Comfortable.marked",
+     "statement": "Under WAPI and the pressure laws, K Galois, N nonempty, for a comfortable plan and X fitting sensor i: H_x(X) ≤ #N(shelf_i + ℓ_(b_i)); with Mark at order 1, H_x(X) ≤ #N·shelf_i and eu_N·H_x(X) ≤ limit_i.",
+     "hypotheses": [
+      "WAPI",
+      "pressure laws",
+      "K Galois",
+      "N nonempty",
+      "comfortable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Padded.lean: Comfortable.plain, Comfortable.marked, Comfortable.cap"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "target:0.3c",
+      "target:1.2c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3a",
+     "kind": "definition",
+     "name": "Plan.Raw",
+     "statement": "Raw sources over N and availability.",
+     "hypotheses": [
+      "a plan"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Raw.lean: Raw, period, Available"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.8",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3b",
+     "kind": "theorem",
+     "name": "Plan.available",
+     "statement": "If P has Gaussian coupons, some T makes every plan with T + B ≤ w_i available.",
+     "hypotheses": [
+      "Gaussian(P)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Raw.lean: available"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "target:1.3a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3c",
+     "kind": "theorem",
+     "name": "Plan.Raw.marked",
+     "statement": "Raw sources: order-one marks of readings, injectivity, the noise bound, noise.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Raw.lean: marked, inj, inj_reading, bound, noise"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "target:0.1b",
+      "target:1.3a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3d",
+     "kind": "theorem",
+     "name": "Plan.Raw.entropy",
+     "statement": "For a raw source and N nonempty: uₕ(feeG_(b_i)(w_i) + (100/a_(b_i))wt_K error_i) ≤ ref_i + price_i limit_i + 100C uₑ error_i; cap + Σ_i limit_i ≤ eu_N e_x + 9ε; hu_N liquid_x(ticket(ι, msg)) ≤ ω cap + Σ_i (ref_i + price_i limit_i) + 100Cε.",
+     "hypotheses": [
+      "N nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Tally.lean: sensor_fee, base, entropy, liquid"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.2a",
+      "target:1.3a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4a",
+     "kind": "theorem",
+     "name": "Plan.trial",
+     "statement": "An available plan that works has a trial over every N with period | #N.",
+     "hypotheses": [
+      "available",
+      "works"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Trial.lean: Trial, Works, trial"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "target:1.3a",
+      "target:1.3c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4b",
+     "kind": "theorem",
+     "name": "Plan.Trial.mail",
+     "statement": "For a trial and N nonempty, its rig has eu_N H_y(msg_y) ≤ cap, cap + Σ_i limit_i ≤ eu_N e_y + 10ε, hu_N liquid_y(ticket ∘ prev) ≤ ω cap + Σ_i (ref_i + price_i limit_i) + 100Cε; noise_i is noise for i; read_i − goal_i fits i, and read_i in soft mode; under WAPI, K Galois, Mark(ι, b_i, 1, y, read_i) and Mark(ι, b_i, 1, z, noise_i ∘ π) on every standby.",
+     "hypotheses": [
+      "pressure laws",
+      "N nonempty",
+      "WAPI, K Galois for marks"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Trial.lean: rig, mail, entropy, liquid, noise, soft, aim, marked, gone"
+     },
+     "prerequisites": [
+      "target:0.2c",
+      "target:0.3d",
+      "target:0.4a",
+      "target:0.6b",
+      "target:0.8b",
+      "target:1.2b",
+      "target:1.3d",
+      "target:1.4a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4c",
+     "kind": "theorem",
+     "name": "Plan.Trial.slim",
+     "statement": "fuel_t(v) ≤ cap − uₑ(U + pads) + ε; pin; slim: Slim(rig, v_in, H) with fuel_t(v) − 12ε ≤ eu_N·H.",
+     "hypotheses": [
+      "comfortable",
+      "WAPI",
+      "pressure laws",
+      "K Galois",
+      "N nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Slim.lean: effective, pin, slim"
+     },
+     "prerequisites": [
+      "target:0.6b",
+      "target:0.7",
+      "target:0.10c",
+      "target:1.2d",
+      "target:1.4b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5a",
+     "kind": "definition",
+     "name": "Plan.Margin",
+     "statement": "Margins with extra η.",
+     "hypotheses": [
+      "a plan"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Margin.lean: Margin"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:0.3d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5b",
+     "kind": "theorem",
+     "name": "Plan.coarse",
+     "statement": "ref_i ≤ C(R_K/2 + 10)/L; coarse margin under the pressure laws and harvest, K Galois, hard mode, prem(K, C, D)(g + log L) ≤ η.",
+     "hypotheses": [
+      "pressure laws",
+      "harvest",
+      "K Galois",
+      "hard mode"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Margin.lean: ref_bound, coarse"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "target:0.3d",
+      "target:0.13b",
+      "target:1.5a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5c",
+     "kind": "theorem",
+     "name": "Plan.Margin.withdraw",
+     "statement": "For a margin, a sensor i, a desk x′ with Mark(ι, b_i, 1, x′, X), X noise for i, eu_N H_(x′)(X) ≤ limit_i and a reveal (k, r) of X: 0 ≤ hu_N r − price_i eu_N H_(x′)(X) − r_i + spread(limit_i − eu_N H_(x′)(X)).",
+     "hypotheses": [
+      "WAPI",
+      "K Galois",
+      "N nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Margin.lean: Margin.withdraw"
+     },
+     "prerequisites": [
+      "target:0.2a",
+      "target:0.3d",
+      "target:1.5a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.5d",
+     "kind": "theorem",
+     "name": "Plan.Trial.settled",
+     "statement": "For a trial in soft mode, Free(y, exact(toll, msg_y) + Σ_i exact(dep_i, noise_i), Y, toll − quote); for a comfortable plan, eu_N times the cold cost of that test is at most toll·cap + Σ_i dep_i limit_i; a margin with extra η makes the rig carry a settled bid at (eu_N, hu_N, quote, toll, spread, 10ε, charge(η)) with M = cap, v_i = limit_i, postage ω, p_i = price_i, refunds r_i.",
+     "hypotheses": [
+      "pressure laws",
+      "comfortable",
+      "WAPI",
+      "K Galois",
+      "N nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Finance.lean: refocus, free, cold_estimate, bid, settled"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "target:0.6b",
+      "target:0.9",
+      "target:1.2d",
+      "target:1.4b",
+      "target:1.5c"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Advances, the two steps on a kite, and the coarse step",
+   "targets": [
+    {
+     "id": "2.6a",
+     "kind": "definition",
+     "name": "Plan.Ready",
+     "statement": "Ready with extra η: available, works, comfortable, has a margin with extra η.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Advance.lean: Ready"
+     },
+     "prerequisites": [
+      "target:1.2c",
+      "target:1.3a",
+      "target:1.4a",
+      "target:1.5a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6b",
+     "kind": "theorem",
+     "name": "Plan.shift",
+     "statement": "y ≤ z − g gives e^z + e^y ≤ e^(z + Lε); e^(v_in) + e^(v − g) ≤ e^(v + 2Lε).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Advance.lean: shift, fit_clip"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "mathlib:Real.add_one_le_exp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gap_g1",
+       "kind": "computation",
+       "statement": "g = L = 1: 1 + e^(−1) ≈ 1.367879 ≤ e^(e^(−1)) ≈ 1.444668."
+      }
+     ]
+    },
+    {
+     "id": "2.6c",
+     "kind": "theorem",
+     "name": "Plan.advance",
+     "statement": "For a plan ready with extra η, reals w, w′ with e^w + e^(v_out) ≤ e^(w′) and h ∈ lot_t(w): there are Δ ≥ 0 and h′ ∈ lot_t(w′) with h′.x ≤ h.x + Φ(Δ) + η, h′.d = h.d − Δ + (w′ − w)/L and h′.d ≤ 12ε + (w′ − v)/L; and if 4r_K/e^(v−g) ≤ ε, some k ∈ lot_t(v − g) has k.d ≤ Δ + 16ε and k.x ≤ h.x + q_t((w − (v − g))/L + k.d − h.d).",
+     "hypotheses": [
+      "WAPI",
+      "pressure laws",
+      "K Galois",
+      "ready with extra η",
+      "e^w + e^(v_out) ≤ e^(w′)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Advance.lean: advance"
+     },
+     "prerequisites": [
+      "target:0.3b",
+      "target:0.8c",
+      "target:0.10b",
+      "target:0.10c",
+      "target:1.4a",
+      "target:1.4c",
+      "target:1.5d",
+      "target:2.6a",
+      "target:2.6b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7a",
+     "kind": "theorem",
+     "name": "Plan.Tune.hard_fee",
+     "statement": "Tuning at (τ, A): 1 ≤ τ, 20ε ≤ e^(−τ); soft and hard bounds on Φ.",
+     "hypotheses": [
+      "10000C ≤ A ≤ τ",
+      "g = 2τ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Tune.lean: Tune, bounds, tiny, soft_fee, crude_fee, hard_fee"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "doubling",
+       "kind": "non-example",
+       "statement": "With g = τ, 20ε ≤ e^(−τ) fails for every τ; with g = 2τ it holds once τ ≥ log 20 ≈ 2.9957."
+      }
+     ]
+    },
+    {
+     "id": "2.7b",
+     "kind": "theorem",
+     "name": "safe",
+     "statement": "For K Galois and destruction, Safe(m, ε′, w) for all large w.",
+     "hypotheses": [
+      "K Galois",
+      "destruction"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Update.lean: Safe, safe"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "target:0.13c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7c",
+     "kind": "theorem",
+     "name": "Plan.hard",
+     "statement": "For a plan tuned at (τ, A), Safe(m, ε, w), ready with extra η, in hard mode, with v ∈ [w + g, w + g + 1], and h ∈ lot_t(w): some w′ ≥ w and h′ ∈ lot_t(w′) have h′.d ≤ e^(−τ) and h′.x ≤ h.x + Aτ⁴(max(0, h.d) + e^(−τ) + 1/L) + η.",
+     "hypotheses": [
+      "WAPI",
+      "pressure laws",
+      "K Galois",
+      "tuned",
+      "Safe",
+      "ready",
+      "hard mode",
+      "v ∈ [w + g, w + g + 1]"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Update.lean: hard"
+     },
+     "prerequisites": [
+      "target:2.6c",
+      "target:2.7a",
+      "target:2.7b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7d",
+     "kind": "theorem",
+     "name": "Plan.soft_step",
+     "statement": "For a plan tuned at (τ, A), Safe(m, ε, w), ready with extra 0, in soft mode, v ∈ [w − 8LCτ, w − 8LCτ + 1], q_t ≤ 2p′, W ≤ v − g, 4r_K/e^(v−g) ≤ ε and h ∈ lot_t(w): there are w′, w″ ≥ W, h′ ∈ lot_t(w′), h″ ∈ lot_t(w″) and Δ ≥ 0 with Δ ≤ h.d + e^(−τ), h′.d ≤ h.d − Δ + e^(−τ), h′.d ≤ Aτ, h′.x ≤ h.x + e^(−τ)(1 + Δ), h″.d ≤ Δ + e^(−τ), h″.x ≤ h.x + Ap′τ.",
+     "hypotheses": [
+      "WAPI",
+      "pressure laws",
+      "K Galois",
+      "tuned",
+      "Safe",
+      "ready with extra 0",
+      "soft mode",
+      "v ∈ [w − 8LCτ, w − 8LCτ + 1]",
+      "q_t ≤ 2p′",
+      "W ≤ v − g",
+      "4r_K/e^(v−g) ≤ ε"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Update.lean: soft_step"
+     },
+     "prerequisites": [
+      "target:2.6c",
+      "target:2.7a",
+      "target:2.7b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "Plan.sharp",
+     "statement": "Calibrated(ι), C ≥ 1, B ≥ 1, a > 0, g give W such that plans with these data and all w_i ≥ W have a margin with extra 0.",
+     "hypotheses": [
+      "Calibrated(ι)",
+      "C ≥ 1",
+      "B ≥ 1",
+      "a > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/MarginSharp.lean: distance, rent, sharp"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "target:1.1d",
+      "target:1.5a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gv_range",
+       "kind": "computation",
+       "statement": "(1 + log 2π)/2 ≈ 1.418939 ∈ [1, 3/2]."
+      }
+     ]
+    },
+    {
+     "id": "2.9a",
+     "kind": "theorem",
+     "name": "Kite.plans",
+     "statement": "Ready plans on every wing_k(u) for large v, either license.",
+     "hypotheses": [
+      "K Galois",
+      "pressure laws",
+      "harvest",
+      "Gaussian",
+      "destruction",
+      "Gates(ι, C, D)",
+      "C, D ≥ 1",
+      "g ≥ C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Perturb.lean: Kite.plans"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "target:0.14a",
+      "target:1.2c",
+      "target:1.3b",
+      "target:1.5b",
+      "target:2.6a",
+      "target:2.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.9b",
+     "kind": "theorem",
+     "name": "Kite.hard",
+     "statement": "Hard(region_k, L, A, c) for A ≥ 10000C under either alternative.",
+     "hypotheses": [
+      "WAPI",
+      "A ≥ 10000C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Perturb.lean: Kite.hard"
+     },
+     "prerequisites": [
+      "target:0.12a",
+      "target:2.7a",
+      "target:2.7b",
+      "target:2.7c",
+      "target:2.9a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.9c",
+     "kind": "theorem",
+     "name": "Kite.soft",
+     "statement": "Calibrated(ι) gives Soft(region_k, p, A) for A ≥ 10000C.",
+     "hypotheses": [
+      "WAPI",
+      "Calibrated(ι)",
+      "A ≥ 10000C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Perturb.lean: Kite.soft"
+     },
+     "prerequisites": [
+      "target:0.12a",
+      "target:0.13c",
+      "target:0.14a",
+      "target:2.7a",
+      "target:2.7b",
+      "target:2.7d",
+      "target:2.9a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.10a",
+     "kind": "theorem",
+     "name": "Shape",
+     "statement": "Shape(k, t), its existence for dyadic m, La = e^t, the ends, the excess bound, the lag bound, the sink and the recovery of entropy.",
+     "hypotheses": [
+      "t ≥ 10",
+      "m = 2^j > 0",
+      "WAPI, harvest, K Galois for the sink"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/CoarseShape.lean: Shape, shape, Shape.scale, Shape.ends, Shape.excess, Shape.lag_bound; Sharp/Protocols/Sink.lean: Wing.recover_e, Kite.sink"
+     },
+     "prerequisites": [
+      "target:0.10a",
+      "target:0.11b",
+      "target:0.12a",
+      "target:0.14a",
+      "target:0.14e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shape_t10",
+       "kind": "computation",
+       "statement": "t = 10: r = e^(−40) ≤ 1/30000; L·drift ≤ e^(−30); log(3L/r) ≈ 51.1 ≤ 60."
+      },
+      {
+       "name": "dyadic_range",
+       "kind": "characterisation",
+       "statement": "t = 22: m = 2^14 passes e^(0.4t) and t³; m = 2^13 passes e^(0.4t) and fails t³."
+      }
+     ]
+    },
+    {
+     "id": "2.10b",
+     "kind": "theorem",
+     "name": "Studio.coarse",
+     "statement": "Studio(P, κ, C) gives Coarse(κ) under WAPI, the pressure laws, harvest, Gaussian coupons and destruction, K Galois.",
+     "hypotheses": [
+      "WAPI",
+      "pressure laws",
+      "harvest",
+      "Gaussian",
+      "destruction",
+      "K Galois",
+      "Studio(P, κ, C)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Coarse.lean: Studio, Studio.reach_coarse, Studio.coarse"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "target:0.12b",
+      "target:0.13c",
+      "target:0.14e",
+      "target:2.9b",
+      "target:2.10a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.10c",
+     "kind": "theorem",
+     "name": "Studio.calibrate",
+     "statement": "If moreover K is totally complex: Calibrated(κ) and P(1/2).",
+     "hypotheses": [
+      "as 2.10(b)",
+      "K totally complex"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Coarse.lean: Studio.calibrate"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "roadmap:RankAndOrderOfVanishing §4.1",
+      "target:2.10b"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The cut, masks, payloads and recoding",
+   "targets": [
+    {
+     "id": "3.11a",
+     "kind": "definition",
+     "name": "Cut",
+     "statement": "Cut(P, ι, D): for every narrow wing t, g ≥ 1 and w with 4r_K/e^w ≤ e^(−g), some batch flying on t at w has deficit_t(w, x) ≤ 4e^(−g) and cost_t(x) ≤ p_t R_K/2 + D(p_t log(3/p_t) + g⁶/L).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Cut.lean: Cut"
+     },
+     "prerequisites": [
+      "target:0.10a",
+      "target:0.14a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.11b",
+     "kind": "definition",
+     "name": "cutConstant",
+     "statement": "s(C) ≥ 1 any constant of the sharp clause at 10000C; c(C) = s(C) + 11.",
+     "hypotheses": [
+      "C ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Cut.lean: Studio.stretch, Studio.cutRate, Studio.cutRate_pos"
+     },
+     "prerequisites": [
+      "target:0.12b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.11c",
+     "kind": "theorem",
+     "name": "Studio.cut",
+     "statement": "Under WAPI, K Galois and totally complex, the pressure laws, harvest, Gaussian, destruction: a studio for (ι, C) gives Cut(P, ι, c(C)).",
+     "hypotheses": [
+      "WAPI",
+      "K Galois",
+      "K totally complex",
+      "pressure laws",
+      "harvest",
+      "Gaussian",
+      "destruction",
+      "studio"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Cut.lean: Studio.cut"
+     },
+     "prerequisites": [
+      "target:3.11c_general",
+      "target:2.10c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "p_le_plog",
+       "kind": "computation",
+       "statement": "p = 1/3: p log(3/p) ≈ 0.7324 ≥ p."
+      }
+     ]
+    },
+    {
+     "id": "3.11c_general",
+     "kind": "theorem",
+     "name": "Studio.cut_of_calibrated",
+     "statement": "Same with Calibrated(ι) in place of total complexity.",
+     "hypotheses": [
+      "WAPI",
+      "K Galois",
+      "pressure laws",
+      "harvest",
+      "Gaussian",
+      "destruction",
+      "Calibrated(ι)",
+      "studio"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Cut.lean: Studio.cut (route with Studio.calibrate replaced by the hypothesis)"
+     },
+     "prerequisites": [
+      "target:0.12b",
+      "target:0.14a",
+      "target:0.14e",
+      "target:2.9b",
+      "target:2.9c",
+      "target:2.10a",
+      "target:3.11a",
+      "target:3.11b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.12a",
+     "kind": "theorem",
+     "name": "load_slack",
+     "statement": "1 ≤ discFactor(m) ≤ 4; dyadic L with L² ≤ m²·discFactor(m); load and its slack; paint(D) = 10⁸D.",
+     "hypotheses": [
+      "m ≥ 1",
+      "D ≤ C",
+      "0 < ℓ ≤ 1",
+      "g ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Load.lean: load, load_slack, disc, dyad, paint; Sharp/Target.lean: discFactor"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "mathlib:exists_nat_pow_near"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "disc_m3",
+       "kind": "non-example",
+       "statement": "m = 3: L = 4, 16 ≤ 36; with factor 1, 16 ≤ 9 fails."
+      },
+      {
+       "name": "load_value",
+       "kind": "computation",
+       "statement": "load(ℚ, 1, log 2, 1, 0, 1) ≈ 2.502355."
+      }
+     ]
+    },
+    {
+     "id": "3.12b",
+     "kind": "theorem",
+     "name": "Wing.pay",
+     "statement": "h(x) = mμ_(L·b)(L·e_t + (L/q_t)cost_t), (L/q_t)p_t = L²/m, and the height bound by load(K, paint(D), …).",
+     "hypotheses": [
+      "D ≥ 1",
+      "g ≥ 1",
+      "0 < ℓ ≤ 1",
+      "ℓ ≤ 16ℓ_(L·b)",
+      "L² ≤ m²·discFactor(m)",
+      "entropy and cost bounds"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Load.lean: Wing.height_cost, Wing.pricing, Wing.pay"
+     },
+     "prerequisites": [
+      "target:0.10a",
+      "target:3.12a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "paint_constant",
+       "kind": "computation",
+       "statement": "8⁶·64 + 13 = 16777229 < 10⁸."
+      }
+     ]
+    },
+    {
+     "id": "3.12c",
+     "kind": "definition",
+     "name": "Mask",
+     "statement": "A mask for (ι, D, b, ℓ, m, w, g) is a batch sealed (ι, b, m, w + 12g) with n_K(w + 12g − R_K/2 − m e^(−g)/10) − mℓ_b ≤ e(x) and h(x) ≤ mμ_b load(K, D, ℓ, m, w, g).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Load.lean: Mask"
+     },
+     "prerequisites": [
+      "target:3.12a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.12d",
+     "kind": "theorem",
+     "name": "Cut.mask",
+     "statement": "Under the pressure laws, Cut(P, ι, D) with D ≥ 1 gives a mask for (ι, paint(D), b, ℓ, m, w, g).",
+     "hypotheses": [
+      "pressure laws",
+      "D ≥ 1",
+      "b_b ≤ 3a_b/2",
+      "0 < ℓ ≤ 1",
+      "ℓ ≤ 16ℓ_b",
+      "m ≥ 1",
+      "r_K ≤ e^w",
+      "g ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Load.lean: Cut.mask"
+     },
+     "prerequisites": [
+      "target:0.14a",
+      "target:2.10a",
+      "target:3.11a",
+      "target:3.12a",
+      "target:3.12b",
+      "target:3.12c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.13a",
+     "kind": "definition",
+     "name": "Small",
+     "statement": "w-small alphabets, Uses, and Cube(w + 2) of batches using them.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Dye.lean: Small, Uses, Small.cubic"
+     },
+     "prerequisites": [
+      "target:0.4c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_plus_i",
+       "kind": "computation",
+       "statement": "ℚ(i), c = 1 + i: |σ(c)| = √2, har ∈ {2, 0} ≤ e^(2.3466)/2 ≈ 5.22."
+      }
+     ]
+    },
+    {
+     "id": "3.13b",
+     "kind": "theorem",
+     "name": "Mask.dye",
+     "statement": "For a mask x on lanes N, a w-small B and a batch v on lanes N using B, some batch y on lanes N uses B, is tagged (ι, b, m), carries the signal of v, and has e(y) ≥ e(v) − mℓ_b − n_K m e^(−g)/4 and h(y) ≤ h(v) + mμ_b load(K, D, ℓ, m, w, g); masks pass to copies.",
+     "hypotheses": [
+      "WAPI",
+      "pressure laws",
+      "K Galois",
+      "N nonempty",
+      "m ≥ 1",
+      "r_K ≤ e^w",
+      "g ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Dye.lean: Mask.copy, Mask.dye"
+     },
+     "prerequisites": [
+      "target:0.3a",
+      "target:0.4c",
+      "target:0.10d",
+      "target:3.12c",
+      "target:3.13a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.13c",
+     "kind": "definition",
+     "name": "Payload",
+     "statement": "Payload(P, ι, C): for every band b with b_b ≤ 2a_b, m ≥ 1, w with r_K ≤ e^w, nonempty w-small B and g ≥ 1, some batch tagged (ι, b, m) uses B with e(x) ≥ log#B − mℓ_b − n_K m e^(−g) and h(x) ≤ mμ_b load(K, C, ℓ_b, m, w, g).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Payload.lean: Payload"
+     },
+     "prerequisites": [
+      "target:3.12a",
+      "target:3.13a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.13d",
+     "kind": "theorem",
+     "name": "Cut.payload",
+     "statement": "Cut(P, ι, D), D ≥ 1, paint(D) + 1 ≤ C give Payload(P, ι, C).",
+     "hypotheses": [
+      "WAPI",
+      "pressure laws",
+      "K Galois"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Payload.lean: Cut.payload"
+     },
+     "prerequisites": [
+      "target:0.1c",
+      "target:0.1d",
+      "target:0.3b",
+      "target:0.4d",
+      "target:3.12a",
+      "target:3.12d",
+      "target:3.13b",
+      "target:3.13c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.14a",
+     "kind": "theorem",
+     "name": "digit_tag",
+     "statement": "Integer power tags through ι give power tags through every j : F → F.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Recode.lean: digit_tag"
+     },
+     "prerequisites": [
+      "target:0.1b",
+      "mathlib:RingHom.toRatAlgHom",
+      "mathlib:AlgHom.bijective"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.14b",
+     "kind": "theorem",
+     "name": "dig_small",
+     "statement": "digits(B) is w-small with #B elements.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Recode.lean: digits, dig_small"
+     },
+     "prerequisites": [
+      "target:3.13a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.14c",
+     "kind": "theorem",
+     "name": "recode",
+     "statement": "Recoding a batch using digits(B) along a ℤ-basis of 𝒪_F: tagged through every j, coordinates in B, e(y) = n_F e(x), h(y) ≤ n_F h(x).",
+     "hypotheses": [
+      "WAPI",
+      "pressure laws",
+      "K Galois"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Recode.lean: recode"
+     },
+     "prerequisites": [
+      "target:0.1b",
+      "target:0.2b",
+      "target:3.14a",
+      "target:3.14b",
+      "mathlib:NumberField.RingOfIntegers.rank"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.14d",
+     "kind": "theorem",
+     "name": "Payload.absorb",
+     "statement": "λ_K = 2(n_K + R_K + r_K) bounds; absorption inequality for C + 8λ_K + Cλ_K⁶ ≤ D.",
+     "hypotheses": [
+      "C ≥ 1",
+      "m ≥ 1",
+      "0 < ℓ ≤ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Spin.lean: lint, lint_bound, Payload.absorb"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "target:3.12a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "lambda_Q",
+       "kind": "computation",
+       "statement": "ℚ with r_ℚ = 1: λ = 4, D ≥ 4129 at C = 1."
+      }
+     ]
+    },
+    {
+     "id": "3.14e",
+     "kind": "theorem",
+     "name": "Payload.packets",
+     "statement": "Payload(P, ι, C) and Payload(P, j, C) for all j : F → F give Packets(P, D).",
+     "hypotheses": [
+      "WAPI",
+      "pressure laws",
+      "K Galois",
+      "C + 8λ_K + Cλ_K⁶ ≤ D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Spin.lean: Payload.packets"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "target:3.12a",
+      "target:3.13c",
+      "target:3.14b",
+      "target:3.14c",
+      "target:3.14d"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The propagation theorem",
+   "targets": [
+    {
+     "id": "4.15a",
+     "kind": "theorem",
+     "name": "common_field",
+     "statement": "A number field with a square root of −1 is totally complex; the splitting field K₀ of X² + 1 over ℚ is a Galois number field with a square root of −1 mapping into every number field that has one.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/IField.lean: tc_of_i, common_field"
+     },
+     "prerequisites": [
+      "mathlib:Polynomial.SplittingField",
+      "mathlib:Polynomial.SplittingField.lift",
+      "mathlib:Polynomial.SplittingField.splits",
+      "mathlib:Polynomial.SplittingField.instNormal",
+      "mathlib:isGalois_iff",
+      "mathlib:Algebra.IsSeparable.of_integral",
+      "mathlib:NumberField.IsTotallyComplex",
+      "mathlib:NumberField.InfinitePlace.embedding_of_isReal",
+      "mathlib:NumberField.InfinitePlace.not_isReal_iff_isComplex"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sqrt_minus_two",
+       "kind": "non-example",
+       "statement": "ℚ(√−2) is totally complex with no square root of −1: the converse fails."
+      },
+      {
+       "name": "sqrt_two",
+       "kind": "non-example",
+       "statement": "ℚ(√2) has real embeddings and no square root of −1."
+      }
+     ]
+    },
+    {
+     "id": "4.15b",
+     "kind": "theorem",
+     "name": "propagate",
+     "statement": "Assume WAPI. For every C ≥ 1 there is D ≥ 1 such that every setup over a Galois number field with a square root of −1 with the pressure laws, harvest, Gaussian, destruction and Engines(P, C) has Packets(P, D) and P(1/2); D = k + 8λ_(K₀) + kλ_(K₀)⁶, k = 10⁸c(C) + 1.",
+     "hypotheses": [
+      "WAPI",
+      "C ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Propagate.lean: propagate; Sharp/Flowering.lean: Propagate"
+     },
+     "prerequisites": [
+      "target:4.15a",
+      "target:4.15b_general"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.15b_general",
+     "kind": "theorem",
+     "name": "propagate_of_base",
+     "statement": "For K Galois and totally complex and every Galois F with a ring map K → F: Packets(P, D_K(C)) and P(1/2), D_K(C) = k + 8λ_K + kλ_K⁶.",
+     "hypotheses": [
+      "WAPI",
+      "C ≥ 1",
+      "K Galois, totally complex",
+      "F Galois with K → F"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Propagate.lean: propagate (route at a general base)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.11",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "roadmap:RankAndOrderOfVanishing §4.1",
+      "target:2.10c",
+      "target:3.11c",
+      "target:3.13d",
+      "target:3.14e",
+      "mathlib:NumberField.isTotallyComplex_of_algebra"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.15c_general",
+     "kind": "theorem",
+     "name": "propagate_self",
+     "statement": "Every setup over a Galois totally complex F with these hypotheses has Packets(P, D_F(C)) and P(1/2).",
+     "hypotheses": [
+      "WAPI",
+      "C ≥ 1",
+      "F Galois, totally complex"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Protocols/Propagate.lean: propagate (route at K = F)"
+     },
+     "prerequisites": [
+      "target:4.15b_general"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.16",
+     "kind": "example",
+     "name": "comparison",
+     "statement": "Comparison of the packet estimates with the half-space case of OAI26RHE Theorem 3.24: thirteen differences of statement and five of route; no target.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Theorem 3.24 (p. 122); §3.6 (p. 242); 3.6.12 (p. 273); Definition 3.137 (p. 274); Lemma 3.138 (p. 276); 3.6.14–3.6.16 (pp. 278–282); 3.6.17 (p. 284); §3.8 (p. 287)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "target:4.15b"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§1.8",
+    "§1.9",
+    "§1.10",
+    "§1.11",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.5",
+    "§2.6",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§2.11",
+    "§2.12"
+   ],
+   "what": "Setups, desks, worlds, tags, flows and the flow laws, batches, the target, and every interface (WAPI, Probing, Grading, the pressure laws, harvest, Gaussian coupons, upgrades and seed gates, designs, Gates and Engines, caps, Coarse, Calibrated, destruction, discFactor, the tiling radius and Packets)."
+  },
+  {
+   "roadmap": "RankAndOrderOfVanishing",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "The statement P(σ), used at σ = 1/2."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "what": "Planned: its uniform fees apply 4.15(b) at the gate constant and 4.15(a) for ℚ(i)."
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "Planned: takes Packets(P, c) as a hypothesis discharged through the uniform fees."
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "working-layer-of-part-xi",
+   "title": "The working calculus filed for PressureLawsAndTaggedPacketsPartXI",
+   "neededBy": [
+    "1.1a",
+    "1.2b",
+    "1.4b",
+    "1.4c",
+    "1.5d",
+    "2.6c",
+    "2.9b",
+    "2.10a",
+    "2.10b",
+    "3.11c_general",
+    "3.12d",
+    "3.13b",
+    "3.13d",
+    "3.14c"
+   ],
+   "detail": "The filed text cites PressureLawsAndTaggedPacketsPartXI §§1–4, 6–14 by section; that roadmap is not on main, not in an open pull request and not in the merge order, and the section check refuses the citation. The statements are planned in this roadmap as §§0.1–0.14, numbered as the filed sections.",
+   "needs": "The tags, batches, chests, ledger, swaps, bids, wings, descent, scalarised programme, floor and kites that the coarse step and the cut use are not available from a consumable supplier.",
+   "supplier": "PressureLawsAndTaggedPacketsPartXII",
+   "section": "Layer 0: the working calculus of tagged batches, §§0.1–0.14"
+  },
+  {
+   "slug": "flow-consequences-and-boxes",
+   "title": "Consequences of the flow laws and lattice points in boxes",
+   "neededBy": [
+    "0.2b",
+    "0.4b",
+    "0.5a",
+    "0.6b",
+    "0.8a"
+   ],
+   "detail": "Filed for PressureLawsAndTaggedPacketsPartIV §§1 and 8(c), which is not consumable; planned here at the generality needed.",
+   "needs": "The cost and entropy consequences of the flow laws and the counts of lattice points of 𝒪_K in Hartley boxes are not available from a consumable supplier.",
+   "supplier": "PressureLawsAndTaggedPacketsPartXII",
+   "section": "Layer 0: the working calculus of tagged batches, §§0.2(e) and 0.4(b)"
+  },
+  {
+   "slug": "ruzsa-for-flow-entropy",
+   "title": "The Ruzsa inequality for the entropy of a flow",
+   "neededBy": [
+    "0.8a",
+    "0.10c"
+   ],
+   "detail": "Filed for PressureLawsAndTaggedPacketsPartV §2(e) in the language of decks, which is not consumable; planned here for signals on contexts.",
+   "needs": "The Ruzsa inequality for flow entropies of independent signals is not available from a consumable supplier.",
+   "supplier": "PressureLawsAndTaggedPacketsPartXII",
+   "section": "Layer 0: the working calculus of tagged batches, §0.8(a)"
+  }
+ ]
+}
