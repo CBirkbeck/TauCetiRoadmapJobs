@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BrownianMap~1",
+  "head": "beae32bfcfc2b1d78ae9bece8e7fea2cf3bacd64",
+  "pr": 7914,
+  "folder": "BrownianMap",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review. Scope passes (Le Gall: Ann. Probab. 2013, Invent. Math. 2007, Acta Math. 2010). All 15 sampled targets checked against U, G and L at their locators and recomputed; no false statement found; one misprint in U recorded. R01: at the head Suggested.lean fails on two imports (BrownianSnake, on main after the merge base; PositiveLabelledTrees, open pull request) and 22 BrownianSnake citations are unresolved. On a probe copy with main merged and the two open suppliers added: targeted build passes with 42 sorry warnings only, section check 0 lines, citation signs 0, dependency check 0 problems. 40 supplier citations resolved. One form check set aside as a false positive (two supplier names in code font).",
+  "text": "8fb11610ec7a7a67",
+  "supplier_gaps": "add"
+ }
+}
