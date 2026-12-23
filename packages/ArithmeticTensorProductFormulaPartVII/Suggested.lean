@@ -17,10 +17,12 @@ Not statable at the pins:
 
 * *Composition of runs and advances* (README 1.4). Stages, drafts
   and their eleven clauses of soundness need the scale and its numbers
-  (ArithmeticTensorProductFormulaPartIV §1.1), closeness of rationals at a precision (§2.1 there),
-  encodings and gate counts of maps between encoded types (§§3.1 and 3.3 there), pages, exteriors
-  and scratches (§6.1 there), and processors, dictionaries and jobs with their page uses (§9.1
-  there). Neither Mathlib nor Tau Ceti has any of these.
+  (ArithmeticTensorProductFormulaPartIV §1.1), closeness of rationals at a precision
+  (ArithmeticTensorProductFormulaPartIV §2.1), encodings and gate counts of maps between encoded
+  types (ArithmeticTensorProductFormulaPartIV §§3.1 and 3.3), pages, exteriors and scratches
+  (ArithmeticTensorProductFormulaPartIV §6.1), and processors, dictionaries and jobs with their
+  page uses (ArithmeticTensorProductFormulaPartIV §9.1). Neither Mathlib nor Tau Ceti has any of
+  these.
 * *One layer* (8.4) and *one step of a strategy* (8.5). Besides the carriers above, they need the
   fabrics, potentials, patterns, fees, outcomes and sound moves of
   ArithmeticTensorProductFormulaPartVI Layers 1 and 3, the stamp offers of
@@ -29,7 +31,8 @@ Not statable at the pins:
   is at the pins.
 * *The press at one scale* (9.3 and 10.5). Besides the above, they need prepared networks,
   unlanings, taggable workers and plans, the property Feedback
-  (ArithmeticTensorProductFormulaPartIV §§6.2–6.4) and the property Deploy (§9.4 there).
+  (ArithmeticTensorProductFormulaPartIV §§6.2–6.4) and the property Deploy
+  (ArithmeticTensorProductFormulaPartIV §9.4).
 * *Compression at large scales* (9.4 and 9.5) and *the feedback class* in the library's form and
   under meshes (11.1 and 11.2). Besides the above, they need largeness of a property of scales
   (ArithmeticTensorProductFormulaPartIV §1.2), the strategy class

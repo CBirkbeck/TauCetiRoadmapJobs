@@ -10,13 +10,13 @@ Headline theorems:
 - *The press at one scale.* At every scale, a tuned strategy gives, for every prepared network, a run from the network to a stock at the potential limit E/r^4000; together with the deployment property of the scale, it gives the feedback property there.
 - *The feedback class.* Given the strategy, stamp and deployment classes, for every k ≥ 1 such that ℝ^(k+1) carries no flat over ℚ, the feedback property holds at all large scales of dimension k. Under the mesh hypothesis (M), with the stamp and deployment classes, it holds at all large scales of every dimension.
 
-ArithmeticTensorProductFormulaPartIV supplies the specification: scales, the two errors and balance certificates, circuits and their gate counts, processors, dictionaries, jobs, tasks, the deployment property and the stamp class. ArithmeticTensorProductFormulaPartVI supplies fabrics, potentials, patterns, stencils, sound moves, strategies and mixers, and ArithmeticTensorProductFormulaPartV the meshes. DecisionTreeComplexity supplies decision trees, and this part adds to it decision trees with values in any set. BooleanCircuitsAndBitArithmetic supplies signed binary digits.
+ArithmeticTensorProductFormulaPartIV supplies the specification: scales, the two errors and balance certificates, circuits and their gate counts, processors, dictionaries, jobs, tasks, the deployment property and the stamp class. ArithmeticTensorProductFormulaPartVI supplies fabrics, potentials, patterns, stencils, sound moves, strategies, mixers and the meshes of the hypothesis (M). DecisionTreeComplexity supplies decision trees, and this part adds to it decision trees with values in any set. BooleanCircuitsAndBitArithmetic supplies signed binary digits.
 
 Layers 1–3 below build the protocol calculus and the jobs (protocols, query trees and validators, formats and stocks with the seed). Layers 4–8 build one layer of the press: stamps sold at every box, regrouping and signed digits, the auction and its cut, the survey that chooses a mixer, and verification by three reports. Layer 9 iterates the layers, Layer 10 turns a finished run into tasks, Layer 11 assembles the instance of the feedback class, and Layer 12 compares the construction with the manuscripts.
 
 ## Conventions
 
-- **Family.** Parts II, …, X of this family are ArithmeticTensorProductFormulaPartII, …, ArithmeticTensorProductFormulaPartX. Parts IV, V, VI and IX keep, inside their sections, the clause labels of the statements they hold, and are cited here by section and clause: ArithmeticTensorProductFormulaPartIV §2.2(i) is clause (i) of its section 2.2.
+- **Family.** Parts II, …, X of this family are ArithmeticTensorProductFormulaPartII, …, ArithmeticTensorProductFormulaPartX. Parts IV, V, VI and IX keep, inside their sections, the clause labels of the statements they hold, and are cited here by section and clause: ArithmeticTensorProductFormulaPartIV §2.2(i) is clause (i) of its section 2.2. Parts V and IX are never needs of a section here: they are named in prose only, and a citation of one of their sections says beside its number what the cited statement is.
 - **Statuses.** *T1*: the route written in the section is complete from Mathlib, Tau Ceti, the cited sections of other roadmaps and earlier sections. *T2*: the statement is exact and the route is the library's, its main steps named in order with what each takes; the Locators line says how far the proofs beneath were read, and the detailed proof is the library's, at the files named. "Proved in the library" means that OAI26lib has a closed term for the statement. The forms under meshes (9.5, 11.2) and the per-scale forms (9.3, 10.5) are written here from the library's proofs and are not library declarations. Inequalities between the numbers of a scale are written out in the routes, with the relations of ArithmeticTensorProductFormulaPartIV §1.1 that they use.
 - **Scales.** c is a scale (ArithmeticTensorProductFormulaPartIV §1.1) with free values k, M, R0, R, dS and the derived numbers S, dp, dJ, dH, dT, r0, r, s, p, J, H, T, h, P, E, q; among them r = 2^R, s = 2^S, p = 2^dp, H = 2^dH, T = 2^dT, E = T·P and q = H/p^20. k is the dimension of the scale. Large_k(Q), "Q holds at all large scales of dimension k", is ArithmeticTensorProductFormulaPartIV §1.2. x ≈_z y is the closeness of ArithmeticTensorProductFormulaPartIV §2.1, and Bal_(L,H,m)(f; lo, hi) the balance certificate of ArithmeticTensorProductFormulaPartIV §2.2.
 - **Rates and the tax.** In balance certificates, stamps and protocols, L and H are the low and the high rate of ArithmeticTensorProductFormulaPartIV §2.2 (in 8.5 and Layer 9, L = r^10000 and H = r^30000), and tax is the additive constant of the stamp offers (the constant B of ArithmeticTensorProductFormulaPartIV §10.3). Elsewhere H is the scale's number 2^dH.
@@ -168,7 +168,7 @@ A query tree is a decision tree of DecisionTreeComplexity §1.5 over the variabl
 
 Route. Graft the trees of the g_a at the leaves of the tree of f: values and times compose by DecisionTreeComplexity §1.5(a). Pairs graft a tree of g at every leaf of a tree of f; families follow by induction on the finite set I.
 
-*Needs:* DecisionTreeComplexity Layer 1; ArithmeticTensorProductFormulaPartIV §9.1.
+*Needs:* DecisionTreeComplexity Layer 1 (its section on decision trees with values in any set); ArithmeticTensorProductFormulaPartIV §9.1.
 
 Locators: OAI26lib Pr/Tree.lean (Inbox, Tree, Tree.eval, Tree.time, Tree.bind, Tree.eval_bind, Tree.time_bind, Read, Read.const, Read.bit, Read.le, Read.bind, Read.map, Read.pair, Read.pi, Read.array), read in full; proved in the library.
 
@@ -185,7 +185,7 @@ Locators: OAI26lib Pr/Tree.lean (Inbox, Tree, Tree.eval, Tree.time, Tree.bind, T
 
 Route. Code Q injectively in the states {0,1}^(p^4096) of a processor. In the state of a subtree the processor queries the bit that this subtree queries and moves to the code of the subtree at the answer, as long as that subtree lies in Q; at a leaf it stays put, and the finish map reads the leaf's label. This is the run of a tree through a coded pool, DecisionTreeComplexity §1.5(c): after t steps from T, on an inbox at which T stays in Q, the processor is at the subtree at depth min(t, time(y)) on the path of y, so after 8·m·q ≥ time(y) steps it is at the leaf of y.
 
-*Needs:* §2.1; DecisionTreeComplexity Layer 1; ArithmeticTensorProductFormulaPartIV §9.1.
+*Needs:* §2.1; DecisionTreeComplexity Layer 1 (its section on decision trees with values in any set); ArithmeticTensorProductFormulaPartIV §9.1.
 
 Locators: OAI26lib Pr/Scan.lean (Stays, Stays.mono, next, test, hull, card_hull, bind_stays, value, processor), read in full; proved in the library.
 
@@ -340,14 +340,14 @@ In one layer of the press every box of a pattern sells its tile: the tile's sign
 
 Fix a shape of ArithmeticTensorProductFormulaPartVI §3.1 and a pack size k. A *tile* is a layout (ArithmeticTensorProductFormulaPartVI §3.2) with a gate (3.2) at each slot i ∈ 𝔽₂^k. Its *demand* is the gate width at the active slots and 0 elsewhere, its *mass* the sum of the demand, and its value tv(e, y), at socket data e and pin data y, is the product over the active slots of their signs.
 
-A *ticket* is a key of the stamp class (ArithmeticTensorProductFormulaPartIV §10.2) for the market of the shape, with the bounds w = b = cap; its *fee* (ArithmeticTensorProductFormulaPartVI §3.6) has the supply widths ω_a of the key as widths and lo + hi as counter. A *sheet* is a fee together with an integer *node table* at each site, a function of the tile's socket data, pin data and supply data; its value is the sum, over the supply assignments (a number below 2^(ω_a) on each supply a), of the product of the node tables. The sheet is *OK* for the tile if every node table is at most 2^mass in absolute value and the node table at the site s depends only on the sockets of the active slots with body s, the pins of the pairs (active slot, port) with exit s, and the supplies with an end at s.
+A *ticket* is a key of the stamp class (ArithmeticTensorProductFormulaPartIV §10.2) for the market of the shape, with the bounds w and b both equal to a *capacity*, a natural number (in the press, the constant cap); its *fee* (ArithmeticTensorProductFormulaPartVI §3.6) has the supply widths ω_a of the key as widths and lo + hi as counter. A *sheet* is a fee together with an integer *node table* at each site, a function of the tile's socket data, pin data and supply data; its value is the sum, over the supply assignments (a number below 2^(ω_a) on each supply a), of the product of the node tables. The sheet is *OK* for the tile if every node table is at most 2^mass in absolute value and the node table at the site s depends only on the sockets of the active slots with body s, the pins of the pairs (active slot, port) with exit s, and the supplies with an end at s.
 
 A *panel* gives a validity predicate on tickets and a sheet for each ticket; cash(e, y, z) = 2^exponent(z)·(the value of the sheet of z) if z is valid, and 0 otherwise. The panel is *good* for (N, L, H, tax) if:
 - every valid ticket has a fee that is fair with constants (N, tax) (ArithmeticTensorProductFormulaPartVI §3.6) and an OK sheet;
 - Σ_z cash(e, y, z) = tv(e, y) whenever every pin datum at an active slot is below 2^w, w its width;
 - the family z ↦ cash(e, y, z) has Bal_(L,H,(N+1)·mass) with the counters lo and hi of the tickets.
 
-A *seller* maps tiles to panels. It is *honest* for (N, L, H, tax) at capacity cap if every ternary tile with N·mass ≤ cap and tax·mass ≤ cap gets a good panel.
+A *seller* maps tiles to panels. It is *honest* for (N, L, H, tax) at a capacity if every ternary tile whose N·mass and tax·mass are at most the capacity gets a good panel.
 
 *Needs:* §3.2; ArithmeticTensorProductFormulaPartIV §2.2; ArithmeticTensorProductFormulaPartIV §10.2; ArithmeticTensorProductFormulaPartVI §3.1; ArithmeticTensorProductFormulaPartVI §3.2; ArithmeticTensorProductFormulaPartVI §3.6.
 
@@ -372,9 +372,9 @@ Locators: OAI26lib Pr/Sale.lean (the market of a shape read as a stamp market; q
 
 ### 4.3 Honest sellers from offers
 
-(i) If Offers(market, 𝔽₂^k × ports, N, L, H, tax) holds (ArithmeticTensorProductFormulaPartIV §10.3), then for every set of socket names J and every capacity cap there is a seller that is honest for (N, L, H, tax) at capacity cap.
+(i) If Offers(market, 𝔽₂^k × ports, N, L, H, tax) holds (ArithmeticTensorProductFormulaPartIV §10.3), then for every set of socket names J and every capacity, in particular cap, there is a seller that is honest for (N, L, H, tax) at that capacity.
 
-Route (the library's steps). Take a sound form F of the offers for the request of the tile (4.2), with the bounds w = b = cap allowed by N·mass ≤ cap and tax·mass ≤ cap. The node table at a site s sums, over the copies at s of the cable data, the product of the old gates with body s, F's sign at s on the pins (the copies at the bodies, the data at the exits) and the supply load. Then each cash value is the sum over copies α of tv(α) times F's ticket (ArithmeticTensorProductFormulaPartIV §10.2) at the pins. The total follows from F's clause (total), since the indicator of the demand is 1 exactly at the true data. The balance follows from F's clause (balance) at N·mass, plus mass for the sum over the copies of a ternary tile (ArithmeticTensorProductFormulaPartIV §2.2(ii), (iv) and (v)). Fairness follows from F's clauses (widths) and (price) together with 4.2.
+Route (the library's steps). Take a sound form F of the offers for the request of the tile (4.2), with the bounds w and b equal to the capacity, which N·mass and tax·mass do not exceed. The node table at a site s sums, over the copies at s of the cable data, the product of the old gates with body s, F's sign at s on the pins (the copies at the bodies, the data at the exits) and the supply load. Then each cash value is the sum over copies α of tv(α) times F's ticket (ArithmeticTensorProductFormulaPartIV §10.2) at the pins. The total follows from F's clause (total), since the indicator of the demand is 1 exactly at the true data. The balance follows from F's clause (balance) at N·mass, plus mass for the sum over the copies of a ternary tile (ArithmeticTensorProductFormulaPartIV §2.2(ii), (iv) and (v)). Fairness follows from F's clauses (widths) and (price) together with 4.2.
 
 *Needs:* §§4.1 and 4.2; ArithmeticTensorProductFormulaPartIV §2.2; ArithmeticTensorProductFormulaPartIV §10.2; ArithmeticTensorProductFormulaPartIV §10.3; ArithmeticTensorProductFormulaPartVI §3.5; ArithmeticTensorProductFormulaPartVI §3.6.
 
@@ -538,7 +538,7 @@ Locators: OAI26lib Pr/Protocol.lean (Point, summary), Pr/Design.lean, Pr/Path.le
 
 (i) Let (a, b) be valid at (before, limit) with row ρ. The port totals and the banks are below rad, so the summary of 7.3 gives them unreduced. The row ρ repacked by μ_vote (ArithmeticTensorProductFormulaPartVI §§1.5, 2.6 and 2.7) is good and ternary, has loads at most loadCap, W ≤ limit and potential_before ≤ limit, and is mixed; its value at the socket data read through μ_vote is the value of ρ. The design applied to its frame and its true totals is the pattern of the stencil on it, and this pattern is valid.
 
-Route. With loads ≤ loadCap, a port total is at most #X·loadCap and a score (ArithmeticTensorProductFormulaPartVI §§1.5, 2.6 and 2.7) at most (2·#D + 1)·(k + 1)·2^k·(2^k·loadCap)²; by hand both are below rad = H⁸, as #X ≤ 2^(hi + lo) ≤ H, loadCap ≤ p^2002 ≤ H, #D ≤ M and 2^k ≤ τ ≤ M. Repacking relabels the positions, with their gates, along an additive bijection of the lanes, so goodness, W and the potential are kept (ArithmeticTensorProductFormulaPartVI §1.5), and so are the loads and the signs; the value is the same sum over relabelled assignments. Mixedness is ArithmeticTensorProductFormulaPartVI §2.7 at the voted mixer, whose bank is no larger than that of any member of the deck. The design agrees with the stencil because the totals are true and the level is not clipped when the loads are at most loadCap; validity is the clause (valid) of the protocol.
+Route. With loads ≤ loadCap, a port total is at most #X·loadCap, a score (ArithmeticTensorProductFormulaPartVI §§1.5, 2.6 and 2.7) at most (2·#D + 1)·(k + 1)·2^k·(2^k·loadCap)², and a bank, the sum of the scores of the packs over the 2^(h + lo) new lanes (ArithmeticTensorProductFormulaPartVI §2.7), at most 2^(h + lo) such scores. By hand the port totals and the banks are below rad = H⁸: #X ≤ 2^(hi + lo) ≤ H and loadCap ≤ p^2002 ≤ H give port totals below H²; #D ≤ M, k + 1 ≤ 2^k ≤ τ ≤ M ≤ p and loadCap ≤ p^2002 give a score at most 3·p^5·p^4004 < p^4010; and 2^(h + lo) ≤ 2^(hi + lo) = H/p^2000 (as 2^bl = p^2000) gives a bank at most H·p^2010 ≤ H², since 2010·dp = 2010·M·S ≤ 10·S² = dH. Repacking relabels the positions, with their gates, along an additive bijection of the lanes, so goodness, W and the potential are kept (ArithmeticTensorProductFormulaPartVI §1.5), and so are the loads and the signs; the value is the same sum over relabelled assignments. Mixedness is ArithmeticTensorProductFormulaPartVI §2.7 at the voted mixer, whose bank is no larger than that of any member of the deck. The design agrees with the stencil because the totals are true and the level is not clipped when the loads are at most loadCap; validity is the clause (valid) of the protocol.
 
 *Needs:* §§3.2, 3.4 and 7.1–7.3; ArithmeticTensorProductFormulaPartVI §1.2; ArithmeticTensorProductFormulaPartVI §1.3; ArithmeticTensorProductFormulaPartVI §1.4; ArithmeticTensorProductFormulaPartVI §1.5; ArithmeticTensorProductFormulaPartVI §2.6; ArithmeticTensorProductFormulaPartVI §2.7; ArithmeticTensorProductFormulaPartVI §3.4.
 
@@ -861,11 +861,11 @@ Locators: OAI26lib Pr/FeedbackAPI.lean (FeedbackAPI), Pr/Result.lean (its instan
 
 ### 11.2 The form under meshes
 
-(i) Assume (M) of ArithmeticTensorProductFormulaPartVI §7.1: for every r ≥ 1 there is a mesh (ArithmeticTensorProductFormulaPartV §6.1) for the wire pseudometrics of dual-test prices over ℚ whose number of points is at least max(2, d)^r, d its number of directions. The 𝒞-mesh of ArithmeticTensorProductFormulaPartVI §6.1 at 𝒞 = 𝒞_ℚ, with which ArithmeticTensorProductFormulaPartVI §7.1 states (M), is the same notion: connected involutions of a finite set with a point at mean distance at most 3 from all points for every member whose steps have length at most 1. Assume the stamp class and the deployment class. Then for every k ≥ 0, Feedback holds at all large scales of dimension k.
+(i) Assume (M) of ArithmeticTensorProductFormulaPartVI §7.1: for every r ≥ 1 there is a mesh for the wire pseudometrics of dual-test prices over ℚ, that is a 𝒞-mesh of ArithmeticTensorProductFormulaPartVI §6.1 at 𝒞 = 𝒞_ℚ, whose number of points is at least max(2, d)^r, d its number of directions. Such a mesh consists of connected involutions of a nonempty finite set with a point at mean distance at most 3 from all points for every member whose steps have length at most 1. With its points numbered from 1 on, such a mesh is a mesh in the sense of ArithmeticTensorProductFormulaPartV, the family's part on classes of pseudometrics that exclude a cube, taken for that class. Assume the stamp class and the deployment class. Then for every k ≥ 0, Feedback holds at all large scales of dimension k.
 
 Route. The same as 11.1 with 9.5 in place of 9.4, the strategies coming from ArithmeticTensorProductFormulaPartVI §7.4; for k = 0 no scale has dimension 0.
 
-*Needs:* §§9.5 and 10.4; ArithmeticTensorProductFormulaPartIV §1.2(i); ArithmeticTensorProductFormulaPartIV §9.4; ArithmeticTensorProductFormulaPartV 6.1; ArithmeticTensorProductFormulaPartVI §6.1; ArithmeticTensorProductFormulaPartVI §7.1; ArithmeticTensorProductFormulaPartVI §7.4.
+*Needs:* §§9.5 and 10.4; ArithmeticTensorProductFormulaPartIV §1.2(i); ArithmeticTensorProductFormulaPartIV §9.4; ArithmeticTensorProductFormulaPartVI §6.1; ArithmeticTensorProductFormulaPartVI §7.1; ArithmeticTensorProductFormulaPartVI §7.4.
 
 Locators: the route of OAI26lib Pr/Result.lean, with the strategies of Pr/Geo/Strategy.lean taken from (M).
 
@@ -873,13 +873,13 @@ Locators: the route of OAI26lib Pr/Result.lean, with the strategies of Pr/Geo/St
 
 ### 11.3 What each form gives
 
-ArithmeticTensorProductFormulaPartIX §2.2(c) states that every ℝ^n carries a flat over ℚ. Given that statement, the hypothesis of 11.1 fails for every k: 11.1 then holds vacuously, and its one use is as a step of the proof by contradiction of ArithmeticTensorProductFormulaPartIX §2.1(a).
+ArithmeticTensorProductFormulaPartIX §2.2(c) states that every ℝ^n carries a flat over ℚ (proved in the collection's Lean development, the class API of Spec.lean with its term api in Proof.lean; T2 there). Given that statement, the hypothesis of 11.1 fails for every k: 11.1 then holds vacuously, and its one use is as a step of the proof by contradiction of ArithmeticTensorProductFormulaPartIX §2.1(a), the induction step on the dimension (that part's §2.2, its Remark (i)).
 
 11.2 has no flat among its hypotheses, and the stamp and deployment classes take no hypothesis on flats (ArithmeticTensorProductFormulaPartIV Layers 9 and 10; deployment holds at every scale): it is the form in which the press is stated without the failure of a flat. The meshes of ArithmeticTensorProductFormulaPartV give (M) only where a flat fails: ArithmeticTensorProductFormulaPartV §6.4(e) gives the meshes for a class of pseudometrics that excludes a cube, and by ArithmeticTensorProductFormulaPartV §§1.3(vi) and 2.3(e) the class of the wire pseudometrics of prices excludes the n-cube exactly when ℝ^n has no flat over ℚ; the library's mesh class (Euc/Mesh.lean, MeshAPI; its instance in Euc/MeshProof.lean) is that statement when some ℝ^n has no flat. So, given ArithmeticTensorProductFormulaPartIX §2.2(c), neither that class nor any class containing it excludes a cube, and ArithmeticTensorProductFormulaPartV §6.4(e) gives no mesh for it (ArithmeticTensorProductFormulaPartVI §7.4, its Remark on the hypothesis (M)). Whether (M) holds for the prices is not decided in this roadmap: 11.2 is not shown here to have a true hypothesis.
 
 The term of 11.1 and its inputs, each where the library uses it:
 - *The term:* Pr/Result.lean, an instance from the strategy, stamp and deployment classes; its bound 1 ≤ k is unused, and the failure of a flat goes to the compression of Pr/Iteration.lean.
-- *The strategy class:* its instance is Pr/Geo/Strategy.lean (Technique), from the law class and the mesh class (ArithmeticTensorProductFormulaPartVI §7.4; meshes, ArithmeticTensorProductFormulaPartV §6.1; the instance of the mesh class in Euc/MeshProof.lean). It is used in Pr/Tune.lean (armed) at n = k + 1, the one use of the failure of a flat, which reaches the meshes in the lemma on batches of Pr/Geo/Strategy.lean.
+- *The strategy class:* its instance is Pr/Geo/Strategy.lean (Technique), from the law class and the mesh class (ArithmeticTensorProductFormulaPartVI §7.4; meshes, ArithmeticTensorProductFormulaPartVI §6.1; the instance of the mesh class in Euc/MeshProof.lean). It is used in Pr/Tune.lean (armed) at n = k + 1, the one use of the failure of a flat, which reaches the meshes in the lemma on batches of Pr/Geo/Strategy.lean.
 - *The stamp class:* ArithmeticTensorProductFormulaPartIV Layer 10, instance in Stamp.lean. It is used in Pr/Tune.lean (armed) for the rates and for the taxes at r^10000 and r^30000, and through the fitting offers in Pr/Step.lean (4.3).
 - *The deployment class:* ArithmeticTensorProductFormulaPartIV Layer 9, instance in Deploy/Result.lean (deployAPI, at every scale). It is used in Pr/Result.lean and Pr/Finale.lean.
 - *The law class* (Transcendence/Schanuel/TensorPrice/Basic.lean; its term T/Exact/Laws.lean, the subject of the class (L) of ArithmeticTensorProductFormulaPartIX §2.1): a hypothesis of the instances of the strategy and mesh classes, installed by its term inside the instance of the stamp class. The press uses wire laws, insertion and compactness (ArithmeticTensorPricesPartII §8.4(a) and (c); ArithmeticTensorProductFormulaPartVI Layers 5 and 6).
@@ -897,7 +897,7 @@ The case k = 0 (11.1, 11.2).
 
 ### Dependencies
 
-11.1 needs 9.4, 10.4, ArithmeticTensorProductFormulaPartIV §1.2(i), ArithmeticTensorProductFormulaPartIV §8.1 and ArithmeticTensorProductFormulaPartIV §9.4, and ArithmeticTensorProductFormulaPartVI §3.8. 11.2 needs 9.5, 10.4, ArithmeticTensorProductFormulaPartIV §1.2(i) and ArithmeticTensorProductFormulaPartIV §9.4, ArithmeticTensorProductFormulaPartV 6.1 and ArithmeticTensorProductFormulaPartVI §6.1, ArithmeticTensorProductFormulaPartVI §7.1 and ArithmeticTensorProductFormulaPartVI §7.4. 11.3 needs 11.1 and 11.2.
+11.1 needs 9.4, 10.4, ArithmeticTensorProductFormulaPartIV §1.2(i), ArithmeticTensorProductFormulaPartIV §8.1 and ArithmeticTensorProductFormulaPartIV §9.4, and ArithmeticTensorProductFormulaPartVI §3.8. 11.2 needs 9.5, 10.4, ArithmeticTensorProductFormulaPartIV §1.2(i) and ArithmeticTensorProductFormulaPartIV §9.4, ArithmeticTensorProductFormulaPartVI §6.1, ArithmeticTensorProductFormulaPartVI §7.1 and ArithmeticTensorProductFormulaPartVI §7.4. 11.3 needs 11.1 and 11.2.
 
 ## Layer 12: what the manuscripts state
 
@@ -960,8 +960,8 @@ The feedback class is stated in ArithmeticTensorProductFormulaPartIV §8.1, whos
 
 Left to other roadmaps, by section, and not restated here:
 - ArithmeticTensorProductFormulaPartIV Layers 1–4, 6 and 8–10: scales and largeness, closeness and balance certificates, encodings, Gates and the cost rules, sorting and batched lookup, pages, exteriors, scratches, workers, plans, prepared networks, unlanings and the property Feedback, the four classes of the induction, processors, dictionaries, jobs, tasks, the property Deploy and the deployment class, stamp markets, requests, quotes, keys, forms, Offers and the stamp class.
-- ArithmeticTensorProductFormulaPartVI §§1.1–1.5, 2.3–2.7, 3.1–3.8, 6.1 and 7.1–7.4: packets and heads; meshes for a pseudometric family; the hypothesis (M); frames, fabrics and potentials; markets, shapes, layouts, patterns and their validity, stencils and moves; quotes, fees, kept widths, the best mode, piles, outcomes, soundness, strategies and the strategy class; strategies from meshes; the deck of mixers, banks and repacking.
-- ArithmeticTensorProductFormulaPartV §6.1: meshes; ArithmeticTensorProductFormulaPartVI §6.1 states the same notion for every pseudometric family, and (M) with it. ArithmeticTensorProductFormulaPartIII §2.1: flats.
+- ArithmeticTensorProductFormulaPartVI §§1.1–1.5, 2.3, 2.5–2.7, 3.1–3.8, 6.1, 7.1 and 7.4: packets and heads; meshes for a pseudometric family; the hypothesis (M); frames, fabrics and potentials; markets, shapes, layouts, patterns and their validity, stencils and moves; quotes, fees, kept widths, the best mode, piles, outcomes, soundness, strategies and the strategy class; strategies from meshes; the deck of mixers, banks and repacking.
+- ArithmeticTensorProductFormulaPartV: classes of pseudometrics that exclude a cube, the meshes of such a class and their existence (its §§6.1 and 6.4(e)), and the exclusion of the n-cube by the class of prices exactly when ℝ^n has no flat over ℚ (its §§1.3(vi) and 2.3(e)), named in 11.2 and in the remark 11.3; 11.2 takes its meshes from ArithmeticTensorProductFormulaPartVI §6.1, which states the notion for every pseudometric family, and (M) from its §7.1. ArithmeticTensorProductFormulaPartIII §2.1: flats.
 - ArithmeticTensorPricesPartII §8.4: dual-test prices, their wire pseudometric, laws, compactness and insertion.
 - BooleanCircuitsAndBitArithmetic §4.4: signed digits.
 - DecisionTreeComplexity §1.1: decision trees on n Boolean variables and their depth.
@@ -1003,10 +1003,6 @@ Decision trees with values in any set, their cost on an input, grafting, the cou
 - §§9.1 and 9.4: processors, dictionaries, jobs and their page uses, rosters and tasks, the property Deploy, which holds at every scale, and the deployment class (Layers 1, 2 and 10, 11.1).
 - §§10.1–10.3: stamp markets, requests, quotes, keys and loads, forms and their soundness, Offers and the stamp class (4.1–4.3, 8.5, 9.1–9.4).
 
-### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartV
-
-- §6.1: meshes for a class of pseudometrics, which the hypothesis (M) asks for (11.2). Its §§1.3(vi), 2.3(e) and 6.4(e) are named in the remark 11.3.
-
 ### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartVI
 
 - §1.1: packets P_u(r) and heads H_u of 𝔽₂^k (Conventions).
@@ -1014,7 +1010,7 @@ Decision trees with values in any set, their cost on an input, grafting, the cou
 - §1.5: repacking along an additive bijection, which keeps goodness, W, loads and potentials (7.4).
 - §§2.3 and 2.5–2.7: mixers, the short deck, dispersion, scores, banks and the mixed repacking by a least bank (7.1, 7.3–7.5).
 - §§3.1–3.8: markets and shapes, layouts, plans and patterns, validity, stencils and moves, quotes, fair fees, kept widths, the best mode, piles, outcomes, sound moves, strategies and the strategy class (4.1–4.3, 5.1, 7.1, 7.2, 8.5, 9.1, 9.4).
-- §6.1: 𝒞-meshes, which at 𝒞 = 𝒞_ℚ are the meshes of ArithmeticTensorProductFormulaPartV §6.1 (11.2).
+- §6.1: 𝒞-meshes, which at 𝒞 = 𝒞_ℚ are the meshes that the hypothesis (M) asks for (11.2).
 - §7.1: the hypothesis (M), that is (M_𝒞) at 𝒞 = 𝒞_ℚ (9.5, 11.2); §7.4: strategies from meshes, under (M) (9.5, 11.2).
 - The quotes, fees, soundness and strategies of §§3.5–3.8 are used at 𝒞 = 𝒞_ℚ throughout (Conventions).
 
@@ -1032,6 +1028,6 @@ Decision trees with values in any set, their cost on an input, grafting, the cou
 
 ## References
 
-- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI/NumberTheory (Lean 4 with Mathlib), 2026; files under HeckeWeil/Flats/Press, with HeckeWeil/Flats/Wire/Bus.lean, Stamp.lean, Deploy/Result.lean, Deploy/Scan.lean, Deploy/Code.lean, Euc/Mesh.lean and Euc/MeshProof.lean, and Transcendence/Schanuel/TensorPrice/Basic.lean and HeckeWeil/T/Exact/Laws.lean. Machine-written and not refereed; read as text.
+- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI/NumberTheory (Lean 4 with Mathlib), 2026; files under HeckeWeil/Flats/Press, with HeckeWeil/Flats/Wire/Bus.lean, Spec.lean, Proof.lean, Stamp.lean, Deploy/Result.lean, Deploy/Scan.lean, Deploy/Code.lean, Euc/Mesh.lean and Euc/MeshProof.lean, and Transcendence/Schanuel/TensorPrice/Basic.lean and HeckeWeil/T/Exact/Laws.lean. Machine-written and not refereed; read as text.
 - [ATG] OpenAI, *Arithmetic tensor geometry*, preprint, December 11, 2026 edition, repository openai/math. Not peer reviewed.
 - [OAI26] OpenAI, *Euclidean geometry in the asymptotic spectrum of tensors*, preprint, November 24, 2026 edition, repository openai/math. Not peer reviewed.
