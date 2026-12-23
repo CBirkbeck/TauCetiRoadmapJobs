@@ -9,7 +9,7 @@ Its headline theorems:
 - *Means.* A mean on a set is a normalised linear functional on all real functions, monotone between bounded ones. If a set of real functions on a set contains 0, is closed under addition, and every upper bound of each member is nonnegative, some mean is nonnegative on its bounded members. Every nonempty commutative semigroup carries a mean that does not change when a bounded function is translated.
 - *Costs from modular prices* (the library's route, in outline). If every finite set of sites of a scene S carries a modular table realising its steps, then for every number field K there is a formula for (S, K), and from it costs over (S, K) with chip agreement at every embedding K → ℂ_p.
 
-PressureLawsAndTaggedPackets supplies scenes, frames, Λ, bands and certificates; ArithmeticTensorProductFormulaPartII crude prices, their geometry, sector prices, devices and widths along an air; ArithmeticTensorPricesPartII the minimax lemma for means; AmenableGroups the Markov–Kakutani theorem and the invariant means on the bounded functions of a commutative semigroup; ArithmeticTensorPrices the covering by adelic balls.
+PressureLawsAndTaggedPackets supplies scenes, frames, Λ, bands and certificates; ArithmeticTensorProductFormulaPartII crude prices, their geometry, sector prices, devices and widths along an air; ArithmeticTensorPricesPartII the minimax lemma for means; AmenableGroups the Markov–Kakutani theorem and the invariant means on the bounded functions of a commutative semigroup; ArithmeticTensorPrices the covering by adelic balls and the two-error comparison that modular comparison extends.
 
 Below, Layer 1 states sites and steps, configurations, the cost class, means, engines with chip agreement, and modular prices of a scene; Layer 2 representatives, menus and formulas, characters over places and the product formula from modular prices; Layer 3 tolls with their engines, costs from a formula, and a comparison with the manuscript.
 
@@ -38,7 +38,7 @@ Below, Layer 1 states sites and steps, configurations, the cost class, means, en
 - **Universes.** Sets of labels, legs, row names and words lie in the lowest universe. The index set of chip agreement (1.5) lies in the next one: it is a set of representatives (2.6), ultrafilters on states whose prices are functions on all layouts.
 - **Sets of sites.** ArithmeticTensorProductFormulaPartII states layouts, prices at a width function, crude prices and devices on a set S of sites; its definitions use no structure of S (its §4.4(d) forms S ⊔ I for any set I). Here they are read on the set ℝ × Y of sites of a scene and on its subsets.
 - **Two meanings of "engine".** An engine here is the cost system of one chip (1.5). It is not the condition Engines(P, C) on setups of PressureLawsAndTaggedPackets §2.10.
-- **Two meanings of "modular price".** The modular tables and modular prices of a scene (1.13) are defined through prices that respect modular comparison. They are not the modular prices of ArithmeticTensorPrices §4.2.
+- **Two meanings of "modular price".** The modular prices of a scene (1.13(e)) are a property of a scene: every finite set of sites carries a table of pair distances of a price that respects modular comparison and realises the steps. A modular price of ArithmeticTensorPrices §4.2 is one price on a finite set of parties, monotone along the comparison ⪯₂ of ArithmeticTensorPrices §4.1. The two meet in 1.13(b) and (c): modular comparison extends ⪯₂, and a price that respects it is the analogue of a modular price for the prices of ArithmeticTensorProductFormulaPartII §3.2.
 - **Two meanings of "toll".** The toll of an inner datum (3.10) is a mean of limits of costs of raw ledgers. It is not the toll of a matrix between scored norms of ArithmeticTensorProductFormula §3.3.
 - **Suggested.lean.** It states 1.4(a), 1.4(c), 2.8(a) and 2.8(b), with the definitions they need: means (`IsMean`, 1.4), finite places (`PadicEmbedding`, above) and admitted characters (`AdmittedAt`, 2.8). The objects of 1.1–1.3, 1.5, 1.13 and Layers 2 and 3 other than 2.8 rest on scenes, the Gaussian width, crude prices and devices, which are stated in roadmaps of their own and are not carriers of the pinned libraries, so the theorems about them are stated in this README only.
 - **Junk values.** The bills of 1.5 are Lebesgue integrals, finite under the goodness conditions that the laws attach to them (1.5, API). eval (2.7) is Mathlib's `Filter.limUnder`; 2.7 proves that the limit exists at every mode. The one-wire value hc(D, c) of ArithmeticTensorProductFormulaPartII §6.2 is used at c > 0 or at D = 0, where it is 0.
@@ -285,15 +285,19 @@ This section, with 1.1, holds what the product formula of 2.9 assumes. Its defin
 Let S be a set. A *tensor* on S is a layout L of a finite set X on S (ArithmeticTensorProductFormulaPartII §3.1) with a function t : X → ℚ; L^n is the n-th power of L, on X^n, and t^⊗n(x₁, …, x_n) = t(x₁)⋯t(x_n). The definitions are these.
 
 (a) *Approximation.*
-- A rational x has *height at most k* (k ∈ ℕ) if |x| ≤ 2^k and 2^k·x ∈ ℤ.
+- A rational x has *height at most k* (k ∈ ℕ) if |x| ≤ 2^k and 2^k·x ∈ ℤ. Such an x is a dyadic rational, and this is its height of ArithmeticTensorPrices §3.1 (denominator and absolute value at most 2^k).
 - For tensors (L, t) and (M, u) on S with index sets X and Y, a kernel f : X × Y → ℚ is *pure of height k* if f is the product over the sites s ∈ S (Mathlib `finprod`) of functions f_s, each seen at s by L × M and of height at most k at every argument.
 - A *mixture of height k and rank r* is a sum of at most 2^r pure kernels of height k.
-- A rational e is *b-close to 2^b·ℤ* if |e − 2^b·z| ≤ 2^(−b) for some integer z.
+- A rational e is *b-close to 2^b·ℤ* if |e − 2^b·z| ≤ 2^(−b) for some integer z, that is, if e and 0 are b-close in the sense of ArithmeticTensorPrices §3.1, where for real numbers the Gaussian integer may be taken in ℤ.
 - (L, t) is *(b, k, r)-approximated* by (M, u) if some mixture f of height k and rank r makes t(x) − Σ_y f(x, y)·u(y) b-close to 2^b·ℤ for every x.
 
 (b) *Modular comparison.* (L, t) ⪯ (M, u) if for every integer c ≥ 1 there is k ≥ 0 such that, for all large n, (L^n, t^⊗n) is (cn, kn, ⌊n/c⌋)-approximated by (M^n, u^⊗n). One parameter c raises the precision and lowers the rate together.
 
-(c) *Respecting prices.* For finite S, a price P on S at a width function W for the trivial absolute value of ℚ (ArithmeticTensorProductFormulaPartII §3.2) *respects modular comparison* if P(L, t) ≤ P(M, u) whenever (L, t) ⪯ (M, u).
+This is the two-error comparison ⪯₂ of ArithmeticTensorPrices §4.1, extended in three ways: rational entries in place of dyadic ones, layouts on any set of sites in place of a finite set of at least two parties, and one parameter c in place of the pair ε, c. On a finite set J of at least two parties, a tensor with dyadic entries is a tensor on the dense layout of its index sets (the party a sees the a-th index), its n-th tensor power is the tensor on the n-th power of that layout, and a pure kernel of height k between dense layouts is a restriction by one matrix of height k per party, the factor at a being the matrix at a. On these tensors ⪯ is ⪯₂:
+- given c ≥ 1 here, take ε = 1/(2c) and the precision c in ArithmeticTensorPrices §4.1, with k = max(⌈C⌉, 0) for its C, since 2^(n/(2c)) ≤ 2^⌊n/c⌋ for n ≥ c;
+- given ε > 0 and c ≥ 1 there, take an integer c′ ≥ max(c, 1/ε) here, since a (c′n)-close pair is (cn)-close (ArithmeticTensorPrices §3.1) and 2^⌊n/c′⌋ ≤ 2^(εn).
+
+(c) *Respecting prices.* For finite S, a price P on S at a width function W for the trivial absolute value of ℚ (ArithmeticTensorProductFormulaPartII §3.2) *respects modular comparison* if P(L, t) ≤ P(M, u) whenever (L, t) ⪯ (M, u). This is the analogue, for the prices of ArithmeticTensorProductFormulaPartII §3.2, of the modular prices of ArithmeticTensorPrices §4.2, prices on a finite set of parties that are monotone along ⪯₂ between nonzero tensors with entries in {0, 1}; here monotonicity is asked along ⪯ between all tensors with rational entries.
 
 (d) *Modular tables.* For finite S, a function d on S × S is a *modular table* if d(x, y) = W({x, y}) for a width function W and a price at W that respects modular comparison.
 
@@ -302,7 +306,7 @@ Let S be a set. A *tensor* on S is a layout L of a finite set X on S (Arithmetic
 API.
 - A modular table is a pseudometric: it is the pair distance of a price (ArithmeticTensorProductFormulaPartII §4.1(a)). In particular d(x, x) = 0, as Step(x, x, 0) asks.
 
-*Needs:* §1.1; ArithmeticTensorProductFormulaPartII §§3.1, 3.2 and 4.1; Mathlib `finprod`.
+*Needs:* §1.1; ArithmeticTensorPrices §§3.1 and 4.1; ArithmeticTensorProductFormulaPartII §§3.1, 3.2 and 4.1; Mathlib `finprod`.
 
 Locators: OAI26lib Modular/Comparison.lean (Small, Pure, Mixture, Error, applyK, Approx, Comparison), MNP.lean (Respects, Distances), Scene/Prices.lean (ModularPrices).
 
@@ -310,7 +314,7 @@ Locators: OAI26lib Modular/Comparison.lean (Small, Pure, Mixture, Error, applyK,
 
 **Checks.**
 
-- *Reflexivity.* (L, t) ⪯ (L, t): the kernel Π_s [x ~_s y], equal to 1 when x and y have the same data at every site and 0 otherwise, is pure of height 0 and a mixture of rank 0, and it reproduces t^⊗n exactly at every power.
+- *Reflexivity.* (L, t) ⪯ (L, t): the kernel Π_s [x ~_s y], equal to 1 when x and y have the same data at every site and 0 otherwise, is pure of height 0 and a mixture of rank 0, and it reproduces t^⊗n exactly at every power. On dyadic tensors this is the Check *Degenerate* of ArithmeticTensorPrices §4.1, the identity restriction.
 - *A non-example.* If some entry of t is 1, then (L, t) ⪯ (M, 0) fails: at c = 1 the entry 1 of t^⊗n would satisfy |1 − 2^n·z| ≤ 2^(−n) for an integer z, while |1 − 2^n·z| ≥ 1 for every integer z and n ≥ 1.
 - *Steps must determine distances.* If Step(x, y, r) and Step(x, y, r′) with r ≠ r′, then S has no modular prices, since the table on {x, y} has one value d(x, y). The scene of linear functionals of 1.1 is such a scene. The tables for different finite sets need not agree, and nothing is asked of widths of more than two sites, of homogeneity or of shifts.
 
@@ -320,7 +324,7 @@ The Euclidean scene, with Step the Euclidean distance on ℝ³ and Mix the affin
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §1.1. 1.2 needs 1.1. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPackets §2.5 and ArithmeticTensorProductFormula §1.1. 1.4 needs ArithmeticTensorPricesPartII §4.1 for (a) and for the second route of (b) and (c), and AmenableGroups §§9.2 and 9.7 for the first route of (b). 1.5 needs 1.1–1.4, PressureLawsAndTaggedPackets §§1.1 and 1.2, ArithmeticTensorProductFormula §1.1 and ArithmeticTensorProductFormulaPartII §6.1. 1.13 needs 1.1 and ArithmeticTensorProductFormulaPartII §§3.1, 3.2 and 4.1.
+1.1 needs PressureLawsAndTaggedPackets §1.1. 1.2 needs 1.1. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPackets §2.5 and ArithmeticTensorProductFormula §1.1. 1.4 needs ArithmeticTensorPricesPartII §4.1 for (a) and for the second route of (b) and (c), and AmenableGroups §§9.2 and 9.7 for the first route of (b). 1.5 needs 1.1–1.4, PressureLawsAndTaggedPackets §§1.1 and 1.2, ArithmeticTensorProductFormula §1.1 and ArithmeticTensorProductFormulaPartII §6.1. 1.13 needs 1.1, ArithmeticTensorPrices §§3.1 and 4.1 and ArithmeticTensorProductFormulaPartII §§3.1, 3.2 and 4.1.
 
 ## Layer 2: the product formula
 
@@ -416,7 +420,7 @@ Route of (a) (T1).
 5. Put ψ_σ(z) = u(e^(β(σ))·z placed at σ), admitted at β(σ) by the bound on u; ψ_v = u′ on the v-th factor after ℂ_p → ℂ_p/B_v, admitted at β(v), since it vanishes where |z| < e^(−β(v)) and elsewhere ‖ψ_v(z)‖ ≤ 1/2 < e^(β(v))·|z|; and ψ_w = 0 at the other places. Then Σ_w ψ_w(w(x)) = u(F(x)) + u′(G(x)) = χ(x).
 
 Route of (b) (T1), the covering by adelic balls of ArithmeticTensorPrices §2.5 in place of steps 1–3: closed balls of radii 2^(ρ_v) in the completions K_v, with 2^(ρ_v) a value of |·|_v at finite v and the ball the ring of integers at almost all v, have a common point in K if Σ_v n_v·ρ_v ≥ log₂(n_K·|d_K|^(1/n_K)), where n_v = [K_v : ℚ_p]/n_K for v over the place p of ℚ.
-- *The kernel.* 𝔟 = ker G is the ideal Π 𝔭^(k_𝔭) of O_K, where k_𝔭 is the least integer ≥ 0 that exceeds e_𝔭·β(v)/log p for every v ∈ s over 𝔭 (e_𝔭 and f_𝔭 the ramification index and the residue degree; k_𝔭 = 0 when s has no place over 𝔭). At most e_𝔭·f_𝔭 embeddings K → ℂ_p lie over 𝔭, so log N(𝔟) ≥ Σ_(v∈s) β(v).
+- *The kernel.* A finite place v = (p, ι) lies over the prime 𝔭 of O_K made of the integers x with |ι(x)| < 1, and |ι(x)|^(e_𝔭f_𝔭) is the value at x of the finite place of 𝔭, so that |ι(x)| = p^(−v_𝔭(x)/e_𝔭) (Tau Ceti `RingHom.padicPrime`, `RingHom.mem_padicPrime_iff`, `RingHom.norm_pow_localDegree`; Mathlib `NumberField.FinitePlace.mk`). So 𝔟 = ker G is the ideal Π 𝔭^(k_𝔭) of O_K, where k_𝔭 is the least integer ≥ 0 that exceeds e_𝔭·β(v)/log p for every v ∈ s over 𝔭 (e_𝔭 and f_𝔭 the ramification index and the residue degree; k_𝔭 = 0 when s has no place over 𝔭). At most e_𝔭·f_𝔭 embeddings K → ℂ_p lie over 𝔭, so log N(𝔟) ≥ Σ_(v∈s) β(v).
 - *The character on 𝔟.* χ on 𝔟 is x ↦ Tr(a·x) modulo ℤ for some a ∈ K ⊗ ℝ, with coordinates a_σ (σ ∈ Arch K), since the trace form is nondegenerate; and Tr(c·) is integral on 𝔟 exactly for c in 𝔟⁻¹𝔡⁻¹, 𝔡 the different (Mathlib `FractionalIdeal.dual`).
 - *The balls.* For an infinite place w let β*(w) be the larger of β at its embeddings and R_w = e^(β*(w))/n_K. Take the balls of radius R_w about the coordinates of a at the infinite places, and the completions of 𝔟⁻¹𝔡⁻¹ at the finite ones, whose normalised radii multiply to N(𝔟)·|d_K|. In normalised radii the hypothesis of ArithmeticTensorPrices §2.5 reads n_K^(n_K)·|d_K| ≤ N(𝔟)·|d_K|·Π_w R_w^(m_w), with m_w = 1 at real and 2 at complex w; that is, log N(𝔟) + Σ_w m_w·β*(w) ≥ 2n_K·log n_K. Since Σ_w m_w·β*(w) ≥ Σ_σ β(σ), it holds under the budget of (b).
 - *The linear form.* So some y ∈ 𝔟⁻¹𝔡⁻¹ lies within R_w of a at every infinite place, and c = a − y has |c_σ| ≤ R_w for every w and every σ at w, and Tr(c·x) ≡ χ(x) for x ∈ 𝔟. Put ℓ_σ = e^(−β(σ))·c_σ at real σ; at a complex pair, ℓ_σ = 2e^(−β(σ))·conj(c_σ) at an embedding σ of largest budget and ℓ = 0 at its conjugate. Then u(y) = Re Σ_σ ℓ_σ·conj(y_σ) modulo ℤ has u(F(x)) = Tr(c·x) ≡ χ(x) for x ∈ 𝔟, and ‖u(y)‖ ≤ Σ_σ |ℓ_σ|·‖y‖ ≤ ((r₁ + 2r₂)/n_K)·‖y‖ = ‖y‖.
@@ -424,7 +428,7 @@ Route of (b) (T1), the covering by adelic balls of ArithmeticTensorPrices §2.5 
 
 The form of this section (a budget at each embedding into ℂ and into ℂ_p, characters of ℂ and of ℂ_p) and the threshold #spots(s)·log gap(K) of (a) are the library's. The covering asks 2n_K·log n_K. Steps 1–3 follow the library, with the transference of GeometryOfNumbersAndQuadraticArithmetic §§4.4.12 and 4.4.14 (constant n) where the library has an induction of its own (constant 16^n), and step 4 is the extension of characters.
 
-*Needs:* GeometryOfNumbersAndQuadraticArithmetic §4.4.12; ArithmeticTensorPrices §2.5; LocallyCompactAbelianGroups §§0.5 and 1.4; Mathlib `Algebra.norm_eq_prod_embeddings`, `NumberField.prod_abs_eq_one`, `Module.Baer.of_divisible`, `FractionalIdeal.dual`, `UnitAddCircle`.
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §4.4.12; ArithmeticTensorPrices §2.5; LocallyCompactAbelianGroups §§0.5 and 1.4; Mathlib `Algebra.norm_eq_prod_embeddings`, `NumberField.prod_abs_eq_one`, `Module.Baer.of_divisible`, `FractionalIdeal.dual`, `NumberField.FinitePlace.mk`, `UnitAddCircle`; Tau Ceti `RingHom.padicPrime`, `RingHom.mem_padicPrime_iff`, `RingHom.norm_pow_localDegree`.
 
 Locators: OAI26lib PF/Characters.lean (extend_character, detect_one, extend_spaced, ball, localMap, local_admits, spots, spots_log_nonneg, gap, decompose), PF/Query.lean (Admits), Place/Product.lean (finsum_log, the product formula); proved in the collection's Lean development.
 
@@ -466,8 +470,6 @@ Route (outline; the library's steps in order).
 8. *Separation* (PF/Separate.lean).
    - By 1.4(b), an invariant mean on the commutative monoid of bags averages the increments x ↦ germ(x + y) − germ(x) into an additive H on bags, invariant under dilations, with H(x) − H(y) ≤ b whenever every cold profile difference is ≤ b, and with the comparison over places.
    - 1.4(a), applied on the cold representatives to the tests profile(x) − profile(y) − (H(x) − H(y)), and on families of representatives indexed by places to the tests of the comparison, gives a cold mean with mean H and a mean on families whose images at each place are the warm and hot means. The four laws of 2.7 follow.
-
-Route detail: PF.lean, Rep.lean, Menu.lean, Characters.lean and Separate.lean were read in full, and Chart.lean in part; the other files of PF are cited at the declarations named.
 
 *Needs:* §§1.4, 1.13, 2.6, 2.7 and 2.8; ArithmeticTensorProductFormulaPartII §§3.1–3.5, 4.1–4.6 and 5.1–5.4; Mathlib `Ultrafilter`.
 
@@ -521,8 +523,6 @@ Route (outline).
 - Each law of an engine is a lemma on these limits (AE/Spin.lean, Fare.lean), from identities and inequalities of boards and raw ledgers at each state (AE/Board.lean, Raw.lean, Hub.lean, Wire.lean), with the limits along the representative of the distances of the states on steps (2.6) for move, and of the widths of their prices (AE/Wire.lean) for copy. AE/Chipped.lean assembles them for an inner datum of charge 1 whose absolute value is the norm (AE/Gratis.lean), which free_tap uses (AE/Fare.lean).
 - The value at the empty tape is the limit of the spot cost (AE/Chipped.lean, engine_empty), and boundedness comes from the convergence of spot (AE/Hub.lean).
 
-Route detail: Chipped.lean and Inner.lean were read in full; Hub.lean and Raw.lean in part; the other files of AE are cited at the declarations named.
-
 *Needs:* §§1.2, 1.3, 1.4, 1.5 and 2.6; ArithmeticTensorProductFormulaPartII §§3.3, 3.5, 4.1, 5.1–5.4 and 6.1–6.5.
 
 Locators: OAI26lib AE/Inner.lean (Inner, cold, fin, w, price, market), AE/Sector.lean, AE/Asset.lean, AE/Ledger.lean, AE/Stamp.lean, AE/Notes.lean, AE/Raw.lean, AE/Scope.lean, AE/Hub.lean, AE/Quote.lean, AE/Chipped.lean (engine, engine_empty, agree); proved in the collection's Lean development.
@@ -573,8 +573,6 @@ Route of (a) and (b) (outline).
 5. Chip agreement at every v is 3.10(b) with m = F's mean at v (AE/Result.lean, Config.exists_costs).
 
 Route of (c) (T1 from 2.9 and (a)). By 2.9 there is a formula F for (S, K); (a) applied to F gives the costs.
-
-Route detail: Result.lean and Ticket.lean were read in full, Cloud.lean in part; the other files of AE are cited at the declarations named.
 
 *Needs:* §§1.3, 1.5, 2.6, 2.7, 2.9 and 3.10; ArithmeticTensorProductFormulaPartII §§4.2, 4.4, 4.6, 6.1–6.5 and 9.1.
 
@@ -630,7 +628,7 @@ A citation "§n" or "§n(x)" of this roadmap in the other parts of the family re
 ## Scope and ownership
 
 This roadmap owns:
-- sites, core, shifts, site_a, Step and Mix_t of a scene, with their laws (1.1), and modular comparison of rational tensors on a set, respecting prices, modular tables and modular prices of a scene (1.13). Their calculus, their duality against prices and the theorems on modular prices are planned for ArithmeticTensorProductFormulaPartX, which is to cite these definitions;
+- sites, core, shifts, site_a, Step and Mix_t of a scene, with their laws (1.1), and the extension of the two-error comparison ⪯₂ of ArithmeticTensorPrices §4.1 to tensors with rational entries on layouts over any set (modular comparison), respecting prices, modular tables and modular prices of a scene (1.13). Their calculus, their duality against prices and the theorems on modular prices are planned for ArithmeticTensorProductFormulaPartX, which is to cite these definitions;
 - configurations of records and sensors with their operations and the mixing relation (1.2);
 - the cost class with its flavours, fees, clusters and laws (1.3);
 - means on a set, tests and invariant means on commutative monoids and semigroups (1.4);
@@ -650,14 +648,14 @@ It cites and does not restate:
 - the Markov–Kakutani theorem and amenability of abelian groups (AmenableGroups §§9.2 and 6.3), and invariant means on the bounded functions of a commutative semigroup (AmenableGroups §9.7). The means of 1.4(c) differ from those of §9.7 only in being defined on all real functions, by linear extension;
 - closed subgroups of ℝⁿ and the extension of characters (LocallyCompactAbelianGroups §§0.5 and 1.4);
 - transference between a lattice and its dual (GeometryOfNumbersAndQuadraticArithmetic §§4.4.12 and 4.4.14);
-- the covering of a number field by adelic balls (ArithmeticTensorPrices §2.5).
+- the covering of a number field by adelic balls (ArithmeticTensorPrices §2.5), and dyadic heights, P-closeness and the two-error comparison ⪯₂ (ArithmeticTensorPrices §§3.1 and 4.1), which 1.13 extends.
 
 Already in the library: the extension of characters into the circle (Mathlib `Module.Baer.of_divisible`, with the instance of `DivisibleBy` on `AddCircle`), the product formula of a number field (Mathlib `NumberField.prod_abs_eq_one`) and the norm as a product of embeddings (Mathlib `Algebra.norm_eq_prod_embeddings`). Tau Ceti's amenability (`TauCeti.Amenable`, `TauCeti.Mean`) concerns topological groups and means on uniformly continuous bounded functions; it is not used here.
 
 Boundaries:
 - An engine here is the cost system of one chip; Engines(P, C) of PressureLawsAndTaggedPackets §2.10 is a condition on setups and is not used.
 - Arenas built from chip agreement, kits and desks are outside this roadmap: the arenas are planned for PressureLawsAndTaggedPacketsPartIII, the kits and desks for PressureLawsAndTaggedPacketsPartIV, and the rest of the calculus for the later parts of the family.
-- The modular prices of a scene (1.13) are not the modular prices of ArithmeticTensorPrices §4.2, and the product formula of 2.9 is not the product formula for one geometric price of ArithmeticTensorPricesPartII §2.2: it concerns menus over a scene, with means over representatives.
+- The modular prices of a scene (1.13(e)) are a property of a scene, not a modular price of ArithmeticTensorPrices §4.2, whose analogue for prices at a width function is 1.13(c); and the product formula of 2.9 is not the product formula for one geometric price of ArithmeticTensorPricesPartII §2.2: it concerns menus over a scene, with means over representatives.
 - Nothing here concerns zeros of zeta functions.
 
 ## Exact supplier contracts
@@ -668,12 +666,12 @@ Boundaries:
 - `NumberField.RingOfIntegers`, `PadicComplex` (a normed field, the norm of p being 1/p), `AbsoluteValue`, `UnitAddCircle` (with its norm, the distance to ℤ), `Module.finrank`, `Real.exp`, `Real.log`, `EReal`, `MvPolynomial`, with `MvPolynomial.vars_map` (mapping the coefficients creates no new variable) and `MvPolynomial.vars_map_of_injective` (an injective map of coefficients keeps the variables).
 - `Ultrafilter` and `Filter.limUnder`, for representatives and evaluations.
 - `Bornology.IsBounded` (bounded ranges, for the means of 1.4), `LinearMap.exists_extend` (a linear map on a subspace extends to the space) and `riesz_extension` (the library's route of 1.4(a)).
-- `NumberField.FinitePlace`, named in the Conventions as the coarser notion that identifies the embeddings into ℂ_p over one prime ideal; it is not used.
+- `NumberField.FinitePlace`, named in the Conventions as the coarser notion that identifies the embeddings into ℂ_p over one prime ideal, and `NumberField.FinitePlace.mk` (the finite place of a prime of O_K), through which the kernel step of 2.8(b) reads the absolute value of a finite place (p, ι).
 - `Algebra.norm_eq_prod_embeddings` (for a finite separable extension and an algebraically closed field, the norm is the product of the embeddings), `NumberField.prod_abs_eq_one` (the product formula of a number field, used at ℚ), `Module.Baer.of_divisible` and `Module.Baer.extension_property_addMonoidHom` (homomorphisms into a divisible group extend), `FractionalIdeal.dual` (the trace dual of a fractional ideal).
 
 ### From Tau Ceti
 
-No declaration is consumed.
+- `RingHom.padicPrime`, with `RingHom.mem_padicPrime_iff` and `RingHom.norm_pow_localDegree` (TauCeti/NumberTheory/NumberField/FinitePlace/Padic/Embedding.lean): for a number field K, a prime p and a ring map ι from K into a normed field over ℚ_p such as ℂ_p, the prime of O_K made of the integers x with |ι(x)| < 1, and |ι(x)| raised to the local degree e·f of that prime is the value at x of its finite place. The kernel step of the route of 2.8(b) uses them.
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPackets
 
@@ -703,6 +701,9 @@ No declaration is consumed.
 ### From TauCetiRoadmap.ArithmeticTensorPrices
 
 - §2.5: covering by adelic balls, in the normalised form n_K^(n_K)·|d_K| ≤ Π_(v∤∞) R_v·Π_(w|∞) R_w^(m_w).
+- §3.1: P-closeness (x − y = 2^P·g + e with g a Gaussian integer, in ℤ for real x and y, and |e| ≤ 2^(−P); P-close pairs are P′-close for 0 ≤ P′ ≤ P) and the height of a dyadic rational (denominator and absolute value at most 2^h), read in 1.13(a) on rationals.
+- §4.1: the two-error comparison ⪯₂ of tensors with dyadic entries on a finite set of at least two parties; 1.13(b) extends it and agrees with it on those tensors.
+- §4.2: modular prices on a finite set of parties, named in 1.13(c) and in the Conventions as the model of prices that respect modular comparison; not used.
 
 ### From TauCetiRoadmap.AmenableGroups
 
