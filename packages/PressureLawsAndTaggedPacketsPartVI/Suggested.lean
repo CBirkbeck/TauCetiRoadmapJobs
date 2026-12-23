@@ -35,7 +35,8 @@ Not statable at the pins:
   buys at budget `e^(−g)` a signal of width `a + b + Cg` that realises their selector at every
   watch. Besides the carriers of 2.7(c) it needs watches, games, `Win`, `Get` and live games
   (PressureLawsAndTaggedPacketsPartV 2.4), and the modes, admissible values and digit expansions
-  of PressureLawsAndTaggedPacketsPartV 4.8(b), read for every field as README 3.11 says.
+  of a field, which README 3.11 states for every field and which for a number field are those of
+  PressureLawsAndTaggedPacketsPartV 4.8(b).
 
 No weakened or bounded substitute is stated in their place. The arithmetic of knives (the grid
 and the thresholds, README 2.7(a)) and of the selector on small integer signals (README 3.10) are
