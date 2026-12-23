@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontaine~17",
+  "head": "0ab3aec8ea05f05d61e28596f3cabe2f83963f4c",
+  "pr": 8323,
+  "folder": "RelativeFarguesFontaine",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 2 changed lines since 914ad03: the Conventions sentence on the Q-Teichmüller lift (previous C01 repaired; recomputed [1]_Q=-1 at p=2 and the Q=X^q+π ghosts), the title and description against the head, the fingerprint record (1 strengthened, 95 editorial, all read as recorded). Automatic checks all passed; own runs: dependency check 0 problems, section check 0 findings, signs 0 problems, lake env lean on Suggested.lean 14 sorry warnings only. No seeded-sample target lies in the changed passage. Two format notes carried (N01, N02).",
+  "text": "54aab7abfcf51073",
+  "supplier_gaps": "add"
+ }
+}
