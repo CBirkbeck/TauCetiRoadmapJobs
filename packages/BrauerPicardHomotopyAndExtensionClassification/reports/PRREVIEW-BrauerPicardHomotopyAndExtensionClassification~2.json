@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BrauerPicardHomotopyAndExtensionClassification~2",
+  "head": "12fee2675408dacd052ef96ffc9ceccc8f0807ac",
+  "pr": 6817,
+  "folder": "BrauerPicardHomotopyAndExtensionClassification",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01-R03, C01-C03, N01 all repaired. All 16 sampled targets checked against ENO arXiv v2 (35 locators) and Cegarra-Heredia v2 (4 locators); 45 supplier citations resolved on main or in this pull request; library claims opened at the pins. Automatic checks all passed; dependency check 0 problems, section check 0 findings, signs 0 problems; Suggested.lean elaborates with no output and declares nothing. New findings: the pi_1-action on based mapping classes used in 2.5 has no provider (the pinned action is on homotopy groups); the H^2/H^3 torsor statements omit the vanishing of O3/O4. Scope: mainstream (venues verified via Crossref). Filed text: none.",
+  "text": "e1760c1692577d67",
+  "supplier_gaps": "add"
+ }
+}
