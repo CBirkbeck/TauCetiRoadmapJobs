@@ -30,7 +30,8 @@ states nothing; each is listed here with the carrier it lacks.
   and its other hypotheses are the stamp and orientation classes of README 0.9 and 0.7, stated on
   the same prices.
 
-These carriers are owned by other roadmaps, whose modules a roadmap's `Suggested.lean` does not
+These carriers are owned by other roadmaps (the objects that README 0.1–0.6, 0.8 and 0.9 recall
+by ArithmeticTensorProductFormulaPartIV), whose modules a roadmap's `Suggested.lean` does not
 import; restating them here would be a long encoding of another roadmap's library, not a simple
 definition. The README carries every target, API statement and Check.
 -/
