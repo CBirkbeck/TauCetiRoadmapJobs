@@ -1,0 +1,1815 @@
+{
+ "roadmap": "SeveralComplexVariablesDictionary",
+ "title": "Several complex variables, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the vocabulary of recent research in several complex variables: microdifferential operators, Kashiwara's microdifferential and WKB algebroids and the modules over them on complex contact and symplectic manifolds; complete holomorphic vector fields, the density property, sprays, elliptic and Oka manifolds and non-autonomous basins; the Kobayashi pseudodistance, bounded symmetric domains, tube type, the Shilov boundary, the complex tangent space and Kohn finite type; and isolated hypersurface singularities with their links, Milnor fibres and fibrations, embedded topological type and the geometric genus. Each definition is stated at the generality the papers use, with Checks; the existence and independence theorems the definitions need are targets.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Microdifferential operators and microlocal modules",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.differentialOperators",
+     "statement": "Define the sheaf D_X of holomorphic differential operators as the subsheaf of the sheaf of ℂ-linear endomorphisms of 𝒪_X whose sections have finite order, where the operators of order at most m are defined inductively: D_X(−1) = 0, and P ∈ D_X(m) when the commutator [P, f] lies in D_X(m − 1) for every local holomorphic function f (GS26 §3.1 and §3.3; KS12 Example 2.1.2). For a holomorphic line bundle L, define the L-twisted operators D_X^L = L ⊗ D_X ⊗ L⁻¹, the differential operators acting on sections of L (KS12 Example 2.1.2). For the half-twist, glue the sheaves L_U^{1/2} ⊗ D_U ⊗ L_U^{−1/2} built from square roots of L over simply connected open sets U (coordinate balls): two square roots of L over such a U are isomorphic, compatibly with their squares, by an isomorphism unique up to sign, and conjugation by ±1 is the identity, so the local sheaves glue to a sheaf of rings D_X^{L^{1/2}} on X that exists whether or not L has a global square root (GS26 §3.3, Remark 3.7). Write D_X^{√v} for D_X^{K_X^{1/2}}, with K_X the canonical bundle of ComplexManifolds §7.5.",
+     "hypotheses": [
+      "X a complex manifold of dimension n",
+      "L a holomorphic line bundle on X (for the twists)"
+     ],
+     "locator": {
+      "source": "GS26",
+      "where": "§3.1 and §3.3, Remark 3.7"
+     },
+     "prerequisites": [
+      "roadmap:ComplexManifolds §7.3",
+      "roadmap:ComplexManifolds §7.5",
+      "roadmap:ComplexKahlerGeometry §4.1",
+      "tauceti:TauCeti.holomorphicStructureSheaf",
+      "roadmap:SpringerResolutionAndCharacteristicCycles §8.1",
+      "roadmap:ComplexComparisonPartII §C-1.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.differentialOperators.api1",
+       "role": "API",
+       "statement": "In a chart, D_X(m) consists of the operators Σ_{|α| ≤ m} a_α(x) ∂_x^α with holomorphic coefficients, and [∂_{xᵢ}, xⱼ] = δᵢⱼ."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.differentialOperators.api2",
+       "role": "API",
+       "statement": "D_X(m) · D_X(m′) ⊆ D_X(m + m′). The principal symbol σ_m : D_X(m) → π_*𝒪_{T*X}(m), σ_m(Σ a_α ∂^α) = Σ_{|α| = m} a_α ξ^α, is multiplicative, has kernel D_X(m − 1), and σ_{m+m′−1}([P, Q]) = {σ_m(P), σ_{m′}(Q)} for P ∈ D_X(m) and Q ∈ D_X(m′)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.differentialOperators.api3",
+       "role": "API",
+       "statement": "The formal adjoint is the anti-isomorphism P ↦ P* from D_X to K_X ⊗ D_X ⊗ K_X⁻¹ with f* = f for functions and (PQ)* = Q*P*, determined in a chart with K_X trivialized by dx₁ ∧ ⋯ ∧ dx_n by (∂_{xᵢ})* = −∂_{xᵢ}. On D_X^{√v} it is an anti-involution, and a vector field v, acting by Lie derivative, satisfies v* = −v (GS26 §3.3)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.differentialOperators.api4",
+       "role": "API",
+       "statement": "For a smooth complex algebraic variety Y, the sheaf D_{Y^an} is 𝒪_{Y^an} ⊗_{𝒪_Y} D_Y for the algebraic D_Y of SpringerResolutionAndCharacteristicCycles §8.1, compatibly with the order filtrations, under the analytification of ComplexComparisonPartII §C-1.3."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.differentialOperators.check1",
+       "kind": "non-example",
+       "statement": "On X = ℂ with K_X trivialized by dx, (x ∂_x)* = (∂_x)* x* = −∂_x x = −x ∂_x − 1, and applying again returns x ∂_x. A model of the adjoint that negates the derivatives term by term and keeps the coefficients in place would give −x ∂_x, which is not an anti-homomorphism: it fails (∂_x x) = x*(∂_x)*."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.differentialOperators.check2",
+       "kind": "computation",
+       "statement": "On X = ℂ, [∂_x, x²] = 2x has order 0 = 1 + 0 − 1, and σ_0([∂_x, x²]) = 2x = {ξ, x²}."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.differentialOperators.check3",
+       "kind": "non-example",
+       "statement": "Translation f(x) ↦ f(x + 1) on entire functions is ℂ-linear but is not a differential operator: [T, x] = T for the translation T, so the iterated commutators with x never vanish."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.differentialOperators.check4",
+       "kind": "compatibility",
+       "statement": "On 𝔸¹, D_{𝔸¹} = ℂ[x]⟨∂_x⟩, and its analytification is the sheaf of operators Σ a_k(x) ∂_x^k with entire, or locally holomorphic, coefficients."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "TauCeti.SeveralComplexVariables.projCotangent",
+     "statement": "For n ≥ 1, P*X = Ṫ*X/ℂ^× is a holomorphic ℙ^{n−1}-bundle over X and a complex manifold of dimension 2n − 1; for n = 0 it is empty. The Liouville form λ on Ṫ*X is homogeneous of degree one (m_c^λ = cλ for the scaling m_c) and vanishes on the Euler field Σ ξᵢ ∂_{ξᵢ}, so it descends to a holomorphic one-form θ on P*X with values in 𝒪_{P*X}(1). Prove that θ ∧ (dθ)^{n−1} is nowhere zero, computed in any local trivialization of 𝒪_{P*X}(1), so that ker θ is a holomorphic contact structure and P*X is a complex contact manifold in the sense of WrappedFukayaCategoriesDictionary §10.3 (GS26 §1.1, §3.1; DS07 Definition 5.1). Prove that the complex symplectization of P*X is Ṫ*X, with γ as its projection and λ as its canonical one-form. The one-jet space J¹X = T*X × ℂ, with coordinate t on ℂ and contact form dt − λ, embeds as the open subset {τ ≠ 0} of P(X × ℂ), where τ is the fibre coordinate dual to t, by sending (x, p, t) to the line of the covector dt − p at (x, t); prove that this is a contact embedding (GS26 Example 1.3, whose embedding of symplectizations is (x, p, t, τ) ↦ (x, t, pτ, −τ)). A Legendrian submanifold of a complex contact manifold of dimension 2n − 1 is a complex submanifold of dimension n − 1 tangent to the contact structure; a Legendrian subvariety is a closed analytic subset of pure dimension n − 1 whose regular locus is Legendrian (the empty set counts as one). For Λ ⊂ P*X, the homogeneous lift Λ̃ = γ⁻¹(Λ) ⊂ Ṫ*X is its conic Lagrangian.",
+     "hypotheses": [
+      "X a complex manifold of dimension n ≥ 1"
+     ],
+     "locator": {
+      "source": "GS26",
+      "where": "§1.1, Example 1.3 and §3.1"
+     },
+     "prerequisites": [
+      "roadmap:ComplexManifolds §7.5",
+      "roadmap:WrappedFukayaCategoriesDictionary §10.3",
+      "roadmap:ComplexKahlerGeometry §1.2",
+      "roadmap:SchemeAndStackFoundations §5.4",
+      "roadmap:ComplexComparisonPartII §C-1.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.projCotangent.api1",
+       "role": "API",
+       "statement": "Λ ↦ γ⁻¹(Λ) is a bijection between Legendrian subvarieties of P*X and closed conic analytic subsets of Ṫ*X of pure dimension n on whose regular locus ω vanishes (GS26 §§1.1, 3.1)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.projCotangent.api2",
+       "role": "API",
+       "statement": "For a closed complex submanifold Z ⊂ X of positive codimension, the projectivized conormal bundle P*_Z X, the lines of covectors vanishing on TZ, is a Legendrian submanifold with homogeneous lift Ṫ*_Z X (GS26 §1.1)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.projCotangent.api3",
+       "role": "API",
+       "statement": "A holomorphic map X → X′ that is a biholomorphism onto an open subset induces a contact embedding P*X → P*X′."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.projCotangent.check1",
+       "kind": "computation",
+       "statement": "For X = ℂ² with covectors ξ dx + η dy, the chart η = 1, ξ = −p of P*X has coordinates (x, y, p) and contact form dy − p dx."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.projCotangent.check2",
+       "kind": "computation",
+       "statement": "The contact condition θ ∧ (dθ)^{n−1} ≠ 0 holds in such charts: for n = 2, (dy − p dx) ∧ (dx ∧ dp) = dy ∧ dx ∧ dp ≠ 0."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.projCotangent.check3",
+       "kind": "compatibility",
+       "statement": "For a smooth complex variety X, the analytification of SchemeAndStackFoundations §5.4's projective bundle of lines in T*X (that is, Proj Sym T_X) is P*X."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.projCotangent.check4",
+       "kind": "degenerate",
+       "statement": "For X = ℂ, P*ℂ ≅ ℂ (a ℙ⁰-bundle) has dimension 1 = 2n − 1, and the contact condition is θ ≠ 0, the case n − 1 = 0; this agrees with the P*X Check of WrappedFukayaCategoriesDictionary §10.3."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.projCotangent.check5",
+       "kind": "computation",
+       "statement": "For X = ℂⁿ and Z = {0}, P*_0 X ≅ ℙ^{n−1} has dimension n − 1 and θ vanishes on it, since dx vanishes on the fibre over 0."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "construction",
+     "name": "TauCeti.SeveralComplexVariables.formalMicrodifferentialOperators",
+     "statement": "On a conic open subset V of Ṫ*X over a coordinate chart, a formal microdifferential operator of order at most m is a formal sum P = Σ_{j ≤ m} p_j(x, ξ) of holomorphic functions p_j on V homogeneous of degree j in ξ, with arbitrarily many terms of negative degree and no growth condition; Ê_X(m) is the sheaf of these and Ê_X = ⋃_m Ê_X(m) (GS26 §3.1; PS04 §5, (5.1)). The product is the Leibniz product P ∘ Q = Σ_α (1/α!) ∂_ξ^α P ∂_x^α Q, whose homogeneous component of each degree is a finite sum. Prove that this makes Ê_X a sheaf of ℂ-algebras filtered by the Ê_X(m); that a holomorphic change of coordinates induces an isomorphism of these chartwise algebras compatible with orders, principal symbols and the embedding of differential operators, satisfying the cocycle condition, so that the chartwise sheaves glue to a sheaf on Ṫ*X; and that this sheaf is constant along the ℂ^×-orbits, so that it is also a sheaf on P*X (PS04 §5; GS26 §3.1). The principal symbol σ_m : Ê_X(m) → 𝒪_{T*X}(m) takes P to p_m.",
+     "hypotheses": [
+      "X a complex manifold",
+      "V a conic open subset of the punctured cotangent bundle"
+     ],
+     "locator": {
+      "source": "PS04",
+      "where": "§5, (5.1) and the Leibniz formula"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.formalMicrodifferentialOperators.api1",
+       "role": "API",
+       "statement": "gr Ê_X ≅ ⊕_{m ∈ ℤ} 𝒪_{T*X}(m) through the principal symbols, which multiply: σ_{m+m′}(P ∘ Q) = σ_m(P) σ_{m′}(Q)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.formalMicrodifferentialOperators.api2",
+       "role": "API",
+       "statement": "σ_{m+m′−1}([P, Q]) = {σ_m(P), σ_{m′}(Q)} for P ∈ Ê_X(m) and Q ∈ Ê_X(m′)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.formalMicrodifferentialOperators.api3",
+       "role": "API",
+       "statement": "Sending an operator to its total symbol embeds π⁻¹D_X in Ê_X as a filtered subsheaf of rings, with D_X(m) = π⁻¹D_X ∩ Ê_X(m) (GS26 §3.1)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.formalMicrodifferentialOperators.api4",
+       "role": "API",
+       "statement": "A section of Ê_X over V is invertible exactly when its principal symbol vanishes nowhere on V (PS04 §5)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.formalMicrodifferentialOperators.api5",
+       "role": "API",
+       "statement": "Ê_X(0) is a subsheaf of rings, the operators of order at most 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.formalMicrodifferentialOperators.check1",
+       "kind": "computation",
+       "statement": "On X = ℂ, ∂_x has the inverse ∂_x⁻¹ with total symbol ξ⁻¹: ξ ∘ ξ⁻¹ = 1, since every higher Leibniz term differentiates in x a symbol that does not depend on x."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.formalMicrodifferentialOperators.check2",
+       "kind": "computation",
+       "statement": "[∂_x, x] = 1 in Ê_ℂ by the Leibniz rule, recovering the Weyl relation of D_ℂ."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.formalMicrodifferentialOperators.check3",
+       "kind": "computation",
+       "statement": "Principal symbols multiply, σ_{m+m′}(P ∘ Q) = σ_m(P) σ_{m′}(Q), and σ_{m+m′−1}([P, Q]) is the Poisson bracket of the principal symbols; for P = ∂_x and Q = x, σ_0([P, Q]) = 1 = {ξ, x}."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.formalMicrodifferentialOperators.check4",
+       "kind": "non-example",
+       "statement": "On Ṫ*ℂ, x is invertible over {x ≠ 0} and not over any neighbourhood of a point with x = 0, since σ_0(x) = x; so Ê_ℂ/Ê_ℂ x is supported on {x = 0}."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "construction",
+     "name": "TauCeti.SeveralComplexVariables.microdifferentialOperators",
+     "statement": "The sheaf E_X ⊆ Ê_X of microdifferential operators consists of the formal operators Σ_{j ≤ m} p_j that satisfy the growth condition of Sato–Kawai–Kashiwara: for every compact subset K of the domain there is C_K > 0 with sup_K |p_{−j}| ≤ C_K^{j+1} j! for all j ≥ 0 (GS26 §3.1, Remark 3.1; PS04 §5, (5.3), which writes the same condition as sup_K |p_j| ≤ C_K^{−j} (−j)! for j < 0; the two define the same sheaf after enlarging the constant). Prove that E_X is a filtered subsheaf of rings of Ê_X, closed under the Leibniz product and under inverses of operators with nowhere vanishing principal symbol, containing π⁻¹D_X; that E_X(m) = E_X ∩ Ê_X(m) has the same graded pieces as Ê_X(m); and that Ê_X(m) is the completion lim_k E_X(m)/E_X(m − k) (PS04 §5; GS26 Remark 3.1). Define the microlocalization of a coherent D_X-module M as E_X ⊗_{π⁻¹D_X} π⁻¹M, and its formal version with Ê_X; a D_X-module is holonomic, or regular holonomic, exactly when its formal microlocalization is, in the sense of §1.7 (GS26 Remark 3.4).",
+     "hypotheses": [
+      "X a complex manifold"
+     ],
+     "locator": {
+      "source": "PS04",
+      "where": "§5, (5.3)"
+     },
+     "prerequisites": [
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialOperators.check1",
+       "kind": "computation",
+       "statement": "Differential operators, which have finitely many terms, and ∂_x⁻¹ on ℂ lie in E_X."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialOperators.check2",
+       "kind": "non-example",
+       "statement": "Σ_j (j!)² ξ^{−j} lies in Ê_ℂ but not in E_ℂ: on a compact set where |ξ| ≤ R, sup |p_{−j}| ≥ (j!)² R^{−j}, and (j!)² R^{−j} ≤ C^{j+1} j! fails for large j because j! outgrows every geometric sequence."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialOperators.check3",
+       "kind": "computation",
+       "statement": "The operators of order at most 0 form a subring E_X(0) = E_X ∩ Ê_X(0)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialOperators.check4",
+       "kind": "non-example",
+       "statement": "The operator with total symbol Σ_{j ≥ 0} ξ^{−j}/j! (each term homogeneous of degree −j) lies in E_ℂ: on a compact set where |ξ| ≥ r > 0, sup |p_{−j}| ≤ r^{−j}/j! ≤ C^{j+1} j! for C = max(1, 1/r); so the growth condition is not \"finitely many terms\"."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.Algebroid",
+     "statement": "For a commutative ring K and a topological space Y, a K-algebroid on Y is a stack of K-linear categories on Y that is locally nonempty and in which any two objects over an open set are locally isomorphic (KS12 §2.1). A sheaf A of K-algebras gives the algebroid A⁺, the stack associated with U ↦ the one-object category with endomorphism ring A(U); conversely an algebroid with a global object σ is equivalent to End(σ)⁺ (KS12 §2.1). The stack property is Mathlib's CategoryTheory.Pseudofunctor.IsStack for the pseudofunctor of categories on the site of open sets, with the K-linear structure added to the categories and functors. The modules over an algebroid 𝒜 are the K-linear functors of stacks from 𝒜 to the stack of sheaves of K-modules (KS12 (2.1.4)), and the opposite algebroid is 𝒜^op(U) = 𝒜(U)^op.",
+     "hypotheses": [
+      "K a commutative ring",
+      "Y a topological space (paracompact for the gluing)"
+     ],
+     "locator": {
+      "source": "KS12",
+      "where": "§2.1, Proposition 2.1.3 and (2.1.4)"
+     },
+     "prerequisites": [
+      "mathlib:CategoryTheory.Pseudofunctor.IsStack"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.Algebroid.api1",
+       "role": "API",
+       "statement": "Gluing data. For an open cover {U_i}, a gluing datum consists of sheaves of K-algebras A_i on U_i, algebra isomorphisms f_ij : A_j → A_i on U_ij and invertible sections a_ijk of A_i on U_ijk with f_ij ∘ f_jk = Ad(a_ijk) ∘ f_ik and a_ijk a_ikl = f_ij(a_jkl) a_ijl. On a paracompact Y, every gluing datum comes from an algebroid with objects σ_i ∈ 𝒜(U_i) and isomorphisms σ_j ≅ σ_i, unique up to an equivalence that is unique up to unique isomorphism (KS12 Proposition 2.1.3)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.Algebroid.api2",
+       "role": "API",
+       "statement": "Every algebroid arises from a gluing datum on some cover, by choosing local objects (KS12 (2.1.2))."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.Algebroid.api3",
+       "role": "API",
+       "statement": "For a sheaf of algebras A, the modules over A⁺ are equivalent to the sheaves of A-modules (KS12 §2.1, after (2.1.4)), and (A^op)⁺ ≃ (A⁺)^op."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.Algebroid.check1",
+       "kind": "compatibility",
+       "statement": "On a manifold X with a holomorphic line bundle L, the algebras D_X and D_X^L of §1.1 need not be isomorphic, but the algebroids D_X⁺ and (D_X^L)⁺ are equivalent (KS12 Example 2.1.2): the algebroid forgets which local generator was chosen."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.Algebroid.check2",
+       "kind": "compatibility",
+       "statement": "A gluing datum with all a_ijk = 1 is a descent datum for sheaves of algebras and glues to a sheaf of algebras A with 𝒜 ≃ A⁺."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.Algebroid.check3",
+       "kind": "degenerate",
+       "statement": "For Y a point, a K-algebroid is a K-linear category whose objects are all isomorphic, which is equivalent to the one-object category of any of its endomorphism rings."
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "construction",
+     "name": "TauCeti.SeveralComplexVariables.microdifferentialAlgebroid",
+     "statement": "The half-twisted formal operators are Ê_X^{√v} = π⁻¹K_X^{1/2} ⊗ Ê_X ⊗ π⁻¹K_X^{−1/2} on P*X, glued from local square roots as in §1.1, and similarly E_X^{√v}; the adjoint of §1.1 extends to an anti-involution of these sheaves on P*X (on Ṫ*X it is an anti-isomorphism with the pullback by the antipodal map) (GS26 §3.3; PS04 §5, (5.4)). For open sets V_X ⊆ P*X and V_Y ⊆ P*Y and a contactomorphism ψ : V_X → V_Y, a quantized contact transformation over ψ is an isomorphism of sheaves of filtered ℂ-algebras Ψ : Ê_Y|_{V_Y} → ψ_ Ê_X|_{V_X} that induces on graded algebras the pullback of homogeneous functions by the homogeneous symplectic lift of ψ to the symplectizations; it is -preserving when it is defined on the half-twisted sheaves and intertwines (GS26 Definitions 3.12–3.13; PS04 Definition 5.2). On a complex contact manifold Y with symplectization γ : Ỹ → Y, a microdifferential algebroid is a ℂ-algebroid Ê_Y on Y together with, for every open U ⊆ Y and contact embedding U → P*X into a projectivized cotangent bundle, an equivalence Ê_Y|_U ≃ (Ê_X^{√v}|_U)⁺, such that on the overlap of two such charts the composite equivalence is induced by a *-preserving quantized contact transformation, with inner conjugations on triple overlaps (GS26 §3.6). The convergent algebroid E_Y is defined in the same way from E_X^{√v}.",
+     "hypotheses": [
+      "Y a complex contact manifold"
+     ],
+     "locator": {
+      "source": "GS26",
+      "where": "Definitions 3.12–3.13, §3.6"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "roadmap:WrappedFukayaCategoriesDictionary §10.3"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialAlgebroid.api1",
+       "role": "API",
+       "statement": "Local existence of quantized contact transformations. For every contactomorphism ψ and every point, there is, on a neighbourhood, a *-preserving quantized contact transformation over ψ (PS04 Lemma 5.3(iii); GS26 §3.5)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialAlgebroid.api2",
+       "role": "API",
+       "statement": "Kashiwara's theorem. On every complex contact manifold a microdifferential algebroid exists, and any two are equivalent (GS26 §3.6; PS04 Theorem 6.1, which states it for the stacks of modules; DS07 §5)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialAlgebroid.api3",
+       "role": "API",
+       "statement": "The anti-involution globalizes to an equivalence Ê_Y ≃ Ê_Y^op, so left and right modules correspond (GS26 §3.6)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialAlgebroid.api4",
+       "role": "API",
+       "statement": "The principal symbols of the local algebras glue to an identification of the graded algebroid with ⊕_m 𝒪_Ỹ(m) on the symplectization."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialAlgebroid.check1",
+       "kind": "degenerate",
+       "statement": "For Y = P*X the microdifferential algebroid is equivalent to (Ê_X^{√v})⁺, with the identity chart; no gluing is needed."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialAlgebroid.check2",
+       "kind": "computation",
+       "statement": "The anti-involution reverses products, (P ∘ Q)* = Q* ∘ P*, and on X = ℂ with K trivialized by dx it sends ∂_x to −∂_x and x to x; hence it sends x ∂_x to −x ∂_x − 1, as in §1.1."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialAlgebroid.check3",
+       "kind": "compatibility",
+       "statement": "The principal-symbol functor identifies the graded algebroid with the sheaves of homogeneous functions on the symplectization independently of the local embeddings, because a quantized contact transformation over ψ induces the pullback by the lift of ψ on graded algebras."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.microdifferentialAlgebroid.check4",
+       "kind": "non-example",
+       "statement": "A quantized contact transformation over the identity of V ⊆ P*X need not be the identity: for an invertible Q ∈ Ê_X(0), conjugation P ↦ Q P Q⁻¹ is a quantized contact transformation over the identity, which is why the algebroid, not a sheaf of algebras, is the glued object."
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic",
+     "statement": "A coherent module M over Ê_X (or E_X) on an open subset of P*X is holonomic if its support is a Legendrian subvariety Λ (§1.2). For a Legendrian subvariety Λ, put I_Λ = {P ∈ Ê_X(1)|_Λ : σ_1(P) vanishes on Λ̃}, and let Ê_{Λ/X} be the subalgebra of Ê_X|_Λ it generates. A holonomic module M is regular holonomic if locally there are a coherent Ê_X(0)-submodule M₀ ⊆ M and a Legendrian subvariety Λ containing the support of M with I_Λ M₀ ⊆ M₀ and Ê_X M₀ = M (GS26 Definitions 3.2–3.3, after Kashiwara–Kawai). Prove that both notions are local and invariant under quantized contact transformations, so that they define holonomic and regular holonomic modules over Ê_Y and E_Y on a complex contact manifold (GS26 §3.6; DS07 §5).",
+     "hypotheses": [
+      "M a coherent module over the formal or convergent microdifferential operators on an open subset of P*X"
+     ],
+     "locator": {
+      "source": "GS26",
+      "where": "Definitions 3.2–3.3 and Remark 3.4"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.6",
+      "roadmap:ComplexComparisonPartII §C0.1",
+      "roadmap:SpringerResolutionAndCharacteristicCycles §9.4"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic.api1",
+       "role": "API",
+       "statement": "The zero module is regular holonomic, its support being the empty Legendrian subvariety."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic.api2",
+       "role": "API",
+       "statement": "A coherent D_X-module is holonomic, respectively regular holonomic, exactly when its formal microlocalization (§1.4) is (GS26 Remark 3.4); holonomic D_X-modules are those of SpringerResolutionAndCharacteristicCycles §9.4 in the algebraic case."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic.check1",
+       "kind": "computation",
+       "statement": "On X = ℂ, M = E/E·x, the microlocalization of the D-module of the delta function at 0, is supported on Λ = {x = 0} and is regular holonomic with M₀ = E(0)·u, u the class of 1: an operator of I_Λ has the form b(x) x ∂_x + Q with Q of order at most 0, and x ∂_x u = ∂_x x u − u = −u, so I_Λ M₀ ⊆ M₀."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic.check2",
+       "kind": "computation",
+       "statement": "On X = ℂ, E/E(x ∂_x − λ) is regular holonomic along {x = 0}: x ∂_x has order 1 with principal symbol xξ, which vanishes on Λ̃ = {x = 0, ξ ≠ 0}, and x ∂_x u = λu keeps E(0)·u stable."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic.check3",
+       "kind": "non-example",
+       "statement": "Ê_X itself is not holonomic for n ≥ 1: its support is all of P*X, of dimension 2n − 1, not n − 1."
+      }
+     ]
+    },
+    {
+     "id": "1.8",
+     "kind": "construction",
+     "name": "TauCeti.SeveralComplexVariables.deRhamMicrolocalization",
+     "statement": "Let Λ ⊆ P*X be a Legendrian submanifold with homogeneous lift γ : Λ̃ → Λ. Filter Ê_X|_Λ by Ê_{Λ/X}(m) = Ê_{Λ/X} · Ê_X(m)|_Λ and let gr_Λ Ê_X be the graded algebra. Put K_{Λ̃|X} = K_{Λ̃} ⊗ π*K_X⁻¹ and let D_{Λ̃}^{K^{1/2}} be the sheaf of differential operators on Λ̃ twisted by K_{Λ̃|X}^{1/2} (§1.1). Kashiwara–Kawai's embedding identifies gr_Λ Ê_X with the twisted operators polynomial along the fibres of γ, and the Lie derivative along the Euler field lifts to an operator θ′ ∈ Ê_{Λ/X}, unique modulo Ê_{Λ/X}(−1) (GS26 §3.2). For a regular holonomic module M and a local section u, there is a nonzero polynomial b_u with b_u(θ′) u ∈ Ê_{Λ/X}(−1) u; the order ord_Λ(u) ⊂ ℂ is the set of roots of the monic generator of these polynomials, and for a fixed α ∈ ℝ the canonical V-filtration is V_Λ^k M = {u : Re ord_Λ(u) ≤ α − k} (GS26 §3.2, from Kashiwara–Kawai). With gr_Λ M its graded module, the de Rham microlocalization is μ_Λ^{dR}(M) = D_{Λ̃}^{K^{1/2}} ⊗_{γ⁻¹ gr_Λ Ê_X} γ⁻¹ gr_Λ M, a monodromic regular holonomic twisted D_{Λ̃}-module (GS26 Definition 3.6). The case of a coherent module regular along Λ (§1.9) is the one the papers use; for half-twisted modules the same construction gives a D_{Λ̃}^{√v}-module, and it globalizes over the microdifferential algebroid of a complex contact manifold, because quantized contact transformations preserving * commute with it (GS26 Proposition 3.14, §3.6). When M is regular along Λ, μ_Λ^{dR}(M) is lisse: its underlying 𝒪_{Λ̃}-module is a vector bundle of finite rank (GS26 §3.4).",
+     "hypotheses": [
+      "Λ ⊆ P*X a Legendrian submanifold",
+      "M a regular holonomic module (regular along Λ in the filed form)",
+      "α ∈ ℝ fixing the canonical V-filtration"
+     ],
+     "locator": {
+      "source": "GS26",
+      "where": "§3.2, Definition 3.6"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.6",
+      "target:1.7",
+      "roadmap:MixedHodgeModulesAndIrregularHodgeTheory §4.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.deRhamMicrolocalization.api1",
+       "role": "API",
+       "statement": "μ_Λ^{dR} is a functor from regular holonomic modules to twisted D_{Λ̃}-modules, and an isomorphism of modules induces an isomorphism of microlocalizations."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.deRhamMicrolocalization.api2",
+       "role": "API",
+       "statement": "For Λ = P*_Z X the projectivized conormal of a submanifold Z, K_{Λ̃|X} ≅ π*K_{Z|X}^{⊗2} with K_{Z|X} = K_Z ⊗ K_X⁻¹, and the V-filtration of a D_X-module along Z (the Kashiwara–Malgrange filtration of MixedHodgeModulesAndIrregularHodgeTheory §4.2) and the microlocal one of its microlocalization along Λ are related on graded pieces of nonpositive degree by π⁻¹ gr_Z^k M ≅ K_{Z|X}⁻¹ ⊗ gr_Λ^k M̃ for α = codim Z/2 + 1 (GS26 §3.2, (5))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.deRhamMicrolocalization.check1",
+       "kind": "computation",
+       "statement": "For X = ℂⁿ and Λ = P*_0 X ≅ ℙ^{n−1}, Λ̃ = T*_0 X ∖ 0 ≅ ℂⁿ ∖ 0, and K_{Λ̃|X} = K_{Λ̃} ⊗ π*K_X⁻¹ is trivialized by dξ₁ ∧ ⋯ ∧ dξ_n ⊗ (dx₁ ∧ ⋯ ∧ dx_n)⁻¹, which has weight n under ξ ↦ cξ; so a square root exists as a line bundle but has ℂ^×-weight n/2, half-integral for odd n."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.deRhamMicrolocalization.check2",
+       "kind": "non-example",
+       "statement": "For n = 1, Λ̃ = ℂ^× with coordinate ξ, the Euler field is ξ ∂_ξ, and its Lie derivative acts on dξ with eigenvalue 1 and on the half-form (dξ)^{1/2} with eigenvalue 1/2, the weight n/2 of the first Check."
+      }
+     ]
+    },
+    {
+     "id": "1.9",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong",
+     "statement": "Let Λ ⊆ P*X be a Legendrian submanifold. A coherent Ê_X-module M supported on Λ is regular along Λ if locally there is a coherent Ê_{Λ/X}-submodule M₀ of M generating it over Ê_X (GS26 Definition 3.8); equivalently, a coherent Ê_X(0)-submodule M₀ generating M with M₀/Ê_X(−1)M₀ an 𝒪_Λ(0)-module (DS07 Definition 4.1). It is simple along Λ if it is locally generated by a section u whose annihilator ideal has principal symbols generating the reduced ideal of Λ̃ (DS07 Remark 4.2). Prove that this holds exactly when M is regular along Λ and μ_Λ^{dR}(M) has rank one (GS26 Definition 3.9 takes the second form as the definition), and exactly when M₀/Ê_X(−1)M₀ is locally free of rank one over 𝒪_Λ(0) for a lattice M₀ as above (DS07 Definition 4.1). A simple generator is a section u as in the first form. Its order is the eigenvalue λ ∈ ℂ with which θ′ of §1.8 acts on the symbol of u, and the order of M along Λ is the class of λ in ℂ/ℤ, which does not depend on the simple generator (GS26 §3.4; DS07 Definition 4.3). The definitions for Ê_X^{√v}, E_X, and over the algebroids of §1.6 are the same.",
+     "hypotheses": [
+      "Λ ⊆ P*X a Legendrian submanifold",
+      "M a coherent module supported on Λ"
+     ],
+     "locator": {
+      "source": "DS07",
+      "where": "Definition 4.1, Remark 4.2 and Definition 4.3"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.7",
+      "target:1.8"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong.api1",
+       "role": "API",
+       "statement": "If u is a simple generator of order λ and P ∈ Ê_X(m) has principal symbol nowhere zero on Λ̃, then P u is a simple generator of order λ + m (GS26 §3.4)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong.api2",
+       "role": "API",
+       "statement": "A module regular along Λ is regular holonomic (GS26 §3.4)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong.check1",
+       "kind": "computation",
+       "statement": "E/E·x on X = ℂ is simple along the conormal of 0, with simple generator the class u of 1: the annihilator is E·x, whose principal symbols form the ideal generated by x, the reduced ideal of Λ̃ = {x = 0}."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsSimpleAlong.check2",
+       "kind": "non-example",
+       "statement": "E/E·x² is not simple: x u generates a proper submodule isomorphic to E/E·x with quotient E/E·x, so the module has length two, and μ^{dR} has rank two; for the generator u the symbol ideal is generated by x², which is not reduced."
+      }
+     ]
+    },
+    {
+     "id": "1.10",
+     "kind": "construction",
+     "name": "TauCeti.SeveralComplexVariables.wkbOperators",
+     "statement": "Let Ê_{X×ℂ} be the formal microdifferential operators on P*(X × ℂ) and J¹X ⊆ P*(X × ℂ) the open set {τ ≠ 0} of §1.2, with projection ρ : J¹X → T*X, (x, p, t) ↦ (x, p). The sheaf of formal WKB-differential operators is Ŵ_X = ρ_* Ŵ_{X,t̂}, where Ŵ_{X,t̂} is the subsheaf of Ê_{X×ℂ}|_{J¹X} of operators commuting with ∂_t; with ℏ = ∂_t⁻¹ it is a sheaf of ℂ((ℏ))-algebras on T*X, filtered by the orders Ŵ_X(k) induced from Ê_{X×ℂ} (GS26 §4.1; PS04 Definition 8.1). The half-twisted version Ŵ_X^{√v} is defined in the same way from Ê_{X×ℂ}^{√v}, and the anti-involution restricts to it with ℏ* = −ℏ (GS26 §4.1).",
+     "hypotheses": [
+      "X a complex manifold",
+      "S a holomorphic symplectic manifold (for the algebroid)"
+     ],
+     "locator": {
+      "source": "GS26",
+      "where": "§4.1, Example 4.2, Remark 4.3, §4.2"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.5",
+      "target:1.6"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.wkbOperators.api1",
+       "role": "API",
+       "statement": "Ŵ_X(0) is a ℂ[[ℏ]]-lattice, ℏ Ŵ_X(k) = Ŵ_X(k − 1), and the principal symbol gives an isomorphism of sheaves of algebras Ŵ_X(0)/ℏ Ŵ_X(0) ≅ 𝒪_{T*X} (GS26 Remark 4.3)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.wkbOperators.api2",
+       "role": "API",
+       "statement": "The centre of Ŵ_X is the constant sheaf ℂ((ℏ)) (PS04 Lemma 8.5)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.wkbOperators.api3",
+       "role": "API",
+       "statement": "The restriction of Ŵ_X to the zero section is D_X((ℏ)) (GS26 Example 4.2)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.wkbOperators.api4",
+       "role": "API",
+       "statement": "The WKB algebroid. On a holomorphic symplectic manifold S there is a ℂ((ℏ))-algebroid Ŵ_S, locally equivalent through symplectic embeddings U → T*X to (Ŵ_X^{√v}|_U)⁺, with transitions given by *-preserving quantized symplectic transformations; it is unique up to equivalence, and its anti-involution is an equivalence Ŵ_S ≃ Ŵ_S^op sending ℏ to −ℏ (GS26 §4.2; PS04 Theorem 9.1, which states it for the stacks of modules)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.wkbOperators.check1",
+       "kind": "compatibility",
+       "statement": "On X = ℂ, x and ℏ ∂_x lie in Ŵ(0), and [ℏ ∂_x, x] = ℏ. With the embedding of §1.2, the covector of (x, p, t) is (ξ, τ) = (−p, 1) up to scale, so the principal symbol of ℏ ∂_x, ξ/τ, is the function −p, and that of x is x: the symbols are the coordinates of T*ℂ up to the sign of p. PS04 §8 identifies {τ ≠ 0} with T*X by u = ξ/τ instead, under which the symbol of ℏ ∂_x is u; the two identifications differ by the fibre negation of T*X."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.wkbOperators.check2",
+       "kind": "computation",
+       "statement": "ℏ = ∂_t⁻¹ commutes with ∂_t and has order −1, so multiplication by ℏ maps Ŵ(k) into Ŵ(k − 1)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.wkbOperators.check3",
+       "kind": "computation",
+       "statement": "The principal symbol of an order-zero operator is homogeneous of degree 0 on the cone over J¹X and does not depend on t, hence is a holomorphic function on T*X."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.wkbOperators.check4",
+       "kind": "computation",
+       "statement": "ℏ* = −ℏ, since (∂_t)* = −∂_t and reverses products, so (∂_t⁻¹) = ((∂_t)*)⁻¹ = −∂_t⁻¹."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Holomorphic vector fields, sprays, Oka manifolds and non-autonomous basins",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsComplexComplete",
+     "statement": "A holomorphic vector field V on a complex manifold or reduced complex space Y is ℂ-complete if it has a global holomorphic flow: a holomorphic map Φ : ℂ × Y → Y with Φ(0, y) = y, Φ(s + t, y) = Φ(s, Φ(t, y)) and ∂_t Φ(t, y) = V(Φ(t, y)), the last read on a complex space as ∂_t (f ∘ Φ)(t, y) = (V f)(Φ(t, y)) for local holomorphic f; equivalently, V is the infinitesimal generator of a holomorphic action of (ℂ, +) on Y by automorphisms (FK22 §1; Kus24 §1).",
+     "hypotheses": [
+      "V a holomorphic vector field on a complex manifold or reduced complex space Y"
+     ],
+     "locator": {
+      "source": "FK22",
+      "where": "§1 and Remark 1.4"
+     },
+     "prerequisites": [
+      "gap:holomorphic-vector-fields-submersions",
+      "mathlib:IsMIntegralCurve",
+      "tauceti:TauCeti.IsCompleteVectorField",
+      "roadmap:ComplexManifolds §1.1"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsComplexComplete.api1",
+       "role": "API",
+       "statement": "On a Hausdorff complex manifold the flow of a ℂ-complete field is unique (uniqueness of integral curves, Mathlib IsMIntegralCurve), and V is ℂ-complete exactly when the underlying real vector fields of V and of iV are both complete in the sense of Tau Ceti's TauCeti.IsCompleteVectorField on the realification (ComplexManifolds §1.1): their real flows commute, since [V, iV] = 0, and Φ(s + iu, y) is the composite of the time-s flow of V and the time-u flow of iV."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsComplexComplete.api2",
+       "role": "API",
+       "statement": "The ℂ-complete fields are invariant under biholomorphisms, and a field is ℂ-complete exactly when cV is, for every nonzero c ∈ ℂ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsComplexComplete.check1",
+       "kind": "computation",
+       "statement": "On ℂⁿ the linear field z ↦ Az is complete with flow e^{tA} z, and a shear f(z₂) ∂/∂z₁ on ℂ², f entire, is complete with flow (z₁ + t f(z₂), z₂)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsComplexComplete.check2",
+       "kind": "non-example",
+       "statement": "z² ∂/∂z on ℂ is not complete: its flow z/(1 − tz) is undefined at t = 1/z."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsComplexComplete.check3",
+       "kind": "compatibility",
+       "statement": "On a compact Hausdorff complex manifold every holomorphic vector field is complete: the real flows of V and iV exist for all times by compactness."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsComplexComplete.check4",
+       "kind": "non-example",
+       "statement": "On the upper half-plane, ∂_z is complete as a real vector field (its real flow z + t, t ∈ ℝ, stays in the half-plane) but not ℂ-complete (z − is leaves it for s > Im z): real completeness of V alone does not suffice."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.HasDensityProperty",
+     "statement": "A complex manifold Y has the density property if the Lie subalgebra of 𝔛_𝒪(Y) generated by the ℂ-complete holomorphic vector fields is dense in 𝔛_𝒪(Y) for the compact-open topology (FK22 Definition 1.2; Kus24 §1). A holomorphic submersion π : Y → B of reduced complex spaces has the fibred density property if the Lie algebra generated by the ℂ-complete vertical fields is dense in the Lie algebra of vertical fields (Kus24 Definition 3.1, after Andrist–Kutzschebauch); it has it locally over B if every point of B has an open neighbourhood U such that π⁻¹(U) → U has the fibred density property. The absolute notion is the case of the projection to a point. The volume density property is a separate variant, not defined here.",
+     "hypotheses": [
+      "Y a complex manifold",
+      "π : Y → B a holomorphic submersion of reduced complex spaces (fibred form)"
+     ],
+     "locator": {
+      "source": "FK22",
+      "where": "Definition 1.2"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "gap:holomorphic-vector-fields-submersions",
+      "mathlib:Differentiable.apply_eq_apply_of_bounded"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.HasDensityProperty.api1",
+       "role": "API",
+       "statement": "The density property, absolute and fibred, is invariant under biholomorphisms of Y over B."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.HasDensityProperty.check1",
+       "kind": "degenerate",
+       "statement": "A compact Hausdorff complex manifold has the density property trivially, all its holomorphic vector fields being complete (§2.1)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.HasDensityProperty.check2",
+       "kind": "non-example",
+       "statement": "ℂ does not have it: the flow maps of a complete field are automorphisms of ℂ, hence affine, so the complete fields are the (az + b) ∂/∂z, which span a closed two-dimensional Lie algebra, while z² ∂/∂z is holomorphic."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.HasDensityProperty.check3",
+       "kind": "degenerate",
+       "statement": "For B a point, the fibred density property of Y → B is the density property of Y."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.HasDensityProperty.check4",
+       "kind": "non-example",
+       "statement": "A bounded domain D ⊆ ℂⁿ of positive dimension does not have the density property: for a complete field with flow Φ, each orbit t ↦ Φ(t, y) is a bounded entire map, hence constant (Liouville), so V = 0, while ∂/∂z₁ is a nonzero holomorphic field on D."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsDominatingSpray",
+     "statement": "A holomorphic spray on a complex manifold Y is a holomorphic vector bundle p : E → Y of finite rank (ComplexManifolds Milestone 7) with a holomorphic map s : E → Y such that s(0_y) = y for every y; it is dominating at y if the differential at 0_y of the restriction of s to the fibre E_y maps E_y onto T_y Y, and dominating if it is dominating at every point (FL11 Definition 5.1; Kus24 §1, before Definition 1.1).",
+     "hypotheses": [
+      "Y a complex manifold",
+      "E → Y a holomorphic vector bundle of finite rank"
+     ],
+     "locator": {
+      "source": "FL11",
+      "where": "Definition 5.1"
+     },
+     "prerequisites": [
+      "roadmap:ComplexManifolds §7.1",
+      "tauceti:lieExp"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsDominatingSpray.api1",
+       "role": "API",
+       "statement": "Sprays pull back along biholomorphisms, and the product of sprays s₁ : E₁ → Y₁ and s₂ : E₂ → Y₂ is the spray (v₁, v₂) ↦ (s₁(v₁), s₂(v₂)) on the exterior direct sum E₁ ⊞ E₂; it is dominating when both are."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsDominatingSpray.api2",
+       "role": "API",
+       "statement": "The set of points at which a spray is dominating is open."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsDominatingSpray.check1",
+       "kind": "computation",
+       "statement": "On ℂⁿ, E = ℂⁿ × ℂⁿ with s(z, v) = z + v is a dominating spray: the fibre differential is the identity."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsDominatingSpray.check2",
+       "kind": "computation",
+       "statement": "On a complex Lie group G, E = G × 𝔤 with s(g, v) = exp(v) g is dominating, since the differential of exp at 0 is the identity (Tau Ceti lieExp for the underlying real group)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsDominatingSpray.check3",
+       "kind": "degenerate",
+       "statement": "E = Y × {0} with s the projection is a spray, dominating only when dim Y = 0."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsElliptic",
+     "statement": "A complex manifold Y is (Gromov) elliptic if it admits a dominating holomorphic spray defined on some holomorphic vector bundle of finite rank over Y, and nonelliptic otherwise (FL11 Definition 5.1; Kus24 §1).",
+     "hypotheses": [
+      "Y a complex manifold"
+     ],
+     "locator": {
+      "source": "FL11",
+      "where": "Definition 5.1"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "mathlib:Differentiable.apply_eq_apply_of_bounded"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsElliptic.check1",
+       "kind": "computation",
+       "statement": "ℂⁿ and every complex Lie group are elliptic, by the sprays of §2.3."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsElliptic.check2",
+       "kind": "compatibility",
+       "statement": "Ellipticity is invariant under biholomorphisms, and a product of two elliptic manifolds is elliptic, by the product spray on E₁ ⊞ E₂."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsElliptic.check3",
+       "kind": "non-example",
+       "statement": "A bounded domain D ⊆ ℂⁿ of positive dimension is not elliptic: for any spray, v ↦ s(v) on a fibre E_y ≅ ℂ^r is a bounded entire map, hence constant, so its differential at 0_y vanishes and is not onto T_y D ≠ 0."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsElliptic.check4",
+       "kind": "degenerate",
+       "statement": "A complex manifold of dimension 0 is elliptic, with the zero bundle."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsOkaManifold",
+     "statement": "A complex manifold Y is an Oka manifold if it has the convex approximation property: for every m ≥ 1, every nonempty compact convex K ⊆ ℂᵐ and every holomorphic map f from an open neighbourhood of K to Y, there are holomorphic maps fₖ : ℂᵐ → Y whose restrictions to K converge to that of f in C(K, Y) with the compact-open topology, which for a metrizable Y is uniform convergence on K for any metric inducing its topology (Kus24 Definition 1.1; FL11, the convex approximation property and Definition 3.4). The requirement that K be nonempty makes the empty manifold Oka; with K = ∅ allowed no map ℂᵐ → ∅ would exist.",
+     "hypotheses": [
+      "Y a complex manifold"
+     ],
+     "locator": {
+      "source": "Kus24",
+      "where": "Definition 1.1"
+     },
+     "prerequisites": [
+      "roadmap:RealAnalyticGeometry §3.1",
+      "tauceti:TauCeti.IsPolynomiallyConvex",
+      "mathlib:ContinuousMap.compactOpen",
+      "mathlib:Differentiable.apply_eq_apply_of_bounded"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsOkaManifold.api1",
+       "role": "API",
+       "statement": "Being Oka is invariant under biholomorphisms."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsOkaManifold.check1",
+       "kind": "computation",
+       "statement": "ℂⁿ is Oka: a holomorphic map near a compact convex K is a uniform limit on K of polynomial maps, by Oka–Weil approximation (RealAnalyticGeometry §3.1), compact convex sets being polynomially convex (Tau Ceti TauCeti.IsPolynomiallyConvex: for b ∉ K a complex linear λ with Re λ(b) > max_K Re λ gives |e^{λ(b)}| > max_K |e^{λ}|)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsOkaManifold.check2",
+       "kind": "non-example",
+       "statement": "The unit disc is not Oka: entire maps ℂ → Δ are constant (Liouville), so the inclusion of a neighbourhood of the closed disc of radius 1/2 is not a uniform limit on it of entire maps into Δ: a constant c is at distance at least 1/2 from it there, attained at z = ±1/2."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsOkaManifold.check3",
+       "kind": "compatibility",
+       "statement": "A holomorphic retract of an Oka manifold is Oka: compose the approximating maps with the retraction."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsOkaManifold.check4",
+       "kind": "degenerate",
+       "statement": "A complex manifold of dimension 0 is Oka: a holomorphic map from a neighbourhood of a convex, hence connected, K to a discrete space is constant on K."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.HasOkaProperty",
+     "statement": "A holomorphic submersion π : Y → B of reduced complex spaces has the Oka property, in the lifting–approximation form, if for all m, n ≥ 0, every bounded convex domain Ω ⊆ ℂᵐ, every nonempty compact convex K ⊆ Ω × ℂⁿ, every holomorphic F : Ω → B and every continuous f : Ω × ℂⁿ → Y that is holomorphic on a neighbourhood of K and satisfies π ∘ f(z, w) = F(z), f is a limit, uniformly on K (in C(K, Y) with the compact-open topology), of holomorphic maps f̃ : Ω × ℂⁿ → Y with π ∘ f̃(z, w) = F(z) (Kus24 §2, the paragraph after Definition 2.2). An Oka map in the sense of FL11 Definition 6.3 additionally requires π to be a Serre fibration, which is not imposed here.",
+     "hypotheses": [
+      "π : Y → B a holomorphic submersion of reduced complex spaces"
+     ],
+     "locator": {
+      "source": "Kus24",
+      "where": "§2, the paragraph after Definition 2.2"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "gap:holomorphic-vector-fields-submersions",
+      "roadmap:RealAnalyticGeometry §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.HasOkaProperty.check1",
+       "kind": "degenerate",
+       "statement": "The identity B → B has it: the lifts are f = F ∘ pr, already holomorphic."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.HasOkaProperty.check2",
+       "kind": "computation",
+       "statement": "A trivial projection ℂᵏ × B → B has it: approximate the ℂᵏ-component of a lift on the convex set K by polynomial maps (Oka–Weil), keeping the B-component F ∘ pr."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.HasOkaProperty.check3",
+       "kind": "compatibility",
+       "statement": "A submersion Y → pt onto a point has the Oka property exactly when Y is Oka (§2.5), as Kus24 §2 records: one direction restricts entire approximants to Ω × ℂⁿ; for the other, given f holomorphic near K ⊆ ℂᵐ, compose f with the nearest-point retraction of ℂᵐ onto a compact convex neighbourhood C of K on which f is defined, obtaining a continuous map on ℂᵐ holomorphic near K, and apply the Oka property with Ω a point."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.nonautonomousBasin",
+     "statement": "For a topological space Z, a sequence (fₙ)_{n ≥ 1} of maps Z → Z and a point p ∈ Z, put Fₙ = fₙ ∘ fₙ₋₁ ∘ ⋯ ∘ f₁ (f₁ applied first, F₀ = id). The non-autonomous basin of attraction of (fₙ) at p is {z ∈ Z : Fₙ(z) → p as n → ∞} (Mathlib Filter.Tendsto). The case the papers use is a sequence of holomorphic automorphisms of ℂᵏ with the common fixed point p (BV24 §1; AAF16 §1).",
+     "hypotheses": [
+      "Z a topological space",
+      "(fₙ) a sequence of self-maps of Z",
+      "p ∈ Z"
+     ],
+     "locator": {
+      "source": "BV24",
+      "where": "§1, the definition of the non-autonomous basin"
+     },
+     "prerequisites": [
+      "mathlib:Filter.Tendsto"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.nonautonomousBasin.api1",
+       "role": "API",
+       "statement": "The basin of (fₙ) is f₁⁻¹ of the basin of the shifted sequence (fₙ₊₁)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.nonautonomousBasin.api2",
+       "role": "API",
+       "statement": "If every fₙ fixes p, the basin contains p."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.nonautonomousBasin.check1",
+       "kind": "computation",
+       "statement": "For a constant sequence fₙ = f with p an attracting fixed point, it is the basin of attraction of f; for f(z) = z/2 on ℂᵏ it is all of ℂᵏ."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.nonautonomousBasin.check2",
+       "kind": "degenerate",
+       "statement": "For fₙ = id on ℂᵏ it is {p}; on a space that is not T₁ it can be larger (on a two-point indiscrete space it is everything), which is why the Check is stated on ℂᵏ."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.nonautonomousBasin.check3",
+       "kind": "computation",
+       "statement": "The basin of (fₙ) is f₁⁻¹ of the basin of the shifted sequence (fₙ₊₁)."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsUniformlyAttracting",
+     "statement": "A sequence (fₙ)_{n ≥ 1} of holomorphic automorphisms of ℂᵏ fixing 0 is uniformly attracting if there are r > 0 and 0 < A < B < 1 with A‖z‖ ≤ ‖fₙ(z)‖ ≤ B‖z‖ for all n ≥ 1 and all ‖z‖ < r; its non-autonomous basin at 0 is then called a uniform non-autonomous basin (BV24 §1, (1.1)).",
+     "hypotheses": [
+      "(fₙ) holomorphic automorphisms of ℂᵏ fixing 0"
+     ],
+     "locator": {
+      "source": "BV24",
+      "where": "§1, (1.1)"
+     },
+     "prerequisites": [
+      "target:2.7"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsUniformlyAttracting.api1",
+       "role": "API",
+       "statement": "A uniform basin contains the ball B(0, r), and it is the increasing union of the open sets Fₙ⁻¹(B(0, r)); it is open and connected."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsUniformlyAttracting.check1",
+       "kind": "computation",
+       "statement": "A constant sequence fₙ(z) = Lz, with L linear and all singular values of L in [A, B], is uniformly attracting."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsUniformlyAttracting.check2",
+       "kind": "non-example",
+       "statement": "fₙ(z) = (1 − 1/(n + 1)) z is not uniformly attracting (no B < 1 bounds n/(n + 1) for all n), although its basin is ℂᵏ, since ∏_{j ≤ N} j/(j + 1) = 1/(N + 1) → 0."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsUniformlyAttracting.check3",
+       "kind": "computation",
+       "statement": "A uniform basin contains B(0, r): for ‖z‖ < r, ‖Fₙ(z)‖ ≤ Bⁿ‖z‖ by induction; it is the increasing union of the sets Fₙ⁻¹(B(0, r)), each the biholomorphic preimage of a ball, hence open and connected, and all containing 0."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Bounded domains, symmetric domains and boundary geometry",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist",
+     "statement": "Let X be a complex space. A chain of holomorphic discs from p to q is a finite sequence of holomorphic maps f₀, …, f_k : Δ → X from the unit disc with points aᵢ, bᵢ ∈ Δ such that p = f₀(a₀), fᵢ(bᵢ) = fᵢ₊₁(aᵢ₊₁) and f_k(b_k) = q; its length is Σᵢ ρ(aᵢ, bᵢ), with ρ the Poincaré distance of Conventions 7. The Kobayashi pseudodistance d_X(p, q) ∈ [0, ∞] is the infimum of the lengths of the chains from p to q (∞ when there is none), and X is Kobayashi hyperbolic when d_X(p, q) > 0 for all p ≠ q (Dem20 §1.A, (1.1′′) and Definition 1.3, stated for complex spaces). For a complex manifold the discs are Complex.UnitDisc and the maps are holomorphic for the complex models.",
+     "hypotheses": [
+      "X a complex space (the filed form: a complex manifold)"
+     ],
+     "locator": {
+      "source": "Dem20",
+      "where": "§1.A, (1.1′′), Definition 1.3, (1.4)"
+     },
+     "prerequisites": [
+      "tauceti:TauCeti.hyperbolicDist",
+      "tauceti:TauCeti.hyperbolicDist_map_le",
+      "mathlib:Complex.UnitDisc",
+      "tauceti:TauCeti.ComplexAnalyticSpace"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist.api1",
+       "role": "API",
+       "statement": "d_X is an extended pseudodistance: d_X(p, p) = 0, it is symmetric and satisfies the triangle inequality, and it is finite on each connected component of a complex manifold."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist.api2",
+       "role": "API",
+       "statement": "d_X is the largest extended pseudodistance δ on X for which every holomorphic map (Δ, ρ) → X is distance-decreasing: every holomorphic f : Δ → X has d_X(f(a), f(b)) ≤ ρ(a, b), and every such δ satisfies δ ≤ d_X, by the triangle inequality along chains."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist.api3",
+       "role": "API",
+       "statement": "Holomorphic maps F : X → Y satisfy d_Y(F(x), F(y)) ≤ d_X(x, y); biholomorphisms are isometries (Dem20 (1.4))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist.check1",
+       "kind": "computation",
+       "statement": "d_Δ = ρ: Schwarz–Pick (Tau Ceti TauCeti.hyperbolicDist_map_le) makes ρ one of the pseudodistances of the second bullet, so ρ ≤ d_Δ, and the identity disc gives d_Δ ≤ ρ. In particular d_Δ(0, 1/2) = (log 3)/2."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist.check2",
+       "kind": "degenerate",
+       "statement": "d_ℂ ≡ 0: the disc ζ ↦ p + Rζ(q − p) passes through p at 0 and q at 1/R, and ρ(0, 1/R) → 0; so ℂ is not hyperbolic."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist.check3",
+       "kind": "compatibility",
+       "statement": "Holomorphic maps F : X → Y satisfy d_Y(F(x), F(y)) ≤ d_X(x, y): compose each disc of a chain with F; biholomorphisms are isometries."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist.check4",
+       "kind": "computation",
+       "statement": "On the bidisc, d((z₁, z₂), (w₁, w₂)) = max(ρ(z₁, w₁), ρ(z₂, w₂)): ≥ by the two projections; ≤ by a single disc ζ ↦ (ζ, φ(ζ)) when ρ(z₂, w₂) ≤ ρ(z₁, w₁), with φ : Δ → Δ holomorphic, φ(z₁) = z₂ and φ(w₁) = w₂, which exists by two-point Schwarz–Pick (move z₁ and z₂ to 0 by automorphisms, then take ζ ↦ (b/a)ζ with |b| ≤ |a|)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist.check5",
+       "kind": "degenerate",
+       "statement": "A complex manifold of dimension 0 with two points has d(p, q) = ∞ for p ≠ q, since every disc is constant: it is hyperbolic, and the value ∞ is needed."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsBoundedSymmetricDomain",
+     "statement": "A bounded symmetric domain is a bounded connected open subset D of a finite-dimensional complex vector space such that every a ∈ D is an isolated fixed point of an involutive biholomorphism s_a of D (MilSVI §1, the example \"Bounded symmetric domains\", which asks for a transitive biholomorphism group and a symmetry at one point, whence a symmetry at every point by conjugation; Kim25 §2.1). Finite products of bounded symmetric domains are bounded symmetric, and the zero-dimensional domain {0} ⊆ ℂ⁰ is allowed as a trivial factor.",
+     "hypotheses": [
+      "D a bounded connected open subset of a finite-dimensional complex vector space"
+     ],
+     "locator": {
+      "source": "MilSVI",
+      "where": "§1, the example \"Bounded symmetric domains\""
+     },
+     "prerequisites": [
+      "roadmap:BallQuotientsAndComplexHyperbolicLattices §2.1",
+      "mathlib:Complex.UnitDisc"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsBoundedSymmetricDomain.api1",
+       "role": "API",
+       "statement": "The symmetry s_a is unique and its differential at a is −id: an involution is linearized near a fixed point by h = (id + ds_a ∘ s_a)/2, so an isolated fixed point forces ds_a = −id, and two symmetries at a compose to a biholomorphism fixing a with differential id, which is the identity by H. Cartan's uniqueness theorem (BallQuotientsAndComplexHyperbolicLattices §2.1)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsBoundedSymmetricDomain.api2",
+       "role": "API",
+       "statement": "A bounded domain whose biholomorphism group is transitive and which has a symmetry at one point is bounded symmetric, by conjugating the symmetry."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsBoundedSymmetricDomain.api3",
+       "role": "API",
+       "statement": "Products: s_{(a,b)} = s_a × s_b."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsBoundedSymmetricDomain.check1",
+       "kind": "computation",
+       "statement": "The unit disc is bounded symmetric, with s₀(z) = −z conjugated by Möbius maps, and so is the unit ball of ℂⁿ, with s₀ = −id conjugated by the transitive biholomorphism group of BallQuotientsAndComplexHyperbolicLattices §2.1."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsBoundedSymmetricDomain.check2",
+       "kind": "computation",
+       "statement": "The polydisc Δⁿ is bounded symmetric with s_a = (s_{a₁}, …, s_{a_n})."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsBoundedSymmetricDomain.check3",
+       "kind": "computation",
+       "statement": "The type-I domain D_{p,q} = {Z ∈ M_{p×q}(ℂ) : 1 − ZZ* > 0}, equivalently 1 − Z*Z > 0 (both say that the operator norm of Z is less than 1; Kim25 §2.1 writes the second), is bounded symmetric, with symmetry Z ↦ −Z at 0 transported by its automorphisms (Kim25 §2.1, where D_{p,q} is the noncompact Hermitian symmetric space of type one, homogeneous under the group preserving the form)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsBoundedSymmetricDomain.check4",
+       "kind": "non-example",
+       "statement": "The punctured disc Δ ∖ {0} is not symmetric at any point: its biholomorphisms extend across 0 (Riemann's removable singularity theorem) to automorphisms of Δ fixing 0, which are rotations (Schwarz), and the only involutive rotation z ↦ −z has no fixed point in Δ ∖ {0}."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsIrreducibleBSD",
+     "statement": "A bounded symmetric domain of positive dimension is irreducible if it is not biholomorphic to a product of two bounded symmetric domains of positive dimension, and reducible otherwise (MilSVI §1, Theorem 1.25 and the discussion before it).",
+     "hypotheses": [
+      "D a bounded symmetric domain of positive dimension"
+     ],
+     "locator": {
+      "source": "MilSVI",
+      "where": "§1, Theorem 1.25 and the discussion before it"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:BallQuotientsAndComplexHyperbolicLattices §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsIrreducibleBSD.check1",
+       "kind": "degenerate",
+       "statement": "The unit disc is irreducible, having dimension one."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsIrreducibleBSD.check2",
+       "kind": "non-example",
+       "statement": "The bidisc Δ × Δ is reducible."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsIrreducibleBSD.check3",
+       "kind": "computation",
+       "statement": "The ball 𝔹² is irreducible: a decomposition would have two one-dimensional factors, each biholomorphic to Δ (MilSVI Theorem 1.25), and 𝔹² is not biholomorphic to Δ × Δ (Poincaré): their isotropy groups at a point are not isomorphic, U(2) for the ball (BallQuotientsAndComplexHyperbolicLattices §2.1) and, for the bidisc, the torus of diagonal unitary maps extended by the swap (biholomorphisms of a bounded circular domain fixing 0 are linear, by Cartan's uniqueness theorem applied to r_θ⁻¹ ∘ F⁻¹ ∘ r_θ ∘ F with r_θ(z) = e^{iθ} z)."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsTubeType",
+     "statement": "A bounded symmetric domain is of tube type if it is biholomorphic to a tube domain V + iC ⊆ V ⊗_ℝ ℂ over a finite-dimensional real vector space V and an open convex cone C ⊆ V containing no affine line (Mathlib ConvexCone). Tube domains over arbitrary such cones need not be symmetric. Kim25 Lemma 2.2 uses the type-I case D_{q,q}; FKW24 Corollary 3.3.19 uses tube type through the condition c(Σ) = Σ on the restricted roots, whose equivalence with this definition this roadmap does not state.",
+     "hypotheses": [
+      "D a bounded symmetric domain"
+     ],
+     "locator": {
+      "source": "Kim25",
+      "where": "Lemma 2.2"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.3",
+      "mathlib:ConvexCone"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsTubeType.check1",
+       "kind": "computation",
+       "statement": "The disc is of tube type: the Cayley transform z ↦ i(1 + z)/(1 − z) maps it onto ℝ + i(0, ∞)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsTubeType.check2",
+       "kind": "computation",
+       "statement": "D_{n,n} is of tube type: Z ↦ W = i(1 + Z)(1 − Z)⁻¹ maps it onto the tube over the cone of positive definite Hermitian n × n matrices, since (W − W*)/(2i) = (1 − Z*)⁻¹(1 − Z*Z)(1 − Z)⁻¹, and 1 − Z is invertible because ‖Z‖ < 1."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsTubeType.check3",
+       "kind": "computation",
+       "statement": "Products of tube-type domains are of tube type (V₁ ⊕ V₂, C₁ × C₂), so the polydisc is."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsTubeType.check4",
+       "kind": "non-example",
+       "statement": "𝔹² is not of tube type: an open convex cone in ℝ² containing no line is an open sector of angle less than π, linearly equivalent to the open quadrant, so a two-dimensional tube domain is biholomorphic to the product of two upper half-planes, hence to Δ × Δ, which 𝔹² is not (§3.3)."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.shilovBoundary",
+     "statement": "Let K be a compact Hausdorff space and A ⊆ C(K, ℂ) a uniform algebra: a closed subalgebra, for the supremum norm, containing the constants and separating the points of K. A closed boundary of A is a closed S ⊆ K on which every f ∈ A attains max_K |f|. The Shilov boundary ∂A is the intersection of all closed boundaries; Shilov's theorem, a target here, says that it is itself a closed boundary, hence the smallest one (CJ21 §2, after Shilov). For domains: for a bounded domain D ⊆ ℂⁿ, the functions continuous on D̄ and holomorphic on D form a uniform algebra A(D) on D̄, and its Shilov boundary is called the Shilov boundary of D (Kim25 §§1, 2.1).",
+     "hypotheses": [
+      "K a compact Hausdorff space",
+      "A ⊆ C(K, ℂ) a uniform algebra",
+      "filed form: D ⊆ ℂⁿ a bounded domain, n ≥ 1 for ∂A(D) ⊆ ∂D"
+     ],
+     "locator": {
+      "source": "CJ21",
+      "where": "§2"
+     },
+     "prerequisites": [
+      "mathlib:ContinuousMap",
+      "mathlib:Complex.eqOn_of_isPreconnected_of_isMaxOn_norm"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.shilovBoundary.api1",
+       "role": "API",
+       "statement": "A peak point of A, a point x with some f ∈ A, f(x) = 1 and |f| < 1 on K ∖ {x}, lies in every closed boundary, hence in ∂A (CJ21 §2)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.shilovBoundary.api2",
+       "role": "API",
+       "statement": "For n ≥ 1 and D nonempty, ∂A(D) ⊆ ∂D: by the maximum modulus principle (Mathlib Complex.eqOn_of_isPreconnected_of_isMaxOn_norm), every f ∈ A(D) attains max |f| on the boundary ∂D, which is nonempty, so ∂D is a closed boundary."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.shilovBoundary.api3",
+       "role": "API",
+       "statement": "A homeomorphism D̄ → D̄′ that is biholomorphic from D to D′ maps ∂A(D) onto ∂A(D′), since composition identifies the algebras."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.shilovBoundary.check1",
+       "kind": "computation",
+       "statement": "For the polydisc Δⁿ it is the torus Tⁿ: Tⁿ is a boundary by the one-variable maximum principle in each variable, and each a ∈ Tⁿ is a peak point of ∏ⱼ (1 + āⱼ zⱼ)/2, whose factors have modulus 1 on D̄ only at zⱼ = aⱼ."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.shilovBoundary.check2",
+       "kind": "computation",
+       "statement": "For the unit ball it is the whole sphere: each p ∈ S^{2n−1} is a peak point of (1 + ⟨z, p⟩)/2."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.shilovBoundary.check3",
+       "kind": "compatibility",
+       "statement": "A biholomorphism of D extending to a homeomorphism of D̄ maps the Shilov boundary onto the Shilov boundary."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.shilovBoundary.check4",
+       "kind": "non-example",
+       "statement": "The hypothesis n ≥ 1 is needed for ∂A(D) ⊆ ∂D: in ℂ⁰ the domain D = {0} is bounded with ∂D = ∅, while A(D) = ℂ has Shilov boundary {0}."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.shilovBoundary.check5",
+       "kind": "compatibility",
+       "statement": "For D_{p,q}, Kim25 §2.1 identifies the Shilov boundary with the closed boundary orbit S_{p,q,0}; for q = 1, D_{p,1} is the unit ball of ℂᵖ and S_{p,1,0} the unit sphere, agreeing with the second Check."
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.complexTangentSpace",
+     "statement": "Let Y be a complex manifold of dimension n ≥ 1. A real C¹ hypersurface X ⊆ Y is a subset such that each x ∈ X has an open neighbourhood U and a real C¹ function ρ : U → ℝ with X ∩ U = ρ⁻¹(0) and dρ ≠ 0 on X ∩ U (a local defining function). Its real tangent space is T_x X = ker dρ_x in the tangent space of the underlying real manifold, and its complex tangent space is H_x X = T_x X ∩ J(T_x X), the largest complex subspace of T_x X, of real dimension 2n − 2. Its (1,0) part is T^{1,0}_x X = {v : ∂ρ_x(v) = 0}, in ℂⁿ the vectors with Σⱼ ∂ρ/∂zⱼ(x) vⱼ = 0; the complexification of H_x X is T^{1,0}_x X ⊕ T^{0,1}_x X; and x ↦ H_x X is the Levi (CR) distribution HX (SX25 §2, (2.1), in the case Y = ℂⁿ). For C² defining functions, the Levi form at x is the restriction of the complex Hessian of ρ, Tau Ceti's TauCeti.leviForm ρ x in a chart, to T^{1,0}_x X (SX25 (2.1)).",
+     "hypotheses": [
+      "Y a complex manifold of dimension n ≥ 1",
+      "X ⊆ Y a real C¹ hypersurface"
+     ],
+     "locator": {
+      "source": "SX25",
+      "where": "§2, (2.1)"
+     },
+     "prerequisites": [
+      "roadmap:ComplexKahlerGeometry §1.3",
+      "tauceti:TauCeti.leviForm",
+      "mathlib:VectorField.mlieBracket"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.complexTangentSpace.api1",
+       "role": "API",
+       "statement": "T_x X, H_x X and T^{1,0}_x X do not depend on the defining function, and the Levi form changes by the positive factor h(x) when ρ is replaced by hρ with h > 0."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.complexTangentSpace.api2",
+       "role": "API",
+       "statement": "T^{1,0}_x X is the image of H_x X under v ↦ (v − iJv)/2, the (1,0) eigenbundle projection of ComplexKahlerGeometry §1.3."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.complexTangentSpace.api3",
+       "role": "API",
+       "statement": "For a section L of T^{1,0}X near x, the Levi form evaluated on L_x is ∂ρ([L, L̄])(x), the ∂ρ-component of the bracket transverse to HX ⊗ ℂ. SX25 (2.1) writes this identity with the opposite sign; with the bracket of Conventions 6 the sign is + (Checks)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.complexTangentSpace.check1",
+       "kind": "computation",
+       "statement": "For S³ ⊆ ℂ² at (1, 0), ρ = |z₁|² + |z₂|² − 1 gives T^{1,0} = {v : v₁ = 0}, and the Levi form there is |v₂|², positive."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.complexTangentSpace.check2",
+       "kind": "compatibility",
+       "statement": "T^{1,0}_x X does not depend on ρ: another defining function hρ, h > 0, has ∂(hρ) = h ∂ρ on X."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.complexTangentSpace.check3",
+       "kind": "compatibility",
+       "statement": "A biholomorphism F with F(X) = X′ maps H_x X onto H_{F(x)} X′, since dF is complex linear."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.complexTangentSpace.check4",
+       "kind": "degenerate",
+       "statement": "For n = 1, H_x X = 0: a real curve in ℂ has no complex tangent directions."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.complexTangentSpace.check5",
+       "kind": "computation",
+       "statement": "Sign of the bracket identity: for ρ = Re z₂ + |z₁|² and L = ∂_{z₁} − 2z̄₁ ∂_{z₂}, which spans T^{1,0}X, [L, L̄] = 2(∂_{z₂} − ∂_{z̄₂}), so ∂ρ([L, L̄]) = 2 · ∂ρ/∂z₂ = 1, and the Levi form on L_0 = (1, 0) is ∂²ρ/∂z₁∂z̄₁ = 1; the opposite sign would make this strongly pseudoconvex point Levi-negative."
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.kohnType",
+     "statement": "Let X be a smooth real hypersurface in a complex manifold Y of dimension n ≥ 2 (for instance the boundary of a smoothly bounded domain). Put H¹ = HX and let H^{j+1} be spanned by H^j and the brackets [V, W] of smooth sections V of H^j and W of HX (SX25 (2.2)). The Kohn (commutator) type of x ∈ X is the least r with H^r_x = T_x X, and ∞ if there is none; equivalently, the least r such that smooth sections of T^{1,0}X ⊕ T^{0,1}X and their iterated Lie brackets of length at most r span ℂ ⊗ T_x X. The point x is of finite type when its type is finite, and a domain is of finite type when the maximum of the types over its boundary is finite (SX25 §2; BG77, for the agreement with Bloom–Graham's type).",
+     "hypotheses": [
+      "X a smooth real hypersurface in a complex manifold of dimension n ≥ 2"
+     ],
+     "locator": {
+      "source": "SX25",
+      "where": "§2, (2.2)"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "mathlib:VectorField.mlieBracket"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.kohnType.api1",
+       "role": "API",
+       "statement": "The type is at least 2 at every point, since HX ≠ TX; it is 2 exactly where the Levi form of §3.6 is nonzero."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kohnType.api2",
+       "role": "API",
+       "statement": "x ↦ r(x) is upper semicontinuous (spanning is an open condition), so on a compact X finite type at every point gives a finite maximum."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kohnType.api3",
+       "role": "API",
+       "statement": "In ℂ² this type agrees with D'Angelo's type and Bloom–Graham's (SX25 §2; BG77)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.kohnType.check1",
+       "kind": "computation",
+       "statement": "Strongly pseudoconvex points, such as every point of S³, have type 2: [L, L̄] has a nonzero component transverse to HX."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kohnType.check2",
+       "kind": "computation",
+       "statement": "For X = {Re z₂ + |z₁|^{2k} = 0}, k ≥ 1, the point 0 has type 2k: with L = ∂_{z₁} − 2k z₁^{k−1} z̄₁^k ∂_{z₂}, [L, L̄] = 2k²|z₁|^{2(k−1)}(∂_{z₂} − ∂_{z̄₂}), and the first bracket whose transverse coefficient is nonzero at 0 applies k − 1 further L's and k − 1 further L̄'s, of length 2k."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kohnType.check3",
+       "kind": "non-example",
+       "statement": "The Levi-flat hypersurface {Im z₂ = 0} has infinite type everywhere: T^{1,0}X is spanned by ∂/∂z₁ and all brackets vanish."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.kohnType.check4",
+       "kind": "degenerate",
+       "statement": "For n = 1 the definition gives ∞ everywhere, since HX = 0: hence n ≥ 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Isolated hypersurface singularities, links and Milnor fibrations",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.IsIsolatedHypersurfaceSingularity",
+     "statement": "Let f : (ℂ^{n+1}, 0) → (ℂ, 0) be a holomorphic germ with f(0) = 0, df(0) = 0 and df ≠ 0 on a punctured neighbourhood of 0 (an isolated critical point). The germ at 0 of V = f⁻¹(0) is then an isolated hypersurface singularity: an n-dimensional analytic germ that is smooth away from 0 (KLMM26 §1.1; PP16 Definitions 2.1–2.2 and Proposition 2.10). The same definition applies at a point x of a complex manifold of dimension n + 1 through a chart; it does not depend on the chart.",
+     "hypotheses": [
+      "f : (ℂ^{n+1}, 0) → (ℂ, 0) a holomorphic germ with f(0) = 0"
+     ],
+     "locator": {
+      "source": "KLMM26",
+      "where": "§1.1"
+     },
+     "prerequisites": [
+      "roadmap:ComplexKahlerGeometry §3.4",
+      "roadmap:ComplexComparisonPartII §C-1.5"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsIsolatedHypersurfaceSingularity.api1",
+       "role": "API",
+       "statement": "For n ≥ 1, f is reduced (not divisible by the square of a non-unit, since such a factor would make the critical locus positive-dimensional) and V is singular at 0: a generator with nonzero differential would give df(0) ≠ 0."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsIsolatedHypersurfaceSingularity.api2",
+       "role": "API",
+       "statement": "V has pure dimension n (ComplexKahlerGeometry §3.4) and its regular locus is V ∖ {0} near 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsIsolatedHypersurfaceSingularity.check1",
+       "kind": "computation",
+       "statement": "f = z₀² + ⋯ + z_n² (the A₁ singularity) and the cusp f = x² + y³ have isolated critical points at 0: their gradients (2z₀, …, 2z_n) and (2x, 3y²) vanish only there."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsIsolatedHypersurfaceSingularity.check2",
+       "kind": "non-example",
+       "statement": "f = x²y does not: df = (2xy, x²) vanishes along the y-axis."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsIsolatedHypersurfaceSingularity.check3",
+       "kind": "compatibility",
+       "statement": "Multiplying f by a unit or composing with a biholomorphism of (ℂ^{n+1}, 0) preserves the property: the second by the chain rule; for the first, d(uf) = u df on f = 0, and a curve of critical points of uf through 0 (curve selection, ComplexComparisonPartII §C-1.5) would lie in uf = 0, where df would vanish along it."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.IsIsolatedHypersurfaceSingularity.check4",
+       "kind": "non-example",
+       "statement": "A regular point (df(0) ≠ 0) is not an isolated hypersurface singularity, and neither is z₀² for n ≥ 1, whose critical locus is the hyperplane z₀ = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.link",
+     "statement": "Let (V, 0) ⊆ (ℂᴺ, 0) be a complex analytic germ of pure dimension n ≥ 1 with at most an isolated singular point at 0. For small ε > 0 the link is L = V ∩ S_ε, a closed smooth (2n − 1)-manifold oriented as the boundary of V ∩ B̄_ε, carrying the contact structure of complex tangencies ξ = TL ∩ i·TL: L is a real hypersurface of the complex manifold V ∖ {0}, cut out by |z|² − ε², and ξ is its complex tangent space (§3.6), a contact structure because |z|² is strictly plurisubharmonic (PP16 §3.3, Definition 3.23, and §5, Proposition 5.11; KLMM26 §2.2.1). The following theorems are targets:",
+     "hypotheses": [
+      "(V, 0) ⊆ (ℂᴺ, 0) a complex analytic germ of pure dimension n ≥ 1 with at most an isolated singular point at 0",
+      "ε small"
+     ],
+     "locator": {
+      "source": "PP16",
+      "where": "§3.3, Definition 3.23; §6.1, Definition 6.1"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "roadmap:ComplexKahlerGeometry §3.4",
+      "roadmap:ComplexComparisonPartII §C-1.1",
+      "roadmap:ContactGeometry §1.2"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.link.api1",
+       "role": "API",
+       "statement": "Transversality. There is ε₀ > 0 such that every sphere S_ε with 0 < ε ≤ ε₀ meets V ∖ {0} transversally, and (B̄_ε, V ∩ B̄_ε) is homeomorphic to the cone over (S_ε, L) (Milnor; Sea19 Theorems 3.1–3.2)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.link.api2",
+       "role": "API",
+       "statement": "Independence of the link. The oriented diffeomorphism type of L does not depend on ε ≤ ε₀ nor on the embedding of the germ (PP16 §3.3, after Definition 3.23; Sea19 §3)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.link.api3",
+       "role": "API",
+       "statement": "Independence of the contact structure. The contactomorphism type of (L, ξ), up to isotopy, does not depend on ε nor on the embedding (Varchenko; PP16 §6.1, Definition 6.1; CNPP06 §1, Definition 1.1)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.link.check1",
+       "kind": "degenerate",
+       "statement": "At a smooth point (V = ℂⁿ) the link is the standard contact sphere S^{2n−1}."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.link.check2",
+       "kind": "computation",
+       "statement": "For x² + y³ = 0 the link is the (2,3) torus knot: with the parametrization (t³, −t²), L = {(r³ e^{3iθ}, −r² e^{2iθ})} for the r > 0 with r⁶ + r⁴ = ε²."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.link.check3",
+       "kind": "computation",
+       "statement": "For x² + y² + z² = 0 and ε = 1, writing z = a + ib with a, b ∈ ℝ³, the link is {|a| = |b| = 1/√2, a ⊥ b}, the unit tangent bundle of S², that is ℝP³."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.link.check4",
+       "kind": "computation",
+       "statement": "For the node xy = 0 the link is two disjoint circles (the Hopf link), and for the cusp one circle."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "TauCeti.SeveralComplexVariables.milnorFibre_diffeomorphismType",
+     "statement": "The Milnor fibre MF_x(f) = B_ε(x) ∩ f⁻¹(f(x) + δ), for a holomorphic germ f at a point x of a complex manifold of dimension n + 1 and 0 < |δ| ≪ ε ≪ 1 (balls in a chart), is the one of DonaldsonThomasTheoryDictionary §0.3, which states the independence of its homotopy type from the choices. This section adds the targets the papers use (FT24, through the Behrend function, (67); KLMM26 §1.1):",
+     "hypotheses": [
+      "f a holomorphic germ at a point x of a complex manifold of dimension n + 1",
+      "0 < |δ| ≪ ε ≪ 1"
+     ],
+     "locator": {
+      "source": "Sea19",
+      "where": "§4, after Theorem 4.2; §6, after Example 6.1"
+     },
+     "prerequisites": [
+      "roadmap:DonaldsonThomasTheoryDictionary §0.3",
+      "roadmap:AlgebraicTopology §7.1",
+      "tauceti:TauCeti.eulerChar"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibre_diffeomorphismType.api1",
+       "role": "API",
+       "statement": "Independence of the diffeomorphism type. For ε small enough there is δ₀(ε) > 0 such that for 0 < |δ| < δ₀ the diffeomorphism type of MF_x(f) does not depend on ε, δ or the chart (Milnor; Sea19 §4, after Theorem 4.2; PP16 §4.1)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibre_diffeomorphismType.api2",
+       "role": "API",
+       "statement": "Finite CW type. MF_x(f) has the homotopy type of a finite CW complex (Milnor; Sea19 §6, after Example 6.1), so its Euler characteristic χ(MF_x(f)) is defined, as Tau Ceti's TauCeti.eulerChar (AlgebraicTopology §7.1)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibre_diffeomorphismType.check1",
+       "kind": "degenerate",
+       "statement": "At a regular point (df(x) ≠ 0) the Milnor fibre is a ball: in a chart where f = z₀ + f(x) it is B_ε ∩ {z₀ = δ}, an open 2n-ball, with χ = 1."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibre_diffeomorphismType.check2",
+       "kind": "computation",
+       "statement": "For f(z) = zᵏ on ℂ it is the k points δ^{1/k}, with χ = k, as in DonaldsonThomasTheoryDictionary §0.3."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibre_diffeomorphismType.check3",
+       "kind": "computation",
+       "statement": "For f = z₀² + ⋯ + z_n² it is diffeomorphic to the open unit disc bundle of TSⁿ (Sea19 §6, Example 6.1 and the paragraph after it), with χ = χ(Sⁿ) = 1 + (−1)ⁿ; for n = 1 this is xy up to a linear change of coordinates, with fibre ℂ^× and χ = 0."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "TauCeti.SeveralComplexVariables.milnorFibration",
+     "statement": "Let f : (U, 0) → (ℂ, 0) be holomorphic on an open U ⊆ ℂ^{n+1}, with L_V = f⁻¹(0) ∩ S_ε. The following are targets: Local triviality is in the sense of Mathlib's Bundle.Trivialization with smooth trivializations.",
+     "hypotheses": [
+      "f : (U, 0) → (ℂ, 0) holomorphic on an open U ⊆ ℂ^{n+1}",
+      "filed form: an isolated critical point at 0",
+      "0 < δ ≪ ε small"
+     ],
+     "locator": {
+      "source": "Sea19",
+      "where": "Theorems 4.1–4.2"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:4.2",
+      "target:4.3",
+      "mathlib:Bundle.Trivialization"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibration.api1",
+       "role": "API",
+       "statement": "Milnor's form (any f). For small ε, f/|f| : S_ε ∖ L_V → S¹ is a smooth locally trivial fibration (Sea19 Theorem 4.1)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibration.api2",
+       "role": "API",
+       "statement": "Tube form (any f). For 0 < δ ≪ ε small, f restricted to B_ε ∩ f⁻¹(∂D_δ) is a smooth locally trivial fibration over the circle ∂D_δ, isomorphic to Milnor's form after restriction to the open ball (Sea19 Theorem 4.2 and the paragraph after it)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibration.api3",
+       "role": "API",
+       "statement": "The isolated case (an isolated critical point, §4.1). For 0 < δ ≪ ε small, the restriction of f to B̄_ε ∩ f⁻¹(D_δ ∖ {0}) is a smooth locally trivial fibration over the punctured disc, canonically trivial near ∂B_ε, whose fibre F = f⁻¹(t) ∩ B̄_ε is the closed Milnor fibre, a compact 2n-manifold with boundary diffeomorphic to the link of §4.2; the monodromy around the circle is the geometric monodromy, a diffeomorphism of F fixing a neighbourhood of ∂F, well defined up to isotopy rel boundary (KLMM26 §1.1, (1); PP16 §4.1). Its existence and its independence of ε and δ are targets."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibration.check1",
+       "kind": "computation",
+       "statement": "For f(z) = zᵏ on ℂ (n = 0) it is the k-fold covering of the punctured disc by the punctured disc of radius δ^{1/k}, with monodromy a cyclic permutation of the k points of a fibre; Milnor's form z ↦ zᵏ/|zᵏ| on the circle S_ε is the same k-fold covering."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibration.check2",
+       "kind": "computation",
+       "statement": "For f = x² + y² on ℂ² the fibre is an annulus: in the coordinates u = x + iy, v = x − iy, it is {uv = t} ∩ B̄_ε, and u identifies it with a closed annulus in ℂ^×."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.milnorFibration.check3",
+       "kind": "compatibility",
+       "statement": "The interior of the closed Milnor fibre is the Milnor fibre MF_0(f) of §4.3."
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.SameEmbeddedTopologicalType",
+     "statement": "Two germs of analytic subsets (V, 0) and (W, 0) of (ℂⁿ, 0) have the same embedded topological type if there is a homeomorphism Φ between open neighbourhoods of 0 in ℂⁿ with Φ(0) = 0 mapping V onto W as germs at 0. Holomorphic germs f, g are of the same topological type when their zero sets are (FdBP24 §1.3, Question 1.2 and the definition before it). This is weaker than topological right-equivalence f = g ∘ Φ of defining functions, which maps V(f) onto V(g) by Φ.",
+     "hypotheses": [
+      "(V, 0), (W, 0) germs of analytic subsets of (ℂⁿ, 0)"
+     ],
+     "locator": {
+      "source": "FdBP24",
+      "where": "§1.3, Question 1.2 and the definition before it"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "roadmap:ComplexKahlerGeometry §1.2",
+      "roadmap:ComplexKahlerGeometry §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.SameEmbeddedTopologicalType.check1",
+       "kind": "computation",
+       "statement": "It is an equivalence relation, and biholomorphically equivalent germs have the same type."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.SameEmbeddedTopologicalType.check2",
+       "kind": "computation",
+       "statement": "Any two smooth hypersurface germs have the same type, both being straightened to a hyperplane by the holomorphic implicit function theorem."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.SameEmbeddedTopologicalType.check3",
+       "kind": "non-example",
+       "statement": "The cusp x² + y³ = 0 and the node xy = 0 have different types: the number of connected components of V ∩ B_ε ∖ {0} for small ε, equal by the conic structure (§4.2) to the number of components of the link, is preserved by homeomorphisms of germs, and it is 2 for the node and 1 for the cusp."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.SameEmbeddedTopologicalType.check4",
+       "kind": "non-example",
+       "statement": "The germs x and x² on ℂ have the same zero set, hence the same embedded topological type, but are not topologically right-equivalent: x = Φ(x)² would make the injective x ↦ x two-to-one near 0."
+      }
+     ]
+    },
+    {
+     "id": "4.6",
+     "kind": "definition",
+     "name": "TauCeti.SeveralComplexVariables.geometricGenus",
+     "statement": "A normal surface singularity is a germ (V, x) of a normal complex space of dimension 2; its local ring is an integrally closed domain and its singular point is isolated (PP16 Definition 2.19 and Theorem 2.20). A resolution of a representative V is a proper holomorphic map π : Ṽ → V from a complex manifold, biholomorphic over V ∖ Sing V and bijective on irreducible components (PP16 Definition 2.32). For a resolution of a sufficiently small representative (for instance V ∩ B_ε in a Milnor ball, a Stein space), the geometric genus is p_g = dim_ℂ (R¹π_* 𝒪_Ṽ)_x = dim_ℂ H¹(Ṽ, 𝒪_Ṽ), and the singularity is rational when p_g = 0 (PP16 Definitions 3.31–3.32; KLMM26 §2.2.1). The following theorems are targets:",
+     "hypotheses": [
+      "(V, x) a normal surface singularity",
+      "π : Ṽ → V a resolution of a sufficiently small representative"
+     ],
+     "locator": {
+      "source": "PP16",
+      "where": "Definitions 2.32, 3.31–3.32"
+     },
+     "prerequisites": [
+      "roadmap:ComplexKahlerGeometry §3.4",
+      "roadmap:ComplexComparisonPartII §C-1.1",
+      "roadmap:ComplexComparisonPartII §C0.1",
+      "roadmap:ComplexComparisonPartII §C0.5",
+      "roadmap:JetSchemesAndArcSpaces §7.4",
+      "gap:proper-direct-image-coherence",
+      "gap:analytic-germ-resolution"
+     ],
+     "api": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.geometricGenus.api1",
+       "role": "API",
+       "statement": "Existence of resolutions of a representative of every normal surface singularity (Hironaka's theorem for germs; PP16 Theorem 2.40 and the paragraph after it)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.geometricGenus.api2",
+       "role": "API",
+       "statement": "Finiteness. (R¹π_*𝒪_Ṽ)_x is finite-dimensional: R¹π_*𝒪_Ṽ is coherent, by Grauert's direct image theorem, and supported at x, since π is biholomorphic elsewhere."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.geometricGenus.api3",
+       "role": "API",
+       "statement": "Independence. p_g does not depend on the representative nor on the resolution, and equals dim H¹(Ṽ, 𝒪_Ṽ) for a conic representative (PP16 §3.4, after Definition 3.31, citing Wagreich): two resolutions are dominated by a third, and a proper modification between complex surfaces is a composite of blow-ups of points (PP16 Proposition 3.12), each of which has vanishing first higher direct image of 𝒪."
+      }
+     ],
+     "tests": [
+      {
+       "name": "TauCeti.SeveralComplexVariables.geometricGenus.check1",
+       "kind": "degenerate",
+       "statement": "A smooth point has p_g = 0 (take π = id)."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.geometricGenus.check2",
+       "kind": "computation",
+       "statement": "The A₁ singularity x² + y² + z² = 0 has p_g = 0: one blow-up resolves it, with exceptional curve E ≅ ℙ¹ of self-intersection −2, and H¹(Ṽ, 𝒪) = 0."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.geometricGenus.check3",
+       "kind": "computation",
+       "statement": "The cone x³ + y³ + z³ = 0 has p_g = 1: blowing up the vertex gives an exceptional elliptic curve E with normal bundle of degree −3, and H¹(Ṽ, 𝒪) ≅ H¹(E, 𝒪_E) ≅ ℂ, the higher thickenings contributing nothing because H¹(E, 𝒪_E(k)) = 0 for k ≥ 1."
+      },
+      {
+       "name": "TauCeti.SeveralComplexVariables.geometricGenus.check4",
+       "kind": "compatibility",
+       "statement": "For an algebraic normal surface singularity, rationality in the sense of JetSchemesAndArcSpaces §7.4 (R^i g_* 𝒪 = 0 for i > 0) is p_g = 0: the R^i vanish for i ≥ 2 because the fibres have dimension at most one, and R¹ analytifies to the sheaf above (ComplexComparisonPartII §C0.5)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ComplexManifolds",
+   "sections": [
+    "§1.1",
+    "§7.1",
+    "§7.3",
+    "§7.5"
+   ],
+   "what": "the underlying real manifold; holomorphic vector and line bundles; the holomorphic cotangent and canonical bundles"
+  },
+  {
+   "roadmap": "ComplexKahlerGeometry",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§3.4",
+    "§4.1"
+   ],
+   "what": "sheaves of holomorphic sections; holomorphic submanifolds and the implicit function theorem; eigenbundles of the complexified tangent bundle; analytic germs and singular loci"
+  },
+  {
+   "roadmap": "ComplexComparisonPartII",
+   "sections": [
+    "§C-1.1",
+    "§C-1.3",
+    "§C-1.5",
+    "§C0.1",
+    "§C0.5",
+    "Layer C-1 (added section)",
+    "Layer C0 (added section)"
+   ],
+   "what": "complex spaces, analytification, curve selection, coherent modules, the exchange map; and holomorphic vector fields and submersions of complex spaces and the coherence of proper direct images, which this roadmap adds"
+  },
+  {
+   "roadmap": "ResolutionOfSingularitiesCharacteristicZero",
+   "sections": [
+    "Layer 7 (added section)"
+   ],
+   "what": "the resolution of complex analytic germs, which this roadmap adds"
+  },
+  {
+   "roadmap": "WrappedFukayaCategoriesDictionary",
+   "sections": [
+    "§10.3"
+   ],
+   "what": "complex contact manifolds and complex symplectizations"
+  },
+  {
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "sections": [
+    "§0.3"
+   ],
+   "what": "the Milnor fibre of a holomorphic function"
+  },
+  {
+   "roadmap": "SpringerResolutionAndCharacteristicCycles",
+   "sections": [
+    "§8.1",
+    "§9.4"
+   ],
+   "what": "algebraic differential operators and holonomic D-modules, for comparisons"
+  },
+  {
+   "roadmap": "MixedHodgeModulesAndIrregularHodgeTheory",
+   "sections": [
+    "§4.2"
+   ],
+   "what": "the Kashiwara–Malgrange filtration, for a comparison"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§5.4"
+   ],
+   "what": "projective bundles, for a Check"
+  },
+  {
+   "roadmap": "RealAnalyticGeometry",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "Oka–Weil approximation"
+  },
+  {
+   "roadmap": "BallQuotientsAndComplexHyperbolicLattices",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "H. Cartan's uniqueness theorem and the biholomorphisms of the ball"
+  },
+  {
+   "roadmap": "ContactGeometry",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "contact structures"
+  },
+  {
+   "roadmap": "AlgebraicTopology",
+   "sections": [
+    "§7.1"
+   ],
+   "what": "Euler characteristics of spaces of finite CW type"
+  },
+  {
+   "roadmap": "JetSchemesAndArcSpaces",
+   "sections": [
+    "§7.4"
+   ],
+   "what": "rational singularities, for a Check"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "EntireCurvesAndGeneralType",
+   "what": "the comparison of its chain pseudo-distance with the Kobayashi pseudodistance (§3.1)"
+  },
+  {
+   "roadmap": "a roadmap on deformation quantization and perverse sheaves (GS26)",
+   "what": "Layer 1"
+  },
+  {
+   "roadmap": "a roadmap on Oka theory and non-autonomous basins (Kus24, BV24)",
+   "what": "Layer 2"
+  },
+  {
+   "roadmap": "roadmaps on proper maps of bounded symmetric domains and on Bergman metrics (Kim25, SX25)",
+   "what": "Layer 3"
+  },
+  {
+   "roadmap": "roadmaps on surface singularities and the Zariski multiplicity question (KLMM26, FdBP24)",
+   "what": "Layer 4"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "holomorphic-vector-fields-submersions",
+   "title": "Holomorphic vector fields and holomorphic submersions of complex spaces",
+   "neededBy": [
+    "2.1",
+    "2.2",
+    "2.6"
+   ],
+   "detail": "Holomorphic vector fields on complex manifolds (holomorphic sections of the tangent bundle) and on reduced complex spaces (C-linear derivations of the structure sheaf), the Lie algebra they form with its compact-open topology, holomorphic submersions of reduced complex spaces in local-product form, and vertical fields (Kus24 §1 and Definitions 2.1, 3.1; FK22 §1). ComplexComparisonPartII has complex spaces (§C-1.1) and uses holomorphic submersions of manifolds in §C5.2 but defines neither notion; Tau Ceti has holomorphic vector fields only on the Riemann sphere and complete vector fields only for real flows. API: the identification of sections with derivations on manifolds, continuity of the bracket, the closed subalgebra of vertical fields, agreement with Mathlib Manifold.IsSubmersion for manifolds. Checks: sl2 on C, the projection C^2 -> C, z -> z^2 at 0, the Euler field on the cusp.",
+   "needs": "Holomorphic vector fields on complex manifolds and reduced complex spaces with their topological Lie algebra, holomorphic submersions of complex spaces and vertical fields.",
+   "supplier": "ComplexComparisonPartII",
+   "section": "Layer C-1: Analytic local foundations (a new section at its end)"
+  },
+  {
+   "slug": "proper-direct-image-coherence",
+   "title": "Coherence of higher direct images under proper holomorphic maps (Grauert)",
+   "neededBy": [
+    "4.6"
+   ],
+   "detail": "For a proper holomorphic map f : X → Y of complex spaces and a coherent O_X-module F, every higher direct image R^p f_* F is a coherent O_Y-module (Grauert 1960; SY25 Theorem 0.1, which cites GR84 Chapter 10). ComplexComparisonPartII Layer C0 has coherent analytic modules (§C0.1) and the exchange map for higher direct images of schemes (§C0.5), but not the analytic coherence theorem. §4.6 uses it to show that the stalk of R¹π_*O at the singular point is finite-dimensional.",
+   "needs": "The coherence of R^p f_* F for every proper holomorphic map f of complex spaces and every coherent module F.",
+   "supplier": "ComplexComparisonPartII",
+   "section": "Layer C0: Coherent analytic modules and coherent analytification (a new section at its end)"
+  },
+  {
+   "slug": "analytic-germ-resolution",
+   "title": "Resolution of complex analytic germs",
+   "neededBy": [
+    "4.6"
+   ],
+   "detail": "Every reduced complex analytic germ (V, x) has a representative with a resolution: a proper holomorphic map from a complex manifold, biholomorphic over the regular locus and bijective on irreducible components, obtained by blow-ups in smooth centres (Hironaka; PP16 Theorem 2.40 and the paragraph after it). ResolutionOfSingularitiesCharacteristicZero Layer 7 resolves quasi-excellent schemes and gives field and affinoid specializations (§7.8), but not complex analytic germs; the route applies §7.5 to the excellent local ring of the germ and realizes the blow-ups on a representative. §4.6 needs it so that the geometric genus is defined for every normal surface singularity.",
+   "needs": "The existence of a resolution of a representative of every reduced complex analytic germ.",
+   "supplier": "ResolutionOfSingularitiesCharacteristicZero",
+   "section": "Layer 7: quasi-excellent schemes and regular functoriality (a new section at its end, next to §7.8)"
+  }
+ ]
+}
