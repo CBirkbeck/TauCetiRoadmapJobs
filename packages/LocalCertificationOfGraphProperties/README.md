@@ -162,7 +162,7 @@ API:
 - A scheme for P on F is a scheme for P ∩ F′ on every class F′ ⊆ F closed under isomorphism.
 - For a verifier of radius r, a star verifier or a local test, accepted labellings are carried along isomorphisms of instances; so for every verifier of these kinds the instances with an accepted labelling form a class closed under isomorphism.
 
-Lean: `IdVerifier`, a verifier on the instances with identifiers on every vertex type, the decision "accept" being a proposition; `IdProperty`, a property of such instances; and `IdVerifier.HasRadius`, verifiers of radius r.
+Lean: `IdVerifier`, a verifier on the instances with identifiers on every vertex type of the lowest universe, the decision "accept" being a proposition; `IdProperty`, a property of such instances; and `IdVerifier.HasRadius`, verifiers of radius r.
 
 Locator: [GS] Sect. 2.1 and Definition 2.2, pp. 5–6; [GS] Sect. 3.1, p. 8; [F] Definitions 2–6, pp. 6–7.
 
@@ -194,13 +194,13 @@ Locator: [GS] Sect. 2.1 and Definition 2.2, pp. 5–6; [GS] Sect. 3.1, p. 8 (the
 
 ### 1.7 Anonymous tests are fooled by coverings
 
-Prove: let F be a class of port maps with k ports and inputs, and (Λ, A) a scheme for P on F given by a local test. If G ∈ P, H ∈ F and H covers G (1.4), then H ∈ P. Hence no local test certifies, on the connected port maps with k ≥ 2 ports and inputs in {0, 1}, that exactly one vertex has input 1.
+Prove: let F be a class of port maps with k ports and inputs, and (Λ, A) a scheme for P on F given by a local test. If G ∈ P, H ∈ F and H covers G (1.4), then H ∈ P. Hence no local test certifies, on the connected port maps with k ≥ 2 ports and inputs in {0, 1}, that exactly one vertex has input 1. The same holds on the nonempty connected port maps with k ≥ 2 ports and inputs in {0, 1}; this is what the route proves, and it implies the previous sentence by the API of 1.5. The previous sentence also holds for a trivial reason, as the connected port maps include the empty map: it is connected (Conventions), has no vertex of input 1, and its empty labelling is accepted.
 
-Route: if λ is accepted on G, then λ ∘ φ is accepted on H by 1.4, so soundness excludes H ∉ P. For the example, let m ≥ 3, mark one vertex of the port map of the m-cycle (1.2, with stubs at the ports i ≥ 2) and pull the inputs back to the 2m-cycle (the Checks of 1.4): the 2m-cycle is connected, covers the m-cycle, and has two vertices of input 1.
+Route: if λ is accepted on G, then λ ∘ φ is accepted on H by 1.4, so soundness excludes H ∉ P. For the example, let m ≥ 3, mark one vertex of the port map of the m-cycle (1.2, with stubs at the ports i ≥ 2) and pull the inputs back to the 2m-cycle (the Checks of 1.4): the marked m-cycle has the property, and the 2m-cycle is nonempty and connected, covers the m-cycle, and has two vertices of input 1.
 
 Locator: [GS] Sect. 7.1, p. 26 (a port-numbering verifier is fooled by a lift).
 
-*Needs:* 1.4, 1.5.
+*Needs:* 1.2, 1.4, 1.5.
 
 **Checks.**
 
@@ -234,7 +234,7 @@ Locator: [GS] Sect. 3, p. 7 and Table 2, p. 5 (problems checkable in this sense 
 
 ### Dependencies
 
-1.1 uses Mathlib only. 1.2 uses 1.1 and Tau Ceti's adjacency counts; 1.3 uses 1.1–1.2. 1.4 uses 1.2–1.3 and ExpanderGraphs §5.1. 1.5 uses 1.1–1.3; 1.6 uses 1.2, 1.3 and 1.5; 1.7 uses 1.4–1.5; 1.8 uses 1.5.
+1.1 uses Mathlib only. 1.2 uses 1.1 and Tau Ceti's adjacency counts; 1.3 uses 1.1–1.2. 1.4 uses 1.2–1.3 and ExpanderGraphs §5.1. 1.5 uses 1.1–1.3; 1.6 uses 1.2, 1.3 and 1.5; 1.7 uses 1.2 and 1.4–1.5; 1.8 uses 1.5.
 
 ## Layer 2: Spanning trees, rooted forests and aggregates
 
@@ -727,9 +727,19 @@ Not treated here: the lower bounds for non-3-colourability ([GS] Theorem 6.4) an
 
 - §5.1: coverings of graphs, `IsCovering`, with composition (1.4, 3.2).
 
+### From TauCetiRoadmap.ExpanderConstructions
+
+- §1.1: rotation maps `R : V × P → V × P` on finite V and P with their adjacency counts `adjCount`, symmetric for an involutive R. A port map with k ports (1.2 above) is an involutive rotation map with port set [k] on a vertex type that need not be finite; 1.2 above uses the Tau Ceti declarations listed under From Tau Ceti, and this section is on no *Needs:* line: it is cited for comparison.
+- §1.2: the spectral parameter of an involutive rotation map, named in Scope and ownership as owned there; not used by any route above.
+
 ### From TauCetiRoadmap.GraphSymmetryAndCayleyGraphs
 
 - §9.2: the proportion of isomorphism classes of graphs on n vertices containing a graph with a nontrivial automorphism tends to 0 (`tendsto_card_nontrivialAut_div_card_isoClasses`) (3.6).
+
+### From TauCetiRoadmap.SpanningTreesAndShortestPaths
+
+- §3.4: the Bellman equations `IsBellman w s y` and `IsBellman.isDist`: on an arrow family on a finite vertex set, with weights in a linearly ordered cancellative commutative monoid, in which every closed walk of positive length has positive weight, every solution is the distance function from s, so there is at most one; cited in the Comparison of 4.3 and used by no route above.
+- §3.6: `exists_shortestPathTree`, a set of arrows giving each vertex reachable from s exactly one walk from s, a shortest one, on a finite arrow family whose closed walks at reachable vertices have nonnegative weight; cited in the Comparison of 4.3 and used by no route above.
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartIII
 
