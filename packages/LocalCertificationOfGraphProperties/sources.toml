@@ -55,5 +55,5 @@ sha256 = "97fd19250e110773118bc7bf91fcdc08502019131b95514bd7b706a7d0f17b0f"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["1.2", "1.3", "2.3", "2.4", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8"]
+cited_for = ["1.2", "1.3", "2.3", "2.4", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8"]
 version_note = "Machine-written Lean 4 development in the publisher's own public repository openai/math (Apache-2.0), unrefereed; read as text, nothing built. Fetched file: Diagonal/Map.lean; SeparatorTree, SeparatorSpec, SeparatorBlock and SeparatorProgress of the same folder were read through the sources service at the same commit, and every declaration cited by name was found there. The same commit is the one PlanarPricesInPositiveCharacteristic and NoPatchRuleByDiagonalization record. It proves forms with four ports, names in [M] and values in N; it locates forms only and supplies no route this roadmap relies on. Cite modules by file and declaration; line numbers move with every commit."
