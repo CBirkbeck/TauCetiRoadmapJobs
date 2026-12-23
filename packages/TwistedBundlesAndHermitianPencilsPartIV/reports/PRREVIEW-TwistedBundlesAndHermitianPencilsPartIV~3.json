@@ -1,0 +1,43 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencilsPartIV~3",
+  "head": "c434c441481292beae318ae2a497d2ee998ecf16",
+  "pr": 8224,
+  "folder": "TwistedBundlesAndHermitianPencilsPartIV",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 131 changed lines since 0205b7e. Checked: R01 repaired (all 31 citations of RankTestsAndBlockApproximationPartII signed, each id resolved at that roadmap's open head); C01, C03-C07 repaired, C02 and the third instance of N01 deferred (D01, D02 stand); the restated 9.2 against the formal library's covered (JetCompression/Synthesis.lean at 25d68c0); the reworded Checks of 0.4 and 7.2; the Scope sentence against GabberTheorem/Power.lean and Convolution.lean; the description against the head; the change to HeightsRationalPointsAndObstructions 2.30 where 0.5 and 7.5 rely on it. Sampled targets in changed lines: 5.1, 5.2, 5.3, 6.1, 6.2, 9.4, 12.1. Automatic checks all pass (depcheck 0 problems, sections 0 findings); Suggested.lean elaborates with no output. Two small corrections (Part V is now an open roadmap; a second adder of SchemeAndStackFoundations 3.9) and one format note.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: once the earlier pull requests that add HeightsRationalPointsAndObstructions §2.30 and SchemeAndStackFoundations §2.26 have merged, this pull request's additions in those two folders take the nex",
+    "where": "the supplier additions, renumbered when the earlier adders of the same ids merge",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartIV~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N01: the third instance.",
+    "where": "this pull request's addition PurityForFlatCohomology §7.16, its *Needs:* line",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartIV~2"
+   }
+  ],
+  "text": "890b07268669da72",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c434c441481292beae318ae2a497d2ee998ecf16",
+   "head": "52ae25c0f035546a35d60b3c762b5802ba824e22",
+   "findings": 2,
+   "lines": 27,
+   "folders": [
+    "TwistedBundlesAndHermitianPencilsPartIV"
+   ],
+   "corrections": true
+  }
+ }
+}
