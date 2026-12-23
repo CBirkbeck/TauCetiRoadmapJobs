@@ -360,7 +360,7 @@ Route.
 
 Lean: `shift` and `scatter`.
 
-For D = d² with d a pseudometric, the family form of (a) also follows from the cube inequality of ContinuousRankLatticesAndFiltrationsPartII §5.1 (Enflo type 2 with constant 1). Apply it for each x to the cube s ↦ x + Σ_(i∈s) a_i, whose complementary vertices differ by Σ_i a_i at exponent 2 and whose edges are translations by the a_i, and average over x. With G = (ℤ/2)^k and the unit vectors, (a) is that inequality. The averaged form for every finite abelian group, which the added section states, is not a cube statement.
+For D = d² with d a pseudometric that satisfies the quadrilateral inequality of 1.2(iii) (so that D is a square function), the family form of (a) also follows from the cube inequality of ContinuousRankLatticesAndFiltrationsPartII §5.1 (Enflo type 2 with constant 1). Apply it for each x to the cube s ↦ x + Σ_(i∈s) a_i, whose complementary vertices differ by Σ_i a_i at exponent 2 and whose edges are translations by the a_i, and average over x. With G = (ℤ/2)^k and the unit vectors, (a) is that inequality. The averaged form for every finite abelian group, which the added section states, is not a cube statement.
 
 *Needs:* §1.2; CATZeroSpaces Layer 1 (its section on the averaged quadrilateral inequality, which this roadmap adds); Mathlib `Finset.expect`, `Finset.exists_le_of_expect_le`.
 
@@ -551,7 +551,7 @@ Locators: OAI26lib HeckeWeil/Flats/Euc/Iterate.lean (stage, small_mean).
 
 ### 6.3 Polishing and walks
 
-Let n ≥ 1.
+Let n ≥ 1 and A > 0.
 
 (c) If d is a member on W(n, b) with d(x, y)² ≤ (A²/n)·H(x, y) + 1 for all x, y, then some A-smooth member d′ has d ≤ d′ + 2.
 
@@ -647,7 +647,7 @@ Lean: `Frame`, with `Frame.Fits`, `Frame.IsPair`, `Frame.IsChain`, `Frame.cataly
 
 Route of (i).
 - Put ref = r_0 δ_a, X_i = s_i o, Y_i = s_i δ_a, V_i = d(X_i, ref)², i⁻ the cyclic predecessor of i, and t_i = d(X_(i⁻), Y_i).
-- The distances: d(X_(i⁻), X_i) ≤ 2, through the splice or the closing link and then the link of the pair; d(Y_i, X_i) ≤ c(o, δ_a) ≤ L, since s_i fits; and d(Y_i, ref) ≤ 2m, since d(r_0 a, s_i a) ≤ 2i + 1 along the chain.
+- The distances: d(X_(i⁻), X_i) ≤ 2, through the splice or the closing link and then the link of the pair; d(Y_i, X_i) ≤ c(o, δ_a) ≤ L, since s_i fits; and d(Y_i, ref) ≤ 2m, since d(r_0 x, s_i x) ≤ 2i + 1 for every site x along the chain.
 - The quadrilateral inequality 1.2(iii) for X_(i⁻), Y_i, X_i, ref gives t_i² + V_i ≤ 4 + L² + 4m² + V_(i⁻). With (t_i − L)² ≥ 0 this gives 2L(t_i − L) ≤ V_(i⁻) − V_i + 8m².
 - The V_i telescope around the cycle, so Σ_i t_i ≤ m·L + 4m³/L ≤ m·L + 1.
 - Finally probe(r_i, s_i, a) ≤ d(r_i o, X_(i⁻)) + t_i ≤ ς·[i > 0] + [i = 0] + t_i, which sums to at most m·ς + 1 + m·L + 1 ≤ m·L + 3.
@@ -660,7 +660,7 @@ Locators: OAI26lib HeckeWeil/Flats/Euc/Frame.lean (Frame, Frame.Fits, Frame.Join
 
 **Checks.**
 
-- *One pair.* For m = 1, L ≥ 4 and ς ≤ 1, a chain is one pair (r_0, s_0) with d(r_0 a, s_0 a) ≤ 1, and probe(r_0, s_0, a) ≤ d(r_0 o, s_0 o) + d(s_0 o, s_0 δ_a) ≤ 1 + L ≤ m·L + 3.
+- *One pair.* For m = 1, L ≥ 4 and ς ≤ 1, a chain is one pair (r_0, s_0) with d(r_0 x, s_0 x) ≤ 1 for every site x, and probe(r_0, s_0, a) ≤ d(r_0 o, s_0 o) + d(s_0 o, s_0 δ_a) ≤ 1 + L ≤ m·L + 3.
 - *Fitting rows cost at most the credit.* If r fits, d(r π_i^+, r π_i^−) ≤ c(π_i^+, π_i^−) = 2M, so catalyst(r) ≤ 2k·M = credit.
 
 ### 7.3 Valid frames
