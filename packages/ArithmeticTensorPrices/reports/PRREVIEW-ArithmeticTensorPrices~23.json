@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~23",
+  "head": "20ddbb3869a932d7d8385750ace371b0dc27991a",
+  "pr": 8033,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 22 changed lines since b7ac6c7. Added 3.6 (calculus of P-closeness) recomputed clause by clause with its route and three Checks, against 3.1, OAI26lib HeckeWeil/Flats/Near.lean and Tensor/Tropical/Simulation.lean, and against its consumer ArithmeticTensorProductFormulaPartIV 2.1; sound. Placement and id checked (end of Layer 3, next free id, no old line changed). Sample: 3.1 (the rest lies outside the change). Dependency check: one inherited UPWARD edge to SpectralPointsOfPlacedTensors, not on main (R01). Section check: 0 findings. Elaboration: ten sorry warnings only. Fingerprints: none changed. Previous R01 not repaired; previous N01 not applicable at this head.",
+  "text": "f2f879ddea6abf36",
+  "supplier_gaps": "add"
+ }
+}
