@@ -1,0 +1,43 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartIX~3",
+  "head": "a520178683dfd15708d4a04b2cb00191396580e7",
+  "pr": 8339,
+  "folder": "PressureLawsAndTaggedPacketsPartIX",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review at an unchanged head. Earlier R01 and R02 are deferred (D01, D02: both stand); earlier C01 repaired. Sample: all 11 sections against 8 library files of openai/math at 25d68c0 and 11 manuscript locators; Layer 2 inequalities and every Check recomputed; 68 supplier citations tabled (51 resolve, 17 under D01); filed text compared, no departure. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry as the only warning; 0 of 6 theorems close under one-tactic probes.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Layers 1, 3 and 4 cite sections of Parts VII and VIII, which no reader of the repository can open",
+    "where": "PressureLawsAndTaggedPacketsPartVII and PartVIII opened as roadmap pull requests before this one",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartIX~2"
+   },
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "The citations of Parts V–VIII carry no section sign, so the repository's tools read none of them and the supplier edges are lost",
+    "where": "Parts V–VIII opened as roadmap pull requests; the § signs go in then",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartIX~2"
+   }
+  ],
+  "text": "aac24c1da34a7425",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a520178683dfd15708d4a04b2cb00191396580e7",
+   "head": "43f7e750bf1c773148a7a9b1055adfa332e4f4bd",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "PressureLawsAndTaggedPacketsPartIX"
+   ],
+   "corrections": true
+  }
+ }
+}
