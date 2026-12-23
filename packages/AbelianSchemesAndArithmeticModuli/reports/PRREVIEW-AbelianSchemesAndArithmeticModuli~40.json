@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AbelianSchemesAndArithmeticModuli~40",
+  "head": "ad791f389462385cc0c3d6c81e58205847069f42",
+  "pr": 7682,
+  "folder": "AbelianSchemesAndArithmeticModuli",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 15 changed lines since d4b247b: R01 and C01 of the previous review both repaired; the four supplier citations of A4.1 resolved on main (EtaleCohomologyFoundations F.4.1 read for lisse fixed-rank systems over (Z_l,(l)) and twists); dependency check and section check rerun, 0 problems; all automatic checks passed; Suggested.lean unchanged and elaborated with sorry the only warning; fingerprint record of 18 editorial units read against the merge base; pull request text agrees with the head; none of the seeded sample falls in the changed passages.",
+  "text": "2ff1e656a0012caa",
+  "supplier_gaps": "add"
+ }
+}
