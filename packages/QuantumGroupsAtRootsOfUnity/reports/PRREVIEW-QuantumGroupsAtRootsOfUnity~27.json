@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumGroupsAtRootsOfUnity~27",
+  "head": "222636bb7411e25419e63d6bbdbe9b7dc6098525",
+  "pr": 7803,
+  "folder": "QuantumGroupsAtRootsOfUnity",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 25 changed lines since 7c6feff. Checked the corrected route of 9.3 and its E8 exception by computation on the 120 positive roots (wall positions of the fundamental weights, the lower walls through (9-i)omega_8 + rho, Gram determinant and A7 minor, d_theta(q) = -1); Sawin Theorem 2, Lemma 11 and the proof of Theorem 2 read at their locators; previous review's small correction repaired; automatic checks all pass, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; one small correction: the fingerprint-change record names the previous head's fingerprint of 9.3.",
+  "text": "ea2cd48ef142949b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "222636bb7411e25419e63d6bbdbe9b7dc6098525",
+   "head": "222636bb7411e25419e63d6bbdbe9b7dc6098525",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in that record file, the `[[section]]` entry with `key = \"QuantumGroupsAtRootsOfUnity.9.3\"` must change `to_fp = \"2f818243187c\"` to `to_fp = \"96351aa657fa\"`.",
+    "where": "goals/fingerprint-changes/QuantumGroupsAtRootsOfUnity-ea4f1686.toml, its 9.3 entry",
+    "raised": "PRREVIEW-QuantumGroupsAtRootsOfUnity~27"
+   }
+  ]
+ }
+}
