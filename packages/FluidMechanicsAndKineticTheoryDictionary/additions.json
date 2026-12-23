@@ -1,0 +1,25 @@
+{
+  "additions": [
+    {
+      "slug": "reynolds-numbers",
+      "supplier": "IncompressibleFluids",
+      "layer": "Layer 4: Leray–Hopf weak solutions",
+      "id": "4.5",
+      "title": "Reynolds numbers"
+    },
+    {
+      "slug": "maxwellians-of-every-mass",
+      "supplier": "HardSphereDynamicsAndKineticLimits",
+      "layer": "Layer 9: Equilibria and grand canonical ensembles",
+      "id": "9.7",
+      "title": "Maxwellians of every mass"
+    },
+    {
+      "slug": "collision-increments",
+      "supplier": "HardSphereDynamicsAndKineticLimits",
+      "layer": "Layer 10: The Boltzmann–Grad limit",
+      "id": "10.6",
+      "title": "Collision increments and the collision measure"
+    }
+  ]
+}
