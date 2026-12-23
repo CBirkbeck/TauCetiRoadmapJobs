@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~186",
+  "head": "8aaf129967b7e3f8c0b01580ffc2e13e004bddca",
+  "pr": 8268,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 260 changed lines since 64174d6. Supplier addition of six sections (0.32, 2.26, 2.27, 3.9, 3.10, 4.26): every statement and Check recomputed, with an adversarial table; every cited Mathlib and Tau Ceti name opened at the pins; 4.26 compared with Lieblich 2007, Prop. 2.2.4.9; record kept (0 lines removed); no duplication on main, at the open heads or in the libraries; seeded sample 3.10 and 4.26 checked, the rest untouched. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only. Corrections: id collisions with other open pull requests, 4.26 Needs lacks the determinant, 2.26 separatedness remark, 3.10 wrong 3.2 pointer, 3.10 could be stated over a separably closed field.",
+  "text": "f194c1cfacf3ddba",
+  "supplier_gaps": "add"
+ }
+}
