@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-OperatorAlgebraDynamics~48",
+  "head": "d52969274c49ce05f4659278f10a2c068885f3bf",
+  "pr": 6798,
+  "folder": "OperatorAlgebraDynamics",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 161 changed lines since be860fc. Checked: repair of the previous review's two findings, four small corrections and format note (all repaired); the four new or changed D9 sections recomputed (Lieb-Robinson constants rederived, norm comparison refuted by an instance, filter transform and the sampled Check recomputed); 9 locators in Bravyi-Hastings-Michalakis arXiv v1 read; 5 CStarAlgebras citations resolved on main; dependency check 0 problems, section check 0 findings, all automatic checks passed, Suggested.lean elaborates with 18 sorry warnings only; fingerprint record (D9 strengthened) correct; description read against the head.",
+  "text": "62d10359bd0bd6eb",
+  "supplier_gaps": "add"
+ }
+}
