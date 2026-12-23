@@ -233,8 +233,8 @@ HasClass.unique, HasClass.killed, HasClass.one, HasClass.mul, HasClass.zpow, Has
 docstring fixes the sign as above, and Gerbes/Carries.lean.
 Status: definition and T2; proved in the collection's Lean development.
 
-*Needs:* RankGapsOnThickCrosses §§2.1 and 2.2; SchemeAndStackFoundations Layer 2 (its section on
-Godement cochains on the small étale site); TwistedBundlesAndHermitianPencils Conventions (iii).
+*Needs:* RankGapsOnThickCrosses §§2.1, 2.2 and 2.7; SchemeAndStackFoundations Layer 2 (its section
+on Godement cochains on the small étale site); TwistedBundlesAndHermitianPencils Conventions (iii).
 
 ### 0.2 Brauer images, triviality and Chern classes
 
@@ -327,7 +327,8 @@ TwistedBundlesAndHermitianPencils §3.1 states, taken as a hypothesis; the class
 Fld.Generic.functionBSD in Assembly/TateSurface.lean.
 Status: T1; proved in the collection's Lean development.
 
-*Needs:* §0.7; Tau Ceti `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`.
+*Needs:* §0.7; RankGapsOnThickCrosses §2.2; Tau Ceti
+`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`.
 
 ### 0.5 The 𝔾_m-gerbe of a cochain gerbe
 
@@ -459,17 +460,18 @@ Status: T1; the formal library proves the case 0.4.
 
 ### Dependencies
 
-0.1 uses RankGapsOnThickCrosses §§2.1 and 2.2, the section of SchemeAndStackFoundations Layer 2 on
-Godement cochains and TwistedBundlesAndHermitianPencils Conventions (iii). 0.2 uses §0.1,
+0.1 uses RankGapsOnThickCrosses §§2.1, 2.2 and 2.7, the section of SchemeAndStackFoundations Layer 2
+on Godement cochains and TwistedBundlesAndHermitianPencils Conventions (iii). 0.2 uses §0.1,
 RankGapsOnThickCrosses §§2.1, 2.2 and 2.7 and TwistedBundlesAndHermitianPencils §1.1. 0.3 uses §§0.1
 and 0.2, TwistedBundlesAndHermitianPencils §4.3, EtaleCohomologyFoundations §0.7 and
-RankGapsOnThickCrosses §2.2. 0.4 uses §0.7. 0.5 uses RankGapsOnThickCrosses §§2.1–2.3 and 2.7,
-AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and 4.20, HeightsRationalPointsAndObstructions §2.6a
-with the section this roadmap adds at the end of HeightsRationalPointsAndObstructions Layer 2, and
-SchemeAndStackFoundations §2.11. 0.6 uses §§0.1 and 0.3, RankGapsOnThickCrosses §2.7,
-AlgebraicModuliForArithmeticGeometry §4.20, and EtaleCohomologyFoundations §F.0.4 with the section
-this roadmap adds at the end of EtaleCohomologyFoundations Layer EC.3. 0.7 uses §§0.1
-and 0.2, RankGapsOnThickCrosses §§2.2 and 2.7 and TwistedBundlesAndHermitianPencils §3.1.
+RankGapsOnThickCrosses §2.2. 0.4 uses §0.7 and RankGapsOnThickCrosses §2.2. 0.5 uses
+RankGapsOnThickCrosses §§2.1–2.3 and 2.7, AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and 4.20,
+HeightsRationalPointsAndObstructions §2.6a with the section this roadmap adds at the end of
+HeightsRationalPointsAndObstructions Layer 2, and SchemeAndStackFoundations §2.11. 0.6 uses §§0.1
+and 0.3, RankGapsOnThickCrosses §2.7, AlgebraicModuliForArithmeticGeometry §4.20, and
+EtaleCohomologyFoundations §F.0.4 with the section this roadmap adds at the end of
+EtaleCohomologyFoundations Layer EC.3. 0.7 uses §§0.1 and 0.2, RankGapsOnThickCrosses §§2.2 and 2.7
+and TwistedBundlesAndHermitianPencils §3.1.
 
 ## Layer 1: modules and the endpoint statements
 
@@ -1752,9 +1754,10 @@ smooth, the L_j trivial along D_S — gives c ≥ 3 and A₀; 11.1(ii) for overh
 a request (h, l, N): q = setup(p, overhead(D, c)), P = p^a (11.1(i)); k is perfect, so the a-th power
 σ of Frobenius is an automorphism with σ(c) = c^P (Mathlib `iterateFrobeniusEquiv`); an extractor x
 for k and q exists by clause (v) of Extract(k) (which RankTestsAndBlockApproximationPartII §6.4 proves
-for every infinite field); 9.5 gives K of size ≤ ceiling ≤ (h + l + N)^A and infinitely many e with
-goodness and App(K, 9/(9N)) for every carrier; 10.4 makes every carrier hit through modules by
-(h, N, K, σ, e + a), and 10.5 makes it hit by (h, N, K, σ, e + a) when U.X is smooth.
+for every field with at least 2d elements, in particular for k, which is infinite); 9.5 gives K of
+size ≤ ceiling ≤ (h + l + N)^A and infinitely many e with goodness and App(K, 9/(9N)) for every
+carrier; 10.4 makes every carrier hit through modules by (h, N, K, σ, e + a), and 10.5 makes it hit
+by (h, N, K, σ, e + a) when U.X is smooth.
 
 **Checks.**
 
@@ -1773,7 +1776,8 @@ Locator: OAI26lib, JetCompression/Proof.lean (compressed).
 Status: T1 given the four named statements and the cited sections, proved in the collection's Lean
 development; the clause for U.X smooth T1 given 10.5.
 
-*Needs:* §§2.4, 3.1, 3.2, 7.3, 9.5, 10.4, 10.5 and 11.1; RankTestsAndBlockApproximationPartII 6.4;
+*Needs:* §§2.4, 3.1, 3.2, 7.3, 9.5, 10.4, 10.5 and 11.1; RankGapsOnThickCrossesPartII §15.2;
+TwistedBundlesAndHermitianPencilsPartIII §24.1; RankTestsAndBlockApproximationPartII 6.4;
 Mathlib `iterateFrobeniusEquiv`.
 
 ### Examples
@@ -1795,7 +1799,8 @@ and 1.3, RankGapsOnThickCrossesPartII §15.2 and RankGapsOnThickCrosses §2.3. 1
 and RankTestsAndBlockApproximationPartII 3.1. 12.1 uses §§0.3, 2.4, 3.1, 3.2, 7.3, 7.4, 10.4, 10.5
 and 12.2, RankGapsOnThickCrossesPartII §15.2, TwistedBundlesAndHermitianPencilsPartIII §§24.1
 and 24.2 and TwistedBundlesAndHermitianPencils §4.4. 12.2 uses §§2.4, 3.1, 3.2, 7.3, 9.5, 10.4,
-10.5 and 11.1 and RankTestsAndBlockApproximationPartII 6.4.
+10.5 and 11.1, RankGapsOnThickCrossesPartII §15.2, TwistedBundlesAndHermitianPencilsPartIII §24.1
+and RankTestsAndBlockApproximationPartII 6.4.
 ## Downstream consumers
 
 - TwistedBundlesAndHermitianPencils, Part V, a planned continuation of this series, is to prove the
@@ -1971,20 +1976,20 @@ TwistedBundlesAndHermitianPencils §4.4, uniform in the level.
 
 - §20.1: paths and their jets X_j, with a split flag over the base (Conventions (ii), Layers 1–3).
 - §20.2: dilated families, with an ample line bundle on the total space and H ⊗ H_x⁻¹ ≅ π^*Δ (3.2,
-  7.3, 8.1–8.4).
+  7.3, 7.4, 8.1–8.4).
 - §20.3: evaluations, with ι_j cut out by (π^*t_c)^j and ι_j^*π^*δ = 1 (8.1–8.3, 9.2).
-- §20.4: travels, with deg Δ ≤ κ·ε (7.3, 8.2, 8.4).
+- §20.4: travels, with deg Δ ≤ κ·ε (7.3, 7.4, 8.2, 8.4).
 - §24.1: deformation data, with ν bijective on local rings at the marks and R_S smooth of relative
-  dimension 2 (7.3, 9.3, 12.1, 12.2); §24.2: sufficiency, its lattice and transport clauses (7.4,
+  dimension 2 (7.3, 7.4, 9.3, 12.1, 12.2); §24.2: sufficiency, its lattice and transport clauses (7.4,
   12.1).
 
 ### From TauCetiRoadmap.RankGapsOnThickCrosses
 
 - Conventions (i)–(iii) and §§1.1–1.2: flags, panels, D_m, corners and marked points.
 - §§2.1–2.3: the cochain rings, twisted lines, curvature, Gerb(X), generic lines, twisted bundles,
-  charge, neutrality, V(A) and its compatibilities (Layers 0 and 3).
+  charge, neutrality, V(A) and its compatibilities (Layers 0, 1, 3 and 4).
 - §2.7: the μ_n-gerbe 𝒢_g, its class, the weight convention, and the criterion for curvatures by the
-  class in H²(X, 𝔾_m) (0.2, 0.5, 0.6, 0.7).
+  class in H²(X, 𝔾_m) (0.1, 0.2, 0.5, 0.6, 0.7).
 - §2.8: lifting of roots along universal homeomorphisms, (L2), and calm bundles (2.3, 7.1).
 
 ### From TauCetiRoadmap.RankGapsOnThickCrossesPartII
@@ -2012,12 +2017,12 @@ TwistedBundlesAndHermitianPencils §4.4, uniform in the level.
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 - §0.4: direct images of quasi-coherent modules (4.2); §0.29: scheme Frobenius (Conventions (iii),
-  2.3, 3.1, 9.3); §2.6: quasi-coherent cohomology, its long exact sequence and vanishing above the
+  2.3, 3.1, 7.1, 9.3); §2.6: quasi-coherent cohomology, its long exact sequence and vanishing above the
   dimension (4.2, 5.2, 5.3, 8.3); §2.11: Hilbert 90 (0.5); §3.3: degrees of vector bundles on curves
-  (Conventions (ii), 8.4).
+  (Conventions (ii), 3.2, 5.2, 8.4).
 - The sections of SchemeAndStackFoundations Layers 0 and 2 that RankGapsOnThickCrosses adds: Frobenius
-  on line bundles, thickenings and fibres (clauses (a), (b), (e); Conventions (iii), 2.3, 3.1, 7.1, 8.1,
-  10.3) and Godement cochains on the small étale site (0.1).
+  on line bundles, thickenings and fibres (clauses (a), (b), (e); Conventions (iii), 2.3, 3.1, 3.2, 7.1,
+  8.1, 10.3) and Godement cochains on the small étale site (0.1).
 - §2.26, at the end of SchemeAndStackFoundations Layer 2: layers of modules flat along a multiple
   divisor. (restriction) For a section s of a line bundle A on a scheme X with zero scheme i : Z → X
   and a quasi-coherent M on whose stalks s is a nonzerodivisor, 0 → M ⊗ A⁻¹ → M → i_*i^*M → 0 is

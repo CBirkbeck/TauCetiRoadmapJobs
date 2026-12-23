@@ -12,8 +12,8 @@ what each lacks. None of them is statable, so the file declares nothing.
 * *Carried classes and pair classes* (README §§0.1–0.3): for a root datum `ζ` of order `n` on a scheme
   `X`, every class of `H²(X, ℤ/n)` is carried by an element of `Gerb(X)`, every `g` with `g^n = 1`
   carries exactly one class, `g` is a curvature exactly when the Brauer image of its class vanishes,
-  and `g` is the curvature of an `n`-th root of the twisted line of a line bundle `L` exactly when its
-  class is the Kummer class of `L`; likewise for pairs `(X, Z)`. The statement needs `Gerb(X)`, the
+  and `g` is the curvature of an `n`-th root of the twisted line of a line bundle `L` exactly when
+  its class is the Kummer class of `L`; likewise for pairs `(X, Z)`. The statement needs `Gerb(X)`, the
   group of unit 2-cochains of the Godement complex of `𝔾_m` on the small étale site built over all
   geometric points (RankGapsOnThickCrosses §§2.1–2.2), with the injection of the Godement cochains of
   `ℤ/n` through a root datum (TwistedBundlesAndHermitianPencils, Conventions (iii)). The pinned Mathlib
