@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EdgeSeparatorsOfMinorSparseGraphs~3",
+  "head": "35a6ed363edb9b490aab8560b1559030bf29a3f1",
+  "pr": 7764,
+  "folder": "EdgeSeparatorsOfMinorSparseGraphs",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since 473b646: the changed closing sentence of the consumer list checked against the consumer bullets, the filed motivation and the open head of NoPatchRuleByDiagonalizationPartII; previous C01 and C02 repaired, N01 carried. Title and description read against the head and the diff against main: three small corrections (the sentence that nothing changes outside the folder is false with the PlanarMaps addition; chain sentence on Part IX; two additions numbered PlanarMaps 1.8). All automatic checks passed; dependency and section checks rerun with 0 problems; Suggested.lean elaborates with 11 sorry warnings only. Seeded source sample not redone: no sampled target changed.",
+  "text": "6c01df7a1d202639",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "35a6ed363edb9b490aab8560b1559030bf29a3f1",
+   "head": "35a6ed363edb9b490aab8560b1559030bf29a3f1",
+   "findings": 3,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "610a99116f1e9755",
+   "to": "6c01df7a1d202639"
+  }
+ }
+}
