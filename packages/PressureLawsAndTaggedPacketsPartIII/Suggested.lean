@@ -52,12 +52,14 @@ namespace TauCetiRoadmap.PressureLawsAndTaggedPacketsPartIII
 /-! ## Conventions: Frobenius elements, ramification and `A_inf` -/
 
 /-- README Conventions: `σ ∈ Gal(K/ℚ)` is a *Frobenius at* `v : K → ℂ_p` if
-`|v(σx) − v(x)^p| < 1` for every `x ∈ K` with `|v(x)| ≤ 1`. -/
+`|v(σx) − v(x)^p| < 1` for every `x ∈ K` with `|v(x)| ≤ 1`; stated for every field `K`, the
+statements applying it to number fields. -/
 def IsFrobeniusAt (p : ℕ) [Fact p.Prime] {K : Type*} [Field K] (v : K →+* ℂ_[p])
     (σ : K ≃ₐ[ℚ] K) : Prop :=
   ∀ x : K, ‖v x‖ ≤ 1 → ‖v (σ x) - v x ^ p‖ < 1
 
-/-- README Conventions: `Frob_v`, a chosen Frobenius at `v`, any automorphism when none exists. -/
+/-- README Conventions: `Frob_v`, a chosen Frobenius at `v`, any automorphism when none exists;
+stated for every field `K`, the statements applying it to number fields. -/
 def frobeniusAt (p : ℕ) [Fact p.Prime] {K : Type*} [Field K] (v : K →+* ℂ_[p]) :
     K ≃ₐ[ℚ] K :=
   Classical.epsilon (IsFrobeniusAt p v)
@@ -84,7 +86,8 @@ def IsAinf (p : ℕ) [Fact p.Prime] (x : ℤ → ℂ_[p]) : Prop :=
 /-- README 3.7: the shifts `j ≤ J`. -/
 abbrev Shift (J : ℤ) : Type := {j : ℤ // j ≤ J}
 
-/-- README 3.7: the nodes `(j, σ)`, a shift and an automorphism of `K`. -/
+/-- README 3.7: the nodes `(j, σ)`, a shift and an automorphism of `K`; stated for every
+field `K`. -/
 abbrev Node (K : Type) [Field K] (J : ℤ) : Type := Shift J × (K ≃ₐ[ℚ] K)
 
 /-- README 3.7: the data of a prism at `(v, J)`: a local domain `R`, an element `u`, the mesh
