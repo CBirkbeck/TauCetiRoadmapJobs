@@ -266,8 +266,11 @@ u is α-homogeneous about x if y ↦ u(x + y) is α-homogeneous on Ω − x (DeL
 Corollary 3.16 and Remark 3.17; DeLellisHirschMarcheseSpolaorStuvard2026 Section 3, property (iv) of the
 frequency function).
 
-- On a ball about 0, u is α-homogeneous exactly when u(y) = |y|^α · u(y/|y|) for y ≠ 0, the form of
-  DeLellisSpadaro2011 Corollary 3.16 (take t = |y|).
+- On a ball B_R about 0, u is α-homogeneous exactly when, for one (equivalently every) 0 < r < R,
+  u(y) = (|y|/r)^α · u(r y/|y|) for 0 < |y| < R, and moreover u(0) = Q[[0]] when α > 0 (take
+  t = |y|/r; compare DeLellisSpadaro2011 Corollary 3.16, (3.41), where the map is
+  Dir-minimizing and so continuous at 0). The condition at 0 is needed: Σ_i [[L_i y]] off 0, with
+  the value Q[[e]], e ≠ 0, at 0, satisfies the formula for y ≠ 0 and is not 1-homogeneous.
 - Homogeneity is preserved by linear maps of ℝⁿ applied sheetwise and by restriction to
   star-shaped subdomains; for α > 0 it is not preserved by translations T ↦ T ⊕ a of the target,
   a ≠ 0, by the third Check.
@@ -275,7 +278,8 @@ frequency function).
 **Checks.**
 
 - u(z) = Σ_{w² = z} [[w]] on the unit disc of ℂ is ½-homogeneous: the square roots of tz are √t
-  times those of z.
+  times those of z. In the form of the first bullet with r = 1/4, (4|z|)^{1/2} times the square
+  roots of z/(4|z|) are the square roots of z, and u(0) = 2[[0]].
 - Σ_i [[L_i x]] with linear maps L_i is 1-homogeneous, and every constant Q[[a]] is 0-homogeneous.
 - An α-homogeneous map with α > 0 and 0 ∈ Ω has u(0) = Q[[0]], since u(0) = t^α · u(0) for every
   t > 0; for a special map the same argument gives u(0) = (Q[[0]], ±1), which is one point.
@@ -294,10 +298,13 @@ L₁, …, L_Q : ℝ^m → ℝⁿ, matched with an ordering u(x) = Σ_j [[u_j(x)
 the differential is the unordered collection Σ_j [[L_j]] matched with the values, recorded as the
 first jet `Ju(x) = Σ_j [[(u_j(x), L_j)]] ∈ A_Q(ℝⁿ × ℝ^{n×m})`, and different linear parts are
 allowed at coinciding values. u is C¹ (C^{1,α}) if it is differentiable at every point and
-x ↦ Ju(x) is continuous (locally α-Hölder) for the metric G of A_Q(ℝⁿ × ℝ^{n×m}). This is the
-classical C¹ notion of MinterWickramasekera2024 Section 1.4 (Remark (2) after Definition 1.3). Further, u
-is *strongly differentiable* at x if moreover L_i = L_j whenever u_i(x) = u_j(x)
-(DeLellisSpadaro2011 Definition 1.9, where it is called differentiable, and Remark 1.10), and u is
+x ↦ Ju(x) is continuous (locally α-Hölder) for the metric G of A_Q(ℝⁿ × ℝ^{n×m}). A
+generalised-C¹ map into A_Q(ℝ) (1.10) whose one-sided derivatives match crosswise at the points of
+C_f, which MinterWickramasekera2024 calls C¹ in the classical sense (Remark (2) after
+Definition 1.3), is C¹ in the sense here: near a point of C_f the crosswise-glued sheets are C¹
+(first Check of 1.10). Further, u is *strongly differentiable* at x if moreover L_i = L_j whenever
+u_i(x) = u_j(x) (DeLellisSpadaro2011 Definition 1.9, where it is called differentiable, and
+Remark 1.10), and u is
 *approximately strongly differentiable* at x if its restriction to a measurable set of density one
 at x is strongly differentiable at x (DeLellisSpadaro2011 Definition 2.6); the approximate
 differential does not depend on the set. Prove:
@@ -488,11 +495,17 @@ trace of G(u, T) for every T (DeLellisSpadaro2011 Definition 0.7). Prove:
 
 - *Least bounds.* The least ψ_j exists and equals sup_i |∂_j G(u, T_i)| almost everywhere for any
   countable dense {T_i} ⊆ A_Q(ℝⁿ) (DeLellisSpadaro2011 Proposition 4.2 and (0.2)).
-- *Lipschitz test functions.* For bounded Ω, u ∈ W^{1,p}(Ω, A_Q) exactly when φ ∘ u ∈ W^{1,p}(Ω)
-  with |∂_j(φ ∘ u)| ≤ Lip(φ) ψ_j almost everywhere for every Lipschitz φ : A_Q(ℝⁿ) → ℝ, for some
-  ψ_j ∈ Lᵖ (DeLellisSpadaro2011 Proposition 4.1; route: a Lipschitz φ ≥ 0 is the infimum of the
-  translated distances φ(T_i) + Lip(φ) G(T_i, ·), and an infimum of countably many Sobolev
-  functions with a common derivative bound is Sobolev with that bound).
+- *Lipschitz test functions.* u ∈ W^{1,p}(Ω, A_Q) exactly when φ ∘ u ∈ W^{1,p}(Ω) with
+  |∂_j(φ ∘ u)| ≤ Lip(φ) ψ_j almost everywhere for every Lipschitz φ : A_Q(ℝⁿ) → ℝ, for some
+  ψ_j ∈ Lᵖ (DeLellisSpadaro2011 Proposition 4.1, for bounded Ω). Route, when Ω has finite measure
+  or p = ∞: |φ ∘ u| ≤ |φ(Q[[0]])| + Lip(φ)|u| lies in Lᵖ; a Lipschitz φ is the infimum of the
+  translated distances φ(T_i) + Lip(φ) G(T_i, ·) over a countable dense {T_i} ⊆ A_Q(ℝⁿ); and an
+  infimum of countably many functions of W^{1,p}(Ω) with a common derivative bound ψ_j, when it
+  lies in Lᵖ, is in W^{1,p}(Ω) with that bound (finite minima through the positive part,
+  min(f, g) = f − (f − g)⁺, Tau Ceti `TauCeti.W1p.posPart` for p < ∞, and for p = ∞ through a
+  finite exponent on bounded open subsets; then the decreasing limit, by weak compactness of the
+  derivatives, which stay bounded by ψ_j). For Ω of infinite measure and p < ∞ both classes are empty: the first by the second
+  Check, the second because φ ≡ 1 is Lipschitz and 1 ∉ Lᵖ(Ω).
 - *Lipschitz approximation and approximate differentiability.* For bounded Lipschitz Ω and
   λ > 0 there is a Lipschitz u_λ with Lip(u_λ) ≤ λ agreeing with u outside a set of measure at most
   C λ^{−p} ∫ (|Du|^p + |u|^p) (DeLellisSpadaro2011 Proposition 4.4, the intrinsic route); with
@@ -507,8 +520,9 @@ trace of G(u, T) for every T (DeLellisSpadaro2011 Definition 0.7). Prove:
 **Checks.**
 
 - For Q = 1 and bounded Ω this is the classical W^{1,p}(Ω; ℝⁿ) (the coordinates are 1-Lipschitz
-  functions of the value, and |u − T| is Sobolev for Sobolev u), and Dir is the Dirichlet integral
-  ∫ |Du|², twice Tau Ceti's `TauCeti.mapDirichletEnergyOn` for C¹ maps into ℝⁿ.
+  functions of the value, and |u − T| is Sobolev for Sobolev u, as the supremum of the ⟨θ, u − T⟩
+  over a countable dense set of unit vectors θ, by the infimum step above), and Dir is the
+  Dirichlet integral ∫ |Du|², twice Tau Ceti's `TauCeti.mapDirichletEnergyOn` for C¹ maps into ℝⁿ.
 - Non-example: for Ω of infinite measure and p < ∞ the class is empty: |u| and G(u, Q[[e]]) with
   |e| = 1 cannot both be in Lᵖ, since G(u, Q[[e]]) ≥ √Q/2 on the set {|u| ≤ √Q/2}, which then has
   infinite measure. The classical W^{1,p}(ℝ^m; ℝⁿ) contains 0; the comparison of the first Check
@@ -522,7 +536,7 @@ trace of G(u, T) for every T (DeLellisSpadaro2011 Definition 0.7). Prove:
   with |D√z|² = 1/(2|z|), so |Du|² = |z|⁻¹ and Dir(u) = ∫_{B₁} |z|⁻¹ dx = 2π.
 
 *Needs:* §§1.1, 1.3 and 1.6; PDE §§1.1, 1.2 and 1.6; Tau Ceti `TauCeti.W1p`,
-`TauCeti.HasWeakFDerivOn`, `TauCeti.mapDirichletEnergyOn`.
+`TauCeti.HasWeakFDerivOn`, `TauCeti.W1p.posPart`, `TauCeti.mapDirichletEnergyOn`.
 
 ### 2.2 Special Q-valued Sobolev maps
 
@@ -541,8 +555,12 @@ u⁺ ⊖ η ∘ u, u⁻ ⊖ η ∘ u ∈ W^{1,p}(Ω, A_Q), and then, for p = 2,
 w = u⁻ ⊖ η ∘ u and z = η ∘ u, and (3.1); DeLellisHirschMarcheseSpolaorStuvard2026 Section 3, the display
 after (3.1)). Route: ι is an isometry onto a subset of a product with the ℓ²-product metric (1.2);
 each factor of ι is a 1-Lipschitz function of the value, so 2.1's Lipschitz test functions give
-one direction, and G_s(u, T) is the Euclidean norm of the three factor distances, a Lipschitz
-function of Sobolev functions (SobolevMapsBetweenManifolds §2.1), for the other; the metric
+one direction. For the other, G_s(u, T) is the Euclidean norm |a| of the vector a = (a₁, a₂, a₃)
+of the three factor distances, which are Sobolev with derivative bounds ψ_{j,1}, ψ_{j,2}, ψ_{j,3};
+|a| is the supremum of ⟨θ, a⟩ over a countable dense set of unit vectors θ ∈ ℝ³, each Sobolev
+with derivative bound (ψ_{j,1}² + ψ_{j,2}² + ψ_{j,3}²)^{1/2}, and |a| ≤ a₁ + a₂ + a₃ lies in Lᵖ,
+so |a| is Sobolev with that bound by the infimum step of 2.1's Lipschitz test functions, applied
+to the −⟨θ, a⟩. The metric
 derivative of a map into an ℓ²-product is the ℓ²-sum of the factors' metric derivatives.
 
 **Checks.**
@@ -555,7 +573,7 @@ derivative of a map into an ℓ²-product is the ℓ²-sum of the factors' metri
 - Competitors may pass through the collapsed values Q[[y]] shared by the two signs: the map of the
   previous Check changes sign at 0, which a map into A_Q(ℝⁿ) × {1, −1} could not do continuously.
 
-*Needs:* §§1.2 and 2.1; SobolevMapsBetweenManifolds §2.1.
+*Needs:* §§1.2 and 2.1.
 
 ### 2.3 Dir-minimizing Q-valued maps
 
@@ -594,8 +612,11 @@ where |u| = G(u, Q[[0]]) (G_s for special maps), its square on the sphere being 
 trace of |u| on ∂B_r(x) (PDE §1.6), and I_x(r) is defined when H_x(r) > 0. The frequency of u at x
 is I_x(0) = lim_{r↓0} I_x(r) when the limit exists (DeLellisSpadaro2011 Definition 3.13;
 DeLellisHirschMarcheseStuvard2022 Definition 9.1; DeLellisHirschMarcheseSpolaorStuvard2026 Section 3).
-For Dir-minimizing u the limit exists because I_x is nondecreasing, by Almgren's monotonicity
-theorem (DeLellisSpadaro2011 Theorem 3.15); that theorem is not part of the definition. Smoothed
+For Dir-minimizing u, either u ≡ Q[[0]] on some ball about x, and I_x(r) is defined for no small
+r, or H_x(r) > 0 for every 0 < r < dist(x, ∂Ω) and I_x is nondecreasing, so that the limit exists,
+by Almgren's monotonicity theorem (DeLellisSpadaro2011 Theorem 3.15; for special Q-valued maps
+DeLellisHirschMarcheseStuvard2022 Theorem 9.2, whose first alternative is u⁺ ≡ u⁻ ≡ Q[[0]]); that
+theorem is not part of the definition. Smoothed
 variants replace the indicator of the ball by a cutoff and are named separately.
 
 **Checks.**
@@ -607,6 +628,10 @@ variants replace the indicator of the ball by a cutoff and are named separately.
 - Scaling: for u_{x,ρ}(y) = u(x + ρy), D_{u_{x,ρ},0}(r) = ρ^{2−m} D_{u,x}(ρr) and
   H_{u_{x,ρ},0}(r) = ρ^{1−m} H_{u,x}(ρr), so I_{u_{x,ρ},0}(r) = I_{u,x}(ρr).
 - For a nonzero constant map Q[[c]], H > 0 and D = 0, so the frequency is 0.
+- Non-example: the zero map Q[[0]] is Dir-minimizing, with energy 0, but H_x(r) = 0 for every r,
+  so I_x(r) is defined for no r and u has no frequency at any point: it is the first alternative
+  of the monotonicity theorem, and a statement that every Dir-minimizer has a frequency at every
+  point fails on it.
 
 *Needs:* §§2.1, 2.2 and 2.3; PDE §1.6; Mathlib `MeasureTheory.Measure.toSphere`.
 
@@ -617,8 +642,8 @@ harmonic polynomials (frequency their degree); the special map ([[x]] + [[−x]]
 
 ### Dependencies
 
-2.1 uses 1.1, 1.3, 1.6, PDE §§1.1, 1.2 and 1.6 and Tau Ceti's Sobolev carriers; 2.2 uses 1.2, 2.1
-and SobolevMapsBetweenManifolds §2.1; 2.3 uses 2.1–2.2 and PDE §§1.2 and 1.6; 2.4 uses 2.1–2.3 and
+2.1 uses 1.1, 1.3, 1.6, PDE §§1.1, 1.2 and 1.6 and Tau Ceti's Sobolev carriers; 2.2 uses 1.2 and
+2.1; 2.3 uses 2.1–2.2 and PDE §§1.2 and 1.6; 2.4 uses 2.1–2.3 and
 PDE §1.6.
 
 ## Layer 3: cycle spaces, the 𝐅-metric and sweepouts
@@ -692,21 +717,23 @@ GeometricMeasureTheory §7.3; Tau Ceti `MeasureTheory.boundedLipschitzDist`.
 
 Let (M, g) be closed and connected of dimension n + 1. The mod-two fundamental class
 [[M]] ∈ 𝐈_{n+1}(M; ℤ/2) is the class of an integer-rectifiable current with carrier M and
-multiplicity one; by GeometricCurrents §G4e it does not depend on the measurable orientation
-chosen, its boundary is 0, and its mass modulo 2 is vol(M) > 0. Prove that the boundary map
+multiplicity one; by GeometricCurrents §G4f it does not depend on the measurable orientation
+chosen and its mass modulo 2 is vol(M) > 0, and its boundary is 0 modulo 2, orientable or not, by
+the converse clause of the constancy section planned for GeometricCurrents Layer G4 (below).
+Prove that the boundary map
 
 `∂ : 𝐈_{n+1}(M; ℤ/2) → B_n(M; ℤ/2)`,
 
 both spaces with the flat topology (GeometricCurrents §G4h), is a two-sheeted covering map
 (Mathlib `IsCoveringMap`) whose fibre over ∂U is {U, U + [[M]]} and whose deck transformation is
-U ↦ U + [[M]] (Zhou2020 Section 5, the double-cover remark, citing Marques–Neves). Route: ∂ is continuous
-and onto by GeometricCurrents §G4h; two fillings of one boundary differ by a mod-two (n + 1)-cycle,
-which is 0 or [[M]] by constancy modulo 2; a boundary T − T₀ of small flat norm has a filling Q of
-mass at most C F(T − T₀) by small fillings modulo 2 (both supplied to GeometricCurrents Layer G4,
-below); two such small fillings differ by 0 or [[M]], and mass excludes [[M]] once
-3C F(T − T₀) < vol(M), so T ↦ U₀ + Q(T) is a continuous local section near T₀ = ∂U₀ and the preimage
-of a small flat ball is the disjoint union of its image and its translate by [[M]]
-(MarquesNeves2017 Lemma 3.2 for the same uniqueness argument).
+U ↦ U + [[M]] (Zhou2020 Section 5; its Introduction and Section 1 credit the double cover to
+Marques–Neves). Route: ∂ is continuous and onto by GeometricCurrents §G4h; two fillings of one
+boundary differ by a mod-two (n + 1)-cycle, which is 0 or [[M]] by constancy modulo 2; a boundary
+T − T₀ of small flat norm has a filling Q of mass at most C F(T − T₀) by small fillings modulo 2
+(both supplied to GeometricCurrents Layer G4, below); two such small fillings differ by 0 or
+[[M]], and mass excludes [[M]] once 3C F(T − T₀) < vol(M), so T ↦ U₀ + Q(T) is a continuous local
+section near T₀ = ∂U₀ and the preimage of a small flat ball is the disjoint union of its image
+and its translate by [[M]] (MarquesNeves2017 Lemma 3.2 for the same uniqueness argument).
 
 Define λ̄ ∈ H¹(B_n(M; ℤ/2); ℤ/2) as the first Stiefel–Whitney class w₁ of the real line bundle
 associated with this double cover (CharacteristicClasses §1.5); B_n(M; ℤ/2) is metrizable, hence
@@ -734,18 +761,18 @@ small fillings modulo p, supplied below); CharacteristicClasses §1.5; Mathlib `
 ### 3.4 Cohomological sweepouts
 
 In general, for a topological space Z with a specified class λ ∈ H¹(Z; ℤ/2) (singular cohomology
-with the cup product of AlgebraicTopology §6.2, Tau Ceti `TopCat.singularCup`), a map Φ : X → Z is
-a k-sweepout, k ≥ 1, when Φ*(λᵏ) ≠ 0 in Hᵏ(X; ℤ/2). In hypersurface min-max, let (M, g) be closed
-and connected of dimension n + 1, n ≥ 1, Z = B_n(M; ℤ/2) with the flat topology, and λ = λ̄, the
-class of the boundary double cover (3.3): by connectedness each cycle in Z has exactly two
-fillings, U and U + [[M]], and a loop is detected by λ̄ exactly when it does not lift to a loop. A
-flat-continuous map Φ : X → Z from a finite cubical complex X, a cubical subcomplex of some
-I(m, j) (PolyhedralAndCubicalComplexesDictionary §4.2), or from a finite simplicial complex, is a
-k-sweepout when Φ*(λ̄ᵏ) ≠ 0 in Hᵏ(X; ℤ/2). The admissible class 𝒫_k consists of the k-sweepouts
+with the cup product of AlgebraicTopology §6.2, Tau Ceti `TopCat.singularCup`), a continuous map
+Φ : X → Z is a k-sweepout, k ≥ 1, when Φ*(λᵏ) ≠ 0 in Hᵏ(X; ℤ/2). In hypersurface min-max, let
+(M, g) be closed and connected of dimension n + 1, n ≥ 1, Z = B_n(M; ℤ/2) with the flat topology,
+and λ = λ̄, the class of the boundary double cover (3.3): by connectedness each cycle in Z has
+exactly two fillings, U and U + [[M]], and a loop is detected by λ̄ exactly when it does not lift
+to a loop. A flat-continuous map Φ : X → Z from a finite cubical complex X, a cubical subcomplex
+of some I(m, j) (PolyhedralAndCubicalComplexesDictionary §4.2), or from a finite simplicial
+complex, is a k-sweepout when Φ*(λ̄ᵏ) ≠ 0 in Hᵏ(X; ℤ/2). The admissible class 𝒫_k consists of the k-sweepouts
 with no concentration of mass (3.1):
 `lim_{r→0} sup{‖Φ(x)‖(B_r(p)) : x ∈ X, p ∈ M} = 0` (MarquesNeves2017 Definition 4.1 and §4, where
-the class is the generator of H¹ through Almgren's isomorphism; Zhou2020 Section 5). Note that two maps
-in 𝒫_k can have different domains.
+the class is the generator of H¹ through Almgren's isomorphism; Zhou2020 Section 5). The domain is
+not fixed: members of 𝒫_k may be defined on different complexes.
 
 - A map homotopic, in the flat topology, to a k-sweepout is a k-sweepout (MarquesNeves2017
   Remark 4.2 (1)), and k-sweepouts pull back along maps X′ → X that are injective on Hᵏ(·; ℤ/2).
@@ -792,11 +819,12 @@ the scaling of widths under homotheties of the metric.
 
 ### Dependencies
 
-3.1 uses GeometricCurrents §§G1 and G4e; 3.2 uses Varifolds Layers 1–3 and §5.2,
-MathematicalStatisticsHigherOrderAndResampling §1.2, GeometricCurrents §§G4c, G4e, G6.1 and G6.7
-and GeometricMeasureTheory Layer 5 and §7.3; 3.3 uses GeometricCurrents §§G4e–G4h, the two
-additions to GeometricCurrents Layer G4 and CharacteristicClasses §1.5; 3.4 uses 3.1, 3.3,
-AlgebraicTopology §6.2 and PolyhedralAndCubicalComplexesDictionary §4.2; 3.5 uses 3.3–3.4.
+3.1 uses GeometricCurrents §§G1 and G4e; 3.2 uses Varifolds §§1.2, 1.3, 1.4, 2.2, 3.1 and 5.2,
+MathematicalStatisticsHigherOrderAndResampling §1.2, GeometricCurrents §§G4c, G4e, G6.1 and G6.7,
+GeometricMeasureTheory Layer 5 and GeometricMeasureTheory §7.3; 3.3 uses GeometricCurrents §§G4e,
+G4f and G4h, the two additions to GeometricCurrents Layer G4 and CharacteristicClasses §1.5; 3.4
+uses 3.1, 3.3, GeometricCurrents §§G4e and G4h, AlgebraicTopology §6.2 and
+PolyhedralAndCubicalComplexesDictionary §4.2; 3.5 uses 3.3–3.4 and GeometricCurrents §§G1 and G4e.
 
 ## Layer 4: Almgren–Pitts widths, almost minimizing varifolds and min-max hypersurfaces
 
@@ -846,7 +874,9 @@ PolyhedralAndCubicalComplexesDictionary §§4.1 and 4.2.
 Let U be an open subset of a closed Riemannian manifold M and V an n-varifold on M. V is almost
 minimizing (mod two) in U if for every ε > 0 there are δ > 0 and T ∈ Z_n(M; ℤ/2) with
 𝐅(|T|, V) < ε (3.2) such that every finite sequence T = T₀, T₁, …, T_N in Z_n(M; ℤ/2) with
-spt(T_i − T) ⊆ U, M(T_i − T_{i−1}) ≤ δ and M(T_i) ≤ M(T) + δ ends with M(T_N) ≥ M(T) − ε. V is
+spt²(T_i − T) ⊆ U, M(T_i − T_{i−1}) ≤ δ and M(T_i) ≤ M(T) + δ ends with M(T_N) ≥ M(T) − ε, where
+spt² is the support modulo 2 of GeometricCurrents §G4g, which can be smaller than the support of a
+representative (spt 2[[σ]] = σ while spt²(2[[σ]]) = ∅). V is
 almost minimizing in annuli if every p ∈ M has r(p) > 0 such that V is almost minimizing in every
 annulus B_r(p) ∖ B̄_s(p) with 0 < s < r < r(p). (MarquesNeves2017 Definitions 2.9–2.10, which take
 T among cycles relative to M ∖ U and 𝐅 localised to U, and annuli of the ambient ℝ^L; MarquesNeves2016
@@ -857,7 +887,7 @@ Section 3 for coefficients G.)
 
 **Checks.**
 
-- If T ∈ Z_n(M; ℤ/2) has least mass among the cycles S with spt(S − T) ⊆ U, then |T| is almost
+- If T ∈ Z_n(M; ℤ/2) has least mass among the cycles S with spt²(S − T) ⊆ U, then |T| is almost
   minimizing in U: take T itself, and every admissible sequence ends with M(T_N) ≥ M(T).
 - Almost minimizing in U implies almost minimizing in every open U′ ⊆ U, fewer sequences being
   admissible.
@@ -866,7 +896,7 @@ Section 3 for coefficients G.)
   on G_n(M) transported by φ, the 𝐅-metric; by the bullet above the choice of metric does not
   matter.
 
-*Needs:* §3.2; Varifolds §§1.3 and 2.2; GeometricCurrents §§G1, G4e and G4h.
+*Needs:* §3.2; Varifolds §§1.3 and 2.2; GeometricCurrents §§G1, G4e, G4g and G4h.
 
 ### 4.3 The Allen–Cahn energy and its varifolds
 
@@ -891,7 +921,11 @@ HutchinsonTonegawa2000). An Allen–Cahn limit varifold on a closed M is a
 varifold limit of V_{ε_k}(u_k) for ε_k → 0 and critical points u_k of E_{ε_k} with bounded energy,
 bounded sup-norm and bounded Morse index; along a subsequence such limits exist, the masses being
 bounded (Varifolds §1.4). This roadmap states these objects in a section of its own: they belong
-with a roadmap on phase transitions, which this one does not presuppose.
+with AllenCahnPhaseTransitions, whose §1.1 calls double-well potential every C² function W ≥ 0
+vanishing exactly at ±1 with W″(±1) > 0. That class contains Guaraco's potentials above (a zero
+of W ≥ 0 is a minimum, hence one of the three critical points, and the local maximum γ is not a
+zero, since W would then vanish near γ and have infinitely many critical points), and its surface
+tension ∫_{−1}^{1} √(2W) is σ_W.
 
 **Checks.**
 
@@ -945,7 +979,7 @@ one-dimensional transition layer tanh(x₁/(√2 ε)) and its energy varifold.
 
 4.1 uses 3.1, 3.4, 3.5, GeometricCurrents §§G1, G4e and G4h, Varifolds §1.4 and
 PolyhedralAndCubicalComplexesDictionary §§4.1–4.2; 4.2 uses 3.2, Varifolds §§1.3 and 2.2 and
-GeometricCurrents §§G1, G4e and G4h; 4.3 uses GeometricCurrents §G2, Varifolds §§1.3–1.4 and
+GeometricCurrents §§G1, G4e, G4g and G4h; 4.3 uses GeometricCurrents §G2, Varifolds §§1.3–1.4 and
 SobolevMapsBetweenManifolds §4.1; 4.4 uses 3.4, 3.5, 4.1, 4.3 and Varifolds §§1.4, 2.2, 4.3 and 9.1.
 
 ## Layer 5: integral functionals with nonstandard growth
@@ -1092,9 +1126,11 @@ for instance u₀ + W^{1,p}_0(B) and u₀ + W^{1,∞}_0(B), or u₀ + W^{1,p}_0(
   on its closed convex sublevel sets), so ℱ ≤ ℱ̄.
 - Maniá's functional ∫_0^1 (x − u³)² (u′)⁶ dx with u(0) = 0, u(1) = 1 vanishes at u = x^{1/3} ∈ W^{1,1},
   which is not Lipschitz, and is positive at every Lipschitz competitor: at a zero u, u′ = 0 almost
-  everywhere off the closed set E = {u = x^{1/3}}, which contains 1; a K-Lipschitz u stays below
-  x^{1/3} on (0, K^{−3/2}), so b = min E is positive, E ∩ [0, b] = {b}, and u(b) = ∫_0^b u′ = 0,
-  contradicting u(b) = b^{1/3}.
+  everywhere off the closed set E = {u = x^{1/3}}, which contains 0 and 1; a K-Lipschitz u has
+  u(x) ≤ Kx < x^{1/3} on (0, K^{−3/2}), so E ∩ (0, 1] is closed in (0, 1], contains 1 and misses
+  (0, K^{−3/2}), its least element b is at least K^{−3/2} > 0, E ∩ (0, b) = ∅, and
+  u(b) = u(0) + ∫_0^b u′ = 0, contradicting u(b) = b^{1/3}. For u(x) = x (K = 1), b = 1 and the
+  value is ∫_0^1 (x − x³)² dx = 8/105 > 0.
 
 *Needs:* §5.5; VariationalMethods §1.2; Mathlib `Convex.toWeakSpace_closure`.
 
@@ -1266,8 +1302,9 @@ the Allen–Cahn energy and its varifolds, and min-max minimal hypersurfaces (La
 functionals, (p, q)-growth and ellipticity, local and relaxed minimizers, the Lebesgue–Serrin–
 Marcellini relaxation and the Lavrentiev gap (Layer 5); inner variations and stationary and stable
 points (Layer 6); the Möbius energy (Layer 7). The double-well potential and the Allen–Cahn energy
-varifold (4.3) are stated here in a section of their own; they belong with a roadmap on phase
-transitions.
+varifold (4.3) are stated here in a section of their own; they belong with
+AllenCahnPhaseTransitions, whose §1.1 has the wider class of double-well potentials (C², W ≥ 0
+vanishing exactly at ±1 with W″(±1) > 0) and the surface tension σ_W.
 
 **Cited, not restated.**
 
@@ -1288,24 +1325,24 @@ transitions.
   cohomology and cup products: AlgebraicTopology §6.2 and Tau Ceti.
 - The bounded-Lipschitz distance: MathematicalStatisticsHigherOrderAndResampling §1.2 and Tau Ceti.
 - Scalar Sobolev spaces, zero-boundary spaces and traces: PDE §§1.1, 1.2 and 1.6. Local
-  vector-valued Sobolev classes, chain rules and changes of variables: SobolevMapsBetweenManifolds
-  §§1.2, 2.1 and 2.2; Sobolev functions on a manifold: SobolevMapsBetweenManifolds §4.1.
+  vector-valued Sobolev classes and changes of variables: SobolevMapsBetweenManifolds §§1.2 and
+  2.2; Sobolev functions on a manifold: SobolevMapsBetweenManifolds §4.1.
 - Weak lower semicontinuity of convex energies: VariationalMethods §§1.1–1.2. The Legendre condition:
   EllipticSystemsAndElasticity §1.1. The codimension-one minimal-surface equation:
   RiemannianGeometry/MinimalSurfaces §2.1.
 - Rectifiable curves, arclength and the arclength integral: GeometricMeasureTheory §§1.1–1.2, which
   DifferentialGeometry's section on rectifiable curves names as their owner. Graph area in every
   codimension: GeometricMeasureTheory §2.2. Sets of finite perimeter and the reduced boundary:
-  GeometricMeasureTheory Layer 5 and §7.3.
+  GeometricMeasureTheory Layer 5 and GeometricMeasureTheory §7.3.
 
 **Outside this roadmap.** Almgren's bi-Lipschitz embedding of A_Q(ℝⁿ) and the existence of
 Q-valued traces built on it; the existence and regularity theorems for Dir-minimizers, Almgren's
 frequency monotonicity; the existence and regularity theorems of min-max theory, the interpolation
 between discrete and continuous sweepouts, Almgren's isomorphism and the Weyl law; the relative
-form of almost minimizing varifolds; the phase-transition spectrum of Gaspar–Guaraco and the
-convergence theory of Allen–Cahn critical points; lower semicontinuity, existence and regularity
-of minimizers of integral functionals; the theorems of Freedman, He and Wang on the Möbius energy
-and the existence of minimizing knots.
+form of almost minimizing varifolds; the phase-transition spectrum of Gaspar–Guaraco
+(GasparGuaraco2018, Section 1 and Theorem 6) and the convergence theory of Allen–Cahn critical
+points; lower semicontinuity, existence and regularity of minimizers of integral functionals; the
+theorems of Freedman, He and Wang on the Möbius energy and the existence of minimizing knots.
 
 ## Exact supplier contracts
 
@@ -1329,7 +1366,8 @@ and the existence of minimizing knots.
 ### From Tau Ceti
 
 - `TauCeti.W1p`, `TauCeti.HasWeakFDerivOn`, `TauCeti.Wkp0` and `Wkp0.extendByZeroₗᵢ`: scalar
-  Sobolev spaces and zero extension (2.1, 2.3).
+  Sobolev spaces and zero extension (2.1, 2.3). `TauCeti.W1p.posPart`: the positive part of a
+  function of W^{1,p}, p < ∞, with weak gradient 1_{u>0}∇u (2.1).
 - `TauCeti.mapDirichletEnergyOn`: the Dirichlet energy of maps from a Euclidean domain, half the
   squared Frobenius norm of the derivative (2.1, 5.1).
 - `TauCeti.CountablyRectifiable`: countable rectifiability (1.7).
@@ -1350,8 +1388,11 @@ Sections the package adds to GeometricCurrents Layer G4, after §G4k:
 
 - **Constancy modulo p.** Let U be a connected open subset of an m-manifold and T a locally integral
   m-current modulo p in U (GeometricCurrents §G4f) with ∂T = 0 in U. If U is oriented, T is the class
-  of c[[U]] for an integer c; for p = 2, with no orientation, T is 0 or the class [[U]] of an
-  integer-rectifiable current with carrier U and multiplicity one. Used in 3.3 for U = M.
+  of c[[U]] for an integer c. If U is not orientable, T is the class of an integer-rectifiable
+  current with carrier U, a measurable orientation and constant multiplicity c, for an integer c
+  with 2c ≡ 0 mod p, and that class does not depend on the orientation chosen; so T = 0 for odd p,
+  and for p = 2 T is 0 or the class [[U]] of multiplicity one. Conversely each of these classes has
+  boundary 0 modulo p in U. Used in 3.3 for U = M and p = 2.
 - **Small fillings modulo p.** Let M be a compact boundaryless Riemannian manifold and
   0 ≤ k < dim M. There are ν > 0 and C such that every T ∈ B_k(M; ℤ/p) with F_M^p(T) < ν is ∂Q for
   some Q ∈ 𝐈_{k+1}(M; ℤ/p) with M^p(Q) ≤ C F_M^p(T). This is the mod-p form of GeometricCurrents
@@ -1376,8 +1417,8 @@ bounded Lipschitz domains and ker T = W^{1,p}_0 for p < ∞).
 
 ### From TauCetiRoadmap.SobolevMapsBetweenManifolds
 
-§1.2 (W^{1,p}_loc(Ω; F)), §2.1 (chain rules), §2.2 (change of variables by C¹ maps with invertible
-derivative), §4.1 (Sobolev functions on a manifold).
+§1.2 (W^{1,p}_loc(Ω; F)), §2.2 (change of variables by C¹ maps with invertible derivative), §4.1
+(Sobolev functions on a manifold).
 
 ### From TauCetiRoadmap.VariationalMethods
 

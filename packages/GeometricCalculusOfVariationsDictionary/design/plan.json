@@ -254,7 +254,7 @@
       {
        "name": "polarForm",
        "role": "theorem",
-       "statement": "on a ball, homogeneous iff u(y) = |y|^alpha u(y/|y|)"
+       "statement": "on a ball B_R, homogeneous iff for one (equivalently every) 0 < r < R, u(y) = (|y|/r)^alpha u(r y/|y|) for 0 < |y| < R, and u(0) = Q[[0]] when alpha > 0"
       }
      ],
      "tests": [
@@ -277,6 +277,11 @@
        "name": "rescalings",
        "kind": "characterisation",
        "statement": "homogeneous iff equal to rho^(-alpha) u(rho .)"
+      },
+      {
+       "name": "value at origin needed",
+       "kind": "non-example",
+       "statement": "sum [[L_i y]] off 0 with value Q[[e]], e != 0, at 0 satisfies the polar formula for y != 0 and is not 1-homogeneous"
       }
      ]
     },
@@ -290,7 +295,7 @@
      ],
      "locator": {
       "source": "MinterWickramasekera2024",
-      "where": "Section 1.4, Remark (2) after Definition 1.3; DeLellisSpadaro2011 Definition 1.9, Remark 1.10, Definition 2.6"
+      "where": "Section 1.4, Remark (2) after Definition 1.3 (crosswise-matching generalised-C^1 maps are C^1 here); DeLellisSpadaro2011 Definition 1.9, Remark 1.10, Definition 2.6"
      },
      "prerequisites": [
       "target:1.1",
@@ -573,6 +578,7 @@
       "roadmap:PDE §1.6",
       "tauceti:TauCeti.W1p",
       "tauceti:TauCeti.HasWeakFDerivOn",
+      "tauceti:TauCeti.W1p.posPart",
       "tauceti:TauCeti.mapDirichletEnergyOn"
      ],
      "api": [
@@ -584,7 +590,7 @@
       {
        "name": "lipschitzTests",
        "role": "theorem",
-       "statement": "for bounded Omega, equivalent to phi o u Sobolev for Lipschitz phi (DS11 Proposition 4.1)"
+       "statement": "for every open Omega, equivalent to phi o u Sobolev with |d_j(phi o u)| <= Lip(phi) psi_j for Lipschitz phi (DS11 Proposition 4.1 for bounded Omega; route for finite measure or p = infinity via countable infima lying in L^p; for infinite measure and p finite both classes empty)"
       },
       {
        "name": "approxDiff",
@@ -639,8 +645,7 @@
      },
      "prerequisites": [
       "target:1.2",
-      "target:2.1",
-      "roadmap:SobolevMapsBetweenManifolds §2.1"
+      "target:2.1"
      ],
      "api": [],
      "tests": [
@@ -711,11 +716,11 @@
      "id": "2.4",
      "kind": "definition",
      "name": "frequency",
-     "statement": "D_x(r) = Dir(u, B_r(x)), H_x(r) = int over the sphere of |u|^2, I_x(r) = r D/H; the frequency I_x(0) is the limit when it exists.",
+     "statement": "D_x(r) = Dir(u, B_r(x)), H_x(r) = int over the sphere of |u|^2, I_x(r) = r D/H where H > 0; the frequency I_x(0) is the limit when it exists. For Dir-minimizing u either u = Q[[0]] on a ball about x, or H_x > 0 on (0, dist(x, boundary)) and I_x is nondecreasing, so the limit exists (cited, not a target).",
      "hypotheses": [],
      "locator": {
       "source": "DeLellisSpadaro2011",
-      "where": "Definition 3.13; DeLellisHirschMarcheseStuvard2022 Definition 9.1"
+      "where": "Definition 3.13, Theorem 3.15; DeLellisHirschMarcheseStuvard2022 Definition 9.1, Theorem 9.2"
      },
      "prerequisites": [
       "target:2.1",
@@ -745,6 +750,11 @@
        "name": "constant",
        "kind": "degenerate",
        "statement": "nonzero constant has frequency 0"
+      },
+      {
+       "name": "zero map",
+       "kind": "non-example",
+       "statement": "Q[[0]] is Dir-minimizing with H = 0 for every r: no frequency at any point (first alternative)"
       }
      ]
     }
@@ -875,7 +885,7 @@
      ],
      "locator": {
       "source": "Zhou2020",
-      "where": "Section 5 (double cover remark); MarquesNeves2017 Lemma 3.2"
+      "where": "Section 5 (double cover; Introduction and Section 1 credit it to Marques-Neves); MarquesNeves2017 Lemma 3.2"
      },
      "prerequisites": [
       "roadmap:GeometricCurrents §G4e",
@@ -925,7 +935,7 @@
      "id": "3.4",
      "kind": "definition",
      "name": "IsSweepout",
-     "statement": "For lambda in H^1(Z; Z/2), Phi : X -> Z is a k-sweepout if Phi*(lambda^k) != 0; hypersurface case Z = B_n(M; Z/2) flat, lambda = lambda-bar, X a finite cubical or simplicial complex; P_k the k-sweepouts without concentration of mass.",
+     "statement": "For lambda in H^1(Z; Z/2), a continuous Phi : X -> Z is a k-sweepout if Phi*(lambda^k) != 0; hypersurface case Z = B_n(M; Z/2) flat, lambda = lambda-bar, X a finite cubical or simplicial complex; P_k the k-sweepouts without concentration of mass.",
      "hypotheses": [
       "M closed connected"
      ],
@@ -1058,7 +1068,7 @@
      "id": "4.2",
      "kind": "definition",
      "name": "IsAlmostMinimizing",
-     "statement": "V is almost minimizing (mod two) in U if for every eps there are delta and T with F(|T|,V) < eps such that admissible sequences from T supported in U with mass steps <= delta and masses <= M(T)+delta end with mass >= M(T)-eps; in annuli.",
+     "statement": "V is almost minimizing (mod two) in U if for every eps there are delta and T with F(|T|,V) < eps such that admissible sequences from T with support modulo 2 of T_i - T in U with mass steps <= delta and masses <= M(T)+delta end with mass >= M(T)-eps; in annuli.",
      "hypotheses": [
       "U open in M closed"
      ],
@@ -1072,6 +1082,7 @@
       "roadmap:Varifolds §2.2",
       "roadmap:GeometricCurrents §G1",
       "roadmap:GeometricCurrents §G4e",
+      "roadmap:GeometricCurrents §G4g",
       "roadmap:GeometricCurrents §G4h"
      ],
      "api": [
@@ -1428,7 +1439,7 @@
       {
        "name": "Mania",
        "kind": "non-example",
-       "statement": "Mania's functional vanishes at x^{1/3}, positive at Lipschitz competitors"
+       "statement": "Mania's functional vanishes at x^{1/3}, positive at Lipschitz competitors: E = {u = x^{1/3}} contains 0 and 1, b = min(E in (0,1]) >= K^{-3/2}; value 8/105 at u = x"
       }
      ]
     }
@@ -1609,11 +1620,12 @@
     "§G4c",
     "§G4e",
     "§G4f",
+    "§G4g",
     "§G4h",
     "§G6.1",
     "§G6.7"
    ],
-   "what": "integral currents, push-forward, coarea, flat norm, currents and mass modulo p, cycle spaces, associated varifolds"
+   "what": "integral currents, push-forward, coarea, flat norm, currents, mass and support modulo p, cycle spaces, associated varifolds"
   },
   {
    "roadmap": "Varifolds",
@@ -1654,11 +1666,10 @@
    "roadmap": "SobolevMapsBetweenManifolds",
    "sections": [
     "§1.2",
-    "§2.1",
     "§2.2",
     "§4.1"
    ],
-   "what": "local vector-valued Sobolev classes, chain rules, change of variables, Sobolev functions on manifolds"
+   "what": "local vector-valued Sobolev classes, change of variables, Sobolev functions on manifolds"
   },
   {
    "roadmap": "VariationalMethods",
@@ -1728,8 +1739,8 @@
    "neededBy": [
     "3.3"
    ],
-   "detail": "On a connected open subset U of an m-manifold, a locally integral m-current modulo p in U with zero boundary is the class of c[[U]] when U is oriented, and for p = 2 is 0 or the class of an integer-rectifiable current with carrier U and multiplicity one.",
-   "needs": "The constancy theorem for top-dimensional currents modulo p, with the unoriented p = 2 case.",
+   "detail": "On a connected open subset U of an m-manifold, a locally integral m-current modulo p in U with zero boundary is the class of c[[U]] for an integer c when U is oriented; when U is not orientable it is the class of an integer-rectifiable current with carrier U, a measurable orientation and constant multiplicity c with 2c = 0 mod p, independent of the orientation (0 for odd p; 0 or [[U]] for p = 2). Conversely each such class is a cycle modulo p.",
+   "needs": "The constancy theorem for top-dimensional currents modulo p, oriented and unoriented (2c = 0 mod p), with the converse that these classes are cycles modulo p.",
    "supplier": "GeometricCurrents",
    "section": "Layer G4: Weak and flat convergence, deformation and compactness (new section after G4k)"
   },
