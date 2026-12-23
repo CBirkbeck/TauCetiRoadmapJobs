@@ -1,0 +1,773 @@
+{
+ "roadmap": "PressureLawsAndTaggedPacketsPartIX",
+ "title": "Pressure laws and tagged packets, part IX: corrections of a sign, the token lemma, vocabularies and the lane of the perturbation gate",
+ "parent": "PressureLawsAndTaggedPackets",
+ "summary": "Ninth part of the pressure-law family, serving (given named inputs) the zeros and rank statements of ZerosOfEllipticLFunctions and RankAndOrderOfVanishing and the finiteness of Ш of TateShafarevichFiniteness through the gate step that PressureLawsAndTaggedPacketsPartV states and PressureLawsAndTaggedPacketsPartX proves. Over a field K, in a live game: realised triforms and the correction of a sign against its reference folio (Layer 1); allocations of token counts to shares, nets of centres, the sharing induction and the payment theorem for the width potential k − √k/2 (Layer 2); the token predicate, the token lemma at the prime 2 in a focus mode and finite vocabularies of output errors from products of games, with response tables (Layer 3); over a number field, the front, boosts, assembly and transaction of one lane of the perturbation gate (Layer 4).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Corrections of a sign against a folio",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Game.realiseTriform",
+     "statement": "Let G be a live game over a field K, z a mode, Fuel(z, C), tri the triform at the corner knife, g ≥ 32. (a) Signals x_0, x_1, x_2 of widths a_0, a_1, a_2 give Get(g, some d of width a_0 + a_1 + a_2 + 2Cg with, at every watch, for all large N, e_o(w.e d) = tri_(N,o)(w.e x_0, w.e x_1, w.e x_2) at every point o). (b) Triples X, Y with X_j, Y_j of width a_j and X_j − Y_j of width a_j − β give Get(g, some d of width Σa − β + 4Cg realising tri_w(X) − tri_w(Y) for all large N at every point). (c) x of width a and a cut word u of length 6 give Get(g, some y of width a + 10Cg, y = 0 when x = 0, with Reads_w(u, x, y) at every watch).",
+     "hypotheses": [
+      "K a field",
+      "G live",
+      "Fuel(z, C)",
+      "g ≥ 32",
+      "widths of the inputs as stated",
+      "|u| = 6 in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Correction.lean (Game.triform, Game.triform_diff, Game.read6)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §2.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.13",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §1.1"
+     ],
+     "api": [
+      {
+       "name": "triform",
+       "role": "construction",
+       "statement": "(a): three selectors at budget g + 2 on (x_0, x_1x_2), (x_1, x_2x_0), (x_2, x_0x_1); d = x_0x_1x_2 − (s_0 + (s_1 + s_2)) of width S + 3 ≤ Σa + 2Cg as C(g − 2) ≥ 3"
+      },
+      {
+       "name": "triform_diff",
+       "role": "construction",
+       "statement": "(b): (a) at g + 2 on the three telescoping triples; width Σa − β + 2Cg + 4C + 2 ≤ Σa − β + 4Cg"
+      },
+      {
+       "name": "read6",
+       "role": "construction",
+       "statement": "(c): reading a word of length 6 at width a + 6Cg + 42C ≤ a + 10Cg as 42 ≤ 4g; y = 0 for x = 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "read6_constant",
+       "kind": "computation",
+       "statement": "g = 32, C = 1: reading width a + 234 ≤ a + 320; a + 6Cg = a + 192 would fail"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Game.correctFolio",
+     "statement": "(a) Allows(z, C, ρ, c, v, x): Spare(ρ, v, x), and for every share s some α_j ≥ 0, β ≥ 0 with x(s)_j − v of width α_j − β and Σα − β + 10^29·C·ρ ≤ c. (b) A cut word reading y from v and d from x − v reads y + d from x. (c) For a resolution ρ, Allows(z, C, ρ, c, v, x) and a patch π: Get(10^13·ρ, some d of width c − 10^12·ρ such that at every watch where the tile of π is sound for v some Z has Replaces(π, w, x, Z) and, for all large N, e_o(w.e d) = value_π(Z) − value_π(X_π)). (d) Width a of d in focus(σ) gives width a of (−2)^(−1)·d. (e) Fuel(focus σ, C), Allows(focus σ, C, ρ, c, v, x) and a folio f of ρ give Get(2ρ, some y with y − v of width c and Eval(f, w, x, y) wherever f is sound for v).",
+     "hypotheses": [
+      "G live",
+      "Fuel(z, C)",
+      "ρ ≥ 32 (a resolution)",
+      "Allows(z, C, ρ, c, v, x)",
+      "z = focus(σ) in (d), (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Correction.lean (Allows, Watch.Reads.fix, Game.correct_one, Width.half, Game.correct_folio)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.13",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §3.8"
+     ],
+     "api": [
+      {
+       "name": "Allows",
+       "role": "definition",
+       "statement": "Spare at ρ and the payment clause with α_j, β ≥ 0"
+      },
+      {
+       "name": "Reads.fix",
+       "role": "lemma",
+       "statement": "reads add along linearity of act and slices"
+      },
+      {
+       "name": "correct_one",
+       "role": "construction",
+       "statement": "three reads at 10^14ρ, Z = X_π + f, B_j = α_j + 10^26Cρ, triform_diff, output word of length 2; width Σα − β + 3·10^26Cρ + 6·10^14Cρ + 6C ≤ c − 10^12ρ"
+      },
+      {
+       "name": "half",
+       "role": "lemma",
+       "statement": "(−2)^(−1) ∈ O_K[1/2] with |σ((−2)^(−1))| = 1/2 ≤ e^0"
+      },
+      {
+       "name": "correct_folio",
+       "role": "construction",
+       "statement": "y = v + (−2)^(−1)Σ_k d_k over ≤ e^(10^12ρ) pages, all in Get(2ρ)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant_children",
+       "kind": "degenerate",
+       "statement": "x(s)_j = v for all s, j: Allows holds for every c (zero differences have every width, so β is unbounded); a nonzero difference with a value of absolute value e^μ at an active embedding forces β ≤ α_j − μ"
+      },
+      {
+       "name": "spare_not_payable",
+       "kind": "non-example",
+       "statement": "x(s)_2 ≠ v at s = (1/2, 1/2, 0): Allows fails for every budget"
+      },
+      {
+       "name": "half_needs_focus",
+       "kind": "non-example",
+       "statement": "K = ℚ, wide mode: 1 has width 0 but −1/2 ∉ ℤ has no width; in focus(σ) it has width 0"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Game.correctSign",
+     "statement": "(a) Correct(prec, w, v, x, y) for children x_false, x_true and signals y_false, y_true: cross (likeness on a hue of the children of two branches passes to the y), base (likeness with v passes to y_i), track (Funded(prec, w, T, x_i, o, k) gives e_o(w.e y_i) ∈ T(k, r_o)). (b) Theorem: K of characteristic 0, G live, Fuel(focus σ, C), ρ ≥ 32, v a sign and Allows(focus σ, C, ρ, c_i, v, x_i) for both i give Get(ρ, some y_false, y_true with y_i − v of width c_i in focus(σ) and Correct(ρ, w, v, x, y) at every watch).",
+     "hypotheses": [
+      "char K = 0",
+      "G live",
+      "Fuel(focus σ, C)",
+      "ρ ≥ 32",
+      "v a sign",
+      "Allows(focus σ, C, ρ, c_i, v, x_i) for both i"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Correction.lean (Correct, Game.correct)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §3.8"
+     ],
+     "api": [
+      {
+       "name": "Correct",
+       "role": "definition",
+       "statement": "clauses cross, base, track"
+      },
+      {
+       "name": "correct",
+       "role": "theorem",
+       "statement": "reference folio at ρ + 1, then 1.2(e) for both branches at 2ρ paired into 2ρ − 1 ≥ ρ + 1; Eval.like and Eval.track"
+      }
+     ],
+     "tests": [
+      {
+       "name": "minus_two",
+       "kind": "characterisation",
+       "statement": "tri(x, x, x) = −2·e_o(x) for positive x with x² = 1, so the normalisation is (−2)^(−1); 1/2 would return −e_o(w.e v); constant signs have e_o(1) = 0 and cannot tell them apart"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Allocations, nets of centres and the width potential",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "Token.allocate",
+     "statement": "(a) An allocation of k to a share s is n ∈ ℕ³ with total k, n_j ≤ 0.99k, |n_j − s_j k| ≤ 4, n_j ≤ 50 s_j k; precision(t, k) = 100(t + log k); radius(t, k) = e^(−5t)/k; Center(k, a) iff |a − log k| ≤ 2 + 10^5/k. (b) For k ≥ 2 every share has an allocation of k. (c) Center(k, log L) for 1 ≤ k ≤ L ≤ 2k; radius > 0 for k > 0; precision ≥ 32 for t ≥ 32, k > 0. (d) For t ≥ 32: n_j < k if k > 0; n_j > 0 gives k > 0, s_j > 0; s_j ≤ e^(−precision(t, k)) gives n_j = 0; n_j > 0 and Center(k, a) give Center(n_j, a + log s_j); n_j > 0, r, q > 0, |log r − (z + a)| ≤ 1.001 radius(t, k), |q/r − s_j| ≤ e^(−precision(t, k)) give |log q − (z + a + log s_j)| ≤ radius(t, n_j).",
+     "hypotheses": [
+      "s a share (interior vector)",
+      "k ≥ 2 in (b)",
+      "t ≥ 32 in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Shares.lean (Token.Allocation, Token.allocate, Token.precision, Token.radius, Token.Center, Token.Center.root, Token.radius_pos, Token.precision_big, Token.Allocation.lt, .positive, .share_pos, .zero, .center, .window)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §3.7",
+      "mathlib:Real.log_le_sub_one_of_pos",
+      "mathlib:Nat.floor"
+     ],
+     "api": [
+      {
+       "name": "allocate",
+       "role": "existence",
+       "statement": "two coordinates ≥ 1/50 get one extra token each, the rest ⌊s_l(k − 2)⌋, surplus ρ′ ∈ {1, 2, 3}"
+      },
+      {
+       "name": "Allocation.center",
+       "role": "lemma",
+       "statement": "centres pass to children: |a + log s_j − log n_j| ≤ 2 + 10^5/n_j"
+      },
+      {
+       "name": "Allocation.window",
+       "role": "lemma",
+       "statement": "window law with 1.002 radius(t, k) ≤ radius(t, n_j)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_allocation_of_one",
+       "kind": "degenerate",
+       "statement": "k = 1: n_j ≤ 0.99 forces n = 0, total 0 ≠ 1; k = 0: n = 0 is an allocation"
+      },
+      {
+       "name": "allocation_two",
+       "kind": "computation",
+       "statement": "s = (1/2, 1/2, 0), k = 2: n = (1, 1, 0), the only allocation"
+      },
+      {
+       "name": "proportionality",
+       "kind": "non-example",
+       "statement": "without n_j ≤ 50 s_j k, (1, 0, 1) would allocate 2 to (1/2, 1/2, 0), a token on a zero share"
+      },
+      {
+       "name": "radius_shrinks",
+       "kind": "non-example",
+       "statement": "1.002·0.99 < 1 pays the window growth; a radius independent of k would need 1.002 ≤ 1"
+      },
+      {
+       "name": "junk",
+       "kind": "degenerate",
+       "statement": "radius(t, 0) = 0, precision(t, 0) = 100t, Center(1, a) iff |a| ≤ 100002"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Token.share",
+     "statement": "(a) For t ≥ 32, k ≥ 1 some finite S ⊆ ℝ with #S ≤ e^(20(t + log k)) consists of centres of k and is 0.001·radius(t, k)-dense among the centres of k. (b) Through(P, n, U): P(U, k, a) for 1 ≤ k < n and all centres a of k. (c) Sharing: for a game G, t ≥ 32 and P monotone in scopes, if every k ≥ 1, centre a of k and scope U with Through(P, k, U) give Get(precision(t, k), V ⊆ U ⇒ P(V, k, b) for |a − b| ≤ 0.001 radius(t, k)), then Get(t, Through(P, n)) for every n ≥ 1.",
+     "hypotheses": [
+      "t ≥ 32",
+      "k ≥ 1 in (a)",
+      "P passes to smaller scopes",
+      "the step hypothesis of (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Sharing.lean (Token.centers, Token.Through, Token.share)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4"
+     ],
+     "api": [
+      {
+       "name": "centers",
+       "role": "existence",
+       "statement": "S = {log k − h + iδ : 0 ≤ i ≤ ⌊2h/δ⌋}, h = 2 + 10^5/k, δ = 0.001 radius(t, k)"
+      },
+      {
+       "name": "share_invariant",
+       "role": "lemma",
+       "statement": "Win(e^(−t)(1 − 1/n), Through(P, n)) by induction, step cost e^(−10(t + log k)) ≤ e^(−t)(1/k − 1/(k + 1))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "net_size",
+       "kind": "computation",
+       "statement": "t = 32, k = 1: about e^179 members, below e^640"
+      },
+      {
+       "name": "base_case",
+       "kind": "degenerate",
+       "statement": "Through(P, 1, U) holds for every P, U; Win(0, ·)"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Token.pay",
+     "statement": "(a) shape(k) = k − √k/2; reserve(C) = max(e^(10^6), 10^40 C); speed = e^(−t) (thin) or At; bonus(k) = t + (A/100)t·max(0, 10t − log k) (thin) or 0; cost = speed·shape(k) − bonus(k); need = max(0, bonus(k) + 10^29 C precision(t, k) − speed √k/1000); allowance = −At² (thin) or 100t; tokError of Part V. (b) shape ≥ 0 and Σ shape(n_j) + √k/1000 ≤ shape(k) for an allocation n of k > 0. (c) reserve ≥ 1000; for 32 ≤ A ≤ t speed, bonus ≥ 0 and cost ≤ tokError; for 1000 ≤ A ≤ t allowance + 1 ≤ cost(1). (d) For C ≥ 1, reserve(C) ≤ A ≤ t, k ≥ 1: need = 0 if not thin; 10^29 C precision ≤ e^(−t)√k/1000 if thin and 10t ≤ log k; need(k) ≤ bonus(j) for 1 ≤ j ≤ 0.99k. (e) Payment: for C ≥ 1, reserve(C) ≤ A ≤ t, k ≥ 1 and an allocation n of k: α_j ≥ 0, β ≥ 0 with cost(n_j) ≤ α_j − β for n_j > 0 and Σα − β + 10^29 C precision(t, k) ≤ cost(k). (f) Center(1, a), reserve(C) ≤ A give 1/A ≤ e^a ≤ A.",
+     "hypotheses": [
+      "C ≥ 1",
+      "reserve(C) ≤ A ≤ t",
+      "k ≥ 1",
+      "n an allocation of k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Reserve.lean (Token.shape, .shape_nonneg, .Allocation.gap, .reserve, .reserve_big, .reserve1000, .speed, .bonus, .cost, .speed_nonneg, .bonus_nonneg, .cost_le, .one, .needed, .fat, .large_k, .covered, .pay, .Center.leaf); GT/Tokens.lean (Token.allowance); SH/Layout.lean (Encoder.tokError)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "mathlib:Real.log_le_sub_one_of_pos",
+      "mathlib:Real.add_one_le_exp"
+     ],
+     "api": [
+      {
+       "name": "Allocation.gap",
+       "role": "lemma",
+       "statement": "1.003·√0.99 < 1 gives the square-root gap"
+      },
+      {
+       "name": "covered",
+       "role": "lemma",
+       "statement": "need(k) ≤ bonus(j) for 1 ≤ j ≤ 0.99k in three cases"
+      },
+      {
+       "name": "pay",
+       "role": "theorem",
+       "statement": "α_j = speed·shape(n_j), β = need(k)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "shapes",
+       "kind": "computation",
+       "statement": "shape(0) = 0, shape(1) = 1/2, shape(4) = 3, shape(100) = 95"
+      },
+      {
+       "name": "gap_100",
+       "kind": "computation",
+       "statement": "(34, 33, 33): Σ shape ≈ 91.34 ≤ 94.99"
+      },
+      {
+       "name": "linear_potential",
+       "kind": "non-example",
+       "statement": "shape(k) = k gives no gap: k + √k/1000 ≤ k fails"
+      },
+      {
+       "name": "reserve_one",
+       "kind": "computation",
+       "statement": "reserve(1) = e^(10^6) since 10^40 < e^93"
+      },
+      {
+       "name": "cost_vs_tokError",
+       "kind": "compatibility",
+       "statement": "k = 1: thin cost e^(−t)/2 − t − At²/10 ≤ e^(−t) − t; not thin At/2 ≤ At"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The token lemma and finite vocabularies",
+   "targets": [
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "Token.Sound",
+     "statement": "(a) Sound(t, w, v, x, k, a, y), for slot inputs x_i(u) (u ∈ [1/A, A]) and outputs y_i: cross and base (likeness on hues passes from slot inputs to outputs, and with v) and track (On(T, 0, w.e v) and Window(T, 1, z + log u, e^(−4t), w.e x_i(u)) for all slots give Window(T, k, z + a, radius(t, k), w.e y_i)). (b) Leaf: t ≥ 32, |log u − b| ≤ 0.001 radius(t, 1) give Sound at count 1 for (x_i(u))_i; zero: Sound at count 0 for (v, v). (c) Joining: allocations n(s), children d_i equal to v where n(s)_j = 0, Sound for the children at (n(s)_j, a + log s_j), Correct(precision(t, k), w, v, d, y) and |a − b| ≤ 0.001 radius(t, k) give Sound(t, w, v, x, k, b, y). (d) Children of widths cost(n(s)_j) equal to v where n(s)_j = 0 give Allows(z, C, precision(t, k), cost(k), v, d) for C ≥ 1, reserve(C) ≤ A ≤ t, k ≥ 1.",
+     "hypotheses": [
+      "t ≥ 32 in (b), (c)",
+      "C ≥ 1, reserve(C) ≤ A ≤ t, k ≥ 1 in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Tokens.lean (Token.Slot, Token.Sound, Token.Sound.leaf, Token.Sound.zero, Token.Sound.join, Token.allow)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.4",
+      "target:2.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §3.7"
+     ],
+     "api": [
+      {
+       "name": "Sound.leaf",
+       "role": "lemma",
+       "statement": "1.001 radius(t, 1) ≤ 2e^(−5t) ≤ e^(−4t)"
+      },
+      {
+       "name": "Sound.zero",
+       "role": "lemma",
+       "statement": "On gives every window of order 0"
+      },
+      {
+       "name": "Sound.join",
+       "role": "lemma",
+       "statement": "Funded with the counts n(s) via 2.4(d), then Correct's track clause"
+      },
+      {
+       "name": "allow",
+       "role": "lemma",
+       "statement": "Spare by 2.4(d); payment by 2.6(e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "count_zero",
+       "kind": "degenerate",
+       "statement": "(v, v) is sound at count 0 for every centre, width 0"
+      },
+      {
+       "name": "leaf_radius",
+       "kind": "computation",
+       "statement": "t = 32: input window e^(−128) exceeds output window e^(−160) by e^32"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "Game.tokenLemma",
+     "statement": "(a) Signed form: K of characteristic 0, G live, Fuel(focus σ, C), reserve(C) ≤ A ≤ t, flags thin_i, v a sign, x_i(u) − v of width cost(A, t, thin_i, 1) in focus(σ), n ≥ 1, Center(n, b): Get(t, some y with y_i − v of width cost(A, t, thin_i, n) and Sound(t, w, v, x, n, b, y) at every watch). (b) Token lemma: the same with v a bit, x_i(u) − v of width allowance(A, t, thin_i), 1 ≤ m ≤ L ≤ 2m: Get(t, some y with y_i − v of width tokError(m, A, t, thin_i) and Sound(t, w, v, x, m, log L, y) at every watch).",
+     "hypotheses": [
+      "char K = 0",
+      "G live",
+      "Fuel(focus σ, C)",
+      "reserve(C) ≤ A ≤ t",
+      "v a sign (a) / a bit (b)",
+      "input widths as stated",
+      "n ≥ 1 and Center(n, b) (a); 1 ≤ m ≤ L ≤ 2m (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Tokens.lean (Game.grow_sign, Bit, Token.signed, Token.back, Token.sign, Token.forward_back, Token.signed_like, Token.back_like, Token.scale, Token.cost_forward, Token.cost_back, Game.grow)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.4",
+      "target:2.5",
+      "target:2.6",
+      "target:3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartVIII §3.8"
+     ],
+     "api": [
+      {
+       "name": "Bit",
+       "role": "definition",
+       "statement": "values in {0, 1}"
+      },
+      {
+       "name": "signed",
+       "role": "definition",
+       "statement": "1 − 2v, a sign for a bit v"
+      },
+      {
+       "name": "back",
+       "role": "definition",
+       "statement": "(−2)^(−1)(y − 1); back(1 − 2v) = v"
+      },
+      {
+       "name": "scale",
+       "role": "lemma",
+       "statement": "Sound passes from signed forms to back"
+      },
+      {
+       "name": "cost_forward",
+       "role": "lemma",
+       "statement": "allowance + 1 ≤ cost(1) for the doubled input error"
+      },
+      {
+       "name": "cost_back",
+       "role": "lemma",
+       "statement": "cost(m) ≤ tokError after halving"
+      }
+     ],
+     "tests": [
+      {
+       "name": "signed_back",
+       "kind": "computation",
+       "statement": "bits 0, 1 ↦ 1, −1 ↦ 0, 1; back′(y) = (y + 1)/2 would exchange the bits"
+      },
+      {
+       "name": "input_error",
+       "kind": "computation",
+       "statement": "not thin, A = t = 1000: 100001 ≤ 500000"
+      },
+      {
+       "name": "bit_not_sign",
+       "kind": "non-example",
+       "statement": "the bit 0 is not a sign, so (a) does not apply to v directly"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Token.vocabulary",
+     "statement": "(a) push(w, f): same stage, x ↦ w.e(x ∘ f); the product of games G_ι on the disjoint union of the Ω_ι, states the families, sees the pushes along the inclusions, steps coordinatewise; it is a game, live if every factor is. (b) A request for (v, x) at an address and A: v a bit, x_i(u)(ω) − v(ω) in the pool and focus(σ_A)-bounded by allowance(A, t_A, i or thin_A); then x_i(u) − v has that width. (c) Vocabulary(A, m, L, address, F): for every live game, signal v and x with a request, Get(t_A, some y with y_i(ω) − v(ω) ∈ F, focus(σ_A)-bounded by tokError(m, A, t_A, i or thin_A), and Sound(t_A, w, v, x, m, log L, y) at every watch). (d) Vocabulary theorem: char 0, Fuel(focus σ_A, C), reserve(C) ≤ A ≤ t_A, 1 ≤ m ≤ L ≤ 2m give a finite F ⊆ K with Vocabulary. (e) Response table: char 0, Fuel(focus σ, C) for all σ, reserve(C) ≤ A, 1 ≤ m ≤ L ≤ 2m give R with Vocabulary(A, m, L, address, R(address)) for every address with t_A ≥ A.",
+     "hypotheses": [
+      "char K = 0",
+      "Fuel(focus σ_A, C) (d) / for all σ (e)",
+      "reserve(C) ≤ A ≤ t_A (d) / reserve(C) ≤ A (e)",
+      "1 ≤ m ≤ L ≤ 2m",
+      "games with signals on a type in the universe of K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Vocabulary.lean (Watch.push, Game.product, Game.product.sees, Game.product.glue, Live instance of Game.product, Token.Request, Token.Request.width, Token.Vocabulary, Token.vocabulary, Token.responses)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:3.7",
+      "target:3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11"
+     ],
+     "api": [
+      {
+       "name": "product.live",
+       "role": "instance",
+       "statement": "compact and split moves run factorwise on restrictions; pieces glued"
+      },
+      {
+       "name": "Request.width",
+       "role": "lemma",
+       "statement": "finite pool gives finite range"
+      },
+      {
+       "name": "vocabulary",
+       "role": "theorem",
+       "statement": "contradiction on the product of all would-be counterexamples, read in the factor F₀ of the output errors"
+      }
+     ],
+     "tests": [
+      {
+       "name": "degenerate_products",
+       "kind": "degenerate",
+       "statement": "empty family: empty type, one state, no watches, live; one factor: G relabelled"
+      },
+      {
+       "name": "push_functorial",
+       "kind": "characterisation",
+       "statement": "push(w, id) = w; push(push(w, f), f′) = push(w, f′ ∘ f)"
+      },
+      {
+       "name": "pool_needed",
+       "kind": "non-example",
+       "statement": "Ω = ℕ, v = 0, x(ω) = 2^(−ω): bounded and admissible, infinite range, no width"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The lane of the perturbation gate",
+   "targets": [
+    {
+     "id": "4.10",
+     "kind": "definition",
+     "name": "Lane.Upshot",
+     "statement": "For a design d (data M, I, b_i, center_i, goal_i, v_d) and a layout l with L lanes over a field K: (a) Supply(soft, a, b, g, μ, X, T, z): On(T, 0, μ(c)) for all c and Window(T, 1, z + log u, e^(−4g), X_i) for u > 0 and sensors with Supplies(soft, a, g, b, u, b_i). (b) Upshot(l, ϖ, soft, m, a, b, g, μ, X, Y, Z): track (Supply at log r_o − log L gives e_o Y ∈ T(m, r_o)), specialize (readings like goals give Like_h(Y, Z)), decode (readings like centres give U_j with Pure(L, μ(p_j), U_j) and Like_h(Y, Σϖ^j U_j + 2^(kL) μ(r))); Front: track and decode with Like_h(P, Σϖ^j U_j). (c) Inputs: msg, readings x_i with admissible noise; μ_w, X_w, bit signals β_τ. (d) Boost: track, specialize, bit. (e) frontWidth(B, g) = L z_l + B L (g + log L); sized token outputs; targetWidth(special) = v_d + L·Cg if soft and not special, v_d + L e^(−g) otherwise.",
+     "hypotheses": [
+      "K a field",
+      "d a design, l a layout of d with L lanes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Perturb.lean (Lane.Supply, Lane.Upshot, Lane.Front, Lane.Input, Lane.Input.message, Lane.Input.sensor, Lane.Input.bit, Lane.Boost, Lane.frontWidth, Lane.Sized, Lane.targetWidth)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §2.5"
+     ],
+     "api": [
+      {
+       "name": "Supply",
+       "role": "definition",
+       "statement": "base and sensor clauses"
+      },
+      {
+       "name": "Upshot",
+       "role": "definition",
+       "statement": "track, specialize, decode"
+      },
+      {
+       "name": "Front",
+       "role": "definition",
+       "statement": "track and decode without the booster term"
+      },
+      {
+       "name": "Boost",
+       "role": "definition",
+       "statement": "track, specialize, bit"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_lane",
+       "kind": "computation",
+       "statement": "L = 1: frontWidth = z_l + Bg; targetWidth = v_d + Cg or v_d + e^(−g)"
+      },
+      {
+       "name": "two_targets",
+       "kind": "compatibility",
+       "statement": "L = 2, g = 32, C = 1: v_d + 64 and v_d + 2e^(−32), the two cubes of the output clause of a valid layout"
+      },
+      {
+       "name": "trivial_hue",
+       "kind": "degenerate",
+       "statement": "for the hue {0}, specialize asks slice-by-slice agreement where readings agree with goals slice by slice"
+      }
+     ]
+    },
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "Lane.perturb",
+     "statement": "K a number field, G live, an input of d on Ω_G, Scale(m, L, a), l valid for (ϖ, soft, m, a, b, g, A, B, C, R); f = (C_f, W) a prefix fuel at ϖ with B_f = 1000(16C_f + W + 1). (a) Front: g ≥ 32, B = B_f give Get(g + 1, some p : Ω → O_K bounded by e^(frontWidth(B_f, g)) with Front at every watch). (b) Boost: A ≥ 1 and Vocabulary at address_τ give Get(t_τ, some sized y with Boost at every watch). (c) Assembly: a bounded p and sized y_τ give, for each special, z : Ω → O_K with Cube(targetWidth(special)) and z = p + 2^(kL)Σ c_τ y_τ(special); Front and the boosts give the Upshot of the Y_special. (d) Lane theorem: 32 ≤ A ≤ g, B = B_f and vocabularies at every address with t_A ≥ A give Win(0.9·n_K·L·e^(−g), some z_false, z_true : Ω → O_K with Cube(targetWidth(special)) and Upshot(l, ϖ, soft, m, a, b, g, μ_w, X_w, w.e z_false, w.e z_true) at every watch).",
+     "hypotheses": [
+      "K a number field",
+      "G live",
+      "Scale(m, L, a)",
+      "l valid for (ϖ, soft, m, a, b, g, A, B, C, R)",
+      "f a prefix fuel at ϖ, B = B_f",
+      "32 ≤ A ≤ g",
+      "Vocabulary at every address with t_A ≥ A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GT/Perturb.lean (Lane.front, Lane.boost, Lane.assemble, Lane.combine, Lane.perturb)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:3.7",
+      "target:3.8",
+      "target:3.9",
+      "target:4.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §4.11",
+      "mathlib:Module.finrank",
+      "mathlib:NumberField.RingOfIntegers"
+     ],
+     "api": [
+      {
+       "name": "front",
+       "role": "construction",
+       "statement": "integral transaction of Part VII 4.11(c) with multipliers tint (4.11(d)); bound L z_l + (16C_f + W + 1)L(g + log L) ≤ frontWidth(B_f, g)"
+      },
+      {
+       "name": "boost",
+       "role": "construction",
+       "statement": "slot inputs c_u·reading and c_u·goal from Feed; request; vocabulary"
+      },
+      {
+       "name": "assemble",
+       "role": "construction",
+       "statement": "output clause of validity; Σ c_τ bit_τ = r"
+      },
+      {
+       "name": "combine",
+       "role": "lemma",
+       "statement": "Upshot from Front and Boosts"
+      }
+     ],
+     "tests": [
+      {
+       "name": "multipliers",
+       "kind": "computation",
+       "statement": "m = 1, L = 2: tint = 1, ϖ; ϖ^0·1 = ϖ^0, ϖ^0·ϖ = ϖ^1; ϖ on every lane fails at j = 0 for non-unit ϖ"
+      },
+      {
+       "name": "cost",
+       "kind": "computation",
+       "statement": "n_K = L = 1: e^(−1) + 1/2 ≈ 0.868 ≤ 0.9"
+      },
+      {
+       "name": "front_constant",
+       "kind": "computation",
+       "statement": "C_f = 1, W = 0: 17 and B_f = 17000"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§2.9",
+    "§2.10"
+   ],
+   "what": "Conventions (Arch K, n_K, bands, har_σ); Scale and Cube (2.9); designs with messages, sensors, bands, centres, goals, pad and target (2.10)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§2.3",
+    "§2.4",
+    "§4.8"
+   ],
+   "what": "stages, points, hues (2.3); watches, games, Win, Get, integer signals, live games, the rules of Win and Get (2.4); modes (4.8(b)); Supplies, tokError, tint, addresses, response tables, admissible noise, Feed, layouts and validity (4.8(c)). Cited in the bare form (name and id) while the roadmap is neither on main nor in a pull request."
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartVI",
+   "sections": [
+    "§1.3",
+    "§1.6",
+    "§2.7",
+    "§3.11",
+    "§3.12",
+    "§3.13"
+   ],
+   "what": "e_o(1) = 0 (1.3(d)); likeness and tracks (1.6); knives, the selector and Cuts (2.7); widths and the condition on constants (3.11); Fuel and the binary selector (3.12(c)); cut words and reading a word (3.13(b)). Bare form, as for Part V."
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartVII",
+   "sections": [
+    "§2.5",
+    "§3.8",
+    "§4.11"
+   ],
+   "what": "Pure (2.5(b)); the prefix relation (3.8(a)); prefix fuel and its constant, the integral transaction, the multipliers lemma (4.11(b)–(d)). Bare form."
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartVIII",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8"
+   ],
+   "what": "triples, interior vectors, the corner knife, the triform with its difference formula, sign identity and form at a watch (1.1); resolutions (2.3); tiles and their reads (2.5); output words (3.6); shares, children, Spare, patches, value, Replaces, Funded (3.7); folios, Eval and its laws, signs, the reference folio of a sign (3.8). Bare form."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartX",
+   "what": "the reserve and its bounds (2.6(a), (c)) and the response table (3.9(e)) in the proof of the gate step; vocabularies (3.9(c)), the target width (4.10(e)) and the lane transaction (4.11(d)) in the perturbation gate on desks; supplies and the clauses of the upshot (4.10(a)–(b)) at stations"
+  }
+ ],
+ "gaps": []
+}
