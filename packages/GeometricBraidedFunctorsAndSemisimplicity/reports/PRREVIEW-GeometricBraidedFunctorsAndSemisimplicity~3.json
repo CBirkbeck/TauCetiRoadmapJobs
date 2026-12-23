@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GeometricBraidedFunctorsAndSemisimplicity~3",
+  "head": "b400e17b8cbda1d34daca10285ba22b160c0cd75",
+  "pr": 6773,
+  "folder": "GeometricBraidedFunctorsAndSemisimplicity",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous R01-R03 repaired. All 12 sampled sections checked against arXiv:2507.06318v2, arXiv:2406.07459v2, arXiv:2412.17681v1 and EGNO (17 locators). 11 supplier citations resolved on main or at the open heads of #6418, #6687, #6771. Dependency check 0 problems; citation-form check 0 problems; section check one UNRESOLVED line (BraidedFusionAndModularData §4.1, defined at the open revision #6418 named in the description), set aside. Suggested.lean elaborates with sorry the only warning; one-tactic probe does not close the headline. R01: Artin comparison owned by ReductiveGroups Layer 11A uncited in 1.2; R02: hidden cycle between 2.2 and 2.3.",
+  "text": "dd841ef399eefe08",
+  "supplier_gaps": "add"
+ }
+}
