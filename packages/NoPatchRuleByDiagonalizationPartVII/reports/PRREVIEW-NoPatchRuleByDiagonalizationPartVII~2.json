@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartVII~2",
+  "head": "a61e54b31ff0de78678938c3a42d0d7642de0e70",
+  "pr": 8160,
+  "folder": "NoPatchRuleByDiagonalizationPartVII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full re-review at an unchanged head. Sample of 15 sections plus the 9 headline sections read against OAI26lib at 25d68c0 (7 files); 44 Needs citations resolved at the open heads of NoPatchRuleByDiagonalization, NoPatchRuleByDiagonalizationPartII and PlanarPricesInPositiveCharacteristic; 16 library declarations opened at the pins; gate, dependency check (0 problems), section check (0 findings) and supplier-gap check rerun and clean; Suggested.lean elaborates with 9 sorry warnings only; one-tactic probe closed none; zipper Check recomputed exactly; filed text (board issue 40785) compared in 13 sections, no departure. Previous C01 (description) and N01 (Conventions, Numbering) still open, non-blocking.",
+  "text": "dca9beeb508d9cdd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a61e54b31ff0de78678938c3a42d0d7642de0e70",
+   "head": "a61e54b31ff0de78678938c3a42d0d7642de0e70",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
