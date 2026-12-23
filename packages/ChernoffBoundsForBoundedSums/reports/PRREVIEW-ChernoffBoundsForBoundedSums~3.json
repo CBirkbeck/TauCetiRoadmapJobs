@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChernoffBoundsForBoundedSums~3",
+  "head": "10aee75afb6a511db11ef7643d1a563d3074b59a",
+  "pr": 8092,
+  "folder": "ChernoffBoundsForBoundedSums",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 47 changed lines since d8f7601. Checked: the supplier addition 5.3 (sub-Gaussian moment bound without replacement and its permutation form) and its two Lean theorems; scope of the addition against Bardenet-Maillard (Bernoulli 2015) Lemma 1.1, Propositions 1.2 and 2.2; adversarial values for both clauses and the three Checks, a brute-force test of clause (2), a parsing probe at the pin; 8 library declarations opened at the pins; duplication against Tau Ceti, Mathlib and roadmaps on main and open; the consumer's use in ArithmeticTensorProductFormulaPartVIII 7.2(b+); automatic checks all passed, depcheck 0 problems, sections 0 findings, Suggested.lean elaborates with sorry as the only warning. Previous review had no findings.",
+  "text": "24753c91ba36cb6f",
+  "supplier_gaps": "add"
+ }
+}
