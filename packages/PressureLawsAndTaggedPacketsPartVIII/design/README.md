@@ -6,8 +6,8 @@ The setting is a *stage* R over a field K: a commutative K-algebra with slices, 
 
 Its headline theorems:
 - *Signs.* If R is a stage over a field K, p a point of R and x a positive element with x² = 1, the triform of (x, x, x) at p is −2 times the slice of x at p.
-- *Decomposition into tiles.* In a live game over a field, for every real ρ ≥ 32 and every integer signal v of size ρ, one buys at budget ρ + 1 at most e^(2·10¹¹ρ) tiles whose triforms add up to the triform of (v, v, v) at every watch, each tile reading its signals from v by cut words of length 6 and carrying slope labels on two axes whose determinant is at least e^(−512ρ).
-- *Compatible shares are close.* For two stencils on two axes whose labels have determinant at least e^(−512ρ), two weight triples whose weighted label means lie within 4e^(−10⁹ρ) of the same two output labels differ by at most e^(−ρ) in each coordinate; this is Cramer's rule for one 2 × 2 system.
+- *Decomposition into tiles.* In a live game over a field, for every real ρ ≥ 32 and every integer signal v of size ρ, one buys at budget ρ + 1 at most e^(2·10¹¹ρ) tiles whose triforms add up to the triform of (v, v, v) at every watch, each tile reading its signals from v by cut words of length 6 at every watch of the scope and carrying slope labels on two axes whose determinant is at least e^(−512ρ) in absolute value.
+- *Compatible shares are close.* For a real ρ ≥ 32 and two stencils on two axes, with labels of absolute value at most 3e^(10⁷ρ) whose determinant is at least e^(−512ρ) in absolute value, two interior triples (entries in [0, 0.95], sum 1) whose weighted label means lie within 4e^(−10⁹ρ) of the same two output labels differ by at most e^(−ρ) in each coordinate; this is Cramer's rule for one 2 × 2 system.
 - *The reference folio.* In a live game over any field K, every sign v (a signal with values ±1) has, at budget ρ + 1, a folio of patches whose tiles read v soundly at every watch of the scope and whose values, summed over the pages, give the slice of v at every point after multiplication by (−2)^(−1), the inverse of −2 in K read as 0 where 2 = 0. The library states it for fields of characteristic 0.
 
 The stages, watches and live games are those of PressureLawsAndTaggedPacketsPartV; the calculus on one stage, the selector of a knife, the moves that cut, scatter and bin integer signals, and cut words are those of PressureLawsAndTaggedPacketsPartVI; Mathlib provides Cramer's rule for 2 × 2 matrices. PressureLawsAndTaggedPacketsPartIX builds its correction step and its token lemma on the triform, the patches and the folios.
@@ -19,24 +19,24 @@ Below, Layer 1 defines the triform with its algebra, grading and identity on sig
 - **Sources and status.**
   - OAI26RHE is the manuscript, cited by printed numbers. OAI26lib is its formal library at commit 25d68c0; its locators are paths under lean/OAI/NumberTheory/RankCircuits/Sharp/Gate (written Gate/) followed by declaration names, in plain type. They are the library's names, not Lean names of this roadmap. Both are machine-written and unrefereed.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of other roadmaps and earlier sections, with every inequality the route uses written out. A section part without a theorem has status *definition*. Nothing is built from the library: it is consulted as text, and "proved in the collection's Lean development" means that the library has a declaration with a closed term for the statement.
-- **Numbering.** The filed text of this roadmap numbers its sections §1–§8, and the other parts of the family cite those numbers. Here the minor id is the filed number, and every filed clause keeps its letter:
+- **Numbering.** The eight sections are numbered through the three layers with minor ids 1 to 8, and a section is also cited by its minor id alone (§1–§8), each clause keeping its letter:
 
-  | Filed | Here | Subject |
+  | Minor id | Section | Subject |
   | --- | --- | --- |
   | §§1–2 | 1.1, 1.2 | triforms; slope bins |
   | §§3–5 | 2.3, 2.4, 2.5 | resolutions and preparation; separation on one axis; triangles and tiles |
   | §§6–8 | 3.6, 3.7, 3.8 | simplices; patches; folios and the reference folio of a sign |
 
-  A citation "§n" or "§n(x)" of this roadmap in another part of the family means the section with minor id n and its clause (x). The clauses 1.1(g) and 3.8(d) are the general forms added beside the filed clauses, and 2.5(b) is stated for every γ > 0, the filed lemma being its case at the gap of a resolution; "Notation" in such a citation means these Conventions.
-- **The parts of the family cited here.** PressureLawsAndTaggedPacketsPartV and PressureLawsAndTaggedPacketsPartVI also keep the filed numbers as minor ids: Part V's §§3 and 4 are its sections 2.3 and 2.4, and Part VI's §§3, 4, 5, 6, 7, 9 and 13 are its sections 1.3, 1.4, 1.5, 1.6, 2.7, 3.9 and 3.13, each with its filed clause letters.
-- **Stages, points and watches.** K is a field and R a stage over K (PressureLawsAndTaggedPacketsPartV §2.3(d)): a commutative K-algebra A, an index set I of slices s_i, admissible sums Tot(f, x), and high cuts high(l, t). A *point* p = (i_p, r_p) has r_p > 0 and slice i_p at rate r_p; s_p is the slice s_(i_p). (The filed text writes e_p for s_p; here e is reserved for watches.) A *watch* w = (R, e) on a type Ω is a stage with a K-algebra map e from signals Ω → K to A whose values are positive and rooted (PressureLawsAndTaggedPacketsPartV §2.4(a)). For a watch: Take_w(l, a, x, y) is Matches(high(l, a), e x, e y), Box_w(l, a, b, x, y) is Matches(box(l, a, b), e x, e y), and Slope_w(l, a, x) is Slope(l, a, e x).
+  A citation "§n" or "§n(x)" of this roadmap in another part of the family means the section with minor id n and its clause (x). The clauses 1.1(g) and 3.8(d) are general forms stated beside 1.1(e) and 3.8(c), each of which is a case of its general form, and 2.5(b) is stated for every γ > 0 together with its case at the gap of a resolution, the case (d) uses; "Notation" in such a citation means these Conventions.
+- **The parts of the family cited here.** PressureLawsAndTaggedPacketsPartV and PressureLawsAndTaggedPacketsPartVI are parts of the family planned in the same numbering, and the ids cited here are the ones planned for their sections: Part V's 2.3 and 2.4 (minor ids 3 and 4) and Part VI's 1.3, 1.4, 1.5, 1.6, 2.7, 3.9 and 3.13 (minor ids 3, 4, 5, 6, 7, 9 and 13), each with the clause letters planned for it.
+- **Stages, points and watches.** K is a field and R a stage over K (PressureLawsAndTaggedPacketsPartV §2.3(d)): a commutative K-algebra A, an index set I of slices s_i, admissible sums Tot(f, x), and high cuts high(l, t). A *point* p = (i_p, r_p) has r_p > 0 and slice i_p at rate r_p; s_p is the slice s_(i_p). (Here e is reserved for watches, so the slice at p is written s_p and not e_p.) A *watch* w = (R, e) on a type Ω is a stage with a K-algebra map e from signals Ω → K to A whose values are positive and rooted (PressureLawsAndTaggedPacketsPartV §2.4(a)). For a watch: Take_w(l, a, x, y) is Matches(high(l, a), e x, e y), Box_w(l, a, b, x, y) is Matches(box(l, a, b), e x, e y), and Slope_w(l, a, x) is Slope(l, a, e x).
 - **Games.** Get(g, Π) is Win(e^(−g), Π) for a predicate Π on scopes (sets of watches); "at every watch of the scope" means at every watch of every scope U for which the purchased predicate is asked. The rules of Win and Get (weakening, bind, both, batches of n ≤ e^(a−b) tasks, of which a pair is the case n = 2 ≤ e) are PressureLawsAndTaggedPacketsPartV §2.4(c). A signal is *integer of size c* when each value is the image of an integer z with abs(z) ≤ e^c.
 - **Axes, rays and lines.** There are seven axes 0, …, 6 with three rays each, numbered from 0, ray numbers read mod 3, as in PressureLawsAndTaggedPacketsPartV §2.3(a). The *spindle* is axis 6, the axis that carries the selectors; a line is *off the spindle* when its axis is not 6. A line l = (i; r, r′) is an axis and two distinct rays; −l = (i; r′, r); turn(l, u) is l for u = false and −l for u = true; base(i) = (i; 0, 1); other(l) = (i; r + 1, r + 2), away(l, u) = turn(other(l), u), meet(l, u) = (i; r, first ray of away(l, u)); l *forks* m when they have the same axis and the same first ray, and lines are *compatible* when they are equal up to sign or their axes differ. There are 7·3·2 = 42 lines. Witness, for l = (0; 0, 1): other(l) = (0; 1, 2); meet(l, false) = (0; 0, 1) and meet(l, true) = (0; 0, 2), both forked by l; away(l, false) = (0; 1, 2) forks −meet(l, false) = (0; 1, 0), and away(l, true) = (0; 2, 1) forks −meet(l, true) = (0; 2, 0).
 - **Triples.** A triple is X = (X_0, X_1, X_2), indices read mod 3; ΣX = X_0 + X_1 + X_2; shift_j X = (X_j, X_(j+1), X_(j+2)); for real triples v·s = v_0s_0 + v_1s_1 + v_2s_2. Sliced triples sl_i X are defined in 1.1(a). Witness: shift_1(a, b, c) = (b, c, a), shift_2(a, b, c) = (c, a, b).
 - **The corner knife.** A knife is d = (t, η) with 0 < η < t and t + η < 1, with lo(r) = (t − η)r and hi(r) = (t + η)r (PressureLawsAndTaggedPacketsPartVI §2.7). The corner knife (1.1(a)) is (0.9, 0.01): lo(r) = 0.89r and hi(r) = 0.91r, so at r = 1 its selector returns the product above 0.91 and 0 below 0.89. Every section except 1.1(g) uses the corner knife.
-- **Letters.** ρ is a resolution (2.3(a)) with gap γ = e^(−256ρ), radius Θ = e^(10⁷ρ) and accuracy ε = e^(−10⁹ρ); in 1.2 alone ε is a free tolerance. A mesh step is δ (1.2(b)); a patch's share is σ (3.7(a)); an out pair is β = (β_1, β_2) (3.6(a)); tiles are E_k; hues are h; tracks T; n ∈ ℕ is the truncation of the selector and q a size parameter (2.4(b)).
+- **Letters.** ρ is a resolution (2.3(a)) with gap γ = e^(−256ρ), radius Θ = e^(10⁷ρ) and accuracy ε = e^(−10⁹ρ); in 1.2 alone ε is a free tolerance. A mesh step is δ (1.2(b)); a patch's share is σ (3.7(a)); an out pair is β = (β_1, β_2) (3.6(a)); tiles are E_k; pages are π (3.8(a)); hues are h; tracks T; n ∈ ℕ is the truncation of the selector and q a size parameter (2.4(b)).
 - **Junk values.** (−2)^(−1) is the inverse of −2 in K, read as 0 where 2 = 0 in K (Mathlib's convention for the inverse of 0). The definitions of 3.8 and its clauses (a)–(b) ask nothing of the characteristic.
-- **Words with other meanings.** Sound is three predicates here, of a row (2.4(a)), of a tile (2.5(a)) and of a folio (3.8(a)); the token predicate Sound of PressureLawsAndTaggedPacketsPartIX is another. Near(l, ε, a, x) of 1.2(a) is not the Near(r, a) of PressureLawsAndTaggedPacketsPartVII. Tiles here are not the tiles of a layout, and Funded (3.7(a)) is not the Funded of a station, of PressureLawsAndTaggedPacketsPartX. Stencils and fences (2.4(a)) are not those of ActivationOfProjectedProductsPartIV; a folio is not a folio of boards of ObstructionToMixing; a patch is not a patch of NoPatchRuleByDiagonalization.
+- **Words with other meanings.** Sound is three predicates here, of a row (2.4(a)), of a tile (2.5(a)) and of a folio (3.8(a)); the token predicate Sound planned in PressureLawsAndTaggedPacketsPartIX is another. Near(l, ε, a, x) of 1.2(a) is not the Near(r, a) planned in PressureLawsAndTaggedPacketsPartVII. Tiles here are not the tiles of a layout, and Funded (3.7(a)) is not the Funded of a station, both of which are planned in PressureLawsAndTaggedPacketsPartX. Stencils and fences (2.4(a)) are not those of ActivationOfProjectedProductsPartIV; a folio is not a folio of boards of ObstructionToMixing; a patch is not a patch of NoPatchRuleByDiagonalization.
 
 ## Layer 1: the triform and slope bins
 
@@ -90,7 +90,7 @@ Locators: OAI26lib Gate/Triform.lean (Trio, Trio.total, Trio.shift, Trio.avg, In
 - *The exclusion margin.* Rates (0.96, 0.02, 0.02)·r_p satisfy the hypotheses of (e): 0.96 > 0.95 > 0.91, and 0.02 < 0.89. The first select is then the product term and the other two vanish, so the triform is s_p(X_0X_1X_2) − s_p(X_0X_1X_2) = 0. A threshold c = 0.9 would not do in (g) for the corner knife: a first slot at rate 0.905·r_p exceeds 0.9·r_p but lies in the band [0.89r_p, 0.91r_p], where the selector is fixed by slope cuts and not by the rate.
 - *Admissible thresholds for another knife.* For κ = (0.5, 0.1), (g) asks c > 0.6 and 1 − c < 0.4, that is c > 0.6; c = 0.7 works. For every knife max(t + η, 1 − t + η) < 1, so some c < 1 is admissible; at c ≥ 1 every triple of nonnegative reals with sum 1 is c-interior and the shape clause says only that the rates of the slices add up to r_p.
 - *Signs against rates.* At x = 1 (positive, rate 0, 1² = 1), (d) gives tri(1, 1, 1) = −2·s_p(1) = 0, since s_p(1) = 0 at every point (PressureLawsAndTaggedPacketsPartVI §1.3(d)). (b) and (c) agree: tri(1, 1, 1) has the rates 0 + 0 + 0 = 0 and r_p > 0, so it is 0.
-- *The cut on the product term.* Without s_p on the product term, the triform of (1, 1, 1) would be 1 − 3·sel(1, 1) = 1 − 3·s_p(1) = 1, which has rate 0 and not r_p, against the rate law of (b).
+- *The cut on the product term.* Without s_p on the product term, the triform of (1, 1, 1) would be 1 − 3·sel(1, 1) = 1 − 3·s_p(1) = 1, which, when 1 ≠ 0 in A, has rate 0 and not r_p (a nonzero element has at most one rate), against the rate law of (b).
 
 ### 1.2 Slope bins
 
@@ -162,7 +162,7 @@ Route.
   - *Bins, for one coarse label λ.* One cut (PressureLawsAndTaggedPacketsPartVI §3.9(b)) at 1000ρ at λ and one at λ + γ give y, z of size 32000ρ with Take_w(base(i), λ, x, y) and Take_w(base(i), λ + γ, x, z). Then y − z matches the box (PressureLawsAndTaggedPacketsPartVI §1.4(d)) and has size 32000ρ + 1 ≤ 10⁵ρ (PressureLawsAndTaggedPacketsPartVI §3.9(a)). Slopes on y − z and (c) give the bins clause, in Get(900ρ), as 900ρ + 2 ≤ 1000ρ ≤ 5·10⁴ρ.
   - *Together.* The first clause of liveness at 4ρ on every line gives Get(4ρ − 8, Slope_w(±base(i), −e^(128ρ), x)), and −e^(256ρ) ≤ −e^(128ρ). Signs on every line give Get(3ρ − 8). Bins over at most e^(600ρ) ≤ e^(890ρ) labels combine to Get(10ρ). The first two combine at 2ρ + 1, as 2ρ + 2 ≤ 3ρ − 8 ≤ 4ρ − 8 for ρ ≥ 10; then with the bins at 2ρ, as 2ρ + 1 ≤ 10ρ.
 
-*Needs:* 1.2; PressureLawsAndTaggedPacketsPartV §2.4; PressureLawsAndTaggedPacketsPartVI §§1.3, 1.4, 3.9 and 3.13.
+*Needs:* 1.2; PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4; PressureLawsAndTaggedPacketsPartVI §§1.3, 1.4, 3.9 and 3.13.
 
 Locators: OAI26lib Gate/Preparation.lean (Resolution, Resolution.gap, Resolution.radius, Resolution.eta, eta_small, gap_le, radius_big, coarse, fine, out, room, coarse_size, fine_size, out_size, After, Small, Prepared, after_iff, Small.bound, After.keep, Prepared.take, Game.prepare). The library's lines lemma uses the bound 63.
 
@@ -215,7 +215,7 @@ Fix a resolution ρ and a type Ω.
 - Fits(w, Y), for a watch w and Y ∈ (Ω → K)³, holds if Near(L.l, 2ε, L.s_j, e Y_j) and Near(R.l, 2ε, R.s_j, e Y_j) for each j.
 - A *tile* is a triangle with signals x ∈ (Ω → K)³, each integer of size 10²⁵ρ, and raw cut words raw_j of length 4. It is Sound(w, v), for a signal v, if for each j: Reads_w(raw_j, v, x_j), Near(L.l, ε, L.s_j, e x_j) and Near(R.l, ε, R.s_j, e x_j). Its cut words are cut_j = raw_j, then box(L.l, L.s_j − 2ε, L.s_j + 2ε), then box(R.l, R.s_j − 2ε, R.s_j + 2ε), of length 6.
 
-**(b) Lemma (the second direction).** Let γ > 0 and s ∈ ℝ³ with s_2 + γ ≤ s_0. There are j ∈ {0, 1, 2} and reals a, b ≥ 0 such that abs(Δ(shift_j s, t)) ≥ γ² for every t ∈ ℝ³ with (a + b)(t_2 + γ) ≤ a·t_0 + b·t_1. At the gap γ = e^(−256ρ) of a resolution this is the filed lemma, which (d) uses.
+**(b) Lemma (the second direction).** Let γ > 0 and s ∈ ℝ³ with s_2 + γ ≤ s_0. There are j ∈ {0, 1, 2} and reals a, b ≥ 0 such that abs(Δ(shift_j s, t)) ≥ γ² for every t ∈ ℝ³ with (a + b)(t_2 + γ) ≤ a·t_0 + b·t_1. In particular this holds at the gap γ = e^(−256ρ) of a resolution, the case (d) uses.
 
 **(c) Reading a tile.** A tile Sound(w, v) has Reads_w(cut_j, v, x_j) for each j and Fits(w, x). If Reads_w(cut_j, X_j, Y_j) for each j, then Fits(w, Y).
 
@@ -228,7 +228,7 @@ Route.
 
 *Needs:* 1.1, 1.2, 2.3, 2.4; PressureLawsAndTaggedPacketsPartV §2.4; PressureLawsAndTaggedPacketsPartVI §§1.3, 1.4 and 3.13.
 
-Locators: OAI26lib Gate/Triangle.lean (det, pick, Triangle, Triangle.Fits, Tile, Tile.Sound, Tile.Sound.fits, Stencil.shift, Index, index_size, second, decompose, Stencil.cap, Tile.cut, Tile.length, Tile.Sound.read, Tile.fits). The library states (b) at the gap of a resolution, and its proof uses only that the gap is positive. The manuscript separates each slot from the convex hull of the other two on six axes, the seventh carrying the selectors, with an inverse-polynomial distance (OAI26RHE, the paragraph "Three slots", pp. 252–253); the library uses the axes 0 and 1, a rotation chosen by (b) and the determinant bound γ².
+Locators: OAI26lib Gate/Triangle.lean (det, pick, Triangle, Triangle.Fits, Tile, Tile.Sound, Tile.Sound.fits, Stencil.shift, Index, index_size, second, decompose, Stencil.cap, Tile.cut, Tile.length, Tile.Sound.read, Tile.fits). The library states (b) at the gap of a resolution, and its proof uses only that the gap is positive. The manuscript separates each slot from the convex hull of the other two on six axes, the seventh carrying the selectors, with an inverse-polynomial distance (OAI26RHE, the paragraph "Three slots", pp. 252–253); the library uses the axes 0 and 1, a rotation chosen by (b) and the bound abs(Δ) ≥ γ².
 
 *Status:* (a) definitions; (b)–(d) T1.
 
@@ -245,7 +245,7 @@ Locators: OAI26lib Gate/Triangle.lean (det, pick, Triangle, Triangle.Fits, Tile,
 
 ### Dependencies
 
-2.3 needs 1.2, and PressureLawsAndTaggedPacketsPartV §2.4 and PressureLawsAndTaggedPacketsPartVI §§1.3, 1.4, 3.9 and 3.13. 2.4 needs 1.1, 1.2 and 2.3, and PressureLawsAndTaggedPacketsPartV §2.4 and PressureLawsAndTaggedPacketsPartVI §§1.4, 3.9 and 3.13. 2.5 needs 1.1, 1.2, 2.3 and 2.4, and PressureLawsAndTaggedPacketsPartV §2.4 and PressureLawsAndTaggedPacketsPartVI §§1.3, 1.4 and 3.13.
+2.3 needs 1.2, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§1.3, 1.4, 3.9 and 3.13. 2.4 needs 1.1, 1.2 and 2.3, and PressureLawsAndTaggedPacketsPartV §2.4 and PressureLawsAndTaggedPacketsPartVI §§1.4, 3.9 and 3.13. 2.5 needs 1.1, 1.2, 2.3 and 2.4, and PressureLawsAndTaggedPacketsPartV §2.4 and PressureLawsAndTaggedPacketsPartVI §§1.3, 1.4 and 3.13.
 
 ## Layer 3: simplices, patches and folios
 
@@ -299,7 +299,7 @@ Route.
 - (b) The first two by 2.5(c). Hue: post(β) is linear for R, hence regular, so the triple expansion (1.1(b)) writes value(Z) − value(Z′) through the sliced terms act(post(β))(tri(sl_i e(Z))) − act(post(β))(tri(sl_i e(Z′))), and a port contains it if it contains each such term. If no triple compatible with β has slice i_j at rate v_j·r_p for each j, both terms vanish by 3.6(d), with Fits from Replaces. Otherwise take such a v. post(β) keeps the hue, an All port being kept by cut words (PressureLawsAndTaggedPacketsPartVI §3.13(a)), so by the ink law of 1.1(c) it suffices that each slot difference s_(i_j)(e Z_j) − s_(i_j)(e Z′_j) lies in h. If v_j = 0, then σ_j ≤ abs(σ_j − v_j) ≤ e^(−ρ), so Z_j = Z′_j = x^tile_j. If v_j > 0, q = (i_j, v_j·r_p) is a point, and by the reads the difference is act(cut_j) of s_q(e x(σ)_j) − s_q(e x′(σ)_j), which lies in h by Like (PressureLawsAndTaggedPacketsPartVI §1.6(a)) and is kept by the word.
 - (c) Take m for σ from Funded. Expand value(Z) as in (b); a nonzero term has a compatible v at its rates (3.6(d)), and post(β) keeps T(k, r_p), which is All. With d_j = v_j·r_p one has Σd = r_p and Σm = k, so by the track law of 1.1(c) it suffices that the slice i_j of e Z_j lies in T(m_j, d_j). If v_j = 0: σ_j ≤ e^(−ρ), so m_j = 0, d_j = 0 and T(0, 0) = A. If v_j > 0: for q = (i_j, v_j·r_p), r_q/r_p = v_j is within e^(−ρ) of σ_j, so s_q(e x(σ)_j) ∈ T(m_j, r_q), and act(cut_j) keeps it.
 
-*Needs:* 1.1, 2.5, 3.6; PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4; PressureLawsAndTaggedPacketsPartVI §§1.6 and 3.13.
+*Needs:* 1.1, 2.3, 2.5, 3.6; PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4; PressureLawsAndTaggedPacketsPartVI §§1.6 and 3.13.
 
 Locators: OAI26lib Gate/Patch.lean (Share, Children, Spare, Patch, Patch.post, Patch.value, Patch.Replaces, Patch.reference, Replaces.fits, Patch.triple, Replaces.ink, Funded, Patch.Replaces.track). The manuscript's patch is a leaf of its splitting tree with one output bin (OAI26RHE, Definition 3.124, p. 253); the library's patch carries one share, within e^(−ρ) of every compatible triple, and in the reference folio of 3.8 it is the anchor of 3.6(b).
 
@@ -314,9 +314,9 @@ Locators: OAI26lib Gate/Patch.lean (Share, Children, Spare, Patch, Patch.post, P
 Fix a resolution ρ and a type Ω.
 
 **(a) Definitions.**
-- A *page* is a pair of a tile index (2.5(d)) and an out pair; there are at most e^(10¹²ρ) pages. A *folio* f assigns a patch f_k to each page k.
-- Sound(f, w, v), for a signal v, holds if every tile of f is Sound(w, v) and, for every n ∈ ℕ and every point p, s_p(e v) = (−2)^(−1)·Σ_k value_k(x^tile_k), where value_k is the value of f_k and x^tile_k the signals of its tile.
-- Eval(f, w, x, v), for children x of signals, holds if there are triples Z_k with Replaces_k(w, x, Z_k) for every page k and, for all large n (Mathlib's filter `Filter.atTop`), s_p(e v) = (−2)^(−1)·Σ_k value_k(Z_k) at every point p.
+- A *page* is a pair of a tile index (2.5(d)) and an out pair; there are at most e^(10¹²ρ) pages. A *folio* f assigns a patch f_π to each page π.
+- Sound(f, w, v), for a signal v, holds if every tile of f is Sound(w, v) and, for every n ∈ ℕ and every point p, s_p(e v) = (−2)^(−1)·Σ_π value_π(x^tile_π), where value_π is the value of f_π and x^tile_π the signals of its tile.
+- Eval(f, w, x, v), for children x of signals, holds if there are triples Z_π with Replaces_π(w, x, Z_π) for every page π and, for all large n (Mathlib's filter `Filter.atTop`), s_p(e v) = (−2)^(−1)·Σ_π value_π(Z_π) at every point p.
 - A *sign* is a signal with values in {1, −1}; it is integer of size 0 and v² = 1.
 
 **(b) Laws.** Sound(f, w, v) gives Eval(f, w, x, v) for the constant children x(s)_j = v. If Eval(f, w, x, u), Eval(f, w, x′, v) and, for a hue h, Like_h(e x(s)_j, e x′(s)_j) for every share s and every j, then Like_h(e u, e v). If Eval(f, w, x, u) and Funded(ρ, w, T, x, p, k), then s_p(e u) ∈ T(k, r_p).
@@ -327,11 +327,11 @@ Fix a resolution ρ and a type Ω.
 
 Route.
 - (a) The count: e^(2·10¹¹ρ)·e^(2·10¹⁰ρ) = e^(2.2·10¹¹ρ) ≤ e^(10¹²ρ). A sign takes the values of the integers ±1, of absolute value 1 = e^0.
-- (b) The first by 3.7(b) with Z_k = x^tile_k; a statement for every n holds for all large n. For the second take n large for both; at each point the difference of the two sides is (−2)^(−1) times a sum of differences value_k(Z_k) − value_k(Z′_k), each in h by 3.7(b), and h is closed under sums and multiplication by elements of K (PressureLawsAndTaggedPacketsPartVI §1.6(a)). For the third take n large; Σ_k value_k(Z_k) ∈ T(k, r_p) by 3.7(c), and tracks are closed under sums and scalars.
-- (d) The sign v is integer of size 0, hence of size ρ (PressureLawsAndTaggedPacketsPartVI §3.9(a)). 2.5(d) gives tiles E_t, Sound(w, v) at every watch of the scope; for each tile and out pair β, 3.6(b) gives an anchor, which is the share of a patch, and the folio takes the patch (E_t, β, anchor) at the page (t, β). At a watch of the scope the tiles are Sound. Σ_β value_(t,β)(E_t.x) = tri_w(E_t.x) by 3.6(d), Fits coming from 2.5(c); Σ_t tri_w(E_t.x) = tri_w(v, v, v) by Total; e(v) is positive (the values of a watch are positive) and e(v)² = e(v²) = 1, so tri_w(v, v, v) = −2·s_p(e v) by 1.1(d). Hence Σ_k value_k(x^tile_k) = −2·s_p(e v). If 2 ≠ 0 in K, multiply by (−2)^(−1). If 2 = 0 in K, then −1 = 1, so v is the constant signal 1, e(v) = 1 and s_p(1) = 0 at every point (PressureLawsAndTaggedPacketsPartVI §1.3(d)), while (−2)^(−1) = 0: both sides of the identity are 0.
+- (b) The first by 3.7(b) with Z_π = x^tile_π; a statement for every n holds for all large n. For the second take n large for both; at each point the difference of the two sides is (−2)^(−1) times a sum of differences value_π(Z_π) − value_π(Z′_π), each in h by 3.7(b), and h is closed under sums and multiplication by elements of K (PressureLawsAndTaggedPacketsPartVI §1.6(a)). For the third take n large; Σ_π value_π(Z_π) ∈ T(k, r_p) by 3.7(c), and tracks are closed under sums and scalars.
+- (d) The sign v is integer of size 0, hence of size ρ (PressureLawsAndTaggedPacketsPartVI §3.9(a)). 2.5(d) gives tiles E_t, Sound(w, v) at every watch of the scope; for each tile and out pair β, 3.6(b) gives an anchor, which is the share of a patch, and the folio takes the patch (E_t, β, anchor) at the page (t, β). At a watch of the scope the tiles are Sound. Σ_β value_(t,β)(E_t.x) = tri_w(E_t.x) by 3.6(d), Fits coming from 2.5(c); Σ_t tri_w(E_t.x) = tri_w(v, v, v) by Total; e(v) is positive (the values of a watch are positive) and e(v)² = e(v²) = 1, so tri_w(v, v, v) = −2·s_p(e v) by 1.1(d). Hence Σ_π value_π(x^tile_π) = −2·s_p(e v). If 2 ≠ 0 in K, multiply by (−2)^(−1). If 2 = 0 in K, then −1 = 1, so v is the constant signal 1, e(v) = 1 and s_p(1) = 0 at every point (PressureLawsAndTaggedPacketsPartVI §1.3(d)), while (−2)^(−1) = 0: both sides of the identity are 0.
 - (c) From (d).
 
-*Needs:* 1.1, 2.5, 3.6, 3.7; PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4; PressureLawsAndTaggedPacketsPartVI §§1.3, 1.6 and 3.9; Mathlib `Filter.atTop`.
+*Needs:* 1.1, 2.3, 2.5, 3.6, 3.7; PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4; PressureLawsAndTaggedPacketsPartVI §§1.3, 1.6 and 3.9; Mathlib `Filter.atTop`.
 
 Locators: OAI26lib Gate/Patch.lean (Pages, pages_size, Folio, Folio.Sound, Folio.Eval, Sound.eval, Eval.like, Eval.track, Sign, Sign.int, Sign.sq, Game.folio). The library's Game.folio is (c), with the hypothesis of characteristic 0 used only to invert −2; (d) is stated here. The manuscript reproduces a common bit from the sums of its two- and three-slot operations and asks one internal formula for a batch (OAI26RHE, Lemma 3.122, p. 251); the library reproduces a sign from the three-slot operation alone and replaces the internal formula by "for all large n" in Eval.
 
@@ -350,7 +350,7 @@ Locators: OAI26lib Gate/Patch.lean (Pages, pages_size, Folio, Folio.Sound, Folio
 
 ### Dependencies
 
-3.6 needs 1.1, 1.2, 2.3, 2.4 and 2.5, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4, PressureLawsAndTaggedPacketsPartVI §§1.3, 1.4 and 3.13 and Mathlib's matrix lemmas. 3.7 needs 1.1, 2.5 and 3.6, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§1.6 and 3.13. 3.8 needs 1.1, 2.5, 3.6 and 3.7, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§1.3, 1.6 and 3.9.
+3.6 needs 1.1, 1.2, 2.3, 2.4 and 2.5, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4, PressureLawsAndTaggedPacketsPartVI §§1.3, 1.4 and 3.13 and Mathlib's matrix lemmas. 3.7 needs 1.1, 2.3, 2.5 and 3.6, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§1.6 and 3.13. 3.8 needs 1.1, 2.3, 2.5, 3.6 and 3.7, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§1.3, 1.6 and 3.9.
 
 ## Downstream consumers
 
@@ -360,7 +360,7 @@ A citation "§n" or "§n(x)" of this roadmap in the other parts of the family re
 ## Scope and ownership
 
 This roadmap owns:
-- interior triples, the triform at the corner knife and at every knife, nested triple sums, and the laws of the triform: shift invariance, linearity in each slot, the difference formula, the rate, the triple expansion, the grading by Hardy ports, the ink law, the identity on signs, exclusion and shape, and the expansion at a watch (1.1);
+- interior triples, the triform at the corner knife and at every knife, regular maps (maps carrying admissible sums; every map linear for a stage in the sense of PressureLawsAndTaggedPacketsPartVI §1.5 is one), nested triple sums, and the laws of the triform: shift invariance, linearity in each slot, the difference formula, the rate, the triple expansion, the grading by Hardy ports, the ink law, the identity on signs, exclusion and shape, and the expansion at a watch (1.1);
 - Bounded and Near with their laws, meshes of slope bins, binning on a mesh in a live game, and the cover identity (1.2);
 - resolutions with their gap, radius, accuracy and three meshes; After, Small and Prepared; transport along matching maps and cut words; the preparation theorem (2.3);
 - stencils, rows, Spec, Fence, Sound of a row and Total, with the composition of Total; the separation theorem (2.4);
@@ -377,8 +377,8 @@ It cites and does not restate:
 Already in the library: Cramer's rule for a 2 × 2 system (Mathlib `Matrix.adjugate_mul`, `Matrix.adjugate_fin_two`, `Matrix.det_fin_two`), used in 3.6(b).
 
 Boundaries:
-- The two-slot operation of this calculus, the tie, and the power lemma at 2 belong to PressureLawsAndTaggedPacketsPartVII; this roadmap has no two-slot operation and no identity for bits.
-- Corrections, allocations, tokens and vocabularies belong to PressureLawsAndTaggedPacketsPartIX, which builds them on the folios here.
+- The two-slot operation of this calculus, the tie, and the power lemma at 2 are outside this roadmap and planned in PressureLawsAndTaggedPacketsPartVII; this roadmap has no two-slot operation and no identity for bits.
+- Corrections, allocations, tokens and vocabularies are outside this roadmap and planned in PressureLawsAndTaggedPacketsPartIX, on the folios here.
 - No prime, number field, desk, flow, Witt vector, mode, prism statement or zero of a zeta function occurs here; 3.8(c) is the only statement with a hypothesis on the characteristic, and 3.8(d) removes it.
 - The selector cuts a product according to the share of the rate carried by its first factor, as a bilinear Fourier multiplier whose symbol depends on the share of the frequency carried by the first factor (DispersiveHarmonicAnalysis §2.2); there are no norms here, the cuts are exact outside the band of the knife, and inside the band the selector is fixed by slope cuts on the spindle, not by the rates. The comparison is not used.
 

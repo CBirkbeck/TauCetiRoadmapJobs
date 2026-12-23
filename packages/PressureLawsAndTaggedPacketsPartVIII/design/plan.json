@@ -497,7 +497,7 @@
      "id": "2.5b",
      "kind": "theorem",
      "name": "Resolution.pick",
-     "statement": "For gamma > 0 and s_2 + gamma <= s_0 there are j and a, b >= 0 with abs Delta(shift_j s, t) >= gamma^2 for every t with (a+b)(t_2 + gamma) <= a t_0 + b t_1; the filed lemma is the case of the gap of a resolution.",
+     "statement": "For gamma > 0 and s_2 + gamma <= s_0 there are j and a, b >= 0 with abs Delta(shift_j s, t) >= gamma^2 for every t with (a+b)(t_2 + gamma) <= a t_0 + b t_1; in particular at the gap of a resolution, the case 2.5(d) uses.",
      "hypotheses": [
       "gamma > 0",
       "s_2 + gamma <= s_0"
@@ -701,6 +701,7 @@
       "where": "Gate/Patch.lean: Share, Children, Spare, Patch, Patch.value, Patch.Replaces, Funded; OAI26RHE Definition 3.124, p. 253"
      },
      "prerequisites": [
+      "target:2.3a",
       "target:2.5a",
       "target:3.6a",
       "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6",
@@ -782,6 +783,7 @@
       "where": "Gate/Patch.lean: Pages, pages_size, Folio, Folio.Sound, Folio.Eval, Sign, Sign.int, Sign.sq"
      },
      "prerequisites": [
+      "target:2.3a",
       "target:3.7a",
       "target:2.5d",
       "mathlib:Filter.atTop"
@@ -892,7 +894,7 @@
     "§2.3",
     "§2.4"
    ],
-   "what": "stages over a field, ports, rates, points, Mark, Slope, rooted elements, hues, lines; watches, games, Win and Get, integer signals, live games and the rules of Win and Get (its filed §§3-4; triaged, not yet designed)"
+   "what": "stages over a field, ports, rates, points, Mark, Slope, rooted elements, hues, lines; watches, games, Win and Get, integer signals, live games and the rules of Win and Get (ids planned for its sections with minor ids 3 and 4)"
   },
   {
    "roadmap": "PressureLawsAndTaggedPacketsPartVI",
@@ -905,7 +907,7 @@
     "§3.9",
     "§3.13"
    ],
-   "what": "laws of rates and markers, s_p(1) = 0; forks, boxes, slopes, matching; linear maps, Hardy ports, forms, location of an input; Like and tracks; the selector of a knife; one cut, scatters, bins; cut words (its filed §§3-7, 9, 13; triaged, not yet designed)"
+   "what": "laws of rates and markers, s_p(1) = 0; forks, boxes, slopes, matching; linear maps, Hardy ports, forms, location of an input; Like and tracks; the selector of a knife; one cut, scatters, bins; cut words (ids planned for its sections with minor ids 3-7, 9 and 13)"
   },
   {
    "roadmap": "Mathlib",
