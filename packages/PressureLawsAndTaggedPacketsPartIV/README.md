@@ -12,7 +12,7 @@ Its headline theorems:
 
 PressureLawsAndTaggedPackets supplies the setting and the interfaces; PressureLawsAndTaggedPacketsPartII configurations and the cost class; PressureLawsAndTaggedPacketsPartIII arenas, Frobenius elements, Witt prisms, the prism statement and the world and tag rules; DiophantineApproximationAndTranscendence simultaneous Dirichlet approximation; ArithmeticTensorProductFormula and StandardDistributions the Gaussian width and the multivariate t law.
 
-Below, Layer 1 derives the calculus of the flow laws; Layer 2 builds kits, their setups and estates and proves the pressure laws; Layer 3 treats primes in windows, a recurrence over periods, the harvest and the rebates; Layer 4 counts lattice points by tilings, proves the Gaussian coupons and assembles every interface for the setup of a kit; Layer 5 treats slope sectors, their mass and fresh sector desks.
+Below, Layer 1 gathers the calculus of the flow laws; Layer 2 builds kits, their setups and estates and proves the pressure laws; Layer 3 treats primes in windows, a recurrence over periods, the harvest and the rebates; Layer 4 counts lattice points by tilings, proves the Gaussian coupons and assembles every interface for the setup of a kit; Layer 5 treats slope sectors, their mass and fresh sector desks.
 
 ## Conventions
 
@@ -32,7 +32,7 @@ Below, Layer 1 derives the calculus of the flow laws; Layer 2 builds kits, their
   | §2(b) | 2.12(a) | the pressure laws for costs with arenas |
   | — | 4.12 | every interface for the setup of a kit |
 
-  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The clause labels are those the other parts cite, except that §2(b) is 2.12(a), since it needs the four classes of 2.3, which need the definitions of 2.2; the clauses 1.1(o), 2.2(o), 2.2(c), 2.12(b), 3.6(c), 3.7(b), 4.9(b), 5.10(g), 5.10(h) and 5.11(b), and the API bullets, have no counterpart in that numbering.
+  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family, for n from 1 to 11, means the section with minor id n here and its clause (x). The clause labels are those the other parts cite, except that §2(b) is 2.12(a), since it needs the four classes of 2.3, which need the definitions of 2.2; the clauses 1.1(o), 2.2(o), 2.2(c), 2.12(b), 3.6(c), 3.7(b), 4.9(b), 5.10(g), 5.10(h) and 5.11(b), and the API bullets, have no counterpart in that numbering.
 - **Fields and places.** As in PressureLawsAndTaggedPackets (Conventions): K, L, F are number fields, n_K = [K : ℚ], wt_K = 1/n_K, R_K = log|d_K|/n_K, Arch K is the set of ring maps K → ℂ, har_σ(x) = Re σ(x) + Im σ(x) is the Hartley coordinate, and a finite place is v = (p, ι_v) with ι_v : K → ℂ_p a ring map. p is *unramified* in K when p ∤ d_K. For K Galois and v : K → ℂ_p, Frob_v is the Frobenius element of PressureLawsAndTaggedPacketsPartIII 3.6(a), and products in Gal(K/ℚ) are compositions: v ∘ Frob_v^j σ is x ↦ v(Frob_v^j(σ(x))).
 - **Bands.** A band b = (a, b) has 0 < a < b, with ℓ_b = log(b/a) and μ_b = 1/a − 1/b; rangeLog f = log#range(f) (PressureLawsAndTaggedPackets, Conventions).
 - **Tests and flows.** Reads, tests, ≤ on tests, flows, contexts, Q_c, ent_c, reveals and the flow laws are those of PressureLawsAndTaggedPackets §§1.6–1.8. For a test t on Ω and g : Ω′ → Ω, t∘g is t pulled back along g. Starts are maps s : I → ℝ; s + x adds x to every start and (d)_i is the constant start d.
@@ -45,7 +45,7 @@ Below, Layer 1 derives the calculus of the flow laws; Layer 2 builds kits, their
 
 ## Layer 1: the flow calculus
 
-This layer derives, from the flow laws alone, the calculus of costs and entropies that every later part of the family uses: the order on tests, monotonicity and shift invariance, growth under shifted reads, products and additive tests, and the calculus of ent.
+This layer derives from the flow laws alone, or cites from PressureLawsAndTaggedPacketsPartXI §0.15, the calculus of costs and entropies that the later layers and the later parts of the family use: the order on tests, monotonicity and shift invariance, growth under shifted reads, products and additive tests, and the calculus of ent.
 
 ### 1.1 Consequences of the flow laws
 
@@ -63,31 +63,31 @@ The definitions are these, for a test t on a set Ω (PressureLawsAndTaggedPacket
 
 (b) For s ≤ s′, Q(v, s, reveals(s′)) = Σ_i (s′_i − s_i)·e_i. If s_i ≤ d for all i, then Q(v, s, exact(d, f)) = Σ_i (d − s_i)·e_i for injective f, and Q(v, s, t) ≤ Σ_i (d − s_i)·e_i for t bounded by d.
 
-(c) Q(v, s + x, t shifted by x) = Q(v, s, t) for every real x.
+(c) Q(v, s + x, t shifted by x) = Q(v, s, t) for every real x (PressureLawsAndTaggedPacketsPartXI §0.15(a), cited).
 
 (d) Q(v, (d)_i, exact(d + x, f)) ≤ x·ent(f) for x ≥ 0. If u ≤ exact(d, f) and x ≥ 0, then Q(v, s, t + u shifted by x) ≤ Q(v, s, t + u) + x·ent(f); if moreover u shifted by −x is ≤ t + reveals(s), then Q(v, s, t + u) ≤ Q(v, s, t) + x·ent(f).
 
 (e) On the product context c × c′ with starts (s, s′), t∘pr₁ costs Q_c(v, s, t) and u∘pr₂ costs Q_c′(v, s′, u). Let t be an additive test on an abelian group A, f : Ω_c → A and g : Ω_c′ → A. For h : Ω_c → A with t∘h ≤ reveals_c(s) and every test u′ on Ω_c, Q_c(v, s, t∘(f + h) + u′) = Q_c(v, s, t∘f + u′). For every test u on Ω_c′, Q_c(v, s, t∘f) + Q_c′(v, s′, u) ≤ Q_(c×c′)(v, (s, s′), t∘(f ⊕ g) + u∘pr₂), with equality when t is bounded by some d ≤ s′_i for all i; in particular Q_c(v, s, t∘f) ≤ Q_(c×c′)(v, (s, s′), t∘(f ⊕ g)).
 
-(f) ent(f) ≥ 0, and so every desk has e ≥ 0 (PressureLawsAndTaggedPackets §1.8, cited); ent(f) ≤ ent(g) when g(y) = g(y′) implies f(y) = f(y′); ent(h∘f) ≤ ent(f), with equality for injective h; constant maps have ent 0; ent(f) = Σ_i e_i for injective f and ent(f) ≤ Σ_i e_i always; ent(y ↦ (f(y), g(y))) ≤ ent(f) + ent(g); on c × c′, ent((y, y′) ↦ (f(y), g(y′))) = ent_c(f) + ent_c′(g); for f : Ω_c → A, g : Ω_c′ → A (A an abelian group) and every u on Ω_c′, ent_c(f) + ent_c′(u) ≤ ent_(c×c′)((y, y′) ↦ (f(y) + g(y′), u(y′))).
+(f) ent(f) ≥ 0, and so every desk has e ≥ 0 (PressureLawsAndTaggedPackets §1.8, cited); ent(f) ≤ ent(g) when g(y) = g(y′) implies f(y) = f(y′); ent(h∘f) ≤ ent(f), with equality for injective h, and constant maps have ent 0 (PressureLawsAndTaggedPacketsPartXI §0.15(c), cited); ent(f) = Σ_i e_i for injective f and ent(f) ≤ Σ_i e_i always; ent(y ↦ (f(y), g(y))) ≤ ent(f) + ent(g), and on c × c′, ent((y, y′) ↦ (f(y), g(y′))) = ent_c(f) + ent_c′(g) (PressureLawsAndTaggedPacketsPartXI §0.15(c), cited); for f : Ω_c → A, g : Ω_c′ → A (A an abelian group) and every u on Ω_c′, ent_c(f) + ent_c′(u) ≤ ent_(c×c′)((y, y′) ↦ (f(y) + g(y′), u(y′))) (the triangular law, PressureLawsAndTaggedPacketsPartXI §0.15(d), cited).
 
 Route (T1).
-- Three facts on a convex φ : ℝ → ℝ. If φ(x + a(y − x)) ≤ C + a·D for every a ≥ 1, then φ(y) ≤ φ(x) + D: y lies between x and x + a(y − x), so φ(y) ≤ (1 − 1/a)φ(x) + C/a + D, and a → ∞. If φ is constant, equal to k, on [d, ∞), then k ≤ φ(0): otherwise the slopes of φ would decrease across d. A convex φ bounded above on ℝ is constant.
+- Two facts on a convex φ : ℝ → ℝ. If φ(x + a(y − x)) ≤ C + a·D for every a ≥ 1, then φ(y) ≤ φ(x) + D: y lies between x and x + a(y − x), so φ(y) ≤ (1 − 1/a)φ(x) + C/a + D, and a → ∞. If φ is constant, equal to k, on [d, ∞), then k ≤ φ(0): otherwise the slopes of φ would decrease across d.
 - (o) From the definitions of PressureLawsAndTaggedPackets §1.6: the relation Can of a sum contains those of its summands, a read determined at depth e is determined at every lower depth, and a constant map is determined by every test.
 - (a) Nonnegativity is cited; the rest is the laws empty and mono, using t ≤ u ≤ u + reveals(s).
 - (b) The law ready at t = 0. For injective f, exact(d, f) and reveals((d)_i) are each ≤ the other (each symbol is a function of the identity, which f determines), and a test bounded by d is ≤ reveals((d)_i).
-- (c) x ↦ Q(v, s + x, t shifted by x) is convex by the law convex (every start moving) and bounded above by (b): with D above every s_i and t bounded by E, by Σ_i (max(D, E) − s_i)·e_i. So it is constant.
-- (d) The first clause is the law aligned at starts 0 moved by (c). For the second, z ↦ Q(v, s, t + u shifted by z) is convex (starts fixed); for a ≥ 1 and E above the starts, the depths of t and d, t + u shifted by ax is ≤ reveals((E)_i) + exact(E + ax, f), so by ready and the first clause its cost is at most Σ_i (E − s_i)·e_i + ax·ent(f), and the first fact on convex functions gives the claim. The third clause is the second applied to u shifted by −x, with (a).
+- (c) is cited.
+- (d) The first clause is the law aligned at starts 0 moved by (c). For the second, z ↦ Q(v, s, t + u shifted by z) is convex (starts fixed); for a ≥ 1 and E above the starts, the depths of t and d, t + u shifted by ax is ≤ reveals((E)_i) + exact(E + ax, f), so by ready and the first clause its cost is at most Σ_i (E − s_i)·e_i + ax·ent(f), and the first fact on convex functions gives the claim. The third clause is the second applied to u shifted by −x, with (a). At u = exact(d, f) and x = d ≥ 0, with every s_i ≥ 0 (so that exact(0, f) ≤ reveals(s)), the third clause is the growth bound of PressureLawsAndTaggedPacketsPartXI §0.15(b); here it holds for every u ≤ exact(d, f) and all starts.
 - (e) The law prod with one test 0 gives the first sentence. Additivity gives t∘(f + h) ≤ t∘f + t∘(−h) and t∘f ≤ t∘(f + h) + t∘h, and t∘(−h) ≤ t∘h, a constant being free; (a) then gives the second. In the bounded case t∘g∘pr₂ ≤ reveals(s′), so the second sentence on c × c′ for f∘pr₁ and h = g∘pr₂, with prod, gives equality. In general move the starts of c′ by x and shift u∘pr₂ by x: the cost is convex in x (law convex), constant for large x, where it equals the bounded case, by (c) on c′; the second fact on convex functions at x = 0 gives the inequality.
-- (f) ent(f) = Q(none, 0, exact(1, f)). Monotonicity is (a), exact(1, f) being ≤ exact(1, g) when f factors through g; injective f is (b). For pairs, exact(1, (f, g)) and exact(1, f) + exact(1, g) are each ≤ the other, and the third clause of (d) with x = 1 applies, exact(0, g) being ≤ reveals(0). Products are the law prod; the last inequality is (e) for the exact read at depth 1 of the identity of A, which is additive; and e = ent(id), so e ≥ 0 by the cited nonnegativity of ent.
+- (f) ent(f) = Q(none, 0, exact(1, f)). The bound by ent(g) is (a), exact(1, f) being ≤ exact(1, g) when f factors through g; injective f, and the bound by Σ_i e_i, are (b) at s = 0 and d = 1, exact(1, f) being bounded by 1; and e = ent(id), so e ≥ 0 by the cited nonnegativity of ent. The composition, constant, pair, product and triangular clauses are cited.
 
 The flow entropy is a price, not a Shannon entropy: (f) is its whole calculus here, and the entropy inequalities of probability are not used.
 
-*Needs:* PressureLawsAndTaggedPackets §§1.6, 1.7 and 1.8; Mathlib `ConvexOn`, `Multiset`.
+*Needs:* PressureLawsAndTaggedPackets §§1.6, 1.7 and 1.8; PressureLawsAndTaggedPacketsPartXI §0.15; Mathlib `ConvexOn`, `Multiset`.
 
 Locators: OAI26lib RC/Flow/Test.lean (Test.pull, Test.shift, Test.Bounded, Test.Additive), RC/Flow/TestLemmas.lean (the calculus of ≤: Test.add_le, Test.exact_le, Test.pull_mono, Test.shift_mono, Test.le_shift, Test.pull_const, Test.exists_bounded, Test.Additive.add, Test.additive_exact_id), RC/Flow/Raw.lean (Flow.Laws), RC/Flow/Motion.lean (Q_mono, Q_eq_zero, Q_add_eq, Q_reveals, Q_exact_inj, Q_bound, Q_shift, Q_aligned, Q_growth, Q_add_le, Q_prod_fst, Q_pull_free, Q_free_snd, Q_triangular, Q_delete, ent_mono, ent_comp_eq, ent_const, ent_inj, ent_le, ent_pair_le, ent_prod, ent_triangular, e_nonneg); proved in the collection's Lean development.
 
-*Status:* definitions; (o) and (a)–(f) T1.
+*Status:* definitions; (c) and the clauses of (a) and (f) marked cited are citations; the rest of (o) and (a)–(f) T1.
 
 **Checks.**
 
@@ -101,7 +101,7 @@ The one-desk and two-desk contexts with ent(id) = e and e₁ + e₂; the exact r
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §§1.6, 1.7 and 1.8.
+1.1 needs PressureLawsAndTaggedPackets §§1.6, 1.7 and 1.8 and PressureLawsAndTaggedPacketsPartXI §0.15.
 
 ## Layer 2: kits, estates and the pressure laws
 
@@ -270,7 +270,7 @@ Route (T1).
 - A step: for a : I → A, δ and ε > 0 some b has p_b − δ ≈_ε p_(a_i) for every i. Indeed (a) at ε/2 gives large t with t ≈_(ε/2) p_(a_i), and the source gives b with |p_b − (t + δ)| ≤ ε/2.
 - (c) Induction on s; for s empty, R = 0. To add i to s, take (a, R) for s at ε/3, δ = ε/3, an integer L > R/δ and, by the step, b with p_b − δ ≈_(δ/L) p_(a_j) for j ∈ s; put a_i = b and R′ = (L + 1)·p_b. For x, write x_i = u + z·p_b with u ∈ [0, p_b], take t ∈ [0, R] for x − u, n = ⌊t/δ⌋ ≤ L and t′ = u + n·p_b: t′ − x_i is a multiple of p_b, and for j ∈ s, t′ − x_j = (t − (x_j − u)) + n·(p_b − δ) + (n·δ − t), the three terms ≈ within ε/3 each.
 - (d) Take (a, R) of (c) for s = I at ε. If every i failed with a = a_i, for some M_i and x_i, choose d above all M_i with every t ≥ d coloured, and t ∈ [0, R] for (x_i − d)_i: the colour of t + d contradicts the failure.
-- (e) (d) at δ/4 gives i and a; cover [0, p_a] by finitely many balls of radius δ/4 with centres y_j and take f_j ≥ M of colour i with f_j − (y_j − δ/2) ≈_(δ/4) p_a. A point x, reduced modulo p_a into [0, p_a] and within δ/4 of y_j, has a translate by a multiple of p_a at distance < δ/2 from f_j + δ/2.
+- (e) (d) at δ/4 gives i and a; cover [0, p_a] by finitely many open balls of radius δ/4 with centres y_j and take f_j ≥ M of colour i with f_j − (y_j − δ/2) ≈_(δ/4) p_a. A point x, reduced modulo p_a into [0, p_a] and at distance less than δ/4 from y_j, has a translate by a multiple of p_a at distance < δ/2 from f_j + δ/2.
 
 *Needs:* §3.4; DiophantineApproximationAndTranscendence §0.4; Tau Ceti `TauCeti.simultaneous_dirichlet`; Mathlib `Chebyshev.tendsto_theta_div_atTop`.
 
@@ -375,21 +375,21 @@ For a map e : G → E into a finite-dimensional real normed space with Lebesgue 
 
 (b) If G has a ℤ-basis (b_j) and additive e_i : G → ℝ (i in a set of the same size) have |det(e_i(b_j))| = e^v, then g ↦ (e_i(g))_i has a tiling of volume e^v in ℝ^I with the sup norm, of radius 1 + Σ_j sup_i |e_i(b_j)|.
 
-(c) For a number field K and every family (β_σ) of elements of K indexed by Arch K, |det(har_σ(β_τ))|² = |disc(β)|, since Σ_σ har_σ(x)·har_(σ̄)(y) = Tr(xy). So x ↦ (har_σ(x))_σ on O_K has tilings of volume |d_K|^(1/2) in ℝ^(Arch K) with the sup norm, and the radius r_K (PressureLawsAndTaggedPackets §2.12, the radius of a chosen such tiling within 1 of the infimum) is defined. For c, s, w : Arch K → ℝ let box(c, s) = {x ∈ O_K : |har_σ(x) − c_σ| ≤ s_σ/2 for all σ}. If it is nonempty and s_σ + 2r_K ≤ e^(w_σ) for all σ, then log#box(c, s) ≤ Σ_σ w_σ − n_K·R_K/2; if e^(w_σ) + 2r_K ≤ s_σ for all σ, then box(c, s) is nonempty and Σ_σ w_σ − n_K·R_K/2 ≤ log#box(c, s).
+(c) For a number field K and every family (β_σ) of elements of K indexed by Arch K, |det(har_σ(β_τ))|² = |disc(β)|, since Σ_σ har_σ(x)·har_(σ̄)(y) = Tr(xy). So x ↦ (har_σ(x))_σ on O_K has tilings of volume |d_K|^(1/2) in ℝ^(Arch K) with the sup norm, and the radius r_K (PressureLawsAndTaggedPackets §2.12, the radius of a chosen such tiling within 1 of the infimum) is defined. For c, s, w : Arch K → ℝ let box(c, s) = {x ∈ O_K : |har_σ(x) − c_σ| ≤ s_σ/2 for all σ}. If it is nonempty and s_σ + 2r_K ≤ e^(w_σ) for all σ, then log#box(c, s) ≤ Σ_σ w_σ − n_K·R_K/2; if e^(w_σ) + 2r_K ≤ s_σ for all σ, then box(c, s) is nonempty and Σ_σ w_σ − n_K·R_K/2 ≤ log#box(c, s) (PressureLawsAndTaggedPacketsPartXII §0.4(b), cited).
 
 (d) For I nonempty and r > 0: vol{x ∈ ℝ^I : RMS(x, r)} ≤ exp(#I·(log r + gv)); if #I = 2n, it is ≥ exp(#I·(log r + gv) − (log n + 1)); and if g ≥ 10 and span(g) divides #I, vol{x : RMS(x, r) and |x_i| ≤ r·e^g for all i} ≥ exp(#I·(log r + gv − 4e^(−g))).
 
 Route.
 - (a) (T1) is the packing and covering by a tile of SieveMethodsAndPrimePatterns §0.12 with x_g = e(g): the translates e(g) + T, g ∈ s, are disjoint of volume e^v and lie in B, respectively cover B.
 - (b) (T1) The half-open parallelepiped spanned by the vectors (e_i(b_j))_i is a fundamental domain of volume |det| (Mathlib `ZSpan.fundamentalDomain`, `ZSpan.exist_unique_vadd_mem_fundamentalDomain`, `ZSpan.volume_fundamentalDomain`), inside the ball of radius Σ_j sup_i |e_i(b_j)|; the radius is raised to at least 1.
-- (c) (T1) The pairing identity: har_σ̄(y) = Re σy − Im σy, so har_σ(x)·har_σ̄(y) = Re(σ(x)σ(y)) + (Im σx·Re σy − Re σx·Im σy); the second term changes sign from σ to σ̄ and vanishes at real σ, so the sum over σ is Σ_σ Re(σ(x)σ(y)) = Tr(xy). With H = (har_σ(β_τ)) and H′ = (har_σ̄(β_τ)), Hᵀ·H′ = (Tr(β_τ β_τ′)), whose determinant is disc(β), and H′ is H with its rows permuted, so |det H|² = |disc(β)|; then (b) for an integral basis, |d_K| being its discriminant, gives the tilings. Mathlib `NumberField.mixedEmbedding.covolume_integerLattice` gives the same volume through the mixed embedding, of covolume 2^(−r₂)·|d_K|^(1/2), composed with the linear map that is the identity at the real places and z ↦ (Re z + Im z, Re z − Im z) at the complex ones, of determinant ±2^(r₂). The box bounds are (a) for the chosen tiling, with B the rectangle about c of sides e^(w_σ), of volume e^(Σ_σ w_σ).
+- (c) (T1) The pairing identity: har_σ̄(y) = Re σy − Im σy, so har_σ(x)·har_σ̄(y) = Re(σ(x)σ(y)) + (Im σx·Re σy − Re σx·Im σy); the second term changes sign from σ to σ̄ and vanishes at real σ, so the sum over σ is Σ_σ Re(σ(x)σ(y)) = Tr(xy). With H = (har_σ(β_τ)) and H′ = (har_σ̄(β_τ)), Hᵀ·H′ = (Tr(β_τ β_τ′)), whose determinant is disc(β), and H′ is H with its rows permuted, so |det H|² = |disc(β)|; then (b) for an integral basis, |d_K| being its discriminant, gives the tilings. Mathlib `NumberField.mixedEmbedding.covolume_integerLattice` gives the same volume through the mixed embedding, of covolume 2^(−r₂)·|d_K|^(1/2), composed with the linear map that is the identity at the real places and z ↦ (Re z + Im z, Re z − Im z) at the complex ones, of determinant ±2^(r₂). The box bounds are cited.
 - (d) (T2) For the upper bound, the product of two copies of the region lies in the region of dimension 2·#I, and the volume of the ball of even dimension 2m and radius R is π^m·R^(2m)/m! (Mathlib `InnerProductSpace.volume_ball`), with m(log m − 1) ≤ log m! ≤ m(log m − 1) + log m + 1 for m ≥ 1; for the clip, products over blocks of span(g) coordinates (AN/RMSVol.lean, AN/Shuffle.lean).
 
-*Needs:* PressureLawsAndTaggedPackets §§1.10, 2.8 and 2.12; SieveMethodsAndPrimePatterns Layer 0; Mathlib `ZSpan.fundamentalDomain`, `ZSpan.exist_unique_vadd_mem_fundamentalDomain`, `ZSpan.volume_fundamentalDomain`, `NumberField.mixedEmbedding.covolume_integerLattice`, `Algebra.discr`, `Algebra.trace`, `InnerProductSpace.volume_ball`.
+*Needs:* PressureLawsAndTaggedPackets §§1.10, 2.8 and 2.12; PressureLawsAndTaggedPacketsPartXII §0.4; SieveMethodsAndPrimePatterns Layer 0; Mathlib `ZSpan.fundamentalDomain`, `ZSpan.exist_unique_vadd_mem_fundamentalDomain`, `ZSpan.volume_fundamentalDomain`, `NumberField.mixedEmbedding.covolume_integerLattice`, `Algebra.discr`, `Algebra.trace`, `InnerProductSpace.volume_ball`.
 
 Locators: OAI26lib AN/Tiling.lean (Tiling, card_upper, card_lower, tiling_basis), AN/Box.lean (hart_det, integerTiles_exists, rad, box, box_upper, box_lower), AN/Hartley.lean (hart, har, hart_pairing, rdLog), AN/RMSVol.lean (gaussianVol, rms_volume_upper, rms_volume_lower, spanN, clipped_vol); proved in the collection's Lean development.
 
-*Status:* definitions; (a)–(c) T1; (d) T2.
+*Status:* definitions; (a), (b) and (c) T1, the box bounds of (c) being cited; (d) T2.
 
 **Checks.**
 
@@ -453,7 +453,7 @@ Locators: OAI26lib AN/Step.lean (analyticStep), DT/Bloom.lean (bloom), RP/Rebate
 
 ### Dependencies
 
-4.8 needs PressureLawsAndTaggedPackets §§1.10, 2.8 and 2.12 and SieveMethodsAndPrimePatterns §0.12. 4.9 needs 4.8, PressureLawsAndTaggedPackets §§1.10, 1.11, 2.5, 2.8 and 2.12, and PressureLawsAndTaggedPacketsPartIII 3.6; its clause (b) is the one that needs PressureLawsAndTaggedPacketsPartIII 3.6. 4.12 needs 2.2, 2.3, 2.12, 3.6, 3.7, 4.9, PressureLawsAndTaggedPackets §§2.11 and 5.8, PressureLawsAndTaggedPacketsPartII 1.13; PressureLawsAndTaggedPacketsPartIII 1.3; and PressureLawsAndTaggedPacketsPartIII 4.9; its clause (b) is the one that needs PressureLawsAndTaggedPacketsPartII 1.13; PressureLawsAndTaggedPacketsPartIII 1.3.
+4.8 needs PressureLawsAndTaggedPackets §§1.10, 2.8 and 2.12, PressureLawsAndTaggedPacketsPartXII §0.4 and SieveMethodsAndPrimePatterns §0.12; its clause (c) is the one that needs PressureLawsAndTaggedPacketsPartXII §0.4. 4.9 needs 4.8, PressureLawsAndTaggedPackets §§1.10, 1.11, 2.5, 2.8 and 2.12, and PressureLawsAndTaggedPacketsPartIII 3.6; its clause (b) is the one that needs PressureLawsAndTaggedPacketsPartIII 3.6. 4.12 needs 2.2, 2.3, 2.12, 3.6, 3.7, 4.9, PressureLawsAndTaggedPackets §§2.11 and 5.8, PressureLawsAndTaggedPacketsPartII 1.13; PressureLawsAndTaggedPacketsPartIII 1.3; and PressureLawsAndTaggedPacketsPartIII 4.9; its clause (b) is the one that needs PressureLawsAndTaggedPacketsPartII 1.13; PressureLawsAndTaggedPacketsPartIII 1.3.
 
 ## Layer 5: slope sectors, their mass and fresh sector desks
 
@@ -548,25 +548,26 @@ The empty slope space; the interval [−1, 1] of mass 1/√2; the constant c_1 =
 
 ## Downstream consumers
 
-A citation "§n" or "§n(x)" of this roadmap in the other parts of the family refers to the section with minor id n (Conventions).
-- Within the family: PressureLawsAndTaggedPacketsPartXI uses 1.1, with its clauses (a) and (f), 2.2 and 4.8(c); PressureLawsAndTaggedPacketsPartV builds its decks on the flow calculus 1.1(a)–(f) and the bounded, shifted and additive tests of 1.1; PressureLawsAndTaggedPacketsPartX builds on 2.2, 2.3, 2.12 and 4.8(c); PressureLawsAndTaggedPacketsPartXII on 2.2, 2.3, 2.12, 3.6, 3.7, 4.8 and 4.9.
+A citation "§n" or "§n(x)" of this roadmap in the other parts of the family, n from 1 to 11, refers to the section with minor id n (Conventions).
+- Within the family: PressureLawsAndTaggedPacketsPartV builds its decks on the flow calculus 1.1(a)–(f) and the bounded, shifted and additive tests of 1.1; PressureLawsAndTaggedPacketsPartX builds on 2.2, 2.3, 2.12 and 4.8(c).
 - Beyond the family, ActivationOfProjectedProducts (its Parts I, II and IV: 1.1(a), (c), (d), 2.2, 2.3(a), 5.10(a), (c)–(f) and 5.11), SimultaneousArithmeticRealization (its Parts I–V: 2.2 with traffic, 2.3(a), 3.6(b), 3.7, 5.10(a), (b), (f) and 5.11), SimultaneousFeasibilityOfPrices (its Part I: 1.1(o)), RestrictionSpacesOfStations (its Parts IV and V: 3.7), GlobalAndLocalRegisters (its Parts I, III and IV: the Conventions, 1.1 and 1.1(e)), ObstructionToMixing (its Part II: 5.10) and InterpolationAtRetainedPlaces (its Parts I–V: 1.1, 1.1(f), 2.2, 2.3(a), 3.6, 3.7, 4.8(b)–(c), 5.10(a), (c), (f) and 5.11) are written on the sections named.
 - The library's AN/Step.lean composes 3.6, 3.7 and 4.9 as 4.12 does; its sector-type calculus (lean/OAI/NumberTheory/EllipticRank/ANG) and EllipticRank/Apex consume the fresh sector desks of 5.11.
 
 ## Scope and ownership
 
 This roadmap owns:
-- bounded, shifted and additive tests, the order calculus 1.1(o) and the consequences of the flow laws for every flow (1.1);
+- bounded, shifted and additive tests, the order calculus 1.1(o) and the consequences of the flow laws for every flow that 1.1 states without citing them (1.1);
 - clocks, the horizon, light maps, shots, bills, reels, quotes and prices, pulses, rolls, stocks, ready reels, stations, labs and the lab's price of a reel, kits and the setup of a kit, flux, potential, budget, tight credits, cap, heights and liquid prices, hot labs, watching, estates and traffic, the existence of a kit with an estate (2.2), the four classes for its setup (2.3) and the pressure laws for costs with arenas (2.12);
 - primes in windows of log p (3.4), sources of periods and the recurrence over periods (3.5), the shadow bound and the harvest (3.6), and the rebates (3.7);
-- tilings of volume e^v and their counts for every map e, the tilings of O_K in Hartley coordinates with the box bounds, and the volumes of RMS regions (4.8); the Gaussian coupons (4.9); and the composition of every interface for the setup of a kit (4.12);
+- tilings of volume e^v and their counts for every map e, the determinant of the Hartley coordinates and the tilings of O_K in them, and the volumes of RMS regions (4.8); the Gaussian coupons (4.9); and the composition of every interface for the setup of a kit (4.12);
 - slope sectors, their cones, faces and normals, the angular measure, mass, the polar form of Λ on Mom, the width increment over a sector, mass as chamber weight, and the identification of the angular measure with a multivariate t law (5.10); fresh sector desks (5.11).
 
-The order calculus of 1.1(o) continues PressureLawsAndTaggedPackets §1.6, which states reflexivity, S ≤ S + T, pull-backs and lower depths; 1.1(o) cites these four facts and states the rest of the calculus that the consequences of the flow laws use. The nonnegativity of Q, of ent and of e in 1.1(a) and (f) is cited from PressureLawsAndTaggedPackets §1.8.
+The order calculus of 1.1(o) continues PressureLawsAndTaggedPackets §1.6, which states reflexivity, S ≤ S + T, pull-backs and lower depths; 1.1(o) cites these four facts and states the rest of the calculus that the consequences of the flow laws use. The nonnegativity of Q, of ent and of e in 1.1(a) and (f) is cited from PressureLawsAndTaggedPackets §1.8. Shift invariance (1.1(c)) and the composition, constant, pair, product and triangular clauses of 1.1(f) are those of PressureLawsAndTaggedPacketsPartXI §0.15(a), (c) and (d), cited; the third clause of 1.1(d) contains the growth bound of PressureLawsAndTaggedPacketsPartXI §0.15(b) as its case u = exact(d, f), x = d with starts ≥ 0, and holds for every u ≤ exact(d, f) and all starts. PressureLawsAndTaggedPacketsPartXII §0.2(e) states parts of 1.1 for the flow of a setup with Grading; 1.1 states them for every flow with the flow laws. The box bounds of 4.8(c) are PressureLawsAndTaggedPacketsPartXII §0.4(b), cited; 4.8(c) adds the determinant identity and the tilings of O_K behind them.
 
 It cites and does not restate:
 - scenes, frames, cells, Λ with mass and moment, signal models, W(A), worlds, Hit, Tag, Quiet and Carries (PressureLawsAndTaggedPackets §§1.1–1.5); reads, tests, ≤, flows, contexts, the flow laws, setups, desks, tickets, tags, PowerTag, Vanish and batches (its §§1.6–1.10); the world rules, the tag rule and WAPI (its §2.1); the classes Probing, Grading, Angular, Sensors and Laws, Harvest, Rebates and Gaussian (its §§2.2–2.8); Destruction and r_F (its §§2.11 and 2.12); destruction from the pressure laws, harvest and rebates (its §5.8);
 - configurations, rate and the cost class with clusters and certificates (PressureLawsAndTaggedPacketsPartII 1.2 and 1.3), modular prices of a scene (PressureLawsAndTaggedPacketsPartII 1.13);
+- shift invariance, the composition, constant, pair and product laws of the flow entropy and its triangular law (PressureLawsAndTaggedPacketsPartXI §0.15(a), (c) and (d)), in 1.1(c) and (f); the bounds on the number of integers of a number field in a Hartley box (PressureLawsAndTaggedPacketsPartXII §0.4(b)), in 4.8(c);
 - realizable profiles and their compactness, arenas and Arenas for C, arenas from modular prices, Frobenius elements and places with residue maps, Witt prisms with PrismAPI, the prism statement, branch kernels, the tag rule and WAPI (PressureLawsAndTaggedPacketsPartIII 1.1, 1.2, 1.3, 3.6, 3.7, 3.8 and 4.9);
 - the compactness of norm profiles of reduced products (MetricUltraproductsOfNormedRings §4.3), through PressureLawsAndTaggedPacketsPartIII 1.1;
 - the Gaussian width (ArithmeticTensorProductFormula §1.1) and its far-point limit (its §1.2(c)), which is the case N = {e} of LowRankRandomizedAndTensorApproximation §3.6; the density of Λ in every dimension (ArithmeticTensorProductFormulaPartII §1.4(g));
@@ -625,6 +626,14 @@ Boundaries:
 - 3.6(a): Frobenius elements at v for Galois K, unique and of order f_p at unramified p; 3.6(b): for every number field, finite places (p, v) with a ring map r : O_K → ℤ/p and |v(x) − r(x)| < 1 on O_K.
 - 3.7: Witt prisms at (v, J), PrismAPI, and their consequences (overlaps at unramified p); 3.8: PrismAPI holds.
 - 4.9(a): branch kernels of W(A) ⊗ O_K and products of powers of branch elements; 4.9(c): PrismAPI gives WAPI; 4.9(d): WAPI holds.
+
+### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartXI
+
+- §0.15, for every flow with the flow laws and contexts c, c′: (a) Q(v, s + x, t shifted by x) = Q(v, s, t) for every real x; (c) ent(h∘f) ≤ ent(f), with equality for injective h, ent 0 for constant maps, ent(y ↦ (f(y), g(y))) ≤ ent(f) + ent(g), and ent((y, y′) ↦ (f(y), g(y′))) = ent_c(f) + ent_c′(g) on c × c′; (d) the triangular law ent_c(f) + ent_c′(u) ≤ ent_(c×c′)((y, y′) ↦ (f(y) + g(y′), u(y′))) for f, g into an abelian group (1.1(c), (f)).
+
+### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartXII
+
+- §0.4(b): for a number field K and c, s, w : Arch K → ℝ, with box(c, s) = {y ∈ O_K : |har_σ(y) − c_σ| ≤ s_σ/2 for all σ} and r_K the tiling radius of PressureLawsAndTaggedPackets §2.12: if box(c, s) is nonempty and s_σ + 2r_K ≤ e^(w_σ) for all σ, then log#box(c, s) ≤ Σ_σ w_σ − n_K·R_K/2; if e^(w_σ) + 2r_K ≤ s_σ for all σ, then box(c, s) is nonempty and Σ_σ w_σ − n_K·R_K/2 ≤ log#box(c, s) (4.8(c)).
 
 ### From TauCetiRoadmap.MetricUltraproductsOfNormedRings
 
