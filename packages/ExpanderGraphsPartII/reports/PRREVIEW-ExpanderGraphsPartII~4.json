@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExpanderGraphsPartII~4",
+  "head": "10aee75afb6a511db11ef7643d1a563d3074b59a",
+  "pr": 8092,
+  "folder": "ExpanderGraphsPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 100 changed lines since d8f7601. Checked the added supplier sections 2.1 (unique neighbours and peeling) and 3.3 (unbalanced random bipartite expanders) and their 7 Lean declarations: every statement, route and Check recomputed; the 2.1 Checks evaluated by decide; the 3.3 Checks and the consumer's parameters (ArithmeticTensorProductFormulaPartVIII 5.1-5.2) computed. The seeded sample falls in the changed text at 2.1 and 3.3, which cite no source; their routes were checked as complete derivations. Elaboration succeeds with sorry warnings only. Dependency check: 0 problems. Section check: 0 findings. The only automatic failures are the TeX scanners, on untouched lines of 3.2. Ownership checked against the expander roadmaps on main and open: nothing shared. The merge-base record is kept (insertions only).",
+  "text": "24753c91ba36cb6f",
+  "supplier_gaps": "add"
+ }
+}
