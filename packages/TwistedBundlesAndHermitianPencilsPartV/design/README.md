@@ -1,7 +1,7 @@
 # Roadmap: twisted bundles and hermitian pencils, part V: Frobenius on jets, the endpoint statements and the exclusion statement
 
-**Summary.** The results this roadmap serves are two theorems in positive characteristic that the
-planned roadmap DivisorClassesOnSurfacesOverFiniteFields is to state given named inputs: for a smooth
+**Summary.** The results this roadmap serves are two theorems in positive characteristic that
+DivisorClassesOnSurfacesOverFiniteFields states given named inputs: for a smooth
 projective scheme of dimension at most two over a finite field F and a prime ℓ other than the
 characteristic, classes of line bundles span the part of H²(X_F̄, ℚ_ℓ(1)) fixed by Frobenius; and, for
 an abelian variety over a global function field, the Tate–Shafarevich group is finite and the Birch and
@@ -10,7 +10,8 @@ derives the first from its exclusion statement, a uniform bound on Brauer images
 surfaces over an algebraic closure of 𝔽_p. This fifth part of that series derives the exclusion
 statement from bounded exponent of boards (RankGapsOnThickCrossesPartII), the geometric deformation
 statement (Part III) and the compression statement (Part IV), and proves the three endpoint statements
-from which Part IV derives compression.
+from which Part IV derives compression, together with the extraction statement on codes of
+RankTestsAndBlockApproximationPartII.
 
 The objects are a panel U over a field k of characteristic p > 0, a surface X with an ample curve
 D = {x = 0} carrying 2d marked points, with the thickenings D_m = {x^m = 0}, the jets X_j of a path of
@@ -36,8 +37,9 @@ The headline theorems are these.
   characteristic p has bounded exponent, the exclusion statement holds in characteristic p.
 
 TwistedBundlesAndHermitianPencils supplies the bound and the exclusion statement, Part III paths,
-dilated families and deformation data, Part IV the modules, jet templates and laws, and
-RankGapsOnThickCrosses with its Part II panels, boards, the cochain model and bounded exponent.
+dilated families and deformation data, Part IV the modules, jet templates and laws,
+RankTestsAndBlockApproximationPartII the extraction statement on codes, and RankGapsOnThickCrosses with
+its Part II panels, boards, the cochain model and bounded exponent.
 
 Below, Layer 0 states regularity under a general pull-back; Layer 1 gives returns from jets and the
 push and dilation laws; Layer 2 roots, rounding and comparison at the marks; Layer 3 stabilisers, the
@@ -176,10 +178,9 @@ identifiers appear only in Locator lines. OAI26TCD is cited by printed number an
 **(viii) Formal statements.** The pinned libraries have schemes, scheme Frobenius and its iterates,
 quasi-coherent cohomology, invertible sheaves and the degrees of vector bundles on curves. They lack
 the flags and panels of RankGapsOnThickCrosses, its cochain model of twisted lines and twisted
-bundles, the paths and dilated families of Part III and the jet templates of Part IV. So the
-acceptance test of this roadmap states in Lean the two statements that need none of them: the
-rounding identity of 7.1 in a commutative group, and the arithmetic of the scale in 11.1. Its
-module docstring records what each other headline lacks.
+bundles, the paths and dilated families of Part III and the jet templates of Part IV, and every
+headline of the Summary is stated on these. So the acceptance test of this roadmap states no theorem:
+its module docstring names, for each headline, the carriers the pins lack.
 
 ## Layer 0: regularity under a fixed pull-back
 
@@ -815,7 +816,8 @@ Layer 0 (its sections on direct images along affine morphisms and on Frobenius o
 
 Stabiliser bundles, extensions of copies of a rank-2 bundle by trivial ones, lift to every jet after
 every twist in a lattice. One bundle on a curve tracks every degree-zero line. With the rounding and
-the comparison of Layer 2 they give availability, and with Part IV the compression statement.
+the comparison of Layer 2 they give availability, and with Part IV and the extraction statement on
+codes the compression statement.
 
 ### 9.1 Stabilisers
 
@@ -1039,28 +1041,37 @@ closed in Assembly/TateSurface.lean (Endpoint.Available.functionBSD).
 
 Prove:
 
-- (a) the three named statements of Part IV hold: availability (TwistedBundlesAndHermitianPencilsPartIV
+- (a) the three endpoint statements of Part IV hold: availability (TwistedBundlesAndHermitianPencilsPartIV
   §2.4), good pushes (TwistedBundlesAndHermitianPencilsPartIV §3.1) and vanishing on dilated families
   (TwistedBundlesAndHermitianPencilsPartIV §3.2);
-- (b) the compression statement of TwistedBundlesAndHermitianPencilsPartIV §12.1 holds with no
-  hypothesis: for every algebraically closed field k of characteristic p, every panel U of degree d over
-  k with U.X smooth over k and all deformation data Δ for U (TwistedBundlesAndHermitianPencilsPartIII,
-  its section 24.1), there is A ∈ ℕ such that for every n ≥ 1 prime to p at which Δ is sufficient, every
-  root datum z of order n on Spec k and every curve-zero α ∈ H²(U.X, D_U; ℤ/n), there are g ∈ Gerb(U.X)
+- (b) the compression statement Comp(k) of TwistedBundlesAndHermitianPencilsPartIV §12.1 holds with no
+  hypothesis for every algebraically closed field k of characteristic p, and so does its geometric form:
+  for every such k, every panel U of degree d over k with U.X smooth over k and all deformation data Δ
+  for U (TwistedBundlesAndHermitianPencilsPartIII, its section 24.1), there is A ∈ ℕ such that for every
+  n ≥ 1 prime to p at which Δ is sufficient, every root datum z of order n on Spec k and every
+  curve-zero α ∈ H²(U.X, D_U; ℤ/n), there are g ∈ Gerb(U.X)
   carrying the pair class c_Δ·α along z pulled back to U.X (TwistedBundlesAndHermitianPencilsPartIV
   §0.3), r ≥ 1, and twisted bundles G_i (i < n) of index {0, …, r − 1} and charge g^i forming a family
   compressed of degree A (RankGapsOnThickCrossesPartII §15.2). Here c_Δ is the scalar of Δ.
 
-Route (T1). (a) is 11.1, 3.1 and 4.1. (b) TwistedBundlesAndHermitianPencilsPartIV §12.1 derives the
-compression statement from the three named statements, which hold by (a).
+Route (T1). (a) is 11.1, 3.1 and 4.1. (b) Let k be algebraically closed of characteristic p. The
+extraction statement Extract(k) of TwistedBundlesAndHermitianPencilsPartIV Conventions (v) holds: its
+clauses (i)–(iv) are RankTestsAndBlockApproximationPartII §§4.1–4.4, which hold over every field, and
+its clause (v), an extractor for k and every setup, is RankTestsAndBlockApproximationPartII §6.4, which
+asks #k ≥ 2d and so applies to the infinite field k for every d. TwistedBundlesAndHermitianPencilsPartIV
+§12.1 derives Comp(k) from the three endpoint statements, which hold by (a), and Extract(k); it derives
+the geometric form from Comp(k).
 
-*Needs:* 3.1; 4.1; 11.1; TwistedBundlesAndHermitianPencilsPartIV §§0.3, 2.4, 3.1, 3.2 and 12.1;
+*Needs:* 3.1; 4.1; 11.1; TwistedBundlesAndHermitianPencilsPartIV Conventions (v);
+TwistedBundlesAndHermitianPencilsPartIV §§0.3, 2.4, 3.1, 3.2 and 12.1;
 TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2; TwistedBundlesAndHermitianPencils
-Conventions (iii); TwistedBundlesAndHermitianPencils §4.4; RankGapsOnThickCrossesPartII §15.2.
+Conventions (iii); TwistedBundlesAndHermitianPencils §4.4; RankGapsOnThickCrossesPartII §15.2;
+RankTestsAndBlockApproximationPartII §§4.1–4.4 and 6.4.
 
 Locator: OAI26lib, Assembly/TateSurface.lean (Endpoint.PushGood.functionBSD, Endpoint.DilateVanish.functionBSD,
-Endpoint.Available.functionBSD, Carrier.Compression.functionBSD). Status: added; T1; the closed terms
-named are the formal library's.
+Endpoint.Available.functionBSD, Coding.Extraction.functionBSD, Carrier.Compression.functionBSD). Status:
+added; T1; the closed terms named are the formal library's, the last taking the four before it and the
+formal library's term for the common rank of Part IV.
 
 ### Examples
 
@@ -1083,9 +1094,10 @@ SchemeAndStackFoundations §3.3, SchemeAndStackFoundations Layer 2 (its section 
 AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle). 11.1
 uses 1.2, 7.3, 8.4, 9.2, 10.2, 10.3, TwistedBundlesAndHermitianPencilsPartIV §2.4,
 TwistedBundlesAndHermitianPencilsPartII Conventions (i) and Mathlib. 11.2 uses 3.1, 4.1, 11.1,
-TwistedBundlesAndHermitianPencilsPartIV §§0.3, 2.4, 3.1, 3.2 and 12.1,
-TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2, TwistedBundlesAndHermitianPencils
-Conventions (iii), TwistedBundlesAndHermitianPencils §4.4 and RankGapsOnThickCrossesPartII §15.2.
+TwistedBundlesAndHermitianPencilsPartIV Conventions (v), TwistedBundlesAndHermitianPencilsPartIV
+§§0.3, 2.4, 3.1, 3.2 and 12.1, TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2,
+TwistedBundlesAndHermitianPencils Conventions (iii), TwistedBundlesAndHermitianPencils §4.4,
+RankGapsOnThickCrossesPartII §15.2 and RankTestsAndBlockApproximationPartII §§4.1–4.4 and 6.4.
 
 ## Layer 4: the exclusion statement from bounded exponent
 
@@ -1135,8 +1147,9 @@ B have bounded exponent (RankGapsOnThickCrossesPartII §15.3), Δ be deformation
 (TwistedBundlesAndHermitianPencilsPartIII, its section 24.2), and f an endomorphism of the pair (X, D)
 with underlying morphism Q. Then the bound holds for (f, ℓ, q_B) (TwistedBundlesAndHermitianPencils §4.4)
 with constant κ·c_Δ: c_Δ is the scalar of Δ, and κ is given by bounded exponent at the degree A that
-compression gives for (the panel of B, Δ). The panel of B has U.X smooth over k, as compression asks;
-by 11.2(b) the compression statement holds for it.
+compression gives for (the panel of B, Δ). The panel of B has U.X smooth over k, as the geometric form
+of compression asks (TwistedBundlesAndHermitianPencilsPartIV §12.1 derives that form from the
+compression statement); by 11.2(b) that form holds for it.
 
 Route (T1 given the cited statements).
 
@@ -1251,10 +1264,12 @@ TwistedBundlesAndHermitianPencilsPartIII §25.1.
 - A roadmap that reaches the Tate conjecture for divisors on smooth projective schemes of dimension at
   most two over finite fields combines 12.3 or 12.4, with their named inputs, and the deductions of
   TwistedBundlesAndHermitianPencils §§5.2 and 5.3(b), which take the exclusion statement as a
-  hypothesis. The planned roadmap DivisorClassesOnSurfacesOverFiniteFields is to state that conjecture,
-  finiteness of Tate–Shafarevich groups and the Birch and Swinnerton-Dyer formula for abelian varieties
-  over global function fields given named inputs; the comparison under Scope and ownership below
-  records which of those inputs this roadmap's statements account for.
+  hypothesis. DivisorClassesOnSurfacesOverFiniteFields states that conjecture, finiteness of
+  Tate–Shafarevich groups and the Birch and Swinnerton-Dyer formula for abelian varieties over global
+  function fields given named inputs (DivisorClassesOnSurfacesOverFiniteFields §§9.1, 10.3, 10.5, 10.7
+  and 10.8, the last two on the formal library's route to the function-field headline); the comparison
+  under Scope and ownership below records which inputs of the formal library's route to the surface
+  statement this roadmap's statements account for.
 - Any later roadmap that needs regularity under a fixed pull-back (0.1), the push and dilation laws over
   perfect fields (3.1, 4.1), one bundle tracking every degree-zero line on a curve (10.1), the
   unconditional compression statement (11.2), or the general sections this roadmap adds to
@@ -1272,12 +1287,14 @@ their lifts along returns and matching (6.1–6.3); rounding of charges and smal
 (8.1–8.4); stabilisers and shifted stabilisers (9.1–9.2); the sampler on a curve, clouds and tame
 payloads (10.1–10.3); availability and the unconditional compression statement (11.1–11.2); and the
 exclusion statement from bounded exponent with the formal library's instance (12.1–12.4). It adds
-general sections to SchemeAndStackFoundations (Exact supplier contracts below). No roadmap on the main
-branch, in an open roadmap pull request or among the board's packages states returns from jets,
-Frobenius through a general thickening, kernel bundles on curves, simultaneously nonspecial twists,
-general position over an infinite field, generation along thickenings, deformation with fixed
-determinant or regularity under a fixed pull-back; AlgebraicCurves places nonspecial refinements
-outside its scope.
+general sections to SchemeAndStackFoundations (Exact supplier contracts below): Frobenius through a
+thickening, general position and covers by unit loci, generation along thickenings, negative twists and
+kernel bundles on curves, simultaneously nonspecial twists and deformation with fixed determinant.
+SchemeAndStackFoundations §0.26 makes some power of the absolute Frobenius of an 𝔽_p-scheme of finite
+type factor through a finite universal homeomorphism onto it; the added section on Frobenius through a
+thickening holds on every scheme of characteristic p and gives the exponent a itself from the vanishing
+of the p^a-th powers of the ideal, with an affine factor ρ and ρ∘i = F_a^Z, which 1.1(ii), and through
+it 1.2 with j ≤ p^a, need. AlgebraicCurves places nonspecial refinements outside its scope.
 
 It leaves to named roadmaps:
 
@@ -1295,28 +1312,35 @@ It leaves to named roadmaps:
   (§§0.3, 0.4 and 0.7); x-flat, fit and good modules, iterated extensions and hits on C_(j,m)
   (§§1.1–1.2); tame modules, jet templates, admissibility, sampling and the
   availability statement (§§2.1–2.4); the push and dilation laws and the two named statements
-  (§§3.1–3.2); and the compression statement derived from the three named statements (§12.1). This
-  roadmap gives the routes of those named statements and does not restate their notions;
+  (§§3.1–3.2); the extraction statement as a definition (Conventions (v)); and the compression
+  statement and its geometric form, derived from the three endpoint statements and the extraction
+  statement (§12.1). This roadmap gives the routes of the three endpoint statements and does not
+  restate their notions;
 - to RankGapsOnThickCrosses: (EB) (Convention (iii)), flags, panels and marked points (§§1.1–1.2), tilts
   and boards (§§1.3–1.4), the cochain model, twisted lines, Gerb(X), twisted bundles, charge and
   neutrality (§§2.1–2.3), bounds (§2.6), lifting of roots and levels (§2.8), and the rules applied to
   classes (§3.1);
 - to RankGapsOnThickCrossesPartII: the expansion law (§8.3), the score gap (§14.3), the push law (§15.1),
   frames, hits, compressed and admissible families (§15.2) and bounded exponent (§15.3);
+- to RankTestsAndBlockApproximationPartII: goodness of codes from layers, of extensions, of finite
+  products and of iterated extensions (§§4.1–4.4) and the existence of extractors (§6.4), which give the
+  extraction statement over every algebraically closed field;
 - to SchemeAndStackFoundations, AlgebraicModuliForArithmeticGeometry, EtaleCohomologyFoundations and
   NashBlowups: the classical inputs, cited at their sections.
 
 **What this roadmap does not assert.** 12.3 and 12.4 are implications from the statements they name.
 This roadmap asserts neither the exclusion statement without those inputs, nor the strong property of
 TwistedBundlesAndHermitianPencils §5.2 without its hypothesis, nor the theorems of the manuscript
-OAI26TCD; compression (11.2) is asserted, as the three named statements it rests on are proved here.
+OAI26TCD; compression (11.2) is asserted, as the three endpoint statements it rests on are proved here
+and the extraction statement it also rests on holds over every algebraically closed field by
+RankTestsAndBlockApproximationPartII §§4.1–4.4 and 6.4.
 
-**The formal route to the surface statement.** The planned roadmap
-DivisorClassesOnSurfacesOverFiniteFields is to record the formal library's route to its surface
-headline: the predicate (C_ℚ) from a strong form with further inputs, and the strong form from an
-exclusion statement whose closed term takes seven inputs, the Lean counterparts of three of its own
-statements (the fourth form of the rank test, the joint giving Brauer classes and twisted bundles from
-a non-algebraic class, and the score gap) and four more. TwistedBundlesAndHermitianPencils states the
+**The formal route to the surface statement.** The formal library OAI26lib reaches its surface
+headline, the predicate (C_ℚ), from a strong form with further inputs, and the strong form from an
+exclusion statement whose closed term takes seven inputs (Assembly/TateSurface.lean).
+DivisorClassesOnSurfacesOverFiniteFields §9.1 derives the surface statement on another route, from a
+planar input and the three joint statements of DivisorClassesOnSurfacesOverFiniteFields §§7.3, 8.4 and
+8.5, named inputs there in the manuscript's form. TwistedBundlesAndHermitianPencils states the
 exclusion statement (§4.5) and derives the strong form from it (§5.2). 12.4 proves the exclusion
 statement, in the formal library's form, from the seven inputs, each stated in a section of this family
 or of its suppliers: the expansion law (RankGapsOnThickCrossesPartII §8.3), the push law
@@ -1325,18 +1349,18 @@ or of its suppliers: the expansion law (RankGapsOnThickCrossesPartII §8.3), the
 RankGapsOnThickCrossesPartII §15.3), the score gap (RankGapsOnThickCrossesPartII §14.3), injectivity at
 the generic point (TwistedBundlesAndHermitianPencils §3.1), compression
 (TwistedBundlesAndHermitianPencilsPartIV §12.1, with 11.2) and geometric deformation
-(TwistedBundlesAndHermitianPencilsPartIII, its section 25.1). So the exclusion statement of that route
-is discharged in the formal library's form from its seven inputs, and with
+(TwistedBundlesAndHermitianPencilsPartIII, its section 25.1). So the exclusion statement of the formal
+route is discharged in the formal library's form from its seven inputs, and with
 TwistedBundlesAndHermitianPencils §5.2 so is the step from those inputs to the strong form. Not
-discharged here: the manuscript's forms of the three statements as
-DivisorClassesOnSurfacesOverFiniteFields is to write them, the passage from the strong form to (C_ℚ),
-and the planar input, which is PlanarPricesInPositiveCharacteristic's.
+discharged here: the joint statements of DivisorClassesOnSurfacesOverFiniteFields §§7.3, 8.4 and 8.5,
+the passage from the strong form to (C_ℚ), and the planar input, which is
+PlanarPricesInPositiveCharacteristic's.
 
 **Comparison with the manuscript.** The manuscript OAI26TCD reaches its surface theorem in §12
 (pp. 56–61), which Layers 1–3 replace; one line per difference.
 
-- The scales of §12.1, display (12.1) (p. 56), take J = Q, m a power of ℓ dividing n and L = Q²; here
-  r = p^a ≥ j + m and a Frobenius exponent with p^q ≡ 1 mod n, and nothing divides n.
+- The scales of display (12.1), in the opening of §12 (p. 56), take J = Q, m a power of ℓ dividing n
+  and L = Q²; here r = p^a ≥ j + m and a Frobenius exponent with p^q ≡ 1 mod n, and nothing divides n.
 - The manuscript's map of pairs on two branches is here the return of 1.2, on one curve with two
   exponents.
 - Its bijectivity of the pull-back on H²(·, ·; μ_n) by topological invariance is here 6.2, which lifts
@@ -1421,7 +1445,8 @@ library is consulted as text; it is not built against the pins.
 
 ### From TauCetiRoadmap.TwistedBundlesAndHermitianPencilsPartIV
 
-- Conventions (the curves C_(j,m) and the maps Fr_(q,m), Fr_(q,j,m)); §0.3 (classes and pair classes
+- Conventions (the curves C_(j,m) and the maps Fr_(q,m), Fr_(q,j,m); in (v), the extraction statement
+  Extract(k), used in 11.2); §0.3 (classes and pair classes
   carried by cochain gerbes, with existence, uniqueness, products, pull-backs and the trivialising twisted
   line of the class 0; 11.2, 12.1, 12.2); §0.7 (carried classes with a generic line have zero image under
   exp_ζ on a noetherian integral scheme with regular local rings on which the order is invertible; 12.1);
@@ -1430,7 +1455,8 @@ library is consulted as text; it is not built against the pins.
   3.1); §2.1 (tame modules, jet templates, proxies and covering; 8.4, 10.3); §2.2 (admissibility; 7.3,
   8.4); §2.3 (sampling; 8.4); §2.4 (abundance and the availability statement; 11.1, 11.2); §3.1 (the
   push laws and good pushes; 3.1, 11.2); §3.2 (the dilation laws and vanishing on dilated families;
-  4.1, 11.2); §12.1 (the compression statement given the three named statements; 11.2, 12.2–12.4).
+  4.1, 11.2); §12.1 (the compression statement Comp(k) given the three endpoint statements and the
+  extraction statement, and its geometric form given Comp(k); 11.2, 12.2–12.4).
 
 ### From TauCetiRoadmap.RankGapsOnThickCrosses
 
@@ -1448,6 +1474,14 @@ library is consulted as text; it is not built against the pins.
 ### From TauCetiRoadmap.RankTestsAndBlockApproximation
 
 - §6.2 (the recipe exclusion) and §8.7 (the detector exclusion), named as inputs of 12.4.
+
+### From TauCetiRoadmap.RankTestsAndBlockApproximationPartII
+
+- §§4.1–4.4 (goodness of codes from layers, and of extensions whose corners obey the laws, of finite
+  products and of iterated extensions of copies, with the ranks added or multiplied, over every field)
+  and §6.4 (an extractor for k and every setup when #k ≥ 2d, in particular over every infinite field):
+  clauses (i)–(iv) and (v) of the extraction statement of TwistedBundlesAndHermitianPencilsPartIV
+  Conventions (v), which therefore holds over every algebraically closed field; 11.2.
 
 ### From TauCetiRoadmap.PlanarPricesInPositiveCharacteristic
 
@@ -1489,7 +1523,9 @@ sections on its main branch:
   i; the factor ρ is affine and a universal homeomorphism, and ρ∘i = F_a^Z. Route: F_a^Y is s ↦ s^(p^a) on
   sections and kills I, so it factors through Z uniquely, i being a monomorphism; ρ∘i = F_a^Z by
   naturality and cancellation; ρ is affine since i∘ρ is and i is separated. Needs §0.29. Used by 1.1, and
-  through it by 1.2, 3.1 and 9.1.
+  through it by 1.2, 3.1 and 9.1. It differs from §0.26, where some power of the Frobenius of an
+  𝔽_p-scheme of finite type factors through a finite universal homeomorphism onto it, with no control of
+  the exponent: here the scheme is arbitrary and the exponent is the a of the hypothesis.
 - *Layer 2, general position and covers by unit loci.* (a) Let Z be a scheme over an infinite field k, M,
   N vector bundles of the same rank with M^∨ ⊗ N globally generated, and z_1, …, z_μ points of Z. Some
   global morphism M → N is bijective at every z_i: at each z_i the determinant of Σ_l c_l·φ_l, for

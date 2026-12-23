@@ -2,7 +2,7 @@
  "roadmap": "TwistedBundlesAndHermitianPencilsPartV",
  "title": "Twisted bundles and hermitian pencils, part V: Frobenius on jets, the endpoint statements and the exclusion statement",
  "parent": "TwistedBundlesAndHermitianPencils",
- "summary": "Serves the Tate conjecture for divisors on surfaces over finite fields and finiteness of Ш with BSD over global function fields (to be stated given named inputs by the planned roadmap DivisorClassesOnSurfacesOverFiniteFields), through TwistedBundlesAndHermitianPencils, which derives the first from its exclusion statement. This part derives the exclusion statement from bounded exponent, the geometric deformation statement and compression, and proves the three endpoint statements of Part IV (good pushes and vanishing over perfect fields, availability of jet templates), whence compression holds unconditionally. Its own lemmas: returns from jets, transport of roots, rounding of charges, a regularity budget, comparison at marked points, stabiliser bundles lifting to jets and a sampler on curves.",
+ "summary": "Serves the Tate conjecture for divisors on surfaces over finite fields and finiteness of Ш with BSD over global function fields (stated given named inputs by DivisorClassesOnSurfacesOverFiniteFields), through TwistedBundlesAndHermitianPencils, which derives the first from its exclusion statement. This part derives the exclusion statement from bounded exponent, the geometric deformation statement and compression, and proves the three endpoint statements of Part IV (good pushes and vanishing over perfect fields, availability of jet templates), whence, with the extraction statement of RankTestsAndBlockApproximationPartII, compression holds unconditionally. Its own lemmas: returns from jets, transport of roots, rounding of charges, a regularity budget, comparison at marked points, stabiliser bundles lifting to jets and a sampler on curves.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -701,7 +701,7 @@
      "id": "11.2",
      "kind": "theorem",
      "name": "compression_unconditional",
-     "statement": "(a) The three named statements of Part IV (availability §2.4, good pushes §3.1, vanishing on dilated families §3.2) hold. (b) The compression statement of TwistedBundlesAndHermitianPencilsPartIV §12.1 holds with no hypothesis.",
+     "statement": "(a) The three endpoint statements of Part IV (availability §2.4, good pushes §3.1, vanishing on dilated families §3.2) hold. (b) The compression statement Comp(k) of TwistedBundlesAndHermitianPencilsPartIV §12.1 holds with no hypothesis for every algebraically closed k of characteristic p, and so does its geometric form (U.X smooth, compressed of degree A in the sense of RankGapsOnThickCrossesPartII §15.2); route: the extraction statement holds over k by RankTestsAndBlockApproximationPartII §§4.1–4.4 and 6.4, and Part IV §12.1 derives Comp(k) from the four and the geometric form from Comp(k).",
      "hypotheses": [
       "k algebraically closed of characteristic p",
       "U.X smooth over k",
@@ -709,12 +709,13 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "Assembly/TateSurface.lean (Endpoint.PushGood.functionBSD, Endpoint.DilateVanish.functionBSD, Endpoint.Available.functionBSD, Carrier.Compression.functionBSD)"
+      "where": "Assembly/TateSurface.lean (Endpoint.PushGood.functionBSD, Endpoint.DilateVanish.functionBSD, Endpoint.Available.functionBSD, Coding.Extraction.functionBSD, Carrier.Compression.functionBSD)"
      },
      "prerequisites": [
       "target:3.1",
       "target:4.1",
       "target:11.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV Conventions (v)",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.3",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §2.4",
       "roadmap:TwistedBundlesAndHermitianPencilsPartIV §3.1",
@@ -724,7 +725,12 @@
       "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.2",
       "roadmap:TwistedBundlesAndHermitianPencils Conventions (iii)",
       "roadmap:TwistedBundlesAndHermitianPencils §4.4",
-      "roadmap:RankGapsOnThickCrossesPartII §15.2"
+      "roadmap:RankGapsOnThickCrossesPartII §15.2",
+      "roadmap:RankTestsAndBlockApproximationPartII §4.1",
+      "roadmap:RankTestsAndBlockApproximationPartII §4.2",
+      "roadmap:RankTestsAndBlockApproximationPartII §4.3",
+      "roadmap:RankTestsAndBlockApproximationPartII §4.4",
+      "roadmap:RankTestsAndBlockApproximationPartII §6.4"
      ],
      "api": [],
      "tests": []
@@ -912,7 +918,7 @@
     "§3.2",
     "§12.1"
    ],
-   "what": "C_(j,m) and its Frobenius maps, carried pair classes, x-flat, fit and good modules, iterated extensions and hits, jet templates, admissibility, sampling, availability, push and dilation laws, compression from the three named statements"
+   "what": "C_(j,m) and its Frobenius maps, carried pair classes, x-flat, fit and good modules, iterated extensions and hits, jet templates, admissibility, sampling, availability, push and dilation laws, the extraction statement as a definition, compression from the three endpoint statements and the extraction statement, and its geometric form"
   },
   {
    "roadmap": "RankGapsOnThickCrosses",
@@ -949,6 +955,17 @@
     "§8.7"
    ],
    "what": "recipe and detector exclusions, inputs of 12.4"
+  },
+  {
+   "roadmap": "RankTestsAndBlockApproximationPartII",
+   "sections": [
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§6.4"
+   ],
+   "what": "goodness of codes over every field and extractors over fields with at least 2d elements: the extraction statement of TwistedBundlesAndHermitianPencilsPartIV over algebraically closed fields, for 11.2"
   },
   {
    "roadmap": "PlanarPricesInPositiveCharacteristic",
@@ -998,7 +1015,7 @@
  "consumers": [
   {
    "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
-   "what": "planned; is to state the Tate conjecture for divisors on surfaces over finite fields and BSD over global function fields given named inputs; 12.3 and 12.4 with TwistedBundlesAndHermitianPencils §§5.2 and 5.3(b) account for the step from seven inputs to the strong form (prose only)"
+   "what": "states the Tate conjecture for divisors on surfaces over finite fields and BSD over global function fields given named inputs (its §§9.1, 10.3, 10.5, 10.7 and 10.8); 12.3 and 12.4 with TwistedBundlesAndHermitianPencils §§5.2 and 5.3(b) account for the step of the formal library's route from seven inputs to the strong form (prose only)"
   },
   {
    "roadmap": "any later roadmap",
@@ -1012,7 +1029,7 @@
    "neededBy": [
     "1.1"
    ],
-   "detail": "Section at the end of SchemeAndStackFoundations Layer 0. Let Y be a scheme of characteristic p and Z ⊂ Y a closed subscheme whose ideal I has s^(p^a) = 0 for every local section s of I (for instance I locally generated by sections whose p^a-th powers vanish). Then the a-th absolute Frobenius F_a^Y factors uniquely as Y → Z → Y through the inclusion i; the factor ρ is affine and a universal homeomorphism, and ρ∘i = F_a^Z. Route: F_a^Y is s ↦ s^(p^a) on sections and kills I, so it factors through Z, uniquely as i is a monomorphism; ρ∘i = F_a^Z by naturality of Frobenius and cancellation; ρ is affine since i∘ρ is and i is separated. Needs §0.29. Checks: on Spec k[τ]/(τ^j) with j ≤ p^a, ρ is the inclusion of the residue field composed with the p^a-power map; for j = p^a + 1 no factorisation exists, F_a sending τ to τ^(p^a) ≠ 0. Tau Ceti's exists_comp_SpecMap_quotient_mk_eq_iterateFrobenius is the affine square-zero case.",
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 0. Let Y be a scheme of characteristic p and Z ⊂ Y a closed subscheme whose ideal I has s^(p^a) = 0 for every local section s of I (for instance I locally generated by sections whose p^a-th powers vanish). Then the a-th absolute Frobenius F_a^Y factors uniquely as Y → Z → Y through the inclusion i; the factor ρ is affine and a universal homeomorphism, and ρ∘i = F_a^Z. Route: F_a^Y is s ↦ s^(p^a) on sections and kills I, so it factors through Z, uniquely as i is a monomorphism; ρ∘i = F_a^Z by naturality of Frobenius and cancellation; ρ is affine since i∘ρ is and i is separated. Needs §0.29. Checks: on Spec k[τ]/(τ^j) with j ≤ p^a, ρ is the inclusion of the residue field composed with the p^a-power map; for j = p^a + 1 no factorisation exists, F_a sending τ to τ^(p^a) ≠ 0. Tau Ceti's exists_comp_SpecMap_quotient_mk_eq_iterateFrobenius is the affine square-zero case. It differs from §0.26, where some power of the Frobenius of an 𝔽_p-scheme of finite type factors through a finite universal homeomorphism onto it, with no control of the exponent: here the scheme is arbitrary and the exponent is the a of the hypothesis, as 1.1(ii) needs for j ≤ p^a.",
    "needs": "The factorisation of the iterated absolute Frobenius through a closed subscheme whose ideal has vanishing p^a-th powers, for every scheme.",
    "supplier": "SchemeAndStackFoundations",
    "section": "Layer 0: schemes and morphisms"
