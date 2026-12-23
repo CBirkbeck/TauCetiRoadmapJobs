@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CanonicalTensorDeformationsOfLocalSystems~2",
+  "head": "c2b4caa45e0c6e330adea6b8f21da3cfe028db3d",
+  "pr": 6771,
+  "folder": "CanonicalTensorDeformationsOfLocalSystems",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full re-review. Scope passed (first form). Previous R01, R02, C01-C06, N01, N02 all repaired. Seeded sample of all nine sections checked against Godfard arXiv:2507.06318v2 section 3, Simpson arXiv:1010.3363v1 sections 4, 5, 8, 9, Wu-Zhang arXiv:2304.10800v1 section 2 and Simpson 1992 (Numdam): 34 locators. 13 supplier citations resolved on main and at this head; two pinned Tau Ceti declarations opened. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning, one-tactic probe does not close its declaration. One P2: bare-opener lists of SmoothBundlesConnections sections on the needs lines of 0.1 and 0.2.",
+  "text": "952845670544d1fd",
+  "supplier_gaps": "add"
+ }
+}
