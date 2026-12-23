@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WeaklyGroupTheoreticalBraidImages~2",
+  "head": "08d2c5b16dd70409c2150673846621f6be26de2e",
+  "pr": 6700,
+  "folder": "WeaklyGroupTheoreticalBraidImages",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous R01, R02, C01-C05, N01-N03 all repaired. Seeded sample 0.1, 0.2, 1.1, 1.2, 2.1, 2.2 checked against Green-Nikshych arXiv:1911.02633v1 (13 locators) and Natale arXiv:1704.03523v1 (3 locators). New R01 (P2): a_C^2 is not normalized for arbitrary pair maps (Vec_G^omega over G/N, value 16). New R02 (P2): mixed layer-and-section citation on the Needs line of 0.1. 28 supplier citations resolved on main or at the open heads. Dependency check 0 problems; section check: 2 UNRESOLVED lines for BraidedFusionAndModularData 4.1-4.2, set aside (defined by the open revision the description lists). Suggested.lean elaborates, sorry the only warning; one-tactic probe closes nothing.",
+  "text": "dedb54c864b24af0",
+  "supplier_gaps": "add"
+ }
+}
