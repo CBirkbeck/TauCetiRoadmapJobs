@@ -218,8 +218,9 @@ variables of `H` and need no definition of their own.
   `∫_H (|ω_θ| + |ω_θ|²) r′ dr′ dz′ < ∞`, and the field `u = curl(r⁻¹ψ e_θ)` lies in `H¹(ℝ³)`, u is the
   three-dimensional Biot–Savart velocity of the vorticity `ω_θ e_θ` (IncompressibleFluids §6.2): `div u` and
   `curl u` are `L²` functions equal to 0 and `ω_θ e_θ` off the axis, a null set, so u is solenoidal with
-  vorticity `ω_θ e_θ`. This operator is the axisymmetric reduction of that law: integrate the kernel
-  `(4π)⁻¹ y × (x − y)/|x − y|³` over the circles of the rotation group (GS24, the sentence after (2.5)).
+  vorticity `ω_θ e_θ`. This operator is the axisymmetric reduction of that law: integrating the kernel
+  `(4π)⁻¹ ω(y) × (x − y)/|x − y|³`, `ω(y) = ω_θ e_θ(y)`, over the circles of the rotation group gives
+  `u = curl(r⁻¹ψ e_θ)` with ψ as above, the solution of `curl curl(r⁻¹ψ e_θ) = ω_θ e_θ` (GS24 (2.6)).
 
 **Checks.**
 
@@ -333,8 +334,8 @@ the definition of `a(t)` after Theorem 1.1, p. 3). This is Kelvin's thin-ring fo
   `log(8r₀/√(νt)) = log 8 − ½ log(τ/Re)`, so `(4πr₀/Γ) V` is a function of τ and Re alone (GS24 (1.6)).
 - At `Γ = 4π`, `r₀ = 1`, `νt = 1`: `V = log 8 − (3/2) log 2 − (1 − γ_E)/2 = (3/2) log 2 − 0.2113922 ≈ 0.8283`.
 
-*Needs:* §1.6; IncompressibleFluids Layer 4 (its section on Reynolds numbers, which this roadmap
-adds); Mathlib `Real.eulerMascheroniConstant`, `intervalIntegral`.
+*Needs:* §1.6; IncompressibleFluids Layer 4 (its section on Reynolds numbers); Mathlib
+`Real.eulerMascheroniConstant`, `intervalIntegral`.
 
 ### Examples
 
@@ -369,7 +370,8 @@ classical form (EHSX26, Sections 1.1–1.2, (1.1)–(1.4), pp. 2–3). Functions
 the pressure is periodic.
 
 The planar stream-function form. Let Ω be a connected open subset of ℝ² with `C¹` boundary, the channel
-`(ℝ/Lℤ) × (a, b)`, or the periodic strip `(ℝ/Lℤ) × ℝ`, and let `ψ ∈ C³(Ω)` with `u = ∇^⊥ψ` continuously
+`(ℝ/Lℤ) × (a, b)`, or the periodic strip `(ℝ/Lℤ) × ℝ` (the periodic plane of
+FluidInterfacesAndBoundaryLayersDictionary §1.1), and let `ψ ∈ C³(Ω)` with `u = ∇^⊥ψ` continuously
 differentiable up to the boundary and, on the periodic strip, bounded. Then `(u, p)` is a steady Euler
 flow for some `p` if and only if `∇^⊥ψ · ∇Δψ = {ψ, Δψ} = 0` in Ω (Δψ is constant along streamlines) and
 ψ is constant on each connected component of ∂Ω; the pressure is then `p = −|u|²/2 + P` with
@@ -429,13 +431,18 @@ I, a classical solution of the incompressible ideal magnetohydrodynamic equation
 
 the magnetic field in Alfvén units and the magnetic pressure `|B|²/2` absorbed into p: the classical
 incompressible ideal MHD system, of which LLZ26 (Section 1.1.2, p. 5) write only the planar form below. The
-planar form: on a planar domain write `u = (∂_yψ, −∂_xψ)`, `B = (∂_yφ, −∂_xφ)`,
+planar form: on a connected planar domain or periodic slab write `u = (∂_yψ, −∂_xψ)`, `B = (∂_yφ, −∂_xφ)`,
 `ω = −Δψ`, `J = −Δφ` (the steady convention of the Conventions); for `C³` stream and flux functions the
-equations are equivalent to
+equations imply
 
     ∂_t φ = {ψ, φ},      ∂_t ω = {ψ, ω} + {J, φ}
 
-up to adding to φ a function of t alone (LLZ26 (1.8), p. 5). A weak solution of the planar form on
+after adding to φ a function of t alone (LLZ26 (1.8), p. 5), the second equation being the curl of the
+momentum equation. Conversely, a `C³` solution `(ψ, φ)` of the planar form comes from a solution `(u, B, p)`
+exactly when the field `G = ∂_tu + (u·∇)u − (B·∇)B`, whose curl vanishes by the second equation, is a
+gradient at each time; then `∇p = −G` fixes p up to a function of t. This always holds on a simply connected
+domain; on the periodic strip and on a channel `(ℝ/Lℤ) × (a, b)` it means that `∮ G₁(t, x, y) dx = 0` over one,
+equivalently every, circle `{y = const}`. A weak solution of the planar form on
 `[0, T) × S`, S the periodic strip `(ℝ/2πℤ) × ℝ` or a planar domain, with data `(ω₀, φ₀)`, in a class X
 of pairs (a parameter: LLZ26 take perturbation spaces of a steady state, Theorem 1.6, p. 7), is a pair
 `(ω, φ) ∈ X` with stream and current functions ψ, J related by `ω = −Δψ`, `J = −Δφ`, such that `ω∇^⊥ψ`,
@@ -461,8 +468,16 @@ and integrated by parts in t and x; since the velocity is `u = −∇^⊥ψ`, th
 - In the planar form the induction equation is the transport equation `∂_tφ + u·∇φ = 0`, since
   `u·∇φ = ∂_yψ ∂_xφ − ∂_xψ ∂_yφ = −{ψ, φ}`; and `curl((B·∇)B) = (B·∇)J = −{φ, J} = {J, φ}` for planar
   divergence-free B, which gives the vorticity form.
-- The static planar equilibria (ψ = 0) are the flux functions φ with `{J, φ} = 0`, in particular every φ
-  with `−Δφ = g(φ)`, since `{g(φ), φ} = g′(φ){φ, φ} = 0`.
+- The static solutions of the planar form (ψ = 0) are the flux functions φ with `{J, φ} = 0`, in particular
+  every φ with `−Δφ = g(φ)`, since `{g(φ), φ} = g′(φ){φ, φ} = 0`. Such a φ is a static equilibrium of the system
+  on every planar domain, the periodic strip included: `(B·∇)B = ∇(|B|²/2) + J∇φ = ∇(|B|²/2 + G(φ))` with
+  `G′ = g`, so `p = |B|²/2 + G(φ)`.
+- The converse needs the gradient condition. On the periodic strip `(ℝ/2πℤ) × ℝ` take `ψ = t y` and `φ = 0`:
+  then `u = (t, 0)`, `B = 0`, `ω = J = 0`, and both equations of the planar form read `0 = 0`, but
+  `G = ∂_tu = (1, 0)` has `∮ G₁ dx = 2π ≠ 0`, and `∇p = (−1, 0)` gives `p = −x + f(t, y)`, which is not
+  2π-periodic, so no pressure exists on the strip; on ℝ² the same ψ is a solution with `p = −x`. On the annulus
+  `{1 < |x| < 2}`, `ψ = c(t) log r` and `φ = 0` give `ω = 0` and `u = −c(t)∇θ`, while
+  `G = −c′(t)∇θ + ∇(|u|²/2)` has circulation `−2πc′(t)` round the hole.
 - For divergence-free u and B, `(u·∇)B − (B·∇)u = −curl(u × B)`, so the induction law is
   `∂_tB = curl(u × B)`, that of the compressible ideal MHD system of QuasilinearHyperbolicSystems §5.3
   with `div u = 0`; the momentum laws differ, the compressible one carrying the density and the
@@ -528,12 +543,15 @@ when it is obtained by putting radial solutions with disjoint supports side by s
 paragraph after (1.4), p. 4, and Theorem 1.3, p. 5).
 
 - A radial field `a(|x − c|)(x − c)^⊥` with `∫₀^R |a(r)|² r³ dr < ∞` for every R is a stationary weak
-  solution with the radial pressure `P(|x − c|)`, `P′(r) = r a(r)²`; a locally finite sum of such fields with
-  pairwise disjoint supports, with the sum of their pressures, is again one, since `v ⊗ v` and the
-  pressures add when the supports are disjoint.
-- A continuous locally radial field is a locally finite sum of radial fields with pairwise disjoint
-  supports: at a point of `∂U_k` continuity forces `a_k(|x − c_k|) = 0`, so every circle about `c_k` on
-  which `a_k ≠ 0` and which meets `U_k` lies in `U_k`.
+  solution with the radial pressure `P(|x − c|)`, `P′(r) = r a(r)²`; a locally finite sum of such fields `w_k`
+  whose sets `{w_k ≠ 0}` are pairwise disjoint, with the sum of their pressures, is again one, since `v ⊗ v`
+  and the pressures add when at most one of the fields is nonzero at each point. Each pressure is fixed up to
+  a constant; normalising the k-th to vanish on the largest open disc about the origin on which `w_k`
+  vanishes makes the sum of the pressures locally finite.
+- A continuous locally radial field is a locally finite sum of radial fields `w_k = v 1_{U_k}`, whose sets
+  `{w_k ≠ 0}` are pairwise disjoint: at a point of `∂U_k` continuity forces `a_k(|x − c_k|) = 0`, so every
+  circle about `c_k` on which `a_k ≠ 0` and which meets `U_k` lies in `U_k`. Their supports need not be
+  disjoint (the third Check).
 
 **Checks.**
 
@@ -543,6 +561,13 @@ paragraph after (1.4), p. 4, and Theorem 1.3, p. 5).
   locally radial flow with two centres, a stationary weak solution with pressure
   `−(1 − |x − c_k|²)³/6` on each disc and 0 outside, which vanishes on each boundary circle:
   `P′(r) = r(1 − r²)²`.
+- Disjoint supports cannot replace disjoint sets `{w_k ≠ 0}` in the second fact. For the tangent unit discs
+  about `c₁ = (−1, 0)` and `c₂ = (1, 0)`, `v = Σ_k (1 − |x − c_k|²)₊(x − c_k)^⊥` is continuous and locally radial,
+  with `U_k` the two open discs, and a stationary weak solution by the first fact; but its support, the union
+  of the two closed discs, is connected, so a decomposition into radial fields with pairwise disjoint closed
+  supports would make v radial about a single centre c. A field radial about c that vanishes at a point
+  `y ≠ c` vanishes on the whole circle about c through y, and v vanishes at `c₁` and `c₂` but at no other
+  point near them, so c would equal both `c₁` and `c₂`.
 - A shear `(U(y), 0)` is of the form `a(|x − c|)(x − c)^⊥` on no open set where `U ≠ 0`, since that form is
   orthogonal to `x − c` while `(U(y), 0)·(x − c) = U(y)(x₁ − c₁)`.
 - A discontinuous locally radial field need not be divergence-free: `x^⊥` on the open square
@@ -613,7 +638,7 @@ for some profile `u_∞(y)`, so that the velocity tends to the shear `(u + u_∞
 rates `r₁, r₂, r₃` if the three quantities are bounded by `r₁(t)`, `r₂(t)` and `r₃(t)`. A solution of the
 linearised equation of §2.5, mode by mode, exhibits linear inviscid damping in the same sense. A shear
 exhibits inviscid damping on a class of perturbations (a parameter) if every solution whose perturbation
-starts in the class does (MZ24 Theorem 1.1, (1.2)–(1.6), pp. 1–2). MZ24's rates, `ε⟨t⟩⁻¹` for the
+starts in the class does (MZ24 Theorem 1.1, (1.2)–(1.6), p. 2). MZ24's rates, `ε⟨t⟩⁻¹` for the
 horizontal and `ε⟨t⟩⁻²` for the vertical component and `ε²⟨t⟩⁻²` for the mean, for Gevrey perturbations
 of size ε of monotone shears, are an example, not part of the definition.
 
@@ -784,7 +809,8 @@ in §3.2 (κ = 0), possibly random, mixes passive scalars exponentially with exp
 
 where `φ_t` is the transported scalar of §3.2, mean zero means `∫ φ₀ dμ = 0`, and `H^s` is §3.1's space on a
 torus and, on M, the Sobolev space of a square chart partition (Tau Ceti
-`TauCeti.SquareChartPartition.sobolevSpace`, which exists on every compact boundaryless manifold). The mixing is universal if one C serves every `φ₀` on one
+`TauCeti.SquareChartPartition.sobolevSpace`; a square chart partition exists on every compact boundaryless
+manifold, `TauCeti.exists_squareChartPartition`). The mixing is universal if one C serves every `φ₀` on one
 event of full probability. Moment bounds `E C^p < ∞` are further parameters (CR26 Theorem 1.2 with (1.3),
 p. 1, the remark after it, p. 2, and Corollary 1.3 with (1.4), p. 2). The papers' case is `s = 1` on
 `(ℝ/2πℤ)²`, with `s′ = 0` (CR26 Theorem 1.2) and with `s′ = 1` universally (CR26 Corollary 1.3), for the
@@ -814,7 +840,8 @@ velocity of the two-dimensional Navier–Stokes equations with degenerate stocha
   rate `γs/s₁`, by log-convexity (§3.1) between `H^(−s₁)` and L² and `‖φ₀‖_{L²} ≤ ‖φ₀‖_{H^(s′)}` (CR26 p. 2).
 
 *Needs:* §§3.1 and 3.2; ClassicalErgodicTheory §3.6; Tau Ceti `TauCeti.UnitAddTorus.MemSobolev`,
-`TauCeti.SquareChartPartition.sobolevSpace`, `TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`.
+`TauCeti.SquareChartPartition.sobolevSpace`, `TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`,
+`TauCeti.exists_squareChartPartition`.
 
 ### 3.5 Anomalous dissipation
 
@@ -853,7 +880,8 @@ for every `N ≥ N₀`
 
     c log N ≤ liminf_{t→∞} E‖Π_{≤N} φ_t‖²_{L²} ≤ limsup_{t→∞} E‖Π_{≤N} φ_t‖²_{L²} ≤ C log N;
 
-a probability measure μ on the mean-zero part of `L²` satisfies it if `E_μ` replaces the time limits (CR26
+a probability measure μ on the mean-zero real distributions on 𝕋, with the σ-algebra generated by the Fourier
+coefficients, on which every `Π_{≤N}` is defined, satisfies it if `E_μ` replaces the time limits (CR26
 Corollary 1.4 with (1.5), p. 3, and the discussion on p. 2). The shell-by-shell Batchelor law asks
 `Σ_{K ≤ 2π|ξ| < K+1} E|φ̂(ξ)|² ≍ K⁻¹` for large K. The papers' case is the white-in-time forced scalar: for a
 random divergence-free field u as in §3.2, independent of a standard real Brownian motion `B_t`
@@ -870,11 +898,13 @@ stochastic Navier–Stokes equations of CR26 (1.1), which mixes exponentially in
 
 **Checks.**
 
-- A stationary centred field on `(ℝ/2πℤ)²` with `E|φ̂(k)|² = |k|⁻²` for `k ≠ 0` satisfies the cumulative
+- A centred random distribution on `(ℝ/2πℤ)²` with `E|φ̂(k)|² = |k|⁻²` for `k ≠ 0` satisfies the cumulative
   law, since `Σ_{0<|k|≤N} |k|⁻² = 2π log N + O(1)`; in dimension d, `|k|^(−d)` gives `|S^(d−1)| log N + O(1)`.
-- Variance 1 on one pair `±k` in each dyadic shell `2^j ≤ |k| < 2^(j+1)` and 0 elsewhere gives
-  `E‖Π_{≤N} φ‖² ≍ log N`, but shell sums that vanish for most K: the cumulative law does not imply the
-  shell-by-shell law.
+  The Gaussian one with independent coefficients (up to `φ̂(−k) = conj φ̂(k)`) lies almost surely outside
+  `L²`, since `Σ_{k≠0} |k|⁻² = ∞`; this is why the measures of the law live on distributions.
+- The random distribution with variance 1 on one pair `±k` in each dyadic shell `2^j ≤ |k| < 2^(j+1)` and 0
+  elsewhere (so `E‖φ‖²_{L²} = ∞`, every shell contributing the same amount) gives `E‖Π_{≤N} φ‖² ≍ log N`, but
+  shell sums that vanish for most K: the cumulative law does not imply the shell-by-shell law.
 - The shell-by-shell law implies the cumulative one, since `Σ_{K≤N} K⁻¹ ≍ log N`.
 - The law does not depend on the shape of the frequency cut-off: with the projections onto the cubes
   `max_j |k_j| ≤ N`, the sharp cube projections of HilbertTransformAndLittlewoodPaleyTheory §3.1 (on the
@@ -890,7 +920,7 @@ Mathlib `UnitAddTorus.mFourierCoeff`.
 
 Shear flows on the torus, which neither mix nor dissipate anomalously; the heat flow and its translates;
 the decaying Fourier modes `e^(−4π²ν|ξ|²t) cos(2π⟨ξ, x⟩) a` as Leray–Hopf solutions; the (2 + ½)-dimensional
-reduction; the stationary field with spectrum `|k|⁻²`, which satisfies both Batchelor laws, and the dyadic
+reduction; the random distribution with spectrum `|k|⁻²`, which satisfies both Batchelor laws, and the dyadic
 field, which satisfies only the cumulative one.
 
 ### Dependencies
@@ -1169,9 +1199,9 @@ which for `φ ∈ W^(2,∞)` converges absolutely when `Λ(|v − v_*|) < ∞` a
   post-collisional pairs are `(v, v_*)` and `(v_*, v)`; this is why `d ≥ 2`.
 
 *Needs:* HardSphereDynamicsAndKineticLimits §§2.1, 2.2 and 10.2; HardSphereDynamicsAndKineticLimits Layer 9
-(its section on Maxwellians of every mass, which this roadmap adds); HardSphereDynamicsAndKineticLimits
-Layer 10 (its section on collision increments and the collision measure, which this roadmap adds); Mathlib
-`MeasureTheory.Measure.toSphere`, `fderiv`, `LipschitzWith`.
+(its section on Maxwellians of every mass); HardSphereDynamicsAndKineticLimits Layer 10 (its section on
+collision increments and the collision measure); Mathlib `MeasureTheory.Measure.toSphere`, `fderiv`,
+`LipschitzWith`.
 
 ### 6.2 The space-homogeneous Boltzmann equation
 
@@ -1205,7 +1235,7 @@ inhomogeneous, for hard spheres and Gaussian-bounded.
   truncations of B.
 
 *Needs:* §6.1; HardSphereDynamicsAndKineticLimits §§10.2 and 10.3; HardSphereDynamicsAndKineticLimits Layer 9
-(its section on Maxwellians of every mass, which this roadmap adds).
+(its section on Maxwellians of every mass).
 
 ### 6.3 The finite momentum-transfer condition
 
@@ -1298,8 +1328,8 @@ HardSphereDynamicsAndKineticLimits §10.6) (BGSS23 (1.3.4), p. 6, and (6.1.3), p
 - In dimension 1, for hard spheres, `Q(f, f) ≡ 0` (HardSphereDynamicsAndKineticLimits §10.3's Checks), so its polarisation
   `Q(f, h) + Q(h, f)` vanishes and `L_t = −v∂_x` is free transport.
 
-*Needs:* §§6.1 and 6.2; HardSphereDynamicsAndKineticLimits §§3.4, 10.2 and 10.3; HardSphereDynamicsAndKineticLimits
-Layer 10 (its section on collision increments and the collision measure, which this roadmap adds).
+*Needs:* §§6.1 and 6.2; HardSphereDynamicsAndKineticLimits §§3.4, 10.2 and 10.3;
+HardSphereDynamicsAndKineticLimits Layer 10 (its section on collision increments and the collision measure).
 
 ### 6.6 The Boltzmann–Langevin equation
 
@@ -1337,7 +1367,8 @@ with
 - At `t = s = 0` the covariance is `C₀`.
 
 *Needs:* §§6.1 and 6.5; HardSphereDynamicsAndKineticLimits Layer 10 (its section on collision increments and
-the collision measure, which this roadmap adds); ExponentialIntegrators §1.1; WienerChaosAndMalliavinCalculus §1.1; Mathlib `ProbabilityTheory.IsGaussianProcess`.
+the collision measure); ExponentialIntegrators §1.1; WienerChaosAndMalliavinCalculus §1.1; Mathlib
+`ProbabilityTheory.IsGaussianProcess`.
 
 ### 6.7 The tilted Boltzmann equation
 
@@ -1361,8 +1392,8 @@ the sense of HardSphereDynamicsAndKineticLimits §10.3 with this right side in p
 - The right side is the derivative in p of BGSS23's `H(φ, p) = ½ ∫ φ(z₁) φ(z₂)(e^(Δp) − 1) dμ`, formally, by the
   change of variables of §6.1 (BGSS23 (1.4.2), p. 8, and (1.4.6), p. 9).
 
-*Needs:* §6.1; HardSphereDynamicsAndKineticLimits §§2.1, 3.4, 10.2 and 10.3; HardSphereDynamicsAndKineticLimits
-Layer 10 (its section on collision increments and the collision measure, which this roadmap adds).
+*Needs:* §6.1; HardSphereDynamicsAndKineticLimits §§2.1, 3.4, 10.2 and 10.3;
+HardSphereDynamicsAndKineticLimits Layer 10 (its section on collision increments and the collision measure).
 
 ### 6.8 The Landau equation
 
@@ -1395,8 +1426,8 @@ for test functions φ and f with the integrability that makes it converge (Villa
   `Q_L(f, f) = (a ⋆ f) : ∇²f + 8π f²`; since `−∂_ij(−Δ)⁻² f = (8π)⁻¹ (a ⋆ f)_ij`, this is
   GuillenSilvestre2025's form `f_t = ā_ij ∂_ij f + f²`, `ā = −∂_ij(−Δ)⁻²f`, after the time change `t ↦ 8πt`.
 
-*Needs:* §6.4; HardSphereDynamicsAndKineticLimits §9.1; HardSphereDynamicsAndKineticLimits Layer 9 (its section
-on Maxwellians of every mass, which this roadmap adds); Mathlib `MeasureTheory.integral`, `fderiv`.
+*Needs:* §6.4; HardSphereDynamicsAndKineticLimits §9.1; HardSphereDynamicsAndKineticLimits Layer 9 (its
+section on Maxwellians of every mass); Mathlib `MeasureTheory.integral`, `fderiv`.
 
 ### Examples
 
@@ -1561,7 +1592,10 @@ At the pinned revision, all under `TauCeti/`:
 - `TauCeti.timeDependentFlowOf` (`Geometry/Manifold/Flow/TimeDependent.lean`): time-dependent flows, §3.2.
 - `TauCeti.SquareChartPartition.sobolevSpace` and `TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`
   (`Geometry/Manifold/VectorBundle/Sobolev/BesselPotential.lean`): Sobolev spaces of every real order on a compact
-  boundaryless manifold and the equivalence of their norms for two partitions, §3.4.
+  boundaryless manifold and the equivalence of their norms for two partitions, §3.4; and
+  `TauCeti.exists_squareChartPartition` (`Geometry/Manifold/VectorBundle/FiniteBundleAtlas/SquareChartPartition.lean`):
+  a square chart partition of every smooth vector bundle over a compact boundaryless manifold with
+  finite-dimensional model, §3.4.
 - `TauCeti.Diff` (`Geometry/Diffeomorphism/Group.lean`) and `TauCeti.riemannianVolume`
   (`Geometry/Manifold/Riemannian/VolumeDensity/Volume.lean`): §5.1.
 
@@ -1576,9 +1610,9 @@ Layer 4; §1.7 uses its circulation Reynolds number.
 
 ### From TauCetiRoadmap.FluidInterfacesAndBoundaryLayersDictionary
 
-§1.1 (periodic slabs, the channel and the periodic strip), §1.2 (the no-penetration condition, with the flow
-past a disc and the uniform flow on the disc as Checks), §1.3 (the no-slip condition), §2.1 (distributional
-Euler solutions in velocity–pressure form on open sets, walled domains and slabs, and stationary solutions),
+§1.1 (periodic slabs, the channel and the periodic strip `(ℝ/Lℤ) × ℝ`, which it calls the periodic plane),
+§1.2 (the no-penetration condition, with the flow past a disc and the uniform flow on the disc as Checks),
+§1.3 (the no-slip condition), §2.1 (distributional Euler solutions in velocity–pressure form on open sets, walled domains and slabs, and stationary solutions),
 §2.2 (shear flows and the monotonicity predicates of their profiles), §2.4 (the Stokes resolvent problem
 `−Δu + ∇p + λu = F`, `div u = 0` with the no-slip condition on an open subset of ℝ^d, used at `λ = 0` for the
 equation of the infinite-Prandtl balance of §4.2) and §6.1 (vorticity functions, steady convention), as
