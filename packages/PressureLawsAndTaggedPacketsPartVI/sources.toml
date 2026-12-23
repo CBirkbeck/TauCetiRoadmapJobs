@@ -8,7 +8,7 @@ title = "The Riemann hypothesis for elliptic curves over Q and their symmetric p
 year = 2026
 venue = "OpenAI Math Release preprint, December 19, 2026 edition (not peer reviewed)"
 locator_scheme = "section"
-locator = "3.6.3 (p. 244) with Definition 3.114 (p. 244), the paragraphs 'Frequency and slope on a fine grid' and 'Binning and sign choices' with Definition 3.115 (p. 245) and 'Uniform formulas and costs' (p. 246); 3.6.4 with Definition 3.116 and Lemma 3.118 (p. 246); 3.6.5 with Definition 3.120 and Lemma 3.121 (p. 250), Lemma 3.122 and the paragraph 'Selecting one fraction' (p. 251), Definition 3.123 and the paragraph 'Two slots' (p. 252)"
+locator = "3.6.3 with Definition 3.114 (p. 244), the paragraphs 'Frequency and slope on a fine grid' and 'Binning and sign choices' with Definition 3.115 (p. 245) and 'Uniform formulas and costs' (p. 246); 3.6.4 with Definition 3.116 and Lemma 3.118 (p. 246); 3.6.5 with Definition 3.120 and Lemma 3.121 (p. 250), Lemma 3.122 with its proof and the paragraph 'Selecting one fraction' (pp. 251-252), Definition 3.123 and the paragraph 'Two slots' (p. 252)"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf"
 fetched_at = "2026-12-22T07:44:45Z"
@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math at commit 25d68c0, folder preprints/...-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions. Cited by printed numbers only, never by lines of build/main.tex. The same work and file as the key OAI26RHE of PressureLawsAndTaggedPackets and of its Parts II-V."
-cited_for = ["1", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13"]
+cited_for = ["1.1", "1.3", "1.4", "1.5", "2.7", "2.8", "3.9", "3.10", "3.11", "3.12", "3.13"]
 
 [[source]]
 id = "OAI26lib"
@@ -35,4 +35,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0. Keyed by RankCircuits/Sharp/Gate/Selector.lean; the other modules named in the locator were read through the sources service at the same commit. Consulted as text, not built. The same work as the key OAI26lib of PressureLawsAndTaggedPackets and of its Parts II-V."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.7", "2.8", "3.9", "3.10", "3.11", "3.12", "3.13"]
