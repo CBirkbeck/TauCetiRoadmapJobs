@@ -1,0 +1,32 @@
+{
+  "additions": [
+    {
+      "slug": "holder-inequality-for-soft-maxima",
+      "supplier": "ArithmeticTensorPrices",
+      "layer": "Layer 8: Prices over a valued field",
+      "id": "8.6",
+      "title": "Hölder's inequality for soft maxima"
+    },
+    {
+      "slug": "dilation-limits-of-local-prices",
+      "supplier": "ArithmeticTensorProductFormulaPartIX",
+      "layer": "Layer 4: reduction at a nonarchimedean tariff",
+      "id": "4.1",
+      "title": "Dilation limits of a local price on a Euclidean space"
+    },
+    {
+      "slug": "lane-derivations-with-slides",
+      "supplier": "ArithmeticTensorProductFormulaPartIX",
+      "layer": "Layer 1: the diagonal step",
+      "id": "1.3",
+      "title": "Lane-parallel derivations and their compilation into prepared networks"
+    },
+    {
+      "slug": "volume-rules-at-every-tariff",
+      "supplier": "ArithmeticTensorProductFormulaPartIX",
+      "layer": "Layer 5: backings and the strip theorem",
+      "id": "5.1",
+      "title": "Volume rules at every tariff"
+    }
+  ]
+}
