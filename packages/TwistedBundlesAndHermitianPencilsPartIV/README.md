@@ -157,8 +157,9 @@ alphabet, means §k.j, as in TwistedBundlesAndHermitianPencils, so that §2(d) i
 4.1–6.3, Layer 3 holds 7.1–9.5 and Layer 4 holds 10.1–12.2. Layer 0 holds the classes carried by
 cochain gerbes: 0.1–0.4 carry the statements that the texts of the series cite as "Part I §6(a)–(d)",
 0.5 is the bridge to 𝔾_m-banded gerbes, 0.6 the comparison with gerbes neutralised
-along a closed subscheme. Where a statement is proved beyond its specified generality, both are
-sections and the specified form follows from the general one: 0.4 from 0.7, 7.2 from 7.5.
+along a closed subscheme. Where a statement is proved beyond the generality of the formal library's
+form, both are sections and the formal library's form follows from the general one: 0.4 from 0.7,
+7.2 from 7.5.
 
 **(viii) Sources and statuses.** OAI26lib is cited by file, relative to the folder
 lean/OAI/AlgebraicGeometry/FunctionFieldBSD of its repository (JetCompression, HermitianEndpoint,
@@ -391,19 +392,19 @@ RankGapsOnThickCrosses §2.7(i) (objects the twisted lines T with curv T = g and
 
 - (a) g|_Z = 1 (0.3), so the twisted line 1 on Z is an object of the restriction of 𝒢 to Z: a
   neutralisation s_Z of 𝒢 along Z;
-- (b) the class of (𝒢, s_Z) in H²(X, j_!j^*μ_n) (EtaleCohomologyFoundations §F.2, which this roadmap
+- (b) the class of (𝒢, s_Z) in H²(X, j_!j^*μ_n) (EtaleCohomologyFoundations §F.9, which this roadmap
   adds at the end of its Layer EC.3) is −ζ_*x, the
   relative form of class(𝒢) = [g] = −ζ_*π(x) of RankGapsOnThickCrosses §2.7(i) and 0.1;
 - (c) for every closed subscheme Z′ ⊇ Z of X with Z → Z′ a universal homeomorphism, g|_(Z′) = 1,
   and the twisted line 1 on Z′ is the unique extension of s_Z along Z′ given by
-  EtaleCohomologyFoundations §F.2.
+  EtaleCohomologyFoundations §F.9.
 
 Route (T2). (a) is 0.3. (b) Both classes are read from one cocycle of the Godement complex of
 j_!j^*μ_n: the class of a neutralised gerbe is computed on Godement terms as in
 RankGapsOnThickCrosses §2.7(i), the neutralisation fixing the primitive 1 over Z, and the pair class
 of g is the class of ζ(c) = g⁻¹ in that complex. (c) g^n = 1 and g|_Z = 1 give g|_(Z′) = 1 by the
 lifting statement (L2) of RankGapsOnThickCrosses §2.8 along the universal homeomorphism Z → Z′; the
-extension of a neutralisation is unique up to unique isomorphism (EtaleCohomologyFoundations §F.2,
+extension of a neutralisation is unique up to unique isomorphism (EtaleCohomologyFoundations §F.9,
 with its §F.0.4), and 1 is one.
 
 **Checks.**
@@ -415,7 +416,7 @@ with its §F.0.4), and 1 is one.
 
 Locator: no formal counterpart; OAI26lib states the boards' levels in this form
 (UniformRankGap/Level.lean), and OAI26TCD defines pointed gerbes in Definitions 3.2–3.3 (p. 19).
-Status: T2 given EtaleCohomologyFoundations §F.2.
+Status: T2 given EtaleCohomologyFoundations §F.9.
 
 *Needs:* §§0.1 and 0.3; RankGapsOnThickCrosses §§2.7 and 2.8; AlgebraicModuliForArithmeticGeometry
 §4.20; EtaleCohomologyFoundations §F.0.4 and EtaleCohomologyFoundations Layer EC.3 (its section on
@@ -438,6 +439,8 @@ generic point is injective on H²(X, 𝔾_m) (TwistedBundlesAndHermitianPencils 
   point, and g has no generic line, so the statement does not apply, as it must not.
 - For n = 1, x = 0 and exp_ζ(x) = 0 whatever g.
 
+Locator: no formal counterpart; derived from 0.2(a), RankGapsOnThickCrosses §2.7(iii) and
+TwistedBundlesAndHermitianPencils §3.1. OAI26lib proves the case 0.4 (Gerbes/GenericClass.lean).
 Status: T1; the formal library proves the case 0.4.
 
 *Needs:* §§0.1 and 0.2; RankGapsOnThickCrosses §§2.2 and 2.7; TwistedBundlesAndHermitianPencils §3.1.
@@ -1084,7 +1087,7 @@ Status: T1 given the push laws; proved in the collection's Lean development.
 *Needs:* §§1.1 and 3.1; RankGapsOnThickCrosses §§2.3 and 2.8; SchemeAndStackFoundations §0.29 and
 SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and fibres).
 
-### 7.2 Common rank: the specified form
+### 7.2 Common rank: the form of the formal library
 
 For every noetherian scheme X of finite Krull dimension with an ample line bundle and every finite
 family (g_i) in Gerb(X) with g_i^(n_i) = 1 for some n_i ≥ 1, there are r ≥ 1 and, for each i, a twisted
@@ -1187,6 +1190,9 @@ dimension are not used.
   of that class (RankGapsOnThickCrosses §2.7(iii)) has no twisted bundle of positive rank: the
   determinant of one of rank r would make r·[g] = 0. The family hypothesis g_i^(n_i) = 1 excludes it.
 
+Locator: no formal counterpart; derived from 0.5 and PurityForFlatCohomology §7.16 (with its §7.10),
+through HeightsRationalPointsAndObstructions §2.30. OAI26lib proves the form 7.2
+(GabberTheorem/Statement.lean).
 Status: T1 given PurityForFlatCohomology §7.16 and HeightsRationalPointsAndObstructions §2.30. The
 formal library's own route is compared in Scope and ownership below.
 
@@ -1250,7 +1256,9 @@ torsion-free over C (3.2), M ⊗ moving(ℓ_φ) is acyclic, and M fades for φli
   long = short·(m·(d·s + q.c) + 1); the last step is strict exactly when r ≥ 1 (short ≥ 2, as ε ≥ 1),
   and for r = 0 all three terms are 0. The weak bound is the one used in 8.3.
 
-Locator: OAI26lib, JetCompression/SheafCodes/Cuts.lean, JetCompression/SheafCodes/Marker.lean and
+Locator: OAI26lib, JetCompression/SheafCodes/Interpolate.lean (padding, J, long, short, φline,
+σline, route, fading, readiness, the outbound and inbound codes), with
+JetCompression/SheafCodes/Cuts.lean, JetCompression/SheafCodes/Marker.lean and
 JetCompression/SheafCodes/Signal.lean.
 Status: definitions.
 
@@ -1650,8 +1658,9 @@ follows clause by clause, and the last sentence is 10.4.
   only for panels with π smooth, where F_e is finite and flat; hits through modules are defined on
   every panel, and the two are compared only where both are defined.
 
-Status: T1 given the cited sections; no formal counterpart (the formal library states only the
-hits through modules).
+Locator: no formal counterpart (the formal library states only the hits through modules); derived
+from 10.4 and RankGapsOnThickCrossesPartII §§15.1 and 15.2.
+Status: T1 given the cited sections.
 
 *Needs:* §§7.1 and 10.4; RankGapsOnThickCrossesPartII §§15.1 and 15.2; RankGapsOnThickCrosses §2.3.
 
@@ -1711,7 +1720,7 @@ through modules of degree A.
 
 - *A does not depend on n.* For n = 1 the statement asks one calm twisted bundle of charge 1
   compressed through modules of degree A; the same A serves every n.
-- *The specified form for every k.* The formal library's class asserts Comp(k), for every panel and
+- *The formal library's form for every k.* Its class asserts Comp(k), for every panel and
   with the compression of 10.4, for every algebraically closed field of prime characteristic, given its
   classes for the three named statements of Layer 1, the extraction statement and the common rank.
 
@@ -1801,7 +1810,7 @@ TwistedBundlesAndHermitianPencilsPartIII 24.2 and TwistedBundlesAndHermitianPenc
   (PurityForFlatCohomology §7.16), layers of modules flat along a multiple divisor
   (SchemeAndStackFoundations §2.26), Riemann–Roch along a divisor with interpolation of germs
   (SchemeAndStackFoundations §3.9), and gerbes neutralised along a closed subscheme
-  (EtaleCohomologyFoundations §F.2).
+  (EtaleCohomologyFoundations §F.9).
 
 ## Scope and ownership
 
@@ -1857,7 +1866,7 @@ PurityForFlatCohomology §7.16, at the end of its Layer 7 (twisted sheaves of a 
 SchemeAndStackFoundations §2.26, at the end of its Layer 2 (layers of modules flat along a multiple
 divisor and the restriction sequence of a regular section), and SchemeAndStackFoundations §3.9, at the
 end of its Layer 3 (Riemann–Roch along a divisor with interpolation of germs); and
-EtaleCohomologyFoundations §F.2, at the end of its Layer EC.3 (gerbes neutralised along a closed
+EtaleCohomologyFoundations §F.9, at the end of its Layer EC.3 (gerbes neutralised along a closed
 subscheme, classified by the relative group H²(X, j_!j^*A)). TwistedBundlesAndHermitianPencils names
 AlgebraicModuliForArithmeticGeometry, beside its gerbes, as the home of that classification; it is
 stated in EtaleCohomologyFoundations, which owns the extension by zero and the topological invariance
@@ -1875,8 +1884,8 @@ as the home of codes of sheaves at marked points and of the compression of jets;
 RankGapsOnThickCrossesPartII names it for compressed families from deformation data. Hits and
 compression through modules (10.4) are the formal library's form of the notions of
 RankGapsOnThickCrossesPartII §15.2, which that roadmap's caution sets aside; they are stated here
-because the compression statement is specified for every panel, and 10.5 identifies them with that
-roadmap's notions on smooth panels.
+because the formal library states the compression statement for every panel, and 10.5 identifies
+them with that roadmap's notions on smooth panels.
 
 *The formal library's route for the common rank.* OAI26lib proves 7.2 by its own route
 (GabberTheorem): a finite set lies in an affine open; over a finite free extension a cochain gerbe is
@@ -2019,8 +2028,9 @@ TwistedBundlesAndHermitianPencils §4.4, uniform in the level.
   and a section s of a line bundle A that is a nonzerodivisor of O_X at every point, with zero scheme
   Z: (1) χ(M ⊗ A^n) = χ(M) + n·r·dim_k Γ(Z, O_Z) for every n ∈ ℤ when M is free of rank r at the points
   of Z; (2) a line bundle L with h⁰(L) > Σ_i dim_k O_(X,x_i)/(u_i^(l_i)), for finitely many points x_i,
-  elements u_i of their local rings and l_i ∈ ℕ, has a nonzero section with germ in u_i^(l_i)·L_(x_i)
-  at every x_i; (3) if H¹(X, M ⊗ A⁻¹) = 0, then Γ(X, M) → Γ(Z, M|_Z) is onto. Used in 5.2.
+  elements u_i of their local rings and l_i ∈ ℕ with each of these quotients of finite dimension over
+  k, has a nonzero section with germ in u_i^(l_i)·L_(x_i) at every x_i; (3) if H¹(X, M ⊗ A⁻¹) = 0,
+  then Γ(X, M) → Γ(Z, M|_Z) is onto. Used in 5.2.
 
 ### From TauCetiRoadmap.PurityForFlatCohomology
 
@@ -2060,7 +2070,7 @@ TwistedBundlesAndHermitianPencils §4.4, uniform in the level.
 
 - §0.7: extension by zero and the open–closed sequence (0.3); §F.0.4: topological invariance of the
   étale site (0.6).
-- §F.2, at the end of EtaleCohomologyFoundations Layer EC.3: gerbes neutralised along a closed
+- §F.9, at the end of EtaleCohomologyFoundations Layer EC.3: gerbes neutralised along a closed
   subscheme. For an abelian sheaf A on X_ét and a closed immersion i : Z → X with open complement j,
   the A-gerbes on X with a neutralisation of their inverse image on Z are classified by
   H²(X, j_!j^*A), compatibly with the forgetful map to H²(X, A), with the exact sequence

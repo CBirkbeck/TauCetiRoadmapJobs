@@ -1,4 +1,4 @@
-### F.2 Gerbes neutralised along a closed subscheme
+### F.9 Gerbes neutralised along a closed subscheme
 
 **Classification of neutralised gerbes.** Let `A` be an abelian sheaf on the small étale site of a
 scheme `X` and `i : Z → X` a closed immersion with open complement `j`. Prove: the `A`-gerbes on `X`
