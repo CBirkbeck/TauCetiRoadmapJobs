@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~183",
+  "head": "2cd9baaea8ca812e68c2e0deeb3cb639de3ea35a",
+  "pr": 8221,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 46 changed lines since e335bcb. Checked the restated EtaleLocal.baseChange (any IsPullback square in AlgSpace) against the removed wrapper form, with computed instances (canonical square, arbitrary square up to iso, g = id, F = empty space, P = top and etale) and the route using only base-change stability. Elaborated at the pins: the requested IsClosedUnderLimitsOfShape WalkingCospan instance follows from isAlgebraicSpace_pullback and IsAlgebraicSpace.of_iso; HasPullbacks AlgSpace and creation by the inclusion then follow by inferInstance; the old conclusion for pullback.snd follows in one term. Stacks Lemma 65.7.3 (02X2), Lemma 67.22.1, Definition 67.22.2 and Remark 67.22.4 read at the tags. The README at the merge base against the head shows nothing removed or retitled. The removed names are cited nowhere outside this roadmap's own copies, on main or at the open heads, and the pinned Tau Ceti has no declarations of those names. The seeded sample falls outside the change. Automatic checks all passed; dependency check 0 problems; section check 0 findings; no supplier gap; Suggested.lean elaborates with sorry warnings only; fingerprint record (1.8 strengthened) correct. Small corrections: the closure instance must be stated on Tau Ceti's IsAlgebraicSpace to reach the library's AlgSpace (verified in Lean); untouched 1.4 lacks an In Tau Ceti line although the pin has AlgSpace, ofScheme, terminal/initial objects and overEquiv. Format note: 'no wrapper is named/defined' refers to the earlier text.",
+  "text": "910652768c75bad2",
+  "supplier_gaps": "add"
+ }
+}
