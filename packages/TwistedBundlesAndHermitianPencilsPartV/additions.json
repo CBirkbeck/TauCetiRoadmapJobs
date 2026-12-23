@@ -1,0 +1,46 @@
+{
+  "additions": [
+    {
+      "slug": "frobenius-through-a-thickening",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 0: schemes and morphisms",
+      "id": "0.32",
+      "title": "Frobenius through a thickening"
+    },
+    {
+      "slug": "general-position-and-unit-locus-covers",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 2: sites and scheme cohomology",
+      "id": "2.26",
+      "title": "General position and covers by unit loci"
+    },
+    {
+      "slug": "generation-along-thickenings",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 2: sites and scheme cohomology",
+      "id": "2.27",
+      "title": "Generation along thickenings"
+    },
+    {
+      "slug": "negative-twists-and-kernel-bundles-on-curves",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 3: curves, divisors and Picard objects",
+      "id": "3.9",
+      "title": "Negative twists and kernel bundles on curves"
+    },
+    {
+      "slug": "simultaneously-nonspecial-twists",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 3: curves, divisors and Picard objects",
+      "id": "3.10",
+      "title": "Simultaneously nonspecial twists"
+    },
+    {
+      "slug": "deformation-with-fixed-determinant",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 4: deformations, formal schemes, models and alterations",
+      "id": "4.26",
+      "title": "Deformation with fixed determinant"
+    }
+  ]
+}
