@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartIII~2",
+  "head": "8427a1f6f2d59d0a7af813b6282c7af017f7f847",
+  "pr": 8230,
+  "folder": "NoPatchRuleByDiagonalizationPartIII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full second review at an unchanged head; the first review raised nothing. Sample: 1.3, 2.1-2.4, 3.1, 3.3, 3.4, 4.2, 4.4, 5.1-5.3, 7.2, 7.4, plus the other ten Locator lines: 213 declaration names found in the 12 files of OAI26lib at 25d68c0, statements compared. Independent enumerations reproduce the Checks of 1.2, 2.2 (27,565 / 5,332 / 7,988), 2.3, 3.2 (4, 406, 138; 47,808 cases) and 5.1 (1,294,568), and the rule of 5.3 in 184,440 cases. 19 supplier citations resolved at the heads of the four supplier pull requests. Automatic checks all passed; own runs: depcheck 0 problems, sections 0 findings; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 7 theorems; (NS), (PC), (CS), 7.4 from 7.3 and 5.3(b) derive in a probe file. Filed text: 15 sections, no departure. Scope: in scope by maintainers' decision 1. One licence fact for the human reviewers.",
+  "text": "bae4f7c88e00da64",
+  "supplier_gaps": "add"
+ }
+}
