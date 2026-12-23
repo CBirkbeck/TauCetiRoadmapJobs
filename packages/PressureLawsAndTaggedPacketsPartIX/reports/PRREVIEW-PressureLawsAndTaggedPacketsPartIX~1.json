@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartIX~1",
+  "head": "a520178683dfd15708d4a04b2cb00191396580e7",
+  "pr": 8339,
+  "folder": "PressureLawsAndTaggedPacketsPartIX",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Sample: all eleven sections 1.1-4.11, checked against the seven OAI26lib Gate files they name (commit 25d68c0, none containing sorry) and 12 OAI26RHE locators at pp. 250-282. Adversarial pass recomputed every Layer 2 law and every Check. Suggested.lean elaborates with only sorry warnings, and a one-tactic probe closes none of its six theorems. Supplier citations: 51 of 68 resolve (PressureLawsAndTaggedPackets at its open head, Parts V and VI in their accepted designs); 17 to Parts VII and VIII cannot be opened (R01). The worker's checks all passed. My dependency check (0 problems) and section check (0 findings) read none of the citations of Parts V-VIII; adding the section sign to two items gives 13 unresolved (R02). Filed text: no departures. Scope: in scope by maintainers' decision 1.",
+  "text": "ae4e397a44395a0e",
+  "supplier_gaps": "add"
+ }
+}
