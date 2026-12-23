@@ -1,0 +1,43 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartX~2",
+  "head": "a9fe7aac186bb4c8fab80db710f0799addd54abd",
+  "pr": 8408,
+  "folder": "ArithmeticTensorProductFormulaPartX",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (no earlier finding to repair). Sample of 15 targets (1.2, 1.5, 1.7, 2.2, 2.5, 2.6, 3.1, 3.3, 3.4, 3.7, 3.9, 3.11, 3.12, 4.2, 4.3) checked against OAI26lib at commit 25d68c0 (45 files fetched and read), ATG Definition 5.1 and Lemma 5.2, OAI26RHE Definitions 3.41, 3.44, 3.45, 3.48, Example 3.42, Theorem 3.43. Adversarial table of 27 rows with computed values; 59 supplier citations resolved at the suppliers' heads, plus PressureLawsAndTaggedPacketsPartII at its open head. Automatic checks all passed; dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry as the only warning (8), as does the CATZeroSpaces file; one-tactic probes close no theorem. Filed text: 13 sections compared, no departure. Scope in scope by maintainers' decision 1. One question to the author (fingerprint record for the CATZeroSpaces additions) and one licence fact for the human reviewers.",
+  "text": "751c13eb59656afc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a9fe7aac186bb4c8fab80db710f0799addd54abd",
+   "head": "23f50cc8b7ec16fe9b5c278c36e2ff275424d310",
+   "findings": 5,
+   "lines": 18,
+   "folders": [
+    "ArithmeticTensorProductFormulaPartX"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: whichever of #8408 and #8409 merges second renumbers its CATZeroSpaces addition to §5.4 and moves its citations with it.",
+    "where": "renumbering by whichever of the two CATZeroSpaces §5.3 adders merges second",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartX~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C05: the review is right that the additions leave CATZeroSpaces' own lists silent on the new sections.",
+    "where": "CATZeroSpaces README, its Layer 5 and 6 Dependencies and its supplier contracts",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartX~2"
+   }
+  ]
+ }
+}
