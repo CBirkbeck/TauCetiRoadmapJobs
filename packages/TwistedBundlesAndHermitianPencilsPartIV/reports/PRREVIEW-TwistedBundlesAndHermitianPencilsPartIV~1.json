@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencilsPartIV~1",
+  "head": "0205b7e5cf5d5801df2e45eb1e44b1afc661aad2",
+  "pr": 8224,
+  "folder": "TwistedBundlesAndHermitianPencilsPartIV",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 2,
+  "notes": "Scope passes by maintainers' decision 1 (headlines carried by OAI26lib, opened at 25d68c0). Sample: 15 targets (0.4, 0.7, 2.1, 2.3, 3.2, 5.1, 7.2, 7.3, 7.4, 8.1, 8.3, 9.1, 9.3, 10.1, 10.4) checked against 27 OAI26lib files; OAI26TCD Definitions 3.2-3.6, Theorem 3.11 and the Sections 10-11 items checked against the page markers. 121 Needs citations resolved (open heads #7685, #7710, #7673, #7915, #8113, #7661, #8015; RankTestsAndBlockApproximationPartII at its board design; suppliers on main plus five additions, reviewed as changes). The full gate, dependency check (0 problems) and section check (0 findings) passed; Suggested.lean elaborates with no output and declares nothing; 17 library names checked with #check. Filed text: 14 sections, no departure (rows F02, F11, C04 checked).",
+  "text": "27f8557b78cc6107",
+  "supplier_gaps": "add"
+ }
+}
