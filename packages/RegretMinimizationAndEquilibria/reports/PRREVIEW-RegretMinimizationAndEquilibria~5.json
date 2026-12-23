@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RegretMinimizationAndEquilibria~5",
+  "head": "20ddbb3869a932d7d8385750ace371b0dc27991a",
+  "pr": 8033,
+  "folder": "RegretMinimizationAndEquilibria",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 47 changed lines since b7ac6c7. Checked the added section 2.3 (balanced splits by multiplicative weights) and its two Lean declarations: the statement, route and Check were recomputed by hand, including the identity Phi_j(c) + Phi_j(flipped) = 2 Phi_(j-1), the inequality log((1+e)/(1-e)) >= 2e and f(e) >= 0; a negative control shows the minimality hypothesis is needed; the Check values 3/2 and 5/2 were proved in a Lean probe; README and Lean generality agree; the one-tactic probes fail. Seeded sample: only 2.3 falls in the changed text, and it gives no locator (C02). The merge-base README was compared with the head: nothing removed or renumbered. Duplication and overlap: no owner in Mathlib, Tau Ceti or other roadmaps; ArithmeticTensorProductFormulaPartVI adds a different 2.3 to this roadmap (C01). Automatic checks all passed; the dependency check (0 problems) and section check (0 findings) were re-run; Suggested.lean elaborates with sorry as the only warning. Filed text: none.",
+  "text": "f2f879ddea6abf36",
+  "supplier_gaps": "add"
+ }
+}
