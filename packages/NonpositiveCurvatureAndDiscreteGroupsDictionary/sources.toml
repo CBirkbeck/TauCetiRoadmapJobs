@@ -263,7 +263,7 @@ sha256 = "5155c14a061defc404805d7d55db279704a7075f62fc1112905c217a51b3cd53"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["1.1 Busemann cocycle and horospheres", "2.1 critical exponent", "2.4 conformal densities, Patterson's theorem", "2.5 geodesic flow and Hopf coordinates", "2.6 m_{nu,mu}, the BMS measure, flip, quotient"]
+cited_for = ["1.1 Busemann cocycle and horospheres, continuity in the ideal point", "2.1 critical exponent", "2.4 conformal densities, Patterson's theorem", "2.5 geodesic flow and Hopf coordinates", "2.6 m_{nu,mu}, the BMS measure, flip, quotient"]
 
 [[source]]
 id = "BH99"
@@ -302,7 +302,7 @@ title = "The Geometry and Topology of Coxeter Groups"
 year = 2008
 venue = "London Mathematical Society Monographs Series 32, Princeton University Press"
 locator_scheme = "section"
-locator = "Proposition 4.1.1 and Corollary 4.1.2 (p. 44), Theorem 4.1.6 (p. 45), Example 5.2.7 (p. 68), §7.2 (pp. 125-126), Proposition 7.3.4, §18.1 (pp. 328-330), §18.2 (p. 336), §18.3 Theorem 18.3.1 (p. 338)"
+locator = "Proposition 4.1.1 and Corollary 4.1.2 (p. 44), Theorem 4.1.6 (p. 45), Example 5.2.7 (p. 68), Definition 6.4.4 (p. 84), §7.2 (pp. 125-126), Proposition 7.3.4, §18.1 (pp. 328-333), §18.2 (p. 336), §18.3 Theorem 18.3.1 (p. 338)"
 url = "https://people.math.osu.edu/davis.12/davisbook.pdf"
 fetched_from = "https://people.math.osu.edu/davis.12/davisbook.pdf"
 fetched_at = "2026-12-22T09:31:30Z"
@@ -311,7 +311,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "author's 2007 manuscript of the first edition (Princeton, 2008); printed page = PDF page - 16"
-cited_for = ["5.4 Coxeter complex and parabolic intersections", "5.2 thickness", "6.1 buildings of type (W, S), Weyl distance", "6.2 residues and reduced words in special subgroups", "6.4 Davis realization and Davis complex"]
+cited_for = ["5.4 Coxeter complex and parabolic intersections", "5.2 thickness", "6.1 buildings of type (W, S), Weyl distance, Euclidean type (cocompact reflection groups), finite thickness", "6.2 residues and reduced words in special subgroups", "6.4 Davis realization and Davis complex"]
 
 [[source]]
 id = "KL97"
@@ -339,7 +339,7 @@ year = 1979
 venue = "Publications Mathématiques de l'IHÉS 50, 171-202"
 doi = "10.1007/BF02684773"
 locator_scheme = "section"
-locator = "§1 (pp. 173-176: conformal densities, the construction (6), Theorem 1), §4"
+locator = "§1 (pp. 173-176: conformal densities, the construction (6), Theorem 1), §4, Proposition 11 and Corollary 12"
 url = "https://www.numdam.org/item/PMIHES_1979__50__171_0"
 fetched_from = "https://www.numdam.org/item/PMIHES_1979__50__171_0.pdf"
 fetched_at = "2026-12-22T09:32:02Z"
@@ -347,7 +347,7 @@ sha256 = "e918fea19410b4b1d7d50e11f777c4a532ba4c557014d723c0b90ff1c58f4493"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["2.1 critical exponent", "2.4 conformal densities and Patterson-Sullivan densities", "2.6 BMS measure (cited remark)"]
+cited_for = ["2.1 critical exponent", "2.4 conformal densities and Patterson-Sullivan densities", "2.6 construction of the measure from a conformal density (cited remark)"]
 
 [[source]]
 id = "Qui02"
@@ -367,3 +367,23 @@ status = "certified"
 accessed = "2026-12-22"
 version_note = "author's copy; published in Comment. Math. Helv. 77 (2002) 563-608"
 cited_for = ["3.1 proximality and attracting fixed points", "3.2 limit cone as asymptotic cone; Benoist's theorem (cited)", "3.3 growth indicator function", "RealSemisimpleLieGroups addition: Jordan decomposition and projection"]
+
+[[source]]
+id = "GGKW17"
+authors = "François Guéritaud, Olivier Guichard, Fanny Kassel, Anna Wienhard"
+title = "Anosov representations and proper actions"
+year = 2015
+venue = "Geom. Topol. 21 (2017) 485-584"
+doi = "10.2140/gt.2017.21.485"
+arxiv = "1502.03811v5"
+locator_scheme = "theorem"
+locator = "§2.2 (p. 14); §2.3.1, Fact 2.18 (p. 17)"
+url = "https://arxiv.org/abs/1502.03811v5"
+fetched_from = "https://arxiv.org/pdf/1502.03811v5"
+fetched_at = "2026-12-23T13:18:51Z"
+sha256 = "886244968f0f89f733be05ff17700444c7a49a0291e636444516d7aad6ac5527"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-23"
+version_note = "arXiv v5"
+cited_for = ["3.2"]

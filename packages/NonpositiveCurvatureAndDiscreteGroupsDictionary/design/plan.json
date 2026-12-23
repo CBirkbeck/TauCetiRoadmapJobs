@@ -33,7 +33,10 @@
       "tauceti:TauCeti.busemann",
       "tauceti:TauCeti.tendsto_busemannApprox",
       "tauceti:TauCeti.lipschitzWith_busemann",
-      "tauceti:TauCeti.IsCATZeroSpace"
+      "tauceti:TauCeti.IsCATZeroSpace",
+      "roadmap:CATZeroSpacesPartII §12.1",
+      "roadmap:CATZeroSpacesPartII §12.2",
+      "tauceti:TauCeti.IsGeodesicSegment.dist_sq_le"
      ],
      "api": [
       {
@@ -55,6 +58,11 @@
        "name": "busemannCocycle_ray",
        "role": "evaluation",
        "statement": "beta_xi(c 0, c s) = s along a ray c in xi"
+      },
+      {
+       "name": "busemannCocycle_continuous",
+       "role": "continuity",
+       "statement": "(xi, x, y) -> beta_xi(x, y) is continuous on the visual boundary times X times X for the cone topology, hence Borel measurable in xi; route: 0 <= d(y, c(t)) - t - b(y) <= d(x0, y)^2/(2t) for the ray c from x0 (Rob03 §1A p. 7 for proper CAT(-1))"
       },
       {
        "name": "convex_horoball",
@@ -409,7 +417,9 @@
       "roadmap:CATZeroSpacesPartII §12.2",
       "roadmap:GeometricTopology §7.1",
       "roadmap:RealSemisimpleLieGroups §5.7",
-      "roadmap:BallQuotientsAndComplexHyperbolicLattices §1.5"
+      "roadmap:BallQuotientsAndComplexHyperbolicLattices §1.5",
+      "target:2.2",
+      "roadmap:CoarseGeometryOfGroupsDictionary §5.4"
      ],
      "api": [
       {
@@ -443,6 +453,11 @@
        "name": "normalization",
        "kind": "non-example",
        "statement": "scaling the metric by c gives the PSL2(Z) cusp rank 1/c"
+      },
+      {
+       "name": "schottky",
+       "kind": "non-example",
+       "statement": "for a Schottky group in PSL2(R) a point of the domain of discontinuity is neither conical nor parabolic for the action on the circle, so geometric finiteness is read on the limit set, where every point is conical; k_max = k_min = delta"
       }
      ]
     },
@@ -469,7 +484,8 @@
       "mathlib:MeasureTheory.FiniteMeasure",
       "mathlib:MeasureTheory.Measure.withDensity",
       "mathlib:MeasureTheory.Measure.map",
-      "roadmap:GeometricTopology §7.1"
+      "roadmap:GeometricTopology §7.1",
+      "roadmap:GromovHyperbolicGroups §4.2"
      ],
      "api": [
       {
@@ -609,7 +625,8 @@
       "mathlib:MeasureTheory.Measure.map",
       "mathlib:MeasureTheory.Measure.prod",
       "mathlib:MeasureTheory.Measure.withDensity",
-      "mathlib:RealRMK.rieszMeasure"
+      "mathlib:RealRMK.rieszMeasure",
+      "target:2.3"
      ],
      "api": [
       {
@@ -653,6 +670,11 @@
        "name": "line",
        "kind": "non-example",
        "statement": "on R with dimensions s1, s2 the flow multiplies m by exp((s2 - s1) tau)"
+      },
+      {
+       "name": "elementary",
+       "kind": "non-example",
+       "statement": "for <z -> z + 1> on H^2, delta = 1/2 and every invariant conformal density of dimension 1/2 is carried by the cusp point, so m = 0: the cited finiteness remark needs non-elementary groups"
       }
      ]
     }
@@ -666,9 +688,9 @@
      "id": "3.1",
      "kind": "definition",
      "name": "TauCeti.NonpositiveCurvature.IsProximal",
-     "statement": "For K complete for an absolute value and g in GL_d(K), with eigenvalue moduli |l_1| >= ... >= |l_d| in an algebraic closure, g is i-proximal if |l_i| > |l_{i+1}|, proximal if 1-proximal, theta-proximal if i-proximal for all i in theta; a subgroup or representation is so if it contains such an element; for a real reductive group G and Theta in Pi, g is Theta-proximal if it has an attracting fixed point on G/P_Theta.",
+     "statement": "For K = R or C with the usual absolute value, or K complete for a nonarchimedean absolute value, and g in GL_d(K), with eigenvalue moduli |l_1| >= ... >= |l_d| in an algebraic closure (the modulus of C for K = R, C; spectralNorm for nonarchimedean K), g is i-proximal if |l_i| > |l_{i+1}|, proximal if 1-proximal, theta-proximal if i-proximal for all i in theta; a subgroup or representation is so if it contains such an element; for a real reductive group G and Theta in Pi, g is Theta-proximal if it has an attracting fixed point on G/P_Theta.",
      "hypotheses": [
-      "K a field complete for an absolute value",
+      "K = R or C, or a field complete for a nonarchimedean absolute value",
       "G as in HigherTeichmullerTheoryDictionary's Conventions"
      ],
      "locator": {
@@ -684,7 +706,8 @@
       "mathlib:Polynomial.roots",
       "mathlib:exteriorPower.map",
       "mathlib:Projectivization",
-      "mathlib:spectralRadius"
+      "mathlib:spectralRadius",
+      "roadmap:HigherTeichmullerTheoryDictionary §4.2"
      ],
      "api": [
       {
@@ -718,6 +741,11 @@
        "name": "diagonal",
        "kind": "computation",
        "statement": "diag(2,1,1/2) proximal and 2-proximal; diag(2,2,1/4) 2-proximal only; rotations not proximal"
+      },
+      {
+       "name": "complex_moduli",
+       "kind": "non-example",
+       "statement": "diag(3/2) + [[1,-1],[1,1]] in GL3(R) has moduli 3/2, sqrt 2, sqrt 2 and is proximal; reading them with spectralNorm R gives 2, 2, 3/2 and not proximal"
       },
       {
        "name": "exterior",
@@ -757,23 +785,24 @@
       "roadmap:HigherTeichmullerTheoryDictionary §3.2",
       "roadmap:RealSemisimpleLieGroups §5.5",
       "roadmap:RealSemisimpleLieGroups §5.6",
-      "gap:jordan-projection"
+      "gap:jordan-projection",
+      "gap:jordan-projection-limit"
      ],
      "api": [
       {
        "name": "limitCone_closed",
        "role": "structure",
-       "statement": "a closed cone in the closed chamber, {0} iff mu(S) bounded"
+       "statement": "a closed cone in the closed chamber; for nonempty S it is {0} iff mu(S) is bounded"
       },
       {
        "name": "limitCone_iota",
        "role": "symmetry",
-       "statement": "iota-invariant for subgroups, conjugation invariant"
+       "statement": "iota-invariant for subgroups; conjugation invariant for G in the class of GGKW17 (cited, from GGKW17 Fact 2.18)"
       },
       {
        "name": "limitCone_jordan",
        "role": "compatibility",
-       "statement": "contains the rays through Jordan projections"
+       "statement": "contains the rays through Jordan projections, by lambda(g) = lim mu(g^n)/n (the planned section at the end of RealSemisimpleLieGroups Layer 5)"
       },
       {
        "name": "limitCone_benoist",
@@ -834,7 +863,7 @@
       {
        "name": "growthIndicator_usc",
        "role": "structure",
-       "statement": "upper semicontinuous"
+       "statement": "upper semicontinuous off 0; at 0 when psi is bounded on the unit sphere, as the cited bound psi <= 2 rho gives for semisimple G"
       },
       {
        "name": "growthIndicator_norm",
@@ -1310,9 +1339,9 @@
      "id": "5.4",
      "kind": "construction",
      "name": "TauCeti.NonpositiveCurvature.coxeterComplex",
-     "statement": "For a Coxeter system (W, S) with S finite, the Coxeter complex has vertices the cosets w W_{S - {s}}, faces the sets of vertices of distinct types with a common element; W acts by left multiplication.",
+     "statement": "For a Coxeter system (W, S) with S finite and nonempty, the Coxeter complex has vertices the cosets w W_{S - {s}}, faces the sets of vertices of distinct types with a common element; W acts by left multiplication.",
      "hypotheses": [
-      "(W, S) a Coxeter system with S finite"
+      "(W, S) a Coxeter system with S finite and nonempty"
      ],
      "locator": {
       "source": "Dav08",
@@ -1363,6 +1392,11 @@
        "name": "thin",
        "kind": "structure",
        "statement": "thin with the type function of 5.3"
+      },
+      {
+       "name": "rank_zero",
+       "kind": "degenerate",
+       "statement": "for S empty, W is trivial and the complex has no vertex and no chamber, so rank zero is excluded"
       }
      ]
     },
@@ -1448,7 +1482,7 @@
      "id": "6.1",
      "kind": "definition",
      "name": "TauCeti.NonpositiveCurvature.IsBuilding",
-     "statement": "A building is a thick chamber complex with a family of apartments, thin chamber complexes of the same dimension, with (B1) any two simplices in a common apartment and (B2) apartments sharing a chamber isomorphic fixing their intersection; a building of type (W, S) has apartments isomorphic to the Coxeter complex; the Weyl distance; spherical, affine and of finite thickness.",
+     "statement": "A building is a thick chamber complex with a family of apartments, thin chamber complexes of the same dimension, with (B1) any two simplices in a common apartment and (B2) apartments sharing a chamber isomorphic fixing their intersection; for a Coxeter system (W, S) with S finite and nonempty, a building of type (W, S) has apartments isomorphic to the Coxeter complex, together with an isomorphism of one apartment onto it; the Weyl distance; spherical (W finite), affine (the Coxeter system of a discrete reflection-generated Euclidean Coxeter complex whose translations form a lattice spanning V, i.e. acting cocompactly) and of finite thickness.",
      "hypotheses": [
       "a simplicial complex with a family of subcomplexes"
      ],
@@ -1504,6 +1538,11 @@
        "name": "coxeter",
        "kind": "non-example",
        "statement": "a single Coxeter complex is a thin building of its type, not a thick one"
+      },
+      {
+       "name": "finite_reflection_group",
+       "kind": "non-example",
+       "statement": "S_3 acting linearly on R^2 with T = 0 is discrete and reflection-generated with Coxeter system A_2 but not cocompact; without the lattice condition the Heawood building and every spherical building would be affine"
       }
      ]
     },
@@ -1608,9 +1647,9 @@
      "id": "6.4",
      "kind": "construction",
      "name": "TauCeti.NonpositiveCurvature.davisRealization",
-     "statement": "For a building of type (W, S) with S finite, the Davis realization is the order complex of its poset of spherical residues with its geometric realization; for the Coxeter complex it is the Davis complex of spherical cosets.",
+     "statement": "For a building of type (W, S) with S finite and nonempty, the Davis realization is the order complex of its poset of spherical residues with its geometric realization; for the Coxeter complex it is the Davis complex of spherical cosets.",
      "hypotheses": [
-      "a building of type (W, S) with S finite"
+      "a building of type (W, S) with S finite and nonempty"
      ],
      "locator": {
       "source": "Dav08",
@@ -1822,19 +1861,21 @@
   {
    "roadmap": "GromovHyperbolicGroups",
    "sections": [
-    "§4.1"
+    "§4.1",
+    "§4.2"
    ],
-   "what": "geodesic lines between boundary points"
+   "what": "geodesic lines between boundary points; visual metrics (metrizability of the boundary)"
   },
   {
    "roadmap": "HigherTeichmullerTheoryDictionary",
    "sections": [
     "§3.1",
     "§3.2",
+    "§4.2",
     "§5.1",
     "§5.2"
    ],
-   "what": "flag manifolds, Cartan projection, limit sets, Hull(A)"
+   "what": "flag manifolds, Cartan projection (with the bound it cites for the GGKW17 class), attracting fixed points (compared), limit sets, Hull(A)"
   },
   {
    "roadmap": "RealSemisimpleLieGroups",
@@ -1845,7 +1886,7 @@
     "§5.6",
     "§5.7"
    ],
-   "what": "parabolic subgroups, symmetric spaces, vector-valued distance, discrete subgroups, complex hyperbolic space; plus the Jordan projection added at the end of Layer 2"
+   "what": "parabolic subgroups, symmetric spaces, vector-valued distance, discrete subgroups, complex hyperbolic space; plus the Jordan projection added at the end of Layer 2 and its limit formula added at the end of Layer 5"
   },
   {
    "roadmap": "LatticesInLieGroups",
@@ -1924,16 +1965,7 @@
    "what": "generalized polygons and thickness (Checks)"
   }
  ],
- "consumers": [
-  {
-   "roadmap": "GeometricallyFiniteKleinianGroups",
-   "what": "its critical exponent, conformal densities and convex core in H^3 are cases of 2.1, 2.4 and 2.2"
-  },
-  {
-   "roadmap": "HomogeneousDynamicsOnHyperbolicManifolds",
-   "what": "Bowen-Margulis-Sullivan measures in infinite volume (2.6)"
-  }
- ],
+ "consumers": [],
  "gaps": [
   {
    "slug": "jordan-projection",
@@ -1942,10 +1974,21 @@
     "3.1",
     "3.2"
    ],
-   "detail": "For a connected Lie group G with semisimple Lie algebra and an Iwasawa datum: the decomposition g = g_e g_h g_u into commuting elliptic, hyperbolic and unipotent parts, from the real Jordan decomposition of Ad(g); the Jordan projection lambda(g), the element of the closed chamber conjugate to log g_h (existsUnique_ad_mem_closedChamber, §2.4); conjugation invariance, lambda(g^n) = n lambda(g), lambda(g^{-1}) = iota(lambda(g)), eigenvalue moduli of Ad(g), lambda(g) = lim mu(g^n)/n, the SL_d(R) formula; Qui02 §§II.2.4-II.2.5. Filed text: planned after §2.4.",
+   "detail": "For a connected Lie group G with semisimple Lie algebra and an Iwasawa datum: the decomposition g = g_e g_h g_u into commuting elliptic, hyperbolic and unipotent parts, from the real Jordan decomposition of Ad(g); the Jordan projection lambda(g), the element of the closed chamber conjugate to log g_h (existsUnique_ad_mem_closedChamber, §2.4); conjugation invariance, lambda(g^n) = n lambda(g), lambda(g^{-1}) = iota(lambda(g)), eigenvalue moduli of Ad(g), the SL_d(R) formula; needs §§2.2-2.4; Checks: diag(2, 1, 1/2), a rotation, the unipotent [[1, 1], [0, 1]] (lambda = 0), inverse on diag(e^2, 1, e^-2); Qui02 §II.2.4. Expected id §2.6. Filed text: planned after §2.4.",
    "needs": "RealSemisimpleLieGroups does not state the Jordan decomposition of an element of G or the Jordan projection to the closed chamber.",
    "supplier": "RealSemisimpleLieGroups",
    "section": "Layer 2: real rank, restricted Weyl group, hyperbolic elements and real forms"
+  },
+  {
+   "slug": "jordan-projection-limit",
+   "title": "The Jordan projection as asymptotic displacement",
+   "neededBy": [
+    "3.2"
+   ],
+   "detail": "For G as in the Layer 2 section on the Jordan projection, with the CartanInvolution datum and X = G/K of Layer 5: lambda(g) = lim_{n -> oo} d_a(o, g^n o)/n with d_a the vector-valued distance of §5.5; needs §5.5 and the Layer 2 section; Checks: diag(2, 1, 1/2) has displacement n(log 2, 0, -log 2); for the unipotent u = [[1, 1], [0, 1]], d_a(o, u^n o) = (log s, -log s) with s = (n + sqrt(n^2 + 4))/2, gap 2 log n + o(1), so the limit is 0 = lambda(u); Qui02 §II.2.5. Expected id §5.8.",
+   "needs": "RealSemisimpleLieGroups does not state the limit formula for the Jordan projection; it needs §5.5, so it belongs at the end of Layer 5, not with the Layer 2 section.",
+   "supplier": "RealSemisimpleLieGroups",
+   "section": "Layer 5: Riemannian symmetric spaces"
   }
  ]
 }

@@ -24,14 +24,14 @@ The headline statements are these.
   Chabauty limit of conjugates of H exactly when every compact subset of G ∖ {1} misses some
   conjugate of H; in a group without small subgroups this is Fraczyk and Gelander's confinement.
 - *Buildings.* A Coxeter complex with itself as its only apartment is a building of its type that is
-  not thick, and the apartments of the Davis realization of a building of type (W, S), with S finite,
-  are copies of the Davis complex of (W, S).
+  not thick, and the apartments of the Davis realization of a building of type (W, S), with S finite
+  and nonempty, are copies of the Davis complex of (W, S).
 
 CATZeroSpaces and its Part II supply CAT(0) and CAT(κ) spaces, angles and the cone topology, and
 CoarseGeometryOfGroupsDictionary supplies rays, Gromov boundaries, metrically proper actions and
 parabolic points. RealSemisimpleLieGroups and HigherTeichmullerTheoryDictionary supply symmetric
 spaces, the Cartan projection and flag manifolds, and RealSemisimpleLieGroups receives from this
-roadmap a section on the Jordan projection. LatticesInLieGroups supplies the Chabauty space and
+roadmap two sections on the Jordan projection. LatticesInLieGroups supplies the Chabauty space and
 finite covolume; Mathlib's Coxeter systems and simplicial complexes, with Tau Ceti's simplicial maps
 and affine Weyl groups, carry the buildings. The guide to the layers follows.
 
@@ -70,7 +70,10 @@ Cartan involution, and Coxeter systems.
   For a complete CAT(0) space, `X̄ = X ⊔ ∂X` carries the cone topology of CATZeroSpacesPartII §12.2,
   which makes `X̄` compact when `X` is proper; for a proper CAT(−1) space it agrees with the Gromov
   bordification of CoarseGeometryOfGroupsDictionary §3.2 (CATZeroSpacesPartII §§3.5 and 12.3).
-  `∂²X` is the set of pairs of distinct points of `∂X`.
+  `∂²X` is the set of pairs of distinct points of `∂X`. Notation differs from that supplier:
+  CoarseGeometryOfGroupsDictionary §3.2 writes `∂_∞X` for the visual boundary and `∂X` for the
+  Gromov boundary, while here `∂X` is the visual boundary and `∂_∞S` is the asymptotic boundary of
+  a subset `S` (1.2).
 - **Busemann sign.** `β_ξ(x, y) = lim_{t→∞} (d(x, c(t)) − d(y, c(t)))` for a ray `c` in the class
   `ξ`, positive when `y` is closer to `ξ` than `x`. Tau Ceti's `TauCeti.busemann c x` is
   `lim (t − d(c(t), x))`, so `β_ξ(x, y) = busemann c y − busemann c x`. Witness: on `ℝ` with
@@ -157,19 +160,36 @@ API, proved here:
   so it acts on `∂X`, and `β_{gξ}(gx, gy) = β_ξ(x, y)`.
 - *Rays.* If `c` is a ray in the class `ξ`, then `β_ξ(c(0), c(s)) = s` for `s ≥ 0` (the second step
   of the route).
+- *Continuity in the ideal point.* For the cone topology on `∂X` (CATZeroSpacesPartII §12.2), the
+  map `(ξ, x, y) ↦ β_ξ(x, y)` is continuous on `∂X × X × X`; in particular `ξ ↦ β_ξ(x, y)` is
+  Borel measurable on `∂X` (Rob03, §1A, p. 7, for proper CAT(−1) spaces). Route. Fix `x₀`, let
+  `c_ξ` be the ray from `x₀` in the class `ξ` (CATZeroSpacesPartII §12.1) and
+  `b_ξ(y) = lim_{t→∞} (d(y, c_ξ(t)) − t)`, so that `β_ξ(x, y) = b_ξ(x) − b_ξ(y)`, `b_ξ` is
+  `1`-Lipschitz, and `d(y, c_ξ(t)) − t` decreases to `b_ξ(y)`. The comparison inequality on the
+  segment from `x₀` to `c_ξ(s)` at its point `c_ξ(t)` (Tau Ceti
+  `TauCeti.IsGeodesicSegment.dist_sq_le`) gives, as `s → ∞`,
+  `d(y, c_ξ(t))² ≤ t² + 2t·b_ξ(y) + d(x₀, y)²`, hence
+  `0 ≤ d(y, c_ξ(t)) − t − b_ξ(y) ≤ d(x₀, y)²/(2t)`. So
+  `|b_η(y′) − b_ξ(y)| ≤ d(y, y′) + d(x₀, y)²/(2t) + d(c_η(t), c_ξ(t))` for every `t > 0`, and the last
+  term is less than any `ε > 0` for `η` in the cone neighbourhood of `ξ` given by `t` and `ε`.
+  Properness is not used.
 - *Horoballs.* `y ↦ β_ξ(x, y)` is concave along geodesics, so closed horoballs are closed and
   geodesically convex (CATZeroSpaces §3.1); two horospheres centred at `ξ` are equal or disjoint, and
   the horoballs centred at `ξ` are nested.
 
-*Needs:* CoarseGeometryOfGroupsDictionary §3.2; CATZeroSpaces §§1.3, 2.1 and 3.1; Tau Ceti
-`TauCeti.IsCATZeroSpace`, `TauCeti.busemann`, `TauCeti.tendsto_busemannApprox`,
-`TauCeti.lipschitzWith_busemann`; Mathlib `UpperHalfPlane`, `UpperHalfPlane.cosh_dist` (for the
-Checks).
+*Needs:* CoarseGeometryOfGroupsDictionary §3.2; CATZeroSpaces §§1.3, 2.1 and 3.1;
+CATZeroSpacesPartII §§12.1 and 12.2; Tau Ceti `TauCeti.IsCATZeroSpace`, `TauCeti.busemann`,
+`TauCeti.tendsto_busemannApprox`, `TauCeti.lipschitzWith_busemann`,
+`TauCeti.IsGeodesicSegment.dist_sq_le`; Mathlib `UpperHalfPlane`, `UpperHalfPlane.cosh_dist` (for
+the Checks).
 
 **Checks.**
 
 - In `ℝⁿ`, for `ξ` the class of `t ↦ tv` with `v` a unit vector, `β_ξ(x, y) = ⟨y − x, v⟩`, because
-  `|x − tv| = t − ⟨x, v⟩ + O(1/t)`; the horospheres are the hyperplanes orthogonal to `v`.
+  `|x − tv| = t − ⟨x, v⟩ + O(1/t)`; the horospheres are the hyperplanes orthogonal to `v`. The
+  boundary `∂ℝⁿ` is the unit sphere (CATZeroSpacesPartII §12.2), and `⟨y − x, v⟩` is continuous in
+  `(v, x, y)`, as the continuity item says; with `x₀ = 0` the error term of its route is
+  `|y − tv| − t + ⟨y, v⟩ ≤ |y|²/(2t)`.
 - In the upper half-plane, for `ξ = ∞` (the class of `t ↦ ie^t`), `d(x, iT) = log(T/Im x) + o(1)`,
   so `β_∞(x, y) = log(Im y/Im x)` and the horospheres are the horizontal lines.
 - `β_ξ(x, x) = 0`, `β_ξ(y, x) = −β_ξ(x, y)`, `|β_ξ(x, y)| ≤ d(x, y)` and
@@ -295,7 +315,8 @@ and hulls of round circles.
 
 ### Dependencies
 
-1.1 uses CoarseGeometryOfGroupsDictionary §3.2 and CATZeroSpaces §§1.3, 2.1 and 3.1. 1.2 uses
+1.1 uses CoarseGeometryOfGroupsDictionary §3.2, CATZeroSpaces §§1.3, 2.1 and 3.1 and
+CATZeroSpacesPartII §§12.1 and 12.2. 1.2 uses
 CATZeroSpacesPartII §12.2, CoarseGeometryOfGroupsDictionary §3.2 and GeometricTopology §7.1.
 1.3 uses 1.2. It also uses HigherTeichmullerTheoryDictionary §5.2, GromovHyperbolicGroups §4.1,
 CATZeroSpacesPartII §§3.3, 3.5, 6.5, 12.2 and 12.3, CATZeroSpaces §§2.1, 3.1, 3.3 and 5.2,
@@ -322,7 +343,9 @@ API, proved here:
   both sides are `∞`. Route: summation by parts, `P_Γ(s, o) = s ∫₀^∞ e^{−sR} N_Γ(R, o) dR` for
   `s > 0`.
 - *Subgroups and conjugates.* `δ_{Γ′} ≤ δ_Γ` for `Γ′ ≤ Γ`; `δ` is unchanged by passing to a subgroup
-  of finite index (with coset representatives `γ_i`, `d(o, γ′γ_i o) ≤ d(o, γ′o) + d(o, γ_i o)`); and
+  of finite index (with coset representatives `γ_i`, `Γ = ⋃_i Γ′γ_i`, the bound
+  `d(o, γ′γ_i o) ≥ d(o, γ′o) − d(o, γ_i o)` gives
+  `P_Γ(s, o) ≤ (Σ_i e^{s·d(o, γ_i o)}) P_{Γ′}(s, o)` for `s ≥ 0`); and
   for a group `Γ` of isometries and an isometry `g`, `δ_{gΓg⁻¹} = δ_Γ`, since
   `d(o, gγg⁻¹o) = d(g⁻¹o, γg⁻¹o)`.
 - *Scaling.* Multiplying the metric by `c > 0` divides `δ_Γ` by `c`.
@@ -405,14 +428,18 @@ API, proved here unless cited:
 - The definition `k_p = 2δ_{Γ_p}` makes sense for every discrete group of isometries of a proper
   CAT(−1) space with a parabolic fixed point; the normalization of the metric is what makes it a
   rank (fourth Check).
-- Cited, not proved here: when `Γ` is geometrically finite (CoarseGeometryOfGroupsDictionary §5.4,
-  for its action on `∂X`), its parabolic fixed points form finitely many `Γ`-orbits, so `k_max` and
-  `k_min` are a maximum and a minimum over finitely many cusp classes (Kha26, §2.2, p. 7).
+- Cited, not proved here: let `Γ` be non-elementary, that is, `Λ_Γ` (2.2) infinite, and
+  geometrically finite: every point of `Λ_Γ` is conical or bounded parabolic for the action of `Γ`
+  on `Λ_Γ` (CoarseGeometryOfGroupsDictionary §5.4, for that action on the compact set `Λ_Γ`, not
+  on `∂X`; Kha26, §2.1, p. 7). Then its parabolic fixed points form finitely many `Γ`-orbits, so
+  `k_max` and `k_min` are a maximum and a minimum over finitely many cusp classes (Kha26, §2.2,
+  p. 7). For elementary `Γ`, with `Λ_Γ` of at most two points, there is at most one parabolic
+  fixed point.
 
 *Needs:* §2.1; CoarseGeometryOfGroupsDictionary §5.3; RealSemisimpleLieGroups §§5.3, 5.5 and 5.6;
 CATZeroSpacesPartII §§6.5 and 12.2; GeometricTopology §7.1 and RealSemisimpleLieGroups §5.7 (for the
 first and second Checks only); BallQuotientsAndComplexHyperbolicLattices §1.5 (for the second Check
-only).
+only); §2.2 and CoarseGeometryOfGroupsDictionary §5.4 (for the fifth Check only).
 
 **Checks.**
 
@@ -434,16 +461,27 @@ only).
 - The normalization matters: multiplying the metric by `c` multiplies distances by `c` and divides
   every critical exponent by `c` (2.1), so with the metric scaled by `c` the cusp of `PSL₂(ℤ)` would
   get `2δ = 1/c` instead of `1`.
+- Geometric finiteness is read on `Λ_Γ`, not on `∂X`. For a Schottky group `Γ ≤ PSL₂(ℝ)` of rank
+  two, `Λ_Γ` is a Cantor set, and a point `p ∈ ∂ℍ² ∖ Λ_Γ` is not conical for the action on `∂ℍ²`: a
+  sequence of distinct `γ_n` has a subsequence converging to one point `a` off one point `b ∈ Λ_Γ`,
+  so `γ_n p` and `γ_n y`, for `y ∉ {p, b}`, have the same limit `a` (and a sequence with a constant
+  subsequence fails, a homeomorphism being injective). Nor is `p` parabolic, its stabilizer being
+  finite. So the action on `∂ℍ²` is not geometrically finite, while the action on `Λ_Γ` is: `Λ_Γ`
+  is equivariantly homeomorphic to the boundary of the free group, every point of which is conical
+  (CoarseGeometryOfGroupsDictionary §5.4, first Check). `Γ` has no parabolic fixed point, and
+  `k_max = k_min = δ_Γ`.
 
 ### 2.4 Conformal densities and Patterson–Sullivan densities
 
-Let `X` be a proper CAT(−1) metric space, so that `∂X` is a compact metrizable space
-(CATZeroSpacesPartII §12.2), and let a group `Γ` act on `X` by isometries. For `s ≥ 0`, a
+Let `X` be a proper CAT(−1) metric space, so that `∂X` is a compact metrizable space (compact by
+CATZeroSpacesPartII §12.2; metrizable as the Gromov boundary of a proper geodesic hyperbolic space,
+GromovHyperbolicGroups §4.2, carried to the visual boundary by CATZeroSpacesPartII §12.3), and let a
+group `Γ` act on `X` by isometries. For `s ≥ 0`, a
 *`Γ`-invariant conformal density of dimension `s`* is a family `(ν_x)_{x ∈ X}` of nonzero finite Borel
 measures on `∂X` (Mathlib `MeasureTheory.FiniteMeasure`) with `γ_*ν_x = ν_{γx}` for `γ ∈ Γ` and
 `ν_y = e^{s β_ξ(x, y)} ν_x`, that is `dν_y/dν_x (ξ) = e^{s β_ξ(x, y)}` (Mathlib
-`MeasureTheory.Measure.withDensity`), with the cocycle of 1.1 (Rob03, §1B, p. 9, which takes nonzero
-densities; Kha26, §2.3, p. 8; Sul79, §1, p. 173).
+`MeasureTheory.Measure.withDensity`, the density being continuous in `ξ` by 1.1), with the cocycle
+of 1.1 (Rob03, §1B, p. 9, which takes nonzero densities; Kha26, §2.3, p. 8; Sul79, §1, p. 173).
 
 Let `δ_Γ < ∞` (2.1). A *Patterson–Sullivan density* of `Γ` is a family obtained as follows (Sul79,
 §1, pp. 175–176; Rob03, §1B, p. 10). Take `h = 1` if `P_Γ(δ_Γ, o) = ∞`; otherwise take a
@@ -469,7 +507,7 @@ API, proved here unless cited:
   p. 176, in `ℍ^{d+1}`; Rob03, §1B, Théorème 1.1, p. 10, in proper CAT(−1) spaces).
 
 *Needs:* §§1.1 and 2.1; HigherTeichmullerTheoryDictionary §5.1; CATZeroSpacesPartII §§12.2 and 12.3;
-Mathlib `MeasureTheory.FiniteMeasure`, `MeasureTheory.Measure.withDensity`,
+GromovHyperbolicGroups §4.2; Mathlib `MeasureTheory.FiniteMeasure`, `MeasureTheory.Measure.withDensity`,
 `MeasureTheory.Measure.map`; GeometricTopology §7.1 (for the first Check only).
 
 **Checks.**
@@ -541,7 +579,8 @@ Let `X` be a proper CAT(−1) metric space, `Γ` a group acting by isometries, a
 `GX` as the image under the inverse Hopf map (2.5) of
 `dm_{μ,ν}(ξ, η, t) = e^{s β_ξ(o, π(c)) + s′ β_η(o, π(c))} dμ_o(ξ) dν_o(η) dt` on `∂²X × ℝ`, where `c`
 is the line with coordinates `(ξ, η, t)` and `π(c) = c(0)` (Kha26, §2.3, (2.2), p. 8; Rob03, §1C,
-p. 12, with the roles of the two ends exchanged). The *Bowen–Margulis–Sullivan measure* of a
+p. 12, with the roles of the two ends exchanged); the density is continuous on `∂²X × ℝ`, by the
+continuity of the cocycle (1.1) and of the inverse Hopf map (2.5). The *Bowen–Margulis–Sullivan measure* of a
 discrete group `Γ` of isometries with a `Γ`-invariant conformal density `μ` of dimension `δ = δ_Γ`,
 in the papers a Patterson–Sullivan density (2.4), is `m = m_{μ,μ}`, with density
 `e^{δβ_{c⁺}(o, π(c)) + δβ_{c⁻}(o, π(c))}`.
@@ -565,15 +604,18 @@ API, proved here unless cited:
   and `β_{c⁻}(o, c(τ))` decreases by `τ`. So `m_{μ,ν}` is flow invariant exactly when `s = s′`, in
   particular for the Bowen–Margulis–Sullivan measure.
 - *Flip.* The flip carries `m_{μ,ν}` to `m_{ν,μ}` (Rob03, §1C, p. 12).
-- Cited, not proved here: for a geometrically finite discrete group of isometries of real hyperbolic
-  space, `m_Γ` is finite, has full support on the nonwandering set, and its normalization is the
-  unique measure of maximal entropy of the geodesic flow (Sul79, §4; Kha26, §2.3, p. 8, which uses it
-  for rank-one symmetric spaces). For `Γ` cocompact in `Isom(ℍⁿ)`, it is the Bowen–Margulis measure
-  of HyperbolicDynamicsAndThermodynamicFormalism §10.4.
+- Cited, not proved here: for a non-elementary geometrically finite discrete group of isometries
+  of real hyperbolic space (2.3), `m_Γ` is finite, has full support on the nonwandering set, and its
+  normalization is the unique measure of maximal entropy of the geodesic flow (Kha26, §2.3, p. 8,
+  which states it for rank-one symmetric spaces under its standing hypothesis, end of §2.1, that `Γ`
+  is non-elementary and geometrically finite). Sullivan's construction of the invariant measure from
+  an invariant conformal density is Sul79, §4, Proposition 11 and Corollary 12. For `Γ` cocompact in
+  `Isom(ℍⁿ)`, `m_Γ` is the Bowen–Margulis measure of HyperbolicDynamicsAndThermodynamicFormalism
+  §10.4.
 
 *Needs:* §§1.1, 2.4 and 2.5; CoarseGeometryOfGroupsDictionary §2.2; Mathlib
 `MeasureTheory.Measure.map`, `MeasureTheory.Measure.prod`, `MeasureTheory.Measure.withDensity`,
-`RealRMK.rieszMeasure`.
+`RealRMK.rieszMeasure`; §2.3 (for the fourth Check only).
 
 **Checks.**
 
@@ -586,6 +628,14 @@ API, proved here unless cited:
   `s₂`. On the lines `t ↦ a + t` (coordinates `(+∞, −∞, a)`) the measure `m_{μ,ν}` is
   `e^{(s₁ − s₂)a} da`, and the flow by `τ` carries it to `e^{(s₂ − s₁)τ}` times itself, as the flow item
   predicts; for `s₁ ≠ s₂` it is not flow invariant.
+- The non-elementary hypothesis of the cited remark is needed. For `Γ = ⟨z ↦ z + 1⟩` on `ℍ²`,
+  `δ_Γ = 1/2` (2.3, first Check). Let `ν` be a `Γ`-invariant conformal density of dimension `1/2`
+  and `o = i`. Since `e^{β_ξ(i, i + 1)} = (1 + ξ²)/(1 + (ξ − 1)²)` for real `ξ` (the ratio of the
+  Poisson kernels `Im z/|z − ξ|²` of the upper half-plane at `i + 1` and `i`, as in the first Check
+  of 2.4), `(1 + ξ²)^{1/2}` times the restriction of `ν_o` to `ℝ` is invariant under `ξ ↦ ξ + 1`;
+  if it were nonzero it would give every `[n, n + 1)` the same positive mass, and `ν_o(ℝ)` would be
+  infinite. So `ν_o` is carried by `{∞}`, `ν_o × ν_o` by `(∞, ∞) ∉ ∂²X`, and `m = 0`: there is
+  nothing to normalize.
 
 ### Examples
 
@@ -599,31 +649,44 @@ Cayley tree; parabolic, hyperbolic and finite groups; cusps of `PSL₂(ℤ)` and
 HigherTeichmullerTheoryDictionary §5.1, CATZeroSpacesPartII §12.3, CoarseGeometryOfGroupsDictionary
 §2.2 and FuchsianOrbifoldsPartII §§0.1 and 0.2. 2.3 uses 2.1, and also
 CoarseGeometryOfGroupsDictionary §5.3, RealSemisimpleLieGroups §§5.3, 5.5 and 5.6 and
-CATZeroSpacesPartII §§6.5 and 12.2; its Checks use GeometricTopology §7.1, RealSemisimpleLieGroups §5.7
-and BallQuotientsAndComplexHyperbolicLattices §1.5. 2.4 uses 1.1 and 2.1, and also
-HigherTeichmullerTheoryDictionary §5.1 and CATZeroSpacesPartII §§12.2 and 12.3. 2.5 uses 1.1 and 1.3,
+CATZeroSpacesPartII §§6.5 and 12.2; its Checks use 2.2, GeometricTopology §7.1,
+RealSemisimpleLieGroups §5.7, BallQuotientsAndComplexHyperbolicLattices §1.5 and
+CoarseGeometryOfGroupsDictionary §5.4. 2.4 uses 1.1 and 2.1, and also
+HigherTeichmullerTheoryDictionary §5.1, CATZeroSpacesPartII §§12.2 and 12.3 and
+GromovHyperbolicGroups §4.2. 2.5 uses 1.1 and 1.3,
 and also HigherTeichmullerTheoryDictionary §5.2, GromovHyperbolicGroups §4.1, CATZeroSpaces §5.2,
 CoarseGeometryOfGroupsDictionary §3.2, CATZeroSpacesPartII §§6.5, 12.2 and 12.3 and
 HyperbolicDynamicsAndThermodynamicFormalism §9.3. 2.6 uses 1.1, 2.4 and 2.5, and also
-CoarseGeometryOfGroupsDictionary §2.2.
+CoarseGeometryOfGroupsDictionary §2.2; its fourth Check uses 2.3.
 
 ## Layer 3: proximality and asymptotic cones in reductive groups
 
 ### 3.1 Proximal elements
 
-*Matrices.* Let `K` be a field complete for an absolute value (a local field in the papers), `K̄`
-an algebraic closure with the unique extension of the absolute value (Mathlib `spectralNorm`), and
-`V = K^d`. For `g ∈ GL_d(K)`, the *eigenvalue moduli* `|λ₁(g)| ≥ ⋯ ≥ |λ_d(g)|` are the absolute
-values of the roots in `K̄` of the characteristic polynomial (Mathlib `Matrix.charpoly`,
-`Polynomial.roots`), with multiplicity, in non-increasing order. For `1 ≤ i ≤ d − 1`, `g` is
+*Matrices.* Let `K` be `ℝ` or `ℂ` with the usual absolute value, or a field complete for a
+nonarchimedean absolute value (a local field in the papers), `K̄` an algebraic closure with the
+unique extension of the absolute value: the modulus on `ℂ` when `K` is `ℝ` or `ℂ`, and Mathlib's
+`spectralNorm` when `K` is nonarchimedean (`IsUltrametricDist K`). Mathlib's `spectralNorm` is not
+the modulus over `ℝ`: it takes the value `max(2^{1/2}, 2) = 2` at `1 + i`, from the coefficients of
+`X² − 2X + 2`, against `|1 + i| = √2`. Let `V = K^d`. For `g ∈ GL_d(K)`, the *eigenvalue moduli*
+`|λ₁(g)| ≥ ⋯ ≥ |λ_d(g)|` are the absolute values of the roots in `K̄` of the characteristic
+polynomial (Mathlib `Matrix.charpoly`, `Polynomial.roots`), with multiplicity, in non-increasing
+order. For `1 ≤ i ≤ d − 1`, `g` is
 *`i`-proximal* if `|λ_i(g)| > |λ_{i+1}(g)|`, *proximal* if it is `1`-proximal, and *`θ`-proximal*, for
 `θ ⊆ {1, …, d − 1}`, if it is `i`-proximal for every `i ∈ θ`. A subgroup of `GL_d(K)`, or a
 representation through its image, is (`i`-, `θ`-)proximal if it contains a (`i`-, `θ`-)proximal
 element (Tso26, §2, p. 3; Qui02, §II.1.1).
 
-*Attracting fixed points.* A point `ξ` of a compact Hausdorff space `Y` is an *attracting fixed
-point* of a homeomorphism `g` if `gξ = ξ` and `ξ` has a neighbourhood `U` such that for every
-neighbourhood `U′` of `ξ`, `gⁿ(U) ⊆ U′` for all large `n` (uniform convergence on `U`).
+*Attracting fixed points.* A point `ξ` of a topological space `Y` is an *attracting fixed point* of
+a homeomorphism `g` if `gξ = ξ` and `ξ` has a neighbourhood `U` such that for every neighbourhood
+`U′` of `ξ`, `gⁿ(U) ⊆ U′` for all large `n` (uniform convergence on `U`). No compactness is asked:
+`ℙ(V)` is not compact over a complete field that is not locally compact, such as `ℂ_p`. On `ℙ(V)`
+over `ℝ`, the flag manifold `G/P_{α₁}` of `SL_d(ℝ)`, this notion agrees with that of
+HigherTeichmullerTheoryDictionary §4.2, where the derivative at the fixed point has spectral radius
+`< 1`: at an eigenline `[v]` with eigenvalue `λ_v`, the derivative acts on
+`T_{[v]}ℙ(V) ≅ Hom(ℝv, V/ℝv)` with eigenvalues `λ_j/λ_v`, `λ_j` running over the other `d − 1`
+eigenvalues with multiplicity, so its spectral radius is `< 1` exactly when `g` is proximal and
+`[v] = V⁺_g`, which is the characterization of the fourth item below.
 
 *Real reductive groups.* Let `G` be as in the Conventions and `Θ ⊆ Π`. An element `g ∈ G` is
 *`Θ`-proximal* (`P_Θ`-proximal) if it has an attracting fixed point on the flag manifold `G/P_Θ`
@@ -647,9 +710,10 @@ API, proved here unless cited:
   complement of a neighbourhood of `ℙ(V^<_g)`, `gⁿ` converges uniformly to `[V⁺_g]`, since the
   spectral radius of `g` on `V^<_g` is less than `|λ₁|` (Mathlib `spectralRadius`). Conversely, an
   attracting fixed point is an eigenline `[v]`; if `|λ_v| < |λ₁|`, points `[v + εw]` with `w` in
-  `V⁺_g` leave every small neighbourhood under `gⁿ`; if `dim V⁺_g ≥ 2`, `g/|λ₁|` restricted to `V⁺_g`
-  has all eigenvalues of modulus `1` and changes projective distances at most polynomially in both
-  time directions, so no neighbourhood of `[v]` converges uniformly.
+  `V⁺_g` leave every small neighbourhood under `gⁿ`; if `dim V⁺_g ≥ 2`, all eigenvalues of `g` on
+  `V⁺_g` have modulus `|λ₁|`, so `gⁿ` and `g⁻ⁿ` on `V⁺_g` have norms `|λ₁|^{±n}` up to a factor
+  polynomial in `n`, `g` changes projective distances in `ℙ(V⁺_g)` at most polynomially in both
+  time directions, and no neighbourhood of `[v]` converges uniformly.
 - Cited, not proved here: for `G` connected with semisimple Lie algebra, `g` is `Θ`-proximal exactly
   when `α(λ(g)) > 0` for every `α ∈ Θ`, where `λ` is the Jordan projection of the section that this
   roadmap adds to RealSemisimpleLieGroups Layer 2 (Qui02, §II.2.4 and §II.2.6). For `SL_d(ℝ)` with the
@@ -657,14 +721,19 @@ API, proved here unless cited:
   `i`-planes, so `{α_i}`-proximality is `i`-proximality.
 
 *Needs:* RealSemisimpleLieGroups Layer 2 (its section on the Jordan projection, which this roadmap
-adds); HigherTeichmullerTheoryDictionary §3.1; RealSemisimpleLieGroups §4.4; Mathlib `spectralNorm`,
-`Matrix.charpoly`, `Polynomial.roots`, `exteriorPower.map`, `Projectivization`, `spectralRadius`.
+adds); HigherTeichmullerTheoryDictionary §3.1; RealSemisimpleLieGroups §4.4; Mathlib `spectralNorm`
+(nonarchimedean `K`) and the norm of `ℂ` (for `K = ℝ` or `ℂ`), `Matrix.charpoly`,
+`Polynomial.roots`, `exteriorPower.map`, `Projectivization`, `spectralRadius`;
+HigherTeichmullerTheoryDictionary §4.2 (for the comparison of attracting fixed points only).
 
 **Checks.**
 
 - `diag(2, 1, 1/2) ∈ SL₃(ℝ)` is proximal and `2`-proximal; `diag(2, 2, 1/4)` is `2`-proximal but not
   proximal; a rotation of `ℝ²` by an angle not in `πℤ` has two eigenvalues of modulus `1` and is not
   proximal.
+- The moduli over `ℝ` are those of `ℂ`: the block matrix `diag(3/2) ⊕ [[1, −1], [1, 1]] ∈ GL₃(ℝ)`
+  has eigenvalues `3/2` and `1 ± i`, moduli `3/2 > √2 = √2`, and is proximal. Reading the moduli with
+  Mathlib's `spectralNorm ℝ` would give `2, 2, 3/2`, and the matrix would not be proximal.
 - `Λ² diag(2, 2, 1/4)` has eigenvalues `4, 1/2, 1/2`, hence is proximal, as the exterior-power item
   requires.
 - For `SL_d(ℝ)`, `g` is `i`-proximal exactly when the `i`-th coordinate of its Jordan projection
@@ -687,26 +756,35 @@ discrete subgroup, the *limit cone* `L_S ⊆ 𝔞̄⁺` is the asymptotic cone o
 API, proved here unless cited:
 
 - `L_S` is a closed cone in `𝔞̄⁺` (asymptotic cones of subsets of a finite-dimensional normed space
-  are closed cones), and `L_S = {0}` exactly when `μ(S)` is bounded; for a discrete subgroup `Γ`, `μ`
-  is proper on `Γ` (`‖μ(γ)‖ = d(o, γo)` and RealSemisimpleLieGroups §5.6), so `L_Γ = {0}` exactly
-  when `Γ` is finite.
+  are closed cones), and for nonempty `S`, `L_S = {0}` exactly when `μ(S)` is bounded (`L_∅ = ∅`);
+  for a discrete subgroup `Γ`, `μ` is proper on `Γ` (`‖μ(γ)‖ = d(o, γo)` and RealSemisimpleLieGroups
+  §5.6), so `L_Γ = {0}` exactly when `Γ` is finite.
 - For a subgroup `Γ`, `L_Γ` is invariant under `ι`, since `μ(γ⁻¹) = ι(μ(γ))`
-  (HigherTeichmullerTheoryDictionary §3.2), and `L_{gΓg⁻¹} = L_Γ`, by the bound
-  `‖μ(g₁g₂) − μ(g₁)‖ ≤ ‖μ(g₂)‖` that HigherTeichmullerTheoryDictionary §3.2 cites.
+  (HigherTeichmullerTheoryDictionary §3.2).
+- Cited, not proved here: for `G` in the class of GGKW17, a finite union of connected components of
+  the real points of an algebraic group whose adjoint action is by inner automorphisms (GGKW17,
+  §2.2, p. 14), `L_{gΓg⁻¹} = L_Γ` for `g ∈ G`, since `‖μ(gγg⁻¹) − μ(γ)‖ ≤ 2‖μ(g)‖` by
+  `‖μ(g₁g₂g₃) − μ(g₂)‖ ≤ ‖μ(g₁)‖ + ‖μ(g₃)‖` and `‖μ(g⁻¹)‖ = ‖μ(g)‖` (GGKW17, Fact 2.18 (3) and
+  (1), p. 17); part (3) follows from the bound `‖μ(g₁g₂) − μ(g₁)‖ ≤ ‖μ(g₂)‖` of part (2), which
+  HigherTeichmullerTheoryDictionary §3.2 cites for that class.
 - For `G` connected with semisimple Lie algebra, the ray through the Jordan projection `λ(γ)` lies in
-  `L_Γ` for every `γ ∈ Γ`, because `λ(γ) = lim μ(γⁿ)/n`
-  (the section that this roadmap adds to RealSemisimpleLieGroups Layer 2).
+  `L_Γ` for every `γ ∈ Γ`, because `λ(γ) = lim μ(γⁿ)/n` (the section that this roadmap adds at the
+  end of RealSemisimpleLieGroups Layer 5; `λ` is defined in the section it adds to Layer 2 there).
 - Cited, not proved here: for `Γ` Zariski dense in the real points of a connected semisimple
   algebraic group, `L_Γ` is the closed cone spanned by `λ(Γ)`, Benoist's original limit cone, and it
   is convex with nonempty interior (Qui02, §II.2.7, Théorème II.2.6).
 
 *Needs:* HigherTeichmullerTheoryDictionary §3.2; RealSemisimpleLieGroups §§5.5 and 5.6;
-RealSemisimpleLieGroups Layer 2 (its section on the Jordan projection, which this roadmap adds).
+RealSemisimpleLieGroups Layer 2 (its section on the Jordan projection, which this roadmap adds);
+RealSemisimpleLieGroups Layer 5 (its section on the Jordan projection as a limit of Cartan
+projections, which this roadmap adds).
 
 **Checks.**
 
-- `L_Γ = {0}` for finite `Γ`. In `SL₂(ℝ)`, where `𝔞̄⁺` is a ray, every infinite discrete `Γ` has
-  `μ(Γ)` unbounded, since `K exp(B_R) K` is compact, so `L_Γ` is the whole ray.
+- `L_Γ = {0}` for finite `Γ`, and `L_∅ = ∅`: the empty set has no asymptotic cone points, so
+  nonemptiness is needed in the characterization of `L_S = {0}`. In `SL₂(ℝ)`, where `𝔞̄⁺` is a ray,
+  every infinite discrete `Γ` has `μ(Γ)` unbounded, since `K exp(B_R) K` is compact, so `L_Γ` is the
+  whole ray.
 - For `Γ = ⟨diag(e, 1, e⁻¹)⟩ ⊂ SL₃(ℝ)`, `μ(γⁿ) = |n|(1, 0, −1)`, so `L_Γ` is the ray through
   `(1, 0, −1)`.
 - `L_Γ` is `ι`-invariant: for `SL₃(ℝ)`, `ι(a₁, a₂, a₃) = (−a₃, −a₂, −a₁)` fixes `(1, 0, −1)`.
@@ -725,7 +803,10 @@ API, proved here:
 - `ψ_Γ = −∞` outside `L_Γ` (3.2) and `ψ_Γ ≥ 0` on `L_Γ ∖ {0}`: every open cone around a point of
   `L_Γ ∖ {0}` contains infinitely many `μ(γ)`, so its series diverges for `s < 0`. Hence
   `{ψ_Γ > −∞} = L_Γ` (LWW26, §2.2).
-- `ψ_Γ` is upper semicontinuous: if `u ∈ C`, then `ψ_Γ(u′) ≤ ‖u′‖τ_C` for `u′ ∈ C`.
+- `ψ_Γ` is upper semicontinuous on `𝔞 ∖ {0}`: if `u ∈ C`, then `ψ_Γ(u′) ≤ ‖u′‖τ_C` for `u′ ∈ C`.
+  At `0` it is upper semicontinuous when `ψ_Γ` is bounded above on the unit sphere, since
+  `ψ_Γ(u′) = ‖u′‖ψ_Γ(u′/‖u′‖)`; for semisimple `G` this follows from the cited bound `ψ_Γ ≤ 2ρ`
+  below.
 - `ψ_Γ` does not depend on the norm: as `C` shrinks to the ray of `u`, the ratio of two norms on
   `μ(γ) ∈ C` tends to their ratio at `u`.
 - Cited, not proved here: for `G` semisimple, `ψ_Γ ≤ 2ρ`, with `ρ` the half sum of the positive
@@ -754,9 +835,11 @@ matrices as non-examples.
 ### Dependencies
 
 3.1 uses RealSemisimpleLieGroups Layer 2 (its section on the Jordan projection, which this roadmap
-adds), HigherTeichmullerTheoryDictionary §3.1 and RealSemisimpleLieGroups §4.4. 3.2 uses
-HigherTeichmullerTheoryDictionary §3.2 and RealSemisimpleLieGroups §§5.5 and 5.6, and the section that
-this roadmap adds to RealSemisimpleLieGroups Layer 2. 3.3 uses 3.2, and 2.1 in its third Check. It
+adds), HigherTeichmullerTheoryDictionary §3.1 and RealSemisimpleLieGroups §4.4, and
+HigherTeichmullerTheoryDictionary §4.2 for the comparison of attracting fixed points. 3.2 uses
+HigherTeichmullerTheoryDictionary §3.2 and RealSemisimpleLieGroups §§5.5 and 5.6, and the sections
+that this roadmap adds to RealSemisimpleLieGroups Layer 2 and RealSemisimpleLieGroups Layer 5. 3.3
+uses 3.2, and 2.1 in its third Check. It
 also uses HigherTeichmullerTheoryDictionary §3.2 and RealSemisimpleLieGroups §§5.5 and 5.6.
 
 ## Layer 4: random subgroups and conjugate limits
@@ -975,7 +1058,7 @@ API, proved here:
 A chamber complex is *thin* if every panel lies in exactly two chambers, *thick* if every panel lies
 in at least three, of *uniform thickness `q + 1`* (`q ≥ 1`) if every panel lies in exactly `q + 1`
 chambers (EK24's "`q`-thick"), thin being `q = 1`, and of *finite thickness* if every panel lies in
-finitely many chambers (EK24, Definition 5.1, p. 21; Dav08, §18.1, p. 330, for buildings). A `1`-dimensional chamber
+finitely many chambers (EK24, Definition 5.1, p. 21; Dav08, §18.1, p. 333, for buildings). A `1`-dimensional chamber
 complex is a connected graph with at least one edge, whose panels are its vertices; thickness is then
 a condition on the degrees.
 
@@ -1033,9 +1116,9 @@ API, proved here:
 
 ### 5.4 The Coxeter complex of a Coxeter system
 
-Let `(W, S)` be a Coxeter system with `S` finite. Its *Coxeter complex* `Σ(W, S)` has vertex set the
-disjoint union over `s ∈ S` of the coset spaces `W/W_{S∖{s}}`, a vertex `wW_{S∖{s}}` having type `s`;
-a finite nonempty set of vertices is a face when its vertices have distinct types and the
+Let `(W, S)` be a Coxeter system with `S` finite and nonempty. Its *Coxeter complex* `Σ(W, S)` has
+vertex set the disjoint union over `s ∈ S` of the coset spaces `W/W_{S∖{s}}`, a vertex `wW_{S∖{s}}`
+having type `s`; a finite nonempty set of vertices is a face when its vertices have distinct types and the
 corresponding cosets have a common element. Equivalently, the faces are the standard cosets `wW_J`,
 `J ⊊ S`, ordered by reverse inclusion (AB08, Chapter 3; Dav08, Example 5.2.7, p. 68). `W` acts by left
 multiplication.
@@ -1061,6 +1144,8 @@ API, proved here unless cited:
 - For `W = S₃` with its two simple transpositions, `Σ(W, S)` is a hexagon: six chambers, the elements
   of `S₃`, and six vertices, the cosets of the two subgroups of order two.
 - `Σ(W, S)` is thin, and the type function is the one of 5.3, unique up to permuting `S`.
+- Rank zero is excluded: for `S = ∅`, which Mathlib's `CoxeterSystem` allows, `W` is trivial, the
+  vertex set is empty and there is no chamber, while the chambers should be in bijection with `W`.
 
 ### 5.5 Euclidean Coxeter complexes
 
@@ -1084,7 +1169,7 @@ API, proved here:
   walls. A reflection-generated pair with a special point `o`, one where the reflections through `o`
   have rotational parts generating `W`, is a Euclidean Coxeter complex with origin `o` and `T` its
   translations.
-- For a reduced crystallographic root system, `T` the coroot lattice gives Tau Ceti's
+- For a reduced irreducible crystallographic root system, `T` the coroot lattice gives Tau Ceti's
   `RootPairing.affineWeylGroup`, which is generated by reflections and is a Coxeter group on the
   reflections in the walls of an alcove (`RootPairing.Base.affineWeylCoxeterSystem`): a discrete
   complex of both kinds. Its *Coxeter system* is this one, and the Coxeter system of a discrete
@@ -1139,16 +1224,22 @@ together with an isomorphism of an apartment onto the Coxeter complex `Σ(W, S)`
 system exists is a theorem of Tits (AB08, Theorem 4.131, as EK24, §5.1, cites it), not part of the
 definition, and by (B1) and (B2) all apartments are then isomorphic to `Σ(W, S)`.
 
-More generally, a *building of type `(W, S)`*, thick or not, is a simplicial complex `Δ` with a family
-`𝒜` of subcomplexes, each simplicially isomorphic to `Σ(W, S)`, satisfying (B1) and (B2) (AB08,
-Chapter 4; Dav08, §18.1, pp. 329–330, in the form of a `W`-valued distance). It is *thick* if `Δ` is.
+More generally, for a Coxeter system `(W, S)` with `S` finite and nonempty, a *building of type
+`(W, S)`*, thick or not, is a simplicial complex `Δ` with a family `𝒜` of subcomplexes, each
+simplicially isomorphic to `Σ(W, S)`, satisfying (B1) and (B2), together with an isomorphism of one
+apartment onto `Σ(W, S)` (AB08, Chapter 4; Dav08, §18.1, pp. 329–330, in the form of a `W`-valued
+distance). The chosen isomorphism fixes the types: in the Fano-plane building of type `A₂`, the
+`{s₁}`-residues (6.2) are the points or the lines according to the choice. It is *thick* if `Δ` is.
 A building of type `(W, S)` is *spherical* if `W` is finite, *affine* (Euclidean) if `(W, S)` is the
-Coxeter system of a discrete reflection-generated Euclidean Coxeter complex (5.5), and of *finite
-thickness* if every panel lies in finitely many chambers (Dav08, §18.1, p. 330).
+Coxeter system of a discrete reflection-generated Euclidean Coxeter complex (5.5) whose translations
+`T` form a lattice spanning `V`, that is, on which `W_aff` acts cocompactly, so that `W` is a
+Euclidean reflection group (Dav08, §18.1, p. 330, with Definition 6.4.4, p. 84), and of *finite
+thickness* if every panel lies in finitely many chambers (Dav08, §18.1, p. 333).
 
 The *Weyl distance* `δ(C, D) ∈ W` of two chambers is read in any apartment containing both: it is the
 product of the cotypes of the panels crossed by a minimal gallery from `C` to `D` there, for the type
-function of 5.4 carried by the apartment isomorphisms.
+function of 5.4 carried from `Σ(W, S)` by the chosen isomorphism and the isomorphisms of (B2) (the
+item on types below).
 
 API, proved here unless cited:
 
@@ -1161,8 +1252,9 @@ API, proved here unless cited:
   chamber is forced along galleries (5.1). Hence such an isomorphism is type-preserving (5.3).
 - *Types and retractions* (AB08, Chapter 4). Fix a chamber `C` and an apartment `Σ ∋ C`. For a simplex
   `x`, choose an apartment `Σ′` containing `C` and `x` (B1) and the isomorphism `Σ′ → Σ` of (B2), and
-  put `ρ_{Σ,C}(x)` its image of `x`; by rigidity it does not depend on `Σ′`. So `Δ` has a type function
-  with values in `S` that restricts on every apartment to the one carried from `Σ(W, S)`, and
+  put `ρ_{Σ,C}(x)` its image of `x`; by rigidity it does not depend on `Σ′`. Taking for `Σ` the
+  apartment of the chosen isomorphism, `Δ` has a type function with values in `S`, the type of
+  `ρ_{Σ,C}(x)` carried from `Σ(W, S)`, which restricts to a type function on every apartment, and
   `ρ_{Σ,C}` is a type-preserving simplicial map that is an isomorphism on every apartment through `C`
   and maps adjacent chambers to adjacent or equal chambers.
 - *The Weyl distance is well defined.* If `C` and `D` lie in apartments `Σ` and `Σ′`, the isomorphism
@@ -1190,6 +1282,12 @@ DistanceRegularGraphsCodesAndPolygons Layer 8 (for the second and third Checks o
   read as a simplicial complex, is a spherical building whose panels lie in `q + 1` chambers.
 - A single Coxeter complex `Σ(W, S)` with `𝒜 = {Σ}` satisfies both apartment axioms but is thin, so
   it is not a building in the thick sense; it is a building of type `(W, S)`.
+- The lattice condition in "affine" is needed: `S₃` acting linearly on `ℝ²` with `T = 0` is a
+  discrete reflection-generated Euclidean Coxeter complex whose Coxeter system, on the reflections in
+  the walls of a chamber, is `(S₃, {s₁, s₂})`; without the condition the Heawood building above, and
+  every spherical building, would be affine. With it, `T = 0` does not span `ℝ²`, while the
+  complexes of types `Ã₁` and `Ã₂` in the Checks of 5.5 have lattices `T` spanning `V` and give
+  affine buildings.
 
 ### 6.2 Residues
 
@@ -1256,12 +1354,12 @@ API, proved here unless cited:
 
 ### 6.4 The Davis realization
 
-Let `Δ` be a building of type `(W, S)` with `S` finite. Its *Davis realization* is the order complex
-(Tau Ceti `TauCeti.AbstractSimplicialComplex.orderComplex`) of the poset of spherical residues of `Δ`
-ordered by inclusion, with its geometric realization (Tau Ceti `AbstractSimplicialComplex.Realization`)
-(Dav08, §18.2, p. 336; OP25, §1, Main Corollary, p. 2). For the Coxeter complex of `W` itself it is the
-*Davis complex* `Σ_D(W, S)`, the realization of the poset of spherical cosets `wW_J`, `W_J` finite,
-ordered by inclusion (Dav08, §7.2, pp. 125–126).
+Let `Δ` be a building of type `(W, S)` with `S` finite and nonempty. Its *Davis realization* is the
+order complex (Tau Ceti `TauCeti.AbstractSimplicialComplex.orderComplex`) of the poset of spherical
+residues of `Δ` ordered by inclusion, with its geometric realization (Tau Ceti
+`AbstractSimplicialComplex.Realization`) (Dav08, §18.2, p. 336; OP25, §1, Main Corollary, p. 2).
+For the Coxeter complex of `W` itself it is the *Davis complex* `Σ_D(W, S)`, the realization of the
+poset of spherical cosets `wW_J`, `W_J` finite, ordered by inclusion (Dav08, §7.2, pp. 125–126).
 
 API, proved here unless cited:
 
@@ -1418,11 +1516,6 @@ anything to this roadmap.
 | JW24 | §1 | 1.1, 1.2 |
 | LR24 | §1 | Conventions (CAT(κ)) |
 
-GeometricallyFiniteKleinianGroups states the critical exponent, conformal densities and the convex
-core of Kleinian groups in `ℍ³`; its §§3.2, 11.1 and 11.2 are the cases `X = ℍ³` of 2.2, 2.1 and 2.4.
-HomogeneousDynamicsOnHyperbolicManifolds treats geodesic and horospherical flows of finite-volume
-hyperbolic manifolds, whose Bowen–Margulis–Sullivan measure in infinite volume is 2.6.
-
 ## Scope and ownership
 
 This roadmap owns the following:
@@ -1456,8 +1549,10 @@ It leaves the following to the roadmaps named:
   GromovHyperbolicGroups §4.1.
 - Limit sets and the hull `Hull(A)` are HigherTeichmullerTheoryDictionary §§5.1 and 5.2; the Cartan
   projection and flag manifolds are its §§3.1 and 3.2; Anosov representations are its Layer 4.
-- Symmetric spaces and their discrete subgroups are RealSemisimpleLieGroups Layer 5, and the Jordan
-  projection is the section that this roadmap adds to RealSemisimpleLieGroups Layer 2.
+- Symmetric spaces and their discrete subgroups are RealSemisimpleLieGroups Layer 5; the Jordan
+  projection is the section that this roadmap adds to RealSemisimpleLieGroups Layer 2, and its
+  expression as the limit of `μ(gⁿ)/n` the section that this roadmap adds at the end of
+  RealSemisimpleLieGroups Layer 5.
 - Lattices are Tau Ceti's `Subgroup.IsLattice` with ProbabilisticAndMetricNumberTheory §4.9a; closed
   subgroups of finite covolume and the Chabauty space are LatticesInLieGroups §§1.1 and 2.2, on the
   Fell topology of RandomClosedSetsAndBooleanModels §1.1.
@@ -1467,8 +1562,11 @@ It leaves the following to the roadmaps named:
 - Geodesic flows of Riemannian manifolds and Bowen–Margulis measures of basic sets are
   HyperbolicDynamicsAndThermodynamicFormalism §§9.3 and 10.4.
 - Kleinian groups and their covolumes are KleinianGroups, whose discrete subgroups of `PSL₂(ℂ)` are
-  instances of the discrete groups of Layer 2; arithmetic lattices and reduction theory are
-  AdelicAlgebraicGroups Layer 3.
+  instances of the discrete groups of Layer 2; `S`-arithmetic subgroups as lattices and arithmetic
+  lattices in real Lie groups are AdelicAlgebraicGroups §3.4, and reduction theory is its Layer 3.
+- GeometricallyFiniteKleinianGroups states the critical exponent, conformal densities and the convex
+  core of Kleinian groups in `ℍ³` in its §§11.1, 11.2 and 3.2: narrower forms, for `X = ℍ³`, of 2.1,
+  2.4 and 2.2, which this roadmap states for general spaces.
 - Weyl groups of root systems are RepresentationTheory/RootSystems; the affine Weyl groups used here
   are Tau Ceti's. The metric complexes of simplices of PolyhedralAndCubicalComplexesDictionary §3.1
   are not needed: the Davis realization is an abstract simplicial complex with its topological
@@ -1492,8 +1590,10 @@ strongly transitive action, Davis's CAT(0) metric) are cited remarks.
   `MeasureTheory.Measure.map`, `MeasureTheory.Measure.withDensity`, `MeasureTheory.Measure.prod`,
   `RealRMK.rieszMeasure`.
 - Groups: `ClosedSubgroup`, `CoxeterSystem`, `CoxeterMatrix`, `CoxeterSystem.length`.
-- Linear algebra: `Matrix.charpoly`, `Polynomial.roots`, `spectralNorm`, `exteriorPower.map`,
-  `Projectivization`, `spectralRadius`.
+- Linear algebra: `Matrix.charpoly`, `Polynomial.roots`, `spectralNorm` (the extension of the
+  absolute value of a complete nonarchimedean `K`, under `IsUltrametricDist K`; over `ℝ` it is not
+  the modulus, and the norm of `ℂ` is used there), `exteriorPower.map`, `Projectivization`,
+  `spectralRadius`.
 - Combinatorics and geometry: `AbstractSimplicialComplex`, `SimpleGraph.Connected`,
   `SimpleGraph.dist`, `SimpleGraph.degree`, `AffineIsometryEquiv`, `EuclideanGeometry.reflection`,
   `InnerProductGeometry.angle`.
@@ -1528,36 +1628,48 @@ boundary).
 
 §2.2 (metrically proper actions), §3.2 (rays, asymptoty, the visual boundary as a set, the Gromov
 bordification), §3.3 (slim triangles), §5.3 (parabolic points), §5.4 (geometrically finite
-convergence actions, in a cited remark).
+convergence actions, read on the limit set, in a cited remark and a Check of 2.3).
 
 ### From TauCetiRoadmap.GromovHyperbolicGroups
 
-§4.1 (geodesic lines joining distinct boundary points of a proper geodesic hyperbolic space).
+§4.1 (geodesic lines joining distinct boundary points of a proper geodesic hyperbolic space); §4.2
+(visual metrics: the Gromov boundary of a proper geodesic hyperbolic space is compact metrizable).
 
 ### From TauCetiRoadmap.HigherTeichmullerTheoryDictionary
 
 Conventions (real reductive groups, parabolic indexing); §3.1 (flag manifolds `G/P_Θ`); §3.2 (the
-Cartan projection with `μ(g⁻¹) = ι(μ(g))` and the cited bound on `μ(g₁g₂) − μ(g₁)`); §5.1 (limit sets);
-§5.2 (`Hull(A)`).
+Cartan projection with `μ(g⁻¹) = ι(μ(g))`, and the bound on `μ(g₁g₂) − μ(g₁)` that it cites for the
+class of GGKW17, used in a cited remark of 3.2); §4.2 (attracting fixed points by the derivative,
+compared with those of 3.1); §5.1 (limit sets); §5.2 (`Hull(A)`).
 
 ### From TauCetiRoadmap.RealSemisimpleLieGroups
 
 §4.4 (parabolic subgroups and `G/P`), §5.3 (the invariant metric and curvature), §5.5 (rank one, the
 vector-valued distance), §5.6 (discrete subgroups acting on `G/K`), §5.7 (complex hyperbolic space).
 
-This roadmap adds a section at the end of RealSemisimpleLieGroups Layer 2, §2.6, *the Jordan
-decomposition and the Jordan projection*: for a connected Lie group `G` with semisimple Lie algebra
-`𝔤₀` and an Iwasawa datum, every `g ∈ G` is uniquely `g = g_e g_h g_u` with pairwise commuting
-factors, `Ad(g_e)` semisimple with eigenvalues of modulus `1`, `g_h = exp X` with `X` hyperbolic
-(§2.4) and `g_u = exp N` with `ad N` nilpotent, obtained from the real Jordan decomposition of `Ad(g)`;
-the *Jordan projection* `λ(g) ∈ 𝔞̄⁺` is the unique element of the closed chamber conjugate to `X`
-(`existsUnique_ad_mem_closedChamber`, §2.4, with the restricted Weyl group of §2.3) (Qui02, §II.2.4). Its API: `λ(hgh⁻¹) = λ(g)`,
+This roadmap adds two sections to RealSemisimpleLieGroups.
+
+At the end of its Layer 2, §2.6, *the Jordan decomposition and the Jordan projection*: for a
+connected Lie group `G` with semisimple Lie algebra `𝔤₀` and an Iwasawa datum, every `g ∈ G` is
+uniquely `g = g_e g_h g_u` with pairwise commuting factors, `Ad(g_e)` semisimple with eigenvalues of
+modulus `1`, `g_h = exp X` with `X` hyperbolic (§2.4) and `g_u = exp N` with `ad N` nilpotent,
+obtained from the real Jordan decomposition of `Ad(g)`; the *Jordan projection* `λ(g) ∈ 𝔞̄⁺` is the
+unique element of the closed chamber conjugate to `X` (`existsUnique_ad_mem_closedChamber`, §2.4,
+with the restricted Weyl group of §2.3) (Qui02, §II.2.4). Its API: `λ(hgh⁻¹) = λ(g)`,
 `λ(gⁿ) = nλ(g)` for `n ≥ 1`, `λ(g⁻¹) = ι(λ(g))`, the moduli of the eigenvalues of `Ad(g)` are the
-`e^{α(λ(g))}` for the restricted roots `α` and `1`, and `λ(g) = lim μ(gⁿ)/n` with `μ` the
-vector-valued distance of §5.5 (Qui02, §II.2.5); for `SL_d(ℝ)` with the standard data,
-`λ(g) = diag(log|λ₁(g)|, …, log|λ_d(g)|)`. Its Checks: `diag(2, 1, 1/2)` has
-`λ = (log 2, 0, −log 2)`; a rotation has `λ = 0`; the unipotent `[[1, 1], [0, 1]]` has `λ = 0` while
-its Cartan projection grows like `2 log n`; `λ(g⁻¹) = ι(λ(g))` on `diag(e², 1, e⁻²)`.
+`e^{α(λ(g))}` for the restricted roots `α` and `1`; for `SL_d(ℝ)` with the standard data,
+`λ(g) = diag(log|λ₁(g)|, …, log|λ_d(g)|)`. It needs §§2.2–2.4 of that roadmap. Its Checks:
+`diag(2, 1, 1/2)` has `λ = (log 2, 0, −log 2)`; a rotation has `λ = 0`; the unipotent
+`[[1, 1], [0, 1]]` has `λ = 0`; `λ(g⁻¹) = ι(λ(g))` on `diag(e², 1, e⁻²)`.
+
+At the end of its Layer 5, §5.8, *the Jordan projection as asymptotic displacement*: for `G` as in
+§2.6, with the `CartanInvolution` datum and the symmetric space `X = G/K` of Layer 5,
+`λ(g) = lim_{n→∞} d_𝔞(o, gⁿ·o)/n` for every `g ∈ G`, with `d_𝔞` the vector-valued distance of §5.5
+(Qui02, §II.2.5). It needs §5.5 and §2.6 of that roadmap. Its Checks: for `diag(2, 1, 1/2)` the
+displacement `d_𝔞(o, gⁿ·o)` is `n(log 2, 0, −log 2)` for `n ≥ 0`; for the unipotent
+`u = [[1, 1], [0, 1]]` of `SL₂(ℝ)`, `d_𝔞(o, uⁿ·o) = (log σ₁, −log σ₁)` with
+`σ₁ = (n + √(n² + 4))/2`, whose gap `2 log σ₁ = 2 log n + o(1)` grows sublinearly, so the limit is
+`0 = λ(u)`.
 
 ### From TauCetiRoadmap.LatticesInLieGroups
 
@@ -1594,6 +1706,8 @@ compactness, the Hausdorff property, continuity of conjugation, the closed sets
 - [FG23] M. Fraczyk, T. Gelander, *Infinite volume and infinite injectivity radius*, Ann. of Math. 197
   (2023); arXiv:2101.00640v3.
 - [Gel18] T. Gelander, *A lecture on invariant random subgroups*, arXiv:1503.08402v2.
+- [GGKW17] F. Guéritaud, O. Guichard, F. Kassel, A. Wienhard, *Anosov representations and proper
+  actions*, Geom. Topol. 21 (2017), 485–584; arXiv:1502.03811v5, whose numbering is cited.
 - [GL23] I. Gekhtman, A. Levit, *Stationary random subgroups in negative curvature*,
   arXiv:2303.04237v4.
 - [JW24] R. Ji, Y. Wu, *On ends of finite-volume noncompact manifolds of nonpositive curvature*,
