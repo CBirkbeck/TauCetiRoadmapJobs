@@ -10,7 +10,7 @@ Headline theorems:
 - *Speed at a scale.* At a scale with free value M and 2^(10^15·D) ≤ r0, where D = 2^(10000·M − 1), that has catalyst boxes, for every partition and every taggable worker, the product of T copies of the worker is, up to two errors at precision r^5·E, a fast form plus a remainder of size at most 2^(E·s^400) that is paid at 2kE − ⌊E/r^100⌋ on the socket view of the partition.
 - *The speed class, in every positive dimension.* Given the stamp class and the orientation class, for every k ≥ 1 such that no dual-test price over ℚ on ℝ^(k+1) has the Euclidean distance as wire pseudometric, speed holds at all large scales of dimension k; the speed class itself is the case k ≥ 2. ArithmeticTensorProductFormulaPartIX is planned to refute that hypothesis by contradiction; nothing here asserts that no such price exists.
 
-ArithmeticTensorProductFormulaPartIV, the specification of the induction, supplies the objects the induction shares (scales, closeness and balance certificates, circuits and permutation calls, paid functions, workers, fast forms and Speed, the statement of the speed class, and stamps); ArithmeticTensorProductFormula supplies views, ArithmeticTensorPricesPartII dual-test prices, ArithmeticTensorProductFormulaPartIII flats, and BooleanCircuitsAndBitArithmetic circuits and stable sorting. Unbalanced random bipartite expanders and unique-neighbour peeling are taken from ExpanderGraphsPartII, and sampling without replacement in sub-Gaussian and permutation form from ChernoffBoundsForBoundedSums.
+ArithmeticTensorProductFormulaPartIV, the specification of the induction, supplies the objects the induction shares (scales, closeness and balance certificates, circuits and permutation calls, paid functions, workers, fast forms and Speed, the statement of the speed class, and stamps) and stable sorting by keys with its gate counts; ArithmeticTensorProductFormula supplies views, ArithmeticTensorPricesPartII dual-test prices, ArithmeticTensorProductFormulaPartIII flats, and BooleanCircuitsAndBitArithmetic circuits. Unbalanced random bipartite expanders and unique-neighbour peeling are taken from ExpanderGraphsPartII, and sampling without replacement in sub-Gaussian and permutation form from ChernoffBoundsForBoundedSums.
 
 Below, Layer 0 recalls, with citations of ArithmeticTensorProductFormulaPartIV, the objects the family's induction shares (scales, two errors, calls, paid functions, speed, stamps) and states frames. Layers 1–3 give the calculus of query lists, hiding and two-phase balance, and Layers 4–7 colour pairing, peeling and radix reduction, all without hypothesis on flats; Layers 8–10 build catalyst boxes from a valid frame, the only place flats enter; Layers 11–14 give the advance and the speed theorem.
 
@@ -28,14 +28,14 @@ Below, Layer 0 recalls, with citations of ArithmeticTensorProductFormulaPartIV, 
   - |X| is the number of elements of a finite set; [P] is 1 if P holds and 0 otherwise; [n] = {0, …, n − 1}.
   - Signed_m is the set of integers z with |z| ≤ m; signs are −1, 0, 1 (Mathlib `SignType`).
   - D_M = 2^(10000·M − 1) and Φ(D) = 2^(10^15·D).
-- **Points and views.** ℝ^k is Mathlib `EuclideanSpace` ℝ (Fin k), with unit vectors e_i for i < k. A *tip* of dimension k is a pair (σ, i) with σ ∈ {−, +} and i < k; its *pole* is σ·e_i, and Tip_k is the set of tips. Views of a finite set X on ℝ^k are those of ArithmeticTensorProductFormula §3.1: an equivalence relation on X for each point, nontrivial at finitely many points.
+- **Points and views.** ℝ^k is Mathlib `EuclideanSpace` ℝ (Fin k), with unit vectors e_i for i < k. Tips, poles and Tip_k are those of ArithmeticTensorProductFormulaPartIV, Conventions: a *tip* of dimension k is a pair (σ, i) with σ ∈ {−, +} and i < k; its *pole* is σ·e_i, and Tip_k is the set of tips. Views of a finite set X on ℝ^k are those of ArithmeticTensorProductFormula §3.1: an equivalence relation on X for each point, nontrivial at finitely many points.
 - **Encoded sets.** An encoded set carries an injective code into binary words on a set of pins (0.4). A *guess space* is a finite set with a fixed-width binary encoding whose valid codes a circuit of 1024·width gates recognises (the library's Bank).
 - **Reused letters.** In Layers 9–10, h and P are those of the base (9.1), not the scale's, and K, H are keys. In Layers 11–14, s and r also name an advance stage and a representation; the scale's s and r then appear only as bases of powers (E·s^320, E/r^80).
 - **Words.** The family uses some words for other objects, so this roadmap names its objects as follows, with the library's name in parentheses: a *catalyst placement* (Layout) is the pair of 8.1, distinct from the layouts of finite sets of ArithmeticTensorProductFormula §2.2; a *tally* (Score) is the record of 3.2, distinct from the scores of a view of ArithmeticTensorProductFormula §3.2; a *catalyst box* (Box) is the object of 8.2, distinct from the boxes of a view there; the *tick fee* (toll) is r0; a *switchboard* (Fabric) is the object of 5.2; the *mixing permutation* (Mixer) is that of 7.3; a *signed query list* (Finish) is the object of 1.1; an *advance stage* (Stage) is that of 11.2. The predicates Near, Balance, Paid, Side, Twin, Contract, Boxed and Speed keep the library's names. The markets and quotes of 0.9 (wires of cost γ ≥ 0, the marked ones of cost 0, connected along the wires of positive cost in both directions; quotes of a request of demand wires) and the frames of 0.7 are not the markets, quotes and port frames of ArithmeticTensorProductFormulaPartVI §§3.1, 3.5 and 1.2 (supplies of positive cost connecting in the direction of each supply; quotes of the demand of a box against a pseudometric family; frames of bases and lanes).
 - **Classes.** The pairing class (4.1), the radix class (7.1), the box class (8.2), the speed class (0.8), the orientation class (0.7) and the stamp class (0.9) are statements. "Given the X class" takes the statement X as a hypothesis. The pairing and radix classes are proved here (6.3, 7.5). The orientation class and the stamp class are hypotheses of every statement that uses them.
 - **Flats.** (F_d) is the statement of ArithmeticTensorProductFormulaPartIII §2.1 that there is a flat over ℚ on ℝ^d: a dual-test price over ℚ on ℝ^d whose wire pseudometric is the Euclidean distance (recalled in 0.7). (F_2) holds by ArithmeticTensorPricesPartII §8.4(d) at the field ℚ. ArithmeticTensorProductFormulaPartIX is planned to state (F_d) for every d and to refute "(F_k) and not (F_(k+1))" by contradiction; the statements here that assume "not (F_(k+1))" (the box class, 10.2 and 14.2) are steps of that argument, with no instance once it is complete, and at k = 1 they are vacuous by (F_2). Nothing here asserts a flat or the absence of one.
-- **The other parts.** ArithmeticTensorProductFormulaPartIV is the specification of the induction (scales, two errors, circuits, sorting, certificates of an upper price, the objects at a scale, the four classes of the induction, deployment and stamps); Layer 0 cites it. ArithmeticTensorProductFormulaPartV, ArithmeticTensorProductFormulaPartVI, ArithmeticTensorProductFormulaPartVII and ArithmeticTensorProductFormulaPartIX are the family's other parts; what this README says of them is what each states or is planned to state: ArithmeticTensorProductFormulaPartV as the geometry of the induction (classes of pseudometrics that exclude a cube, frames, the orientation class and the barrier), ArithmeticTensorProductFormulaPartVI and ArithmeticTensorProductFormulaPartVII as the two halves of the press with the instance of the feedback class, and ArithmeticTensorProductFormulaPartIX as the diagonal step and the induction giving flats over ℚ in every dimension.
-- **Clause labels.** Clause letters run through a layer, so that 14.2(c) is clause (c) of Layer 14, and the other parts of the family cite a clause by its layer and letter: their "§14(c)" is 14.2(c) here, "§6(d)" is 6.3(d) and "§7(e)" is 7.5(e). Each label occurs once in its layer; the two clauses that the family's numbering lacks, 7.2(b⁺) and 14.2(e), carry a mark or a letter not otherwise used in their layers. Layer 0 holds the objects shared with the family's other parts: 0.1–0.6, 0.8 and 0.9 cite them from ArithmeticTensorProductFormulaPartIV and keep its clause labels under their own ids, so that 0.2(v) is clause (v) of its 2.1 and 0.9(e) clause (e) of its 10.3; 0.7 states frames.
+- **The other parts.** ArithmeticTensorProductFormulaPartIV is the specification of the induction (scales, two errors, circuits, sorting, certificates of an upper price, the objects at a scale, the four classes of the induction, deployment and stamps); Layer 0 cites it, and 7.4, 12.1 and 13.1 cite its stable sorting (its 4.2(ii)). ArithmeticTensorProductFormulaPartV, ArithmeticTensorProductFormulaPartVI, ArithmeticTensorProductFormulaPartVII and ArithmeticTensorProductFormulaPartIX are the family's other parts; what this README says of them is what each states or is planned to state: ArithmeticTensorProductFormulaPartV as the geometry of the induction (classes of pseudometrics that exclude a cube, frames, the orientation class and the barrier), ArithmeticTensorProductFormulaPartVI and ArithmeticTensorProductFormulaPartVII as the two halves of the press with the instance of the feedback class, and ArithmeticTensorProductFormulaPartIX as the diagonal step and the induction giving flats over ℚ in every dimension.
+- **Clause labels.** Clause letters run through a layer, so that 14.2(c) is clause (c) of Layer 14, and the other parts of the family cite a clause by its layer and letter: their "§14(c)" is 14.2(c) here, "§6(d)" is 6.3(d) and "§7(e)" is 7.5(e). In each of Layers 1–14 each label occurs once; the two clauses that the family's numbering lacks, 7.2(b⁺) and 14.2(e), carry a mark or a letter not otherwise used in their layers. Layer 0 holds the objects shared with the family's other parts: 0.1–0.6, 0.8 and 0.9 cite them from ArithmeticTensorProductFormulaPartIV and keep its clause labels under their own ids, so that 0.2(v) is clause (v) of its 2.1 and 0.9(e) clause (e) of its 10.3; 0.7 states frames.
 - **Types** live in the lowest universe, as in the library.
 - **Formal statements.** `Suggested.lean` states no theorem: each headline needs a carrier that the pinned Mathlib and Tau Ceti lack. Colour pairing and radix reduction need circuits over B₂ on encoded sets (BooleanCircuitsAndBitArithmetic §§1.1 and 1.5, with the encodings of 0.4); speed at a scale needs views of finite sets on ℝ^k (ArithmeticTensorProductFormula §3.1) for paid functions, and catalyst boxes; the speed class needs dual-test prices over ℚ (ArithmeticTensorPricesPartII §8.4) for the statements (F_d).
 
@@ -159,7 +159,7 @@ Locators: OAI26lib Paid.lean (Point, joint, Paid, const, congr, mul_left, weaker
 
 **Checks.**
 
-- *Negative costs.* Only the zero function is paid at a negative cost: by induction on the rules, a negative total in (mono), (mul), (wires), (mix) or (place) forces a negative premise, whose function is 0 by induction, and (here) costs 0.
+- *Negative costs.* Only the zero function is paid at a negative cost: by induction on the rules, a negative total in (mono), (mul), (pull), (wires), (mix) or (place) forces a negative premise, whose function is 0 by induction, so that the conclusion's function is 0 as well (for (pull), 0∘s = 0); (zero) concludes with 0, and (here) costs 0.
 - *A wire.* The equality (y, y′) ↦ [y = y′] on Y × Y, with y seen at p and y′ at q, is paid at ‖p − q‖·⌈log₂|Y|⌉: [y = u]·[u = y′] is paid at 0 under the view that adds u seen at p and at q (here, mul), and (wires) sums out u. For |Y| = 2^E and q = −p a unit vector this is 2E.
 
 ### 0.6 Workers, partitions and the return rail
@@ -612,9 +612,9 @@ Locators: OAI26lib Speed/Radix/Mixer.lean (Mixer, mixer).
 
 Prove (d): for t ≥ 256 a power of two, b = t^128, k ≥ 0, n = t^k·b and ⌈log₂ n⌉ ≤ w, there are a guess space U of width at most cost_k = 2^(2·10^6·(1+k))·n·w, a canonical witness W(x) ∈ U for every x ∈ Call(n, w), and a map V with Gates of cost_k gates that sends (x, u) to a truth value and (2k + 1)·t^k calls in Call(b, 4w), such that the truth value holds and all these calls are valid if and only if u = W(x) and x is valid.
 
-Route. Induction on k. At k = 0 the call is padded to width 4w. One step: the n records (address, word) of a call sit in B = n/b rows of b. The witness is a pair of row-sorted tables, the first sorting each row by address, the second sorting the rows after the mixing permutation of 7.3. Each sorted row is certified by one call of arity b (its gathering indices as the map) and an order check with ties broken by position, whose accepted table is unique (the stable sort, BooleanCircuitsAndBitArithmetic §9.1). By 7.3 the second table differs from the bucket layout by the leading address digit in few positions, repaired by pairing by colour on a packed prefix (4.2, 6.3); a bucket check and t child calls of arity n/t on the corrected buckets finish the digit. The run passes with all calls valid if and only if the witness is the true pair of tables and the call is valid. Counts: 2B + t·(2(k − 1) + 1)·t^(k−1) = (2k + 1)·t^k calls.
+Route. Induction on k. At k = 0 the call is padded to width 4w. One step: the n records (address, word) of a call sit in B = n/b rows of b. The witness is a pair of row-sorted tables, the first sorting each row by address, the second sorting the rows after the mixing permutation of 7.3. Each sorted row is certified by one call of arity b (its gathering indices as the map) and an order check with ties broken by position, whose accepted table is unique: it is the stable sort of ArithmeticTensorProductFormulaPartIV §4.2(ii), by Mathlib `Tuple.eq_sort_iff'`. By 7.3 the second table differs from the bucket layout by the leading address digit in few positions, repaired by pairing by colour on a packed prefix (4.2, 6.3); a bucket check and t child calls of arity n/t on the corrected buckets finish the digit. The run passes with all calls valid if and only if the witness is the true pair of tables and the call is valid. Counts: 2B + t·(2(k − 1) + 1)·t^(k−1) = (2k + 1)·t^k calls.
 
-*Needs:* §§0.4, 1.1, 4.2, 6.3 and 7.3; BooleanCircuitsAndBitArithmetic §§9.1 and 9.2; Mathlib `Tuple.sort`.
+*Needs:* §§0.4, 1.1, 4.2, 6.3 and 7.3; ArithmeticTensorProductFormulaPartIV §4.2; Mathlib `Tuple.sort`, `Tuple.eq_sort_iff'`.
 
 Locators: OAI26lib Speed/Radix/Local.lean (verify); Speed/Radix/Repair.lean (repair, prefix_size); Speed/Radix/Step.lean (Frame, frame, run, run_verify); Speed/Radix/Proof.lean (cost, Reduced, base, step, routes).
 
@@ -648,7 +648,7 @@ Some permutation but not every one (7.2); one row (7.3); the call counts (7.4); 
 
 ### Dependencies
 
-7.1 needs 0.4 and 1.1. 7.2 needs ChernoffBoundsForBoundedSums §§5.2 and 5.3 and Tau Ceti. 7.3 needs 7.2. 7.4 needs 0.4, 1.1, 4.2, 6.3, 7.3 and BooleanCircuitsAndBitArithmetic §§9.1 and 9.2. 7.5 needs 7.1 and 7.4.
+7.1 needs 0.4 and 1.1. 7.2 needs ChernoffBoundsForBoundedSums §§5.2 and 5.3 and Tau Ceti. 7.3 needs 7.2. 7.4 needs 0.4, 1.1, 4.2, 6.3, 7.3, ArithmeticTensorProductFormulaPartIV §4.2 and Mathlib. 7.5 needs 7.1 and 7.4.
 
 ## Layer 8: catalyst boxes
 
@@ -872,11 +872,11 @@ Route (outline, the library's steps).
 3. *Splicing* (Assemble/GridProof.lean): the (2Q)^k cells sit on a grid of mesh 2M′ (coordinates ±(2q + 1)·M′); on each axis a cell's rail bundle runs from the terminal on its side (at L·pole, L = r^10·Q) to the cell and from the other terminal through the Q cells of the opposite half-row, each passing its catalyst on; summing the segment variables against equality checks at the terminals gives the product of the block values exactly (Assemble/Paths.lean); Contract at mass 2^60·cells·src.mass; for fixed commands and settings a grid coefficient is paid on the socket view dilated by L at base_grid + fee_(dst.hop)(aggregate), base_grid = 2k·cells·src.B·L + 512·2^20·cells·src.volume: terminal checks by 2.1(e) at distances at most L − x + src.G/r (Assemble/Lengths.lean), cell prices moved to the centres, segments hidden (Assemble/GridView.lean), the cells' catalyst credit cancelling against the line allowances (Assemble/GridProof.lean).
 4. *Cut* (Assemble/Cut.lean): old blocks go to the cells of fanout·dst.count grids; a report gives each grid its cell tallies, aggregated to a total; Safe means the four counters ≤ src.U/r0 and |exponent| ≤ 1024·src.cap; Light means room·dst.hop ≤ 2^50·src.U; Keep is Safe and Light, Waste is Safe and not Light; 3.1(b′) at precision 32·src.cap and the dropping of terms with a far exponent (0.2(vi)) give Near_(src.U)(eval_r, keep + waste).
 5. *Waste* (Assemble/Waste.lean): a wasted term is paid at the far terminals at L·(2kE − E/r^40), since grids·base_grid = L·2kE + 512·2^20·src.U and room·hop > 2^50·src.U dominates 512·2^20·src.U, r0·ticks ≤ 4·src.U and L·E/r^40; the rule (place) of 0.5 with factor 1/L brings it to the poles; the sum of 11.2 gives a saving at (E·s^320, E/r^80).
-6. *Compile* (Assemble/Compile.lean, Assemble/Deal.lean): a new index is an old index and a report, its ticket kept if and only if Keep (exponents added); grids sorted by room (a stable sort, BooleanCircuitsAndBitArithmetic §9.2) are dealt cyclically, fanout per new block; under Light each new block's rooms sum to at most dst.calls (dealing a sorted list cyclically into n columns, n·(a column sum) ≤ total + n·(largest item)); execute runs the grids, combines and squeezes to exactly dst.calls slots (4.2(d)); eval_r′ = keep.
+6. *Compile* (Assemble/Compile.lean, Assemble/Deal.lean): a new index is an old index and a report, its ticket kept if and only if Keep (exponents added); grids sorted by room (a stable sort, ArithmeticTensorProductFormulaPartIV §4.2(ii)) are dealt cyclically, fanout per new block; under Light each new block's rooms sum to at most dst.calls (dealing a sorted list cyclically into n columns, n·(a column sum) ≤ total + n·(largest item)); execute runs the grids, combines and squeezes to exactly dst.calls slots (4.2(d)); eval_r′ = keep.
 
 The manuscript descends to a smaller trivalent stage (ATG Lemma 14.1, p. 65): from a stage of size at most Y to one of size at most (Y·h^(−a) + e)·h^(4κ), up to a sum of dyadic tensors of low value and two errors; its proof (the paragraphs "Distributing the calls", p. 65, and "Using the original rails", p. 66) has the same grids, terminals and catalysts in series and a cyclic deal, in decreasing order there and increasing here, with heights following a recursion in t. The library has fixed budgets per level and divides d by D_M at each stage.
 
-*Needs:* §§0.2, 0.5, 0.6, 1.1, 2.1, 3.1, 3.2, 4.2, 6.3, 7.5, 8.2 and 11.2; BooleanCircuitsAndBitArithmetic §9.2.
+*Needs:* §§0.2, 0.5, 0.6, 1.1, 2.1, 3.1, 3.2, 4.2, 6.3, 7.5, 8.2 and 11.2; ArithmeticTensorProductFormulaPartIV §4.2.
 
 Locators: OAI26lib Speed/Assemble/Refine.lean (Mid, mid); Speed/Assemble/{Cell, Grid, GridCalc, Report, Tickets}.lean; Speed/Assemble/{CellProof, Paths, Lengths, GridView, GridProof, Cut, Waste, Deal, Compile}.lean; Speed/Assemble.lean (advance).
 
@@ -892,7 +892,7 @@ A cyclic deal (12.1).
 
 ### Dependencies
 
-12.1 needs 0.2, 0.5, 0.6, 1.1, 2.1, 3.1, 3.2, 4.2, 6.3, 7.5, 8.2, 11.2 and BooleanCircuitsAndBitArithmetic §9.2.
+12.1 needs 0.2, 0.5, 0.6, 1.1, 2.1, 3.1, 3.2, 4.2, 6.3, 7.5, 8.2, 11.2 and ArithmeticTensorProductFormulaPartIV §4.2.
 
 ## Layer 13: start, close and iteration
 
@@ -901,9 +901,9 @@ A cyclic deal (12.1).
 - (a) *Start.* For a taggable worker w (0.6) and a level with d = h and t = 1 there is a representation r with eval_r(x) = Π_ticks w(x(tick)) for every tape x.
 - (b) *Close.* At a level with d = s, every representation r gives a fast form f (0.8) with f(x) = eval_r(x) for every tape x.
 
-Route. (a) (Assemble/Start.lean start) Taggable gives at most s calls of arity 2^h and width h·s^104 and a guess-and-check sum; one index, one key, blocks = ticks (count = T), the guess the calls and the check bits; s ≤ s^32 ≤ calls, as calls = G/s^108. (b) (Assemble/End.lean fast, exact_eval) At d = s every call is decided by a circuit: a call is valid if and only if stably sorting dst by itself gives the identity and sorting src by dst gives tgt (Assemble/Solve.lean; Mathlib `Tuple.sort` with BooleanCircuitsAndBitArithmetic §9.2); the blocks are grouped into H lanes of count/H jobs and the times of a lane into T/H ticks; the controller decodes an index, keeps the tickets with ok and passes the exponent, per lane the encoded keys and the ticks read; the lane function is the guess-and-check sum of the product of the settled signs, which is Checks at E·s^300/H.
+Route. (a) (Assemble/Start.lean start) Taggable gives at most s calls of arity 2^h and width h·s^104 and a guess-and-check sum; one index, one key, blocks = ticks (count = T), the guess the calls and the check bits; s ≤ s^32 ≤ calls, as calls = G/s^108. (b) (Assemble/End.lean fast, exact_eval) At d = s every call is decided by a circuit: a call is valid if and only if stably sorting dst by itself gives the identity and sorting src by dst gives tgt (Assemble/Solve.lean; the stable sort and its gate counts, ArithmeticTensorProductFormulaPartIV §4.2(ii), with Mathlib `Tuple.sort`); the blocks are grouped into H lanes of count/H jobs and the times of a lane into T/H ticks; the controller decodes an index, keeps the tickets with ok and passes the exponent, per lane the encoded keys and the ticks read; the lane function is the guess-and-check sum of the product of the settled signs, which is Checks at E·s^300/H.
 
-*Needs:* §§0.4, 0.6, 0.8 and 11.1; BooleanCircuitsAndBitArithmetic §9.2; Mathlib `Tuple.sort`.
+*Needs:* §§0.4, 0.6, 0.8 and 11.1; ArithmeticTensorProductFormulaPartIV §4.2; Mathlib `Tuple.sort`.
 
 Locators: OAI26lib Speed/Assemble/Start.lean (start); Speed/Assemble/Solve.lean (valid_test, evalSign, settle, settle_gates); Speed/Assemble/End.lean (lane, slot, test, laneSum, cheap, packTicket, fast, exact_eval).
 
@@ -935,7 +935,7 @@ Validity by sorting (13.1); the ends of the track (13.2).
 
 ### Dependencies
 
-13.1 needs 0.4, 0.6, 0.8, 11.1, BooleanCircuitsAndBitArithmetic §9.2 and Mathlib. 13.2 needs 0.1, 0.2, 0.6, 0.8, 11.2 and 13.1.
+13.1 needs 0.4, 0.6, 0.8, 11.1, ArithmeticTensorProductFormulaPartIV §4.2 and Mathlib. 13.2 needs 0.1, 0.2, 0.6, 0.8, 11.2 and 13.1.
 
 ## Layer 14: the speed theorem
 
@@ -986,7 +986,7 @@ Dimension 1 (14.2).
 
 ## Downstream consumers
 
-- ArithmeticTensorProductFormulaPartIX is planned to take the speed class (14.2(c), and 14.2(e) in every positive dimension) as one of the four inputs of its induction step, with the instances 6.3(d) of the pairing class and 7.5(e) of the radix class; the parts planned to prove the stamp class and the orientation class supply the two hypotheses there.
+- ArithmeticTensorProductFormulaPartIX is planned to take the speed class (14.2(c), and 14.2(e) in every positive dimension) as one of the four inputs of its induction step, with the instances 6.3(d) of the pairing class and 7.5(e) of the radix class; ArithmeticTensorProductFormulaPartIV §10.4, which proves the stamp class, and the part planned to prove the orientation class supply the two hypotheses there.
 - Roadmaps on permutation routing by circuits can use colour pairing (6.3) and exact radix reduction (7.5), and roadmaps on the discrepancy of random permutations 7.2.
 
 ## Scope and ownership
@@ -1004,11 +1004,12 @@ Left to other roadmaps:
 - P-closeness, with its symmetry, its monotonicity, the sum of two close pairs and the real case: ArithmeticTensorPrices §3.1; its restriction to rationals, with the further rules, is ArithmeticTensorProductFormulaPartIV §2.1, recalled in 0.2.
 - Flats and the statements (F_d): ArithmeticTensorProductFormulaPartIII §2.1; 0.7 recalls (F_d).
 - Dual-test prices, their wire pseudometric, their laws and the plane: ArithmeticTensorPricesPartII §8.4.
-- Circuits over a basis, derivations, encodings and their validity tests, stable sorting and its circuits: BooleanCircuitsAndBitArithmetic §§1.3–1.5, 2.1, 4.3, 7.2, 7.3, 9.1 and 9.2.
+- Circuits over a basis, derivations, encodings and their validity tests: BooleanCircuitsAndBitArithmetic §§1.3–1.5, 2.1, 4.3, 7.2 and 7.3.
+- Stable sorting by keys on encoded sets, with its gate counts: ArithmeticTensorProductFormulaPartIV §4.2(ii), which rests on the sorting circuits of BooleanCircuitsAndBitArithmetic §§9.2 and 9.3.
 - Balanced random bipartite expanders and bipartite vertex expansion: ExpanderGraphsPartII §3.1 and ExpanderGraphsPartII Layer 2; Hoeffding's comparison theorem and the Poisson bounds without replacement: ChernoffBoundsForBoundedSums §§5.1–5.2.
 - Unique neighbours and peeling in left-regular bipartite multigraphs, and unbalanced random bipartite expanders: ExpanderGraphsPartII §§2.1 and 3.3; sampling without replacement in sub-Gaussian and permutation form: ChernoffBoundsForBoundedSums §5.3. These three sections are stated in those roadmaps, in their generality, for the use made of them in 5.1, 5.2 and 7.2.
 - The proof of the stamp class, ArithmeticTensorProductFormulaPartIV §10.4, and of the orientation class, planned for ArithmeticTensorProductFormulaPartV; here both are statements taken as hypotheses.
-- The cost rules of the library's circuits, the family's bounds for stable sorting and batched lookup, trips and deployment: ArithmeticTensorProductFormulaPartIV §§3.3, 4.2 and 7.4 and ArithmeticTensorProductFormulaPartIV Layer 9.
+- The cost rules of the library's circuits, the family's bound for batched lookup, trips and deployment: ArithmeticTensorProductFormulaPartIV §§3.3, 4.2(iv) and 7.4 and ArithmeticTensorProductFormulaPartIV Layer 9.
 - The induction on the dimension, (F_d) in every dimension and the refutation of "(F_k) and not (F_(k+1))": planned for ArithmeticTensorProductFormulaPartIX. The feedback, diagonal and barrier classes: the parts planned to prove them.
 
 Already in the library, and cited: the uniformly permuted population read along an embedding is a sample without replacement (Tau Ceti `TauCeti.Probability.blockLaw_permutedPopulation_of_embedding`); the stable sorting permutation (Mathlib `Tuple.sort`).
@@ -1022,7 +1023,7 @@ Already in the library, and cited: the uniformly permuted population read along 
 - `SignType` (Conventions, 0.4).
 - `EuclideanSpace` (Conventions, 0.6, 0.7, 10.1).
 - `Equiv.Perm`, `Real.exp`, `Real.one_sub_le_exp_neg` (6.1, 7.2).
-- `Tuple.sort`, `Tuple.eq_sort_iff`, `Tuple.isStable_sort` (7.4, 13.1, through BooleanCircuitsAndBitArithmetic §9.1).
+- `Tuple.sort` (7.4, 13.1), the stable sorting permutation; `Tuple.eq_sort_iff'` (7.4): for f : [n] → α with α linearly ordered, a permutation σ of [n] is `Tuple.sort` f if and only if i ↦ (f(σ(i)), σ(i)) is strictly increasing in the lexicographic order.
 
 ### From Tau Ceti
 
@@ -1042,7 +1043,7 @@ Already in the library, and cited: the uniformly permuted population read along 
 
 ### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartIV
 
-The definitions and clauses below, as stated there; 0.1–0.6, 0.8 and 0.9 recall them under their own ids with the same clause labels, and Layers 1–14 use them through those sections.
+The definitions and clauses below, as stated there; 0.1–0.6, 0.8 and 0.9 recall all but the last under their own ids with the same clause labels, and Layers 1–14 use them through those sections; 7.4, 12.1 and 13.1 cite the last, stable sorting, directly.
 - ArithmeticTensorProductFormulaPartIV §§1.1 and 1.2: scales (the tower of 1.1(a) with its free values and dimension) and Large_k, with the conjunction and the passage to consequences (1.2(i)) and a scale for every k ≥ 1 (1.2(ii)). Recalled in 0.1.
 - ArithmeticTensorProductFormulaPartIV §2.1: z-closeness of rationals, integer coefficients of n bits and divisibility, with the rules 2.1(i)–(vii) (sums, shifts, coefficients, transitivity, far exponents, bit counts). Recalled in 0.2.
 - ArithmeticTensorProductFormulaPartIV §2.2: balance certificates with the rules 2.2(i)–(vii), the cut among them. Recalled in 0.3.
@@ -1051,6 +1052,7 @@ The definitions and clauses below, as stated there; 0.1–0.6, 0.8 and 0.9 recal
 - ArithmeticTensorProductFormulaPartIV §§6.1, 7.1 and 7.2: pages, slots, sockets, settings, inputs, workers, ticks and taggable workers; partitions; the socket view, the rail view and the return rail. Recalled in 0.6.
 - ArithmeticTensorProductFormulaPartIV §§7.1, 7.3 and 8.1: fast functions (fast forms here), Speed, and the statement (S) of the speed class, which 14.2(c) proves. Recalled in 0.8.
 - ArithmeticTensorProductFormulaPartIV §§10.1–10.3: markets, requests, quotes, keys, loads, forms, tickets, sound forms, Offers and the statement of the stamp class. Recalled in 0.9.
+- ArithmeticTensorProductFormulaPartIV §4.2(ii): for keys κ : [n] → α in a linearly ordered set α with an encoding of finite width whose comparison has Gates with k, and data δ : [n] → β with β encoded with finite width, σ = `Tuple.sort` κ is the stable sorting permutation, the map (κ, δ) ↦ δ∘σ has Gates with C_sort(n, k + width α + width β), where C_sort(n, w) = 2^64·(1 + n)·(1 + ⌈log₂ n⌉)²·(1 + ⌈log₂ n⌉ + w), and κ ↦ σ and κ ↦ σ⁻¹ have Gates with the bounds stated there. Used by 7.4 (the row-sorted tables of the witness), 12.1 (grids sorted by room, step 6) and 13.1(b) (validity of a call by sorting dst by itself and src by dst).
 
 ### From TauCetiRoadmap.ArithmeticTensorPricesPartII
 
@@ -1063,7 +1065,6 @@ The definitions and clauses below, as stated there; 0.1–0.6, 0.8 and 0.9 recal
 - BooleanCircuitsAndBitArithmetic §2.1: every function of n bits has a circuit over B₂ (4.2).
 - BooleanCircuitsAndBitArithmetic §4.3: the offset code of Signed_m (0.4).
 - BooleanCircuitsAndBitArithmetic §§7.2 and 7.3: encodings, validity tests, products and options (0.4).
-- BooleanCircuitsAndBitArithmetic §§9.1 and 9.2: the stable sorting permutation `Tuple.sort` of keys, carried by records, and its circuits (7.4, 12.1, 13.1).
 
 ### From TauCetiRoadmap.ExpanderGraphsPartII
 
