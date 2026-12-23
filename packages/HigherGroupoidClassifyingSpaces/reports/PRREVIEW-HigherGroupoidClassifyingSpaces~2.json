@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-HigherGroupoidClassifyingSpaces~2",
+  "head": "12fee2675408dacd052ef96ffc9ceccc8f0807ac",
+  "pr": 6817,
+  "folder": "HigherGroupoidClassifyingSpaces",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full re-review. Scope passed (both headline sources refereed, venues verified). All ten sampled targets checked against Cegarra-Heredia arXiv:1203.3664v2 and ENO arXiv:0909.3140v2 (16 locators, all correct). Previous R01 and R02 repaired; previous C03 only partly, now R01 (nerve functoriality for normalized homomorphisms). 30 supplier sections resolved on main. Dependency check, section check and all automatic checks pass; Suggested.lean elaborates with no output and declares nothing. No filed text.",
+  "text": "e1760c1692577d67",
+  "supplier_gaps": "add"
+ }
+}
