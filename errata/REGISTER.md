@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15868 mistakes recorded on the board: 8908 misprints, 4180 errors, 2256 gaps, 524 unparsed bullets.
+15869 mistakes recorded on the board: 8909 misprints, 4180 errors, 2256 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -6686,6 +6686,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Theorem 4.8.1 and Proposition 4.8.4, printed pp. 96–98: the source says the source identifies positive Wω direct images without the relative-dimension shift; it should be retain that shift and the base degree-zero term; affects a stated result. Found by CrystallineCohomologyPartII (#13111 at 3cf8dc8, 2026-11-11, codex gpt-6-astra).
 - **Error** at Theorem 4.8.1, printed p. 96 (CR12 lines 4544–4558): the source says positive Wω direct images equal the unshifted positive singularity-complex cohomology; it should be retain the relative-dimension cohomological and Witt-grading shifts, including the degree-zero term on the base; affects a stated result. Found by CrystallineCohomologyPartII (#13111 at 1b57030, 2026-11-11, codex gpt-6-astra).
 - **Error** at Theorem 5 (introduction), printed page 6, and Theorem 4.8.1, printed page 96: the source says the higher direct images of Wω for i > 0 match the cohomology sheaves of the Witt singularity complex in the same degrees, and vanish for Witt-rational Y; it should be that R^i f_* of Wω matches degree i − r, r the relative dimension (ℙ¹ over a point has H¹ ≠ 0); affects a stated result. Found by CrystallineCohomologyPartII (#13111 at 1b57030, 2026-11-11, claude fable).
+
+## CR26
+
+- **Misprint** at Corollary 1.4, p. 3 (arXiv v1): the source says the two-sided bound for the expected squared norm of the projected scalar has constants proportional to the `L²` norm of `g`; it should be proportional to its square, the left side being quadratic in `g`; affects nothing. Found by FluidMechanicsAndKineticTheoryDictionary (#43595 at 753f180, 2026-12-23, claude fable).
 
 ## CS17
 
