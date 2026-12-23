@@ -1,161 +1,144 @@
-# Review of NilsequenceEquidistribution (pull request #3272 at 31271bc)
-
+# Review of NilsequenceEquidistribution (pull request #3272 at 157ad9b)
 **Verdict:** needs changes
 
-**Summary.** Changes are needed: two headline statements are false as written. The conclusion of Leng's theorem (3.1) is stated with kernels of `ℝ/ℤ`-valued characters, which always contain `Γ`, so it can never hold; and the Lean definition of `δ`-equidistribution admits a negative Lipschitz constant, which makes the Lean forms of 3.2 and 4.3 false on a one-point nilmanifold. Six further findings concern the Fourier approximation bound of 0.3, the non-strict hypothesis of 0.4, the Lean form of 4.1 (a stand-in that is provable trivially on `ℝ²`), a second owner for Ruzsa covering, a `sorry` inside a definition, and a wrong formula in the basepoint route. There are five small corrections and three format notes; two points are left for the human reviewers.
+**Summary.** Changes are needed, for three findings. Twelve supplier sections cited on the `*Needs:*` lines are lost because they stand in bare lists; the Lean form of 4.1 claims a Mal'cev presentation of efficient complexity on the output subgroup, which no section states or plans; and the Summary states the factorisation theorem without the side-length hypothesis that 4.3 rightly adds for `ℓ ≥ 2`. The sampled statements agree with Green–Tao, Leng and Leng–Sah–Sawhney at their locators, and the counterexamples the README gives were recomputed. There are three small corrections and two format notes, none blocking, and three points for the human reviewers.
 
-## R01 (P1) — In 3.1 the conclusion quantifies over the kernels of `ℝ/ℤ`-valued characters, which contain `Γ`, so the second alternative is never satisfiable and the theorem as stated is false
+## R01 (P2) — Twelve supplier sections cited on the `*Needs:*` lines are not read as needs, because they stand in bare lists after the roadmap's name
 
-Convention 6 (README line 99) makes a horizontal character a homomorphism `η : G → ℝ/ℤ` trivial on `Γ`, and the theorem (line 458) asks for `ξ([[[w₁, w₂], …], w_t]) = 0` "for all `w₁, …, w_t ∈ ⋂_j ker η_j`". Every `γ ∈ Γ` lies in each such kernel, and `ξ` is a nonzero frequency on `G_(t)`, so it is nonzero on some `t`-fold commutator of lattice elements. Witness: `G = ℝ`, `Γ = ℤ`, `t = 1`, `ξ = id`, `F = e(x)`, `g ≡ 0`. The average is `1 ≥ δ`; every admissible `η(x) = kx mod 1` has `1 ∈ ker η` and `ξ(1) = 1 ≠ 0`; so the theorem would force `min N_i ≤ (M/δ)^{C d^E}` for every box. The Lean statement has the same defect (`Suggested.lean` line 333: `(∀ i j, η j (w i) = 1) → ξ (…) = 0` with `η j : G →* Multiplicative UnitAddCircle`); I checked in a scratch copy that `IsHorizontalCharacter` gives `η j (w i) = 1` for all lattice-valued `w`. Leng and LSS use real-valued characters and their connected kernels (Leng line 187 ff., Definition 2.9 at Leng line 438; LSS line 907 ff.: "orthogonal to all of `η₁, …, η_r`"), and the README's own Check for `G = ℝ` ("`η = x`", kernel `0`) only works with the real kernel.
+The project schedules work from these lines, so a lost citation is a lost supplier edge: 2.2, for instance, could be scheduled before the rational points of NilmanifoldsAndNilsequences 4.3 exist, and nothing reports it.
 
-The smallest change: in 3.1 (and in the summary bullet, line 18) take the kernel of the real lift `x ↦ k_j · ψ(x)`, for instance "for all `w_i` with `k_j · ψ(w_i) = 0` for every `j`"; in Lean replace `η j (w i) = 1` by `∑ l, (k j l : ℝ) * P.coord (w i) l = 0` for the integer vectors `k j` of `HorizSizeLE`. The same reading is needed in 2.3 (the kernel is a rational, hence connected, subgroup), 2.5 lemma I (`G̃ = ⋂_j ker η_j`) and 4.2; one sentence in Convention 6 fixing "`ker η` means the kernel of the real lift" would cover them.
+The content repository's reader of `*Needs:*` lines, run on this README beside current main and the two open suppliers, records for 2.2 (line 371, `NilmanifoldsAndNilsequences 3.2, 4.1, 4.3`) only NilmanifoldsAndNilsequences 3.2. In all it drops: NilmanifoldsAndNilsequences 4.1 and 4.3 in 2.2; NilmanifoldsAndNilsequences 4.3 and NilpotentLieHeightsAndFiltrations 2.3 in 2.3 (line 399); NilmanifoldsAndNilsequences 2.5 and 4.2 in 2.4 (line 431); NilmanifoldsAndNilsequences 4.1 in 2.5 (line 459); PolynomialOrbitsAndCubeGroups 4.1 and NilmanifoldsAndNilsequences 2.4 in 2.6 (line 488); NilmanifoldsAndNilsequences 4.3 in 4.3 (line 650); NilmanifoldsAndNilsequences 2.1 and 2.5 in 4.5 (line 684). Each dropped id is also the number of a section of this roadmap.
 
-## R02 (P1) — `IsEquidistributedOn` quantifies over all real `L`, including `L < 0`; on a one-point quotient nothing is then `δ`-equidistributed, and the Lean forms of 3.2 and 4.3 are false
+Write each list with the roadmap's full name and a sign: `NilmanifoldsAndNilsequences §§3.2, 4.1 and 4.3`; `NilmanifoldsAndNilsequences §§2.2 and 4.3; NilpotentLieHeightsAndFiltrations §§1.2 and 2.3`; `PolynomialOrbitsAndCubeGroups §§0.4 and 4.1`; and so on for the seven lines. The single citations (`PolynomialOrbitsAndCubeGroups 5.1`) and the range `2.1–2.2` are read correctly as they stand; giving them the sign as well would keep them safe if sections are added.
 
-The definition (`Suggested.lean` lines 247–252) asks `‖avg − ∫F‖ ≤ δ * (A + L)` for every `F`, `A`, `L` with `‖F‖ ≤ A` and `‖F x − F y‖ ≤ L * nilDist x y`. When `G` is trivial, `nilDist = 0`, so `F = 0`, `A = 0`, `L = −1` satisfies the hypotheses and the conclusion reads `0 ≤ −δ`. I proved `¬ IsEquidistributedOn P μ g S δ` for `[Subsingleton G]` and `0 < δ` in a scratch copy of the file. Consequences:
+## R02 (P2) — The Lean form of 4.1 asserts a Mal'cev presentation of efficient complexity on the output subgroup, which no section of the README states or plans
 
-- `exists_horizontalCharacter_of_not_equidistributed` (line 341) is false at `d = 0`: the hypothesis `¬ IsEquidistributedOn …` holds, the only character is trivial, and `∃ i, N i ≤ (M/δ)^(C * 0^E)` fails for large `N` whatever `C`, `E` are. The README is right here ("If `d = 0` every sequence is `0`-equidistributed", line 506); the Lean is not the README's notion.
-- `exists_factorization` (line 398) is false for `G = ℝ`, `Γ = ℤ`, `ℓ = 1`, `N = 1`, `A = 3`: total equidistribution on the one-point progression `{0}` forces `G′` trivial (on the circle a single point is not `δ`-equidistributed for `δ < 1/6`, the README's Check in 2.1, and `M^{−3} ≤ 1/8`), and with `d′ = 0` the conclusion is unsatisfiable by the above.
-- `exists_frequency_of_not_equidistributed_torus` (line 198) has the same defect at `m = 0`: with `L = −A − 1` the hypothesis `δ * (A + L) < 0` holds for constant `F`, and no `k : Fin 0 → ℤ` is nonzero.
+An implementer of `exists_factorization_of_verticalFrequency` must produce a presentation `PH` of `H` with `IsRationalSubgroup P PH ⌈(M/δ)^(C d^E)⌉₊`, the constants `C`, `E` chosen before `d`. The README's 4.1 gives less: `H` is `(M/δ)^{C d^E}`-rational in the sense of Convention 7 (heights of a basis of the Lie algebra). The only bridge from that notion to a presentation is the sentence of Convention 7 (line 120) citing NilmanifoldsAndNilsequences 2.2 for complexity `C (MQ)^E`, and by Convention 4 those constants depend on `d`. NilmanifoldsAndNilsequences 2.2 and 2.3 at the open head indeed state their bounds as `C M^E` with `C`, `E` depending on `d` and `s`. So the Lean conclusion is stronger than the README's, and the step it needs has no provider. The same step is used silently in 2.5, where factorisation lemma I asserts that `⋂_j ker η_j` has complexity at most `(ML)^{C d^E}`, and in the hypothesis `IsRationalSubgroup P PT M` on `T`.
 
-The smallest change: add `0 ≤ L` to the binder list of `IsEquidistributedOn` and to the hypotheses of the torus theorem (or take `L : ℝ≥0`).
+The statement needed is true and sourced: Leng, Lemmas B.11 and B.12 (with B.1 for the product polynomials) give an adapted Mal'cev basis of a `Q`-rational subgroup whose elements are `Q^{O(d^{O(1)})}`-rational combinations of the ambient basis. The smallest repair is one more bullet in 2.3: a `Q`-rational subgroup of a presentation of complexity at most `M` carries a Mal'cev presentation with lattice `Γ ∩ G′`, filtration `G_• ∩ G′`, and complexity and basis coordinates at most `(MQ)^{C d^E}`, and conversely; then say in Convention 7 that this, and not the bound of NilmanifoldsAndNilsequences 2.2, is what `IsRationalSubgroup` records in the efficient statements. Convention 7 would also be clearer if it said what "the Mal'cev basis" of a presentation is, since NilmanifoldsAndNilsequences 2.4 notes that a presentation need not come from coordinates of the second kind.
 
-## R03 (P2) — The bound `Σ_k |a_k| ≤ (δ/(CL))^{−3m²}` of 0.3 is not homogeneous in `L` and fails for small `L` (and at `m = 0` for `L > 1`)
+## R03 (P2) — The Summary states the factorisation theorem for every polynomial sequence, but for `ℓ ≥ 2` it fails on boxes with a short side
 
-In 0.3 (README lines 185–188) take `m = 1`, `f = L₀ e(x)`, so `‖f‖_Lip = L = (1 + 2π) L₀`, and `δ = 1/100`. Any approximant within `3Lmδ` in sup norm has `|a₁ − L₀| ≤ 3Lδ`, hence `Σ|a_k| ≥ L(1/(1+2π) − 0.03) > 0.1 L`, while the stated bound is `(100 C L)³`, which is smaller than `0.1 L` once `L < 10^{−3.5} C^{−3/2}`. At `m = 0` the bound is `1` and the constant function `L > 1` violates it. The statement is Leng's Lemma A.5 as printed (Leng line 1917); its proof normalises `‖f‖_Lip ≤ 1`, obtains `(C/δ)^{3d²}` and then multiplies by `L` (Leng lines 1930–1962), which gives `L (C/δ)^{3m²}`. The proof also truncates at `(C₁/δ)^{3d}`, not at the printed `(Cδ)^{−2d−1}`, in which `C ≥ 1` sits on the wrong side.
+The fourth headline bullet (line 30) reads "Every polynomial sequence factors as `g = ε g′ γ`, where `ε` is smooth, `γ` is rational and periodic, and `g′` is totally `M^{−A}`-equidistributed in a rational sub-nilmanifold", after an opening that lets `n` run over a box `[N₁] × ⋯ × [N_ℓ]`. Section 4.3 assumes `min_i N_i ≥ C M₀^E` when `ℓ ≥ 2`, and that hypothesis cannot be dropped.
 
-The smallest change: state the bounds as `|k| ≤ (C/δ)^{3m}` and `Σ_k |a_k| ≤ L (C/δ)^{3m²}` for `m ≥ 1` (or keep the printed forms under the extra hypothesis `L ≥ 1`), and say that "`L`-Lipschitz" means `‖f‖_Lip ≤ L`.
+On the circle of degree 2 take `g(n) = √2 n₁ n₂`, `N⃗ = (2, N)`, `M₀ = 2`, `A = 5`, and `N` large against the bound `C M₀^E` on `M`. The subgroup `G′` is `ℝ` or `0`. If `G′ = ℝ`, then on `{0} × P₂`, with `P₂` of difference 1 and length `⌈N/M⁵⌉`, `g = 0`, `γ` takes at most `M` values and `ε` moves by at most `M^{−4}`, so the values of `g′` lie in at most `M` arcs of total length `M^{−3}`; the distance to that set has Lipschitz norm at most `3/2` and integral at least `9/(64M)`, which exceeds `(3/2) M^{−5}`. If `G′ = 0`, then `√2 n₂ = ε(1, n₂) + γ(1, n₂)` gives `‖q√2‖ ≤ M²/N` for some `q ≤ M`, against `‖q√2‖ ≥ 1/(3q)`. The erratum of Green and Tao gives the same kind of example for their Theorem 8.6.
 
-## R04 (P2) — The hypothesis of 0.4 is non-strict, so `F = 0` satisfies it and the stated conclusion fails
+Add the hypothesis to the bullet: "for `ℓ = 1`, or when every side is at least `C M₀^E`". The third bullet would likewise be exact with the hypothesis `N ≥ (M/δ)^{C d^E}` of 4.1; I did not find an instance where that one fails.
 
-README line 199 assumes `|E_{n ∈ [N⃗]} F(p(n)) − ∫ F| ≥ δ ‖F‖_Lip`. For `F = 0` this is `0 ≥ 0`, for every `p`. With `m = ℓ = 1`, `p(n) = √2 n` and `N → ∞`, neither alternative holds: `N` is large, and `‖k · p‖_{C^∞[N]} = N ‖k√2‖` is unbounded for each fixed `k ≠ 0`. The Lean statement has the strict inequality (line 202). Write `>` in the README, as the negation of the definition in 2.1.
+## C01 — The route of 0.5 yields lags of all signs, while the statement counts shifts in `[N⃗]`
 
-## R05 (P2) — The Lean form of 4.1 asks only that `H` be closed and `T` central, and is then satisfied trivially; it is a stand-in for the theorem
+The route (line 241) takes the finite lag inequality of PolynomialOrbitsAndCubeGroups 5.1 "with lags in a box" and then counts. That inequality bounds the squared average by a sum over differences `h − h′` with `h, h′ ∈ [0, H)^ℓ`, which PolynomialOrbitsAndCubeGroups 5.1 itself describes as lags in `(−H, H)^ℓ` in all sign orthants. For `ℓ ≥ 2` a lag with coordinates of mixed sign is not conjugate to one in `[N⃗]`, so the counting step does not give the stated conclusion.
 
-In `exists_factorization_of_verticalFrequency` (`Suggested.lean` lines 368–390) the output is any closed subgroup `H` with `ξ = 0` on `H ∩ T`, and `T` is any subgroup of the centre; the docstring says the rationality "is not prototyped", and calls `T` connected and "given by its coordinates", which the signature does not say. Without connectedness the conclusion has no content: for `G = ℝ²`, `Γ = ℤ²`, `T = ℝ × 0`, `ξ(x, 0) = x` and any affine `g(n) = a + bn`, take `γ = 0`, `ε` a perturbation of size below `1/N` making the second coordinates of `a − ε(0)` and `b − ε₁` rationally independent, `g′ = g − ε` and `H = ℤ g′(0) + ℤ (g′(1) − g′(0))`. `H` is a closed discrete subgroup with `H ∩ T = 0`, so the conclusion holds for every `g`, whatever `F` is. On the hypothesis side, `T = Z(G) ∩ Γ` with any integer-valued `ξ` satisfies every hypothesis for every `F`.
+The statement is true. Average over a chain of translates `x₀ < x₁ < ⋯ < x_m` with `m ≥ 4/δ²`, each `x_j − x_{j−1}` uniform in a box of sides `ηN_i/m`: Cauchy–Schwarz gives `Σ_{j>k} |c(x_j − x_k)| ≥ m²δ²|N⃗|/8`, where `c(h) = Σ_n b(n+h) conj b(n)`, and every `x_j − x_k` with `j > k` lies in `[N⃗]` with density at most `m^ℓ` times uniform. A sentence saying that the translates are taken along such a chain would make the route match the statement.
 
-The smallest change: carry `H` the way `exists_factorization` carries `G′`, by a `MalcevPresentation` of `H` with lattice `Γ ∩ H`, the restricted filtration and complexity at most `(M/δ)^(C d^E)` (this forces `H` connected and bounds its rationality), and give `T` the same treatment; or remove the theorem and name it in the module docstring as not statable, with the missing carrier (rational subgroups relative to a Mal'cev presentation).
+## C02 — The sentence of 2.1 on quotients cites a lemma for the opposite operation and states no bound
 
-## R06 (P2) — Ruzsa covering for measurable sets has two owners: 1.1 here and AlmostPeriodicityAndBohrSets 3.1
+"Equidistribution passes to quotients by rational normal subgroups, with the Lipschitz norm of the descended function controlled as in LSS, Lemma 3.10" (line 326). To pass equidistribution from `G/Γ` to the quotient one pulls a Lipschitz function on the quotient back to `G/Γ`; LSS, Lemma 3.10 bounds the descent of an `H`-invariant function, for central `H` only. As written the target has no stated loss in `δ`. State it: if `(g(n)Γ)` is `δ`-equidistributed then its image is `K δ`-equidistributed, with `K` the Lipschitz constant of the projection, and say which bound on `K` is meant (efficient, or `C M^E`).
 
-1.1 (README lines 235–238) states and plans to prove Ruzsa covering for bounded measurable `A, B ⊆ ℝ^m`, and Scope and ownership lists "Ruzsa covering for bodies in `ℝ^m`" as owned (line 662). The open roadmap AlmostPeriodicityAndBohrSets (pull request #3191), section 3.1 "Ruzsa calculus for measures", states the covering lemma on a measured group: if `0 < μ B < ∞` and `μ(A * B) ≤ K μ B` then `A ⊆ F * (B * B⁻¹)` with `#F ≤ K` (its README line 351). For `ℝ^m` with Lebesgue measure and the roles of `A`, `B` exchanged this is the `vol(A + B)/vol(A)` bound of 1.1, and applied to `−A` it is the `vol(A − B)/vol(A)` bound. The scope paragraph names that roadmap only for Bohr sets and coset progressions.
+## C03 — One sentence of the description reverses the one-parameter and multiparameter cases
 
-The smallest change: in 1.1 cite AlmostPeriodicityAndBohrSets 3.1 for the covering lemma (keeping the one-line specialisation to `ℝ^m` as a remark), add it to the `*Needs:*` line and the supplier contracts, and move the item in Scope and ownership from "owns" to the AlmostPeriodicityAndBohrSets entry.
+"The multiparameter forms of 3.2 and 4.3 keep a smallness alternative that Green–Tao state only for one parameter." Green and Tao's one-parameter Theorems 1.16, 1.19 and 2.9 have no such alternative; the 2015 note at Theorem 8.6 and the erratum add it for several parameters. The head agrees: in 3.2 the alternative is absorbed when `ℓ = 1`, and 4.3 assumes long sides only when `ℓ ≥ 2`. Text that would be right: "The multiparameter forms of 3.2 and 4.3 exclude short sides, as the erratum requires; for one parameter no such condition is needed."
 
-## R07 (P2) — `weightedFiltration` has `antitone := sorry` inside a `def`
+## N01 — `fourierCoeff` in the needs of 0.3 is the circle's coefficient
 
-`Suggested.lean` lines 82–85. Every headline that says `IsPolynomialMap (weightedFiltration …)` depends on a definition containing `sorry`. The field is provable in place; this proof elaborates at the pins:
+On `T^m` the declaration is `UnitAddTorus.mFourierCoeff` (Mathlib/Analysis/Fourier/AddCircleMulti.lean); the same name stands in the Mathlib contract.
 
-```lean
-  antitone := by
-    intro i j hij
-    by_cases hi : i = 0
-    · simp [hi]
-    · have hj : j ≠ 0 := by omega
-      simp only [hi, hj, ite_false]
-      exact AddSubgroup.closure_mono (fun x ⟨a, ha, hx⟩ => ⟨a, le_trans hij ha, hx⟩)
-```
+## N02 — The description's line for Layer 0 leaves out 0.5
 
-## R08 (P2) — The formula for `g̃` in the basepoint route of 2.4 does not give `|ψ(g̃(e_i))| ≤ 1/2`
-
-README line 372 sets `g̃(n) = {g(0)}⁻¹ g(n) [g(0)]⁻¹ ∏_i [g(e_i)]^{−n_i}` with the integer parts of the original `g(e_i)`. On `G = ℝ` with `g(n) = 0.7 + 0.9 n`: `{g(0)} = −0.3`, `[g(0)] = 1`, `[g(e₁)] = [1.6] = 2`, so `g̃(n) = −1.1 n` and `|g̃(e₁)| = 1.1`. Leng takes the integer parts of the already normalised sequence `g₁(n) = {g(0)}⁻¹ g(n) [g(0)]⁻¹` (Leng lines 497–505), which here gives `[0.9] = 1` and `g̃(n) = −0.1 n`. Replace `[g(e_i)]` by `[g₁(e_i)]` with `g₁` as above.
-
-## C01 — Two conclusions of the README are missing from the Lean statements
-
-`exists_horizontalCharacters_of_verticalFrequency` has `1 ≤ r` but not `r ≤ dim G/[G, G]` (README line 456), and `exists_factorization` has `IsRationalSeq P M γ` but not the periodicity of `(γ(n)Γ)` with period at most `M` (README line 588), which by 2.2 does not follow from `M`-rationality with that bound. Add them, or say in the docstrings that they are omitted.
-
-## C02 — 4.3 claims no lower bound on `N` for `ℓ = 1`, but its only input 4.2 assumes `min_i N_i ≥ (M/δ)^{C d^E}` for every `ℓ`
-
-README lines 563 and 595–596. For `ℓ = 1` the first alternative of 3.2 is absorbed, so 4.2 holds without the bound, as GT Proposition 9.2 is stated (GT line 2361). Stating 4.2 as "assume `min_i N_i ≥ …` when `ℓ ≥ 2`" makes the route of 4.3 close.
-
-## C03 — The multiparameter corrections to Green–Tao are in a published erratum that the README does not cite
-
-The README adds a smallness alternative to 3.2 and a lower bound to 4.3 and says "GT's Theorem 10.2 has no such hypothesis" (line 596). The version cited (arXiv:0709.3562v6) carries a note at Theorem 8.6 saying that small `N_i` must be excluded, that the printed proof is incorrect, and that similar corrections apply to the next two sections, with a pointer to the erratum arXiv:1311.6170 (GT lines 2321–2324). Citing the erratum at 3.2, 4.2 and 4.3 and in the references gives these hypotheses a source.
-
-## C04 — The description's list of boundaries omits the SuccessiveMinima roadmap
-
-The description says "Tau Ceti supplies successive minima"; the README also consumes SuccessiveMinima Layer 2 (the lower inequality of Minkowski's second theorem) in 1.1 and lists it under the supplier contracts. Add the line "SuccessiveMinima Layer 2 supplies the lower inequality of Minkowski's second theorem".
-
-## C05 — In the route of 3.2, "of which `η₁` is nontrivial" should be "one of which is nontrivial"
-
-README line 503. Theorem 3.1 does not make the first character nontrivial; what follows from `ξ ≠ 0` is that not all `η_j` vanish.
-
-## N01 — TeX outside a code span in the references
-
-Line 787, `U^{s+1}[N]` in the title of LSS: put it in a code span or write it in Unicode.
-
-## N02 — The module docstring describes the file as suggesting forms for "key definitions" and lists what is "not stated here" without saying whether each item is statable
-
-Say which headline theorems are not statable at the pins and which carrier each lacks (after R05 this includes 4.1, if it is removed), and that the first section's thirteen declarations are prototypes of supplier objects kept only to state the headlines.
-
-## N03 — "`L`-Lipschitz" and "`M`-Lipschitz" are used in 0.3, 2.4, 2.6 and 3.1 without a definition
-
-Convention 1 defines `‖F‖_Lip`; add "`F` is `M`-Lipschitz when `‖F‖_Lip ≤ M`" (Leng line 432), since the other reading (Lipschitz constant at most `M`) makes 0.3 false for large constants.
-
-## Questions for the author
-
-- In the many-shifts lemma (0.2, README line 171) the integer `q` multiplies the whole phase `σ(h) · n + Σ_i P(e_i) n_i + Σ_{i,j} ∂_{e_i}∂_{e_j}Q(0) n_i h_j`; Leng's Lemma 4.2 prints `q` on the `σ(h) · n` term only (Leng lines 1064–1066). Which is intended? I read the statement and the start of the proof but did not follow the proof far enough to decide.
-- Is the Mal'cev-presentation complexity `ComplexityLE` (heights of the coefficients of the product polynomials) polynomially equivalent, with exponent `C d^E`, to the structure-constant complexity of Leng (Definition 2.4) and LSS (Definition 3.5), in which every efficient bound of Layers 2–4 is stated? The comparison belongs to NilmanifoldsAndNilsequences 2.3–2.4, which I did not check for the efficient exponent.
+The counting form of van der Corput on boxes is a section of Layer 0 and is not in the list.
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed | Result | Change |
+| statement | instances tried | values computed | result | change |
 |---|---|---|---|---|
-| 0.1 smoothness norm, Checks | `p = n²/2`; `p = binom(n,2)` | `α₁ = 1/2`, `α₂ = 1 ≡ 0`, norm `N/2`; `β₂ = 1/2`, `β₁ = −1/2`, `q = 2` clears | Checks true | none |
-| 0.1 slow variation (Lean) | `N i = 0`; `ℓ = 0` | box empty; `Σ_j ‖α_j‖ N^j/N_i ≤ (s+1)^ℓ ‖p‖/N_i` | true | none |
-| 0.2 recurrence | `N = 1`, `ε = 0`, `p = α₁ n` | hypothesis holds, `‖qα₁‖ = 0` impossible | counterexample to GT 4.5/Leng A.11 confirmed; lower bound needed | none (source issue) |
-| 0.3 Fourier approximation | `m = 1`, `f = L₀e(x)`, `δ = 0.01`; `m = 0` | `Σ|a| > 0.1L` vs `(100CL)³`; bound `1` vs `L` | false for small `L` | R03 |
-| 0.4 Weyl on tori | `F = 0`, `p = √2 n`; `m = 0` with `L < 0` (Lean); Check `p = n/2`, `F = cos 4πx` | `0 ≥ 0`; `δ(A+L) < 0`; average `1`, integral `0`, `‖2p‖ = 0` | README false at `F = 0`; Lean false at `m = 0`; Check true | R04, R02 |
-| 0.5 lag correlations | `ℓ = 1`; positive-orthant shifts for `ℓ = 2` | `Σ_h C(h) = |Σb|²`, `C(−h) = conj C(h)`; positive-definiteness along multiples `kw` gives `≳ δ^{12}|N⃗|` shifts | true | none |
-| 1.1 progressions | Leng Prop. 3.1, Lemma 3.3 | `O(d)^{−7d/2}` matches `(Cm)^{−7m/2}` | locator supports | R06 (ownership) |
-| 1.2 refined bracket lemma | `d = 0`; `d = 1, a = 0`; `d = 1, α = 0` | `r = 0` trivial; `r = 1`, `|w·a| = 0`; `r = 0`, `‖η·α‖ = 0` | Checks true; matches Leng 3.1 | none |
-| 2.1 equidistribution (Lean) | trivial `G`, `L = −1`; circle, `F = 1/2 − ‖x‖` | `0 ≤ −δ` fails; `1/4 = (1/6)(3/2)` | Lean definition wrong at a point; Check true | R02 |
-| 2.2 smooth, rational | LSS vs GT smoothness; `n/N`, `n/2` | `K + Σ n_i K/N_i ≤ (ℓ+1)K`; steps `1/N`, `1/2` | true; matches LSS 3.16, Leng 2.6 | none |
-| 2.3 rational subgroups | LSS Fact 3.7, Remark 5.3; `ℝ/ℤ` kernel of `η = x` on `ℝ` | kernel `ℤ`, not connected | needs real kernel | R01 |
-| 2.4 normalisations | `g = 0.7 + 0.9n` | README formula `−1.1n`; Leng's `−0.1n` | route formula wrong; statements match Leng 2.1, 2.2, A.6 | R08 |
-| 2.5 factorisation lemmas | Leng A.1, A.2; LSS B.1, B.2 | hypotheses and bounds agree item by item | supported | none |
-| 2.6 Leibman squares | Leng A.3, A.4, 4.1, bracket formula | formula at Leng line 1205 agrees term by term | supported | none |
-| 3.1 Leng's theorem | `G = ℝ`, `t = 1`, `ξ = id`, `g = 0`; `t` larger than the step; `d = 0` | `1 ∈ ker η`, `ξ(1) = 1`; hypotheses contradictory; vacuous | false as stated | R01, C01 |
-| 3.2 quantitative Leibman | `d = 0` (Lean); `ℓ = 0`; Heisenberg Check | hypothesis true, no character, `N` unbounded; `cInftyNorm = 0`; `N‖aα + bβ‖` | Lean false at `d = 0`; README true | R02, C05 |
-| 4.1 central frequency | `G = ℝ²`, `T = ℝ × 0`, `H` a generic lattice; `T = Z(G) ∩ Γ` | `H ∩ T = 0` for every `g`; hypotheses hold for every `F` | Lean is a stand-in; README matches LSS 5.4, 5.5 | R05 |
-| 4.2 poorly distributed | `ℓ = 1`, small `N` | GT 9.2 has no bound; README assumes one | weaker than needed by 4.3 | C02 |
-| 4.3 factorisation | `G = ℝ`, `N = 1`, `A = 3` | README: `G′` trivial works; Lean: `d′ = 0` unsatisfiable, `d′ = 1` needs a point `1/8`-equidistributed | README true, Lean false | R02, C01 |
-| 4.4 Ratner-type | GT Cor. 1.20 | `q ≤ δ^{−C}`, lengths `≥ δ^C N`, complexity `1/δ` agree | supported | none |
+| 0.1 norms and representation change | `n²/2`; `binom(n,2)` | `α₁ = 1/2`, `α₂ ≡ 0`, norm `N/2`; `β₂ = 1/2`, `β₁ = −1/2`: `q = 1` fails, `q = 2` gives 0 | Checks true | none |
+| 0.1 slow variation (Lean) | `N_i = 0`; general `n` | box empty; each of `(s+1)^ℓ` terms is at most `‖p‖/N_i` | holds | none |
+| 0.2 recurrence | `N = 1`, `ε = 0`, `p = α₁n`; `N = 2`, `δ = 1/2` | hypothesis holds at `n = 0`; conclusion forces `‖qα₁‖ = 0` | lower bound needed, present | none |
+| 0.2 many shifts | `N⃗ = (1,N)`, `Q = √2 n₁n₂` | norm `‖√2h₂‖ ≤ 1/2`; `‖q√2‖ ≥ 1/(3q)`: `.414 ≥ .333`, `.0294 ≥ .0278` at `q = 1, 12` | lower bound needed, present | none |
+| 0.3 Fourier approximation | `f = c·e(x)`; `m = 1` | sum at least `|c|(1 − 3(1+2π)δ)`; Leng's `(CL/δ)³ < L` when `L² < δ³/C³`; `(2K+1)^m ≤ (C/δ)^{3m²}` | README form holds | none |
+| 0.4 Weyl on tori | `p = n/2`, `F = cos 4πx`; `m = 0`; `ℓ = 0` | average of `e(n/2)` at most `1/N`; average of `F` is 1, integral 0; `k = 2` norm 0, `k = 1` norm `N/2`; `δ(A+L) < 0` impossible | holds | none |
+| 0.5 lag counting | `N⃗ = (1)`, `b = 1`; chain of `m ≥ 4/δ²` translates | `h = 0` gives 1; `Σ_{j>k}|c(x_j − x_k)| ≥ m²δ²|N⃗|/8` | statement true; route gives all signs | C01 |
+| 1.2 refined bracket lemma | `d = 0`; `d = 1, a = 1, α = 0`; `d = 1, a = 0` | `0⁰ = 1`, `r = 0`; `η₁ = 1`, `‖η₁α‖ = 0`; `w₁ = 1`, `|w₁a| = 0` | holds; matches Leng 3.1 | none |
+| 2.1 equidistribution | circle, `g = 1`, `F = 1/2 − ‖x‖` | `‖F‖_Lip = 3/2`, `F(0) − ∫F = 1/4 = (1/6)(3/2)` | Check true | C02 |
+| 2.2 smooth, rational | `n/N`; `n/2`; LSS against GT | steps `1/N`; step `1/2 > 1/(4N)`; `d(ε(n),1) ≤ K + ℓK` | holds | none |
+| 2.3 rational conjugates | Heisenberg, `τ = exp(nY)` | `X ↦ X ∓ nZ`; heights `h` of `a/b` and `na/b` force `n ≤ h²` | bound on `ψ(τ)` needed, present | R02 |
+| 2.4 basepoint | `g = 0.7 + 0.9n` | `g₁ = 0.9n`, `g̃ = −0.1n`; with parts of `g`: `[1.6] = 2`, `−1.1n` | Check true | none |
+| 2.5 factorisations | LSS B.1, B.2; Leng A.1, A.2 | hypotheses and conclusions agree at the locators | holds | none |
+| 2.6 derivative sequences | Leng §4.1 | bracket terms `Σ_i n_i η₂([g(e_i),{g_lin(h)}])`, `Σ_{i<j} h_i n_j η₂([g(e_i),g(e_j)])` agree | holds | none |
+| 3.1 Leng's theorem | `t = 1` circle; class below `t`; `d = 0`; `N_i = 0` | `‖α‖ ≤ 1/(2δN)`, norm at most `1/(2δ)`; `ξ(1) = 2ξ(1)` contradicts `ξ ≠ 0`; average `0 < δ` | holds | none |
+| 3.2 quantitative Leibman | `d = 0`; `ℓ = 1`, small `N`; circle, `F = e` | discrepancy 0; first coordinate has size 1, norm at most `N^s/2`; `15/δ ≤ δ⁻⁵` | holds | none |
+| 4.1 central frequency | `T` one-dimensional; `ξ` not assumed continuous in Lean | `ξ` injective on `T`, so `H ∩ T = 1`; `e∘ξ = F(ux₀)/F(x₀)` continuous, additive `ℝ^k → ℤ` is 0 | holds | R02 |
+| 4.2 poorly distributed | `ℓ = 1`; `d = 0` | sub-box side at least `δN`, alternative absorbed; vacuous | holds | none |
+| 4.3 factorisation | `ℓ = 2`, `N⃗ = (2,N)`, `g = √2 n₁n₂`, `A = 5` | `G′ = ℝ`: `9/(64M) > (3/2)M⁻⁵`; `G′ = 0`: `‖q√2‖ ≤ M²/N` against `1/(3M)` | hypothesis needed; in 4.3, not in Summary | R03 |
+| 4.4 Ratner-type | `N = 1` | one point, `G′` trivial, `x = g(1)` | holds | none |
+| `*Needs:*` lines | the content repository's reader on this README | 12 cited supplier sections not recorded | edges lost | R01 |
 
-- Source locators checked against the text: 58 (Leng 24, LSS 16, GT 18), all at the stated numbers.
-- Library declarations opened at the pins: `Subgroup.lowerCentralSeries` (Mathlib/GroupTheory/Nilpotent/LowerCentralSeries.lean:61), `Height.mulHeight₁` (Mathlib/NumberTheory/Height/Basic.lean:110), `UnitAddTorus.mFourier` (Mathlib/Analysis/Fourier/AddCircleMulti.lean:53), `ZLattice.successiveMin` (TauCeti/Algebra/Module/ZLattice/SuccessiveMinima.lean:111), `exists_linearIndependent_gauge_eq_successiveMin` (same file, 407), `prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume` (TauCeti/NumberTheory/GeometryOfNumbers/MinkowskiSecond.lean:626), `binomialPolynomialBasis` (TauCeti/RingTheory/Polynomial/BinomialBasis.lean:153).
-- Cross-roadmap citations resolved at the open heads or on main: NilmanifoldsAndNilsequences (sections 0.2–0.5, 2.1–2.6, 3.2–3.4, 4.1–4.4, 5.3, 5.4 and 17 names), PolynomialOrbitsAndCubeGroups (0.4, 2.1–2.3, 3.2, 4.1, 5.1, 5.2 and 5 names), ProbabilisticAndMetricNumberTheory §2.5a (5 names, at the head of its open revision), NilpotentLieHeightsAndFiltrations (1.1–1.3, 2.3, 4.2–4.3), SuccessiveMinima Layer 2 (2.1.4); all found.
-- Dependency check: `depcheck: 45 roadmaps, 387 edges, 0 problem(s)`; no UPWARD or CYCLE line.
-- Elaboration of `Suggested.lean` at the pins (Mathlib `1b1ccf4b`, Tau Ceti `2fd255d9`): 11 warnings, all `declaration uses sorry`, one of them on the definition `weightedFiltration` (R07). Elaborated types of the 36 declarations compared with the README; the one flagged for a dropped binder (`SmoothNormLE`, `[TopologicalSpace G]`) does not need it.
-- One-tactic probe (`simp`, `rfl`, `exact?`) on `binomPhase_injective`: not closed. No padding found.
-- No change outside the roadmap folder.
-- Overlap check: read GowersInverseTheorem, PolynomialOrbitsAndCubeGroups, NilmanifoldsAndNilsequences, NilpotentLieHeightsAndFiltrations, GowersUniformityNorms, SuccessiveMinima and AlmostPeriodicityAndBohrSets; Ruzsa covering for measurable sets is shared with AlmostPeriodicityAndBohrSets 3.1, which owns it (R06); nothing else shared, and the four nilsequence neighbours each hand quantitative equidistribution and factorisation to this roadmap.
+| section | cites | found | states what is used? | note |
+|---|---|---|---|---|
+| 0.2 | ProbabilisticAndMetricNumberTheory §2.5a | yes, main | yes: `vinogradov_lemma`, `weyl_sum_coefficients_inverse` | |
+| 0.4 | ProbabilisticAndMetricNumberTheory §2.5a | yes, main | yes | |
+| 0.5 | PolynomialOrbitsAndCubeGroups 5.1 | yes, open head | yes: finite lag inequality on `ℤ^m` | lags of all signs, C01 |
+| 0.5 | ProbabilisticAndMetricNumberTheory §2.5a | yes, main | yes: `weyl_sum_lag_count` | |
+| 1.1 | SuccessiveMinima Layer 2 | yes, main | yes: lower inequality, its 2.1 | |
+| 1.1 | AlmostPeriodicityAndBohrSets 3.1 | yes, main | yes: covering lemma for measures | pairs `(B, A)`, `(−B, A)` checked |
+| 2.1 | PolynomialOrbitsAndCubeGroups 2.1–2.2 | yes, open head | yes | |
+| 2.1 | NilmanifoldsAndNilsequences 2.5, 3.3, 3.4 | yes, open head | yes | |
+| 2.2 | NilmanifoldsAndNilsequences 3.2, 4.1, 4.3 | yes | yes | 4.1, 4.3 not read, R01 |
+| 2.3 | NilmanifoldsAndNilsequences 2.2, 4.3 | yes | yes, with constants depending on `d` | 4.3 not read, R01; R02 |
+| 2.3 | NilpotentLieHeightsAndFiltrations 1.2, 2.3 | yes, main | yes: annihilators, generated subalgebras | 2.3 not read, R01 |
+| 2.4 | NilmanifoldsAndNilsequences 2.4, 2.5, 4.2, 5.3 | yes | yes | 2.5, 4.2 not read, R01 |
+| 2.5 | NilmanifoldsAndNilsequences 0.5, 4.1 | yes | yes | 4.1 not read, R01 |
+| 2.5 | NilpotentLieHeightsAndFiltrations 1.1 | yes, main | yes: Cramer | |
+| 2.5 | PolynomialOrbitsAndCubeGroups 3.2 | yes | yes: level characters | |
+| 2.6 | PolynomialOrbitsAndCubeGroups 0.4, 4.1 | yes | yes | 4.1 not read, R01 |
+| 2.6 | NilmanifoldsAndNilsequences 0.3, 2.4 | yes | yes | 2.4 not read, R01 |
+| 4.3 | NilmanifoldsAndNilsequences 2.2, 4.3 | yes | yes | 4.3 not read, R01 |
+| 4.4 | PolynomialOrbitsAndCubeGroups 2.3 | yes | yes: Haar measure of translates | |
+| 4.5 | NilmanifoldsAndNilsequences 0.2, 2.1, 2.5 | yes | yes | 2.1, 2.5 not read, R01 |
 
-Source independence: 58 passages compared with 3 sources, none shared beyond formulas and hypothesis lists; largest share Leng, about 25 of 71 locators; contents compared with Leng (§§2–4, Appendices A–B) and GT (§§3–10): independent (Layer 1 draws on Leng §3 and 3.1 on Leng §4, but Layers 0, 2 and 4 are assembled from all three; the order 3.2 → 4.2 → 4.3 is forced by the `*Needs:*` lines).
+- Source locators checked against the text: 82 (GT 33, Leng 28, LSS 20, GT-E 1).
+- Library declarations opened at the pins: `ZLattice.successiveMin`, `ZLattice.exists_linearIndependent_gauge_eq_successiveMin` (TauCeti/Algebra/Module/ZLattice/SuccessiveMinima.lean), `ZLattice.prod_successiveMin_mul_measureReal_le_two_pow_mul_covolume` (TauCeti/NumberTheory/GeometryOfNumbers/MinkowskiSecond.lean), `TauCeti.binomialPolynomialBasis`, and Mathlib's `Ring.choose`, `UnitAddTorus.mFourier`, `fourierCoeff`, `MeasureTheory.convolution`, `ConvexBody`, `Fintype.piFinset`, `Height.mulHeight₁`.
+- Cross-roadmap citations resolved: 37 section citations in six roadmaps (four on main, NilmanifoldsAndNilsequences and PolynomialOrbitsAndCubeGroups at their open heads); 27 supplier Lean names found; the prototype of `MalcevPresentation` agrees with the supplier's field for field.
+- Dependency check: `depcheck: 91 roadmaps, 373 edges, 0 problem(s)`; no UPWARD or CYCLE line.
+- Section check: unavailable in the pull request's checkout. The content repository's script, run on a copy of current main with this folder and the two open suppliers added, prints 0 CYCLE, 0 UNRESOLVED, 0 HELD, 0 NO-NEEDS, 0 UNSECTIONED.
+- Elaboration of `Suggested.lean` at the pins: exit 0, ten `sorry` warnings, all on theorems. One-tactic probe on a scratch copy (`simp`, `rfl`, `trivial`): all ten remain open.
+- The elaborated types of the 39 declarations were compared with the README; no needed binder is lost (`SmoothNormLE` does not use the topology).
+- Filed text: none found.
 
-Research link: Layers 3–4 state Leng's efficient equidistribution theorem (2023), the Green–Tao quantitative Leibman and factorisation theorems (2012) and the Leng–Sah–Sawhney central-frequency factorisation (2024), the equidistribution input to their quasipolynomial inverse theorem for the Gowers norms; rests on the README summary and the three sources read.
+Downstream use: Leng's theorem 3.1 (Summary; GowersInverseTheorem's needs), 9 clauses: presentation and complexity → NilmanifoldsAndNilsequences 2.4; step and `G_(t)` → Mathlib `Subgroup.lowerCentralSeries`; polynomial `g` → NilmanifoldsAndNilsequences 0.2; Lipschitz `F` → NilmanifoldsAndNilsequences 3.3; frequency and its size → Convention 6; box average → Convention 2; characters and real lifts → NilmanifoldsAndNilsequences 4.4, `horizLift`; smoothness norm → 0.1; commutator → `leftNormedComm`.
+Downstream use: factorisation along a central frequency 4.1 (GowersInverseTheorem's needs), 8 clauses: central rational `T` → Convention 7; frequency → Convention 6; cube average → Convention 2; polynomial factors → NilmanifoldsAndNilsequences 0.2–0.3; smooth `ε` → 2.2; rational `γ` → 2.2; `ξ(H ∩ T) = 0` → 4.1; `H` with a presentation of efficient complexity → no provider (R02).
+Downstream use: factorisation theorem 4.3 (Summary), 7 clauses: complexity `M₀` → NilmanifoldsAndNilsequences 2.4; side lengths → 4.3; `G′` with presentation → Convention 7 and NilmanifoldsAndNilsequences 2.2; smooth and rational factors → 2.2; periodicity → 2.2; total equidistribution → 2.1; invariant probability of `G′/Γ′` → PolynomialOrbitsAndCubeGroups 2.1.
+
+Overlap check: read NilmanifoldsAndNilsequences, PolynomialOrbitsAndCubeGroups, GowersInverseTheorem, NilpotentLieHeightsAndFiltrations, GowersUniformityNorms, ProbabilisticAndMetricNumberTheory; nothing shared. The vertical decomposition is NilmanifoldsAndNilsequences 5.3 with constants depending on `d`, and 2.4 here is the efficient form for rational central subgroups, as both texts say.
+
+Source independence: 82 locators and 6 further passages (the routes of 0.3, 2.4, 3.1, 4.1, 4.3 and the docstring of `exists_factorization`) compared with 4 sources, none shared beyond formulas; largest share Leng, about 27 of 76 locators; contents compared with Leng: Layer 1 alone corresponds to its §3, an order the needs of 1.2 force: independent.
+
+Research link: 3.1 and 4.1 are the equidistribution inputs of the quasi-polynomial inverse theorem for the Gowers norms (Leng–Sah–Sawhney 2024, Theorems 5.2 and 5.4, read); 3.2 and 4.3 are Green–Tao 2012, which its introduction applies to the Möbius and nilsequences conjecture.
+
+Scope: mainstream mathematics — Green–Tao, Ann. of Math. (2) 175 (2012) 465–540 (venue read in the erratum's abstract) carries 3.2, 4.3 and the notions; Leng (arXiv:2312.10772v5) and Leng–Sah–Sawhney (arXiv:2402.17994v3) carry 3.1 and 4.1 as preprints, counted with Green–Tao; no cited author matches the pull request's author.
+
+## Filed text
+
+Filed text: none found.
 
 ## Not verifiable
 
-- Tao–Vu, *Additive combinatorics* (Lemmas 3.14 and 3.33 as cited by Leng): no legal open copy; checked only through Leng's restatements (Leng lines 640–660).
-- The erratum arXiv:1311.6170 to Green–Tao: not opened; known only from the note in GT at lines 2321–2324.
-- The repository named under Provenance (openai/math at `adc7f124`): not opened.
+- Tao–Vu, *Additive combinatorics*: not read; 1.1 cites it through Leng, whose statements were checked.
+- The openai/math repository at `adc7f124` and the Lean development named under Provenance: not opened.
+- The publication venues of Leng and of Leng–Sah–Sawhney: only the arXiv versions were read.
 
-Automatic checks set aside as false positives: four names reported as declared nowhere (the fundamental-domain theorem, the two metric comparison theorems and the coordinate criterion for polynomial maps) are names of NilmanifoldsAndNilsequences' `Suggested.lean`, listed as such in the supplier contracts, and exist at that roadmap's head; the dropped-binder lead on `SmoothNormLE` concerns an instance the definition does not use.
+Automatic checks set aside as false positives: the section check, whose three lines say that ProbabilisticAndMetricNumberTheory has no §2.5a: that section is on main (its heading "2.5a Single-scale Weyl sums of polynomial phases"), the check was resolved against the pull request's merge base, which predates it, and on current main it prints no line; the check that backticked names of this roadmap are declared in its Lean file, whose four hits are declarations of NilmanifoldsAndNilsequences listed under that supplier's contract and declared in its `Suggested.lean`.
 
 ## Source issues
 
-- **Error** in GT at Lemma 4.5, printed page 22: the source says a polynomial that is `ε`-recurrent on `δN` points of `[N]` has a bounded multiple of smoothness norm `≪ ε δ^{−O(1)}`, for every `N ≥ 1`; it should be assumed that `N ≥ C δ^{−C}` (at `N = 1` any linear phase is a counterexample as `ε → 0`); affects a stated result.
-- **Error** in Leng at Lemma A.11, printed page 45: the source says the multiparameter recurrence lemma holds with no lower bound on the `N_i`; it should be assumed that `min_i N_i ≥ C δ^{−C}`; affects a stated result.
-- **Error** in Leng at Lemma A.5, printed page 42: the source says the coefficient sum is at most `(δ/CL)^{−3d²}`; it should be `L (C/δ)^{3d²}`, as its proof gives (the printed bound fails for small `L`); affects a stated result.
-- **Misprint** in Leng at Lemma A.5, printed page 42: the source says frequencies are truncated at `(Cδ)^{−2d−1}` with `C ≥ 1`; it should be `(C/δ)^{3d}`, as in the proof; affects a stated result.
-- **Misprint** in Leng at Lemma 3.2, printed page 13: the source says `r` for both the number of parameters and the number of vectors `w_i`; it should be two letters (Corollary 3.1 uses `d′`); affects nothing.
-- **Misprint** in Leng at Definition 2.2, printed page 8: the source says the smoothness norm "`≤ sup …`"; it should be "`:= sup …`"; affects nothing.
-- **Error** in GT at Theorem 8.6, printed page 47: the source says the multiparameter theorem holds for all `N_i ≥ 1`; it should exclude small `N_i` or assume equal sides; affects a stated result; corrected in print at the note on page 47 and the erratum arXiv:1311.6170.
-- **Misprint** in GT at Definition 8.5, printed pages 46–47: the source says a sum over `P` is compared with the integral; it should be the average over `P`; affects nothing.
-- **Misprint** in LSS at Definition 3.13, printed page 15: the source says the height is the supremum of `|ξ(x) − ξ(y)|/d(xΓ, yΓ)` on `T/(Γ ∩ T)`, where real-valued `ξ` is not defined; it should use `e(ξ(·))` or the distance to `ℤ`, as in Leng Definition 2.12; affects nothing.
+- **Error** in Leng at Lemma A.5, printed p. 42: the source says the coefficient sum is at most `(δ/(CL))^{−3d²}` with frequencies up to `(Cδ)^{−2d−1}`; it should be `L (C/δ)^{3d²}` with frequencies up to `(C/δ)^{3d}`, as its proof gives; affects a stated result.
+- **Error** in Leng at Lemma A.11, printed p. 45: the source says the conclusion holds for all side lengths; it should assume every side at least `C δ^{−C}` (it fails for `N = 2`, `δ = 1/2`, `ε = 0`, a linear irrational phase); affects a stated result.
+- **Error** in Leng at Lemma 4.2, printed p. 23: the source says the conclusion holds for all side lengths; it should assume every side at least `C ρ^{−C}` (it fails for sides `(1, N)` and `Q = √2 n₁n₂`); affects a stated result.
+- **Error** in GT at Lemma 4.5: the source says the conclusion holds for every `N`; it should assume `N` at least `C δ^{−C}` (it fails for `N = 2` and a linear irrational phase as `ε → 0`); affects a stated result.
+- **Error** in GT at Theorems 8.6 and 10.2 and Proposition 9.2: the source says they hold for all side lengths; it should exclude a short side when there are several parameters; affects a stated result; corrected in print at the 2015 note to Theorem 8.6 and in GT-E, §1.
 
 ## For the human reviewers
 
-- Licence: the README's Provenance section says the roadmap was extracted from a Lean development partly derived from openai/math (Apache-2.0, commit `adc7f124`); that repository was not opened, so whether any declaration of `TauCetiRoadmap/NilsequenceEquidistribution/Suggested.lean` is adapted from it was not checked.
-- Supply: ProbabilisticAndMetricNumberTheory §2.5a, cited at README lines 180, 214, 227 and 687, exists only in the open revision #3267 of a roadmap on main; the description names that pull request as a dependency.
+- Provenance (README, last section before the references) says the roadmap was extracted from a Lean development partly derived from openai/math (Apache-2.0, `adc7f124`); neither was opened, so `Suggested.lean` was not compared with them.
+- The efficient bounds of 3.2, 0.4 and 4.2 are derived in the roadmap from Leng's theorem; I found no source that states them with these bounds, and the description says so.
+- Leng and Leng–Sah–Sawhney were read as arXiv preprints; their publication venues were not verified.
