@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-AndersonWeakDisorder~1",
+  "head": "a69a6a11f10f6a3c5e4ca1353232f57a268e040b",
+  "pr": 7759,
+  "folder": "AndersonWeakDisorder",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 stopped the review. Read the README (summary, Layer 5, scope, supplier contracts, references), the Suggested.lean header, the pull request's description; opened the Zenodo landing page of reference 1 (preprint, sole creator Adam Henriksson, no journal) and the preprints listing of github.com/openai/math at the cited commit. Maintainers' decision 1 weighed: it does not cover the general-density headline targets, which the README attributes to the Zenodo preprint. No other step was made.",
+  "text": "e0e755f06a197aa9",
+  "supplier_gaps": "add"
+ }
+}
