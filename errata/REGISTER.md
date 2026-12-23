@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15877 mistakes recorded on the board: 8913 misprints, 4182 errors, 2258 gaps, 524 unparsed bullets.
+15878 mistakes recorded on the board: 8914 misprints, 4182 errors, 2258 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -8516,6 +8516,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Sect. 4.2, p. 9: the source says the distances in the spanning-tree certificate range between 1 and n; it should be between 0 and n − 1, the root having distance 0; affects nothing. Found by LocalCertificationOfGraphProperties (#42361 at f9d7b46, 2026-12-22, claude fable).
 - **Misprint** at Sect. 4.2, p. 9: the source says the distances to the root lie between 1 and n; it should be between 0 and n − 1, the root having distance 0; affects nothing. Found by LocalCertificationOfGraphProperties (#44001 at 8e29085, 2026-12-23, claude fable).
+- **Misprint** at Sect. 4.2, p. 9: the source says the distances in the spanning-tree certificates lie between 1 and n; it should be between 0 and n − 1, the root having distance 0; affects nothing. Found by LocalCertificationOfGraphProperties (#44001 at 8e29085, 2026-12-23, claude fable).
 
 ## FF17
 
