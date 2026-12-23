@@ -1,0 +1,39 @@
+{
+  "additions": [
+    {
+      "slug": "gm-banded-twisted-modules",
+      "supplier": "HeightsRationalPointsAndObstructions",
+      "layer": "Layer 2: Adelic spaces and Brauer evaluation",
+      "id": "2.30",
+      "title": "Twisted modules on 𝔾_m-banded gerbes"
+    },
+    {
+      "slug": "common-rank-twisted-sheaves",
+      "supplier": "PurityForFlatCohomology",
+      "layer": "Layer 7: Global purity and the conjectures of Gabber",
+      "id": "7.16",
+      "title": "Twisted sheaves of a common rank on gerbes with torsion classes"
+    },
+    {
+      "slug": "flat-layers-multiple-divisor",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 2: sites and scheme cohomology",
+      "id": "2.26",
+      "title": "Layers of modules flat along a multiple divisor"
+    },
+    {
+      "slug": "riemann-roch-along-divisor",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 3: curves, divisors and Picard objects",
+      "id": "3.9",
+      "title": "Riemann–Roch along a divisor and interpolation of germs on curves"
+    },
+    {
+      "slug": "neutralised-gerbes-relative-class",
+      "supplier": "EtaleCohomologyFoundations",
+      "layer": "Layer EC.3: Derived sheaves and supports",
+      "id": "F.2",
+      "title": "Gerbes neutralised along a closed subscheme"
+    }
+  ]
+}
