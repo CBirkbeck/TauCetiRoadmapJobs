@@ -92,6 +92,29 @@ uses the complex tangent space of §3.6.
 10. **Extended values.** Kobayashi pseudodistances take values in `[0, ∞]`; the value `∞` occurs
     exactly between points that no chain of holomorphic discs joins. Kohn types take values in
     `ℕ ∪ {∞}`.
+11. **Coherence.** For a sheaf of rings `𝒜` on a topological space, not necessarily commutative, an
+    `𝒜`-module is locally finitely generated when it is locally a quotient of a free module of
+    finite rank, and locally finitely presented when it is locally the cokernel of a map between two
+    such (Mathlib's `SheafOfModules.IsFiniteType` and `SheafOfModules.IsFinitePresentation`). It is
+    **coherent** when it is locally finitely generated and every locally defined morphism to it from
+    a locally finitely presented module has a locally finitely generated kernel, equivalently when
+    every locally finitely generated submodule is locally finitely presented; `𝒜` is a coherent ring
+    when it is coherent over itself, and **Noetherian** when it is coherent, its stalks are left
+    Noetherian and, on every open set, every increasing filtered family of coherent left ideals is
+    locally stationary (KS12 §1.1, pp. 12–13); for a module over a ring, with no topology, these are
+    Tau Ceti's `Module.IsCoherent` and `TauCeti.IsCoherentRing`. A locally finitely generated
+    submodule of a coherent module is coherent, and over a coherent ring the coherent modules are
+    exactly the locally finitely presented ones. The sheaves `D_X` (KS12 §6.1, p. 133), `Ê_X(0)` and
+    `Ê_X` (KS12 Remark 1.6.9 and the paragraph after it, pp. 47–48, which bring them under Theorem
+    1.2.5 and Lemma 1.4.10) and `E_X` (KV14 §2, after Sato–Kawai–Kashiwara) are Noetherian sheaves
+    of rings, and so is `E_X(0)` (§1.4). So a locally finitely generated `Ê_X(0)`-submodule `M₀` of
+    a coherent `Ê_X`-module is coherent: near a point of `P*X`, `Ê_X = ⋃_b s^{−b} Ê_X(0)` for an
+    operator `s` of order `−1` with nowhere vanishing principal symbol, and the relations over
+    `Ê_X(0)` of finitely many generators of `M₀` form the increasing union over `b` of the coherent
+    modules of the `v` with `s^b v` in the `Ê_X(0)`-span of finitely many relations of order at most
+    `0` that generate the relations over `Ê_X`; that union is locally stationary. The same holds for
+    `E_X(0)` and `E_X`. For modules over the structure sheaf of a complex space these notions are
+    ComplexComparisonPartII §C0.1.
 
 ## Layer 1: Microdifferential operators and microlocal modules
 
@@ -124,8 +147,10 @@ whether or not `L` has a global square root (GS26 §3.3, Remark 3.7). Write `D_X
   `dx₁ ∧ ⋯ ∧ dx_n` by `(∂_{xᵢ})* = −∂_{xᵢ}`. On `D_X^{√v}` it is an anti-involution, and a vector
   field `v`, acting by Lie derivative, satisfies `v* = −v` (GS26 §3.3).
 - For a smooth complex algebraic variety `Y`, the sheaf `D_{Y^an}` is
-  `𝒪_{Y^an} ⊗_{𝒪_Y} D_Y` for the algebraic `D_Y` of SpringerResolutionAndCharacteristicCycles §8.1,
-  compatibly with the order filtrations, under the analytification of ComplexComparisonPartII §C-1.3.
+  `𝒪_{Y^an} ⊗_{𝒪_Y} D_Y` for the algebraic `D_Y` of ComplexComparisonPartII §C5.1, the operators
+  that SpringerResolutionAndCharacteristicCycles §8.1 uses, compatibly with the order filtrations,
+  under the analytification of ComplexComparisonPartII §C-1.3; on sections this is the analytic
+  comparison of operators of ComplexComparisonPartII §C5.1.
 
 **Checks.**
 - On `X = ℂ` with `K_X` trivialized by `dx`, `(x ∂_x)* = (∂_x)* x* = −∂_x x = −x ∂_x − 1`, and
@@ -140,8 +165,8 @@ whether or not `L` has a global square root (GS26 §3.3, Remark 3.7). Write `D_X
 
 *Needs:* ComplexManifolds §§7.3 and 7.5 (line bundles, the canonical bundle); ComplexKahlerGeometry
 §4.1 (sheaves of holomorphic sections); Tau Ceti `TauCeti.holomorphicStructureSheaf`;
-SpringerResolutionAndCharacteristicCycles §8.1 and
-ComplexComparisonPartII §C-1.3 (for the comparison with algebraic operators only).
+ComplexComparisonPartII §§C-1.3 and C5.1 and SpringerResolutionAndCharacteristicCycles §8.1 (for the
+comparison with algebraic operators only).
 
 ### 1.2 The projectivized cotangent bundle
 
@@ -235,8 +260,10 @@ the same sheaf after enlarging the constant). Prove that `E_X` is a filtered sub
 `Ê_X`, closed under the Leibniz product and under inverses of operators with nowhere vanishing
 principal symbol, containing `π⁻¹D_X`; that `E_X(m) = E_X ∩ Ê_X(m)` has the same graded pieces as
 `Ê_X(m)`; and that `Ê_X(m)` is the completion `lim_k E_X(m)/E_X(m − k)` (PS04 §5; GS26 Remark 3.1).
-Define the **microlocalization** of a coherent `D_X`-module `M` as `E_X ⊗_{π⁻¹D_X} π⁻¹M`, and its
-formal version with `Ê_X`.
+Prove also that the subring `E_X(0) = E_X ∩ Ê_X(0)` is a Noetherian sheaf of rings in the sense of
+Conventions 11, as `Ê_X(0)` (KS12 Remark 1.6.9) and `E_X` (KV14 §2) are. Define the
+**microlocalization** of a coherent `D_X`-module `M` as `E_X ⊗_{π⁻¹D_X} π⁻¹M`, and its formal
+version with `Ê_X`.
 
 **Checks.**
 - Differential operators, which have finitely many terms, and `∂_x⁻¹` on `ℂ` lie in `E_X`.
@@ -248,7 +275,8 @@ formal version with `Ê_X`.
   `E_ℂ`: on a compact set where `|ξ| ≥ r > 0`, `sup |p_{−j}| ≤ r^{−j}/j! ≤ C^{j+1} j!` for
   `C = max(1, 1/r)`; so the growth condition is not "finitely many terms".
 
-*Needs:* §1.3.
+*Needs:* §1.3; Mathlib `SheafOfModules.IsFiniteType` and `SheafOfModules.IsFinitePresentation`
+(coherent modules, Conventions 11).
 
 ### 1.5 Algebroids
 
@@ -341,17 +369,26 @@ holonomic and regular holonomic modules over `Ê_Y` and `E_Y` on a complex conta
 
 - The zero module is regular holonomic, its support being the empty Legendrian subvariety.
 - On a complex manifold `X`, a coherent `D_X`-module `M` is called **holonomic**, respectively
-  **regular holonomic**, when its formal microlocalization `Ê_X ⊗_{π⁻¹D_X} π⁻¹M` (§1.4) is holonomic,
-  respectively regular holonomic, on `P*X`; this is how GS26 Remark 3.4 characterizes the
+  **regular holonomic**, when its formal microlocalization `Ê_X ⊗_{π⁻¹D_X} π⁻¹M` (§1.4) is
+  holonomic, respectively regular holonomic, on `P*X`; this is how GS26 Remark 3.4 characterizes the
   Kashiwara–Kawai notions. For a coherent module `M` over the algebraic differential operators `D_Y`
   of a smooth complex variety `Y` (SpringerResolutionAndCharacteristicCycles §8.1), its
-  analytification `𝒪_{Y^an} ⊗_{𝒪_Y} M`, a coherent `D_{Y^an}`-module by §1.1, is holonomic exactly
-  when `M` is holonomic in the sense of SpringerResolutionAndCharacteristicCycles §9.4: by GS26
-  Remark 3.4 the condition on the microlocalization is the classical one, that the characteristic
-  variety have dimension at most `dim Y`, and the characteristic variety of the analytification is the
-  analytification of that of SpringerResolutionAndCharacteristicCycles §8.5. Regularity does not
-  compare in the same way: the notion here is local on `Y^an` and does not see the points at infinity
-  of the variety, which the regularity of SpringerResolutionAndCharacteristicCycles §9.7 does (Checks).
+  analytification `M^an = 𝒪_{Y^an} ⊗_{𝒪_Y} M`, a coherent `D_{Y^an}`-module by §1.1, is holonomic
+  exactly when `M` is holonomic in the sense of SpringerResolutionAndCharacteristicCycles §9.4, that
+  is `dim Ch(M) ≤ dim Y` for the characteristic variety `Ch(M)` of
+  SpringerResolutionAndCharacteristicCycles §8.5. Route: the support of
+  `Ê_{T*Y^an} ⊗_{π⁻¹D} π⁻¹M^an`, with `Ê_{T*Y^an}` the formal microdifferential operators on the
+  whole cotangent bundle (those of §1.3 off the zero section), is the characteristic variety of
+  `M^an`, a closed conic analytic subset of `T*Y^an` that is involutive (KS12 §6.1, p. 135), and it
+  is the analytification of `Ch(M)`, a good filtration of `M` analytifying to one of `M^an`; so the
+  support of the formal microlocalization on `P*Y^an` is the image of the analytification of `Ch(M)`
+  off the zero section. By involutivity every component of `Ch(M)` off the zero section has
+  dimension at least `dim Y`; so `dim Ch(M) ≤ dim Y` (the part on the zero section, the support of
+  `M`, always has dimension at most `dim Y`) exactly when `Ch(M)` off the zero section is empty or
+  of pure dimension `dim Y`, hence conic Lagrangian, which by the first bullet of §1.2 is exactly
+  when its image is a Legendrian subvariety of `P*Y^an`. Regularity does not compare in the same
+  way: the notion here is local on `Y^an` and does not see the points at infinity of the variety,
+  which the regularity of SpringerResolutionAndCharacteristicCycles §9.7 does (Checks).
 
 **Checks.**
 - On `X = ℂ`, `M = E/E·x`, the microlocalization of the `D`-module of the delta function at `0`, is
@@ -374,9 +411,10 @@ holonomic and regular holonomic modules over `Ê_Y` and `E_Y` on a complex conta
   `∂_x − 1` has principal symbol `ξ`. A comparison claiming that the two regularities agree would
   fail here.
 
-*Needs:* §§1.1–1.4 and 1.6; ComplexComparisonPartII §C0.1 (coherent modules over sheaves of rings);
-SpringerResolutionAndCharacteristicCycles §§8.1, 8.5, 9.4 and 9.7 (for the comparison with algebraic
-`D`-modules and its Check only).
+*Needs:* §§1.1–1.4 and 1.6; Mathlib `SheafOfModules.IsFiniteType` and
+`SheafOfModules.IsFinitePresentation` (coherent modules, Conventions 11); ComplexComparisonPartII §C0.1
+(coherent analytic modules, the case of the structure sheaf); SpringerResolutionAndCharacteristicCycles
+§§8.1, 8.5, 9.4 and 9.7 (for the comparison with algebraic `D`-modules and its Check only).
 
 ### 1.8 De Rham microlocalization along a Legendrian
 
@@ -520,11 +558,12 @@ of `P*X` with contact form `dy − p dx`. On `ℂⁿ`: the Legendrian `P*_0 ℂ�
 ### Dependencies
 
 §1.1 uses ComplexManifolds §§7.3 and 7.5, ComplexKahlerGeometry §4.1 and Tau Ceti's structure sheaf,
-and for its comparison
-SpringerResolutionAndCharacteristicCycles §8.1 and ComplexComparisonPartII §C-1.3. §1.2 uses
+and for its comparison ComplexComparisonPartII §§C-1.3 and C5.1 and
+SpringerResolutionAndCharacteristicCycles §8.1. §1.2 uses
 ComplexManifolds §7.5, ComplexKahlerGeometry §1.2 and WrappedFukayaCategoriesDictionary §10.3, and
 for a Check SchemeAndStackFoundations §5.4. §1.5 uses Mathlib's stacks. §1.6 uses
-WrappedFukayaCategoriesDictionary §10.3. §1.7 uses ComplexComparisonPartII §C0.1 and, for a
+WrappedFukayaCategoriesDictionary §10.3. §§1.4 and 1.7 use Mathlib's finitely generated and finitely
+presented sheaves of modules. §1.7 uses ComplexComparisonPartII §C0.1 and, for a
 comparison and its Check, SpringerResolutionAndCharacteristicCycles §§8.1, 8.5, 9.4 and 9.7. The other
 sections use earlier sections of this layer only.
 
@@ -703,7 +742,10 @@ sequence of holomorphic automorphisms of `ℂᵏ` with the common fixed point `p
   `f`; for `f(z) = z/2` on `ℂᵏ` it is all of `ℂᵏ`.
 - For `fₙ = id` on `ℂᵏ` it is `{p}`; on a space that is not `T₁` it can be larger (on a two-point
   indiscrete space it is everything), which is why the Check is stated on `ℂᵏ`.
-- The basin of `(fₙ)` is `f₁⁻¹` of the basin of the shifted sequence `(fₙ₊₁)`.
+- The shift of the first bullet goes through `f₁⁻¹`, not `f₁`: on `ℂ` with `p = 0`, `f₁(z) = z − 1`
+  and `fₙ = id` for `n ≥ 2`, the shifted sequence has basin `{0}` and `(fₙ)` has basin
+  `{1} = f₁⁻¹({0})`, while `f₁({0}) = {−1}`. For `fₙ(z) = z/(n + 1)`, `Fₙ(z) = z/(n + 1)!` and the
+  shifted sequence has `Gₙ(z) = 2z/(n + 2)!`, so `F_{n+1} = Gₙ ∘ f₁` and both basins are `ℂ`.
 
 *Needs:* Mathlib `Filter.Tendsto`.
 
@@ -771,8 +813,9 @@ for the complex models.
   particular `d_Δ(0, 1/2) = (log 3)/2`.
 - `d_ℂ ≡ 0`: the disc `ζ ↦ p + Rζ(q − p)` passes through `p` at `0` and `q` at `1/R`, and
   `ρ(0, 1/R) → 0`; so `ℂ` is not hyperbolic.
-- Holomorphic maps `F : X → Y` satisfy `d_Y(F(x), F(y)) ≤ d_X(x, y)`: compose each disc of a chain with
-  `F`; biholomorphisms are isometries.
+- For `F(z) = z²` on `Δ`, `d_Δ(F(0), F(1/2)) = ρ(0, 1/4) = artanh(1/4) = (log(5/3))/2 ≈ 0.255`, below
+  `d_Δ(0, 1/2) = (log 3)/2 ≈ 0.549`, as the third bullet requires; for the rotation `z ↦ iz`, a
+  biholomorphism, `ρ(0, i/2) = ρ(0, 1/2)`, with equality.
 - On the bidisc, `d((z₁, z₂), (w₁, w₂)) = max(ρ(z₁, w₁), ρ(z₂, w₂))`: `≥` by the two projections; `≤`
   by a single disc `ζ ↦ (ζ, φ(ζ))` when `ρ(z₂, w₂) ≤ ρ(z₁, w₁)`, with `φ : Δ → Δ` holomorphic,
   `φ(z₁) = z₂` and `φ(w₁) = w₂`, which exists by two-point Schwarz–Pick (move `z₁` and `z₂` to `0` by
@@ -820,7 +863,9 @@ biholomorphisms of the ball); Mathlib `Complex.UnitDisc`.
 
 A bounded symmetric domain of positive dimension is **irreducible** if it is not biholomorphic to a
 product of two bounded symmetric domains of positive dimension, and **reducible** otherwise (MilSVI
-§1, Theorem 1.25 and the discussion before it).
+§1, the paragraph before Example 1.2, p. 10, which defines irreducibility for hermitian symmetric
+spaces as not being a product of two of lower dimension; the irreducible hermitian symmetric domains
+are classified in MilSVI Theorem 1.25, p. 20).
 
 **Checks.**
 - The unit disc is irreducible, having dimension one.
@@ -877,8 +922,11 @@ bounded domain `D ⊆ ℂⁿ`, the functions continuous on `D̄` and holomorphic
   in each variable, and each `a ∈ Tⁿ` is a peak point of `∏ⱼ (1 + āⱼ zⱼ)/2`, whose factors have modulus
   `1` on `D̄` only at `zⱼ = aⱼ`.
 - For the unit ball it is the whole sphere: each `p ∈ S^{2n−1}` is a peak point of `(1 + ⟨z, p⟩)/2`.
-- A biholomorphism of `D` extending to a homeomorphism of `D̄` maps the Shilov boundary onto the Shilov
-  boundary.
+- The disc automorphism `φ(z) = (z − a)/(1 − āz)`, `|a| < 1`, extends to a homeomorphism of the
+  closed disc with `|φ(e^{iθ})| = 1`, since `|1 − ā e^{iθ}| = |e^{iθ} − a|`, so it maps the Shilov
+  boundary `T` onto itself, as the third bullet says; the scaling `(z₁, z₂) ↦ (z₁, z₂/2)` maps `T²`
+  onto `T × {|z₂| = 1/2}`, the Shilov boundary of `Δ × {|z₂| < 1/2}`, whose points are peak points of
+  `(1 + ā₁z₁)/2 · (1 + 4ā₂z₂)/2`.
 - The hypothesis `n ≥ 1` is needed for `∂A(D) ⊆ ∂D`: in `ℂ⁰` the domain `D = {0}` is bounded with
   `∂D = ∅`, while `A(D) = ℂ` has Shilov boundary `{0}`.
 - For `D_{p,q}`, Kim25 §2.1 identifies the Shilov boundary with the closed boundary orbit `S_{p,q,0}`; for
@@ -1041,8 +1089,17 @@ DonaldsonThomasTheoryDictionary §0.3, which states the independence of its homo
 choices. This section adds the targets the papers use (FT24, through the Behrend function, (67);
 KLMM26 §1.1):
 - **Independence of the diffeomorphism type.** For `ε` small enough there is `δ₀(ε) > 0` such that for
-  `0 < |δ| < δ₀` the diffeomorphism type of `MF_x(f)` does not depend on `ε`, `δ` or the chart (Milnor;
-  Sea19 §4, after Theorem 4.2; PP16 §4.1).
+  `0 < |δ| < δ₀` the diffeomorphism type of `MF_x(f)` does not depend on `ε`, `δ` or the chart (Milnor).
+  For an isolated critical point all three independences are PP16 §4.1. For a general germ, Sea19 §4
+  gives, for each fixed Milnor radius `ε`, the `δ₀(ε)` and the independence of `δ` (the proof of
+  Theorem 4.2, by a Thom stratification adapted to `f`) and the identification of the fibre with that
+  of Milnor's form on `S_ε` (the paragraph after Theorem 4.2); the independence of `ε` follows from the
+  same stratified transversality on the compact shell between two Milnor spheres, where every sphere
+  `S_r` is transverse to the strata of `f⁻¹(f(x))` and hence, for `|δ|` small, to `f⁻¹(f(x) + δ)`, so
+  that the larger fibre is the smaller one with a collar. The independence of the chart, for a general
+  germ, is the same argument with the round balls of one chart compared with the images of those of
+  the other: by the curve selection lemma the strata are transverse to the small level sets of the
+  squared distance of either chart, and each family of balls is cofinal in the other.
 - **Finite CW type.** `MF_x(f)` has the homotopy type of a finite CW complex (Milnor; Sea19 §6, after
   Example 6.1), so its Euler characteristic `χ(MF_x(f))` is defined, as Tau Ceti's `TauCeti.eulerChar`
   (AlgebraicTopology §7.1).
@@ -1124,10 +1181,18 @@ targets:
 - **Finiteness.** `(R¹π_*𝒪_Ṽ)_x` is finite-dimensional: `R¹π_*𝒪_Ṽ` is coherent, by Grauert's direct image
   theorem, and supported at `x`, since `π` is biholomorphic elsewhere.
 - **Independence.** `p_g` does not depend on the representative nor on the resolution, and equals
-  `dim H¹(Ṽ, 𝒪_Ṽ)` for a conic representative (PP16 §3.4, after Definition 3.31, citing Wagreich): two
-  resolutions are dominated by a third, and a proper modification between complex surfaces is a
-  composite of blow-ups of points (PP16 Proposition 3.12), each of which has vanishing first higher
-  direct image of `𝒪`.
+  `dim H¹(Ṽ, 𝒪_Ṽ)` for a conic representative (PP16 §3.4, after Definition 3.31, citing Wagreich).
+  Route: two resolutions `π₁ : Ṽ₁ → V` and `π₂ : Ṽ₂ → V` of a representative with only `x` singular
+  are dominated by a third. The union of the irreducible components (ComplexComparisonPartII §C0.6)
+  of the reduced fibre product `Ṽ₁ ×_V Ṽ₂` that are not contained in the fibre over `x` is the closure
+  of the graph of `π₂⁻¹ ∘ π₁` over `V ∖ {x}`, proper over `V`; its normalization
+  (ComplexComparisonPartII §C0.6) is a normal surface, whose singular points are isolated (PP16
+  Theorem 2.20) and lie in the compact fibre over `x`, hence are finitely many; resolving their germs
+  (the resolution of complex analytic germs that this roadmap adds to ComplexComparisonPartII Layer
+  C0) gives a complex manifold `Ṽ₃` with proper maps to `Ṽ₁` and `Ṽ₂` that are biholomorphic over
+  `V ∖ {x}`. A proper modification between complex surfaces is a composite of blow-ups of points
+  (PP16 Proposition 3.12), and the blow-up `b` of a point of a two-dimensional complex manifold has
+  `b_*𝒪 = 𝒪` and `R¹b_*𝒪 = 0`, so composing with it does not change `R¹π_*𝒪`.
 
 **Checks.**
 - A smooth point has `p_g = 0` (take `π = id`).
@@ -1143,11 +1208,12 @@ targets:
 
 *Needs:* ComplexKahlerGeometry §3.4 (analytic germs, singular loci); Mathlib `IsIntegrallyClosed`
 (normality of the local ring); ComplexComparisonPartII §§C-1.1 and C0.1 (complex spaces and coherent
-modules); ComplexComparisonPartII Layer C0 (its sections on the coherence of higher direct images under
-proper holomorphic maps and on the resolution of complex analytic germs, which this roadmap adds);
-ResolutionOfSingularitiesCharacteristicZero §7.5 (strong resolution of quasi-excellent schemes, the
-algebraic input of that resolution); JetSchemesAndArcSpaces §7.4 and ComplexComparisonPartII §§C0.5
-and C1.9 (for the last Check only).
+modules); ComplexComparisonPartII §C0.6 (irreducible components and normalization of reduced complex
+spaces, for the independence); ComplexComparisonPartII Layer C0 (its sections on the coherence of
+higher direct images under proper holomorphic maps and on the resolution of complex analytic germs,
+which this roadmap adds); ResolutionOfSingularitiesCharacteristicZero §7.5 (strong resolution of
+quasi-excellent schemes, the algebraic input of that resolution); JetSchemesAndArcSpaces §7.4 and
+ComplexComparisonPartII §§C0.5 and C1.9 (for the last Check only).
 
 ### Examples
 
@@ -1159,10 +1225,10 @@ and C1.9 (for the last Check only).
 §4.1 uses ComplexKahlerGeometry §3.4 and, for a Check, DonaldsonThomasTheoryDictionary §0.3. §4.2
 uses §3.6, ComplexKahlerGeometry §3.4, ComplexComparisonPartII §C-1.1 and ContactGeometry §1.2. §4.3
 uses DonaldsonThomasTheoryDictionary §0.3 and AlgebraicTopology §7.1. §4.4 uses §§4.1–4.3. §4.5 uses
-§4.2. §4.6 uses ComplexKahlerGeometry §3.4, Mathlib's integrally closed domains, ComplexComparisonPartII
-§§C-1.1, C0.1, C0.5 and C1.9 (the last two for a Check), JetSchemesAndArcSpaces §7.4 (for a Check),
-ComplexComparisonPartII Layer C0, in the two sections this roadmap adds to it, and
-ResolutionOfSingularitiesCharacteristicZero §7.5.
+§4.2. §4.6 uses ComplexKahlerGeometry §3.4, Mathlib's integrally closed domains,
+ComplexComparisonPartII §§C-1.1, C0.1, C0.5, C0.6 and C1.9 (§§C0.5 and C1.9 for a Check),
+JetSchemesAndArcSpaces §7.4 (for a Check), ComplexComparisonPartII Layer C0, in the two sections
+this roadmap adds to it, and ResolutionOfSingularitiesCharacteristicZero §7.5.
 
 ## Downstream consumers
 
@@ -1184,12 +1250,13 @@ The research theorems this vocabulary serves belong to roadmaps that would consu
 
 This roadmap owns the definitions of Layers 1–4 above at the generality stated there, the elementary
 facts and Checks attached to them, and the existence and independence theorems each section lists as
-targets. It also owns the supporting notions its definitions need: holomorphic differential operators
-on a complex manifold with their twists and half-twists (§1.1), whose algebraic counterpart is
-SpringerResolutionAndCharacteristicCycles §8.1; Legendrian subvarieties of a complex contact manifold
-and their homogeneous lifts (§1.2); algebroids in the sense of Kashiwara–Schapira (§1.5), stacks of
-linear categories rather than the ∞-categorical stacks of EnhancedDerivedSheaves; and the complex
-tangent space and Levi form of a real hypersurface in a complex manifold (§3.6).
+targets. It also owns the supporting notions its definitions need: holomorphic differential
+operators on a complex manifold with their twists and half-twists (§1.1), whose algebraic
+counterpart is ComplexComparisonPartII §C5.1, the operators of
+SpringerResolutionAndCharacteristicCycles §8.1; Legendrian subvarieties of a complex contact
+manifold and their homogeneous lifts (§1.2); algebroids in the sense of Kashiwara–Schapira (§1.5),
+stacks of linear categories rather than the ∞-categorical stacks of EnhancedDerivedSheaves; and the
+complex tangent space and Levi form of a real hypersurface in a complex manifold (§3.6).
 
 What it leaves to other roadmaps:
 - holomorphic vector fields on complex manifolds and reduced complex spaces, with their Lie algebra
@@ -1199,8 +1266,9 @@ What it leaves to other roadmaps:
   papers use and does not define it again;
 - complex contact manifolds and the complex symplectization are WrappedFukayaCategoriesDictionary §10.3,
   which has `P*X` only as a Check; microsupport and microsheaves are its Layers 9–10;
-- algebraic differential operators, good filtrations, characteristic varieties and holonomic and
-  regular holonomic `D`-modules are SpringerResolutionAndCharacteristicCycles §§8.1–8.6, 9.4 and 9.7;
+- algebraic differential operators, with their order filtration and their analytic comparison, are
+  ComplexComparisonPartII §C5.1; good filtrations, characteristic varieties and holonomic and regular
+  holonomic `D`-modules are SpringerResolutionAndCharacteristicCycles §§8.1–8.6, 9.4 and 9.7;
   the Kashiwara–Malgrange filtration is MixedHodgeModulesAndIrregularHodgeTheory §4.2;
 - symmetric cones are EuclideanJordanAlgebras Layer 3; Hermitian symmetric domains of Shimura data and
   their bounded realizations are ShimuraVarieties §P.2; the ball, its models and its biholomorphisms are
@@ -1249,6 +1317,8 @@ numbers; and the geometric genus of singularities of dimension greater than two.
 - `Bundle.Trivialization` (local triviality in §4.4).
 - `CategoryTheory.Pseudofunctor.IsStack` (the stack condition in §1.5).
 - `IsIntegrallyClosed` and `IsDomain` (normal local rings in §4.6).
+- `SheafOfModules.IsFiniteType` and `SheafOfModules.IsFinitePresentation` (locally finitely generated
+  and locally finitely presented modules over a sheaf of rings, Conventions 11; §§1.4 and 1.7).
 
 ### From Tau Ceti
 
@@ -1263,6 +1333,8 @@ numbers; and the geometric genus of singularities of dimension greater than two.
 - `TauCeti.leviForm` and `TauCeti.manifoldLeviForm` (the complex Hessian in a chart and on a complex
   manifold, §3.6).
 - `TauCeti.eulerChar` (Euler characteristics of spaces of finite CW type, §4.3).
+- `Module.IsCoherent` and `TauCeti.IsCoherentRing` (coherent modules and coherent rings, the
+  ring-level form of Conventions 11).
 
 ### From TauCetiRoadmap.ComplexManifolds
 
@@ -1278,13 +1350,16 @@ and reduced analytic subsets; Layer 4).
 
 ### From TauCetiRoadmap.ComplexComparisonPartII
 
-§C-1.1 (complex spaces as local models; §§4.2 and 4.6), §C-1.3 (analytification; Checks of §§1.1–1.2),
-§C0.1 (coherent modules; §§1.7, 4.6), §C0.5 (the exchange map for higher direct images; a Check of
-§4.6) and §C1.9 (its invertibility for proper morphisms, `properSchemeGagaPushforward`; the same
-Check). **Added by this roadmap**, as a new section at the end of
-Layer C0: *coherence of higher direct images* — for a proper holomorphic map `f : X → Y` of complex
-spaces and a coherent `𝒪_X`-module `F`, every `R^p f_* F` is a coherent `𝒪_Y`-module (Grauert's direct
-image theorem; SY25 Theorem 0.1; GR84 Chapter 10). §4.6 uses it for the finiteness of the geometric genus.
+§C-1.1 (complex spaces as local models; §§4.2 and 4.6), §C-1.3 (analytification; Checks of
+§§1.1–1.2), §C0.1 (coherent modules; §§1.7, 4.6), §C0.5 (the exchange map for higher direct images;
+a Check of §4.6), §C0.6 (global irreducible components and the finite analytic normalization of
+reduced complex spaces; the independence of the geometric genus in §4.6), §C1.9 (the invertibility
+of that exchange map for proper morphisms, `properSchemeGagaPushforward`; the Check of §4.6) and
+§C5.1 (the order-filtered sheaf of algebraic differential operators and its analytic comparison; the
+comparison in §1.1). **Added by this roadmap**, as a new section at the end of Layer C0: *coherence
+of higher direct images* — for a proper holomorphic map `f : X → Y` of complex spaces and a coherent
+`𝒪_X`-module `F`, every `R^p f_* F` is a coherent `𝒪_Y`-module (Grauert's direct image theorem; SY25
+Theorem 0.1; GR84 Chapter 10). §4.6 uses it for the finiteness of the geometric genus.
 
 **Added by this roadmap**, as a further new section at the end of Layer C0: *resolution of complex
 analytic germs* — every reduced complex analytic germ `(V, x)` has a representative `V` with a
@@ -1343,7 +1418,8 @@ on its reduced critical locus (a Check of §4.1).
 
 ### From TauCetiRoadmap.SpringerResolutionAndCharacteristicCycles
 
-§8.1 (algebraic differential operators; the comparisons in §§1.1 and 1.7), §8.5 (the characteristic
+§8.1 (coherent modules over the algebraic differential operators, which it takes from
+ComplexComparisonPartII §C5.1; the comparisons in §§1.1 and 1.7), §8.5 (the characteristic
 variety; the comparison in §1.7), §9.4 (holonomic `D`-modules; the comparison in §1.7) and §9.7
 (regular holonomic `D`-modules; a Check of §1.7).
 
@@ -1395,6 +1471,9 @@ variety; the comparison in §1.7), §9.4 (holonomic `D`-modules; the comparison 
   symplectic manifolds*, Int. Math. Res. Not. 2004, no. 49; arXiv:math/0305171v2.
 - **KS12** Masaki Kashiwara, Pierre Schapira, *Deformation quantization modules*, Astérisque 345
   (2012); arXiv:1003.3304v3.
+- **KV14** Masaki Kashiwara, Kari Vilonen, *Microdifferential systems and the codimension-three
+  conjecture*, Ann. of Math. (2) 180 (2014), no. 2, 573–620; arXiv:1209.5124v3, cited in its arXiv
+  numbering.
 - **DS07** Andrea D'Agnolo, Pierre Schapira, *Quantization of complex Lagrangian submanifolds*, Adv.
   Math. 213 (2007); arXiv:math/0506064v2.
 - **FL11** Franc Forstnerič, Finnur Lárusson, *Survey of Oka theory*, New York J. Math. 17a (2011);

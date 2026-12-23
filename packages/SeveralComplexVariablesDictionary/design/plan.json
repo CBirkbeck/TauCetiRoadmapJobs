@@ -31,7 +31,8 @@
       "roadmap:ComplexKahlerGeometry §4.1",
       "tauceti:TauCeti.holomorphicStructureSheaf",
       "roadmap:SpringerResolutionAndCharacteristicCycles §8.1",
-      "roadmap:ComplexComparisonPartII §C-1.3"
+      "roadmap:ComplexComparisonPartII §C-1.3",
+      "roadmap:ComplexComparisonPartII §C5.1"
      ],
      "api": [
       {
@@ -52,7 +53,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.differentialOperators.api4",
        "role": "API",
-       "statement": "For a smooth complex algebraic variety Y, the sheaf D_{Y^an} is 𝒪_{Y^an} ⊗_{𝒪_Y} D_Y for the algebraic D_Y of SpringerResolutionAndCharacteristicCycles §8.1, compatibly with the order filtrations, under the analytification of ComplexComparisonPartII §C-1.3."
+       "statement": "For a smooth complex algebraic variety Y, the sheaf D_{Y^an} is 𝒪_{Y^an} ⊗_{𝒪_Y} D_Y for the algebraic D_Y of ComplexComparisonPartII §C5.1, the operators that SpringerResolutionAndCharacteristicCycles §8.1 uses, compatibly with the order filtrations, under the analytification of ComplexComparisonPartII §C-1.3; on sections this is the analytic comparison of operators of ComplexComparisonPartII §C5.1."
       }
      ],
      "tests": [
@@ -213,7 +214,7 @@
      "id": "1.4",
      "kind": "construction",
      "name": "TauCeti.SeveralComplexVariables.microdifferentialOperators",
-     "statement": "The sheaf E_X ⊆ Ê_X of microdifferential operators consists of the formal operators Σ_{j ≤ m} p_j that satisfy the growth condition of Sato–Kawai–Kashiwara: for every compact subset K of the domain there is C_K > 0 with sup_K |p_{−j}| ≤ C_K^{j+1} j! for all j ≥ 0 (PS04 §5, (5.3), which writes the same condition as sup_K |p_j| ≤ C_K^{−j} (−j)! for j < 0; the two define the same sheaf after enlarging the constant). Prove that E_X is a filtered subsheaf of rings of Ê_X, closed under the Leibniz product and under inverses of operators with nowhere vanishing principal symbol, containing π⁻¹D_X; that E_X(m) = E_X ∩ Ê_X(m) has the same graded pieces as Ê_X(m); and that Ê_X(m) is the completion lim_k E_X(m)/E_X(m − k) (PS04 §5; GS26 Remark 3.1). Define the microlocalization of a coherent D_X-module M as E_X ⊗_{π⁻¹D_X} π⁻¹M, and its formal version with Ê_X.",
+     "statement": "The sheaf E_X ⊆ Ê_X of microdifferential operators consists of the formal operators Σ_{j ≤ m} p_j that satisfy the growth condition of Sato–Kawai–Kashiwara: for every compact subset K of the domain there is C_K > 0 with sup_K |p_{−j}| ≤ C_K^{j+1} j! for all j ≥ 0 (PS04 §5, (5.3), which writes the same condition as sup_K |p_j| ≤ C_K^{−j} (−j)! for j < 0; the two define the same sheaf after enlarging the constant). Prove that E_X is a filtered subsheaf of rings of Ê_X, closed under the Leibniz product and under inverses of operators with nowhere vanishing principal symbol, containing π⁻¹D_X; that E_X(m) = E_X ∩ Ê_X(m) has the same graded pieces as Ê_X(m); and that Ê_X(m) is the completion lim_k E_X(m)/E_X(m − k) (PS04 §5; GS26 Remark 3.1). Prove also that the subring E_X(0) = E_X ∩ Ê_X(0) is a Noetherian sheaf of rings in the sense of Conventions 11, as Ê_X(0) (KS12 Remark 1.6.9) and E_X (KV14 §2) are. Define the microlocalization of a coherent D_X-module M as E_X ⊗_{π⁻¹D_X} π⁻¹M, and its formal version with Ê_X.",
      "hypotheses": [
       "X a complex manifold"
      ],
@@ -222,7 +223,9 @@
       "where": "§5, (5.3)"
      },
      "prerequisites": [
-      "target:1.3"
+      "target:1.3",
+      "mathlib:SheafOfModules.IsFiniteType",
+      "mathlib:SheafOfModules.IsFinitePresentation"
      ],
      "api": [],
      "tests": [
@@ -381,6 +384,8 @@
       "target:1.3",
       "target:1.4",
       "target:1.6",
+      "mathlib:SheafOfModules.IsFiniteType",
+      "mathlib:SheafOfModules.IsFinitePresentation",
       "roadmap:ComplexComparisonPartII §C0.1",
       "roadmap:SpringerResolutionAndCharacteristicCycles §8.1",
       "roadmap:SpringerResolutionAndCharacteristicCycles §8.5",
@@ -396,7 +401,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.IsRegularHolonomic.api2",
        "role": "API",
-       "statement": "On a complex manifold X, a coherent D_X-module M is called holonomic, respectively regular holonomic, when its formal microlocalization Ê_X ⊗_{π⁻¹D_X} π⁻¹M (§1.4) is holonomic, respectively regular holonomic, on P*X; this is how GS26 Remark 3.4 characterizes the Kashiwara–Kawai notions. For a coherent module M over the algebraic differential operators D_Y of a smooth complex variety Y (SpringerResolutionAndCharacteristicCycles §8.1), its analytification 𝒪_{Y^an} ⊗_{𝒪_Y} M, a coherent D_{Y^an}-module by §1.1, is holonomic exactly when M is holonomic in the sense of SpringerResolutionAndCharacteristicCycles §9.4: by GS26 Remark 3.4 the condition on the microlocalization is the classical one, that the characteristic variety have dimension at most dim Y, and the characteristic variety of the analytification is the analytification of that of SpringerResolutionAndCharacteristicCycles §8.5. Regularity does not compare in the same way: the notion here is local on Y^an and does not see the points at infinity of the variety, which the regularity of SpringerResolutionAndCharacteristicCycles §9.7 does (Checks)."
+       "statement": "On a complex manifold X, a coherent D_X-module M is called holonomic, respectively regular holonomic, when its formal microlocalization Ê_X ⊗_{π⁻¹D_X} π⁻¹M (§1.4) is holonomic, respectively regular holonomic, on P*X; this is how GS26 Remark 3.4 characterizes the Kashiwara–Kawai notions. For a coherent module M over the algebraic differential operators D_Y of a smooth complex variety Y (SpringerResolutionAndCharacteristicCycles §8.1), its analytification M^an = 𝒪_{Y^an} ⊗_{𝒪_Y} M, a coherent D_{Y^an}-module by §1.1, is holonomic exactly when M is holonomic in the sense of SpringerResolutionAndCharacteristicCycles §9.4, that is dim Ch(M) ≤ dim Y for the characteristic variety Ch(M) of SpringerResolutionAndCharacteristicCycles §8.5. Route: the support of Ê_{T*Y^an} ⊗_{π⁻¹D} π⁻¹M^an, with Ê_{T*Y^an} the formal microdifferential operators on the whole cotangent bundle (those of §1.3 off the zero section), is the characteristic variety of M^an, a closed conic analytic subset of T*Y^an that is involutive (KS12 §6.1, p. 135), and it is the analytification of Ch(M), a good filtration of M analytifying to one of M^an; so the support of the formal microlocalization on P*Y^an is the image of the analytification of Ch(M) off the zero section. By involutivity every component of Ch(M) off the zero section has dimension at least dim Y; so dim Ch(M) ≤ dim Y (the part on the zero section, the support of M, always has dimension at most dim Y) exactly when Ch(M) off the zero section is empty or of pure dimension dim Y, hence conic Lagrangian, which by the first bullet of §1.2 is exactly when its image is a Legendrian subvariety of P*Y^an. Regularity does not compare in the same way: the notion here is local on Y^an and does not see the points at infinity of the variety, which the regularity of SpringerResolutionAndCharacteristicCycles §9.7 does (Checks)."
       }
      ],
      "tests": [
@@ -912,7 +917,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.nonautonomousBasin.check3",
        "kind": "computation",
-       "statement": "The basin of (fₙ) is f₁⁻¹ of the basin of the shifted sequence (fₙ₊₁)."
+       "statement": "The shift of the first bullet goes through f₁⁻¹, not f₁: on ℂ with p = 0, f₁(z) = z − 1 and fₙ = id for n ≥ 2, the shifted sequence has basin {0} and (fₙ) has basin {1} = f₁⁻¹({0}), while f₁({0}) = {−1}. For fₙ(z) = z/(n + 1), Fₙ(z) = z/(n + 1)! and the shifted sequence has Gₙ(z) = 2z/(n + 2)!, so F_{n+1} = Gₙ ∘ f₁ and both basins are ℂ."
       }
      ]
     },
@@ -1010,8 +1015,8 @@
       },
       {
        "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist.check3",
-       "kind": "compatibility",
-       "statement": "Holomorphic maps F : X → Y satisfy d_Y(F(x), F(y)) ≤ d_X(x, y): compose each disc of a chain with F; biholomorphisms are isometries."
+       "kind": "computation",
+       "statement": "For F(z) = z² on Δ, d_Δ(F(0), F(1/2)) = ρ(0, 1/4) = artanh(1/4) = (log(5/3))/2 ≈ 0.255, below d_Δ(0, 1/2) = (log 3)/2 ≈ 0.549, as the third bullet requires; for the rotation z ↦ iz, a biholomorphism, ρ(0, i/2) = ρ(0, 1/2), with equality."
       },
       {
        "name": "TauCeti.SeveralComplexVariables.kobayashiPseudodist.check4",
@@ -1085,13 +1090,13 @@
      "id": "3.3",
      "kind": "definition",
      "name": "TauCeti.SeveralComplexVariables.IsIrreducibleBSD",
-     "statement": "A bounded symmetric domain of positive dimension is irreducible if it is not biholomorphic to a product of two bounded symmetric domains of positive dimension, and reducible otherwise (MilSVI §1, Theorem 1.25 and the discussion before it).",
+     "statement": "A bounded symmetric domain of positive dimension is irreducible if it is not biholomorphic to a product of two bounded symmetric domains of positive dimension, and reducible otherwise (MilSVI §1, the paragraph before Example 1.2, p. 10, which defines irreducibility for hermitian symmetric spaces as not being a product of two of lower dimension; the irreducible hermitian symmetric domains are classified in MilSVI Theorem 1.25, p. 20).",
      "hypotheses": [
       "D a bounded symmetric domain of positive dimension"
      ],
      "locator": {
       "source": "MilSVI",
-      "where": "§1, Theorem 1.25 and the discussion before it"
+      "where": "§1, the paragraph before Example 1.2, p. 10 (the definition); Theorem 1.25, p. 20 (the classification)"
      },
      "prerequisites": [
       "target:3.2",
@@ -1205,8 +1210,8 @@
       },
       {
        "name": "TauCeti.SeveralComplexVariables.shilovBoundary.check3",
-       "kind": "compatibility",
-       "statement": "A biholomorphism of D extending to a homeomorphism of D̄ maps the Shilov boundary onto the Shilov boundary."
+       "kind": "computation",
+       "statement": "The disc automorphism φ(z) = (z − a)/(1 − āz), |a| < 1, extends to a homeomorphism of the closed disc with |φ(e^{iθ})| = 1, since |1 − ā e^{iθ}| = |e^{iθ} − a|, so it maps the Shilov boundary T onto itself, as the third bullet says; the scaling (z₁, z₂) ↦ (z₁, z₂/2) maps T² onto T × {|z₂| = 1/2}, the Shilov boundary of Δ × {|z₂| < 1/2}, whose points are peak points of (1 + ā₁z₁)/2 · (1 + 4ā₂z₂)/2."
       },
       {
        "name": "TauCeti.SeveralComplexVariables.shilovBoundary.check4",
@@ -1467,7 +1472,7 @@
      ],
      "locator": {
       "source": "Sea19",
-      "where": "§4, after Theorem 4.2; §6, after Example 6.1"
+      "where": "§4, Theorem 4.2, its proof and the paragraph after it; §6, after Example 6.1 (PP16 §4.1 for an isolated critical point)"
      },
      "prerequisites": [
       "roadmap:DonaldsonThomasTheoryDictionary §0.3",
@@ -1478,7 +1483,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.milnorFibre_diffeomorphismType.api1",
        "role": "API",
-       "statement": "Independence of the diffeomorphism type. For ε small enough there is δ₀(ε) > 0 such that for 0 < |δ| < δ₀ the diffeomorphism type of MF_x(f) does not depend on ε, δ or the chart (Milnor; Sea19 §4, after Theorem 4.2; PP16 §4.1)."
+       "statement": "Independence of the diffeomorphism type. For ε small enough there is δ₀(ε) > 0 such that for 0 < |δ| < δ₀ the diffeomorphism type of MF_x(f) does not depend on ε, δ or the chart (Milnor). For an isolated critical point all three independences are PP16 §4.1. For a general germ, Sea19 §4 gives, for each fixed Milnor radius ε, the δ₀(ε) and the independence of δ (the proof of Theorem 4.2, by a Thom stratification adapted to f) and the identification of the fibre with that of Milnor's form on S_ε (the paragraph after Theorem 4.2); the independence of ε follows from the same stratified transversality on the compact shell between two Milnor spheres, where every sphere S_r is transverse to the strata of f⁻¹(f(x)) and hence, for |δ| small, to f⁻¹(f(x) + δ), so that the larger fibre is the smaller one with a collar. The independence of the chart, for a general germ, is the same argument with the round balls of one chart compared with the images of those of the other: by the curve selection lemma the strata are transverse to the small level sets of the squared distance of either chart, and each family of balls is cofinal in the other."
       },
       {
        "name": "TauCeti.SeveralComplexVariables.milnorFibre_diffeomorphismType.api2",
@@ -1619,6 +1624,7 @@
       "roadmap:ComplexComparisonPartII §C-1.1",
       "roadmap:ComplexComparisonPartII §C0.1",
       "roadmap:ComplexComparisonPartII §C0.5",
+      "roadmap:ComplexComparisonPartII §C0.6",
       "roadmap:ComplexComparisonPartII §C1.9",
       "roadmap:JetSchemesAndArcSpaces §7.4",
       "roadmap:ResolutionOfSingularitiesCharacteristicZero §7.5",
@@ -1639,7 +1645,7 @@
       {
        "name": "TauCeti.SeveralComplexVariables.geometricGenus.api3",
        "role": "API",
-       "statement": "Independence. p_g does not depend on the representative nor on the resolution, and equals dim H¹(Ṽ, 𝒪_Ṽ) for a conic representative (PP16 §3.4, after Definition 3.31, citing Wagreich): two resolutions are dominated by a third, and a proper modification between complex surfaces is a composite of blow-ups of points (PP16 Proposition 3.12), each of which has vanishing first higher direct image of 𝒪."
+       "statement": "Independence. p_g does not depend on the representative nor on the resolution, and equals dim H¹(Ṽ, 𝒪_Ṽ) for a conic representative (PP16 §3.4, after Definition 3.31, citing Wagreich). Route: two resolutions π₁ : Ṽ₁ → V and π₂ : Ṽ₂ → V of a representative with only x singular are dominated by a third. The union of the irreducible components (ComplexComparisonPartII §C0.6) of the reduced fibre product Ṽ₁ ×_V Ṽ₂ that are not contained in the fibre over x is the closure of the graph of π₂⁻¹ ∘ π₁ over V ∖ {x}, proper over V; its normalization (ComplexComparisonPartII §C0.6) is a normal surface, whose singular points are isolated (PP16 Theorem 2.20) and lie in the compact fibre over x, hence are finitely many; resolving their germs (the resolution of complex analytic germs that this roadmap adds to ComplexComparisonPartII Layer C0) gives a complex manifold Ṽ₃ with proper maps to Ṽ₁ and Ṽ₂ that are biholomorphic over V ∖ {x}. A proper modification between complex surfaces is a composite of blow-ups of points (PP16 Proposition 3.12), and the blow-up b of a point of a two-dimensional complex manifold has b_*𝒪 = 𝒪 and R¹b_*𝒪 = 0, so composing with it does not change R¹π_*𝒪."
       }
      ],
      "tests": [
@@ -1696,11 +1702,13 @@
     "§C-1.3",
     "§C0.1",
     "§C0.5",
+    "§C0.6",
     "§C1.9",
+    "§C5.1",
     "Layer C-1 (added section)",
     "Layer C0 (two added sections)"
    ],
-   "what": "complex spaces, analytification, coherent modules, the exchange map and its invertibility for proper morphisms; and holomorphic vector fields and submersions of complex spaces, the coherence of proper direct images and the resolution of complex analytic germs, which this roadmap adds"
+   "what": "complex spaces, analytification, coherent modules, the exchange map and its invertibility for proper morphisms, irreducible components and normalization of reduced complex spaces, the algebraic differential operators and their analytic comparison; and holomorphic vector fields and submersions of complex spaces, the coherence of proper direct images and the resolution of complex analytic germs, which this roadmap adds"
   },
   {
    "roadmap": "ResolutionOfSingularitiesCharacteristicZero",
@@ -1731,7 +1739,7 @@
     "§9.4",
     "§9.7"
    ],
-   "what": "algebraic differential operators, characteristic varieties, holonomic and regular holonomic D-modules, for comparisons and a Check"
+   "what": "coherent modules over the algebraic differential operators, characteristic varieties, holonomic and regular holonomic D-modules, for comparisons and a Check"
   },
   {
    "roadmap": "SchemeAndStackFoundations",
