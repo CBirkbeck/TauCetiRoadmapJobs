@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ReshetikhinTuraevSurgeryInvariants~2",
+  "head": "25964a6d6dba1b3c9ce1a3077c5b6fb94e962d26",
+  "pr": 6675,
+  "folder": "ReshetikhinTuraevSurgeryInvariants",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings R01-R04, C01-C04, N01-N02 checked: all repaired except R02 partly (now R01, R02). Seeded sample 0.1, 0.2, 1.1, 1.2, 2.1: nine locators of Sozer-Virelizier and Turaev-Virelizier v4 verified against the text; Kirby 1978 and Reshetikhin-Turaev 1991 not readable. All formulas and Checks recomputed (Vec, semion). 16 supplier citations resolved on main; KirbyCalculus read at its open head. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no message (no declarations). Import-line check set aside.",
+  "text": "04aa3c2ab045ce98",
+  "supplier_gaps": "add"
+ }
+}
