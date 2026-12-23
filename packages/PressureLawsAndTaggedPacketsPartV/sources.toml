@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math at commit 25d68c0, folder preprints/...-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions. Cited by printed numbers only, never by lines of build/main.tex. The same work and file as the key OAI26RHE of PressureLawsAndTaggedPackets and PressureLawsAndTaggedPacketsPartII."
-cited_for = ["2", "3", "4", "5", "7", "8", "9"]
+cited_for = ["1.2", "2.3", "2.4", "2.5", "3.7", "4.8", "4.9"]
 
 [[source]]
 id = "OAI26lib"
@@ -35,4 +35,24 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Commit 25d68c0, Apache-2.0. Keyed by RankCircuits/Sharp/Gates.lean; the other modules named in the locator were read through the sources service at the same commit. Consulted as text, not built. The same work as the key OAI26lib of PressureLawsAndTaggedPackets and PressureLawsAndTaggedPacketsPartII."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+cited_for = ["1.1", "1.2", "2.3", "2.4", "2.5", "3.6", "3.7", "4.8", "4.9"]
+
+[[source]]
+id = "Tao10"
+authors = "Terence Tao"
+title = "Sumset and inverse sumset theory for Shannon entropy"
+year = 2010
+venue = "Combin. Probab. Comput. 19 (2010), no. 4, 603-639"
+doi = "10.1017/S0963548309990642"
+arxiv = "0906.4387v5"
+locator_scheme = "theorem"
+locator = "Theorem 1.10, inequality (16), p. 5 (the Ruzsa triangle inequality for entropy), with its proof in Section 2, pp. 8-9"
+url = "https://arxiv.org/abs/0906.4387v5"
+fetched_from = "https://arxiv.org/pdf/0906.4387v5"
+fetched_at = "2026-12-23T02:44:13Z"
+sha256 = "e64249fbae096316a60e5e5b32041fbe9adbc7e7740ea34d0408dd996b3472c0"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-23"
+version_note = "Read in arXiv v5 (title on the PDF: Sumset and inverse sumset theory for Shannon entropy); theorem, inequality and page numbers are those of v5. Cited for the Shannon form of the Ruzsa triangle inequality beside 1.2(e) and in the section this roadmap adds to EntropyAndSourceCoding Layer 1."
+cited_for = ["1.2"]
