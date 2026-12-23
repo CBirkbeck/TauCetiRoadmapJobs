@@ -107,15 +107,15 @@ the propagation theorem and compares the result with the manuscript's localized 
   clause it generalises.
 - **The analytic input.** Destruction (PressureLawsAndTaggedPackets §2.11) enters in two ways. Its
   first clause, caps, gives comfort (1.2(c)), the floor (0.13(c)) and safety (2.7(b)); it is the only
-  clause that the coarse step (2.10(b)) uses, through the floor inside the hard step (2.9(b)), and
-  PressureLawsAndTaggedPackets §2.13 derives it from the pressure laws and rebates. Its
-  second clause, applied to the coarse step in 2.10(c), gives calibration, used at order one in 2.8
-  and through it in 2.9 and 3.11, and `P(1/2)`, which 4.15 outputs. PressureLawsAndTaggedPackets
-  §5.8 derives destruction along a route through zeros obtained from a shadow (its §§5.3–5.4), which
-  this roadmap does not follow: every use of calibration or of `P(1/2)` without hypothesis rests on that
-  route. No other statement here takes an input on zeros or on a count of primes; the instance of
-  harvest takes the qualitative prime number theorem (Mathlib `Chebyshev.tendsto_theta_div_atTop`).
-  Nothing here asserts a Riemann hypothesis.
+  clause that the coarse step (2.10(b)) uses, through the floor in the seed law (0.14(e)) and through
+  comfort and safety inside the hard step (2.9(a), (b)), and PressureLawsAndTaggedPackets §2.13
+  derives it from the pressure laws and rebates. Its second clause, applied to the coarse step in
+  2.10(c), gives calibration, used at order one in 2.8 and through it in 2.9 and 3.11, and `P(1/2)`,
+  which 4.15 outputs. PressureLawsAndTaggedPackets §5.8 derives destruction along a route through
+  zeros obtained from a shadow (its §§5.3–5.4), which this roadmap does not follow: every use of
+  calibration or of `P(1/2)` without hypothesis rests on that route. No other statement here takes an
+  input on zeros or on a count of primes; the instance of harvest takes the qualitative prime number
+  theorem (Mathlib `Chebyshev.tendsto_theta_div_atTop`). Nothing here asserts a Riemann hypothesis.
 
 ## Layer 0: the working calculus of tagged batches
 
@@ -258,7 +258,8 @@ Assume Grading; let `I`, `J` be finite nonempty sets and `f : α → I → 𝒪_
   `Mark(κ, b, m, x, X)` and `Cubic(w, X)` give a batch `y` sealed `(κ, b, m, w)` with
   `#N·e(y) = H_x(X)` and `#N·h(y) ≤ ht_x`; and, for a reveal `(k, r)` of `X` and `ε > 0`, one with
   `#N·e(y) = H_x(X)` and `#N·h(y) ≤ r + ε` (for a given reveal this clause uses WAPI and `K` Galois
-  only). Under harvest, `(mμ_b/n_K)·H_x(X) ≤ r` for such a reveal.
+  only). Under WAPI and harvest, for `K` Galois, `(mμ_b/n_K)·H_x(X) ≤ r` for every reveal `(k, r)` of
+  `X` with `Mark(κ, b, m, x, X)`.
 - (e) For a batch `y` with lanes `N`, `#N·excess_y(b, m) = ht_y − (mμ_b/n_K)·e_y`; `Copy(x, y)` gives
   `excess_y(b, m) ≤ excess_x(b, m)`.
 
@@ -446,7 +447,8 @@ of `g` at `(e₀, h₀, q, D, sp, E, C)` consists of reals `M`, `ω`, `v_i`, `p_
 The *credit* of a shot `S` of `s_i ∘ π` on a standby is
 `h₀·r(S) − p_i·e₀·e(S) − r_i + sp·(v_i − e₀·e(S))`; the bid is *settled* if every credit is `≥ 0`.
 
-*Payout.* For a swap of `(x, X)` into `g` and `Δ` with `e₀·combine(x, X, y, Y) = e₀·e_x + Δ`: the losses
+*Payout.* Under the pressure laws, for a swap of `(x, X)` into `g` and `Δ` with
+`e₀·combine(x, X, y, Y) = e₀·e_x + Δ`: the losses
 `M − e₀·income` and `v_i − e₀·e(S_i)` are `≥ 0` with sum at most `Δ + E`;
 `Σ_i p_i(v_i − e₀·e(S_i)) ≤ qΔ + DE`; and
 `h₀·r + Σ_i credit(S_i) ≤ h₀·ht_x + C + qΔ + DE + sp·(Δ + E)`, so
@@ -460,7 +462,7 @@ times `e₀` and the entropy clause. In the second alternative of the free claus
 `h₀` with `h₀ρ = e₀ω`, the liquid clause and `ω ≤ sp`. (OAI26lib: Protocols/Bid.lean, Bid, credit, Settled,
 payout, payout_settled.)
 
-*Needs:* §0.8; PressureLawsAndTaggedPackets §2.9.
+*Needs:* §0.8; PressureLawsAndTaggedPackets §§2.5 and 2.9.
 
 ### 0.10 Wings, flights, slim rigs and stains
 
@@ -474,28 +476,30 @@ payout, payout_settled.)
   `fuel_t(w) = (w − R_K/2 − mℓ_b/n_K)/L` and `deficit_t(w, x) = fuel_t(w) − e_t(x)`. The batch *flies*
   on `t` at `w` if it is sealed `(κ, high(t), m, w)`, and `lot_t(w)` is the set of pairs
   `(cost_t(x), deficit_t(w, x))` of the batches flying at `w`. `Copy(x, y)` gives `e_t(y) = e_t(x)` and
-  `cost_t(y) ≤ cost_t(x)`; `w/L − R_K/2 − 1 ≤ fuel_t(w) ≤ w/L`; under harvest, for `K` Galois, flying
-  batches have cost `≥ 0`. For a lane set `N`, `eu_N = 1/(#N·n_K L)` and `hu_N = a/(#N·L)` satisfy
-  `eu_N·e_x = e_t(x)` and `hu_N·ht_x = h_t(x)` for a batch `x` with lanes `N`.
+  `cost_t(y) ≤ cost_t(x)`; `w/L − R_K/2 − 1 ≤ fuel_t(w) ≤ w/L`; under Grading and harvest, for `K`
+  Galois, flying batches have cost `≥ 0`. For a lane set `N`, `eu_N = 1/(#N·n_K L)` and
+  `hu_N = a/(#N·L)` satisfy `eu_N·e_x = e_t(x)` and `hu_N·ht_x = h_t(x)` for a batch `x` with lanes `N`.
 - (b) Under WAPI, for `K` Galois: `Mark(κ, high, m, x, X)`, `Cubic(w, X)`, a reveal `(k, r)` of `X`
   and `ε > 0` give a batch `y` flying at `w` with `e_t(y) = eu_N·H_x(X)` and
-  `h_t(y) ≤ hu_N·r + ε`. For a batch `x` with lanes `N` and a rig `g` with `A = (N → 𝒪_K)`,
-  `gain(x, g) = eu_N·combine(x, X, y, Y) − e_t(x)` is `≥ 0`, and `eu_N·H_y(Y) ≤ e_t(x) + gain(x, g)`.
-  *Flight:* if `x` flies at `w`, a swap of `x` into `g` has shots `S_i`, `g` has a bid at
+  `h_t(y) ≤ hu_N·r + ε`. For a batch `x` with lanes `N` and a rig `g` with `A = (N → 𝒪_K)` put
+  `gain(x, g) = eu_N·combine(x, X, y, Y) − e_t(x)`; under the pressure laws it is `≥ 0`, and
+  `eu_N·H_y(Y) ≤ e_t(x) + gain(x, g)`. *Flight:* under WAPI and the pressure laws, for `K` Galois, if
+  `x` flies at `w`, a swap of `x` into `g` has shots `S_i`, `g` has a bid at
   `(eu_N, hu_N, q′, D, sp, E, C)`, `Mark(κ, high, m, y, Y)`, `Cubic(v, Y)`, `e^w + e^v ≤ e^(w′)` and
   `ε > 0`, then some `z` flies at `w′` with `e_t(z) = e_t(x) + gain(x, g)` and
   `cost_t(z) + Σ_i credit(S_i) ≤ cost_t(x) + C + (q′ − q_t)·gain(x, g) + DE + sp·(gain(x, g) + E) + ε`.
 - (c) `Slim(g, v, H)` means: some desk `z` with `Dom(z, id; y, id)` and `S : β → N → 𝒪_K` have
-  `Vanish_z(Y − S)`, `Cubic(v, S)` and `H ≤ H_z(S)`. Then `H ≤ H_y(Y)`, and for batches `x`, `u` with
-  lanes `N`, `Cubic(v′)` of the signal of `u`, `e^v + e^(v′) ≤ e^(V′)` and `4r_K ≤ e^(V′)`:
+  `Vanish_z(Y − S)`, `Cubic(v, S)` and `H ≤ H_z(S)`. Under the pressure laws it gives `H ≤ H_y(Y)`,
+  and for batches `x`, `u` with lanes `N`, `Cubic(v′)` of the signal of `u`, `e^v + e^(v′) ≤ e^(V′)`
+  and `4r_K ≤ e^(V′)`:
   `H + combine(x, u) ≤ combine(x, g) + #N·n_K(V′ − R_K/2 + 4r_K/e^(V′))`, where `combine(x, g)` is
-  `combine(x, X, y, Y)` and `combine(x, u)` that of the two batches. *Clip:* under WAPI, for `K`
-  Galois, if `x` flies at `w`, `Slim(g, v, H)`, `e^v + e^(v′) ≤ e^(V′)` and `4r_K ≤ e^(v′)`, some `y`
-  flies at `v′` with `h_t(y) ≤ h_t(x)` and
+  `combine(x, X, y, Y)` and `combine(x, u)` that of the two batches. *Clip:* under WAPI and the
+  pressure laws, for `K` Galois, if `x` flies at `w`, `Slim(g, v, H)`, `e^v + e^(v′) ≤ e^(V′)` and
+  `4r_K ≤ e^(v′)`, some `y` flies at `v′` with `h_t(y) ≤ h_t(x)` and
   `deficit_t(v′, y) ≤ gain(x, g) + fuel_t(V′) − eu_N·H + (4r_K/e^(V′) + 4r_K/e^(v′))/L`.
-- (d) *Stain:* under WAPI, for `K` Galois, batches `v` and `x` with lanes `N` and
-  `Mark(κ, b, m)` of the signal of `x`, some batch `y` with lanes `N` has `Mark(κ, b, m)` of its signal,
-  `Carries(v, signal; y, signal)`, every value of its signal a value of the signal of `v`,
+- (d) *Stain:* under WAPI and the pressure laws, for `K` Galois, batches `v` and `x` with lanes `N`
+  and `Mark(κ, b, m)` of the signal of `x`, some batch `y` with lanes `N` has `Mark(κ, b, m)` of its
+  signal, `Carries(v, signal; y, signal)`, every value of its signal a value of the signal of `v`,
   `e_y = e_x + e_v − combine(x, v)` (desk entropies) and `ht_y ≤ ht_x + ht_v`.
 
 Route (T1). (a) For every band `a_bμ_b ≤ ℓ_b ≤ b_bμ_b` (`1 − 1/y ≤ log y ≤ y − 1` at `y = b_b/a_b`,
@@ -513,8 +517,8 @@ image batch (0.3(c)). (OAI26lib: Protocols/Wings.lean, Wing, Wing.high, Wing.p, 
 Protocols/Flying.lean, Wing.eu, Wing.hu, Wing.fuel, Wing.e, Wing.h, Wing.cost, Wing.deficit, Wing.Fly,
 Wing.lot, cash_out; Protocols/Flight.lean, gain, step, Slim, gap, Wing.clip; Protocols/Staining.lean, stain.)
 
-*Needs:* §§0.1, 0.2, 0.3, 0.4, 0.6, 0.8 and 0.9; PressureLawsAndTaggedPackets §§1.10, 2.1, 2.6 and 2.9;
-Mathlib `Real.log_le_sub_one_of_pos`, `Real.one_sub_inv_le_log_of_pos`.
+*Needs:* §§0.1, 0.2, 0.3, 0.4, 0.6, 0.8 and 0.9; PressureLawsAndTaggedPackets §§1.10, 2.1, 2.3, 2.5, 2.6
+and 2.9; Mathlib `Real.log_le_sub_one_of_pos`, `Real.one_sub_inv_le_log_of_pos`.
 
 **Checks.**
 
@@ -524,6 +528,13 @@ Mathlib `Real.log_le_sub_one_of_pos`, `Real.one_sub_inv_le_log_of_pos`.
   `a·m·μ_high = 1·3·(1/3)/4 = 1/4 = q_t` (`μ_high = μ_b/L`).
 - `cost_t = a·excess(high, m)/L`: a plausible variant with `excess(b, m)` of the low band would carry
   `μ_b` in place of `μ_b/L` and differ by the factor `L` in the entropy term.
+- The cost bound of (a) needs the flow laws, which Grading contains and harvest does not. Take a setup
+  over `ℚ` whose flow breaks them: one desk `x` on a single letter, with liquid `0` and cost `5` for
+  the exact read of the identity at depth `1` and `0` for every other test. Harvest holds (every
+  `H_x(f)` with `f` valued in `J → 𝒪_ℚ` is `0`), but `e_x = 5`. The batch with one lane and the zero
+  signal flies on every wing at every width, and on `((1, 1.5), 3, 4, 1)`, where `μ_high = 1/12`, its
+  cost is `(1/4)·(0 − 3·(1/12)·5) = −0.3125 < 0`. Under the flow laws an injective signal has the
+  entropy of the identity, which this flow violates (`0 ≠ 5`).
 
 ### 0.11 The radix register and the descent of widths
 
@@ -652,11 +663,11 @@ the theorem Sharp/LP/Solution.lean, solution. Proved in the formal library.)
   `target_K(b) ≤ μ_b(R_K/2 + 2 log(3/(a_bμ_b)))` and `a_b·target_K(b) ≤ R_K/2 + 10`; for a wing `t`
   with band `b` and `0 < p₀ ≤ min(1, p_t)`, `a·target_K(b) ≤ p_t(R_K/2 + 4 log(3/p₀))`.
 - (c) *Floor.* For `m ∈ ℕ`, `T ≥ 0` with `Caps(κ, m, T)` (PressureLawsAndTaggedPackets §2.11) and
-  `ε > 0`, for all large `w` every wing of order `m` and every batch flying on it at `w` have deficit at
-  least `−ε`. Under destruction, for `K` Galois, such a `T` exists for every `m`, and with harvest, for
-  all large `w`, every pair of the lot at `w` of a wing of order `m` has `h.x ≥ 0` and `h.d ≥ −1`. Under
-  the pressure laws, every wing has at every `w` a pair in its lot with `h.x ≤ 0` and `h.d ≤ w/L`. For
-  every `ε > 0`, `4r_K/e^w ≤ ε` for all large `w`.
+  `ε > 0`, for all large `w` every wing of order `m` and every batch flying on it at `w` have deficit
+  at least `−ε`. Under destruction, for `K` Galois, such a `T` exists for every `m`, and with Grading
+  and harvest, for all large `w`, every pair of the lot at `w` of a wing of order `m` has `h.x ≥ 0`
+  and `h.d ≥ −1`. Under the pressure laws, every wing has at every `w` a pair in its lot with
+  `h.x ≤ 0` and `h.d ≤ w/L`. For every `ε > 0`, `4r_K/e^w ≤ ε` for all large `w`.
 
 Route (T1). (a) The coupons of Gaussian with one band, width `v`, constant precision `g`, `span(g)`
 lanes, zero centres and one message: the alphabet bound gives the entropy, the ticket bound at depth
@@ -768,11 +779,11 @@ PressureLawsAndTaggedPackets §§1.8, 1.10, 2.3, 2.5 and 2.12. 0.5 needs 0.2 and
 PressureLawsAndTaggedPackets §§1.8, 2.3 and 2.5. 0.6 needs 0.2, 0.5 and PressureLawsAndTaggedPackets
 §§2.3, 2.5 and 2.9. 0.7 needs 0.1, 0.5 and PressureLawsAndTaggedPackets §§2.1 and 2.5. 0.8 needs 0.2,
 0.5, 0.6 and PressureLawsAndTaggedPackets §§1.7, 2.3, 2.5 and 2.9. 0.9 needs 0.8 and
-PressureLawsAndTaggedPackets §2.9. 0.10 needs 0.1–0.4, 0.6, 0.8, 0.9 and PressureLawsAndTaggedPackets
-§§1.10, 2.1, 2.6 and 2.9. 0.11 needs 0.1–0.4, 0.6, 0.10 and PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6
-and 2.12. 0.12 needs only the libraries. 0.13 needs 0.1, 0.3, 0.4, 0.10 and PressureLawsAndTaggedPackets
-§§1.11, 2.3, 2.5, 2.6, 2.8 and 2.11. 0.14 needs 0.1–0.4, 0.6, 0.8–0.13 and PressureLawsAndTaggedPackets
-§§2.1, 2.5, 2.6, 2.8, 2.9 and 2.11.
+PressureLawsAndTaggedPackets §§2.5 and 2.9. 0.10 needs 0.1–0.4, 0.6, 0.8, 0.9 and
+PressureLawsAndTaggedPackets §§1.10, 2.1, 2.3, 2.5, 2.6 and 2.9. 0.11 needs 0.1–0.4, 0.6, 0.10 and
+PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6 and 2.12. 0.12 needs only the libraries. 0.13 needs 0.1,
+0.3, 0.4, 0.10 and PressureLawsAndTaggedPackets §§1.11, 2.3, 2.5, 2.6, 2.8 and 2.11. 0.14 needs
+0.1–0.4, 0.6, 0.8–0.13 and PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.9 and 2.11.
 
 ## Layer 1: perturbation plans on raw Gaussian sources
 
@@ -856,7 +867,7 @@ order `0` is the empty tag. (OAI26lib: Protocols/Address.lean, addresses, parcel
 cue_cost; Protocols/Padded.lean, Comfortable, eventually_comfortable, Comfortable.plain, Comfortable.marked,
 Comfortable.cap.)
 
-*Needs:* §§0.3, 0.6 and 1.1; PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5 and 2.11.
+*Needs:* §§0.3, 0.6, 0.10 and 1.1; PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5 and 2.11.
 
 **Checks.**
 
@@ -895,7 +906,7 @@ bound at depth `d₀` with the forecasts of Good, 1.2(a) and the first. (OAI26li
 Available, available, reading, marked, inj, bound, noise; Protocols/Tally.lean, sensor_fee, base, entropy,
 liquid.)
 
-*Needs:* §§0.1, 1.1 and 1.2; PressureLawsAndTaggedPackets §§1.9, 2.8 and 2.10.
+*Needs:* §§0.1, 0.10, 1.1 and 1.2; PressureLawsAndTaggedPackets §§1.9, 2.8 and 2.10.
 
 ### 1.4 Trials and the slim specialisation
 
@@ -949,8 +960,8 @@ and 2.10.
   `0 ≤ hu_N·r − price_i·eu_N·H_(x′)(X) − r_i + spread·(limit_i − eu_N·H_(x′)(X))`.
 - (d) *Finance.* Under the pressure laws, for a trial in soft mode,
   `Free(y, exact(toll, msg_y) + Σ_i exact(dep_i, noise_i), Y, toll − quote)`
-  (PressureLawsAndTaggedPackets §2.9). For a comfortable plan, under WAPI, for `K` Galois and `N`
-  nonempty: in soft mode, `eu_N` times the cold cost of that test is at most
+  (PressureLawsAndTaggedPackets §2.9). For a comfortable plan, under WAPI and the pressure laws, for
+  `K` Galois and `N` nonempty: in soft mode, `eu_N` times the cold cost of that test is at most
   `toll·cap + Σ_i dep_i·limit_i`; and a margin with extra `η` makes the rig of the trial carry a bid
   (0.9) at `(eu_N, hu_N, quote, toll, spread, 10ε, charge(η))` with mail bound `cap`, sensor bounds
   `limit_i`, postage `ω`, prices `price_i` and refunds `r_i`, and this bid is settled.
@@ -965,8 +976,8 @@ the bid from 1.2–1.4 and the sum of the margin; settlement by (c). (OAI26lib: 
 premium, ref_bound, coarse, spread, Margin.withdraw; Protocols/Finance.lean, refocus, free, cold_estimate,
 bid, settled.)
 
-*Needs:* §§0.2, 0.3, 0.6, 0.9, 0.13, 1.1, 1.2, 1.3 and 1.4; PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5,
-2.6, 2.9 and 2.10.
+*Needs:* §§0.2, 0.3, 0.6, 0.9, 0.10, 0.13, 1.1, 1.2, 1.3 and 1.4; PressureLawsAndTaggedPackets §§2.1, 2.3,
+2.5, 2.6, 2.9 and 2.10.
 
 ### Examples
 
@@ -975,10 +986,10 @@ The identity for `feeG` at the reference band over `ℚ(i)` (1.1); the owner sum
 ### Dependencies
 
 1.1 needs 0.1, 0.3, 0.10 and PressureLawsAndTaggedPackets §§1.9, 1.10, 1.11, 2.8 and 2.10. 1.2 needs 0.3,
-0.6, 1.1 and PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5 and 2.11. 1.3 needs 0.1, 1.1, 1.2 and
-PressureLawsAndTaggedPackets §§1.9, 2.8 and 2.10. 1.4 needs 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.10, 1.1–1.3
-and PressureLawsAndTaggedPackets §§2.1, 2.5 and 2.10. 1.5 needs 0.2, 0.3, 0.6, 0.9, 0.13, 1.1–1.4 and
-PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5, 2.6, 2.9 and 2.10.
+0.6, 0.10, 1.1 and PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5 and 2.11. 1.3 needs 0.1, 0.10, 1.1, 1.2
+and PressureLawsAndTaggedPackets §§1.9, 2.8 and 2.10. 1.4 needs 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.10, 1.1–1.3
+and PressureLawsAndTaggedPackets §§2.1, 2.5 and 2.10. 1.5 needs 0.2, 0.3, 0.6, 0.9, 0.10, 0.13, 1.1–1.4
+and PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5, 2.6, 2.9 and 2.10.
 
 ## Layer 2: advances, the two steps on a kite, and the coarse step
 
@@ -1182,7 +1193,7 @@ of `t³ ≤ m`; for each large `w` its own band within `e^(−2t)` of `(e^t, 1.5
 place of one interval; a cube in Hartley coordinates (the term `n_K R_K/2`) in place of a basis box; the
 bound `excess ≤ Cm²e^(−t)t`, which is the manuscript's bound with `La = e^t` and `L = m`; no ready
 packets; and `κ` any ring map from a Galois `K`. In route, the averaging over band endpoints of 3.6.9
-(p. 261, the paragraph after Definition 3.127; Definition 3.128 on p. 262) is here the seed law over
+(its paragraph on that averaging, p. 262, before Definition 3.128) is here the seed law over
 `u ∈ [0, 1]` with the scalarisation of 0.12(c), not an average over endpoints and slopes; the initial
 bound by a full box desk with a sensor is here the order-one Gaussian batches of 0.13(a); the claim
 inside the proof of Lemma 3.130 (an improvement of the excess at a fixed large `g`, then `√t`, then
@@ -1240,8 +1251,8 @@ by the choice of `r`, and `p ≤ p log(3/p)` (`p ≤ 1/3`), so the cost is at mo
 `pR_K/2 + c(C)(p log(3/p) + g⁶/L)`. (OAI26lib: Protocols/Cut.lean, Cut, Studio.stretch, Studio.cutRate,
 Studio.cutRate_pos, Studio.cut.)
 
-*Needs:* §§0.12, 0.14, 2.9 and 2.10; PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10 and
-2.11.
+*Needs:* §§0.10, 0.12, 0.14, 2.9 and 2.10; PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10
+and 2.11.
 
 **Checks.**
 
@@ -1364,8 +1375,7 @@ precision `λ_K·g` and the alphabet `digits(B)`, then (c):
 lint_bound, Payload.absorb, Payload.packets.)
 
 *Needs:* §§0.1, 0.2, 3.12 and 3.13; PressureLawsAndTaggedPackets §§2.1, 2.5 and 2.12; Mathlib
-`RingHom.toRatAlgHom`,
-`AlgHom.bijective`, `NumberField.RingOfIntegers.rank`.
+`RingHom.toRatAlgHom`, `AlgHom.bijective`, `NumberField.RingOfIntegers.rank`.
 
 **Checks.**
 
@@ -1381,10 +1391,10 @@ the absorption constant over `ℚ` (3.14).
 
 ### Dependencies
 
-3.11 needs 0.12, 0.14, 2.9, 2.10 and PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10 and 2.11.
-3.12 needs 0.10, 0.14, 2.10, 3.11, PressureLawsAndTaggedPackets §§2.5 and 2.12 and Mathlib. 3.13 needs
-0.1, 0.3, 0.4, 0.10, 3.12 and PressureLawsAndTaggedPackets §§2.1 and 2.5. 3.14 needs 0.1, 0.2, 3.12,
-3.13, PressureLawsAndTaggedPackets §§2.1, 2.5 and 2.12 and Mathlib.
+3.11 needs 0.10, 0.12, 0.14, 2.9, 2.10 and PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10 and
+2.11. 3.12 needs 0.10, 0.14, 2.10, 3.11, PressureLawsAndTaggedPackets §§2.5 and 2.12 and Mathlib. 3.13
+needs 0.1, 0.3, 0.4, 0.10, 3.12 and PressureLawsAndTaggedPackets §§2.1 and 2.5. 3.14 needs 0.1, 0.2,
+3.12, 3.13, PressureLawsAndTaggedPackets §§2.1, 2.5 and 2.12 and Mathlib.
 
 ## Layer 4: the propagation theorem
 
@@ -1428,9 +1438,9 @@ with the algebra structure of the ring map). (c′) (b′) with `K = F`. (OAI26l
 common_field; Protocols/Propagate.lean, propagate; the statement Propagate in Sharp/Flowering.lean.)
 
 *Needs:* §§2.10, 3.11, 3.13 and 3.14; PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10, 2.11
-and 2.12;
-RankAndOrderOfVanishing §4.1; Mathlib `Polynomial.SplittingField`, `Polynomial.SplittingField.lift`,
-`Polynomial.SplittingField.splits`, `Polynomial.SplittingField.instNormal`, `isGalois_iff`,
+and 2.12; RankAndOrderOfVanishing §4.1; Mathlib `Polynomial.SplittingField`,
+`Polynomial.SplittingField.lift`, `Polynomial.SplittingField.splits`,
+`Polynomial.SplittingField.instNormal`, `isGalois_iff`,
 `Algebra.IsSeparable.of_integral`, `NumberField.IsTotallyComplex`,
 `NumberField.InfinitePlace.embedding_of_isReal`, `NumberField.InfinitePlace.not_isReal_iff_isComplex`,
 `NumberField.isTotallyComplex_of_algebra`.
@@ -1520,8 +1530,8 @@ The field `ℚ(i)` as the base `K₀` and the field `ℚ(√−2)` as a base of 
 ### Dependencies
 
 4.15 needs 2.10, 3.11, 3.13, 3.14, PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10, 2.11
-and 2.12,
-RankAndOrderOfVanishing §4.1 and Mathlib. 4.16 needs 4.15 and PressureLawsAndTaggedPackets §2.12.
+and 2.12, RankAndOrderOfVanishing §4.1 and Mathlib. 4.16 needs 4.15 and PressureLawsAndTaggedPackets
+§2.12.
 
 ## Downstream consumers
 
