@@ -9,7 +9,7 @@ year = 2016
 venue = "Theory of Computing 12 (2016), article 19, pp. 1-33"
 doi = "10.4086/toc.2016.v012a019"
 locator_scheme = "theorem"
-locator = "Definition 2.2; Theorems 5.1, 6.1, 7.1, 7.2; Sections 2.1, 2.2, 3, 3.1, 5.1, 5.3-5.4, 6, 7.1; Table 2"
+locator = "Definition 2.2; Theorems 5.1, 6.1, 7.1, 7.2; Sections 2, 2.1, 2.2, 3, 3.1, 5.1, 5.3-5.4, 6, 7.1; Table 2"
 url = "https://theoryofcomputing.org/articles/v012a019/v012a019.pdf"
 fetched_from = "https://theoryofcomputing.org/articles/v012a019/v012a019.pdf"
 fetched_at = "2026-12-21T18:51:06Z"
@@ -18,7 +18,7 @@ licence_class = "publisher-open"
 status = "certified"
 accessed = "2026-12-21"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/40836#issuecomment-7922927207"
-cited_for = ["1", "2", "3", "4", "5", "7", "8", "9"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "2.1", "2.2", "2.5", "2.6", "3.1", "3.2", "3.5", "3.6"]
 version_note = "The publisher's open-access PDF of the journal article (Creative Commons Attribution licence, as the article page states), with the journal's printed page numbers 1-33; supplied in answer to this job's references request. Cite by printed page, definition, theorem and section."
 
 [[source]]
@@ -38,7 +38,7 @@ sha256 = "a302de3025723bb2fe94a6527f1a95fc78891dff995b98aa609e1875813406ff"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["1", "2", "3", "4", "5", "7", "8", "9"]
+cited_for = ["1.1", "1.3", "1.5", "1.6", "1.8", "2.1", "2.2", "2.6", "3.1", "3.3"]
 version_note = "arXiv:1910.12747v5 (14 September 2021), set under the journal's header with the journal's printed page numbers; its section, definition and figure numbers and its pages are those of the DMTCS article. Licensed CC BY 4.0, as the copy states."
 
 [[source]]
@@ -55,5 +55,5 @@ sha256 = "97fd19250e110773118bc7bf91fcdc08502019131b95514bd7b706a7d0f17b0f"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
-cited_for = ["1", "6", "10", "11", "12", "13"]
-version_note = "Machine-written Lean 4 development in the publisher's own public repository openai/math (Apache-2.0), unrefereed; read as text, nothing built. Fetched file: Diagonal/Map.lean; SeparatorTree, SeparatorSpec, SeparatorBlock and SeparatorProgress of the same folder were read through the sources service at the same commit for the triage, and the file-and-line locators of the filed text agree with them there. The same commit is the one PlanarPricesInPositiveCharacteristic and NoPatchRuleByDiagonalization record. It proves forms with four ports, names in [M] and values in N; it locates forms only and supplies no route this roadmap relies on. Cite modules by file and declaration; line numbers move with every commit."
+cited_for = ["1.2", "1.3", "2.3", "2.4", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8"]
+version_note = "Machine-written Lean 4 development in the publisher's own public repository openai/math (Apache-2.0), unrefereed; read as text, nothing built. Fetched file: Diagonal/Map.lean; SeparatorTree, SeparatorSpec, SeparatorBlock and SeparatorProgress of the same folder were read through the sources service at the same commit, and every declaration cited by name was found there. The same commit is the one PlanarPricesInPositiveCharacteristic and NoPatchRuleByDiagonalization record. It proves forms with four ports, names in [M] and values in N; it locates forms only and supplies no route this roadmap relies on. Cite modules by file and declaration; line numbers move with every commit."
