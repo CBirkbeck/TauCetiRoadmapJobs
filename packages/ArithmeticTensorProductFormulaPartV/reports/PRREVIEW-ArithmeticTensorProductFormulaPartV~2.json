@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartV~2",
+  "head": "4cd753fa20d9703e7519bb6ad1fb9cbcbb7c1d46",
+  "pr": 8409,
+  "folder": "ArithmeticTensorProductFormulaPartV",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review at the head the previous review read (no change in the folder): its two small corrections are unrepaired and repeated. Every route of Layers 1-10 recomputed; all supplier sections opened at their open heads or on main (30 citation rows, 11 roadmaps); the 15 sampled targets and the manuscript locators read in OAI26lib (125 names, 23 files), OAI26 and ATG; the CATZeroSpaces additions 1.4 and 5.3 reviewed. Automatic checks all passed; dependency check 0 problems, section check 0 findings, both run again. Suggested.lean and CATZeroSpaces/Suggested.lean elaborate with sorry warnings only; one-tactic probe closes none of the five theorems; downstream probe for the mesh hypothesis elaborates. Filed text: 10 sections compared, no departures. Scope: in scope by maintainers' decision 1.",
+  "text": "7edc113febe9967c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4cd753fa20d9703e7519bb6ad1fb9cbcbb7c1d46",
+   "head": "dc3ebaeaed323649a7fbc680eabf3e758da412c9",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ArithmeticTensorProductFormulaPartV"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the point is right.",
+    "where": "CATZeroSpaces Layer 5: the second of the two §5.3 additions to merge renumbers",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartV~2"
+   }
+  ]
+ }
+}
