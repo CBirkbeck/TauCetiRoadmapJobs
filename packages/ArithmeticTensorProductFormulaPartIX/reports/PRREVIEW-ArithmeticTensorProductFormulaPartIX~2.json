@@ -1,0 +1,43 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartIX~2",
+  "head": "064e70762f4767778e3be366744b1c13557c1747",
+  "pr": 8262,
+  "folder": "ArithmeticTensorProductFormulaPartIX",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review at an unchanged folder (the head adds two list lines to ArithmeticTensorPrices and a new description). Earlier findings: R01 and C01 deferred (D01, D02, both stand), C02 and N01 repaired. Sample: 1.1, 1.5, 2.1, 2.3, 4.1, 4.3, 4.4, 5.3, 6.1, 6.2, 7.2, 7.3, 8.1, 8.3, 8.4 checked against 19 library files at commit 25d68c0 and 20 manuscript locators with printed pages; 168 Needs citations resolved, 48 of 85 sections read at the clauses used; Checks and the Hoelder addition recomputed; restated definitions compared with the suppliers' Lean files. Automatic checks: all passed at this head; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, one-tactic probe closes none of the ten theorems. Filed text: 8 sections compared, no departure. Scope: in scope by the maintainers' decision 1.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The route of the headline 2.2(c) takes three inputs from ArithmeticTensorProductFormulaPartV, which is in neither the repository nor an open pull request, and the *Needs:* line of 2.2 does not list th",
+    "where": "ArithmeticTensorProductFormulaPartV's roadmap pull request; then 2.2's Needs and Layer 2 Dependencies cite it",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartIX~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: When the open pull request that adds ArithmeticTensorProductFormula merges, this pull request renumbers its addition to ArithmeticTensorPrices §8.8 at its rebase.",
+    "where": "the merge of ArithmeticTensorProductFormula's pull request, after which this addition becomes §8.8",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartIX~1"
+   }
+  ],
+  "text": "e4c1ddc8e1f784c6",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "064e70762f4767778e3be366744b1c13557c1747",
+   "head": "58d8df15d1a28ca565596a240f7d6a55337c4edd",
+   "findings": 1,
+   "lines": 4,
+   "folders": [
+    "ArithmeticTensorProductFormulaPartIX"
+   ],
+   "corrections": true
+  }
+ }
+}
