@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SemisimpleCentralDoubleQuotients~2",
+  "head": "a52041026ced16e8c167cb2b93dcaa3d03752869",
+  "pr": 6849,
+  "folder": "SemisimpleCentralDoubleQuotients",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 99 changed lines since 4a01ded. Checked: the six previous findings and four small corrections, all repaired; the changed passages of 0.1, 1.3, 2.2, 2.3, 2.4, the contracts and the reference list, recomputed (coalgebra map and R-matrix of 2.2, Gauss sum of 2.4 at (7,3), centralizer dimensions of 2.3, the obstruction of 3.2 against its Lean statement); 14 printed locators of Zhou v2 and four remarks on the source against the arXiv text; 14 supplier citations of the changed sections against main and the open heads; Suggested.lean elaborates with sorry as the only warning; dependency check 0 problems; the section check's three unresolved lines (BraidedFusionAndModularData 5.5-5.6, defined at the head of the open HopfCentralQuotients pull request named in the description) set aside as false positives; the pull request's title and description against the head.",
+  "text": "22bd488f9bca9810",
+  "supplier_gaps": "add"
+ }
+}
