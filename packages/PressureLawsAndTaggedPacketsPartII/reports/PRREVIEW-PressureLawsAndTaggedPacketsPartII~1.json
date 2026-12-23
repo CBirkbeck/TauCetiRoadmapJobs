@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartII~1",
+  "head": "fa88cf9f3cf562170ba0398e86c21414700ab299",
+  "pr": 8410,
+  "folder": "PressureLawsAndTaggedPacketsPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Stopped at step 0. 2.8(b) (budget 2n log n, exists_decomposition_of_budget), the README's lead headline and a Suggested.lean theorem, is carried by neither formal development: OAI26lib PF/Characters.lean decompose has only the #spots*log 16^(2n) threshold. No refereed source states it (searched), so decision 1 does not cover it. 1.4(c) is Day 1957 (Illinois J. Math. 1). The other headlines and central notions were opened in OAI26lib at 25d68c0 and are covered. The automatic checks were run before stopping: dependency check 0 problems, section check 0 findings, and Suggested.lean and AmenableGroups/Suggested.lean both elaborate with sorry warnings only.",
+  "text": "83c4ef6bf2b39802",
+  "supplier_gaps": "add"
+ }
+}
