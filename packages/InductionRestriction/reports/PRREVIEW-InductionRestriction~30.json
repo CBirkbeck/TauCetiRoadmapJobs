@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~30",
+  "head": "379b3f94abfc40d2d86eb0606d16b95ae8a0973d",
+  "pr": 6769,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 138 changed lines since d778605. Checked the new section 5.4 (library citations, characteristic-zero equivalence elaborated as a separate statement, averaging laws computed, four Checks computed), the ten corrected library names of 5.2, 5.3 and the Layer 5 supplier contract at the pin, the nine #check lines and the module docstring; the previous review's R01, C01-C04, N01-N03 are repaired. Seeded sample falls in changed text only at 5.2 and 5.3 (names only). Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 13 sorry warnings and no other; fingerprint record (5.2, 5.3 editorial) confirmed; no change outside the folder.",
+  "text": "1b38a0db18ca7728",
+  "supplier_gaps": "add"
+ }
+}
