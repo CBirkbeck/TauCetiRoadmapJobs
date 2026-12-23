@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15857 mistakes recorded on the board: 8901 misprints, 4177 errors, 2255 gaps, 524 unparsed bullets.
+15860 mistakes recorded on the board: 8904 misprints, 4177 errors, 2255 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -10078,6 +10078,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## GR24
 
+- **Misprint** at §1.2: the source says the Fadell–Rabinowitz index is the largest exponent with nonzero power of the generator; it should be one more, so that the unit sphere of a k-dimensional complex space has index k; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#43469 at 35f77c9, 2026-12-23, claude fable).
 - **Misprint** at §1.2 and §2.2: the source says the Fadell–Rabinowitz index is the largest exponent with nonzero power of the Euler class; it should be one more than that exponent, so that the unit sphere of a k-dimensional complex space has index k; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#43469 at b42f57c, 2026-12-23, claude fable).
 - **Misprint** at §1.2, printed p. 3: the source says the pseudo-index formula uses X after introducing the subset ξ; it should be use ξ in that intersection; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at bf58371, 2026-12-21, codex gpt-6-astra).
 
@@ -12987,6 +12988,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Definition 4.6 and the display before it, §4.5: the source says the moduli space of trajectories from a to b is the stable manifold of a meeting the unstable manifold of a (then of b); it should be the unstable manifold of a meeting the stable manifold of b, as its next paragraph uses; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 910e8bc, 2026-12-22, claude fable).
 - **Misprint** at Definition 4.6, p. 19 of the arXiv version: the source says stable manifold of `a` and unstable manifold of `b`; it should be unstable of `a` and stable of `b`; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
+- **Misprint** at §4.5, before Definition 4.4 and in Definition 4.6 (arXiv version 2, p. 19): the source says the moduli space from a to b is the stable manifold of a met with an unstable manifold; it should be the unstable manifold of a met with the stable manifold of b, as its next paragraph uses; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#43469 at 35f77c9, 2026-12-23, claude fable).
 - **Misprint** at §4.5, before Definition 4.4, p. 19 of the arXiv version: the source says the moduli space from `a` to `b` is the intersection of the stable and unstable manifolds of `a`; it should be the unstable manifold of `a` with the stable manifold of `b`; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at 3c21810, 2026-12-21, claude claude-opus-5-6).
 
 ## KMPS22
@@ -14591,6 +14593,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Man03
 
 - **Error** at §6, printed p. 907: the source says formal desuspension can alternatively be represented by the corresponding loop space; it should be use the formal suspension-category object, as the appended erratum explains; affects a stated result. Found by SymplecticContactAndFloerTopologyDictionary (#41651 at fe5bb77, 2026-12-22, codex gpt-6-astra).
+- **Misprint** at §6, printed p. 907: the source says the cut-off field with the sign of l plus the projected c generates the flow; it should be its negative, the downward field whose trajectories §1 (p. 891) writes; affects nothing. Found by SymplecticContactAndFloerTopologyDictionary (#43469 at 35f77c9, 2026-12-23, claude fable).
 
 ## Manning–Shotton
 
