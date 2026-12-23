@@ -1,0 +1,1303 @@
+{
+ "roadmap": "NoPatchRuleByDiagonalizationPartIX",
+ "title": "No patch rule by diagonalization, part IX: phase A and the mesoscopic separator",
+ "parent": "NoPatchRuleByDiagonalization",
+ "summary": "Ninth part of the diagonal argument against the patch rule, serving the end goals of DivisorClassesOnSurfacesOverFiniteFields, ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through NoPatchRuleByDiagonalization and NoPatchRuleByDiagonalizationPartX. It proves (I3_φ): given (SR) and (MS), the compression property implies phase A in every reading, and the form given (SR) alone; it closes the class (GA) of graded arithmetic for every cubic budget and the class (MS) of mesoscopic separators given (GA); on the way it develops socket charges, regular looms and the soup of a cut for every separator scheme, buses on the cube with exact weaving, the host as one slab, and the costs of the loom and of its soup, with the 46 budget inequalities stated exactly.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Budget inequalities at a scale",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "theorem",
+     "name": "mesoBudgets",
+     "statement": "At every scale: (M1) 4096 ≤ B(10^24); (M2) 2·B(2·gap) ≤ B(10^902); (M3) 4·B(10^902) ≤ 2^(10^905·T); (M4) 1025^(4096·10^905·T)·(4·B(10^902) + 1) ≤ B(10^950); (M5) B(10^24·32^34) ≤ B(10^100); (M6) 4·2^(B(10^20)) + 1 ≤ 2^(B(10^24)); (M7) 1024·B(10^902) ≤ 2^(B(10^24)); (M8) 4096·10^905·T + 1 ≤ B(10^24).",
+     "hypotheses": [
+      "a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorMeso.lean (budget, meso); D/MesoSpec.lean (Scale.mesoNames, mesoShrink, mesoSize, mesoBudget, mesoWidth)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "roomM5",
+       "kind": "computation",
+       "statement": "10^24·32^34 ≈ 1.4966·10^75 ≤ 10^100; grade 50 fits (1.809·10^99), grade 51 does not (5.79·10^100)."
+      },
+      {
+       "name": "roomM4",
+       "kind": "computation",
+       "statement": "10^950/(45056·10^905 + 10^902) ≈ 2.22·10^40."
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "kind": "theorem",
+     "name": "cutBudgets",
+     "statement": "At every scale: (L1) for v ≤ N·B(peak + 10^20), v + B(10^950)·N·L ≤ B(2·gap)·N·B(peak − 3·gap/2) = N·B(peak + gap/2); (L2) for c ≤ N·B(peak − 3·gap/2) and d ≤ B(1), (c + 1)(1 + d) + 2N + 2c ≤ N·B(peak − gap).",
+     "hypotheses": [
+      "a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseALoom.lean (sparse_result), implicit goals"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.3",
+     "kind": "theorem",
+     "name": "hostBudgets",
+     "statement": "At every scale, with z = peak + 10^10: (A1) 3L + 2 + L·n ≤ B(z); (A2) (D + 1)·2^(n·L·N) ≤ 2^(N·B(z)); (A3) N·B(z)·B(1) ≤ N·B(peak + 10^20); (A4) N·B(z) + 2 ≤ N·B(z)·B(1); (A5) B(peak + 10^9) ≤ B(10^1200); (A6) for A ≤ B(z), (A + B(10^1200) + 6)^4 ≤ B(10^1300), and B(50) + 10 ≤ B(100).",
+     "hypotheses": [
+      "a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseA.lean (arity_bound, calls written; bounded, near, host_slab implicit)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.4",
+     "kind": "theorem",
+     "name": "loomCostBudgets",
+     "statement": "At every scale, with Q₉ = B(10^9), R₁₀ = B(10^10), Z₁₂ = B(10^12), k_L = B(10^20), w° = B(1000): (F1) 2(B(200) + 2) ≤ w°; (F2) 2^Q₉ ≤ 2^k_L; (S1) B(200) ≤ w°; (S2) D ≤ 2^Q₉; (S3) 2D ≤ 2^Q₉; (S4) D + 2^(B(1)) ≤ 2^Q₉; (S5) 2D + 2^(B(1)) ≤ 2^Q₉; (C1) 5(3L + 2) ≤ Q₉; (C2) 7L² + 12L + 7 ≤ R₁₀; (C3) Q₉ + 4(R₁₀ + 1) + 1 ≤ k_L; (C4) 2L + 2 ≤ Q₉; (C5) 3(Q₉ + 2) ≤ R₁₀; (C6) (Q₉ + 2)((Q₉ + 2)(R₁₀ + 3(Q₉ + 2)) + 3) ≤ Z₁₂; (C7) Q₉ + B(200) + 2 ≤ k_L; (C8) 1 ≤ k_L; (C9) (Q₉ + 2)(Q₉ + R₁₀ + 4) ≤ k_L; (C10) (Q₉ + 2)(Q₉ + Z₁₂ + 4) ≤ k_L.",
+     "hypotheses": [
+      "a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseALoomHost.lean (link and fast written; narrow, preamble, test, exp_bound, charge_bound, fast implicit)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "leastRoom",
+       "kind": "computation",
+       "statement": "The smallest margin is B(800), in (S1) and (F1)."
+      }
+     ]
+    },
+    {
+     "id": "0.5",
+     "kind": "theorem",
+     "name": "soupCostBudgets",
+     "statement": "At every scale, with k_L = B(10^20), k° = B(10^100), w° = B(1000): (W1) B(1) ≤ w°; (W2) k_L ≤ B(10^200); (D1) 6k_L + 6k° + 31 ≤ B(10^200); (D2) 3(B(10^20) + 3) ≤ B(10^200); (D3) L + 4 ≤ k_L; (D4) B(1) + 1 ≤ k_L; (D5) 30k_L + 18k° + 119 ≤ B(10^200); (D6) k° ≤ B(10^200); (D7) B(1) ≤ k_L; (D8) 3k_L + 10 ≤ B(10^200); (D9) 2k_L + 2 ≤ B(10^200).",
+     "hypotheses": [
+      "a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseASpeed.lean (tiny_fast and fastA written; row_fast, tiny_fast, fastA implicit)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "leastRoom",
+       "kind": "computation",
+       "statement": "The smallest margin is B(999), in (W1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Graded arithmetic",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "CubicBudget",
+     "statement": "A budget (w, f) has f(n) ≥ 4096 and f(n)^32 ≤ f(n + 1); a cubic budget has f(n) ≥ 4096 and f(n)^3 ≤ f(n + 1). At grade n with input bits A: recognised, accessible, query, amount. For every cubic budget: f(n)^j ≤ f(n + 1) for j ≤ 3 (j ≤ 32 for budgets); 4096·f(n) ≤ f(n + 1); f(n) < f(n + 1); f(n) + f(m) + 1 ≤ f(max(n, m) + 1) and three terms likewise; k ≤ f(n), l ≤ f(n)² give k·l ≤ f(n + 1); k ≤ f(0) gives k·(f(n) + 1) ≤ f(n + 1).",
+     "hypotheses": [
+      "f(n) ≥ 4096 and f(n)^3 ≤ f(n + 1) for every n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorGraded.lean (Graded.Budget, Source, Recognize, Access, Query, Amount, Budget.pow', jump, mono, base, left, right, add_two, add_three, square, repeat_cost, repeats)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [
+      {
+       "name": "monotone",
+       "role": "monotonicity",
+       "statement": "what holds at grade n holds at every higher grade"
+      },
+      {
+       "name": "congr",
+       "role": "extensionality",
+       "statement": "a query stays a query when the predicate is replaced by an equivalent one"
+      },
+      {
+       "name": "amountDigits",
+       "role": "evaluation",
+       "statement": "an amount at grade n is at most 2^(f(n)), its digits from f(n) + 1 on vanish"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cubicWider",
+       "kind": "non-example",
+       "statement": "f(n) = 4096^(3^n) is a cubic budget and not a budget: f(0)^32 = 2^384 > 2^36 = f(1)."
+      },
+      {
+       "name": "floorNeeded",
+       "kind": "non-example",
+       "statement": "f(n) = 2^(3^n) grows cubically but 4096·f(0) = 8192 > 8 = f(1)."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "gradeRules",
+     "statement": "For a cubic budget: monotonicity in the grade; queries (constant at 0, ¬ at n + 1, ∧ ∨ → at max + 1, ∀ ∃ over #I ≤ f(0) at n + 1); accessible maps (pair at max + 1, components and entries at the same grade, g = g′ at max + 1, g = y₀ at n + 1, selector at max of three + 1); recognition (product at max + 1, family over #I ≤ f(0) at n + 1); amounts (constant k ≤ 2^(f(0)) at 0, selector at max + 1); given (GA) at (w, f): value of a map into [k] accessible at n is an amount at n, x + y at max + 1, k·x at n + 1, comparisons queries at max + 1.",
+     "hypotheses": [
+      "(w, f) cubic budget",
+      "input bits A on Σ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorGraded.lean (Recognize.*, Query.*, Access.*, Amount.*)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.8",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.3",
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "graded_numeric",
+     "statement": "(GA) holds at every cubic budget: (1) for k ≤ 2^(f(0)) the binary presentation of [k] is recognised at grade 1; (2) the value of a map into [k] accessible at n is an amount at n; (3) sums of amounts at n and products by k ≤ 2^(f(0)) are amounts at n + 1; (4) comparisons <, ≤, = of amounts at n are queries at n + 1. In particular the class (GA) of NoPatchRuleByDiagonalization §4.1 holds.",
+     "hypotheses": [
+      "(w, f) cubic budget"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorNumeric.lean (Graded.cost, Graded.Numeric.assemblyStep); D/SeparatorGraded.lean (Numeric)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.4",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "costsAt4096",
+       "kind": "computation",
+       "statement": "At f = 4096 the costs 33,587,206, 234,987,532, 33,591,305, 33,591,306 and 33,579,012 are below 1024·f² = 17,179,869,184 < f³."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The separator tests in the bit language",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "envPresentation",
+     "statement": "Presentations by juxtaposition of parent labels, sum rows for (M, 4), headers, round labels, round inputs, separator labels for (M, t) and inputs; the environment presentation of c, of length len c + 4(len c + 2), fast at 5k + 24 when c is fast at k; informed environments at grade n.",
+     "hypotheses": [
+      "M, t ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorFast.lean (Info, label, sumRow, header, round, roundInput, alphabet, input); D/MesoSpec.lean (Codec.env, Codec.len_env, Codec.Fast.env, Codec.easy_env_iff)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.3",
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §1.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §7.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §7.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §7.3"
+     ],
+     "api": [
+      {
+       "name": "easy_env_iff",
+       "role": "universal property",
+       "statement": "a map into environments is easy at cost k iff its own label and each (partner's label, partner's port) are"
+      },
+      {
+       "name": "len_env",
+       "role": "evaluation",
+       "statement": "length len c + 4(len c + 2)"
+      },
+      {
+       "name": "Fast.env",
+       "role": "compatibility",
+       "statement": "fast at 5k + 24 when c is fast at k"
+      }
+     ],
+     "tests": [
+      {
+       "name": "length",
+       "kind": "computation",
+       "statement": "for len c = 3 the length is 23"
+      },
+      {
+       "name": "stats",
+       "kind": "computation",
+       "statement": "2 + 3·1024 = 3074 statistics"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "separatorGrades",
+     "statement": "For a cubic budget, with room 1024·Q ≤ 2^(f(0)): (i) labels for (M, t) recognised at 8 if 4M + 1 ≤ 2^(f(0)), t + 1 ≤ f(0); (ii) parent test at 23; (iii) sum check at 28; (iv) masking informed at 14; (v) load an amount at 14; (vi) counts a query at 19; (vii) weight an amount at 24; (viii) Hit a query at 18; (ix) check a query at 24; (x) round test at 31; (xi) separator test at 34 (t ≤ f(0)).",
+     "hypotheses": [
+      "(w, f) cubic budget",
+      "room where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorFast.lean (recognize, add4, parentTest, sumTest, mask, load, counts, weight, hit, check, roundTest, test)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §1.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §5.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §6.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §6.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §7.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §7.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §7.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "slack",
+       "kind": "computation",
+       "statement": "only (ii) has slack: 22 reached, 23 stated"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The mesoscopic separator",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "cheapSeparator",
+     "statement": "For a cubic budget with 4M + 1 ≤ 2^(f(0)), 1024·Q ≤ 2^(f(0)), t + 1 ≤ f(0) and k ≥ f(34): labels for (M, t) fast with width w and cost k; key κ_t easy; separator test for Q derivable from the environment presentation of inputs (name, label).",
+     "hypotheses": [
+      "(w, f) cubic budget",
+      "4M + 1 ≤ 2^(f(0))",
+      "1024·Q ≤ 2^(f(0))",
+      "t + 1 ≤ f(0)",
+      "k ≥ f(34)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorMeso.lean (Separator.Fast.cheap)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §7.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "mesoBudget",
+     "statement": "At a scale, (B(1000), n ↦ B(10^24·32^n)) is a budget with f(n)^32 = f(n + 1).",
+     "hypotheses": [
+      "a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorMeso.lean (Separator.Fast.base, budget, fuel_low)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalization §4.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equality",
+       "kind": "computation",
+       "statement": "f(1) = B(32·10^24) = f(0)^32"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "hasMeso",
+     "statement": "Given (GA), (MS) holds: at every scale the certified separator of Part III §7.3 for (M°, Q°, b°) with t° = 4096·b° is a separator scheme for (M°, a°, K°) whose label presentation is fast with width w° and cost k°, key easy, test derivable from the environment presentation of inputs; with 1.3, (MS) holds.",
+     "hypotheses": [
+      "a scale",
+      "(GA)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorMeso.lean (Q, depth, meso, HasMeso.assemblyStep); D/MesoSpec.lean (MesoScheme, HasMeso); D/SeparatorConstruction.lean (scheme)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.3",
+      "target:2.1",
+      "target:3.1",
+      "target:3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §7.3",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "blockSize",
+       "kind": "computation",
+       "statement": "the separator's own constant is about 2^(4.1·10^909·T), 4096·log₂1025 ≈ 40965.77, far below K° = B(10^950)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Socket charges",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "socketCharge_le_iff",
+     "statement": "Define pulse(κ) = e_κ − e_κ̄ and the socket charge χ_s(r) = Σ_j pulse(s(r, j)). For records with sockets over any set Y of keys and a finite multiset m: Σ_(r∈m) χ_s(r) ≤ 0 at every socket iff m is balanced.",
+     "hypotheses": [
+      "records with sockets over a set Y"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SocketCharge.lean (pulse, socketCharge, pulse_swap, sum_pulse, sum_socketCharge, socketCharge_le_iff)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "mathlib:Multiset",
+      "mathlib:Finsupp"
+     ],
+     "api": [
+      {
+       "name": "pulse_swap",
+       "role": "symmetry",
+       "statement": "pulse(κ̄) = −pulse(κ)"
+      },
+      {
+       "name": "sum_pulse",
+       "role": "evaluation",
+       "statement": "the sum at κ is #(sockets = κ) − #(sockets = κ̄)"
+      },
+      {
+       "name": "load_pulse",
+       "role": "bound",
+       "statement": "load 2 if κ ≠ κ̄, else 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "balancedRecord",
+       "kind": "computation",
+       "statement": "(a,b),(b,a),(c,c),(c,c): charge 0, balanced"
+      },
+      {
+       "name": "unbalanced",
+       "kind": "non-example",
+       "statement": "(a,b),(a,b),(b,a),(c,c): charge 1 at (a,b)"
+      },
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "5,000 random multisets, 3,820 balanced, the equivalence holds"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "emits_socketCharge",
+     "statement": "If Y is finite and presented and every s(·, j) is easy with width w and cost k ≥ 1 into the product presentation, χ_s is emitted with width w and cost 8k.",
+     "hypotheses": [
+      "Y finite, presented",
+      "k ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SocketCharge.lean (emits_pulse, emits_socketCharge)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.2",
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kPositive",
+       "kind": "non-example",
+       "statement": "a constant socket (a,b), a ≠ b, is easy at cost 0 but χ_s ≠ 0 is not emitted at cost 0"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "socketCharge_sparse",
+     "statement": "If G on finite V realises f : V → X and key : X → Z, Σ_z load(Σ_(key(f v)=z) χ_s(f v)) ≤ 2·#{darts with keys differing at their ends}, for every set Y of keys.",
+     "hypotheses": [
+      "G realises f",
+      "V finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SocketCharge.lean (load_pulse, sum_filter_post, socketCharge_sparse)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.6",
+      "mathlib:Finsupp.support_add"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "edge",
+       "kind": "computation",
+       "statement": "one edge between two keys: 4 ≤ 4; one key: 0 ≤ 0"
+      },
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "3,000 random maps with at most six vertices; equality in 1,280"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Regular looms and the soup of a cut",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "Loom.Regular",
+     "statement": "Neat labellings (woven, injective, unique map, connected, (N·L)-sparse); regular looms; passing the checks.",
+     "hypotheses": [
+      "a loom ℒ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseALoom.lean (Loom.Neat, Loom.Regular, Loom.Checks, Loom.Valid)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §3.5",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [
+      {
+       "name": "valid_iff",
+       "role": "characterisation",
+       "statement": "valid iff passes the checks and weavable"
+      }
+     ],
+     "tests": [
+      {
+       "name": "uniqueMap",
+       "kind": "non-example",
+       "statement": "a one-vertex labelling under the test accepting everything is woven on all ten one-vertex maps, so not neat"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "theorem",
+     "name": "card_range_le_half_cross_add_one",
+     "statement": "If G on finite V is connected, κ : V → I takes at most cross(κ)/2 + 1 values, in particular at most cross(κ) + 1.",
+     "hypotheses": [
+      "G connected",
+      "V finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/SeparatorSpec.lean (Map.cross, Map.card_range_le_cross_add_one)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization Layer 2",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+      "mathlib:SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exhaustive",
+       "kind": "computation",
+       "statement": "all connected maps on ≤ 3 vertices (10, 664, 119,232) and κ into 3 values; equality in 914,214 cases"
+      },
+      {
+       "name": "disconnected",
+       "kind": "non-example",
+       "statement": "two all-stub vertices, κ = (0,1): 2 values, cross 0"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "construction",
+     "name": "CutParams.soup",
+     "statement": "The soup S(𝒮, ν) of a separator scheme 𝒮 for (M, a, K) with finite alphabet and injective ν : R → [M]: rows good environments of colours, keys [M], coordinates receipts ⊔ Δ ⊔ sockets, charges money + loom charges + socket charge, processor charges ticket_(−1), thresholds 0, cap N·B(peak + 10^20).",
+     "hypotheses": [
+      "𝒮 separator scheme for (M, a, K)",
+      "ν injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseALoom.lean (CutParams, good, Row, base, key, sock, Receipt, ticket, money, CutParams.soup)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "target:5.1",
+      "roadmap:NoPatchRuleByDiagonalization §2.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.5",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "soup_val",
+     "statement": "(i) valid in S(𝒮, ν) iff bases pass the checks and balanced; (ii) for ℒ regular, bases give a bijection of valid multisets keeping exponents and weights, so S_φ = ℒ_φ in every reading; (iii) at (M°, a°, K°) with #Δ ≤ B(1), S is small of type A; (iv) generally at most K rows per key and group sparsity ≤ (c + 1)(1 + #Δ) + 2N + 2c with a·c ≤ #V + K·N·L.",
+     "hypotheses": [
+      "ℒ regular for (ii)–(iv)",
+      "#Δ ≤ B(1) for (iii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseALoom.lean (money_le_iff, soup_valid_iff, of_match, flatten_valid, lift_neat, bijective_flatten, soup_val, sum_key_load_le, money_sparse, sparsity_le, sparse_result, smallA)"
+     },
+     "prerequisites": [
+      "target:0.2",
+      "target:4.1",
+      "target:4.3",
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "roadmap:NoPatchRuleByDiagonalization §2.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.5",
+      "roadmap:NoPatchRuleByDiagonalizationPartVIII §0.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §0.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "receipts",
+       "kind": "non-example",
+       "statement": "two marked labels for one processor, and the empty multiset, fail at a receipt"
+      },
+      {
+       "name": "cutSize",
+       "kind": "computation",
+       "statement": "margin 2^((5·10^899 − 1)T − 3) in (iii)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Buses and deals on the cube",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "query_inj",
+     "statement": "Headers of length ℓ_h = 3L + 2, arity A = ℓ_h + L·n, early and cable terminals; q injective; distinct calls have distinct query families at every x.",
+     "hypotheses": [
+      "a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseABus.lean (headerLen, arity, headerBit, early, cable, ask, terminal_cases, ask_inj, Call, query, query_inj); D/HostCodec.lean (header_len)"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "pinNeeded",
+       "kind": "non-example",
+       "statement": "a query without the pin identifies (i, c) and (i′, c)"
+      },
+      {
+       "name": "clog",
+       "kind": "computation",
+       "statement": "⌈log₂(D+1)⌉ = 2L + 1; 2L digits miss D"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "Bus",
+     "statement": "A bus (Δ, 𝒦, Γ); records (h, ρ); marked; bonus; slots; fits; internal; bridge; linked; preamble.",
+     "hypotheses": [
+      "Δ finite",
+      "𝒦 kit on A terminals"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseABus.lean (Bus, Record, marked, bonus, offset, Preamble, Slot, Fits, Internal, Bridge, Linked)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.3",
+     "kind": "construction",
+     "name": "Bus.loom",
+     "statement": "The loom of a bus: test = preamble and links at every port; mark; label (p, β); charges χ + bonus with u(i) = −g(δ)i − l(δ); exponent bonus with u(i) = −i plus χ(τ); weight of ρ.",
+     "hypotheses": [
+      "a bus"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseABus.lean (Bus.loom)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneBonus",
+       "kind": "non-example",
+       "statement": "bonus at every marked record would multiply the offset by N"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "definition",
+     "name": "Bus.Deal",
+     "statement": "Deals, records, cost, acceptance, exponent; bounded and correct buses.",
+     "hypotheses": [
+      "a bus"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseABus.lean (Deal, records, cost, Accepted, exponent, Bounded, Correct)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.1",
+      "target:6.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.5",
+     "kind": "theorem",
+     "name": "loom_val",
+     "statement": "(i) marked records (p, x(p)) once; total charge cost − g·i − l; exponent sum = exponent; ≤ 0 iff accepted; (ii) records injective; (iii) bounded ⇒ passes checks iff accepted; (iv) bounded and correct ⇒ regular, valid iff accepted, value = Σ_calls BV_Γ(𝒦,…,𝒦; queries, −i).",
+     "hypotheses": [
+      "a bus",
+      "bounded and correct for (iv)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseABus.lean (records_inj, sum_bonus, sum_exp, accepted_iff, checks_iff, regular, valid_iff, loom_val)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.1",
+      "target:6.3",
+      "target:6.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.5",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §0.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "offsetSign",
+       "kind": "computation",
+       "statement": "g = 1, l = 0, i = 2: accepted iff c ≤ 2, charge c − 2"
+      },
+      {
+       "name": "exponent",
+       "kind": "computation",
+       "statement": "exponent −2 weighs 1/4 dyadically, 0 modulo 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Weaving",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "extract",
+     "statement": "A woven labelling whose marked labels are the (p, x(p)) splits into panels G_p with configurations at the queries of a call; every valid multiset is the records of a deal.",
+     "hypotheses": [
+      "f woven on G, V finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseAWeave.lean (Snapshot, inner_flip, rooted, panel, head_eq, pair, call, valid, deal_records, extract)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "target:6.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §5.1",
+      "roadmap:PlanarPricesInPositiveCharacteristic §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §0.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "Run.neat",
+     "statement": "Runs: the configurations of a deal on panels joined by the cable assembly are woven, injectively, on exactly one map; given (SR) the weaving is neat.",
+     "hypotheses": [
+      "a deal",
+      "(SR) for neatness"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseAWeave.lean (Run, exists_run, tab_f, inj, woven, unique, neat); D/DiskCable.lean (neighbor_const, joinCables, joinCables_preconn, joinCables_limited)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:6.1",
+      "target:6.2",
+      "target:6.3",
+      "target:6.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §5.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §0.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "reversal",
+       "kind": "non-example",
+       "statement": "a bridge k ↦ k would extract contents with c_p(j, k) = c_(ν(p,j))(j, k), which for n ≥ 2 need not be wirings: c_p(j, k) = [k = 0] satisfies it and fails c_p(j, 0) = c_(ν(p,j))(j, n − 1); contents constant in k satisfy both"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "Bus.correct",
+     "statement": "Given (SR), every bus is correct.",
+     "hypotheses": [
+      "(SR)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseAWeave.lean (Bus.correct)"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.2",
+      "roadmap:NoPatchRuleByDiagonalization §4.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "One compression of a fast host",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "host_slab",
+     "statement": "For every fast host F some slab with A terminals, within size B(10^1300) and width B(100), has S(q(u)) = F(u).",
+     "hypotheses": [
+      "a scale",
+      "F fast"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseA.lean (arity_pos, arity_bound, ask_easy, ask_sum, host_slab); D/HostCodec.lean (fast_invocCodec)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:6.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §6.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartV §0.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "sum_host",
+     "statement": "If S(q(u)) = F(u) for every invocation, F_φ(x) = Σ_calls ω_φ(−i)·Π_p S(query at p).",
+     "hypotheses": [
+      "S(q(u)) = F(u)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseA.lean (Works, sum_host)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "near",
+     "statement": "Given (SR), for a compression of (S) at (peak + 10^10, 100) the bus is bounded and F_φ(x) is 1/4-near its loom value at every x.",
+     "hypotheses": [
+      "(SR) for nearness",
+      "S(q(u)) = F(u)",
+      "a compression of (S)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseA.lean (total, calls, bus, bounded, near)"
+     },
+     "prerequisites": [
+      "target:0.3",
+      "target:6.5",
+      "target:7.3",
+      "target:8.2",
+      "roadmap:NoPatchRuleByDiagonalization §1.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "errorBudget",
+       "kind": "computation",
+       "statement": "2^(N·B(z)) calls at err(N·B(z)·B(1)) each give err(2) = 1/4 by (A4)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "9",
+   "title": "Fast looms from small buses",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "definition",
+     "name": "Bus.Small",
+     "statement": "#Δ ≤ B(1), ≤ 2^(B(200)) records, |χ| ≤ 2^(B(1)), |g| ≤ 1, |l| ≤ D; the bus of 8.3 is small.",
+     "hypotheses": [
+      "a bus"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseALoomHost.lean (Bus.Small); D/PhaseA.lean (small)"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:8.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.2",
+     "kind": "definition",
+     "name": "Loom.Fast",
+     "statement": "A loom with a presentation c is fast when #Δ ≤ B(1), c fast, test derivable from the environment presentation, mark, weight, exponent, charges derivable and label easy, with width w° and cost k_L, and |exponents|, |charges| ≤ 2^(k_L).",
+     "hypotheses": [
+      "a loom with a presentation"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseASpeed.lean (Scale.loomBudget, Loom.Fast)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "9.3",
+     "kind": "theorem",
+     "name": "Small.fast",
+     "statement": "The loom of a small bus is fast (labels by header then record number), with exponents and charges at most 2^(B(10^9)). Bounds in full; costs an outline.",
+     "hypotheses": [
+      "a small bus"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseALoomHost.lean (recordCodec, tile_len, narrow, preamble, link, test, exp_bound, charge_bound, fast)"
+     },
+     "prerequisites": [
+      "target:0.4",
+      "target:2.1",
+      "target:6.1",
+      "target:6.3",
+      "target:9.1",
+      "target:9.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.8",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartV §0.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "expBound",
+       "kind": "computation",
+       "statement": "D + 2^(B(1)) ≤ 2^(2L+1) and 2L + 2 ≤ B(10^9)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "10",
+   "title": "Fast soups from fast regular looms",
+   "targets": [
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "exists_soup",
+     "statement": "Given (MS), a regular fast loom has a soup, small and fast of type A, with the same value at every x in every reading. Value and smallness in full; fastness an outline.",
+     "hypotheses": [
+      "(MS)",
+      "ℒ regular and fast"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseASpeed.lean (row_fast, ticket_easy, tiny_fast, fastA, Loom.exists_soup)"
+     },
+     "prerequisites": [
+      "target:0.5",
+      "target:2.1",
+      "target:4.2",
+      "target:5.3",
+      "target:5.4",
+      "target:9.2",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.5",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.5",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "11",
+   "title": "Phase A",
+   "targets": [
+    {
+     "id": "11.1",
+     "kind": "theorem",
+     "name": "compressionImpliesPhaseA",
+     "statement": "Given (SR) and (MS), in every reading φ, CP_φ implies PA_φ: (I3_φ).",
+     "hypotheses": [
+      "(SR)",
+      "(MS)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseA.lean (PhaseA.final, CompressionImpliesPhaseA.stepFlavor, CompressionImpliesPhaseA.assemblyStep); D/Final.lean (PhaseA, CompressionImpliesPhaseA)"
+     },
+     "prerequisites": [
+      "target:6.5",
+      "target:7.3",
+      "target:8.1",
+      "target:8.3",
+      "target:9.1",
+      "target:9.3",
+      "target:10.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalization §4.2",
+      "roadmap:NoPatchRuleByDiagonalization §4.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "threshold",
+       "kind": "characterisation",
+       "statement": "T₀ is that of CP_φ at (10^1300, peak + 10^10, 100)"
+      },
+      {
+       "name": "classes",
+       "kind": "characterisation",
+       "statement": "(SR) enters through 7.3 only, (MS) through 10.1 only"
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "compressionImpliesPhaseA_of_sparse",
+     "statement": "Given (SR), in every reading φ, CP_φ implies PA_φ.",
+     "hypotheses": [
+      "(SR)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "written here; terms supplied together in lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/NoPatch.lean (no_patch)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:3.3",
+      "target:11.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "Layer 2",
+    "§2.3",
+    "§3.1",
+    "§3.3",
+    "§3.4",
+    "§3.5",
+    "§4.1",
+    "§4.2",
+    "§4.3"
+   ],
+   "what": "readings, nearness, scales, the bit language, port maps, cuts, values of soups and hosts, sockets, kits, slabs, compression, looms, the named classes, PA_φ and (I3_φ)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartII",
+   "sections": [
+    "§5.1",
+    "§4.3"
+   ],
+   "what": "cable assemblies over the cube: constancy, connectedness, limitation; the route of (SR) as comparison"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIII",
+   "sections": [
+    "§1.2",
+    "§2.1",
+    "§2.2",
+    "§5.1",
+    "§6.1",
+    "§6.2",
+    "§7.1",
+    "§7.2",
+    "§7.3"
+   ],
+   "what": "the radius-one tests and the certified separator at every admissible (a, Q, b, K)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIV",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.8",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§3.3",
+    "§3.4",
+    "§3.5",
+    "§4.1",
+    "§4.2",
+    "§4.6",
+    "§6.4",
+    "§8.1"
+   ],
+   "what": "rules of derivation with costs, presentations, arithmetic, emissions, loads, the slab theorem, the order of monomials"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartV",
+   "sections": [
+    "§0.1"
+   ],
+   "what": "fastness of the presentations of pins, headers, cables and arguments of a host"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVII",
+   "sections": [
+    "§0.1",
+    "§1.1",
+    "§1.3"
+   ],
+   "what": "facts (M1)-(M5) on multisets of values; configurations of kits; a nonzero balanced multiset with one root is a configuration at exactly one input"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVIII",
+   "sections": [
+    "§0.1"
+   ],
+   "what": "environment sockets over any alphabet"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§2.2",
+    "§2.4"
+   ],
+   "what": "environments, tests, sparseness, cuts, separator schemes, amounts, classes (b), (f), (g); the input (d_m) for comparison"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§8.1"
+   ],
+   "what": "soups, hosts, smallness and fastness of types A and B; the input (d) for comparison"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartX",
+   "what": "(GA) (1.3), (MS) (3.3), (I3_φ) (11.1) in its final assembly; socket charges 4.1 and 4.2 in phase B"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "what": "names (GA), (MS), (I3_φ) and plans the regularity of looms and their passage to soups for this part"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "what": "states (GA), (MS) (§2.2(f)-(g)) and (d_m) (§2.4) with outlines or locators"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "what": "states the input (d) of §8.1 with a locator"
+  }
+ ],
+ "gaps": []
+}
