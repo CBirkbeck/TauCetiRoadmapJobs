@@ -325,13 +325,15 @@
       "roadmap:ArithmeticTensorProductFormula §1.1",
       "roadmap:ArithmeticTensorProductFormulaPartII §6.1",
       "mathlib:MvPolynomial",
+      "mathlib:MvPolynomial.vars_map",
+      "mathlib:MvPolynomial.vars_map_of_injective",
       "mathlib:EReal"
      ],
      "api": [
       {
        "name": "tapBill_finite",
        "role": "evaluation",
-       "statement": "Under TapGood (resp. SplitGood) the bill is a finite integral ≥ 0: the integrand is bounded and vanishes near 0, and Λ is finite off balls about 0."
+       "statement": "Under TapGood (resp. SplitGood) the bill is a finite integral ≥ 0: the integrand is bounded and vanishes near 0, and Λ is finite off balls about 0: in dimension m ≥ 1 the points at distance > ρ lie in the 2m half-spaces {±⟨e_j, ·⟩ > ρ/√m}, of total mass 2m·√m/ρ by the half-space masses of PressureLawsAndTaggedPackets §1.2."
       },
       {
        "name": "atMost_iff",
@@ -341,7 +343,7 @@
       {
        "name": "has_mono",
        "role": "structure",
-       "statement": "Has is monotone in the tape; Free contains Has; used is additive and pull-back invariant."
+       "statement": "Has is monotone in the tape; Free contains Has; used is additive; pulling a tape back along g : β → α gives a used set contained in used(t) (Mathlib MvPolynomial.vars_map), with equality when g is surjective, as for the bijections of pull and the projections of prod (MvPolynomial.vars_map_of_injective; a split keeps its row name)."
       }
      ],
      "tests": [
@@ -359,6 +361,11 @@
        "name": "sensor convention",
        "kind": "computation",
        "statement": "Band (1, 2), centre 0, size 1: minus = (core(−1), 2), plus = (core(1), −1)."
+      },
+      {
+       "name": "pull-back loses variables",
+       "kind": "non-example",
+       "statement": "α = {1, 2}, β = {1}, g(1) = 1, z = 1_{2}·X_r: the tape {tap(z, p)} has used = {r}; its pull-back along g has the coefficient 0, signal 0 and used = ∅ ⊆ {r}."
       }
      ]
     },
@@ -858,7 +865,7 @@
     "§1.2",
     "§2.5"
    ],
-   "what": "scenes, frames, M_F, site_F; Λ; certificates and their bound; conventions on bands and places"
+   "what": "scenes, frames, M_F, site_F; Λ; certificates and their bound, read for any bands (the condition b_i ≤ p·a_i of §2.5 concerns spread families); conventions on bands and places"
   },
   {
    "roadmap": "ArithmeticTensorProductFormula",

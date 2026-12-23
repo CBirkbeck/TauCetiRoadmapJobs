@@ -19,16 +19,16 @@ Below, Layer 1 states sites and steps, configurations, the cost class, means, en
   - OAI26RHE is the manuscript, cited by printed numbers. OAI26lib is its formal library at commit 25d68c0; its locators are paths under lean/OAI/NumberTheory/RankCircuits (abbreviated as below) followed by declaration names, written in plain type. They are the library's names, not Lean names of this roadmap. Both are machine-written and unrefereed.
   - Abbreviated folders: CF = Config, CH = Chip, PF = PF, AE = Aero, all under RankCircuits.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections and earlier sections. *T2*: the statement is exact; the route is an outline naming the library's steps in order with what each takes, and the detailed proof is the collection's at the files named. "Proved in the collection's Lean development" means that the library has a declaration with a closed term for the statement; nothing is built here, and no statement rests on the library being free of sorry. A section without a theorem has status *definition*; 3.12 is a *comparison*.
-- **Numbering.** The filed text of this roadmap numbers its sections §1–§12; other parts of the family cite those numbers. Here the minor id is the filed number:
+- **Numbering.** The other parts of the family cite the sections of this roadmap by the numbers §1–§12. Here the minor id is that number:
 
-  | Filed | Here | Subject |
+  | Family | Here | Subject |
   | --- | --- | --- |
   | §§1–5 | 1.1–1.5 | sites, steps, mixes; configurations; the cost class; means; engines and chip agreement |
   | §§6–9 | 2.6–2.9 | states and representatives; menus and formulas; characters over places; the product formula |
   | §§10–12 | 3.10–3.12 | inner tolls; costs from a formula; the manuscript |
   | — | 1.13 | modular comparison and modular prices of a scene |
 
-  A citation "§n" or "§n(x)" in the other parts of the family means the section with minor id n here and its clause (x). The filed clause labels are kept; the added clauses are 1.4(c), 2.8(b), 3.11(c) and the API bullets.
+  A citation "§n" or "§n(x)" in the other parts of the family means the section with minor id n here and its clause (x). The clause labels follow that numbering; 1.4(c), 2.8(b), 3.11(c) and the API bullets extend it.
 - **Fields and places.**
   - K is a field. O_K is Mathlib's `NumberField.RingOfIntegers`, the integral closure of ℤ in K, defined for every field. When K is a number field, n_K = [K : ℚ], and Arch K is the set of ring maps K → ℂ (embeddings, not places), as in the Conventions of PressureLawsAndTaggedPackets.
   - A *finite place* is v = (p, ι_v) with p prime and ι_v : K → ℂ_p a ring map, ℂ_p being Mathlib's `PadicComplex`, with |p| = 1/p. Distinct embeddings over one prime ideal are distinct finite places. The *places* of K are the members of Arch K and the finite places.
@@ -111,7 +111,7 @@ Let S be a scene and K a number field. The definitions are these.
 - *Flavours.* The flavours of K are cold, fin(v) for a finite place v, and arch(σ) for σ ∈ Arch K. Cold and fin(v) are *nonarchimedean*. C_σ stands for C_arch(σ).
 - *Fees.* Fees give a real fee(b, f) ≥ 0 for every finite nonempty α, band b and f : α → O_K. For a configuration x, total(x) is the sum over the sensors z of x, with multiplicity, of fee(b_z, f_z).
 - *Clusters.* For a finite set I, bands b_i, readings z_i : α → O_K and s ∈ ℝ, cluster(b, z, s) = record(0, id) + record(core(−s), id) + Σ_i mask(b_i, z_i, 0, s).
-- *Certificates.* A certificate at σ ∈ Arch K for (b, z, u, d), where u : α → B maps into any set B and d is real, and its bound bound(c), are those of PressureLawsAndTaggedPackets §2.5 for the family (b_i, z_i), with u in place of the reading r there; that section asks nothing of the values of r.
+- *Certificates.* A certificate at σ ∈ Arch K for (b, z, u, d), where the b_i are any bands, u : α → B maps into any set B and d is real, and its bound bound(c), are those of PressureLawsAndTaggedPackets §2.5 for the family (b_i, z_i), with u in place of the reading r there; that section asks nothing of the values of r, and the condition b_i ≤ p·a_i of its opening sentence concerns spread families and is not asked here.
 
 **Definition.** *Costs* C over (S, K) give a real C_v(x) for every finite nonempty α, flavour v and configuration x on α, with the following laws. In them x, x′ and z are configurations on α, y is a good configuration on α, y′ is a configuration on a finite nonempty β, and the hypotheses are in brackets.
 
@@ -258,11 +258,11 @@ Let S be a scene, K a field, L a normed field, v : K → L a ring map and R a se
 **Definition.** *Chip agreement.* Let K be a number field. Costs C over (S, K) (1.3) and an embedding v : K → ℂ_p *agree* if for every infinite set R there are a set I (in the next universe), engines E_i over R at v (i ∈ I) and a mean on I (1.4) such that, for every finite nonempty α and valid c on α, i ↦ E_i(c, empty tape) is real-valued and bounded and its mean is C_fin((p, v))(c).
 
 API.
-- *Bills are finite under goodness.* Under TapGood(A, p) the integrand of tapBill is at most max(0, b_p − b_q) for a pair q of A at the site of p, and it vanishes on a ball about 0, where the profile of the row, of larger score than p, dominates that of p (the whole space when p and the row have one site). Λ gives finite mass to the complement of every ball about 0 (PressureLawsAndTaggedPackets §1.2), so tapBill(A, p) is a finite integral, and it is ≥ 0. Likewise under SplitGood(A, s), where near 0 the lower envelope tends to the score of lo_s, below the row score of A.
+- *Bills are finite under goodness.* Under TapGood(A, p) the integrand of tapBill is at most max(0, b_p − b_q) for a pair q of A at the site of p, and it vanishes on a ball about 0, where the profile of the row, of larger score than p, dominates that of p (the whole space when p and the row have one site). Λ gives finite mass to the complement of every ball about 0, by the half-space masses of PressureLawsAndTaggedPackets §1.2: in a space of dimension m ≥ 1 with an orthonormal basis e_1, …, e_m, the points at distance more than ρ > 0 from 0 lie in the 2m half-spaces {±⟨e_j, ·⟩ > ρ/√m}, of total mass 2m·√m/ρ. So tapBill(A, p) is a finite integral, and it is ≥ 0. Likewise under SplitGood(A, s), where near 0 the lower envelope tends to the score of lo_s, below the row score of A.
 - *AtMost.* AtMost(x, b) holds exactly when lim sup x_n ≤ b; for a sequence of nonnegative bills it forces b ≥ 0.
-- *Tapes.* used(t + t′) = used(t) ∪ used(t′); pulling back a tape keeps used(t); Has(t, n, z, p) gives Has(t + t′, n, z, p), and Free(c, t, n) contains Has(t, n, ·, ·).
+- *Tapes.* used(t + t′) = used(t) ∪ used(t′). Pulling a tape t back along g : β → α gives a tape whose used set is contained in used(t) (Mathlib `MvPolynomial.vars_map`), with equality when g is surjective, as for a bijection and for the projections of a product of nonempty sets, the maps of the laws pull and prod: then composing with g is injective on coefficients, so no variable is lost (Mathlib `MvPolynomial.vars_map_of_injective`), and a split keeps its row name in either case. Has(t, n, z, p) gives Has(t + t′, n, z, p), and Free(c, t, n) contains Has(t, n, ·, ·).
 
-*Needs:* §§1.1, 1.2, 1.3 and 1.4; PressureLawsAndTaggedPackets §§1.1 and 1.2; ArithmeticTensorProductFormula §1.1; ArithmeticTensorProductFormulaPartII §6.1; Mathlib `MvPolynomial`, `EReal`.
+*Needs:* §§1.1, 1.2, 1.3 and 1.4; PressureLawsAndTaggedPackets §§1.1 and 1.2; ArithmeticTensorProductFormula §1.1; ArithmeticTensorProductFormulaPartII §6.1; Mathlib `MvPolynomial`, `MvPolynomial.vars_map`, `MvPolynomial.vars_map_of_injective`, `EReal`.
 
 Locators: OAI26lib CH/Book.lean (Pair, Fits, Pair.map, profile, Book, pairs, sites, Book.Fits, Book.map), CH/Syntax.lean (Split, Signal, ofFun, variableAt, vars, Extra, Extras, used, Has, HasBook, Mix, minus, plus, sensorSplit, reading), CH/Engine.lean (tapBill, splitBill, TapGood, SplitGood, AtMost, Free, Engine), CH/Interface.lean (Agree).
 
@@ -274,6 +274,7 @@ Locators: OAI26lib CH/Book.lean (Pair, Fits, Pair.map, profile, Book, pairs, sit
 - *The sensor convention* (Conventions). For the band (1, 2), centre 0 and size 1, the split of the sensor has book {(core(−1), 2)} and lo = (core(1), −1).
 - *Trivial engines and chip agreement.* The constant +∞ satisfies every law of an engine: the laws with a real hypothesis are vacuous, and ∞ + x = ∞. So does the constant 0: Step gives d ≥ 0, rangeLog f ≥ 0 since α is nonempty, the Gaussian width is monotone under inclusion, log((2a + b)/(a + b)) > 0, and AtMost of nonnegative bills forces b ≥ 0. Chip agreement excludes both as witnesses. It asks real values at the empty tape, and with zero engines it would make C_fin((p, v)) vanish on valid configurations, whereas pair (1.3) gives C_fin((p, v))(record(core 0, id) + record(core 1, id)) = log 2 on two labels.
 - *AtMost.* For x_n = (−1)^n, AtMost(x, 1) holds and AtMost(x, 0) fails.
+- *Pull-backs can lose variables.* Let α = {1, 2}, β = {1}, g(1) = 1, and z = c·X_r with c the indicator function of {2}. The tape with the one tap (z, p) has used = {r}. Its pull-back along g has the coefficient c∘g = 0, hence the signal 0 and used = ∅ ⊆ {r}, so used is not kept along a map that is not surjective.
 
 ### 1.13 Modular comparison and modular prices of a scene
 
@@ -659,7 +660,7 @@ Boundaries:
 ### From Mathlib
 
 - `WithLp` (the ℓ² product norm on floor spaces), `Multiset`, `Setoid.ker`, `finprod`.
-- `NumberField.RingOfIntegers`, `PadicComplex`, `AbsoluteValue`, `UnitAddCircle`, `EReal`, `MvPolynomial`.
+- `NumberField.RingOfIntegers`, `PadicComplex`, `AbsoluteValue`, `UnitAddCircle`, `EReal`, `MvPolynomial`, with `MvPolynomial.vars_map` (mapping the coefficients creates no new variable) and `MvPolynomial.vars_map_of_injective` (an injective map of coefficients keeps the variables).
 - `Ultrafilter` and `Filter.limUnder`, for representatives and evaluations.
 - `LinearMap.exists_extend` (a linear map on a subspace extends to the space) and `riesz_extension` (the library's route of 1.4(a)).
 - `Algebra.norm_eq_prod_embeddings` (for a finite separable extension and an algebraically closed field, the norm is the product of the embeddings), `NumberField.prod_abs_eq_one` (the product formula of a number field, used at ℚ), `Module.Baer.of_divisible` and `Module.Baer.extension_property_addMonoidHom` (homomorphisms into a divisible group extend), `FractionalIdeal.dual` (the trace dual of a fractional ideal).
@@ -672,7 +673,7 @@ No declaration is consumed.
 
 - §1.1: scenes (a space Y with 0 and a scaling, apartments a : E → Y from finite-dimensional real inner product spaces with a(0) = 0 and a(tv) = t·a(v) for t ≥ 0, closed under precomposition with linear isometric embeddings, every point on an apartment from a line), frames, M_F = ℝ ⊕ E and site_F.
 - §1.2: Λ on every finite-dimensional real inner product space, with Λ({⟨x, ·⟩ > c}) = 1/c for a unit vector x and c > 0.
-- §2.5: certificates at σ ∈ Arch K for a family (b_i, f_i, r, d) and their bound θ + Σ_i (E_(a_i) g_i + E_(b_i) h_i); the values of r are unrestricted, and 1.3 reads them with u : α → B.
+- §2.5: certificates at σ ∈ Arch K for a family (b_i, f_i, r, d) and their bound θ + Σ_i (E_(a_i) g_i + E_(b_i) h_i); the definition uses neither the finite place nor the condition b_i ≤ p·a_i of that section's opening sentence, which concern spread families, so 1.3 reads it for any bands; the values of r are unrestricted, and 1.3 reads them with u : α → B.
 - Conventions: bands, Arch K, finite places (p, ι_v) with ℂ_p = `PadicComplex`, log# and rangeLog.
 
 ### From TauCetiRoadmap.ArithmeticTensorProductFormula
