@@ -1,16 +1,17 @@
 {
  "review": {
-  "status": "needs_changes",
+  "status": "accepted",
   "reviewer": "independent-review-PRREVIEW-IlluminationAndCoveringByHomothets~1",
-  "head": "94e67a2cff5da9426a1c3977f3d8b4169097bd47",
+  "head": "f265608ffaa6d0af3f1f6e0b3c7a404467901dc8",
   "pr": 3190,
   "folder": "IlluminationAndCoveringByHomothets",
-  "date": "2026-11-26",
-  "findings": 1,
-  "blocking": 1,
-  "corrections": 2,
-  "format_notes": 1,
-  "notes": "Full review. All 12 sampled targets (1.0-5.2) recomputed with degenerate cases, Levi's six-lemma route checked step by step; no false statement found. 14 source locators read in the four arXiv texts (all at the stated pages, one misdescribed); Levi 1955 and Boltyanski-Martini-Soltan not read. 41 library declarations opened at the pins. Suggested.lean elaborates with 11 sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems. Automatic checks all passed. The one finding (P2) is that the routes of 1.2, 4.1 and 4.2 follow the proofs of the Aiger-Har-Peled-Zuzic preprint clause by clause in its notation; alternative routes are given.",
-  "text": "963ea40cb0fe2cbb"
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 6,
+  "format_notes": 0,
+  "notes": "Full review. Scope check passed (mainstream mathematics). All 12 sampled targets (1.0-5.2) recomputed with degenerate cases; Levi's six-lemma route and its sector lemma checked step by step; no false statement found. 14 source locators read in the four arXiv texts, all at the stated pages; Levi 1955 and Boltyanski-Martini-Soltan not read. 49 library declarations checked at the pins (47 Mathlib, 2 Tau Ceti). Suggested.lean elaborates with 11 sorry warnings only; one-tactic probe closes none. Dependency check: 0 problems; the section check is unavailable in this checkout. Automatic checks all passed. Six small corrections (core key in metadata.toml, arXiv pagination, an unnamed owner on main, a stale Dependencies sentence, a need of 5.1, a refereed locator for 4.1).",
+  "text": "963ea40cb0fe2cbb",
+  "supplier_gaps": "add"
  }
 }
