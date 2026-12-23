@@ -185,16 +185,16 @@ Route.
   - Let 𝒮 be the set of bounded members of 𝒯. It contains 0 and is closed under addition, and for f ∈ 𝒮 the number sup f is an upper bound of f, hence ≥ 0.
   - Extend M linearly from the bounded functions to all functions (Mathlib `LinearMap.exists_extend`). The extension is normalised, additive and homogeneous, monotone between bounded functions, and ≥ 0 on the bounded members of 𝒯.
   - The library proves (a) directly, by M. Riesz extension (Mathlib `riesz_extension`) on the cone of the bounded x for which some c gives, for every r ≥ 0, a member f of 𝒯 with f ≤ r·x + c (Mean.lean, exists_by_tests).
-- (b), first route. Apply AmenableGroups §9.7, *Invariant means on commutative semigroups*, to M with the discrete topology: it gives a normalised positive linear functional on the bounded functions on M invariant under every translation, from the Markov–Kakutani theorem of AmenableGroups §9.2. Extend it linearly to all functions as in (a).
+- (b) and (c), first route. Apply AmenableGroups §9.7, *Invariant means on commutative semigroups*, to the nonempty commutative semigroup M with the discrete topology: it gives a normalised positive linear functional on the bounded functions on M invariant under every translation, from the Markov–Kakutani theorem of AmenableGroups §9.2. Extend it linearly to all functions as in (a).
 - (b) and (c), second route, through (a). Take as tests the finite sums of functions g(· + a) − g, with g bounded and a ∈ M; they contain 0 (the empty sum) and are closed under addition. Let f = Σ_(k≤n) (g_k(· + a_k) − g_k), with |g_k| ≤ C_k, be bounded above by b. Fix x ∈ M and N ≥ 1, and average f over the N^n points x + Σ_k m_k·a_k with 0 ≤ m_k < N. The k-th summand telescopes along the k-th coordinate, so the average is at least −Σ_k 2C_k/N. Hence b ≥ 0. A mean from (a) has E(g(· + a) − g) ≥ 0 and E((−g)(· + a) + g) ≥ 0, so E(g(· + a)) = E(g). This uses a point of M and commutativity, not a neutral element (Mean.lean, invariant, for commutative monoids).
 
 *Needs:* ArithmeticTensorPricesPartII §4.1; Mathlib `LinearMap.exists_extend`; AmenableGroups §9.2; AmenableGroups Layer 9 (its section on invariant means on commutative semigroups).
 
-The first route of (b) is the one that needs AmenableGroups §§9.2 and 9.7; (a), and (b) and (c) by the second route, need ArithmeticTensorPricesPartII §4.1 and `LinearMap.exists_extend` only.
+The first route of (b) and (c) is the one that needs AmenableGroups §§9.2 and 9.7; (a), and (b) and (c) by the second route, need ArithmeticTensorPricesPartII §4.1 and `LinearMap.exists_extend` only.
 
 Locators: OAI26lib Mean.lean (Bounded, Mean, Mean.nonempty, Mean.map, exists_by_tests, invariant); proved in the collection's Lean development.
 
-*Status:* definitions; (a) T1; (b) T1 given AmenableGroups §9.7 by the first route, and T1 by the second; (c) T1 by the second route; the API T1.
+*Status:* definitions; (a) T1; (b) and (c) T1 given AmenableGroups §9.7 by the first route, and T1 by the second; the API T1.
 
 For a commutative group with the discrete topology, (b) is the amenability of AmenableGroups §6.3, read on bounded functions.
 
@@ -324,7 +324,7 @@ The Euclidean scene, with Step the Euclidean distance on ℝ³ and Mix the affin
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §1.1. 1.2 needs 1.1. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPackets §2.5 and ArithmeticTensorProductFormula §1.1. 1.4 needs ArithmeticTensorPricesPartII §4.1 for (a) and for the second route of (b) and (c), and AmenableGroups §§9.2 and 9.7 for the first route of (b). 1.5 needs 1.1–1.4, PressureLawsAndTaggedPackets §§1.1 and 1.2, ArithmeticTensorProductFormula §1.1 and ArithmeticTensorProductFormulaPartII §6.1. 1.13 needs 1.1, ArithmeticTensorPrices §§3.1 and 4.1 and ArithmeticTensorProductFormulaPartII §§3.1, 3.2 and 4.1.
+1.1 needs PressureLawsAndTaggedPackets §1.1. 1.2 needs 1.1. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPackets §2.5 and ArithmeticTensorProductFormula §1.1. 1.4 needs ArithmeticTensorPricesPartII §4.1 for (a) and for the second route of (b) and (c), and AmenableGroups §§9.2 and 9.7 for the first route of (b) and (c). 1.5 needs 1.1–1.4, PressureLawsAndTaggedPackets §§1.1 and 1.2, ArithmeticTensorProductFormula §1.1 and ArithmeticTensorProductFormulaPartII §6.1. 1.13 needs 1.1, ArithmeticTensorPrices §§3.1 and 4.1 and ArithmeticTensorProductFormulaPartII §§3.1, 3.2 and 4.1.
 
 ## Layer 2: the product formula
 
@@ -388,7 +388,7 @@ So the means in the laws of a formula are taken of bounded functions, and the mo
 **Checks.**
 
 - *The empty menu.* A menu without cards has play equal to its floor at every state and mode, so c, f and a are all the floor, and the four laws hold with equality whatever the means. The content of a formula is in its cards.
-- *A constant round.* For the round on the one-point layout with entry 1, the price at every state is 0, by the product law (2) that crude prices satisfy (ArithmeticTensorProductFormulaPartII §3.3), since the one-point layout with entry 1 is its own square, so a card of such rounds has play sc(t_i) at every state and mode, and the menu of that card alone with floor φ has eval the limit of max(φ, sc(t_i)) along P.
+- *A constant round.* For the round on the one-point layout with entry 1, the price at every state is 0, by the product law (2) that crude prices satisfy (ArithmeticTensorProductFormulaPartII §3.3), since the one-point layout with entry 1 is its own square, so a card of such rounds, with scores sc(t) bounded above for large t, has play sc(t_i) at every state and mode, and the menu of that card alone with floor φ has eval the limit of max(φ, sc(t_i)) along P.
 - *Paying.* pay_1 raises the play of each card by its bill, so a card of bill 0 is unchanged; the law a(m, σ) ≤ c(pay_1 m) compares the archimedean side of m with the cold side of the menu whose cards have paid their bills.
 
 ### 2.8 Characters of the integers over places
@@ -420,7 +420,7 @@ Route of (a) (T1).
 5. Put ψ_σ(z) = u(e^(β(σ))·z placed at σ), admitted at β(σ) by the bound on u; ψ_v = u′ on the v-th factor after ℂ_p → ℂ_p/B_v, admitted at β(v), since it vanishes where |z| < e^(−β(v)) and elsewhere ‖ψ_v(z)‖ ≤ 1/2 < e^(β(v))·|z|; and ψ_w = 0 at the other places. Then Σ_w ψ_w(w(x)) = u(F(x)) + u′(G(x)) = χ(x).
 
 Route of (b) (T1), the covering by adelic balls of ArithmeticTensorPrices §2.5 in place of steps 1–3: closed balls of radii 2^(ρ_v) in the completions K_v, with 2^(ρ_v) a value of |·|_v at finite v and the ball the ring of integers at almost all v, have a common point in K if Σ_v n_v·ρ_v ≥ log₂(n_K·|d_K|^(1/n_K)), where n_v = [K_v : ℚ_p]/n_K for v over the place p of ℚ.
-- *The kernel.* A finite place v = (p, ι) lies over the prime 𝔭 of O_K made of the integers x with |ι(x)| < 1, and |ι(x)|^(e_𝔭f_𝔭) is the value at x of the finite place of 𝔭, so that |ι(x)| = p^(−v_𝔭(x)/e_𝔭) (Tau Ceti `RingHom.padicPrime`, `RingHom.mem_padicPrime_iff`, `RingHom.norm_pow_localDegree`; Mathlib `NumberField.FinitePlace.mk`). So 𝔟 = ker G is the ideal Π 𝔭^(k_𝔭) of O_K, where k_𝔭 is the least integer ≥ 0 that exceeds e_𝔭·β(v)/log p for every v ∈ s over 𝔭 (e_𝔭 and f_𝔭 the ramification index and the residue degree; k_𝔭 = 0 when s has no place over 𝔭). At most e_𝔭·f_𝔭 embeddings K → ℂ_p lie over 𝔭, so log N(𝔟) ≥ Σ_(v∈s) β(v).
+- *The kernel.* A finite place v = (p, ι) lies over the prime 𝔭 of O_K made of the integers x with |ι(x)| < 1, and |ι(x)|^(e_𝔭f_𝔭) is the value at x of the finite place of 𝔭, so that |ι(x)| = p^(−v_𝔭(x)/e_𝔭) (Tau Ceti `RingHom.padicPrime`, `RingHom.mem_padicPrime_iff`, `RingHom.norm_pow_localDegree`; Mathlib `NumberField.FinitePlace.mk`). So 𝔟 = ker G is the ideal Π 𝔭^(k_𝔭) of O_K, where k_𝔭 is the least integer ≥ 0 that exceeds e_𝔭·β(v)/log p for every v ∈ s over 𝔭 (e_𝔭 and f_𝔭 the ramification index and the residue degree; k_𝔭 = 0 when s has no place over 𝔭). At most e_𝔭·f_𝔭 embeddings K → ℂ_p lie over 𝔭, by the norm identity of step 1 of the route of (a) at an element of valuation 1 at 𝔭 and 0 at the other primes over p: some x ∈ O_K has v_𝔭(x) = 1 and v_𝔮(x) = 0 at every other prime 𝔮 over p (Mathlib `IsDedekindDomain.exists_forall_sub_mem_ideal`); |N(x)| is the absolute norm of x·O_K, whose p-part is p^(f_𝔭) (Mathlib `Ideal.absNorm_span_singleton`, `Ideal.natAbs_pow_inertiaDeg`), so the product of the |ι(x)| over the embeddings ι : K → ℂ_p is |N(x)|_p = p^(−f_𝔭), while |ι(x)| is p^(−1/e_𝔭) at each of the m embeddings over 𝔭 and 1 at the others; hence p^(−m/e_𝔭) = p^(−f_𝔭) and m = e_𝔭·f_𝔭. So log N(𝔟) ≥ Σ_(v∈s) β(v).
 - *The character on 𝔟.* χ on 𝔟 is x ↦ Tr(a·x) modulo ℤ for some a ∈ K ⊗ ℝ, with coordinates a_σ (σ ∈ Arch K), since the trace form is nondegenerate; and Tr(c·) is integral on 𝔟 exactly for c in 𝔟⁻¹𝔡⁻¹, 𝔡 the different (Mathlib `FractionalIdeal.dual`).
 - *The balls.* For an infinite place w let β*(w) be the larger of β at its embeddings and R_w = e^(β*(w))/n_K. Take the balls of radius R_w about the coordinates of a at the infinite places, and the completions of 𝔟⁻¹𝔡⁻¹ at the finite ones, whose normalised radii multiply to N(𝔟)·|d_K|. In normalised radii the hypothesis of ArithmeticTensorPrices §2.5 reads n_K^(n_K)·|d_K| ≤ N(𝔟)·|d_K|·Π_w R_w^(m_w), with m_w = 1 at real and 2 at complex w; that is, log N(𝔟) + Σ_w m_w·β*(w) ≥ 2n_K·log n_K. Since Σ_w m_w·β*(w) ≥ Σ_σ β(σ), it holds under the budget of (b).
 - *The linear form.* So some y ∈ 𝔟⁻¹𝔡⁻¹ lies within R_w of a at every infinite place, and c = a − y has |c_σ| ≤ R_w for every w and every σ at w, and Tr(c·x) ≡ χ(x) for x ∈ 𝔟. Put ℓ_σ = e^(−β(σ))·c_σ at real σ; at a complex pair, ℓ_σ = 2e^(−β(σ))·conj(c_σ) at an embedding σ of largest budget and ℓ = 0 at its conjugate. Then u(y) = Re Σ_σ ℓ_σ·conj(y_σ) modulo ℤ has u(F(x)) = Tr(c·x) ≡ χ(x) for x ∈ 𝔟, and ‖u(y)‖ ≤ Σ_σ |ℓ_σ|·‖y‖ ≤ ((r₁ + 2r₂)/n_K)·‖y‖ = ‖y‖.
@@ -428,7 +428,7 @@ Route of (b) (T1), the covering by adelic balls of ArithmeticTensorPrices §2.5 
 
 The form of this section (a budget at each embedding into ℂ and into ℂ_p, characters of ℂ and of ℂ_p) and the threshold #spots(s)·log gap(K) of (a) are the library's. The covering asks 2n_K·log n_K. Steps 1–3 follow the library, with the transference of GeometryOfNumbersAndQuadraticArithmetic §§4.4.12 and 4.4.14 (constant n) where the library has an induction of its own (constant 16^n), and step 4 is the extension of characters.
 
-*Needs:* GeometryOfNumbersAndQuadraticArithmetic §4.4.12; ArithmeticTensorPrices §2.5; LocallyCompactAbelianGroups §§0.5 and 1.4; Mathlib `Algebra.norm_eq_prod_embeddings`, `NumberField.prod_abs_eq_one`, `Module.Baer.of_divisible`, `FractionalIdeal.dual`, `NumberField.FinitePlace.mk`, `UnitAddCircle`; Tau Ceti `RingHom.padicPrime`, `RingHom.mem_padicPrime_iff`, `RingHom.norm_pow_localDegree`.
+*Needs:* GeometryOfNumbersAndQuadraticArithmetic §4.4.12; ArithmeticTensorPrices §2.5; LocallyCompactAbelianGroups §§0.5 and 1.4; Mathlib `Algebra.norm_eq_prod_embeddings`, `NumberField.prod_abs_eq_one`, `Module.Baer.of_divisible`, `FractionalIdeal.dual`, `NumberField.FinitePlace.mk`, `IsDedekindDomain.exists_forall_sub_mem_ideal`, `Ideal.absNorm_span_singleton`, `Ideal.natAbs_pow_inertiaDeg`, `UnitAddCircle`; Tau Ceti `RingHom.padicPrime`, `RingHom.mem_padicPrime_iff`, `RingHom.norm_pow_localDegree`.
 
 Locators: OAI26lib PF/Characters.lean (extend_character, detect_one, extend_spaced, ball, localMap, local_admits, spots, spots_log_nonneg, gap, decompose), PF/Query.lean (Admits), Place/Product.lean (finsum_log, the product formula); proved in the collection's Lean development.
 
@@ -655,6 +655,7 @@ Already in the library: the extension of characters into the circle (Mathlib `Mo
 Boundaries:
 - An engine here is the cost system of one chip; Engines(P, C) of PressureLawsAndTaggedPackets §2.10 is a condition on setups and is not used.
 - Arenas built from chip agreement, kits and desks are outside this roadmap: the arenas are planned for PressureLawsAndTaggedPacketsPartIII, the kits and desks for PressureLawsAndTaggedPacketsPartIV, and the rest of the calculus for the later parts of the family.
+- The Downstream consumers and the Scope and ownership of PressureLawsAndTaggedPackets group the family's parts in another way, in which "PressureLawsAndTaggedPacketsPartII" names the instances of its world rules and tag rule, pressure laws, harvest, rebates and Gaussian coupons. In the twelve-part numbering of the family, which this roadmap follows, the world rules and the tag rule are planned for PressureLawsAndTaggedPacketsPartIII and the pressure laws, harvest, rebates and Gaussian coupons for PressureLawsAndTaggedPacketsPartIV; this roadmap, the family's Part II, states the cost class and the product formula.
 - The modular prices of a scene (1.13(e)) are a property of a scene, not a modular price of ArithmeticTensorPrices §4.2, whose analogue for prices at a width function is 1.13(c); and the product formula of 2.9 is not the product formula for one geometric price of ArithmeticTensorPricesPartII §2.2: it concerns menus over a scene, with means over representatives.
 - Nothing here concerns zeros of zeta functions.
 
@@ -668,6 +669,7 @@ Boundaries:
 - `Bornology.IsBounded` (bounded ranges, for the means of 1.4), `LinearMap.exists_extend` (a linear map on a subspace extends to the space) and `riesz_extension` (the library's route of 1.4(a)).
 - `NumberField.FinitePlace`, named in the Conventions as the coarser notion that identifies the embeddings into ℂ_p over one prime ideal, and `NumberField.FinitePlace.mk` (the finite place of a prime of O_K), through which the kernel step of 2.8(b) reads the absolute value of a finite place (p, ι).
 - `Algebra.norm_eq_prod_embeddings` (for a finite separable extension and an algebraically closed field, the norm is the product of the embeddings), `NumberField.prod_abs_eq_one` (the product formula of a number field, used at ℚ), `Module.Baer.of_divisible` and `Module.Baer.extension_property_addMonoidHom` (homomorphisms into a divisible group extend), `FractionalIdeal.dual` (the trace dual of a fractional ideal).
+- `IsDedekindDomain.exists_forall_sub_mem_ideal` (the Chinese remainder theorem in a Dedekind domain), `Ideal.absNorm_span_singleton` (the absolute norm of a principal ideal is the absolute value of the norm of its generator) and `Ideal.natAbs_pow_inertiaDeg` (a prime of O_K over p has absolute norm p to its residue degree), through which the kernel step of 2.8(b) counts the embeddings K → ℂ_p over a prime of O_K.
 
 ### From Tau Ceti
 
@@ -677,25 +679,31 @@ Boundaries:
 
 - §1.1: scenes (a space Y with 0 and a scaling, apartments a : E → Y from finite-dimensional real inner product spaces with a(0) = 0 and a(tv) = t·a(v) for t ≥ 0, closed under precomposition with linear isometric embeddings, every point on an apartment from a line), frames, M_F = ℝ ⊕ E and site_F.
 - §1.2: Λ on every finite-dimensional real inner product space, with Λ({⟨x, ·⟩ > c}) = 1/c for a unit vector x and c > 0.
+- §1.9: setups, desks and tags, with their tickets; named in 3.11 only to tell them from the library's tickets of AE; not used.
 - §2.5: certificates at σ ∈ Arch K for a family (b_i, f_i, r, d) and their bound θ + Σ_i (E_(a_i) g_i + E_(b_i) h_i); the definition uses neither the finite place nor the condition b_i ≤ p·a_i of that section's opening sentence, which concern spread families, so 1.3 reads it for any bands; the values of r are unrestricted, and 1.3 reads them with u : α → B.
+- §2.10: designs, gates and the condition Engines(P, C) on setups; named in the Conventions and the Boundaries only to tell it from the engines of 1.5; not used.
 - Conventions: bands, Arch K, finite places (p, ι_v) with ℂ_p = `PadicComplex`, log# and rangeLog.
 
 ### From TauCetiRoadmap.ArithmeticTensorProductFormula
 
 - §1.1: the Gaussian width w(s) = √(2π)·∫ max_(x∈s) ⟨g, x⟩ dγ_E(g) of a nonempty finite s ⊆ E, with w(∅) = 0, so that w({0, e}) = ‖e‖.
+- §3.3: scored prices, scored norms and the toll of a matrix between scored norms; named in the Conventions only to tell it from the tolls of 3.10; not used.
 
 ### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartII
 
+- §1.1: the measures ν_t, whose mixing measure ρ_t carries the factor 2/t, and Λ; named in 3.12 (its eighth difference) in the comparison with Definition 3.57 of OAI26RHE; not used.
 - §3.1: layouts of finite sets on a set of sites, products and powers, transport, labels and wires, pure kernels.
 - §3.2: prices on a set at a width function for a nonarchimedean absolute value, with laws (1)–(5) and pair distance.
 - §3.3: crude prices of charge k with a flag, their width and distance; §3.4: folding and direct sums; §3.5(v): a crude price with the flag on is a price at its width for the absolute value |·|^k.
 - §§4.1–4.6: distances, pull-backs and extensions; Busemann convexity and the crossing inequality (4.2(b)); limits (4.3(e)); insertion (4.4(d)); the CN inequality for prices (4.6(c)). The library proves 4.2(b), 4.4(d) and 4.6(c) as one proposition about all prices, with its own term.
 - §§5.1–5.4: sector prices, their values, products, sums and wires, among them the value hc of a wire on ℕ with a linear score.
 - §§6.1–6.5: pairs, fitting, profiles and books; devices with values in a commutative algebra, pure, taps, products, rows, bundles and masks; prices of devices, readers, bills, ≤ and ≡; the rules of devices; models, the one-wire value hc, increments and masks.
+- §7.4: the one-row formula; named in 3.12 (its fifth difference) in the comparison with the basis formula of OAI26RHE; not used.
 - §9.1(a): along an air, widths of prices tend to the Gaussian width.
 
 ### From TauCetiRoadmap.ArithmeticTensorPricesPartII
 
+- §2.2: the product formula for one geometric price, from the height inequality and an upper price; named in the Boundaries only to tell it from the product formula of 2.9; not used.
 - §4.1: the minimax lemma for means, for a set of bounded functions containing 0, subadditively closed up to domination, with nonnegative suprema.
 
 ### From TauCetiRoadmap.ArithmeticTensorPrices
@@ -709,7 +717,7 @@ Boundaries:
 
 - §6.3: every commutative group is amenable (named in 1.4 as the comparison of (b) for discrete groups).
 - §9.2: the Markov–Kakutani theorem for a commuting family of continuous affine self-maps of a nonempty compact convex set in a Hausdorff real topological vector space.
-- §9.7, *Invariant means on commutative semigroups*: every nonempty commutative semigroup M, written additively, with the discrete topology, carries a real linear functional m on the bounded real functions M →ᵇ ℝ with m(1) = 1 and m(f) ≥ 0 for f ≥ 0, invariant under every translation x ↦ x + a, a ∈ M; no neutral element is assumed. It rests on §9.2, applied to the weak-* compact convex set of such functionals. 1.4 uses it for the first route of (b), on the commutative monoid M, extending m linearly to all functions.
+- §9.7, *Invariant means on commutative semigroups*: every nonempty commutative semigroup M, written additively, with the discrete topology, carries a real linear functional m on the bounded real functions M →ᵇ ℝ with m(1) = 1 and m(f) ≥ 0 for f ≥ 0, invariant under every translation x ↦ x + a, a ∈ M; no neutral element is assumed. It rests on §9.2, applied to the weak-* compact convex set of such functionals. 1.4 uses it for the first route of (b) and (c), on the commutative monoid or the nonempty commutative semigroup M, extending m linearly to all functions.
 
 ### From TauCetiRoadmap.LocallyCompactAbelianGroups
 
@@ -720,6 +728,10 @@ Boundaries:
 
 - §4.4.12: for a full Euclidean lattice L of rank n ≥ 1 with λ₁(L) > √n, every translate of L* meets the closed ball of radius √n.
 - §4.4.14: μ(L)·λ₁(L*) ≤ n for a full Euclidean lattice of rank n ≥ 1 (named in 2.8 in the comparison of the two routes).
+
+### From TauCetiRoadmap.ConvexAnalysisAndDuality
+
+- §3.2: a convex function continuous at a point has a nonempty subdifferential there, and the max formula; named in step 2 of the route of 2.9, where the value Q is shown neither convex nor differentiable, to say that it does not give the stable functionals; not used.
 
 ## References
 

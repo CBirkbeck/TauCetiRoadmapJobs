@@ -16,7 +16,7 @@ Stated below:
 
 * the decomposition of characters of the ring of integers of a number field over places, at the
   budget `2 n_K log n_K` (README §2.8(b)), and at the threshold of the source's formal library,
-  the number of places times `log 16 ^ (2 n_K)` (README §2.8(a));
+  the number of places times `log (16 ^ (2 n_K))` (README §2.8(a));
 * the existence of a mean nonnegative on the bounded members of a set of tests (README §1.4(a));
 * the existence of a translation-invariant mean on every nonempty commutative semigroup (README
   §1.4(c)); its case for commutative monoids is README §1.4(b).
