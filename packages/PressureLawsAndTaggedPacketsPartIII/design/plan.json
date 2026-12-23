@@ -1,0 +1,1182 @@
+{
+ "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+ "title": "Pressure laws and tagged packets, part III",
+ "parent": "PressureLawsAndTaggedPackets",
+ "summary": "Third of twelve parts restating the formal library of a machine-written manuscript on the Riemann hypothesis for elliptic curves over ℚ. It proves compactness and limsups of realizable norm profiles of signal models over every normed field, defines tests and arenas and builds an arena at every finite place from chip agreement (Layer 1); proves the adic structure of the ring of two-sided ghost sequences, the world rules, and its comparison with Witt vectors of a tilt (Layer 2); collects Frobenius elements, integral weak approximation, uniformizing elements and the discriminant bound at an embedding into ℂ_p, defines Witt prisms and proves PrismAPI (Layer 3); computes branch kernels, proves the tag rule and WAPI, and constructs layer structures at every prime with Local at 2 (Layer 4). It serves, through PressureLawsAndTaggedPackets and Parts IV–XII, the three end goals of its family.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Realizable profiles and arenas",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "SignalModelOver",
+     "statement": "A signal model over a normed field L: a complete normed commutative L-algebra A with ultrametric norm, ‖1‖ ≤ 1, ‖a^n‖ = ‖a‖^n (n ≥ 1), and L-linear maps e_(F,U) for frames F and U ⊆ M_F, contractions on cells, with the laws of PressureLawsAndTaggedPackets §1.3; symbols, words over L and evaluation as there. N on the words on α is realizable if N(w) = ‖eval(w)‖ for some signal model (algebra in the universe of the index sets) and symbol on α.",
+     "hypotheses": [
+      "S a scene",
+      "L a normed field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Spectrum/Model.lean (Model, Word, Model.Symbol, Realizable)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "mathlib:IsUltrametricDist",
+      "mathlib:IsPowMul",
+      "mathlib:NormedAlgebra"
+     ],
+     "api": [
+      {
+       "name": "realizable_nonneg_le_bound",
+       "role": "bound",
+       "statement": "Every realizable N is ≥ 0 and N(w) ≤ b(w), b(leaf f) = max|f|, b additive on sums, multiplicative on products, invariant under cuts."
+      },
+      {
+       "name": "realizable_comp",
+       "role": "functoriality",
+       "statement": "If N is realizable on the words on α and f : β → α, w ↦ N(w∘f) is realizable on the words on β."
+      }
+     ],
+     "tests": [
+      {
+       "name": "archimedean field",
+       "kind": "degenerate",
+       "statement": "Over a normed field with |2| > 1 only the zero algebra is a signal model, so the only realizable function is 0."
+      }
+     ]
+    },
+    {
+     "id": "1.1a",
+     "kind": "theorem",
+     "name": "exists_realizable_limsup",
+     "statement": "For a finite α, every family (N_i)_(i∈I) of realizable functions and every filter l on I there is a realizable n with n(w) ≤ c ⟺ c ≥ 0 and ∀ c′ > c, N_i(w) ≤ c′ for l-most i.",
+     "hypotheses": [
+      "α finite",
+      "I in the universe of the algebras"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Virtual/Profiles.lean (realize_filter)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:MetricUltraproductsOfNormedRings §1.2",
+      "roadmap:MetricUltraproductsOfNormedRings §1.4",
+      "roadmap:MetricUltraproductsOfNormedRings §1.5",
+      "roadmap:MetricUltraproductsOfNormedRings §2.1",
+      "roadmap:MetricUltraproductsOfNormedRings §2.2",
+      "roadmap:MetricUltraproductsOfNormedRings §2.3",
+      "roadmap:MetricUltraproductsOfNormedRings §2.5",
+      "roadmap:MetricUltraproductsOfNormedRings §4.2",
+      "mathlib:Filter.limsup"
+     ],
+     "api": [
+      {
+       "name": "limsup_formula",
+       "role": "evaluation",
+       "statement": "For l proper, n(w) = limsup_l N_i(w); for l improper, n = 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "limsup not liminf",
+       "kind": "non-example",
+       "statement": "Point model at even i, zero algebra at odd i, word 1: the cofinite filter gives n(1) = 1, the liminf would be 0."
+      },
+      {
+       "name": "principal filter",
+       "kind": "degenerate",
+       "statement": "For the principal ultrafilter at i₀, n = N_(i₀)."
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "theorem",
+     "name": "exists_realizable_sup",
+     "statement": "With l = {I}: n ≥ N_i for every i and n(w) ≤ c whenever c ≥ 0 and N_i(w) ≤ c for all i; a function realizable with an algebra in the lowest universe is realizable.",
+     "hypotheses": [
+      "α finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Virtual/Profiles.lean (realize_sup, realize_lift)"
+     },
+     "prerequisites": [
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "isCompact_realizable",
+     "statement": "For every scene S, normed field L and finite α, the realizable functions on the words on α form a compact subset of ℝ^(words) in the product topology.",
+     "hypotheses": [
+      "α finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Virtual/Profiles.lean (compact); Spectrum/Model.lean (ModelCompact)"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "roadmap:MetricUltraproductsOfNormedRings §4.3",
+      "mathlib:isCompact_univ_pi",
+      "mathlib:isCompact_iff_ultrafilter_le_nhds"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "archimedean",
+       "kind": "degenerate",
+       "statement": "Over ℝ the set is the single point 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "SpectralArena",
+     "statement": "Windows, tests (F, U, x, w, h, d) with holding, shift, pull-back and Mix_t; Valid; Meets; Slabs; Stable(S, L); tent_z, lo_z, hi_z; an arena for costs C at v : K → ℂ_p: cost(c, ts) ∈ ℝ and N(c, ts, x) on words, with the 21 clauses compact, stable, base, prod, pull, mono, free, convex, move, copy, mask_zero, model, extend, transport, wall, test, add_test, sensor, add_sensor, add_shift_sensor, copy_bit; Arenas for C: an arena at every prime and every v.",
+     "hypotheses": [
+      "S a scene",
+      "K a number field",
+      "C costs over (S, K)",
+      "v : K → ℂ_p",
+      "Valid(c, ts) in every clause (move: the two record extensions)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Spectrum/Test.lean (ATest, Meets, Valid); Spectrum/Arena.lean (EnvelopeStable, Slabs, Arena, Arenas)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+      "roadmap:ArithmeticTensorProductFormula §1.1"
+     ],
+     "api": [
+      {
+       "name": "held_pull_shift",
+       "role": "compatibility",
+       "statement": "If c holds t then pull_g(shift_m c) + d holds pull_g(shift_m t)."
+      },
+      {
+       "name": "mix_matching",
+       "role": "structure",
+       "statement": "Mix_t relates multisets of equal size matched so that matched members differ only in their targets."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty configuration",
+       "kind": "degenerate",
+       "statement": "The empty configuration is valid only for a one-point α; base gives cost(0, ∅) = C_v(0)."
+      },
+      {
+       "name": "tent witness",
+       "kind": "computation",
+       "statement": "Band (1, 2), centre 0, size 1, h = 0: tent = min(r − 1, 2 − r), lo = 1, hi = 2; reversing the sign of the second term makes the tent negative for r > 0."
+      },
+      {
+       "name": "shifted sensor",
+       "kind": "computation",
+       "statement": "Moving that sensor by δ = 1/2: lo = 2/3, hi = 4, charge (1/2) log 6 ≈ 0.895880."
+      },
+      {
+       "name": "slab fee",
+       "kind": "computation",
+       "statement": "add_test on slab_F(1, 2) charges mass 1/2 for (a, b) = (1, 0) and moment log 2 for (0, 1)."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "ArenaPool",
+     "statement": "A pool at v: a set I, engines E_i over the library's infinite set R of row names at v, a mean m on I, with i ↦ E_i(c, empty tape) real, bounded and of mean C_v(c) for valid c. Implementing tapes (the library's Impl) and quote_E(c, ts) = E(c, t) for an implementing tape t. The arena of a pool: cost = m-mean of the quotes; N = the largest family realizable at every centre satisfying transport, wall, test and sensor.",
+     "hypotheses": [
+      "K a number field",
+      "C costs over (S, K)",
+      "v : K → ℂ_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Virtual/Pool.lean (Pool, Pool.price); Virtual/Implement.lean (Impl, implement); Virtual/Quote.lean (quote); Virtual/Logic.lean (Theory, worst)"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.5"
+     ],
+     "api": [
+      {
+       "name": "quote_well_defined",
+       "role": "characterisation",
+       "statement": "Every finite multiset of tests has an implementing tape; for valid (c, ts) all give E the same value."
+      },
+      {
+       "name": "quote_bounds",
+       "role": "bound",
+       "statement": "E(c, empty) ≤ quote_E(c, ts) ≤ E(c, empty) + b, b independent of E."
+      },
+      {
+       "name": "quote_add_test",
+       "role": "bound",
+       "statement": "A held test met with slack (a, b) adds at most mass(U)a + moment(U)b to the quote."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one engine",
+       "kind": "degenerate",
+       "statement": "I a point: cost = quote_E and base reads E(c, empty) = C_v(c)."
+      },
+      {
+       "name": "constant engines",
+       "kind": "non-example",
+       "statement": "+∞ is not real at the empty tape; the constant 0 would contradict the pair law C_v = log 2 on two records at distance 1."
+      }
+     ]
+    },
+    {
+     "id": "1.3a",
+     "kind": "theorem",
+     "name": "IsArena.ofPool",
+     "statement": "For every pool P at v, (cost_P, N_P) is an arena for C at v.",
+     "hypotheses": [
+      "P a pool at v"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Virtual/Arena.lean (Pool.arena) and the files named in the README route"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.1c",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3b",
+     "kind": "theorem",
+     "name": "exists_arena_of_chipAgreement",
+     "statement": "If C and v satisfy chip agreement, there is an arena for C at v.",
+     "hypotheses": [
+      "C and v satisfy chip agreement (PressureLawsAndTaggedPacketsPartII §1.5)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Virtual/Arena.lean (arena); Virtual/Pool.lean (pool)"
+     },
+     "prerequisites": [
+      "target:1.3a",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3c",
+     "kind": "theorem",
+     "name": "exists_costs_with_arenas",
+     "statement": "For every scene S with modular prices and every number field K there are costs C over (S, K) with Arenas for C.",
+     "hypotheses": [
+      "S has modular prices (PressureLawsAndTaggedPacketsPartII §1.13)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Bank/FromScene.lean (from_scene)"
+     },
+     "prerequisites": [
+      "target:1.3b",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.13",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §3.11"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The ghost ring and the world rules",
+   "targets": [
+    {
+     "id": "2.4a",
+     "kind": "theorem",
+     "name": "ghostRing_padic",
+     "statement": "p is a nonzerodivisor of W(A); ⋂ p^n W(A) = 0; p-adic completeness (p^n | f(n+1) − f(n) ⇒ ∃ x, p^n | x − f(n)); 1 + px is a unit.",
+     "hypotheses": [
+      "A complete normed commutative ℂ_p-algebra, ultrametric, ‖1‖ ≤ 1, power-multiplicative"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Adic.lean (regular, separated, complete, unit_one_add)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "mathlib:PadicComplex"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4b",
+     "kind": "theorem",
+     "name": "ghostRing_head",
+     "statement": "Teichmüller elements are closed under products and shifts φ_i; each x has a unique Teichmüller head(x) with p | x − head(x); head is multiplicative and head(x) = 0 ⟺ p | x; a Teichmüller element with one zero ghost is 0; every c ∈ ℂ_p with |c| ≤ 1 is ghost_0 of a Teichmüller element of A_inf.",
+     "hypotheses": [
+      "A as in 2.4(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/WBase.lean; W/Adic.lean (head, head_teich, head_dvd, head_mul, head_eq_zero, IsTeich.eq_zero_of_ghost, teich_div)"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "mathlib:IsAlgClosed"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sums",
+       "kind": "non-example",
+       "statement": "D(2) = (2 − 2^p)/p ≠ 0 (−1 at p = 2): Teichmüller elements are not closed under sums."
+      }
+     ]
+    },
+    {
+     "id": "2.4c",
+     "kind": "theorem",
+     "name": "deep_iff_mem_span",
+     "statement": "Deep_k(h, x) ⟺ |ghost_0(head(D^i x))| ≤ e^(−h) for all i < k; if t ∈ A_inf is Teichmüller with |ghost_0(t)| = e^(−h), Deep_k(h, x) ⟺ x ∈ (t, p^k).",
+     "hypotheses": [
+      "A as in 2.4(a)",
+      "k ∈ ℕ, h real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Depth.lean (deep_iff, deep_factor, deep_ideal)"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "roadmap:PressureLawsAndTaggedPackets §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "k = 0",
+       "kind": "degenerate",
+       "statement": "Deep_0 always holds and (t, 1) is the unit ideal."
+      }
+     ]
+    },
+    {
+     "id": "2.4d",
+     "kind": "theorem",
+     "name": "dvd_iff_ghost_eq_zero",
+     "statement": "If t ∈ A_inf has ghost_j(t) = 0 and |ghost_j(head t)| ≥ 1/p, then t | x ⟺ ghost_j(x) = 0; ξ is a nonzerodivisor, ξ | x ⟺ ghost_0(x) = 0, ghost_j(ξ) ≠ 0 for j ≠ 0; t ∈ A_inf is a unit ⟺ |ghost_i(t)| = 1 for any one i.",
+     "hypotheses": [
+      "A as in 2.4(a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Xi.lean (generator, xi_regular, xi_dvd, xi_ghost_ne, unit_ghost)"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "target:2.4b",
+      "roadmap:PressureLawsAndTaggedPackets §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "units",
+       "kind": "computation",
+       "statement": "1 + ϖ is a unit (|1 + p| = 1 = |1 + p^p|); ϖ is not (|ghost_0| = 1/p, |ghost_(−1)| = p^(−1/p))."
+      },
+      {
+       "name": "normalisation of ϖ",
+       "kind": "non-example",
+       "statement": "ghost_0(ϖ) = 1 would make ξ = p − 1 a unit dividing 1, whose ghost_0 is not 0."
+      }
+     ]
+    },
+    {
+     "id": "2.4e",
+     "kind": "theorem",
+     "name": "phi_comp_liftedProjection",
+     "statement": "φ_i ∘ e^W_(F,U) = e^W_(F,p^iU) ∘ φ_i for every cell U and i ∈ ℤ; the other properties of the lifted projections are PressureLawsAndTaggedPackets §1.4.",
+     "hypotheses": [
+      "A a signal model",
+      "U a cell"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/WAction.lean (phi_e)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "worldRules_hold",
+     "statement": "For every scene S and prime p, the world rules (i)–(ix) of PressureLawsAndTaggedPackets §2.1 hold.",
+     "hypotheses": [
+      "S a scene",
+      "p a prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Rules.lean (World.worldRules); W/Transport, Slope, Carry, Digit, Shell, Mesh, Quiet"
+     },
+     "prerequisites": [
+      "target:2.4c",
+      "target:2.4d",
+      "target:2.4e",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rule (iii)",
+       "kind": "degenerate",
+       "statement": "For h + q₁d ≤ 0 the depth asked has c ≤ 0 and |ghost_j(y)| ≤ 1 ≤ exp(−p^j c)."
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "ghostMap_tilt_equiv",
+     "statement": "For A as in 2.4 with A ≠ 0 and R its unit ball: R is nonzero, p-torsion-free and p-adically complete, and x ↦ (θ_j(x))_j is a ring isomorphism W(R♭) → W(A) carrying φ to φ_1, [b] to the Teichmüller element with ghosts (b^(p^j))♯, [x_0] to head, φ^(−1)δ to D; for A = ℂ_p it identifies W(O_(ℂ_p)♭) with A_inf and p − [p♭] with ξ.",
+     "hypotheses": [
+      "A ≠ 0 as in 2.4"
+     ],
+     "locator": {
+      "source": "OAI26RHE",
+      "where": "Definitions 3.64–3.65 (p. 187); 3.4.14 (p. 194)"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "gap:ghost-map-of-witt-vectors-of-a-tilt",
+      "gap:teichmuller-digits-ideal",
+      "gap:kernels-of-frobenius-twists-of-theta",
+      "gap:branch-kernels-of-ainf-tensor-ok",
+      "mathlib:PreTilt",
+      "mathlib:WittVector",
+      "mathlib:WittVector.fontaineTheta",
+      "mathlib:WittVector.fontaineTheta_teichmuller"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero algebra",
+       "kind": "degenerate",
+       "statement": "For A = 0 both rings are 0."
+      },
+      {
+       "name": "Frobenius direction",
+       "kind": "computation",
+       "statement": "θ_j(φx) = θ_(j+1)(x): φ([p♭]) = [p♭^p] has ghost_0 equal to p^p = ghost_0(φ_1 ϖ); φ_(−1) would give p^(1/p)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Places and Witt prisms",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "PlaceData",
+     "statement": "Unram(K, p) ⟺ p ∤ disc K; a Frobenius at v : K → ℂ_p is σ ∈ Gal(K/ℚ) with |v(σx) − v(x)^p| < 1 for |v(x)| ≤ 1; Frob_v a chosen one; diffLog(K, p) = −log|disc K|_p/n_K; e_p, f_p, ρ_p = p^(−1/e_p) for Galois K.",
+     "hypotheses": [
+      "K a number field",
+      "p a prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Place/Frobenius.lean (Unram, IsFrobenius, frobeniusAt, diffLog)"
+     },
+     "prerequisites": [
+      "mathlib:NumberField.discr",
+      "mathlib:PadicComplex"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6a",
+     "kind": "theorem",
+     "name": "frobeniusAt_exists_unique",
+     "statement": "For K Galois and v : K → ℂ_p a Frobenius at v exists; if Unram(K, p) it is unique of order f_p; Unram(K, p) ⟺ e_p = 1.",
+     "hypotheses": [
+      "K Galois"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Place/Inertia.lean (pad_frob_spec, pad_frob_unique, Unram.orderOf_frobeniusAt, unram_iff_padE)"
+     },
+     "prerequisites": [
+      "roadmap:IdelicReciprocityCountsAndCyclotomicClassGroups §1.2",
+      "mathlib:IsArithFrobAt.exists_of_isInvariant",
+      "mathlib:AlgHom.IsArithFrobAt.eq_of_isUnramifiedAt",
+      "tauceti:Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt",
+      "mathlib:NumberField.not_dvd_discr_iff_isUnramifiedIn",
+      "mathlib:Ideal.ramificationIdxIn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ(i) at 2",
+       "kind": "non-example",
+       "statement": "Both elements of Gal(ℚ(i)/ℚ) are Frobenius elements at every v: uniqueness needs Unram."
+      }
+     ]
+    },
+    {
+     "id": "3.6b",
+     "kind": "theorem",
+     "name": "exists_split_place",
+     "statement": "For every n: a prime p > n, v : K → ℂ_p and a ring map r : O_K → ℤ/p with |v(x) − r(x)| < 1; for K Galois also p > n and v with Frob_v = 1.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Place/Split.lean (pad_exists_split, exists_split_galois)"
+     },
+     "prerequisites": [
+      "roadmap:IdelicReciprocityCountsAndCyclotomicClassGroups §8.1",
+      "roadmap:IdelicReciprocityCountsAndCyclotomicClassGroups §1.2",
+      "target:3.6a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6c",
+     "kind": "theorem",
+     "name": "integral_weak_approx",
+     "statement": "If |w(x)| ≤ 1 for all w : K → ℂ_p, some integer z prime to p has zx ∈ O_K; for x with |v(x)| ≤ 1 and radii r_w > 0, some y ∈ O_K is within r_w of w(x) at the w inducing |v(·)| and of norm < r_w at the other w.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Place/Weak.lean (clear_p, weak_single)"
+     },
+     "prerequisites": [
+      "roadmap:IdelicReciprocityCountsAndCyclotomicClassGroups §1.2",
+      "mathlib:IsDedekindDomain.exists_forall_sub_mem_ideal"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6d",
+     "kind": "theorem",
+     "name": "exists_uniformizing_galois",
+     "statement": "For K Galois some π ∈ O_K has |w(π)| = ρ_p for every w : K → ℂ_p.",
+     "hypotheses": [
+      "K Galois"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Place/Uniformizer.lean (exists_uniform_all)"
+     },
+     "prerequisites": [
+      "target:3.6d_prime",
+      "mathlib:Ideal.ramificationIdxIn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ(i)",
+       "kind": "computation",
+       "statement": "π = 1 + i at p = 2 (|π| = 2^(−1/2)); π = 5 at p = 5."
+      },
+      {
+       "name": "variant 1/p",
+       "kind": "non-example",
+       "statement": "π = 2 has |w(2)| = 1/2 but valuation 2: not a uniformizing element."
+      }
+     ]
+    },
+    {
+     "id": "3.6d_prime",
+     "kind": "theorem",
+     "name": "exists_uniformizing",
+     "statement": "For every number field K some π ∈ O_K has valuation 1 at every prime above p.",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Place/Uniformizer.lean (exists_uniform_int, the local step)"
+     },
+     "prerequisites": [
+      "mathlib:IsDedekindDomain.exists_forall_sub_mem_ideal",
+      "roadmap:IdelicReciprocityCountsAndCyclotomicClassGroups §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6e",
+     "kind": "theorem",
+     "name": "diffLog_ge_half",
+     "statement": "For K Galois, p | disc K ⇒ diffLog(K, p) ≥ (log p)/2.",
+     "hypotheses": [
+      "K Galois"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Spindle/Different.lean (the ramified bound, a lemma on prism data)"
+     },
+     "prerequisites": [
+      "target:3.6e_prime",
+      "target:3.6a",
+      "mathlib:Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cubic −23",
+       "kind": "non-example",
+       "statement": "ℚ(α), α³ = α + 1: 23 = 𝔭₁𝔭₂², diffLog = (log 23)/3 ≈ 1.045165 < (log 23)/2 ≈ 1.567747: (e) needs Galois."
+      },
+      {
+       "name": "equality",
+       "kind": "computation",
+       "statement": "ℚ(√−3) at 3: diffLog = (log 3)/2 ≈ 0.549306."
+      },
+      {
+       "name": "ℚ(i) at 2",
+       "kind": "computation",
+       "statement": "diffLog = log 2 ≈ 0.693147."
+      }
+     ]
+    },
+    {
+     "id": "3.6e_prime",
+     "kind": "theorem",
+     "name": "padicVal_discr_ge",
+     "statement": "For every number field K, v_p(disc K) ≥ Σ_(𝔭|p) f(𝔭)(e(𝔭) − 1).",
+     "hypotheses": [
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Spindle/Different.lean (the different step)"
+     },
+     "prerequisites": [
+      "mathlib:NumberField.absNorm_differentIdeal",
+      "mathlib:pow_sub_one_dvd_differentIdeal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cubic −23",
+       "kind": "computation",
+       "statement": "v_23(−23) = 1 = 1·(2 − 1) + 1·0: equality."
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "WittPrism",
+     "statement": "A prism at (v, J): a local domain R with maximal ideal m_R, u ∈ R, μ ∈ ℝ, map : R → A_inf, e_j ∈ ℕ and Ξ_j ∈ R (j ≤ J), β(i) ∈ R ⊗ O_K and c(i, k) ∈ ℕ (nodes i = (j, σ)), with the 29 conditions of the README (base, mesh, lifting, Eisenstein elements, branches, overlaps, colours, discriminant). PrismAPI: fine (Galois K, μ < ε) and local fractions.",
+     "hypotheses": [
+      "v : K → ℂ_p",
+      "J ∈ ℤ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Prism.lean (PrismRaw, WPrism, PrismAPI)"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "target:3.6",
+      "target:3.6a",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "mathlib:IsLocalRing",
+      "mathlib:TensorProduct",
+      "mathlib:Nat.card"
+     ],
+     "api": [
+      {
+       "name": "beta_prime",
+       "role": "structure",
+       "statement": "Each β(i) is prime; eval_i(β(k)) ≠ 0 for i ≠ k."
+      },
+      {
+       "name": "nat_unit",
+       "role": "structure",
+       "statement": "Integers prime to p are units of R."
+      },
+      {
+       "name": "overlap_unramified",
+       "role": "evaluation",
+       "statement": "If Unram(K, p): c((j,σ),(j,τ)) = 0 and c((j,σ),(j′, Frob_v^m σ)) = e_(j′) for j < j′ = j + m."
+      }
+     ],
+     "tests": [
+      {
+       "name": "K = ℚ",
+       "kind": "degenerate",
+       "statement": "Nodes are the shifts; c(j, j) = 0 and c(j, j′) = e_(max(j,j′))."
+      },
+      {
+       "name": "mesh",
+       "kind": "computation",
+       "statement": "p = 3, e = 2, μ = (log 3/2)·3^(−4): e_j·μ = 3^(−j) log 3 at j = 4, 2, 0, −1."
+      },
+      {
+       "name": "overlap index",
+       "kind": "non-example",
+       "statement": "e_(min(j,j′)) would ask |ζ_0(Ξ_1)| = 1/3; it is 3^(−1/3)."
+      }
+     ]
+    },
+    {
+     "id": "3.7(consequences)",
+     "kind": "theorem",
+     "name": "WittPrism.consequences",
+     "statement": "β(i) prime; eval_i(β(k)) ≠ 0 (i ≠ k); integers prime to p units of R; unramified overlap formulas.",
+     "hypotheses": [
+      "a prism at (v, J)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Prism.lean (beta_prime, eval_beta_ne_zero, nat_unit, c_unram, c_unram_lt)"
+     },
+     "prerequisites": [
+      "target:3.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "prismStatement_holds",
+     "statement": "PrismAPI holds.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Spindle/Prism.lean (prismAPI); Spindle/Base, Surface, Strand, Marker, Loom, Nodes, Different"
+     },
+     "prerequisites": [
+      "target:2.4b",
+      "target:3.6a",
+      "target:3.6c",
+      "target:3.6d",
+      "target:3.6e",
+      "target:3.7",
+      "mathlib:IsDedekindDomain.exists_forall_sub_mem_ideal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "mesh of the construction",
+       "kind": "computation",
+       "statement": "μ = (log p/e)p^(−D), e_j = p^(D−j)e give e_jμ = p^(−j) log p."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Branch kernels, the tag rule and layer structures",
+   "targets": [
+    {
+     "id": "4.9a",
+     "kind": "theorem",
+     "name": "branch_kernel_eq_span",
+     "statement": "For K Galois, a prism at (v, J), a node i and A as in 2.4: the kernel of W(A) ⊗ O_K → A, x ⊗ a ↦ ghost_(shift i)(x) v(colour(i)a), is generated by the image of β(i), its n-th power by that of β(i)^n, and a product of powers of images of distinct β(i) divides x iff each does.",
+     "hypotheses": [
+      "K Galois",
+      "a prism at (v, J)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Branch.lean (Xi_dvd, overMap_beta_dvd, branch_eq, mem_branch_pow, prod_overMap_beta_dvd); Over/Embeddings.lean"
+     },
+     "prerequisites": [
+      "target:2.4d",
+      "target:3.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "mathlib:TensorProduct",
+      "mathlib:NumberField.RingOfIntegers.basis",
+      "mathlib:Algebra.traceForm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K = ℚ",
+       "kind": "degenerate",
+       "statement": "One node per shift: (a) is 2.4(d) for t = map(Ξ_j), |ghost_j(head(−map Ξ_j))| = 1/p."
+      }
+     ]
+    },
+    {
+     "id": "4.9b",
+     "kind": "theorem",
+     "name": "tagRule_of_prismStatement",
+     "statement": "Under PrismAPI, the tag rule of PressureLawsAndTaggedPackets §2.1 holds at every scene and prime.",
+     "hypotheses": [
+      "PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Tag.lean (Carries.tag, tagRules)"
+     },
+     "prerequisites": [
+      "target:4.9a",
+      "target:2.4d",
+      "target:3.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order 0",
+       "kind": "degenerate",
+       "statement": "The tag of order 0 always holds and is transported."
+      }
+     ]
+    },
+    {
+     "id": "4.9c",
+     "kind": "theorem",
+     "name": "wapi_of_prismStatement",
+     "statement": "Under PrismAPI, WAPI holds.",
+     "hypotheses": [
+      "PrismAPI"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Rules.lean (wapi_of_prism)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:4.9b",
+      "roadmap:PressureLawsAndTaggedPackets §2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.9d",
+     "kind": "theorem",
+     "name": "wapi_holds",
+     "statement": "WAPI holds.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Production.lean (production, the composition)"
+     },
+     "prerequisites": [
+      "target:4.9c",
+      "target:3.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.10",
+     "kind": "definition",
+     "name": "LayerStructure",
+     "statement": "A layer structure (π, r, w) for a world w at 2 on a finite α (filed clauses: top, antitone, multiplicative, stable, step, 2 ∈ L_r, strictness with x², saturation, silence, decoding mod 2^k, padding with 2a_b < b_b, constants and products quiet); Local. Layer structures at p (p for 2, strictness for every m ≥ 2, padding with p·a_b ≤ b_b) and Local_p.",
+     "hypotheses": [
+      "K a number field",
+      "w a world at p on a finite set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Layers.lean (Encoder.Layers, Encoder.Local)"
+     },
+     "prerequisites": [
+      "target:2.4e",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5"
+     ],
+     "api": [
+      {
+       "name": "layer_kr",
+       "role": "evaluation",
+       "statement": "For the constructed layers, L_(k e_p) is the preimage of p^k (Q ⊗ O_K)."
+      },
+      {
+       "name": "layer_at_two",
+       "role": "compatibility",
+       "statement": "A layer structure at 2 is a layer structure in the filed sense."
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℚ at 2",
+       "kind": "computation",
+       "statement": "π = 2, r = 1, 2 ∈ L_1."
+      },
+      {
+       "name": "ℚ(i) at 2",
+       "kind": "computation",
+       "statement": "π = 1 + i, r = 2, 2 = −i(1 + i)² ∈ L_2, ∉ L_3 for A ≠ 0."
+      },
+      {
+       "name": "nilpotents",
+       "kind": "non-example",
+       "statement": "In 𝔽_2[ε]/(ε²) with layers (ε^n), strictness fails at x = ε."
+      }
+     ]
+    },
+    {
+     "id": "4.10a",
+     "kind": "theorem",
+     "name": "local_holds",
+     "statement": "Local holds, with π of 3.6(d) at p = 2 and r = e_2.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Layers.lean (layers, encoderLocal); W/Tint.lean"
+     },
+     "prerequisites": [
+      "target:4.10b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.10b",
+     "kind": "theorem",
+     "name": "local_holds_at_prime",
+     "statement": "For every prime p, Local_p holds, with π of 3.6(d) at p and r = e_p.",
+     "hypotheses": [
+      "p a prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Layers.lean (Uniform.level, Uniform.silence, Uniform.decode, Uniform.pad, hush_shell, quiet_pi, at every p); W/Tint.lean (Uniform.strict, dvd_of_sq)"
+     },
+     "prerequisites": [
+      "target:4.10",
+      "target:2.4a",
+      "target:2.4c",
+      "target:2.4d",
+      "target:2.4e",
+      "target:2.5",
+      "target:3.6c",
+      "target:3.6d",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "mathlib:TensorProduct",
+      "mathlib:NumberField.RingOfIntegers.basis"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§2.1"
+   ],
+   "what": "scenes, cells, slabs; Λ, mass and moment; signal models over ℂ_p, symbols, words; W(A), ghosts, D, Deep, A_inf, ξ, lifted projections, signal, branch maps; worlds, Hit, Quiet, Tag, Carries; Shift, the world rules, the tag rule and WAPI as statements"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.13",
+    "§3.11"
+   ],
+   "what": "sites, core, Step, Mix; configurations; the cost class; means; engines and chip agreement; modular prices of a scene; costs with chip agreement from modular prices (board design, cited in the bare form on Needs lines)"
+  },
+  {
+   "roadmap": "MetricUltraproductsOfNormedRings",
+   "sections": [
+    "§1.2",
+    "§1.4",
+    "§1.5",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.5",
+    "§4.2",
+    "§4.3"
+   ],
+   "what": "reduced products of normed algebras along filters, completeness, induced maps, passage of norm properties and identities, profiles and the compactness argument"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormula",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "the Gaussian width"
+  },
+  {
+   "roadmap": "IdelicReciprocityCountsAndCyclotomicClassGroups",
+   "sections": [
+    "§1.2",
+    "§8.1"
+   ],
+   "what": "the prime of an embedding into a p-adic field; infinitely many places of prime norm (§1.1 compared)"
+  },
+  {
+   "roadmap": "PerfectoidQuotients",
+   "sections": [
+    "Layer 0"
+   ],
+   "what": "the section added at the end of Layer 0 (ghost map of Witt vectors of a tilt), on the route of 2.11; §0.2 compared"
+  },
+  {
+   "roadmap": "PerfectoidSpaces",
+   "sections": [
+    "Layer P1"
+   ],
+   "what": "two sections added at the end of Layer P1 (Teichmüller digits; kernels of Frobenius twists of θ); §§P1.7, P1.16, P1.18, P1.33 compared in 2.11"
+  },
+  {
+   "roadmap": "RelativeFarguesFontaine",
+   "sections": [
+    "Layer 3"
+   ],
+   "what": "the section added at the end of Layer 3 (branch kernels of A_inf ⊗ O_K); §3.1 compared"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "what": "planned: arenas (1.1(c), 1.2(b)), Frobenius elements (3.6(a)), prisms (3.7), 4.9(a), 4.9(c)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "what": "planned: PrismAPI and Local in the gate step (3.7, 3.8, 4.10)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartVII",
+   "what": "planned: 4.10"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartX",
+   "what": "planned: 2.4(b)–(c), 2.4(e), 3.7, 3.8, 4.9(a), 4.9(b), 4.10"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartXII",
+   "what": "planned: 3.7, 3.8, 4.9"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartIII",
+   "what": "planned: windows (1.2(a))"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartIV",
+   "what": "planned: 1.1, 1.1(c), 1.2, the arena of a pool (1.3), 2.4(b)–(c), 4.9(d)"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "what": "planned (Parts I–V): 3.7, 3.8, 4.9(a), 4.9(c), 4.9(d)"
+  },
+  {
+   "roadmap": "RestrictionSpacesOfStations",
+   "what": "planned (Parts I–VI): 3.6, 3.6(a), 3.7, 3.8"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "planned (Parts III–V): 3.7, 3.8, 4.9(c), 4.9(d)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "ghost-map-of-witt-vectors-of-a-tilt",
+   "title": "The ghost map of Witt vectors of a tilt",
+   "neededBy": [
+    "2.11"
+   ],
+   "detail": "PerfectoidQuotients, new section at the end of Layer 0 (after the maps θ_r of §0.2). Filed addition (i). For R ≠ 0 p-torsion-free and p-adically complete, R♭ its tilt, θ = WittVector.fontaineTheta, θ_j = θ∘φ^j: x ↦ (θ_j(x))_(j∈ℤ) is an injective ring map W(R♭) → ∏_ℤ R carrying φ to the shift, θ_j(x) − θ_(j−1)(x)^p = p θ_(j−1)(δx), with image the sequences all of whose Δ-iterates, (Δy)_j = (y_j − y_(j−1)^p)/p, lie in R. Route as written in the README's Exact supplier contracts (relation from φ(x) − x^p = pδ(x); injectivity through the components of x_0 and p-adic separation; surjectivity through the rings V_m and Teichmüller expansions). On the route of 2.11.",
+   "needs": "An explicit description of the image of the ghost map x ↦ (θ_j(x))_j of W(R♭) for a p-torsion-free p-adically complete ring R.",
+   "supplier": "PerfectoidQuotients",
+   "section": "Layer 0: integral perfectoid algebra"
+  },
+  {
+   "slug": "teichmuller-digits-ideal",
+   "title": "Teichmüller digits and the ideals ([a], p^k)",
+   "neededBy": [
+    "2.11"
+   ],
+   "detail": "PerfectoidSpaces, new section at the end of Layer P1 (after clause (c) of §P1.16, witt-vectors-of-perfect-plus-ring). Filed addition (iii): for a perfect 𝔽_p-algebra P, a ∈ P and k ≥ 1, the x = Σ p^n[x_n] ∈ W(P) with x_n ∈ aP for n < k form the ideal ([a], p^k). Route: digits of [a]u are a u_n; conversely peel [a][u] off and divide by p, k times. Used only in the comparison paragraph of 2.11 (the ideal of 2.4(c) read through 2.11).",
+   "needs": "The ideal ([a], p^k) of W(P) described by Teichmüller digits, for every perfect 𝔽_p-algebra P.",
+   "supplier": "PerfectoidSpaces",
+   "section": "Layer P1: perfectoid Tate rings, tilts and untilts"
+  },
+  {
+   "slug": "kernels-of-frobenius-twists-of-theta",
+   "title": "Kernels of Frobenius twists of θ beyond perfectoid rings",
+   "neededBy": [
+    "2.11"
+   ],
+   "detail": "PerfectoidSpaces, new section at the end of Layer P1 (after the statement on Fontaine's θ of §P1.18). Filed additions (ii) and (iv): for R ≠ 0 a p-torsion-free p-adically complete O_C-algebra, p-root closed in R[1/p], ker θ_j = ξ_j W(R♭) (θ_j onto or not), ξ_j regular, and t ∈ A_inf(C) with θ_j(t) = 0 generates iff |θ_j([t_0])| = |p|; in A_inf(C), distinct ξ_i generate distinct primes, products of powers divide iff each power does, A_inf(C)/(ξ_i, ξ_j) ≅ O_C♭/(p♭)^(p^(−max(i,j))). Routes as in the README's contracts. Used in the comparison paragraph of 2.11 (2.4(d) read through 2.11) and in the route of the RelativeFarguesFontaine addition.",
+   "needs": "The kernels of the Frobenius twists θ_j on W(R♭) for O_C-algebras R that need not be perfectoid, and the coprimality of distinct ξ_j in A_inf.",
+   "supplier": "PerfectoidSpaces",
+   "section": "Layer P1: perfectoid Tate rings, tilts and untilts"
+  },
+  {
+   "slug": "branch-kernels-of-ainf-tensor-ok",
+   "title": "Branch kernels of A_inf ⊗ O_K",
+   "neededBy": [
+    "2.11"
+   ],
+   "detail": "RelativeFarguesFontaine, new section at the end of Layer 3 (after the principal regular kernel of θ_E of §3.1). Filed addition (v): A_inf(C) ⊗_ℤ O_K is the product over primes 𝔭 above p and residue embeddings τ of A_inf(C) ⊗_(W(k_𝔭),τ) O_(K_𝔭); each ev_(j,κ) : x ⊗ a ↦ θ_j(x)κ(a) is onto O_C, nonzero on one factor where it is θ_E∘φ^j, with kernel generated by one nonzerodivisor T − c; the product of the kernels over all κ is generated by ξ_j ⊗ 1. Route as in the README's contracts, through the PerfectoidSpaces addition (ii). Used in the comparison paragraph of 2.11 (4.9(a) for A = ℂ_p).",
+   "needs": "The decomposition of A_inf ⊗_ℤ O_K into ramified Witt vectors and the principal kernels of the evaluations θ_j ⊗ κ, with their product generated by ξ_j ⊗ 1.",
+   "supplier": "RelativeFarguesFontaine",
+   "section": "Layer 3: effective divisors and ambient completions"
+  }
+ ]
+}

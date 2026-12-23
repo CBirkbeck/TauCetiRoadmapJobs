@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026 of the authors' repository openai/math at commit 25d68c0, file paper.pdf; Apache-2.0; machine-written, not refereed. The same key and file as PressureLawsAndTaggedPackets and its Part II. Printed page numbers equal page positions (checked on the running heads). Cited by printed theorem, definition, section and page numbers only, never by lines of build/main.tex."
-cited_for = ["1", "2", "4", "5", "6", "8", "9", "10"]
+cited_for = ["1.1", "1.2", "2.4", "2.5", "2.11", "3.6", "3.8", "4.9", "4.10"]
 
 [[source]]
 id = "OAI26lib"
@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/RankCircuits: Virtual/ (Profiles, Yard, Completion, Arena, Pool, Quote, Logic, Prices, Mix, Mesh, Charge, Bit, InstallSensor and the files named by statement), Spectrum/{Model, Test, Arena}.lean, WBase.lean, WAction.lean, W/ (Adic, Depth, Xi, Rules, Transport, Slope, Carry, Digit, Shell, Mesh, Quiet, Branch, Tag, Tint, Layers), Place/, Prism.lean, Spindle/, Over/Embeddings.lean, Sharp/Layers.lean; EllipticRank/Production.lean (the composition of WAPI); each section names its files and declarations"
+locator = "lean/OAI/NumberTheory/RankCircuits: Virtual/ (Profiles, Yard, Completion, Pool, Implement, Quote, Logic, Arena, Prices, Mix, Mesh, Charge, Bit, InstallSensor and the files named by statement), Spectrum/{Model, Test, Arena}.lean, WBase.lean, WAction.lean, W/ (Adic, Depth, Xi, Rules, Transport, Slope, Carry, Digit, Shell, Mesh, Quiet, Branch, Tag, Tint, Layers), Place/ (Frobenius, Inertia, Split, Weak, Uniformizer), Prism.lean, Spindle/ (Prism, Base, Surface, Strand, Marker, Loom, Nodes, Different), Over/Embeddings.lean, Sharp/Layers.lean; EllipticRank/Production.lean and EllipticRank/Apex/Bank/FromScene.lean (consumers); each section names its files and declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Virtual/Arena.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Virtual/Arena.lean"
 fetched_at = "2026-12-22T06:57:53Z"
@@ -34,5 +34,5 @@ sha256 = "02b604079c18ca7ac8f87218c41a4ca57e2f591129b4db0091c836545ae5fb7f"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0; the same key as PressureLawsAndTaggedPackets and its Part II. Keyed by RankCircuits/Virtual/Arena.lean (Pool.arena, theorem arena). At the same commit and through the same service the triage also read Spectrum/Arena.lean (Arena, Arenas), Virtual/Profiles.lean (realize_filter, realize_sup, realize_lift, compact), W/Rules.lean (worldRules, wapi_of_prism), W/Tag.lean (tagRules), W/Branch.lean, Prism.lean (WPrism, PrismAPI), Spindle/Prism.lean (prismAPI), Sharp/Layers.lean (Layers, Local), W/Layers.lean (encoderLocal) and EllipticRank/Production.lean (production). Consulted as text, not built; cited by path and declaration name only."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+version_note = "Commit 25d68c0, Apache-2.0; the same key as PressureLawsAndTaggedPackets and its Part II. Keyed by RankCircuits/Virtual/Arena.lean; the other files of the locator were read at the same commit through the same service, except WBase.lean and W/Digit.lean (refused), cited at declarations located through their importers. Consulted as text, not built; cited by path and declaration name only."
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "3.6", "3.7", "3.8", "4.9", "4.10"]
