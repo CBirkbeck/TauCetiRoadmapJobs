@@ -570,3 +570,4 @@ NoPatchRuleByDiagonalizationPartIV
 NoPatchRuleByDiagonalizationPartV
 NoPatchRuleByDiagonalizationPartVI
 ZerosOfEllipticLFunctions
+LocalCertificationOfGraphProperties
