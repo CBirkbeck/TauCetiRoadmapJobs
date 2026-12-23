@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ProfiniteCohomologyPartII~14",
+  "head": "cc88c421b11c06c37a1a131c9c9d86b280b247e0",
+  "pr": 8199,
+  "folder": "ProfiniteCohomologyPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 4 changed lines since 74bd812. Checked the corrected sentence of 2.2 and its new Check against the formula of 2.2, the definition of B in 2.1, HW (4.2) p. 12 and an exhaustive matrix computation of the conjugation action for n = 2..5 over F2 and F3 (trivial exactly at n = 2); the six sections citing 2.2 (2.4, 5.4, 5.7, 6.1-6.3), which use only the unchanged formula; the fingerprint record (strengthened, correct); and the pull request's text against the head. No target of the seeded sample falls in the changed text. Automatic checks all pass; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 8 sorry warnings only.",
+  "text": "e1fba992ecd7630b",
+  "supplier_gaps": "add"
+ }
+}
