@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RankTestsAndBlockApproximationPartII~2",
+  "head": "7d47d0bff113e7633b9da082cb50215f3ef297a3",
+  "pr": 8265,
+  "folder": "RankTestsAndBlockApproximationPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Scope: in scope by maintainers' decision 1 (headline targets and central notions are those of openai/math; 1.1 and 6.4 weaken its infinite-field hypothesis by Mathlib's avoidance lemma and keep its forms as stated cases). Sample: all 15 seeded targets plus every headline, against OAI26lib (8 files opened at commit 25d68c0) and OAI26TCD Section 11 (7 locators). Every Check and worked number recomputed (adversarial table, 28 rows); 32 Mathlib and 6 Tau Ceti declarations opened at the pins; 12 supplier citations resolved (RankTestsAndBlockApproximation at its open head, GroebnerGeometry on main, the two additions of this pull request); supplier additions DeformationAndDerivedPatchingAlgebra 7.11 and ZeroDimensionalIdeals 2.5 reviewed as statements. Automatic checks all passed; dependency check 0 problems; section check 0 findings; no supplier gap; Suggested.lean elaborates with sorry as the only warning, ZeroDimensionalIdeals' Suggested.lean elaborates with its added declaration; one-tactic probe closed nothing. Filed text: 14 sections compared, no departure. Not opened: Extension.lean, Sum.lean, CodeHom.lean of OAI26lib. For the human reviewers: the Lean definitions agree name for name with the Apache-2.0 library.",
+  "text": "2d3eb41ae27963dc",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7d47d0bff113e7633b9da082cb50215f3ef297a3",
+   "head": "0391487c24fa4d6ac29cf3fa19f3b8d3b6311635",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "RankTestsAndBlockApproximationPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
