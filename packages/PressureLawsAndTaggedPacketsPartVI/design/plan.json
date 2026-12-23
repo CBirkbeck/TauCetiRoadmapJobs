@@ -1,0 +1,714 @@
+{
+ "roadmap": "PressureLawsAndTaggedPacketsPartVI",
+ "title": "Pressure laws and tagged packets, part VI: the calculus on one stage, the binary selector, and cuts, selectors and cut words in a live game",
+ "parent": "PressureLawsAndTaggedPackets",
+ "summary": "Supplier part of the PressureLawsAndTaggedPackets family, serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through the family's packet estimates and the gate step of PressureLawsAndTaggedPacketsPartV, proved with Parts VII-X. It proves the calculus of a stage (ceilings, ports, rates, markers, boxes, forms and doubles, hues and tracks), builds the binary selector of a knife with its three regimes and its realisation by recipes of slope cuts, and realises cuts, the selector and cut words as moves of a live game with bounds on cost and width.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "The calculus on one stage",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Stage.Below.mix",
+     "statement": "Laws of half-spaces and ceilings for an action of a scene on a commutative K-algebra (K a commutative ring): (a) cited: the split, equal cuts of equivalent normals, commuting cuts; (b) below transfers along equal sites, is monotone in the nonzero bound, kills the opposite cut, passes through maps commuting with the cut; clash (below (n,c) and below (-n,d), c+d<=0 give 0); products (c+d<=b, b!=0); change of direction inside one frame; (c) below gives under the ceiling; ceilings rise with c, pass along equal sites; 1 under (n,0); strict clash (c+d<0); products add bounds; mixing <z,.> = <v,.> + t<w,.> with t>=0 gives under ((G,z), c+td); (d) cited: tilts of compatible lines are compatible, tilt_(-l)(t) ~ -tilt_l(-t), sites of tilts; if l forks m then tilt_l(t), tilt_m(t) have the same site; (e) x under (h,t), (-h,-t) and (tilt_l(c), b) gives x under (tilt_l(d), b + (d-c)t) for every d.",
+     "hypotheses": [
+      "K a commutative ring",
+      "S a scene with tripods on the axis set J",
+      "A a commutative K-algebra with an action of S",
+      "c != 0 where 'below' is used",
+      "t >= 0 in mixing",
+      "c + d < 0 in the clash of ceilings"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Planes.lean: Below, Below.map, Below.cross, Below.mono, Below.zero_cut, Below.zero, Below.mul, Below.mix, Ceiling, Below.closure, nonzero_between, Ceiling.mono, Ceiling.zero, Ceiling.one, Ceiling.cross, Ceiling.mul, Ceiling.mix, Line.Fork.site, Ceiling.tilt; Spectrum/Action.lean: Action.cross_eq"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "mathlib:exists_between"
+     ],
+     "api": [
+      {
+       "name": "Ceiling.mix",
+       "role": "mixing of ceilings",
+       "statement": "under ((G,v),c) and ((G,w),d) with <z,.> = <v,.> + t<w,.>, t >= 0, give under ((G,z), c+td)"
+      },
+      {
+       "name": "Ceiling.tilt",
+       "role": "tilting at a rate",
+       "statement": "under (h,t), (-h,-t), (tilt_l(c), b) give under (tilt_l(d), b+(d-c)t)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point action",
+       "kind": "computation",
+       "statement": "A = K, e_(G,U) = id if 0 in U else 0, is an action; a nonzero x is below (n,c) iff c > 0 and under (n,c) iff c >= 0"
+      },
+      {
+       "name": "strict clash of ceilings",
+       "kind": "non-example",
+       "statement": "in the point action 1 is under (n,0) and (-n,0), c+d = 0, 1 != 0: the clash of ceilings needs c+d < 0"
+      },
+      {
+       "name": "mixing needs t >= 0",
+       "kind": "non-example",
+       "statement": "point action, v != w: 1 under ((G,v),0) and ((G,w),1) but not under ((G,v-w),-1)"
+      },
+      {
+       "name": "forks give one site",
+       "kind": "characterisation",
+       "statement": "l = (a;0,1), m = (a;0,2): tilts share the site (t, ray(a,0)); negatives have sites (-t, ray(a,1)), (-t, ray(a,2))"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Stage.Port.meet",
+     "statement": "Admissible sums and ports of a stage R over a field K: scalar ports, P.Q in V, preorder with top A and bottom {0}, under(n,c) = {x : c != 0 -> cut_n(c)x = x}; (a) uniqueness and closure laws of Tot (negatives, differences, scalars, products on either side, finite sums, slices, high cuts, every e_(G,U)); (b) ports contain finite sums; a port containing every s_i x contains x; safe for l gives safe for -l; ideal gives scalar; top and bottom are All ideals; meets are ports; (c) under(n,c) is a scalar port, for c != 0 the elements below (n,c), with under(n,c).under(n,d) in under(n,c+d) for c,d != 0; cap(n,c) is a scalar port with cap(n,c).cap(n,d) in cap(n,c+d); both safe for m when every tilt_m(t) is compatible with n, All for n horizontal.",
+     "hypotheses": [
+      "R a stage over a field K (PressureLawsAndTaggedPacketsPartV §2.3(d))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Stage.lean: Tot.*, Port, Port.sum, Port.of_slice, Port.Safe.neg, Port.Ideal.scalar, Port.top_all, Port.bot_all, Port.meet, under, under_prod, under_scalar, under_safe, under_all, cap, cap_prod, cap_scalar, cap_safe, cap_all"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "mathlib:Finset.sum_insert"
+     ],
+     "api": [
+      {
+       "name": "under",
+       "role": "port of elements below (n,c)",
+       "statement": "scalar port; equals A at c = 0"
+      },
+      {
+       "name": "cap port laws",
+       "role": "cap(n,c) as a port",
+       "statement": "scalar, multiplicative in the bound, safe for lines whose tilts are compatible with n"
+      }
+     ],
+     "tests": [
+      {
+       "name": "value at 0",
+       "kind": "degenerate",
+       "statement": "under(n,0) = A, so the product law is trivial when c+d = 0"
+      },
+      {
+       "name": "scalar is a condition",
+       "kind": "non-example",
+       "statement": "in the point stage over Q, Z is a port that is neither scalar nor an ideal"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Stage.locate",
+     "statement": "Rates, slabs and markers: below(c) = cut_h(c), above(c) = cut_(-h)(-c), Lt(c) = under(h,c), Gt(c) = under(-h,-c), slab(a,b) = above(a) o below(b). (a) horizontal bounds: All, scalar, products, split, commuting with slices, inclusions, Ge(c) meet Le(d) = {0} for d < c; (b) a nonzero element has at most one rate; slices, high cuts keep rates; products add rates; (c) locating a rate: if every c with s_i x in Le(c) for all x satisfies a <= c and every c with s_i x in Ge(c) for all x satisfies c <= b, slice i is at some rate r in [a,b]; in particular if some s_i x != 0 lies in Ge(a) meet Le(b); (d) slab laws, s_p(1) = 0, laws of 'lies on'; (e) marker laws: safe for compatible lines, scalar, products, monotone, forks, clash (a+b > 0), Mark(l,t.r) for elements of rate r under (tilt_l(t),0), high(l,t)x = x for x in Mark(l,a) with t.r < a, high(l,t)x = 0 for x in Mark(-l,b) with -b < t.r.",
+     "hypotheses": [
+      "R a stage over a field K",
+      "c != 0 for the split, commuting and Lt/Gt inclusion clauses",
+      "a, b != 0 for the slab clauses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Rates.lean: below, above, Lt, Gt, Le, Ge, Rate, At, locate, bounded_slice, slab, Port.slab, Point.one, Port.On, Port.on_of_slab, Mark, mark_safe, mark_prod, Port.ok.clash, Rate.untilt, Rate.mark_high, Rate.high_eq, Rate.high_zero"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "mathlib:sInf",
+      "mathlib:csInf_le",
+      "mathlib:exists_lt_of_csInf_lt"
+     ],
+     "api": [
+      {
+       "name": "locate",
+       "role": "existence of a rate",
+       "statement": "slice i is at a rate r in [a,b] under the two hypotheses, r = sInf of the upper bounds"
+      },
+      {
+       "name": "Point.one",
+       "role": "slices of 1",
+       "statement": "s_p(1) = 0 at every point"
+      },
+      {
+       "name": "Rate.high_eq / high_zero",
+       "role": "marker cut laws",
+       "statement": "x of rate r: Mark(l,a), t.r < a gives high(l,t)x = x; Mark(-l,b), -b < t.r gives 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Lt(0) vs Le(0)",
+       "kind": "non-example",
+       "statement": "Lt(0) = A while a nonzero element of rate r > 0 is not in Le(0): c != 0 is needed for Lt(c) in Le(c)"
+      },
+      {
+       "name": "lies on vs membership",
+       "kind": "characterisation",
+       "statement": "1 lies on {0} since s_p(1) = 0"
+      },
+      {
+       "name": "point stage",
+       "kind": "degenerate",
+       "statement": "the one slice is at rate 0; (c) with a = b = 0"
+      },
+      {
+       "name": "marker witness",
+       "kind": "computation",
+       "statement": "x of rate 2 in Mark(l,3): high(l,1)x = x and high(-l,-1)x = 0, summing to x; the opposite orientation would kill x"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Stage.matches_split",
+     "statement": "Lines other(l), away(l,u), meet(l,u); box(l,a,b) = high(l,a) - high(l,b); Matches(f,x,y). (a) l forks meet(l,u) and away(l,u) forks -meet(l,u); (b) slope laws: rooted x with Slope(l,a,x) has s_i x in Mark(l,a.r) at slices of rate r >= 0; monotone; forks; linear; high cuts at points inside and outside a slope; (c) box flip, closure of safe ports, rates, marker bounds for a <= b; (d) matching composes, gives slopes, differences of high cuts give boxes, separation of slopes: Slope(l,a,x), Slope(-l,b,y), -b < t < a give Matches(high(l,t), x+y, x).",
+     "hypotheses": [
+      "R a stage over K",
+      "a <= b in the marker clause of boxes",
+      "-b < t < a in the separation"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Boxes.lean: Line.other, Line.away, Line.meet, Line.fork_meet, Line.fork_away, Slope, Rooted, Slope.*, box, box_flip, Rate.box_lo, Rate.box_hi, Matches, Matches.*, matches_split"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3"
+     ],
+     "api": [
+      {
+       "name": "box",
+       "role": "slope box",
+       "statement": "box(l,a,b) = box(-l,-b,-a); keeps rates; lands in Mark(l,a.r) meet Mark(-l,-b.r)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "forks computed",
+       "kind": "computation",
+       "statement": "l = (a;0,1): meet(l,false) = (a;0,1), meet(l,true) = (a;0,2), away(l,false) = (a;1,2), away(l,true) = (a;2,1)"
+      },
+      {
+       "name": "box needs a <= b",
+       "kind": "non-example",
+       "statement": "for a > b the marker clause with the clash law would force every box of rate r > 0 to vanish"
+      },
+      {
+       "name": "separation needs room",
+       "kind": "degenerate",
+       "statement": "a threshold t with -b < t < a exists iff a+b > 0"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "Stage.Form.double",
+     "statement": "For a spindle axis iota: maps linear for R, Hardy ports (safe for every line on iota), blades, forms, Join(i,j,a,b,r), Double(r,F,x). (a) linear maps and blades; All ports Hardy; Mark(l,a) Hardy off iota; (b) forms: zero, multiplication, flip, sums, finite sums, pre-composition with blades, post-composition with a blade; expansions over slices in each variable; Ge, Le, positivity, rate and marker (off iota) laws; (c) location of an input: positive x, s_i x != 0, z != 0 of rate r with z in Ge(c) whenever s_i x in Ge(c) give slice i at a rate a with 0 <= a <= r (in particular a >= 0); joins; (d) doubles: existence for forms of constant rate on positive inputs, uniqueness from joined pairs, port criterion, differences and finite sums; (e) for a hue chi and positive x, y lying on chi, xy lies on chi; (f) the case J = {0,...,6}, iota = 6.",
+     "hypotheses": [
+      "R a stage over K",
+      "iota in J a fixed spindle",
+      "positivity of the inputs in (c)-(e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Form.lean: spindle, Lin, Port.Hardy, mark_hardy, Blade, Form, Form.*, input, Join, Form.join, Double, Form.double, Double.eq_of, Double.port, Double.sub, Double.sum; Sharp/Gate/Boxes.lean: blade_box; Sharp/Test/Frozen.lean: Stage.Hue.closed"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3"
+     ],
+     "api": [
+      {
+       "name": "Form.join",
+       "role": "joins",
+       "statement": "a nonzero value of rate r of a form on slices of positive inputs gives Join(i,j,a,b,r)"
+      },
+      {
+       "name": "Double.eq_of",
+       "role": "uniqueness of doubles",
+       "statement": "doubles at r agreeing on joined pairs have equal totals"
+      },
+      {
+       "name": "Hue.closed",
+       "role": "product law on a hue",
+       "statement": "positive x, y lying on a hue give xy lying on it"
+      }
+     ],
+     "tests": [
+      {
+       "name": "why Hardy",
+       "kind": "characterisation",
+       "statement": "Mark(l,a) off the spindle is Hardy but not All in general; forms over All ports only would not give the marker law"
+      },
+      {
+       "name": "form from a slice",
+       "kind": "compatibility",
+       "statement": "(x,y) -> x.s_i(y) is a form with rate a+b, agreeing with 1.3(b)"
+      },
+      {
+       "name": "bound a <= r",
+       "kind": "compatibility",
+       "statement": "joined rates a+b = r, b >= 0 give a <= r, consistent with (c)"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "Stage.Track",
+     "statement": "Like_chi(x,y): x - y lies on the hue chi; tracks T(k,r) (k in N, r real), each All and scalar, T(0,0) = A, T(j,a).T(k,b) in T(j+k,a+b); On_T(k,x), Window_T(k,z,eps,x). (a) Like_chi is an equivalence compatible with sums, differences, K-multiples, finite sums; passes 'lies on'; gives s_p x - s_p y in chi; (b) track products with j+k = m, a+b = r; On gives Window; Window holds for 1, is closed under sums, differences, finite sums, K-multiples and shrinking eps.",
+     "hypotheses": [
+      "R a stage over K",
+      "chi a hue"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Track.lean: Hue, Hue.Like, Like.*, Track, Track.On, Track.Window, Track.prod_eq, On.window, Window.*"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3"
+     ],
+     "api": [
+      {
+       "name": "Track.prod_eq",
+       "role": "product law with equations",
+       "statement": "T(j,a).T(k,b) in T(m,r) when j+k = m, a+b = r"
+      }
+     ],
+     "tests": [
+      {
+       "name": "likeness not equality",
+       "kind": "characterisation",
+       "statement": "in the trivial hue, 1 and 0 are alike"
+      },
+      {
+       "name": "hue track",
+       "kind": "computation",
+       "statement": "T(0,r) = A, T(k,r) = chi (k >= 1) is a track; On_T(1,x) iff x lies on chi"
+      },
+      {
+       "name": "ports of a track are ideals",
+       "kind": "non-example",
+       "statement": "A.T(k,r) = T(0,0).T(k,r) in T(k,r); T(k,r) = Ge(r) is a track only if Ge(0) = A"
+      },
+      {
+       "name": "empty windows",
+       "kind": "degenerate",
+       "statement": "for eps < 0 every x satisfies Window_T(k,z,eps,x)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The binary selector and its realisation by slope cuts",
+   "targets": [
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Knife.cases_slice",
+     "statement": "Knives d = (t, eta), 0 < eta < t, t + eta < 1; g_k = exp(k eta/8); threshold(k,j) = t g_k - (1-t) g_j; lo(r) = (t-eta) r, hi(r) = (t+eta) r; board(N) = Ico(-N,N); north(u) = turn(base(iota),u), line(u,v) = meet(north(u),v), south(u,v) = away(north(u),v); pieces, gates, scan_N, select_(N,p)(x,y) = s_p(above(hi(r_p))x.y + scan_N(above(lo(r_p))x - above(hi(r_p))x, y)); Cuts_d(x,y,z): eventually in N, s_p z = select_(N,p)(x,y) at every point. (a) g strictly increasing, g_(k+1) <= (1+eta/4) g_k, 0 < lo(r) < hi(r) < r, and for a,b >= 0, a+b = r > 0: hi(r) <= a gives threshold(k,j) r < g_k a - g_(j+1) b; a <= lo(r) gives g_(k+1) a - g_j b < threshold(k,j) r; (b) pieces are blades, gates, scan_N, select are forms, values of rate r_p; (c) three regimes: x in Gt(hi(r)) gives s_p(xy); x in Lt(lo(r)) gives 0; middle gives s_p(scan_N(x,y)); trichotomy for a slice at rate a; (d) double expansion for positive x,y; select(x,1) = s_p x for positive x; (e) case J = {0..6}, iota = 6.",
+     "hypotheses": [
+      "d a knife",
+      "R a stage over K with spindle iota",
+      "p a point",
+      "positive inputs in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Knife.lean: Knife, g, g_upper, threshold, lo, hi, threshold_lt, threshold_gt, north, south, line, board, partX, partY, gate, geo, select, form, rate, top, bottom, middle, cases_slice, double, unit, Cuts"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "mathlib:Real.exp",
+      "mathlib:Real.add_one_le_exp",
+      "mathlib:Finset.Ico",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [
+      {
+       "name": "threshold_lt / threshold_gt",
+       "role": "knife inequalities",
+       "statement": "the two margins eta r g_k + (3/4) eta r g_j and (3/4) eta r g_k + eta r g_j"
+      },
+      {
+       "name": "unit",
+       "role": "unit law",
+       "statement": "select_(N,p)(x,1) = s_p x for positive x"
+      }
+     ],
+     "tests": [
+      {
+       "name": "knives",
+       "kind": "non-example",
+       "statement": "(1/2,1/2) and (0.9,0.1) are not knives; corner knife lo(1) = 0.89, hi(1) = 0.91"
+      },
+      {
+       "name": "margins computed",
+       "kind": "computation",
+       "statement": "knife (1/2,1/4), r = 1, k = j = 0: 0.492064 > 0 = threshold; at a = lo: -0.492064 < 0"
+      },
+      {
+       "name": "threshold uses g_j",
+       "kind": "non-example",
+       "statement": "with g_(j+1) in the threshold the first inequality fails: (1/4)(1 - e^(1/32)) < 0"
+      },
+      {
+       "name": "lines computed",
+       "kind": "computation",
+       "statement": "north, line, south for the four (u,v) and their forks"
+      },
+      {
+       "name": "unit at 1",
+       "kind": "compatibility",
+       "statement": "select(1,y) = 0 by (c) and select(1,1) = s_p(1) = 0 by (d)"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "Knife.Prep.cuts",
+     "statement": "Range(n,l,x,f), Scatter(l,x,X), recipes Prep(n,x,y). (a) for Range and slice i at rate a >= 0: s_i f_k in Mark(l, g_k a) meet Mark(-l, -g_(k+1) a); (b) theorem: for positive x, y and a recipe, any z_(u,v,k,m) with Matches(high(line(u,v), threshold(k,m)), F_(u,v,k) G_(u,v,m), z_(u,v,k,m)) satisfy Cuts_d(x, y, sum z); (c) bilinearity of Cuts_d over finite families with coefficients in K; (d) case J = {0..6}, iota = 6.",
+     "hypotheses": [
+      "d a knife",
+      "R a stage with spindle iota",
+      "x, y positive in (b)",
+      "finite index sets in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Recipe.lean: Range, Scatter, Range.low, Range.upper, Prep, Prep.top, Prep.bottom, Prep.middle, Prep.cuts_ideal, Prep.cuts, Cuts.sum"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:2.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "mathlib:Filter.eventually_all",
+      "mathlib:Filter.eventually_ge_atTop"
+     ],
+     "api": [
+      {
+       "name": "Cuts.sum",
+       "role": "bilinearity",
+       "statement": "Cuts_d is bilinear over finite families with K-coefficients"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty board",
+       "kind": "degenerate",
+       "statement": "n = 0 forces x = 0, and (b) reads Cuts_d(0,y,0)"
+      },
+      {
+       "name": "count",
+       "kind": "computation",
+       "statement": "a recipe at n calls 4 (2n)^2 slope cuts"
+      },
+      {
+       "name": "scalars",
+       "kind": "computation",
+       "statement": "Cuts_d(x,y,z) gives Cuts_d(2x,3y,6z)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Cuts, the selector and cut words in a live game",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Game.bin",
+     "statement": "In a live game over a field K: (a) size laws of integer signals (monotone, 0, negation, difference a+1, product a+b, sums of #s <= e^(b-a) signals, two signals a+1, finite range); (b) one cut: g >= 1, x of size g: Get(g, some y of size 32g has Take_w(l,t,x,y) at every watch); (c) a scatter at 0 with sizes 32g, takes and slopes e^(-32g); (d) bins for monotone ticks t on [a,b), b - a <= e^g: sizes 65g, sum x, boxes at every watch with Slope_w(l,s,x), Slope_w(-l,r,x), t_a < s, -r < t_b.",
+     "hypotheses": [
+      "K a field",
+      "a live game over K (PressureLawsAndTaggedPacketsPartV §2.4(b))",
+      "g >= 1",
+      "a < b integers, b - a <= e^g, t monotone"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Game.lean: Integer.*; Sharp/Gate/Width.lean: Integer.finite; Sharp/Gate/Scatter.lean: Watch.Take, Watch.Box, Game.take_int, Game.scatter, Game.bin"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "mathlib:Real.exp_one_gt_two",
+      "mathlib:Finset.abs_sum_le_sum_abs"
+     ],
+     "api": [
+      {
+       "name": "Game.take_int",
+       "role": "one cut",
+       "statement": "Get(g, a size-32g y with Take_w(l,t,x,y))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "+1 of a difference",
+       "kind": "non-example",
+       "statement": "values in {-1,0,1}: a difference may be 2, size 1 but not 0"
+      },
+      {
+       "name": "bins telescope",
+       "kind": "computation",
+       "statement": "a = 0, b = 2: f_0 + f_1 = x"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Knife.small",
+     "statement": "Let d be a knife, q >= 32 with e^(-q) <= eta, x, y integer signals of size q. Then Get(q, some signal z, integer of size 10^6 q, has Cuts_d(e(x), e(y), e(z)) at every watch (R,e)); (b) case J = {0..6}, iota = 6.",
+     "hypotheses": [
+      "a live game over a field K",
+      "d a knife",
+      "q >= 32",
+      "exp(-q) <= eta",
+      "x, y integer of size q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/SmallSelector.lean: Knife.small"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.7",
+      "target:2.8",
+      "target:3.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "mathlib:Nat.ceil",
+      "mathlib:Nat.le_ceil"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "arithmetic at q = 32",
+       "kind": "computation",
+       "statement": "2n <= 4e^128 <= e^160; e^96/8 > 102400; budget conditions 33<=64, 34<=63, 35<=2878, 36<=2878, 36<=31998; size 25600002 <= 32000000"
+      },
+      {
+       "name": "tolerance condition",
+       "kind": "degenerate",
+       "statement": "eta = e^(-40): fails at q = 32, holds from q = 40"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "definition",
+     "name": "Width",
+     "statement": "Width(z,w,x): finite range, admissible values in the mode z, |sigma(x(omega))| <= e^w at active sigma; Bound(z,b,c) for constants; bit signals. (a) width laws: monotone, 0, 1 (width 0), negation, products, sums with e^a + e^b <= e^c, two signals a+1, Bound(z,b,c) gives the constant width b (conversely for nonempty Omega), and then cx has width b+a, Width gives Bound of values, finite sums, #s signals, composition with maps, integer signals of size a have width a in every mode; (b) bit signals have size 0; combination: Digits(z,H,D,a,S) and Width(z, b + H kappa_i, x_i) give width D + a + b of sum c_i x_i; expansion of a signal of width a into its bits when z digitizes at (H,D).",
+     "hypotheses": [
+      "K a field",
+      "z a mode (PressureLawsAndTaggedPacketsPartV §4.8(b))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Width.lean: Width, Width.*, Integer.width, Digits.small, Digits.combine, Width.digits; Sharp/Zoom.lean: Zoom.Bound; Sharp/Half.lean: Half.ring"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "mathlib:NumberField.RingOfIntegers",
+      "mathlib:norm_mul",
+      "mathlib:norm_add_le",
+      "mathlib:norm_sum_le"
+     ],
+     "api": [
+      {
+       "name": "Bound",
+       "role": "bounded constants",
+       "statement": "c admissible in z with |sigma c| <= e^b at active sigma"
+      },
+      {
+       "name": "Digits.combine",
+       "role": "combination",
+       "statement": "width D + a + b"
+      },
+      {
+       "name": "Width.digits",
+       "role": "expansion",
+       "statement": "sum_i c_i (b_i o x) = x"
+      }
+     ],
+     "tests": [
+      {
+       "name": "modes differ",
+       "kind": "non-example",
+       "statement": "1/2 satisfies Bound(focus(sigma), -log 2, 1/2) but has no width in the wide mode"
+      },
+      {
+       "name": "digit expansion",
+       "kind": "computation",
+       "statement": "S = {0,1,2,3}, bits b_0, b_1, coefficients 1, 2, costs log 2: weighted sum 3.2^H <= e^(D + log 3) iff D >= H log 2"
+      },
+      {
+       "name": "sums",
+       "kind": "non-example",
+       "statement": "1 + 1 = 2 > e^0: two signals of width 0 have width 1, not 0"
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "Game.selector",
+     "statement": "Fuel(z,C): C >= 1 and some D >= 1 with 10^6 + D <= C such that z digitizes at (10^6, D). (a) DigitSupply gives C >= 1 with Fuel(focus(sigma),C) for every sigma in Arch K and Fuel(wide,C') for some C', for every number field K Galois over Q and totally complex; (b) one cut: Fuel(z,C), g >= 32, Width(z,a,x): Get(g, some v of width a + Cg has Take_w(l,t,x,v) at every watch); (b') the same for every g >= 1; (c) binary selector: Fuel(z,C), knife d, g >= 32 with e^(-g) <= eta, widths a, b: Get(g, some v of width a + b + Cg has Cuts_d(e(x),e(y),e(v)) at every watch); (d) case J = {0..6}, iota = 6.",
+     "hypotheses": [
+      "a live game over a field K",
+      "Fuel(z,C)",
+      "g >= 32 in (b), (c); g >= 1 in (b')",
+      "exp(-g) <= eta in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/Selector.lean: Fuel, fuel_supply, Game.take, Game.selector"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:3.9",
+      "target:3.10",
+      "target:3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "mathlib:IsGalois",
+      "mathlib:NumberField.IsTotallyComplex"
+     ],
+     "api": [
+      {
+       "name": "fuel_supply",
+       "role": "fuel from DigitSupply",
+       "statement": "C = 10^6 + D_0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "where g >= 2 enters",
+       "kind": "characterisation",
+       "statement": "(c) needs Cg >= 10^6 g + 2D (g >= 2); (b') needs Cg >= 32g + D (g >= 1)"
+      },
+      {
+       "name": "fuel forces C > 10^6",
+       "kind": "non-example",
+       "statement": "Fuel(z, 10^6) holds for no mode"
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "Game.read",
+     "statement": "Cut words generated by high(l,a), box(l,a,b) and u;v; length; over an axis; act(u;v) = act(v) o act(u); Reads_w(u,x,y). (a) act(u) linear for R, keeps All ports and rates, |u| >= 1; over alpha and l of another axis: keeps Mark(l,a), commutes with high(l,t), box(l,a,b); reads chain; slopes on other axes pass; (b) reading a word: Fuel(z,C), g >= 32, Width(z,a,x): Get(g, some y of width a + C(g + |u| + 1)|u| has Reads_w(u,x,y) at every watch); (b') the same for every g >= 1.",
+     "hypotheses": [
+      "a live game over a field K",
+      "Fuel(z,C)",
+      "g >= 32 in (b); g >= 1 in (b')"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Sharp/Gate/CutWord.lean: Cuts, Cuts.length, Cuts.Over, Cuts.act, Cuts.lin, Cuts.port, Cuts.rate, Cuts.Over.mark, Cuts.Over.comm, Watch.Reads, Reads.chain, Reads.mark, Game.read"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:3.11",
+      "target:3.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4"
+     ],
+     "api": [
+      {
+       "name": "Reads.chain",
+       "role": "composition",
+       "statement": "Reads(u,x,y), Reads(v,y,z) give Reads(u;v,x,z)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "order",
+       "kind": "characterisation",
+       "statement": "act(high(l,a); box(m,b,c)) = box(m,b,c) o high(l,a)"
+      },
+      {
+       "name": "width at length one",
+       "kind": "compatibility",
+       "statement": "a + C(g+2) is weaker than a + Cg of 3.12(b); lengths 1 and 1 give equality 2g+6 in the composition bound"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§2.3",
+    "§2.4",
+    "§4.8"
+   ],
+   "what": "tripods, normals, actions, cuts, below and ceilings, lines and tilts, stages, ports, cap, Ge, Le, rates, points, lies on, Mark, Slope, rooted, hues (§2.3(a)-(e)); the basic facts of cuts and tilts (§2.3(f)); watches, games, Win, Get, integer signals, live games and their rules (§2.4); modes, Digits, digitizes, DigitSupply (§4.8(b))"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "scenes, frames, momentum spaces, cells (half-spaces with nonzero bound, intersections); Arch K from its Conventions"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartVII",
+   "what": "1.2(b), 1.3(a),(c)-(d), 1.5(a)-(b),(d), 1.6(a)-(b), 2.7(b)-(c), 3.11(a) and Bound, 3.12(c): ties, rows, prefix code"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartVIII",
+   "what": "1.3, 1.4, 1.5(a)-(c), 1.6, 2.7(b)-(d), 3.9(a)-(d), 3.13(a): triform, tiles, folios"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIX",
+   "what": "1.3(d), 1.6, 3.11, 3.11(a) and Bound, 3.12, 3.12(c), 3.13, 3.13(b): corrections and tokens"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartX",
+   "what": "1.3(d)-(e), 1.4(d), 1.5(e), 1.6, 3.12, 3.12(a): proof of the gate step, still functions of a hue"
+  }
+ ],
+ "gaps": []
+}
