@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CrossedModuleHomotopyStateSums~4",
+  "head": "83f442f3e3d4e84f5c32a26b9e7e994ea708d5e7",
+  "pr": 6715,
+  "folder": "CrossedModuleHomotopyStateSums",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full re-review. Previous findings R01-R03, C01-C03, N01-N03 all repaired. Seeded sample (all eight sections) checked against Sozer-Virelizier arXiv:2207.06534v3, 24 locators reread at this head. Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with the one sorry warning; one-tactic probe leaves degree_unique open. The outside-folder check is a real failure (eight .pyc files committed under .github/scripts/__pycache__ by the last commit): R01. R02: the chi=(1->G) specialisation is owned both by section 3.1 and by GradedCentresAndHQFTComparison section 3.3 (#6725). No check set aside. Turaev-Virelizier 2012 not read.",
+  "text": "1184969c45797947",
+  "supplier_gaps": "add"
+ }
+}
