@@ -84,7 +84,8 @@ homology (9), and the Seiberg–Witten Floer homotopy type (10).
 For `a = (a₁, …, a_n) ∈ (0, ∞]ⁿ` the **open ellipsoid** is `E(a) = {z ∈ ℂⁿ : Σ_j π|z_j|²/a_j < 1}`,
 a term with `a_j = ∞` being dropped, and the **closed ellipsoid** `Ē(a)` is defined with `≤`. The
 **ball** is `B²ⁿ(r) = E(πr², …, πr²)`, the **cylinder** is
-`Z²ⁿ(r) = E(πr², ∞, …, ∞) = B²(r) × ℂⁿ⁻¹`, and the **polydisc** is `P(a) = {z : π|z_j|² < a_j for all j}`. The entry `a_j` is the area of
+`Z²ⁿ(r) = E(πr², ∞, …, ∞) = B²(r) × ℂⁿ⁻¹`, and the **polydisc** is `P(a) = {z : π|z_j|² < a_j for all j}`; the
+closed ball `B̄(r)`, the closed cylinder and the closed polydisc `P̄(a)` are defined with `≤`. The entry `a_j` is the area of
 the disc in which `E(a)` meets the `j`-th coordinate line. For finite `a`, the **ellipsoid sequence**
 `N_k(a)`, `k ≥ 1`, is the `k`-th term of the nondecreasing rearrangement, with repetitions, of the
 multiset `{m a_j : m ≥ 1, 1 ≤ j ≤ n}`; infinite entries contribute no terms (GH18 §1, before
@@ -205,7 +206,8 @@ normalized capacity is again nonsqueezing, cited.
 Let `(M, σ)` be a symplectic manifold and `U ⊂ M` open. A smooth `F : M → ℝ` is
 **Hofer–Zehnder admissible** for `U` if:
 - it is Hofer–Zehnder normalized for `U` (Tau Ceti's `TauCeti.IsHZNormalized`: `F ≥ 0`, its
-  support is compact and lies in the interior of `U`, and `F` vanishes on a nonempty open set);
+  support is compact and lies in the interior of `U`, and `F` vanishes on a nonempty open subset
+  of `U`);
 - it attains its maximum on a nonempty open set;
 - every `T`-periodic integral curve of `X_F`, `0 < T ≤ 1`, is constant.
 
@@ -283,8 +285,9 @@ then `z_j(t) = e^{2πiσ(t)/a_j} z_j(0)` with `σ(t) = ∫₀ᵗ s`, and `⟨∇
 **Checks.**
 - If `∂K` is smooth, `N_K(x)` is the ray of the outer normal `ν(x)`, and generalized closed
   characteristics are the closed characteristics of DGFloer §6.4 oriented by `Jν`.
-- A loop that is `C¹` off finitely many times, with one-sided derivatives in `J N_K`, is Lipschitz,
-  hence a generalized closed characteristic here and one in AAO14's sense.
+- A loop that is `C¹` on each of finitely many closed intervals covering a period, with one-sided
+  derivatives in `J N_K`, has bounded derivative on each piece and is Lipschitz, hence a
+  generalized closed characteristic here and one in AAO14's sense.
 - If `0 ∈ int K` and `γ̇ = J n(t)` with `n(t) ∈ N_K(γ(t))`, then `⟨−Jγ̇, γ⟩ = ⟨n, γ⟩ = h_K(n)`, the
   support function, so `A(γ) = ½ ∫ h_K(n(t)) dt > 0`. The reversed loop satisfies `γ̇ ∈ −J N_K` and
   has action `−A(γ)`; the convention `γ̇ ∈ −J N_K`, which is the Hamiltonian flow of a defining
@@ -444,7 +447,7 @@ uncertified; CHLS07 §2.3.1; GR24 §1.2).
 Cited facts, not consequences of the definition: each `c_k` is a relative capacity, `c₁` is
 normalized and `c_k` is `k`-normalized, `c_k(Ē(a)) = N_k(a)` (EH90 Proposition 4),
 `c_k(P̄(a)) = k min_j a_j` (EH90 Proposition 5), and the `c_k` agree on ellipsoids with the Gutt–Hutchings
-capacities (GH18 Theorem 1.1 and §1 (1.3)) and on star-shaped domains in general (GR24 §1.1).
+capacities (GH18 §1, (1.3) and Example 1.8 (1.12)) and on star-shaped domains in general (GR24 §1.1).
 
 For every convex body `K`, `c₁(K) = c_EHZ(K)`, so `c₁` joins the agreement of §2.2. For smooth
 boundary this is cited (AAO08 Theorem 1.3). For general `K` it follows by the sandwich of §2.2:
@@ -456,8 +459,11 @@ star-shaped domain `int K` (GR24 Theorem 1.2), hence with `c_EHZ(K)` as well.
 **Checks.**
 - `c_k(H) ≤ c_{k+1}(H)`, since `ind_H(ξ) ≥ k + 1` implies `ind_H(ξ) ≥ k`; hence `c_k ≤ c_{k+1}`.
 - `A ⊂ A′` implies `c_k(A) ≤ c_k(A′)`: a Hamiltonian vanishing near `Ā′` vanishes near `Ā`.
-- `H_s(z) = s² H(z/s)` lies in `𝓕` with the same slope `a`, and `A_{H_s}(s x) = s² A_H(x)`, which
-  gives `c_k(sA) = s² c_k(A)`.
+- `H_s(z) = s² H(z/s)` lies in `𝓕` with the same slope `a`, and `A_{H_s}(s x) = s² A_H(x)`.
+  Conjugation by `x ↦ s x` carries `Γ_H` onto `Γ_{H_s}`, but turns `ind_{H_s}(sξ)` into the
+  pseudo-index of `ξ` computed with the sphere of radius `s^{−1}` of `E⁺` in place of `S⁺`; with
+  the cited fact that this radius does not change the pseudo-index (EH90), the two identities give
+  `c_k(sA) = s² c_k(A)`, the conformality among the cited facts above.
 - With the cited values: `c_k(B(r)) = ⌈k/n⌉ πr² = ⌊(k + n − 1)/n⌋ πr²`, matching CHLS07 §2.3.1,
   so `c₁ = ⋯ = c_n = πr²` and `c_{n+1} = 2πr²`; `c_k(Z(r)) = N_k(πr², ∞, …, ∞) = kπr²`; and
   `c₁(Ē(a)) = min_j a_j = c_EHZ(Ē(a))`.
@@ -525,22 +531,23 @@ the same dimension and finite volume if `sup{vol(D, s ω_D) : (D, s ω_D) ↪ (M
 
 ### 3.3 Infinite staircases
 
-The function `c_X` **has an infinite staircase** if its graph has infinitely many non-smooth points
-(CGHMP Definition 1.2). It is **staircase-shaped** if on some bounded interval it is piecewise
-linear with infinitely many corners, its pieces alternate between up-sloping and horizontal
-segments, and the corners accumulate at a single point `a_acc`, the **accumulation point** (MSi25
-§1.2). In a staircase-shaped function an **outer corner** is a corner where an up-sloping piece is
-followed by a horizontal one, and an **inner corner** one where a horizontal piece is followed by
-an up-sloping one.
+The function `c_X` **has an infinite staircase** if on some bounded interval it is piecewise linear
+with infinitely many corners, its pieces alternate between up-sloping and horizontal segments, and
+the corners accumulate at a single point `a_acc`, the **accumulation point**. An **outer corner** is
+a corner where an up-sloping piece is followed by a horizontal one, and an **inner corner** one
+where a horizontal piece is followed by an up-sloping one. This is the shape MSi25 §1.2b describes
+for the ball and calls an infinite staircase, with its accumulation point and its outer and inner
+corners. CGHMP Definition 1.2 uses the same name for a wider notion, which this roadmap calls an
+**infinite staircase in CGHMP's sense**: the graph of `c_X` has infinitely many non-smooth points.
 
 **Checks.**
-- A staircase-shaped `c_X` has an infinite staircase.
-- A piecewise linear function with finitely many corners on each bounded interval is not
-  staircase-shaped; it can still have an infinite staircase in CGHMP's sense, for instance a
-  function with a corner at every integer. The two notions differ.
+- An infinite staircase is one in CGHMP's sense: its infinitely many corners are non-smooth points.
+- A piecewise linear function with finitely many corners on each bounded interval has no infinite
+  staircase; it can still have one in CGHMP's sense, for instance a function with a corner at every
+  integer. The two notions differ.
 - On `[1, 2)`, the continuous `f` with `f(1) = 1`, slope `1` on `[2 − 2^{−k}, 2 − 2^{−k−1}]` for `k`
-  even and slope `0` for `k` odd is staircase-shaped with `a_acc = 2`; its outer corners are the
-  points `2 − 2^{−k−1}` with `k` even, and `f(x) → 1 + Σ_{k even} 2^{−k−1} = 5/3` as `x → 2`.
+  even and slope `0` for `k` odd has an infinite staircase with `a_acc = 2`; its outer corners are
+  the points `2 − 2^{−k−1}` with `k` even, and `f(x) → 1 + Σ_{k even} 2^{−k−1} = 5/3` as `x → 2`.
 
 *Needs:* §3.1.
 
@@ -566,8 +573,8 @@ CGHM18 §1). Since `(ℂ^N, λω₀) ≅ (ℂ^N, ω₀)`, equivalently it is the
 
 - The ball `E(1, 1)`, with `√x ≤ c(x) ≤ x`, and MS12's function as its ellipsoid embedding function.
 - The polydisc `P(1, 1)`, which a ball does not fully fill.
-- The model staircase on `[1, 2)` of §3.3 and the integer-cornered function separating the two
-  staircase notions.
+- The model staircase on `[1, 2)` of §3.3 and the integer-cornered function, an infinite staircase
+  in CGHMP's sense only, separating the two staircase notions.
 
 ### Dependencies
 
@@ -690,8 +697,8 @@ section is the general form, for any complex bundle over any manifold.
   `c_{τ′}(Z) = c_τ(Z) + Σ_i m_i d_i − Σ_j n_j e_j`, by the third Check of §4.1, since `∂S` covers
   `α_i` with degree `m_i` and `β_j` with degree `−n_j`.
 - On `M = ℂ` with the trivial line, `α` the unit circle with weight `1`, `β = ∅` and `Z` the class
-  of the unit disc: the product trivialization gives `c_τ(Z) = 0`, and the trivialization twisted
-  by `z` gives `1`. So `c_τ` is not a function of `Z` alone.
+  of the unit disc: the product trivialization gives `c_τ(Z) = 0`, and the trivialization whose
+  section `s_{τ′}` is `z` times the product one gives `1`. So `c_τ` is not a function of `Z` alone.
 - For `E = L ⊕ ℂ^{r−1}` with `τ = τ_L ⊕ id`, `c_τ` equals the number for `L`, since
   `det(L ⊕ ℂ^{r−1}) ≅ L`.
 
@@ -772,6 +779,11 @@ map of the immersed oriented curve that is the Lagrangian projection of `K`; for
 upwards. For chord-generic `Λ` the **Thurston–Bennequin number** `tb(Λ)` is the writhe of the
 Lagrangian projection; for front-generic `Λ` it is the writhe of the front, with the strand of
 smaller slope passing in front, minus half the number of cusps (EN18 §2.2; Ng03 §2.2).
+
+CombinatorialHeegaardFloer §3.11 states the bidegrees of its Legendrian grid invariants `λ±`
+through the Thurston–Bennequin and rotation numbers of a grid diagram; this section defines the
+two numbers for Legendrian links in `(ℝ³, ξ_st)` from their projections, and the grid invariants
+are not used here.
 
 **Checks.**
 - The standard unknot has `tb = −1` and `rot = 0`: its front has writhe `0` and two cusps, one
@@ -918,9 +930,9 @@ holomorphic discs in `ℝ × ℝ³` is a cited comparison (ENS02; EN18 §3.1), n
 ### 5.5 Augmentations and the augmentation variety
 
 For a field `k`, an **augmentation** of `(A_Λ, ∂)` is a unital ring homomorphism `ε : A_Λ → k` with
-`ε(a) = 0` whenever `|a| ≠ 0` and `ε ∘ ∂ = 0`; the `ε(t_i)` are automatically units. For an integer
-`ρ ≥ 0`, a **`ρ`-graded augmentation** asks `ε(a) = 0` only when `|a| ≢ 0` mod `ρ` (EN18 §4.1 and
-Remark 4.1). The **augmentation variety** `Aug(Λ; k)` is the set of augmentations. An augmentation
+`ε(x) = 0` for every homogeneous `x` with `|x| ≠ 0` and `ε ∘ ∂ = 0`; the `ε(t_i)` are automatically
+units. For an integer `ρ ≥ 0`, a **`ρ`-graded augmentation** asks `ε(x) = 0` only for homogeneous
+`x` with `|x| ≢ 0` mod `ρ` (EN18 §4.1 and Remark 4.1). The **augmentation variety** `Aug(Λ; k)` is the set of augmentations. An augmentation
 exists only when every `|t_i| = 0`, since `ε(t_i)` is a unit, and likewise a `ρ`-graded one only
 when `ρ` divides every `|t_i|`. When every `|t_i| = 0`, `ε ↦ ((ε(a))_{|a|=0}, (ε(t_i))_i)` identifies
 `Aug(Λ; k)` with the closed subvariety of `k^{N₀} × (k^×)^m` cut out by the polynomial equations
@@ -938,8 +950,17 @@ regraded algebra of §5.4.
   field of characteristic other than `2` there is exactly one, `ε(t) = −1`; so `Aug` is one point.
 - With `t = 1` over `ℚ`, `∂a = 2` is a unit and there is no augmentation at all: the base-point
   variable is what lets the unknot be augmented in characteristic zero.
+- For `k = ℚ`, an augmentation kills `xy − (−1)^{|x||y|} yx` for homogeneous `x`, `y`: if
+  `|x| = |y| = 0` both terms go to `ε(x)ε(y)`, and otherwise each term has a factor of nonzero
+  degree. So `ε` factors through the graded-commutative quotient of §5.4 over `ℚ`, which is
+  `ℚ[t₁^{±1}, …, t_m^{±1}] ⊗_ℚ A(V)`, and after the base change `t_i ↦ ε(t_i)` it is an
+  augmentation `A(V) → ℚ` of the chain algebra `(A(V), ∂)`, regraded as in §5.4, in the sense of
+  SymplecticFieldTheory §6.1. On the unknot, `ε(t) = −1` and `ε(a) = 0` send `[a, a] = 2a²` and
+  `∂a = 1 + t^{−1}` to `0`. The grading condition is needed: the ungraded (`ρ = 1`) augmentation
+  with `ε(t) = −1` and `ε(a) = 1` sends `[a, a]` to `2 ≠ 0`, so it does not factor.
 
-*Needs:* §5.4; Tau Ceti `TauCeti.DGAlgAugmentation`; Mathlib `MvPolynomial`.
+*Needs:* §5.4; SymplecticFieldTheory §6.1; Tau Ceti `TauCeti.DGAlgAugmentation`; Mathlib
+`MvPolynomial`.
 
 ### Examples
 
@@ -952,6 +973,8 @@ regraded algebra of §5.4.
 
 ContactGeometry §5.3; DGAInfinity §1.1; SymplecticFieldTheory §§0.3, 0.5; Tau Ceti's DG algebras
 and DG augmentations; Mathlib's free algebras, Laurent polynomials and multivariate polynomials.
+§5.5 also needs SymplecticFieldTheory §6.1 (augmentations of chain algebras), for its comparison
+Check.
 
 ## Layer 6: Exact Lagrangian fillings, disk surgery and merodromies
 
@@ -1022,14 +1045,53 @@ the Chekanov-type torus is placed in a small neighbourhood of the Clifford-type 
 (PT20 Lemma 4.15) and exactness asks for equal enclosed areas (PT20 Lemmas 4.12–4.14); balance is
 the local form of that condition.
 
-Surgery data exist for every `L`-compressing disk. A neighbourhood of `D` and of a collar of `∂D` in
-`L` is symplectomorphic to a neighbourhood of a thimble `A_{δ₊}` and of a collar of its boundary in
-`A_{ℓ₊}`, by a map taking `D` to `A_{δ₊}` and `L` to `A_{ℓ₊}` (the argument of PT20 Lemma 4.11,
-stated there for tori, applied to a collar of `∂D`; CotangentLagrangian §4.7). As
-`|x|² + |y|² = 2(µ² + |π|²)^{1/2}`, the map `(π, µ)` is proper, so that neighbourhood contains
-`π^{−1}(N) ∩ {|µ| < κ}` for some `κ > 0` and some neighbourhood `N` of `δ₊` and of an arc of `ℓ₊`,
-which may be taken star-shaped about `0`; and a balanced `ℓ₋` with `δ₋` can be drawn inside `N`,
-running down beside `δ₊`, around `0` and back, with a balancing lobe beside `ℓ₊`. That `µ_D(L)` does
+*Existence of surgery data.* The section states, to be proved: surgery data exist for every
+`L`-compressing disk `D` that meets the closure of `L` only in `γ`, in particular whenever `L` is
+closed in `W`. The hypothesis is needed: if a point `q` of `D` off `γ` is a limit of points of `L`,
+surgery data would make `Φ^{−1}(q)`, an interior point of `A_{δ₊}`, a limit of points of the closed
+set `A_{ℓ₊}`, which meets `A_{δ₊}` only in its boundary circle. Take `δ₊ = [0, iε]` and
+`ℓ₊(t) = t + iε`. The statement has two steps.
+- *Normal form.* There are an open `O′ ⊂ ℂ²` containing `A_{δ₊}` and a symplectic embedding
+  `Ψ : O′ → W` with `Ψ(A_{δ₊}) = D` and `Ψ^{−1}(L) = O′ ∩ A_{ℓ₊}`. PT20 Lemma 4.11 proves the
+  analogue for a Lagrangian torus with one disk, and the route follows its proof with the circle `γ`
+  in place of the torus. At `p ∈ γ`, `T_pD + T_pL` is the `ω`-orthogonal of `T_pγ`; for an inward
+  normal `n_D` of `γ` in `D`, the normals `n_L` of `γ` in `L` with `ω(n_D, n_L) = 1` all point to one
+  side of `γ`, and `(γ̇, n_D, n_L)` extends to a symplectic basis `(γ̇, n_D; f, n_L)` of `T_pW`. The
+  same construction along `∂A_{δ₊}` gives a symplectic bundle isomorphism over a diffeomorphism
+  `γ → ∂A_{δ₊}` carrying `TD` and `TL` to `TA_{δ₊}` and `TA_{ℓ₊}`, and CotangentLagrangian §4.5,
+  applied to the compact circle `γ`, realizes it by a symplectomorphism of neighbourhoods. On
+  `{xy ≠ 0}` the functions `(|y|²/2, arg(xy); µ, arg x)` are Darboux coordinates,
+  `ω₀ = d(|y|²/2) ∧ d arg(xy) + dµ ∧ d arg x`, in which `A_S` is the product of the curve
+  `{(|w|/2, arg w) : w ∈ S}` with the zero section `{µ = 0}` of `T*S¹`. Straightening the two
+  curves near their crossing makes a neighbourhood of `∂A_{δ₊}` one of a circle in `T*(ℝ × S¹)`,
+  with `A_{ℓ₊}` the zero section and `A_{δ₊}`, continued past its boundary, the conormal bundle of
+  the circle. There the images of `L` and `D` are graphs of exact one-forms vanishing along the
+  circle, over the zero section and over the conormal bundle. Fibre translations by closed one-forms
+  (CotangentLagrangian §1.4) carry them onto `A_{ℓ₊}` and `A_{δ₊}`: the first fixes every fibre over
+  the circle, hence the conormal bundle, and the second, a fibre translation for the conormal
+  bundle taken as zero section, fixes the fibres over the circle, which contain `A_{ℓ₊}`. The map is
+  then extended over `D` by a diffeomorphism onto `A_{δ₊}` agreeing with it near `γ`, a symplectic
+  bundle isomorphism along `D` built from a Lagrangian complement of `TD`, its tubular realization,
+  and the relative Moser argument with a primitive vanishing along `D` and near `γ`: the relative
+  Poincaré lemma of CotangentLagrangian §4.1 on a tube over a slightly larger open disk, and the
+  Moser argument of its §4.2, which is stated for compact submanifolds without boundary; the forms
+  already agree near `γ`, so the flow is defined near the compact disk. CotangentLagrangian §4.7
+  is the analogous normal form of one compact Lagrangian without boundary. The closure hypothesis
+  lets `O′` be shrunk until `Ψ(O′)` meets `L` only near `γ`, where `Ψ^{−1}(L)` is `A_{ℓ₊}`.
+- *A balanced model in a given neighbourhood.* Every neighbourhood of `δ₊` contains an open set `N`,
+  star-shaped about `0`, containing `δ₊` and an arc of `ℓ₊` around `iε`; and for every such `N` there
+  is a balanced surgery model `(ℓ₊, ℓ₋, δ₊, δ₋)` with `δ₋`, `ℓ₊([−T, T])` and `ℓ₋([−T, T])` inside
+  `N`. A route:
+  `ℓ₋` leaves `ℓ₊` before `iε`, runs down within distance `η` of `δ₊`, around `0` and up its other
+  side, then has a lobe beside `ℓ₊` on which `C` winds the other way before it rejoins `ℓ₊`; `δ₋` is
+  a segment from `0` to `ℓ₋` below `0`. The part of `∫ wind_C |w|^{−1} dA` near `δ₊` is at most a
+  constant times `η(1 + log(ε/η))`, while lobes inside `N`, where `|w|` is bounded below, take every
+  weight in some interval `[0, c]`, `c > 0`, continuously in a parameter; for small `η` one lobe
+  balances, as in the balanced model of the Checks.
+
+Given both, as `|x|² + |y|² = 2(µ² + |π|²)^{1/2}`, the map `(π, µ)` is proper, so `O′` contains
+`π^{−1}(N₀) ∩ {|µ| < κ}` for some neighbourhood `N₀` of `δ₊` and some `κ > 0`; with `N ⊂ N₀` from the
+second step, the restriction of `Ψ` to `U = π^{−1}(N) ∩ {|µ| < κ}` is surgery data. That `µ_D(L)` does
 not depend on the data up to compactly supported Hamiltonian isotopy (Hamiltonian paths with common
 compact support on a noncompact `W`, HamiltonianReduction §R1a.4; on a compact `W`,
 HamiltonianReduction §R1a.1), and that it is smoothly isotopic to `L` relative to the boundary, are
@@ -1102,14 +1164,14 @@ construction needs `D` and `∂D` embedded.
   one point form a basis of `H₁(L; ℤ) ≅ ℤ²` with `γ₁ · γ₂ = ±1`, and two compressing disks on them
   with disjoint interiors meet exactly in that point, as the definition allows.
 
-*Needs:* §6.1; CotangentLagrangian §§2.2, 4.7; HamiltonianReduction §§R1a.1 and R1a.4;
-AlgebraicTopology §§2.1 and 6.4.
+*Needs:* §6.1; CotangentLagrangian §§1.4, 2.2, 4.1, 4.2 and 4.5; HamiltonianReduction §§R1a.1 and
+R1a.4; AlgebraicTopology §§2.1 and 6.4.
 
 ### 6.3 Merodromies of framed rank-one local systems
 
 Let `L` be a compact oriented surface with boundary, `T ⊂ ∂L` a finite set meeting every boundary
-component, `k` a field, and `Φ` a rank-one local system of `k`-vector spaces on `L`. A **framing**
-of `Φ` is a nonzero flat section `v_c` of `Φ` over each component `c` of `∂L ∖ T`, an open arc. For
+component, `k` a field, and `ℰ` a rank-one local system of `k`-vector spaces on `L`. A **framing**
+of `ℰ` is a nonzero flat section `v_c` of `ℰ` over each component `c` of `∂L ∖ T`, an open arc. For
 an oriented path `η` in `L ∖ T` from a point of an arc `c` to a point of an arc `c′`, the
 **merodromy** `A_η ∈ k^×` is the ratio of the parallel transport of `v_c` along `η` to `v_{c′}`;
 for a closed loop it is the holonomy (CW §4.6.1 and Definition 4.10). For an exact Lagrangian filling
@@ -1121,7 +1183,7 @@ The section states, to be proved: `A_η` depends only on the class of `η` in `H
 and `η ↦ A_η` is a homomorphism `H₁(L ∖ T, ∂L ∖ T; ℤ) → k^×`.
 
 **Checks.**
-- On a closed loop the merodromy is the holonomy of `Φ` (SmoothBundlesConnections §B5.2) and does
+- On a closed loop the merodromy is the holonomy of `ℰ` (SmoothBundlesConnections §B5.2) and does
   not depend on the framing.
 - Replacing `v_c` by `s v_c`, `s ∈ k^×`, multiplies `A_η` by `s` for each end of `η` that starts on
   `c` and by `s^{−1}` for each end that finishes on `c`.
@@ -1186,8 +1248,8 @@ ClusterAlgebras §§1.1–1.2.
 
 ### Dependencies
 
-Layer 5; ContactGeometry §4.1; CotangentLagrangian §§2.2, 4.7; HamiltonianReduction §§R1a.1 and
-R1a.4; SmoothBundlesConnections §B5.2; AlgebraicTopology §§2.1, 2.6, 6.4; ClusterAlgebras
+Layer 5; ContactGeometry §4.1; CotangentLagrangian §§1.4, 2.2, 4.1, 4.2 and 4.5;
+HamiltonianReduction §§R1a.1 and R1a.4; SmoothBundlesConnections §B5.2; AlgebraicTopology §§2.1, 2.6, 6.4; ClusterAlgebras
 §§1.1–1.2.
 
 ## Layer 7: Liouville manifolds and pseudoholomorphic polygons
@@ -1839,7 +1901,7 @@ the circle acts freely on `Z ∖ Z^{S¹}` (KPT26 §§5.1–5.2, after Definition
 
 ### Dependencies
 
-Layers 8–9; FourManifolds §4.1; SpinGeometry §§3.3, 6.1 and 6.3; GeneralizedCohomology §§2.4,
+Layer 8; FourManifolds §4.1; SpinGeometry §§3.3, 6.1 and 6.3; GeneralizedCohomology §§2.4,
 5.1; Mathlib's flows; Tau Ceti's exit times.
 
 ## Scope and ownership
@@ -1877,8 +1939,9 @@ Stated by other roadmaps and cited above:
   estimate for continuation maps (§7.4) and symplectic homology with its zero-energy part (§7.5);
   §2.2 here reads the filtered groups and structure maps off them.
 - ContactGeometry owns Reeb fields (§2.1), the symplectization (§4.1), Liouville collars (§4.3) and
-  Legendrian submanifolds (§5.3); CotangentLagrangian owns exact Lagrangians (§2.2) and Weinstein
-  neighbourhoods (§4.7); HamiltonianReduction owns Hamiltonian paths on compact manifolds (§R1a.1)
+  Legendrian submanifolds (§5.3); CotangentLagrangian owns fibre translations (§1.4), exact
+  Lagrangians (§2.2), the relative Poincaré lemma and Moser theorem (§§4.1–4.2), neighbourhood
+  germs with prescribed derivative (§4.5) and Weinstein neighbourhoods (§4.7); HamiltonianReduction owns Hamiltonian paths on compact manifolds (§R1a.1)
   and, with common compact support, on noncompact ones, with their compactly supported flux
   (§R1a.4).
 - EmbeddedContactHomologyDictionary owns orbit sets (§1.3), weighted links and relative classes in
@@ -1899,8 +1962,9 @@ Stated by other roadmaps and cited above:
   (§2.4), finite spectra (§5.1) and Borel cochains (§5.7); CharacteristicClasses Euler classes and
   their local indices (§§2.2–2.3) and the first Chern class (§3.0); AlgebraicTopology relative
   chains (§2.1), local systems (§2.6), Poincaré–Lefschetz duality (§6.4) and linking forms (§6.5).
-- DGAInfinity owns DG algebras (§1.1); SymplecticFieldTheory the free supercommutative algebra and its
-  odd derivations (§§0.3, 0.5); ClusterAlgebras exchange matrices and seeds (§§1.1–1.2);
+- DGAInfinity owns DG algebras (§1.1); SymplecticFieldTheory the free supercommutative algebra, its
+  odd derivations and the augmentations of its chain algebras (§§0.3, 0.5, 6.1); ClusterAlgebras
+  exchange matrices and seeds (§§1.1–1.2);
   SmoothBundlesConnections the gauge group (§B4.2) and holonomy (§B5.2).
 - SpinGeometry owns Clifford bundles, Hermitian Clifford modules and compatible connections
   (§§3.1–3.3), Dirac operators (§6.1) and the Lichnerowicz formula (§6.3); FourManifolds Spinᶜ
@@ -1939,7 +2003,9 @@ and the equivalence of the two Seiberg–Witten Floer homologies (LM18 Theorem 1
 
 Neighbouring notions with other owners: SymplecticFieldTheory's orbit algebra is generated by the
 Reeb orbits of a contact manifold, while the Chekanov–Eliashberg algebra of §5.4 is generated by the
-Reeb chords of a Legendrian link, and §5.4 compares the two; FukayaTheory's branes are compact, and
+Reeb chords of a Legendrian link, and §5.4 compares the two; CombinatorialHeegaardFloer's Legendrian
+grid invariants (§3.11) have bidegrees given by the Thurston–Bennequin and rotation numbers of a grid
+diagram, which §5.2 defines for Legendrian links; FukayaTheory's branes are compact, and
 §7.2 states polygons with noncompact boundary conditions beside its compact case;
 SeibergWittenTheory is the four-dimensional theory, and Layers 8–10 state the three-dimensional
 notions, citing its four-dimensional ones.
@@ -2082,7 +2148,12 @@ dimension and for every complex bundle and agree with these sections in dimensio
 
 ### From TauCetiRoadmap.CotangentLagrangian
 
-§2.2 (exact Lagrangians) and §4.7 (Weinstein neighbourhoods). Used in §§6.1–6.2.
+§1.4 (fibre translation by a closed one-form is symplectic), §2.2 (exact Lagrangians), §4.1 (the
+relative Poincaré lemma by fibre scaling), §4.2 (the relative Moser theorem) and §4.5 (neighbourhood
+germs along a compact submanifold with prescribed ambient derivative). Used in §§6.1–6.2: §2.2 for
+the exactness of fillings, the others in the route of §6.2 to the normal form near a compressing
+disk. §6.2 also compares that normal form with §4.7 (Weinstein neighbourhoods of a compact
+Lagrangian without boundary).
 
 ### From TauCetiRoadmap.DGAInfinity
 
@@ -2090,7 +2161,15 @@ dimension and for every complex bundle and agree with these sections in dimensio
 
 ### From TauCetiRoadmap.SymplecticFieldTheory
 
-§0.3 (the free supercommutative algebra) and §0.5 (odd derivations). Used in §5.4.
+§0.3 (the free supercommutative algebra) and §0.5 (odd derivations). Used in §5.4. §6.1
+(augmentations of a chain algebra over `ℚ`, killing the differential, and their linearized
+complexes). Used in §5.5, which compares the augmentations of the Chekanov–Eliashberg algebra over
+`ℚ` with them.
+
+### From TauCetiRoadmap.CombinatorialHeegaardFloer
+
+§3.11 (Legendrian and transverse grid invariants, with bidegrees given by the Thurston–Bennequin
+and rotation numbers of a grid diagram). Cited in §5.2 as a comparison; nothing of it is used.
 
 ### From TauCetiRoadmap.SmoothBundlesConnections
 
