@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-InductionRestriction~31",
+  "head": "7b31adcbcbc6414b0ca3c9151e983fb0077c97f7",
+  "pr": 6847,
+  "folder": "RepresentationTheory/InductionRestriction",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 145 changed lines since 4176a8a: the repairs of the previous report's two small corrections and three format notes in §§7.9–7.10 were recomputed (projection, induction for every ρ, semisimplicity, sum of squares, balanced tensor product, gauge) and the seven newly named library declarations opened at the pins; §6.2 and the Suggested.lean change are main's text, merged in (first Check of §6.2 recomputed; Deligne not readable). All automatic checks passed; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 13 sorry warnings only; fingerprint record (10 editorial) confirmed; pull request text read against the head.",
+  "text": "1c014076bd31ec10",
+  "supplier_gaps": "add"
+ }
+}
