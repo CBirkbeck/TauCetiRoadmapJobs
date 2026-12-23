@@ -43,9 +43,10 @@ of `Σ_(n<N) p^n[a_n]` for every `N`, and `y` is the image of `Σ_n p^n[a_n]` by
 - The zero ring is excluded: there `p` is a unit and Mathlib's `θ` is not
   defined.
 
-Prerequisites are the sharp congruence of §0.2 and the `p`-adic completeness of
-Witt vectors of a perfect ring.
+Prerequisites are the congruence of `θ(x)` modulo `p` with the first component of
+`x_0`, and the `p`-adic completeness of Witt vectors of a perfect ring.
 
-*Needs:* §0.2; Mathlib `PreTilt`, `WittVector.frobeniusEquiv`,
+*Needs:* Mathlib `PreTilt`, `WittVector.frobeniusEquiv`,
 `WittVector.fontaineTheta`, `WittVector.fontaineTheta_teichmuller`,
+`WittVector.mk_fontaineTheta`,
 `WittVector.isAdicCompleteIdealSpanP`.
