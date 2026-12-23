@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartVII~1",
+  "head": "bb06fbef845550f3a4d6285be3d9dd2d75bef25d",
+  "pr": 8104,
+  "folder": "ArithmeticTensorProductFormulaPartVII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (2.1, 3.1, 4.2, 6.1, 7.5, 8.4, 8.5, 9.1, 9.3, 9.4, 9.5, 10.1, 10.4, 11.1, 11.2) checked against 22 OAI26lib Press files at 25d68c0; Layer 12 locators checked in ATG and OAI26 (printed pages). 136 Needs-line supplier citations resolved at the heads of ArithmeticTensorProductFormulaPartIV, PartVI, PartIII, ArithmeticTensorPricesPartII, BooleanCircuitsAndBitArithmetic and DecisionTreeComplexity (this PR). Supplier addition DecisionTreeComplexity 1.5 reviewed; its four theorems proved in Lean on a copy. Automatic checks rerun: gate OK (all keys 0), depcheck 87 roadmaps 353 edges 0 problems, section check 0 findings; Suggested.lean elaborates (no declarations), DecisionTreeComplexity Suggested.lean elaborates with sorry warnings only. Filed text: 12 sections, no departure. Scope: decision 1 (OAI-carried).",
+  "text": "610ff916f05de531",
+  "supplier_gaps": "add"
+ }
+}
