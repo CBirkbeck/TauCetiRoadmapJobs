@@ -12,11 +12,11 @@ Headline theorems:
 
 For 𝒞_ℚ the statements under cube exclusion assume something false wherever the flat exists; the family uses them inside a proof by contradiction. They are not vacuous: the pull-backs of the distance of the real line form a class that excludes the k-cube for every k ≥ 2.
 
-ArithmeticTensorPricesPartII supplies classes, their extension theorem and dual-test prices. CATZeroSpaces supplies the CN, quadrilateral and Busemann inequalities, and receives two sections from this roadmap. ArithmeticTensorProductFormula supplies widths, prices and views, ArithmeticTensorPrices closeness, and ArithmeticTensorProductFormulaPartIII flats, folding, anchors and thermal families. ArithmeticTensorProductFormulaPartIV, which specifies the family's induction, takes from this roadmap the paid certificates, scales and trips that the barrier needs.
+ArithmeticTensorPricesPartII supplies classes, their extension theorem and dual-test prices. CATZeroSpaces supplies the CN, quadrilateral and Busemann inequalities, and receives two sections from this roadmap. ArithmeticTensorProductFormula supplies widths, prices and views, ArithmeticTensorPrices closeness, and ArithmeticTensorProductFormulaPartIII flats, folding, anchors and thermal families. ArithmeticTensorProductFormulaPartIV, which specifies the family's induction, supplies scales, closeness of rationals, paid certificates, the rail view, the return rail and trips, and states the soundness of paid certificates and the barrier class that this roadmap proves. ArithmeticTensorProductFormulaPartVI supplies meshes for every family of pseudometrics, and ArithmeticTensorProductFormulaPartVIII frames and the orientation class for prices; this roadmap constructs meshes for every class that excludes a cube, and proves the orientation class.
 
 ## How to read the build
 
-Below, Layer 1 holds classes and their tools, Layer 2 the passage from a cube to a flat, Layer 3 parallel flats, Layer 4 translation energies and the gain, Layer 5 concentration on words, Layer 6 meshes and Layer 7 the orientation frame. Layer 8 proves the soundness of paid certificates, which its last section defines, Layer 9 the two-place obstruction, with the rail view and the return rail in its last section, and Layer 10 the barrier, with scales and trips in its last two sections.
+Below, Layer 1 holds classes and their tools, Layer 2 the passage from a cube to a flat, Layer 3 parallel flats, Layer 4 translation energies and the gain, Layer 5 concentration on words, Layer 6 the existence of meshes and Layer 7 valid orientation frames. Layer 8 proves the soundness of paid certificates, whose notation its last section fixes, Layer 9 the two-place obstruction, with the deck and the notation for the rail view and the return rail in its last section, and Layer 10 the barrier, with the notation for scales and trips, and the bounds every scale satisfies, in its last two sections.
 
 ## Conventions
 
@@ -35,7 +35,7 @@ Below, Layer 1 holds classes and their tools, Layer 2 the passage from a cube to
 - **Axes, poles and lamps.** An axis of dimension k is a pair a = (σ, i) with σ ∈ {1, −1} and 1 ≤ i ≤ k, so there are 2k axes. Put pole(σ, i) = σ·e_i and lamp_l(σ, i) = σ·l·e_i for l ∈ ℝ. An axis placed at its pole is a tip (9.4). The library encodes σ by a Boolean, read oppositely by its two maps: the pole at true is +e_i, the lamp at true is −l·e_i.
 - **Three words "flat".** A *flat over K* on a metric space of sites is a dual-test price over K whose wire pseudometric is the distance (ArithmeticTensorProductFormulaPartIII §2.1), and (F_k) says that ℝ^k carries a flat over ℚ. "ℝ^k lies in 𝒞" is the class notion of 1.1. The E-flats of GaussianModelsFromPlanarPrices are tensor valuations, a third object, not used here.
 - **Statements under exclusion.** 2.3(f), 3.2(c), 4.3(e), 6.2(b), 6.4(e), 7.1(ii) and 7.3(iii) assume that 𝒞 excludes a cube. For 𝒞 = 𝒞_ℚ, exclusion of the k-cube is the failure of (F_k) (2.3(e) with 1.3(vi)). A later part of the family proves (F_k) for every k, and uses these statements for 𝒞_ℚ as steps of that proof by contradiction. The line class of 1.4(ix) excludes the k-cube for every k ≥ 2 and has nonzero members, and the Checks use it to show that the statements are not vacuous.
-- **Clause labels.** Layer k holds the k-th group of statements, under the labels by which the later parts of the family cite them ("§k(x)" there is clause (x) of Layer k here). Each label occurs once in its layer. Clauses this roadmap adds to the labelled ones carry labels not otherwise used in their layer: 1.3(c) and (vii), 1.4(viii)–(x), 2.3(g) and 9.2(vi). The definitions of 8.4, 9.4, 10.2 and 10.3 carry no clause label.
+- **Clause labels.** Layer k holds the k-th group of statements, under the labels by which the later parts of the family cite them ("§k(x)" there is clause (x) of Layer k here). Each label occurs once in its layer. Clauses this roadmap adds to the labelled ones carry labels not otherwise used in their layer: 1.3(c) and (vii), 1.4(viii)–(x), 2.3(g) and 9.2(vi). One sentence has moved: the bound H(L, f) ≤ a·ln 2 on a layout, the last sentence of clause 8(b) in the family's numbering, is the last sentence of 8.3(a) here. 8.4, 9.4, 10.2 and 10.3 fix the notation for definitions of ArithmeticTensorProductFormulaPartIV and carry no clause label.
 - **Types.** Types live in the lowest universe, as in the library.
 
 ## Layer 1: classes of pseudometrics and their tools
@@ -498,15 +498,13 @@ Small port counts (5.1); the linear function on one bit (5.2); the threshold 204
 
 ### 6.1 Meshes
 
-A *𝒞-mesh with N ports and d routes* is a family of d involutions σ_1, …, σ_d of {1, …, N} with two properties:
-- every set of ports that contains one port and is closed under every σ_i contains all ports;
-- for every member p of 𝒞 on {1, …, N} with p(x, σ_i x) ≤ 1 for all i and x, some port y has 𝔼_x p(y, x) ≤ 3.
+𝒞-meshes are those of ArithmeticTensorProductFormulaPartVI §6.1(a), which defines them for every pseudometric family, so for every class of 1.1. A *𝒞-mesh with N ports and d routes* is a 𝒞-mesh there on the set of ports {1, …, N} with d directions; its steps σ_1, …, σ_d are called *routes* here. So the routes are connected involutions, and every member p of 𝒞 on the ports whose routes all have length at most 1 has a port y with 𝔼_x p(y, x) ≤ 3.
 
-*Needs:* §1.1.
+*Needs:* §1.1; ArithmeticTensorProductFormulaPartVI §6.1.
 
 Locators: OAI26lib HeckeWeil/Flats/Euc/Mesh.lean (Mesh).
 
-*Status:* definition.
+*Status:* notation for ArithmeticTensorProductFormulaPartVI §6.1(a).
 
 **Checks.**
 
@@ -574,7 +572,7 @@ Route.
 
 OAI26 Definition 11.1 (p. 54) asks of its ports a Poincaré bound V(x) ≤ γ·E_G(x), for graphs of bounded degree and every assignment into a spectral space. Its Proposition 11.2 (p. 55) builds them by a graph product from its Lemma 11.3. A mesh here asks instead for one port at mean distance at most 3 whenever every route has length at most 1, with degree d ≤ N^(1/r). It lives on the Cayley graph of the group of words with the ports as generators, and uses no product.
 
-*Needs:* §§1.3, 2.3, 5.1, 6.1, 6.2, 6.3.
+*Needs:* §§1.3, 2.3, 5.1, 6.1, 6.2, 6.3; ArithmeticTensorProductFormulaPartVI §6.1.
 
 Locators: OAI26lib HeckeWeil/Flats/Euc/Mesh.lean (MeshAPI, which is (e) for 𝒞_ℚ), HeckeWeil/Flats/Euc/MeshProof.lean (transport; the instance of MeshAPI, under the law class).
 
@@ -591,7 +589,7 @@ One port and the hypercube (6.1); the base case (6.2); the placement (6.3); the 
 
 ### Dependencies
 
-6.1 needs 1.1. 6.2 needs 4.1, 4.3, 5.1 and 5.3. 6.3 needs 1.2 and 5.1. 6.4 needs 1.3, 2.3, 5.1, 6.1, 6.2 and 6.3.
+6.1 needs 1.1 and ArithmeticTensorProductFormulaPartVI §6.1. 6.2 needs 4.1, 4.3, 5.1 and 5.3. 6.3 needs 1.2 and 5.1. 6.4 needs 1.3, 2.3, 5.1, 6.1, 6.2, 6.3 and ArithmeticTensorProductFormulaPartVI §6.1.
 
 ## Layer 7: the orientation frame
 
@@ -624,19 +622,7 @@ Locators: OAI26lib HeckeWeil/Flats/Euc/Beacon.lean (Palette, Palette.Holds, Beac
 
 ### 7.2 Frames, chains and the chain bound
 
-(b) A *frame of dimension k* consists of:
-- naturals M ≥ L ≥ 1, h ≥ 1 and m ≥ 1;
-- a finite set Σ with a centre o, a diode δ_a for every axis a and antipodes π_i^+, π_i^− (1 ≤ i ≤ k);
-- marks μ : Σ → ℝ^k with μ(o) = 0 and μ(π_i^±) = ±M·e_i;
-- caps c : Σ × Σ → ℚ, positive, with ‖μ(a) − μ(b)‖ ≤ c(a, b) and c(π_i^+, π_i^−) = 2M;
-- a splice ς ∈ ℚ with ς > 0.
-
-For a member d on a set S and rows r, s : Σ → S:
-- r *fits* if d(r a, r b) ≤ c(a, b) for all a, b;
-- (r, s) is a *pair* if both fit and d(r a, s a) ≤ 1 for all a;
-- a *chain* is a family of pairs (r_i, s_i), 0 ≤ i < m, with d(s_i a, r_(i+1) a) ≤ ς for i + 1 < m and d(r_0 a, s_(m−1) a) ≤ 1, for all a.
-
-Put catalyst(r) = Σ_i d(r π_i^+, r π_i^−), credit = 2k·M and probe(r, s, a) = d(r o, s δ_a). The frame is *η-valid* for 𝒞 if for every set S and every member d of 𝒞 on S:
+(b) Frames of dimension k are those of ArithmeticTensorProductFormulaPartVIII §0.7, with their naturals M ≥ L ≥ 1, h and m, their set Σ of sites with the centre o, the diodes δ_a and the antipodes π_i^±, their marks μ, their caps c and their splice ς; the diodes there are indexed by tips, which are the axes a here. So are the rows r, s : Σ → S, fitting rows, pairs and chains, catalyst(r), credit = 2k·M and probe(r, s, a) = d(r o, s δ_a). That section reads fitting, pairs, chains, catalyst and probe for the wire pseudometric d of a dual-test price over ℚ on S. Here they are read, by the same formulas, for a member d of a class 𝒞 on a set S (1.1). The frame is *η-valid* for 𝒞 if for every set S and every member d of 𝒞 on S:
 - (edge) every pair (r, s) has an axis a with d(r o, s o) + h·(catalyst(r) + catalyst(s)) ≤ 2h·credit − k·L + k·probe(r, s, a) + η;
 - (chain) every chain and every axis a have (k/m)·Σ_i probe(r_i, s_i, a) + h·Σ_i (catalyst(r_i) + catalyst(s_i)) ≤ 2h·m·credit + k·L + η.
 
@@ -649,11 +635,11 @@ Route of (i).
 - The V_i telescope around the cycle, so Σ_i t_i ≤ m·L + 4m³/L ≤ m·L + 1.
 - Finally probe(r_i, s_i, a) ≤ d(r_i o, X_(i⁻)) + t_i ≤ ς·[i > 0] + [i = 0] + t_i, which sums to at most m·ς + 1 + m·L + 1 ≤ m·L + 3.
 
-*Needs:* §1.2.
+*Needs:* §§1.1, 1.2; ArithmeticTensorProductFormulaPartVIII §0.7.
 
 Locators: OAI26lib HeckeWeil/Flats/Euc/Frame.lean (Frame, Frame.Fits, Frame.Joins, Frame.Pair, Frame.Chain, Frame.catalyst, Frame.credit, Frame.probe, Frame.Valid), HeckeWeil/Flats/Euc/Cycle.lean (Fits.loss, Fits.credit, Fits.defect, Pair.credit, Costs, Chain.short, Chain.prev_link, Chain.probes, Costs.valid).
 
-*Status:* definitions; (i) T1.
+*Status:* frames, their rows, pairs and chains: notation for ArithmeticTensorProductFormulaPartVIII §0.7; validity for a class: definition; (i) T1.
 
 **Checks.**
 
@@ -662,7 +648,9 @@ Locators: OAI26lib HeckeWeil/Flats/Euc/Frame.lean (Frame, Frame.Fits, Frame.Join
 
 ### 7.3 Valid frames
 
-(iii) Let k ≥ 1 and let 𝒞 exclude the (k + 1)-cube. For every η > 0 some frame of dimension k is η-valid for 𝒞. In particular, for k ≥ 1, if there is no flat over ℚ on ℝ^(k+1), then for every η > 0 some frame of dimension k satisfies (edge) and (chain) for every dual-test price over ℚ on every set S (1.3(vi), 2.3(e)).
+(iii) Let k ≥ 1 and let 𝒞 exclude the (k + 1)-cube. For every η > 0 some frame of dimension k is η-valid for 𝒞. In particular, for k ≥ 1, if there is no flat over ℚ on ℝ^(k+1), then for every η > 0 some frame of dimension k is η-valid in the sense of ArithmeticTensorProductFormulaPartVIII §0.7: it satisfies (edge) and (chain) for the wire pseudometric of every dual-test price over ℚ on every set S (1.3(vi), 2.3(e)).
+
+The last sentence of (iii) is the orientation class that ArithmeticTensorProductFormulaPartVIII §0.7 states and takes as a hypothesis.
 
 Route.
 - *The frame.* Take m > 3k/η, L = 4m³ and an η-beacon palette by (ii). Put Σ = t, with μ the inclusion, o = 0, δ_a = lamp_L a and π_i^± = ±M·e_i. Take the caps to be positive rationals in [‖x − y‖, ‖x − y‖ + ε], equal to ‖x − y‖ when that is a positive integer, so that c(o, δ_a) = L and c(π_i^+, π_i^−) = 2M. Take h > (1 + k·L)/ε and ς = 1/m.
@@ -670,7 +658,7 @@ Route.
 - *(edge), large deficit.* If 2·credit − catalyst(r) − catalyst(s) > ε, any axis works: d(r o, s o) ≤ 1, and h times the excess exceeds 1 + k·L.
 - *(edge), small deficit.* Otherwise credit − catalyst ≤ ε for both rows, so 2M ≤ d(row π_i^+, row π_i^−) + ε. Pull d back along (c, x) ↦ (r if c = 1, s if c = 2) at x for x ∈ Σ, and at o otherwise; the pull-back holds for the palette. The beacon gives d(r o, s o) + k·L ≤ k·probe(r, s, a) + η. Add h·(catalyst(r) + catalyst(s)) ≤ 2h·credit.
 
-*Needs:* §§1.3, 2.3, 7.1, 7.2.
+*Needs:* §§1.3, 2.3, 7.1, 7.2; ArithmeticTensorProductFormulaPartVIII §0.7.
 
 Locators: OAI26lib HeckeWeil/Flats/Euc/Frame.lean (FrameAPI, which is (iii) for 𝒞_ℚ), HeckeWeil/Flats/Euc/Orientation.lean (cover, axisDist, the instance of FrameAPI, under the law class).
 
@@ -686,11 +674,11 @@ Euclidean copies (7.1); one pair (7.2); the parameters at k = 1 (7.3).
 
 ### Dependencies
 
-7.1 needs 1.2, 2.1 and 3.2. 7.2 needs 1.2. 7.3 needs 1.3, 2.3, 7.1 and 7.2.
+7.1 needs 1.2, 2.1 and 3.2. 7.2 needs 1.1, 1.2 and ArithmeticTensorProductFormulaPartVIII §0.7. 7.3 needs 1.3, 2.3, 7.1, 7.2 and ArithmeticTensorProductFormulaPartVIII §0.7.
 
 ## Layer 8: soundness of paid certificates
 
-Here H is an exact price on ℝ^k over a field K (ArithmeticTensorProductFormula §2.3), V is a view of a finite set X on ℝ^k (ArithmeticTensorProductFormula §3.1), and the price H(V, T) of a view is the price of the expansion of T on the dense layout of the classes (ArithmeticTensorProductFormula §3.2). Paid certificates are those of 8.4, for functions with values in ℚ. Eight rules generate them: raising the cost, the zero function, functions seen at one point, products, pull-backs, sums over wires, sums of N functions near one point, and moving the points.
+Here H is an exact price on ℝ^k over a field K (ArithmeticTensorProductFormula §2.3), V is a view of a finite set X on ℝ^k (ArithmeticTensorProductFormula §3.1), and the price H(V, T) of a view is the price of the expansion of T on the dense layout of the classes (ArithmeticTensorProductFormula §3.2). Paid certificates are the derivations of paid functions, with values in ℚ, by the eight rules of ArithmeticTensorProductFormulaPartIV §5.1, whose notation 8.4 fixes: raising the cost, the zero function, functions seen at one point, products, pull-backs, sums over wires, sums of N functions near one point, and moving the points.
 
 ### 8.1 The width of a ball and the price of a wire
 
@@ -733,7 +721,9 @@ Locators: OAI26lib HeckeWeil/Flats/Barrier/Sound.lean (Trace, Trace.mono, Trace.
 
 ### 8.3 Soundness
 
-(a) If f : X → ℚ is paid at a on V (8.4), then f has an H-trace of cost a on V, for every exact price H on ℝ^k over ℚ. With (b): H(L, f) ≤ a·ln 2 whenever f is paid at a on the view of a layout L.
+(a) If f : X → ℚ is paid at a on V (ArithmeticTensorProductFormulaPartIV §5.1), then f has an H-trace of cost a on V, for every exact price H on ℝ^k over ℚ. With (b): H(L, f) ≤ a·ln 2 whenever f is paid at a on the view of a layout L.
+
+The last sentence of (a) is the soundness statement ArithmeticTensorProductFormulaPartIV §5.2(ii), which that roadmap states and this section proves.
 
 Route. Induction on the certificate.
 - Raising the cost keeps the same trace. The zero function has the trace with T = 0. A function seen at one point has the trace with Z a point, T = 1 and F = f, of price 0 by laws (2) and (3).
@@ -745,7 +735,7 @@ Route. Induction on the certificate.
   - Let s = {p} ∪ (support of V). The Fold of ArithmeticTensorProductFormulaPartIII §3.3(ii), at the width w(s) + (|s| + 1)·c_C with c_C = 0, bounds the sum by a·ln 2 + w(s)·⌈log₂ N⌉·ln 2.
   - w(s) ≤ 2k·r ≤ 8k·r by (c), and the sum is a trace through the layout itself.
 
-*Needs:* §§8.1, 8.2, 8.4; ArithmeticTensorProductFormula §§1.3, 2.3, 3.1 and 3.2; ArithmeticTensorProductFormulaPartIII §3.3.
+*Needs:* §§8.1, 8.2; ArithmeticTensorProductFormula §§1.3, 2.3, 3.1 and 3.2; ArithmeticTensorProductFormulaPartIII §3.3; ArithmeticTensorProductFormulaPartIV §§5.1 and 5.2.
 
 Locators: OAI26lib HeckeWeil/Flats/Paid.lean (Paid, the eight rules), HeckeWeil/Flats/Barrier/Sound.lean (Trace.mix, Trace.erase, Trace.sound, Trace.bound), HeckeWeil/T/Core/Direct.lean (pad, the Fold width).
 
@@ -753,32 +743,18 @@ Locators: OAI26lib HeckeWeil/Flats/Paid.lean (Paid, the eight rules), HeckeWeil/
 
 **Checks.**
 
-- *A wire.* The wire indicator [y = y′] on Y × Y, y seen at p and y′ at q, is paid at ‖p − q‖·⌈log₂|Y|⌉ (8.4, Checks). For |Y| = 3 and ‖p − q‖ = 1 that cost gives the bound 2·ln 2 ≈ 1.386294, above its price ln 3 ≈ 1.098612 from (c).
-- *Negative costs.* Only the zero function is paid at a negative cost, consistent with H(L, 0) = −∞.
+- *A wire.* The wire indicator [y = y′] on Y × Y, y seen at p and y′ at q, is paid at ‖p − q‖·⌈log₂|Y|⌉ (8.4, Checks; ArithmeticTensorProductFormulaPartIV §5.1, Checks). For |Y| = 3 and ‖p − q‖ = 1 that cost gives the bound 2·ln 2 ≈ 1.386294, above its price ln 3 ≈ 1.098612 from (c).
+- *Negative costs.* Only the zero function is paid at a negative cost (8.4, Checks), consistent with H(L, 0) = −∞.
 
 ### 8.4 Paid certificates
 
-This definition belongs in ArithmeticTensorProductFormulaPartIV, with its certificates of an upper price. It is stated here because the soundness statement 8.3(a) is about it.
+Paid functions are those of ArithmeticTensorProductFormulaPartIV §5.1. For k ∈ ℕ, a finite set X, a view V of X on the points of ℝ^k (ArithmeticTensorProductFormula §3.1), f : X → ℚ and a ∈ ℝ, *f is paid at a on V* when Paid(V, f, a) holds there: f is obtained by finitely many applications of its eight rules (mono), (zero), (here), (mul), (pull), (wires), (mix) and (place). A *paid certificate* is such a derivation. As there, a function on X is *seen at* a point p under V if it is constant on the classes of ~_p; and for s : Y → X, a view W of Y *sees at least what V sees through s* if y ~_q y′ under W implies s(y) ~_q s(y′) under V, at every point q.
 
-Fix k ∈ ℕ. Points are those of ℝ^k, and views are those of ArithmeticTensorProductFormula §3.1 on the points of ℝ^k. A function on X is *seen at* a point p under a view V if it is constant on the classes of ~_p. For s : Y → X, a view W of Y *sees at least what V sees through s* if y ~_q y′ under W implies s(y) ~_q s(y′) under V, at every point q. For a finite set X, a view V of X, f : X → ℚ and a ∈ ℝ, f is *paid at a on V* if this follows by finitely many applications of eight rules:
-- (mono) if f is paid at a on V and a ≤ b, then f is paid at b on V;
-- (zero) the zero function is paid at every real a on V;
-- (here) a function seen at one point under V is paid at 0 on V;
-- (mul) if f is paid at a and g at b on V, then f·g is paid at a + b on V;
-- (pull) if f is paid at a on V, Y is finite, s : Y → X, and W is a view of Y that sees at least what V sees through s, then f∘s is paid at a on W;
-- (wires) let I be finite and, for each i ∈ I, let Y_i be a finite set, p_i and q_i points, and J_i = atom_(p_i)(Y_i) ⊔ atom_(q_i)(Y_i), the view of Y_i seen whole at p_i and at q_i and nowhere else. If f on X × Π_i Y_i is paid at a on V × Π_i J_i, then x ↦ Σ_(y ∈ Π_i Y_i) f(x, y) is paid at a + Σ_i ‖p_i − q_i‖·⌈log₂|Y_i|⌉ on V;
-- (mix) if f_i is paid at a on V for every i in a finite set I, r ≥ 0, and every point of the support of V lies within r of one point p, then Σ_i f_i is paid at a + 8k·r·⌈log₂|I|⌉ on V;
-- (place) if f is paid at a on V, p ∈ ℝ^k and r > 0, then f is paid at r·a on φ_*V, where φ(x) = r·x + p.
-
-- Constant functions are paid at 0 on every view: a constant is seen at every point (here).
-- If f is paid at a on V, then so is c·f for every c ∈ ℚ (mul with the constant c), and f is paid at a on every view W of X that sees at least what V sees (pull with s the identity).
-- A product of finitely many functions paid at a_i on V is paid at Σ_i a_i on V (mul, by induction; the empty product is the constant 1, paid at 0).
-
-*Needs:* ArithmeticTensorProductFormula §3.1; Mathlib `Nat.clog`.
+*Needs:* ArithmeticTensorProductFormulaPartIV §5.1; ArithmeticTensorProductFormula §3.1; Mathlib `Nat.clog`.
 
 Locators: OAI26lib HeckeWeil/Flats/Paid.lean (joint; Paid and its eight constructors mono, zero, here, mul, pull, wires, mix, place; const, mul_left, weaker, prod).
 
-*Status:* definition; the three facts after it T1.
+*Status:* notation for ArithmeticTensorProductFormulaPartIV §5.1.
 
 **Checks.**
 
@@ -792,11 +768,11 @@ Balls and wires (8.1); pure functions (8.2); the wire certificate (8.3, 8.4).
 
 ### Dependencies
 
-8.1 needs ArithmeticTensorProductFormula §§1.3, 2.3, 3.1 and 3.2. 8.2 needs ArithmeticTensorProductFormula §§2.1, 2.2, 2.3, 3.1 and 3.2. 8.3 needs 8.1, 8.2, 8.4, ArithmeticTensorProductFormula §§1.3, 2.3, 3.1 and 3.2, and ArithmeticTensorProductFormulaPartIII §3.3. 8.4 needs ArithmeticTensorProductFormula §3.1.
+8.1 needs ArithmeticTensorProductFormula §§1.3, 2.3, 3.1 and 3.2. 8.2 needs ArithmeticTensorProductFormula §§2.1, 2.2, 2.3, 3.1 and 3.2. 8.3 needs 8.1, 8.2, ArithmeticTensorProductFormula §§1.3, 2.3, 3.1 and 3.2, ArithmeticTensorProductFormulaPartIII §3.3, and ArithmeticTensorProductFormulaPartIV §§5.1 and 5.2. 8.4 needs ArithmeticTensorProductFormulaPartIV §5.1 and ArithmeticTensorProductFormula §3.1.
 
 ## Layer 9: the two-place obstruction
 
-Tips, closeness Near_z, the rail view of the words x : {tips} → A, the deck and the return rail ret are those of 9.4. When |A| = 2^n there are 2^(2k·n) words.
+Tips, closeness Near_z, the rail view of the words x : {tips} → A and the return rail ret are those of ArithmeticTensorProductFormulaPartIV, in the notation of 9.4, and the deck is defined in 9.4. When |A| = 2^n there are 2^(2k·n) words.
 
 ### 9.1 Prices on the deck
 
@@ -815,7 +791,7 @@ Route.
   - The two prices agree by ArithmeticTensorProductFormula §4.1(b) and (c) at score 0. A tariff with c_C = 0 is nonarchimedean, hence full, as that layer asks.
   - By law (2) and 8.1(c), the second price is Σ_i (2 + 0)·n·ln 2.
 
-*Needs:* §§8.1, 9.4; ArithmeticTensorProductFormula §§2.1, 2.2, 2.3 and 4.1; ArithmeticTensorProductFormulaPartIII §3.3.
+*Needs:* §§8.1, 9.4; ArithmeticTensorProductFormula §§2.1, 2.2, 2.3 and 4.1; ArithmeticTensorProductFormulaPartIII §3.3; ArithmeticTensorProductFormulaPartIV §7.2.
 
 Locators: OAI26lib HeckeWeil/Flats/TripSpec.lean (pole, railView, returnRail), HeckeWeil/Flats/Barrier/Rail.lean (tip_card, grid_card, deck, arena, pad, join, upper, rail).
 
@@ -823,7 +799,7 @@ Locators: OAI26lib HeckeWeil/Flats/TripSpec.lean (pole, railView, returnRail), H
 
 **Checks.**
 
-- *The return rail is paid at its price.* ret is the product over the axes of the wire indicators [x(1, i) = x(−1, i)], seen at poles at distance 2, each paid at 2·⌈log₂ 2^n⌉ = 2n. So ret is paid at 2k·n, and 8.3 gives H(ret) ≤ 2k·n·ln 2, which (iii) makes an equality.
+- *The return rail is paid at its price.* ret is the product over the axes of the wire indicators [x(1, i) = x(−1, i)], seen at poles at distance 2, each paid at 2·⌈log₂ 2^n⌉ = 2n. So ret is paid at 2k·n (ArithmeticTensorProductFormulaPartIV §7.2), and 8.3 gives H(ret) ≤ 2k·n·ln 2, which (iii) makes an equality.
 - *k = 0.* There are no tips, the deck has one word, ret = 1, and (iii) gives price 0 = charge|1|.
 
 ### 9.2 Compatible prices and integral tensors
@@ -878,7 +854,7 @@ In place of this, ATG states, given a modular k-flat:
 
 ATG takes a supremum over real systems on the flat. The library uses instead one thermal family of one exact price, the product inequality at the infinite place and at the place 2, a bound 2^m on the magnitudes with no denominator bound, and paid certificates sound for that price.
 
-*Needs:* §§8.3, 8.4, 9.1, 9.2, 9.4; ArithmeticTensorProductFormulaPartIII §§1.1 and 1.3.
+*Needs:* §§8.3, 9.1, 9.2, 9.4; ArithmeticTensorProductFormulaPartIII §§1.1 and 1.3; ArithmeticTensorProductFormulaPartIV §§2.1, 5.1 and 7.2.
 
 Locators: OAI26lib HeckeWeil/Flats/Barrier/Obstruction.lean (obstruction).
 
@@ -892,19 +868,18 @@ Locators: OAI26lib HeckeWeil/Flats/Barrier/Obstruction.lean (obstruction).
 
 ### 9.4 Tips, closeness, the rail view and the return rail
 
-The rail view, the deck and the return rail belong in ArithmeticTensorProductFormulaPartIV, with its trips, and tips with its conventions. They are stated here because the obstruction 9.3 is about them. Closeness is that of ArithmeticTensorPrices §3.1.
+Tips and their poles are those of ArithmeticTensorProductFormulaPartIV (Conventions), closeness of rationals is that of its §2.1(a), and the rail view and the return rail are those of its §7.2(b). This section fixes their notation here and defines the deck.
 
-- A *tip* of dimension k is an axis t = (σ, i) of dimension k (Conventions), placed at pole(t) = σ·e_i. There are 2k tips, at 2k distinct points.
-- *Closeness.* For z ∈ ℕ and rationals x and y, Near_z(x, y) says that x and y are z-close in the sense of ArithmeticTensorPrices §3.1. By its clause on real numbers, this holds exactly when some integer j has |x − y − 2^z·j| ≤ 2^(−z).
-- *The rail view.* For a finite set A, the rail view of the words x : {tips} → A is the product over the tips t of atom_(pole t)(A) (ArithmeticTensorProductFormula §3.1): the point pole(t) sees the letter x(t), and no other point sees anything.
+- A *tip* of dimension k is an axis t = (σ, i) of dimension k (Conventions), at pole(t) = σ·e_i; ArithmeticTensorProductFormulaPartIV writes the sign as − or + and numbers the axes from 0. There are 2k tips, at 2k distinct points.
+- *Closeness.* For z ∈ ℕ and rationals x and y, Near_z(x, y) is x ≈_z y of ArithmeticTensorProductFormulaPartIV §2.1(a): some integer j has |x − y − 2^z·j| ≤ 2^(−z). It is z-closeness in the sense of ArithmeticTensorPrices §3.1, read for rationals.
+- *The rail view and the return rail.* For a finite set A, the rail view of the words x : {tips} → A and the return rail ret are those of ArithmeticTensorProductFormulaPartIV §7.2(b). The rail view is the product over the tips t of atom_(pole t)(A) (ArithmeticTensorProductFormula §3.1), and ret(x) = 1 exactly when x(1, i) = x(−1, i) for every i. For k ≥ 1, ret is the product over i of the wire indicators [x(1, i) = x(−1, i)], the i-th seen at the poles e_i and −e_i, at distance 2.
 - *The deck* is the dense layout of the words (ArithmeticTensorProductFormula §2.2), with the letter of each tip t at pole(t). Its view is the rail view. When |A| = 2^n there are 2^(2k·n) words.
-- *The return rail* is ret(x) = 1 if x(1, i) = x(−1, i) for every i, and 0 otherwise. For k ≥ 1 it is the product over i of the wire indicators [x(1, i) = x(−1, i)], the i-th seen at the poles e_i and −e_i, at distance 2.
 
-*Needs:* ArithmeticTensorProductFormula §§2.2 and 3.1; ArithmeticTensorPrices §3.1.
+*Needs:* ArithmeticTensorProductFormula §§2.2 and 3.1; ArithmeticTensorPrices §3.1; ArithmeticTensorProductFormulaPartIV §§2.1 and 7.2.
 
 Locators: OAI26lib HeckeWeil/Flats/TripSpec.lean (pole, railView, returnRail), HeckeWeil/Flats/Near.lean (Near), HeckeWeil/Flats/Barrier/Rail.lean (deck).
 
-*Status:* definitions.
+*Status:* tips, closeness, the rail view and the return rail: notation for ArithmeticTensorProductFormulaPartIV (Conventions) and its §§2.1 and 7.2; the deck: definition.
 
 **Checks.**
 
@@ -918,13 +893,13 @@ The return rail and its certificate (9.1, 9.3); the entries (3, 4) at the place 
 
 ### Dependencies
 
-9.1 needs 8.1, 9.4, ArithmeticTensorProductFormula §§2.1, 2.2, 2.3 and 4.1, and ArithmeticTensorProductFormulaPartIII §3.3. 9.2 needs ArithmeticTensorProductFormulaPartIII §§1.1, 1.2 and 1.3. 9.3 needs 8.3, 8.4, 9.1, 9.2, 9.4 and ArithmeticTensorProductFormulaPartIII §§1.1 and 1.3. 9.4 needs ArithmeticTensorProductFormula §§2.2 and 3.1, and ArithmeticTensorPrices §3.1.
+9.1 needs 8.1, 9.4, ArithmeticTensorProductFormula §§2.1, 2.2, 2.3 and 4.1, ArithmeticTensorProductFormulaPartIII §3.3, and ArithmeticTensorProductFormulaPartIV §7.2. 9.2 needs ArithmeticTensorProductFormulaPartIII §§1.1, 1.2 and 1.3. 9.3 needs 8.3, 9.1, 9.2, 9.4, ArithmeticTensorProductFormulaPartIII §§1.1 and 1.3, and ArithmeticTensorProductFormulaPartIV §§2.1, 5.1 and 7.2. 9.4 needs ArithmeticTensorProductFormula §§2.2 and 3.1, ArithmeticTensorPrices §3.1, and ArithmeticTensorProductFormulaPartIV §§2.1 and 7.2.
 
 ## Layer 10: the barrier
 
 ### 10.1 No trip at any scale given a flat
 
-For every scale c (10.2), of dimension k = k_c, given a flat over ℚ on ℝ^k ((F_k), ArithmeticTensorProductFormulaPartIII §2.1), there is no trip at c (10.3). Hence, for every k, given (F_k), "no trip" holds at every scale of dimension k, so at all large scales of dimension k (10.2). For k ≥ 2 this is the barrier class of the family's induction, whose hypothesis k ≥ 2 is not used (Scope and ownership).
+For every scale c of dimension k = k_c (ArithmeticTensorProductFormulaPartIV §1.1, notation of 10.2), given a flat over ℚ on ℝ^k ((F_k), ArithmeticTensorProductFormulaPartIII §2.1), there is no trip at c (ArithmeticTensorProductFormulaPartIV §7.4, notation of 10.3). Hence, for every k, given (F_k), "no trip" holds at every scale of dimension k, so at all large scales of dimension k (ArithmeticTensorProductFormulaPartIV §1.2; 10.2). For k ≥ 2 this is the instance of the barrier class (B) of ArithmeticTensorProductFormulaPartIV §8.1, which that roadmap states and this section proves; its hypothesis k ≥ 2 is not used.
 
 Route.
 - *Inputs.* The dimension k ≥ 1 is a field of the scale. ArithmeticTensorProductFormulaPartIII §7.2(b) gives an exact anchor H on ℝ^k over ℚ. ArithmeticTensorProductFormulaPartIII §14.1, with the completions of ℚ (dense at the infinite place) and t = 1/E, gives a thermal family D.
@@ -941,7 +916,7 @@ Route.
 
 The library's anchor term (ArithmeticTensorProductFormulaPartIII §7.2) installs its class of laws by a term that includes the planar statement. The barrier calls no field of that class itself. Of D it uses clauses 1–3, 5 and 6 of ArithmeticTensorProductFormulaPartIII §1.3(d), not stationarity.
 
-*Needs:* §§9.3, 10.2, 10.3; ArithmeticTensorProductFormulaPartIII §§1.1, 2.1, 7.2 and 14.1.
+*Needs:* §§9.3, 10.2, 10.3; ArithmeticTensorProductFormulaPartIII §§1.1, 2.1, 7.2 and 14.1; ArithmeticTensorProductFormulaPartIV §§1.1, 1.2, 7.4 and 8.1.
 
 Locators: OAI26lib HeckeWeil/Flats/Barrier.lean (loc, the completions of ℚ; save; acc; no_trip; the instance of BarrierAPI), HeckeWeil/Flats/Goal.lean (BarrierAPI), HeckeWeil/Flats/TripSpec.lean (Trip), HeckeWeil/T/Exact/Exists.lean (anchor_exists), HeckeWeil/T/Parity/Correction.lean (Anchor.thermal).
 
@@ -951,29 +926,20 @@ Locators: OAI26lib HeckeWeil/Flats/Barrier.lean (loc, the completions of ℚ; sa
 
 - *The last inequality at its threshold.* At S = 11, 1000·S + 2 = 11002 ≤ 11^4 = 14641.
 - *The first condition.* r = 2^R ≥ R ≥ 10^36·k ≥ 13k + 7 for every k ≥ 1.
-- *Dimension 0.* No scale has dimension 0, so the statement says nothing there, and largeness in dimension 0 is vacuous (10.2, Checks).
+- *Dimension 0.* No scale has dimension 0, so the statement says nothing there, and largeness in dimension 0 is vacuous (10.2, Checks; ArithmeticTensorProductFormulaPartIV §1.2, Checks).
 
 ### 10.2 Scales and largeness
 
-This definition belongs in ArithmeticTensorProductFormulaPartIV, with its scales and errors. It is stated here because the barrier 10.1 is a statement about scales.
-
-Let g = 10^18. A *scale* c consists of natural numbers k, M, R0, R, dS, S, dp, dJ, dH, dT, r0, r, s, p, J, H, T, h, P, E and q such that:
-- 1 ≤ k ≤ M, M ≥ g, R0 ≥ g·M, R ≥ g·R0 and dS ≥ g·R;
-- S = 2^dS, dp = M·S, dJ = S², dH = 10·dJ, dT = S⁴, r0 = 2^R0, r = 2^R, s = 2^S, p = 2^dp, J = 2^dJ, H = 2^dH, T = 2^dT, h = p^10000, P = ⌊2^h·h/s⁴⌋, E = T·P and q = ⌊H/p^20⌋;
-- S ≥ g·dS, dp ≥ g·S, dJ ≥ g·dp, dT ≥ g·dJ and h ≥ g·dT.
-
-k is the *dimension* of c, and k, M, R0, R and dS determine the other values. The values H and P of a scale are numbers, not the prices H and P of Layers 8 and 9; 10.1 uses only k, R, S, r, s, h, P, T and E.
-
-For k ∈ ℕ and a property Q of scales, Q holds *at all large scales of dimension k*, written Large_k(Q), if for all large M, then for all large R0, then for all large R, then for all large dS, every scale of dimension k with these values of M, R0, R and dS has Q. These are four nested "eventually" along ℕ (Mathlib `Filter.atTop`, `Filter.Eventually`), in this order, each threshold allowed to depend on the values chosen before it.
+Scales are those of ArithmeticTensorProductFormulaPartIV §1.1(a), and largeness is that of its §1.2(b). A *scale* c has the natural values k, M, R0, R, dS, S, dp, dJ, dH, dT, r0, r, s, p, J, H, T, h, P, E and q of that section, with g = 10^18; its quotients P = ⌊2^h·h/s⁴⌋ and q = ⌊H/p^20⌋ are floors there, and exact. k is the *dimension* of c, and k, M, R0, R and dS determine the other values. The values H and P of a scale are numbers, not the prices H and P of Layers 8 and 9; 10.1 uses only k, R, S, r, s, h, P, T and E. For k ∈ ℕ and a property Q of scales, Large_k(Q), "Q holds at all large scales of dimension k", is the largeness of ArithmeticTensorProductFormulaPartIV §1.2(b): four nested eventualities along ℕ (Mathlib `Filter.atTop`, `Filter.Eventually`), in M, then R0, then R, then dS.
 
 - Every scale has R ≥ 10^36·k, S ≥ R, S ≥ 11, r ≤ s, r ≥ R ≥ 13k + 7, r^400 ≥ 4k, h ≥ S⁴ ≥ 4S, P ≥ 1 and E ≥ T = 2^(S⁴). Indeed R ≥ g·R0 ≥ g²·M ≥ g²·k; S = 2^dS ≥ dS ≥ g·R ≥ R and S ≥ g·dS ≥ g; r = 2^R ≤ 2^S = s and 2^R ≥ R; h ≥ g·dT = g·S⁴; 2^h·h ≥ 2^(4S) = s⁴ gives P ≥ 1; and E = T·P.
 - If Q holds at every scale of dimension k, then Large_k(Q).
 
-*Needs:* Mathlib `Filter.atTop`, `Filter.Eventually`.
+*Needs:* ArithmeticTensorProductFormulaPartIV §§1.1 and 1.2; Mathlib `Filter.atTop`, `Filter.Eventually`.
 
 Locators: OAI26lib HeckeWeil/Flats/Scale.lean (Scale, Large; Large.exists_scale, whose construction the first Check follows).
 
-*Status:* definitions; the two facts after them T1.
+*Status:* notation for ArithmeticTensorProductFormulaPartIV §§1.1 and 1.2; the two facts T1.
 
 **Checks.**
 
@@ -983,20 +949,13 @@ Locators: OAI26lib HeckeWeil/Flats/Scale.lean (Scale, Large; Large.exists_scale,
 
 ### 10.3 Trips
 
-This definition belongs in ArithmeticTensorProductFormulaPartIV, with its fast functions, speed and trips. It is stated here because the barrier 10.1 is a statement about trips.
+Trips are those of ArithmeticTensorProductFormulaPartIV §7.4(d). In the notation of 8.4, 9.4 and 10.2, for a scale c of dimension k, Trip(c) says that there are n ∈ ℕ with n ≤ E and E ≤ n + ⌊E/r^900⌋, a finite set A with 2^n elements, and a function f from the words x : {tips} → A to ℚ with Near_(r·E)(ret(x), f(x)) and |f(x)| ≤ 2^(E·s^500) for every x, paid at 2k·E − ⌊E/r^500⌋ on the rail view; such data form a *trip at c*. ArithmeticTensorProductFormulaPartIV writes the quotients without brackets, as floors, and truncates differences of naturals at 0. Here the cost is a real number, and the two readings of it agree, since ⌊E/r^500⌋ ≤ E ≤ 2k·E for k ≥ 1.
 
-Let c be a scale of dimension k (10.2). A *trip at c* consists of:
-- n ∈ ℕ with n ≤ E and E ≤ n + ⌊E/r^900⌋;
-- a finite set A with 2^n elements;
-- a function f from the words x : {tips} → A to ℚ (9.4) such that, for every word x, Near_(r·E)(ret(x), f(x)) and |f(x)| ≤ 2^(E·s^500), and f is paid at 2k·E − ⌊E/r^500⌋ on the rail view (8.4, 9.4).
-
-Trip(c) says that there is a trip at c.
-
-*Needs:* §§8.4, 9.4, 10.2.
+*Needs:* §§8.4, 9.4, 10.2; ArithmeticTensorProductFormulaPartIV §7.4.
 
 Locators: OAI26lib HeckeWeil/Flats/TripSpec.lean (Scale.fullPrice, Scale.tripSave, Scale.Trip).
 
-*Status:* definition.
+*Status:* notation for ArithmeticTensorProductFormulaPartIV §7.4.
 
 **Checks.**
 
@@ -1008,7 +967,7 @@ The parameter inequalities at S = 11 (10.1); scales in every dimension k ≥ 1 a
 
 ### Dependencies
 
-10.1 needs 9.3, 10.2, 10.3 and ArithmeticTensorProductFormulaPartIII §§1.1, 2.1, 7.2 and 14.1. 10.2 needs Mathlib only. 10.3 needs 8.4, 9.4 and 10.2.
+10.1 needs 9.3, 10.2, 10.3, ArithmeticTensorProductFormulaPartIII §§1.1, 2.1, 7.2 and 14.1, and ArithmeticTensorProductFormulaPartIV §§1.1, 1.2, 7.4 and 8.1. 10.2 needs ArithmeticTensorProductFormulaPartIV §§1.1 and 1.2 and Mathlib. 10.3 needs 8.4, 9.4, 10.2 and ArithmeticTensorProductFormulaPartIV §7.4.
 
 ## Worked examples
 
@@ -1018,11 +977,10 @@ The parameter inequalities at S = 11 (10.1); scales in every dimension k ≥ 1 a
 
 ## Downstream consumers
 
-The other parts of the family cite this roadmap by layer, section and clause:
-- ArithmeticTensorProductFormulaPartIV takes paid certificates (8.4), the rail view and the return rail (9.4), scales and largeness (10.2) and trips (10.3) for its specification of the induction, and cites 8.3(a) as the soundness of paid certificates and 10.1 as the barrier class of the induction.
-- ArithmeticTensorProductFormulaPartVI uses Layer 1 (with 1.3(b) and (vi) and the CN inequality 1.2(ii)), 2.3(e), the meshes of 6.1 and 6.4(e) for 𝒞_ℚ.
+The later parts of the family use this roadmap as follows:
+- ArithmeticTensorProductFormulaPartVI defines 𝒞-meshes (its §6.1) and takes as its hypothesis (M) (its §7.1) that for every r ≥ 1 some 𝒞_ℚ-mesh has at least max(2, d)^r points, d its number of directions. Its remark on (M) names this roadmap for cube exclusion (1.1), for meshes for every class that excludes a cube (6.4(e)), and for the exclusion of the k-cube by 𝒞_ℚ exactly when there is no flat over ℚ on ℝ^k (2.3(e) with 1.3(vi)). Indeed 6.4(e) with s₀ = r gives e ≥ r and d^r ≤ 2^e, so its mesh has 2^e ≥ max(2, d)^r ports; where there is no flat over ℚ on ℝ^k for some k ≥ 1, this is (M).
 - ArithmeticTensorProductFormulaPartVII uses Layer 1 with 1.3(vi), Layer 2 with 2.3(e), and 6.1 and 6.4(e).
-- ArithmeticTensorProductFormulaPartVIII uses 1.3(b) and (vi), 2.3(e), and Layer 7, with the frames of 7.2(b) and 7.3(iii) for 𝒞_ℚ.
+- ArithmeticTensorProductFormulaPartVIII states frames, their validity for prices and the orientation class (its §0.7), and takes the orientation class as a hypothesis. 7.2 reads its frames for a member of any class, and 7.3(iii), with 1.3(vi) and 2.3(e), proves the orientation class.
 - ArithmeticTensorProductFormulaPartIX uses 6.4(e), 7.3(iii) and 10.1 as the routes of the classes its induction closes.
 
 Other roadmaps could cite this one. Roadmaps on metric embeddings, nonlinear spectral gaps or expanders for classes of metric spaces could use Layers 4–6. A roadmap on CAT(0) extensions of price systems could use Layers 1–3.
@@ -1035,15 +993,16 @@ Owned here:
 - strips of a member and their behaviour under cube exclusion (Layer 3);
 - square functions, shifts, scatter, concentrated members, sampled cubes and the gain of a class that excludes a cube (Layer 4);
 - words with symbols in (ℤ/2)^b, ports, smooth members and their concentration (Layer 5);
-- meshes and their existence for every class that excludes a cube (Layer 6);
-- palettes, beacons, frames, the chain bound and valid frames (Layer 7);
-- traces, their extension to layouts, paid certificates and their soundness (Layer 8);
-- tips, the rail view, the deck and the return rail, prices on the deck, compatible prices on integral tensors and the two-place obstruction (Layer 9);
-- scales, largeness, trips and the barrier (Layer 10).
+- the existence of meshes for every class that excludes a cube (Layer 6);
+- palettes, beacons, the validity of frames for a class, the chain bound and valid frames for every class that excludes a cube (Layer 7);
+- traces, their extension to layouts and the soundness of paid certificates (Layer 8);
+- the deck, prices on the deck, compatible prices on integral tensors and the two-place obstruction (Layer 9);
+- the bounds every scale satisfies, and the barrier (Layer 10).
 
 Sections owned here that belong beside a section of another roadmap:
 - 2.3(e), the k-dimensional form of ArithmeticTensorPricesPartII §6.2(a), belongs beside that section; it is stated here in that section's generality, for every class.
-- 8.4 (paid certificates), 9.4 (tips, the rail view, the deck and the return rail), 10.2 (scales and largeness) and 10.3 (trips) belong in ArithmeticTensorProductFormulaPartIV, the specification of the family's induction: 8.4 with its certificates of an upper price, 10.2 with its scales, the rest with its trips and its conventions. They are stated here, where the barrier first needs them. 8.3(a), the soundness of paid certificates, and 10.1, for k ≥ 2 the barrier class of the induction, are the single statements of both, and ArithmeticTensorProductFormulaPartIV takes them from here.
+- The last sentence of 8.3(a) is the soundness statement ArithmeticTensorProductFormulaPartIV §5.2(ii), and the case k ≥ 2 of 10.1 is the barrier class (B) of ArithmeticTensorProductFormulaPartIV §8.1. That roadmap states both and names this one as the place of their proofs; they are proved here.
+- The last sentence of 7.3(iii) is the orientation class that ArithmeticTensorProductFormulaPartVIII §0.7 states and takes as a hypothesis; it is proved here.
 
 Sections this roadmap adds to CATZeroSpaces, written out in the supplier contracts:
 - CATZeroSpaces §1.4, the averaged quadrilateral inequality on a finite abelian group;
@@ -1053,6 +1012,9 @@ Owned elsewhere and not restated:
 - ArithmeticTensorProductFormula: the Gaussian width (§§1.1, 1.3), tariffs (§2.1), layouts and local matrices (§2.2), prices at a tariff and exact prices (§2.3), views (§3.1), expansions (§3.2), constant scores, atoms and reindexing (§4.1);
 - ArithmeticTensorProductFormulaPartII §4.5(f), the CN inequality for classes. ArithmeticTensorProductFormulaPartIII §6.1(a) states the same clause, and this roadmap cites the first;
 - ArithmeticTensorProductFormulaPartIII: coefficient fields (§1.1), compatible prices (§1.2), thermal families (§1.3), flats and (F_k) (§2.1), Fold (§3.3), anchors from flats (§7.2) and thermal families from an anchor (§14.1);
+- ArithmeticTensorProductFormulaPartIV: tips and their poles (its Conventions), scales (§1.1), largeness (§1.2), closeness of rationals (§2.1), paid functions (§5.1), the rail view and the return rail (§7.2) and trips (§7.4), with the statements of soundness (§5.2) and of the barrier class (§8.1); 8.4, 9.4, 10.2 and 10.3 fix the notation for them here;
+- ArithmeticTensorProductFormulaPartVI: 𝒞-meshes for every pseudometric family (§6.1), whose notation 6.1 fixes;
+- ArithmeticTensorProductFormulaPartVIII: frames with their rows, pairs, chains, catalyst, credit and probe, their validity for prices, and the statement of the orientation class (§0.7); 7.2 reads the frames for a member of any class and defines their validity for a class;
 - ArithmeticTensorPrices: P-closeness (§3.1), of which Near_z is the case of rationals;
 - ArithmeticTensorPricesPartII: the wire laws (§6.1), classes and their extension theorem (§6.2), and dual-test prices with their laws, compactness, insertion and the plane (§8.4);
 - PlanarPricesInPositiveCharacteristic: pull-backs and multiples of dual-test prices (§1.2), and the passage from four sites to the plane (§4.2);
@@ -1097,6 +1059,25 @@ Comparisons, not dependencies: 4.1(a) at exponent 2 with the cube inequality of 
 - §3.3(ii): every price folds at the width w(s) + (|s| + 1)·c_C (8.3, 9.1).
 - §7.2(b): an exact anchor over a number field from a flat (10.1).
 - §14.1: thermal families from an anchor, for every family dense at infinity (10.1).
+
+### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartIV
+
+- Conventions: tips of dimension k and their poles σ·e_i (9.4).
+- §1.1(a): scales, their values and their dimension, the derived values being powers of two; §1.2(b): largeness Large_k as four nested eventualities in M, R0, R and dS (10.2, 10.1).
+- §2.1(a): z-closeness of rationals, written Near_z here (9.4, 9.3).
+- §5.1: paid functions, by the eight rules (mono), (zero), (here), (mul), (pull), (wires), (mix) and (place) (8.4, 8.3, 9.3).
+- §5.2(ii): the soundness statement, which 8.3(a) proves.
+- §7.2(b): the rail view and the return rail, with the payment of the return rail at 2k·n (9.4, 9.1, 9.3).
+- §7.4(d): trips and Trip(c) (10.3, 10.1).
+- §8.1: the barrier class (B), which 10.1 proves for every k.
+
+### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartVI
+
+- §6.1(a): 𝒞-meshes for every pseudometric family, connected involutions with the centre property (6.1, 6.4).
+
+### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartVIII
+
+- §0.7: frames of dimension k with their rows, fitting rows, pairs, chains, catalyst, credit and probe, η-validity for the wire pseudometrics of dual-test prices over ℚ, and the statement of the orientation class (7.2, 7.3).
 
 ### From TauCetiRoadmap.ArithmeticTensorPrices
 
