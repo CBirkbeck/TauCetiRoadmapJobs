@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-KottwitzGerbsAndGlobalIsocrystals~1",
+  "head": "1ffeb98db36538c3105d148c9cd70d7202251797",
+  "pr": 7916,
+  "folder": "KottwitzGerbsAndGlobalIsocrystals",
+  "date": "2026-12-23",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "Full review. Scope check passed (mainstream; unpublished arXiv headline source counted with refereed literature). All 14 sampled sections and all 36 Kottwitz locators checked against arXiv:1401.5728v1. Adversarial table of 17 rows. Supplier citations resolved on main (13 rows). Dependency check 0 problems, section check 0 findings, targeted build passed; scratch elaboration of five probes (pin proof of the isomorphism criterion, one-step closure of two theorems, statability of the real-place headline). Findings: archimedean B(F,G) and W_R owned by LanglandsParametersAndPacketsDictionary 1.4 and Tau Ceti WeilGroupReal; Layer 1 classification already in pinned Tau Ceti; real-place headline replaced by stand-ins.",
+  "text": "a31b0de01aee16b6",
+  "supplier_gaps": "add"
+ }
+}
