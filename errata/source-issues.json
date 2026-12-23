@@ -255893,10 +255893,26 @@
    "reported": "2026-12-23",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43657#issuecomment-7985276031"
+  },
+  {
+   "kind": "error",
+   "source": "OAI26lib",
+   "locator": "D/SeparatorSpec.lean, module docstring (OAI26lib SeparatorSpec lines 17–18)",
+   "says": "the block size K is polynomial in the shrink parameter",
+   "should": "exponential, the proved constant being 1025^(32768a)·(8a + 1)",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "NoPatchRuleByDiagonalizationPartIII",
+   "job": "RT-NoPatchRuleByDiagonalizationPartIII~2a",
+   "board_pr": 43657,
+   "head": "85235f7",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43657#issuecomment-7987579879"
   }
  ],
- "scanned_to": "2026-12-23T08:20:44Z",
- "updated": "2026-12-23T08:23:14Z",
+ "scanned_to": "2026-12-23T09:39:42Z",
+ "updated": "2026-12-23T09:45:08Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
