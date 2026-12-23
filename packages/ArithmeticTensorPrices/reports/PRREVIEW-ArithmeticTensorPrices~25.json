@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~25",
+  "head": "a9f7484c0dbb68a8b422788f105be8e062747a31",
+  "pr": 8033,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 0 changed lines since 20ddbb3: the folder is unchanged; the one commit since changes a Summary sentence of ArithmeticTensorProductFormulaPartIV, checked against 3.1 and 3.6. Previous R01 (inherited upward edge to SpectralPointsOfPlacedTensors, absent from main b2e227f, open as #6836) not repaired and carried; C01, N01, N02 carried. Dependency check: 1 UPWARD line (real); section check: 0 findings; Suggested.lean elaborates with ten sorry warnings only; no fingerprint change; seeded sample lies in untouched text and was not rechecked.",
+  "text": "59dd8d7280b42969",
+  "supplier_gaps": "add"
+ }
+}
