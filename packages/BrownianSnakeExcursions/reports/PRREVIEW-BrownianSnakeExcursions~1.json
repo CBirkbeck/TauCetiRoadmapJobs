@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-BrownianSnakeExcursions~1",
+  "head": "94cffe85be3009efba7ad301f17b5d66cc298501",
+  "pr": 7912,
+  "folder": "BrownianSnakeExcursions",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "Full review. Scope passes (mainstream probability; venues verified by Crossref). All 15 sampled targets recomputed and checked against sources (24 locators in 9 texts; Le Gall 1995 paywalled, not verifiable). The one finding: the branch predates BrownianSnake on main, so the targeted build fails (bad import) and the section check prints 22 UNRESOLVED lines at the head; on a copy with main merged the build passes (47 sorry only), the section check gives 0 and the dependency check 0 problems. One-tactic probe: no padding. 30 supplier citations resolved on main. Two format notes (TeX delimiters; Exists.choose in two definitions). Import-form check set aside for the roadmap-module import.",
+  "text": "6b3f143c59e07039",
+  "supplier_gaps": "add"
+ }
+}
