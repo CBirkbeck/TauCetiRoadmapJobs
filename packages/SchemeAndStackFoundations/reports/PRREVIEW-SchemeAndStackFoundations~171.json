@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~171",
+  "head": "8de18a347daf0746e594c2dc40e518ce1618cf7a",
+  "pr": 7710,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 194 changed lines since 23bf059; the three added sections (0.32, 0.33, 2.26) recomputed statement by statement and Check by Check; 25 library declarations opened at the pins; Stacks Lemmas 47.9.1, 47.9.3, 47.9.7, 47.10.3, 47.10.4 read; no sampled target lies in the change; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry the only warning; all automatic checks passed; previous R01, C02, N01, N02 repaired, C01 deferred as D01; one P2: clause (i) of 0.32 is proved at the pin by MvPowerSeries.free_expand",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The collision is real.",
+    "where": "renumbering when this pull request is rebased after RankGapsOnThickCrosses merges",
+    "raised": "PRREVIEW-SchemeAndStackFoundations~169"
+   }
+  ],
+  "text": "6ce75c4bdd92a270",
+  "supplier_gaps": "add"
+ }
+}
