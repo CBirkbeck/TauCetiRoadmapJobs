@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicSpectralTheoryPartII~27",
+  "head": "60b98fd88a535eeb66b1ca04640c16dd1f2084db",
+  "pr": 8208,
+  "folder": "AutomorphicSpectralTheoryPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "review of the change against main: 6 changed lines since 1203429; §0.10 recomputed (invariant-norm estimates, the cM+M_S form, the new counterexample Check), BPLZZ §2.4 p.13 and Lemmas 2.20, 2.21, 2.23 read at their locators, §1.4 checked as the one consumer; the seeded sample lies in untouched text; dependency check 0 problems, section check 0 findings, no new supplier gap (7 inherited), fingerprint kind strengthened confirmed, Suggested.lean elaborates with no warning; 1 correction on the description, 2 corrections and 2 format notes in untouched text",
+  "text": "fb7f40bf333ba758",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "60b98fd88a535eeb66b1ca04640c16dd1f2084db",
+   "head": "719f6eb6663b69ba9735954cc059d465a80fae5a",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "AutomorphicSpectralTheoryPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
