@@ -131,7 +131,8 @@ theorem Allocation.shape_gap {k : ℕ} {s : Fin 3 → ℝ} {n : Fin 3 → ℕ} (
   sorry
 
 /-- **The payment theorem** (README 2.6(g): the payment theorem 2.6(e), for any triple). Let
-`C ≥ 1`, `reserve(C) ≤ A ≤ t`, `k ≥ 1` and `n` an allocation of `k` to a triple `s`. Then there are `α₀, α₁, α₂ ≥ 0` and `β ≥ 0` with
+`C ≥ 1`, `reserve(C) ≤ A ≤ t`, `k ≥ 1` and `n` an allocation of `k` to a triple `s`.
+Then there are `α₀, α₁, α₂ ≥ 0` and `β ≥ 0` with
 `cost(A, t, thin, n_j) ≤ α_j − β` whenever `n_j > 0`, and
 `α₀ + α₁ + α₂ − β + 10²⁹·C·precision(t, k) ≤ cost(A, t, thin, k)`. -/
 theorem Allocation.payment {C A t : ℝ} (thin : Bool) (hC : 1 ≤ C) (hA : reserve C ≤ A)
