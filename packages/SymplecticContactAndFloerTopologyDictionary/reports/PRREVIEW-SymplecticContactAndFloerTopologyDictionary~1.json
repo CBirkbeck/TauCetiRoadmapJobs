@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SymplecticContactAndFloerTopologyDictionary~1",
+  "head": "e2b248f418bb78c79c16b3289ba356490886cf20",
+  "pr": 8127,
+  "folder": "SymplecticContactAndFloerTopologyDictionary",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Scope passes (refereed sources; no author match). Seeded sample of 15 targets checked against 21 cached sources (about 80 locators; one wrong, C01); uncertified HZ94, EH90, FR78, Che02, KM07 not read. Adversarial table with computed values for the sample, the three headline facts and the two Lean theorems. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean elaborates with sorry only; one-tactic probe closes neither theorem. 97 Needs citations resolved on main or the #6433 head. The repository citation reader misparses the Layer 8 Dependencies sentence (R01, class 17). Filed text: 25 sections, no departures.",
+  "text": "deffee2fe7085f1e",
+  "supplier_gaps": "add"
+ }
+}
