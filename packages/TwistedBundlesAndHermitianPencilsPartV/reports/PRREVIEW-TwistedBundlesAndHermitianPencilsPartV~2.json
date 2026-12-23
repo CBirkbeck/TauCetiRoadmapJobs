@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-TwistedBundlesAndHermitianPencilsPartV~2",
+  "head": "8aa181bc6b6832836b4bb6f285b546e603e927b0",
+  "pr": 8268,
+  "folder": "TwistedBundlesAndHermitianPencilsPartV",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Previous findings: R01 repaired, C02-C04 repaired, C01 deferred (D01 stands). Sample: 0.1, 1.1, 3.1, 6.3, 7.1, 8.1, 8.2, 8.3, 9.2, 10.1, 10.3, 11.1, 11.2, 12.1, 12.4 checked against OAI26lib at 25d68c0 (all match), plus 9 OAI26TCD page locators. Automatic checks rerun: dependency check 0 problems; section check 0 findings, now reading RankTestsAndBlockApproximationPartII at its open head; every other check passed. Suggested.lean elaborates with no output (no declarations). 80 cross-roadmap citations resolved at main and open heads; six SchemeAndStackFoundations additions rechecked (sound, unchanged). Filed text: 13 sections, no departures. Scope: decision 1. One small correction on the pull request's description.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: no edit at this head can settle the collision.",
+    "where": "the rebase after the earlier adders of SchemeAndStackFoundations §§0.32, 2.26, 2.27, 3.9, 4.26 merge",
+    "raised": "PRREVIEW-TwistedBundlesAndHermitianPencilsPartV~1"
+   }
+  ],
+  "text": "f194c1cfacf3ddba",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8aa181bc6b6832836b4bb6f285b546e603e927b0",
+   "head": "8aa181bc6b6832836b4bb6f285b546e603e927b0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
