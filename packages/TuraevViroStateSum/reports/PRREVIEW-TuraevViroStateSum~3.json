@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TuraevViroStateSum~3",
+  "head": "dcfc60e60025f6280989e14dbf64fbddb5511b7e",
+  "pr": 6681,
+  "folder": "TuraevViroStateSum",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full re-review. Scope check passed (mainstream mathematics). All earlier findings (R01-R04) and corrections (C01-C04) repaired. Seven sampled sections checked against Turaev-Virelizier arXiv:1006.3501v5 and Barrett-Westbury arXiv:hep-th/9311155v3 (16 locators hold); Matveev Theorem 1.2.5 and Turaev-Viro 1992 not readable. 13 cross-roadmap citations resolved on main. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with no error and no warning, no sorry, no set_option. One finding: the special-skeleton connectivity targets of 0.2 are worded for the underlying polyhedra and do not give skeleton-independence on manifolds with an orientation-reversing homeomorphism (instance: a special skeleton of S^3 and its mirror image).",
+  "text": "45cc9930202c7f94",
+  "supplier_gaps": "add"
+ }
+}
