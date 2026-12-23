@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartVII~1",
+  "head": "a61e54b31ff0de78678938c3a42d0d7642de0e70",
+  "pr": 8160,
+  "folder": "NoPatchRuleByDiagonalizationPartVII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "Full review. Scope: third form, decision 1 (OAI26lib carries every notion and every Lean headline but 7.4; 7.4 is the multi-block form of Szegedy, J. Amer. Math. Soc. 20 (2007) eq. (1), arXiv math/0505035 read). Seeded sample 2.2, 3.3, 4.1, 5.2, 5.3, 6.1, 7.3, 8.2, 9.1, 9.2, 10.1, 10.2, 11.1, 12.1, 13.2 and the 9 headline locators checked against cached OAI26lib files at 25d68c0: all match. 44 Needs citations resolved at the open heads of NoPatchRuleByDiagonalization, its Part II and PlanarPricesInPositiveCharacteristic. Automatic checks rerun: full gate all zero, dependency check 0 problems, section check 0 findings, no supplier gap; elaboration 9 sorry warnings only; #check of 20 declarations; one-tactic probe closes none of 9 theorems. Zipper Check recomputed exactly (664/32,920/59,976/0). Filed text: 13 sections, no departure. C01: description's sentence on (OL)/(SR) as hypotheses; N01: Numbering bullet refers to the filing.",
+  "text": "dca9beeb508d9cdd",
+  "supplier_gaps": "add"
+ }
+}
