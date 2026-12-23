@@ -2,7 +2,7 @@
 
 **Summary.** The end goals this roadmap serves are statements made given named inputs: for smooth projective schemes of dimension at most 2 over finite fields, the classes of line bundles span the Frobenius-fixed part of ℓ-adic H²(1), and for abelian varieties over global function fields Ш is finite and the rank and leading-coefficient formula holds (DivisorClassesOnSurfacesOverFiniteFields); and the statements on zeros, rank and Ш of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. They are reached through the failure of the patch rule, which NoPatchRuleByDiagonalization proves given named classes and inputs and NoPatchRuleByDiagonalizationPartX assembles: modulo a prime through PlanarPricesInPositiveCharacteristic for the first two, and in the dyadic reading through ArithmeticTensorProductFormula for the others. This ninth part proves one of those inputs, that compression implies phase A, and closes two of the classes involved: graded arithmetic and, given it, the mesoscopic separator.
 
-Fix a scale (the cube {0, 1}^L of N = 2^L processors, B(i) = 2^(iT)) and a reading φ, dyadic or modulo an integer m ≥ 2; every statement holds in both readings at once. *Phase A* says that every fast host on the cube is 1/4-near in φ to a soup small and fast of type A. A fast host is read as one slab; a compression replaces the slab by a kit, and one copy of it at every processor, wired across the cables, is a *loom*: a sum over multisets of labels that weave into a map passing tests of radius one. Its valid multisets weave in exactly one way, and a certified separator turns it into a soup with the same value.
+Fix a scale (the cube {0, 1}^L of N = 2^L processors, B(i) = 2^(iT)) and a reading φ, dyadic or modulo an integer m ≥ 2; every statement holds in both readings at once. *Phase A* says that every fast host on the cube is 1/4-near in φ to a soup small and fast of type A. A fast host is read as one slab; a compression replaces the slab by a kit, and one copy of it at every processor, wired across the cables, is a *loom*: its value at an input adds one weighted term for each multiset of labels that meets the loom's checks there and labels some port map with the loom's local test holding at every vertex. Its valid multisets weave in exactly one way, and a certified separator turns it into a soup with the same value.
 
 The headline theorems:
 
@@ -177,9 +177,9 @@ Prove, for every cubic budget (w, f) and all n, m and l:
 - if k ≤ f(n) and l′ ≤ f(n)², then k·l′ ≤ f(n + 1);
 - if k ≤ f(0), then k·(f(n) + 1) ≤ f(n + 1).
 
-API, at a cubic budget: what holds at grade n holds at every higher grade (the first rule of 1.2); a query stays a query at the same grade when the predicate is replaced by an equivalent one; an amount at grade n is bounded by 2^(f(n)), and its two's-complement digits from the position f(n) + 1 on are 0.
+API, at a cubic budget: a query stays a query at the same grade when the predicate is replaced by an equivalent one; an amount at grade n is bounded by 2^(f(n)), and its two's-complement digits from the position f(n) + 1 on are 0.
 
-Proved in OAI26lib at D/SeparatorGraded.lean (Graded.Budget, Source, Recognize, Access, Query, Amount, Budget.pow', jump, mono, base, left, right, add_two, add_three, square, repeat_cost, repeats), for budgets; (GA) at a budget is the class Graded.Numeric there.
+Proved in OAI26lib at D/SeparatorGraded.lean (Graded.Budget, Source, Recognize, Access, Query, Amount, Budget.pow', jump, mono, base, left, right, add_two, add_three, square, repeat_cost, repeats), for budgets. The class (GA) is the class Graded.Numeric there, whose clauses range over every budget; (GA) at one budget is defined here.
 
 *Needs:* NoPatchRuleByDiagonalization §§1.4 and 4.1; PlanarPricesInPositiveCharacteristic §2.2.
 
@@ -208,7 +208,7 @@ Proved in OAI26lib at D/SeparatorGraded.lean (Recognize.mono, Recognize.prod, Re
 
 *Needs:* 1.1; NoPatchRuleByDiagonalizationPartIV §§1.3, 1.4, 1.8, 2.2 and 2.3; NoPatchRuleByDiagonalization §1.4.
 
-Route: each rule is a rule of NoPatchRuleByDiagonalizationPartIV with its cost, bounded by 1.1, with f = f(n) and n′ = max(n, m): ∧, ∨ and → cost k + l + 1 ≤ f(n′) + f(n′) + 1 (1.3(iii) there); ¬ costs k + 1 (1.3(ii)); ∀ and ∃ cost #I·(k + 1) ≤ f(0)·(f(n) + 1) (1.4); the selector costs k + l + m + 1 (1.3(iv)); g = g′ costs len c·(k + l + 2) ≤ f(n′)·(2f(n′) + 2) ≤ f(n′ + 1) and g = y₀ costs len c·(k + 2) (1.8(a)); a product of presentations costs k + l + 1 and a family #I·(k + 1) (2.2); a pair of easy maps is easy at the larger cost and has the summed length (2.3); a constant amount has constant digits, of cost 0. The rules given (GA) are its clauses, at the larger grade by monotonicity.
+Route: each rule is a rule of NoPatchRuleByDiagonalizationPartIV with its cost, bounded by 1.1, with f = f(n) and n′ = max(n, m): ∧, ∨ and → cost k + l + 1 ≤ f(n′) + f(n′) + 1 (NoPatchRuleByDiagonalizationPartIV §1.3(iii)); ¬ costs k + 1 (NoPatchRuleByDiagonalizationPartIV §1.3(ii)); ∀ and ∃ cost #I·(k + 1) ≤ f(0)·(f(n) + 1) (NoPatchRuleByDiagonalizationPartIV §1.4); the selector costs k + l + m + 1 (NoPatchRuleByDiagonalizationPartIV §1.3(iv)); g = g′ costs len c·(k + l + 2) ≤ f(n′)·(2f(n′) + 2) ≤ f(n′ + 1) and g = y₀ costs len c·(k + 2) (NoPatchRuleByDiagonalizationPartIV §1.8(a)); a product of presentations costs k + l + 1 and a family #I·(k + 1) (NoPatchRuleByDiagonalizationPartIV §2.2); a pair of easy maps is easy at the larger cost and has the summed length (NoPatchRuleByDiagonalizationPartIV §2.3); a constant amount has constant digits, of cost 0. The rules given (GA) are its clauses, at the larger grade by monotonicity.
 
 Route detail: in full.
 
@@ -402,7 +402,7 @@ Route detail: in full.
 
 - *A balanced record.* One record with the sockets (a, b), (b, a), (c, c), (c, c), a ≠ b, has socket charge 0 and is balanced.
 - *An unbalanced one.* One record with (a, b), (a, b), (b, a), (c, c) has charge 2 − 1 = 1 > 0 at (a, b): it is not balanced, and the inequality fails exactly there.
-- *Random multisets (computed).* For 5,000 random multisets of at most eight records with four sockets over at most three keys (3,820 of them balanced), the inequalities hold exactly for the balanced ones.
+- *All small multisets (computed).* Over three keys there are 9 sockets and 9⁴ = 6,561 records with four ports; among the 21,533,203 multisets of at most two records, the inequalities hold at every socket for exactly the 577,135 balanced ones. Of these, 453,879 are pairs of records neither of which is balanced alone, so the inequalities cannot be read record by record.
 
 ### 4.2 Emission of socket charges
 
@@ -430,7 +430,7 @@ the sum over the keys z of the vertices (the other terms vanish). This holds for
 
 Proved in OAI26lib at D/SocketCharge.lean (load_pulse, sum_filter_post, socketCharge_sparse), for finite Y and Z.
 
-*Needs:* 4.1; NoPatchRuleByDiagonalization §3.3; NoPatchRuleByDiagonalizationPartIV §4.6; Mathlib `Finsupp.support_add`.
+*Needs:* 4.1; NoPatchRuleByDiagonalization §3.3; NoPatchRuleByDiagonalizationPartIV §4.6; NoPatchRuleByDiagonalizationPartVIII §0.1; Mathlib `Finsupp.support_add`.
 
 Route: for a key z the sum is the sum, over the darts d at vertices of key z, of pulse(socket at d). If the partner of d has key z too, the socket at flip d is the reverse of the socket κ at d, so pulse(socket at flip d) = −pulse(κ), and these terms cancel in pairs; a stub's term is 0, its socket being its own reverse. What remains is the sum over the darts of key z whose partner has another key. Load is subadditive (NoPatchRuleByDiagonalizationPartIV §4.6, `Finsupp.support_add`), a pulse has load at most 2, and each crossing dart is counted for one key.
 
@@ -439,7 +439,7 @@ Route detail: in full.
 **Checks.**
 
 - *An edge.* Two vertices u, v labelled by distinct labels λ ≠ μ, with (u, 0) paired with (v, 0) and every other dart a stub, carrying the environment sockets ((λ, i), (partner's label, partner's port)) of NoPatchRuleByDiagonalizationPartVIII §0.1. With distinct keys, each group has one pulse of load 2 and two darts cross: 4 ≤ 4, an equality. With one key, the two pulses cancel: 0 ≤ 0.
-- *Random maps (computed).* On 3,000 random port maps with at most six vertices, with records given by the environment sockets of random labels from three and three random keys, the inequality holds, with equality in 1,280 maps with a crossing dart.
+- *All small maps (computed).* Take every port map on at most three vertices (10, 764 and 140,152 maps on one, two and three vertices), every labelling of its vertices by two labels, the records given by the environment sockets, and every map of the records that occur to three keys: 30,015,468 cases. The inequality holds in all of them, with equality in 22,473,516 (17,978,760 of them with a crossing dart) and strict inequality in 7,541,952. A strict case: u and v both labelled λ, (u, 3) paired with (v, 3), (v, 1) with (v, 2), the other darts stubs, and distinct keys; both crossing darts carry ((λ, 3), (λ, 3)), its own reverse, so the left side is 0 and the right side 4. The bound without the factor 2 fails in 20,997,816 of the cases, the edge above among them.
 
 ### Examples
 
@@ -447,7 +447,7 @@ The record with two equal stub sockets; the record with a repeated socket; a con
 
 ### Dependencies
 
-4.1 uses NoPatchRuleByDiagonalization §3.3 and Mathlib. 4.2 uses 4.1, NoPatchRuleByDiagonalizationPartIV §§2.3 and 4.2 and NoPatchRuleByDiagonalization §1.4. 4.3 uses 4.1, NoPatchRuleByDiagonalization §3.3, NoPatchRuleByDiagonalizationPartIV §4.6 and Mathlib.
+4.1 uses NoPatchRuleByDiagonalization §3.3 and Mathlib. 4.2 uses 4.1, NoPatchRuleByDiagonalizationPartIV §§2.3 and 4.2 and NoPatchRuleByDiagonalization §1.4. 4.3 uses 4.1, NoPatchRuleByDiagonalization §3.3, NoPatchRuleByDiagonalizationPartIV §4.6 and Mathlib, and its Checks use the environment sockets of NoPatchRuleByDiagonalizationPartVIII §0.1.
 
 ## Layer 5: Regular looms and the soup of a cut
 
@@ -894,7 +894,7 @@ Stated by other roadmaps and not restated here:
 - NoPatchRuleByDiagonalizationPartIV: the rules of derivation, presentations, arithmetic and emissions with their costs (Layers 1–4), the slab theorem (§6.4) and the order of monomials (§8.1).
 - NoPatchRuleByDiagonalizationPartII: cable assemblies over the cube, their constancy, connectedness and limitation (§5.1); the route of (SR) (§4.3).
 - NoPatchRuleByDiagonalizationPartV §0.1: the fastness of the presentations of pins, headers, cables and arguments of a host.
-- NoPatchRuleByDiagonalizationPartVIII §0.1: environment sockets over any alphabet, which 5.4 reads on the colours.
+- NoPatchRuleByDiagonalizationPartVIII §0.1: environment sockets over any alphabet, which 5.4 reads on the colours and the Checks of 4.3 on labels.
 - NoPatchRuleByDiagonalizationPartIII: parent labels and the parent test (§1.2), rows and the sum check (§2.1), the sum scheme (§2.2), Hit (§5.1), masked environments and systems in block totals (§§6.1–6.2), headers, statistics, counts, weights and the check (§7.1), round labels and the round test (§7.2), and the certified separator at every admissible (a, Q, b, K) (§7.3). This roadmap writes their costs in the bit language and their instance at the mesoscopic constants, and defines no test of its own.
 - NoPatchRuleByDiagonalizationPartVII: the facts on multisets of values (§0.1) and configurations of kits (§§1.1 and 1.3).
 - PlanarPricesInPositiveCharacteristic §2.2: environments, tests, partitions into connected blocks, k-sparseness, cuts and separator schemes, amounts and the classes (b), (f) and (g); §2.4: the input (d_m).
@@ -914,23 +914,23 @@ Not in this part: the supply of the classes and of the inputs to the final state
 
 ### From Tau Ceti
 
-- Nothing at the pin: Tau Ceti has no derivations, presentations, soups, looms or port maps. The cube enters through NoPatchRuleByDiagonalizationPartII §5.1.
+- Nothing at the pin: Tau Ceti has no derivations of bits by Boolean gates and no presentations of sets by codes of bits (the bit language of NoPatchRuleByDiagonalization §1.4; the `TauCeti.Propositional.Derivable` of Tau Ceti is derivability of clauses by resolution, another notion), and no soups, looms or port maps. The cube enters through NoPatchRuleByDiagonalizationPartII §5.1.
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalization
 
 - §1.1 and §1.2: readings, ω_φ, μ_φ, nearness and its calculus, in particular (b)(ii), the sum of at most 2^k terms each err(n)-near (8.3).
-- §1.3: scales and the existence of large ones (Layer 0, 6.1).
-- §1.4: derivability, presentations, easy maps, emissions and their monotonicity (Layers 1, 2, 4, 8–10).
+- §1.3: scales and the existence of large ones (Layer 0, 3.2, 6.1).
+- §1.4: derivability, presentations, easy maps, emissions and their monotonicity (Layers 1, 2, 4, 6, 8 and 9).
 - Layer 2 and §2.3: port maps and cuts of shrink a and block size K for given names (Layer 5).
 - §3.1: wirings, pin counts and host values (6.1, 8.2).
-- §3.3: sockets, balance and realisation, with (a)(i) (Layers 4, 5, 7).
+- §3.3: sockets, balance and realisation, with (a)(i) (Layers 4–7).
 - §3.4: kits, configurations, costs, cost gates, κ_φ, bundle values, slabs, compressions and CP_φ (Layers 6–9, 11).
 - §3.5: looms, woven labellings, weavable and valid multisets and loom values (Layers 5, 6, 9).
-- §4.1: budgets and the classes (SR), (GA), (MS) as named statements (Layers 1, 3, 7, 10); §4.2: PA_φ; §4.3: (I3_φ) and its relations (a)–(b) with the suppliers (Layer 11).
+- §4.1: budgets and the classes (SR), (GA), (MS) as named statements (Layers 1, 3, 5, 7, 10); §4.2: PA_φ; §4.3: (I3_φ) and its relations (a)–(b) with the suppliers (Layer 11).
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartII
 
-- §5.1: for a panel with a + L·n terminals at every processor, the cable assembly joining the cable stub (p, j, k) to (ν(p, j), j, n − 1 − k): (a) constancy of functions unchanged across every coordinate, (b) connectedness for n ≥ 1, (c) limitation by 2^L·L = N·L (6.1, 7.1, 7.2). §4.3 is the route of (SR), named in the Conventions only.
+- §5.1: for a panel with a + L·n terminals at every processor, the cable assembly joining the cable stub (p, j, k) to (ν(p, j), j, n − 1 − k): (a) constancy of functions unchanged across every coordinate, (b) connectedness for n ≥ 1, (c) limitation by 2^L·L = N·L (7.1, 7.2). §4.3 is the route of (SR), named in the Conventions only.
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartIII
 
@@ -938,10 +938,10 @@ Not in this part: the supply of the classes and of the inputs to the final state
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartIV
 
-- §§1.3, 1.4, 1.5 and 1.8: one gate and the connectives, quantifiers, composition with easy maps, presented values (Layers 1, 2, 9, 10).
-- §§2.1–2.3: presentations, their fastness and easy maps into them (Layers 2, 6, 9, 10).
+- §§1.3, 1.4, 1.5 and 1.8: one gate and the connectives, quantifiers, composition with easy maps, presented values (1.2, 9.3, 10.1).
+- §§2.1–2.3: presentations, their fastness and easy maps into them (Layers 1, 2, 4, 6, 9, 10).
 - §§3.3–3.5: bounded arithmetic, recognition of numerals and numbers of codes (1.3, 9.3, 10.1).
-- §§4.1, 4.2 and 4.6: emissions (zero at cost 0, single entries for k ≥ 1, dense emissions, sums) and loads (Layer 4, 5.4, 10.1).
+- §§4.2 and 4.6: emissions (the zero vector at cost 0, single entries for k ≥ 1, dense emissions, sums) and loads (Layer 4, 5.4, 10.1).
 - §6.4: the slab theorem (8.1). §8.1: the order of monomials at a scale (Layer 0).
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartV
@@ -950,15 +950,15 @@ Not in this part: the supply of the classes and of the inputs to the final state
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartVII
 
-- §0.1, the facts (M1)–(M5) on multisets of values, (M3) in particular (5.4, 7.1, 7.2); §1.1, a configuration's realisations are panels with distinct sockets at distinct darts and its records are distinct (7.2); §1.3, a nonzero balanced multiset with at most one root is a configuration at exactly one input (6.5).
+- §0.1, the facts (M1)–(M5) on multisets of values, (M3) in particular (5.4, 6.5, 7.1, 7.2); §1.1, a configuration's realisations are panels with distinct sockets at distinct darts and its records are distinct (7.2); §1.3, a nonzero balanced multiset with at most one root is a configuration at exactly one input (6.5).
 
 ### From TauCetiRoadmap.NoPatchRuleByDiagonalizationPartVIII
 
-- §0.1: a port map realises the sockets ((c, i), (λ_i, p_i)) of a family of environments if and only if each is the environment of the labelling by centres (5.4).
+- §0.1: a port map realises the sockets ((c, i), (λ_i, p_i)) of a family of environments if and only if each is the environment of the labelling by centres (5.4, and the Checks of 4.3).
 
 ### From TauCetiRoadmap.PlanarPricesInPositiveCharacteristic
 
-- §2.2: environments and tests, partitions into connected blocks, k-sparseness and the cut size, cuts and separator schemes (e), amounts, and the classes (b), (f) and (g) (Conventions, Layers 1–3, 5); §2.4: the input (d_m), compared in 11.1.
+- §2.2: environments and tests, partitions into connected blocks, k-sparseness and the cut size, cuts and separator schemes (e), amounts, and the classes (b), (f) and (g) (Conventions, Layers 1–3, 5 and 7); §2.4: the input (d_m), compared in 11.1.
 
 ### From TauCetiRoadmap.ArithmeticTensorPricesPartII
 
@@ -966,4 +966,4 @@ Not in this part: the supply of the classes and of the inputs to the final state
 
 ## References
 
-- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI (Lean 4 with Mathlib), commit 25d68c0, 2026. Machine-written, unrefereed, Apache-2.0. Files of the folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal cited by declaration: SeparatorGraded, SeparatorNumeric, SeparatorFast, SeparatorMeso, MesoSpec, SeparatorConstruction, SeparatorSpec, SocketCharge, PhaseALoom, PhaseABus, PhaseAWeave, PhaseA, PhaseALoomHost, PhaseASpeed, HostCodec, DiskCable and Final; and lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/NoPatch.lean.
+- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI (Lean 4 with Mathlib), commit 25d68c0, 2026. Machine-written, unrefereed, Apache-2.0. Files of the folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal cited by declaration: SeparatorGraded, SeparatorNumeric, SeparatorFast, SeparatorMeso, MesoSpec, SeparatorConstruction, SeparatorSpec, SocketCharge, PhaseALoom, PhaseABus, PhaseAWeave, PhaseA, PhaseALoomHost, PhaseASpeed, HostCodec, DiskCable, DiskSpec and Final; and lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/NoPatch.lean.
