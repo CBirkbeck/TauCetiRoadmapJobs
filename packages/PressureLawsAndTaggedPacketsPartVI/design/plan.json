@@ -73,7 +73,7 @@
      "id": "1.2",
      "kind": "theorem",
      "name": "Stage.Port.meet",
-     "statement": "Admissible sums and ports of a stage R over a field K: scalar ports, P.Q in V, preorder with top A and bottom {0}, under(n,c) = {x : c != 0 -> cut_n(c)x = x}; (a) uniqueness and closure laws of Tot (negatives, differences, scalars, products on either side, finite sums, slices, high cuts, every e_(G,U)); (b) ports contain finite sums; a port containing every s_i x contains x; safe for l gives safe for -l; ideal gives scalar; top and bottom are All ideals; meets are ports; (c) under(n,c) is a scalar port, for c != 0 the elements below (n,c), with under(n,c).under(n,d) in under(n,c+d) for c,d != 0; cap(n,c) is a scalar port with cap(n,c).cap(n,d) in cap(n,c+d); both safe for m when every tilt_m(t) is compatible with n, All for n horizontal.",
+     "statement": "Admissible sums and ports of a stage R over a field K: scalar ports, P.Q in V, preorder with top A and bottom {0}, under(n,c) = {x : c != 0 -> cut_n(c)x = x}; (a) uniqueness and closure laws of Tot (negatives, differences, scalars, products on either side, finite sums, slices, high cuts, every e_(G,U)); (b) ports contain finite sums; a port containing every s_i x contains x; safe for l gives safe for -l; ideal gives scalar; top and bottom are All ideals; meets are ports; (c) under(n,c) is a scalar port, for c != 0 the elements below (n,c), with under(n,c).under(n,d) in under(n,c+d) for c,d != 0; cap(n,c), a port by PressureLawsAndTaggedPacketsPartV §2.3(e), is scalar with cap(n,c).cap(n,d) in cap(n,c+d); both safe for m when every tilt_m(t) is compatible with n, All for n horizontal.",
      "hypotheses": [
       "R a stage over a field K (PressureLawsAndTaggedPacketsPartV §2.3(d))"
      ],
@@ -376,9 +376,9 @@
        "statement": "knife (1/2,1/4), r = 1, k = j = 0: 0.492064 > 0 = threshold; at a = lo: -0.492064 < 0"
       },
       {
-       "name": "threshold uses g_j",
+       "name": "the tolerance is needed",
        "kind": "non-example",
-       "statement": "with g_(j+1) in the threshold the first inequality fails: (1/4)(1 - e^(1/32)) < 0"
+       "statement": "hi(r) <= a cannot be weakened to t r <= a: at a = t r, b = (1-t) r, g_k a - g_(j+1) b - threshold(k,j) r = (1-t) r (g_j - g_(j+1)) < 0 for all k, j; knife (1/2,1/4), r = 1, k = j = 0: 0.5 - 0.515872 = -0.015872 < 0"
       },
       {
        "name": "lines computed",
@@ -427,7 +427,7 @@
       {
        "name": "empty board",
        "kind": "degenerate",
-       "statement": "n = 0 forces x = 0, and (b) reads Cuts_d(0,y,0)"
+       "statement": "n = 0 forces every X_u and Y_(u,v) to be 0, hence x = 0 and y = 0, and (b) reads Cuts_d(0,0,0)"
       },
       {
        "name": "count",
@@ -479,7 +479,7 @@
       {
        "name": "+1 of a difference",
        "kind": "non-example",
-       "statement": "values in {-1,0,1}: a difference may be 2, size 1 but not 0"
+       "statement": "values in {-1,0,1}: a difference may be 2, of size 1; not of size 0 in characteristic 0 or at least 5; of size 0 in characteristic 2 and 3 (images of 0 and -1)"
       },
       {
        "name": "bins telescope",
@@ -579,7 +579,7 @@
       {
        "name": "sums",
        "kind": "non-example",
-       "statement": "1 + 1 = 2 > e^0: two signals of width 0 have width 1, not 0"
+       "statement": "with an active embedding in z: 1 + 1 = 2 > e^0, so two signals of width 0 have width 1, not 0; in the wide mode of a field with no ring map to C the constant 2 has every width"
       }
      ]
     },
@@ -599,6 +599,7 @@
       "where": "Sharp/Gate/Selector.lean: Fuel, fuel_supply, Game.take, Game.selector"
      },
      "prerequisites": [
+      "target:2.7",
       "target:2.8",
       "target:3.9",
       "target:3.10",

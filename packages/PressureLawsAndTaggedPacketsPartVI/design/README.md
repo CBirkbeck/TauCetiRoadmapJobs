@@ -91,12 +91,12 @@ Let R be a stage over a field K. A port P is *scalar* if cx ∈ P for every x �
 
 **(b) Ports.** A port contains every finite sum of its members. A port containing s_i x for every i contains x. A port safe for l is safe for −l. An ideal port is scalar. ⊤ and ⊥ are All and ideals. The intersection of any family of ports is a port (the meet; for the empty family it is ⊤).
 
-**(c) Under and cap.** under(n, c) is a scalar port whose members, for c ≠ 0, are the elements below (n, c); for c, d ≠ 0, under(n, c)·under(n, d) ⊆ under(n, c + d). cap(n, c) is a scalar port with cap(n, c)·cap(n, d) ⊆ cap(n, c + d) for all c, d. Both are safe for a line m when tilt_m(t) is compatible with n for every t, and both are All when n is horizontal.
+**(c) Under and cap.** under(n, c) is a scalar port whose members, for c ≠ 0, are the elements below (n, c); for c, d ≠ 0, under(n, c)·under(n, d) ⊆ under(n, c + d). cap(n, c), a port by PressureLawsAndTaggedPacketsPartV §2.3(e), is scalar, and cap(n, c)·cap(n, d) ⊆ cap(n, c + d) for all c, d. Both are safe for a line m when tilt_m(t) is compatible with n for every t, and both are All when n is horizontal.
 
 Route.
 - (a) Uniqueness is the uniqueness of admissible sums of the stage. Negatives and scalars are products by −1 and by the image of c ∈ K; products on the left follow from products on the right by commutativity; slices, high cuts and the e_(G,U) keep admissible sums by the laws of the stage; finite sums by induction on s with Mathlib `Finset.sum_insert`, starting from Tot(0, 0).
 - (b) A port is closed under admissible sums, and Tot((s_i x)_i, x). For safety, high(−l, t)x = x − high(l, −t)x by the split of high cuts. Ideal to scalar: cx = x·c, with c read in A. The meet is checked memberwise.
-- (c) Each closure law of a port: cut_n(c) is additive; it keeps admissible sums, so a sum of members is a member by uniqueness; it commutes with the slices, which commute with projections to cells, and with horizontal cuts (1.1(a)). Products by 1.1(b) and 1.1(c). Safety by the law of the stage that high(m, t) commutes with cut_n(c) when tilt_m(t) is compatible with n; for n horizontal every tilt is compatible with n (1.1(a)).
+- (c) For under(n, c), each closure law of a port (for cap(n, c) they are PressureLawsAndTaggedPacketsPartV §2.3(e)): cut_n(c) is K-linear, which also makes both ports scalar; it keeps admissible sums, so a sum of members is a member by uniqueness; it commutes with the slices, which commute with projections to cells, and with horizontal cuts (1.1(a)). Products by 1.1(b) and 1.1(c). Safety by the law of the stage that high(m, t) commutes with cut_n(c) when tilt_m(t) is compatible with n; for n horizontal every tilt is compatible with n (1.1(a)).
 
 *Needs:* 1.1; PressureLawsAndTaggedPacketsPartV §2.3; Mathlib `Finset.sum_insert`.
 
@@ -292,7 +292,7 @@ Locators: OAI26lib Gate/Knife.lean (Knife, g, g_pos, g_mono, g_step, g_upper, th
 - *Knives.* (1/2, 1/4) and the corner knife (0.9, 0.01) are knives; for the corner knife lo(1) = 0.89 and hi(1) = 0.91. (1/2, 1/2) is not a knife (η < t fails) and neither is (0.9, 0.1) (t + η < 1 fails).
 - *The grid step.* For η = 0.01, g_1 = e^(0.00125) ≈ 1.0012508 ≤ 1 + η/4 = 1.0025; for η = 0.49, e^(0.06125) ≈ 1.063165 ≤ 1.1225.
 - *The margins, computed.* For the knife (1/2, 1/4), r = 1 and k = j = 0: g_0 = 1, g_1 = e^(1/32) ≈ 1.031743 and threshold(0, 0) = 0. At a = hi(1) = 3/4, b = 1/4: g_0·a − g_1·b ≈ 0.75 − 0.257936 = 0.492064 > 0, above the margin ηr·g_0 + (3/4)ηr·g_0 = 0.4375. At a = lo(1) = 1/4, b = 3/4: g_1·a − g_0·b ≈ −0.492064 < 0. For k = 3, j = −2: threshold(3, −2) ≈ 0.5·1.098285 − 0.5·0.939413 ≈ 0.079436, and at a = 3/4, b = 1/4, g_3·a − g_(−1)·b ≈ 0.823714 − 0.242308 = 0.581406 > 0.079436.
-- *The threshold uses g_j.* With t·g_k − (1 − t)·g_(j+1) in its place, the first inequality would read (a − tr)(g_k − g_(j+1)) > 0, which fails at k = j = 0: for the knife (1/2, 1/4), r = 1 and a = 3/4 it is (1/4)(1 − e^(1/32)) ≈ −0.0079.
+- *The tolerance is needed.* The hypothesis hi(r) ≤ a of the first inequality cannot be weakened to t·r ≤ a. At a = t·r and b = (1 − t)·r the terms in g_k cancel: g_k·a − g_(j+1)·b − threshold(k, j)·r = (1 − t)·r·(g_j − g_(j+1)), which is negative for every k and j because g is strictly increasing. For the knife (1/2, 1/4), r = 1 and k = j = 0, the threshold is 0 and g_0·(1/2) − g_1·(1/2) ≈ 0.5 − 0.515872 = −0.015872 < 0. The share t + η, not t, absorbs the grid step from g_j to g_(j+1).
 - *The lines, computed.* For the axis ι: north(false) = (ι; 0, 1) and north(true) = (ι; 1, 0); line(false, false) = (ι; 0, 1), line(false, true) = (ι; 0, 2), line(true, false) = (ι; 1, 2), line(true, true) = (ι; 1, 0); south(false, false) = (ι; 1, 2), south(false, true) = (ι; 2, 1), south(true, false) = (ι; 2, 0), south(true, true) = (ι; 0, 2). In each case north(u) forks line(u, v) and south(u, v) forks −line(u, v) (1.4(a)).
 - *The unit at 1.* 1 has rate 0 < lo(r_p), so (c) gives select_(N,p)(1, y) = 0; and (d) gives select_(N,p)(1, 1) = s_p(1), which is 0 by 1.3(d). The two agree.
 - *Boards.* board(2) = {−2, −1, 0, 1} has 2N = 4 elements, and board(0) is empty.
@@ -322,12 +322,12 @@ Route.
 
 *Needs:* 1.3, 1.4, 1.5, 2.7; PressureLawsAndTaggedPacketsPartV §2.3; Mathlib `Filter.eventually_all`, `Filter.eventually_ge_atTop`.
 
-Locators: OAI26lib Gate/Recipe.lean (Range, Scatter, Range.low, Range.upper, Prep, Prep.xcut, Prep.ycut, Prep.raw_sum, Prep.ideal, Prep.pairTerm, Prep.double, Prep.top, Prep.bottom, Prep.middle, Prep.cuts_ideal, Prep.cuts, Cuts.sum). The manuscript splits x by sign, cuts y into pieces of negative slope on the matching lines, bins both and keeps the part of each product above the slope tX + (1 − t)Y (OAI26RHE, 3.6.5, the paragraph "Selecting one fraction", pp. 251–252).
+Locators: OAI26lib Gate/Recipe.lean (Range, Scatter, Range.low, Range.upper, Prep, Prep.xcut, Prep.ycut, Prep.raw_sum, Prep.ideal, Prep.pairTerm, Prep.double, Prep.top, Prep.bottom, Prep.middle, Prep.cuts_ideal, Prep.cuts, Cuts.sum). In the manuscript x is first divided according to the sign of its slope, and y into parts whose slope is negative on the line paired with each part of x; both are then binned by slope, and from the product of two bins only the part whose slope exceeds tX + (1 − t)Y is retained, X and Y being the centres of the two bins with their signs, before the sum over all pairs (OAI26RHE, 3.6.5, the paragraph "Selecting one fraction", pp. 251–252).
 
 *Status:* definitions and T1.
 
 **Checks.**
-- *The empty board.* For n = 0, board(0) is empty, so Range(0, l, x, f) forces x = 0 and every f_k = 0; a recipe Prep(0, x, y) forces X_false = X_true = 0 and hence x = 0, and (b) then says Cuts_d(0, y, 0), which holds since select_(N,p) is a form (2.7(b)).
+- *The empty board.* For n = 0, board(0) is empty, so Range(0, l, x, f) forces x = 0 and every f_k = 0; a recipe Prep(0, x, y) forces X_false = X_true = 0 and every Y_(u,v) = 0, hence x = 0 and y = Y_(u,false) + Y_(u,true) = 0 by the two scatters, and (b) then says Cuts_d(0, 0, 0), which holds since select_(N,p) is a form (2.7(b)).
 - *Counting the cuts.* A recipe at n calls 2·2·(2n)² slope cuts, one for each (u, v, k, m).
 - *Scalars.* (c) with one-point index sets, a = 2 and b = 3, gives Cuts_d(2x, 3y, 6z) from Cuts_d(x, y, z).
 
@@ -344,7 +344,7 @@ Locators: OAI26lib Gate/Recipe.lean (Range, Scatter, Range.low, Range.upper, Pre
 
 This layer works in a live game: it bounds the sizes of integer signals and realises one cut, a scatter and bins of an integer signal as moves; it realises the selector on small integer signals; it defines widths of signals in a mode and expands a signal into bits; and from these it realises one cut, the selector and words of cuts on signals of given width, with their cost and width.
 
-Fix a field K and a live game over K (PressureLawsAndTaggedPacketsPartV §2.4(b)) whose watches are stages with tripods on J. Signals are maps Ω → K; Win, Get(g, Π) = Win(e^(−g), Π), scopes, integer signals of size w and Slope_w are those of PressureLawsAndTaggedPacketsPartV §2.4(a); "at every watch" means at every watch w = (R, e) of the scope U in the purchased predicate. For a watch w = (R, e): Take_w(l, t, x, y) means s_p e(y) = high(l, t)(s_p e(x)) at every point p of R, that is Matches(high(l, t), e(x), e(y)); Box_w(l, a, b, x, y) means Matches(box(l, a, b), e(x), e(y)).
+Fix a field K and a live game over K (PressureLawsAndTaggedPacketsPartV §2.4(b)) whose watches are stages with tripods on J. Signals are maps Ω → K; Win, Get(g, Π) = Win(e^(−g), Π), scopes, integer signals of size w and Slope_w (written Slope_e there, for the watch w = (R, e)) are those of PressureLawsAndTaggedPacketsPartV §2.4(a); "at every watch" means at every watch w = (R, e) of the scope U in the purchased predicate. For a watch w = (R, e): Take_w(l, t, x, y) means s_p e(y) = high(l, t)(s_p e(x)) at every point p of R, that is Matches(high(l, t), e(x), e(y)); Box_w(l, a, b, x, y) means Matches(box(l, a, b), e(x), e(y)).
 
 ### 3.9 Integer signals: cuts, scatters and bins
 
@@ -364,12 +364,12 @@ Route.
 
 *Needs:* 1.4; PressureLawsAndTaggedPacketsPartV §2.4; Mathlib `Real.exp_one_gt_two`, `Finset.abs_sum_le_sum_abs`.
 
-Locators: OAI26lib Gate/Game.lean (Integer, Integer.mono, Integer.zero, Integer.neg, Integer.sub, Integer.mul, Integer.sum, Integer.sum_bool), Gate/Width.lean (Integer.finite) and Gate/Scatter.lean (Watch.Take, Watch.Box, Game.take_int, Game.scatter, Game.telescope, Game.bin). The manuscript's compact signals and its two actions on small integer signals are OAI26RHE, Definition 3.115 and the paragraph after it (p. 245); its bins split one signal at each interior endpoint and take differences of the upper pieces (3.6.3, "Binning and sign choices", pp. 245–246). Here the bins take arbitrary monotone ticks, and the sign choices are the scatters on other(l) with the forks of 1.4(a).
+Locators: OAI26lib Gate/Game.lean (Integer, Integer.mono, Integer.zero, Integer.neg, Integer.sub, Integer.mul, Integer.sum, Integer.sum_bool), Gate/Width.lean (Integer.finite) and Gate/Scatter.lean (Watch.Take, Watch.Box, Game.take_int, Game.scatter, Game.telescope, Game.bin). The manuscript's compact signals and its two actions on small integer signals are OAI26RHE, Definition 3.115 and the paragraph after it (p. 245); to bin a signal, the manuscript cuts it at every inner end of the interval of slopes and obtains each bin as the difference of the high parts at its two ends (3.6.3, "Binning and sign choices", pp. 245–246). Here the bins take arbitrary monotone ticks, and the sign choices are the scatters on other(l) with the forks of 1.4(a).
 
 *Status:* T1.
 
 **Checks.**
-- *The + 1 of a difference.* Signals with values in {−1, 0, 1} have size 0; their difference can take the value 2, which has size 1, since 2 ≤ e, but not size 0, since 2 > e^0 = 1.
+- *The + 1 of a difference.* Signals with values in {−1, 0, 1} have size 0; their difference can take the value 2, which has size 1, since 2 ≤ e. When K has characteristic 0 or at least 5, 2 does not have size 0: every integer with image 2 has absolute value at least 2 > e^0 = 1. In characteristic 3 the value 2 is the image of −1, and in characteristic 2 of 0, so there it has size 0; the + 1 of (a) is an upper bound.
 - *Bins telescope.* For a = 0, b = 2: f_0 = z_0 − z_1 = x − y_1 and f_1 = z_1 − z_2 = y_1 − 0, so f_0 + f_1 = x; f_0 is the box of x between t_0 and t_1, and f_1 the high cut of x at t_1.
 
 ### 3.10 The selector on small integer signals
@@ -405,7 +405,7 @@ Locators: OAI26lib Gate/SmallSelector.lean (Knife.small). The manuscript compact
 
 ### 3.11 Widths and digits
 
-Let z be a mode (PressureLawsAndTaggedPacketsPartV §4.8(b)), w ∈ ℝ and x : Ω → K. *Width(z, w, x)* means: x has finite range, every value of x is admissible in z, and abs(σ(x(ω))) ≤ e^w for every ω and every active σ ∈ Arch K. A constant c ∈ K is *bounded by b in z*, Bound(z, b, c), if c is admissible in z and abs(σ(c)) ≤ e^b at every active σ. For Digits(z, H, D, w, S) with bits b_i, coefficients c_i and costs κ_i (PressureLawsAndTaggedPacketsPartV §4.8(b)), the *bit signal* b_i ∘ x has values 0 and 1.
+Let z be a mode of K (PressureLawsAndTaggedPacketsPartV §4.8(b), its definitions taken for any field K, as in OAI26lib Sharp/Zoom.lean, with O_K the integral closure of ℤ in K), w ∈ ℝ and x : Ω → K. *Width(z, w, x)* means: x has finite range, every value of x is admissible in z, and abs(σ(x(ω))) ≤ e^w for every ω and every active σ ∈ Arch K. A constant c ∈ K is *bounded by b in z*, Bound(z, b, c), if c is admissible in z and abs(σ(c)) ≤ e^b at every active σ. For Digits(z, H, D, w, S) with bits b_i, coefficients c_i and costs κ_i (PressureLawsAndTaggedPacketsPartV §4.8(b)), the *bit signal* b_i ∘ x has values 0 and 1.
 
 **(a) Widths.** Width(z, a, x) gives Width(z, b, x) for b ≥ a. 0 has every width; 1 has width 0; −x has the width of x; xy has width a + b if x has width a and y width b; x + y has width c if x has width a, y width b and e^a + e^b ≤ e^c, so sums and differences of two signals of width a have width a + 1. Bound(z, b, c) gives the constant signal c the width b, and conversely when Ω is nonempty; and then cx has width b + a for every x of width a. Width(z, a, x) gives Bound(z, a, x(ω)) for every ω. A finite sum Σ_i x_i of signals with finite range and admissible values has width a if Σ_i abs(σ(x_i(ω))) ≤ e^a for every ω and every active σ, so a sum of #s signals of width a has width b when #s ≤ e^(b − a). x ∘ f has the width of x for every map f : Ω′ → Ω. An integer signal of size a has width a in every mode.
 
@@ -424,7 +424,7 @@ Locators: OAI26lib Gate/Width.lean (Width, Zoom.ring, Width.ring, Width.mono, Wi
 **Checks.**
 - *Modes differ.* For a number field K and σ ∈ Arch K, the constant 1/2 satisfies Bound(focus(σ), −log 2, 1/2), as abs(σ(1/2)) = 1/2 = e^(−log 2) and 1/2 ∈ O_K[1/2]; the constant signal 1/2 on a nonempty Ω has no width in the wide mode, since 1/2 ∉ O_K. Widths may be negative, and 0 has every width. On an empty Ω every signal has every width, so the converse of "Bound gives the constant its width" needs a point of Ω.
 - *A digit expansion.* In the wide mode of a number field, for S = {0, 1, 2, 3} and w = log 3: bits b_0 = 1 on {1, 3} and b_1 = 1 on {2, 3} (0 elsewhere), coefficients 1 and 2, costs log 2 and log 2 (so Σ e^(−κ_i) = 1). Then b_0(x) + 2b_1(x) = x on S, and Σ_i abs(σ(c_i))e^(Hκ_i) = 3·2^H ≤ e^(D + log 3) exactly when D ≥ H log 2. Combination then bounds x_0 + 2x_1, for x_0, x_1 of width b + H log 2, by width H log 2 + log 3 + b, which is the direct bound abs(x_0 + 2x_1) ≤ 3e^(b + H log 2).
-- *Sums.* Two signals of width a give width a + 1 because 2e^a ≤ e^(a+1); width a would be wrong for x = y = the constant 1 on a nonempty Ω at a = 0, where x + y = 2 > e^0.
+- *Sums.* Two signals of width a give width a + 1 because 2e^a ≤ e^(a+1). When some embedding is active in z (always in focus(σ), where σ is active; in the wide mode exactly when Arch K is nonempty, as for a number field), width a would be wrong for x = y = the constant 1 on a nonempty Ω at a = 0, where abs(σ(x + y)) = 2 > e^0 at an active σ. In the wide mode of a field with no ring map to ℂ, such as a field of positive characteristic, no embedding is active, and the constant 2 (an integer, hence admissible, with finite range) has every width, 0 included.
 
 ### 3.12 Fuel; one cut and the binary selector on signals of given width
 
@@ -446,7 +446,7 @@ Route.
 - (c) Expand x (coefficients c_i, costs κ_i) and y (bits b′_j, coefficients c′_j, costs κ′_j). For each (i, j), 3.10 at q = g + κ_i + κ′_j (q ≥ 32, e^(−q) ≤ e^(−g) ≤ η, bit signals of size 0 ≤ q) gives v_(i,j) integer of size 10⁶q with Cuts_d(e(b_i ∘ x), e(b′_j ∘ y), e(v_(i,j))); the rule of summable costs, twice, runs them all at budget g. Width: v_(i,j) has width 10⁶(g + κ_i) + 10⁶κ′_j, so Σ_j c′_j v_(i,j) has width D + b + 10⁶(g + κ_i) (combination over j), and v = Σ_i c_i Σ_j c′_j v_(i,j) has width D + a + D + b + 10⁶g (combination over i), which is at most a + b + Cg, as Cg ≥ 10⁶g + Dg ≥ 10⁶g + 2D for g ≥ 2. By 2.8(c), with the coefficients c_i, c′_j and e K-linear, Cuts_d(e(x), e(y), e(v)).
 - (d) As 1.5(f).
 
-*Needs:* 2.8, 3.9, 3.10, 3.11; PressureLawsAndTaggedPacketsPartV §§2.4 and 4.8; Mathlib `IsGalois`, `NumberField.IsTotallyComplex`.
+*Needs:* 2.7, 2.8, 3.9, 3.10, 3.11; PressureLawsAndTaggedPacketsPartV §§2.4 and 4.8; Mathlib `IsGalois`, `NumberField.IsTotallyComplex`.
 
 Locators: OAI26lib Gate/Selector.lean (Fuel, fuel_supply, Game.take, Game.selector). OAI26lib states the cut for g ≥ 32 only; (b′) is its route. The manuscript recombines the outputs for bits by multilinearity, with summable budgets (OAI26RHE, 3.6.5, the proof of Lemma 3.122, "Reduction to bits", p. 251).
 
@@ -475,7 +475,7 @@ Route.
 
 *Needs:* 1.3, 1.4, 1.5, 3.11, 3.12; PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4.
 
-Locators: OAI26lib Gate/CutWord.lean (Cuts, Cuts.length, Cuts.pos, Cuts.Over, Cuts.act, Cuts.lin, Cuts.port, Cuts.rate, Cuts.Over.mark, Cuts.Over.comm, Cuts.Over.comm_box, Watch.Reads, Reads.chain, Reads.mark, Game.read). OAI26lib states the reading for g ≥ 32 only; (b′) is its route. The manuscript's expressions are signed sums of products and projections with one leaf per input slot (OAI26RHE, 3.6.3, "Uniform formulas and costs", p. 246).
+Locators: OAI26lib Gate/CutWord.lean (Cuts, Cuts.length, Cuts.pos, Cuts.Over, Cuts.act, Cuts.lin, Cuts.port, Cuts.rate, Cuts.Over.mark, Cuts.Over.comm, Cuts.Over.comm_box, Watch.Reads, Reads.chain, Reads.mark, Game.read). OAI26lib states the reading for g ≥ 32 only; (b′) is its route. The manuscript's constructions end in formulas whose terms, added with signs, are products and projections, every input slot standing at exactly one leaf (OAI26RHE, 3.6.3, "Uniform formulas and costs", p. 246).
 
 *Status:* definitions and T1.
 
@@ -491,7 +491,7 @@ Locators: OAI26lib Gate/CutWord.lean (Cuts, Cuts.length, Cuts.pos, Cuts.Over, Cu
 
 ### Dependencies
 
-3.9 needs 1.4 and PressureLawsAndTaggedPacketsPartV §2.4. 3.10 needs 1.4, 2.7, 2.8, 3.9 and PressureLawsAndTaggedPacketsPartV §2.4. 3.11 needs 3.9 and PressureLawsAndTaggedPacketsPartV §4.8. 3.12 needs 2.8, 3.9, 3.10, 3.11 and PressureLawsAndTaggedPacketsPartV §§2.4 and 4.8. 3.13 needs 1.3, 1.4, 1.5, 3.11, 3.12 and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4.
+3.9 needs 1.4 and PressureLawsAndTaggedPacketsPartV §2.4. 3.10 needs 1.4, 2.7, 2.8, 3.9 and PressureLawsAndTaggedPacketsPartV §2.4. 3.11 needs 3.9 and PressureLawsAndTaggedPacketsPartV §4.8. 3.12 needs 2.7, 2.8, 3.9, 3.10, 3.11 and PressureLawsAndTaggedPacketsPartV §§2.4 and 4.8. 3.13 needs 1.3, 1.4, 1.5, 3.11, 3.12 and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4.
 
 ## Downstream consumers
 
@@ -505,7 +505,7 @@ A citation of section n, clause (x), of this roadmap in the other parts of the f
 
 This roadmap owns:
 - the laws of "below" and of ceilings, mixing, the fork transfer of tilts and tilting at a rate (1.1(b)–(e));
-- scalar ports, products of ports, the preorder of ports, under(n, c), the port laws of cap(n, c), and the laws of admissible sums (1.2);
+- scalar ports, products of ports, the preorder of ports, under(n, c), the scalar, product, safety and All laws of cap(n, c), and the laws of admissible sums (1.2);
 - below(c), above(c), Lt, Gt and slabs, the laws of Ge, Le and rates, the location of a rate, the laws of "lies on" and s_p(1) = 0, and the laws of markers (1.3);
 - other, away and meet with their forks, boxes, the laws of Slope, Matches and the separation of slopes (1.4);
 - maps linear for a stage, Hardy ports, blades, forms, Join and Double with their laws, the location of an input and the product law on a hue (1.5);
@@ -519,7 +519,7 @@ This roadmap owns:
 - cut words, their action and reading (3.13).
 
 It cites and does not restate:
-- tripods, normals, sites, equivalent and compatible normals, horizontal normals, actions of a scene over a commutative ring, cut_n(c), "below" and ceilings, lines and tilts, stages, ports, safe, All and ideal ports, cap(n, c) as a set, Ge, Le, rates, positive elements, points, "lies on", Mark, Slope, rooted elements and hues (PressureLawsAndTaggedPacketsPartV §2.3(a)–(e));
+- tripods, normals, sites, equivalent and compatible normals, horizontal normals, actions of a scene over a commutative ring, cut_n(c), "below" and ceilings, lines and tilts, stages, ports, safe, All and ideal ports, cap(n, c) with the claim that it is a port, Ge, Le, rates, positive elements, points, "lies on", Mark, Slope, rooted elements and hues (PressureLawsAndTaggedPacketsPartV §2.3(a)–(e));
 - the split and the commuting laws of cuts, and the compatibility and sites of tilts, which 1.1(a) and the first sentence of 1.1(d) recall (PressureLawsAndTaggedPacketsPartV §2.3(f));
 - watches, games, Win, Get, integer signals, Slope_w, live games with the compact and split moves, and the rules of Win and Get (PressureLawsAndTaggedPacketsPartV §2.4);
 - modes, admissible values, active embeddings, Digits, "digitizes" and DigitSupply (PressureLawsAndTaggedPacketsPartV §4.8(b));
@@ -553,10 +553,10 @@ No declaration is consumed.
 
 - §2.3(a)–(c): tripods on a set J of axes with three rays per axis and an apartment a_l for each line; normals n = (G, v) with −n and sites; equivalent and compatible normals; the horizontal normal h, all frames giving equivalent ones; actions of a scene on a commutative K-algebra over a commutative ring K, by K-linear maps e_(G,U) with the laws of the identity on M_G, 0 on ∅, additivity over a cut, composition on cells, the unit, products and the one-sided tandem law; cut_n(c), "below (n, c)" and "under the ceiling (n, c)"; lines with −l, compatible lines and tilt_l(t), the normal of the frame of a_l with vector (t, 1).
 - §2.3(d): stages over a field: admissible sums Tot (with Tot(0, 0), sums, uniqueness, products and the action), K-linear slices s_i (with Tot((s_i x)_i, x), keeping admissible sums, commuting with projections to cells, idempotent, each deciding every c ≠ 0), and K-linear high cuts high(l, t) (keeping admissible sums, commuting with slices, with cut_n(c) for c ≠ 0 and n compatible with tilt_l(t), and with high cuts of compatible lines, with high(l, t) + high(−l, −t) = id and high(l, t)x under the ceiling (tilt_l(t), 0)).
-- §2.3(e): ports (containing 0, closed under sums, negatives, admissible sums, slices and horizontal cuts), safe, All and ideal ports; cap(n, c), the set of elements under the ceiling (n, c); Ge(r) = cap(−h, −r), Le(r) = cap(h, r), rates, slices at a rate, positive elements, points, "lies on", Mark(l, a) = cap(tilt_l(0), −a), Slope(l, a, x), rooted elements, hues (ports that are All and ideals) and the trivial hue {0}.
+- §2.3(e): ports (containing 0, closed under sums, negatives, admissible sums, slices and horizontal cuts), safe, All and ideal ports; cap(n, c), the set of elements under the ceiling (n, c), with the claim that it is a port; Ge(r) = cap(−h, −r), Le(r) = cap(h, r), rates, slices at a rate, positive elements, points, "lies on", Mark(l, a) = cap(tilt_l(0), −a), Slope(l, a, x), rooted elements, hues (ports that are All and ideals) and the trivial hue {0}.
 - §2.3(f): for c ≠ 0, the split cut_n(c) + cut_(−n)(−c) = id and idempotence; equal cuts of equivalent normals at c ≠ 0; commuting cuts of compatible normals at nonzero bounds, of a normal of a frame G with every e_(G,U) for U a cell, and of horizontal normals with every e_(G,U); compatibility of the tilts of compatible lines, tilt_(−l)(t) equivalent to −tilt_l(−t), and the sites of tilt_l(t) and −tilt_l(t).
 - §2.4(a)–(c): watches (stages with a K-algebra map e from signals whose values are positive and rooted), games with costed steps, Win and Get(g, Π) = Win(e^(−g), Π), integer signals of size w, Slope_w; live games, with the compact move (Get(g, Slope(l, −e^(32g), x) at every watch) for x integer of size g ≥ 1) and the split move at a slope t; and the rules of Win and Get (bind with c + 1 ≤ a, two tasks at c + 1, n tasks at a when n ≤ e^(a − b), and tasks at a + c_i with Σ_i e^(−c_i) ≤ 1).
-- §4.8(b): modes wide and focus(σ), admissible values (O_K and O_K[1/2]), active embeddings, Digits(z, H, D, w, S) with bits, coefficients and costs, "z digitizes at (H, D)", and DigitSupply.
+- §4.8(b): modes wide and focus(σ), admissible values (O_K and O_K[1/2]), active embeddings, Digits(z, H, D, w, S) with bits, coefficients and costs, "z digitizes at (H, D)", and DigitSupply. Layer 3 assumes these definitions for its field K, any field, as OAI26lib states them in Sharp/Zoom.lean (O_K the integral closure of ℤ in K, Mathlib `NumberField.RingOfIntegers`); DigitSupply is about number fields.
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPackets
 
