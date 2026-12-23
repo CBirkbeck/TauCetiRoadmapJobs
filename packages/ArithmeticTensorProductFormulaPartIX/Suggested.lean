@@ -451,11 +451,11 @@ def stripRows {I O B D : Type} : (I × (B ⊕ D)) ⊕ (O × B) → (I ⊕ O) × 
 
 /-- README 5.3 and ArithmeticTensorProductFormula §5.4(c): the strip inequality for a total
 volume `t` at `r`: for finite `I, O, B, D`, full generators `g` with rows `I ⊔ O` and `h` with rows
-`B ⊔ D`, both confined to a finite `s₀`, `h` with as many columns as rows and tiled by `k`,
-`|B| t(g) + |D| t(g_I) + |I| t(h) + |O| t(h_B) − 1000 · unit_C(r, s₀) · ln(k + 2) · |I ⊔ O| · |B ⊔ D|`
-is at most `t` of `g ⊗ h` on the rows `(I × (B ⊔ D)) ⊔ (O × B)`. As
-`|B| t(g) + |D| t(g_I) = |B ⊔ D| t(g_I) + |B| (t(g) − t(g_I))`, this is the strip inequality of
-ArithmeticTensorProductFormula §5.4(c). -/
+`B ⊔ D`, both confined to a finite `s₀`, `h` with as many columns as rows and tiled by `k`, the
+quantity `|B| t(g) + |D| t(g_I) + |I| t(h) + |O| t(h_B)` minus the error
+`1000 · unit_C(r, s₀) · ln(k + 2) · |I ⊔ O| · |B ⊔ D|` is at most `t` of `g ⊗ h` on the rows
+`(I × (B ⊔ D)) ⊔ (O × B)`. As `|B| t(g) + |D| t(g_I) = |B ⊔ D| t(g_I) + |B| (t(g) − t(g_I))`,
+this is the strip inequality of ArithmeticTensorProductFormula §5.4(c). -/
 def SatisfiesStrip {K : Type} [Field K] (C : Tariff K) (r : ℝ)
     (t : ∀ (R : Type) [Fintype R], Generator K R → ℝ) : Prop :=
   ∀ (I O B D : Type) [Fintype I] [Fintype O] [Fintype B] [Fintype D]

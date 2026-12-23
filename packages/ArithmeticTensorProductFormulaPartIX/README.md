@@ -126,7 +126,7 @@ Route.
 4. *Signed count.* Σ_a Π_l of the dispatch map is ε_υ(x) at j = 0 plus the trials at j, and Σ_j 2^j times this is ε_υ(x) + M(software_υ(x), ω_f(x, ·)).
 5. *Compile* by 1.3(ii), whose bounds hold here: the guesses on a lane (its column of the database, its share of the scratch, the guesses of the local sign sum, and the selector with the public instruction bits) and the rows R through which the exterior enters, by an injection pin that places the exterior pairs so that each lane reads its rails and its column of the program of 1.2, each number at most E/H·s^360.
 
-*Needs:* §§1.1, 1.2 and 1.3; ArithmeticTensorProductFormulaPartIV §3.2; ArithmeticTensorProductFormulaPartIV §3.3; ArithmeticTensorProductFormulaPartIV §4.2; ArithmeticTensorProductFormulaPartIV §6.3; ArithmeticTensorProductFormulaPartIV §7.1; BooleanCircuitsAndBitArithmetic §8.3; BooleanCircuitsAndBitArithmetic §8.4; BooleanCircuitsAndBitArithmetic §10.1.
+*Needs:* §§1.1, 1.2 and 1.3; ArithmeticTensorProductFormulaPartIV §3.2; ArithmeticTensorProductFormulaPartIV §3.3; ArithmeticTensorProductFormulaPartIV §4.2; ArithmeticTensorProductFormulaPartIV §6.1; ArithmeticTensorProductFormulaPartIV §6.2; ArithmeticTensorProductFormulaPartIV §6.3; ArithmeticTensorProductFormulaPartIV §7.1; BooleanCircuitsAndBitArithmetic §8.3; BooleanCircuitsAndBitArithmetic §8.4; BooleanCircuitsAndBitArithmetic §10.1.
 
 Locators: OAI26lib Fl/Diag/Trial.lean (input, weight, Engine, engine, trial, trial_total), Fl/Diag/Dispatch.lean (Guesses, broadcast, echo, echoAll, dispatch, dispatch_cost, dispatch_sum, test_graph).
 
@@ -152,7 +152,7 @@ Route (the library's steps in order).
 
 The statement and the network are the collection's: the device is a diagonal argument, in which a network universal in its input is evaluated at the planted description of the plan returned for it.
 
-*Needs:* §§1.1, 1.2 and 1.4; ArithmeticTensorProductFormulaPartIV §1.1; ArithmeticTensorProductFormulaPartIV §1.2; ArithmeticTensorProductFormulaPartIV §2.1; ArithmeticTensorProductFormulaPartIV §5.1; ArithmeticTensorProductFormulaPartIV §6.4; ArithmeticTensorProductFormulaPartIV §7.2; ArithmeticTensorProductFormulaPartIV §7.3; ArithmeticTensorProductFormulaPartIV §7.4; ArithmeticTensorProductFormulaPartIV §8.1.
+*Needs:* §§1.1, 1.2 and 1.4; ArithmeticTensorProductFormulaPartIV §1.1; ArithmeticTensorProductFormulaPartIV §1.2; ArithmeticTensorProductFormulaPartIV §2.1; ArithmeticTensorProductFormulaPartIV §5.1; ArithmeticTensorProductFormulaPartIV §6.1; ArithmeticTensorProductFormulaPartIV §6.2; ArithmeticTensorProductFormulaPartIV §6.4; ArithmeticTensorProductFormulaPartIV §7.2; ArithmeticTensorProductFormulaPartIV §7.3; ArithmeticTensorProductFormulaPartIV §7.4; ArithmeticTensorProductFormulaPartIV §8.1.
 
 Locators: OAI26lib Fl/Diag/Close.lean (echo_plant, rail_radius, reads, observe, observe_eq, samples, observe_price, observe_bound, observe_two, diagonal, diagonalAPI), proved in the collection's Lean development; Fl/Goal.lean (DiagonalAPI); Fl/TripSpec.lean (pole, railView, returnRail, fullPrice, speedSave, tripSave, Speed, Trip).
 
@@ -170,7 +170,7 @@ The empty plan and the flag (1.1); dimension 1 (1.2); self-reading rules, one la
 
 ### Dependencies
 
-1.1 needs ArithmeticTensorProductFormulaPartIV §1.1, ArithmeticTensorProductFormulaPartIV §3.1, ArithmeticTensorProductFormulaPartIV §3.3, ArithmeticTensorProductFormulaPartIV §6.1, ArithmeticTensorProductFormulaPartIV §6.2 and BooleanCircuitsAndBitArithmetic §3.2. 1.2 needs 1.1, ArithmeticTensorProductFormulaPartIV §1.1, ArithmeticTensorProductFormulaPartIV §6.1, ArithmeticTensorProductFormulaPartIV §6.3, ArithmeticTensorProductFormulaPartIV §7.1 and ArithmeticTensorProductFormulaPartIV §7.2. 1.3 needs BooleanCircuitsAndBitArithmetic §§1.5 and 3.1, ArithmeticTensorProductFormulaPartIV §1.1, ArithmeticTensorProductFormulaPartIV §3.1 and ArithmeticTensorProductFormulaPartIV §6.3. 1.4 needs 1.1, 1.2, 1.3, ArithmeticTensorProductFormulaPartIV §3.2, ArithmeticTensorProductFormulaPartIV §3.3, ArithmeticTensorProductFormulaPartIV §4.2, ArithmeticTensorProductFormulaPartIV §6.3, ArithmeticTensorProductFormulaPartIV §7.1 and BooleanCircuitsAndBitArithmetic §§8.3, 8.4 and 10.1. 1.5 needs 1.1, 1.2, 1.4, ArithmeticTensorProductFormulaPartIV §1.1, ArithmeticTensorProductFormulaPartIV §1.2, ArithmeticTensorProductFormulaPartIV §2.1, ArithmeticTensorProductFormulaPartIV §5.1, ArithmeticTensorProductFormulaPartIV §6.4, ArithmeticTensorProductFormulaPartIV §7.2, ArithmeticTensorProductFormulaPartIV §7.3, ArithmeticTensorProductFormulaPartIV §7.4 and ArithmeticTensorProductFormulaPartIV §8.1.
+1.1 needs ArithmeticTensorProductFormulaPartIV §1.1, ArithmeticTensorProductFormulaPartIV §3.1, ArithmeticTensorProductFormulaPartIV §3.3, ArithmeticTensorProductFormulaPartIV §6.1, ArithmeticTensorProductFormulaPartIV §6.2 and BooleanCircuitsAndBitArithmetic §3.2. 1.2 needs 1.1, ArithmeticTensorProductFormulaPartIV §1.1, ArithmeticTensorProductFormulaPartIV §6.1, ArithmeticTensorProductFormulaPartIV §6.3, ArithmeticTensorProductFormulaPartIV §7.1 and ArithmeticTensorProductFormulaPartIV §7.2. 1.3 needs BooleanCircuitsAndBitArithmetic §§1.5 and 3.1, ArithmeticTensorProductFormulaPartIV §1.1, ArithmeticTensorProductFormulaPartIV §3.1 and ArithmeticTensorProductFormulaPartIV §6.3. 1.4 needs 1.1, 1.2, 1.3, ArithmeticTensorProductFormulaPartIV §3.2, ArithmeticTensorProductFormulaPartIV §3.3, ArithmeticTensorProductFormulaPartIV §4.2, ArithmeticTensorProductFormulaPartIV §6.1, ArithmeticTensorProductFormulaPartIV §6.2, ArithmeticTensorProductFormulaPartIV §6.3, ArithmeticTensorProductFormulaPartIV §7.1 and BooleanCircuitsAndBitArithmetic §§8.3, 8.4 and 10.1. 1.5 needs 1.1, 1.2, 1.4, ArithmeticTensorProductFormulaPartIV §1.1, ArithmeticTensorProductFormulaPartIV §1.2, ArithmeticTensorProductFormulaPartIV §2.1, ArithmeticTensorProductFormulaPartIV §5.1, ArithmeticTensorProductFormulaPartIV §6.1, ArithmeticTensorProductFormulaPartIV §6.2, ArithmeticTensorProductFormulaPartIV §6.4, ArithmeticTensorProductFormulaPartIV §7.2, ArithmeticTensorProductFormulaPartIV §7.3, ArithmeticTensorProductFormulaPartIV §7.4 and ArithmeticTensorProductFormulaPartIV §8.1.
 
 ## Layer 2: the induction on the dimension
 
@@ -247,7 +247,7 @@ Locators: no declaration of OAI26lib; written here.
 
 **Checks.**
 
-- *The projection inequality.* In ℝ² with V the first axis, a = (0, 0) and b = (3, 4) give ‖π_V(a) − π_V(b)‖ = 3 ≤ 5 = ‖a − b‖, so the pulled-back price lies in Z, with equality only on pairs of V.
+- *The projection inequality.* In ℝ² with V the first axis, a = (0, 0) and b = (3, 4) give ‖π_V(a) − π_V(b)‖ = 3 ≤ 5 = ‖a − b‖, so the pulled-back price lies in Z. Equality holds exactly when a − b ∈ V, in particular on the pairs of V: a = (0, 1) and b = (3, 1) lie outside V and give 3 = 3.
 - *Why the bound d_p ≤ ‖· − ·‖.* Without it the condition on a finite set does not confine the price: on E = ℝ² with F = {0}, the pull-backs of c times a flat of the line along x ↦ x₂ (PlanarPricesInPositiveCharacteristic §1.2) satisfy the condition on F for every c ≥ 0, with d_p((0, 0), (0, 1)) = c unbounded. Compactness in ArithmeticTensorPricesPartII §8.4(c) needs a bound D on all of E.
 - *The zero space.* For E = 0 the zero price is the flat, and the route gives it with V = 0.
 
@@ -317,7 +317,7 @@ Locators: OAI26lib Transcendence/Arith/Local/Basic.lean (integers, res: the valu
 
 **Checks.**
 
-- *Both ends of one matrix.* Take A = ℚ, v = |·|₃, λ = 1, two sites at distance 1 and T = diag(1, 3). The block family e₀ ⊗ e₀, 3·e₁ ⊗ e₁ gives F(T; a·x) = a·log₂(1 + 3^(−1/a)) at every such local price, and F(T; 0·x) = 0. The quotient is log₂(1 + 3^(−1/a)): ≈ 0.0177 at a = 1/4, ≈ 0.4150 at a = 1 and ≈ 0.9921 at a = 100, nondecreasing between the limits 0 = J(diag(1, 0)) (rank 1) and 1 = F⁺(diag(1, 3)) (rank 2), both below the bound 1·log₂ 2 = 1.
+- *Both ends of one matrix.* Take A = ℚ, v = |·|₃, λ = 1, two sites at distance 1, one of them the origin, and T = diag(1, 3). The block family e₀ ⊗ e₀, 3·e₁ ⊗ e₁ gives F(T; a·x) = a·log₂(1 + 3^(−1/a)) at every such local price, and F(T; 0·x) = 0. The quotient is log₂(1 + 3^(−1/a)): ≈ 0.0177 at a = 1/4, ≈ 0.4150 at a = 1 and ≈ 0.9921 at a = 100, nondecreasing between the limits 0 = J(diag(1, 0)) (rank 1) and 1 = F⁺(diag(1, 3)) (rank 2), both below the bound of (i), Σ_i ‖x_i‖·log₂ q_i = 0·log₂ 2 + 1·log₂ 2 = 1, the leg at the origin adding nothing.
 - *The far end loses scalars.* F⁺(3·T; x) = F⁺(T; x), while F(3·T; x) = F(T; x) − log₂ 3: the far-end limit is a price for the trivial absolute value.
 - *The hypothesis on j is needed.* With R = ℤ and j the reduction onto 𝔽₂, j(3) = 1 although v(3) < 1, and the near-end rate of the scalar 3 is −log₂ 3/a → −∞ (ArithmeticTensorPricesPartII §1.3, Checks).
 
@@ -339,7 +339,7 @@ Scores, views, laws, volumes, exact prices and exact laws are those of Arithmeti
 
 Lean: `integers`, `residueField` and `red`; `IsLowerReduction` and `IsUpperReduction`. There views separate and have finite support, s is a score (ArithmeticTensorProductFormula §§3.1 and 3.2), and clause (1) is stated on real values for T̄ ≠ 0: for T̄ = 0 its left side is −∞.
 
-*Needs:* ArithmeticTensorProductFormula §2.1; ArithmeticTensorProductFormula §2.3; ArithmeticTensorProductFormula §3.3; ArithmeticTensorProductFormula §5.1; ArithmeticTensorProductFormula §5.3; ArithmeticTensorProductFormula §5.4; Mathlib `NormedField.valuation`, `IsLocalRing.ResidueField`, `IsLocalRing.residue`.
+*Needs:* ArithmeticTensorProductFormula §2.1; ArithmeticTensorProductFormula §2.3; ArithmeticTensorProductFormula §3.1; ArithmeticTensorProductFormula §3.2; ArithmeticTensorProductFormula §3.3; ArithmeticTensorProductFormula §5.1; ArithmeticTensorProductFormula §5.3; ArithmeticTensorProductFormula §5.4; Mathlib `NormedField.valuation`, `IsLocalRing.ResidueField`, `IsLocalRing.residue`.
 
 Locators: OAI26lib T/ReductionAPI.lean (Residue, red, red_eq, Lower, Upper, ReductionAPI, lower, upper); Transcendence/Arith/Local/Basic.lean (integers, res).
 
@@ -404,7 +404,7 @@ A diagonal matrix at 3 at both ends (4.1); the trivial norm (4.2); one site and 
 
 ### Dependencies
 
-4.1 needs ArithmeticTensorProductFormula §1.3, ArithmeticTensorPrices §§8.1, 8.4, 9.1 and 9.2, and ArithmeticTensorPricesPartII §§1.1, 1.2 and 1.3. 4.2 needs ArithmeticTensorProductFormula §§2.1, 2.3, 3.3, 5.1, 5.3 and 5.4. 4.3 needs 4.1, ArithmeticTensorProductFormula §§2.3, 2.4, 4.1, 4.4 and 5.4 and ArithmeticTensorPrices §8.1. 4.4 needs 4.2, 4.3 and ArithmeticTensorProductFormula §§3.3, 4.2, 5.3, 5.4 and 7.1.
+4.1 needs ArithmeticTensorProductFormula §1.3, ArithmeticTensorPrices §§8.1, 8.4, 9.1 and 9.2, and ArithmeticTensorPricesPartII §§1.1, 1.2 and 1.3. 4.2 needs ArithmeticTensorProductFormula §§2.1, 2.3, 3.1, 3.2, 3.3, 5.1, 5.3 and 5.4. 4.3 needs 4.1, ArithmeticTensorProductFormula §§2.3, 2.4, 4.1, 4.4 and 5.4 and ArithmeticTensorPrices §8.1. 4.4 needs 4.2, 4.3 and ArithmeticTensorProductFormula §§3.3, 4.2, 5.3, 5.4 and 7.1.
 
 ## Layer 5: backings and the strip theorem
 
@@ -413,21 +413,21 @@ The strip theorem bounds the total volume of a product of two generators, restri
 ### 5.1 Volume rules at every tariff
 
 Prove: let K be a field and C any tariff on K. The following rules of ArithmeticTensorProductFormula hold at C:
-- for scored prices, the constant scores and single entries of §4.1(b), §4.2(e) (products, scalars, shifts and comparisons of scores), the first two clauses of §4.3(f) (the direct-sum law and the sum bound), §4.4(g) (relocation), §4.5(i) (boundedness over all prices) and §4.5(j) (local matrices);
-- for volumes and laws, §7.1(a) (the limit, its monotonicity in J and its bound over all prices), §7.1(b) (isomorphisms, reindexing and determinants) and §7.1(c) (shifts and the product rule).
+- for scored prices, §4.1(a) (the value −∞ exactly at T = 0), the constant scores and single entries of §4.1(b), §4.1(c) (reindexing), §4.2(d) (faces and boxes), §4.2(e) (products, scalars, shifts and comparisons of scores), the three clauses of §4.3(f) (the direct-sum law, the sum bound and copies), §4.4(g) (relocation), §4.5(i) (boundedness over all prices) and §4.5(j) (local matrices);
+- for volumes and laws, §7.1(a) (the limit, its monotonicity in J and its bound over all prices), §7.1(b) (isomorphisms, reindexing and determinants), §7.1(c) (shifts and the product rule) and §7.2(d) (labels).
 
-Route. ArithmeticTensorProductFormula uses fullness of the tariff in one place, the lower bound of its atom formula §4.1(b), which none of these routes takes: single entries are bounded below by the coordinate functional at the entry, whose operator norm is 1 for either norm of a tariff, and boundedness over all prices follows from single entries through boxes (§4.2(d)) and from relocation, without the atom formula. The routes are otherwise those of ArithmeticTensorProductFormula. ArithmeticTensorProductFormula states these rules at full tariffs; this section states them at every tariff and belongs beside its §7.1.
+Route. ArithmeticTensorProductFormula uses fullness of the tariff in one place, the lower bound of its atom formula §4.1(b), which none of these routes takes. Single entries are bounded below by the coordinate functional at the entry, whose operator norm is 1 for either norm of a tariff. Copies follow from the direct-sum law and single entries, the members T_x·e_x forming a block family on u. Reindexing, faces and boxes compare the members of the supremum that defines a scored price, without the atom formula. Boundedness over all prices follows from single entries through boxes below and from relocation to one site and copies there above. Labels follow from the direct-sum law and the sum bound at the hub. The routes are otherwise those of ArithmeticTensorProductFormula. ArithmeticTensorProductFormula states these rules at full tariffs; this section states them at every tariff and belongs beside its §7.1.
 
-*Needs:* ArithmeticTensorProductFormula §4.1; ArithmeticTensorProductFormula §4.2; ArithmeticTensorProductFormula §4.3; ArithmeticTensorProductFormula §4.4; ArithmeticTensorProductFormula §4.5; ArithmeticTensorProductFormula §7.1.
+*Needs:* ArithmeticTensorProductFormula §4.1; ArithmeticTensorProductFormula §4.2; ArithmeticTensorProductFormula §4.3; ArithmeticTensorProductFormula §4.4; ArithmeticTensorProductFormula §4.5; ArithmeticTensorProductFormula §7.1; ArithmeticTensorProductFormula §7.2.
 
-Locators: OAI26lib T/Score/Base.lean, Product.lean, Direct.lean, Flux.lean and Transfer.lean, and T/Volume/Transport.lean (net_lim, net_ge, vol_bnd, total_bnd), Law.lean (v_product, t_product), Determinant.lean (t_left) and Mean.lean: none of these files has a hypothesis that the tariff is full, only that generators are.
+Locators: OAI26lib T/Score/Base.lean (sc_eq_bot, sc_const, sc_single, sc_box), Reindex.lean (sc_congr, sc_match), Margin.lean (sc_face, sc_shift), Product.lean, Direct.lean (sc_direct, sc_sum_le, ghz_score), Flux.lean and Transfer.lean, and T/Volume/Transport.lean (net_lim, net_ge, vol_bnd, total_bnd), Law.lean (v_product, t_product), Determinant.lean (t_left), Partition.lean (t_split) and Mean.lean: none of these files has a hypothesis that the tariff is full, only that generators are.
 
-*Status:* T2 (the files searched for the hypothesis; Transport.lean and Law.lean read at the lemmas named).
+*Status:* T2 (the files searched for the hypothesis; Transport.lean, Law.lean and Partition.lean read at the lemmas named, Direct.lean at ghz_score).
 
 **Checks.**
 
 - *A tariff that is not full.* ℝ with its absolute value and the flag on is not full (no isomorphism with ℂ), and it is the tariff of a coefficient field at a real place (ArithmeticTensorProductFormulaPartIII §1.1). There the identity wire wire_a has hub price (√(J² + r²‖a‖²) + c_C)·ln|R|, by the direct-sum law and single entries, so v(wire_a) = 0 (ArithmeticTensorProductFormula §5.3, Checks); and wire_a ⊗ wire_a, with rows R × D, is isomorphic to the identity wire on R × D, so the product rule v(wire_a ⊗ wire_a) = v(wire_a) + v(wire_a) = 0 agrees with it.
-- *Single entries at every tariff.* For T = 3·e₁ on two indices with the flag on, ‖T‖_C = 3 for both the ℓ² and the maximum norm, so the single-entry value λ·ln 3 needs no isomorphism with ℂ; for T = (3, 4) the two norms give 5 and 4, and the atom formula, which reads the ℓ² norm, is the clause that needs fullness.
+- *Single entries at every tariff.* For T = 3·e₁ on two indices with the flag on, ‖T‖_C = 3 for both the ℓ² and the maximum norm, so the single-entry value λ·ln 3 needs no isomorphism with ℂ. For T = (3, 4) the two norms give 5 and 4. Copies at one site u = {a}, where W(u) = 0, give soft_(λ/2)(λ·ln 3, λ·ln 4) = (λ/2)·ln(9 + 16) = λ·ln 5, the ℓ² value, from the direct-sum law and single entries alone; a direct-sum law at width W(u) without c_C would give the maximum λ·ln 4.
 
 ### 5.2 Backings
 
@@ -467,17 +467,17 @@ As |B|·t(g) + |D|·t(g_I) = |B ⊔ D|·t(g_I) + |B|·(t(g) − t(g_I)), this is
 Route (an outline of the library's steps, with φ = unit_C(r, s)·ln(k + 2)).
 1. *Labels.* The prices of the parts of a tensor cut by a label combine by soft maxima; Hölder's inequality for soft maxima with its equality case (ArithmeticTensorPrices §8.6) shows that a label read on part of a configuration earns the difference of widths without error; two-point Gibbs bounds (OnlineConvexOptimization §3.2).
 2. *Shores.* Two shores at hub(L) and hub(−J), across which a Boolean label is separated at cost at most 4φ given a backing, the label being copied to a point between them.
-3. *Squares.* A full generator with as many columns as rows is a separating view with scores and an invertible matrix; its dual has the inverse transpose and negated scores, its weight σ(h) is Σ scores + λ·ln|det|, and t(h) ≤ σ(h) + |B ⊔ D|·φ.
+3. *Squares.* A full generator with as many columns as rows is a separating view with scores and an invertible matrix; its dual has the inverse transpose and negated scores, its weight σ(h) is Σ scores + λ·ln|det|, and t(h) ≤ σ(h) + |B ⊔ D|·φ, by labels and determinants (5.1).
 4. *Teleportation.* A teleportation matrix, applied through the backing, pays the determinant exactly.
 5. *The product.* g ⊗ h on the rows of the statement, with one dormant entry standing for the missing rectangle O × D.
 6. *Sectors.* Three sectors, cut by the bit of the rows B and an active flag, priced exactly; both shores sent to infinity, the positive one first: |B|·t(g) + |D|·t(g_I) + |I ⊔ O|·σ(h) + |O|·t′(h* on the rows D) − 8φ·|I ⊔ O|·|B ⊔ D| ≤ t(that product), h* the dual of h and t′ the total volume for the price reflected along the axis.
 7. *Reversal.* The same for the reversed product bounds t′(h* on the rows D) below by t(h_B) − σ(h) − 8φ·|B ⊔ D|, and with step 3 this gives the statement. If O, B or D is empty, the statement is the product rule of ArithmeticTensorProductFormula §7.1(c) with equality.
 
-The routes use the rules of 5.1 and no hypothesis that the tariff is full. Backings, the strip inequality and its route are the collection's; no numbered statement of OAI26RHE states them (8.4).
+The routes use the rules of 5.1, no rule of comparison of generators and no hypothesis that the tariff is full. Backings, the strip inequality and its route are the collection's; no numbered statement of OAI26RHE states them (8.4).
 
 Lean: `satisfiesStrip_totalVolume_of_hasBacking`, with the strip inequality `SatisfiesStrip` for the total volume `totalVolume` of one price, on the rows `stripRows`.
 
-*Needs:* §§5.1 and 5.2; ArithmeticTensorProductFormula §3.3; ArithmeticTensorProductFormula §4.3; ArithmeticTensorProductFormula §5.1; ArithmeticTensorProductFormula §5.2; ArithmeticTensorProductFormula §5.3; ArithmeticTensorProductFormula §5.4; ArithmeticTensorProductFormula §6.2; ArithmeticTensorProductFormula §7.1; ArithmeticTensorPrices §8.1; ArithmeticTensorPrices Layer 8 (Hölder's inequality for soft maxima, the section this roadmap adds at the end of that layer); OnlineConvexOptimization §3.2.
+*Needs:* §§5.1 and 5.2; ArithmeticTensorProductFormula §3.3; ArithmeticTensorProductFormula §4.3; ArithmeticTensorProductFormula §5.1; ArithmeticTensorProductFormula §5.2; ArithmeticTensorProductFormula §5.3; ArithmeticTensorProductFormula §5.4; ArithmeticTensorProductFormula §7.1; ArithmeticTensorProductFormula §7.2; ArithmeticTensorPrices §8.1; ArithmeticTensorPrices Layer 8 (Hölder's inequality for soft maxima, the section this roadmap adds at the end of that layer); OnlineConvexOptimization §3.2.
 
 Locators: OAI26lib T/Strip/Corner.lean (corner, corner_full, corner_swap, rect, backed), Complement.lean, Intermediate.lean, Archipelago.lean, Soft.lean (boost, lots_conditional), Square.lean, Teleport.lean, Cargo.lean, T/Middle/Copy.lean, proved in the collection's Lean development.
 
@@ -516,7 +516,7 @@ A tariff that is not full (5.1); a scalar (5.2); Gram determinants (5.3); the un
 
 ### Dependencies
 
-5.1 needs ArithmeticTensorProductFormula §§4.1, 4.2, 4.3, 4.4, 4.5 and 7.1. 5.2 needs 4.3, ArithmeticTensorProductFormula §§2.3, 3.2 and 4.2 and ArithmeticTensorProductFormulaPartIII §§1.1 and 1.2. 5.3 needs 5.1, 5.2, ArithmeticTensorProductFormula §§3.3, 4.3, 5.1, 5.2, 5.3, 5.4, 6.2 and 7.1, ArithmeticTensorPrices §§8.1 and 8.6, and OnlineConvexOptimization §3.2. 5.4 needs 5.1, 5.2, 5.3 and ArithmeticTensorProductFormula §§4.4, 5.4 and 7.1.
+5.1 needs ArithmeticTensorProductFormula §§4.1, 4.2, 4.3, 4.4, 4.5, 7.1 and 7.2. 5.2 needs 4.3, ArithmeticTensorProductFormula §§2.3, 3.2 and 4.2 and ArithmeticTensorProductFormulaPartIII §§1.1 and 1.2. 5.3 needs 5.1, 5.2, ArithmeticTensorProductFormula §§3.3, 4.3, 5.1, 5.2, 5.3, 5.4, 7.1 and 7.2, ArithmeticTensorPrices §§8.1 and 8.6, and OnlineConvexOptimization §3.2. 5.4 needs 5.1, 5.2, 5.3 and ArithmeticTensorProductFormula §§4.4, 5.4 and 7.1.
 
 ## Layer 6: volumes under a thermal family
 
@@ -551,7 +551,7 @@ Route (the library's steps).
 1. *Debts.* For views V, W of one finite set and T over K, debt(V, W; T) = (Σ_S n_v)·H°(W, T) − Σ_(v∈S) n_v·⟨P°(V, ι_v T)⟩_(L_v). For T nonzero with |T_x|_v ≤ 1 off S, debt(V, V; T) ≤ 0, by the product inequality of the thermal family, the places off S contributing at most 0 by compatibility.
 2. *A Walsh gate.* Two bits at points a, b gain a third bit at the midpoint with the sign (−1)^((x₁+x₂)·x₃) (BooleanFunctionAnalysis §1.1). Its matrix has entries 0 and ±1, one nonzero entry in each row, so the image of a tensor has, up to sign, the entries of the tensor and stays integral at the places off S. A decoder to the same bits at exchanged points, with entries 0 and ±1/2, is a left inverse of the gate in characteristic 0 and is applied only under the exact price H. At the places above 2 the sign matrix on a half segment costs at most soft_(d/2)(0, −t·ln 2) ≤ (d − t + t²/d)·(ln 2)/2, from cosh z ≤ e^(z²/2) (Mathlib `Real.cosh_le_exp_half_sq`). The coupons t/2 at the infinite places and −t + t²/d above 2 sum over S to −t/2 + t²/d, since the weights of the places above one place of ℚ sum to 1 (ArithmeticTensorPrices §2.2).
 3. *Exchanges.* Exchanging a family of bit pairs across segments of length d raises the debt by at most fare·|I|·ln 2, with fare = 2d·Σ_S n_v − t/2 + t²/d; by copies on a grid and a limit, moving every point by 2δ with ‖δ‖ = d does the same; by binary codes of rectangular views, the debt between fronts at a and a + 2δ is at most fare·max(ln of the numbers of rows and of columns).
-4. *Types.* In the n-th tensor power the sector of one type of tile labels comes within n·ε of n times the hub price, the types being few (LargeDeviations §6.1), and the hypothesis on w bounds the number of words of a type; moving the hub by 2d gives the inequality at hub heights J and J + 2d.
+4. *Types.* In the n-th tensor power the sector of one type of tile labels comes within n·ε of n times the hub price, the types being few (a type is a vector of |I| counts between 0 and n, so there are at most (n + 1)^|I| of them), and the hypothesis on w, with the bound for the probability of a type class (LargeDeviations §6.1), bounds the number of words of a type; moving the hub by 2d gives the inequality at hub heights J and J + 2d.
 5. Let J → ∞.
 
 The inequality and its route are the collection's; no numbered statement of OAI26RHE states them (8.4).
@@ -660,7 +660,7 @@ Differences from Layers 1–2, one line each:
 - z-closeness on single rationals with one exponent, not two error rates on tensor powers;
 - its Corollary 5.9 (invariant functionals on Hilbert space, p. 16) is no statement of the library's files; 2.3 is this roadmap's statement on every real inner product space, for dual-test prices.
 
-*Needs:* §§1.5, 2.2 and 2.3.
+*Needs:* §§1.5, 2.2 and 2.3; ArithmeticTensorProductFormulaPartIV §5.2; ArithmeticTensorPricesPartII §8.4.
 
 Locators: ATG Definition 5.1 (p. 12), Proposition 5.7 (p. 15), Theorem 5.8 and Corollary 5.9 (p. 16), Corollary 8.5 (p. 33), Section 9 (p. 34), Section 15.4 (pp. 72–73); OAI26RHE Section 3.2.2 (p. 141).
 
@@ -715,13 +715,13 @@ None beyond the comparisons.
 
 ### Dependencies
 
-8.1 needs 1.5, 2.2 and 2.3. 8.2 needs 3.1, 6.2, 7.1, ArithmeticTensorProductFormula §§2.2, 2.3, 4.3 and 4.4 and ArithmeticTensorProductFormulaPartIII §1.3. 8.3 needs 3.1 and ArithmeticTensorProductFormulaPartIII §§16.1 and 16.2. 8.4 needs 4.4, 5.3, 6.2 and 7.1.
+8.1 needs 1.5, 2.2, 2.3, ArithmeticTensorProductFormulaPartIV §5.2 and ArithmeticTensorPricesPartII §8.4. 8.2 needs 3.1, 6.2, 7.1, ArithmeticTensorProductFormula §§2.2, 2.3, 4.3 and 4.4 and ArithmeticTensorProductFormulaPartIII §1.3. 8.3 needs 3.1 and ArithmeticTensorProductFormulaPartIII §§16.1 and 16.2. 8.4 needs 4.4, 5.3, 6.2 and 7.1.
 
 ## Downstream consumers
 
 - ArithmeticTensorProductFormulaPartX, the family's last planned part, uses 2.2(c), flats over ℚ on every ℝ^k, for its Euclidean base and the theorem on stars that it states, and names the route of 2.2(b) for the planar statement under the induction.
 - The earlier parts of the family name this roadmap in prose only, as forward pointers: ArithmeticTensorProductFormulaPartIV for the routes of its diagonal class and of the induction step, ArithmeticTensorProductFormulaPartV for its remark that the class hypotheses fail once flats exist, ArithmeticTensorProductFormulaPartVI for the account of how the press uses the failure of a flat, ArithmeticTensorProductFormulaPartVII for what each form of its feedback class gives, and ArithmeticTensorProductFormulaPartVIII for its remarks on the instances of its classes.
-- GaussianModelsFromPlanarPrices defines its E-flats over every field and on every real inner product space, in its section on flats, and builds them in the plane; with 2.3 and the passage from dual-test prices to tensor valuations that ArithmeticTensorProductFormulaPartIII Conventions describe, E-flats exist on every real inner product space over every field of characteristic 0.
+- GaussianModelsFromPlanarPrices defines its E-flats over every field and on every real inner product space, in its section on flats, and builds them in the plane. GaussianModelsFromPlanarPrices §3.1(a) reads E-flats as ln 2 times the price systems on E with the distance of E, and PlanarPricesInPositiveCharacteristic §1.2(b) turns a dual-test price into a price system on its sites with the wire pseudometric (the passage ArithmeticTensorProductFormulaPartIII Conventions describe); through these, 2.3 gives E-flats on every real inner product space over every field of characteristic 0.
 - Outside the tree, the collection's development of the Birch and Swinnerton-Dyer formula installs the bundle of 7.3; the end-goal roadmaps named in the Summary take the collection's statements as named inputs.
 
 ## Scope and ownership
@@ -783,10 +783,10 @@ Not here:
 - §1.3: w = V₁ on E, its pair values, homogeneity and invariance under isometries (4.1, 6.2, 7.3).
 - §§2.1–2.4: tariffs with c_C, charge, ‖·‖_C and ‖·‖_op, full and cold tariffs; layouts and local matrices; prices at a tariff with laws (1)–(6) and exact prices; the dictionary with local prices at nonarchimedean tariffs (Layers 4, 5 and 8).
 - §§3.1–3.3: views, scores, expansions and scored prices (Layers 4–7).
-- Layer 4: the rules of scored prices, among them 4.1(b), 4.2(e), 4.3(f), 4.4(g)–(h) and 4.5(i)–(j), read at every tariff by 5.1 (Layers 4–7).
+- Layer 4: the rules of scored prices, among them 4.1(a)–(c), 4.2(d)–(e), 4.3(f), 4.4(g)–(h) and 4.5(i)–(j); 5.1 reads the clauses it lists at every tariff (Layers 4–7).
 - §§5.1–5.4: generators, tagged sums, hub prices, volumes, laws, tilings, the unit and good laws, with the strip inequality of 5.4(c) (Layers 4–7).
-- §6.2: the comparison rules (5.3, 6.2, 7.3).
-- Layer 7: the volume rules, at full tariffs, and read at every tariff by 5.1; 7.3(j), the collapse (7.2, 7.3).
+- §6.2: the comparison rules (6.2, 7.3).
+- Layer 7: the volume rules, at full tariffs, with 7.1(a)–(c) and 7.2(d) read at every tariff by 5.1; 7.3(j), the collapse (7.2, 7.3).
 - Layer 8: the fee rules (7.3).
 
 ### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartIII
@@ -805,6 +805,7 @@ Not here:
 - §§3.1–3.3: encodings, gate counts, sign sums and the cost rules (1.1, 1.3, 1.4).
 - §4.2(ii)–(iv): stable sorting and batched lookup (1.4).
 - §5.1: paid functions with the rules (pull) and (mix) and their clause (i) (1.5).
+- §5.2: the soundness of payments, certificates of an upper price being sound against every exact price (8.1).
 - §§6.1–6.4: pages, slots, sockets, workers, taggable workers, commands, plans, lanes, unlanings, prepared networks and Feedback (Layer 1).
 - §§7.1–7.4: partitions, fast functions, the socket and rail views, the return rail, Speed and Trip (Layer 1).
 - §8.1: the four classes (F), (S), (D), (B) as statements (Layer 2).
@@ -831,7 +832,7 @@ Not here:
 ### From TauCetiRoadmap.ArithmeticTensorPricesPartII
 
 - §1.1 (API), §1.2(a), §1.3: convexity and translation invariance in the placement on a real normed space with pair values ‖a − b‖, and residue prices at the near end on ℝ² (4.1).
-- §8.4(a)–(d): dual-test prices, their laws, separation, compactness (for every bound D on any set of sites), insertion, change of field and the plane over every field of characteristic 0 (Layer 2); §8.1, the inputs beneath (d) (2.2, Remark (ii)).
+- §8.4(a)–(d): dual-test prices, their laws, separation, compactness (for every bound D on any set of sites), insertion, change of field and the plane over every field of characteristic 0 (Layer 2 and 8.1); §8.1, the inputs beneath (d) (2.2, Remark (ii)).
 - §9.0(a): profiles on the plane over ℂ, a clause of the law class (2.1); §9.3: the manuscript's claim of spectral flats, recorded as unrefereed (2.2).
 
 ### From TauCetiRoadmap.PlanarPricesInPositiveCharacteristic
@@ -854,7 +855,7 @@ Not here:
 
 ### From TauCetiRoadmap.LargeDeviations
 
-- §6.1: the method of types for a finite alphabet (6.2).
+- §6.1: the method of types for a finite alphabet, with its bound for the probability of a type class (6.2).
 
 ### From TauCetiRoadmap.OnlineConvexOptimization
 
