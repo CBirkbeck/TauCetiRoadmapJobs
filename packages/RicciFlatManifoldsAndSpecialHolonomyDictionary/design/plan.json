@@ -28,8 +28,7 @@
             "mathlib:ContinuousAlternatingMap",
             "mathlib:ContinuousAlternatingMap.curryLeft",
             "tauceti:ContinuousAlternatingMap.wedge",
-            "tauceti:Orientation.hodgeStar",
-            "roadmap:CalibratedGeometry §1.1"
+            "tauceti:Orientation.hodgeStar"
           ],
           "api": [
             {
@@ -622,14 +621,15 @@
           "id": "4.2",
           "kind": "definition",
           "name": "TauCeti.IsACylCalabiYauThreefold",
-          "statement": "The Calabi–Yau cylinder over a hyperkähler K3 surface Σ is ℝ_{>0}×S¹_ζ×Σ with ω_∞ = dt∧du + ω_I, Ω_∞ = (du − i dt)∧(ω_J + iω_K). A complete Calabi–Yau threefold (V,ω,Ω) is ACyl if there are compact K, Σ and a diffeomorphism Ψ : ℝ_{>0}×S¹×Σ → V∖K (part of the data) with Ψ*ω = ω_∞ + dα, Ψ*Ω = Ω_∞ + dβ, α, β and all derivatives O(e^{−λt}) in dt² + du² + g_Σ.",
+          "statement": "The Calabi–Yau cylinder over a hyperkähler K3 surface Σ is ℝ_{>0}×S¹_ζ×Σ with ω_∞ = dt∧du + ω_I, Ω_∞ = (du − i dt)∧(ω_J + iω_K). A complete Calabi–Yau threefold (V,ω,Ω) is ACyl if there are compact K, Σ and a diffeomorphism Ψ : ℝ_{>0}×S¹×Σ → V∖K (part of the data) such that V∖Ψ((1,∞)×S¹×Σ) is compact, with Ψ*ω = ω_∞ + dα, Ψ*Ω = Ω_∞ + dβ, α, β and all derivatives O(e^{−λt}) in dt² + du² + g_Σ as t → ∞. The truncations V_T = V∖Ψ((T,∞)×S¹×Σ) are compact manifolds with boundary, V has one end, and (V,g) is ACyl in the sense of 4.1.",
           "hypotheses": [
             "(V,ω,Ω) complete Calabi–Yau threefold",
-            "Σ hyperkähler K3 surface"
+            "Σ hyperkähler K3 surface",
+            "V∖Ψ((1,∞)×S¹×Σ) compact"
           ],
           "locator": {
             "source": "CHNP15",
-            "where": "Definitions 3.1, 3.3; CGN25 eq. (7)"
+            "where": "Definitions 3.1, 3.3; CGN25 eq. (7); HHN15 Definition 1.1 (bounded complement)"
           },
           "prerequisites": [
             "target:2.1",
@@ -648,6 +648,11 @@
               "name": "metricDecay",
               "role": "lemma",
               "statement": "Ψ*g − g_∞, Ψ*J − J_∞ decay exponentially"
+            },
+            {
+              "name": "truncation",
+              "role": "lemma",
+              "statement": "V_T = V∖Ψ((T,∞)×S¹×Σ) is a compact manifold with boundary Ψ({T}×S¹×Σ); V has one end; (V,g) is ACyl (4.1) with cross-section S¹×Σ"
             },
             {
               "name": "phase",
@@ -670,6 +675,11 @@
               "name": "type",
               "kind": "non-example",
               "statement": "dt − i du is of type (0,1)"
+            },
+            {
+              "name": "fullCylinder",
+              "kind": "non-example",
+              "statement": "ℝ×S¹×Σ with Ψ = (ψ(t),u,x), ψ : (0,∞) ≅ ℝ the identity on [2,∞): primitives (ψ − t)du, −i(ψ − t)(ω_J + iω_K) vanish for t ≥ 2, but V∖Ψ((1,∞)×S¹×Σ) = (−∞,ψ(1)]×S¹×Σ is not compact; two ends"
             }
           ]
         }
@@ -778,7 +788,7 @@
           "id": "5.3",
           "kind": "definition",
           "name": "TauCeti.G2Structure.Homotopic",
-          "statement": "G₂-structures are homotopic if joined by a continuous path of G₂-structures (C^∞ topology), with no torsion condition; homotopic up to diffeomorphism if φ₁ is homotopic to f*φ₀; the spin variant uses spin diffeomorphisms. Homotopic structures induce the same orientation; isotopic diffeomorphisms act trivially. The spinor comparison is cited.",
+          "statement": "G₂-structures φ, φ′ are homotopic if joined by a continuous path of G₂-structures (C^∞ topology), with no torsion condition; homotopic up to diffeomorphism if φ′ is homotopic to f*φ; the spin variant uses spin diffeomorphisms. Homotopic structures induce the same orientation; isotopic diffeomorphisms act trivially. The spinor comparison is cited.",
           "hypotheses": [
             "M 7-manifold"
           ],
@@ -1191,7 +1201,7 @@
           "id": "8.4",
           "kind": "construction",
           "name": "TauCeti.twistedConnectedSum",
-          "statement": "Given ACyl Calabi–Yau threefolds V± and a hyperkähler rotation r, the twisted connected sum glues the truncations of S¹×V± at neck length T along T²×Σ± by (θ,t,u,x) ↦ (u, c − t, θ, r(x)); φ_T is a closed G₂-structure for T large with d∗φ_T = O(e^{−λT}) in every C^k. The ϑ-twisted version divides by cyclic groups and glues by (−Id)×t×r with t(z) = e^{iϑ}z̄; its asymptotic G₂-structures match iff r is a ϑ-hyperkähler rotation; ϑ = π/2 with trivial groups is rectangular. Kovalev's theorem is cited.",
+          "statement": "Given ACyl Calabi–Yau threefolds V± and a hyperkähler rotation r, the twisted connected sum glues the compact truncations S¹×V±,(T+1) of 4.2 along T²×Σ± by (θ,t,u,x) ↦ (u, c − t, θ, r(x)); φ_T is a closed G₂-structure for T large with d∗φ_T = O(e^{−λT}) in every C^k. The ϑ-twisted version divides by cyclic groups and glues by (−Id)×t×r with t(z) = e^{iϑ}z̄; its asymptotic G₂-structures match iff r is a ϑ-hyperkähler rotation; ϑ = π/2 with trivial groups is rectangular. Kovalev's theorem is cited.",
           "hypotheses": [
             "V± ACyl Calabi–Yau threefolds",
             "r a (ϑ-)hyperkähler rotation"
@@ -1336,7 +1346,7 @@
           "id": "9.3",
           "kind": "definition",
           "name": "TauCeti.IsK3nType",
-          "statement": "Compact complex manifolds are deformation equivalent when a finite chain of proper holomorphic submersions over connected bases joins them; an IHS X is of K3^[n]-type when deformation equivalent to (S^[n])^an for a projective K3 surface S. Deformation equivalent manifolds are diffeomorphic; for n = 1 the class is the K3 surfaces.",
+          "statement": "Compact complex manifolds are deformation equivalent when a finite chain of proper holomorphic submersions over connected bases joins them; an IHS X is of K3^[n]-type when deformation equivalent to (S^[n])^an for a projective K3 surface S. Deformation equivalent manifolds are diffeomorphic; a manifold of K3^[1]-type is a K3 surface (h^{0,1} = 0 from b₁ = 0 by the Hodge decomposition) and every projective K3 surface is of K3^[1]-type; that every K3 surface is of K3^[1]-type is cited from Huy99 2.1 and K3Surfaces §6.1.",
           "hypotheses": [
             "n ≥ 1"
           ],
@@ -1350,6 +1360,8 @@
             "roadmap:ComplexComparisonPartII §C-1.1",
             "roadmap:SmoothBundlesConnections §B1.5",
             "roadmap:K3Surfaces §3.1",
+            "roadmap:ComplexKahlerGeometry §6.3",
+            "roadmap:K3Surfaces §1.1",
             "gap:deformation-equivalence"
           ],
           "api": [
@@ -1363,7 +1375,7 @@
             {
               "name": "hilb",
               "kind": "degenerate",
-              "statement": "S^[n] of K3^[n]-type; n = 1 gives K3 surfaces"
+              "statement": "S^[n] of K3^[n]-type for projective S; n = 1: every projective K3 surface, and every K3 surface by the cited fact"
             },
             {
               "name": "dimension",
@@ -1390,8 +1402,7 @@
             "where": "Section 2.1, eqs. (3)–(4); Huy99 1.11"
           },
           "prerequisites": [
-            "target:9.2",
-            "target:9.3"
+            "target:9.2"
           ],
           "api": [
             {
@@ -1481,7 +1492,7 @@
           "id": "9.6",
           "kind": "construction",
           "name": "TauCeti.ellAdicBBFForm",
-          "statement": "For X smooth projective over k, ℓ invertible, a complex lifting datum (R henselian DVR with residue field k and fraction field K, 𝔛 smooth proper over R with special fibre X, a separable closure K̄ of K with k̄ identified with the residue field of the integral closure of R in K̄, ι : K̄ → ℂ with 𝔛_ℂ^an IHS) transports q_X to H²_ét(X_k̄, ℤ_ℓ(1)) through the cospecialisation map (an isomorphism by proper and smooth base change), change of separably closed field and Artin comparison; the data are explicit, no independence is asserted; the transported form satisfies the Fujiki relation. Instance: moduli spaces M_H(v) of sheaves on K3 surfaces (Cha16 Theorem 2.4, cited).",
+          "statement": "For X smooth projective over k, ℓ invertible, a complex lifting datum (R henselian DVR with residue field k and fraction field K, 𝔛 smooth proper over R with special fibre X, a separable closure K̄ of K with k̄ identified with the residue field of the integral closure of R in K̄, ι : K̄ → ℂ with 𝔛_ℂ^an IHS) transports q_X to H²_ét(X_k̄, ℤ_ℓ(1)) through the cospecialisation map (an isomorphism by proper and smooth base change), change of separably closed field and Artin comparison; the data are explicit, no independence is asserted; with ∫ the trace H^{4n}_ét(X_k̄, ℤ_ℓ(2n)) → ℤ_ℓ of smooth purity (EtaleCohomologyFoundations §F.6), compatible with base change and carried by the Artin comparison to the complex degree, the transported form satisfies the Fujiki relation. Instance: moduli spaces M_H(v) of sheaves on K3 surfaces (Cha16 Theorem 2.4, cited).",
           "hypotheses": [
             "ℓ invertible in k",
             "complex lifting datum"
@@ -1497,6 +1508,7 @@
             "roadmap:EtaleCohomologyFoundations §F.2.2",
             "roadmap:EtaleCohomologyFoundations §F.2.3",
             "roadmap:EtaleCohomologyFoundations §F.4.2",
+            "roadmap:EtaleCohomologyFoundations §F.6",
             "roadmap:ComplexComparisonPartII §C6.6",
             "roadmap:ComplexComparisonPartII §C-1.1"
           ],
@@ -1511,7 +1523,7 @@
             {
               "name": "K3",
               "kind": "computation",
-              "statement": "n = 1: ℓ-adic cup product, independent of the datum"
+              "statement": "n = 1: ℓ-adic cup product followed by the trace of §F.6, independent of the datum"
             },
             {
               "name": "abelian",
@@ -1582,10 +1594,11 @@
     {
       "roadmap": "CalibratedGeometry",
       "sections": [
+        "§1.1",
         "§4.3",
         "§5.3"
       ],
-      "what": "Kähler metrics, complex submanifolds calibrated, normalised holomorphic volume forms"
+      "what": "comass (comparison), Kähler metrics, complex submanifolds calibrated, normalised holomorphic volume forms"
     },
     {
       "roadmap": "ComplexKahlerGeometry",
@@ -1595,9 +1608,10 @@
         "§5.3",
         "§5.5",
         "§6.1",
+        "§6.3",
         "Layer 1 (addition)"
       ],
-      "what": "holomorphic forms and bundles, Fréchet topology, de Rham cohomology, Kähler metrics; deformation equivalence (addition)"
+      "what": "holomorphic forms and bundles, Fréchet topology, de Rham cohomology, Kähler metrics, Hodge decomposition; deformation equivalence (addition)"
     },
     {
       "roadmap": "RiemannianGeometry",
@@ -1666,11 +1680,13 @@
     {
       "roadmap": "K3Surfaces",
       "sections": [
+        "§1.1",
         "§2.1",
         "§3.1",
-        "§5.2"
+        "§5.2",
+        "§6.1"
       ],
-      "what": "hyperkähler K3 surfaces, K3 lattice, families, twistor families"
+      "what": "analytic K3 surfaces, hyperkähler K3 surfaces, K3 lattice, families, twistor families; deformations to the quartic (cited fact)"
     },
     {
       "roadmap": "GeometricTopology",
@@ -1727,9 +1743,10 @@
         "§F.2.1",
         "§F.2.2",
         "§F.2.3",
-        "§F.4.2"
+        "§F.4.2",
+        "§F.6"
       ],
-      "what": "base change, cospecialisation, adic realization"
+      "what": "base change, cospecialisation, adic realization, trace of smooth purity"
     },
     {
       "roadmap": "ComplexTori",

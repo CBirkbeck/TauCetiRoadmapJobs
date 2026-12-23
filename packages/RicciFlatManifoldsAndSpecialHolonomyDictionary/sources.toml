@@ -214,7 +214,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4"
-cited_for = ["2.1", "4.1"]
+cited_for = ["2.1", "4.1", "4.2"]
 
 [[source]]
 id = "CH13"
@@ -282,7 +282,7 @@ title = "Compact Hyperkaehler Manifolds: Basic Results"
 year = 1997
 arxiv = "alg-geom/9705025v1"
 locator_scheme = "section"
-locator = "1.1; 1.2–1.3; 1.9; 1.11, eq. (2)"
+locator = "1.1; 1.2–1.3; 1.9; 1.11, eq. (2); 2.1"
 url = "https://arxiv.org/abs/alg-geom/9705025v1"
 fetched_from = "https://arxiv.org/pdf/alg-geom/9705025v1"
 fetched_at = "2026-12-22T09:17:24Z"
@@ -291,7 +291,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["9.1", "9.2", "9.4", "9.5"]
+cited_for = ["9.1", "9.2", "9.3", "9.4", "9.5"]
 
 [[source]]
 id = "Mat99"

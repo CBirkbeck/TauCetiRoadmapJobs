@@ -345,11 +345,11 @@ normalise by `ω₀ⁿ = i^(n²) Ω₀ ∧ Ω̄₀`, the rescaling of the Conven
   Definition 1.3).
 - `(C, c² g₀, J₀, cⁿ Ω₀)` and `(C, g₀, J₀, e^(iθ) Ω₀)` are Calabi–Yau cones.
 
-Cited facts, not targets: the completion `C ∪ {o}` carries a unique structure of normal affine variety
-extending the complex structure of C, so it is smooth away from the apex o, which may be a smooth
-point, as for flat ℂⁿ (CH24, the paragraph before Definition 1.3; compare CH13, Theorem 1.8, which
-states it with one singular point); the links of Calabi–Yau cones are Sasaki–Einstein (CH24, after
-Definition 1.3).
+Cited facts, not targets: there is exactly one way to make the cone with its apex o adjoined,
+`C ∪ {o}`, a normal affine variety in which C is a Zariski-open subset with J₀ as its induced complex
+structure; o is then the only point that can be singular, and for flat ℂⁿ it is smooth (CH24, the
+paragraph before Definition 1.3; compare CH13, Theorem 1.8, which states it with one singular point);
+the links of Calabi–Yau cones are Sasaki–Einstein (CH24, after Definition 1.3).
 
 *Needs:* §§2.1–2.2; CalibratedGeometry §5.3.
 
@@ -572,14 +572,23 @@ and the I-holomorphic functions on Σ are holomorphic (CHNP15, Definition 3.1; C
 
 A complete Calabi–Yau threefold `(V, ω, Ω)` is *asymptotically cylindrical* when there are a compact
 K ⊂ V, a hyperkähler K3 surface Σ and a diffeomorphism `Ψ : ℝ_(>0) × S¹_ζ × Σ → V ∖ K`, part of the
-data, with `Ψ*ω = ω_∞ + dα` and `Ψ*Ω = Ω_∞ + dβ`, where α and β and all their covariant derivatives
-are `O(e^(−λt))` in g_∞ for some λ > 0 (CHNP15, Definition 3.3; CGN25, eq. (7)). Prove:
+data, such that `V ∖ Ψ((1, ∞) × S¹_ζ × Σ)` is compact, with `Ψ*ω = ω_∞ + dα` and
+`Ψ*Ω = Ω_∞ + dβ`, where α and β and all their covariant derivatives are `O(e^(−λt))` in g_∞ as
+t → ∞, for some λ > 0 (CHNP15, Definition 3.3; CGN25, eq. (7); the compactness clause is the bounded
+complement of HHN15, Definition 1.1, the definition of §4.1). Prove:
 
 - The cylinder `(V_∞, g_∞, ω_∞, Ω_∞)` is a Calabi–Yau threefold (§2.1).
 - On an ACyl Calabi–Yau threefold, `Ψ*g − g_∞` and `Ψ*J − J_∞` and all their derivatives are
   `O(e^(−λt))`, since g and J are determined pointwise and smoothly by (ω, Ω) (CHNP15, remark after
-  Definition 3.3); when `V ∖ Ψ([1, ∞) × S¹_ζ × Σ)` is bounded, (V, g) is ACyl in the sense of §4.1
-  with cross-section `S¹_ζ × Σ`.
+  Definition 3.3).
+- **Truncations.** For every T > 0 the truncation `V_T = V ∖ Ψ((T, ∞) × S¹_ζ × Σ)` is a compact
+  manifold with boundary `Ψ({T} × S¹_ζ × Σ)`, and V has exactly one end; so (V, g) is ACyl in the
+  sense of §4.1 with cross-section `S¹_ζ × Σ`, through the interior of V₁ and `Φ(s, y) = Ψ(1 + s, y)`.
+  Route: V_T is a closed subset of the compact V₁ for T ≤ 1, and the union of V₁ with
+  `Ψ([1, T] × S¹_ζ × Σ)` for T ≥ 1; by the previous bullet and compactness of `[1, T₀] × S¹_ζ × Σ`,
+  `Ψ*g ≥ c g_∞` on `[1, ∞) × S¹_ζ × Σ` for some c > 0, so `Ψ(t, y)` lies at distance at least
+  `c^(1/2)(t − 1)` from V₁ and `Ψ([T, ∞) × S¹_ζ × Σ)` is closed in V; every compact subset of V lies in
+  some V_T, whose complement `Ψ((T, ∞) × S¹_ζ × Σ)` is connected.
 - Rotating `ω_J + iω_K` by a constant phase `e^(iθ)` gives again a hyperkähler K3 surface and an ACyl
   structure with the same Ψ, with Ω replaced by `e^(iθ) Ω`.
 
@@ -595,6 +604,13 @@ CalibratedGeometry §5.3.
   α = β = 0 is an ACyl Calabi–Yau end.
 - `du − i dt = −i d(t + iu)` is of type (1, 0), so `dt ∧ du ∧ vol_Σ` is the complex orientation; the
   phase `(dt − i du)` instead would be of type (0, 1) for this complex structure.
+- The compactness clause does not follow from the decay. On the full cylinder `ℝ × S¹_ζ × Σ` with
+  `ω_∞` and `Ω_∞`, a complete Calabi–Yau threefold, take K = ∅ and `Ψ(t, u, x) = (ψ(t), u, x)`, with ψ
+  an increasing diffeomorphism of `(0, ∞)` onto ℝ equal to the identity on `[2, ∞)`. Then
+  `Ψ*ω = ω_∞ + d((ψ(t) − t) du)` and `Ψ*Ω = Ω_∞ + d(−i(ψ(t) − t)(ω_J + iω_K))`, and both primitives
+  vanish for t ≥ 2. But `V ∖ Ψ((1, ∞) × S¹_ζ × Σ) = (−∞, ψ(1)] × S¹_ζ × Σ` is not compact, and
+  neither are the truncations that §8.4 would glue. No other Ψ helps: an ACyl Calabi–Yau threefold
+  has one end (third bullet), and the full cylinder has two.
 
 ### Examples
 
@@ -673,11 +689,11 @@ its holonomy lies in G₂ is §6.1.
 
 ### 5.3 Homotopy of G₂-structures
 
-Two G₂-structures φ₀, φ₁ on a seven-manifold M are *homotopic* when they are joined by a continuous
-path `s ↦ φ_s` of G₂-structures, continuous for the Fréchet topology on smooth 3-forms of
-ComplexKahlerGeometry §5.3, with no torsion condition along the path; they are *homotopic up to
-diffeomorphism* when φ₁ is homotopic to `f*φ₀` for a diffeomorphism f of M (Tau Ceti `TauCeti.Diff`;
-GeometricTopology §3.1) (CGN25, Introduction, the paragraph after questions (i)–(iii)). Replacing
+Two G₂-structures φ, φ′ on a seven-manifold M are *homotopic* when they are joined by a path
+`s ↦ φ_s`, s ∈ [0, 1], of G₂-structures that starts at φ and ends at φ′, continuous for the Fréchet
+topology on smooth 3-forms of ComplexKahlerGeometry §5.3, with no torsion condition along the path;
+they are *homotopic up to diffeomorphism* when φ′ is homotopic to `f*φ` for a diffeomorphism f of M
+(Tau Ceti `TauCeti.Diff`; GeometricTopology §3.1) (CGN25, Introduction, the paragraph after questions (i)–(iii)). Replacing
 diffeomorphisms by spin diffeomorphisms (SpinGeometry Layer 4, Exact supplier
 contracts) gives homotopy up to spin diffeomorphism, the relation of CGN25, Section 1.1. Prove:
 
@@ -976,12 +992,14 @@ cross-sections Σ±, decay primitives α±, β± and rate λ, and `r : Σ₊ →
 ϑ = π/2). On `S¹ × V±`, with external coordinate θ, put
 `ω_(T,±) = ω± − d(ρ(t − T + 1) α±)`, `Ω_(T,±) = Ω± − d(ρ(t − T + 1) β±)` and
 `φ_(T,±) = dθ ∧ ω_(T,±) + Re Ω_(T,±)`, for a cut-off ρ equal to 0 on (−∞, 0] and 1 on [1, ∞) (CHNP15,
-eqs. (3.7a)–(3.7b)). Truncate `S¹ × V±` at neck length T and glue the truncations along their
+eqs. (3.7a)–(3.7b)). Truncate `S¹ × V±` at neck length T, to `S¹ × V±,(T+1)` with `V±,(T+1)` the
+truncation of §4.2 at t = T + 1, a compact manifold with boundary, and glue the truncations along their
 boundaries `T² × Σ±` by the map exchanging the external circle with the circle of the cylindrical end,
 reversing the cylinder coordinate and acting by r on Σ: on the collars,
 `F(θ, t, u, x) = (u, c − t, θ, r(x))` with c constant (CHNP15, eq. (3.10); CGN25, eq. (16)), the gluing
 of GeometricTopology §1.3. The result is the closed seven-manifold `M_T` of the *twisted connected
-sum*, with the 3-form `φ_T` equal to `φ_(T,±)` on the two pieces (Kov03, Section 4; CHNP15, after
+sum*, compact as the union of the two compact pieces and without boundary because their boundaries
+are glued, with the 3-form `φ_T` equal to `φ_(T,±)` on the two pieces (Kov03, Section 4; CHNP15, after
 Definition 3.9). Prove:
 
 - `F*φ_(T,−) = φ_(T,+)` on the collars, so φ_T is a well-defined closed 3-form; for T large it is a
@@ -991,8 +1009,8 @@ Definition 3.9). Prove:
 
 **Extra-twisted connected sums.** In the extra-twisted version, finite cyclic groups `Γ± ≅ ℤ/k±` act on
 V± preserving the Calabi–Yau structure, freely by rotations on the external circle, trivially on Σ±
-and freely on the internal circle, the pieces are `(S¹ × V±)/Γ±` with torus factors
-`T²± = (S¹ × S¹)/Γ±`, and the gluing uses an angle ϑ ∈ (0, π), an orientation-reversing isometry
+and freely on the internal circle, the pieces are `(S¹ × V±)/Γ±`, truncated as above, with torus
+factors `T²± = (S¹ × S¹)/Γ±`, and the gluing uses an angle ϑ ∈ (0, π), an orientation-reversing isometry
 `t : T²₊ → T²₋` with `∂_(v₋) = cos ϑ ∂_(v₊) + sin ϑ ∂_(u₊)` and `∂_(u₋) = sin ϑ ∂_(v₊) − cos ϑ ∂_(u₊)`, and
 a ϑ-hyperkähler rotation r, through `(−Id_ℝ) × t × r` (Nor23, eqs. (1.4)–(1.7) and Construction 1.10;
 CGN25, Section 2.2, eqs. (10)–(15)). The ϑ-twisted connected sum is the resulting closed seven-manifold
@@ -1119,19 +1137,27 @@ X is *of K3^[n]-type* when it is deformation equivalent to the analytification o
 §4.14; ComplexComparisonPartII §C-1.1) (MSYZ25, Section 1 and footnote 1; Cha16, Theorem 2.4 (i)).
 Prove: deformation equivalence is an equivalence relation; deformation equivalent manifolds are
 diffeomorphic, by Ehresmann's theorem along paths in B (SmoothBundlesConnections §B1.5), so their
-dimensions and Betti numbers agree; for n = 1 the class is that of the K3 surfaces.
+dimensions and Betti numbers agree; a manifold of K3^[1]-type is a K3 surface, a compact connected
+complex surface with trivial canonical bundle and `H¹(O) = 0` (K3Surfaces §1.1): σ trivialises the
+canonical bundle, and `h^(0,1) = 0` since `b₁ = 0` and `b₁ = h^(1,0) + h^(0,1)` on a compact Kähler
+manifold (ComplexKahlerGeometry §6.3); and every projective K3 surface S is of K3^[1]-type, since
+`S^[1] = S` and S is IHS (cited below).
 
 Cited facts, not targets: S^[n] is a smooth projective variety of dimension 2n, IHS for S a K3 surface
 (Mat99, Example after Theorem 2; Cha16, Theorem 2.4 (ii)); the lattice `H²(X; ℤ)` of K3^[n]-type with
-n ≥ 2 is `Λ ⊕ ⟨2 − 2n⟩` (MSYZ25, Section 1).
+n ≥ 2 is `Λ ⊕ ⟨2 − 2n⟩` (MSYZ25, Section 1); a complex surface is IHS exactly when it is a K3 surface,
+and every K3 surface, projective or not, is deformation equivalent to a smooth quartic surface in ℙ³,
+so the manifolds of K3^[1]-type are exactly the K3 surfaces (Huy99, 2.1; K3Surfaces §6.1 builds the
+deformations joining every marked K3 surface to the quartic).
 
-*Needs:* §9.1; ComplexKahlerGeometry Layer 1; SchemeAndStackFoundations §4.14; ComplexComparisonPartII
-§C-1.1; SmoothBundlesConnections §B1.5; K3Surfaces §3.1.
+*Needs:* §9.1; ComplexKahlerGeometry Layer 1; ComplexKahlerGeometry §6.3; SchemeAndStackFoundations
+§4.14; ComplexComparisonPartII §C-1.1; SmoothBundlesConnections §B1.5; K3Surfaces §§1.1 and 3.1.
 
 **Checks.**
 
 - S^[n] is of K3^[n]-type for every projective K3 surface S, through the constant family; for n = 1,
-  `S^[1] = S` and the class is the K3 surfaces.
+  `S^[1] = S`, so every projective K3 surface is of K3^[1]-type, and every K3 surface is by the cited
+  fact.
 - A manifold of K3^[n]-type has complex dimension 2n, since dimension is constant in proper submersions
   over connected bases and `dim S^[n] = 2n`; hence no manifold has two of these types, and for n ≥ 2 a
   K3 surface is not of K3^[n]-type.
@@ -1152,7 +1178,10 @@ polarisation `(2n choose n) ∫ αⁿ βⁿ = 2ⁿ c_X q_X(α, β)ⁿ` holds (DH
 coefficients of tⁿ in the Fujiki relation for `tα + β`, whose right side is
 `c_X (2t q_X(α, β) + q_X(β))ⁿ`.
 
-*Needs:* §9.2; §9.3 (for the third Check only).
+The third Check below compares with the K3^[n]-type of §9.3; the statements of this section do not use
+it.
+
+*Needs:* §9.2.
 
 **Checks.**
 
@@ -1209,9 +1238,14 @@ The *transported form* on `H²_ét(X_k̄, ℤ_ℓ(1))` is the composite of the c
 closed fields given by ι (EtaleCohomologyFoundations §F.2.2), the Artin comparison with
 `H²(𝔛_ℂ^an; ℤ) ⊗ ℤ_ℓ` (ComplexComparisonPartII §C6.6) with `ℤ_ℓ(1) ≅ ℤ_ℓ` through `(e^(2πi/ℓᵐ))_m`, and
 the ℤ_ℓ-linear extension of q_X. The lifting and comparison data are part of the definition; no
-independence of the data is asserted here. Prove: the transported form satisfies the Fujiki relation
-`∫ α²ⁿ = c q(α)ⁿ` on `H²_ét(X_k̄, ℤ_ℓ(1))` with the Fujiki constant c of the complex fibre, since the
-comparisons respect cup products and the degree of the top class.
+independence of the data is asserted here. On the étale side ∫ is the trace map
+`H^(4n)_ét(X_k̄, ℤ_ℓ(2n)) → ℤ_ℓ` of the smooth proper `X_k̄` of dimension 2n, adjoint to the
+smooth-purity isomorphism of EtaleCohomologyFoundations §F.6 in its adic realisation; by its
+compatibility with base change it commutes with the cospecialisation map, and ComplexComparisonPartII
+§C6.6 carries it, with cup products, to the trace of the complex fibre, the degree of its top-degree
+classes. Prove: the transported form satisfies the Fujiki relation `∫ α²ⁿ = c q(α)ⁿ` on
+`H²_ét(X_k̄, ℤ_ℓ(1))` with the Fujiki constant c of the complex fibre, since the comparisons respect
+cup products and these traces.
 
 **The instance of sheaf moduli.** For a K3 surface X over k, a polarisation H and a Mukai vector v
 satisfying condition (C) of Cha16, Definition 2.3, the moduli space `M_H(v)` of H-stable sheaves is a
@@ -1222,14 +1256,15 @@ lifting datum of `M_H(v)`, the transported form satisfies the same relation, the
 K3^[n]-type being `(2n)!/(n! 2ⁿ)` (§9.4); whether it equals Charles's canonical form is the independence
 question this section keeps explicit.
 
-*Needs:* §§9.2 and 9.4; EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3 and F.4.2;
+*Needs:* §§9.2 and 9.4; EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3, F.4.2 and F.6;
 ComplexComparisonPartII §C6.6; ComplexComparisonPartII §C-1.1.
 
 **Checks.**
 
 - For a K3 surface (n = 1), every complex lifting datum gives the ℓ-adic cup product pairing
-  `H²_ét(X_k̄, ℤ_ℓ(1)) × H²_ét(X_k̄, ℤ_ℓ(1)) → H⁴_ét(X_k̄, ℤ_ℓ(2)) ≅ ℤ_ℓ`, because q_X is the cup product
-  (§9.2) and the comparisons respect cup products: for n = 1 the form does not depend on the datum.
+  `H²_ét(X_k̄, ℤ_ℓ(1)) × H²_ét(X_k̄, ℤ_ℓ(1)) → H⁴_ét(X_k̄, ℤ_ℓ(2)) → ℤ_ℓ`, the last map the trace of
+  EtaleCohomologyFoundations §F.6, because q_X is the cup product (§9.2) and the comparisons respect
+  cup products and traces: for n = 1 the form does not depend on the datum.
 - A lifting of an abelian surface whose complex fibre is a two-dimensional complex torus is not a
   complex lifting datum, the torus not being IHS (§9.1, second Check): the transport is defined only
   through IHS fibres.
@@ -1272,10 +1307,11 @@ surfaces (cited); elliptic K3 surfaces and their Hilbert schemes as Lagrangian f
 ### Dependencies
 
 §9.1 uses ComplexKahlerGeometry §§2.5 and 6.1; §9.2 uses §9.1 and ComplexKahlerGeometry §5.5; §9.3
-uses §9.1, the deformation equivalence of ComplexKahlerGeometry Layer 1, SchemeAndStackFoundations §4.14 and
-SmoothBundlesConnections §B1.5; §9.4 uses §9.2, and §9.3 for its third Check; §9.5 uses §§9.2 and 9.4
-and IndexTheory §7.3; §9.6 uses §§9.2 and 9.4, EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3 and
-F.4.2 and ComplexComparisonPartII §§C-1.1 and C6.6; §9.7 uses §9.1 and the normal complex spaces of
+uses §9.1, the deformation equivalence of ComplexKahlerGeometry Layer 1, ComplexKahlerGeometry §6.3,
+SchemeAndStackFoundations §4.14, SmoothBundlesConnections §B1.5 and K3Surfaces §1.1; §9.4 uses §9.2
+(its third Check refers to the K3^[n]-type of §9.3); §9.5 uses §§9.2 and 9.4 and IndexTheory §7.3;
+§9.6 uses §§9.2 and 9.4, EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3, F.4.2 and F.6 and
+ComplexComparisonPartII §§C-1.1 and C6.6; §9.7 uses §9.1 and the normal complex spaces of
 ComplexComparisonPartII Layer C-1.
 
 ## Downstream consumers
@@ -1328,21 +1364,24 @@ HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1, which they consume direc
   1.1, 1.2 and 1.3; the Eguchi–Hanson space as a hyperkähler quotient: its §2.2.
 - Kähler metrics, normalised holomorphic volume forms, calibrations by powers of the Kähler form:
   CalibratedGeometry §§4.3 and 5.3; Kähler metrics and ∇J = 0, Dolbeault and de Rham cohomology,
-  the Fréchet topology on sections: ComplexKahlerGeometry §§2.5, 5.3, 5.5 and 6.1.
+  the Fréchet topology on sections, the Hodge decomposition: ComplexKahlerGeometry §§2.5, 5.3, 5.5,
+  6.1 and 6.3.
 - Warped products and their curvature: RiemannianGeometry §1.3; Euclidean cones over metric spaces:
   LengthSpacesAndPointedLimitsDictionary §3.1; asymptotically Euclidean ends: PositiveMass §0.1.
 - Frame bundles and reductions, induced connections, holonomy of principal connections, Ehresmann's
   theorem: SmoothBundlesConnections §§B1.5, B2.5, B3.3 and B5.2.
 - Spin structures and spinor bundles: SpinGeometry §§4.2 and 5.0; diffeomorphism groups and gluing
   along boundaries: GeometricTopology §§1.3 and 3.1.
-- Hyperkähler K3 surfaces, the K3 lattice, families and twistor families: K3Surfaces §§2.1, 3.1 and
-  5.2; lattices and primitive embeddings: IntegralLattices Layers 0 and 5 with Tau Ceti.
+- Analytic K3 surfaces, hyperkähler K3 surfaces, the K3 lattice, families and twistor families:
+  K3Surfaces §§1.1, 2.1, 3.1 and 5.2, and the deformations joining every K3 surface to the quartic
+  behind a cited fact of §9.3: its §6.1; lattices and primitive embeddings: IntegralLattices Layers 0 and 5 with Tau Ceti.
 - The resolved conifold: MinimalModelProgramDictionary §6.2.
 - Hilbert schemes and the algebraic Riemann–Roch theorem: SchemeAndStackFoundations §§4.14 and 5.8;
   analytification, Chern classes of line bundles and the Artin comparison: ComplexComparisonPartII
   §§C-1.1, C5.4 and C6.6; Hirzebruch–Riemann–Roch on compact complex manifolds: IndexTheory §7.3;
-  Chern and Todd classes: CharacteristicClasses §§3.2 and 6.1; base change, cospecialisation and adic
-  coefficients: EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3 and F.4.2.
+  Chern and Todd classes: CharacteristicClasses §§3.2 and 6.1; base change, cospecialisation, adic
+  coefficients and the trace of smooth purity: EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3, F.4.2
+  and F.6.
 
 **Comparison only.** ExceptionalThetaCorrespondencesForG2 §0.1 (the split group G₂); Tau Ceti's
 `TauCeti.DivisionOctonionReal` (the compact form, through the octonions).
@@ -1402,7 +1441,8 @@ variety in MinimalModelProgramDictionary.
 
 - §2.5 (holomorphic-form sheaves): 9.1. §4.1 (holomorphic bundles): 8.1. §5.3 (the Fréchet topology on
   smooth sections): 5.3, 6.2. §5.5 (de Rham cohomology and integration with complex coefficients): 9.2.
-  §6.1 (Kähler metrics and ∇J = 0): 2.1, 2.2, 3.2, 9.1.
+  §6.1 (Kähler metrics and ∇J = 0): 2.1, 2.2, 3.2, 9.1. §6.3 (compact Kähler Hodge decomposition,
+  `b_k = Σ h^(p,k−p)`): 9.3.
 - A section the package adds at the end of Layer 1: *deformation equivalence of compact complex
   manifolds* — compact complex manifolds are deformation equivalent when a finite chain of proper
   holomorphic submersions onto connected complex manifolds joins them through isomorphic fibres; it is
@@ -1463,7 +1503,8 @@ variety in MinimalModelProgramDictionary.
 - PositiveMass §0.1 (asymptotically Euclidean ends): 3.1, 3.2.
 - MinimalModelProgramDictionary §6.2 (the resolved conifold): 3.4.
 - K3Surfaces §2.1 (hyperkähler K3 surfaces and the K3 lattice), §3.1 (families), §5.2 (twistor
-  families): 4.2, 7.1, 8.1, 8.2, 8.4, 9.2, 9.3.
+  families): 4.2, 7.1, 8.1, 8.2, 8.4, 9.2, 9.3. K3Surfaces §1.1 (analytic K3 surfaces): 9.3; §6.1 (the
+  deformations joining every marked K3 surface to the quartic): the cited fact of 9.3.
 - GeometricTopology §1.3 (gluing along the boundary), §3.1 (Diff(M)): 5.3, 6.2, 8.4.
 - IntegralLattices Layers 0 and 5 (lattices, primitive embeddings): 8.2.
 - SchemeAndStackFoundations §4.14 (Hilbert schemes): 9.3; §5.8 (Riemann–Roch, algebraic case): the
@@ -1472,7 +1513,8 @@ variety in MinimalModelProgramDictionary.
 - CharacteristicClasses §3.2 (Chern classes), §6.1 (Todd classes): 9.5.
 - EtaleCohomologyFoundations §F.2.3 (the cospecialisation map), §§F.2.1, F.2.2 (proper and smooth
   base change, which make it an isomorphism for a smooth proper family, and invariance under extension
-  of separably closed fields), §F.4.2 (adic realization): 9.6.
+  of separably closed fields), §F.4.2 (adic realization), §F.6 (smooth purity and its trace map,
+  compatible with base change, with its adic realizations): 9.6.
 - ComplexTori §1.1 (complex tori as translation quotients): cited facts of 9.7.
 - AlgebraicTopology Layer 6 (singular cohomology and cup products): 9.1, 9.2.
 - ExceptionalThetaCorrespondencesForG2 §0.1: comparison in 1.2.
