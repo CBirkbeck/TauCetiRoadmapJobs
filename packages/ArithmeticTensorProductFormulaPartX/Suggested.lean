@@ -16,9 +16,12 @@ a family `ι → Setoid X`: what each site sees. Layouts, their products, transp
 kernels, block families, candidate prices and prices at a width function restate
 ArithmeticTensorProductFormulaPartII §§3.1 and 3.2 (`IsLayout`, `prodData`, `IsSupportedIn`,
 `IsPureKernel`, `IsBlockFamily`, `mapData`, `powData`, `PriceFn`, `softMax`, `logCharge`,
-`IsPrice`); a roadmap file cannot import another roadmap's. Every price here is a price over `ℚ`
-for the trivial absolute value `AbsoluteValue.trivial`. Metric products are Mathlib's `ℓ²`
-products `WithLp 2`.
+`IsPrice`); heights, pure kernels of height `k`, mixtures, closeness, approximation, modular
+comparison and respecting prices restate PressureLawsAndTaggedPacketsPartII §1.13 (`HasHeight`,
+`IsPureOfHeight`, `IsMixture`, `IsCloseToMultiple`, `IsApproximatedBy`, `ModularLE`,
+`RespectsComparison`); a roadmap file cannot import another roadmap's. Every price here is a
+price over `ℚ` for the trivial absolute value `AbsoluteValue.trivial`. Metric products are
+Mathlib's `ℓ²` products `WithLp 2`.
 
 The tripod (README 3.1) is realised as the union of the three coordinate half-axes of `ℓ¹` on
 `Fin 3` (`TripodSpace`): the point at radius `r` on ray `δ` is `r · e_δ`, and the `ℓ¹` distance of
@@ -168,34 +171,36 @@ end Conventions
 
 section Comparison
 
-/-- README 1.1: a rational `x` has height at most `k` when `|x| ≤ 2^k` and `2^k · x` is an
-integer. -/
+/-- README 1.1, recalling PressureLawsAndTaggedPacketsPartII §1.13(a): a rational `x` has height
+at most `k` when `|x| ≤ 2^k` and `2^k · x` is an integer. -/
 def HasHeight (k : ℕ) (x : ℚ) : Prop :=
   |x| ≤ 2 ^ k ∧ ∃ z : ℤ, (2 : ℚ) ^ k * x = z
 
-/-- README 1.1: a kernel `f` from the data `L` on `X` to the data `M` on `Y` is pure of height
-`k` when it is a finite product, over sites, of factors seen at their sites by `L × M`, every
-value of every factor having height at most `k`. There is no scalar. -/
+/-- README 1.1, recalling PressureLawsAndTaggedPacketsPartII §1.13(a): a kernel `f` from the data
+`L` on `X` to the data `M` on `Y` is pure of height `k` when it is a finite product, over sites, of
+factors seen at their sites by `L × M`, every value of every factor having height at most `k`.
+There is no scalar. The `finprod` over all sites written there gives the same class of kernels. -/
 def IsPureOfHeight {ι X Y : Type} (L : ι → Setoid X) (M : ι → Setoid Y) (k : ℕ)
     (f : X × Y → ℚ) : Prop :=
   ∃ (s₀ : Finset ι) (g : ι → X × Y → ℚ),
     (∀ a p q, prodData L M a p q → g a p = g a q) ∧ (∀ a p, HasHeight k (g a p)) ∧
       ∀ p, f p = ∏ a ∈ s₀, g a p
 
-/-- README 1.1: a mixture of height `k` and rank `r` is a sum of at most `2^r` pure kernels of
-height `k`. -/
+/-- README 1.1, recalling PressureLawsAndTaggedPacketsPartII §1.13(a): a mixture of height `k`
+and rank `r` is a sum of at most `2^r` pure kernels of height `k`. -/
 def IsMixture {ι X Y : Type} (L : ι → Setoid X) (M : ι → Setoid Y) (k r : ℕ)
     (f : X × Y → ℚ) : Prop :=
   ∃ (m : ℕ) (g : Fin m → X × Y → ℚ), m ≤ 2 ^ r ∧ (∀ i, IsPureOfHeight L M k (g i)) ∧
     f = ∑ i, g i
 
-/-- README 1.1: a rational `e` is `b`-close to `2^b · ℤ` when `|e − 2^b · z| ≤ 2^(−b)` for some
-integer `z`. -/
+/-- README 1.1, recalling PressureLawsAndTaggedPacketsPartII §1.13(a): a rational `e` is
+`b`-close to `2^b · ℤ` when `|e − 2^b · z| ≤ 2^(−b)` for some integer `z`. -/
 def IsCloseToMultiple (b : ℕ) (e : ℚ) : Prop :=
   ∃ z : ℤ, |e - 2 ^ b * z| ≤ ((2 : ℚ) ^ b)⁻¹
 
-/-- README 1.1: `(L, t)` is `(b, k, r)`-approximated by `(M, u)` when some mixture `f` of height
-`k` and rank `r` makes `t(x) − Σ_y f(x, y) · u(y)` `b`-close to `2^b · ℤ` for every `x`. -/
+/-- README 1.1, recalling PressureLawsAndTaggedPacketsPartII §1.13(a): `(L, t)` is
+`(b, k, r)`-approximated by `(M, u)` when some mixture `f` of height `k` and rank `r` makes
+`t(x) − Σ_y f(x, y) · u(y)` `b`-close to `2^b · ℤ` for every `x`. -/
 def IsApproximatedBy {ι X Y : Type} [Fintype Y] (L : ι → Setoid X) (M : ι → Setoid Y)
     (b k r : ℕ) (t : X → ℚ) (u : Y → ℚ) : Prop :=
   ∃ f : X × Y → ℚ, IsMixture L M k r f ∧ ∀ x, IsCloseToMultiple b (t x - ∑ y, f (x, y) * u y)
@@ -204,9 +209,9 @@ def IsApproximatedBy {ι X Y : Type} [Fintype Y] (L : ι → Setoid X) (M : ι �
 def tensorPow {X : Type} (t : X → ℚ) (n : ℕ) : (Fin n → X) → ℚ :=
   fun x => ∏ i, t (x i)
 
-/-- README 1.2, modular comparison: `(L, t) ⪯ (M, u)` when for every integer `c ≥ 1` there is
-`k` such that, for all large `n`, `(L^n, t^⊗n)` is `(cn, kn, ⌊n/c⌋)`-approximated by
-`(M^n, u^⊗n)`. -/
+/-- README 1.2, recalling PressureLawsAndTaggedPacketsPartII §1.13(b), modular comparison:
+`(L, t) ⪯ (M, u)` when for every integer `c ≥ 1` there is `k` such that, for all large `n`,
+`(L^n, t^⊗n)` is `(cn, kn, ⌊n/c⌋)`-approximated by `(M^n, u^⊗n)`. -/
 def ModularLE {ι X Y : Type} [Fintype Y] (L : ι → Setoid X) (t : X → ℚ) (M : ι → Setoid Y)
     (u : Y → ℚ) : Prop :=
   ∀ c : ℕ, 1 ≤ c → ∃ k : ℕ, ∀ᶠ n in atTop,
@@ -220,8 +225,9 @@ theorem ModularLE.trans {ι : Type} [Fintype ι] [Nonempty ι] {X Y Z : Type} [F
     (h₁ : ModularLE L t M u) (h₂ : ModularLE M u N v) : ModularLE L t N v := by
   sorry
 
-/-- README 1.5(a): a candidate price over `ℚ` on a finite set of sites respects modular comparison
-when `P(L, t) ≤ P(M, u)` whenever `(L, t) ⪯ (M, u)`, for all layouts of finite types. -/
+/-- README 1.5(a), recalling PressureLawsAndTaggedPacketsPartII §1.13(c): a candidate price over
+`ℚ` on a finite set of sites respects modular comparison when `P(L, t) ≤ P(M, u)` whenever
+`(L, t) ⪯ (M, u)`, for all layouts of finite types. -/
 def RespectsComparison {ι : Type} [Finite ι] (P : PriceFn ℚ ι) : Prop :=
   ∀ (X Y : Type) [Fintype X] [Fintype Y] (L : ι → Setoid X) (M : ι → Setoid Y),
     IsLayout L → IsLayout M → ∀ (t : X → ℚ) (u : Y → ℚ), ModularLE L t M u → P X L t ≤ P Y M u
@@ -282,6 +288,17 @@ abbrev TripodSpace : Type := tripodSet
 /-- README 3.1: the origin of the tripod, its base point. -/
 instance : Zero TripodSpace := ⟨⟨0, 0, 0, le_rfl, by simp⟩⟩
 
+/-- The exponent `2` of Mathlib's `ℓ²` metric on finitely supported families is at least `1`. -/
+instance : Fact (1 ≤ (2 : ℝ≥0)) := ⟨one_le_two⟩
+
+/-- README 3.2: the groves on a set `I` of axes, finitely supported families of points of the
+tripod, with Mathlib's `ℓ²` metric: `gap(x, y)` is the square of the distance. -/
+abbrev GroveSpace (I : Type) : Type := WithLp ((2 : ℝ≥0) : ℝ≥0∞) (I →₀ TripodSpace)
+
+/-- README 3.2: the sites `ℝ × (groves on I)` of the star scene, with the `ℓ²` product distance
+`D(x, y) = (|x₁ − y₁|² + gap(x₂, y₂))^(1/2)`. -/
+abbrev StarSceneSite (I : Type) : Type := WithLp 2 (ℝ × GroveSpace I)
+
 /-- README 3.4: a metric space `P` is rich when for every finite-dimensional real inner product
 space `E` the `ℓ²` product `P × E` carries a modular price whose pair distance is its metric. -/
 def IsRichSpace (P : Type) [MetricSpace P] : Prop :=
@@ -315,7 +332,8 @@ def apexGain (ι : Type) [Fintype ι] (c a : ℝ) : ℝ :=
 
 /-- README 3.6, the Gaussian inequality for cubes with an apex: let `n = |ι|`, `D > 0` and
 `a_i > 0` for `i` in a finite type `I`. If `gain(c, D) ≤ Σ_i gain(c, a_i)` for every `c > 0`, then
-`D^(n+1) ≤ Σ_i a_i^(n+1)`. -/
+`D^(n+1) ≤ Σ_i a_i^(n+1)`. The library's form (OAI26lib St/Screen/Cube.lean, `amplification`) asks
+the hypothesis for every real `c`; asking it only for `c > 0` makes this the stronger statement. -/
 theorem pow_card_add_one_le_sum_of_apexGain_le (ι : Type) [Fintype ι] {I : Type} [Fintype I]
     {D : ℝ} (hD : 0 < D) {a : I → ℝ} (ha : ∀ i, 0 < a i)
     (h : ∀ c : ℝ, 0 < c → apexGain ι c D ≤ ∑ i, apexGain ι c (a i)) :
@@ -352,17 +370,6 @@ theorem exists_isPrice_respectsComparison_of_isometry (m : ℕ) (A : Type) [Fint
       IsPrice (AbsoluteValue.trivial : AbsoluteValue ℚ ℝ) W P ∧ RespectsComparison P ∧
         ∀ x y : s, W {x, y} = dist x y := by
   sorry
-
-/-- The exponent `2` of Mathlib's `ℓ²` metric on finitely supported families is at least `1`. -/
-instance : Fact (1 ≤ (2 : ℝ≥0)) := ⟨one_le_two⟩
-
-/-- README 3.2: the groves on a set `I` of axes, finitely supported families of points of the
-tripod, with Mathlib's `ℓ²` metric: `gap(x, y)` is the square of the distance. -/
-abbrev GroveSpace (I : Type) : Type := WithLp ((2 : ℝ≥0) : ℝ≥0∞) (I →₀ TripodSpace)
-
-/-- README 3.2: the sites `ℝ × (groves on I)` of the star scene, with the `ℓ²` product distance
-`D(x, y) = (|x₁ − y₁|² + gap(x₂, y₂))^(1/2)`. -/
-abbrev StarSceneSite (I : Type) : Type := WithLp 2 (ℝ × GroveSpace I)
 
 /-- README 4.2(a′): for every set `I` of axes, every finite set `s` of sites of `ℝ × (groves on I)`
 carries a width function `W` and a price at `W` for the trivial absolute value of `ℚ` that

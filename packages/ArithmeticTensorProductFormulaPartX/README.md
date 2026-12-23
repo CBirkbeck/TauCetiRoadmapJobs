@@ -9,9 +9,9 @@ Headline theorems:
 - *Products of lines and tripods.* For every finite set A and integer m ≥ 0, every metric space with a distance-preserving map into the ℓ² product ℝ^m × T^A carries, on each finite subset, a price for the trivial absolute value of ℚ that respects ⪯ and whose pair distance W({x, y}) is the distance.
 - *The star scene has modular prices.* For every set I of axes and every finite set s of points of ℝ × (groves on I), some width W on the subsets of s and some price on s at W that respects ⪯ have W({x, y}) = (|x₁ − y₁|² + Σ_i d_T(x₂,ᵢ, y₂,ᵢ)²)^(1/2) for all x, y ∈ s.
 
-ArithmeticTensorProductFormulaPartII supplies prices at a width, their pair distances and the CN inequality for them; ArithmeticTensorPricesPartII dual-test prices and ArithmeticTensorProductFormulaPartIII flats over ℚ, which give the Euclidean base, with flats in every dimension from ArithmeticTensorProductFormulaPartIX; ArithmeticTensorPrices the comparison ⪯₂ of dyadic tensors on parties, of which ⪯ is the placed form; CATZeroSpaces the CN inequality, wedges of rays, finite-support ℓ² products and rigidity across two half-spaces.
+ArithmeticTensorProductFormulaPartII supplies prices at a width, their pair distances and the CN inequality for them; ArithmeticTensorPricesPartII dual-test prices and ArithmeticTensorProductFormulaPartIII flats over ℚ, which give the Euclidean base, with flats in every dimension from ArithmeticTensorProductFormulaPartIX; ArithmeticTensorPrices the comparison ⪯₂ of dyadic tensors on parties, of which ⪯ is the placed form; PressureLawsAndTaggedPacketsPartII the definitions of ⪯, of the prices that respect it, of modular tables and of the sites, steps and modular prices of a scene, whose calculus and theorems are proved here; CATZeroSpaces the CN inequality, wedges of rays, finite-support ℓ² products and rigidity across two half-spaces.
 
-Below, Layer 1 defines ⪯, proves its calculus and its duality against prices, Layer 2 defines modular prices of site sets and of scenes and builds them from dual-test prices, Layer 3 introduces stars and groves, richness and capacity, and proves that a rich space with Euclidean charts stays rich after a product with the tripod, and Layer 4 proves the theorems on products of lines and tripods and compares them with the manuscript.
+Below, Layer 1 recalls ⪯, proves its calculus and its duality against prices, Layer 2 defines modular prices of site sets, recalls scenes with modular prices, and builds modular prices from dual-test prices, Layer 3 introduces stars and groves, richness and capacity, and proves that a rich space with Euclidean charts stays rich after a product with the tripod, and Layer 4 proves the theorems on products of lines and tripods and compares them with the manuscript.
 
 ## Conventions
 
@@ -34,23 +34,23 @@ Below, Layer 1 defines ⪯, proves its calculus and its duality against prices, 
   - the Gaussian inequality 3.6, `pow_card_add_one_le_sum_of_apexGain_le`, and the step 3.11, `IsRichSpace.withLp_prod_tripod`;
   - the richness of products of lines and tripods 4.1, `isRichSpace_of_isometry` and `exists_isPrice_respectsComparison_of_isometry`, and the theorem on the star scene 4.2(a′), `exists_isPrice_respectsComparison_starSceneSite`.
 
-  It restates under this roadmap's name the definitions of ArithmeticTensorProductFormulaPartII they need, as the earlier parts restate those of ArithmeticTensorProductFormula: layouts `IsLayout`, products `prodData`, support `IsSupportedIn`, pure kernels `IsPureKernel`, block families `IsBlockFamily`, transport `mapData`, powers `powData`, candidate prices `PriceFn`, the soft maximum `softMax`, the charge `logCharge` and prices at a width function `IsPrice`, with the Gaussian width `gaussianWidth` of ArithmeticTensorProductFormula §1.1. The definitions of its own that the statements need are named in their sections. 2.6 is not stated there: dual-test prices (ArithmeticTensorPricesPartII §8.4) are not defined in the pinned libraries.
+  It restates under this roadmap's name the definitions of ArithmeticTensorProductFormulaPartII they need, as the earlier parts restate those of ArithmeticTensorProductFormula: layouts `IsLayout`, products `prodData`, support `IsSupportedIn`, pure kernels `IsPureKernel`, block families `IsBlockFamily`, transport `mapData`, powers `powData`, candidate prices `PriceFn`, the soft maximum `softMax`, the charge `logCharge` and prices at a width function `IsPrice`, with the Gaussian width `gaussianWidth` of ArithmeticTensorProductFormula §1.1. The other definitions that the statements need, among them those of PressureLawsAndTaggedPacketsPartII §1.13 recalled in 1.1, 1.2 and 1.5(a), are named in their sections. 2.6 is not stated there: dual-test prices (ArithmeticTensorPricesPartII §8.4) are not defined in the pinned libraries.
 - **Types** live in the lowest universe, as in the library.
 
 ## Layer 1: modular comparison of placed rational tensors
 
-The comparison ⪯ is the two-error comparison of ArithmeticTensorPrices §4.1, extended from dyadic tensors with one leg per party to rational tensors on layouts, with one parameter for precision and rate. This layer proves that it is a preorder compatible with products, transport, sums into a label and roots, and that the prices respecting it determine it.
+The comparison ⪯ is the two-error comparison of ArithmeticTensorPrices §4.1, extended from dyadic tensors with one leg per party to rational tensors on layouts, with one parameter for precision and rate. It and the approximation it rests on are defined in PressureLawsAndTaggedPacketsPartII §1.13 and recalled in 1.1–1.2. This layer proves that it is a preorder compatible with products, transport, sums into a label and roots, and that the prices respecting it determine it.
 
 ### 1.1 Heights, pure kernels of bounded height, mixtures and approximation
 
-(a) Let (L, t) and (M, u) be tensors on S with index sets X and Y.
+(a) These definitions are those of PressureLawsAndTaggedPacketsPartII §1.13(a), recalled here. Let (L, t) and (M, u) be tensors on S with index sets X and Y.
 - A rational x has *height* at most k, for an integer k ≥ 0, if |x| ≤ 2^k and 2^k·x is an integer.
 - A kernel f : X × Y → ℚ is *pure of height k* if f(x, y) = Π_(s∈s₀) f_s(x, y) for a finite set s₀ of sites, where each f_s is seen at s by L × M (it depends only on the class of its argument for the relation of L × M at s) and every value of every f_s has height at most k. The empty product, the kernel 1, is pure of height 0.
 - A *mixture of height k and rank r* is a sum of at most 2^r pure kernels of height k.
 - A rational e is *b-close to 2^b·ℤ* if |e − 2^b·z| ≤ 2^(−b) for some integer z.
 - (L, t) is *(b, k, r)-approximated* by (M, u) if some mixture f of height k and rank r makes t(x) − Σ_y f(x, y)·u(y) b-close to 2^b·ℤ for every x ∈ X.
 
-The library writes the product over all sites with Mathlib `finprod`, whose value on a family with infinitely many factors different from 1 is 1. On a tensor of finite index set the factors are constant off the finite support of L × M, and the class of pure kernels is the same in both forms: a finite product extends by factors 1, and a `finprod` either is a finite product or is the kernel 1.
+PressureLawsAndTaggedPacketsPartII §1.13(a) and the library write the product over all sites with Mathlib `finprod`, whose value on a family with infinitely many factors different from 1 is 1. On a tensor of finite index set the factors are constant off the finite support of L × M, and the class of pure kernels is the same in both forms: a finite product extends by factors 1, and a `finprod` either is a finite product or is the kernel 1.
 
 API:
 - Heights: height k implies height k′ for k′ ≥ k; a product of rationals of heights k and k′ has height k + k′; a sum has height at most the larger plus 1. These are the dyadic heights of ArithmeticTensorPrices §3.1 restricted to ℚ, whose dyadic numbers have power-of-two denominators.
@@ -64,7 +64,7 @@ In Suggested.lean heights are `HasHeight`, pure kernels of height k `IsPureOfHei
 
 Locators: OAI26lib RC/Modular/Comparison.lean (Small, Pure, Mixture, Error, applyK, Approx).
 
-*Status:* definitions; the API T1.
+*Status:* definitions, recalled from PressureLawsAndTaggedPacketsPartII §1.13(a); the API T1.
 
 **Checks.**
 
@@ -73,7 +73,7 @@ Locators: OAI26lib RC/Modular/Comparison.lean (Small, Pure, Mixture, Error, appl
 
 ### 1.2 Modular comparison
 
-(b) *Modular comparison.* (L, t) ⪯ (M, u) if for every integer c ≥ 1 there is an integer k ≥ 0 such that, for all large n, (L^n, t^⊗n) is (cn, kn, ⌊n/c⌋)-approximated by (M^n, u^⊗n). One parameter c raises the precision and lowers the rate of the mixture together. In Suggested.lean, ⪯ is `ModularLE`.
+(b) *Modular comparison.* (L, t) ⪯ (M, u) if for every integer c ≥ 1 there is an integer k ≥ 0 such that, for all large n, (L^n, t^⊗n) is (cn, kn, ⌊n/c⌋)-approximated by (M^n, u^⊗n). One parameter c raises the precision and lowers the rate of the mixture together. This is the modular comparison of PressureLawsAndTaggedPacketsPartII §1.13(b), recalled here. In Suggested.lean, ⪯ is `ModularLE`.
 
 Remark (T1). Let S be finite with at least two points, L and M layouts with one leg at each site, and t, u with dyadic entries. Then (L, t) ⪯ (M, u) if and only if t ⪯₂ u in the sense of ArithmeticTensorPrices §4.1 with J = S. For real numbers the closeness of ArithmeticTensorPrices §3.1 may be taken with an integer multiple and a real error, which is the closeness of 1.1. A pure kernel of height kn on these layouts is one dyadic matrix of height kn at each site, and one such matrix per party is a pure kernel. Given c, take ε < 1/c, so that 2^(εn) ≤ 2^⌊n/c⌋ for large n, and k the C of ⪯₂ at (ε, c). Given ε and c, take c′ = max(c, ⌈1/ε⌉) and C the k of ⪯ at c′: then 2^⌊n/c′⌋ ≤ 2^(εn), and c′n-closeness implies cn-closeness.
 
@@ -83,7 +83,7 @@ ATG Definition 5.1 (p. 12) states the manuscript's comparison of dyadic tensors,
 
 Locators: OAI26lib RC/Modular/Comparison.lean (Comparison); ATG Definition 5.1 and Lemma 5.2 (p. 12), compared.
 
-*Status:* definition; the Remark T1.
+*Status:* definition, recalled from PressureLawsAndTaggedPacketsPartII §1.13(b); the Remark T1.
 
 **Checks.**
 
@@ -154,7 +154,7 @@ Locators: OAI26lib RC/Modular/Additivity.lean (Mixture.pack, Approx.pack, Compar
 
 ### 1.5 Prices that respect modular comparison
 
-(a) For finite S, a price P on S *respects modular comparison* if P(L, t) ≤ P(M, u) whenever (L, t) ⪯ (M, u). In Suggested.lean this is `RespectsComparison`.
+(a) For finite S, a price P on S *respects modular comparison* if P(L, t) ≤ P(M, u) whenever (L, t) ⪯ (M, u). This is the definition of PressureLawsAndTaggedPacketsPartII §1.13(c), recalled here. In Suggested.lean this is `RespectsComparison`.
 
 Prove: (i) for finite nonempty S, the function equal to 0 at every nonzero tensor and to −∞ at zero tensors is a price on S at the width function 0, and it respects modular comparison.
 
@@ -166,7 +166,7 @@ Route (T1). Laws (1)–(3) of ArithmeticTensorProductFormulaPartII §3.2(b) hold
 
 Locators: OAI26lib RC/MNP.lean (Respects), RC/Modular/Normalization.lean (exists_price), proved in the collection's Lean development.
 
-*Status:* definition; (i), (i′) T1.
+*Status:* definition, recalled from PressureLawsAndTaggedPacketsPartII §1.13(c); (i), (i′) T1.
 
 **Checks.**
 
@@ -185,7 +185,7 @@ Route (outline, the library's steps). "Only if" is the definition. Let t ≠ 0. 
 - ArithmeticTensorPricesPartII §5.2 proves the same shape of duality for nonzero tensors with entries 0 and 1 on a finite party set, against modular functionals defined on those tensors; 1.7 derives from (ii) the form it lists as not claimed.
 - AsymptoticSpectra §1.2 (Strassen's duality) tests a Strassen preorder against monotone semiring homomorphisms, which are additive. The dual objects here are prices, which obey the soft-maximum law rather than additivity, so that duality does not apply; the route goes through the common eigenvector lemma ArithmeticTensorProductFormulaPartIII §8.1 instead.
 
-*Needs:* §§1.3, 1.4 and 1.5; ArithmeticTensorProductFormulaPartII §§3.2, 3.3 and 3.5; ArithmeticTensorProductFormulaPartIII §8.1; ArithmeticTensorPricesPartII §8.4; ArithmeticTensorPrices §9.3.
+*Needs:* §§1.3, 1.4 and 1.5; ArithmeticTensorProductFormulaPartII §§3.2, 3.3 and 3.5; ArithmeticTensorProductFormulaPartIII §§8.1 and 10.1; ArithmeticTensorPricesPartII §8.4; ArithmeticTensorPrices §9.3.
 
 Locators: OAI26lib RC/Modular/Cost.lean (UnitData, cost, Point, separate), RC/Modular/Separate.lean (comparison_of_prices), RC/Modular/Criterion.lean (comparison_iff), RC/Modular/Padding.lean, proved in the collection's Lean development.
 
@@ -224,17 +224,17 @@ The identity kernel; the entry 1 against the zero tensor; I₂ on two sites as a
 
 ### Dependencies
 
-1.1 needs ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.2 needs 1.1 and ArithmeticTensorPrices §§3.1, 4.1 and 4.2. 1.3 needs 1.2, ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.4 needs 1.3 and ArithmeticTensorProductFormulaPartII §3.1. 1.5 needs 1.4 and ArithmeticTensorProductFormulaPartII §3.2. 1.6 needs 1.3–1.5, ArithmeticTensorProductFormulaPartII §§3.2, 3.3 and 3.5, ArithmeticTensorProductFormulaPartIII §8.1, ArithmeticTensorPricesPartII §8.4 and ArithmeticTensorPrices §9.3. 1.7 needs 1.2, 1.6, ArithmeticTensorPrices §§4.1, 4.2 and 9.3 and ArithmeticTensorProductFormulaPartII §3.2.
+1.1 needs ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.2 needs 1.1 and ArithmeticTensorPrices §§3.1, 4.1 and 4.2. 1.3 needs 1.2, ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.4 needs 1.3 and ArithmeticTensorProductFormulaPartII §3.1. 1.5 needs 1.4 and ArithmeticTensorProductFormulaPartII §3.2. 1.6 needs 1.3–1.5, ArithmeticTensorProductFormulaPartII §§3.2, 3.3 and 3.5, ArithmeticTensorProductFormulaPartIII §§8.1 and 10.1, ArithmeticTensorPricesPartII §8.4 and ArithmeticTensorPrices §9.3. 1.7 needs 1.2, 1.6, ArithmeticTensorPrices §§4.1, 4.2 and 9.3 and ArithmeticTensorProductFormulaPartII §3.2.
 
 ## Layer 2: modular prices of site sets and scenes
 
-A modular price on a set of sites is a price whose pull-backs to finite sets respect ⪯. This layer gives their geometry and compactness, defines when a scene has modular prices, and builds modular prices from dual-test prices, with Euclidean pair distance on every Euclidean space.
+A modular price on a set of sites is a price whose pull-backs to finite sets respect ⪯. This layer gives their geometry and compactness, recalls when a scene has modular prices (PressureLawsAndTaggedPacketsPartII §1.13), and builds modular prices from dual-test prices, with Euclidean pair distance on every Euclidean space.
 
 ### 2.1 Modular prices and modular tables
 
 (a) For a set S, a price P on S at W *preserves modular comparison* if P(f_*L, t) ≤ P(f_*M, u) for every finite set I, every map f : I → S and every comparison (L, t) ⪯ (M, u) of tensors on I. A *modular price* on S is a width function W with a price at W that preserves modular comparison; its pair distance is d(a, b) = W({a, b}). These are not the modular prices of ArithmeticTensorPrices §4.2 (Conventions).
 
-(b) For finite S, a function d on S × S is a *modular table* if d(x, y) = W({x, y}) for a width function W and a price at W that respects modular comparison.
+(b) For finite S, a function d on S × S is a *modular table* if d(x, y) = W({x, y}) for a width function W and a price at W that respects modular comparison. This is the definition of PressureLawsAndTaggedPacketsPartII §1.13(d), recalled here.
 
 In Suggested.lean preserving is `PreservesComparison`, and `HasModularPrice` says that a pseudometric space carries a modular price whose pair distance is its distance.
 
@@ -246,7 +246,7 @@ Route (T1). Preserving gives respecting at f the identity. Respecting gives pres
 
 Locators: OAI26lib RC/Modular/Preserves.lean (Preserves), RC/MNP.lean (Distances), RC/ModGeo/Basic.lean (Preserves.respects, Respects.preserves, MPrice, distances_iff), proved in the collection's Lean development.
 
-*Status:* definitions; (i) T1.
+*Status:* definitions, (b) recalled from PressureLawsAndTaggedPacketsPartII §1.13(d); (i) T1.
 
 **Checks.**
 
@@ -294,19 +294,19 @@ The bound in (iv) is needed; 2.7 has the witness.
 
 Let Y be a scene (PressureLawsAndTaggedPackets §1.1): a set with a point 0 and a scaling by real numbers, with apartments a : E → Y from finite-dimensional real inner product spaces, a(0) = 0 and a(tv) = t·a(v) for t ≥ 0, closed under precomposition with linear isometric embeddings, every point lying on the image of an apartment of ℝ. Y carries no metric.
 
-Define the *sites* as the points of ℝ × Y, with core(r) = (r, 0), shift_r(x₁, x₂) = (x₁ + r, x₂) and t·(x₁, x₂) = (t·x₁, t·x₂). For an apartment a : E → Y and p = (p₁, p₂) ∈ ℝ × E with the ℓ² norm, site_a(p) = (p₁, a(p₂)), the site map of a frame of PressureLawsAndTaggedPackets §1.1. *Step*(x, y, r) holds when x = site_a(p), y = site_a(q) and r = ‖p − q‖ for some apartment a and some p, q; *Mix*_t(x, y, z), for a real t, holds when moreover z = site_a((1 − t)p + tq) for the same a, p, q.
+The sites, core, shift, scaling, site maps, steps and mixes of a scene are those of PressureLawsAndTaggedPacketsPartII §1.1, recalled here. The *sites* are the points of ℝ × Y, with core(r) = (r, 0), shift_r(x₁, x₂) = (x₁ + r, x₂) and t·(x₁, x₂) = (t·x₁, t·x₂). For an apartment a : E → Y and p = (p₁, p₂) ∈ ℝ × E with the ℓ² norm, site_a(p) = (p₁, a(p₂)), the site map of a frame of PressureLawsAndTaggedPackets §1.1. *Step*(x, y, r) holds when x = site_a(p), y = site_a(q) and r = ‖p − q‖ for some apartment a and some p, q; *Mix*_t(x, y, z), for a real t, holds when moreover z = site_a((1 − t)p + tq) for the same a, p, q.
 
-Prove:
+PressureLawsAndTaggedPacketsPartII §1.1 proves these laws, recalled here with the labels (i) and (ii) under which citations of this section find them:
 - (i) For s, t ≥ 0 and every site x: 1·x = x, 0·x = core(0), (st)·x = s·(t·x), t·core(r) = core(tr) and t·shift_r(x) = shift_(tr)(t·x).
 - (ii) Step(x, x, 0); Step(x, y, r) gives r ≥ 0 and Step(y, x, r); Step((p, y), (q, y), |p − q|) for every y ∈ Y; Mix_t(x, x, x); and Mix_t((p, y), (q, y), ((1 − t)p + tq, y)).
 
-Route (T1). Every point y of Y is a(v) for an apartment a of ℝ, and apartments commute with nonnegative scaling, which gives (i) on the second coordinate; for t·0 = 0 use a(0) = 0. For (ii) take p = q, exchange p and q, and use (p, v), (q, v) with a(v) = y.
+Route (that of PressureLawsAndTaggedPacketsPartII §1.1). Every point y of Y is a(v) for an apartment a of ℝ, and apartments commute with nonnegative scaling, which gives (i) on the second coordinate; for t·0 = 0 use a(0) = 0. For (ii) take p = q, exchange p and q, and use (p, v), (q, v) with a(v) = y.
 
 *Needs:* PressureLawsAndTaggedPackets §1.1.
 
 Locators: OAI26lib RC/Scene.lean (Scene, FloorSpace, Site, Apt, core, shift, site, site_smul, mul_smul_site, smul_core, smul_shift, Step, Step.nonneg, Step.refl, Step.symm, Step.horiz, Mix, Mix.refl, Mix.horiz), proved in the collection's Lean development.
 
-*Status:* definitions; (i), (ii) T1.
+*Status:* definitions and the laws (i), (ii), recalled from PressureLawsAndTaggedPacketsPartII §1.1 (T1 there).
 
 **Checks.**
 
@@ -314,7 +314,7 @@ Locators: OAI26lib RC/Scene.lean (Scene, FloorSpace, Site, Apt, core, shift, sit
 
 ### 2.5 Scenes with modular prices
 
-Define: a scene Y *has modular prices* if for every finite set s of sites some modular table d on s has d(x, y) = r for all x, y ∈ s and every r with Step(x, y, r).
+A scene Y *has modular prices* if for every finite set s of sites some modular table d on s has d(x, y) = r for all x, y ∈ s and every r with Step(x, y, r). This is the definition of PressureLawsAndTaggedPacketsPartII §1.13(e), recalled here.
 
 The tables for different s need not agree, and nothing is asked of widths of three or more sites, of homogeneity or of shifts.
 
@@ -322,7 +322,7 @@ The tables for different s need not agree, and nothing is asked of widths of thr
 
 Locators: OAI26lib RC/Scene/Prices.lean (ModularPrices).
 
-*Status:* definition.
+*Status:* definition, recalled from PressureLawsAndTaggedPacketsPartII §1.13(e).
 
 **Checks.**
 
@@ -401,7 +401,7 @@ A metric space is rich when every product of it with a Euclidean space carries a
 
 Prove: (i) the star is a metric space; for δ ≠ δ′, line_(δ,δ′) is an isometric embedding of ℝ with value the origin at 0; if ρ has at least two elements, any two points lie on the image of one such line.
 
-Route (T1). As a metric space the star on ρ is the wedge of rays indexed by ρ of CATZeroSpaces §6.4, with the point (r, δ) at distance r from the vertex on ray δ; (i) is that section for this ρ, the isometry through two points being line_(δ,δ′) for their directions, completed by another direction when the two directions agree or a point is the origin.
+Route (T1). As a metric space the star on ρ is the wedge of rays indexed by ρ of CATZeroSpaces §6.4, with the point (r, δ) at distance r from the vertex on ray δ; that the star is a metric space is that section for this ρ. For δ ≠ δ′, line_(δ,δ′) sends 0 to the origin and preserves distances by the distance of (a): on each closed half-line its values lie on one ray, where the distance is |τ − τ′|, and for τ ≥ 0 > τ′ they lie on the rays δ and δ′ (the first one possibly the origin), at distance τ + (−τ′) = |τ − τ′|, the radii adding across 0. Two points lie on line_(δ,δ′) for their directions, completed by another direction when the two directions agree or a point is the origin.
 
 In Suggested.lean the tripod is `TripodSpace`, the subspace `tripodSet` of ℓ¹ on {0, 1, 2} formed by the three coordinate half-axes {r·e_δ : r ≥ 0}: the point (r, δ) is r·e_δ, and the ℓ¹ distance of r·e_δ and r′·e_δ′ is |r − r′| for δ = δ′ and r + r′ otherwise, the distance of (a). Its base point is the origin.
 
@@ -526,6 +526,8 @@ Prove:
 - M = sup_(c>0) c^n·gain(c, 1) is positive and finite.
 - Let D > 0 and a_i > 0 for i in a finite set I. If gain(c, D) ≤ Σ_i gain(c, a_i) for every c > 0, then D^(n+1) ≤ Σ_i a_i^(n+1).
 
+The library's form of the last clause asks its hypothesis for every real c; here it is asked only for c > 0, which is all the route uses, so the clause here is the stronger statement.
+
 In Suggested.lean, Loft(ι) is `EuclideanSpace ℝ (Option ι)` with ∗ the extra coordinate, the corners are `cubeCorners`, gain is `apexGain`, and the last clause is `pow_card_add_one_le_sum_of_apexGain_le`.
 
 Route (T1). The maximum of ⟨x, ξ⟩ over C_c is c·Σ_j |ξ_j|, which gives the integral, and the substitution c = a·c′ its homogeneity. M ≥ gain(1, 1) > 0, the integrand being positive on a set of positive measure. For c > 0, gain(c, 1) ≤ √(2π)·∫ ξ_∗⁺·[Σ_j |ξ_j| ≤ ξ_∗/c] dγ, and each |ξ_j| has density at most √(2/π), so the indicator integrates to at most (√(2/π)·ξ_∗⁺/c)^n/n! over the coordinates of ι: c^n·gain(c, 1) is bounded. Hence sup_(c>0) c^n·gain(c, a) = a^(n+1)·M, and the hypothesis at every c gives D^(n+1)·M ≤ Σ_i a_i^(n+1)·M.
@@ -602,7 +604,7 @@ Route (outline, the library's steps).
    - Apply payment to a penalty plus the together receipts at a, b and v, and rescale by d_q(v, root).
 2. *Compactness.* Take a limit along an ultrafilter over the finite sets and ε → 0 (2.3(iv)), the distances being bounded through the root. The limit has d(a, root) + d(b, root) ≤ d(a, b), so d(a, b) = 2.
 
-*Needs:* §§1.4, 1.6, 2.1, 2.3, 2.6 and 3.5; ArithmeticTensorPrices §9.2.
+*Needs:* §§1.4, 1.6, 2.1, 2.2, 2.3, 2.6 and 3.5; ArithmeticTensorPrices §9.2.
 
 Locators: OAI26lib St/Twist/Cut.lean (Cut, Cut.wall, Fork), St/Clone/Money.lean (Together, Good, mint, penalty), St/Clone/Pay.lean, St/Clone/Compact.lean (Ready, Ready.clone), St/Twist/Transfer.lean, St/Twist/Match.lean, St/Twist/Shift.lean, St/Twist/Route.lean, St/Twist/Wire.lean, St/Twist/Stage.lean, St/Twist/Batch.lean, RC/ModGeo/Detector.lean, proved in the collection's Lean development.
 
@@ -667,7 +669,7 @@ The tripod and its lines (3.1); charts on two axes (3.2); three tips on one axis
 
 ### Dependencies
 
-3.1 needs CATZeroSpaces Layer 6 (its section on wedges of rays). 3.2 needs 3.1 and CATZeroSpaces Layer 6 (its section on finite-support ℓ² products). 3.3 needs 2.4, 3.2 and PressureLawsAndTaggedPackets §1.1. 3.4 needs 2.2, 2.8, 3.1 and CATZeroSpaces Layer 6 (its section on finite-support ℓ² products). 3.5 needs 1.1, ArithmeticTensorProductFormulaPartII §§3.2, 3.5 and 4.3, ArithmeticTensorProductFormulaPartIII §8.1, ArithmeticTensorPrices §9.3 and SpectralPointsOfPlacedTensors §§7.1–7.3. 3.6 needs ArithmeticTensorProductFormula §1.1. 3.7 needs 3.5, 3.6, ArithmeticTensorProductFormula §1.1, ArithmeticTensorProductFormulaPartII §§3.2, 4.3, 4.4, 4.6, 9.1 and 9.2 and ArithmeticTensorPricesPartII §1.1. 3.8 needs 2.2, 3.4 and 3.7. 3.9 needs 1.4, 1.6, 2.1, 2.3, 2.6, 3.5 and ArithmeticTensorPrices §9.2. 3.10 needs 2.2 and CATZeroSpaces Layer 5 (its section on rigidity across two half-spaces). 3.11 needs 2.2, 3.1, 3.4, 3.8, 3.9 and 3.10. 3.12 needs 3.2, 3.4 and 3.11.
+3.1 needs CATZeroSpaces Layer 6 (its section on wedges of rays). 3.2 needs 3.1 and CATZeroSpaces Layer 6 (its section on finite-support ℓ² products). 3.3 needs 2.4, 3.2 and PressureLawsAndTaggedPackets §1.1. 3.4 needs 2.2, 2.8, 3.1 and CATZeroSpaces Layer 6 (its section on finite-support ℓ² products). 3.5 needs 1.1, ArithmeticTensorProductFormulaPartII §§3.2, 3.5 and 4.3, ArithmeticTensorProductFormulaPartIII §8.1, ArithmeticTensorPrices §9.3 and SpectralPointsOfPlacedTensors §§7.1–7.3. 3.6 needs ArithmeticTensorProductFormula §1.1. 3.7 needs 3.5, 3.6, ArithmeticTensorProductFormula §1.1, ArithmeticTensorProductFormulaPartII §§3.2, 4.3, 4.4, 4.6, 9.1 and 9.2 and ArithmeticTensorPricesPartII §1.1. 3.8 needs 2.2, 3.4 and 3.7. 3.9 needs 1.4, 1.6, 2.1, 2.2, 2.3, 2.6, 3.5 and ArithmeticTensorPrices §9.2. 3.10 needs 2.2 and CATZeroSpaces Layer 5 (its section on rigidity across two half-spaces). 3.11 needs 2.2, 3.1, 3.4, 3.8, 3.9 and 3.10. 3.12 needs 3.2, 3.4 and 3.11.
 
 ## Layer 4: modular prices on products of lines and tripods
 
@@ -772,7 +774,7 @@ Products of lines and tripods and the four-ray star (4.1); three tips (4.2); the
 
 ## Downstream consumers
 
-- PressureLawsAndTaggedPacketsPartII takes a scene with modular prices (2.5, with the modular tables of 2.1) as the hypothesis of its product formula for scenes, and uses the sites, steps and mixes of 2.4; its later parts use it through it.
+- The product formula of PressureLawsAndTaggedPacketsPartII §2.9 assumes a scene with modular prices in the sense of its §1.13, recalled in 2.5; 4.2 shows that the star scene is one, and the roadmaps below take that instance from here.
 - PressureLawsAndTaggedPacketsPartV takes the tripods datum on seven axes (4.3).
 - ActivationOfProjectedProducts and its later parts take "the scene has modular prices" (2.5) as a hypothesis, discharged for the star scene by 4.2.
 - SimultaneousArithmeticRealization uses 2.4, 2.5, the star scene of 3.3 and 4.2 with the datum 4.3 in its host step, and InterpolationAtRetainedPlacesPartV uses 4.2.
@@ -780,11 +782,10 @@ Products of lines and tripods and the four-ray star (4.1); three tips (4.2); the
 ## Scope and ownership
 
 Owned here:
-- heights, pure kernels of height k, mixtures, approximation and modular comparison of rational tensors on layouts, with its relation to ⪯₂ (1.1–1.2);
+- the API of heights, closeness and mixtures, and the relation of modular comparison to ⪯₂ (1.1–1.2);
 - the calculus of ⪯: restrictions, transitivity, transport, products, sums into a label, nonvanishing, normalisation and roots (1.3–1.4);
-- prices that respect ⪯, the zero-width price, the duality against prices, and the duality against the modular prices of ArithmeticTensorPrices §4.2 on tensors with entries 0 and 1 (1.5–1.7);
-- prices that preserve ⪯, modular prices on any set of sites, modular tables, their geometry, pull-backs, multiples, extensions, limits and closedness (2.1–2.3);
-- sites of a scene, core, shift, scaling, steps, mixes, and scenes with modular prices (2.4–2.5);
+- the zero-width price, the duality against prices that respect ⪯, and the duality against the modular prices of ArithmeticTensorPrices §4.2 on tensors with entries 0 and 1 (1.5–1.7);
+- prices that preserve ⪯, modular prices on any set of sites, the agreement of preserving and respecting on finite sets, and the geometry, pull-backs, multiples, extensions, limits and closedness of modular prices and modular tables (2.1–2.3);
 - modular prices from dual-test prices and from flats, and Euclidean modular prices in every dimension (2.6–2.8);
 - stars, rays and lines, groves on any set of axes, apartments of the star scene, charts, the star scene and its steps (3.1–3.3);
 - richness and Euclidean charts through a point (3.4); capacity, the extension at its failure, the Gaussian inequality for cubes with an apex, pillars and capacity on rich spaces (3.5–3.8); cuts, readiness and clones (3.9); rigidity for modular prices (3.10); the step and the induction on the axes (3.11–3.12);
@@ -794,7 +795,7 @@ ContinuousRankLatticesAndFiltrationsPartII §6.1, clause (a), states finite ℓ�
 
 Owned elsewhere and not restated:
 - ArithmeticTensorProductFormula: the Gaussian width (§1.1).
-- ArithmeticTensorProductFormulaPartII: layouts on a set of sites, products, powers, transport, pure kernels, labels and wires (§3.1); prices at a width function, their laws and pair distance (§3.2); crude prices (§3.3) and folding (§3.4); crude prices as prices and ln 2 times dual-test prices as prices (§3.5); distances, pull-backs, multiples and extensions (§4.1), wire laws (§4.2), limits (§4.3), insertion (§4.4) and the CN inequality for prices (§4.6); the increment of models (§6.5) and doubling (Layer 8), on the library's route of 3.5(v); the width of a price on a Euclidean flat (§§9.1–9.2).
+- ArithmeticTensorProductFormulaPartII: layouts on a set of sites, products, powers, transport, pure kernels, labels and wires (§3.1); prices at a width function, their laws and pair distance (§3.2); crude prices (§3.3) and folding (§3.4, used here only through §3.5); crude prices as prices and ln 2 times dual-test prices as prices (§3.5); distances, pull-backs, multiples and extensions (§4.1), wire laws (§4.2), limits (§4.3), insertion (§4.4) and the CN inequality for prices (§4.6); the increment of models (§6.5) and doubling (Layer 8), on the library's route of 3.5(v); the width of a price on a Euclidean flat (§§9.1–9.2).
 - ArithmeticTensorProductFormulaPartIII: flats over ℚ, (F_E) and their pull-backs (§2.1); the common eigenvector lemma (§8.1); the monoid of objects, in the route of §10.1, on which step 1 of the route of 1.6 works.
 - ArithmeticTensorProductFormulaPartIX: flats over ℚ in every dimension (§2.2).
 - ArithmeticTensorPrices: closeness and dyadic heights (§3.1), ⪯₂ (§4.1), its modular prices and flattening ranks (§4.2), moving legs (§9.2) and the price system of a local price (§9.3).
@@ -803,11 +804,14 @@ Owned elsewhere and not restated:
 - PlanarPricesInPositiveCharacteristic: pull-backs of dual-test prices (§1.2).
 - PressureLawsAndTaggedPackets: scenes, apartments, frames and sites (§1.1).
 - ContinuumRandomTrees: real trees (§1.1), compared in 3.1.
+- CATZeroSpacesPartII: real trees are CAT(κ) for every κ (§3.4), compared in 3.1.
 - CATZeroSpaces: the CN inequality (§1.1), binary ℓ² products (§6.1), rigidity across two half-spaces in spaces with the CN inequality at every fraction (§5.3), wedges of rays (§6.4) and finite-support ℓ² products (§6.5).
 - AsymptoticSpectra: Strassen's duality theorem (§1.2), compared in 1.6.
 - Mathlib: ℓ² products of two metric spaces and of finitely supported families, and the trivial absolute value, used as they stand (Exact supplier contracts).
 
-Not treated here: products of stars with more than three rays (4.1, Checks), and modular comparison over number fields or ℚ̄ (4.4, difference 6). The library's product formula for scenes with modular prices is stated by PressureLawsAndTaggedPacketsPartII, and its host construction, which takes 4.2 and the datum 4.3, by SimultaneousArithmeticRealization. The library's proposition of modular nonexpansion on port graphs, and its ballast and entropy structures of a scene, are outside this roadmap.
+Owned elsewhere and recalled here: PressureLawsAndTaggedPacketsPartII defines heights, pure kernels of height k, mixtures, closeness, approximation, modular comparison, prices that respect it, modular tables and scenes with modular prices (§1.13), and the sites, core, shift, scaling, site maps, steps and mixes of a scene with their laws (§1.1). 1.1, 1.2, 1.5(a), 2.1(b), 2.4 and 2.5 recall them, 2.4 with its clause labels (i) and (ii); their calculus, the duality and the theorems on modular prices are this roadmap's.
+
+Not treated here: products of stars with more than three rays (4.1, Checks), and modular comparison over number fields or ℚ̄ (4.4, difference 6). The library's product formula for scenes with modular prices is stated by PressureLawsAndTaggedPacketsPartII (§2.9), and its host construction, which takes 4.2 and the datum 4.3, by SimultaneousArithmeticRealization. The library's proposition of modular nonexpansion on port graphs, and its ballast and entropy structures of a scene, are outside this roadmap.
 
 ## Exact supplier contracts
 
@@ -831,7 +835,7 @@ Not treated here: products of stars with more than three rays (4.1, Checks), and
 
 - §3.1, clause (a): layouts of finite sets on any set of sites, products, powers, transport f_*, pure kernels with rational entries, labels Δ_s(X) and wires.
 - §3.2, clause (b): prices at a width function for a nonarchimedean absolute value, here the trivial one of ℚ, by laws (1)–(5), and the dictionary with local prices.
-- §3.3, clause (c), and §3.4, clause (iii): crude prices, their width, folding.
+- §3.3, clause (c): crude prices and their width; §3.4, clause (iii): folding, used here only through §3.5, which rests on it.
 - §3.5, clauses (v) and (vi): crude prices with the flag on are prices at their width; ln 2 times a dual-test price is a price at w_p for the trivial absolute value.
 - §4.1, clause (a); §4.2, clause (b); §4.3, clause (e); §4.4, clause (d); §4.6, clause (c): distances, pull-backs, multiples and extensions; Busemann convexity and the crossing inequality; limits along ultrafilters; insertion at every fraction; the CN inequality at every fraction. Each holds for every price, with no hypothesis.
 - §§9.1 and 9.2, clauses (a) and (b): widths along an air and on a Euclidean flat are Gaussian widths.
@@ -840,6 +844,7 @@ Not treated here: products of stars with more than three rays (4.1, Checks), and
 
 - §2.1: flats over a field on a metric space of sites, (F_E), (F_k), and clause (i): pull-backs of flats along distance-preserving maps, (F_E) ⟺ (F_(dim E)).
 - §8.1: dominated multiplicative homomorphisms of a commutative monoid, used in 1.6 and 3.5(iv).
+- §10.1: in step 2 of its route, the commutative monoid of objects, tensors up to sitewise reindexing, to which §8.1 is applied; step 1 of the route of 1.6 works on the same monoid.
 
 ### From TauCetiRoadmap.ArithmeticTensorProductFormulaPartIX
 
@@ -866,6 +871,11 @@ Not treated here: products of stars with more than three rays (4.1, Checks), and
 ### From TauCetiRoadmap.PressureLawsAndTaggedPackets
 
 - §1.1: scenes, their apartments, frames, momentum spaces ℝ ⊕ E and site maps site_F(q) = (q₁, a(q₂)).
+
+### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartII
+
+- §1.1: the sites of a scene, core, shift, the scaling, the site maps site_a, Step and Mix_t, with the laws (i) and (ii) recalled in 2.4.
+- §1.13: heights, pure kernels of height k (a product over the sites with Mathlib `finprod`, the same class as the finite products of 1.1), mixtures, b-closeness, approximation, modular comparison ⪯, prices on finite sets that respect it, modular tables and scenes with modular prices, recalled in 1.1, 1.2, 1.5(a), 2.1(b) and 2.5. Nothing else is assumed of them.
 
 ### From TauCetiRoadmap.CATZeroSpaces
 
