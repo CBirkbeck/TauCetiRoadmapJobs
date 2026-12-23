@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AmenableGroups~12",
+  "head": "fa88cf9f3cf562170ba0398e86c21414700ab299",
+  "pr": 8410,
+  "folder": "AmenableGroups",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 46 changed lines since 2d69cd0. Checked the supplier addition §9.7 (invariant means on nonempty commutative semigroups) and its Suggested.lean signature: statement, route through §9.2 and three Checks computed; Lean probes (pointwise order, translate by rfl, negative control with evaluation at 0 on ℕ, simp fails, consumer 1.4(c) derived by linear extension); WeakDual instances and Mathlib/Tau Ceti declarations opened at the pins; duplication and overlap searched (none). Seeded sample falls in no changed passage. Elaboration: ten sorry warnings only; dependency check 0 problems; section check 0 findings; no supplier gap; no fingerprint change; my own gate run flagged only the pull request's own new folder as outside, set aside. Day 1957, Kakutani 1938 and Day 1961 not open.",
+  "text": "83c4ef6bf2b39802",
+  "supplier_gaps": "add"
+ }
+}
