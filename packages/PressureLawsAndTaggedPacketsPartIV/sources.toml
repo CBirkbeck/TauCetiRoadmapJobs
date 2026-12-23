@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "openai/math at commit 25d68c0, folder preprints/...-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 200 and 288). Cited by printed numbers only, never by lines of build/main.tex."
-cited_for = ["2.2", "2.3", "2.12", "3.6", "3.7", "4.9", "5.10", "5.11"]
+cited_for = ["2.2", "2.3", "3.6", "3.7", "4.9", "5.10", "5.11"]
 
 [[source]]
 id = "OAI26lib"
