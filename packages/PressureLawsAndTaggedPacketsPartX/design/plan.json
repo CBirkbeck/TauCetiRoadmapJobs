@@ -159,7 +159,7 @@
      "id": "1.4",
      "kind": "theorem",
      "name": "Radio.Decoder.frozen_iff_quiet",
-     "statement": "For a decoder 𝔇 = (π, r) at 2 (a layer structure with r ≥ 1): (a) noise is a channel, hue(𝔇) a hue, hear x on it iff Quiet(x); (b) the laws of port_n (products, doubling 2y ∈ port_(n+r), strictness at squares, the step for π, quiet elements in every layer), so (port_n) are layers on R decoding (hue, π) in the sense of PressureLawsAndTaggedPacketsPartVII 2.5(a), 3.9(a); (c) levels of hear x, quietness from all levels or from level k·r with 2^k-separation, 2^k·hear x at level k·r; (d) f frozen for hue(𝔇) iff Quiet(f). At every prime p for decoders at p: the same with p in place of 2 and strictness for every m ≥ 2, except the layers clause.",
+     "statement": "For a decoder 𝔇 = (π, r) at 2 (a layer structure with r ≥ 1): (a) noise is a channel, hue(𝔇) a hue, hear x on it iff Quiet(x); (b) the laws of port_n (products, doubling 2y ∈ port_(n+r), strictness at squares, the step for π, elements of port_0 that are in hue(𝔇) in every layer), so (port_n) are layers on R decoding (hue, π) in the sense of PressureLawsAndTaggedPacketsPartVII 2.5(a), 3.9(a); (c) levels of hear x, quietness from all levels or from level k·r with 2^k-separation, 2^k·hear x at level k·r; (d) f frozen for hue(𝔇) iff Quiet(f). At every prime p for decoders at p: the same with p in place of 2 and strictness for every m ≥ 2, except the layers clause.",
      "hypotheses": [
       "p = 2 (or every prime p for the general clauses)",
       "a layer structure (π, r, w) with r ≥ 1 on the radio's world"
@@ -194,6 +194,11 @@
        "name": "ℚ(i) at 2",
        "kind": "computation",
        "statement": "π = 1 + i, r = 2, 2 = −i(1 + i)², 4·hear x at level 4"
+      },
+      {
+       "name": "membership in the hue, not lying on it",
+       "kind": "non-example",
+       "statement": "K = ℚ at 2, nonzero algebra: 1 ∈ port_0 lies on hue(𝔇) but 1 ∉ L_1, so 1 ∉ port_1 and 1 ∉ hue(𝔇); the last law of (b) with 'lies on' would fail"
       }
      ]
     },
