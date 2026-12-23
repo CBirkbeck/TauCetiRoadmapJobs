@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartXII~2",
+  "head": "496b84bc12219ed1108c3f09ad63bddbdc17980b",
+  "pr": 8367,
+  "folder": "PressureLawsAndTaggedPacketsPartXII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Full review. Previous remarks: R01 deferred (D01), C01 and N01 repaired. Sample 0.1, 0.6, 0.7, 0.8, 0.10, 0.14, 1.1, 1.2, 2.7, 2.8, 2.9, 2.10, 3.12, 3.13, 4.16 and the four headline theorems checked against 42 files of openai/math at 25d68c0 and 15 locators of OAI26RHE; every Check in them recomputed; 19 Mathlib declarations checked at the pin; 31 supplier citations read at the heads of #7656 and #7620. Automatic checks all passed: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with two sorry warnings only, one-tactic probe closes neither theorem. Filed text: 16 sections, no departure. D01 and D02 stand.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "Layer 0 and the programme of `Suggested.lean` have two owners: this roadmap and the open PressureLawsAndTaggedPacketsPartXI pull request both state them, and each claims them.",
+    "where": "PressureLawsAndTaggedPacketsPartXI's pull request: cite Layer 0 and drop its restatement",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartXII~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "This is the second item of the review's notes for the human reviewers, which carries no number.",
+    "where": "PressureLawsAndTaggedPackets's consumers and scope: name Part XII, not Part III",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartXII~1"
+   }
+  ],
+  "text": "eeca15708fbf25e9",
+  "supplier_gaps": "add"
+ }
+}
