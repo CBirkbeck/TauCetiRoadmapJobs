@@ -798,7 +798,7 @@
       {
        "name": "signs",
        "kind": "non-example",
-       "statement": "1 and (-1)^n are signs; the constant 2 is not"
+       "statement": "1 and (-1)^n are signs; the constant 0 is integer of size 0 but not a sign (square 0 != 1); the constant 2 is a sign exactly in characteristic 3, where 2 = -1, and otherwise not (square 4 != 1)"
       }
      ]
     },

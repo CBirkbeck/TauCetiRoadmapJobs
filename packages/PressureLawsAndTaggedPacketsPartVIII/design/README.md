@@ -8,7 +8,7 @@ Its headline theorems:
 - *Signs.* If R is a stage over a field K, p a point of R and x a positive element with x² = 1, the triform of (x, x, x) at p is −2 times the slice of x at p.
 - *Decomposition into tiles.* In a live game over a field, for every real ρ ≥ 32 and every integer signal v of size ρ, one buys at budget ρ + 1 at most e^(2·10¹¹ρ) tiles whose triforms add up to the triform of (v, v, v) at every watch, each tile reading its signals from v by cut words of length 6 at every watch of the scope and carrying slope labels on two axes whose determinant is at least e^(−512ρ) in absolute value.
 - *Compatible shares are close.* For a real ρ ≥ 32 and two stencils on two axes, with labels of absolute value at most 3e^(10⁷ρ) whose determinant is at least e^(−512ρ) in absolute value, two interior triples (entries in [0, 0.95], sum 1) whose weighted label means lie within 4e^(−10⁹ρ) of the same two output labels differ by at most e^(−ρ) in each coordinate; this is Cramer's rule for one 2 × 2 system.
-- *The reference folio.* In a live game over any field K, every sign v (a signal with values ±1) has, at budget ρ + 1, a folio of patches whose tiles read v soundly at every watch of the scope and whose values, summed over the pages, give the slice of v at every point after multiplication by (−2)^(−1), the inverse of −2 in K read as 0 where 2 = 0. The library states it for fields of characteristic 0.
+- *The reference folio.* In a live game over any field K, for every real ρ ≥ 32, every sign v (a signal with values ±1) has, at budget ρ + 1, a folio of patches whose tiles read v soundly at every watch of the scope and whose values, summed over the pages, give the slice of v at every point after multiplication by (−2)^(−1), the inverse of −2 in K read as 0 where 2 = 0. The library states it for fields of characteristic 0.
 
 The stages, watches and live games are those of PressureLawsAndTaggedPacketsPartV; the calculus on one stage, the selector of a knife, the moves that cut, scatter and bin integer signals, and cut words are those of PressureLawsAndTaggedPacketsPartVI; Mathlib provides Cramer's rule for 2 × 2 matrices. PressureLawsAndTaggedPacketsPartIX builds its correction step and its token lemma on the triform, the patches and the folios.
 
@@ -340,7 +340,7 @@ Locators: OAI26lib Gate/Patch.lean (Pages, pages_size, Folio, Folio.Sound, Folio
 **Checks.**
 - *Characteristic 2.* Over 𝔽₂ the only sign is the constant 1, (−2)^(−1) = 0⁻¹ = 0 and s_p(1) = 0, so the identity of Sound reads 0 = 0; the reference folio exists, and its content is the soundness of its tiles. So 3.8(d) needs no hypothesis on 2: where (−2)^(−1) is 0, the slice of the sign vanishes as well.
 - *Characteristic 3.* There −2 = 1, so (−2)^(−1) = 1 and Sound says that the slice of v is the sum of the patch values.
-- *Signs.* The constant signal 1 and the signal ω ↦ (−1)^ω on Ω = ℕ are signs, of size 0; the constant 2 is not, and has square 4.
+- *Signs.* The constant signal 1 and the signal ω ↦ (−1)^ω on Ω = ℕ are signs, of size 0. The constant signal 0 is integer of size 0 (the image of the integer 0) but is not a sign, and its square is 0 ≠ 1: a sign is more than an integer signal of size 0. The constant signal 2 is a sign exactly when K has characteristic 3, where 2 = −1 and 2² = 4 = 1; in every other characteristic it is not (2 = 1 would give 1 = 0, and 2 = −1 gives 3 = 0), and its square 4 is not 1.
 - *The count of pages at ρ = 32.* e^(6.4·10¹²)·e^(6.4·10¹¹) = e^(7.04·10¹²) ≤ e^(3.2·10¹³) = e^(10¹²ρ).
 
 ### Examples
