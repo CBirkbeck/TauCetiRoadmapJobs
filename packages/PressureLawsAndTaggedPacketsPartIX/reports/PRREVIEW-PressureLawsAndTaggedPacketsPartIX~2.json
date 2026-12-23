@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartIX~2",
+  "head": "a520178683dfd15708d4a04b2cb00191396580e7",
+  "pr": 8339,
+  "folder": "PressureLawsAndTaggedPacketsPartIX",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full re-review at an unchanged head: R01, R02 and C01 of the previous review are not repaired and are raised again. Sample: all eleven sections 1.1-4.11, read against the eight OAI26lib files they name (commit 25d68c0, none with sorry) and 11 OAI26RHE locators at pp. 250-282. Adversarial pass recomputed the Layer 2 laws (67368 allocation cases, centre, window and gap laws over all allocations of k <= 150) and every Check. Suggested.lean elaborates with only sorry warnings; a one-tactic probe closes none of its six theorems. Supplier citations: 51 of 68 resolve (PressureLawsAndTaggedPackets at its open head, Parts V and VI in their accepted designs); 17 to Parts VII and VIII cannot be opened (R01). The worker's checks all passed; my dependency check (0 problems) and section check (0 findings) read none of the 65 citations of Parts V-VIII, and a copy with the section sign on three needs lines gives 65 unresolved (R02). Filed text: no departures. Scope: in scope by maintainers' decision 1.",
+  "text": "ae4e397a44395a0e",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Layers 1, 3 and 4 cite sections of Parts VII and VIII, which no reader of the repository can open",
+    "where": "PressureLawsAndTaggedPacketsPartVII and PartVIII opened as roadmap pull requests before this one",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartIX~2"
+   },
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "The citations of Parts V–VIII carry no section sign, so the repository's tools read none of them and the supplier edges are lost",
+    "where": "Parts V–VIII opened as roadmap pull requests; the § signs go in then",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartIX~2"
+   }
+  ]
+ }
+}
