@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15880 mistakes recorded on the board: 8915 misprints, 4182 errors, 2259 gaps, 524 unparsed bullets.
+15882 mistakes recorded on the board: 8916 misprints, 4182 errors, 2260 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2968,6 +2968,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at the proof of Corollary 1.2.1, after (1.2.7), printed p. 5: the source says the variance tends to zero because the correlation functions converge almost everywhere; it should be add a mass-conservation (Scheffé) or domination argument to pass to the integrals; affects the proof. Found by HardSphereDynamicsAndKineticLimits (#18031 at 4192871, 2026-11-16, claude fable).
 - **Gap** at the proof of Corollary 1.2.1, printed p. 5 (lines 369–371): the source says convergence of the integrals of the first two correlation functions is drawn from almost-everywhere convergence alone; it should be add the convergence of total masses and a Scheffé or domination argument; affects the proof. Found by HardSphereDynamicsAndKineticLimits (#18031 at 87cad15, 2026-11-16, claude fable).
 - **Gap** at the proof of Corollary 1.2.1, printed p. 5 (lines 370–371): the source says the variance tends to 0 because the correlation functions converge almost everywhere; it should be a passage to the limit of the integrals, by Scheffé's lemma with the conserved mass; affects the proof. Found by HardSphereDynamicsAndKineticLimits (#18031 at 87cad15, 2026-11-16, claude fable).
+
+## BGSS23
+
+- **Misprint** at (1.2.2), p. 4, and (1.3.6), p. 6: the source says the one-point collision measure with the positive part of `(w − v)·ω` and the pair measure with that of `(v₁ − v₂)·ω`; it should be use one sign in both, the two being images of each other under `ω ↦ −ω`; affects nothing. Found by FluidMechanicsAndKineticTheoryDictionary (#43595 at b26a522, 2026-12-23, claude fable).
 
 ## BH
 
@@ -6118,6 +6122,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Remark 3.19, p.19 (CHJP-Completion line 834): the source says the factorization equation composes the descended map with the projection p; it should be compose it with the quotient coisometry u; affects a stated result. Found by CategoricalOperatorAlgebras (ERRATA-CategoricalOperatorAlgebras at c8831bc, 2026-10-24, codex gpt-6-astra).
 - **Error** at Remark 4.2, p.29 (CHJP-Completion line 1230): the source says the inner-product representation of adjointable maps X→B can fail to be surjective; it should be every adjointable T is represented by T*(1_B); self-duality instead concerns all bounded module maps; affects a stated result. Found by CategoricalOperatorAlgebras (ERRATA-CategoricalOperatorAlgebras at c8831bc, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at Theorem 3.36 proof, p.27 (CHJP-Completion line 1150): the source says Y and its dual are tensored over 1_a, and the subsequent projection reverses their order; it should be tensor over 1_c and use p_(Y∨,Y) in the multiplication formula; affects the proof. Found by CategoricalOperatorAlgebras (ERRATA-CategoricalOperatorAlgebras at c8831bc, 2026-10-24, codex gpt-6-astra).
+
+## CHNP15
+
+- **Gap** at Definition 3.3, printed page 18: the source says the forms decay as t → ∞ on the complement of a compact set; it should be also ask that the complement of each end piece be compact, which the full cylinder violates; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 6a6803e, 2026-12-23, claude fable).
 
 ## Chojecki–Hansen–Johansson, Overconvergent modular forms and perfectoid Shimura curves, arXiv:1507.04875
 
