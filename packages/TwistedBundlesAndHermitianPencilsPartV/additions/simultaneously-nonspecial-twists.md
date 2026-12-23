@@ -12,7 +12,12 @@ that every `H¹(L_i ⊗ A)` vanishes (§3.2, `lineBundle_degree_bounds`). While 
 lies in none of these base loci. In the long exact sequence of
 `0 → L_i ⊗ A(−P) → L_i ⊗ A → κ(P) → 0` the map `H⁰(L_i ⊗ A) → κ(P)` is onto, so
 `H¹(L_i ⊗ A(−P)) = 0` for every `i`. Replace `A` by `A(−P)`, of degree `e − 1`, and repeat down to
-degree `δ`.
+degree `δ`. For one line bundle (`ν = 1`) and a separably closed `k`, this step is Tau Ceti
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_groundField_twist_step` (a twist with `h⁰ > 0` and
+`H¹ = 0` is replaced by one with `h⁰` one less and `H¹ = 0`), and its iteration
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_groundField_nonspecial_twist` reaches `h⁰ = 1` and
+`H¹ = 0`, so a twist of degree `g − deg L_1` by Riemann–Roch; what this section adds is one point
+`P` outside the base loci of all the `L_i ⊗ A` at once, and the stop at the prescribed degree `δ`.
 
 *Needs:* §3.2, §3.3; Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerDegree`,
 `TauCeti.AlgebraicGeometry.InvertibleSheaf.subsingleton_cohomology_one_of_smooth_of_two_mul_genus_sub_two_lt_eulerDegree`.

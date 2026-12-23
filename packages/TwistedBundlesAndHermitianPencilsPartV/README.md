@@ -375,8 +375,7 @@ Route (T2).
 - (Frobenius layers) The same filtration of M, with jp^q layers, pushed along Fr_(q,j,m), whose direct
   image is exact, using Fr_(q,j,m)∘i_(jp^q,mp^q) = i_(j,m)∘Fr_(q,m).
 
-*Needs:* 1.1; TwistedBundlesAndHermitianPencilsPartIV 1.1, TwistedBundlesAndHermitianPencilsPartIV 1.2
-and TwistedBundlesAndHermitianPencilsPartIV 3.1;
+*Needs:* 1.1; TwistedBundlesAndHermitianPencilsPartIV §§1.1, 1.2 and 3.1;
 TwistedBundlesAndHermitianPencilsPartIII §20.1; RankGapsOnThickCrosses §1.2; SchemeAndStackFoundations
 Layer 0 (its section on fibres, the projection formula, ranks and duality of direct images along
 affine and finite locally free morphisms); SchemeAndStackFoundations Layer 0 (its section on
@@ -458,7 +457,7 @@ Route (T2).
   thickenings are filtered by flat layers), so M is flat over C; a nonzerodivisor s of O_C acts on the
   direct image through s^(p^q), again a nonzerodivisor of the domain O_C.
 
-*Needs:* 0.1; 1.1; TwistedBundlesAndHermitianPencilsPartIV 3.2;
+*Needs:* 0.1; 1.1; TwistedBundlesAndHermitianPencilsPartIV §3.2;
 TwistedBundlesAndHermitianPencilsPartIII §20.2; RankGapsOnThickCrosses §§1.1 and 1.2;
 SchemeAndStackFoundations Layer 0 (its section on fibres, the projection formula, ranks and duality
 of direct images along affine and finite locally free morphisms); SchemeAndStackFoundations Layer 0
@@ -500,14 +499,13 @@ and the named statement closed in Assembly/TateSurface.lean (Endpoint.DilateVani
 1.1 uses SchemeAndStackFoundations §§0.29 and 0.32, SchemeAndStackFoundations Layer 0 (its section on
 Frobenius on line bundles, thickenings and fibres) and TwistedBundlesAndHermitianPencilsPartIII §20.1. 1.2 uses 1.1,
 TwistedBundlesAndHermitianPencilsPartIII §20.1 and RankGapsOnThickCrosses §1.2. 3.1 uses 1.1,
-TwistedBundlesAndHermitianPencilsPartIV 1.1, TwistedBundlesAndHermitianPencilsPartIV 1.2 and
-TwistedBundlesAndHermitianPencilsPartIV 3.1,
+TwistedBundlesAndHermitianPencilsPartIV §§1.1, 1.2 and 3.1,
 TwistedBundlesAndHermitianPencilsPartIII §20.1, RankGapsOnThickCrosses §1.2,
 SchemeAndStackFoundations Layer 0 (its sections on direct images along affine morphisms and on
 Frobenius on line bundles), SchemeAndStackFoundations Layer 2 (its section on divisor sequences),
 SchemeAndStackFoundations §§2.6 and 3.3, AlgebraicModuliForArithmeticGeometry Layer 1 (its section on
 regularity for an ample line bundle) and NashBlowups §5.3. 4.1 uses 0.1, 1.1,
-TwistedBundlesAndHermitianPencilsPartIV 3.2, TwistedBundlesAndHermitianPencilsPartIII §20.2,
+TwistedBundlesAndHermitianPencilsPartIV §3.2, TwistedBundlesAndHermitianPencilsPartIII §20.2,
 RankGapsOnThickCrosses §§1.1 and 1.2, SchemeAndStackFoundations Layer 0 (the same two sections),
 SchemeAndStackFoundations Layer 2 (its section on divisor sequences), SchemeAndStackFoundations
 §§2.6, 3.1, 3.2, 3.3 and 3.9 and AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for
@@ -652,7 +650,7 @@ and (curv T)|_D = g|_D = 1, so 6.3 gives M; and
 (T·tl(lattice(u))^(−1))^n = tl(lattice(v)^(p^a)·lattice(u)^(−n)) = tl(lattice(w)). This is the only use
 of "every r prime to n" in admissibility.
 
-*Needs:* 6.3; 7.1; 7.2; TwistedBundlesAndHermitianPencilsPartIV 2.2.
+*Needs:* 6.3; 7.1; 7.2; TwistedBundlesAndHermitianPencilsPartIV §2.2.
 
 Locator: OAI26lib, HermitianEndpoint/LatticeRepresentatives/Compare.lean (rounded). Status: T1;
 proved in the collection's Lean development, with (EB) in universe 1 as a class hypothesis.
@@ -715,10 +713,11 @@ proved in the collection's Lean development.
 
 ### 8.3 Comparison on a jet
 
-Let k be infinite. Prove: for every D ∈ ℤ there is d₁ such that for all j ≥ 1, every line bundle C on X
-and all vector bundles B of rank a and E of rank e on X_j: if (i_j^*B)^∨ ⊗ C is regular at d₁ and
-i_j^*E ⊗ C^(−1) is regular at D, then B^⊕e hits E^⊕a at the marks of X_j. In particular (the formal
-library's form) this holds over every algebraically closed field.
+Let k be infinite, of any characteristic (8.3 does not use the characteristic p of this layer). Prove:
+for every D ∈ ℤ there is d₁ such that for all j ≥ 1, every line bundle C on X and all vector bundles
+B of rank a and E of rank e on X_j: if (i_j^*B)^∨ ⊗ C is regular at d₁ and i_j^*E ⊗ C^(−1) is regular
+at D, then B^⊕e hits E^⊕a at the marks of X_j. In particular (the formal library's form) this holds
+over every algebraically closed field.
 
 Route (T2). d₁ = −g₀ − t₀ − D, with t₀ and g₀ the tensor and generation constants of the rules on X.
 By the tensor rule i_j^*(B^∨ ⊗ E) is regular at −g₀, hence globally generated and acyclic. So B^∨ ⊗ E is
@@ -780,8 +779,7 @@ clause is the vector bundle it presents, and RankGapsOnThickCrossesPartII §15.2
 arise. With the proxy Y and the model it tracks into, this is the covering of
 TwistedBundlesAndHermitianPencilsPartIV §2.1.
 
-*Needs:* 1.1; 1.2; 3.1; 6.3; 7.2; 8.2; 8.3; TwistedBundlesAndHermitianPencilsPartIV 2.1,
-TwistedBundlesAndHermitianPencilsPartIV 2.2 and TwistedBundlesAndHermitianPencilsPartIV 2.3;
+*Needs:* 1.1; 1.2; 3.1; 6.3; 7.2; 8.2; 8.3; TwistedBundlesAndHermitianPencilsPartIV §§2.1, 2.2 and 2.3;
 RankGapsOnThickCrosses §§2.3 and 2.6; SchemeAndStackFoundations §0.29; SchemeAndStackFoundations Layer 0
 (its section on fibres, the projection formula, ranks and duality of direct images along affine and
 finite locally free morphisms); SchemeAndStackFoundations Layer 0 (its section on Frobenius on line
@@ -790,8 +788,8 @@ bundles, thickenings and fibres).
 **Checks.**
 
 - *The multiplicity is #I·p^(3q).* The jet Frobenius has rank p^(3q) = p^q·p^(2q): p^q from the jet
-  direction (τ ↦ τ^p on k[τ]/(τ^(jp))) and p^(2q) from the surface; a multiplicity #I·p^(2q) would
-  miss the jet direction.
+  direction (τ ↦ τ^(p^q) makes k[τ]/(τ^(jp^q)) free of rank p^q over k[τ]/(τ^j)) and p^(2q) from the
+  surface; a multiplicity #I·p^(2q) would miss the jet direction.
 
 Locator: OAI26lib, HermitianEndpoint/LatticeRepresentatives/Compare.lean (compare_samples); the
 pushed layers, HermitianEndpoint/PathLayers.lean. Status: T2; proved in the collection's Lean
@@ -808,14 +806,13 @@ development.
 on line bundles) and Mathlib. 6.2 uses 1.2, 6.1, RankGapsOnThickCrosses §§2.2, 2.3 and 2.8,
 RankGapsOnThickCrosses Conventions (iii) and EtaleCohomologyFoundations §F.0.4. 6.3 uses 1.2, 6.1 and 6.2.
 7.1 uses Lean's core library. 7.2 uses RankGapsOnThickCrosses §2.2. 7.3 uses 6.3, 7.1, 7.2 and
-TwistedBundlesAndHermitianPencilsPartIV 2.2. 8.1 uses AlgebraicModuliForArithmeticGeometry Layer 1 (its
+TwistedBundlesAndHermitianPencilsPartIV §2.2. 8.1 uses AlgebraicModuliForArithmeticGeometry Layer 1 (its
 section on regularity for an ample line bundle). 8.2 uses 7.2, 8.1, RankGapsOnThickCrosses §2.3 and
 SchemeAndStackFoundations Layer 0 (its sections on direct images along affine morphisms and on Frobenius
 on line bundles). 8.3 uses TwistedBundlesAndHermitianPencilsPartIII §20.1,
 AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle) and
 SchemeAndStackFoundations §§2.26 and 2.27.
-8.4 uses 1.1, 1.2, 3.1, 6.3, 7.2, 8.2, 8.3, TwistedBundlesAndHermitianPencilsPartIV 2.1,
-TwistedBundlesAndHermitianPencilsPartIV 2.2 and TwistedBundlesAndHermitianPencilsPartIV 2.3,
+8.4 uses 1.1, 1.2, 3.1, 6.3, 7.2, 8.2, 8.3, TwistedBundlesAndHermitianPencilsPartIV §§2.1, 2.2 and 2.3,
 RankGapsOnThickCrosses §§2.3 and 2.6, SchemeAndStackFoundations §0.29 and SchemeAndStackFoundations
 Layer 0 (its sections on direct images along affine morphisms and on Frobenius on line bundles).
 
@@ -980,8 +977,7 @@ Route (T2). By 1.2(iv) the restriction of the payload to D is F_a^*V ⊗ B|_D.
 - The pull-back rule from X to D (RankGapsOnThickCrosses §3.1(vii), with L|_D = 1) gives b′, and the
   tensor rule gives regularity; freeness at the marks; x-flatness by 3.1 (flat).
 
-*Needs:* 1.2; 3.1; 10.2; TwistedBundlesAndHermitianPencilsPartIV 1.1 and
-TwistedBundlesAndHermitianPencilsPartIV 2.1; RankGapsOnThickCrosses
+*Needs:* 1.2; 3.1; 10.2; TwistedBundlesAndHermitianPencilsPartIV §§1.1 and 2.1; RankGapsOnThickCrosses
 §§2.6 and 3.1; SchemeAndStackFoundations §3.3; SchemeAndStackFoundations Layer 2 (its section on top
 cohomology, Euler characteristics under injections and generically bijective maps);
 AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle, with
@@ -1021,7 +1017,7 @@ Given j, m ≥ 1, n ≥ 1 prime to p and an admissible family (g_ι):
   points, and pull-back along div, which maps marks to marks, and tensoring with B_(u_ι)|_(C_(j,m)) keep
   tracking (Conventions (ii)). So the templates sample curv T_ι = g_ι at n.
 
-*Needs:* 1.2; 7.3; 8.4; 9.2; 10.2; 10.3; TwistedBundlesAndHermitianPencilsPartIV 2.4;
+*Needs:* 1.2; 7.3; 8.4; 9.2; 10.2; 10.3; TwistedBundlesAndHermitianPencilsPartIV §2.4;
 TwistedBundlesAndHermitianPencilsPartII Conventions (i); Mathlib `exists_nat_pow_near`.
 
 **Checks.**
@@ -1067,9 +1063,7 @@ asks #k ≥ 2d and so applies to the infinite field k for every d. TwistedBundle
 the geometric form from Comp(k).
 
 *Needs:* 3.1; 4.1; 11.1; TwistedBundlesAndHermitianPencilsPartIV Conventions (v);
-TwistedBundlesAndHermitianPencilsPartIV 0.3, TwistedBundlesAndHermitianPencilsPartIV 2.4,
-TwistedBundlesAndHermitianPencilsPartIV 3.1, TwistedBundlesAndHermitianPencilsPartIV 3.2 and
-TwistedBundlesAndHermitianPencilsPartIV 12.1;
+TwistedBundlesAndHermitianPencilsPartIV §§0.3, 2.4, 3.1, 3.2 and 12.1;
 TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2; TwistedBundlesAndHermitianPencils
 Conventions (iii); TwistedBundlesAndHermitianPencils §4.4; RankGapsOnThickCrossesPartII §15.2;
 RankTestsAndBlockApproximationPartII 4.1, RankTestsAndBlockApproximationPartII 4.2,
@@ -1097,20 +1091,19 @@ library's term for the common rank of Part IV.
 9.1 uses 1.1, SchemeAndStackFoundations §§2.6, 2.26 and 4.26, SchemeAndStackFoundations Layer 0 (its
 section on Frobenius on line bundles) and Mathlib. 9.2 uses 9.1 and RankGapsOnThickCrosses §§2.6 and
 3.1. 10.1 uses SchemeAndStackFoundations §§3.2, 3.3, 3.9 and 3.10. 10.2 uses 10.1 and
-RankGapsOnThickCrosses §1.2. 10.3 uses 1.2, 3.1, 10.2, TwistedBundlesAndHermitianPencilsPartIV 1.1 and
-TwistedBundlesAndHermitianPencilsPartIV 2.1, RankGapsOnThickCrosses §§2.6 and 3.1,
-SchemeAndStackFoundations §3.3, SchemeAndStackFoundations Layer 2 (its section on top cohomology) and
+RankGapsOnThickCrosses §1.2. 10.3 uses 1.2, 3.1, 10.2, TwistedBundlesAndHermitianPencilsPartIV §§1.1
+and 2.1, RankGapsOnThickCrosses §§2.6 and 3.1, SchemeAndStackFoundations §3.3,
+SchemeAndStackFoundations Layer 2 (its section on top cohomology) and
 AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle). 11.1
-uses 1.2, 7.3, 8.4, 9.2, 10.2, 10.3, TwistedBundlesAndHermitianPencilsPartIV 2.4,
+uses 1.2, 7.3, 8.4, 9.2, 10.2, 10.3, TwistedBundlesAndHermitianPencilsPartIV §2.4,
 TwistedBundlesAndHermitianPencilsPartII Conventions (i) and Mathlib. 11.2 uses 3.1, 4.1, 11.1,
 TwistedBundlesAndHermitianPencilsPartIV Conventions (v),
-TwistedBundlesAndHermitianPencilsPartIV 0.3, TwistedBundlesAndHermitianPencilsPartIV 2.4,
-TwistedBundlesAndHermitianPencilsPartIV 3.1, TwistedBundlesAndHermitianPencilsPartIV 3.2 and
-TwistedBundlesAndHermitianPencilsPartIV 12.1, TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2,
-TwistedBundlesAndHermitianPencils Conventions (iii), TwistedBundlesAndHermitianPencils §4.4,
-RankGapsOnThickCrossesPartII §15.2 and RankTestsAndBlockApproximationPartII 4.1,
-RankTestsAndBlockApproximationPartII 4.2, RankTestsAndBlockApproximationPartII 4.3,
-RankTestsAndBlockApproximationPartII 4.4 and RankTestsAndBlockApproximationPartII 6.4.
+TwistedBundlesAndHermitianPencilsPartIV §§0.3, 2.4, 3.1, 3.2 and 12.1,
+TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2, TwistedBundlesAndHermitianPencils
+Conventions (iii), TwistedBundlesAndHermitianPencils §4.4, RankGapsOnThickCrossesPartII §15.2 and
+RankTestsAndBlockApproximationPartII 4.1, RankTestsAndBlockApproximationPartII 4.2,
+RankTestsAndBlockApproximationPartII 4.3, RankTestsAndBlockApproximationPartII 4.4 and
+RankTestsAndBlockApproximationPartII 6.4.
 
 ## Layer 4: the exclusion statement from bounded exponent
 
@@ -1141,8 +1134,7 @@ not matter. Over an algebraically closed k, the formal library's form, this step
 TwistedBundlesAndHermitianPencilsPartIV §0.4, the case of §0.7 for smooth integral schemes.
 
 *Needs:* TwistedBundlesAndHermitianPencils §§3.1, 4.3 and 4.4;
-TwistedBundlesAndHermitianPencilsPartIV 0.3, TwistedBundlesAndHermitianPencilsPartIV 0.4 and
-TwistedBundlesAndHermitianPencilsPartIV 0.7; RankGapsOnThickCrosses §§1.3 and 2.8.
+TwistedBundlesAndHermitianPencilsPartIV §§0.3, 0.4 and 0.7; RankGapsOnThickCrosses §§1.3 and 2.8.
 
 **Checks.**
 
@@ -1164,7 +1156,7 @@ with underlying morphism Q. Then the bound holds for (f, ℓ, q_B) (TwistedBundl
 with constant κ·c_Δ: c_Δ is the scalar of Δ, and κ is given by bounded exponent at the degree A that
 compression gives for (the panel of B, Δ). The panel of B has U.X smooth over k, as the geometric form
 of compression asks (TwistedBundlesAndHermitianPencilsPartIV §12.1 derives that form from the
-compression statement); by 11.2(b) that form holds for it.
+compression statement).
 
 Route (T1 given the cited statements).
 
@@ -1183,7 +1175,7 @@ Route (T1 given the cited statements).
 - (5) 12.1 with u = c_Δ: b = |x|·c_Δ has 1 ≤ b ≤ κ·c_Δ and b·β_ζ(v) = 0.
 
 *Needs:* 12.1; TwistedBundlesAndHermitianPencils §§3.1, 4.3 and 4.4;
-TwistedBundlesAndHermitianPencilsPartIV 0.3 and TwistedBundlesAndHermitianPencilsPartIV 12.1;
+TwistedBundlesAndHermitianPencilsPartIV §§0.3 and 12.1;
 TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2; RankGapsOnThickCrosses §§1.3
 and 2.8; RankGapsOnThickCrossesPartII §§15.2 and 15.3.
 
@@ -1219,7 +1211,7 @@ the p^n-power Frobenius of a model, and models give the same germ for all suffic
 an endomorphism f of the pair with underlying morphism F_n, 12.2 gives the bound for (f, ℓ, p^n).
 
 *Needs:* 12.2; TwistedBundlesAndHermitianPencils §§3.1, 4.1, 4.3, 4.4 and 4.5;
-TwistedBundlesAndHermitianPencilsPartIV 12.1; TwistedBundlesAndHermitianPencilsPartIII §25.1;
+TwistedBundlesAndHermitianPencilsPartIV §12.1; TwistedBundlesAndHermitianPencilsPartIII §25.1;
 RankGapsOnThickCrosses §§1.2 and 1.4;
 RankGapsOnThickCrossesPartII §15.3.
 
@@ -1261,7 +1253,7 @@ gives Excl(p).
 
 *Needs:* 12.3; RankGapsOnThickCrossesPartII §§8.3, 14.3, 15.1 and 15.3; RankTestsAndBlockApproximation
 §§6.2 and 8.7; PlanarPricesInPositiveCharacteristic §6.4; TwistedBundlesAndHermitianPencils §§3.1 and 4.5;
-TwistedBundlesAndHermitianPencilsPartIV 12.1; TwistedBundlesAndHermitianPencilsPartIII §25.1.
+TwistedBundlesAndHermitianPencilsPartIV §12.1; TwistedBundlesAndHermitianPencilsPartIII §25.1.
 
 Locator: OAI26lib, BoundedGerbeExponent/UniformBound.lean (boundedExponent, exclusion), with the inputs at
 their lines of use in BoundedGerbeExponent/Arithmetic.lean; closed in Assembly/TateSurface.lean
@@ -1276,17 +1268,16 @@ Lean development.
 ### Dependencies
 
 12.1 uses TwistedBundlesAndHermitianPencils §§3.1, 4.3 and 4.4,
-TwistedBundlesAndHermitianPencilsPartIV 0.3, TwistedBundlesAndHermitianPencilsPartIV 0.4 and
-TwistedBundlesAndHermitianPencilsPartIV 0.7 and RankGapsOnThickCrosses §§1.3 and 2.8. 12.2 uses 12.1,
-TwistedBundlesAndHermitianPencils §§3.1, 4.3 and 4.4, TwistedBundlesAndHermitianPencilsPartIV 0.3 and
-TwistedBundlesAndHermitianPencilsPartIV 12.1, TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2,
-RankGapsOnThickCrosses §§1.3 and 2.8
+TwistedBundlesAndHermitianPencilsPartIV §§0.3, 0.4 and 0.7 and RankGapsOnThickCrosses §§1.3 and 2.8.
+12.2 uses 12.1, TwistedBundlesAndHermitianPencils §§3.1, 4.3 and 4.4,
+TwistedBundlesAndHermitianPencilsPartIV §§0.3 and 12.1, TwistedBundlesAndHermitianPencilsPartIII §§24.1
+and 24.2, RankGapsOnThickCrosses §§1.3 and 2.8
 and RankGapsOnThickCrossesPartII §§15.2 and 15.3. 12.3 uses 12.2, TwistedBundlesAndHermitianPencils
-§§3.1, 4.1, 4.3, 4.4 and 4.5, TwistedBundlesAndHermitianPencilsPartIV 12.1,
+§§3.1, 4.1, 4.3, 4.4 and 4.5, TwistedBundlesAndHermitianPencilsPartIV §12.1,
 TwistedBundlesAndHermitianPencilsPartIII §25.1, RankGapsOnThickCrosses §§1.2 and 1.4 and
 RankGapsOnThickCrossesPartII §15.3. 12.4 uses 12.3, RankGapsOnThickCrossesPartII §§8.3, 14.3, 15.1 and
 15.3, RankTestsAndBlockApproximation §§6.2 and 8.7, PlanarPricesInPositiveCharacteristic §6.4,
-TwistedBundlesAndHermitianPencils §§3.1 and 4.5, TwistedBundlesAndHermitianPencilsPartIV 12.1 and
+TwistedBundlesAndHermitianPencils §§3.1 and 4.5, TwistedBundlesAndHermitianPencilsPartIV §12.1 and
 TwistedBundlesAndHermitianPencilsPartIII §25.1.
 
 ## Downstream consumers
