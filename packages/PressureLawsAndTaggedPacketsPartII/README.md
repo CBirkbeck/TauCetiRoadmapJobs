@@ -574,7 +574,7 @@ Route of (a) and (b) (outline).
 
 Route of (c) (T1 from 2.9 and (a)). By 2.9 there is a formula F for (S, K); (a) applied to F gives the costs.
 
-*Needs:* §§1.3, 1.5, 2.6, 2.7, 2.9 and 3.10; ArithmeticTensorProductFormulaPartII §§4.2, 4.4, 4.6, 6.1–6.5 and 9.1.
+*Needs:* §§1.3, 1.5, 1.13, 2.6, 2.7, 2.9 and 3.10; ArithmeticTensorProductFormulaPartII §§4.2, 4.4, 4.6, 6.1–6.5 and 9.1.
 
 Locators: OAI26lib AE/Result.lean (cost, costs, Config.exists_costs) and the files of AE named in the route; EllipticRank/Apex/Bank/FromScene.lean (from_scene) composes 2.9 with (a) as in (c); proved in the collection's Lean development.
 
@@ -595,12 +595,12 @@ This section compares; it states no target. Sections 3.1.2–3.1.4 and 3.4.1–3
 3. The cap (3.2) (p. 116) becomes pf, arch_le with fees, arch_held and cert; there is no activation.
 4. diag and pair are equalities at every flavour; the manuscript states the copying inequality (3.1.4; 3.4.2, p. 175).
 5. The basis formula for several rows of 3.4.4 (p. 179), with its greedy choice of a basis, has no counterpart in the library restated here or in ArithmeticTensorProductFormulaPartII. The library has one row (ArithmeticTensorProductFormulaPartII §7.4), increment inequalities and two-part splits.
-6. The free operations of Definition 3.56 (p. 177) use linear programming duality in a whole apartment; Free (1.5) has weakening at one site, products at a common site, and convex combination on the core line only.
+6. The free operations stated after Definition 3.56 (p. 177) use linear programming duality in a whole apartment; Free (1.5) has weakening at one site, products at a common site, and convex combination on the core line only.
 7. 3.4.7 (Passing to ordered limits) and 3.4.8 (Exact pressure for equidistributed residues), p. 184, have no counterpart in the library restated here.
 8. The ν_t of Definition 3.57 (p. 178) has the factor 2/t, the measure of ArithmeticTensorProductFormulaPartII §1.1.
 9. Sensors sit on the core line, records keep only partitions, and places are embeddings.
 
-*Needs:* §§1.3, 1.5, 2.7 and 2.9.
+*Needs:* §§1.3, 1.5, 2.7, 2.9 and 3.11.
 
 Locators: OAI26RHE 3.1.2 (p. 115), 3.1.3 (p. 117), 3.1.4 (p. 119), Theorem 3.5 (p. 114), 3.4.1 (p. 173) to 3.4.8 (p. 184).
 
@@ -612,7 +612,7 @@ The wire of two records, whose cost along a representative is the step distance 
 
 ### Dependencies
 
-3.10 needs 1.2–1.5, 2.6 and ArithmeticTensorProductFormulaPartII §§3.3, 3.5, 4.1, 5.1–5.4 and 6.1–6.5. 3.11 needs 1.3, 1.5, 2.6, 2.7, 2.9, 3.10 and ArithmeticTensorProductFormulaPartII §§4.2, 4.4, 4.6, 6.1–6.5 and 9.1; its clause (c) is the one that needs 2.9. 3.12 needs 1.3, 1.5, 2.7 and 2.9.
+3.10 needs 1.2–1.5, 2.6 and ArithmeticTensorProductFormulaPartII §§3.3, 3.5, 4.1, 5.1–5.4 and 6.1–6.5. 3.11 needs 1.3, 1.5, 1.13, 2.6, 2.7, 2.9, 3.10 and ArithmeticTensorProductFormulaPartII §§4.2, 4.4, 4.6, 6.1–6.5 and 9.1; its clause (c) is the one that needs 1.13 and 2.9. 3.12 needs 1.3, 1.5, 2.7, 2.9 and 3.11.
 
 ## Downstream consumers
 
