@@ -1,6 +1,6 @@
 # Roadmap: pressure laws and tagged packets, part IV
 
-**Summary.** The programme this roadmap serves ends in three results that the source collection's formal assemblies reach from named inputs: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (ZerosOfEllipticLFunctions); the rank of such a curve equals the order of its L-function at s = 1 (RankAndOrderOfVanishing); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TateShafarevichFiniteness). It serves them through PressureLawsAndTaggedPackets, whose pressure laws, harvest, rebates and Gaussian coupons it proves for setups built here, and through the later parts of that family, PressureLawsAndTaggedPacketsPartV to PressureLawsAndTaggedPacketsPartXII, which build packet estimates on these instances; it proves none of the three results.
+**Summary.** The programme this roadmap serves ends in three results that the source collection's formal assemblies reach from named inputs: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (ZerosOfEllipticLFunctions); the rank of such a curve equals the order of its L-function at s = 1 (RankAndOrderOfVanishing); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TateShafarevichFiniteness). It serves them through PressureLawsAndTaggedPackets, whose pressure laws, harvest, rebates and Gaussian coupons it proves for setups built here, and through the later parts of that family, PressureLawsAndTaggedPacketsPartV to PressureLawsAndTaggedPacketsPartXII, which are planned to build packet estimates on these instances; it proves none of the three results.
 
 It is the fourth of twelve parts restating the formal library behind the pressure chapter of a machine-written manuscript on the Riemann hypothesis for elliptic curves over ℚ. PressureLawsAndTaggedPackets states its interfaces as conditions on a *setup*: desks over a number field K, a cost Q(v, s, t) for every context of desks, place or none v, starts s and test t (a *flow*), tickets, heights and worlds at the finite places. Here costs C over a scene S and K give *reels*, families of charged configurations indexed by clocks and priced along a horizon filter; ready reels are *stations*; a *kit* of C prices tapes of probes at none and at every finite place and gives each station a world. The setup of a kit has the stations as desks and takes its heights from a tight credit on the monoid of stations; an *estate* makes the labs at the finite places those of arenas of C.
 
@@ -20,9 +20,9 @@ Below, Layer 1 derives the calculus of the flow laws; Layer 2 builds kits, their
   - OAI26RHE is the manuscript, cited by printed numbers. OAI26lib is its formal library at commit 25d68c0; its locators are paths followed by declaration names in plain type, abbreviated RC = lean/OAI/NumberTheory/RankCircuits, DT = RC/DeskTheory, AN = RC/Analytic, RP = RC/Rectangle/Probe and WI = lean/OAI/NumberTheory/EllipticRank/Apex/Wind. They are the library's names, not Lean names of this roadmap. Both texts are machine-written and unrefereed.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections and earlier sections. *T2*: the statement is exact; the route is an outline naming the library's steps in order with what each takes, and the detailed proof is the collection's at the files named. "Proved in the collection's Lean development" means that the library has a declaration with a closed term for the statement; nothing is built here, and no statement rests on the library being free of sorry. A section that only defines has status *definitions*.
   - The class names Probing, Grading, Angular, Sensors, Laws, Harvest, Rebates, Gaussian and Destruction are those of PressureLawsAndTaggedPackets §§2.2–2.11; WAPI (the world and tag rules) is that of PressureLawsAndTaggedPackets §2.1, and the prism statement PrismAPI that of PressureLawsAndTaggedPacketsPartIII 3.7.
-- **Numbering.** The filed text of this roadmap numbers its sections §1–§11; other parts of the family cite those numbers. Here the minor id is the filed number:
+- **Numbering.** Other parts of the family cite the sections of this roadmap as §1–§11; here the minor id is that number:
 
-  | Filed | Here | Subject |
+  | Cited as | Here | Subject |
   | --- | --- | --- |
   | §1 | 1.1 | consequences of the flow laws |
   | §§2–3 | 2.2–2.3 | kits, estates and the theorem; the four classes |
@@ -32,7 +32,7 @@ Below, Layer 1 derives the calculus of the flow laws; Layer 2 builds kits, their
   | §2(b) | 2.12(a) | the pressure laws for costs with arenas |
   | — | 4.12 | every interface for the setup of a kit |
 
-  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The filed clause labels are kept, except that the filed §2(b) is 2.12(a), since it needs the four classes of 2.3, which need the definitions of 2.2; the added clauses are 1.1(o), 2.2(o), 2.2(c), 2.12(b), 3.6(c), 3.7(b), 4.9(b), 5.10(g) and 5.11(b), with the API bullets.
+  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The clause labels are those the other parts cite, except that §2(b) is 2.12(a), since it needs the four classes of 2.3, which need the definitions of 2.2; the clauses 1.1(o), 2.2(o), 2.2(c), 2.12(b), 3.6(c), 3.7(b), 4.9(b), 5.10(g) and 5.11(b), and the API bullets, have no counterpart in that numbering.
 - **Fields and places.** As in PressureLawsAndTaggedPackets (Conventions): K, L, F are number fields, n_K = [K : ℚ], wt_K = 1/n_K, R_K = log|d_K|/n_K, Arch K is the set of ring maps K → ℂ, har_σ(x) = Re σ(x) + Im σ(x) is the Hartley coordinate, and a finite place is v = (p, ι_v) with ι_v : K → ℂ_p a ring map. p is *unramified* in K when p ∤ d_K. For K Galois and v : K → ℂ_p, Frob_v is the Frobenius element of PressureLawsAndTaggedPacketsPartIII 3.6(a), and products in Gal(K/ℚ) are compositions: v ∘ Frob_v^j σ is x ↦ v(Frob_v^j(σ(x))).
 - **Bands.** A band b = (a, b) has 0 < a < b, with ℓ_b = log(b/a) and μ_b = 1/a − 1/b; rangeLog f = log#range(f) (PressureLawsAndTaggedPackets, Conventions).
 - **Tests and flows.** Reads, tests, ≤ on tests, flows, contexts, Q_c, ent_c, reveals and the flow laws are those of PressureLawsAndTaggedPackets §§1.6–1.8. For a test t on Ω and g : Ω′ → Ω, t∘g is t pulled back along g. Starts are maps s : I → ℝ; s + x adds x to every start and (d)_i is the constant start d.
@@ -57,9 +57,9 @@ The definitions are these, for a test t on a set Ω (PressureLawsAndTaggedPacket
 
 **Statement.** Let a flow satisfy the flow laws (PressureLawsAndTaggedPackets §1.8); let c, c′ be contexts with desks indexed by I and I′, e_i the entropy e of the i-th desk of c, v a place or none, s, s′ starts, t, u tests, Q = Q_c and ent = ent_c.
 
-(o) *The order on tests.* ≤ is reflexive and transitive; 0 ≤ T; S ≤ S + T and T ≤ S + T; S + T ≤ U if and only if S ≤ U and T ≤ U; pull-backs and shifts preserve ≤; T ≤ T shifted by x for x ≥ 0; exact(d, f) ≤ T if and only if T determines f at depth d, so exact(d, f) ≤ exact(e, f) for d ≤ e; a test pulled back along a constant map is ≤ every test; every test is bounded by some d, and boundedness passes to pull-backs and, with d + x, to shifts by x. The tests 0 and exact(d, id_A) are additive, and additive tests are closed under sums, shifts and pull-backs along additive maps.
+(o) *The order on tests.* Reflexivity of ≤, S ≤ S + T, the preservation of ≤ by pull-backs and the determination of a map by its exact read at every lower depth are PressureLawsAndTaggedPackets §1.6, cited. Further: ≤ is transitive; 0 ≤ T; T ≤ S + T; S + T ≤ U if and only if S ≤ U and T ≤ U; shifts preserve ≤; T ≤ T shifted by x for x ≥ 0; exact(d, f) ≤ T if and only if T determines f at depth d, so exact(d, f) ≤ exact(e, f) for d ≤ e by those lower depths; a test pulled back along a constant map is ≤ every test; every test is bounded by some d, and boundedness passes to pull-backs and, with d + x, to shifts by x. The tests 0 and exact(d, id_A) are additive, and additive tests are closed under sums, shifts and pull-backs along additive maps.
 
-(a) Q(v, s, t) ≥ 0; t ≤ u gives Q(v, s, t) ≤ Q(v, s, u); t ≤ reveals(s) gives Q(v, s, t) = 0; u ≤ t + reveals(s) gives Q(v, s, t + u) = Q(v, s, t).
+(a) Q(v, s, t) ≥ 0 (PressureLawsAndTaggedPackets §1.8, cited); t ≤ u gives Q(v, s, t) ≤ Q(v, s, u); t ≤ reveals(s) gives Q(v, s, t) = 0; u ≤ t + reveals(s) gives Q(v, s, t + u) = Q(v, s, t).
 
 (b) For s ≤ s′, Q(v, s, reveals(s′)) = Σ_i (s′_i − s_i)·e_i. If s_i ≤ d for all i, then Q(v, s, exact(d, f)) = Σ_i (d − s_i)·e_i for injective f, and Q(v, s, t) ≤ Σ_i (d − s_i)·e_i for t bounded by d.
 
@@ -69,17 +69,17 @@ The definitions are these, for a test t on a set Ω (PressureLawsAndTaggedPacket
 
 (e) On the product context c × c′ with starts (s, s′), t∘pr₁ costs Q_c(v, s, t) and u∘pr₂ costs Q_c′(v, s′, u). Let t be an additive test on an abelian group A, f : Ω_c → A and g : Ω_c′ → A. For h : Ω_c → A with t∘h ≤ reveals_c(s) and every test u′ on Ω_c, Q_c(v, s, t∘(f + h) + u′) = Q_c(v, s, t∘f + u′). For every test u on Ω_c′, Q_c(v, s, t∘f) + Q_c′(v, s′, u) ≤ Q_(c×c′)(v, (s, s′), t∘(f ⊕ g) + u∘pr₂), with equality when t is bounded by some d ≤ s′_i for all i; in particular Q_c(v, s, t∘f) ≤ Q_(c×c′)(v, (s, s′), t∘(f ⊕ g)).
 
-(f) ent(f) ≥ 0; ent(f) ≤ ent(g) when g(y) = g(y′) implies f(y) = f(y′); ent(h∘f) ≤ ent(f), with equality for injective h; constant maps have ent 0; ent(f) = Σ_i e_i for injective f and ent(f) ≤ Σ_i e_i always; ent(y ↦ (f(y), g(y))) ≤ ent(f) + ent(g); on c × c′, ent((y, y′) ↦ (f(y), g(y′))) = ent_c(f) + ent_c′(g); for f : Ω_c → A, g : Ω_c′ → A (A an abelian group) and every u on Ω_c′, ent_c(f) + ent_c′(u) ≤ ent_(c×c′)((y, y′) ↦ (f(y) + g(y′), u(y′))); every desk has e ≥ 0.
+(f) ent(f) ≥ 0, and so every desk has e ≥ 0 (PressureLawsAndTaggedPackets §1.8, cited); ent(f) ≤ ent(g) when g(y) = g(y′) implies f(y) = f(y′); ent(h∘f) ≤ ent(f), with equality for injective h; constant maps have ent 0; ent(f) = Σ_i e_i for injective f and ent(f) ≤ Σ_i e_i always; ent(y ↦ (f(y), g(y))) ≤ ent(f) + ent(g); on c × c′, ent((y, y′) ↦ (f(y), g(y′))) = ent_c(f) + ent_c′(g); for f : Ω_c → A, g : Ω_c′ → A (A an abelian group) and every u on Ω_c′, ent_c(f) + ent_c′(u) ≤ ent_(c×c′)((y, y′) ↦ (f(y) + g(y′), u(y′))).
 
 Route (T1).
 - Three facts on a convex φ : ℝ → ℝ. If φ(x + a(y − x)) ≤ C + a·D for every a ≥ 1, then φ(y) ≤ φ(x) + D: y lies between x and x + a(y − x), so φ(y) ≤ (1 − 1/a)φ(x) + C/a + D, and a → ∞. If φ is constant, equal to k, on [d, ∞), then k ≤ φ(0): otherwise the slopes of φ would decrease across d. A convex φ bounded above on ℝ is constant.
 - (o) From the definitions of PressureLawsAndTaggedPackets §1.6: the relation Can of a sum contains those of its summands, a read determined at depth e is determined at every lower depth, and a constant map is determined by every test.
-- (a) The laws empty and mono, using t ≤ u ≤ u + reveals(s).
+- (a) Nonnegativity is cited; the rest is the laws empty and mono, using t ≤ u ≤ u + reveals(s).
 - (b) The law ready at t = 0. For injective f, exact(d, f) and reveals((d)_i) are each ≤ the other (each symbol is a function of the identity, which f determines), and a test bounded by d is ≤ reveals((d)_i).
 - (c) x ↦ Q(v, s + x, t shifted by x) is convex by the law convex (every start moving) and bounded above by (b): with D above every s_i and t bounded by E, by Σ_i (max(D, E) − s_i)·e_i. So it is constant.
 - (d) The first clause is the law aligned at starts 0 moved by (c). For the second, z ↦ Q(v, s, t + u shifted by z) is convex (starts fixed); for a ≥ 1 and E above the starts, the depths of t and d, t + u shifted by ax is ≤ reveals((E)_i) + exact(E + ax, f), so by ready and the first clause its cost is at most Σ_i (E − s_i)·e_i + ax·ent(f), and the first fact on convex functions gives the claim. The third clause is the second applied to u shifted by −x, with (a).
 - (e) The law prod with one test 0 gives the first sentence. Additivity gives t∘(f + h) ≤ t∘f + t∘(−h) and t∘f ≤ t∘(f + h) + t∘h, and t∘(−h) ≤ t∘h, a constant being free; (a) then gives the second. In the bounded case t∘g∘pr₂ ≤ reveals(s′), so the second sentence on c × c′ for f∘pr₁ and h = g∘pr₂, with prod, gives equality. In general move the starts of c′ by x and shift u∘pr₂ by x: the cost is convex in x (law convex), constant for large x, where it equals the bounded case, by (c) on c′; the second fact on convex functions at x = 0 gives the inequality.
-- (f) ent(f) = Q(none, 0, exact(1, f)). Monotonicity is (a), exact(1, f) being ≤ exact(1, g) when f factors through g; injective f is (b). For pairs, exact(1, (f, g)) and exact(1, f) + exact(1, g) are each ≤ the other, and the third clause of (d) with x = 1 applies, exact(0, g) being ≤ reveals(0). Products are the law prod; the last inequality is (e) for the exact read at depth 1 of the identity of A, which is additive; and e = ent(id) ≥ 0.
+- (f) ent(f) = Q(none, 0, exact(1, f)). Monotonicity is (a), exact(1, f) being ≤ exact(1, g) when f factors through g; injective f is (b). For pairs, exact(1, (f, g)) and exact(1, f) + exact(1, g) are each ≤ the other, and the third clause of (d) with x = 1 applies, exact(0, g) being ≤ reveals(0). Products are the law prod; the last inequality is (e) for the exact read at depth 1 of the identity of A, which is additive; and e = ent(id), so e ≥ 0 by the cited nonnegativity of ent.
 
 The flow entropy is a price, not a Shannon entropy: (f) is its whole calculus here, and the entropy inequalities of probability are not used.
 
@@ -130,7 +130,7 @@ Let K be a number field, S a scene (PressureLawsAndTaggedPackets §1.1) and C co
 
 (c) Without the hypothesis WAPI, (a) holds: for costs C over (S, K) with Arenas for C some kit of C has an estate.
 
-The filed clause (b) of this section, the pressure laws for the setup of that kit, needs the four classes of 2.3 and is 2.12(a).
+The clause that the other parts cite as §2(b), the pressure laws for the setup of that kit, needs the four classes of 2.3 and is 2.12(a).
 
 API.
 - *Prices of rolls are limits.* For a roll x and good T, the price of x at w under T is the limit along the horizon of the bills at w of its trials under T; the price is monotone in T, its cold price under 0 is 0, its price at fin(v) is at most its cold price, and the sum over a finite set s of finite places of (cold price − price at fin(v)) is at most the sum over σ of (price at arch(σ) − cold price), as the law pf of the costs (DT/Roll.lean, Roll.tendsto, Roll.mono, Roll.cold_zero, Roll.fin_le, Roll.pf).
@@ -234,7 +234,8 @@ This layer proves the corollaries of the prime number theorem on windows of log 
 Route (T1).
 - (a) The sum is W(t + y) − W(t + x), and W(t + z)/e^t → e^z. For the prime take x < z < y: the sum over (t + x, t + z] tends to e^z − e^x > 0, so it is positive for large t.
 - (b) For y ≤ x the window is empty. For x < y cut it into n windows of logarithmic length δ = (y − x)/n; on the k-th, starting at t + x_k, 1/p lies between e^(−(t+x_k+δ)) and e^(−(t+x_k)), and by (a) the sum of log p there is e^(t+x_k)·(e^δ − 1)·(1 + o(1)). So every limit point lies between n·(1 − e^(−δ)) and n·(e^δ − 1), and both tend to y − x as n → ∞.
-- A second route for (b): AnalyticNumberTheoryPartI §0.8 gives |Σ_(p≤X) (log p)/p − log X − E| < 1/(2 log X) for X ≥ 319, so the window sum is (y − x) + O(1/t) for x < y.
+
+Compared, not used: AnalyticNumberTheoryPartI §0.8 gives |Σ_(p≤X) (log p)/p − log X − E| < 1/(2 log X) for X ≥ 319, from which the window sum of (b) is (y − x) + O(1/t) for x < y, an explicit form of (b).
 
 *Needs:* Mathlib `Chebyshev.theta`, `Chebyshev.tendsto_theta_div_atTop`.
 
@@ -294,7 +295,7 @@ Let K be Galois over ℚ.
 
 (c) Without hypothesis: every setup over (K, S) with Laws has Harvest, and for C with Arenas for C some setup over (K, S) has Laws and Harvest.
 
-Route of (a) (T2): the branch kernels of a prism and their products of powers (PressureLawsAndTaggedPacketsPartIII 4.9(a)) and its overlaps at p ∤ d_K (PressureLawsAndTaggedPacketsPartIII 3.7, consequences: e_j·μ = p^(−j)·log p, and c((j, σ), (j′, Frob_v^m σ)) = e_(j′) for j < j′ = j + m). A prism at (v, max(j, 0)) with μ < 1 has the nodes (0, σ) and (j, Frob_v^j σ) with overlap e_(max(j,0)), of mesh toll(p, j); a tag of order m along the second gives the bound at the first (DT/Shadow.lean, norm_shift, norm_tag).
+Route of (a) (T2): the branch kernels of a prism and their products of powers (PressureLawsAndTaggedPacketsPartIII 4.9(a)) and its overlaps at p ∤ d_K (PressureLawsAndTaggedPacketsPartIII 3.7, consequences: e_j·μ = p^(−j)·log p, and c((j, σ), (j′, Frob_v^m σ)) = e_(j′) for j < j′ = j + m). For j ≠ 0, a prism at (v, max(j, 0)) with μ < 1 has the distinct nodes (0, σ) and (j, Frob_v^j σ) with overlap e_(max(j,0)), of mesh toll(p, j); a tag of order m along the second gives the bound at the first. For j = 0 the two nodes coincide (c(i, i) = 0): a tag of order m ≥ 1 there puts the element in the branch ideal of that node, so its evaluation there is 0, and m = 0 is the bound 1 (DT/Shadow.lean, norm_shift, norm_tag).
 
 Route of (b) (T2). Fix a desk x, a separated finite family e of entries (PressureLawsAndTaggedPackets §2.6) and f = (f_j)_(j∈J) with every coordinate tagged by every entry; the image desk of Grading carries the tags, so f may be taken injective on labels (DT/Sky.lean; DT/Soil.lean).
 1. *Rewards* (DT/Palette.lean). For a band b and k > 1: if p is unramified, p^j·(a/k, k·b) lies inside the band of e_i and Frob_v^j σ is the colour of e_i, then σ ∘ f has at v the reward (order of e_i)·toll(p, j)/(b + (b − a)/(2(k − 1))) on b (PressureLawsAndTaggedPackets §2.5), by (a).
@@ -318,7 +319,7 @@ Locators: OAI26lib DT/Shadow.lean (toll, norm_shift, norm_tag), DT/Bloom.lean (h
 **Checks.**
 
 - *Order 0.* For m = 0 the bound of (a) is 1, which holds for every f: |v ∘ σ ∘ f| ≤ 1 on O_K, the symbol is bounded by the maximum of |f| and cell projections are contractions.
-- *The toll is capped at shift 0.* For j ≤ 0 the overlap of the nodes (0, σ) and (j, Frob_v^j σ) is e_0, of mesh log p, so (a) gives p^(−m) there; the variant p^(−j)·log p would give p·log p at j = −1 and the bound p^(−pm), which the prism does not give.
+- *The toll is capped at shift 0.* For j < 0 the overlap of the distinct nodes (0, σ) and (j, Frob_v^j σ) is e_0, of mesh log p, so (a) gives p^(−m) there (at j = 0 the nodes coincide, and a tag of order m ≥ 1 gives the value 0, below p^(−m)); the variant p^(−j)·log p would give p·log p at j = −1 and the bound p^(−pm), which the prism does not give.
 
 ### 3.7 The rebates
 
@@ -486,7 +487,7 @@ Route.
 - (b) (T1), by the change of variables p = r·dir(x) (r > 0, x a slope; Jacobian r^d) on {p_∗ > 0}. For measurable g ≥ 0, √(2π)·∫ max(p_∗, 0)·g(slope p) dγ(p) = ∫ g(x)·|dir x|^(−(d+2))·[√(2π)·(2π)^(−(d+1)/2)·∫_0^∞ u^(d+1)·e^(−u²/2) du] dx after r ↦ r/|dir x|, and the bracket is c (put r = √(2π)·u in its definition); g = 1 gives total mass √(2π)·∫ max(p_∗, 0) dγ = 1. The density is positive and K has interior, so mass(K) > 0; boundaries are null by Mathlib `Convex.addHaar_frontier`, angular being absolutely continuous. The bounds on c follow from (g): Γ((d+2)/2)/π^(d/2) is at least 0.18 for every d ≥ 0 and at most (d + 1)^(d+2).
 - (c) (T1). By Tonelli and the linear change p = (√(2π)/r)·g at each r, ∫ f dΛ = ∫ f(p)·[∫_0^∞ (r/√(2π))^(d+1)·(2π)^(−(d+1)/2)·e^(−r²|p|²/(4π)) dr] dp for measurable f ≥ 0 with f(0) = 0, and r ↦ r/|p| turns the bracket into c/|p|^(d+2). This is ArithmeticTensorProductFormulaPartII §1.4(g) at n = d + 1, its constant being c by (g). The second formula is the change of variables.
 - (d) (T1). (b) for g = 1_K·(H ∘ dir): max(p_∗, 0)·H(dir(slope p)) = H(p) on {p_∗ > 0}, and cone(K) meets {p_∗ ≤ 0} in 0 only.
-- (e) (T1 given the addition). The section this roadmap adds to LowRankRandomizedAndTensorApproximation Layer 3 (Exact supplier contracts), with N the normals and C = cone(K) by (a), multiplied by √(2π), gives √(2π)·∫_(cone K) (h_V − h_U) dγ, which is the right side by (d) for H = h_V − h_U.
+- (e) (T1 given the addition). The section this roadmap adds to LowRankRandomizedAndTensorApproximation Layer 3 (Exact supplier contracts), on the inner product space Mom with N the normals, C = cone(K) by (a) and the pair of finite sets U′ ⊆ V′, multiplied by √(2π), gives √(2π)·∫_(cone K) (h_V − h_U) dγ, which is the right side by (d) for H = h_V − h_U.
 - (f) (T1). chamber(normals(K)) is the interior of cone(K) by (a), and the boundary of the cone lies in finitely many hyperplanes, so weight(normals(K)) = √(2π)·∫_(cone K) max(p_∗, 0) dγ, which is mass(K) by (d) with H = max(p_∗, 0); the chart identifies the momentum space of G with Mom isometrically (WI/Chart.lean, mom). The library compares two limits instead: weight(N) is the limit of w({H} ∪ {0} ∪ t·N) − w({0} ∪ t·N) (DT/Aperture.lean), and (e) with U = {0}, V = {0, p ↦ p_∗} gives mass(K).
 - (g) (T1). Mathlib `integral_rpow_mul_exp_neg_mul_rpow` at p = 2, q = d + 1 and b = 1/(4π) gives ∫_0^∞ r^(d+1)·e^(−r²/(4π)) dr = (1/2)·Γ((d+2)/2)·(4π)^((d+2)/2), and (2π)^(−(d+1)) times it is Γ((d+2)/2)·π^(−d/2). Under √(2π)·max(p_∗, 0)·γ the coordinate p_∗ has the density t·e^(−t²/2) on t > 0, the chi law of degree 2 and scale 1 (StandardDistributions §10.4), so p_∗ = √V with V of law χ²(2), independent of Z = (p_i)_i, a standard Gaussian vector; hence slope(p) = √(2/V)·(Z/√2) has the law of StandardDistributions §11.1 with ν = 2, m = 0 and S = I/2 (Tau Ceti `TauCeti.Probability.hasLaw_multivariateT_of_gaussian_chiSquared`), whose density Γ((d+2)/2)·π^(−d/2)·(1 + ‖x‖²)^(−(d+2)/2) (Tau Ceti `TauCeti.Probability.multivariateTMeasure_eq_withDensity`) is that of angular.
 
@@ -496,7 +497,7 @@ Against the manuscript: OAI26RHE Definition 3.141 (p. 288) takes a sector to be 
 
 Locators: OAI26lib WI/Sector.lean (Mom, Slope, dir, slope, Poly, Sector, Sector.cone, Sector.box), WI/Faces.lean (Sector.faces, cone_faces, cone_closed, cone_convex, interior_cone_faces), WI/Chart.lean (Chart, mom, dual), WI/Angular.lean (normalizer, dens, angular, Sector.mass), WI/Mass.lean (Sector.mass_pos, Sector.mass_le, angular_frontier, normalizer_upper), WI/Radial.lean (normalizer_lower), WI/Gaussian.lean, WI/Momentum.lean, WI/Polar.lean, WI/Tilt.lean, WI/Width.lean (width_limit), WI/Rect.lean (rect, Sector.ofRect, Sector.cone_rect), WI/Fresh.lean (weight_eq_mass); (a)–(f) proved in the collection's Lean development; (g) written here.
 
-*Status:* definitions; (a)–(d), (f) and (g) T1, the bounds on c in (b) through (g) (the filed text gives them status T2, with the library's route); (e) T1 given the addition to LowRankRandomizedAndTensorApproximation.
+*Status:* definitions; (a)–(d), (f) and (g) T1, the bounds on c in (b) through (g), and T2 along the library's route (WI/Mass.lean, normalizer_upper; WI/Radial.lean, normalizer_lower); (e) T1 given the addition to LowRankRandomizedAndTensorApproximation.
 
 **Checks.**
 
@@ -507,7 +508,7 @@ Locators: OAI26lib WI/Sector.lean (Mom, Slope, dir, slope, Poly, Sector, Sector.
 
 ### 5.11 Fresh sector desks
 
-Let C be costs over (S, F), a a chart of S on the Euclidean space of ι with frame G, K a sector and α finite and nonempty. The *fresh sector reel* is the crown reel of 2.3(c) for N = normals(K), promoted to a ready reel (DT/Aperture.lean); it is ready, so it is a station on α, the *fresh sector station*.
+Let C be costs over (S, F), a a chart of S on the Euclidean space of ι with frame G, K a sector, A any set of forms that cuts it out as in 5.10 (the library fixes one such A), normals(K) being those of A, and α finite and nonempty. The *fresh sector reel* is the crown reel of 2.3(c) for N = normals(K), promoted to a ready reel (DT/Aperture.lean); it is ready, so it is a station on α, the *fresh sector station*.
 
 **Statement.**
 
@@ -555,7 +556,7 @@ This roadmap owns:
 - tilings of volume e^v and their counts for every map e, the tilings of O_K in Hartley coordinates with the box bounds, and the volumes of RMS regions (4.8); the Gaussian coupons (4.9); and the composition of every interface for the setup of a kit (4.12);
 - slope sectors, their cones, faces and normals, the angular measure, mass, the polar form of Λ on Mom, the width increment over a sector, mass as chamber weight, and the identification of the angular measure with a multivariate t law (5.10); fresh sector desks (5.11).
 
-The order calculus of 1.1(o) continues PressureLawsAndTaggedPackets §1.6, which states reflexivity, S ≤ S + T, pull-backs and lower depths; 1.1(o) states the rest of the calculus that the consequences of the flow laws use.
+The order calculus of 1.1(o) continues PressureLawsAndTaggedPackets §1.6, which states reflexivity, S ≤ S + T, pull-backs and lower depths; 1.1(o) cites these four facts and states the rest of the calculus that the consequences of the flow laws use. The nonnegativity of Q, of ent and of e in 1.1(a) and (f) is cited from PressureLawsAndTaggedPackets §1.8.
 
 It cites and does not restate:
 - scenes, frames, cells, Λ with mass and moment, signal models, W(A), worlds, Hit, Tag, Quiet and Carries (PressureLawsAndTaggedPackets §§1.1–1.5); reads, tests, ≤, flows, contexts, the flow laws, setups, desks, tickets, tags, PowerTag, Vanish and batches (its §§1.6–1.10); the world rules, the tag rule and WAPI (its §2.1); the classes Probing, Grading, Angular, Sensors and Laws, Harvest, Rebates and Gaussian (its §§2.2–2.8); Destruction and r_F (its §§2.11 and 2.12); destruction from the pressure laws, harvest and rebates (its §5.8);
@@ -563,8 +564,8 @@ It cites and does not restate:
 - realizable profiles and their compactness, arenas and Arenas for C, arenas from modular prices, Frobenius elements and places with residue maps, Witt prisms with PrismAPI, the prism statement, branch kernels, the tag rule and WAPI (PressureLawsAndTaggedPacketsPartIII 1.1, 1.2, 1.3, 3.6, 3.7, 3.8 and 4.9);
 - the compactness of norm profiles of reduced products (MetricUltraproductsOfNormedRings §4.3), through PressureLawsAndTaggedPacketsPartIII 1.1;
 - the Gaussian width (ArithmeticTensorProductFormula §1.1) and its far-point limit (its §1.2(c)), which is the case N = {e} of the addition of 5.10; the density of Λ in every dimension (ArithmeticTensorProductFormulaPartII §1.4(g));
-- simultaneous Dirichlet approximation (DiophantineApproximationAndTranscendence §0.4), the weighted prime sum (AnalyticNumberTheoryPartI §0.8), the chi and multivariate t laws (StandardDistributions §§10.4 and 11.1), the Gaussian width of LowRankRandomizedAndTensorApproximation §3.1, and Frobenius elements at valuation subrings (IdelicReciprocityCountsAndCyclotomicClassGroups §1.1);
-- explicit primes in short intervals (ExplicitPrimeCounting Layer 7), Farkas' lemma (ConvexAnalysisAndDuality §1.4), lattice-point counts by successive minima (SieveMethodsAndPrimePatterns §0.11a, to which GeometryOfNumbersAndQuadraticArithmetic §4.1 points) and the first intrinsic volume (SpectralPointsOfPlacedTensors §8.1), as comparisons.
+- simultaneous Dirichlet approximation (DiophantineApproximationAndTranscendence §0.4), the chi and multivariate t laws (StandardDistributions §§10.4 and 11.1), the Gaussian width of LowRankRandomizedAndTensorApproximation §3.1, and Frobenius elements at valuation subrings (IdelicReciprocityCountsAndCyclotomicClassGroups §1.1);
+- explicit primes in short intervals (ExplicitPrimeCounting Layer 7), the weighted prime sum (AnalyticNumberTheoryPartI §0.8), Farkas' lemma (ConvexAnalysisAndDuality §1.4), lattice-point counts by successive minima (SieveMethodsAndPrimePatterns §0.11a, to which GeometryOfNumbersAndQuadraticArithmetic §4.1 points) and the first intrinsic volume (SpectralPointsOfPlacedTensors §8.1), as comparisons.
 
 Already in the library: the qualitative prime number theorem (Mathlib `Chebyshev.tendsto_theta_div_atTop`), simultaneous Dirichlet approximation (Tau Ceti `TauCeti.simultaneous_dirichlet`), fundamental domains of ℤ-spans with their volume (Mathlib `ZSpan.fundamentalDomain`, `ZSpan.volume_fundamentalDomain`), the covolume of the integer lattice (Mathlib `NumberField.mixedEmbedding.covolume_integerLattice`) and the multivariate t law with its density (Tau Ceti `TauCeti.Probability.multivariateTMeasure`, `TauCeti.Probability.multivariateTMeasure_eq_withDensity`).
 
@@ -599,7 +600,7 @@ Boundaries:
 - §1.1: scenes, frames F with momentum spaces M_F, q₁, site_F, slab_F(b), cells, positive and horizontally bounded cells.
 - §1.2: Λ on every finite-dimensional real inner product space, mass and moment.
 - §1.5: worlds at p, proj, N_w, Hit, forward worlds, Quiet, Tag and Carries.
-- §§1.6–1.8: reads, tests, determination, ≤ with reflexivity, S ≤ S + T and pull-backs; flows, contexts, Q, ent, reveals, Dom and requests; the flow laws (empty, mono, prod, reindex, ready, convex, aligned, size) and nonnegativity of costs.
+- §§1.6–1.8: reads, tests, determination, ≤ with reflexivity, S ≤ S + T, pull-backs and lower depths (1.1(o)); flows, contexts, Q, ent, reveals, Dom and requests; the flow laws (empty, mono, prod, reindex, ready, convex, aligned, size) and nonnegativity of costs and of ent (1.1(a), (f)).
 - §§1.9–1.11: setups, desks, tickets, liquid prices and heights, certified rays, worlds of desks, H_x, e_x, Tag_x, PowerTag, Vanish; batches; edge and target.
 - §2.1: the world rules (i)–(ix), the tag rule and WAPI.
 - §§2.2–2.8: Probing, Grading, Angular (with weight and chamber), Sensors (with spread families and certificates) and Laws, Harvest (entries, separation, μ(e), ℓ(e), breadth(e)), Rebates (overlap, AddBound), Gaussian (alphabets, span, feeG, Forecast).
@@ -629,10 +630,9 @@ Boundaries:
 - ArithmeticTensorProductFormula §1.1: the Gaussian width w(S) = √(2π)·∫ max_(x∈S) ⟨g, x⟩ dγ(g) of a finite nonempty set, w(∅) = 0, √(2π) times the Gaussian width of LowRankRandomizedAndTensorApproximation §3.1 (2.3(c), 5.10(e)); its §1.2(c), the far-point limit, is compared in 5.10.
 - ArithmeticTensorProductFormulaPartII §1.4(g): Λ on a space of dimension n ≥ 1 has density Γ((n+1)/2)·π^(−(n−1)/2)·‖x‖^(−(n+1)) (5.10(c)).
 
-### From TauCetiRoadmap.DiophantineApproximationAndTranscendence, AnalyticNumberTheoryPartI, StandardDistributions and IdelicReciprocityCountsAndCyclotomicClassGroups
+### From TauCetiRoadmap.DiophantineApproximationAndTranscendence, StandardDistributions and IdelicReciprocityCountsAndCyclotomicClassGroups
 
 - DiophantineApproximationAndTranscendence §0.4: simultaneous Dirichlet approximation, `TauCeti.simultaneous_dirichlet` (3.5(a)).
-- AnalyticNumberTheoryPartI §0.8: Σ_(p≤x) (log p)/p = log x + E + O(1/log x) for x ≥ 319, with a two-sided bound 1/(2 log x) (the second route of 3.4(b)).
 - StandardDistributions §10.4 (the chi law) and §11.1 (the multivariate t law, its stochastic representation and density) (5.10(g)).
 - IdelicReciprocityCountsAndCyclotomicClassGroups §1.1: decomposition and inertia groups and Frobenius elements at valuation subrings (3.6).
 
@@ -642,12 +642,12 @@ Boundaries:
 
 ### From TauCetiRoadmap.LowRankRandomizedAndTensorApproximation
 
-- §3.1: gaussianWidth X = ∫ max_(x∈X) ⟨x, q⟩ dγ(q) for a nonempty finite X.
-- *The section this roadmap adds at the end of LowRankRandomizedAndTensorApproximation Layer 3, on the width increment along a polyhedral cone.* Let V be a finite-dimensional real inner product space with standard Gaussian measure γ, N a finite set of nonzero vectors, C = {q : ⟨n, q⟩ ≤ 0 for n ∈ N}, and U ⊆ U′ finite subsets of V with U nonempty; write h_X(q) = max_(x∈X) ⟨x, q⟩. Then gaussianWidth(t·N ∪ U′) − gaussianWidth(t·N ∪ U) → ∫_C (h_(U′) − h_U) dγ as t → ∞. Route: for N empty both sides are gaussianWidth(U′) − gaussianWidth(U). Otherwise the support function of t·N ∪ X is max(t·h_N, h_X); the difference max(t·h_N, h_(U′)) − max(t·h_N, h_U) lies in [0, h_(U′) − h_U], which is integrable (|h_X(q)| ≤ ‖q‖·Σ_(x∈X) ‖x‖); it tends to h_(U′) − h_U where h_N < 0 and to 0 where h_N > 0; and {h_N = 0}, which contains C ∖ {h_N < 0}, lies in the finitely many hyperplanes ⟨n, ·⟩ = 0, n ∈ N, which are γ-null. Dominated convergence (Mathlib `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`) gives the limit. For N = {e}, e a unit vector, U = {0} and U′ = S ∪ {0} with S orthogonal to e, it reads gaussianWidth({t·e} ∪ S ∪ {0}) − t/√(2π) → gaussianWidth(S ∪ {0})/2, the far-point limit that ArithmeticTensorProductFormula §1.2(c) states for the first intrinsic volume. It belongs after §3.5.
+- §3.1: gaussianWidth X = ∫ max_(x∈X) ⟨x, q⟩ dγ(q) for a nonempty finite X ⊆ ℝⁿ, γ the standard Gaussian measure of ℝⁿ.
+- *The section this roadmap adds at the end of LowRankRandomizedAndTensorApproximation Layer 3, on the width increment along a polyhedral cone.* Let V be a finite-dimensional real inner product space with standard Gaussian measure γ. The Gaussian width on V is gaussianWidth of §3.1 carried to V by a linear isometry ι of V onto ℝⁿ, n = dim V: for a nonempty finite X ⊆ V it is gaussianWidth(ι(X)) = ∫ max_(x∈X) ⟨x, q⟩ dγ(q), since ⟨ι(x), ι(q)⟩ = ⟨x, q⟩ and ι carries γ to the standard Gaussian measure of ℝⁿ (Mathlib `ProbabilityTheory.stdGaussian_map`), so it does not depend on ι. Let N be a finite set of nonzero vectors of V, C = {q : ⟨a, q⟩ ≤ 0 for a ∈ N}, and U ⊆ U′ finite subsets of V with U nonempty; write h_X(q) = max_(x∈X) ⟨x, q⟩. Then gaussianWidth(t·N ∪ U′) − gaussianWidth(t·N ∪ U) → ∫_C (h_(U′) − h_U) dγ as t → ∞. Route: for N empty both sides are gaussianWidth(U′) − gaussianWidth(U). Otherwise the support function of t·N ∪ X is max(t·h_N, h_X); the difference max(t·h_N, h_(U′)) − max(t·h_N, h_U) lies in [0, h_(U′) − h_U], which is integrable (|h_X(q)| ≤ ‖q‖·Σ_(x∈X) ‖x‖); it tends to h_(U′) − h_U where h_N < 0 and to 0 where h_N > 0; and {h_N = 0}, which contains C ∖ {h_N < 0}, lies in the finitely many hyperplanes ⟨a, ·⟩ = 0, a ∈ N, which are γ-null. Dominated convergence (Mathlib `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`) gives the limit. For N = {e}, e a unit vector, U = {0} and U′ = S ∪ {0} with S orthogonal to e, it reads gaussianWidth({t·e} ∪ S ∪ {0}) − t/√(2π) → gaussianWidth(S ∪ {0})/2, the far-point limit that ArithmeticTensorProductFormula §1.2(c) states for the first intrinsic volume. It belongs after §3.5.
 
 ### Compared only
 
-- ExplicitPrimeCounting Layer 7 (3.4), ConvexAnalysisAndDuality §1.4 (5.11), SpectralPointsOfPlacedTensors §8.1 (through ArithmeticTensorProductFormula §1.2(c), 5.10) and GeometryOfNumbersAndQuadraticArithmetic §4.1 (4.8).
+- ExplicitPrimeCounting Layer 7 (3.4), AnalyticNumberTheoryPartI §0.8 (Σ_(p≤x) (log p)/p = log x + E + O(1/log x) for x ≥ 319, with a two-sided bound 1/(2 log x); 3.4(b)), ConvexAnalysisAndDuality §1.4 (5.11), SpectralPointsOfPlacedTensors §8.1 (through ArithmeticTensorProductFormula §1.2(c), 5.10) and GeometryOfNumbersAndQuadraticArithmetic §4.1 (4.8).
 
 ## References
 

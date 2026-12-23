@@ -52,7 +52,7 @@
      "id": "1.1o",
      "kind": "theorem",
      "name": "Test.order_calculus",
-     "statement": "≤ on tests is reflexive and transitive; 0 ≤ T; S ≤ S + T, T ≤ S + T; S + T ≤ U iff S ≤ U and T ≤ U; pull-backs and shifts preserve ≤; T ≤ T shifted by x ≥ 0; exact(d, f) ≤ T iff T determines f at depth d; a pull-back along a constant map is ≤ every test; every test is bounded by some d.",
+     "statement": "Cited from PressureLawsAndTaggedPackets §1.6: ≤ is reflexive, S ≤ S + T, pull-backs preserve ≤, and an exact read determines its map at every lower depth. Stated here: ≤ is transitive; 0 ≤ T; T ≤ S + T; S + T ≤ U iff S ≤ U and T ≤ U; shifts preserve ≤; T ≤ T shifted by x ≥ 0; exact(d, f) ≤ T iff T determines f at depth d, so exact(d, f) ≤ exact(e, f) for d ≤ e; a pull-back along a constant map is ≤ every test; every test is bounded by some d.",
      "hypotheses": [
       "tests on a type Ω"
      ],
@@ -71,7 +71,7 @@
      "id": "1.1a",
      "kind": "theorem",
      "name": "Ctx.Q_mono",
-     "statement": "Q(v, s, t) ≥ 0; t ≤ u ⇒ Q(v, s, t) ≤ Q(v, s, u); t ≤ reveals(s) ⇒ Q(v, s, t) = 0; u ≤ t + reveals(s) ⇒ Q(v, s, t + u) = Q(v, s, t).",
+     "statement": "Q(v, s, t) ≥ 0 (cited: PressureLawsAndTaggedPackets §1.8); t ≤ u ⇒ Q(v, s, t) ≤ Q(v, s, u); t ≤ reveals(s) ⇒ Q(v, s, t) = 0; u ≤ t + reveals(s) ⇒ Q(v, s, t + u) = Q(v, s, t).",
      "hypotheses": [
       "a flow satisfying the flow laws",
       "c a context, v a place or none, s starts"
@@ -180,7 +180,7 @@
      "id": "1.1f",
      "kind": "theorem",
      "name": "Ctx.ent_calculus",
-     "statement": "ent ≥ 0; monotone under factorisation; ent(h∘f) ≤ ent(f), equality for injective h; constants 0; ent(f) = Σ e_i for injective f, ≤ Σ e_i always; ent of a pair ≤ sum; additive on products; ent_c(f) + ent_c′(u) ≤ ent_(c×c′)((f(y) + g(y′), u(y′))); e ≥ 0.",
+     "statement": "ent ≥ 0 and e ≥ 0 (cited: PressureLawsAndTaggedPackets §1.8); monotone under factorisation; ent(h∘f) ≤ ent(f), equality for injective h; constants 0; ent(f) = Σ e_i for injective f, ≤ Σ e_i always; ent of a pair ≤ sum; additive on products; ent_c(f) + ent_c′(u) ≤ ent_(c×c′)((f(y) + g(y′), u(y′))).",
      "hypotheses": [
       "flow laws"
      ],
@@ -529,8 +529,7 @@
       "where": "RankCircuits/DeskTheory/InverseSum.lean (window, tendsto_window)"
      },
      "prerequisites": [
-      "target:3.4a",
-      "roadmap:AnalyticNumberTheoryPartI §0.8"
+      "target:3.4a"
      ],
      "api": [],
      "tests": []
@@ -676,7 +675,7 @@
       {
        "name": "capped toll",
        "kind": "non-example",
-       "statement": "toll is log p for j ≤ 0; p^(−j) log p would give p log p at j = −1."
+       "statement": "toll is log p for j ≤ 0: for j < 0 the distinct nodes (0, σ), (j, Frob_v^j σ) overlap in e_0 of mesh log p; at j = 0 they coincide and a tag of order m ≥ 1 gives the value 0; p^(−j) log p would give p log p at j = −1."
       }
      ]
     },
@@ -1233,7 +1232,7 @@
      "hypotheses": [
       "C costs over (S, F)",
       "a chart",
-      "K a sector",
+      "K a sector, A any set of forms cutting it out (the library fixes one), normals of A",
       "α finite nonempty"
      ],
      "locator": {
@@ -1381,13 +1380,6 @@
    "what": "simultaneous Dirichlet approximation"
   },
   {
-   "roadmap": "AnalyticNumberTheoryPartI",
-   "sections": [
-    "§0.8"
-   ],
-   "what": "the weighted prime sum, second route of 3.4(b)"
-  },
-  {
    "roadmap": "StandardDistributions",
    "sections": [
     "§10.4",
@@ -1482,7 +1474,7 @@
    "neededBy": [
     "5.10e"
    ],
-   "detail": "LowRankRandomizedAndTensorApproximation, new section at the end of Layer 3 (after §3.5). Filed addition. V a finite-dimensional real inner product space with standard Gaussian γ, N a finite set of nonzero vectors, C = {q : ⟨n, q⟩ ≤ 0 for n ∈ N}, U ⊆ U′ finite with U nonempty, h_X(q) = max_(x∈X)⟨x, q⟩: gaussianWidth(t·N ∪ U′) − gaussianWidth(t·N ∪ U) → ∫_C (h_U′ − h_U) dγ as t → ∞. Route: N empty trivial; else the support function of t·N ∪ X is max(t·h_N, h_X), the difference lies in [0, h_U′ − h_U] (integrable), tends to h_U′ − h_U on {h_N < 0} and to 0 on {h_N > 0}, and {h_N = 0} lies in finitely many γ-null hyperplanes: dominated convergence. Case N = {e}, U = {0}, U′ = S ∪ {0}, S ⊥ e: gaussianWidth({te} ∪ S ∪ {0}) − t/√(2π) → gaussianWidth(S ∪ {0})/2, the far-point limit of ArithmeticTensorProductFormula §1.2(c).",
+   "detail": "LowRankRandomizedAndTensorApproximation, new section at the end of Layer 3 (after §3.5). Filed addition. V a finite-dimensional real inner product space with standard Gaussian γ, the Gaussian width on V being gaussianWidth of §3.1 (on ℝⁿ) carried by a linear isometry ι : V → ℝⁿ, independent of ι since ι carries γ to the standard Gaussian of ℝⁿ (Mathlib ProbabilityTheory.stdGaussian_map); N a finite set of nonzero vectors, C = {q : ⟨a, q⟩ ≤ 0 for a ∈ N}, U ⊆ U′ finite with U nonempty, h_X(q) = max_(x∈X)⟨x, q⟩: gaussianWidth(t·N ∪ U′) − gaussianWidth(t·N ∪ U) → ∫_C (h_U′ − h_U) dγ as t → ∞. Route: N empty trivial; else the support function of t·N ∪ X is max(t·h_N, h_X), the difference lies in [0, h_U′ − h_U] (integrable), tends to h_U′ − h_U on {h_N < 0} and to 0 on {h_N > 0}, and {h_N = 0} lies in finitely many γ-null hyperplanes: dominated convergence. Case N = {e}, U = {0}, U′ = S ∪ {0}, S ⊥ e: gaussianWidth({te} ∪ S ∪ {0}) − t/√(2π) → gaussianWidth(S ∪ {0})/2, the far-point limit of ArithmeticTensorProductFormula §1.2(c).",
    "needs": "The limit of the increment of the Gaussian width of a finite set when points go to infinity along the normals of a polyhedral cone.",
    "supplier": "LowRankRandomizedAndTensorApproximation",
    "section": "Layer 3: Gaussian widths and Gaussian embeddings"
