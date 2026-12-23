@@ -1,0 +1,10 @@
+# Review of PressureLawsAndTaggedPacketsPartII (pull request #8410 at fa88cf9)
+**Verdict:** scope check
+
+Scope: POSSIBLY OUT OF SCOPE — the test of published mathematics fails for the lead headline 2.8(b) (`exists_decomposition_of_budget`): characters of O_K split into admitted local characters once the budgets sum to 2n·log n. The OpenAI library's `decompose` (OAI26lib PF/Characters.lean, lines 278–279 of its extraction) assumes #spots·log 16^(2n), the README's 2.8(a); no file of the library states 2n·log n, and two searches found no refereed statement. Decision 1 ("Roadmaps whose headline targets…") asks a refereed source for a headline neither development carries, so it does not cover 2.8(b).
+
+Field: number theory and functional analysis; that test passes. Sources: OAI26RHE (OpenAI preprint, 2026) and OAI26lib (openai/math at 25d68c0), both unrefereed. Opened in the library: Mean.lean `exists_by_tests` and `invariant` (1.4(a), (b)); PF/Characters.lean `decompose` (2.8(a)); PF.lean `exists_formula` (2.9); Aero/Chipped.lean `engine`, `agree` (3.10); Aero/Result.lean `Config.exists_costs` (3.11); Config/Cost.lean `Costs`, Chip/Interface.lean `Agree`, Scene/Prices.lean `ModularPrices`. Decision 1 covers these. 1.4(c) is in neither development; it is Day, Amenable semigroups, Illinois J. Math. 1 (1957), 509–544 (citation confirmed by search; the README does not cite it). 2.8(b) is the README's own derivation from ArithmeticTensorPrices §2.5; the filed text (§8, board issue 40893) states only the library's threshold and remarks that the covering would give 2n·log n. Authors and owners: OpenAI; none matches CBirkbeck. Fit: the family serves ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness; means and characters sit on Mathlib, while scenes, crude prices and devices are stated only in open roadmaps.
+
+## For the human reviewers
+
+- Does the roadmap belong with 2.8(b) as lead headline? It sharpens the library's `decompose` to the budget 2n·log n by a route through ArithmeticTensorPrices §2.5; neither development nor a refereed source states it.
