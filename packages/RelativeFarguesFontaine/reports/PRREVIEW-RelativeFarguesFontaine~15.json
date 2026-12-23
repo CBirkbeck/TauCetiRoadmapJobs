@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontaine~15",
+  "head": "914ad03a32252fcbaa305df589d9e9095ff2a12e",
+  "pr": 8323,
+  "folder": "RelativeFarguesFontaine",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 10 changed lines since e7f0446. Checked: the revised 0.12 against FF (2017) Prop. 1.2.7 and Exemple 1.2.8 (printed pp. 57-58) and Prop. 1.2.4 with Lemmes 1.2.5-1.2.6, read in the authors' copy; the new law, formula, route and Check computed by hand (Q=X^q, (1+X)^p-1, X^q+pi); affected passages 0.14, Conventions line 31 and the RelativeFarguesFontainePartII contract. None of the seeded-sample targets lies in the changed passages. Automatic checks all passed; my runs of the dependency check (0 problems) and section check (0 findings) were clean; Suggested.lean elaborates with sorry warnings only. Fingerprint record 'strengthened' is correct. One small correction (Conventions still call the lift 'transported'), two format notes.",
+  "text": "2767ed1949c3f792",
+  "supplier_gaps": "add"
+ }
+}
