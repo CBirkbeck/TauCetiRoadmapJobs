@@ -18,8 +18,8 @@ sha256 = "2270b35c889c0aa505bac174a8b6b96feb87b9ba3d0116191e4a43f26b066a2d"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v4; equation numbers of §1 to be checked against the published version"
-cited_for = ["§2.4 (energy–momentum effective mass, kinetic energy −Δ/2)", "§3.1 (retarded Coulomb interaction)", "§3.2 (polaron path measure)", "§3.3 (effective diffusion coefficient)", "§3.4 (diffusive effective mass)"]
+version_note = "arXiv v4; the equation numbers cited are those of §1 of this version"
+cited_for = ["§2.3 (energy–momentum effective mass)", "§3.1 (retarded Coulomb interaction)", "§3.2 (polaron path measure)", "§3.3 (effective diffusion coefficient)", "§3.4 (effective mass of the Fröhlich polaron)"]
 
 [[source]]
 id = "BrooksSeiringer24"
@@ -30,7 +30,7 @@ venue = "Publ. Math. IHES 140, 271--309 (2024)"
 doi = "10.1007/s10240-024-00150-0"
 arxiv = "2211.03353v1"
 locator_scheme = "section"
-locator = "§1 (the Hamiltonian, the total momentum, the fibre energies E_α(P), the constant m and M_eff(α))"
+locator = "§1 (the Hamiltonian, the total momentum, the fibre energies E_α(P), the constant m before Theorem 1.1, (1.1), and M_eff before Corollary 1.2)"
 url = "https://arxiv.org/abs/2211.03353v1"
 fetched_from = "https://arxiv.org/pdf/2211.03353v1"
 fetched_at = "2026-12-22T09:40:32Z"
@@ -39,7 +39,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["§1.3 (Landau–Pekar mass constant)", "§2.1 (total momentum)", "§2.3 (fibre energies)", "§2.4 (energy–momentum effective mass)"]
+cited_for = ["§2.2 (fibre energies)", "§2.3 (energy–momentum effective mass)", "§2.4 (Landau–Pekar mass constant)", "QuantumFoundations §8.5 (added: total momentum)"]
 
 [[source]]
 id = "Gui26"
@@ -50,7 +50,7 @@ venue = "Invent. Math. 244, no. 3 (2026)"
 doi = "10.1007/s00222-026-01407-7"
 arxiv = "2001.03095v5"
 locator_scheme = "section"
-locator = "§2.1 (conformal nets, their representations, Rep(A)); §3.1 (polynomial energy bounds); §3.3 (strong locality)"
+locator = "§2.1 (a)–(e) and (1)–(4) (conformal nets, representations, Rep(A)); §3.1 (polynomial energy bounds); §3.3 (strong locality)"
 url = "https://arxiv.org/abs/2001.03095v5"
 fetched_from = "https://arxiv.org/pdf/2001.03095v5"
 fetched_at = "2026-12-22T09:41:21Z"
@@ -58,8 +58,8 @@ sha256 = "f13c8b09ddc754324f194beb74652a81840390106635f4dea503791a648f3449"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v5; section numbers of the arXiv version, to be checked against the published version"
-cited_for = ["§4.2 (conformal nets)", "§4.4 (representations)", "§4.6 (representation category)", "§5.2 (energy bounds)", "§5.3 (strongly local VOAs)"]
+version_note = "arXiv v5 of 22 January 2026; the section numbers cited are those of this version"
+cited_for = ["§4.1 (intervals, Diff_I)", "§4.2 (conformal nets)", "§4.4 (representations)", "§4.6 (representation category)", "§5.2 (energy bounds)", "§5.3 (strongly local VOAs)"]
 
 [[source]]
 id = "NicolaRiccardiTilli26"
@@ -70,7 +70,7 @@ venue = "Duke Math. J. 175, no. 12 (2026)"
 doi = "10.1215/00127094-2025-0070"
 arxiv = "2412.10940v3"
 locator_scheme = "equation"
-locator = "§1, Theorem 1.1 and inequality (1.1); §2, equations (2.1)–(2.2)"
+locator = "§1, Theorem 1.1; §2, (2.1)–(2.3)"
 url = "https://arxiv.org/abs/2412.10940v3"
 fetched_from = "https://arxiv.org/pdf/2412.10940v3"
 fetched_at = "2026-12-22T09:41:55Z"
@@ -90,7 +90,7 @@ venue = "Invent. Math. 237, no. 2 (2024)"
 doi = "10.1007/s00222-024-01263-3"
 arxiv = "2107.01878v3"
 locator_scheme = "equation"
-locator = "§1.2, equations (1.11)–(1.14); §3.2 (Grassmann Gaussian integration)"
+locator = "§1.2, (1.11)–(1.14) and the Grassmann integral after (1.13)"
 url = "https://arxiv.org/abs/2107.01878v3"
 fetched_from = "https://arxiv.org/pdf/2107.01878v3"
 fetched_at = "2026-12-22T09:42:15Z"
@@ -110,7 +110,7 @@ venue = "Invent. Math. 246, no. 3 (2026)"
 doi = "10.1007/s00222-026-01440-6"
 arxiv = "2409.08835v1"
 locator_scheme = "equation"
-locator = "§1, equations (1.2), (1.5), (1.6) and the definition of m_LP following (1.9)"
+locator = "§1, (1.2), (1.5), (1.6), (1.14) and the definition of m_LP after (1.9)"
 url = "https://arxiv.org/abs/2409.08835v1"
 fetched_from = "https://arxiv.org/pdf/2409.08835v1"
 fetched_at = "2026-12-22T09:42:33Z"
@@ -119,7 +119,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["§1.1 (Pekar field functional with v = π^(−3/2)|y|^(−2))", "§1.3 (Landau–Pekar mass constant)", "§2.2 (strong-coupling form of the Fröhlich Hamiltonian)", "§2.4 (energy–momentum effective mass)"]
+cited_for = ["§1.1 (Pekar functional)", "§1.2 (Pekar minimisers, Lieb’s theorem restated)", "§2.1 (strong-coupling form)", "§2.2 (fibre operators H_p)", "§2.3 (effective mass m_eff(α); Theorem 1.1 recorded)", "§2.4 (Landau–Pekar constant)"]
 
 [[source]]
 id = "CKLW18"
@@ -130,7 +130,7 @@ venue = "Memoirs of the American Mathematical Society 254 (2018), no. 1213, vi +
 doi = "10.1090/memo/1213"
 arxiv = "1503.01260v4"
 locator_scheme = "section"
-locator = "§§3.1–3.3 (Diff+(S1), positive-energy representations, Möbius covariant and conformal nets, split property, strong additivity, μ-index, complete rationality); §5.1 (unitary VOAs, PCT operator); §6 (energy bounds (100), Definition 6.7, Theorem 6.8)"
+locator = "§3.1, (14); §3.2, Proposition 3.2 and Theorem 3.4; §3.3, (1)–(7), (36)–(38), (42)–(44); §5.1, Definition 5.2, Propositions 5.1 and 5.3, (86); §6, (100), (105)–(111), (114), Definition 6.7, Theorem 6.8"
 url = "https://arxiv.org/abs/1503.01260v4"
 fetched_from = "https://arxiv.org/pdf/1503.01260v4"
 fetched_at = "2026-12-22T09:42:46Z"
@@ -139,7 +139,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4"
-cited_for = ["§4.1 (the Möbius group in Diff+(S1), positive energy)", "§4.2 (conformal nets)", "§4.7 (split property)", "§4.8 (strong additivity)", "§4.9 (μ-index)", "§4.10 (complete rationality)", "§5.1 (unitary VOAs)", "§5.2 (energy bounds, smeared vertex operators)", "§5.3 (strongly local VOAs and their nets)"]
+cited_for = ["§4.1 (Möb, positive energy)", "§4.2 (nets)", "§4.3 (tensor products)", "§4.7 (split property)", "§4.8 (strong additivity)", "§4.9 (μ-index)", "§4.10 (complete rationality)", "§5.1 (unitary VOAs)", "§5.2 (energy bounds, smeared vertex operators)", "§5.3 (strongly local VOAs and their nets)"]
 
 [[source]]
 id = "KLM01"
@@ -150,7 +150,7 @@ venue = "Commun. Math. Phys. 219 (2001), 631–669"
 doi = "10.1007/PL00005565"
 arxiv = "math/9903104v2"
 locator_scheme = "section"
-locator = "§2 (minimal index, split property, strong additivity, Proposition 5); §3, Definition 8"
+locator = "§2 (minimal index, split property, strong additivity, Proposition 5); §3, Definition 8; Theorem 33; Corollary 37"
 url = "https://arxiv.org/abs/math/9903104v2"
 fetched_from = "https://arxiv.org/pdf/math/9903104v2"
 fetched_at = "2026-12-22T09:42:55Z"
@@ -159,7 +159,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§4.5 (minimal index of an inclusion of factors)", "§4.7 (split property)", "§4.8 (strong additivity)", "§4.9 (μ-index)", "§4.10 (complete rationality)"]
+cited_for = ["§4.5 (minimal index)", "§4.7 (split property)", "§4.8 (strong additivity)", "§4.9 (μ-index)", "§4.10 (complete rationality; Theorem 33 and Corollary 37 recorded)"]
 
 [[source]]
 id = "LiebSolovej16"
@@ -168,7 +168,7 @@ title = "Proof of the Wehrl-type Entropy Conjecture for Symmetric SU(N) Coherent
 year = 2015
 arxiv = "1506.07633v2"
 locator_scheme = "section"
-locator = "§1 (Husimi function and Wehrl entropy of a highest-weight representation); §2 (the symmetric representations of SU(N)); Appendix A (irreducibility)"
+locator = "§1, (1); §2, (2), Theorem 2.1 and (10); Appendix A (irreducibility)"
 url = "https://arxiv.org/abs/1506.07633v2"
 fetched_from = "https://arxiv.org/pdf/1506.07633v2"
 fetched_at = "2026-12-22T09:43:07Z"
@@ -177,7 +177,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§6.1 (SU(N) coherent states, irreducibility of the symmetric power)", "§6.2 (Husimi function)", "§6.3 (Wehrl entropy)"]
+cited_for = ["§6.1 (coherent states, irreducibility of the symmetric power)", "§6.2 (Husimi function)", "§6.3 (Wehrl entropy)"]
 
 [[source]]
 id = "BBS19"
@@ -188,7 +188,7 @@ venue = "Lecture Notes in Mathematics, volume 2242, Springer 2019"
 doi = "10.1007/978-981-32-9593-3"
 arxiv = "1907.05474v2"
 locator_scheme = "section"
-locator = "§11.3 (supersymmetric representation, §11.3.2 integration of differential forms) and §11.4.2"
+locator = "§11.3.2 (integration of differential forms; functions of even forms by Taylor expansion)"
 url = "https://arxiv.org/abs/1907.05474v2"
 fetched_from = "https://arxiv.org/pdf/1907.05474v2"
 fetched_at = "2026-12-22T09:43:28Z"
@@ -197,7 +197,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§7.2 (functions of even elements)", "§7.3 (Berezin integral, Gaussian integrals)"]
+cited_for = ["§7.1 (body and soul)", "§7.2 (functions of even elements)", "§7.3 (Berezin integral)"]
 
 [[source]]
 id = "DybalskiSpohn20"
@@ -207,7 +207,7 @@ year = 2019
 venue = "Ann. Henri Poincaré 21 (2020), 1573–1594"
 arxiv = "1908.03432v1"
 locator_scheme = "equation"
-locator = "§1, equations (1.1)–(1.8); §2, equations (2.5)–(2.7)"
+locator = "§1, (1.1)–(1.8); §2, (2.5)–(2.7)"
 url = "https://arxiv.org/abs/1908.03432v1"
 fetched_from = "https://arxiv.org/pdf/1908.03432v1"
 fetched_at = "2026-12-22T09:43:42Z"
@@ -216,7 +216,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["§2.3 (fibre Hamiltonians and E(P))", "§2.4 (effective mass as inverse curvature)", "§3.4 (diffusive effective mass and Spohn's equivalence, recorded)"]
+cited_for = ["§2.1 (Feynman form)", "§2.2 (fibre Hamiltonians and E(P))", "§3.4 (diffusive effective mass; Spohn’s equivalence recorded)", "QuantumFoundations §8.6 (added: effective mass as inverse curvature)"]
 
 [[source]]
 id = "Kawahigashi15"
@@ -227,7 +227,7 @@ venue = "J. Phys. A 48 (2015), 303001"
 doi = "10.1088/1751-8113/48/30/303001"
 arxiv = "1503.05675v6"
 locator_scheme = "section"
-locator = "§3.1 (definition of a local conformal net); §3.2 (superselection sectors and braiding); §3.4 (complete rationality)"
+locator = "§2.7 (dimension of an endomorphism); §3.1 (local conformal nets); §3.2 (DHR endomorphisms, dimension, Theorem 3.11); §3.4 (complete rationality)"
 url = "https://arxiv.org/abs/1503.05675v6"
 fetched_from = "https://arxiv.org/pdf/1503.05675v6"
 fetched_at = "2026-12-22T09:43:53Z"
@@ -236,7 +236,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v6"
-cited_for = ["§4.2 (conformal nets)", "§4.6 (DHR endomorphisms, statistical dimension, braiding)", "§4.10 (complete rationality)"]
+cited_for = ["§4.2 (conformal nets)", "§4.4 (representations)", "§4.6 (localised endomorphisms, statistical dimension, braiding)", "§4.10 (complete rationality)"]
 
 [[source]]
 id = "BrooksSeiringer22a"
@@ -247,7 +247,7 @@ venue = "Commun. Math. Phys. 404, 287-337 (2023)"
 doi = "10.1007/s00220-023-04841-3"
 arxiv = "2207.03156v2"
 locator_scheme = "equation"
-locator = "§1, equations (1.1)–(1.2) and the statement of the uniqueness of Pekar minimisers up to translation and phase"
+locator = "§1, (1.1)–(1.2) and the paragraph on minimisers after the proof strategy of Theorem 1.1"
 url = "https://arxiv.org/abs/2207.03156v2"
 fetched_from = "https://arxiv.org/pdf/2207.03156v2"
 fetched_at = "2026-12-22T09:45:18Z"
@@ -256,7 +256,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§1.1 (joint Pekar energy)", "§1.2 (Pekar minimisers; Lieb's uniqueness theorem, restated with its citation)", "§2.2 (strong-coupling form of the Fröhlich Hamiltonian)"]
+cited_for = ["§1.1 (joint Pekar energy)", "§1.2 (Pekar minimisers; Lieb’s theorem restated with its citation)", "§2.1 (strong-coupling form; classical replacement)"]
 
 [[source]]
 id = "BleyThomas17"
@@ -266,7 +266,7 @@ year = 2016
 venue = "Commun. Math. Phys. 350 (2017), 79–103"
 arxiv = "1512.00356v2"
 locator_scheme = "theorem"
-locator = "Theorem 2.2 and §3.3"
+locator = "Theorem 2.2; §3.3; §§4.1–4.2"
 url = "https://arxiv.org/abs/1512.00356v2"
 fetched_from = "https://arxiv.org/pdf/1512.00356v2"
 fetched_at = "2026-12-22T09:45:31Z"
@@ -275,7 +275,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§3.2 (finiteness of the partition function, recorded)"]
+cited_for = ["§3.2 (finiteness of the partition function)"]
 
 [[source]]
 id = "BCHS21"
@@ -284,7 +284,7 @@ title = "Random spanning forests and hyperbolic symmetry"
 year = 2020
 arxiv = "1912.04854v2"
 locator_scheme = "section"
-locator = "§2"
+locator = "§2.1, (2.2)–(2.5)"
 url = "https://arxiv.org/abs/1912.04854v2"
 fetched_from = "https://arxiv.org/pdf/1912.04854v2"
 fetched_at = "2026-12-22T09:45:46Z"
@@ -293,7 +293,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§7.1 (Grassmann algebra on a finite set of sites)", "§7.2 (functions of even elements)", "§7.3 (Berezin integral)"]
+cited_for = ["§7.1 (Grassmann algebra on a finite set of sites)", "§7.2 (functions of even elements)", "§7.3 (Grassmann derivative and Berezin integral)"]
 
 [[source]]
 id = "Spohn87"
@@ -308,7 +308,7 @@ url = "https://doi.org/10.1016/0003-4916(87)90211-7"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["§3.4 (Spohn's equivalence, recorded and not assumed)"]
+cited_for = ["§3.4 (Spohn’s equivalence, recorded and not assumed)"]
 
 [[source]]
 id = "Seiringer21"
@@ -319,7 +319,7 @@ venue = "Rev. Math. Phys. 33, 2060012 (2021)"
 doi = "10.1142/S0129055X20600120"
 arxiv = "1912.12509v3"
 locator_scheme = "section"
-locator = "§1.1, equations (1.8)–(1.9); §1.2, equations (1.11)–(1.17); §1.3 (stability, the quadratic-form definition); §1.4 (Gross transformation)"
+locator = "§1.1, (1.8)–(1.9); §1.2, (1.11)–(1.15); §1.3, (1.20)–(1.25) and the remark after (1.25); §1.4"
 url = "https://arxiv.org/abs/1912.12509v3"
 fetched_from = "https://arxiv.org/pdf/1912.12509v3"
 fetched_at = "2026-12-22T09:46:50Z"
@@ -328,4 +328,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3"
-cited_for = ["§1.1 (Pekar energy at coupling α)", "§2.2 (Fröhlich Hamiltonian: standard and strong-coupling forms, quadratic-form definition, scaling)"]
+cited_for = ["§1.1 (Pekar energy at coupling α)", "§2.1 (Fröhlich Hamiltonian: standard and strong-coupling forms, form definition, scaling)"]
