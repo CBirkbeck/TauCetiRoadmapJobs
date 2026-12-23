@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-GenericQuantumGroupTensorCategories~18",
+  "head": "cb2722e03980783e7b7e8107881cdd75eed522de",
+  "pr": 6789,
+  "folder": "GenericQuantumGroupTensorCategories",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 142 changed lines since be860fc. Section 0.3 read in full: every formula recomputed (A_r, D_r, E_2, h-relation, delta, lambda, g-word value), 3 Pinzari-Roberts locators checked against arXiv v2, parabolicEigenSum and its quasi-idempotence lemmas opened at the pin, 10 supplier citations resolved on main. Previous findings: R03 repaired, R01 and R02 partly. Two P2: the commutant and Hom presentation are stated only in two borrowed instances and the general case is left to the consumer; DAHAQuantumInvariants §2.3 as a supplier of 0.3 rests on Layer 1 of this roadmap. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with no warning. No fingerprint record (small correction).",
+  "text": "bb27e29fe290cc81",
+  "supplier_gaps": "add"
+ }
+}
