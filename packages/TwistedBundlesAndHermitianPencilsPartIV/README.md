@@ -21,7 +21,8 @@ families, pushed forward by Frobenius. The headline theorems:
   bundle L exactly when x = c₁^ζ(L), the Kummer class of L read through ζ; likewise for pairs (X, Z),
   the carriers being trivial over Z.
 - **Codes of good modules.** Let U be a panel of degree d over a field k, q a setup, c ∈ ℤ and r ∈ ℕ,
-  and suppose the extraction statement on codes holds over k. If a module M on D_m has every stalk
+  and suppose the extraction statement on codes holds over k (only its first clause, goodness from
+  layers, is used). If a module M on D_m has every stalk
   flat over k[X]/(X^m), X acting as x, and its restriction M|_D is finitely presented, with χ(M|_D) ≤
   c·r·d, with M|_D ⊗ H^n acyclic for every integer n ≥ c, and with stalks free of rank r at the 2d
   marked points, and if max(c, 0)·d + |χ(O_D)| + 1 ≤ q.c, then the code of M at the marked points is
@@ -320,7 +321,10 @@ TwistedBundlesAndHermitianPencils §3.1 for smooth irreducible k-schemes.
   integral over k but not quasi-compact, hence not noetherian; it is outside 0.4, and outside 0.7,
   which asks X noetherian, so the route makes no claim about it.
 
-Locator: OAI26lib, Gerbes/GenericClass.lean.
+Locator: OAI26lib, Gerbes/GenericClass.lean (br_zero_generic), stated under the class Fld.Generic of
+FinitelyGeneratedFields/Generic.lean, the injectivity at the generic point that
+TwistedBundlesAndHermitianPencils §3.1 states, taken as a hypothesis; the class is closed by
+Fld.Generic.functionBSD in Assembly/TateSurface.lean.
 Status: T1; proved in the collection's Lean development.
 
 *Needs:* §0.7; Tau Ceti `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`.
@@ -402,9 +406,9 @@ RankGapsOnThickCrosses §2.7(i) (objects the twisted lines T with curv T = g and
 Route (T2). (a) is 0.3. (b) Both classes are read from one cocycle of the Godement complex of
 j_!j^*μ_n: the class of a neutralised gerbe is computed on Godement terms as in
 RankGapsOnThickCrosses §2.7(i), the neutralisation fixing the primitive 1 over Z, and the pair class
-of g is the class of ζ(c) = g⁻¹ in that complex. (c) g^n = 1 and g|_Z = 1 give g|_(Z′) = 1 by the
-lifting statement (L2) of RankGapsOnThickCrosses §2.8 along the universal homeomorphism Z → Z′; the
-extension of a neutralisation is unique up to unique isomorphism (EtaleCohomologyFoundations §F.9,
+of g is the class of ζ(c) = g⁻¹ in that complex. (c) Z → Z′ is a homeomorphism, so the inclusion of
+Z′ in X has its image in Z, and g|_(Z′) = 1 by the fourth clause of 0.3; the extension of a
+neutralisation is unique up to unique isomorphism (EtaleCohomologyFoundations §F.9,
 with its §F.0.4), and 1 is one.
 
 **Checks.**
@@ -418,7 +422,7 @@ Locator: no formal counterpart; OAI26lib states the boards' levels in this form
 (UniformRankGap/Level.lean), and OAI26TCD defines pointed gerbes in Definitions 3.2–3.3 (p. 19).
 Status: T2 given EtaleCohomologyFoundations §F.9.
 
-*Needs:* §§0.1 and 0.3; RankGapsOnThickCrosses §§2.7 and 2.8; AlgebraicModuliForArithmeticGeometry
+*Needs:* §§0.1 and 0.3; RankGapsOnThickCrosses §2.7; AlgebraicModuliForArithmeticGeometry
 §4.20; EtaleCohomologyFoundations §F.0.4 and EtaleCohomologyFoundations Layer EC.3 (its section on
 gerbes neutralised along a closed subscheme, which this roadmap adds).
 
@@ -462,7 +466,7 @@ and 0.2, TwistedBundlesAndHermitianPencils §4.3, EtaleCohomologyFoundations §0
 RankGapsOnThickCrosses §2.2. 0.4 uses §0.7. 0.5 uses RankGapsOnThickCrosses §§2.1–2.3 and 2.7,
 AlgebraicModuliForArithmeticGeometry §§4.1–4.3 and 4.20, HeightsRationalPointsAndObstructions §2.6a
 with the section this roadmap adds at the end of HeightsRationalPointsAndObstructions Layer 2, and
-SchemeAndStackFoundations §2.11. 0.6 uses §§0.1 and 0.3, RankGapsOnThickCrosses §§2.7 and 2.8,
+SchemeAndStackFoundations §2.11. 0.6 uses §§0.1 and 0.3, RankGapsOnThickCrosses §2.7,
 AlgebraicModuliForArithmeticGeometry §4.20, and EtaleCohomologyFoundations §F.0.4 with the section
 this roadmap adds at the end of EtaleCohomologyFoundations Layer EC.3. 0.7 uses §§0.1
 and 0.2, RankGapsOnThickCrosses §§2.2 and 2.7 and TwistedBundlesAndHermitianPencils §3.1.
@@ -542,7 +546,7 @@ Hits compose, and M^(⊕a) hits N^(⊕a) when M hits N.
 Locator: OAI26lib, CoherentSheaves/IterExt.lean and HermitianEndpoint/Catalog.lean.
 Status: definitions.
 
-*Needs:* §1.1; TwistedBundlesAndHermitianPencilsPartIII 20.1.
+*Needs:* §1.1; TwistedBundlesAndHermitianPencilsPartIII §20.1.
 
 ### 2.1 Tame modules and jet templates
 
@@ -564,7 +568,7 @@ RankTestsAndBlockApproximation §1.1, a member of a repertoire.
 Locator: OAI26lib, HermitianEndpoint/Catalog.lean (tame, hits, templates, covers).
 Status: definitions.
 
-*Needs:* §§1.1 and 1.2; TwistedBundlesAndHermitianPencilsPartIII 20.1.
+*Needs:* §§1.1 and 1.2; TwistedBundlesAndHermitianPencilsPartIII §20.1.
 
 ### 2.2 Admissible gerbes
 
@@ -621,7 +625,7 @@ Status: definition.
 
 *Needs:* §§2.1 and 2.2; RankGapsOnThickCrosses §§2.3 and 2.8; SchemeAndStackFoundations §0.29 and
 SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and
-fibres); TwistedBundlesAndHermitianPencilsPartIII 20.1.
+fibres); TwistedBundlesAndHermitianPencilsPartIII §20.1.
 
 ### 2.4 The availability statement
 
@@ -653,8 +657,8 @@ Conventions (iii) in universe 1 as a class, and the closed term in Assembly/Tate
 Status: named statement; route in TwistedBundlesAndHermitianPencils, Part V; proved in the
 collection's Lean development.
 
-*Needs:* §§2.1, 2.2 and 2.3; RankGapsOnThickCrosses §1.2; TwistedBundlesAndHermitianPencilsPartIII
-20.1.
+*Needs:* §§2.1, 2.2 and 2.3; RankGapsOnThickCrosses §1.2; TwistedBundlesAndHermitianPencilsPartII
+Conventions (i); TwistedBundlesAndHermitianPencilsPartIII §20.1.
 
 ### 3.1 The push laws and the good-pushes statement
 
@@ -689,7 +693,7 @@ Assembly/TateSurface.lean.
 Status: named statement; route in TwistedBundlesAndHermitianPencils, Part V; proved in the
 collection's Lean development.
 
-*Needs:* §§1.1 and 1.2; RankGapsOnThickCrosses §1.2; TwistedBundlesAndHermitianPencilsPartIII 20.1;
+*Needs:* §§1.1 and 1.2; RankGapsOnThickCrosses §1.2; TwistedBundlesAndHermitianPencilsPartIII §20.1;
 SchemeAndStackFoundations §0.29 and SchemeAndStackFoundations Layer 0 (its section on Frobenius on
 line bundles, thickenings and fibres).
 
@@ -728,7 +732,7 @@ Endpoint.DilateVanish.functionBSD in Assembly/TateSurface.lean.
 Status: named statement; route in TwistedBundlesAndHermitianPencils, Part V; proved in the
 collection's Lean development.
 
-*Needs:* §1.1; RankGapsOnThickCrosses §1.1; TwistedBundlesAndHermitianPencilsPartIII 20.2;
+*Needs:* §1.1; RankGapsOnThickCrosses §1.1; TwistedBundlesAndHermitianPencilsPartIII §20.2;
 SchemeAndStackFoundations §3.3 and SchemeAndStackFoundations Layer 0 (its section on Frobenius on
 line bundles, thickenings and fibres).
 
@@ -741,16 +745,17 @@ line bundles, thickenings and fibres).
 
 ### Dependencies
 1.1 uses RankGapsOnThickCrosses §§1.1 and 1.2 and the section this roadmap adds at the end of
-SchemeAndStackFoundations Layer 2. 1.2 uses §1.1 and TwistedBundlesAndHermitianPencilsPartIII 20.1.
-2.1 uses §§1.1 and 1.2 and TwistedBundlesAndHermitianPencilsPartIII 20.1. 2.2 uses
+SchemeAndStackFoundations Layer 2. 1.2 uses §1.1 and TwistedBundlesAndHermitianPencilsPartIII §20.1.
+2.1 uses §§1.1 and 1.2 and TwistedBundlesAndHermitianPencilsPartIII §20.1. 2.2 uses
 RankGapsOnThickCrosses §§1.1, 2.2 and 2.3. 2.3 uses §§2.1 and 2.2, RankGapsOnThickCrosses §§2.3 and
 2.8, SchemeAndStackFoundations §0.29 with the section of SchemeAndStackFoundations Layer 0 on
 Frobenius on line bundles, thickenings and fibres, and TwistedBundlesAndHermitianPencilsPartIII
-20.1. 2.4 uses §§2.1–2.3, RankGapsOnThickCrosses §1.2 and TwistedBundlesAndHermitianPencilsPartIII
-20.1. 3.1 uses §§1.1 and 1.2, RankGapsOnThickCrosses §1.2, TwistedBundlesAndHermitianPencilsPartIII
-20.1 and SchemeAndStackFoundations §0.29 with the section of SchemeAndStackFoundations Layer 0 on
+§20.1. 2.4 uses §§2.1–2.3, RankGapsOnThickCrosses §1.2, TwistedBundlesAndHermitianPencilsPartII
+Conventions (i) and TwistedBundlesAndHermitianPencilsPartIII §20.1. 3.1 uses §§1.1 and 1.2,
+RankGapsOnThickCrosses §1.2, TwistedBundlesAndHermitianPencilsPartIII §20.1 and
+SchemeAndStackFoundations §0.29 with the section of SchemeAndStackFoundations Layer 0 on
 Frobenius on line bundles, thickenings and fibres. 3.2 uses §1.1, RankGapsOnThickCrosses §1.1,
-TwistedBundlesAndHermitianPencilsPartIII 20.2, SchemeAndStackFoundations §3.3 and the section of
+TwistedBundlesAndHermitianPencilsPartIII §20.2, SchemeAndStackFoundations §3.3 and the section of
 SchemeAndStackFoundations Layer 0 on Frobenius on line bundles, thickenings and fibres.
 ## Layer 2: codes of sheaves at marked points
 
@@ -859,7 +864,7 @@ H_m^s. x^m = 0 on both, as they are cut out by x^m, x being a section of H_x
 Locator: OAI26lib, JetCompression/Nodes.lean and JetCompression/PanelCode.lean.
 Status: definitions.
 
-*Needs:* §4.1; RankGapsOnThickCrosses §§1.1 and 1.2; TwistedBundlesAndHermitianPencilsPartIII 20.1.
+*Needs:* §4.1; RankGapsOnThickCrosses §§1.1 and 1.2; TwistedBundlesAndHermitianPencilsPartIII §20.1.
 
 ### 5.1 Support of a setup
 
@@ -917,7 +922,8 @@ Riemann–Roch along a divisor and interpolation of germs on curves, which this 
 Let U be a panel of degree d over k, q a setup, c ∈ ℤ and r ∈ ℕ, and suppose the extraction
 statement Extract(k) (Conventions (v)). Prove: if M on D_m is good (c, r) and U supports (q, c),
 then M ⊗ H_m^s is suitable and code_U(M) is good of rank r (RankTestsAndBlockApproximationPartII
-§3.2).
+§3.2). Of Extract(k) the route uses clause (i) alone, goodness from layers, which that roadmap
+proves over every field.
 
 Route (T2, with every step written). *Stalks.* At a mark p, M_p is free of rank r over the local
 ring O_(D_m,p): a basis of (M|_D)_p lifts by Nakayama (Mathlib
@@ -977,6 +983,9 @@ Let U, R, j, q be as in 6.1, c ∈ ℤ, and suppose U supports (q, c) and Extrac
 - if k is algebraically closed of characteristic p > 0 and the push laws hold for U (3.1), a module
   tame (c, r) on C_(j,m) is strong of rank j·r.
 
+Of Extract(k) the route uses clauses (i) and (iv) alone, which RankTestsAndBlockApproximationPartII
+proves over every field.
+
 Route (T1). 5.3 for L; along the closed immersion D_m → C_(j,m), 4.2(iii) makes the direct image
 suitable with code isomorphic to code_U(L); 4.2(ii) gives Iter and suitability, and clause (iv) of
 Extract(k) (RankTestsAndBlockApproximationPartII §4.4) the rank a·r. A tame module is an iterated
@@ -1003,7 +1012,8 @@ x(code_R(model_i)), i = 1, …, z. Prove:
 
 Route (T1). (i) Each model_i is strong of rank j·b·a (6.2), so its extracted tuple has dimension
 j·b·a·P² ≤ j·λ·P² by the property (dim) of extractors, and there are z ≤ λ of them. (ii) Let (Q, B,
-i) witness the covering. Q is strong of rank j·a and Iter(code_R Q, b, code_R B) (6.2), so code_R(B)
+i) witness the covering. Q is strong of rank j·a (6.2), and Iter(code_R Q, b, code_R B) by 4.2(ii),
+B ⊗ H^s being an iterated extension of b copies of Q ⊗ H^s (1.2, API), so code_R(B)
 is good of rank j·b·a (clause (iv) of Extract(k)), the rank of code_R(model_i); B → model_i gives a
 site-injective morphism (4.2(iii)), so x(code_R B) is (1/N)-near a template
 (RankTestsAndBlockApproximationPartII §6.5(a)): error 1/N (RankTestsAndBlockApproximation §1.3).
@@ -1016,8 +1026,9 @@ between codes good of rank r·j·a (4.2(iv)): 4/N. Descent from the a copies of 
 
 - *The error budget.* The five steps are one nearness (B to its model), two descents (to Q, from the
   copies of M), one product of copies and one site-injective comparison: 5·(1/N). With N = 1 the
-  error 5 says nothing, approximability with error ≥ 1 holding for every tuple of the right dimension
-  with S = 0 (RankTestsAndBlockApproximation §1.2, Checks).
+  error 5 says little: a tuple is approximable with error e ≥ 1 as soon as some tuple of the same
+  dimension is approximable with error e − 1, any two tuples of equal dimension being 1-near with
+  S = 0 (RankTestsAndBlockApproximation §1.2, Checks, and the nearness rule of §1.3).
 - *Ranks agree in the fourth step.* r copies of a code of rank j·a and a copies of a code of rank j·r
   both have rank r·j·a, as the property (agree) of extractors requires.
 
@@ -1025,7 +1036,7 @@ Locator: OAI26lib, JetCompression/EndpointCode.lean.
 Status: T1 given the extraction statement and the cited sections; proved in the collection's Lean
 development.
 
-*Needs:* §§2.1, 4.2 and 6.2; RankTestsAndBlockApproximationPartII 3.3,
+*Needs:* §§1.2, 2.1, 4.2 and 6.2; RankTestsAndBlockApproximationPartII 3.3,
 RankTestsAndBlockApproximationPartII 3.5, RankTestsAndBlockApproximationPartII 4.3,
 RankTestsAndBlockApproximationPartII 4.4 and RankTestsAndBlockApproximationPartII 6.5;
 RankTestsAndBlockApproximation §§1.1, 1.2 and 1.3.
@@ -1042,7 +1053,7 @@ RankTestsAndBlockApproximation §§1.1, 1.2 and 1.3.
 RankTestsAndBlockApproximationPartII 3.3. 4.2 uses §4.1, RankTestsAndBlockApproximationPartII 2.1,
 RankTestsAndBlockApproximationPartII 3.2 and RankTestsAndBlockApproximationPartII 3.3,
 SchemeAndStackFoundations §§0.4 and 2.6, Mathlib and Tau Ceti. 4.3 uses §4.1, RankGapsOnThickCrosses
-§§1.1 and 1.2 and TwistedBundlesAndHermitianPencilsPartIII 20.1. 5.1 uses §§1.1 and 4.3 and
+§§1.1 and 1.2 and TwistedBundlesAndHermitianPencilsPartIII §20.1. 5.1 uses §§1.1 and 4.3 and
 RankTestsAndBlockApproximationPartII 3.1. 5.2 uses §5.1, RankGapsOnThickCrosses §1.2,
 RankTestsAndBlockApproximationPartII 3.1, SchemeAndStackFoundations §§2.6 and 3.3 and the section
 this roadmap adds at the end of SchemeAndStackFoundations Layer 3. 5.3 uses §§1.1, 4.2, 4.3 and 5.1,
@@ -1050,7 +1061,7 @@ RankGapsOnThickCrosses §1.2, RankTestsAndBlockApproximationPartII 2.1,
 RankTestsAndBlockApproximationPartII 3.2 and RankTestsAndBlockApproximationPartII 4.1,
 WeightedBlowUps §6.2, SchemeAndStackFoundations §2.6 and the section this roadmap adds at the end of
 SchemeAndStackFoundations Layer 2. 6.1 uses §§4.1 and 4.3. 6.2 uses §§1.2, 2.1, 3.1, 4.2, 4.3, 5.3
-and 6.1 and RankTestsAndBlockApproximationPartII 4.4. 6.3 uses §§2.1, 4.2 and 6.2,
+and 6.1 and RankTestsAndBlockApproximationPartII 4.4. 6.3 uses §§1.2, 2.1, 4.2 and 6.2,
 RankTestsAndBlockApproximationPartII 3.3, RankTestsAndBlockApproximationPartII 3.5,
 RankTestsAndBlockApproximationPartII 4.3, RankTestsAndBlockApproximationPartII 4.4 and
 RankTestsAndBlockApproximationPartII 6.5 and RankTestsAndBlockApproximation §§1.1–1.3.
@@ -1107,7 +1118,7 @@ unused.
 Locator: OAI26lib, GabberTheorem/Statement.lean (Gabber); an instance at
 GabberTheorem/TwistedVectorBundles.lean, which takes the étale base-change package of
 RankGapsOnThickCrosses Conventions (iii) as a class in two universes, closed in
-Assembly/TateSurface.lean.
+Assembly/TateSurface.lean (Gabber.functionBSD).
 Status: applied, every order (7.5); proved in the collection's Lean development.
 
 *Needs:* §7.5.
@@ -1129,8 +1140,7 @@ API: the carriers are calm twisted bundles of index [r] on U.X, since flags pull
 Locator: OAI26lib, JetCompression/Packet.lean (Packet, Packet.GU).
 Status: definition.
 
-*Needs:* §§2.2 and 7.1; TwistedBundlesAndHermitianPencilsPartIII 20.2,
-TwistedBundlesAndHermitianPencilsPartIII 20.4 and TwistedBundlesAndHermitianPencilsPartIII 24.1;
+*Needs:* §§2.2 and 7.1; TwistedBundlesAndHermitianPencilsPartIII §§20.2, 20.4 and 24.1;
 RankGapsOnThickCrosses §2.3.
 
 ### 7.4 Existence of packets
@@ -1166,9 +1176,8 @@ Locator: OAI26lib, JetCompression/Packet.lean (packet), with the common rank use
 Gabber.
 Status: T1; proved in the collection's Lean development.
 
-*Needs:* §§0.2, 0.3, 7.3 and 7.5; TwistedBundlesAndHermitianPencilsPartIII 20.2,
-TwistedBundlesAndHermitianPencilsPartIII 20.4, TwistedBundlesAndHermitianPencilsPartIII 24.1 and
-TwistedBundlesAndHermitianPencilsPartIII 24.2; TwistedBundlesAndHermitianPencils §§4.3 and 4.4.
+*Needs:* §§0.2, 0.3, 7.3 and 7.5; TwistedBundlesAndHermitianPencilsPartIII §§20.2, 20.4, 24.1
+and 24.2; TwistedBundlesAndHermitianPencils §§4.3 and 4.4.
 
 ### 7.5 Common rank on schemes with an ample line bundle
 
@@ -1226,8 +1235,7 @@ commutes with base change (Tau Ceti
 Locator: OAI26lib, JetCompression/SheafCodes/Base.lean and JetCompression/SheafCodes/Square.lean.
 Status: definitions and T2; proved in the collection's Lean development.
 
-*Needs:* §§4.3 and 7.1; TwistedBundlesAndHermitianPencilsPartIII 20.1,
-TwistedBundlesAndHermitianPencilsPartIII 20.2 and TwistedBundlesAndHermitianPencilsPartIII 20.3;
+*Needs:* §§4.3 and 7.1; TwistedBundlesAndHermitianPencilsPartIII §§20.1, 20.2 and 20.3;
 SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and
 fibres); Tau Ceti `AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`.
 
@@ -1262,8 +1270,7 @@ JetCompression/SheafCodes/Cuts.lean, JetCompression/SheafCodes/Marker.lean and
 JetCompression/SheafCodes/Signal.lean.
 Status: definitions.
 
-*Needs:* §§3.2, 4.3 and 8.1; TwistedBundlesAndHermitianPencilsPartIII 20.2,
-TwistedBundlesAndHermitianPencilsPartIII 20.3 and TwistedBundlesAndHermitianPencilsPartIII 20.4;
+*Needs:* §§3.2, 4.3 and 8.1; TwistedBundlesAndHermitianPencilsPartIII §§20.2, 20.3 and 20.4;
 RankTestsAndBlockApproximationPartII 3.1.
 
 ### 8.3 Interpolation along the base
@@ -1338,7 +1345,7 @@ many thresholds in e are taken together.
 Locator: OAI26lib, JetCompression/SheafCodes/Vanishing.lean.
 Status: T1 given the dilation laws; proved in the collection's Lean development.
 
-*Needs:* §§3.2 and 8.2; TwistedBundlesAndHermitianPencilsPartIII 20.4; SchemeAndStackFoundations
+*Needs:* §§3.2 and 8.2; TwistedBundlesAndHermitianPencilsPartIII §20.4; SchemeAndStackFoundations
 §3.3.
 
 ### 9.1 Stability along jets
@@ -1379,7 +1386,7 @@ isomorphism.
 Locator: OAI26lib, JetCompression/Synthesis.lean.
 Status: T1; proved in the collection's Lean development.
 
-*Needs:* §§2.3 and 8.1; TwistedBundlesAndHermitianPencilsPartIII 20.3; RankGapsOnThickCrosses §2.3.
+*Needs:* §§2.3 and 8.1; TwistedBundlesAndHermitianPencilsPartIII §20.3; RankGapsOnThickCrosses §2.3.
 
 ### 9.3 Fibre codes
 
@@ -1399,7 +1406,7 @@ the stalk map of the direct images; 4.2(iii) concludes, H^s pulling back to H^s.
 Locator: OAI26lib, JetCompression/Project.lean.
 Status: T2; proved in the collection's Lean development.
 
-*Needs:* §§4.2 and 4.3; TwistedBundlesAndHermitianPencilsPartIII 24.1; SchemeAndStackFoundations
+*Needs:* §§4.2 and 4.3; TwistedBundlesAndHermitianPencilsPartIII §24.1; SchemeAndStackFoundations
 §0.29; RankGapsOnThickCrosses §1.2.
 
 ### 9.4 Reach
@@ -1464,27 +1471,24 @@ development.
 ### Dependencies
 7.1 uses §§1.1 and 3.1, RankGapsOnThickCrosses §§2.3 and 2.8, SchemeAndStackFoundations §0.29 with
 the section of SchemeAndStackFoundations Layer 0 on Frobenius. 7.2 uses §7.5. 7.3 uses §§2.2 and
-7.1, TwistedBundlesAndHermitianPencilsPartIII 20.2, TwistedBundlesAndHermitianPencilsPartIII 20.4
-and TwistedBundlesAndHermitianPencilsPartIII 24.1 and RankGapsOnThickCrosses §2.3. 7.4 uses §§0.2,
-0.3, 7.3 and 7.5, TwistedBundlesAndHermitianPencilsPartIII 20.2,
-TwistedBundlesAndHermitianPencilsPartIII 20.4, TwistedBundlesAndHermitianPencilsPartIII 24.1 and
-TwistedBundlesAndHermitianPencilsPartIII 24.2 and TwistedBundlesAndHermitianPencils §§4.3 and 4.4.
+7.1, TwistedBundlesAndHermitianPencilsPartIII §§20.2, 20.4 and 24.1 and RankGapsOnThickCrosses
+§2.3. 7.4 uses §§0.2, 0.3, 7.3 and 7.5, TwistedBundlesAndHermitianPencilsPartIII §§20.2, 20.4, 24.1
+and 24.2 and TwistedBundlesAndHermitianPencils §§4.3 and 4.4.
 7.5 uses §0.5, PurityForFlatCohomology §7.10 with the section this roadmap adds at the end of
 PurityForFlatCohomology Layer 7, the section this roadmap adds at the end of
 HeightsRationalPointsAndObstructions Layer 2, AlgebraicModuliForArithmeticGeometry §4.3 and
-RankGapsOnThickCrosses §2.3. 8.1 uses §§4.3 and 7.1, TwistedBundlesAndHermitianPencilsPartIII 20.1,
-TwistedBundlesAndHermitianPencilsPartIII 20.2 and TwistedBundlesAndHermitianPencilsPartIII 20.3 and
-the section of SchemeAndStackFoundations Layer 0 on Frobenius. 8.2 uses §§3.2, 4.3 and 8.1,
-TwistedBundlesAndHermitianPencilsPartIII 20.2, TwistedBundlesAndHermitianPencilsPartIII 20.3 and
-TwistedBundlesAndHermitianPencilsPartIII 20.4 and RankTestsAndBlockApproximationPartII 3.1. 8.3 uses
-§§4.2, 4.3, 6.1, 8.1 and 8.2, RankTestsAndBlockApproximationPartII 3.4,
-RankTestsAndBlockApproximationPartII 3.5 and RankTestsAndBlockApproximationPartII 4.3,
-RankTestsAndBlockApproximation §§1.2 and 1.3, SchemeAndStackFoundations §2.6 and the section this
-roadmap adds at the end of SchemeAndStackFoundations Layer 2. 8.4 uses §§3.2 and 8.2,
-TwistedBundlesAndHermitianPencilsPartIII 20.4 and SchemeAndStackFoundations §3.3. 9.1 uses §§3.1,
+RankGapsOnThickCrosses §2.3. 8.1 uses §§4.3 and 7.1, TwistedBundlesAndHermitianPencilsPartIII
+§§20.1, 20.2 and 20.3 and the section of SchemeAndStackFoundations Layer 0 on Frobenius. 8.2 uses
+§§3.2, 4.3 and 8.1, TwistedBundlesAndHermitianPencilsPartIII §§20.2, 20.3 and 20.4 and
+RankTestsAndBlockApproximationPartII 3.1. 8.3 uses §§4.2, 4.3, 6.1, 8.1 and 8.2,
+RankTestsAndBlockApproximationPartII 3.4, RankTestsAndBlockApproximationPartII 3.5 and
+RankTestsAndBlockApproximationPartII 4.3, RankTestsAndBlockApproximation §§1.2 and 1.3,
+SchemeAndStackFoundations §2.6 and the section this roadmap adds at the end of
+SchemeAndStackFoundations Layer 2. 8.4 uses §§3.2 and 8.2,
+TwistedBundlesAndHermitianPencilsPartIII §20.4 and SchemeAndStackFoundations §3.3. 9.1 uses §§3.1,
 5.3, 6.2, 7.1 and 8.1 and RankTestsAndBlockApproximationPartII 4.4. 9.2 uses §§2.3 and 8.1,
-TwistedBundlesAndHermitianPencilsPartIII 20.3 and RankGapsOnThickCrosses §2.3. 9.3 uses §§4.2 and
-4.3, TwistedBundlesAndHermitianPencilsPartIII 24.1, SchemeAndStackFoundations §0.29 and
+TwistedBundlesAndHermitianPencilsPartIII §20.3 and RankGapsOnThickCrosses §2.3. 9.3 uses §§4.2 and
+4.3, TwistedBundlesAndHermitianPencilsPartIII §24.1, SchemeAndStackFoundations §0.29 and
 RankGapsOnThickCrosses §1.2. 9.4 uses §§3.1, 3.2, 5.3, 6.3, 7.1, 7.3, 8.3, 8.4 and 9.1–9.3 and
 RankTestsAndBlockApproximationPartII 3.5 and RankTestsAndBlockApproximationPartII 6.5. 9.5 uses
 §§2.4, 5.2, 6.3, 7.3 and 9.4.
@@ -1732,7 +1736,7 @@ sections, proved in the collection's Lean development; the geometric form T1 giv
 formal counterpart.
 
 *Needs:* §§0.3, 2.4, 3.1, 3.2, 7.3, 7.4, 10.4, 10.5 and 12.2; RankGapsOnThickCrossesPartII §15.2;
-TwistedBundlesAndHermitianPencilsPartIII 24.1 and TwistedBundlesAndHermitianPencilsPartIII 24.2;
+TwistedBundlesAndHermitianPencilsPartIII §§24.1 and 24.2;
 TwistedBundlesAndHermitianPencils §4.4.
 
 ### 12.2 Compression of packets
@@ -1789,9 +1793,9 @@ uses §§7.1 and 10.3, RankTestsAndBlockApproximationPartII 3.5, RankTestsAndBlo
 and 1.3, RankGapsOnThickCrossesPartII §15.2 and RankGapsOnThickCrosses §2.3. 10.5 uses §§7.1 and
 10.4, RankGapsOnThickCrossesPartII §§15.1 and 15.2 and RankGapsOnThickCrosses §2.3. 11.1 uses §9.5
 and RankTestsAndBlockApproximationPartII 3.1. 12.1 uses §§0.3, 2.4, 3.1, 3.2, 7.3, 7.4, 10.4, 10.5
-and 12.2, RankGapsOnThickCrossesPartII §15.2, TwistedBundlesAndHermitianPencilsPartIII 24.1 and
-TwistedBundlesAndHermitianPencilsPartIII 24.2 and TwistedBundlesAndHermitianPencils §4.4. 12.2 uses
-§§2.4, 3.1, 3.2, 7.3, 9.5, 10.4, 10.5 and 11.1 and RankTestsAndBlockApproximationPartII 6.4.
+and 12.2, RankGapsOnThickCrossesPartII §15.2, TwistedBundlesAndHermitianPencilsPartIII §§24.1
+and 24.2 and TwistedBundlesAndHermitianPencils §4.4. 12.2 uses §§2.4, 3.1, 3.2, 7.3, 9.5, 10.4,
+10.5 and 11.1 and RankTestsAndBlockApproximationPartII 6.4.
 ## Downstream consumers
 
 - TwistedBundlesAndHermitianPencils, Part V, a planned continuation of this series, is to prove the
@@ -1870,11 +1874,11 @@ EtaleCohomologyFoundations §F.9, at the end of its Layer EC.3 (gerbes neutralis
 subscheme, classified by the relative group H²(X, j_!j^*A)). TwistedBundlesAndHermitianPencils names
 AlgebraicModuliForArithmeticGeometry, beside its gerbes, as the home of that classification; it is
 stated in EtaleCohomologyFoundations, which owns the extension by zero and the topological invariance
-of the étale site that the classification uses, and which cites the gerbes and the derived
-classification of AlgebraicModuliForArithmeticGeometry Layer 4. DivisorClassesOnSurfacesOverFiniteFields
-§8.1 states the case of pointed μ_n-gerbes on schemes over 𝔽̄_p, n prime to p, in the manuscript's
-form; the section of EtaleCohomologyFoundations is stated for every
-abelian sheaf on every scheme, with the extension along universal homeomorphisms that 0.6(c) uses.
+of the étale site that the classification uses, and the added section cites
+AlgebraicModuliForArithmeticGeometry §4.20 for gerbes and their classes.
+DivisorClassesOnSurfacesOverFiniteFields §8.1 states the case of pointed μ_n-gerbes on schemes over
+𝔽̄_p, n prime to p, in the manuscript's form; the section of EtaleCohomologyFoundations is stated
+for every abelian sheaf on every scheme, with the extension along universal homeomorphisms that 0.6(c) uses.
 
 *Ownership.* TwistedBundlesAndHermitianPencils places carried classes, pair classes, their Kummer
 readings and their comparison with pointed gerbes in this part; RankGapsOnThickCrosses names this
@@ -1981,7 +1985,7 @@ TwistedBundlesAndHermitianPencils §4.4, uniform in the level.
   charge, neutrality, V(A) and its compatibilities (Layers 0 and 3).
 - §2.7: the μ_n-gerbe 𝒢_g, its class, the weight convention, and the criterion for curvatures by the
   class in H²(X, 𝔾_m) (0.2, 0.5, 0.6, 0.7).
-- §2.8: lifting of roots along universal homeomorphisms, (L2), and calm bundles (2.3, 0.6, 7.1).
+- §2.8: lifting of roots along universal homeomorphisms, (L2), and calm bundles (2.3, 7.1).
 
 ### From TauCetiRoadmap.RankGapsOnThickCrossesPartII
 
