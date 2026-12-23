@@ -24,9 +24,11 @@ Stated here:
   laws (README 4.2, `Code.ShortExact.good`), for finite products (README 4.3, `Code.Good.pi`) and
   for iterated extensions (README 4.4, `Code.Iter.good`);
 * the extraction theorem over every field with at least `2d` elements, infinite fields included
-  (README 6.4, `exists_extractor`), with its consequences for any extractor (README 6.5,
-  `Extractor.near_of_siteInjective`, `Extractor.approx_pi`, `Extractor.approx_copies`,
-  `Extractor.approx_of_copies`).
+  (README 6.4, `exists_extractor`), with two of its consequences for any extractor (README 6.5(a),
+  `Extractor.near_of_siteInjective`, and the second claim of README 6.5(c),
+  `Extractor.approx_of_copies`). README 6.5(b) follows in one step from the definitions of an
+  extractor and of approximability, and the first claim of README 6.5(c) is 6.5(b) for a constant
+  family; neither is restated.
 
 Every headline theorem of the README is statable at the pins. Strips, frames and the tuple of a
 frame (README Layer 5) and the descent of tuples (README 6.1–6.3) are the route of README 6.4 and
@@ -503,20 +505,6 @@ to `(1/N)`-near tuples. -/
 theorem near_of_siteInjective (E : Extractor k q) {A D : Code k d} {r : ℕ} (hA : A.Good q r)
     (hD : D.Good q r) (φ : A.Hom D) (hφ : φ.SiteInjective) :
     (E.out A).Near (E.out D) (1 / q.N) := by
-  sorry
-
-/-- README 6.5(b): if every value of an extractor on a finite family of good codes is
-approximable with error `e`, its value on their product is approximable with error `e + 1/N`. -/
-theorem approx_pi (E : Extractor k q) {I : Type} [Fintype I] {A : I → Code k d} {r : I → ℕ}
-    (h : ∀ i, (A i).Good q (r i)) {C : Repertoire k q.Letter} {e : ℝ}
-    (ha : ∀ i, Approx C (E.out (A i)) e) : Approx C (E.out (Code.pi A)) (e + 1 / q.N) := by
-  sorry
-
-/-- README 6.5(c), first claim: if the value of an extractor on a good code is approximable with
-error `e`, its value on finitely many copies is approximable with error `e + 1/N`. -/
-theorem approx_copies (E : Extractor k q) {A : Code k d} {r : ℕ} (hA : A.Good q r)
-    {C : Repertoire k q.Letter} {e : ℝ} (ha : Approx C (E.out A) e) (I : Type) [Fintype I] :
-    Approx C (E.out (A.copies I)) (e + 1 / q.N) := by
   sorry
 
 /-- README 6.5(c), second claim: if the value of an extractor on a nonempty finite number of

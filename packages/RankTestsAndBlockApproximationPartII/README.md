@@ -50,7 +50,7 @@ Layer 1 below proves two general facts of linear algebra that later layers use i
   - Transport along equal kernels (1.2) is the library's general statement Extraction/Near.lean, gauge, with the same hypotheses.
   - The library is machine-written and unrefereed. It proves each statement at its Locator in the library's form, apart from the forms listed above as having no counterpart there. Every route below is written out from Mathlib, Tau Ceti, RankTestsAndBlockApproximation, DeformationAndDerivedPatchingAlgebra §7.11, ZeroDimensionalIdeals §2.5 and earlier sections, and no statement rests on the library.
 - **Formal statements.**
-  - The companion Lean file states, against the pinned Mathlib and in the namespace of this roadmap, the headlines 1.1, 2.3(a), 2.4, 4.1, 4.2, 4.3, 4.4, 6.4 and 6.5; each declaration is named at its section.
+  - The companion Lean file states, against the pinned Mathlib and in the namespace of this roadmap, the headlines 1.1, 2.3(a), 2.4, 4.1, 4.2, 4.3, 4.4, 6.4, 6.5(a) and the second claim of 6.5(c); each declaration is named at its section. 6.5(b) follows in one step from the definitions of an extractor and of approximability, and the first claim of 6.5(c) is 6.5(b) for a constant family; neither is stated there.
   - It also states the definitions these use: corners with their monomials, tails, quotient maps, staircases, laws, size, morphisms and synthesis maps, the hull of 2.4, setups, sites and allowed families, codes with their laws, size, layering and goodness, morphisms, extensions, iterated extensions and products of codes, framing, agreement and extractors.
   - Tuples (`Tuple`, with `Tuple.pi`, `Tuple.prod`, `Tuple.copies`, `Tuple.Near` and `Tuple.ShortExact`), repertoires (`Repertoire`) and approximability (`Approx`) are restated there under their names in RankTestsAndBlockApproximation, since a roadmap file imports no other.
   - In the Lean file the freeness of 2.3(a) is the bijectivity of the synthesis maps, which are the maps that a basis of J/𝔪J gives, read in the box basis of A_(m,B).
@@ -62,7 +62,7 @@ This layer proves two general statements of linear algebra, each at the generali
 
 ### 1.1 Common complements of finitely many subspaces
 
-Prove `exists_submodule_forall_bijective`: let K be a field, X a K-vector space, I a finite set, and f_i : X → Z_i (i ∈ I) surjective linear maps onto spaces of one finite dimension n. If #I < #K, as holds whenever K is infinite, then some subspace U ⊆ X is mapped bijectively onto Z_i by every f_i. In particular, take X finite-dimensional and the f_i quotient maps: finitely many subspaces of X of one codimension n then have a common complement.
+Prove `exists_submodule_forall_bijective`: let K be a field, X a K-vector space, I a finite set, and f_i : X → Z_i (i ∈ I) surjective linear maps onto spaces of one finite dimension n. If #I < #K, as holds whenever K is infinite, then some subspace U ⊆ X is mapped bijectively onto Z_i by every f_i. Equivalently, taking the f_i to be quotient maps: if #I < #K, subspaces W_i (i ∈ I) of X of one finite codimension n have a common complement, whatever the dimension of X. Indeed f_i is bijective on U exactly when U is a complement of ker f_i.
 
 Route:
 - For I empty take U = 0.
@@ -81,6 +81,7 @@ Locator: OAI26lib, Extraction/Frame.lean, simultaneous. This is the case K infin
 - *The hypothesis on K cannot be dropped.* Over 𝔽₂, the three lines of 𝔽₂² have no common complement. A complement would be a line meeting each of the three lines only in 0, but every line of 𝔽₂² is one of them. Here #I = 3 > 2 = #K.
 - *The hypothesis is not necessary.* Two lines of 𝔽₂² have the third line as a common complement, although #I = 2 = #K. This is Tau Ceti's two-subspace form.
 - *Degenerate.* For n = 0, or I empty, U = 0 works.
+- *X need not be finite-dimensional.* Let K be infinite and X = K^(ℕ), the finitely supported sequences, with W_1 = {x : x_0 = 0} and W_2 = {x : x_1 = 0}, both of codimension 1. The line U = K·(e_0 + e_1) lies in neither, so it is a complement of each, as the statement for the quotient maps X → X/W_i gives. A form restricted to finite-dimensional X says nothing here.
 
 ### 1.2 Transport along equal kernels
 
@@ -102,7 +103,7 @@ Locator: OAI26lib, Extraction/Near.lean, gauge.
 
 ### Examples
 
-Three lines of 𝔽₂², and two of them; maps with equal kernels into spaces of different dimensions.
+Three lines of 𝔽₂², and two of them; two hyperplanes of the infinite-dimensional space K^(ℕ); maps with equal kernels into spaces of different dimensions.
 
 ### Dependencies
 
@@ -206,7 +207,7 @@ In particular, for κ antitone with values at most B, κ̂ = κ: then dim J/stai
 
 Route, by the monomial ideals of A_(m,B):
 - stair_κ(J) = I_κ·J and tail_n(J) = I′_n·J, for the monomial ideals I_κ = (x^i t^κ(i) : i < m) and I′_n = (x^n, t^n) of A_(m,B).
-- A box monomial x^i t^j lies in I_κ exactly when κ(i′) ≤ j for some i′ ≤ i, that is, when j ≥ κ̂(i), as j < B. It lies in I′_n exactly when i ≥ n or j ≥ n. So the box exponents outside I_κ are the positions (i, j) with j < κ̂(i), and those outside I′_n are the (i, j) with i < min(n, m) and j < min(n, B). The opposite monomial of a position (i, j) is the reflected monomial x^(e−1−a), for e = (m, B) and a = (i, j), of ZeroDimensionalIdeals §2.5.
+- A box monomial x^i t^j lies in I_κ exactly when κ(i′) ≤ j for some i′ ≤ i, that is, when j ≥ κ̂(i), as j < B. It lies in I′_n exactly when i ≥ n or j ≥ n. So the box exponents outside I_κ are the positions (i, j) with j < κ̂(i), and those outside I′_n are the (i, j) with i < min(n, m) and j < min(n, B). The opposite monomial of a position (i, j) is the monomial x^(e−1−a), for e = (m, B) and a = (i, j), of ZeroDimensionalIdeals §2.5.
 - By 2.3(a), J is free of rank r over A_(m,B). The statement of ZeroDimensionalIdeals §2.5 on free modules, with e = (m, B), then gives the dimensions and the tests.
 - The two staircases agree, as I_κ = I_κ̂. A generator x^i t^κ̂(i) with κ̂(i) = B is 0, as t^B = 0, and otherwise κ̂(i) = κ(i′) for some i′ ≤ i, so it is a multiple of x^(i′) t^κ(i′). A generator x^i t^κ(i) with κ(i) ≥ B is 0, and otherwise it is a multiple of x^i t^κ̂(i), as κ̂(i) ≤ κ(i).
 
@@ -768,8 +769,8 @@ Locator: OAI26lib, Extraction/Proof.lean (Code.extract, Good.extract_spec, Code.
 Prove, for any extractor E for k and q, over any field:
 
 - (a) If A and D are good of rank r and φ : A → D is a site-injective morphism, then E(A) is (1/N)-near E(D). Lean: `Extractor.near_of_siteInjective`.
-- (b) Let I be finite, with every A_i good. If every E(A_i) is approximable over C with error e, then E(Π_i A_i) is approximable over C with error e + 1/N. Lean: `Extractor.approx_pi`.
-- (c) Let A be good and I finite. If E(A) is approximable over C with error e, then E(A^I) is approximable with error e + 1/N. If I is nonempty and E(A^I) is approximable over C with error e, then E(A) is approximable with error e + 1/N. Lean: `Extractor.approx_copies` and `Extractor.approx_of_copies`.
+- (b) Let I be finite, with every A_i good. If every E(A_i) is approximable over C with error e, then E(Π_i A_i) is approximable over C with error e + 1/N.
+- (c) Let A be good and I finite. If E(A) is approximable over C with error e, then E(A^I) is approximable with error e + 1/N. If I is nonempty and E(A^I) is approximable over C with error e, then E(A) is approximable with error e + 1/N. Lean: `Extractor.approx_of_copies` states the second claim.
 
 Route:
 - (a) follows from 3.4 and (agree).
