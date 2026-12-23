@@ -305,12 +305,13 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "RankCircuits/Sharp/Test/Reports.lean (Station.vanish, vanish_of, Step.e_zero), Station.lean (Step.upgrade), Realize/Barrier.lean (Barrier.mark, Barrier.slope), Realize/Moves.lean (Step.split, Step.ground), Realize/Console.lean (runs, supply)"
+      "where": "RankCircuits/Sharp/Test/Reports.lean (Station.vanish, vanish_of, Step.e_zero), Station.lean (Step.upgrade), Realize/Barrier.lean (Barrier.mark, Barrier.slope), Realize/Moves.lean (Step.split, Step.ground), Realize/Pad.lean (Pad.price, Pad.grow, Pad.split_cost), Realize/Fee.lean (Barrier.fee, Barrier.both, Barrier.buy), Realize/Debit.lean (Debit.post, Debit.fresh), Realize/Console.lean (runs, supply)"
      },
      "prerequisites": [
       "target:1.1",
       "target:1.4",
       "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
       "roadmap:PressureLawsAndTaggedPackets §1.9",
       "roadmap:PressureLawsAndTaggedPackets §2.2",
       "roadmap:PressureLawsAndTaggedPackets §2.3",
@@ -328,6 +329,11 @@
        "name": "trivial hue strictest",
        "kind": "characterisation",
        "statement": "still functions of the trivial hue are still for every hue, so blind pairs of every hue are blind for it"
+      },
+      {
+       "name": "split bound at g = 1",
+       "kind": "computation",
+       "statement": "at g = 1, t = 0 the split step costs about 0.000503 ≤ e^(−1); without the fresh desk's credit −price(e^8) ≈ −8.69299 the two barriers cost about 8.6935"
       }
      ]
     },
@@ -452,7 +458,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "RankCircuits/Sharp/Payload/Beacon.lean (beacon), Mix.lean (mix), Intervals.lean (Inside.small, Inside.sign, Inside.unique), Residue.lean (count, small, recover), Widths.lean (overhead), Complete.lean (cofinal, high_exists, layouts); RankCircuits/Analytic/Box.lean (exists_har_close)"
+      "where": "RankCircuits/Sharp/Payload/Beacon.lean (beacon), Mix.lean (mix), Intervals.lean (Inside.small, Inside.sign, Inside.unique), Residue.lean (count, small, recover), Roster.lean (overhead), Complete.lean (cofinal, high_exists, layouts); RankCircuits/Analytic/Box.lean (exists_har_close)"
      },
      "prerequisites": [
       "target:3.9",
@@ -518,6 +524,7 @@
       "where": "RankCircuits/Sharp/Test/Transmission.lean (ConsoleSupply, transmission), Sharp/Gates.lean (gates), Sharp/Flowering.lean (GateStep)"
      },
      "prerequisites": [
+      "target:1.4",
       "target:2.7",
       "target:2.8",
       "target:3.9",
@@ -645,7 +652,7 @@
    "sections": [
     "§1.2"
    ],
-   "what": "the separation of values on a forward world"
+   "what": "finite interpolation over a field (1.2(d)(ii)) and the separation of values on a forward world (1.2(d)(iii))"
   },
   {
    "roadmap": "Isoperimetry",
