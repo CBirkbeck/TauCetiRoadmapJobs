@@ -31,7 +31,7 @@ Layer 0 states the inequalities between scale quantities that the routes close w
 - **Numbering.** Section N.m of Layer N, for N = 1, …, 11, holds the statement that the other parts of this roadmap cite as Part IX §N(x), x being the m-th letter: §1(c) is 1.3, §3(c) is 3.3, §4(a) and §4(b) are 4.1 and 4.2. Four places differ: the theorem of §7 is 7.3; §10 is 10.1 and §11 is 11.1; 11.2 has no lettered form; and the budget inequalities of §§3, 5 and 8–10 form Layer 0, which their routes need first.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit 25d68c0, and D is its folder lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal. It is machine-written and unrefereed, read as text and cited by file and declaration. "Proved in OAI26lib at …" says that the statement of the section has a declaration with a closed term there, one declaration for both readings, at the declarations named; where the library states the statement for budgets, the forms for cubic budgets rest on the routes written here. "Defined in OAI26lib at …", under a section that holds definitions only, names the library's declarations of them. Nothing here rests on a step that is not written here or in a cited section.
 - **Routes.** "Route detail: in full" says that the route written in the section is complete from Mathlib, the cited sections and earlier sections. "Route detail: an outline" says that the statement is exact and the route names the steps of the formal library in order, each a rule of NoPatchRuleByDiagonalizationPartIV with its cost, closing with inequalities of Layer 0 named in it: the cost clauses of 9.3 and 10.1 are outlines, and every other route is in full.
-- **Formal statements.** `Suggested.lean` states, against the pinned Mathlib, in the namespace of this roadmap and with the reading as a parameter, the headline theorems: graded arithmetic at every cubic budget and the class (GA) (1.3), the class (MS) given (GA) (3.3), the value and the smallness of the soup of a cut (5.4(ii) and (iii)), and phase A given (SR) and (MS) and given (SR) alone (11.1, 11.2), each section naming its declaration in a sentence "Lean: …". The other targets are steps of the routes to these and are stated in this README only, with the API, the Checks and the budget inequalities of Layer 0. A roadmap file imports no other, so the objects of the cited roadmaps that these statements use are restated there as simple definitions, named in the bullets above; no datum is left as `sorry`, and the constants stay symbolic.
+- **Formal statements.** `Suggested.lean` states, against the pinned Mathlib, in the namespace of this roadmap and with the reading as a parameter, the headline theorems: graded arithmetic at every cubic budget and the class (GA) (1.3), the class (MS) given (GA) (3.3), the value and the smallness of the soup of a cut (5.4(ii) and (iii)), and phase A given (SR) and (MS) (11.1), each section naming its declaration in a sentence "Lean: …". Phase A given (SR) alone (11.2) follows from these in one step and is stated in this README only. The other targets are steps of the routes to these and are stated in this README only, with the API, the Checks and the budget inequalities of Layer 0. A roadmap file imports no other, so the objects of the cited roadmaps that these statements use are restated there as simple definitions, named in the bullets above; no datum is left as `sorry`, and the constants stay symbolic.
 
 ## Layer 0: Budget inequalities at a scale
 
@@ -418,7 +418,7 @@ Route detail: in full.
 
 **Checks.**
 
-- *k ≥ 1 is needed.* A record with the constant socket (a, b), a ≠ b, at port 0 and stubs (c, c) elsewhere has its sockets easy at cost 0, and χ_s = e_(a,b) − e_(b,a) ≠ 0; at cost 8·0 = 0 only the zero vector is emitted (NoPatchRuleByDiagonalizationPartIV §4.1), while k = 1 gives cost 8.
+- *k ≥ 1 is needed.* A record with the constant socket (a, b), a ≠ b, at port 0 and stubs (c, c) elsewhere has its sockets easy at cost 0, and χ_s = e_(a,b) − e_(b,a) ≠ 0; at cost 8·0 = 0 only the zero vector is emitted (NoPatchRuleByDiagonalization §1.4: an emission at cost 0 has no slot), while k = 1 gives cost 8.
 
 ### 4.3 Sparsity across groups
 
@@ -552,7 +552,7 @@ A *header* h = (p, β, i) ∈ P × {0, 1} × {0, …, D} is presented by the L b
 
 Prove: every terminal is early or a cable terminal, and not both; q is injective; at every x, distinct calls have distinct families of queries (p ↦ query at p).
 
-Proved in OAI26lib at D/PhaseABus.lean (Scale.headerLen, arity, headerBit, early, cable, ask, ask_early, ask_cable, terminal_cases, ask_inj, Call, header, invoke, query, origin, query_inj, shift, shift_nonpos) and D/HostCodec.lean (Scale.pid_len, pin_len, header_len).
+Proved in OAI26lib at D/PhaseABus.lean (Scale.headerLen, arity, headerBit, early, cable, ask, ask_early, ask_cable, terminal_cases, ask_inj, Call, header, invoke, query, origin, query_inj, shift, shift_nonpos) and D/HostCodec.lean (Scale.pid_len, pin_len, header_len). The library proves the bounds: the pin takes at most 2L + 1 digits and ℓ_h ≤ 3L + 2; the equality ℓ_h = 3L + 2 is the witness ⌈log₂(D + 1)⌉ = 2L + 1 of the Conventions.
 
 *Needs:* NoPatchRuleByDiagonalization §§1.3, 1.4 and 3.1; NoPatchRuleByDiagonalizationPartIV §2.1.
 
@@ -594,7 +594,7 @@ Route detail: a definition.
 
 **Checks.**
 
-- *One bonus.* The offset −g(δ)·i − l(δ) is carried by the marked record at the origin alone. Placed at every marked record it would enter N times, the total charge of a deal at δ would be cost(δ) − N·(g(δ)·i + l(δ)), and 6.5(i) would compare the cost with N·l(δ) − N·g(δ)·i instead of the limit l(δ) − g(δ)·i that the gate accepts.
+- *One bonus.* The offset −g(δ)·i − l(δ) is carried by the marked record at the origin alone. Placed at every marked record it would enter N times, the total charge of a deal at δ would be cost(δ) − N·(g(δ)·i + l(δ)), and 6.5(i) would compare the cost with N·l(δ) + N·g(δ)·i instead of the limit l(δ) + g(δ)·i that the gate accepts (at g(δ) = 1, l(δ) = 0 and i = 2, the cost would be compared with 2N instead of 2).
 
 ### 6.4 Deals
 
@@ -849,7 +849,7 @@ Route detail: in full, given the cost clauses of 9.3 and 10.1, which are outline
 
 Prove: given (SR), in every reading φ, CP_φ implies PA_φ.
 
-Written here. The formal library states no declaration of this form; its final statement lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/NoPatch.lean (no_patch) supplies the three terms together: Graded.Numeric.assemblyStep, HasMeso.assemblyStep and CompressionImpliesPhaseA.stepFlavor. Lean: `phaseA_of_compressionProperty_of_sparseMinorClass`.
+Written here. The formal library states no declaration of this form; its final statement lean/OAI/AlgebraicGeometry/FunctionFieldBSD/SpectralPrices/NoPatch.lean (no_patch) supplies the three terms together: Graded.Numeric.assemblyStep, HasMeso.assemblyStep and CompressionImpliesPhaseA.stepFlavor.
 
 *Needs:* 1.3, 3.3, 11.1.
 

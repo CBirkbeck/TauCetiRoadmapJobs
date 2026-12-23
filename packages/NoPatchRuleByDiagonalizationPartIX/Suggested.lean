@@ -17,8 +17,7 @@ has none of these objects, so nothing is imported from it.
 Stated here, for a reading `φ` that is dyadic or modulo an integer `m ≥ 2`:
 
 * phase A (README 11.1, `phaseA_of_compressionProperty`): given the classes of sparse minors and
-  of mesoscopic separators, the compression property implies phase A; and its form given sparse
-  minors alone (README 11.2, `phaseA_of_compressionProperty_of_sparseMinorClass`);
+  of mesoscopic separators, the compression property implies phase A;
 * graded arithmetic (README 1.3): the class (GA) holds at every cubic budget
   (`gradedArithmeticAt_of_isCubicBudget`), so the class (GA) holds (`gaClass`);
 * the mesoscopic separator (README 3.3, `msClass_of_gaClass`): given (GA), the class (MS) holds;
@@ -42,8 +41,9 @@ cheap separator and the mesoscopic budget (README 3.1, 3.2); socket charges (REA
 count of values of a connected partition and the validity and general bounds of the soup of a cut
 (README 5.2, 5.4(i) and (iv)); buses, deals and the value of the loom of a bus (README Layer 6);
 weaving (README Layer 7); the host as a slab and the loom of a compression (README Layer 8); the
-costs of the loom of a small bus and of the soup of a fast loom (README Layers 9 and 10); and the
-Checks.
+costs of the loom of a small bus and of the soup of a fast loom (README Layers 9 and 10); phase A
+given sparse minors alone (README 11.2), which follows in one step from `gaClass`,
+`msClass_of_gaClass` and `phaseA_of_compressionProperty`; and the Checks.
 -/
 
 @[expose] public section
@@ -920,12 +920,6 @@ NoPatchRuleByDiagonalization §4.3. Given sparse minors and mesoscopic separator
 the compression property implies phase A. -/
 theorem phaseA_of_compressionProperty (φ : Reading) (hSR : SparseMinorClass) (hMS : MSClass) :
     CompressionProperty φ → PhaseA φ := by
-  sorry
-
-/-- **Phase A given sparse minors** (README 11.2). Given sparse minors, in every reading the
-compression property implies phase A. -/
-theorem phaseA_of_compressionProperty_of_sparseMinorClass (φ : Reading)
-    (hSR : SparseMinorClass) : CompressionProperty φ → PhaseA φ := by
   sorry
 
 end TauCetiRoadmap.NoPatchRuleByDiagonalizationPartIX
