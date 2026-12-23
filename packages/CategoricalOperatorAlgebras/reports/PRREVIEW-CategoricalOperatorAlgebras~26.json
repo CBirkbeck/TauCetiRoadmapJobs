@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-CategoricalOperatorAlgebras~26",
+  "head": "51785dd6a17e54e52eab4f4f48f6a394581d7406",
+  "pr": 8038,
+  "folder": "CategoricalOperatorAlgebras",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "review of the change against main: 34 changed lines since d6212b7. Checked the new section CA2e statement by statement against PivotalSpherical 9.2 (added by the same pull request), CA2a and the pinned Tau Ceti, with computed instances: Hilb(Z/4), Hilb(Z), Rep(S3), Rep(SU(2)), Fibonacci, functors Hilb(Z/2)->Hilb(Z/4) and to Hilb_fd. One P2: CA2e's input is not assumed semisimple with finite-dimensional Hom spaces, which 9.2 and CA2a need, and nothing provides those properties (Penneys Def. 3.6 fn. 9). Seeded sample named no target; CA2e has no locators. Dependency check 0 problems, section check 0 findings, worker's checks all passed, Suggested.lean elaborates (unchanged, declares nothing). Previous review read another pull request's CA2c/CA2d; its untouched-text note N02 is still open (N01 here).",
+  "text": "30bbf886ff2b673a",
+  "supplier_gaps": "add"
+ }
+}
