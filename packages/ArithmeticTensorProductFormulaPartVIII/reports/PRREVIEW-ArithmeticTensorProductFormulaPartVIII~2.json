@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartVIII~2",
+  "head": "10aee75afb6a511db11ef7643d1a563d3074b59a",
+  "pr": 8092,
+  "folder": "ArithmeticTensorProductFormulaPartVIII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full re-review at the head the previous review read (no change). Seeded sample of 15 targets checked against OAI26lib at commit 25d68c0 (20 module files) and ATG Theorem 9.1, Lemma 14.1; every Check and worked number recomputed; 55 supplier citations resolved at the present heads; Layer 0 recalls compared with ArithmeticTensorProductFormulaPartIV. Automatic checks all passed: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates (no declaration). Filed text (board issue 40870): 14 sections, no departure. Two small corrections carried from the previous review (Summary sentence; description). Scope by maintainers' decision 1.",
+  "text": "24753c91ba36cb6f",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "10aee75afb6a511db11ef7643d1a563d3074b59a",
+   "head": "e7bb34d132bd93bb90ea685a05423660ae23cd33",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "ArithmeticTensorProductFormulaPartVIII"
+   ],
+   "corrections": true
+  }
+ }
+}
