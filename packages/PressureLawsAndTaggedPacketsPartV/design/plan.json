@@ -146,7 +146,7 @@
      "hypotheses": [
       "A, B abelian groups",
       "phi : A -> B a homomorphism",
-      "t additive (PressureLawsAndTaggedPacketsPartIV, Conventions)"
+      "t additive (PressureLawsAndTaggedPacketsPartIV §1.1)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -568,6 +568,9 @@
       "roadmap:PressureLawsAndTaggedPackets §§1.4 and 1.5",
       "mathlib:TensorProduct",
       "mathlib:NumberField.RingOfIntegers.basis",
+      "mathlib:IsIntegralClosure.isLocalization",
+      "mathlib:isLocalizedModule_iff_isBaseChange",
+      "mathlib:IsLocalizedModule.eq_zero_iff",
       "mathlib:IsGalois"
      ],
      "api": [],
@@ -642,6 +645,7 @@
      },
      "prerequisites": [
       "target:3.6c",
+      "target:2.3c",
       "roadmap:PressureLawsAndTaggedPackets §2.4",
       "mathlib:Real.sqrt",
       "mathlib:Int.floor"
@@ -778,7 +782,7 @@
      "prerequisites": [
       "roadmap:PressureLawsAndTaggedPackets §§1.4 and 2.9",
       "mathlib:NumberField.RingOfIntegers",
-      "mathlib:IsTotallyComplex",
+      "mathlib:NumberField.IsTotallyComplex",
       "mathlib:IsGalois"
      ],
      "api": [],
@@ -791,7 +795,7 @@
       {
        "name": "two's complement over Q",
        "kind": "computation",
-       "statement": "costs kappa_i = kappa0 + (k - i) log 2/(2H), kappa0 = -log(1 - 2^(-1/(2H))) give Digits at D = H kappa0 + log 6.8284, so D = 3.149 at H = 1"
+       "statement": "wide mode of Q: for w < 0 only x = 0 is admissible of size e^w and the empty family serves; for w >= 0, k least with 2^k > e^w (so k >= 1 and 2^k <= 2e^w), coefficients 2^i (i < k) and -2^k, costs kappa_i = kappa0 + (k - i) log 2/(2H), kappa0 = -log(1 - 2^(-1/(2H))) give Digits at D = H kappa0 + log(4 + 2 sqrt 2), so D = 3.1490 at H = 1 and 5.5975 at H = 2; the constant 4 + 2 sqrt 2 = 6.828427... may not be rounded down to 6.8284 (fails at w = (k - 1) log 2 for k >= 35)"
       },
       {
        "name": "equal costs fail",
@@ -878,7 +882,7 @@
      "id": "4.9c",
      "kind": "theorem",
      "name": "gates",
-     "statement": "If Transmission and ConsoleSupply hold, then the prism statement, Local, DigitSupply and Layouts give GateStepAll, hence GateStep.",
+     "statement": "If Transmission and ConsoleSupply hold, then the prism statement, Local, DigitSupply and Layouts give GateStepAll, hence GateStep. Bookkeeping, not a headline: ConsoleSupply specialised from Angular and Grading to Laws is the Games hypothesis of Transmission, and the claim follows by modus ponens; the headline is the named statement 4.9(b).",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -931,7 +935,7 @@
    "sections": [
     "§1.1"
    ],
-   "what": "consequences of the flow laws; additive, bounded and shifted tests (Conventions)"
+   "what": "consequences of the flow laws; additive, bounded and shifted tests (its §1.1)"
   },
   {
    "roadmap": "ArithmeticTensorProductFormulaPartX",
@@ -986,7 +990,7 @@
     "1.2c",
     "1.2e"
    ],
-   "detail": "Unit for EntropyAndSourceCoding, a new section at the end of Layer 1 (its next free id on main; the package fixes the id).\n\n### 1.4 Entropy of products of independent labels in groups\n\nLet G and G′ be groups, written multiplicatively, and φ : G → G′ a homomorphism. Labels take finitely many values; the entropy of a label with finitely many values in any type is that of the same label into a finite set containing its values, which does not depend on the set by the relabelling statement of 1.1.\n\nProve:\n- (i) For labels X, Z in G and W in G′ with X independent of the pair (Z, W): H(X) + H(W·φ(Z)) ≤ H(X·Z) + H(W·φ(X)⁻¹). In particular, for labels X, Y, Z in G with Y independent of (X, Z), H(Y) + H(X·Z⁻¹) ≤ H(X·Y⁻¹) + H(Y·Z⁻¹), Ruzsa's triangle inequality in entropy form (Tao10, Theorem 1.10, inequality (16), p. 5); for abelian groups written additively, (i) reads H(X) + H(φ(Z) + W) ≤ H(X + Z) + H(W − φ(X)).\n- (ii) For independent labels B in G′ and Y, X in G: H(B·φ(Y)·φ(X)) + H(Y) ≤ H(B·φ(Y)) + H(Y·X).\n\nRoute. (i): for X independent of P = (P₁, P₂), H(X·P₁, P₂) = H(P₂) + H(X·P₁ | P₂) ≥ H(P₂) + H(X·P₁ | P₁, P₂) = H(P₂) + H(X), by the chain rule, conditioning on more reduces entropy, and conditional entropy as an average (1.1): under each conditional measure given P = (b₁, b₂), X·P₁ is the relabelling X·b₁ of X, with the law of X by independence. Apply this to P = (Z, W·φ(Z)), relabel the pair by the bijection (u, v) ↦ (u, v·φ(u)⁻¹), which sends (X·Z, W·φ(Z)) to (X·Z, W·φ(X)⁻¹), and use subadditivity. The triangle form is (i) with φ = id and Y, Z⁻¹, X in the places of X, Z, W. (ii): put V = Y·X and S = B·φ(V). Given X = x, S and V are relabellings of B·φ(Y) and of Y, which are independent of X, so H(S | X) = H(B·φ(Y)) and H(V | X) = H(Y), and by the chain rule the claim is H(X | V) ≤ H(X | S); now H(X | S) ≥ H(X | S, B, V) = H(X | B, V) = H(X | V), S being a function of (B, V) and B independent of (X, V).\n\n**Checks.**\n- Independence is needed in (i): in ℤ/2 with φ = id, X = Z a fair bit and W = 0, the left side is 2 log 2 and the right side H(0) + H(X) = log 2.\n- Independence is needed in (ii): in ℤ/2 with φ = id, B = Y and Y, X independent fair bits, the left side is H(X) + H(Y) = 2 log 2 and the right side H(0) + H(Y + X) = log 2.\n\n*Needs:* 1.1; ProbabilisticAndMetricNumberTheory §§5.1a and 5.2; Mathlib `ProbabilityTheory.cond`, `ProbabilityTheory.IndepFun`.\n\nScope sentence for EntropyAndSourceCoding: the section is a Shannon-type inequality for labels in groups, inside \"entropy of families of labels\"; PressureLawsAndTaggedPacketsPartV compares its deck inequalities (its 1.2(c) and (e)) with (i) and (ii).\n\nReference to add: Tao10 = T. Tao, Sumset and inverse sumset theory for Shannon entropy, Combin. Probab. Comput. 19 (2010), 603–639, arXiv:0906.4387 (Theorem 1.10, inequality (16)).\n",
+   "detail": "Unit for EntropyAndSourceCoding, a new section at the end of Layer 1. Its id 1.N is the next free id of that layer in the supplier as it stands when the package is written: 1.4 on main as it stands, but the board package EntropyProfilesAndGaussianModels also adds a section 1.4 (The equality case of relabelling) at the end of the same layer, so the second to merge renumbers its addition and its citations; the package takes the id from the supplier as it then stands.\n\n### 1.N Entropy of products of independent labels in groups\n\nLet G and G′ be groups, written multiplicatively, and φ : G → G′ a homomorphism. Labels take finitely many values; the entropy of a label with finitely many values in any type is that of the same label into a finite set containing its values, which does not depend on the set by the relabelling statement of 1.1.\n\nProve:\n- (i) For labels X, Z in G and W in G′ with X independent of the pair (Z, W): H(X) + H(W·φ(Z)) ≤ H(X·Z) + H(W·φ(X)⁻¹). In particular, for labels X, Y, Z in G with Y independent of (X, Z), H(Y) + H(X·Z⁻¹) ≤ H(X·Y⁻¹) + H(Y·Z⁻¹), Ruzsa's triangle inequality in entropy form, the counterpart for labels of AlmostPeriodicityAndBohrSets §3.1 (Tao10, Theorem 1.10, inequality (16), p. 5); for abelian groups written additively, (i) reads H(X) + H(φ(Z) + W) ≤ H(X + Z) + H(W − φ(X)).\n- (ii) For independent labels B in G′ and Y, X in G: H(B·φ(Y)·φ(X)) + H(Y) ≤ H(B·φ(Y)) + H(Y·X).\n\nRoute. (i): for X independent of P = (P₁, P₂), H(X·P₁, P₂) = H(P₂) + H(X·P₁ | P₂) ≥ H(P₂) + H(X·P₁ | P₁, P₂) = H(P₂) + H(X), by the chain rule, conditioning on more reduces entropy, and conditional entropy as an average (1.1): under each conditional measure given P = (b₁, b₂), X·P₁ is the relabelling X·b₁ of X, with the law of X by independence. Apply this to P = (Z, W·φ(Z)), relabel the pair by the bijection (u, v) ↦ (u, v·φ(u)⁻¹), which sends (X·Z, W·φ(Z)) to (X·Z, W·φ(X)⁻¹), and use subadditivity. The triangle form is (i) with φ = id and Y, Z⁻¹, X in the places of X, Z, W. (ii): put V = Y·X and S = B·φ(V). Given X = x, S and V are relabellings of B·φ(Y) and of Y, which are independent of X, so H(S | X) = H(B·φ(Y)) and H(V | X) = H(Y), and by the chain rule the claim is H(X | V) ≤ H(X | S); now H(X | S) ≥ H(X | S, B, V) = H(X | B, V) = H(X | V), S being a function of (B, V) and B independent of (X, V).\n\n**Checks.**\n- Independence is needed in (i): in ℤ/2 with φ = id, X = Z a fair bit and W = 0, the left side is 2 log 2 and the right side H(0) + H(X) = log 2.\n- Independence is needed in (ii): in ℤ/2 with φ = id, B = Y and Y, X independent fair bits, the left side is H(X) + H(Y) = 2 log 2 and the right side H(0) + H(Y + X) = log 2.\n\n*Needs:* 1.1; ProbabilisticAndMetricNumberTheory §§5.1a and 5.2; Mathlib `ProbabilityTheory.cond`, `ProbabilityTheory.IndepFun`.\n\nScope sentence for EntropyAndSourceCoding: the section is a Shannon-type inequality for labels in groups, inside \"entropy of families of labels\"; PressureLawsAndTaggedPacketsPartV compares its deck inequalities (its 1.2(c) and (e)) with (i) and (ii).\n\nReference to add: Tao10 = T. Tao, Sumset and inverse sumset theory for Shannon entropy, Combin. Probab. Comput. 19 (2010), 603–639, arXiv:0906.4387 (Theorem 1.10, inequality (16)).\n",
    "needs": "EntropyAndSourceCoding states no entropy inequality for products of independent labels in a group: the triangle inequality H(X) + H(W phi(Z)) <= H(XZ) + H(W phi(X)^-1) for X independent of (Z, W), and the submodularity H(B phi(Y) phi(X)) + H(Y) <= H(B phi(Y)) + H(YX) for independent B, Y, X.",
    "supplier": "EntropyAndSourceCoding",
    "section": "Layer 1: entropy of families of labels"
