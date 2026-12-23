@@ -55,8 +55,22 @@ homology (9), and the Seiberg–Witten Floer homotopy type (10).
    capacity is normalized when the unit ball and the unit cylinder both have capacity `π`. CHLS07
    fixes only the value on the unit ball, as `1`, and MS12 indexes balls and ellipsoids by squared
    radii; §§1.2 and 3.1 state the conversions as checks.
-4. **Volume.** The volume of a `2n`-dimensional symplectic manifold is `∫ ωⁿ/n!`. On `ℂⁿ` it is
-   Lebesgue measure, since `ω₀ⁿ/n! = dx₁ ∧ dy₁ ∧ ⋯ ∧ dx_n ∧ dy_n`.
+4. **Volume.** The volume of a `2n`-dimensional symplectic manifold `(M, ω)`, second countable,
+   is `vol(M, ω) = ∫_M |ωⁿ/n!| ∈ [0, ∞]`, the total mass of its **Liouville measure** `µ_ω`, the
+   measure of the density `|ωⁿ/n!|` (DifferentialGeometry §5.5a; SmoothBundlesConnections §B2.4):
+   Tau Ceti's `TauCeti.SmoothTwoForm.liouvilleMeasure ω n`, defined whether or not `M` is compact.
+   It is not the integral of the top form `ωⁿ/n!` of DifferentialGeometry §5.2, which is `0` unless
+   that form is compactly supported. A symplectic embedding between manifolds of the same
+   dimension without boundary is an open embedding and carries `µ_ω` onto the restriction of
+   `µ_{ω′}` to its image (`MeasurableEmbedding.map_liouvilleMeasure`), so it does not increase
+   volume; `µ_{sω} = sⁿ µ_ω` for `s > 0` (`TauCeti.SmoothTwoForm.liouvilleMeasure_smul`); and an
+   open subset with the restricted form has the restricted measure
+   (`TauCeti.SmoothTwoForm.map_liouvilleMeasure_mpullback_subtypeVal`). On `ℂⁿ`, in the real
+   coordinates `(x, y)`, the Liouville measure of `ω₀` is Lebesgue measure
+   (`TauCeti.SymplecticForm.liouvilleMeasure_constSmooth_stdSymplecticForm`), since
+   `ω₀ⁿ/n! = dx₁ ∧ dy₁ ∧ ⋯ ∧ dx_n ∧ dy_n`. *Witness:* the open ball `E(1, 1) ⊂ ℂ²`, a symplectic
+   manifold in its own right, has volume `1/2`, while its top form `ω₀²/2`, not compactly
+   supported in `E(1, 1)`, has top-form integral `0`.
 5. **The standard contact three-space.** `ℝ³` carries `α₀ = dz − y dx` and `ξ_st = ker α₀`, with
    Reeb field `∂_z`. This is ContactGeometry §5.3's one-jet space `J¹ℝ`, with `(q, p, z) = (x, y, z)`,
    and Tau Ceti's `TauCeti.innerProductContactForm` for `V = ℝ`, the form `dz − p dq` on
@@ -115,6 +129,15 @@ symplectically when some symplectic embedding of an open neighbourhood of `A` re
 symplectomorphism `ψ` of `ℂⁿ` (Tau Ceti's `TauCeti.SmoothTwoForm.IsSymplectomorphism`) with
 `ψ(A) ⊂ A′`. Products carry `pr₁*ω ⊕ pr₂*ω′`.
 
+CotangentLagrangian §2.3 defines a symplectic embedding as a smooth embedding whose tangent images
+are symplectic subspaces (Tau Ceti's
+`TauCeti.SmoothTwoForm.IsNondegenerate.HasSymplecticTangentImages`), the embedding of a symplectic
+submanifold, beside Lagrangian embeddings. A symplectic embedding here is one in that sense, since
+`φ*ω′ = ω` makes `ω′` nondegenerate on each tangent image `dφ(T_x M)`. The converse fails: between
+manifolds of the same dimension each tangent image is the whole tangent space, whose
+`ω′`-orthogonal is `0`, so that notion asks nothing of the forms. The capacities below use the
+form-preserving notion of this section.
+
 Fix `n ≥ 1` and a class `𝒞` of `2n`-dimensional symplectic manifolds, closed under `ω ↦ sω` for
 `s > 0` and containing `B(1)` and `Z(1)`. An **(intrinsic) symplectic capacity** on `𝒞` is a map
 `c : 𝒞 → [0, ∞]` with:
@@ -128,8 +151,9 @@ It is **normalized** if `c(B(1)) = c(Z(1)) = π` (HKO26 Definition 1.1, on subse
 (ABE25 §1); it is normalized under the same condition `c(B(1)) = c(Z(1)) = π`. For `k ≥ 1`, a
 relative capacity is **`k`-normalized** if `c(E(a)) = N_k(a)` for every finite `a` (ABE25 §1). A
 normalized relative capacity is `1`-normalized (ABE25 §1). The converse holds for `n = 1`, where
-`Z(1) = B(1) = E(π)`, and fails for every `n ≥ 2`: a Check of §1.4 gives a `1`-normalized relative
-capacity with value `2π` on `Z(1)`. Normalization on the unbounded cylinder is not determined by the
+`Z(1) = B(1) = E(π)`, and fails for every `n ≥ 2`: the last Check of §1.4, which stands there
+because it is built from the cylindrical capacity, gives a `1`-normalized relative capacity with
+value `2π` on `Z(1)`. Normalization on the unbounded cylinder is not determined by the
 values on finite ellipsoids.
 
 **Checks.**
@@ -153,6 +177,10 @@ values on finite ellipsoids.
   monotone under inclusion, conformal and equal to `π` on `B(1)` and `Z(1)`, but it is not a
   relative capacity: `S(x₁ + iy₁, z₂) = (2x₁ + i y₁/2, z₂)` is linear symplectic, and
   `ρ(S(B(1))) = 1/2`, so monotonicity along `S` would give `π ≤ π/4`.
+- The tangent-image notion of CotangentLagrangian §2.3 does not see the forms in equal dimension:
+  for `R > 1`, `z ↦ z/R` embeds `B²(R)` into `B²(1)` with symplectic tangent images, but pulls
+  `ω₀` back to `ω₀/R²`, so it is not a symplectic embedding here. With those maps as morphisms,
+  `sup{πr² : B²(r) ↪ B²(1)}` would be `∞` in place of `π`.
 
 *Needs:* §1.1; HeegaardFloer §4.1; Tau Ceti `TauCeti.SmoothTwoForm.IsSymplecticMap`,
 `TauCeti.SmoothTwoForm.IsSymplectomorphism`; Mathlib `Manifold.IsSmoothEmbedding`.
@@ -370,7 +398,8 @@ where `c₁` is defined, by the same sandwich.
 - Reversing every loop changes the sign of every action; the minimum of `|A|` over unoriented
   characteristics, as in AAO14 Proposition 2.7, is the same number.
 - Viterbo's inequality `c(K)ⁿ ≤ n! vol(K)` holds for the Gromov width of §1.3: symplectic
-  embeddings preserve volume, so a ball `B(r) ↪ K` has `(πr²)ⁿ/n! ≤ vol(K)` (§1.1). For `c_EHZ` it
+  embeddings do not increase volume (Convention 4), so a ball `B(r) ↪ K` has
+  `(πr²)ⁿ/n! ≤ vol(K)` (§1.1). For `c_EHZ` it
   fails for some convex `K` in every dimension `2n ≥ 4` (HKO26 Theorem 1.3, cited), so `c_EHZ` and
   the Gromov width differ on convex bodies.
 - For the ball, `SH^{<ε}_n(B(r)) = H_{2n}(B(r), ∂B(r); 𝔽₂) = 𝔽₂`, while `SH_*(W) = 0` for every
@@ -461,9 +490,10 @@ star-shaped domain `int K` (GR24 Theorem 1.2), hence with `c_EHZ(K)` as well.
 - `A ⊂ A′` implies `c_k(A) ≤ c_k(A′)`: a Hamiltonian vanishing near `Ā′` vanishes near `Ā`.
 - `H_s(z) = s² H(z/s)` lies in `𝓕` with the same slope `a`, and `A_{H_s}(s x) = s² A_H(x)`.
   Conjugation by `x ↦ s x` carries `Γ_H` onto `Γ_{H_s}`, but turns `ind_{H_s}(sξ)` into the
-  pseudo-index of `ξ` computed with the sphere of radius `s^{−1}` of `E⁺` in place of `S⁺`; with
-  the cited fact that this radius does not change the pseudo-index (EH90), the two identities give
-  `c_k(sA) = s² c_k(A)`, the conformality among the cited facts above.
+  pseudo-index of `ξ` computed with the sphere of radius `s^{−1}` of `E⁺` in place of `S⁺`. So the
+  two identities reduce `c_k(sA) = s² c_k(A)` to the independence of the pseudo-index from that
+  radius, which this Check does not prove; the conformality itself is among the cited facts above
+  (EH90).
 - With the cited values: `c_k(B(r)) = ⌈k/n⌉ πr² = ⌊(k + n − 1)/n⌋ πr²`, matching CHLS07 §2.3.1,
   so `c₁ = ⋯ = c_n = πr²` and `c_{n+1} = 2πr²`; `c_k(Z(r)) = N_k(πr², ∞, …, ∞) = kπr²`; and
   `c₁(Ē(a)) = min_j a_j = c_EHZ(Ē(a))`.
@@ -491,14 +521,17 @@ symplectic homology) and Tau Ceti's Liouville domains.
 
 ### 3.1 Ellipsoid embedding function
 
-For a symplectic four-manifold `(X, ω)` of finite volume `vol X = ∫ ω²/2` and `x ≥ 1`, the
-**ellipsoid embedding function** is `c_X(x) = inf{λ > 0 : E(1, x) ↪ (X, λω)}` (CGHMP (1.1); MSi25
-§1.2 (1.2.3), with closed ellipsoids). Since `z ↦ z/√λ` carries `(E(a), ω₀/λ)` onto `(E(a/λ), ω₀)`,
-equivalently `c_X(x) = inf{λ : E(1/λ, x/λ) ↪ (X, ω)}`. The **volume constraint** is
-`c_X(x) ≥ (x/(2 vol X))^{1/2}`.
+For a symplectic four-manifold `(X, ω)` of finite volume `vol X = ∫_X |ω²/2|` (Convention 4) and
+`x ≥ 1`, the **ellipsoid embedding function** is `c_X(x) = inf{λ > 0 : E(1, x) ↪ (X, λω)}`
+(CGHMP (1.1); MSi25 §1.2 (1.2.3), with closed ellipsoids). Since `z ↦ z/√λ` carries
+`(E(a), ω₀/λ)` onto `(E(a/λ), ω₀)`, equivalently `c_X(x) = inf{λ : E(1/λ, x/λ) ↪ (X, ω)}`. The
+**volume constraint** is `c_X(x) ≥ (x/(2 vol X))^{1/2}`.
 
 **Checks.**
-- An embedding `E(1, x) ↪ (X, λω)` gives `x/2 = vol E(1, x) ≤ λ² vol X`, the volume constraint.
+- An embedding `E(1, x) ↪ (X, λω)` gives `x/2 = vol E(1, x) ≤ λ² vol X`, the volume constraint:
+  it carries the Liouville measure of `E(1, x)`, Lebesgue measure, onto the restriction of
+  `µ_{λω}` to its image, and `µ_{λω} = λ² µ_ω` (Convention 4,
+  `MeasurableEmbedding.map_liouvilleMeasure` and `TauCeti.SmoothTwoForm.liouvilleMeasure_smul`).
 - `c_X` is nondecreasing, since `E(1, x) ⊂ E(1, x′)` for `x ≤ x′`, and `c_{(X, sω)} = c_{(X, ω)}/s`.
 - `c_X(1) = 1/w(X)`, with `w` the Gromov width of §1.3: `E(1, 1)` is the ball of area `1`, and it
   embeds into `(X, λω)` whenever `1 < λ w(X)`.
@@ -510,30 +543,38 @@ equivalently `c_X(x) = inf{λ : E(1/λ, x/λ) ↪ (X, ω)}`. The **volume constr
   radii; in areas these are `Ē(π, πa)` and `Ē(πµ, πµ)`, so `c(a) = c_{E(1,1)}(a)`, and MS12's bound
   `c(a) ≥ √a` is the volume constraint for `vol E(1, 1) = 1/2`.
 
-*Needs:* §§1.1–1.3; Mathlib `MeasureTheory.volume`.
+*Needs:* §§1.1–1.3; DifferentialGeometry §5.5a; SmoothBundlesConnections §B2.4; Tau Ceti
+`TauCeti.SmoothTwoForm.liouvilleMeasure`, `MeasurableEmbedding.map_liouvilleMeasure`,
+`TauCeti.SmoothTwoForm.liouvilleMeasure_smul`,
+`TauCeti.SymplecticForm.liouvilleMeasure_constSmooth_stdSymplecticForm`; Mathlib
+`MeasureTheory.volume`.
 
 ### 3.2 Full fillings
 
 A symplectic manifold `(D, ω_D)` of finite volume **fully fills** a symplectic manifold `(M, ω)` of
-the same dimension and finite volume if `sup{vol(D, s ω_D) : (D, s ω_D) ↪ (M, ω)} = vol M`. For a
-**full packing**, `D` is a finite disjoint union of balls (MSi25 Theorem A and §1.2).
+the same dimension and finite volume if `sup{vol(D, s ω_D) : (D, s ω_D) ↪ (M, ω)} = vol M`, with
+the volumes of Convention 4 (MSi25 Theorem A (i)). For a **full packing**, `D` is a finite disjoint
+union of balls.
 
 **Checks.**
 - Every `D` of finite volume fully fills itself, by the identity with `s = 1`.
 - For `D = E(1, x)` and a four-manifold `X`, `(E(1, x), ω₀/λ)` has volume `x/(2λ²)`, so `E(1, x)`
   fully fills `X` exactly when `c_X(x) = (x/(2 vol X))^{1/2}`.
 - Fully filling `(M, ω)` and `(M, tω)` are equivalent for `t > 0`: both sides of the defining
-  equality scale by `t^n`.
+  equality scale by `t^n`, since `(D, s ω_D) ↪ (M, tω)` exactly when `(D, (s/t) ω_D) ↪ (M, ω)`
+  and `vol(N, tσ) = tⁿ vol(N, σ)` for every `(N, σ)` (`TauCeti.SmoothTwoForm.liouvilleMeasure_smul`).
 - A ball of area `1` does not fully fill the polydisc `P(1, 1)` of volume `1`: by nonsqueezing,
   cited, embedded balls have area at most `1` and volume at most `1/2`.
 
-*Needs:* §§1.3, 3.1.
+*Needs:* §§1.3, 3.1; SmoothBundlesConnections §B2.4; Tau Ceti
+`TauCeti.SmoothTwoForm.liouvilleMeasure`, `TauCeti.SmoothTwoForm.liouvilleMeasure_smul`.
 
 ### 3.3 Infinite staircases
 
 The function `c_X` **has an infinite staircase** if on some bounded interval it is piecewise linear
 with infinitely many corners, its pieces alternate between up-sloping and horizontal segments, and
-the corners accumulate at a single point `a_acc`, the **accumulation point**. An **outer corner** is
+the corners accumulate at a single point `a_acc`, the **accumulation point**; piecewise linear here
+means piecewise linear on every compact subinterval that avoids `a_acc`. An **outer corner** is
 a corner where an up-sloping piece is followed by a horizontal one, and an **inner corner** one
 where a horizontal piece is followed by an up-sloping one. This is the shape MSi25 §1.2b describes
 for the ball and calls an infinite staircase, with its accumulation point and its outer and inner
@@ -578,7 +619,8 @@ CGHM18 §1). Since `(ℂ^N, λω₀) ≅ (ℂ^N, ω₀)`, equivalently it is the
 
 ### Dependencies
 
-Layer 1; Mathlib's Lebesgue measure.
+Layer 1; Mathlib's Lebesgue measure. §§3.1–3.2 also need SmoothBundlesConnections §B2.4 and Tau
+Ceti's Liouville measure for volumes, and §3.1 DifferentialGeometry §5.5a.
 
 ## Layer 4: Relative first Chern numbers
 
@@ -1376,18 +1418,24 @@ induced connection on `det S`, and `D_B = Σ_i ρ(e_i) ∇^B_{e_i}` is the **Dir
 Tau Ceti states `Spinᶜ` structures in the principal-bundle form: for a real vector bundle with
 fibre inner products and a rank `n ≥ 1`, a principal `Spinᶜ(n)`-bundle with an equivariant map to
 the orthonormal frames (`TauCeti.SpinCStructure`), with its determinant line in every rank
-(`TauCeti.SpinCStructure.determinantLine`) and its half-spinor bundles in rank four. This section
-uses the Clifford-module form, in which Spinᶜ connections and Dirac operators are written. The
-Dirac operator of a connection and a Clifford multiplication, `D σ = Σ_i ρ(e_i) ∇_{e_i} σ` for an
-orthonormal basis `(e_i)`, is Tau Ceti's `CovariantDerivative.diracOperator`, and compatibility of a
-connection with Clifford multiplication is `CovariantDerivative.IsCliffordCompatible`.
+(`TauCeti.SpinCStructure.determinantLine`) and its half-spinor bundles in rank four. In that form,
+in every rank, a connection form on the principal bundle induces a connection on the determinant
+line (`TauCeti.AssociatedBundle.covariantDerivative` on `CliffordAlgebra.spinCGroup.detLineBundle`),
+which changes by `i a` when the form is translated by the central lift of a real one-form `a`
+(`CliffordAlgebra.spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_apply`). This
+section uses the Clifford-module form, in which Spinᶜ connections and Dirac operators are
+written. The Dirac operator of a connection and a Clifford multiplication,
+`D σ = Σ_i ρ(e_i) ∇_{e_i} σ` for an orthonormal basis `(e_i)`, is Tau Ceti's
+`CovariantDerivative.diracOperator`, and compatibility of a connection with Clifford multiplication
+is `CovariantDerivative.IsCliffordCompatible`.
 
 **Checks.**
 - In the Clifford algebra of `ℝ³`, `ω = e₁e₂e₃` is central and `ω² = 1`, so on an irreducible
   complex module of rank two `ρ(ω) = ±1`. The normalization picks one of the two; `−ρ` satisfies
   `ρ(e₁)ρ(e₂)ρ(e₃) = −1` and corresponds to the reversed orientation.
 - Two Spinᶜ connections differ by `b ⊗ 1_S` with `b ∈ Ω¹(Y; iℝ)`, and then `B^t` changes by `2b`,
-  the trace on the rank-two bundle.
+  the trace on the rank-two bundle. In the principal-bundle form this is the change by `i a` on the
+  determinant line named above, for `b = i a/2`.
 - `S³` has exactly one Spinᶜ structure up to isomorphism, since `H²(S³; ℤ) = 0`.
 
 *Needs:* SpinGeometry §§3.1–3.3, 6.1; FourManifolds §4.1; SeibergWittenTheory §§1.2–1.4;
@@ -1819,10 +1867,14 @@ the Atiyah–Patodi–Singer condition, which Man03 states with the outward norm
 printed p. 917). That `D⁺_Â` is Fredholm on this domain, and the formula for `n` through eta
 invariants of `Y`, which shows that `n` depends neither on `X` nor on `Â`, are cited (Man03 §6,
 printed pp. 909–910, from the index and signature theorems for manifolds with boundary; Man03 takes
-`X` simply connected, which these two theorems do not use). The **Seiberg–Witten Floer homotopy
-type** is `SWF(Y, s) = (Σ^{−V^0_λ} I^µ_λ, 0, n(Y, s, g))`
-in `𝒞_{S¹}((ℝ, ℂ), ℤ × ℚ)`, that is `Σ^{−n(Y,s,g)ℂ} Σ^{−V^0_λ} I^µ_λ`. Its independence of `λ`, `µ`
-and `g` is cited (Man03 Theorem 1; LM18 Theorem 3.5.1).
+`X` simply connected, which these two theorems do not use). Write `V^0_λ ≅ ℝ^a ⊕ ℂ^b` as a
+representation of the circle, with `a` the dimension of its part in the one-forms, on which the
+circle acts trivially, and `b` the complex dimension of its part in the spinors. The
+**Seiberg–Witten Floer homotopy type** is the object
+`SWF(Y, s) = (I^µ_λ, a, b + n(Y, s, g))`
+of `𝒞_{S¹}((ℝ, ℂ), ℤ × ℚ)`: the formal desuspension `Σ^{−V^0_λ} I^µ_λ = (I^µ_λ, a, b)` of §10.2,
+shifted by `n(Y, s, g)` in the complex coordinate, written `Σ^{−n(Y,s,g)ℂ} Σ^{−V^0_λ} I^µ_λ` in
+Man03 §6. Its independence of `λ`, `µ` and `g` is cited (Man03 Theorem 1; LM18 Theorem 3.5.1).
 
 For a spin structure, the action of `j` on spinors extends the circle to
 `Pin(2) = S¹ ∪ S¹j ⊂ S(ℍ)`, an extension of `ℤ/2` by `S¹`, with the real representations `ℝ`, the
@@ -1916,17 +1968,19 @@ Chern–Simons–Dirac functional (Layer 8), monopole Floer complexes and groups
 equivariant Conley index, the equivariant graded suspension categories and the Seiberg–Witten
 Floer homotopy types (Layer 10).
 
-Tau Ceti already has symplectic maps and symplectomorphisms, Hamiltonian vector fields with
-`ι_{X_H} ω = dH`, Hofer–Zehnder normalized functions with the capacity whose admissible functions
-exclude only fast orbits contractible in a given set, Liouville domains and their completions
-(among them the completion of a symplectic vector space by each of its closed balls), DG algebras
-and their augmentations, exit times of flows, the contact form `dz − p dq` with the recovery of a
-Legendrian curve from its front, the Euler number of a closed surface as the sum of the local
-indices of a transverse section, `Spinᶜ` structures in the principal-bundle form with their
-determinant lines, Dirac operators of Clifford-compatible connections, and the global Coulomb gauge
-for smooth one-forms on a closed connected Riemannian manifold. This roadmap cites them where it
-uses them (Conventions 2, 5 and 7; §§1.2, 1.5, 2.2, 4.1, 5.1, 5.4–5.5, 7.1, 8.2–8.3, 10.1), states the
-wider notions it needs beside them (§§1.5, 4.1, 7.1), and compares each with the library notion.
+Tau Ceti already has symplectic maps and symplectomorphisms, the Liouville measure of a symplectic
+manifold with its behaviour under embeddings and rescaling and its agreement with Lebesgue measure
+on `ℂⁿ`, Hamiltonian vector fields with `ι_{X_H} ω = dH`, Hofer–Zehnder normalized functions
+with the capacity whose admissible functions exclude only fast orbits contractible in a given set,
+Liouville domains and their completions (among them the completion of a symplectic vector space by
+each of its closed balls), DG algebras and their augmentations, exit times of flows, the contact
+form `dz − p dq` with the recovery of a Legendrian curve from its front, the Euler number of a
+closed surface as the sum of the local indices of a transverse section, `Spinᶜ` structures in the
+principal-bundle form with their determinant lines and the connections induced on them, Dirac
+operators of Clifford-compatible connections, and the global Coulomb gauge for smooth one-forms on
+a closed connected Riemannian manifold. This roadmap cites them where it uses them (Conventions 2,
+4, 5 and 7; §§1.2, 1.5, 2.2, 3.1–3.2, 4.1, 5.1, 5.4–5.5, 7.1, 8.2–8.3, 10.1), states the wider
+notions it needs beside them (§§1.5, 4.1, 7.1), and compares each with the library notion.
 
 Stated by other roadmaps and cited above:
 - HeegaardFloer owns Gromov's nonsqueezing (§4.6f), almost complex structures (§4.1), determinant
@@ -1965,7 +2019,9 @@ Stated by other roadmaps and cited above:
 - DGAInfinity owns DG algebras (§1.1); SymplecticFieldTheory the free supercommutative algebra, its
   odd derivations and the augmentations of its chain algebras (§§0.3, 0.5, 6.1); ClusterAlgebras
   exchange matrices and seeds (§§1.1–1.2);
-  SmoothBundlesConnections the gauge group (§B4.2) and holonomy (§B5.2).
+  SmoothBundlesConnections the gauge group (§B4.2), holonomy (§B5.2) and the measures of smooth
+  densities, the Liouville measure of a symplectic form among them (§B2.4), on DifferentialGeometry's
+  densities (§5.5a).
 - SpinGeometry owns Clifford bundles, Hermitian Clifford modules and compatible connections
   (§§3.1–3.3), Dirac operators (§6.1) and the Lichnerowicz formula (§6.3); FourManifolds Spinᶜ
   structures on four-manifolds (§4.1); SeibergWittenTheory the four-dimensional spinor bundles,
@@ -2001,7 +2057,10 @@ the finite equivariant CW representatives of type `ℤ_p`-SWF and of type SWF (K
 Man16 Lemma 3.6);
 and the equivalence of the two Seiberg–Witten Floer homologies (LM18 Theorem 1.2.1).
 
-Neighbouring notions with other owners: SymplecticFieldTheory's orbit algebra is generated by the
+Neighbouring notions with other owners: CotangentLagrangian's symplectic embeddings (§2.3) are
+smooth embeddings with symplectic tangent images, embeddings of symplectic submanifolds, which in
+equal dimension ask nothing of the forms, and §1.2 compares them with its form-preserving
+embeddings; SymplecticFieldTheory's orbit algebra is generated by the
 Reeb orbits of a contact manifold, while the Chekanov–Eliashberg algebra of §5.4 is generated by the
 Reeb chords of a Legendrian link, and §5.4 compares the two; CombinatorialHeegaardFloer's Legendrian
 grid invariants (§3.11) have bidegrees given by the Thurston–Bennequin and rotation numbers of a grid
@@ -2017,7 +2076,8 @@ notions, citing its four-dimensional ones.
 - `EuclideanSpace` (`Mathlib/Analysis/InnerProductSpace/PiL2.lean`): `ℂⁿ` with its Euclidean
   structure, in which the model domains live (§§1.1, 2.1).
 - `MeasureTheory.volume` (`Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean`): Lebesgue measure,
-  for volumes of domains (§§1.1, 3.1).
+  for volumes of domains in `ℂⁿ`, where it is the Liouville measure of `ω₀` (Convention 4, §§1.1,
+  3.1).
 - `MeasureTheory.integral` (`Mathlib/MeasureTheory/Integral/Bochner/Basic.lean`): the action
   integral of a loop (§2.1).
 - `Manifold.IsSmoothEmbedding` (`Mathlib/Geometry/Manifold/SmoothEmbedding.lean`): smooth embeddings,
@@ -2044,6 +2104,16 @@ notions, citing its four-dimensional ones.
 - `TauCeti.SmoothTwoForm.IsSymplecticMap` and `TauCeti.SmoothTwoForm.IsSymplectomorphism`
   (`TauCeti/Geometry/Symplectic/Manifold/SymplecticMap.lean`): maps pulling one smooth two-form
   back to another, and diffeomorphisms doing so (§1.2).
+- `TauCeti.SmoothTwoForm.liouvilleMeasure`, `TauCeti.SmoothTwoForm.liouvilleMeasure_smul`,
+  `TauCeti.SmoothTwoForm.map_liouvilleMeasure_mpullback_subtypeVal`,
+  `MeasurableEmbedding.map_liouvilleMeasure` and
+  `TauCeti.SymplecticForm.liouvilleMeasure_constSmooth_stdSymplecticForm`
+  (`TauCeti/Geometry/Symplectic/Manifold/LiouvilleMeasure.lean`): the Liouville measure `|σⁿ/n!|`
+  of a two-form on a Lindelöf manifold, with no compactness assumed; `|r|ⁿ` times it for `r • σ`;
+  the restricted measure for the restricted form on an open subset; a differentiable measurable
+  embedding between manifolds of the same dimension pulling `τ` back to `σ` carries the measure of
+  `σ` onto the restriction of that of `τ` to its range; and Lebesgue measure for the standard form
+  on `ℂ^ι`, written in real coordinates (Convention 4, §§2.2, 3.1–3.2).
 - `TauCeti.IsHZNormalized`, `TauCeti.SmoothTwoForm.IsContractibleHZAdmissible` and
   `TauCeti.SmoothTwoForm.contractibleHZCapacity`
   (`TauCeti/Geometry/Symplectic/Capacity/HoferZehnder.lean`): normalized functions, admissibility
@@ -2082,6 +2152,15 @@ notions, citing its four-dimensional ones.
   `TauCeti.SpinCStructure.determinantLine` (`TauCeti/Topology/VectorBundle/SpinStructure/Spinor.lean`):
   `Spinᶜ` structures as principal bundles and their determinant lines, compared with the
   Clifford-module form (§8.2).
+- `TauCeti.AssociatedBundle.covariantDerivative`
+  (`TauCeti/Geometry/Manifold/VectorBundle/Associated/CovariantDerivative.lean`),
+  `CliffordAlgebra.spinCGroup.detLineBundle`
+  (`TauCeti/Geometry/Manifold/VectorBundle/SpinC/Basic.lean`) and
+  `CliffordAlgebra.spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_apply`
+  (`TauCeti/Geometry/Manifold/VectorBundle/SpinC/Connection.lean`): the connection a connection form
+  on a principal `Spinᶜ(n)`-bundle induces on its determinant line, in every rank, and its change
+  by `i a` under translation by the central lift of a real one-form `a`, compared with the change of
+  `B^t` in §8.2.
 - `CovariantDerivative.diracOperator`
   (`TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Dirac/Basic.lean`) and
   `CovariantDerivative.IsCliffordCompatible`
@@ -2110,7 +2189,7 @@ here the constant system `𝔽₂`, and its zero-energy part `SH^{=0}_*(W) ≅ H
 §2.2 for the filtered groups `SH^{<a}_*(W)` of smooth star-shaped domains, their structure maps for
 `a ≤ b`, and the identification of the low-action group.
 
-### From TauCetiRoadmap.HamiltonianReduction
+### From TauCetiRoadmap.SymplecticGeometry.HamiltonianReduction
 
 §R1a.1 (Hamiltonian paths and isotopies on a compact manifold) and §R1a.4 (Hamiltonian paths and
 isotopies with common compact support on a noncompact manifold, and their compactly supported flux).
@@ -2134,7 +2213,7 @@ Used in §§1.5 (§R1a.4) and 6.2 (both: compactly supported Hamiltonian isotopy
 §2.1 (relative chains), §2.6 (local systems), §6.4 (Poincaré–Lefschetz duality) and §6.5 (linking
 forms). Used in §§2.3, 4.1–4.2, 6.2–6.3, 8.1.
 
-### From TauCetiRoadmap.ContactGeometry
+### From TauCetiRoadmap.SymplecticGeometry.ContactGeometry
 
 §2.1 (the Reeb field), §4.1 (the symplectization), §4.3 (Liouville collars) and §5.3 (Legendrian
 submanifolds). Used in §§4.2, 5.1, 6.1, 7.1.
@@ -2146,14 +2225,16 @@ for nonemptiness, the affine structure and concatenation) and §3.1 (the relativ
 of positively transverse weighted links). Used in §§4.2–4.3, which state the same notions in every
 dimension and for every complex bundle and agree with these sections in dimension three.
 
-### From TauCetiRoadmap.CotangentLagrangian
+### From TauCetiRoadmap.SymplecticGeometry.CotangentLagrangian
 
 §1.4 (fibre translation by a closed one-form is symplectic), §2.2 (exact Lagrangians), §4.1 (the
 relative Poincaré lemma by fibre scaling), §4.2 (the relative Moser theorem) and §4.5 (neighbourhood
 germs along a compact submanifold with prescribed ambient derivative). Used in §§6.1–6.2: §2.2 for
 the exactness of fillings, the others in the route of §6.2 to the normal form near a compressing
 disk. §6.2 also compares that normal form with §4.7 (Weinstein neighbourhoods of a compact
-Lagrangian without boundary).
+Lagrangian without boundary). §1.2 compares its form-preserving symplectic embeddings with §2.3
+(tangent-image predicates, and symplectic embeddings as smooth embeddings with symplectic tangent
+images); nothing of §2.3 is used.
 
 ### From TauCetiRoadmap.DGAInfinity
 
@@ -2173,7 +2254,16 @@ and rotation numbers of a grid diagram). Cited in §5.2 as a comparison; nothing
 
 ### From TauCetiRoadmap.SmoothBundlesConnections
 
-§B4.2 (the gauge group) and §B5.2 (holonomy and flat connections). Used in §§6.3, 8.3.
+§B4.2 (the gauge group) and §B5.2 (holonomy and flat connections). Used in §§6.3, 8.3. §B2.4
+(the measure of a smooth positive density, among them the Liouville measure of a symplectic form,
+locally finite and agreeing with the oriented top-form integral where that is defined). Used in
+Convention 4 and §§3.1–3.2 for volumes of symplectic manifolds.
+
+### From TauCetiRoadmap.DifferentialGeometry
+
+§5.5a (densities and their integrals). Used in Convention 4 and §3.1: the volume is the total mass
+of the measure of the density `|ωⁿ/n!|`. Convention 4 also compares it with §5.2 (the integral of
+top forms, zero unless the form is compactly supported).
 
 ### From TauCetiRoadmap.ClusterAlgebras
 

@@ -29,12 +29,15 @@ Not statable at the pins:
   `L(u·(B, Ψ)) − L(B, Ψ) = 2π² ([u] ∪ c₁(s))[Y]`. The functional is built from the spinor bundle
   `S` of `s`, a `Spinᶜ` connection `B` on it and the connection `B^t` that `B` induces on the
   determinant line. Tau Ceti has `Spinᶜ` structures as principal bundles in every rank, with their
-  determinant lines (`TauCeti.SpinCStructure`, `TauCeti.SpinCStructure.determinantLine`), and Dirac
-  operators of Clifford-compatible connections (`CovariantDerivative.diracOperator`); but its
-  spinor bundles are the half-spinor bundles of rank four
-  (`TauCeti.SpinCStructure.halfSpinorBundle`), so the spinor bundle of a three-dimensional
-  `Spinᶜ` structure, and the connection induced on a determinant line, are not at the pins.
-  Writing them by hand for this one statement would be a long ad hoc encoding.
+  determinant lines (`TauCeti.SpinCStructure`, `TauCeti.SpinCStructure.determinantLine`); in the
+  principal-bundle form, in every rank, the connection that a connection form induces on the
+  determinant line (`TauCeti.AssociatedBundle.covariantDerivative` on
+  `CliffordAlgebra.spinCGroup.detLineBundle`); and Dirac operators of Clifford-compatible
+  connections (`CovariantDerivative.diracOperator`). But its spinor bundles are the rank-two
+  half-spinor bundles of a rank-four structure (`TauCeti.SpinCStructure.halfSpinorBundle`), so the
+  missing carrier is the spinor bundle of a three-dimensional `Spinᶜ` structure with its Clifford
+  multiplication, on which the Dirac term of the functional lives. Writing it by hand for this one
+  statement would be a long ad hoc encoding.
 * The exclusion of irreducible trajectories at reducible ends (README §9.2): no irreducible
   trajectory of the blown-up Seiberg–Witten flow leaves a boundary-stable reducible critical point
   or arrives at a boundary-unstable one. It needs the blown-up configuration space of README §8.5,
