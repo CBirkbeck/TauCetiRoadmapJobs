@@ -185,9 +185,9 @@
      "id": "1.5",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensorProductFormulaPartX.respects_zeroWidthPrice",
-     "statement": "(a) For finite S a price P on S respects ⪯ if P(L,t) ≤ P(M,u) whenever (L,t) ⪯ (M,u). (i) For finite nonempty S the function 0 on nonzero tensors, −∞ at zero, is a price at width 0 for the trivial absolute value of ℚ and respects ⪯.",
+     "statement": "(a) For finite S a price P on S respects ⪯ if P(L,t) ≤ P(M,u) whenever (L,t) ⪯ (M,u). (i) For finite nonempty S the function 0 on nonzero tensors, −∞ at zero, is a price at width 0 for the trivial absolute value of ℚ and respects ⪯. (i′) For every set S of sites (finite or not, possibly empty) the same function is a price on S at width 0; the first half of (i) is its case of finite nonempty S.",
      "hypotheses": [
-      "S finite (nonempty for (i))"
+      "S finite (nonempty for (i)); any set for (i′)"
      ],
      "locator": {
       "source": "OAI26lib",
@@ -226,7 +226,9 @@
       "roadmap:ArithmeticTensorProductFormulaPartII §3.3",
       "roadmap:ArithmeticTensorProductFormulaPartII §3.5",
       "roadmap:ArithmeticTensorProductFormulaPartIII §8.1",
-      "roadmap:ArithmeticTensorPricesPartII §8.4"
+      "roadmap:ArithmeticTensorPricesPartII §8.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.2",
+      "roadmap:ArithmeticTensorPrices §9.3"
      ],
      "api": [],
      "tests": [
@@ -974,6 +976,7 @@
       "target:2.2",
       "target:2.5",
       "target:3.3",
+      "target:3.4",
       "target:3.12"
      ],
      "api": [],
@@ -994,7 +997,7 @@
      "id": "4.3",
      "kind": "theorem",
      "name": "TauCeti.ArithmeticTensorProductFormulaPartX.starScene_tripodsDatum",
-     "statement": "Tripods datum on J for a scene: points ray(i,r), lines through ray(i,r), ray(i,s) and frames through pairs on two axes. (b) The star scene over ℕ has the datum on J = {0,…,6} with ray(i,r) = tip_i(r). (b′) For nonempty I and every injection e : J → I the star scene over I has the datum ray(i,r) = tip_(e i)(r); (b) is (b′) at I = ℕ, J = {0,…,6}, e the inclusion.",
+     "statement": "Tripods datum on J for a scene: points ray(i,r), lines through ray(i,r), ray(i,s) and frames G : E → Y (apartments from a finite-dimensional E) through pairs on two axes. (b) The star scene over ℕ has the datum on J = {0,…,6} with ray(i,r) = tip_i(r). (b′) For nonempty I and every injection e : J → I the star scene over I has the datum ray(i,r) = tip_(e i)(r); (b) is (b′) at I = ℕ, J = {0,…,6}, e the inclusion.",
      "hypotheses": [
       "Y a scene, J a set",
       "I nonempty, e : J → I injective"
@@ -1022,11 +1025,11 @@
      "id": "4.4",
      "kind": "example",
      "name": "none",
-     "statement": "The manuscript states Definition 3.41 and Theorem 3.43 (stars, products of finite support, functional with laws); thirteen differences from 4.2; Definition 3.44 has no counterpart on this route.",
+     "statement": "Reports in the roadmap's own objects what the manuscript's Definition 3.41 and Theorem 3.43 state (stars on finite direction sets, finite-support ℓ² products, apartments as images of charts; functionals of its Theorem 3.27 on the whole product with product distances, Gaussian widths on apartments, joint convexity, the properties of its Section 3.2.1.1); thirteen differences from 4.2; Definition 3.44 has no counterpart on this route.",
      "hypotheses": [],
      "locator": {
       "source": "OAI26RHE",
-      "where": "Section 3.3 (p. 156); Definitions 3.41, 3.44-3.48; Example 3.42; Theorem 3.43 (pp. 156-166; proof from p. 172)"
+      "where": "Section 3.3 (p. 156); Definitions 3.41, 3.44-3.48; Example 3.42; Theorem 3.43 (pp. 156-166); the proof of Theorem 3.43 in Sections 3.3.2-3.3.7 (pp. 157-172)"
      },
      "prerequisites": [
       "target:4.1",
