@@ -255989,10 +255989,26 @@
    "reported": "2026-12-23",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43582#issuecomment-7991848687"
+  },
+  {
+   "kind": "misprint",
+   "source": "CR26",
+   "locator": "Corollary 1.4, p. 3 (arXiv v1)",
+   "says": "the two-sided bound for the expected squared norm of the projected scalar has constants proportional to the `L²` norm of `g`",
+   "should": "proportional to its square, the left side being quadratic in `g`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "FluidMechanicsAndKineticTheoryDictionary",
+   "job": "REV-DESIGN-FluidMechanicsAndKineticTheoryDictionary",
+   "board_pr": 43595,
+   "head": "753f180",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43595#issuecomment-7992396406"
   }
  ],
- "scanned_to": "2026-12-23T12:08:18Z",
- "updated": "2026-12-23T12:10:40Z",
+ "scanned_to": "2026-12-23T12:23:05Z",
+ "updated": "2026-12-23T12:24:39Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
