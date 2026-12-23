@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Foams~14",
+  "head": "5df2edb7d3988d10a0e04b700f6040ca8f16dc85",
+  "pr": 7229,
+  "folder": "Foams",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 20 changed lines since d83eb19: the previous small correction (former K2/K3 labels) is repaired in all nine README places and the Suggested.lean docstring; each new citation (KhovanovHomology §§2.5, 2.7, 2.5–2.8, 3.7) opened at this head and states what Foams uses; title and description read against the 47-line base-to-head change of the folder, no sentence contradicted; dependency check, section check, signs check and supplier-gap check clean; Suggested.lean elaborates with three sorry warnings only; 66 fingerprint transitions editorial, record read without problems. No seeded target lies in the changed passages; source locators not reopened.",
+  "text": "260b497a8b91be9e",
+  "supplier_gaps": "add"
+ }
+}
