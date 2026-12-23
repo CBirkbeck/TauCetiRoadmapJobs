@@ -1,0 +1,1951 @@
+{
+ "roadmap": "NonpositiveCurvatureAndDiscreteGroupsDictionary",
+ "title": "Nonpositive curvature and discrete groups, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the definitions that recent papers on negative curvature, discrete subgroups of Lie groups and buildings use: Busemann cocycles, asymptotic boundaries and ideal convex hulls; critical exponents, convex cores, cusp ranks, conformal densities and Bowen-Margulis-Sullivan measures; proximality, limit cones and growth indicators; invariant and stationary random subgroups, conjugate limits and confinement; chamber complexes, Coxeter complexes, buildings, residues, strongly transitive actions and Davis realizations; Euclidean buildings and Weyl sectors. Each definition comes with the facts and checks that pin it down.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Busemann cocycles, asymptotic boundaries and convex hulls of ideal sets",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.busemannCocycle",
+     "statement": "For a complete CAT(0) metric space X, xi in its visual boundary and x, y in X, the Busemann cocycle is beta_xi(x, y) = lim_{t -> oo} (d(x, c t) - d(y, c t)) for a geodesic ray c in the class xi, equal to busemann c y - busemann c x; horospheres and horoballs are its level and superlevel sets.",
+     "hypotheses": [
+      "X a complete CAT(0) metric space",
+      "xi a point of the visual boundary"
+     ],
+     "locator": {
+      "source": "Rob03",
+      "where": "§1A, p. 7"
+     },
+     "prerequisites": [
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.2",
+      "roadmap:CATZeroSpaces §1.3",
+      "roadmap:CATZeroSpaces §2.1",
+      "roadmap:CATZeroSpaces §3.1",
+      "tauceti:TauCeti.busemann",
+      "tauceti:TauCeti.tendsto_busemannApprox",
+      "tauceti:TauCeti.lipschitzWith_busemann",
+      "tauceti:TauCeti.IsCATZeroSpace"
+     ],
+     "api": [
+      {
+       "name": "busemannCocycle_indep_ray",
+       "role": "independence",
+       "statement": "asymptotic rays of a CAT(0) space have Busemann functions differing by a constant"
+      },
+      {
+       "name": "busemannCocycle_add",
+       "role": "cocycle",
+       "statement": "beta(x, z) = beta(x, y) + beta(y, z), beta(x, x) = 0, |beta| <= d"
+      },
+      {
+       "name": "busemannCocycle_isometry",
+       "role": "equivariance",
+       "statement": "beta_{g xi}(g x, g y) = beta_xi(x, y)"
+      },
+      {
+       "name": "busemannCocycle_ray",
+       "role": "evaluation",
+       "statement": "beta_xi(c 0, c s) = s along a ray c in xi"
+      },
+      {
+       "name": "convex_horoball",
+       "role": "structure",
+       "statement": "closed horoballs are closed and geodesically convex"
+      }
+     ],
+     "tests": [
+      {
+       "name": "euclidean",
+       "kind": "computation",
+       "statement": "in R^n with xi the direction of v, beta = <y - x, v>"
+      },
+      {
+       "name": "upperHalfPlane",
+       "kind": "computation",
+       "statement": "in the upper half-plane with xi = oo, beta(x, y) = log(Im y / Im x)"
+      },
+      {
+       "name": "identities",
+       "kind": "degenerate",
+       "statement": "beta(x, x) = 0, antisymmetry, |beta| <= d, equivariance; on R beta_{+oo}(x, y) = y - x"
+      },
+      {
+       "name": "rays_euclidean",
+       "kind": "characterisation",
+       "statement": "rays p + tv and q + tw of R^n are asymptotic iff v = w"
+      },
+      {
+       "name": "rays_upperHalfPlane",
+       "kind": "computation",
+       "statement": "vertical rays x + i e^t are asymptotic, cosh d = 1 + (x - x')^2/(2 e^{2t})"
+      },
+      {
+       "name": "ray_shift",
+       "kind": "degenerate",
+       "statement": "a ray and its shift by a >= 0 are asymptotic and give the same cocycle"
+      },
+      {
+       "name": "sup_norm",
+       "kind": "non-example",
+       "statement": "in R^2 with the max norm the rays (t, t) and (t, t + 1) give beta 0 and 1 for x = (0,0), y = (0,10)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.asymptoticBoundary",
+     "statement": "For a bordification iota : X -> Xbar (open embedding with dense range) and S a subset of X, the asymptotic boundary of S is closure(iota S) minus iota X; S has asymptotic boundary Lambda when the two are equal. Instances: the cone topology of a complete CAT(0) space, the Gromov bordification, and the closure of the upper half-space H^{n+1} in OnePoint (R^n x R).",
+     "hypotheses": [
+      "X a topological space with a bordification"
+     ],
+     "locator": {
+      "source": "Bis25",
+      "where": "p. 6 and Definitions 18-19, p. 28"
+     },
+     "prerequisites": [
+      "roadmap:CATZeroSpacesPartII §12.2",
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.2",
+      "roadmap:GeometricTopology §7.1",
+      "tauceti:TauCeti.UpperHalfSpace",
+      "tauceti:TauCeti.UpperHalfPlane.idealBoundary",
+      "mathlib:OnePoint",
+      "mathlib:Topology.IsOpenEmbedding",
+      "mathlib:DenseRange"
+     ],
+     "api": [
+      {
+       "name": "asymptoticBoundary_mono",
+       "role": "lattice",
+       "statement": "monotone, union-preserving, unchanged by closure"
+      },
+      {
+       "name": "asymptoticBoundary_eq_empty",
+       "role": "degenerate",
+       "statement": "relatively compact sets have empty asymptotic boundary in a Hausdorff bordification"
+      },
+      {
+       "name": "asymptoticBoundary_image",
+       "role": "equivariance",
+       "statement": "homeomorphisms of Xbar preserving X transport it"
+      },
+      {
+       "name": "asymptoticBoundary_upperHalfPlane",
+       "role": "compatibility",
+       "statement": "for n = 1 it is TauCeti.UpperHalfPlane.idealBoundary"
+      }
+     ],
+     "tests": [
+      {
+       "name": "vertical_hyperplane",
+       "kind": "computation",
+       "statement": "the vertical H^n over {x_n = 0} has boundary that hyperplane with oo"
+      },
+      {
+       "name": "horoball",
+       "kind": "computation",
+       "statement": "the horoball {y >= 1} has boundary {oo}; bounded sets have empty boundary"
+      },
+      {
+       "name": "vertical_rays",
+       "kind": "compatibility",
+       "statement": "t -> (x, e^t) tends to oo and t -> (x, e^{-t}) to (x, 0)"
+      },
+      {
+       "name": "semicircle",
+       "kind": "computation",
+       "statement": "the unit semicircle of H^2 has boundary {-1, 1}"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.closedIdealHull",
+     "statement": "For a proper CAT(-1) metric space X and a closed set Lambda of the visual boundary with at least two points, CH(Lambda) is the closure of the hull Hull(Lambda) of HigherTeichmullerTheoryDictionary §5.2; it is the smallest closed geodesically convex set C with Lambda contained in the asymptotic boundary of C, the closed convex hull of the union of the lines joining points of Lambda, and in H^{n+1} the intersection of the closed half-spaces whose ideal closures contain Lambda.",
+     "hypotheses": [
+      "X a proper CAT(-1) metric space",
+      "Lambda closed in the visual boundary with at least two points"
+     ],
+     "locator": {
+      "source": "Bis25",
+      "where": "p. 24"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:HigherTeichmullerTheoryDictionary §5.2",
+      "roadmap:CATZeroSpacesPartII §3.3",
+      "roadmap:CATZeroSpacesPartII §3.5",
+      "roadmap:CATZeroSpacesPartII §6.5",
+      "roadmap:CATZeroSpacesPartII §12.2",
+      "roadmap:CATZeroSpacesPartII §12.3",
+      "roadmap:GromovHyperbolicGroups §4.1",
+      "roadmap:CATZeroSpaces §2.1",
+      "roadmap:CATZeroSpaces §3.1",
+      "roadmap:CATZeroSpaces §3.3",
+      "roadmap:CATZeroSpaces §5.2",
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.3",
+      "roadmap:GeometricTopology §7.1",
+      "roadmap:FuchsianOrbifoldsPartII §0.2",
+      "tauceti:TauCeti.UpperHalfPlane.idealConvexHull"
+     ],
+     "api": [
+      {
+       "name": "closedIdealHull_convex",
+       "role": "structure",
+       "statement": "closed, geodesically convex, monotone, isometry-equivariant"
+      },
+      {
+       "name": "closedIdealHull_minimal",
+       "role": "characterisation",
+       "statement": "smallest closed convex C with Lambda in the asymptotic boundary of C"
+      },
+      {
+       "name": "closedIdealHull_halfSpaces",
+       "role": "characterisation",
+       "statement": "in H^{n+1}, the intersection of closed half-spaces containing Lambda at infinity"
+      },
+      {
+       "name": "closedIdealHull_upperHalfPlane",
+       "role": "compatibility",
+       "statement": "for n = 1, TauCeti.UpperHalfPlane.idealConvexHull"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_points",
+       "kind": "degenerate",
+       "statement": "two ideal points give the line joining them; CH({0, oo}) is the imaginary axis of H^2"
+      },
+      {
+       "name": "circle",
+       "kind": "computation",
+       "statement": "a round circle of the sphere at infinity of H^3 gives its totally geodesic plane; the whole sphere gives H^3"
+      },
+      {
+       "name": "triangle",
+       "kind": "computation",
+       "statement": "three ideal points of H^2 give the ideal triangle; larger Lambda gives larger hull"
+      },
+      {
+       "name": "one_point",
+       "kind": "non-example",
+       "statement": "Lambda = {oo} has no line with both ends in it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Growth and conformal measures of discrete groups of isometries",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.criticalExponent",
+     "statement": "For a group Gamma acting isometrically on a pseudometric space X and o in X, the Poincare series is P(s, o) = sum over gamma of exp(-s d(o, gamma o)) in [0, oo], and the critical exponent is inf {s >= 0 : P(s, o) < oo} in [0, oo]; it does not depend on o and equals limsup R^{-1} log #{gamma : d(o, gamma o) <= R}.",
+     "hypotheses": [
+      "Gamma acts on X by isometries"
+     ],
+     "locator": {
+      "source": "Kha26",
+      "where": "§2.3, (2.1), p. 8"
+     },
+     "prerequisites": [
+      "roadmap:CoarseGeometryOfGroupsDictionary §2.2",
+      "mathlib:IsIsometricSMul",
+      "mathlib:tsum",
+      "mathlib:Filter.limsup"
+     ],
+     "api": [
+      {
+       "name": "criticalExponent_basepoint",
+       "role": "independence",
+       "statement": "exp(-2s d(o,o')) P(s,o) <= P(s,o') <= exp(2s d(o,o')) P(s,o)"
+      },
+      {
+       "name": "criticalExponent_eq_limsup",
+       "role": "characterisation",
+       "statement": "equals the exponential growth rate of the orbit counting function"
+      },
+      {
+       "name": "criticalExponent_mono",
+       "role": "monotonicity",
+       "statement": "smaller for subgroups, equal for finite index and conjugates"
+      },
+      {
+       "name": "criticalExponent_scale",
+       "role": "scaling",
+       "statement": "multiplying the metric by c > 0 divides it by c"
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite_and_cyclic",
+       "kind": "degenerate",
+       "statement": "finite groups, Z on R and a hyperbolic cyclic group of H^2 have delta = 0"
+      },
+      {
+       "name": "free_group",
+       "kind": "computation",
+       "statement": "F_2 on its 4-regular tree: 4*3^{n-1} elements at distance n, delta = log 3"
+      },
+      {
+       "name": "basepoint",
+       "kind": "computation",
+       "statement": "the two triangle inequalities give the two-sided base point bound"
+      },
+      {
+       "name": "scaling",
+       "kind": "computation",
+       "statement": "doubling the metric of H^2 sends the parabolic exponent 1/2 to 1/4"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.convexCore",
+     "statement": "For a discrete group Gamma of isometries of a proper CAT(-1) metric space whose limit set has at least two points, the convex core is the image of CH(limit set) in the quotient X/Gamma.",
+     "hypotheses": [
+      "X a proper CAT(-1) metric space",
+      "Gamma acts isometrically and metrically properly",
+      "the limit set has at least two points"
+     ],
+     "locator": {
+      "source": "Kha26",
+      "where": "§2.1, p. 7"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:HigherTeichmullerTheoryDictionary §5.1",
+      "roadmap:CATZeroSpacesPartII §12.3",
+      "roadmap:CoarseGeometryOfGroupsDictionary §2.2",
+      "roadmap:FuchsianOrbifoldsPartII §0.1",
+      "roadmap:FuchsianOrbifoldsPartII §0.2",
+      "mathlib:MulAction.orbitRel"
+     ],
+     "api": [
+      {
+       "name": "hull_invariant",
+       "role": "equivariance",
+       "statement": "CH(limit set) is Gamma-invariant"
+      },
+      {
+       "name": "hull_minimal",
+       "role": "characterisation",
+       "statement": "smallest nonempty closed convex Gamma-invariant subset"
+      },
+      {
+       "name": "convexCore_closure",
+       "role": "structure",
+       "statement": "closed, the closure of the image of Hull(limit set)"
+      },
+      {
+       "name": "convexCore_nielsen",
+       "role": "compatibility",
+       "statement": "for Fuchsian groups, the Nielsen core of FuchsianOrbifoldsPartII §0.2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cocompact",
+       "kind": "computation",
+       "statement": "cocompact groups of H^n have the whole quotient as core"
+      },
+      {
+       "name": "cyclic",
+       "kind": "computation",
+       "statement": "a hyperbolic cyclic group has a closed geodesic of length its translation length"
+      },
+      {
+       "name": "basepoint",
+       "kind": "independence",
+       "statement": "the limit set does not depend on the orbit point"
+      },
+      {
+       "name": "second_kind",
+       "kind": "compatibility",
+       "statement": "Fuchsian groups of the second kind give the Nielsen core"
+      },
+      {
+       "name": "parabolic",
+       "kind": "non-example",
+       "statement": "<z -> z + 1> has one limit point and no core"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.parabolicRank",
+     "statement": "For a discrete subgroup Gamma of G acting on a rank-one symmetric space X = G/K normalized to maximal sectional curvature -1, and a parabolic fixed point p (Bowditch's form), the rank is k_p = 2 delta(Gamma_p); k_max and k_min are the supremum and infimum over parabolic points, both delta(Gamma) when there are none.",
+     "hypotheses": [
+      "X a rank-one Riemannian symmetric space of noncompact type with the normalized metric",
+      "Gamma discrete"
+     ],
+     "locator": {
+      "source": "Kha26",
+      "where": "§3.1 and §3 after (3.1), p. 10"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:CoarseGeometryOfGroupsDictionary §5.3",
+      "roadmap:RealSemisimpleLieGroups §5.3",
+      "roadmap:RealSemisimpleLieGroups §5.5",
+      "roadmap:RealSemisimpleLieGroups §5.6",
+      "roadmap:CATZeroSpacesPartII §6.5",
+      "roadmap:CATZeroSpacesPartII §12.2",
+      "roadmap:GeometricTopology §7.1",
+      "roadmap:RealSemisimpleLieGroups §5.7",
+      "roadmap:BallQuotientsAndComplexHyperbolicLattices §1.5"
+     ],
+     "api": [
+      {
+       "name": "parabolicRank_orbit",
+       "role": "equivariance",
+       "statement": "k_{gamma p} = k_p"
+      },
+      {
+       "name": "parabolicRank_general",
+       "role": "generality",
+       "statement": "2 delta(Gamma_p) is defined for every proper CAT(-1) space"
+      }
+     ],
+     "tests": [
+      {
+       "name": "real_cusp",
+       "kind": "computation",
+       "statement": "Z^k translations of a horosphere of H^n give k_p = k; PSL2(Z) has rank 1"
+      },
+      {
+       "name": "heisenberg",
+       "kind": "computation",
+       "statement": "a Heisenberg lattice in H^2_C has delta 2 and rank 4, Hirsch length 3"
+      },
+      {
+       "name": "orbit",
+       "kind": "equivariance",
+       "statement": "conjugate stabilizers have equal critical exponents"
+      },
+      {
+       "name": "normalization",
+       "kind": "non-example",
+       "statement": "scaling the metric by c gives the PSL2(Z) cusp rank 1/c"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.IsConformalDensity",
+     "statement": "For a group Gamma of isometries of a proper CAT(-1) metric space and s >= 0, a Gamma-invariant conformal density of dimension s is a family of nonzero finite Borel measures nu_x on the visual boundary with gamma_* nu_x = nu_{gamma x} and d nu_y / d nu_x (xi) = exp(s beta_xi(x, y)); a Patterson-Sullivan density is a weak limit, along s_n decreasing to delta, of the orbit measures normalized by the series at the base point, with Patterson's slowly growing weight when the series converges at delta.",
+     "hypotheses": [
+      "X a proper CAT(-1) metric space",
+      "Gamma acts by isometries",
+      "delta(Gamma) finite for Patterson-Sullivan densities"
+     ],
+     "locator": {
+      "source": "Rob03",
+      "where": "§1B, pp. 9-10"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "roadmap:HigherTeichmullerTheoryDictionary §5.1",
+      "roadmap:CATZeroSpacesPartII §12.2",
+      "roadmap:CATZeroSpacesPartII §12.3",
+      "mathlib:MeasureTheory.FiniteMeasure",
+      "mathlib:MeasureTheory.Measure.withDensity",
+      "mathlib:MeasureTheory.Measure.map",
+      "roadmap:GeometricTopology §7.1"
+     ],
+     "api": [
+      {
+       "name": "conformalDensity_ofBase",
+       "role": "construction",
+       "statement": "nu_o determines the density, nu_x = exp(s beta(o, x)) nu_o"
+      },
+      {
+       "name": "conformalDensity_invariant_iff",
+       "role": "characterisation",
+       "statement": "Gamma-invariance is gamma_* nu_o = exp(s beta(o, gamma o)) nu_o"
+      },
+      {
+       "name": "conformalDensity_add",
+       "role": "structure",
+       "statement": "positive multiples and sums"
+      },
+      {
+       "name": "pattersonSullivan_exists",
+       "role": "cited",
+       "statement": "existence and support on the limit set (Sul79 Theorem 1, Rob03 Theoreme 1.1)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "visual",
+       "kind": "computation",
+       "statement": "visual measures of H^n form a density of dimension n - 1 (Poisson kernel)"
+      },
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "for the trivial group, dimension 0 densities are constant"
+      },
+      {
+       "name": "sums",
+       "kind": "structure",
+       "statement": "multiples and sums"
+      },
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "on R the densities are a e^{sx} delta_{+oo} + b e^{-sx} delta_{-oo}"
+      },
+      {
+       "name": "normalization",
+       "kind": "non-example",
+       "statement": "for PSL2(Z) on H^3 the mass at (i, 1) is 1/sqrt 2, so normalizing each orbit measure by its own mass is wrong"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "construction",
+     "name": "TauCeti.NonpositiveCurvature.hopfCoordinates",
+     "statement": "For a proper CAT(-1) metric space, the space GX of geodesic lines with the compact-open topology carries the geodesic flow (shift), the flip and the isometry action, and the Hopf map c -> (c(+oo), c(-oo), beta_{c(-oo)}(c 0, o)) is a homeomorphism onto the distinct pairs of boundary points times R, conjugating the flow to translation of the third coordinate.",
+     "hypotheses": [
+      "X a proper CAT(-1) metric space"
+     ],
+     "locator": {
+      "source": "Rob03",
+      "where": "§1C, pp. 11-12"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:HigherTeichmullerTheoryDictionary §5.2",
+      "roadmap:GromovHyperbolicGroups §4.1",
+      "roadmap:CATZeroSpaces §5.2",
+      "roadmap:CoarseGeometryOfGroupsDictionary §3.2",
+      "roadmap:CATZeroSpacesPartII §6.5",
+      "roadmap:CATZeroSpacesPartII §12.2",
+      "roadmap:CATZeroSpacesPartII §12.3",
+      "roadmap:HyperbolicDynamicsAndThermodynamicFormalism §9.3",
+      "mathlib:ContinuousMap",
+      "mathlib:Isometry"
+     ],
+     "api": [
+      {
+       "name": "hopf_bijective",
+       "role": "structure",
+       "statement": "the Hopf map is a homeomorphism"
+      },
+      {
+       "name": "hopf_flow",
+       "role": "evaluation",
+       "statement": "the flow adds tau to the third coordinate; the flip swaps the first two"
+      },
+      {
+       "name": "hopf_basepoint",
+       "role": "independence",
+       "statement": "changing o adds beta_{c-}(o, o') to the third coordinate"
+      },
+      {
+       "name": "geodesicLines_riemannian",
+       "role": "compatibility",
+       "statement": "for Hadamard manifolds, GX is the unit sphere bundle with the geodesic flow"
+      }
+     ],
+     "tests": [
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "on R the line a + t has coordinates (+oo, -oo, a)"
+      },
+      {
+       "name": "upperHalfPlane",
+       "kind": "computation",
+       "statement": "the line i e^{t + tau} has third coordinate tau for o = i"
+      },
+      {
+       "name": "flip",
+       "kind": "degenerate",
+       "statement": "the flip is an involution conjugating the flow to its inverse"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "construction",
+     "name": "TauCeti.NonpositiveCurvature.productMeasure",
+     "statement": "For Gamma-invariant conformal densities mu, nu of dimensions s, s' on a proper CAT(-1) space, m_{mu,nu} on GX is exp(s beta_{c+}(o, c 0) + s' beta_{c-}(o, c 0)) d mu_o(c+) d nu_o(c-) dt in Hopf coordinates; the Bowen-Margulis-Sullivan measure is m_{mu,mu} for a Patterson-Sullivan density mu, and descends to GX/Gamma by unfolding, normalized when finite.",
+     "hypotheses": [
+      "X a proper CAT(-1) metric space",
+      "mu, nu Gamma-invariant conformal densities",
+      "Gamma discrete for the quotient"
+     ],
+     "locator": {
+      "source": "Kha26",
+      "where": "§2.3, (2.2), p. 8"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:2.5",
+      "roadmap:CoarseGeometryOfGroupsDictionary §2.2",
+      "mathlib:MeasureTheory.Measure.map",
+      "mathlib:MeasureTheory.Measure.prod",
+      "mathlib:MeasureTheory.Measure.withDensity",
+      "mathlib:RealRMK.rieszMeasure"
+     ],
+     "api": [
+      {
+       "name": "productMeasure_basepoint",
+       "role": "independence",
+       "statement": "independent of o"
+      },
+      {
+       "name": "productMeasure_invariant",
+       "role": "equivariance",
+       "statement": "Gamma-invariant and locally finite"
+      },
+      {
+       "name": "productMeasure_flow",
+       "role": "evaluation",
+       "statement": "(g^tau)_* m = exp((s' - s) tau) m"
+      },
+      {
+       "name": "productMeasure_flip",
+       "role": "evaluation",
+       "statement": "the flip carries m_{mu,nu} to m_{nu,mu}"
+      },
+      {
+       "name": "quotientMeasure",
+       "role": "construction",
+       "statement": "the Radon measure m_Gamma on GX/Gamma with the unfolding identity"
+      }
+     ],
+     "tests": [
+      {
+       "name": "basepoint",
+       "kind": "computation",
+       "statement": "the change of base point cancels by the cocycle identity"
+      },
+      {
+       "name": "flow_flip",
+       "kind": "characterisation",
+       "statement": "the BMS density is invariant under the flow and the flip"
+      },
+      {
+       "name": "line",
+       "kind": "non-example",
+       "statement": "on R with dimensions s1, s2 the flow multiplies m by exp((s2 - s1) tau)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Proximality and asymptotic cones in reductive groups",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.IsProximal",
+     "statement": "For K complete for an absolute value and g in GL_d(K), with eigenvalue moduli |l_1| >= ... >= |l_d| in an algebraic closure, g is i-proximal if |l_i| > |l_{i+1}|, proximal if 1-proximal, theta-proximal if i-proximal for all i in theta; a subgroup or representation is so if it contains such an element; for a real reductive group G and Theta in Pi, g is Theta-proximal if it has an attracting fixed point on G/P_Theta.",
+     "hypotheses": [
+      "K a field complete for an absolute value",
+      "G as in HigherTeichmullerTheoryDictionary's Conventions"
+     ],
+     "locator": {
+      "source": "Tso26",
+      "where": "§2, p. 3"
+     },
+     "prerequisites": [
+      "gap:jordan-projection",
+      "roadmap:HigherTeichmullerTheoryDictionary §3.1",
+      "roadmap:RealSemisimpleLieGroups §4.4",
+      "mathlib:spectralNorm",
+      "mathlib:Matrix.charpoly",
+      "mathlib:Polynomial.roots",
+      "mathlib:exteriorPower.map",
+      "mathlib:Projectivization",
+      "mathlib:spectralRadius"
+     ],
+     "api": [
+      {
+       "name": "isProximal_iff_finrank",
+       "role": "characterisation",
+       "statement": "proximal iff the top generalized eigenspace has dimension 1; the eigenvalue lies in K"
+      },
+      {
+       "name": "isIProximal_iff_exteriorPower",
+       "role": "characterisation",
+       "statement": "i-proximal iff the i-th exterior power is proximal"
+      },
+      {
+       "name": "isIProximal_inv",
+       "role": "symmetry",
+       "statement": "g is i-proximal iff g^{-1} is (d - i)-proximal"
+      },
+      {
+       "name": "isProximal_iff_attracting",
+       "role": "characterisation",
+       "statement": "proximal iff an attracting fixed point in P(V) (Qui02 §II.1.1)"
+      },
+      {
+       "name": "isThetaProximal_iff_jordan",
+       "role": "cited",
+       "statement": "Theta-proximal iff alpha(lambda g) > 0 for alpha in Theta (Qui02 §II.2.6)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "diagonal",
+       "kind": "computation",
+       "statement": "diag(2,1,1/2) proximal and 2-proximal; diag(2,2,1/4) 2-proximal only; rotations not proximal"
+      },
+      {
+       "name": "exterior",
+       "kind": "computation",
+       "statement": "Lambda^2 diag(2,2,1/4) has eigenvalues 4, 1/2, 1/2"
+      },
+      {
+       "name": "jordan",
+       "kind": "compatibility",
+       "statement": "for SL_d(R), i-proximal iff lambda_i > lambda_{i+1}; diag(2,1) attracts all lines but R e_2"
+      },
+      {
+       "name": "padic",
+       "kind": "computation",
+       "statement": "over Q_p, diag(p, 1) is proximal with attracting line Q_p e_2"
+      },
+      {
+       "name": "unipotent",
+       "kind": "non-example",
+       "statement": "the unipotent [[1,1],[0,1]] attracts every line, but not uniformly, and is not proximal"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.limitCone",
+     "statement": "For G as in HigherTeichmullerTheoryDictionary's Conventions with Cartan projection mu and S a subset of G, the limit cone is the asymptotic cone of mu(S): the limits of t_i mu(gamma_i) with t_i -> 0+.",
+     "hypotheses": [
+      "G a real reductive group with Cartan data"
+     ],
+     "locator": {
+      "source": "LWW26",
+      "where": "§1, the display before Theorem 1.4"
+     },
+     "prerequisites": [
+      "roadmap:HigherTeichmullerTheoryDictionary §3.2",
+      "roadmap:RealSemisimpleLieGroups §5.5",
+      "roadmap:RealSemisimpleLieGroups §5.6",
+      "gap:jordan-projection"
+     ],
+     "api": [
+      {
+       "name": "limitCone_closed",
+       "role": "structure",
+       "statement": "a closed cone in the closed chamber, {0} iff mu(S) bounded"
+      },
+      {
+       "name": "limitCone_iota",
+       "role": "symmetry",
+       "statement": "iota-invariant for subgroups, conjugation invariant"
+      },
+      {
+       "name": "limitCone_jordan",
+       "role": "compatibility",
+       "statement": "contains the rays through Jordan projections"
+      },
+      {
+       "name": "limitCone_benoist",
+       "role": "cited",
+       "statement": "Benoist: the cone spanned by lambda(Gamma) for Zariski dense Gamma"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank_one",
+       "kind": "degenerate",
+       "statement": "finite groups give {0}; infinite discrete subgroups of SL2(R) give the whole ray"
+      },
+      {
+       "name": "diagonal",
+       "kind": "computation",
+       "statement": "<diag(e,1,1/e)> gives the ray through (1, 0, -1)"
+      },
+      {
+       "name": "opposition",
+       "kind": "symmetry",
+       "statement": "iota fixes (1, 0, -1)"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.growthIndicator",
+     "statement": "For a discrete subgroup Gamma of G and a norm on a, with tau_C the abscissa of convergence of the series over mu(gamma) in an open cone C, the growth indicator is psi(u) = |u| inf_{C containing u} tau_C, psi(0) = 0.",
+     "hypotheses": [
+      "G a real reductive group with Cartan data",
+      "Gamma discrete",
+      "a norm on a"
+     ],
+     "locator": {
+      "source": "LWW26",
+      "where": "§2.2, p. 9"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.2",
+      "roadmap:HigherTeichmullerTheoryDictionary §3.2",
+      "roadmap:RealSemisimpleLieGroups §5.5",
+      "roadmap:RealSemisimpleLieGroups §5.6"
+     ],
+     "api": [
+      {
+       "name": "growthIndicator_homogeneous",
+       "role": "structure",
+       "statement": "positively homogeneous"
+      },
+      {
+       "name": "growthIndicator_limitCone",
+       "role": "characterisation",
+       "statement": "-oo exactly off the limit cone, >= 0 on it"
+      },
+      {
+       "name": "growthIndicator_usc",
+       "role": "structure",
+       "statement": "upper semicontinuous"
+      },
+      {
+       "name": "growthIndicator_norm",
+       "role": "independence",
+       "statement": "does not depend on the norm"
+      }
+     ],
+     "tests": [
+      {
+       "name": "finite",
+       "kind": "degenerate",
+       "statement": "homogeneous; -oo off 0 for finite Gamma"
+      },
+      {
+       "name": "outside",
+       "kind": "characterisation",
+       "statement": "-oo outside the limit cone"
+      },
+      {
+       "name": "rank_one",
+       "kind": "compatibility",
+       "statement": "in real rank one psi = delta |u| on the closed chamber"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Random subgroups and conjugate limits",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.IsInvariantRandomSubgroup",
+     "statement": "For a locally compact Hausdorff group G, an invariant random subgroup is a conjugation-invariant Borel probability measure on the Chabauty space of closed subgroups; it is discrete if almost every subgroup is discrete.",
+     "hypotheses": [
+      "G a locally compact Hausdorff group"
+     ],
+     "locator": {
+      "source": "Gel18",
+      "where": "Definition 2.1, p. 4"
+     },
+     "prerequisites": [
+      "roadmap:LatticesInLieGroups §2.2",
+      "mathlib:ClosedSubgroup",
+      "mathlib:MeasureTheory.ProbabilityMeasure",
+      "mathlib:MeasureTheory.Measure.map"
+     ],
+     "api": [
+      {
+       "name": "dirac_normal",
+       "role": "construction",
+       "statement": "Dirac masses at closed normal subgroups"
+      },
+      {
+       "name": "convex_closed",
+       "role": "structure",
+       "statement": "a convex weak-* closed set"
+      },
+      {
+       "name": "discrete_measurable",
+       "role": "structure",
+       "statement": "discrete subgroups form a Borel set in first countable groups, open in Lie groups"
+      }
+     ],
+     "tests": [
+      {
+       "name": "normal_abelian",
+       "kind": "degenerate",
+       "statement": "Dirac masses at normal subgroups; every measure for abelian G"
+      },
+      {
+       "name": "sub_R",
+       "kind": "computation",
+       "statement": "Sub(R) is a compact interval [0, oo]"
+      },
+      {
+       "name": "finite",
+       "kind": "computation",
+       "statement": "for finite groups, measures constant on conjugacy classes"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "construction",
+     "name": "TauCeti.NonpositiveCurvature.invariantRandomSubgroupOf",
+     "statement": "For a closed subgroup Lambda of G with a G-invariant probability m on G/Lambda (unique for finite covolume in second countable G), nu_Lambda is the image of m under g Lambda -> g Lambda g^{-1}; for Lambda in a closed H it is formed in Sub(H) and pushed to Sub(G), and is invariant under H Z_G(H).",
+     "hypotheses": [
+      "G a locally compact Hausdorff group",
+      "Lambda closed with an invariant probability on G/Lambda"
+     ],
+     "locator": {
+      "source": "Gel18",
+      "where": "§2.1 item (2), p. 4"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:LatticesInLieGroups §1.1",
+      "roadmap:LatticesInLieGroups §2.2",
+      "roadmap:ProbabilisticAndMetricNumberTheory §4.9a",
+      "tauceti:Subgroup.IsLattice",
+      "mathlib:MeasureTheory.Measure.map"
+     ],
+     "api": [
+      {
+       "name": "irs_invariant",
+       "role": "structure",
+       "statement": "well defined, continuous, an invariant random subgroup with support the closure of the class"
+      },
+      {
+       "name": "irs_conj",
+       "role": "independence",
+       "statement": "nu_{g Lambda g^{-1}} = nu_Lambda"
+      },
+      {
+       "name": "irs_dirac_iff",
+       "role": "characterisation",
+       "statement": "nu_Lambda = delta_Lambda iff Lambda normal"
+      },
+      {
+       "name": "irs_factor",
+       "role": "equivariance",
+       "statement": "invariant under H Z_G(H)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "normal",
+       "kind": "degenerate",
+       "statement": "Z^n in R^n gives delta; the trivial factor gives delta_1"
+      },
+      {
+       "name": "welldefined",
+       "kind": "structure",
+       "statement": "well defined and invariant"
+      },
+      {
+       "name": "conjugate",
+       "kind": "independence",
+       "statement": "conjugate subgroups give the same measure"
+      },
+      {
+       "name": "sl2z",
+       "kind": "non-example",
+       "statement": "SL2(Z) in SL2(R) gives no Dirac mass"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.IsStationaryRandomSubgroup",
+     "statement": "For G locally compact Hausdorff and a Borel probability mu on G, a mu-stationary random subgroup is a Borel probability nu on Sub(G) with integral f d nu = integral over g of integral f(g H g^{-1}) d nu(H) for all continuous f; it is discrete if almost every subgroup is discrete.",
+     "hypotheses": [
+      "G a locally compact Hausdorff group",
+      "mu a Borel probability measure on G"
+     ],
+     "locator": {
+      "source": "GL23",
+      "where": "§1, p. 2"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:LatticesInLieGroups §2.2",
+      "mathlib:MeasureTheory.ProbabilityMeasure"
+     ],
+     "api": [
+      {
+       "name": "stationary_setwise",
+       "role": "characterisation",
+       "statement": "for second countable G, the setwise equation"
+      },
+      {
+       "name": "irs_stationary",
+       "role": "structure",
+       "statement": "invariant random subgroups are stationary"
+      },
+      {
+       "name": "stationary_convex",
+       "role": "structure",
+       "statement": "a convex weak-* closed set"
+      }
+     ],
+     "tests": [
+      {
+       "name": "irs",
+       "kind": "degenerate",
+       "statement": "discrete invariant random subgroups are discrete stationary for every mu"
+      },
+      {
+       "name": "dirac_g",
+       "kind": "non-example",
+       "statement": "for mu = delta_g, delta_<g> with g = diag(2, 1/2) is stationary and not invariant"
+      },
+      {
+       "name": "convex",
+       "kind": "structure",
+       "statement": "convex and weak-* closed"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.conjugateLimits",
+     "statement": "For a closed subgroup H of a locally compact Hausdorff group G, a conjugate limit is a member of the closure of the conjugacy class of H in the Chabauty topology; it is discrete when the limit subgroup is discrete.",
+     "hypotheses": [
+      "G a locally compact Hausdorff group",
+      "H closed"
+     ],
+     "locator": {
+      "source": "FG23",
+      "where": "§1.2"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:LatticesInLieGroups §2.2"
+     ],
+     "api": [
+      {
+       "name": "conjugateLimits_closed",
+       "role": "structure",
+       "statement": "closed, conjugation invariant, transitive"
+      },
+      {
+       "name": "conjugateLimits_seq",
+       "role": "characterisation",
+       "statement": "sequential for second countable G"
+      },
+      {
+       "name": "conjugateLimits_mono",
+       "role": "monotonicity",
+       "statement": "inclusions pass to limits"
+      }
+     ],
+     "tests": [
+      {
+       "name": "affine",
+       "kind": "computation",
+       "statement": "in the affine group, conjugates of Z are tZ; new limits R and {1}"
+      },
+      {
+       "name": "normal",
+       "kind": "degenerate",
+       "statement": "a closed normal subgroup is its only conjugate limit"
+      },
+      {
+       "name": "compact",
+       "kind": "degenerate",
+       "statement": "in compact groups conjugate limits are conjugates"
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.IsConfined",
+     "statement": "A closed subgroup H of a locally compact Hausdorff group G is confined if the trivial subgroup is not a conjugate limit of H; equivalently some compact C in G minus {1} meets every conjugate of H.",
+     "hypotheses": [
+      "G a locally compact Hausdorff group",
+      "H closed"
+     ],
+     "locator": {
+      "source": "FG23",
+      "where": "§1.2"
+     },
+     "prerequisites": [
+      "target:4.4",
+      "roadmap:LatticesInLieGroups §2.1",
+      "roadmap:LatticesInLieGroups §2.2"
+     ],
+     "api": [
+      {
+       "name": "isConfined_iff_compact",
+       "role": "characterisation",
+       "statement": "the compact-set form"
+      },
+      {
+       "name": "isConfined_iff_fg",
+       "role": "compatibility",
+       "statement": "Fraczyk-Gelander's form in groups without small subgroups"
+      },
+      {
+       "name": "isConfined_conjugateLimit",
+       "role": "structure",
+       "statement": "conjugate limits of confined subgroups are confined"
+      }
+     ],
+     "tests": [
+      {
+       "name": "normal",
+       "kind": "computation",
+       "statement": "nontrivial closed normal subgroups, e.g. the centre of SL2(R), are confined"
+      },
+      {
+       "name": "trivial_affine",
+       "kind": "non-example",
+       "statement": "{1} and Z in the affine group are not confined"
+      },
+      {
+       "name": "compact",
+       "kind": "degenerate",
+       "statement": "in compact groups every nontrivial closed subgroup is confined"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Chamber complexes, Coxeter complexes and Euclidean Coxeter complexes",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.IsChamberComplex",
+     "statement": "A d-dimensional abstract simplicial complex is a chamber complex if it is pure of dimension d and its chamber graph (chambers adjacent when they share d vertices, the empty panel for d = 0) is connected; galleries and gallery distance.",
+     "hypotheses": [
+      "an abstract simplicial complex of dimension d"
+     ],
+     "locator": {
+      "source": "EK24",
+      "where": "Definition 5.1, p. 21"
+     },
+     "prerequisites": [
+      "mathlib:AbstractSimplicialComplex",
+      "mathlib:SimpleGraph.Connected",
+      "mathlib:SimpleGraph.dist",
+      "tauceti:PreAbstractSimplicialComplex.IsPure",
+      "tauceti:PreAbstractSimplicialComplex.SimplicialMap"
+     ],
+     "api": [
+      {
+       "name": "isChamberComplex_iff_gallery",
+       "role": "characterisation",
+       "statement": "pure, nonempty, any two chambers joined by a gallery"
+      },
+      {
+       "name": "isChamberComplex_iso",
+       "role": "equivariance",
+       "statement": "simplicial isomorphisms preserve all the structure"
+      }
+     ],
+     "tests": [
+      {
+       "name": "triangle",
+       "kind": "computation",
+       "statement": "the boundary of a triangle: three chambers, three panels"
+      },
+      {
+       "name": "two_triangles",
+       "kind": "non-example",
+       "statement": "sharing an edge vs sharing a vertex or disjoint edges"
+      },
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "the line triangulated at Z, gallery length |n - m|"
+      },
+      {
+       "name": "rank_zero",
+       "kind": "degenerate",
+       "statement": "with the empty panel, a 0-dimensional complex with two vertices is a chamber complex"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.IsThick",
+     "statement": "A chamber complex is thin if every panel lies in exactly two chambers, thick if in at least three, of uniform thickness q + 1 if in exactly q + 1, and of finite thickness if in finitely many.",
+     "hypotheses": [
+      "a chamber complex"
+     ],
+     "locator": {
+      "source": "EK24",
+      "where": "Definition 5.1, p. 21"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "mathlib:SimpleGraph.degree",
+      "roadmap:DistanceRegularGraphsCodesAndPolygons Layer 8"
+     ],
+     "api": [
+      {
+       "name": "thick_iso",
+       "role": "equivariance",
+       "statement": "invariant under isomorphisms"
+      },
+      {
+       "name": "thick_graph",
+       "role": "compatibility",
+       "statement": "for graphs, degrees at least 3; DistanceRegularGraphsCodesAndPolygons' thickness"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cycle",
+       "kind": "computation",
+       "statement": "C_n is thin"
+      },
+      {
+       "name": "tree",
+       "kind": "computation",
+       "statement": "the (q+1)-regular tree has uniform thickness q + 1"
+      },
+      {
+       "name": "heawood",
+       "kind": "compatibility",
+       "statement": "the Heawood graph has uniform thickness 3"
+      },
+      {
+       "name": "tetrahedron",
+       "kind": "computation",
+       "statement": "the boundary of a tetrahedron is thin"
+      },
+      {
+       "name": "mixed_tree",
+       "kind": "non-example",
+       "statement": "a tree of degrees 3 and 4 is thick without uniform thickness"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.IsTypeFunction",
+     "statement": "A type function on a pure d-dimensional complex is a map from vertices to a set of d + 1 types injective on each chamber; type and cotype of simplices; type-preserving automorphisms.",
+     "hypotheses": [
+      "a pure d-dimensional complex"
+     ],
+     "locator": {
+      "source": "EK24",
+      "where": "Definition 5.8, p. 22"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "roadmap:ReductiveGroupsPartII §RG2.2.4"
+     ],
+     "api": [
+      {
+       "name": "typeFunction_unique",
+       "role": "characterisation",
+       "statement": "unique up to a permutation on a chamber complex"
+      },
+      {
+       "name": "typeFunction_aut",
+       "role": "equivariance",
+       "statement": "automorphisms permute types; type-preserving ones form a subgroup"
+      }
+     ],
+     "tests": [
+      {
+       "name": "line",
+       "kind": "computation",
+       "statement": "n mod 2 on the line; translation by 1 is not type-preserving"
+      },
+      {
+       "name": "triangle",
+       "kind": "non-example",
+       "statement": "the boundary of a triangle has no type function"
+      },
+      {
+       "name": "bruhat_tits",
+       "kind": "computation",
+       "statement": "omega(det L) mod 2 on the tree of SL2"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "construction",
+     "name": "TauCeti.NonpositiveCurvature.coxeterComplex",
+     "statement": "For a Coxeter system (W, S) with S finite, the Coxeter complex has vertices the cosets w W_{S - {s}}, faces the sets of vertices of distinct types with a common element; W acts by left multiplication.",
+     "hypotheses": [
+      "(W, S) a Coxeter system with S finite"
+     ],
+     "locator": {
+      "source": "Dav08",
+      "where": "Example 5.2.7, p. 68"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "mathlib:CoxeterSystem",
+      "mathlib:CoxeterSystem.length",
+      "tauceti:CoxeterSystem.parabolic"
+     ],
+     "api": [
+      {
+       "name": "coxeterComplex_thin",
+       "role": "structure",
+       "statement": "a thin chamber complex of dimension |S| - 1 with chambers in bijection with W"
+      },
+      {
+       "name": "coxeterComplex_type",
+       "role": "structure",
+       "statement": "type-preserving simply transitive action of W on chambers"
+      },
+      {
+       "name": "coxeterComplex_dist",
+       "role": "evaluation",
+       "statement": "gallery distance is the length of w^{-1} w'; Weyl distance w^{-1} w'"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rank_one",
+       "kind": "degenerate",
+       "statement": "Z/2 gives two points"
+      },
+      {
+       "name": "dihedral",
+       "kind": "computation",
+       "statement": "the infinite dihedral group gives the line"
+      },
+      {
+       "name": "s3",
+       "kind": "computation",
+       "statement": "S_3 gives a hexagon"
+      },
+      {
+       "name": "thin",
+       "kind": "structure",
+       "statement": "thin with the type function of 5.3"
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.EuclideanCoxeterComplex",
+     "statement": "A Euclidean Coxeter complex is (E, W_aff) with W_aff = T semidirect W, W finite generated by orthogonal reflections and T a W-invariant group of translations; walls, half-apartments and model Weyl chambers; reflection-generated in Kleiner-Leeb's sense when W_aff is generated by affine reflections with finite rotational part.",
+     "hypotheses": [
+      "E a Euclidean space"
+     ],
+     "locator": {
+      "source": "KL97",
+      "where": "§4.1.1, p. 149"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "roadmap:ReflectionInvariantTheory §3.1",
+      "tauceti:RootPairing.affineWeylGroup",
+      "tauceti:RootPairing.Base.affineWeylCoxeterSystem",
+      "tauceti:RootPairing.extendedAffineWeylGroup",
+      "mathlib:AffineIsometryEquiv",
+      "mathlib:EuclideanGeometry.reflection",
+      "roadmap:ReductiveGroupsPartII §RG2.1.4"
+     ],
+     "api": [
+      {
+       "name": "euclideanCoxeter_group",
+       "role": "structure",
+       "statement": "W_aff is a group with rotational part W and translations T"
+      },
+      {
+       "name": "euclideanCoxeter_reflections",
+       "role": "compatibility",
+       "statement": "its reflections generate a reflection-generated complex with the same walls"
+      },
+      {
+       "name": "euclideanCoxeter_rootSystem",
+       "role": "compatibility",
+       "statement": "the coroot lattice gives TauCeti's affine Weyl group, a Coxeter group"
+      },
+      {
+       "name": "weylChamber_simply",
+       "role": "structure",
+       "statement": "W acts simply transitively on model Weyl chambers"
+      }
+     ],
+     "tests": [
+      {
+       "name": "dihedral",
+       "kind": "computation",
+       "statement": "T = Z on R: walls (1/2)Z"
+      },
+      {
+       "name": "nondiscrete",
+       "kind": "computation",
+       "statement": "T = R: every point is a wall"
+      },
+      {
+       "name": "a2",
+       "kind": "computation",
+       "statement": "type A2-tilde: equilateral triangles, six chambers"
+      },
+      {
+       "name": "coweight",
+       "kind": "non-example",
+       "statement": "the coweight lattice gives a complex that is not reflection-generated"
+      },
+      {
+       "name": "bruhat_tits",
+       "kind": "compatibility",
+       "statement": "the Bruhat-Tits apartment is an instance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Buildings",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.IsBuilding",
+     "statement": "A building is a thick chamber complex with a family of apartments, thin chamber complexes of the same dimension, with (B1) any two simplices in a common apartment and (B2) apartments sharing a chamber isomorphic fixing their intersection; a building of type (W, S) has apartments isomorphic to the Coxeter complex; the Weyl distance; spherical, affine and of finite thickness.",
+     "hypotheses": [
+      "a simplicial complex with a family of subcomplexes"
+     ],
+     "locator": {
+      "source": "EK24",
+      "where": "Definition 5.2, p. 21"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:5.3",
+      "target:5.4",
+      "target:5.5",
+      "mathlib:CoxeterSystem",
+      "tauceti:PreAbstractSimplicialComplex.SimplicialMap",
+      "roadmap:ArithmeticKTheory §3.2",
+      "roadmap:DistanceRegularGraphsCodesAndPolygons Layer 8"
+     ],
+     "api": [
+      {
+       "name": "buildingOfType_chamberComplex",
+       "role": "structure",
+       "statement": "a chamber complex of dimension |S| - 1; thick ones are buildings"
+      },
+      {
+       "name": "weylDistance_wellDefined",
+       "role": "structure",
+       "statement": "the Weyl distance does not depend on the apartment"
+      },
+      {
+       "name": "weylDistance_axioms",
+       "role": "characterisation",
+       "statement": "delta(D, C) = delta(C, D)^{-1}, delta = 1 iff equal, delta = s iff s-adjacent"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tree",
+       "kind": "computation",
+       "statement": "the (q+1)-regular tree with its lines is affine of type A1-tilde"
+      },
+      {
+       "name": "heawood",
+       "kind": "computation",
+       "statement": "the Heawood graph with its 6-cycles is spherical of type A2"
+      },
+      {
+       "name": "flags",
+       "kind": "computation",
+       "statement": "the flag complex of F_q^3 has q + 1 chambers per panel"
+      },
+      {
+       "name": "coxeter",
+       "kind": "non-example",
+       "statement": "a single Coxeter complex is a thin building of its type, not a thick one"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.residue",
+     "statement": "For a building of type (W, S) and J in S, the J-residues are the classes of C ~ D iff delta(C, D) in W_J; for J proper they are the chambers containing a simplex of cotype J; spherical if W_J finite; panels for |J| = 1.",
+     "hypotheses": [
+      "a building of type (W, S)"
+     ],
+     "locator": {
+      "source": "Dav08",
+      "where": "§18.1, pp. 329-330"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "tauceti:CoxeterSystem.parabolic"
+     ],
+     "api": [
+      {
+       "name": "residue_equiv",
+       "role": "structure",
+       "statement": "an equivalence relation, J-galleries"
+      },
+      {
+       "name": "residue_inter",
+       "role": "lattice",
+       "statement": "residues of J and J' of a chamber meet in its residue of J and J'"
+      },
+      {
+       "name": "residue_coxeter",
+       "role": "compatibility",
+       "statement": "in the Coxeter complex the residues are cosets w W_J"
+      }
+     ],
+     "tests": [
+      {
+       "name": "extreme",
+       "kind": "degenerate",
+       "statement": "J empty gives chambers, J = S the whole set"
+      },
+      {
+       "name": "tree",
+       "kind": "computation",
+       "statement": "in the tree, stars of vertices of one type, spherical; the S-residue is not"
+      },
+      {
+       "name": "fano",
+       "kind": "computation",
+       "statement": "in the Fano-plane building, 7 points and 7 lines with 3 chambers each"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.IsStronglyTransitive",
+     "statement": "A group acting on a building by type-preserving simplicial automorphisms preserving the apartments is strongly transitive if it is transitive on pairs (apartment, chamber of it).",
+     "hypotheses": [
+      "a building with an action by type-preserving automorphisms preserving the apartments"
+     ],
+     "locator": {
+      "source": "EK24",
+      "where": "Definition 5.13, p. 22"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:6.1"
+     ],
+     "api": [
+      {
+       "name": "stronglyTransitive_iff",
+       "role": "characterisation",
+       "statement": "transitive on apartments with an apartment stabilizer transitive on its chambers"
+      },
+      {
+       "name": "stronglyTransitive_titsSystem",
+       "role": "cited",
+       "statement": "a Tits system (TauCeti.TitsSystem) from the stabilizers"
+      }
+     ],
+     "tests": [
+      {
+       "name": "gl3",
+       "kind": "computation",
+       "statement": "GL3(F_q) on the flag complex of F_q^3"
+      },
+      {
+       "name": "tree",
+       "kind": "computation",
+       "statement": "type-preserving automorphisms of the (q+1)-regular tree"
+      },
+      {
+       "name": "cyclic",
+       "kind": "non-example",
+       "statement": "a cyclic group of hyperbolic translations is not strongly transitive"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "construction",
+     "name": "TauCeti.NonpositiveCurvature.davisRealization",
+     "statement": "For a building of type (W, S) with S finite, the Davis realization is the order complex of its poset of spherical residues with its geometric realization; for the Coxeter complex it is the Davis complex of spherical cosets.",
+     "hypotheses": [
+      "a building of type (W, S) with S finite"
+     ],
+     "locator": {
+      "source": "Dav08",
+      "where": "§18.2, p. 336"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "tauceti:TauCeti.AbstractSimplicialComplex.orderComplex",
+      "tauceti:AbstractSimplicialComplex.Realization",
+      "tauceti:TauCeti.PreAbstractSimplicialComplex.barycentricSubdivision"
+     ],
+     "api": [
+      {
+       "name": "davis_apartment",
+       "role": "compatibility",
+       "statement": "apartments give copies of the Davis complex"
+      },
+      {
+       "name": "davis_action",
+       "role": "equivariance",
+       "statement": "type-preserving automorphisms act"
+      },
+      {
+       "name": "davis_cat0",
+       "role": "cited",
+       "statement": "Davis's CAT(0) metric and Moussong's cells"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tree",
+       "kind": "computation",
+       "statement": "for the infinite dihedral group, the barycentric subdivision of the tree"
+      },
+      {
+       "name": "rank_one",
+       "kind": "degenerate",
+       "statement": "for Z/2, a segment of two edges; spherical buildings give cones"
+      },
+      {
+       "name": "free",
+       "kind": "computation",
+       "statement": "the free Coxeter group on three involutions gives the subdivided 3-regular tree"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Euclidean buildings as metric spaces",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.EuclideanBuilding",
+     "statement": "A Euclidean building modelled on a reflection-generated Euclidean Coxeter complex (E, W_aff) is a complete CAT(0) metric space with Delta_mod-directions of segments and an atlas of direction-preserving isometric embeddings E -> X closed under W_aff, satisfying Kleiner-Leeb's axioms EB1-EB4; apartments, walls, half-apartments, thickness.",
+     "hypotheses": [
+      "(E, W_aff) a reflection-generated Euclidean Coxeter complex"
+     ],
+     "locator": {
+      "source": "KL97",
+      "where": "§4.1.2, pp. 150-151"
+     },
+     "prerequisites": [
+      "target:5.5",
+      "roadmap:CATZeroSpacesPartII §1.1",
+      "roadmap:CATZeroSpacesPartII §2.1",
+      "tauceti:TauCeti.IsCATZeroSpace",
+      "mathlib:AffineIsometryEquiv",
+      "mathlib:Isometry",
+      "mathlib:InnerProductGeometry.angle"
+     ],
+     "api": [
+      {
+       "name": "two_points_apartment",
+       "role": "structure",
+       "statement": "any two points lie in an apartment; coordinate changes are in W_aff"
+      },
+      {
+       "name": "apartment_convex",
+       "role": "structure",
+       "statement": "apartments are closed convex flats"
+      },
+      {
+       "name": "bruhatTits_instance",
+       "role": "cited",
+       "statement": "the Bruhat-Tits building of ReductiveGroupsPartII"
+      }
+     ],
+     "tests": [
+      {
+       "name": "line",
+       "kind": "degenerate",
+       "statement": "R with all translations and reflections, one apartment, not thick"
+      },
+      {
+       "name": "tree",
+       "kind": "computation",
+       "statement": "the tree with charts respecting types; without types EB4 fails"
+      },
+      {
+       "name": "product",
+       "kind": "computation",
+       "statement": "products of buildings have products of apartments"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "TauCeti.NonpositiveCurvature.weylSector",
+     "statement": "In a Euclidean building, a Weyl sector with tip x is f(y + Delta) for a chart f, a closed model Weyl chamber Delta and f(y) = x; a subsector is a sector f(y' + Delta) contained in it, y' in y + Delta.",
+     "hypotheses": [
+      "X a Euclidean building"
+     ],
+     "locator": {
+      "source": "KL97",
+      "where": "§4.1.1, p. 150"
+     },
+     "prerequisites": [
+      "target:5.5",
+      "target:7.1",
+      "roadmap:ReflectionInvariantTheory §3.1"
+     ],
+     "api": [
+      {
+       "name": "subsector_iff",
+       "role": "characterisation",
+       "statement": "y' + Delta inside y + Delta iff y' - y in Delta"
+      },
+      {
+       "name": "subsector_chart",
+       "role": "structure",
+       "statement": "every sector inside a sector is a subsector in the same chart"
+      },
+      {
+       "name": "kl_terms",
+       "role": "compatibility",
+       "statement": "a Weyl cone of chamber type; a KL97 Weyl chamber iff bounded by walls; KL97 sectors at special points"
+      }
+     ],
+     "tests": [
+      {
+       "name": "tree",
+       "kind": "computation",
+       "statement": "in a tree, sectors are rays and subsectors subrays"
+      },
+      {
+       "name": "quadrant",
+       "kind": "computation",
+       "statement": "for reflections in the axes, translated quadrants"
+      },
+      {
+       "name": "a2",
+       "kind": "computation",
+       "statement": "type A2-tilde: cones of angle pi/3"
+      },
+      {
+       "name": "nonspecial",
+       "kind": "non-example",
+       "statement": "at 1/4 in the infinite dihedral complex the sector is no KL97 Weyl chamber"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "CoarseGeometryOfGroupsDictionary",
+   "sections": [
+    "§2.2",
+    "§3.2",
+    "§3.3",
+    "§5.3",
+    "§5.4"
+   ],
+   "what": "metrically proper actions, rays, asymptoty, visual and Gromov boundaries, slim triangles, parabolic points"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.3",
+    "§2.1",
+    "§3.1",
+    "§3.3",
+    "§5.2"
+   ],
+   "what": "quadrilateral inequality, Busemann convexity, convex sets, projections, flat strips"
+  },
+  {
+   "roadmap": "CATZeroSpacesPartII",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§3.1",
+    "§3.3",
+    "§3.4",
+    "§3.5",
+    "§6.5",
+    "§12.1",
+    "§12.2",
+    "§12.3"
+   ],
+   "what": "comparison angles, Alexandrov angles, CAT(kappa), hyperbolicity of CAT(-1), Riemannian curvature bounds, cone topology"
+  },
+  {
+   "roadmap": "GromovHyperbolicGroups",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "geodesic lines between boundary points"
+  },
+  {
+   "roadmap": "HigherTeichmullerTheoryDictionary",
+   "sections": [
+    "§3.1",
+    "§3.2",
+    "§5.1",
+    "§5.2"
+   ],
+   "what": "flag manifolds, Cartan projection, limit sets, Hull(A)"
+  },
+  {
+   "roadmap": "RealSemisimpleLieGroups",
+   "sections": [
+    "§4.4",
+    "§5.3",
+    "§5.5",
+    "§5.6",
+    "§5.7"
+   ],
+   "what": "parabolic subgroups, symmetric spaces, vector-valued distance, discrete subgroups, complex hyperbolic space; plus the Jordan projection added at the end of Layer 2"
+  },
+  {
+   "roadmap": "LatticesInLieGroups",
+   "sections": [
+    "§1.1",
+    "§2.1",
+    "§2.2"
+   ],
+   "what": "finite covolume, Fell and Chabauty topologies"
+  },
+  {
+   "roadmap": "GeometricTopology",
+   "sections": [
+    "§7.1"
+   ],
+   "what": "hyperbolic space and its models"
+  },
+  {
+   "roadmap": "FuchsianOrbifoldsPartII",
+   "sections": [
+    "§0.1",
+    "§0.2"
+   ],
+   "what": "Fuchsian limit sets and Nielsen cores"
+  },
+  {
+   "roadmap": "BallQuotientsAndComplexHyperbolicLattices",
+   "sections": [
+    "§1.5"
+   ],
+   "what": "the Heisenberg group (a Check)"
+  },
+  {
+   "roadmap": "HyperbolicDynamicsAndThermodynamicFormalism",
+   "sections": [
+    "§9.3",
+    "§10.4"
+   ],
+   "what": "geodesic flows; Bowen-Margulis measures (remark)"
+  },
+  {
+   "roadmap": "ProbabilisticAndMetricNumberTheory",
+   "sections": [
+    "§4.9a"
+   ],
+   "what": "the invariant probability of a lattice quotient"
+  },
+  {
+   "roadmap": "ReflectionInvariantTheory",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "chambers of finite reflection groups"
+  },
+  {
+   "roadmap": "ReductiveGroupsPartII",
+   "sections": [
+    "§RG2.1.4",
+    "§RG2.2.1",
+    "§RG2.2.4"
+   ],
+   "what": "Bruhat-Tits buildings (instances in Checks)"
+  },
+  {
+   "roadmap": "ArithmeticKTheory",
+   "sections": [
+    "§3.2"
+   ],
+   "what": "the Tits building of a vector space (a Check)"
+  },
+  {
+   "roadmap": "DistanceRegularGraphsCodesAndPolygons",
+   "sections": [
+    "Layer 8"
+   ],
+   "what": "generalized polygons and thickness (Checks)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "GeometricallyFiniteKleinianGroups",
+   "what": "its critical exponent, conformal densities and convex core in H^3 are cases of 2.1, 2.4 and 2.2"
+  },
+  {
+   "roadmap": "HomogeneousDynamicsOnHyperbolicManifolds",
+   "what": "Bowen-Margulis-Sullivan measures in infinite volume (2.6)"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "jordan-projection",
+   "title": "The Jordan decomposition and the Jordan projection",
+   "neededBy": [
+    "3.1",
+    "3.2"
+   ],
+   "detail": "For a connected Lie group G with semisimple Lie algebra and an Iwasawa datum: the decomposition g = g_e g_h g_u into commuting elliptic, hyperbolic and unipotent parts, from the real Jordan decomposition of Ad(g); the Jordan projection lambda(g), the element of the closed chamber conjugate to log g_h (existsUnique_ad_mem_closedChamber, §2.4); conjugation invariance, lambda(g^n) = n lambda(g), lambda(g^{-1}) = iota(lambda(g)), eigenvalue moduli of Ad(g), lambda(g) = lim mu(g^n)/n, the SL_d(R) formula; Qui02 §§II.2.4-II.2.5. Filed text: planned after §2.4.",
+   "needs": "RealSemisimpleLieGroups does not state the Jordan decomposition of an element of G or the Jordan projection to the closed chamber.",
+   "supplier": "RealSemisimpleLieGroups",
+   "section": "Layer 2: real rank, restricted Weyl group, hyperbolic elements and real forms"
+  }
+ ]
+}
