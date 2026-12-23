@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartIX~4",
+  "head": "43f7e750bf1c773148a7a9b1055adfa332e4f4bd",
+  "pr": 8339,
+  "folder": "PressureLawsAndTaggedPacketsPartIX",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 4 changed lines since a520178: the page locator of the manuscript's proof of the token lemma (now pp. 254-255) checked against OAI26RHE at its page breaks; previous C01 and C02 repaired, R01 and R02 deferred (D01, D02 stand); title and description read against the head, nothing contradicted; the 8 supplier citations of 3.8 resolved (7 found, 1 deferred); automatic checks all passed, depcheck 0 problems, sections 0 findings, Suggested.lean elaborates with sorry as the only warning.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Layers 1, 3 and 4 cite sections of Parts VII and VIII, which no reader of the repository can open",
+    "where": "PressureLawsAndTaggedPacketsPartVII and PartVIII opened as roadmap pull requests before this one",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartIX~2"
+   },
+   {
+    "id": "D02",
+    "severity": "P2",
+    "title": "The citations of Parts V–VIII carry no section sign, so the repository's tools read none of them and the supplier edges are lost",
+    "where": "Parts V–VIII opened as roadmap pull requests; the § signs go in then",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartIX~2"
+   }
+  ],
+  "text": "9bfddf3db5b3a862",
+  "supplier_gaps": "add"
+ }
+}
