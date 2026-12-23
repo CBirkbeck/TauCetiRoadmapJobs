@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~27",
+  "head": "8c735ef1e1c73d811747c14b30c4ac1d85c40927",
+  "pr": 8262,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since cf28db7. The one added section, 8.6 (Hölder's inequality for soft maxima): inequality, equality case, normalised family, route and five Checks recomputed; Mathlib lemmas opened at the pin; duplication searched in Mathlib, Tau Ceti and the roadmaps. Previous findings: R01 not repaired and raised again (inherited upward citation of SpectralPointsOfPlacedTensors, which is not on main; repaired by the merge order); the earlier C01/N01/N02 concern §3.6, which is not in this head. Checks run: gate (only the inherited upward edge, plus the three PartIX files, which are the PR's own folder), dependency check (1 UPWARD), section check (0), elaboration of Suggested.lean (10 sorry warnings only). Seeded sample not re-checked: it lies in untouched text the change does not affect. Corrections: the line-28 list of sources omits 8.6; #7719 adds a different §8.6, so the second to merge renumbers. Format note: the lists do not record 8.6.",
+  "text": "9e2c6058970b98d7",
+  "supplier_gaps": "add"
+ }
+}
