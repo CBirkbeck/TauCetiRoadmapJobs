@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DeformationAndDerivedPatchingAlgebra~42",
+  "head": "7d47d0bff113e7633b9da082cb50215f3ef297a3",
+  "pr": 8265,
+  "folder": "DeformationAndDerivedPatchingAlgebra",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 21 changed lines since cf28db7; the one added section, 7.11 (length test for freeness, local and algebra forms), recomputed on 18 instances including the consumer's uses in RankTestsAndBlockApproximationPartII 2.3 and 2.5; the eight Mathlib declarations of its needs line opened at the pin; duplication searched in Mathlib, Tau Ceti and the roadmaps (Tau Ceti has only the finrank form of the finite case, C01); of the seeded sample only 7.11 lies in changed text and carries no locator; dependency check 0 problems, section check 0 findings, worker's automatic checks all passed, unchanged Suggested.lean elaborates with 18 sorry warnings only; previous review's remarks: C01 repaired on main, N02 carried as an untouched-text note",
+  "text": "2d3eb41ae27963dc",
+  "supplier_gaps": "add"
+ }
+}
