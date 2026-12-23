@@ -1,0 +1,665 @@
+{
+ "roadmap": "PressureLawsAndTaggedPacketsPartX",
+ "title": "Pressure laws and tagged packets, part X: tests at the stations of a desk, the digit and layout supplies, and the gate step",
+ "parent": "PressureLawsAndTaggedPackets",
+ "summary": "Proves the gate step of the pressure-law programme (Engines(P, C) for every setup with the pressure laws over every number field, with C = 10⁶·e^(2·10⁶)), serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through PressureLawsAndTaggedPackets and PressureLawsAndTaggedPacketsPartXII: tests at one radio (channels, slots, frozen maps, tags, read depths, decoders, routing, seeds, chords, purchases), reports, steps, barriers and consoles on desks, the seed and perturbation gates, the digit supply (chip systems, peeling) and the layout supply (units, mixing, signed binary cells, parcels, Hartley approximation), and the composition of the four premises.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Tests at one radio",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Radio.channel_port_laws",
+     "statement": "(a) rational(I) = {x ∈ 𝒬 : n·x = ι(y), n ≥ 1, y ∈ I}; rational(𝔹) = 𝒬; I·J ⊆ H gives rational(I)·rational(J) ⊆ rational(H); for saturated I, ι(x) ∈ rational(I) iff x ∈ I. (a′) the same for every commutative ring M in place of 𝕎, ι_M injective or not. (b) a channel (saturated ideal stable under e^W ⊗ id) gives a port port(I) of the germ stage that is All, an ideal and stable, monotone and multiplicative, with emb(x) ∈ port(I) iff x ∈ I, e_(F,U)(hear x) ∈ port(I) iff rec_(F,U)(x) ∈ I, and hear x on port(I) iff rec_(F,U)(x) ∈ I for all frames and positive cells. (c) slots: cell criterion for stable ports with a closed set E of rates, on-iff-cells, slab law. (d) frozen maps of a hue η: (i) still functions a K-subalgebra; (ii) frozen iff still, for O_K-valued maps frozen iff hear x on η, alike iff difference frozen; (iii) coding into O_K; (iv) splitting along opposite slopes (−b < a); (v) for the trivial hue, frozen iff the world vanishes on f.",
+     "hypotheses": [
+      "K number field Galois over ℚ",
+      "u = (T, w) a radio at p on a finite α (w forward)",
+      "for (d)(iv): Slope(l, a, tune x), Slope(−l, b, tune y), −b < a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Test/Radio.lean (rational, rational_inc), Channel.lean (Channel, on_iff), Slots.lean (Port.Stable.cell, on_iff), Frozen.lean (still, frozen_tune, codec, frozen_split, frozen_vanish); DeskTheory/Vanish.lean (Proof.mem_of_sep)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartXI §1.2",
+      "mathlib:TensorProduct",
+      "mathlib:Subalgebra",
+      "mathlib:Filter.Germ",
+      "mathlib:NumberField.RingOfIntegers.basis"
+     ],
+     "api": [
+      {
+       "name": "rational",
+       "role": "definition",
+       "statement": "the additive subgroup of 𝒬 of elements with an integer multiple in ι(I)"
+      },
+      {
+       "name": "Channel.port",
+       "role": "construction",
+       "statement": "the port of germs lying U-most in rational(I)"
+      },
+      {
+       "name": "finite interpolation (route)",
+       "role": "lemma in route",
+       "statement": "a K-subalgebra of α → K, α finite, contains every f whose distinct values it separates"
+      }
+     ],
+     "tests": [
+      {
+       "name": "saturation needed",
+       "kind": "non-example",
+       "statement": "M = ℤ, K = ℚ: ι(1) ∈ rational(2ℤ) = ℚ while 1 ∉ 2ℤ"
+      },
+      {
+       "name": "no injectivity needed",
+       "kind": "degenerate",
+       "statement": "M = ℤ/2: 𝒬_M = 0, only saturated ideal is 𝔹_M, last claim holds"
+      },
+      {
+       "name": "subalgebra needed",
+       "kind": "non-example",
+       "statement": "the line spanned by the indicator of {a} on {a, b} separates a, b but misses the constant 1"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Radio.tagged_iff",
+     "statement": "Under PrismAPI: (a) tags(v, n) = branch(v, 0)^n is a channel (𝔹 for n = 0), the tag track and Tagged(v, b, n, x); (b) Tagged(v, b, n, x) iff Tag_w(F, slab_F(j), v, n, x) for every frame F and band j inside b; (c) PowerTag(κ, b, n, x, f) gives Tagged(ι_v ∘ κ, b, n, f ∘ sym) at every station of x at v, and under Probing Tagged at home stations at every v gives PowerTag.",
+     "hypotheses": [
+      "PrismAPI",
+      "v : K → ℂ_p a ring map",
+      "for (c): P a setup over (F, S), κ : K → F, Probing for the converse"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Test/Tags.lean (tags, tagTrack, Tagged, tagged_iff), Station.lean (Station.tagged, tag_home)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6"
+     ],
+     "api": [
+      {
+       "name": "tagTrack",
+       "role": "construction",
+       "statement": "the track with T(n, r) = port(tags(v, n))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "order 0",
+       "kind": "degenerate",
+       "statement": "tags(v, 0) = 𝔹, so Tagged of order 0 always holds, as Tag of order 0 does"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Radio.paid_iff_hit",
+     "statement": "(a) gauge(d) = {x ∈ 𝕎 : Deep_k(d, x) ∀k} is an ideal, multiplicative in d, saturated for the integers, preserved by A_inf-linear additive maps, all of 𝕎 for d ≤ 0. (b) digit(d) = gauge(d)·𝔹 is a channel, characterised by coordinates in gauge(d); (b′) in any ℤ-basis. (c) depth(a) = ⋂_(b<a) port(digit(b)): All, ideal, stable, antitone, multiplicative; the depth track; Paid(d, x). (d) Theorem: Paid(d, x) iff Hit_w(l, 0, d, coord_i ∘ x) for every coordinate and label.",
+     "hypotheses": [
+      "standing radio u"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Test/DepthGauge.lean (gauge, gauge_sat, digit, digit_mem, depth, depthTrack, Paid, paid_hit); RankCircuits/W/Depth.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6",
+      "mathlib:NumberField.RingOfIntegers.basis"
+     ],
+     "api": [
+      {
+       "name": "depthTrack",
+       "role": "construction",
+       "statement": "the track T(k, r) = depth(r·d − k·fee)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depths at most 0",
+       "kind": "degenerate",
+       "statement": "gauge(d) = 𝕎 for d ≤ 0, so Paid(0, x) always, as Hit(l, 0, 0, ·) does"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Radio.Decoder.frozen_iff_quiet",
+     "statement": "For a decoder 𝔇 = (π, r) at 2 (a layer structure with r ≥ 1): (a) noise is a channel, hue(𝔇) a hue, hear x on it iff Quiet(x); (b) the laws of port_n (products, doubling 2y ∈ port_(n+r), strictness at squares, the step for π, quiet elements in every layer), so (port_n) are layers on R decoding (hue, π) in the sense of PressureLawsAndTaggedPacketsPartVII 2.5(a), 3.9(a); (c) levels of hear x, quietness from all levels or from level k·r with 2^k-separation, 2^k·hear x at level k·r; (d) f frozen for hue(𝔇) iff Quiet(f). At every prime p for decoders at p: the same with p in place of 2 and strictness for every m ≥ 2, except the layers clause.",
+     "hypotheses": [
+      "p = 2 (or every prime p for the general clauses)",
+      "a layer structure (π, r, w) with r ≥ 1 on the radio's world"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Test/Decoder.lean (Decoder, noise, hue, ink_iff, port, double, strict_port, step_port, layers, decoding, level_iff, quiet_of_digit), Frozen.lean (Decoder.frozen_quiet)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §3.9"
+     ],
+     "api": [
+      {
+       "name": "Localized",
+       "role": "definition",
+       "statement": "every radio at 2 over S has a decoder (π, r) for some r"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rationals at 2",
+       "kind": "computation",
+       "statement": "K = ℚ: π = 2, r = 1, doubling and step agree"
+      },
+      {
+       "name": "ℚ(i) at 2",
+       "kind": "computation",
+       "statement": "π = 1 + i, r = 2, 2 = −i(1 + i)², 4·hear x at level 4"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "Radio.Seeded.routed",
+     "statement": "Routed, the tag and depth transfers, the window lemma; Seeded (the prefix relation of PressureLawsAndTaggedPacketsPartVII 3.8(a) with seed precision 32 − log ε) gives Routed(true, m, L, a, b, c, ε; p, (c)_i, x; y) under Scale, Fit(a, b), Fit(a, c), 0 < ε ≤ 1, a_c + εa ≤ a_b, b_b + εa ≤ b_c, with its collapse at a decoder at 2; Chord (the lane upshot of PressureLawsAndTaggedPacketsPartIX 4.10(b)) gives Routed(soft, m, L, a, b, b, e^(−g); …) and ties y − z; resolution; collapse of a chord under PrismAPI with a valid layout.",
+     "hypotheses": [
+      "Scale(m, L, a)",
+      "for (e): Fit(a, b), Fit(a, c), 0 < ε ≤ 1, a_c + εa ≤ a_b, b_b + εa ≤ b_c",
+      "for (g), (h): a decoder at 2; for (h) PrismAPI, a valid layout and pad tags"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Test/Routing.lean (Routed, tag, paid, routing), Seeding.lean (Seeded, Seeded.routed, Seeded.collapse), Homing.lean (Chord, Chord.routed, Chord.tie, Decoder.resolve, Chord.collapse)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §3.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §4.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIX §4.10"
+     ],
+     "api": [
+      {
+       "name": "Routed",
+       "role": "definition",
+       "statement": "transfer of track membership from messages and inputs to the output"
+      }
+     ],
+     "tests": [
+      {
+       "name": "seed window",
+       "kind": "computation",
+       "statement": "ε = 1/10, a = 1, b = (0.9, 1.1), c = (0.8, 1.3): hypotheses hold and w·b ⊆ (0.8775, 1.1275) inside c; at ε = 1 no c fits"
+      },
+      {
+       "name": "window lemma at its centre",
+       "kind": "degenerate",
+       "statement": "L = 1, t = 1, δ = 0 gives r_s = r_o and r_o ∈ b implies r_o ∈ k"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "theorem",
+     "name": "Station.free_of_funded",
+     "statement": "Gifts (Q_z(v, 0, t + t′ + q) ≤ Q_z(v, 0, t + t′) for all t′) add, sum, pass to smaller tests and separate; paid reads are gifts under Sound; Funded(s, t, λ, h) of a station; Theorem: under Probing, if Funded at every station gives Paid(λd − h, Y ∘ sym) for all λ > 0 and h, then Free(y, t, Y, d).",
+     "hypotheses": [
+      "P a setup whose flow satisfies the flow laws",
+      "Probing for (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Test/Purchase.lean (Gift, Gift.separate, paid_gift, Funded, free)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §3.6"
+     ],
+     "api": [
+      {
+       "name": "Gift",
+       "role": "definition",
+       "statement": "a test that costs nothing after t"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty gift",
+       "kind": "degenerate",
+       "statement": "q = 0 is a gift for every t"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Reports at stations, steps and consoles, and the two gates on desks",
+   "targets": [
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Console.supply",
+     "statement": "(a) Vanish_x(f) gives f ∘ sym frozen for every hue at every station; (b) under Probing, frozen for the trivial hue at all stations gives Vanish_x(f); (c) under Probing, a step whose prev is frozen for every decoder at 2 at every station of a carried desk z gives e_z = 0; (d) under Probing a step is an upgrade; (e) a barrier gives Mark(l, t·r) at every slice at rate r and Slope(l, t, tune(g ∘ f ∘ sym)) at every station; (f) the split move (Angular, Grading) and the ground move (Angular); (g) under Angular and Grading the machine game is live and Games(K, T, P): ConsoleSupply holds.",
+     "hypotheses": [
+      "P a setup over (F, S), T tripods, K Galois, κ : K → F",
+      "Probing, Angular, Grading as stated per clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Test/Reports.lean (Station.vanish, vanish_of, Step.e_zero), Station.lean (Step.upgrade), Realize/Barrier.lean (Barrier.mark, Barrier.slope), Realize/Moves.lean (Step.split, Step.ground), Realize/Console.lean (runs, supply)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.4",
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial hue strictest",
+       "kind": "characterisation",
+       "statement": "still functions of the trivial hue are still for every hue, so blind pairs of every hue are blind for it"
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "Games.seed_and_works",
+     "statement": "Under PrismAPI, Laws(P), Games(K, T, P), Localized(S, π) and a prefix fuel f at π with B_f = 1000(16C_f + W + 1): (a) SeedGate(P, κ, D) for every D ≥ B_f; (b) with Scale(m, L, a), 32 ≤ A ≤ g, a response table with vocabularies at every address of precision ≥ A, and a layout valid for (π, soft, m, a, b, g, A, B_f, C, R), the design works.",
+     "hypotheses": [
+      "PrismAPI",
+      "Laws(P)",
+      "Games(K, T, P)",
+      "Localized(S, π)",
+      "prefix fuel f at π"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Test/SeedGate.lean (Games.seed), Perturbation.lean (Games.works)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.4",
+      "target:1.5",
+      "target:1.6",
+      "target:2.7",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §2.4",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §3.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §4.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §4.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIX §3.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartIX §4.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartIX §4.11"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The digit supply and the layout supply",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "digitSupply_of_chips",
+     "statement": "(a) chip systems exist; (a′) the grid {−4, …, 4}² with nearest integers to 4·Re, 4·Im of e^(−w)x is a chip system with 81 buckets; (a″) every chip system has at least 30 buckets; (b) Chip(z) has 4#𝒞 (focus) or 4(#𝒞)^(n_K) (wide) elements and one peel layer with zero and q flags; (c) n layers exact on q_1, …, q_n; (d) Σ_(i<n) e^(b − i/h) ≤ (1 + h)e^b for h > 0; (e) every mode digitizes at (H, charge(H, #Chip(z))) for H > 0, charge(H, N) = 1 + (H + 1)N(H + 2); (f) DigitSupply holds with D = charge(H, 4#𝒞) for every number field; (f′) every chip system, every number field, every H > 0, grid constants 1 + 324(H + 1)(H + 2).",
+     "hypotheses": [
+      "K a number field",
+      "H > 0 (H ≥ 1 in (f))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Payload/Peel.lean (Chips, has_chips, Chip, focus_count, peel_one, Strip.peel, Strip.repr), Supply.lean (geometric, charge, supply, digitSupply)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:Isoperimetry Layer 2",
+      "mathlib:IsCompact.finite_cover_balls",
+      "mathlib:NumberField.Embeddings.card",
+      "mathlib:Real.add_one_le_exp",
+      "tauceti:MeasureTheory.Measure.addHaar_le_addHaar_closedBall_diam_div_two"
+     ],
+     "api": [
+      {
+       "name": "Chips",
+       "role": "structure",
+       "statement": "a finite set with a bucket map sorting |x| ≤ e^w into pieces of diameter ≤ e^(w−1)"
+      },
+      {
+       "name": "gridChips",
+       "role": "construction",
+       "statement": "the grid chip system with 81 buckets"
+      },
+      {
+       "name": "charge",
+       "role": "definition",
+       "statement": "charge(H, N) = 1 + (H + 1)N(H + 2)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "grid",
+       "kind": "computation",
+       "statement": "81 buckets, diameter √2/4 ≈ 0.353553 < e^(−1)"
+      },
+      {
+       "name": "coarse grid",
+       "kind": "non-example",
+       "statement": "{−2, …, 2}² with 2·Re, 2·Im fails: 0.24 + 0.24i and −0.24 − 0.24i are ≈ 0.678823 apart"
+      },
+      {
+       "name": "geometric bound",
+       "kind": "non-example",
+       "statement": "h·e^b on the right fails at n = 1, h = 1/2"
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "charge(1, 324) = 1945; for ℚ(i) #Chip(wide) = 26244 and charge(1, 26244) = 157465"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "layouts",
+     "statement": "(a) units u ∈ O_K, c ∈ O_K[1/2] with |u|_v = e^(w+h), cu = 1, 2 | u, |σu| ≤ e^(w−q) off v, w ≥ W; (a′) any N ≥ 2; (b) mixing weights h_v ∈ K summing to 1 with |σ(Σ h_v x(i, v))| ≤ |σ(x(i, v_σ))| + ε and 2^k·Σ h_v x(i, v) ∈ O_K for large k; (b′) any N ≥ 2; (c) signed binary cells: |x| < e^W/2, the first sign is that of x, uniqueness; (d) O_K/2^k has 2^(k n_K) classes with representatives bounded by 2^k r_K, chosen representatives congruent mod 2^k equal; (d′) any N and radius r; (e) Hartley approximation within r_K; (e′) within the radius of any tiling; (f) Layouts holds with C = 10⁶A² and D = 1 + 3·10⁶A²H³ + H for every admissible H.",
+     "hypotheses": [
+      "K a number field (Galois and totally complex in Layouts)",
+      "for (f): A ≥ 1, π ∈ O_K, B ≥ 1, H ≥ max(1000, A, B, n_K, r_K, #Chip(wide)), H ≥ |σπ|"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Payload/Beacon.lean (beacon), Mix.lean (mix), Intervals.lean (Inside.small, Inside.sign, Inside.unique), Residue.lean (count, small, recover), Widths.lean (overhead), Complete.lean (cofinal, high_exists, layouts); RankCircuits/Analytic/Box.lean (exists_har_close)"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "mathlib:NumberField.Units.dirichletUnitTheorem.exists_unit",
+      "mathlib:NumberField.Embeddings.pow_eq_one_of_norm_le_one",
+      "mathlib:Ideal.absNorm_span_natCast",
+      "mathlib:NumberField.InfinitePlace",
+      "mathlib:NumberField.IsTotallyComplex"
+     ],
+     "api": [
+      {
+       "name": "step/axis/Inside",
+       "role": "definition",
+       "statement": "signed binary steps ±e^(W − j log 2)/4, their sums and cells"
+      }
+     ],
+     "tests": [
+      {
+       "name": "units of ℚ",
+       "kind": "degenerate",
+       "statement": "u = 2^(j+1), c = 2^(−j−1), one infinite place"
+      },
+      {
+       "name": "one signed step",
+       "kind": "computation",
+       "statement": "inside (0, (+)) iff 0 < x < 1/2"
+      },
+      {
+       "name": "parcels of ℚ",
+       "kind": "computation",
+       "statement": "k = 1: two classes; k = 0: one class"
+      },
+      {
+       "name": "thin call",
+       "kind": "computation",
+       "statement": "A = 1, g = 1: 15360 ≤ 250000 = (C g²/a)·a/(4A) at C = 10⁶"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The gate step",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "gateStepAll",
+     "statement": "(a) Transmission: PrismAPI, Local, DigitSupply, Layouts and Games for all (F, S, T, P, K) with Laws and K Galois give C ≥ 1 with Engines(P, C) for every number field F, scene with tripods and setup with Laws. (b) PrismAPI, Local, DigitSupply and Layouts give GateStepAll, hence GateStep. (c) GateStep holds with C = 10⁶A², A = max(e^(10⁶), 10⁴⁰C₀), C₀ = 10⁶ + charge(10⁶, 4#𝒞). (c′) GateStepAll holds with the same constant for every chip system; with the grid, C₀ = 324000973000649 and C = 10⁶·e^(2·10⁶).",
+     "hypotheses": [
+      "as stated per clause; (c), (c′) unconditional"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/Sharp/Test/Transmission.lean (ConsoleSupply, transmission), Sharp/Gates.lean (gates), Sharp/Flowering.lean (GateStep)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:2.8",
+      "target:3.9",
+      "target:3.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartVII §4.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartIX §2.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIX §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "grid constant",
+       "kind": "computation",
+       "statement": "charge(10⁶, 324) = 324000972000649, C₀ ≈ 3.24·10^14, 10⁴⁰C₀ < e^(10⁶)"
+      },
+      {
+       "name": "GateStep vs GateStepAll",
+       "kind": "characterisation",
+       "statement": "ℚ(2^(1/3)) is covered only by GateStepAll"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§1.8",
+    "§1.9",
+    "§1.10",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§2.12"
+   ],
+   "what": "scenes, signal models, W(A), worlds, desks, setups, PowerTag, Vanish, Cube; the tag rule, Sound, Probing, Grading, Angular, Laws, Forecast, Upgrade, Free, SeedGate, designs, Works, Gates, Engines, r_K"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§2.4",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10"
+   ],
+   "what": "the ghost ring, Witt prisms and PrismAPI with its proof, branch kernels and the tag rule, layer structures and Local with its proof"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§4.8"
+   ],
+   "what": "tilings of O_K in Hartley coordinates"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§4.8",
+    "§4.9"
+   ],
+   "what": "stages, games, the germ stage, radios, stations, steps, barriers, consoles, Games, ConsoleSupply, Digits, DigitSupply, layouts, Valid, Layouts, GateStep, GateStepAll, Transmission"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartVI",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§3.12"
+   ],
+   "what": "slab and marker laws, separation of slopes, the product law on a hue, tracks and likeness, fuel and the fuel supply"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartVII",
+   "sections": [
+    "§2.5",
+    "§3.8",
+    "§3.9",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "layers and Pure, the prefix relation, decoding and recovery, prefix fuel, the seed transaction"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIX",
+   "sections": [
+    "§2.6",
+    "§3.9",
+    "§4.10",
+    "§4.11"
+   ],
+   "what": "the reserve, vocabularies and the response table, supplies, upshots and target widths, the lane transaction"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartXI",
+   "sections": [
+    "§1.2"
+   ],
+   "what": "the separation of values on a forward world"
+  },
+  {
+   "roadmap": "Isoperimetry",
+   "sections": [
+    "Layer 2"
+   ],
+   "what": "the isodiametric inequality (Tau Ceti MeasureTheory.Measure.addHaar_le_addHaar_closedBall_diam_div_two)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartXII",
+   "what": "the gate step with its constant (4.11) and the layouts of 3.10(f)"
+  }
+ ],
+ "gaps": []
+}
