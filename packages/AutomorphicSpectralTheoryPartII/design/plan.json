@@ -4175,12 +4175,6 @@
       "supplier": "PDE",
       "section": "Lane A, Sobolev embedding and local regularity",
       "needs": "Supply the compact-chart derivative-to-point-evaluation estimate and distributional smoothness from all local Sobolev derivatives used for weighted quotient evaluation in §2.7."
-    },
-    {
-      "slug": "hilbert-schmidt-nuclear-composition",
-      "supplier": "VonNeumannAlgebras",
-      "section": "V4.Core, Hilbert–Schmidt pairings and trace-class comparison",
-      "needs": "Supply the trace-class and Banach-nuclear factorization of a composite of two Hilbert–Schmidt maps between complete complex Hilbert spaces, with nuclear norm bounded by the product of the two Hilbert–Schmidt norms and compatibility with the locally convex nuclear-map convention."
     }
   ],
   "restructure": [
