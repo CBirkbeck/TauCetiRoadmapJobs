@@ -256133,10 +256133,26 @@
    "reported": "2026-12-23",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43597#issuecomment-8000451286"
+  },
+  {
+   "kind": "misprint",
+   "source": "Feuilloley2021",
+   "locator": "Sect. 4.2, p. 9",
+   "says": "the distances in the spanning-tree certificates lie between 1 and n",
+   "should": "between 0 and n − 1, the root having distance 0",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "LocalCertificationOfGraphProperties",
+   "job": "RT-LocalCertificationOfGraphProperties~1a",
+   "board_pr": 44001,
+   "head": "8e29085",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44001#issuecomment-8001472132"
   }
  ],
- "scanned_to": "2026-12-23T16:50:39Z",
- "updated": "2026-12-23T16:53:09Z",
+ "scanned_to": "2026-12-23T17:06:40Z",
+ "updated": "2026-12-23T17:21:11Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
