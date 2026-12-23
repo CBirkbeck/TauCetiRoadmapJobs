@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartV~1",
+  "head": "4cd753fa20d9703e7519bb6ad1fb9cbcbb7c1d46",
+  "pr": 8409,
+  "folder": "ArithmeticTensorProductFormulaPartV",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 targets checked against the text: about 120 declaration names in 22 OAI26lib files at commit 25d68c0 (statements compared for the Gain, Parallel, Word, Scatter, Polish, Mesh, Beacon, Frame, Cycle, TripSpec, Near, Rail, Goal and Barrier files), plus the OAI26 and ATG locators by printed number and page. All automatic checks passed at this head: dependency check 0 problems, section check 0 findings, targeted build with sorry warnings only. Suggested.lean and CATZeroSpaces/Suggested.lean were elaborated. A one-tactic probe closes none of the five theorems. A downstream probe derives PartVI's mesh hypothesis from exists_isMesh. 30 supplier citation clauses resolved at their open heads or on main. Filed text: 10 sections compared, no departures. Corrections: CATZeroSpaces §5.3 is also added by the pull request for PartX (#8408), and the return-rail worked example omits the hypotheses of 9.3.",
+  "text": "7edc113febe9967c",
+  "supplier_gaps": "add"
+ }
+}
