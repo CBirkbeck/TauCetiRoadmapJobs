@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "openai/math at commit 25d68c0, folder preprints/...-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions. Cited by printed numbers only."
-cited_for = ["12"]
+cited_for = ["3.12"]
 
 [[source]]
 id = "OAI26lib"
@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/RankCircuits: Scene.lean, Scene/Prices.lean, Config/, Mean.lean, Chip/, PF.lean, PF/, Place/Product.lean, Aero/; EllipticRank/Apex/Bank/FromScene.lean (a consumer); each section names its files and declarations"
+locator = "lean/OAI/NumberTheory/RankCircuits: Scene.lean, Scene/Prices.lean, Modular/Comparison.lean, MNP.lean, Config/, Mean.lean, Chip/, PF.lean, PF/, Place/Product.lean, Aero/; EllipticRank/Apex/Bank/FromScene.lean (a consumer); each section names its files and declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Config/Cost.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Config/Cost.lean"
 fetched_at = "2026-12-21T23:46:12Z"
@@ -35,4 +35,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-21"
 version_note = "Commit 25d68c0 (repository head on 2026-12-21), Apache-2.0. Keyed by RankCircuits/Config/Cost.lean; the other modules named in the target were read at the same commit. Consulted as text, not built."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.13", "2.6", "2.7", "2.8", "2.9", "3.10", "3.11"]
