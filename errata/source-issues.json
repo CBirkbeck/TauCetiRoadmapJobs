@@ -256149,10 +256149,42 @@
    "reported": "2026-12-23",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44001#issuecomment-8001472132"
+  },
+  {
+   "kind": "gap",
+   "source": "GoosSuomela2016",
+   "locator": "Theorem 6.1, proof, p. 17",
+   "says": "a nontrivial automorphism of the glued graph must swap the two copies, by construction",
+   "should": "argued, for instance from the bridges of the joining path having at least k vertices on each side",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "LocalCertificationOfGraphProperties",
+   "job": "RT-LocalCertificationOfGraphProperties~1b",
+   "board_pr": 44001,
+   "head": "8e29085",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44001#issuecomment-8002347750"
+  },
+  {
+   "kind": "misprint",
+   "source": "Feuilloley2021",
+   "locator": "Section 4.2, p. 9",
+   "says": "the distances in the spanning-tree certificates lie between 1 and n",
+   "should": "between 0 and n − 1, the root having distance 0",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "LocalCertificationOfGraphProperties",
+   "job": "RT-LocalCertificationOfGraphProperties~1b",
+   "board_pr": 44001,
+   "head": "8e29085",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44001#issuecomment-8002347750"
   }
  ],
- "scanned_to": "2026-12-23T17:06:40Z",
- "updated": "2026-12-23T17:21:11Z",
+ "scanned_to": "2026-12-23T17:34:07Z",
+ "updated": "2026-12-23T17:34:57Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
