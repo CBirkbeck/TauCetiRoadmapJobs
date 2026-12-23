@@ -433,7 +433,7 @@
      "id": "4.1",
      "kind": "theorem",
      "name": "socketCharge_le_iff",
-     "statement": "For records with sockets over any set Y of keys and a finite multiset m: Σ_(r∈m) χ_s(r) ≤ 0 at every socket iff m is balanced.",
+     "statement": "Define pulse(κ) = e_κ − e_κ̄ and the socket charge χ_s(r) = Σ_j pulse(s(r, j)). For records with sockets over any set Y of keys and a finite multiset m: Σ_(r∈m) χ_s(r) ≤ 0 at every socket iff m is balanced.",
      "hypotheses": [
       "records with sockets over a set Y"
      ],
@@ -884,7 +884,7 @@
       {
        "name": "reversal",
        "kind": "non-example",
-       "statement": "a bridge k ↦ k would extract non-wirings for n ≥ 2"
+       "statement": "a bridge k ↦ k would extract contents with c_p(j, k) = c_(ν(p,j))(j, k), which for n ≥ 2 need not be wirings: c_p(j, k) = [k = 0] satisfies it and fails c_p(j, 0) = c_(ν(p,j))(j, n − 1); contents constant in k satisfy both"
       }
      ]
     },
@@ -1219,7 +1219,7 @@
     "§7.2",
     "§7.3"
    ],
-   "what": "the radius-one tests and the certified separator at every admissible (a, Q, b, K); a planned roadmap (board design), cited in the family's bare form on Needs lines"
+   "what": "the radius-one tests and the certified separator at every admissible (a, Q, b, K)"
   },
   {
    "roadmap": "NoPatchRuleByDiagonalizationPartIV",
