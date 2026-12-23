@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartVI~2",
+  "head": "29c6cc16b7e2d8a4f1cdada28f419dec4386526d",
+  "pr": 8020,
+  "folder": "ArithmeticTensorProductFormulaPartVI",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change since). Recomputed every layer's statements and Checks; seeded sample of 15 sections (1.4, 2.5, 2.6, 2.7, 3.5, 3.8, 4.1, 5.1, 5.2, 5.4, 6.5, 7.1, 7.2, 7.3, 7.4) read against 14 OAI26lib files at 25d68c0, ATG Lemma 10.1 at p. 39; 11 supplier citations resolved on main and at the open heads; the supplier addition RegretMinimizationAndEquilibria 2.3 re-derived and its Lean elaborated. Automatic checks: all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with three sorry warnings only; one-tactic probe closes none of the three theorems; the zero class inhabits IsPseudometricClass. Filed text (board issue 40867): 13 sections compared, no departure. Scope: in scope by maintainers' decision 1.",
+  "text": "37865df1866ecdd3",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "29c6cc16b7e2d8a4f1cdada28f419dec4386526d",
+   "head": "29c6cc16b7e2d8a4f1cdada28f419dec4386526d",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the `## Downstream consumers` section of `TauCetiRoadmap/RegretMinimizationAndEquilibria/README.md` (line 745 at the head) needs one sentence naming this roadmap as the user of the new §2.3, for ",
+    "where": "RegretMinimizationAndEquilibria Downstream consumers, on that folder's own review lane",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartVI~2"
+   }
+  ]
+ }
+}
