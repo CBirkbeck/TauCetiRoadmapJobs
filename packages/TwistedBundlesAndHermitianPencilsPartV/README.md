@@ -220,7 +220,8 @@ bundle, with uniform constants); SchemeAndStackFoundations §2.6.
   and f_e the e-th absolute Frobenius, so f_e^*O(1) = O(p^e). M = O(−1) is regular at 0, and
   f_e^*M = O(−p^e) is regular at C exactly when C ≥ p^e − 1. No C serves every f_e. When f^*L ≅ K^q,
   AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle)
-  gives the constant q(b + C₀) with C₀ independent of f; that is the case excluded here.
+  gives the constant q(b + C₀) with C₀ independent of f; 0.1 covers that case too, with a C that may
+  depend on f, and claims no constant of that form.
 - For f the identity and L = K, (a) holds with C = b.
 
 Locator: OAI26lib, HermitianEndpoint/RegularPull.lean. Status: T1.
@@ -429,10 +430,16 @@ Route (T2).
   over C × ℙ¹ through (π, [y : w]) (the flag lies over π, and a nilpotent thickening of a finite
   scheme over C × ℙ¹ is finite over it), so K = H ⊗ π^*R is ample on D_μ for an ample R on C. Write
   H^n ⊗ π^*A = K^t ⊗ H^(n−t) ⊗ π^*(A ⊗ R^(−t)). The line bundles O(n − t) on ℙ¹ and A ⊗ R^(−t) on C
-  are regular at 0 once n − t ≥ −1 and deg A − t·deg R > 2g_C − 2 (SchemeAndStackFoundations §3.2),
-  so by 0.1(b) for [y : w] and for π, and the tensor rule on (D_μ, K), N ⊗ H^(n−t) ⊗ π^*(A ⊗ R^(−t))
-  is regular at a constant c_N for K; t = max(c_N, 0) gives acyclicity. (2) Fr_(q,m) lies over F_q of
-  C, so by the projection formula (Fr_(q,m))_*M ⊗ H_m^s ⊗ π^*A ≅ (Fr_(q,m))_*(M ⊗ H^(sp^q) ⊗ π^*A^(p^q)).
+  are regular at 0 once n − t ≥ −1 and deg A − t·deg R > 2g_C − 2, where g_C = dim_k H¹(C, O_C). For
+  the second, SchemeAndStackFoundations §3.2 is applied to C over the field k′ = H⁰(C, O_C), as C need
+  not be geometrically connected over k. k′ is finite over the perfect k, hence separable, so C is
+  smooth and proper over k′, and geometrically connected over it, H⁰ staying the field after every
+  extension of k′ (SchemeAndStackFoundations §3.1). Degrees over k are e = [k′ : k] times degrees over
+  k′, and g_C = e·g′ with g′ = dim_(k′) H¹(C, O_C); so a degree over k above 2g_C − 2 = 2e·g′ − 2 is a
+  degree over k′ above 2g′ − 2/e ≥ 2g′ − 2. So by 0.1(b) for [y : w] and for π, and the tensor rule
+  on (D_μ, K), N ⊗ H^(n−t) ⊗ π^*(A ⊗ R^(−t)) is regular at a constant c_N for K; t = max(c_N, 0)
+  gives acyclicity. (2) Fr_(q,m) lies over F_q of C, so by the projection formula
+  (Fr_(q,m))_*M ⊗ H_m^s ⊗ π^*A ≅ (Fr_(q,m))_*(M ⊗ H^(sp^q) ⊗ π^*A^(p^q)).
   The x-adic layers of M are E twisted by H^(sp^q − a) ⊗ π^*(Δ^a ⊗ A^(p^q)), a < mp^q (the conormal
   line of D is H_x^(−1)|_D = H^(−1) ⊗ π^*Δ, as H ⊗ H_x^(−1) ≅ π^*Δ). Both twists are at least p^q:
   sp^q − a > (s − m)p^q and deg(Δ^a ⊗ A^(p^q)) ≥ p^q since deg Δ ≥ 0. So all layers are acyclic once
@@ -457,12 +464,17 @@ SchemeAndStackFoundations Layer 0 (its section on fibres, the projection formula
 of direct images along affine and finite locally free morphisms); SchemeAndStackFoundations Layer 0
 (its section on Frobenius on line bundles, thickenings and fibres); SchemeAndStackFoundations
 Layer 2 (its section on divisor sequences and Euler characteristics along nilpotent ideals);
-SchemeAndStackFoundations §§2.6, 3.2 and 3.3; SchemeAndStackFoundations Layer 3 (its section on
+SchemeAndStackFoundations §§2.6, 3.1, 3.2 and 3.3; SchemeAndStackFoundations Layer 3 (its section on
 negative twists and kernel bundles on curves); AlgebraicModuliForArithmeticGeometry Layer 1 (its
 section on regularity for an ample line bundle, with uniform constants).
 
 **Checks.**
 
+- *The base curve need not be geometrically connected.* C = ℙ¹ over 𝔽₄, read over k = 𝔽₂, is smooth,
+  projective and integral over k with H⁰(C, O_C) = 𝔽₄ and g_C = 0. Over k′ = 𝔽₄, O(−1) has degree
+  −1 > 2·0 − 2 and is acyclic, and O(−2) has degree −2 and H¹ = 𝔽₄ ≠ 0; over k these degrees are −2
+  and −4, and 2g_C − 2 = −2. SchemeAndStackFoundations §3.2 asks a geometrically connected curve, so
+  (positive)(1) applies it over k′, not over k.
 - *The inequality in (negative) is strict.* On the constant dilated family of a panel over C
   (Δ = O_C, δ = 1), take m = 1, A = O_C (deg A = 0 = −m·deg Δ) and M = O: the restriction of
   (Fr_(q,1))_*O to a corner has the nonzero section 1 for every q.
@@ -498,7 +510,7 @@ regularity for an ample line bundle) and NashBlowups §5.3. 4.1 uses 0.1, 1.1,
 TwistedBundlesAndHermitianPencilsPartIV 3.2, TwistedBundlesAndHermitianPencilsPartIII §20.2,
 RankGapsOnThickCrosses §§1.1 and 1.2, SchemeAndStackFoundations Layer 0 (the same two sections),
 SchemeAndStackFoundations Layer 2 (its section on divisor sequences), SchemeAndStackFoundations
-§§2.6, 3.2, 3.3 and 3.9 and AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for
+§§2.6, 3.1, 3.2, 3.3 and 3.9 and AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for
 an ample line bundle).
 
 ## Layer 2: roots, rounding and comparison
@@ -671,10 +683,10 @@ Status: definition; T1; proved in the collection's Lean development.
 
 ### 8.2 The regularity budget
 
-Let L_1, …, L_β be line bundles on X. Prove: there is D₀ ∈ ℤ such that for every n ∈ ℕ, every twisted
-line T small for (L, n, C) and every twisted bundle G of finite index on X with charge curv T: for all
-large q, if p^q ≡ 1 mod n, then G ⊗ T^(−p^q) is neutral and F_(q*)(V(G ⊗ T^(−p^q))) ⊗ C^(−1) is regular
-at D₀.
+Let L_1, …, L_β be line bundles on X. Prove: there is D₀ ∈ ℤ such that for every n ∈ ℕ, every line
+bundle C on X, every twisted line T small for (L, n, C) and every twisted bundle G of finite index on
+X with charge curv T: for all large q, if p^q ≡ 1 mod n, then G ⊗ T^(−p^q) is neutral and
+F_(q*)(V(G ⊗ T^(−p^q))) ⊗ C^(−1) is regular at D₀.
 
 Route (T1 given 8.1). If n = 0, or if p divides n, no q ≥ 1 has p^q ≡ 1 mod n, and the threshold
 q ≥ 1 makes the clause empty; so let n ≥ 1 be prime to p, and write p^q = nt + 1 and A = T·tl(C). As
@@ -756,8 +768,9 @@ neutral. Its direct image E along the jet Frobenius is a vector bundle of rank #
 space is smooth of dimension 3 over the perfect k, so its absolute Frobenius is finite and flat of rank
 p^(3q) (SchemeAndStackFoundations Layer 0, its section on Frobenius on line bundles, (e)), and the jet
 Frobenius is its base change (1.1(i)). By base change over X ⊂ X_j, the closed fibre of E is the
-direct image along F_q^X of the restriction of E′ to X_(p^q), whose t-adic layers are p^q copies of E′|_X = V(G ⊗ T^(−p^q)) (the argument of 3.1,
-(layers), on the jet itself); so it is an iterated extension of p^q copies of F_(q*)V(G ⊗ T^(−p^q)),
+direct image along the jet Frobenius X_(p^q) → X of the restriction of E′ to X_(p^q), whose t-adic
+layers are p^q copies of E′|_X = V(G ⊗ T^(−p^q)) (the argument of 3.1, (layers), on the jet itself),
+each pushed along F_q^X; so it is an iterated extension of p^q copies of F_(q*)V(G ⊗ T^(−p^q)),
 each regular at D₀ after ⊗C^(−1) by 8.2, and so is the extension. 8.3 gives B^⊕(#I·p^(3q)) hitting
 E^⊕(a_K). Restricting to C_(j,m) and twisting by div^*M, Y^⊕(#I·p^(3q)) hits (E|_(C_(j,m)) ⊗
 div^*M)^⊕(a_K), and base change in the cartesian square of 1.1(i) with the projection formula gives
@@ -866,10 +879,10 @@ result under that name is used.
 
 ### 9.2 Shifted stabilisers
 
-Let U be a panel of degree d over k and R a path of U, and L_1, …, L_β line bundles on X. Prove: for every
-d₁ ∈ ℤ there is D₁ such that for all a ∈ ℕ, all 1 ≤ j ≤ p^a and all digits u_i < p^a, with
-C = lattice(u)^(−1), some vector bundle B of rank 3p^a on X_j has (i_j^*B)^∨ ⊗ C regular at d₁ and
-i_j^*B ⊗ C^(−1) of bound D₁.
+Let U be a panel of degree d over k, of characteristic p, R a path of U, and L_1, …, L_β line bundles
+on X. Prove: for every d₁ ∈ ℤ there is D₁ such that for all a ∈ ℕ, all 1 ≤ j ≤ p^a and all digits
+u_i < p^a, with C = lattice(u)^(−1), some vector bundle B of rank 3p^a on X_j has (i_j^*B)^∨ ⊗ C
+regular at d₁ and i_j^*B ⊗ C^(−1) of bound D₁.
 
 Route (T1 given 9.1). Apply 9.1 to (H, L_1, …, L_β). O and A have bounds (RankGapsOnThickCrosses §3.1(i)),
 so S has a bound c independent of e (long exact sequences for S and S^∨). Lift S ⊗ C ⊗ H^t, t = d₁ − c,
@@ -947,11 +960,11 @@ Status: definition; T1 given 10.1; proved in the collection's Lean development.
 
 ### 10.3 Tame payloads
 
-Let k be algebraically closed, U a panel over k with D smooth over k, and R a path of U. Prove: for all
-b, c ∈ ℤ there is C ≥ 3 such that for all j, m ≥ 1, every return s for (j, m, a), every cloud V with
-(c, p^a, y) and every vector bundle B of rank r on X_j such that i_j^*B ⊗ L^(−1) has bound b for some
-line bundle L on X trivial along D, the payload div^*V ⊗ B|_(C_(j,m)), and every module isomorphic to
-it, is tame (C, y·r) (TwistedBundlesAndHermitianPencilsPartIV §2.1).
+Let k be algebraically closed of characteristic p, U a panel over k with D smooth over k, and R a path of
+U. Prove: for all b, c ∈ ℤ there is C ≥ 3 such that for all j, m ≥ 1, every return s for (j, m, a),
+every cloud V with (c, p^a, y) and every vector bundle B of rank r on X_j such that i_j^*B ⊗ L^(−1) has
+bound b for some line bundle L on X trivial along D, the payload div^*V ⊗ B|_(C_(j,m)), and every module
+isomorphic to it, is tame (C, y·r) (TwistedBundlesAndHermitianPencilsPartIV §2.1).
 
 Route (T2). By 1.2(iv) the restriction of the payload to D is F_a^*V ⊗ B|_D.
 
@@ -1071,8 +1084,8 @@ library's term for the common rank of Part IV.
 ### Examples
 
 - On ℙ¹ (g = 0), 10.1 is the statement that the dual of the kernel bundle of a line bundle of degree r,
-  twisted by O(−1), is a bundle of degree 0 bijective at given points onto an iterated extension of r
-  copies of O(y) ⊗ O(−1) = O.
+  twisted by O(−1), is a bundle of degree 0 that receives, from an iterated extension of r copies of
+  O(y) ⊗ O(−1) = O, a morphism bijective at the given points.
 - For a single line bundle L_1 = O and n = 1, 9.2 with a = 0 gives a bundle of rank 3 on X_1 = X (j ≤ p^0
   forces j = 1, and the only digit is u = 0). The route of 11.1 never takes a = 0: it takes
   r = p^a > (j + m)^t ≥ 2³ = 8, and with β = 1 its templates have r^β = r models div^*V ⊗ B_u|_(C_(j,m)),
@@ -1136,7 +1149,8 @@ TwistedBundlesAndHermitianPencilsPartIV 0.7; RankGapsOnThickCrosses §§1.3 and 
 - With N = 1 the only level is (1, 1, 1), H²(X, D; ℤ/1) = 0, and the conclusion is 0 = 0.
 - x = 0 gives nothing: g^0 = 1 always has a generic line, and (0·u)·exp_ζ(π v) = 0.
 
-Locator: OAI26lib, BoundedGerbeExponent/Arithmetic.lean (br_kill). Status: T1 given the cited statements;
+Locator: OAI26lib, BoundedGerbeExponent/Arithmetic.lean (br_kill, a private lemma, reached through
+exclusion_of_boundedExponent). Status: T1 given the cited statements;
 proved in the collection's Lean development.
 
 ### 12.2 The bound from bounded exponent
@@ -1179,7 +1193,8 @@ and 2.8; RankGapsOnThickCrossesPartII §§15.2 and 15.3.
   (TwistedBundlesAndHermitianPencils §4.4, Checks).
 - *The constant does not depend on t.* κ is chosen from A, before t, and c_Δ is fixed by Δ.
 
-Locator: OAI26lib, BoundedGerbeExponent/Arithmetic.lean (bound_of_exponent). Status: T1 given the cited
+Locator: OAI26lib, BoundedGerbeExponent/Arithmetic.lean (bound_of_exponent, a private lemma, reached
+through exclusion_of_boundedExponent). Status: T1 given the cited
 statements; proved in the collection's Lean development.
 
 ### 12.3 The exclusion statement
@@ -1531,8 +1546,11 @@ library is consulted as text; it is not built against the pins.
 - Layer 2, its section on top cohomology, Euler characteristics under injections and generically
   bijective maps, which RankGapsOnThickCrosses supplies: (a) onto on top cohomology, (c)
   χ(A) ≤ r·χ(B) for a subframe on a curve; 10.3.
+- §3.1: a proper curve X over a field with H⁰(X, O_X) equal to that field keeps H⁰ equal to K after
+  every extension K of it, so X is geometrically connected; 4.1, for a base curve C over its field
+  H⁰(C, O_C).
 - §3.2: on a smooth proper geometrically connected curve of genus g, degree ≥ 2g gives global generation,
-  degree > 2g − 2 acyclicity, degree ≥ g an effective divisor; 4.1, 10.1.
+  degree > 2g − 2 acyclicity, degree ≥ g an effective divisor; 4.1 (over H⁰(C, O_C)), 10.1.
 - §3.3: degrees of vector bundles on curves, the tensor and pull-back formulas, Riemann–Roch; 3.1, 4.1,
   10.1, 10.3.
 
@@ -1545,8 +1563,9 @@ each citing only sections of that roadmap's own text and the pinned libraries:
 - §2.26, general position and covers by unit loci: over an infinite field, vector bundles M, N of one
   rank with M^∨ ⊗ N globally generated admit a global morphism M → N bijective at finitely many given
   points; a noetherian scheme of dimension δ with an ample line bundle is covered by δ + 1 affine
-  non-vanishing loci of sections of a power of it that trivialise finitely many given line bundles, and
-  on a separated scheme the Čech complex of that cover computes quasi-coherent cohomology; 8.3, 9.1.
+  non-vanishing loci of sections of a power of it that trivialise finitely many given line bundles,
+  whose finite intersections are affine, so that the Čech complex of that cover computes
+  quasi-coherent cohomology; 8.3, 9.1.
 - §2.27, generation along thickenings: a module filtered by globally generated layers with vanishing
   H¹ is globally generated with vanishing H¹, and so is a vector bundle on V(t^j) whose restriction to
   V(t) is, for a function t that is a nonzerodivisor in every local ring; 8.3.

@@ -4,8 +4,9 @@ Let `Z ⊂ Z′` be a closed immersion defined by a quasi-coherent ideal `I` wit
 is a quasi-coherent `O_Z`-module, `E` a vector bundle of constant rank `r ≥ 1` on `Z`, and `Λ′` a line
 bundle on `Z′` with an isomorphism `λ : Λ′|_Z ≅ det E`. Write `End⁰(E)` for the kernel of the trace
 `End(E) → O_Z`. Let `𝔘` be a cover of `Z′` by affine opens whose pairwise and triple intersections
-are affine, and suppose that the Čech group `Ȟ²(𝔘, End⁰(E) ⊗_(O_Z) I)` vanishes (when `Z′` is
-separated, this group is `H²(Z, End⁰(E) ⊗_(O_Z) I)`, §2.2). Prove *exists_lift_with_determinant*:
+are affine, and suppose that the Čech group `Ȟ²(𝔘, End⁰(E) ⊗_(O_Z) I)` vanishes (when every
+nonempty finite intersection of members of `𝔘` is affine, as on a separated `Z′`, this group is
+`H²(Z, End⁰(E) ⊗_(O_Z) I)`, §2.2). Prove *exists_lift_with_determinant*:
 there are a vector bundle `E′` on `Z′`, an isomorphism `E′|_Z ≅ E` and an isomorphism
 `det E′ ≅ Λ′` whose restriction to `Z` is `λ` under the first.
 

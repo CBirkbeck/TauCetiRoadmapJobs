@@ -9,8 +9,9 @@ finitely many points of `Z`. Then some global morphism `M → N` is bijective on
 Prove *exists_unitLocus_cover*: let `Z` be a noetherian scheme of finite Krull dimension `δ` with an
 ample line bundle `A` (Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`), and
 `M_1, …, M_ν` line bundles on `Z`. There are `n ≥ 1` and sections `s_0, …, s_δ` of `A^n` whose
-non-vanishing loci `Z_(s_i)` are affine, cover `Z` and trivialise every `M_j`. When `Z` is
-separated, the Čech complex of this cover computes the cohomology of every quasi-coherent module.
+non-vanishing loci `Z_(s_i)` are affine, cover `Z` and trivialise every `M_j`. Every nonempty finite
+intersection of these loci is affine, so the Čech complex of this cover computes the cohomology of
+every quasi-coherent module, with no separatedness hypothesis.
 
 Route.
 
@@ -42,8 +43,12 @@ Route.
   the closed set `W_m = Z ∖ (Z_(s_0) ∪ ⋯ ∪ Z_(s_(m−1)))`, finitely many as `Z` is noetherian. Each
   component of `W_(m+1)` is then a proper closed subset of a component of `W_m`, so
   `dim W_m ≤ δ − m` and `W_(δ+1)` is empty. Replacing each `s_m` by a power gives one exponent `n`.
-  The Čech comparison is Leray's acyclicity theorem for this affine cover with affine intersections
-  (§2.2, Tau Ceti `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`).
+  On the affine `Z_(s_i)` the section `s_i` trivialises `A^n`, so `Z_(s_i) ∩ Z_(s_j)` is the basic
+  open of the function `s_j/s_i` there, and likewise every finite intersection
+  `Z_(s_(i_0) ⋯ s_(i_m))` is a basic open of the affine `Z_(s_(i_0))`, hence affine; no separatedness
+  is used. The Čech comparison is then Leray's acyclicity theorem for this cover (§2.2, Tau Ceti
+  `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`, which asks only that the
+  nonempty finite intersections be affine).
 
 *Needs:* §2.2, §2.6; Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`,
 `AlgebraicGeometry.Scheme.Modules.homologyCechComplexIsoCohomology`; Mathlib
