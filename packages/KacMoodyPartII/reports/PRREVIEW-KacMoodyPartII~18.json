@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KacMoodyPartII~18",
+  "head": "81ffe7cd102e063be12102468d691dc155060c2a",
+  "pr": 7743,
+  "folder": "KacMoodyPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 2 changed lines since 26c2db5. Checked the corrected target of 0.2 (A_Q ∩ A_0 ∩ A_∞ = Q) by computation in both directions and against the false old form; the sections citing 0.2 (2.2, 5.1, 5.4, 7.7), with the sampled 5.1 and 2.2 read against Kashiwara 1993 and 7.7 against Bao–Wang 2016; the Tau Ceti declarations at the pin; the strengthened fingerprint record; the pull request's text. Banff locators not readable in this run. Automatic checks all passed; dependency and section checks rerun with 0 problems; Suggested.lean elaborates with sorry warnings only.",
+  "text": "b532182b1639e211",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "81ffe7cd102e063be12102468d691dc155060c2a",
+   "head": "432ea6757967763bfdee109f5f5221a11c462600",
+   "findings": 1,
+   "lines": 13,
+   "folders": [
+    "KacMoodyPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
