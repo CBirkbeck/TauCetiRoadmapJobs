@@ -16,11 +16,11 @@ Below, Layer 1 recalls ⪯, proves its calculus and its duality against prices, 
 ## Conventions
 
 - **Family.** Parts I, II, …, X of the family are ArithmeticTensorProductFormula, ArithmeticTensorProductFormulaPartII, …, ArithmeticTensorProductFormulaPartX. Sections of the other parts are cited by roadmap name and section, with their clause labels (ArithmeticTensorProductFormulaPartII §4.6, clause (c)).
-- **Clause labels.** The other parts of the family cite this roadmap in a numbering of their own, §1–§13 with lettered clauses, which is not the numbering of the sections here. Here §1 is 1.1–1.2, §2 is 1.3–1.4, §3 is 1.5–1.7, §4 is 2.1–2.3, §5 is 2.4–2.5, §6(a) is 2.6 and §6(b) is 2.8, §7 is 3.1–3.3, §8 is 3.4 with its clause (iii) in 3.11 and (iv) in 3.12, §9 is 3.5–3.8, §10 is 3.9, §11(a) is 3.10 and §11(b) is 3.11, §12(a) is 4.2, §12(b) is 4.3, and §13 is 4.4. Each clause keeps its letter or numeral. Sections without a counterpart there are 1.7 (stated there as a remark), 2.7, 3.6 and 4.1.
+- **Clause labels.** The roadmaps that use this one (Downstream consumers, below) cite it in a numbering of their own, §1–§13 with lettered clauses, which is not the numbering of the sections here. Here §1 is 1.1–1.2, §2 is 1.3–1.4, §3 is 1.5–1.7, §4 is 2.1–2.3, §5 is 2.4–2.5, §6(a) is 2.6 and §6(b) is 2.8, §7 is 3.1–3.3, §8 is 3.4 with its clause (iii) in 3.11 and (iv) in 3.12, §9 is 3.5–3.8, §10 is 3.9, §11(a) is 3.10 and §11(b) is 3.11, §12(a) is 4.2, §12(b) is 4.3, and §13 is 4.4. Each clause keeps its letter or numeral. Sections without a counterpart there are 1.7 (stated there as a remark), 2.7, 3.6 and 4.1.
 - **Sources and statuses.**
   - OAI26lib is the collection's Lean library, read as text at commit 25d68c0 of the openai/math repository and not built. Locators are paths under lean/OAI/NumberTheory with declaration names in plain type; RC is RankCircuits and St is EllipticRank/Star. A statement with a declaration and a closed term there is said to be *proved in the collection's Lean development*. No statement here rests on that development being free of sorry or of extra axioms: each is this roadmap's target, with the library's route as a guide.
   - OAI26RHE is the manuscript *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers* and ATG the manuscript *Arithmetic tensor geometry*, cited by printed number and page. Both are machine-written and unrefereed; 4.4 and the comparisons use them, and no route rests on them. "The manuscript states" introduces a statement only the manuscript makes.
-  - *T1*: the route written in the section is complete from Mathlib, Tau Ceti, the cited roadmap sections and earlier sections; "T1 given X" names the sections of status T2 on the route. *T2*: the statement is exact and the route is the library's, its main steps named in order with what each takes; the detailed proof is the library's, at the files named.
+  - *T1*: the route written in the section is complete from Mathlib, Tau Ceti, the cited roadmap sections and earlier sections; in "T1 given X", X names the sections on the route that are of status T2 or rest on one, or a supplier section that the route applies whole. *T2*: the statement is exact and the route is the library's, its main steps named in order with what each takes; the detailed proof is the library's, at the files named.
 - **Units and values.** Logarithms are natural and prices are in nats. Values lie in ℝ ∪ {−∞} (Mathlib `WithBot ℝ`), with −∞ + x = −∞ and r·(−∞) = −∞ for r > 0. soft_w(x₁, …, x_m) = w·ln Σ_i e^(x_i/w) for w > 0 and max_i x_i for w = 0, as in the Conventions of ArithmeticTensorProductFormula. Dual-test prices (ArithmeticTensorPricesPartII §8.4) are in bits.
 - **Tensors on sites.** S is a set of sites. A *tensor* (L, t) on S is a layout L of a finite set X on S (ArithmeticTensorProductFormulaPartII §3.1, clause (a)) with t : X → ℚ; X is its index set. L^n and t^⊗n are powers, (L × M, t ⊗ u) products, f_*L the transport along f : S → S′, and Δ_s(X) and wire_ab(X) the labels and wires, all as there. For finite nonempty S, β = Δ_S(2) is the binary label with one leg at each site, and B its layout. A tensor is *integral* when its entries are integers.
 - **Prices.** A *width function* on S gives a real W(s) to every finite s ⊆ S, with W(s) ≥ 0 for s nonempty and W({a}) = 0. "A price on S at W" is a price on S at W for the trivial absolute value of ℚ (ArithmeticTensorProductFormulaPartII §3.2, clause (b)), and "a price on S" is one at some width function. At the trivial absolute value law (3) reads P(L, ct) = P(L, t) for c ≠ 0, and law (4) holds for every pure kernel with rational entries. The pair distance is d(a, b) = W({a, b}). The wire laws, insertion and the CN inequality of ArithmeticTensorProductFormulaPartII §§4.2, 4.4 and 4.6 hold for every price, so no statement here carries them as a hypothesis.
@@ -140,7 +140,7 @@ Route (outline, the library's steps).
 3. (vii) Divide t by a nonzero entry t(x₀) and multiply by the pure tensor equal at x to Π_s (1 if x and x₀ have the same data at s, d otherwise), with d an integer clearing the denominators. The result is integral with value 1 at x₀, and both directions are 1.3(i).
 4. (viii) Write n = pm + q with 0 ≤ q < p and supply the q extra factors by exact copies, an integral tensor being a sum of its entries times basis tensors, each a restriction of u through its entry 1; the height and the rank grow by constant factors.
 
-*Needs:* §1.3; ArithmeticTensorProductFormulaPartII §3.1.
+*Needs:* §1.3; §1.2 (for the first Check only); ArithmeticTensorProductFormulaPartII §3.1.
 
 Locators: OAI26lib RC/Modular/Additivity.lean (Mixture.pack, Approx.pack, Comparison.uniform, comparison_add), RC/Modular/Normalization.lean (Comparison.ne_zero, Comparison.zero, normalize), RC/Modular/Padding.lean (Approx.augment, Approx.discard, Comparison.of_blocks, Comparison.root_base), proved in the collection's Lean development.
 
@@ -224,7 +224,7 @@ The identity kernel; the entry 1 against the zero tensor; I₂ on two sites as a
 
 ### Dependencies
 
-1.1 needs ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.2 needs 1.1 and ArithmeticTensorPrices §§3.1, 4.1 and 4.2. 1.3 needs 1.2, ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.4 needs 1.3 and ArithmeticTensorProductFormulaPartII §3.1. 1.5 needs 1.4 and ArithmeticTensorProductFormulaPartII §3.2. 1.6 needs 1.3–1.5, ArithmeticTensorProductFormulaPartII §§3.2, 3.3 and 3.5, ArithmeticTensorProductFormulaPartIII §§8.1 and 10.1, ArithmeticTensorPricesPartII §8.4 and ArithmeticTensorPrices §9.3. 1.7 needs 1.2, 1.6, ArithmeticTensorPrices §§4.1, 4.2 and 9.3 and ArithmeticTensorProductFormulaPartII §3.2.
+1.1 needs ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.2 needs 1.1 and ArithmeticTensorPrices §§3.1, 4.1 and 4.2. 1.3 needs 1.2, ArithmeticTensorProductFormulaPartII §3.1 and ArithmeticTensorPrices §3.1. 1.4 needs 1.2, 1.3 and ArithmeticTensorProductFormulaPartII §3.1. 1.5 needs 1.4 and ArithmeticTensorProductFormulaPartII §3.2. 1.6 needs 1.3–1.5, ArithmeticTensorProductFormulaPartII §§3.2, 3.3 and 3.5, ArithmeticTensorProductFormulaPartIII §§8.1 and 10.1, ArithmeticTensorPricesPartII §8.4 and ArithmeticTensorPrices §9.3. 1.7 needs 1.2, 1.6, ArithmeticTensorPrices §§4.1, 4.2 and 9.3 and ArithmeticTensorProductFormulaPartII §3.2.
 
 ## Layer 2: modular prices of site sets and scenes
 
@@ -242,7 +242,7 @@ Prove: (i) for finite S, a price preserves modular comparison exactly when it re
 
 Route (T1). Preserving gives respecting at f the identity. Respecting gives preserving by 1.3(iii), applied to f : I → S.
 
-*Needs:* §§1.3 and 1.5; ArithmeticTensorProductFormulaPartII §§3.1 and 3.2.
+*Needs:* §§1.3 and 1.5; §1.4 (for the Check only); ArithmeticTensorProductFormulaPartII §§3.1 and 3.2.
 
 Locators: OAI26lib RC/Modular/Preserves.lean (Preserves), RC/MNP.lean (Distances), RC/ModGeo/Basic.lean (Preserves.respects, Respects.preserves, MPrice, distances_iff), proved in the collection's Lean development.
 
@@ -355,7 +355,7 @@ Prove: let p be a flat over ℚ on a metric space E (ArithmeticTensorProductForm
 
 Route (T1 given 2.6). 2.6 with d_p the distance.
 
-*Needs:* §2.6; ArithmeticTensorProductFormulaPartIII §2.1; ArithmeticTensorPricesPartII §8.4 (for the Example and the Check only).
+*Needs:* §2.6; §§2.2 and 2.3 (for the Check only); ArithmeticTensorProductFormulaPartIII §2.1; ArithmeticTensorPricesPartII §8.4 (for the Example and the Check only).
 
 Locators: OAI26lib St/Base/Euclidean.lean (euclidean, whose proof is this step after a flat over ℚ on ℝ^(dim E) is pulled back along an orthonormal basis).
 
@@ -373,7 +373,7 @@ Prove: (b) every finite-dimensional real inner product space E carries a modular
 
 Route (T1 given 2.6 and (F_E)). ArithmeticTensorProductFormulaPartIX §2.2, clause (c), gives (F_k) for every k ≥ 0, ArithmeticTensorProductFormulaPartIII §2.1, clause (i), turns (F_(dim E)) into (F_E) along an orthonormal basis, and 2.7 concludes. That clause of ArithmeticTensorProductFormulaPartIX rests on the planar statement ArithmeticTensorPricesPartII §8.4(d) over ℚ, the base of its induction on the dimension.
 
-*Needs:* §2.7; ArithmeticTensorProductFormulaPartIII §2.1; ArithmeticTensorProductFormulaPartIX §2.2; Mathlib `stdOrthonormalBasis`.
+*Needs:* §2.7; §1.5 (for the Check only); ArithmeticTensorProductFormulaPartIII §2.1; ArithmeticTensorProductFormulaPartIX §2.2; Mathlib `stdOrthonormalBasis`.
 
 Locators: OAI26lib St/Base/Euclidean.lean (euclidean), with HeckeWeil/Flats/Spec.lean (API, the class of flats in every dimension) and HeckeWeil/Flats/Proof.lean (its term), proved in the collection's Lean development.
 
@@ -389,7 +389,7 @@ The zero table (2.1); the ℓ∞ configuration (2.2); a scene without modular pr
 
 ### Dependencies
 
-2.1 needs 1.3, 1.5 and ArithmeticTensorProductFormulaPartII §§3.1 and 3.2. 2.2 needs 2.1 and ArithmeticTensorProductFormulaPartII §§4.1, 4.2 and 4.6. 2.3 needs 2.1, 2.2 and ArithmeticTensorProductFormulaPartII §4.3. 2.4 needs PressureLawsAndTaggedPackets §1.1. 2.5 needs 2.1 and 2.4. 2.6 needs 1.1, 1.3, 1.4, 2.1, ArithmeticTensorProductFormulaPartII §§3.3 and 3.5, ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.2. 2.7 needs 2.6, ArithmeticTensorProductFormulaPartIII §2.1 and ArithmeticTensorPricesPartII §8.4. 2.8 needs 2.7, ArithmeticTensorProductFormulaPartIII §2.1 and ArithmeticTensorProductFormulaPartIX §2.2.
+2.1 needs 1.3, 1.4, 1.5 and ArithmeticTensorProductFormulaPartII §§3.1 and 3.2. 2.2 needs 2.1 and ArithmeticTensorProductFormulaPartII §§4.1, 4.2 and 4.6. 2.3 needs 2.1, 2.2 and ArithmeticTensorProductFormulaPartII §4.3. 2.4 needs PressureLawsAndTaggedPackets §1.1. 2.5 needs 2.1 and 2.4. 2.6 needs 1.1, 1.3, 1.4, 2.1, ArithmeticTensorProductFormulaPartII §§3.3 and 3.5, ArithmeticTensorPricesPartII §8.4 and PlanarPricesInPositiveCharacteristic §1.2. 2.7 needs 2.2, 2.3, 2.6, ArithmeticTensorProductFormulaPartIII §2.1 and ArithmeticTensorPricesPartII §8.4. 2.8 needs 1.5, 2.7, ArithmeticTensorProductFormulaPartIII §2.1 and ArithmeticTensorProductFormulaPartIX §2.2.
 
 ## Layer 3: stars, groves, richness and the step
 
@@ -416,7 +416,7 @@ API:
 
 Locators: OAI26lib St/Hub.lean (Hub, ray, line, dist_ray, dist_ray_ne, isometry_line, pair_line, smul_line, line_neg); the tripod is Hub (Fin 3) there, proved in the collection's Lean development.
 
-*Status:* definitions; (i) T1 given CATZeroSpaces §6.4.
+*Status:* definitions; (i) T1.
 
 **Checks.**
 
@@ -504,7 +504,7 @@ Route.
 1. (iv) (outline, the library's steps). For finite S: values assigned on the old tensors and multiplicative upper bounds on the new ones, sound under restriction to the old tensors, extend to a multiplicative monotone functional with a crude binary bound, by ArithmeticTensorProductFormulaPartIII §8.1 applied to the least catalytic bound. Soundness of the bound W(f(I)) for the new label and of D for the wire from t to ∗ is the failure of Hit: contracting ∗ leaves a controlled vector tensor, and a root test runs over powers. ArithmeticTensorProductFormulaPartII §3.5, clause (v), makes it a price. Any S: apply this to the finite subsets and take a limit by ArithmeticTensorProductFormulaPartII §4.3(e).
 2. (v) (T1). Through ArithmeticTensorProductFormulaPartII §3.2(b), P/ln 2 is a local price for the trivial absolute value whose shared-bit price is W (ArithmeticTensorPrices §9.3, clause (b)), so on nonempty sets W is monotone and intersecting submodular by SpectralPointsOfPlacedTensors §§7.1–7.3. The displayed form is the inequality of SpectralPointsOfPlacedTensors §7.1 at A = u and B = s ∪ v, whose intersection contains s, with W(s) ≤ W(A ∩ B) by monotonicity. Then W(s ∪ {z}) ≤ W(s ∪ J ∪ {z}) ≤ W(s ∪ J), by monotonicity and by the inequality with the nonempty J ⊆ s ∪ J, and W(s ∪ J) − W(s) ≤ Σ_i (W(s ∪ {f(i)}) − W(s)) by adjoining the f(i) one at a time.
 
-*Needs:* §1.1; ArithmeticTensorProductFormulaPartII §§3.2, 3.5 and 4.3; ArithmeticTensorProductFormulaPartIII §8.1; ArithmeticTensorPrices §9.3; SpectralPointsOfPlacedTensors §§7.1, 7.2 and 7.3.
+*Needs:* §1.1; §1.5 (for the first Check only); ArithmeticTensorProductFormulaPartII §§3.2, 3.5 and 4.3; ArithmeticTensorProductFormulaPartIII §8.1; ArithmeticTensorPrices §9.3; SpectralPointsOfPlacedTensors §§7.1, 7.2 and 7.3.
 
 Locators: OAI26lib St/CV.lean (cvLay, cv), St/Capacity/Sample.lean (Hit, hit_pull, sample), St/Capacity/Cone.lean (extend), St/Capacity/Contract.lean, St/Capacity/Dual.lean (dual), St/Screen/Margin.lean, proved in the collection's Lean development; the library proves (v) from ArithmeticTensorProductFormulaPartII §6.5(g) and Layer 8 there.
 
@@ -621,7 +621,7 @@ Prove: (a) let (W, P) be a modular price on S with pair distance d_p, E a real i
 
 Route (T1 given CATZeroSpaces §5.3). d_p satisfies the CN inequality at every fraction (2.2(ii)), so the rigidity across two half-spaces of CATZeroSpaces §5.3 applies to the pseudometric space (S, d_p).
 
-*Needs:* §2.2; CATZeroSpaces Layer 5 (its section on rigidity across two half-spaces).
+*Needs:* §2.2; §3.1 (for the Check only); CATZeroSpaces Layer 5 (its section on rigidity across two half-spaces).
 
 Locators: OAI26lib St/Growth/Rigid.lean (transfer, rigid), proved in the collection's Lean development.
 
@@ -641,7 +641,7 @@ Route (outline, the library's steps). It suffices to build, for such P, a modula
 3. *Clone.* 3.9 gives a modular price p with d_p equal to the distance on together pairs and d_p(tip 1, tip 2) = 2.
 4. *Filling.* For x on ray 1 and y on ray 2, a Euclidean chart j : F → P through their first coordinates and line_(1,2) give F × ℝ → P × T, distance-preserving on {τ ≥ 0} and on {τ ≤ 0}, each inside a page, and at the tips. 3.10 with k = τ gives d_p(x, y) = d(x, y); every other pair is together.
 
-*Needs:* §§2.2, 3.1, 3.4, 3.8, 3.9 and 3.10.
+*Needs:* §§2.2, 3.1, 3.4, 3.8, 3.9 and 3.10; §2.8 (for the Check only).
 
 Locators: OAI26lib St/Growth/Step.lean (down, cut, fold, unfold_dist, ready, fill, grow, Rich.step), proved in the collection's Lean development.
 
@@ -669,7 +669,7 @@ The tripod and its lines (3.1); charts on two axes (3.2); three tips on one axis
 
 ### Dependencies
 
-3.1 needs CATZeroSpaces Layer 6 (its section on wedges of rays). 3.2 needs 3.1 and CATZeroSpaces Layer 6 (its section on finite-support ℓ² products). 3.3 needs 2.4, 3.2 and PressureLawsAndTaggedPackets §1.1. 3.4 needs 2.2, 2.8, 3.1 and CATZeroSpaces Layer 6 (its section on finite-support ℓ² products). 3.5 needs 1.1, ArithmeticTensorProductFormulaPartII §§3.2, 3.5 and 4.3, ArithmeticTensorProductFormulaPartIII §8.1, ArithmeticTensorPrices §9.3 and SpectralPointsOfPlacedTensors §§7.1–7.3. 3.6 needs ArithmeticTensorProductFormula §1.1. 3.7 needs 3.5, 3.6, ArithmeticTensorProductFormula §1.1, ArithmeticTensorProductFormulaPartII §§3.2, 4.3, 4.4, 4.6, 9.1 and 9.2 and ArithmeticTensorPricesPartII §1.1. 3.8 needs 2.2, 3.4 and 3.7. 3.9 needs 1.4, 1.6, 2.1, 2.2, 2.3, 2.6, 3.5 and ArithmeticTensorPrices §9.2. 3.10 needs 2.2 and CATZeroSpaces Layer 5 (its section on rigidity across two half-spaces). 3.11 needs 2.2, 3.1, 3.4, 3.8, 3.9 and 3.10. 3.12 needs 3.2, 3.4 and 3.11.
+3.1 needs CATZeroSpaces Layer 6 (its section on wedges of rays). 3.2 needs 3.1 and CATZeroSpaces Layer 6 (its section on finite-support ℓ² products). 3.3 needs 2.4, 3.2 and PressureLawsAndTaggedPackets §1.1. 3.4 needs 2.2, 2.8, 3.1 and CATZeroSpaces Layer 6 (its section on finite-support ℓ² products). 3.5 needs 1.1, 1.5, ArithmeticTensorProductFormulaPartII §§3.2, 3.5 and 4.3, ArithmeticTensorProductFormulaPartIII §8.1, ArithmeticTensorPrices §9.3 and SpectralPointsOfPlacedTensors §§7.1–7.3. 3.6 needs ArithmeticTensorProductFormula §1.1. 3.7 needs 3.5, 3.6, ArithmeticTensorProductFormula §1.1, ArithmeticTensorProductFormulaPartII §§3.2, 4.3, 4.4, 4.6, 9.1 and 9.2 and ArithmeticTensorPricesPartII §1.1. 3.8 needs 2.2, 3.4 and 3.7. 3.9 needs 1.4, 1.6, 2.1, 2.2, 2.3, 2.6, 3.5 and ArithmeticTensorPrices §9.2. 3.10 needs 2.2, 3.1 and CATZeroSpaces Layer 5 (its section on rigidity across two half-spaces). 3.11 needs 2.2, 2.8, 3.1, 3.4, 3.8, 3.9 and 3.10. 3.12 needs 3.2, 3.4 and 3.11.
 
 ## Layer 4: modular prices on products of lines and tripods
 
@@ -679,9 +679,9 @@ Prove: for every finite set A and every integer m ≥ 0, the ℓ² product ℝ^m
 
 In Suggested.lean the two sentences are `isRichSpace_of_isometry` and `exists_isPrice_respectsComparison_of_isometry`, with ℝ^m × T^A the ℓ² product of `EuclideanSpace ℝ (Fin m)` and the finite ℓ² product of copies of `TripodSpace` indexed by A.
 
-Route (T1 given 3.12). For m ≥ 1, ℝ^m × T^A is (ℝ × T^A) × ℝ^(m−1), rich by 3.12 and 3.4(ii); for m = 0 it embeds by x ↦ (0, x) into ℝ × T^A. Subspaces by 3.4(ii). For a finite s ⊆ Q, richness at E = 0 gives a modular price on Q with the metric as pair distance; its pull-back to s (2.2(iii)) respects ⪯ by 2.1(i).
+Route (T1 given 3.12). Take I = A in 3.12. Every map A → T is finitely supported, so the groves on A with the distance gap^(1/2) of 3.2 form T^A, and the map e of 3.12 preserves distances on them: T^A is rich by 3.4(ii). So is T^A × ℝ^m (3.4(ii), also for m = 0), and so is ℝ^m × T^A, the exchange of the two factors being a distance-preserving map into T^A × ℝ^m (3.4(ii)). Subspaces by 3.4(ii). For a finite s ⊆ Q, richness at E = 0 gives a modular price on Q with the metric as pair distance; its pull-back to s (2.2(iii)) respects ⪯ by 2.1(i).
 
-*Needs:* §§2.1, 2.2, 3.4 and 3.12.
+*Needs:* §§2.1, 2.2, 3.2, 3.4 and 3.12; §2.8 (for the last Check only).
 
 Locators: OAI26lib St/Main.lean (growAxes), St/Growth/Fire.lean (Rich, Rich.ahead, Rich.sub).
 
@@ -690,7 +690,7 @@ Locators: OAI26lib St/Main.lean (growAxes), St/Growth/Fire.lean (Rich, Rich.ahea
 **Checks.**
 
 - *Stars with four rays are not reached.* The star X on {0, 1, 2, 3} has no distance-preserving map into ℝ^m × T^A, nor into a finite-support ℓ² product of lines and tripods. The image of each line_(δ,δ′) on [−1, 1] is a geodesic segment; segments of a finite-support product stay in the finite subproduct of their ends, since metric midpoints are coordinatewise, and project to constant-speed geodesics of the factors, ℝ and T being uniquely geodesic. So each factor sees all four rays at one speed v_i, with Σ_i v_i² = 1. Where v_i > 0, the four image rays leave one point, and any two of them concatenate to a geodesic; but a point of ℝ has two directions and a point of T at most three, so two rays leave in one direction and their concatenation backtracks.
-- *The empty product.* For m = 0 and A = ∅ the space is a point, rich by 2.8, and s has one point, with the price of 1.5(i).
+- *The empty product.* For m = 0 and A = ∅ the space is a point, rich by 2.8, and on s, of at most one point, the zero-width price of 2.1 (Checks) has the table 0, which is the distance.
 
 ### 4.2 The star scene has modular prices
 
@@ -702,7 +702,7 @@ Prove:
 
 Route (T1 given 2.8 and 3.11). Let A be the finite set of axes in the supports of the second coordinates of the points of s, and (P, o, e) as in 3.12. Richness at E = ℝ (3.4) gives a modular price on P × ℝ with the product distance. Its pull-back along x ↦ (e(x₂), x₁) (2.2(iii)) has distance (d(e(x₂), e(y₂))² + |x₁ − y₁|²)^(1/2) = D(x, y), the coordinates off A being the origin for every point of s. Restricted to s it respects ⪯ (2.1(i)).
 
-*Needs:* §§2.1, 2.2, 2.5, 3.3, 3.4 and 3.12.
+*Needs:* §§2.1, 2.2, 2.5, 3.2, 3.3, 3.4 and 3.12.
 
 Locators: OAI26lib St/Main.lean (prices, star_done), St/Spec.lean (Goal), RC/Scene/Prices.lean (ModularPrices), proved in the collection's Lean development; there the statement is two declarations of one proposition, the second's term being the first, with no hypothesis.
 
@@ -770,7 +770,7 @@ Products of lines and tripods and the four-ray star (4.1); three tips (4.2); the
 
 ### Dependencies
 
-4.1 needs 2.1, 2.2, 3.4 and 3.12. 4.2 needs 2.1, 2.2, 2.5, 3.3, 3.4 and 3.12. 4.3 needs 2.4, 3.2, 3.3 and PressureLawsAndTaggedPackets §1.1. 4.4 needs 4.1 and 4.2.
+4.1 needs 2.1, 2.2, 2.8, 3.2, 3.4 and 3.12. 4.2 needs 2.1, 2.2, 2.5, 3.2, 3.3, 3.4 and 3.12. 4.3 needs 2.4, 3.2, 3.3 and PressureLawsAndTaggedPackets §1.1. 4.4 needs 4.1 and 4.2.
 
 ## Downstream consumers
 
