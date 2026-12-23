@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecisionTreeComplexity~2",
+  "head": "bb06fbef845550f3a4d6285be3d9dd2d75bef25d",
+  "pr": 8104,
+  "folder": "DecisionTreeComplexity",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 132 changed lines since b475b9e. Checked the supplier addition §1.5 (decision trees with values in any set): its definitions against Buhrman-de Wolf §3.1 p. 5 and O'Donnell Def. 3.13-3.14; its four theorems proved by induction in a copy of the file, none closing in one tactic; its Checks and the comparison-tree correspondence recomputed; the three citations of §1.5 by ArithmeticTensorProductFormulaPartVII §§2.1-2.2 resolved clause by clause; ownership against Mathlib, Tau Ceti and six neighbouring roadmaps (none states it). Seeded sample: only 1.5 falls in the change (no locator); the untouched headline inequalities rechecked by brute force for n <= 3. Automatic checks all passed; dependency check 0 problems; section check 0 findings; elaboration 21 sorry warnings and nothing else. Scope: mainstream (Annals 190, TCS 288 checked in Crossref; O'Donnell, CUP 2014). Corrections: description, module docstring, two untouched-text remarks (scope lines calling two main roadmaps open; Tau Ceti record lines).",
+  "text": "610ff916f05de531",
+  "supplier_gaps": "add"
+ }
+}
