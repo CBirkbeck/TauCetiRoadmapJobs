@@ -1,0 +1,1095 @@
+{
+ "roadmap": "TwistedBundlesAndHermitianPencilsPartV",
+ "title": "Twisted bundles and hermitian pencils, part V: Frobenius on jets, the endpoint statements and the exclusion statement",
+ "parent": "TwistedBundlesAndHermitianPencils",
+ "summary": "Serves the Tate conjecture for divisors on surfaces over finite fields and finiteness of Ш with BSD over global function fields (stated given named inputs by DivisorClassesOnSurfacesOverFiniteFields), through TwistedBundlesAndHermitianPencils, which derives the first from its exclusion statement. This part derives the exclusion statement from bounded exponent, the geometric deformation statement and compression, and proves the three endpoint statements of Part IV (good pushes and vanishing over perfect fields, availability of jet templates), whence, with the extraction statement of RankTestsAndBlockApproximationPartII, compression holds unconditionally. Its own lemmas: returns from jets, transport of roots, rounding of charges, a regularity budget, comparison at marked points, stabiliser bundles lifting to jets and a sampler on curves.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Regularity under a fixed pull-back",
+   "targets": [
+    {
+     "id": "0.1",
+     "kind": "theorem",
+     "name": "regularAt_pullback_fixed",
+     "statement": "(a) There is C, depending only on (X, L), (Y, K), f and b, such that f^*M is regular at C for K for every vector bundle M on X regular at b for L; no relation between f^*L and K is assumed. (b) There is C′ such that N ⊗ f^*A is regular at d + C′ for K for every line bundle A on X regular at b for L, every d and every coherent N on Y regular at d for K. Natural home: AlgebraicModuliForArithmeticGeometry Layer 1, after its section on regularity for an ample line bundle.",
+     "hypotheses": [
+      "X, Y proper over noetherian rings",
+      "L ample on X, K ample on Y",
+      "f : Y → X a morphism",
+      "b ∈ ℤ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/RegularPull.lean"
+     },
+     "prerequisites": [
+      "roadmap:AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle, with uniform constants)",
+      "roadmap:SchemeAndStackFoundations §2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "C depends on f",
+       "kind": "non-example",
+       "statement": "X = Y = ℙ¹ over a perfect field of characteristic p, L = K = O(1), b = 0, f_e the e-th Frobenius: O(−1) is regular at 0 and f_e^*O(−1) = O(−p^e) is regular at C iff C ≥ p^e − 1, so no C serves every f_e"
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "for f = id and L = K, C = b works"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Frobenius on jets, good pushes and vanishing on dilated families",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "frobenius_jet_factorisation",
+     "statement": "(i) For a section x of a line bundle on a scheme Y of characteristic p, F_q^{-1}(V(x^m)) = V(x^(mp^q)) (cited, SchemeAndStackFoundations Layer 0, its section on Frobenius on line bundles, (b)); this gives Fr_(q,m), the jet Frobenius X_(jp^q) → X_j and Fr_(q,j,m), cartesian over it. (ii) For a path R of a panel and 1 ≤ j ≤ p^a, F_a of X_j factors as i_j∘ρ for a unique affine ρ : X_j → X, and ρ∘i_j = F_a of X.",
+     "hypotheses": [
+      "k of characteristic p",
+      "U a panel over k, R a path of U",
+      "1 ≤ j ≤ p^a for (ii)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/Frob.lean (thickFrob, thickFrob_sq, frobD, jetFrob, jetFrobD, jetFrobD_sq); HermitianEndpoint/Retreat.lean (exists_retreat, retreat)"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §0.29",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and fibres)",
+      "gap:frobenius-through-a-thickening",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1",
+      "tauceti:AlgebraicGeometry.Scheme.iterateFrobenius_naturality"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "product path",
+       "kind": "computation",
+       "statement": "for X × Spec k[τ]/(τ^j) with j ≤ p^a, ρ = F_a^X ∘ pr_X"
+      },
+      {
+       "name": "j = p^a + 1",
+       "kind": "non-example",
+       "statement": "F_a sends τ to τ^(p^a) ≠ 0 in k[τ]/(τ^(p^a+1)), so no factorisation"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "JetReturn",
+     "statement": "A return for (j, m, a), j ≥ 1 and m ∈ ℕ, is (jet : X_j → X, div : C_(j,m) → D) with ι_R∘jet = (X_j ⊂ 𝒳)∘F_a and (D ⊂ X)∘div = jet∘(C_(j,m) ⊂ X_j); for m = 0, C_(j,0) is empty and div is the empty morphism. (iii) A return exists if j ≤ p^a and m ≤ p^a. (iv) jet∘i_j = F_a^X and i_j∘jet = F_a^(X_j); if m ≥ 1, div∘κ = F_a^D, κ∘div = F_a^(C_(j,m)), and div maps marks to marked points. (v) Composing with the jet Frobenius and Fr_(q,j,m) gives a return for (jp^q, mp^q, q + a).",
+     "hypotheses": [
+      "k of characteristic p",
+      "j ≥ 1, m ∈ ℕ, a ∈ ℕ; m ≥ 1 for the clauses of (iv) with κ and marks",
+      "R a path of a panel U"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Root.lean (Return, return_exists, Return.extend, Return.div_point)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1",
+      "roadmap:RankGapsOnThickCrosses §1.2"
+     ],
+     "api": [
+      {
+       "name": "JetReturn.unique",
+       "role": "uniqueness",
+       "statement": "a return is unique when it exists, ι_R and D ⊂ X being monomorphisms"
+      },
+      {
+       "name": "JetReturn.jet_eq",
+       "role": "construction",
+       "statement": "in (iii) jet is ρ of 1.1(ii)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial return",
+       "kind": "degenerate",
+       "statement": "j = m = 1, a = 0 on the product path: (id_X, id_D)"
+      },
+      {
+       "name": "m = 0",
+       "kind": "degenerate",
+       "statement": "j = 1, m = 0, a = 0: C_(1,0) is empty and (id_X, the empty morphism to D) is the return; the κ clauses of (iv) need m ≥ 1"
+      },
+      {
+       "name": "m ≤ p^a needed",
+       "kind": "non-example",
+       "statement": "j = 1, a = 0, m = 2: D_2 → X pulls x back to x ≠ 0, no factorisation through D"
+      }
+     ]
+    },
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "pushLaws_of_perfectField",
+     "statement": "For every panel U over a perfect field k of characteristic p, the push laws of TwistedBundlesAndHermitianPencilsPartIV §3.1 hold: (flat) vector bundles on D_m are x-flat to order m; (good) for E of rank r on D, for all large q, (Fr_(q,m))_*M is good (3, r·p^(2q)) whenever M|_D ≅ E; (layers) a vector bundle on C_(j,m) is an iterated extension of j copies of i_(j,m)_*(M|_(D_m)); (Frobenius layers) (Fr_(q,j,m))_*M is an iterated extension of j·p^q copies of i_(j,m)_*(Fr_(q,m))_*(M|_(D_(mp^q))). In particular (the formal library's form) the push laws hold over every algebraically closed field of characteristic p.",
+     "hypotheses": [
+      "k perfect of characteristic p",
+      "U a panel over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/PushSpec.lean (PushLaws, PushGood); HermitianEndpoint/PushProof.lean (laws, the instance)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §1.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §1.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §3.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on fibres, the projection formula, ranks and duality of direct images along affine and finite locally free morphisms)",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and fibres)",
+      "roadmap:SchemeAndStackFoundations Layer 2 (its section on divisor sequences and Euler characteristics along nilpotent ideals)",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "roadmap:SchemeAndStackFoundations §3.3",
+      "roadmap:AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle, with uniform constants)",
+      "roadmap:NashBlowups §5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rank r·p^(2q)",
+       "kind": "non-example",
+       "statement": "p^q layers each free of rank r·p^q at the marks give rank r·p^(2q); the variant r·p^q is wrong"
+      },
+      {
+       "name": "perfectness",
+       "kind": "non-example",
+       "statement": "over 𝔽₂(s) the fibre of F_(1*)O at a rational point of a smooth curve has dimension 4, not 2"
+      },
+      {
+       "name": "Euler characteristic",
+       "kind": "computation",
+       "statement": "p = 2, q = 3, r = 1, d = 2, χ(E) = 5: Σ_(i<8)(5 − 2i) = −16 ≤ 384"
+      }
+     ]
+    },
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "dilationLaws_of_perfectField",
+     "statement": "For every dilated family over a perfect field k of characteristic p, the dilation laws of TwistedBundlesAndHermitianPencilsPartIV §3.2 hold: (regular) and (corner) torsion-freeness over the base curve of Frobenius pushes and their restrictions to corners; (positive) acyclicity of (Fr_(q,m))_*M ⊗ H_m^s ⊗ π^*A for 0 < m < s, deg A > 0 and all large q; (negative) no nonzero section of the restriction to a corner twisted by π^*A when deg A < −m·deg Δ, for all large q. In particular (the formal library's form) over every algebraically closed field of characteristic p.",
+     "hypotheses": [
+      "k perfect of characteristic p",
+      "L a dilated family of degree d over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/DilateSpec.lean (TorsionFreeOver, DilateLaws, DilateVanish); HermitianEndpoint/DilateProof.lean (laws, the instance)"
+     },
+     "prerequisites": [
+      "target:0.1",
+      "target:1.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §3.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.2",
+      "roadmap:RankGapsOnThickCrosses §1.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on fibres, the projection formula, ranks and duality of direct images along affine and finite locally free morphisms)",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and fibres)",
+      "roadmap:SchemeAndStackFoundations Layer 2 (its section on divisor sequences and Euler characteristics along nilpotent ideals)",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "roadmap:SchemeAndStackFoundations §3.2",
+      "roadmap:SchemeAndStackFoundations §3.3",
+      "gap:negative-twists-and-kernel-bundles-on-curves",
+      "roadmap:AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle, with uniform constants)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "strict inequality",
+       "kind": "non-example",
+       "statement": "constant dilated family (Δ = O), m = 1, A = O, M = O: the restriction of (Fr_(q,1))_*O to a corner has the section 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Roots, rounding and comparison",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "theorem",
+     "name": "twistedLine_roots",
+     "statement": "(a) For twisted lines T, T₁ and r prime to n, T^r ≅ T₁^r and T^n ≅ T₁^n imply T ≅ T₁ (in every commutative group). (b) If curv T = 1 and T^n = 1, for every r prime to n there is a line bundle M with tl(M)^n ≅ 1 and T ≅ tl(M)^r. (c) In characteristic ℓ, curv T = 1 gives F^*T ≅ T^(ℓ^a) for the absolute ℓ^a-Frobenius.",
+     "hypotheses": [
+      "X a scheme",
+      "n ∈ ℕ",
+      "r prime to n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Root.lean (tl_iso_coprime, neutral_root, neutral_frob)"
+     },
+     "prerequisites": [
+      "roadmap:RankGapsOnThickCrosses §2.2",
+      "roadmap:RankGapsOnThickCrosses §2.3",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and fibres)",
+      "mathlib:Nat.gcd_eq_gcd_ab"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "coprimality",
+       "kind": "non-example",
+       "statement": "in ℤ/4, x = 2, y = 0, r = 2, n = 4: 2x = 2y and 4x = 4y but x ≠ y"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "liftRoot_along_return",
+     "statement": "For a return s for (j, m, a), V on X with V|_D = 1, T with T^n = tl(V^(p^a)) and curv(T|_D) = 1, M on D with tl(M)^n ≅ 1 and T|_D ≅ tl(M)^(p^a), and g ∈ Gerb(X_j) with g^n = 1 and curv T = i_j^*g, some T′ on X_j has curv T′ = g, i_j^*T′ = T and T′|_(C_(j,m)) ≅ tl(div^*M).",
+     "hypotheses": [
+      "k of characteristic p",
+      "p ∤ n",
+      "s a return"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Root.lean (Return.lift_root); Gerbes/LiftRoot.lean (lift_curv)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:6.1",
+      "roadmap:RankGapsOnThickCrosses §2.2",
+      "roadmap:RankGapsOnThickCrosses §2.3",
+      "roadmap:RankGapsOnThickCrosses §2.8",
+      "roadmap:RankGapsOnThickCrosses Conventions (iii)",
+      "roadmap:EtaleCohomologyFoundations §F.0.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "MatchesAt",
+     "statement": "s, T, M match at n if for every q and every g ∈ Gerb(X_(jp^q)) with g^n = 1 and i^*g = (curv T)^(p^q) some T′ has curv T′ = g, i^*T′ = T^(p^q) and T′|_(C_(jp^q,mp^q)) ≅ tl((div∘Fr_(q,j,m))^*M). Theorem: if V|_D = 1, T^n = tl(V^(p^a)) and (curv T)|_D = 1, some M with M^⊗n ≅ O_D matches.",
+     "hypotheses": [
+      "s a return for (j, m, a)",
+      "p ∤ n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Root.lean (Matches, Return.match_line)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:6.1",
+      "target:6.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = 1",
+       "kind": "degenerate",
+       "statement": "T = 1, V = O and M = O_D match"
+      }
+     ]
+    },
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "lattice_rounding",
+     "statement": "In a commutative group with L_1, …, L_β, for n, r ≥ 1 and digits v_i < n, u_i = ⌊v_i r/n⌋ and w_i = v_i r − n u_i satisfy u_i < r, w_i < n and lattice(v)^r·(lattice(u)^(−1))^n = lattice(w).",
+     "hypotheses": [
+      "G a commutative group",
+      "n, r ≥ 1",
+      "v_i < n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Compare.lean (lattice, lattice_round)"
+     },
+     "prerequisites": [
+      "mathlib:Nat.div_add_mod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "witness",
+       "kind": "computation",
+       "statement": "n = 3, r = 2, v = (2, 1): u = (1, 0), w = (1, 2)"
+      },
+      {
+       "name": "ceiling",
+       "kind": "non-example",
+       "statement": "with the ceiling, v = (2), n = 3, r = 2 give u = 2 = r and w = −2"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "IsSmallTwistedLine",
+     "statement": "T is small for (L, n, C) if (T·tl(C))^n = tl(lattice(w)) for digits w_i < n; then (curv T)^n = 1.",
+     "hypotheses": [
+      "X a scheme",
+      "L_1, …, L_β line bundles"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Compare.lean (Small, curvature_pow)"
+     },
+     "prerequisites": [
+      "roadmap:RankGapsOnThickCrosses §2.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "rounding_of_admissible",
+     "statement": "For L_i trivial along D, a return s for (j, m, a), n prime to p and g admissible for (L, n), there are u_i < p^a, T and M with curv T = g, T small for (L, n, lattice(u)^(−1)), M^⊗n ≅ O_D and s, T, M matching at n.",
+     "hypotheses": [
+      "U a panel, R a path",
+      "L_i trivial along D",
+      "p ∤ n"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Compare.lean (rounded)"
+     },
+     "prerequisites": [
+      "target:6.3",
+      "target:7.1",
+      "target:7.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §2.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "twistCost_lattice",
+     "statement": "Twisting by L^(−1) costs at most c if M ⊗ L^(−1) is regular at a + c for every vector bundle M regular at a. For L_1, …, L_β there is c ≥ 0 with: for every N ∈ ℕ and digits v_i < N, twisting by lattice(v)^(−1) costs at most N·c.",
+     "hypotheses": [
+      "X proper over a noetherian ring",
+      "H ample"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Compare.lean (Le, box)"
+     },
+     "prerequisites": [
+      "roadmap:AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle, with uniform constants)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℙ¹",
+       "kind": "computation",
+       "statement": "H = O(1), L = O(1): twisting by O(−1) costs exactly 1"
+      },
+      {
+       "name": "N = 0",
+       "kind": "degenerate",
+       "statement": "for β ≥ 1 there is no digit vector below 0; for β = 0 the empty vector gives lattice O, whose twist costs 0 = 0·c"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "regularityBudget",
+     "statement": "There is D₀ such that for every n ∈ ℕ, every T small for (L, n, C) and every twisted bundle G of finite index with charge curv T: for all large q with p^q ≡ 1 mod n, G ⊗ T^(−p^q) is neutral and F_(q*)V(G ⊗ T^(−p^q)) ⊗ C^(−1) is regular at D₀.",
+     "hypotheses": [
+      "U a panel over k of characteristic p",
+      "L_1, …, L_β line bundles on X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Compare.lean (budget)"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "target:8.1",
+      "roadmap:RankGapsOnThickCrosses §2.3",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on fibres, the projection formula, ranks and duality of direct images along affine and finite locally free morphisms)",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and fibres)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "arithmetic",
+       "kind": "computation",
+       "statement": "(c + 1)(nt + 1) − (d + tnc) = c + nt + 1 − d; c = 2, n = 3, t = 2, d = 7 gives 2"
+      },
+      {
+       "name": "n = 0 or p | n",
+       "kind": "degenerate",
+       "statement": "no q ≥ 1 has p^q ≡ 1 mod n (p^q = 1 for n = 0; 2^q ≢ 1 mod 4), so the clause is empty beyond the threshold 1"
+      }
+     ]
+    },
+    {
+     "id": "8.3",
+     "kind": "theorem",
+     "name": "hits_on_jet",
+     "statement": "For k infinite and every D there is d₁ with: for all j ≥ 1, C on X and vector bundles B of rank a, E of rank e on X_j, if (i_j^*B)^∨ ⊗ C is regular at d₁ and i_j^*E ⊗ C^(−1) at D, then B^⊕e hits E^⊕a at the marks of X_j. In particular (the formal library's form) over every algebraically closed field.",
+     "hypotheses": [
+      "k infinite",
+      "U a panel, R a path"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Compare.lean (compare_jet); LatticeRepresentatives/Jet.lean (eventually_bijective, hit_generated, hit_copies, generated_jet)"
+     },
+     "prerequisites": [
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §20.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle, with uniform constants)",
+      "gap:generation-along-thickenings",
+      "gap:general-position-and-unit-locus-covers"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "finite field",
+       "kind": "non-example",
+       "statement": "over 𝔽₂ on ℙ¹, O → O(1) at the three rational points: Hom has the four elements 0, x, y, x + y; the zero morphism is bijective nowhere and x, y, x + y vanish at (0 : 1), (1 : 0), (1 : 1) respectively"
+      }
+     ]
+    },
+    {
+     "id": "8.4",
+     "kind": "theorem",
+     "name": "samples_of_tracking",
+     "statement": "For k algebraically closed and R with total space smooth of relative dimension 2 over its base, there is d₁ such that: for a return s, jet templates K on C_(j,m) with allowance c, proxy rank a_K and filtration length b_K, T small for (L, n, C), s, T, M matching at n, B of rank a_K on X_j with (i_j^*B)^∨ ⊗ C regular at d₁, the proxy B|_(C_(j,m)) ⊗ div^*M tame (c, a_K) and tracking b_K copies into a model of K, K samples curv T at n.",
+     "hypotheses": [
+      "k algebraically closed of characteristic p",
+      "total space smooth of relative dimension 2",
+      "n ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Compare.lean (compare_samples); HermitianEndpoint/PathLayers.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:3.1",
+      "target:6.3",
+      "target:7.2",
+      "target:8.2",
+      "target:8.3",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §2.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §2.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §2.3",
+      "roadmap:RankGapsOnThickCrosses §2.3",
+      "roadmap:RankGapsOnThickCrosses §2.6",
+      "roadmap:SchemeAndStackFoundations §0.29",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on fibres, the projection formula, ranks and duality of direct images along affine and finite locally free morphisms)",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and fibres)"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "multiplicity",
+       "kind": "computation",
+       "statement": "the jet Frobenius has rank p^(3q) = p^q (jet direction) · p^(2q) (surface)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Stabilisers, the sampler and availability",
+   "targets": [
+    {
+     "id": "9.1",
+     "kind": "theorem",
+     "name": "stabiliserBundles",
+     "statement": "For finitely many line bundles L_i on X there is A of rank 2 such that for every e, with r = p^e, there are S of rank 3r and 0 → O^⊕r → S → A^⊕r → 0 such that for every 1 ≤ j ≤ r and L in the subgroup generated by the L_i, some vector bundle of rank 3r on X_j has closed fibre ≅ S ⊗ L.",
+     "hypotheses": [
+      "U a panel over k of characteristic p",
+      "R a path of U"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/SteinerBundles/Theorem.lean (stabilizers)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "gap:general-position-and-unit-locus-covers",
+      "gap:deformation-with-fixed-determinant",
+      "roadmap:SchemeAndStackFoundations Layer 0 (its section on Frobenius on line bundles, thickenings and fibres)",
+      "mathlib:Matrix.det"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "square-zero determinant",
+       "kind": "computation",
+       "statement": "over k[τ]/(τ²), det(1 + τa) = 1 for a = (3 5; 7 −3) and 1 + 7τ for a = (3 5; 7 4)"
+      }
+     ]
+    },
+    {
+     "id": "9.2",
+     "kind": "theorem",
+     "name": "shiftedStabilisers",
+     "statement": "For every d₁ there is D₁ such that for all a, 1 ≤ j ≤ p^a and digits u_i < p^a, with C = lattice(u)^(−1), some B of rank 3p^a on X_j has (i_j^*B)^∨ ⊗ C regular at d₁ and i_j^*B ⊗ C^(−1) of bound D₁.",
+     "hypotheses": [
+      "U a panel, R a path",
+      "L_1, …, L_β line bundles"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/Proof.lean (shifted)"
+     },
+     "prerequisites": [
+      "target:9.1",
+      "roadmap:RankGapsOnThickCrosses §2.6",
+      "roadmap:RankGapsOnThickCrosses §3.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "10.1",
+     "kind": "theorem",
+     "name": "curveSampler",
+     "statement": "For k algebraically closed, Z integral smooth projective of dimension 1 with g = 1 − χ(O_Z) and closed points z_1, …, z_μ, there are N and C with: for all large r and every finite family of degree-0 line bundles M_i, some vector bundle V of rank r^N with r·deg V = r^N·C tracks r^N copies of every M_i at the z.",
+     "hypotheses": [
+      "k algebraically closed",
+      "Z an integral smooth projective curve",
+      "μ ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/JacobianSampling/Theorem.lean (exists_sampler)"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §3.2",
+      "roadmap:SchemeAndStackFoundations §3.3",
+      "gap:negative-twists-and-kernel-bundles-on-curves",
+      "gap:simultaneously-nonspecial-twists"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degree",
+       "kind": "computation",
+       "statement": "r = 3, g = 1, N = 2: rank 9, degree 6, r·deg V = 18 = r^N·N·g"
+      },
+      {
+       "name": "ℙ¹",
+       "kind": "degenerate",
+       "statement": "g = 0, N = 1, C = 0: V = syz(A)^∨ ⊗ O(−1) of rank r and degree 0"
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "kind": "definition",
+     "name": "IsCloud",
+     "statement": "A cloud with (c, r, y) on D is a vector bundle V of rank y with r·deg V ≤ y·c tracking y copies of a degree-0 line bundle at the marked points. For k algebraically closed and D smooth, there are N and c ≥ 0 with: for all large r and every finite family of degree-0 M_i, some cloud with (c, r, r^N) tracks r^N copies of each M_i.",
+     "hypotheses": [
+      "U a panel with D smooth over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Tame.lean (Cloud, cloud_line, sampler)"
+     },
+     "prerequisites": [
+      "target:10.1",
+      "roadmap:RankGapsOnThickCrosses §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "line bundle",
+       "kind": "degenerate",
+       "statement": "a degree-0 line bundle is a cloud with (c, r, 1) for c ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "kind": "theorem",
+     "name": "payload_tame",
+     "statement": "For k algebraically closed and D smooth, for all b, c there is C ≥ 3 such that for every return s for (j, m, a), cloud V with (c, p^a, y) and B of rank r on X_j with i_j^*B ⊗ L^(−1) of bound b for some L trivial along D, the payload div^*V ⊗ B|_(C_(j,m)) and every module isomorphic to it is tame (C, y·r).",
+     "hypotheses": [
+      "k algebraically closed",
+      "D smooth over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/LatticeRepresentatives/Tame.lean (cloud_regular, Return.tracks, tame)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.1",
+      "target:10.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §1.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §2.1",
+      "roadmap:RankGapsOnThickCrosses §2.6",
+      "roadmap:RankGapsOnThickCrosses §3.1",
+      "roadmap:SchemeAndStackFoundations §3.3",
+      "roadmap:SchemeAndStackFoundations Layer 2 (its section on top cohomology, Euler characteristics under injections and generically bijective maps)",
+      "roadmap:AlgebraicModuliForArithmeticGeometry Layer 1 (its section on regularity for an ample line bundle, with uniform constants)"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "11.1",
+     "kind": "theorem",
+     "name": "availability",
+     "statement": "For every algebraically closed k of characteristic p, every panel U, every path R whose total space is smooth of relative dimension 2 over its base, with X and D smooth, and all L_1, …, L_β trivial along D, there are c ≥ 3 and A such that (R, L) is abundant with (c, A) (TwistedBundlesAndHermitianPencilsPartIV §2.4).",
+     "hypotheses": [
+      "k algebraically closed of characteristic p",
+      "total space smooth of relative dimension 2",
+      "X, D smooth",
+      "L_i trivial along D"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "HermitianEndpoint/Spec.lean (Admissible, Samples, Abundant, Available); HermitianEndpoint/Proof.lean (scale, abundant, the instance)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:7.3",
+      "target:8.4",
+      "target:9.2",
+      "target:10.2",
+      "target:10.3",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §2.4",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartII Conventions (i)",
+      "mathlib:exists_nat_pow_near"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scale",
+       "kind": "computation",
+       "statement": "p = 2, r₀ = 3, β = 2, N = 1: A = 15, h = 2, r = 16, 768 ≤ 2^15"
+      },
+      {
+       "name": "summand p",
+       "kind": "non-example",
+       "statement": "with A = t·max(β, N + 2) = 9, 3·16·16 = 768 > 2^9"
+      }
+     ]
+    },
+    {
+     "id": "11.2",
+     "kind": "theorem",
+     "name": "compression_unconditional",
+     "statement": "(a) The three endpoint statements of Part IV (availability §2.4, good pushes §3.1, vanishing on dilated families §3.2) hold. (b) The compression statement Comp(k) of TwistedBundlesAndHermitianPencilsPartIV §12.1 holds with no hypothesis for every algebraically closed k of characteristic p, and so does its geometric form (U.X smooth, compressed of degree A in the sense of RankGapsOnThickCrossesPartII §15.2); route: the extraction statement holds over k by RankTestsAndBlockApproximationPartII §§4.1–4.4 and 6.4, and Part IV §12.1 derives Comp(k) from the four and the geometric form from Comp(k).",
+     "hypotheses": [
+      "k algebraically closed of characteristic p",
+      "U.X smooth over k",
+      "Δ deformation data for U"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Assembly/TateSurface.lean (Endpoint.PushGood.functionBSD, Endpoint.DilateVanish.functionBSD, Endpoint.Available.functionBSD, Coding.Extraction.functionBSD, Carrier.Compression.functionBSD)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:4.1",
+      "target:11.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV Conventions (v)",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.3",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §2.4",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §3.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §3.2",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §12.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.2",
+      "roadmap:TwistedBundlesAndHermitianPencils Conventions (iii)",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.4",
+      "roadmap:RankGapsOnThickCrossesPartII §15.2",
+      "roadmap:RankTestsAndBlockApproximationPartII §4.1",
+      "roadmap:RankTestsAndBlockApproximationPartII §4.2",
+      "roadmap:RankTestsAndBlockApproximationPartII §4.3",
+      "roadmap:RankTestsAndBlockApproximationPartII §4.4",
+      "roadmap:RankTestsAndBlockApproximationPartII §6.4"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The exclusion statement from bounded exponent",
+   "targets": [
+    {
+     "id": "12.1",
+     "kind": "theorem",
+     "name": "brauerImage_killed_of_notBad",
+     "statement": "Given injectivity at the generic point: for a level L = (N, g, c) of a board B, a root datum ζ of order N on X, g carrying the pair class u·v along ζ and L not bad at x, (|x|·u)·exp_ζ(π v) = 0 in H²(X, 𝔾_m).",
+     "hypotheses": [
+      "k a field of characteristic p",
+      "B a board over k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BoundedGerbeExponent/Arithmetic.lean (br_kill)"
+     },
+     "prerequisites": [
+      "roadmap:TwistedBundlesAndHermitianPencils §3.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.3",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.4",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.3",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.4",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.7",
+      "roadmap:RankGapsOnThickCrosses §1.3",
+      "roadmap:RankGapsOnThickCrosses §2.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "N = 1",
+       "kind": "degenerate",
+       "statement": "the only level is (1, 1, 1) and the conclusion is 0 = 0"
+      }
+     ]
+    },
+    {
+     "id": "12.2",
+     "kind": "theorem",
+     "name": "bound_of_boundedExponent",
+     "statement": "Given injectivity at the generic point and compression: for ℓ ≠ p, B with bounded exponent, Δ for the panel of B sufficient at every ℓ^t and f an endomorphism of the pair with underlying morphism Q, the bound holds for (f, ℓ, q_B) with constant κ·c_Δ.",
+     "hypotheses": [
+      "k algebraically closed of characteristic p",
+      "ℓ ≠ p prime",
+      "B a board with bounded exponent"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BoundedGerbeExponent/Arithmetic.lean (bound_of_exponent)"
+     },
+     "prerequisites": [
+      "target:12.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §3.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.3",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.4",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §0.3",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §12.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §24.2",
+      "roadmap:RankGapsOnThickCrosses §1.3",
+      "roadmap:RankGapsOnThickCrosses §2.8",
+      "roadmap:RankGapsOnThickCrossesPartII §15.2",
+      "roadmap:RankGapsOnThickCrossesPartII §15.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "b ≥ 1",
+       "kind": "characterisation",
+       "statement": "x ≠ 0 and c_Δ ≥ 1 give b = |x|·c_Δ ≥ 1"
+      }
+     ]
+    },
+    {
+     "id": "12.3",
+     "kind": "theorem",
+     "name": "exclusionStatement_of_boundedExponent",
+     "statement": "Given injectivity at the generic point, compression and the geometric deformation statement: if every board over every algebraically closed field of characteristic p has bounded exponent, Excl(p) holds. The formal library's form: with bounded exponent in every prime characteristic, Excl(p) for every p.",
+     "hypotheses": [
+      "p a prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BoundedGerbeExponent/Arithmetic.lean (exclusion_of_boundedExponent); SurfaceTate/Exclusion.lean (Bound, Exclusion)"
+     },
+     "prerequisites": [
+      "target:12.2",
+      "roadmap:TwistedBundlesAndHermitianPencils §3.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.3",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.4",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.5",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §12.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §25.1",
+      "roadmap:RankGapsOnThickCrosses §1.2",
+      "roadmap:RankGapsOnThickCrosses §1.4",
+      "roadmap:RankGapsOnThickCrossesPartII §15.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "12.4",
+     "kind": "theorem",
+     "name": "exclusionStatement_of_sevenInputs",
+     "statement": "Given the expansion law, the push law, the detector and recipe exclusions with their planar input, the score gap, injectivity at the generic point, compression and the geometric deformation statement, Excl(p) holds.",
+     "hypotheses": [
+      "p a prime"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "BoundedGerbeExponent/UniformBound.lean (boundedExponent, exclusion); Assembly/TateSurface.lean (SurfaceTate.Exclusion.functionBSD)"
+     },
+     "prerequisites": [
+      "target:12.3",
+      "roadmap:RankGapsOnThickCrossesPartII §8.3",
+      "roadmap:RankGapsOnThickCrossesPartII §14.3",
+      "roadmap:RankGapsOnThickCrossesPartII §15.1",
+      "roadmap:RankGapsOnThickCrossesPartII §15.3",
+      "roadmap:RankTestsAndBlockApproximation §6.2",
+      "roadmap:RankTestsAndBlockApproximation §8.7",
+      "roadmap:PlanarPricesInPositiveCharacteristic §6.4",
+      "roadmap:TwistedBundlesAndHermitianPencils §3.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.5",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIV §12.1",
+      "roadmap:TwistedBundlesAndHermitianPencilsPartIII §25.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencils",
+   "sections": [
+    "Conventions (ii)",
+    "Conventions (iii)",
+    "§3.1",
+    "§4.1",
+    "§4.3",
+    "§4.4",
+    "§4.5"
+   ],
+   "what": "surfaces and curves over k, root data, injectivity at the generic point, Frobenius germs, pairs, curve-zero classes and the bound, the exclusion statement"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartII",
+   "sections": [
+    "Conventions (i)"
+   ],
+   "what": "line bundles trivial along a closed subscheme"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartIII",
+   "sections": [
+    "20.1",
+    "20.2",
+    "24.1",
+    "24.2",
+    "25.1"
+   ],
+   "what": "paths and jets, dilated families, deformation data, sufficiency, the geometric deformation statement"
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencilsPartIV",
+   "sections": [
+    "Conventions",
+    "§0.3",
+    "§0.4",
+    "§1.1",
+    "§1.2",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.4",
+    "§3.1",
+    "§3.2",
+    "§12.1"
+   ],
+   "what": "C_(j,m) and its Frobenius maps, carried pair classes, x-flat, fit and good modules, iterated extensions and hits, jet templates, admissibility, sampling, availability, push and dilation laws, the extraction statement as a definition, compression from the three endpoint statements and the extraction statement, and its geometric form"
+  },
+  {
+   "roadmap": "RankGapsOnThickCrosses",
+   "sections": [
+    "Conventions (ii)",
+    "Conventions (iii)",
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.2",
+    "§2.3",
+    "§2.6",
+    "§2.8",
+    "§3.1"
+   ],
+   "what": "flags, panels, boards, the cochain model, bounds, lifting of roots and levels, the rules applied"
+  },
+  {
+   "roadmap": "RankGapsOnThickCrossesPartII",
+   "sections": [
+    "§8.3",
+    "§14.3",
+    "§15.1",
+    "§15.2",
+    "§15.3"
+   ],
+   "what": "expansion law, score gap, push law, compressed families, bounded exponent"
+  },
+  {
+   "roadmap": "RankTestsAndBlockApproximation",
+   "sections": [
+    "§6.2",
+    "§8.7"
+   ],
+   "what": "recipe and detector exclusions, inputs of 12.4"
+  },
+  {
+   "roadmap": "RankTestsAndBlockApproximationPartII",
+   "sections": [
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.4",
+    "§6.4"
+   ],
+   "what": "goodness of codes over every field and extractors over fields with at least 2d elements: the extraction statement of TwistedBundlesAndHermitianPencilsPartIV over algebraically closed fields, for 11.2"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "sections": [
+    "§6.4"
+   ],
+   "what": "price systems with Euclidean wires, input of 12.4"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.29",
+    "Layer 0 (its section on fibres, the projection formula, ranks and duality of direct images along affine and finite locally free morphisms)",
+    "Layer 0 (its section on Frobenius on line bundles, thickenings and fibres)",
+    "§2.6",
+    "Layer 2 (its section on étale direct images along integral morphisms)",
+    "Layer 2 (its section on divisor sequences and Euler characteristics along nilpotent ideals)",
+    "Layer 2 (its section on top cohomology, Euler characteristics under injections and generically bijective maps)",
+    "§3.2",
+    "§3.3",
+    "§4.6"
+   ],
+   "what": "scheme Frobenius, affine direct images, Frobenius on thickenings, Serre vanishing, divisor sequences, top cohomology, curves; and the six added sections of the gaps"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometry",
+   "sections": [
+    "Layer 1 (its section on regularity for an ample line bundle, with uniform constants)"
+   ],
+   "what": "regularity, bounds and the rules"
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§F.0.4"
+   ],
+   "what": "topological invariance of the étale site"
+  },
+  {
+   "roadmap": "NashBlowups",
+   "sections": [
+    "§5.3"
+   ],
+   "what": "freeness of the Frobenius pushforward at a smooth closed point over a perfect field"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "what": "states the Tate conjecture for divisors on surfaces over finite fields and BSD over global function fields given named inputs (its §§9.1, 10.3, 10.5, 10.7 and 10.8); 12.3 and 12.4 with TwistedBundlesAndHermitianPencils §§5.2 and 5.3(b) account for the step of the formal library's route from seven inputs to the strong form (prose only)"
+  },
+  {
+   "roadmap": "any later roadmap",
+   "what": "regularity under a fixed pull-back (0.1), push and dilation laws over perfect fields (3.1, 4.1), the curve sampler (10.1), unconditional compression (11.2) and the added SchemeAndStackFoundations sections"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "frobenius-through-a-thickening",
+   "title": "Frobenius through a thickening",
+   "neededBy": [
+    "1.1"
+   ],
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 0. Let Y be a scheme of characteristic p and Z ⊂ Y a closed subscheme whose ideal I has s^(p^a) = 0 for every local section s of I (for instance I locally generated by sections whose p^a-th powers vanish). Then the a-th absolute Frobenius F_a^Y factors uniquely as Y → Z → Y through the inclusion i; the factor ρ is affine and a universal homeomorphism, and ρ∘i = F_a^Z. Route: F_a^Y is s ↦ s^(p^a) on sections and kills I, so it factors through Z, uniquely as i is a monomorphism; ρ∘i = F_a^Z by naturality of Frobenius and cancellation; ρ is affine since i∘ρ is and i is separated. Needs §0.29. Checks: on Spec k[τ]/(τ^j) with j ≤ p^a, ρ is the inclusion of the residue field composed with the p^a-power map; for j = p^a + 1 no factorisation exists, F_a sending τ to τ^(p^a) ≠ 0. Tau Ceti's exists_comp_SpecMap_quotient_mk_eq_iterateFrobenius is the affine square-zero case. It differs from §0.26, where some power of the Frobenius of an 𝔽_p-scheme of finite type factors through a finite universal homeomorphism onto it, with no control of the exponent: here the scheme is arbitrary and the exponent is the a of the hypothesis, as 1.1(ii) needs for j ≤ p^a.",
+   "needs": "The factorisation of the iterated absolute Frobenius through a closed subscheme whose ideal has vanishing p^a-th powers, for every scheme.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 0: schemes and morphisms"
+  },
+  {
+   "slug": "general-position-and-unit-locus-covers",
+   "title": "General position and covers by unit loci",
+   "neededBy": [
+    "8.3",
+    "9.1"
+   ],
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 2. (a) Let Z be a scheme over an infinite field k, M and N vector bundles of the same rank with M^∨ ⊗ N globally generated, and z_1, …, z_μ points. Some global morphism M → N is bijective at every z_i: at each z_i the determinant of Σ_l c_l·φ_l, φ_l generating sections, is a nonzero polynomial over κ(z_i); writing its coefficients in a basis of κ(z_i) over k gives a nonzero polynomial over k, and some c ∈ k^s avoids the zeros of all μ of them. (b) Let Z be noetherian of dimension δ with an ample line bundle and M_1, …, M_ν line bundles. Some sections s_0, …, s_δ of a positive power of the ample bundle have affine non-vanishing loci covering Z and trivialising every M_i (prime avoidance on generic points, by induction on the dimension of the part not yet covered; a line bundle is trivial near finitely many points of an affine open); when Z is separated the Čech complex of this cover computes the cohomology of quasi-coherent modules. Needs §2.6. Checks: over 𝔽₂, on ℙ¹ with M = O, N = O(1) and the three rational points, no morphism is bijective at all three, so k infinite is needed in (a).",
+   "needs": "General position for morphisms of vector bundles at finitely many points over an infinite field, and covers by δ + 1 affine unit loci of an ample bundle trivialising finitely many line bundles.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 2: sites and scheme cohomology"
+  },
+  {
+   "slug": "generation-along-thickenings",
+   "title": "Generation along thickenings",
+   "neededBy": [
+    "8.3"
+   ],
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 2. A quasi-coherent module that is an iterated extension of globally generated modules with vanishing H¹ is globally generated with vanishing H¹: for 0 → A → M → B → 0, H⁰(M) → H⁰(B) is onto as H¹(A) = 0, so generating sections of B lift and, with those of A, generate M, and H¹(M) = 0 lies between H¹(A) and H¹(B). Consequently, for a function t on a scheme Y that is a nonzerodivisor in every local ring, a vector bundle on V(t^j) whose restriction to V(t) is globally generated with vanishing H¹ is globally generated with vanishing H¹: multiplication by t^i identifies the restriction with the i-th layer of the t-adic filtration. Needs §2.6. Check: on V(t²) ⊂ 𝔸¹ × ℙ¹ (t the coordinate of 𝔸¹), O(1) restricts to O(1) on ℙ¹, globally generated with H¹ = 0, and its two layers are O(1).",
+   "needs": "Global generation and vanishing of H¹ for iterated extensions, and their transfer from V(t) to V(t^j) for a nonzerodivisor function t.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 2: sites and scheme cohomology"
+  },
+  {
+   "slug": "negative-twists-and-kernel-bundles-on-curves",
+   "title": "Negative twists and kernel bundles on curves",
+   "neededBy": [
+    "4.1",
+    "10.1"
+   ],
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 3. (a) For Z proper over a field, integral and of dimension 1, and a vector bundle E, there is c ∈ ℤ such that E ⊗ N has no nonzero section for every line bundle N with deg N ≤ c (embed E ⊗ A^(−m) in a trivial bundle for an ample A; a line bundle of negative degree on an integral proper curve has no nonzero section). (b) For Z proper over k and coherent M, syz(M) is the kernel of H⁰(Z, M) ⊗_k O_Z → M, onto exactly when M is globally generated. For 0 → M′ → M → M″ → 0 exact with H¹(M′) = 0, 0 → syz M′ → syz M → syz M″ is exact, onto at every point where evaluation on M′ is onto and bijective where it is bijective (snake lemma). For A globally generated of rank e with h⁰(A) = h, syz(A) is a vector bundle of rank h − e with determinant (det A)^(−1), so its dual has degree deg A when dim Z ≤ 1. For a k-point z that is an effective Cartier divisor, a line bundle A and r ≥ 1, syz(A/A(−rz)) is an iterated extension of r copies of O(−z) (projection to the coefficient of 1 in a local basis 1, s, …, s^(r−1): image O(−z), kernel the case r − 1). Needs §3.3. Checks: r = 1 gives syz(k(z)) = O(−z); r = 2 gives 0 → O(−z) → syz → O(−z) → 0, determinant O(−2z).",
+   "needs": "Vanishing of sections after very negative twists on integral proper curves, and kernel bundles of evaluation with their exactness, rank, determinant and the structure of syz(A/A(−rz)).",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 3: curves, divisors and Picard objects"
+  },
+  {
+   "slug": "simultaneously-nonspecial-twists",
+   "title": "Simultaneously nonspecial twists",
+   "neededBy": [
+    "10.1"
+   ],
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 3. On a smooth proper geometrically connected curve of genus g over an algebraically closed field, for finitely many line bundles L_i and δ ∈ ℤ with deg L_i + δ ≥ g − 1 for every i, some line bundle A of degree δ has H¹(L_i ⊗ A) = 0 for every i. Route: take A of large degree and subtract points one at a time, each outside the base loci of the L_i ⊗ A, which have degree ≥ g and so nonzero sections; then H¹(L_i ⊗ A(−P)) injects into H¹(L_i ⊗ A) = 0. Needs §§3.2 and 3.3. Check: on an elliptic curve with L_1 = O and δ = 0, A = O(P − Q) with P ≠ Q works and A = O does not.",
+   "needs": "One twist of prescribed degree making finitely many line bundles nonspecial on a curve over an algebraically closed field.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 3: curves, divisors and Picard objects"
+  },
+  {
+   "slug": "deformation-with-fixed-determinant",
+   "title": "Deformation with fixed determinant",
+   "neededBy": [
+    "9.1"
+   ],
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 4. Let Z ⊂ Z′ be defined by a quasi-coherent ideal I with I² = 0, E a vector bundle of rank r ≥ 1 on Z and Λ′ a line bundle on Z′ with Λ′|_Z ≅ det E. If the Čech group H²(𝔘, End⁰(E) ⊗ I) vanishes for an affine open cover 𝔘 of Z′ with affine intersections (End⁰ the kernel of the trace; for Z′ separated, H²(Z, End⁰(E) ⊗ I)), there is a vector bundle E′ on Z′ with E′|_Z ≅ E and det E′ ≅ Λ′ compatibly. Route: lift E on each open with determinant Λ′, choose gluings with the prescribed determinants (the trace End(E) ⊗ I → I is onto), and correct their cocycle defect, a 2-cocycle of traceless endomorphisms, by a traceless cochain, since det(1 + a) = 1 + tr a for a with coefficients in I. Needs §4.6. Check: over k[τ]/(τ²), det(1 + τa) = 1 + τ·tr a.",
+   "needs": "Lifting of a vector bundle along a square-zero thickening with prescribed determinant when the Čech H² of traceless endomorphisms twisted by the ideal vanishes.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 4: deformations, formal schemes, models and alterations"
+  }
+ ]
+}
