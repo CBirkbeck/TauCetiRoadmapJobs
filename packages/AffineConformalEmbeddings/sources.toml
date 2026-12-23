@@ -169,3 +169,21 @@ status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
 cited_for = ["Downstream consumers"]
+
+[[source]]
+id = "BiswasMukhopadhyay"
+authors = "Indranil Biswas, Swarnava Mukhopadhyay"
+title = "Torsors on moduli spaces of principal G-bundles on curves"
+year = 2024
+arxiv = "2404.12877v1"
+locator_scheme = "section"
+locator = "Section 2.2"
+url = "https://arxiv.org/abs/2404.12877v1"
+fetched_from = "https://arxiv.org/pdf/2404.12877v1"
+fetched_at = "2026-12-23T02:18:31Z"
+sha256 = "b4dfa5c9c25434a84e709320edbec8ac3537f9994efba18dfaa7cc3838d4c23d"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-23"
+version_note = "arXiv v1"
+cited_for = ["3.3"]

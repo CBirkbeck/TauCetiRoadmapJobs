@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AffineConformalEmbeddings~2",
+  "head": "09f294e60a2067d52bc364030ab6ebbf6ffb237f",
+  "pr": 7705,
+  "folder": "AffineConformalEmbeddings",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review. Earlier R01-R03 repaired, R04 deferred (D01), now resolved and raised as R01: the head of #6778 moved the braided extension/local-module equivalence into the new roadmap FiniteTypeAVOARealization (its 0.5), which this folder can cite. All 15 sampled targets checked; 22 locators in 9 sources read; the three restriction tables recomputed (Kac-Peterson for C3 and G2 at level 4, S^V b = b S^U to 1e-15, with two controls); 16 supplier citations resolved on main and at the head of #7192; Suggested.lean elaborates with three sorry warnings only. Automatic checks: none failed; dependency check 0 problems, section check 0 findings, citation-sign reader 0 problems.",
+  "text": "9014eeb9c49b5936",
+  "supplier_gaps": "add"
+ }
+}
