@@ -1,0 +1,1977 @@
+{
+ "roadmap": "FluidMechanicsAndKineticTheoryDictionary",
+ "title": "Fluid mechanics and kinetic theory, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the objects in which recent research on vortices, steady flows, planar MHD, shear-flow stability, passive scalars, Rayleigh–Bénard convection, geometric hydrodynamics and collisional kinetic equations states its main theorems: axisymmetric fields, swirl, Stokes stream function and axisymmetric Biot–Savart kernel, point-vortex system, vortex filaments, Kelvin–Saffman speed; steady Euler flows, incompressible ideal MHD, Kelvin–Stuart vortices, locally radial flows, Rayleigh operator, inviscid damping; torus Sobolev norms, transport, advection–diffusion and Leray–Hopf solutions on flat tori, exponential mixing, anomalous dissipation, Batchelor laws; Rayleigh and Prandtl numbers, Rayleigh–Bénard convection, long-time averages, Nusselt number; the L² distance on volume-preserving diffeomorphisms; collision kernels and operators with and without cutoff, homogeneous Boltzmann equation, finite momentum transfer, Landau kernel and equation, linearized Boltzmann operator, Boltzmann–Langevin and tilted Boltzmann equations. Each with computed Checks; no theorem of the papers. Three sections are added to suppliers: Reynolds numbers (IncompressibleFluids Layer 4), Maxwellians of every mass (HardSphereDynamicsAndKineticLimits Layer 9) and collision increments with the collision measure (HardSphereDynamicsAndKineticLimits Layer 10).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Axisymmetric flows, point vortices and vortex rings",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "TauCeti.IsAxisymmetricField",
+     "statement": "A scalar field f on ℝ² (about a centre c) or ℝ³ (about an axis c + ℝa, |a| = 1) is axisymmetric if f(c + R(x − c)) = f(x) for every rotation R about the centre/axis; a vector field u is axisymmetric if u(c + R(x − c)) = R u(x); a time-dependent field if so at each time. Components u_r, u_θ (, u_z) in cylindrical coordinates; radial means u_θ = 0.",
+     "hypotheses": [
+      "n ∈ {2, 3}",
+      "centre c ∈ ℝ² or axis through c with unit direction a"
+     ],
+     "locator": {
+      "source": "CCSV26",
+      "where": "Section 1.1, (1.4)–(1.5), pp. 2–3; GS24 Section 2.1, (2.1), pp. 7–8"
+     },
+     "prerequisites": [
+      "mathlib:Orientation.rotation",
+      "mathlib:LinearIsometryEquiv",
+      "tauceti:Orientation.circularFlow",
+      "roadmap:CompressibleEulerEquations §1.2",
+      "roadmap:CompressibleEulerEquations §1.3",
+      "roadmap:IncompressibleFluids §6.1"
+     ],
+     "api": [
+      {
+       "name": "components_characterisation",
+       "role": "characterisation",
+       "statement": "u is axisymmetric iff its cylindrical components depend only on (r, z) off the axis and u is equivariant on the axis."
+      },
+      {
+       "name": "circularFlow_axisymmetric",
+       "role": "compatibility",
+       "statement": "Orientation.circularFlow ρ is the planar axisymmetric field with u_r = 0, u_θ(r) = rρ(r²); every swirl-only planar axisymmetric field is one."
+      },
+      {
+       "name": "linear_space",
+       "role": "structure",
+       "statement": "Axisymmetric fields form a linear space closed under products with axisymmetric scalars; div and planar vorticity of C¹ axisymmetric fields are axisymmetric."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rotation_and_identity",
+       "kind": "computation",
+       "statement": "x^⊥ and x are axisymmetric about 0 with (u_r, u_θ) = (0, r) and (r, 0); a nonzero constant field is not."
+      },
+      {
+       "name": "space_examples",
+       "kind": "computation",
+       "statement": "e₃ and (−x₂, x₁, 0) are axisymmetric about the x₃-axis; e₁ is not."
+      },
+      {
+       "name": "vanish_at_centre",
+       "kind": "degenerate",
+       "statement": "A continuous planar axisymmetric field vanishes at the centre; in space it is parallel to the axis on the axis."
+      },
+      {
+       "name": "compressible_euler_action",
+       "kind": "compatibility",
+       "statement": "Rotations act on classical solutions of the full compressible Euler system (CompressibleEulerEquations §1.3 with w = 0, a = 0); axisymmetric data are the fixed points."
+      },
+      {
+       "name": "polar_div_curl",
+       "kind": "computation",
+       "statement": "div u = r⁻¹∂_r(r u_r), ω = r⁻¹∂_r(r u_θ); for x: 2 and 0; for x^⊥: 0 and 2."
+      },
+      {
+       "name": "radial_two_meanings",
+       "kind": "non-example",
+       "statement": "A radial field u_r(r)e_r is a gradient; the radial stream functions of §2.4 give fields with u_r = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "TauCeti.swirlVelocity",
+     "statement": "For an axisymmetric velocity field the swirl is u_θ e_θ with u_θ = u·e_θ (e_θ = J(x − c)/|x − c| in the plane, a × x_h/|x_h| in space); swirl-free means u_θ = 0; u_θ is a speed, u_θ/r the angular speed.",
+     "hypotheses": [
+      "u axisymmetric (1.1)"
+     ],
+     "locator": {
+      "source": "CCSV26",
+      "where": "(1.4) and (1.7), pp. 2–3"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:IncompressibleFluids §4.3",
+      "roadmap:IncompressibleFluids §6.2",
+      "tauceti:Orientation.lambOseenVelocity",
+      "roadmap:CompressibleEulerEquations §1.2"
+     ],
+     "api": [
+      {
+       "name": "circulation",
+       "role": "evaluation",
+       "statement": "The circulation round the circle of radius r is 2πr u_θ(r)."
+      },
+      {
+       "name": "decomposition",
+       "role": "structure",
+       "statement": "The swirl and u − u_θ e_θ are axisymmetric."
+      }
+     ],
+     "tests": [
+      {
+       "name": "rigid_rotation",
+       "kind": "computation",
+       "statement": "x^⊥ has u_θ = r, angular speed 1."
+      },
+      {
+       "name": "point_vortex_lamb_oseen",
+       "kind": "compatibility",
+       "statement": "ΓK₂ has u_θ = Γ/(2πr); the Lamb–Oseen velocity has u_θ = (Γ/(2πr))(1 − e^(−r²/(4νt)))."
+      },
+      {
+       "name": "compressible_swirl_equation",
+       "kind": "computation",
+       "statement": "Planar axisymmetric barotropic Euler: ∂_t u_θ + u_r∂_r u_θ + r⁻¹u_θu_r = 0 and the centripetal term r⁻¹u_θ² (CCSV26 (1.7))."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "TauCeti.IsAxisymmetricWithoutSwirl",
+     "statement": "A vector field on ℝ³ is axisymmetric without swirl if axisymmetric about an axis with u_θ = 0, u = u_r(r,z)e_r + u_z(r,z)e_z; equivalently equivariant under rotations about the axis and reflections in planes containing it. Its vorticity is ω_θ e_θ with ω_θ = ∂_z u_r − ∂_r u_z.",
+     "hypotheses": [
+      "u : ℝ³ → ℝ³"
+     ],
+     "locator": {
+      "source": "GS24",
+      "where": "(2.1), p. 8"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:IncompressibleFluids §6.1",
+      "mathlib:crossProduct"
+     ],
+     "api": [
+      {
+       "name": "reflection_equivalence",
+       "role": "characterisation",
+       "statement": "Equivariance under a reflection S in a plane through the axis forces u_θ = 0, since e_θ(Sx) = −S e_θ(x)."
+      },
+      {
+       "name": "divergence",
+       "role": "evaluation",
+       "statement": "div u = r⁻¹∂_r(r u_r) + ∂_z u_z."
+      }
+     ],
+     "tests": [
+      {
+       "name": "strain",
+       "kind": "computation",
+       "statement": "e₃ and (x₁, x₂, −2x₃) are swirl-free axisymmetric and divergence-free; (−x₂, x₁, 0) has swirl r and is reversed by the reflection in {x₂ = 0}."
+      },
+      {
+       "name": "vorticity_sign",
+       "kind": "computation",
+       "statement": "u = (0, 0, x₁² + x₂²) has curl −2r e_θ, so ω_θ = −2r."
+      },
+      {
+       "name": "invariance",
+       "kind": "characterisation",
+       "statement": "The class is a linear space preserved by rotations, reflections through the axis and translations along it."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "TauCeti.IsStokesStreamFunction",
+     "statement": "For u = u_r e_r + u_z e_z divergence-free and swirl-free on {r > 0}, a Stokes stream function is ψ(r, z) with u_r = −r⁻¹∂_zψ, u_z = r⁻¹∂_rψ; it solves −∂_r(r⁻¹∂_rψ) − r⁻¹∂_z²ψ = ω_θ. The axisymmetric Biot–Savart operator: ψ(r,z) = (2π)⁻¹∫ √(rr′) F(((r−r′)² + (z−z′)²)/(rr′)) ω_θ(r′,z′) dr′dz′ with F(s) = ∫₀^(π/2)(1 − 2sin²a)(sin²a + s/4)^(−1/2) da, for bounded measurable ω_θ with ∫ r′²(1 + r′² + z′²)^(−3/2)|ω_θ| < ∞. Smoothness through the axis: ω_θ = rζ, ψ = r²Ψ with ζ, Ψ even in r.",
+     "hypotheses": [
+      "u axisymmetric without swirl and divergence-free (1.3)",
+      "ω_θ bounded measurable on {r > 0} with the stated weighted integrability"
+     ],
+     "locator": {
+      "source": "GS24",
+      "where": "(2.2)–(2.7), p. 8"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "roadmap:IncompressibleFluids §6.2",
+      "roadmap:EllipticIntegrals §1.1",
+      "tauceti:TauCeti.Real.legendreK",
+      "tauceti:TauCeti.Real.legendreEc"
+     ],
+     "api": [
+      {
+       "name": "uniqueness",
+       "role": "uniqueness",
+       "statement": "Two Stokes stream functions of the same field differ by a constant on each component."
+      },
+      {
+       "name": "F_positive_decreasing",
+       "role": "monotonicity",
+       "statement": "F is continuous, positive and decreasing on (0, ∞)."
+      },
+      {
+       "name": "biot_savart_reduction",
+       "role": "compatibility",
+       "statement": "For such ω_θ the integral converges at every point and ψ solves the equation in distributions on H. When moreover ω_θ e_θ ∈ L¹ ∩ L²(ℝ³) (∫_H (|ω_θ| + |ω_θ|²) r′ dr′ dz′ < ∞) and u = curl(r⁻¹ψ e_θ) ∈ H¹(ℝ³), u is the 3D Biot–Savart velocity of ω_θ e_θ (IncompressibleFluids §6.2): div u and curl u are L² functions equal to 0 and ω_θ e_θ off the null axis. The operator is the axisymmetric reduction of that law (GS24, after (2.5))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "uniform_flow",
+       "kind": "computation",
+       "statement": "U e_z has ψ = Ur²/2 and the operator gives 0 = ω_θ."
+      },
+      {
+       "name": "divergence_free",
+       "kind": "characterisation",
+       "statement": "Every C² ψ gives a divergence-free field."
+      },
+      {
+       "name": "flux",
+       "kind": "computation",
+       "statement": "The flux through the disc of radius R at height z is 2π(ψ(R, z) − ψ(0⁺, z)); ψ is constant along meridian streamlines."
+      },
+      {
+       "name": "elliptic_form",
+       "kind": "compatibility",
+       "statement": "F(s) = (2/k − k)K(k) − (2/k)E(k), k = 2/√(4 + s); at s = 1 both sides ≈ 0.393175."
+      },
+      {
+       "name": "asymptotics",
+       "kind": "computation",
+       "statement": "F(s) = (π/2)s^(−3/2) + O(s^(−5/2)) at ∞ (F(100) ≈ 1.5251e−3) and log(8/√s) − 2 + O(s log s) at 0 (F(0.01) ≈ 2.38961)."
+      },
+      {
+       "name": "weighted_not_integrable",
+       "kind": "non-example",
+       "statement": "ω_θ = 1 on {z′ > 1, r′ < z′^0.6}: weighted integral ≤ 5/3, but ∫_H |ω_θ| r′ = ∞ and the 3D Biot–Savart integrand at x = 0 has ∫|ω|/|y|² ≥ (π/2)∫₁^∞ z′^(−0.8) = ∞; hence the L¹ ∩ L² and H¹ hypotheses."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "TauCeti.pointVortexField",
+     "statement": "For N ≥ 1 and Γ ∈ ℝ^N, the point-vortex system ż_j = (i/2π)Σ_{l≠j} Γ_l/conj(z_j − z_l) on {z ∈ ℂ^N : z_j ≠ z_l}, maximal solutions; Hamiltonian form Γ_jẋ_j = ∂H/∂y_j, Γ_jẏ_j = −∂H/∂x_j with H = −(2π)⁻¹Σ_{j<l}Γ_jΓ_l log|z_j − z_l|.",
+     "hypotheses": [
+      "N ≥ 1",
+      "Γ_j ∈ ℝ"
+     ],
+     "locator": {
+      "source": "HHM25",
+      "where": "(1.2), p. 3, and (2.1) in Section 2 (the symmetric four-vortex case); Section 1, p. 2 (Helmholtz's system)"
+     },
+     "prerequisites": [
+      "roadmap:IncompressibleFluids §6.2",
+      "tauceti:Orientation.biotSavartKernel",
+      "mathlib:IsPicardLindelof"
+     ],
+     "api": [
+      {
+       "name": "analytic_field",
+       "role": "regularity",
+       "statement": "The vector field is real-analytic on the configuration space; maximal solutions exist uniquely."
+      },
+      {
+       "name": "symmetries",
+       "role": "equivariance",
+       "statement": "Translations, rotations, the scaling z ↦ λz, t ↦ λ²t act on solutions; reversing circulations reverses time."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_vortex",
+       "kind": "compatibility",
+       "statement": "One vortex Γ at 0 induces ΓK₂(x), Orientation.biotSavartKernel scaled by Γ, counterclockwise for Γ > 0."
+      },
+      {
+       "name": "two_vortices",
+       "kind": "computation",
+       "statement": "Rotation about the centre of vorticity with angular velocity (Γ₁ + Γ₂)/(2πd²); translation with speed |Γ₁|/(2πd) when Γ₂ = −Γ₁."
+      },
+      {
+       "name": "hamiltonian",
+       "kind": "characterisation",
+       "statement": "Differentiating H gives the system; H and ΣΓ_jz_j are conserved."
+      },
+      {
+       "name": "leapfrogging_reduction",
+       "kind": "compatibility",
+       "statement": "N = 4, Γ = (π, π, −π, −π), conjugate symmetry gives HHM25 (1.2)."
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "TauCeti.vortexFilament",
+     "statement": "For an oriented closed rectifiable curve C ⊂ ℝ³ and Γ ∈ ℝ, the ℝ³-valued measure Γδ_C with ⟨Γδ_C, φ⟩ = Γ∮_C φ·dx for continuous φ; Γ times the integration current; a singular vortex ring when C is a circle.",
+     "hypotheses": [
+      "C closed Lipschitz loop up to orientation-preserving reparametrisation",
+      "Γ ∈ ℝ"
+     ],
+     "locator": {
+      "source": "GS24",
+      "where": "(1.3) and footnote 1, p. 1"
+     },
+     "prerequisites": [
+      "roadmap:IncompressibleFluids §6.1",
+      "mathlib:curveIntegral",
+      "mathlib:MeasureTheory.VectorMeasure",
+      "mathlib:crossProduct"
+     ],
+     "api": [
+      {
+       "name": "finite_measure",
+       "role": "structure",
+       "statement": "A finite Borel vector measure supported on C with total variation ≤ |Γ| length(C), linear in Γ."
+      },
+      {
+       "name": "divergence_free",
+       "role": "property",
+       "statement": "Vanishes on C¹ gradients."
+      }
+     ],
+     "tests": [
+      {
+       "name": "closed_gradient",
+       "kind": "characterisation",
+       "statement": "⟨Γδ_C, ∇f⟩ = 0 for C¹ f."
+      },
+      {
+       "name": "orientation",
+       "kind": "computation",
+       "statement": "Reversal negates; reparametrisation preserves; total variation |Γ| length for simple C."
+      },
+      {
+       "name": "impulse",
+       "kind": "computation",
+       "statement": "Counterclockwise circle of radius r₀ in {x₃ = 0}: ½∫x × d(Γδ_C) = Γπr₀² e₃."
+      },
+      {
+       "name": "direction",
+       "kind": "compatibility",
+       "statement": "GS24's ring with Γ > 0 moves in +x₃, the impulse direction."
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "TauCeti.kelvinSaffmanSpeed",
+     "statement": "For r₀ > 0, Γ ∈ ℝ, ν > 0, t > 0: V(t) = (Γ/(4πr₀))(log(8r₀/√(νt)) − (3/2)log 2 − (1 − γ_E)/2); translation a₃(t) = ∫₀^t V(s) ds (improper, convergent).",
+     "hypotheses": [
+      "r₀ > 0",
+      "ν > 0",
+      "t > 0"
+     ],
+     "locator": {
+      "source": "GS24",
+      "where": "(1.4)–(1.5), p. 2, and a(t) after Theorem 1.1, p. 3"
+     },
+     "prerequisites": [
+      "target:1.6",
+      "gap:reynolds-numbers",
+      "mathlib:Real.eulerMascheroniConstant",
+      "mathlib:intervalIntegral"
+     ],
+     "api": [
+      {
+       "name": "integrable",
+       "role": "integrability",
+       "statement": "V is real-analytic on (0, ∞) with |V(s)| ≤ A + B|log s| near 0, so integrable on (0, t]."
+      }
+     ],
+     "tests": [
+      {
+       "name": "saffman_form",
+       "kind": "computation",
+       "statement": "V = (Γ/(4πr₀))(log(8r₀/√(4νt)) − ½(1 − γ_E + log 2)); ½(1 − γ_E + log 2) ≈ 0.5579657."
+      },
+      {
+       "name": "translation_formula",
+       "kind": "computation",
+       "statement": "V(t) = A − (Γ/(8πr₀))log t; a₃(t) = tV(t) + Γt/(8πr₀)."
+      },
+      {
+       "name": "reynolds_dependence",
+       "kind": "characterisation",
+       "statement": "(4πr₀/Γ)V depends only on τ = Γt/r₀² and Re = Γ/ν."
+      },
+      {
+       "name": "value",
+       "kind": "computation",
+       "statement": "Γ = 4π, r₀ = 1, νt = 1: V ≈ 0.8283."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Steady Euler flows, planar ideal MHD and shear-flow stability",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "TauCeti.IsSteadyEulerFlow",
+     "statement": "On an open Ω ⊆ ℝⁿ or in the interior of a periodic slab, with C¹ (or empty) boundary: (u, p), u C¹ up to the boundary, p ∈ C¹, (u·∇)u + ∇p = 0, div u = 0, u·ν = 0 on ∂Ω. Planar stream-function form: on a connected planar domain with C¹ boundary, the channel, or the periodic strip with bounded u, u = ∇^⊥ψ with ψ ∈ C³ is steady for some p iff {ψ, Δψ} = 0 and ψ is constant on each boundary component; then p = −|u|²/2 + P with dP = Δψ dψ.",
+     "hypotheses": [
+      "n ≥ 2",
+      "Ω open with C¹ or empty boundary",
+      "for the stream-function form: the listed planar settings, u bounded on the strip"
+     ],
+     "locator": {
+      "source": "EHSX26",
+      "where": "Sections 1.1–1.2, (1.1)–(1.4), pp. 2–3"
+     },
+     "prerequisites": [
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §1.1",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §1.2",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §2.1",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §2.2",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §6.1",
+      "roadmap:IncompressibleFluids §6.1",
+      "tauceti:Orientation.circularFlow",
+      "tauceti:TauCeti.circularPressure",
+      "tauceti:Orientation.fderiv_circularFlow_apply_self_add_gradient_circularPressure",
+      "tauceti:TauCeti.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero"
+     ],
+     "api": [
+      {
+       "name": "symmetries",
+       "role": "equivariance",
+       "statement": "Restriction, isometries and (u, p) ↦ (λu, λ²p) preserve steady flows."
+      },
+      {
+       "name": "stream_function_form",
+       "role": "characterisation",
+       "statement": "The planar equivalence with {ψ, Δψ} = 0 and constant boundary values, via exactness of the closed form Δψ dψ."
+      }
+     ],
+     "tests": [
+      {
+       "name": "shear_and_circular",
+       "kind": "computation",
+       "statement": "C¹ shears in the channel with constant p, and circular flows with p′ = v²/r (Tau Ceti circular-flow identity)."
+      },
+      {
+       "name": "vorticity_function",
+       "kind": "compatibility",
+       "statement": "Δψ = F(ψ) gives {ψ, Δψ} = 0 and p = −|u|²/2 + G(ψ), G′ = F, on any domain."
+      },
+      {
+       "name": "flow_past_disc",
+       "kind": "computation",
+       "statement": "u = ∇(x₁ + x₁/|x|²), p = −|u|²/2 on {|x| > 1}."
+      },
+      {
+       "name": "uniform_flow_disc",
+       "kind": "non-example",
+       "statement": "e₁ on the unit disc violates u·ν = 0."
+      },
+      {
+       "name": "weak_solution",
+       "kind": "compatibility",
+       "statement": "Steady flows are stationary velocity–pressure solutions of FluidInterfacesAndBoundaryLayersDictionary §2.1."
+      },
+      {
+       "name": "strip_unbounded",
+       "kind": "non-example",
+       "statement": "u = (−2y, 1) on (ℝ/2πℤ) × ℝ has {ψ, Δψ} = 0 locally but (u·∇)u = (−2, 0) is no periodic gradient; period −4π."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "TauCeti.IsIdealMHDSolution",
+     "statement": "Classical solution (u, B, p), C¹, of ∂_tu + (u·∇)u − (B·∇)B + ∇p = 0, ∂_tB + (u·∇)B − (B·∇)u = 0, div u = div B = 0 on I × Ω (Ω open in ℝ^d or a slab), the classical incompressible ideal MHD system. Planar form with u = (∂_yψ, −∂_xψ), B = (∂_yφ, −∂_xφ), ω = −Δψ, J = −Δφ: ∂_tφ = {ψ, φ}, ∂_tω = {ψ, ω} + {J, φ} (LLZ26 (1.8)); weak solutions of the planar form in a class X (parameter): ∫∫ φ(∂_tη − ∇^⊥ψ·∇η) + ∫ φ₀η(0) = 0 and ∫∫ ω(∂_tη − ∇^⊥ψ·∇η) + ∫∫ J∇^⊥φ·∇η + ∫ ω₀η(0) = 0 for all test functions η, i.e. ∂_tφ = div(φ∇^⊥ψ), ∂_tω = div(ω∇^⊥ψ) − div(J∇^⊥φ); the transport terms are ∂_tη + u·∇η since u = −∇^⊥ψ.",
+     "hypotheses": [
+      "d ≥ 2",
+      "Ω open in ℝ^d or in a periodic slab",
+      "weak form: ω∇^⊥ψ, φ∇^⊥ψ, J∇^⊥φ locally integrable"
+     ],
+     "locator": {
+      "source": "LLZ26",
+      "where": "Section 1.1.2, (1.8), p. 5 (planar form); Theorem 1.6, p. 7"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:IncompressibleFluids §6.1",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §1.1",
+      "roadmap:QuasilinearHyperbolicSystems §5.3"
+     ],
+     "api": [
+      {
+       "name": "classical_is_weak",
+       "role": "compatibility",
+       "statement": "Classical planar solutions are weak solutions; rotations, translations and scaling act."
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_field",
+       "kind": "degenerate",
+       "statement": "B = 0 gives incompressible Euler and ∂_tω = {ψ, ω}."
+      },
+      {
+       "name": "shear_field",
+       "kind": "computation",
+       "statement": "B = (b(y), 0), u = 0, p constant is a static equilibrium."
+      },
+      {
+       "name": "induction_transport",
+       "kind": "computation",
+       "statement": "∂_tφ + u·∇φ = 0 since u·∇φ = −{ψ, φ}; curl((B·∇)B) = {J, φ}."
+      },
+      {
+       "name": "static_equilibria",
+       "kind": "characterisation",
+       "statement": "ψ = 0 equilibria are φ with {J, φ} = 0, e.g. −Δφ = g(φ)."
+      },
+      {
+       "name": "compressible_induction",
+       "kind": "compatibility",
+       "statement": "(u·∇)B − (B·∇)u = −curl(u × B) for divergence-free u, B: the induction law of QuasilinearHyperbolicSystems §5.3."
+      },
+      {
+       "name": "weak_form_sign",
+       "kind": "computation",
+       "statement": "ψ = y, ω = 0, φ = f(x − t) (f smooth, 2π-periodic, nonconstant) is a classical solution; the first identity is ∫∫ f′η − ∫∫ f′η = 0, the second holds since J∇^⊥φ·∇η = −f″f′∂_yη; the opposite sign on ∇^⊥ψ·∇η gives 2∫∫ f′(x − t)η ≠ 0 (time-reversed system)."
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "TauCeti.kelvinStuartStreamFunction",
+     "statement": "For ε ∈ [0, 1), ψ_ε(x, y) = log((cosh y + ε cos x)/√(1 − ε²)) on (ℝ/2πℤ) × ℝ, solving −Δψ_ε = −e^(−2ψ_ε); as stream function (steady convention) the Kelvin–Stuart vortex, as flux function with u = 0 a static MHD equilibrium.",
+     "hypotheses": [
+      "0 ≤ ε < 1"
+     ],
+     "locator": {
+      "source": "LLZ26",
+      "where": "Section 1.1.1, (1.3)–(1.6), pp. 3–4; Section 1.1.2, (1.9), p. 5"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §1.1",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §6.1"
+     ],
+     "api": [
+      {
+       "name": "bounded_velocity",
+       "role": "estimate",
+       "statement": "u_ε = (sinh y, ε sin x)/(cosh y + ε cos x) is bounded; the denominator is at least 1 − ε."
+      }
+     ],
+     "tests": [
+      {
+       "name": "liouville",
+       "kind": "computation",
+       "statement": "−Δψ_ε = −(1 − ε²)/(cosh y + ε cos x)² = −e^(−2ψ_ε)."
+      },
+      {
+       "name": "tanh_layer",
+       "kind": "degenerate",
+       "statement": "ε = 0: ψ₀ = log cosh y, velocity (tanh y, 0)."
+      },
+      {
+       "name": "symmetry_asymptotics",
+       "kind": "computation",
+       "statement": "Periodic and even; ψ_ε − |y| → log(1/(2√(1 − ε²))); velocity → (±1, 0)."
+      },
+      {
+       "name": "steady_and_static",
+       "kind": "compatibility",
+       "statement": "Steady Euler by §2.1's vorticity-function Check; static MHD by §2.2."
+      },
+      {
+       "name": "value",
+       "kind": "computation",
+       "statement": "ε = 1/2 at 0: ψ = log √3, −Δψ = −1/3."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "TauCeti.IsLocallyRadial",
+     "statement": "A stationary planar field v is locally radial if there are pairwise disjoint connected open U_k (locally finite), centres c_k and measurable profiles a_k with v = a_k(|x − c_k|)(x − c_k)^⊥ on U_k and v = 0 off ∪U_k; equivalently the stream function is radial about c_k on each U_k. Papers' case: compactly supported stationary weak solutions on ℝ² (FluidInterfacesAndBoundaryLayersDictionary §2.1), radial solutions with disjoint supports side by side.",
+     "hypotheses": [
+      "v : ℝ² → ℝ²"
+     ],
+     "locator": {
+      "source": "EFRS25",
+      "where": "Section 1, the paragraph after (1.4), p. 4; Theorem 1.3, p. 5"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §2.1",
+      "roadmap:IncompressibleFluids §6.1",
+      "tauceti:Orientation.circularFlow",
+      "tauceti:TauCeti.circularPressure"
+     ],
+     "api": [
+      {
+       "name": "radial_weak_solution",
+       "role": "construction",
+       "statement": "a(|x−c|)(x−c)^⊥ with ∫₀^R|a|²r³ < ∞ is a stationary weak solution with P′(r) = r a²; disjoint locally finite sums too."
+      },
+      {
+       "name": "continuous_case",
+       "role": "characterisation",
+       "statement": "A continuous locally radial field is a locally finite sum of radial fields with disjoint supports."
+      }
+     ],
+     "tests": [
+      {
+       "name": "radial_steady",
+       "kind": "computation",
+       "statement": "(v·∇)v = −a²x; p′ = a²r; Tau Ceti circular flow with ρ(s) = a(√s)."
+      },
+      {
+       "name": "two_discs",
+       "kind": "computation",
+       "statement": "Two disjoint discs with (1 − |x − c_k|²)₊(x − c_k)^⊥, pressure −(1 − r²)³/6 on each."
+      },
+      {
+       "name": "shear_not_radial",
+       "kind": "non-example",
+       "statement": "(U(y), 0) is not of the form a(|x−c|)(x−c)^⊥ on open sets where U ≠ 0."
+      },
+      {
+       "name": "square_not_divergence_free",
+       "kind": "non-example",
+       "statement": "x^⊥ on (−1,1)² and 0 outside has a normal jump; not a weak solution."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "TauCeti.rayleighOperator",
+     "statement": "For real u ∈ C²([a, b]) and real k ≠ 0, R_{u,k}f = uf − u″Δ_k⁻¹f on L²(a, b; ℂ), Δ_k⁻¹ the inverse of ∂_y² − k² with Dirichlet conditions (weak solution through PDE §4.2). The linearised Euler vorticity equation in mode e^(ikx) is ∂_tω_k + ikR_{u,k}ω_k = 0; R_{u,k}f = cf is Rayleigh's equation for ψ = Δ_k⁻¹f. On the periodic strip (whole line), for u, u″ bounded continuous, Δ_k⁻¹ is the Fourier multiplier −(k² + η²)⁻¹ on L²(ℝ; ℂ) (ĝ(η) = ∫ g e^(−iyη) dy; Mathlib MeasureTheory.Lp.fourierTransformₗᵢ), and R_{u,k} is given by the same formula.",
+     "hypotheses": [
+      "u ∈ C²([a, b]) real",
+      "k ∈ ℝ ∖ {0}",
+      "a < b"
+     ],
+     "locator": {
+      "source": "MZ24",
+      "where": "(1.1), p. 1; Theorem 1.1 hypothesis 3, p. 2; Section 2 before Proposition 2.1, p. 6"
+     },
+     "prerequisites": [
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §1.1",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §1.2",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §2.2",
+      "roadmap:PDE §4.2",
+      "tauceti:TauCeti.PDE.existsUnique_isWeakSolutionDirichlet",
+      "mathlib:MeasureTheory.Lp",
+      "mathlib:AddCircle.fourierCoeff",
+      "mathlib:MeasureTheory.Lp.fourierTransformₗᵢ"
+     ],
+     "api": [
+      {
+       "name": "structure",
+       "role": "spectral",
+       "statement": "R_{u,k} depends on k², commutes with conjugation, is multiplication by u plus a compact operator; essential spectrum u([a, b])."
+      }
+     ],
+     "tests": [
+      {
+       "name": "couette",
+       "kind": "computation",
+       "statement": "u = y: R is multiplication by y, spectrum [a, b], no eigenvalues."
+      },
+      {
+       "name": "inverse_norm",
+       "kind": "computation",
+       "statement": "‖Δ_k⁻¹‖ = (k² + π²/(b − a)²)⁻¹ ≤ 1/k²; k = 1 on [0, 1]: ≈ 0.0920."
+      },
+      {
+       "name": "linearisation",
+       "kind": "characterisation",
+       "statement": "Linearising ∂_tω + v·∇ω = 0 about (u, 0) in mode e^(ikx) gives ∂_tω_k + ik(uω_k − u″ψ_k) = 0, ψ_k(a) = ψ_k(b) = 0."
+      },
+      {
+       "name": "mz24_operator",
+       "kind": "compatibility",
+       "statement": "MZ24's u Id − u″Δ⁻¹ is R_{u,k} mode by mode."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "TauCeti.HasInviscidDamping",
+     "statement": "For a shear (u(y), 0) on (ℝ/Lℤ) × (a, b) or (ℝ/Lℤ) × ℝ and a velocity–pressure solution (u, 0) + U(t) (FluidInterfacesAndBoundaryLayersDictionary §2.1, no-penetration), inviscid damping: ‖U^x − ⟨U^x⟩‖_{L²} → 0, ‖U^y‖_{L²} → 0, ⟨U^x⟩ → u_∞ in L²; with rates r₁, r₂, r₃; linear version for the mode equation of §2.5; a shear damps on a class (parameter) if every solution from the class does.",
+     "hypotheses": [
+      "L > 0",
+      "shear profile u",
+      "class of perturbations (parameter)",
+      "rates (parameters)"
+     ],
+     "locator": {
+      "source": "MZ24",
+      "where": "Theorem 1.1, (1.2)–(1.6), pp. 1–2"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.5",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §1.1",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §1.2",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §2.1",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §2.2"
+     ],
+     "api": [
+      {
+       "name": "vertical_mean_zero",
+       "role": "evaluation",
+       "statement": "⟨U^y⟩ = 0 for divergence-free U with no-penetration, so the conditions are the decay of all nonzero modes."
+      }
+     ],
+     "tests": [
+      {
+       "name": "shear_perturbation",
+       "kind": "degenerate",
+       "statement": "(u + δ, 0) damps trivially with u_∞ = δ."
+      },
+      {
+       "name": "couette_linear",
+       "kind": "computation",
+       "statement": "ω₁(0, y) = e^(−y²): ψ̂₁(t, η) = −ω̂₁(0, η + t)/(1 + η²) → vertical velocity → 0."
+      },
+      {
+       "name": "vorticity_constant",
+       "kind": "non-example",
+       "statement": "‖ω₁(t)‖_{L²} = (π/2)^(1/4) for all t: velocity decays, vorticity does not."
+      },
+      {
+       "name": "kelvin_stuart_obstruction",
+       "kind": "non-example",
+       "statement": "Kelvin–Stuart vortices near the tanh layer are steady with a nonzero mode 1, so no damping on classes containing them."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Passive scalars and Navier–Stokes on flat tori",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "TauCeti.torusSobolevNorm",
+     "statement": "For 𝕋 = ℝ^d/Λ and s ∈ ℝ, ‖c‖²_{H^s} = |𝕋|⁻¹Σ_{ξ∈Λ*}(1 + 4π²|ξ|²)^s|c(ξ)|² on coefficient sequences; H^s(𝕋) the weighted ℓ² space with L² = H⁰ via f̂; homogeneous norm on mean-zero sequences; f̂(ξ) = |det A| mFourierCoeff(f ∘ A)(Aᵀξ). On ℝ^d/ℤ^d this is, as a set, Tau Ceti's TauCeti.UnitAddTorus.MemSobolev s 2 (weight (1 + |n|²)^(s/2)); this target is the lattice-torus variant with the Hilbert norm normalised so that ‖f‖²_{H¹} = ‖f‖² + ‖∇f‖².",
+     "hypotheses": [
+      "Λ a lattice of ℝ^d (IsZLattice)",
+      "s ∈ ℝ"
+     ],
+     "locator": {
+      "source": "CR26",
+      "where": "(1.3)–(1.4), pp. 1–2 (the orders used)"
+     },
+     "prerequisites": [
+      "mathlib:UnitAddTorus.mFourierCoeff",
+      "mathlib:AddCircle.fourierCoeff",
+      "mathlib:IsZLattice",
+      "roadmap:CompressibleEulerEquations §4.1",
+      "tauceti:TauCeti.UnitAddTorus.MemSobolev"
+     ],
+     "api": [
+      {
+       "name": "monotone_scale",
+       "role": "inclusion",
+       "statement": "H^t ⊆ H^s for s ≤ t; trigonometric polynomials dense; ∂_j : H^(s+1) → H^s bounded; translations isometric."
+      },
+      {
+       "name": "duality",
+       "role": "duality",
+       "statement": "H^(−s) is the dual of H^s through the coefficient pairing."
+      }
+     ],
+     "tests": [
+      {
+       "name": "parseval_H1",
+       "kind": "computation",
+       "statement": "H⁰ = L²; ‖f‖²_{H¹} = ‖f‖² + ‖∇f‖²."
+      },
+      {
+       "name": "library_unit_torus",
+       "kind": "compatibility",
+       "statement": "Against TauCeti.UnitAddTorus.MemSobolev s 2 on ℝ^d/ℤ^d: same set; ‖c‖_lib ≤ ‖c‖_{H^s} ≤ (2π)^s‖c‖_lib for s ≥ 0, reversed for s ≤ 0; e^(2πix) at s = 1: 1 + 4π² ≈ 40.478 against 2."
+      },
+      {
+       "name": "integer_order",
+       "kind": "compatibility",
+       "statement": "Equal to CompressibleEulerEquations §4.1's Hᵏ_Λ norm for k = 0, 1, equivalent for k ≥ 2 (weights 6 vs 9 at d = 2, k = 2, 2πξ = (1, 1))."
+      },
+      {
+       "name": "dual_norm",
+       "kind": "characterisation",
+       "statement": "‖f‖_{H^(−s)} = sup{|∫fḡ| : ‖g‖_{H^s} ≤ 1}."
+      },
+      {
+       "name": "log_convexity",
+       "kind": "characterisation",
+       "statement": "‖c‖_{H^(θs₀+(1−θ)s₁)} ≤ ‖c‖^θ_{H^(s₀)}‖c‖^(1−θ)_{H^(s₁)}."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "TauCeti.IsAdvectionDiffusionWeakSolution",
+     "statement": "u divergence-free on [0, T] × 𝕋 (κ = 0 also on a compact boundaryless Riemannian manifold, u C¹ in x). κ = 0: for u continuous and Lipschitz in x uniformly in t, the two-time flow X(s, t, ·) and the transported scalar φ_t = φ₀ ∘ X(0, t, ·). κ > 0: for u ∈ L²((0,T) × 𝕋) and θ_in ∈ L^∞, θ ∈ L^∞ ∩ L²(0, T; H¹) with ∫∫θ(∂_tη + u·∇η + κΔη) + ∫θ_inη(0) = 0. Random fields pathwise.",
+     "hypotheses": [
+      "u divergence-free in distributions",
+      "κ = 0: u continuous, Lipschitz in x uniformly in t",
+      "κ > 0: u ∈ L², θ_in ∈ L^∞"
+     ],
+     "locator": {
+      "source": "JS24",
+      "where": "(ADV-DIFF) and (E), p. 2; CR26 (1.2), p. 1"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:IncompressibleFluids §1.1",
+      "roadmap:IncompressibleFluids §4.1",
+      "roadmap:DifferentialGeometry Layer 3",
+      "roadmap:DifferentialGeometry Layer 12",
+      "roadmap:HardSphereDynamicsAndKineticLimits §3.4",
+      "mathlib:IsPicardLindelof",
+      "tauceti:TauCeti.timeDependentFlowOf"
+     ],
+     "api": [
+      {
+       "name": "volume_preservation",
+       "role": "property",
+       "statement": "X(s, t, ·) is a bi-Lipschitz measure-preserving homeomorphism (Liouville for C¹, mollification for Lipschitz)."
+      },
+      {
+       "name": "solution_map",
+       "role": "structure",
+       "statement": "S_t is linear, unitary on L², preserves Lᵖ norms and means, and gives distributional solutions."
+      }
+     ],
+     "tests": [
+      {
+       "name": "shear_transport",
+       "kind": "computation",
+       "statement": "Shear (U(y), 0): φ_t(x, y) = φ₀(x − tU(y), y)."
+      },
+      {
+       "name": "direction",
+       "kind": "non-example",
+       "statement": "Constant c: φ_t = φ₀(· − tc); the wrong direction gives ∂_tφ − c·∇φ = 0."
+      },
+      {
+       "name": "heat",
+       "kind": "computation",
+       "statement": "u = 0: θ̂(t, ξ) = e^(−4π²κ|ξ|²t)θ̂_in(ξ)."
+      },
+      {
+       "name": "energy_identity",
+       "kind": "characterisation",
+       "statement": "½‖θ(t)‖² + κ∫₀^t‖∇θ‖² = ½‖θ_in‖² for weak solutions with κ > 0."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "TauCeti.IsTorusLerayHopfSolution",
+     "statement": "d ≥ 2, ν > 0, f ∈ L²(0, T; L²(𝕋)^d), u₀ ∈ L² divergence-free: weak solution u ∈ L^∞(0, T′; L²) ∩ L²(0, T′; H¹) for T′ < T, divergence-free, satisfying IncompressibleFluids §4.1's identity on 𝕋; Leray–Hopf: strong attainment of u₀ and the energy inequality for a.e. t.",
+     "hypotheses": [
+      "d ≥ 2",
+      "ν > 0",
+      "f ∈ L²(0, T; L²)",
+      "u₀ ∈ L² divergence-free"
+     ],
+     "locator": {
+      "source": "JS24",
+      "where": "(1.2), p. 5 (the forced system on 𝕋³ and the (2 + ½)-dimensional reduction); the Leray–Hopf conditions are IncompressibleFluids §4.1's"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "roadmap:IncompressibleFluids §4.1"
+     ],
+     "api": [
+      {
+       "name": "symmetries",
+       "role": "equivariance",
+       "statement": "Restriction in time, translations, isometries preserving Λ, and scaling between ℝ^d/Λ and ℝ^d/(λ⁻¹Λ)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "decaying_mode",
+       "kind": "computation",
+       "statement": "e^(−4π²ν|ξ|²t)cos(2π⟨ξ, x⟩)a, a ⊥ ξ, f = 0: classical with energy equality."
+      },
+      {
+       "name": "mean_evolution",
+       "kind": "characterisation",
+       "statement": "∫u(t) changes by ∫₀^t∫f."
+      },
+      {
+       "name": "two_and_a_half",
+       "kind": "compatibility",
+       "statement": "(u₁, u₂, θ)(t, x₁, x₂) on 𝕋³ solves NS with force (F₁, F₂, 0) iff (u₁, u₂) solves planar NS and θ advection–diffusion with κ = ν."
+      },
+      {
+       "name": "not_whole_space",
+       "kind": "non-example",
+       "statement": "A nonzero torus solution lifts outside L²(ℝ^d): not an IncompressibleFluids §4.1 solution."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "TauCeti.MixesExponentially",
+     "statement": "A divergence-free (possibly random) u on a flat torus 𝕋 or a compact boundaryless Riemannian manifold M (H^s of a square chart partition there) mixes passive scalars exponentially with exponents s > 0, s′ ≥ 0 and rate γ > 0 if for every mean-zero φ₀ ∈ H^(s′) there is an a.s. finite random C (possibly depending on φ₀) with ‖φ_t‖_{H^(−s)} ≤ Ce^(−γt)‖φ₀‖_{H^(s′)} for all t ≥ 0 a.s.; universal if one C serves all φ₀ on one full-probability event; moment bounds are parameters.",
+     "hypotheses": [
+      "s > 0",
+      "s′ ≥ 0 (the filed range s′ > 0 widened to include L² data)",
+      "γ > 0"
+     ],
+     "locator": {
+      "source": "CR26",
+      "where": "Theorem 1.2 with (1.3), p. 1; remark p. 2; Corollary 1.3 with (1.4), p. 2"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "tauceti:TauCeti.UnitAddTorus.MemSobolev",
+      "roadmap:ClassicalErgodicTheory §3.6",
+      "tauceti:TauCeti.SquareChartPartition.sobolevSpace",
+      "tauceti:TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le"
+     ],
+     "api": [
+      {
+       "name": "monotone_in_data",
+       "role": "inclusion",
+       "statement": "Mixing with (s, s′) implies it with (s, s″) for s″ ≥ s′."
+      },
+      {
+       "name": "partition_independence",
+       "role": "well-definedness",
+       "statement": "On M the notion does not depend on the square chart partition (equivalent norms); on a torus it agrees with §3.1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "shear_no_mixing",
+       "kind": "non-example",
+       "statement": "A shear on (ℝ/ℤ)² does not mix: sin(2πy) is stationary."
+      },
+      {
+       "name": "L2_conserved",
+       "kind": "degenerate",
+       "statement": "‖φ_t‖_{L²} = ‖φ₀‖_{L²}, so s > 0 is necessary."
+      },
+      {
+       "name": "correlations",
+       "kind": "compatibility",
+       "statement": "For autonomous fields: decay of correlations for H^(s′) × H^s observables; the Sobolev counterpart of IsExponentiallyMixing."
+      },
+      {
+       "name": "no_universal_L2",
+       "kind": "non-example",
+       "statement": "Universal mixing with s′ = 0 holds for no field (unitarity of S_t)."
+      },
+      {
+       "name": "exponent_change",
+       "kind": "characterisation",
+       "statement": "Exponent s₁ implies every s > 0, with rate γs/s₁ for s < s₁."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "definition",
+     "name": "TauCeti.HasAnomalousDissipation",
+     "statement": "A family {θ^κ}_{κ∈(0,1)} of §3.2 weak solutions with fixed u ∈ L² divergence-free and θ_in ∈ L^∞ exhibits anomalous dissipation on [0, T] if limsup_{κ→0} κ∫₀^T∫|∇θ^κ|² > 0; u exhibits it if some smooth datum does. For NS on 𝕋³: ν_q → 0 with Leray–Hopf solutions v_q (data and forces may depend on q) and limsup ν_q∫∫|∇v_q|² > 0.",
+     "hypotheses": [
+      "u ∈ L²((0, T) × 𝕋) divergence-free",
+      "θ_in ∈ L^∞"
+     ],
+     "locator": {
+      "source": "JS24",
+      "where": "(AD), p. 2; Remark 1.2, p. 2; Theorem 1.5 (ii), p. 5"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bounded_dissipation",
+       "kind": "characterisation",
+       "statement": "κ∫₀^T‖∇θ^κ‖² ≤ ½‖θ_in‖²."
+      },
+      {
+       "name": "no_flow",
+       "kind": "degenerate",
+       "statement": "u = 0, θ_in ∈ H¹: dissipation ≤ κT‖∇θ_in‖² → 0."
+      },
+      {
+       "name": "lipschitz",
+       "kind": "non-example",
+       "statement": "Lipschitz u: dissipation ≤ κTe^(2‖∇u‖_∞T)‖∇θ_in‖² → 0."
+      },
+      {
+       "name": "autonomous_steady_datum",
+       "kind": "non-example",
+       "statement": "u = ∇^⊥H, θ_in = H: dissipation ≤ κT‖∇H‖² → 0."
+      },
+      {
+       "name": "two_and_a_half",
+       "kind": "compatibility",
+       "statement": "Scalar anomalous dissipation of third components gives that of (2 + ½)-dimensional velocities."
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "TauCeti.SatisfiesCumulativeBatchelorLaw",
+     "statement": "For an L²₀(𝕋)-valued process with finite second moments and Π_{≤N} the projection onto modes with 2π|ξ| ≤ N: c log N ≤ liminf_t E‖Π_{≤N}φ_t‖² ≤ limsup_t E‖Π_{≤N}φ_t‖² ≤ C log N for N ≥ N₀; stationary-law version; shell-by-shell law Σ_{K≤2π|ξ|<K+1}E|φ̂|² ≍ K⁻¹. Papers' case: the forced scalar φ_t = φ₀ ∘ X(0, t, ·) + ∫₀^t g ∘ X(s, t, ·) dB_s, u independent of a Brownian motion B.",
+     "hypotheses": [
+      "𝕋 = ℝ^d/Λ",
+      "finite second moments",
+      "forced case: u random divergence-free independent of B, g ∈ L²₀"
+     ],
+     "locator": {
+      "source": "CR26",
+      "where": "Corollary 1.4 with (1.5), p. 3; discussion p. 2"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2",
+      "target:3.4",
+      "roadmap:HilbertTransformAndLittlewoodPaleyTheory §3.1",
+      "roadmap:HilbertTransformAndLittlewoodPaleyTheory §3.2",
+      "roadmap:StochasticCalculus §1.1",
+      "mathlib:UnitAddTorus.mFourierCoeff"
+     ],
+     "api": [
+      {
+       "name": "ito_isometry",
+       "role": "evaluation",
+       "statement": "E‖Π_{≤N}φ_t‖² = E‖Π_{≤N}(φ₀ ∘ X(0,t,·))‖² + ∫₀^t E‖Π_{≤N}(g ∘ X(s,t,·))‖² ds."
+      }
+     ],
+     "tests": [
+      {
+       "name": "inverse_square_spectrum",
+       "kind": "computation",
+       "statement": "E|φ̂(k)|² = |k|⁻² on (ℝ/2πℤ)²: Σ_{0<|k|≤N}|k|⁻² = 2π log N + O(1)."
+      },
+      {
+       "name": "dyadic_counterexample",
+       "kind": "non-example",
+       "statement": "One mode pair per dyadic shell: cumulative law without shell-by-shell law."
+      },
+      {
+       "name": "shell_implies_cumulative",
+       "kind": "characterisation",
+       "statement": "Shell-by-shell implies cumulative."
+      },
+      {
+       "name": "shape_independent",
+       "kind": "compatibility",
+       "statement": "Cube projections (HilbertTransformAndLittlewoodPaleyTheory §§3.1–3.2) give the same law with other constants."
+      },
+      {
+       "name": "no_mixing_fails",
+       "kind": "non-example",
+       "statement": "u = 0, g = sin y: E‖Π_{≤N}φ_t‖² = ‖Π_{≤N}φ₀‖² + t‖g‖² → ∞."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Rayleigh–Bénard convection",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "TauCeti.rayleighNumber",
+     "statement": "Ra = gαΔT d³/(νκ), Pr = ν/κ for positive parameters; Ra is the buoyancy coefficient in the unit-height convention; in the height-H convention the coefficient is 1 and H plays the part of Ra^(1/3).",
+     "hypotheses": [
+      "g, α, ΔT, d, ν, κ > 0"
+     ],
+     "locator": {
+      "source": "OttoSeis2011",
+      "where": "Section 1.2, the paragraph before (7); CM25 p. 2"
+     },
+     "prerequisites": [
+      "roadmap:IncompressibleFluids Conventions"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dimensionless",
+       "kind": "characterisation",
+       "statement": "Ra and Pr are invariant under the rescalings of length, time and temperature."
+      },
+      {
+       "name": "nondimensionalisation",
+       "kind": "computation",
+       "statement": "Units d, d²/κ, ΔT give Pr⁻¹(∂_tu + u·∇u) + ∇p − Δu = Ra T e_d."
+      },
+      {
+       "name": "depth_scaling",
+       "kind": "computation",
+       "statement": "Doubling the depth multiplies Ra by 8; H = 10 ↔ Ra = 1000."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "TauCeti.IsRayleighBenardSolution",
+     "statement": "d ≥ 2, H > 0, Λ a lattice of ℝ^(d−1) or 0: classical (u, T, p) on (ℝ^(d−1)/Λ) × [0, H] with Pr⁻¹(∂_tu + u·∇u) + ∇p − Δu = Ra T e_d, div u = 0, ∂_tT + u·∇T = ΔT, u = 0 on the plates, T = 1 at the bottom, T = 0 at the top; infinite Prandtl: −Δu + ∇p = Ra T e_d. Unit-height (H = 1) and height-H (Ra = 1, cell [0, H]^(d−1)) conventions. For a lattice Λ the layer is the periodic slab of FluidInterfacesAndBoundaryLayersDictionary §1.1 with J = [0, H]; for Λ = 0 it is the unbounded layer ℝ^(d−1) × [0, H]. The infinite-Prandtl balance is the equation of EllipticSystemsAndElasticity §10.1's stationary Stokes system (posed there on bounded Lipschitz domains), here on the layer.",
+     "hypotheses": [
+      "d ≥ 2",
+      "H > 0",
+      "Ra > 0",
+      "Pr ∈ (0, ∞]"
+     ],
+     "locator": {
+      "source": "OttoSeis2011",
+      "where": "(1)–(4), Section 1.1; CM25 (1)–(6), pp. 1–2"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:IncompressibleFluids Conventions",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §1.1",
+      "roadmap:FluidInterfacesAndBoundaryLayersDictionary §1.3",
+      "roadmap:EllipticSystemsAndElasticity §10.1"
+     ],
+     "api": [
+      {
+       "name": "symmetries",
+       "role": "equivariance",
+       "statement": "Horizontal translations, reflections and lattice isometries; pressure up to functions of t."
+      }
+     ],
+     "tests": [
+      {
+       "name": "conduction",
+       "kind": "computation",
+       "statement": "u = 0, T = 1 − x_d, p = Ra(x_d − x_d²/2) solves the unit-height system."
+      },
+      {
+       "name": "height_rescaling",
+       "kind": "compatibility",
+       "statement": "u′ = Hu(Hx, H²t), T′ = T(Hx, H²t), p′ = H²p(Hx, H²t) map height-H to unit height with Ra = H³."
+      },
+      {
+       "name": "biharmonic_form",
+       "kind": "characterisation",
+       "statement": "Infinite Prandtl: Δ²u_d = −Ra Δ′T with u_d = ∂_du_d = 0 on the plates."
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "definition",
+     "name": "TauCeti.longTimeHorizontalAverage",
+     "statement": "⟨h⟩(x_d) = limsup_{t₀→∞} t₀⁻¹∫₀^(t₀)|C|⁻¹∫_C h(t, x′, x_d) dx′ dt for h on [0, ∞) × slab with period cell C.",
+     "hypotheses": [
+      "h locally integrable"
+     ],
+     "locator": {
+      "source": "OttoSeis2011",
+      "where": "the definition after (7); CM25 Definition 1.1, p. 2"
+     },
+     "prerequisites": [
+      "mathlib:intervalIntegral",
+      "mathlib:Filter.limsup"
+     ],
+     "api": [
+      {
+       "name": "cell_independent",
+       "role": "well-definedness",
+       "statement": "Independent of the period cell; measurable in x_d for h continuous in t."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "⟨h⟩ = h for h independent of t and x′."
+      },
+      {
+       "name": "sublinear",
+       "kind": "characterisation",
+       "statement": "Monotone, positively homogeneous, subadditive, additive when a limit exists, invariant under horizontal translations and t ↦ λt."
+      },
+      {
+       "name": "oscillating_mean",
+       "kind": "non-example",
+       "statement": "sin(log(1 + t)): ⟨h⟩ = √2/2, liminf −√2/2; mean ≈ −0.68186 at t₀ = 10⁵."
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "definition",
+     "name": "TauCeti.nusseltNumber",
+     "statement": "Height-H: Nu = H⁻¹∫₀^H⟨u_dT − ∂_dT⟩dx_d; unit height: Nu = ∫₀¹⟨u_dT − ∂_dT⟩dx_d; Nu_phys = H·Nu.",
+     "hypotheses": [
+      "(u, T) a solution of 4.2"
+     ],
+     "locator": {
+      "source": "OttoSeis2011",
+      "where": "(7), Section 1.2; CM25 Definition 1.1 and Corollary 1.3, p. 2"
+     },
+     "prerequisites": [
+      "target:4.2",
+      "target:4.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "conduction_unit",
+       "kind": "computation",
+       "statement": "Unit height conduction: Nu = 1."
+      },
+      {
+       "name": "conduction_H",
+       "kind": "computation",
+       "statement": "Height H conduction: Nu = 1/H, Nu_phys = 1."
+      },
+      {
+       "name": "rescaling",
+       "kind": "compatibility",
+       "statement": "Height-H Nu of (u, T) = H⁻¹ × unit-height Nu of (u′, T′)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The L² geometry of volume-preserving diffeomorphisms",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "TauCeti.volumePreservingL2Distance",
+     "statement": "For a compact Riemannian manifold M (with or without boundary) with volume μ, D_μ(M) ⊆ Diff(M) the μ-preserving diffeomorphisms; the L² length of a path (jointly smooth, piecewise C¹ in s) is ∫₀¹‖∂_sγ_s‖_{L²(μ)}ds; d(φ₀, φ₁) is the infimum of lengths, +∞ if no path.",
+     "hypotheses": [
+      "M compact Riemannian, possibly with boundary"
+     ],
+     "locator": {
+      "source": "Arnold1966",
+      "where": "Sections 1 and 9, (66)–(67), p. 340; Section 10, p. 344 (the geodesics)"
+     },
+     "prerequisites": [
+      "roadmap:GeometricTopology §3.1",
+      "roadmap:DifferentialGeometry Layer 12",
+      "roadmap:IncompressibleFluids §6.1",
+      "roadmap:OptimalTransport §5.9",
+      "roadmap:OptimalTransport §7.4",
+      "tauceti:TauCeti.Diff",
+      "tauceti:TauCeti.riemannianVolume"
+     ],
+     "api": [
+      {
+       "name": "pseudometric",
+       "role": "structure",
+       "statement": "d is an extended pseudometric."
+      }
+     ],
+     "tests": [
+      {
+       "name": "right_invariance",
+       "kind": "characterisation",
+       "statement": "d(φ₀ ∘ ψ, φ₁ ∘ ψ) = d(φ₀, φ₁)."
+      },
+      {
+       "name": "circle",
+       "kind": "computation",
+       "statement": "On ℝ/2πℤ: d(id, R_a) = |a|√(2π) for |a| ≤ π; reflections at distance +∞."
+      },
+      {
+       "name": "eulerian_divergence_free",
+       "kind": "characterisation",
+       "statement": "Eulerian velocities are divergence-free and tangent to ∂M."
+      },
+      {
+       "name": "dominates_L2",
+       "kind": "compatibility",
+       "statement": "On a domain of ℝⁿ, d ≥ ‖φ₁ − φ₀‖_{L²}; on the unit disc √(2π) ≤ d(id, R_π) ≤ π√(π/2)."
+      },
+      {
+       "name": "polar_factorization",
+       "kind": "compatibility",
+       "statement": "The polar factorization of φ ∈ D_μ(M) (OptimalTransport §§5.9, 7.4) is T = id, u = φ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Collisional kinetic equations",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "TauCeti.Kinetic.collisionOperator",
+     "statement": "d ≥ 2, kernel B : [0, ∞) × [−1, 1] → [0, ∞] measurable, σ-representation; A(r) = ∫B dσ, Λ(r) = ∫B sin²(θ/2) dσ; Grad's cutoff A < ∞, non-cutoff integrability Λ < ∞; collision measure B dσ dv_* and increment Δψ. Q(g, f)(v) = ∫∫B(g′_*f′ − g_*f) dσ dv_* (cutoff, L¹ under ∫∫A|g_*||f| < ∞); non-cutoff: ⟨Q(g, f), φ⟩ = ∫∫g_*fK_φ on W^(2,∞), K_φ integrated over level sets, |K_φ| ≤ (|∇φ(v)||v − v_*| + ½‖∇²φ‖_∞|v − v_*|²)Λ. On X × ℝ^d (X = ℝ^d or a flat torus), the collision measure on pairs is dμ(z₁, z₂, σ) = δ_{x₁−x₂} B(|v₁ − v₂|, cos θ) dσ dv₁ dv₂ dx₁ and the increment of ψ(x, v) is Δψ(z₁, z₂, σ) = ψ(x₁, v′₁) + ψ(x₂, v′₂) − ψ(z₁) − ψ(z₂); for hard spheres it agrees with the planned HardSphereDynamicsAndKineticLimits Layer 10 section on functions of the post-collisional velocities.",
+     "hypotheses": [
+      "d ≥ 2",
+      "B ≥ 0 measurable",
+      "cutoff: A < ∞ and ∫∫A|g_*||f| < ∞",
+      "non-cutoff: Λ < ∞ and ∫∫|g_*||f|(r + r²)Λ < ∞"
+     ],
+     "locator": {
+      "source": "ISV26",
+      "where": "(1.1), p. 1, and the kernels, p. 2; Villani25 Section 5, (5.9)–(5.13), pp. 36–37, (4.12), p. 31"
+     },
+     "prerequisites": [
+      "roadmap:HardSphereDynamicsAndKineticLimits §2.1",
+      "roadmap:HardSphereDynamicsAndKineticLimits §2.2",
+      "roadmap:HardSphereDynamicsAndKineticLimits §10.2",
+      "gap:maxwellians-of-every-mass",
+      "gap:collision-increments",
+      "mathlib:MeasureTheory.Measure.toSphere"
+     ],
+     "api": [
+      {
+       "name": "sigma_change_of_variables",
+       "role": "change-of-variables",
+       "statement": "(v, v_*, σ) ↦ (v′, v′_*, k̂) is a measure-preserving involution preserving |v − v_*| and cos θ; gives ∫Q(g, f)φ = ∫∫g_*fK_φ and ∫Q(f, f)φ = ½∫∫ff_*∫BΔφ."
+      },
+      {
+       "name": "equivariance",
+       "role": "equivariance",
+       "statement": "Bilinear; commutes with velocity translations and orthogonal maps."
+      },
+      {
+       "name": "level_set_average",
+       "role": "estimate",
+       "statement": "Mean of v′ − v over {cos θ = c} is −sin²(θ/2)(v − v_*), |v′ − v|² = |v − v_*|²sin²(θ/2)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "maxwellian_equilibrium",
+       "kind": "computation",
+       "statement": "Q(M, M) = 0 for every Maxwellian."
+      },
+      {
+       "name": "conservation",
+       "kind": "characterisation",
+       "statement": "∫Q(f, f)φ = 0 for φ = 1, v_i, |v|² under the weighted integrability."
+      },
+      {
+       "name": "hard_spheres",
+       "kind": "compatibility",
+       "statement": "σ-kernel r sin(θ/2)^(3−d)/2^(d−1) gives HardSphereDynamicsAndKineticLimits §10.2's Q(g, g); test integrals ≈ 1.837435 both ways."
+      },
+      {
+       "name": "cancellation",
+       "kind": "computation",
+       "statement": "v = (1, 0), v_* = (−1, 0), φ = v₁v₂: values ±cos θ sin θ cancel on the level set."
+      },
+      {
+       "name": "dimension_one",
+       "kind": "degenerate",
+       "statement": "In d = 1 the formula gives Q(f, f) = 0."
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "TauCeti.Kinetic.IsWeakHomogeneousBoltzmannSolution",
+     "statement": "∂_tf = Q(f, f) for f(t, v) on [0, T) × ℝ^d: classical solutions (nonnegative, C¹ in t, smooth rapidly decaying in v); under Λ < ∞, weak solutions f ≥ 0 in L^∞([0, T); L¹₂) with ∫₀^t∫∫ff_*(r + r²)Λ < ∞ and ∫φf(t) − ∫φf₀ = ∫₀^t⟨Q(f, f), φ⟩ for φ ∈ W^(2,∞).",
+     "hypotheses": [
+      "kernel B with Λ < ∞ (weak)",
+      "f₀ ≥ 0"
+     ],
+     "locator": {
+      "source": "ISV26",
+      "where": "(1.1), p. 1, Theorem 1.1, p. 3; Villani25 Section 23.2, pp. 111–112"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:HardSphereDynamicsAndKineticLimits §10.2",
+      "roadmap:HardSphereDynamicsAndKineticLimits §10.3",
+      "gap:maxwellians-of-every-mass"
+     ],
+     "api": [
+      {
+       "name": "restriction_galilean",
+       "role": "equivariance",
+       "statement": "Restriction in time and Galilean shifts preserve solutions."
+      }
+     ],
+     "tests": [
+      {
+       "name": "maxwellian_stationary",
+       "kind": "computation",
+       "statement": "Maxwellians are stationary weak solutions when ∫∫MM_*(r + r²)Λ < ∞, e.g. Λ ≤ C(r^(−a) + r^m), a < d + 1; a = d + 1 diverges."
+      },
+      {
+       "name": "mass_conservation",
+       "kind": "characterisation",
+       "statement": "φ ≡ 1 gives ∫f(t) = ∫f₀."
+      },
+      {
+       "name": "mild_to_weak",
+       "kind": "compatibility",
+       "statement": "x-independent nonnegative mild solutions of HardSphereDynamicsAndKineticLimits §10.3 are weak solutions for the hard-sphere σ-kernel."
+      },
+      {
+       "name": "classical_to_weak",
+       "kind": "compatibility",
+       "statement": "Classical solutions with enough decay are weak solutions."
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "TauCeti.Kinetic.HasFiniteMomentumTransfer",
+     "statement": "An angular kernel b : [−1, 1] → [0, ∞] on S^(d−1), d ≥ 2, satisfies ∫(1 − ⟨e, σ⟩²)b(⟨e, σ⟩)dσ < ∞, i.e. ∫₀^π b(cos θ)sin²θ sin^(d−2)θ dθ < ∞.",
+     "hypotheses": [
+      "d ≥ 2",
+      "b ≥ 0 measurable"
+     ],
+     "locator": {
+      "source": "ISV26",
+      "where": "(1.2), p. 2"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:HardSphereDynamicsAndKineticLimits §2.2",
+      "mathlib:MeasureTheory.Measure.toSphere"
+     ],
+     "api": [
+      {
+       "name": "relation_to_Lambda",
+       "role": "comparison",
+       "statement": "For a product kernel α(r/2)b with α(r₀) > 0 for some r₀: Λ < ∞ implies the condition (α(r₀)∫(1 − c²)b ≤ 4Λ(2r₀)); equivalent for b supported in {c ≥ 0}; symmetrisation preserves Q(f, f) and the condition."
+      }
+     ],
+     "tests": [
+      {
+       "name": "cutoff_implies",
+       "kind": "characterisation",
+       "statement": "Grad's cutoff implies the condition."
+      },
+      {
+       "name": "fractional_singularity",
+       "kind": "computation",
+       "statement": "d = 3, b ∼ θ^(−2−2s), 0 < s < 1: integrand θ^(1−2s); inverse power laws: (1 − c²)^(−s)."
+      },
+      {
+       "name": "rutherford",
+       "kind": "non-example",
+       "statement": "b ∼ θ^(−4) in d = 3: integrand θ^(−1), excluded."
+      },
+      {
+       "name": "independence_of_e",
+       "kind": "well-definedness",
+       "statement": "Independence of e by rotation invariance."
+      },
+      {
+       "name": "weaker_than_Lambda",
+       "kind": "non-example",
+       "statement": "b(c) = (1 + c)⁻¹ in d = 3 satisfies the condition but not Λ < ∞."
+      },
+      {
+       "name": "zero_alpha",
+       "kind": "non-example",
+       "statement": "α ≡ 0 with the Rutherford b: B ≡ 0, Λ ≡ 0, yet b violates the condition; hence α(r₀) > 0."
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "definition",
+     "name": "TauCeti.Kinetic.landauKernel",
+     "statement": "For α : (0, ∞) → [0, ∞) on ℝ^d, d ≥ 2, a(z) = α(|z|)(|z|²I − z ⊗ z), z ≠ 0; in d = 3 power laws α = r^γ, γ ∈ [−3, 1].",
+     "hypotheses": [
+      "d ≥ 2",
+      "α ≥ 0"
+     ],
+     "locator": {
+      "source": "GuillenSilvestre2025",
+      "where": "(1.1)–(1.2), p. 1"
+     },
+     "prerequisites": [
+      "mathlib:Matrix.trace",
+      "mathlib:Submodule.starProjection"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kernel_and_psd",
+       "kind": "characterisation",
+       "statement": "a(z)z = 0, a(z)w = α|z|²w for w ⊥ z; PSD of rank d − 1."
+      },
+      {
+       "name": "homogeneity",
+       "kind": "computation",
+       "statement": "a(λz) = λ^(γ+2)a(z) for α = r^γ."
+      },
+      {
+       "name": "trace",
+       "kind": "computation",
+       "statement": "tr a = (d − 1)α|z|² (2α|z|² in d = 3)."
+      },
+      {
+       "name": "rotation",
+       "kind": "equivariance",
+       "statement": "a(Rz) = Ra(z)Rᵀ for R ∈ O(d)."
+      },
+      {
+       "name": "divergence",
+       "kind": "computation",
+       "statement": "b = Σ_j∂_ja_ij = −(d − 1)α(|z|)z; −2z/|z|³ for Coulomb in d = 3; numeric check at z = (0.4, −0.7, 0.9)."
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "definition",
+     "name": "TauCeti.Kinetic.linearizedGenerator",
+     "statement": "For a background f_t (mild solution of HardSphereDynamicsAndKineticLimits §10.3, or solution of 6.2 for a kernel B): L_th = −v·∇_xh + Q(f_t, h) + Q(h, f_t); adjoint L_t*ψ = v·∇_xψ + ∫f_t(x, v_*)Δψ dμ_v.",
+     "hypotheses": [
+      "background solution f_t"
+     ],
+     "locator": {
+      "source": "BGSS23",
+      "where": "(1.3.4), p. 6; (6.1.3), p. 58"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "roadmap:HardSphereDynamicsAndKineticLimits §3.4",
+      "roadmap:HardSphereDynamicsAndKineticLimits §10.2",
+      "roadmap:HardSphereDynamicsAndKineticLimits §10.3",
+      "gap:collision-increments"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "maxwellian_background",
+       "kind": "computation",
+       "statement": "L_tM = −v·∇M + 2Q(M, M) = 0 and L_t*1 = 0."
+      },
+      {
+       "name": "invariants",
+       "kind": "characterisation",
+       "statement": "L_t*ψ = 0 for x-independent collision invariants."
+      },
+      {
+       "name": "duality",
+       "kind": "characterisation",
+       "statement": "∫(L_th)ψ = ∫h(L_t*ψ) for Gaussian-decaying h, ψ."
+      },
+      {
+       "name": "dimension_one",
+       "kind": "degenerate",
+       "statement": "In d = 1 for hard spheres, L_t = −v∂_x."
+      }
+     ]
+    },
+    {
+     "id": "6.6",
+     "kind": "definition",
+     "name": "TauCeti.Kinetic.IsBoltzmannLangevinSolution",
+     "statement": "Given a background with generator L_t and an evolution family U(t, s) (data; V(a, b) = U*(T − b, T − a) an evolution family of ExponentialIntegrators §1.1), noise covariance rate C_t(h, k) = ½∫f_tf_tΔhΔk dμ; a weak solution of dζ = Lζ dt + dη with centred Gaussian ζ₀ of covariance C₀ independent of η is a centred Gaussian process with E[ζ_t(h)ζ_s(k)] = C₀(U*(t,0)h, U*(s,0)k) + ∫₀^(min(t,s))C_r(U*(t,r)h, U*(s,r)k)dr.",
+     "hypotheses": [
+      "background f_t on [0, T]",
+      "evolution family U (data)",
+      "C₀ a covariance"
+     ],
+     "locator": {
+      "source": "BGSS23",
+      "where": "(1.3.3)–(1.3.7), pp. 5–6; Definition 6.1.1 with (6.1.2)–(6.1.4), p. 58"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.5",
+      "gap:collision-increments",
+      "roadmap:ExponentialIntegrators §1.1",
+      "roadmap:WienerChaosAndMalliavinCalculus §1.1",
+      "mathlib:ProbabilityTheory.IsGaussianProcess"
+     ],
+     "api": [
+      {
+       "name": "psd_kernel",
+       "role": "existence",
+       "statement": "The covariance is a PSD kernel on pairs (t, h), so a weak solution exists and its law is unique."
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_noise",
+       "kind": "degenerate",
+       "statement": "C_r = 0: covariance of the deterministic linear flow."
+      },
+      {
+       "name": "psd",
+       "kind": "characterisation",
+       "statement": "C_r(h, h) = ½∫ff(Δh)²dμ ≥ 0."
+      },
+      {
+       "name": "invariants_no_noise",
+       "kind": "characterisation",
+       "statement": "C_r(h, ·) = 0 when Δh = 0."
+      },
+      {
+       "name": "initial",
+       "kind": "degenerate",
+       "statement": "At t = s = 0 the covariance is C₀."
+      }
+     ]
+    },
+    {
+     "id": "6.7",
+     "kind": "definition",
+     "name": "TauCeti.Kinetic.IsTiltedBoltzmannMildSolution",
+     "statement": "For an elastic kernel B and a Lipschitz bias p(t, x, v), Δp the collision increment of p at fixed (t, x): (∂_t + v·∇_x)φ = ∫∫[φ(v′)φ(v′_*)e^(−Δp) − φ(v)φ(v_*)e^(Δp)]dμ_v; mild solutions with Gaussian decay as in HardSphereDynamicsAndKineticLimits §10.3; papers: hard spheres with φ(0) = f₀e^(p(0)).",
+     "hypotheses": [
+      "B elastic kernel",
+      "p Lipschitz"
+     ],
+     "locator": {
+      "source": "BGSS23",
+      "where": "(1.4.2)–(1.4.7), pp. 8–9"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:HardSphereDynamicsAndKineticLimits §2.1",
+      "roadmap:HardSphereDynamicsAndKineticLimits §3.4",
+      "roadmap:HardSphereDynamicsAndKineticLimits §10.2",
+      "roadmap:HardSphereDynamicsAndKineticLimits §10.3",
+      "gap:collision-increments"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_bias",
+       "kind": "degenerate",
+       "statement": "p = 0 gives the Boltzmann equation and HardSphereDynamicsAndKineticLimits §10.3's mild solutions."
+      },
+      {
+       "name": "invariant_bias",
+       "kind": "characterisation",
+       "statement": "p a collision invariant in v: Δp = 0, the Boltzmann equation for φ."
+      },
+      {
+       "name": "dimension_one",
+       "kind": "degenerate",
+       "statement": "d = 1: Δp = 0, free transport."
+      },
+      {
+       "name": "hamiltonian_derivative",
+       "kind": "compatibility",
+       "statement": "The right side is ∂_pH of BGSS23's H(φ, p), formally."
+      }
+     ]
+    },
+    {
+     "id": "6.8",
+     "kind": "definition",
+     "name": "TauCeti.Kinetic.landauOperator",
+     "statement": "∂_tf + v·∇_xf = Q_L(f, f) with Q_L(g, h) = Σ∂_{v_i}∫a_ij(v − w)[g(w)∂_{v_j}h(v) − h(v)∂_{w_j}g(w)]dw, a the kernel of 6.4; homogeneous version; weak form ∫Q_L(f, f)φ = ∫∫ff_w[a : ∇²φ + 2b·∇φ] for singular α.",
+     "hypotheses": [
+      "d ≥ 2 (papers: d = 3)",
+      "α ≥ 0 radial weight",
+      "f ≥ 0 with the integrability of the weak form"
+     ],
+     "locator": {
+      "source": "GuillenSilvestre2025",
+      "where": "(1.1)–(1.2), p. 1, Theorem 1.2, p. 2; Villani25 (23.5), p. 112"
+     },
+     "prerequisites": [
+      "target:6.4",
+      "roadmap:HardSphereDynamicsAndKineticLimits §9.1",
+      "gap:maxwellians-of-every-mass",
+      "mathlib:MeasureTheory.integral",
+      "mathlib:fderiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "maxwellian_equilibrium",
+       "kind": "computation",
+       "statement": "Q_L(M, M) = 0 for Maxwellians of every mass."
+      },
+      {
+       "name": "conservation",
+       "kind": "characterisation",
+       "statement": "∫(1, v, |v|²)Q_L(f, f) = 0."
+      },
+      {
+       "name": "galilean",
+       "kind": "equivariance",
+       "statement": "f(t, v − u) solves the homogeneous equation."
+      },
+      {
+       "name": "psd",
+       "kind": "characterisation",
+       "statement": "a(z)z = 0, a ≥ 0."
+      },
+      {
+       "name": "weak_from_strong",
+       "kind": "compatibility",
+       "statement": "The weak form by two integrations by parts."
+      },
+      {
+       "name": "coulomb_normalisation",
+       "kind": "computation",
+       "statement": "d = 3 Coulomb: Q_L(f, f) = (a ⋆ f) : ∇²f + 8πf², GuillenSilvestre2025's form after t ↦ 8πt."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "IncompressibleFluids",
+   "sections": [
+    "Conventions",
+    "§1.1",
+    "§4.1",
+    "§4.3",
+    "§6.1",
+    "§6.2",
+    "Layer 4 (addition: Reynolds numbers)"
+   ],
+   "what": "Whole-space Navier–Stokes and Euler: weak divergence, Leray–Hopf solutions, Lamb–Oseen vortex, vorticity and flow maps, Biot–Savart law; the added Reynolds-number section."
+  },
+  {
+   "roadmap": "FluidInterfacesAndBoundaryLayersDictionary",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.1",
+    "§2.2",
+    "§6.1"
+   ],
+   "what": "Periodic slabs and channel, no-penetration and no-slip, distributional Euler solutions, shear flows, vorticity functions."
+  },
+  {
+   "roadmap": "HardSphereDynamicsAndKineticLimits",
+   "sections": [
+    "§2.1",
+    "§2.2",
+    "§3.4",
+    "§9.1",
+    "§10.2",
+    "§10.3",
+    "Layer 9 (addition: Maxwellians of every mass)",
+    "Layer 10 (addition: collision increments and the collision measure)"
+   ],
+   "what": "Elastic scattering, pre/post-collisional variables, free transport, Maxwellians, hard-sphere collision operator, mild solutions; the two added sections."
+  },
+  {
+   "roadmap": "CompressibleEulerEquations",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§4.1"
+   ],
+   "what": "Euler systems with isometry invariance; integer-order periodic Sobolev spaces (Check)."
+  },
+  {
+   "roadmap": "QuasilinearHyperbolicSystems",
+   "sections": [
+    "§5.3"
+   ],
+   "what": "Compressible ideal MHD (Check of §2.2)."
+  },
+  {
+   "roadmap": "EllipticIntegrals",
+   "sections": [
+    "Conventions",
+    "§1.1"
+   ],
+   "what": "Complete Legendre integrals in the modulus convention."
+  },
+  {
+   "roadmap": "PDE",
+   "sections": [
+    "§4.2"
+   ],
+   "what": "Coercive weak Dirichlet problem for Δ_k⁻¹."
+  },
+  {
+   "roadmap": "ClassicalErgodicTheory",
+   "sections": [
+    "§3.6"
+   ],
+   "what": "Exponential mixing of flows (Check of §3.4)."
+  },
+  {
+   "roadmap": "EllipticSystemsAndElasticity",
+   "sections": [
+    "§10.1"
+   ],
+   "what": "Stationary Stokes system (infinite-Prandtl balance)."
+  },
+  {
+   "roadmap": "DifferentialGeometry",
+   "sections": [
+    "Layer 3",
+    "Layer 12"
+   ],
+   "what": "Time-dependent flows (3.5), divergence (12.3), Riemannian volume (12.4)."
+  },
+  {
+   "roadmap": "GeometricTopology",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "The topological group Diff(M)."
+  },
+  {
+   "roadmap": "OptimalTransport",
+   "sections": [
+    "§5.9",
+    "§7.4"
+   ],
+   "what": "Polar factorizations (Check of §5.1)."
+  },
+  {
+   "roadmap": "ExponentialIntegrators",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Evolution families (data of §6.6)."
+  },
+  {
+   "roadmap": "WienerChaosAndMalliavinCalculus",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Isonormal Gaussian processes (§6.6)."
+  },
+  {
+   "roadmap": "StochasticCalculus",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "Brownian motion (forced scalar of §3.6)."
+  },
+  {
+   "roadmap": "HilbertTransformAndLittlewoodPaleyTheory",
+   "sections": [
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "Sharp cube projections (Check of §3.6)."
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "a roadmap on vortex rings in the vanishing-viscosity limit (GS24 Theorem 1.1)",
+   "what": "§§1.3–1.7"
+  },
+  {
+   "roadmap": "a roadmap on leapfrogging vortex pairs (HHM25 Theorem 1.1)",
+   "what": "§1.5"
+  },
+  {
+   "roadmap": "a roadmap on vorticity blowup for compressible Euler flows (CCSV26 Theorem 1.1)",
+   "what": "§§1.1–1.2"
+  },
+  {
+   "roadmap": "a roadmap on steady Euler flows (EHSX26 Theorem 1.1, EFRS25 Theorem 1.3)",
+   "what": "§§2.1, 2.4"
+  },
+  {
+   "roadmap": "a roadmap on Kelvin–Stuart stability (LLZ26 Theorems 1.5–1.6)",
+   "what": "§§2.2–2.3"
+  },
+  {
+   "roadmap": "a roadmap on nonlinear inviscid damping (MZ24 Theorem 1.1)",
+   "what": "§§2.5–2.6"
+  },
+  {
+   "roadmap": "a roadmap on scalar mixing and anomalous dissipation (CR26, JS24)",
+   "what": "Layer 3"
+  },
+  {
+   "roadmap": "a roadmap on Nusselt-number bounds (CM25, OttoSeis2011)",
+   "what": "Layer 4"
+  },
+  {
+   "roadmap": "a roadmap on Shnirelman's and Brenier's theorems",
+   "what": "§5.1"
+  },
+  {
+   "roadmap": "a roadmap on Fisher information for Boltzmann and Landau equations (ISV26, GuillenSilvestre2025)",
+   "what": "§§6.1–6.4, 6.8"
+  },
+  {
+   "roadmap": "a roadmap on fluctuations and large deviations of the hard-sphere gas (BGSS23 Theorems 2–3), named among HardSphereDynamicsAndKineticLimits' consumers",
+   "what": "§§6.5–6.7"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "reynolds-numbers",
+   "title": "Reynolds numbers",
+   "neededBy": [
+    "1.7"
+   ],
+   "detail": "For a flow with velocity scale U > 0, length scale L > 0 and viscosity ν > 0, Re = UL/ν; for a vortex of circulation Γ, the circulation Reynolds number Γ/ν (GS24 p. 3). Checks: invariance under the unit changes u′(x, t) = (a/b)u(x/a, t/b), ν′ = (a²/b)ν, which map Navier–Stokes solutions to solutions (every term gains a/b²), with U′ = (a/b)U, L′ = aL, Γ′ = (a²/b)Γ; the Conventions' scaling is a = λ⁻¹, b = λ⁻²; for the Lamb–Oseen vortex of §4.3 with L = √(νt), UL/ν = (Γ/ν)(1 − e^(−1/4))/(2π) ≈ 0.035205 Γ/ν. Needs: Conventions, §4.3. The filed text names this unit as planned after IncompressibleFluids §4.3.",
+   "needs": "A section defining the Reynolds number UL/ν and the circulation Reynolds number Γ/ν of a Navier–Stokes flow.",
+   "supplier": "IncompressibleFluids",
+   "section": "Layer 4: Leray–Hopf weak solutions (a new section at its end)"
+  },
+  {
+   "slug": "maxwellians-of-every-mass",
+   "title": "Maxwellians of every mass",
+   "neededBy": [
+    "6.1",
+    "6.2",
+    "6.8"
+   ],
+   "detail": "For ρ ≥ 0, β > 0, u ∈ E, the Maxwellian of mass ρ is ρM_{β,u}; local Maxwellians with (ρ, β, u) depending on (t, x). Mass ρ, momentum ρu, ∫|v|²ρM = ρ(|u|² + d/β); log-linear for ρ > 0 hence collision invariant for σ_ω; Galilean shift. Checks: d = 1, ρ = 2, β = 1: value 2/√(2π) ≈ 0.797885 at 0; ρ = 0 gives 0; M_{1,0} + M_{2,0} in d = 2 is not collision invariant (0.100498 after vs 0.102002 before at v = (1, 0), w = 0, ω = (1, 1)/√2). Needs §§2.1, 9.1. The filed text names this as the widening after HardSphereDynamicsAndKineticLimits §9.1.",
+   "needs": "A section defining Maxwellians of arbitrary mass ρ ≥ 0 (and local Maxwellians), with their moments and collision invariance.",
+   "supplier": "HardSphereDynamicsAndKineticLimits",
+   "section": "Layer 9: Equilibria and grand canonical ensembles (a new section at its end)"
+  },
+  {
+   "slug": "collision-increments",
+   "title": "Collision increments and the collision measure",
+   "neededBy": [
+    "6.1",
+    "6.5",
+    "6.6",
+    "6.7"
+   ],
+   "detail": "For ψ : X × E → ℝ, Δψ(z₁, z₂, ω) = ψ(x₁, v′₁) + ψ(x₂, v′₂) − ψ(z₁) − ψ(z₂), (v′₁, v′₂) = σ_ω(v₁, v₂); the collision measure dμ = δ_{x₁−x₂}⟨v₂ − v₁, ω⟩₊dσ_S dv₁dv₂dx₁, in the sign of §10.2's kernel ⟨w − v, ω⟩₊, and its disintegration dμ_{z₁} (BGSS23 (1.2.2), (1.3.6)–(1.3.7) write its image under ω ↦ −ω). Checks: Δψ = 0 on span{1, v, |v|²}; symmetric under the swap, odd under Θ, even in ω; §10.2's weak form ∫Q(g, g)ψ = ½∫∫∫⟨w − v, ω⟩₊ g g_w Δψ; d = 1: Δψ ≡ 0. Needs §§2.1, 2.2, 10.2. The filed text names this as the collision-increment unit after HardSphereDynamicsAndKineticLimits §10.2.",
+   "needs": "A section defining the collision increment of a test function and the hard-sphere collision measure on pairs of phase-space points.",
+   "supplier": "HardSphereDynamicsAndKineticLimits",
+   "section": "Layer 10: The Boltzmann–Grad limit (a new section at its end)"
+  }
+ ]
+}
