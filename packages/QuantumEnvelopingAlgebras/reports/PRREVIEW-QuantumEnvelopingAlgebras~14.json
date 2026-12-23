@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuantumEnvelopingAlgebras~14",
+  "head": "95c17b00aa4bd4e773280453c53ba2be5ef83c46",
+  "pr": 8083,
+  "folder": "QuantumEnvelopingAlgebras",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 8 changed lines since 72cb527; checked the new two-sided module relations of 5.3 in dot U, the counterexample showing the left-module condition of McGerty2006 Lemma 2.2 is insufficient in rank >= 2, that the new list presents R dot U, the effect on the sign comparison, on 5.1 and on the consumers QuantumGroupsAtRootsOfUnity 1.6/1.7 and KacMoodyPartII; sampled locators of 5.3 in McGerty2006 (Lemma 2.2, Theorems 2.6 and 2.9, Remark 2.10, Lemma 2.11, Lusztig's conditions) and Lentner2014 section 6; fingerprint record (5.3 strengthened, correct); automatic checks all passed, depcheck 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only",
+  "text": "eaaad9ff3c735062",
+  "supplier_gaps": "add"
+ }
+}
