@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheavesPartII~31",
+  "head": "70efd4cd4683cbd9df4558a7027d5e78036f5aa7",
+  "pr": 8202,
+  "folder": "EtaleDualityAndPerverseSheavesPartII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "review of the change against main: 6 changed lines since e73445f. Checked the rewritten bullet of §0.1 (base change in alt, ILO II 1.2.7; the new conditional composition statement and its proof; morphisms of alt/S maximally dominant, ILO II 1.1.10) and the two new Checks (ℚ(i) for ℓ = 2, blow-up of 𝔸²) by computing degrees and residue extensions; ILO14 Exposé II 1.1.2, 1.1.8–1.1.10, 1.2.6–1.2.7, 2.3.1–2.3.2 read at the text. Every other use of composition (§§0.2–0.3, line 507) composes proper surjective maps of alt/S and stays covered, and no other roadmap cites §0.1. Seeded targets lie outside the changed and affected text. Automatic checks rerun: all at 0, with the note of 4 inherited gaps; dependency check 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with nine sorry warnings only. Fingerprint record (strengthened) is the right kind. Title and description agree with the head. Small corrections: ℓ = 1 exception to 'neither hypothesis can be dropped'; no proof route for the composition statement; untouched line 47 comparison with AdicCoefficientsAndComparisonsPartII §0.4; 4 inherited gaps. Format notes on untouched text: PA.-prefixed citations, extraction line numbers.",
+  "text": "460560f4dbe656ca",
+  "supplier_gaps": "add"
+ }
+}
