@@ -99,7 +99,7 @@ the propagation theorem and compares the result with the manuscript's localized 
   takes; the statement is exact. "Proved in the formal library" marks a statement with a closed term
   in OAI26lib; that library and the manuscript OAI26RHE are machine-written and unrefereed.
 - **Sources.** OAI26RHE is cited by printed number; OAI26lib by path and declaration under
-  `lean/OAI/NumberTheory/RankCircuits`, with `PR` for its folder `Sharp/Protocols`. Library
+  `lean/OAI/NumberTheory/RankCircuits`, with `Protocols/` short for its folder `Sharp/Protocols/`. Library
   declarations are named in plain type and are not Lean names of this roadmap.
 - **Numbering.** Layer 0 numbers its sections 0.1–0.14. Layers 1–4 number theirs consecutively after
   the point across the four layers: 1.1–1.5, 2.6–2.10, 3.11–3.14 and 4.15–4.16. Clauses are lettered
@@ -161,8 +161,8 @@ rule of PressureLawsAndTaggedPackets §2.1. (c) Fix `z` with `a_r < z < b_l`: a 
 inside `l` or inside `r`, or the cut law of PressureLawsAndTaggedPackets §1.3 at `q₁ = z` writes its
 projected signal as the sum of two such. (d) `l = (a_b, (a_b + b_b)/2)` and `r = (s, b_b)` with
 `(2/3)b_b < s < (a_b + b_b)/2`; `(b − a)/b ≤ ℓ ≤ (b − a)/a` gives `ℓ_b ≤ 16ℓ_c`, and continuity of
-`log` and of `1/s` as `s` tends to the midpoint gives the last two. (OAI26lib: PR/World.lean, Tag.add,
-Tag.sub, Tag.mul_const, Tag.map; PR/PowerTag.lean; PR/Overlap.lean, Overlap, Overlap.tag,
+`log` and of `1/s` as `s` tends to the midpoint gives the last two. (OAI26lib: Protocols/World.lean, Tag.add,
+Tag.sub, Tag.mul_const, Tag.map; Protocols/PowerTag.lean; Protocols/Overlap.lean, Overlap, Overlap.tag,
 Overlap.batch, split_band.)
 
 *Needs:* PressureLawsAndTaggedPackets §§1.3, 1.4, 1.5, 1.9, 1.10 and 2.1.
@@ -174,7 +174,8 @@ Overlap.batch, split_band.)
   `ℓ_r > log(4/3) ≈ 0.2877` gives `16ℓ_r > 4.6 > ℓ_b ≈ 0.6931`.
 - The split with `a_r = b_l = 3/2` is not an overlap: a band inside `b` that contains `3/2` in its
   interior cuts into `(a_j, 3/2)` and `(3/2, b_j)`, neither of which lies inside `l = (1, 3/2)` or
-  `r = (3/2, 2)` (inside is strict at both ends), so the strict inequality `a_r < b_l` is needed.
+  `r = (3/2, 2)` (inside is strict at both ends), so the route of (c) gives nothing for such a band,
+  and the definition of `Overlap` asks `a_r < b_l`.
 
 ### 0.2 Reveals, merges, holding and vanishing
 
@@ -228,7 +229,7 @@ families follow with indicator functions of values of one coordinate; for the en
 of `(x, f)` has entropy `H_x(f)` and its world is quiet along the identity, so the quiet law of Probing
 gives `0`. (e) (T1) From the laws empty, monotone, ready, convex, product and the bound by `ent`: a
 convex function of a shift that is bounded above is constant, and the product law with one test zero
-gives the triangular law. (OAI26lib: PR/Desk.lean, Reveal, merge_pair, merge_pi; PR/Holds.lean;
+gives the triangular law. (OAI26lib: Protocols/Desk.lean, Reveal, merge_pair, merge_pi; Protocols/Holds.lean;
 DeskTheory/Core.lean; DeskTheory/Vanish.lean, vanish_of_sep, Vanish.H_zero; Flow/Motion.lean.)
 
 *Needs:* PressureLawsAndTaggedPackets §§1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.2, 2.3 and 2.9.
@@ -267,8 +268,8 @@ block: a desk on maps from its index set to `range f`, with entropy `#B·H_x(f)`
 `#B(r + ε′)` and a carry from each copy. (d) Harvest (PressureLawsAndTaggedPackets §2.6) with the
 single entry (identity, `b`, `m`), in its clause for a Galois field mapped into the field of the
 setup, gives `(mμ_b/n_K)·H_x(signal) ≤ ht_x`, and `H_x(signal) = e_x` for an injective signal; the
-batches of (c); `ε → 0` for the last claim. (e) The definitions. (OAI26lib: PR/Batches.lean, Out,
-Copy, spread, Desk.image_batch, Reveal.out, Tagged.harvest; PR/Sealed.lean, Mark, Sealed, batch,
+batches of (c); `ε → 0` for the last claim. (e) The definitions. (OAI26lib: Protocols/Batches.lean, Out,
+Copy, spread, Desk.image_batch, Reveal.out, Tagged.harvest; Protocols/Sealed.lean, Mark, Sealed, batch,
 harvest.)
 
 *Needs:* §§0.1 and 0.2; PressureLawsAndTaggedPackets §§1.10, 2.1, 2.3, 2.5 and 2.6.
@@ -302,7 +303,7 @@ volumes (Mathlib `MeasureTheory.measure_biUnion_finset`, `MeasureTheory.measure_
 rounding, `c − y ∈ T` for some lattice point `y`. For chests, take `c = 0` and `s_σ = e^w` at the
 widths `w ± 4r_K/e^w`: `(e^w − 2r_K)(1 + 4r_K/e^w) ≥ e^w` when `4r_K ≤ e^w`, and `1 + z ≤ e^z`. (c) (a),
 (b) and the triangle inequality for `har_σ`. (d) Grading's fresh desk on `s^N`. (OAI26lib:
-PR/Chest.lean, alphabet_cap, chest, chest_exp, cap, full; Analytic/Box.lean.)
+Protocols/Chest.lean, alphabet_cap, chest, chest_exp, cap, full; Analytic/Box.lean.)
 
 *Needs:* §0.2; PressureLawsAndTaggedPackets §§1.8, 1.10, 2.3, 2.5 and 2.12; Mathlib
 `MeasureTheory.measure_biUnion_finset`, `MeasureTheory.measure_mono`, `Real.add_one_le_exp`.
@@ -334,10 +335,10 @@ Assume the pressure laws.
 Route (T1). (a) 0.2(e) and the merge law with a spectator; the stamped bound is the kernel's budget
 with the empty request. (b) Induction on `s`: reveal the next `f_i` on the desk of the previous step; the kernel's
 entropy clause, budget, stamped budget and subgradient add the new terms; Holds composes and carries
-vanishing (0.2(c)). (OAI26lib: PR/Tariff.lean, cold, cold_add, cold_merge, cold_snd, stamp_budget;
-PR/Tape.lean, Shot, Tape, make.)
+vanishing (0.2(c)). (OAI26lib: Protocols/Tariff.lean, cold, cold_add, cold_merge, cold_snd, stamp_budget;
+Protocols/Tape.lean, Shot, Tape, make.)
 
-*Needs:* §0.2; PressureLawsAndTaggedPackets §§1.8 and 2.3.
+*Needs:* §0.2; PressureLawsAndTaggedPackets §§1.8, 2.3 and 2.5.
 
 ### 0.6 Receipts and refundable mail
 
@@ -366,10 +367,10 @@ desk kills the joint message and hence `mail ∘ π` (0.2(d)); the stamped claus
 monotonicity of tickets give the refund, and the tape's cold clause at equal depths gives the cold
 clause. (b) The kernel of the reveal of `X` has entropy `0 = e_x − H_x(X)`; for `R`,
 `H_x(X) ≥ H_x((X, R)) − H_x(R) = e_x` (0.2(d)–(e)); equip: (a) for the refund and the vanishing clause
-of the upgrade with 0.2(d); cold cap: 0.5(a). (OAI26lib: PR/Parcel.lean, Receipt, Refundable,
-assemble; PR/Ticketed.lean, full_signal, equip, cold_cap.)
+of the upgrade with 0.2(d); cold cap: 0.5(a). (OAI26lib: Protocols/Parcel.lean, Receipt, Refundable,
+assemble; Protocols/Ticketed.lean, full_signal, equip, cold_cap.)
 
-*Needs:* §§0.2 and 0.5; PressureLawsAndTaggedPackets §§2.3 and 2.9.
+*Needs:* §§0.2 and 0.5; PressureLawsAndTaggedPackets §§2.3, 2.5 and 2.9.
 
 ### 0.7 Docks
 
@@ -385,7 +386,7 @@ assemble; PR/Ticketed.lean, full_signal, equip, cold_cap.)
 Route (T1). (a) 0.5(a) with unit depths. (b) Induction on `T` by the sensor clause of the pressure laws
 (PressureLawsAndTaggedPackets §2.5; loss `e_x − e_y ≤ ℓ_b`), with 0.1(b) for the earlier tags along the
 carry and for order-one tags. (c) (b) on `T × N` with the bands `c_i`: the loss is
-`#T·#N·(log 2 + δ)` and `#T·δ ≤ ε`. (OAI26lib: PR/Dock.lean, joint_cap, dock, land.)
+`#T·#N·(log 2 + δ)` and `#T·δ ≤ ε`. (OAI26lib: Protocols/Dock.lean, joint_cap, dock, land.)
 
 *Needs:* §§0.1 and 0.5; PressureLawsAndTaggedPackets §§2.1 and 2.5.
 
@@ -429,11 +430,11 @@ the entropy is `0` by 0.2(d); the balance adds the entropy clauses of the reveal
 tape; the expense adds the ticket bound of the kernel, the refund and the cost of the tape to
 `liquid(ticket ∘ pr₂) ≤ ht_x + liquid_y(ticket)`; paid: the subgradient of the reveal, then the cold
 clauses of the receipt and the tape; the free bound uses 0.5(a) and the Free clause along
-`Carries(y, id; merge, pr₂)`. (OAI26lib: PR/Mixing.lean, join, combine, ruzsa, dom_left, via_add;
-PR/Swap.lean, Rig, Rig.test, Rig.Standby, Swap, make, total, expense, paid, warm; PR/Ticketed.lean,
+`Carries(y, id; merge, pr₂)`. (OAI26lib: Protocols/Mixing.lean, join, combine, ruzsa, dom_left, via_add;
+Protocols/Swap.lean, Rig, Rig.test, Rig.Standby, Swap, make, total, expense, paid, warm; Protocols/Ticketed.lean,
 equip.)
 
-*Needs:* §§0.2, 0.5 and 0.6; PressureLawsAndTaggedPackets §§1.7, 2.3 and 2.9.
+*Needs:* §§0.2, 0.5 and 0.6; PressureLawsAndTaggedPackets §§1.7, 2.3, 2.5 and 2.9.
 
 ### 0.9 Bids
 
@@ -456,7 +457,7 @@ times `e₀` and the entropy clause. In the second alternative of the free claus
 0.8(c) times `e₀`, the cold clause and `e₀·combine = e₀·e_x + Δ` give
 `(D − q)Δ ≤ D·(mail loss) + Σ_i (D − p_i)·loss_i`; in the first, `(D − q)Δ = 0`. Hence
 `Σ_i p_i·loss_i ≤ D·(sum of losses) − (D − q)Δ ≤ qΔ + DE`. The payout is the expense of 0.8(c) times
-`h₀` with `h₀ρ = e₀ω`, the liquid clause and `ω ≤ sp`. (OAI26lib: PR/Bid.lean, Bid, credit, Settled,
+`h₀` with `h₀ρ = e₀ω`, the liquid clause and `ω ≤ sp`. (OAI26lib: Protocols/Bid.lean, Bid, credit, Settled,
 payout, payout_settled.)
 
 *Needs:* §0.8; PressureLawsAndTaggedPackets §2.9.
@@ -508,11 +509,11 @@ the slim desk, the slim vanishing and domination, and 0.4(c) for `−S` joined w
 full chest batch at `v′` (0.4(d)) stained by `x` (d), with 0.4(b) for the size of the chest and the gap
 times `eu_N`. (d) Reveal the join on a merge of `x` and `v`; on the kernel the second coordinate has
 full entropy (0.6(b)); its mark is that of the vanishing join minus the mark of `x` (0.3(d)); then the
-image batch (0.3(c)). (OAI26lib: PR/Wings.lean, Wing, Wing.high, Wing.p, Wing.q, Wing.low;
-PR/Flying.lean, Wing.eu, Wing.hu, Wing.fuel, Wing.e, Wing.h, Wing.cost, Wing.deficit, Wing.Fly,
-Wing.lot, cash_out; PR/Flight.lean, gain, step, Slim, gap, Wing.clip; PR/Staining.lean, stain.)
+image batch (0.3(c)). (OAI26lib: Protocols/Wings.lean, Wing, Wing.high, Wing.p, Wing.q, Wing.low;
+Protocols/Flying.lean, Wing.eu, Wing.hu, Wing.fuel, Wing.e, Wing.h, Wing.cost, Wing.deficit, Wing.Fly,
+Wing.lot, cash_out; Protocols/Flight.lean, gain, step, Slim, gap, Wing.clip; Protocols/Staining.lean, stain.)
 
-*Needs:* §§0.1, 0.2, 0.3, 0.4, 0.6, 0.8 and 0.9; PressureLawsAndTaggedPackets §§1.10, 2.6 and 2.9;
+*Needs:* §§0.1, 0.2, 0.3, 0.4, 0.6, 0.8 and 0.9; PressureLawsAndTaggedPackets §§1.10, 2.1, 2.6 and 2.9;
 Mathlib `Real.log_le_sub_one_of_pos`, `Real.one_sub_inv_le_log_of_pos`.
 
 **Checks.**
@@ -550,17 +551,17 @@ point `e^w/(2(n − 1))`; at `i = 0` it gives the cube of `roll(k)`; a digit lie
 reveal the registers of the `k` copies of each lane; on the kernel the digits are tagged, cubic at `v`
 and of entropy `e − H(register)` (0.6(b) and decoding); their image batch (0.3(d)); the excess by the
 harvest bound for the reveal (0.3(d)); the entropy by 0.4(c) for the registers, divided by `k`. The
-wing form divides by `n_K L`. (OAI26lib: PR/Cashbox.lean, roll, mirror, digit, decode, close;
-PR/Shift.lean, radix, descend; PR/Flying.lean, Fly.descend.)
+wing form divides by `n_K L`. (OAI26lib: Protocols/Cashbox.lean, roll, mirror, digit, decode, close;
+Protocols/Shift.lean, radix, descend; Protocols/Flying.lean, Fly.descend.)
 
-*Needs:* §§0.1, 0.2, 0.3, 0.4, 0.6 and 0.10; PressureLawsAndTaggedPackets §2.12.
+*Needs:* §§0.1, 0.2, 0.3, 0.4, 0.6 and 0.10; PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6 and 2.12.
 
 **Checks.**
 
 - `K = ℚ`, `n = 10`, `k = 2`, `f = (3, 4)`: `roll = (0, 3, 34)`; `mirror_1(34) = 3.4` and
   `mirror_0(34) = 0.34`; with rounding to the nearest integer, `digit_1 = 3 − 3 = 0` and
   `digit_0 = 0 − 0 = 0`, and `f(1) = roll(2) − 10·roll(1) = 4`, `f(0) = roll(1) − 10·roll(0) = 3`. The
-  closeness bound at `e^w = 10` (cube of side `5`) is `10/18 ≈ 0.556`, and
+  closeness bound at `e^w = 10` (the cube `abs(y) ≤ 5`) is `10/18 ≈ 0.556`, and
   `abs(3 − 3.4) = 0.4`, `abs(0 − 0.34) = 0.34` are within it.
 
 ### 0.12 The scalarised two-objective programme
@@ -622,7 +623,8 @@ with the potential `X − 2e^(−y) + 16y⁶/M`, reach deficit `e^(−g)` at add
 library's `D` is `16 + 20CA`. The lower envelope `B_A` is a weighted-sum infimum of the two
 objectives; the argument is an exchange inequality, telescoping and steps, not linear programming
 duality. (OAI26lib: Sharp/LP.lean, Pair, Region, Exchange, AtWidth, Seed, Reach, Hard, Soft,
-Solution; Sharp/LP/Exchange.lean, Sharp/LP/Reach.lean, Sharp/LP/Coarse.lean, Sharp/LP/Iterate.lean;
+Solution; Sharp/LP/Exchange.lean, Sharp/LP/Reach.lean; the width lemma Sharp/LP/Seed.lean,
+Integral.width, Seed.integrate, Seed.precise; Sharp/LP/Coarse.lean, Sharp/LP/Iterate.lean;
 the theorem Sharp/LP/Solution.lean, solution. Proved in the formal library.)
 
 *Needs:* Mathlib `Real.exp`, `Real.log`, `Filter.atTop`, `Filter.Frequently`, `sInf`.
@@ -665,11 +667,11 @@ tags are order-one marks by 0.1(b); then `feeG_b(v) − μ_b(vol_K(v) − ℓ_b)
 `a_bμ_b ≤ ℓ_b ≤ 1`, `wt_K ℓ_b ≤ 1`, `γ > 0` and `3/2 ≤ 2 log 3`; then `p′ log(3/p′) ≤ 3 − p′` for
 `p′ = a_bμ_b ≤ 1`; for a wing, `a_bμ_b ≥ p_t/2 ≥ p₀/2`. (c) The cube clause of Caps with
 `ℓ_high = ℓ_b` gives `deficit ≥ −Te^(−w)/L`; cost by 0.10(a); the zero pair from Grading's fresh desk
-on one point with the zero signal; the last claim since `e^w → ∞`. (OAI26lib: PR/Single.lean, single,
-low_cost, low_deficit; PR/BandCost.lean, edge, ell_one, target, coarse_target, Wing.target;
-PR/Floor.lean, debit, floor, bounds, zero.)
+on one point with the zero signal; the last claim since `e^w → ∞`. (OAI26lib: Protocols/Single.lean, single,
+low_cost, low_deficit; Protocols/BandCost.lean, edge, ell_one, target, coarse_target, Wing.target;
+Protocols/Floor.lean, debit, floor, bounds, zero.)
 
-*Needs:* §§0.1, 0.3, 0.4 and 0.10; PressureLawsAndTaggedPackets §§1.11, 2.3, 2.6, 2.8 and 2.11.
+*Needs:* §§0.1, 0.3, 0.4 and 0.10; PressureLawsAndTaggedPackets §§1.11, 2.3, 2.5, 2.6, 2.8 and 2.11.
 
 **Checks.**
 
@@ -734,14 +736,14 @@ common lanes (0.3(b)); full filler, seeder, a swap of `x` into its rig; the flig
 flight, the recovered pair, (b), `fuel_t(Lv) ≤ fuel_low(v) + R_K + 1` and the income bound. (e) (T2)
 For large `w`, `H(u) = region_k(u, w)` and `J(v)` the lot of the low wing of `wing_k(v)` at `w/L`; bounds
 and the zero pair by 0.13(c); seed pairs by 0.13(a)–(b) at `g = 10 log(3/p)`; the exchange by (b) and
-(d) with `ε = r(v − u)`, `λ = lag·log(8/(v − u))` and `φ = v − u`. (OAI26lib: PR/Wings.lean, Kite,
-Kite.drift, Kite.wing, Kite.increase, Kite.bounds; PR/Sink.lean, Wing.Narrow, Wing.make;
-PR/Fold.lean, entropy_bound, fold; PR/Seeder.lean, Gap, delay, Gap.seed; PR/SeedRig.lean;
-PR/SeedExchange.lean, exchange; PR/Single.lean, starting; PR/Seed.lean, lag, seed;
-PR/CoarseShape.lean, Kite.starting_bound.)
+(d) with `ε = r(v − u)`, `λ = lag·log(8/(v − u))` and `φ = v − u`. (OAI26lib: Protocols/Wings.lean, Kite,
+Kite.drift, Kite.wing, Kite.increase, Kite.bounds; Protocols/Sink.lean, Wing.Narrow, Wing.make;
+Protocols/Fold.lean, entropy_bound, fold; Protocols/Seeder.lean, Gap, delay, Gap.seed; Protocols/SeedRig.lean;
+Protocols/SeedExchange.lean, exchange; Protocols/Single.lean, starting; Protocols/Seed.lean, lag, seed;
+Protocols/CoarseShape.lean, Kite.starting_bound.)
 
 *Needs:* §§0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 0.9, 0.10, 0.11, 0.12 and 0.13; PressureLawsAndTaggedPackets
-§§2.8, 2.9 and 2.11.
+§§2.1, 2.5, 2.6, 2.8, 2.9 and 2.11.
 
 **Checks.**
 
@@ -763,13 +765,14 @@ narrow wing of price `1/3` and its kite (0.14).
 PressureLawsAndTaggedPackets §§1.3–1.9, 2.2, 2.3 and 2.9. 0.3 needs 0.1, 0.2 and
 PressureLawsAndTaggedPackets §§1.10, 2.1, 2.3, 2.5 and 2.6. 0.4 needs 0.2 and
 PressureLawsAndTaggedPackets §§1.8, 1.10, 2.3, 2.5 and 2.12. 0.5 needs 0.2 and
-PressureLawsAndTaggedPackets §§1.8 and 2.3. 0.6 needs 0.2, 0.5 and PressureLawsAndTaggedPackets §§2.3
-and 2.9. 0.7 needs 0.1, 0.5 and PressureLawsAndTaggedPackets §§2.1 and 2.5. 0.8 needs 0.2, 0.5, 0.6
-and PressureLawsAndTaggedPackets §§1.7, 2.3 and 2.9. 0.9 needs 0.8 and PressureLawsAndTaggedPackets
-§2.9. 0.10 needs 0.1–0.4, 0.6, 0.8, 0.9 and PressureLawsAndTaggedPackets §§1.10, 2.6 and 2.9. 0.11
-needs 0.1–0.4, 0.6, 0.10 and PressureLawsAndTaggedPackets §2.12. 0.12 needs only the libraries. 0.13
-needs 0.1, 0.3, 0.4, 0.10 and PressureLawsAndTaggedPackets §§1.11, 2.3, 2.6, 2.8 and 2.11. 0.14 needs
-0.1–0.4, 0.6, 0.8–0.13 and PressureLawsAndTaggedPackets §§2.8, 2.9 and 2.11.
+PressureLawsAndTaggedPackets §§1.8, 2.3 and 2.5. 0.6 needs 0.2, 0.5 and PressureLawsAndTaggedPackets
+§§2.3, 2.5 and 2.9. 0.7 needs 0.1, 0.5 and PressureLawsAndTaggedPackets §§2.1 and 2.5. 0.8 needs 0.2,
+0.5, 0.6 and PressureLawsAndTaggedPackets §§1.7, 2.3, 2.5 and 2.9. 0.9 needs 0.8 and
+PressureLawsAndTaggedPackets §2.9. 0.10 needs 0.1–0.4, 0.6, 0.8, 0.9 and PressureLawsAndTaggedPackets
+§§1.10, 2.1, 2.6 and 2.9. 0.11 needs 0.1–0.4, 0.6, 0.10 and PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6
+and 2.12. 0.12 needs only the libraries. 0.13 needs 0.1, 0.3, 0.4, 0.10 and PressureLawsAndTaggedPackets
+§§1.11, 2.3, 2.5, 2.6, 2.8 and 2.11. 0.14 needs 0.1–0.4, 0.6, 0.8–0.13 and PressureLawsAndTaggedPackets
+§§2.1, 2.5, 2.6, 2.8, 2.9 and 2.11.
 
 ## Layer 1: perturbation plans on raw Gaussian sources
 
@@ -808,11 +811,11 @@ Route of (d) (T1). `price_i ≤ C·a_(b_i)μ_(b_i) ≤ Cℓ_(b_i) ≤ C log 2`, 
 `b_i ≤ 2a_(b_i)` are clauses of Good and `a_bμ_b = 1 − a_b/b_b ≤ ℓ_b` for every band; `error_i ≤ n_K`
 since `prec_i ≥ 10` and `#Arch K = n_K`; `Σ_i error_i ≤ n_K Lε` is a clause of Good; the excess
 identity is the definition of the excess at order `1`; the identity for `feeG` expands the definitions
-of PressureLawsAndTaggedPackets §§1.11 and 2.8. (OAI26lib: PR/Plan.lean, Plan, price_bound,
-error_bound, errors, price_batch; PR/Padded.lean, room, wall, Fits, Noise; PR/Address.lean, depth,
-rate, parcel, cue, ticket; PR/Raw.lean, period; PR/Slim.lean, pads, inner, outer; PR/Finance.lean,
-toll, readDepth, quote, charge; PR/Margin.lean, premium, spread; PR/Advance.lean, feeFor;
-PR/Tally.lean, cap; Analytic/Marker.lean, target.)
+of PressureLawsAndTaggedPackets §§1.11 and 2.8. (OAI26lib: Protocols/Plan.lean, Plan, price_bound,
+error_bound, errors, price_batch; Protocols/Padded.lean, room, wall, Fits, Noise; Protocols/Address.lean, depth,
+rate, parcel, cue, ticket; Protocols/Raw.lean, period; Protocols/Slim.lean, pads, inner, outer; Protocols/Finance.lean,
+toll, readDepth, quote, charge; Protocols/Margin.lean, premium, spread; Protocols/Advance.lean, feeFor;
+Protocols/Tally.lean, cap; Analytic/Marker.lean, target.)
 
 *Needs:* §§0.1, 0.3 and 0.10; PressureLawsAndTaggedPackets §§1.9, 1.10, 1.11, 2.8 and 2.10.
 
@@ -849,11 +852,11 @@ clause of destruction gives `T`, `T′` for `m = 0`, `1`, and `T·e^(−w) ≤ e
 (T2) Pass to the image batch of `X` (0.3(c)), apply the second clause of Caps with the widths
 `room_i(σ)`, and bound `Σ_σ (room_i(σ) + T·e^(−room_i(σ)) + (1 + log 2π)/2 − R_K/2)` by
 `shelf_i + ℓ_(b_i)`, since `T·e^(−room_i(σ)) ≤ T·e^(−w_i) ≤ e^(−B) ≤ e^(−prec_i(σ))` (`prec_i ≤ B`);
-order `0` is the empty tag. (OAI26lib: PR/Address.lean, addresses, parcels, refund, postage_eq,
-cue_cost; PR/Padded.lean, Comfortable, eventually_comfortable, Comfortable.plain, Comfortable.marked,
+order `0` is the empty tag. (OAI26lib: Protocols/Address.lean, addresses, parcels, refund, postage_eq,
+cue_cost; Protocols/Padded.lean, Comfortable, eventually_comfortable, Comfortable.plain, Comfortable.marked,
 Comfortable.cap.)
 
-*Needs:* §§0.3, 0.6 and 1.1; PressureLawsAndTaggedPackets §§2.3, 2.5 and 2.11.
+*Needs:* §§0.3, 0.6 and 1.1; PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5 and 2.11.
 
 **Checks.**
 
@@ -888,8 +891,8 @@ the bounds of the alphabet at `σ` and `σ̄` (`abs(σ(y))² = (har_σ(y)² + ha
 first by 1.1(d): `uₕ·wt_K μ(vol − ℓ) = price_i·uₑ·(shelf_i − 4·error_i)` and
 `uₕ(100/a_(b_i))wt_K ≤ 100C·uₑ`; the second from the size of the alphabet,
 `#N(vol_K(w_i) − 5·error_i) ≤ log#s_i`, times `eu_N = uₑ/#N`, with 1.1(d); the third from the ticket
-bound at depth `d₀` with the forecasts of Good, 1.2(a) and the first. (OAI26lib: PR/Raw.lean, Raw,
-Available, available, reading, marked, inj, bound, noise; PR/Tally.lean, sensor_fee, base, entropy,
+bound at depth `d₀` with the forecasts of Good, 1.2(a) and the first. (OAI26lib: Protocols/Raw.lean, Raw,
+Available, available, reading, marked, inj, bound, noise; Protocols/Tally.lean, sensor_fee, base, entropy,
 liquid.)
 
 *Needs:* §§0.1, 1.1 and 1.2; PressureLawsAndTaggedPackets §§1.9, 2.8 and 2.10.
@@ -925,10 +928,11 @@ vanish. (c) The first is the entropy clause of Good divided by `n_K L`; pin: the
 1.2(d), unpadded sensors by the plain bound and padded ones by the marked bound; slim: pads on the
 goals of the padded sensors at total loss `pads + ε` (0.7(c)), reveal `δ`, and on its kernel the
 vanishing clause of the run makes `Y − Z` vanish and `Z` carry the whole entropy (0.6(b)), bounded by
-(b), pin and the first. (OAI26lib: PR/Trial.lean, Trial, Works, trial, rig, mail, entropy, liquid,
-noise, soft, aim, marked, gone; PR/Slim.lean, effective, pin, slim.)
+(b), pin and the first. (OAI26lib: Protocols/Trial.lean, Trial, Works, trial, rig, mail, entropy, liquid,
+noise, soft, aim, marked, gone; Protocols/Slim.lean, effective, pin, slim.)
 
-*Needs:* §§0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.10, 1.1, 1.2 and 1.3; PressureLawsAndTaggedPackets §2.10.
+*Needs:* §§0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.10, 1.1, 1.2 and 1.3; PressureLawsAndTaggedPackets §§2.1, 2.5
+and 2.10.
 
 ### 1.5 Finance and margins
 
@@ -957,12 +961,12 @@ Route (T2). (b) For the bound on `ref_i`: `a ≤ C·a_(b_i)` and `a_(b_i)·targe
 from `excess ≥ 0` under harvest (0.3(d)). (c) The batch of the reveal (0.3(d)) and the earning clause.
 (d) Free from the free clause of the run, the read of `read_i` refocused to `noise_i` because
 `read_i = centre(msg) + noise_i`; the cold estimate by the cold cap of 0.6(b) with 1.2(d); the fields of
-the bid from 1.2–1.4 and the sum of the margin; settlement by (c). (OAI26lib: PR/Margin.lean, Margin,
-premium, ref_bound, coarse, spread, Margin.withdraw; PR/Finance.lean, refocus, free, cold_estimate,
+the bid from 1.2–1.4 and the sum of the margin; settlement by (c). (OAI26lib: Protocols/Margin.lean, Margin,
+premium, ref_bound, coarse, spread, Margin.withdraw; Protocols/Finance.lean, refocus, free, cold_estimate,
 bid, settled.)
 
-*Needs:* §§0.2, 0.3, 0.6, 0.9, 0.13, 1.1, 1.2, 1.3 and 1.4; PressureLawsAndTaggedPackets §§2.3, 2.6
-and 2.10.
+*Needs:* §§0.2, 0.3, 0.6, 0.9, 0.13, 1.1, 1.2, 1.3 and 1.4; PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5,
+2.6, 2.9 and 2.10.
 
 ### Examples
 
@@ -970,11 +974,11 @@ The identity for `feeG` at the reference band over `ℚ(i)` (1.1); the owner sum
 
 ### Dependencies
 
-1.1 needs 0.1, 0.3, 0.10 and PressureLawsAndTaggedPackets §§1.9, 1.10, 1.11, 2.8 and 2.10. 1.2 needs
-0.3, 0.6, 1.1 and PressureLawsAndTaggedPackets §§2.3, 2.5 and 2.11. 1.3 needs 0.1, 1.1, 1.2 and
-PressureLawsAndTaggedPackets §§1.9, 2.8 and 2.10. 1.4 needs 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.10,
-1.1–1.3 and PressureLawsAndTaggedPackets §2.10. 1.5 needs 0.2, 0.3, 0.6, 0.9, 0.13, 1.1–1.4 and
-PressureLawsAndTaggedPackets §§2.3, 2.6 and 2.10.
+1.1 needs 0.1, 0.3, 0.10 and PressureLawsAndTaggedPackets §§1.9, 1.10, 1.11, 2.8 and 2.10. 1.2 needs 0.3,
+0.6, 1.1 and PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5 and 2.11. 1.3 needs 0.1, 1.1, 1.2 and
+PressureLawsAndTaggedPackets §§1.9, 2.8 and 2.10. 1.4 needs 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.10, 1.1–1.3
+and PressureLawsAndTaggedPackets §§2.1, 2.5 and 2.10. 1.5 needs 0.2, 0.3, 0.6, 0.9, 0.13, 1.1–1.4 and
+PressureLawsAndTaggedPackets §§2.1, 2.3, 2.5, 2.6, 2.9 and 2.10.
 
 ## Layer 2: advances, the two steps on a kite, and the coarse step
 
@@ -1002,9 +1006,9 @@ trial (0.8(c)); one flight with the bid of 1.5(d) (0.10(b)) gives a batch flying
 increased by the gain `Δ ≥ 0` and cost at most `cost + charge(η) + ε + (quote − q_t)Δ + 10ε·toll + spread·(Δ + 10ε)`
 minus the credits of the bid, which are `≥ 0` by settlement; the deficit bound from the slim income
 (0.10(b)–(c)) and 1.4(c); the last clause from the clip of 0.10(c) with the slim specialisation and (b).
-(OAI26lib: PR/Advance.lean, Ready, feeFor, shift, fit_clip, advance.)
+(OAI26lib: Protocols/Advance.lean, Ready, feeFor, shift, fit_clip, advance.)
 
-*Needs:* §§0.3, 0.8, 0.10, 1.1, 1.2, 1.3, 1.4 and 1.5.
+*Needs:* §§0.3, 0.8, 0.10, 1.1, 1.2, 1.3, 1.4 and 1.5; PressureLawsAndTaggedPackets §§2.1 and 2.5.
 
 **Checks.**
 
@@ -1041,10 +1045,10 @@ Route. (a) (T1) `e^τ ≥ τ ≥ A ≥ 10000C ≥ 20` gives `20ε = 20e^(−2τ)
 `e^w + e^(v_out) ≤ e^(w′)` from 2.6(b) and the bounds on `v`; `Safe` at `w′` bounds
 `Δ ≤ h.d + 3ε + 3τ/L` (hard) or `Δ ≤ h.d + 2ε` (soft); (a) bounds `Φ(Δ)`; in soft mode the second output
 is the last clause of the advance at `v − g`, whose cost increment is at most `q_t·30Cτ ≤ Ap′τ`.
-(OAI26lib: PR/Tune.lean, Tune, bounds, tiny, soft_fee, crude_fee, hard_fee; PR/Update.lean, Safe, safe,
+(OAI26lib: Protocols/Tune.lean, Tune, bounds, tiny, soft_fee, crude_fee, hard_fee; Protocols/Update.lean, Safe, safe,
 hard, soft_step.)
 
-*Needs:* §§0.10, 0.13, 1.1 and 2.6; PressureLawsAndTaggedPackets §§2.10 and 2.11.
+*Needs:* §§0.10, 0.13, 1.1 and 2.6; PressureLawsAndTaggedPackets §§2.1, 2.5, 2.10 and 2.11.
 
 **Checks.**
 
@@ -1074,7 +1078,7 @@ bounded in (2) with `y = e(x′)`. (4) Put `r_i = ref_i − ε/B`: then `Σ_i (r
 (`#I ≤ B`, Good); for a batch `x′` sealed `(ι, b_i, 1, wall_i)` with `uₑ·e(x′) ≤ limit_i`, the bands
 `b_i` meet the conditions of (3) (Good: `a/C ≤ a_(b_i) ≤ Ca`, `b_i ≤ 2a_(b_i)`, `b_i − a_(b_i) ≥ 1/B`)
 and `wall_i ≥ w_i ≥ W`, so (2) gives `r_i ≤ uₕ·excess_(x′)(b_i, 1) + ε(limit_i − uₑ·e(x′))`.
-(OAI26lib: PR/MarginSharp.lean, distance, rent, sharp.)
+(OAI26lib: Protocols/MarginSharp.lean, distance, rent, sharp.)
 
 *Needs:* §§1.1 and 1.5; PressureLawsAndTaggedPackets §2.11.
 
@@ -1105,11 +1109,11 @@ comfort (1.2(c)) and, under calibration, that of 2.8; the margin is that of 2.8 
 `Safe(m, e^(−2g), w)` (2.7(b)); they are tuned at `(g, A)`; the hard step (2.7(c)) at `τ = g`. (c) Plans
 at `2g` in soft mode with extra `0`, for `v = w − 8LCg`; `Safe`; `W ≤ v − 2g` and
 `4r_K/e^(v−2g) ≤ e^(−2g)` for large `w` (0.13(c)); `q` of every `wing_k(u)`, `u ∈ [0, 1]`, is at most
-`2p` (0.14(a)); the soft step (2.7(d)) with `p′ = p`. (OAI26lib: PR/Perturb.lean, Kite.plans,
+`2p` (0.14(a)); the soft step (2.7(d)) with `p′ = p`. (OAI26lib: Protocols/Perturb.lean, Kite.plans,
 Kite.hard, Kite.soft.)
 
 *Needs:* §§0.12, 0.13, 0.14, 1.1, 1.2, 1.3, 1.4, 1.5, 2.6, 2.7 and 2.8; PressureLawsAndTaggedPackets
-§§2.10 and 2.11.
+§§2.1, 2.5, 2.6, 2.8, 2.10 and 2.11.
 
 ### 2.10 The coarse step
 
@@ -1153,13 +1157,13 @@ cost at most `Et` and deficit at most `3e^(−10t)`: its band is within `e^(−2
 has `Cube(w)` and is tagged `(κ, band, m)`,
 `e(x) ≥ n_K(w − R_K/2) − mℓ − 3n_K L e^(−10t) ≥ n_K(w − R_K/2) − mℓ − e^(−t)` (`n_K`, `L ≤ e^t`), and
 its excess is at most `Em²e^(−t)t` by (a). So Coarse holds with the constant `E`. (c) The composition
-of (b) with the elimination clause of destruction. (OAI26lib: PR/CoarseShape.lean, Shape, shape,
-Shape.scale, Shape.ends, Shape.excess, Shape.lag_bound; PR/Sink.lean, Wing.recover_e, Kite.sink;
-PR/Coarse.lean, Studio, Studio.reach_coarse, Studio.coarse, Studio.calibrate; the classes in
+of (b) with the elimination clause of destruction. (OAI26lib: Protocols/CoarseShape.lean, Shape, shape,
+Shape.scale, Shape.ends, Shape.excess, Shape.lag_bound; Protocols/Sink.lean, Wing.recover_e, Kite.sink;
+Protocols/Coarse.lean, Studio, Studio.reach_coarse, Studio.coarse, Studio.calibrate; the classes in
 Analytic/Calibration.lean.)
 
-*Needs:* §§0.10, 0.11, 0.12, 0.13, 0.14 and 2.9; PressureLawsAndTaggedPackets §§1.10, 2.10 and 2.11;
-RankAndOrderOfVanishing §4.1.
+*Needs:* §§0.10, 0.11, 0.12, 0.13, 0.14 and 2.9; PressureLawsAndTaggedPackets §§1.10, 2.1, 2.5, 2.6, 2.8,
+2.10 and 2.11; RankAndOrderOfVanishing §4.1.
 
 **Checks.**
 
@@ -1193,10 +1197,11 @@ The coarse kite at `t = 10` (2.10); the advance's gap inequality at `g = L = 1` 
 
 ### Dependencies
 
-2.6 needs 0.3, 0.8, 0.10 and 1.1–1.5. 2.7 needs 0.10, 0.13, 1.1, 2.6 and PressureLawsAndTaggedPackets
-§§2.10 and 2.11. 2.8 needs 1.1, 1.5 and PressureLawsAndTaggedPackets §2.11. 2.9 needs 0.12, 0.13,
-0.14, 1.1–1.5, 2.6–2.8 and PressureLawsAndTaggedPackets §§2.10 and 2.11. 2.10 needs 0.10–0.14, 2.9,
-PressureLawsAndTaggedPackets §§1.10, 2.10 and 2.11 and RankAndOrderOfVanishing §4.1.
+2.6 needs 0.3, 0.8, 0.10, 1.1–1.5 and PressureLawsAndTaggedPackets §§2.1 and 2.5. 2.7 needs 0.10, 0.13,
+1.1, 2.6 and PressureLawsAndTaggedPackets §§2.1, 2.5, 2.10 and 2.11. 2.8 needs 1.1, 1.5 and
+PressureLawsAndTaggedPackets §2.11. 2.9 needs 0.12, 0.13, 0.14, 1.1–1.5, 2.6–2.8 and
+PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10 and 2.11. 2.10 needs 0.10–0.14, 2.9,
+PressureLawsAndTaggedPackets §§1.10, 2.1, 2.5, 2.6, 2.8, 2.10 and 2.11 and RankAndOrderOfVanishing §4.1.
 
 ## Layer 3: the cut, masks, payloads and recoding
 
@@ -1232,10 +1237,11 @@ sink of 2.10(a) turns (1) into `u ∈ [0, 1]` and `x` flying on `wing_k(u)` at `
 `start_k + s(C)(…)` and deficit at most `3e^(−g)`; the fold of 0.14(a) returns to the base wing at the
 extra cost `16r(w + 1)` and deficit `4r ≤ e^(−g)`. (3) `start_k + 16r(w + 1) ≤ pR_K/2 + p + 10p log(3/p)`
 by the choice of `r`, and `p ≤ p log(3/p)` (`p ≤ 1/3`), so the cost is at most
-`pR_K/2 + c(C)(p log(3/p) + g⁶/L)`. (OAI26lib: PR/Cut.lean, Cut, Studio.stretch, Studio.cutRate,
+`pR_K/2 + c(C)(p log(3/p) + g⁶/L)`. (OAI26lib: Protocols/Cut.lean, Cut, Studio.stretch, Studio.cutRate,
 Studio.cutRate_pos, Studio.cut.)
 
-*Needs:* §§0.12, 0.14, 2.9 and 2.10.
+*Needs:* §§0.12, 0.14, 2.9 and 2.10; PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10 and
+2.11.
 
 **Checks.**
 
@@ -1267,10 +1273,11 @@ factor being at least `g⁶/ℓ ≥ 1`. (b) (T2) The identities from the definit
 `L` from (a); the narrow wing `t` with band `(1/L)·b`, order `m`, this `L` and `a = a_b/L` (0.14(a)), whose
 high band is `b`; the cut at `(8g, w + 12g)`, whose hypothesis `4r_K ≤ e^(w + 4g)` holds;
 `e_t ≤ (w + 12g + 1)/L` (0.14(a)); the recovery of entropy from the deficit (2.10(a)) with
-`L·4e^(−8g) ≤ m e^(−g)/10`; then (b). (OAI26lib: PR/Load.lean, load, load_slack, disc, dyad, paint,
+`L·4e^(−8g) ≤ m e^(−g)/10`; then (b). (OAI26lib: Protocols/Load.lean, load, load_slack, disc, dyad, paint,
 Wing.height_cost, Wing.pricing, Wing.pay, Mask, Cut.mask; Sharp/Target.lean, discFactor.)
 
-*Needs:* §§0.10, 0.14, 2.10 and 3.11; PressureLawsAndTaggedPackets §2.12; Mathlib `exists_nat_pow_near`.
+*Needs:* §§0.10, 0.14, 2.10 and 3.11; PressureLawsAndTaggedPackets §§2.5 and 2.12; Mathlib
+`exists_nat_pow_near`.
 
 **Checks.**
 
@@ -1305,12 +1312,12 @@ the mask the loss is at most `mℓ_b + n_K m e^(−g)/4`. (d) (T2) Split `b` int
 (0.4(d): entropy `log#B` per lane, height `0`); dye it by the first mask, then by the second; the tags
 on `l` (carried) and on `r` give the tag on `b` (0.1(c)); entropy at least
 `log#B − m(ℓ_l + ℓ_r) − n_K m e^(−g)/2 ≥ log#B − mℓ_b − n_K m e^(−g)`; height at most
-`m(μ_l + μ_r)X ≤ mμ_b(X + 1) ≤ mμ_b·load(K, C, …)` by 3.12(a). (OAI26lib: PR/Dye.lean, Small, Uses,
-Small.cubic, Mask.copy, Mask.dye; PR/Payload.lean, Payload, Cut.payload. The files Sharp/Payload/Mix.lean
+`m(μ_l + μ_r)X ≤ mμ_b(X + 1) ≤ mμ_b·load(K, C, …)` by 3.12(a). (OAI26lib: Protocols/Dye.lean, Small, Uses,
+Small.cubic, Mask.copy, Mask.dye; Protocols/Payload.lean, Payload, Cut.payload. The files Sharp/Payload/Mix.lean
 and Sharp/Payload/Beacon.lean serve the digit layouts of the planned PressureLawsAndTaggedPacketsPartX
 and are not used here.)
 
-*Needs:* §§0.1, 0.3, 0.4, 0.10 and 3.12.
+*Needs:* §§0.1, 0.3, 0.4, 0.10 and 3.12; PressureLawsAndTaggedPackets §§2.1 and 2.5.
 
 **Checks.**
 
@@ -1353,10 +1360,11 @@ precision `λ_K·g` and the alphabet `digits(B)`, then (c):
 `e(y) ≥ n_F(log#B − mℓ_b − n_K m e^(−λ_K g)) ≥ n_F(log#B − mℓ_b − m e^(−g))`, since
 `n_K e^(−λ_K g) ≤ n_K e^(−2n_K g) ≤ e^(−g)` for `g ≥ 1`, and
 `h(y) ≤ n_F mμ_b·load(K, C, ℓ_b, m, w + λ_K, λ_K g) ≤ n_F mμ_b(w + mD log(2/ℓ_b) + Dg⁶/ℓ_b)` by (d),
-`ℓ_b ≤ log 2`. (OAI26lib: PR/Recode.lean, digit_tag, digits, dig_small, recode; PR/Spin.lean, lint,
+`ℓ_b ≤ log 2`. (OAI26lib: Protocols/Recode.lean, digit_tag, digits, dig_small, recode; Protocols/Spin.lean, lint,
 lint_bound, Payload.absorb, Payload.packets.)
 
-*Needs:* §§0.1, 0.2, 3.12 and 3.13; PressureLawsAndTaggedPackets §2.12; Mathlib `RingHom.toRatAlgHom`,
+*Needs:* §§0.1, 0.2, 3.12 and 3.13; PressureLawsAndTaggedPackets §§2.1, 2.5 and 2.12; Mathlib
+`RingHom.toRatAlgHom`,
 `AlgHom.bijective`, `NumberField.RingOfIntegers.rank`.
 
 **Checks.**
@@ -1373,9 +1381,10 @@ the absorption constant over `ℚ` (3.14).
 
 ### Dependencies
 
-3.11 needs 0.12, 0.14, 2.9 and 2.10. 3.12 needs 0.10, 0.14, 2.10, 3.11, PressureLawsAndTaggedPackets
-§2.12 and Mathlib. 3.13 needs 0.1, 0.3, 0.4, 0.10 and 3.12. 3.14 needs 0.1, 0.2, 3.12, 3.13,
-PressureLawsAndTaggedPackets §2.12 and Mathlib.
+3.11 needs 0.12, 0.14, 2.9, 2.10 and PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10 and 2.11.
+3.12 needs 0.10, 0.14, 2.10, 3.11, PressureLawsAndTaggedPackets §§2.5 and 2.12 and Mathlib. 3.13 needs
+0.1, 0.3, 0.4, 0.10, 3.12 and PressureLawsAndTaggedPackets §§2.1 and 2.5. 3.14 needs 0.1, 0.2, 3.12,
+3.13, PressureLawsAndTaggedPackets §§2.1, 2.5 and 2.12 and Mathlib.
 
 ## Layer 4: the propagation theorem
 
@@ -1415,10 +1424,11 @@ contains a root of `X² + 1` (`Polynomial.SplittingField.splits`) and lifts into
 (`k + 8λ + kλ⁶ ≤ D`) gives `Packets(P, D)`; `P(1/2)` is the second component of 2.10(c) for `ι`, `K₀`
 being totally complex. (b′) The same composition at `K`; `F` is totally complex because a real place of
 `F` would restrict along `K → F` to a real place of `K` (Mathlib `NumberField.isTotallyComplex_of_algebra`
-with the algebra structure of the ring map). (c′) (b′) with `K = F`. (OAI26lib: PR/IField.lean, tc_of_i,
-common_field; PR/Propagate.lean, propagate; the statement Propagate in Sharp/Flowering.lean.)
+with the algebra structure of the ring map). (c′) (b′) with `K = F`. (OAI26lib: Protocols/IField.lean, tc_of_i,
+common_field; Protocols/Propagate.lean, propagate; the statement Propagate in Sharp/Flowering.lean.)
 
-*Needs:* §§2.10, 3.11, 3.13 and 3.14; PressureLawsAndTaggedPackets §§2.10, 2.11 and 2.12;
+*Needs:* §§2.10, 3.11, 3.13 and 3.14; PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10, 2.11
+and 2.12;
 RankAndOrderOfVanishing §4.1; Mathlib `Polynomial.SplittingField`, `Polynomial.SplittingField.lift`,
 `Polynomial.SplittingField.splits`, `Polynomial.SplittingField.instNormal`, `isGalois_iff`,
 `Algebra.IsSeparable.of_integral`, `NumberField.IsTotallyComplex`,
@@ -1509,7 +1519,8 @@ The field `ℚ(i)` as the base `K₀` and the field `ℚ(√−2)` as a base of 
 
 ### Dependencies
 
-4.15 needs 2.10, 3.11, 3.13, 3.14, PressureLawsAndTaggedPackets §§2.10, 2.11 and 2.12,
+4.15 needs 2.10, 3.11, 3.13, 3.14, PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.8, 2.10, 2.11
+and 2.12,
 RankAndOrderOfVanishing §4.1 and Mathlib. 4.16 needs 4.15 and PressureLawsAndTaggedPackets §2.12.
 
 ## Downstream consumers
@@ -1540,13 +1551,14 @@ fourth part (PressureLawsAndTaggedPacketsPartIV), and the Ruzsa inequality for t
 the generality its uses here need.
 
 Stated by PressureLawsAndTaggedPackets and cited above: signal models and ghost components (its
-§§1.3–1.4); setups, desks, tickets, tags, power tags, vanishing, dominance and carrying (§§1.5–1.9);
-batches, cubes and the excess (§1.10); the edge and the target (§1.11); WAPI (§2.1), Probing (§2.2),
-Grading (§2.3), the pressure laws (§2.5), harvest (§2.6), Gaussian coupons with `vol_K`, `feeG` and
-`span` (§2.8), upgrades, free reads, Scale, Fit, the rate and seed gates (§2.9), designs, Good, Works,
-Gates and Engines (§2.10), caps, the coarse input, calibration and destruction (§2.11), and
-`discFactor`, the tiling radius and the packet estimates (§2.12); named in prose, caps from the
-pressure laws and rebates (§2.13) and the derivation of destruction (§5.8). Stated by
+§§1.3–1.4); setups, desks, tickets, tags, power tags, vanishing, dominance and carrying (its
+§§1.5–1.9); batches, cubes and the excess (its §1.10); the edge and the target (its §1.11); WAPI (its
+§2.1), Probing (its §2.2), Grading (its §2.3), the pressure laws (its §2.5), harvest (its §2.6),
+Gaussian coupons with `vol_K`, `feeG` and `span` (its §2.8), upgrades, free reads, Scale, Fit, the
+rate and seed gates (its §2.9), designs, Good, Works, Gates and Engines (its §2.10), caps, the coarse
+input, calibration and destruction (its §2.11), and `discFactor`, the tiling radius and the packet
+estimates (its §2.12); named in prose, caps from the pressure laws and rebates (its §2.13) and the
+derivation of destruction (its §5.8). Stated by
 RankAndOrderOfVanishing: the statement `P(σ)` (its §4.1). Mathlib has the field theory of 4.15(a), the
 bijectivity of algebra endomorphisms of a finite-dimensional field, the rank of a ring of integers and
 the measure theory of 0.4(b).
