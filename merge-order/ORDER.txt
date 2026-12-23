@@ -60,6 +60,7 @@ HabiroCyclotomicCompletions
 ZerosOfLFunctions
 RankAndOrderOfVanishing
 PressureLawsAndTaggedPackets
+PressureLawsAndTaggedPacketsPartVI
 PressureLawsAndTaggedPacketsPartXII
 PressureLawsAndTaggedPacketsPartXI
 PressureLawsAndTaggedPacketsPartIX
