@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~28",
+  "head": "8c735ef1e1c73d811747c14b30c4ac1d85c40927",
+  "pr": 8262,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 20 changed lines since cf28db7. Checked the added 8.6 (inequality, equality case, normalised family, route, five Checks, all recomputed), its two Mathlib lemmas at the pin, duplication in the pinned libraries and the open roadmaps, the supplier-addition rules, the dependency check (one real upward edge to SpectralPointsOfPlacedTensors in inherited text, R01), the section check (0 findings) and the elaboration of Suggested.lean (sorry warnings only). The seeded sample lies in untouched text and was not rechecked. Same head as the previous review: nothing repaired.",
+  "text": "9e2c6058970b98d7",
+  "supplier_gaps": "add"
+ }
+}
