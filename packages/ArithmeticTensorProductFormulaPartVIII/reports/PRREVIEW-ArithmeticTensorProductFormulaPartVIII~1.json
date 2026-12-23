@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartVIII~1",
+  "head": "10aee75afb6a511db11ef7643d1a563d3074b59a",
+  "pr": 8092,
+  "folder": "ArithmeticTensorProductFormulaPartVIII",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Scope passes by maintainers' decision 1 (OAI26lib carries the four headlines). Seeded sample of 15 targets checked against 33 OAI26lib modules at 25d68c0, plus 14 ATG and 2 OAI26 page locators; Layer 0 recalls compared clause by clause with ArithmeticTensorProductFormulaPartIV at its head; 56 cross-roadmap citations resolved; supplier additions (ExpanderGraphsPartII 2.1, 3.3; ChernoffBoundsForBoundedSums 5.3) reviewed and elaborated. Automatic checks all passed (dependency check 0 problems; section check 0 blocking lines); the three Suggested.lean files elaborate with sorry as the only warning. Filed text: 14 sections, no departures. Small corrections: the Summary's unconditional 'proves the speed class'; the description's account of the Lean changes.",
+  "text": "24753c91ba36cb6f",
+  "supplier_gaps": "add"
+ }
+}
