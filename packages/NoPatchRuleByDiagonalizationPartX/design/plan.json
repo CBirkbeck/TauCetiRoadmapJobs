@@ -1,0 +1,802 @@
+{
+ "roadmap": "NoPatchRuleByDiagonalizationPartX",
+ "title": "No patch rule by diagonalization, part X: phase B and the final statements",
+ "parent": "NoPatchRuleByDiagonalization",
+ "summary": "Supplier part of NoPatchRuleByDiagonalization, serving the end goals of DivisorClassesOnSurfacesOverFiniteFields (modulo a prime, through PlanarPricesInPositiveCharacteristic) and of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness (dyadically, through ArithmeticTensorPricesPartII §8.1 and ArithmeticTensorProductFormula). It proves phase B, the input (I4_φ), in every reading and from one clause of the compression property: sorted packet lists, public sums and the exact factorisation of the value of a soup small and fast of type A over profiles of jobs (Layer 1); one slab per job length and the compressed stage within 1/4 (Layer 2); decorated kit records decoded by socket and token charges per worker, the output soup small and fast of type B with value exactly the compressed value, and phase B (Layer 3). It then closes the diagonal argument: the eleven named statements discharged by the parts that prove them, so that the patch rule fails in every reading and the crossing rule fails, with no hypothesis (Layer 4).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Profiles",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "sorted_packet_lists",
+     "statement": "For C linearly ordered and b ∈ ℕ, a packet list (c_i, a_i)_(i<n), |a_i| ≤ 2^b, has summary Σ a_i·e_(c_i); it is sorted when every a_i ≠ 0 and c_0 < ⋯ < c_(n−1). (a) A sorted list has entry a_i at c_i, vanishes elsewhere and has load n. (b) Two sorted lists with the same summary (hence the same length) are equal. (c) C finite: every q ∈ ℤ^C of load n with |q(c)| ≤ 2^b is the summary of a sorted list of length n. (d) Any linear order C: every q with finite support of n elements and |q(c)| ≤ 2^b is the summary of a sorted list of length n; (c) is the finite case.",
+     "hypotheses": [
+      "C a linear order",
+      "b ∈ ℕ",
+      "(c): C finite, load q = n, |q| ≤ 2^b",
+      "(d): q of finite support with n elements, |q| ≤ 2^b"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseBProfile.lean, namespace Recut (Sparse.summary, Sparse.Sorted, Sparse.Sorted.read, Sparse.Sorted.load_eq, Sparse.Sorted.unique, Sparse.exists_sorted); (d) written here"
+     },
+     "prerequisites": [
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.6",
+      "mathlib:Fintype.orderIsoFinOfCardEq",
+      "mathlib:StrictMono.orderIsoOfSurjective",
+      "mathlib:Finset.sort",
+      "mathlib:Finset.sortedLT_sort"
+     ],
+     "api": [
+      {
+       "name": "summary",
+       "role": "definition",
+       "statement": "summary of a packet list: Σ_i a_i·e_(c_i), finitely supported"
+      },
+      {
+       "name": "Sorted",
+       "role": "definition",
+       "statement": "every amount nonzero and coordinates strictly increasing"
+      },
+      {
+       "name": "summary_unique_length",
+       "role": "corollary",
+       "statement": "sorted lists with the same summary have the same length, by (a)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_list",
+       "kind": "degenerate",
+       "statement": "n = 0: the empty list is sorted, summary 0, load 0."
+      },
+      {
+       "name": "all_small_vectors",
+       "kind": "computation",
+       "statement": "C = {0,1,2}, b = 0: 1, 6, 12, 8 sorted lists of lengths 0–3, the 27 summaries are {−1,0,1}^C each once; b = 1: 125 = 5³."
+      },
+      {
+       "name": "zero_amounts",
+       "kind": "non-example",
+       "statement": "allowing a_i = 0: ((c,0)) and () share summary 0 with lengths 1 and 0."
+      },
+      {
+       "name": "non_strict",
+       "kind": "non-example",
+       "statement": "allowing c_0 ≤ c_1: ((c,1),(c,1)) has summary 2e_c, entry 2 ≠ a_0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Starter.public_sums",
+     "statement": "A starter is a soup A small of type A with fast data of width B(1000) and cost B(10^200). Public coordinates: coordinates ⊔ {count, exp, negexp}; public row (q(r,·), 1, e(r), −e(r)); π(μ) = Σ public rows; exterior public charge q′ on coordinates and (−cap, 0, −D) from the all-zero processor only; public threshold θ and 0. (a) v admitted at x iff the coordinate clauses, v(count) ≤ cap, v(negexp) ≤ D, v(exp) ≤ 0; so μ valid at x iff π(μ) admitted. (b) load π(μ) ≤ load q(μ,·) + 3. (c) μ ≠ 0, #μ ≤ b₀ ⇒ 1 ≤ load π(μ) ≤ P and entries ≤ 2^(a₀). (d) μ valid at some input ⇒ Σ_k load π(group_k μ) ≤ Q.",
+     "hypotheses": [
+      "A a soup small of type A with fast data (width B(1000), cost B(10^200))",
+      "(c): μ ≠ 0, #μ ≤ b₀",
+      "(d): μ valid at some input"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseBProfile.lean, namespace Recut (Starter, Starter.publicRow, Starter.offsets, Starter.publicExt, Starter.publicThreshold, Starter.Admits, Starter.publicSum_eq, Starter.admits_iff, Starter.valid_iff, Starter.load_publicSum, Starter.public_bounds, Starter.grouped_bound); D/Soup.lean (Soup.group, Soup.sparsity, Soup.SmallA)"
+     },
+     "prerequisites": [
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.6"
+     ],
+     "api": [
+      {
+       "name": "Starter",
+       "role": "definition",
+       "statement": "soup small of type A with chosen fast data; every soup small and fast of type A with a choice of fast data is one"
+      },
+      {
+       "name": "publicSum",
+       "role": "definition",
+       "statement": "π(μ) = (q(μ,·), #μ, e(μ), −e(μ)), additive in μ"
+      },
+      {
+       "name": "Admits",
+       "role": "definition",
+       "statement": "admission of a vector on the public coordinates at an input"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exponents",
+       "kind": "computation",
+       "statement": "b₀·B(10^200) + 3 < P; log₂(b₀·k·2^k) ≤ 3·B(10^200) < a₀."
+      },
+      {
+       "name": "negexp_sign",
+       "kind": "non-example",
+       "statement": "with e(μ) at negexp the lower bound −D ≤ e(μ) is lost: e(μ) = −D − 1 would be admitted."
+      },
+      {
+       "name": "offsets_once",
+       "kind": "non-example",
+       "statement": "offsets from every processor give #μ ≤ N·cap: (a) fails for cap < #μ ≤ N·cap."
+      },
+      {
+       "name": "load_cases",
+       "kind": "computation",
+       "statement": "two rows (charge 1, exponent −1): load 4 = 1 + 3; charges ±1, exponent 0: load 1 < 3."
+      },
+      {
+       "name": "zero_multiset",
+       "kind": "degenerate",
+       "statement": "π(0) = 0 has load 0, so μ ≠ 0 is needed in (c)."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Starter.value_eq_sum_profiles",
+     "statement": "Packets (a, z), |z| ≤ 2^(a₀); jobs: capsules over keys and packets with bound P (key, index n < P, n+1 packets); profiles: finite sets of jobs, net(J), temperature(J) = net(J)(exp); allowed at x: distinct keys, volume ≤ Q, net(J) admitted. Executions: ascending tapes of length b₀ with contents of key k(j), sorted packet list, π(contents) = summary(j); factor(j) = Σ_exec Π weights. (a) emit is faithful for keys. (b) a nonempty group of a valid multiset is an emission. (c) for J with distinct keys, the aggregate is valid at x iff J is allowed at x. (d) A_φ(x) = Σ_(J allowed at x) ω_φ(temperature J)·Π factor(j). (e) at most 2^Ω profiles are allowed at x.",
+     "hypotheses": [
+      "A a starter",
+      "x an input",
+      "φ a reading"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseBProfile.lean, namespace Recut (Starter.Packet, Starter.Job, Starter.Profile, Starter.net, Starter.temperature, Starter.Allowed, Starter.Pass, Starter.emit, Starter.faithful, Starter.localize, Starter.aggregate_valid, Starter.factor, Starter.val_eq, Starter.profile_card); D/Jobs.lean (contents_inj, exists_contents_eq, Jobs.Faithful.tally_prod, Capsule.profile_bound)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:NoPatchRuleByDiagonalization §1.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.5",
+      "roadmap:NoPatchRuleByDiagonalizationPartV §6.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartV §6.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartV §6.3"
+     ],
+     "api": [
+      {
+       "name": "Job",
+       "role": "definition",
+       "statement": "capsule (key, index < P, n+1 packets) with its packet list and summary"
+      },
+      {
+       "name": "Allowed",
+       "role": "definition",
+       "statement": "distinct keys, volume ≤ Q, net admitted; implies temperature ≤ 0"
+      },
+      {
+       "name": "factor",
+       "role": "definition",
+       "statement": "sum over executions of the product of weights"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_profile",
+       "kind": "degenerate",
+       "statement": "allowed iff the empty multiset is valid; contributes ω_φ(0) = 1."
+      },
+      {
+       "name": "zero_factor",
+       "kind": "computation",
+       "statement": "a packet list with an amount 0 has no execution: factor 0."
+      },
+      {
+       "name": "sorting_needed",
+       "kind": "non-example",
+       "statement": "without sortedness, packet lists ((a,1),(a′,1)) and ((a′,1),(a,1)) share executions; emit is not faithful."
+      },
+      {
+       "name": "toy_instance",
+       "kind": "computation",
+       "statement": "coordinate c, threshold 1; processors p₀ (all-zero), p₁ with q′(p₀,β,c) = β, q′(p₁,β,c) = 2β; cap 3, D 2; rows (key, charge, exponent, weight) (k,−1,1,1), (k,1,0,−1), (k,0,−1,1), (k′,1,−1,−1), (k′,−1,0,−1); b₀ 3, a₀ 2, P 4, Q 8: at x = (x(p₀),x(p₁)) = 00, 01, 10, 11 both sides −5/2, −5/4, 1/4, −1/2 (dyadic) and −2, −1, −1, −1 (mod 3); Q = 7: −2 and 5/4 at 00 and 10 (dyadic); offsets from both processors: −47/8, −69/16, −1, −3/2."
+      },
+      {
+       "name": "count_exponents",
+       "kind": "computation",
+       "statement": "Q·(B(10^200) + B(10^225) + 10^960·T + 1) ≤ 3N·B(peak − gap + 10^226) < Ω."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Slabs and the compressed stage",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "Starter.slabs",
+     "statement": "terminals(n) = (n+1)·t₀; word(k,u) = code of (k,u) padded to t₀ bits; bits(j) has word(k(j), u_i)_b at terminal (i,b), and determines k(j) and the packets for fixed n. (a) There are slabs S_n (n < P) with terminals(n) terminals, within size B(10^1400) and width B(10000), with S_(n(j))(bits j) = factor(j) for every job j. (b) Σ_(j∈J) terminals(n(j)) ≤ Ω for every profile J allowed at some input.",
+     "hypotheses": [
+      "A a starter"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseBProfile.lean, namespace Recut (terminals, terminal, Starter.sum_terminals, Starter.word, Starter.bits, Starter.bits_inj); D/PhaseBSlabs.lean, namespace Recut (Starter.Guess, Starter.codec, Starter.lab, Starter.wt, Starter.codec_fast, Starter.test_pass, Starter.wt_easy, Starter.compiled_sum, Starter.slabs)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.5",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.5",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §6.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §7.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.2"
+     ],
+     "api": [
+      {
+       "name": "bits",
+       "role": "definition",
+       "statement": "bits of a job; injective in (key, packets) for fixed n"
+      },
+      {
+       "name": "cost_clauses",
+       "role": "outline",
+       "statement": "guess presentation fast at B(10^1100); lab easy at 0; wt derivable at B(10^1100); budget inequalities via NoPatchRuleByDiagonalizationPartIV §8.2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exponents",
+       "kind": "computation",
+       "statement": "P·t₀ ≤ B(10^1100); 81·B(4·10^1100) < B(4·10^1100+1) ≤ B(10^1400); Q·t₀ < Ω; B(10^200)+B(10^225) ≤ t₀."
+      },
+      {
+       "name": "one_slot",
+       "kind": "degenerate",
+       "statement": "n = 0: terminals(0) = t₀ ≥ 1, so every slab has a terminal."
+      },
+      {
+       "name": "key_every_slot",
+       "kind": "characterisation",
+       "statement": "slot 0 alone determines the key."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "Stage.value_near",
+     "statement": "CP_φ(p,z,t): the clause of the compression property at one triple. A stage of a starter: slabs S_n with S_(n(j))(bits j) = factor(j) and a compression of (S_n) with parameters z₀ = peak − gap/2 and t = 10000. bundle(J), value(x), choices, cost, acceptance, terms. (a) Given CP_φ, some T₀ gives a stage at every scale with T ≥ T₀ for every starter; every threshold of CP_φ at (10^1400, z₀, 10000) serves. (b) J allowed ⇒ ω_φ(temp J)·Π factor err(Ω·B(1))-near bundle(J). (c) A_φ(x) 1/4-near value(x). (d) bundle(J) = Σ_accepted terms; accepted choices have ≤ Ω·B(1) records and exponent in [−D, 0]. (e) CP_φ(10^1400, z₀, 10000) with threshold T₀ suffices.",
+     "hypotheses": [
+      "A a starter",
+      "(a): CP_φ",
+      "(e): CP_φ(10^1400, z₀, 10000) with threshold T₀",
+      "(b): J allowed at x"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseBSlabs.lean, namespace Recut (Stage, Stage.obtain_stage, Stage.bundle, Stage.value, Stage.bundle_near, Stage.value_near, Stage.cost, Stage.Accept, Stage.term, Stage.bounds, Stage.bundle_eq); (e) written here from Stage.obtain_stage"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4"
+     ],
+     "api": [
+      {
+       "name": "CPclause",
+       "role": "definition",
+       "statement": "CP_φ(p,z,t); CP_φ is its conjunction over p, z and t ≥ 100"
+      },
+      {
+       "name": "Stage",
+       "role": "definition",
+       "statement": "slabs computing the factors with a compression at (z₀, 10000)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_profile",
+       "kind": "degenerate",
+       "statement": "bundle(∅) = κ_φ(0,0) = 1 since every compression's gate accepts (0,0)."
+      },
+      {
+       "name": "mod_m",
+       "kind": "computation",
+       "statement": "modulo m only temperature-0 profiles and exponent-0 accepted choices contribute."
+      },
+      {
+       "name": "reading",
+       "kind": "characterisation",
+       "statement": "only (b), (c) use the compression's nearness; (d) is an identity of finite sums."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The output soup and phase B",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "Stage.decode",
+     "statement": "Workers (k,n); tiles (n,ρ); colours (n,κ); anchors (position 0); blank packet (exp,0); rows (k,t,u), u blank off anchors; decoration of a record by a job; emit(j,c). Token charge at (i,b,z): [pos = b]·[bit = z] − [anchor]·[word(k,u)_b = z]; socket charge per pair of colours; good; roots. Lemma (NoPatchRuleByDiagonalizationPartIX §4.1): balanced iff total socket charge ≤ 0. (a) emit faithful for workers. (b) decorations of a configuration at x have token charge ≤ 0 iff x = bits(j). (c) emit(j,c) good with one root; anchor sums = Σ_i h(u_i). (d) a nonzero good multiset of one worker with ≤ 1 root is emit(j,c), c at bits(j).",
+     "hypotheses": [
+      "a stage of a starter",
+      "(b): c a configuration of K_(n(j)) at x",
+      "(d): m ≠ 0, one worker, roots ≤ 1, good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseBRows.lean, namespace Recut (Stage.Tile, Stage.Color, Stage.Anchor, Stage.Row, Stage.decorate, Stage.emit, Stage.faithful, Stage.position_sum, Stage.anchor_sum, Stage.token, Stage.tokens_iff, Stage.tint, Stage.roots, Stage.good_iff, Stage.good_emit, Stage.decode); D/SocketCharge.lean (socketCharge_le_iff); D/GrammarKnit.lean (Knit.existsUnique_valid)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.1",
+      "target:2.2",
+      "roadmap:NoPatchRuleByDiagonalization §2.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.3",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartV §6.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §1.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVII §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIX §4.1"
+     ],
+     "api": [
+      {
+       "name": "emit",
+       "role": "definition",
+       "statement": "decorations of a configuration's records by a job"
+      },
+      {
+       "name": "Good",
+       "role": "definition",
+       "statement": "total socket and token charges ≤ 0 everywhere"
+      },
+      {
+       "name": "roots",
+       "role": "definition",
+       "statement": "rows at terminal 0"
+      }
+     ],
+     "tests": [
+      {
+       "name": "anchors",
+       "kind": "computation",
+       "statement": "a configuration has n(j)+1 anchors."
+      },
+      {
+       "name": "address",
+       "kind": "non-example",
+       "statement": "n = 1, t₀ = 2, bits swapped at position 0 between slots: charge 1 at (0,0,0); without the slot address it would pass; exhaustively only x = bits(j) passes (16 inputs)."
+      },
+      {
+       "name": "two_roots",
+       "kind": "non-example",
+       "statement": "{r,r} of a one-record kit: balanced, two roots, a configuration at no x."
+      },
+      {
+       "name": "socket_lemma",
+       "kind": "computation",
+       "statement": "3,000 random multisets: balance iff all socket charges ≤ 0; (κ,κ) has charge 0."
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "Stage.output_value_eq",
+     "statement": "The output soup O of a stage: rows of 3.1, key = first entry; coordinates: public coordinates of A, Δ ∪ {∗}, keys of A, pairs (worker, socket or token coordinate); charges post(r), [anchor] at ∗, χ(t,δ) + g(δ)·post(r)(exp) at δ, [k′ = k]·[t at terminal 0] at k′, per-worker checks; exterior charges: public ones, −Q at ∗ and −l(δ) from the all-zero processor; thresholds public / 0 / 1 / 0; exponent χ(t,τ) + post(r)(exp); weight of t; cap Ω·B(1). (a) O small of type B. (b) charge conditions ⟺ posts admitted, ≤ Q anchors, Δ-clauses, ≤ 1 root per key, each worker good. (c) for J with distinct workers and a choice c: aggregate valid at x iff J allowed and c accepted. (d) each worker's rows of a valid multiset are an emission. (e) O_φ(x) = value(x).",
+     "hypotheses": [
+      "E a stage of a starter A",
+      "(c): the jobs of J have distinct workers"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseBOutput.lean, namespace Recut (Stage.post, Stage.tax, Stage.offset, Stage.perKey, Stage.perWorker, Stage.output, Stage.small, Stage.charges_iff, Stage.localize, Stage.key_checks, Stage.tax_checks, Stage.aggregate_valid, Stage.aggregate_term, Stage.value_eq)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.2",
+      "target:3.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "roadmap:NoPatchRuleByDiagonalization §3.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartV §6.2"
+     ],
+     "api": [
+      {
+       "name": "output",
+       "role": "definition",
+       "statement": "the output soup of a stage"
+      },
+      {
+       "name": "post",
+       "role": "definition",
+       "statement": "the packet of an anchor as a single entry, 0 off anchors"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_multiset",
+       "kind": "degenerate",
+       "statement": "valid for O iff valid for A and Γ accepts (0,0), which a compression's gate does."
+      },
+      {
+       "name": "repeated_key",
+       "kind": "non-example",
+       "statement": "two jobs of one key, different lengths: distinct workers, two roots at the key; not valid, not allowed."
+      },
+      {
+       "name": "cap",
+       "kind": "computation",
+       "statement": "z₀ + 1 ≤ peak − gap/10."
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "Stage.output_fast",
+     "statement": "O is fast with width B(30000) and cost B(10^600), so fast of type B (an outline in seven steps: presentations, coordinates and threshold, rows, posts and Δ-charges, the charge blocks with socket charges at cost 8 by NoPatchRuleByDiagonalizationPartIX §4.2, exterior charges, the fast data).",
+     "hypotheses": [
+      "E a stage of a starter A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseBOutput.lean, namespace Recut (Stage.rowCodec, Stage.coordCodec, Stage.tile_fast, Stage.coord_fast, Stage.row_fast, Stage.post_emits, Stage.mix_fast, Stage.charge_emits, Stage.ext_emits, Stage.fast); D/SocketCharge.lean (emits_socketCharge)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "target:2.1",
+      "target:2.2",
+      "target:3.1",
+      "target:3.2",
+      "roadmap:ArithmeticTensorPricesPartII §8.1",
+      "roadmap:NoPatchRuleByDiagonalization §1.4",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §1.8",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §2.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.5",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §4.6",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §7.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIV §8.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartIX §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponents",
+       "kind": "computation",
+       "statement": "10^960·T + B(10100) < B(20000); 3(B(20000)+3) < B(21000); 2t₀ ≤ B(10^240); B(1)+1 ≤ B(2); cap, D ≤ 2^(B(10^200))."
+      },
+      {
+       "name": "type_A_is_B",
+       "kind": "compatibility",
+       "statement": "fast data of type A are fast data of width B(30000) and cost B(10^600)."
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "phaseB_of_compression",
+     "statement": "(a) (I4_φ): in every reading φ, CP_φ implies PB_φ; every threshold of CP_φ at (10^1400, z₀, 10000) serves. (b) If CP_φ(10^1400, z₀, 10000) holds with threshold T₀, PB_φ holds with threshold T₀; (a) follows.",
+     "hypotheses": [
+      "φ a reading",
+      "(a): CP_φ",
+      "(b): CP_φ(10^1400, z₀, 10000) with threshold T₀"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/PhaseBOutput.lean (Recut.stepFlavor, Recut.assemblyStep); D/SoupFast.lean (PhaseB); D/Final.lean (CompressionImpliesPhaseB); (b) written here from the proof of Recut.stepFlavor"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.2",
+      "target:3.2",
+      "target:3.3",
+      "roadmap:NoPatchRuleByDiagonalization §1.2",
+      "roadmap:NoPatchRuleByDiagonalization §3.4",
+      "roadmap:NoPatchRuleByDiagonalization §4.2",
+      "roadmap:NoPatchRuleByDiagonalization §4.3"
+     ],
+     "api": [
+      {
+       "name": "comparison",
+       "role": "comparison",
+       "statement": "instances: ArithmeticTensorPricesPartII §8.1(e) (dyadic) and PlanarPricesInPositiveCharacteristic §2.4 (e_m) (modulo m), through NoPatchRuleByDiagonalization §4.3(a)–(b)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "thresholds",
+       "kind": "characterisation",
+       "statement": "the formal statements assert some threshold; every threshold of the clause serves; no largeness beyond T₀."
+      },
+      {
+       "name": "caps",
+       "kind": "computation",
+       "statement": "cap N·B(peak+10^20) of type A to Ω·B(1) ≤ N·B(peak − gap/10): factor B(10^20 + 5·10^899 − 1)."
+      },
+      {
+       "name": "two_readings",
+       "kind": "compatibility",
+       "statement": "at modulus 2 the dyadic and the mod-2 phase B differ; one construction gives both."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The final statements",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "patchRule_fails",
+     "statement": "(a) The eleven named statements of NoPatchRuleByDiagonalization §§4.1 and 4.3 hold, each proved in the part named: (OL) II §3.2(b); (SR) II §4.3; (NS) III §2.4; (PC) III §3.4; (CS) III §7.4; (GA) IX §1.3; (MS) IX §3.3; (I1_φ) V §8.1; (I2_φ) VIII §13.1; (I3_φ) IX §11.1; (I4_φ) 3.4(a). (b) Hence for every reading φ, dyadic or modulo m ≥ 2, PR_φ fails: the statement of NoPatchRuleByDiagonalization §5.2, closed with no hypothesis (cited, not restated).",
+     "hypotheses": [
+      "φ a reading (dyadic or modulo an integer m ≥ 2)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FF/NoPatch.lean (no_patch); D/Final.lean (diagonal_impossible); the class and input terms D/DiskRouting.lean (HasOpenLift.assemblyStep, SparseGenus.assemblyStep), D/SeparatorTree.lean (HasNames.assemblyStep), D/DiskPanel.lean (HasPanelCert.assemblyStep), D/SeparatorConstruction.lean (HasSeparator.assemblyStep), D/SeparatorNumeric.lean (Graded.Numeric.assemblyStep), D/SeparatorMeso.lean (HasMeso.assemblyStep), D/HostSimulate.lean (Host.stepFlavor), D/GrammarStep.lean (PatchImpliesCompression.stepFlavor), D/PhaseA.lean (CompressionImpliesPhaseA.stepFlavor), D/PhaseBOutput.lean (Recut.stepFlavor)"
+     },
+     "prerequisites": [
+      "target:3.4",
+      "roadmap:NoPatchRuleByDiagonalization §1.2",
+      "roadmap:NoPatchRuleByDiagonalization §1.3",
+      "roadmap:NoPatchRuleByDiagonalization §4.1",
+      "roadmap:NoPatchRuleByDiagonalization §4.2",
+      "roadmap:NoPatchRuleByDiagonalization §4.3",
+      "roadmap:NoPatchRuleByDiagonalization §5.1",
+      "roadmap:NoPatchRuleByDiagonalization §5.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §3.2",
+      "roadmap:NoPatchRuleByDiagonalizationPartII §4.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §2.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §3.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartIII §7.4",
+      "roadmap:NoPatchRuleByDiagonalizationPartV §8.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVIII §13.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartIX §1.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIX §3.3",
+      "roadmap:NoPatchRuleByDiagonalizationPartIX §11.1"
+     ],
+     "api": [
+      {
+       "name": "comparison",
+       "role": "comparison",
+       "statement": "modulo m: PlanarPricesInPositiveCharacteristic §2.5 and, through its §3.2, §3.3; dyadic: 4.2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_hypothesis",
+       "kind": "characterisation",
+       "statement": "no class or input left; m = 1 is not a reading."
+      },
+      {
+       "name": "classes_where",
+       "kind": "characterisation",
+       "statement": "(SR) serves (I2_φ), (I3_φ); (NS) only via (PC); (GA) only via (MS); (I1_φ), (I4_φ) take none."
+      },
+      {
+       "name": "thresholds",
+       "kind": "characterisation",
+       "statement": "PA_φ, PB_φ thresholds are that of CP_φ, not explicit (NoPatchRuleByDiagonalizationPartVIII §12.1)."
+      },
+      {
+       "name": "modulus_two",
+       "kind": "compatibility",
+       "statement": "the dyadic and mod-2 patch rules differ; both fail."
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "crossingRule_fails",
+     "statement": "The crossing rule CR of NoPatchRuleByDiagonalizationPartVI §1.1 (integer errors) fails; hence by NoPatchRuleByDiagonalizationPartVI §1.1(a) the two-error crossing rule of ArithmeticTensorPrices §5.1 fails, the statement of ArithmeticTensorPricesPartII §8.1 (cited, not restated), with every input proved.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "D/Final.lean (NoCrossing.assemblyStep); D/PatchCrossing.lean (CrossingRule, NoCrossing); D/PatchSpec.lean (CrossingImpliesPatch); dyadic forms Host.assemblyStep, CrossingImpliesPatch.assemblyStep (D/PatchFinish.lean), PatchImpliesCompression.assemblyStep, CompressionImpliesPhaseA.assemblyStep, Recut.assemblyStep; lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/TensorHeight.lean (noCrossing), lean/OAI/NumberTheory/Transcendence/PadicLogarithms/Theorems.lean (NoCrossing.assembled), lean/OAI/NumberTheory/HeckeWeil/T/Exact/Laws.lean (hwAssembled)"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVI §1.1",
+      "roadmap:NoPatchRuleByDiagonalizationPartVI §5.4",
+      "roadmap:ArithmeticTensorPrices §5.1",
+      "roadmap:ArithmeticTensorPricesPartII §8.1"
+     ],
+     "api": [
+      {
+       "name": "comparison",
+       "role": "comparison",
+       "statement": "ArithmeticTensorPricesPartII §8.1 route: step 1 by real parts; inputs (a)–(e) are NoPatchRuleByDiagonalizationPartV §8.1, NoPatchRuleByDiagonalizationPartVIII §13.1, NoPatchRuleByDiagonalizationPartVI §5.4(b), NoPatchRuleByDiagonalizationPartIX §11.1 (I3_φ) and 3.4(a) at φ dyadic"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_reading",
+       "kind": "characterisation",
+       "statement": "CR has no reading parameter; modulo m exact resolutions take its place (PlanarPricesInPositiveCharacteristic §3.3)."
+      },
+      {
+       "name": "where_failure",
+       "kind": "characterisation",
+       "statement": "D = 1 holds with C = 1 and A = 0 holds trivially: failure at D ≥ 2, A ≥ 1."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§2.1",
+    "§3.1",
+    "§3.2",
+    "§3.3",
+    "§3.4",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§5.1",
+    "§5.2"
+   ],
+   "what": "readings, nearness and its calculus, scales, the bit language, panels, values of soups, the patch rule, sockets and kits, configurations, gates, bundle values, slabs, compressions and CP_φ, the classes, PA_φ, PB_φ, HD_φ and the four inputs as named statements, the diagonal, and §5.2 as the statement 4.1 closes"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "sections": [
+    "§8.1"
+   ],
+   "what": "soups, validity, groups, group sparsity, smallness and fastness of types A and B; inputs (a)–(e), route step 1 and the statement closed by 4.2"
+  },
+  {
+   "roadmap": "ArithmeticTensorPrices",
+   "sections": [
+    "§5.1"
+   ],
+   "what": "the two-error crossing rule, for the corollary of 4.2"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIV",
+   "sections": [
+    "§1.3",
+    "§1.4",
+    "§1.8",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§3.3",
+    "§3.4",
+    "§3.5",
+    "§4.1",
+    "§4.2",
+    "§4.3",
+    "§4.5",
+    "§4.6",
+    "§6.4",
+    "§7.4",
+    "§8.2"
+   ],
+   "what": "calculus of the bit language, loads, the order of codes, the slab theorem, padding, grade arithmetic for budget inequalities"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartV",
+   "sections": [
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§8.1"
+   ],
+   "what": "tapes, faithful emissions, aggregates, re-indexing (i), (iii), (iv), capsule count; the host diagonal (I1_φ)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVI",
+   "sections": [
+    "§1.1",
+    "§5.4"
+   ],
+   "what": "CR with integer errors and its comparison (a); CR implies the dyadic patch rule (b)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVII",
+   "sections": [
+    "§1.1",
+    "§1.3"
+   ],
+   "what": "realisations of a configuration are panels; a nonzero balanced multiset with at most one root is a configuration at exactly one input"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartVIII",
+   "sections": [
+    "§12.1",
+    "§13.1"
+   ],
+   "what": "(I2_φ) given (PC), (OL), (SR), (CS); its non-explicit threshold"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartII",
+   "sections": [
+    "§3.2",
+    "§4.3"
+   ],
+   "what": "the classes (OL) and (SR)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIII",
+   "sections": [
+    "§2.4",
+    "§3.4",
+    "§7.4"
+   ],
+   "what": "the classes (NS), (PC), (CS)"
+  },
+  {
+   "roadmap": "NoPatchRuleByDiagonalizationPartIX",
+   "sections": [
+    "§1.3",
+    "§3.3",
+    "§4.1",
+    "§4.2",
+    "§11.1"
+   ],
+   "what": "the socket-charge lemma (§4.1) and the emission of socket charges at cost 8k (§4.2); (GA) (§1.3); (MS) given (GA) (§3.3); (I3_φ) given (SR) and (MS) (§11.1); the ids of its design"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "NoPatchRuleByDiagonalization",
+   "what": "comparison: §4.3 (I4_φ) is proved by 3.4(a); §5.2 is closed by 4.1; it lists this part in its Downstream consumers"
+  },
+  {
+   "roadmap": "ArithmeticTensorPricesPartII",
+   "what": "comparison: §8.1(e) is 3.4(a) at φ dyadic; §8.1's statement is closed by 4.2"
+  },
+  {
+   "roadmap": "PlanarPricesInPositiveCharacteristic",
+   "what": "comparison: §2.4 (e_m) is 3.4(a) modulo m; §2.5 is closed by 4.1, and through §3.2 its §3.3"
+  }
+ ],
+ "gaps": []
+}
