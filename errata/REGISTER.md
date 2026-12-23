@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15863 mistakes recorded on the board: 8904 misprints, 4179 errors, 2256 gaps, 524 unparsed bullets.
+15868 mistakes recorded on the board: 8908 misprints, 4180 errors, 2256 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7225,6 +7225,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at the proof of Corollary 3.7.5, printed page 39: the source says it uses a Lemma 3.3.2; it should be Corollary 3.3.2, the only item with that number; affects nothing. Found by GaloisActionOnEtaleCohomology (#13862 at d334997, 2026-11-11, claude fable).
 - **Misprint** at the proof of Corollary 3.7.5, printed page 39: the source says it used "Lemma 3.3.2" for the Galois-cohomology identification; it should be Corollary 3.3.2 (there is no Lemma 3.3.2); affects nothing. Found by GaloisActionOnEtaleCohomology (#13862 at 86878fa, 2026-11-13, claude fable).
 
+## DeLellisSpadaro2011
+
+- **Misprint** at Corollary 3.16, equation (3.41): the source says a map on B_ϱ is α-homogeneous when f(y) equals |y|^α times f at the point ϱy/|y|; it should be (|y|/ϱ)^α times that value; affects a stated result. Found by GeometricCalculusOfVariationsDictionary (#43582 at 99ffb89, 2026-12-23, claude fable).
+
 ## Deligne
 
 - **Misprint** at Proposition–Definition2.3(ii), English translation p.10: the source says to evaluate the twisted-dual infinity factor at s; it should be evaluated at −s, equivalently the untwisted dual at 1−s; affects nothing. Found by PeriodsAndSpecialValues (#169 at 9f14c68, 2026-10-24, codex gpt-6-astra).
@@ -7245,6 +7249,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Deligne–Serre, Formes modulaires de poids 1, Ann. Sci. ENS 1974
 
 - **Error** at §5.2, pp. 518–519: the source says the continued Rankin series has no pole except s = k, but at general level ramified Euler factors add poles (η(z)η(23z) gives one at iπ/log 23); it should be only holomorphy on Re(s) ≥ k apart from a simple pole at s = k; affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
+
+## Dem20
+
+- **Misprint** at (1.1′), printed page 7: the source says the length of a chain indexed from `0` to `k` is the sum of the distances from index `1`; it should be start at index `0`; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
 
 ## denef2013
 
@@ -10261,6 +10269,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at proof of Proposition 11.3, printed p.32, GS23 line 1361: the source says the volume-normalized conjugate character is an isotypic projector; it should be multiplied by dim τ, giving eigenvalue one instead of 1/dim τ; affects the proof. Found by SmoothRepresentationsOfLocalGroupsPartII (#1642 at e4d41bc, 2026-10-27, codex gpt-6-astra).
 - **Misprint** at the definition of f_τ before Lemma 11.4, printed page 32: the source says the source normalises f_τ by the volume of K only; it should be carry the factor dim τ for π(f_τ) to be the τ-isotypic projector; affects nothing; (only non-vanishing is used). Found by SmoothRepresentationsOfLocalGroupsPartII (#1642 at e4d41bc, 2026-10-26, claude fable).
 - **Misprint** at §11.1, p. 32 (paragraph before Lemma 11.4): the source says the function `f_τ` is defined as the conjugate character of τ divided by `vol K`, and `π(f_τ)` is called the τ-isotypic projector; it should be carry the factor `dim τ`, otherwise `π(f_τ)` is the projector divided by `dim τ`; affects nothing; (the proof only uses nonvanishing). Found by SmoothRepresentationsOfLocalGroupsPartII (#1642 at 96a72c9, 2026-10-25, claude fable).
+
+## GS26
+
+- **Error** at Example 4.2, printed page 36: the source says the restriction of the formal WKB operators to the zero section is isomorphic to `D_X((ℏ))`; it should be the subalgebra of series `Σ ℏ^k P_k` with `ord P_k ≤ k + m` and convergent symbols; affects a stated result. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
 
 ## GST2013
 
@@ -17397,6 +17409,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Proposition 12.3, p. 42: the source says the generic order-two degree-zero quotient is the full Picard group; it should be Pic⁰, of order two, the generic Pic being infinite with a degree summand; affects the proof. Found by  (#139 at , 2026-10-23, backfill from earlier reviews (claude opus)).
 
+## Sea19
+
+- **Misprint** at Theorem 4.2, printed page 13: the source says the tube is cut out in the open ball and then calls its fibres compact; it should be the closed ball; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
+
 ## Segal
 
 - **Misprint** at Corollary 2.12, following definition, p. 138 (Segal line 386): the source says an antifiltering cover only requires a member containing U∩V; it should be a member containing U∪V, so the inclusion system is directed; affects a stated result. Found by TopologicalKTheory (ERRATA-TopologicalKTheory at 7575afa, 2026-10-24, codex gpt-6-astra).
@@ -18693,6 +18709,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Remark 21.4.2, printed p. 195 (SW20 line 7494): the source says flatness and reduced special fibre imply normality; it should be qualified by normal generic fibre and the local noetherian hypotheses; affects a stated result. Found by DiamondsAndVStacksPartII (#1482 at edad780, 2026-10-27, codex gpt-6-astra).
 - **Gap** at §10.2 before Proposition 10.2.1, p. 77 (SW20 line 3113): the source says characteristic-zero universal homeomorphisms preserve completed residue fields without supplying an argument; it should be justified at the stated analytic generality, beyond the finite separable-degree argument; affects the proof. Found by DiamondsAndVStacksPartII (#1482 at fc307b1, 2026-10-25, codex gpt-6-astra).
 - **Gap** at §10.2 before Proposition 10.2.1, p. 77 (SW20 line 3113): the source says characteristic-zero universal homeomorphisms preserve completed residue fields without giving the general separation argument; it should be justified beyond finite separable extensions at the stated analytic generality; affects the proof. Found by DiamondsAndVStacksPartII (#1482 at eeaa487, 2026-10-25, codex gpt-6-astra).
+
+## SX25
+
+- **Misprint** at (2.1), printed page 3: the source says the Levi form `∂∂̄ρ(U, V̄)` equals `−∂ρ([U, V̄])`; it should be `+∂ρ([U, V̄])`, as `ρ = Re z₂ + |z₁|²` shows; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
 
 ## SZ24
 
