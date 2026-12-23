@@ -256117,10 +256117,26 @@
    "reported": "2026-12-23",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44001#issuecomment-7998398585"
+  },
+  {
+   "kind": "misprint",
+   "source": "SX25",
+   "locator": "(2.1)",
+   "says": "the Levi form `∂∂̄ρ(U, V̄)` equals `−∂ρ([U, V̄])`",
+   "should": "`+∂ρ([U, V̄])`, as `ρ = Re z₂ + |z₁|²` shows",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "SeveralComplexVariablesDictionary",
+   "job": "REV-DESIGN-SeveralComplexVariablesDictionary~2",
+   "board_pr": 43597,
+   "head": "be8c5d9",
+   "reported": "2026-12-23",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43597#issuecomment-8000451286"
   }
  ],
- "scanned_to": "2026-12-23T16:19:54Z",
- "updated": "2026-12-23T16:23:37Z",
+ "scanned_to": "2026-12-23T16:34:32Z",
+ "updated": "2026-12-23T16:39:32Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
