@@ -1,0 +1,50 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisorClassesOnSurfacesOverFiniteFields~3",
+  "head": "c50e9eeeddfee2f35c7c3702402f2229a9054a47",
+  "pr": 8015,
+  "folder": "DivisorClassesOnSurfacesOverFiniteFields",
+  "date": "2026-12-22",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 150 changed lines since b25a4d0. Checked: R01 (section 10.6 against ResolutionInPositiveCharacteristic 2.3 and 8.1 at its open head, clause by clause, and projectivity against the pinned Tau Ceti IsProjectiveOver) and R02 (section 8.1 against TwistedBundlesAndHermitianPencils 4.3 at its open head and OAI26TCD Definition 3.3, p. 19; the new Check computed) both repaired; C02, C03, C04, C05, N01 repaired; C01 and N02 deferred (D01, D02 stand). Seeded sample checked where it falls in the changed passages (8.1, 10.6; locators of 3.4 and 4.3). Automatic checks: full gate all counts 0, dependency check 0 problems, section check 0 findings, supplier-gap check 0; lake env lean on Suggested.lean exit 0 with no message. Filed text sections 5 and 7 compared, no departure. Two small corrections (where the pointed-gerbe classification belongs; the description's generated dependency blocks omit #7690) and one format note.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The id clash is real: overlaps.md lists §2.26 as added by #7673, #7685, #7710 and #8015.",
+    "where": "renumbering by whichever pull request adding SchemeAndStackFoundations §2.26 merges second",
+    "raised": "PRREVIEW-DivisorClassesOnSurfacesOverFiniteFields~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "N02: The Downstream consumers of JacobianChallenge and of SchemeAndStackFoundations should each gain an entry naming DivisorClassesOnSurfacesOverFiniteFields as the user of the sections it cites (Jaco",
+    "where": "Downstream consumers of JacobianChallenge and SchemeAndStackFoundations",
+    "raised": "PRREVIEW-DivisorClassesOnSurfacesOverFiniteFields~2"
+   },
+   {
+    "id": "D03",
+    "severity": "",
+    "title": "C02: the generated `depends-on` block should list ResolutionInPositiveCharacteristic (#7690) and TwistedBundlesAndHermitianPencils (#7673) next to #6991 and #6836, and the generated `merge-order` chai",
+    "where": "the description's generated depends-on and merge-order blocks",
+    "raised": "PRREVIEW-DivisorClassesOnSurfacesOverFiniteFields~3"
+   }
+  ],
+  "text": "4069422c454254b1",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "c50e9eeeddfee2f35c7c3702402f2229a9054a47",
+   "head": "6ef39603cf8a8df80e2c6bf0c32ddcfddbef6025",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "DivisorClassesOnSurfacesOverFiniteFields"
+   ],
+   "corrections": true
+  }
+ }
+}
