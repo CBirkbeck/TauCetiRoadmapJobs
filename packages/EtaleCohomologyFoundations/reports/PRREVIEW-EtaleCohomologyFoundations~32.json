@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~32",
+  "head": "0205b7e5cf5d5801df2e45eb1e44b1afc661aad2",
+  "pr": 8224,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 29 changed lines since aac8359. Checked the added supplier section F.9 (classification of gerbes neutralised along a closed subscheme by H^2(X, j_!j^*A), the five-term sequence, the pullback and extension clauses, the route and three Checks) on computed instances; supplier citations AlgebraicModuliForArithmeticGeometry 4.20 and SchemeAndStackFoundations 2.11, and internal 0.7 and F.0.4, resolved; Stacks Lemma 59.70.8, Theorems 59.45.2 and 59.82.7 read at their locators; seeded sample: 0.7, the only sampled section the change relies on (0.5, 0.6, 0.8-0.11 untouched and unaffected); dependency check 0 problems, section check 0 findings, supplier gaps 0; Suggested.lean (unchanged) elaborates with sorry warnings only; README record at the merge base kept (8 layers, none removed or retitled).",
+  "text": "27f8557b78cc6107",
+  "supplier_gaps": "add"
+ }
+}
