@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricTopology~153",
+  "head": "eddb6d712f0af11b40161f598d4ee277a22f23b1",
+  "pr": 7657,
+  "folder": "GeometricTopology",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 45 changed lines since 2791f2e. Checked: both previous findings (R01 simplicial push on prisms recomputed on an interval and in general, against the pinned push in Boundary/Collar/Brown.lean; R02 scope and consumer entries against SurgeryTheory on main), the previous small corrections and format note, the added Hatcher locator (proof of Theorem 2.10, p. 112) against the text, the three added Tau Ceti names at the pin, the pull request's text against the head. None of the seeded-sample targets lies in the changed passages. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with 40 sorry warnings only. One unit's fingerprint change is unclassified (small correction).",
+  "text": "e580a2365275b092",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "eddb6d712f0af11b40161f598d4ee277a22f23b1",
+   "head": "eddb6d712f0af11b40161f598d4ee277a22f23b1",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: this pull request needs a new file `goals/fingerprint-changes/<name>.toml` classifying the unit `GeometricTopology.commitf98bd9c3` (fp `51e7419fc58d` → `0dd8aef9d9cb`, `fp_rule = 1`) as `editoria",
+    "where": "a new record file under goals/fingerprint-changes/ in this pull request",
+    "raised": "PRREVIEW-GeometricTopology~153"
+   }
+  ]
+ }
+}
