@@ -2,7 +2,7 @@
 
 **Summary.** The programme this roadmap serves ends in three results that the source collection's formal assemblies reach from named inputs: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (ZerosOfEllipticLFunctions); the rank of such a curve equals the order of its L-function at s = 1 (RankAndOrderOfVanishing); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TateShafarevichFiniteness). It serves them through PressureLawsAndTaggedPacketsPartXII, which proves from the calculus built here the coarse input of PressureLawsAndTaggedPackets and the propagation theorem behind the collection's packet estimates; it proves none of the three results.
 
-The eleventh of twelve parts restating the formal library behind the pressure chapter of a machine-written manuscript, it works over a setup P over a number field F in the sense of PressureLawsAndTaggedPackets (desks with entropies, heights, ticket prices and worlds) and a ring map κ : K → F, whose interfaces enter only as hypotheses. It builds a working calculus of desks: costs and flow entropy, tags, reveals and merges, batches of tagged signals in cubes of side e^w, a ledger of cold costs, swaps, bids, wings and flights between widths, a radix descent of widths, a scalarised two-objective programme, and kites with their seed exchange.
+The eleventh of the twelve parts of the PressureLawsAndTaggedPackets family, it works over a setup P over a number field F in the sense of PressureLawsAndTaggedPackets (desks with entropies, heights, ticket prices and worlds) and a ring map κ : K → F, whose interfaces enter only as hypotheses. It builds a working calculus of desks: costs and flow entropy, tags, reveals and merges, batches of tagged signals in cubes of side e^w, a ledger of cold costs, swaps, bids, wings and flights between widths, a radix descent of widths, a scalarised two-objective programme, and kites with their seed exchange.
 
 Its headline theorems:
 - *Swap balance.* Under the pressure laws, a swap of a desk x with injective signal X into a rig (a desk y with signal Y, mail refundable at rate ρ, and sensors with shots S_i) has combine(x, X, y, Y) + income + Σ_i e(S_i) = e_x + e_y, combine being the flow entropy of the independent sum, and costs r + ρ·income + Σ_i r(S_i) ≤ ht_x + liquid_y(ticket).
@@ -38,7 +38,7 @@ Below, Layer 0 derives from the flow laws the calculus of costs and flow entropy
 - **Pairs and regions.** A *pair* is a cost and a deficit, h = (x_h, d_h) ∈ ℝ²; a *region* R assigns to u, w ∈ ℝ a set R(u, w) of pairs. Inside 4.12 and 5.14 the letters h, h′, h″ and l, l′ denote pairs (the high and the low pair); heights are always written ht_x, h_y or h_t(x).
 - **Letters with one meaning.** Maps between alphabets are π, ϖ; the price and the rate of a wing t are p_t and q_t, and p alone is the relative bandwidth of Soft (4.12) or a kite's price; the bid's width scale and multiplier are ν and B (3.9); the kite's parameter is τ; the lag parameter of the programme is Θ (the library's K), not the measure Λ of PressureLawsAndTaggedPackets §1.2; the depth of a free read in 3.8–3.9 is η. The library's names of predicates and quantities (Mark, Sealed, Holds, Out, Copy, Cubic, Overlap, Tape, Receipt, Refundable, Rig, Swap, Bid, Slim, Wing, Kite, Gap, Seeder, Exchange, AtWidth, Seed, Reach, Hard, Soft; cold, postage, stamp, join, combine, chest, roll, digit, gain, fuel, deficit, lot, drift, delay, starting, lag) are kept so that the later parts can cite them.
 - **Words with other meanings.** Mark(κ, b, m, x, X) is not the marker of a stage of the family's gate calculus. A tape here is a sequence of reveals, not a tape of extras, and a shot is a desk with a reveal, not a shot of the family's flow calculus. Hard and Soft (4.12) are not the hard and soft modes of designs (PressureLawsAndTaggedPackets §2.10). A merge of desks (1.2(b), the library's pair(x, y)) is not a pair of 4.12. digit (4.11) is not a family of digits of the gate calculus. Exchange (4.12(a)) is a predicate on pairs; the seed exchange (5.14(d)) is a theorem producing one. Gap (5.14(b)) is a relation between wings; the quantity of the width lemma (4.12(c)) is called the slack.
-- **Junk values.** B_A(s) of 4.12(c) is an infimum of reals, used only for okay sets A and s ≥ 0, where it is attained or bounded below by 0. In 4.11 the mirror divides by n^k with n ≥ 2.
+- **Junk values.** B_A(s) of 4.12(a) is an infimum of reals, used only for okay sets A and s ≥ 0, where the values x_h + s(d_h + 1) for h ∈ A form a nonempty set bounded below by 0, so that the infimum is that of a nonempty set bounded below. In 4.11 the mirror divides by n^k with n ≥ 2.
 - **Conventions with witnesses.** The cube has side e^w: over ℚ the chest at w = log 100 has 101 elements (1.4, Checks). The rate of a wing is q_t = (m/L)p_t ≤ p_t (3.10, Checks). The mirror scales by n^(i−k), not n^(k−i) (4.11, Checks). The scalarised objective is x + s(d + 1), not x + sd (4.12, Checks).
 
 ## Layer 0: consequences of the flow laws
@@ -281,7 +281,7 @@ Route (T1).
 
 **Checks.**
 
-- *Rate zero needs no ticket; a positive rate does.* Refundable(mail, 0, 0) holds for every mail: the reveal of mail∘π gives ht_k + 0·income ≤ ht_y = liquid_y(0). Refundable(id, 0, ρ) fails for every ρ > 0: on Grading's fresh desk y on two points (e_y = log 2, ht_y = 0), a receipt k kills the identity, so e_k = 0 (1.2(d)(v)) and income = log 2, while ht_k + ρ·log 2 ≤ liquid_y(0) = 0 is impossible since ht_k ≥ 0.
+- *Rate zero needs no ticket; a positive rate does.* Refundable(mail, 0, 0) holds for every mail: the reveal of mail∘π gives ht_k + 0·income ≤ ht_y = liquid_y(0). On an alphabet α with at least two points, Refundable(id, 0, ρ) fails for every ρ > 0: take Grading's fresh desk y on two points (e_y = log 2, ht_y = 0) and an injective π into α; a receipt k for (y, π, 0, ρ) kills π, hence the identity of the two points (1.2(d)(i)), so e_k = 0 (1.2(d)(v)) and income = log 2, while ht_k + ρ·log 2 ≤ liquid_y(0) = 0 is impossible since ht_k ≥ 0.
 
 ### 2.7 Docks
 
@@ -324,7 +324,7 @@ Assume Laws; A is an abelian group. This layer defines the entropy of an indepen
 
 **Statement.**
 
-(a) combine(x, X, y, Y), for desks x on α, y on β and X : α → A, Y : β → A, is ent_c(join(X, Y)) for the context c of the two desks (PressureLawsAndTaggedPackets §1.7). In the language of decks of a flow, the flow's counterpart of laws of random variables, combine is the entropy of the independent sum of the decks of (x, X) and (y, Y). combine(x, X, y, Y) = H_z(join(X, Y)) for every merge z of x and y. combine is symmetric and at least H_x(X) and H_y(Y). *Ruzsa:* H_y(Y) + combine(x, X, z, Z) ≤ combine(x, X, y, Y) + combine(y, −Y, z, Z). Dom(x, X; y, Y) gives combine(x, X, z, Z) ≤ combine(y, Y, z, Z) and the same in the second slot. Vanish_z(V − U) gives H_z(U) ≤ H_z(V); so Vanish_y(Y − U) gives combine(x, X, y, U) ≤ combine(x, X, y, Y).
+(a) combine(x, X, y, Y), for desks x on α, y on β and X : α → A, Y : β → A, is ent_c(join(X, Y)) for the context c of the two desks (PressureLawsAndTaggedPackets §1.7). A *deck* of a flow is a context with starts and a map on its symbol set, taken up to reindexing the desks and to adjoining desks the map does not read, the flow's counterpart of a random variable; the sum of two decks is the deck of the product context with the sum of the maps. combine(x, X, y, Y) is the flow entropy of the sum of the decks given by x, start 0 and X and by y, start 0 and Y; no statement here uses decks. combine(x, X, y, Y) = H_z(join(X, Y)) for every merge z of x and y. combine is symmetric and at least H_x(X) and H_y(Y). *Ruzsa:* H_y(Y) + combine(x, X, z, Z) ≤ combine(x, X, y, Y) + combine(y, −Y, z, Z). Dom(x, X; y, Y) gives combine(x, X, z, Z) ≤ combine(y, Y, z, Z) and the same in the second slot. Vanish_z(V − U) gives H_z(U) ≤ H_z(V); so Vanish_y(Y − U) gives combine(x, X, y, U) ≤ combine(x, X, y, Y).
 
 (b) A *rig* g is a desk y on β, a signal Y : β → A, a mail map on β, a ticket and ρ with Refundable(mail, ticket, ρ), and sensors s_i : β → V (I finite), such that every desk z with Carries(y, id; z, π), Vanish_z(mail∘π) and Vanish_z(s_i∘π) for all i has Vanish_z(π). Its test is test(D, d) = exact(D, mail) + Σ_i exact(d_i, s_i). A *standby* is (z, π) with Holds(y, z, π) and Vanish_z(mail∘π).
 
@@ -339,7 +339,7 @@ Route (T1).
 
 *Needs:* §§0.15, 1.2, 2.5 and 2.6; PressureLawsAndTaggedPackets §§1.7, 1.8, 2.3, 2.5 and 2.9.
 
-(OAI26lib: SP/Mixing.lean, join, combine, combine.deck, comm, left, right, ruzsa, dom_left, dom_right, via_add, via_right; SP/Swap.lean, Rig, Rig.test, Rig.Standby, Swap, Swap.make, standby, stopped, mail_cap, total, expense, paid, warm; SP/Ticketed.lean, equip.)
+(OAI26lib: SP/Mixing.lean, join, combine, combine.deck, comm, left, right, ruzsa, dom_left, dom_right, via_add, via_right; SP/Swap.lean, Rig, Rig.test, Rig.Standby, Swap, Swap.make, standby, stopped, mail_cap, total, expense, paid, warm; SP/Ticketed.lean, equip; RC/Flow/Deck.lean, Var, Deck, Deck.mk.)
 
 *Status:* (b) definitions; (a), (b′), (c) T1.
 
@@ -355,7 +355,7 @@ Route (T1).
 
 Route (T1). The signs come from income ≤ H_y(mail) and the standby bound for each shot (3.8(c)); the sum from the balance of 3.8(c) times u and the entropy clause of the bid. In the second alternative of the free clause, the free bound of 3.8(c) at η = D − q times u, the cold clause and u·combine = u·e_x + Δ give (D − q)Δ ≤ D·(mail loss) + Σ_i (D − p_i)·loss_i; in the first, (D − q)Δ = 0 and the right side is ≥ 0. Hence Σ_i p_i·loss_i ≤ D·(sum of losses) − (D − q)Δ ≤ qΔ + DE. Payout: the expense of 3.8(c) times ν, νρ = uθ, the liquid clause, θ ≤ B and the nonnegative mail loss.
 
-*Needs:* §3.8; PressureLawsAndTaggedPackets §2.9.
+*Needs:* §3.8; PressureLawsAndTaggedPackets §§2.5 and 2.9.
 
 (OAI26lib: SP/Bid.lean, Bid, credit, Settled, mailLoss, loss, mm, nn, total, cap, recovered, recovery, payout, payout_settled.)
 
@@ -383,7 +383,7 @@ Route (T1).
 - (c) Income by 3.8(a) and Dom. The gap inequality: 3.8(a)'s Ruzsa inequality through the slim desk z with S, H_z(S) + combine(x, u) ≤ combine(x, X, z, S) + combine(z, −S, u), then the slim vanishing and the domination for the first term, and 1.4(c) for −S joined with the signal of u for the second. The clip: the full chest batch u at v′ (1.4(d)) stained by x ((d)) gives y with ht_y ≤ ht_x and deficit_t(v′, y) = fuel_t(v′) − e_t(x) − eu_t·#N·log #chest(K, v′) + eu_t·combine(x, u); 1.4(b) gives eu_t·#N·log #chest(K, v′) ≥ (v′ − R_K/2 − 4r_K/e^(v′))/L; the gap times eu_t gives eu_t·combine(x, u) ≤ e_t(x) + gain − eu_t·H + (V′ − R_K/2 + 4r_K/e^(V′))/L; and fuel_t(v′) + (V′ − v′)/L = fuel_t(V′).
 - (d) Reveal join on a merge of x and x′ (1.2(a), (b)); on the kernel the second coordinate has full entropy (2.6(b)); its mark is that of the vanishing join minus the mark of x (1.3(d)); take the image batch (1.3(c)).
 
-*Needs:* §§1.1, 1.2, 1.3, 1.4, 2.6, 3.8 and 3.9; PressureLawsAndTaggedPackets §§1.10, 2.1, 2.6 and 2.9; Mathlib `Real.log_le_sub_one_of_pos`, `Real.one_sub_inv_le_log_of_pos`.
+*Needs:* §§1.1, 1.2, 1.3, 1.4, 2.6, 3.8 and 3.9; PressureLawsAndTaggedPackets §§1.10, 2.1, 2.5, 2.6, 2.9 and 2.12; Mathlib `Real.log_le_sub_one_of_pos`, `Real.one_sub_inv_le_log_of_pos`.
 
 (OAI26lib: SP/Wings.lean, Wing, Wing.high, Wing.p, Wing.q, price, rate, high_mu, high_ell, high_ratio, payment, low, low_p, low_q, low_high; SP/Flying.lean, eu, hu, fuel, e, h, cost, deficit, pair, Fly, lot, fuel_bounds, cost_eq, copy, energy, height, cash_out, Fly.nonneg; SP/Flight.lean, gain, gain_eq, gain_nonneg, gain_lower, step, Rig.Slim, Rig.income, Rig.gap, Wing.clip; SP/Staining.lean, stain.)
 
@@ -400,7 +400,7 @@ A batch with a constant rig signal (3.8); a bid with no sensors (3.9); the wing 
 
 ### Dependencies
 
-3.8 needs 0.15, 1.2, 2.5, 2.6 and PressureLawsAndTaggedPackets §§1.7, 1.8, 2.3, 2.5 and 2.9. 3.9 needs 3.8 and PressureLawsAndTaggedPackets §2.9. 3.10 needs 1.1, 1.2, 1.3, 1.4, 2.6, 3.8, 3.9 and PressureLawsAndTaggedPackets §§1.10, 2.1, 2.6 and 2.9.
+3.8 needs 0.15, 1.2, 2.5, 2.6 and PressureLawsAndTaggedPackets §§1.7, 1.8, 2.3, 2.5 and 2.9. 3.9 needs 3.8 and PressureLawsAndTaggedPackets §§2.5 and 2.9. 3.10 needs 1.1, 1.2, 1.3, 1.4, 2.6, 3.8, 3.9 and PressureLawsAndTaggedPackets §§1.10, 2.1, 2.5, 2.6, 2.9 and 2.12.
 
 ## Layer 4: the descent of widths and the scalarised two-objective programme
 
@@ -465,7 +465,7 @@ Route.
 - *The weight step.* At z = 1/2, s = 1/2 and Θ = 1: w(1) − w(1/2) ≈ 20.318 − 11.199 = 9.119 ≥ zs + 3sΘ log(8/(zs)) ≈ 0.25 + 5.199 = 5.449; and w(Θ, 1/2, 1/4) ≈ 6.119 ≤ 30Θz = 15.
 - *The width lemma at n = 2.* For X = Θ = 1 and z = 1/2: Y = 1 + 50·2 = 101 and Y/z² = 404, the constants 101Ct and 404Ct of the coarse route at C = t = 1; the margin excess zX(98 − 100z) + zΘ(65 − 70z) = 24 + 15 = 39 > 0.
 - *The coarse constant.* At C = 1 the library's D is 122 + 406 = 528, and 101 + 408 + 5 + 14 = 528.
-- *A region with one pair.* For R(u, w) = {(0, 0)} at every u and w, J(v) = {(0, 0)}, X = 0 and every Θ ≥ 1, AtWidth holds at every width (the exchange with t = 0 needs 0 ≤ (v − u) and 0 ≤ Θ log(8/(v − u)), true as 0 < v − u ≤ 2), and Hard(R, M, C, c) holds for every c ≥ 0; the conclusion Reach(R, Dt, e^(−10t)) holds with the pair itself. Without the bound d ≥ −1 in the definition of okay sets, A = {(0, −w)} would have B_A(s) = s(1 − w) < 0 for w > 1 and s > 0, against the nonnegativity in (c).
+- *A region with one pair.* For R(u, w) = {(0, 0)} at every u and w, J(v) = {(0, 0)}, X = 0 and every Θ ≥ 1, AtWidth holds at every width (the exchange with t = 0 needs 0 ≤ (v − u) and 0 ≤ Θ log(8/(v − u)), true as 0 < v − u ≤ 2), and Hard(R, M, C, c) holds for M > 0, C ≥ 0 and every c ≥ 0 (the theorem has C ≥ 1 and M ≥ e^(t/10)); the conclusion Reach(R, Dt, e^(−10t)) holds with the pair itself. Without the bound d ≥ −1 in the definition of okay sets, A = {(0, −w)} would have B_A(s) = s(1 − w) < 0 for w > 1 and s > 0, against the nonnegativity in (c).
 
 ### Examples
 
@@ -498,7 +498,7 @@ Route (T1).
 - (b) Edge: the claim reduces to b_b⁻¹ log(b_b/a_b) ≤ μ_b, which is log z ≤ z − 1 at z = b_b/a_b. ℓ_b ≤ log 2. Target: by the edge bound it suffices that −(log 2π + γ)/2 + wt_K ℓ_b + 1/2 + (1/2)log(1/(a_bμ_b)) ≤ 2 log 3 + 2 log(1/(a_bμ_b)), which holds as a_bμ_b ≤ ℓ_b ≤ 1, wt_K ℓ_b ≤ 1, γ > 0 and 3/2 ≤ 2 log 3. Then a_b·target_K(b) ≤ R_K/2 + 2p′ log(3/p′) ≤ R_K/2 + 6 for p′ = a_bμ_b ≤ 1 (p′ log(3/p′) ≤ 3 − p′, R_K ≥ 0). For a wing, a·target_K(b) ≤ p_t(R_K/2 + 2 log(3/(a_bμ_b))) with a_bμ_b ≥ p_t/2 ≥ p₀/2, and log(6/p₀) ≤ 2 log(3/p₀) for p₀ ≤ 3/2.
 - (c), (c′) The cube clause of Caps(κ, m, T) for the batch, e ≤ n_K(w + Te^(−w) − R_K/2) − mℓ_(L·b) with ℓ_(L·b) = ℓ_b, gives deficit ≥ −Te^(−w)/L, which is ≥ −ε for large w; the cost by 3.10(a). The zero batch: Grading's fresh desk on one point with the zero signal, tagged as a constant (1.1(b)). (c″) composes PressureLawsAndTaggedPackets §2.13 with (c′).
 
-*Needs:* §§1.1, 1.3, 1.4 and 3.10; PressureLawsAndTaggedPackets §§1.11, 2.3, 2.6, 2.7, 2.8, 2.11 and 2.13; Mathlib `Real.eulerMascheroniConstant`, `Real.log_le_sub_one_of_pos`.
+*Needs:* §§1.1, 1.3, 1.4 and 3.10; PressureLawsAndTaggedPackets §§1.11, 2.3, 2.5, 2.6, 2.7, 2.8, 2.11, 2.12 and 2.13; Mathlib `Real.eulerMascheroniConstant`, `Real.log_le_sub_one_of_pos`.
 
 (OAI26lib: SP/Single.lean, single, Wing.low_cost, Wing.low_deficit, Wing.seed; SP/BandCost.lean, edge, ell_one, target, coarse_target, Wing.ratio, Wing.target; SP/Floor.lean, debit, broad, eventually_small, Wing.floor, Wing.bounds, Wing.zero; RC/Analytic/Calibration.lean, Caps, Destruction.)
 
@@ -508,7 +508,7 @@ Route (T1).
 
 - *The reference band.* For refBand = (1, 3/2): edge ≈ 0.3183 ≤ (1/3)(1 + log 3)/2 ≈ 0.3498. Over ℚ, target_ℚ(refBand) ≈ 0.0509 ≤ (1/3)(0 + 2 log 9) ≈ 1.4648; over ℚ(i), target ≈ 0.0988 ≤ (1/3)((log 2)/2 + 2 log 9) ≈ 1.5803 (values of PressureLawsAndTaggedPackets §1.11).
 - *The zero batch.* On one point with the zero signal, e = 0 and ht = 0, so cost_t = 0 and deficit_t = fuel_t(w), which lies in [w/L − R_K/2 − 1, w/L] by 3.10(a): every lot is nonempty at every w, as the high clause of AtWidth (4.12) asks.
-- *Caps at T = 0.* Caps(κ, m, 0) gives deficit ≥ 0 for every flying batch at every w; with T > 0 the floor −Te^(−w)/L tends to 0, which is why (c′) holds only for large w.
+- *Caps at T = 0.* Caps(κ, m, 0) gives deficit ≥ 0 for every flying batch at every w; with T > 0 the floor −Te^(−w)/L tends to 0, which is why the bound −ε of (c′) holds only for large w.
 
 ### 5.14 Kites and the seed exchange
 
@@ -534,7 +534,7 @@ Route.
 - (d) (T2) Copy both inputs to common lanes (1.3(b)); the full filler, the seeder and a swap of x into its rig; the flight (3.10(b)) to Lv + L·delay + 1, the descent to Lv (4.11(b), width tax at most L(delay + 1), errors at most 4); with Δ = gain ≥ 0 the four clauses come from the flight, the recovered pair, (b), fuel_t(Lv) ≤ fuel_low(v) + R_K + 1, the income bound and eu_t·H_y(Y) ≤ e_t(x) + gain.
 - (e), (e′), (e″) (T2) For large w, H(u) = region(u, w) and J(v) = the low lot of wing(v) at w/L; the bounds and the zero pair by 5.13(c′) at the kite's order and at order 1 (which is where the caps enter, and the only place); the seed pairs with x ≤ starting(K) and d ≤ 12 log(3/p) ≤ lag(K, D) by 5.13(a)–(b) at g = 10 log(3/p); the exchange by (b) and (d) with ε = τ(v − u), λ = lag(K, D)·log(8/(v − u)) and φ = v − u. starting(K) ≤ R_K + 30 as p + 16τ ≤ 2 and p log(3/p) ≤ 3; lag(K, D) ≥ 1 as log(3L/τ) ≥ 1.
 
-*Needs:* §§1.1, 1.3, 1.4, 2.6, 3.8, 3.9, 3.10, 4.11, 4.12 and 5.13; PressureLawsAndTaggedPackets §§2.1, 2.6, 2.7, 2.8, 2.9, 2.11 and 2.13.
+*Needs:* §§1.1, 1.3, 1.4, 2.6, 3.8, 3.9, 3.10, 4.11, 4.12 and 5.13; PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.7, 2.8, 2.9, 2.11, 2.12 and 2.13.
 
 (OAI26lib: SP/Wings.lean, Kite, Kite.price, drift, slow, band, wing, endpoints, start, inside, high, gap, increase, bounds; SP/Sink.lean, Wing.Narrow, Wing.make; SP/Flying.lean, Kite.region; SP/Fold.lean, entropy_bound, Kite.ell, Kite.fold; SP/Seeder.lean, Gap, delay, Gap.rate, Seeder, Gap.seed; SP/SeedRig.lean, Seeder.rig, low, filler, liquid, entropy, mail, sensors, bid, income, recover; SP/SeedExchange.lean, Wing.discount, Gap.fuel, Gap.match_lanes, Gap.exchange; SP/Single.lean, Kite.starting, Kite.low; SP/Seed.lean, Kite.lag, lag_pos, affordable, widening, budget, Kite.seed; SP/CoarseShape.lean, Kite.starting_bound.)
 
@@ -551,7 +551,7 @@ The kite on (1, 3/2) with τ = p/10000 (5.14); the reference band and the zero b
 
 ### Dependencies
 
-5.13 needs 1.1, 1.3, 1.4, 3.10 and PressureLawsAndTaggedPackets §§1.11, 2.3, 2.6, 2.7, 2.8, 2.11 and 2.13. 5.14 needs 1.1, 1.3, 1.4, 2.6, 3.8, 3.9, 3.10, 4.11, 4.12, 5.13 and PressureLawsAndTaggedPackets §§2.1, 2.6, 2.7, 2.8, 2.9, 2.11 and 2.13.
+5.13 needs 1.1, 1.3, 1.4, 3.10 and PressureLawsAndTaggedPackets §§1.11, 2.3, 2.5, 2.6, 2.7, 2.8, 2.11, 2.12 and 2.13. 5.14 needs 1.1, 1.3, 1.4, 2.6, 3.8, 3.9, 3.10, 4.11, 4.12, 5.13 and PressureLawsAndTaggedPackets §§2.1, 2.5, 2.6, 2.7, 2.8, 2.9, 2.11, 2.12 and 2.13.
 
 ## Downstream consumers
 
@@ -573,7 +573,7 @@ This roadmap owns:
 - the radix register, rounding maps and the descent of widths (4.11); the scalarised two-objective programme (4.12);
 - order-one Gaussian batches, band-cost bounds and the floor (5.13); narrow wings, kites, the fold, gaps, the seeder, the seed exchange and the seed law (5.14).
 
-The consequences of the flow laws (0.15), the count of the integers of K in a cube (1.4(b)) and the Ruzsa inequality for the flow entropy (3.8(a)) are those the family's plan gives to the flow calculus, the lattice-point counts and the decks of PressureLawsAndTaggedPacketsPartIV and PressureLawsAndTaggedPacketsPartV; here they are stated and proved from the flow laws and the tiling of PressureLawsAndTaggedPackets §§1.8 and 2.12. The count of 1.4(b) is the case of a cube centred at 0, and no deck is used.
+The consequences of the flow laws (0.15), the count of the integers of K in a cube (1.4(b)) and the Ruzsa inequality for the flow entropy (3.8(a)) are those the family's plan gives to the flow calculus, the lattice-point counts and the decks of PressureLawsAndTaggedPacketsPartIV and PressureLawsAndTaggedPacketsPartV; here they are stated and proved from the flow laws and the tiling of PressureLawsAndTaggedPackets §§1.8 and 2.12. The count of 1.4(b) is the case of a cube centred at 0, and no deck (3.8(a)) is used.
 
 It cites and does not restate:
 - scenes, frames and cells, signal models with the cut and product laws, ghost sequences and branch ideals, worlds with Tag and Carries, tests, flows, contexts, the flow laws, setups, desks, tickets, PowerTag, Vanish, batches and excess, edge and target_K (PressureLawsAndTaggedPackets §§1.1–1.11);
@@ -582,7 +582,7 @@ It cites and does not restate:
 
 The classes of PressureLawsAndTaggedPackets are hypotheses here. Their instances are the subjects of other parts of the family: WAPI of PressureLawsAndTaggedPacketsPartIII; the pressure laws, Harvest, Rebates and Gaussian of PressureLawsAndTaggedPacketsPartIV; the gates that contain SeedGate of PressureLawsAndTaggedPacketsPartV to PressureLawsAndTaggedPacketsPartX; and Destruction follows from the others by PressureLawsAndTaggedPackets §5.8.
 
-*The analytic input.* No section uses a zero of a zeta function. The floor (5.13(c)) and the seed law (5.14(e)) have Destruction among their hypotheses and use only its caps, at the wing's order and at order 1, through 5.13(c); 5.13(c′), 5.13(c″), 5.14(e′) and 5.14(e″) state them from caps and from the rebates. Several sections use Harvest, whose instance takes as analytic input the qualitative prime number theorem, in Mathlib as `Chebyshev.tendsto_theta_div_atTop`. Calibrated(κ) and the effective count of primes, the statement P of RankAndOrderOfVanishing §4.1, are neither a hypothesis nor a conclusion of any section here; PressureLawsAndTaggedPacketsPartXII obtains them, in its coarse step, through the elimination clause of Destruction. An unconditional use of either made in that way rests on PressureLawsAndTaggedPackets §5.8, and this roadmap gives no route to that section's step on zeros.
+*The analytic input.* No section uses a zero of a zeta function. The floor (5.13(c)) and the seed law (5.14(e)) have Destruction among their hypotheses and use only its caps, at the wing's order and at order 1, through 5.13(c); 5.13(c′), 5.13(c″), 5.14(e′) and 5.14(e″) state them from caps and from the rebates. Several sections use Harvest, whose instance takes as analytic input the qualitative prime number theorem, in Mathlib as `Chebyshev.tendsto_theta_div_atTop`. Calibrated(κ) and the effective count of primes, the statement P(1/2) of RankAndOrderOfVanishing §4.1, are neither a hypothesis nor a conclusion of any section here; PressureLawsAndTaggedPacketsPartXII obtains them, in its coarse step, through the elimination clause of Destruction. An unconditional use of either made in that way rests on PressureLawsAndTaggedPackets §5.8, and this roadmap gives no route to that section's step on zeros.
 
 Boundaries:
 - The coarse step, the cut, masks, payloads, packets and the propagation theorem are PressureLawsAndTaggedPacketsPartXII's; this roadmap takes nothing from it.
@@ -615,9 +615,9 @@ Boundaries:
 
 - Tau Ceti `LocallyConstant.exists_mem_subalgebra_eqOn_indicator_of_separatesPoints` (TauCeti/Topology/LocallyConstant/SeparatesPoints.lean): a subalgebra of the locally constant functions with values in a field that separates points agrees on every compact set with the indicator of every clopen set. Named in 1.2(d)(ii) as the point-separating case; no route here uses it.
 - ParetoEfficiencyAndScalarization (weighted-sum scalarisation of Pareto efficiency), in the classification of 4.12.
-- OAI26RHE 3.6.9 and Definition 3.127 (p. 261), 3.6.10 and Lemma 3.130 (p. 264): the manuscript's infimum at a prescribed width and its lemma on packets at high frequencies, whose library form, the coarse input, PressureLawsAndTaggedPacketsPartXII proves from this roadmap. The manuscript's comparison of widths (3.6.9, p. 261) divides by the ceiling of the ratio of the sides, in archimedean coordinates with representatives of least sup-norm and in basis coordinates with standard lowest digits; 4.11 uses the radix register instead.
+- OAI26RHE 3.6.9 and Definition 3.127 (p. 261), 3.6.10 and Lemma 3.130 (p. 264): the manuscript's infimum at a prescribed width and its lemma on packets at high frequencies, whose library form, the coarse input, PressureLawsAndTaggedPacketsPartXII proves from this roadmap. The manuscript's comparison of widths (3.6.9, p. 261) also reveals a radix sum of independent copies first, and then their quotients by the ceiling of the ratio of the sides, in archimedean coordinates with representatives of least sup-norm and in basis coordinates with standard lowest digits; 4.11 keeps the register and replaces the quotients by rounded digits.
 
 ## References
 
 - [OAI26RHE] OpenAI, *The Riemann hypothesis for elliptic curves over Q and their symmetric powers*, OpenAI Math Release preprint, December 19, 2026 edition (machine-written, not peer reviewed): 3.6.9 and Definition 3.127 (p. 261); 3.6.10 and Lemma 3.130 (p. 264).
-- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI/NumberTheory, commit 25d68c0 (Lean 4 with Mathlib; machine-written, unrefereed): RC/Sharp/Protocols, RC/Sharp/LP.lean and RC/Sharp/LP, RC/Flow/Motion.lean, RC/Flow/TestLemmas.lean, RC/DeskTheory/Core.lean, RC/DeskTheory/Vanish.lean, RC/Analytic/Box.lean and RC/Analytic/Calibration.lean, at the declarations named in each section.
+- [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI/NumberTheory, commit 25d68c0 (Lean 4 with Mathlib; machine-written, unrefereed): RC/Sharp/Protocols, RC/Sharp/LP.lean and RC/Sharp/LP, RC/Flow/Motion.lean, RC/Flow/TestLemmas.lean, RC/Flow/Deck.lean, RC/DeskTheory/Core.lean, RC/DeskTheory/Vanish.lean, RC/Analytic/Box.lean and RC/Analytic/Calibration.lean, at the declarations named in each section.

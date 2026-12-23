@@ -30,9 +30,9 @@ at the pins):
   for `K` Galois, a batch tagged on `(κ, b, m)` in the cube of width `w` gives one in the cube of
   width `v ≤ w` (with `4 r_K ≤ e^v`), of no larger excess and per-lane entropy lower by at most
   `n_K (w − v + 4 r_K e^(−v) + 3 e^(v−w))`; it lacks batches, tags and the tiling radius `r_K`;
-* the seed law (§5.14(e)): under the world and tag rules, Gaussian coupons, Harvest and
-  Destruction, for `K` Galois and a seed gate with constant `D ≥ 1`, the region of a kite
-  satisfies `Seed` at cost `starting(K)` and lag `lag(K, D)`; the conclusion is a `Seed` of this
+* the seed law (§5.14(e)): under the pressure laws, the world and tag rules, Gaussian coupons,
+  Harvest and Destruction, for `K` Galois and a seed gate with constant `D ≥ 1`, the region of a
+  kite satisfies `Seed` at cost `starting(K)` and lag `lag(K, D)`; the conclusion is a `Seed` of this
   file, but the region of a kite is a set of costs and deficits of flying batches, and it lacks
   batches, wings, the seed gate, Gaussian coupons and Destruction.
 -/
