@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TensorCategorySemisimplificationFunctoriality~3",
+  "head": "377428b91b356375ed86e87af3d0c1241a7f387d",
+  "pr": 7028,
+  "folder": "TensorCategorySemisimplificationFunctoriality",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full re-review. All six findings of the previous review repaired. Seeded sample of 15 targets checked against Etingof-Ostrik arXiv v4, Andre-Kahn and EGNO Prop. 4.7.5 (33 locators); Nichols-Zoeller not readable. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry the only warning; one-tactic probes close nothing. New findings: 4.4 duplicates QuantumGroups 8.5 and TauCeti.FiniteHopfModuleCat and says the libraries lack it; restriction is pivotal only when the pivot lies in the Hopf subalgebra.",
+  "text": "6765721bf2d9b2ef",
+  "supplier_gaps": "add"
+ }
+}
