@@ -10,15 +10,19 @@ headline theorems that are statable against the pinned Mathlib and Tau Ceti, eac
 together with the few definitions their statements need. README section numbers are given in
 parentheses.
 
-Stated here, all of Layer 2 (the arithmetic of the token recursion):
+Stated here, from Layer 2 (the arithmetic of the token recursion): the payment theorem and five
+results of that layer on which the token recursion rests. The laws of an allocation are stated for
+an allocation to any triple `s ∈ ℝ³` (2.4(e) and 2.6(g)); the statements for a share (2.4(d),
+2.6(b) and 2.6(e)) are their case of a share.
 
 * existence of allocations of `k ≥ 2` tokens to every share (2.4(b));
-* the centre law and the window law of an allocation (2.4(d)), which carry centres and windows of
-  log frequency from a node to its children;
+* the centre law and the window law of an allocation (2.4(d), in the form 2.4(e)), which carry
+  centres and windows of log frequency from a node to its children;
 * nets of centres (2.5(a));
-* the square-root gap of the width potential `shape(k) = k − √k/2` along an allocation (2.6(b));
-* the payment theorem (2.6(e)): the costs of the children of a node and the node's overhead fit
-  within the node's cost.
+* the square-root gap of the width potential `shape(k) = k − √k/2` along an allocation (2.6(b), in
+  the form 2.6(g));
+* the payment theorem (2.6(e), in the form 2.6(g)): the costs of the children of a node and the
+  node's overhead fit within the node's cost.
 
 Not statable at the pins. Their carriers are the stage calculus of the other parts of this family,
 which neither the pinned Mathlib nor the pinned Tau Ceti has, and which a roadmap file does not
@@ -74,14 +78,16 @@ theorem exists_allocation {k : ℕ} (hk : 2 ≤ k) {s : Fin 3 → ℝ} (hs₀ : 
     (hs₁ : ∀ j, s j ≤ 0.95) (hs : s 0 + s 1 + s 2 = 1) : ∃ n, Allocation k s n := by
   sorry
 
-/-- **The centre law** (README 2.4(d), fourth clause). If `n` is an allocation of `k` to `s`,
+/-- **The centre law** (README 2.4(e): the fourth law of 2.4(d), for any triple). If `n` is an
+allocation of `k` to a triple `s`,
 `n_j > 0` and `a` is a centre of `k`, then `a + log s_j` is a centre of `n_j`. -/
 theorem Allocation.center {k : ℕ} {s : Fin 3 → ℝ} {n : Fin 3 → ℕ} (hn : Allocation k s n)
     {j : Fin 3} (hj : 0 < n j) {a : ℝ} (ha : Center k a) :
     Center (n j) (a + Real.log (s j)) := by
   sorry
 
-/-- **The window law** (README 2.4(d), fifth clause). Let `n` be an allocation of `k` to `s`,
+/-- **The window law** (README 2.4(e): the fifth law of 2.4(d), for any triple). Let `n` be an
+allocation of `k` to a triple `s`,
 `t ≥ 32` and `n_j > 0`. If `r, q > 0`, `|log r − (z + a)| ≤ 1.001·radius(t, k)` and
 `|q/r − s_j| ≤ e^(−precision(t, k))`, then `|log q − (z + a + log s_j)| ≤ radius(t, n_j)`. -/
 theorem Allocation.window {k : ℕ} {s : Fin 3 → ℝ} {n : Fin 3 → ℕ} (hn : Allocation k s n)
@@ -117,14 +123,15 @@ def bonus (A t : ℝ) (thin : Bool) (k : ℕ) : ℝ :=
 (README 2.6(a)). -/
 def cost (A t : ℝ) (thin : Bool) (k : ℕ) : ℝ := speed A t thin * shape k - bonus A t thin k
 
-/-- **The square-root gap** (README 2.6(b)). For every allocation `n` of `k > 0`,
+/-- **The square-root gap** (README 2.6(g): the gap of 2.6(b), for any triple). For every
+allocation `n` of `k > 0` to a triple `s`,
 `shape(n₀) + shape(n₁) + shape(n₂) + √k/1000 ≤ shape(k)`. -/
 theorem Allocation.shape_gap {k : ℕ} {s : Fin 3 → ℝ} {n : Fin 3 → ℕ} (hn : Allocation k s n)
     (hk : 0 < k) : shape (n 0) + shape (n 1) + shape (n 2) + Real.sqrt k / 1000 ≤ shape k := by
   sorry
 
-/-- **The payment theorem** (README 2.6(e)). Let `C ≥ 1`, `reserve(C) ≤ A ≤ t`, `k ≥ 1` and `n` an
-allocation of `k`. Then there are `α₀, α₁, α₂ ≥ 0` and `β ≥ 0` with
+/-- **The payment theorem** (README 2.6(g): the payment theorem 2.6(e), for any triple). Let
+`C ≥ 1`, `reserve(C) ≤ A ≤ t`, `k ≥ 1` and `n` an allocation of `k` to a triple `s`. Then there are `α₀, α₁, α₂ ≥ 0` and `β ≥ 0` with
 `cost(A, t, thin, n_j) ≤ α_j − β` whenever `n_j > 0`, and
 `α₀ + α₁ + α₂ − β + 10²⁹·C·precision(t, k) ≤ cost(A, t, thin, k)`. -/
 theorem Allocation.payment {C A t : ℝ} (thin : Bool) (hC : 1 ≤ C) (hA : reserve C ≤ A)
