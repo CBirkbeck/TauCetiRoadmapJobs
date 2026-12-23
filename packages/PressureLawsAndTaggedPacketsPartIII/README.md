@@ -8,7 +8,7 @@ Its headline theorems:
 - *Compactness of realizable profiles.* For every scene and every normed field L, the realizable functions on the words over a finite set form a compact set in the product topology; along every filter a family of realizable functions has a realizable limsup.
 - *Arenas from chip agreement.* If costs C over (S, K) and v : K → ℂ_p satisfy chip agreement, there is an arena for C at v; so every scene with modular prices carries, over every number field, costs with an arena at every finite place.
 - *The world and tag rules.* The world rules hold at every scene and prime; under the prism statement PrismAPI (every Galois number field has, at every embedding into ℂ_p and for every J, Witt prisms at (v, J) of mesh μ < ε for every ε > 0, and elements integral at v have local fractions) the tag rule holds; PrismAPI holds, so WAPI, the conjunction of the world and tag rules, holds.
-- *Layer structures.* For every Galois number field K and prime p there are an element π of O_K with |w(π)| = p^(−1/e_p) for every embedding w : K → ℂ_p and r = e_p such that every forward world at p on a finite set has a layer structure (π, r) on W(A) ⊗ O_K; at p = 2 this is the statement Local.
+- *Layer structures.* For every Galois number field K and prime p there are an element π of O_K with |w(π)| = p^(−1/e_p) for every embedding w : K → ℂ_p and r = e_p such that every forward world at p on a finite set has a layer structure (π, r) on W(A) ⊗ O_K; at p = 2 this gives the statement Local.
 
 PressureLawsAndTaggedPackets supplies scenes, cells, signal models over ℂ_p, the ring W(A), worlds and the interfaces proved here; PressureLawsAndTaggedPacketsPartII configurations, the cost class, means, engines and chip agreement; MetricUltraproductsOfNormedRings reduced products of normed algebras; ShortGRH/IdelicReciprocityCountsAndCyclotomicClassGroups and Mathlib places, Frobenius elements and the different of a number field. The comparison with Witt vectors of a tilt rests on PerfectoidQuotients and PerfectoidSpaces.
 
@@ -30,7 +30,7 @@ Below, Layer 1 proves compactness and least upper bounds of realizable profiles,
   | §§9–10 | 4.9–4.10 | branch kernels, the tag rule and WAPI; layer structures and Local |
   | — | 2.11 | the ghost ring as Witt vectors of a tilt |
 
-  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The clause labels and the names of the clauses of an arena (compact, stable, base, …, copy_bit) follow the same numbering; 3.6(d′), 3.6(e′), 4.10(b) and the API bullets lie outside it.
+  A citation "§n" or "§n(x)" of this roadmap in the other parts of the family means the section with minor id n here and its clause (x). The clause labels and the names of the clauses of an arena (compact, stable, base, …, copy_bit) follow the same numbering; 1.3(a), 1.3(c), 3.6(d′), 3.6(e′), 4.10(b) and the API bullets lie outside it.
 - **Fields and places.** K is a number field, a type in the lowest universe, n_K = [K : ℚ], and Gal(K/ℚ) is the group of ℚ-automorphisms of K (for K not Galois, its automorphism group). An embedding v : K → ℂ_p is a ring map, ℂ_p being Mathlib's `PadicComplex`, and |·| on ℂ_p has |p| = 1/p; a finite place is a pair (p, v) (PressureLawsAndTaggedPackets, Conventions). For K Galois, e_p and f_p are the ramification index and the residue degree of p in K, and ρ_p = p^(−1/e_p). Unram(K, p) means p ∤ disc K, and diffLog(K, p) = −log|disc K|_p/n_K = v_p(disc K)·log p/n_K (in `Suggested.lean`, `Unram` and `diffLog`).
 - **Frobenius elements.** A *Frobenius at v* is σ ∈ Gal(K/ℚ) with |v(σx) − v(x)^p| < 1 for every x ∈ K with |v(x)| ≤ 1 (`IsFrobeniusAt`); Frob_v is a chosen one, any σ when none exists (`frobeniusAt`; for K Galois one exists, 3.6(a)). The two definitions use nothing of a number field: `Suggested.lean` states them for every field K, in any universe, with a ring map v : K → ℂ_p, and every statement applies them to number fields. The *colour* σ of a node acts through v∘σ, and the product colour(k) = Frob_v^m·colour(i) is composition, x ↦ Frob_v^m(σ(x)).
 - **Two rings called A_inf, and two elements called ϖ.** A_inf is the ring of two-sided ghost sequences W(ℂ_p) of PressureLawsAndTaggedPackets §1.4, and ϖ ∈ A_inf a Teichmüller lift of p there, with ξ = p − ϖ; under the comparison of 2.11 it is the Teichmüller lift [p♭] of an element p♭ of the tilt with (p♭)♯ = p. Fontaine's ring is written W(O_C♭) for a complete algebraically closed field C, and 2.11 identifies W(O_(ℂ_p)♭) with A_inf. The element of O_K with |w(π)| = ρ_p at every w (3.6(d), 3.8, 4.10) is written π, a *uniformizing element above p*; the library writes it ϖ.
@@ -124,7 +124,7 @@ API.
 - *Holding passes along extend.* If c holds t, then pull_g(shift_m c) + d holds pull_g(shift_m t) for every map g : β → α and every configuration d on β, holding passing to shifts, pull-backs and sums (PressureLawsAndTaggedPacketsPartII §1.2).
 - *Tests mix.* Mix_t(ts, us, ws) relates multisets of the same size, matched so that matched members differ only in their targets.
 
-*Needs:* §1.1; PressureLawsAndTaggedPackets §§1.1, 1.2 and 1.3; PressureLawsAndTaggedPacketsPartII 1.1; PressureLawsAndTaggedPacketsPartII 1.2; PressureLawsAndTaggedPacketsPartII 1.3; ArithmeticTensorProductFormula §1.1.
+*Needs:* §1.1; PressureLawsAndTaggedPackets §§1.1, 1.2 and 1.3; PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3; ArithmeticTensorProductFormula §1.1.
 
 Locators: OAI26lib SPC/Test.lean (Frame.slab, Frame.Window, Frame.mass, Frame.moment, ATest, Meets, ATest.Held, ATest.shift, ATest.pull, ATest.Mix, Valid, Sensor.tent, Sensor.lo, Sensor.hi), SPC/Arena.lean (EnvelopeStable, which is Stable here; Slabs; Arena; Arenas). OAI26RHE 3.4.10–3.4.13 (pp. 188–192) construct one algebra of signals; its transport is an isomorphism of pieces where an arena has inequalities of profiles, and its probes have constant targets where tests have affine ones.
 
@@ -171,7 +171,7 @@ Route of (b) (T1 from (a)). Chip agreement applied to the infinite set R gives I
 
 Route of (c) (T1 from (b)). PressureLawsAndTaggedPacketsPartII §3.11(c) gives costs C over (S, K) such that C and every v : K → ℂ_p satisfy chip agreement; (b) at each (p, v) gives Arenas for C.
 
-*Needs:* §§1.1 and 1.2; PressureLawsAndTaggedPacketsPartII 1.4; PressureLawsAndTaggedPacketsPartII 1.5; PressureLawsAndTaggedPacketsPartII 1.13; PressureLawsAndTaggedPacketsPartII 3.11.
+*Needs:* §§1.1 and 1.2; PressureLawsAndTaggedPacketsPartII §§1.4, 1.5, 1.13 and 3.11.
 
 Locators: OAI26lib V/Pool.lean (Pool, pool, Pool.bill, Pool.price, Pool.info, Pool.base), V/Implement.lean (Impl, implement), V/Quote.lean (quote, Impl.quote, quote_lower, quote_upper, quote_test), V/Logic.lean (Theory, exists_worst, worst, worst_theory, Theory.restrict), V/Arena.lean (Pool.arena, the theorem arena) and the files named in the route; SPC/Arena.lean (Arenas); EllipticRank/Apex/Bank/FromScene.lean composes (b) with PressureLawsAndTaggedPacketsPartII §3.11 as in (c). (a) and (b) are proved in the collection's Lean development.
 
@@ -188,7 +188,7 @@ The point model and the zero algebra with their profiles; the reduced profile of
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §§1.1 and 1.3 and MetricUltraproductsOfNormedRings §§1.2, 1.4, 1.5, 2.1, 2.2, 2.3, 2.5, 4.2 and 4.3. 1.2 needs 1.1, PressureLawsAndTaggedPackets §§1.1, 1.2 and 1.3, ArithmeticTensorProductFormula §1.1, PressureLawsAndTaggedPacketsPartII 1.1; PressureLawsAndTaggedPacketsPartII 1.2; PressureLawsAndTaggedPacketsPartII 1.3. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPacketsPartII 1.4; PressureLawsAndTaggedPacketsPartII 1.5; PressureLawsAndTaggedPacketsPartII 1.13; PressureLawsAndTaggedPacketsPartII 3.11; its clause (c) is the one that needs PressureLawsAndTaggedPacketsPartII 1.13; PressureLawsAndTaggedPacketsPartII 3.11.
+1.1 needs PressureLawsAndTaggedPackets §§1.1 and 1.3 and MetricUltraproductsOfNormedRings §§1.2, 1.4, 1.5, 2.1, 2.2, 2.3, 2.5, 4.2 and 4.3. 1.2 needs 1.1, PressureLawsAndTaggedPackets §§1.1, 1.2 and 1.3, ArithmeticTensorProductFormula §1.1 and PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3. 1.3 needs 1.1, 1.2 and PressureLawsAndTaggedPacketsPartII §§1.4, 1.5, 1.13 and 3.11; its clause (c) is the one that needs PressureLawsAndTaggedPacketsPartII §§1.13 and 3.11.
 
 ## Layer 2: the ghost ring and the world rules
 
@@ -242,7 +242,7 @@ Route (T2), the library's lemma for each rule.
 - (vi) For a forward world and d ≥ 0, a hit at height 0 of slope d on the shell (a, pa) through k digits gives the slope filtration of every function of x modulo p^k: integers incongruent modulo p^k are separated by a unit among the D-iterates, and finite interpolation (a subring of the functions α → A_inf containing the constants contains every f such that any two labels with distinct f-values are separated by a member whose difference there is a unit) applied to the functions of slope d; then the projection of the indicator to slab_F(b) has norm at most e^(−d·a_b) (W/Digit.lean; W/Shell.lean).
 - (vii) W/Slope.lean. (viii) For a forward world the functions quiet through k digits form a subring, and interpolation gives every function of the residues (W/Quiet.lean). (ix) Teichmüller lifts of the x_i, small on every slab, are quiet through one digit, and a separation argument gives every function of the residue classes (W/Quiet.lean).
 
-*Needs:* §2.4; PressureLawsAndTaggedPackets §§1.4, 1.5 and 2.1.
+*Needs:* §§1.2 and 2.4; PressureLawsAndTaggedPackets §§1.4, 1.5 and 2.1.
 
 Locators: OAI26lib W/Rules.lean (World.worldRules), W/Transport.lean, W/Slope.lean, W/Carry.lean, W/Digit.lean, W/Shell.lean, W/Mesh.lean, W/Quiet.lean; proved in the collection's Lean development. OAI26RHE 3.4.15 (p. 196) and 3.4.17 (p. 198) lift the projections digit by digit with carries and copy digits by Lagrange indicators; the library lifts ghostwise and reads digits through D-iterates.
 
@@ -283,7 +283,7 @@ The integer 2 in W(A), with D(2) = (2 − 2^p)/p; the Teichmüller lift ϖ of p 
 
 ### Dependencies
 
-2.4 needs PressureLawsAndTaggedPackets §§1.3 and 1.4. 2.5 needs 2.4 and PressureLawsAndTaggedPackets §§1.4, 1.5 and 2.1. 2.11 needs 2.4, PressureLawsAndTaggedPackets §1.4 and PerfectoidQuotients §0.8.
+2.4 needs PressureLawsAndTaggedPackets §§1.3 and 1.4. 2.5 needs 1.2, 2.4 and PressureLawsAndTaggedPackets §§1.4, 1.5 and 2.1; its route is the one that needs 1.2, for the predicate Meets. 2.11 needs 2.4, PressureLawsAndTaggedPackets §1.4 and PerfectoidQuotients §0.8.
 
 ## Layer 3: places and Witt prisms
 
