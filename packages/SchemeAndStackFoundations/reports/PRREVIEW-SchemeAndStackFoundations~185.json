@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~185",
+  "head": "2cd9baaea8ca812e68c2e0deeb3cb639de3ea35a",
+  "pr": 8221,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-23",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "review of the change against main: 46 changed lines since e335bcb. Checked: the restated EtaleLocal.baseChange (route computed, degenerate cases, equivalence with the removed wrapper form, one-tactic probe), the closure instance and Mathlib's full-subcategory instances by elaboration at the pins, Stacks 02X2, 03MJ, 0AMM at their tags, the record against the merge base, citations of the removed names on main and at open heads, the fingerprint record (strengthened, correct), dependency, section and sign checks (0 problems), elaboration of Suggested.lean (sorry warnings only). The seeded sample lies outside the changed text.",
+  "text": "910652768c75bad2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "2cd9baaea8ca812e68c2e0deeb3cb639de3ea35a",
+   "head": "3090664b562bfba19d9694f72fd75106ab7068bd",
+   "findings": 1,
+   "lines": 9,
+   "folders": [
+    "SchemeAndStackFoundations"
+   ],
+   "corrections": true
+  }
+ }
+}
