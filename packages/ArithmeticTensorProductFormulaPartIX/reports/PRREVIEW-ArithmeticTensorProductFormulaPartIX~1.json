@@ -1,0 +1,33 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartIX~1",
+  "head": "8c735ef1e1c73d811747c14b30c4ac1d85c40927",
+  "pr": 8262,
+  "folder": "ArithmeticTensorProductFormulaPartIX",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 1.3, 1.4, 2.1, 2.2, 4.1, 4.2, 5.1, 5.2, 5.4, 6.1, 7.1, 8.1, 8.3, 8.4 checked against 37 OAI26lib files at 25d68c0 and the ATG, OAI26RHE and ACT texts (all locators and printed pages hold). Adversarial table of 22 rows with recomputed values; supplier addition ArithmeticTensorPrices 8.6 checked (Holder inequality, 100000 random families, no violation). Dependency check 0 problems; section check 0 findings; lake env lean: only sorry warnings; #check and one-tactic probe on the ten theorems (none closes); restated definitions identical to the Lean files of ArithmeticTensorProductFormula and Part III. 131 text citations and 168 Needs items resolved at heads or main. R01 re-raises F01 of the package repair: 2.2(c) uses ArithmeticTensorProductFormulaPartV 6.4, 7.3 and 10.1, a board design not in the repository, absent from the Needs line; the reason given then (merge-order placement) has since been met. Filed text: 8 sections, no departures. Scope: in scope by maintainers' decision 1.",
+  "text": "9e2c6058970b98d7",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P2",
+    "title": "The route of the headline 2.2(c) takes three inputs from ArithmeticTensorProductFormulaPartV, which is in neither the repository nor an open pull request, and the *Needs:* line of 2.2 does not list th",
+    "where": "ArithmeticTensorProductFormulaPartV's roadmap pull request; then 2.2's Needs and Layer 2 Dependencies cite it",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartIX~1"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C01: When the open pull request that adds ArithmeticTensorProductFormula merges, this pull request renumbers its addition to ArithmeticTensorPrices §8.8 at its rebase.",
+    "where": "the merge of ArithmeticTensorProductFormula's pull request, after which this addition becomes §8.8",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartIX~1"
+   }
+  ]
+ }
+}
