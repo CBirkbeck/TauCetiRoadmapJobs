@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15869 mistakes recorded on the board: 8909 misprints, 4180 errors, 2256 gaps, 524 unparsed bullets.
+15872 mistakes recorded on the board: 8909 misprints, 4182 errors, 2257 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -5861,6 +5861,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Tables 2–4, printed pp.36–37, CH lines 1734,1813,1831: the source says the entries are filtration dimensions; it should be identify graded-piece dimensions, with cumulative sums giving filtration dimensions; affects a stated result. Found by LieHighestWeightPartII (#12954 at 12b62c3, 2026-11-11, codex gpt-6-astra).
 - **Misprint** at Tables2–4, printed pp.36–37, CH lines1734–1837: the source says the displayed entries are dimensions of filtration steps; it should be identify them as graded multiplicities, with cumulative sums giving the increasing filtration; affects a stated result. Found by LieHighestWeightPartII (#12954 at baef69d, 2026-11-13, codex gpt-6-astra).
 
+## CH13
+
+- **Error** at Theorem 1.8, printed page 3: the source says every Kähler cone is the smooth part of a normal variety with one singular point; it should be with at most one singular point, the apex (flat ℂⁿ has none); affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 294726b, 2026-12-23, claude fable).
+
 ## ch26
 
 - **Misprint** at Appendix Tables 2–4, printed pp.36–37 (ch26 line 1734 and line 1813): the source says the nonmonotone listed numbers are filtration dimensions; it should be graded weight multiplicities; affects nothing. Found by GlobalShtukasAndFunctionFieldLanglandsPartII (#1152 at 16d6838, 2026-10-29, codex gpt-6-astra).
@@ -9292,6 +9296,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at the paragraph following Assumption 2.1, p.17, FW lines 928–929: the source says the local endomorphism ring is scalar under Assumption 2.1; it should be exclude split distinct-character representations and irreducible representations that are not absolutely irreducible, whose endomorphism rings can have dimension two; affects the proof. Found by AutomorphicCongruences (#129 at bfa3205, 2026-10-27, codex gpt-6-astra).
 - **Misprint** at the proof of Proposition 2.4, p.18, FW line 994: the source says reduction of χ contributes the inverse residual determinant; it should be contribute det(ρ̄_f), so the product with det(ρ̄)⁻¹ is 1; affects the proof. Found by AutomorphicCongruences (#129 at bfa3205, 2026-10-27, codex gpt-6-astra).
 - **Error** at the proof of Proposition 2.4, p.18, FW lines 1023–1024: the source says regularity is equivalent before and after a regular-sequence quotient; it should be use only quotient-regular implies ambient-regular; k[[t]]/(t²) disproves the converse; affects nothing. Found by AutomorphicCongruences (#129 at bfa3205, 2026-10-27, codex gpt-6-astra).
+
+## FY17
+
+- **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require the triple to be a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 294726b, 2026-12-23, claude fable).
 
 ## fyz
 
@@ -12813,6 +12821,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at §2.1, p. 7: the source says a quotient is convex cocompact when the closed unit neighbourhood of its convex core is compact; it should be also require the hull of the limit set to be nonempty, or a parabolic cyclic group qualifies; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34715 at 3bae067, 2026-12-15, claude fable).
 - **Misprint** at §2.1, printed p. 7: the source says a quotient is convex cocompact if the closed unit neighbourhood of its convex core is compact, which an empty core satisfies; it should be ask the core to be nonempty; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 0b4a961, 2026-12-14, claude fable).
+- **Error** at §2.3, the sentence after (2.2), printed p. 8: the source says the measure built from two conformal densities of dimensions `s₁`, `s₂` is invariant under the geodesic flow; it should be multiplied by an exponential factor in `(s₂ − s₁)t`, invariant only when the dimensions agree; affects nothing; corrected in print at Rob03, §1C, p. 12. Found by NonpositiveCurvatureAndDiscreteGroupsDictionary (#43638 at 2c95ffc, 2026-12-23, claude fable).
 
 ## Khare–Thorne (cited as KT; arXiv manuscript, title not given in the reports)
 
