@@ -7,7 +7,7 @@ A *port map* has four darts at each vertex, at the ports 0, 1, 2, 3, paired by a
 - *Names and sums.* For every M a test with at most (M + 2)^5 letters certifies, on maps with exactly one root, that the map is connected with at most M vertices, and then gives distinct names in {0, …, M − 1}. For all M and B a test with at most (M + B + 2)^7 letters has exactly one passing labelling on connected maps with at most M vertices, one root and weights in {0, …, B}, and it gives every vertex the total of the weights.
 - *Panels.* For b ≥ 1, a test with at most (M + b + 2)^126 letters certifies panels with b terminals and at most M vertices. The test works by reading at radius one an intermediate criterion of the build: a connected port map with terminal marks, exactly one terminal 0 and distinct names is a panel exactly when port 0 of every vertex with a terminal is a stub, one count holds for the runs of its face permutation, and these runs satisfy a local order condition.
 - *Separators.* If 2a ≤ Q, 4Q ≤ 2^b and 1025^(4096b)·(4Q + 1) ≤ K, then on every finite port map with distinct names in {0, …, M − 1} exactly one labelling passes a test of radius one with at most (M + 2)^(1 + 93249·4096b) labels. Its keys split the vertices into connected blocks of at most K vertices, each containing the vertex named by its key, with a·(cut darts) ≤ #V + K·k whenever the map is k-sparse.
-- *A deterministic merging rule.* For a partition of a port map into blocks and Q ∈ ℕ, let wt(i, j) be the number of darts from block i to another block j, and give block i the load Q·(number of darts leaving it) + (number of its vertices). For every number C ≥ 1 of trials, the rule sending each block i to the first of its C quantiles of wt(i, ·) that is a centre j coming before i (by decreasing load, ties broken by name) with load(i) < C·Q·wt(i, j), and keeping i where there is none, has exactly one solution. It is a merging step with constant C: an idempotent map f from blocks to blocks with load(i) < C·Q·wt(i, f(i)) whenever f(i) ≠ i, and C·Q·wt(i, j) ≤ load(i) whenever f fixes i and j; for Q ≥ 1 it is a merging round with constants (C, Q). Under the hypotheses on a, Q, b and K of the separators above, any 4096b merging steps with constant 1024, applied in turn starting from distinct names, end in a partition into connected blocks with all the properties of the separator's keys.
+- *A deterministic merging rule.* For a partition of a port map into blocks and Q ∈ ℕ, let wt(i, j) be the number of darts from block i to another block j, and give block i the load Q·(number of darts leaving it) + (number of its vertices). For every number C of trials, the rule sending each block i to the first of its C quantiles of wt(i, ·) that is a centre j coming before i (by decreasing load, ties broken by name) with load(i) < C·Q·wt(i, j), and keeping i where there is none, has exactly one solution (the identity when C = 0). It is a merging step with constant C: an idempotent map f from blocks to blocks with load(i) < C·Q·wt(i, f(i)) whenever f(i) ≠ i, and C·Q·wt(i, j) ≤ load(i) whenever f fixes i and j; for C, Q ≥ 1 it is a merging round with constants (C, Q). Under the hypotheses on a, Q, b and K of the separators above, any 4096b merging steps with constant 1024, applied in turn starting from distinct names, end in a partition into connected blocks with all the properties of the separator's keys.
 
 NoPatchRuleByDiagonalization names the classes and supplies panels and cuts; PlanarPricesInPositiveCharacteristic states the classes, which receive complete routes here; NoPatchRuleByDiagonalizationPartII supplies run structures of the face permutation and the disc criterion by labels; EdgeSeparatorsOfMinorSparseGraphs supplies merging rounds, progress and iteration on multigraphs, read here on the multigraph of a port map.
 
@@ -276,7 +276,7 @@ Route detail: in full.
 
 - *Exhaustive runs (computed).* On every connected port map with one or two vertices (10 and 664 maps), with the names 0, …, #V − 1, M = #V, b ∈ {1, 2} and every choice of terminals in which exactly one vertex has terminal 0 (20 and 3,984 cases), the three conditions hold exactly when the map is a panel, the area identity being decided by exact linear algebra on the flows (4 and 406 panels). The same holds on two vertices for M = 3, every injective naming and b ≤ 3 (47,808 cases).
 - *The stub clause is needed.* Take two vertices named 0 and 1, M = b = 2, terminal 0 at the vertex 0 and terminal 1 at the vertex 1, and the pairs (0, 0)–(0, 1), (0, 2)–(1, 0), (0, 3)–(1, 2) and (1, 1)–(1, 3). The map is connected; φ has the cycle (0, 0), (0, 2), (1, 1), (1, 0), (0, 3), (1, 3), (1, 2) and fixes (0, 1). The roots are (0, 0), (1, 0) and (0, 1), so the left side is 3 + 2 = 5. The darts counted on the right are the marked (0, 0) and (1, 0), and (0, 3) and (1, 1), whose keys 11 and 13 are below the keys 14 and 15 of their partners, so the right side is 4 + 1 = 5. The label of φ(0, 0) = (0, 2) carries the mark 1 and that of φ(1, 0) = (0, 3) the mark 0, so the structure is ordered. Yet (0, 0) is not a stub, so the map is no panel. Among the two-vertex cases with b = 2 above, 138 non-panels satisfy the count and the order without the stub clause (computed).
-- *Connectedness is needed.* Let v have four stubs and terminal 0, and let w have its ports 0, 2 paired and 1, 3 paired, with no terminal. The count and the order hold, since w contributes 1 − 2 + 1 = 0 to #V − E + F₀. The map is not connected, so it is no panel. It is not even a disk along ((v, 0)): the flows x, y, −x, −y at w have total area 2(x₁y₂ − x₂y₁) ≠ 0 in general, the area being that of NoPatchRuleByDiagonalization §2.1, while the boundary value is 0 (computed).
+- *Connectedness is needed.* Let v have four stubs and terminal 0, and let w have its ports 0, 2 paired and 1, 3 paired, with no terminal. The count and the order hold, since w contributes 1 − 2 + 1 = 0 to #V − E + F₀: the roots are the marked dart and one dart of each face cycle without a mark, and the counted darts the marked one and one dart of each edge, so the count of 3.2 reads #V − E + F₀ = 1 here, the form of NoPatchRuleByDiagonalizationPartII §2.3(c). The map is not connected, so it is no panel. It is not even a disk along ((v, 0)): the flows x, y, −x, −y at w have total area 2(x₁y₂ − x₂y₁) ≠ 0 in general, the area being that of NoPatchRuleByDiagonalization §2.1, while the boundary value is 0 (computed).
 
 ### 3.3 Data of radius one
 
@@ -358,7 +358,7 @@ The *multigraph* of a port map G on a finite set V is the Mathlib `Graph` on V w
 - (c) For U ⊆ V nonempty, the map induced on U is connected if and only if U is a connected set of the multigraph (Tau Ceti's `Graph.Connected` of `Graph.induce`). So p is a partition into connected blocks exactly when it is a connected labelled partition (EdgeSeparatorsOfMinorSparseGraphs §1.1).
 - (d) If G is k-sparse, every connected labelled partition of its multigraph is (100, k)-sparse, and the multigraph is (100, k)-minor-sparse (EdgeSeparatorsOfMinorSparseGraphs §1.1).
 
-This section belongs in NoPatchRuleByDiagonalizationPartII, Layer 4 (sparse minors), beside its §4.3, whose comparison reads k-sparseness as minor-sparseness of the same multigraph through NoPatchRuleByDiagonalization §2.2(b) and EdgeSeparatorsOfMinorSparseGraphs §1.1.
+This section belongs in NoPatchRuleByDiagonalizationPartII, Layer 4 (sparse minors), beside NoPatchRuleByDiagonalizationPartII §4.3, whose comparison reads k-sparseness as minor-sparseness of the same multigraph through NoPatchRuleByDiagonalization §2.2(b) and EdgeSeparatorsOfMinorSparseGraphs §1.1.
 
 Locator: written here. The library counts the same quantities on darts: OAI26lib, D/SeparatorProgress.lean (vol, wt, wt_symm, degree, degree_le, sum_degree) and D/SeparatorSpec.lean (Map.arcs, Map.Sparse, Map.cross).
 
@@ -465,11 +465,11 @@ The two parallel edges and the loop as multigraph edges; the path a – b – c 
 
 ## Layer 5: A deterministic merging rule
 
-The rule of this layer fixes, for each block, the centre it joins, and its unique solution is a merging step with constant C (4.2). Section 5.1 assigns to a weight vector w on [M] with total d > 0 and a trial k ∈ [C] the name x whose interval [C·below(x), C·(below(x) + w(x))) contains k·d, and a given fallback when d = 0. Read on the weights wt(i, ·) of a block i, these names are the targets of i, and every j with degree(i) < C·wt(i, j) is one of them (5.1(b)). Section 5.2 takes the target of the least trial satisfying a predicate, or the fallback when no trial does, and 5.3 asks of the target j that it precede i, be a centre and satisfy load(i) < C·Q·wt(i, j). C is any number ≥ 1; the library's rule has C = 1024.
+The rule of this layer fixes, for each block, the centre it joins, and its unique solution is a merging step with constant C (4.2). Section 5.1 assigns to a weight vector w on [M] with total d > 0 and a trial k ∈ [C] the name x whose interval [C·below(x), C·(below(x) + w(x))) contains k·d, and a given fallback when d = 0. Read on the weights wt(i, ·) of a block i, these names are the targets of i, and every j with degree(i) < C·wt(i, j) is one of them (5.1(b)). Section 5.2 takes the target of the least trial satisfying a predicate, or the fallback when no trial does, and 5.3 asks of the target j that it precede i, be a centre and satisfy load(i) < C·Q·wt(i, j). C is any natural number, and for C = 0, with no trial, nothing merges; the library's rule has C = 1024.
 
 ### 5.1 Quantiles
 
-Fix C ≥ 1; a *trial* is k ∈ [C]. For w : [M] → ℕ with total d put below(x) = Σ_(j<x) w(j). For i, x ∈ [M], k ∈ [C] and β, μ ∈ ℕ, Hit_C(i, k, d, x, β, μ) holds when:
+Fix C ∈ ℕ; a *trial* is k ∈ [C]. For w : [M] → ℕ with total d put below(x) = Σ_(j<x) w(j). For i, x ∈ [M], k ∈ [C] and β, μ ∈ ℕ, Hit_C(i, k, d, x, β, μ) holds when:
 
 - x = i, if d = 0;
 - C·β ≤ k·d < C·(β + μ), if d ≠ 0.
@@ -497,7 +497,7 @@ Route detail: in full.
 
 ### 5.2 Picks
 
-For i ∈ [M], q : [C] → [M] and a predicate P on trials, x is *picked* when either no k satisfies P and x = i, or x = q(k) for the least k satisfying P. Prove: exactly one x is picked.
+For a *fallback* i ∈ [M], q : [C] → [M] and a predicate P on trials, x is *picked* when either no k satisfies P and x = i, or x = q(k) for the least k satisfying P. Prove: exactly one x is picked.
 
 At C = 1024 these are the picks of the library.
 
@@ -515,16 +515,16 @@ Route detail: in full.
 
 ### 5.3 The rule
 
-Fix C ≥ 1, G, p : V → [M] and Q, with loads as in 4.2. Say that j *precedes* i when load(j) > load(i), or the loads are equal and j < i. The *targets* of i are q_(wt(i, ·))(i, k) for k ∈ [C] (5.1). A map f : [M] → [M] *follows the C-rule* when, for every i, f(i) is picked (5.2) from the targets of i for the predicate "the target j precedes i, f(j) = j, and load(i) < C·Q·wt(i, j)". Following the rule means following the 1024-rule. Prove:
+Fix C ∈ ℕ, G, p : V → [M] and Q, with loads as in 4.2. Say that j *precedes* i when load(j) > load(i), or the loads are equal and j < i. The *targets* of i are q_(wt(i, ·))(i, k) for k ∈ [C] (5.1). A map f : [M] → [M] *follows the C-rule* when, for every i, f(i) is picked (5.2) from the targets of i, with fallback i, for the predicate "the target j precedes i, f(j) = j, and load(i) < C·Q·wt(i, j)". Following the rule means following the 1024-rule. Prove:
 
-- (a) For every C ≥ 1, exactly one f follows the C-rule, and it is a merging step with constant C for (G, p, Q) (4.2). For Q ≥ 1 it is therefore a merging round with constants (C, Q) of EdgeSeparatorsOfMinorSparseGraphs §8.1 (4.2(o)).
+- (a) For every C ∈ ℕ, exactly one f follows the C-rule, and it is a merging step with constant C for (G, p, Q) (4.2); for C = 0 it is the identity. For C, Q ≥ 1 it is therefore a merging round with constants (C, Q) of EdgeSeparatorsOfMinorSparseGraphs §8.1 (4.2(o)).
 - (b) In particular, exactly one f follows the rule, and it is a merging step.
 
 Locator: OAI26lib, D/SeparatorDecision.lean (Before, before_wf, targets, Ok, Rule, rule, targeted, Rule.ok, Rule.no, Rule.light, Rule.step), with C = 1024. Lean: `PortMap.Precedes`, `PortMap.FollowsRule` and `PortMap.existsUnique_followsRule`, which states (a); (b) is its instance C = 1024.
 
 *Needs:* 1.1, 4.2, 5.1, 5.2; EdgeSeparatorsOfMinorSparseGraphs §8.1; Mathlib `Finite.wellFounded_of_trans_of_irrefl`.
 
-Route: precedence is a strict order on a finite set, hence well-founded (`Finite.wellFounded_of_trans_of_irrefl`). The predicate at i reads f only at targets preceding i, so 1.1 with 5.2 gives exactly one f; for M = 0 the empty map is the only one.
+Route: precedence is a strict order on a finite set, hence well-founded (`Finite.wellFounded_of_trans_of_irrefl`). The predicate at i reads f only at targets preceding i, so 1.1 with 5.2 gives exactly one f; for M = 0 the empty map is the only one, and for C = 0 every pick is the fallback, so f is the identity.
 
 *Merging step.* Idempotence and the heavy clause are read off the predicate at the picked target. For the last clause, let i be a centre and j precede i with f(j) = j and load(i) < C·Q·wt(i, j). Then Q ≥ 1 and degree(i) < C·wt(i, j), degree(i) being the total of wt(i, ·), so j is a target by 5.1(b). The pick is then a target satisfying the predicate, and it is i; but i does not precede itself. Hence C·Q·wt(i, j) ≤ load(i) for centres i ≠ j with j preceding i. If instead i precedes j, apply this to (j, i), using wt(i, j) = wt(j, i) and load(j) ≤ load(i). Finally wt(i, i) = 0.
 
@@ -622,7 +622,7 @@ The weight of v is 1 for the volume. For each other statistic it is the number o
 
 - vol(h) = z(volume) and deg(h) = z(degree);
 - Hit_1024(i, k, deg(h), θ_k(h), z(less_k), z(mass_k)) for every k;
-- κ(h) is picked (5.2) from θ(h) for the predicate load(h) < 1024·Q·z(eligible_k).
+- κ(h) is picked (5.2) from θ(h), with fallback i, for the predicate load(h) < 1024·Q·z(eligible_k).
 
 Prove:
 
@@ -718,9 +718,9 @@ The absent block's header; the counts 3074 and 93248; the separator at a = 0 and
 
 ## Downstream consumers
 
-- *NoPatchRuleByDiagonalization*, a supplier whose named statements receive their routes here. The classes (PC) and (CS) of its §4.1 enter its input (I2_φ) (its §4.3), and (NS) enters through the route of (PC) (3.4(b)); through (I2_φ) they reach the failure of the patch rule in every reading (its §5.2). 2.4, 3.4 and 7.4 write their routes.
+- *NoPatchRuleByDiagonalization*, a supplier whose named statements receive their routes here. The classes (PC) and (CS) of NoPatchRuleByDiagonalization §4.1 enter its input (I2_φ) (NoPatchRuleByDiagonalization §4.3), and (NS) enters through the route of (PC) (3.4(b)); through (I2_φ) they reach the failure of the patch rule in every reading (NoPatchRuleByDiagonalization §5.2). 2.4, 3.4 and 7.4 write their routes.
 - *PlanarPricesInPositiveCharacteristic §2.2(c), (d) and (e)*, statements of a supplier whose routes are written here, state the three classes with an outline of the library's steps; 2.4, 3.4 and 7.4 are their complete routes.
-- *NoPatchRuleByDiagonalizationPartVIII* uses (NS), (PC) and the separator in a compression round: 2.4, 3.4 and 7.4, the last at shrink 12a, where K = 1025^(393216a)·(96a + 1) is the constant of 7.3 with Q = 24a and b = 96a.
+- *NoPatchRuleByDiagonalizationPartVIII* takes the classes (PC) and (CS) as hypotheses of its compression round and of its compression input, and names 2.4, 3.4 and 7.4 in a comparison only; one of its Checks reads the constant of 7.4 at shrink 12a, K = 1025^(393216a)·(96a + 1), the constant of 7.3 with Q = 24a and b = 96a.
 - *The later parts NoPatchRuleByDiagonalizationPartIX and NoPatchRuleByDiagonalizationPartX*, planned as roadmaps of their own. NoPatchRuleByDiagonalizationPartIX writes the costs of these tests in the bit language and the separator at the mesoscopic scale; it uses the parent test (1.2), the sum scheme (2.2), quantiles (5.1), block systems (Layer 6), the round (7.1, 7.2) and the separator at constants growing with the scale (7.3). NoPatchRuleByDiagonalizationPartX takes the three classes as closed (2.4, 3.4, 7.4).
 
 ## Scope and ownership
@@ -731,7 +731,7 @@ This roadmap owns, on port maps with four ports:
 - rows, the row, sum and name checks, the sum scheme for (M, B) and the name scheme for M with their alphabets, and the complete route of (NS) (Layer 2);
 - marks and keys of darts from terminals and names, the panel criterion in counts of runs, data of radius one with Generate and Verify, the panel certificate with Fill and Accept, and the complete route of (PC) (Layer 3);
 - the multigraph of a port map with its dictionary of counts, connectivity and sparseness (4.1), which belongs in NoPatchRuleByDiagonalizationPartII, Layer 4; merging steps with any constant, leaders, the load bound, progress and iteration from injective names (4.2–4.4);
-- quantiles and picks for any number C ≥ 1 of trials, and the C-rule with its unique solution (Layer 5);
+- quantiles and picks for any number C of trials, and the C-rule with its unique solution (Layer 5);
 - masked environments, block sums for any sum scheme, and systems in block totals compiled to tests of radius one (Layer 6);
 - the round system with its 3074 statistics, the certified round, the certified separator at every admissible (a, Q, b, K), and the complete route of (CS) (Layer 7).
 

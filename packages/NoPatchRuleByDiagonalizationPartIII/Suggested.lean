@@ -21,8 +21,8 @@ Stated here, on port maps with four darts at each vertex:
 * iteration (README 4.4): `4096 b` merging steps from injective names give a cut of shrink `a` and
   block size `K` whenever `2 a ≤ Q`, `4 Q ≤ 2 ^ b` and `1025 ^ (4096 b) · (4 Q + 1) ≤ K`
   (`PortMap.isCut_of_mergingSteps`);
-* the deterministic merging rule (README 5.3(a)): for every number `C ≥ 1` of trials exactly one
-  map follows the rule, and it is a merging step with constant `C`
+* the deterministic merging rule (README 5.3(a)): for every number `C` of trials exactly one map
+  follows the rule, and it is a merging step with constant `C`
   (`PortMap.existsUnique_followsRule`);
 * the certified separator (README 7.3): under the same hypotheses on `(a, Q, b, K)`, a separator
   scheme for `(M, a, K)` with at most `(M + 2) ^ (t + 1 + 93248 t)` letters, `t = 4096 b`
@@ -343,9 +343,10 @@ def FollowsRule [Fintype V] {M : ℕ} (C Q : ℕ) (p : V → Fin M) (f : Fin M �
         G.load Q p i < C * Q * G.wt p i (q k)) (f i)
 
 /-- README 5.3(a): for every port map on a finite set, every `p : V → {0, …, M - 1}`, every
-`Q ∈ ℕ` and every number `C ≥ 1` of trials, exactly one map `f` follows the `C`-rule, and it is a
-merging step with constant `C` for `(G, p, Q)`. -/
-theorem existsUnique_followsRule [Fintype V] {M : ℕ} (C Q : ℕ) (hC : 1 ≤ C) (p : V → Fin M) :
+`Q ∈ ℕ` and every number `C ∈ ℕ` of trials, exactly one map `f` follows the `C`-rule, and it is a
+merging step with constant `C` for `(G, p, Q)`. For `C = 0` there is no trial, every pick is the
+fallback, and `f` is the identity. -/
+theorem existsUnique_followsRule [Fintype V] {M : ℕ} (C Q : ℕ) (p : V → Fin M) :
     (∃! f : Fin M → Fin M, G.FollowsRule C Q p f) ∧
       ∀ f, G.FollowsRule C Q p f → G.IsMergingStep C Q p f := by
   sorry
