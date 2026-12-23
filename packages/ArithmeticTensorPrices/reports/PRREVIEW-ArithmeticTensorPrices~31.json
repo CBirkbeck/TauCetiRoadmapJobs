@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~31",
+  "head": "8144dc50af53bb75d65ba751c82ca3a6d1e10778",
+  "pr": 8262,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "review of the change against main: 25 changed lines since cf28db7. Checked: the added 8.6 (inequality, equality case, normalised family, five Checks) recomputed by hand and numerically; its three Mathlib lemmas opened at the pin; the three added list lines read against 8.6 and against the consumer's citations; the sampled 8.1 locator read in ACT; duplication searched in Tau Ceti and the open roadmaps; dependency check (1 inherited UPWARD edge to SpectralPointsOfPlacedTensors, real: R01), section check (0 findings), elaboration of Suggested.lean (sorry warnings only); fingerprints (6 units unclassified); the description. Same head as the previous review: its one finding and three small corrections stand.",
+  "text": "e4c1ddc8e1f784c6",
+  "supplier_gaps": "add"
+ }
+}
