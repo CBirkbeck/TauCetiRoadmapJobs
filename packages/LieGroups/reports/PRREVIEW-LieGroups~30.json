@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-LieGroups~30",
+  "head": "33290e363168ac57c36b1be57f5029ff5238b935",
+  "pr": 6810,
+  "folder": "RepresentationTheory/LieGroups",
+  "date": "2026-12-23",
+  "findings": 3,
+  "blocking": 3,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "incremental re-review of 119 changed lines since d1860fd. Checked: the three previous findings (all repaired); the rewritten sections 7.13 and 7.14 statement by statement against Freedman-Larsen-Wang arXiv math/0103200v1 (Lemmas 1.2, 1.3, Theorems 1.1, 1.4, 1.5), with computed instances (O(2) x SU(2), SO(6) on C^6, 2I.U(1), Sym^4, SU(5) x SU(8)); the three new supplier citations opened (CompactGroups 2.1-2.3, LieHighestWeight Layer 3 and 6.2) and the pinned Mathlib Goursat and Tau Ceti highest-weight declarations; title and description against the head; fingerprint report (14 unclassified units). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning. New findings: stable-torus item false without faithfulness; two-eigenvalue property on the universal cover conflicts with faithfulness; LieHighestWeight Layer 3 does not state L(lambda).",
+  "text": "850b103129350a23",
+  "supplier_gaps": "add"
+ }
+}
