@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TopologicalQuantumOrderAndSpectralStability~3",
+  "head": "d52969274c49ce05f4659278f10a2c068885f3bf",
+  "pr": 6798,
+  "folder": "TopologicalQuantumOrderAndSpectralStability",
+  "date": "2026-12-23",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 3,
+  "format_notes": 3,
+  "notes": "Full re-review. Previous findings R01-R04 checked: R01, R03, R04 repaired, R02 partly (remainder is R02; the repair left the commutator lemma of the source unowned, R01). All 15 sampled targets checked against arXiv:1001.0344v1, with Bravyi-Poulin-Terhal arXiv:0909.5200v1 and Kitaev quant-ph/9707021v1 for sections 1.2 and 5.1. Suggested.lean elaborates with two sorry warnings; elaborated types compared with the README; one-tactic probe run; a trial statement of the ground-band rank elaborates. Dependency check 0 problems, section check 0 findings, all automatic checks passed. Cross-roadmap citations resolved on main, at this head (OperatorAlgebraDynamics D9) and at the open head of FiniteGroupLatticeAnyons.",
+  "text": "62d10359bd0bd6eb",
+  "supplier_gaps": "add"
+ }
+}
