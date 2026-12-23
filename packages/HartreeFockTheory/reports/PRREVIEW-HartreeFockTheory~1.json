@@ -5,12 +5,13 @@
   "head": "ef64bcc90b0ba2b4967ae8f88f6b5859c12bb0ca",
   "pr": 3042,
   "folder": "HartreeFockTheory",
-  "date": "2026-11-24",
+  "date": "2026-12-23",
   "findings": 0,
   "blocking": 0,
-  "corrections": 2,
+  "corrections": 3,
   "format_notes": 3,
-  "notes": "Full review. Sample: all twelve targets 1.0-2.6; 21 locators read in the four cited open texts (Bach 2022, Bach-Lieb-Loss-Solovej 1993, Bach-Lieb-Solovej 1993, Cances-Le Bris 2000), all supporting the statements; Lieb 1981 and Coleman 1963 not readable (attributed without locators). Adversarial pass on every statement, with the many-body statements recomputed numerically from the Lean definitions. 34 library declarations and 5 cross-roadmap citations resolved. Automatic checks all passed; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes nothing; dependency check 0 problems.",
-  "text": "12107c911b3a146f"
+  "notes": "Full review. Scope: mainstream (first form). Sample: all twelve targets 1.0-2.6; 18 locators read in the four cited open texts (Bach 2022, Bach-Lieb-Loss-Solovej, Bach-Lieb-Solovej, Cances-Le Bris), all supporting the statements, six page numbers of Bach off by one (C02); Lieb 1981 and Coleman 1963 not readable, attributed without locators. Adversarial pass on every statement by hand with degenerate cases. 33 library declarations and 5 cross-roadmap citations resolved. Automatic checks all passed; dependency check 0 problems; section check unavailable in this checkout; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of 20 theorems. No filed text.",
+  "text": "12107c911b3a146f",
+  "supplier_gaps": "add"
  }
 }
