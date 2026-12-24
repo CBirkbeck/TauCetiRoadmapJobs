@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15888 mistakes recorded on the board: 8919 misprints, 4182 errors, 2263 gaps, 524 unparsed bullets.
+15891 mistakes recorded on the board: 8919 misprints, 4183 errors, 2265 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2098,6 +2098,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Theorem 3.1(6), printed p. 678, Ban02 line 259: the source says the signed Aubert operator sends irreducibles to irreducibles; it should be irreducibles up to sign, consistently with part (5); affects a stated result. Found by SmoothRepresentationsOfLocalGroupsPartII (#1642 at a450864, 2026-10-29, codex gpt-6-astra).
 - **Misprint** at Theorem 3.1(6), printed p.678, Ban02 line 259: the source says D_G preserves irreducible representations without a sign; it should be irreducible up to sign, as its supercuspidal formula already shows; affects a stated result. Found by SmoothRepresentationsOfLocalGroupsPartII (#1642 at e4d41bc, 2026-10-27, codex gpt-6-astra).
 - **Misprint** at proof of Lemma 3.2, printed p.678, Ban02 line 268: the source says the final Hom summand again has target V₁; it should be target Vₙ; affects nothing. Found by SmoothRepresentationsOfLocalGroupsPartII (#1642 at e4d41bc, 2026-10-27, codex gpt-6-astra).
+
+## Bar95
+
+- **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m1 = ⌈n/2⌉ and m2 = n − m1 − 1, which at n = 7 gives m2 = 2 and 18 Toffoli gates; it should be split as m = 3 at n = 7, giving the stated 16; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
 
 ## Barnet-Lamb–Gee–Geraghty–Taylor (BLGGT), arXiv version 4 (title not given in the report)
 
@@ -18128,6 +18132,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Lemma 1.5 proof, printed p. 5 (Spencer line 175): the source says the ith closing-site label being at least i characterizes the standard-tableau condition; it should be require at least 2i; otherwise closing sites {2,3} pass the printed test but give a nonstandard two-row tableau; affects the proof. Found by TemperleyLieb (ERRATA-TemperleyLieb at f3fd371, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at equation (1.3), printed p. 5 (Spencer line 182): the source says module duals consist of TLₙ-linear maps M→R; it should be use Hom_R(M,R), with the displayed action twisted by ι; module-linear maps generally form a smaller space and do not define this duality; affects a stated result. Found by TemperleyLieb (ERRATA-TemperleyLieb at f3fd371, 2026-10-23, codex gpt-6-astra).
 - **Misprint** at equation (2.5), printed p. 6 (Spencer line 236): the source says the δ-parameter for the second quantum integer is [ℓ+2]−[ℓ]; it should be use [ℓ+1]−[ℓ−1]=q^ℓ+q^−ℓ; with m=2, ℓ=1 the printed identity incorrectly equates δ and δ²−2; affects a stated result. Found by TemperleyLieb (ERRATA-TemperleyLieb at f3fd371, 2026-10-23, codex gpt-6-astra).
+
+## SPMH03
+
+- **Gap** at Lemma 20, printed p. 11: the source says the Toffoli word for the standard pair of transpositions is taken from Barenco et al., Corollary 7.4, which is stated for n ≥ 7; it should be give the word for the smaller numbers of wires as well; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
+- **Gap** at Theorem 33, printed p. 17: the source says the proof uses the T|C|T form for every n > 3, while Theorem 31 (p. 16) provides it only for n = 3 and n > 4; it should be treat n = 4 separately; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
 
 ## spruck2005
 
