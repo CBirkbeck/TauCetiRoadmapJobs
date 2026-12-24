@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartVIII~1",
+  "head": "1ff870e737052b17b66146e6b78d34385a28df9c",
+  "pr": 8441,
+  "folder": "PressureLawsAndTaggedPacketsPartVIII",
+  "date": "2026-12-24",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample (1.1, 1.2, 2.3, 2.4, 2.5, 3.6, 3.7, 3.8) checked against the seven OAI26lib Gate files at 25d68c0, OAI26RHE Lemma 3.122, Definitions 3.123-3.124 and 'Three slots' (pp. 251-253), and Tre17 Theorem 5.2 / Corollary 5.3. Adversarial pass recomputed every statement, Check and budget. All 44 Needs citations of Parts V and VI resolved at their open heads. Automatic checks all passed; dependency check (0 problems) and section check (0 findings) rerun; Suggested.lean elaborates with only the sorry warning, and one-tactic probes of Compatible.close fail (not padding). Filed text: 8 sections compared, no departures. One P2 finding: a close paraphrase of the manuscript in the locators of 2.4. One small correction to the description. Scope: in scope by maintainers' decision 1.",
+  "text": "8d39f3c0df0b4060",
+  "supplier_gaps": "add"
+ }
+}
