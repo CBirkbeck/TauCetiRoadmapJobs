@@ -1,79 +1,86 @@
-# Review of InjectiveMetricSpacesAndTightSpans (pull request #3911 at 3274a8d)
+# Review of InjectiveMetricSpacesAndTightSpans (pull request #3911 at 1b83c0d)
 
-**Verdict:** needs changes
+**Verdict:** accepted
 
-**Summary.** Needs changes, for one reason: the routes of 3.1, 4.2, 4.3 and 4.4 rest on four theorems (a hyperconvex space is injective and an absolute retract; the embedding into the tight span is isometric with `dist f (embed p) = f p`; the tight span is hyperconvex) that the roadmap cites from an outside Lean repository and does not plan, so nothing Tau Ceti can import provides them. Every statement that is a target was recomputed and is correct, both sources agree with the text at every sampled locator, and all numerical Checks reproduce. There are one small correction and one format note, neither blocking; two points are left for the human reviewers.
+**Summary.** Accepted: no finding. Every statement of Layers 1–4 was re-derived, including the empty space, the one-point space, points at distance `0` and the universe bookkeeping; both sources support the text at every sampled locator; every numerical Check reproduces exactly; `Suggested.lean` elaborates with `sorry` as its only warning. There are three small corrections (two about ContinuumRandomTrees, which is on main and is not acknowledged; one about the `core` key) and one format note, none blocking. Two points are left for the human reviewers.
 
-## R01 (P1) — Four theorems that the routes of 3.1, 4.2, 4.3 and 4.4 use are provided by no layer, no supplier roadmap and no pinned library
+## C01 — The reason given for leaving out "complete ℝ-trees are hyperconvex" no longer holds: a roadmap on main defines real trees on Mathlib metric spaces
 
-The README declares, in Layer 2 and 4.1 under "Cited, not targets" and again in Scope, that these are proved in google-deepmind's formal-papers and "therefore not targets": (i) a hyperconvex metric space has `1`-Lipschitz extensions from subsets of pseudometric spaces of every universe; (ii) it has a `1`-Lipschitz left inverse for every isometric embedding; (iii) `embed` is an isometry and `dist f (embed p) = f p`; (iv) `TightSpan X` is hyperconvex. An implementer in Tau Ceti cannot use them: Tau Ceti does not depend on that repository, and the pinned Mathlib and Tau Ceti contain no hyperconvex space, injective metric space or tight span (a search of both for `hyperconvex`, `tight span`, `IsbellHull`, `Katětov` finds only injective hulls of modules). Yet the geodesic and contractible parts of 3.1 use (i) and (ii) (lines 279–285), 4.2 uses (i), (iii), (iv) (lines 412–419), 4.3 uses (i) and (iv) (lines 438–441), 4.4 uses (iii) (line 478), and the Summary's "hyperconvex, injective and an absolute retract together or not at all" needs (i) and (ii). So six of the seven headline targets cannot be proved from what the roadmap plans. Even with that repository at hand the routes would not go through as written: its hull is a structure over functions with an approximate-equality predicate and its hyperconvexity is another predicate, so the transport along `TightSpan X ≃ Metric.IsbellHull X` and the agreement of the two hyperconvexity predicates, described in prose at lines 176–178 and 372–380, are themselves unplanned work. The repository's contributing rules ask a roadmap for mathematics formalised elsewhere to be written so that it can be implemented fresh, with the existing work as a cited source.
+A reader of Scope and ownership (line 531) is told that the statement of [Lang, Prop. 2.1] "needs an ℝ-tree predicate on Mathlib metric spaces", which reads as "nobody has one". ContinuumRandomTrees, on main, defines exactly that in its 1.1: a real tree as a predicate on a Mathlib `MetricSpace`, built on the same `TauCeti.IsGeodesicSpace` this roadmap uses (its `Suggested.lean` declares it as `IsRealTree`). The pull request's description repeats the sentence under **Boundaries**.
 
-The smallest change: make (i)–(iv) targets, keep the paragraph on formal-papers in Scope as prior formalisation, and point the `*Needs:*` lines of 3.1, 4.2, 4.3, 4.4 at the new sections instead of "(PaperLib)". For instance 2.3 "hyperconvex spaces are injective, for test spaces of every universe" with (ii) as its corollary ([Lang, Prop. 2.3, p. 7]; [PMG, Thm. 3.14, (c)⇒(a), pp. 35–36]: one-point extensions through the balls `B[f a, dist a b]`, then Zorn), needing nothing; in 4.1, (iii) from 1.2 ([Lang, (3.2), p. 10]; [PMG, p. 37]); and Isbell's theorem (iv) ([Lang, Prop. 3.1–3.2, pp. 10–12], or [PMG, Prop. 3.23 with Lemma 3.24, pp. 38–39], which needs 2.1's first step, 1.2 and (iii)). All are statable on the definitions already in `Suggested.lean`; this elaborates at the pins when appended inside its namespace:
+The smallest change is to the reason, not to the scope: say that the statement is not treated here and that the predicate it would be stated with is ContinuumRandomTrees 1.1. Stating it as a target of Layer 2 with `*Needs:* ContinuumRandomTrees §1.1` would also be consistent with the merge order (ContinuumRandomTrees is on main); that is the author's choice.
 
-```lean
-theorem Hyperconvex.isInjectiveMetric {Y : Type u} [MetricSpace Y] (hY : Hyperconvex Y) :
-    IsInjectiveMetric.{u, v} Y := by sorry
-theorem Hyperconvex.isAbsoluteLipschitzRetract {Y : Type u} [MetricSpace Y]
-    (hY : Hyperconvex Y) : IsAbsoluteLipschitzRetract.{u, v} Y := by sorry
-theorem hyperconvex_tightSpan (X : Type u) [MetricSpace X] : Hyperconvex (TightSpan X) := by sorry
-theorem TightSpan.dist_embed {X : Type u} [MetricSpace X] (f : TightSpan X) (p : X) :
-    dist f (TightSpan.embed p) = f p := by sorry
-theorem TightSpan.isometry_embed {X : Type u} [MetricSpace X] :
-    Isometry (TightSpan.embed (X := X)) := by sorry
-```
+## C02 — At `δ = 0` on a metric space, the four-point predicate of 4.5 is the four-point condition of ContinuumRandomTrees 1.3, and the README does not say so
 
-The first and third are the Aronszajn–Panitchpakdi theorem and Isbell's theorem, headline results of the subject, and belong in `Suggested.lean` with the converses already there; the Summary's second paragraph and the module docstring's last sentence then change accordingly.
+Scope and ownership names CATZeroSpaces as the only neighbouring roadmap. ContinuumRandomTrees 1.3 (on main) defines the four-point condition `d(x, y) + d(z, w) ≤ max(d(x, z) + d(y, w), d(x, w) + d(y, z))` on metric spaces; renaming the points `(x, y, z, w) ↦ (w, x, y, z)` turns it, term by term, into `IsFourPointHyperbolic 0` here. CoarseGeometryOfGroupsDictionary (on main) already describes this roadmap's predicate from its side and proves in its 3.1 the Gromov-product equivalence with `δ = 2δ'` that the Conventions here state (lines 79–81). The predicate here is the more general one (a constant, pseudometric spaces), so it is a kept variant and not a duplicate, but a reader cannot tell that from this README.
 
-## C01 — Scope attributes `Λ`-trees to Tau Ceti, and the pinned Tau Ceti has none
+One clause in Scope and ownership would do: that `IsFourPointHyperbolic 0` on a metric space is the four-point condition of ContinuumRandomTrees 1.3, that the Gromov-product form with its constant is CoarseGeometryOfGroupsDictionary 3.1, and that neither roadmap supplies this one.
 
-In Scope (line 530), "Tau Ceti's `Λ`-trees use a `Λ`-valued metric of their own" sends a reader to an object that is not there: a search of the pinned Tau Ceti for `Λ`-tree, lambda tree, `ℝ`-tree and real tree finds no such declaration. If a roadmap's planned `Λ`-trees are meant, name the roadmap and section; otherwise the sentence can end at "needs an ℝ-tree predicate on Mathlib metric spaces".
+## C03 — `metadata.toml` has no `core = true`
 
-## N01 — One sentence of Scope describes the author's workspace
+The file holds only `topic = "math.MG"`. The roadmap is metric geometry, one of the core areas, and its neighbours with the same topic (CATZeroSpaces, GromovHausdorffProkhorov) carry the key; without it, workers that choose among core roadmaps pass this one over. Add the line `core = true` after the topic.
 
-"The shared clones of cslib-frontier, LeanPool, …" (lines 582–584) refers to copies a reader cannot see and reads as a record of a search. Either name the repositories with the commits searched, as is done for the two above it, or drop the sentence.
+## N01 — The `*Needs:*` line of 3.1 omits the Mathlib names its route uses for the map into `ℓ^∞(Y, ℝ)`
+
+The contractibility step of 3.1 uses "the isometry `k` of 2.3", whose construction needs `memℓp_infty`, `lp.norm_eq_ciSup` and `BoundedContinuousFunction.norm_eq_iSup_norm`; 2.3 lists them and 3.1 does not. Either list them in 3.1 as well or make the construction of `k` a short item that both cite.
 
 ## Verified sound
 
-| Statement | Instances tried | Values computed | Result | Change |
+| statement | instances tried | values computed on each side | result | change |
 |---|---|---|---|---|
-| 1.1 extremal below admissible | empty `X`; two points at distance 1 below `(1,1)`; chain infimum | empty: `f = s`; minimal set `(t, 1−t)`, `t ∈ [0,1]`; `h x + h y + 2ε > dist x y` | true | none |
-| 1.2 characterisation | empty `X`; `(1,1)` on two points; equilateral `(½,½,½)`, `(1−x,1+x,1+x)`; 175 integer pseudometrics ≤ 6 | both sides vacuous; `2 > 1+ε`; `½+½ = 1`; `f b + f q ≥ 2`; three-point criterion agrees on all 175 | true both directions | none |
-| 2.1 injective ⇒ hyperconvex | empty `Y`; two points; `(ℝ², ℓ^∞)` vs Euclidean, centres `(0,0),(2,0),(1,2)`, radii `1,1,3/2` | empty fails both; `(½,½)` not a distance function; `ℓ^∞` point `(1,½)` at `1,1,3/2`; Euclidean `(1,0)` at `2 > 3/2` | true; universes `{u, max u v}` elaborate | none |
-| 2.2 retract ⇒ hyperconvex | empty `Y` (`Z = PUnit`); two points at distance 0; `{0,1} ⊆ [0,1]` | no `ρ : PUnit → ∅`; no left inverse; no continuous surjection | true; `MetricSpace` needed | none |
-| 3.1 complete, geodesic, contractible | `ℚ` with truncations of `√2`; circle, three points, radii `π/3`; `ℓ = 0` | `|xₙ−xₘ| < 10⁻ⁿ`, intersection `{√2}`; arcs tile, third centre at `π`; constant curve | true given R01's (i), (ii) | R01 |
-| 3.2 fixed point | two points at distance 0 with swap; `x ↦ x+1` on `ℝ`; `S∪T` family; `diam Y' ≤ R` | no fixed point in either control; `dist a c ≤ r ≤ r+ρ`; `Z ∩ B[s y, R] = Z` by minimality | true; uses only 3.1's completeness | none |
-| 4.1 supremum distance | empty `X`; equilateral triple (step 1/8); `K₂,₂` (step 1/4); generic four points (step 1/2) | `0 = 0`; 13 points, legs `½`; 41 points, all `f p + f q = f x + f y = 2`; 71 points, rectangle `2×3`, whiskers `1,2,1,2` | true | none |
-| 4.2 envelope and rigidity | empty `X`; rhombus in `(ℝ², ℓ^∞)`; rigidity chain | `S ≠ ∅ ⇒ S = univ`; distances `2,1` match `K₂,₂`; `g x ≤ f x` | true given R01's (i), (iii), (iv) | R01 |
-| 4.3 uniqueness | two points (segment, reflection); `J∘I` | reflection swaps endpoints; `dist f g ≤ dist (I f)(I g) ≤ dist f g` | true given R01's (i), (iv) | R01 |
-| 4.4 hyperbolicity | empty `X` with `δ = −1`; four-point space sums `16,12,10`; rhombus; tree sums `12,12,6`; Lang's chain | `0 ≤ −1` fails; constants `4` and `4`; `2`; `0` on 19 points; both branches of the max bounded as stated | true; `δ + ε` is what Lang's proof gives | none (uses (iii)) |
-| Conventions: Gromov-product constant | `δ = 2δ'`; [PMG] `+2δ` | four-point form of `(x|z)_w ≥ min − δ'` is `+2δ'`; PMG p. 39 prints `+ 2·δ` | true | none |
+| 1.1 extremal below admissible | `{v,w}`, `d=1`, `s=(1,1)`; empty `X` | minimal elements below `(1,1)`: `(t,1−t)`, `t∈[0,1]`; empty: `f=s`. Chain infimum admissible: `d ≤ g x+g y < h x+h y+2ε` | holds; PMG Obs. 3.9 p. 32 | none |
+| 1.2 characterisation | `(1,1)` on `{v,w}`; `(½,½,½)` and `(1−x,1+x,1+x)` on the equilateral triple | `1+1=2 > 1+ε`; `½+½=1`; `f b+f q ≥ 2 > 1`. Three-point "two equalities" rule re-derived incl. `f a=0`, `d(a,b)=0` | holds both directions; PMG 3.10, 3.11(b)(c) pp. 33–34; Lang (3.1) p. 10 | none |
+| 2.1 hyperconvex ⇒ injective | `t=∅`; `b` at distance `0` from `t`; `ℓ^∞` and Euclidean plane, centres `(0,0),(2,0),(1,2)`, radii `1,1,3/2` | `S=∅` gives a point; `ℓ^∞` distances `2,2,2 ≤ 2,5/2,5/2`, common point `(1,½)` at `1,1,3/2`; Euclidean: only `(1,0)`, at `2 > 3/2` | holds; PMG 3.14 (c)⇒(a) pp. 35–36; Lang p. 7 | none |
+| 2.2 equivalences | empty `Y`; one point; `{v,w}`; universes `u`, `max u v` | empty: none of (1)–(3); one point: all; `(½,½) ≠ (0,1),(1,0)`, balls `B[v,½],B[w,½]` disjoint. `s c ≤ r + d(c,c) = r` | holds; PMG Thm 3.14 pp. 35–36 | none |
+| 2.3 absolute retracts | two points at distance `0`; `{0,1} ⊆ [0,1]`; empty `Y` | no left inverse through one point; no continuous surjection `[0,1] → {0,1}`; empty `Y`: `ρ : PUnit → Y` impossible | holds; Lang Prop. 2.2 p. 7 | none |
+| 3.1 complete, geodesic, contractible | `ℚ`; circle, three balls radius `π/3`; `dist x y = 0` | arcs `[−π/3,π/3],[π/3,π],[π,5π/3]` no common point, distances `2π/3 ≤ 2π/3`; `ℓ=0`: all distances `0 = |s−t|·0`; sum `sℓ+(t−s)ℓ+(1−t)ℓ=ℓ` | holds; PMG semisol. 3.3 p. 78; Lang pp. 5–7 | N01 |
+| 3.2 fixed point | swap of two points at distance `0`; `x ↦ x+1` on `ℝ`; `D=0` | swap: no fixed point (metric needed); translation: none (bounded needed); `Z ∩ B[s y,R]` invariant since `d(s z,s y) ≤ d(z,y) ≤ R`; `diam Y' ≤ R` | holds; PMG Ex. 3.7, semisol. p. 79 | none |
+| 4.1 tight span and metric | equilateral triple (step `1/8`); `K₂,₂`; empty `X` | 13 grid points `(t,1−t,1−t)`+permutations; across legs `x+y`; `K₂,₂`: 41 points at step `1/4`; empty: `⨆ = 0 = dist`; `|f p − 0| = f p` | holds; PMG ➊ p. 37; Lang (3.2) p. 10 | none |
+| 4.2 Isbell | four points `5,7,6,6,9,5`; `f = ē p`; empty `X` | pair sums `10,16,12`; sides `2,3`; whiskers `1,2,1,2`; `d₁₃ = 1+5+1`, `d₂₄ = 2+5+2`; chain `σ f + s p > f p − ε` rechecked | holds; PMG Prop. 3.23, Lemma 3.24 pp. 38–39 | none |
+| 4.3 envelope, rigidity | empty `X`; one point; `(±1,0),(0,±1)` in `(ℝ²,ℓ^∞)` | `ℓ^∞` distances `2,2,1,1,1,1` = `K₂,₂`; `ē p = (0,2,1,1)` gives `(a,b)=(0,−1)`: rhombus proper; `g x ≤ f x` so `g=f` | holds; Lang Thm 3.3(1)(2) pp. 12–13; PMG Thm 3.27 pp. 39–40 | none |
+| 4.4 uniqueness | two points at distance `1`; pseudometric `X` with `d(x,x')=0`; `E` in another universe | `ē x = ē x'` and `e x = e x'` (both targets metric); `J∘I = id`; range of `I` hyperconvex ⊇ `range e`, so `= E`; reflection excluded | holds; Lang Thm 3.3(3) p. 13; PMG 3.27, Ex. 3.28 pp. 40, 81 | none |
+| 4.5 hyperbolicity | empty `X`, `δ=−1`; `16/12/10` space (step `½`); tree `3,6,7,5,6,3`; rhombus | `0 ≤ −1` fails; 71 points, constant `4 = 16−12`; tree: 19 points, constant `0`; rhombus: constant `2 = 4−2`; geodesic step `f v < δ+ε` | holds; Lang Prop. 1.3 p. 4, proof pp. 31–32 | C02 |
+| Conventions, hyperbolicity normalisation | Lang (1.3); PMG p. 39; Gromov product | Lang `+δ`; PMG `+2δ` (half of ours); Gromov `δ'` ↔ four-point `2δ'` | agrees with CoarseGeometryOfGroupsDictionary Conventions | none |
+| Scope, ℝ-tree sentence | ContinuumRandomTrees 1.1, 1.3 on main | real-tree predicate on `MetricSpace` exists there; its four-point condition equals `IsFourPointHyperbolic 0` after renaming points | reason out of date | C01, C02 |
 
-- Source locators checked against the text: 21 (Lang: Prop. 1.3 p. 4 and proof pp. 31–32, pp. 5–7, Props. 2.1–2.3, (3.1), (3.2), Prop. 3.1–3.2, Thm. 3.3, p. 14, Props. 3.7–3.8; PMG: Def. 3.2, Ex. 3.3, 3.7, Obs. 3.9, Lemma 3.10, Obs. 3.11, Thm. 3.14, p. 37 ➊, Ex. 3.21, Prop. 3.23, Thm. 3.27, semisolutions pp. 78–81). All agree.
-- Library declarations opened at the pin: `TauCeti.IsGeodesicSegment`, `dist_source_apply`, `dist_apply_target`, `TauCeti.IsGeodesicSpace` (`TauCeti/Topology/MetricSpace/Length.lean`), `TauCeti.kuratowskiEmbedding` (`TauCeti/Topology/MetricSpace/Kuratowski.lean`), `LipschitzOnWith.extend_lp_infty`, `zorn_le_nonempty₀`, `contractible_iff_id_nullhomotopic`, `LipschitzWith.of_le_add`, `Metric.gromovProduct`; all as the README says.
-- Outside library: `PaperLib/Topology/MetricSpace/IsbellHull.lean` at `73c76b4ba` read; the eight cited declarations exist with the hypotheses the README gives, no `sorry`.
-- Cross-roadmap citations resolved: CATZeroSpaces (main) only; its four-point condition is a remark, not a target.
-- Dependency check: `depcheck: 51 roadmaps, 247 edges, 0 problem(s)`; no UPWARD or CYCLE line.
-- Automatic checks: all passed. Elaboration: `sorry` is the only warning (10). Elaborated types of all 21 declarations compared with the README: no lost binder, generality equal. One-tactic probe (`rfl`, `simp`, `simp` with the definitions, `infer_instance`, `aesop`, `exact?`) closes none of the 10 theorems.
-- Downstream use: hyperconvex ⇔ injective ⇔ absolute retract (Summary), 5 clauses: `Hyperconvex` → Layer 2 definition; `IsInjectiveMetric`, `IsAbsoluteLipschitzRetract` → Layer 2 definitions; ⇐ → 2.1, 2.2; ⇒ → no provider (R01).
-- Downstream use: `T(X)` is the injective envelope, unique over `X` (4.2, 4.3), 5 clauses: `TightSpan`, `embed` → 4.1; `Isometry embed` → no provider (R01); `Hyperconvex (TightSpan X)` → no provider (R01); minimality → 4.2; unique isometry → 4.3. Lang's hyperbolicity (4.4), 3 clauses: `IsFourPointHyperbolic` → 4.4; `TauCeti.IsGeodesicSpace` → pinned; `dist f (embed p) = f p` → no provider (R01).
+- Source locators checked against the text: 20 of [PMG] (Lecture 3 pp. 31–41, semisolutions pp. 78–81) and 19 of [Lang] (pp. 4–14, 31–32); all hold.
+- Library declarations opened at the pins: 27 Mathlib (among them `LipschitzOnWith.extend_lp_infty`, `zorn_le_nonempty₀`, `Minimal`, `UniformFun.edist_def`, `UniformFun.edist_le`, `EMetricSpace.toMetricSpace`, `contractible_iff_id_nullhomotopic`, `Metric.gromovProduct`) and 6 Tau Ceti (`TauCeti.IsGeodesicSpace`, `TauCeti.IsGeodesicSegment` with `dist_source_apply`, `dist_apply_target`; `TauCeti.kuratowskiEmbedding`, `TauCeti.isometry_kuratowskiEmbedding`); all exist in the files the README names. Neither library has hyperconvexity, injective metric spaces or a tight span.
+- Cross-roadmap citations resolved: the `*Needs:*` lines cite no other roadmap, so the table `| section | cites | found | states what is used? | note |` has no row. Prose mentions resolved: CATZeroSpaces (main), ContinuumRandomTrees 1.1 and 1.3 (main), CoarseGeometryOfGroupsDictionary Conventions and 3.1 (main), DiversitiesAndTheirTightSpans (open; cites this roadmap).
+- Automatic checks: all passed. The dependency check reported 115 roadmaps, 520 edges, 0 problems, no UPWARD or CYCLE line. The section check is unavailable in this checkout. Nothing changes outside the folder.
+- Elaboration: `Suggested.lean` elaborates; 14 `sorry` warnings and nothing else; no `set_option`, no sorry'd data. The 25 elaborated signatures were compared with the README statements (universes `u`, `max u v` as stated; no binder lost). One-tactic probe (`rfl`, `simp`, `infer_instance`, `exact?`) on all 14 theorems: none closes.
+- Filed text: none found.
 
-Overlap check: read CATZeroSpaces, GromovHausdorffProkhorov, L1MetricsAndTheCutCone; nothing shared (the geodesic class is Tau Ceti's; L1MetricsAndTheCutCone excludes tree metrics and the four-point condition).
+Downstream use: `tfae_hyperconvex`, 4 clauses: pseudometric `Y` → Mathlib; hyperconvex → Conventions/2.1 definition; injective at universe `max u v` → Conventions; extremal functions are distance functions → 1.1, 1.2.
 
-Source independence: 16 passages compared with 2 sources, none shared (the inequality chain of 4.4 has Lang's letters, which the mathematics forces); largest share a tie, PMG and Lang 13 each of 26 locators; contents compared with PMG Lecture 3 (A–F) and Lang §§2–3: independent (Layer 3 ↔ PMG A after Layers 1–2 ↔ B–C, Layer 4 merges PMG D, E with Lang Prop. 1.3; the order 1 → 2 → 4 is forced by the `*Needs:*` lines of 2.1 and 4.1).
+Downstream use: `IsInjectiveEnvelope.existsUnique_isometryEquiv`, 4 clauses: tight span and `embed` → 4.1; envelope → 4.3; metric `E` in any universe → 2.1 at every universe; unique `≃ᵢ` over `X` → 4.3 rigidity.
 
-Research link: Lang (2013) proves 4.4 and uses it for injective hulls of hyperbolic groups (his Theorem 1.4); Isbell (1964) and Aronszajn–Panitchpakdi (1956) are the envelope and the hyperconvexity characterisation. Rests on Lang's text, §1 and Prop. 1.3.
+Downstream use: `isFourPointHyperbolic_tightSpan`, 4 clauses: four-point predicate → Conventions/4.5; `δ ≥ 0` → Check of 4.5; nonempty geodesic `X` → Tau Ceti `TauCeti.IsGeodesicSpace`; distance to `embed x` → 4.1.
+
+Overlap check: read DiversitiesAndTheirTightSpans, CATZeroSpaces, CoarseGeometryOfGroupsDictionary, GromovHausdorffProkhorov, ContinuumRandomTrees; the real-tree predicate and the four-point condition at `δ = 0` on metric spaces are owned by ContinuumRandomTrees (1.1, 1.3); the Gromov-product form of hyperbolicity by CoarseGeometryOfGroupsDictionary (3.1); the four-point condition with a constant on pseudometric spaces, hyperconvexity and the metric tight span by this roadmap; diversities by DiversitiesAndTheirTightSpans. Nothing is owned twice (C01, C02 ask for the acknowledgement).
+
+Source independence: 14 passages compared with 2 sources, none shared (the inequality chains of 1.2, 4.2 and 4.5 use the sources' letters, which the mathematics forces); largest share PMG, 20 of 39 locators; contents compared with PMG Lecture 3 (sections A–F): independent (PMG A's exercises are Layer 3, placed after Layers 1–2 because 3.1 needs 2.1; PMG D and E and Lang Prop. 1.3 are merged in Layer 4).
+
+Research link: Lang (J. Topol. Anal., 2013) proves 4.5 as his Prop. 1.3 and uses it with the envelope of 4.3–4.4 to make hyperbolic groups act on their injective hulls (his Theorem 1.4); Layers 2 and 4 are Aronszajn–Panitchpakdi (1956) and Isbell (1964). Rests on Lang's text, §1.
+
+Scope: mainstream mathematics — metric geometry. Lang, J. Topol. Anal. 5 (2013) (venue read in Petrunin's bibliography); Petrunin, SpringerBriefs in Mathematics, Springer 2023 (arXiv journal reference); Aronszajn–Panitchpakdi, Pacific J. Math. 6 (1956) and Isbell, Comment. Math. Helv. 39 (1964), as cited there. No source is the author's own.
+
+## Filed text
+
+Filed text: none found.
 
 ## Not verifiable
 
-- Aronszajn–Panitchpakdi (1956) and Isbell (1964): not read; the README cites them only through [PMG] and [Lang].
-- The licence of formal-papers: the file read carries no header; the repository's licence file was not opened.
-- Ownership against open pull requests was checked by search over the open heads, not by reading each.
+- The README's account of the outside formalizations (the formal-papers repositories and atlas-lean, Scope lines 542–614): one file was opened (`PaperLib/Topology/MetricSpace/IsbellHull.lean`, whose declarations and definition of extremal functions are as described); the other files, the commits and the "does not prove" claims were not checked.
+- Aronszajn–Panitchpakdi (1956) and Isbell (1964) were not read; the README cites them through [PMG] and [Lang] only, and no locator into them is given.
+- The published pagination of Lang's article was not compared with arXiv v2; the README cites the arXiv version's pages, which were the ones checked.
+- The section check could not be run: it is unavailable in this checkout.
 
 ## Source issues
 
-- **Misprint** in PMG at semisolution 3.21(b), p. 80: the source says the extremal functions on the equilateral triple take the values one plus or minus x, with x up to one half; it should be one half plus or minus x; affects nothing.
+- **Misprint** in PMG at semisolution 3.21(b), printed page 80: the source says the extremal functions on the equilateral triple take the values `1 ± x`; it should be `½ ± x`, so that two of the pair sums are `1`; affects nothing.
+- **Misprint** in PMG at semisolution 3.6(a), printed page 79: the source says the truncated metric is the maximum of the distance and `2R`; it should be the minimum; affects nothing.
 
 ## For the human reviewers
 
-- Licence: the README (Scope) records that atlas-lean's licence file restricts machine-learning use; the roadmap cites that repository and reuses none of it that I could see.
-- Licence: `Suggested.lean` differs from formal-papers' `IsbellHull.lean` in names, definitions and statements (minimality against approximate equality, a subtype of `X →ᵤ ℝ` against a structure); no adaptation seen. Coordination with its authors, which the contributing rules ask for, is not recorded.
+- Licence: the README (Scope, lines 604–614) describes `facebookresearch/atlas-lean`, whose licence file it says restricts machine-learning use. Nothing is taken from it; the description itself is the only use.
+- Licence: `Suggested.lean` states results that `google-deepmind/formal-papers` proves under other names and in other shapes (`Metric.IsHyperconvex`, `Metric.IsbellHull`). In the one file opened the names and definitions differ from ours; the others were not opened.
