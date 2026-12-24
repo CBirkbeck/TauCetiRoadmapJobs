@@ -1,0 +1,1911 @@
+{
+ "roadmap": "NonstandardExtensionsAndTransfer",
+ "title": "Nonstandard extensions and transfer",
+ "parent": null,
+ "summary": "General mathematics written for the planned HyperfiniteLengthCategories and SimultaneousNearMinimizers programmes (end goals: zeros of elliptic L-functions on Re s = 1, rank equal to order of vanishing, finite Ш): ultrapowers of many-sorted structures with Łoś's theorem, image ultrafilters, directed unions and products of ultrafilters along a well-order; the nonstandard extension of a standard universe with transfer and properness, and nonstandard extensions in general; internal sets and the definition principle; overspill, hyperfinite sets and sums; countable saturation, good ultrafilters, comprehension; standard parts and residues of hyperfinite weighted sums at convex subrings, null sets and densities.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "0",
+   "title": "Convex subrings of ordered fields",
+   "targets": [
+    {
+     "id": "0.13",
+     "kind": "definition",
+     "name": "Nonstandard.IsConvexSubring",
+     "statement": "For an ordered field K, a subring A is convex if a ≤ x ≤ b with a, b ∈ A implies x ∈ A; m_A is its set of non-units, k_A = A/m_A, π_A the residue map.",
+     "hypotheses": [
+      "K a field with a linear order making it an ordered ring (Mathlib Field, LinearOrder, IsOrderedRing)"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Lemma 3.5.10, p. 148"
+     },
+     "prerequisites": [
+      "mathlib:ArchimedeanClass.FiniteElement",
+      "mathlib:ValuationRing",
+      "mathlib:IsLocalRing.ResidueField",
+      "gap:convex-subrings-of-ordered-fields"
+     ],
+     "api": [
+      {
+       "name": "isConvexSubring_iff",
+       "role": "characterisation",
+       "statement": "A subring A is convex iff [0, 1] ⊆ A."
+      },
+      {
+       "name": "finiteElement_le",
+       "role": "comparison",
+       "statement": "A convex subring contains every finite element of K."
+      },
+      {
+       "name": "convexHull_subring",
+       "role": "constructor",
+       "statement": "The convex hull of a subring is a subring."
+      },
+      {
+       "name": "ringAtScale",
+       "role": "example",
+       "statement": "For |g| ≥ 2, P_g = {x : |x| ≤ |g|^n for some n} is a convex subring, the finite elements when g is finite."
+      }
+     ],
+     "tests": [
+      {
+       "name": "int_localization_not_convex",
+       "kind": "non-example",
+       "statement": "ℤ_(p) ⊆ ℚ is a valuation ring that is not convex: p ≥ 1 lies in its maximal ideal."
+      },
+      {
+       "name": "rat_only_convex",
+       "kind": "degenerate",
+       "statement": "ℚ is its own only convex subring, every rational being finite."
+      }
+     ]
+    },
+    {
+     "id": "0.13.a",
+     "kind": "theorem",
+     "name": "Nonstandard.IsConvexSubring.isValuationRing",
+     "statement": "A convex subring A of K is a valuation ring of K: for x ∉ A, x⁻¹ ∈ A and |x⁻¹| < 1.",
+     "hypotheses": [
+      "K an ordered field",
+      "A a convex subring"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Lemma 3.5.10(iii), p. 148"
+     },
+     "prerequisites": [
+      "target:0.13",
+      "mathlib:ValuationRing"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.13.b",
+     "kind": "theorem",
+     "name": "Nonstandard.IsConvexSubring.maximalIdeal_convex",
+     "statement": "m_A is the maximal ideal of the local ring A, it is convex, m_A ⊆ (−1, 1), and |a| < |u| for a ∈ m_A and every unit u of A.",
+     "hypotheses": [
+      "K an ordered field",
+      "A a convex subring"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Lemma 3.5.11, (i) ⇔ (ii) ⇔ (iii), p. 148"
+     },
+     "prerequisites": [
+      "target:0.13.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "0.13.c",
+     "kind": "construction",
+     "name": "Nonstandard.IsConvexSubring.residueOrder",
+     "statement": "k_A carries exactly one linear order making π_A monotone; with it k_A is an ordered field; π_A(x) ≤ π_A(y) iff x ≤ y or x − y ∈ m_A; π_A(x) > 0 iff x > 0 and x ∉ m_A; for A the finite elements it is Mathlib's FiniteResidueField with its order.",
+     "hypotheses": [
+      "K an ordered field",
+      "A a convex subring"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "p. 149 (the ordered residue field of a convex valuation)"
+     },
+     "prerequisites": [
+      "target:0.13.b",
+      "mathlib:ArchimedeanClass.FiniteResidueField",
+      "mathlib:ArchimedeanClass.FiniteResidueField.mk"
+     ],
+     "api": [
+      {
+       "name": "residue_le_iff",
+       "role": "evaluation",
+       "statement": "π_A(x) ≤ π_A(y) ↔ x ≤ y ∨ x − y ∈ m_A."
+      },
+      {
+       "name": "residue_pos_iff",
+       "role": "evaluation",
+       "statement": "0 < π_A(x) ↔ 0 < x ∧ x ∉ m_A."
+      },
+      {
+       "name": "residueOrder_finiteElement",
+       "role": "compatibility",
+       "statement": "For A = FiniteElement K the order is that of FiniteResidueField K."
+      }
+     ],
+     "tests": [
+      {
+       "name": "residue_order_not_sign",
+       "kind": "non-example",
+       "statement": "In ℝ(t) with t a positive infinitesimal, π(−t) = 0 although −t < 0: the rule π(x) ≥ 0 ↔ x ≥ 0 is wrong, the stated one gives π(−t) = π(0)."
+      }
+     ]
+    },
+    {
+     "id": "0.13.d",
+     "kind": "theorem",
+     "name": "Nonstandard.IsConvexSubring.maximalIdeal_antitone",
+     "statement": "If A ⊆ A′ are convex subrings of K, then m_(A′) ⊆ m_A.",
+     "hypotheses": [
+      "K an ordered field",
+      "A ⊆ A′ convex subrings"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Lemma 3.5.10(iii), p. 148 (the valuation-ring property it uses)"
+     },
+     "prerequisites": [
+      "target:0.13.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nesting_direction",
+       "kind": "computation",
+       "statement": "For A = finite elements ⊆ A′ = ℝ(t), m_(A′) = {0} ⊆ m_A = infinitesimals."
+      }
+     ]
+    },
+    {
+     "id": "0.13.e",
+     "kind": "theorem",
+     "name": "Nonstandard.finiteResidueField_orderIso_real",
+     "statement": "If j : ℝ →+*o K, then FiniteResidueField.ofArchimedean j is an isomorphism of ordered fields ℝ → FiniteResidueField K whose inverse sends the residue of a finite x to stdPart x.",
+     "hypotheses": [
+      "K an ordered field",
+      "j an ordered ring embedding ℝ → K"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "p. 149 (ordered residue field); Mathlib ofArchimedean_stdPart"
+     },
+     "prerequisites": [
+      "target:0.13.c",
+      "mathlib:ArchimedeanClass.FiniteResidueField.ofArchimedean",
+      "mathlib:ArchimedeanClass.FiniteResidueField.ofArchimedean_injective",
+      "mathlib:ArchimedeanClass.ofArchimedean_stdPart"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "1",
+   "title": "Ultrapowers and transfer",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "construction",
+     "name": "Nonstandard.ManySorted.ultrapower",
+     "statement": "For a many-sorted language L with sorts Σ, an L-structure M with nonempty carriers and an ultrafilter U on I, the ultrapower M^U has carriers M_s^I/U (germs), functions and constants coordinatewise and relations holding for U-most i; formally through the one-sorted presentation with sort predicates (Mathlib FirstOrder.Language) and the sorted part of Mathlib's ultraproduct.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "the carriers M_s nonempty"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "§8.1, pp. 47–48 (many-sorted structures)"
+     },
+     "prerequisites": [
+      "mathlib:Filter.Germ",
+      "mathlib:FirstOrder.Language",
+      "mathlib:Ultrafilter"
+     ],
+     "api": [
+      {
+       "name": "ultrapower_funMap",
+       "role": "evaluation",
+       "statement": "f([x_1], …, [x_k]) = [i ↦ f(x_1(i), …, x_k(i))]."
+      },
+      {
+       "name": "term_realize",
+       "role": "evaluation",
+       "statement": "t([x]) = [i ↦ t(x(i))] for every term t."
+      },
+      {
+       "name": "presentation_realize",
+       "role": "compatibility",
+       "statement": "A many-sorted formula holds in M iff its relativisation holds in the one-sorted presentation."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_point_index",
+       "kind": "degenerate",
+       "statement": "Over a one-point I the ultrapower is M."
+      }
+     ]
+    },
+    {
+     "id": "1.1.a",
+     "kind": "theorem",
+     "name": "Nonstandard.ManySorted.los",
+     "statement": "For every formula φ(v_1, …, v_n), v_k of sort s_k, and x_k : I → M_(s_k): M^U ⊨ φ([x_1], …, [x_n]) iff M ⊨ φ(x_1(i), …, x_n(i)) for U-most i.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "M with nonempty carriers"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Theorem 2.19, p. 16 (one sort); DGL Theorem A.12 and Corollary A.13, p. 110"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:FirstOrder.Language.Ultraproduct.boundedFormula_realize_cast"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_ultrafilter",
+       "kind": "non-example",
+       "statement": "Along the cofinite filter of ℕ the reduced power of (ℕ, even) makes [i ↦ i] satisfy neither 'even' nor the right side of Łoś for 'not even'."
+      },
+      {
+       "name": "needs_nonempty",
+       "kind": "degenerate",
+       "statement": "With an empty carrier there are no families; Mathlib's theorem assumes nonempty factors."
+      }
+     ]
+    },
+    {
+     "id": "1.1.b",
+     "kind": "theorem",
+     "name": "Nonstandard.ManySorted.diagonal_elementary",
+     "statement": "The diagonal maps d_s(a) = [i ↦ a] are injective and form an elementary embedding M → M^U.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Theorem 2.19, p. 16 (one sort)"
+     },
+     "prerequisites": [
+      "target:1.1.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1.c",
+     "kind": "theorem",
+     "name": "Nonstandard.ManySorted.diagonal_bijective_of_principal",
+     "statement": "If U is principal at i₀, every d_s is a bijection with inverse [x] ↦ x(i₀).",
+     "hypotheses": [
+      "U = pure i₀"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Theorem 2.19, p. 16 (setting; clause written here)"
+     },
+     "prerequisites": [
+      "target:1.1.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1.d",
+     "kind": "theorem",
+     "name": "Nonstandard.ManySorted.isElementary_iUnion_directed",
+     "statement": "For p : I → I′, [y] ↦ [y ∘ p] is an elementary embedding M^(map p U) → M^U commuting with the diagonals; a nonempty directed union of elementary substructures is elementary; for a nonempty family of maps out of I any two of which factor through a third on a set of U, the classes [y ∘ p] form an elementary substructure of M^U containing the diagonal image.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "the family of maps nonempty and directed on a set of U"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "§8.1, pp. 47–48 (setting); clause written here"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "mathlib:Ultrafilter.map",
+      "mathlib:Filter.Germ.compTendsto",
+      "mathlib:FirstOrder.Language.Substructure.isElementary_of_exists"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point_codomain",
+       "kind": "degenerate",
+       "statement": "If I′ is a point, map p U is principal and the embedding is the diagonal map."
+      }
+     ]
+    },
+    {
+     "id": "1.1.e",
+     "kind": "theorem",
+     "name": "Nonstandard.exists_ultrafilter_wellOrderedProduct",
+     "statement": "For a well-ordered C and ultrafilters W_c on X_c there is an ultrafilter V on ∏ X_c such that for every c and every p(a, x) depending for each a only on coordinates below c: p(x(c), x) holds V-most iff for W_c-most a, p(a, x) holds V-most; iterated form with the latest coordinate outermost.",
+     "hypotheses": [
+      "(C, <) a well-ordered set",
+      "W_c an ultrafilter on X_c for each c"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "§8.1, pp. 47–48 (setting); statement and route written here"
+     },
+     "prerequisites": [
+      "mathlib:Ultrafilter.bind",
+      "mathlib:Ultrafilter.of",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "product_direction",
+       "kind": "computation",
+       "statement": "For C = {0 < 1}, W_0 = W_1 nonprincipal on ℕ: x(0) > x(1) for V-most x; the opposite nesting would give x(0) < x(1)."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "Nonstandard.starStructure",
+     "statement": "For a standard universe 𝒮 (nonempty sets, ℕ, ℝ ∈ 𝒮, closed under × and P) with full structure 𝔉, *𝔉 = 𝔉^U, *A = A^I/U, *a = d(a), ext σ = {x : (x, σ) ∈ *E_A} for σ ∈ *P(A).",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "𝒮 a standard universe"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "§§8.1–8.2, pp. 47–51"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "mathlib:Filter.Germ",
+      "mathlib:Filter.Germ.const"
+     ],
+     "api": [
+      {
+       "name": "ext",
+       "role": "definition",
+       "statement": "ext : *P(A) → P(*A), in Lean the map from germs of sets to sets of germs by LiftRel (· ∈ ·)."
+      },
+      {
+       "name": "standard",
+       "role": "definition",
+       "statement": "*S = {z : z.LiftPred (· ∈ S)} for S ⊆ A."
+      }
+     ],
+     "tests": [
+      {
+       "name": "principal_trivial",
+       "kind": "degenerate",
+       "statement": "For U principal, *A = d(A)."
+      }
+     ]
+    },
+    {
+     "id": "1.2.a",
+     "kind": "theorem",
+     "name": "Nonstandard.transfer",
+     "statement": "A formula of 𝔉 holds at a_1, …, a_n in 𝔉 iff it holds at *a_1, …, *a_n in *𝔉.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "§8.1, pp. 47–48"
+     },
+     "prerequisites": [
+      "target:1.1.b",
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.b",
+     "kind": "theorem",
+     "name": "Nonstandard.star_coordinatewise",
+     "statement": "*S = {[x] : x(i) ∈ S U-most}; *f acts coordinatewise; (*π_1, *π_2) : *(A × B) → *A × *B is a bijection, through which *R ⊆ *A × *B.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definitions 2.32, 2.34, 2.36, 2.37 and Proposition 2.33, pp. 11–12"
+     },
+     "prerequisites": [
+      "target:1.2.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.c",
+     "kind": "theorem",
+     "name": "Nonstandard.ext_injective",
+     "statement": "ext[S] = [S]; ext is injective; ext(*S) = *S.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Lemmas 8.6–8.7, p. 49"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "target:1.1.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ext_initial_segment",
+       "kind": "computation",
+       "statement": "Along nonprincipal U on ℕ, ext[i ↦ {0, …, i}] = {M ∈ *ℕ : M ≤ [i ↦ i]}."
+      }
+     ]
+    },
+    {
+     "id": "1.2.d",
+     "kind": "theorem",
+     "name": "Nonstandard.const_surjective_nat_iff",
+     "statement": "d_ℕ is onto iff U is countably complete; if U is countably incomplete, d_A is not onto for infinite A ∈ 𝒮 and some N ∈ *ℕ exceeds every *n; for every U an element of *ℕ below some *n is standard.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Proposition 2.41, p. 14 (for ℕ)"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "roadmap:LengthSpacesAndPointedLimitsDictionary §1.7",
+      "mathlib:CountableInterFilter"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "finite_sets_not_enlarged",
+       "kind": "degenerate",
+       "statement": "For finite A, d_A is onto for every U."
+      },
+      {
+       "name": "principal_not_proper",
+       "kind": "non-example",
+       "statement": "For U principal, *ℕ = ℕ."
+      }
+     ]
+    },
+    {
+     "id": "1.2.e",
+     "kind": "theorem",
+     "name": "Nonstandard.starReal_eq_germ",
+     "statement": "*ℝ is Mathlib's Filter.Germ U ℝ, an ordered field, with d_ℝ = Germ.const an ordered field embedding; for the hyperfilter on ℕ it is Hyperreal; *ℤ and *ℚ are a subring and a subfield and *ℕ is the nonnegative part of *ℤ.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definitions 2.32 and 2.34, p. 11"
+     },
+     "prerequisites": [
+      "target:1.2.b",
+      "mathlib:Filter.Germ.instField",
+      "mathlib:Filter.Germ.instLinearOrder",
+      "mathlib:Filter.Germ.instIsStrictOrderedRing",
+      "mathlib:Filter.Germ.const_lt_iff",
+      "mathlib:Hyperreal",
+      "mathlib:Filter.hyperfilter"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.14",
+     "kind": "definition",
+     "name": "Nonstandard.Extension",
+     "statement": "A nonstandard extension of 𝒮 is a structure 𝔐 in the language of 𝔉 with nonempty carriers and an elementary embedding e : 𝔉 → 𝔐; internal, hyperfinite, |X| = *card σ, internal maps and Σ_X F are defined through ext and the hyper-extensions of card and of the finite-sum map; proper means *ℕ ≠ e(ℕ); λ-saturated as for *𝔉.",
+     "hypotheses": [
+      "𝒮 a standard universe"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "§8.1, pp. 47–48, and §8.5, p. 54"
+     },
+     "prerequisites": [
+      "target:1.2"
+     ],
+     "api": [
+      {
+       "name": "IsProper",
+       "role": "definition",
+       "statement": "*ℕ ≠ e(ℕ)."
+      },
+      {
+       "name": "IsSaturated",
+       "role": "definition",
+       "statement": "fewer than λ internal sets with the finite intersection property meet."
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_extension",
+       "kind": "degenerate",
+       "statement": "The identity of 𝔉 is a nonstandard extension, not proper, whose internal sets are all subsets and hyperfinite sets the finite ones."
+      }
+     ]
+    },
+    {
+     "id": "1.14.a",
+     "kind": "theorem",
+     "name": "Nonstandard.Extension.transfer",
+     "statement": "Transfer holds for 𝔐; *(A × B) ≅ *A × *B; ext is injective with ext(*S) = *S; *ℝ is an ordered field with e_ℝ an embedding; elements of *ℕ below e(n) are standard.",
+     "hypotheses": [
+      "(𝔐, e) a nonstandard extension"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Lemmas 8.6–8.7, p. 49"
+     },
+     "prerequisites": [
+      "target:1.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.14.b",
+     "kind": "theorem",
+     "name": "Nonstandard.Extension.IsProper.exists_nonstandard",
+     "statement": "If e is proper, every element of *ℕ ∖ e(ℕ) exceeds every e(n), and for every infinite S ⊆ A ∈ 𝒮, *S has an element outside e(S).",
+     "hypotheses": [
+      "(𝔐, e) a proper nonstandard extension"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "§8.1, p. 48 (GN's properness)"
+     },
+     "prerequisites": [
+      "target:1.14.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.14.c",
+     "kind": "theorem",
+     "name": "Nonstandard.starStructure_isExtension",
+     "statement": "(*𝔉, d) is a nonstandard extension with the ext of 1.2, proper iff U is countably incomplete.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Proposition 2.41, p. 14"
+     },
+     "prerequisites": [
+      "target:1.14",
+      "target:1.2.a",
+      "target:1.2.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.14.d",
+     "kind": "theorem",
+     "name": "Nonstandard.Extension.ofElementarySubstructure",
+     "statement": "An elementary substructure N of 𝔐 containing e(𝔉) is a nonstandard extension, proper iff its sort ℕ has an element outside e(ℕ); in particular the substructures of 1.1(d).",
+     "hypotheses": [
+      "(𝔐, e) a nonstandard extension",
+      "N an elementary substructure containing e(𝔉)"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "§8.1, pp. 47–48 (setting); clause written here"
+     },
+     "prerequisites": [
+      "target:1.14",
+      "target:1.1.d"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Internal objects",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "Nonstandard.IsInternal",
+     "statement": "X ⊆ *A is internal if X = ext σ for some σ ∈ *P(A), standard if X = *S, external otherwise; F : X → Y between internal sets is internal if its graph is internal.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definition 2.44, p. 15; GN Definition 8.8, p. 49, and Definition 8.14, p. 51"
+     },
+     "prerequisites": [
+      "target:1.2.c"
+     ],
+     "api": [
+      {
+       "name": "isInternal_iff_family",
+       "role": "characterisation",
+       "statement": "X internal iff X = [S] for a family of subsets."
+      },
+      {
+       "name": "IsInternalMap",
+       "role": "definition",
+       "statement": "a map whose graph is internal"
+      }
+     ],
+     "tests": [
+      {
+       "name": "internal_not_standard",
+       "kind": "non-example",
+       "statement": "{0, …, N} for N = [i ↦ i] is internal but not standard."
+      },
+      {
+       "name": "principal_all_internal",
+       "kind": "degenerate",
+       "statement": "For U principal every subset of *A is internal."
+      }
+     ]
+    },
+    {
+     "id": "2.3.a",
+     "kind": "theorem",
+     "name": "Nonstandard.isInternal_iff",
+     "statement": "X ⊆ *A is internal iff X = [S]; [S] = [T] iff S(i) = T(i) U-most; [S] ≠ ∅ iff S(i) ≠ ∅ U-most; F : [S] → [T] is internal iff it is given by maps F_i : S(i) → T(i) on a set of U.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Chapter 2, §5.1, with Definitions 2.51–2.52, pp. 16–17"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:1.1.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3.b",
+     "kind": "theorem",
+     "name": "Nonstandard.isInternal_setOf_formula",
+     "statement": "For a formula φ(v, w_1, …, w_m) of 𝔉 and b_k = [y_k], {x ∈ *A : *𝔉 ⊨ φ(x, b)} = [S] with S(i) = {a : 𝔉 ⊨ φ(a, y(i))}; it is internal.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Theorem 8.11, p. 50; DGL Theorem 2.46, p. 15"
+     },
+     "prerequisites": [
+      "target:2.3.a",
+      "target:1.1.a",
+      "target:1.2.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3.c",
+     "kind": "theorem",
+     "name": "Nonstandard.IsInternal.union",
+     "statement": "Internal sets are closed under finite unions, intersections, differences, products, finite subsets, images, preimages, composites, restrictions and inverses of internal bijections; the internal subsets of an internal X form an internal subset of *P(A); internal choice.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Proposition 2.47(1)–(2) and Proposition 2.50, p. 16 (internal choice written here)"
+     },
+     "prerequisites": [
+      "target:2.3.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3.d",
+     "kind": "theorem",
+     "name": "Nonstandard.IsInternal.exists_min",
+     "statement": "Properties of all subsets or maps written as formulas of 𝔉 hold for internal ones; nonempty internal subsets of *ℕ have least elements, and greatest ones if bounded; nonempty internal subsets of *ℝ bounded above have suprema.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Example 8.9, p. 50"
+     },
+     "prerequisites": [
+      "target:2.3.b",
+      "target:1.2.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3.e",
+     "kind": "theorem",
+     "name": "Nonstandard.not_isInternal_nat",
+     "statement": "If U is countably incomplete, ℕ, *ℕ ∖ ℕ, the finite elements and the infinitesimals of *ℝ, and d(A) for infinite A, are external.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "U countably incomplete (LengthSpacesAndPointedLimitsDictionary §1.7)"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Example 8.9, p. 50; DGL Example 2.49, p. 16"
+     },
+     "prerequisites": [
+      "target:2.3.d",
+      "target:1.2.d",
+      "target:2.3.c"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Overspill, hyperfinite sets and hyperfinite sums",
+   "targets": [
+    {
+     "id": "3.4.a",
+     "kind": "theorem",
+     "name": "Nonstandard.overspill",
+     "statement": "For internal B ⊆ *ℕ: if B ∩ ℕ is infinite, B has an infinite element; if ℕ ⊆ B, then {0, …, N} ⊆ B for some infinite N.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "U countably incomplete (LengthSpacesAndPointedLimitsDictionary §1.7)",
+      "B ⊆ *ℕ internal"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Proposition 2.66, p. 19; GN Theorem 8.24, p. 53"
+     },
+     "prerequisites": [
+      "target:2.3.d",
+      "target:2.3.b",
+      "target:1.2.d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "principal_fails",
+       "kind": "non-example",
+       "statement": "For U principal, *ℕ = ℕ and B = ℕ has no infinite element."
+      }
+     ]
+    },
+    {
+     "id": "3.4.b",
+     "kind": "theorem",
+     "name": "Nonstandard.underspill",
+     "statement": "If every infinite N has an infinite M ≤ N in B, then B ∩ ℕ ≠ ∅; if every infinite element lies in B, then all M ≥ n lie in B for some n ∈ ℕ.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "U countably incomplete (LengthSpacesAndPointedLimitsDictionary §1.7)",
+      "B ⊆ *ℕ internal"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Proposition 2.67, p. 19; GN Theorem 8.25, p. 53"
+     },
+     "prerequisites": [
+      "target:2.3.d",
+      "target:2.3.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4.c",
+     "kind": "theorem",
+     "name": "Nonstandard.internal_induction",
+     "statement": "If B ⊆ *ℕ is internal, 0 ∈ B and n + 1 ∈ B for n ∈ B, then B = *ℕ.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "B internal"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Theorem 8.26, p. 53"
+     },
+     "prerequisites": [
+      "target:2.3.d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_internal",
+       "kind": "non-example",
+       "statement": "ℕ satisfies both hypotheses but ℕ ≠ *ℕ along a countably incomplete U."
+      }
+     ]
+    },
+    {
+     "id": "3.4.d",
+     "kind": "theorem",
+     "name": "Nonstandard.infinitesimal_prolongation",
+     "statement": "Overflow and underflow for internal A ⊆ *ℝ; for internal s : *ℕ → *ℝ with s(n) infinitesimal for n ∈ ℕ, some infinite N has s(n) infinitesimal for all n ≤ N.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "U countably incomplete (LengthSpacesAndPointedLimitsDictionary §1.7)"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Theorems 8.24, 8.25 and 8.27, pp. 53–54"
+     },
+     "prerequisites": [
+      "target:3.4.a",
+      "target:3.4.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4.e",
+     "kind": "theorem",
+     "name": "Nonstandard.exists_nat_bound",
+     "statement": "For internal X and internal F : X → *ℝ with finite values, some n ∈ ℕ bounds |F| on X.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "U countably incomplete (LengthSpacesAndPointedLimitsDictionary §1.7)",
+      "F internal"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Theorem 8.25, p. 53 (the underspill it uses; statement written here)"
+     },
+     "prerequisites": [
+      "target:3.4.b",
+      "target:2.3.b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_internal_map",
+       "kind": "non-example",
+       "statement": "On *ℕ the map n ↦ n on ℕ, 0 elsewhere, has finite values and no bound in ℕ."
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "definition",
+     "name": "Nonstandard.IsHyperfinite",
+     "statement": "X ⊆ *A is hyperfinite if X = [S] with S(i) finite U-most, i.e. ext σ with σ ∈ *Fin(A); |X| = [i ↦ #S(i)] ∈ *ℕ.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definition 2.53, p. 17; GN Definition 8.15, p. 51"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "mathlib:Finset.card"
+     ],
+     "api": [
+      {
+       "name": "hcard",
+       "role": "definition",
+       "statement": "the germ of Finset.card"
+      }
+     ],
+     "tests": [
+      {
+       "name": "hcard_not_card",
+       "kind": "non-example",
+       "statement": "X = [i ↦ {1, …, i}] has |X| = [i ↦ i] while #X is an infinite cardinal."
+      },
+      {
+       "name": "hcard_empty",
+       "kind": "degenerate",
+       "statement": "|∅| = 0."
+      }
+     ]
+    },
+    {
+     "id": "3.5.a",
+     "kind": "theorem",
+     "name": "Nonstandard.IsHyperfinite.subset",
+     "statement": "|X| is well defined; finite sets, internal subsets, images, finite unions and products of hyperfinite sets are hyperfinite; *S is hyperfinite iff S is finite; internal subsets of *ℕ are hyperfinite iff bounded; |{N, …, M}| = M − N + 1.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Proposition 2.55, p. 17; GN Exercise 8.16, p. 51"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "target:1.1.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.b",
+     "kind": "theorem",
+     "name": "Nonstandard.hcard_union_add_hcard_inter",
+     "statement": "|X| = ν iff an internal bijection {1, …, ν} → X exists; |X ∪ Y| + |X ∩ Y| = |X| + |Y|; |X × Z| = |X||Z|; monotonicity with equality only for equal sets; internal injections.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "X, Y, Z hyperfinite"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Propositions 2.59–2.60, p. 18"
+     },
+     "prerequisites": [
+      "target:3.5.a",
+      "mathlib:Finset.card_union_add_card_inter",
+      "mathlib:Finset.card_product"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.c",
+     "kind": "theorem",
+     "name": "Nonstandard.IsHyperfinite.finite_iff",
+     "statement": "X is finite iff |X| ∈ ℕ, then |X| = #X; along countably incomplete U, {0, …, N} with N infinite is hyperfinite and infinite.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Example 2.56 and Definitions 2.57–2.58, p. 18"
+     },
+     "prerequisites": [
+      "target:3.5.a",
+      "target:1.2.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.d",
+     "kind": "theorem",
+     "name": "Nonstandard.IsHyperfinite.exists_max",
+     "statement": "For a linear order of A, nonempty hyperfinite subsets of *A have least and greatest elements; internal F : X → *ℝ on nonempty hyperfinite X attains its extrema.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "X nonempty hyperfinite"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Proposition 2.59, p. 18"
+     },
+     "prerequisites": [
+      "target:3.5.a",
+      "target:2.3.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.e",
+     "kind": "theorem",
+     "name": "Nonstandard.exists_near_sup",
+     "statement": "For internal nonempty X and internal F : X → *ℝ bounded above, s = sup F(X) exists and F(x) > s − ε for some x, for every ε > 0.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "X internal nonempty",
+      "F internal bounded above"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Extrema.lean: nearMax_exists (analogue in its universe; statement written here)"
+     },
+     "prerequisites": [
+      "target:2.3.c",
+      "target:2.3.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "Nonstandard.hsum",
+     "statement": "For hyperfinite X = [S] and internal F given by F_i : S(i) → ℝ, Σ_X F = [i ↦ Σ_(a∈S(i)) F_i(a)]; averages E_X and weighted sums Σ_X wF with mass m(w) = Σ_X w.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "X hyperfinite",
+      "F internal"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definition 2.64 and Remark 2.65, p. 19"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "target:2.3.a"
+     ],
+     "api": [
+      {
+       "name": "hsum_eq_star",
+       "role": "characterisation",
+       "statement": "Σ_X F is the value of the hyper-extension of the finite-sum map."
+      },
+      {
+       "name": "hsum_of_finite",
+       "role": "compatibility",
+       "statement": "for finite X it is the ordinary sum"
+      }
+     ],
+     "tests": [
+      {
+       "name": "hsum_empty",
+       "kind": "degenerate",
+       "statement": "The sum over ∅ is 0."
+      },
+      {
+       "name": "hsum_principal",
+       "kind": "degenerate",
+       "statement": "For U principal at i₀ the sum is the finite sum at i₀."
+      }
+     ]
+    },
+    {
+     "id": "3.6.a",
+     "kind": "theorem",
+     "name": "Nonstandard.hsum_partialSums",
+     "statement": "The sum is well defined, equals the hyper-extension of the finite-sum map at (X, F), is the ordinary sum for finite X, and Σ_(n≤N) *a(n) = *s(N) for partial sums s.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definition 2.64 and Remark 2.65, p. 19"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "target:1.1.a",
+      "target:1.2.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6.b",
+     "kind": "theorem",
+     "name": "Nonstandard.hsum_add",
+     "statement": "Linearity, constants Σ_X c = c|X|, monotonicity, triangle inequality, Σ|F| ≤ |X| max|F|, weighted Cauchy–Schwarz (Σ wFG)² ≤ Σ wF² Σ wG², union–intersection, reindexing, telescoping, min ≤ E ≤ max.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "X hyperfinite",
+      "F, G internal",
+      "w ≥ 0 internal"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definition 2.64, p. 19 (the sum; laws written here)"
+     },
+     "prerequisites": [
+      "target:3.6.a",
+      "mathlib:Finset.sum_add_distrib",
+      "mathlib:Finset.mul_sum",
+      "mathlib:Finset.sum_const",
+      "mathlib:Finset.sum_le_sum",
+      "mathlib:Finset.abs_sum_le_sum_abs",
+      "mathlib:Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul",
+      "mathlib:Finset.sum_union_inter",
+      "mathlib:Finset.sum_bij",
+      "mathlib:Finset.sum_range_sub"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "telescoping_squares",
+       "kind": "computation",
+       "statement": "Σ_(n<N) (2n + 1) = N²; at N = 3 both sides are 9."
+      },
+      {
+       "name": "counting",
+       "kind": "computation",
+       "statement": "Σ_X 1 = |X|."
+      }
+     ]
+    },
+    {
+     "id": "3.6.c",
+     "kind": "theorem",
+     "name": "Nonstandard.hsum_prod",
+     "statement": "For hyperfinite X, Y and internal F on X × Y, the partial sums are internal and Σ_(X×Y) F equals both iterated sums; averages and product weights likewise.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Remark 2.65, p. 19 (the sum; exchange written here)"
+     },
+     "prerequisites": [
+      "target:3.6.a",
+      "mathlib:Finset.sum_product",
+      "mathlib:Finset.sum_comm"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6.d",
+     "kind": "theorem",
+     "name": "Nonstandard.hsum_addCommMonoid",
+     "statement": "For a commutative monoid M ∈ 𝒮, Σ_X F ∈ *M is defined as in (a); additivity, Σ_X c = |X|·c, union–intersection, reindexing and exchange hold; Σ cF = cΣF for commutative semirings, telescoping for commutative groups, monotonicity for ordered ones, triangle and weighted Cauchy–Schwarz for linearly ordered commutative rings; |X| = Σ_X 1.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "M ∈ 𝒮 a commutative monoid"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Remark 2.65, p. 19 (the sum for real summands; general coefficients written here)"
+     },
+     "prerequisites": [
+      "target:3.6.a",
+      "mathlib:Finset.sum_add_distrib",
+      "mathlib:Finset.sum_union_inter",
+      "mathlib:Finset.sum_bij",
+      "mathlib:Finset.sum_product"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Saturation",
+   "targets": [
+    {
+     "id": "4.7.a",
+     "kind": "theorem",
+     "name": "Nonstandard.countable_saturation",
+     "statement": "If U is countably incomplete, every countable family of internal subsets of one *A with the finite intersection property has a common element.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "U countably incomplete (LengthSpacesAndPointedLimitsDictionary §1.7)"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Definition 8.17, p. 52 (the notion; route written here)"
+     },
+     "prerequisites": [
+      "target:2.3.a",
+      "roadmap:MetricUltraproductsOfNormedRings §5.1",
+      "roadmap:LengthSpacesAndPointedLimitsDictionary §1.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "positive_infinitesimal",
+       "kind": "computation",
+       "statement": "The sets {x : 0 < x < 1/n} give a positive infinitesimal along nonprincipal U on ℕ."
+      }
+     ]
+    },
+    {
+     "id": "4.7.b",
+     "kind": "theorem",
+     "name": "Nonstandard.countable_saturation_iff",
+     "statement": "If U is countably complete, the internal sets {m ≥ n} have the finite intersection property and empty intersection; so (a) holds for every A iff U is countably incomplete.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Proposition 2.41, p. 14"
+     },
+     "prerequisites": [
+      "target:4.7.a",
+      "target:1.2.d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "principal_fails",
+       "kind": "non-example",
+       "statement": "For U principal {m ∈ ℕ : m ≥ n} have the finite intersection property and empty intersection."
+      }
+     ]
+    },
+    {
+     "id": "4.7.c",
+     "kind": "theorem",
+     "name": "Nonstandard.countable_saturation_polynomial",
+     "statement": "For an ordered field K ∈ 𝒮, countably many strict polynomial sign conditions with coefficients in *K that are finitely satisfiable in *K are satisfiable (case of (a)); comparison with Keisler's theorem (SaturationAndQuantifierElimination §0.4) and norm saturation (MetricUltraproductsOfNormedRings §5.3), not used.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "U countably incomplete (LengthSpacesAndPointedLimitsDictionary §1.7)",
+      "K ∈ 𝒮 an ordered field"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Definition 8.17, p. 52 (the notion; statement written here)"
+     },
+     "prerequisites": [
+      "target:4.7.a",
+      "target:2.3.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.8",
+     "kind": "definition",
+     "name": "Nonstandard.Ultrafilter.IsGood",
+     "statement": "λ-saturation of the extension; U is κ⁺-good if every antitone map from finite subsets of κ to U is refined by G_α ∈ U with G_(α_1) ∩ … ∩ G_(α_k) ⊆ f({α_1, …, α_k}).",
+     "hypotheses": [
+      "κ an infinite cardinal",
+      "λ an uncountable cardinal"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definition 2.73, p. 20; GN Definition 8.17, p. 52"
+     },
+     "prerequisites": [
+      "target:2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "good_monotone",
+       "kind": "characterisation",
+       "statement": "A κ′⁺-good ultrafilter is κ⁺-good for κ ≤ κ′, via f(s) = f(s ∩ κ)."
+      }
+     ]
+    },
+    {
+     "id": "4.8.a",
+     "kind": "theorem",
+     "name": "Nonstandard.isSaturated_of_isGood",
+     "statement": "If U is countably incomplete and κ⁺-good, the extension is κ⁺-saturated.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "U countably incomplete (LengthSpacesAndPointedLimitsDictionary §1.7)",
+      "U κ⁺-good"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definition 2.73, p. 20 (the notion; statement and route written here)"
+     },
+     "prerequisites": [
+      "target:4.8",
+      "target:2.3.a",
+      "roadmap:LengthSpacesAndPointedLimitsDictionary §1.7"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.8.b",
+     "kind": "theorem",
+     "name": "Nonstandard.IsSaturated.card_gt",
+     "statement": "If the extension is κ⁺-saturated, every infinite internal set has more than κ elements; along nonprincipal U on ℕ the extension is not 𝔠⁺-saturated and U is not 𝔠⁺-good.",
+     "hypotheses": [
+      "the extension κ⁺-saturated"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definition 2.73, p. 20 (the notion; statement written here)"
+     },
+     "prerequisites": [
+      "target:4.8",
+      "target:2.3.c",
+      "target:3.5.c",
+      "target:4.8.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "not_c_plus_saturated",
+       "kind": "non-example",
+       "statement": "The 𝔠 sets *ℕ ∖ {x} have the finite intersection property and no common element."
+      }
+     ]
+    },
+    {
+     "id": "4.9.a",
+     "kind": "theorem",
+     "name": "Nonstandard.IsSaturated.exists_internal_extension",
+     "statement": "Comprehension: in a λ-saturated extension, a map f_0 : X_0 → Y with X_0 ⊆ X, #X_0 < λ, X, Y internal and Y ≠ ∅ or X = ∅ extends to an internal F : X → Y.",
+     "hypotheses": [
+      "the extension λ-saturated, λ uncountable",
+      "Y ≠ ∅ or X = ∅"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Theorem 8.21, p. 52 (printed without the condition on Y)"
+     },
+     "prerequisites": [
+      "target:4.8",
+      "target:2.3.a",
+      "target:2.3.b",
+      "target:2.3.c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "condition_on_Y",
+       "kind": "non-example",
+       "statement": "X ≠ ∅ = Y admits no map X → Y at all."
+      }
+     ]
+    },
+    {
+     "id": "4.9.b",
+     "kind": "theorem",
+     "name": "Nonstandard.countable_comprehension",
+     "statement": "In an ℵ₁-saturated extension every sequence in an internal Y extends to an internal map *ℕ → Y; likewise for sequences of internal sets.",
+     "hypotheses": [
+      "the extension ℵ₁-saturated"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Definition 8.22 and Corollary 8.23, p. 53; DGL Exercise 2.72, p. 20"
+     },
+     "prerequisites": [
+      "target:4.9.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.9.c",
+     "kind": "theorem",
+     "name": "Nonstandard.IsSaturated.exists_hyperfinite_superset",
+     "statement": "Hyperfinite approximation: in a λ-saturated extension, X_0 ⊆ X internal with #X_0 < λ lies in a hyperfinite H ⊆ X.",
+     "hypotheses": [
+      "the extension λ-saturated"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Theorem 8.28, p. 54; DGL Proposition 2.75, p. 21"
+     },
+     "prerequisites": [
+      "target:4.8",
+      "target:3.5.a",
+      "target:2.3.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.9.d",
+     "kind": "theorem",
+     "name": "Nonstandard.exists_infinite_lower_bound",
+     "statement": "In an ℵ₁-saturated extension, countably many infinite N_m have an infinite common lower bound.",
+     "hypotheses": [
+      "the extension ℵ₁-saturated"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Exercise 8.19, p. 52"
+     },
+     "prerequisites": [
+      "target:4.8",
+      "target:2.3.b"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Standard parts",
+   "targets": [
+    {
+     "id": "5.10.a",
+     "kind": "theorem",
+     "name": "Nonstandard.stdPart_starReal",
+     "statement": "On *ℝ with j = d_ℝ: finite x is infinitely close to j(st x), uniquely; st is an ordered ring map from the finite elements onto ℝ with kernel the infinitesimals; st x = 0 iff x is infinitesimal or infinite; x ≤ j(r) ⟹ st x ≤ r; st x < r ⟹ x < j(r); for countably incomplete U, st x ≤ st y does not give x ≤ y.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Definition 2.1, p. 4, and Theorem 2.6, p. 5; GN Theorem 1.9, p. 6, Exercise 1.10, pp. 6–7, Theorem 1.11, p. 7"
+     },
+     "prerequisites": [
+      "target:1.2.e",
+      "mathlib:ArchimedeanClass.stdPart",
+      "mathlib:ArchimedeanClass.mk_sub_stdPart_pos",
+      "mathlib:ArchimedeanClass.mk_sub_pos_iff",
+      "mathlib:ArchimedeanClass.stdPart_add",
+      "mathlib:ArchimedeanClass.stdPart_mul",
+      "mathlib:ArchimedeanClass.stdPart_monotoneOn",
+      "mathlib:ArchimedeanClass.stdPart_map_real",
+      "mathlib:ArchimedeanClass.stdPart_eq_zero",
+      "mathlib:ArchimedeanClass.stdPart_le_of_le",
+      "mathlib:ArchimedeanClass.lt_of_stdPart_lt"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "stdPart_values",
+       "kind": "computation",
+       "statement": "st[(−1)^i/(i + 1)] = 0, st[2 + 1/(i + 1)] = 2, st[i] = 0 by Mathlib's convention."
+      }
+     ]
+    },
+    {
+     "id": "5.10.b",
+     "kind": "theorem",
+     "name": "Nonstandard.countablyComplete_iff_const_surjective",
+     "statement": "U is countably complete iff d_ℝ is onto iff *ℝ has no nonzero infinitesimal and no infinite element; finite elements of *ℕ are those of ℕ.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Proposition 2.41, p. 14 (for ℕ; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.10.a",
+      "target:1.2.d",
+      "roadmap:MetricUltraproductsOfNormedRings §3.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.10.c",
+     "kind": "theorem",
+     "name": "Nonstandard.stdPart_eq_lim",
+     "statement": "If x : I → ℝ is bounded U-most, st[x] = lim_U x(i).",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "x bounded for U-most i"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Theorem 2.6, p. 5 (the standard part; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.10.a",
+      "roadmap:MetricUltraproductsOfNormedRings §3.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.10.d",
+     "kind": "theorem",
+     "name": "Nonstandard.stdPart_attains_sup",
+     "statement": "Along countably incomplete U, for internal nonempty X and internal finite-valued F, sup F(X) is finite and x ↦ st F(x) attains st sup F(X); on hyperfinite X an infinitesimal-valued internal F has infinitesimal max |F|.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "U countably incomplete (LengthSpacesAndPointedLimitsDictionary §1.7)",
+      "F internal with finite values"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "Theorem 1.9, p. 6 (the standard part; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.10.a",
+      "target:3.4.e",
+      "target:3.5.e",
+      "target:3.5.d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "attained_sup",
+       "kind": "computation",
+       "statement": "On {1, …, N}, F(n) = n/N, st F attains 1 at n = N."
+      },
+      {
+       "name": "principal_fails",
+       "kind": "non-example",
+       "statement": "For U principal, F(n) = −1/(n + 1) on ℕ does not attain its supremum 0."
+      }
+     ]
+    },
+    {
+     "id": "5.11.a",
+     "kind": "theorem",
+     "name": "Nonstandard.stdPart_hsum_linear",
+     "statement": "For nonempty hyperfinite X, internal w ≥ 0 of finite mass and internal F, G bounded by a real C: I(F) = Σ_X wF is finite with |I(F)| ≤ C m(w), st I is linear with finite coefficients and st I(j c) = c st m(w).",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "X nonempty hyperfinite",
+      "w ≥ 0 internal, m(w) finite",
+      "|F|, |G| ≤ C real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "REval.lean: reval_add (analogue; statement written here)"
+     },
+     "prerequisites": [
+      "target:3.6.b",
+      "target:5.10.a",
+      "mathlib:ArchimedeanClass.stdPart_add",
+      "mathlib:ArchimedeanClass.stdPart_mul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_finite_mass",
+       "kind": "non-example",
+       "statement": "w = 1 and F = 1/N on {1, …, N}: st F = 0 everywhere, I(F) = 1."
+      }
+     ]
+    },
+    {
+     "id": "5.11.b",
+     "kind": "theorem",
+     "name": "Nonstandard.stdPart_hsum_mono",
+     "statement": "st F ≤ st G pointwise implies st I(F) ≤ st I(G); st I(F) depends only on st ∘ F; c ≤ st F ≤ c′ gives c st m(w) ≤ st I(F) ≤ c′ st m(w).",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "the setting of 5.11.a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "REval.lean: reval_mono, reval_res (analogue; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.11.a",
+      "mathlib:ArchimedeanClass.lt_of_stdPart_lt",
+      "mathlib:ArchimedeanClass.stdPart_monotoneOn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "needs_real_bound",
+       "kind": "non-example",
+       "statement": "w = 1/N, F(1) = N, F = 0 elsewhere: st F = 0 everywhere, I(F) = 1."
+      }
+     ]
+    },
+    {
+     "id": "5.11.c",
+     "kind": "theorem",
+     "name": "Nonstandard.stdPart_hsum_cauchySchwarz",
+     "statement": "(st I(FG))² ≤ st I(F²) st I(G²).",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "the setting of 5.11.a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "REval.lean: reval_cs (analogue; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.11.a",
+      "target:3.6.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.11.d",
+     "kind": "theorem",
+     "name": "Nonstandard.stdPart_hsum_comm",
+     "statement": "For a second nonempty hyperfinite Y, weight v of finite mass and internal H bounded by a real: the partial weighted sums are internal and bounded, the iterated weighted sums are equal, and their standard part depends only on st ∘ H.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "the setting of 5.11.a",
+      "Y, v, H as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "REval.lean: reval_comm (analogue; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.11.b",
+      "target:3.6.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.11.e",
+     "kind": "theorem",
+     "name": "Nonstandard.residue_hsum_laws",
+     "statement": "At a convex subring A of *ℝ, with m(w) ∈ A and values in A: I(F) ∈ A, |I(F)| ≤ C m(w), π_A ∘ I is linear over A, monotone in π_A ∘ F, satisfies Cauchy–Schwarz, and the iterated sums have equal residues depending only on π_A ∘ H; at the finite elements these are (a)–(d).",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "A a convex subring of *ℝ",
+      "m(w), F(x), G(x) ∈ A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "REval.lean: reval, reval_res, reval_mono, reval_add, reval_cs, reval_comm (analogues at a scale; statement written here)"
+     },
+     "prerequisites": [
+      "target:0.13.c",
+      "target:0.13.e",
+      "target:3.6.b",
+      "target:3.6.c",
+      "target:3.5.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.11.f",
+     "kind": "theorem",
+     "name": "Nonstandard.residue_hsum_null",
+     "statement": "Internal null sets at A (I(1_N) ∈ m_A) are closed under internal subsets and finite unions; residue inequalities off a null set pass to I; F ≥ 0 with I(F) ∈ m_A lies in m_A off a null set; equality off a null set; nullity passes from A′ ⊇ A to A.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "the setting of 5.11.e"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "REval.lean: reval_mono_on (analogue; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.11.e",
+      "target:0.13.b",
+      "target:0.13.d",
+      "target:2.3.b",
+      "target:1.2.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "null_converse_fails",
+       "kind": "non-example",
+       "statement": "With w = 1/N on {1, …, N}, {1} is null at the finite elements but not at the ring at the scale N."
+      }
+     ]
+    },
+    {
+     "id": "5.11.g",
+     "kind": "theorem",
+     "name": "Nonstandard.residue_hsum_orderedField",
+     "statement": "For an ordered field K ∈ 𝒮, (e) and (f) without (2)–(3) hold at every convex subring of *K; (f)(2)–(3) hold when every positive element of K is a square.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "K ∈ 𝒮 an ordered field",
+      "for (f)(2)–(3): positive elements of K are squares"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Lemmas 3.5.10–3.5.11, p. 148 (convex subrings; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.11.e",
+      "target:5.11.f",
+      "target:3.6.d",
+      "target:0.13.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.12",
+     "kind": "definition",
+     "name": "Nonstandard.density",
+     "statement": "For nonempty hyperfinite X and internal A, δ(A, X) = |A ∩ X|/|X| and d_X(A) = st δ(A, X) ∈ [0, 1].",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "X nonempty hyperfinite"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Notation and Conventions, p. iv"
+     },
+     "prerequisites": [
+      "target:3.5",
+      "target:5.10.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "finite_density",
+       "kind": "compatibility",
+       "statement": "For finite X, d_X(A) = #(A ∩ X)/#X."
+      },
+      {
+       "name": "even_density",
+       "kind": "computation",
+       "statement": "On {1, …, N}, N infinite, the even elements have density 1/2 and each point density 0."
+      }
+     ]
+    },
+    {
+     "id": "5.12.a",
+     "kind": "theorem",
+     "name": "Nonstandard.density_finitelyAdditive",
+     "statement": "d_X is a finitely additive probability on the internal subsets of X.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Notation and Conventions, p. iv (the definition; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.12",
+      "target:3.5.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.12.b",
+     "kind": "theorem",
+     "name": "Nonstandard.density_prod",
+     "statement": "δ(A, X) = E_X 1_A; δ(A × B, X × Y) = δ(A, X)δ(B, Y); δ(C, X × Y) = E_x δ(C_x, Y), so d_(X×Y)(C) depends only on x ↦ d_Y(C_x).",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Notation and Conventions, p. iv (the definition; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.12",
+      "target:3.6.c",
+      "target:5.11.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.12.c",
+     "kind": "theorem",
+     "name": "Nonstandard.density_surjective",
+     "statement": "If |X| is infinite, every r ∈ [0, 1] is a density; positive density forces A ∩ X infinite; finite sets have density 0.",
+     "hypotheses": [
+      "U an ultrafilter on a nonempty set I",
+      "|X| infinite"
+     ],
+     "locator": {
+      "source": "DGL",
+      "where": "Notation and Conventions, p. iv (the definition; statement written here)"
+     },
+     "prerequisites": [
+      "target:5.12",
+      "target:3.5.b",
+      "target:3.5.c",
+      "mathlib:Nat.floor"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.15",
+     "kind": "theorem",
+     "name": "Nonstandard.Extension.transfer_results",
+     "statement": "For every nonstandard extension (𝔐, e): §§2.3(b)–(d), 3.4(c), 3.5(a)–(e) except the second sentence of (c), 3.6(a)–(d), 5.10(a) except its last sentence, 5.11(a)–(g), 5.12(a)–(c) hold; if e is proper also §§2.3(e), 3.4(a), (b), (d), (e), the second sentence of 3.5(c), the last sentence of 5.10(a) and 5.10(d); if e is λ-saturated also the first sentence of 4.8(b) and 4.9(a)–(d); the ultrapower and the elementary substructures of 1.1(d) are instances.",
+     "hypotheses": [
+      "(𝔐, e) a nonstandard extension of 𝒮",
+      "properness or saturation where stated"
+     ],
+     "locator": {
+      "source": "GN",
+      "where": "§8, Theorems 8.11, 8.21 and 8.24–8.28, pp. 50–54 (this generality)"
+     },
+     "prerequisites": [
+      "target:1.14.a",
+      "target:1.14.b",
+      "target:1.14.c",
+      "target:1.14.d",
+      "target:2.3.b",
+      "target:3.4.a",
+      "target:3.5.a",
+      "target:3.6.b",
+      "target:4.7.a",
+      "target:4.8.a",
+      "target:4.9.a",
+      "target:5.10.a",
+      "target:5.11.e",
+      "target:5.12.a",
+      "target:0.13.c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial_extension_not_proper",
+       "kind": "non-example",
+       "statement": "For the identity of 𝔉, §3.4(a) fails for B = ℕ, which is internal: properness cannot be dropped in (b)."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "MetricUltraproductsOfNormedRings",
+   "sections": [
+    "§3.1",
+    "§3.5",
+    "§5.1"
+   ],
+   "what": "limits along an ultrafilter (5.10(c)); countably complete ultrafilters bound every family and attain norms (5.10(b)); the diagonal choice along a countably incomplete filter (4.7(a))"
+  },
+  {
+   "roadmap": "LengthSpacesAndPointedLimitsDictionary",
+   "sections": [
+    "§1.7"
+   ],
+   "what": "countable incompleteness of an ultrafilter and its equivalent forms (1.2(d), 4.7(a), 4.8(a), Conventions)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "what": "§§1.1(a), 1.1(d), 1.1(e) as inputs; its universe is a nonstandard extension in the sense of 1.14(d), so 5.15 applies"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "what": "counterparts in its universe of §§2.3(c), 3.4–3.6, 4.7, 4.9, 5.10(d), 5.11"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "what": "§§2.3 and 3.6, compared"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartV",
+   "what": "§3.5(e), near-maxima, compared"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "what": "§5.11(f), null sets, compared"
+  },
+  {
+   "roadmap": "SimultaneousNearMinimizers",
+   "what": "§4.7(a), compared"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "4.8, saturation along good ultrafilters, compared"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "convex-subrings-of-ordered-fields",
+   "title": "Convex subrings of an ordered field and their ordered residue fields",
+   "neededBy": [
+    "0.13",
+    "5.11.e",
+    "5.11.f",
+    "5.11.g"
+   ],
+   "detail": "The residue laws of 5.11(e)-(g) need: a convex subring of an ordered field is a valuation ring with convex maximal ideal inside (-1, 1); its residue field has a unique order making the residue map monotone, with the two characterisations; nested convex rings have reversed maximal ideals; FiniteResidueField K is isomorphic to R through ofArchimedean j. Mathlib has only the finite elements and their residue field. The filed ValuationsOfOrderedFields, which plans the convex valuation rings of ordered fields, is a board target with no design, not in the merge order and not on main, so it cannot be cited; the facts are stated here at the generality of every ordered field, in a section of their own.",
+   "needs": "The convex subrings of an ordered field as valuation rings with convex maximal ideals and ordered residue fields onto which the residue map is monotone.",
+   "supplier": "NonstandardExtensionsAndTransfer",
+   "section": "Layer 0: Convex subrings of ordered fields, §0.13 (a section of its own; belongs with the convex valuation rings of the valuation theory of ordered fields, the filed ValuationsOfOrderedFields Layer 2)"
+  }
+ ]
+}
