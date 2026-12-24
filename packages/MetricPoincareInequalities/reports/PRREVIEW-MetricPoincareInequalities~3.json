@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetricPoincareInequalities~3",
+  "head": "a83062467a178d8c72a40e98ca31c9af7ac6991f",
+  "pr": 8467,
+  "folder": "MetricPoincareInequalities",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 13 changed lines since 5a4b1f1. Checked: the three small corrections of the previous review (all repaired); the new Scope entry against ContinuousRankLatticesAndFiltrationsPartII §1.2 at its open head (dense criterion restated exactly; completion step of 3.10 is the case D = image of X; CN instance computed); the new T1 definition against all 11 T1 Needs lines; the reworded Check and Dependencies of Layer 1; the title and description against the head (14 roadmap names, none misdescribed). Automatic checks all passed and were rerun: dependency check 0 problems, section check 0 findings, no change outside the folder, no supplier gap, no fingerprint change; Suggested.lean elaborates with 9 sorry warnings only. No seeded-sample target falls in a changed statement.",
+  "text": "8e51f020ef0e47cd",
+  "supplier_gaps": "add"
+ }
+}
