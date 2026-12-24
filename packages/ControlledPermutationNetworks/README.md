@@ -9,7 +9,7 @@ The headline theorems:
 - *Generation.* Let W be finite with n ≥ 1 elements. Every word in gates acting on fewer than n bits is an even permutation of Bits(W). The NOT, CNOT and Toffoli gates of W generate the symmetric group of Bits(W) when n ≤ 3 and its alternating group when n ≥ 4, and with one borrowed bit they give every permutation of Bits(W).
 - *Rearrangeable networks.* For n ≥ 1, every finite set of at most 2^n points carries a rearrangeable network of depth 2n − 1. On n bits, every permutation is a product of 2n − 1 toggles, of the bits n, …, 2, 1, 2, …, n in the order in which they act, each controlled by a function of the other bits; after a normalisation the corresponding network on N = 2^n points has N log₂ N − N + 1 switches, against the lower bound ⌈log₂ N!⌉ for every rearrangeable network on N points.
 - *Borrowed bits.* For m ≥ 3, on 2m − 1 bits the toggle of one bit controlled by the product of m others is a word of 4(m − 2) Toffoli gates in which the remaining m − 2 bits are borrowed; for k ≥ 5, on k + 2 bits the toggle controlled by the product of k bits is a word of 8(k − 3) Toffoli gates with one borrowed bit.
-- *Tables.* Let A be a set of at most 2^m addresses, S a finite scratch set whose size is divisible by 2^(m(m+1)), and X a set of at most 2^n points, n ≥ 1. For every family (π_a)_(a∈A) of permutations of X there is one sequence of (2n − 1)(m + 1)(2m + 1) permutations of S × X, each a permutation of the scratch alone or a permutation of X controlled by the scratch, such that for every a the permutation (s, x) ↦ (s, π_a(x)) is the ordered product of a subsequence of it.
+- *Tables.* Let A be a set of at most 2^m addresses, S a finite scratch set whose size is divisible by 2^(m(m+1)), and X a set of at most 2^n points, n ≥ 1. For every family (π_a)_(a∈A) of permutations of X there is one sequence of (2n − 1)(m + 1)(2m + 1) permutations of S × X, each a permutation of the scratch alone or a permutation of X controlled by the scratch, such that for every a the permutation (s, x) ↦ (s, π_a(x)) is the ordered product of a subsequence of it that omits only permutations of the scratch alone: the controlled permutations are applied at every address, and the address chooses only which permutations of the scratch are applied.
 
 The roadmap builds on Mathlib's permutations and signs, Hall's theorem, Galois fields and Lagrange interpolation. FiniteTwoTransitiveGroups gives the 3-transitivity of the affine group of 𝔽₂^n, which turns one 3-cycle made of gates into all of them. Comparator networks, from ComparisonSortingAndSelection and their Tau Ceti realisation, are read here as rearrangeable networks, and BooleanCircuitsAndBitArithmetic receives words of gates as circuits.
 
@@ -60,11 +60,11 @@ Let W be a set. Prove: the permutations of Bits(W) that act within some finite I
 
 Route: by 1.1, P_I ⊆ P_(I∪J) ⊇ P_J and each P_I is a subgroup, so the directed union is a subgroup; for finite W take I = W. When W is infinite, x ↦ x + 1 violates (B1) for every finite I, at a bit outside I. (Written here. OAI26lib: ShaFiniteness/Flags/Gate.lean, Gate and its group structure, for W = ℕ.)
 
-*Needs:* §1.1.
+*Needs:* §1.1; §1.3 (for the Check only).
 
 **Checks.**
 
-- For W = ℕ, the toggle of bit 0 controlled by bit 5 lies in P_({0, 5}) and so in FW(ℕ). The permutation x ↦ x + 1 does not, and neither does the relabelling σ♯ of 1.3 for the permutation σ of ℕ that exchanges 2j and 2j + 1 for every j: it sends e_(2j) to e_(2j+1), so it fails (B1) at bits outside any finite I.
+- For W = ℕ, the permutation x ↦ x + x(5)·e_0, which changes bit 0 exactly when bit 5 is 1, lies in P_({0, 5}) and so in FW(ℕ). The permutation x ↦ x + 1 does not, and neither does the relabelling σ♯ of 1.3 for the permutation σ of ℕ that exchanges 2j and 2j + 1 for every j: it sends e_(2j) to e_(2j+1), so it fails (B1) at bits outside any finite I.
 
 ### 1.3 Copies along injections and relabellings
 
@@ -105,11 +105,11 @@ Route: the condition says that x|s ↦ g(x)|s is a well-defined injective map of
 
 ### Examples
 
-On W = {1, 2, 3}, the Toffoli gate of bit 1 controlled by bits 2 and 3 (2.2) acts within {1, 2, 3} and within no smaller set; it descends to {2, 3}, with the identity as its action, and to {1, 2, 3}, with itself as its action. Its copy along the injection {1, 2, 3} → {1, …, 5}, i ↦ i + 2, is the Toffoli gate of bit 3 controlled by bits 4 and 5.
+On W = {1, 2, 3}, the permutation x ↦ x + x(2)x(3)·e_1, which 2.2 calls the Toffoli gate of bit 1 controlled by bits 2 and 3, acts within {1, 2, 3} and within no smaller set; it descends to {2, 3}, with the identity as its action, and to {1, 2, 3}, with itself as its action. Its copy along the injection {1, 2, 3} → {1, …, 5}, i ↦ i + 2, is x ↦ x + x(4)x(5)·e_3, the Toffoli gate of bit 3 controlled by bits 4 and 5.
 
 ### Dependencies
 
-Mathlib only: `Equiv.Perm`, `ZMod`. Sections 1.2, 1.3 and 1.4 each need 1.1.
+Mathlib only: `Equiv.Perm`, `ZMod`. Sections 1.2, 1.3 and 1.4 each need 1.1. The Check of 1.2 uses 1.3.
 
 ## Layer 2: toggles and controlled permutations
 
@@ -223,7 +223,7 @@ Route: 3.1 with f = v_1 ⋯ v_(k_1) and g = v_(k_1+1) ⋯ v_k writes the C^k-NOT
 **Checks.**
 
 - Computed on all states for k = 3, …, 9 on k + 2 bits: 4, 10, 16, 24, 32, 40 and 48 gates (for k = 5: k_1 = 3, k_2 = 2).
-- The construction does not give 8(k − 3) below k = 5: at k = 3 that count is 0, while a word of no gates is the identity; at k = 4 the construction gives 10, while the count 8 is attained by another word: with A the Toffoli gate of t by b, v_1, C that of b by t, v_2, D that of t by v_3, v_4 and B = C D C, the word (A B)² of 8 gates is the C⁴-NOT, computed on all 64 strings.
+- The construction does not give 8(k − 3) below k = 5: at k = 3 that count is 0, while a word of no gates is the identity; at k = 4 the construction gives 10, while the count 8 is attained by another word: with A the Toffoli gate of t by b, v_1, C that of b by t, v_2, D that of t by v_3, v_4 and B = C D C, the word (A B)² of 8 gates is the C⁴-NOT, computed on all 64 strings, and no word of fewer than 8 Toffoli gates on the six bits is the C⁴-NOT (exhaustive search). For k = 3 no word of fewer than 4 Toffoli gates on the five bits is the C³-NOT (exhaustive search).
 
 ### Examples
 
@@ -272,7 +272,7 @@ Route: affine permutations form a subgroup and the gates are affine. Conversely,
 
 ### 4.3 Generation
 
-Let W be finite with n = |W| ≥ 1. Prove: for n ≤ 3 every permutation of Bits(W), and for n ≥ 4 every even permutation of Bits(W), is a word in the NOT, CNOT and Toffoli gates of W (all choices of target and controls). So these gates generate Sym(Bits W) for n ≤ 3 and the alternating group of Bits(W) (Mathlib `alternatingGroup`) for n ≥ 4 (`closure_gates_eq_top`, `closure_gates_eq_alternatingGroup`).
+Let W be finite with n = |W| ≥ 1. Prove: for n ≤ 3 every permutation of Bits(W), and for n ≥ 4 every even permutation of Bits(W), is a word in the NOT, CNOT and Toffoli gates of W (all choices of target and controls). So these gates generate Sym(Bits W) for n ≤ 3 and the alternating group of Bits(W) (Mathlib `alternatingGroup`) for n ≥ 4 (`closure_gates_eq_top`, `closure_gates_eq_alternatingGroup`). The standing hypothesis n ≥ 1 excludes only a case in which the first statement holds: for W empty, Bits(W) is one point.
 
 (Shende et al., Theorem 33, p. 17, with Lemma 11, p. 8, for the inclusion in the alternating group.)
 
@@ -294,7 +294,7 @@ The source's proof, in outline: NOT gates on the bits where π(0) is 1, applied 
 
 Let W be finite with n = |W| ≥ 1, w ∉ W and π ∈ Sym(Bits W). Prove: the extension of π to Bits(W ∪ {w}), which acts as π on the bits of W and fixes w, is a word in the NOT, CNOT and Toffoli gates of W ∪ {w}; the bit w is borrowed by it.
 
-By 1.1 these extensions are exactly the permutations of Bits(W ∪ {w}) acting within W. In that form (`mem_closure_gates_of_actsWithin_compl_singleton`): for a finite set W′ of at least two bits and w ∈ W′, every permutation of Bits(W′) acting within W′ ∖ {w} is a word in the gates of W′.
+By 1.1 these extensions are exactly the permutations of Bits(W ∪ {w}) acting within W. In that form (`mem_closure_gates_of_actsWithin_compl_singleton`): for a finite set W′ of at least two bits and w ∈ W′, every permutation of Bits(W′) acting within W′ ∖ {w} is a word in the gates of W′. The bound |W′| ≥ 2, which is n ≥ 1, excludes only a case in which this holds: for W′ = {w} a permutation acting within ∅ is the identity (1.1).
 
 Route: if n + 1 ≤ 3, by 4.3 for W ∪ {w}. If n + 1 ≥ 4, the extension acts within W ≠ W ∪ {w} (1.1), so it is even by 4.1, and 4.3 applies. (Shende et al., Corollary 13, p. 9: every permutation is computed with at most one wire of temporary storage.)
 
@@ -342,7 +342,7 @@ Let Y be finite and p ∈ Sym(Y × 𝔽₂). Prove:
 
 Route: let t(y) be the set of the first coordinates of p(y, 0) and p(y, 1). For s ⊆ Y, p maps s × 𝔽₂ injectively into (⋃_(y∈s) t(y)) × 𝔽₂, so |s| ≤ |⋃_(y∈s) t(y)|; by Hall's theorem (Mathlib `Finset.all_card_le_biUnion_card_iff_existsInjective'`) some injective g : Y → Y has g(y) ∈ t(y), and g is a bijection as Y is finite. In the language of graphs, the bipartite multigraph with one edge from y to the first coordinate of p(y, b) for each (y, b) is 2-regular, and g is a perfect matching of it. Choose l(y) with p(y, l(y)) = (g(y), β(y)) and put r(g(y)) = β(y). Then c(y, 0) = τ_r(g(y), β(y)) = (g(y), 0), so the points (y, 0) fill Y × {0}, and the bijection c maps Y × {1} onto Y × {1}. For the second claim, τ_(r+1) p τ_(l+1) = τ_1 c τ_1, and τ_1 conjugates c to a permutation that keeps the second coordinate. For the third, c(y_0, b_0 + l(y_0)) = τ_r(p(y_0, b_0)) = (y_0, b_0 + r(y_0)), and its second coordinate is b_0 + l(y_0); then apply the second claim with the constant l(y_0). (Pippenger, Theorem 2.1, pp. 2–3, colours the same 2-regular bipartite multigraph with two colours. OAI26lib: Lookup/Bisect.lean, pairing, the first claim by Mathlib's Hall theorem, and route, the third claim for a permutation of Y × 𝔽₂ less at most one point, with toggles restricted to the complete pairs.)
 
-*Needs:* §2.1; Mathlib `Finset.all_card_le_biUnion_card_iff_existsInjective'`.
+*Needs:* §2.1; §2.2 (for the first Check only); Mathlib `Finset.all_card_le_biUnion_card_iff_existsInjective'`.
 
 **Checks.**
 
@@ -389,11 +389,11 @@ Let W = {1, …, n} with n ≥ 1, and T_(j,h) as in 2.2, for h : Bits(W ∖ {j})
 
 Route: induction on n. For n = 1, π is the identity or the NOT, T_(1,h_1) with h_1 constant. For n ≥ 2 apply 5.1 to Bits(W) = Bits({1, …, n − 1}) × 𝔽₂, the last factor being the bit n, with no missing point: τ_z = T_(n,z), and the second claim of 5.1 at y_0 = 0 gives l_n(0) = 0. By induction each c_b is such a product on Bits({1, …, n − 1}), normalised; a toggle of a bit j < n does not change the bit n, so the toggle of j controlled by x ↦ (the function for c_b at b = x(n)) performs the two factorisations together, normalised on each half. For generation, a permutation acting within a finite I is the extension of a permutation of Bits(I) (1.1), and the extension of a toggle of Bits(I) controlled by bits of I is a toggle controlled by bits of I; conversely such toggles act within finite sets (2.2). (Kannan, Section II, describes the network of this shape on N = 2^n points, two outer stages of 2 × 2 switching elements joined to two such networks on N/2 points, 2 log N − 1 stages in all, as the Beneš network, and calls it rearrangeable. The statement for controlled toggles and its route are written here.)
 
-*Needs:* §§1.1, 1.2, 2.2 and 5.1.
+*Needs:* §§1.1, 1.2, 2.2 and 5.1; §5.2 (for the Check only).
 
 **Checks.**
 
-- For n = 2 the factorisation reads π = T_(2,r_2) T_(1,h_1) T_(2,l_2) with l_2(x) = 0 when x(1) = 0. The network of the six switches of the three toggles realises all 24 permutations of Bits({1, 2}), and so does its normalisation, five switches with 32 settings.
+- For n = 2 the factorisation reads π = T_(2,r_2) T_(1,h_1) T_(2,l_2) with l_2(x) = 0 when x(1) = 0. Each toggle of bit j is a setting of the layer of the two switches {x, x + e_j} with x(j) = 0; the network of the three layers of the three toggles, six switches, realises all 24 permutations of Bits({1, 2}), and so does its normalisation, five switches with 32 settings.
 
 ### 5.5 Switch counts
 
@@ -417,7 +417,7 @@ Prove: a network with s switches realises at most 2^s permutations, so a rearran
 
 Route: the products g_1 ⋯ g_L take at most Π_i |E(Λ_i)| = 2^s values (5.2). (Pippenger, Theorem 2.2, p. 3, the same count for connectors, directed acyclic graphs with N inputs and N outputs realising every one-to-one correspondence by vertex-disjoint paths: at least (N/4)·log N edges for N ≥ 4 a power of 2, from 2^c ≥ N! for c edges; it counts edges, not switches.)
 
-*Needs:* §5.2; Mathlib `Nat.clog`, `Nat.card_perm`.
+*Needs:* §5.2; §5.5 (for the Check only); Mathlib `Nat.clog`, `Nat.card_perm`.
 
 **Checks.**
 
@@ -461,7 +461,7 @@ For X = Bits({1, 2}), with ι reading the second coordinate as bit 2, the networ
 
 ### Dependencies
 
-Layers 1 and 2: 5.1 and 5.2 use 2.1; 5.4 uses 1.1, 1.2 and 2.2. Within the layer, 5.3 uses 5.1 and 5.2, 5.4 uses 5.1, 5.5 uses 5.2 and 5.4, 5.6 uses 5.2, 5.7 uses 5.2 and 5.3, and 5.8 uses 5.2, 5.3 and 5.7. Mathlib: `Finset.all_card_le_biUnion_card_iff_existsInjective'`, `Equiv.swap`, `Subgroup.closure`, `Nat.clog`, `Nat.card_perm`.
+Layers 1 and 2: 5.1 and 5.2 use 2.1; 5.4 uses 1.1, 1.2 and 2.2; the first Check of 5.1 uses 2.2. Within the layer, 5.3 uses 5.1 and 5.2, 5.4 uses 5.1 (and 5.2 for its Check), 5.5 uses 5.2 and 5.4, 5.6 uses 5.2 (and 5.5 for its Check), 5.7 uses 5.2 and 5.3, and 5.8 uses 5.2, 5.3 and 5.7. Mathlib: `Finset.all_card_le_biUnion_card_iff_existsInjective'`, `Equiv.swap`, `Subgroup.closure`, `Nat.clog`, `Nat.card_perm`.
 
 ## Layer 6: address-selected words and decoders
 
@@ -474,7 +474,7 @@ Let A be a finite set (addresses), S a set (scratch) and X a set (data). A *gate
 Prove:
 
 - The family with every h_a = 1 is a selected move (A′ = ∅), so a word of length L is also a word of every length L′ ≥ L. Concatenating words of lengths L and L′ gives a word of length L + L′, and the inverse family (P_a^(−1))_a of a word of length L is a word of length L, read backwards with inverted gates.
-- A word of length L is a sequence of L fixed permutations of S × X, each a scratch move or a controlled permutation, with P_a the ordered product of a subsequence chosen by a.
+- A word of length L is a sequence of L fixed permutations of S × X, each a scratch move or a controlled permutation, with P_a the ordered product of a subsequence chosen by a. More precisely, a family (P_a)_(a∈A) is a word of length L exactly when there are such a sequence and, for each a, a subsequence that omits only scratch moves, with P_a its ordered product: a controlled permutation is applied at every address, and the address chooses only which scratch moves are applied.
 - Carrying along g ↦ g × id_X (2.3) turns a word of selected moves of S into a word of selected moves of S × X of the same length.
 
 Route: direct from the definitions. (Written here. OAI26lib: Lookup/Sequence.lean, Steps, words of gate families, and Click, families with one value other than 1; Lookup/Compile.lean, Gate, the two kinds of gate families.)
@@ -484,6 +484,7 @@ Route: direct from the definitions. (Written here. OAI26lib: Lookup/Sequence.lea
 **Checks.**
 
 - The family with P_a = g × id_X for every a is a word of length 1 (A′ = A). For A = {a, b} and X nonempty, the family with P_a = g_a × id_X and P_b = g_b × id_X, where g_a and g_b are distinct and both different from 1, is no word of length 1: g ↦ g × id_X is injective (2.3), so P_a and P_b are distinct and both different from 1, while a selected move takes at most one value other than 1, and a controlled permutation the same value at every address. For X empty, Sym(S × X) is trivial, P_a = P_b = 1, and the family is a selected move with A′ = ∅.
+- Omitting a controlled permutation is not allowed. For S a single point every scratch move is 1, so every word is one permutation, the same at every address. For A = {a, b} and g ≠ 1 in Sym(X), the family P_a = id_S × g, P_b = 1 is therefore no word of any length, although it is the product of a subsequence of the one-step sequence ctl(s ↦ g) for each address (taken at a, omitted at b).
 
 ### 6.2 Decoders and the compilation of an additive layer
 
@@ -503,7 +504,7 @@ Route: for each i, Q_i(a) = (μ_(i,a)^(−1) × id_X)·ctl(φ ∘ ρ_i)·(μ_(i,
 
 **Checks.**
 
-- Computed, with the decoders of 7.2 for m = 1, 2, 3, A of 2^m addresses, X of four points and φ with values in a group of order 4 and exponent 2: for every address and every scratch state the word, of length (m + 1)(2m + 1) = 6, 15, 28, acts on X as φ(δ_a) and restores the scratch.
+- Computed, with the decoders that 7.2 constructs for m = 1, 2, 3 taken as test data (7.2 rests on 6.2, which does not need it), A of 2^m addresses, X of four points and φ with values in a group of order 4 and exponent 2: for every address and every scratch state the word, of length (m + 1)(2m + 1) = 6, 15, 28, acts on X as φ(δ_a) and restores the scratch.
 - If A and S are nonempty, every (m, r)-decoder for A on S has r ≥ 1, since the empty sum is 0 ≠ δ_a. For S empty, (M2) holds vacuously, and so does the compilation, Sym(∅ × X) being trivial.
 
 ### Examples
@@ -522,7 +523,7 @@ Decoders from Lagrange interpolation along lines over a finite field of characte
 
 Let m ≥ 0, K a finite field of characteristic 2 with |K| ≥ m + 2, A a finite set with |A| ≤ 2^m, and S a finite set whose size is divisible by |K|^m. Prove: there is an (m, m + 1)-decoder for A on S.
 
-Route: as |S| = |K^m × T| for a set T, build the decoder on K^m × T and carry it to S along a bijection, which keeps selected moves. Fix an injection a ↦ β(a) of A into the vectors of K^m with entries 0 and 1, and put χ_a(x) = Π_(j=1..m) (x_j if β(a)_j = 1, 1 − x_j otherwise), so that χ_a(β(b)) is 1 if a = b and 0 otherwise. Choose distinct nonzero t_0, …, t_m ∈ K, possible as |K| − 1 ≥ m + 1, and let w_i be the value at 0 of the Lagrange basis polynomial of t_i for these nodes (Mathlib `Lagrange.basis`). For x, y ∈ K^m, t ↦ χ_a(x + t·y) is a polynomial of degree at most m, hence equal to its interpolation at the m + 1 nodes (Mathlib `Lagrange.eq_interpolate`); at t = 0, Σ_i w_i·χ_a(x + t_i·y) = χ_a(x). Let λ : K → 𝔽₂ be 𝔽₂-linear with λ(1) = 1 (Mathlib `Module.Projective.exists_dual_eq_one`). Put ρ_i(y, θ)(b) = λ(w_i·χ_b(t_i·y)) and μ_(i,a)(y, θ) = (y + t_i^(−1)·β(a), θ). Then Σ_i ρ_i(μ_(i,a)(y, θ))(b) = λ(Σ_i w_i·χ_b(β(a) + t_i·y)) = λ(χ_b(β(a))) = δ_a(b), which is (M2). μ_(i,a) is the product over j of the translation by t_i^(−1) in the coordinate j, selected on the addresses with β(a)_j = 1, and μ_(i,a)^(−1) = μ_(i,a) because K has characteristic 2: (M1). (Written here; the interpolation along a line is the device of local decoding of Reed–Muller codes. OAI26lib: Lookup/Line.lean, recover, the interpolation identity at 0, and field_mask, the decoder on K^m × T.)
+Route: as |S| = |K^m × T| for a set T, build the decoder on K^m × T and carry it to S along a bijection, which keeps selected moves. Fix an injection a ↦ β(a) of A into the vectors of K^m with entries 0 and 1, and put χ_a(x) = Π_(j=1..m) (x_j if β(a)_j = 1, 1 − x_j otherwise), so that χ_a(β(b)) is 1 if a = b and 0 otherwise. Choose distinct nonzero t_0, …, t_m ∈ K, possible as |K| − 1 ≥ m + 1, and let w_i be the value at 0 of the Lagrange basis polynomial of t_i for these nodes (Mathlib `Lagrange.basis`). For x, y ∈ K^m, t ↦ χ_a(x + t·y) is a polynomial of degree at most m, hence equal to its interpolation at the m + 1 nodes (Mathlib `Lagrange.eq_interpolate`); at t = 0, Σ_i w_i·χ_a(x + t_i·y) = χ_a(x). Let λ : K → 𝔽₂ be 𝔽₂-linear with λ(1) = 1 (Mathlib `Module.Projective.exists_dual_eq_one`). Put ρ_i(y, θ)(b) = λ(w_i·χ_b(t_i·y)) and μ_(i,a)(y, θ) = (y + t_i^(−1)·β(a), θ); the m + 1 maps ρ_i and permutations μ_(i,a) of the decoder are indexed here by the nodes, i = 0, …, m, where 6.2 writes 1, …, r. Then Σ_i ρ_i(μ_(i,a)(y, θ))(b) = λ(Σ_i w_i·χ_b(β(a) + t_i·y)) = λ(χ_b(β(a))) = δ_a(b), which is (M2). μ_(i,a) is the product over j of the translation by t_i^(−1) in the coordinate j, selected on the addresses with β(a)_j = 1, and μ_(i,a)^(−1) = μ_(i,a) because K has characteristic 2: (M1). (Written here. OAI26lib: Lookup/Line.lean, recover, the interpolation identity at 0, and field_mask, the decoder on K^m × T.)
 
 *Needs:* §§6.1 and 6.2; Mathlib `Lagrange.basis`, `Lagrange.eq_interpolate`, `Module.Projective.exists_dual_eq_one`, `CharP`.
 
@@ -548,24 +549,27 @@ Route: 7.1 with K the field with 2^(m+1) elements (Mathlib `GaloisField 2 (m + 1
 
 Let m ≥ 0, A a finite set with |A| ≤ 2^m, S a finite set whose size is divisible by 2^(m(m+1)), and X a finite set with |X| ≤ 2^n, n ≥ 1. Prove:
 
-- For every family (π_a)_(a∈A) in Sym(X) there is a rearrangeable network of depth 2n − 1 on X (5.3) such that (id_S × π_a)_(a∈A) is a word of length (2n − 1)(m + 1)(2m + 1) in whose controlled permutations ctl(q) every q(s) lies in the setting group E(Λ_j) of one of its layers. Read as in 6.1: one sequence of (2n − 1)(m + 1)(2m + 1) permutations of S × X, each a scratch move or such a controlled permutation, has every id_S × π_a as the ordered product of a subsequence (`exists_table_sequence`).
+- For every family (π_a)_(a∈A) in Sym(X) there is a rearrangeable network of depth 2n − 1 on X (5.3) such that (id_S × π_a)_(a∈A) is a word of length (2n − 1)(m + 1)(2m + 1) in whose controlled permutations ctl(q) every q(s) lies in the setting group E(Λ_j) of one of its layers. Read as in 6.1: one sequence of (2n − 1)(m + 1)(2m + 1) permutations of S × X, each a scratch move or such a controlled permutation, has every id_S × π_a as the ordered product of a subsequence that omits only scratch moves; the controlled permutations are applied at every address, and the address chooses only which scratch moves are applied (`exists_table_sequence`).
 - If every π_a keeps a map κ on X, every q(s) keeps κ, with the same length. If every π_a respects the fibres of κ, every q(s) respects them, with length 2(2n − 1)(m + 1)(2m + 1).
 - More generally, the same holds with (m + 1)(2m + 1) replaced by r(2m + 1) for every finite A, S for which an (m, r)-decoder for A on S exists; with 7.1 this allows any S whose size is divisible by |K|^m for a finite field K of characteristic 2 with |K| ≥ m + 2.
 
 Route: 5.3 and 5.7, or 5.8 for κ, give homomorphisms φ_1, …, φ_L into the setting groups with π_a = φ_1(δ_a) ⋯ φ_L(δ_a); then 6.2 with the decoder of 7.2, or of 7.1, for which r = m + 1. (Written here. OAI26lib: Lookup/Compile.lean, lookup, the form with 4n(m + 1)(2m + 1) steps in both partition cases, the 2n layers that keep κ being padded to 4n; Lookup/H.lean, hlookup, the form carried to that library's internal sets.)
 
-*Needs:* §§5.3, 5.7, 5.8, 6.2, 7.1 and 7.2.
+*Needs:* §§5.3, 5.7, 5.8, 6.1, 6.2, 7.1 and 7.2.
 
 **Checks.**
 
 - For m = 0 the table has at most one address, and the word is 2n − 1 controlled permutations, each constant in s: the factorisation of π_a by 5.3.
 - For n = 1, |X| ≤ 2 and the word has length (m + 1)(2m + 1): one setting group, {1, (x_1 x_2)}, and the decoder selects for each address whether the exchange is applied.
+- The scratch is needed because an address may omit only scratch moves. For |S| = 1 every scratch move is 1, so a word is one permutation at every address, and A = {a, b}, m = 1, X = {x_1, x_2}, π_a = 1, π_b = (x_1 x_2) has no word, while |S| = 1 is not divisible by 2^2. If addresses could also omit controlled permutations, no scratch would be needed for small n: for n = 2 and m = 1 the six transpositions of the network ({1, 2}, {3, 4}), ({1, 3}, {2, 4}), ({1, 2}, {3, 4}) on four points, one per step as controlled permutations constant in s, padded by identities to the 18 steps allowed, give all 24 permutations as products of subsequences (computed), with |S| = 1 and 24 > 2^m addresses.
 
 ### 7.4 A fixed sequence for a finite set of bit permutations
 
 Let I be a finite set with |I| ≥ 1, ℱ a finite set of permutations of Bits(I), m ≥ 0 with |ℱ|·2^|I| ≤ 2^m, and D a set of m(m + 1) bits outside I. Prove: there is a sequence h_1, …, h_L, L = (2|I| − 1)(m + 1)(2m + 1), of permutations of Bits(D ∪ I) = Bits(D) × Bits(I), each a scratch move of Bits(D) or a Bits(D)-controlled permutation of Bits(I), such that for every g ∈ ℱ and every s ⊆ I to which g descends (1.4), the extension to D ∪ I of the action g_s is the ordered product of a subsequence of h_1, …, h_L.
 
-Equivalently, by 1.4: for every g ∈ ℱ, every s ⊆ I and every permutation p of Bits(I) that acts within s and agrees with g on the bits of s, the permutation id × p of Bits(D) × Bits(I) is the ordered product of a subsequence; for then g descends to s, since g(x)|s = p(x)|s depends only on x|s, and p = g_s, both acting within s and agreeing with g on s. This is the form of `exists_fixed_sequence`, with D and I disjoint sets.
+Prove moreover the refined form, from which the statement above follows: the sequence can be chosen so that each of these subsequences omits only scratch moves of Bits(D), the Bits(D)-controlled permutations being applied for every g and s and the pair (g, s) choosing only which scratch moves are applied. That is, the family of these extensions, indexed by the pairs (g, s) with g descending to s, is a word of length L in the sense of 6.1.
+
+Equivalently, by 1.4: for every g ∈ ℱ, every s ⊆ I and every permutation p of Bits(I) that acts within s and agrees with g on the bits of s, the permutation id × p of Bits(D) × Bits(I) is the ordered product of a subsequence (in the refined form, one that omits only scratch moves); for then g descends to s, since g(x)|s = p(x)|s depends only on x|s, and p = g_s, both acting within s and agreeing with g on s. The refined form, written in this way, is `exists_fixed_sequence`, with D and I disjoint sets.
 
 Route: 7.3 for the addresses A = ℱ × {subsets of I}, so that |A| = |ℱ|·2^|I| ≤ 2^m, the data X = Bits(I) (n = |I|), the scratch S = Bits(D) (|S| = 2^(m(m+1))), and π_(g,s) = g_s when g descends to s, the identity otherwise; the h_j are the permutations of the steps of the word (6.1). (Written here. OAI26lib: Lookup/Local.lean, small_menu, the form inside a larger set U of bits, D ∪ I sitting at fixed positions of U through a relabelling of U (1.3), with words of 4|I|(m + 1)(2m + 1) permutations from a menu of at most that many plus one; Lookup/Rep.lean, scripts, the form carried to that library's internal sets.)
 
@@ -573,7 +577,8 @@ Route: 7.3 for the addresses A = ℱ × {subsets of I}, so that |A| = |ℱ|·2^|
 
 **Checks.**
 
-- For I = {1}, ℱ = {NOT} and m = 1 (|ℱ|·2^|I| = 2 ≤ 2), D has two bits and the sequence has (2 − 1)·2·3 = 6 permutations; the NOT descends to ∅ and to {1}, with actions 1 and the NOT, and both extensions are products of subsequences.
+- For I = {1}, ℱ = {NOT} and m = 1 (|ℱ|·2^|I| = 2 ≤ 2), D has two bits and the sequence has (2 − 1)·2·3 = 6 permutations; the NOT descends to ∅ and to {1}, with actions 1 and the NOT, and both extensions are products of subsequences. The word of the Examples of this layer, carried to Bits(D) along a bijection with the field of four elements, with a = (NOT, ∅) and b = (NOT, {1}), is a sequence of the refined form.
+- The refined form is stronger. The single controlled permutation (y, x) ↦ (y, NOT x), constant in the scratch y, followed by five identities, meets the first statement for the instance above: take the first step for {1} and omit it for ∅. It fails the refined form: a scratch move commutes with a controlled permutation constant in the scratch, so if every controlled permutation of a sequence is constant in the scratch, every product that omits only scratch moves acts on Bits(I) by one and the same permutation, while the actions 1 and NOT differ.
 
 ### Examples
 
@@ -581,7 +586,7 @@ For A = {a, b}, m = 1, K the field with four elements, S = K (|S| = 4 = 2^(1·2)
 
 ### Dependencies
 
-Layers 1, 5 and 6: 7.1 uses 6.1 and 6.2; 7.2 uses 7.1; 7.3 uses 5.3, 5.7, 5.8, 6.2, 7.1 and 7.2; 7.4 uses 1.1, 1.4, 6.1 and 7.3. Mathlib: `Lagrange.basis`, `Lagrange.eq_interpolate`, `Module.Projective.exists_dual_eq_one`, `CharP`, `GaloisField`, `GaloisField.card`.
+Layers 1, 5 and 6: 7.1 uses 6.1 and 6.2; 7.2 uses 7.1; 7.3 uses 5.3, 5.7, 5.8, 6.1, 6.2, 7.1 and 7.2; 7.4 uses 1.1, 1.4, 6.1 and 7.3. Mathlib: `Lagrange.basis`, `Lagrange.eq_interpolate`, `Module.Projective.exists_dual_eq_one`, `CharP`, `GaloisField`, `GaloisField.card`.
 
 ## Layer 8: comparison with comparator networks and circuits
 
@@ -597,7 +602,7 @@ Let c be a comparator network on N wires in the sense of ComparisonSortingAndSel
 
 Route: each comparator (i, j) changes its input x to x ∘ (i j) or to x (Tau Ceti `TauCeti.comparator_eq_ite`), so the output on x is x ∘ ρ with ρ = t_1 ⋯ t_s, t_q the transposition of the q-th comparator if it exchanged its two values and the identity otherwise; ρ is realised by the network of layers. For a permutation π of the wires, the input x = π^(−1), a tuple of distinct values of `Fin N`, is sorted to the identity, so x ∘ ρ = id and ρ = π. (Written here.)
 
-*Needs:* §§5.2 and 5.6; ComparisonSortingAndSelection §§4.1, 4.2 and 4.5; Tau Ceti `TauCeti.ComparatorNetwork`, `TauCeti.comparator_eq_ite`, `TauCeti.ComparatorNetwork.apply`, `TauCeti.ComparatorNetwork.Sorts`, `TauCeti.ComparatorNetwork.sorts_of_sorts_bool`.
+*Needs:* §§5.2 and 5.6; §5.5 (for the comparison in the third claim and the second Check only); ComparisonSortingAndSelection §§4.1, 4.2 and 4.5; Tau Ceti `TauCeti.ComparatorNetwork`, `TauCeti.comparator_eq_ite`, `TauCeti.ComparatorNetwork.apply`, `TauCeti.ComparatorNetwork.Sorts`, `TauCeti.ComparatorNetwork.sorts_of_sorts_bool`.
 
 **Checks.**
 
@@ -613,7 +618,7 @@ Let k ≥ 1 and W finite. Prove:
 
 Route: at a bit of the set I within which a step acts, the new value is one Boolean function of the at most k bits of I (1.1), one gate of B_k; the other bits pass unchanged, as sources. Compose the steps (BooleanCircuitsAndBitArithmetic §1.3, with §1.4 for the bits a step passes unchanged). Over B₂ the NOT and the CNOT are one gate each (¬ and ⊕), and the Toffoli gate two (∧, then ⊕). In the other direction, a word keeps one string of fixed length and computes a permutation, an even one when k < |W| (4.1); a circuit may copy and discard values, while the extra bits of 4.4 and of Layer 3 are borrowed and restored. (Written here.)
 
-*Needs:* §§1.1, 2.2 and 4.1; BooleanCircuitsAndBitArithmetic §§1.1, 1.3 and 1.4.
+*Needs:* §§1.1, 2.2 and 4.1; §5.1 (for the Check only); BooleanCircuitsAndBitArithmetic §§1.1, 1.3 and 1.4.
 
 **Checks.**
 
@@ -625,7 +630,7 @@ The odd–even merge sorting network on four wires, (0, 1), (2, 3), (0, 2), (1, 
 
 ### Dependencies
 
-Layers 1, 2, 4 and 5: 8.1 uses 5.2 and 5.6, 8.2 uses 1.1, 2.2 and 4.1. ComparisonSortingAndSelection §§4.1, 4.2 and 4.5; BooleanCircuitsAndBitArithmetic §§1.1, 1.3 and 1.4. Tau Ceti: `TauCeti.ComparatorNetwork` and its API.
+Layers 1, 2, 4 and 5: 8.1 uses 5.2 and 5.6, and 5.5 for its comparisons; 8.2 uses 1.1, 2.2 and 4.1, and 5.1 for its Check. ComparisonSortingAndSelection §§4.1, 4.2 and 4.5; BooleanCircuitsAndBitArithmetic §§1.1, 1.3 and 1.4. Tau Ceti: `TauCeti.ComparatorNetwork` and its API.
 
 ## Downstream consumers
 
@@ -662,7 +667,7 @@ This roadmap does not treat: non-blocking networks; superconcentrators (Pippenge
 - `Mathlib/FieldTheory/Finite/GaloisField.lean`: `GaloisField p n`, the splitting field of X^(p^n) − X over `ZMod p`; `GaloisField.card` (for n ≠ 0 its cardinality is p^n).
 - `Mathlib/Algebra/CharP/Defs.lean`: `CharP K 2`, characteristic 2.
 - `Mathlib/Logic/Equiv/Basic.lean`: `Equiv.swap`, transpositions. `Mathlib/Algebra/Group/Subgroup/Lattice.lean`: `Subgroup.closure`.
-- `Mathlib/Logic/Function/Basic.lean`: `Function.update`, a function with one value changed. `Mathlib/Logic/Equiv/Basic.lean`: `Function.Involutive.toPerm`, an involution as a permutation; the two define the controlled toggles of 2.2. `Mathlib/Algebra/Group/Submonoid/Basic.lean`: `Submonoid.closure`, whose elements are the words in a set (`Submonoid.exists_list_of_mem_closure`), used in 4.4. `Mathlib/Data/Set/Pairwise/Basic.lean`: `Set.PairwiseDisjoint`, used for layers in 5.2.
+- `Mathlib/Logic/Function/Basic.lean`: `Function.update`, a function with one value changed. `Mathlib/Logic/Equiv/Basic.lean`: `Function.Involutive.toPerm`, an involution as a permutation; the two define the controlled toggles of 2.2. `Mathlib/Algebra/Group/Submonoid/Basic.lean`: `Submonoid.closure`, whose elements are the words in a set (`Mathlib/Algebra/Group/Submonoid/Membership.lean`: `Submonoid.exists_list_of_mem_closure`), used in 4.4. `Mathlib/Data/Set/Pairwise/Basic.lean`: `Set.PairwiseDisjoint`, used for layers in 5.2.
 - `Mathlib/Data/Nat/Log.lean`: `Nat.clog 2 m`, the least k with m ≤ 2^k. `Mathlib/Analysis/SpecialFunctions/Log/Base.lean`: `Real.logb`.
 
 ### From Tau Ceti

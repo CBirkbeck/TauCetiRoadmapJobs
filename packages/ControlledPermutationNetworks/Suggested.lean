@@ -28,8 +28,9 @@ The headline theorems, all statable at the pins and all stated below:
   of switches of every rearrangeable network on `X`;
 * tables of permutations (7.3, 7.4): a fixed sequence of `(2n − 1)(m + 1)(2m + 1)` scratch moves
   and scratch-controlled permutations whose subsequences give every member of a table of at most
-  `2^m` permutations, and its form for the actions of finitely many bit permutations on the sets
-  of positions to which they descend.
+  `2^m` permutations, each subsequence omitting only scratch moves (the controlled permutations
+  are applied at every address), and its form for the actions of finitely many bit permutations
+  on the sets of positions to which they descend.
 
 Bit strings are maps into `ZMod 2`; permutations are `Equiv.Perm`, multiplied as in Mathlib, so
 that in a product the last factor acts first. A switch is a two-element `Finset`, a layer a finite
@@ -114,7 +115,9 @@ theorem sign_eq_one_of_actsWithin {W : Type*} [Fintype W] [DecidableEq W] {I : S
   sorry
 
 /-- 4.3 Generation, `1 ≤ |W| ≤ 3`. The NOT, CNOT and Toffoli gates of `W` generate the whole group
-of permutations of `Bits W`. (Shende et al., Theorem 33.) -/
+of permutations of `Bits W`. (Shende et al., Theorem 33.) The hypothesis `1 ≤ |W|` is the standing
+`n ≥ 1` of the README's Layer 4 and only excludes a true case: for `W` empty, `Bits W` is one
+point and its permutation group is trivial. -/
 theorem closure_gates_eq_top {W : Type*} [Fintype W] [DecidableEq W]
     (h1 : 1 ≤ Fintype.card W) (h3 : Fintype.card W ≤ 3) :
     Subgroup.closure (gates W) = ⊤ := by
@@ -130,7 +133,9 @@ theorem closure_gates_eq_alternatingGroup {W : Type*} [Fintype W] [DecidableEq W
 /-- 4.4 One borrowed bit gives every permutation. For `W` finite with at least two elements and a
 bit `w ∈ W`, every permutation of `Bits W` acting within `W ∖ {w}` (by 1.1, the extension of an
 arbitrary permutation of the bit strings on `W ∖ {w}`) is a word in the NOT, CNOT and Toffoli
-gates of `W`, and `w` is borrowed by it. (Shende et al., Corollary 13.) -/
+gates of `W`, and `w` is borrowed by it. (Shende et al., Corollary 13.) The hypothesis `2 ≤ |W|`
+is the standing `n ≥ 1` of the README's Layer 4 for the set `W ∖ {w}` and only excludes a true
+case: for `W = {w}`, a permutation acting within `∅` is the identity (1.1). -/
 theorem mem_closure_gates_of_actsWithin_compl_singleton {W : Type*} [Fintype W] [DecidableEq W]
     (h2 : 2 ≤ Fintype.card W) (w : W) {π : Perm (Bits W)} (hπ : ActsWithin {w}ᶜ π) :
     π ∈ Submonoid.closure (gates W) := by
@@ -206,7 +211,9 @@ scratch set whose size is divisible by `2^(m(m+1))`, and `X` a finite set of at 
 depth `2n − 1` on `X` and one sequence of `(2n − 1)(m + 1)(2m + 1)` permutations of `S × X`, each a
 scratch move `g × id_X` or a controlled permutation `(s, x) ↦ (s, q(s)(x))` with every `q(s)` a
 setting of one layer of the network, such that for every address `a` the permutation
-`(s, x) ↦ (s, π_a(x))` is the ordered product of a subsequence. -/
+`(s, x) ↦ (s, π_a(x))` is the ordered product of a subsequence that omits only scratch moves: the
+controlled permutations are applied at every address, so that `(id_S × π_a)_a` is a word in the
+sense of 6.1. -/
 theorem exists_table_sequence {A S X : Type*} [Fintype A] [Fintype S] [Fintype X] [DecidableEq X]
     {m n : ℕ} (hn : 1 ≤ n) (hA : Fintype.card A ≤ 2 ^ m)
     (hS : 2 ^ (m * (m + 1)) ∣ Fintype.card S) (hX : Fintype.card X ≤ 2 ^ n) (π : A → Perm X) :
@@ -215,6 +222,7 @@ theorem exists_table_sequence {A S X : Type*} [Fintype A] [Fintype S] [Fintype X
         (∀ j, (∃ g : Perm S, h j = g.prodCongr (Equiv.refl X)) ∨
           ∃ q : S → Perm X, h j = Equiv.prodCongrRight q ∧ ∃ Λ ∈ N, ∀ s, q s ∈ settings Λ) ∧
         ∀ a, ∃ sel : Fin ((2 * n - 1) * (m + 1) * (2 * m + 1)) → Bool,
+          (∀ j, sel j = false → ∃ g : Perm S, h j = g.prodCongr (Equiv.refl X)) ∧
           Equiv.prodCongrRight (fun _ => π a) =
             (List.ofFn fun j => if sel j then h j else 1).prod := by
   sorry
@@ -225,7 +233,9 @@ of `m(m + 1)` further positions. There is a sequence of `(2|I| − 1)(m + 1)(2m 
 `Bits D × Bits I`, each a scratch move of `Bits D` or a `Bits D`-controlled permutation of
 `Bits I`, such that for every `g ∈ ℱ`, every set `s ⊆ I` and every permutation `p` of `Bits I`
 acting within `s` that agrees with `g` on the bits of `s` (by 1.4, `g` descends to `s` and `p` is
-its action `g_s` there), the permutation `id × p` is the ordered product of a subsequence. -/
+its action `g_s` there), the permutation `id × p` is the ordered product of a subsequence that
+omits only scratch moves: the controlled permutations are applied for every `g` and `s`, the
+refined form of 7.4 from which its subsequence form follows. -/
 theorem exists_fixed_sequence {D I : Type*} [Fintype D] [Fintype I] [DecidableEq I] {m : ℕ}
     (hI : 1 ≤ Fintype.card I) (ℱ : Finset (Perm (Bits I)))
     (hm : ℱ.card * 2 ^ Fintype.card I ≤ 2 ^ m) (hD : Fintype.card D = m * (m + 1)) :
@@ -235,6 +245,8 @@ theorem exists_fixed_sequence {D I : Type*} [Fintype D] [Fintype I] [DecidableEq
       ∀ g ∈ ℱ, ∀ (s : Set I) (p : Perm (Bits I)), ActsWithin s p →
         (∀ x, ∀ i ∈ s, p x i = g x i) →
         ∃ sel : Fin ((2 * Fintype.card I - 1) * (m + 1) * (2 * m + 1)) → Bool,
+          (∀ j, sel j = false →
+            ∃ g' : Perm (Bits D), h j = g'.prodCongr (Equiv.refl (Bits I))) ∧
           Equiv.prodCongrRight (fun _ => p) =
             (List.ofFn fun j => if sel j then h j else 1).prod := by
   sorry
