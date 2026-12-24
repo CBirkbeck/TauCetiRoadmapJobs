@@ -72,8 +72,12 @@ and their density under countable saturation.
   subgroup is a `TauCeti.ConvexSubgroup` of that group of units: reversing the order does not change
   which subgroups are convex.
 - **Finite elements.** O_fin is Mathlib's `ArchimedeanClass.FiniteElement K`, the valuation ring of
-  v; m_fin is its maximal ideal, the infinitesimals; k_fin is `ArchimedeanClass.FiniteResidueField K`
-  with Mathlib's order; and st is `ArchimedeanClass.stdPart`, which is 0 off O_fin.
+  v. That declaration is a type, the type of the valuation subring
+  `(ArchimedeanClass.addValuation K).toValuation.valuationSubring`; where O_fin is used as a
+  `ValuationSubring K` (in 2.1(a)(iii), in 2.1(b)(iv), and as V = O_fin in the proof route of 2.2)
+  it is that subring. m_fin is its maximal ideal, the infinitesimals; k_fin is
+  `ArchimedeanClass.FiniteResidueField K` with Mathlib's order; and st is `ArchimedeanClass.stdPart`,
+  which is 0 off O_fin.
 - **Convex rings.** A convex ring of K is a convex subring. It is a valuation ring (2.1(a)), and its
   residue field is always given the order of 2.1(d).
 - **Scales.** For g ∈ K, s_g = max(2, |g|).
@@ -129,8 +133,10 @@ the proof of Theorem 3.5.16, p. 150.)
 **Checks.**
 
 - The convention witness: in ℝ(t) with t above ℝ, |1| ≤ 1·t gives v(t) ≤ v(1), while no n has
-  t ≤ n·1, so v(t) < 0. Under the reversed order of ADH the same element would have positive value,
-  and (a) would put the infinite elements in the valuation ring.
+  t ≤ n·1, so v(t) < 0. ADH's standard valuation, with the order on the classes reversed, also has
+  v(t) < v(1). Under the opposite order on the classes (the one ADH starts from, in which the class
+  of 1 lies below the class of t) t would have positive value, and the set {x : v(x) ≥ 0} would
+  contain t and miss 1/t, the reverse of O_fin.
 - On ℚ(t) ordered with t above ℚ, a polynomial p of degree d with leading coefficient c satisfies
   |p(t)| ≤ 2|c|tᵈ and |c|tᵈ ≤ 2|p(t)|, so v(p(t)) = d·v(t) and Γ = ℤ·v(t) ≅ ℤ. This group is not
   divisible, and t has no square root in ℚ(t): (b) needs its hypothesis.
@@ -847,7 +853,7 @@ hyperfinite sums at a convex ring.
   (Algebra/Order/Ring/StandardPart.lean).
 - `ArchimedeanClass.closedBallAddSubgroup`, `ArchimedeanClass.ballAddSubgroup` (junk value ⊥ at ⊤)
   with their membership lemmas, and `FiniteArchimedeanClass.closedBall`, `FiniteArchimedeanClass.ball`
-  (Algebra/Order/Module/Archimedean.lean), submodules over an ordered scalar field.
+  (Algebra/Order/Module/Archimedean.lean), submodules over an archimedean ordered scalar ring.
 - `ValuationSubring`, `ValuationSubring.ValueGroup`, `IsLocalRing.ResidueField`,
   `IsLocalRing.residue`, `HenselianLocalRing` (monic polynomials, simple residue roots),
   `Polynomial.binomExpansion`, `Set.OrdConnected`, `Quotient.instLinearOrder`,
@@ -858,9 +864,9 @@ hyperfinite sums at a convex ring.
   `IsRealClosed.exists_eq_pow_of_isSquare`, `IsRealClosed.exists_eq_pow_of_nonneg`,
   `IsRealClosed.nonneg_iff_isSquare`, `IsSemireal` (FieldTheory/IsRealClosed/Basic.lean).
 - `Filter.Germ` along an ultrafilter with `Filter.Germ.instField`, `Filter.Germ.instLinearOrder`,
-  `Filter.Germ.instIsStrictOrderedRing`, `Filter.Germ.coe_pos`, `Filter.Germ.coe_nonneg`,
-  `Filter.Germ.const_lt_iff`
-  (Order/Filter/FilterProduct.lean); `Filter.hyperfilter`; `Hyperreal`, the germs of real sequences
+  `Filter.Germ.instIsStrictOrderedRing`, `Filter.Germ.coe_pos`, `Filter.Germ.const_lt_iff`
+  (Order/Filter/FilterProduct.lean); `Filter.Germ.coe_nonneg` (Order/Filter/Germ/Basic.lean);
+  `Filter.hyperfilter`; `Hyperreal`, the germs of real sequences
   along `Filter.hyperfilter ℕ` (Analysis/Real/Hyperreal.lean).
 
 ### From Tau Ceti
@@ -942,8 +948,12 @@ hyperfinite sums at a convex ring.
   residue field ℚ(√2), the only subfield of ℚ(x) contained in O is ℚ, since a nonconstant element
   has an algebraic residue, and the minimal polynomial over ℚ of that residue takes at the element a
   nonzero value in the maximal ideal, whose inverse is not in O. ℚ is maximal but does not map onto
-  ℚ(√2). Residue characteristic zero is needed: no subfield of ℚ_p is contained in ℤ_p, since a
-  subfield contains ℚ and 1/p ∉ ℤ_p.
+  ℚ(√2). Residue characteristic zero is needed: in K = 𝔽_p(s)((t)) with O = 𝔽_p(s)[[t]], henselian
+  with residue field 𝔽_p(s), a nonzero g ∈ 𝔽_p[X] has g(s^p + t) with residue g(s^p) ≠ 0, so the
+  field 𝔽_p(s^p + t) lies in O and hence in a maximal subfield C. If some y ∈ C had residue s, then
+  y^p and s^p + t would be elements of C with the same residue, so y^p = s^p + t; but every p-th
+  power in K is a series in t^p. So C is maximal and not a coefficient field, and 𝔽_p(s^p + t) lies
+  in no coefficient field, although 𝔽_p(s) is one.
 
 ### From TauCetiRoadmap.MetricUltraproductsOfNormedRings
 
