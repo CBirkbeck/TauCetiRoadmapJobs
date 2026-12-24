@@ -1,0 +1,25 @@
+{
+  "additions": [
+    {
+      "slug": "holomorphic-vector-fields-submersions",
+      "supplier": "ComplexComparisonPartII",
+      "layer": "Layer C-1: Analytic local foundations",
+      "id": "C-1.6",
+      "title": "Holomorphic vector fields and holomorphic submersions of complex spaces"
+    },
+    {
+      "slug": "analytic-germ-resolution",
+      "supplier": "ComplexComparisonPartII",
+      "layer": "Layer C0: Coherent analytic modules and coherent analytification",
+      "id": "C0.8",
+      "title": "Resolution of complex analytic germs"
+    },
+    {
+      "slug": "proper-direct-image-coherence",
+      "supplier": "ComplexComparisonPartII",
+      "layer": "Layer C1: Analytic coherent cohomology and GAGA",
+      "id": "C1.10",
+      "title": "Grauert's direct image theorem"
+    }
+  ]
+}
