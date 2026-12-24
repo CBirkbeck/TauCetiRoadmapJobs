@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SimultaneousFeasibilityOfPricesPartII~2",
+  "head": "2c424ca70eab39aa87d8aa89bf77c1fb99359506",
+  "pr": 8496,
+  "folder": "SimultaneousFeasibilityOfPricesPartII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Second full reading of an unchanged head. No finding: the 15 sampled sections agree with OAI26lib, 3.9(c) holds with equality attained in exact arithmetic, and both forms of the added ConvexAnalysisAndDuality 1.5 follow from the Mathlib separation theorems named. The earlier C01 (home of stitching in 0.21), C02 (Needs line of 3.9 omits 0.5), C03 (one false sentence in the description) and N01 (no consumer line in ConvexAnalysisAndDuality) are all unrepaired and none blocks.",
+  "text": "6913ca7770f2240a",
+  "supplier_gaps": "add"
+ }
+}
