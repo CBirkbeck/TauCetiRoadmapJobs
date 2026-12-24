@@ -1,0 +1,1111 @@
+{
+ "roadmap": "SimultaneousArithmeticRealizationPartIV",
+ "title": "simultaneous arithmetic realization, part IV",
+ "parent": "SimultaneousArithmeticRealization",
+ "summary": "Fourth part of SimultaneousArithmeticRealization, serving through the realization theorem of SimultaneousArithmeticRealizationPartV the source collection's end goals (zeros of elliptic L-functions on the line, rank equals order of vanishing, finite Tate–Shafarevich groups). Receipts are entropy tests on piles of a theater; awards are optimal scores over all lifts; the tensorization theorem bounds the score of a product of at most H receipts of a series by the sum of their awards and fees, by binary splitting of flat near-winners and a general dyadic splitting lemma. With it: data processing and the triangle at a clean start, ramps, the grading of a packet, halving along compatible parts, bills, invoices and pads, the competition of entries of an item, the ledger of a supplier, plays on a common shard, and the bridge from rosters and tracks to piles, including the cap e <= vol and the equivalence of rolling with traffic.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "lessons at a clean start and ramps",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Covers.entropy",
+     "statement": "A signal x covers a finite root set s when L0(s, x) and roots(s, d) <= tap(x, d) for every real d. Let x cover s. (a) A signal z with z(u) = z(v) exactly when x(u) = x(v) covers s; if z covers t and s, t are disjoint, (x, z) covers s ∪ t. (b) For every real d, tap(x, d) is a foot of start(s) with value d·Σ_(ρ∈s) e(ρ), and H0(s, x) = Σ_(ρ∈s) e(ρ). (c) For f : A → B, p_start(s)(tap(x, −1) + tap(f∘x, 0)) <= −H0(s, x) + H0(s, f∘x); with L0(t, y) and s ∩ t = ∅ the test tap(x, −1) + tap(f∘x, 0) + roots(t, 0) + tap(y, 0) has the cold bid −H0(s, x) + H0(s, f∘x) on start(s ∪ t).",
+     "hypotheses": [
+      "E a letter environment",
+      "s, t finite sets of roots",
+      "x : Ω_E → A covers s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Lesson/DPI.lean (Over, Over.map, Over.pair, Over.good, Over.price, Over.entropy, Over.good_past, Over.past, Over.past_bid)"
+     },
+     "prerequisites": [
+      "roadmap:ActivationOfProjectedProducts §1.1",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.6"
+     ],
+     "api": [
+      {
+       "name": "Covers",
+       "role": "definition",
+       "statement": "L0(s, x) and roots(s, d) <= tap(x, d) for every real d"
+      },
+      {
+       "name": "Covers.of_iff",
+       "role": "constructor",
+       "statement": "a signal with the same fibres as a covering signal covers the same set"
+      },
+      {
+       "name": "Covers.pair",
+       "role": "constructor",
+       "statement": "covering signals of disjoint root sets pair to a covering signal of the union"
+      },
+      {
+       "name": "Covers.price",
+       "role": "evaluation",
+       "statement": "p_start(s)(tap(x, d)) = d·Σ_(ρ∈s) e(ρ)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_root_set",
+       "kind": "degenerate",
+       "statement": "the signals covering ∅ are the constants, and H0(∅, x) = 0"
+      },
+      {
+       "name": "one_root",
+       "kind": "computation",
+       "statement": "sym_ρ covers {ρ}; at rate log 2, H0 = log 2 ≈ 0.693147 and p(tap(sym_ρ, −1)) = −log 2"
+      },
+      {
+       "name": "constant_does_not_cover",
+       "kind": "non-example",
+       "statement": "a constant is a function of x but does not cover s when Σ e(ρ) > 0: it would have H0 = Σ e(ρ) > 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "Covers.dataProcessing",
+     "statement": "Data processing at a clean start: for abelian groups A, B, additive f : A → B, x covering s and y : Ω_E → A with L0(t, y) and s ∩ t = ∅, H0(s ∪ t, f∘(x + y)) <= H0(s ∪ t, x + y) − H0(s, x) + H0(s, f∘x).",
+     "hypotheses": [
+      "A, B abelian groups",
+      "f : A → B additive",
+      "x covers s",
+      "L0(t, y)",
+      "s ∩ t = ∅"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Lesson/DPI.lean (Over.dpi)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIV §2.4",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "dpi_id_zero",
+       "kind": "degenerate",
+       "statement": "f = id gives equality; f = 0 gives H0(s, x) <= H0(s ∪ t, x + y)"
+      }
+     ]
+    },
+    {
+     "id": "1.1e",
+     "kind": "theorem",
+     "name": "Covers.triangle",
+     "statement": "Triangle inequality at a clean start: for an abelian group A, z covering s, s ∩ t = ∅ and x, y with L0(t, x), L0(t, y): H0(t, x + y) <= H0(s ∪ t, z + x) + H0(s ∪ t, z − y) − H0(s, z).",
+     "hypotheses": [
+      "A an abelian group",
+      "z covers s",
+      "s ∩ t = ∅",
+      "L0(t, x)",
+      "L0(t, y)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Lesson/Triangle.lean (Over.triangle)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.1d",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.13",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "triangle_zero",
+       "kind": "degenerate",
+       "statement": "x = y = 0: 0 <= Σ_(ρ∈s) e(ρ)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Pile.ramp_le",
+     "statement": "rise(i) = 5(2N − i) ∈ [5, 10N]; ramp_a = Σ_(ρ,i) exact(rise(i)·n, v ↦ v(ρ, i)); ramp(x) = rank(deck x, cold, ramp_a)/Z(r). The ramp pulled back along glue_u is the product test; 0 <= ramp(x) <= 10N·e(x); ramp(copy_u x) = ramp(x). Doubled shards dbl(r) = Bool × r: E and Z double; stretch(x) has deck map(deck x, stretch_a), e and ht halved, ramp(stretch x) <= ramp(x)/2. vol Pair(r) = 2·vol S(r) <= G^3.",
+     "hypotheses": [
+      "t a theater",
+      "r a shard",
+      "a a shape on g(r)",
+      "x a pile on a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Ord/Ramp.lean (Stage.rise, Stage.ramp, ramp_transfer, Pile.ramp, Pile.ramp_le, Pile.copy_ramp); EllipticRank/Gate/Ord/Double.lean (Shard.dbl, Stage.stretch, Pile.stretch, Pile.stretch_e, Pile.stretch_ht, Pile.stretch_ramp); EllipticRank/Gate/Ord/Pool.lean (Stage.vol_pair)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.9",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1"
+     ],
+     "api": [
+      {
+       "name": "Stage.rise",
+       "role": "definition",
+       "statement": "rise(i) = 5(2N − i)"
+      },
+      {
+       "name": "Pile.ramp",
+       "role": "definition",
+       "statement": "rank of the deck at the ramp test over Z(r)"
+      },
+      {
+       "name": "Pile.stretch",
+       "role": "construction",
+       "statement": "the pile on a at dbl(r) mapped by stretch_a"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ramp_ends",
+       "kind": "computation",
+       "statement": "rise(0) = 10N, rise(2N − 1) = 5"
+      },
+      {
+       "name": "null_ramp",
+       "kind": "degenerate",
+       "statement": "the null pile has ramp 0"
+      },
+      {
+       "name": "dbl_units",
+       "kind": "computation",
+       "statement": "E(dbl one) = 4nNW = 2E(one); a stretched pile of rate 1 has rate 1/2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "receipts, grading, halving and bills",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Receipt.award",
+     "statement": "Receipts q at (t, r, R): src, and per seed θ a shape dst_θ, an additive beam_θ and a noise deck mist_θ. ask_θ(x) = ent(mist_θ + map(deck x, rays_θ))/E(r), toll = average of asks, score = −ht + L·e − 2L·toll, merit = score − dust^8·ramp; lifts copy the noises; award = sSup of the merits of the entries of all lifts (0 if unbounded); near-winner: award <= merit + dust^64. (a) lifts compose, lift along one(r) is q, same lifts agree; smaller noise gives larger merit. (b) asks of entries below copies are bounded; merit_q(x) <= merit_lift(q)(copy x). (c) award <= m if every merit <= m; for δ > 0 some lift and entry reach award − δ; finitely many receipts have δ-near entries on one common lift.",
+     "hypotheses": [
+      "t a theater",
+      "r a shard",
+      "R a roll"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Receipt.lean (Receipt, ask, toll, score, merit, lift, replace, merit_replace, ask_lift, merit_copy, lift_trans, lift_one, lift_same, scores, award, award_bound, play, play_all, Near)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "mathlib:csSup_le",
+      "mathlib:exists_lt_of_lt_csSup",
+      "mathlib:Finset.expect",
+      "mathlib:Real.sSup_of_not_bddAbove"
+     ],
+     "api": [
+      {
+       "name": "Receipt",
+       "role": "definition",
+       "statement": "source, destinations, beams and noises per seed"
+      },
+      {
+       "name": "Receipt.score",
+       "role": "definition",
+       "statement": "−ht + L·e − 2L·toll"
+      },
+      {
+       "name": "Receipt.merit",
+       "role": "definition",
+       "statement": "score − dust^8·ramp"
+      },
+      {
+       "name": "Receipt.lift",
+       "role": "construction",
+       "statement": "shapes adjusted, beams kept, noises copied"
+      },
+      {
+       "name": "Receipt.award",
+       "role": "definition",
+       "statement": "supremum of merits over all lifts and entries"
+      },
+      {
+       "name": "Receipt.Near",
+       "role": "definition",
+       "statement": "award <= merit + dust^64"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero_noise",
+       "kind": "computation",
+       "statement": "with every mist 0, the null entry has merit 0, so award >= 0"
+      },
+      {
+       "name": "junk_award",
+       "kind": "degenerate",
+       "statement": "unbounded merits give award 0 and (c) still holds"
+      }
+     ]
+    },
+    {
+     "id": "2.3d",
+     "kind": "theorem",
+     "name": "Receipt.score_le_award",
+     "statement": "Under Rolling(t): score(x) <= L·vol(src) − ht(x); merit(x) <= award(q) <= L·vol(src); award(lift_u q) <= award(q); m <= mist gives award(q) <= award(replace(q, m)); if vol(src) <= H^2, score(x) <= merit(x) + dust^5 <= award(q) + dust^5; some lift and near-winner reach the award within dust^64.",
+     "hypotheses": [
+      "Rolling(t)",
+      "q a receipt at (t, r, R)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Receipt.lean (score_le, score_merit, award_upper, le_award, merit_award, score_award, award_lift, award_replace, champion)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "mathlib:le_csSup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sandwich",
+       "kind": "characterisation",
+       "statement": "a near-winner x with vol(src) <= H^2 has award − dust^64 <= merit(x) <= score(x) <= award + dust^5"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "Packet.exists_cut",
+     "statement": "Stains and grading of a packet x of a kit's flow on D, for additive f : D → A: (a) an image packet y on A with Stain(x, f; y, id), deck y <= map(deck x, f), equal entropy, ht(y) <= ht(x); (b) with traffic, a kernel packet with entropy ent(deck x) − ent(map(deck x, f)), ent(map(deck y, f)) = 0 and ht(y) + rate_x(f∘sig_x) <= ht(x); (c) for ε > 0 a repeated image on a shard b with entropy #b·ent(map(deck x, f)) and ht <= #b·(rate + ε); (d) with traffic, (f, g) injective and ε > 0, a cut (b, left, right, κ) exists with ent(deck x) = ent(left)/#b + ent(right) and ht(left)/#b + ht(right) <= ht(x) + ε.",
+     "hypotheses": [
+      "k a kit of costs C over (S, K)",
+      "x a packet on D",
+      "f : D → A, g : D → B additive",
+      "for (b) and (d): k has traffic",
+      "for (d): (f, g) injective, ε > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Ord/Grade.lean (Stain, retap, residue, imprint, Cut, cut); RankCircuits/DeskTheory/Flight.lean (Reel.Stock.residual_price)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.4"
+     ],
+     "api": [
+      {
+       "name": "Stain",
+       "role": "definition",
+       "statement": "solo prices of h∘g∘sig_y on st(y) are at most those of h∘f∘sig_x on st(x), for every chart, map and face"
+      },
+      {
+       "name": "Cut",
+       "role": "definition",
+       "statement": "a shard, left and right packets and a sub-deck with the entropy identity and the height bound"
+      }
+     ],
+     "tests": [
+      {
+       "name": "f_zero",
+       "kind": "degenerate",
+       "statement": "f = 0: image of entropy 0, kernel of full entropy"
+      },
+      {
+       "name": "cut_needs_injective",
+       "kind": "non-example",
+       "statement": "f = g = 0 on nonzero D: no cut of a packet of positive entropy"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Deck.ent_divide",
+     "statement": "(a) For x on D, additive f, g and z on A × B with ent(map(x, g)) = 0: ent(map(map(x, f), inl) + z) <= ent(map(x, (f, g)) + z). (b) For Full(x), κ <= x, ent(map(κ, g)) = 0, decks a on A, b on B: ent(a + map(κ, f)) + ent(b + map(x, g)) <= ent(prod(a, b) + map(x, (f, g))) + δ(x). (c) the form for a cut of a packet with additive p, q.",
+     "hypotheses": [
+      "F a flow with the flow laws",
+      "D, A, B abelian groups",
+      "f : D → A, g : D → B additive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Ord/Cut.lean (deck_discard, deck_divide, Cut.divide)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "g_zero",
+       "kind": "degenerate",
+       "statement": "g = 0, κ = x: holds with slack δ(x), since prod(a, b) + map(x, (f, 0)) = prod(a + map(x, f), b)"
+      },
+      {
+       "name": "defect_price",
+       "kind": "computation",
+       "statement": "a = b = 0, f = g = id, κ = 0: ent(x) <= ent(x) + δ(x)"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Receipt.Compatible.halve",
+     "statement": "Parts of receipts f : q → a (additive maps on labels with the slot condition and the square law), compatible pairs ((src_f, src_g) injective and prod(mist_b, mist_a) = map(mist_q, (dst_g, dst_f))), halvings with slack η and flat piles (δ(deck x)/E(r) <= dust^4 + vol(a)/G^100). (a) stains along src_f carry the tone; an injective src_f maps entries to entries with the same e, ht. (b) compatible parts and Rolling(t) give a halving with every slack η > 0. (c) a halving bounds tolls and score_q(x) <= score(y) + score(z) + η + 2L·δ(deck x)/E(r).",
+     "hypotheses": [
+      "q, a, b receipts at (t, r, R)",
+      "f : q → a, g : q → b parts of receipts",
+      "x an entry of q"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Part.lean (Receipt.Part, Receipt.Compatible, Receipt.Part.tone, Receipt.Halving, Receipt.Construct.halve, Receipt.Compatible.halve, Receipt.Halving.tolls, Receipt.Halving.score, Pile.Flat)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "target:2.5",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:ActivationOfProjectedProductsPartII §1.1"
+     ],
+     "api": [
+      {
+       "name": "Receipt.Part",
+       "role": "definition",
+       "statement": "additive maps of source and destination labels with the slot condition and the square law"
+      },
+      {
+       "name": "Receipt.Compatible",
+       "role": "definition",
+       "statement": "jointly injective sources and split noises"
+      },
+      {
+       "name": "Receipt.Halving",
+       "role": "definition",
+       "statement": "a lift, entries y, z with rates adding, heights within slack η and asks within the defect"
+      },
+      {
+       "name": "Pile.Flat",
+       "role": "definition",
+       "statement": "δ(deck x)/E(r) <= dust^4 + vol(a)/G^100"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity_part",
+       "kind": "compatibility",
+       "statement": "the identity part satisfies the square law and agrees with 2.3(d) through the leaf"
+      }
+     ]
+    },
+    {
+     "id": "2.6d",
+     "kind": "theorem",
+     "name": "Receipt.Compatible.split",
+     "statement": "(d) Split: compatible f, g, Rolling(t), x flat, vol(src_a), vol(src_b) <= H^2 give score_q(x) + dust^64 <= award(a) + award(b) + fee(vol src_q)/G. (e) Leaf: Rolling(t), vol(src_a) <= H^2, mist_a = map(mist_q, dst_f) and src_f injective give ask_θ(a, f(x)) <= ask_θ(q, x) and score_q(x) + dust^64 <= award(a) + fee(vol src_q)/G.",
+     "hypotheses": [
+      "Rolling(t)",
+      "x flat (for the split)",
+      "vol(src_a), vol(src_b) <= H^2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Part.lean (Receipt.Compatible.split, Receipt.Part.one, Receipt.Part.ask_one, Receipt.Part.leaf)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.3d",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fee_arithmetic",
+       "kind": "computation",
+       "statement": "for every H >= 10^6, hence at every scale: 3/H^3 + 1/H^62 + 2/H <= 1, about 2·10^−6 at H = 10^6"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Receipt.pi",
+     "statement": "(a) products pi(q) of finitely many receipts: volumes add, lifts commute, projections spot_λ are parts of receipts with the noise identity, injective on sources when #Λ <= 1, restrictions to P and not-P are compatible. (b) bills: piles on fogs and tests; haze = Π deck(pile_j); receipt(b); ent(haze)/E(r) = Σ e(pile_j); lifts of bills and receipts agree up to ≤ both ways; under Rolling awards and near-winners transfer. (c) suppliers and invoices: invoice(m, Π d_λ) = pi(invoice(m, d_λ)). (d) pads: beams id or 0 by the bit, noises 0, 2·toll(x) = e(x), award <= 0.",
+     "hypotheses": [
+      "t a theater",
+      "r a shard",
+      "R a roll"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Pi.lean (Receipt.pi, Receipt.pi_vol, Receipt.pi_lift, Receipt.spot, Receipt.spot_noise, Receipt.spot_inj, Receipt.compatible); EllipticRank/Gate/Cash/Bill.lean (Bill, Bill.haze, Bill.receipt, Bill.eat_deck, Bill.haze_entropy, Bill.lift, Bill.award_lift, Bill.near_lift); EllipticRank/Gate/Cash/Invoice.lean (Supplier, Supplier.bill, Supplier.invoice, Supplier.invoice_pi); EllipticRank/Gate/Cash/Pad.lean (Supplier.padded, Supplier.pad_toll, Supplier.pad_award)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.6",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.2",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.4",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "mathlib:Fintype.sum_sigma"
+     ],
+     "api": [
+      {
+       "name": "Receipt.pi",
+       "role": "construction",
+       "statement": "product of finitely many receipts"
+      },
+      {
+       "name": "Bill",
+       "role": "definition",
+       "statement": "source, piles on fogs, tests per seed"
+      },
+      {
+       "name": "Bill.receipt",
+       "role": "construction",
+       "statement": "beams on the source, noises from the haze"
+      },
+      {
+       "name": "Supplier.invoice",
+       "role": "construction",
+       "statement": "receipt of the bill of a coupon"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_factor",
+       "kind": "degenerate",
+       "statement": "Λ a point: pi(q) is q and spot is injective; Λ empty: source of volume 0"
+      },
+      {
+       "name": "pad_fairness",
+       "kind": "non-example",
+       "statement": "on an unfair roll a pad entry has toll e/3 and positive score"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "tensorization, competition, ledger and plays",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "Receipt.Series.award_pi_le",
+     "statement": "A series P: vol(src_a) <= H for P(a), and near-winners of lifted products of at most H members are flat. For q_λ in P, #Λ <= H and Rolling(t): (a) vol src(pi q) <= H^2 and a near-winner of a lift reaches award(pi q) within dust^64; (b) award(pi q) <= award(pi(q|π)) + award(pi(q|¬π)) + fee(vol src(pi q))/G; (c) single and empty families, and fee(Σ v)/G <= Σ fee(v)/G for nonempty families; (d) #Λ <= 2^d gives award(pi q) <= Σ (award(q_λ) + (d + 1)·fee(v_λ)/G), and #Λ <= 2^(J^5).",
+     "hypotheses": [
+      "P a series",
+      "Rolling(t)",
+      "#Λ <= H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Tensor.lean (Receipt.Series, Receipt.Series.small_lot, Receipt.champion_pi, Receipt.Series.binary, Receipt.Series.single, Receipt.lot_fee, Receipt.void, Receipt.Series.depth, Receipt.len_depth)"
+     },
+     "prerequisites": [
+      "target:2.3d",
+      "target:2.6d",
+      "target:2.7",
+      "target:3.8f",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5"
+     ],
+     "api": [
+      {
+       "name": "Receipt.Series",
+       "role": "definition",
+       "statement": "basic and flat clauses"
+      }
+     ],
+     "tests": [
+      {
+       "name": "fee_empty",
+       "kind": "non-example",
+       "statement": "for the empty family fee(0)/G = dust/G > 0 = empty sum"
+      }
+     ]
+    },
+    {
+     "id": "3.8e",
+     "kind": "theorem",
+     "name": "Receipt.Series.tensor",
+     "statement": "Tensorization of optimal scores: for a series P, Rolling(t), q_λ in P with #Λ <= H, every entry x of pi(q) has score(x) <= Σ_λ (award(q_λ) + fee(vol src_λ)).",
+     "hypotheses": [
+      "P a series",
+      "Rolling(t)",
+      "#Λ <= H",
+      "x an entry of pi(q)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Tensor.lean (Receipt.Series.tensor); OAI26TSF Theorem 9.6, joint bound, p. 228, compared"
+     },
+     "prerequisites": [
+      "target:3.8",
+      "target:2.3d",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "(J^5 + 1)/G <= 2/J^1019 <= 1/2"
+      }
+     ]
+    },
+    {
+     "id": "3.8f",
+     "kind": "theorem",
+     "name": "Finset.le_sum_of_dyadic_split",
+     "statement": "For a finite set Λ, F : Finset Λ → ℝ and a, c : Λ → ℝ with F(∅) <= 0, F({λ}) <= a_λ + c_λ, and F(S) <= F(T) + F(S \\ T) + Σ_(λ∈S) c_λ for every nonempty S and T ⊆ S: F(S) <= Σ_(λ∈S) (a_λ + (d + 1)·c_λ) for every d and every S with #S <= 2^d.",
+     "hypotheses": [
+      "Λ a finite type",
+      "F a real function on finsets of Λ",
+      "a, c real functions on Λ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Tensor.lean (the induction of Receipt.Series.depth, abstracted)"
+     },
+     "prerequisites": [
+      "mathlib:Finset.exists_subset_card_eq"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth_factor_needed",
+       "kind": "non-example",
+       "statement": "Λ = {1, 2}, a = 0, c = 1, F(∅) = 0, F(singleton) = 1, F(Λ) = 4: hypotheses hold, (f) at d = 1 gives 4 <= 4, while Σ(a + c) = 2"
+      },
+      {
+       "name": "le_sum_of_subadditive",
+       "kind": "compatibility",
+       "statement": "for subadditive f with f(0) <= 0, F(S) = f(Σ_(i∈S) g_i) meets the hypotheses with a = f∘g and c = 0, and the conclusion is Mathlib Finset.le_sum_of_subadditive"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Item.Entry.protect",
+     "statement": "Entries p of an item A at r: a pile on Pair(r), a knob b_p ∈ [0, 1] and costumes of width room(b_p, i) and trim trim(i). loss(p) = max(0, ht − h_A) + max(0, e_A − e) + b_p + ε·max(0, N − e); top: loss(p) <= loss(q) + ε^16 for all entries on all shards. (a) entries are tuned; starters give entries with b = 0; under WAPI and Rolling, copies of (top) entries are (top) entries. (b) bounds by the loss. (c) top and an initial supply give loss <= 1/N and b + ε^16 <= 1. (d) an initial supply gives a top entry on some shard. (e) Protection: top p, Rolling, ht(x_q) <= ht(x_p), b_q <= b_p + ε^16 give e(x_q) <= e(x_p) + ε^8.",
+     "hypotheses": [
+      "t a theater",
+      "A an item of t",
+      "WAPI and Rolling(t) where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Tag/Competition.lean (Theater.Item.Entry, Entry.loss, Entry.Top, Entry.copy, Entry.copy_top, Entry.bound, Entry.step, Theater.Item.winner, Entry.protect)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.4",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.7",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §3.13",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "mathlib:csInf_le",
+      "mathlib:exists_lt_of_csInf_lt"
+     ],
+     "api": [
+      {
+       "name": "Item.Entry",
+       "role": "definition",
+       "statement": "pile on Pair(r), knob, costumes"
+      },
+      {
+       "name": "Item.Entry.loss",
+       "role": "definition",
+       "statement": "deficits plus knob plus ε times the rate shortfall"
+      },
+      {
+       "name": "Item.Entry.Top",
+       "role": "definition",
+       "statement": "within ε^16 of every loss"
+      }
+     ],
+     "tests": [
+      {
+       "name": "starter_loss",
+       "kind": "computation",
+       "statement": "a starter's entry has loss <= 3/(4N) <= 7.5·10^−7 for every N >= 10^6, hence at every dial"
+      },
+      {
+       "name": "rate_term_needed",
+       "kind": "non-example",
+       "statement": "without ε·max(0, N − e), two entries of equal height and knob have equal loss and protection fails"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Bill.Scope",
+     "statement": "Admissible origins (e = vol, or a top entry of an item with an initial supply); scopes of size σ; Social(t): near-winners of receipts of bills in scope of size H^2 are flat; serves and honors. (a) under WAPI, Rolling: origins and scopes pass to copies and lifts; scopes are monotone in the size. (b) #Λ <= H and bills of scope M_I give a product bill of scope H^2. (c) under WAPI, Rolling, Social: near-winners of lifted receipts of scoped bills are flat; the served class is a series. (e) under Rolling, for scope M_I: toll(nil) <= M_I^2, |award| <= M_I^3, near-winners have ht <= M_I^4.",
+     "hypotheses": [
+      "WAPI, Rolling(t), Social(t) where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Batch.lean (Pile.Origin, Pile.Origin.copy, Bill.Scope, Bill.Scope.lift, Bill.Scope.mono, Theater.Social, Supplier.scope_many, Supplier.serves, Supplier.secure, Supplier.series, Supplier.honors, Bill.Scope.nil_toll, Bill.Scope.price_bound, Bill.Scope.winner_cost)"
+     },
+     "prerequisites": [
+      "target:2.3d",
+      "target:2.7",
+      "target:3.8",
+      "target:3.9",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §2.1"
+     ],
+     "api": [
+      {
+       "name": "Pile.Origin",
+       "role": "definition",
+       "statement": "full rate or a top entry of an item with an initial supply"
+      },
+      {
+       "name": "Bill.Scope",
+       "role": "definition",
+       "statement": "volumes and #I at most σ, fogs at most M_I, admissible origins"
+      },
+      {
+       "name": "Theater.Social",
+       "role": "definition",
+       "statement": "flat near-winners for bills in scope of size H^2"
+      },
+      {
+       "name": "Supplier.honors",
+       "role": "definition",
+       "statement": "scope M_I and award at most the coupon's value"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_piles",
+       "kind": "degenerate",
+       "statement": "a bill with no piles: award >= −dust^5 from (e), and >= 0 from the null entry"
+      }
+     ]
+    },
+    {
+     "id": "3.10d",
+     "kind": "theorem",
+     "name": "Supplier.ledger",
+     "statement": "The ledger: under WAPI, Rolling(t), Social(t), #Λ <= H and m honoring every d_λ, every entry x of invoice(m, Π d_λ) has score(x) <= S(Π d_λ) + Σ_λ fee(vol src(d_λ)), with S(Π d_λ) = Σ S(d_λ).",
+     "hypotheses": [
+      "WAPI",
+      "Rolling(t)",
+      "Social(t)",
+      "#Λ <= H",
+      "m honors every d_λ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Batch.lean (Supplier.ledger)"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:3.8e",
+      "target:2.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one_coupon",
+       "kind": "compatibility",
+       "statement": "Λ a point: agrees with 2.3(d) and honoring, as dust^5 <= fee(v)"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "Script.MaskSupply.play",
+     "statement": "Mask supplies at r (a full-rate height-0 pile on Pair(r), and top entries of items with initial supplies), bills of demands, plays (a mask supply and near-winners of the receipts of all bills). (a) bills are in scope M_I; (b) under WAPI, Rolling, mask supplies copy along lifts; (c) under WAPI, Rolling, initial supplies and full-rate piles on every Pair(r) give a mask supply on some shard; (d) under WAPI, Rolling, a mask supply gives a play on some shard.",
+     "hypotheses": [
+      "t a script",
+      "WAPI",
+      "Rolling(t)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Cash/Play.lean (Script.Mist, Script.Mist.bill, Script.Mist.scope, Script.Mist.copy, Script.Mist.copy_bill, Script.Mist.fill, Script.Play, Script.Mist.play)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3d",
+      "target:2.7",
+      "target:3.9",
+      "target:3.10",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.3",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5"
+     ],
+     "api": [
+      {
+       "name": "Script.MaskSupply",
+       "role": "definition",
+       "statement": "full-rate pile and top entries"
+      },
+      {
+       "name": "Script.Play",
+       "role": "definition",
+       "statement": "mask supply and near-winners of all demands' bills"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_demands",
+       "kind": "degenerate",
+       "statement": "J empty: a play is a mask supply"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "tracks cashed as piles",
+   "targets": [
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "Display.H₀_eq",
+     "statement": "(a) pair rosters: tap(vec_x, d) and roots(roots x, d) each <= the other, L0(roots x, vec_x), Hw and H0 at the roster's feet. (b) Display(s, f, a): f = p∘vec_x, a = mk(c, 0, p); then L0(s, f), H0(s, f) = ent(a)·D/Z; pairs and pushes; seats display their packets. (c) Share(τ, X, f, p): height bound by root heights less weighted earnings, rate = H_τ(X, f), rank bound, joint bound against displays; a realizing station on the range gives a share.",
+     "hypotheses": [
+      "E a letter environment",
+      "x, y rosters",
+      "τ a trace",
+      "X an exact test"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Bridge/Roster.lean (pairRoster, L₀_vec, Hw_vec, H₀_vec); EllipticRank/Gate/Bridge/Display.lean (Display, Display.live, Display.H, Display.pair, Display.push, Display.packet); EllipticRank/Gate/Bridge/Share.lean (Share, Share.ht, Share.rate, Share.rank, Share.joint, rangePacket_share)"
+     },
+     "prerequisites": [
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProducts §5.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §1.1",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2"
+     ],
+     "api": [
+      {
+       "name": "Display",
+       "role": "definition",
+       "statement": "a roster representation of a signal and a deck"
+      },
+      {
+       "name": "Share",
+       "role": "definition",
+       "statement": "a station realizing z with f = sig∘z"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_seat",
+       "kind": "computation",
+       "statement": "a seat of a station of rate log 3 at D/Z = 1 displays H0 = log 3 ≈ 1.098612"
+      },
+      {
+       "name": "empty_display",
+       "kind": "degenerate",
+       "statement": "the empty roster displays constants with H0 = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "Pile.e_le_vol",
+     "statement": "(a) players: seats of st(p) in lab(r); rate Pe and height Ph; notes cover their roots and are tracks of clean frames with entropy e(x); hence e(x) <= vol(a) for every pile, for every theater. (b) fountains (e = vol a, ht = 0) and the twin (e = vol S(r), ht = 0). (c) every track of a frame has a matched pile with e(p) = H(x), the height and joint bounds. (d) runs: ramps as prices of runs at a seat; ramp(p) <= p_τ(run(a, z)) for shares. (e) screens of bills: fog covers its roots, H0 = Σ e(pile_j), the ask identity, fresh screens. (f) pages: Label(Pair r) ≅ ((r × rows) × stock slots → lanes → ℤ/2^k).",
+     "hypotheses": [
+      "t a theater",
+      "r a shard",
+      "environment lab(r)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Bridge/Link.lean (Player, Player.note, Player.H, Pile.Seat.steady, Pile.cap, Theater.fountain); EllipticRank/Gate/Hinge/Triad.lean (Player.over); EllipticRank/Gate/Bridge/Release.lean (Matched); EllipticRank/Gate/Bridge/Rise.lean (Theater.slope, Theater.run, Pile.Seat.price_run, Matched.run); EllipticRank/Gate/Bridge/Screen.lean (Bill.Screen); EllipticRank/Gate/Stock.lean (Theater.twin); EllipticRank/Gate/Tag/Line.lean (Stage.pages)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.7",
+      "target:4.12",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealization §3.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5",
+      "roadmap:SimultaneousArithmeticRealizationPartII §3.6",
+      "roadmap:SimultaneousArithmeticRealizationPartII §4.10",
+      "roadmap:SimultaneousArithmeticRealizationPartII §4.12",
+      "roadmap:SimultaneousArithmeticRealizationPartII §6.18",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §1.4",
+      "roadmap:SimultaneousArithmeticRealizationPartIII §2.12",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProducts §5.13",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.6"
+     ],
+     "api": [
+      {
+       "name": "Theater.fountain",
+       "role": "construction",
+       "statement": "the pile of spring(a)"
+      },
+      {
+       "name": "Theater.twin",
+       "role": "construction",
+       "statement": "fountain(S r) mapped diagonally into Pair(r)"
+      },
+      {
+       "name": "Matched",
+       "role": "definition",
+       "statement": "Share at the frame's base test"
+      },
+      {
+       "name": "Bill.Screen",
+       "role": "definition",
+       "statement": "a roster of the family context of a bill's piles"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cap_sharp",
+       "kind": "computation",
+       "statement": "fountain(a) has e = vol(a)"
+      },
+      {
+       "name": "twin_half",
+       "kind": "non-example",
+       "statement": "e(twin) = vol Pair(r)/2, not vol Pair(r)"
+      },
+      {
+       "name": "pages_count",
+       "kind": "computation",
+       "statement": "2·#slots·#D slots of Pair(r) = #slots·#(D ⊔ D) page coordinates"
+      }
+     ]
+    },
+    {
+     "id": "4.13g",
+     "kind": "theorem",
+     "name": "Theater.rolling_iff_traffic",
+     "statement": "For every theater t, Rolling(t) holds if and only if the kit of t has traffic.",
+     "hypotheses": [
+      "t a theater"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Gate/Ord/Pile.lean (Theater.Rolling); EllipticRank/Gate/Bridge/Link.lean (Pile.cap)"
+     },
+     "prerequisites": [
+      "target:4.13",
+      "roadmap:SimultaneousArithmeticRealizationPartII §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cap_alone",
+       "kind": "non-example",
+       "statement": "every theater has the cap; a kit without traffic does not roll"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§3.12",
+    "§3.13"
+   ],
+   "what": "dials, stages, the register and Pair(r), theaters with E, Z and lab(r), items, demands, scripts, packets with Pe and Ph, lines, integer lifts, tone and tuning"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3",
+    "§2.4",
+    "§2.5",
+    "§3.6",
+    "§3.9",
+    "§4.10",
+    "§4.12",
+    "§6.18"
+   ],
+   "what": "the deck preorder, packets, products and blocks, lifts and copies, joint packets and cold-price comparisons, piles and rolling, H0 and Hw, vol S(r) <= G^2, tuned signals, springs, frames and tracks"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartIII",
+   "sections": [
+    "§1.4",
+    "§2.7",
+    "§2.12",
+    "§3.13"
+   ],
+   "what": "realizations of live signals, costumes, types along cold descent, starters, room and trim, initial supplies"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "sections": [
+    "§1.1",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.11",
+    "§5.12",
+    "§5.13"
+   ],
+   "what": "letter environments, feet, bids and the order calculus, start traces, entropy at a foot, seats, batches and rosters"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§1.1",
+    "§2.6"
+   ],
+   "what": "solo prices, typed signals at a seat"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.5",
+    "§1.6"
+   ],
+   "what": "grids, shapes, volumes, catalogs, bundles, the tower of scales, rolls, coupons and pads"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIII",
+   "sections": [
+    "§4.13"
+   ],
+   "what": "the triangle inequality for trace prices, clause (c)"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIV",
+   "sections": [
+    "§2.4"
+   ],
+   "what": "data processing for trace prices along a homomorphism, clause (c)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.6",
+    "§2.1"
+   ],
+   "what": "tests and their order; the world rules WAPI (which hold by PressureLawsAndTaggedPacketsPartIII §4.9(d)); Grading, whose block is that of PressureLawsAndTaggedPacketsPartIV §2.3(a), named only"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§2.2",
+    "§2.3"
+   ],
+   "what": "kits, reels, residuals, flights, the credit cap, traffic; Grading from traffic"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "decks, rank, ent, Full, StartsGE, the triangular law, data processing and the defect"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartV",
+   "what": "1.1(a), (d), (e); 1.2; 2.3; 2.6; 2.7(b), (d); 3.8(e); 3.9–3.11 with 3.10(d); 4.12(b); 4.13(a)–(g), on the way to the realization theorem"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "what": "names 3.8(e), 3.10(d) and 3.11 in its account of the chain, prose only"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartII",
+   "what": "names 3.8(e), 3.10(d) and 3.11 in its account of the chain, prose only"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIII",
+   "what": "names 1.1(e) as an instance of its §4.13(c), prose only"
+  }
+ ],
+ "gaps": []
+}
