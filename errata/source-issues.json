@@ -257637,10 +257637,42 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44392#issuecomment-8044256506"
+  },
+  {
+   "kind": "error",
+   "source": "PP16",
+   "locator": "Proposition 3.12, printed page III–20",
+   "says": "every proper modification of smooth surfaces has a (−1)-curve in its exceptional locus and is a composition of point blow-ups",
+   "should": "exclude biholomorphisms from the first claim and assume a compact exceptional locus (finitely many centres) for the second",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "SeveralComplexVariablesDictionary",
+   "job": "RT-SeveralComplexVariablesDictionary~2b",
+   "board_pr": 44756,
+   "head": "3665beb",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44756#issuecomment-8046516846"
+  },
+  {
+   "kind": "misprint",
+   "source": "Dem20",
+   "locator": "§1.A, (1.1′), printed page 7",
+   "says": "the length of a chain indexed from 0 to k is the sum of the Poincaré distances with indices 1 to k",
+   "should": "the sum over indices 0 to k",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "SeveralComplexVariablesDictionary",
+   "job": "RT-SeveralComplexVariablesDictionary~2a",
+   "board_pr": 44756,
+   "head": "3665beb",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44756#issuecomment-8046536003"
   }
  ],
- "scanned_to": "2026-12-24T19:39:23Z",
- "updated": "2026-12-24T19:43:29Z",
+ "scanned_to": "2026-12-24T21:14:08Z",
+ "updated": "2026-12-24T21:30:18Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
