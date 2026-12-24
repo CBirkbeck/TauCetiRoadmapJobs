@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SieveMethodsAndPrimePatterns~16",
+  "head": "3406cbfff23a13eca1be5cd8bf53a55f0b0b8ffa",
+  "pr": 8422,
+  "folder": "SieveMethodsAndPrimePatterns",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 49 changed lines since 5006ff2. Checked the supplier addition §0.12 (counting by a tiling) and its two Lean declarations: both statements proved in Lean at the pins (no one-tactic closure), the three Checks recomputed, the six Mathlib names on its Needs line opened at the pin, ownership searched by object over Mathlib, Tau Ceti and the roadmaps on main and at open heads (owner: this roadmap), and the consumer's use in PressureLawsAndTaggedPacketsPartIV 4.8(a) checked against §0.12. Automatic checks: all passed at this head; dependency check 0 problems, section check 0 findings; elaboration gives 45 sorry warnings and nothing else. No seeded target lies in the changed passage. No previous findings to repair. Two small corrections (a Check's 1+√2 is the bound Σ‖b_j‖, not the parallelepiped's radius √5; cite Mathlib ZSpan.norm_fract_le) and two format notes; one licence question for humans (the Lean statements match OpenAI collection card_upper/card_lower in content).",
+  "text": "8af3df2333b67016",
+  "supplier_gaps": "add"
+ }
+}
