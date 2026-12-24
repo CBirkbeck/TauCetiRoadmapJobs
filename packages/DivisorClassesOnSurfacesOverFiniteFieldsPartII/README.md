@@ -3,9 +3,9 @@
 **Summary.** The result this part serves is the finiteness of the Tate–Shafarevich group `Ш(A/K)`,
 with the rank and leading-coefficient formula of Birch and Swinnerton-Dyer, for every abelian variety
 `A` over a global function field `K`, which DivisorClassesOnSurfacesOverFiniteFields states given named
-inputs; it is reached through DivisorClassesOnSurfacesOverFiniteFieldsPartIII, which derives the
-finiteness of one primary part of `Ш(A/K)`, one of the two inputs of the last step of the formal route
-to that formula, from the Brauer group of a surface and the Jacobian retracts built here. This part
+inputs; it is reached through the planned DivisorClassesOnSurfacesOverFiniteFieldsPartIII, which is to
+derive the finiteness of one primary part of `Ш(A/K)`, one of the two inputs of the last step of the
+formal route to that formula, from the Brauer group of a surface and the Jacobian retracts built here. This part
 builds, over an arbitrary field `k`, the Picard functor of a pointed variety, the group that represents
 it, its tangent space, and the retractions of an abelian variety through the Picard group of a curve.
 
@@ -77,8 +77,10 @@ statements on Jacobian retracts, torsion classes and projectors, over every fiel
   Layer 2 §§2.3–2.5 and Layer 3 §§3.6–3.9.
 - **Routes.** Every route of §§1.1–3.9 is complete from Mathlib, the pinned Tau Ceti, the cited sections
   of other roadmaps, and earlier sections; none is an outline. The formal library OAI26lib proves the
-  corresponding statements for its own line classes, cohomology and degree (§1.1); the section on
-  provenance below records where.
+  statements corresponding to §§1.1–3.8, with §2.5 (c) in place of (c′), for its own line classes,
+  cohomology and degree (§1.1); §2.5 (c′) and §3.9 are not in it, its statements of the Jacobian
+  retracts and projectors of §3.8 (a) and (c) assuming an infinite field. The section on provenance
+  below records where.
 
 ## Layer 1: Pointed varieties, neutral families and the representing predicate
 
@@ -93,19 +95,29 @@ endomorphism `σ` of `K` with `σ ∘ i = i`, define the *transport* `G(σ) : G(
 *good* when it is smooth and geometrically connected over `k`, and an *abelian variety* when it is good
 and projective.
 
-Define the *Lie algebra* `Lie(G)` as the kernel of the reduction `G(k[ε]) → G(k)`, `ε² = 0`, a group
-under the group law of `G`, with `a ∈ k` acting through the endomorphism `ε ↦ aε` of `k[ε]`: in Lean,
-`dualNumberPoint` is `Spec k[ε]` as a `k`-scheme, `reduction` restricts a `k[ε]`-point to the closed
-point, and `lieScalar` is the action of `a`.
+The *Lie algebra* `Lie(G)` is the tangent space of FunctorOfPoints §5.1 of the functor of points of `G`
+(Tau Ceti `TauCeti.CommAlgCat.pointsFunctor`) at the origin, Tau Ceti's
+`TauCeti.FunctorOfPoints.tangentSpace`: the kernel of the reduction `G(k[ε]) → G(k)`, `ε² = 0`, with
+`a ∈ k` acting through the endomorphism `ε ↦ aε` of `k[ε]`. In Lean, `dualNumberPoint` is `Spec k[ε]` as
+a `k`-scheme, `reduction` restricts a `k[ε]`-point to the closed point, and `lieScalar` is the action
+of `a`.
 
-- `Lie(G)` is a `k`-vector space, and a homomorphism `f : G → H` induces a `k`-linear `Lie(f)`,
-  functorially.
-- `Lie(G)` is the Zariski tangent space of `G` at the origin: a `k[ε]`-point over the origin is a
-  `k`-derivation of the local ring at the origin into `k`, scalars correspond through `ε ↦ aε`, and the
-  addition of tangent vectors agrees with the group law because the group law restricts to the identity
-  on `G × {0}` and on `{0} × G` (KLE05, Theorem 5.11 and its proof, (5.11.1) and (5.11.2),
-  pp. 42–43). For an abelian variety `A` this is Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace`,
-  of dimension `dim A` (`TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim`).
+- `Lie(G)` is a `k`-vector space, a homomorphism `f : G → H` induces a `k`-linear `Lie(f)`,
+  functorially, and `Lie(G)` is the Zariski tangent space of `G` at its rational origin: FunctorOfPoints
+  §5.1 for the functor of points of `G`, which is locally representable (FunctorOfPoints §4.4), with
+  its module structure, its linear differential (Tau Ceti `TauCeti.FunctorOfPoints.tangentMapLinear`)
+  and its comparison with the Zariski tangent space at a rational point (KLE05, Theorem 5.11 and its
+  proof, (5.11.1), p. 42).
+- The addition of FunctorOfPoints §5.1 on `Lie(G)` is the group law of `G`: for `v`, `w` in the kernel of
+  the reduction, the point of `G(k[ε₁, ε₂])` lying over `v` and over `w` is the product of their images
+  under `ε ↦ ε₁` and `ε ↦ ε₂`, because the group law restricts to the identity on `G × {0}` and on
+  `{0} × G`, and `ε₁, ε₂ ↦ ε` sends it to `v·w` (KLE05, Theorem 5.11 and its proof, (5.11.2),
+  pp. 42–43). So `Lie(G)` is a group under the group law of `G`, with the scalar action `lieScalar`.
+  For affine `G` this is Tau Ceti's `TauCeti.derivationMulEquivTangentKer`, stated for the Hopf
+  algebra of `G`; the abelian varieties and proper groups of this roadmap are not affine.
+- For an abelian variety `A`, `Lie(A)` is Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace`,
+  the Zariski tangent space at the origin, of dimension `dim A`
+  (`TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim`).
 - The abelian varieties are Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianVariety` (proper geometrically
   integral group schemes): projectivity is JacobianChallenge §E.2, a smooth geometrically connected
   group scheme with its origin is geometrically integral (`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section`),
@@ -123,9 +135,10 @@ comparison of its cohomology of a sheaf of modules with Mathlib's `CategoryTheor
 underlying abelian sheaf on the Zariski site, natural in maps of its abelian sheaves. The statements
 below are made on the objects above; no statement of this roadmap asserts the identification.
 
-*Needs:* JacobianChallenge §§A.1, A.3 and E.2; SchemeAndStackFoundations §2.6; Tau Ceti
-`TauCeti.AlgebraicGeometry.LineBundleClass`, `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`,
-`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree`, `TauCeti.AlgebraicGeometry.AbelianVariety`,
+*Needs:* JacobianChallenge §§A.1, A.3 and E.2; SchemeAndStackFoundations §2.6; FunctorOfPoints §§4.4
+and 5.1; Tau Ceti `TauCeti.FunctorOfPoints.tangentSpace`, `TauCeti.FunctorOfPoints.tangentMapLinear`,
+`TauCeti.CommAlgCat.pointsFunctor`, `TauCeti.AlgebraicGeometry.LineBundleClass`,
+`TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`, `TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree`, `TauCeti.AlgebraicGeometry.AbelianVariety`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim`,
 `TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section`, `TauCeti.AlgebraicGeometry.IsProjective`;
@@ -219,7 +232,8 @@ connected. (vii) The first clause is the subgroup statement of the API; for the 
 of the family to each geometric point is a connecting family. Route for (d): the standard Picard package
 of DivisorClassesOnSurfacesOverFiniteFields §10.2 (b) is `Pic`; its algebraic triviality (a connected,
 separated, quasi-compact `K`-scheme locally of finite type) is algebraic triviality over a connected
-variety; and §10.2 (a) of that roadmap carries the statement to every Picard package.
+variety; and DivisorClassesOnSurfacesOverFiniteFields §10.2 (a) carries the statement to every Picard
+package.
 
 *Needs:* §1.1; AlgebraicModuliForArithmeticGeometry §7.6.1a; DivisorClassesOnSurfacesOverFiniteFields
 §§10.1, 10.2 and 10.4; Tau Ceti `TauCeti.geometricallyConnected_of_section`,
@@ -250,7 +264,8 @@ function field.
 
 ### Dependencies
 
-§1.1 uses JacobianChallenge §§A.1, A.3 and E.2, SchemeAndStackFoundations §2.6 and the Tau Ceti carriers.
+§1.1 uses JacobianChallenge §§A.1, A.3 and E.2, SchemeAndStackFoundations §2.6, FunctorOfPoints §§4.4
+and 5.1 and the Tau Ceti carriers.
 §1.2 uses §1.1, AlgebraicModuliForArithmeticGeometry §7.6.1a, and, for its comparison (d),
 DivisorClassesOnSurfacesOverFiniteFields §§10.1, 10.2 and 10.4.
 
@@ -315,7 +330,7 @@ representing `(X, x)` with family `P` (no further hypothesis). Prove:
   maps, indexed by all varieties with a rational point and all pairs representing them, each with the
   clauses of (a), such that the image of `u^*c` under the map for `(Y, y, E, Q)` is `g` applied to the
   image of `c` under the map for `(X, x, D, P)`. The clauses of (a) are part of the statement: the family
-  of trivial maps alone satisfies the naturality.
+  of trivial maps alone satisfies the naturality. (a) is the value of this family at one pair.
 
 In particular `dim_k Lie(D) = h¹(X, O_X)` for every such `X`, both sides read as `0` when infinite; for
 `X` smooth and proper, where the Picard scheme exists, this is the classical computation of its tangent
@@ -471,15 +486,19 @@ the case of infinite `k` of §3.9 (a).
 Route. NeronModelsAndSemistableAbelianVarieties §3.15 (a) gives `(C, y, u)` with `u^*` injective on
 `H¹(O)`; §2.3 gives `(E, Q)`; §1.2 (c) (iii) gives `g`; by §2.4 the tangent map of `g` at the origin is
 `u^*` on `H¹`, injective, so `g` is unramified at the origin (SchemeAndStackFoundations §0.11,
-`unramified_criteria`), hence, after extension to `k̄`, at every point by translations, and so locally
-quasi-finite; `g` is proper because `D` is proper and `E` separated, hence finite (Mathlib
-`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`), and finiteness descends along `k̄/k`
-(SchemeAndStackFoundations §0.11). The method of cutting a curve out of a variety by hypersurface
+`unramified_criteria`), hence, after extension to `k̄`, at every point by translations, so that
+`g_k̄ : D_k̄ → E_k̄` is locally quasi-finite (SchemeAndStackFoundations §0.11); `g_k̄` is proper because
+`D` is proper and `E` separated, hence finite (Mathlib
+`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`); and `g` is finite, its base change
+along `E_k̄ → E`, which is surjective, flat and quasi-compact, being `g_k̄` (Tau Ceti
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`). The method of cutting a curve out of a variety by hypersurface
 sections is the one of MILJV, Theorem 10.1 and its proof, pp. 198–200.
 
 *Needs:* §§1.2, 2.3 and 2.4; SchemeAndStackFoundations §0.11; Mathlib
-`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`; NeronModelsAndSemistableAbelianVarieties
-Layer 3 (pointed curve sections and finite restriction of Picard varieties).
+`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`; Tau Ceti
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`;
+NeronModelsAndSemistableAbelianVarieties Layer 3 (pointed curve sections and finite restriction of
+Picard varieties).
 
 **Checks.**
 
@@ -512,9 +531,11 @@ Prove:
   an integer `n ≠ 0` with `f(u′^*L) = n·L` for every torsion `L ∈ Pic X′`, `u′` the base change of `u`.
   This is the case of infinite `k` of §3.9 (c).
 
-Route. (a) Let `B` be the dual of `A` with its Poincaré class (JacobianChallenge §E.3), and swap the
-factors, so that `A` represents `(B, 0)` (biduality, JacobianChallenge §E.4). §3.7 for `(B, 0)` gives
-`(C, y, u, E, Q)` and a finite `g₀ : A → E`; §3.6 (b) gives `s : E → A` with `s ∘ g₀ = n·1_A`. Put
+Route. (a) Let `B` be the dual of `A` with its Poincaré class (JacobianChallenge §E.3). By §2.3 for
+`(B, 0)`, `Pic⁰_(B/k)`, the dual of `B` (JacobianChallenge §E.3), with its universal class represents
+`(B, 0)`; biduality (JacobianChallenge §E.4) identifies it with `A` and its universal class with the
+Poincaré class of `A` with the factors swapped, so `A` with that class represents `(B, 0)`. §3.7 for
+`(B, 0)` gives `(C, y, u, E, Q)` and a finite `g₀ : A → E`; §3.6 (b) gives `s : E → A` with `s ∘ g₀ = n·1_A`. Put
 `f = (evaluation of Q) ∘ g₀(K)` (§1.2 (c) (vi)) and `g = s(K) ∘ (the retraction of §2.5 (b) for
 (C, y, E, Q))`; `g ∘ f = s ∘ g₀ = n` on points, and equivariance follows from §2.5 (b) and the naturality
 of homomorphisms on points. (b) Take `D` of §2.3 with its quotient `q` of §3.6 (a), bijective on `K`-points;
@@ -563,7 +584,9 @@ Bertini theorem with a Taylor condition at the rational point (SchemeAndStackFou
 POO04, Theorem 1.2, p. 2), the degree at each step chosen after the previous section.
 
 *Needs:* §§1.2, 2.3, 2.4, 2.5, 3.6 and 3.8; SchemeAndStackFoundations §0.11; Mathlib
-`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`; JacobianChallenge §§E.3 and E.4;
+`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`; Tau Ceti
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`; JacobianChallenge §§E.3
+and E.4;
 NeronModelsAndSemistableAbelianVarieties Layer 3 (pointed curve sections and finite restriction of Picard
 varieties); SchemeAndStackFoundations Layer 4 (Bertini theorems through a rational point and over finite
 fields).
@@ -587,26 +610,29 @@ finiteness for a non-injective `H¹`); an elliptic curve as its own Jacobian ret
 §3.6 uses §1.1, GroupSchemesOverABase §§4.1, 4.5, 4.6, 4.9 and 4.10, JacobianChallenge §§E.2 and E.7,
 ModularCurves §0.2, SchemeAndStackFoundations §1.17 and AbelianSchemesAndArithmeticModuli §§A3.1, A6.3
 and A6.5. §3.7 uses §§1.2, 2.3 and 2.4, SchemeAndStackFoundations §0.11,
-NeronModelsAndSemistableAbelianVarieties §3.15.
+NeronModelsAndSemistableAbelianVarieties §3.15, and the Tau Ceti descent of finiteness.
 §3.8 uses §§1.1–3.7, AlgebraicModuliForArithmeticGeometryPartII §§2.5 and 2.13, GroupSchemesOverABase
 §4.8 and JacobianChallenge §§E.3 and E.4.
 §3.9 uses §§1.2, 2.3–2.5, 3.6 and 3.8, SchemeAndStackFoundations §§0.11 and 4.26, JacobianChallenge §§E.3
-and E.4, and NeronModelsAndSemistableAbelianVarieties §3.15.
+and E.4, NeronModelsAndSemistableAbelianVarieties §3.15, and the Tau Ceti descent of finiteness.
 
 ## Downstream consumers
 
-- DivisorClassesOnSurfacesOverFiniteFieldsPartIII uses §3.8 (a), the Jacobian retract over an infinite
-  field, in its route from Brauer groups of surfaces to the finiteness of one primary part of `Ш(A/K)`
+- DivisorClassesOnSurfacesOverFiniteFieldsPartIII, a planned part, is to use §3.8 (a), the Jacobian
+  retract over an infinite field, in its route from Brauer groups of surfaces to the finiteness of one primary part of `Ш(A/K)`
   over a global function field.
 
 ## Provenance: the formal library and the manuscript
 
 The formal library OAI26lib (folder lean/OAI, read as text; machine-written and not refereed) proves the
-statements of this roadmap for its own line classes, cohomology and degree:
+statements of §§1.1–3.8, with §2.5 (c) in place of (c′), for its own line classes, cohomology and
+degree; §2.5 (c′) and §3.9 are not in it, its classes JacobianRetract and PicProjector of
+PicardSchemes/ProjectSpec.lean assuming an infinite field:
 
-- §1.1 in NumberTheory/Transcendence/MixedTate/AV/Lie.lean, which identifies the derivations of the
-  local ring at the origin into `k` with the `k[ε]`-points reducing to the origin, additively and with the
-  scalar action through `ε ↦ aε`; the comparisons of its line classes with the Picard and Kummer packages
+- §1.1 in NumberTheory/Transcendence/MixedTate/AV/Lie.lean, which defines the Lie algebra as the
+  relative tangent space at the origin with its vector-space structure, and MixedTate/AV/Dual.lean, which
+  identifies it with the `k[ε]`-points reducing to the origin (Lie.dualPt, redDual), additively and
+  with the scalar action through `ε ↦ aε`; the comparisons of its line classes with the Picard and Kummer packages
   of DivisorClassesOnSurfacesOverFiniteFields §§10.1–10.2 in FunctionFieldBSD/StatementComparison; and
   the comparison of its cohomology with Mathlib's `CategoryTheory.Sheaf.H` in
   NumberTheory/Transcendence/ToposInterop/SheafCohomology.lean, with no class argument.
@@ -617,7 +643,8 @@ statements of this roadmap for its own line classes, cohomology and degree:
   PicardSchemes/Rep.lean takes three instance arguments (fpqc descent of lines, whose home is
   SchemeAndStackFoundations §1.1; Weil restriction along a finite flat morphism, whose home is
   AbelianSchemesAndArithmeticModuli §A6.30; and the resolution statement (R₀) of
-  DivisorClassesOnSurfacesOverFiniteFields §10.6), all three given by the closed term of
+  DivisorClassesOnSurfacesOverFiniteFields §10.6, whose library term is obtained from (R) by the
+  implication that ResolutionInPositiveCharacteristic §8.1 states), all three given by the closed term of
   FunctionFieldBSD/Assembly/BirchSwinnertonDyer.lean. Its route: the library's own Picard scheme of a
   connected smooth projective variety over an algebraic closure, its neutral component proper through a
   smooth compactification of an affine source (in characteristic `p` the compactification that
@@ -636,8 +663,9 @@ statements of this roadmap for its own line classes, cohomology and degree:
   of relative Frobenius whose image is reduced after perfect base change, and Cartier's theorem in
   characteristic `0`); (b) in PicardSchemes/Project.lean, given the library's classes on duals and on
   isogenies.
-- §3.7 as the field pointed of the class Bertini of PicardSchemes/BertiniSpec.lean, with its statement in
-  PicardSchemes/Bertini.lean, given the class Picard: one hypersurface section at a time, a regularity
+- §3.7 as the lemma RepresentsZero.exists_curve of PicardSchemes/Bertini.lean, given the class Picard
+  and an infinite field, through the fields pointed and connected of the class Bertini of
+  PicardSchemes/BertiniSpec.lean, whose instance is in Bertini.lean: one hypersurface section at a time, a regularity
   bound for `O_X` and a negative-vanishing bound fixing a power `n ≥ 3`, its pointed Bertini class through
   `x`, `ℙ¹` in dimension `0`.
 - §3.8 (a), (b) and (c) as the classes JacobianRetract, PicVar and PicProjector of
@@ -658,9 +686,11 @@ every algebraically trivial twist and a Koszul resolution; (2) produce a finite 
 varieties, not a closed immersion into the Jacobian; (3) retract up to a fixed integer on points over
 every field by splitting up to isogeny, where the manuscript controls the kernel on torsors by the rational
 points of the quotient and Mordell–Weil, mentioning a reduction up to isogeny that it does not take;
-(4) work over every infinite field (and over every field in §3.9), not a global function field; (5)
-prove the existence of `Pic⁰`, of the dual and of the tangent space of `Pic⁰`, which the manuscript uses
-as known. Lemma 13.1 and the passage to `Ш` are DivisorClassesOnSurfacesOverFiniteFieldsPartIII's.
+(4) work over every infinite field, not a global function field, and this roadmap alone also over every
+field in §3.9; (5) prove the existence of `Pic⁰` and of the tangent space of `Pic⁰`, which the
+manuscript uses as known, as it does the dual abelian variety, whose existence the formal library proves
+and this roadmap cites (JacobianChallenge §§E.3 and E.4). Lemma 13.1 and the passage to `Ш` are outside
+this roadmap; they are planned for DivisorClassesOnSurfacesOverFiniteFieldsPartIII.
 
 ## Scope and ownership
 
@@ -676,6 +706,9 @@ SchemeAndStackFoundations §4.26.
 
 It leaves to named roadmaps:
 
+- tangent spaces of functors of points through dual numbers, their vector-space structure, linear
+  differentials and the comparison with the Zariski tangent space: FunctorOfPoints §5.1, of which
+  §1.1 adds only that its addition is the group law of a group scheme;
 - the Picard scheme of a proper scheme over a field, its torsion component and its constants, properness
   of its identity component for smooth `X` and algebraic triviality by one family:
   AlgebraicModuliForArithmeticGeometryPartII §§2.1, 2.2, 2.5 and 2.13; rigidification and infinitesimal
@@ -704,7 +737,7 @@ It leaves to named roadmaps:
 - the Picard and Kummer packages, the duals of the statement-file forms and the resolution statements:
   DivisorClassesOnSurfacesOverFiniteFields §§10.1, 10.2, 10.4 and 10.6; the finiteness of `Ш`, Brauer
   groups of surfaces and the joints of the formal route: DivisorClassesOnSurfacesOverFiniteFields §§5.2,
-  10.7 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII.
+  10.7 and the planned DivisorClassesOnSurfacesOverFiniteFieldsPartIII.
 
 This roadmap does not treat Tate–Shafarevich or Brauer groups, closed immersions into Jacobians,
 smoothness of the representing groups of §§2.3 and 3.6, injectivity of `f` or any relation between
@@ -761,12 +794,30 @@ a statement of fpqc descent or Weil restriction, or a joint statement as a hypot
   `TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section`
   (AlgebraicGeometry/Morphisms/Smooth/GeometricallyIntegral.lean): a connected (smooth) scheme over a field
   with a rational point is geometrically connected (integral).
+- `TauCeti.CommAlgCat.pointsFunctor` (AlgebraicGeometry/FunctorOfPoints/Comparison/PointsFunctor/Basic.lean),
+  `TauCeti.FunctorOfPoints.tangentSpace` (AlgebraicGeometry/FunctorOfPoints/Infinitesimal/TangentSpace.lean)
+  and `TauCeti.FunctorOfPoints.tangentMapLinear`
+  (AlgebraicGeometry/FunctorOfPoints/Infinitesimal/InfinitesimallyLinear.lean): the functor of points of a
+  `k`-scheme, its tangent space through dual numbers and the linear differential (§1.1); and
+  `TauCeti.derivationMulEquivTangentKer` (Algebra/AlgebraicGroup/Tangent/Basic.lean), the affine case
+  of the group-law statement of §1.1.
+- `AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`
+  (AlgebraicGeometry/Descent/MorphismProperty.lean): a morphism whose base change along a surjective,
+  flat, quasi-compact morphism is finite is finite (§§3.7 and 3.9).
+
+### From TauCetiRoadmap.FunctorOfPoints
+
+§4.4 (the functor of points of a scheme is locally representable) and §5.1 (the tangent space of a
+functor at a point through dual numbers, its module structure for a locally representable functor,
+the linear differential, and the comparison with the Zariski tangent space at a rational point), for
+§1.1.
 
 ### From TauCetiRoadmap.DivisorClassesOnSurfacesOverFiniteFields
 
 §10.1 (atlases, lines and the Picard packages, projective morphisms), §10.2 (uniqueness and existence of
 the packages) and §10.4 (`0`-families and `Dual(D, L)` over a global function field), for the comparison
-§1.2 (d). Its §§10.6 and 10.7 (b) are named in the overview and in the section on provenance only.
+§1.2 (d). Its §§5.2 and 10.7 are named in Scope only, and its §10.6 in Scope and in the section on
+provenance.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometryPartII
 

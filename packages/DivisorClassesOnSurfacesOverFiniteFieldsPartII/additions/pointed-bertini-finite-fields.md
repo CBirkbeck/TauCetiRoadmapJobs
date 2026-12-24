@@ -16,16 +16,18 @@ component of `Z` the quotient of `f` by the `d`-th power of the first coordinate
 Prove *pointed_bertini_finite* (p′): if `k` is finite, then for every sufficiently large `n` some section
 of `L^n` vanishing at `x` has zero scheme smooth over `k` of pure dimension `dim X − 1`.
 
-Route of (p): `V` generates `L^n` off `x`, and on `X ∖ {x}` the morphism it defines to projective space
-is `z ↦` (the evaluation at `z` of the sections of `L` vanishing at `x`, the image of `z` under the
-embedding by `L^(n−1)`) followed by the Segre embedding and a linear embedding, an immersion as the graph
-of its first component followed by a base change of an immersion; so for `s` in a dense open subset of
-`V` the zero scheme is smooth off `x` (`bertini_smoothness` of §4.13 for the smooth quasi-projective
-`X ∖ {x}`). It is smooth at `x` exactly when the image of `s` in `(m_x/m_x²) ⊗ L^n(x)` is nonzero, a
-nonempty open condition (a section of `L` with nonzero differential at `x` times a section of `L^(n−1)`
-not vanishing at `x`); `k` being infinite, the two dense opens share a rational point, and its zero
-scheme, a Cartier divisor on the integral `X`, has pure dimension `dim X − 1`. Route of (q): Poonen's
-closed-point sieve: the conditions at the points of degree below `r` are finitely many Taylor conditions,
+Route of (p): `V` generates `L^n` off `x`. Let `W₁` be the space of sections of `L` vanishing at `x` and
+`W₂ = H⁰(X, L^(n−1))`, so that `V` is the image of `W₁ ⊗ W₂`. On `X ∖ {x}` the morphism `V` defines to
+projective space, followed by the linear embedding dual to the surjection of `W₁ ⊗ W₂` onto `V`, is
+`z ↦` (the evaluation at `z` of the sections in `W₁`, the image of `z` under the embedding by `L^(n−1)`)
+followed by the Segre embedding; this is an immersion, as the graph of its first component followed by a
+base change of an immersion and by a closed immersion, so the morphism `V` defines is an immersion; so
+for `s` in a dense open subset of `V` the zero scheme is smooth off `x` (`bertini_smoothness` of §4.13
+for the smooth quasi-projective `X ∖ {x}`). It is smooth at `x` exactly when the image of `s` in
+`(m_x/m_x²) ⊗ L^n(x)` is nonzero, a nonempty open condition (a section of `L` with nonzero differential
+at `x` times a section of `L^(n−1)` not vanishing at `x`); `k` being infinite, the two dense opens share a
+rational point, and its zero scheme, a Cartier divisor on the integral `X`, has pure dimension
+`dim X − 1`. Route of (q): Poonen's closed-point sieve: the conditions at the points of degree below `r` are finitely many Taylor conditions,
 of density the product of the local densities (Poonen 2004, Lemma 2.2, p. 4), and the points of medium and of
 high degree contribute densities tending to `0` (Poonen 2004, Lemmas 2.4 and 2.6, pp. 5–6). Route of (p′): embed
 `X` in `P^N` by `L` and apply (q) with `Y = X`, `Z` the first-order neighbourhood of `x` in `P^N` and `T`

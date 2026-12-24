@@ -30,14 +30,18 @@ identity components (AlgebraicModuliForArithmeticGeometryPartII §2.1, GroupSche
 (AlgebraicModuliForArithmeticGeometryPartII §2.13 (i)). The tangent space of `Pic_{X/F}` at `0` is the
 kernel of `Pic X[ε] → Pic X` (AlgebraicModuliForArithmeticGeometry §7.6.1a), identified with
 `H¹(X, O_X)` `F`-linearly and naturally in `u` by the units sequence (SchemeAndStackFoundations §§2.3 and
-2.11; the torsor form is AlgebraicModuliForArithmeticGeometry §7.3), so the tangent map of `g` at `0` is
-`u^*` on `H¹`, injective. Hence `g` is unramified at `0` (SchemeAndStackFoundations §0.11), after
-extension to an algebraic closure unramified at every point by translations, so locally quasi-finite;
-`g` is proper, hence finite (Mathlib `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`), and
-finiteness descends (SchemeAndStackFoundations §0.11). *Needs:* SchemeAndStackFoundations §§0.11, 2.3,
-2.6, 2.11, 2.20 and 4.26; AlgebraicModuliForArithmeticGeometry §§7.3 and 7.6.1a;
-AlgebraicModuliForArithmeticGeometryPartII §§2.1 and 2.13; GroupSchemesOverABase §4.6; Mathlib
-`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`.
+2.11; the torsor form is SchemeAndStackFoundations §4.6, and AlgebraicModuliForArithmeticGeometry §7.3
+for proper `X`), so the tangent map of `g` at `0` is `u^*` on `H¹`, injective. Hence `g` is unramified at
+`0` (SchemeAndStackFoundations §0.11); its base change `g_F̄` to an algebraic closure `F̄` of `F` is
+unramified at every point by translations, so locally quasi-finite (SchemeAndStackFoundations §0.11), and
+proper, hence finite (Mathlib `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`); and `g` is
+finite, its base change along the surjective, flat and quasi-compact morphism from the base change of
+`Pic⁰_{C/F}` to `F̄` onto `Pic⁰_{C/F}` being `g_F̄` (Tau Ceti
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`). *Needs:*
+SchemeAndStackFoundations §§0.11, 2.3, 2.6, 2.11, 2.20, 4.6 and 4.26; AlgebraicModuliForArithmeticGeometry
+§§7.3 and 7.6.1a; AlgebraicModuliForArithmeticGeometryPartII §§2.1 and 2.13; GroupSchemesOverABase §4.6;
+Mathlib `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`; Tau Ceti
+`AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`.
 
 **Checks.**
 

@@ -169,7 +169,8 @@ theorem exists_represents (k : Type u) [Field k] (X : Over (Spec (.of k))) [IsPr
 /-- **2.4 (a).** For every variety with a rational point and every group scheme representing it,
 the Lie algebra of the group is `H¹(X, O_X)`: an injective additive map from `H¹(X, O_X)` to the
 `k[ε]`-points of `D` with image the kernel of the reduction, carrying multiplication by `a ∈ k` to
-`lieScalar a` (KLE05, Theorem 5.11, when the Picard scheme exists). -/
+`lieScalar a` (KLE05, Theorem 5.11, when the Picard scheme exists). It is the value at one
+representing pair of the family of `exists_lieEquiv_cohomology_one_natural`. -/
 theorem exists_lieEquiv_cohomology_one (k : Type u) [Field k] (X : Over (Spec (.of k)))
     [IsSeparated X.hom] [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
     (x : 𝟙_ (Over (Spec (.of k))) ⟶ X) (D : Over (Spec (.of k))) [GrpObj D] [IsCommMonObj D]
