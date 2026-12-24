@@ -256789,10 +256789,26 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44552#issuecomment-8027558915"
+  },
+  {
+   "kind": "misprint",
+   "source": "Dav08",
+   "locator": "§18.2, the paragraph after Example 18.2.2, printed p. 338",
+   "says": "the residue of type `S` of a spherical building is the unique minimal element of the poset of spherical residues",
+   "should": "the unique maximal element",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "NonpositiveCurvatureAndDiscreteGroupsDictionary",
+   "job": "RT-NonpositiveCurvatureAndDiscreteGroupsDictionary~1a",
+   "board_pr": 44588,
+   "head": "015cde4",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44588#issuecomment-8028390453"
   }
  ],
- "scanned_to": "2026-12-24T09:05:36Z",
- "updated": "2026-12-24T09:15:53Z",
+ "scanned_to": "2026-12-24T09:36:34Z",
+ "updated": "2026-12-24T09:38:22Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
