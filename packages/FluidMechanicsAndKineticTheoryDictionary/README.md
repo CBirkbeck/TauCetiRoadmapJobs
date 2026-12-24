@@ -30,14 +30,13 @@ Boltzmann–Langevin and tilted Boltzmann equations. Among the facts stated with
   Coulomb weight `α(r) = r⁻³` turns the Landau operator into `(a ⋆ f) : ∇²f + 8π f²`.
 
 The roadmap rests mainly on five others. IncompressibleFluids supplies the Euler and Navier–Stokes
-equations on the whole space, vorticity, the Biot–Savart law and the Lamb–Oseen vortex, and gains
-with this roadmap a section on Reynolds numbers. FluidInterfacesAndBoundaryLayersDictionary supplies
+equations on the whole space, vorticity, the Biot–Savart law, the Lamb–Oseen vortex and Reynolds
+numbers. FluidInterfacesAndBoundaryLayersDictionary supplies
 periodic slabs, the no-penetration and no-slip conditions, distributional Euler solutions, the Stokes
 problem on open sets, shear flows and vorticity functions. HardSphereDynamicsAndKineticLimits supplies
-elastic scattering, Maxwellians, the hard-sphere collision operator and mild solutions of the Boltzmann
-equation, and gains with this roadmap sections on Maxwellians of every mass and on collision
-increments. DifferentialGeometry and GeometricTopology supply time-dependent flows, the Riemannian
-volume and the topological group of diffeomorphisms.
+flat tori, elastic scattering, Maxwellians of every mass, the hard-sphere collision operator, collision
+increments and mild solutions of the Boltzmann equation. DifferentialGeometry and GeometricTopology supply
+time-dependent flows, the Riemannian volume and the topological group of diffeomorphisms.
 
 Layer 1 below treats axisymmetric flows and vortices, Layer 2 steady flows, planar MHD and the
 stability vocabulary of shears, Layer 3 passive scalars and Navier–Stokes on flat tori, Layer 4
@@ -67,8 +66,10 @@ that a consumer can cite it alone.
 - **Cylindrical coordinates** about the `x₃`-axis: `x = (r cos θ, r sin θ, z)`, `e_r = (cos θ, sin θ, 0)`,
   `e_θ = e₃ × e_r = (−sin θ, cos θ, 0)`, `e_z = e₃`, and `u = u_r e_r + u_θ e_θ + u_z e_z`. In the plane,
   `e_r = x/|x|` and `e_θ = J e_r`. Witness: at `x = (1, 0, 0)`, `e_θ = (0, 1, 0)`.
-- **Tori and Fourier modes.** A flat torus is `𝕋 = ℝ^d/Λ` for a lattice Λ (Mathlib `IsZLattice`),
-  with the Lebesgue measure of a fundamental domain, of total mass `|𝕋|`, and dual lattice
+- **Tori and Fourier modes.** A flat torus is `𝕋 = ℝ^d/Λ` for a lattice Λ (Mathlib `IsZLattice`): the
+  flat torus `FlatTorus Λ` of HardSphereDynamicsAndKineticLimits §1.3, with its quotient norm, its Borel
+  σ-algebra and its measure, the image of Lebesgue measure on a fundamental domain, of total mass `|𝕋|`
+  equal to the covolume of Λ (2 for `Λ = 2ℤ × ℤ`). Its dual lattice is
   `Λ* = {ξ : ⟨ξ, λ⟩ ∈ ℤ for all λ ∈ Λ}`. Fourier coefficients are `f̂(ξ) = ∫_𝕋 f(x) e^(−2πi⟨ξ, x⟩) dx` for
   `ξ ∈ Λ*`, and `∂_j` has symbol `2πiξ_j`. On `(ℝ/2πℤ)^d` this is `k = 2πξ ∈ ℤ^d` with modes `e^(ik·x)`
   (CR26 works on `[−π, π]²`, JS24 on `ℝ²/ℤ²`). Witness: on `ℝ/2πℤ`, `ξ = 1/(2π)` is `k = 1`, and
@@ -128,8 +129,10 @@ pp. 2–3; GS24, Section 2.1, (2.1), pp. 7–8.)
   isometry invariance proved there. The axisymmetric solutions are the fixed points of this action.
 - For a planar axisymmetric `C¹` field, `div u = r⁻¹∂_r(r u_r)` and `ω = r⁻¹∂_r(r u_θ)` (CCSV26, the
   display after (1.4)). For `u = x` these give 2 and 0; for `u = x^⊥`, 0 and 2.
-- Two uses of "radial" are distinct: a radial field here, `u = u_r(r) e_r`, is the gradient of the
-  radial function `∫₀^r u_r`, while the radial stream functions of §2.4 give fields with `u_r = 0`.
+- Two uses of "radial" are distinct: a planar radial field here, `u = u_r(r) e_r`, is the gradient of the
+  radial function `∫₀^r u_r`, while the radial stream functions of §2.4 give fields with `u_r = 0`. In space a
+  radial field `u_r(r, z) e_r + u_z(r, z) e_z` need not be a gradient: `(0, 0, x₁² + x₂²)` has curl `−2r e_θ`
+  (§1.3).
 
 *Needs:* Mathlib `Orientation.rotation`, `LinearIsometryEquiv`; Tau Ceti `Orientation.circularFlow`;
 CompressibleEulerEquations §§1.2 and 1.3 (a Check); IncompressibleFluids §6.1.
@@ -366,7 +369,8 @@ closure), and a pressure `p ∈ C¹(Ω)`, with
     (u·∇)u + ∇p = 0  and  div u = 0  in Ω,      u·ν = 0  on ∂Ω,
 
 the last being the no-penetration condition of FluidInterfacesAndBoundaryLayersDictionary §1.2 in its
-classical form (EHSX26, Sections 1.1–1.2, (1.1)–(1.4), pp. 2–3). Functions on a slab are its periodic lifts, so
+classical form, and the equations those of the classical Euler solutions of IncompressibleFluids §6.1 with
+no time dependence. Functions on a slab are its periodic lifts, so
 the pressure is periodic.
 
 The planar stream-function form. Let Ω be a connected open subset of ℝ² with `C¹` boundary, the channel
@@ -375,7 +379,8 @@ FluidInterfacesAndBoundaryLayersDictionary §1.1), and let `ψ ∈ C³(Ω)` with
 differentiable up to the boundary and, on the periodic strip, bounded. Then `(u, p)` is a steady Euler
 flow for some `p` if and only if `∇^⊥ψ · ∇Δψ = {ψ, Δψ} = 0` in Ω (Δψ is constant along streamlines) and
 ψ is constant on each connected component of ∂Ω; the pressure is then `p = −|u|²/2 + P` with
-`dP = Δψ dψ`. EHSX26 normalise `ψ = 0` on the boundary of a simply connected bounded domain. Route: in
+`dP = Δψ dψ`. This is the form in which EHSX26 write steady flows, with `ψ = 0` on the boundary of a
+simply connected bounded domain (EHSX26, Sections 1.1–1.2, (1.1)–(1.4), pp. 2–3). Route: in
 the plane `(u·∇)u = ∇(|u|²/2) − Δψ ∇ψ`, so a pressure exists exactly when the closed 1-form `Δψ dψ`
 (closed because `dΔψ ∧ dψ = 0`) is exact. On a domain with `C¹` boundary every cycle is homologous to a
 sum of curves parallel to boundary components, on which the integral tends to 0 because ψ is constant
@@ -383,8 +388,13 @@ on each component; in the channel the walls carry the cycle. On the strip, integ
 `(ℝ/Lℤ) × (y₁, y₂)` gives `(y₂ − y₁) ∮ Δψ ∂_xψ dx = ∮ u₁u₂(x, y₁) dx − ∮ u₁u₂(x, y₂) dx`, which is bounded
 for bounded u, so the period vanishes.
 
-- Restriction to an open subset (keeping the boundary condition where the boundaries meet), the
-  isometries of ℝⁿ or of the slab, and the scaling `(u, p) ↦ (λu, λ²p)`, `λ ∈ ℝ`, preserve steady
+- Restriction: if `Ω′ ⊆ Ω` is open, with boundary empty or a `C¹` hypersurface with unit normal ν′, and
+  `u·ν′ = 0` on all of `∂Ω′`, then `(u, p)` restricted to `Ω′` is a steady Euler flow on `Ω′` (u and `∇u`
+  extend continuously to the closure of `Ω′`, which lies in that of Ω). Examples: a union of connected
+  components of Ω, and a region whose boundary is tangent to u, such as a disc centred at 0 for a circular
+  flow. On an arbitrary open subset the equations survive but the boundary condition on `∂Ω′ ∩ Ω` need not
+  (fourth Check).
+- The isometries of ℝⁿ or of the slab, and the scaling `(u, p) ↦ (λu, λ²p)`, `λ ∈ ℝ`, preserve steady
   Euler flows.
 
 **Checks.**
@@ -405,7 +415,9 @@ for bounded u, so the period vanishes.
   u is a gradient, so `∇u` is symmetric and Tau Ceti `TauCeti.fderiv_apply_self_add_gradient_neg_norm_sq_div_two_eq_zero`
   gives `(u·∇)u + ∇p = 0`; it is harmonic, so divergence-free; and `u·ν = (1 − 1/r²) cos θ = 0` at `r = 1`.
 - The uniform flow `e₁` on the unit disc satisfies the equations inside but `u·ν = cos θ` on the circle,
-  so it is not a steady Euler flow on the disc.
+  so it is not a steady Euler flow on the disc, although it is the restriction of the steady Euler flow
+  `(e₁, 0)` on ℝ², whose boundary is empty: restriction needs `u·ν′ = 0` on the new boundary. The rotation
+  `x^⊥` restricted from ℝ² to the unit disc has `u·ν′ = x^⊥·x = 0` on the circle and is one.
 - A steady Euler flow is a stationary velocity–pressure solution of
   FluidInterfacesAndBoundaryLayersDictionary §2.1 with zero force, by integration by parts.
 - A field with a stream function only locally falls outside the stream-function form. On the periodic
@@ -509,8 +521,8 @@ magnetic islands (LLZ26, Section 1.1.2, (1.9), p. 5).
 - The Liouville equation (`neg_laplacian_kelvinStuart`): for `0 ≤ ε < 1` and every point of the plane,
   `−Δψ_ε = −(1 − ε²)/(cosh y + ε cos x)² = −e^(−2ψ_ε)`. Route: with `F = cosh y + ε cos x`,
   `Δ log F = (FΔF − |∇F|²)/F²` and `FΔF − |∇F|² = cosh²y − ε²cos²x − sinh²y − ε²sin²x = 1 − ε²`.
-- `ψ_ε` is real-analytic on the strip, and `u_ε = (sinh y, ε sin x)/(cosh y + ε cos x)` is bounded, the
-  denominator being at least `1 − ε`.
+- `ψ_ε` is real-analytic on the strip, and `u_ε = (sinh y, ε sin x)/(cosh y + ε cos x)` is bounded:
+  `cosh y + ε cos x ≥ cosh y − ε ≥ (1 − ε) cosh y`, so `|u_ε| ≤ (|sinh y| + ε)/((1 − ε) cosh y) ≤ (1 + ε)/(1 − ε)`.
 
 **Checks.**
 
@@ -535,12 +547,15 @@ magnetic islands (LLZ26, Section 1.1.2, (1.9), p. 5).
 A stationary planar velocity field v on ℝ² is locally radial if there are pairwise disjoint connected
 open sets `U_k` (finitely or countably many, locally finite), centres `c_k ∈ ℝ²` and measurable radial
 profiles `a_k` with `v(x) = a_k(|x − c_k|)(x − c_k)^⊥` on `U_k` and `v = 0` off `⋃_k U_k`; the support of
-v is then contained in the union of the closures of the `U_k`. Equivalently, on each `U_k`, `v = ∇^⊥ψ_k`
-for a stream function radial about `c_k`, `ψ_k(x) = A_k(|x − c_k|)` with `A_k′(r) = r a_k(r)`. The papers'
+v is then contained in the union of the closures of the `U_k`. When each `r a_k(r)` is locally integrable on
+the radii `|x − c_k|`, `x ∈ U_k`, this says equivalently that on each `U_k`, `v = ∇^⊥ψ_k` for a stream
+function radial about `c_k`, `ψ_k(x) = A_k(|x − c_k|)` with `A_k′(r) = r a_k(r)`, in `W^(1,1)_loc(U_k)`; for
+`a(r) = |r − 1|⁻¹` on the annulus `1/2 < |x| < 2` there is no such stream function. The papers'
 case is a compactly supported stationary weak solution of the Euler equations on ℝ² in the
 velocity–pressure sense of FluidInterfacesAndBoundaryLayersDictionary §2.1, there called locally radial
 when it is obtained by putting radial solutions with disjoint supports side by side (EFRS25, Section 1, the
-paragraph after (1.4), p. 4, and Theorem 1.3, p. 5).
+paragraph after (1.4), p. 4, and Theorem 1.3, p. 5). The notion of this section contains that one and is
+strictly wider (third Check): a field that is not locally radial here is not locally radial in that sense.
 
 - A radial field `a(|x − c|)(x − c)^⊥` with `∫₀^R |a(r)|² r³ dr < ∞` for every R is a stationary weak
   solution with the radial pressure `P(|x − c|)`, `P′(r) = r a(r)²`; a locally finite sum of such fields `w_k`
@@ -681,7 +696,8 @@ FluidInterfacesAndBoundaryLayersDictionary §§1.1, 1.2, 2.1 and 2.2.
 
 ### 3.1 Sobolev norms of every real order on a flat torus
 
-Let `𝕋 = ℝ^d/Λ` be a flat torus (Conventions). For `s ∈ ℝ` and a coefficient sequence `c : Λ* → ℂ` put
+Let `𝕋 = ℝ^d/Λ` be a flat torus (Conventions; HardSphereDynamicsAndKineticLimits §1.3). For `s ∈ ℝ` and a
+coefficient sequence `c : Λ* → ℂ` put
 
     ‖c‖²_{H^s} = |𝕋|⁻¹ Σ_{ξ∈Λ*} (1 + 4π²|ξ|²)^s |c(ξ)|²,
 
@@ -718,8 +734,8 @@ torus with a Hilbert norm normalised so that `‖f‖²_{H¹} = ‖f‖²_{L²} 
 - Log-convexity: `‖c‖_{H^(θs₀+(1−θ)s₁)} ≤ ‖c‖^θ_{H^(s₀)} ‖c‖^(1−θ)_{H^(s₁)}` for `θ ∈ [0, 1]`, by Hölder's
   inequality on the coefficients.
 
-*Needs:* Mathlib `UnitAddTorus.mFourierCoeff`, `AddCircle.fourierCoeff`, `IsZLattice`; Tau Ceti
-`TauCeti.UnitAddTorus.MemSobolev`; CompressibleEulerEquations §4.1.
+*Needs:* HardSphereDynamicsAndKineticLimits §1.3; Mathlib `UnitAddTorus.mFourierCoeff`, `AddCircle.fourierCoeff`,
+`IsZLattice`; Tau Ceti `TauCeti.UnitAddTorus.MemSobolev`; CompressibleEulerEquations §4.1.
 
 ### 3.2 Transport and advection–diffusion on a flat torus
 
@@ -752,17 +768,24 @@ velocity field gives these notions pathwise.
 **Checks.**
 
 - For a shear `(U(y), 0)` on `(ℝ/Lℤ)²`, `X(0, t, (x, y)) = (x − tU(y), y)` and `φ_t(x, y) = φ₀(x − tU(y), y)`.
-- The direction of the flow is that of HardSphereDynamicsAndKineticLimits §3.4's transport sign: for a
-  constant field c, `X(0, t, x) = x − tc` and `φ_t = φ₀(· − tc)`; the wrong direction `φ₀ ∘ X(t, 0, ·)` gives
-  `φ₀(· + tc)`, which solves `∂_tφ − c·∇φ = 0`.
+- The direction of the flow is that of the transport sign of HardSphereDynamicsAndKineticLimits (the item
+  "Transport sign" of its Conventions and its §8.1, `W(t) = W⁰ ∘ T_{−t}`, for the free flow of its §3.4): for
+  a constant field c, `X(0, t, x) = x − tc` and `φ_t = φ₀(· − tc)`; the wrong direction `φ₀ ∘ X(t, 0, ·)` gives
+  `φ₀(· + tc)`, which solves `∂_tφ − c·∇φ = 0`. Tau Ceti's `TauCeti.timeDependentFlowOf u s t x` is the
+  value at time t of the integral curve through x at time s, initial time first, so `X(s, t, x)` is
+  `TauCeti.timeDependentFlowOf u t s x`: for the constant field c on ℝ^d,
+  `TauCeti.timeDependentFlowOf c t 0 x = x − tc`.
 - For `u = 0` and κ > 0, `θ̂(t, ξ) = e^(−4π²κ|ξ|²t) θ̂_in(ξ)`; for a constant field c, θ is that heat solution
   translated by `tc`.
 - Weak solutions with κ > 0 satisfy the energy identity `½‖θ(t)‖² + κ∫₀^t ‖∇θ‖² = ½‖θ_in‖²` (JS24 (E),
   p. 2): the term `∫ θ u·∇θ = ½∫ u·∇(θ²)` vanishes because `θ² ∈ H¹` and u is divergence-free, and the time
-  derivative is handled by the Gelfand-triple identity behind IncompressibleFluids §4.1.
+  derivative is handled by the energy identity in a Gelfand triple, Tau Ceti
+  `TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual`, applied with `H¹ ⊂ L² ⊂ H⁻¹`, since
+  `uθ ∈ L²` gives `∂_tθ = κΔθ − div(uθ) ∈ L²(0, T; H⁻¹)`.
 
-*Needs:* §3.1; IncompressibleFluids §§1.1 and 4.1; DifferentialGeometry Layers 3 and 12;
-HardSphereDynamicsAndKineticLimits §3.4; Mathlib `IsPicardLindelof`; Tau Ceti `TauCeti.timeDependentFlowOf`.
+*Needs:* §3.1; IncompressibleFluids §1.1; DifferentialGeometry §§3.5, 12.3 and 12.4;
+HardSphereDynamicsAndKineticLimits §§3.4 and 8.1 (a Check); Mathlib `IsPicardLindelof`; Tau Ceti
+`TauCeti.timeDependentFlowOf`, `TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual`.
 
 ### 3.3 Leray–Hopf solutions on a flat torus
 
@@ -781,8 +804,10 @@ whole-space notion of IncompressibleFluids §4.1 is not periodic, and Incompress
 periodic; this section is its periodic counterpart.
 
 - Restriction to a shorter time interval, translations of 𝕋 and the isometries of ℝ^d preserving Λ map
-  Leray–Hopf solutions to Leray–Hopf solutions; the scaling of the Conventions of IncompressibleFluids maps
-  solutions on `ℝ^d/Λ` to solutions on `ℝ^d/(λ⁻¹Λ)`.
+  Leray–Hopf solutions to Leray–Hopf solutions; for `λ > 0` the scaling `u_λ(x, t) = λu(λx, λ²t)` of the
+  Conventions of IncompressibleFluids, with the force `f_λ(x, t) = λ³f(λx, λ²t)`, maps solutions on
+  `[0, T) × ℝ^d/Λ` to solutions on `[0, λ⁻²T) × ℝ^d/(λ⁻¹Λ)`, each term of the momentum equation gaining
+  the factor `λ³`.
 
 **Checks.**
 
@@ -910,8 +935,13 @@ stochastic Navier–Stokes equations of CR26 (1.1), which mixes exponentially in
   `max_j |k_j| ≤ N`, the sharp cube projections of HilbertTransformAndLittlewoodPaleyTheory §3.1 (on the
   torus, HilbertTransformAndLittlewoodPaleyTheory §3.2), it holds with other constants, since the ball of radius N lies in the cube of half-side N,
   which lies in the ball of radius `√d N`, and `log(√d N) ≤ 2 log N` for `N ≥ √d`.
-- A field that does not mix fails it: for `u = 0` (or a shear, §3.4) and `g = sin y` on `(ℝ/2πℤ)²`,
-  `φ_t = φ₀ + g B_t` has `E‖Π_{≤N} φ_t‖² = ‖Π_{≤N} φ₀‖² + t‖g‖²` for `N ≥ 1`, which tends to ∞.
+- A field that does not mix fails it: for `u = 0` and `g = sin y` on `(ℝ/2πℤ)²`, `φ_t = φ₀ + g B_t` has
+  `E‖Π_{≤N} φ_t‖² = ‖Π_{≤N} φ₀‖² + t‖g‖²` for `N ≥ 1`, which tends to ∞. For a shear `(U(y), 0)` (§3.4)
+  g is constant along the flow, so `φ_t = φ₀ ∘ X(0, t, ·) + g B_t` and, by the Itô isometry above,
+  `E‖Π_{≤N} φ_t‖² = ‖Π_{≤N}(φ₀ ∘ X(0, t, ·))‖² + t‖g‖² ≥ t‖g‖²` for `N ≥ 1`, which tends to ∞ as well.
+  The transported datum is not φ₀ in general: for `U(y) = sin y` and `φ₀ = sin x` it is
+  `sin(x − t sin y) = Σ_n J_n(t) sin(x − ny)` (Bessel functions `J_n`), whose projection with `N = 1` has
+  squared norm `J₀(t)²‖φ₀‖²`, not `‖φ₀‖²`.
 
 *Needs:* §§3.1, 3.2 and 3.4; HilbertTransformAndLittlewoodPaleyTheory §§3.1 and 3.2; StochasticCalculus §1.1;
 Mathlib `UnitAddTorus.mFourierCoeff`.
@@ -925,9 +955,10 @@ field, which satisfies only the cumulative one.
 
 ### Dependencies
 
-§3.1 needs Mathlib's Fourier analysis on the unit torus and CompressibleEulerEquations §4.1 (a Check);
-§3.2 needs §3.1, IncompressibleFluids §§1.1 and 4.1, DifferentialGeometry Layers 3 and 12 and
-HardSphereDynamicsAndKineticLimits §3.4 (a Check); §3.3 needs §§3.1–3.2 and IncompressibleFluids §4.1;
+§3.1 needs HardSphereDynamicsAndKineticLimits §1.3 (flat tori), Mathlib's Fourier analysis on the unit torus
+and CompressibleEulerEquations §4.1 (a Check);
+§3.2 needs §3.1, IncompressibleFluids §1.1, DifferentialGeometry §§3.5, 12.3 and 12.4 and
+HardSphereDynamicsAndKineticLimits §§3.4 and 8.1 (a Check); §3.3 needs §§3.1–3.2 and IncompressibleFluids §4.1;
 §3.4 needs §§3.1–3.2 and ClassicalErgodicTheory §3.6 (a Check); §3.5 needs §§3.2–3.3; §3.6 needs §§3.1,
 3.2 and 3.4, HilbertTransformAndLittlewoodPaleyTheory §§3.1 and 3.2 (a Check) and StochasticCalculus §1.1.
 
@@ -975,12 +1006,13 @@ this is the equation of the Stokes resolvent problem of FluidInterfacesAndBounda
 ℝ^d, here the interior `ℝ^(d−1) × (0, H)` of the layer read on periodic lifts; it is also the equation of the
 stationary Stokes system of EllipticSystemsAndElasticity §10.1 with viscosity 1, which that section poses on
 bounded Lipschitz domains with `u ∈ H¹₀`. The
-unit-height convention has `H = 1`; the height-H convention has buoyancy coefficient 1 (`Ra = 1`), period
-cell `[0, H]^(d−1)` and H as parameter (OttoSeis2011 (1)–(4), §1.1; CM25 (1)–(6), pp. 1–2). The papers'
-case is `d = 3` at infinite Prandtl number in the height-H convention.
+unit-height convention has `H = 1`; the height-H convention has buoyancy coefficient 1 (`Ra = 1`) and H as
+parameter (OttoSeis2011 (1)–(4), §1.1; CM25 (1)–(6), pp. 1–2), CM25 taking the period cell `[0, H]^(d−1)`
+and OttoSeis2011 a cell of arbitrary size. The papers' case is `d = 3` at infinite Prandtl number in the
+height-H convention.
 
-- Horizontal translations, the reflections of the horizontal variables and the isometries of
-  `ℝ^(d−1)/Λ` map solutions to solutions; adding to p a function of t alone does too.
+- Horizontal translations, the reflections of the horizontal variables that preserve Λ and the isometries
+  of `ℝ^(d−1)/Λ` map solutions to solutions; adding to p a function of t alone does too.
 
 **Checks.**
 
@@ -1006,7 +1038,7 @@ integrable, the long-time horizontal average is
     ⟨h⟩(x_d) = limsup_{t₀→∞} t₀⁻¹ ∫₀^(t₀) |C|⁻¹ ∫_C h(t, x′, x_d) dx′ dt ∈ [−∞, ∞]
 
 (OttoSeis2011, the definition after (7); CM25 Definition 1.1, p. 2). Variants average in `x_d` as well, or
-take the limit where it exists; the papers' case is `C = [0, H]²`.
+take the limit where it exists; CM25's case is `C = [0, H]²`, OttoSeis2011's a square of arbitrary side.
 
 - `⟨·⟩` does not depend on the choice of the period cell, and is measurable in `x_d` when h is continuous
   in t (the limsup may then be taken along rational `t₀`).
@@ -1063,8 +1095,9 @@ only Mathlib; §4.4 needs §§4.2–4.3.
 Let M be a compact Riemannian manifold, with or without boundary, with Riemannian volume μ (DifferentialGeometry
 Layer 12, item 12.4; Tau Ceti `TauCeti.riemannianVolume`), and let `D_μ(M)` be the subgroup of the group
 `Diff(M)` of smooth diffeomorphisms (GeometricTopology §3.1; Tau Ceti `TauCeti.Diff`) of those preserving μ.
-A path in `D_μ(M)` is a family `(γ_s)_{s∈[0,1]}` of elements of `D_μ(M)`, jointly smooth in `(s, x)` and
-piecewise `C¹` in s. Its L² length is
+A path in `D_μ(M)` is a family `(γ_s)_{s∈[0,1]}` of elements of `D_μ(M)`, continuous in `(s, x)` and
+piecewise smooth: for a subdivision `0 = s₀ < s₁ < … < s_k = 1`, smooth in `(s, x)` on each
+`[s_{i−1}, s_i] × M`, so that the concatenation of two paths is a path. Its L² length is
 
     ℓ(γ) = ∫₀¹ ‖∂_sγ_s‖_{L²(μ)} ds,   ‖∂_sγ_s‖²_{L²(μ)} = ∫_M |∂_sγ_s(x)|² dμ(x) = ∫_M |u_s|² dμ,
 
@@ -1096,7 +1129,7 @@ norm of `φ₁ − φ₀`.
   OptimalTransport §7.4 for a connected compact boundaryless M with normalised volume) has `T = id` and
   `u = φ`: the identity is the optimal map from μ to itself.
 
-*Needs:* GeometricTopology §3.1; DifferentialGeometry Layer 12; IncompressibleFluids §6.1;
+*Needs:* GeometricTopology §3.1; DifferentialGeometry §§12.3 and 12.4; IncompressibleFluids §6.1;
 OptimalTransport §§5.9 and 7.4; Tau Ceti `TauCeti.Diff`, `TauCeti.riemannianVolume`.
 
 ### Examples
@@ -1106,7 +1139,7 @@ rotation path `x ↦ R_{as}x`, of length `|a|(∫|x|² dx)^(1/2)`.
 
 ### Dependencies
 
-§5.1 needs GeometricTopology §3.1, DifferentialGeometry Layer 12 (the Riemannian volume and divergence; the
+§5.1 needs GeometricTopology §3.1, DifferentialGeometry §§12.3 and 12.4 (the Riemannian volume and divergence; the
 paths are data, so no flow is used), IncompressibleFluids §6.1 (volume-preserving flows of divergence-free fields) and
 OptimalTransport §§5.9 and 7.4 (a Check).
 
@@ -1125,7 +1158,8 @@ every r, and the non-cutoff integrability if `Λ(r) < ∞` for every r. A produc
 of B at v is `dμ_v(v_*, σ) = B(|v − v_*|, cos θ) dσ dv_*`, and the collision increment of a function ψ of the
 velocity is `Δψ(v, v_*, σ) = ψ(v′) + ψ(v′_*) − ψ(v) − ψ(v_*)`, the increment of HardSphereDynamicsAndKineticLimits
 §10.6 read in the σ-representation. On a phase space `X × ℝ^d`, with
-position space X equal to ℝ^d or a flat torus and Lebesgue measure dx, the collision measure on pairs of
+position space X a flat position space of HardSphereDynamicsAndKineticLimits §§1.1–1.3 (ℝ^d or a flat
+torus) and its measure dx, the collision measure on pairs of
 phase-space points `z_i = (x_i, v_i)` is `dμ(z₁, z₂, σ) = δ_{x₁−x₂} B(|v₁ − v₂|, cos θ) dσ dv₁ dv₂ dx₁`, the image
 of `dx ⊗ dv₁ ⊗ dμ_{v₁}(v₂, σ)` under `(x, v₁, v₂, σ) ↦ ((x, v₁), (x, v₂), σ)`, and the increment of a function
 ψ on phase space is `Δψ(z₁, z₂, σ) = ψ(x₁, v′₁) + ψ(x₂, v′₂) − ψ(z₁) − ψ(z₂)`, `(v′₁, v′₂)` being the
@@ -1198,7 +1232,7 @@ which for `φ ∈ W^(2,∞)` converges absolutely when `Λ(|v − v_*|) < ∞` a
 - In dimension 1 the same formula gives `Q(f, f) = 0` for every kernel, since `S⁰ = {±k̂}` and the two
   post-collisional pairs are `(v, v_*)` and `(v_*, v)`; this is why `d ≥ 2`.
 
-*Needs:* HardSphereDynamicsAndKineticLimits §§2.1, 2.2 and 10.2; HardSphereDynamicsAndKineticLimits Layer 9
+*Needs:* HardSphereDynamicsAndKineticLimits §§1.1–1.3, 2.1, 2.2 and 10.2; HardSphereDynamicsAndKineticLimits Layer 9
 (its section on Maxwellians of every mass); HardSphereDynamicsAndKineticLimits Layer 10 (its section on
 collision increments and the collision measure); Mathlib `MeasureTheory.Measure.toSphere`, `fderiv`,
 `LipschitzWith`.
@@ -1231,6 +1265,14 @@ inhomogeneous, for hard spheres and Gaussian-bounded.
   weak solution on `[0, T)` for the σ-kernel of §6.1's hard-sphere Check: the Gaussian bound gives `L¹₂` and
   the integrability (Λ is a multiple of r), and integrating the mild identity
   `f(t, v) = f₀(v) + ∫₀^t Q(f(s), f(s))(v) ds` against φ uses HardSphereDynamicsAndKineticLimits §10.2's weak form.
+  The converse fails: a weak solution need not be Gaussian-bounded. In `d = 3` the datum `f₀(v) = e^(−|v|)`
+  has finite moments of every order, so it lies in `L¹₂`, while `f₀(v) e^(β|v|²/2) → ∞` as `|v| → ∞` for every
+  `β > 0`; by the initial-value property of HardSphereDynamicsAndKineticLimits §10.3 it is the datum of no
+  mild solution. The Cauchy theory of the homogeneous hard-sphere equation, recalled here and not stated,
+  gives a solution with this datum in `C([0, ∞); L¹₂(ℝ³))` that conserves mass, momentum and energy (MW99
+  Theorem 1.1, p. 470), and its moments stay bounded in time because those of `f₀` are finite (Elmroth's
+  theorem, as MW99 recall in Section 1, p. 470); bounded third moments give the integrability of the
+  definition, Λ being a multiple of r, and integrating the equation against φ makes it a weak solution.
 - A classical solution with enough decay is a weak solution, by the cutoff identity of §6.1 applied to the
   truncations of B.
 
@@ -1438,7 +1480,8 @@ Boltzmann–Langevin covariance.
 
 ### Dependencies
 
-§6.1 needs HardSphereDynamicsAndKineticLimits §§2.1, 2.2, 9.7, 10.2 and 10.6 (§9.7 on Maxwellians of every
+§6.1 needs HardSphereDynamicsAndKineticLimits §§1.1–1.3, 2.1, 2.2, 9.7, 10.2 and 10.6 (§§1.1–1.3 on position
+spaces, §9.7 on Maxwellians of every
 mass and §10.6 on collision increments); §6.2 needs §6.1 and HardSphereDynamicsAndKineticLimits §§9.7, 10.2
 and 10.3; §6.3 needs §6.1 and HardSphereDynamicsAndKineticLimits §2.2; §6.4 needs only Mathlib; §6.5 needs
 §§6.1–6.2 and HardSphereDynamicsAndKineticLimits §§3.4, 10.2, 10.3 and 10.6; §6.6 needs §§6.1 and 6.5,
@@ -1490,7 +1533,8 @@ It states no theorem of the papers it cites: no existence, uniqueness, stability
 classification, damping, mixing, Nusselt-bound, Shnirelman, Brenier, Cauchy, H-theorem, fluctuation or
 large-deviation result. Where a notion is meaningful only through such a theorem (the evolution family of the
 linearized operator, the velocity of the stochastic Navier–Stokes equations), it is data of the definition.
-That the L² metric has the Euler flows as geodesics is Arnold's theorem, recalled and not stated. The
+That the L² metric has the Euler flows as geodesics is Arnold's theorem, recalled and not stated, and so is
+the Cauchy theory of the homogeneous hard-sphere equation that a Check of §6.2 uses. The
 stochastic Navier–Stokes equations that drive the velocity fields of CR26 are its setting, recalled in §§3.4
 and 3.6 and not defined here.
 
@@ -1499,21 +1543,22 @@ Boundaries with other roadmaps:
 - IncompressibleFluids owns, on the whole space, weak divergence (§1.1), weak and Leray–Hopf solutions (§4.1),
   the two-dimensional theory with the Lamb–Oseen vortex (§4.3), classical Euler solutions, vorticity and
   volume-preserving flow maps (§6.1) and the Biot–Savart law (§6.2), and states nothing periodic. §3.3 here is
-  the periodic counterpart of its §4.1 and states its own relation to it in a Check. Its §4.5 defines the
-  Reynolds number and the circulation Reynolds number of a flow, which §1.7 uses; that section is written
-  with this roadmap, at the end of IncompressibleFluids Layer 4, in that roadmap's generality.
+  the periodic counterpart of its §4.1 and states its own relation to it in a Check. Its §4.5, at the end of
+  IncompressibleFluids Layer 4, defines the Reynolds number and the circulation Reynolds number of a flow in
+  that roadmap's generality, and §1.7 uses them.
 - FluidInterfacesAndBoundaryLayersDictionary owns periodic slabs and the channel (§1.1), the no-penetration
   (§1.2) and no-slip (§1.3) conditions, distributional Euler solutions on open sets, walled domains and slabs
   (§2.1), shear flows and their monotonicity predicates (§2.2), the Stokes operator and the Stokes resolvent
   problem on open sets (§2.4), and vorticity functions in the steady convention (§6.1). The Rayleigh operator
   and inviscid damping, which it names among its consumers, are stated here on its shear flows.
-- HardSphereDynamicsAndKineticLimits owns elastic scattering and the pre/post-collisional change of variables
-  (§§2.1–2.2), free transport (§3.4), Maxwellians as probability densities (§9.1), the hard-sphere collision
+- HardSphereDynamicsAndKineticLimits owns flat position spaces and flat tori (§§1.1–1.3), elastic scattering
+  and the pre/post-collisional change of variables (§§2.1–2.2), free transport (§3.4), the transport sign of
+  densities (§8.1), Maxwellians as probability densities (§9.1), the hard-sphere collision
   operator in the ω-representation (§10.2) and mild solutions of the inhomogeneous hard-sphere Boltzmann
   equation (§10.3), together with Maxwellians of every mass and local Maxwellians (§9.7) and the collision
-  increment with the hard-sphere collision measure on pairs of phase-space points (§10.6); those two sections
-  are written with this roadmap, at the ends of its Layers 9 and 10, in that roadmap's generality and in its
-  ω-representation. §6.1 here widens §10.2 to general
+  increment with the hard-sphere collision measure on pairs of phase-space points (§10.6), at the ends of its
+  Layers 9 and 10, in that roadmap's generality and in its ω-representation. Layer 3 here works on its flat
+  tori. §6.1 here widens §10.2 to general
   kernels, bilinear and without cutoff, and recovers it in a Check; §10.3 stays the inhomogeneous solution
   concept, and §6.2 relates it to the weak homogeneous one.
 - QuasilinearHyperbolicSystems §5.3 owns the compressible ideal MHD system for `(ρ, v, B, S)`. The
@@ -1589,7 +1634,11 @@ At the pinned revision, all under `TauCeti/`:
   (`Analysis/Sobolev/Torus/Basic.lean`): the periodic Bessel-potential space `H^{s,p}` on the unit torus
   `UnitAddTorus d`, for every real s, with the weight `(1 + |n|²)^(s/2)` on the coefficients; at `p = 2` it is,
   as a set, §3.1's `H^s` of `ℝ^d/ℤ^d`, §3.1 being the lattice-torus variant with a Hilbert norm.
-- `TauCeti.timeDependentFlowOf` (`Geometry/Manifold/Flow/TimeDependent.lean`): time-dependent flows, §3.2.
+- `TauCeti.timeDependentFlowOf` (`Geometry/Manifold/Flow/TimeDependent.lean`): time-dependent flows, §3.2;
+  `TauCeti.timeDependentFlowOf X s t x` is the value at time t of the integral curve through x at time s.
+- `TauCeti.HasWeakLineDerivOn.norm_sq_sub_norm_sq_eq_of_gelfandDual`
+  (`Analysis/Sobolev/WeakDeriv/GelfandTriple.lean`): the energy identity in a Gelfand triple, for the energy
+  identity of the advection–diffusion equation in §3.2.
 - `TauCeti.SquareChartPartition.sobolevSpace` and `TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`
   (`Geometry/Manifold/VectorBundle/Sobolev/BesselPotential.lean`): Sobolev spaces of every real order on a compact
   boundaryless manifold and the equivalence of their norms for two partitions, §3.4; and
@@ -1605,8 +1654,8 @@ Its Conventions (the Navier–Stokes and Euler equations, scaling, solution conc
 §4.1 (weak and Leray–Hopf solutions on the whole space), §4.3 (the Lamb–Oseen vortex), §4.5 (the Reynolds
 number `UL/ν` and the circulation Reynolds number `Γ/ν`, invariant under the changes of units of length and
 time), §6.1 (classical Euler solutions, vorticity, volume-preserving flow maps) and §6.2 (the Biot–Savart law
-and `K₂`), as stated there. §4.5 is the section written with this roadmap at the end of IncompressibleFluids
-Layer 4; §1.7 uses its circulation Reynolds number.
+and `K₂`), as stated there. §4.5 stands at the end of IncompressibleFluids Layer 4; §1.7 uses its circulation
+Reynolds number.
 
 ### From TauCetiRoadmap.FluidInterfacesAndBoundaryLayersDictionary
 
@@ -1620,16 +1669,20 @@ stated there.
 
 ### From TauCetiRoadmap.HardSphereDynamicsAndKineticLimits
 
-§2.1 (the scattering map `σ_ω`), §2.2 (the pre/post-collisional change of variables and the sphere measure),
-§3.4 (free transport and its sign), §9.1 (Maxwellians `M_{β,u}`), §9.7 (Maxwellians `ρM_{β,u}` of every mass
+§§1.1–1.3 (flat position spaces, and the flat torus `FlatTorus Λ` with its quotient norm, Borel σ-algebra
+and measure of total mass the covolume: the tori of the Conventions and of Layer 3, and the position
+spaces of §6.1), §2.1 (the scattering map `σ_ω`), §2.2 (the pre/post-collisional change of variables and
+the sphere measure), §3.4 (free transport), §8.1 with the item "Transport sign" of its Conventions (a
+density is transported as `W(t) = W⁰ ∘ T_{−t}`, compared with §3.2), §9.1 (Maxwellians `M_{β,u}`), §9.7
+(Maxwellians `ρM_{β,u}` of every mass
 `ρ ≥ 0` and local Maxwellians, with their moments and collision invariance: the Maxwellians of the
 Conventions, used in §§6.1, 6.2 and 6.8), §10.2 (the hard-sphere collision operator and its weak form), §10.3
 (mild solutions of the Boltzmann equation, with Gaussian bounds) and §10.6 (the collision increment Δψ of a
 function on phase space or of the velocity, and the hard-sphere collision measure μ on pairs of phase-space
 points in the sign of the kernel of §10.2, with its disintegration `μ_{z₁}` and the weak form of §10.2 written
 with the increment; §6.1 reads them in the σ-representation for a general kernel, and §§6.5–6.7 use them), as
-stated there. §§9.7 and 10.6 are the sections written with this roadmap at the ends of
-HardSphereDynamicsAndKineticLimits Layers 9 and 10, in that roadmap's ω-representation; for hard spheres the
+stated there. §§9.7 and 10.6 stand at the ends of HardSphereDynamicsAndKineticLimits Layers 9 and 10, in
+that roadmap's ω-representation; for hard spheres the
 σ-kernel of §6.1's third Check carries one into the other.
 
 ### From TauCetiRoadmap.CompressibleEulerEquations
@@ -1690,6 +1743,9 @@ Riemannian volume and `d(ι_X dV) = (div X) dV`), used by §§3.2 and 5.1.
 
 ## References
 
+Locators, page numbers included, are to the arXiv versions named, except in Arnold1966 and MW99, which are
+cited by the pages of the journals, and OttoSeis2011, which is cited by section and equation.
+
 - [GS24] T. Gallay, V. Šverák, *Vanishing viscosity limit for axisymmetric vortex rings*, Invent. Math. 237
   (2024); arXiv:2301.01092. Locators to the arXiv version.
 - [CCSV26] J. Chen, G. Cialdea, S. Shkoller, V. Vicol, *Vorticity blowup in 2D compressible Euler equations*,
@@ -1721,3 +1777,5 @@ Riemannian volume and `d(ι_X dV) = (div X) dV`), used by §§3.2 and 5.1.
   fluctuating Boltzmann equation and large deviations*, Ann. of Math. 198 (2023); arXiv:2008.10403.
 - [GuillenSilvestre2025] N. Guillen, L. Silvestre, *The Landau equation does not blow up*, Acta Math. 234
   (2025); arXiv:2311.09420.
+- [MW99] S. Mischler, B. Wennberg, *On the spatially homogeneous Boltzmann equation*, Ann. Inst. H. Poincaré
+  Anal. Non Linéaire 16 (1999), 467–501.
