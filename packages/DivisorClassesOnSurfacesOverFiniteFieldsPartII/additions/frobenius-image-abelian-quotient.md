@@ -4,11 +4,13 @@ Let `k` have characteristic `p > 0` and let `G` be a group scheme of finite type
 `n ≥ 0` the scheme-theoretic image `Q` of the `n`-fold relative Frobenius `F : G → G^(pⁿ)` is a
 geometrically reduced, hence smooth, closed subgroup scheme of the Frobenius twist `G^(pⁿ)` (Brion,
 *Some structure theorems for algebraic groups*, arXiv:1509.03059v3, Lemma 2.9.1 and Proposition 2.9.2,
-p. 26). GeometricSatakeAndFusion §4.9 states (i) for `k` algebraically closed; the route below does not
-use it. (ii) Prove `exists_abelianQuotient_of_isProper`: if `G` is proper and geometrically connected,
-`Q` is an abelian variety and `G → Q` is finite, flat, surjective and universally injective, hence
-bijective on points over algebraically closed fields, and `G` is projective over `k` (Brion, Theorem
-5.2.2 and its proof, pp. 44–45). Commutativity of `G` is not assumed.
+p. 26, with the bound on `n` taken, as in the route below, from the nilpotency index after base change
+to a perfect field, not over `k`). GeometricSatakeAndFusion §4.9 states (i) for `k` algebraically
+closed; the route below does not use it. (ii) Prove `exists_abelianQuotient_of_isProper`: if `G` is
+proper and geometrically connected, `Q` is an abelian variety and `G → Q` is finite, flat, surjective
+and universally injective, hence bijective on points over algebraically closed fields, and `G` is
+projective over `k` (Brion, Theorem 5.2.2 and its proof, pp. 44–45). Commutativity of `G` is not
+assumed.
 
 Route of (i): `F` is a homomorphism and a universal homeomorphism (SchemeAndStackFoundations §0.29), so
 integral (SchemeAndStackFoundations §0.23) and, being of finite type, finite. Over an affine open

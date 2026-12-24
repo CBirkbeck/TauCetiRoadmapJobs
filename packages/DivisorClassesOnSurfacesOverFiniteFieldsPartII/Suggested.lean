@@ -38,8 +38,8 @@ Headline theorems stated here (README section, Lean name):
 * 3.8 (b), `exists_picVar`, on `pointOver`, `transport` and `baseChangeEndo` of 1.1.
 * 3.9 (a), `exists_pointedCurve_finite`; 3.9 (b), `exists_jacobianRetract`; 3.9 (c),
   `exists_picProjector`. 3.7, 3.8 (a) and 3.8 (c) are their cases of an infinite field `k`; in
-  particular 3.8 (a), the input of DivisorClassesOnSurfacesOverFiniteFieldsPartIII, is
-  `exists_jacobianRetract` for infinite `k`.
+  particular 3.8 (a), the input the planned DivisorClassesOnSurfacesOverFiniteFieldsPartIII is to
+  use, is `exists_jacobianRetract` for infinite `k`.
 
 Every headline theorem of the README is statable at the pins and is stated here.
 -/

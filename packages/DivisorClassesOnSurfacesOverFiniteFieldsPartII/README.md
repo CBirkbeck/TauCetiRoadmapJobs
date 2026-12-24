@@ -549,7 +549,7 @@ image of the evaluation (§§2.3 and 1.2 (c) (vi), with AlgebraicModuliForArithm
 `f = m·(evaluation of P) ∘ r(K) ∘ (the retraction for (C, p))`. For torsion `L` with `m·L` the evaluation
 of `d ∈ D(K)`, compatibility of `g₀` with `u` gives that `u′^*(m·L)` is the evaluation of `g₀(d)`, so
 `f(u′^*L) = n₁m·L`. That every abelian variety over an infinite field is a quotient of the Jacobian of a
-curve section is the theorem of MILJV, Theorem 10.1, p. 198.
+curve section is MILJV, Theorem 10.1 and its proof, pp. 198–200.
 
 *Needs:* §§1.1, 1.2, 2.3, 2.4, 2.5, 3.6 and 3.7; AlgebraicModuliForArithmeticGeometryPartII §2.5;
 GroupSchemesOverABase §4.8; JacobianChallenge §§E.3 and E.4; AlgebraicModuliForArithmeticGeometryPartII
@@ -583,7 +583,7 @@ Route. The routes of §§3.7 and 3.8, with NeronModelsAndSemistableAbelianVariet
 Bertini theorem with a Taylor condition at the rational point (SchemeAndStackFoundations §4.26 (p′);
 POO04, Theorem 1.2, p. 2), the degree at each step chosen after the previous section.
 
-*Needs:* §§1.2, 2.3, 2.4, 2.5, 3.6 and 3.8; SchemeAndStackFoundations §0.11; Mathlib
+*Needs:* §§1.2, 2.3, 2.4, 2.5, 3.6, 3.7 and 3.8; SchemeAndStackFoundations §0.11; Mathlib
 `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`; Tau Ceti
 `AlgebraicGeometry.IsFinite.descendsAlong_surjective_inf_flat_inf_quasiCompact`; JacobianChallenge §§E.3
 and E.4;
@@ -594,9 +594,9 @@ fields).
 **Checks.**
 
 - Over a finite field one degree does not serve every `X`: for every `N ≥ 2` and `d ≥ 1` there is a smooth
-  projective hypersurface `X ⊂ ℙ^N` over `𝔽_q` that no form of degree at most `d` cuts in a smooth scheme
-  of dimension `N − 2` (POO04, Theorem 3.1, p. 9), so the degrees in (a) depend on `X`, as the route
-  chooses them.
+  projective hypersurface `X ⊂ ℙ^N` over `𝔽_q` that no form of degree between `1` and `d` cuts in a
+  smooth scheme of dimension `N − 2` (POO04, Theorem 3.1, p. 9), so the degrees in (a) depend on `X`, as
+  the route chooses them.
 - `A = 0` over `𝔽_q`: `C = ℙ¹`, `n = 1`.
 
 ### Examples
@@ -613,7 +613,7 @@ and A6.5. §3.7 uses §§1.2, 2.3 and 2.4, SchemeAndStackFoundations §0.11,
 NeronModelsAndSemistableAbelianVarieties §3.15, and the Tau Ceti descent of finiteness.
 §3.8 uses §§1.1–3.7, AlgebraicModuliForArithmeticGeometryPartII §§2.5 and 2.13, GroupSchemesOverABase
 §4.8 and JacobianChallenge §§E.3 and E.4.
-§3.9 uses §§1.2, 2.3–2.5, 3.6 and 3.8, SchemeAndStackFoundations §§0.11 and 4.26, JacobianChallenge §§E.3
+§3.9 uses §§1.2, 2.3–2.5 and 3.6–3.8, SchemeAndStackFoundations §§0.11 and 4.26, JacobianChallenge §§E.3
 and E.4, NeronModelsAndSemistableAbelianVarieties §3.15, and the Tau Ceti descent of finiteness.
 
 ## Downstream consumers
@@ -722,9 +722,11 @@ It leaves to named roadmaps:
 - Jacobians, dual abelian varieties, biduality and multiplication by `n`: JacobianChallenge Layers D and E;
   images, isogenies and Poincaré reducibility: AbelianSchemesAndArithmeticModuli §§A3.1, A6.3 and A6.5;
   finite commutative group schemes killed by their rank: ModularCurves §0.2;
-- Bertini theorems through a rational point and over finite fields: SchemeAndStackFoundations §4.26;
-  pointed curve sections with injective restriction on `H¹(O)` and finite restriction of Picard
-  varieties: NeronModelsAndSemistableAbelianVarieties §3.15;
+- Bertini theorems through a rational point and over finite fields: SchemeAndStackFoundations §4.26, of
+  whose clause with Taylor conditions LefschetzPencilsAndVanishingCycles §3.10 quotes, without deriving
+  it, the existence statement for a surface and a form not vanishing at one closed point; pointed curve
+  sections with injective restriction on `H¹(O)` and finite restriction of Picard varieties:
+  NeronModelsAndSemistableAbelianVarieties §3.15;
 - abelian varieties as isogeny factors of Jacobians over an infinite field: NeronModelsAndSemistableAbelianVarieties
   §3.10 (`JacobianIsogenyFactor`); the closed immersion of an abelian variety into the Jacobian of a curve
   section of its dual is the section on abelian varieties in Jacobians of curves that

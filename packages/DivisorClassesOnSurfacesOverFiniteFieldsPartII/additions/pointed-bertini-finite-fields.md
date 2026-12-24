@@ -49,5 +49,5 @@ zero schemes on `X` are smooth off `x` and smooth of dimension `dim X − 1` at 
 - In (p′), for `X ⊆ P^N`, `#H⁰(Z, O_Z) = q^(N+1)` and `#T = q^N − q^(N − dim X)`, positive as
   `dim X ≥ 1`; for `dim X = 0` the set `T` would be empty.
 - Over a finite field one degree does not serve every `X`: for every `N ≥ 2` and `d ≥ 1` there is a smooth
-  projective hypersurface `X ⊂ P^N` over `𝔽_q` that no form of degree at most `d` cuts in a smooth scheme
-  of dimension `N − 2` (Poonen 2004, Theorem 3.1, p. 9), which is why (p′) asks `n` large.
+  projective hypersurface `X ⊂ P^N` over `𝔽_q` that no form of degree between `1` and `d` cuts in a
+  smooth scheme of dimension `N − 2` (Poonen 2004, Theorem 3.1, p. 9), which is why (p′) asks `n` large.

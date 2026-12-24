@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); page numbers are the printed ones; the labels of build/main.tex are not the printed numbers, so only the PDF numbering is cited"
-cited_for = ["3.8"]
+cited_for = ["Provenance: the formal library and the manuscript"]
 
 [[source]]
 id = "OAI26lib"
@@ -107,7 +107,7 @@ url = "https://doi.org/10.1007/s00039-001-8228-2"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["3.8"]
+cited_for = ["Scope and ownership"]
 
 [[source]]
 id = "MILJV"
