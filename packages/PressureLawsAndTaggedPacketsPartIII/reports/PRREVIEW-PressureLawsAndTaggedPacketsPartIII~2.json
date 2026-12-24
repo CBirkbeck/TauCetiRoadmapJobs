@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartIII~2",
+  "head": "16cd648e3013ed54b407d0c68fc46c8e8f50da0f",
+  "pr": 8415,
+  "folder": "PressureLawsAndTaggedPacketsPartIII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample: all eleven sections (1.1-1.3, 2.4, 2.5, 2.11, 3.6-3.8, 4.9, 4.10), each read against OAI26lib at commit 25d68c0 (34 files opened, over 100 declaration names found) and OAI26RHE (15 locators at their printed pages). Adversarial table of 27 rows with computed values. Supplier sections opened in 16 roadmaps (4 at open heads); the four supplier additions read and their Checks recomputed. Dependency check 0 problems; section check 0 findings; supplier-gap check passed; Suggested.lean elaborates with sorry as the only warning; one-tactic probe does not close prismAPI. Filed text: 10 sections compared, no departure. Scope: in scope by maintainers' decision 1 and the maintainers' ruling on this pull request. Not read: WBase.lean and W/Digit.lean of OAI26lib.",
+  "text": "938b6fb4c6d59a23",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "16cd648e3013ed54b407d0c68fc46c8e8f50da0f",
+   "head": "bc161b81e479540c905531a72f51ae47f9595d15",
+   "findings": 4,
+   "lines": 9,
+   "folders": [
+    "PressureLawsAndTaggedPacketsPartIII"
+   ],
+   "corrections": true
+  }
+ }
+}
