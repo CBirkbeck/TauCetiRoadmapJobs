@@ -257461,10 +257461,26 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44765#issuecomment-8041014380"
+  },
+  {
+   "kind": "gap",
+   "source": "Zhou2020",
+   "locator": "Section 5, first paragraph (and the proofs in Section 1.3 that lift through it)",
+   "says": "the Caccioppoli sets form a double cover of the mod 2 cycles Z_n(M; ℤ₂) under ∂",
+   "should": "a double cover of the boundaries, the component of 0, when H_n(M; ℤ₂) ≠ 0",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "GeometricCalculusOfVariationsDictionary",
+   "job": "RT-GeometricCalculusOfVariationsDictionary~2b",
+   "board_pr": 44761,
+   "head": "a8ba9f8",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44761#issuecomment-8041737308"
   }
  ],
- "scanned_to": "2026-12-24T17:38:34Z",
- "updated": "2026-12-24T17:46:40Z",
+ "scanned_to": "2026-12-24T17:57:58Z",
+ "updated": "2026-12-24T17:58:57Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
