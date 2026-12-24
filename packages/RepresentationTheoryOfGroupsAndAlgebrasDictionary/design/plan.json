@@ -1,0 +1,2772 @@
+{
+ "roadmap": "RepresentationTheoryOfGroupsAndAlgebrasDictionary",
+ "title": "Representation theory of groups and algebras, a dictionary",
+ "parent": null,
+ "summary": "A dictionary of the definitions that recent work on Lusztig's theory of characters of finite reductive groups, the inductive McKay and Alperin-McKay conditions, rational Cherednik algebras, quivers with potential and the categories of global geometric Langlands uses, each with its basic facts and Checks; research theorems are cited.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Hecke algebras of finite Coxeter groups: Schur elements, generic degrees, a-invariants and families",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "schurElement",
+     "statement": "For a split semisimple finite-dimensional K-algebra A with symmetrizing trace tau and a simple module E, the Schur element s_E is the scalar by which sum_i tr(a_i,E) a_i^vee acts on E, (a_i^vee) the tau-dual basis.",
+     "hypotheses": [
+      "K a field",
+      "A finite-dimensional and split semisimple",
+      "tau symmetric with nondegenerate trace form"
+     ],
+     "locator": {
+      "source": "Lus03",
+      "where": "§19.1, Proposition 19.2"
+     },
+     "prerequisites": [
+      "mathlib:IsSemisimpleRing",
+      "mathlib:LinearMap.BilinForm.dualBasis",
+      "mathlib:LinearMap.trace"
+     ],
+     "api": [
+      {
+       "name": "schurElement_independent",
+       "role": "well-definedness",
+       "statement": "s_E does not depend on the basis and only on the isomorphism class of E"
+      },
+      {
+       "name": "trace_eq_sum",
+       "role": "expansion",
+       "statement": "tau = sum_E s_E^{-1} tr(-,E), s_E nonzero"
+      },
+      {
+       "name": "orthogonality",
+       "role": "orthogonality",
+       "statement": "sum_i tr(a_i,E) tr(a_i^vee,E') = delta s_E dim E"
+      },
+      {
+       "name": "schurElement_smul",
+       "role": "rescaling",
+       "statement": "the Schur elements of c tau are c^{-1} s_E"
+      }
+     ],
+     "tests": [
+      {
+       "name": "group_algebra",
+       "kind": "computation",
+       "statement": "for K[G] with tau(g)=delta_{g,1}, s_E = |G|/dim E; for S3: 6, 6, 3"
+      },
+      {
+       "name": "matrix_algebra",
+       "kind": "non-example",
+       "statement": "for M_n(K) with the matrix trace s = 1, with n^{-1} trace s = n; the regular character would give n in both"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "construction",
+     "name": "HeckeAlgebra.canonicalTrace",
+     "statement": "For a finite Coxeter system with Coxeter matrix M, H = CoxeterMatrix.HeckeAlgebra M (v - v^{-1}) over Z[v,v^{-1}] with the trace tau(T_w) = delta_{w,1}; tau(T_x T_y) = delta_{xy,1}; over K = C(v) H_K is split semisimple and E -> E_v is the Tits deformation bijection Irr(W) -> Irr(H_K) (cited).",
+     "hypotheses": [
+      "(W,S) a finite Coxeter system",
+      "equal parameters"
+     ],
+     "locator": {
+      "source": "Lus03",
+      "where": "§3.2, §15, §20.1 (c), §§20.2-20.3"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "tauceti:CoxeterMatrix.HeckeAlgebra",
+      "tauceti:CoxeterMatrix.HeckeAlgebra.basisTw",
+      "tauceti:CoxeterMatrix.HeckeAlgebra.lift",
+      "tauceti:CoxeterMatrix.HeckeAlgebra.Tw_mul_Tw",
+      "mathlib:LaurentPolynomial",
+      "mathlib:CoxeterSystem",
+      "roadmap:SpringerResolutionAndCharacteristicCycles §11.3"
+     ],
+     "api": [
+      {
+       "name": "specialization",
+       "role": "comparison",
+       "statement": "v -> 1, T_s -> s gives H -> C[W], T_w -> w, and tau specializes to delta_{w,1}"
+      },
+      {
+       "name": "trace_unnormalized",
+       "role": "normalization",
+       "statement": "tau(v^{l(w)} T_w) = delta_{w,1}"
+      },
+      {
+       "name": "trivial_sign",
+       "role": "modules",
+       "statement": "1_v: T_s -> v; sgn_v: T_s -> -v^{-1}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A1_trace",
+       "kind": "computation",
+       "statement": "tau(T_s)=0, tau(T_s^2)=1; Schur elements 1+v^2 and 1+v^{-2}"
+      },
+      {
+       "name": "specialize_schur",
+       "kind": "compatibility",
+       "statement": "at v=1 the Schur elements become |W|/dim E"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "genericDegree",
+     "statement": "D_E = P_W(v^2)/s_{E_v} in C(v) for E in Irr(W), W a finite Coxeter group (filed form: finite Weyl group, D_E(t), t = v^2).",
+     "hypotheses": [
+      "(W,S) a finite Coxeter system",
+      "equal parameters"
+     ],
+     "locator": {
+      "source": "Lus03",
+      "where": "§§19-20, §20.4 (a), Corollary 20.7"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "tauceti:TauCeti.poincarePolynomial",
+      "tauceti:TauCeti.eval_one_poincarePolynomial"
+     ],
+     "api": [
+      {
+       "name": "trace_expansion",
+       "role": "expansion",
+       "statement": "P_W tau = sum_E D_E tr(-,E_v)"
+      },
+      {
+       "name": "sum_dim",
+       "role": "identity",
+       "statement": "sum_E D_E dim E = P_W(t)"
+      },
+      {
+       "name": "value_at_one",
+       "role": "specialization",
+       "statement": "D_E(1) = dim E"
+      },
+      {
+       "name": "leading_term",
+       "role": "valuation",
+       "statement": "D_E = c_E v^{2a(E)} + higher (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial_sign",
+       "kind": "computation",
+       "statement": "D_1 = 1 and D_sgn = t^N"
+      },
+      {
+       "name": "dim",
+       "kind": "compatibility",
+       "statement": "D_E(1) = dim E"
+      },
+      {
+       "name": "S3",
+       "kind": "computation",
+       "statement": "for S3 the generic degrees are 1, t + t^2, t^3"
+      },
+      {
+       "name": "inverted",
+       "kind": "non-example",
+       "statement": "s_E/P_W gives t^{-N} for sgn and 1/dim E at t = 1"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "aInvariant",
+     "statement": "a(E) is the smallest exponent of t in D_E at t = 0, half the order of D_E in v; it is Lusztig's a_E.",
+     "hypotheses": [
+      "W a finite Coxeter group"
+     ],
+     "locator": {
+      "source": "Lus03",
+      "where": "Proposition 20.6, Corollary 20.7, Proposition 13.8, Proposition 20.14, Lemma 20.18; Lus84 §4.1"
+     },
+     "prerequisites": [
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "bounds",
+       "role": "bound",
+       "statement": "0 <= a(E) <= N with equality only for sgn (cited)"
+      },
+      {
+       "name": "zero_iff_trivial",
+       "role": "characterisation",
+       "statement": "a(E) = 0 iff E = 1"
+      },
+      {
+       "name": "induction_monotone",
+       "role": "monotonicity",
+       "statement": "a(E') <= a(E) for constituents E of Ind(E') (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ends",
+       "kind": "computation",
+       "statement": "a(1)=0, a(sgn)=N"
+      },
+      {
+       "name": "S3_reflection",
+       "kind": "computation",
+       "statement": "a = 1 for the reflection representation of S3"
+      },
+      {
+       "name": "A1",
+       "kind": "degenerate",
+       "statement": "type A1: a(1)=0, a(sgn)=1"
+      },
+      {
+       "name": "not_degree",
+       "kind": "non-example",
+       "statement": "the degree of D_E (A_E) is 2, not 1, for the reflection representation of S3"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "truncatedInduction",
+     "statement": "j_{W_J}^W(E') = sum over constituents E of Ind(E') with a(E) = a(E'), with multiplicity.",
+     "hypotheses": [
+      "W a finite Coxeter group",
+      "J a subset of S"
+     ],
+     "locator": {
+      "source": "Lus03",
+      "where": "§20.15"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "tauceti:CoxeterSystem.parabolic",
+      "mathlib:Representation.ind"
+     ],
+     "api": [
+      {
+       "name": "transitivity",
+       "role": "functoriality",
+       "statement": "j_{W_J'}^W o j_{W_J''}^{W_J'} = j_{W_J''}^W"
+      },
+      {
+       "name": "trivial",
+       "role": "computation",
+       "statement": "j(1_{W_J}) = 1_W"
+      }
+     ],
+     "tests": [
+      {
+       "name": "B2",
+       "kind": "computation",
+       "statement": "j(sgn_<s>) = rho + epsilon for B2"
+      },
+      {
+       "name": "sign_not_kept",
+       "kind": "non-example",
+       "statement": "sgn_W is in Ind(sgn_{W_J}) but not in j(sgn_{W_J}) for J != S"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "lusztigFamily",
+     "statement": "Families of Irr(W), by induction on |W|: classes of the equivalence relation generated by linking through truncated induction from families of proper standard parabolics, or the same after tensoring with sgn; sigma-stable families for an automorphism sigma of (W,S).",
+     "hypotheses": [
+      "W a finite Coxeter group (filed form: finite Weyl group)"
+     ],
+     "locator": {
+      "source": "Lus84",
+      "where": "§4.2; Lus14 §0.1 and BDT20 §1.2 for the use of the partition"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "tauceti:CoxeterSystem.parabolic"
+     ],
+     "api": [
+      {
+       "name": "partition",
+       "role": "structure",
+       "statement": "families partition Irr(W)"
+      },
+      {
+       "name": "sign_twist",
+       "role": "symmetry",
+       "statement": "E -> E tensor sgn permutes families"
+      },
+      {
+       "name": "automorphism",
+       "role": "functoriality",
+       "statement": "automorphisms of (W,S) permute families"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ends",
+       "kind": "computation",
+       "statement": "{1} and {sgn} are families for W != 1"
+      },
+      {
+       "name": "B2",
+       "kind": "computation",
+       "statement": "B2: {1}, {sgn}, {rho, eps', eps''}"
+      },
+      {
+       "name": "sign",
+       "kind": "characterisation",
+       "statement": "tensoring with sgn carries families to families"
+      },
+      {
+       "name": "full_induction",
+       "kind": "non-example",
+       "statement": "with full induction all five representations of B2 would form one class"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "dualFamily",
+     "statement": "For a family F, F* = {E tensor sgn : E in F}; it is a family.",
+     "hypotheses": [
+      "W a finite Coxeter group"
+     ],
+     "locator": {
+      "source": "BDT20",
+      "where": "§1.3"
+     },
+     "prerequisites": [
+      "target:1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "computation",
+       "statement": "{1}* = {sgn}"
+      },
+      {
+       "name": "Sn",
+       "kind": "computation",
+       "statement": "{chi^lambda}* = {chi^lambda'}"
+      },
+      {
+       "name": "involution",
+       "kind": "characterisation",
+       "statement": "F** = F"
+      },
+      {
+       "name": "B2_selfdual",
+       "kind": "computation",
+       "statement": "the B2 family is self-dual"
+      },
+      {
+       "name": "not_complement",
+       "kind": "non-example",
+       "statement": "a(E tensor sgn) != N - a(E) for the reflection representation of B2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Characters of finite reductive groups: duality, Lusztig series, Jordan decomposition and generalized Gelfand-Graev characters",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "IsDualPair",
+     "statement": "(G*,F*) is dual to (G,F) when an isomorphism X(T0) -> Y(T0*) carries roots to coroots and intertwines F with the transpose of F*; with the (cited) bijection of classes (T,theta) <-> (T*,s).",
+     "hypotheses": [
+      "k an algebraic closure of F_p",
+      "G connected reductive with q-Frobenius F"
+     ],
+     "locator": {
+      "source": "DM20",
+      "where": "Definition 11.1.10; GM20 Definition 1.5.17; Car85 Chapter 4 (existence and uniqueness); Spa25 §2.4 (simple simply connected case), (2.6)"
+     },
+     "prerequisites": [
+      "roadmap:ReductiveGroups Layer 7a",
+      "roadmap:ReductiveGroups §7a.5",
+      "roadmap:ReductiveGroupsPartII §RG2.5.1",
+      "roadmap:DeligneLusztigTheory §1.2"
+     ],
+     "api": [
+      {
+       "name": "sign",
+       "role": "invariant",
+       "statement": "epsilon_G = epsilon_{G*}"
+      },
+      {
+       "name": "symmetry",
+       "role": "structure",
+       "statement": "duality is symmetric and compatible with products"
+      }
+     ],
+     "tests": [
+      {
+       "name": "GLn",
+       "kind": "computation",
+       "statement": "GL_n is self-dual"
+      },
+      {
+       "name": "SL_PGL",
+       "kind": "computation",
+       "statement": "SL_n and PGL_n are dual; |SL2(q)| = |PGL2(q)|"
+      },
+      {
+       "name": "torus",
+       "kind": "degenerate",
+       "statement": "T*^{F*} is in bijection with Irr(T^F); q - 1 elements for G_m"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "definition",
+     "name": "rationalLusztigSeries",
+     "statement": "E(G^F,[s]) = chi with <chi, R_{T*}^G(s)> != 0 for some rational maximal torus T* containing s; Uch(G^F) = E(G^F,[1]); unipotent characters of a disconnected group are those over unipotent characters of the identity component.",
+     "hypotheses": [
+      "s semisimple in G*^{F*}"
+     ],
+     "locator": {
+      "source": "Spa25",
+      "where": "§2.6, (2.4), (2.7)-(2.8)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "roadmap:DeligneLusztigTheory §1.2",
+      "roadmap:DeligneLusztigTheory §1.8",
+      "roadmap:InductionRestriction Layer 5"
+     ],
+     "api": [
+      {
+       "name": "partition",
+       "role": "structure",
+       "statement": "Irr(G^F) is the disjoint union of the E(G^F,[s]) (cited)"
+      },
+      {
+       "name": "geometric",
+       "role": "comparison",
+       "statement": "rational series in one geometric class form DeligneLusztigTheory §1.8's E(G^F,kappa)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "torus",
+       "kind": "degenerate",
+       "statement": "E(T^F,[s]) = {theta_s}"
+      },
+      {
+       "name": "GL2",
+       "kind": "computation",
+       "statement": "Uch(GL2(q)) = {1, St}"
+      },
+      {
+       "name": "disconnected",
+       "kind": "non-example",
+       "statement": "Uch(N_{PGL2}(T)^F) has two elements"
+      },
+      {
+       "name": "SL2_split",
+       "kind": "computation",
+       "statement": "the class of diag(1,-1) in PGL2 meets PGL2(q) in two classes"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "definition",
+     "name": "IsJordanDecomposition",
+     "statement": "A bijection J_s: E(G^F,[s]) -> Uch(C_{G*}(s)^{F*}) with <chi,R_{T*}^G(s)> = eps_G eps_{C°(s)} <J_s(chi), R_{T*}^{C(s)}(1)> and chi(1) = [G^F : C(s)^{F*}]_{p'} J_s(chi)(1); for G simple simply connected, sigma-equivariance for a graph-field automorphism sigma with dual sigma* (delta(chi o sigma) = sigma* o delta(chi)), J_{sigma*^{-1}(s)}(chi o sigma^{-1}) = J_s(chi) o sigma*, and Out(G^F)-equivariance: sigma-equivariance for all graph-field sigma and J_s(z.chi) = omega_s(z) J_s(chi) for diagonal z.",
+     "hypotheses": [
+      "s semisimple in G*^{F*}"
+     ],
+     "locator": {
+      "source": "DM20",
+      "where": "§11.5; GM20 Theorem 2.6.22; Gec17 Theorem 5.10 (connected centre); Spa25 §§2.2, 2.4, 2.6, (2.1), Definitions 3.1 and 3.10, Proposition 3.11, Theorem B"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "roadmap:DeligneLusztigTheory §1.2",
+      "roadmap:DeligneLusztigTheory §1.7"
+     ],
+     "api": [
+      {
+       "name": "existence",
+       "role": "cited theorem",
+       "statement": "every series has a Jordan decomposition (cited: DM20 §11.5, GM20 Theorem 2.6.22)"
+      },
+      {
+       "name": "equivariance_wellposed",
+       "role": "well-definedness",
+       "statement": "J_s(chi) o sigma* is a unipotent character of C(sigma*^{-1}(s))^{F*}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "s_one",
+       "kind": "degenerate",
+       "statement": "for (G,F) identified with its dual, e.g. GL_n, the identity is J_1"
+      },
+      {
+       "name": "torus",
+       "kind": "degenerate",
+       "statement": "J_s(theta_s) = 1"
+      },
+      {
+       "name": "SL2_disconnected",
+       "kind": "computation",
+       "statement": "SL2(q), q odd: two characters of degree (q+1)/2"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "IsAssociatedCocharacter",
+     "statement": "lambda is associated to nilpotent e when e in g(lambda,2) and there is a Levi L with e distinguished in Lie(L) and lambda(G_m) in L_der; U(lambda,i) generated by root subgroups of weight >= i, U(lambda,-i) = U(-lambda,i).",
+     "hypotheses": [
+      "p good for G"
+     ],
+     "locator": {
+      "source": "BDT20",
+      "where": "§3.1, §3.4, Lemma 3.6"
+     },
+     "prerequisites": [
+      "roadmap:ReductiveGroups Layer 4",
+      "roadmap:ReductiveGroups Layer 7",
+      "roadmap:ReductiveGroups Layer 7b",
+      "roadmap:NilpotentOrbits §2.1",
+      "roadmap:NilpotentOrbits §2.2"
+     ],
+     "api": [
+      {
+       "name": "existence_conjugacy",
+       "role": "cited theorem",
+       "statement": "associated cocharacters exist and form one C°(e)-orbit (cited)"
+      },
+      {
+       "name": "equivariance",
+       "role": "functoriality",
+       "statement": "U(g lambda, i) = g U(lambda,i) g^{-1}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "e = 0 has trivial associated cocharacter"
+      },
+      {
+       "name": "regular",
+       "kind": "computation",
+       "statement": "regular e: 2 rho^vee, even, U(lambda,-1) = U(lambda,-2) opposite unipotent radical"
+      },
+      {
+       "name": "sl2",
+       "kind": "compatibility",
+       "statement": "over C the cocharacter of an sl2-triple"
+      },
+      {
+       "name": "GL2_wrong",
+       "kind": "non-example",
+       "statement": "diag(t^2,1) puts e in weight 2 but is not in L_der"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "IsKawanakaDatum",
+     "statement": "Springer isomorphism U(G) -> N(G), G-invariant symmetric form kappa over F_q and nontrivial additive character psi, satisfying (KD1) and (KD2).",
+     "hypotheses": [
+      "p good",
+      "G proximate for existence"
+     ],
+     "locator": {
+      "source": "BDT20",
+      "where": "§4.1, Definition 4.2, Definition 6.1, Lemma 6.3, Lemma 6.5"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:ReductiveGroups Layer 4"
+     ],
+     "api": [
+      {
+       "name": "existence",
+       "role": "cited theorem",
+       "statement": "Kawanaka data exist for proximate G (cited)"
+      },
+      {
+       "name": "gamma",
+       "role": "homomorphism",
+       "statement": "U(lambda,-1) -> g(lambda,-1) with kernel U(lambda,-2)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "GLn",
+       "kind": "computation",
+       "statement": "u -> u - 1 and the trace form for GL_n"
+      },
+      {
+       "name": "PGL2_p2",
+       "kind": "non-example",
+       "statement": "no Springer isomorphism for PGL2 in characteristic 2 (cited)"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "generalizedGelfandGraev",
+     "statement": "Gamma_e = Ind_{U(lambda,-1)^F}^{G^F} zeta with Ind_{U(lambda,-2)^F}^{U(lambda,-1)^F} eta = q^{dim g(lambda,-1)/2} zeta, eta(v) = psi(kappa(e, phi(v))).",
+     "hypotheses": [
+      "p good",
+      "G proximate",
+      "a Kawanaka datum fixed",
+      "e rational nilpotent",
+      "lambda rational associated cocharacter"
+     ],
+     "locator": {
+      "source": "BDT20",
+      "where": "(6.4), Definition 6.6"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5",
+      "roadmap:ReductiveGroups §7i.1",
+      "roadmap:InductionRestriction Layer 2",
+      "roadmap:FiniteReductiveGroups §2.1",
+      "tauceti:TauCeti.gelfandGraev"
+     ],
+     "api": [
+      {
+       "name": "independence",
+       "role": "well-definedness",
+       "statement": "Gamma_e independent of lambda and invariant under G^F-conjugation (cited)"
+      },
+      {
+       "name": "positive_convention",
+       "role": "comparison",
+       "statement": "conjugate to an induction from U(lambda,1)^F"
+      }
+     ],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "Gamma_0 is the regular character"
+      },
+      {
+       "name": "even",
+       "kind": "computation",
+       "statement": "even orbit: induced from a linear character"
+      },
+      {
+       "name": "regular",
+       "kind": "compatibility",
+       "statement": "regular e: a Gelfand-Graev character; TauCeti.gelfandGraev for GL_n"
+      },
+      {
+       "name": "degree",
+       "kind": "computation",
+       "statement": "Gamma_e(1) = [G^F:U(lambda,-1)^F] q^{dim g(lambda,-1)/2}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Character triples and the inductive McKay and Alperin-McKay conditions",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "CharacterTriple",
+     "statement": "(A,X,chi) with X normal in A and chi in Irr(X) A-invariant; projective representations associated with it.",
+     "hypotheses": [
+      "A finite"
+     ],
+     "locator": {
+      "source": "Ruh22",
+      "where": "§1.1; CS26 §2.B"
+     },
+     "prerequisites": [
+      "roadmap:InductionRestriction §7.2",
+      "roadmap:InductionRestriction §7.5",
+      "tauceti:TauCeti.IsProjectiveInertiaExtension",
+      "tauceti:TauCeti.irreducibleCharacters"
+     ],
+     "api": [
+      {
+       "name": "existence",
+       "role": "structure",
+       "statement": "associated projective representations exist, factor sets inflated from A/X"
+      },
+      {
+       "name": "central_scalar",
+       "role": "structure",
+       "statement": "P(c) is scalar for c in C_A(X)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "extends",
+       "kind": "degenerate",
+       "statement": "an extension of chi gives a trivial factor set"
+      },
+      {
+       "name": "Q8",
+       "kind": "non-example",
+       "statement": "(Q8, Z, chi faithful) has a nontrivial factor-set class"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "CharacterTriple.geC",
+     "statement": "(A,X,chi) >= (H,M,chi') when A = XH, M = X cap H, C_A(X) <= H and factor sets agree on H x H; >=_c adds equal scalars on C_A(X); induced bijections sigma_J.",
+     "hypotheses": [
+      "A finite",
+      "H <= A"
+     ],
+     "locator": {
+      "source": "Ruh22",
+      "where": "Definitions 1.1, 1.2, Theorem 1.3; CS26 Definition 2.5, Lemma 2.6"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:InductionRestriction §7.5",
+      "mathlib:Subgroup.centralizer"
+     ],
+     "api": [
+      {
+       "name": "sigma_J",
+       "role": "construction",
+       "statement": "bijections Irr(J|chi) -> Irr(J cap H|chi') (cited properties)"
+      },
+      {
+       "name": "restriction",
+       "role": "functoriality",
+       "statement": "restriction to X <= J <= A preserves >=_c"
+      }
+     ],
+     "tests": [
+      {
+       "name": "reflexive",
+       "kind": "degenerate",
+       "statement": ">=_c is reflexive"
+      },
+      {
+       "name": "extensions",
+       "kind": "characterisation",
+       "statement": "extensions with the same central character give >=_c"
+      },
+      {
+       "name": "C2",
+       "kind": "non-example",
+       "statement": "(C2,C2,1) >= (C2,C2,sgn) but not >=_c"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "definition",
+     "name": "CharacterTriple.geB",
+     "statement": ">=_c through P,P' with C_A(D) <= H for a defect group D of bl(chi') and bl(sigma_J(psi))^J = bl(psi) for X <= J <= A.",
+     "hypotheses": [
+      "A finite",
+      "l-blocks over a splitting l-modular system"
+     ],
+     "locator": {
+      "source": "Ruh22",
+      "where": "Definition 1.6"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "roadmap:ModularCharactersAndBlocks §4.2",
+      "roadmap:ModularCharactersAndBlocks §6.2",
+      "roadmap:ModularCharactersAndBlocks §7.1"
+     ],
+     "api": [
+      {
+       "name": "implies_c",
+       "role": "implication",
+       "statement": ">=_b implies >=_c"
+      }
+     ],
+     "tests": [
+      {
+       "name": "central",
+       "kind": "characterisation",
+       "statement": "every block isomorphism is central"
+      },
+      {
+       "name": "coprime",
+       "kind": "non-example",
+       "statement": "for l not dividing |A|, >=_b forces H = A and chi' = chi, while (S3,S3,1) >=_c (S3,S3,sgn)"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "definition",
+     "name": "irrLPrime",
+     "statement": "Irr_{l'}(X) = {chi in Irr(X) : l does not divide chi(1)}.",
+     "hypotheses": [
+      "X finite",
+      "l prime"
+     ],
+     "locator": {
+      "source": "CS26",
+      "where": "Definition 2.7"
+     },
+     "prerequisites": [
+      "roadmap:ModularCharactersAndBlocksPartII §6.3",
+      "roadmap:ModularCharactersAndBlocksPartII §6.4",
+      "tauceti:Representation.finrank_dvd_card"
+     ],
+     "api": [
+      {
+       "name": "height_zero",
+       "role": "comparison",
+       "statement": "union of Irr_0(B) over blocks of maximal defect"
+      }
+     ],
+     "tests": [
+      {
+       "name": "lgroup",
+       "kind": "computation",
+       "statement": "linear characters for an l-group"
+      },
+      {
+       "name": "lprime",
+       "kind": "degenerate",
+       "statement": "all of Irr(X) for an l'-group"
+      },
+      {
+       "name": "A5",
+       "kind": "computation",
+       "statement": "principal 2-block of A5: degrees 1,3,3,5"
+      }
+     ]
+    },
+    {
+     "id": "3.5",
+     "kind": "definition",
+     "name": "InductiveMcKayCondition",
+     "statement": "Gamma-stable N with N_X(S) <= N <= X (N != X if N_X(S) != X) and a Gamma-equivariant bijection Omega: Irr_{l'}(X) -> Irr_{l'}(N) with (X x Gamma_chi, X, chi) >=_c (N x Gamma_chi, N, Omega(chi)).",
+     "hypotheses": [
+      "X finite",
+      "S a Sylow l-subgroup",
+      "Gamma = Aut(X)_S"
+     ],
+     "locator": {
+      "source": "CS26",
+      "where": "Definition 2.7"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.4",
+      "roadmap:ModularCharactersAndBlocksPartII §1.1",
+      "roadmap:ModularCharactersAndBlocksPartII Layer 1",
+      "mathlib:Sylow",
+      "mathlib:Subgroup.normalizer",
+      "mathlib:SemidirectProduct",
+      "mathlib:MulAut"
+     ],
+     "api": [
+      {
+       "name": "triples",
+       "role": "well-definedness",
+       "statement": "C_{X x Gamma_chi}(X) <= N x Gamma_chi"
+      }
+     ],
+     "tests": [
+      {
+       "name": "normal_sylow",
+       "kind": "degenerate",
+       "statement": "N_X(S) = X: N = X, Omega = id"
+      },
+      {
+       "name": "count",
+       "kind": "consequence",
+       "statement": "|Irr_{l'}(X)| = |Irr_{l'}(N)|"
+      },
+      {
+       "name": "A5_2",
+       "kind": "computation",
+       "statement": "A5, l = 2: 4 = 4"
+      },
+      {
+       "name": "A5_5",
+       "kind": "computation",
+       "statement": "A5, l = 5: 4 = |Irr(D10)|"
+      }
+     ]
+    },
+    {
+     "id": "3.6",
+     "kind": "definition",
+     "name": "IsIAMBijection",
+     "statement": "For a block b with non-central defect group D, Gamma = N_Aut(G)(D,b), Gamma-stable M with N_G(D) <= M < G: a Gamma-equivariant bijection Irr_0(G,b) -> Irr_0(M,B) respecting central characters with (G x Gamma_chi, G, chi) >=_b (M x Gamma_chi, M, Psi(chi)).",
+     "hypotheses": [
+      "G finite",
+      "D non-central"
+     ],
+     "locator": {
+      "source": "Ruh22",
+      "where": "Definition 1.8, Remark 1.7"
+     },
+     "prerequisites": [
+      "target:3.3",
+      "target:3.4",
+      "roadmap:ModularCharactersAndBlocksPartII §6.3",
+      "roadmap:ModularCharactersAndBlocksPartII §6.4",
+      "roadmap:ModularCharactersAndBlocksPartII §9.2",
+      "roadmap:ModularCharactersAndBlocks §7.1"
+     ],
+     "api": [
+      {
+       "name": "count",
+       "role": "consequence",
+       "statement": "|Irr_0(G,b)| = |Irr_0(M,B)|"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A5",
+       "kind": "computation",
+       "statement": "A5, l = 2: 4 = 4"
+      },
+      {
+       "name": "central",
+       "kind": "non-example",
+       "statement": "central defect group leaves no proper M"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "InductiveAlperinMcKayCondition",
+     "statement": "Strong form: for quasisimple H, a block b with noncentral defect group D and Gamma = Aut(H)_{D,b}: proper Gamma-stable M >= N_H(D) and Gamma-equivariant Psi: Irr_0(b) -> Irr_0(B) with quotient triples (H/Z x Gamma_chi, H/Z, chi-bar) >=_b (M/Z x Gamma_chi, M/Z, Psi(chi)-bar), Z = ker chi cap Z(H); general form for every finite H.",
+     "hypotheses": [
+      "H quasisimple (filed form); any finite H (general form)",
+      "D non-central"
+     ],
+     "locator": {
+      "source": "Ruh25",
+      "where": "Definition 9.1, Remark 9.2"
+     },
+     "prerequisites": [
+      "target:3.6",
+      "roadmap:FiniteGroupInvariants §1.5",
+      "roadmap:ModularCharactersAndBlocksPartII §9.2"
+     ],
+     "api": [
+      {
+       "name": "strong_implies_iAM",
+       "role": "implication",
+       "statement": "a strong iAM-bijection is an iAM-bijection (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "count",
+       "kind": "consequence",
+       "statement": "|Irr_0(b)| = |Irr_0(B)|"
+      },
+      {
+       "name": "A5",
+       "kind": "computation",
+       "statement": "A5, l = 2, principal block: 4 = 4"
+      },
+      {
+       "name": "trivial_centre",
+       "kind": "degenerate",
+       "statement": "Z(H) = 1 gives Z = 1"
+      },
+      {
+       "name": "b_implies_c",
+       "kind": "implication",
+       "statement": ">=_b relations are >=_c relations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Rational Cherednik algebras",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "definition",
+     "name": "reflectionRootCoroot",
+     "statement": "For a reflection s of h: root alpha_s in h* (eigenvalue lambda_s), coroot alpha_s^vee in h (eigenvalue lambda_s^{-1}), <alpha_s^vee, alpha_s> = 2.",
+     "hypotheses": [
+      "s in GL(h) of finite order with fixed space of codimension one"
+     ],
+     "locator": {
+      "source": "EM10",
+      "where": "§2.2, §2.5"
+     },
+     "prerequisites": [
+      "roadmap:ReflectionInvariantTheory Layer 2",
+      "mathlib:Module.Dual",
+      "mathlib:RootPairing.pairing_same"
+     ],
+     "api": [
+      {
+       "name": "uniqueness",
+       "role": "well-definedness",
+       "statement": "unique up to (mu alpha, mu^{-1} alpha^vee)"
+      },
+      {
+       "name": "formula",
+       "role": "identity",
+       "statement": "s(y) = y - (1 - lambda^{-1})/2 <y,alpha> alpha^vee"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Z2",
+       "kind": "computation",
+       "statement": "root x, coroot 2y"
+      },
+      {
+       "name": "real",
+       "kind": "compatibility",
+       "statement": "agrees with RootPairing"
+      },
+      {
+       "name": "Z3",
+       "kind": "computation",
+       "statement": "same pair for both reflections of Z/3"
+      },
+      {
+       "name": "normalization",
+       "kind": "non-example",
+       "statement": "pairing 1 instead halves c"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "definition",
+     "name": "rationalCherednikAlgebra",
+     "statement": "H_{t,c}(W,h) = T(h + h*) x W modulo [x,x'], [y,y'], [y,x] - t<y,x> + sum_s c(s)<y,alpha_s><alpha_s^vee,x> s; the homogenized family H_hbar and the exchanged convention H_{t,c}(W,h*).",
+     "hypotheses": [
+      "W finite acting linearly on h",
+      "c conjugation-invariant on the reflections"
+     ],
+     "locator": {
+      "source": "EM10",
+      "where": "Proposition 3.2, Remark 3.3, Example 3.4, Proposition 3.5 (PBW); EG02 (1.15), §4; BAL24 §2.3"
+     },
+     "prerequisites": [
+      "target:4.1",
+      "roadmap:McKaySkewGroup §3.1",
+      "roadmap:McKaySkewGroup §3.2",
+      "roadmap:ReflectionInvariantTheory Layer 2",
+      "roadmap:ReflectionInvariantTheory Layer 3",
+      "mathlib:TensorAlgebra",
+      "mathlib:SkewMonoidAlgebra",
+      "mathlib:RingQuot"
+     ],
+     "api": [
+      {
+       "name": "exchanged",
+       "role": "comparison",
+       "statement": "the exchanged convention is H_{t,c}(W,h*)"
+      },
+      {
+       "name": "specialize",
+       "role": "base change",
+       "statement": "H_hbar at hbar = t is H_{t,tc}"
+      },
+      {
+       "name": "PBW",
+       "role": "cited theorem",
+       "statement": "C[h] x CW x C[h*] -> H_{t,c} is a linear isomorphism (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "H00",
+       "kind": "degenerate",
+       "statement": "H_{0,0} = C[h + h*] x W; Weyl algebra for trivial W"
+      },
+      {
+       "name": "Z2",
+       "kind": "computation",
+       "statement": "[y,x] = t - 2cs"
+      },
+      {
+       "name": "S2",
+       "kind": "computation",
+       "statement": "[y1,x1] = t - cs, [y1,x2] = cs"
+      },
+      {
+       "name": "rescale",
+       "kind": "characterisation",
+       "statement": "H_{lambda t, lambda c} = H_{t,c}"
+      },
+      {
+       "name": "no_reflections",
+       "kind": "degenerate",
+       "statement": "S empty: Weyl algebra x W"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Quivers with potential",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "definition",
+     "name": "traceSpace",
+     "statement": "Tr(U) = U/{U,U} for a topological algebra U; cyclic equivalence; potentials on Q in the closed span of cycles of positive length.",
+     "hypotheses": [
+      "Q a finite quiver over a field k"
+     ],
+     "locator": {
+      "source": "DWZ08",
+      "where": "Definitions 3.1, 3.2, 3.4, Proposition 3.5; BW25 Notation 2.6, Definition 2.7, Remark 2.8"
+     },
+     "prerequisites": [
+      "gap:completed-path-algebra",
+      "tauceti:TauCeti.commutatorSubmodule",
+      "tauceti:TauCeti.cyclicQuotient",
+      "tauceti:TauCeti.cyclicQuotientEquivOfComm"
+     ],
+     "api": [
+      {
+       "name": "degreewise",
+       "role": "characterisation",
+       "statement": "f ~ g iff f_d - g_d in [kQ,kQ] for all d"
+      },
+      {
+       "name": "discrete",
+       "role": "comparison",
+       "statement": "Tr(kQ) = TauCeti.cyclicQuotient, injects densely"
+      }
+     ],
+     "tests": [
+      {
+       "name": "loop",
+       "kind": "degenerate",
+       "statement": "one loop: Tr = k[[x]]"
+      },
+      {
+       "name": "xy",
+       "kind": "computation",
+       "statement": "xy ~ yx"
+      },
+      {
+       "name": "two_cycle",
+       "kind": "computation",
+       "statement": "potentials ~ sum alpha_n (ab)^n"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "cyclicDerivative",
+     "statement": "Continuous k-linear d_a on k<<Q>>: a cycle a1...ad goes to sum over a_k = a of a_{k+1}...a_d a_1...a_{k-1}; other paths to 0.",
+     "hypotheses": [
+      "Q finite quiver, loops allowed"
+     ],
+     "locator": {
+      "source": "DWZ08",
+      "where": "Definition 3.1 (3.1), Proposition 3.3, Lemmas 3.8-3.9"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "tauceti:TauCeti.PathAlgebra.cyclicDerivative",
+      "tauceti:TauCeti.PathAlgebra.cyclicDerivative_mul_comm",
+      "tauceti:TauCeti.PathAlgebra.cyclicDerivativeCyclicQuotient",
+      "tauceti:TauCeti.PathAlgebra.sum_ofArrow_mul_cyclicDerivative_eq_sum_cyclicDerivative_mul_ofArrow",
+      "roadmap:ZigzagPreprojective §6.1"
+     ],
+     "api": [
+      {
+       "name": "continuity",
+       "role": "topology",
+       "statement": "d_a(m^n) in m^{n-1}, extends Tau Ceti's"
+      },
+      {
+       "name": "cyclic_invariance",
+       "role": "invariance",
+       "statement": "d_a vanishes on {U,U}"
+      },
+      {
+       "name": "corner",
+       "role": "support",
+       "statement": "d_a f in e_i k<<Q>> e_j for a: i -> j"
+      },
+      {
+       "name": "cyclic_identity",
+       "role": "identity",
+       "statement": "sum a d_a f = sum (d_a f) a vertexwise"
+      }
+     ],
+     "tests": [
+      {
+       "name": "x2y",
+       "kind": "computation",
+       "statement": "d_x(x^2 y) = xy + yx, d_y = x^2"
+      },
+      {
+       "name": "commutator",
+       "kind": "characterisation",
+       "statement": "d_x(xy - yx) = 0"
+      },
+      {
+       "name": "three_cycle",
+       "kind": "computation",
+       "statement": "W = abc: bc, ca, ab"
+      },
+      {
+       "name": "left_derivative",
+       "kind": "non-example",
+       "statement": "the left derivative is not cyclically invariant"
+      },
+      {
+       "name": "ginzburg",
+       "kind": "compatibility",
+       "statement": "d(a*) = d_a W in TauCeti.ginzburgThreeDifferential"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "definition",
+     "name": "jacobianAlgebra",
+     "statement": "P(Q,W) = k<<Q>>/J(W), J(W) the closure of the ideal generated by the d_a W.",
+     "hypotheses": [
+      "(Q,W) a quiver with potential"
+     ],
+     "locator": {
+      "source": "DWZ08",
+      "where": "Definition 3.1, Proposition 3.3; BW25 Definition 3.1"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "gap:completed-path-algebra",
+      "roadmap:DonaldsonThomasTheoryDictionary §4.2"
+     ],
+     "api": [
+      {
+       "name": "cyclic_class",
+       "role": "invariance",
+       "statement": "depends only on the cyclic-equivalence class"
+      },
+      {
+       "name": "completion",
+       "role": "comparison",
+       "statement": "completion of DonaldsonThomasTheoryDictionary §4.2's kQ/(d_a W)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_arrows",
+       "kind": "degenerate",
+       "statement": "P = R; one loop W = 0: k[[x]]"
+      },
+      {
+       "name": "power",
+       "kind": "computation",
+       "statement": "W = x^{n+1}: k[[x]]/(x^n) when char does not divide n + 1"
+      },
+      {
+       "name": "commutators",
+       "kind": "computation",
+       "statement": "W = xyz - xzy: k[[x,y,z]]"
+      },
+      {
+       "name": "completion_matters",
+       "kind": "non-example",
+       "statement": "W = x^2 - x^3: kQ/(dW) = k x k, P = k"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "definition",
+     "name": "IsRightEquivalent",
+     "statement": "Continuous algebra isomorphism k<<Q>> -> k<<Q'>> fixing R with phi(W) ~ W'; direct sums of quivers with potential.",
+     "hypotheses": [
+      "same vertex set"
+     ],
+     "locator": {
+      "source": "DWZ08",
+      "where": "Definition 4.2, §2, Proposition 2.4, Proposition 3.7"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.3",
+      "gap:completed-path-algebra"
+     ],
+     "api": [
+      {
+       "name": "automatic_continuity",
+       "role": "topology",
+       "statement": "R-algebra maps preserve m"
+      },
+      {
+       "name": "equivalence",
+       "role": "structure",
+       "statement": "equivalence relation"
+      },
+      {
+       "name": "jacobian_iso",
+       "role": "functoriality",
+       "statement": "induces P(Q,W) = P(Q',W') (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "x2_x3",
+       "kind": "computation",
+       "statement": "x^2 ~ x^2 + x^3 via x(1+x)^{1/2} in char != 2; not in char 2"
+      },
+      {
+       "name": "rescale",
+       "kind": "degenerate",
+       "statement": "a -> lambda a is a right-equivalence"
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "definition",
+     "name": "IsTrivialQP",
+     "statement": "W ~ linear combination of 2-cycles and the d_a W span the arrow space.",
+     "hypotheses": [
+      "(Q,W) a quiver with potential"
+     ],
+     "locator": {
+      "source": "DWZ08",
+      "where": "Definition 4.3, Propositions 4.4-4.5"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.3",
+      "target:5.4"
+     ],
+     "api": [
+      {
+       "name": "jacobian",
+       "role": "characterisation",
+       "statement": "trivial iff P(Q,W) = R for W of degree two"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ab",
+       "kind": "computation",
+       "statement": "W = ab trivial, P = R"
+      },
+      {
+       "name": "empty_loop",
+       "kind": "degenerate",
+       "statement": "no arrows W = 0; loop x^2 in char != 2"
+      },
+      {
+       "name": "zero",
+       "kind": "non-example",
+       "statement": "a, b with W = 0 is not trivial"
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "definition",
+     "name": "IsReducedQP",
+     "statement": "W^{(1)} = 0 and W^{(2)} ~ 0, i.e. W ~ element of the cyclic part of m^3; trivial and reduced arrow spans A_triv = dW^{(2)}, A_red = A/A_triv; reduced implies A_triv = 0, and conversely when Q has no loops or char k != 2.",
+     "hypotheses": [
+      "(Q,W) a quiver with potential"
+     ],
+     "locator": {
+      "source": "DWZ08",
+      "where": "before Theorem 4.6, (4.4)"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2",
+      "target:5.4",
+      "gap:completed-path-algebra"
+     ],
+     "api": [
+      {
+       "name": "invariance",
+       "role": "invariance",
+       "statement": "reducedness and dim A_red are right-equivalence invariants"
+      },
+      {
+       "name": "reduced_iff_triv_zero",
+       "role": "characterisation",
+       "statement": "reduced implies A_triv = 0; the converse holds when Q has no loops or char k != 2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "three_cycle",
+       "kind": "computation",
+       "statement": "abc reduced; ab not"
+      },
+      {
+       "name": "abab",
+       "kind": "non-example",
+       "statement": "reduced but not 2-acyclic"
+      },
+      {
+       "name": "linear_term",
+       "kind": "non-example",
+       "statement": "W = x, phi(x) = x + x^2 shows why W^{(1)} = 0 is required"
+      },
+      {
+       "name": "loop_char2",
+       "kind": "non-example",
+       "statement": "one loop, char 2, W = x^2: A_triv = 0 but x^2 is not cyclically equivalent to 0, so not reduced"
+      }
+     ]
+    },
+    {
+     "id": "5.7",
+     "kind": "definition",
+     "name": "reducedPart",
+     "statement": "Splitting theorem: (Q,W) with W^{(1)} = 0, without loops (cited, DWZ08 Theorem 4.6) or with loops when char k != 2 (target of this section: the splitting theorem with loops, by the route of DWZ08 Lemmas 4.7-4.8 and Propositions 4.9-4.10 after diagonalizing the quadratic form on the loops), is right-equivalent to trivial + reduced with arrow spans A_triv, A_red, the classes of both summands determined; the reduced part is the class of the reduced summand.",
+     "hypotheses": [
+      "W^{(1)} = 0",
+      "no loops, or char k != 2"
+     ],
+     "locator": {
+      "source": "DWZ08",
+      "where": "Theorem 4.6, (2.4) with Lemmas 4.7-4.8, Propositions 4.9-4.10, Lemmas 4.11-4.12, Definition 2.5, Proposition 2.4, Definition 4.13; BW25 Theorem 4.5 (one vertex over C)"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.4",
+      "target:5.5",
+      "target:5.6",
+      "gap:completed-path-algebra",
+      "mathlib:LinearMap.BilinForm.exists_orthogonal_basis"
+     ],
+     "api": [
+      {
+       "name": "jacobian",
+       "role": "invariance",
+       "statement": "P(Q,W) = P(Q_red,W_red)"
+      },
+      {
+       "name": "splitting_with_loops",
+       "role": "theorem",
+       "statement": "with loops and char k != 2, (Q,W) with W^{(1)} = 0 is right-equivalent to (Q_triv,W_triv) + (Q_red,W_red) with arrow spans A_triv and A_red, both classes determined by that of (Q,W); the trivial summand is fixed by the nondegenerate part of W^{(2)} up to isometry"
+      }
+     ],
+     "tests": [
+      {
+       "name": "reduced_trivial",
+       "kind": "degenerate",
+       "statement": "reduced is own reduced part; trivial has arrowless reduced part"
+      },
+      {
+       "name": "ab_c3",
+       "kind": "computation",
+       "statement": "ab + c^3 -> loop c with c^3"
+      },
+      {
+       "name": "count",
+       "kind": "computation",
+       "statement": "|Q1| - r arrows; xy + x^2 y has none"
+      },
+      {
+       "name": "real_sign",
+       "kind": "non-example",
+       "statement": "over R, x^2 and -x^2 are trivial, not right-equivalent, with the same (arrowless) reduced part; x^2 + x^3 splits as x^2"
+      },
+      {
+       "name": "split_step",
+       "kind": "computation",
+       "statement": "loops x, y, W = x^2 + x w with w = xy + y^2, x -> x - w/2: w' = -wy/2 and phi(W) ~ x^2 - x wy/2 - w^2/4 + w^2 y/4; the term -(2 lambda)^{-1} w w' (containing y^5/4) is part of S_1"
+      }
+     ]
+    },
+    {
+     "id": "5.8",
+     "kind": "construction",
+     "name": "mutation",
+     "statement": "Premutation at k (no loop, no 2-cycle at k, W without cycles through k) and mutation = reduced part of the premutation.",
+     "hypotheses": [
+      "k on no loop and no oriented 2-cycle",
+      "W^{(1)} = 0"
+     ],
+     "locator": {
+      "source": "DWZ08",
+      "where": "§5 (5.1)-(5.9), Theorem 5.2, Corollary 5.4, Definition 5.5"
+     },
+     "prerequisites": [
+      "target:5.4",
+      "target:5.7",
+      "roadmap:ClusterAlgebras §1.1",
+      "tauceti:TauCeti.IceQuiver.mutation"
+     ],
+     "api": [
+      {
+       "name": "no_loops",
+       "role": "structure",
+       "statement": "premutation creates no loops"
+      },
+      {
+       "name": "well_defined",
+       "role": "cited theorem",
+       "statement": "class depends only on the class of (Q,W) (cited)"
+      },
+      {
+       "name": "FZ",
+       "role": "comparison",
+       "statement": "quiver of a 2-acyclic mutation is FZ mutation"
+      }
+     ],
+     "tests": [
+      {
+       "name": "A3",
+       "kind": "computation",
+       "statement": "linear A3 at 2 gives the 3-cycle with [ba]a*b*"
+      },
+      {
+       "name": "back",
+       "kind": "computation",
+       "statement": "3-cycle back to linear A3"
+      },
+      {
+       "name": "sink",
+       "kind": "degenerate",
+       "statement": "sink or source: reverse arrows, keep W"
+      }
+     ]
+    },
+    {
+     "id": "5.9",
+     "kind": "definition",
+     "name": "IsNondegenerateQP",
+     "statement": "Loop-free (Q,W) whose iterated mutations along all sequences with distinct consecutive entries are 2-acyclic.",
+     "hypotheses": [
+      "Q without loops"
+     ],
+     "locator": {
+      "source": "DWZ08",
+      "where": "Definition 7.2"
+     },
+     "prerequisites": [
+      "target:5.8"
+     ],
+     "api": [
+      {
+       "name": "well_defined",
+       "role": "well-definedness",
+       "statement": "2-acyclicity depends only on the right-equivalence class"
+      }
+     ],
+     "tests": [
+      {
+       "name": "kronecker",
+       "kind": "computation",
+       "statement": "Kronecker quiver nondegenerate"
+      },
+      {
+       "name": "three_cycle_zero",
+       "kind": "non-example",
+       "statement": "3-cycle with W = 0 degenerate"
+      },
+      {
+       "name": "invariance",
+       "kind": "invariance",
+       "statement": "invariant under right-equivalence (cited)"
+      }
+     ]
+    },
+    {
+     "id": "5.10",
+     "kind": "definition",
+     "name": "IsRigidQP",
+     "statement": "Every cycle of positive length is cyclically equivalent to an element of J(W); equivalently Tr(P(Q,W)) is the image of R.",
+     "hypotheses": [
+      "(Q,W) a quiver with potential"
+     ],
+     "locator": {
+      "source": "DWZ08",
+      "where": "Definition 6.10, (8.1), Proposition 8.1, Corollary 6.11, Examples 8.4-8.5"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.3",
+      "target:5.6"
+     ],
+     "api": [
+      {
+       "name": "two_acyclic",
+       "role": "implication",
+       "statement": "rigid reduced loop-free implies 2-acyclic"
+      },
+      {
+       "name": "mutation",
+       "role": "invariance",
+       "statement": "rigidity preserved by mutation (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "acyclic",
+       "kind": "degenerate",
+       "statement": "acyclic quiver rigid"
+      },
+      {
+       "name": "abc",
+       "kind": "computation",
+       "statement": "abc rigid"
+      },
+      {
+       "name": "abc2",
+       "kind": "non-example",
+       "statement": "(abc)^2 not rigid in char 0"
+      }
+     ]
+    },
+    {
+     "id": "5.11",
+     "kind": "definition",
+     "name": "hessianCorank",
+     "statement": "For g in k[[x1..xd]] without constant or linear term, corank = d - rank of the Hessian (d_i d_j g(0)).",
+     "hypotheses": [
+      "g of order at least two"
+     ],
+     "locator": {
+      "source": "BW25",
+      "where": "§4.1 (the abelianized Jacobi algebra) and Remark 4.4"
+     },
+     "prerequisites": [
+      "mathlib:MvPowerSeries",
+      "mathlib:Matrix.rank"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "char2",
+       "kind": "non-example",
+       "statement": "H(x^2) = 0 in char 2"
+      },
+      {
+       "name": "x2y3",
+       "kind": "computation",
+       "statement": "x^2 + y^3 has corank 1"
+      }
+     ]
+    },
+    {
+     "id": "5.12",
+     "kind": "definition",
+     "name": "potentialCorank",
+     "statement": "For f in k<<x1..xd>> of order >= 2: corank = d - rank span{d_{x_i} f_2} = d - rank(C + C^T); general form dim A_red.",
+     "hypotheses": [
+      "f of order at least two"
+     ],
+     "locator": {
+      "source": "BW25",
+      "where": "Definition 4.3, Remark 4.4; Theorem 4.5 for k = C; the splitting theorem with loops of §5.7"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.3",
+      "target:5.6",
+      "target:5.7",
+      "target:5.11",
+      "gap:hessian-corank"
+     ],
+     "api": [
+      {
+       "name": "jacobian",
+       "role": "characterisation",
+       "statement": "corank = dim m/m^2 of Jac(f)"
+      },
+      {
+       "name": "reduced_part",
+       "role": "comparison",
+       "statement": "number of loops of the reduced part (char != 2), by the splitting theorem with loops of §5.7"
+      }
+     ],
+     "tests": [
+      {
+       "name": "x2y3",
+       "kind": "computation",
+       "statement": "x^2 + y^3: 1; x^2 y: 2"
+      },
+      {
+       "name": "jac",
+       "kind": "computation",
+       "statement": "Jac(x^2 + y^3) = k[y]/(y^2)"
+      },
+      {
+       "name": "hessian",
+       "kind": "compatibility",
+       "statement": "agrees with §5.11; xy + yx: 0 in char != 2, 2 in char 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Sheaves on stacks and prestacks: singular support, parabolic induction and convolution",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "sheafTheory",
+     "statement": "The Betti, de Rham and etale sheaf-theoretic contexts on schemes of finite type: Shv(X) = Ind(Shv(X)_constr), D(X) in the de Rham context, f^!, f_*, tensor-!, Lisse(X), QLisse(X).",
+     "hypotheses": [
+      "X of finite type over k"
+     ],
+     "locator": {
+      "source": "AGKRRV",
+      "where": "§§1.1.1-1.1.4, §1.2, Definition 1.2.6"
+     },
+     "prerequisites": [
+      "roadmap:SpringerResolutionAndCharacteristicCycles §8.1",
+      "roadmap:SpringerResolutionAndCharacteristicCycles §9.2",
+      "roadmap:EnhancedDerivedSheaves E5:presentability.1",
+      "roadmap:GlobalShtukasAndFunctionFieldLanglands §1.4",
+      "roadmap:EtaleDualityAndPerverseSheaves Layer 2"
+     ],
+     "api": [
+      {
+       "name": "lisse",
+       "role": "characterisation",
+       "statement": "Lisse(X)^heart[n] are the local systems for smooth X"
+      },
+      {
+       "name": "fibre",
+       "role": "fibre functor",
+       "statement": "*-fibres are conservative t-exact symmetric monoidal"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "Shv(pt) = Vect_e"
+      },
+      {
+       "name": "smooth",
+       "kind": "compatibility",
+       "statement": "agreement with SpringerResolution Layer 8 and GS §1.4"
+      },
+      {
+       "name": "not_holonomic",
+       "kind": "non-example",
+       "statement": "D_{A1} is in D(A1) but not in Shv(A1)"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "definition",
+     "name": "sheavesOnPrestack",
+     "statement": "Shv(Y) = lim over affine S -> Y of Shv(S) along !-pullbacks; equivariant categories; pro-unipotent kernels.",
+     "hypotheses": [
+      "Y a prestack over k"
+     ],
+     "locator": {
+      "source": "FR25",
+      "where": "§§2.2.1-2.2.3; AG15 §12.2.1"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:QuasicoherentSheavesOnPrestacks §2.1",
+      "roadmap:QuasicoherentSheavesOnPrestacks Layer 7",
+      "roadmap:SchemeAndStackFoundations §1.19",
+      "roadmap:SchemeAndStackFoundations §1.21",
+      "roadmap:EnhancedDerivedSheaves E3.1",
+      "roadmap:GlobalShtukasAndFunctionFieldLanglands §1.4"
+     ],
+     "api": [
+      {
+       "name": "functors",
+       "role": "structure",
+       "statement": "f^! always, f_* for ind-representable f"
+      },
+      {
+       "name": "verdier",
+       "role": "duality",
+       "statement": "Verdier duality on constructible objects (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "affine",
+       "kind": "degenerate",
+       "statement": "Y affine gives §6.1"
+      },
+      {
+       "name": "BGm",
+       "kind": "computation",
+       "statement": "constant sheaf on BGm locally compact not compact"
+      },
+      {
+       "name": "arc_group",
+       "kind": "computation",
+       "statement": "Shv(pt)^{G[[t]]} = Shv(pt/G)"
+      }
+     ]
+    },
+    {
+     "id": "6.3",
+     "kind": "definition",
+     "name": "singularSupport",
+     "statement": "Cotangent stack T*Y = Spec H^0(Sym T_Y) of a smooth algebraic stack (pullback to a smooth chart S -> Y the kernel of T*S -> T*(S/Y)); singular support of constructible objects (characteristic variety, Beilinson SS, microsupport) and of arbitrary objects through the constructible subobjects of their perverse cohomology sheaves; Shv_N(X) the objects whose perverse cohomology sheaves are filtered colimits of perverse sheaves with SS in N (Ind(Shv_N(X)_constr) in general a proper full subcategory); Shv_N(Y) on stacks smooth-locally.",
+     "hypotheses": [
+      "Y a smooth algebraic stack"
+     ],
+     "locator": {
+      "source": "AGKRRV",
+      "where": "§§E.5.4-E.5.6, §E.2.6, §F.6.1, §F.6.3, §F.8.1, §G.2, §H.1.2; FR25 §2.2.4; Bei16 §§1.2-1.3, Theorem 1.3"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "roadmap:SpringerResolutionAndCharacteristicCycles §8.5",
+      "roadmap:EtaleCohomologyFoundations §F.2.3",
+      "roadmap:SchemeAndStackFoundations §1.19",
+      "roadmap:SchemeAndStackFoundations §1.22"
+     ],
+     "api": [
+      {
+       "name": "lisse",
+       "role": "characterisation",
+       "statement": "Shv_{0}(X) = QLisse(X)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "extremes",
+       "kind": "degenerate",
+       "statement": "N = T*Y everything; zero section on a smooth scheme: QLisse"
+      },
+      {
+       "name": "monotone",
+       "kind": "characterisation",
+       "statement": "N in N' gives inclusion"
+      },
+      {
+       "name": "A1",
+       "kind": "non-example",
+       "statement": "support does not distinguish O from D/D(x d - 1/2)"
+      },
+      {
+       "name": "P1_readings",
+       "kind": "non-example",
+       "statement": "on P^1 with N the zero section, Ind(Shv_N constr) = IndLisse(P^1) = modules over e[eta]/eta^2 (eta in degree 2) is not left-complete; Shv_N(P^1) = QLisse(P^1) is its left completion"
+      },
+      {
+       "name": "cotangent_quotient",
+       "kind": "computation",
+       "statement": "T*(X/G) = mu^{-1}(0)/G; T*(pt/G) = pt/G, not g*/G"
+      }
+     ]
+    },
+    {
+     "id": "6.4",
+     "kind": "construction",
+     "name": "parabolicInduction",
+     "statement": "Ind = p_! q^* along L/L <- P/P -> G/G, p proper so p_! = p_*.",
+     "hypotheses": [
+      "G connected reductive over algebraically closed k",
+      "P parabolic with Levi quotient L"
+     ],
+     "locator": {
+      "source": "LNY24",
+      "where": "§1.3.2, §1.6.3"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "roadmap:ReductiveGroups Layer 7",
+      "roadmap:ReductiveGroups Layer 7b",
+      "roadmap:SchemeAndStackFoundations §1.21",
+      "roadmap:SpringerResolutionAndCharacteristicCycles §2.1",
+      "roadmap:GlobalShtukasAndFunctionFieldLanglands §1.4"
+     ],
+     "api": [
+      {
+       "name": "proper",
+       "role": "structure",
+       "statement": "p is representable and proper"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "P = G gives the identity"
+      },
+      {
+       "name": "GL2",
+       "kind": "computation",
+       "statement": "Euler characteristic 2 at regular semisimple, 1 at regular unipotent"
+      },
+      {
+       "name": "transitivity",
+       "kind": "characterisation",
+       "statement": "Ind_M^G o Ind_L^M = Ind_L^G"
+      }
+     ]
+    },
+    {
+     "id": "6.5",
+     "kind": "construction",
+     "name": "convolution",
+     "statement": "F * G = m_*(F box G) on D(H) for group ind-schemes of ind-finite type (loop groups via Raskin's theory, cited); strong actions; convolution of K-equivariant objects on H/K with objects on H-spaces.",
+     "hypotheses": [
+      "de Rham context"
+     ],
+     "locator": {
+      "source": "RY24",
+      "where": "§1.3; AG15 §12.2.1"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "roadmap:MixedHodgeModulesAndIrregularHodgeTheory §2.3",
+      "roadmap:FormalConnectionsOpers §3.1",
+      "roadmap:FormalConnectionsOpers §3A.5",
+      "roadmap:GlobalShtukasAndFunctionFieldLanglands §1.7",
+      "roadmap:GeometricRepresentationCategories §1.1"
+     ],
+     "api": [
+      {
+       "name": "monoidal",
+       "role": "structure",
+       "statement": "associative and unital"
+      },
+      {
+       "name": "compact",
+       "role": "structure",
+       "statement": "D(Gr_G)^{G[[t]]} compactly generated (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit",
+       "kind": "degenerate",
+       "statement": "delta_e * F = F"
+      },
+      {
+       "name": "Ga",
+       "kind": "compatibility",
+       "statement": "additive convolution, delta_a * delta_b = delta_{a+b}"
+      },
+      {
+       "name": "Gm",
+       "kind": "computation",
+       "statement": "delta_m * delta_n = delta_{m+n}"
+      },
+      {
+       "name": "finite",
+       "kind": "degenerate",
+       "statement": "finite groups: graded vector spaces"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "The categories of the global geometric Langlands correspondence",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "definition",
+     "name": "sphericalHeckeCategory",
+     "statement": "H^sph_x = Shv(L^+G \\ LG / L^+G) with convolution; Satake category its perverse heart; action on Shv(Bun_G) by Hecke modifications; Hecke functors H_{V,x}.",
+     "hypotheses": [
+      "X smooth projective connected curve",
+      "G split reductive",
+      "x a closed point"
+     ],
+     "locator": {
+      "source": "AG15",
+      "where": "§12.2.1, §12.2.2, Corollary 12.5.5, §12.7; Ber21 Theorem 1.3.3"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:6.5",
+      "roadmap:FormalConnectionsOpers §3.1",
+      "roadmap:FormalConnectionsOpers §3A.5",
+      "roadmap:GlobalShtukasAndFunctionFieldLanglands §1.1",
+      "roadmap:GlobalShtukasAndFunctionFieldLanglands §1.7",
+      "roadmap:KloostermanSheavesAndBesselIsocrystals §1.3",
+      "roadmap:GeometricSatakeAndFusion §2.4",
+      "roadmap:EndoscopicTransferAndUnitaryTraceComparison §3.1"
+     ],
+     "api": [
+      {
+       "name": "derived_satake",
+       "role": "cited theorem",
+       "statement": "IndCoh_Nilp(Hecke spec) = H^sph (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit",
+       "kind": "degenerate",
+       "statement": "unit is delta at base point"
+      },
+      {
+       "name": "Gm",
+       "kind": "computation",
+       "statement": "delta_m * delta_n = delta_{m+n}"
+      },
+      {
+       "name": "trivial_group",
+       "kind": "degenerate",
+       "statement": "G = 1: Shv(pt)"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "definition",
+     "name": "constantTerm",
+     "statement": "CT^mu_* = q_* p^!, Eis^mu_! = p_! q^* (exists, cited), adjoint pair.",
+     "hypotheses": [
+      "P parabolic with Levi quotient M",
+      "de Rham context"
+     ],
+     "locator": {
+      "source": "DG16",
+      "where": "§0.2.3, §0.3.1, Theorem 0.3.4, §0.4.1"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "roadmap:ReductiveGroups Layer 7b",
+      "roadmap:EndoscopicTransferAndUnitaryTraceComparison §3.1"
+     ],
+     "api": [
+      {
+       "name": "adjunction",
+       "role": "adjunction",
+       "statement": "Eis_! left adjoint to CT_*"
+      }
+     ],
+     "tests": [
+      {
+       "name": "P_eq_G",
+       "kind": "degenerate",
+       "statement": "P = G gives identities"
+      },
+      {
+       "name": "GL2",
+       "kind": "non-example",
+       "statement": "p neither smooth nor proper for GL2, B"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "definition",
+     "name": "IsCuspidal",
+     "statement": "F is cuspidal if CT_{P,*}(F) = 0 for every proper parabolic P; D_cusp(Bun_G) the right orthogonal of the images of Eis_!.",
+     "hypotheses": [
+      "X, G as in Layer 7"
+     ],
+     "locator": {
+      "source": "DG16",
+      "where": "§1.4.1 (*-cuspidality), §1.4.2 (right orthogonal of the Eisenstein images); FR25 Remark 1.2.7.1"
+     },
+     "prerequisites": [
+      "target:7.2",
+      "roadmap:GlobalShtukasAndFunctionFieldLanglands Layer 0",
+      "roadmap:EndoscopicTransferAndUnitaryTraceComparison §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "torus",
+       "kind": "degenerate",
+       "statement": "every object cuspidal for a torus"
+      },
+      {
+       "name": "adjunction",
+       "kind": "characterisation",
+       "statement": "the two descriptions agree"
+      },
+      {
+       "name": "closure",
+       "kind": "structure",
+       "statement": "closed under shifts, cones, retracts"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "definition",
+     "name": "globalNilpotentCone",
+     "statement": "Nilp = Higgs_{G,N} in T*Bun_G = Higgs_G; Nilp^irreg; Shv_Nilp(Bun_G).",
+     "hypotheses": [
+      "X, G as in Layer 7"
+     ],
+     "locator": {
+      "source": "FR25",
+      "where": "§§2.4.1-2.4.2, §2.5.1; AGKRRV §14.1.3, Theorem 14.2.4"
+     },
+     "prerequisites": [
+      "target:6.3",
+      "target:7.1",
+      "roadmap:NilpotentOrbits Layer 1",
+      "roadmap:EndoscopicTransferAndUnitaryTraceComparison §3.1",
+      "roadmap:GlobalShtukasAndFunctionFieldLanglands §0.1"
+     ],
+     "api": [
+      {
+       "name": "hecke_stable",
+       "role": "cited theorem",
+       "statement": "Hecke functors preserve nilpotent singular support (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "extremes",
+       "kind": "degenerate",
+       "statement": "T*Bun_G everything; zero section: objects whose pullbacks to smooth schemes lie in QLisse"
+      },
+      {
+       "name": "monotone",
+       "kind": "characterisation",
+       "statement": "N in N' gives inclusion"
+      },
+      {
+       "name": "Gm",
+       "kind": "computation",
+       "statement": "G_m: lisse sheaves on Pic"
+      },
+      {
+       "name": "GL2_irreg",
+       "kind": "computation",
+       "statement": "GL2: Nilp^irreg = Bun_G"
+      }
+     ]
+    },
+    {
+     "id": "7.5",
+     "kind": "definition",
+     "name": "restrictedLocalSystems",
+     "statement": "LS^restr_H(X)(S) = right t-exact symmetric monoidal functors Rep(H) -> QCoh(S) tensor QLisse(X).",
+     "hypotheses": [
+      "X connected of finite type (filed: smooth proper curve)",
+      "H affine algebraic group (filed: reductive)"
+     ],
+     "locator": {
+      "source": "AGKRRV",
+      "where": "§1.4.2, Example 1.4.3, Main Theorem 1.4.5 (H connected), §4.1.3, Lemma 4.1.4, Proposition 4.1.8 (H connected)"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:7.10",
+      "roadmap:QuasicoherentSheavesOnPrestacks §2.1",
+      "roadmap:QuasicoherentSheavesOnPrestacks §2.2",
+      "roadmap:EnhancedDerivedSheaves E5:presentability.2"
+     ],
+     "api": [
+      {
+       "name": "etale_stack",
+       "role": "cited theorem",
+       "statement": "for H connected, an etale stack, union of quotients of ind-schemes (cited)"
+      },
+      {
+       "name": "de_rham",
+       "role": "comparison",
+       "statement": "maps to LS_H of §7.10 by a monomorphism, for H connected a formal isomorphism onto the formal completion (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial",
+       "kind": "degenerate",
+       "statement": "H = 1: point; X = pt: pt/H"
+      },
+      {
+       "name": "functoriality",
+       "kind": "functoriality",
+       "statement": "H -> H' induces a map"
+      },
+      {
+       "name": "points",
+       "kind": "compatibility",
+       "statement": "e-points are H-local systems"
+      }
+     ]
+    },
+    {
+     "id": "7.6",
+     "kind": "definition",
+     "name": "SpectralActionDatum",
+     "statement": "A continuous monoidal action of QCoh(LS) on D(Bun_G) (or QCoh(LS^restr) on Shv_Nilp) with V_x acting by H_{V,x}, compatibly with tensor products and with x varying.",
+     "hypotheses": [
+      "X, G as in Layer 7"
+     ],
+     "locator": {
+      "source": "GLC1",
+      "where": "Theorem 1.2.4, §1.2.5; AGKRRV Main Theorem 14.3.2"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.4",
+      "target:7.5",
+      "target:7.10",
+      "roadmap:QuasicoherentSheavesOnPrestacks §2.2",
+      "roadmap:EnhancedDerivedSheaves E5:presentability.2",
+      "roadmap:AutomorphicGaloisRepresentationsPartII AG2.6.13"
+     ],
+     "api": [
+      {
+       "name": "existence",
+       "role": "cited theorem",
+       "statement": "spectral actions exist (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "unit",
+       "kind": "degenerate",
+       "statement": "O acts as identity"
+      },
+      {
+       "name": "Gm",
+       "kind": "computation",
+       "statement": "standard character acts by L -> L(x)"
+      },
+      {
+       "name": "tensor",
+       "kind": "characterisation",
+       "statement": "(V tensor W)_x acts as H_V o H_W"
+      }
+     ]
+    },
+    {
+     "id": "7.7",
+     "kind": "definition",
+     "name": "whittakerCoefficient",
+     "statement": "coeff(F) = C_dR(Bun_N^Omega, p^! F tensor-! psi^! exp)[-dim Bun_N^Omega]; spectral enhancement coeff^enh with global sections coeff.",
+     "hypotheses": [
+      "char k = 0",
+      "a square root of the canonical bundle fixed"
+     ],
+     "locator": {
+      "source": "FR25",
+      "where": "§§5.1.1-5.1.3, 5.2.1, §2.7.1, §1.2.4, §10.2; FGV01 §§4.1.1-4.1.3"
+     },
+     "prerequisites": [
+      "target:6.2",
+      "target:7.6",
+      "target:7.10",
+      "roadmap:VirtualFundamentalClass §0.2",
+      "roadmap:EndoscopicTransferAndUnitaryTraceComparison §3.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "torus",
+       "kind": "degenerate",
+       "statement": "torus: !-fibre at rho(Omega)"
+      },
+      {
+       "name": "PGL2",
+       "kind": "computation",
+       "statement": "Bun_N^Omega = A1 x B(Ga^g), shift g - 1"
+      }
+     ]
+    },
+    {
+     "id": "7.8",
+     "kind": "definition",
+     "name": "indCohWithSupport",
+     "statement": "IndCoh of a quasi-smooth derived stack: Ind(Coh(Z)) on affine Z, the limit over affine Z smooth over the stack; Sing; singular support on affine charts (support of Ext^*(F,F) for coherent F); IndCoh_N as the objects whose pullback to every smooth affine chart Z lies in IndCoh_{N x Z}(Z) = Ind(Coh_{N x Z}(Z)); for a global complete intersection stack IndCoh_N = Ind(Coh_N).",
+     "hypotheses": [
+      "quasi-smooth derived algebraic stack locally almost of finite type"
+     ],
+     "locator": {
+      "source": "AG15",
+      "where": "§1.5.4, (8.3), §8.2.2, §2.3, §8.1.5, §8.3.1, Definitions 4.1.4-4.1.5, Lemma 4.1.7, Corollary 4.3.3, (8.4), §§9.1.1, 9.2.1, Corollaries 9.2.7-9.2.8, Proposition 10.6.6, §11.1.6, Corollary 8.2.12, Remark 8.2.13, Theorem 4.2.6, Corollary 8.2.8"
+     },
+     "prerequisites": [
+      "roadmap:QuasicoherentSheavesOnPrestacks §2.1",
+      "roadmap:QuasicoherentSheavesOnPrestacks §2.2",
+      "roadmap:EnhancedDerivedSheaves E5:presentability.1",
+      "roadmap:EnhancedDerivedSheaves E5:presentability.2",
+      "roadmap:LanglandsParameterStacks §1.16",
+      "roadmap:LanglandsParameterStacks §1.17"
+     ],
+     "api": [
+      {
+       "name": "qcoh",
+       "role": "comparison",
+       "statement": "IndCoh_{0} is the essential image of QCoh under the fully faithful Xi (cited)"
+      },
+      {
+       "name": "gci",
+       "role": "cited theorem",
+       "statement": "for a global complete intersection stack, e.g. (pt x_g pt)/G and LS_G, IndCoh_N is compactly generated and equals Ind(Coh_N) (cited)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "smooth",
+       "kind": "degenerate",
+       "statement": "smooth: Sing zero section, IndCoh = QCoh"
+      },
+      {
+       "name": "self_intersection",
+       "kind": "computation",
+       "statement": "pt x_A1 pt: e has support A1"
+      },
+      {
+       "name": "lci",
+       "kind": "compatibility",
+       "statement": "agrees with LanglandsParameterStacks §1.17 on syntomic charts"
+      },
+      {
+       "name": "disjoint_points",
+       "kind": "non-example",
+       "statement": "countable disjoint union of points: IndCoh = prod Vect, (e, e, ...) in Coh is not compact there, so IndCoh_N is not Ind(Coh_N)"
+      }
+     ]
+    },
+    {
+     "id": "7.9",
+     "kind": "definition",
+     "name": "temperedPart",
+     "statement": "Tempered spherical ideal = QCoh((pt x_g pt)/G-dual) under derived Satake; C^anti-temp annihilated by it; C^temp = C/C^anti-temp; independent of x for D(Bun_G) (cited).",
+     "hypotheses": [
+      "C a category with an H^sph_x-action"
+     ],
+     "locator": {
+      "source": "Ber21",
+      "where": "§§1.3.6-1.3.11, Definition 1.3.8, Example 1.4.4, §2.6; FR25 §§2.6.1-2.6.2"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "target:7.4",
+      "target:7.8",
+      "roadmap:EnhancedDerivedSheaves E5:presentability.3",
+      "roadmap:ReductiveGroupsPartII §RG2.5.1"
+     ],
+     "api": [
+      {
+       "name": "tensor",
+       "role": "characterisation",
+       "statement": "C^temp = H^{sph,temp} tensor_{H^sph} C"
+      }
+     ],
+     "tests": [
+      {
+       "name": "torus",
+       "kind": "degenerate",
+       "statement": "torus: everything tempered"
+      },
+      {
+       "name": "idempotent",
+       "kind": "characterisation",
+       "statement": "P * P = P, C^temp = P * C"
+      },
+      {
+       "name": "kernel",
+       "kind": "characterisation",
+       "statement": "anti-tempered = ker(P * -)"
+      }
+     ]
+    },
+    {
+     "id": "7.10",
+     "kind": "definition",
+     "name": "deRhamLocalSystems",
+     "statement": "For char k = 0, X of finite type and H affine algebraic, LS_H(X)(S) = Maps(S x X_dR, pt/H), equivalently right t-exact symmetric monoidal functors Rep(H) -> QCoh(S) tensor D(X); for X smooth its classical points are H-bundles with flat connection along X; tautological bundles V_x by pullback along LS_H(X) -> LS_H(pt) = pt/H.",
+     "hypotheses": [
+      "char k = 0, e = k",
+      "X a scheme of finite type over k",
+      "H an affine algebraic group over k"
+     ],
+     "locator": {
+      "source": "AG15",
+      "where": "§2.1 (quasi-smoothness), §10.1.1, Lemma 10.1.6, §10.2 with §10.2.5, Proposition 10.3.8, §10.4.3, Proposition 10.4.5; AGKRRV §4.1.1, Example 4.1.5"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "roadmap:QuasicoherentSheavesOnPrestacks §2.1",
+      "roadmap:QuasicoherentSheavesOnPrestacks §2.2",
+      "roadmap:QuasicoherentSheavesOnPrestacks §7.4",
+      "roadmap:EnhancedDerivedSheaves E5:presentability.2"
+     ],
+     "api": [
+      {
+       "name": "laft",
+       "role": "cited theorem",
+       "statement": "locally almost of finite type; for a smooth complete connected curve a quasi-compact quasi-smooth algebraic stack (cited)"
+      },
+      {
+       "name": "functoriality",
+       "role": "functoriality",
+       "statement": "contravariant in X, covariant in H"
+      },
+      {
+       "name": "tautological_bundle",
+       "role": "construction",
+       "statement": "V_x pulled back from pt/H; V -> V_x symmetric monoidal"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "LS_H(pt) = pt/H, the value of LS^restr_H(pt)"
+      },
+      {
+       "name": "Gm_family",
+       "kind": "non-example",
+       "statement": "d + t omega on A^1 x X is an A^1-point of LS_Gm not factoring through LS^restr_Gm"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "DeligneLusztigTheory",
+   "sections": [
+    "§1.2",
+    "§1.7",
+    "§1.8"
+   ],
+   "what": "Deligne-Lusztig characters, degrees and signs, geometric Lusztig series"
+  },
+  {
+   "roadmap": "ReductiveGroups",
+   "sections": [
+    "Layer 4",
+    "Layer 7",
+    "Layer 7a",
+    "§7a.5",
+    "Layer 7b",
+    "§7i.1"
+   ],
+   "what": "finite reductive groups, root subgroups, parabolics, Gelfand-Graev representations"
+  },
+  {
+   "roadmap": "ReductiveGroupsPartII",
+   "sections": [
+    "§RG2.5.1"
+   ],
+   "what": "dual root datum and dual group"
+  },
+  {
+   "roadmap": "NilpotentOrbits",
+   "sections": [
+    "Layer 1",
+    "§2.1",
+    "§2.2"
+   ],
+   "what": "nilpotent cone, sl2-triples and gradings"
+  },
+  {
+   "roadmap": "SpringerResolutionAndCharacteristicCycles",
+   "sections": [
+    "§2.1",
+    "§8.1",
+    "§8.5",
+    "§9.2",
+    "§11.3"
+   ],
+   "what": "simultaneous resolution, D-modules, characteristic variety, Kashiwara, Weyl-group Hecke algebra"
+  },
+  {
+   "roadmap": "InductionRestriction",
+   "sections": [
+    "Layer 2",
+    "Layer 5",
+    "§7.2",
+    "§7.5"
+   ],
+   "what": "induced characters, Clifford theory, projective representations, Clifford obstruction"
+  },
+  {
+   "roadmap": "ModularCharactersAndBlocks",
+   "sections": [
+    "§4.2",
+    "§6.2",
+    "§7.1"
+   ],
+   "what": "blocks, defect groups, block induction"
+  },
+  {
+   "roadmap": "ModularCharactersAndBlocksPartII",
+   "sections": [
+    "§1.1",
+    "Layer 1",
+    "§6.3",
+    "§6.4",
+    "§9.2"
+   ],
+   "what": "automorphisms on characters, heights, Brauer correspondents, Alperin-McKay predicate"
+  },
+  {
+   "roadmap": "FiniteGroupInvariants",
+   "sections": [
+    "§1.5"
+   ],
+   "what": "quasisimple groups"
+  },
+  {
+   "roadmap": "McKaySkewGroup",
+   "sections": [
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "skew group algebras of tensor and symmetric algebras"
+  },
+  {
+   "roadmap": "ReflectionInvariantTheory",
+   "sections": [
+    "Layer 2",
+    "Layer 3"
+   ],
+   "what": "pseudoreflections, real reflection groups"
+  },
+  {
+   "roadmap": "QuiverRepresentations",
+   "sections": [
+    "§0.1",
+    "Layer 0"
+   ],
+   "what": "path algebra; completed path algebra added at the end of Layer 0"
+  },
+  {
+   "roadmap": "ZigzagPreprojective",
+   "sections": [
+    "§6.1"
+   ],
+   "what": "Ginzburg algebra Gamma_3(Q,W)"
+  },
+  {
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "sections": [
+    "§4.2"
+   ],
+   "what": "uncompleted Jacobi algebra, for comparison"
+  },
+  {
+   "roadmap": "ClusterAlgebras",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "matrix and quiver mutation"
+  },
+  {
+   "roadmap": "MixedHodgeModulesAndIrregularHodgeTheory",
+   "sections": [
+    "§2.3"
+   ],
+   "what": "additive convolution"
+  },
+  {
+   "roadmap": "FormalConnectionsOpers",
+   "sections": [
+    "§3.1",
+    "§3A.5"
+   ],
+   "what": "loop groups and loop Grassmannian"
+  },
+  {
+   "roadmap": "GlobalShtukasAndFunctionFieldLanglands",
+   "sections": [
+    "§0.1",
+    "Layer 0",
+    "§1.1",
+    "§1.4",
+    "§1.7"
+   ],
+   "what": "Bun_G over finite fields, BD Grassmannian, l-adic sheaves on stacks, Satake category"
+  },
+  {
+   "roadmap": "EndoscopicTransferAndUnitaryTraceComparison",
+   "sections": [
+    "§3.1"
+   ],
+   "what": "Bun_G over a field"
+  },
+  {
+   "roadmap": "KloostermanSheavesAndBesselIsocrystals",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "Satake category of arithmetic and de Rham D-modules, comparison"
+  },
+  {
+   "roadmap": "FiniteReductiveGroups",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "Gelfand-Graev representations (RiemannHypothesisForDirichletLFunctions/FiniteReductiveGroups), comparison"
+  },
+  {
+   "roadmap": "GeometricSatakeAndFusion",
+   "sections": [
+    "§2.4"
+   ],
+   "what": "Fargues-Fontaine Hecke convolution, comparison"
+  },
+  {
+   "roadmap": "AutomorphicGaloisRepresentationsPartII",
+   "sections": [
+    "AG2.6.13"
+   ],
+   "what": "Fargues-Scholze spectral action, comparison"
+  },
+  {
+   "roadmap": "LanglandsParameterStacks",
+   "sections": [
+    "§1.16",
+    "§1.17"
+   ],
+   "what": "singular support on parameter stacks"
+  },
+  {
+   "roadmap": "GeometricRepresentationCategories",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "group actions on categories, comparison"
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§F.2.3"
+   ],
+   "what": "local acyclicity, in Beilinson singular support"
+  },
+  {
+   "roadmap": "EtaleDualityAndPerverseSheaves",
+   "sections": [
+    "Layer 2"
+   ],
+   "what": "perverse t-structures in the etale context"
+  },
+  {
+   "roadmap": "VirtualFundamentalClass",
+   "sections": [
+    "§0.2"
+   ],
+   "what": "dimension of algebraic stacks"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§1.19",
+    "§1.21",
+    "§1.22"
+   ],
+   "what": "algebraic and quotient stacks, quasi-coherent modules on stacks"
+  },
+  {
+   "roadmap": "EnhancedDerivedSheaves",
+   "sections": [
+    "E3.1",
+    "E5:presentability.1",
+    "E5:presentability.2",
+    "E5:presentability.3"
+   ],
+   "what": "presentable categories, ind-completion, tensor product, Verdier quotients"
+  },
+  {
+   "roadmap": "QuasicoherentSheavesOnPrestacks",
+   "sections": [
+    "§2.1",
+    "§2.2",
+    "Layer 7",
+    "§7.4"
+   ],
+   "what": "prestacks, QCoh, quotients, the classifying stack"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ModularCharactersAndBlocksPartII",
+   "what": "its intended consumers, roadmaps on the McKay and Alperin-McKay reductions, use Layer 3"
+  },
+  {
+   "roadmap": "DonaldsonThomasTheoryDictionary",
+   "what": "completed Jacobian algebras and cyclic derivatives (§§5.2-5.3)"
+  },
+  {
+   "roadmap": "ZigzagPreprojective",
+   "what": "completed Ginzburg-type constructions use §§5.1-5.3"
+  },
+  {
+   "roadmap": "ClusterAlgebras",
+   "what": "additive categorification uses §§5.8-5.10"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "completed-path-algebra",
+   "title": "The completed path algebra of a finite quiver",
+   "neededBy": [
+    "5.1",
+    "5.3",
+    "5.4",
+    "5.6",
+    "5.7"
+   ],
+   "detail": "For a finite quiver Q over a field k, k<<Q>> = TauCeti.gradedCompletion of TauCeti.PathAlgebra.grade k Q, with m the series with zero constant term, the m-adic topology, closures as the intersection of U + m^n, kQ dense via TauCeti.toGradedCompletion with m^n meet kQ = TauCeti.pathSpan k Q n, the order of a series, m the unique maximal two-sided ideal meeting R in 0, and algebra maps fixing R continuous, determined by the arrows, isomorphisms iff their linear part is (DWZ08 Definition 2.2, (2.2)-(2.3), Proposition 2.4); Checks: one loop gives k[[x]], acyclic quivers give kQ, two loops give k<<x,y>>.",
+   "needs": "RepresentationTheory/QuiverRepresentations states the path algebra but not its completion along the path-length grading with the m-adic topology.",
+   "supplier": "QuiverRepresentations",
+   "section": "Layer 0: quivers and path algebras (a new section 0.2 at its end)"
+  },
+  {
+   "slug": "hessian-corank",
+   "title": "The Hessian corank of a commutative formal power series",
+   "neededBy": [
+    "5.12"
+   ],
+   "detail": "For g in k[[x1..xd]] without constant or linear term, corank = d - rank of the matrix of second partial derivatives at 0; also defined by RightEquivalenceOfFormalPowerSeries (Conventions), which is not a supplier; stated here as §5.11.",
+   "needs": "The corank of the Hessian of a commutative power series is stated only by a roadmap that is not a supplier of this one.",
+   "supplier": "RepresentationTheoryOfGroupsAndAlgebrasDictionary",
+   "section": "5.11"
+  }
+ ]
+}
