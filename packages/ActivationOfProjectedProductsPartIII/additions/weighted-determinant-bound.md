@@ -11,7 +11,8 @@ are Tau Ceti `Matrix.abv_det_le_prod_of_le` and `Matrix.abv_det_le_prod_of_le'`,
 same route. With `a i = σ^(w i)` and `b j = σ^(−w' j)` for `0 < σ < 1` and real
 weights `w, w'`, it bounds the principal minor on a finite set `S` of a matrix `N` with
 `‖N i j‖ ≤ σ^max(w i − w' j, 0)` by `σ^(Σ_{i∈S} (w i − w' i))`, since `σ^max(t, 0) ≤ σ^t`: this is
-the finite form of the two-sided matrix estimates of §4.4. *Needs:* Mathlib `Matrix.det_apply`.
+the two-sided bound that §1.1 calls for, the finite form of the two-sided matrix estimates of §4.4.
+*Needs:* Mathlib `Matrix.det_apply`.
 
 **Checks.**
 - Over `ℚ_p`, `M = [[1, 1], [p, 2p]]` with `a = (1, 1/p)` and `b = (1, 1)` satisfies the
