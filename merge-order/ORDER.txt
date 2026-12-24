@@ -266,6 +266,7 @@ FukayaTheory
 AlgebraicTopologyPartII
 RealSurfacePeriodIndex
 CategoricalOperatorAlgebras
+MathematicalQuantumTheoryDictionary
 CStarClassification
 AmenableTracesOnCStarAlgebras
 SpectralManifolds
