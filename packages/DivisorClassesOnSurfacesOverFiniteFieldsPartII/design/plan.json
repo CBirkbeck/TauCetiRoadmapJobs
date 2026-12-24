@@ -1,0 +1,719 @@
+{
+ "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+ "title": "Divisor classes on surfaces over finite fields, part II: Picard functors of pointed varieties and Jacobian retracts",
+ "parent": "DivisorClassesOnSurfacesOverFiniteFields",
+ "summary": "Supplier part of DivisorClassesOnSurfacesOverFiniteFields, serving finiteness of Sha and the BSD formula over global function fields through DivisorClassesOnSurfacesOverFiniteFieldsPartIII. Over every field: neutral based families of a pointed variety and the representing predicate with its formal consequences; representability by Pic^0 for smooth projective pointed varieties (projective, geometrically connected); Lie(D) = H^1(X, O_X); degree-zero classes of a pointed curve; abelian quotients and projectivity of proper connected commutative group schemes and splitting of finite homomorphisms; finite pointed curve sections; Jacobian retracts, torsion and projector statements on points, over infinite fields and over every field. Four additions: AMAG-II Layer 2, GSB Layer 4, NM Layer 3, SSF Layer 4.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Pointed varieties, neutral families and the representing predicate",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "CommGroupScheme.lie",
+     "statement": "For a commutative group scheme G over k (a commutative group object of k-schemes whose underlying scheme is separated and of finite type): its points G(s) over an R-point s of Spec k; the transport G(sigma) : G(i) -> G(i), a |-> a o Spec sigma, for a ring endomorphism sigma of K with sigma o i = i; the action of sigma on Pic X' by pullback along id_X x Spec sigma; and Lie(G) = ker(G(k[eps]) -> G(k)) with the group law and a in k acting through eps |-> a eps. Pic is Tau Ceti's LineBundleClass, cohomology SSF 2.6's, degree JC A.3's.",
+     "hypotheses": [
+      "k a field",
+      "G commutative group scheme over k, separated and of finite type"
+     ],
+     "locator": {
+      "source": "KLE05",
+      "where": "Theorem 5.11 and its proof, (5.11.1), p. 42"
+     },
+     "prerequisites": [
+      "roadmap:JacobianChallenge §A.1",
+      "roadmap:JacobianChallenge §A.3",
+      "roadmap:JacobianChallenge §E.2",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology",
+      "tauceti:TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.TangentSpace",
+      "tauceti:TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim",
+      "tauceti:TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section",
+      "mathlib:CategoryTheory.CommGrpObj",
+      "mathlib:isCommMonObj_of_isProper_of_geometricallyIntegral"
+     ],
+     "api": [
+      {
+       "name": "lie_module",
+       "role": "structure",
+       "statement": "Lie(G) is a k-vector space and a homomorphism f induces a k-linear Lie(f), functorially"
+      },
+      {
+       "name": "lie_eq_zariskiTangentSpace",
+       "role": "compatibility",
+       "statement": "Lie(G) is the Zariski tangent space at the origin, the group law agreeing with the addition of tangent vectors; for an abelian variety it is AbelianVariety.TangentSpace, of dimension dim A"
+      },
+      {
+       "name": "abelianVariety_iff",
+       "role": "compatibility",
+       "statement": "good projective group schemes (smooth, geometrically connected, projective) are Tau Ceti's AbelianVariety (proper geometrically integral)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "Pic(Spec k) = 0, H^1(Spec k, O) = 0, Lie(Spec k) = 0"
+      },
+      {
+       "name": "lieGm",
+       "kind": "computation",
+       "statement": "Lie(G_m) = {1 + b eps} = k with a acting by b |-> ab (a = 2 doubles b)"
+      },
+      {
+       "name": "lieMuP",
+       "kind": "non-example",
+       "statement": "Lie(mu_p) = k in characteristic p although mu_p(kbar) = 1: a points-based definition gives 0"
+      },
+      {
+       "name": "sigmaDirection",
+       "kind": "computation",
+       "statement": "on an elliptic curve, pullback along id x Spec sigma sends O([P] - [O]) to O([sigma P] - [O]) and E(sigma) sends P to sigma P"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "RepresentsNeutralBasedFamilies",
+     "statement": "For a variety X over k with x in X(k): families over T are classes in Pic(X x T); L in Pic X is algebraically trivial if one family over a connected variety T with rational points s, t has fibres L and 0; L in Pic(X x T) is neutral if its pullbacks along all geometric points of T are algebraically trivial, based if its pullback along tau |-> (x, tau) is 0; Pic^0_x(T) the subgroup of neutral based classes; Q on X x B primitive if (1 x m)^*Q = (1 x pr1)^*Q + (1 x pr2)^*Q. D represents (X, x) with family P if P is neutral, based, primitive and every neutral based L on X x T is (1 x f)^*P for exactly one f : T -> D.",
+     "hypotheses": [
+      "k a field",
+      "X a variety over k",
+      "x a rational point of X"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/PicardSchemes/Spec.lean, Neutral.lean, Eval.lean, Morph.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §7.6.1a",
+      "tauceti:TauCeti.geometricallyConnected_of_section",
+      "mathlib:CategoryTheory.yoneda",
+      "tauceti:TauCeti.AlgebraicGeometry.rigidifiedPicardFunctor",
+      "mathlib:GeometricallyConnected.connectedSpace",
+      "mathlib:CategoryTheory.Over"
+     ],
+     "api": [
+      {
+       "name": "picZero_subgroup",
+       "role": "structure",
+       "statement": "Pic^0_x(T) is a subgroup, functorial in T (external product of families over T x T', connected)"
+      },
+      {
+       "name": "based_iff_rigidified",
+       "role": "compatibility",
+       "statement": "for X proper, geometrically connected and geometrically reduced, based classes are rigidified classes (AMAG 7.6.1a), so Pic^0_x is a subfunctor of rigidifiedPicardFunctor"
+      },
+      {
+       "name": "pullback_stable",
+       "role": "functoriality",
+       "statement": "neutral, based and primitive classes are stable under pullback along 1 x f and under sums"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "X = Spec k: based classes are 0, D = Spec k represents with P = 0"
+      },
+      {
+       "name": "basedNeeded",
+       "kind": "non-example",
+       "statement": "pr2^*O(1) on P^1 x P^1 is neutral, not based; without basedness the functor contains Pic T"
+      },
+      {
+       "name": "neutralNeeded",
+       "kind": "non-example",
+       "statement": "pr1^*O(1) on P^1 x T is based, of fibre degree 1, not neutral; without neutrality the functor is represented by the disconnected union of Spec k over Z"
+      },
+      {
+       "name": "primitivePinsLaw",
+       "kind": "non-example",
+       "statement": "for E with the Poincare class, the group law with origin O' != O fails primitivity since P restricted to X x {O'} is O([O'] - [O]) != 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2c",
+     "kind": "theorem",
+     "name": "RepresentsNeutralBasedFamilies.consequences",
+     "statement": "For D representing (X, x) with family P: (i) f |-> (1 x f)^*P is a natural group isomorphism D(T) = Pic^0_x(T); (ii) neutral based primitive Q on X x B is (1 x g)^*P for exactly one homomorphism g; (iii) a compatible homomorphism g : D -> E exists for u : (Y, y) -> (X, x); (iv) representing pairs are unique up to unique isomorphism; (v) representing is preserved by field extension; (vi) the evaluation D(i) -> Pic X' is injective, sigma-equivariant, with image the algebraically trivial classes for K algebraically closed; (vii) algebraically trivial classes form a subgroup over an algebraically closed field, and a family over a geometrically connected variety vanishing at one rational point is neutral.",
+     "hypotheses": [
+      "D represents (X, x) with family P"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/PicardSchemes/Eval.lean, Morph.lean, Degree.lean"
+     },
+     "prerequisites": [
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "uniqueP1",
+       "kind": "computation",
+       "statement": "for P^1 the representing pair is (Spec k, 0), unique"
+      }
+     ]
+    },
+    {
+     "id": "1.2d",
+     "kind": "theorem",
+     "name": "dual_iff_statementFileDual",
+     "statement": "For an abelian variety A over a global function field and the Picard packages of DivisorClassesOnSurfacesOverFiniteFields 10.1, the 0-families of its 10.4 are the neutral classes based at 0 and Dual(D, L) is 'D is dual to A with Poincare class L'.",
+     "hypotheses": [
+      "K a global function field",
+      "A an abelian variety over K",
+      "a Picard package"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/AbelianVarieties/IsDual.lean; FunctionFieldBSD/StatementComparison/Dual.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.4"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Picard varieties of pointed varieties",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "exists_represents_of_smooth_projective",
+     "statement": "For every field k, every projective, smooth, geometrically connected variety X over k and x in X(k), some commutative group scheme D over k, projective and geometrically connected, represents (X, x) with some family P; D = Pic^0_{X/k} with the restricted universal class. Smoothness of D is not asserted.",
+     "hypotheses": [
+      "X projective, smooth, geometrically connected over k",
+      "x in X(k)"
+     ],
+     "locator": {
+      "source": "KLE05",
+      "where": "Theorem 5.4, p. 37"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §2.1",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §2.2",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §7.6.1a",
+      "roadmap:ComplexComparisonPartII §C3.2f.1",
+      "roadmap:GroupSchemesOverABase §4.6",
+      "roadmap:SchemeAndStackFoundations §0.11",
+      "roadmap:SchemeAndStackFoundations §2.6",
+      "gap:picard-variety-properness-one-family",
+      "tauceti:TauCeti.AlgebraicGeometry.picardScheme"
+     ],
+     "api": [
+      {
+       "name": "eq_picZero",
+       "role": "compatibility",
+       "statement": "D is the identity component of picardScheme of X -> Spec k with the restricted universal class"
+      }
+     ],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "X = Spec k: D = Spec k"
+      },
+      {
+       "name": "projectiveLine",
+       "kind": "computation",
+       "statement": "X = P^1: G is the union of Spec k over Z and D = Spec k"
+      },
+      {
+       "name": "ellipticCurve",
+       "kind": "computation",
+       "statement": "X elliptic with origin: D = X through z |-> O([z] - [x])"
+      },
+      {
+       "name": "enriquesChar2",
+       "kind": "non-example",
+       "statement": "an Enriques surface in characteristic 2 with Pic^tau = mu_2 has D = mu_2, projective, connected, not reduced: smoothness is not claimed"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "lieEquivCohomologyOne",
+     "statement": "For every variety X over k with x in X(k) and every D representing (X, x): a k-linear isomorphism Lie(D) = H^1(X, O_X), carrying Lie(g) to u^* for the compatible g of 1.2 (c)(iii).",
+     "hypotheses": [
+      "D represents (X, x) with family P"
+     ],
+     "locator": {
+      "source": "KLE05",
+      "where": "Theorem 5.11, p. 42"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2c",
+      "roadmap:SchemeAndStackFoundations §2.3",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:JacobianChallenge §A.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "X = Spec k: both sides 0"
+      },
+      {
+       "name": "ellipticCurve",
+       "kind": "computation",
+       "statement": "elliptic curve: both sides of dimension 1"
+      },
+      {
+       "name": "abelianSurface",
+       "kind": "computation",
+       "statement": "E1 x E2: dimension 2 on both sides (Kunneth)"
+      },
+      {
+       "name": "enriquesChar2",
+       "kind": "compatibility",
+       "statement": "Lie(mu_2) = k although mu_2(k) = 1"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "evaluation_range_eq_degreeZero",
+     "statement": "X smooth proper geometrically connected curve with x in X(k), D proper geometrically connected representing (X, x): (a) the image of D(i) -> Pic X' is the degree-zero classes; (b) an additive sigma-equivariant left inverse g : Pic X' -> D(i); (c) over algebraically closed k, a degree-zero class is n times a class for n nonzero in k; (c') the same for every nonzero integer n.",
+     "hypotheses": [
+      "X smooth, proper, geometrically connected of dimension 1 over k",
+      "x in X(k)",
+      "D proper, geometrically connected, representing (X, x)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/PicardSchemes/Degree.lean; DegreeSpec.lean (class DegreeDivisible)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2c",
+      "roadmap:JacobianChallenge §A.3",
+      "roadmap:JacobianChallenge §D.4",
+      "roadmap:JacobianChallenge §D.5",
+      "roadmap:JacobianChallenge §D.6",
+      "roadmap:JacobianChallenge §D.7",
+      "roadmap:JacobianChallenge §E.7",
+      "gap:picard-variety-properness-one-family"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "projectiveLine",
+       "kind": "degenerate",
+       "statement": "P^1: D = Spec k, image {0}, g = 0"
+      },
+      {
+       "name": "ellipticCurve",
+       "kind": "computation",
+       "statement": "elliptic curve: evaluation z |-> O([z] - [x]), g(O([z])) = z"
+      },
+      {
+       "name": "supersingularP",
+       "kind": "computation",
+       "statement": "(c') with n = p on a supersingular curve: [p] finite surjective though E[p](kbar) = 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Abelian quotients, finite curve sections and Jacobian retracts",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "exists_abelianQuotient_and_splitting",
+     "statement": "(a) A proper geometrically connected commutative group scheme D over k has a finite, flat, surjective, universally injective homomorphism q onto an abelian variety, and D is projective. (b) For such D, A and a finite homomorphism f : D -> A there are n != 0 and r : A -> D with r o f = n 1_D.",
+     "hypotheses": [
+      "D, A proper, geometrically connected commutative group schemes over k",
+      "f finite (for (b))"
+     ],
+     "locator": {
+      "source": "BRI16",
+      "where": "Theorem 5.2.2 and its proof, pp. 44-45; Proposition 2.9.2, p. 26"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:GroupSchemesOverABase §4.5",
+      "roadmap:JacobianChallenge §E.2",
+      "roadmap:JacobianChallenge §E.7",
+      "roadmap:ModularCurves §0.2",
+      "roadmap:ModularCurves §0.10",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A3.1",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.3",
+      "roadmap:AbelianSchemesAndArithmeticModuli §A6.5",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §1.4",
+      "gap:frobenius-image-abelian-quotient"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "muP",
+       "kind": "degenerate",
+       "statement": "D = mu_p over F_p: q onto the zero abelian variety"
+      },
+      {
+       "name": "alphaPTimesE",
+       "kind": "computation",
+       "statement": "D = alpha_p x E: projection onto E is finite flat surjective universally injective"
+      },
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "D = A = Spec k: n = 1"
+      },
+      {
+       "name": "finiteNeeded",
+       "kind": "non-example",
+       "statement": "projection E x E -> E has no r with r o f = n 1"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "exists_pointedCurve_finite_restriction",
+     "statement": "k infinite, X projective smooth geometrically connected with x in X(k), D proper representing (X, x): there are a projective smooth geometrically connected curve C with y in C(k), u : C -> X with u(y) = x, a projective geometrically connected E representing (C, y) with family Q and a finite homomorphism g : D -> E compatible with u.",
+     "hypotheses": [
+      "k infinite",
+      "X projective, smooth, geometrically connected over k",
+      "x in X(k)",
+      "D proper over k representing (X, x)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/PicardSchemes/BertiniSpec.lean (class Bertini, field pointed); Bertini.lean"
+     },
+     "prerequisites": [
+      "target:1.2c",
+      "target:2.3",
+      "target:2.4",
+      "roadmap:SchemeAndStackFoundations §0.11",
+      "mathlib:IsFinite.of_isProper_of_locallyQuasiFinite",
+      "gap:pointed-curve-sections-finite-restriction",
+      "gap:picard-variety-properness-one-family"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "curve",
+       "kind": "degenerate",
+       "statement": "dim X = 1: C = X, u = id, g an isomorphism"
+      },
+      {
+       "name": "point",
+       "kind": "degenerate",
+       "statement": "dim X = 0: C = P^1, D = E = Spec k"
+      },
+      {
+       "name": "injectivityNeeded",
+       "kind": "non-example",
+       "statement": "E1 x {0} in E1 x E2: u^* not injective on H^1 and the restriction is the projection, not finite"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "jacobianRetract",
+     "statement": "(a) k infinite, A abelian variety: a projective smooth geometrically connected curve C with a rational point and n != 0 such that for every field K, K-point i and base change C', additive sigma-equivariant f : A(i) -> Pic C', g : Pic C' -> A(i) with g o f = n. (b) X projective smooth geometrically connected with a rational point: an abelian variety A with, over algebraically closed K, an injective equivariant f : A(i) -> Pic X' and n != 0 with n L in the image of f for torsion L. (c) k infinite, X, x as in (b): C, p, u : C -> X with u(p) = x and, over algebraically closed K, additive equivariant f : Pic C' -> Pic X' and n != 0 with f(u'^*L) = n L for torsion L.",
+     "hypotheses": [
+      "k infinite (for (a), (c))",
+      "A abelian variety over k (for (a))",
+      "X projective, smooth, geometrically connected with a rational point (for (b), (c))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/PicardSchemes/ProjectSpec.lean (classes JacobianRetract, PicVar, PicProjector)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2c",
+      "target:2.3",
+      "target:2.4",
+      "target:2.5",
+      "target:3.6",
+      "target:3.7",
+      "roadmap:AlgebraicModuliForArithmeticGeometryPartII §2.5",
+      "roadmap:GroupSchemesOverABase §4.8",
+      "roadmap:JacobianChallenge §E.3",
+      "roadmap:JacobianChallenge §E.4",
+      "gap:picard-variety-properness-one-family",
+      "gap:frobenius-image-abelian-quotient",
+      "gap:pointed-curve-sections-finite-restriction"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero",
+       "kind": "degenerate",
+       "statement": "A = 0: C = P^1, n = 1, f = g = 0"
+      },
+      {
+       "name": "pointB",
+       "kind": "degenerate",
+       "statement": "X = Spec k in (b): A = 0, Pic X' = 0"
+      },
+      {
+       "name": "ellipticRetract",
+       "kind": "computation",
+       "statement": "A = E: C = E^dual, u = id, g0 an isomorphism, n = 1"
+      },
+      {
+       "name": "enriquesTorsion",
+       "kind": "non-example",
+       "statement": "Enriques surface, char != 2: A = 0, K_Y torsion not in the image, 2 K_Y = 0 is: n = 2 needed"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "jacobianRetract_of_field",
+     "statement": "The statements of 3.7, 3.8 (a) and 3.8 (c) for an arbitrary field k, finite fields included; 3.7, 3.8 (a), (c) are their cases of infinite k.",
+     "hypotheses": [
+      "k an arbitrary field"
+     ],
+     "locator": {
+      "source": "POO04",
+      "where": "Theorem 1.2, p. 2"
+     },
+     "prerequisites": [
+      "target:1.2c",
+      "target:2.3",
+      "target:2.4",
+      "target:2.5",
+      "target:3.6",
+      "target:3.8",
+      "roadmap:SchemeAndStackFoundations §0.11",
+      "mathlib:IsFinite.of_isProper_of_locallyQuasiFinite",
+      "roadmap:JacobianChallenge §E.3",
+      "roadmap:JacobianChallenge §E.4",
+      "gap:pointed-curve-sections-finite-restriction",
+      "gap:pointed-bertini-finite-fields"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "antiBertini",
+       "kind": "non-example",
+       "statement": "over F_q, for each d a smooth hypersurface all of whose sections of degree <= d are singular (POO04 Theorem 3.1): degrees depend on X"
+      },
+      {
+       "name": "zeroFinite",
+       "kind": "degenerate",
+       "statement": "A = 0 over F_q: C = P^1, n = 1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "sections": [
+    "§10.1",
+    "§10.2",
+    "§10.4"
+   ],
+   "what": "Picard packages and the duals of the statement file, for the comparison 1.2 (d)"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometryPartII",
+   "sections": [
+    "§2.1",
+    "§2.2",
+    "§2.5"
+   ],
+   "what": "Picard scheme of a proper scheme over a field, constants, torsion component; plus the addition at the end of Layer 2"
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometry",
+   "sections": [
+    "§1.4",
+    "§7.3",
+    "§7.6.1a"
+   ],
+   "what": "ample powers, infinitesimal lifting of line bundles, rigidification"
+  },
+  {
+   "roadmap": "ComplexComparisonPartII",
+   "sections": [
+    "§C3.2f.1"
+   ],
+   "what": "identity-component Picard sheaf"
+  },
+  {
+   "roadmap": "GroupSchemesOverABase",
+   "sections": [
+    "§4.5",
+    "§4.6",
+    "§4.8"
+   ],
+   "what": "Cartier, identity component, component group; plus the addition at the end of Layer 4"
+  },
+  {
+   "roadmap": "JacobianChallenge",
+   "sections": [
+    "§A.1",
+    "§A.3",
+    "§D.4",
+    "§D.5",
+    "§D.6",
+    "§D.7",
+    "§E.2",
+    "§E.3",
+    "§E.4",
+    "§E.7"
+   ],
+   "what": "Pic, degree, the curve's Pic^0, projectivity, duals, biduality, multiplication by n"
+  },
+  {
+   "roadmap": "JacobianChallengePartII",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "algebraic equivalence by chains (in the AMAG-II addition)"
+  },
+  {
+   "roadmap": "AbelianSchemesAndArithmeticModuli",
+   "sections": [
+    "§A3.1",
+    "§A6.3",
+    "§A6.5"
+   ],
+   "what": "isogenies and flatness, images, Poincare reducibility"
+  },
+  {
+   "roadmap": "ModularCurves",
+   "sections": [
+    "§0.2",
+    "§0.10"
+   ],
+   "what": "finite flat group schemes killed by their rank, fppf quotients"
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.11",
+    "§0.23",
+    "§0.29",
+    "§2.3",
+    "§2.6",
+    "§2.11",
+    "§2.20",
+    "§3.4",
+    "§4.6",
+    "§4.12",
+    "§4.13"
+   ],
+   "what": "descent along field extensions, unramified criteria, Frobenius, torsors, coherent cohomology, Hilbert 90, Serre duality, Picard excision, deformations, generic flatness, Bertini; plus the addition at the end of Layer 4"
+  },
+  {
+   "roadmap": "NeronModelsAndSemistableAbelianVarieties",
+   "sections": [
+    "§3.10"
+   ],
+   "what": "JacobianIsogenyFactor (scope); plus the addition at the end of Layer 3"
+  },
+  {
+   "roadmap": "FunctorOfPoints",
+   "sections": [
+    "§6.2"
+   ],
+   "what": "valuative criterion (in the AMAG-II addition)"
+  },
+  {
+   "roadmap": "PurityForFlatCohomology",
+   "sections": [
+    "§7.4"
+   ],
+   "what": "regular local rings are factorial (in the AMAG-II addition)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+   "what": "3.8 (a), the Jacobian retract over an infinite field, in its route to finiteness of one primary part of Sha"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "picard-variety-properness-one-family",
+   "title": "Properness of the Picard variety and algebraic triviality by one family",
+   "neededBy": [
+    "2.3",
+    "2.5",
+    "3.7",
+    "3.8"
+   ],
+   "needs": "No section proves that the identity component of the Picard scheme of a smooth proper variety with H^0 = k is proper, or describes its points over an algebraically closed field by one connected family.",
+   "supplier": "AlgebraicModuliForArithmeticGeometryPartII",
+   "section": "Layer 2: proper Picard schemes and the numerical local system (a new section at its end, after §2.12)",
+   "detail": "Filed as an addition of this roadmap to AlgebraicModuliForArithmeticGeometryPartII; general statement in that roadmap's generality, cited on this roadmap's Needs lines by its title. Unit, as the package writes it into the supplier: **Addition, *Properness of the Picard variety and algebraic triviality by one family*, a new section at the end of Layer 2 (proper Picard schemes and the numerical local system).** Let `X` be proper over a field `k` with `H⁰(X, O_X) = k`, `G = Pic_{X/k}` (§2.1) and `G⁰` its identity component (GroupSchemesOverABase §4.6). (i) If `X` is smooth over `k`, `G⁰` is proper over `k` (KLE05, Theorem 5.4, p. 37, and Remark 5.6, p. 39, which prove it for every proper geometrically normal `X`). (ii) If `k` is algebraically closed, `L ∈ Pic X` lies in `G⁰(k)` exactly when there are a connected `k`-scheme `T` of finite type, `F ∈ Pic(X × T)` and `t₀, t₁ ∈ T(k)` with `F|_{X×{t₁}} ≅ L` and `F|_{X×{t₀}} ≅ O_X` (the one-family form of KLE05, Proposition 5.10, pp. 41–42, whose chains of families JacobianChallengePartII §4.1 uses for projective `X`). Route of (ii): `X ≠ ∅` has a rational point `x`; `F`, rigidified at `x` (AlgebraicModuliForArithmeticGeometry §7.6.1a), gives `T → G` with connected image containing `0`, so in `G⁰`; conversely take `T = G⁰`, connected and of finite type, the universal class, `t₁` the point `L` and `t₀ = 0`. Route of (i), by the valuative criterion (KLE05, Exercise 5.7, p. 39): properness descends along `k̄/k` (SchemeAndStackFoundations §0.11), `H⁰ = k` is preserved, and `G`, `G⁰` commute with field extension, so let `k` be algebraically closed and `x ∈ X(k)`; `G⁰` is of finite type and separated, and by FunctorOfPoints §6.2 it suffices to extend to `Spec V` every `K`-point of `G⁰`, `V` a discrete valuation ring over `k` with fraction field `K`. Such a point is a class on `X_K`; `X_V` is smooth over `V`, hence regular (`TauCeti.AlgebraicGeometry.IsRegular.of_smooth`, SchemeAndStackFoundations §4.13), and integral, with special fibre an integral Cartier divisor whose complement is `X_K`; regular local rings are factorial (PurityForFlatCohomology §7.4), so `Pic(X_V) → Pic(X_K)` is onto (SchemeAndStackFoundations §3.4, `picard_excision_sequence`); the extension, rigidified at `x`, is a `V`-point of `G` lying in `G⁰`, which is open and closed, `Spec V` being connected. Its prerequisites are §§2.1 and 2.2 of AlgebraicModuliForArithmeticGeometryPartII, AlgebraicModuliForArithmeticGeometry §7.6.1a, GroupSchemesOverABase §4.6, FunctorOfPoints §6.2, JacobianChallengePartII §4.1, PurityForFlatCohomology §7.4, SchemeAndStackFoundations §§0.11, 3.4 and 4.13 and Tau Ceti's `TauCeti.AlgebraicGeometry.IsRegular.of_smooth`. Checks: for `X = ℙ¹`, `G⁰ = Spec k`; for an elliptic curve, `G⁰` is the curve; for the nodal rational curve, proper with `H⁰ = k` but not smooth, `G⁰ = 𝔾_m` (§2.1) is not proper; for `k` algebraically closed and `X = E`, the family `O(Δ − {O} × E)` on `E × E` connects `O([t₁] − [O])` at `t₁` with `O_E` at `t₀ = O`. Used in §§2.3 and 2.5 and in the addition to NeronModelsAndSemistableAbelianVarieties."
+  },
+  {
+   "slug": "frobenius-image-abelian-quotient",
+   "title": "Frobenius images and abelian quotients of proper group schemes",
+   "neededBy": [
+    "3.6",
+    "3.8"
+   ],
+   "needs": "No section proves, over every field of characteristic p, that a high relative Frobenius of a group scheme of finite type has smooth image, and that a proper geometrically connected group scheme maps finitely, flatly and universally injectively onto that abelian variety and is projective.",
+   "supplier": "GroupSchemesOverABase",
+   "section": "Layer 4: groups over a field and their ranks (a new section at its end, after §4.9)",
+   "detail": "Filed as an addition of this roadmap to GroupSchemesOverABase; general statement in that roadmap's generality, cited on this roadmap's Needs lines by its title. Unit, as the package writes it into the supplier: **Addition, *Frobenius images and abelian quotients of proper group schemes*, a new section at the end of Layer 4 (groups over a field and their ranks).** Let `k` have characteristic `p > 0` and `G` be a group scheme of finite type over `k`. (i) For some `n` the scheme-theoretic image `Q` of the `n`-fold relative Frobenius `F : G → G^(pⁿ)` is a geometrically reduced, hence smooth, closed subgroup scheme (BRI16, Lemma 2.9.1 and Proposition 2.9.2, p. 26). GeometricSatakeAndFusion §4.9 states (i) for `k` algebraically closed; the route below does not use it. (ii) If `G` is proper and geometrically connected, `Q` is an abelian variety, `G → Q` is finite, flat, surjective and universally injective, hence bijective on points over algebraically closed fields, and `G` is projective over `k` (BRI16, Theorem 5.2.2 and its proof, pp. 44–45). Route of (i): `F` is a homomorphism and a universal homeomorphism (SchemeAndStackFoundations §0.29), so integral (SchemeAndStackFoundations §0.23) and, being of finite type, finite. On an affine open `Spec A` the image is `Spec` of the `k`-subalgebra `k[A^(pⁿ)]`; scheme-theoretic images commute with flat base change, and for a perfect `K ⊇ k`, `K[(A_K)^(pⁿ)] = (A_K)^(pⁿ) ≅ A_K/{a : a^(pⁿ) = 0}`. Choose `n` with `pⁿ` at least the nilpotency index of the nilradical of `A ⊗ k^perf` on each of finitely many affines covering `G`; `(A ⊗ k^perf)_red` is geometrically reduced (§4.5), so the nilradical of `A_K` is that of `A ⊗ k^perf` extended to `K`, of the same index, and the image ring is reduced for every perfect `K`, hence after every extension of `k`. `G × G → Q × Q` is schematically dominant, so the group law and the inverse of `G^(pⁿ)` preserve `Q`, a closed subgroup, smooth by Mathlib's `AlgebraicGeometry.smooth_of_grpObj`. Route of (ii): `G → Q` is dominant with closed image, so surjective; `Q` is proper (Mathlib `UniversallyClosed.of_comp_surjective`), geometrically connected and smooth, hence geometrically integral (§4.6), an abelian variety (JacobianChallenge §E.2). `G → Q` is finite and universally injective as a corestriction of `F`, and flat by the route of `surjectiveHom_flat` of AbelianSchemesAndArithmeticModuli §A3.1 (generic flatness over the integral `Q_k̄`, SchemeAndStackFoundations §4.12, moved by translations through `k̄`-points of `G`, then descent of flatness along `k̄/k`); on `K`-points, `K` algebraically closed, it is injective, and onto since a nonempty fibre of finite type over `K` has a `K`-point. For `L` ample on `Q` (JacobianChallenge §E.2) the opens `Q_s`, `s` a section of a power of `L` with `Q_s` affine, cover `Q`, and their preimages are affine, `G → Q` being affine; so the pullback of `L` is ample on `G`, and a power of it embeds the proper `G` in a projective space over `k` (AlgebraicModuliForArithmeticGeometry §1.4). Its prerequisites are §§4.5 and 4.6 of GroupSchemesOverABase, SchemeAndStackFoundations §§0.23, 0.29 and 4.12, JacobianChallenge §E.2, AbelianSchemesAndArithmeticModuli §A3.1 and AlgebraicModuliForArithmeticGeometry §1.4. Checks: `G = μ_p` over `𝔽_p` with `n = 1` has `Q = 1`, and `G → Q` is the structure map; `G = 𝔾_a` has `Q = 𝔾_a^(p)` and `F` itself onto it; for `G = α_p × E` the image of `F` is `E^(p)`, an abelian variety, while `G` is not reduced. Used in §3.6 (a)."
+  },
+  {
+   "slug": "pointed-curve-sections-finite-restriction",
+   "title": "Pointed curve sections and finite restriction of Picard varieties",
+   "neededBy": [
+    "3.7",
+    "3.8",
+    "3.9"
+   ],
+   "needs": "No section cuts out of a smooth projective pointed variety a pointed smooth curve with injective restriction on H^1(O), or proves that the induced homomorphism of Picard varieties is finite.",
+   "supplier": "NeronModelsAndSemistableAbelianVarieties",
+   "section": "Layer 3: semistable reduction and uniformisation (a new section at its end, after §3.14)",
+   "detail": "Filed as an addition of this roadmap to NeronModelsAndSemistableAbelianVarieties; general statement in that roadmap's generality, cited on this roadmap's Needs lines by its title. Unit, as the package writes it into the supplier: **Addition, *Pointed curve sections and finite restriction of Picard varieties*, a new section at the end of Layer 3 (semistable reduction and uniformisation), after the Bertini quotient `JacobianIsogenyFactor` of §3.10.** Let `X` be a smooth, projective, geometrically connected variety over a field `k` with `x ∈ X(k)`. (a) If `k` is infinite, there are a smooth, projective, geometrically connected curve `C` over `k`, `y ∈ C(k)` and `u : C → X` with `u(y) = x` and `u^* : H¹(X, O_X) → H¹(C, O_C)` injective; for `dim X ≥ 2` and `L` very ample on `X` there is `n₀` such that, for every `n ≥ n₀`, `C` can be cut out of `X` by `dim X − 1` successive hypersurface sections through `x`, each the zero scheme of a section of `L^n` on the previous one. (a′) For every field `k` the first clause of (a) holds. (b) If `k` is infinite, for every `(C, y, u)` as in the first clause of (a) the homomorphism `Pic⁰_{X/k} → Pic⁰_{C/k}` induced by `u` is finite. (b′) The conclusion of (b) holds over every field `k`; (b) is its case of infinite `k`. Route of (a), by induction on `d = dim X`: `d = 0`, `C = ℙ¹_k` and `u` constant; `d = 1`, `C = X`. For `d ≥ 2`: `X` is Cohen–Macaulay of pure dimension `d`, so `Hⁱ(X, L^(−a))` is dual to `H^(d−i)(X, ω_X ⊗ L^a)` (SchemeAndStackFoundations §2.20), and there is `m₀` with `Hⁱ(X, L^(−a)) = 0` for all `i < d` and `a ≥ m₀` (SchemeAndStackFoundations §2.6, `ample_serre_vanishing`); call this `N(m₀)` for `(X, L)`. For `n ≥ max(2, m₀)` the pointed Bertini theorem (clause (p) of the addition to SchemeAndStackFoundations) gives `Y ∋ x`, the zero scheme of a section of `L^n`, smooth of pure dimension `d − 1`, projective and geometrically connected (SchemeAndStackFoundations §4.27 (b); equivalently, `H⁰(O_X) → H⁰(O_Y)` is onto as `H¹(X, L^(−n)) = 0`); `0 → L^(−n) → O_X → O_Y → 0` with `H¹(X, L^(−n)) = 0` makes `H¹(O_X) → H¹(O_Y)` injective; the sequences `0 → L^(−a−n) → L^(−a) → L^(−a)|_Y → 0` give `N(m₀)` for `(Y, L|_Y)`, since `Hⁱ(Y, L^(−a))` lies between `Hⁱ(X, L^(−a))` and `H^(i+1)(X, L^(−a−n))`, both zero for `i + 1 < d` and `a ≥ m₀`; induct with the same `L`, `n` and `m₀`, so `n₀ = max(2, m₀)`. Route of (a′): over a finite field the same induction, each step using clause (p′) of the addition to SchemeAndStackFoundations with a degree `n_j ≥ max(2, m₀)` large enough for the previous section; `N(m₀)` passes down as before. Route of (b′): `Pic⁰_{X/k}` is proper (clause (i) of the addition to AlgebraicModuliForArithmeticGeometryPartII); the tangent map of the induced `g` at `0` is `u^*` on `H¹`, the tangent space of `Pic_{X/k}` at `0` being the kernel of `Pic X[ε] → Pic X` (AlgebraicModuliForArithmeticGeometry §7.6.1a), identified with `H¹(X, O_X)` `k`-linearly and naturally in `u` by the units sequence (SchemeAndStackFoundations §§2.3 and 2.11; the torsor form is AlgebraicModuliForArithmeticGeometry §7.3 and SchemeAndStackFoundations §4.6); so `g` is unramified at `0` (SchemeAndStackFoundations §0.11), hence after extension to `k̄` at every point by translations, so locally quasi-finite; `g` is proper, hence finite (Mathlib `IsFinite.of_isProper_of_locallyQuasiFinite`). Its prerequisites are SchemeAndStackFoundations §§0.11, 2.3, 2.6, 2.11, 2.20, 4.6 and 4.27 and the addition to its Layer 4, AlgebraicModuliForArithmeticGeometry §§7.3 and 7.6.1a, the addition to AlgebraicModuliForArithmeticGeometryPartII Layer 2, and JacobianChallenge §§D.4–D.7 (the Picard variety of `C`). Checks: `dim X = 1` gives `C = X`; for `X = ℙ²` every pointed line works, `H¹ = 0`; for `X = E₁ × E₂` and the curve `E₁ × {0}` through `0`, `u^*` on `H¹` is not injective and `Pic⁰_{X/k} → Pic⁰_{C/k}` is the projection `E₁^∨ × E₂^∨ → E₁^∨`, not finite: (b) needs the injectivity of (a). Used in §§3.7 and 3.9."
+  },
+  {
+   "slug": "pointed-bertini-finite-fields",
+   "title": "Bertini theorems through a rational point and over finite fields",
+   "neededBy": [
+    "3.7",
+    "3.9"
+   ],
+   "needs": "No section gives smooth hypersurface sections through a rational point (over an infinite field, a dense open set of sections of L^n vanishing at x; over a finite field, Poonen's theorem with Taylor conditions).",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 4: deformations, formal schemes, models and alterations (a new section at its end, after §4.25)",
+   "detail": "Filed as an addition of this roadmap to SchemeAndStackFoundations; general statement in that roadmap's generality, cited on this roadmap's Needs lines by its title. Unit, as the package writes it into the supplier: **Addition, *Bertini theorems through a rational point and over finite fields*, a new section at the end of Layer 4 (deformations, formal schemes, models and alterations), following `bertini_smoothness` of §4.13.** Let `X` be a smooth, projective, geometrically connected variety over a field `k` with `x ∈ X(k)`, `dim X ≥ 1`, and `L` very ample on `X`. (p) If `k` is infinite and `n ≥ 2`, let `V` be the span of the products `l·m`, `l` a section of `L` vanishing at `x` and `m` a section of `L^(n−1)`; for `s` in a dense open subset of `V` the zero scheme of `s` is smooth over `k` of pure dimension `dim X − 1` and contains `x`. (q) (Poonen's Bertini theorem with Taylor conditions, POO04, Theorem 1.2, p. 2.) Let `k = 𝔽_q`, `S_d` the forms of degree `d` in `n + 1` variables and, for a set `P` of forms, `μ(P) = lim_{d→∞} #(P ∩ S_d)/#S_d` when the limit exists; for a quasi-projective `U` over `𝔽_q` let `ζ_U(s) = ∏_P (1 − q^(−s·deg P))⁻¹`, the product over the closed points of `U`. If `X ⊆ ℙⁿ` is quasi-projective, `Z ⊂ ℙⁿ` is a finite subscheme with `U = X − (Z ∩ X)` smooth of dimension `m ≥ 0`, and `T ⊆ H⁰(Z, O_Z)`, the set of forms `f` with `H_f ∩ U` smooth of dimension `m − 1` and `f|_Z ∈ T` has `μ = (#T/#H⁰(Z, O_Z))·ζ_U(m + 1)⁻¹`, where `f|_Z` is the restriction to each component of `Z` of `f` divided by the `d`-th power of the first coordinate not vanishing there. (p′) If `k` is finite, then for every sufficiently large `n` some section of `L^n` vanishing at `x` has zero scheme smooth over `k` of pure dimension `dim X − 1`. Route of (p): `V` generates `L^n` off `x`, and on `X ∖ {x}` the morphism it defines to projective space is `z ↦` (the evaluation at `z` of the sections of `L` vanishing at `x`, the image of `z` under the embedding by `L^(n−1)`) followed by the Segre embedding, an immersion as the graph of its first component followed by a base change of an immersion; so for `s` in a dense open subset of `V` the zero scheme is smooth off `x` (`bertini_smoothness` for the smooth quasi-projective `X ∖ {x}`); it is smooth at `x` exactly when the image of `s` in `(m_x/m_x²) ⊗ L^n(x)` is nonzero, a nonempty open condition (a section of `L` with nonzero differential at `x` times a section of `L^(n−1)` not vanishing at `x`); `k` being infinite, the two dense opens share a rational point. Route of (q): Poonen's closed-point sieve: the conditions at the points of degree below `r` are finitely many Taylor conditions, of density the product of the local densities (POO04, Lemma 2.2, p. 4), and the points of medium and of high degree contribute densities tending to `0` (POO04, Lemmas 2.4 and 2.6, pp. 5–6). Route of (p′): embed `X` by `L` and apply (q) with `Z` the first-order neighbourhood of `x` in the ambient projective space and `T` the jets that vanish at `x` with differential nonzero on the tangent space of `X` at `x`, a nonempty set as `dim X ≥ 1`; the density is positive, so such forms exist in every sufficiently large degree, and their zero schemes are smooth off `x` and smooth of dimension `dim X − 1` at `x`. Its prerequisite is §4.13 of SchemeAndStackFoundations (`bertini_smoothness`). Checks: for `X = ℙ¹` and `n = 2`, `V` is the forms of degree `2` vanishing at `x`, and its general member is `x` plus one other point, smooth of dimension `0`; for `Z = ∅` and `T = {0}`, (q) is the density `ζ_U(m + 1)⁻¹` of smooth hypersurface sections (POO04, Theorem 1.1); over `𝔽_q`, `#T = q^N − q^(N−dim X)` in (p′) for `X ⊆ ℙ^N`, positive. Used in §§3.7 and 3.9 through the addition to NeronModelsAndSemistableAbelianVarieties."
+  }
+ ]
+}
