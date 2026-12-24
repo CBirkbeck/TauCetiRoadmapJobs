@@ -491,6 +491,7 @@ LocallyConvexDuality
 ElementarySubgroupsOfChevalleyGroups
 CerfTheory
 WrappedFukayaCategoriesDictionary
+SeveralComplexVariablesDictionary
 GraphsOfSpaces
 TanglesLongKnotsAndSatellites
 GlNLinkHomologyFunctoriality
