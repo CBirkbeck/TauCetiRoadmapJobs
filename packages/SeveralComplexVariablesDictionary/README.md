@@ -1103,7 +1103,9 @@ punctured neighbourhood of `0` (an isolated critical point). The germ at `0` of 
 - For `n ≥ 1`, `f` is reduced (not divisible by the square of a non-unit, since such a factor would
   make the critical locus positive-dimensional) and `V` is singular at `0`: a generator with nonzero
   differential would give `df(0) ≠ 0`.
-- `V` has pure dimension `n` (ComplexKahlerGeometry §3.4) and its regular locus is `V ∖ {0}` near `0`.
+- `V` has pure dimension `n` (ComplexKahlerGeometry §3.4). For `n ≥ 1` its regular locus is `V ∖ {0}`
+  near `0`, by the first bullet and `df ≠ 0` off `0`. For `n = 0`, `f` is `zᵏ` times a unit with
+  `k ≥ 2`, and `V = {0}` is a point, regular as an analytic set, although `f` is not reduced.
 
 **Checks.**
 - `f = z₀² + ⋯ + z_n²` (the `A₁` singularity) and the cusp `f = x² + y³` have isolated critical points
@@ -1116,6 +1118,9 @@ punctured neighbourhood of `0` (an isolated critical point). The germ at `0` of 
   `0`, there `u df = d(uf) − f du = 0`, and it lies in the critical locus `{0}` of `f`.
 - A regular point (`df(0) ≠ 0`) is not an isolated hypersurface singularity, and neither is `z₀²` for
   `n ≥ 1`, whose critical locus is the hyperplane `z₀ = 0`.
+- For `n = 0` the definition admits `f = z²` on `ℂ`, since `df = 2z dz` vanishes only at `0`; then
+  `V = {0}`, whose regular locus is `V` itself and not `V ∖ {0} = ∅`, and `f` is not reduced. This is
+  why the reducedness, the singular point and the regular locus `V ∖ {0}` are stated for `n ≥ 1` only.
 
 *Needs:* ComplexKahlerGeometry §3.4 (analytic germs, dimension, singular loci);
 DonaldsonThomasTheoryDictionary §0.3 (local constancy on the critical locus; for the third Check
@@ -1180,11 +1185,13 @@ KLMM26 §1.1), after two tools of local analytic geometry on which their routes 
   constant on each irreducible component of its reduced critical locus, and near `x` every such
   component passes through `x`. Biholomorphisms carry Whitney stratifications and condition `(a_f)` to
   the same, so the statement holds at a point of a complex manifold of dimension `n + 1`, in a chart.
-- **Curve selection.** Let `A ⊆ ℝᵐ` be semianalytic at a point `a` of its closure (Tau Ceti
-  `TauCeti.SemianalyticAt`: near `a`, a finite Boolean combination of sets `{g = 0}` and `{g > 0}` with
-  `g` real analytic). There are `δ > 0` and a real analytic map `p : (−δ, δ) → ℝᵐ` with `p(0) = a` and
-  `p(s) ∈ A` for `0 < s < δ` (Milnor's curve selection lemma, which Sea19 §§3–4 names as the tool of
-  Milnor's and Durfee's proofs and CNPP06 applies in this form in the proof of Proposition 3.8; for a
+- **Curve selection.** Let `A ⊆ ℝᵐ` be semianalytic at a point `a` in the closure of `A ∖ {a}` (Tau
+  Ceti `TauCeti.SemianalyticAt`: near `a`, a finite Boolean combination of sets `{g = 0}` and `{g > 0}`
+  with `g` real analytic). There are `δ > 0` and a real analytic map `p : (−δ, δ) → ℝᵐ` with `p(0) = a`
+  and `p(s) ∈ A ∖ {a}` for `0 < s < δ` (Milnor's curve selection lemma; HL73 Lemma (1.3.3), for a
+  semianalytic set and a point of its closure, applied to `A ∖ {a}`, which is semianalytic at `a` as
+  `{a}` is the zero set of `|· − a|²`; Sea19 §§3–4 names it as the tool of Milnor's and Durfee's
+  proofs, and CNPP06 applies it in the proof of Proposition 3.8; for a
   one-dimensional `A` with `A ∖ {a}` locally connected at `a`, BM88 Lemma 6.3 (1) gives such a `p`,
   with `p((0, δ))` a neighbourhood of `a` in `A ∖ {a}`). This is real curve selection, not the
   holomorphic curve selection of ComplexComparisonPartII §C-1.5, which produces holomorphic curves for
@@ -1210,12 +1217,15 @@ KLMM26 §1.1), after two tools of local analytic geometry on which their routes 
   germ, isolated or not, the independence of `ε` follows. On the closed subset
   `{(r, y) : y ∈ F_δ, ρ₀(y) ≤ r²}` of `I × F_δ`, stratified by its interior and its boundary (a Whitney
   stratification in the sense of AlgebraicTopologyPartII §16.1a, the interior being open and the
-  boundary a hypersurface by the transversality), the projection to `r` is proper and a submersion on
-  both strata, so Thom's first isotopy lemma (AlgebraicTopologyPartII §16.1e, embedded form, whose
-  trivializations restrict to diffeomorphisms on each stratum) makes the interiors `F_δ ∩ B_r(x)`,
-  `r ∈ I`, diffeomorphic to one another. The independence of the chart, for every germ, is the same
-  argument applied to the family `ρ_t = (1 − t)ρ₀ + tρ₁`, `t ∈ [0, 1]`, where `ρ₀` and `ρ₁` are the
-  squared distances to `x` in the two charts. The strata are transverse to the small level sets of
+  boundary `{ρ₀(y) = r²}` a hypersurface, as `d(r² − ρ₀)` has the component `2r dr ≠ 0`), the
+  projection to `r` is proper and a submersion on both strata, on the boundary by the transversality,
+  since there `dr` is nonzero on the kernel of `2r dr − dρ₀` exactly when `dρ₀` is nonzero on the
+  tangent space of `F_δ`; so Thom's first isotopy lemma (AlgebraicTopologyPartII §16.1e, embedded
+  form, whose trivializations restrict to diffeomorphisms on each stratum) makes the interiors
+  `F_δ ∩ B_r(x)`, `r ∈ I`, diffeomorphic to one another. The independence of the chart, for every
+  germ, is the same argument applied to the family `ρ_t = (1 − t)ρ₀ + tρ₁`, `t ∈ [0, 1]`, where `ρ₀`
+  and `ρ₁` are the squared distances to `x` in the two charts. The strata are transverse to the small
+  level sets of
   `ρ₀` and of `ρ₁` (as above, in each chart), and near `x` the restrictions of `dρ₀` and `dρ₁` to a
   stratum other than `{x}` are never negative multiples of each other. The set of points of a stratum
   where they are is semianalytic at `x` (the same minors, with `dρ₁` added), and curve selection gives,
@@ -1226,7 +1236,9 @@ KLMM26 §1.1), after two tools of local analytic geometry on which their routes 
   small `r` are transverse to the strata, and hence, by Thom's condition and compactness, for `|δ|`
   small uniformly in `t ∈ [0, 1]`, to `F_δ`. With `χ : ℝ → [0, 1]` smooth, `0` on `(−∞, 0]` and `1` on
   `[1, ∞)`, the isotopy lemma, applied as above to the projection to `t` on
-  `{(t, y) : y ∈ F_δ, ρ_{χ(t)}(y) ≤ r²}`, makes the fibres `{ρ_t < r²} ∩ F_δ`, `t ∈ [0, 1]`,
+  `{(t, y) : y ∈ F_δ, ρ_{χ(t)}(y) ≤ r²}` (here the transversality of `F_δ` to the level sets of
+  `ρ_{χ(t)}` gives both that the boundary is a hypersurface and that the projection is a submersion on
+  it, since `∂ρ_{χ(t)}/∂t` may vanish), makes the fibres `{ρ_t < r²} ∩ F_δ`, `t ∈ [0, 1]`,
   diffeomorphic, which joins the ball of radius `r` of the first chart to that of the second. The two
   classical inputs of this route, the existence of a Thom stratification adapted to `f` and the curve
   selection lemma for real semianalytic sets, are the first two targets of this section.
@@ -1669,7 +1681,7 @@ to diffeomorphisms on each stratum; the route of the independence of the Milnor 
   fillable contact 3-manifolds*, Topology 45 (2006); arXiv:math/0409160v2.
 - **HL73** Helmut A. Hamm, Lê Dũng Tráng, *Un théorème de Zariski du type de Lefschetz*, Ann. Sci. École
   Norm. Sup. (4) 6 (1973), 317–366: good stratifications, Definition (1.1.3), Example (1.1.4) and
-  Theorem (1.2.1), printed pp. 321–324.
+  Theorem (1.2.1), printed pp. 321–324; the curve selection lemma, Lemma (1.3.3), printed p. 325.
 - **BM88** Edward Bierstone, Pierre D. Milman, *Semianalytic and subanalytic sets*, Publ. Math. IHÉS 67
   (1988), 5–42: Lemma 6.3, printed p. 33.
 - **SY25** Shu Shen, Jianqing Yu, *Grauert's direct image theorem via superconnections and
