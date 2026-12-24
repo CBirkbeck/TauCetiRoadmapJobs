@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-Subfactors~5",
+  "head": "0c3652746d01614599a619b92a477276a73882b0",
+  "pr": 8629,
+  "folder": "Subfactors",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "review of the change against main: 72 changed lines since 2c7145c. Checked the added section 2.7 (composite weights, cocycle determination, tensor laws of operator-valued weights, spatial derivatives and inverse weights, index multiplicativity) on matrix and diagonal instances; its five Hiai locators (Prop 8.6, Thm 8.7 p. 71, Thm 8.10, Lemma 8.14, Prop 9.6 p. 86) against arXiv:2004.02383v1; its five VonNeumannAlgebras citations (11.2-11.4, 11.6, 11.7) on main; the consumer MathematicalQuantumTheoryDictionary 4.5. Earlier remarks: the sources-manifest remark dropped, the Burns locator carried as an untouched-text correction. Automatic checks all passed; depcheck 0 problems; section check 0 findings; Suggested.lean unchanged, elaborates with two sorry warnings. Seeded sample: only 2.5 falls in text the change relies on; its Kosaki locators not verifiable (third-party host).",
+  "text": "c5e959fe239dc83a",
+  "supplier_gaps": "add"
+ }
+}
