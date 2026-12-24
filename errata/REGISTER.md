@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15922 mistakes recorded on the board: 8931 misprints, 4199 errors, 2267 gaps, 525 unparsed bullets.
+15923 mistakes recorded on the board: 8931 misprints, 4199 errors, 2268 gaps, 525 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4793,6 +4793,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at equation (1.16), internal printed p.12 (BW lines 450–455): the source says finite exponent suffices for two-sided perfect algebraic duality; it should be finite stalks for that duality, excluding an infinite direct sum of 𝔽₂ at a point; affects a stated result. Found by AlgebraicTopologyPartII (#1073 at a8a4623, 2026-10-25, codex gpt-6-astra).
 - **Error** at equation (1.16), v3 p.12: the source says perfect duality for arbitrary finite-exponent locally constant sheaves; it should be require finite stalks for both algebraic adjoint maps to be isomorphisms; affects a stated result. Found by AlgebraicTopologyPartII (#1073 at a8a4623, 2026-10-25, codex gpt-6-astra).
 - **Misprint** at §1.2.6, internal printed p.17 (BW line 645): the source says the real Gysin domain is cohomology of X(R); it should be cohomology of the source Y(R); affects a stated result. Found by AlgebraicTopologyPartII (#1073 at a8a4623, 2026-10-25, codex gpt-6-astra).
+
+## BW25
+
+- **Gap** at Theorem 4.5, printed page 16: the source says the splitting for `d` loops is the splitting theorem of Derksen, Weyman and Zelevinsky; it should be give an argument for loops, since that theorem assumes a quiver without loops (DWZ08, (4.1)); affects the proof. Found by RepresentationTheoryOfGroupsAndAlgebrasDictionary (#43645 at 3675697, 2026-12-24, claude fable).
 
 ## BZFN
 
