@@ -8,7 +8,7 @@ The headline theorems:
 - *The translation machine.* For every theater and shard the translator, fed by the refinery with delay 1/v, is a machine that works. For every shape a and tuned signal f, reading f at depth d and the motor at depth b/v gives T_w f at depth d + b at fee (|d| + |b|)·s^8·vol a. If the studio space(r) satisfies the activation inequality and vol a ≤ H², the translator loses at most 2·vol(a)/N of entropy at a foot, for every tuned signal live at the foot and every motor whose root is new to the trace.
 - *The festival.* Let space(r) satisfy the activation inequality, let 𝒯 be a table Ready at tolerance L ≥ 0, and let w be a mic live at a foot A of a trace τ whose entropy there is at least rate(pump) − H·leak. If ρ bounds the entropy of O_(w,𝒯)(x) for every fresh seat x of the full-rate source on the register, then vol S(r) ≤ ρ + L·vol S(r) + s.
 - *Absorption and crossings.* In a frame, with a mic and a motor live at its base test and signed cell tables passing the square test, the two composites of table operators differ by entropy at most s², and so do "table after translator" and "translator after table"; the graph of a table operator absorbs a translated graph: H(graph_𝒯(x) − go(graph_𝒯(y))) ≤ vol S(r) + dust.
-- *Quiet responses.* The report of a lyric on graphs costs at most 4·vol S(r) + H(y + response(x)) + 6s^5, and the square, add and slide lyrics have responses of entropy at most s².
+- *Quiet responses.* The report of a lyric on graphs of signed cell tables costs at most 4·vol S(r) + H(y + response(x)) + 6s^5. For a lyric at tables (𝒯_a, 𝒯_b, 𝒯_c, 𝒯_d) the response has entropy at most s² at every duet: for the square lyric when the four are signed cell tables passing the square test Square(𝒯_c, 𝒯_a, 𝒯_d, 𝒯_b), for the add lyric when 𝒯_c = 𝒯_a + 𝒯_b, and for the slide lyric of (σ, μ) when O_(𝒯_b)(μ ∘ f) ≡ σ ∘ O_(𝒯_a) f for every tuned note f, ≡ being agreement up to a transparent signal.
 
 SimultaneousArithmeticRealization supplies theaters, stages, sites, hops, signed cell tables, packets, tone and lyrics; PressureLawsAndTaggedPacketsPartV decks with their entropy, data processing and fusion; PressureLawsAndTaggedPacketsPartIV kits, stations and traffic; ActivationOfProjectedProducts and ActivationOfProjectedProductsPartII traces, entropy at a foot, typed signals, beams, activation problems and the activation inequality; SimultaneousFeasibilityOfPricesPartIII machines and trampolines. Parts III–V of the family consume this part.
 
@@ -18,15 +18,15 @@ Below, Layer 1 gives decks budgets, a preorder, packets and products; Layer 2 li
 
 - **Sources and status.**
   - OAI26TSF (M2) is the manuscript, cited by printed numbers and pages. OAI26lib is its formal library at commit 25d68c0; its locators are paths under lean/OAI/NumberTheory, abbreviated Flow/ = RankCircuits/Flow, DT/ = RankCircuits/DeskTheory, Gate/ = EllipticRank/Gate and LEX/ = EllipticRank/LEX, followed by declaration names in plain type. They are the library's names, not Lean names of this roadmap. Both texts are machine-written and unrefereed.
-  - *T1*: the route written is complete from Mathlib, the cited sections and earlier sections. *T2*: the statement is exact and the route names the library's steps in order; the detailed proof is the library's at the files named. *Definitions*: a part of a section without a theorem. Every statement of Layers 1–6 except 1.1(f) and 4.13(d), which are written here, has a declaration with a closed term in the library and is proved in the collection's Lean development; nothing is built from the library. A statement only the manuscript makes is one that the manuscript states.
+  - *T1*: the route written is complete from Mathlib, the cited sections and earlier sections. *T2*: the statement is exact and the route names the library's steps in order; the detailed proof is the library's at the files named. *Definitions*: a part of a section without a theorem. Every statement of Layers 1–6 has a declaration with a closed term in the library and is proved in the collection's Lean development, except two clauses that combine such declarations: 1.1(f)(ii) applies the instance of good flows under Grading (DT/Core.lean) to the Grading that Traffic.grading gives (DT/Grading.lean) and to the traffic that PressureLawsAndTaggedPacketsPartIV §2.3(a) gives, under WAPI, a kit with an estate, and 4.13(d) is the step of the proofs of forward and active (Gate/Move/Machine.lean) before their fees are enlarged (pass_fee, pass_high). Nothing is built from the library. A statement only the manuscript makes is one that the manuscript states.
   - The library closes the inequalities among the scales by tactics that display no steps; every such inequality that a T1 route uses is written out below from (F1)–(F5).
-- **Numbering.** The other parts of the family cite this roadmap's sections as §1–§23; here the minor id is that number, and every clause they cite keeps its letter. New clauses take the next free letter: 1.1(f) and 4.13(d). Section 2.24 is new.
+- **Numbering.** The other parts of the family cite this roadmap's sections as §1–§23; here the minor id is that number, and every clause they cite keeps its letter. Clauses outside the family's numbering take the next free letter: 1.1(f) and 4.13(d). Section 2.24, also outside it, takes the minor id after §23.
 
   | Cited as | Here | Subject |
   | --- | --- | --- |
   | §§1–2 | 1.1, 1.2 | budgets, the preorder and packing; independent products and blocks |
   | §§3–5 | 2.3, 2.4, 2.5 | lifts and copies; joint packets; piles |
-  | (new) | 2.24 | fresh desks of every kit |
+  | outside §§1–23 | 2.24 | fresh desks of every kit |
   | §§6–9 | 3.6, 3.7, 3.8, 3.9 | entropy at a foot; the return trip; warm problems; the hop problem and the table fee |
   | §§10–13 | 4.10, 4.11, 4.12, 4.13 | tuned signals; the translator; full-rate sources and entropy; the translation machine |
   | §§14–17 | 5.14, 5.15, 5.16, 5.17 | the table operator; routed triple products; sums, lanes, slots and missing paths; the festival |
@@ -34,12 +34,12 @@ Below, Layer 1 gives decks budgets, a preorder, packets and products; Layer 2 li
   | §23 | Comparison with the manuscript | the manuscript against this part |
 
   A citation "§n" or "§n(x)" of this roadmap in another part of the family means the section with minor id n and its clause (x).
-- **The family and the numbering of its suppliers.** The roadmap SimultaneousArithmeticRealization has five parts, the later ones named with the suffixes PartII to PartV. Their subjects: cells and bricks, theaters, houses, hosts and uniform fees, far targets (the first); piles, the translator and the table operator (this one); realization of live signals, integer letters and the initial stock (PartIII); receipts, awards and the tensorization of optimal scores (PartIV); absorption, tags and the realization theorem (PartV). The suppliers of this part are cited by the ids their texts fix, the section number by which the family cites each section being its minor id.
+- **The family and the numbering of its suppliers.** The roadmap SimultaneousArithmeticRealization has five parts, the later ones named with the suffixes PartII to PartV. Their subjects: cells and bricks, theaters, houses, hosts and uniform fees, far targets (the first); piles, the translator and the table operator (this one); realization of live signals, integer letters and the initial stock (PartIII); receipts, awards and the tensorization of optimal scores (PartIV); absorption, tags and the realization theorem (PartV). SimultaneousArithmeticRealization, ActivationOfProjectedProducts, ActivationOfProjectedProductsPartII, SimultaneousFeasibilityOfPrices and SimultaneousFeasibilityOfPricesPartIII are cited by the ids of the family's scheme, not by ids a text of theirs fixes: the minor id of a section is the number by which the family cites it, and the major id the layer that holds it.
   - SimultaneousArithmeticRealization: §1.1 environments and cells, §1.2 tables, scalars, Missing, Vote, Square and Ready, §1.4 sectors of cells and bricks, §1.6 pins and shares, §2.7 dials, §2.8 stages and the register, §2.9 theaters and spaces, §2.10 site masses and capacities, §2.11 hops, §3.12 packets with their rate and height, §3.13 tone, §3.14 slot and lane actions and lyrics, §3.15 houses.
   - ActivationOfProjectedProducts: §1.1 environments, §1.2 support on roots, §3.7 traces and feet, §3.8 the order calculus, §4.9 start traces, §4.11 entropy at a foot, §5.12 permutations, codes, seats and batches, §5.13 rosters.
   - ActivationOfProjectedProductsPartII: §1.1 solo prices, §1.2 types on stations, §2.6 studios and typed signals, §2.8 realms and ≡, §2.9 soundness of free deductions, §3.12 the angular projection, §3.13 products and the triple crossing, §4.14 activation problems and certificates, §4.15 the activation inequality, §4.16 cheap signals, open stations, pads, beams and outputs.
   - SimultaneousFeasibilityOfPrices: §1.1 grids, shapes and labels, §1.5 the tower of scales. SimultaneousFeasibilityOfPricesPartIII: §1.3 trampolines and the bounce, §2.4 machines.
-  - PressureLawsAndTaggedPackets, PressureLawsAndTaggedPacketsPartIV and PressureLawsAndTaggedPacketsPartV are cited at their README ids.
+  - PressureLawsAndTaggedPackets, PressureLawsAndTaggedPacketsPartII, PressureLawsAndTaggedPacketsPartIV and PressureLawsAndTaggedPacketsPartV are cited at their README ids.
 - **Scales.** The dial of a theater (SimultaneousArithmeticRealization §§1.1, 2.7, 2.8 and 2.11(a); SimultaneousFeasibilityOfPrices §1.5) gives these facts, used throughout.
   - (F1) 0 < s ≤ 10^−6 and 0 < ε ≤ s^(10^6); v = ε², δ = ε·s^20, half = ε/s^100 ≤ 1 and leak = H·δ.
   - (F2) 10^6 ≤ G, G^10000 ≤ N ≤ n ≤ H and H^10000 ≤ 1/s; so 2G² ≤ N and H^j ≤ s^(−j/10^4) for j ≥ 0.
@@ -89,7 +89,7 @@ Let F be a flow (PressureLawsAndTaggedPackets §1.7) and A, B types.
       δ(map(x, φ)) ≤ 2·δ(x),
       ent(b + (map(x, φ) + map(x, ψ)) + map(x, φ − ψ)) ≤ ent(b + (map(x, φ) + map(x, ψ))) + 5·δ(x).
 
-**(f) Grading gives a good flow (new).** (i) If a setup P has Grading (PressureLawsAndTaggedPackets §2.3), the flow of P is good. (ii) Hence the flow of the setup of every kit with traffic is good, and under WAPI so is the flow of the setup of every kit with an estate (PressureLawsAndTaggedPacketsPartIV §2.3(a)).
+**(f) Grading gives a good flow.** (i) If a setup P has Grading (PressureLawsAndTaggedPackets §2.3), the flow of P is good. (ii) Hence the flow of the setup of every kit with traffic is good, and under WAPI so is the flow of the setup of every kit with an estate (PressureLawsAndTaggedPacketsPartIV §2.3(a)).
 
 Route.
 - (a) On representatives (PressureLawsAndTaggedPacketsPartV §1.1): push, map and retime keep the context, prod multiplies contexts, a sum is a push of a product, point(a) is mk of the empty context, and heights are ≥ 0 under the flow laws.
@@ -103,7 +103,7 @@ The first inequality of (e), for full y and without the term δ(y), is the last 
 
 *Needs:* PressureLawsAndTaggedPackets §§1.6, 1.7, 1.8, 1.9 and 2.3; PressureLawsAndTaggedPacketsPartIV §2.3; PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2.
 
-Locators: OAI26lib Flow/Pack.lean (Budget, LE, Budget.pack, ent_dpi, defect_map, ent_fusion); Flow/Raw.lean (Packet, Good). The packet of a flow, its deck and good flows are the collection's own notions; (f) is written here.
+Locators: OAI26lib Flow/Pack.lean (Budget, LE, Budget.pack, ent_dpi, defect_map, ent_fusion); Flow/Raw.lean (Packet, Good); for (f)(i) DT/Core.lean (the instance of Good for the flow of a setup with Grading), and for (f)(ii) also DT/Grading.lean (Traffic.grading). The packet of a flow, its deck and good flows are the collection's own notions; (f)(ii) is the instance of DT/Core.lean applied to the Grading of Traffic.grading, with no declaration of its own.
 
 *Status:* definitions in (a)–(d); T1 for (a)–(f).
 
@@ -178,7 +178,7 @@ Locators: OAI26lib Gate/Ord/Lift.lean (Lift, Lift.common, Shard.common, glue); G
 
 **Checks.**
 - *Sizes multiply.* For f, f′ shards with #f = 2 and #f′ = 3, repeat(f × r, f′) ∘ repeat(r, f) has fiber f′ × f of size 6, and (b) gives E(f′ × f × r) = 6·E(r) both directly and through the two steps (3·(2·E(r))).
-- *Copies are independent.* Let x be the deck of a packet whose desk has e = log #S and whose signal is the inclusion of a finite S ⊆ Label(a) (the fresh desk of 2.24 gives one), so that ent(x) = log #S. Then copy_u(x) has support the image under glue_u of S^(I_u), with #S^size(u) points, and ent size(u)·log #S, the logarithm of the size of its support. A copy along the diagonal ℓ ↦ glue_u(b ↦ ℓ) would have support of size #S and ent log #S.
+- *Copies are independent.* Let x be the deck of a packet whose desk has e = log #S and whose signal is the inclusion of a finite S ⊆ Label(a) (the fresh desk of 2.24 gives one; 2.24 is used by this Check only, not by the statements of 2.3), so that ent(x) = log #S. Then copy_u(x) has support the image under glue_u of S^(I_u), with #S^size(u) points, and ent size(u)·log #S, the logarithm of the size of its support. A copy along the diagonal ℓ ↦ glue_u(b ↦ ℓ) would have support of size #S and ent log #S.
 
 ### 2.4 Joint packets
 
@@ -210,13 +210,20 @@ Locators: OAI26lib Gate/Ord/Family.lean (joint_pair, together, together_deck); G
 
 This is a law of the kits of PressureLawsAndTaggedPacketsPartIV §2.2. For kits with traffic the fresh clause of Grading (PressureLawsAndTaggedPackets §2.3, through PressureLawsAndTaggedPacketsPartIV §2.3(a)) gives it; the null pile of 2.5(b) needs it for every kit.
 
-Prove (T2): for every kit 𝒦 and every finite nonempty set α, the setup of 𝒦 has a desk on α with e = log #α and height 0, the desk of the fresh reel on α promoted to a ready reel. For α a point this desk has e = 0 and height 0.
+Prove (T2): for every kit 𝒦 and every finite nonempty set α, the setup of 𝒦 has a desk on α with e = log #α and height 0. For α a point this desk has e = 0 and height 0.
 
-Route (T2): the fresh reel is ready (Reel.fresh_ready), its rate is log #α (Reel.fresh_e) and its height 0 (Reel.fresh_ht); the desk of a ready reel has the reel's rate and height (PressureLawsAndTaggedPacketsPartIV §2.2, API: the desk of a ready reel).
+A witness is the desk of the *fresh reel* on α. The *germ* on α is the reel on (α, α) with the identity as port whose shot at every clock is the configuration send(0, id) with charge 0; the fresh reel is the flight of the germ along the identity with the zero configuration (PressureLawsAndTaggedPacketsPartIV §2.2), which for a stock is its promotion to a ready reel.
 
-*Needs:* PressureLawsAndTaggedPacketsPartIV §2.2.
+Route (T2), the library's steps in order:
+- the germ is a stock: its shots are constant and valid, its bills vanish because a record of the identity costs 0 at every flavour, by the law pair of the costs at a step of length 0 with the law free (PressureLawsAndTaggedPacketsPartII §1.3), and it is ported, onto, joined with itself and homogeneous (DT/Fresh.lean, germ_bill, germ_stock);
+- its rate is log #α: its cold price under send(1, id) is the cost of send(0, id) + send(1, id), which the law pair at the step from core(0) to core(1), of length 1, makes log #α (germ_e);
+- the flight of a stock along the identity with the zero configuration is ready and keeps the rate (DT/Flight.lean, promote, Stock.promote, Stock.promote_e), so the fresh reel is a ready reel on α with the identity as port, a station on α, of rate log #α (fresh, fresh_ready, fresh_e);
+- its height is 0: at most 0 because promotion does not raise the potential at 0 (Stock.promote_pot), the germ's price under the zero configuration is 0 (germ_base) and the cap of a ready reel is ≥ 0; at least 0 by the API on heights of PressureLawsAndTaggedPacketsPartIV §2.2 (fresh_ht);
+- the desk of a ready reel has the reel's rate and height (PressureLawsAndTaggedPacketsPartIV §2.2, API: the desk of a ready reel), which gives the statement (DT/Grading.lean, fresh_desk).
 
-Locators: OAI26lib DT/Grading.lean (fresh_desk); proved in the collection's Lean development for every kit.
+*Needs:* PressureLawsAndTaggedPacketsPartII §1.3; PressureLawsAndTaggedPacketsPartIV §2.2.
+
+Locators: OAI26lib DT/Fresh.lean (germ, germ_bill, germ_stock, germ_base, germ_e, fresh, fresh_ready, fresh_e, fresh_ht); DT/Flight.lean (promote, Stock.promote, Stock.promote_e, Stock.promote_pot); DT/Grading.lean (fresh_desk, desk_e, desk_ht); proved in the collection's Lean development for every kit.
 
 *Status:* T2.
 
@@ -254,7 +261,7 @@ The lift repeat(r, f) and the common lift of two repeats; the copy of the deck o
 
 ### Dependencies
 
-2.3 needs 1.2, SimultaneousArithmeticRealization §§2.8 and 2.9, SimultaneousFeasibilityOfPrices §1.1 and PressureLawsAndTaggedPacketsPartV §1.2. 2.4 needs 1.1, 1.2, PressureLawsAndTaggedPackets §§1.7–1.9 and 2.3, PressureLawsAndTaggedPacketsPartIV §§2.2 and 2.3, ActivationOfProjectedProducts §5.12 and ActivationOfProjectedProductsPartII §§1.1 and 1.2. 2.24 needs PressureLawsAndTaggedPacketsPartIV §2.2. 2.5 needs 1.1, 1.2, 2.3, 2.4, 2.24 and the cited sections of SimultaneousArithmeticRealization, ActivationOfProjectedProductsPartII and PressureLawsAndTaggedPacketsPartIV.
+2.3 needs 1.2, SimultaneousArithmeticRealization §§2.8 and 2.9, SimultaneousFeasibilityOfPrices §1.1 and PressureLawsAndTaggedPacketsPartV §1.2. 2.4 needs 1.1, 1.2, PressureLawsAndTaggedPackets §§1.7–1.9 and 2.3, PressureLawsAndTaggedPacketsPartIV §§2.2 and 2.3, ActivationOfProjectedProducts §5.12 and ActivationOfProjectedProductsPartII §§1.1 and 1.2. 2.24 needs PressureLawsAndTaggedPacketsPartII §1.3 and PressureLawsAndTaggedPacketsPartIV §2.2. 2.5 needs 1.1, 1.2, 2.3, 2.4, 2.24 and the cited sections of SimultaneousArithmeticRealization, ActivationOfProjectedProductsPartII and PressureLawsAndTaggedPacketsPartIV.
 
 ## Layer 3: entropy at a foot, the return trip and warm activation problems
 
@@ -298,7 +305,7 @@ Locators: OAI26lib Gate/Lesson/Pair.lean (H_pair_eq, H_fresh); Gate/Lesson/Bounc
 
 **Checks.**
 - *The empty root set.* For s = ∅, wings(A, ∅) = A and τ + ∅ = τ, so Hw(τ, A, ∅; f) = H_τ(A; f); the third bullet of (c) at s = ∅ ⊆ t says that enlarging by fresh roots does not change the entropy of a signal live at A.
-- *A seat of a station of rate 0.* For a seat w of the fresh desk on a point (2.24), (a) gives H_(start{w})(w@0; w) = 0 and H_(τ+{w})(A + w@0; (f, w)) = H_τ(A; f).
+- *A seat of a station of rate 0.* For a seat w of the fresh desk on a point (2.24, used by this Check only, not by the statements of 3.6), (a) gives H_(start{w})(w@0; w) = 0 and H_(τ+{w})(A + w@0; (f, w)) = H_τ(A; f).
 
 ### 3.7 The return trip
 
@@ -479,7 +486,7 @@ machine(t, r) is the machine on g(r) for lab(r) (SimultaneousFeasibilityOfPrices
 - (a) it works;
 - (b) Forward(a, dust) when vol a ≤ H;
 - (c) if space(r) satisfies the activation inequality, Active(a, fee(vol a)) when vol a ≤ H;
-- (d) (new) Forward(a, s^8·vol a) for every shape a on g(r); and if space(r) satisfies the activation inequality, Active(a, 2·vol(a)/N) for every shape a with vol a ≤ H².
+- (d) Forward(a, s^8·vol a) for every shape a on g(r); and if space(r) satisfies the activation inequality, Active(a, 2·vol(a)/N) for every shape a with vol a ≤ H².
 
 Route (T1).
 - (a) Clauses (1), (2): 4.10(b); (3): tuned signals are cheap at vol a; (4)–(6): 4.12(a); (7): 4.11(a); (8)–(10): 4.11(b); (11): T(e ∘ x) − e ∘ T(x) is transparent (4.11(b)), so it is held at every depth and appended for free (ActivationOfProjectedProductsPartII §2.9).
@@ -490,9 +497,9 @@ With the reverse estimate of SimultaneousFeasibilityOfPricesPartIII for every wo
 
 *Needs:* §§3.6, 4.10, 4.11 and 4.12; SimultaneousFeasibilityOfPrices §1.5; SimultaneousFeasibilityOfPricesPartIII §2.4; ActivationOfProjectedProductsPartII §2.9.
 
-Locators: OAI26lib Gate/Move/Machine.lean (machine, works, forward, active). M2 counterpart: Theorem 8.64 (pp. 223–224).
+Locators: OAI26lib Gate/Move/Machine.lean (machine, works, forward, active); for (d), Gate/Move/Thrust.lean (pass_fee) and Gate/Move/Free.lean (pass_high). M2 counterpart: Theorem 8.64 (pp. 223–224).
 
-*Status:* definitions; T1; (d) written here.
+*Status:* definitions; T1; (d) is the step of the library's proofs of forward and active before their fees are enlarged (Gate/Move/Thrust.lean, pass_fee; Gate/Move/Free.lean, pass_high), with no declaration of its own.
 
 **Checks.**
 - *The fees of (d) are below those of (b) and (c).* For vol a ≤ H, s^8·vol a ≤ s^8·H ≤ dust because s^8·H² ≤ s^(8 − 2/10^4) ≤ 1; and 2·vol(a)/N ≤ vol(a)/G^64 because N ≥ G^10000 ≥ 2G^64. For the empty shape both fees are 0, while dust > 0.
@@ -758,7 +765,7 @@ This part states, for a theater and a shard, the machinery of Section 8.7 of M2 
 3. Theorem 8.64 (3), Lemma 8.63, Assumption 8.62 (pp. 222–223) and Section 8.7.5 (p. 224): no blocks; instead of k padding bits per lane, one fresh pad with values in ℤ/2^k per wire (the input pads of 3.7(b); the seats of spring(a) in 4.13); 4.12(b), from the certificate of 3.9 and the bounce of 3.7(b), is Active (4.13), from which SimultaneousFeasibilityOfPricesPartIII derives the reverse estimate.
 4. Definition 8.61 with Assumption 8.62 (p. 222): for one hop the library asks the scalar certificate of ActivationOfProjectedProductsPartII §4.14(b), supplied in 3.9(b), whose load condition stands for the smallness of A/M in the manuscript's bound hA(1 − A/M); the slots, bands and scores of Definition 8.61 are not objects of this part (item (10) of the comparison of ActivationOfProjectedProductsPartII places them). For tables: the certificates of Ready (SimultaneousArithmeticRealization §1.2(e)), used on ⌈s^(−4)⌉ repeats (5.17).
 5. Definition 8.6 with Definition 8.5 (p. 169): the square law is required of the additive category that represents the stacks; Theorem 14.4 (1) (p. 391) states it for the manuscript's realization, and its proof ("Comparing the two compositions around a square", Section 14.3.2, p. 394) compares the two compositions on trimmed endpoint cells by the triple crossing, then on the original cells. Here: 6.20(d) on cores from the coefficient test, then 6.19(c) and the bound s² on lines (6.21(c)); the statements of this part are entropy bounds, and no category occurs in them.
-6. Definitions 9.29–9.30 (p. 262): entries in {−1, 0, 1} (SimultaneousArithmeticRealization §1.2(a)), not e_22-bit coefficients; bits shared by rows and lanes (5.14).
+6. Definitions 9.29–9.30 (p. 262): entries in {−1, 0, 1} (SimultaneousArithmeticRealization §1.2(a)), not coefficients whose signed representatives have at most e^22 bits; bits shared by rows and lanes (5.14).
 7. The commutation of a table term with two hops off cell boundaries and the sum of translated graphs in Section 9.5 (pp. 265–266): 6.20(b) on cores trimmed by s^5, boundaries at 3s³·vol a (6.19(c)); 6.21(d), with one sign and no tiers.
 8. The single repetition count of Theorem 9.27 (p. 260): 2.3(a).
 9. Theorem 14.4 "Simultaneous representation" (p. 391), in its proof. Section 14.3.1 with "Bounding the rank of a circuit by entropy" (pp. 392–393): the syndromes u − a at the manuscript's gates (the tables here) are read beside the true answer, and the differences of guessed and true values propagate through them at a loss of at most 4δ in depth each, the share of y being at most 2δ: 6.22(a), with 5.14(c). Section 14.3.2 (p. 394): the addition, zero and scalar composition laws from agreement modulo transparent signals, a coefficient without path being discarded: 5.16 and 6.22(b). Section 14.3.4 (p. 395): the activation bound with all shards together and the shared bits y, shares in [δ/2, 2δ], the leakage of y, and the bit test repeated with a common multiplier: 3.9(c)–(d) and 5.17.
@@ -783,6 +790,7 @@ This roadmap owns:
 
 It leaves:
 - flows, contexts, tests, the flow laws, desks, Carries, Vanish and Grading to PressureLawsAndTaggedPackets §§1.6–1.9 and 2.3;
+- costs and their laws, of which 2.24 uses pair and free, to PressureLawsAndTaggedPacketsPartII §1.3;
 - kits, reels, stations, rolls, stocks, ready reels, the setup and flow of a kit, estates, inlets, residuals, flights and traffic to PressureLawsAndTaggedPacketsPartIV §2.2; the flow laws for every kit, Grading from traffic and traffic from an estate to its §2.3(a); fresh sector stations to its §5.11;
 - decks, their operations, rank, ent, FullAt, Full, the defect, data processing and fusion to PressureLawsAndTaggedPacketsPartV §§1.1 and 1.2;
 - environments, support on roots, traces, feet, appending at a fee, live and known signals, start traces, entropy at a foot, permutations, codes, seats, batches and rosters to ActivationOfProjectedProducts §§1.1, 1.2, 3.7, 3.8, 4.9, 4.11, 5.12 and 5.13;
@@ -815,6 +823,10 @@ Nothing specific: the objects of this roadmap are not in the pinned Tau Ceti.
 - §1.9: setups, desks, tickets and liquid, Carries and Vanish (1.1(f), 2.4(b)).
 - §2.3: Grading, with its fresh, ticket, merge, image and kernel clauses and the block (1.1(f), 2.4(a)).
 - Named in Conventions only: frames of a scene (§1.1), Good of designs (§2.10), Packets (§2.12), WAPI (§2.1).
+
+### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartII
+
+- §1.3: costs and their laws; the law pair (records of the identity at the two ends of a step of length d cost d·log #α together) and the law free are used (2.24).
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartIV
 

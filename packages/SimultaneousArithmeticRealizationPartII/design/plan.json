@@ -154,7 +154,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "Flow/Raw.lean (Good); DT/Grading.lean (Traffic.grading)"
+      "where": "Flow/Raw.lean (Good); DT/Core.lean (the instance of Good under Grading); DT/Grading.lean (Traffic.grading)"
      },
      "prerequisites": [
       "target:1.1d",
@@ -433,9 +433,10 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "DT/Grading.lean (fresh_desk)"
+      "where": "DT/Grading.lean (fresh_desk); DT/Fresh.lean (germ, germ_stock, germ_e, fresh, fresh_ready, fresh_e, fresh_ht); DT/Flight.lean (promote, Stock.promote, Stock.promote_e, Stock.promote_pot)"
      },
      "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
       "gap:fresh-desk-every-kit"
      ],
@@ -1151,7 +1152,7 @@
      "id": "4.13d",
      "kind": "theorem",
      "name": "SAR2.machine_natural_fees",
-     "statement": "(new) Forward(a, s^8·vol a) for every shape a; Active(a, 2·vol(a)/N) for vol a ≤ H² under the activation inequality.",
+     "statement": "Forward(a, s^8·vol a) for every shape a; Active(a, 2·vol(a)/N) for vol a ≤ H² under the activation inequality.",
      "hypotheses": [
       "for Active: space(r) satisfies the activation inequality and vol a ≤ H²"
      ],
@@ -1772,6 +1773,13 @@
     "§2.3"
    ],
    "what": "reads and tests, flows and Dom, the flow laws, desks and Carries, Grading"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "sections": [
+    "§1.3"
+   ],
+   "what": "costs and their laws pair and free"
   },
   {
    "roadmap": "PressureLawsAndTaggedPacketsPartIV",
