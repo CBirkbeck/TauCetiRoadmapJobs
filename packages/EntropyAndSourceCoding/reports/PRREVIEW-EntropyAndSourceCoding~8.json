@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EntropyAndSourceCoding~8",
+  "head": "89e6608cd57f09615e23e5c28b00fbe44f8296c3",
+  "pr": 8425,
+  "folder": "EntropyAndSourceCoding",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 91 changed lines since 5006ff2; the added section 1.4 (two statements, route, three Checks, two Lean declarations) checked by hand and numerically on S3 with identity, sign and trivial homomorphisms, a wrong product order refuted; Tao Theorem 1.10 (16) p. 5 read in arXiv v5; supplier citations ProbabilisticAndMetricNumberTheory 5.1a, 5.2 and AlmostPeriodicityAndBohrSets 3.1 resolved on main; elaboration 17 sorry warnings only; dependency check 0 problems; section check 0 findings; automatic checks all passed; corrections: second adder of 1.4 (#7099) and the description; notes: References/Dependencies entries and untouched overview text",
+  "text": "d8e2a8eebe1c653e",
+  "supplier_gaps": "add"
+ }
+}
