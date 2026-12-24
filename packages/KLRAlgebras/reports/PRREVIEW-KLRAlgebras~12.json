@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KLRAlgebras~12",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "KLRAlgebras",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 97 changed lines since 70f8b4d: all changed lines read (generated STATUS.md and PROGRESS.md from a merge of main, core = true in metadata.toml); README.md and Suggested.lean unchanged since 70f8b4d; scope check made in full (the previous report had no Scope line), venues of the Khovanov-Lauda and Kang-Kashiwara papers read on their arXiv records; supplier citations resolved again at this head (KacMoodyPartII changed on main: C01, untouched text); pull-request text checked against the head (C02); previous N01 carried; dependency check 0 problems, section check 0 findings, automatic checks all pass, Suggested.lean elaborates with 17 sorry warnings only; adversarial rows computed for the 6.2 adjunction formula, the freeness of V_A(Lambda) and the 3.2 shift; fingerprint kinds not checked (the worker's report could not be made)",
+  "text": "440961b631915b48",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff00df229ad41235038bed9571346588eca5b7f0",
+   "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
