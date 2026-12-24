@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PerfectoidQuotients~6",
+  "head": "ceecbcd15ebd53adb5105df4ba36484cf38732c7",
+  "pr": 8415,
+  "folder": "PerfectoidQuotients",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 53 changed lines since 5006ff2. The change adds one supplier section, 0.8 (ghost map of Witt vectors of a tilt). Its statement, proof route and both Checks were verified by hand with computed instances. Mathlib declarations were opened at the pin, and Tau Ceti ShiftedFontaineTheta.lean was found to already prove the injectivity clause (R01, P2); a one-term probe elaborates. BMS1 Lemma 3.2 and the proof of Proposition 3.17 were read, with the venue verified on Numdam. Of the seeded sample only 0.8 lies in the change, and it carries no locator. The dependency check gives 0 problems, the section check 0 findings, and Suggested.lean elaborates with sorry as the only warning. Previous review: no open finding.",
+  "text": "ab47e99eaefc1179",
+  "supplier_gaps": "add"
+ }
+}
