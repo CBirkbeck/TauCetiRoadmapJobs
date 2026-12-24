@@ -109,11 +109,12 @@ Ceti (`CoxeterMatrix.HeckeAlgebra`, `IsSemisimpleRing`) or of this roadmap's `Su
    (ReductiveGroups Layer 7a); "rational" means `F`-stable; `R_T^G` is Deligne–Lusztig induction and
    `ε_H = (−1)^{r(H)}` the sign of DeligneLusztigTheory Layer 1; `|·|_{p′}` is the prime-to-`p`
    part.
-7. **Categories of sheaves.** In Layers 6 and 7 a *DG category* is a `k`-linear presentable stable
-   ∞-category in the sense of EnhancedDerivedSheaves E5:presentability, with continuous functors
-   and Lurie's tensor product; prestacks are those of QuasicoherentSheavesOnPrestacks §2.1 in the
-   animated context, over a field `k` of characteristic zero unless stated otherwise. Cohomological
-   shifts follow `Hⁱ(K[a]) = H^{i+a}(K)`.
+7. **Categories of sheaves.** In Layers 6 and 7 a *DG category* is a presentable stable ∞-category,
+   linear over the field of coefficients `e` of §6.1 (`e = k` in the de Rham context), in the sense
+   of EnhancedDerivedSheaves E5:presentability, with continuous functors and Lurie's tensor product;
+   prestacks are those of QuasicoherentSheavesOnPrestacks §2.1 in the animated context, over a field
+   `k` of characteristic zero unless stated otherwise. Cohomological shifts follow
+   `Hⁱ(K[a]) = H^{i+a}(K)`.
 8. **Cited theorems.** A theorem that the literature proves and that a definition needs is stated
    with its source and the status "cited"; it is not a target of this roadmap. A Check marked
    "(cited)" rests on such a theorem; every other Check follows from the definitions.
@@ -807,8 +808,9 @@ and `Γ = Aut(H)_{D,b}`. The **inductive Alperin–McKay condition** for `b` ask
     (H/Z ⋊ Γ_χ, H/Z, χ̄) ≥_b (M/Z ⋊ Γ_χ, M/Z, Ψ(χ)‾),
 
 `χ̄` and `Ψ(χ)‾` the characters that inflate to `χ` and `Ψ(χ)` (Ruhstorfer, *The Alperin–McKay
-conjecture for the prime 2*, Definition 9.1, where `H` is any finite group; Ruh22, Definitions 1.9
-and 1.11). Such a `Ψ` is a **strong iAM-bijection**, and the block is **AM-good**.
+and Brauer's height zero conjecture for the prime 2*, Definition 9.1, where `H` is any finite
+group; Ruh22, Definitions 1.9 and 1.11). Such a `Ψ` is a **strong iAM-bijection**, and the block
+is **AM-good**.
 
 - The definition makes sense for every finite `H`, as in Ruh25, Definition 9.1; the reduction
   theorems use the quasisimple case.
@@ -1370,7 +1372,8 @@ ind-constructible sheaves on stacks and ind-schemes. The layer fixes the three s
 extension from schemes of finite type to stacks and prestacks by limits along `!`-pullback, singular
 support, and the two operations that the representation theory uses first: parabolic induction on
 adjoint quotients and convolution on groups. `k` is the base field of the geometry and `e` the
-algebraically closed field of coefficients of characteristic zero (Conventions item 7).
+algebraically closed field of coefficients of characteristic zero, fixed with the sheaf-theoretic
+context in §6.1.
 
 ### 6.1 Sheaf theories on schemes of finite type
 
@@ -1391,16 +1394,20 @@ it is the same construction with coefficients in `e`, of which that section is t
 In the de Rham context `D(X)` is the DG category of all D-modules on `X`, which for smooth `X` is
 the derived category of quasi-coherent `D_X`-modules of SpringerResolutionAndCharacteristicCycles
 §8.1, with `Shv(X)_constr` the bounded complexes whose cohomology modules are holonomic in the sense
-of SpringerResolutionAndCharacteristicCycles §9.4. For general `X`, `D(X)` and `Shv(X)_constr` are
-the corresponding categories of a smooth variety `V` into which `X` embeds as a closed subscheme,
-restricted to the objects supported on `X`, as Kashiwara's equivalence
+of SpringerResolutionAndCharacteristicCycles §9.4. For `X` affine, or more generally admitting a
+closed embedding into a smooth variety `V`, `D(X)` and `Shv(X)_constr` are the corresponding
+categories of `V`, restricted to the objects supported on `X`, as Kashiwara's equivalence
 (SpringerResolutionAndCharacteristicCycles §9.2) allows; they do not depend on `V`, by the same
 equivalence: locally on the ambient varieties, an embedding `X → V₁` and the embedding of `X` into
 the product `V₁ × V₂` with a second one both become closed embeddings into `V₁ × 𝔸^N`, through the
 graph of a local extension `V₁ → 𝔸^N` of `X → V₂` and through `V₂ ⊆ 𝔸^N` for an affine open of `V₂`
-closed in `𝔸^N`. The functors are `f^!` for every morphism and `f_*` (de Rham pushforward
-`f_{*,dR}`) for every morphism, with `f_! = f_*` for `f` proper; `⊗^!` is the tensor product whose
-unit is the dualizing sheaf `ω_X` (AGKRRV, §1.1.3). For a morphism `f : X → Y` of smooth varieties
+closed in `𝔸^N`. An arbitrary `X` of finite type need not admit such an embedding (the affine line
+with a doubled origin is a closed subscheme of no separated variety); for it, `D(X)` and
+`Shv(X)_constr` are the limits along `!`-pullback of those of the affine schemes of finite type
+mapping to `X`, the definition §6.2 makes for every prestack (FR25, §§2.2.1 and 2.2.3). The
+functors are `f^!` for every morphism and `f_*` (de Rham pushforward `f_{*,dR}`) for every
+morphism, with `f_! = f_*` for `f` proper; `⊗^!` is the tensor product whose unit is the dualizing
+sheaf `ω_X` (AGKRRV, §1.1.3). For a morphism `f : X → Y` of smooth varieties
 in the de Rham context they are the inverse image `f^† = Lf^*[dim X − dim Y]` and the direct image
 `f_+` of SpringerResolutionAndCharacteristicCycles §9.1, and in the Betti context, for separated
 varieties and `e = ℂ`, the functors `f^!` and `Rf_*` of MixedHodgeModulesAndIrregularHodgeTheory
@@ -1411,14 +1418,25 @@ filtered colimits of such (AGKRRV, §1.2 and Definition 1.2.6).
 
 - `Shv(X)` and `D(X)` are presentable stable `e`-linear categories (Conventions item 7), and
   `Shv(X) ⊆ D(X)` in the de Rham context.
-- For `X` smooth of dimension `n`, `Lisse(X)^♥[n]` is the category of local systems: topological
-  local systems of finite rank, `ℓ`-adic local systems, or `O`-coherent D-modules (AGKRRV, §1.2.3).
-- `QLisse(X)` is symmetric monoidal for `⊗^*` and the `*`-fibre at a point is a conservative
-  t-exact symmetric monoidal functor to `Vect_e` (AGKRRV, §1.2.8).
+- `Lisse(X)^♥` is the category of topological local systems of finite rank in the Betti context
+  and of `ℓ`-adic local systems in the étale context; in the de Rham context, for `X` smooth of
+  dimension `n`, `Lisse(X)^♥[n]` is the category of `O`-coherent D-modules (AGKRRV, §1.2.3). For
+  `X` smooth of dimension `n`, in every context `Lisse(X)^♥[n]` is the category of lisse perverse
+  sheaves, the perverse sheaves with singular support in the zero section (AGKRRV, §1.2.4).
+- `QLisse(X)` is symmetric monoidal for `⊗^*`, and for `x ∈ X(k)` the `*`-fibre at `x` is a
+  t-exact symmetric monoidal functor `QLisse(X) → Vect_e`; for `X` connected it is conservative
+  (AGKRRV, §1.2.8, under the standing assumption of its Section 1 that `X` is connected).
 
 **Checks.**
 
 - `Shv(pt) = D(pt) = Vect_e`, and `QLisse(pt) = Vect_e`.
+- Conservativity of the fibre functor needs `X` connected: for `X = pt ⊔ pt`,
+  `QLisse(X) = Vect_e × Vect_e`, and the `*`-fibre at the first point sends the nonzero object
+  `(0, e)` to `0`.
+- In the Betti context on `X = 𝔸¹` over `ℂ`, the constant sheaf `e_X`, whose only cohomology sheaf
+  is in degree `0`, lies in `Lisse(X)^♥`, and `e_X[1]` is a lisse perverse sheaf. Reading
+  `Lisse(X)^♥[1]` as the category of local systems would put `e_X[−1]`, whose cohomology sheaf is in
+  degree `1`, in the heart of the usual t-structure.
 - On a smooth variety, `D(X)` is the derived category of SpringerResolutionAndCharacteristicCycles
   Layer 8, and in the étale context over `𝔽̄_q` the constructible objects are those of
   GlobalShtukasAndFunctionFieldLanglands §1.4.
@@ -1542,9 +1560,10 @@ subgroup with Levi quotient `L = P/U_P`, and consider the correspondence of adjo
 
 `q` induced by `P → L` and `p` by `P ⊂ G`. **Parabolic induction** is `Ind_{L⊂P}^G = p_! q^*` from
 `Shv(L/L)` to `Shv(G/G)`, in any of the three contexts; `p` is proper, so `p_! = p_*`. This is the
-unnormalized functor; the normalizations of the sources add a shift by an integer depending only on
-`(G, P)`, fixed by each user (Li, Nadler and Yun, *Functions on the commuting stack via Langlands
-duality*, §1.3.2, for the Betti context; SpringerResolutionAndCharacteristicCycles §2.1 for `P = B`).
+unnormalized functor; a normalization by a cohomological shift depending only on `(G, P)` is a
+convention that each use of the functor fixes. Li, Nadler and Yun use the functor in the Betti
+context, on sheaves with nilpotent singular support (*Functions on the commuting stack via
+Langlands duality*, §§1.3.2 and 5.1).
 
 - `p` factors as `P/P ≅ G̃_P/G → G/G` with `G̃_P = {(gP, h) : g⁻¹hg ∈ P} ⊆ G/P × G` closed; it is
   representable and proper since `G/P` is proper.
@@ -2346,7 +2365,8 @@ equivariant sheaves) with §7.4 (classical quotient stacks and the classifying s
 - [Ruh22] L. Ruhstorfer, *Jordan decomposition for the Alperin–McKay conjecture*, Adv. Math. 394
   (2022), arXiv:2010.04499.
 - [Ruh25] L. Ruhstorfer, *The Alperin–McKay and Brauer's height zero conjecture for the prime 2*,
-  Ann. of Math. 201 (2025), arXiv:2204.06373 (numbering of v1).
+  Ann. of Math. 201 (2025), arXiv:2204.06373 (numbering of v1, titled there *The Alperin–McKay
+  conjecture for the prime 2*).
 - [RY24] S. Raskin and D. Yang, *Affine Beilinson–Bernstein localization at the critical level*, Ann.
   of Math. 200 (2024), arXiv:2203.13885.
 - [Spa25] B. Späth, *Extensions of characters in type D and the inductive McKay condition, II*,
