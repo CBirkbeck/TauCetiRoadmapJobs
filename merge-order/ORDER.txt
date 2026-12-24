@@ -583,3 +583,4 @@ NoPatchRuleByDiagonalizationPartX
 ZerosOfEllipticLFunctions
 LocalCertificationOfGraphProperties
 MetricPoincareInequalities
+SimultaneousFeasibilityOfPricesPartII
