@@ -8,7 +8,7 @@ The headline theorems:
 - *The bank.* For every E, P and D, if D is ready there is a wallet bank for the extra price laws of D, whose good wallets are the wallets of states.
 - *Peeling.* If D is ready, S is a state and A, B are cold blocks with A ⊔ B available in the wallet of S, some state V is reached from S by a receipt on the slots of A, and cold_S(A) + cold_V(B) ≤ cold_S(A ⊔ B).
 - *Production and execution at a state.* If D is ready and S is a state: for a bundle a on K × I without hero ports, vol(K × I) ≤ M, n ≥ 2 and n + 2 copies of the kernel or image blueprint of a available, some state V and stamp s satisfy Production; for vol(K × I) ≤ H/4 and (a ⊔ (k ⊔ i)) ⊔ b available, some states V, W and a hero stamp s satisfy Execution.
-- *Data processing for trace prices.* If G = A + x is a good test on a trace τ with A of depth 0, y is a signal live at A and φ a homomorphism of abelian groups, then H_τ(G; φ∘x − φ∘y) ≤ H_τ(G; x − y) + p for every bid p of τ for A + x@(−1) + (φ∘x)@0.
+- *Data processing for trace prices.* Let τ be a trace, φ : F → F′ a homomorphism of abelian groups, x and y signals valued in F, A an exact test with all depths 0 and G a good test on τ with G@0 ≤ A + x ≤ G@0. If y is live at A, then H_τ(G; φ∘x − φ∘y) ≤ H_τ(G; x − y) + p for every bid p of τ for A + x@(−1) + (φ∘x)@0.
 
 SimultaneousFeasibilityOfPrices supplies shapes, bundles, the scale, wallets, Production, Execution and the bank as a structure; SimultaneousFeasibilityOfPricesPartIII supplies expeditions, readiness, stages, the wallet of a stage, the translator calculus, cuts and deals; ActivationOfProjectedProducts supplies traces, prices, bids, steps and the entropy H at a foot; PressureLawsAndTaggedPackets supplies tests and their order.
 
@@ -67,7 +67,7 @@ Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/
 - *The sign of the secant term.* Let C be feasible at a safe U. With t = 1 and Y = hold, the foot of post_U, the foyer bids the tape at its price charge_C(U) (the foyer is good for the tape, SimultaneousFeasibilityOfPricesPartIII §5.14(a)), and (b) gives p_{post_U}(hold) ≤ 0. Equality holds: hold is good on post_U with all depths 0, so its price is 0 (ActivationOfProjectedProducts §3.7(c)). An estimate with + t·charge in place of − t·charge would give only p_{post_U}(hold) ≤ 2·charge_C(U).
 - *The empty block.* For A the noop block of the empty context and x the empty draw, the peel cut takes nothing and freezes the empty test, so the charge is p_U(foot_U) = 0. The empty block costs 0 and nil ⊔ B costs what B does at the sound wallet of S (SimultaneousFeasibilityOfPrices §5.18(a)), so (d) reads cold_V(B) ≤ cold_S(B): cold prices do not increase across a trivial cut, as a receipt asks (SimultaneousFeasibilityOfPricesPartIII §5.14(e)).
 
-*Needs:* PressureLawsAndTaggedPackets §1.6; SimultaneousFeasibilityOfPrices §3.11; SimultaneousFeasibilityOfPricesPartIII §§3.8, 4.12 and 5.14; ActivationOfProjectedProducts §§2.3, 3.7, 3.8 and 4.10.
+*Needs:* PressureLawsAndTaggedPackets §1.6; SimultaneousFeasibilityOfPrices §§1.4 and 3.11; SimultaneousFeasibilityOfPricesPartIII §§3.8, 4.12 and 5.14; ActivationOfProjectedProducts §§2.3, 3.7, 3.8 and 4.10.
 
 ### 1.2 Peeling a state; surveys
 
@@ -93,7 +93,7 @@ Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §1.6, SimultaneousFeasibilityOfPrices §3.11, SimultaneousFeasibilityOfPricesPartIII §§3.8, 4.12 and 5.14, and ActivationOfProjectedProducts §§2.3, 3.7, 3.8 and 4.10. 1.2 needs 1.1, SimultaneousFeasibilityOfPrices §§1.4 and 3.11, and SimultaneousFeasibilityOfPricesPartIII §§4.12 and 5.14.
+1.1 needs PressureLawsAndTaggedPackets §1.6, SimultaneousFeasibilityOfPrices §§1.4 and 3.11, SimultaneousFeasibilityOfPricesPartIII §§3.8, 4.12 and 5.14, and ActivationOfProjectedProducts §§2.3, 3.7, 3.8 and 4.10. 1.2 needs 1.1, SimultaneousFeasibilityOfPrices §§1.4 and 3.11, and SimultaneousFeasibilityOfPricesPartIII §§4.12 and 5.14. Two sections are cited by Checks only and used by no route: SimultaneousFeasibilityOfPrices §5.18(a) in 1.1 and PressureLawsAndTaggedPacketsPartIV §1.1(o) in 1.2.
 
 ## Layer 2: slides, lights and bundles of tickets
 
@@ -120,7 +120,7 @@ Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/
 - *One ticket is linearity.* For a = {t}, (b) is the linearity of t (SimultaneousFeasibilityOfPricesPartIII §3.8) at the same d, with the same bound d·wrate(t) + werr(t); for a = ∅ it is the bid 0 for the good foot.
 - *Depth 0.* At d = 0 the test of (c) is base_T(box x) + β_x, which is ≤ foot_T and ≥ foot_T, so its price is 0, and the bound we(a) of (c) is consistent with (a): 0 ≤ we(a).
 
-*Needs:* PressureLawsAndTaggedPackets §1.6; SimultaneousFeasibilityOfPrices §§3.11 and 5.18; SimultaneousFeasibilityOfPricesPartIII §§3.8 and 4.12; ActivationOfProjectedProducts §§3.7 and 3.8.
+*Needs:* PressureLawsAndTaggedPackets §1.6; SimultaneousFeasibilityOfPrices §§1.4, 3.11 and 5.18; SimultaneousFeasibilityOfPricesPartIII §§3.8 and 4.12; ActivationOfProjectedProducts §§3.7 and 3.8.
 
 ### 2.4 Lights and data processing for trace prices
 
@@ -144,7 +144,7 @@ Status: (a), (b) T1, proved in the collection's Lean development; (c) T1. Locato
 - *The zero homomorphism.* For φ = 0 the conclusion is 0 ≤ H_τ(G; x − y) + p for every bid p of A + x@(−1). Every such bid has p ≥ −H_τ(G; x): stitching A + x@(−1) with G@0 + x@1 gives a test above G@0, which is good with price 0. When −H_τ(G; x) is itself a bid, the conclusion is H_τ(G; x) ≤ H_τ(G; x − y), the counterpart of H(X) ≤ H(X − Y) for independent X, Y. This happens at a start trace start(s) with A empty and x the joint signal of the roots of s: the reads of the roots at depth d have price d·Σ_{r∈s} e(r) (ActivationOfProjectedProducts §4.9(b)), so p_τ(x@(−1)) = −Σ_{r∈s} e(r) = −H_τ(G; x).
 - *The two light bounds agree.* At (s, d) = (−1, 0) the upper bound of (b) is −wr(a) + we(a) + h and the lower bound gives h − wr(a) − we(a) ≤ p_T(L(−1, 0)); the two leave a window of width 2we(a), which is ≥ 0 by 2.3(a).
 
-*Needs:* §2.3; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts §§2.3, 3.8 and 4.11; Mathlib `AddMonoidHom`, `map_sub`.
+*Needs:* §2.3; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1; SimultaneousFeasibilityOfPrices §§1.1, 1.4 and 3.11; ActivationOfProjectedProducts §§2.3, 3.8 and 4.11; Mathlib `AddMonoidHom`, `map_sub`.
 
 ### 2.5 Bundles of non-hero tickets
 
@@ -173,7 +173,7 @@ Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/
 - *A draw against itself.* (c) does not ask box(x) ∩ box(y) = ∅ and allows x = y. Then the left side is H of the constant 0, which is 0 (ActivationOfProjectedProducts §4.11(c)), and the right side is ≥ 0: by (b) for the disjoint draws z, x, wr(a) + we(a) ≥ wire_T(f; β_z, β_x) ≥ 0, and we(a), fee(vol α) ≥ 0.
 - *One-slot bundles.* For a the one-key bundle of a non-hero port t, (b) is the absorption bound rate(t) + err(t) of two distinct tickets at t, and (c) is the bound rate(t) + 3err(t) + 7fee(vol t) through which SimultaneousFeasibilityOfPricesPartIII §5.15 derives the diagonal law diff(one t, one t) ≤ rate(t) + G·(err(t) + fee(vol t)) of SimultaneousFeasibilityOfPrices §3.12(d), using G ≥ 7.
 
-*Needs:* §§2.3 and 2.4; SimultaneousFeasibilityOfPricesPartIII §§3.8, 3.9, 4.12 and 4.13; ActivationOfProjectedProducts §§4.11 and 5.13.
+*Needs:* §§2.3 and 2.4; SimultaneousFeasibilityOfPrices §§1.1, 1.4, 1.5 and 3.11; SimultaneousFeasibilityOfPricesPartIII §§3.8, 3.9, 4.12 and 4.13; ActivationOfProjectedProducts §§4.11 and 5.13.
 
 ### Examples
 
@@ -182,7 +182,7 @@ Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/
 
 ### Dependencies
 
-2.3 needs PressureLawsAndTaggedPackets §1.6, SimultaneousFeasibilityOfPrices §§3.11 and 5.18, SimultaneousFeasibilityOfPricesPartIII §§3.8 and 4.12, and ActivationOfProjectedProducts §§3.7 and 3.8. 2.4 needs 2.3, PressureLawsAndTaggedPackets §1.6, PressureLawsAndTaggedPacketsPartIV §1.1 and ActivationOfProjectedProducts §§2.3, 3.8 and 4.11; its clause (c) uses no stage. 2.5 needs 2.3, 2.4, SimultaneousFeasibilityOfPricesPartIII §§3.8, 3.9, 4.12 and 4.13, and ActivationOfProjectedProducts §§4.11 and 5.13.
+2.3 needs PressureLawsAndTaggedPackets §1.6, SimultaneousFeasibilityOfPrices §§1.4, 3.11 and 5.18, SimultaneousFeasibilityOfPricesPartIII §§3.8 and 4.12, and ActivationOfProjectedProducts §§3.7 and 3.8. 2.4 needs 2.3, PressureLawsAndTaggedPackets §1.6, PressureLawsAndTaggedPacketsPartIV §1.1, SimultaneousFeasibilityOfPrices §§1.1, 1.4 and 3.11 and ActivationOfProjectedProducts §§2.3, 3.8 and 4.11; its clause (c) uses no stage, shape or bundle. 2.5 needs 2.3, 2.4, SimultaneousFeasibilityOfPrices §§1.1, 1.4, 1.5 and 3.11, SimultaneousFeasibilityOfPricesPartIII §§3.8, 3.9, 4.12 and 4.13, and ActivationOfProjectedProducts §§4.11 and 5.13. Three sections are cited by Checks only and used by no route: ActivationOfProjectedProducts §4.9(b) in 2.4, and SimultaneousFeasibilityOfPrices §3.12(d) and SimultaneousFeasibilityOfPricesPartIII §5.15 in 2.5.
 
 ## Layer 3: production of sibling copies
 
@@ -250,15 +250,15 @@ Let film_i = film(blueprint(a, ε), x_i).
 
 **(a)** Prove: film_i = tray(box x_i, σ) + (right src_i)@ρ with (σ, ρ) = (−1, 0) for the image and (0, 1) for the kernel; tile_i(d) ≤ src_i@(−1) + (right src_i)@d (image) and tile_i(d) ≤ src_i@d + (right src_i)@1 (kernel); tile_i(0) and film_i are each ≤ the other; tile_i(d)@0 ≤ tray(box x_i) ≤ tile_i(0)@0.
 
-**(b)** Prove: if the press fits T, its cut is feasible at T, post_T is safe, τ_T is ready for (freeze, hold), charge = full, and each rest_i is good with p_T(rest_i) ≤ full − score + loss; and if S_m models a stage U at which the cut is feasible, the press fits U.
+**(b)** Prove: if the press fits T, its cut is feasible at T, post_T is safe, τ_T is ready for (freeze, hold), charge = full, and each rest_i is good with p_T(rest_i) ≤ full − score + loss; and then, for every stage U that S_m models and at which the cut is feasible, the press fits U.
 
 Route.
 - (a) Depths and 2.3(c); for the kernel, src_i ≤ left src_i + right src_i and (right src_i)@0 ≤ (right src_i)@1.
-- (b) The given tickets are new, owned (their port has no source), typed (parts of a typed beam, SimultaneousFeasibilityOfPricesPartIII §4.12(e)) and located at the root y; there are no props; out and recover by (a) at depth 0. The tape and panel_T({0, …, n − 1}), priced full by 3.6(b), are each ≤ the other by (a), so the bids at their prices give charge = full. rest_i by 3.6(b) and (d). The last clause: the separation clause of feasibility at U (SimultaneousFeasibilityOfPricesPartIII §5.14), applied to ticket_0, says that no ticket of U is on the press port.
+- (b) The given tickets are new, owned (their port has no source), typed (parts of a typed beam, SimultaneousFeasibilityOfPricesPartIII §4.12(e)) and located at the root y; there are no props; out and recover by (a) at depth 0. The tape and panel_T({0, …, n − 1}), priced full by 3.6(b), are each ≤ the other by (a), so the bids at their prices give charge = full. rest_i by 3.6(b) and (d). The last clause: S_m models U by hypothesis and box(x) ⊆ box_U as take ⊆ box_U; the separation clause of feasibility at U (SimultaneousFeasibilityOfPricesPartIII §5.14), applied to ticket_0, says that no ticket of U is on the press port; and the absence of hero ports, vol(K × I) ≤ M and n ≥ 2 do not depend on the stage and are taken from the fit at T.
 
 Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/Tile.lean (film_eq, tile_le, tile_stamp, tray_le, type_src, type_out, feasible, safe, ready, charge, rest_good, rest_price, refit).
 
-*Needs:* §§2.3, 3.6 and 3.7; SimultaneousFeasibilityOfPricesPartIII §§2.4, 3.8, 4.12 and 5.14.
+*Needs:* §§2.3, 3.6 and 3.7; SimultaneousFeasibilityOfPrices §3.12; SimultaneousFeasibilityOfPricesPartIII §§2.4, 3.8, 4.12 and 5.14.
 
 ### 3.9 Rotations and switches
 
@@ -295,7 +295,7 @@ Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/
 **Checks.**
 - *The kernel's bid at d = 1.* For the kernel at d = 1, (c) bounds the price of base_T(box x_i) + (right src_i)@1 + (left src_i)@1, a test with the reads of L(1, 1), by score + rate + 2we(a) = b + (wr(a) − b) + 2we(a) = wr(a) + 2we(a), against the bound wr(a) + we(a) of 2.3(c) for the same reads: the two agree up to we(a). Exchanging the kernel and image rates would make this bound 2b + 2we(a), which fails when wr(a) − we(a) > 2b + 2we(a): the price is at least wr(a) − we(a), since stitching base_T(box x_i) + β_{x_i}@1 with base_T(box x_i) + β_{x_i}@(−1), of price ≤ −wr(a) + we(a) by 2.3(c), gives the foot, of price 0.
 
-*Needs:* §§1.1, 2.3, 2.4, 3.6, 3.7 and 3.8; SimultaneousFeasibilityOfPricesPartIII §§3.8 and 4.12.
+*Needs:* §§1.1, 2.3, 2.4, 3.6, 3.7 and 3.8; SimultaneousFeasibilityOfPrices §3.11; SimultaneousFeasibilityOfPricesPartIII §§3.8 and 4.12.
 
 ### 3.11 Siblings absorb each other
 
@@ -320,7 +320,7 @@ Route.
 
 Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/Wedge.lean (live_src, live_out, burn_peel, foot_le_rest, coverage, read_gap, recover, kernel_abs), IPC/Flash.lean (cable, image_abs, sound).
 
-*Needs:* §§1.1, 2.5, 3.6, 3.7, 3.8, 3.9 and 3.10; SimultaneousFeasibilityOfPricesPartIII §§2.4, 2.6, 3.8, 4.12, 4.13 and 5.14; ActivationOfProjectedProducts §§3.8, 4.10, 4.11 and 5.13.
+*Needs:* §§1.1, 2.5, 3.6, 3.7, 3.8, 3.9 and 3.10; SimultaneousFeasibilityOfPrices §§1.5 and 3.11; SimultaneousFeasibilityOfPricesPartIII §§2.4, 2.6, 3.8, 4.12, 4.13 and 5.14; ActivationOfProjectedProducts §§3.8, 4.10, 4.11 and 5.13.
 
 ### 3.12 A further copy; production
 
@@ -348,9 +348,9 @@ Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/
 
 **Checks.**
 - *A public signal adds nothing.* For y = c constant, which is public on every trace (a constant map is determined by every test), (c) reads H_τ(G; x + c) ≤ H_τ(G; x), and the reverse holds by (c) for −c; so H is invariant under adding a constant, as ActivationOfProjectedProducts §4.11(c) also gives (each of x and x + c is a function of the other). A version of (c) for y merely live at G would be false: with x constant it would give H_τ(G; y) ≤ H_τ(G; 0) = 0 for every y live at G, which fails as soon as some signal live at G has positive H.
-- *Constants.* The budgets of (d) are met with room: kernel wr(a) + 3we(a) + 7fee ≤ wr(a) + fines + G·fee needs 3we(a) ≤ G·we(a) and 7 ≤ G; image b + 4we(a) + 7fee ≤ b + fines + G·fee needs 4 ≤ G; both hold as G ≥ 26.
+- *Constants.* The budgets of (d) are met with room: kernel wr(a) + 3we(a) + 7fee ≤ wr(a) + fines + G·fee needs 3we(a) ≤ fines and 7 ≤ G; image b + 4we(a) + 7fee ≤ b + fines + G·fee needs 4we(a) ≤ fines and 7 ≤ G; both hold, as fines ≥ loss + 5we(a) + dust ≥ 5we(a) (3.7(b)) and G ≥ 26.
 
-*Needs:* §§2.5, 3.7, 3.8, 3.9, 3.10 and 3.11; SimultaneousFeasibilityOfPrices §§3.11 and 3.12; SimultaneousFeasibilityOfPricesPartIII §§4.12 and 5.14; ActivationOfProjectedProducts §§3.8, 4.10 and 4.11.
+*Needs:* §§2.5, 3.7, 3.8, 3.9, 3.10 and 3.11; SimultaneousFeasibilityOfPrices §§1.4, 1.5, 3.11 and 3.12; SimultaneousFeasibilityOfPricesPartIII §§4.12 and 5.14; ActivationOfProjectedProducts §§3.8, 4.10 and 4.11.
 
 ### Examples
 
@@ -359,7 +359,7 @@ Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/
 
 ### Dependencies
 
-3.6 needs SimultaneousFeasibilityOfPrices §§1.4, 3.11 and 3.12, SimultaneousFeasibilityOfPricesPartIII §§3.8 and 4.12, and ActivationOfProjectedProducts §§2.3 and 3.8. 3.7 needs 2.3 and 3.6. 3.8 needs 2.3, 3.6 and 3.7. 3.9 needs 3.7. 3.10 needs 1.1, 2.3, 2.4, 3.6, 3.7 and 3.8. 3.11 needs 1.1, 2.5 and 3.6–3.10. 3.12 needs 2.5 and 3.7–3.11; its clauses (a) and (c) need only SimultaneousFeasibilityOfPricesPartIII §5.14 and ActivationOfProjectedProducts §4.11. The supplier sections of each are on its *Needs:* line.
+3.6 needs SimultaneousFeasibilityOfPrices §§1.4, 3.11 and 3.12, SimultaneousFeasibilityOfPricesPartIII §§3.8 and 4.12, and ActivationOfProjectedProducts §§2.3 and 3.8. 3.7 needs 2.3 and 3.6. 3.8 needs 2.3, 3.6 and 3.7. 3.9 needs 3.7. 3.10 needs 1.1, 2.3, 2.4, 3.6, 3.7 and 3.8. 3.11 needs 1.1, 2.5 and 3.6–3.10. 3.12 needs 2.5 and 3.7–3.11; its clauses (a) and (c) need only SimultaneousFeasibilityOfPricesPartIII §5.14 and ActivationOfProjectedProducts §4.11. The supplier sections of each are on its *Needs:* line. Cited by Checks only and used by no route: SimultaneousFeasibilityOfPrices §5.18(a) in 3.6, and 3.8(a) and 3.8(b) in 3.7, whose Check on the two depth conventions compares the tiles with the films and the panel of 3.8.
 
 ## Layer 4: execution of a split
 
@@ -376,16 +376,16 @@ Define the *serial* of a stage T as one more than the largest identifier of the 
 
 **(a)** Prove: if D is ready, T is sound, box(x) ⊆ box_T and vol(K × I) ≤ H/4, some armed split with draw x is loaded at T.
 
-**(b)** Prove: if it is loaded at T, then src, img, p, ŷ and out are typed; on every trace ŷ is live at img + f and z at p + f; the cut is feasible at T; a root permutation fixing the taken signals and each prop fixes the freeze and out; and if U is sound and the cut is feasible at U, the armed split is loaded at U.
+**(b)** Prove: if it is loaded at T, then src, img, p, ŷ and out are typed; on every trace ŷ is live at img + f and z at p + f; the cut is feasible at T; a root permutation fixing the taken signals and each prop fixes the freeze and out; and then, for every sound stage U at which the cut is feasible, the armed split is loaded at U.
 
-Route. (a) Fresh seats f, then p, off the roots of τ_T and root f (ActivationOfProjectedProducts §5.12(d)); the serial of T. (b) The machine laws (SimultaneousFeasibilityOfPricesPartIII §2.4); the props at depth 0 are f + p; freeze and out are known from src, f and p, and recover them, as src = zip(left out, img); fuel and dummy have height 0 (SimultaneousFeasibilityOfPricesPartIII §2.4(5), (7)); the translator commutes with root permutations (SimultaneousFeasibilityOfPricesPartIII §2.4(9)).
+Route. (a) Fresh seats f, then p, off the roots of τ_T and root f (ActivationOfProjectedProducts §5.12(d)); the serial of T. (b) The machine laws (SimultaneousFeasibilityOfPricesPartIII §2.4); the props at depth 0 are f + p; freeze and out are known from src, f and p, and recover them, as src = zip(left out, img); fuel and dummy have height 0 (SimultaneousFeasibilityOfPricesPartIII §2.4(5), (7)); the translator commutes with root permutations (SimultaneousFeasibilityOfPricesPartIII §2.4(9)). The last clause: feasibility at U gives box(x) ⊆ box_U, roots of τ_U off the props and, by its separation clause applied to the head, no ticket of U on the port (SimultaneousFeasibilityOfPricesPartIII §5.14); the readiness of D, root f ≠ root p and vol(K × I) ≤ H/4 do not depend on the stage and are taken from the load at T.
 
 Status: definitions and T1. Locators: OAI26lib IPC/Arm.lean (serial, Stage.serial, purse, purse_nn, Arm, stamp, port, src, img, y, z, out, head, m, cut, dues, deck, spark, Loaded, load, type_src, type_img, type_p, type_y, type_out, live_y, live_z, props, feasible, stable, reload).
 
 **Checks.**
 - *The sign of the fuel depth.* The forward rule of a ready machine (SimultaneousFeasibilityOfPricesPartIII §2.6(3)) appends T_f(u)@(t + b) to u@t + f@(δ·b) at fee (|t| + |b|)·dust. At (t, b) = (1, −1) it appends ŷ@0 = T_f(img)@0 to img@1 + f@(−δ) at fee 2dust: freezing the fuel at m = −δ is what makes the translated image recoverable from the frozen image (4.16(a) at t = r = 1). For δ ≠ 0 and the fuel frozen at +δ instead, the rule applies to img@1 only with b = 1 and yields ŷ at depth 2, not 0.
 
-*Needs:* §2.3; SimultaneousFeasibilityOfPricesPartIII §§2.4, 2.6, 3.8, 4.12 and 5.14; ActivationOfProjectedProducts §§3.8 and 5.12.
+*Needs:* §2.3; SimultaneousFeasibilityOfPrices §§1.4, 1.5 and 3.11; SimultaneousFeasibilityOfPricesPartIII §§2.4, 2.6, 3.8, 4.12 and 5.14; ActivationOfProjectedProducts §§3.8 and 5.12.
 
 ### 4.14 The deck
 
@@ -403,7 +403,7 @@ Route. A fresh seat at depth t keeps a good test good and adds t times its rate 
 
 Status: T1. Locators: OAI26lib IPC/Deck.lean (small, prep, boot, good, H, spark, fire, foot, tape).
 
-*Needs:* §§2.3 and 4.13; SimultaneousFeasibilityOfPricesPartIII §2.4; ActivationOfProjectedProducts §§4.11 and 5.13.
+*Needs:* §§2.3 and 4.13; SimultaneousFeasibilityOfPrices §1.5; SimultaneousFeasibilityOfPricesPartIII §2.4; ActivationOfProjectedProducts §§4.11 and 5.13.
 
 ### 4.15 The floor
 
@@ -423,7 +423,7 @@ Status: T1. Locators: OAI26lib IPC/Floor.lean (Ready.T_zip, recoup, floor).
 **Checks.**
 - *The constant.* The route gives spark + dues ≤ charge + 8dust + 2vol I/G⁶⁴, and 8dust + 2vol I/G⁶⁴ ≤ 8fee(vol I) ≤ 16fee(vol I) since dust and vol I are ≥ 0; at vol I = 0 the slack is 8dust against 16dust.
 
-*Needs:* §§4.13 and 4.14; SimultaneousFeasibilityOfPricesPartIII §§1.3, 2.4, 2.6, 4.13 and 5.14; ActivationOfProjectedProducts §§3.8 and 5.13.
+*Needs:* §§4.13 and 4.14; SimultaneousFeasibilityOfPrices §1.5; SimultaneousFeasibilityOfPricesPartIII §§1.3, 2.4, 2.6, 4.13 and 5.14; ActivationOfProjectedProducts §§3.8 and 5.13.
 
 ### 4.16 Launch; the head is linear
 
@@ -449,7 +449,7 @@ Status: T1. Locators: OAI26lib IPC/Launch.lean (send, launch, lift, linear, soun
 - *The fee of (b) at r = 0.* At r = 0 and d ≥ 0, 0∗freeze = img + f + p + z, and (b) appends img + f + p + z + base_T(box x) + out@d to base_T(box x) + src@d + img@d + f + p at fee d·dust: z = T_f p is recovered from p + f at fee 0, and ŷ@d from img@d + f at fee d·dust, by (a) with r = 0.
 - *Budget of (d).* With d = 1: 16fee(vol I) + 6dust ≤ 22fee(vol I) ≤ 22fee(vol(K × I)) ≤ G·fee(vol(K × I)) = purse; at d = −1 the fee term is 4dust and the bound is the same.
 
-*Needs:* §§1.1, 2.3, 4.13, 4.14 and 4.15; SimultaneousFeasibilityOfPricesPartIII §§2.6 and 5.14; ActivationOfProjectedProducts §§3.8 and 4.11.
+*Needs:* §§1.1, 2.3, 4.13, 4.14 and 4.15; SimultaneousFeasibilityOfPrices §§1.5 and 3.11; SimultaneousFeasibilityOfPricesPartIII §§2.6 and 5.14; ActivationOfProjectedProducts §§3.8 and 4.11.
 
 ### 4.17 Hot values, gains and the rebate
 
@@ -491,6 +491,7 @@ API:
 
 Route.
 - (a) Raising and lowering are those of bids and of "known from"; appending uses an appendable test inside a bid, and a sum of tests known from G is known from G; extending is the extension rule of ActivationOfProjectedProducts §4.11(b) from depth 0 to depth 1, f@1 being known from G; growing: X@0 is known from G, so it is free over Y, which contains G@0, and X + Z is stitched from X and Y + X@0, each read of X at its own depth on the left and at depth 0 on the right (ActivationOfProjectedProducts §2.3(d), §4.11(b)).
+- (a), API. A bid passes to smaller tests and bounds the price of a good test (ActivationOfProjectedProducts §3.8(a)), which gives p_τ(X′) ≤ c. For a good G, G@0 is a retiming of the foot G, hence a foot of price 0 (ActivationOfProjectedProducts §3.7(c)) with the bid 0 (ActivationOfProjectedProducts §3.8(a)), and it is known from G, the two having the same depth-0 reads (ActivationOfProjectedProducts §3.8(d)).
 - (c) The draws u_b, u_k, u_i lie in box_T, off box(x), so B, β_{u_k}, β_{u_i} and src lie below foot_T; B and F are typed (SimultaneousFeasibilityOfPricesPartIII §§4.12(e), 4.13(a)); Y is live at F + f (SimultaneousFeasibilityOfPricesPartIII §2.4(10)), hence at the deck. The anchored bids are over the deck, good on σ (4.14(b)).
 - First bid. 4.14(b) with G = foot_T + img@1, of price spark (4.14(d)), at (m, 0): Bid_σ(foot_T + img@1 + f@m + p; spark + m·rate(fuel)); 4.16(a) for img at (1, 1) appends ŷ to img@1 + f@m at fee 2dust; lowering, foot_T + f@m + p + ŷ has the bid spark + m·rate(fuel) + 2dust, anchored since foot_T + f@m + p has the deck as depth-0 form and ŷ is live at the deck (4.14(c)). Extend by d₁@1: d₁ ≤ foot_T, so d₁ is live at foot_T and at the deck, with H_σ(deck; d₁) = μ₁ (4.14(c)): + μ₁. Append Y: by 4.16(a) for F at (1, 1), Y may be appended to F@1 + f@m at fee 2dust, and F@1 ≤ d₁@1 (F = right d₁): + 2dust. Extend by d₂@1: d₂ = β_{u_i} − Y is live at the deck and d₂ ≤ foot_T + Y; it is live at foot_T + f on τ_T^f, so H_σ(deck; d₂) = wire_T(f; F, β_{u_i}) = μ₂ (4.14(c)): + μ₂. Grow by d₃@1 + d₄@1: d₃ ≤ foot_T is live at foot_T, so Bid_σ(deck + d₃@1; μ₃) (4.14(c), ActivationOfProjectedProducts §4.11(a)); img − F = right d₃ is typed, and by 4.16(a) for it at (1, 0), T_f(img − F)@1 may be appended to d₃@1 + f at fee dust, and with it d₄@1, d₄ = ŷ − Y differing negligibly from T_f(img − F) (SimultaneousFeasibilityOfPricesPartIII §4.13(a)): Bid_σ(deck + d₃@1 + d₄@1; μ₃ + dust). The anchored test holds d₃ and d₄ at depth 0 (d₃ ≤ foot_T, d₄ ≤ ŷ + Y), so d₃@1 + d₄@1 is stitched from it and that test, which contains the deck; d₃ and d₄ are live at the deck: + μ₃ + dust. The total is ω. Lower to the first test: left χ = left d₃ + left d₁ and right χ = d₄ − d₂, so χ@1 ≤ d₁@1 + d₂@1 + d₃@1 + d₄@1.
 - Second bid. base_T(box u_b) + B@(−1) is good with price ≤ −wr(b) + we(b) (2.3(c) at d = −1), so on σ it has, with f + p added, the bid −wr(b) + we(b) (4.14(b) at (0, 0)). ŷ is appended at no cost, being live at img + f, and img ≤ src ≤ base_T(box u_b) (2.3(c)); Y@(−1) is appended at fee dust by 4.16(a) for F at (−1, 0), as F@(−1) ≤ B@(−1). Lower to R = base_T(box u_b) + f + p + ŷ + χ + d₁@(−1) + d₂@(−1): χ at depth 0 is a function of ŷ and of src, β_{u_k}, β_{u_i}, which lie below base_T(box u_b) (2.3(c)); d₁@(−1) is a function of B@(−1) and β_{u_k}@(−1) ≤ β_{u_k}; d₂@(−1) of β_{u_i}@(−1) ≤ β_{u_i} and Y@(−1). So Bid_σ(R; −wr(b) + we(b) + dust). Stitch the first bid with it: base_T(box u_b) lies below both and has depths 0; f@m comes from depths m and 0; p and ŷ from 0 and 0; χ@1 from 1 and 0; d₁@0 and d₂@0 from 1 and −1. The stitched test contains the second test: foot_T ≤ base_T(box u_b) + B (2.3(c)) with B = d₁ + zip(β_{u_k}, 0), and Y = β_{u_i} − d₂.
@@ -501,7 +502,7 @@ Status: definitions and T1. Locators: OAI26lib IPC/Tab.lean (Tab, mono, down, ap
 **Checks.**
 - *The bookkeeping of ω.* The first bid adds spark + m·rate(fuel) (the deck extended by img@1 at (m, 0)), 2dust (ŷ), μ₁, 2dust (Y), μ₂, μ₃ and dust (d₄): spark + m·rate(fuel) + μ₁ + μ₂ + μ₃ + 5dust = ω. The third adds to ω − wr(b) + we(b) + dust the cap vol I twice and the step 2dust twice: ω + 2vol I − wr(b) + we(b) + 5dust, and m·rate(fuel) + 2vol I = dues turns this into the stated value.
 
-*Needs:* §§2.3, 4.13, 4.14, 4.15 and 4.16; SimultaneousFeasibilityOfPricesPartIII §§1.3, 2.4, 4.12 and 4.13; ActivationOfProjectedProducts §§2.3, 3.8 and 4.11.
+*Needs:* §§2.3, 4.13, 4.14, 4.15 and 4.16; SimultaneousFeasibilityOfPrices §§1.4, 1.5 and 3.11; SimultaneousFeasibilityOfPricesPartIII §§1.3, 2.4, 4.12 and 4.13; ActivationOfProjectedProducts §§2.3, 3.7, 3.8 and 4.11.
 
 ### 4.19 The estimate; execution
 
@@ -526,7 +527,7 @@ Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/
 **Checks.**
 - *Constants.* 10dust + 16fee(vol I) ≤ 26fee(vol I), as dust ≤ fee(vol I); and we(b) + 26fee(vol I) ≤ G·(we(a) + we(b) + we(k) + we(i) + fee(vol(K × I))) uses only G ≥ 26, the nonnegativity of the errors (2.3(a)) and fee(vol I) ≤ fee(vol(K × I)).
 
-*Needs:* §§1.1, 1.2, 4.13, 4.15, 4.16, 4.17 and 4.18; SimultaneousFeasibilityOfPrices §§3.11 and 3.12; SimultaneousFeasibilityOfPricesPartIII §§4.12 and 5.14.
+*Needs:* §§1.1, 1.2, 4.13, 4.15, 4.16, 4.17 and 4.18; SimultaneousFeasibilityOfPrices §§1.4, 1.5, 3.11 and 3.12; SimultaneousFeasibilityOfPricesPartIII §§4.12 and 5.14.
 
 ### Examples
 
@@ -535,7 +536,7 @@ Status: T1; proved in the collection's Lean development. Locators: OAI26lib IPC/
 
 ### Dependencies
 
-4.13 needs 2.3. 4.14 needs 2.3 and 4.13. 4.15 needs 4.13 and 4.14. 4.16 needs 1.1, 2.3, 4.13, 4.14 and 4.15. 4.17 needs 4.13–4.16. 4.18 needs 2.3 and 4.13–4.16; its clause (a) needs only ActivationOfProjectedProducts §§2.3, 3.8 and 4.11. 4.19 needs 1.1, 1.2, 4.13 and 4.15–4.18. The supplier sections of each are on its *Needs:* line.
+4.13 needs 2.3. 4.14 needs 2.3 and 4.13. 4.15 needs 4.13 and 4.14. 4.16 needs 1.1, 2.3, 4.13, 4.14 and 4.15. 4.17 needs 4.13–4.16. 4.18 needs 2.3 and 4.13–4.16; its clause (a) needs only ActivationOfProjectedProducts §§2.3, 3.7, 3.8 and 4.11. 4.19 needs 1.1, 1.2, 4.13 and 4.15–4.18. The supplier sections of each are on its *Needs:* line. Cited by Checks only and used by no route: 4.16(a) in 4.13, whose Check on the sign of the fuel depth looks ahead to the launch, and 2.3(a) in 4.19.
 
 ## Layer 5: the wallet bank of a ready expedition
 
@@ -562,7 +563,7 @@ The routes of Layers 1–5 use the clock weights only through wt ≥ 0 and Σ_v 
 
 ### Dependencies
 
-5.20 needs 1.2, 3.12 and 4.19, SimultaneousFeasibilityOfPrices §3.12 and SimultaneousFeasibilityOfPricesPartIII §§2.6, 2.7 and 5.15.
+5.20 needs 1.2, 3.12 and 4.19, SimultaneousFeasibilityOfPrices §3.12 and SimultaneousFeasibilityOfPricesPartIII §§2.6, 2.7 and 5.15. The Examples also cite SimultaneousFeasibilityOfPrices §3.11(d), which no route uses.
 
 ## Comparison with the manuscript
 
@@ -590,7 +591,7 @@ It leaves to named roadmaps, and cites:
 - SimultaneousFeasibilityOfPricesPartIII: trampolines and the bounce (§1.3), machines, expeditions, readiness and the extra (§§2.4–2.7), tickets, stages, supplies and soundness (§§3.8–3.10), motions (§4.11), the wallet of a stage and models (§4.12), the translator calculus, the reverse estimate, the triangle and wires of products (§4.13), cuts, drafts, deals and receipts (§5.14), and the twelve laws at a state with the empty state (§5.15).
 - ActivationOfProjectedProducts: environments (§1.1), stitching (§2.3), traces, prices and the order calculus (§§3.6–3.8), start traces (§4.9), steps, savings and the secant bound (§4.10), entropy at a foot (§4.11), seats and fresh seats (§§5.12–5.13).
 - PressureLawsAndTaggedPackets: tests and their order (§1.6); PressureLawsAndTaggedPacketsPartIV: the further laws of the order (§1.1(o)).
-- SimultaneousFeasibilityOfPricesPartII: the inventory theorem, which consumes the bank. Composing the two headline theorems of the family ("every ready expedition has a contract for its extra laws") is done where it is applied, in SimultaneousArithmeticRealizationPartV.
+- SimultaneousFeasibilityOfPricesPartII: the inventory theorem (SimultaneousFeasibilityOfPricesPartII §5.17(e)), which consumes the bank. Composing the two headline theorems of the family ("every ready expedition has a contract for its extra laws") is done where it is applied, in SimultaneousArithmeticRealizationPartV.
 
 This roadmap does not treat the bank of an arena (ActivationOfProjectedProductsPartIV), an unrelated inequality on arenas, nor Shannon entropy, which occurs only in the comparison of 2.4. No number field occurs beyond the environment's, which is arbitrary.
 

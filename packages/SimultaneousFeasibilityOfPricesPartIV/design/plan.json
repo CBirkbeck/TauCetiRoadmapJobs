@@ -30,6 +30,7 @@
      },
      "prerequisites": [
       "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
       "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
@@ -117,6 +118,7 @@
      },
      "prerequisites": [
       "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
       "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:SimultaneousFeasibilityOfPrices §5.18",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
@@ -158,6 +160,9 @@
       "target:2.3",
       "roadmap:PressureLawsAndTaggedPackets §1.6",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:ActivationOfProjectedProducts §2.3",
       "roadmap:ActivationOfProjectedProducts §3.8",
       "roadmap:ActivationOfProjectedProducts §4.11",
@@ -209,6 +214,10 @@
      "prerequisites": [
       "target:2.3",
       "target:2.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.9",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
@@ -332,7 +341,7 @@
      "id": "3.8",
      "kind": "theorem",
      "name": "Expedition.Press.Fit.charge",
-     "statement": "(a) film_i = tray(box x_i, σ) + (right src_i)@ρ, (σ, ρ) = (−1, 0) image, (0, 1) kernel; tile_i(d) below src_i@(−1) + (right src_i)@d (image) or src_i@d + (right src_i)@1 (kernel); tile_i(0) and film_i each ≤ the other; tile_i(d)@0 ≤ tray(box x_i) ≤ tile_i(0)@0. (b) If the press fits T: the cut is feasible at T, post_T is safe, τ_T is ready for (freeze, hold), charge = full, each rest_i is good with p_T(rest_i) ≤ full − score + loss; if S_m models U and the cut is feasible at U, the press fits U.",
+     "statement": "(a) film_i = tray(box x_i, σ) + (right src_i)@ρ, (σ, ρ) = (−1, 0) image, (0, 1) kernel; tile_i(d) below src_i@(−1) + (right src_i)@d (image) or src_i@d + (right src_i)@1 (kernel); tile_i(0) and film_i each ≤ the other; tile_i(d)@0 ≤ tray(box x_i) ≤ tile_i(0)@0. (b) If the press fits T: the cut is feasible at T, post_T is safe, τ_T is ready for (freeze, hold), charge = full, each rest_i is good with p_T(rest_i) ≤ full − score + loss; and then, for every stage U that S_m models and at which the cut is feasible, the press fits U.",
      "hypotheses": [
       "the press fits T for (b)"
      ],
@@ -344,6 +353,7 @@
       "target:2.3",
       "target:3.6",
       "target:3.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
@@ -393,6 +403,7 @@
       "target:3.6",
       "target:3.7",
       "target:3.8",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12"
      ],
@@ -426,6 +437,8 @@
       "target:3.8",
       "target:3.9",
       "target:3.10",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
@@ -459,6 +472,8 @@
       "target:3.9",
       "target:3.10",
       "target:3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
       "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:SimultaneousFeasibilityOfPrices §3.12",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
@@ -501,6 +516,9 @@
      },
      "prerequisites": [
       "target:2.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
@@ -539,6 +557,7 @@
      "prerequisites": [
       "target:2.3",
       "target:4.13",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
       "roadmap:ActivationOfProjectedProducts §4.11",
       "roadmap:ActivationOfProjectedProducts §5.13"
@@ -562,6 +581,7 @@
      "prerequisites": [
       "target:4.13",
       "target:4.14",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §1.3",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
@@ -598,6 +618,8 @@
       "target:4.13",
       "target:4.14",
       "target:4.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14",
       "roadmap:ActivationOfProjectedProducts §3.8",
@@ -679,11 +701,15 @@
       "target:4.14",
       "target:4.15",
       "target:4.16",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §1.3",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.13",
       "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:ActivationOfProjectedProducts §3.7",
       "roadmap:ActivationOfProjectedProducts §3.8",
       "roadmap:ActivationOfProjectedProducts §4.11"
      ],
@@ -697,6 +723,16 @@
        "name": "comparison triple",
        "role": "definition",
        "statement": "three draws with pairwise disjoint boxes; runs at T"
+      },
+      {
+       "name": "anchored bid bound",
+       "role": "lemma",
+       "statement": "an anchored bid (G, X, c) gives p_τ(X′) ≤ c for every good X′ ≤ X"
+      },
+      {
+       "name": "trivial anchored bid",
+       "role": "lemma",
+       "statement": "every good G gives the anchored bid (G, G@0, 0)"
       }
      ],
      "tests": [
@@ -727,6 +763,8 @@
       "target:4.16",
       "target:4.17",
       "target:4.18",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
       "roadmap:SimultaneousFeasibilityOfPrices §3.11",
       "roadmap:SimultaneousFeasibilityOfPrices §3.12",
       "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
@@ -851,7 +889,7 @@
   },
   {
    "roadmap": "SimultaneousFeasibilityOfPricesPartII",
-   "what": "its inventory theorem takes the wallet bank of 5.20"
+   "what": "its inventory theorem (SimultaneousFeasibilityOfPricesPartII §5.17(e)) takes the wallet bank of 5.20"
   },
   {
    "roadmap": "SimultaneousArithmeticRealizationPartIV",
