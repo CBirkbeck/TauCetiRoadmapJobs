@@ -1,0 +1,892 @@
+{
+ "roadmap": "ValuationsOfOrderedFields",
+ "title": "Valuations of ordered fields",
+ "parent": null,
+ "summary": "The valuation theory that the order of an ordered field carries: the natural valuation, the finite elements and the standard part; convex subrings as valuation rings with ordered residue fields and as the coarsenings of the natural valuation; the ring at a scale and the balls; for real closed fields, henselian convex rings with real closed residue fields, divisible value groups, fields of representatives and real closed ultrapowers; growth classes and their density under countable saturation for polynomial inequalities. Written for the programme whose end goals are the zeros of completed L-functions of elliptic curves over ℚ on Re s = 1 (ZerosOfEllipticLFunctions), rank equal to order of vanishing (RankAndOrderOfVanishing) and finiteness of Tate–Shafarevich groups (TateShafarevichFiniteness), reached through HyperfiniteLengthCategoriesPartII and GlobalAndLocalRegistersPartII.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "the natural valuation",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "naturalValueGroup",
+     "statement": "For an ordered field K with natural valuation v = ArchimedeanClass.addValuation K, the natural value group Γ = {v(x) : x ≠ 0} (the classes other than ⊤) is a linearly ordered abelian group; (a) Γ = {0} iff K is archimedean; (b) if for every n ≥ 1 every positive element of K is an n-th power, Γ is divisible (in particular for real closed K); (c) x ↦ v(x) induces an isomorphism of groups, reversing Mathlib's orders, from the units of ValuationSubring.ValueGroup of the valuation subring of v onto Γ, carrying convex subgroups to convex subgroups.",
+     "hypotheses": [
+      "K a field with LinearOrder K and IsStrictOrderedRing K",
+      "(b): ∀ n ≥ 1, ∀ x > 0, ∃ y, x = y^n"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "§2.4, pp. 83–84 (archimedean classes, standard valuation); Example, p. 149 (standard valuation of an ordered field, ring conv(ℚ)); first lines of the proof of Theorem 3.5.16, p. 150, for (b); (c) written here"
+     },
+     "prerequisites": [
+      "mathlib:ArchimedeanClass.addValuation",
+      "mathlib:ArchimedeanClass.mk_le_mk",
+      "mathlib:ArchimedeanClass.mk_pow",
+      "mathlib:ArchimedeanClass.mk_eq_zero_of_archimedean",
+      "mathlib:ArchimedeanClass.archimedean_of_mk_eq_mk",
+      "mathlib:ArchimedeanClass.FiniteElement.isUnit_iff_mk_eq_zero",
+      "mathlib:ValuationSubring.ValueGroup",
+      "mathlib:IsRealClosed.exists_eq_pow_of_nonneg"
+     ],
+     "api": [
+      {
+       "name": "naturalValueGroup",
+       "role": "definition",
+       "statement": "Γ as the group of units of Multiplicative (ArchimedeanClass K)ᵒᵈ, order reversed; an element of ArchimedeanClass K lies in Γ iff it is not ⊤"
+      },
+      {
+       "name": "naturalValueGroup_surjective",
+       "role": "API",
+       "statement": "v restricted to K^× is a surjective group homomorphism onto Γ"
+      },
+      {
+       "name": "naturalValueGroup_eq_bot_iff_archimedean",
+       "role": "theorem",
+       "statement": "(a)"
+      },
+      {
+       "name": "naturalValueGroup_divisible",
+       "role": "theorem",
+       "statement": "(b)"
+      },
+      {
+       "name": "naturalValueGroupEquivValueGroup",
+       "role": "compatibility",
+       "statement": "(c): identification with the value group of the valuation subring of v"
+      }
+     ],
+     "tests": [
+      {
+       "name": "convention witness",
+       "kind": "computation",
+       "statement": "In ℝ(t) with t above ℝ, v(t) < 0 = v(1) = v(2) < v(1/t) and v(1/t) = −v(t); the reversed order of ADH would give v(t) > 0"
+      },
+      {
+       "name": "ℚ(t) not divisible",
+       "kind": "non-example",
+       "statement": "On ℚ(t) with t above ℚ, v(p(t)) = deg(p)·v(t), Γ = ℤ·v(t) ≅ ℤ is not divisible and t has no square root: (b) needs its hypothesis"
+      },
+      {
+       "name": "archimedean",
+       "kind": "degenerate",
+       "statement": "ℝ has Γ = {0}; ℚ(t) is not archimedean and v(t) ≠ 0"
+      },
+      {
+       "name": "order reversal in (c)",
+       "kind": "compatibility",
+       "statement": "t ∉ O_fin in ℝ(t), so the class of t lies above 1 in Mathlib's value group while v(t) < 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "stdPartRingHom",
+     "statement": "(a) O_fin and m_fin are convex and O_fin is the convex hull of ℚ in K; (b) if f : ℝ →+*o K, st restricted to O_fin is a monotone ring homomorphism onto ℝ with kernel m_fin, and the induced map k_fin → ℝ is an isomorphism of ordered fields inverse to FiniteResidueField.ofArchimedean f.",
+     "hypotheses": [
+      "K an ordered field",
+      "(b): f : ℝ →+*o K"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Example, p. 149 (the valuation ring of the standard valuation is conv(ℚ)); the standard part and its lemmas are Mathlib's Algebra/Order/Ring/StandardPart.lean; (b) written here"
+     },
+     "prerequisites": [
+      "mathlib:ArchimedeanClass.FiniteElement",
+      "mathlib:ArchimedeanClass.FiniteResidueField",
+      "mathlib:ArchimedeanClass.FiniteResidueField.ofArchimedean",
+      "mathlib:ArchimedeanClass.stdPart",
+      "mathlib:ArchimedeanClass.stdPart_add",
+      "mathlib:ArchimedeanClass.stdPart_mul",
+      "mathlib:ArchimedeanClass.stdPart_one",
+      "mathlib:ArchimedeanClass.stdPart_monotoneOn",
+      "mathlib:ArchimedeanClass.stdPart_map_real",
+      "mathlib:ArchimedeanClass.stdPart_eq_zero",
+      "mathlib:ArchimedeanClass.ofArchimedean_stdPart",
+      "mathlib:ArchimedeanClass.mk_antitoneOn"
+     ],
+     "api": [
+      {
+       "name": "ordConnected_finiteElement",
+       "role": "theorem",
+       "statement": "O_fin is convex"
+      },
+      {
+       "name": "ordConnected_infinitesimal",
+       "role": "theorem",
+       "statement": "m_fin is convex"
+      },
+      {
+       "name": "finiteElement_eq_convexHull_rat",
+       "role": "theorem",
+       "statement": "O_fin is the convex hull of ℚ"
+      },
+      {
+       "name": "stdPartRingHom",
+       "role": "construction",
+       "statement": "st on O_fin as an ordered ring homomorphism onto ℝ with kernel m_fin, given f"
+      },
+      {
+       "name": "FiniteResidueField.orderRingIsoReal",
+       "role": "construction",
+       "statement": "k_fin ≃+*o ℝ, inverse to ofArchimedean f"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℝ(t)",
+       "kind": "computation",
+       "statement": "O_fin = {p/q : deg p ≤ deg q} and st(p/q) is the limit at ∞"
+      },
+      {
+       "name": "junk value",
+       "kind": "non-example",
+       "statement": "st(t)·st(1/t) = 0 ≠ 1 = st(1) in ℝ(t): st is a ring map only on O_fin"
+      },
+      {
+       "name": "no embedding of ℝ",
+       "kind": "non-example",
+       "statement": "on ℚ(t), k_fin = ℚ and st maps O_fin onto ℚ, not ℝ: (b) needs f"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "convex valuation rings",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "theorem",
+     "name": "Subring.IsConvex",
+     "statement": "(a) For a subring A of K: A convex ⇔ [0,1] ⊆ A ⇔ O_fin ⊆ A, and then A is a valuation ring; the convex hull of a subring is a subring. (b) For a valuation ring O with maximal ideal m: O convex ⇔ m convex ⇔ m ⊆ (−1,1) ⇔ O_fin ⊆ O ⇔ m ⊆ m_fin ⇔ (0 < x ≤ y ⇒ x ∈ yO). (c) For A convex, a ∈ m_A and u ∈ A^× give |a| < |u|; convex rings form a chain. (d) For A convex, k_A has exactly one linear order making π_A monotone; it is an ordered field, π_A(x) > 0 iff x > 0 and x ∉ m_A, π_A(x) ≤ π_A(y) iff x ≤ y or x − y ∈ m_A; for A = O_fin it is Mathlib's order; conversely a valuation ring whose residue map is monotone for some linear order is convex. (e) For A convex and F ⊆ K a subfield, F ∩ A is a convex ring of F with maximal ideal F ∩ m_A and (F ∩ A)/(F ∩ m_A) → k_A is an ordered field embedding; if F ⊆ A, π_A|F : F → k_A is an ordered field embedding.",
+     "hypotheses": [
+      "K an ordered field",
+      "A a subring (a), O a ValuationSubring K (b), (d)"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Lemma 3.5.10, p. 148 ((a) without (iii)); Lemma 3.5.11, p. 148 ((b)(i)–(v)); p. 149 ((b)(vi) in dominance form; the ordered residue field); (c), (e), uniqueness and converse in (d) written here"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:ValuationSubring",
+      "mathlib:IsLocalRing.ResidueField",
+      "mathlib:IsLocalRing.residue",
+      "mathlib:Set.OrdConnected",
+      "mathlib:Quotient.instLinearOrder",
+      "mathlib:Quotient.mk_monotone",
+      "mathlib:ArchimedeanClass.FiniteResidueField"
+     ],
+     "api": [
+      {
+       "name": "Subring.IsConvex",
+       "role": "definition",
+       "statement": "(A : Set K).OrdConnected"
+      },
+      {
+       "name": "Subring.isConvex_tfae",
+       "role": "theorem",
+       "statement": "(a)"
+      },
+      {
+       "name": "Subring.IsConvex.toValuationSubring",
+       "role": "construction",
+       "statement": "a convex subring as a ValuationSubring K"
+      },
+      {
+       "name": "ValuationSubring.isConvex_tfae",
+       "role": "theorem",
+       "statement": "(b)"
+      },
+      {
+       "name": "ValuationSubring.IsConvex.abs_lt_of_mem_maximalIdeal",
+       "role": "theorem",
+       "statement": "(c) first clause"
+      },
+      {
+       "name": "ValuationSubring.IsConvex.le_total",
+       "role": "theorem",
+       "statement": "(c) chain"
+      },
+      {
+       "name": "ValuationSubring.IsConvex.residueLinearOrder",
+       "role": "definition",
+       "statement": "the order of (d), via Quotient.instLinearOrder over the convex classes x + m_A"
+      },
+      {
+       "name": "ValuationSubring.IsConvex.existsUnique_residue_order",
+       "role": "theorem",
+       "statement": "(d) uniqueness and description"
+      },
+      {
+       "name": "ValuationSubring.isConvex_of_residue_monotone",
+       "role": "theorem",
+       "statement": "(d) converse"
+      },
+      {
+       "name": "ValuationSubring.IsConvex.comap_subfield",
+       "role": "theorem",
+       "statement": "(e)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℚ",
+       "kind": "degenerate",
+       "statement": "O_fin = ℚ, the only convex ring of ℚ is ℚ; ℤ_(p) is not convex since p ≥ 1 lies in its maximal ideal"
+      },
+      {
+       "name": "𝔽_p",
+       "kind": "non-example",
+       "statement": "no linear order on 𝔽_p makes ℤ_(p) → 𝔽_p monotone: π(0) ≤ π(1) ≤ π(p) = π(0)"
+      },
+      {
+       "name": "ℝ(t)",
+       "kind": "computation",
+       "statement": "the convex rings of ℝ(t) are O_fin and ℝ(t), and k_fin = ℝ"
+      },
+      {
+       "name": "x ∉ m_A needed",
+       "kind": "non-example",
+       "statement": "1/t > 0 but π(1/t) = 0 in ℝ(t); π(1 + 1/t) = 1"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "convexSubgroupOrderIsoConvexRing",
+     "statement": "For a convex subgroup Δ of Γ let O_Δ = {x : v(x) ≥ δ for some δ ∈ Δ}, m_Δ = {x : v(x) > Δ}, v_Δ(x) = v(x) + Δ. (a) O_Δ is a convex ring with units {x ≠ 0 : v(x) ∈ Δ} and maximal ideal m_Δ; O_Δ = O_fin for Δ = {0} and O_Δ = K for Δ = Γ. (b) Δ ↦ O_Δ is an order isomorphism from the convex subgroups of Γ onto the convex rings of K with inverse A ↦ v(A^×). (c) Γ/Δ is linearly ordered and v_Δ is a valuation with ring O_Δ and value group Γ/Δ (Valuation.coarsenByUnits). (d) π_Δ(O_fin) and π_Δ(m_fin) are the finite elements and infinitesimals of the ordered field k_Δ, its archimedean residue field is k_fin, v(u) ↦ v(π_Δ u) is an ordered group isomorphism Δ ≅ natural value group of k_Δ; O_fin is the composite of O_Δ with the finite elements of k_Δ (LocalFieldsRamificationPartII §5.1); for Δ ≠ 0 the embedding ℝ → k_Δ is not onto; for Δ′ ⊆ Δ, π_Δ(O_Δ′) is a convex ring of k_Δ with maximal ideal π_Δ(m_Δ′), preimage O_Δ′ and residue field k_Δ′ as ordered fields.",
+     "hypotheses": [
+      "K an ordered field",
+      "Δ a convex subgroup of Γ (TauCeti.ConvexSubgroup of the units of Multiplicative (ArchimedeanClass K)ᵒᵈ)",
+      "Δ′ ⊆ Δ convex"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "§3.4, p. 134 (coarsening by a convex subgroup: valuation ring, maximal ideal, induced valuation on the residue field with value group Δ); p. 149 (coarsenings of convex valuations are convex, as is the induced valuation on the ordered residue field); the order statements of (b) and (d) written here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1",
+      "roadmap:LocalFieldsRamificationPartII §5.1",
+      "gap:lfr2-overrings-convex-subgroups",
+      "tauceti:TauCeti.ConvexSubgroup",
+      "tauceti:TauCeti.ConvexSubgroup.quotientLinearOrder",
+      "tauceti:TauCeti.ConvexSubgroup.quotientMk_monotone",
+      "tauceti:Valuation.coarsenByUnits",
+      "mathlib:ArchimedeanClass.mk_le_mk",
+      "mathlib:ArchimedeanClass.mk_antitoneOn"
+     ],
+     "api": [
+      {
+       "name": "ValuationSubring.ofConvexSubgroup",
+       "role": "construction",
+       "statement": "O_Δ as a ValuationSubring K, convex"
+      },
+      {
+       "name": "ValuationSubring.ofConvexSubgroup_units",
+       "role": "theorem",
+       "statement": "(a) units and maximal ideal"
+      },
+      {
+       "name": "convexSubgroupOrderIsoConvexRing",
+       "role": "construction",
+       "statement": "(b) the order isomorphism"
+      },
+      {
+       "name": "coarseningNatural",
+       "role": "construction",
+       "statement": "(c) v_Δ = Valuation.coarsenByUnits of the natural valuation"
+      },
+      {
+       "name": "residueOfConvexSubgroup_finiteElement",
+       "role": "theorem",
+       "statement": "(d)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℝ(t, w)",
+       "kind": "computation",
+       "statement": "Γ ≅ ℤ² lex with v(t) = (0,−1), v(w) = (−1,0); convex subgroups {0}, {0}×ℤ, ℤ²; convex rings O_fin, P_t, K; for Δ = {0}×ℤ, k_Δ = ℝ(t̄) with natural value group ℤ = Δ"
+      },
+      {
+       "name": "archimedean",
+       "kind": "degenerate",
+       "statement": "Γ = {0}: one convex subgroup, one convex ring K = O_fin"
+      },
+      {
+       "name": "non-convex subgroup",
+       "kind": "non-example",
+       "statement": "2ℤ·v(t) in ℝ(t) gives O = K = O_Γ: without convexity Δ ↦ O_Δ is not injective"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "scaleRing",
+     "statement": "For g ∈ K with s_g = max(2, |g|): (a) P_g = {|x| ≤ s_g^n some n} is the smallest convex ring containing g (the convex hull of ℤ[g]) with maximal ideal m_g = {|x| < s_g^(−n) all n}; P_g = O_Δ(g) for Δ(g) the convex subgroup generated by v(s_g); k_g is an ordered field; P_g = O_fin iff g finite; P_g ⊆ P_h iff g ∈ P_h iff s_g ≤ s_h^n, and then m_h ⊆ m_g. (b) O(R) = {|x| ≤ m|R|} = {v(x) ≥ v(R)} = closedBallAddSubgroup (mk R) and o(R) = {0} ∪ {m|x| < |R| ∀ m} = ballAddSubgroup (mk R); for R ≠ 0 they are R·O_fin ⊇ R·m_fin, convex O_fin-submodules (ℝ-subspaces if ℝ ⊆ K); O(R) is a subring iff v(R) = 0. (c) A convex ring A is ⋃_(u ∈ A^×) O(u) and m_A = ⋂_(u ∈ A^×) o(u); P_g = ⋃ O(s_g^n), m_g = ⋂ o(s_g^(−n)). (d) x ≼_g y iff x ∈ y·P_g; x ≺_g y iff y ≠ 0 and x/y ∈ m_g; x ≤ₐ_g y iff max(x − y, 0) ∈ m_g (π(x) ≤ π(y) in k_g for x, y ∈ P_g); x =ₐ_g y iff x − y ∈ m_g.",
+     "hypotheses": [
+      "K an ordered field",
+      "g, h, R ∈ K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source states these; written here in full. OAI26lib RankCircuits/Trop/Defs.lean (the four relations, any linearly ordered field), Trop/Basic.lean (s_g), NSA/Scale.lean (moderate and tiny elements at a scale of its hyperreal field) are the formal forms compared"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.2",
+      "mathlib:ArchimedeanClass.closedBallAddSubgroup",
+      "mathlib:ArchimedeanClass.ballAddSubgroup",
+      "mathlib:ArchimedeanClass.mem_closedBallAddSubgroup_iff",
+      "mathlib:ArchimedeanClass.mem_ballAddSubgroup_iff",
+      "mathlib:FiniteArchimedeanClass.closedBall",
+      "mathlib:FiniteArchimedeanClass.ball",
+      "mathlib:ArchimedeanClass.mk_le_mk",
+      "mathlib:ArchimedeanClass.mk_lt_mk",
+      "mathlib:ArchimedeanClass.mk_antitoneOn"
+     ],
+     "api": [
+      {
+       "name": "scale",
+       "role": "definition",
+       "statement": "s_g = max 2 |g|"
+      },
+      {
+       "name": "scaleRing",
+       "role": "construction",
+       "statement": "P_g as a convex ValuationSubring K"
+      },
+      {
+       "name": "scaleRing_maximalIdeal",
+       "role": "theorem",
+       "statement": "the maximal ideal is m_g"
+      },
+      {
+       "name": "scaleRing_eq_ofConvexSubgroup",
+       "role": "theorem",
+       "statement": "P_g = O_Δ(g)"
+      },
+      {
+       "name": "scaleRing_le_iff",
+       "role": "theorem",
+       "statement": "P_g ⊆ P_h iff g ∈ P_h iff s_g ≤ s_h^n"
+      },
+      {
+       "name": "ScaleLE",
+       "role": "definition",
+       "statement": "x ≼_g y iff ∃ n, |x| ≤ s_g^n |y|"
+      },
+      {
+       "name": "scaleLE_iff_mem_mul",
+       "role": "theorem",
+       "statement": "(d) divisibility in P_g"
+      }
+     ],
+     "tests": [
+      {
+       "name": "g = 0",
+       "kind": "degenerate",
+       "statement": "s_0 = 2, P_0 = O_fin, m_0 = m_fin"
+      },
+      {
+       "name": "ℝ(t)",
+       "kind": "computation",
+       "statement": "P_t = K, m_t = {0}, O(t) = t·O_fin is not a ring (t² ∉ O(t))"
+      },
+      {
+       "name": "open balls needed",
+       "kind": "non-example",
+       "statement": "for finite g every O(s_g^(−n)) = O_fin, so ⋂ O(s_g^(−n)) = O_fin ≠ m_g"
+      },
+      {
+       "name": "relations",
+       "kind": "computation",
+       "statement": "1 ≼_t t^5 and t^5 ≼_t 1 in ℝ(t), while t ≼_2 1 fails"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "real closed fields",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "IsRealClosed.valueGroup_divisible",
+     "statement": "If K is a real closed field (IsRealClosed K), the value group of every valuation subring of K is divisible.",
+     "hypotheses": [
+      "IsRealClosed K",
+      "O : ValuationSubring K"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Theorem 3.5.16, p. 150 (first step of its proof)"
+     },
+     "prerequisites": [
+      "mathlib:IsRealClosed",
+      "mathlib:IsRealClosed.isSquare_or_isSquare_neg",
+      "mathlib:IsRealClosed.exists_eq_pow_of_isSquare",
+      "mathlib:ValuationSubring.ValueGroup"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ℚ",
+       "kind": "non-example",
+       "statement": "ℤ_(p) ⊆ ℚ has value group ℤ, not divisible: the hypothesis is needed"
+      },
+      {
+       "name": "real algebraic numbers",
+       "kind": "computation",
+       "statement": "a valuation ring over ℤ_(p) has value group ℚ; the real n-th root of p has value 1/n"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "ValuationSubring.isConvex_tfae_of_isRealClosed",
+     "statement": "K ordered real closed, O a valuation subring with maximal ideal m and residue field k. (a) TFAE: O convex; O henselian (HenselianLocalRing); k formally real (IsSemireal); k real closed. (b) If O is convex, for every f ∈ O[X] (monic or not) and a ∈ O with f(a) ∈ m and f′(a) ∈ O^× there is exactly one b ∈ a + m with f(b) = 0, and |b − a| ≤ 2|f(a)/f′(a)|. (c) If O is convex, k is an ordered real closed field for the order of 2.1(d) and the value group of O is divisible. (d) For every ordered field: henselian ⇒ convex ⇒ formally real residue field, and real closed residue field ⇒ formally real; if every positive element is a square, formally real residue field ⇒ convex; (b) and convex ⇒ henselian use only the intermediate value property (RealRootCountingAndIsolation §1.1); convex ⇒ real closed residue field uses square roots and odd-degree roots.",
+     "hypotheses": [
+      "Field K, LinearOrder K, IsStrictOrderedRing K, IsRealClosed K (except in (d))",
+      "O : ValuationSubring K"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Theorem 3.5.16, p. 150 (convex ⇔ henselian ⇔ residue field real closed, for real closed K); Lemma 3.5.14, p. 149 (henselian ⇒ convex in any ordered field); (b) and (d) written here"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:3.1",
+      "roadmap:RealRootCountingAndIsolation §1.1",
+      "mathlib:HenselianLocalRing",
+      "mathlib:IsRealClosed",
+      "mathlib:IsRealClosed.of_linearOrderedField",
+      "mathlib:IsRealClosed.exists_isRoot_of_odd_natDegree",
+      "mathlib:IsRealClosed.nonneg_iff_isSquare",
+      "mathlib:IsSemireal",
+      "mathlib:Polynomial.binomExpansion",
+      "tauceti:Polynomial.exists_root_Ioo"
+     ],
+     "api": [
+      {
+       "name": "ValuationSubring.isConvex_tfae_of_isRealClosed",
+       "role": "theorem",
+       "statement": "(a)"
+      },
+      {
+       "name": "ValuationSubring.IsConvex.existsUnique_root",
+       "role": "theorem",
+       "statement": "(b) with the bound"
+      },
+      {
+       "name": "ValuationSubring.IsConvex.isRealClosed_residueField",
+       "role": "theorem",
+       "statement": "(c)"
+      },
+      {
+       "name": "ValuationSubring.isConvex_of_henselianLocalRing",
+       "role": "theorem",
+       "statement": "(d) henselian ⇒ convex, any ordered field"
+      }
+     ],
+     "tests": [
+      {
+       "name": "bound",
+       "kind": "computation",
+       "statement": "real closure of ℚ(t), t > 0 infinitesimal, f = X² − (2 + t), a = √2: f(a) = −t, f′(a) = 2√2, b − a = t/(b + a) < t/(2√2) < t/√2"
+      },
+      {
+       "name": "over ℤ_(p)",
+       "kind": "non-example",
+       "statement": "real algebraic numbers with a valuation ring over ℤ_(p): not convex, residue characteristic p, not formally real"
+      },
+      {
+       "name": "ℚ(s)",
+       "kind": "non-example",
+       "statement": "s − √2 positive infinitesimal: O_fin convex, X² − 2 has a simple residue root and no root in K: convex ⇒ henselian needs real closedness"
+      },
+      {
+       "name": "ℚ",
+       "kind": "non-example",
+       "statement": "O = ℚ convex, k = ℚ formally real, not real closed"
+      },
+      {
+       "name": "ℝ(x) at 0",
+       "kind": "non-example",
+       "statement": "O = ℝ[x]_(x), k = ℝ real closed, x ≥ 1 in the maximal ideal: not convex, not henselian"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "ValuationSubring.IsConvex.exists_isMax_subfield",
+     "statement": "K ordered real closed (equivalently an ordered field with the intermediate value property), A a convex ring. (a) Every subfield C₀ ⊆ A lies in a subfield C ⊆ A maximal among subfields of K contained in A. (b) For every such maximal C: π|C : C → k is an isomorphism of ordered fields; A = C ⊕ m; ρ : A → C (x − ρ(x) ∈ m) is a monotone ring homomorphism, identity on C, kernel m; A is the convex hull of C; C is real closed and algebraically closed in K; C is not unique in general. (c) For f : ℝ →+*o K and A = O_fin, f(ℝ) is the only maximal C containing f(ℝ) and ρ = f ∘ st. (d) Comparison with AxKochenErshov Layer 4 and QuadraticFormInvariantsPartII §6.1. (e) For any ordered field and a henselian convex ring A, (b) holds except that C need not be real closed; (c) holds for every ordered field with f.",
+     "hypotheses": [
+      "K ordered real closed ((a)–(c)); K ordered and A henselian ((e))",
+      "A convex valuation subring"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Proposition 3.3.8 with Lemma 3.3.9, p. 117 (proof p. 118); Corollary 3.5.17, p. 150; (c) and (e) written here"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.1",
+      "target:3.2",
+      "roadmap:RealRootCountingAndIsolation §1.1",
+      "roadmap:QuadraticFormInvariantsPartII §6.1",
+      "gap:qfi2-maximal-subfields-coefficient-fields",
+      "mathlib:zorn_le_nonempty₀",
+      "mathlib:Subfield.mem_iSup_of_directed",
+      "mathlib:HenselianLocalRing",
+      "mathlib:ArchimedeanClass.mk_sub_stdPart_pos"
+     ],
+     "api": [
+      {
+       "name": "ValuationSubring.exists_isMax_subfield_le",
+       "role": "theorem",
+       "statement": "(a) Zorn"
+      },
+      {
+       "name": "ValuationSubring.IsConvex.residueOrderRingIsoOfIsMax",
+       "role": "construction",
+       "statement": "(b) π|C as C ≃+*o k"
+      },
+      {
+       "name": "ValuationSubring.IsConvex.retraction",
+       "role": "construction",
+       "statement": "(b) ρ : A →+*o C"
+      },
+      {
+       "name": "ValuationSubring.IsConvex.eq_convexHull_of_isMax",
+       "role": "theorem",
+       "statement": "(b) A = conv(C)"
+      },
+      {
+       "name": "finiteElement_isMax_subfield_real",
+       "role": "theorem",
+       "statement": "(c)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℚ(s)",
+       "kind": "non-example",
+       "statement": "s ↦ √2 + t: residue field ℚ(√2), only maximal subfield ℚ, not onto: (b) needs the hypothesis"
+      },
+      {
+       "name": "non-uniqueness",
+       "kind": "non-example",
+       "statement": "real closure of ℝ(t): ℚ(r + t) ⊆ O_fin for transcendental r lies in a maximal C′ ≠ ℝ, both ≅ ℝ"
+      },
+      {
+       "name": "ℚ((t))",
+       "kind": "degenerate",
+       "statement": "not real closed, ℚ[[t]] convex henselian, ℚ the only subfield, maps onto k = ℚ, not real closed: (e)"
+      }
+     ]
+    },
+    {
+     "id": "3.4",
+     "kind": "theorem",
+     "name": "Filter.Germ.isRealClosed",
+     "statement": "For every set I, ultrafilter U on I and ordered real closed field K₀, the ultrapower Filter.Germ (U : Filter I) K₀ is real closed, and the diagonal K₀ → K₀^U is an ordered field embedding.",
+     "hypotheses": [
+      "U : Ultrafilter I (no countable incompleteness)",
+      "K₀ ordered, IsRealClosed K₀"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "Theorem B.7.7 (Łoś), p. 646, with Theorem 3.5.4(ii), p. 147 (real closedness is first-order); the coordinatewise route is written here"
+     },
+     "prerequisites": [
+      "mathlib:Filter.Germ",
+      "mathlib:Filter.Germ.instField",
+      "mathlib:Filter.Germ.instLinearOrder",
+      "mathlib:Filter.Germ.instIsStrictOrderedRing",
+      "mathlib:Filter.Germ.coe_nonneg",
+      "mathlib:Filter.Germ.const_lt_iff",
+      "mathlib:IsRealClosed.of_linearOrderedField",
+      "mathlib:IsRealClosed.nonneg_iff_isSquare"
+     ],
+     "api": [
+      {
+       "name": "Filter.Germ.isRealClosed",
+       "role": "theorem",
+       "statement": "instance-level statement"
+      }
+     ],
+     "tests": [
+      {
+       "name": "hyperreals",
+       "kind": "compatibility",
+       "statement": "Hyperreal (U = hyperfilter ℕ, K₀ = ℝ) is real closed"
+      },
+      {
+       "name": "principal",
+       "kind": "degenerate",
+       "statement": "along pure i₀ the ultrapower is K₀"
+      },
+      {
+       "name": "ℚ",
+       "kind": "non-example",
+       "statement": "ℚ^U has no square root of 2: the hypothesis is needed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "growth classes and countable saturation",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "GrowthClass",
+     "statement": "g ⪯ h iff s_g ≤ s_h^n for some n; g ≈ h iff both. (a) g ⪯ h iff P_g ⊆ P_h; ≈ is an equivalence, its classes correspond to the convex rings P_g, they form a chain with least element the class of the finite elements (ring O_fin); [g] < [h] iff s_g^n < s_h ∀ n iff h ∉ P_g. (b) [g] ↦ Δ(g) is an order isomorphism onto the convex subgroups of Γ generated by one element; [g] ↦ mk(v(s_g)) ∈ ArchimedeanClass Γ is an order-reversing bijection onto the archimedean classes of Γ, finite elements ↦ ⊤. (c) The scales of OAI26lib (RankCircuits/NSA/Scale.lean), represented by r_G = max(2, |representative|) and ordered by r_G ≼_(r_H) 1, are the growth classes below its horizon, with least element [2].",
+     "hypotheses": [
+      "K an ordered field"
+     ],
+     "locator": {
+      "source": "ADH",
+      "where": "§2.4, p. 85 (convex subgroups ↔ nonempty cuts in [G]; conv(ℤg) = {x : [x] ≤ [g]}); the statements about K written here; OAI26lib RankCircuits/NSA/Scale.lean for (c)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "target:2.3",
+      "tauceti:TauCeti.ConvexSubgroup.closure",
+      "tauceti:TauCeti.ConvexSubgroup.mem_closure_singleton",
+      "mathlib:ArchimedeanClass",
+      "mathlib:ArchimedeanClass.mk_le_mk"
+     ],
+     "api": [
+      {
+       "name": "growthSetoid",
+       "role": "definition",
+       "statement": "the setoid g ≈ h"
+      },
+      {
+       "name": "GrowthClass",
+       "role": "definition",
+       "statement": "Quotient growthSetoid with its linear order"
+      },
+      {
+       "name": "GrowthClass.le_iff_scaleRing_le",
+       "role": "theorem",
+       "statement": "(a)"
+      },
+      {
+       "name": "GrowthClass.orderIsoConvexSubgroup",
+       "role": "construction",
+       "statement": "(b) onto principal convex subgroups"
+      },
+      {
+       "name": "GrowthClass.toArchimedeanClass",
+       "role": "construction",
+       "statement": "(b) order-reversing bijection onto ArchimedeanClass Γ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "archimedean",
+       "kind": "degenerate",
+       "statement": "one growth class"
+      },
+      {
+       "name": "ℝ(t)",
+       "kind": "computation",
+       "statement": "two growth classes [2] < [t], none between"
+      },
+      {
+       "name": "ℝ(t, w)",
+       "kind": "computation",
+       "statement": "three growth classes, matching the three archimedean classes of ℤ² lex"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "GrowthClass.exists_between",
+     "statement": "(S): for every sequence (p_n) in K[X] such that for each N some x has p_n(x) > 0 for n ≤ N, some x has p_n(x) > 0 for all n. (a) ℵ₁-saturated in the language of ordered rings ⇒ (S); (S) fills countable cuts (a_n increasing, b_n decreasing, a_n < b_m), and gives an element above ℕ and a positive element below every 1/n. (b) For an ordered field K₀ and a countably incomplete ultrafilter U, K₀^U has (S), real closed if K₀ is (3.4); the hyperreals are an ordered real closed field with (S) and k_fin ≅ ℝ. (c) If K has (S) and [g] < [h], some t has [g] < [t] < [h]; the growth classes below [H] are dense without a largest element, empty if H is finite, with least element [2] otherwise.",
+     "hypotheses": [
+      "K an ordered field",
+      "(b): U countably incomplete ultrafilter on I"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no published source states these; written here in full. OAI26lib RankCircuits/NSA/Between.lean proves the density of its scales from its own saturation statement (formal form compared); SaturationAndQuantifierElimination §0.4 gives (S) for ultrapowers by another route"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:3.4",
+      "target:4.1",
+      "roadmap:SaturationAndQuantifierElimination §0.1",
+      "roadmap:MetricUltraproductsOfNormedRings §5.1",
+      "mathlib:Filter.Germ",
+      "mathlib:Filter.Germ.coe_pos",
+      "mathlib:Filter.hyperfilter",
+      "mathlib:Hyperreal",
+      "mathlib:IsRealClosed"
+     ],
+     "api": [
+      {
+       "name": "HasPolySaturation",
+       "role": "definition",
+       "statement": "property (S)"
+      },
+      {
+       "name": "HasPolySaturation.of_isSaturated",
+       "role": "theorem",
+       "statement": "(a) first clause"
+      },
+      {
+       "name": "HasPolySaturation.exists_between_seq",
+       "role": "theorem",
+       "statement": "(a) countable cuts"
+      },
+      {
+       "name": "Filter.Germ.hasPolySaturation",
+       "role": "theorem",
+       "statement": "(b)"
+      },
+      {
+       "name": "GrowthClass.exists_between",
+       "role": "theorem",
+       "statement": "(c)"
+      },
+      {
+       "name": "GrowthClass.denselyOrdered_Iio",
+       "role": "theorem",
+       "statement": "(c) density and no maximum below [H]"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ℝ",
+       "kind": "non-example",
+       "statement": "ℝ fails (S): x − n > 0 for all n"
+      },
+      {
+       "name": "ℝ(t)",
+       "kind": "non-example",
+       "statement": "fails (c): [2] < [t] with nothing between"
+      },
+      {
+       "name": "hyperreals",
+       "kind": "computation",
+       "statement": "[(n)] < [(n^⌈log₂ n⌉)] < [(2^n)]"
+      },
+      {
+       "name": "principal ultrafilter",
+       "kind": "non-example",
+       "statement": "ℝ along pure 0 is ℝ, which fails (S): countable incompleteness is needed in (b)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "RealRootCountingAndIsolation",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "an ordered field is real closed iff it has the intermediate value property for polynomials; uniqueness of the order (3.2, 3.3)"
+  },
+  {
+   "roadmap": "SaturationAndQuantifierElimination",
+   "sections": [
+    "§0.1"
+   ],
+   "what": "κ-saturation: finitely satisfiable partial types over fewer than κ parameters are realised (4.2(a))"
+  },
+  {
+   "roadmap": "LocalFieldsRamificationPartII",
+   "sections": [
+    "§5.1",
+    "§5.7 (added by this roadmap)"
+   ],
+   "what": "composites of valuation rings and the exact sequence with convex kernel (2.2(c), (d)); the overring–convex subgroup correspondence, added (2.2(a), (b))"
+  },
+  {
+   "roadmap": "QuadraticFormInvariantsPartII",
+   "sections": [
+    "§6.1",
+    "§6.6 (added by this roadmap)"
+   ],
+   "what": "coefficient fields of henselian valuation rings of residue characteristic zero and their algebraic closedness; maximal subfields are exactly the coefficient fields, added (3.3)"
+  },
+  {
+   "roadmap": "MetricUltraproductsOfNormedRings",
+   "sections": [
+    "§5.1",
+    "Conventions"
+   ],
+   "what": "countably incomplete filters and the diagonal choice along them (4.2(b))"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "what": "comparison relations, ring and residue field at a scale, fields of representatives, density of scales (2.1, 2.3, 3.3, 4.1, 4.2)"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegistersPartII",
+   "what": "convexity of the ideal of tiny elements (2.1(b), 2.3(a))"
+  },
+  {
+   "roadmap": "NonstandardExtensionsAndTransfer",
+   "what": "standard part on the hyperreals (1.2), residues at convex subrings (2.1, 2.3(a)), polynomial countable saturation (4.2(b))"
+  },
+  {
+   "roadmap": "ResolutionInPositiveCharacteristicPartIII",
+   "what": "its scales O(R) ⊇ o(R) as balls of the natural valuation (2.3(b))"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "lfr2-overrings-convex-subgroups",
+   "title": "Overrings of a valuation ring and convex subgroups of its value group",
+   "neededBy": [
+    "2.2"
+   ],
+   "detail": "§5.7 Overrings and convex subgroups (new section at the end of LocalFieldsRamificationPartII Layer 5). Let V be a valuation subring of a field K with value group Γ_V (units of ValuationSubring.ValueGroup, multiplicative, |x| ≤ 1 on V). For a valuation subring S ⊇ V let Δ_S = ker(Γ_V → Γ_S) (ValuationSubring.mapOfLE; Tau Ceti ValuationSubring.convexKerMapOfLE), the values of the units of S. Prove that S ↦ Δ_S is an order isomorphism (inclusion on both sides) from the valuation subrings of K containing V onto the convex subgroups of Γ_V, with inverse Δ ↦ S_Δ = {x : |x| ≤ δ for some δ ∈ Δ}, whose maximal ideal {x : |x| < δ for all δ ∈ Δ} is ValuationSubring.idealOfLE V S_Δ; composed with ValuationSubring.primeSpectrumOrderEquiv this gives the inclusion-reversing bijection between convex subgroups of Γ_V and prime ideals of V (ADH, Lemmas 3.1.4 and 3.1.5, p. 98; §3.4, p. 134). Route: x ∈ S is a unit (|x| ∈ Δ_S) or lies in m_S ⊆ m_V; |x| ≤ |u| for a unit u of S puts x/u in V ⊆ S. Needs: LocalFieldsRamificationPartII §5.1; Mathlib ValuationSubring.ValueGroup, mapOfLE, idealOfLE, primeSpectrumOrderEquiv; Tau Ceti ValuationSubring.convexKerMapOfLE, TauCeti.ConvexSubgroup. Checks: ℚ_p((t)) composite (ℤ × ℤ lex): convex subgroups 1, {(0,k)}, all ↔ composite, ℚ_p[[t]], ℚ_p((t)); trivial V = K; the non-convex subgroup p^(2ℤ) of the value group of ℤ_(p) gives ℚ, as the whole group does.",
+   "needs": "The order isomorphism between the valuation subrings containing a valuation subring V of a field and the convex subgroups of the value group of V, with its explicit inverse and maximal ideals.",
+   "supplier": "LocalFieldsRamificationPartII",
+   "section": "Layer 5: composition and finite height (new §5.7 Overrings and convex subgroups)"
+  },
+  {
+   "slug": "qfi2-maximal-subfields-coefficient-fields",
+   "title": "Maximal subfields of henselian valuation rings are the coefficient fields",
+   "neededBy": [
+    "3.3"
+   ],
+   "detail": "§6.6 Maximal subfields of henselian valuation rings (new section at the end of QuadraticFormInvariantsPartII Layer 6). Let O be a henselian valuation ring of a field K with residue field κ of characteristic zero. A subfield of K contained in O is a coefficient field of O (maps isomorphically onto κ) if and only if it is maximal among the subfields of K contained in O; every subfield of K contained in O lies in a coefficient field (ADH, Proposition 3.3.8 with Lemma 3.3.9, p. 117, proof p. 118). Route: the residue map is injective on subfields of O, so a coefficient field is maximal; for a maximal C, κ is algebraic over C̄ (a transcendental residue would give C(x) ⊆ O) and equals C̄ (the monic lift of a separable minimal polynomial has a root by henselianity, and C[y] ⊆ O); Zorn for the last clause. Needs: QuadraticFormInvariantsPartII §6.1; Mathlib HenselianLocalRing, HenselianLocalRing.TFAE, zorn_le_nonempty₀, Subfield.mem_iSup_of_directed. Checks: ℚ((t)) (ℚ only subfield of ℚ[[t]]); ℚ(s)((t)) (ℚ(s) and ℚ(s + t) both maximal); henselianity needed (ℚ[x] localised at x² − 2: only ℚ, not onto ℚ(√2)); residue characteristic zero needed (no subfield of ℚ_p inside ℤ_p).",
+   "needs": "For a henselian valuation ring of residue characteristic zero, the subfields maximal among those contained in the ring are exactly its coefficient fields, so every subfield of the ring lies in one.",
+   "supplier": "QuadraticFormInvariantsPartII",
+   "section": "Layer 6: coefficient fields, real places and the dimension theorem (new §6.6 Maximal subfields of henselian valuation rings)"
+  }
+ ]
+}
