@@ -17,7 +17,7 @@ Below, Layer 0 states the vocabulary, the reduction of the contract to books and
 
 ## Conventions
 
-- **Numbering.** Section N of this roadmap is the section k.N of Layer k: §§1–4 are 1.1–1.4, §§5–7 are 2.5–2.7, §§8–10 are 3.8–3.10, §§11–12 are 4.11–4.12 and §§13–17 are 5.13–5.17; §17(e), for instance, is 5.17(e). Clause letters (a), (b), … are kept; a clause added for a general form takes the next free letter: 1.2(i), 1.3(b), 3.9(c) and 4.11(f). Layer 0 is outside this numbering: its sections are 0.N, N being the number under which the family of SimultaneousFeasibilityOfPrices cites the section of that roadmap in which the statement belongs (§§1–7 the vocabulary and the contract, §§8–10 bookkeeping, §§11–12 wallets and wallet banks, §§14–17 books and threats, §§18–20 the price lemmas), with the same clause letters; 0.21 is the stitching of tests, and Layer 0 has no 0.13 or 0.16, the inventory theorem being 5.17(e) and the separation of convex sets ConvexAnalysisAndDuality §1.5. The comparison with the manuscript, which states no target, stands after Layer 5.
+- **Numbering.** Section N of this roadmap is the section k.N of Layer k: §§1–4 are 1.1–1.4, §§5–7 are 2.5–2.7, §§8–10 are 3.8–3.10, §§11–12 are 4.11–4.12 and §§13–17 are 5.13–5.17; §17(e), for instance, is 5.17(e). Clause letters (a), (b), … are kept; a clause this roadmap adds takes the next free letter: 1.2(i), 1.3(b), 2.5(d)–(e), 3.9(c) and 4.11(f), of which 1.3(b), 3.9(c) and 4.11(f) are general forms. Layer 0 is outside this numbering: its sections are 0.N, N being the number under which the family of SimultaneousFeasibilityOfPrices cites the section of that roadmap in which the statement belongs (§§1–7 the vocabulary and the contract, §§8–10 bookkeeping, §§11–12 wallets and wallet banks, §§14–17 books and threats, §§18–20 the price lemmas), with the same clause letters; 0.21 is the stitching of tests, and Layer 0 has no 0.13 or 0.16, the inventory theorem being 5.17(e) and the separation of convex sets ConvexAnalysisAndDuality §1.5. The comparison with the manuscript, which states no target, stands after Layer 5.
 - **Layer 0 and the base part.** The objects of Layer 0 belong in the base part of the family, SimultaneousFeasibilityOfPrices, and each section of Layer 0 names the layer of that roadmap in which it belongs. They are: shapes, volumes and codes (0.1); tokens, forks, children, depth and Fits (0.2); the stitching of tests (0.21); the laws Invariant, LocalCore and Local on tables (0.3); blocks, bundles, juxtaposition, products, copies, noop, fusion and stubs, and the prices full, diff, proj, rebate, minusK and minusI (0.4); the scale (0.5); rolls with their fair bit, coupons, pads, ask and palettes (0.6); good tokens, menus, extras, Clamp, Blanket, Prices, Cut, the trades reset, split and cash with their payoffs and Honest, Cap, joints, Adds, tickets and the contract (0.7); slot lists, bags and counting (0.8); reindexings, Same blocks, piles, taps, the blocks of bundles and rewiring (0.9); stamps, ports, the wallet catalog, supply, native and hero ports, tolls, bills of lots, masks, wallets, bills, needs and availability, Move, Mint, warm-ups and masked quotes (0.11); blueprints, loss, fines, Production, Execution, the twelve laws of soundness and wallet banks (0.12); cabinets, books, visible tokens, known forks, Quoted, Solved and the reduction to books (0.14); Small, probes and atoms (0.15); excess, plays, pools, bulk, debts, earnings and threats (0.17); and the price lemmas at a sound wallet (0.18–0.20).
 - **Tests.** Ports, reads, tests (finite multisets of reads), the relation Can(T, r), "T determines f at depth d", the order S ≤ T, the pull-back t∘g along a map g, retiming and shifting are those of PressureLawsAndTaggedPackets §1.6; the calculus of ≤ (transitivity, 0 ≤ T, S + T ≤ U if and only if S ≤ U and T ≤ U, invariance under shifts, and ex(d, f) ≤ T if and only if T determines f at depth d) is PressureLawsAndTaggedPacketsPartIV §1.1(o). ex(d, f) is the test with one exact read of f at depth d. A *mode* is none (cold) or a place; at none the ports are the dry ports, with no probe labels, so a cold test has exact reads only.
 - **Junk values and signs.** In loss (0.12(a)), n − 2 is subtraction of natural numbers, and loss is used with n ≥ 2 only; copies(A, 0) is the empty product, Same as nil; the maximum over the empty family of argument depths of a fork is 0. diff(x, y) reads the label of x minus that of y and is symmetric for Invariant tables (0.9(e)); rebate is the cold cost minus the hot one, nonnegative at a sound wallet (0.20(b)); the image blueprint has starts −1 and its read at depth 0, the kernel blueprint starts 0 and its read at depth 1 (0.12(a)).
@@ -39,15 +39,15 @@ This section belongs in SimultaneousFeasibilityOfPrices, Layer 1 (shapes, tokens
 
 - **(a)** *Grids and shapes.* A *grid* is a finite type C of *colours* with *masses* mass(c) ≥ 0, a *modulus* m > 1 and a finite type Rep of *hidden repetitions*; R = ℤ/m, and 𝕜 = (C → ℤ) is a commutative ring under pointwise operations. A *shape* α is a finite type of *slots* with a colour cell(s) for each slot s, an abelian group Sig(α) of *signals* carrying a 𝕜-module structure, and an additive bijection `coord : Sig(α) → (slots → R)` with `coord(r·x)(s) = r(cell s)·coord(x)(s)` for r ∈ 𝕜. Its *labels* are Label(α) = (Rep → Sig(α)). Hom(α, β) is the set of 𝕜-linear maps Sig(α) → Sig(β) and Iso(α, β) the set of 𝕜-linear bijections. The *standard shape* of a finite coloured type S has signals Π_(s∈S) R, on which r ∈ 𝕜 acts at s through multiplication by r(cell s); the *empty shape* is the standard shape of the empty type. Shapes have products α × β (slots the disjoint union, signals the pairs) and indexed products Π_i α_i over a finite index type (slots the dependent sum, signals the families). The *volume* is `vol(α) = Σ_s mass(cell s)`. A *code* is a natural number n with a colouring of Fin n, and its shape is the standard shape of that coloured type.
   - The volume is nonnegative and additive: `vol(α × β) = vol(α) + vol(β)`, `vol(Π_i α_i) = Σ_i vol(α_i)`, and the empty shape has volume 0.
-  - A bijection of slots from α to β that preserves colours gives an isomorphism α → β (transport of coordinates), and then vol(α) = vol(β).
+  - A bijection of slots from α to β that preserves colours gives an isomorphism α → β (transport of coordinates), and then vol(α) = vol(β). Conversely, isomorphic shapes have, for each colour, the same number of slots of that colour, and hence the same volume.
   - Every shape is isomorphic to the shape of its code (an enumeration of its slots with their colours), which has the same volume.
 - **(b)** *Slot lists and contexts.* A *slot list* l over a type W is a finite index type I with a map I → W; size(l) = #I, and All(l, φ) says that φ holds at every slot of l. Slot lists are mapped along maps W → W′; single(w) has the one slot w and nil has none; the juxtaposition l ⊔ l′ has the indices I ⊔ I′, and the indexed juxtaposition of a finite family has the dependent sum of the index types. For a family of types α(w), w ∈ W (the *alphabets*), a *context* c is a slot list together with a type Ω_c of *symbols* and a bijection of Ω_c with Π_i α(slot i); sym_i is the i-th coordinate, and for starts s : I → ℝ the test `reveals(s) = Σ_i ex(s_i, sym_i)` on Ω_c reads each coordinate exactly at its start. Single, juxtaposed (symbols the product) and indexed contexts (symbols the product over the index) are contexts. A *renaming* from alphabets α over W to alphabets β over W′ is a map ρ : W → W′ with bijections α(w) ≃ β(ρ(w)); it transports contexts (the slots renamed, the symbols kept) and queries.
 - **(c)** *Clocks, queries and tables.* A *clock* K is a finite type V of *places* with real *weights* wt(v) and ports at each place. A *query* (c, v, s, t) is a context c, a mode v, starts s and a test t on Ω_c at the ports of v. A *table* p, for alphabets α and a clock K, is any real function on queries; no law is assumed of it. Put `ent_p(c, f) = p(c, none, 0, ex(1, f))` for a map f on Ω_c, and `rate_p(w) = ent_p(single w, id)`.
 - **(d)** *Catalogs.* A *catalog* over a grid has a type of *keys*, with a shape shape(k) for each key k, and a type of *auxiliaries* a, each with a finite nonempty alphabet. Its slots are key(k), with the alphabet Label(shape k), and aux(a), with the alphabet of a. For a slot list l of keys, the *bundle shape* of l is Π_i shape(l(i)), and the *lot* of l is the context with the slots key(l(i)) whose symbols are the labels of the bundle shape, the i-th symbol of x being r ↦ x(r)(i).
 
-Route. The facts of (a) are finite sums over the slots: the volume of an indexed product is a sum over a dependent sum, and transport of coordinates along a colour-preserving bijection is 𝕜-linear.
+Route. The facts of (a) are finite sums over the slots: the volume of an indexed product is a sum over a dependent sum, and transport of coordinates along a colour-preserving bijection is 𝕜-linear. For the converse, the indicator of a colour c, an element of 𝕜, acts on Sig(α) as the projection onto the coordinates of the slots of colour c, a group of order m^n when α has n such slots; a 𝕜-linear bijection maps these images onto each other, and m > 1.
 
-Status: definitions; the facts of (a) T1. Locator: OAI26lib, EllipticRank/Gems/Shape.lean (Grid, Shape, Shape.Label, Shape.Hom, Shape.Iso, Shape.of, Shape.empty, Shape.prod, Shape.pi, Shape.vol, Shape.vol_nonneg, Shape.vol_prod, Shape.vol_pi, Shape.vol_eq, Shape.iso, Shape.Code, Shape.codeIso) and EllipticRank/Gems/Catalog.lean (SlotList, Ctx, Ctx.sym, Ctx.reveals, Ctx.single, Ctx.prod, Ctx.pi, Clock, Query, Db, Db.ent, Db.rate, Rename, Catalog, SlotList.bundle, SlotList.lot).
+Status: definitions; the facts of (a) T1. Locator: OAI26lib, EllipticRank/Gems/Shape.lean (Grid, Shape, Shape.Label, Shape.Hom, Shape.Iso, Shape.of, Shape.empty, Shape.prod, Shape.pi, Shape.vol, Shape.vol_nonneg, Shape.vol_prod, Shape.vol_pi, Shape.vol_eq, Shape.relabel_of_iso, Shape.vol_eq_of_iso, Shape.iso, Shape.Code, Shape.codeIso) and EllipticRank/Gems/Catalog.lean (SlotList, Ctx, Ctx.sym, Ctx.reveals, Ctx.single, Ctx.prod, Ctx.pi, Clock, Query, Db, Db.ent, Db.rate, Rename, Catalog, SlotList.bundle, SlotList.lot).
 
 *Needs:* PressureLawsAndTaggedPackets §1.6; Mathlib `ZMod`.
 
@@ -65,7 +65,7 @@ This section belongs in SimultaneousFeasibilityOfPrices, Layer 1. Let C be a cat
 
 Route. The volume of the bundle shape is vol(K) + vol(I) through e (0.1(a)); Fits_m(t) gives vol(t) ≤ m by induction on tokens, a seed directly and a child through the volume of the bundle shape.
 
-Status: definitions; the facts of (b) T1. Locator: OAI26lib, EllipticRank/Gems/Token.lean (Catalog.Tok, Catalog.Tok.seed, Catalog.Fork, Catalog.Fork.child, Catalog.Tok.induction, Catalog.Tok.fold, Catalog.Tok.depth, Catalog.Tok.Fits, Catalog.Fork.Fits, Catalog.Fork.vol, Catalog.Fork.vol_child_le, Catalog.Tok.Fits.vol, Catalog.tokens, Catalog.offer, Catalog.Fork.proj, Catalog.Fork.inc).
+Status: definitions; the facts of (b) T1. Locator: OAI26lib, EllipticRank/Gems/Token.lean (Catalog.Tok, Catalog.Tok.seed, Catalog.Fork, Catalog.Fork.child, Catalog.Tok.induction, Catalog.Tok.fold, Catalog.Tok.depth, Catalog.Fork.depth, Catalog.Fork.depth_child, Catalog.Tok.Fits, Catalog.Fork.Fits, Catalog.Fork.vol, Catalog.Fork.vol_child_le, Catalog.Tok.Fits.vol, Catalog.tokens, Catalog.offer, Catalog.Fork.proj, Catalog.Fork.inc).
 
 *Needs:* §0.1.
 
@@ -196,11 +196,11 @@ Route. (a)–(c) unfold to finite sums over index types and multisets (Mathlib `
 
 Status: (a)–(d) T1. Locator: OAI26lib, API/Slots.lean (SlotList.size_prod, SlotList.total_prod, SlotList.bag, SlotList.bag_eq_iff, SlotList.ofBag, SlotList.total_bound), API/Spine.lean, API/Dot.lean (dot, dot_add, dot_const, dot_bag, dot_le, dot_nn, dot_mono), API/Sums.lean (sum_bound, abs_sum_bound, sum_err, sum_add_err, abs_total_bound, total_err) and API/Good.lean (good_seed, good_child, GoodFork.n, GoodFork.vol, GoodLot.vol, Trade.in_good, Trade.out_good, Trade.vol_le, Trade.idle).
 
-*Needs:* §§0.1, 0.2 and 0.7; Mathlib `Multiset`, `Finset.sum_le_card_nsmul`, `Finset.abs_sum_le_sum_abs`.
+*Needs:* §§0.1, 0.2, 0.6 and 0.7; Mathlib `Multiset`, `Finset.sum_le_card_nsmul`, `Finset.abs_sum_le_sum_abs`.
 
 **Checks.**
 
-- *The volume bound is attained.* A good lot of M seeds whose shapes have volume M each has total volume M^2.
+- *When the volume bound is attained.* If some colour has mass 1, the standard shape on M slots of that colour has volume M, 0.6(c) gives a key whose shape is isomorphic to it, hence of volume M (0.1(a)), and a good lot of M copies of that key's seed has total volume M^2. If every colour has mass 0, every shape has volume 0 and so has every good lot: the bound M^2 is sharp for some palettes, not for all.
 
 ### 0.9 Same blocks, piles and reindexings
 
@@ -238,7 +238,7 @@ Route. (b) and (c) from the order on tests and from 0.21(d)–(f): reveals(0) de
 
 Status: (a)–(f) T1. Locator: OAI26lib, API/Tape.lean (Tape, Tape.scene, Tape.blank, Tape.step, Tape.play, Tape.tap, Tape.fare, Invariant.fare_mono, LocalCore.merge, LocalCore.fare_zero, LocalCore.fare_step, LocalCore.fare_tap), API/Scene.lean (reveals_mono, step_le, prod_stitch, step_stitch, stitch_zero, zero_stitch, tap_stitch, clamp_lower, clamp_upper), API/DPI.lean (tap_pair, unmix, LocalCore.dpi), API/Clamp.lean and Price/Marginal.lean (Clamp.mono, Clamp.map).
 
-*Needs:* §§0.21, 0.3, 0.4 and 0.9; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1.
+*Needs:* §§0.21, 0.3, 0.4, 0.7 and 0.9; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1.
 
 **Checks.**
 
@@ -368,7 +368,7 @@ Route. (a) The zero law of LocalCore on the empty context; 0.9(b); the noop law.
 
 Status: (a)–(f) T1. Locator: OAI26lib, Price/Bounds.lean (zero_right, zero_left, cost_nil, cold_nil, cold_same, cold_sub, sum_compare, sum_lower, cold_pi), Price/Blank.lean (blank_bound, step_unit, step_upper, step_range, tap_nn, tap_cool, tap_upper, ent_nn, ent_upper, ent_full, full_range, rate_range, rate_nn), Price/Marginal.lean (marginal, bound) and Price/Rate.lean (werr_nn, toll_nn, toll_le, Lot.bill_nn, Lot.bill_le, we_nn, wr_turn, wr_one, wr_prod, wr_pi, wr_nil, we_turn, we_one, we_prod, we_pi, we_nil).
 
-*Needs:* §§0.6, 0.8, 0.9, 0.10, 0.11 and 0.12.
+*Needs:* §§0.6, 0.7, 0.8, 0.9, 0.10, 0.11 and 0.12.
 
 **Checks.**
 
@@ -387,7 +387,7 @@ Route. (a) Data processing (0.10(e)) on c ⊔ y.ctx; drop the zeros (0.18(a)); `
 
 Status: (a)–(d) T1. Locator: OAI26lib, Price/Exchange.lean (Sound.tap_const, Sound.ent_diff, Sound.exchange, Sound.contaminate, Sound.diff_lower), Price/Fog.lean (Sound.fog, Coupon.ask_eq, Sound.ask), Price/BatchAsk.lean (Coupon.saw_pi, Sound.ask_pi) and Price/Discrepancy.lean (Sound.proj_exchange).
 
-*Needs:* §§0.9, 0.10 and 0.18.
+*Needs:* §§0.9, 0.10, 0.12 and 0.18.
 
 **Checks.**
 
@@ -419,7 +419,7 @@ A code of volume 3 (0.1); a fork without arguments and children of depth 1 (0.2)
 
 ### Dependencies
 
-0.1 needs PressureLawsAndTaggedPackets §1.6. 0.2 needs 0.1. 0.21 needs PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.3 needs 0.1 and 0.21 and PressureLawsAndTaggedPackets §1.6. 0.4 needs 0.1, 0.2 and 0.3 and PressureLawsAndTaggedPackets §1.6. 0.5 needs only the libraries. 0.6 needs 0.1, 0.4 and 0.5. 0.7 needs 0.1–0.6 and PressureLawsAndTaggedPackets §1.6. 0.8 needs 0.1, 0.2 and 0.7. 0.9 needs 0.1, 0.3, 0.4 and 0.8, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.10 needs 0.21, 0.3, 0.4 and 0.9, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.11 needs 0.4, 0.6, 0.7 and 0.8. 0.12 needs 0.4, 0.5, 0.6, 0.7 and 0.11. 0.14 needs 0.2, 0.5, 0.7 and 0.8. 0.15 needs 0.7, 0.8, 0.9, 0.10 and 0.14. 0.17 needs 0.5, 0.7, 0.8, 0.14 and 0.15 and ConvexAnalysisAndDuality §1.5. 0.18 needs 0.6, 0.8, 0.9, 0.10, 0.11 and 0.12. 0.19 needs 0.9, 0.10 and 0.18. 0.20 needs 0.5, 0.9, 0.12, 0.18 and 0.19.
+0.1 needs PressureLawsAndTaggedPackets §1.6. 0.2 needs 0.1. 0.21 needs PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.3 needs 0.1 and 0.21 and PressureLawsAndTaggedPackets §1.6. 0.4 needs 0.1, 0.2 and 0.3 and PressureLawsAndTaggedPackets §1.6. 0.5 needs only the libraries. 0.6 needs 0.1, 0.4 and 0.5. 0.7 needs 0.1–0.6 and PressureLawsAndTaggedPackets §1.6. 0.8 needs 0.1, 0.2, 0.6 and 0.7. 0.9 needs 0.1, 0.3, 0.4 and 0.8, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.10 needs 0.21, 0.3, 0.4, 0.7 and 0.9, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.11 needs 0.4, 0.6, 0.7 and 0.8. 0.12 needs 0.4, 0.5, 0.6, 0.7 and 0.11. 0.14 needs 0.2, 0.5, 0.7 and 0.8. 0.15 needs 0.7, 0.8, 0.9, 0.10 and 0.14. 0.17 needs 0.5, 0.7, 0.8, 0.14 and 0.15 and ConvexAnalysisAndDuality §1.5. 0.18 needs 0.6, 0.7, 0.8, 0.9, 0.10, 0.11 and 0.12. 0.19 needs 0.9, 0.10, 0.12 and 0.18. 0.20 needs 0.5, 0.9, 0.12, 0.18 and 0.19.
 
 ## Layer 1: States of a wallet bank and their geometry
 
@@ -631,7 +631,7 @@ Statements. Let x be near the seal.
 - **(c)** If every ws_v is a warm-up at x, pre_(x,ws) is a pre-quote at x.
 - **(d)** A pre-quote at x under which every hot joint of B adds is quoted for B (§0.14(b)).
 
-Route, in the library's steps. (a) Alignment, the compatibility of masks with products and reindexings, and equal values of reindexed blocks turn each price of p on a small block into the cold value of the masked block. The rate bounds come from §§2.5(a) and 2.7(f). Cut comes from the witnesses of the known forks at x (§2.5), whose errors `1/T^300 + vol/G^60` lie below 1/M and below the slack. Adds on cold joints comes from the bound on atoms of §2.7(f). The last bound is the blank law of §0.18(c). (b) Each clause is kept by blends of tables (§0.17(b)). (c) The soundness laws noop, core and invariant of w_x, with the warm-up kept idle, give the laws of a table on small contexts; Blanket's bound comes from the marginal law (§0.18(e)) with §2.5(a); Prices comes from (a), and its convex-hull clause from the law honors of w_x (§0.12(d)): ink ≤ H, warm-ups of at most H slots, and agreement of p with the masked quotes on blocks fitting the menu. (d) (a) supplies Cut and Adds on cold joints; the remaining clauses of Quoted are those of a pre-quote.
+Route, in the library's steps. (a) Alignment, the compatibility of masks with products and reindexings, and equal values of reindexed blocks turn each price of p on a small block into the cold value of the masked block. The rate bounds come from §§2.5(a) and 2.7(f). Cut comes from the witnesses of the known forks at x (§2.5), with the stamp errors of §2.5(a) and the bound on sums of rkey above: its two rate clauses hold with error at most `1/T^300 ≤ 1/M`, since the rate clause of a witness carries no volume term, and its two absorption clauses (minusK and minusI) hold with error at most `1/T^300 + vol/G^60`, below `slack(vol) = 1/M + vol/G`. Adds on cold joints comes from the bound on atoms of §2.7(f). The last bound is the blank law of §0.18(c). (b) Each clause is kept by blends of tables (§0.17(b)). (c) The soundness laws noop, core and invariant of w_x, with the warm-up kept idle, give the laws of a table on small contexts; Blanket's bound comes from the marginal law (§0.18(e)) with §2.5(a); Prices comes from (a), and its convex-hull clause from the law honors of w_x (§0.12(d)): ink ≤ H, warm-ups of at most H slots, and agreement of p with the masked quotes on blocks fitting the menu. (d) (a) supplies Cut and Adds on cold joints; the remaining clauses of Quoted are those of a pre-quote.
 
 Status: definitions; (a)–(d) T2: the statements are exact, the routes give the library's steps in order, and the numerical side conditions are the library's. Locator: OAI26lib, Quote/Aligned.lean (Seal.Aligned, Aligned.rate, Aligned.rkey, Aligned.cut, Aligned.joint, Aligned.upper), Quote/Masking.lean (Wallet.spread, Sound.spread_cold, Sound.spread_core), Quote/Mapped.lean (map_diff, map_minusK, map_minusI, map_proj) and Quote/Pre.lean (Seal.Pre, pre_convex, Pre.quote, Seal.pre, Warming, Near.blanket, Near.prices, Near.pre).
 
@@ -793,7 +793,7 @@ Route. (a) risk is subadditive over fusion (§0.20(c)); in frame, input and resu
 
 Status: definitions; (a)–(d) T1. Locator: OAI26lib, Execute/Represents.lean (Represents, Frame), Execute/Split.lean (Op, Action, Priced, Covered, fusion), Execute/Piece.lean (priced_stub, priced_carry, priced_fork, priced_job), Execute/Resets.lean (charge, resets, Near.charge, charge_nn), Execute/Batch.lean (batch, batch_act, batch_cover) and Execute/Deck.lean (SlotList.deck).
 
-*Needs:* §§0.4, 0.9, 0.11, 0.14, 0.15, 0.20, 1.1, 2.5, 2.7 and 4.11.
+*Needs:* §§0.4, 0.9, 0.11, 0.14, 0.15, 0.17, 0.19, 0.20, 1.1, 2.5, 2.7 and 4.11.
 
 **Checks.**
 
@@ -817,7 +817,7 @@ Route. (a) Alignment turns the payoffs into wallet values, with sums of rkey wit
 
 Status: definitions; (a)–(e) T1. Locator: OAI26lib, Execute/Proceeds.lean (Wallet.face, sale, proceeds, Aligned.sale, Aligned.proceeds, Near.proceeds_mono), Execute/Resets.lean (Aligned.slow, Aligned.resets), Execute/Target.lean (row, fast, target, Near.target_anti, Aligned.target, Near.target_batch) and Execute/Rebate.lean (Near.rebate).
 
-*Needs:* §§0.7, 0.12, 0.17, 0.18, 0.20, 1.1, 2.7, 3.8, 3.10, 4.11 and 5.13.
+*Needs:* §§0.7, 0.12, 0.17, 0.18, 0.20, 1.1, 1.2, 2.7, 3.8, 3.10, 4.11 and 5.13.
 
 ### 5.15 Holdings, equity and one act
 
@@ -862,7 +862,7 @@ Route. (a) Token by token, then subadditivity of delta (§0.20(c)). If `credit(t
 
 Status: definitions; (a)–(e) T1. Locator: OAI26lib, Execute/Stock.lean (Wallet.Sound.delta_le, Seal.stock); the file of Execute named after the source's checkpoints, which holds the structure of waypoints with Seal.capital, Seal.allowance, Seal.haze, Seal.allowance_zero, Seal.allowance_mono, Seal.allowance_step, Seal.haze_step, Seal.shortfall and Seal.haze_le; Execute/Run.lean (Seal.run, with the one-step lemma of the run) and Execute/Close.lean (Seal.seed).
 
-*Needs:* §§0.6, 0.11, 0.18, 0.20, 1.2, 2.5, 2.7, 4.11, 4.12, 5.13, 5.14 and 5.15.
+*Needs:* §§0.6, 0.11, 0.17, 0.18, 0.20, 1.2, 2.5, 2.7, 4.11, 4.12, 5.13, 5.14 and 5.15.
 
 **Checks.**
 
@@ -898,7 +898,7 @@ A carry, which costs nothing; the decrement l^2 of the weight against rebate exc
 
 ### Dependencies
 
-5.13 uses §§0.4, 0.9, 0.11, 0.14, 0.15, 0.20, 1.1, 2.5, 2.7 and 4.11. 5.14 uses §§0.7, 0.12, 0.17, 0.18, 0.20, 1.1, 2.7, 3.8, 3.10, 4.11 and 5.13. 5.15 uses §§0.5, 0.9, 0.11, 0.12, 0.20, 1.1, 1.2, 2.5, 2.7 and 5.13. 5.16 uses §§0.6, 0.11, 0.18, 0.20, 1.2, 2.5, 2.7, 4.11, 4.12, 5.13, 5.14 and 5.15. 5.17 uses §§0.6, 0.7, 0.12, 0.14, 0.17, 0.18, 0.19, 0.20, 1.2, 2.5, 2.7, 4.11, 4.12, 5.14, 5.15 and 5.16.
+5.13 uses §§0.4, 0.9, 0.11, 0.14, 0.15, 0.17, 0.19, 0.20, 1.1, 2.5, 2.7 and 4.11. 5.14 uses §§0.7, 0.12, 0.17, 0.18, 0.20, 1.1, 1.2, 2.7, 3.8, 3.10, 4.11 and 5.13. 5.15 uses §§0.5, 0.9, 0.11, 0.12, 0.20, 1.1, 1.2, 2.5, 2.7 and 5.13. 5.16 uses §§0.6, 0.11, 0.17, 0.18, 0.20, 1.2, 2.5, 2.7, 4.11, 4.12, 5.13, 5.14 and 5.15. 5.17 uses §§0.6, 0.7, 0.12, 0.14, 0.17, 0.18, 0.19, 0.20, 1.2, 2.5, 2.7, 4.11, 4.12, 5.14, 5.15 and 5.16.
 
 ## Comparison with the manuscript
 
