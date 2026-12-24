@@ -10,4 +10,4 @@ One proof route is as follows. (ii) X is nonempty, so it has a rational point x,
 
 - For X = P¹_k, G = `∐_{d∈ℤ}` Spec k (§2.1) and G⁰ = Spec k, proper.
 - For an elliptic curve E over k with origin O, G⁰ ≅ E is proper; over k algebraically closed the family O(Δ − {O} × E) on E × E restricts to O([t] − [O]) on E × {t} and to O_E at t = O, so one family joins every degree-zero class to O_E.
-- For a nodal rational proper curve with one node, H⁰(X, O_X) = k and G⁰ = G_m (§2.1), which is not proper: smoothness (or normality) of X is needed in (i).
+- For a proper rational curve with one node whose two tangent directions are rational, such as the plane cubic y² + xy = x³, H⁰(X, O_X) = k and G⁰ = G_m (§2.1), which is not proper (with conjugate tangent directions G⁰ is a one-dimensional non-split torus, not proper either): smoothness (or normality) of X is needed in (i).

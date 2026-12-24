@@ -5,7 +5,9 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Basic
+public import TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
+public import TauCeti.AlgebraicGeometry.Cohomology.Pullback
 public import TauCeti.AlgebraicGeometry.LineBundle.Degree
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 public import TauCeti.AlgebraicGeometry.Morphisms.Projective
@@ -27,7 +29,9 @@ Headline theorems stated here (README section, Lean name):
   the representing predicate `Represents` of 1.2 and its parts `IsAlgebraicallyTrivial`,
   `IsNeutral`, `IsBased` and `IsPrimitive`.
 * 2.4 (a), `exists_lieEquiv_cohomology_one` (the Lie algebra of a representing group is
-  `H¹(X, O_X)`), on `dualNumberPoint`, `reduction` and `lieScalar` of 1.1.
+  `H¹(X, O_X)`), on `dualNumberPoint`, `reduction` and `lieScalar` of 1.1; 2.4 (b),
+  `exists_lieEquiv_cohomology_one_natural` (these isomorphisms chosen for all representing pairs at
+  once, natural in pointed maps), on the pullback `cohomologyOnePullback` on `H¹(O)`.
 * 2.5 (c′), `exists_zpow_eq_of_eulerDegree_eq_zero` (divisibility of degree-zero classes on a curve
   over an algebraically closed field); 2.5 (c) is its case of `n` nonzero in `k`.
 * 3.6 (a), `exists_abelianQuotient`; 3.6 (b), `exists_comp_eq_zpow_of_isFinite`.
@@ -37,13 +41,7 @@ Headline theorems stated here (README section, Lean name):
   particular 3.8 (a), the input of DivisorClassesOnSurfacesOverFiniteFieldsPartIII, is
   `exists_jacobianRetract` for infinite `k`.
 
-Not statable at the pins, with what each lacks:
-
-* 2.4 (b), the naturality of the isomorphism of 2.4 (a) in pointed maps: it needs a canonical form of
-  that isomorphism, the comparison map built from the units sequence of `X[ε]`, which is the route of
-  2.4 and a construction the library has not made, together with an identification of the cohomology
-  of the pulled-back structure sheaf `u^* O_X` with that of `O_Y`; an existential isomorphism for each
-  pair separately would not express the naturality.
+Every headline theorem of the README is statable at the pins and is stated here.
 -/
 
 @[expose] public section
@@ -182,6 +180,48 @@ theorem exists_lieEquiv_cohomology_one (k : Type u) [Field k] (X : Over (Spec (.
         ∀ (a : k) c, φ (Multiplicative.ofAdd (a • c.toAdd)) = lieScalar a (φ c) := by
   sorry
 
+/-- **2.4 (b).** The pullback `u^* : H¹(X, O_X) → H¹(Y, O_Y)` along a morphism of schemes
+`u : Y → X`: the pullback map on cohomology to `H¹(Y, u^* O_X)`, followed by the map induced by
+the identification `u^* O_X ≅ O_Y`. -/
+def cohomologyOnePullback {X Y : Scheme.{u}} (u : Y ⟶ X) :
+    Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1 →+
+      Scheme.Modules.Cohomology (InvertibleSheaf.trivial Y).obj 1 :=
+  (Scheme.Modules.cohomologyMap (InvertibleSheaf.pullbackTrivialIso u).hom.hom 1).comp
+    (u.cohomologyPullback (InvertibleSheaf.trivial X).obj 1)
+
+/-- **2.4 (b).** The isomorphisms of 2.4 (a) can be chosen for all varieties with a rational point
+and all representing pairs at once, as one family of maps each with the three clauses of 2.4 (a),
+so that they are natural in pointed maps: for `(Y, y)` represented by `E` with family `Q`, a
+morphism `u : Y → X` with `u(y) = x` and a homomorphism `g : D → E` compatible with `u`, that is
+`(1 × g)^* Q = (u × 1)^* P` on `Y ×_k D`, the image of `u^* c` is `g` applied to the image of `c`,
+so `Lie(g)` corresponds to `u^*` on `H¹(O)` (KLE05, Theorem 5.11 and its proof, for the units
+sequence). -/
+theorem exists_lieEquiv_cohomology_one_natural (k : Type u) [Field k] :
+    ∃ φ : ∀ (X : Over (Spec (.of k))) [IsSeparated X.hom] [LocallyOfFiniteType X.hom]
+        [QuasiCompact X.hom] (x : 𝟙_ (Over (Spec (.of k))) ⟶ X) (D : Over (Spec (.of k)))
+        [GrpObj D] [IsCommMonObj D] (P : LineBundleClass (X ⊗ D).left), Represents X x D P →
+        (Multiplicative (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X.left).obj 1) →*
+          (dualNumberPoint k ⟶ D)),
+      (∀ (X : Over (Spec (.of k))) [IsSeparated X.hom] [LocallyOfFiniteType X.hom]
+          [QuasiCompact X.hom] (x : 𝟙_ (Over (Spec (.of k))) ⟶ X) (D : Over (Spec (.of k)))
+          [GrpObj D] [IsCommMonObj D] (P : LineBundleClass (X ⊗ D).left)
+          (hP : Represents X x D P),
+          Function.Injective (φ X x D P hP) ∧
+            (∀ v, reduction v = 1 ↔ v ∈ Set.range (φ X x D P hP)) ∧
+            ∀ (a : k) c, φ X x D P hP (Multiplicative.ofAdd (a • c.toAdd)) =
+              lieScalar a (φ X x D P hP c)) ∧
+      ∀ (X Y : Over (Spec (.of k))) [IsSeparated X.hom] [LocallyOfFiniteType X.hom]
+        [QuasiCompact X.hom] [IsSeparated Y.hom] [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom]
+        (x : 𝟙_ (Over (Spec (.of k))) ⟶ X) (y : 𝟙_ (Over (Spec (.of k))) ⟶ Y)
+        (D E : Over (Spec (.of k))) [GrpObj D] [IsCommMonObj D] [GrpObj E] [IsCommMonObj E]
+        (P : LineBundleClass (X ⊗ D).left) (Q : LineBundleClass (Y ⊗ E).left)
+        (hP : Represents X x D P) (hQ : Represents Y y E Q) (u : Y ⟶ X) (g : D ⟶ E)
+        [IsMonHom g], y ≫ u = x →
+        LineBundleClass.pullback (Y ◁ g).left Q = LineBundleClass.pullback (u ▷ D).left P →
+        ∀ c, φ Y y E Q hQ (Multiplicative.ofAdd (cohomologyOnePullback u.left c.toAdd)) =
+          φ X x D P hP c ≫ g := by
+  sorry
+
 /-- **2.5 (c′).** On a smooth projective connected curve over an algebraically closed field, every
 class of degree zero is divisible by every nonzero integer; 2.5 (c) is the case of `n` nonzero in
 `k`. -/
@@ -196,7 +236,7 @@ theorem exists_zpow_eq_of_eulerDegree_eq_zero (k : Type u) [Field k] [IsAlgClose
 
 /-- **3.6 (a).** A proper, geometrically connected commutative group scheme over a field is
 projective and maps onto an abelian variety by a finite, flat, surjective and universally injective
-homomorphism (Brion, Theorem 5.2.2). -/
+homomorphism (Brion, Theorem 5.2.2 and its proof, and Proposition 2.9.2). -/
 theorem exists_abelianQuotient (k : Type u) [Field k] (D : Over (Spec (.of k))) [GrpObj D]
     [IsCommMonObj D] [IsProper D.hom] [GeometricallyConnected D.hom] :
     IsProjective D.hom ∧

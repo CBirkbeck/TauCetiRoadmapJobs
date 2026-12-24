@@ -32,10 +32,10 @@ along exactly one morphism `T → D`. The headline theorems are these.
   sections through a point; over a finite field Poonen's Bertini theorem gives them.
 
 It rests on the Picard scheme of a proper variety in AlgebraicModuliForArithmeticGeometryPartII, which
-gains properness of its identity component and one-family algebraic triviality; on group schemes over a
-field in GroupSchemesOverABase, which gains the abelian quotient of a proper group scheme by a power of
+proves properness of its identity component and one-family algebraic triviality; on group schemes over a
+field in GroupSchemesOverABase, which proves the abelian quotient of a proper group scheme by a power of
 Frobenius; on Jacobians and dual abelian varieties in JacobianChallenge; and on Bertini's theorem in
-SchemeAndStackFoundations and NeronModelsAndSemistableAbelianVarieties, which gain hypersurface sections
+SchemeAndStackFoundations and NeronModelsAndSemistableAbelianVarieties, which prove hypersurface sections
 through a rational point, over finite fields too, and pointed curve sections with finite restriction of
 Picard varieties.
 
@@ -287,7 +287,8 @@ fpqc descent outside the cited sections enters.
 
 *Needs:* §1.2; AlgebraicModuliForArithmeticGeometryPartII §§2.1 and 2.2; AlgebraicModuliForArithmeticGeometry
 §7.6.1a; ComplexComparisonPartII §C3.2f.1; GroupSchemesOverABase §4.6; SchemeAndStackFoundations §§0.11 and
-2.6; AlgebraicModuliForArithmeticGeometryPartII Layer 2; Tau Ceti `TauCeti.AlgebraicGeometry.picardScheme`.
+2.6; AlgebraicModuliForArithmeticGeometryPartII Layer 2 (properness of the Picard variety and algebraic
+triviality by one family); Tau Ceti `TauCeti.AlgebraicGeometry.picardScheme`.
 
 **Checks.**
 
@@ -307,8 +308,14 @@ representing `(X, x)` with family `P` (no further hypothesis). Prove:
 - (a) `exists_lieEquiv_cohomology_one`: there is a `k`-linear isomorphism `Lie(D) ≅ H¹(X, O_X)`; in Lean,
   an injective additive map from `H¹(X, O_X)` to the `k[ε]`-points of `D` whose image is the kernel of
   `reduction` and which carries `a·c` to `lieScalar a` of the image of `c`;
-- (b) the isomorphisms of (a) given by the route below are natural: for `(Y, y)`, `E`, `Q`, `u`, `g` as in
-  §1.2 (c) (iii), they carry `Lie(g) : Lie(D) → Lie(E)` to `u^* : H¹(X, O_X) → H¹(Y, O_Y)`.
+- (b) `exists_lieEquiv_cohomology_one_natural`: the isomorphisms of (a) given by the route below are
+  natural: for `(Y, y)`, `E`, `Q`, `u`, `g` as in §1.2 (c) (iii), they carry `Lie(g) : Lie(D) → Lie(E)` to
+  the pullback `u^* : H¹(X, O_X) → H¹(Y, O_Y)` (`cohomologyOnePullback`: pullback on cohomology to
+  `H¹(Y, u^*O_X)`, then the map induced by the identification `u^*O_X ≅ O_Y`). In Lean, one family of
+  maps, indexed by all varieties with a rational point and all pairs representing them, each with the
+  clauses of (a), such that the image of `u^*c` under the map for `(Y, y, E, Q)` is `g` applied to the
+  image of `c` under the map for `(X, x, D, P)`. The clauses of (a) are part of the statement: the family
+  of trivial maps alone satisfies the naturality.
 
 In particular `dim_k Lie(D) = h¹(X, O_X)` for every such `X`, both sides read as `0` when infinite; for
 `X` smooth and proper, where the Picard scheme exists, this is the classical computation of its tangent
@@ -327,7 +334,9 @@ sequence under pullback along `u × 1`. For `X` proper this is the case `X ⊂ X
 statement `picard_infinitesimal_lifting` of AlgebraicModuliForArithmeticGeometry §7.3 (for `X` smooth and
 proper, SchemeAndStackFoundations §4.6; for curves, JacobianChallenge §D.6).
 
-*Needs:* §§1.1 and 1.2; SchemeAndStackFoundations §§2.3 and 2.11; JacobianChallenge §A.1.
+*Needs:* §§1.1 and 1.2; SchemeAndStackFoundations §§2.3 and 2.11; JacobianChallenge §A.1; Tau Ceti
+`AlgebraicGeometry.Scheme.Hom.cohomologyPullback`, `TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyMap`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackTrivialIso`.
 
 **Checks.**
 
@@ -337,9 +346,11 @@ proper, SchemeAndStackFoundations §4.6; for curves, JacobianChallenge §D.6).
   both of dimension `2`.
 - For the Enriques surface of the Checks of §2.3, `Lie(μ₂) = k` although `μ₂(k) = 1`: the isomorphism
   sees the non-reduced structure of `D`.
-- *Smoothness of `X` is not used.* For the nodal cubic with a smooth rational point,
-  `D = 𝔾_m` (AlgebraicModuliForArithmeticGeometryPartII §2.1) and `Lie(𝔾_m) = k`, while `h¹(X, O_X) = 1`,
-  the arithmetic genus.
+- *Smoothness of `X` is not used.* For the nodal cubic `y² + xy = x³`, whose node at the origin has the
+  two rational tangent directions `y = 0` and `y = −x` in every characteristic, with its smooth rational
+  point at infinity, `D = 𝔾_m` (AlgebraicModuliForArithmeticGeometryPartII §2.1) and `Lie(𝔾_m) = k`, while
+  `h¹(X, O_X) = 1`, the arithmetic genus. (A node with conjugate tangent directions gives a
+  one-dimensional non-split torus instead, with the same two values.)
 
 ### 2.5 Degree-zero classes on a pointed curve
 
@@ -372,7 +383,8 @@ does `g`. (c′) and (c): `X` has a rational point, and by (a) its degree-zero c
 for every `n ≠ 0` (JacobianChallenge §E.7), hence onto on `k`-points.
 
 *Needs:* §§1.1 and 1.2; JacobianChallenge §§A.3, D.4, D.5, D.6, D.7 and E.7;
-AlgebraicModuliForArithmeticGeometryPartII Layer 2.
+AlgebraicModuliForArithmeticGeometryPartII Layer 2 (properness of the Picard variety and algebraic
+triviality by one family).
 
 **Checks.**
 
@@ -386,17 +398,17 @@ AlgebraicModuliForArithmeticGeometryPartII Layer 2.
 ### Examples
 
 Projective space and curves (`D = Spec k` for `ℙⁿ`, the curve itself for an elliptic curve); products of
-elliptic curves; an Enriques surface in characteristic `2` with non-reduced `D = μ₂`; the nodal cubic,
-whose representing group `𝔾_m` is not proper.
+elliptic curves; an Enriques surface in characteristic `2` with non-reduced `D = μ₂`; the nodal cubic
+`y² + xy = x³`, whose representing group `𝔾_m` is not proper.
 
 ### Dependencies
 
-§2.3 uses §1.2, AlgebraicModuliForArithmeticGeometryPartII §§2.1 and 2.2 and
-AlgebraicModuliForArithmeticGeometryPartII Layer 2, AlgebraicModuliForArithmeticGeometry §7.6.1a,
-ComplexComparisonPartII §C3.2f.1, GroupSchemesOverABase §4.6 and SchemeAndStackFoundations §§0.11 and 2.6.
-§2.4 uses §§1.1 and 1.2, SchemeAndStackFoundations §§2.3 and 2.11 and JacobianChallenge §A.1. §2.5 uses
-§§1.1 and 1.2, JacobianChallenge §§A.3, D.4–D.7 and E.7 and AlgebraicModuliForArithmeticGeometryPartII
-Layer 2.
+§2.3 uses §1.2, AlgebraicModuliForArithmeticGeometryPartII §§2.1, 2.2 and 2.13,
+AlgebraicModuliForArithmeticGeometry §7.6.1a, ComplexComparisonPartII §C3.2f.1, GroupSchemesOverABase §4.6
+and SchemeAndStackFoundations §§0.11 and 2.6.
+§2.4 uses §§1.1 and 1.2, SchemeAndStackFoundations §§2.3 and 2.11, JacobianChallenge §A.1 and the Tau Ceti
+pullback on cohomology. §2.5 uses §§1.1 and 1.2, JacobianChallenge §§A.3, D.4–D.7 and E.7 and
+AlgebraicModuliForArithmeticGeometryPartII §2.13.
 
 ## Layer 3: Abelian quotients, finite curve sections and Jacobian retracts
 
@@ -433,7 +445,7 @@ quasi-inverses there is `s : R → Q` with `s ∘ φ = n′·1_Q`, `n′ ≠ 0`.
 
 *Needs:* §1.1; GroupSchemesOverABase §§4.1, 4.5, 4.6 and 4.9; JacobianChallenge §§E.2 and E.7;
 ModularCurves §0.2; SchemeAndStackFoundations §1.17; AbelianSchemesAndArithmeticModuli §§A3.1, A6.3 and
-A6.5; GroupSchemesOverABase Layer 4.
+A6.5; GroupSchemesOverABase Layer 4 (Frobenius images and abelian quotients of proper group schemes).
 
 **Checks.**
 
@@ -467,7 +479,7 @@ sections is the one of MILJV, Theorem 10.1 and its proof, pp. 198–200.
 
 *Needs:* §§1.2, 2.3 and 2.4; SchemeAndStackFoundations §0.11; Mathlib
 `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`; NeronModelsAndSemistableAbelianVarieties
-Layer 3; AlgebraicModuliForArithmeticGeometryPartII Layer 2.
+Layer 3 (pointed curve sections and finite restriction of Picard varieties).
 
 **Checks.**
 
@@ -510,7 +522,8 @@ of homomorphisms on points. (b) Take `D` of §2.3 with its quotient `q` of §3.6
 numerically trivial, hence a point of `Pic^τ_(X/k)` (AlgebraicModuliForArithmeticGeometryPartII §2.5),
 which is of finite type; its component group `Pic^τ/Pic⁰` is a finite étale group
 (GroupSchemesOverABase §4.8) whose `K`-points are killed by its rank `n`, so `n·L` lies in `Pic⁰(K)`, the
-image of the evaluation (§§2.3 and 1.2 (c) (vi)). (c) §3.7 and §3.6 (b) give `r : E → D` with
+image of the evaluation (§§2.3 and 1.2 (c) (vi), with AlgebraicModuliForArithmeticGeometryPartII
+§2.13 (ii)). (c) §3.7 and §3.6 (b) give `r : E → D` with
 `r ∘ g₀ = n₁·1_D`, and (b) an `m` bringing torsion classes into `D(K)`; put
 `f = m·(evaluation of P) ∘ r(K) ∘ (the retraction for (C, p))`. For torsion `L` with `m·L` the evaluation
 of `d ∈ D(K)`, compatibility of `g₀` with `u` gives that `u′^*(m·L)` is the evaluation of `g₀(d)`, so
@@ -519,7 +532,7 @@ curve section is the theorem of MILJV, Theorem 10.1, p. 198.
 
 *Needs:* §§1.1, 1.2, 2.3, 2.4, 2.5, 3.6 and 3.7; AlgebraicModuliForArithmeticGeometryPartII §2.5;
 GroupSchemesOverABase §4.8; JacobianChallenge §§E.3 and E.4; AlgebraicModuliForArithmeticGeometryPartII
-Layer 2; GroupSchemesOverABase Layer 4; NeronModelsAndSemistableAbelianVarieties Layer 3.
+Layer 2 (properness of the Picard variety and algebraic triviality by one family).
 
 **Checks.**
 
@@ -544,14 +557,16 @@ Prove:
 
 §§3.7, 3.8 (a) and 3.8 (c) are the cases where `k` is infinite.
 
-Route. The routes of §§3.7 and 3.8, with NeronModelsAndSemistableAbelianVarieties §3.15 (a′) and (b′) in
-place of (a) and (b): over a finite field the curve section is cut out one hypersurface section at a time
-by Poonen's Bertini theorem with a Taylor condition at the rational point (SchemeAndStackFoundations
-§4.26 (p′); POO04, Theorem 1.2, p. 2), the degree at each step chosen after the previous section.
+Route. The routes of §§3.7 and 3.8, with NeronModelsAndSemistableAbelianVarieties §3.15 (a′) in place of
+(a): over a finite field the curve section is cut out one hypersurface section at a time by Poonen's
+Bertini theorem with a Taylor condition at the rational point (SchemeAndStackFoundations §4.26 (p′);
+POO04, Theorem 1.2, p. 2), the degree at each step chosen after the previous section.
 
 *Needs:* §§1.2, 2.3, 2.4, 2.5, 3.6 and 3.8; SchemeAndStackFoundations §0.11; Mathlib
 `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`; JacobianChallenge §§E.3 and E.4;
-NeronModelsAndSemistableAbelianVarieties Layer 3; SchemeAndStackFoundations Layer 4.
+NeronModelsAndSemistableAbelianVarieties Layer 3 (pointed curve sections and finite restriction of Picard
+varieties); SchemeAndStackFoundations Layer 4 (Bertini theorems through a rational point and over finite
+fields).
 
 **Checks.**
 
@@ -572,9 +587,9 @@ finiteness for a non-injective `H¹`); an elliptic curve as its own Jacobian ret
 §3.6 uses §1.1, GroupSchemesOverABase §§4.1, 4.5, 4.6, 4.9 and 4.10, JacobianChallenge §§E.2 and E.7,
 ModularCurves §0.2, SchemeAndStackFoundations §1.17 and AbelianSchemesAndArithmeticModuli §§A3.1, A6.3
 and A6.5. §3.7 uses §§1.2, 2.3 and 2.4, SchemeAndStackFoundations §0.11,
-NeronModelsAndSemistableAbelianVarieties §3.15 and AlgebraicModuliForArithmeticGeometryPartII §2.13.
+NeronModelsAndSemistableAbelianVarieties §3.15.
 §3.8 uses §§1.1–3.7, AlgebraicModuliForArithmeticGeometryPartII §§2.5 and 2.13, GroupSchemesOverABase
-§§4.8 and 4.10, JacobianChallenge §§E.3 and E.4, and NeronModelsAndSemistableAbelianVarieties §3.15.
+§4.8 and JacobianChallenge §§E.3 and E.4.
 §3.9 uses §§1.2, 2.3–2.5, 3.6 and 3.8, SchemeAndStackFoundations §§0.11 and 4.26, JacobianChallenge §§E.3
 and E.4, and NeronModelsAndSemistableAbelianVarieties §3.15.
 
@@ -725,6 +740,12 @@ a statement of fpqc descent or Weil restriction, or a joint statement as a hypot
 - `TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology` (AlgebraicGeometry/Cohomology/Basic.lean), a
   `k`-vector space for a scheme over `k` (AlgebraicGeometry/Cohomology/Module/Base.lean): the cohomology
   of modules.
+- `AlgebraicGeometry.Scheme.Hom.cohomologyPullback` (AlgebraicGeometry/Cohomology/Pullback.lean), the
+  pullback `Hⁿ(X, M) → Hⁿ(Y, g^*M)` along `g : Y → X`;
+  `TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyMap` (AlgebraicGeometry/Cohomology/LongExactSequence.lean),
+  the map on cohomology induced by a map of modules; and
+  `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackTrivialIso` (AlgebraicGeometry/LineBundle/Functoriality.lean),
+  `g^*O_X ≅ O_Y`: together the pullback `u^*` on `H¹(O)` of §2.4 (b).
 - `TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree` (AlgebraicGeometry/LineBundle/Degree.lean): the
   degree.
 - `TauCeti.AlgebraicGeometry.IsProjective` (AlgebraicGeometry/Morphisms/Projective.lean): projective
@@ -755,7 +776,7 @@ union of open quasi-projective subschemes, compatible with field extension), §2
 (properness of the Picard variety and algebraic triviality by one family: for `X` proper over `k` with
 `H⁰(X, O_X) = k`, (i) the identity component of `Pic_(X/k)` is proper when `X` is smooth, and (ii) over
 an algebraically closed field its rational points are the classes joined to `O_X` by one family over a
-connected scheme of finite type), for §§2.3, 2.5, 3.7 and 3.8.
+connected scheme of finite type), for §§2.3, 2.5 and 3.8.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
@@ -789,9 +810,10 @@ through `x` with smooth zero scheme), for §3.9 and through NeronModelsAndSemist
 ### From TauCetiRoadmap.NeronModelsAndSemistableAbelianVarieties
 
 §3.10 (`JacobianIsogenyFactor`, named in Scope), and §3.15 (pointed curve sections and finite restriction
-of Picard varieties: a smooth projective geometrically connected curve through `x` with `u^*` injective on
-`H¹(O)`, over every field, and the finiteness of the induced homomorphism of Picard varieties), for §§3.7,
-3.8 and 3.9.
+of Picard varieties): its clause (a), a smooth projective geometrically connected curve through `x` with
+`u^*` injective on `H¹(O)` over an infinite field, for §3.7, and its clause (a′), the same over every
+field, for §3.9. Its clauses (b) and (b′) state the finiteness of the induced homomorphism on the Picard
+schemes themselves; §3.7 repeats their argument for an arbitrary representing pair.
 
 ### From TauCetiRoadmap.JacobianChallenge
 
@@ -814,7 +836,8 @@ biduality), §E.7 (multiplication by `n ≠ 0` is finite, flat and surjective).
   FGA Explained*, Math. Surveys Monogr. 123, AMS, 2005; arXiv:math/0504020v1, numbering and pages cited:
   Theorem 5.4 (p. 37), Remark 5.6 and Exercise 5.7 (p. 39), Definition 5.9 (p. 41), Proposition 5.10
   (pp. 41–42), Theorem 5.11 with (5.11.1) and (5.11.2) (pp. 42–43).
-- **BRI16** — Michel Brion, *Some structure theorems for algebraic groups*, Proc. Sympos. Pure Math.;
+- **BRI16** — Michel Brion, *Some structure theorems for algebraic groups*, Proc. Sympos. Pure Math. 94
+  (2017);
   arXiv:1509.03059v3, numbering and pages cited: Lemma 2.9.1 and Proposition 2.9.2 (p. 26), Theorem 5.2.2
   and its proof (pp. 44–45).
 - **POO04** — Bjorn Poonen, *Bertini theorems over finite fields*, Ann. of Math. 160 (2004), 1099–1127;
