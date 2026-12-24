@@ -206,7 +206,7 @@
      "id": "1.5",
      "kind": "theorem",
      "name": "Radio.Seeded.routed",
-     "statement": "Routed, the tag and depth transfers, the window lemma; Seeded (the prefix relation of PressureLawsAndTaggedPacketsPartVII 3.8(a) with seed precision 32 − log ε) gives Routed(true, m, L, a, b, c, ε; p, (c)_i, x; y) under Scale, Fit(a, b), Fit(a, c), 0 < ε ≤ 1, a_c + εa ≤ a_b, b_b + εa ≤ b_c, with its collapse at a decoder at 2; Chord (the lane upshot of PressureLawsAndTaggedPacketsPartIX 4.10(b)) gives Routed(soft, m, L, a, b, b, e^(−g); …) and ties y − z; resolution; collapse of a chord under PrismAPI with a valid layout.",
+     "statement": "Routed, the tag and depth transfers, the window lemma; Seeded (the prefix relation of PressureLawsAndTaggedPacketsPartVII 3.8(a) with seed precision 32 − log ε) gives Routed(true, m, L, a, b, c, ε; p, (c)_i, x; y) under Scale, Fit(a, b), Fit(a, c), 0 < ε ≤ 1, a_c + εa ≤ a_b, b_b + εa ≤ b_c, with its collapse at a decoder at 2; Chord (the lane upshot of PressureLawsAndTaggedPacketsPartIX §4.10(b)) gives Routed(soft, m, L, a, b, b, e^(−g); …) and ties y − z; resolution; collapse of a chord under PrismAPI with a valid layout.",
      "hypotheses": [
       "Scale(m, L, a)",
       "for (e): Fit(a, b), Fit(a, c), 0 < ε ≤ 1, a_c + εa ≤ a_b, b_b + εa ≤ b_c",
