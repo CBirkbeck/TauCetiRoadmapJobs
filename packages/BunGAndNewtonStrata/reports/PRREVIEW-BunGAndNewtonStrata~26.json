@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-BunGAndNewtonStrata~26",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "BunGAndNewtonStrata",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 55 changed lines since 7bbc75a: all in PROGRESS.md, STATUS.md and metadata.toml, brought in by a merge of main; README.md and Suggested.lean unchanged. Checked: the 4 supplier citations of VectorBundlesAndIsocrystals (sections 4.2 and 6.1) and the 7 contract unit titles resolve at this head; the description against the head (91 READMEs and 15 Suggested.lean recounted); core = true; dependency check (0 problems), section check (0 findings), supplier-gap check and elaboration (two sorry warnings only) pass. The previous review had no finding; its format note N01 on untouched text is carried. The seeded sample falls in no changed passage. Fingerprint kinds not verifiable (no fingerprint report).",
+  "text": "949032101980db87",
+  "supplier_gaps": "add"
+ }
+}
