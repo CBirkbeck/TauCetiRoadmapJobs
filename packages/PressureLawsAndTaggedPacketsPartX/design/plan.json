@@ -159,7 +159,7 @@
      "id": "1.4",
      "kind": "theorem",
      "name": "Radio.Decoder.frozen_iff_quiet",
-     "statement": "For a decoder 𝔇 = (π, r) at 2 (a layer structure with r ≥ 1): (a) noise is a channel, hue(𝔇) a hue, hear x on it iff Quiet(x); (b) the laws of port_n (products, doubling 2y ∈ port_(n+r), strictness at squares, the step for π, elements of port_0 that are in hue(𝔇) in every layer), so (port_n) are layers on R decoding (hue, π) in the sense of PressureLawsAndTaggedPacketsPartVII 2.5(a), 3.9(a); (c) levels of hear x, quietness from all levels or from level k·r with 2^k-separation, 2^k·hear x at level k·r; (d) f frozen for hue(𝔇) iff Quiet(f). At every prime p for decoders at p: the same with p in place of 2 and strictness for every m ≥ 2, except the layers clause.",
+     "statement": "For a decoder 𝔇 = (π, r) at 2 (a layer structure with r ≥ 1): (a) noise is a channel, hue(𝔇) a hue, hear x on it iff Quiet(x); (b) the laws of port_n (products, doubling 2y ∈ port_(n+r), strictness at squares, the step for π, elements of port_0 that are in hue(𝔇) in every layer), so (port_n) are layers on R decoding (hue, π) in the sense of PressureLawsAndTaggedPacketsPartVII §§2.5(a) and 3.9(a); (c) levels of hear x, quietness from all levels or from level k·r with 2^k-separation, 2^k·hear x at level k·r; (d) f frozen for hue(𝔇) iff Quiet(f). At every prime p for decoders at p: the same with p in place of 2 and strictness for every m ≥ 2, except the layers clause.",
      "hypotheses": [
       "p = 2 (or every prime p for the general clauses)",
       "a layer structure (π, r, w) with r ≥ 1 on the radio's world"
@@ -206,7 +206,7 @@
      "id": "1.5",
      "kind": "theorem",
      "name": "Radio.Seeded.routed",
-     "statement": "Routed, the tag and depth transfers, the window lemma; Seeded (the prefix relation of PressureLawsAndTaggedPacketsPartVII 3.8(a) with seed precision 32 − log ε) gives Routed(true, m, L, a, b, c, ε; p, (c)_i, x; y) under Scale, Fit(a, b), Fit(a, c), 0 < ε ≤ 1, a_c + εa ≤ a_b, b_b + εa ≤ b_c, with its collapse at a decoder at 2; Chord (the lane upshot of PressureLawsAndTaggedPacketsPartIX §4.10(b)) gives Routed(soft, m, L, a, b, b, e^(−g); …) and ties y − z; resolution; collapse of a chord under PrismAPI with a valid layout.",
+     "statement": "Routed, the tag and depth transfers, the window lemma; Seeded (the prefix relation of PressureLawsAndTaggedPacketsPartVII §3.8(a) with seed precision 32 − log ε) gives Routed(true, m, L, a, b, c, ε; p, (c)_i, x; y) under Scale, Fit(a, b), Fit(a, c), 0 < ε ≤ 1, a_c + εa ≤ a_b, b_b + εa ≤ b_c, with its collapse at a decoder at 2; Chord (the lane upshot of PressureLawsAndTaggedPacketsPartIX §4.10(b)) gives Routed(soft, m, L, a, b, b, e^(−g); …) and ties y − z; resolution; collapse of a chord under PrismAPI with a valid layout.",
      "hypotheses": [
       "Scale(m, L, a)",
       "for (e): Fit(a, b), Fit(a, c), 0 < ε ≤ 1, a_c + εa ≤ a_b, b_b + εa ≤ b_c",
