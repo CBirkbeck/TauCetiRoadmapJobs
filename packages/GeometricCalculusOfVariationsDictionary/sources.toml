@@ -30,7 +30,7 @@ venue = "Acta Mathematica 237"
 doi = "10.4310/acta.2026.v237.n1.a1"
 arxiv = "2201.10204v2"
 locator_scheme = "section"
-locator = "Section 3 (special Q-points, (3.1), the Sobolev class and Dirichlet energy, regular points, frequency function, Theorem 3.7)"
+locator = "Section 3 (special Q-points, (3.1), the Sobolev class and Dirichlet energy, regular points, frequency function, Theorem 3.7); Section 12.4 (the constancy lemma modulo p and nonorientable components)"
 url = "https://arxiv.org/abs/2201.10204v2"
 fetched_from = "https://arxiv.org/pdf/2201.10204v2"
 fetched_at = "2026-12-22T08:19:37Z"
@@ -39,7 +39,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["1.2", "1.5", "1.9", "2.2", "2.3", "2.4"]
+cited_for = ["1.2", "1.5", "1.9", "2.2", "2.3", "2.4", "3.3"]
 
 [[source]]
 id = "DeLellisHirschMarcheseStuvard2022"
@@ -104,7 +104,7 @@ title = "Existence of infinitely many minimal hypersurfaces in positive Ricci cu
 year = 2013
 arxiv = "1311.6501v2"
 locator_scheme = "theorem"
-locator = "Sections 2.1-2.5; Definitions 2.3, 2.4, 2.6, 2.9, 2.10; Proposition 2.7; Lemma 3.2; Section 3.7; Definition 4.1; Remark 4.2; Definition 4.3; Section 4"
+locator = "Sections 2.1-2.5; Definitions 2.3, 2.4, 2.6, 2.9, 2.10; Proposition 2.7; Section 3.1 (isoperimetric choices); Lemma 3.2; Section 3.7; Definition 4.1; Remark 4.2; Definition 4.3; Section 4"
 url = "https://arxiv.org/abs/1311.6501v2"
 fetched_from = "https://arxiv.org/pdf/1311.6501v2"
 fetched_at = "2026-12-22T08:21:50Z"
@@ -372,3 +372,33 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["4.3"]
+
+[[source]]
+id = "DePauwHardt2014"
+authors = "Thierry De Pauw, Robert Hardt"
+title = "Some basic theorems on flat G chains"
+year = 2014
+venue = "Journal of Mathematical Analysis and Applications 418"
+doi = "10.1016/j.jmaa.2014.04.024"
+locator_scheme = "theorem"
+locator = "Theorem 7.6 (the constancy lemma for flat G chains, as DeLellisHirschMarcheseSpolaorStuvard2026 Section 12.4 cites it)"
+url = "https://doi.org/10.1016/j.jmaa.2014.04.024"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.3"]
+
+[[source]]
+id = "Almgren1962"
+authors = "Frederick J. Almgren"
+title = "The homotopy groups of the integral cycle groups"
+year = 1962
+venue = "Topology 1"
+doi = "10.1016/0040-9383(62)90016-2"
+locator_scheme = "theorem"
+locator = "Theorem 2.4 (the isoperimetric lemma, as MarquesNeves2017 Section 3.1 cites it)"
+url = "https://doi.org/10.1016/0040-9383(62)90016-2"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.3"]
