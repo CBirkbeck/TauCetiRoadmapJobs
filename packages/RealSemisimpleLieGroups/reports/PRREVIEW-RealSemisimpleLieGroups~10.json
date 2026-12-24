@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RealSemisimpleLieGroups~10",
+  "head": "ee76a096a2f67a94c32846257df6061869e6339d",
+  "pr": 8513,
+  "folder": "RealSemisimpleLieGroups",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 2,
+  "notes": "review of the change against main: 86 changed lines since 3842257. Checked the supplier addition of §2.6 (Jordan decomposition and projection) and §5.8 (spectral radius formula): the route, the properties of the Jordan projection and every Check recomputed on split, non-split, nonlinear and degenerate cases; Quint 2002 §§II.2.4-II.2.5 (author's copy, venue on EMS Press) and Kostant 1973 Prop. 2.1 read at their locators; the Mathlib declarations of the route and Gelfand's formula opened at the pin; LieGroups Layer 9 citations resolved; seeded sample targets 2.6 and 5.8 checked, the others lie outside the change. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean (unchanged) elaborates with 12 sorry warnings only. Small corrections: Kostant citation for §2.6, a route for the adjoint case of §5.8, three missing list lines, the §5.8 id also added by pull request 6774, and old passages that end Layer 5 at §5.7 (untouched text).",
+  "text": "b93579240f7c9793",
+  "supplier_gaps": "add"
+ }
+}
