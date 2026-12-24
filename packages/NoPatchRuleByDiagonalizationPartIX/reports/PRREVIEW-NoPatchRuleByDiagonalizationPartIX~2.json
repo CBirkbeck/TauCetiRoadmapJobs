@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartIX~2",
+  "head": "e99fe8b8cd74780ec2dbde11db4cec2f0ba0824a",
+  "pr": 8418,
+  "folder": "NoPatchRuleByDiagonalizationPartIX",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review, round 2, same head as round 1 (its C01, C02, N01 unrepaired). README and Suggested.lean read in full; 15 seeded sections and the headline theorems checked against OAI26lib at 25d68c0 (17 files); Layer 0 arithmetic recomputed; exhaustive Checks of 4.1, 4.3, 5.2 recomputed by independent scripts with matching counts; 129 supplier citations resolved at open heads; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with five sorry warnings, one-tactic probe closes none; filed text (board issue 40917) compared, no departure; scope by maintainers' decision 1.",
+  "text": "b2b57e75f35ab0c2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e99fe8b8cd74780ec2dbde11db4cec2f0ba0824a",
+   "head": "b8dec75aadf67e27981f9286cde56c5b0ccb8151",
+   "findings": 2,
+   "lines": 2,
+   "folders": [
+    "NoPatchRuleByDiagonalizationPartIX"
+   ],
+   "corrections": true
+  }
+ }
+}
