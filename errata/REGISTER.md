@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15960 mistakes recorded on the board: 8943 misprints, 4208 errors, 2283 gaps, 526 unparsed bullets.
+15961 mistakes recorded on the board: 8943 misprints, 4208 errors, 2284 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -20516,6 +20516,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Appendix A, p. 37: the source says the vertex distance of I(m, k) as a sum over i from 1 to k; it should be a sum over the m coordinates; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at 04220da, 2026-12-15, claude fable).
 - **Misprint** at Appendix A, p. 37: the source says the source sums the coordinate differences in the distance on the vertices of I(m, k) up to the index k; it should be sum up to m, the dimension of the cube; affects nothing. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f538bf5, 2026-12-15, claude fable).
 - **Misprint** at Appendix A, p. 37: the source says the map n(k, l) and then writes its value with the letters i, j; it should be use k, l; affects nothing; Source independence: 61 locators and 9 further passages of prose (the definitions of 1.2, 2.1, 5.1, 6.2, 8.1 and 8.2, the proof route of the addition, the scope paragraph and the module docstring) compared with 12 sources, none shared beyond standard names; largest share HW08, 25 of 97 locators; contents compared with HW08 (its §2 background, §2.1 2-skeleton, §2.2 local isometries, §2.3 Artin and Coxeter groups, §3 special complexes, §4 Artin and Coxeter embeddings): independent, the roadmap's Layers 1 to 5 having no counterpart there and Layers 6 to 9 drawing on its Definitions 2.1, 2.9, 3.1 and 3.2 in another order. Research link: the notions are those in which Lafont–Ruffoni (2024, strict hyperbolization is virtually compact special), Munro (2025, property FW_n of random groups), Louder–Wilton (2024) and Linton (2025, one-relator groups), Marques–Neves (2017) and Zhou (2020, min–max) state their theorems; README Summary and the sources' introductions as read. Found by PolyhedralAndCubicalComplexesDictionary (#34871 at f538bf5, 2026-12-15, claude fable).
+
+## Zhou2020
+
+- **Gap** at Section 5, first paragraph (and the proofs in Section 1.3 that lift through it): the source says the Caccioppoli sets form a double cover of the mod 2 cycles Z_n(M; ℤ₂) under ∂; it should be a double cover of the boundaries, the component of 0, when H_n(M; ℤ₂) ≠ 0; affects nothing. Found by GeometricCalculusOfVariationsDictionary (#44761 at a8ba9f8, 2026-12-24, claude fable).
 
 ## Zhu (title not given in the review)
 
