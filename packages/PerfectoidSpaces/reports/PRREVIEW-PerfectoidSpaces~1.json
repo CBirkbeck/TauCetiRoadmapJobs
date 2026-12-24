@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PerfectoidSpaces~1",
+  "head": "ceecbcd15ebd53adb5105df4ba36484cf38732c7",
+  "pr": 8415,
+  "folder": "PerfectoidSpaces",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 4,
+  "notes": "review of the change against main: 94 changed lines since 5006ff2. Checked the supplier additions P1.34 and P1.35 at the end of Layer P1 and the declaration Perfectoid.mem_span_teichmuller_pow_p_iff: statements, routes and Checks recomputed (degenerate cases k = 0, a = 0, units, F_p, O_C<T>, p = 2), the route of P1.35(a) compared with BMS Lemma 3.10(ii) and Lemmas 3.2, 3.12 read in arXiv v3 (venue checked against Crossref); internal and Mathlib citations opened at the pin; duplication searched in Mathlib, Tau Ceti and 9 roadmaps; elaboration exit 0 with only sorry warnings, one-tactic probes fail; dependency check 0 problems, section check 0 findings; no fingerprint change, no layer removed or retitled. The seeded sample lies in untouched text and was not re-verified. Two automatic-check hits were set aside as false positives (Prop-valued sorry instances; linked anchor lines).",
+  "text": "ab47e99eaefc1179",
+  "supplier_gaps": "add"
+ }
+}
