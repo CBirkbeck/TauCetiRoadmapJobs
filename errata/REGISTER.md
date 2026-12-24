@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15918 mistakes recorded on the board: 8928 misprints, 4199 errors, 2266 gaps, 525 unparsed bullets.
+15919 mistakes recorded on the board: 8929 misprints, 4199 errors, 2266 gaps, 525 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7173,6 +7173,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Lemma 2.2, item 4 (printed p. 14): the source says the skew correction is s⁻¹[(x − y)² − (x − y − sc)²]; it should be s⁻¹[(x − y − sc)² − (x − y)²], as in DOV Lemma 10.2 item 4 and as the one-point law requires; affects nothing. Found by KPZUniversalityClassDictionary (#35062 at 6835874, 2026-12-15, claude fable).
 - **Misprint** at Lemma 2.2, item 4, printed p. 14: the source says the skew correction is s⁻¹ times (x − y)² minus (x − y − sc)²; it should be the opposite difference, as in DOV Lemma 10.2 item 4, so that one-point laws match; affects a stated result. Found by KPZUniversalityClassDictionary (#35062 at 5caf7ec, 2026-12-15, claude fable).
 - **Misprint** at Lemma 2.2, item 4, printed page 14: the source says the skew correction is s⁻¹[(x − y)² − (x − y − sc)²]; it should be s⁻¹[(x − y − sc)² − (x − y)²], as in DOV Lemma 10.2; affects nothing. Found by KPZUniversalityClassDictionary (#34902 at 7256e88, 2026-12-15, claude fable).
+
+## Dav08
+
+- **Misprint** at §18.2, the paragraph after Example 18.2.2, printed p. 338: the source says the residue of type `S` of a spherical building is the unique minimal element of the poset of spherical residues; it should be the unique maximal element; affects nothing. Found by NonpositiveCurvatureAndDiscreteGroupsDictionary (#44588 at 015cde4, 2026-12-24, claude fable).
 
 ## david-philippon-2002
 
