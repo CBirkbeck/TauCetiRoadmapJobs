@@ -39,7 +39,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["§2.2 (fibre energies)", "§2.3 (energy–momentum effective mass)", "§2.4 (Landau–Pekar mass constant)", "QuantumFoundations §8.5 (added: total momentum)"]
+cited_for = ["§2.2 (fibre energies)", "§2.3 (energy–momentum effective mass)", "§2.4 (Landau–Pekar mass constant)"]
 
 [[source]]
 id = "Gui26"
@@ -130,7 +130,7 @@ venue = "Memoirs of the American Mathematical Society 254 (2018), no. 1213, vi +
 doi = "10.1090/memo/1213"
 arxiv = "1503.01260v4"
 locator_scheme = "section"
-locator = "§3.1, (14); §3.2, Proposition 3.2 and Theorem 3.4; §3.3, (1)–(7), (36)–(38), (42)–(44); §5.1, Definition 5.2, Propositions 5.1 and 5.3, (86); §6, (100), (105)–(111), (114), Definition 6.7, Theorem 6.8"
+locator = "§3.1, (14), Remark 3.1 and the sentence after it; §3.2, Proposition 3.2 and Theorem 3.4; §3.3, (1)–(7), (36)–(38), (42)–(44); §4, the paragraph after Corollary 4.11 (VOA antilinear automorphisms); §5.1, Definition 5.2, Propositions 5.1 and 5.3, (86); §6, (100) and the remark after it, Corollary 6.2, (105)–(111), (114), Definition 6.7, Theorem 6.8"
 url = "https://arxiv.org/abs/1503.01260v4"
 fetched_from = "https://arxiv.org/pdf/1503.01260v4"
 fetched_at = "2026-12-22T09:42:46Z"
@@ -139,7 +139,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4"
-cited_for = ["§4.1 (Möb, positive energy)", "§4.2 (nets)", "§4.3 (tensor products)", "§4.7 (split property)", "§4.8 (strong additivity)", "§4.9 (μ-index)", "§4.10 (complete rationality)", "§5.1 (unitary VOAs)", "§5.2 (energy bounds, smeared vertex operators)", "§5.3 (strongly local VOAs and their nets)"]
+cited_for = ["§4.1 (Möb, positive energy)", "§4.2 (nets)", "§4.3 (tensor products)", "§4.4 (irreducibility of the vacuum representation)", "§4.7 (split property)", "§4.8 (strong additivity)", "§4.9 (μ-index)", "§4.10 (complete rationality)", "§5.1 (unitary VOAs)", "§5.2 (energy bounds, smeared vertex operators)", "§5.3 (strongly local VOAs and their nets)"]
 
 [[source]]
 id = "KLM01"
@@ -188,7 +188,7 @@ venue = "Lecture Notes in Mathematics, volume 2242, Springer 2019"
 doi = "10.1007/978-981-32-9593-3"
 arxiv = "1907.05474v2"
 locator_scheme = "section"
-locator = "§11.3.2 (integration of differential forms; functions of even forms by Taylor expansion)"
+locator = "§11.3.2 (integration of differential forms; functions of even forms by Taylor expansion, (11.3.11); Exercise 11.3.3 (ii), the top-degree part of a Gaussian form)"
 url = "https://arxiv.org/abs/1907.05474v2"
 fetched_from = "https://arxiv.org/pdf/1907.05474v2"
 fetched_at = "2026-12-22T09:43:28Z"
@@ -197,7 +197,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§7.1 (the degree-zero part of a form)", "§7.2 (functions of even elements)", "§7.3 (Berezin integral)"]
+cited_for = ["§7.1 (the degree-zero part of a form)", "§7.2 (functions of even elements)", "§7.3 (Berezin integral; the Gaussian integral det A)"]
 
 [[source]]
 id = "DybalskiSpohn20"
@@ -207,7 +207,7 @@ year = 2019
 venue = "Ann. Henri Poincaré 21 (2020), 1573–1594"
 arxiv = "1908.03432v1"
 locator_scheme = "equation"
-locator = "§1, (1.1)–(1.8); §2, (2.5)–(2.7)"
+locator = "§1, (1.1)–(1.8) and the paragraph after (1.10); §2, (2.5)–(2.7)"
 url = "https://arxiv.org/abs/1908.03432v1"
 fetched_from = "https://arxiv.org/pdf/1908.03432v1"
 fetched_at = "2026-12-22T09:43:42Z"
@@ -216,7 +216,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1"
-cited_for = ["§2.1 (Feynman form)", "§2.2 (fibre Hamiltonians and E(P))", "§3.4 (diffusive effective mass; Spohn’s equivalence recorded)", "QuantumFoundations §8.6 (added: effective mass as inverse curvature)"]
+cited_for = ["§2.1 (Feynman form)", "§2.2 (fibre Hamiltonians and E(P))", "§3.4 (diffusive effective mass; Spohn’s equivalence recorded)", "§2.2 (E(p) ≥ E(0): (1.6), from a Kato inequality, in the paragraph after (1.10))"]
 
 [[source]]
 id = "Kawahigashi15"
@@ -266,7 +266,7 @@ year = 2016
 venue = "Commun. Math. Phys. 350 (2017), 79–103"
 arxiv = "1512.00356v2"
 locator_scheme = "theorem"
-locator = "Theorem 2.2; §3.3; §§4.1–4.2, Lemmas 4.1 and 4.2; Appendix A.1, (A.7)"
+locator = "Theorem 2.2; §§4.1–4.2, Lemmas 4.1 and 4.2; Appendix A.1"
 url = "https://arxiv.org/abs/1512.00356v2"
 fetched_from = "https://arxiv.org/pdf/1512.00356v2"
 fetched_at = "2026-12-22T09:45:31Z"
@@ -275,7 +275,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§3.2 (finiteness of the partition function; Lemmas 4.1 and 4.2 in its route)", "WienerChaosAndMalliavinCalculus §7.4 (added: the Clark–Ocone formula for a Brownian motion in ℝ^d)"]
+cited_for = ["§3.2 (finiteness of the partition function; Lemmas 4.1 and 4.2 in its route; Appendix A.1 for the regularised actions)"]
 
 [[source]]
 id = "BCHS21"
@@ -329,3 +329,21 @@ status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3"
 cited_for = ["§1.1 (Pekar energy at coupling α)", "§2.1 (Fröhlich Hamiltonian: standard and strong-coupling forms, form definition, scaling)"]
+
+[[source]]
+id = "Hiai20"
+authors = "Fumio Hiai"
+title = "Concise lectures on selected topics of von Neumann algebras"
+year = 2020
+arxiv = "2004.02383v1"
+locator_scheme = "theorem"
+locator = "Proposition 8.6 and Theorem 8.7 (p. 71), Theorem 8.10, Lemma 8.14, Proposition 9.6 (p. 86)"
+url = "https://arxiv.org/abs/2004.02383v1"
+fetched_from = "https://arxiv.org/pdf/2004.02383v1"
+fetched_at = "2026-12-24T18:14:06Z"
+sha256 = "a287a32777b854ad635349f1c4b0988111df90ca5d65d7bbcf5d904fef66790c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-24"
+version_note = "arXiv v1"
+cited_for = ["Exact supplier contracts, Subfactors §2.7 (composite weights of the supplier addition)"]

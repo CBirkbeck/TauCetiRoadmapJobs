@@ -1,0 +1,32 @@
+{
+  "additions": [
+    {
+      "slug": "total-momentum",
+      "supplier": "QuantumFoundations",
+      "layer": "Layer 8: free particles and Euclidean-invariant Hamiltonians",
+      "id": "8.5",
+      "title": "Total momentum of a particle coupled to a bosonic field"
+    },
+    {
+      "slug": "energy-momentum-effective-mass",
+      "supplier": "QuantumFoundations",
+      "layer": "Layer 8: free particles and Euclidean-invariant Hamiltonians",
+      "id": "8.6",
+      "title": "The energy–momentum relation and the effective mass"
+    },
+    {
+      "slug": "clark-ocone-brownian-rd",
+      "supplier": "WienerChaosAndMalliavinCalculus",
+      "layer": "Layer 7: the Brownian realization (prose)",
+      "id": "7.4",
+      "title": "The Clark–Ocone formula for a Brownian motion in ℝ^d"
+    },
+    {
+      "slug": "tensor-operator-valued-weights",
+      "supplier": "Subfactors",
+      "layer": "Layer 2: Expectations, bases and the Jones tower",
+      "id": "2.7",
+      "title": "Tensor products of operator-valued weights, spatial derivatives and inverse weights"
+    }
+  ]
+}
