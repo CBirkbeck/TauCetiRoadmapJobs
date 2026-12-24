@@ -18,7 +18,7 @@ sha256 = "860fe0f33262f7e52df5ad21fa9103ef6ed16f367559aca7d5dc32088046cde1"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v3, read; published Invent. Math. 237 (2024), no. 2, 809-868; the design checks section numbers against the published version"
+version_note = "arXiv v3, read; published Invent. Math. 237 (2024), no. 2, 809-868; the README cites the numbering of the arXiv version read"
 cited_for = ["Layer 5"]
 
 [[source]]
@@ -30,7 +30,7 @@ venue = "J. Amer. Math. Soc. 38 (2025), no. 4"
 doi = "10.1090/jams/1051"
 arxiv = "2207.02955v1"
 locator_scheme = "section"
-locator = "§1.2.4 and §10.2 (the enhanced coefficient functor); Remark 1.2.7.1 (cuspidal D-modules); §§2.2.1–2.2.4 (D-modules on prestacks, local compactness, ind-constructible sheaves, singular support); §§2.4.1–2.4.2, §2.5.1 and Example 2.5.1.1 (Higgs bundles, the global nilpotent cone, its irregular part); §§2.6.1–2.6.2 (tempered and anti-tempered D-modules, independence of the point); §2.7.1 (normalization of exp); §§5.1.1–5.1.3 and 5.2.1 (Bun_N^Omega, the Whittaker character, the first Whittaker coefficient)"
+locator = "§1.2.4 and §10.2 (the enhanced coefficient functor); Remark 1.2.7.1 (cuspidal D-modules); §§2.2.1–2.2.4 (D-modules on prestacks, local compactness, ind-constructible sheaves, singular support); §§2.4.1–2.4.2, §2.5.1 and Example 2.5.1.1 (Higgs bundles, the global nilpotent cone, its irregular part); §§2.6.1–2.6.2 (tempered and anti-tempered D-modules, independence of the point; D(Bun_G) as a module for the spherical Hecke category); §2.7.1 (normalization of exp); §§5.1.1–5.1.3 and 5.2.1 (Bun_N^Omega, the Whittaker character, the first Whittaker coefficient)"
 url = "https://arxiv.org/abs/2207.02955v1"
 fetched_from = "https://arxiv.org/pdf/2207.02955v1"
 fetched_at = "2026-12-22T09:24:03Z"
@@ -38,7 +38,7 @@ sha256 = "9336d1df58a7d64f5d0863cc1dfd97b7f16866454ddeab6c63017793291c5604"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v1, read; published J. Amer. Math. Soc. 38 (2025); numbering to be checked against the published version"
+version_note = "arXiv v1, read; published J. Amer. Math. Soc. 38 (2025); the README cites the numbering of the arXiv version read"
 cited_for = ["6.1", "6.2", "6.3", "7.1", "7.3", "7.4", "7.7", "7.9"]
 
 [[source]]
@@ -58,7 +58,7 @@ sha256 = "82b874a407390267d8fb3a84a17dfa7b0c409672fc9ef99b81e0026ebcc33c23"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v3, read; published Ann. of Math. 192 (2020); numbering to be checked against the published version"
+version_note = "arXiv v3, read; published Ann. of Math. 192 (2020); the README cites the numbering of the arXiv version read"
 cited_for = ["1.6", "1.7", "2.4", "2.5", "2.6"]
 
 [[source]]
@@ -138,7 +138,7 @@ sha256 = "7671f4b36fe0b1908ec620ae1ff5f3006573b7142a0e7db1112e3fe45d70246a"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v1, read (its title lacks the words on Brauer's height zero conjecture that the Annals title has); the design checks the definition number against the published version"
+version_note = "arXiv v1, read (its title lacks the words on Brauer's height zero conjecture that the Annals title has); the README cites the numbering of the arXiv version read"
 cited_for = ["3.7"]
 
 [[source]]
@@ -217,7 +217,7 @@ sha256 = "63ae60dae03c6cbcf799dd59862b15797cdc60d7eeda3d8b5277d78f9c109c97"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v4, read; published Selecta Math. 14 (2008); the design checks numbering against the published version"
+version_note = "arXiv v4, read; published Selecta Math. 14 (2008); the README cites the numbering of the arXiv version read"
 cited_for = ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "RepresentationTheory/QuiverRepresentations §0.2"]
 
 [[source]]
@@ -285,7 +285,7 @@ venue = "Invent. Math. 225 (2021)"
 doi = "10.1007/s00222-021-01036-2"
 arxiv = "1904.10903v4"
 locator_scheme = "section"
-locator = "§1.3.1, Theorem 1.3.3 (derived Satake), §§1.3.6–1.3.11 and Definition 1.3.8 (tempered and anti-tempered objects), Example 1.4.4 (tori), Remark 2.5.3 and §2.5.4 (invariants of strong actions), §2.6 (shearing)"
+locator = "§1.3.1 and §5.2.1 (the Hecke action on D(Bun_G)), Theorem 1.3.3 (derived Satake), §§1.3.6–1.3.11 and Definition 1.3.8 (tempered and anti-tempered objects), Example 1.4.4 (tori), Remark 2.5.3 and §2.5.4 (invariants of strong actions), §2.6 (shearing)"
 url = "https://arxiv.org/abs/1904.10903v4"
 fetched_from = "https://arxiv.org/pdf/1904.10903v4"
 fetched_at = "2026-12-22T09:25:34Z"
@@ -305,7 +305,7 @@ venue = "Adv. Math. 322 (2017) 565-636"
 doi = "10.1016/j.aim.2017.10.024"
 arxiv = "1310.5127v2"
 locator_scheme = "section"
-locator = "§1.1 and §2.2.1 (strong actions of affine algebraic groups), §§3.1.1–3.1.3 (D*-modules on pro-schemes), §§3.3.2–3.3.3 (ind-pro-schemes), Lemmas 3.4.2, 3.4.3 and 3.4.5 (D*-modules on the loop group and convolution), §§4.1–4.1.2 (strong actions of ind-pro-groups, invariants), Theorem 4.2.4, §4.3.4"
+locator = "§1.1 and §2.2.1 (strong actions of affine algebraic groups), §§3.1.1–3.1.3 (D*-modules on pro-schemes), §§3.3.2–3.3.3 (ind-pro-schemes), Lemmas 3.4.2, 3.4.3 and 3.4.5 (D*-modules on the loop group and convolution), §§4.1–4.1.2 (strong actions of ind-pro-groups, invariants), §4.2 and Theorem 4.2.4 (group pro-schemes with a Levi decomposition; invariants and coinvariants), §4.3.4"
 url = "https://arxiv.org/abs/1310.5127v2"
 fetched_from = "https://arxiv.org/pdf/1310.5127v2"
 fetched_at = "2026-12-24T13:33:34Z"
@@ -405,7 +405,7 @@ sha256 = "6329366ceac9317cb3883c4cc8a807ff1e974fb96135e2bb5653677f1702fc1e"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v2 (2014 revision), read; the design cites this revised numbering"
+version_note = "arXiv v2 (2014 revision), read; the README cites this revised numbering"
 cited_for = ["1.1", "1.2", "1.3", "1.4", "1.5"]
 
 [[source]]
