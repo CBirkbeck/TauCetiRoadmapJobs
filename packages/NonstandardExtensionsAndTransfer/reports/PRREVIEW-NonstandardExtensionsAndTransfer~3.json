@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonstandardExtensionsAndTransfer~3",
+  "head": "5eb3800d41ebb5cde3fb3e004fdb5dd8e4769fab",
+  "pr": 8484,
+  "folder": "NonstandardExtensionsAndTransfer",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 4 changed lines since b0aba09. Checked: the new attribution of 5.11 against DGL Lemma 6.17 (printed p. 34, read at the text; counting-weight instance computed, 1/2 on both sides) and the added References locator; the previous review's C01 and C02 repaired, N01 and N02 not repaired and carried as format notes; the pull request's title and description against this head (end-goal roadmaps, planned roadmaps, the two open suppliers, review rounds on record), no sentence contradicted; dependency check 0 problems, section check 0 findings, no fingerprint change, nothing changed outside the folder; Suggested.lean elaborates with sorry as the only warning (10). Filed text: the Source line of filed section 11 compared, no departure. Scope line in the second form as before (null-set clause of the fourth headline has no refereed source; maintainers' decision 1 weighed and not found to cover it); a maintainer already decided the pull request is in scope.",
+  "text": "d45f10be579fa8c7",
+  "supplier_gaps": "add"
+ }
+}
