@@ -32,12 +32,12 @@ Below, Layer 1 builds symbols and charts; Layer 2 chart prices and the extended 
   | — | 4.15 | disjoint sums of traces |
 
   A citation "§n" or "§n(x)" of this roadmap means the section with minor id n here and its clause (x). Section 4.15 has no counterpart in that numbering.
-- **The environment.** Every statement is for an arbitrary environment E (1.1(a)): any number field K, any scene, all costs C over (S, K), any kit of C and all units D, Z > 0. No section assumes an estate, the world and tag rules, the prism statement, a Galois hypothesis or a restriction on primes. A *mode* is cold (the flavour none of PressureLawsAndTaggedPacketsPartIV 2.2) or a finite place v = (p, ι_v) of K, ι_v : K → ℂ_p a ring map; the ports at a mode are those of the setup of the kit.
-- **Tests.** Ports, reads, tests (finite multisets of reads), pull-back, retiming and shift, the relation "T can read r" and the order ≤ on tests are those of PressureLawsAndTaggedPackets §1.6, with the order calculus of PressureLawsAndTaggedPacketsPartIV 1.1(o) (transitivity, 0 ≤ T, T ≤ S + T, sums). exact(d, f) is the exact read of f at depth d. For a test T: T@d sets every depth to d; r∗T multiplies every depth by r; solid(T) replaces each probe read (d, ℓ, g) by exact(d, g); T∘g is the pull-back of T along g. An *exact test* has exact reads only; it is also a test at every mode, with the same reads, and this inclusion is left implicit.
-- **Flows and kits.** Flows, contexts c with symbol space c.Ω, the cost Q_c(v, s, t) at a mode v with starts s, ent_c(f) = Q_c(cold, 0, exact(1, f)), reveals_c(s) and the slope e of a desk are those of PressureLawsAndTaggedPackets §1.7, and the flow laws (empty, mono, prod, reindex, ready, convex, aligned, size) those of its §1.8. Clocks, the horizon, shots, reels with their ports, trials and prices at a flavour, rolls, stocks, ready reels, stations with slope e and height ht, labs and the lab's price of a reel, kits, and the setup of a kit, whose desks are the stations and whose cost of a context at starts s is the lab's price of the product of its desks' reels placed at s (the *rig* of the context at s), are those of PressureLawsAndTaggedPacketsPartIV 2.2. Sites, core(r) = (r, 0), configurations, goodness, record(p, f) and the operations on configurations are those of PressureLawsAndTaggedPacketsPartII §§1.1 and 1.2; costs over (S, K), the flavours cold, fin(v) and arch(σ), and fees those of its §1.3.
+- **The environment.** Every statement is for an arbitrary environment E (1.1(a)): any number field K, any scene, all costs C over (S, K), any kit of C and all units D, Z > 0. No section assumes an estate, the world and tag rules, the prism statement, a Galois hypothesis or a restriction on primes. A *mode* is cold (the flavour none of PressureLawsAndTaggedPacketsPartIV §2.2) or a finite place v = (p, ι_v) of K, ι_v : K → ℂ_p a ring map; the ports at a mode are those of the setup of the kit.
+- **Tests.** Ports, reads, tests (finite multisets of reads), pull-back, retiming and shift, the relation "T can read r" and the order ≤ on tests are those of PressureLawsAndTaggedPackets §1.6, with the order calculus of PressureLawsAndTaggedPacketsPartIV §1.1(o) (transitivity, 0 ≤ T, T ≤ S + T, sums). exact(d, f) is the exact read of f at depth d. For a test T: T@d sets every depth to d; r∗T multiplies every depth by r; solid(T) replaces each probe read (d, ℓ, g) by exact(d, g); T∘g is the pull-back of T along g. An *exact test* has exact reads only; it is also a test at every mode, with the same reads, and this inclusion is left implicit.
+- **Flows and kits.** Flows, contexts c with symbol space c.Ω, the cost Q_c(v, s, t) at a mode v with starts s, ent_c(f) = Q_c(cold, 0, exact(1, f)), reveals_c(s) and e(x), the ent of the identity of one desk x, are those of PressureLawsAndTaggedPackets §1.7, and the flow laws (empty, mono, prod, reindex, ready, convex, aligned, size) those of its §1.8; this roadmap calls e(x) the *slope* of the desk x, and calls the number e(x) = H(id) of a station x (PressureLawsAndTaggedPacketsPartIV §2.2, where it is the entropy of the station's desk) the slope of the station. Clocks, the horizon, shots, reels with their ports, trials and prices at a flavour, rolls, stocks, ready reels, stations with slope e and height ht, labs and the lab's price of a reel, kits, and the setup of a kit, whose desks are the stations and whose cost of a context at starts s is the lab's price of the product of its desks' reels placed at s (the *rig* of the context at s), are those of PressureLawsAndTaggedPacketsPartIV §2.2. Sites, core(r) = (r, 0), configurations, goodness, record(p, f) and the operations on configurations are those of PressureLawsAndTaggedPacketsPartII §§1.1 and 1.2; costs over (S, K), the flavours cold, fin(v) and arch(σ), and fees those of its §1.3.
 - **Isomorphic reels.** Reels x on (Ω, α) and y on (Ω′, β) are *isomorphic along* bijections e : α → β and E : Ω → Ω′ if every shot of x is the pull-back along E of the shot of y at the same clock and e∘port_x = port_y∘E.
 - **Filters.** "Eventually along a filter" is Mathlib's `Filter.Eventually`; limits are `Filter.Tendsto`. "Along charts" is defined in 1.2(c), the filters fast(n) and far(τ) in 3.6.
-- **Words with other meanings.** A *chart* here is a finite set of spots, not the chart of a scene. A *batch* (5.12) is a family of seats, not a batch of PressureLawsAndTaggedPackets §1.10. A *step* (4.10) is a step of a trace, not Step of PressureLawsAndTaggedPacketsPartII §1.1 nor a step of desks. A *trace* is a record of rows, not the trace of a linear map. *Entropy at a foot* (4.11) is a limiting price, not a Shannon entropy and not the entropy of a deck of PressureLawsAndTaggedPacketsPartV. A *bill* of a test (3.6) is not the bill of a shot of PressureLawsAndTaggedPacketsPartIV 2.2.
+- **Words with other meanings.** A *chart* here is a finite set of spots, not the chart of a scene. A *batch* (5.12) is a family of seats, not a batch of PressureLawsAndTaggedPackets §1.10. A *step* (4.10) is a step of a trace, not Step of PressureLawsAndTaggedPacketsPartII §1.1 nor a step of desks. A *trace* is a record of rows, not the trace of a linear map. *Entropy at a foot* (4.11) is a limiting price, not a Shannon entropy and not the entropy of a deck of PressureLawsAndTaggedPacketsPartV. A *bill* of a test (3.6) is not the bill of a shot of PressureLawsAndTaggedPacketsPartIV §2.2.
 - **Chosen values and junk values.** The test value q_τ(v, T) is the limit of 3.7 when one exists (it is unique, 3.7(a)) and is unspecified otherwise; the saving is the limit along atTop (Mathlib `Filter.limUnder`), a junk value where none exists, and it exists for feet (4.10(b)); the split pad uses the first name, unique when it exists (1.1(i)); the code of a station (5.12(c)) is a chosen code, and every statement about it holds for every code. No statement depends on a choice.
 - **Conventions with witnesses.** The iterated filter takes its last scale to infinity first: {κ : κ(0) ≤ κ(1)} is eventually true along fast(2) and {κ : κ(1) ≤ κ(0)} is not (3.6, Checks). Rates are slopes times D/Z: at D = 2, Z = 4 a station of slope log 2 has rate (log 2)/2 ≈ 0.346574 (2.4, Checks). The tax of a root at scale w is w·e(r), not 2w·e(r) (2.5, Checks). Permutations of roots act on Ω on the right: act_(πρ) = act_ρ∘act_π (5.12, Checks).
 
@@ -47,7 +47,7 @@ This layer builds the symbol space on which every signal is read: roots, names a
 
 ### 1.1 Environments, roots, declarations and the symbol space
 
-(a) An *environment* E consists of: a number field K, not assumed Galois over ℚ; a scene S (PressureLawsAndTaggedPackets §1.1); costs C over (S, K) (PressureLawsAndTaggedPacketsPartII §1.3); a kit of C (PressureLawsAndTaggedPacketsPartIV 2.2); reals D > 0, the unit of depth, and Z > 0, the unit of price; a set of *kinds*; and, for each kind k, sets Arg_k, Pad_k and Out_k, a station pad_k of C on Pad_k (so that Pad_k is finite and nonempty) and a map res_k : Arg_k × Pad_k → Out_k.
+(a) An *environment* E consists of: a number field K, not assumed Galois over ℚ; a scene S (PressureLawsAndTaggedPackets §1.1); costs C over (S, K) (PressureLawsAndTaggedPacketsPartII §1.3); a kit of C (PressureLawsAndTaggedPacketsPartIV §2.2); reals D > 0, the unit of depth, and Z > 0, the unit of price; a set of *kinds*; and, for each kind k, sets Arg_k, Pad_k and Out_k, a station pad_k of C on Pad_k (so that Pad_k is finite and nonempty) and a map res_k : Arg_k × Pad_k → Out_k.
 
 (b) A *colour* is a ready reel of C on Fin(h + 1) with port to {0, …, n}, for some n, h ∈ ℕ; its station is the station of that ready reel, on the alphabet {0, …, n}. A *root* is a pair (colour, index i ∈ ℕ); it has its colour's alphabet and station.
 
@@ -68,7 +68,7 @@ Route (T1).
 - (ii) The name x ↦ f(any point with levels part x) is well defined, since f uses c and every spot of c has level at most the maximum.
 - (iii) For x, y agreeing on u ∩ v, the point equal to x on u and to y elsewhere agrees with x on u and with y on v. The clauses on arg_a and res_a follow from the definition of the argument.
 
-*Needs:* PressureLawsAndTaggedPackets §1.1; PressureLawsAndTaggedPacketsPartII §1.3; PressureLawsAndTaggedPacketsPartIV 2.2.
+*Needs:* PressureLawsAndTaggedPackets §1.1; PressureLawsAndTaggedPacketsPartII §1.3; PressureLawsAndTaggedPacketsPartIV §2.2.
 
 Locators: OAI26lib LX/Env.lean (Env, Color, Root, Name, Levels, Key, Spot, Ω, levels, Key.arg, Key.res, First, split), LX/Split.lean (embed, left, right, Name.arg_inj, Uses.exists_key, First.split_eq, split_of_const), LX/Canvas.lean (the lemmas on Uses: mono, const, spot, of, map, map₂, pi, inter, levels, arg, level, res), LX/Support.lean (Uses); proved in the collection's Lean development.
 
@@ -81,7 +81,7 @@ Locators: OAI26lib LX/Env.lean (Env, Color, Root, Name, Levels, Key, Spot, Ω, l
 
 ### 1.2 Charts, legal declarations, soundness and support
 
-(a) A *chart* is a finite set c of spots. ctx(c) is the context of the flow of the kit's setup with, for each spot of c, the desk of its station; read_c(ω) = (ω(p))_(p∈c); and emb_c : ctx(c).Ω → Ω puts the given symbols at the spots of c and, at every other spot, a fixed symbol depending only on the spot's alphabet. For a station d, e(d) is its slope, the cold price on its reel of sending the identity of its alphabet one unit forward (PressureLawsAndTaggedPacketsPartIV 2.2), and rate(d) = e(d)·D/Z. For a spot p, e(p) is the rate of its station, so e(a) = rate(pad_k) for a declaration a of kind k; the height of a root r is ht(r) = ht(its station)/Z. *Identity of slopes:* the desk of a station d in the flow of the kit has slope e(d) in the sense of PressureLawsAndTaggedPackets §1.7; more generally ent of f on the one-desk context of d is the cold price on d's reel of sending f one unit forward (PressureLawsAndTaggedPacketsPartIV 2.2, the desk of a ready reel, cited).
+(a) A *chart* is a finite set c of spots. ctx(c) is the context of the flow of the kit's setup with, for each spot of c, the desk of its station; read_c(ω) = (ω(p))_(p∈c); and emb_c : ctx(c).Ω → Ω puts the given symbols at the spots of c and, at every other spot, a fixed symbol depending only on the spot's alphabet. For a station d, e(d) is its slope, the cold price on its reel of sending the identity of its alphabet one unit forward (PressureLawsAndTaggedPacketsPartIV §2.2), and rate(d) = e(d)·D/Z. For a spot p, e(p) is the rate of its station, so e(a) = rate(pad_k) for a declaration a of kind k; the height of a root r is ht(r) = ht(its station)/Z. *Identity of slopes:* the desk of a station d in the flow of the kit has slope e(d) in the sense of PressureLawsAndTaggedPackets §1.7; more generally ent of f on the one-desk context of d is the cold price on d's reel of sending f one unit forward (PressureLawsAndTaggedPacketsPartIV §2.2, the desk of a ready reel, cited).
 
 (b) A declaration a of kind k is *legal* if: arg_a is not constant; ht(pad_k) = 0; *capacity*: for every chart c ∋ a such that arg_a uses c, ent_ctx(c)(res_a∘emb_c) ≤ e(pad_k); *recovery*: for every such c, every mode v, all reals u, d and every test T at v on ctx(c).Ω, with all starts equal to u and Q the cost of ctx(c), Q(v, u, T + exact(d, arg_a∘emb_c) + exact(d, res_a∘emb_c) + exact(d, pad_a∘emb_c)) ≤ Q(v, u, T + exact(d, arg_a∘emb_c) + exact(d, res_a∘emb_c)).
 
@@ -99,13 +99,13 @@ Route (T1).
 - (i) Intersections by 1.1(iii). A declaration of least level in a sound chart has argument using spots of lower level of the chart; if the chart has no root there are none, and the argument would be constant, against legality. Disjointness: the intersection is sound and contains no root.
 - (ii) The sound charts are directed by union, so the image of atTop is proper. A read that T can make is determined by reads of T (PressureLawsAndTaggedPackets §1.6), hence uses c when T is scoped in c.
 - (iii) c ∪ {a} is sound and eventually contained in the chart. For the split pad, 1.1(i)–(ii) give the first name when f is not constant, and the first clause applies to its declaration.
-- The identity of slopes is PressureLawsAndTaggedPacketsPartIV 2.2 (the desk of a ready reel: its slope is e(x) and ent of f is H(f), the cold price under send(1, f)).
+- The identity of slopes is PressureLawsAndTaggedPacketsPartIV §2.2 (the desk of a ready reel: its entropy, the slope here, is e(x) and ent of f is H(f), the cold price under send(1, f)).
 
-*Needs:* §1.1; PressureLawsAndTaggedPackets §§1.6 and 1.7; PressureLawsAndTaggedPacketsPartIV 2.2; Mathlib `Filter.atTop`, `Filter.map`.
+*Needs:* §1.1; PressureLawsAndTaggedPackets §§1.6 and 1.7; PressureLawsAndTaggedPacketsPartIV §2.2; Mathlib `Filter.atTop`, `Filter.map`.
 
 Locators: OAI26lib LX/Support.lean (Chart, Chart.ctx, Chart.read, Chart.emb, rate, ht, Root.e, Spot.e, Key.e, Key.Legal, Chart.Sound, charts, Chart.Within, On, Based, Scoped), LX/Canvas.lean (emb_at, sound_empty, Sound.union, Sound.inter, Sound.root_of_nonempty, Sound.disjoint, Sound.insert_key, roots, sound_roots, canvas, eventually_canvas, On.iff_canvas, On.finite_range, Scoped.pull, Based.pull, Based.iff_canvas, Scoped.down, Based.down), LX/Split.lean (On.key_canvas, On.pad, Enabled, On.split, Enabled.key_charts), LX/Stamp.lean (stamp_mono, solid_mono); for the identity of slopes DT/Kit.lean (Kit.H_eq, Kit.e_eq). Proved in the collection's Lean development.
 
-*Status:* definitions; (i)–(iii) T1; the identity of slopes in (a) cited from PressureLawsAndTaggedPacketsPartIV 2.2.
+*Status:* definitions; (i)–(iii) T1; the identity of slopes in (a) cited from PressureLawsAndTaggedPacketsPartIV §2.2.
 
 **Checks.**
 
@@ -118,7 +118,7 @@ The constant names (1.1); the empty chart, a chart of roots and a chart of one i
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §1.1, PressureLawsAndTaggedPacketsPartII §1.3 and PressureLawsAndTaggedPacketsPartIV 2.2. 1.2 needs 1.1, PressureLawsAndTaggedPackets §§1.6 and 1.7 and PressureLawsAndTaggedPacketsPartIV 2.2.
+1.1 needs PressureLawsAndTaggedPackets §1.1, PressureLawsAndTaggedPacketsPartII §1.3 and PressureLawsAndTaggedPacketsPartIV §2.2. 1.2 needs 1.1, PressureLawsAndTaggedPackets §§1.6 and 1.7 and PressureLawsAndTaggedPacketsPartIV §2.2.
 
 ## Layer 2: chart prices
 
@@ -137,14 +137,14 @@ Let c be a context of the flow of the setup of a kit and v a mode; Q = Q_c.
 (d) For a test X at v and an exact test Y, the tests *stitched from* X and Y form the least class that contains {(d + e, ℓ, f)} whenever X can read (d, ℓ, f) and exact(e, f) ≤ Y, contains 0, and is closed under sums and under passage to smaller tests. If T is stitched from X and Y, then Q(v, a + b, T) ≤ Q(v, a, X) + Q(cold, b, Y) for all starts a, b. Stitching passes to larger X and Y, to pull-backs, to shifts (by d on X, e on Y and d + e on T), to dilations r∗ for r ≥ 0 and to sums of pairs; and (a + b)∗T is stitched from a∗T and b∗solid(T).
 
 Route.
-- (a) (T2). Q(v, s, T) is the lab's price at v of the rig of c at s, the product of the desks' reels placed at s (PressureLawsAndTaggedPacketsPartIV 2.2; DT/Kit.lean, Kit.setup). That price is the mount of the reel at a low anchor less the reel's price at v of the empty configuration (DT/Run.lean, Lab.pay), the mount being the limit along the horizon of the lab's cost of the reel's shot with the port recorded at the anchor and the configuration and the tape of probes of T installed, less the shot's charge (DT/Mount.lean, raw, mount). The steps (LX/Mix.lean): an s-mixture of tests gives s-mixtures of their tapes and of their configurations (Mix.tape, manifest_mix); the rigs at a, b and (1 − s)a + sb form a blend, with equal ports and, at every clock ≥ 0, configurations in s-mixture and charges mixing linearly (DT/Blend.lean); the lab's convexity law, a field of the structure of labs (PressureLawsAndTaggedPacketsPartIV 2.2, the law convex; DT/Lab.lean, Lab), gives the inequality at each clock (meter_mix); it passes to the limit along the horizon (mount_mix) and, the three rigs having the same price of the empty configuration (DT/Kit.lean), to the lab's prices (pay_mix) and to Q (Q_mix).
+- (a) (T2). Q(v, s, T) is the lab's price at v of the rig of c at s, the product of the desks' reels placed at s (PressureLawsAndTaggedPacketsPartIV §2.2; DT/Kit.lean, Kit.setup). That price is the mount of the reel at a low anchor less the reel's price at v of the empty configuration (DT/Run.lean, Lab.pay), the mount being the limit along the horizon of the lab's cost of the reel's shot with the port recorded at the anchor and the configuration and the tape of probes of T installed, less the shot's charge (DT/Mount.lean, raw, mount). The steps (LX/Mix.lean): an s-mixture of tests gives s-mixtures of their tapes and of their configurations (Mix.tape, manifest_mix); the rigs at a, b and (1 − s)a + sb form a blend, with equal ports and, at every clock ≥ 0, configurations in s-mixture and charges mixing linearly (DT/Blend.lean); the lab's convexity law, a field of the structure of labs (PressureLawsAndTaggedPacketsPartIV §2.2, the law convex; DT/Lab.lean, Lab), gives the inequality at each clock (meter_mix); it passes to the limit along the horizon (mount_mix) and, the three rigs having the same price of the empty configuration (DT/Kit.lean), to the lab's prices (pay_mix) and to Q (Q_mix).
 - (b) (T1). x∗T, y∗T and ((1 − s)x + sy)∗T form an s-mixture (each read at depth t is R shifted by xt, yt and ((1 − s)x + sy)t, R the read at depth 0); then (a) at the starts x·b, y·b, and Mathlib `ConvexOn.continuousOn` on the open set ℝ.
-- (c) (T2). The cost of an exact test is, at cold, the cold price, and at a finite place v the price at v less the price at v of the empty configuration, of the configuration of the test on the rig of c (DT/Kit.lean). The rig at starts w·b is the w-fold scaling of the rig at b, every ready reel being homogeneous (DT/Current.lean); the configuration of w∗Y is the w-fold scaling of that of Y (w ≥ 0); and the cold price of a scaled roll at a scaled configuration is w times the cold price (DT/Roll.lean): this is the cold scaling (DT/Current.lean, cold_scale). For a roll, the price at v and the cold price of a good configuration differ by at most a fixed multiple of the fees of its trial at clock 0 (DT/Roll.lean, Roll.upper, Roll.lower), and these fees are the same for the scaled roll (DT/Roll.lean); applied to the configuration of Y and to the empty configuration, whose cold price on a roll is 0 (PressureLawsAndTaggedPacketsPartIV 2.2, prices of rolls), and divided by w, this gives the limit at v (DT/Current.lean, cold_limit). At cold the limit is the scaling.
+- (c) (T2). The cost of an exact test is, at cold, the cold price, and at a finite place v the price at v less the price at v of the empty configuration, of the configuration of the test on the rig of c (DT/Kit.lean). The rig at starts w·b is the w-fold scaling of the rig at b, every ready reel being homogeneous (DT/Current.lean); the configuration of w∗Y is the w-fold scaling of that of Y (w ≥ 0); and the cold price of a scaled roll at a scaled configuration is w times the cold price (DT/Roll.lean): this is the cold scaling (DT/Current.lean, cold_scale). For a roll, the price at v and the cold price of a good configuration differ by at most a fixed multiple of the fees of its trial at clock 0 (DT/Roll.lean, Roll.upper, Roll.lower), and these fees are the same for the scaled roll (DT/Roll.lean); applied to the configuration of Y and to the empty configuration, whose cold price on a roll is 0 (PressureLawsAndTaggedPacketsPartIV §2.2, prices of rolls), and divided by w, this gives the limit at v (DT/Current.lean, cold_limit). At cold the limit is the scaling.
 - (d) (T1 given (a) and (c)). For w > 1 and p = 1 − 1/w, induction on stitching gives A ≤ (1/p)∗X, B ≤ w∗Y and D′ ≥ T with D′ a 1/w-mixture of A and B: a read (d + e, ℓ, f) comes from (d/p, ℓ, f) and (we, ℓ, f), the second determined by exact(we, f) ≤ w∗Y, and (1 − 1/w)(d/p) + (1/w)(we) = d + e. By the flow law mono (PressureLawsAndTaggedPackets §1.8) and (a) at the starts a/p and wb: Q(v, a + b, T) ≤ p·Q(v, a/p, (1/p)∗X) + Q(v, wb, w∗Y)/w. Let w → ∞, with (b) at x = 1 for the first term and (c) for the second. The closure laws of stitching are inductions on the stitching.
 
 The inequality (d) has the shape of the recession inequality φ(x + y) ≤ φ(x) + lim_t φ(ty)/t of a finite convex function (ConvexAnalysisAndDuality §2.4); here the convex function is the cost of (a) on matched reads and the slope at infinity is replaced by the cold cost through (c), so the two-point argument is written out and the route does not use that section.
 
-*Needs:* PressureLawsAndTaggedPackets §§1.6, 1.7, 1.8 and 2.2; PressureLawsAndTaggedPacketsPartII §§1.2 and 1.3; PressureLawsAndTaggedPacketsPartIV 1.1, PressureLawsAndTaggedPacketsPartIV 2.2 and PressureLawsAndTaggedPacketsPartIV 2.3; Mathlib `ConvexOn.continuousOn`.
+*Needs:* PressureLawsAndTaggedPackets §§1.6, 1.7, 1.8 and 2.2; PressureLawsAndTaggedPacketsPartII §§1.2 and 1.3; PressureLawsAndTaggedPacketsPartIV §§1.1, 2.2 and 2.3; Mathlib `ConvexOn.continuousOn`.
 
 Locators: OAI26lib LX/Mix.lean (Mix, Mix.refl, mix_dil, Mix.tape, manifest_mix, meter_mix, mount_mix, pay_mix, Q_mix, continuous_dil, mix_stitch, limit_widen, Q_stitch), LX/Stitch.lean (Stitch, Stitch.up, Stitch.pull, Stitch.shift, Stitch.sum, Stitch.left, Stitch.keep), LX/Stamp.lean (Stitch.dil, Stitch.pair, Stitch.parallel, stitch_dil, stitch_widen_dil); for (a) and (c) DT/Lab.lean (Lab), DT/Mount.lean (raw, mount), DT/Blend.lean, DT/Run.lean (Lab.pay), DT/Kit.lean (Kit.setup, the rig and its base price), DT/Roll.lean (Roll.upper, Roll.lower, the scaled roll), DT/Current.lean (cold_scale, cold_limit). (a)–(d) are proved in the collection's Lean development for every kit.
 
@@ -152,7 +152,7 @@ Locators: OAI26lib LX/Mix.lean (Mix, Mix.refl, mix_dil, Mix.tape, manifest_mix, 
 
 **Checks.**
 
-- *Convexity in one depth at cold.* For a context c and f on c.Ω, d ↦ Q(cold, 0, exact(d, f)) equals max(d, 0)·ent_c(f): for d ≤ 0 the read lies below reveals(0), so the cost is 0 (PressureLawsAndTaggedPacketsPartIV 1.1(a)); for d ≥ 0 the cold scaling (c) gives d·Q(cold, 0, exact(1, f)) = d·ent_c(f). This function is convex, as (a) requires of the s-mixtures exact(x, f), exact(y, f), exact((1 − s)x + sy, f).
+- *Convexity in one depth at cold.* For a context c and f on c.Ω, d ↦ Q(cold, 0, exact(d, f)) equals max(d, 0)·ent_c(f): for d ≤ 0 the read lies below reveals(0), so the cost is 0 (PressureLawsAndTaggedPacketsPartIV §1.1(a)); for d ≥ 0 the cold scaling (c) gives d·Q(cold, 0, exact(1, f)) = d·ent_c(f). This function is convex, as (a) requires of the s-mixtures exact(x, f), exact(y, f), exact((1 − s)x + sy, f).
 - *The stitch inequality is sharp on one read at cold.* For d, e ≥ 0, exact(d + e, f) is stitched from exact(d, f) and exact(e, f), and at cold with starts 0 both sides of (d) equal (d + e)·ent_c(f) by the previous Check.
 
 ### 2.4 Raw prices on a chart
@@ -182,12 +182,12 @@ Route (T1 given the identity of slopes of 1.2(a) and 2.3(a), (c)).
 - (b) The cold scaling of 2.3(c) with w = r, at the starts Du and the test (D∗T)∘emb_c.
 - (c) 2.3(d) at the starts Du and Db, after dilation by D and pull-back along emb_c.
 - (d) 2.3(a): T + exact(x, f), T + exact(y, f) and T + exact((1 − s)x + sy, f) form an s-mixture.
-- (e) PressureLawsAndTaggedPacketsPartIV 1.1(d), third clause, for exact(Dd, f∘emb_c) with x = D(d − u): shifted by −x it is the exact read at the common start Du, which lies below reveals(Du) (FL/Motion.lean, Q_growth); divide by Z.
+- (e) PressureLawsAndTaggedPacketsPartIV §1.1(d), third clause, for exact(Dd, f∘emb_c) with x = D(d − u): shifted by −x it is the exact read at the common start Du, which lies below reveals(Du) (FL/Motion.lean, Q_growth); divide by Z.
 - (f) "≤" is (e). For z = d, "≥" is the hypothesis. For z > d let φ(x) = q_c(v, u, T + exact(x, f)): φ(u) ≤ q_c(v, u, T) by (e), so (φ(d) − φ(u))/(d − u) ≥ r; the slope on [d, z] is at least that (Mathlib `ConvexOn.slope_mono_adjacent`, with (d)); so φ(z) ≥ φ(d) + (z − d)r ≥ q_c(v, u, T) + (z − u)r.
 - (g) The flow law ready (PressureLawsAndTaggedPackets §1.8) from the starts Du to Ds(p): the reads exact(D·s(p), sym_p∘emb_c), p ∈ c, are the reveals of ctx(c) at the starts D·s, and the slope of the desk of a station is the station's slope (identity of slopes, 1.2(a)); divide by Z.
 - (h) j is a renaming because a spot has the desk of its station in ctx(c), ctx(d) and ctx(c ∪ d). The two identities hold coordinate by coordinate: emb_(c∪d)(jx) has at p ∈ c the symbol of pr₁(x) at p and at p ∈ d that of pr₂(x). So a test scoped in c, pulled back along emb_(c∪d)∘j, is its pull-back along emb_c and the first projection (f∘emb_c∘read_c = f for f using c); the flow laws reindex and prod give additivity. Then d = c ∪ (d ∖ c) with Y = 0 gives the second identity, and {p} with (g) the third.
 
-*Needs:* §§1.1, 1.2 and 2.3; PressureLawsAndTaggedPackets §1.8; PressureLawsAndTaggedPacketsPartIV 1.1; Mathlib `ConvexOn.slope_mono_adjacent`.
+*Needs:* §§1.1, 1.2 and 2.3; PressureLawsAndTaggedPackets §1.8; PressureLawsAndTaggedPacketsPartIV §1.1; Mathlib `ConvexOn.slope_mono_adjacent`.
 
 Locators: OAI26lib LX/Raw.lean (Spot.rate_eq, Chart.q, q_zero, mono, dil, stitch, Chart.e, convex, cap, saturated, atQ, ready, single_price), LX/Join.lean (sumUnion, join, join_fst, join_snd, pull_join_fst, pull_join_snd, starts_join, union_atQ, union_q, insert_q, Chart.q_sub), LX/Rename.lean (Rename, send, reindex, iso), FL/Motion.lean (Q_growth); proved in the collection's Lean development.
 
@@ -232,7 +232,7 @@ The convex function max(d, 0)·ent(f) of one depth at cold (2.3); the empty char
 
 ### Dependencies
 
-2.3 needs PressureLawsAndTaggedPackets §§1.6, 1.7, 1.8 and 2.2, PressureLawsAndTaggedPacketsPartII §§1.2 and 1.3, and PressureLawsAndTaggedPacketsPartIV 1.1, PressureLawsAndTaggedPacketsPartIV 2.2 and PressureLawsAndTaggedPacketsPartIV 2.3. 2.4 needs 1.1, 1.2, 2.3, PressureLawsAndTaggedPackets §1.8 and PressureLawsAndTaggedPacketsPartIV 1.1. 2.5 needs 1.2 and 2.4.
+2.3 needs PressureLawsAndTaggedPackets §§1.6, 1.7, 1.8 and 2.2, PressureLawsAndTaggedPacketsPartII §§1.2 and 1.3, and PressureLawsAndTaggedPacketsPartIV §§1.1, 2.2 and 2.3. 2.4 needs 1.1, 1.2, 2.3, PressureLawsAndTaggedPackets §1.8 and PressureLawsAndTaggedPacketsPartIV §1.1. 2.5 needs 1.2 and 2.4.
 
 ## Layer 3: traces and test values
 
@@ -240,9 +240,9 @@ This layer defines clocks and the iterated filters fast(n), traces with their ro
 
 ### 3.6 Clocks, traces and bills
 
-(a) Clocks are maps κ : ℕ → ℝ (PressureLawsAndTaggedPacketsPartIV 2.2), and cons(d, κ) = (d, κ(0), κ(1), …). fast(0) is the filter of all clocks; P holds eventually in fast(n + 1) if and only if, for all large d, P(cons(d, ·)) holds eventually in fast(n). So "eventually in fast(n)" means: for all large κ(0), for all large κ(1) (depending on κ(0)), …, for all large κ(n − 1), for all later coordinates; κ(n − 1) goes to infinity first.
+(a) Clocks are maps κ : ℕ → ℝ (PressureLawsAndTaggedPacketsPartIV §2.2), and cons(d, κ) = (d, κ(0), κ(1), …). fast(0) is the filter of all clocks; P holds eventually in fast(n + 1) if and only if, for all large d, P(cons(d, ·)) holds eventually in fast(n). So "eventually in fast(n)" means: for all large κ(0), for all large κ(1) (depending on κ(0)), …, for all large κ(n − 1), for all later coordinates; κ(n − 1) goes to infinity first.
 
-Statement: the horizon (PressureLawsAndTaggedPacketsPartIV 2.2) is finer than fast(n), so fast(n) is proper; κ(i) → ∞ along fast(n) for i < n; κ ↦ κ − y and κ ↦ rκ (r > 0) map fast(n) to itself; and if, for all large d, F(cons(d, ·)) → g(d) along fast(n) and g(d) → a, then F → a along fast(n + 1).
+Statement: the horizon (PressureLawsAndTaggedPacketsPartIV §2.2) is finer than fast(n), so fast(n) is proper; κ(i) → ∞ along fast(n) for i < n; κ ↦ κ − y and κ ↦ rκ (r > 0) map fast(n) to itself; and if, for all large d, F(cons(d, ·)) → g(d) along fast(n) and g(d) → a, then F → a along fast(n + 1).
 
 (b) A *row* is a pair (an exact test, a real fee). A *trace* τ is a finite set roots(τ) of roots, a list of rows r_0 (the newest), …, r_(m−1), and earnings earned : finite places → ℝ. start(s) = (s, no row, 0); τ + s adds the roots s. At a clock κ: frozen(κ) = Σ_j κ(j)∗taps(r_j), taps(r_j) being the test of r_j; w(κ) = κ(m); z(κ) = κ(m + 1); fee(κ) = w(κ)·Σ_(r∈roots(τ)) e(r) + Σ_j κ(j)·fee(r_j); credit(cold) = 0 and credit(v) = earned(v). The *bill* of a test T at v on a chart c is bill(c, v, T, κ) = inc_c(v, w(κ), z(κ), frozen(κ) + T) − fee(κ) + credit(v), and far(τ) = fast(m + 2).
 
@@ -259,14 +259,14 @@ Statement: the horizon (PressureLawsAndTaggedPacketsPartIV 2.2) is finer than fa
 (v) Along far(τ), w and z tend to ∞, and eventually w > 0 and −w ≤ z.
 
 Route (T1).
-- (a) Induction on n with Mathlib filters (`Filter.bind`, `Filter.atTop`); the horizon is fixed by prepending a scale drawn along an ultrafilter finer than atTop (PressureLawsAndTaggedPacketsPartIV 2.2), so every set of fast(n + 1) lies in the horizon once the sets of fast(n) do.
+- (a) Induction on n with Mathlib filters (`Filter.bind`, `Filter.atTop`); the horizon is fixed by prepending a scale drawn along an ultrafilter finer than atTop (PressureLawsAndTaggedPacketsPartIV §2.2), so every set of fast(n + 1) lies in the horizon once the sets of fast(n) do.
 - (i) Unfolding.
 - (ii) prolog(κ + y) is stitched from prolog(κ) and prolog(y), each read being exact(ℓ(κ) + ℓ(y), g); add the pair (X, Y) and apply 2.4(c) at the starts −2w(κ) and −2w(y); the offsets are additive, and credit(cold) = 0.
 - (iii) Linearity and 2.4(b).
 - (iv) 2.4(a).
 - (v) (a).
 
-*Needs:* §§2.3, 2.4 and 2.5; PressureLawsAndTaggedPacketsPartIV 2.2; Mathlib `Filter.bind`, `Filter.atTop`.
+*Needs:* §§2.3, 2.4 and 2.5; PressureLawsAndTaggedPacketsPartIV §2.2; Mathlib `Filter.bind`, `Filter.atTop`.
 
 Locators: OAI26lib LX/Price.lean (fast, Row, Trace, tapsAt, feesAt, Trace.start, Trace.enlarge, Trace.w, Trace.z, Trace.frozen, Trace.fee, Trace.credit, Trace.bill, Trace.far), LX/Fast.lean (fast.succ, fast.horizon_le, fast.coord, fast.sub, fast.smul, fast.limit_succ, far_w, far_z, far_pos), LX/Prefix.lean (Linear, Script, origin, prolog, offset, bill_eq, bill_cold, bill_stitch, bill_dil, bill_mono), DT/Clock.lean (Clock, horizon); proved in the collection's Lean development.
 
@@ -332,9 +332,9 @@ Route (T1).
 - (a) The bound: compare with the limit of 3.7(b). The stitch: given b > x + y take b₁ > x and b₂ > y with b₁ + b₂ ≤ b, and the clock κ = κ/2 + κ/2 in 3.6(ii) (κ ↦ κ/2 maps far(τ) to itself, 3.6(a)). The discount: the test 0 in the definition of Discount.
 - (b)–(d) Unfold the definitions, splitting δ for compositions; the transfer of limits by ε/2.
 - (e) The limit clauses transfer by (b), the basing by (d).
-- (f) The first two clauses by 3.6(i), the third through them. Lipschitz: PressureLawsAndTaggedPacketsPartIV 1.1(d), second clause, for exact(Da, f∘emb_c) and x = D(b − a), divided by Z (FL/Motion.lean). The pad: eventually z(κ) ≥ d, so exact(d, res_a) ≤ exact(z, res_a) ≤ prolog_c(κ), and the pad at d is free over T + exact(d, arg_a) (2.5, recovery). Declarations: a constant f has a constant split pad; otherwise 1.2(iii) and the pad clause, the residual at d lying below the prolog eventually.
+- (f) The first two clauses by 3.6(i), the third through them. Lipschitz: PressureLawsAndTaggedPacketsPartIV §1.1(d), second clause, for exact(Da, f∘emb_c) and x = D(b − a), divided by Z (FL/Motion.lean). The pad: eventually z(κ) ≥ d, so exact(d, res_a) ≤ exact(z, res_a) ≤ prolog_c(κ), and the pad at d is free over T + exact(d, arg_a) (2.5, recovery). Declarations: a constant f has a constant split pad; otherwise 1.2(iii) and the pad clause, the residual at d lying below the prolog eventually.
 
-*Needs:* §§1.1, 1.2, 2.3, 2.4, 2.5, 3.6 and 3.7; PressureLawsAndTaggedPacketsPartIV 1.1.
+*Needs:* §§1.1, 1.2, 2.3, 2.4, 2.5, 3.6 and 3.7; PressureLawsAndTaggedPacketsPartIV §1.1.
 
 Locators: OAI26lib LX/Price.lean (Trace.Discount, Trace.Knows, Trace.Live), LX/Tap.lean (tap, Trace.May), LX/Bid.lean (Bid, Valid.bid, Good.bid, the lemmas on bids, discounts and appending: mono, bound, cold, down, stitch, discount, le, trans, up, right, left, append, add, sum, of_discount, keep, bind, use, free), LX/Knowledge.lean (limit_of_eventually, Limit.discount, the lemmas on Knows and Live: refl, trans, down, up, add, sum, congr, at_depth, map, map₂, pair, pi, pull, on, transfer, sandwich, valid_add, valid_pull, solid_valid, equivalent, stitch, mono), LX/Declare.lean (Discount.of_bill, Discount.of_raw, Discount.prefetch, May.of_raw, May.prefetch, Discount.of_ctx, May.cap, may_pad, pad, live, residual, Trace.Live.split), LX/Roster.lean (Valid.q_congr, Good.p_congr); proved in the collection's Lean development.
 
@@ -346,7 +346,7 @@ The sets {κ(0) ≤ κ(1)} and {κ(1) ≤ κ(0)} for fast(2) (3.6); the all-root
 
 ### Dependencies
 
-3.6 needs 2.3, 2.4, 2.5 and PressureLawsAndTaggedPacketsPartIV 2.2. 3.7 needs 1.2, 2.3, 2.5 and 3.6. 3.8 needs 1.1, 1.2, 2.3, 2.4, 2.5, 3.6, 3.7 and PressureLawsAndTaggedPacketsPartIV 1.1.
+3.6 needs 2.3, 2.4, 2.5 and PressureLawsAndTaggedPacketsPartIV §2.2. 3.7 needs 1.2, 2.3, 2.5 and 3.6. 3.8 needs 1.1, 1.2, 2.3, 2.4, 2.5, 3.6, 3.7 and PressureLawsAndTaggedPacketsPartIV §1.1.
 
 ## Layer 4: independent parts, steps and entropy
 
@@ -389,24 +389,24 @@ Definitions. gap_τ(X, v) = p_τ(X) − q_τ(v, X) for exact X; the *saving* gai
 
 **Statement.**
 
-(a) For a chart c let R_c be the rig of ctx(c) at starts 0 (the product of its desks' reels, PressureLawsAndTaggedPacketsPartIV 2.2), a ready reel, and for a start u and an exact X let M_c(u, X) be the sum of the records record(core(D(d − u)), f∘emb_c) over the reads exact(d, f) of X (PressureLawsAndTaggedPacketsPartII §§1.1 and 1.2); M_c(u, ·) is additive and M_c(u, X) is good. At every mode v, q_c(v, u, X) = (P_v(M_c(u, X)) − P_v(0))/Z, P_v being the price of R_c at the flavour of v (PressureLawsAndTaggedPacketsPartIV 2.2), and P_cold(0) = 0. For a chart c and a mode v, some b has q_c(cold, u, X) − q_c(v, u, X) ≤ b for all u and every exact X.
+(a) For a chart c let R_c be the rig of ctx(c) at starts 0 (the product of its desks' reels, PressureLawsAndTaggedPacketsPartIV §2.2), a ready reel, and for a start u and an exact X let M_c(u, X) be the sum of the records record(core(D(d − u)), f∘emb_c) over the reads exact(d, f) of X (PressureLawsAndTaggedPacketsPartII §§1.1 and 1.2); M_c(u, ·) is additive and M_c(u, X) is good. At every mode v, q_c(v, u, X) = (P_v(M_c(u, X)) − P_v(0))/Z, P_v being the price of R_c at the flavour of v (PressureLawsAndTaggedPacketsPartIV §2.2), and P_cold(0) = 0. For a chart c and a mode v, some b has q_c(cold, u, X) − q_c(v, u, X) ≤ b for all u and every exact X.
 
 (b) For a foot A: gap(A@0, v) = 0; s ↦ gap(s∗A, v) is nondecreasing on [0, ∞) and bounded above; gap(A, v) ≥ 0, so q_τ(v′, A) ≤ p_τ(A) at every mode v′; gap(s∗A, v) → gain(A, v) as s → ∞, gap(r∗A, v) ≤ gain(A, v) for r ≥ 0, and gain(A, v) ≥ 0.
 
 (c) bill_step(c, v′, T, cons(s, κ)) = bill_τ(c, v′, s∗A + T, κ) − s·charge + bonus(v′); far(step) = fast(m + 3); the step extends τ.
 
-(d) If τ is ready for (A, B): order(A, B) is a foot of τ and B is a foot of the step; earnings do not decrease. (*Secant bound.*) If Bid_τ(v′, s∗A + T, x) and T is valid at v′ for the step, then q_step(v′, T) ≤ x − s·charge + bonus(v′). If C ≤ s∗A for all large s, then C may be appended to 0 after the step; if exact(d, f) ≤ A and d > 0, then f is live at 0 after the step (it becomes public).
+(d) If τ is ready for (A, B): order(A, B) is a foot of τ and B is a foot of the step; earnings do not decrease. (*Secant bound.*) If Bid_τ(v′, s∗A + T, x) and T is valid at v′ for the step, then q_step(v′, T) ≤ x − s·charge + bonus(v′). If C ≤ s∗A for all large s, then C may be appended to 0 after the step. If τ is ready for (A, B), exact(d, f) ≤ A and d > 0, then f is live at 0 after the step (it becomes public).
 
 (e) For s disjoint from roots(τ) and a foot C of start(s): τ + s is ready for (A, B + C) when τ is ready for (A, B), with the same charge and savings, and step_(τ+s)(A, B + C) = step_τ(A, B) + s.
 
 Route.
-- (a) (T2; LX/Gain.lean). By translation of starts and depths (PressureLawsAndTaggedPacketsPartIV 1.1(c)), q_c(·, u, X) is 1/Z times a price, on R = R_c, of M = M_c(u, X), the configuration of (D∗X)∘emb_c shifted by −D·u, additive in X and good (DT/Decode.lean): at cold the cold price of M, at v the price at v of M less the price at v of the empty configuration (DT/Kit.lean). R is ready (DT/Kit.lean, Kit.rig_ready), and for a roll and a good configuration the cold price is at most the price at v plus #(embeddings of K into ℂ) times the fees of the trial at clock 0 (DT/Roll.lean, Roll.lower); these fees are those of R's shot at clock 0, the configuration of an exact test having no sensors (PressureLawsAndTaggedPacketsPartII §§1.2 and 1.3). So b = (#(embeddings)·fees(R's shot at clock 0) + the price at v of the empty configuration on R)/Z serves.
+- (a) (T2; LX/Gain.lean). By translation of starts and depths (PressureLawsAndTaggedPacketsPartIV §1.1(c)), q_c(·, u, X) is 1/Z times a price, on R = R_c, of M = M_c(u, X), the configuration of (D∗X)∘emb_c shifted by −D·u, additive in X and good (DT/Decode.lean): at cold the cold price of M, at v the price at v of M less the price at v of the empty configuration (DT/Kit.lean). R is ready (DT/Kit.lean, Kit.rig_ready), and for a roll and a good configuration the cold price is at most the price at v plus #(embeddings of K into ℂ) times the fees of the trial at clock 0 (DT/Roll.lean, Roll.lower); these fees are those of R's shot at clock 0, the configuration of an exact test having no sensors (PressureLawsAndTaggedPacketsPartII §§1.2 and 1.3). So b = (#(embeddings)·fees(R's shot at clock 0) + the price at v of the empty configuration on R)/Z serves.
 - (b) (T1.) For 0 ≤ a ≤ a + t, (a + t)∗A is stitched from a∗A and t∗A, so q(v, (a + t)∗A) ≤ q(v, a∗A) + t·p(A) (3.8(e), 3.7(d)) and gap((a + t)∗A) ≥ (a + t)p(A) − q(v, a∗A) − t·p(A) = gap(a∗A). Bounded: on a chart where τ holds, bill(cold) − bill(v) at s∗A is at most b − earned(v) by (a), then 3.7(b). gap(A@0) = 0 by 3.7(c). The saving: Mathlib `tendsto_atTop_ciSup` applied to s ↦ gap(max(s, 0)∗A), which is monotone on ℝ.
 - (c) (T1.) 3.6(i), the step's prolog at cons(s, κ) being prolog_τ(κ) + s∗A; the extension by 4.9(a) with F = rest.
-- (d) (T1.) order has the reads of A + B at depth 0. For B: for each s, by (c) and 3.7(b), bill_step(c, v′, B@0, cons(s, ·)) → q_τ(v′, s∗order) − s·charge + bonus(v′), which is 0 at cold for s ≥ 0 (3.7(d)) and gain − gap(s∗order) → 0 at v; then 3.6(a). The secant bound: 3.7(b) at the clock cons(s, κ) with bill_τ ≤ x + ε. Appending by 3.8(f); public: exact(e, f) ≤ s∗exact(d, f) for s ≥ max(0, e/d).
+- (d) (T1.) order has the reads of A + B at depth 0. For B: for each s, by (c) and 3.7(b), bill_step(c, v′, B@0, cons(s, ·)) → q_τ(v′, s∗order) − s·charge + bonus(v′), which is 0 at cold for s ≥ 0 (3.7(d)) and gain − gap(s∗order) → 0 at v; then 3.6(a). The secant bound: 3.7(b) at the clock cons(s, κ) with bill_τ ≤ x + ε. Appending by 3.8(f); public: readiness makes A + B a foot, so A, a smaller test, is based on roots(τ) = roots(step) (1.2(ii)), and so is exact(d, f) ≤ A: f is supported on roots(τ), and exact(0, f) is based on every s ⊇ roots(step); and exact(e, f) ≤ s∗exact(d, f) for s ≥ max(0, e/d), so exact(e, f) may be appended to 0 after the step for every e.
 - (e) (T1.) The spectators of 4.9(d) applied to s∗order.
 
-*Needs:* §§2.3, 2.4, 3.6, 3.7, 3.8 and 4.9; PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3; PressureLawsAndTaggedPacketsPartIV 1.1 and PressureLawsAndTaggedPacketsPartIV 2.2; Mathlib `tendsto_atTop_ciSup`, `Filter.limUnder`.
+*Needs:* §§1.2, 2.3, 2.4, 3.6, 3.7, 3.8 and 4.9; PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3; PressureLawsAndTaggedPacketsPartIV §§1.1 and 2.2; Mathlib `tendsto_atTop_ciSup`, `Filter.limUnder`.
 
 Locators: OAI26lib LX/Price.lean (Trace.gap, Trace.gain, Trace.step), LX/Gain.lean (manifest_fee, Chart.reel, reel_ready, manifestAt, up, cold, bounded, Good.gap_zero, Good.gap_grows, Good.gap_bounded, Good.gap_nonneg, Good.cold_bound, Good.gain_limit, Good.le_gain, Good.gain_nonneg), LX/Step.lean (Ready, order, charge, bonus, Ready.order, far_step, earned_step, credit_step, prolog_step, offset_step, bill_step, extends_step, Ready.zero_limit, Ready.after, Ready.earned_le, Bid.peel, Bid.peel_cold, may_after, public_zero, Ready.publish, Ready.enlarge, Good.spectate_gain, Ready.charge_enlarge, Ready.step_enlarge); for (a) DT/Decode.lean, DT/Kit.lean, DT/Roll.lean (Roll.lower). Proved in the collection's Lean development.
 
@@ -415,6 +415,7 @@ Locators: OAI26lib LX/Price.lean (Trace.gap, Trace.gain, Trace.step), LX/Gain.le
 **Checks.**
 
 - *A step that makes the empty test a foot.* On start(s), the pair (roots(s, 1), 0) is ready (4.9(b)); order = roots(s, 1), charge = Σ_(r∈s) e(r), and gap(t∗roots(s, 1), v) = t·Σ e(r) − t·Σ e(r) = 0 for t ≥ 0 by 4.9(b), so the saving is 0 and the earnings stay 0. After the step, bill_step(c, v′, 0, cons(t, κ)) = bill_start(s)(c, v′, roots(s, t), κ) − t·Σ e(r) → 0, as (d) asserts of B = 0; before the step the empty test was no foot (4.9, Checks).
+- *Publication needs readiness.* Let a be a declaration of kind k that is not legal, with #Pad_k ≥ 2, and take τ = start(∅), A = exact(1, pad_a) and B = 0. Then exact(1, pad_a) ≤ A at depth 1 > 0, but pad_a is supported on no set of roots (1.2, Checks), so exact(0, pad_a) is not based on roots(step) = ∅ and pad_a is not live at 0 after the step. The hypothesis of (d) fails: A is not based on ∅, so it is no foot and τ is not ready for (A, 0). The appending clause, which asks no basing, still lets exact(e, pad_a) be appended to 0 after the step for every e.
 
 ### 4.11 Entropy at a foot
 
@@ -477,7 +478,7 @@ Route (T1).
 
 *Needs:* §§1.2, 2.5, 3.6, 3.7, 4.9, 4.10 and 4.11.
 
-Locators: written here; the library takes steps on independent parts only through start traces (LX/Enlarge.lean, LX/Start.lean, LX/Step.lean, Ready.step_enlarge). OAI26TSF Theorem 8.40(3) (p. 196) states the simultaneous form, steps taken simultaneously on disjoint products with the values of paired tests adding.
+Locators: written here; the library takes steps on independent parts only through start traces (LX/Enlarge.lean, LX/Start.lean, LX/Step.lean, Ready.step_enlarge). OAI26TSF Theorem 8.40(3) (p. 196) states the simultaneous form: steps may be taken at once on independent parts, and values then add.
 
 *Status:* definitions; (a)–(f) T1.
 
@@ -492,7 +493,7 @@ The empty test on a start trace, before and after the step freezing roots(s, 1) 
 
 ### Dependencies
 
-4.9 needs 1.2, 2.4, 2.5, 3.6, 3.7 and 3.8. 4.10 needs 2.3, 2.4, 3.6, 3.7, 3.8, 4.9, PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3, and PressureLawsAndTaggedPacketsPartIV 1.1 and PressureLawsAndTaggedPacketsPartIV 2.2; its clause (a) is the one that needs PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3. 4.11 needs 2.3, 3.7, 3.8 and 4.9. 4.15 needs 1.2, 2.5, 3.6, 3.7, 4.9, 4.10 and 4.11.
+4.9 needs 1.2, 2.4, 2.5, 3.6, 3.7 and 3.8. 4.10 needs 1.2, 2.3, 2.4, 3.6, 3.7, 3.8, 4.9, PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3, and PressureLawsAndTaggedPacketsPartIV §§1.1 and 2.2; its clause (a) is the one that needs PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3. 4.11 needs 2.3, 3.7, 3.8 and 4.9. 4.15 needs 1.2, 2.5, 3.6, 3.7, 4.9, 4.10 and 4.11.
 
 ## Layer 5: roots
 
@@ -518,7 +519,7 @@ Route.
 - (c) (T2.) Facts on reels x, y isomorphic along (e, E) (DT/ReelIso.lean): if y is a roll, a stock or ready, so is x (also DT/Ready.lean); for y a roll and a good configuration T, the price of x at T pulled back along e is the price of y at T at every flavour, hence x and y have equal slopes (DT/Chase.lean); if x and y are ready they have equal heights, the potential at 0 and the credit being the same (DT/Budget.lean, DT/Capital.lean); for a lab and y a run, the lab's price of x at t∘e is its price of y at t (DT/Run.lean). The slope and height of a seat are these for its code (LX/Seat.lean).
 - (d) (T1.) For a fresh batch take indices beyond the largest index of s in each colour. For the permutation, per colour, Mathlib `Equiv.Perm.exists_extending_pair` on the index maps, applied to x and y extended by the identity of s (still injective since both avoid s). Conjugacy of batches is this applied to their roots.
 
-*Needs:* §§1.1, 1.2 and 2.4; PressureLawsAndTaggedPackets §1.8; PressureLawsAndTaggedPacketsPartIV 2.2; Mathlib `Equiv.Perm`, `Equiv.Perm.exists_extending_pair`.
+*Needs:* §§1.1, 1.2 and 2.4; PressureLawsAndTaggedPackets §1.8; PressureLawsAndTaggedPacketsPartIV §2.2; Mathlib `Equiv.Perm`, `Equiv.Perm.exists_extending_pair`.
 
 Locators: OAI26lib LX/Shuffle.lean (Perm, Perm.root, Perm.name, Perm.key, Perm.spot, act, act_at, act_mul, act_surjective, first, act_congr, On.congr, On.fixed, Based.congr, Based.fixed), LX/RenameChart.lean (chart, chart_mul, rename, act_emb, Q_chart, uses_iff, Key.Legal.perm, Chart.Sound.perm, Chart.Within.perm, On.perm, Based.perm, Perm.tendsto_chart, Perm.eventually_chart), LX/Seat.lean (Code, code, root, sym, iso, root_injective, Perm.exists_map, Perm.exists_map_avoiding, Batch, Batch.roots, Batch.on_roots, Batch.exists_fresh, Batch.exists_perm); for (c) DT/ReelIso.lean, DT/Ready.lean, DT/Chase.lean, DT/Budget.lean, DT/Capital.lean, DT/Run.lean. Proved in the collection's Lean development.
 
@@ -547,9 +548,9 @@ A *roster* x of a context c of the flow of the kit is a batch of the stations (d
 
 Route.
 - The identity (T2). vec_x∘emb_R(x) is a bijection of the symbols of ctx(R(x)) with c.Ω; along it and the product of the codes' bijections of reel spaces, the rig of ctx(R(x)) at t is isomorphic to the rig of c at s, port by port and shot by shot through the seats' codes, the shot of a rig being the sum of the pulled-back shifted shots of its desks' reels (DT/Kit.lean; LX/Roster.lean, iso); the lab's price is the same on isomorphic reels (5.12(c); DT/Run.lean; LX/Roster.lean, chart_q).
-- The rest (T1 given the identity). reveals_c(s)∘vec_x dominates Σ_r exact(t(r), sym_r) for such t, each root symbol being the image of a symbol of c under the inverse of its code's bijection, so 4.9(b)–(c) apply; the reveals read is absorbed by the flow law mono (PressureLawsAndTaggedPacketsPartIV 1.1(a)); H by the cold scaling of 2.3(c) with w = D, ent_c(f) being Q_c(cold, 0, exact(1, f)), and 4.11(a); seats and batches on the one-desk and family contexts, with 4.9(d) and 5.12(c).
+- The rest (T1 given the identity). reveals_c(s)∘vec_x dominates Σ_r exact(t(r), sym_r) for such t, each root symbol being the image of a symbol of c under the inverse of its code's bijection, so 4.9(b)–(c) apply; the reveals read is absorbed by the flow law mono (PressureLawsAndTaggedPacketsPartIV §1.1(a)); H by the cold scaling of 2.3(c) with w = D, ent_c(f) being Q_c(cold, 0, exact(1, f)), and 4.11(a); seats and batches on the one-desk and family contexts, with 4.9(d) and 5.12(c).
 
-*Needs:* §§2.3, 2.4, 3.7, 4.9, 4.11 and 5.12; PressureLawsAndTaggedPackets §1.7; PressureLawsAndTaggedPacketsPartIV 1.1 and PressureLawsAndTaggedPacketsPartIV 2.2.
+*Needs:* §§2.3, 2.4, 3.7, 4.9, 4.11 and 5.12; PressureLawsAndTaggedPackets §1.7; PressureLawsAndTaggedPacketsPartIV §§1.1 and 2.2.
 
 Locators: OAI26lib LX/Roster.lean (Roster, chart, vec, uses_vec, on_vec, vec_emb, vec_surjective, iso, atQ, chart_q, feed_le_reveals, feed_value, exists_feed, start_feed, start_raw, start_price, feed_vec, good_vec, H_start), LX/Deploy.lean (the one-desk roster: single, good, q_start, p_start, reads, entropy, add_good, add_p, add_q; the family roster: family, good, reads, entropy, sum_roots, sum_rate, sum_ht, taps, taps_good, price_taps); for the identity DT/Kit.lean, DT/Run.lean. Proved in the collection's Lean development.
 
@@ -572,7 +573,7 @@ This section compares; it states no target. OAI26TSF Section 8.4, "Entropy after
 8. Theorem 8.40(2): nonnegative gaps nondecreasing along rays and the existence of savings are 4.10(b); the bound of the weighted sum of savings by the input heights is not stated in this roadmap.
 9. Theorem 8.40(3): the manuscript takes steps simultaneously on disjoint products; 4.9(d), 4.10(e) and 4.11(d) enlarge a trace by a start trace on disjoint roots, which covers spectators, and 4.15 states the simultaneous form for disjoint sums of traces. Permutations of the inputs: 5.12 gives the action on symbols, charts, legality and chart prices; the invariance of test values is not stated in this roadmap. Adjoining declarations does not change prices (2.5(b)).
 10. Realization: not stated in this roadmap.
-11. The manuscript fixes an ultrafilter for its parameter t and allows a separate one for the ordered scales; here the scales w, z and the scales of the rows go to infinity along the filters fast(n), with no ultrafilter chosen in this roadmap (the kit's prices are limits along the horizon, PressureLawsAndTaggedPacketsPartIV 2.2), and the limits are proved to exist for valid tests (3.7(b)).
+11. The manuscript fixes an ultrafilter for its parameter t and allows a separate one for the ordered scales; here the scales w, z and the scales of the rows go to infinity along the filters fast(n), with no ultrafilter chosen in this roadmap (the kit's prices are limits along the horizon, PressureLawsAndTaggedPacketsPartIV §2.2), and the limits are proved to exist for valid tests (3.7(b)).
 
 *Needs:* §§1.2, 2.3, 2.5, 3.7, 3.8, 4.9, 4.10, 4.11, 4.15 and 5.12.
 
@@ -586,12 +587,12 @@ Two non-commuting transpositions of indices of one colour (5.12); the one-desk r
 
 ### Dependencies
 
-5.12 needs 1.1, 1.2, 2.4, PressureLawsAndTaggedPackets §1.8 and PressureLawsAndTaggedPacketsPartIV 2.2. 5.13 needs 2.3, 2.4, 3.7, 4.9, 4.11, 5.12, PressureLawsAndTaggedPackets §1.7, and PressureLawsAndTaggedPacketsPartIV 1.1 and PressureLawsAndTaggedPacketsPartIV 2.2. 5.14 needs 1.2, 2.3, 2.5, 3.7, 3.8, 4.9, 4.10, 4.11, 4.15 and 5.12.
+5.12 needs 1.1, 1.2, 2.4, PressureLawsAndTaggedPackets §1.8 and PressureLawsAndTaggedPacketsPartIV §2.2. 5.13 needs 2.3, 2.4, 3.7, 4.9, 4.11, 5.12, PressureLawsAndTaggedPackets §1.7, and PressureLawsAndTaggedPacketsPartIV §§1.1 and 2.2. 5.14 needs 1.2, 2.3, 2.5, 3.7, 3.8, 4.9, 4.10, 4.11, 4.15 and 5.12.
 
 ## Downstream consumers
 
 A citation "§n" or "§n(x)" of this roadmap refers to the section with minor id n (Conventions). The consumers below are planned.
-- *ActivationOfProjectedProductsPartII* is to read angular projection, problems and certificates in the letter supply, using 1.1, 1.2, 2.4, 2.5, 3.6, the feet of 3.7, 3.8, 4.9–4.11 and 5.12, and to state the activation inequality, which the family cites as Part II §15(c) and whose counterpart in OAI26TSF is Proposition 8.43 (p. 203) under Assumption 8.62 (p. 222).
+- *ActivationOfProjectedProductsPartII* is to read angular projection, problems and certificates in the letter supply, using 1.1, 1.2, 2.4, 2.5, 3.6, the feet of 3.7, 3.8, 4.9–4.11 and 5.12, and to state the activation inequality, which the family cites as Part II §15(c) and whose counterparts in OAI26TSF are Proposition 8.43 (p. 203) and Assumption 8.62 (p. 222).
 - *ActivationOfProjectedProductsPartIII* is to build the hydro engine (gas, route determinants and the geometric model) and to show that the engines of nominal inner data are hydro engines; it uses no section of this roadmap.
 - *ActivationOfProjectedProductsPartIV* is to name objects with 1.1(c) and 1.2(a), and to build banks from scenes with modular prices (PressureLawsAndTaggedPacketsPartII §1.13, recalled in ArithmeticTensorProductFormulaPartX §2.5) at every prime p and every embedding into ℂ_p, good beacons from light and, under the world and tag rules (PressureLawsAndTaggedPackets §2.1), the radar from a bank at an embedding into ℂ_2 and a good beacon.
 - *ActivationOfProjectedProductsPartV* is to turn certificates into light, the radar into a call and a call into the activation inequality, using 1.1(a)–(c), 1.2(a), (c), (ii), 2.3(d), 2.4, 3.6(b), (i), 3.7 with 3.7(c), 3.8 with 3.8(a), (d), (e), 4.9 with 4.9(b)–(d), 4.10(a), (b), 4.11 with 4.11(a), (c), 5.12(c), (d) and 5.13(d). Banks are built at every prime; only the prime 2 enters the activation inequality.
@@ -608,12 +609,12 @@ This roadmap owns:
 - the extension of traces, start values and independent parts (4.9); gaps, savings, ready pairs and steps, with the identification of chart prices as prices of the rig's configuration and the bound on cold price minus price at a finite place (4.10); entropy at a foot (4.11); padding and disjoint sums of traces (4.15);
 - permutations of roots and their actions, renamings of charts by permutations, codes, seats and batches, with the facts on isomorphic reels that they use (5.12); rosters and the identity of rig prices (5.13).
 
-Four of these facts concern every kit, the objects of PressureLawsAndTaggedPacketsPartIV, and are owned here at that generality: the mixing convexity and the cold scaling and cold limit (2.3(a), (c)); the chart price as the price of the rig's configuration, with the bound on cold price minus price at a finite place (4.10(a)); the prices, slopes and heights of isomorphic reels (5.12(c)); and the identity of rig prices (5.13). PressureLawsAndTaggedPacketsPartIV states Probing, whose last two clauses are the cold limit and the cold scaling, only for the setup of a kit with an estate under the world and tag rules (its 2.3(b)), and the flow law convex, a convexity in one shift, for every kit (its 2.3(a)); 2.3(a) here mixes arbitrary tests and starts.
+Four of these facts concern every kit, the objects of PressureLawsAndTaggedPacketsPartIV, and are owned here at that generality: the mixing convexity and the cold scaling and cold limit (2.3(a), (c)); the chart price as the price of the rig's configuration, with the bound on cold price minus price at a finite place (4.10(a)); the prices, slopes and heights of isomorphic reels (5.12(c)); and the identity of rig prices (5.13). PressureLawsAndTaggedPacketsPartIV states Probing, whose last two clauses are the cold limit and the cold scaling, only for the setup of a kit with an estate under the world and tag rules (its §2.3(b)), and the flow law convex, a convexity in one shift, for every kit (its §2.3(a)); 2.3(a) here mixes arbitrary tests and starts.
 
 It cites and does not restate:
 - scenes (PressureLawsAndTaggedPackets §1.1); ports, reads, tests, pull-back, retiming, shift, "can read" and ≤ (its §1.6); flows, contexts, Q_c, ent_c, reveals and the slope of a desk (its §1.7); the flow laws (its §1.8); Probing, whose last two clauses 2.3(c) states for every kit (its §2.2);
 - sites and core (PressureLawsAndTaggedPacketsPartII §1.1); configurations, goodness and records (its §1.2); costs over (S, K), flavours and fees (its §1.3);
-- the order calculus on tests and the consequences of the flow laws (PressureLawsAndTaggedPacketsPartIV 1.1); clocks, the horizon, reels, rolls, ready reels, stations with slope and height, labs, kits and the setup of a kit, and the desk of a ready reel, which gives the identity of slopes of 1.2(a) (PressureLawsAndTaggedPacketsPartIV 2.2); the flow laws for the setup of every kit (PressureLawsAndTaggedPacketsPartIV 2.3(a)).
+- the order calculus on tests and the consequences of the flow laws (PressureLawsAndTaggedPacketsPartIV §1.1); clocks, the horizon, reels, rolls, ready reels, stations with slope and height, labs, kits and the setup of a kit, and the desk of a ready reel, which gives the identity of slopes of 1.2(a) (PressureLawsAndTaggedPacketsPartIV §2.2); the flow laws for the setup of every kit (PressureLawsAndTaggedPacketsPartIV §2.3(a)).
 
 Compared only, in the sections named: the recession inequality of a convex function (ConvexAnalysisAndDuality §2.4), in 2.3(d); the elementary facts on Shannon entropy (EntropyAndSourceCoding §1.1), in 4.11.
 
@@ -641,7 +642,7 @@ Boundaries:
 
 - §1.1: scenes (1.1(a)).
 - §1.6: ports, reads with depths, exact maps and probe labels, tests as finite multisets of reads, pull-back, retiming and shift, determination, the relation Can (T can read r) and the order ≤, with reflexivity, S ≤ S + T and pull-backs.
-- §1.7: flows, contexts c with symbol space c.Ω, the cost Q_c(v, s, t), ent_c(f) = Q_c(none, 0, exact(1, f)), reveals_c(s) and the slope e of a desk.
+- §1.7: flows, contexts c with symbol space c.Ω, the cost Q_c(v, s, t), ent_c(f) = Q_c(none, 0, exact(1, f)), reveals_c(s) and e of a desk, the ent of its identity (its slope here).
 - §1.8: the flow laws: Q(v, s, 0) = 0; t ≤ u + reveals(s) gives Q(v, s, t) ≤ Q(v, s, u) (mono); products of contexts (prod); reindexing (reindex); for s ≤ s′, Q(v, s, t + reveals(s′)) = Q(v, s′, t) + Σ_i (s′_i − s_i)·e(desk_i) (ready); convexity in one shift (convex); the growth law (aligned); ent(f) ≤ rangeLog f (size); and nonnegativity of costs.
 - §2.2: Probing, whose last two clauses, the cold limit and the cold scaling, 2.3(c) states for every kit.
 
@@ -653,9 +654,9 @@ Boundaries:
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartIV
 
-- 1.1: the order calculus on tests (its clause (o)); (a): t ≤ u gives Q(v, s, t) ≤ Q(v, s, u), and t ≤ reveals(s) gives Q(v, s, t) = 0; (c): shift invariance Q(v, s + x, t shifted by x) = Q(v, s, t); (d): the growth bounds, whose second clause gives the Lipschitz rule of 3.8(f) and whose third clause gives 2.4(e).
-- 2.2: clocks, cons and rest, the ultrafilter slow and the horizon; shots and their charges; reels on (Ω, α) with ports, trials and prices at a flavour; rolls (prices are limits along the horizon, the cold price under 0 is 0), stocks and ready reels; stations on α with slope e(x) = H(id), H(f) the cold price under send(1, f), and height ht_x; labs with their laws, among them convex, the mounted price and the lab's price of a reel; kits, and the setup of a kit, whose cost of a context at starts s is the lab's price of the product of its desks' reels placed at s; the desk of a ready reel, whose slope is e(x), whose ent of f is H(f) and whose cold cost of an exact test is the cold price of the reel under its records (the identity of slopes of 1.2(a)).
-- 2.3(a): the flow of the setup of every kit satisfies the flow laws of PressureLawsAndTaggedPackets §1.8.
+- §1.1: the order calculus on tests (its clause (o)); (a): t ≤ u gives Q(v, s, t) ≤ Q(v, s, u), and t ≤ reveals(s) gives Q(v, s, t) = 0; (c): shift invariance Q(v, s + x, t shifted by x) = Q(v, s, t); (d): the growth bounds, whose second clause gives the Lipschitz rule of 3.8(f) and whose third clause gives 2.4(e).
+- §2.2: clocks, cons and rest, the ultrafilter slow and the horizon; shots and their charges; reels on (Ω, α) with ports, trials and prices at a flavour; rolls (prices are limits along the horizon, the cold price under 0 is 0), stocks and ready reels; stations on α with e(x) = H(id) (the slope here), H(f) the cold price under send(1, f), and height ht_x; labs with their laws, among them convex, the mounted price and the lab's price of a reel; kits, and the setup of a kit, whose cost of a context at starts s is the lab's price of the product of its desks' reels placed at s; the desk of a ready reel, whose slope is e(x), whose ent of f is H(f) and whose cold cost of an exact test is the cold price of the reel under its records (the identity of slopes of 1.2(a)).
+- §2.3(a): the flow of the setup of every kit satisfies the flow laws of PressureLawsAndTaggedPackets §1.8.
 
 ## References
 

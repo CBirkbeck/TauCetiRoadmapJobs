@@ -15,7 +15,7 @@
     {
      "id": "1.1",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Name.arg_inj",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Name.arg_inj",
      "statement": "(i) Two names of the same level and kind with the same argument are equal; so a first name of f is unique when it exists, split_k(f) is its pad, and split_k(f) is constant when f is. (ii) If f : Ω → Arg_k uses a finite set c of spots, some name of level max{level(p) : p ∈ c} (0 for c = ∅) has argument f. (iii) Using u is monotone in u and passes to functions, pairs, products over any index set and intersections; arg_a uses the spots of level ≤ n, and if it uses u it uses the spots of u of level ≤ n; if arg_a uses u and a ∈ u then res_a uses u.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps"
@@ -88,7 +88,7 @@
     {
      "id": "1.2",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Chart.Sound.union",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Chart.Sound.union",
      "statement": "(i) ∅, charts of roots, unions and intersections of sound charts and c ∪ {a} (c sound, a legal, arg_a using c) are sound; a nonempty sound chart contains a root; sound charts with disjoint root sets are disjoint. (ii) Both chart filters are proper; f is supported on s iff eventually along charts within s f uses c; support grows with s, holds for constants and root symbols of s, passes to functions, pairs and finite products and gives finite range; T is based on s iff eventually along charts within s T is scoped in c; based and scoped tests are closed under sums, retiming, solid and smaller tests; pull-backs along maps supported on s (using u) are based on s (scoped in u). (iii) arg_a supported on s and a legal give a ∈ c eventually along charts within s and pad_a supported on s; f supported on s and Enabled(k, f) give split_k(f) supported on s, and the declaration of a first name of an enabled f eventually lies in the chart. The identity of slopes (the desk of a station d has slope e(d), and ent of f on its one-desk context is the cold price of sending f one unit forward) is cited from PressureLawsAndTaggedPacketsPartIV 2.2.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
@@ -160,7 +160,7 @@
     {
      "id": "2.3",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Kit.Q_stitch",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Kit.Q_stitch",
      "statement": "For a context c of the flow of the setup of a kit and a mode v: (a) for s ∈ [0,1] and an s-mixture T of X and Y, Q(v, (1−s)a + sb, T) ≤ (1−s)Q(v, a, X) + sQ(v, b, Y); (b) x ↦ Q(v, x·b, x∗T) is convex, hence continuous, on ℝ; (c) for exact Y, Q(cold, w·b, w∗Y) = w·Q(cold, b, Y) for w ≥ 0 and Q(v, w·b, w∗Y)/w → Q(cold, b, Y) as w → ∞; (d) if T is stitched from X and an exact Y, Q(v, a + b, T) ≤ Q(v, a, X) + Q(cold, b, Y), with the closure laws of stitching and (a+b)∗T stitched from a∗T and b∗solid(T).",
      "hypotheses": [
       "c a context of the flow of the setup of any kit of costs C over (S, K)",
@@ -210,7 +210,7 @@
     {
      "id": "2.4",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Chart.q_ready",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Chart.q_ready",
      "statement": "Raw prices q_c(v, u, T) = Q_ctx(c)(v, (D·u), (D∗T)∘emb_c)/Z and e_c(f) = ent_ctx(c)(f∘emb_c)·D/Z satisfy: (a) q_c(v,u,0) = 0 and monotonicity; (b) cold homogeneity for exact T, r ≥ 0; (c) q_c(v, u+b, T) ≤ q_c(v,u,X) + q_c(cold,b,Y) for T stitched from X and exact Y; (d) convexity in one depth; (e) q_c(v,u,T + exact(d,f)) ≤ q_c(v,u,T) + (d−u)e_c(f) for u ≤ d; (f) affine rigidity for u < d ≤ z, e_c(f) ≤ r; (g) the ready identity q_c(v,u,T + Σ_p exact(s(p), sym_p)) = q_c(v,s,T) + Σ_p (s(p)−u)e(p) for u ≤ s(p); (h) renamings, additivity on disjoint charts for scoped tests, invariance under enlarging the chart, and adding one spot.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
@@ -266,7 +266,7 @@
     {
      "id": "2.5",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Chart.inc_sub",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Chart.inc_sub",
      "statement": "With leads exact(−w, sym_r) of roots and exact(z, res_a) of declarations, taxes w·e(r) and (z+2w)·e(a), and inc_c(v,w,z,T) = q_c(v, −2w, lead_c(w,z) + T) − tax_c(w,z): (a) lead_c is scoped in a sound c, and inc is additive on disjoint sound charts for scoped tests; (b) (neutrality) for sound c ⊆ d, w > 0, −w ≤ z and T scoped in c, inc_d(v,w,z,T) = inc_c(v,w,z,T).",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
@@ -309,7 +309,7 @@
     {
      "id": "3.6",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Trace.bill_stitch",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Trace.bill_stitch",
      "statement": "(a) fast(0) = all clocks, fast(n+1) = bind over atTop of the images of fast(n) under cons(d, ·); the horizon is finer than fast(n), so fast(n) is proper; κ(i) → ∞ for i < n; translations and positive dilations preserve fast(n); iterated limits pass to fast(n+1). (b) For a trace τ (roots, rows r_j = (taps, fee), earnings) the bill bill(c,v,T,κ) = inc_c(v, w(κ), z(κ), frozen(κ) + T) − fee(κ) + credit(v), far(τ) = fast(m+2), satisfies (i) the prolog form; (ii) bill(c,v,T,κ+y) ≤ bill(c,v,X,κ) + bill(c,cold,Y,y) for T stitched from X and exact Y; (iii) bill(c,cold,r∗T,rκ) = r·bill(c,cold,T,κ) for exact T, r ≥ 0; (iv) monotonicity; (v) along far(τ), w, z → ∞ and eventually w > 0, −w ≤ z.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
@@ -355,7 +355,7 @@
     {
      "id": "3.7",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Trace.Valid.le_bill",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Trace.Valid.le_bill",
      "statement": "(a) A supported trace eventually holds on the chart; for τ holding on c and T scoped in c, Limit(v,T,a) iff bill(c,v,T,·) → a; limits are unique. (b) For T valid at v, τ holding on c and T scoped in c, bill(c,v,T,·) → q_τ(v,T) along far(τ) and q_τ(v,T) ≤ bill(c,v,T,κ) for every clock κ. (c) Validity and feet survive retiming; q_τ(v, T@0) = 0 for valid T; feet are valid at every mode. (d) p_τ(r∗X) = r·p_τ(X) for exact X valid at cold and r ≥ 0.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
@@ -404,7 +404,7 @@
     {
      "id": "3.8",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Trace.Live.split",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Trace.Live.split",
      "statement": "Bids, discounts, appending at a fee, knowledge and liveness, with the rules (a)-(e): bids from valid tests and feet, stitching and discounts of bids; composition and transfer of discounts; appending rules; knowledge depends only on depth 0, is reflexive, transitive, closed under sums, and gives appending at every common depth; feet and validity from knowledge. (f) Chart-level comparisons give discounts and appending; the Lipschitz rule (e_c(f) ≤ x eventually gives exact(b,f) appendable to exact(a,f) at fee (b−a)x); pads appendable to arguments at fee 0; for Enabled(k,f), exact(d, split_k f) appendable to exact(d, f) at fee 0, split_k f live at exact(0, f), residual reads appendable to 0 at fee 0, and liveness passes to split pads.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
@@ -452,7 +452,7 @@
     {
      "id": "4.9",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Trace.start_q",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Trace.start_q",
      "statement": "(a) Extension of traces and its criterion; τ + s extends τ and start(s). (b) For w ≥ 0, inc_R(s)(v,w,z,T) = q_R(s)(v,−w,T); bill_start(s) = inc_c − w·Σ_(r∈s) e(r); for T scoped in R(s), q_start(s)(v, Σ_r exact(t(r), sym_r) + T) = q_R(s)(v,t,T) + Σ_r t(r)e(r); q_start(s)(v, roots(s,d)) = d·Σ e(r) and roots(s,d) is a foot. (c) Knowledge and liveness from roots(s,d); feet and valid tests of start(s). (d) For disjoint roots, limits, values and feet add on τ + s, and spectators add nothing.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
@@ -498,8 +498,8 @@
     {
      "id": "4.10",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Trace.Ready.after",
-     "statement": "(a) q_c(v,u,X) = (P_v(M_c(u,X)) − P_v(0))/Z with M_c(u,X) the additive good configuration of records record(core(D(d−u)), f∘emb_c), P_v the price of the rig at starts 0 at the flavour of v, P_cold(0) = 0; some b bounds q_c(cold,u,X) − q_c(v,u,X) for all u and exact X. (b) For a foot A and finite place v, gap(A@0, v) = 0, s ↦ gap(s∗A, v) is nondecreasing on [0,∞) and bounded, gap(A,v) ≥ 0, gap(s∗A,v) → gain(A,v) ≥ 0. (c) bill_step(c,v′,T,cons(s,κ)) = bill_τ(c,v′,s∗A + T,κ) − s·charge + bonus(v′); the step extends τ. (d) For τ ready for (A,B): order is a foot, B is a foot after the step, earnings do not decrease; the secant bound; appending and publication after the step. (e) Steps commute with adding a disjoint start trace.",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Trace.Ready.after",
+     "statement": "(a) q_c(v,u,X) = (P_v(M_c(u,X)) − P_v(0))/Z with M_c(u,X) the additive good configuration of records record(core(D(d−u)), f∘emb_c), P_v the price of the rig at starts 0 at the flavour of v, P_cold(0) = 0; some b bounds q_c(cold,u,X) − q_c(v,u,X) for all u and exact X. (b) For a foot A and finite place v, gap(A@0, v) = 0, s ↦ gap(s∗A, v) is nondecreasing on [0,∞) and bounded, gap(A,v) ≥ 0, gap(s∗A,v) → gain(A,v) ≥ 0. (c) bill_step(c,v′,T,cons(s,κ)) = bill_τ(c,v′,s∗A + T,κ) − s·charge + bonus(v′); the step extends τ. (d) For τ ready for (A,B): order is a foot, B is a foot after the step, earnings do not decrease. For every τ: the secant bound, and C ≤ s∗A for all large s lets C be appended to 0 after the step. For τ ready for (A,B), exact(d,f) ≤ A and d > 0: f is live at 0 after the step (publication). (e) Steps commute with adding a disjoint start trace.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
       "τ a trace; v a finite place; A + B a foot (ready)"
@@ -509,6 +509,7 @@
       "where": "LX/Gain.lean (manifestAt, up, cold, bounded, Good.gap_grows, Good.gap_bounded, Good.gain_limit, Good.gain_nonneg); LX/Step.lean (Ready, order, charge, bill_step, extends_step, Ready.after, Bid.peel, Ready.publish, Ready.step_enlarge); DT/Decode.lean, DT/Kit.lean, DT/Roll.lean (Roll.lower). Status: definitions; (a) T2; (b)-(e) T1."
      },
      "prerequisites": [
+      "target:1.2",
       "target:2.3",
       "target:2.4",
       "target:3.6",
@@ -540,13 +541,18 @@
        "name": "step_makes_empty_foot",
        "kind": "computation",
        "statement": "On start(s), (roots(s,1), 0) is ready with charge Σ e(r) and saving 0; after the step the empty test is a foot (its bill tends to 0)."
+      },
+      {
+       "name": "publish_needs_ready",
+       "kind": "non-example",
+       "statement": "τ = start(∅), A = exact(1, pad_a) with a an illegal declaration and #Pad_k ≥ 2, B = 0: exact(1, pad_a) ≤ A at depth 1 > 0, but pad_a is supported on no set of roots, so it is not live at 0 after the step; A is no foot, so τ is not ready for (A, 0)."
       }
      ]
     },
     {
      "id": "4.11",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Trace.Good.H_pair",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Trace.Good.H_pair",
      "statement": "For a foot A and f, h live at A, with H_τ(A,f) = p_τ(A@0 + exact(1,f)): (a) p_τ(A@0 + exact(d,f)) = d·H(A,f) for d ≥ 0, H ≥ 0, and bids bound H; (b) furnishing and extension rules for bids; (c) H(A,f) ≤ H(A,h) + y when exact(1,f) is appendable to A@0 + exact(1,h) at fee y; H(A,h) ≤ H(A,f) for h a function of f; H(B,f) ≤ H(A,f) for a foot B known from A; H(A,(f,h)) ≤ H(A,f) + H(A,h); H = 0 on constants; finite families; (d) liveness persists to τ + s, and H_(τ+s)(A + B, f) = H_τ(A, f) or H_start(s)(B, f) for disjoint s.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
@@ -585,7 +591,7 @@
     {
      "id": "4.15",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Trace.dsum_step",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Trace.dsum_step",
      "statement": "Padding and disjoint sums of traces. (a) pad(τ) (a zero row prepended) has bill_pad(c,v,T,cons(d,κ)) = bill_τ(c,v,T,κ), the same limits, test values, valid tests, feet, discounts, savings and entropies, and each extends the other. For τ, σ with disjoint roots and m rows each, τ ⊕ σ has the union of roots, rows (A_j + C_j, fee_j + fee′_j) and summed earnings: (b) for τ holding on c, σ on d, roots of c in roots(τ), of d in roots(σ), X, Y scoped in c, d: c ∩ d = ∅ and bill_(τ⊕σ)(c ∪ d, v, X + Y, κ) = bill_τ(c,v,X,κ) + bill_σ(d,v,Y,κ); (c) limits, values and feet add, spectators add nothing, τ ⊕ σ extends τ and σ; (d) τ ready for (A,B) and σ for (C,D) give τ ⊕ σ ready for (A+C, B+D), charges and savings add, step_(τ⊕σ)(A+C, B+D) = step_τ(A,B) ⊕ step_σ(C,D); (e) H_(τ⊕σ)(A + C, f) = H_τ(A, f) for f live at A, symmetrically for σ; (f) τ + s = τ ⊕ pad^m(start(s)), so 4.9(d), 4.10(e), 4.11(d) are cases.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
@@ -639,7 +645,7 @@
     {
      "id": "5.12",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Perm.act_mul",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Perm.act_mul",
      "statement": "(a) Permutations of roots (per-colour permutations of ℕ) act on names, declarations, spots and Ω with act_(πρ) = act_ρ∘act_π, act_1 = id; symbols, pads, arguments, residuals, first names and split pads are equivariant; permutations agreeing on supports act equally. (b) p ↦ πp is a renaming ρ_c of ctx(c) to ctx(πc), act_π∘emb_(πc) = emb_c∘ρ_c⁻¹; chart prices, legality, soundness, support, basing and the chart filter are invariant. (c) Every station has a code (an isomorphism of a colour's reel with its reel); seats and batches with their signals, rates and heights; facts on isomorphic reels (T2). (d) Batches exist off any finite set of roots; colour-preserving injections extend to permutations fixing a finite set they avoid; batches of one family avoiding s are conjugate.",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
@@ -691,7 +697,7 @@
     {
      "id": "5.13",
      "kind": "theorem",
-     "name": "ActivationOfProjectedProducts.Env.Roster.H_start",
+     "name": "TauCetiRoadmap.ActivationOfProjectedProducts.Env.Roster.H_start",
      "statement": "For a roster x of a context c (a batch of the stations of its desks), vec_x : Ω → c.Ω and R(x): (identity of rig prices, T2) q_R(x)(v, t, T∘vec_x) = Q_c(v, D·s, D∗T)/Z for starts t matching s; (a) q_start(roots x)(v, (reveals_c(s) + T)∘vec_x) = Q_c(v, D·s, D∗T)/Z + Σ_i s_i·rate(d_i), and validity when reveals_c(s) ≤ T; (b) exact(d, vec_x) is a foot, q_start(roots x)(v, exact(0, vec_x) + T∘vec_x) = Q_c(v, 0, D∗T)/Z and H_start(roots x)(exact(0, vec_x), f∘vec_x) = ent_c(f)·D/Z; (c) one seat: feet of value t·rate(d) and adding a fresh seat to a trace; (d) batches: feet, Σ e(r) = Σ rate(d_i), Σ ht(r) = Σ ht(d_i)/Z, taps(s) with value Σ s_i·rate(d_i).",
      "hypotheses": [
       "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
