@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LocalCertificationOfGraphProperties~3",
+  "head": "af8a831c96c12bbfe66d810e962f63c8bf8c1202",
+  "pr": 8407,
+  "folder": "LocalCertificationOfGraphProperties",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 10 changed lines since 9cd1e7d. Checked: the earlier C01 (k >= 1 dropped from 4.8 and from the Blocks section of Suggested.lean, kept for the rows of 4.5) repaired and recomputed at k = 0 and k = 1; the earlier C02 (description) repaired; the earlier N01 (a colon in the description) not repaired and carried as a format note. Changed passages read against 4.5-4.7, the NeZero entry of the supplier contracts against every NeZero in the Lean file, and section 13 of the filed text (no departure). The pull request's title and description read against the head: agree, N01 aside. Automatic checks all passed at this head; rerun: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 17 sorry warnings only, the four Blocks theorems carry no NeZero binder; nothing changed outside the folder; no fingerprint change. Scope line carried (maintainers' decision 1). Left to humans: licence of the Lean definitions modelled on openai/math, the core key, no consumer of the k-port forms yet.",
+  "text": "663805104a78ad74",
+  "supplier_gaps": "add"
+ }
+}
