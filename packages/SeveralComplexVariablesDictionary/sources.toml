@@ -18,7 +18,7 @@ sha256 = "91219226dc6d33d87a6c6fe6bc4affa05d7a40296f3c31cc755b81d1850ebb7a"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v3, read; the Duke version (2026) is cited by the same section numbers, to be checked against the published numbering by the design"
+version_note = "arXiv v3, read; the README cites it in its arXiv numbering"
 cited_for = ["1.1", "1.2", "1.3", "1.4", "1.6", "1.7", "1.8", "1.9", "1.10"]
 
 [[source]]
@@ -37,7 +37,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2, read; published Ann. of Math. 199 (2024), no. 2"
-cited_for = ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6"]
+cited_for = ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "ComplexComparisonPartII §C-1.6, the section this package adds"]
 
 [[source]]
 id = "Kim25"
@@ -210,7 +210,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2, read; Anal. Math. 48 (2022)"
-cited_for = ["2.1", "2.2"]
+cited_for = ["2.1", "2.2", "ComplexComparisonPartII §C-1.6, the section this package adds"]
 
 [[source]]
 id = "AAF16"
@@ -256,7 +256,7 @@ title = "Recent results on the Kobayashi and Green-Griffiths-Lang conjectures"
 year = 2018
 arxiv = "1801.04765v2"
 locator_scheme = "section"
-locator = "§1.A, (1.1′′), Definition 1.3 and (1.4) (chains of discs, the Kobayashi pseudodistance on a complex space, hyperbolicity, monotonicity)"
+locator = "§1.A, (1.1′), (1.1′′), Definition 1.3 and (1.4) (chains of discs and their length, the Kobayashi pseudodistance on a complex space, hyperbolicity, monotonicity)"
 url = "https://arxiv.org/abs/1801.04765v2"
 fetched_from = "https://arxiv.org/pdf/1801.04765v2"
 fetched_at = "2026-12-22T08:39:44Z"
@@ -345,7 +345,7 @@ venue = "Bulletin of the American Mathematical Society 56"
 doi = "10.1090/bull/1654"
 arxiv = "1810.08673v1"
 locator_scheme = "section"
-locator = "Theorems 3.1–3.2 (conic structure, transversality, the link); Theorems 4.1–4.2, the proof of Theorem 4.2 by a Thom stratification and the paragraphs after them (Milnor fibrations, for a general germ); §6, Example 6.1 and the paragraphs after it (Milnor fibres, finite CW type)"
+locator = "Theorem 3.1 (transversality of small spheres); Theorem 3.2 (1)–(2) (Whitney stratification, transversality of small spheres to the strata, conic structure of an analytic set germ); Theorems 4.1–4.2, the proof of Theorem 4.2 by a Thom stratification taken from Hironaka, and the paragraphs after them (Milnor fibrations, for a general germ); §4, the curve selection lemma named as Milnor's tool; §6, Example 6.1 and the paragraphs after it (Milnor fibres, finite CW type)"
 url = "https://arxiv.org/abs/1810.08673v1"
 fetched_from = "https://arxiv.org/pdf/1810.08673v1"
 fetched_at = "2026-12-22T08:41:26Z"
@@ -383,7 +383,7 @@ year = 2016
 venue = "Winter Braids Lecture Notes 3 (2016), Course no. III, 1–74"
 doi = "10.5802/wbln.14"
 locator_scheme = "theorem"
-locator = "Definitions 2.1–2.2, 2.19, 2.32, 3.23, 3.31–3.32 and 6.1; Theorems 2.20 and 2.40 with the paragraph after it; Propositions 2.10, 3.12 and 5.11; §§3.3, 4.1 (for an isolated critical point and a fixed Milnor ball, the independence of the Milnor fibre from the level) and 6.1"
+locator = "Definitions 2.1–2.2, 2.19, 2.32, 2.38 (strict transform), 2.41 (blow-up of a submanifold), 3.23, 3.31–3.32 and 6.1; Theorems 2.20 and 2.40 with the paragraph after it (Hironaka's theorem, which extends to complex analytic germs); Propositions 2.10, 3.12 and 5.11; §§3.3, 4.1 (for an isolated critical point and a fixed Milnor ball, the independence of the Milnor fibre from the level) and 6.1"
 url = "https://hal.science/hal-04380725v1"
 fetched_from = "https://hal.science/hal-04380725/document"
 fetched_at = "2026-12-23T03:44:42Z"
@@ -392,7 +392,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-23"
 version_note = "HAL deposit of the published lecture notes; cited by definition, theorem and section numbers"
-cited_for = ["4.1", "4.2", "4.3", "4.4", "4.6"]
+cited_for = ["4.1", "4.2", "4.3", "4.4", "4.6", "ComplexComparisonPartII §C0.8, the section this package adds"]
 
 [[source]]
 id = "CJ21"
@@ -401,7 +401,7 @@ title = "Boundaries for Gelfand transform images of Banach algebras of holomorph
 year = 2021
 arxiv = "2110.07196v1"
 locator_scheme = "section"
-locator = "§2 (closed boundaries, Shilov boundary, Shilov's theorem, peak points)"
+locator = "§2 (boundaries in the sense of Globevnik, closed boundaries, the Shilov boundary, Shilov's theorem for a separating subalgebra on a compact space, peak points)"
 url = "https://arxiv.org/abs/2110.07196v1"
 fetched_from = "https://arxiv.org/pdf/2110.07196v1"
 fetched_at = "2026-12-23T03:44:55Z"
@@ -419,7 +419,7 @@ title = "Grauert's direct image theorem via superconnections and desingularizati
 year = 2025
 arxiv = "2511.12211v1"
 locator_scheme = "theorem"
-locator = "Theorem 0.1"
+locator = "Theorem 0.1 and the Introduction (Grauert's direct image theorem for proper holomorphic maps of complex analytic spaces, its earlier proofs, and the route by antiholomorphic superconnections and desingularization); §1.1 (complex analytic spaces are Hausdorff, nilpotents allowed)"
 url = "https://arxiv.org/abs/2511.12211v1"
 fetched_from = "https://arxiv.org/pdf/2511.12211v1"
 fetched_at = "2026-12-23T03:45:04Z"
@@ -428,7 +428,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-23"
 version_note = "arXiv v1"
-cited_for = ["4.6"]
+cited_for = ["4.6", "ComplexComparisonPartII §C1.10, the section this package adds"]
 
 [[source]]
 id = "GR84"
@@ -443,7 +443,7 @@ url = "https://doi.org/10.1007/978-3-642-69582-7"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["4.6"]
+cited_for = ["4.6", "ComplexComparisonPartII §C1.10, the section this package adds"]
 
 [[source]]
 id = "KV14"
