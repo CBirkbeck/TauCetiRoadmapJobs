@@ -56,7 +56,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3 read; published in Invent. Math. 237 (2024)"
-cited_for = ["1.1 and 1.2 (census paper using rays and visual boundaries; downstream table)"]
+cited_for = ["1.1 and 1.2 (research paper using rays and visual boundaries; downstream table)"]
 
 [[source]]
 id = "Kha26"
@@ -132,7 +132,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1 read; published in Invent. Math. 235 (2024)"
-cited_for = ["7.1 and 7.2 (census paper on Euclidean buildings; downstream table)"]
+cited_for = ["7.1 and 7.2 (research paper on Euclidean buildings; downstream table)"]
 
 [[source]]
 id = "OP25"
@@ -170,7 +170,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4 read; published in Invent. Math. 236 (2024)"
-cited_for = ["Conventions, CAT(kappa) (census paper; downstream table)"]
+cited_for = ["Conventions, CAT(kappa) (research paper; downstream table)"]
 
 [[source]]
 id = "AGV14"
@@ -329,7 +329,7 @@ sha256 = "3ed86c08a22c019adea4fe51df494d6e3c99406a9cd6522063b8468c2c2e1a64"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["5.5 Euclidean Coxeter complex (reflection-generated)", "7.1 Euclidean building axioms EB1-EB4, apartments, half-apartments, thickness", "7.2 Weyl sectors, Weyl chambers, subsectors"]
+cited_for = ["5.5 Euclidean Coxeter complex (reflection-generated); T trivial, a lattice or dense for irreducible W (p. 150)", "7.1 Euclidean building axioms EB1-EB4, apartments, half-apartments, thickness", "7.2 Weyl sectors, Weyl chambers, subsectors"]
 
 [[source]]
 id = "Sul79"
@@ -366,7 +366,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "author's copy; published in Comment. Math. Helv. 77 (2002) 563-608"
-cited_for = ["3.1 proximality and attracting fixed points", "3.2 limit cone as asymptotic cone; Benoist's theorem (cited)", "3.3 growth indicator function", "RealSemisimpleLieGroups addition: Jordan decomposition and projection"]
+cited_for = ["3.1 proximality and attracting fixed points", "3.2 limit cone as asymptotic cone; Benoist's theorem (cited)", "3.3 growth indicator function", "3.1 and 3.2 through RealSemisimpleLieGroups §2.6 (Jordan decomposition and projection, §II.2.4) and §5.8 (spectral radius formula, §II.2.5)"]
 
 [[source]]
 id = "GGKW17"
