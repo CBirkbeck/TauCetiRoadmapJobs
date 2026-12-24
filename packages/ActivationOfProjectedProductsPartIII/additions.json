@@ -1,0 +1,25 @@
+{
+  "additions": [
+    {
+      "slug": "weighted-max-norm-distance-attainment",
+      "supplier": "PadicFunctionalAnalysis",
+      "layer": "Layer 1: Bounded operators and finite modules",
+      "id": "1.5",
+      "title": "Distances for weighted max-norms"
+    },
+    {
+      "slug": "weighted-determinant-bound",
+      "supplier": "CompactOperators",
+      "layer": "Layer 1: Fredholm determinants",
+      "id": "1.8",
+      "title": "Determinant bounds with weights"
+    },
+    {
+      "slug": "geometric-exchanges-and-sweeps",
+      "supplier": "QueueingNetworksAndReversibility",
+      "layer": "Layer 3: uniformized time and output theorems",
+      "id": "3.5",
+      "title": "Exchanges of geometric variables and stationary sweeps"
+    }
+  ]
+}
