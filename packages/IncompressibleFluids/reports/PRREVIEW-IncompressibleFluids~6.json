@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IncompressibleFluids~6",
+  "head": "da80ac98166369016560f4a5d5932818aee4522c",
+  "pr": 8428,
+  "folder": "IncompressibleFluids",
+  "date": "2026-12-24",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 41 changed lines since 5006ff2. Checked the added supplier section 4.5 (Reynolds numbers): the scaling law (each Navier-Stokes term gains a/b^2, verified numerically), the invariance of UL/nu and Gamma/nu, the Lamb-Oseen Checks (0.2212, 0.035205, self-similarity), the b = 1 Check, consistency with 4.3, 6.1 and the Conventions, and the pinned Tau Ceti Lamb-Oseen files. One P2 finding: the R^3 circulation is oriented by the vorticity, so it is nonnegative, while the planar circulation is signed and the Lamb-Oseen speed formula fails for Gamma < 0. The seeded sample falls in untouched text. Dependency check 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with sorry the only warning. No duplicate owner of the Reynolds number on main or in open pull requests. One small correction in untouched text (a Tau Ceti declaration name in 3.4 and the supplier contracts). Two scanner reports set aside as false positives (TeX inside a wrapped code span in 4.2; IncompressibleFlows named in the scope bullet).",
+  "text": "56fbb8e9a83dd342",
+  "supplier_gaps": "add"
+ }
+}
