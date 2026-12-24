@@ -19,7 +19,7 @@
      "statement": "Scripts (A, fee, depth), plays Play(x, y, s, sigma, kappa), open scripts, reels scripted over x along f, and extensions of x along an onto f (H of y x z at g at most H of x x z at g o (f x id), budget of x x z at most that of y x z, for every ready z). (a) Extensions compose; cap(x) <= cap(y) for ready x, y; H_y(g) <= H_x(g o f) for rolls. (b) For an open script and rolls x, y with port_y = f o port_x: price_v(y, T) <= price_v(x, A + pull_f(shift_depth T)) - fee, and the duet bound price_v(y x z, T) <= price_v(x x (z placed at depth), augment(s, f, T)) - fee. (c) Scripted reels: budget(x x z) <= budget(y x z); for stocks price_c(y x z, T) <= price_c(x x z, pull_(f x id) T); a stock scripted over a stock along f is an extension along f.",
      "hypotheses": [
       "C costs over (S, F), alpha, beta, gamma finite nonempty",
-      "x, y reels on finite nonempty spaces",
+      "x a reel on (Omega, alpha); y a reel on (Omega, beta), the space of x, for plays, open scripts, scripted reels, (b) and (c), and on (Omega', beta) for extensions and (a)",
       "T good configurations"
      ],
      "locator": {
@@ -344,7 +344,7 @@
      "id": "2.5",
      "kind": "theorem",
      "name": "hazy_of_walls",
-     "statement": "(a) Bare, hazy (bare on horizontally bounded cells whose closure avoids cone K, at every place of a desk) and crisp signals. (b) Subgroups; additive images; transport along Carries; tags add over cuts and do not depend on the frame on slabs; cut induction, in general and for a sector. (c) Walls at the faces cutting out cone K give haze. (d) Under WAPI with an estate, every x on the fresh sector station on K is crisp on K. (e) Under PrismAPI, F Galois: e^W_(G,U) tensor id maps branch(v)^n into itself, so tags pass to subcells.",
+     "statement": "(a) Bare, hazy (bare on horizontally bounded cells whose closure avoids cone K, at every place of a desk) and crisp signals. (b) Subgroups; additive images; transport along Carries; tags add over cuts and do not depend on the frame on slabs; cut induction, in general and for a sector. (c) Walls at the faces cutting out cone K give haze. (d) Under WAPI with an estate, every x on the fresh sector station on K is crisp on K. (e) Under PrismAPI, F Galois, tags pass to subcells: this is 2.20.",
      "hypotheses": [
       "a a chart of a scene on iota with frame G",
       "K a sector",
@@ -352,7 +352,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "EllipticRank/ANG/Haze.lean (HazeAt, Haze); ANG/Paint/Cells.lean (or_inside, or_cone, tag_cut, tag_slab); ANG/Paint/Pmix.lean (Bare, haze_form, bare_form_oe); ANG/Paint/Fresh.lean (haze_walls, Crisp, crisp_fresh); ANG/Paint/Wash.lean (Haze.carry); RankCircuits/W/Tag.lean (Tag.subcell)"
+      "where": "EllipticRank/ANG/Haze.lean (HazeAt, Haze); ANG/Paint/Cells.lean (or_inside, or_cone, tag_cut, tag_slab); ANG/Paint/Pmix.lean (Bare, haze_form, bare_form_oe); ANG/Paint/Fresh.lean (haze_walls, Crisp, crisp_fresh); ANG/Paint/Wash.lean (Haze.carry)"
      },
      "prerequisites": [
       "roadmap:PressureLawsAndTaggedPackets §1.1",
@@ -365,10 +365,7 @@
       "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §5.11",
-      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
-      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
-      "mathlib:IsClosed.add_left_of_isCompact",
-      "gap:tags-on-subcells"
+      "mathlib:IsClosed.add_left_of_isCompact"
      ],
      "api": [],
      "tests": [
@@ -452,7 +449,8 @@
       "roadmap:PressureLawsAndTaggedPackets §1.5",
       "roadmap:PressureLawsAndTaggedPackets §1.9",
       "roadmap:PressureLawsAndTaggedPackets §2.1",
-      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "target:2.20"
      ],
      "api": [],
      "tests": [
@@ -495,7 +493,8 @@
       "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
       "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
       "mathlib:geometric_hahn_banach_compact_closed",
-      "mathlib:Real.add_one_le_exp"
+      "mathlib:Real.add_one_le_exp",
+      "target:2.20"
      ],
      "api": [],
      "tests": [
@@ -667,7 +666,7 @@
      "id": "2.12",
      "kind": "theorem",
      "name": "mint_of_shaded",
-     "statement": "(a) Cold descent passes types (flights, residuals, images, upgrades; Typed with cold descent gives types); Grading blocks inherit types. (b) Under WAPI with an estate, a station with the ghost tinted. (c) Minting under WAPI, F Galois, with an estate: shaded f(., i) give a station d and injective z with ht_E(d) <= sum of root heights, H_tau(X, f) - #I fee <= rate(d), and typed, lit, fitting z_i. (d) With traffic, spots and seats carry into galleries; clear letters and flakes through seats; seated multiplier pads are flakes.",
+     "statement": "(a) Cold descent passes types (flights, residuals, images (flights onto the range at the configuration 0), upgrades; Typed with cold descent gives types); Grading blocks inherit types. (b) Under WAPI with an estate, a station with the ghost tinted. (c) Minting under WAPI, F Galois, with an estate: shaded f(., i) give a station d and injective z with ht_E(d) <= sum of root heights, H_tau(X, f) - #I fee <= rate(d), and typed, lit, fitting z_i. (d) With traffic, spots and seats carry into galleries; clear letters and flakes through seats; seated multiplier pads are flakes.",
      "hypotheses": [
       "a chart, K a sector",
       "WAPI, an estate, F Galois where said"
@@ -711,6 +710,33 @@
        "statement": "#I = 1 with fee 0 gives rate(d) >= H_tau(X, f)."
       }
      ]
+    },
+    {
+     "id": "2.20",
+     "kind": "theorem",
+     "name": "tag_of_subcell",
+     "statement": "Tags on subcells. Under PrismAPI, for F Galois, a world w at p, an embedding v : F -> C_p, n in N and a frame G: for every cell U, e^W_(G,U) tensor id maps branch(v)^n into itself; so, for cells V inside U and f : alpha -> O_F, Tag_w(G, U, v, n, f) gives Tag_w(G, V, v, n, f).",
+     "hypotheses": [
+      "PrismAPI",
+      "F Galois over Q",
+      "w a world at p, v : F -> C_p an embedding, n in N, G a frame",
+      "V, U cells with V inside U"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RankCircuits/W/Tag.lean (Tag.subcell)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "gap:tags-on-subcells"
+     ],
+     "api": [],
+     "tests": []
     }
    ]
   },
@@ -1054,7 +1080,7 @@
     "0.18",
     "0.19"
    ],
-   "detail": "For all costs over (S, F) and reels of PressureLawsAndTaggedPacketsPartIV 2.2: scripts, plays, open scripts, scripted reels and extensions along an onto map with cap monotone along extensions of ready reels; the duet bound of an open script beside a third reel; attaching a configuration, rebasing, promotion and upgrades with their readiness, slopes, price bounds and extension property; inlets of products; and, under WAPI, forward worlds of the desks of a kit with an estate. It belongs with the kits of PressureLawsAndTaggedPacketsPartIV Layer 2 (beside its 2.2 and 2.3), which states reels, residuals, flights and traffic but not this calculus; that roadmap is not on main, so it is stated here as Layer 0 (0.18, 0.19).",
+   "detail": "For all costs over (S, F) and reels of PressureLawsAndTaggedPacketsPartIV §2.2: scripts, plays, open scripts, scripted reels and extensions along an onto map with cap monotone along extensions of ready reels; the duet bound of an open script beside a third reel; attaching a configuration, rebasing, promotion and upgrades with their readiness, slopes, price bounds and extension property; inlets of products; and, under WAPI, forward worlds of the desks of a kit with an estate. It belongs with the kits of PressureLawsAndTaggedPacketsPartIV Layer 2 (beside its §§2.2 and 2.3), which states reels, residuals, flights and traffic but not this calculus; it is stated here as Layer 0 (0.18, 0.19).",
    "needs": "The calculus of scripts, extensions, attachments, promotion and upgrades of reels, which the kits of PressureLawsAndTaggedPacketsPartIV do not state.",
    "supplier": "SimultaneousArithmeticRealizationPartIII",
    "section": "Layer 0: a calculus of reels"
@@ -1063,14 +1089,14 @@
    "slug": "tags-on-subcells",
    "title": "Tags pass to subcells",
    "neededBy": [
-    "2.5",
+    "2.20",
     "2.7",
     "2.8"
    ],
-   "detail": "Under the prism statement, for a Galois number field F, a world at p, an embedding v : F -> C_p, n in N and a frame G: for every cell U, e^W_(G,U) tensor id maps branch(v)^n into itself, so a tag of order n on a cell U is a tag on every cell V inside U. It belongs with the branch kernels of PressureLawsAndTaggedPacketsPartIII Layer 4 (beside its 4.9, from the same prism), which proves the tag rule but not this lemma; that roadmap is not on main, so it is stated here as 2.5(e).",
+   "detail": "Under the prism statement, for a Galois number field F, a world at p, an embedding v : F -> C_p, n in N and a frame G: for every cell U, e^W_(G,U) tensor id maps branch(v)^n into itself, so a tag of order n on a cell U is a tag on every cell V inside U. It belongs with the branch kernels of PressureLawsAndTaggedPacketsPartIII Layer 4 (beside its §4.9, from the same prism), which proves the tag rule but not this lemma; it is stated here in a section of its own, 2.20 at the end of Layer 2 (clause 2.5(e) points to it).",
    "needs": "The passage of Witt tags from a cell to its subcells under the prism statement.",
    "supplier": "SimultaneousArithmeticRealizationPartIII",
-   "section": "Layer 2: integer letters with Witt tags"
+   "section": "2.20 Tags on subcells"
   }
  ]
 }
