@@ -2,7 +2,7 @@
  "roadmap": "ActivationOfProjectedProductsPartII",
  "title": "Activation of projected products, part II",
  "parent": "ActivationOfProjectedProducts",
- "summary": "Part II of the activation family, serving the collection's assemblies for ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through the activation inequality, which Parts III-V prove. It builds booths, offers and sector types on stations, copying, capacity and the pivot; studios, typed signals, realms with transparency and agreement and the soundness of free deductions; polyhedral cones, hulls and the sandwich, splits and the angular projection with refinement, products, partitions and the triple crossing; and activation problems with scalar and matrix certificates, the activation inequality as a property of a studio, and the bridge from typed inputs to fresh pads and projected outputs. It adds Fourier-Motzkin elimination and the cut of a convex body by hyperplanes to ConvexAnalysisAndDuality Layer 1.",
+ "summary": "Part II of the activation family, serving the collection's assemblies for ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through the activation inequality, which Parts III-V prove. It builds booths, offers and sector types on stations, copying, capacity, the pivot and the facts on fresh sector stations for all costs; studios, typed signals, realms with transparency and agreement and the soundness of free deductions; polyhedral cones, hulls and the sandwich, splits and the angular projection with refinement, products, partitions and the triple crossing; and activation problems with scalar and matrix certificates, the activation inequality as a property of a studio, and the bridge from typed inputs to fresh pads and projected outputs. It adds Fourier-Motzkin elimination and the cut of a convex body by hyperplanes to ConvexAnalysisAndDuality Layer 1.",
  "baseline": {
   "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
@@ -131,7 +131,8 @@
       "roadmap:PressureLawsAndTaggedPackets §1.7",
       "roadmap:PressureLawsAndTaggedPackets §1.9",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
-      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2"
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:ActivationOfProjectedProducts §1.2"
      ],
      "api": [],
      "tests": [
@@ -208,6 +209,46 @@
        "statement": "f = g = id into Z/2 on a station with e > 0: f + g = 0 is known, f is not known at e_* in the cold booth; only r != 0 fails."
       }
      ]
+    },
+    {
+     "id": "1.18",
+     "kind": "theorem",
+     "name": "fresh_sector_station",
+     "statement": "For every number field F, scene S, costs C over (S, F), chart a of S on iota, sector K with any cutting forms and finite nonempty A, the fresh sector station x on K with alphabet A (PressureLawsAndTaggedPacketsPartIV 5.11: the crown reel of the normals of K promoted to a ready reel) has the identity of type K, e(x) = mass(K) log #A and ht(x) = 0; no kit, estate or world rules. The facts belong in PressureLawsAndTaggedPacketsPartIV Layer 5 beside its 5.11, whose clause (a) is their case for the desk of a kit with an estate.",
+     "hypotheses": [
+      "F a number field, S a scene, C costs over (S, F)",
+      "a a chart of S on the Euclidean space of iota",
+      "K a sector with any cutting forms, A finite and nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/ANG/Pads.lean (fresh_hue, fresh_e, fresh_ht); RankCircuits/DeskTheory/Crown.lean (Aperture.free, Aperture.entropy, Aperture.height); DT/Ray.lean (Stock.promote_ray); DT/Flight.lean (Stock.promote, Stock.promote_e); ER/Apex/Wind/Fresh.lean (weight_eq_mass)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_slopes",
+       "kind": "degenerate",
+       "statement": "For iota empty the one sector has mass 1 and the fresh station has e = log #A and height 0, the fresh desk of PressureLawsAndTaggedPackets 2.3."
+      },
+      {
+       "name": "interval",
+       "kind": "computation",
+       "statement": "K = [-1, 1], two labels: e = (1/sqrt 2) log 2 = 0.490129, not log 2 = 0.693147 (the slope without the factor mass(K))."
+      },
+      {
+       "name": "redundant_forms",
+       "kind": "compatibility",
+       "statement": "A redundant nonzero form f <= 0 on K adds a normal but leaves the chamber of the normals unchanged (f < 0 on the interior of cone K), so e = mass(K) log #A whatever the cutting forms."
+      }
+     ]
     }
    ]
   },
@@ -219,17 +260,18 @@
      "id": "2.6",
      "kind": "definition",
      "name": "Studio",
-     "statement": "(a) Studios E = (K, S, C, kit, chart a, D, Z > 0), kinds (m, L, R), the environment E.lex with Z/m alphabets, fresh sector pads and residual x - p1 - p2, galleries. (b) Typed(K, f): supported on all roots and of type K on gallery(c) in all large sound charts, with closure properties, spots, seats and permutations. (c) For all costs, every chart, sector K and finite nonempty A, the fresh sector station: id of type K, e = mass(K) log #A, height 0 (T2); pad stations: types L, R, height 0, e = (mass L + mass R) log m; mass(K) <= mass(L) + mass(R) for a split.",
+     "statement": "(a) Studios E = (K, S, C, kit, chart a, D, Z > 0), kinds (m, L, R), the environment E.lex with Z/m alphabets, fresh sector pads and residual x - p1 - p2, galleries. (b) Typed(K, f): supported on all roots and of type K on gallery(c) in all large sound charts, with closure properties, spots, seats and permutations. (c) Pad stations (products of the fresh sector stations of 1.18): types L, R, height 0, e = (mass L + mass R) log m; mass(K) <= mass(L) + mass(R) for a split (L, R), whatever the cutting forms of L and R.",
      "hypotheses": [
       "K a number field, S a scene, C costs over (S, K), a kit of C, a chart a, D, Z > 0"
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "EllipticRank/ANG/Studio.lean (Studio, Studio.Kind, Studio.lex, gallery, Typed); ANG/Typed.lean; ANG/Pads.lean (fresh_hue, fresh_e, fresh_ht, pad_e, pad_ht, Split.mass_le); ANG/Perm.lean"
+      "where": "EllipticRank/ANG/Studio.lean (Studio, Studio.Kind, Studio.lex, gallery, Typed); ANG/Typed.lean; ANG/Pads.lean (pad_l, pad_r, pad_e, pad_ht, Split.mass_le, Split.budget); ANG/Perm.lean"
      },
      "prerequisites": [
       "target:1.2",
       "target:1.3",
+      "target:1.18",
       "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
       "roadmap:ActivationOfProjectedProducts §1.1",
       "roadmap:ActivationOfProjectedProducts §1.2",
@@ -257,11 +299,6 @@
        "name": "exact_pad",
        "kind": "computation",
        "statement": "Split of [-1, 1] at m_1: pad of (2, [-1,0], [0,1]) has e = (1/sqrt 2) log 2 = mass(K) log 2."
-      },
-      {
-       "name": "no_slopes",
-       "kind": "degenerate",
-       "statement": "For iota empty the fresh station has e = log #A and height 0."
       }
      ]
     },
@@ -291,6 +328,7 @@
       "roadmap:ActivationOfProjectedProducts §1.1",
       "roadmap:ActivationOfProjectedProducts §1.2",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3"
      ],
      "api": [],
@@ -442,7 +480,7 @@
      "id": "3.11",
      "kind": "theorem",
      "name": "slice_trichotomy",
-     "statement": "(a) For a sector K and a face f exactly one holds: K in side(f); f != 0 and K in side(-f); a split exists. (b) For a split (L, R) and x : Omega_E -> Z/m typed on K: the split pad, L(x) typed on L, R(x) on R, support, x - L(x) - R(x) held at every vertical profile, x == L(x) + R(x). (c) A typed signal held at every vertical profile is held at every profile.",
+     "statement": "(a) For a sector K and a face f exactly one holds: K in side(f); f != 0 and K in side(-f); a split exists (a split: any two sectors L, R with f != 0, L = K cap side(f), R = K cap side(-f) as slope sets). slice(K, f) takes, in the third case, the split whose cutting forms are those of K with f, respectively -f, added. (b) For any split (L, R) and x : Omega_E -> Z/m typed on K: the split pad, L(x) typed on L, R(x) on R, support, x - L(x) - R(x) held at every vertical profile, x == L(x) + R(x). (c) A typed signal held at every vertical profile is held at every profile.",
      "hypotheses": [
       "K a sector, f a face",
       "x typed on K"
@@ -474,7 +512,7 @@
      "id": "3.12",
      "kind": "definition",
      "name": "proj",
-     "statement": "(a) Half, pieces, paths with their closure laws. (b) Colorful signals; origin(x). (c) trim(t, K, x) and the angular projection proj_J(x) = trim(faces of J, origin x, x). (d) For colorful x, y into Z/m: a path leads from x to proj_J(x), typed on J, supported where x is, held where x is; proj_J respects == and transparency, is additive up to ==, compatible with additive maps Z/m -> Z/n; proj_J(x) == x for x typed on J; transparency for disjoint interiors. (e) trim(t, K, x) == trim(t, K', x) for type sectors K, K'.",
+     "statement": "(a) Half, pieces, paths with their closure laws. (b) Colorful signals; origin(x). (c) trim(t, K, x), through slice and the split pad of ActivationOfProjectedProducts 1.1(d), which is defined for every x, and the angular projection proj_J(x) = trim(faces of J, origin x, x). (d) For colorful x, y into Z/m: a path leads from x to proj_J(x), typed on J, supported where x is, held where x is; proj_J respects == and transparency, is additive up to ==, compatible with additive maps Z/m -> Z/n; proj_J(x) == x for x typed on J; transparency for disjoint interiors. (e) trim(t, K, x) == trim(t, K', x) for type sectors K, K'.",
      "hypotheses": [
       "E a studio, m >= 1",
       "x colorful"
@@ -487,7 +525,8 @@
       "target:2.6",
       "target:2.8",
       "target:3.10",
-      "target:3.11"
+      "target:3.11",
+      "roadmap:ActivationOfProjectedProducts §1.1"
      ],
      "api": [
       {
@@ -621,7 +660,8 @@
       "target:4.14",
       "roadmap:ActivationOfProjectedProducts §3.7",
       "roadmap:ActivationOfProjectedProducts §3.8",
-      "roadmap:ActivationOfProjectedProducts §4.11"
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
      ],
      "api": [],
      "tests": [
@@ -653,6 +693,7 @@
      "prerequisites": [
       "target:1.2",
       "target:1.3",
+      "target:1.18",
       "target:2.6",
       "target:2.8",
       "target:2.9",
@@ -813,7 +854,7 @@
    "neededBy": [
     "3.10"
    ],
-   "detail": "For a real vector space A, a finite-dimensional real vector space B and linear forms F_1, ..., F_n on A x B, the projection {x : exists y, (x, y) in C} of C = {F_i <= 0} is cut out by finitely many forms G_j(., 0), each G_j a nonnegative combination of the F_i vanishing on {0} x B, continuous when the F_i are; hence images under linear maps and sums of polyhedral cones of finite-dimensional real spaces are polyhedral cones. Route: one coordinate of B at a time, each a free parameter eliminated by two applications of Tau Ceti TauCeti.setOf_exists_nonneg_add_smul_forall_le_eq. Belongs after ConvexAnalysisAndDuality 1.4 as 1.5.",
+   "detail": "For a real vector space A, a finite-dimensional real vector space B and linear forms F_1, ..., F_n on A x B, the projection {x : exists y, (x, y) in C} of C = {F_i <= 0} is cut out by finitely many forms G_j(., 0), each G_j a nonnegative combination of the F_i vanishing on {0} x B, continuous when the F_i are; hence images under linear maps and sums of polyhedral cones of finite-dimensional real spaces are polyhedral cones. The affine form (a polyhedron {F_i <= b_i} projects to {G_j(., 0) <= c_j}, (G_j, c_j) nonnegative combinations of the (F_i, b_i)) follows by homogenisation, reading the cone statement for F_i(x, y) - b_i t <= 0 at t = 1. Route: one coordinate of B at a time, each a free parameter eliminated by two applications of Tau Ceti TauCeti.setOf_exists_nonneg_add_smul_forall_le_eq. Belongs after ConvexAnalysisAndDuality 1.4 as 1.5.",
    "needs": "Projection of a polyhedral cone along a finite-dimensional factor, with explicit nonnegative combinations, for a first factor of any dimension.",
    "supplier": "ConvexAnalysisAndDuality",
    "section": "Layer 1: convex sets and cones"
@@ -836,10 +877,10 @@
     "2.6",
     "4.16"
    ],
-   "detail": "For all costs C over (S, K), every chart a, every sector K and every finite nonempty A, the fresh sector station on K with alphabet A has the identity of type K (the record of the identity at the site of each normal has cold price 0), e = mass(K) log #A and height 0, with no kit, estate or world rules. It belongs in PressureLawsAndTaggedPacketsPartIV Layer 5 beside its 5.11, which states the desk form for a kit with an estate; that roadmap is not on main, so it is stated here as 2.6(c).",
+   "detail": "For all costs C over (S, K), every chart a, every sector K and every finite nonempty A, the fresh sector station on K with alphabet A has the identity of type K (the record of the identity at the site of each normal has cold price 0), e = mass(K) log #A and height 0, with no kit, estate or world rules. It belongs in PressureLawsAndTaggedPacketsPartIV Layer 5 beside its 5.11, which states the desk form for a kit with an estate; that roadmap is not on main, so it is stated here as 1.18, a section of its own at the end of Layer 1, and 2.6(c) and 4.16(c) cite it.",
    "needs": "The three facts on the fresh sector station for all costs, without a kit, an estate or the world rules.",
    "supplier": "ActivationOfProjectedProductsPartII",
-   "section": "Layer 2: studios, typed signals and free deductions"
+   "section": "Layer 1: booths and sector types on stations"
   }
  ]
 }

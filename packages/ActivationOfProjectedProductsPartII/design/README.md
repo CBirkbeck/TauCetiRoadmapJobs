@@ -1,6 +1,6 @@
 # Roadmap: activation of projected products, part II
 
-**Summary.** The programme this roadmap serves ends in three results that the source collection's formal assemblies reach from named inputs: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (ZerosOfEllipticLFunctions); the rank of such a curve equals the order of vanishing of its L-function at s = 1 (RankAndOrderOfVanishing); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TateShafarevichFiniteness). Those assemblies take as one field of their data over a number field the *activation inequality*, a lower bound on the entropy of sums of sector projections of products of signals; ActivationOfProjectedProductsPartIII, ActivationOfProjectedProductsPartIV and ActivationOfProjectedProductsPartV prove it for every studio whose costs carry, at an embedding of the field into ℂ_2, an arena that is a bank. This roadmap states the inequality and builds the angular calculus beneath it; it proves none of the three results.
+**Summary.** The programme this roadmap serves ends in three results that the source collection's formal assemblies reach from named inputs: every zero of the completed L-function of an elliptic curve over ℚ lies on the central line Re s = 1 (ZerosOfEllipticLFunctions); the rank of such a curve equals the order of vanishing of its L-function at s = 1 (RankAndOrderOfVanishing); and Tate–Shafarevich groups of abelian varieties over number fields are finite (TateShafarevichFiniteness). Those assemblies take as one field of their data over a number field the *activation inequality*, a lower bound on the entropy of sums of sector projections of products of signals; ActivationOfProjectedProductsPartIII, ActivationOfProjectedProductsPartIV and ActivationOfProjectedProductsPartV prove it, under the world rules, for every studio whose costs carry, at an embedding of the field into ℂ_2, an arena that is a bank. This roadmap states the inequality and builds the angular calculus beneath it; it proves none of the three results.
 
 The setting is that of ActivationOfProjectedProducts (Part I of this family) and of PressureLawsAndTaggedPacketsPartIV. A *station* is a ready reel of configurations over a scene, priced by costs over a number field; a *signal* is a map on the symbol space of an environment whose charts are priced by the stations of a kit. Every statement on stations and signals holds for every number field K, every scene, all costs over them, every kit and all units D, Z > 0; none assumes an estate, the world rules or a restriction on primes. A *sector* is a compact polyhedral set of slopes with interior, a *face* a linear form on the momentum space ℝ ⊕ ℝ^ι, and a map f on a station has *type K* when its solo price vanishes at every face that is ≤ 0 on K.
 
@@ -12,7 +12,7 @@ Its headline theorems:
 
 Part I supplies environments, charts, traces, feet, the entropy at a foot and the permutations of roots in which signals are read; PressureLawsAndTaggedPacketsPartIV supplies reels, stations, labs and kits, sectors with their angular measure and mass, and fresh sector stations; PressureLawsAndTaggedPacketsPartII supplies configurations and the class of costs; ConvexAnalysisAndDuality receives two general sections from this roadmap, Fourier–Motzkin elimination with a finite-dimensional factor and the cut of a convex body by finitely many hyperplanes.
 
-Below, Layer 1 prices maps on a station through booths and offers, defines sector types, and proves copying, capacity, the Gaussian bounds on the rise and the pivot; Layer 2 defines studios, typed signals, realms with transparency and agreement, and proves that what every realm deduces may be appended to a trace for free; Layer 3 treats polyhedral cones, the hull and the sandwich, splits of sectors, and the angular projection with its algebra, refinement, products and partitions; Layer 4 defines activation problems and their certificates, states the activation inequality, and bridges typed inputs to fresh pads and projected outputs.
+Below, Layer 1 prices maps on a station through booths and offers, defines sector types, and proves copying, capacity, the Gaussian bounds on the rise, the pivot and the facts on fresh sector stations for all costs; Layer 2 defines studios, typed signals, realms with transparency and agreement, and proves that what every realm deduces may be appended to a trace for free; Layer 3 treats polyhedral cones, the hull and the sandwich, splits of sectors, and the angular projection with its algebra, refinement, products and partitions; Layer 4 defines activation problems and their certificates, states the activation inequality, and bridges typed inputs to fresh pads and projected outputs.
 
 ## Conventions
 
@@ -28,11 +28,11 @@ Below, Layer 1 prices maps on a station through booths and offers, defines secto
   | §§10–13 | 3.10–3.13 | polyhedral cones, hulls and the sandwich; splits, slices and splices; the angular projection; refinement, products and partitions |
   | §§14–17 | 4.14–4.17 | activation problems and certificates; the activation inequality; fresh pads and outputs; what the manuscript states |
 
-  The clauses 3.10(e), 3.12(e), 3.13(e) and 4.16(f) have no counterpart in that numbering.
+  Section 1.18 and the clauses 3.10(e), 3.12(e), 3.13(e) and 4.16(f) have no counterpart in that numbering.
 - **The family.** ActivationOfProjectedProducts is Part I. Its sections are cited by the ids whose minor number is the number the family uses: 1.1 (environments, roots, declarations with argument, pad and residual, the symbol space Ω, first names, split pads), 1.2 (charts, legal declarations, sound charts, "eventually along charts", support on a set of roots, based tests, Enabled), 2.4 (chart prices, renamings of contexts), 2.5 (leads), 3.6 (traces, bills, the filter far), 3.7 (feet), 3.8 (discounts, appending at a fee, known from, live at, the Lipschitz rule), 4.9 (start traces), 4.11 (the entropy H_τ at a foot) and 5.12 (permutations of roots, seats), with their clause letters. PressureLawsAndTaggedPacketsPartIV is cited by its section ids 1.1, 2.2, 2.3, 5.10 and 5.11.
 - **Slopes and faces.** ι is a finite set and d = #ι. Mom = ℝ^({∗} ⊔ ι) with the Euclidean inner product, p_∗ the coordinate at ∗ and e_∗ the form p ↦ p_∗; slopes are the points s of ℝ^ι and dir(s) = (1, s). A *face* is a continuous linear form on Mom (not a face of a polyhedron), p̂ its Riesz vector (Mathlib `InnerProductSpace.toDual`), and side(f) = {s : f(dir s) ≤ 0}. The *level* of p ∈ Mom is p_∗.
 - **Sectors.** Sectors, their cones cone(K) = {r·dir(s) : r ≥ 0, s ∈ K}, their faces (the forms that cut them out, with −e_∗), normals, the angular measure ω on slopes, mass(K) = ω(K), the measure Λ on Mom with its density dens(R) at radius R, and the Gaussian measure γ of Mom are those of PressureLawsAndTaggedPacketsPartIV §5.10. K ⊆ L for sectors is inclusion of slope sets. A sector carries its finite set of cutting forms; every statement below holds for every such set.
-- **Splits.** A *split* of a sector K by a face f is a pair of sectors (L, R) with f ≠ 0, L = K ∩ side(f) and R = K ∩ side(−f), the cutting forms of L and R being those of K with f, respectively −f, added; then L, R ⊆ K. 3.11(a) decides when a split exists.
+- **Splits.** A *split* of a sector K by a face f is a pair of sectors (L, R), with any cutting forms, such that f ≠ 0, L = K ∩ side(f) and R = K ∩ side(−f) as sets of slopes; then L, R ⊆ K. 3.11(a) decides when a split exists, and slice(K, f) takes the split whose cutting forms are those of K with f, respectively −f, added.
 - **Charts and sites.** A *chart* a is an apartment of the scene on the Euclidean space of ι (PressureLawsAndTaggedPacketsPartIV §5.10(f)); under it Mom is the floor space ℝ ⊕ ℝ^ι, ∗ the horizontal coordinate. Sites, core(r) = (r, 0), site maps, steps and mixes are those of PressureLawsAndTaggedPacketsPartII §1.1, recalled in ArithmeticTensorProductFormulaPartX §2.4. For a face p, here(p) = site_a(p̂).
 - **Configurations, costs and tests.** Configurations, goodness, holding, record(p, f), pull-backs, scale_t and Mix_t are those of PressureLawsAndTaggedPacketsPartII §1.2, costs C over (S, K) with the flavours cold and fin(v) and their laws (among them copy) those of its §1.3. Reads, tests, exact tests and ≤ are those of PressureLawsAndTaggedPackets §1.6; flows, contexts, Q_c, ent_c and reveals those of its §1.7, the flow laws those of its §1.8, and desks with H_x those of its §1.9. rangeLog f = log #range(f) (PressureLawsAndTaggedPackets, Conventions). A *mode* v is cold or a finite place of K; its flavour is cold or fin(v), and its ports those of PressureLawsAndTaggedPackets §1.9.
 - **Stations and prices.** Clocks, the horizon, reels, rolls, stocks, ready reels, stations, the price of a reel at a flavour under a configuration, labs with their laws (base, prod, pull, mono, free, convex, anchor, exact, shallow, diff) and the lab's price of a reel under a test, kits, the rig of a context of a kit's flow (the product of the reels of its desks, with port to Ω_c) and heights ht are those of PressureLawsAndTaggedPacketsPartIV §2.2. For a station x and a mode v, price_v(T) is the price of the reel of x at the flavour of v under T, price_cold the cold price, H_x(f) = price_cold(record(core(1), f)) and e(x) = H_x(id).
@@ -41,15 +41,15 @@ Below, Layer 1 prices maps on a station through booths and offers, defines secto
   - *Sides.* e_∗(dir s) = 1, so side(e_∗) = ∅ and side(−e_∗) is every slope. For d = 1 and f(p) = p₁ − p_∗, side(f) = {s ≤ 1}; type K asks solo prices to vanish at the faces ≤ 0 on K, and the opposite sign would exclude the identity of the fresh station of K (1.2, Checks).
   - *Boxes.* box(c, w) = {p : |p_k − c_k| ≤ w_k/2 for every k}, w the full widths: box((1, 0), (h, 1)) = {p : |p_∗ − 1| ≤ h/2, |p₁| ≤ 1/2}.
   - *The angular measure for d = 1.* ω has density (1/2)·(1 + s²)^(−3/2) on ℝ, so mass([−1, 1]) = 1/√2 ≈ 0.707107 and mass([0, 1]) = 1/(2√2) ≈ 0.353553 (PressureLawsAndTaggedPacketsPartIV §5.10, Checks).
-- **Choices.** Three definitions use a choice, and every statement holds for every choice: the first name of a signal in its split pad (ActivationOfProjectedProducts §1.1(d)); origin(x), a sector on which x is typed (3.12(b)); and the order in which the faces of a sector are listed (3.12(c)). 3.12(e) and 3.13(e) prove that the projection does not depend, up to agreement, on the last two. slice(K, f) is not a choice: exactly one of its three cases holds (3.11(a)).
+- **Choices.** Two definitions use a choice, and every statement holds for every choice: origin(x), a sector on which x is typed (3.12(b)); and the order in which the faces of a sector are listed (3.12(c)). 3.12(e) and 3.13(e) prove that the projection does not depend on them, up to agreement. The split pad uses no choice: a first name is unique when it exists (ActivationOfProjectedProducts §1.1(i)). slice(K, f) is not a choice: exactly one of its three cases holds (3.11(a)).
 - **Junk values.** q_b(u) is defined as a limit along the horizon (Mathlib `Filter.limUnder`); 1.1(a) proves that the limit exists for good u, and every statement about q_b is made for good configurations.
-- **Words with other meanings.** The angular projection proj_J is not the Witt projection proj_(G,U) of PressureLawsAndTaggedPackets §1.9. A *studio* (2.6) is not the studio of PressureLawsAndTaggedPacketsPartXII; a *booth* (1.1) is not the booth of a hall of InterpolationAtRetainedPlacesPartIII; the *blocks* of a certificate (4.14) are not the blocks of a job of ActivationOfProjectedProductsPartIV, *Ready* (4.15) is not the readiness of a coast there, and the certificates of 4.14 are not the balance certificates of ArithmeticTensorProductFormulaPartIV. The *pivot* (1.5) is not a pivot step of the hydro engine of ActivationOfProjectedProductsPartIII, and the *rig* of a context is not a rig of SamplingFromExpandingNets. A *chart* a of the scene (above) is not a chart c of an environment, a finite set of spots (ActivationOfProjectedProducts §1.2); 2.6 uses both, with these letters.
+- **Words with other meanings.** The angular projection proj_J is not the Witt projection proj_(G,U) of PressureLawsAndTaggedPackets §1.9. A *studio* (2.6) is not the studio of PressureLawsAndTaggedPacketsPartXII; a *booth* (1.1) is not the booth of a hall of the planned InterpolationAtRetainedPlacesPartIII; the *blocks* of a certificate (4.14) are not the blocks of a job of the planned ActivationOfProjectedProductsPartIV, *Ready* (4.15) is not the readiness of a coast there, and the certificates of 4.14 are not the balance certificates of ArithmeticTensorProductFormulaPartIV. The *pivot* (1.5) is not a pivot step of the hydro engine of the planned ActivationOfProjectedProductsPartIII, and the *rig* of a context is not a rig of the planned SamplingFromExpandingNets. A *chart* a of the scene (above) is not a chart c of an environment, a finite set of spots (ActivationOfProjectedProducts §1.2); 2.6 uses both, with these letters.
 - **Universes.** Sets of labels, alphabets, index sets of problems and certificates lie in the lowest universe, as in the library.
 - **Formal statements.** The roadmap's Lean file states, with `sorry`: the closure properties 3.10(a) and the sandwich 3.10(e) for polyhedral cones of a real normed space and of a finite-dimensional real space; the trichotomy 3.11(a) for compact convex polyhedral sets of slopes with interior; and the knots and tangents of 4.14(e). The other objects rest on stations, configurations, environments and traces, which are carriers of other roadmaps and not of the pinned libraries, so the theorems about them are stated in this README only.
 
 ## Layer 1: booths and sector types on stations
 
-This layer prices maps on a station through booths, the solo price and offers, defines the sector type of a map, and proves copying at a width price, capacity, the Gaussian bounds on the rise and the pivot.
+This layer prices maps on a station through booths, the solo price and offers, defines the sector type of a map, and proves copying at a width price, capacity, the Gaussian bounds on the rise, the pivot, and the type, slope and height of fresh sector stations for all costs.
 
 ### 1.1 Booths, solo prices and offers
 
@@ -76,7 +76,7 @@ Route.
 
 Known: the booth inequality is a recession bound; ConvexAnalysisAndDuality §2.4 bounds f(x + d) − f(x) by the recession function of a convex function, and the one-variable argument is written out here because configurations are not a vector space.
 
-*Needs:* PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3; ArithmeticTensorProductFormulaPartX §2.4; Mathlib `Filter.limUnder`, `le_of_tendsto_of_tendsto`.
+*Needs:* PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3; PressureLawsAndTaggedPacketsPartIV §§2.2 and 5.10; ArithmeticTensorProductFormulaPartX §2.4; Mathlib `Filter.limUnder`, `le_of_tendsto_of_tendsto`.
 
 Locators: OAI26lib ANG/Raw/Price.lean (Booth, Booth.q, Booth.plain, Booth.tendsto, Booth.cold_bound, Booth.mono, Booth.free, Booth.convex, Booth.pay_vertical), ANG/Raw/Solo.lean (tap, solo, solo_nonneg, solo_smul, solo_zero, solo_recede, Booth.recede), ANG/Raw/Offer.lean (Offer, Offer.weaken, zero, shift, step, add, then_offer, sum, cost, of_le_all, read, base, fetch, by_eq, fetch₂, copy, Knows), ANG/Raw/Type.lean (cold, cold_q, Offer.cold); proved in the collection's Lean development.
 
@@ -104,7 +104,7 @@ Route.
 - (a), (b) (T1) from 1.1: copying costs solo_x(f, q − p) = 0 since (q − p)(dir s) ≤ 0 on K; the converse of the characterisation by 1.1(c) in the cold booth and solo ≥ 0; (b) by the rules for records and finite sums of offers in 1.1(c).
 - (c) (T2), by laws of reels in the library: an isomorphism of reels (shots pulled back along a bijection of the reels' spaces, ports commuting with a bijection e of the alphabets) keeps the price at every flavour of a good configuration pulled back along e (DT/ReelIso.lean, Iso.price); on a product of reels the price of prod(T, U) is the sum of the prices, also over finite families (DT/ReelProduct.lean, Roll.price_prod; DT/Pi.lean, Reel.price_pi), with price_cold(0) = 0; the rig of a context is isomorphic to the product of the stations of its desks, the rig of a product of contexts to the product of the rigs, and a renaming of contexts gives an isomorphism of rigs (DT/Kit.lean, Kit.rig_ready; DT/Symmetry.lean, prod_iso; ER/LEX/Rename.lean, Rename.iso).
 
-*Needs:* §1.1.
+*Needs:* §1.1; PressureLawsAndTaggedPacketsPartIV §2.2; ActivationOfProjectedProducts §2.4.
 
 Locators: OAI26lib ANG/Raw/Type.lean (Hue, Offer.move, Hue.mono, Hue.knows, Hue.knowsCold, Hue.make, Hue.const, Hue.by_eq, Hue.by_pair, Hue.add, Hue.sub, Hue.by_pi, Hue.pi), ANG/Raw/Product.lean (prodSt, rigSt, solo_iso, hue_iso, solo_fst, solo_snd, hue_fst, hue_snd, piSt, solo_pi, hue_pi, hue_rename); proved in the collection's Lean development.
 
@@ -112,7 +112,7 @@ Locators: OAI26lib ANG/Raw/Type.lean (Hue, Offer.move, Hue.mono, Hue.knows, Hue.
 
 **Checks.**
 
-- *The sign convention.* On the fresh sector station x of K = [−1, 1] (d = 1) with two labels, e_∗ is ≥ 0 everywhere and solo_x(id, e_∗) = H_x(id) = e(x) = (1/√2)·log 2 ≈ 0.490129 > 0 (1.3(d), 2.6(c)), while the identity has type K. A definition asking solo prices to vanish at the faces ≥ 0 on K would fail for the identity at e_∗.
+- *The sign convention.* On the fresh sector station x of K = [−1, 1] (d = 1) with two labels, e_∗ is ≥ 0 everywhere and solo_x(id, e_∗) = H_x(id) = e(x) = (1/√2)·log 2 ≈ 0.490129 > 0 (1.3(d), 1.18), while the identity has type K. A definition asking solo prices to vanish at the faces ≥ 0 on K would fail for the identity at e_∗.
 - *Constants.* A constant f is held at every site by every configuration, so tap(f, p) is offered at 0 by 1.1(c) and solo_x(f, p) = 0 at every face: f has every type, including that of a sector disjoint from any given one.
 
 ### 1.3 Copying and capacity
@@ -135,7 +135,7 @@ Route (T1; H = ent_c on a rig in (d) T2).
 - (c) A face p ≤ 0 on K has rise_K(p) = 0, so (b) gives solo_x(f, p) = 0; conversely the faces of K are ≤ 0 on K.
 - (d) dir(s)_∗ = 1, and here(e_∗) = core(1) (Conventions). H = ent_c on a rig is T2: the kit's cost of an exact read at the cold mode is the rig's cold price of its record (DT/Kit.lean, Kit.ent_eq; PressureLawsAndTaggedPacketsPartIV §2.2, API, the desk of a ready reel), and the desk form is the identity of slopes of ActivationOfProjectedProducts §1.2(a).
 
-*Needs:* §§1.1 and 1.2; PressureLawsAndTaggedPacketsPartII §1.3; ArithmeticTensorProductFormula §1.1; PressureLawsAndTaggedPackets §§1.7 and 1.9.
+*Needs:* §§1.1 and 1.2; PressureLawsAndTaggedPacketsPartII §1.3; PressureLawsAndTaggedPacketsPartIV §§2.2 and 5.10; ArithmeticTensorProductFormula §1.1; PressureLawsAndTaggedPackets §§1.7 and 1.9; ActivationOfProjectedProducts §1.2.
 
 Locators: OAI26lib ANG/Raw/Copy.lean (offer_copy, Offer.close, offer_sharp, rise, solo_le_rise, Hue.faces, Hue.of_faces, rise_vert, vert_solo, Hue.capacity); proved in the collection's Lean development.
 
@@ -161,7 +161,7 @@ Route (T1).
 - (a): h = |f|.
 - (b): h = |f + g| + |f − g| − 2|f| ≥ 0. For reals A ≤ 0 and B, max(A + B, 0) ≤ |A + B| + |A − B| + 2A: if A + B ≤ 0 the right side is ≥ |2A| + 2A = 0, and otherwise B > 0 ≥ A and it equals 2(A + B). On cone K, f ≤ 0, so rise_K(f + g) ≤ 2(x + y − 2n) with n = ‖f̂‖, x = ‖f̂ + ĝ‖, y = ‖f̂ − ĝ‖. Adding (x − n)² ≥ 0, (y − n)² ≥ 0 and x² + y² = 2n² + 2‖ĝ‖² (Mathlib `parallelogram_law_with_norm`) gives n(x + y − 2n) ≤ ‖ĝ‖².
 
-*Needs:* ArithmeticTensorProductFormula §§1.1 and 1.3; Mathlib `ProbabilityTheory.stdGaussian`, `MeasureTheory.integral_mono_of_nonneg`, `parallelogram_law_with_norm`.
+*Needs:* ArithmeticTensorProductFormula §§1.1 and 1.3; PressureLawsAndTaggedPacketsPartIV §5.10; Mathlib `ProbabilityTheory.stdGaussian`, `MeasureTheory.integral_mono_of_nonneg`, `parallelogram_law_with_norm`.
 
 Locators: OAI26lib ANG/Raw/Rise.lean (rise_nonneg, rise_le, rise_quadratic), DT/Gaussian.lean (Gaussian.abs_projection); proved in the collection's Lean development.
 
@@ -197,8 +197,30 @@ Locators: OAI26lib ANG/Raw/Pivot.lean (rangeLog_nonneg, Offer.mix, Offer.mix_fre
 
 **Checks.**
 
-- *r ≠ 0 is needed.* On a station x with e(x) > 0 (the fresh sector station of 2.6(c) on [−1, 1] with alphabet ℤ/2 has e(x) ≈ 0.490129), let f = g = id in ℤ/2: both have type K = [−1, 1], and f + g = 0 is known everywhere. With r = 0 every other hypothesis of (c) holds, yet f is not known at e_∗ over 0 in the cold booth, since solo_x(id, e_∗) = e(x) > 0 (1.1(c), 1.3(d)).
+- *r ≠ 0 is needed.* On a station x with e(x) > 0 (the fresh sector station of 1.18 on [−1, 1] with alphabet ℤ/2 has e(x) ≈ 0.490129), let f = g = id in ℤ/2: both have type K = [−1, 1], and f + g = 0 is known everywhere. With r = 0 every other hypothesis of (c) holds, yet f is not known at e_∗ over 0 in the cold booth, since solo_x(id, e_∗) = e(x) > 0 (1.1(c), 1.3(d)).
 - *Mixing prices.* By (a), offers of tap(f, 0) at 0 and of tap(f, e_∗) at H_x(f) give tap(f, e_∗/2) at H_x(f)/2, which 1.1(b) gives as solo_x(f, e_∗/2) = H_x(f)/2 by homogeneity.
+
+### 1.18 Fresh sector stations for all costs
+
+Let F be a number field, S a scene, C costs over (S, F), a a chart of S on ι, K a sector with any cutting forms and A a finite nonempty set. The fresh sector station x on K with alphabet A is that of PressureLawsAndTaggedPacketsPartIV §5.11: the crown reel of the normals of K, promoted to a ready reel.
+
+**Statement.** The identity of A has type K on x; e(x) = mass(K)·log #A; and ht(x) = 0.
+
+These three facts belong in PressureLawsAndTaggedPacketsPartIV Layer 5, beside its §5.11, which states their form for the desk of a kit with an estate (its clause (a)); they are stated here for all costs, with no kit, estate or world rules, and PressureLawsAndTaggedPacketsPartIV §5.11(a) is their case for the desk of such a kit.
+
+Route (T2 for the three facts on the reels; the type T1 from them). On the crown reel of the normals of K, the record of the identity at the site of each normal has cold price 0, and the slope is weight(normals K)·log #A (DT/Crown.lean, Aperture.free, Aperture.entropy); the promotion to a ready reel keeps both (DT/Ray.lean, Stock.promote_ray; DT/Flight.lean, Stock.promote, Stock.promote_e) and has height 0 (DT/Crown.lean, Aperture.height); and weight(normals K) = mass(K) (PressureLawsAndTaggedPacketsPartIV §5.10(f); ER/Apex/Wind/Fresh.lean, weight_eq_mass). The site of the normal of a face n of K is here(n), so the first fact says that solo_x(id, n) = 0 at every face n of K, and 1.3(c) gives the type.
+
+*Needs:* §§1.2 and 1.3; PressureLawsAndTaggedPacketsPartIV §§2.2, 5.10 and 5.11.
+
+Locators: OAI26lib ANG/Pads.lean (fresh_hue, fresh_e, fresh_ht); proved in the collection's Lean development for all costs, every chart and every sector.
+
+*Status:* T2 for the three facts on the crown reel and its promotion; the type T1 from them by 1.3(c).
+
+**Checks.**
+
+- *No slopes.* For ι empty there is one sector, of mass 1, and the fresh station on it with alphabet A has e = log #A and height 0, the values of the fresh desk of PressureLawsAndTaggedPackets §2.3.
+- *The interval.* For d = 1, K = [−1, 1] and two labels, e(x) = (1/√2)·log 2 ≈ 0.490129, the value PressureLawsAndTaggedPacketsPartIV §5.11 (Checks) gives for the desk; a slope of log #A without the factor mass(K) would give log 2 ≈ 0.693147, which is the value for ι empty only.
+- *Redundant cutting forms.* Adding to the forms of K a nonzero form f ≤ 0 on K adds a normal but leaves the chamber {q : g(q) < 0 for every face g} unchanged, since f < 0 on the interior of cone(K) (a nonzero linear form that is ≤ 0 on a cone cannot vanish at an interior point); so the crown reel changes but weight(normals K) = mass(K) still, and e(x) = mass(K)·log #A whatever the cutting forms.
 
 ### Examples
 
@@ -206,7 +228,7 @@ The vertical faces d·e_∗ and their taps at core(d); the interval [−1, 1] wi
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §1.6, PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3, and ArithmeticTensorProductFormulaPartX §2.4. 1.2 needs 1.1. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPacketsPartII §1.3, ArithmeticTensorProductFormula §1.1 and PressureLawsAndTaggedPackets §§1.7 and 1.9. 1.4 needs ArithmeticTensorProductFormula §§1.1 and 1.3. 1.5 needs 1.1–1.4. Every section of the layer also uses stations, prices, labs and kits of PressureLawsAndTaggedPacketsPartIV §2.2; 1.1 uses its charts (§5.10(f)), 1.2(c) the renamings of ActivationOfProjectedProducts §2.4(h), 1.3 its §§5.10(e) and 5.10(f), and 1.4 its §§5.10(d) and 5.10(f).
+1.1 needs PressureLawsAndTaggedPackets §1.6, PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.3, PressureLawsAndTaggedPacketsPartIV §§2.2 and 5.10, and ArithmeticTensorProductFormulaPartX §2.4. 1.2 needs 1.1, PressureLawsAndTaggedPacketsPartIV §2.2 and ActivationOfProjectedProducts §2.4. 1.3 needs 1.1, 1.2, PressureLawsAndTaggedPacketsPartII §1.3, PressureLawsAndTaggedPacketsPartIV §§2.2 and 5.10, ArithmeticTensorProductFormula §1.1, PressureLawsAndTaggedPackets §§1.7 and 1.9 and ActivationOfProjectedProducts §1.2. 1.4 needs ArithmeticTensorProductFormula §§1.1 and 1.3 and PressureLawsAndTaggedPacketsPartIV §5.10. 1.5 needs 1.1–1.4. 1.18 needs 1.2, 1.3 and PressureLawsAndTaggedPacketsPartIV §§2.2, 5.10 and 5.11. Of PressureLawsAndTaggedPacketsPartIV §5.10, 1.1 uses the charts of its clause (f), 1.3 its clauses (e) and (f), 1.4 its clauses (d) and (f), and 1.18 its clause (f); 1.2(c) uses the renamings of ActivationOfProjectedProducts §2.4(h), and 1.3(d) the identity of slopes of ActivationOfProjectedProducts §1.2(a).
 
 ## Layer 2: studios, typed signals and free deductions
 
@@ -218,24 +240,21 @@ This layer defines studios and the environment they carry, typed signals with th
 
 (b) A signal f : Ω_E → A is *typed* on a sector K, Typed(K, f), if f is supported on all roots and f∘emb_c has type K on gallery(c) eventually along charts (ActivationOfProjectedProducts §1.2(c): for all sound charts containing some sound chart; below also "in all large sound charts"). Typed(K, f) is monotone in K and closed under functions of one or two typed signals, constants, sums, differences, products, finite sums and finite tuples. For every chart c on whose spots f depends, f∘emb_c has type K on gallery(c). A function of the symbol of a spot lying in all large sound charts that has type K on the spot's station is typed on K. For a seat of a station (ActivationOfProjectedProducts §5.12(c)), a function of type K on the station gives a typed signal. Typed(K, f∘π) holds if and only if Typed(K, f) does, for every permutation π of the roots (ActivationOfProjectedProducts §5.12(a)).
 
-(c) For every number field F, scene S, costs C over (S, F), chart a, sector K and finite nonempty alphabet A, the fresh sector station on K with alphabet A satisfies: the identity has type K, e = mass(K)·log #A, and the height is 0. On the pad station of a kind (m, L, R) the two coordinates have types L and R, the height is 0 and e = (mass L + mass R)·log m. For a split (L, R) of K, mass(K) ≤ mass(L) + mass(R), so mass(K)·log m is at most e of that pad.
-
-The three facts on the fresh sector station for all costs, with no kit, estate or world rules, belong in PressureLawsAndTaggedPacketsPartIV Layer 5, whose §5.11 states the desk form for a kit with an estate; they are stated here, and §5.11(a) is their special case for the desk of such a kit.
+(c) On the pad station of a kind (m, L, R), the product of the fresh sector stations on L and on R with alphabet ℤ/m, the two coordinates have types L and R, the height is 0 and e = (mass L + mass R)·log m. For a split (L, R) of K, mass(K) ≤ mass(L) + mass(R), so mass(K)·log m is at most e of that pad.
 
 Route.
 - (b) (T1) from 1.2 through the chart filter, except: for disjoint charts the gallery of the union is isomorphic as a reel to the product of the galleries, through the renaming of ActivationOfProjectedProducts §2.4(h), so 1.2(c) moves types between c, d and c ∪ d; spots, roots, seats and permutations (through the renaming ρ_c of ActivationOfProjectedProducts §5.12(b)) by isomorphisms of reels (T2 for these isomorphisms).
-- (c) (T2 for three facts on the fresh station, which the library proves for all costs). The record of the identity at the site of each normal has cold price 0; e = weight(normals K)·log #A, which is mass(K)·log #A by PressureLawsAndTaggedPacketsPartIV §5.10(f); the height is 0 (DT/Aperture.lean for the crown reel; DT/Flight.lean, Stock.promote, Stock.promote_e, for its promotion to a ready reel; ER/Apex/Wind/Fresh.lean, weight_eq_mass). The first says that solo vanishes at each face of K, so 1.3(c) gives the type. Pads: on a product of two stations e is the sum of the e's and the height is ≥ 0 and at most the sum of the heights (PressureLawsAndTaggedPacketsPartIV §2.2, API: ht_nonneg, ht_prod; DT/Chase.lean, Roll.e_prod), with 1.2(c) for the types. The split: K ⊆ L ∪ R and ω is subadditive.
+- (c) (T2 for the facts on products, the rest T1). Pads: the two fresh sector stations have the identity of types L and R, heights 0 and slopes mass(L)·log m and mass(R)·log m (1.18); on a product of two stations e is the sum of the e's and the height is ≥ 0 and at most the sum of the heights (PressureLawsAndTaggedPacketsPartIV §2.2, API: ht_nonneg, ht_prod; DT/Chase.lean, Roll.e_prod), with 1.2(c) for the types. The split: K ⊆ L ∪ R and ω is subadditive; the masses depend on the slope sets only, so the inequality holds whatever the cutting forms of L and R.
 
-*Needs:* §§1.2 and 1.3; PressureLawsAndTaggedPacketsPartII §1.3.
+*Needs:* §§1.2, 1.3 and 1.18; PressureLawsAndTaggedPacketsPartII §1.3; PressureLawsAndTaggedPacketsPartIV §§2.2, 5.10 and 5.11; ActivationOfProjectedProducts §§1.1, 1.2, 2.4 and 5.12.
 
-Locators: OAI26lib ANG/Studio.lean (Studio, Studio.Kind, Studio.lex, gallery, Typed), ANG/Typed.lean (Typed.mono, by_eq, map, constant, const, pair, by_pair, zero, neg, add, sub, mul, sum, tuple, pi, hue_superset, Typed.every, hue_spot, Typed.spot), ANG/Pads.lean (fresh_hue, fresh_e, fresh_ht, pad_l, pad_r, pad_ht, pad_e, Split.mass_le, Split.budget), ANG/Perm.lean; proved in the collection's Lean development.
+Locators: OAI26lib ANG/Studio.lean (Studio, Studio.Kind, Studio.lex, gallery, Typed), ANG/Typed.lean (Typed.mono, by_eq, map, constant, const, pair, by_pair, zero, neg, add, sub, mul, sum, tuple, pi, hue_superset, Typed.every, hue_spot, Typed.spot), ANG/Pads.lean (pad_l, pad_r, pad_ht, pad_e, Split.mass_le, Split.budget), ANG/Perm.lean; proved in the collection's Lean development.
 
-*Status:* definitions; (b) T1, the isomorphisms of reels T2; (c) T2 for the facts on fresh stations and on products, the rest T1.
+*Status:* definitions; (b) T1, the isomorphisms of reels T2; (c) T2 for the facts on products, the rest T1.
 
 **Checks.**
 
 - *A pad that is exact.* For K = [−1, 1] (d = 1), the split by f(m) = m₁ gives L = [−1, 0] and R = [0, 1] with mass 1/(2√2) each, so the pad of (2, L, R) has e = (1/√2)·log 2 ≈ 0.490129 = mass(K)·log 2: the inequality of (c) is an equality here, the common boundary {0} being ω-null.
-- *No slopes.* For ι empty there is one sector, of mass 1, and the fresh station on it with alphabet A has e = log #A and height 0, the values of the fresh desk of PressureLawsAndTaggedPackets §2.3.
 
 ### 2.7 Vertical comparison and enabled splits
 
@@ -252,7 +271,7 @@ Route.
 - (b) (T2). Take the booth (rig of c, v, the lab of k at v, T shifted by −s) and u the manifest of Y shifted by −s, which holds the reads of Y; the hypothesis gives the reads of X known, so the manifest of X shifted by −s is offered at 0. Q_c(v, s, widen(Z) + T) = q_b(man(Z shifted by −s)) − price_v(0) for every exact Z, by translation invariance (PressureLawsAndTaggedPacketsPartIV §1.1(c), the kit's flow having the flow laws by PressureLawsAndTaggedPacketsPartIV §2.3(a)) and the last identity of 1.1(a), the kit's cost of c being its lab's price of the rig (PressureLawsAndTaggedPacketsPartIV §2.2).
 - (c) (T1). x is supported on all roots, being typed. The four clauses of legality (ActivationOfProjectedProducts §1.2(b)) for the declaration of a first name of x: nonconstancy from the definition of a first name (ActivationOfProjectedProducts §1.1(d)); pad height 0 (2.6(c)); capacity: the residual x − pad₁ − pad₂ has type K on every chart that x uses and that carries the declaration, so its entropy is at most mass(K)·log m, which is at most e of the pad (1.3(d), 2.6(c); rangeLog ≤ log m for maps into ℤ/m); recovery: by (b), in a booth on the rig with x and the residual z known at a vertical face, pad₁ + pad₂ = x − z is known, the pivot (1.5(c)) with the face f gives pad₁, then pad₂ and the pad by fetching (1.1(c)).
 
-*Needs:* §§1.1, 1.2, 1.3, 1.5 and 2.6; PressureLawsAndTaggedPackets §§1.6, 1.7 and 1.8.
+*Needs:* §§1.1, 1.2, 1.3, 1.5 and 2.6; PressureLawsAndTaggedPackets §§1.6, 1.7 and 1.8; PressureLawsAndTaggedPacketsPartIV §§1.1, 2.2 and 2.3; ActivationOfProjectedProducts §§1.1 and 1.2.
 
 Locators: OAI26lib ANG/Vertical.lean (tap_vert, solo_down, Offer.down, vertical), ANG/Enable.lean (rangeLog_zmod, recover, Split.enabled); proved in the collection's Lean development.
 
@@ -279,7 +298,7 @@ x is *held at depth d* if Holds(x, vert(d)); a realm *has* an exact test X if ea
 
 Route (T1): the rule read and the definitions.
 
-*Needs:* §2.6.
+*Needs:* §2.6; ActivationOfProjectedProducts §§1.1 and 1.2.
 
 Locators: OAI26lib ANG/Realm.lean (Temp, vert, Realm, Black, Agree, Realm.Held, Realm.Has, Holds.const, constant, zero, by_eq, map, by_pair, pair, neg, add, sub, mul, pi, sum, Black.const, Black.map, Black.add, Agree.refl, Agree.symm, Agree.trans, Agree.holds, Agree.black, Agree.neg, Agree.add, Agree.sub, Agree.map, Agree.sum); proved in the collection's Lean development.
 
@@ -295,7 +314,7 @@ Locators: OAI26lib ANG/Realm.lean (Temp, vert, Realm, Black, Agree, Realm.Held, 
 
 Route (T2). One realm for Y: Holds(x, P) if, for all large sound charts c, every w and all large z, in every booth on gallery(c) and over every configuration in which each read (d, h) of lead_c(w, z) + Y (ActivationOfProjectedProducts §2.5) has h∘emb_c known at D·(d + 2w)·e_∗, x∘emb_c is known at the face D·(P(−2w) + 2w·e_∗). The rules: ground is the tap at 0 (1.1(c)); move is 1.2(a) with the eventual type; down is 2.7(a); read sums offers and fetches (1.1(c)); pivot is 1.5(c); declaration: the lead holds its residual at depth z, large enough, then down. This realm has Y, hence X. Along the filter far (ActivationOfProjectedProducts §3.6(b)) the clock coordinates at #rows and #rows + 1 give w and z; 2.7(b) at the common start −2w compares the chart prices with and without X; reordering the frozen rows of the bill gives bill(widen(Y + X) + T) ≤ bill(widen(Y) + T) at every mode, hence the discount for every δ > 0.
 
-*Needs:* §§1.1, 1.2, 1.5, 2.6, 2.7 and 2.8.
+*Needs:* §§1.1, 1.2, 1.5, 2.6, 2.7 and 2.8; ActivationOfProjectedProducts §§1.2, 2.4, 2.5, 3.6 and 3.8.
 
 Locators: OAI26lib ANG/May.lean (LocalHas, shift, Sound.Holds, move, read, key, realm, has, valid, compare, may); proved in the collection's Lean development.
 
@@ -311,7 +330,7 @@ The split pad of (2, [−1, 0], [0, 1]) with e = mass([−1, 1])·log 2; the one
 
 ### Dependencies
 
-2.6 needs 1.2, 1.3 and PressureLawsAndTaggedPacketsPartII §1.3. 2.7 needs 1.1, 1.2, 1.3, 1.5, 2.6 and PressureLawsAndTaggedPackets §§1.6, 1.7 and 1.8. 2.8 needs 2.6. 2.9 needs 1.1, 1.2, 1.5, 2.6, 2.7 and 2.8. Every section of the layer also uses the environments, charts and traces of ActivationOfProjectedProducts and the stations of PressureLawsAndTaggedPacketsPartIV §2.2: 2.6 uses ActivationOfProjectedProducts §§1.1(a), 1.2, 2.4(h) and 5.12(a)–(c) and PressureLawsAndTaggedPacketsPartIV §§5.10(f) and 5.11; 2.7 uses ActivationOfProjectedProducts §§1.1(d), 1.2(b) and 1.2(c) and PressureLawsAndTaggedPacketsPartIV §§1.1(c) and 2.3(a); 2.8 uses ActivationOfProjectedProducts §§1.1(c) and 1.2(c); 2.9 uses ActivationOfProjectedProducts §§1.2(c), 2.4, 2.5, 3.6(b), 3.6(i) and 3.8.
+2.6 needs 1.2, 1.3, 1.18, PressureLawsAndTaggedPacketsPartII §1.3, PressureLawsAndTaggedPacketsPartIV §§2.2, 5.10 and 5.11 and ActivationOfProjectedProducts §§1.1, 1.2, 2.4 and 5.12. 2.7 needs 1.1, 1.2, 1.3, 1.5, 2.6, PressureLawsAndTaggedPackets §§1.6, 1.7 and 1.8, PressureLawsAndTaggedPacketsPartIV §§1.1, 2.2 and 2.3 and ActivationOfProjectedProducts §§1.1 and 1.2. 2.8 needs 2.6 and ActivationOfProjectedProducts §§1.1 and 1.2. 2.9 needs 1.1, 1.2, 1.5, 2.6, 2.7, 2.8 and ActivationOfProjectedProducts §§1.2, 2.4, 2.5, 3.6 and 3.8. By clause: 2.6 uses ActivationOfProjectedProducts §§1.1(a), 1.2, 2.4(h) and 5.12(a)–(c); 2.7 uses ActivationOfProjectedProducts §§1.1(d), 1.2(b) and 1.2(c) and PressureLawsAndTaggedPacketsPartIV §§1.1(c) and 2.3(a); 2.8 uses ActivationOfProjectedProducts §§1.1(c) and 1.2(c); 2.9 uses ActivationOfProjectedProducts §§1.2(c), 2.4, 2.5, 3.6(b), 3.6(i) and 3.8.
 
 ## Layer 3: polyhedral cones, splits and the angular projection
 
@@ -341,7 +360,7 @@ Route (T1).
 
 Known: Tau Ceti eliminates one nonnegative parameter from continuous affine inequalities on every real topological vector space, with explicit rows (`TauCeti.exists_nonneg_affine_le_iff`, `TauCeti.setOf_exists_nonneg_add_smul_forall_le_eq`, `TauCeti.IsConvexPolyhedron.sweep`), and a free parameter is a sweep along a and one along −a. In finite dimension the projection of (a) also follows from Minkowski–Weyl (Tau Ceti `PointedCone.fg_iff_dualFG`) with Mathlib `Submodule.FG.map`. ScatteringDiagrams §1.1 states the cone form of Minkowski–Weyl and ConvexAnalysisAndDuality §1.3 consumes it; TensorProductCombinatorics §1.3 asks for elimination as an adapter for rational polyhedra; ConvexAnalysisAndDuality §1.4 is Farkas' lemma for matrices, and Tau Ceti's affine Farkas lemma `Matrix.forall_dotProduct_le_iff_exists_vecMul_add_vecMul_eq` is a second route to (e) in coordinates.
 
-*Needs:* ConvexAnalysisAndDuality Layer 1 (convex sets and cones, the section this roadmap adds on Fourier–Motzkin elimination); Mathlib `Module.finBasis`, `ContinuousLinearMap`, `IsCompact`.
+*Needs:* ConvexAnalysisAndDuality Layer 1 (convex sets and cones, the section this roadmap adds on Fourier–Motzkin elimination); PressureLawsAndTaggedPacketsPartIV §5.10; Mathlib `Module.finBasis`, `ContinuousLinearMap`, `IsCompact`.
 
 Locators: OAI26lib ANG/Polyhedron.lean (PolyCone, PolyCone.half, inter, preimage, sweep, proj, sector), ANG/Hull.lean (hullSet, hullSet_poly, hullSet_compact, hull, hull_left, hull_right, hull_split, hull_le, side_cone, hull_side, hull_interior), ANG/Balance.lean (bad, bad_poly, balance, across); Zie95 Lecture 1 (Fourier–Motzkin elimination); proved in the collection's Lean development, except (e), written here.
 
@@ -359,18 +378,18 @@ Let K be a sector and f a face.
 
 **Statement.**
 
-(a) Exactly one of the following holds: K ⊆ side(f) (*all*); f ≠ 0 and K ⊆ side(−f) (*none*); a split of K by f exists. slice(K, f) is the alternative that holds, with, in the third case, the split (K ∩ side(f), K ∩ side(−f)) of Conventions.
+(a) Exactly one of the following holds: K ⊆ side(f) (*all*); f ≠ 0 and K ⊆ side(−f) (*none*); a split of K by f exists. slice(K, f) is the alternative that holds, with, in the third case, the split (K ∩ side(f), K ∩ side(−f)) whose cutting forms are those of K with f, respectively −f, added.
 
 (b) Let (L, R) be a split of K by f and x : Ω_E → ℤ/m typed on K. Let pad(x) be the split pad of the kind (m, L, R) at x (ActivationOfProjectedProducts §1.1(d)) and L(x), R(x) its coordinates. Either x and pad(x) are constant, or the declaration of the first name of x, whose argument is x, has pad pad(x) and lies in all large sound charts. L(x) is typed on L and R(x) on R; pad(x) is supported on every root set on which x is; every realm holds x − L(x) − R(x) at every profile t ↦ d(t)·e_∗; and x ≡ L(x) + R(x).
 
 (c) A signal typed on K and held, in a realm, at every profile t ↦ d(t)·e_∗ is held at every profile.
 
 Route (T1).
-- (a) If f∘dir is not constant, apply the section this roadmap adds to ConvexAnalysisAndDuality Layer 1 on cuts of a convex body by hyperplanes (ConvexAnalysisAndDuality §1.6) to P = K, m = 1 and g₁ = f∘dir: the pieces K ∩ side(f) and K ∩ side(−f) with nonempty interior cover K and have disjoint interiors. If both have interior they are sectors and form a split; if only the first has, it is K and K ⊆ side(f); if only the second, K ⊆ side(−f) and f ≠ 0. If f∘dir is the constant c, then f = c·e_∗, and K ⊆ side(f) for c ≤ 0, K ⊆ side(−f) with f ≠ 0 for c > 0, and no split exists. At most one alternative holds because s ↦ f(dir s) is affine and vanishes on no open set unless f = 0, while K ∩ side(∓f) has no interior when K ⊆ side(±f) and f ≠ 0. The direct route needs only Mathlib: if neither K ⊆ side(f) nor K ⊆ side(−f), the interior of K is not inside side(−f), since K is the closure of its interior (Mathlib `Convex.closure_interior_eq_closure_of_nonempty_interior`), so K ∩ side(f) has an interior point.
+- (a) If f∘dir is not constant, apply the section this roadmap adds to ConvexAnalysisAndDuality Layer 1 on cuts of a convex body by hyperplanes (ConvexAnalysisAndDuality §1.6) to P = K, m = 1 and g₁ = f∘dir: the pieces K ∩ side(f) and K ∩ side(−f) with nonempty interior cover K and have disjoint interiors. If both have interior they are sectors, cut out by the forms of K with f, respectively −f, added, and form a split; if only the first has, it is K and K ⊆ side(f); if only the second, K ⊆ side(−f) and f ≠ 0. If f∘dir is the constant c, then f = c·e_∗, and K ⊆ side(f) for c ≤ 0, K ⊆ side(−f) with f ≠ 0 for c > 0, and no split exists. At most one alternative holds because s ↦ f(dir s) is affine and vanishes on no open set unless f = 0, while K ∩ side(∓f) has no interior when K ⊆ side(±f) and f ≠ 0. The direct route needs only Mathlib: if neither K ⊆ side(f) nor K ⊆ side(−f), the interior of K is not inside side(−f), since K is the closure of its interior (Mathlib `Convex.closure_interior_eq_closure_of_nonempty_interior`), so K ∩ side(f) has an interior point.
 - (b) First names and the split pad (ActivationOfProjectedProducts §1.1(d), (i)); the declaration of a first name of an enabled signal lies in all large sound charts (2.7(c), ActivationOfProjectedProducts §1.2(iii)); types through the spot (2.6(b), (c)); the residual of a declaration is held by the rule declaration, a constant by the rule read.
 - (c) Choose d(t) ≥ max over s ∈ K of P(t)(dir s) (K is compact) and use the rule move. Then x − L(x) − R(x) is typed on K and held at every vertical profile, so transparent, which is (b)'s last clause.
 
-*Needs:* §§2.6, 2.7, 2.8 and 3.10; ConvexAnalysisAndDuality Layer 1 (convex sets and cones, the section this roadmap adds on cuts of a convex body by hyperplanes); Mathlib `Convex.closure_interior_eq_closure_of_nonempty_interior`.
+*Needs:* §§2.6, 2.7, 2.8 and 3.10; ActivationOfProjectedProducts §§1.1 and 1.2; ConvexAnalysisAndDuality Layer 1 (convex sets and cones, the section this roadmap adds on cuts of a convex body by hyperplanes); Mathlib `Convex.closure_interior_eq_closure_of_nonempty_interior`.
 
 Locators: OAI26lib ANG/Slice.lean (Split, Slice, mem_side_neg, reg, thick, slice, Split.l_le, Split.r_le, Split.low, Split.high), ANG/Splice.lean (cases, pad_typed, left_typed, right_typed, pad_on, holds_residual, Typed.everywhere, Split.agree), ANG/Projection.lean (Split.kind, Split.pad, Split.L, Split.R); proved in the collection's Lean development.
 
@@ -389,7 +408,7 @@ Let A be an abelian group and x, y, z signals on Ω_E.
 
 (b) x is *colorful* if it is typed on some sector. origin(x) is a fixed choice of a sector on which x is typed when one exists, and an arbitrary sector otherwise.
 
-(c) For x : Ω_E → ℤ/m (m ≥ 1), a sector K and a list t of faces: trim(t, K, x) = x if t is empty; for t = f followed by t′, trim(t, K, x) is trim(t′, K, x) if slice(K, f) is all, 0 if it is none, and trim(t′, L, L(x)) for the split (L, R). The *angular projection* of x to a sector J is proj_J(x) = trim(t_J, origin(x), x), where t_J lists the faces of J in a fixed order.
+(c) For x : Ω_E → ℤ/m (m ≥ 1), a sector K and a list t of faces: trim(t, K, x) = x if t is empty; for t = f followed by t′, trim(t, K, x) is trim(t′, K, x) if slice(K, f) is all, 0 if it is none, and trim(t′, L, L(x)) for the split (L, R) it takes, L(x) being the first coordinate of the split pad of the kind (m, L, R) at x, which ActivationOfProjectedProducts §1.1(d) defines for every x. The *angular projection* of x to a sector J is proj_J(x) = trim(t_J, origin(x), x), where t_J lists the faces of J in a fixed order.
 
 **Statement.**
 
@@ -406,7 +425,7 @@ Route (T1) from §§2.8, 3.10 and 3.11.
 - Additivity by adding paths along one list and (a); for x typed on J the constant path from x to x along the faces of J is a path, since J ⊆ side(f) for each, so proj_J(x) ≡ x by (a); for x typed on K compare by (a) the path from origin(x) with the path trimmed from K, whose end is 0 or typed inside K and J; the last clause of (d) since sectors have interior.
 - (e) Two paths along t from x, to trim(t, K, x) and to trim(t, K′, x), and (a) with x ≡ x.
 
-*Needs:* §§2.6, 2.8, 3.10 and 3.11.
+*Needs:* §§2.6, 2.8, 3.10 and 3.11; ActivationOfProjectedProducts §1.1.
 
 Locators: OAI26lib ANG/Path.lean (Half, Half.add, Half.neg, Half.map, Piece, Piece.low, Piece.high, Piece.add, Piece.neg, Piece.map, Piece.holds, Path, Path.holds, Path.add, Path.neg, Path.agree, Path.map, Path.low), ANG/Projection.lean (Colorful, trim, origin, proj), ANG/Algebra.lean (trim_path, trim_on, trim_support, Typed.color, Colorful.start, Colorful.map, constant, by_pair, add, sub, mul, sum, proj_path, proj_on, proj_typed, proj_holds, proj_agree, proj_black, proj_zero, proj_add, proj_map, proj_neg, proj_sub, proj_sum, proj_of_typed, proj_support, proj_orthogonal); proved in the collection's Lean development, except (e), written here.
 
@@ -440,7 +459,7 @@ Route (T1) from §§2.8 and 3.10–3.12.
 - (d) Induction along trim: split pads commute with permutations of roots (ActivationOfProjectedProducts §5.12(a)), and origin is invariant.
 - (e) (a) with the family {J} and Φ(x′) the relation trim(t, K′, x′) ≡ trim(t′, K′, x′) for every sector K′ on which x′ is typed. If x′ ≡ y′ + z′, the paths along t from y′ and from z′ add to a path from y′ + z′, so by 3.12(a) the trims along t, and likewise along t′, of x′ agree with the sums of those of y′ and z′, which gives Φ(x′) from Φ(y′) and Φ(z′). On a cell K″ ⊆ K with K″ ⊆ J, the path from y′ along any list of the faces of J is constant, J lying in the side of each, so both trims agree with y′ (with 3.12(e) for the choice of type sector). On a cell K″ whose cone has interior missing cone(J), both trims from K″ are 0, since a sector inside K″ and J would put an interior point of cone(K″) in cone(J).
 
-*Needs:* §§2.8, 3.10, 3.11 and 3.12.
+*Needs:* §§2.8, 3.10, 3.11 and 3.12; ActivationOfProjectedProducts §5.12.
 
 Locators: OAI26lib ANG/Refine.lean (side_strict, Facing, Fixed, Typed.refine, slope_disjoint), ANG/Product.lean (Realm.Holds.product, Realm.Holds.product_vert, Black.product, Agree.product, product_missing), ANG/Crossing.lean (Apart, expansion, proj_cover, proj_nested, resolution, product_cover, triple_cover), ANG/Perm.lean, ANG/Core.lean; proved in the collection's Lean development, except (e), written here.
 
@@ -449,7 +468,7 @@ Locators: OAI26lib ANG/Refine.lean (side_strict, Facing, Fixed, Typed.refine, sl
 **Checks.**
 
 - *A two-piece partition.* For K = [−1, 1] (d = 1), R₁ = [−1, 0] and R₂ = [0, 1] are apart and their cones cover cone(K), so x ≡ proj_(R₁)(x) + proj_(R₂)(x) for x typed on K; for x typed on R₂ the first term is transparent (disjoint interiors) and the second agrees with x.
-- *Facing.* [0, 1] faces [−1, 1] (it lies inside) and faces [−3, −2] (its cone misses that cone); [−1, 1] faces neither [0, 2] nor [−2, 0].
+- *Facing.* [0, 1] faces [−1, 1] (it lies inside) and faces [−3, −2] (the interior of its cone misses that cone); [−1, 1] faces neither [0, 2] nor [−2, 0].
 
 ### Examples
 
@@ -457,7 +476,7 @@ The hull [−2, 2] of [−2, −1] and [1, 2]; the sandwich on the empty slope s
 
 ### Dependencies
 
-3.10 needs ConvexAnalysisAndDuality §1.5, the section this roadmap adds on Fourier–Motzkin elimination (Exact supplier contracts). 3.11 needs 2.6, 2.7, 2.8, 3.10 and ConvexAnalysisAndDuality §1.6, the section this roadmap adds on cuts of a convex body by hyperplanes. 3.12 needs 2.6, 2.8, 3.10 and 3.11. 3.13 needs 2.8, 3.10, 3.11 and 3.12. 3.10 also uses PressureLawsAndTaggedPacketsPartIV §5.10(a); 3.11 uses ActivationOfProjectedProducts §§1.1(d), 1.1(i), 1.2(c) and 1.2(iii); 3.13 uses ActivationOfProjectedProducts §5.12(a).
+3.10 needs ConvexAnalysisAndDuality §1.5, the section this roadmap adds on Fourier–Motzkin elimination (Exact supplier contracts), and PressureLawsAndTaggedPacketsPartIV §5.10. 3.11 needs 2.6, 2.7, 2.8, 3.10, ActivationOfProjectedProducts §§1.1 and 1.2 and ConvexAnalysisAndDuality §1.6, the section this roadmap adds on cuts of a convex body by hyperplanes. 3.12 needs 2.6, 2.8, 3.10, 3.11 and ActivationOfProjectedProducts §1.1. 3.13 needs 2.8, 3.10, 3.11, 3.12 and ActivationOfProjectedProducts §5.12. By clause: 3.10 uses PressureLawsAndTaggedPacketsPartIV §5.10(a); 3.11 uses ActivationOfProjectedProducts §§1.1(d), 1.1(i), 1.2(c) and 1.2(iii); 3.12 uses ActivationOfProjectedProducts §1.1(d); 3.13 uses ActivationOfProjectedProducts §5.12(a).
 
 ## Layer 4: activation problems, certificates and the activation inequality
 
@@ -483,7 +502,7 @@ This layer defines activation problems with their two kinds of certificate, stat
 
 Route. (a)–(d) are definitions. (e) (T1): for w > 0 and 0 ≤ i ≤ n − 1, (i + 1/2)w/n ∈ [w/(2n), w − w/(2n)], so |knot_i| ≤ w/2 − w/(2n); knot_i − knot_j = (i − j)w/n, so |knot_i − knot_j| ≥ |w|/n ≥ w/n for i ≠ j, while |z − knot_i| < w/(2n) and |z − knot_j| ≤ w/(2n) give |knot_i − knot_j| < w/n; the cover: u = (z + w/2)n/w ∈ [0, n] and i = min(⌊u⌋, n − 1) give |u − (i + 1/2)| ≤ 1/2 (Mathlib `Nat.floor`); tangent(c, z) = z² − (z − c)² and |z − c′| ≥ |c − c′| − |z − c| > |z − c|; for the maximiser, 2|z − knot_i| < w/n ≤ |knot_i − knot_j|. For w ≤ 0 the clauses with a strict bound w/(2n) are vacuous.
 
-*Needs:* Mathlib `Nat.floor`, `abs_sub_abs_le_abs_sub`.
+*Needs:* PressureLawsAndTaggedPacketsPartIV §5.10; Mathlib `Nat.floor`, `abs_sub_abs_le_abs_sub`.
 
 Locators: OAI26lib AX/ACT/Cert.lean (Problem, Problem.Range, Grouping, Grouping.Valid, Spec, Spec.Valid, box, Block, Block.wy, Block.wz, Block.bx, Block.by', Block.bz, Block.claim, Block.Valid, Cert, Cert.claim, Cert.Valid, Activates), AX/ACT/Hop.lean (Hop.Cert, Hop.Cert.claim, Hop.Cert.Valid, Hop.Activates), AX/Shape.lean (Chunk, Chunk.Wet, Chunk.payoff, Fleet, Fleet.Wet, Fleet.payoff), AX/ACT/Knot.lean (knot, abs_knot_add, knot_separate, knot_unique, knot_cover, tangent, tangent_lt, tangent_knot), ER/Apex/Wind/Angular.lean (dens, radius); (e) proved in the collection's Lean development.
 
@@ -512,7 +531,7 @@ Let E be a studio, A an activation problem on ι and k ∈ ℕ.
 
 Route: definitions. The activation inequality holds for every studio whose costs have, at an embedding of K into ℂ_2, an arena that is a bank (the bank of ActivationOfProjectedProductsPartIV, its §1(d) in the family's numbering), under the world rules: ActivationOfProjectedProductsPartV proves it (its §14(d) in that numbering) through the hydro engine of ActivationOfProjectedProductsPartIII and the banks, beacons and radar of ActivationOfProjectedProductsPartIV (Downstream consumers).
 
-*Needs:* §§2.6, 3.12 and 4.14.
+*Needs:* §§2.6, 3.12 and 4.14; PressureLawsAndTaggedPacketsPartIV §5.10; ActivationOfProjectedProducts §§3.7, 3.8 and 4.11.
 
 Locators: OAI26lib AX/Spirit.lean (Problem.slot, Drum.output, Drum.xCap, Drum.yCap, Drum.Ready, Drum.val, Spirit).
 
@@ -544,11 +563,11 @@ Let F be an environment (ActivationOfProjectedProducts §1.1(a)) and E a studio.
 Route (T1 from §§1.2–3.13 and ActivationOfProjectedProducts §§3.8, 4.11 and 5.12, except the laws of products in (c)).
 - (a) Injective p: reads of f and p∘f determine each other; tuples: sums of appendings (ActivationOfProjectedProducts §3.8(c)); the bound on H: ActivationOfProjectedProducts §4.11(c), H ≤ κ when f at depth 1 may be appended to the foot for κ; typed signals: the Lipschitz rule of ActivationOfProjectedProducts §3.8(f) with ent_c(f∘emb_c) = H on gallery(c) ≤ mass(K)·log #A (1.3(d), rangeLog ≤ log #A).
 - (b) 2.9 with 2.8 and 3.12.
-- (c) (T2): e adds over finite products of stations, heights are ≥ 0, and the height of a finite product is at most the sum (PressureLawsAndTaggedPacketsPartIV §2.2, API: ht_nonneg, ht_prod; DT/Chase.lean, Roll.e_prod; DT/Family.lean, Ready.pi, ht_pi); then 2.6(c), 1.2(c), 2.6(b), (a).
+- (c) (T2): e adds over finite products of stations, heights are ≥ 0, and the height of a finite product is at most the sum (PressureLawsAndTaggedPacketsPartIV §2.2, API: ht_nonneg, ht_prod; DT/Chase.lean, Roll.e_prod; DT/Family.lean, Ready.pi, ht_pi); then 1.18, 2.6(c), 1.2(c), 2.6(b), (a).
 - (d), (f) 3.12(d) and 3.13(b), φ∘y being a function of y; homogeneity is 3.12(d) for the additive map of multiplication by a constant.
 - (e) The slot is the sum over the edges through z, then (d): q_∗ ∈ [a, b] when (p + q)_∗ = 1 gives c ≤ d·p_∗ + e·q_∗; appending by 2.9; the fee by climbing f from d to d + δ at xCap.
 
-*Needs:* §§1.2, 1.3, 2.6, 2.8, 2.9, 3.12, 3.13 and 4.15.
+*Needs:* §§1.2, 1.3, 1.18, 2.6, 2.8, 2.9, 3.12, 3.13 and 4.15; PressureLawsAndTaggedPacketsPartIV §§2.2 and 5.11; ActivationOfProjectedProducts §§1.1, 3.7, 3.8, 4.11 and 5.12.
 
 Locators: OAI26lib GD/Copy.lean (Cheap, Cheap.unit, Cheap.H, Cheap.mono, Cheap.reflect, Cheap.pi, Cheap.typed), GD/Form.lean (agreed_at, proj_live), GD/Space.lean (OpenAir, piAir, OpenAir.pi, OpenAir.sector, hueAir, xPad, fuel, xPad_hue, fuel_hue, xCap_sum, yCap_sum, xPad_open, fuel_open, XTyped, YTyped, ZTyped, XTyped.add, XTyped.cheap, YTyped.cheap, xPad_typed, fuel_typed), GD/Beam.lean (lamp, beam, beam.typed, beam.live, beam.holds, beam.zero, beam.add, beam.neg, beam.mul, beam.fin), GD/Path.lean (slot_paths, output_typed, output_add, output_live, output_held, output_may, output_may_fee); proved in the collection's Lean development, except (f), written here.
 
@@ -571,7 +590,7 @@ The manuscript OAI26TSF reaches the activation inequality through its own defini
 7. Its triple crossing lemma (§8.3.3, pp. 190–191): here 3.13(c); trees of strict products have no counterpart here.
 8. Its Definition 8.41 (p. 203): shares in [a, b] at positive level, for any prime and b < 1: here 4.14(a) at level 1, and p = 2 with b ≤ 1/2 in 4.15.
 9. Its Proposition 8.43 (p. 203) bounds the activation below by (1 − (b − a)(k − 1)/(1 − b))₊ times (standalone activation − L/a)/N, L the leakage of its Definition 8.42: 4.15 has the factor 1 − (b − a)·2k, a certificate's claim, and the loss (2k + 1/a)(xCap + yCap − H(f, g)) for all live typed f, g, shards and repeats, with no division; the manuscript's bound on L for fresh multipliers has no counterpart here.
-10. Its Assumption 8.62 (p. 222), on the certificate of its Definition 8.61 with scalar bound hA(1 − A/M): 4.15 with the certificates of 4.14, the load condition playing the part of A/M small; the bands, subslots and scores of Definition 8.61 are the prisms of ActivationOfProjectedProductsPartIV.
+10. Its Assumption 8.62 (p. 222), on the certificate of its Definition 8.61 with scalar bound hA(1 − A/M): 4.15 with the certificates of 4.14, the load condition playing the part of A/M small; the bands, subslots and scores of Definition 8.61 are the prisms of ActivationOfProjectedProductsPartIV (its §9 in the family's numbering).
 11. Its Theorem 14.1 with §14.2 (p. 387), radial bins with scores 2cz − c², rows and columns: 4.14(c) has that shape with the sizes as hypotheses, and the scores are the tangents of 4.14(e).
 12. Its §§8.3.4–8.3.5 (pp. 191–192): no counterpart here.
 
@@ -587,12 +606,12 @@ Two knots at w = 2 and the unique maximiser of the tangent at z = 0.3; the empty
 
 ### Dependencies
 
-4.14 needs only Mathlib. 4.15 needs 2.6, 3.12 and 4.14. 4.16 needs 1.2, 1.3, 2.6, 2.8, 2.9, 3.12, 3.13 and 4.15. 4.17 needs 1.3, 1.5, 2.8, 2.9, 3.11, 3.12, 3.13, 4.14 and 4.15. 4.14 also uses the sectors, mass and the density of Λ of PressureLawsAndTaggedPacketsPartIV §5.10; 4.15 uses ActivationOfProjectedProducts §§3.7, 3.8 and 4.11; 4.16 uses ActivationOfProjectedProducts §§1.1(a), 3.7, 3.8, 4.11(c) and 5.12(c) and PressureLawsAndTaggedPacketsPartIV §§2.2 and 5.11.
+4.14 needs PressureLawsAndTaggedPacketsPartIV §5.10 and Mathlib. 4.15 needs 2.6, 3.12, 4.14, PressureLawsAndTaggedPacketsPartIV §5.10 and ActivationOfProjectedProducts §§3.7, 3.8 and 4.11. 4.16 needs 1.2, 1.3, 1.18, 2.6, 2.8, 2.9, 3.12, 3.13, 4.15, PressureLawsAndTaggedPacketsPartIV §§2.2 and 5.11 and ActivationOfProjectedProducts §§1.1, 3.7, 3.8, 4.11 and 5.12. 4.17 needs 1.3, 1.5, 2.8, 2.9, 3.11, 3.12, 3.13, 4.14 and 4.15. By clause: 4.14 uses the sectors, mass and the density of Λ of PressureLawsAndTaggedPacketsPartIV §5.10, and 4.15 its mass; 4.16 uses ActivationOfProjectedProducts §§1.1(a), 3.7, 3.8, 4.11(c) and 5.12(c).
 
 ## Downstream consumers
 
 A citation "§n" or "§n(x)" of this roadmap in the roadmaps below refers to the section with minor id n (Conventions). All are planned.
-- *ActivationOfProjectedProductsPartIII* is to use 4.14(d); *ActivationOfProjectedProductsPartIV* 4.14(a), (c), (d), (e) and 4.15(b), (c); *ActivationOfProjectedProductsPartV* Layers 1–4, among them 1.1(a), (c), 1.2(a), 1.3, 2.6(a)–(c), 2.8, 2.9, 3.11(a), 3.12(b), (d), 3.13(a), (c), 4.14(a), (c), 4.15, 4.16(b), (e) and the section this roadmap adds to ConvexAnalysisAndDuality on cuts of a convex body. ActivationOfProjectedProducts names 4.15(c) as the family's headline.
+- *ActivationOfProjectedProductsPartIII* is to use 4.14(d); *ActivationOfProjectedProductsPartIV* 4.14(a), (c), (d), (e) and 4.15(b), (c); *ActivationOfProjectedProductsPartV* Layers 1–4, among them 1.1(a), (c), 1.2(a), 1.3, 1.18, 2.6(a)–(c), 2.8, 2.9, 3.11(a), 3.12(b), (d), 3.13(a), (c), 4.14(a), (c), 4.15, 4.16(b), (e) and the section this roadmap adds to ConvexAnalysisAndDuality on cuts of a convex body. ActivationOfProjectedProducts names 4.15(c) as the family's headline.
 - *SimultaneousArithmeticRealization* (its Parts I–V) is to use 1.1, 1.2, 2.6, 4.14(a), (c), (e) and 4.15(b), (c) (Part I), 4.15 (Parts II and V), Layers 1–4 with 4.15 as a hypothesis (Part III), and 1.1 and 2.6 (Part IV).
 - *ObstructionToMixing* (its Parts I–III) is to use 4.14, 4.14(a), (c), (e) and 4.15(b); *InterpolationAtRetainedPlaces* (its Parts III–V) 1.2, 1.2(b), (c), 1.3 and 1.3(d).
 - The family's route to the inequality, in the family's numbering of the later parts: the engines of nominal inner data are hydro engines (Part III §16); a scene with modular prices (ArithmeticTensorProductFormulaPartX §2.5) gives costs with, at every prime p and every embedding into ℂ_p, an arena that is a bank (Part IV §§1(d) and 8(b)); certificates give light (Part V §§4 and 5(e)) and light a good beacon (Part IV §13(b)); under the world rules a bank at an embedding into ℂ_2 and a good beacon give the radar (Part IV §17), the radar a call (Part V §9(d)), and a call the activation inequality 4.15(c) (Part V §14(c), (d)). Banks exist at every prime; only the prime 2 enters 4.15.
@@ -602,12 +621,12 @@ A citation "§n" or "§n(x)" of this roadmap in the roadmaps below refers to the
 ## Scope and ownership
 
 This roadmap owns:
-- booths, their price q_b, solo prices, offers and knowledge on a station, and the offer calculus (1.1); sector types of maps on stations and their transport along isomorphisms and products of reels (1.2); copying at a width price, the rise and capacity (1.3); the Gaussian bounds on the rise (1.4); the pivot (1.5);
-- studios, kinds, the environment E.lex, galleries, typed signals, the facts on fresh sector stations for all costs and on pad stations (2.6); the vertical comparison and enabled splits (2.7); realms, transparency and agreement (2.8); the soundness of free deductions (2.9);
+- booths, their price q_b, solo prices, offers and knowledge on a station, and the offer calculus (1.1); sector types of maps on stations and their transport along isomorphisms and products of reels (1.2); copying at a width price, the rise and capacity (1.3); the Gaussian bounds on the rise (1.4); the pivot (1.5); the type, slope and height of fresh sector stations for all costs (1.18);
+- studios, kinds, the environment E.lex, galleries, typed signals, the facts on pad stations (2.6); the vertical comparison and enabled splits (2.7); realms, transparency and agreement (2.8); the soundness of free deductions (2.9);
 - polyhedral cones in a real normed space, the hull of two sectors and the sandwich, for sectors and for polyhedral cones with a positive form (3.10); splits, slices and split pads (3.11); pieces, paths, colorful signals and the angular projection with its algebra (3.12); refinement, products, partitions and the triple crossing (3.13);
 - activation problems, ranges, scalar and matrix certificates, chunks, fleets, knots and tangents (4.14); the activation inequality as a property of a studio (4.15); cheap signals, open stations, input and multiplier pads, beams and outputs (4.16).
 
-The facts of 2.6(c) on fresh sector stations for all costs belong in PressureLawsAndTaggedPacketsPartIV Layer 5, beside its §5.11, which states their desk form for a kit with an estate.
+The facts of 1.18 on fresh sector stations for all costs belong in PressureLawsAndTaggedPacketsPartIV Layer 5, beside its §5.11, which states their desk form for a kit with an estate.
 
 It adds two general sections to ConvexAnalysisAndDuality Layer 1 (Exact supplier contracts): Fourier–Motzkin elimination with a finite-dimensional factor (§1.5) and the cut of a convex body by hyperplanes (§1.6).
 
@@ -622,7 +641,7 @@ Already in the library: the elimination of one nonnegative parameter from contin
 
 Boundaries:
 - The proof of the activation inequality is outside this roadmap: ActivationOfProjectedProductsPartIII owns the hydro engine, ActivationOfProjectedProductsPartIV banks from scenes, prisms, beacons and the radar, and ActivationOfProjectedProductsPartV the passage from certificates and calls to the inequality. No theorem here takes the world rules, the prism statement or an estate.
-- The laws of labs, reels and stations that the T2 routes of 1.1, 1.2(c), 1.3(d), 2.6, 2.7 and 4.16(c) use are those of PressureLawsAndTaggedPacketsPartIV §2.2 where that section states them, and otherwise the library's steps at the files named; they are not stated here.
+- The laws of labs, reels and stations that the T2 routes of 1.1, 1.2(c), 1.3(d), 1.18, 2.6, 2.7 and 4.16(c) use are those of PressureLawsAndTaggedPacketsPartIV §2.2 where that section states them, and otherwise the library's steps at the files named; they are not stated here.
 - The manuscript's §§8.3.4–8.3.5 (costs of projections at finite depths, small integer representatives) are not treated here, and neither are the library's other files on sector projections (Haze, Shade, Dye, Paint, Spill under ANG), which SimultaneousArithmeticRealizationPartIII treats.
 - 4.15 is at the prime 2 only, with inputs in ℤ/2^k, multipliers in ℤ/2 and b ≤ 1/2; the manuscript's general-prime form is compared in 4.17 and is not a target.
 
@@ -658,7 +677,7 @@ Boundaries:
 - §2.2: clocks and the horizon, shots, reels, prices at a flavour, rolls, stocks, ready reels and stations, labs with the laws base, prod, pull, mono, free, convex, anchor, exact, shallow and diff, the lab's price of a reel, kits and the setup of a kit with its rigs, heights; its API: prices of rolls as limits along the horizon, monotone, cold price 0 under 0 and fin ≤ cold; stocks with the push inequality and cold homogeneity; products of ready reels; ht ≥ 0 and ht of a product at most the sum; the desk of a ready reel (Layers 1, 2, 4.16).
 - §2.3(a): the flow of the setup of every kit satisfies the flow laws (2.7(b)).
 - §5.10: sectors with their cutting forms, cones (a), faces, normals, the angular measure and mass (b), Λ with density dens (c), √(2π)·∫_(cone K) H dγ = ∫_K H(dir s) dω for H ≥ 0 continuous and positively homogeneous (d), the width limit (e), charts and weight(normals K) = mass(K) (f).
-- §5.11: the fresh sector reel of a sector, promoted to a ready reel, and its station; the desk form of 2.6(c) for a kit with an estate.
+- §5.11: the fresh sector reel of a sector, promoted to a ready reel, and its station; the desk form of 1.18 for a kit with an estate. The three facts on that station for all costs, which belong beside §5.11, are stated in 1.18 above (1.18, 2.6, 4.16).
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartII
 
@@ -678,7 +697,7 @@ Boundaries:
 ### From TauCetiRoadmap.ConvexAnalysisAndDuality
 
 - §2.4 (recession functions), §§1.3–1.4 (Minkowski–Weyl for polyhedra, Farkas' lemma): compared in 1.1 and 3.10.
-- *The section this roadmap adds at the end of ConvexAnalysisAndDuality Layer 1, on Fourier–Motzkin elimination (§1.5).* Let A be a real vector space, B a finite-dimensional real vector space, F_1, …, F_n linear forms on A × B and C = {z : F_i(z) ≤ 0 for all i} (a *polyhedral cone*). Then there are finitely many linear forms G_1, …, G_r on A × B, each a combination of the F_i with coefficients ≥ 0 that vanishes on {0} × B, with {x : ∃ y ∈ B, (x, y) ∈ C} = {x : G_j(x, 0) ≤ 0 for all j}; when A is a topological vector space and the F_i are continuous, so are the G_j. Hence the image of a polyhedral cone of a finite-dimensional real space under a linear map to a finite-dimensional real space, and the sum of two polyhedral cones of a finite-dimensional real space, are polyhedral cones. Route: eliminate one coordinate of B at a time along a basis (Mathlib `Module.finBasis`). For one free parameter t along b, keep the F_i with F_i(0, b) = 0 and add, for F_i(0, b) < 0 < F_j(0, b), the form F_j(0, b)·F_i − F_i(0, b)·F_j, which has coefficients ≥ 0 and vanishes at (0, b): F_i(x + t·b) ≤ 0 reads t ≥ (lower bound) when F_i(0, b) < 0 and t ≤ (upper bound) when F_j(0, b) > 0, and a t exists exactly when every lower bound is at most every upper bound. This is two eliminations of a nonnegative parameter, along b and along −b, each the explicit step of Tau Ceti `TauCeti.setOf_exists_nonneg_add_smul_forall_le_eq`, whose rows are linear when the F_i are. The image of C under a linear map L is the projection of {(y, x) : x ∈ C, y − L(x) = 0} along the x-factor, and C + D the projection of {(z, x, y) : x ∈ C, y ∈ D, z − x − y = 0} along (x, y), equalities being two inequalities (Zie95, Lecture 1). Known: in finite dimension the corollaries also follow from Tau Ceti `PointedCone.fg_iff_dualFG` with Mathlib `Submodule.FG.map`; the new content is a factor A of any dimension and the explicit nonnegative combinations. Compared: ScatteringDiagrams §1.1 (Minkowski–Weyl for cones) and TensorProductCombinatorics §1.3 (rational adapters). It belongs after §1.4.
+- *The section this roadmap adds at the end of ConvexAnalysisAndDuality Layer 1, on Fourier–Motzkin elimination (§1.5).* Let A be a real vector space, B a finite-dimensional real vector space, F_1, …, F_n linear forms on A × B and C = {z : F_i(z) ≤ 0 for all i} (a *polyhedral cone*). Then there are finitely many linear forms G_1, …, G_r on A × B, each a combination of the F_i with coefficients ≥ 0 that vanishes on {0} × B, with {x : ∃ y ∈ B, (x, y) ∈ C} = {x : G_j(x, 0) ≤ 0 for all j}; when A is a topological vector space and the F_i are continuous, so are the G_j. Hence the image of a polyhedral cone of a finite-dimensional real space under a linear map to a finite-dimensional real space, and the sum of two polyhedral cones of a finite-dimensional real space, are polyhedral cones. The affine form follows by homogenisation: for reals b_1, …, b_n, the projection {x : ∃ y ∈ B, F_i(x, y) ≤ b_i for all i} is {x : G_j(x, 0) ≤ c_j for all j}, each pair (G_j, c_j) a combination with coefficients ≥ 0 of the pairs (F_i, b_i) with G_j vanishing on {0} × B, by the cone statement for {((x, t), y) : F_i(x, y) − b_i·t ≤ 0 for all i} ⊆ (A × ℝ) × B read at t = 1. Route: eliminate one coordinate of B at a time along a basis (Mathlib `Module.finBasis`). For one free parameter t along b, keep the F_i with F_i(0, b) = 0 and add, for F_i(0, b) < 0 < F_j(0, b), the form F_j(0, b)·F_i − F_i(0, b)·F_j, which has coefficients ≥ 0 and vanishes at (0, b): F_i(x + t·b) ≤ 0 reads t ≥ (lower bound) when F_i(0, b) < 0 and t ≤ (upper bound) when F_j(0, b) > 0, and a t exists exactly when every lower bound is at most every upper bound. This is two eliminations of a nonnegative parameter, along b and along −b, each the explicit step of Tau Ceti `TauCeti.setOf_exists_nonneg_add_smul_forall_le_eq`, whose rows are linear when the F_i are. The image of C under a linear map L is the projection of {(y, x) : x ∈ C, y − L(x) = 0} along the x-factor, and C + D the projection of {(z, x, y) : x ∈ C, y ∈ D, z − x − y = 0} along (x, y), equalities being two inequalities (Zie95, Lecture 1). Known: in finite dimension the corollaries also follow from Tau Ceti `PointedCone.fg_iff_dualFG` with Mathlib `Submodule.FG.map`; the new content is a factor A of any dimension and the explicit nonnegative combinations. Compared: ScatteringDiagrams §1.1 (Minkowski–Weyl for cones) and TensorProductCombinatorics §1.3 (rational adapters). It belongs after §1.4.
 - *The section this roadmap adds at the end of ConvexAnalysisAndDuality Layer 1, on cuts of a convex body by hyperplanes (§1.6).* Let V be a finite-dimensional real vector space, P ⊆ V a closed convex set with nonempty interior and g_1, …, g_m affine functions on V, none constant. For ε ∈ {1, −1}^m put P_ε = {x ∈ P : ε_i·g_i(x) ≤ 0 for all i}. Then the interior of P_ε is {x in the interior of P : ε_i·g_i(x) < 0 for all i}, so distinct P_ε have disjoint interiors; the P_ε with nonempty interior cover P; each P_ε lies in a closed half-space of every hyperplane {g_i = 0}; and the P_ε are convex polyhedra (Tau Ceti `TauCeti.IsConvexPolyhedron`) when P is. Route: an open subset of {ε_i·g_i ≤ 0} lies in {ε_i·g_i < 0}, g_i being nonconstant affine, which gives the interiors; P is the closure of its interior (Mathlib `Convex.closure_interior_eq_closure_of_nonempty_interior`, P closed) and the hyperplanes are closed with empty interior, so the union of the interiors of the P_ε, which is the interior of P minus the hyperplanes, is dense in P; the union of the P_ε with nonempty interior is closed and contains it, so it is P. Known: for P = V the pieces are the closures of the sign cells with no zero sign of Tau Ceti `TauCeti.Convex.signCell` (`TauCeti.Convex.isOpen_signCell`, `TauCeti.Convex.closure_signCell`, `TauCeti.Convex.iUnion_signCell`, `TauCeti.Convex.signCell_disjoint`). Compared: TuttePolynomialAndArrangements §3.1 (regions of an arrangement). Check: for g = 0 (constant) the two pieces are both P and their interiors meet, which is why constants are excluded; for P = [−1, 1] and g(x) = x the pieces are [−1, 0] and [0, 1]. It belongs after §1.5.
 
 ### Compared only
