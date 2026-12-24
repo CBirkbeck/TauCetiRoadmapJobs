@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MathematicalQuantumTheoryDictionary~1",
+  "head": "0c3652746d01614599a619b92a477276a73882b0",
+  "pr": 8629,
+  "folder": "MathematicalQuantumTheoryDictionary",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 2,
+  "notes": "Full review. Sample: 1.2, 2.2, 2.3, 3.2, 3.4, 4.1, 4.2, 4.4, 4.6, 4.10, 5.1, 5.2, 5.3, 6.1, 7.1 all verified at their locators (Brooks-Seiringer I/II, Brooks, Seiringer, Dybalski-Spohn, Sellke, Bley-Thomas, CKLW, Gui, KLM, Kawahigashi, Lieb-Solovej, Nicola-Riccardi-Tilli, BBS, BCH, BCHS, Hiai). Automatic checks all passed at this head; dependency check rerun (0 problems) and section check rerun (0 findings; SegalBargmannSpaceAndCoherentStates read at its open head). Suggested.lean elaborates with sorry as the only warning; #check @ of all 15 declarations matches the README; one-tactic probes close nothing; two downstream statements (Sellke Thm 1.1 bound, Nicola-Riccardi-Tilli Thm 1.2) elaborate against the file. Four supplier additions (QuantumFoundations 8.5, 8.6; Subfactors 2.7; WienerChaosAndMalliavinCalculus 7.4) reviewed; 44 supplier citations resolved. Filed text: 21 sections, no departures. Three source issues recorded (BS II misprint, CKLW Prop 3.2 constant, Gui 2.1(4) trivial net). The generated merge-order block lists four prerequisites already on main (N02).",
+  "text": "c5e959fe239dc83a",
+  "supplier_gaps": "add"
+ }
+}
