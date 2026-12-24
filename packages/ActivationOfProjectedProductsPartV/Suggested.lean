@@ -10,7 +10,7 @@ import Mathlib.NumberTheory.Padics.Complex
 roadmap's acceptance test: it states, against the pinned Mathlib and Tau Ceti, those headline
 theorems of the roadmap that are statable there, each with `sorry`. None of them is statable at
 the pins, so the file states nothing. The pins have number fields (`NumberField`), the field
-`ℂ_[p]` with its algebraic closure (`PadicComplex.isAlgClosed`) and residues modulo `N^k`
+`ℂ_[p]`, which is algebraically closed (`PadicComplex.isAlgClosed`), and residues modulo `N^k`
 (`ZMod`); every headline is a statement about objects that neither pinned library has. Each
 headline and the carriers it lacks:
 
@@ -31,8 +31,8 @@ headline and the carriers it lacks:
   field into `ℂ_[2]`, and for every scene with modular prices and every number field some costs
   make every such studio satisfy it. It needs, besides the carriers above, typed signals, realms,
   the angular projection of signals with values in `ZMod (2 ^ k)`, the outputs of a problem and
-  the predicate "satisfies the activation inequality", modular prices of a scene and the world
-  rules; none of them is at the pins.
+  the predicate "satisfies the activation inequality", modular prices of a scene and WAPI
+  (the world rules together with the tag rule); none of them is at the pins.
 
 The deep intermediate theorems the roadmap owns are not statable at the pins for the same
 reasons: the meshing of a sector (README 2.7) needs slope sectors and their cones; the station
