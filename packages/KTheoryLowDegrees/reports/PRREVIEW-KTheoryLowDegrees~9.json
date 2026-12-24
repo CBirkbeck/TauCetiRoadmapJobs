@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KTheoryLowDegrees~9",
+  "head": "c93a97c406cb6d1cf23558711903450365eb0b40",
+  "pr": 8458,
+  "folder": "KTheoryLowDegrees",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 2 changed lines since 61c175f. Checked the rewritten §10.2 sentence (the Kubota chain [b/a]=[c/d]=[b/d]⁻¹ and the transpose formula): derived it from the §10.1 relations, checked it against BMS Theorem 6.1 step 1 (pp. 103–104, read from the Numdam page images), against Tau Ceti map_ofGL_eq_of_row_one and map_ofGL_eq_inv_of_transpose at f98bd9c, and numerically with the quartic residue symbol on Z[i] at level 16 (new chain holds on 182 matrices; old form fails on 20). Also checked the affected §10.2 Checks, §10.3 and §10.5, the citing roadmaps QuasiRiemannHypothesis §8.1 and EllipticKTheory, and the strengthened fingerprint record. The seeded sample lies outside the changed text. Automatic checks all passed; depcheck 0 problems; section check 0 findings; lake env lean on Suggested.lean exit 0, 13 sorry warnings. One small correction concerns untouched text (the Suggested.lean docstring calls Mennicke symbols absent from the pins). One format note: §10.2 could name the Tau Ceti declarations.",
+  "text": "3fc93d89c1dbcee2",
+  "supplier_gaps": "add"
+ }
+}
