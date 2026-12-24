@@ -257205,10 +257205,42 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44741#issuecomment-8037706054"
+  },
+  {
+   "kind": "gap",
+   "source": "BRI16",
+   "locator": "Lemma 2.9.1 (2), printed page 26",
+   "says": "the Frobenius image is reduced once `pⁿ` exceeds the nilpotency index over `k`, then invokes compatibility with field extensions",
+   "should": "the index after extension to a perfect field (for `Y^(p²) = tX^(p²)`, `t ∉ k^p`, the ring is reduced and `n = 1` fails)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+   "job": "RT-DivisorClassesOnSurfacesOverFiniteFieldsPartII~2a",
+   "board_pr": 44669,
+   "head": "0213895",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44669#issuecomment-8038083719"
+  },
+  {
+   "kind": "gap",
+   "source": "BRI16",
+   "locator": "Lemma 2.9.1 (2), proof, p. 26",
+   "says": "the image of a high Frobenius is reduced because nilpotents of the coordinate ring over the ground field die, then invokes field extensions",
+   "should": "read with the nilpotency bound taken after base change to a perfect field, where the image ring is a quotient by the killed elements",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+   "job": "RT-DivisorClassesOnSurfacesOverFiniteFieldsPartII~2b",
+   "board_pr": 44669,
+   "head": "0213895",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44669#issuecomment-8038101719"
   }
  ],
- "scanned_to": "2026-12-24T15:22:06Z",
- "updated": "2026-12-24T15:23:19Z",
+ "scanned_to": "2026-12-24T15:36:42Z",
+ "updated": "2026-12-24T15:38:47Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
