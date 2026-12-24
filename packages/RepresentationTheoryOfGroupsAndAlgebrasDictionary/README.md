@@ -42,16 +42,17 @@ SpringerResolutionAndCharacteristicCycles supplies D-modules on smooth varieties
 characteristic varieties.
 
 Layer 1 builds Schur elements, generic degrees, `a`-invariants and Lusztig families of finite
-Coxeter groups. Layer 2 defines the dual finite reductive group, rational Lusztig series,
-unipotent characters, Jordan decompositions, associated cocharacters, Kawanaka data and
-generalized Gelfand–Graev characters. Layer 3 defines character triples, their orders `≥`, `≥_c`
-and `≥_b`, and the inductive McKay and Alperin–McKay conditions. Layer 4 defines rational Cherednik
-algebras of every finite linear group, with their homogenized family. Layer 5 develops quivers with potential, from the trace space to the splitting theorem,
-mutation, rigidity and corank. Layer 6 fixes the sheaf theories on stacks and prestacks, singular
-support, parabolic induction on adjoint quotients and convolution. Layer 7 defines the categories
-of the global geometric Langlands correspondence: the spherical Hecke category, constant terms and
-cuspidality, sheaves with nilpotent singular support, restricted and de Rham local systems,
-spectral actions, Whittaker coefficients and the tempered part.
+Coxeter groups. Layer 2 defines the dual finite reductive group, rational Lusztig series, unipotent
+characters, Jordan decompositions, associated cocharacters, Kawanaka data and generalized
+Gelfand–Graev characters. Layer 3 defines character triples, their orders `≥`, `≥_c` and `≥_b`, and
+the inductive McKay and Alperin–McKay conditions. Layer 4 defines rational Cherednik algebras of
+every finite linear group, with their homogenized family. Layer 5 develops quivers with potential,
+from the trace space to the splitting theorem, mutation, rigidity and corank. Layer 6 fixes the
+sheaf theories on stacks and prestacks, singular support, parabolic induction on adjoint quotients
+and convolution. Layer 7 defines the categories of the global geometric Langlands correspondence:
+the spherical Hecke category, constant terms and cuspidality, sheaves with nilpotent singular
+support, restricted and de Rham local systems, spectral actions, Whittaker coefficients and the
+tempered part.
 
 ## How to read the build
 
@@ -153,8 +154,9 @@ Proposition 19.2 (b), where it is written `f_E`).
   elements are `6, 6, 3`.
 - For `A = M_n(K)` with `τ` the matrix trace, the dual basis of the matrix units `E_{ij}` is
   `(E_{ji})` and the Schur element of `Kⁿ` is `1`; for `τ = n⁻¹ · trace` it is `n`, as the
-  rescaling rule says. A definition that forgot the trace and used the regular character would
-  give `n` in both cases.
+  rescaling rule says. A definition that forgot the trace and used the regular character divided
+  by `dim A` (the trace that gives `|G|/dim E` on a group algebra) would give `n` in both cases;
+  for `τ` the regular character itself, `n · trace`, the Schur element is `1/n`.
 
 *Needs:* Mathlib `IsSemisimpleRing`, `LinearMap.BilinForm.dualBasis`, `LinearMap.trace`.
 
@@ -318,7 +320,9 @@ these are the `F`-stable families of BDT20, §1.2.
 - For `W` of type `B₂` (order 8) the families are `{1}`, `{sgn}` and the three-element family formed
   by the reflection representation `ρ` and the two linear characters `ε′, ε″` other than `1` and
   `sgn`: by §1.5, `j(sgn_{⟨s⟩})` and `j(sgn_{⟨t⟩})` link `ρ` with `ε′` and with `ε″`.
-- `E ↦ E ⊗ sgn` carries families to families.
+- `E ↦ E ⊗ sgn` carries families to families. This Check tests little: on `A₁`, `S₃` and `B₂`
+  linking without the `⊗ sgn` clause gives the same partition (for `B₂`, `{1}`, `{sgn}` and
+  `{ρ, ε′, ε″}`), which is also stable under `⊗ sgn`.
 - Linking uses truncated, not full, induction: with full induction, `Ind_{⟨s⟩}^W(1)` contains `1`
   and `ρ`, and `Ind_{⟨s⟩}^W(sgn_{⟨s⟩})` contains `ρ` and `sgn`, so for `B₂` all five irreducible
   representations would form one class.
@@ -397,8 +401,8 @@ to the character theory of finite groups of Lie type*, §§5.3–5.4). Write `R_
 - `GL_n` with its standard `F` is self-dual: `X(T₀) = Y(T₀) = ℤⁿ` with `δ` the identity and `F`
   acting by `q` on both.
 - `SL_n` and `PGL_n` are dual: the character lattice of the diagonal torus of `SL_n` is
-  `ℤⁿ/ℤ(1, …, 1)`, the cocharacter lattice of that of `PGL_n`. For `n = 2`, `|SL₂(q)| = |PGL₂(q)|
-  = q(q² − 1)` although the two groups are not isomorphic for `q` odd.
+  `ℤⁿ/ℤ(1, …, 1)`, the cocharacter lattice of that of `PGL_n`. For `n = 2`,
+  `|SL₂(q)| = |PGL₂(q)| = q(q² − 1)` although the two groups are not isomorphic for `q` odd.
 - For a torus `T`, `T*^{F*}` is in bijection with `Irr(T^F)` after the choice of the embedding of
   roots of unity (Gec17, §5.4); for `T = 𝔾_m` over `𝔽_q` both sides have `q − 1` elements.
 
@@ -940,23 +944,25 @@ ReflectionInvariantTheory Layers 2 and 3.
 
 ## Layer 5: Quivers with potential
 
-The layer follows a quiver with potential from the trace space of its completed path algebra to
-the Jacobian algebra, the splitting into a trivial and a reduced part, mutation, nondegeneracy,
-rigidity and corank, in the sense of Derksen, Weyman and Zelevinsky that Casals and Gao, *A
-Lagrangian filling for every cluster seed*, use (§1, footnote 1, and §§2–3). Throughout, `Q` is a finite quiver (finitely many vertices and arrows) over a
-field `k`, loops allowed unless stated, with vertex span `R = ⊕_v k e_v` and arrow span
-`A = ⊕_a k a`, and `k⟨⟨Q⟩⟩` is its completed path algebra with the `𝔪`-adic topology
-(QuiverRepresentations §0.2): the series `Σ_d f_d` of homogeneous path-algebra elements of path
-length `d`, with `𝔪` the closed ideal of series with `f₀ = 0`, `𝔪ⁿ` the series with `f_d = 0` for
-`d < n`, the closure of a subset `U` equal to `∩_n (U + 𝔪ⁿ)`, and `kQ` dense in it. We write
-`W^{(d)}` for the component of path length `d` of an element `W`.
+The layer follows a quiver with potential from the trace space of its completed path algebra to the
+Jacobian algebra, the splitting into a trivial and a reduced part, mutation, nondegeneracy, rigidity
+and corank, in the sense of Derksen, Weyman and Zelevinsky that Casals and Gao, *A Lagrangian
+filling for every cluster seed*, use (§1, footnote 1, and §§2–3). Throughout, `Q` is a finite quiver
+(finitely many vertices and arrows) over a field `k`, loops allowed unless stated, with vertex span
+`R = ⊕_v k e_v` and arrow span `A = ⊕_a k a`, and `k⟨⟨Q⟩⟩` is its completed path algebra with the
+`𝔪`-adic topology (RepresentationTheory/QuiverRepresentations §0.2): the series `Σ_d f_d` of
+homogeneous path-algebra elements of path length `d`, with `𝔪` the closed ideal of series with
+`f₀ = 0`, `𝔪ⁿ` the series with `f_d = 0` for `d < n`, the closure of a subset `U` equal to
+`∩_n (U + 𝔪ⁿ)`, and `kQ` dense in it. We write `W^{(d)}` for the component of path length `d` of an
+element `W`.
 
 The theorems of §§5.7 and 5.12 are stated in `Suggested.lean` on Tau Ceti's carriers. There a quiver
-on a vertex type `V` whose arrows from `i` to `j` form the type `Q₁(i, j)` is `ArrowQuiver V Q₁`,
-so that two quivers on the same vertex set, and their direct sum with arrows
-`Q₁(i, j) ⊕ Q′₁(i, j)`, are quivers on one type; `completedPathAlgebra k Q` is Tau Ceti's `TauCeti.gradedCompletion` of the path-length
-grading `TauCeti.PathAlgebra.grade k Q`, the completed path algebra of QuiverRepresentations §0.2,
-with `W^{(d)}` the `d`-th coefficient of the series.
+on a vertex type `V` whose arrows from `i` to `j` form the type `Q₁(i, j)` is `ArrowQuiver V Q₁`, so
+that two quivers on the same vertex set, and their direct sum with arrows `Q₁(i, j) ⊕ Q′₁(i, j)`,
+are quivers on one type; `completedPathAlgebra k Q` is Tau Ceti's `TauCeti.gradedCompletion` of the
+path-length grading `TauCeti.PathAlgebra.grade k Q`, the completed path algebra of
+RepresentationTheory/QuiverRepresentations §0.2, with `W^{(d)}` the `d`-th coefficient of the
+series.
 
 ### 5.1 The trace space, cyclic equivalence and potentials
 
@@ -991,7 +997,7 @@ quiver and a potential on it.
   `Σ_{n≥1} α_n (ab)^n` (DWZ08, Example 3.6).
 
 *Needs:* RepresentationTheory/QuiverRepresentations Layer 0 (its section on the completed path
-algebra); Tau Ceti `TauCeti.commutatorSubmodule`, `TauCeti.cyclicQuotient`,
+algebra, which this roadmap adds); Tau Ceti `TauCeti.commutatorSubmodule`, `TauCeti.cyclicQuotient`,
 `TauCeti.cyclicQuotientEquivOfComm`, `TauCeti.gradedCompletion`, `TauCeti.PathAlgebra.grade`.
 
 ### 5.2 Cyclic derivatives
@@ -1057,20 +1063,20 @@ two-sided ideal of `k⟨⟨Q⟩⟩` generated by the `∂_a W`, `a ∈ Q₁`, an
   so `kQ/(∂_x W) ≅ k × k` while `P(Q, W) = k`, the factor `2 − 3x` being a unit of `k[[x]]`.
 
 *Needs:* §5.2; RepresentationTheory/QuiverRepresentations Layer 0 (its section on the completed
-path algebra, for closures); DonaldsonThomasTheoryDictionary §4.2.
+path algebra, which this roadmap adds, for closures); DonaldsonThomasTheoryDictionary §4.2.
 
 ### 5.4 Right-equivalence
 
 Two quivers with potential `(Q, W)` and `(Q′, W′)` on the same vertex set are **right-equivalent**
-if there is a continuous `k`-algebra isomorphism `φ : k⟨⟨Q⟩⟩ → k⟨⟨Q′⟩⟩` restricting to the
-identity on `R` such that `φ(W)` is cyclically equivalent to `W′` (DWZ08, Definition 4.2). The
-**direct sum** `(Q, W) ⊕ (Q′, W′)` is the quiver with the union of the arrow sets on the common
-vertex set and the potential `W + W′` (DWZ08, after Definition 4.2). In `Suggested.lean`,
-`IsRightEquivalent W W′` asks for a `k`-algebra isomorphism of the completed path algebras of
-`ArrowQuiver V Q₁` and `ArrowQuiver V Q′₁` fixing every vertex idempotent, continuity being
-automatic by the first fact below, and `directSumPotential W W′` is the sum of the images of `W`
-and `W′` in the completed path algebra of the quiver with arrows `Q₁(i, j) ⊕ Q′₁(i, j)`, under the
-maps induced by the inclusions of arrows (Tau Ceti's `TauCeti.PathAlgebra.mapAlgHom`, applied coefficientwise).
+if there is a continuous `k`-algebra isomorphism `φ : k⟨⟨Q⟩⟩ → k⟨⟨Q′⟩⟩` restricting to the identity
+on `R` such that `φ(W)` is cyclically equivalent to `W′` (DWZ08, Definition 4.2). The **direct sum**
+`(Q, W) ⊕ (Q′, W′)` is the quiver with the union of the arrow sets on the common vertex set and the
+potential `W + W′` (DWZ08, after Definition 4.2). In `Suggested.lean`, `IsRightEquivalent W W′` asks
+for a `k`-algebra isomorphism of the completed path algebras of `ArrowQuiver V Q₁` and
+`ArrowQuiver V Q′₁` fixing every vertex idempotent, continuity being automatic by the first fact
+below, and `directSumPotential W W′` is the sum of the images of `W` and `W′` in the completed path
+algebra of the quiver with arrows `Q₁(i, j) ⊕ Q′₁(i, j)`, under the maps induced by the inclusions
+of arrows (Tau Ceti's `TauCeti.PathAlgebra.mapAlgHom`, applied coefficientwise).
 
 - An algebra homomorphism restricting to the identity on `R` maps `𝔪` into `𝔪′`, hence is
   continuous, and is determined by its values on the arrows; it is an isomorphism exactly when its
@@ -1087,8 +1093,9 @@ maps induced by the inclusions of arrows (Tau Ceti's `TauCeti.PathAlgebra.mapAlg
   right-equivalence between `(Q, W)` and `(Q, W(λa))`.
 
 *Needs:* §§5.1, 5.3; RepresentationTheory/QuiverRepresentations Layer 0 (its section on the
-completed path algebra, for continuous homomorphisms and their linear parts); Tau Ceti
-`TauCeti.PathAlgebra.mapAlgHom`, `TauCeti.toGradedCompletion`, `TauCeti.PathAlgebra.vertexIdempotent`.
+completed path algebra, which this roadmap adds, for continuous homomorphisms and their linear
+parts); Tau Ceti `TauCeti.PathAlgebra.mapAlgHom`, `TauCeti.toGradedCompletion`,
+`TauCeti.PathAlgebra.vertexIdempotent`.
 
 ### 5.5 Trivial quivers with potential
 
@@ -1150,43 +1157,44 @@ reducedness.
   potential has `A_triv = kx`.
 
 *Needs:* §§5.1, 5.2, 5.4; RepresentationTheory/QuiverRepresentations Layer 0 (its section on the
-completed path algebra, for the order of a series).
+completed path algebra, which this roadmap adds, for the order of a series).
 
 ### 5.7 The reduced part of a quiver with potential
 
 By the splitting theorem, every quiver with potential `(Q, W)` with `W^{(1)} = 0` over a field `k`,
 without loops (the setting of DWZ08) or with loops when `char k ≠ 2`, is right-equivalent to a
 direct sum `(Q_triv, W_triv) ⊕ (Q_red, W_red)` of a trivial and a reduced quiver with potential on
-the same vertex set, with arrow spans `A_triv` and `A_red`, and the right-equivalence classes of
-the two summands are determined by that of `(Q, W)`. Without loops, over any field, this is DWZ08,
+the same vertex set, with arrow spans `A_triv` and `A_red`, and the right-equivalence classes of the
+two summands are determined by that of `(Q, W)`. Without loops, over any field, this is DWZ08,
 Theorem 4.6 (cited). With loops and `char k ≠ 2` it is a target of this section, the **splitting
 theorem with loops**. `Suggested.lean` states both settings at once, for every element `W` of
 `k⟨⟨Q⟩⟩` with `W^{(0)} = 0` and `W^{(1)}` a sum of commutators (for a potential, `W^{(1)} = 0`):
 existence as `exists_isRightEquivalent_directSumPotential`, with a trivial summand
 (`IsTrivialPotential`) and a reduced one (`IsReducedPotential`) on finite arrow sets, and uniqueness
-of both summands up to right-equivalence as `isRightEquivalent_of_directSumPotential`; for one vertex over `ℂ`, BW25, Theorem 4.5, gives the normal form
-`x₁² + ⋯ + x_r² + g` with `g` of order at least three in the remaining loops. Route: (i) up to
-cyclic equivalence `W^{(2)}` is a family of bilinear pairings `A_{ij} × A_{ji} → k` for `i ≠ j` and
-of symmetric bilinear forms on the loop spans `A_{ii}`, and a change of arrows (DWZ08, Definition
-2.5 and Proposition 2.4) brings it to `Σ_k a_k b_k + Σ_l λ_l x_l²` with all `λ_l ≠ 0` and the
-`a_k, b_k, x_l` a basis of `A_triv`, diagonalizing each symmetric form, which needs `2` invertible;
-(ii) existence: write `W`, up to cyclic equivalence, as
-`Σ_k (a_k b_k + a_k u_k + v_k b_k) + Σ_l (λ_l x_l² + x_l w_l) + W′` with `u_k, v_k, w_l ∈ 𝔪²` and
-`W′` free of the `a_k, b_k, x_l` (call it `d`-split when all `u_k, v_k, w_l` lie in `𝔪^{d+1}`), and
-run DWZ08, Lemmas 4.8 and 4.7, adding to their substitution `a_k ↦ a_k − v_k`, `b_k ↦ b_k − u_k`
-the substitution `x_l ↦ x_l − (2λ_l)⁻¹ w_l`. For a `d`-split `W` this automorphism `φ` has depth
-`d`, so `w′_l = φ(w_l) − w_l ∈ 𝔪^{2d+1}` (DWZ08, (2.4)), and it turns `λ_l x_l² + x_l w_l`, up to
-cyclic equivalence, into `λ_l x_l² + x_l w′_l + S_{1,l}` with
+of both summands up to right-equivalence as `isRightEquivalent_of_directSumPotential`; for one
+vertex over `ℂ`, BW25, Theorem 4.5, gives the normal form `x₁² + ⋯ + x_r² + g` with `g` of order at
+least three in the remaining loops. Route: (i) up to cyclic equivalence `W^{(2)}` is a family of
+bilinear pairings `A_{ij} × A_{ji} → k` for `i ≠ j` and of symmetric bilinear forms on the loop
+spans `A_{ii}`, and a change of arrows (DWZ08, Definition 2.5 and Proposition 2.4) brings it to
+`Σ_k a_k b_k + Σ_l λ_l x_l²` with all `λ_l ≠ 0` and the `a_k, b_k, x_l` a basis of `A_triv`,
+diagonalizing each symmetric form, which needs `2` invertible; (ii) existence: write `W`, up to
+cyclic equivalence, as `Σ_k (a_k b_k + a_k u_k + v_k b_k) + Σ_l (λ_l x_l² + x_l w_l) + W′` with
+`u_k, v_k, w_l ∈ 𝔪²` and `W′` free of the `a_k, b_k, x_l` (call it `d`-split when all
+`u_k, v_k, w_l` lie in `𝔪^{d+1}`), and run DWZ08, Lemmas 4.8 and 4.7, adding to their substitution
+`a_k ↦ a_k − v_k`, `b_k ↦ b_k − u_k` the substitution `x_l ↦ x_l − (2λ_l)⁻¹ w_l`. For a `d`-split
+`W` this automorphism `φ` has depth `d`, so `w′_l = φ(w_l) − w_l ∈ 𝔪^{2d+1}` (DWZ08, (2.4)), and it
+turns `λ_l x_l² + x_l w_l`, up to cyclic equivalence, into `λ_l x_l² + x_l w′_l + S_{1,l}` with
 `S_{1,l} = −(4λ_l)⁻¹ w_l² − (2λ_l)⁻¹ w_l w′_l ∈ 𝔪^{2d+2}`; the `S_{1,l}` are regrouped together with
 the `S₁` of the proof of DWZ08, Lemma 4.8, up to cyclic equivalence, as
 `Σ_k (a_k u″_k + v″_k b_k) + Σ_l x_l w″_l + S″` with `u″_k, v″_k, w″_l ∈ 𝔪^{2d+1}` and `S″` free of
-the `a_k, b_k, x_l`, so that `φ(W)` is cyclically equivalent to a `2d`-split potential; (iii) uniqueness: DWZ08, Propositions 4.9 and 4.10 with Lemmas 4.11 and 4.12, whose proofs
-are checked without condition (4.1), a trivial quiver with potential being one with `∂W = A`
-(§5.5); the trivial summand is fixed by the nondegenerate part of the form `W^{(2)}` up to
-isometry, since a right-equivalence acts on `W^{(2)}` through its linear part (§5.6). The
-**reduced part** of `(Q, W)` is the right-equivalence class of `(Q_red, W_red)` (DWZ08, Definition
-4.13). In characteristic `2` a loop `x` with `W = x²` has `∂_x W = 0` and no such splitting, so the
-reduced part is not defined there.
+the `a_k, b_k, x_l`, so that `φ(W)` is cyclically equivalent to a `2d`-split potential; (iii)
+uniqueness: DWZ08, Propositions 4.9 and 4.10 with Lemmas 4.11 and 4.12, whose proofs are checked
+without condition (4.1), a trivial quiver with potential being one with `∂W = A` (§5.5); the trivial
+summand is fixed by the nondegenerate part of the form `W^{(2)}` up to isometry, since a
+right-equivalence acts on `W^{(2)}` through its linear part (§5.6). The **reduced part** of `(Q, W)`
+is the right-equivalence class of `(Q_red, W_red)` (DWZ08, Definition 4.13). In characteristic `2` a
+loop `x` with `W = x²` has `∂_x W = 0` and no such splitting, so the reduced part is not defined
+there.
 
 - `P(Q, W) ≅ P(Q_red, W_red)` (DWZ08, Proposition 4.5, with Proposition 3.7).
 - The reduced part of a direct sum with a trivial quiver with potential is the reduced part of the
@@ -1212,7 +1220,8 @@ reduced part is not defined there.
   loops every trivial quiver with potential becomes `Σ a_k b_k` (DWZ08, Proposition 4.4).
 
 *Needs:* §§5.2, 5.4–5.6; RepresentationTheory/QuiverRepresentations Layer 0 (its section on the
-completed path algebra, for changes of arrows); Mathlib `LinearMap.BilinForm.exists_orthogonal_basis`.
+completed path algebra, which this roadmap adds, for changes of arrows); Mathlib
+`LinearMap.BilinForm.exists_orthogonal_basis`.
 
 ### 5.8 Mutation of a quiver with potential
 
@@ -1346,10 +1355,10 @@ but neither rigid nor nondegenerate (DWZ08, Example 8.5).
 ### Dependencies
 
 All sections use RepresentationTheory/QuiverRepresentations Layer 0 (its section on the completed
-path algebra). §5.1 uses Tau Ceti's cyclic quotient and graded completion; §5.2 Tau Ceti's cyclic derivative and
-ZigzagPreprojective §6.1; §5.3 DonaldsonThomasTheoryDictionary §4.2 for a comparison; §5.8
-ClusterAlgebras §1.1 and Tau Ceti's ice-quiver mutation; §5.11 Mathlib's power series. Within the
-layer the sections are in build order.
+path algebra, which this roadmap adds). §5.1 uses Tau Ceti's cyclic quotient and graded completion;
+§5.2 Tau Ceti's cyclic derivative and ZigzagPreprojective §6.1; §5.3 DonaldsonThomasTheoryDictionary
+§4.2 for a comparison; §5.8 ClusterAlgebras §1.1 and Tau Ceti's ice-quiver mutation; §5.11 Mathlib's
+power series. Within the layer the sections are in build order.
 
 ## Layer 6: Sheaves on stacks and prestacks: singular support, parabolic induction and convolution
 
@@ -1437,7 +1446,8 @@ sheaves and the geometric Langlands conjecture*, §12.2.1, cited).
   being pro-unipotent.
 
 *Needs:* §6.1; QuasicoherentSheavesOnPrestacks §2.1 and QuasicoherentSheavesOnPrestacks Layer 7;
-SchemeAndStackFoundations §§1.19, 1.21; EnhancedDerivedSheaves E3.1 (limits of categories);
+SchemeAndStackFoundations §§1.19, 1.21; EnhancedDerivedSheaves E3.1 (Kan extensions);
+EnhancedDerivedSheaves E5:presentability.2 (limits of presentable categories);
 GlobalShtukasAndFunctionFieldLanglands §1.4.
 
 ### 6.3 Singular support
@@ -1532,16 +1542,48 @@ GlobalShtukasAndFunctionFieldLanglands §1.4 (proper pushforward on stacks in th
 
 ### 6.5 Convolution of D-modules and strong group actions
 
-Work in the de Rham context. For a group ind-scheme `H` of ind-finite type (an algebraic group; for
-the loop group `G((t))`, which is not of ind-finite type, with the D-modules on
-infinite-dimensional ind-schemes of Raskin, as in Raskin and Yang, *Affine Beilinson–Bernstein
-localization at the critical level*, §1.3, cited), the **convolution** of `F, G ∈ D(H)` is
-`F ⋆ G = m_*(F ⊠ G)`, making `D(H)` a monoidal DG category with unit `δ_1`. A **strong action** of
-`H` on a DG category `C` is a module structure over `(D(H), ⋆)` (RY24, §1.3). For a subgroup `K ⊂ H`
-and an `H`-space `X`, a `K`-equivariant object `F` on `H/K` convolves with an object `M` on `X` by
-external product, descent to `H ×^K X` and pushforward along the action map, `F ⋆ M`; this makes
-`D(Gr_G)^{G[[t]]}` monoidal and makes it act on `C^{G[[t]]}` for every category `C` with a strong
-`G((t))`-action (RY24, §1.3).
+Work in the de Rham context. For a group ind-scheme `H` of ind-finite type (for instance an affine
+algebraic group), the **convolution** of `F, G ∈ D(H)`, the category of §6.2, is
+`F ⋆ G = m_*(F ⊠ G)`, making `D(H)` a monoidal DG category with unit `δ_1`, and a **strong action**
+of `H` on a DG category `C` is a module structure over `(D(H), ⋆)`, equivalently a comodule
+structure over `D(H)` with the coproduct `m^!` (Beraldo, *Loop group actions on categories and
+Whittaker invariants*, §1.1 and §2.2.1, for an affine algebraic group).
+
+The loop group `G((t))` and the arc group `G[[t]]` are not of ind-finite type, and for them `D(H)`
+is replaced by the category `D^*(H)` of Ber17, §3. A **pro-scheme** is a filtered limit
+`Z = lim_r Z_r` of schemes of finite type along affine smooth surjections `π`, and `D^*(Z)` is the
+limit of the `D(Z_r)` along the pushforwards `π_*`, equivalently the colimit along the pullbacks
+`π^*` (Ber17, §§3.1.1–3.1.3). An **ind-pro-scheme** is a filtered colimit `Y = colim_n Y_n` of
+pro-schemes along finitely presented closed embeddings `ι`, and `D^*(Y)` is the colimit of the
+`D^*(Y_n)` along the pushforwards `ι_*` (Ber17, §3.3.3). For an ind-scheme of ind-finite type this
+colimit of the `D(Y_n)` along the `ι_*` is the limit along the right adjoints `ι^!` that defines
+`D(Y)` in §6.2 (Ber17, §§3.1.2 and 3.3.2). With the congruence subgroups
+`G_r = ker(G[[t]] → G(k[t]/t^r))`, the loop group `G((t))` is an ind-pro-scheme and `D^*(G((t)))`
+is the colimit of the `D(G((t))/G_r)` along the pullbacks, each `G((t))/G_r` being an ind-scheme of
+ind-finite type (Ber17, Lemmas 3.4.2 and 3.4.3). For a group ind-pro-scheme `H` the **convolution**
+`⋆ = m_*`, with the equivalence `D^*(H) ⊗ D^*(H) ≃ D^*(H × H)` given by `⊠`, makes `D^*(H)` a
+monoidal DG category (Ber17, Lemma 3.4.5), and a **strong action** of `H` on `C` is a module
+structure over `(D^*(H), ⋆)` (Ber17, §4.1); for `H` of ind-finite type it is the strong action
+above. For a group pro-scheme `K` acting strongly on `C` (for instance `G[[t]] ⊂ G((t))`), the
+**invariants** are `C^K = Hom_{D^*(K)}(Vect, C)`, `K` acting on `Vect` trivially through de Rham
+cohomology (Ber17, §§4.1.1–4.1.2); for `K` acting on a space `Y`, `D(Y)^K = D(Y/K)` (Beraldo,
+*Tempered D-modules and Borel–Moore homology vanishing*, §2.5.4).
+
+For a group ind-pro-scheme `H`, a group pro-scheme `K ⊆ H` with `H/K` of ind-finite type, and `C`
+with a strong `H`-action, there is a **convolution functor** `D(H/K) ⊗ C^K → C`,
+`F ⊗ M ↦ F ⋆ M` (Raskin and Yang, *Affine Beilinson–Bernstein localization at the critical level*,
+§1.3). For `C = D(X)`, `X` an ind-scheme of ind-finite type with an action of `H`, it is the
+geometric convolution: pull `F` back to `H`, take the external product with the `K`-equivariant
+object `M` on `X`, descend it along `H × X → H ×^K X`, which needs the `K`-equivariance of `M`, and
+push forward along the action map `H ×^K X → X`. Prove that `F ⋆ M` lies in `C^K` when `F` is
+`K`-equivariant, and that these functors make `D(H/K)^K` a monoidal DG category acting on `C^K`;
+for `H = G((t))` and `K = G[[t]]` this makes `D(Gr_G)^{G[[t]]}` monoidal and makes it act on
+`C^{G[[t]]}` for every category `C` with a strong `G((t))`-action. Route: `C^K` is the category of
+`D^*(H)`-linear functors from the coinvariants `D^*(H) ⊗_{D^*(K)} Vect` to `C` (as in Ber17,
+§4.3.4); when `K` has a Levi decomposition, as `G[[t]] = G ⋉ G_1` does, coinvariants agree with
+invariants (Ber17, Theorem 4.2.4), and the invariants of `D^*(H)` under `K` acting on the right are
+`D(H/K)` (Ber21, §2.5.4), so the `D^*(H)`-linear endofunctors of `D(H/K)`, which are the objects of
+`D(H/K)^K`, act on `C^K` by composition.
 
 - Associativity and unitality of `⋆` come from those of `m` and proper (ind-proper) base change.
 - `D(Gr_G)^{G[[t]]}` is compactly generated and convolution preserves compact objects, `Gr_G` being
@@ -1549,7 +1591,13 @@ external product, descent to `H ×^K X` and pushforward along the action map, `F
 
 **Checks.**
 
-- `δ_e ⋆ F ≅ F ≅ F ⋆ δ_e`.
+- `δ_1 ⋆ F ≅ F ≅ F ⋆ δ_1`.
+- Invariants are not the objects on which the group acts trivially. For the trivial action on
+  `Vect`, the pro-unipotent group `G_1` has `Vect^{G_1} = Vect`, while
+  `Vect^{G[[t]]} = Vect^G = D(pt/G)` for connected `G` (Ber21, Remark 2.5.3), the category of the
+  last Check of §6.2; for `G = 𝔾_m` the forgetful functor to `Vect`, which is the pullback to the
+  point (Ber21, §2.5.4), is not fully faithful, the constant sheaf of `pt/𝔾_m` having endomorphisms
+  `e[c]` with `c` in degree `2` (§6.2).
 - On `H = 𝔾_a` this is the additive convolution of MixedHodgeModulesAndIrregularHodgeTheory §2.3,
   with `δ_a ⋆ δ_b = δ_{a+b}`.
 - For `G = 𝔾_m`, `Gr_G` is, at the reduced level, the discrete lattice `ℤ`, and
@@ -1570,8 +1618,9 @@ elements, `1` over regular unipotent ones and `2` at the identity (the cohomolog
 ### Dependencies
 
 §6.1 needs SpringerResolutionAndCharacteristicCycles §§8.1 and 9.2; §6.2 needs §6.1,
-QuasicoherentSheavesOnPrestacks §2.1 and QuasicoherentSheavesOnPrestacks Layer 7 and
-SchemeAndStackFoundations §§1.19 and 1.21; §6.3 needs §§6.1–6.2,
+QuasicoherentSheavesOnPrestacks §2.1 and QuasicoherentSheavesOnPrestacks Layer 7,
+SchemeAndStackFoundations §§1.19 and 1.21, EnhancedDerivedSheaves E3.1 and
+EnhancedDerivedSheaves E5:presentability.2; §6.3 needs §§6.1–6.2,
 SpringerResolutionAndCharacteristicCycles §8.5, EtaleCohomologyFoundations §F.2.3 and
 SchemeAndStackFoundations §§1.19 and 1.22; §6.4 needs §§6.1–6.2, ReductiveGroups Layers 7 and
 7b and SpringerResolutionAndCharacteristicCycles §2.1; §6.5 needs §6.2,
@@ -1631,8 +1680,8 @@ For a parabolic `P ⊆ G` with Levi quotient `M`, consider `Bun_G ←p— Bun_P 
 term** is `CT^μ_* = q_* ∘ p^!` and `CT_* = ⊕_μ CT^μ_*`, and the **Eisenstein functor**
 `Eis^μ_! = p_! ∘ q^*` is its left adjoint, with `Eis_! = ⊕_μ Eis^μ_!` (Drinfeld and Gaitsgory,
 *Geometric constant term functor(s)*, §0.2.3 and §0.4.1). That `Eis^μ_!` is defined is a theorem
-(cited: DG16, §0.3.1, where `p_!` is shown to be defined on the essential image of `q^*`); `(Eis_!,
-CT_*)` is then an adjoint pair (DG16, §0.4.1).
+(cited: DG16, §0.3.1, where `p_!` is shown to be defined on the essential image of `q^*`);
+`(Eis_!, CT_*)` is then an adjoint pair (DG16, §0.4.1).
 
 - `CT^μ_*` is continuous; the sum and the product of the `CT^μ_*` agree, each landing in its own
   component (DG16, §0.4.1).
@@ -1665,8 +1714,8 @@ subcategory `D_cusp(Bun_G)`, the right orthogonal of the essential images of the
   `M` and `F′ ∈ D(Bun_M)`, so the two descriptions agree.
 - The cuspidal objects form a full subcategory closed under shifts, cones and retracts.
 
-*Needs:* §7.2; GlobalShtukasAndFunctionFieldLanglands Layer 0; EndoscopicTransferAndUnitaryTraceComparison
-§3.1.
+*Needs:* §7.2; GlobalShtukasAndFunctionFieldLanglands Layer 0;
+EndoscopicTransferAndUnitaryTraceComparison §3.1.
 
 ### 7.4 The global nilpotent cone and sheaves with nilpotent singular support
 
@@ -1756,16 +1805,15 @@ E5:presentability.2; AutomorphicGaloisRepresentationsPartII AG2.6.13.
 
 ### 7.7 The Whittaker coefficient functor
 
-Let `char k = 0`, fix a square root `Ω^{1/2}` of the canonical bundle of `X` and `ρ̌(Ω) = (2ρ̌)(Ω^{1/2})`,
-a `T`-bundle, for a Borel `B = TN`. Let `Bun_N^Ω = Bun_B ×_{Bun_T} Spec k` over the point `ρ̌(Ω)`,
-with `p : Bun_N^Ω → Bun_G` and the **Whittaker character** `ψ : Bun_N^Ω → 𝔾_a`: for each simple
-root `α_i`, the two-dimensional `B`-module extending the trivial character by `α_i` through
-`N → N/[N, N]` turns a point of `Bun_N^Ω` into an extension of `O_X` by
-`α_i(ρ̌(Ω)) = Ω`, hence a class in `H¹(X, Ω)`, and `ψ` is the sum over `i` of the Serre-duality
-traces `H¹(X, Ω) ≅ k` of these classes (FR25, §§5.1.1–5.1.3; Frenkel, Gaitsgory and Vilonen,
-*Whittaker patterns in the geometry of moduli spaces of bundles on curves*, §§4.1.1–4.1.3, with
-the embeddings `ϖ_i` the identity). The **first Whittaker coefficient** of
-`F ∈ D(Bun_G)` is
+Let `char k = 0`, fix a square root `Ω^{1/2}` of the canonical bundle of `X` and
+`ρ̌(Ω) = (2ρ̌)(Ω^{1/2})`, a `T`-bundle, for a Borel `B = TN`. Let `Bun_N^Ω = Bun_B ×_{Bun_T} Spec k`
+over the point `ρ̌(Ω)`, with `p : Bun_N^Ω → Bun_G` and the **Whittaker character**
+`ψ : Bun_N^Ω → 𝔾_a`: for each simple root `α_i`, the two-dimensional `B`-module extending the
+trivial character by `α_i` through `N → N/[N, N]` turns a point of `Bun_N^Ω` into an extension of
+`O_X` by `α_i(ρ̌(Ω)) = Ω`, hence a class in `H¹(X, Ω)`, and `ψ` is the sum over `i` of the
+Serre-duality traces `H¹(X, Ω) ≅ k` of these classes (FR25, §§5.1.1–5.1.3; Frenkel, Gaitsgory and
+Vilonen, *Whittaker patterns in the geometry of moduli spaces of bundles on curves*, §§4.1.1–4.1.3,
+with the embeddings `ϖ_i` the identity). The **first Whittaker coefficient** of `F ∈ D(Bun_G)` is
 
     coeff(F) = C_dR(Bun_N^Ω, p^! F ⊗^! ψ^!(exp))[−dim Bun_N^Ω],
 
@@ -1792,28 +1840,28 @@ category `IndCoh(𝒴)` is defined in two steps: for a derived affine scheme `Z`
 ind-completion of the category `Coh(Z)` of bounded coherent complexes, and for `𝒴` it is the limit
 of the `IndCoh(Z)` over the affine schemes `Z` with a smooth map to `𝒴`, along `!`-pullback (AG15,
 §1.5.4 and (8.3)); `Coh(𝒴) ⊆ IndCoh(𝒴)` is the limit of the `Coh(Z)` (AG15, §8.2.2). The **singular
-locus** `Sing(𝒴)` is the classical stack of pairs of a point and a class in `H^{−1}` of its cotangent
-complex (AG15, §2.3, and §8.1.5 for stacks); for `Z → 𝒴` smooth, the singular codifferential
-identifies `Sing(𝒴) ×_𝒴 Z` with `Sing(Z)` (AG15, §8.3.1). For `Z` affine, the **singular support**
-of `F ∈ IndCoh(Z)` is its support over the algebra of functions on `Sing(Z)`, acting through the
-Hochschild classes, and for `F ∈ Coh(Z)` it is the support of `Ext^*(F, F)` (AG15, Definition 4.1.4
-and Lemma 4.1.7); for a closed conical `N_Z ⊆ Sing(Z)`, `IndCoh_{N_Z}(Z)` is the full subcategory of
-the objects with singular support in `N_Z`, and it is the ind-completion of
+locus** `Sing(𝒴)` is the classical stack of pairs of a point and a class in `H^{−1}` of its
+cotangent complex (AG15, §2.3, and §8.1.5 for stacks); for `Z → 𝒴` smooth, the singular
+codifferential identifies `Sing(𝒴) ×_𝒴 Z` with `Sing(Z)` (AG15, §8.3.1). For `Z` affine, the
+**singular support** of `F ∈ IndCoh(Z)` is its support over the algebra of functions on `Sing(Z)`,
+acting through the Hochschild classes, and for `F ∈ Coh(Z)` it is the support of `Ext^*(F, F)`
+(AG15, Definition 4.1.4 and Lemma 4.1.7); for a closed conical `N_Z ⊆ Sing(Z)`, `IndCoh_{N_Z}(Z)` is
+the full subcategory of the objects with singular support in `N_Z`, and it is the ind-completion of
 `Coh_{N_Z}(Z) = IndCoh_{N_Z}(Z) ∩ Coh(Z)` (AG15, Definition 4.1.5 and Corollary 4.3.3). For a closed
 conical `N ⊆ Sing(𝒴)`, `IndCoh_N(𝒴)` is the full subcategory of `IndCoh(𝒴)` of the objects whose
 pullback to every affine `Z` smooth over `𝒴` lies in `IndCoh_{N ×_𝒴 Z}(Z)` (AG15, (8.4)); these are
-the objects with **singular support in `N`**, and `Coh_N(𝒴) = IndCoh_N(𝒴) ∩ Coh(𝒴)`. When `𝒴` is a global complete intersection stack, that is
-`𝒴 = U ×_V X` for a smooth stack `X`, a smooth schematic map `V → X` with a section `X → V` and a
-map to `V` from a smooth stack `U`, all quasi-compact with affine diagonal (AG15, §§9.1.1 and
-9.2.1), `IndCoh_N(𝒴)` is compactly generated and is the ind-completion of `Coh_N(𝒴)` (cited: AG15,
-Corollaries 9.2.7 and 9.2.8). This covers `(pt ×_{ǧ} pt)/Ǧ = pt/Ǧ ×_{ǧ/Ǧ} pt/Ǧ`, with
-`U = X = pt/Ǧ` and `V = ǧ/Ǧ` along its zero section, and the stack `LS_Ǧ` of §7.10 (AG15,
-Proposition 10.6.6 and §11.1.6). For a general quasi-smooth QCA stack (quasi-compact, with affine
-automorphism groups of geometric points, AG15, §8.2.11), AG15 proves that `IndCoh_N(𝒴)` is
-dualizable (Corollary 8.2.12) and leaves its compact generation open, even for the zero section
-(Remark 8.2.13). For the zero section, `IndCoh_{0}(𝒴)` is the essential image of the fully faithful functor
-`Ξ : QCoh(𝒴) → IndCoh(𝒴)` (cited: AG15, Theorem 4.2.6 for affine schemes and Corollary 8.2.8 for
-stacks).
+the objects with **singular support in `N`**, and `Coh_N(𝒴) = IndCoh_N(𝒴) ∩ Coh(𝒴)`. When `𝒴` is a
+global complete intersection stack, that is `𝒴 = U ×_V X` for a smooth stack `X`, a smooth schematic
+map `V → X` with a section `X → V` and a map to `V` from a smooth stack `U`, all quasi-compact with
+affine diagonal (AG15, §§9.1.1 and 9.2.1), `IndCoh_N(𝒴)` is compactly generated and is the
+ind-completion of `Coh_N(𝒴)` (cited: AG15, Corollaries 9.2.7 and 9.2.8). This covers
+`(pt ×_{ǧ} pt)/Ǧ = pt/Ǧ ×_{ǧ/Ǧ} pt/Ǧ`, with `U = X = pt/Ǧ` and `V = ǧ/Ǧ` along its zero section, and
+the stack `LS_Ǧ` of §7.10 (AG15, Proposition 10.6.6 and §11.1.6). For a general quasi-smooth QCA
+stack (quasi-compact, with affine automorphism groups of geometric points, AG15, §8.2.11), AG15
+proves that `IndCoh_N(𝒴)` is dualizable (Corollary 8.2.12) and leaves its compact generation open,
+even for the zero section (Remark 8.2.13). For the zero section, `IndCoh_{0}(𝒴)` is the essential
+image of the fully faithful functor `Ξ : QCoh(𝒴) → IndCoh(𝒴)` (cited: AG15, Theorem 4.2.6 for affine
+schemes and Corollary 8.2.8 for stacks).
 
 **Checks.**
 
@@ -1914,9 +1962,10 @@ needs §§7.1, 7.4, 7.5 and 7.10, QuasicoherentSheavesOnPrestacks §2.2, Enhance
 E5:presentability.2 and AutomorphicGaloisRepresentationsPartII AG2.6.13; §7.7 needs §§6.2, 7.6 and
 7.10, VirtualFundamentalClass §0.2 and EndoscopicTransferAndUnitaryTraceComparison §3.1; §7.8 needs
 QuasicoherentSheavesOnPrestacks §§2.1 and 2.2, EnhancedDerivedSheaves E5:presentability.1 and
-EnhancedDerivedSheaves E5:presentability.2 and LanglandsParameterStacks §§1.16 and 1.17; §7.9 needs §§7.1, 7.4 and 7.8, EnhancedDerivedSheaves
-E5:presentability.3 and ReductiveGroupsPartII §RG2.5.1; §7.10 needs §6.1,
-QuasicoherentSheavesOnPrestacks §§2.1, 2.2 and 7.4 and EnhancedDerivedSheaves E5:presentability.2.
+EnhancedDerivedSheaves E5:presentability.2 and LanglandsParameterStacks §§1.16 and 1.17; §7.9 needs
+§§7.1, 7.4 and 7.8, EnhancedDerivedSheaves E5:presentability.3 and ReductiveGroupsPartII §RG2.5.1;
+§7.10 needs §6.1, QuasicoherentSheavesOnPrestacks §§2.1, 2.2 and 7.4 and EnhancedDerivedSheaves
+E5:presentability.2.
 
 ## Downstream consumers
 
@@ -1947,7 +1996,8 @@ completed path algebra, Jacobian algebras, right-equivalence, trivial and reduce
 potential, the reduced part, mutation, nondegeneracy, rigidity, the Hessian corank of a commutative
 power series and the corank of a potential (Layer 5); the three sheaf theories on stacks and
 prestacks, cotangent stacks and singular support on smooth stacks, parabolic induction on adjoint
-quotients and convolution with strong group actions (Layer 6); and the spherical Hecke category,
+quotients, D-modules on group ind-pro-schemes such as the loop group, convolution, and strong group
+actions with their invariants (Layer 6); and the spherical Hecke category,
 constant term and Eisenstein functors, cuspidality, the global nilpotent cone, `Shv_Nilp(Bun_G)`,
 the restricted local system prestack, the stack of de Rham local systems, spectral action data,
 Whittaker coefficient functors, ind-coherent sheaves with singular support on quasi-smooth stacks
@@ -1984,12 +2034,13 @@ It leaves to named roadmaps:
   McKaySkewGroup Layers 3 and 5; pseudoreflections and real reflection groups:
   ReflectionInvariantTheory Layers 2 and 3.
 - Path algebras and the completed path algebra with its `𝔪`-adic topology:
-  RepresentationTheory/QuiverRepresentations §§0.1–0.2 (QuiverRepresentations §0.2 is the completed
-  path algebra); Ginzburg differential graded algebras: ZigzagPreprojective §6.1; the uncompleted
-  Jacobi algebra of a potential on representation stacks: DonaldsonThomasTheoryDictionary §4.2; quiver
-  and matrix mutation: ClusterAlgebras §1.1. The completed Jacobian algebras and cyclic derivatives of
-  §§5.2–5.3 are the completed forms of the Jacobi algebra of DonaldsonThomasTheoryDictionary §4.2 and
-  of the potentials of ZigzagPreprojective §6.1.
+  RepresentationTheory/QuiverRepresentations §§0.1–0.2 (RepresentationTheory/QuiverRepresentations
+  §0.2 being the completed path algebra); Ginzburg differential graded algebras: ZigzagPreprojective
+  §6.1; the uncompleted Jacobi algebra of a potential on representation stacks:
+  DonaldsonThomasTheoryDictionary §4.2; quiver and matrix mutation: ClusterAlgebras §1.1. The
+  completed Jacobian algebras and cyclic derivatives of §§5.2–5.3 are the completed forms of the
+  Jacobi algebra of DonaldsonThomasTheoryDictionary §4.2 and of the potentials of
+  ZigzagPreprojective §6.1.
 - The commutative Hessian corank of §5.11 belongs in RightEquivalenceOfFormalPowerSeries, whose
   Conventions define it; that roadmap is not a supplier of this one, so §5.11 states the notion at
   the same generality, and the two coincide.
@@ -2045,17 +2096,18 @@ invertible, used in §5.7), as they are at the pin; nothing further is assumed o
 
 ### From TauCetiRoadmap.RepresentationTheory.QuiverRepresentations
 
-§0.1 (the path algebra in the later-factor-first convention) and QuiverRepresentations §0.2 (the
-completed path algebra): for a finite quiver `Q` over a field `k`, `k⟨⟨Q⟩⟩` is Tau Ceti's
-`TauCeti.gradedCompletion` of the path-length grading `TauCeti.PathAlgebra.grade k Q`, the series
-`Σ_d f_d` with `f_d` in the span of the paths of length `d` under the Cauchy product (DWZ08,
-Definition 2.2), with `𝔪` the series with `f₀ = 0`, `𝔪ⁿ` those with `f_d = 0` for `d < n` (DWZ08,
-(2.2)), the `𝔪`-adic topology and closures `∩_n (U + 𝔪ⁿ)` (DWZ08, (2.3)), and the order of a
-series. Assumed of it: `k⟨⟨Q⟩⟩` is a complete separated topological `k`-algebra in which `kQ` is
-dense, with `𝔪ⁿ ∩ kQ = TauCeti.pathSpan k Q n`; an algebra homomorphism between completed path
-algebras of quivers on the same vertex set that fixes every vertex idempotent maps `𝔪` into `𝔪′`,
-is continuous, is determined by its values on the arrows, and is an isomorphism exactly when its
-linear part is (DWZ08, §2 and Proposition 2.4). Layer 5 uses exactly these statements.
+§0.1 (the path algebra in the later-factor-first convention) and
+RepresentationTheory/QuiverRepresentations §0.2 (the completed path algebra): for a finite quiver
+`Q` over a field `k`, `k⟨⟨Q⟩⟩` is Tau Ceti's `TauCeti.gradedCompletion` of the path-length grading
+`TauCeti.PathAlgebra.grade k Q`, the series `Σ_d f_d` with `f_d` in the span of the paths of length
+`d` under the Cauchy product (DWZ08, Definition 2.2), with `𝔪` the series with `f₀ = 0`, `𝔪ⁿ` those
+with `f_d = 0` for `d < n` (DWZ08, (2.2)), the `𝔪`-adic topology and closures `∩_n (U + 𝔪ⁿ)` (DWZ08,
+(2.3)), and the order of a series. Assumed of it: `k⟨⟨Q⟩⟩` is a complete separated topological
+`k`-algebra in which `kQ` is dense, with `𝔪ⁿ ∩ kQ = TauCeti.pathSpan k Q n`; an algebra homomorphism
+between completed path algebras of quivers on the same vertex set that fixes every vertex idempotent
+maps `𝔪` into `𝔪′`, is continuous, is determined by its values on the arrows, and is an isomorphism
+exactly when its linear part is (DWZ08, §2 and Proposition 2.4). Layer 5 uses exactly these
+statements.
 
 ### From TauCetiRoadmap.RepresentationTheory.InductionRestriction
 
@@ -2187,8 +2239,8 @@ the cotangent stack of §6.3).
 
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
 
-E3.1 (limits and Kan extensions of ∞-categories), E5:presentability.1–3 (ind-completion,
-presentable categories and Lurie's tensor product, Verdier quotients).
+E3.1 (Kan extensions and finality), E5:presentability.1–3 (ind-completion, presentable categories,
+their limits and Lurie's tensor product, Verdier quotients).
 
 ### From TauCetiRoadmap.QuasicoherentSheavesOnPrestacks
 
@@ -2208,6 +2260,8 @@ equivariant sheaves) with §7.4 (classical quotient stacks and the classifying s
   unipotent blocks*, Ann. of Math. 192 (2020), arXiv:1910.08830.
 - [Bei16] A. Beilinson, *Constructible sheaves are holonomic*, Selecta Math. 22 (2016),
   arXiv:1505.06768.
+- [Ber17] D. Beraldo, *Loop group actions on categories and Whittaker invariants*, Adv. Math. 322
+  (2017), arXiv:1310.5127.
 - [Ber21] D. Beraldo, *Tempered D-modules and Borel–Moore homology vanishing*, Invent. Math. 225
   (2021), arXiv:1904.10903.
 - [BW25] G. Brown and M. Wemyss, *Local normal forms of noncommutative functions*, Forum Math. Pi 13

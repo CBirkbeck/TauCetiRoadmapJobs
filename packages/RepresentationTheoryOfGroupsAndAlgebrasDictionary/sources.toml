@@ -190,7 +190,7 @@ venue = "Ann. of Math. 200 (2024), no. 2"
 doi = "10.4007/annals.2024.200.2.2"
 arxiv = "2203.13885v1"
 locator_scheme = "section"
-locator = "§1.3 (D-modules on infinite-dimensional spaces, strong actions, convolution)"
+locator = "§1.3 (the convolution functor D(G/K) ⊗ C^K → C for a category C with a strong action)"
 url = "https://arxiv.org/abs/2203.13885v1"
 fetched_from = "https://arxiv.org/pdf/2203.13885v1"
 fetched_at = "2026-12-22T09:25:09Z"
@@ -218,7 +218,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4, read; published Selecta Math. 14 (2008); the design checks numbering against the published version"
-cited_for = ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "QuiverRepresentations §0.2"]
+cited_for = ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "RepresentationTheory/QuiverRepresentations §0.2"]
 
 [[source]]
 id = "EG02"
@@ -285,7 +285,7 @@ venue = "Invent. Math. 225 (2021)"
 doi = "10.1007/s00222-021-01036-2"
 arxiv = "1904.10903v4"
 locator_scheme = "section"
-locator = "§1.3.1, Theorem 1.3.3 (derived Satake), §§1.3.6–1.3.11 and Definition 1.3.8 (tempered and anti-tempered objects), Example 1.4.4 (tori), §2.6 (shearing)"
+locator = "§1.3.1, Theorem 1.3.3 (derived Satake), §§1.3.6–1.3.11 and Definition 1.3.8 (tempered and anti-tempered objects), Example 1.4.4 (tori), Remark 2.5.3 and §2.5.4 (invariants of strong actions), §2.6 (shearing)"
 url = "https://arxiv.org/abs/1904.10903v4"
 fetched_from = "https://arxiv.org/pdf/1904.10903v4"
 fetched_at = "2026-12-22T09:25:34Z"
@@ -294,7 +294,27 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4, read; published Invent. Math. 225 (2021)"
-cited_for = ["7.1", "7.9"]
+cited_for = ["6.5", "7.1", "7.9"]
+
+[[source]]
+id = "Ber17"
+authors = "Dario Beraldo"
+title = "Loop group actions on categories and Whittaker invariants"
+year = 2013
+venue = "Adv. Math. 322 (2017) 565-636"
+doi = "10.1016/j.aim.2017.10.024"
+arxiv = "1310.5127v2"
+locator_scheme = "section"
+locator = "§1.1 and §2.2.1 (strong actions of affine algebraic groups), §§3.1.1–3.1.3 (D*-modules on pro-schemes), §§3.3.2–3.3.3 (ind-pro-schemes), Lemmas 3.4.2, 3.4.3 and 3.4.5 (D*-modules on the loop group and convolution), §§4.1–4.1.2 (strong actions of ind-pro-groups, invariants), Theorem 4.2.4, §4.3.4"
+url = "https://arxiv.org/abs/1310.5127v2"
+fetched_from = "https://arxiv.org/pdf/1310.5127v2"
+fetched_at = "2026-12-24T13:33:34Z"
+sha256 = "98adcb53ce9bca4b5970691353fcbf2349b87050c6958f9074d1bf7a8bfa1020"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-24"
+version_note = "arXiv v2 (December 2017), read; published Adv. Math. 322 (2017)"
+cited_for = ["6.5"]
 
 [[source]]
 id = "DG16"
