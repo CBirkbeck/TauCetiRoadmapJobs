@@ -10,7 +10,7 @@ venue = "Duke Math. J. 175, no. 6 (2026), 1067-1161"
 doi = "10.1215/00127094-2025-0041"
 arxiv = "2312.07595v3"
 locator_scheme = "section"
-locator = "§1.1–1.2 (symplectic and contact manifolds, contactification); §3.1 (formal and analytic microdifferential operators); Definitions 3.2–3.3 (holonomic, regular holonomic Ê-modules); §3.2 with Definition 3.6 (de Rham microlocalization along a Legendrian); §3.3 (half twists, the anti-involution); §3.4 with Definitions 3.8–3.9 (regular and simple along a Legendrian); §3.5 with Definitions 3.12–3.13 (quantized contact transformations); §3.6 (globalization: the microdifferential algebroid); §4.1 with Remark 4.3 (WKB-differential operators); §4.2 (globalization of the WKB algebroid)"
+locator = "§1.1 and Example 1.3 (contact manifolds, one-jet space); §3.1 with Remarks 3.1 and 3.4 (formal and analytic microdifferential operators); Definitions 3.2–3.3; §3.2 with Definition 3.6; §3.3 with Remark 3.7 (half twists, the anti-involution); §3.4 with Definitions 3.8–3.9; §3.5 with Definitions 3.12–3.13 and Proposition 3.14; §3.6 (the microdifferential algebroid); §4.1 with Example 4.2 and Remark 4.3; §4.2 (the WKB algebroid)"
 url = "https://arxiv.org/abs/2312.07595v3"
 fetched_from = "https://arxiv.org/pdf/2312.07595v3"
 fetched_at = "2026-12-22T08:36:16Z"
@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3, read; the Duke version (2026) is cited by the same section numbers, to be checked against the published numbering by the design"
-cited_for = ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]
+cited_for = ["1.1", "1.2", "1.3", "1.4", "1.6", "1.7", "1.8", "1.9", "1.10"]
 
 [[source]]
 id = "Kus24"
@@ -28,7 +28,7 @@ title = "Oka properties of complements of holomorphically convex sets"
 year = 2020
 arxiv = "2005.08247v2"
 locator_scheme = "theorem"
-locator = "Definition 1.1 (Oka manifold, convex approximation property); §1, the paragraphs after Theorem 1.2 (density property, ℂ-complete vector fields) and before Definition 1.1 (Gromov ellipticity, dominating sprays on vector bundles); Definitions 2.1–2.2 and the paragraph after Definition 2.2 (π-sprays, convex ellipticity, the Oka property of a holomorphic submersion in lifting–approximation form); Definition 3.1 (fibred density property)"
+locator = "Definition 1.1 (Oka manifold); §1, the paragraph after Theorem 1.2 (density property, complete fields) and before Definition 1.1 (ellipticity); Definition 2.1 (holomorphic submersions of complex spaces, sprays over a map); §2, the paragraph after Definition 2.2 (the Oka property of a submersion); Definition 3.1 (fibred density property)"
 url = "https://arxiv.org/abs/2005.08247v2"
 fetched_from = "https://arxiv.org/pdf/2005.08247v2"
 fetched_at = "2026-12-22T08:37:06Z"
@@ -37,7 +37,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2, read; published Ann. of Math. 199 (2024), no. 2"
-cited_for = ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7"]
+cited_for = ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6"]
 
 [[source]]
 id = "Kim25"
@@ -46,7 +46,7 @@ title = "Rationality of proper holomorphic maps between bounded symmetric domain
 year = 2023
 arxiv = "2305.01875v1"
 locator_scheme = "section"
-locator = "§1 (statements on Shilov boundaries and Kobayashi metrics); §2.1 (the type-one domains D_{p,q}, their boundary orbits and the Shilov boundary as the closed orbit)"
+locator = "§1; §2.1 (the type-one domains D_{p,q}, their boundary orbits and the Shilov boundary S_{p,q,0}); Lemma 2.2 (tube type of D_{q,q})"
 url = "https://arxiv.org/abs/2305.01875v1"
 fetched_from = "https://arxiv.org/pdf/2305.01875v1"
 fetched_at = "2026-12-22T08:37:14Z"
@@ -55,7 +55,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1 (titled 'of the first kind'), read; published Duke Math. J. 174 (2025), no. 8 as 'of type one'"
-cited_for = ["3.2", "3.3", "3.5"]
+cited_for = ["3.2", "3.4", "3.5"]
 
 [[source]]
 id = "KLMM26"
@@ -64,7 +64,7 @@ title = "On four-dimensional Dehn twists and Milnor fibrations"
 year = 2024
 arxiv = "2409.11961v1"
 locator_scheme = "section"
-locator = "§1.1 (isolated hypersurface singularities, links, the Milnor fibration and its monodromy, the geometric genus p_g)"
+locator = "§1.1, (1) (isolated hypersurface singularities, links, the Milnor fibration and its monodromy); §2.2.1 (links with their contact structure, the geometric genus)"
 url = "https://arxiv.org/abs/2409.11961v1"
 fetched_from = "https://arxiv.org/pdf/2409.11961v1"
 fetched_at = "2026-12-22T08:37:26Z"
@@ -73,7 +73,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1, read; published Duke Math. J. 175 (2026), no. 17"
-cited_for = ["4.1", "4.2", "4.3", "4.5"]
+cited_for = ["4.1", "4.2", "4.3", "4.4", "4.6"]
 
 [[source]]
 id = "BV24"
@@ -82,7 +82,7 @@ title = "Uniform non-autonomous basins of attraction"
 year = 2022
 arxiv = "2211.15169v4"
 locator_scheme = "equation"
-locator = "§1, the definition of the non-autonomous basin and the uniform attraction bounds (1.1); Theorem 1.1"
+locator = "§1, the definition of the non-autonomous basin and the uniform bounds (1.1); Theorem 1.1"
 url = "https://arxiv.org/abs/2211.15169v4"
 fetched_from = "https://arxiv.org/pdf/2211.15169v4"
 fetched_at = "2026-12-22T08:37:35Z"
@@ -91,7 +91,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4, read; published Invent. Math. 238 (2024), no. 3"
-cited_for = ["2.8", "2.9"]
+cited_for = ["2.7", "2.8"]
 
 [[source]]
 id = "SX25"
@@ -102,7 +102,7 @@ venue = "Duke Math. J. 174, no. 9 (2025), 1875-1899"
 doi = "10.1215/00127094-2024-0071"
 arxiv = "2309.10595v2"
 locator_scheme = "section"
-locator = "§2 (Levi form, pseudoconvexity, the Levi distribution and finite type in the sense of Kohn/Bloom–Graham, equation (2.2))"
+locator = "§2, (2.1) (the Levi distribution and Levi form) and (2.2) (finite type in the sense of Kohn and Bloom–Graham)"
 url = "https://arxiv.org/abs/2309.10595v2"
 fetched_from = "https://arxiv.org/pdf/2309.10595v2"
 fetched_at = "2026-12-22T08:37:45Z"
@@ -122,7 +122,7 @@ venue = "Duke Math. J. 173, no. 15 (2024), 3059-3106"
 doi = "10.1215/00127094-2023-0071"
 arxiv = "2110.05534v2"
 locator_scheme = "theorem"
-locator = "Theorem 3 of the introduction and Corollary 3.3.19 (tube type used through the condition c(Σ) = Σ)"
+locator = "Corollary 3.3.19 (tube type used through the condition c(Σ) = Σ)"
 url = "https://arxiv.org/abs/2110.05534v2"
 fetched_from = "https://arxiv.org/pdf/2110.05534v2"
 fetched_at = "2026-12-22T08:37:55Z"
@@ -142,7 +142,7 @@ venue = "Duke Math. J. 173, no. 11 (2024), 2063-2116"
 doi = "10.1215/00127094-2023-0050"
 arxiv = "2103.02915v3"
 locator_scheme = "equation"
-locator = "equation (67) and the paragraph around it (Behrend-weighted Euler characteristics; the paper's use of Milnor fibres is through the Behrend function)"
+locator = "equation (67) (Behrend-weighted Euler characteristics; the use of Milnor fibres through the Behrend function)"
 url = "https://arxiv.org/abs/2103.02915v3"
 fetched_from = "https://arxiv.org/pdf/2103.02915v3"
 fetched_at = "2026-12-22T08:38:05Z"
@@ -162,7 +162,7 @@ venue = "Ann. of Math. (2) 200(1): 153-299 (2024)"
 doi = "10.4007/annals.2024.200.1.4"
 arxiv = "2204.07007v5"
 locator_scheme = "section"
-locator = "§1, Question 1.2 and the paragraph before it (topological type of germs); §8, the statement on embedded topological type of μ-constant families"
+locator = "§1.3, Question 1.2 and the definition before it (topological type of germs)"
 url = "https://arxiv.org/abs/2204.07007v5"
 fetched_from = "https://arxiv.org/pdf/2204.07007v5"
 fetched_at = "2026-12-22T08:38:26Z"
@@ -171,7 +171,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v5, read; published Ann. of Math. 200 (2024), no. 1"
-cited_for = ["4.4"]
+cited_for = ["4.5"]
 
 [[source]]
 id = "FL11"
@@ -181,7 +181,7 @@ year = 2010
 venue = "New York J. Math., 17a (2011), 1-28"
 arxiv = "1009.1934v3"
 locator_scheme = "section"
-locator = "the convex approximation property (CAP) and the definition of Oka manifolds; the definitions of sprays, dominating sprays and elliptic manifolds with the Lie group example"
+locator = "§2, the convex approximation property (CAP); Definition 3.4 (Oka manifold); Definition 5.1 (sprays, dominating sprays, elliptic manifolds); Definition 6.3 (Oka maps)"
 url = "https://arxiv.org/abs/1009.1934v3"
 fetched_from = "https://arxiv.org/pdf/1009.1934v3"
 fetched_at = "2026-12-22T08:38:51Z"
@@ -190,7 +190,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3, read; New York J. Math. 17a (2011)"
-cited_for = ["2.4", "2.5", "2.6"]
+cited_for = ["2.3", "2.4", "2.5", "2.6"]
 
 [[source]]
 id = "FK22"
@@ -201,7 +201,7 @@ venue = "Anal. Math., 48(2):489-544, 2022"
 doi = "10.1007/s10476-022-0130-1"
 arxiv = "2111.08802v2"
 locator_scheme = "theorem"
-locator = "Definition 1.2 (density property) and §1 (complete holomorphic vector fields and their flows)"
+locator = "Definition 1.2 (density property); §1 and Remark 1.4 (complete holomorphic vector fields and their flows)"
 url = "https://arxiv.org/abs/2111.08802v2"
 fetched_from = "https://arxiv.org/pdf/2111.08802v2"
 fetched_at = "2026-12-22T08:39:04Z"
@@ -210,7 +210,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2, read; Anal. Math. 48 (2022)"
-cited_for = ["2.2", "2.3"]
+cited_for = ["2.1", "2.2"]
 
 [[source]]
 id = "AAF16"
@@ -219,7 +219,7 @@ title = "A survey on non-autonomous basins in several complex variables"
 year = 2013
 arxiv = "1311.3835v2"
 locator_scheme = "section"
-locator = "§1 (the basin of attraction of a sequence of automorphisms with a common attracting fixed point; uniform bounds)"
+locator = "§1 (the basin of a sequence of automorphisms with a common attracting fixed point)"
 url = "https://arxiv.org/abs/1311.3835v2"
 fetched_from = "https://arxiv.org/pdf/1311.3835v2"
 fetched_at = "2026-12-22T08:39:13Z"
@@ -228,7 +228,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2, read"
-cited_for = ["2.8", "2.9"]
+cited_for = ["2.7"]
 
 [[source]]
 id = "PS04"
@@ -238,7 +238,7 @@ year = 2003
 venue = "Int. Math. Res. Not. 49 (2004), pp. 2637-2664"
 arxiv = "math/0305171v2"
 locator_scheme = "section"
-locator = "§8 (the ring of WKB-differential operators on T*X and its globalization on complex symplectic manifolds)"
+locator = "§5, (5.1)–(5.5), Definition 5.2 and Lemma 5.3 (formal and analytic microdifferential operators, half twists, quantized contact transformations); Theorem 6.1 (stack of microdifferential modules); Definition 8.1, (8.3)–(8.5), Lemma 8.5 and Theorem 9.1 (WKB-differential operators, their total symbols in the fibre variable)"
 url = "https://arxiv.org/abs/math/0305171v2"
 fetched_from = "https://arxiv.org/pdf/math/0305171v2"
 fetched_at = "2026-12-22T08:39:21Z"
@@ -247,7 +247,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2, read; Int. Math. Res. Not. 2004"
-cited_for = ["1.9"]
+cited_for = ["1.3", "1.4", "1.6", "1.10"]
 
 [[source]]
 id = "Dem20"
@@ -256,7 +256,7 @@ title = "Recent results on the Kobayashi and Green-Griffiths-Lang conjectures"
 year = 2018
 arxiv = "1801.04765v2"
 locator_scheme = "section"
-locator = "§1.A (chains of analytic discs, the Kobayashi pseudodistance on a complex space, Kobayashi hyperbolicity, monotonicity under holomorphic maps)"
+locator = "§1.A, (1.1′′), Definition 1.3 and (1.4) (chains of discs, the Kobayashi pseudodistance on a complex space, hyperbolicity, monotonicity)"
 url = "https://arxiv.org/abs/1801.04765v2"
 fetched_from = "https://arxiv.org/pdf/1801.04765v2"
 fetched_at = "2026-12-22T08:39:44Z"
@@ -274,7 +274,7 @@ title = "Deformation quantization modules"
 year = 2010
 arxiv = "1003.3304v3"
 locator_scheme = "section"
-locator = "§2.1 (algebroids over a commutative ring: stacks of linear categories locally equivalent to one-object categories)"
+locator = "§1.1, pp. 12–13 (locally finitely generated and finitely presented, coherent and Noetherian modules over a sheaf of rings); Theorem 1.2.5, p. 19, and Lemma 1.4.10, p. 36, with Remark 1.6.9 and the paragraph after it, pp. 47–48 (Noetherianity of the formal microdifferential operators of order 0 and of their localization); §2.1: Example 2.1.2, Proposition 2.1.3, (2.1.2) and (2.1.4) (algebroids, gluing data, modules); §6.1, p. 133 (D_M is Noetherian) and p. 135 (the characteristic variety as the support of the formal microlocalization, involutive)"
 url = "https://arxiv.org/abs/1003.3304v3"
 fetched_from = "https://arxiv.org/pdf/1003.3304v3"
 fetched_at = "2026-12-22T08:40:03Z"
@@ -283,7 +283,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3, read; Astérisque 345 (2012)"
-cited_for = ["1.5", "1.9"]
+cited_for = ["Conventions 11", "1.1", "1.4", "1.5", "1.7"]
 
 [[source]]
 id = "DS07"
@@ -294,7 +294,7 @@ venue = "Adv. Math. 213 no. 1 (2007), 358-379"
 doi = "10.1016/j.aim.2006.12.009"
 arxiv = "math/0506064v2"
 locator_scheme = "section"
-locator = "the definition of modules regular and simple along a Lagrangian, and the twisted simple modules along a Lagrangian"
+locator = "§4: the subprincipal symbol, Definition 4.1, Remark 4.2, the transport operator (4.3), (4.4), Definition 4.3 and (4.5) (modules regular and simple along a Lagrangian, simple generators, their symbols and order); Definition 5.1 and §5 (complex contact manifolds, globalization)"
 url = "https://arxiv.org/abs/math/0506064v2"
 fetched_from = "https://arxiv.org/pdf/math/0506064v2"
 fetched_at = "2026-12-22T08:40:15Z"
@@ -303,7 +303,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2, read; Adv. Math. 213 (2007)"
-cited_for = ["1.6", "1.8"]
+cited_for = ["1.2", "1.6", "1.7", "1.9"]
 
 [[source]]
 id = "MilSVI"
@@ -311,7 +311,7 @@ authors = "James S. Milne"
 title = "Introduction to Shimura varieties"
 year = 2017
 locator_scheme = "section"
-locator = "§1 (Hermitian symmetric domains; the example of bounded symmetric domains; Theorem 1.21 and the classification Theorem 1.25)"
+locator = "§1, the example \"Bounded symmetric domains\"; the paragraph before Example 1.2, p. 10 (irreducible hermitian symmetric spaces); Theorem 1.25, p. 20 (classification)"
 url = "https://www.jmilne.org/math/xnotes/svi.pdf"
 fetched_from = "https://www.jmilne.org/math/xnotes/svi.pdf"
 fetched_at = "2026-12-22T08:41:01Z"
@@ -320,7 +320,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "author's notes (jmilne.org), read; cited by section and statement numbers"
-cited_for = ["3.2", "3.3", "3.4"]
+cited_for = ["3.2", "3.3"]
 
 [[source]]
 id = "BG77"
@@ -345,7 +345,7 @@ venue = "Bulletin of the American Mathematical Society 56"
 doi = "10.1090/bull/1654"
 arxiv = "1810.08673v1"
 locator_scheme = "section"
-locator = "§3 (local conical structure of analytic sets) and §4 (the classical fibration theorems for complex singularities)"
+locator = "Theorems 3.1–3.2 (conic structure, transversality, the link); Theorems 4.1–4.2, the proof of Theorem 4.2 by a Thom stratification and the paragraphs after them (Milnor fibrations, for a general germ); §6, Example 6.1 and the paragraphs after it (Milnor fibres, finite CW type)"
 url = "https://arxiv.org/abs/1810.08673v1"
 fetched_from = "https://arxiv.org/pdf/1810.08673v1"
 fetched_at = "2026-12-22T08:41:26Z"
@@ -354,7 +354,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1, read; Bull. Amer. Math. Soc. 56 (2019), 281–348"
-cited_for = ["4.2", "4.3"]
+cited_for = ["4.2", "4.3", "4.4"]
 
 [[source]]
 id = "CNPP06"
@@ -364,7 +364,7 @@ year = 2004
 venue = "Topology 45 (2006), 673-689"
 arxiv = "math/0409160v2"
 locator_scheme = "section"
-locator = "the canonical contact structure on the link of an isolated singularity (Milnor fillable contact manifolds) and its independence of the embedding"
+locator = "§1, Definition 1.1 and the paragraph before it (the contact boundary of an isolated singularity, Varchenko)"
 url = "https://arxiv.org/abs/math/0409160v2"
 fetched_from = "https://arxiv.org/pdf/math/0409160v2"
 fetched_at = "2026-12-22T08:41:32Z"
@@ -374,3 +374,107 @@ status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2, read; Topology 45 (2006)"
 cited_for = ["4.2"]
+
+[[source]]
+id = "PP16"
+authors = "Patrick Popescu-Pampu"
+title = "Complex singularities and contact topology"
+year = 2016
+venue = "Winter Braids Lecture Notes 3 (2016), Course no. III, 1–74"
+doi = "10.5802/wbln.14"
+locator_scheme = "theorem"
+locator = "Definitions 2.1–2.2, 2.19, 2.32, 3.23, 3.31–3.32 and 6.1; Theorems 2.20 and 2.40 with the paragraph after it; Propositions 2.10, 3.12 and 5.11; §§3.3, 4.1 (for an isolated critical point and a fixed Milnor ball, the independence of the Milnor fibre from the level) and 6.1"
+url = "https://hal.science/hal-04380725v1"
+fetched_from = "https://hal.science/hal-04380725/document"
+fetched_at = "2026-12-23T03:44:42Z"
+sha256 = "c7e8f457d52f6c7144441f667a60201c5ba876d8bf298de9b27cd1486ee80dad"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-23"
+version_note = "HAL deposit of the published lecture notes; cited by definition, theorem and section numbers"
+cited_for = ["4.1", "4.2", "4.3", "4.4", "4.6"]
+
+[[source]]
+id = "CJ21"
+authors = "Yun Sung Choi, Mingu Jung"
+title = "Boundaries for Gelfand transform images of Banach algebras of holomorphic functions"
+year = 2021
+arxiv = "2110.07196v1"
+locator_scheme = "section"
+locator = "§2 (closed boundaries, Shilov boundary, Shilov's theorem, peak points)"
+url = "https://arxiv.org/abs/2110.07196v1"
+fetched_from = "https://arxiv.org/pdf/2110.07196v1"
+fetched_at = "2026-12-23T03:44:55Z"
+sha256 = "ec5583c9d2ea8594a0931ef97209c608f67068fc32c3accb3c4f96f8f1613879"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-23"
+version_note = "arXiv v1"
+cited_for = ["3.5"]
+
+[[source]]
+id = "SY25"
+authors = "Shu Shen, Jianqing Yu"
+title = "Grauert's direct image theorem via superconnections and desingularizations"
+year = 2025
+arxiv = "2511.12211v1"
+locator_scheme = "theorem"
+locator = "Theorem 0.1"
+url = "https://arxiv.org/abs/2511.12211v1"
+fetched_from = "https://arxiv.org/pdf/2511.12211v1"
+fetched_at = "2026-12-23T03:45:04Z"
+sha256 = "68f3148ab9fc7b26e7184cd248e73a762d494a087ef18e7694f6899abfd6366e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-23"
+version_note = "arXiv v1"
+cited_for = ["4.6"]
+
+[[source]]
+id = "GR84"
+authors = "Hans Grauert, Reinhold Remmert"
+title = "Coherent Analytic Sheaves"
+year = 1984
+venue = "Grundlehren der mathematischen Wissenschaften"
+doi = "10.1007/978-3-642-69582-7"
+locator_scheme = "chapter"
+locator = "Chapter 10 (Grauert's direct image theorem, as cited in SY25 Theorem 0.1)"
+url = "https://doi.org/10.1007/978-3-642-69582-7"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["4.6"]
+
+[[source]]
+id = "KV14"
+authors = "Masaki Kashiwara, Kari Vilonen"
+title = "Microdifferential systems and the codimension-three conjecture"
+year = 2012
+venue = "Ann. of Math. (2) 180 (2014), no. 2, 573–620"
+arxiv = "1209.5124v3"
+locator_scheme = "section"
+locator = "§2, after (2.3): the sheaves of microdifferential and formal microdifferential operators are coherent and Noetherian rings, after Sato–Kawai–Kashiwara; §4, after Lemma 4.3: the Weierstrass preparation and division theorems for microdifferential operators are in SKK Chapter II"
+url = "https://arxiv.org/abs/1209.5124v3"
+fetched_from = "https://arxiv.org/pdf/1209.5124v3"
+fetched_at = "2026-12-23T18:15:05Z"
+sha256 = "4437dcc4d0139fc04f7847a5ff18bf626e721ce54b35b38aabaa2b0e26d93044"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-23"
+version_note = "arXiv v3, read; cited in its arXiv numbering"
+cited_for = ["Conventions 11", "1.4"]
+
+[[source]]
+id = "SKK73"
+authors = "Mikio Sato, Takahiro Kawai, Masaki Kashiwara"
+title = "Microfunctions and pseudo-differential equations"
+year = 1973
+venue = "Hyperfunctions and Pseudo-Differential Equations (Proc. Conf., Katata, 1971), Lecture Notes in Mathematics 287, Springer, pp. 265–529"
+doi = "10.1007/BFb0068143"
+locator_scheme = "chapter"
+locator = "Chapter II (the Weierstrass preparation and division theorems for microdifferential operators, the locator KV14 §4 gives)"
+url = "https://doi.org/10.1007/BFb0068143"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["1.4"]
