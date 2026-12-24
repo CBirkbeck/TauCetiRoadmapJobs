@@ -42,14 +42,14 @@ Below, Layer 1 treats the tie, the diagonal lemma and ties in a live game; Layer
   - §2.7(b), (c): knives, lo and hi, the selector select_(N,p), a form all of whose values have rate r_p, equal to s_p(xy) for x of rate above hi(r_p) and to 0 for x of rate below lo(r_p); Cuts_d.
   - §3.11 and its clause (a): widths, Bound and their laws.
   - §3.12 and its clause (c): Fuel(z, C) and the selector move.
-- **Stages, points and ports.** K is a field and R a stage over K (PressureLawsAndTaggedPacketsPartV §2.3), with algebra A, slices s_i (i ∈ I) and the horizontal normal h. An element x has rate r when x ∈ Ge(r) ∩ Le(r), and is *positive* when x ∈ Ge(0). A *point* p = (i_p, r_p) has r_p > 0 and slice i_p at rate r_p; s_p is the slice s_(i_p) (also written e_p). x *lies on* a port P when s_p x ∈ P at every point p; P·Q ⊆ V means xy ∈ V for x ∈ P and y ∈ Q (PressureLawsAndTaggedPacketsPartVI §1.2). A *hue* h is an All ideal port (PressureLawsAndTaggedPacketsPartV §2.3(e)). The letter h names the horizontal normal only inside the horizontal cuts cut_(±h) and the words "horizontal normal"; everywhere else it names a hue (PressureLawsAndTaggedPacketsPartVI writes hues χ).
+- **Stages, points and ports.** K is a field and R a stage over K (PressureLawsAndTaggedPacketsPartV §2.3), with algebra A, slices s_i (i ∈ I) and the horizontal normal h. The set J of axes on which stages carry their tripods, and the spindle ι ∈ J on which Hardy ports, forms and the selector depend, are those fixed in the Conventions of PressureLawsAndTaggedPacketsPartVI, whose cited sections hold for every such choice; the family uses J = {0, …, 6} with ι = 6. An element x has rate r when x ∈ Ge(r) ∩ Le(r), and is *positive* when x ∈ Ge(0). A *point* p = (i_p, r_p) has r_p > 0 and slice i_p at rate r_p; s_p is the slice s_(i_p) (also written e_p). x *lies on* a port P when s_p x ∈ P at every point p; P·Q ⊆ V means xy ∈ V for x ∈ P and y ∈ Q (PressureLawsAndTaggedPacketsPartVI §1.2). A *hue* h is an All ideal port (PressureLawsAndTaggedPacketsPartV §2.3(e)). The letter h names the horizontal normal only inside the horizontal cuts cut_(±h) and the words "horizontal normal"; everywhere else it names a hue (PressureLawsAndTaggedPacketsPartVI writes hues χ).
 - **Knives.** A knife is d = (t, η) with 0 < η < t and t + η < 1, lo(r) = (t − η)r and hi(r) = (t + η)r (PressureLawsAndTaggedPacketsPartVI §2.7). At t = 1/2, lo(r) + hi(r) = r for every r. Witness: for d = (1/2, 0.1) and r = 1, lo(1) = 0.4 and hi(1) = 0.6; for d = (0.6, 0.1), lo(1) + hi(1) = 1.2.
 - **Games and watches.** A game G over K has signals Ω → K; a watch (R, e) is a stage R with a K-algebra map e from signals to A whose values are positive and rooted (PressureLawsAndTaggedPacketsPartV §2.4(a)); the routes below use only that they are positive. Win(c, Π) and Get(g, Π) = Win(e^(−g), Π) are those of PressureLawsAndTaggedPacketsPartV §2.4, with the rules of its clause (c); "at every watch of the scope" means at every watch of every scope U for which the purchased predicate Π(U) is asked.
 - **Modes, widths and Bound.** Modes are wide or focus(σ), with admissible elements and active embeddings (PressureLawsAndTaggedPacketsPartV §4.8(b)). PressureLawsAndTaggedPacketsPartV defines them for a number field; for a field K that is not a number field (Layers 1–3 allow any field) they are read as in PressureLawsAndTaggedPacketsPartVI §3.11, with O_K the integral closure of ℤ in K and the active embeddings among the ring maps K → ℂ, of which a field of positive characteristic has none. Width(z, w, x) is PressureLawsAndTaggedPacketsPartVI §3.11 and Fuel(z, C) is PressureLawsAndTaggedPacketsPartVI §3.12. Fuel(z, C) gives C ≥ 10⁶ + 1; the routes use of it only C ≥ 1, and a Check that computes at C = 1 tests that inequality at its edge, not an instance of Fuel. For a mode z, a real b and c ∈ K, *Bound(z, b, c)* is that of PressureLawsAndTaggedPacketsPartVI §3.11: c is admissible in z and abs(σ(c)) ≤ e^b at every active σ. It is the condition on constants in the scaling law of widths (PressureLawsAndTaggedPacketsPartVI §3.11(a): Bound(z, b, c) and Width(z, a, x) give Width(z, b + a, cx)). In the wide mode it says c ∈ O_K and abs(σ(c)) ≤ e^b for every σ ∈ Arch K. Witness: over ℚ(i), Bound(wide, 1, 1 + i) holds, since abs(σ(1 + i)) = √2 ≤ e at both embeddings, and Bound(wide, 1, (1 + i)/2) fails, (1 + i)/2 not being integral.
 - **Number fields.** For a number field K, Arch K is the set of ring maps K → ℂ and O_K is Mathlib's `NumberField.RingOfIntegers`. The Hartley coordinate is har_σ(y) = Re σ(y) + Im σ(y) (PressureLawsAndTaggedPackets, Conventions); Cube(w) of y ∈ O_K means abs(har_σ(y)) ≤ e^w/2 for every σ ∈ Arch K, and Scale(m, L, a) means m > 0, L a power of 2, m ≤ L ≤ 2m and a > 0 (PressureLawsAndTaggedPackets §2.9).
 - **Limits, indices and logarithms.** "For all large N" is Mathlib's filter `Filter.atTop` on ℕ. Families indexed by i < L are indexed by {0, …, L − 1}, and Σ_i runs over i < L. Logarithms are natural. In 2.7, m − L is read as 0 when m ≤ L.
 - **What does not occur.** No section of this roadmap uses a zero of a zeta function, the prime-count statement P(σ) of RankAndOrderOfVanishing §4.1, a prism, a world or an ultrafilter: every statement is about an abstract stage, a live game, or integral signals of a number field.
-- **Words with other meanings.** *Layers on a stage* (2.5) are not the layer structures at 2 of PressureLawsAndTaggedPacketsPartIII, nor the layers of this README. Near(r, a) of 1.1 is not the Near(l, ε, a, x) of PressureLawsAndTaggedPacketsPartVIII. The *prefix relation* and the *prefix code* (3.8, 3.10) are not the prefix codes of words over an alphabet of EntropyAndSourceCoding §2.1, the prefix codes of initial segments of streams of TypeTwoComputability §0.2, or the prefix code of a layout (PressureLawsAndTaggedPacketsPartV §4.8(c)). *Prefix fuel* (4.11(b)) is a pair that contains Fuel(wide, C) and is not it. A *lane* is a lane of a batch (PressureLawsAndTaggedPackets §1.10) or of a layout (PressureLawsAndTaggedPacketsPartV §4.8(c)). The letter z names a mode in Width(z, ·, ·), Fuel(z, ·) and Bound(z, ·, ·) (1.4, 2.7, 3.10), a real number, the centre of a window, in Window_T(·, z, ·, ·) (2.6), and an element elsewhere (1.1–1.3, 4.12).
+- **Words with other meanings.** *Layers on a stage* (2.5) are not the layer structures at 2 of PressureLawsAndTaggedPacketsPartIII §4.10, nor the layers of this README. Near(r, a) of 1.1 is not the Near(l, ε, a, x) of PressureLawsAndTaggedPacketsPartVIII. The *prefix relation* and the *prefix code* (3.8, 3.10) are not the prefix codes of words over an alphabet of EntropyAndSourceCoding §2.1, the prefix codes of initial segments of streams of TypeTwoComputability §0.2, or the prefix code of a layout (PressureLawsAndTaggedPacketsPartV §4.8(c)). *Prefix fuel* (4.11(b)) is a pair that contains Fuel(wide, C) and is not it. A *lane* is a lane of a batch (PressureLawsAndTaggedPackets §1.10) or of a layout (PressureLawsAndTaggedPacketsPartV §4.8(c)). The letter z names a mode in Width(z, ·, ·), Fuel(z, ·) and Bound(z, ·, ·) (1.4, 2.7, 3.10), a real number, the centre of a window, in Window_T(·, z, ·, ·) (2.6), and an element elsewhere (1.1–1.3, 4.12).
 
 ## Layer 1: ties at one half
 
@@ -102,7 +102,7 @@ Route. Tied gives some N with s_p z = tie_(N,p)(x, y) at every point p.
 - (c) Take N with both equations (two sets of the filter atTop meet). x − x′ is positive, as Ge(0) is a port and so closed under differences; tie(x − x′, y) ∈ P by 1.1(d) with the ports P, A, P, and tie(x′, y − y′) ∈ P with A, P, P. By bilinearity their sum is tie(x, y) − tie(x′, y′) = s_p(z − z′).
 - (d) At every N where the equation holds: the tie is bilinear over K and s_p is K-linear.
 
-*Needs:* 1.1; PressureLawsAndTaggedPacketsPartV §2.3; PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.5; Mathlib `Filter.atTop`.
+*Needs:* 1.1; PressureLawsAndTaggedPacketsPartV §2.3; PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.5 and 2.7; Mathlib `Filter.atTop`.
 
 Locators: OAI26lib Gate/Tie.lean (Tied.localize, Tied.on, Tied.ideal, Tied.congr, Tied.scale).
 
@@ -153,7 +153,7 @@ Locators: OAI26lib Gate/Tie.lean (Game.tie).
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.5 and 2.7. 1.2 needs 1.1, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.5. 1.3 needs 1.1, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.5 and 2.7. 1.4 needs 1.1, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12. 1.2, 1.3 and 1.4 are independent of each other.
+1.1 needs PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.5 and 2.7. 1.2 needs 1.1, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.5 and 2.7. 1.3 needs 1.1, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.5 and 2.7. 1.4 needs 1.1, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12. 1.2, 1.3 and 1.4 are independent of each other.
 
 ## Layer 2: layers, pure outputs, rows and the power lemma at 2
 
@@ -183,7 +183,7 @@ Route.
 - (b) 1·n = n.
 - (c) Quiet: if p lies on a hue h, then x lies on h, and 1.2(b) with the All ideal port h gives that y lies on h. Level: Level(n, p) gives Level(Ln, x), and 1.2(b) with P = Q = B_(Ln) and V = B_(Ln+Ln) gives Level(2Ln, y), and 2Ln = (2L)n. Next: given Level(n, p) and Level((2L)n + 1, y), apply 1.3 with P = B_(Ln), Q = B_(2Ln), V = B_(2Ln+1) and W = B_(Ln+1): P·P ⊆ Q is the product law, the hypothesis on Q and V is twice at 2Ln, that on P, V and W is strict at Ln, x lies on P, and y lies on V; so Level(Ln + 1, x), and the clause next of Pure(L, p, x) gives Level(n + 1, p).
 
-*Needs:* 1.2, 1.3; PressureLawsAndTaggedPacketsPartV §2.3; PressureLawsAndTaggedPacketsPartVI §§1.2 and 1.3.
+*Needs:* 1.1, 1.2, 1.3; PressureLawsAndTaggedPacketsPartV §2.3; PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 2.7.
 
 Locators: OAI26lib Gate/Crown.lean (Stage.Layers, Layers.Level, Level.lower, Level.add, Level.sub, Level.sum, Crown.Pure, Pure.refl, Pure.tie). Layers are the counterpart on a stage of the manuscript's levels in the power lemma (divisibility of the images of the projections by powers of an element T dividing P, with reduced quotient), with no greatest level; the clauses level and next of Pure stand for its equality between the level of the output and P times the level of the input, at P = 2 (OAI26RHE, Definition 3.117 and Lemma 3.118, p. 246).
 
@@ -214,7 +214,7 @@ Route.
 - (c) a > 0 by 1.1(b). From a ≤ (1/2 + η)r: 2a/r ≤ 1 + 2η ≤ 1 + 4η. From (1/2 − η)r ≤ a and η ≤ 1/8: (3/8)r ≤ a, so r ≤ 4a, and r ≤ 2a + 2ηr ≤ 2a + 8ηa, so r/(2a) ≤ 1 + 4η. Then log u ≤ u − 1 (Mathlib `Real.log_le_sub_one_of_pos`) at u = 2a/r and at u = r/(2a) bounds log a + log 2 − log r and its negative by 4η.
 - (d) *Pure:* m = 0 forces i = j = 0, so Tied(u_0, u_0, v_0), and 2.5(c) gives Pure(2L, p, v_0). *Specialize:* let x ≡ a·p mod h and m = i + j. 1.2(d) gives Tied(a^i u_0, a^j u_0, a^(i+j) v_0); a^i u_0 and a^j u_0 are positive (Ge(0) is closed under scalars, PressureLawsAndTaggedPacketsPartVI §1.3(a)); u_i − a^i u_0 and u_j − a^j u_0 lie on h by the row u (i, j ≤ L); 1.2(c) with the All ideal port h gives v_m ≡ a^m v_0. *Track:* assume Window_T(1, z, ε, x) and On_T(0, p); let m = i + j and o a point with abs(log r_o − (z + log 2L)) ≤ ε − 8ηL. For q with Near(r_o, q), by (c), abs(log q − (z + log L)) ≤ abs(log q + log 2 − log r_o) + abs(log r_o − z − log 2 − log L) ≤ 4η + ε − 8ηL ≤ ε − 4ηL, the last as 4η ≤ 4ηL (L ≥ 1, η > 0). Apply 1.2(a) with V = T(m, r_o): for points q, q′ with r_q + r_q′ = r_o, both near, take P = T(i, r_q) and Q = T(j, r_q′), All, with P·Q ⊆ T(i + j, r_q + r_q′) = V (PressureLawsAndTaggedPacketsPartVI §1.6(b)); P ∋ s_q u_i and Q ∋ s_q′ u_j by the track clause of the row u at centre z + log L and radius ε − 4ηL. So s_o v_m ∈ T(m, r_o), which is Window_T(m, z + log 2L, ε − 4η·2L, v_m).
 
-*Needs:* 1.1, 1.2, 2.5; PressureLawsAndTaggedPacketsPartV §2.3; PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.6; Mathlib `Real.log_le_sub_one_of_pos`.
+*Needs:* 1.1, 1.2, 2.5; PressureLawsAndTaggedPacketsPartV §2.3; PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.6 and 2.7; Mathlib `Real.log_le_sub_one_of_pos`.
 
 Locators: OAI26lib Gate/Crown.lean (Crown.Row, Row.single, log_near, Row.double). A row is the library's form of the manuscript's passage of tags of order q on an interval I/P, widened by the relative precision of the power lemma, to order Pq on I, at P = 2 and for every track (OAI26RHE, 3.6.8, the paragraph "Multiplying the order at a prime P", p. 259).
 
@@ -252,7 +252,7 @@ Locators: OAI26lib Gate/Crown.lean (Crown.make). This is the library's form at t
 
 ### Dependencies
 
-2.5 needs 1.2 and 1.3, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2 and 1.3. 2.6 needs 1.1, 1.2 and 2.5, PressureLawsAndTaggedPacketsPartV §2.3, PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.6, and Mathlib. 2.7 needs 1.4 and 2.6, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12.
+2.5 needs 1.1, 1.2 and 1.3, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 2.7. 2.6 needs 1.1, 1.2 and 2.5, PressureLawsAndTaggedPacketsPartV §2.3, PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.6 and 2.7, and Mathlib. 2.7 needs 1.4 and 2.6, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12.
 
 ## Layer 3: prefix relations, decoding and the prefix code
 
@@ -365,7 +365,7 @@ Route.
 - (c) Scale(m, L, a) gives m ≤ L and that L is a power of 2 (PressureLawsAndTaggedPackets §2.9); apply (e).
 - (d) For i < m take n = i: ϖ^i·1^m = ϖ^i and i ≤ L. For i ≥ m take n = i − m ≤ L: ϖ^(i−m)·ϖ^m = ϖ^i.
 
-*Needs:* 3.10; PressureLawsAndTaggedPackets §2.9; PressureLawsAndTaggedPacketsPartV §§2.4 and 4.8; PressureLawsAndTaggedPacketsPartVI §§3.11 and 3.12; Mathlib `NumberField.RingOfIntegers`, `NumberField.Embeddings.finite_of_norm_le`, `Real.add_one_le_exp`.
+*Needs:* 3.8, 3.10; PressureLawsAndTaggedPackets §2.9; PressureLawsAndTaggedPacketsPartV §§2.4 and 4.8; PressureLawsAndTaggedPacketsPartVI §§3.11 and 3.12; Mathlib `NumberField.RingOfIntegers`, `NumberField.Embeddings.finite_of_norm_le`, `Real.add_one_le_exp`.
 
 Locators: OAI26lib Gate/Lane.lean (liftO, Width.integer, Crown.Fuel, Crown.fuel, Fuel.B, Fuel.budget_ok, Fuel.big, Fuel.integral, Fuel.tint_factor). The library states (c), with Scale, and uses from it only that m ≤ L and that L is a power of 2; (e) is stated here. The multiplier is 1 at every index of the seed transaction (4.12), and ϖ at the indices j ≥ m of the prefix of the perturbation gate (the lanes of a layout), which applies (c) with (d).
 
@@ -392,7 +392,7 @@ Route.
 - (c) Write g for g_ε and β for β(C, W). For z ∈ O_K with Cube(w): with σ̄ the conjugate embedding, har_σ̄(z) = Re σ(z) − Im σ(z), so abs(σ(z))² = (har_σ(z)² + har_σ̄(z)²)/2 ≤ (e^w/2)² and abs(σ(z)) ≤ e^w (PressureLawsAndTaggedPackets §1.10). L ≥ 1. 4.11(e) at g ≥ 32 (by (a)) with t_i = 1 (n = i ≤ L) costs e^(−(g+1)) = e^(−33)ε ≤ 0.9Lε (e^(−33) ≤ 0.9 and L ≥ 1; Win weakens as the cost grows, PressureLawsAndTaggedPacketsPartV §2.4(c)). Put X = Lw + β·L·(g + log L) and Y = Lw + L·D·log(2L/ε). First, g + log L + 2 = 34 + log L − log ε ≤ 100(log 2 + log L − log ε) = 100 log(2L/ε), as 100 log 2 ≥ 34, log L ≥ 0 and −log ε ≥ 0. Next, with β ≥ 1, D ≥ 1000β and log(2L/ε) ≥ log 2 > 0: β(g + log L) + 2 ≤ β(100 log(2L/ε) − 2) + 2 ≤ 100β·log(2L/ε) ≤ D·log(2L/ε); multiplied by L ≥ 1 (so 2 ≤ 2L) this gives X + 2 ≤ Y. Finally abs(har_σ(y)) = abs(Re σ(y) + Im σ(y)) ≤ 2abs(σ(y)) ≤ 2e^X ≤ e^Y/2, as 4 ≤ e².
 - (b) Scale(m, L, a) gives m ≤ L and that L is a power of 2 (PressureLawsAndTaggedPackets §2.9); apply (c).
 
-*Needs:* 4.11; PressureLawsAndTaggedPackets §§1.10 and 2.9; PressureLawsAndTaggedPacketsPartV §2.4.
+*Needs:* 3.8, 4.11; PressureLawsAndTaggedPackets §§1.10 and 2.9; PressureLawsAndTaggedPacketsPartV §2.4.
 
 Locators: OAI26lib Gate/Lane.lean (Fuel.seedPrecision, Fuel.seed_big, Fuel.seed_small, Fuel.seed); the two bounds between har_σ and abs(σ) are OAI26lib RankCircuits/Analytic/Hartley.lean (norm_le_har, abs_har_le). The library states (b), with Scale; (c) is stated here. This is the lane task that the proof of the seed gate SeedGate of PressureLawsAndTaggedPackets §2.9 plays on every lane (PressureLawsAndTaggedPacketsPartV §4.9, the step on the seed gate): with the multiplier 1 the specialize clause applies where every input x_i agrees with its filler p_i modulo the hue, and then y is congruent to Σ_i ϖ^i u_i with u_i pure over p_i.
 
@@ -411,7 +411,7 @@ Locators: OAI26lib Gate/Lane.lean (Fuel.seedPrecision, Fuel.seed_big, Fuel.seed_
 
 ### Dependencies
 
-4.11 needs 3.10, and PressureLawsAndTaggedPackets §2.9, PressureLawsAndTaggedPacketsPartV §§2.4 and 4.8, PressureLawsAndTaggedPacketsPartVI §§3.11 and 3.12 and Mathlib. 4.12 needs 4.11, and PressureLawsAndTaggedPackets §§1.10 and 2.9 and PressureLawsAndTaggedPacketsPartV §2.4.
+4.11 needs 3.8 and 3.10, and PressureLawsAndTaggedPackets §2.9, PressureLawsAndTaggedPacketsPartV §§2.4 and 4.8, PressureLawsAndTaggedPacketsPartVI §§3.11 and 3.12 and Mathlib. 4.12 needs 3.8 and 4.11, and PressureLawsAndTaggedPackets §§1.10 and 2.9 and PressureLawsAndTaggedPacketsPartV §2.4.
 
 ## Comparison with the manuscript
 
@@ -428,8 +428,8 @@ The manuscript's power lemma states, for every prime P, every ε with 0 < ε < 1
 ## Downstream consumers
 
 A citation "§n" or "§n(x)" of this roadmap in the other parts of the family refers to the section with minor id n (Conventions).
-- *PressureLawsAndTaggedPacketsPartIX* takes Pure (2.5(b)), the prefix relation (3.8(a)), the constant β(C, W) (3.10), prefix fuel, the integral prefix code and the multipliers tint (4.11(b)–(d)), for the prefix of its perturbation gate; it takes Bound from PressureLawsAndTaggedPacketsPartVI §3.11 directly.
-- *PressureLawsAndTaggedPacketsPartX* takes layers and Pure (2.5(a)–(b)), which it builds on radios from the layer structures at 2 of PressureLawsAndTaggedPacketsPartIII, and decoding with recovery (3.9(b)–(d)); the prefix relation (3.8(a)); prefix fuel with its constant B (4.11(b)), for the constants of the gate step and of the perturbation gates on desks; the seed transaction (4.12(b)), for the seed gate; and the name Bound as the Conventions cite it.
+- *PressureLawsAndTaggedPacketsPartIX* takes Pure (2.5(b)), the prefix relation (3.8(a)), the constant β(C, W) (3.10), prefix fuel, the integral prefix code and the multipliers tint (4.11(b)–(d)), for the prefix of its perturbation gate (PressureLawsAndTaggedPacketsPartIX §§4.10 and 4.11); it takes Bound from PressureLawsAndTaggedPacketsPartVI §3.11 directly.
+- *PressureLawsAndTaggedPacketsPartX* takes layers and Pure (2.5(a)–(b)), which it builds on radios from the layer structures at 2 of PressureLawsAndTaggedPacketsPartIII §4.10, and decoding with recovery (3.9(b)–(d)); the prefix relation (3.8(a)); prefix fuel with its constant B (4.11(b)), for the constants of the gate step and of the perturbation gates on desks; the seed transaction (4.12(b)), for the seed gate; and the name Bound as the Conventions cite it.
 - *PressureLawsAndTaggedPacketsPartXII* reaches order m from order one in one seed gate, which it uses through the interface SeedGate of PressureLawsAndTaggedPackets §2.9. The lane task of that gate is the seed transaction (4.12(b)), which enters through the proof of the gate step in PressureLawsAndTaggedPacketsPartX.
 
 ## Scope and ownership
@@ -460,7 +460,7 @@ Already in the library: the finiteness of the algebraic integers of a number fie
 Boundaries:
 - This roadmap works at the prime 2 only; its operations are products, the slices of a stage and the binary selector. The ternary form of the same calculus, the triform, and its identity on signs belong to PressureLawsAndTaggedPacketsPartVIII.
 - The manuscript's power lemma at a general prime P needs a selection of frequencies above the mean on P − 1 reserved axes; it is stated in the comparison above as a statement the manuscript makes, and is not a target here.
-- Layers on a stage are built on radios, from the layer structures at 2 of PressureLawsAndTaggedPacketsPartIII, by PressureLawsAndTaggedPacketsPartX; this roadmap uses neither radios nor layer structures.
+- Layers on a stage are built on radios, from the layer structures at 2 of PressureLawsAndTaggedPacketsPartIII §4.10, by PressureLawsAndTaggedPacketsPartX; this roadmap uses neither radios nor layer structures.
 - For comparison only: the resonant term of a paraproduct decomposition (PDE §7.3) and bilinear Fourier multipliers (DispersiveHarmonicAnalysis §2.2) are the analytic objects closest to the tie; prefix codes of words (EntropyAndSourceCoding §2.1) and of initial segments of streams (TypeTwoComputability §0.2) are other notions than the prefix relation. Nothing of these sections is used.
 
 ## Exact supplier contracts
