@@ -1,0 +1,772 @@
+{
+ "roadmap": "ActivationOfProjectedProductsPartV",
+ "title": "Activation of projected products, part V",
+ "parent": "ActivationOfProjectedProducts",
+ "summary": "Part V of the activation family, serving the collection's assemblies for ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness through the activation inequality of ActivationOfProjectedProductsPartII, which hosts of SimultaneousArithmeticRealization carry. It proves light from matrix and scalar certificates after repetition over shards and repeats (microscopic grids, collars), calls from a bank arena at an embedding into C_2 through crowds of fresh sector bits, meshing, the station comparison and the radar, and the activation inequality from a call by binary digits, recovery of products from differences, trays, the exchange and the release, with forms free of the world rules and from modular prices.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Light from certificates",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Problem.repeatOn_activates",
+     "statement": "Repetition A^(R,W): inputs R x W x X, multipliers R x Y, outputs R x W x Z, sectors on the last coordinate, edges when shards agree, the repeat coordinates of input and output agree and the last coordinates form an edge; groupings and blocks repeat likewise. (a) Ranges and validity of groupings pass to the repetition. (b) If #W <= M and A scalar-activates at (M, c), A^(R,W) scalar-activates at (1, #R #W c). (c) The same for matrix certificates (activation).",
+     "hypotheses": [
+      "A an activation problem on a finite iota",
+      "R, W finite",
+      "M, c real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/ACT/Cloning.lean (Problem.repeatOn, Grouping.repeatOn, Hop.Activates.repeatOn, ACT.Block.repeatOn, ACT.Activates.repeatOn)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14"
+     ],
+     "api": [
+      {
+       "name": "Grouping.repeatOn",
+       "role": "construction",
+       "statement": "A grouping of A repeats to a grouping of A^(R,W), valid when the original is."
+      },
+      {
+       "name": "Block.repeatOn",
+       "role": "construction",
+       "statement": "A block and a shard r give a block with lanes W x Lane, valid at (s, 1) when #W <= M and the block is valid at (s, M); its claim is #W times the original."
+      }
+     ],
+     "tests": [
+      {
+       "name": "singleton",
+       "kind": "degenerate",
+       "statement": "For singletons R, W the repetition is A relabelled and (b) at M >= 1 returns the same claim at 1."
+      },
+      {
+       "name": "shared_multipliers",
+       "kind": "non-example",
+       "statement": "Sharing multipliers between shards would make the load #R #W times the original and need #R #W <= M."
+      },
+      {
+       "name": "no_repeats",
+       "kind": "degenerate",
+       "statement": "W empty: no inputs, claim 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Grid.exists_good",
+     "statement": "A grid L for a valid specification s and a block B valid at (s, 1) is naturals U, V, H, l, m, a real r and injections col : Square(s, H, V) x Fin l -> Col, row : Square(s, H + U, U) x Fin m -> Row; load(B) = (rad_Y/rad_X)^(n+1)/t^n; L is good if P <= V, (1 + t)V <= U, 0 < r < 1, 1 - q <= r^n, #Lane <= q^2 l and, for Lane nonempty, (1 - 200q)#Col <= (HV)^n_ax l and (1 + load(B)) l <= m. Statement: a good grid exists.",
+     "hypotheses": [
+      "s a valid specification (0 < q <= 10^-6, 0 < h <= q, 0 < delta <= qh, P >= 1/q, at most 12 axes, * an axis)",
+      "B a block valid at (s, 1)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/ACT/Grid.lean (Grid, Block.load, Grid.Good, Grid.round, Grid.columns, Grid.fraction, Grid.rows); ACT/Choice.lean (Grid.sizes, Grid.trim, Grid.assign, Grid.exists_good)"
+     },
+     "prerequisites": [
+      "mathlib:Nat.ceil_lt_add_one",
+      "mathlib:Nat.lt_floor_add_one",
+      "mathlib:one_add_mul_le_pow",
+      "mathlib:Function.Embedding.nonempty_of_card_le",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "computed_grid",
+       "kind": "computation",
+       "statement": "q = 10^-6, P = 10^6, t = 1: V = 10^6, U = 2 10^6, H = 2 10^12; the slack 1 - 3q is needed in (1 - 3q)(H + U)U <= (1 + t)HV."
+      },
+      {
+       "name": "no_lanes",
+       "kind": "degenerate",
+       "statement": "Lane empty: l = m = 0 is good."
+      },
+      {
+       "name": "exponent",
+       "kind": "compatibility",
+       "statement": "For iota empty load(B) = (rad_Y/rad_X)^2/t, the factor of the row clause of Part II 4.14(c)."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Grid.Good.facet",
+     "statement": "Grid labels lambda in Fin H x Fin(UV) with kx, kz, left, right, slope_r, intercept_r and score_lambda; panes PX(nu, j), PY(nu), PZ(nu, j), scores phiX, phiY, phiZ and Facet(nu, e) of a grid. (a) Separation by grid labels: knots of kx and kz within r/(2U) + r/(2V); right determines the slope; lambda determined by (left, kx) and by (right, kz); with equal left and p within r/(2U) of the knot of kx(lambda), score_lambda'(p) <= score_lambda(p) with equality only if lambda = lambda'. (b) Panes add and scores telescope. (c) For L good, the strict knot bounds and PX in bx(j), PY in by, PZ in the interior of bz(j). (d) Selection: equal columns and lines and phiX + phiY <= phiZ force equal keys and indices. (e) Facets are good for the tint (q, h, delta, 0). (f) (1 - 10^4 q) claim(B) h <= (1 - 1000q) sum over keys of fuel.",
+     "hypotheses": [
+      "L a grid for (s, B); good in (c)-(f)",
+      "r > 0 in (a)",
+      "e a bijection of lanes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/ACT/Ink.lean, ACT/Windows.lean, ACT/Tints.lean (Good.select), ACT/Facet.lean (Good.facet), ACT/Flood.lean (Good.flood)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "mathlib:finProdFinEquiv",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:ActivationOfProjectedProductsPartIV §3.9",
+      "roadmap:ActivationOfProjectedProductsPartIV §3.10"
+     ],
+     "api": [
+      {
+       "name": "Ink.select",
+       "role": "separation",
+       "statement": "With equal left labels, the grid label whose x-knot is within r/(2U) of p maximises the score at p, strictly."
+      },
+      {
+       "name": "Grid.Good.flood",
+       "role": "payoff",
+       "statement": "(1 - 10^4 q) claim(B) h <= (1 - 1000q) total fuel of the facets."
+      }
+     ],
+     "tests": [
+      {
+       "name": "grid_label",
+       "kind": "computation",
+       "statement": "(H, U, V) = (1, 2, 3), lambda = (0, 5): kx = 1, kz = 2, left = (0, 2), right = (1, 1), slope at r = 1 is 1/2."
+      },
+      {
+       "name": "intercept_needed",
+       "kind": "non-example",
+       "statement": "U = 3, r = 1, p = 0.05: with intercepts the knot 0 wins; scores without intercepts pick the wrong knot 1/3."
+      },
+      {
+       "name": "fuel_identity",
+       "kind": "degenerate",
+       "statement": "iota empty: U wX(*) = r h = r^n w(*) at n = 1."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Activates.light",
+     "statement": "If A activates at (1, c), then Light(A, c): the facets of good grids of the blocks of a matrix certificate valid at 1 form a valid prism with claim c.",
+     "hypotheses": [
+      "A an activation problem",
+      "c real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/ACT/Light.lean (ACT.Activates.light)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:ActivationOfProjectedProductsPartIV §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_blocks",
+       "kind": "degenerate",
+       "statement": "A certificate without blocks has claim 0 and gives the prism without facets, valid with every claim c <= 0."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "Hop.Activates.light",
+     "statement": "cuff(K, mu, l, h) = {p : |p_* - l| <= l h/2, p - mu in cone(K)} and its spot. (a) For l > 0, h <= 1, mu in cone(K) the spot is good. (b) For l > 0, 0 < h <= q <= 1/10 and e0 <= (1 - 4q)(h/l) mass(K) the spot at mu = 0 offers e0. (c) A scalar certificate valid at 1 works at some h for every family sigma of interior slopes. (d) If Q works at h for sigma, its prism is valid and Light(A, c') for c' <= claim(Q). (e) Scalar activation at (1, c) gives Light(A, c). (f) For 0 < alpha < alpha', Lambda({p in cone K : alpha <= p_* <= alpha'}) = Lambda of the open version = mass(K)(1/alpha - 1/alpha'); the cuff at mu = 0 has mass (h/l) mass(K)/(1 - h^2/4) for 0 < h < 2.",
+     "hypotheses": [
+      "K a sector",
+      "Q a scalar certificate of A",
+      "sigma_i in the interior of s_Z(z_i)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Hop/Cuff.lean (spot_good, spot_offers); Hop/Mix.lean (Valid.works); Hop/Step.lean; Hop/Light.lean (Works.light, Hop.Activates.light)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "mathlib:IsCompact.eventually_forall_of_forall_eventually",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:ActivationOfProjectedProductsPartIV §3.9",
+      "roadmap:ActivationOfProjectedProductsPartIV §3.10",
+      "gap:collar-mass"
+     ],
+     "api": [
+      {
+       "name": "cuff",
+       "role": "definition",
+       "statement": "The collar of a cone between two levels, translated by mu."
+      },
+      {
+       "name": "Works",
+       "role": "definition",
+       "statement": "Q works at h for sigma: valid at 1, 0 < h <= q, and sums of input and multiplier collars land in the shifted output collar."
+      }
+     ],
+     "tests": [
+      {
+       "name": "no_slopes",
+       "kind": "degenerate",
+       "statement": "iota empty: Lambda({alpha <= p <= alpha'}) = 1/alpha - 1/alpha'."
+      },
+      {
+       "name": "collar_value",
+       "kind": "computation",
+       "statement": "K = [-1, 1], l = 1, h = q = 1/10: exact mass 0.070888, library bound 0.064138, required rate 0.042426."
+      },
+      {
+       "name": "shift_needed",
+       "kind": "non-example",
+       "statement": "Without the shift the output cuff meets the boundary of cone(s_Z(z_i)) and fails the interior clause of a good output spot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Calls from a bank",
+   "targets": [
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "Call",
+     "statement": "cap(E, A) = sum over wires of mass(color i) log 2 (D/Z); posts (fresh sector stations with alphabet Z/2), crowds (batches of the posts), crew, sym, typed families, wire, prod; activation(Gamma) = H at the foot exact(0, sym Gamma) of the start trace of prod(crew Gamma); Call(E): c (D/Z) <= activation(Gamma) whenever Light(A, c). (a) Crowds exist off every finite set of roots. (b) Support, types and liveness. (c) p_start(exact(d, sym Gamma)) = d cap(E, A). (d) high(d, rho) is a foot and d cap + rho activation <= p_start(high(d, rho)) for rho >= 0.",
+     "hypotheses": [
+      "E a studio on iota",
+      "A an activation problem on iota"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Relay/Crowd.lean (cap, posts, Crowd, crowd, activation, base, high, high_bound, Call); Relay/Ping.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.11",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartIV §3.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "no_wires",
+       "kind": "degenerate",
+       "statement": "A problem without wires: cap 0, activation 0, light only for c <= 0, so Call holds for it in every studio."
+      },
+      {
+       "name": "cap_value",
+       "kind": "computation",
+       "statement": "iota empty, one input and one multiplier: cap = 2 log 2 D/Z, the sum of the two post rates."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "mesh_sector",
+     "statement": "For a sector K and finitely many sectors L_z there is a finite apart set of sectors whose cones cover cone(K), each facing every L_z.",
+     "hypotheses": [
+      "K, L_z sectors of slopes in R^iota",
+      "finitely many z"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Relay/Apart.lean (mesh_sector)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:ActivationOfProjectedProductsPartII §3.11",
+      "roadmap:ActivationOfProjectedProductsPartII §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "interval_against_two",
+       "kind": "computation",
+       "statement": "K = [-1, 1] against [0, 2] and [-3, -1/2]: the mesh {[-1, -1/2], [-1/2, 0], [0, 1]}; without the faces of the second, [-1, 0] would not face it."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "Cabin.relay",
+     "statement": "guard(d, e) for d > 0 and e >= 0. (a) guard is good, commutes with pull-backs, gives Shield and Back. (b) shift_mu guard is offered at price 0 over configurations holding the port bits at core(mu). (c) Station comparison: under Radar(H, v, C), price_s(x + shift_mu In) + credit - toll <= price_s(x + shift_mu Out) at fin(2, v). (d) Relay: Bid_tau(v, shore + near, beta) gives Bid_tau(v, shore + far, beta - (credit - toll)/Z).",
+     "hypotheses": [
+      "a beacon for (A, a), C a coast, a cabin",
+      "F a number field, H costs over (S, F), v : F -> C_2",
+      "a kit of H, a station s"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Relay/Guard.lean (guard, offer_guard); Relay/Station.lean (station_price); Relay/Bid.lean (shore, near, far, relay)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:ActivationOfProjectedProducts §4.10",
+      "roadmap:ActivationOfProjectedProductsPartII §1.1",
+      "roadmap:ActivationOfProjectedProductsPartIV §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "guard_depth",
+       "kind": "computation",
+       "statement": "For the face -p_* the guard record sits at core(-log 2/d)."
+      },
+      {
+       "name": "no_ports",
+       "kind": "degenerate",
+       "statement": "No wires and no ports: In = Out = 0, toll = credit = 0, (c) is an equality."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "call",
+     "statement": "(a) If the beacon is good and f typed, proj_(s_Z z)(raw(f, j)) agrees with prod(f)(z) for point(j) = gz(z). (b) Answer: a bid on exact(0, wire f) + exact(beat/D, prod f) gives a bid on deep(f) lowered by (credit - toll)/Z, under the radar at every coast. (c) Credit: credit/Z <= (beat/D) activation(Gamma). (d) Under WAPI, a bank arena of the costs at an embedding into C_2 gives Call(E). (e) The same without WAPI.",
+     "hypotheses": [
+      "E a studio, A a problem",
+      "a good beacon",
+      "v : F -> C_2 and a bank arena at v in (d), (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Relay/Ping.lean (agrees); Relay/Return.lean (answer); Relay/Crowd.lean (credit); Relay/Call.lean (call)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.7",
+      "target:2.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:ActivationOfProjectedProductsPartIV §3.13",
+      "roadmap:ActivationOfProjectedProductsPartIV §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ordered_pairs",
+       "kind": "non-example",
+       "statement": "One edge: raw(f, j) = f_x f_y; summing both orders would give 2 f_x f_y = 0 in Z/2."
+      },
+      {
+       "name": "arithmetic",
+       "kind": "computation",
+       "statement": "toll/Z <= rho activation - (credit - toll)/Z is credit/Z <= rho activation, beat = log 2/8 = 0.086643."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The activation inequality",
+   "targets": [
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Roll.peel",
+     "statement": "Digits of Z/2^k via finFunctionFinEquiv, lift(b) = b 2^(k-1), scale(j) = 2^(k-1-j), low(j, x). (a) sum digit_j(x) 2^j = x; digits determine x. (b) For k >= 1, lift is additive and injective, lift(b b') = lift(b) b'. (c) scale(j) x = low(j, x) + lift(digit_j x). (d) The same in Z/N^k for every N >= 2, k >= 1.",
+     "hypotheses": [
+      "k natural (k >= 1 in (b), (d))",
+      "N >= 2 in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Leak/Roll.lean (read, sum_read, ext, lift, inj, link, scale, low, peel)"
+     },
+     "prerequisites": [
+      "mathlib:finFunctionFinEquiv",
+      "mathlib:finFunctionFinEquiv_apply",
+      "mathlib:ZMod.natCast_eq_zero_iff",
+      "mathlib:ZMod.val_lt",
+      "roadmap:BooleanCircuitsAndBitArithmetic §4.1"
+     ],
+     "api": [
+      {
+       "name": "digit",
+       "role": "definition",
+       "statement": "digit_j(x) is coordinate j of the inverse of finFunctionFinEquiv at the value of x."
+      },
+      {
+       "name": "lift",
+       "role": "additive map",
+       "statement": "lift : Z/N -> Z/N^k, b -> b N^(k-1), additive and injective for k >= 1."
+      }
+     ],
+     "tests": [
+      {
+       "name": "order",
+       "kind": "computation",
+       "statement": "6 in Z/8 has digits (0, 1, 1)."
+      },
+      {
+       "name": "peel",
+       "kind": "computation",
+       "statement": "x = 5 in Z/8: scale(1) 5 = 2 = low(1, 5) + lift(0); scale(0) 5 = 4 = lift(1)."
+      },
+      {
+       "name": "wrong_lift",
+       "kind": "non-example",
+       "statement": "b read in Z/8 without the shift is not additive: 1 + 1 = 2 != 0."
+      },
+      {
+       "name": "base_three",
+       "kind": "computation",
+       "statement": "7 in Z/9 has digits (1, 2); lift(2) + lift(2) = 3 = lift(1)."
+      },
+      {
+       "name": "k_zero",
+       "kind": "degenerate",
+       "statement": "k = 0: Z/1 is the zero ring and lift is not injective."
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "Ping.recover",
+     "statement": "rate(i) = mass(color i) log 2 (D/Z). (a) wire(f) live at G gives prod(f) live at G. (b) f_i cheap at rate(i), wire(f) at cap(E, A); f - g typed. (c) If a > 0, A has range [a, 1 - a] and rho <= 1, exact(d + rho, prod g) may be appended to exact(d, wire f) + exact(d, wire g) + exact(d + rho, prod f) + exact(d + 1/a, wire f - wire g) at fee 0, for every real d.",
+     "hypotheses": [
+      "f, g typed families",
+      "tau a trace"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Leak/Cross.lean (Typed.live, Typed.sub, fee, Typed.cheap, Typed.pack, recover)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProductsPartII §2.9",
+      "roadmap:ActivationOfProjectedProductsPartII §3.13",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth_one_over_a",
+       "kind": "non-example",
+       "statement": "Reading the difference at d + 1 instead of d + 1/a reaches only d + a at the share a."
+      },
+      {
+       "name": "rho_le_one",
+       "kind": "degenerate",
+       "statement": "At the share a the cross term reaches exactly d + 1."
+      }
+     ]
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "Ping.exchange",
+     "statement": "charge(u) = sum u_i rate(i); Tray(f, V, u, w, beta) = Bid_tau(cold, G@0 + sum exact(u_i, f_i) + sum exact(w_z, V_z), beta + charge(u)); strike(d, rho). (a) Serve, (b) toast, (c) replace, (d) carry, (e) settle. (f) Exchange: rho activation(Gamma) <= beta + (1/a) cap(E, A) - (d + 1/a) H_tau(G, wire f) for a crowd with roots disjoint from tau's, a > 0, range [a, 1 - a], 0 <= rho <= 1, d >= 0 and Bid_tau(cold, strike(d, rho), beta).",
+     "hypotheses": [
+      "f typed, wire(f) live at G, G a foot of tau"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Leak/Tray.lean (Tray, serve, toast, replace, carry, settle); Leak/Exchange.lean (strike, exchange)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:3.11",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProductsPartII §2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "bookkeeping",
+       "kind": "computation",
+       "statement": "Steps (1)-(6) give (d + 1/a)H + (d + 1/a)cap + rho act <= beta + d cap + (2/a) cap; at a = 1/2, d = 0, rho = 1: act <= beta + 2 cap - 2H."
+      },
+      {
+       "name": "zero_tray",
+       "kind": "degenerate",
+       "statement": "Serve at u = 0 gives the bid 0."
+      }
+     ]
+    },
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "Roll.Pack.release",
+     "statement": "Packs (f, g) with f into Bits_k indexed by R x I x X, g into Dig indexed by R x Y, typed; bits on the wires of A^(R, I x Fin k); time(j) = 2k - 2j. (a) Bits typed and live; H_tau(G, (f, g)) <= H_tau(G, wire(bits)). (b) Release: under Ready(A, k, a, b, M, c), Tray(bits, prod(bits), 2k, 2k + 1 - (b - a) 2k, H_tau(G, output(f, g))).",
+     "hypotheses": [
+      "R, I finite, k natural",
+      "(f, g) live at a foot G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Leak/Break.lean (Pack, height, raised_peel, loft_agree); Leak/Stagger.lean (time, crest, release)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.10",
+      "target:3.11",
+      "target:3.12",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "stagger",
+       "kind": "computation",
+       "statement": "k = 3: time = 6, 4, 2."
+      },
+      {
+       "name": "b_half",
+       "kind": "non-example",
+       "statement": "At b = 3/4 and time 2, (time + 2)(1 - b) = 1 < (1 - b) time + 1 = 1.5, so step (3) fails."
+      },
+      {
+       "name": "release_depth",
+       "kind": "degenerate",
+       "statement": "a = b: outputs at 2k + 1; (b - a) 2k = 1: outputs at 2k."
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "Call.spirit",
+     "statement": "(a) Ready and #I k <= M give Light(A^(R, I x Fin k), #R #I k c), and cap = xCap + yCap. (b) Under Call(E), the inequality for packs. (c) Call(E) implies the activation inequality of Part II 4.15(c). (d) Headline: under WAPI, every studio whose costs have a bank arena at some embedding of its field into C_2 satisfies the activation inequality. (e) The same without WAPI. (f) For every scene with modular prices and every number field F there are costs H over (S, F) all of whose studios satisfy it.",
+     "hypotheses": [
+      "E a studio",
+      "a bank arena at v : F -> C_2 in (d), (e)",
+      "S a scene with modular prices in (f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/Apex/Leak/Spirit.lean (Roll.Pack.cap, glow, play, Call.spirit); Relay/Call.lean (call); Spirit.lean (Spirit); Hospitality.lean (hospitality)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "target:1.5",
+      "target:2.6",
+      "target:2.9",
+      "target:3.12",
+      "target:3.13",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.13",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:ArithmeticTensorProductFormulaPartX §2.5",
+      "mathlib:IsAlgClosed.lift",
+      "mathlib:PadicComplex.isAlgClosed",
+      "mathlib:PadicComplex.charZero",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15",
+      "roadmap:ActivationOfProjectedProductsPartIV §1.1",
+      "roadmap:ActivationOfProjectedProductsPartIV §2.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "a = b = 1/4, k = 2: factor 1, loss coefficient 8."
+      },
+      {
+       "name": "narrow_limit",
+       "kind": "degenerate",
+       "statement": "(b - a) 2k = 1: left side 0, right side >= 0."
+      },
+      {
+       "name": "cap_repeated",
+       "kind": "computation",
+       "statement": "iota empty, one input, one multiplier, k = 3: cap = 4 log 2 D/Z = xCap + yCap."
+      },
+      {
+       "name": "not_galois",
+       "kind": "characterisation",
+       "statement": "Q(2^(1/3)) is not Galois and has three embeddings into C_2, so (e), (f) apply."
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "example",
+     "name": "manuscript_comparison",
+     "statement": "Comparison with OAI26TSF, one line per difference: Proposition 8.43 at any prime with the whole difference divided by N; digit depths (k - i)/(1 - b); the leakage bound for fresh inputs; copies sharing y as repeats; Definition 8.61 and Light; Assumption 8.62 against Call; Theorem 14.1 and the grids of 1.2-1.4. No target.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Definitions 8.41, 8.42, Proposition 8.43 (p. 203); Theorem 8.45 (p. 204); 8.6.1 (p. 206); Definition 8.61, Assumption 8.62 (p. 222); 9.5 (pp. 262-264); 14.2, Theorem 14.1 (p. 387)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:2.6",
+      "target:2.9",
+      "target:3.13",
+      "target:3.14"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.1"
+   ],
+   "what": "scenes, Lambda and slab masses, the world rules WAPI"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§1.13"
+   ],
+   "what": "configurations, costs and their shift law, scenes with modular prices"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§1.2",
+    "§4.9"
+   ],
+   "what": "arenas at an embedding into C_p, the theorem that WAPI holds"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§2.2",
+    "§5.10",
+    "§5.11"
+   ],
+   "what": "reels, stations, prices at a flavour, labs, kits; sectors, cones, mass, the polar form of Lambda, charts of a scene; fresh sector stations"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartX",
+   "sections": [
+    "§2.5"
+   ],
+   "what": "scenes with modular prices, recalled from PressureLawsAndTaggedPacketsPartII 1.13(e)"
+  },
+  {
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "sections": [
+    "§4.1"
+   ],
+   "what": "the word equivalence"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3",
+    "§2.4",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§5.12",
+    "§5.13"
+   ],
+   "what": "environments, charts, stitching, chart prices, traces, feet, bids and appending, start traces, entropy at a foot, batches, rosters"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.8",
+    "§2.9",
+    "§3.11",
+    "§3.12",
+    "§3.13",
+    "§4.14",
+    "§4.15",
+    "§4.16"
+   ],
+   "what": "booths, types, studios, typed signals, fresh sector stations for all costs, realms, free deductions, splits, the angular projection, facing and apart families, problems and certificates, the activation inequality, cheap signals and outputs"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartIV",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.8",
+    "§3.9",
+    "§3.10",
+    "§3.11",
+    "§3.13",
+    "§4.14",
+    "§4.16",
+    "§4.17"
+   ],
+   "what": "the bank class, chords, banks from scenes, prisms and light, momentum cells, bins, beacons and the shine theorem, coasts, cabins, Radar and the radar theorem"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "what": "3.14(d) on the Needs line of its hospitality section, and 3.14(f); Parts III and V name 3.14(d) in prose"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "what": "1.4, 1.5(e), 2.9(d), 3.14(c), (d) in prose (the family's chain)"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "what": "1.4, 1.5(e), 2.9(d), 3.14(c), (d) in prose"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartIII",
+   "what": "1.4, 1.5(e), 2.9(d), 3.14(c), (d) in prose"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartIV",
+   "what": "1.4, 1.5(e), 2.9(d), 3.14(c), (d) in prose"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "collar-mass",
+   "title": "The Lambda-mass of a sector between two levels",
+   "neededBy": [
+    "1.5"
+   ],
+   "detail": "For a sector K and reals 0 < alpha < alpha', Lambda({p in cone(K) : alpha <= p_* <= alpha'}) = Lambda({p in the interior of cone(K) : alpha < p_* < alpha'}) = mass(K)(1/alpha - 1/alpha'), by the polar form of Lambda (PressureLawsAndTaggedPacketsPartIV 5.10(c)) and the null boundaries of convex sets of slopes (5.10(b)). It belongs in PressureLawsAndTaggedPacketsPartIV Layer 5 beside its 5.10(c); that roadmap is not on main, so it is stated here as 1.5(f).",
+   "needs": "The Lambda-mass of the part of a sector's cone between two vertical levels.",
+   "supplier": "ActivationOfProjectedProductsPartV",
+   "section": "Layer 1: light from certificates"
+  }
+ ]
+}
