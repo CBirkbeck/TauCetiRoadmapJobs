@@ -596,3 +596,4 @@ ZerosOfEllipticLFunctions
 LocalCertificationOfGraphProperties
 MetricPoincareInequalities
 SimultaneousFeasibilityOfPricesPartII
+SimultaneousArithmeticRealizationPartII
