@@ -1,0 +1,1074 @@
+{
+ "roadmap": "PressureLawsAndTaggedPacketsPartVII",
+ "title": "Pressure laws and tagged packets, part VII: ties at one half, the power lemma at 2, the prefix code and the seed transaction",
+ "parent": "PressureLawsAndTaggedPackets",
+ "summary": "The piece of the gate calculus of the PressureLawsAndTaggedPackets family at the prime 2: the tie at one half (a product cut to a point less its two selections) with what it carries, the diagonal lemma and ties in a live game; layers on a stage, pure outputs, rows of near-diagonal products of an input and a filler, doubling, and the power lemma at 2; the prefix relation, decoding structures with the recovery of input levels, and the prefix code in every mode; integral signals of a number field, prefix fuel, the integral prefix code and the seed transaction in Hartley cubes. Consumed by PressureLawsAndTaggedPacketsPartIX, PressureLawsAndTaggedPacketsPartX and PressureLawsAndTaggedPacketsPartXII on the way to the end goals ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Ties at one half",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "Knife.tie",
+     "statement": "For a knife d = (t, eta), N in N, a point p and x, y in A: tie_(N,p)(x, y) = s_p(xy) - select_(N,p)(x, y) - select_(N,p)(y, x). Near(r, a) iff lo(r) <= a <= hi(r). Tied(x, y, z) iff for all large N (Filter.atTop), s_p z = tie_(N,p)(x, y) at every point p.",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "d a knife (any t)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tie.lean: Knife.tie, Knife.Near, Knife.Tied; OAI26RHE Example 3.119, p. 247"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §2.7",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [
+      {
+       "name": "Knife.Near",
+       "role": "definition",
+       "statement": "Near(r, a): lo(r) <= a <= hi(r)"
+      },
+      {
+       "name": "Knife.Tied",
+       "role": "definition",
+       "statement": "Tied(x, y, z): eventually in N, s_p z = tie_(N,p)(x, y) at every point"
+      }
+     ],
+     "tests": [
+      {
+       "name": "knife at one half",
+       "kind": "computation",
+       "statement": "d = (1/2, 0.1), r = 1: lo = 0.4, hi = 0.6; rates 0.3 and 0.7 give select(x,y) = 0, select(y,x) = s_p(yx), tie 0"
+      },
+      {
+       "name": "unit",
+       "kind": "degenerate",
+       "statement": "tie_(N,p)(1, 1) = 0: s_p(1) = 0 and 1 has rate 0 < lo(r_p)"
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "theorem",
+     "name": "Knife.tie_form",
+     "statement": "tie_(N,p) is symmetric and a form, and all its values have rate r_p; if r > 0 and Near(r, a) then a > 0.",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "d a knife",
+      "N in N, p a point"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tie.lean: symmetric, tie_form, tie_rate, Near.pos"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §2.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Near at r <= 0",
+       "kind": "non-example",
+       "statement": "Near(0, 0) holds and 0 is not positive; for r < 0, lo(r) > hi(r) and Near(r, a) holds for no a"
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "Knife.near",
+     "statement": "Let t = 1/2. If x has rate a, y has rate b, a + b = r_p and tie_(N,p)(x, y) != 0, then Near(r_p, a).",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "d a knife with t = 1/2",
+      "x of rate a, y of rate b, a + b = r_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tie.lean: near; OAI26RHE Example 3.119, p. 247"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "why t = 1/2",
+       "kind": "non-example",
+       "statement": "d = (0.6, 0.1): lo(1) = 0.5, hi(1) = 0.7; rates 0.4 and 0.6 give select(x,y) = 0 with b in the band, so the tie need not vanish though a is not near (for t > 1/2, a < lo(r) does not force b > hi(r)). d = (0.4, 0.1): lo(1) = 0.3, hi(1) = 0.5; a = 0.2 forces b = 0.8 > hi, but a = 0.6 > hi gives b = 0.4 in the band and the tie -select(y, x) (for t < 1/2, a > hi(r) does not force b < lo(r))"
+      }
+     ]
+    },
+    {
+     "id": "1.1d",
+     "kind": "theorem",
+     "name": "Knife.tie_port",
+     "statement": "Let t = 1/2, x, y positive, V a port. If V contains tie_(N,p)(s_u x, s_v y) for all points u, v with r_u + r_v = r_p, Near(r_p, r_u), Near(r_p, r_v), then V contains tie_(N,p)(x, y). In particular for All ports P, Q, V with P.Q <= V, x on P, y on Q: V contains tie_(N,p)(x, y).",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "t = 1/2",
+      "x, y positive",
+      "V a port"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tie.lean: tie_port, tie_on"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.1c",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Knife.Tied.localize",
+     "statement": "At t = 1/2 with Tied(x, y, z), x, y positive: (a) an All port V with ports P, Q (All, P.Q <= V, P contains s_u x, Q contains s_v y) for every near pair u, v at p contains s_p z; (b) All P, Q, V with P.Q <= V, x on P, y on Q give z on V; an All ideal P with x on P gives z on P; (c) with Tied(x', y', z'), x', y' positive, P an All ideal port, x - x' and y - y' on P: z - z' on P; (d) any knife, any x, y, z: Tied(x, y, z) gives Tied(ax, by, (ab)z).",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "t = 1/2 in (a)-(c)",
+      "x, y positive in (a)-(c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tie.lean: Tied.localize, Tied.on, Tied.ideal, Tied.congr, Tied.scale"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.5",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [
+      {
+       "name": "Tied.on",
+       "role": "theorem",
+       "statement": "(b), first sentence"
+      },
+      {
+       "name": "Tied.ideal",
+       "role": "theorem",
+       "statement": "(b), second sentence"
+      },
+      {
+       "name": "Tied.congr",
+       "role": "theorem",
+       "statement": "(c)"
+      },
+      {
+       "name": "Tied.scale",
+       "role": "theorem",
+       "statement": "(d)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "bilinear, not linear",
+       "kind": "non-example",
+       "statement": "a = b = 2 gives Tied(2x, 2y, 4z); a law Tied(cx, cy, cz) would ask s_p(2z) = s_p(4z), false where s_p z != 0 in characteristic 0"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Knife.diagonal",
+     "statement": "Let t = 1/2; P, Q All ports with P.P <= Q; V, W ports with Q ni u => V ni u + u and (P ni u and V ni u^2) => W ni u. If x is positive and lies on P, Tied(x, x, z) and z lies on V, then x lies on W.",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "t = 1/2",
+      "P, Q All, P.P <= Q",
+      "twice: Q to V",
+      "strict: P, V to W",
+      "x positive on P",
+      "Tied(x, x, z), z on V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tie.lean: split_diag (private), Knife.diagonal; OAI26RHE Lemma 3.118, p. 246, and its proof, p. 249"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §2.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "2-adic algebra",
+       "kind": "computation",
+       "statement": "S = Z, varpi = 2, k = 1: x = 4 has x^2 = 16 in 8Z and x in 4Z; x = 2 has x^2 = 4 not in 8Z"
+      },
+      {
+       "name": "reducedness needed",
+       "kind": "non-example",
+       "statement": "S = Z, varpi = 4, k = 0: x = 2, x^2 = 4 in 4Z but x not in 4Z"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "Game.tie",
+     "statement": "In a live game over K, for a mode z with Fuel(z, C), g >= 32, a knife d (any t) with e^(-g) <= eta, Width(z, a, x), Width(z, b, y): Get(g, some q with Width(z, a + b + 2Cg, q) has Tied_d(e(x), e(y), e(q)) at every watch (R, e) of the scope).",
+     "hypotheses": [
+      "G a live game over a field K",
+      "z a mode, Fuel(z, C)",
+      "g >= 32",
+      "d a knife with e^(-g) <= eta",
+      "Width(z, a, x), Width(z, b, y)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Tie.lean: Game.tie"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §2.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "width margin",
+       "kind": "computation",
+       "statement": "C = 1, g = 32: C(g + 1) + 2 = 35 <= 64 = 2Cg; at g = 2 it would fail"
+      },
+      {
+       "name": "two selections",
+       "kind": "non-example",
+       "statement": "the selector is not symmetric: rates 0.3, 0.7 at d = (1/2, 0.1) give select(x,y) = 0 and select(y,x) = s_p(yx)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Layers, pure outputs, rows and the power lemma at 2",
+   "targets": [
+    {
+     "id": "2.5a",
+     "kind": "definition",
+     "name": "Stage.Layers",
+     "statement": "Layers B on R: All ports B_n (n in N) with B_n' <= B_n for n <= n', B_a.B_b <= B_(a+b), B_n ni u => B_(n+1) ni u + u (twice), B_n ni u and B_(2n+1) ni u^2 => B_(n+1) ni u (strict). Level_B(n, x): x lies on B_n; lowering; closure under sums, differences, finite sums.",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Crown.lean: Stage.Layers, Layers.Level, Level.lower, Level.add, Level.sub, Level.sum; OAI26RHE Definition 3.117, p. 246"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.3"
+     ],
+     "api": [
+      {
+       "name": "Layers.Level",
+       "role": "definition",
+       "statement": "Level_B(n, x): x lies on B_n"
+      },
+      {
+       "name": "Level.lower",
+       "role": "lemma",
+       "statement": "Level(n, x), m <= n give Level(m, x)"
+      },
+      {
+       "name": "Level.sum",
+       "role": "lemma",
+       "statement": "Level(n, .) closed under sums, differences, finite sums"
+      }
+     ],
+     "tests": [
+      {
+       "name": "trivial layers",
+       "kind": "degenerate",
+       "statement": "B_n = A and B_n = {0} satisfy the four laws"
+      },
+      {
+       "name": "twice pins 2",
+       "kind": "non-example",
+       "statement": "powers 3^n Z_3: twice fails at n = 0, u = 1 since 2 not in 3Z_3"
+      }
+     ]
+    },
+    {
+     "id": "2.5b",
+     "kind": "definition",
+     "name": "Crown.Pure",
+     "statement": "Pure(L, p, y): for every hue h, p on h gives y on h; for all layers B and n, Level_B(n, p) gives Level_B(Ln, y); Level_B(n, p) and Level_B(Ln + 1, y) give Level_B(n + 1, p). Pure(1, p, p).",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "L in N, p, y in A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Crown.lean: Crown.Pure, Pure.refl"
+     },
+     "prerequisites": [
+      "target:2.5a",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3"
+     ],
+     "api": [
+      {
+       "name": "Pure.refl",
+       "role": "lemma",
+       "statement": "Pure(1, p, p)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "level equality",
+       "kind": "characterisation",
+       "statement": "p of exact level l and Pure(L, p, y) give y of exact level Ll; so 0 is not pure over an input of finite level"
+      }
+     ]
+    },
+    {
+     "id": "2.5c",
+     "kind": "theorem",
+     "name": "Crown.Pure.tie",
+     "statement": "At t = 1/2: Pure(L, p, x), x positive and Tied(x, x, y) give Pure(2L, p, y).",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "t = 1/2",
+      "x positive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Crown.lean: Pure.tie"
+     },
+     "prerequisites": [
+      "target:2.5b",
+      "target:1.2",
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6a",
+     "kind": "definition",
+     "name": "Crown.Row",
+     "statement": "Row(L, eta, x, p, out): Pure(L, p, out_0); for every hue h and a in K with x = a.p mod h, out_m = a^m.out_0 mod h for m <= L; for every track T and z, eps: Window_T(1, z, eps, x) and On_T(0, p) give Window_T(m, z + log L, eps - 4 eta L, out_m) for m <= L.",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "L in N, eta real, x, p in A, out : N -> A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Crown.lean: Crown.Row; OAI26RHE 3.6.8, paragraph 'Multiplying the order at a prime P', p. 259"
+     },
+     "prerequisites": [
+      "target:2.5b",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "radii",
+       "kind": "computation",
+       "statement": "length 1: eps - 4 eta about z; length 2: eps - 8 eta about z + log 2; length 4: eps - 16 eta about z + log 4"
+      }
+     ]
+    },
+    {
+     "id": "2.6b",
+     "kind": "theorem",
+     "name": "Crown.Row.single",
+     "statement": "If eta >= 0, out_0 = p and out_1 = x, then Row(1, eta, x, p, out).",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Crown.lean: Row.single"
+     },
+     "prerequisites": [
+      "target:2.6a",
+      "target:2.5b",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6c",
+     "kind": "theorem",
+     "name": "Crown.log_near",
+     "statement": "For a knife with t = 1/2 and eta <= 1/8, r > 0 and Near(r, a): abs(log a + log 2 - log r) <= 4 eta.",
+     "hypotheses": [
+      "d a knife with t = 1/2, eta <= 1/8",
+      "r > 0",
+      "Near(r, a)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Crown.lean: log_near"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "mathlib:Real.log_le_sub_one_of_pos"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "edges of the band",
+       "kind": "computation",
+       "statement": "eta = 1/8, r = 1: abs(log(3/4)) = 0.288 and log(5/4) = 0.223, both <= 0.5"
+      },
+      {
+       "name": "wide knife",
+       "kind": "non-example",
+       "statement": "knife (1/2, 0.45), r = 1, a = 0.05: log 10 = 2.303 > 1.8"
+      }
+     ]
+    },
+    {
+     "id": "2.6d",
+     "kind": "theorem",
+     "name": "Crown.Row.double",
+     "statement": "For a knife with t = 1/2 and eta <= 1/8, L >= 1, Row(L, eta, x, p, u) with every u_m positive, and v with, for every m <= 2L, some i, j <= L, i + j = m, Tied(u_i, u_j, v_m): Row(2L, eta, x, p, v).",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "t = 1/2, eta <= 1/8",
+      "L >= 1",
+      "every u_m positive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Crown.lean: Row.double"
+     },
+     "prerequisites": [
+      "target:2.6a",
+      "target:2.6c",
+      "target:2.5c",
+      "target:1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Crown.make",
+     "statement": "In a live game, Fuel(z, C), Width(z, w, x), Width(z, w, p), g >= 32, L = 2^k: Win(4L e^(-g), there are signals y_0, y_1, ... with Width(z, Lw + (L - 1) 2Cg, y_m) for m <= L and Row(L, e^(-g), e(x), e(p), (e(y_m))_m) at every watch (R, e) of the scope).",
+     "hypotheses": [
+      "G a live game over a field K",
+      "z a mode, Fuel(z, C)",
+      "Width(z, w, x), Width(z, w, p)",
+      "g >= 32",
+      "L = 2^k"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Crown.lean: Crown.make; OAI26RHE Lemma 3.118, p. 246"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:2.6b",
+      "target:2.6d",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §2.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "small L",
+       "kind": "computation",
+       "statement": "L = 1, 2, 4, 8: costs 4, 8, 16, 32 e^(-g); widths w, 2w + 2Cg, 4w + 6Cg, 8w + 14Cg; doubling costs 7 <= 8, 13 <= 16, 25 <= 32"
+      },
+      {
+       "name": "outputs at L = 2",
+       "kind": "computation",
+       "statement": "indices (0,0), (1,0), (1,1): ties of (p,p), (x,p), (x,x)"
+      },
+      {
+       "name": "only powers of 2",
+       "kind": "non-example",
+       "statement": "L = 3 is not reached by doubling"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Prefix relations, decoding and the prefix code",
+   "targets": [
+    {
+     "id": "3.8a",
+     "kind": "definition",
+     "name": "Crown.Prefix",
+     "statement": "Prefix(m, g, varpi, tint, x, p, y) for x_i, p_i (i < L): (track) for every track T and point o, Window_T(1, log r_o - log L, e^(-4g), x_i) and On_T(0, p_i) for every i give s_o y in T(m, r_o); (specialize) for every hue h with x_i = tint_i p_i mod h for all i there are u_i with Pure(L, p_i, u_i) and y = sum_i varpi^i u_i mod h.",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "L, m in N, g real, varpi, tint_i in K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Prefix.lean: Crown.Prefix; OAI26RHE 3.6.8, paragraph 'Encoding the initial digits', pp. 259-260"
+     },
+     "prerequisites": [
+      "target:2.5b",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8b",
+     "kind": "theorem",
+     "name": "Crown.Prefix.of_rows",
+     "statement": "If m <= L, 4 eta L <= e^(-4g), c_i tint_i^m = varpi^i and Row(L, eta, x_i, p_i, u_i) for every i, then Prefix(m, g, varpi, tint, x, p, sum_i c_i u_i(m)).",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "m <= L",
+      "4 eta L <= e^(-4g)",
+      "c_i tint_i^m = varpi^i"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Prefix.lean: Prefix.of_rows"
+     },
+     "prerequisites": [
+      "target:3.8a",
+      "target:2.6a",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "multipliers",
+       "kind": "computation",
+       "statement": "L = 4, m = 2, tint = (1, 1, varpi, varpi): c = (1, varpi, 1, varpi)"
+      },
+      {
+       "name": "radius",
+       "kind": "computation",
+       "statement": "L = 1, g = 32, eta = e^(-256): 4e^(-256) <= e^(-128)"
+      }
+     ]
+    },
+    {
+     "id": "3.8c",
+     "kind": "theorem",
+     "name": "Crown.Prefix.quiet",
+     "statement": "If Prefix(m, g, varpi, tint, x, p, y), h a hue, x_i = tint_i p_i mod h and p_i on h for every i, then y lies on h.",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Prefix.lean: Prefix.quiet"
+     },
+     "prerequisites": [
+      "target:3.8a",
+      "target:2.5b",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9a",
+     "kind": "definition",
+     "name": "Stage.Layers.Decode",
+     "statement": "Decode(B, h, varpi): B_0 ni u and h ni u give B_n ni u for every n; for every n and u in B_0, B_(n+1) ni varpi u iff B_n ni u.",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "B layers, h a hue, varpi in K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Prefix.lean: Stage.Layers.Decode"
+     },
+     "prerequisites": [
+      "target:2.5a",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order of varpi",
+       "kind": "non-example",
+       "statement": "in Z_2 with 2^n Z_2: holds for varpi = 2, fails for varpi = 4 (n = 1, u = 1) and varpi = 1 (n = 0, u = 1)"
+      }
+     ]
+    },
+    {
+     "id": "3.9b",
+     "kind": "theorem",
+     "name": "Stage.Layers.Decode.transfer",
+     "statement": "Under Decode: Level(n, x), Level(0, y), y = x mod h give Level(n, y); Level(n, x) gives Level(n + k, varpi^k x); Level(0, x) and Level(n + k, varpi^k x) give Level(n, x).",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Prefix.lean: Decode.transfer, Decode.raise, Decode.power, Decode.unpower"
+     },
+     "prerequisites": [
+      "target:3.9a",
+      "target:2.5a",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §1.6"
+     ],
+     "api": [
+      {
+       "name": "Decode.raise",
+       "role": "lemma",
+       "statement": "Level(n, x) gives Level(n + 1, varpi x)"
+      },
+      {
+       "name": "Decode.power",
+       "role": "lemma",
+       "statement": "second statement"
+      },
+      {
+       "name": "Decode.unpower",
+       "role": "lemma",
+       "statement": "third statement"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.9c",
+     "kind": "theorem",
+     "name": "Stage.Layers.Decode.recover",
+     "statement": "Under Decode, Pure(L, p_i, u_i) and Level(0, p_i) for every i < L, and Level(Ln, sum_i varpi^i u_i): Level(n, p_i) for every i < L.",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A",
+      "Decode(B, h, varpi)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Prefix.lean: Decode.recover; OAI26RHE 3.6.8, paragraph 'Encoding the initial digits', p. 259"
+     },
+     "prerequisites": [
+      "target:3.9b",
+      "target:2.5b",
+      "mathlib:AddValuation.map_add_of_distinct_val"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "multipliers needed",
+       "kind": "non-example",
+       "statement": "in Z_2, L = 2: u_0 = 1, u_1 = -1 sum to 0 of every level; u_0 + 2u_1 = -1 has level 0"
+      },
+      {
+       "name": "recovery at n = 1",
+       "kind": "computation",
+       "statement": "u_0 = u_1 = 4: u_0 + 2u_1 = 12 has level 2 = min(2, 3)"
+      }
+     ]
+    },
+    {
+     "id": "3.9d",
+     "kind": "theorem",
+     "name": "Crown.Prefix.decode",
+     "statement": "Under Decode(B, h, varpi), Prefix(m, g, varpi, tint, x, p, y), x_i = tint_i p_i mod h and Level(0, p_i) for every i, y = b mod h with Level(Ln, b): Level(n, p_i) for every i.",
+     "hypotheses": [
+      "R a stage over a field K, with algebra A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Prefix.lean: Crown.Prefix.decode"
+     },
+     "prerequisites": [
+      "target:3.9c",
+      "target:3.8a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10a",
+     "kind": "theorem",
+     "name": "Crown.code",
+     "statement": "beta(C, W) = 16C + W + 1. In a live game over a field K with Fuel(wide, C), g >= 32, m <= L = 2^k, W >= 0, coefficients c with c tint_i^m = varpi^i and Bound(wide, LW, c), inputs and fillers of width w in the wide mode: Get(g + 1, some y with Width(wide, Lw + beta L (g + log L), y) has Prefix(m, g, varpi, tint, e(x), e(p), e(y)) at every watch).",
+     "hypotheses": [
+      "G a live game over a field K",
+      "Fuel(wide, C)",
+      "g >= 32",
+      "m <= L = 2^k",
+      "W >= 0",
+      "Bound(wide, LW, c_i)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Prefix.lean: Crown.budget, Crown.code"
+     },
+     "prerequisites": [
+      "target:3.10b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "beta(1, 0) = 17; L = 1, g = 32: t = 256, log cost = -254.6 <= -33"
+      }
+     ]
+    },
+    {
+     "id": "3.10b",
+     "kind": "theorem",
+     "name": "Crown.code_mode",
+     "statement": "The prefix code in every mode z with Fuel(z, C), coefficients with Bound(z, LW, c), inputs and fillers of width w in z, output of width Lw + beta L (g + log L) in z.",
+     "hypotheses": [
+      "G a live game over a field K",
+      "z a mode, Fuel(z, C)",
+      "g >= 32",
+      "m <= L = 2^k",
+      "W >= 0",
+      "Bound(z, LW, c_i)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Prefix.lean: Crown.code (wide mode; the general mode is stated here, same route)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "target:3.8b",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "width slack",
+       "kind": "computation",
+       "statement": "g = 32, C = 1, W = 0: slack 544 at L = 1, 588.5 at L = 2, above log L"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Integral signals, prefix fuel and the seed transaction",
+   "targets": [
+    {
+     "id": "4.11a",
+     "kind": "theorem",
+     "name": "Width.integer",
+     "statement": "If abs(sigma(x(s))) <= e^a for all s and sigma in Arch K, then Width(wide, a, x) for x : Omega -> O_K read as a K-valued signal.",
+     "hypotheses": [
+      "K a number field",
+      "x : Omega -> O_K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lane.lean: liftO, Width.integer"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11",
+      "mathlib:NumberField.Embeddings.finite_of_norm_le",
+      "mathlib:NumberField.RingOfIntegers"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one embedding is not enough",
+       "kind": "non-example",
+       "statement": "Q(sqrt 2), n -> (sqrt 2 - 1)^n: bounded by 1 at one embedding, unbounded at the other, infinitely many values, no width"
+      }
+     ]
+    },
+    {
+     "id": "4.11b",
+     "kind": "definition",
+     "name": "Crown.Fuel",
+     "statement": "Prefix fuel at varpi in O_K: C with Fuel(wide, C) and W >= 0 with abs(sigma varpi) <= e^W for every sigma; B = 1000 beta(C, W); beta >= 1, B >= 1; Fuel(wide, C) gives a prefix fuel at every varpi with that C.",
+     "hypotheses": [
+      "K a number field",
+      "varpi in O_K"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lane.lean: Crown.Fuel, Crown.fuel, Fuel.B, Fuel.budget_ok, Fuel.big"
+     },
+     "prerequisites": [
+      "target:3.10a",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.12",
+      "mathlib:Real.add_one_le_exp"
+     ],
+     "api": [
+      {
+       "name": "Crown.fuel",
+       "role": "lemma",
+       "statement": "existence of prefix fuel from Fuel(wide, C)"
+      },
+      {
+       "name": "Fuel.B",
+       "role": "definition",
+       "statement": "B = 1000 beta(C, W)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Q(i)",
+       "kind": "computation",
+       "statement": "varpi = 1 + i: abs(sigma varpi) = sqrt 2 <= e^1; beta >= 17, B >= 17000"
+      }
+     ]
+    },
+    {
+     "id": "4.11c",
+     "kind": "theorem",
+     "name": "Crown.Fuel.integral",
+     "statement": "For prefix fuel (C, W) at varpi, a live game over K, Scale(m, L, a), g >= 32, O_K-valued x_i, p_i bounded by e^w at every sigma, and t_i with varpi^n t_i^m = varpi^i for some n <= L: Get(g + 1, some y : Omega -> O_K with abs(sigma(y(s))) <= exp(Lw + beta L (g + log L)) has Prefix(m, g, varpi, t, e(x), e(p), e(y)) at every watch).",
+     "hypotheses": [
+      "K a number field",
+      "prefix fuel (C, W) at varpi",
+      "Scale(m, L, a)",
+      "g >= 32"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lane.lean: Fuel.integral"
+     },
+     "prerequisites": [
+      "target:4.11e",
+      "roadmap:PressureLawsAndTaggedPackets §2.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.11d",
+     "kind": "theorem",
+     "name": "Crown.Fuel.tint_factor",
+     "statement": "The multipliers t_i = tint(varpi, m, i) satisfy: for every i < L some n <= L has varpi^n t_i^m = varpi^i.",
+     "hypotheses": [
+      "varpi in O_K",
+      "m, L in N"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lane.lean: Fuel.tint_factor"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartV §4.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "L = 4, m = 2",
+       "kind": "computation",
+       "statement": "tint = (1, 1, varpi, varpi), n = (0, 1, 0, 1)"
+      }
+     ]
+    },
+    {
+     "id": "4.11e",
+     "kind": "theorem",
+     "name": "Crown.Fuel.integral_dyadic",
+     "statement": "4.11(c) with Scale(m, L, a) replaced by m <= L and L = 2^k.",
+     "hypotheses": [
+      "K a number field",
+      "prefix fuel (C, W) at varpi",
+      "m <= L = 2^k",
+      "g >= 32"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lane.lean: Fuel.integral (uses only Scale.lower and Scale.dyadic); stated here"
+     },
+     "prerequisites": [
+      "target:3.10a",
+      "target:4.11a",
+      "target:4.11b",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartVI §3.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Scale asks more",
+       "kind": "non-example",
+       "statement": "(m, L) = (1, 4): m <= L = 4 but L > 2m, so no Scale; (e) applies"
+      }
+     ]
+    },
+    {
+     "id": "4.12a",
+     "kind": "theorem",
+     "name": "Crown.Fuel.seedPrecision",
+     "statement": "g_eps = 32 - log eps; for 0 < eps <= 1: 32 <= g_eps and e^(-4 g_eps) <= eps/100.",
+     "hypotheses": [
+      "0 < eps <= 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lane.lean: Fuel.seedPrecision, Fuel.seed_big, Fuel.seed_small"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "eps = 1: g = 32, e^(-128) <= 0.01; eps = e^(-1): g = 33"
+      },
+      {
+       "name": "eps > 1",
+       "kind": "non-example",
+       "statement": "eps = e^10: g = 22 < 32"
+      }
+     ]
+    },
+    {
+     "id": "4.12b",
+     "kind": "theorem",
+     "name": "Crown.Fuel.seed",
+     "statement": "For varpi in O_K, prefix fuel (C, W) with constant B, a live game over K, Scale(m, L, a), 0 < eps <= 1, D >= B, x_i, p_i : Omega -> O_K with Cube(w) of every value: Win(0.9 L eps, some y : Omega -> O_K with Cube(Lw + L D log(2L/eps)) of every value has Prefix(m, g_eps, varpi, (1)_i, e(x), e(p), e(y)) at every watch).",
+     "hypotheses": [
+      "K a number field",
+      "prefix fuel with constant B",
+      "Scale(m, L, a)",
+      "0 < eps <= 1",
+      "D >= B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lane.lean: Fuel.seed; Analytic/Hartley.lean: norm_le_har, abs_har_le"
+     },
+     "prerequisites": [
+      "target:4.12c",
+      "roadmap:PressureLawsAndTaggedPackets §2.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12c",
+     "kind": "theorem",
+     "name": "Crown.Fuel.seed_dyadic",
+     "statement": "4.12(b) with Scale(m, L, a) replaced by m <= L and L = 2^k.",
+     "hypotheses": [
+      "K a number field",
+      "prefix fuel with constant B",
+      "m <= L = 2^k",
+      "0 < eps <= 1",
+      "D >= B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lane.lean: Fuel.seed (uses only m <= L and L a power of 2); stated here"
+     },
+     "prerequisites": [
+      "target:4.11e",
+      "target:4.12a",
+      "roadmap:PressureLawsAndTaggedPackets §1.10",
+      "roadmap:PressureLawsAndTaggedPackets §2.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "Hartley at 1 + i",
+       "kind": "computation",
+       "statement": "har_sigma(1 + i) = 2, har_conj = 0, (4 + 0)/2 = 2 = abs(sigma(1 + i))^2"
+      },
+      {
+       "name": "size inequality",
+       "kind": "computation",
+       "statement": "L = 1, eps = 1: 34 <= 100 log 2 = 69.3"
+      },
+      {
+       "name": "cost",
+       "kind": "computation",
+       "statement": "e^(-33) eps <= 0.9 L eps"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.10",
+    "§2.9"
+   ],
+   "what": "Cube(w) of y in O_K and the Hartley bound abs(sigma(y)) from the coordinates at sigma and its conjugate (§1.10); Scale(m, L, a), Cube(w) and the seed gate (§2.9); Arch K and the Hartley coordinate (its Conventions)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§2.3",
+    "§2.4",
+    "§4.8"
+   ],
+   "what": "stages, ports, rates, points, positive elements, lies on, hues (its filed §3); watches, games, Win and Get with their rules, live games (its filed §4); modes, admissible elements, active embeddings and tint (its filed §8(b)-(c)); triaged, not yet designed"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartVI",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§1.5",
+    "§1.6",
+    "§2.7",
+    "§3.11",
+    "§3.12"
+   ],
+   "what": "port laws; horizontal cuts, slabs, laws of rates; Hardy ports, forms and their expansion over pairs of slices; Like and tracks; knives and the selector; widths and Bound; Fuel and the selector move (its filed §§2, 3, 5, 6, 7, 11, 12); triaged, not yet designed"
+  },
+  {
+   "roadmap": "Mathlib",
+   "sections": [],
+   "what": "Filter.atTop, Real.log_le_sub_one_of_pos, Real.add_one_le_exp, NumberField.RingOfIntegers, NumberField.Embeddings.finite_of_norm_le, AddValuation.map_add_of_distinct_val (comparison)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIX",
+   "what": "Pure (2.5(b)), the prefix relation (3.8(a)), the prefix code (3.10), prefix fuel, the integral prefix code and tint (4.11(b)-(d)), Bound: the prefix of the perturbation gate"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartX",
+   "what": "layers and Pure (2.5(a)-(b)), decoding and recovery (3.9(b)-(d)), the prefix relation (3.8(a)), prefix fuel (4.11(b)), the seed transaction (4.12(b)), Bound: radios, the gate step and the seed gate"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartXII",
+   "what": "the seed transaction (4.12(b))"
+  }
+ ],
+ "gaps": []
+}
