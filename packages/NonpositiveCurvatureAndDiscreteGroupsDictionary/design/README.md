@@ -18,8 +18,8 @@ The headline statements are these.
 - *Conformal measures.* If a group acts by isometries on a proper CAT(−1) space with invariant
   conformal densities μ and ν of dimensions s and s′, the measure they define on the space of
   geodesic lines is invariant and independent of the base point, and the geodesic flow at time t
-  multiplies it by e^((s′ − s)t); it is flow invariant exactly when s = s′, as for the
-  Bowen–Margulis–Sullivan measure.
+  multiplies it by e^((s′ − s)t); when it is not zero, it is flow invariant exactly when s = s′, and
+  the Bowen–Margulis–Sullivan measure, where s = s′, is flow invariant.
 - *Confinement.* For a closed subgroup H of a locally compact group G, the trivial subgroup is a
   Chabauty limit of conjugates of H exactly when every compact subset of G ∖ {1} misses some
   conjugate of H; in a group without small subgroups this is Fraczyk and Gelander's confinement.
@@ -601,8 +601,8 @@ API, proved here unless cited:
   the change of base point and of third coordinate.
 - `m_{μ,ν}` is `Γ`-invariant and locally finite.
 - *Flow.* `(g^τ)_* m_{μ,ν} = e^{(s′ − s)τ} m_{μ,ν}`: along the flow `β_{c⁺}(o, c(τ))` increases by `τ`
-  and `β_{c⁻}(o, c(τ))` decreases by `τ`. So `m_{μ,ν}` is flow invariant exactly when `s = s′`, in
-  particular for the Bowen–Margulis–Sullivan measure.
+  and `β_{c⁻}(o, c(τ))` decreases by `τ`. So `m_{μ,ν}` is flow invariant when `s = s′`, in
+  particular for the Bowen–Margulis–Sullivan measure, and, when `m_{μ,ν} ≠ 0`, only then.
 - *Flip.* The flip carries `m_{μ,ν}` to `m_{ν,μ}` (Rob03, §1C, p. 12).
 - Cited, not proved here: for a non-elementary geometrically finite discrete group of isometries
   of real hyperbolic space (2.3), `m_Γ` is finite, has full support on the nonwandering set, and its
@@ -636,6 +636,11 @@ API, proved here unless cited:
   if it were nonzero it would give every `[n, n + 1)` the same positive mass, and `ν_o(ℝ)` would be
   infinite. So `ν_o` is carried by `{∞}`, `ν_o × ν_o` by `(∞, ∞) ∉ ∂²X`, and `m = 0`: there is
   nothing to normalize.
+- The condition `m_{μ,ν} ≠ 0` of the flow item is needed. On `ℍ²` with `o = i`, let `μ_x = δ_∞` and
+  `ν_x = e^{β_∞(i, x)} δ_∞ = (Im x) δ_∞` (1.1, second Check): conformal densities of dimensions `0`
+  and `1`, invariant under the trivial group and under `⟨z ↦ z + 1⟩`, since `Im(x + 1) = Im x`.
+  Then `μ_o × ν_o` is the Dirac mass at `(∞, ∞) ∉ ∂²X`, so `m_{μ,ν} = 0`, which is flow invariant
+  although `0 ≠ 1`.
 
 ### Examples
 
@@ -694,26 +699,41 @@ eigenvalues with multiplicity, so its spectral radius is `< 1` exactly when `g` 
 
 API, proved here unless cited:
 
-- `g` is proximal exactly when the largest `g`-stable subspace `V⁺_g` on which all eigenvalues have
-  modulus `|λ₁(g)|` has dimension `1`, that is, when there is a unique eigenvalue of maximal modulus
-  and it is a simple root; that eigenvalue lies in `K`. Route for the last point: its conjugates over
-  `K` have the same absolute value (uniqueness of the extension), so it is fixed by every automorphism
-  of `K̄` over `K`, and a simple root fixed by all automorphisms lies in `K`.
+- Let `V⁺_g` be the subspace of `V` that becomes, over `K̄`, the sum of the generalized eigenspaces
+  of `g` for the eigenvalues of modulus `|λ₁(g)|`: it is the kernel of `f(g)`, where `f` is the
+  product, with multiplicities, of the irreducible factors over `K` of the characteristic polynomial
+  whose roots have modulus `|λ₁(g)|` (the roots of an irreducible factor are conjugate over `K`, so
+  they have one modulus, by uniqueness of the extension). Then `g` is proximal exactly when
+  `dim V⁺_g = 1`, that is, when there is a unique eigenvalue of maximal modulus and it is a simple
+  root; that eigenvalue lies in `K`. Route for the last point: its conjugates over `K` have the same
+  absolute value (uniqueness of the extension), so it is fixed by every automorphism of `K̄` over `K`,
+  and a simple root fixed by all automorphisms lies in `K`.
 - `g` is `i`-proximal exactly when `Λ^i g` (Mathlib `exteriorPower.map`) is proximal: the eigenvalues
   of `Λ^i g` are the products of `i` eigenvalues of `g` over `i`-element sets of indices, and the
   largest modulus `|λ₁ ⋯ λ_i|` is attained once exactly when `|λ_i| > |λ_{i+1}|`.
 - `i`-proximality is invariant under conjugation, nonzero scalars and positive powers, and `g` is
   `i`-proximal exactly when `g⁻¹` is `(d − i)`-proximal, since `|λ_j(g⁻¹)| = 1/|λ_{d+1−j}(g)|`.
-- `g` is proximal exactly when it has an attracting fixed point in the projective space `ℙ(V)`
-  (Mathlib `Projectivization`), and that point is `V⁺_g` (Qui02, §II.1.1). Route: if
-  `|λ₁| > |λ₂|`, write `V = V⁺_g ⊕ V^<_g`, the sum of `V⁺_g` and the `g`-stable complement; on the
-  complement of a neighbourhood of `ℙ(V^<_g)`, `gⁿ` converges uniformly to `[V⁺_g]`, since the
-  spectral radius of `g` on `V^<_g` is less than `|λ₁|` (Mathlib `spectralRadius`). Conversely, an
-  attracting fixed point is an eigenline `[v]`; if `|λ_v| < |λ₁|`, points `[v + εw]` with `w` in
-  `V⁺_g` leave every small neighbourhood under `gⁿ`; if `dim V⁺_g ≥ 2`, all eigenvalues of `g` on
-  `V⁺_g` have modulus `|λ₁|`, so `gⁿ` and `g⁻ⁿ` on `V⁺_g` have norms `|λ₁|^{±n}` up to a factor
-  polynomial in `n`, `g` changes projective distances in `ℙ(V⁺_g)` at most polynomially in both
-  time directions, and no neighbourhood of `[v]` converges uniformly.
+- If the absolute value of `K` is nontrivial, `g` is proximal exactly when it has an attracting fixed
+  point in the projective space `ℙ(V)` (Mathlib `Projectivization`), and that point is `V⁺_g`
+  (Qui02, §II.1.1). Route: if `|λ₁| > |λ₂|`, write `V = V⁺_g ⊕ V^<_g`, the sum of `V⁺_g` and the
+  `g`-stable complement; on the complement of a neighbourhood of `ℙ(V^<_g)`, `gⁿ` converges uniformly
+  to `[V⁺_g]`, since every eigenvalue of `g` on `V^<_g` has modulus less than `|λ₁|`, so that the
+  norm of `gⁿ` on `V^<_g` is `o(|λ₁|ⁿ)` (Gelfand's formula for Mathlib's `spectralRadius` over `ℂ`,
+  after extending scalars from `ℝ`; the Jordan form over a splitting field when `K` is
+  nonarchimedean). Conversely, an attracting fixed point is an eigenline `[v]`; if `|λ_v| < |λ₁|`,
+  points `[v + εw]` with `w` in `V⁺_g` leave every small neighbourhood under `gⁿ`. If
+  `|λ_v| = |λ₁|` and `dim V⁺_g ≥ 2`, then `[v] ∈ ℙ(V⁺_g)`, and it suffices that no neighbourhood of
+  `[v]` in `ℙ(V⁺_g)` converges uniformly. Over a nonarchimedean `K`, `gⁿ` and `g⁻ⁿ` have norms at
+  most `C|λ₁|^{±n}` on `V⁺_g` (over a splitting field the unipotent part contributes binomial
+  coefficients, of absolute value at most `1`), so the powers of `g` are uniformly bi-Lipschitz for
+  the projective metric of `ℙ(V⁺_g)`, which has no isolated point, and shrink no neighbourhood of
+  `[v]`. Over `ℝ` or `ℂ` the norms carry a factor polynomial in `n`, and a polynomial bound does not
+  suffice; take instead a `g`-stable `P ⊆ V⁺_g` containing `v` with `P/Kv` of dimension `1`, or `2`
+  over `ℝ` for a pair of non-real eigenvalues. When `g` is semisimple on `P`, it acts, up to a
+  scalar, in the chart `[v + y]` of `ℙ(P)` with `y` in a `g`-stable complement of `Kv`, by `y ↦ ζy`
+  with `|ζ| = 1` or by a rotation of the plane of `y`, keeping `|y|`, so that `gⁿ[v + y]` never
+  approaches `[v]` for `y ≠ 0`; otherwise it acts on `ℙ(P)` as the unipotent of the unipotent Check
+  below, where `gⁿ[−n : 1] = [0 : 1]` while `[−n : 1]` tends to `[v] = [1 : 0]`.
 - Cited, not proved here: for `G` connected with semisimple Lie algebra, `g` is `Θ`-proximal exactly
   when `α(λ(g)) > 0` for every `α ∈ Θ`, where `λ` is the Jordan projection of the section that this
   roadmap adds to RealSemisimpleLieGroups Layer 2 (Qui02, §II.2.4 and §II.2.6). For `SL_d(ℝ)` with the
@@ -745,6 +765,10 @@ HigherTeichmullerTheoryDictionary §4.2 (for the comparison of attracting fixed 
 - The uniformity in the definition of attracting fixed point is needed: the unipotent
   `u = [[1, 1], [0, 1]]` is not proximal, yet `uⁿ[x : y] = [x + ny : y]` tends to `[1 : 0]` for every
   line. The convergence is not uniform near `[1 : 0]`: `uⁿ[−n : 1] = [0 : 1]`.
+- The nontrivial absolute value of the attracting-fixed-point item is needed: for the trivial
+  absolute value on `ℚ`, complete and nonarchimedean, `ℙ(ℚ²)` is discrete, so the fixed point `[e₁]`
+  of `diag(2, 1)` is attracting with `U = {[e₁]}`, while both eigenvalue moduli are `1` and
+  `diag(2, 1)` is not proximal.
 
 ### 3.2 The limit cone
 
@@ -1359,7 +1383,8 @@ order complex (Tau Ceti `TauCeti.AbstractSimplicialComplex.orderComplex`) of the
 residues of `Δ` ordered by inclusion, with its geometric realization (Tau Ceti
 `AbstractSimplicialComplex.Realization`) (Dav08, §18.2, p. 336; OP25, §1, Main Corollary, p. 2).
 For the Coxeter complex of `W` itself it is the *Davis complex* `Σ_D(W, S)`, the realization of the
-poset of spherical cosets `wW_J`, `W_J` finite, ordered by inclusion (Dav08, §7.2, pp. 125–126).
+poset of spherical cosets `wW_J`, `W_J` finite, ordered by inclusion (Dav08, §7.1, p. 125, for the
+poset, and §7.2, p. 126, for its realization).
 
 API, proved here unless cited:
 
@@ -1469,9 +1494,11 @@ API, proved here:
 - *Kleiner–Leeb's terms.* `f(y + Δ)` is a Weyl cone with tip `x` whose boundary at infinity is a
   chamber. It is a Weyl chamber in KL97's sense (a Weyl polyhedron, an intersection of
   half-apartments) exactly when the hyperplanes bounding `y + Δ` are walls, for instance when `y` is a
-  special point; KL97's Weyl sectors with tip `p`, the Weyl polyhedra of the complex generated by the
-  reflections in the walls through `p`, are the Weyl sectors defined here when `p` is special, in
-  particular everywhere when `T = V`.
+  special point. KL97's Weyl sectors with tip `p` are the Weyl polyhedra of the complex generated by
+  the reflections in the walls through `p`; they correspond to the faces of the spherical Coxeter
+  complex at `p`, the lower-dimensional faces included (KL97, §4.1.1, p. 150). When `p` is special,
+  the Weyl sectors defined here with tip `p` are those of KL97's Weyl sectors with tip `p` whose
+  boundary at infinity is a chamber; every point is special when `T = V`.
 
 *Needs:* §§5.5 and 7.1; ReflectionInvariantTheory §3.1.
 
@@ -1480,7 +1507,12 @@ API, proved here:
 - In a metric tree (`W = {±1}`), the Weyl sectors are the geodesic rays and the subsectors their
   subrays.
 - For `E = ℝ²` and `W` generated by the reflections in the two axes, the model Weyl chambers are the
-  closed quadrants, and a sector in the identity chart is a translated quadrant `x + [0, ∞)²`.
+  closed quadrants, and a sector in the identity chart is a translated quadrant `x + [0, ∞)²`. At
+  the special point `0`, the ray `[0, ∞) × {0}`, the intersection of the half-apartments `x ≥ 0`,
+  `y ≥ 0` and `y ≤ 0`, whose walls pass through `0`, is a Weyl sector with tip `0` in KL97's sense
+  (the cone over a vertex of the spherical complex at `0`) and not a Weyl sector defined here; the
+  KL97 Weyl sectors with tip `0` whose boundary at infinity is a chamber are the four closed
+  quadrants at `0`.
 - In type `Ã₂` a model Weyl chamber is a closed cone of angle `π/3`, and `y′ + Δ ⊆ y + Δ` holds
   exactly when `y′ − y ∈ Δ`.
 - In the infinite dihedral complex (walls `(1/2)ℤ`), the sector `[1/4, ∞)` of the identity chart is

@@ -642,7 +642,7 @@
       {
        "name": "productMeasure_flow",
        "role": "evaluation",
-       "statement": "(g^tau)_* m = exp((s' - s) tau) m"
+       "statement": "(g^tau)_* m = exp((s' - s) tau) m; flow invariant when s = s', and, when m is not zero, only then"
       },
       {
        "name": "productMeasure_flip",
@@ -675,6 +675,11 @@
        "name": "elementary",
        "kind": "non-example",
        "statement": "for <z -> z + 1> on H^2, delta = 1/2 and every invariant conformal density of dimension 1/2 is carried by the cusp point, so m = 0: the cited finiteness remark needs non-elementary groups"
+      },
+      {
+       "name": "zero_measure",
+       "kind": "non-example",
+       "statement": "on H^2, mu_x = delta_oo and nu_x = (Im x) delta_oo have dimensions 0 and 1 and give m = 0, which is flow invariant: the equivalence needs m nonzero"
       }
      ]
     }
@@ -728,7 +733,7 @@
       {
        "name": "isProximal_iff_attracting",
        "role": "characterisation",
-       "statement": "proximal iff an attracting fixed point in P(V) (Qui02 §II.1.1)"
+       "statement": "for a nontrivial absolute value on K, proximal iff an attracting fixed point in P(V) (Qui02 §II.1.1)"
       },
       {
        "name": "isThetaProximal_iff_jordan",
@@ -766,6 +771,11 @@
        "name": "unipotent",
        "kind": "non-example",
        "statement": "the unipotent [[1,1],[0,1]] attracts every line, but not uniformly, and is not proximal"
+      },
+      {
+       "name": "trivial_absolute_value",
+       "kind": "non-example",
+       "statement": "for the trivial absolute value on Q, P(Q^2) is discrete and diag(2, 1) has an attracting fixed point without being proximal"
       }
      ]
     },
@@ -1790,7 +1800,7 @@
       {
        "name": "kl_terms",
        "role": "compatibility",
-       "statement": "a Weyl cone of chamber type; a KL97 Weyl chamber iff bounded by walls; KL97 sectors at special points"
+       "statement": "a Weyl cone of chamber type; a KL97 Weyl chamber iff bounded by walls; at a special tip, the KL97 sectors whose boundary at infinity is a chamber"
       }
      ],
      "tests": [
@@ -1802,7 +1812,7 @@
       {
        "name": "quadrant",
        "kind": "computation",
-       "statement": "for reflections in the axes, translated quadrants"
+       "statement": "for reflections in the axes, translated quadrants; the ray [0, oo) x {0} is a KL97 sector at 0, not a sector here"
       },
       {
        "name": "a2",
