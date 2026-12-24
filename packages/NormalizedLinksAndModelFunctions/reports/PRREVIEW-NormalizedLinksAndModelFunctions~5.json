@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-NormalizedLinksAndModelFunctions~5",
+  "head": "10a993b953903aafb9765d882902aace61d410b6",
+  "pr": 4796,
+  "folder": "NormalizedLinksAndModelFunctions",
+  "date": "2026-12-24",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "Full review at 10a993b; scope taken as decided by a maintainer. Sample: the 15 seeded targets plus 2.7, 5.3, 5.5-5.6 and all nine Lean theorems, about 95 locators opened in Th, Fa, dF, BJ, BFJ08, BFJ16, JM, MN, BdFFU and HS, all at their numbers. R01 (P2): the route of 5.8 says Thuillier's homotopy preserves supports for t < 1, refuted by the trivial point of T = 1 on G_m and by the README's own formula; the bullets of 5.8 hold. R02 (P2): filed Layer 1 (g) (i_X as a morphism of analytic spaces, isomorphism onto an analytic domain exactly when X is separated) and filed Layer 2 (f) (the generic fibre of a model as a compact analytic domain) are carried only topologically. C01: the normality Check of 2.6 needs that the two open sets cover. C02: metadata.toml lacks core = true. Filed text: 28 sections compared, departures R02; the first review's R01-R03 are repaired. Automatic checks all passed; dependency check 104 roadmaps, 470 edges, 0 problems; section check 0 findings; Suggested.lean elaborates with nine sorry warnings only and no theorem closes under a one-tactic probe; nothing changes outside the folder. Not read: ZS2 (uncertified), MultiplierIdealsOfPairsAndPointSeparation (comparison only), BBT and some locators of unsampled sections.",
+  "text": "c24aa09016c98082",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: `TauCetiRoadmap/NormalizedLinksAndModelFunctions/metadata.toml` has only `topic = \"math.AG\"`, and the line `core = true` has to be added after it (algebraic geometry is a core area, and the suppl",
+    "where": "the roadmap's `metadata.toml`, a file this round may not edit",
+    "raised": "PRREVIEW-NormalizedLinksAndModelFunctions~5"
+   }
+  ]
+ }
+}
