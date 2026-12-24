@@ -256853,10 +256853,26 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44570#issuecomment-8029876792"
+  },
+  {
+   "kind": "gap",
+   "source": "BW25",
+   "locator": "Theorem 4.5, printed page 16",
+   "says": "the splitting for `d` loops is the splitting theorem of Derksen, Weyman and Zelevinsky",
+   "should": "give an argument for loops, since that theorem assumes a quiver without loops (DWZ08, (4.1))",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "RepresentationTheoryOfGroupsAndAlgebrasDictionary",
+   "job": "REV-DESIGN-RepresentationTheoryOfGroupsAndAlgebrasDictionary~3",
+   "board_pr": 43645,
+   "head": "3675697",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43645#issuecomment-8030875785"
   }
  ],
- "scanned_to": "2026-12-24T10:32:55Z",
- "updated": "2026-12-24T10:46:42Z",
+ "scanned_to": "2026-12-24T11:10:11Z",
+ "updated": "2026-12-24T11:14:50Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
