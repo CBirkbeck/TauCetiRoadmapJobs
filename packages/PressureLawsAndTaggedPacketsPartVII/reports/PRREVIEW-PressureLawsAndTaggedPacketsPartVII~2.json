@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartVII~2",
+  "head": "5d7b690377916e6a43e6a68d499d818bd6a5875c",
+  "pr": 8434,
+  "folder": "PressureLawsAndTaggedPacketsPartVII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review at an unchanged head. Routes, constants and Checks of all 12 sections recomputed (adversarial table). Sample: all 12 sections against OAI26RHE (Defs 3.116-3.117, Lemma 3.118, Example 3.119, 3.6.8, Def 3.128) and OAI26lib at 25d68c0 (Tie, Crown, Prefix, Lane, Hartley). 53 supplier citations resolved at the open heads of Parts I, V, VI. Six Mathlib declarations checked by #check at the pin. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates silently (no declaration; none of the four headlines statable). Filed text: 13 sections, no departure. Previous C01 (description) not repaired, raised again; C02 new, on the description. Scope: in scope by maintainers' decision 1.",
+  "text": "3e13ae10517e7b31",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5d7b690377916e6a43e6a68d499d818bd6a5875c",
+   "head": "5d7b690377916e6a43e6a68d499d818bd6a5875c",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
