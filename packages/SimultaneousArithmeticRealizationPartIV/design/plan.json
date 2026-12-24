@@ -394,7 +394,7 @@
      "id": "2.6",
      "kind": "theorem",
      "name": "Receipt.Compatible.halve",
-     "statement": "Parts of receipts f : q → a (additive maps on labels with the slot condition and the square law), compatible pairs ((src_f, src_g) injective and prod(mist_b, mist_a) = map(mist_q, (dst_g, dst_f))), halvings with slack δ and flat piles (δ(deck x)/E(r) <= dust^4 + vol(a)/G^100). (a) stains along src_f carry the tone; an injective src_f maps entries to entries with the same e, ht. (b) compatible parts and Rolling(t) give a halving with every slack δ > 0. (c) a halving bounds tolls and score_q(x) <= score(y) + score(z) + δ + 2L·δ(deck x)/E(r).",
+     "statement": "Parts of receipts f : q → a (additive maps on labels with the slot condition and the square law), compatible pairs ((src_f, src_g) injective and prod(mist_b, mist_a) = map(mist_q, (dst_g, dst_f))), halvings with slack η and flat piles (δ(deck x)/E(r) <= dust^4 + vol(a)/G^100). (a) stains along src_f carry the tone; an injective src_f maps entries to entries with the same e, ht. (b) compatible parts and Rolling(t) give a halving with every slack η > 0. (c) a halving bounds tolls and score_q(x) <= score(y) + score(z) + η + 2L·δ(deck x)/E(r).",
      "hypotheses": [
       "q, a, b receipts at (t, r, R)",
       "f : q → a, g : q → b parts of receipts",
@@ -428,7 +428,7 @@
       {
        "name": "Receipt.Halving",
        "role": "definition",
-       "statement": "a lift, entries y, z with rates adding, heights and asks within slack"
+       "statement": "a lift, entries y, z with rates adding, heights within slack η and asks within the defect"
       },
       {
        "name": "Pile.Flat",
@@ -469,7 +469,7 @@
       {
        "name": "fee_arithmetic",
        "kind": "computation",
-       "statement": "at H = 10^6: 3/H^3 + 1/H^62 + 2/H ≈ 2·10^−6 <= 1"
+       "statement": "for every H >= 10^6, hence at every scale: 3/H^3 + 1/H^62 + 2/H <= 1, about 2·10^−6 at H = 10^6"
       }
      ]
     },
@@ -684,7 +684,7 @@
       {
        "name": "starter_loss",
        "kind": "computation",
-       "statement": "a starter's entry has loss <= 3/(4N) = 7.5·10^−7 at N = 10^6"
+       "statement": "a starter's entry has loss <= 3/(4N) <= 7.5·10^−7 for every N >= 10^6, hence at every dial"
       },
       {
        "name": "rate_term_needed",
@@ -1070,7 +1070,7 @@
     "§1.6",
     "§2.1"
    ],
-   "what": "tests and their order; the world rules WAPI"
+   "what": "tests and their order; the world rules WAPI (which hold by PressureLawsAndTaggedPacketsPartIII §4.9(d)); Grading, whose block is that of PressureLawsAndTaggedPacketsPartIV §2.3(a), named only"
   },
   {
    "roadmap": "PressureLawsAndTaggedPacketsPartIV",
