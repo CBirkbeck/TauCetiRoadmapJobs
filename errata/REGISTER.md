@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15895 mistakes recorded on the board: 8919 misprints, 4187 errors, 2265 gaps, 524 unparsed bullets.
+15896 mistakes recorded on the board: 8920 misprints, 4187 errors, 2265 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -8658,6 +8658,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Proposition 11, (14.1), p. 29: the source says the source subtracts the zero-place invariant dimension twice; it should be subtract the invariant dimensions at zero and infinity once each; affects a stated result. Found by KloostermanSheavesAndBesselIsocrystals (#13150 at 967bf39, 2026-11-11, codex gpt-6-astra).
 - **Misprint** at Proposition 11, (14.1), p. 29 (FG lines 1267, 1271): the source says the source subtracts the invariants of inertia at `0` twice; it should be subtract those at `0` and at `∞`, as the display before it has; affects a stated result. Found by KloostermanSheavesAndBesselIsocrystals (#13150 at 2531294, 2026-11-13, claude fable).
 - **Misprint** at Proposition11, equation(14.1), printed p.29 (FG lines 1267–1271): the source says the source subtracts the zero-place invariant dimension twice; it should be subtract the zero and infinity invariant dimensions; affects a stated result. Found by KloostermanSheavesAndBesselIsocrystals (#13150 at 18e1ae6, 2026-11-13, codex gpt-6-astra).
+
+## FG23
+
+- **Misprint** at §1.2, the sentence after Theorem 1.5 (arXiv v3): the source says a conjugate limit of `Λ` is a subgroup of `Γ`, a letter not introduced there; it should be a subgroup of `G`; affects nothing. Found by NonpositiveCurvatureAndDiscreteGroupsDictionary (#43638 at 5c4df3f, 2026-12-24, claude fable).
 
 ## fgt10
 
