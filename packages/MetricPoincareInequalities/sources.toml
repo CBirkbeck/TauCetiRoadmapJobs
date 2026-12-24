@@ -10,7 +10,7 @@ venue = "Publications mathématiques de l'IHÉS 119(1), 1-95, 2014"
 doi = "10.1007/s10240-013-0053-2"
 arxiv = "1207.4705v3"
 locator_scheme = "theorem"
-locator = "(1)-(3), (6)-(7); Lemma 2.1; Lemmas 2.7, 2.9 and Definition 2.8; Definition 1.4, (16)-(17); Theorem 1.7; Theorem 1.3; Theorem 1.13 (I)-(IV); Proposition 8.1; Section 8.2; Corollaries 8.4-8.5; Proposition 8.10; Lemma 4.1"
+locator = "(1)-(3), p. 2; lambda(A), (6)-(7), p. 5; Theorem 1.3 and (13), p. 7; Definition 1.4, (16)-(17), p. 8; Theorem 1.7, p. 9; Theorem 1.13 (I)-(IV), pp. 11-12; Lemma 2.1, (29), p. 13; Lemmas 2.3-2.4; Lemmas 2.7, 2.9 and Definition 2.8, p. 18; Lemma 3.1 and Theorem 3.2; Lemma 4.1, pp. 20-21; Proposition 8.1, p. 60; Section 8.2, pp. 62-64; Corollary 8.4, p. 65; Section 8.4 and Proposition 8.10, pp. 67-68"
 url = "https://arxiv.org/abs/1207.4705v3"
 fetched_from = "https://arxiv.org/pdf/1207.4705v3"
 fetched_at = "2026-12-22T10:29:38Z"
@@ -19,7 +19,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3 (20 Mar 2013), cited with its own theorem, equation and page numbers; printed page numbers equal the PDF page positions; the numbering of the journal version was not compared. Lemma 8.3 (263) needs d2 >= 2 (the cloud terms of (266) carry a factor 2 the proof drops), and Lemma 8.6 (267) with the constant 2*3^(p-1) fails for p = 2, d2 = 1 (exact example of the filed section 11 Checks); cite Corollaries 8.4, 8.7, 8.8 and Theorem 1.13 (IV)-(V) only with that restriction or for comparison."
-cited_for = ["1", "2", "3", "8", "10", "11", "12"]
+cited_for = ["1.1", "1.2", "1.3", "3.8", "3.10", "4.11", "4.12"]
 
 [[source]]
 id = "MNB"
@@ -30,7 +30,7 @@ venue = "Analysis and Geometry in Metric Spaces, 1 (2012) 163-199"
 doi = "10.2478/agms-2013-0003"
 arxiv = "1301.3963v2"
 locator_scheme = "theorem"
-locator = "Definitions 1.3-1.4; Theorems 1.5, 1.7, 1.8; Corollary 1.9; Theorem 1.10; Sections 3-4"
+locator = "Section 1.2 and Definitions 1.3-1.4, p. 4; p. 5 (barycentric constants of complete CAT(0) spaces; two-point definition of CAT(0)); Theorem 1.5, p. 5; Theorem 1.7, p. 6; Theorem 1.8, Corollary 1.9, Theorem 1.10, p. 7; Sections 3-4, Lemmas 4.2-4.3"
 url = "https://arxiv.org/abs/1301.3963v2"
 fetched_from = "https://arxiv.org/pdf/1301.3963v2"
 fetched_at = "2026-12-22T10:29:49Z"
@@ -39,7 +39,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2, cited with its own numbering; printed page numbers equal the PDF page positions. Its Theorem 1.7 restates the spectral calculus theorem of MN14 (Theorem 1.7 there). Corollary 1.9 is stated for CAT(0) spaces; p. 5 gives the barycentric constants for complete CAT(0) spaces, which is the case used."
-cited_for = ["10", "12"]
+cited_for = ["2.4", "3.10", "4.12"]
 
 [[source]]
 id = "NS"
@@ -50,7 +50,7 @@ venue = "Compositio Math. 147 (2011) 1546-1572"
 doi = "10.1112/S0010437X11005343"
 arxiv = "1005.4084v3"
 locator_scheme = "theorem"
-locator = "Definition 4.3"
+locator = "Definition 4.1, p. 11; Definition 4.3 and the remark after it, p. 12"
 url = "https://arxiv.org/abs/1005.4084v3"
 fetched_from = "https://arxiv.org/pdf/1005.4084v3"
 fetched_at = "2026-12-22T10:29:56Z"
@@ -59,7 +59,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3, cited with its own numbering; Definition 4.3 is on printed page 12 (equal to the PDF position)."
-cited_for = ["1"]
+cited_for = ["1.1", "1.2", "3.9"]
 
 [[source]]
 id = "KT"
@@ -77,7 +77,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2 (13 Jun 2015), no venue printed; cited with its own numbering (Definition 1.1 p. 1, Theorem 1.3 p. 3)."
-cited_for = ["1", "8"]
+cited_for = ["1.1", "3.8"]
 
 [[source]]
 id = "OAI26lib"
@@ -94,4 +94,4 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Lean 4 library in the authors' own repository openai/math at commit 25d68c0 (the main branch has the same files), Apache-2.0; machine-written and not refereed; consulted as text, not built. Same work and key as in ArithmeticTensorProductFormula and its parts. Formal sources of special forms only (maps into flags, values in an ordered field, errors up to negligible quantities). The filed file:line locators were checked at this commit: SAM/Port.lean:34 Expands; SAM/Gossip.lean:94 gossip_fixed, :105 variance_gossip; SAM/Mix.lean:68 mild_decay to :79 shrink, :106 cost; SAM/Walk.lean:102 drop, :113 compare, :135 range_drop, :161 Wind.range_gap; SAM/Decouple.lean:59 decouple; SAM/Price.lean:44 variance_pair, :97 gap_shift; SAM/Hinge.lean:56 residual, :75 hinge, :90 mild; SAM/Power.lean:24 Wind.discount; XTR/Current/Fall.lean:57 fall, :72 unfold_trail, :87 lag; XTR/Current/Power.lean:23 power_law. Cite by module path and declaration name."
-cited_for = ["1", "5", "6", "7", "8", "9"]
+cited_for = ["1.1", "2.5", "2.6", "2.7", "3.8", "3.9"]
