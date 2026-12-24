@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonpositiveCurvatureAndDiscreteGroupsDictionary~2",
+  "head": "ee76a096a2f67a94c32846257df6061869e6339d",
+  "pr": 8513,
+  "folder": "NonpositiveCurvatureAndDiscreteGroupsDictionary",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review at the head the previous review read (no change since). All 15 sampled targets checked against Kha26, Rob03, Sul79, Bis25, LWW26, Qui02, FG23, Gel18, AGV14, EK24, Dav08 and KL97 at their locators; BH99 and AB08 uncertified. Adversarial table of 24 rows with computed values; 103 supplier citations resolved on main or at the open heads; the two sections added to RealSemisimpleLieGroups reviewed. Automatic checks all passed (dependency check 0 problems, section check 0 findings); Suggested.lean elaborates with sorry as the only warning; one-tactic probes close nothing; downstream probe of FG23 Theorem 1.5 elaborates. Filed text: 28 sections, no departure. Previous review's five small corrections and one format note are unrepaired and restated.",
+  "text": "b93579240f7c9793",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ee76a096a2f67a94c32846257df6061869e6339d",
+   "head": "0b642adab8279a86aef35d43d13eb3c2d622ba16",
+   "findings": 5,
+   "lines": 14,
+   "folders": [
+    "NonpositiveCurvatureAndDiscreteGroupsDictionary"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the head of #6774 has its own §5.8 \"Quaternionic hyperbolic space\" (its README, line 1132).",
+    "where": "RealSemisimpleLieGroups §5.8 renumbered by whichever of #6774 and #8513 merges second",
+    "raised": "PRREVIEW-NonpositiveCurvatureAndDiscreteGroupsDictionary~2"
+   }
+  ]
+ }
+}
