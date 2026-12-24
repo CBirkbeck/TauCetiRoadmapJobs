@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-TopologicalQuantumComputationAndBraidUniversality~2",
+  "head": "33290e363168ac57c36b1be57f5029ff5238b935",
+  "pr": 6810,
+  "folder": "TopologicalQuantumComputationAndBraidUniversality",
+  "date": "2026-12-23",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full re-review. Previous findings R01-R04 repaired, R05 partly (its modularity target is false: new R01, S matrix at A = i e^(pi i/10) computed, rows 0 and 3 equal). All 15 sampled sections checked against FLW00 (arXiv v2) and the two-eigenvalue paper (arXiv v1); 21 cross-roadmap citations resolved on main, at the open head of ModularFunctorsAndAnomalyReconstruction and in the pull request's own folders; 14 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry as the only warning. Scope: mainstream (Comm. Math. Phys. 227 and 228, 2002, verified via Crossref).",
+  "text": "850b103129350a23",
+  "supplier_gaps": "add"
+ }
+}
