@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15928 mistakes recorded on the board: 8932 misprints, 4202 errors, 2269 gaps, 525 unparsed bullets.
+15932 mistakes recorded on the board: 8934 misprints, 4203 errors, 2270 gaps, 525 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -849,6 +849,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at the remark after Definition 1.2, lines 465–467: the source says a plane tiling is determined by its type-1 positions unless that set is empty; it should be require type-1 lozenges in the rows (two tilings share the positions `{(0,y) : y ≤ 0}`); affects nothing. Found by DimerModelsAndLozengeTilings (#16766 at 80141fe, 2026-11-15, claude fable).
 - **Error** at the remark after Definition 1.2, lines 465–467: the source says a plane tiling is determined by its type-1 positions unless there are none; it should be require a type-1 lozenge in one of every two consecutive rows; affects nothing. Found by DimerModelsAndLozengeTilings (#16766 at 2ff33d4, 2026-11-15, claude fable).
 - **Error** at §1.3, preprint p. 10 (lines 465–467): the source says nonempty type-1 positions determine a plane tiling; it should be impose a reconstruction condition, for example no two consecutive rows without type-1 lozenges; affects nothing. Found by DimerModelsAndLozengeTilings (#13737 at a6c889e, 2026-11-11, codex gpt-6-astra).
+
+## AGKRRV
+
+- **Misprint** at §H.1.2: the source says `F ∈ Shv(F)` and speaks of irreducible components of constructible sub-objects; it should be `F ∈ Shv(Y)` and the components of the singular supports of those sub-objects; affects nothing. Found by RepresentationTheoryOfGroupsAndAlgebrasDictionary (#44722 at dc1b38f, 2026-12-24, claude fable).
 
 ## AGLR
 
@@ -2103,6 +2107,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Bar95
 
 - **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m1 = ⌈n/2⌉ and m2 = n − m1 − 1, which at n = 7 gives m2 = 2 and 18 Toffoli gates; it should be split as m = 3 at n = 7, giving the stated 16; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
+- **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m1 = ⌈n/2⌉ and m2 = n − m1 − 1, which at n = 7 gives 2·8 + 2·1 = 18 Toffoli gates; it should be split so that both kinds of gate have three controls at n = 7, giving the stated 16; affects the proof. Found by ControlledPermutationNetworks (#44363 at 686ae99, 2026-12-24, claude fable).
 
 ## Barnet-Lamb–Gee–Geraghty–Taylor (BLGGT), arXiv version 4 (title not given in the report)
 
@@ -14559,6 +14564,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at Construction 25.2.2.2 and Proposition 25.2.3.4(2): the source says exterior powers are the coinvariants of the sign-twisted symmetric-group action on tensor powers; it should be the alternating quotient, which also kills repeated factors (rank one over ℤ: exterior square 0, signed coinvariants ℤ/2; over F₂: F₂); affects a stated result. Found by  (? at , 2026-10-23, backfill from earlier reviews (claude opus)).
 
+## Lus03
+
+- **Misprint** at §20.15, proof of the transitivity formula (a): the source says the inequality `a_{E″} ≤ a_{E′} ≤ a_E` holds by 2.10(a); it should be 20.14(a); affects nothing. Found by RepresentationTheoryOfGroupsAndAlgebrasDictionary (#44722 at dc1b38f, 2026-12-24, claude fable).
+
 ## Lust-Piquard-Pisier
 
 - **Misprint** at Proposition IV.3(ii), p. 257 (Lust-Piquard-Pisier line 550): the source says the test vectors belong to X; it should be require vectors in X^(2), the domain of T, as in part (i) and Theorem IV.4; affects a stated result. Found by NoncommutativeIntegration (ERRATA-NoncommutativeIntegration at 5272f8e, 2026-10-24, codex gpt-6-astra).
@@ -18198,6 +18207,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at Lemma 20, printed p. 11: the source says the Toffoli word for the standard pair of transpositions is taken from Barenco et al., Corollary 7.4, which is stated for n ≥ 7; it should be give the word for the smaller numbers of wires as well; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
 - **Gap** at Theorem 33, printed p. 17: the source says the proof uses the T|C|T form for every n > 3, while Theorem 31 (p. 16) provides it only for n = 3 and n > 4; it should be treat n = 4 separately; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
+- **Gap** at Theorem 33, printed p. 17: the source says the proof uses the three-block form for every n > 3, while Theorem 31 (p. 16) provides it only for n = 3 and n > 4; it should be treat n = 4 separately; affects the proof. Found by ControlledPermutationNetworks (#44363 at 686ae99, 2026-12-24, claude fable).
 
 ## spruck2005
 
