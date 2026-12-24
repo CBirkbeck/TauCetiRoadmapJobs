@@ -44,11 +44,12 @@ Below, Layer 1 relabels and thaws traces and proves the bounce of a trampoline; 
   - *Bank* is the wallet bank of SimultaneousFeasibilityOfPrices §3.12(e), not the bank of an arena of ActivationOfProjectedProductsPartIV.
   - *Fee*: the fee of a row (ActivationOfProjectedProducts §3.6(b)), fee(u) of the scale, and "appended at fee c" (ActivationOfProjectedProducts §3.8) are three different uses.
   - *Stage*, *stock*, *draw* and *deal* name the objects of 3.8 and 5.14, not the stages of PressureLawsAndTaggedPacketsPartV or SimultaneousArithmeticRealization, nor the stocks of reels of PressureLawsAndTaggedPacketsPartIV §2.2.
+  - *Ready*, *cut* and *mask* also name the ready plans, the cut on narrow wings and the masks of PressureLawsAndTaggedPacketsPartXII; *stamp* and *receipt* the stamps and receipts of PressureLawsAndTaggedPacketsPartXI; *port*, *station* and *machine* the ports, the stations on desks and the machine game of PressureLawsAndTaggedPacketsPartV. Those are objects on desks, flows and scenes, not the readiness of 2.6, the machines of 2.4, the cuts and receipts of 5.14, the stamps, masks and ports of SimultaneousFeasibilityOfPrices §3.11 or the stations of ActivationOfProjectedProducts §1.2(a).
 - **Conventions with witnesses.**
   - *The action of permutations.* ρ(s, d) pulled back along π is ρ(πs, d), since r@d becomes (πr)@d; so π·start(s) = start(πs) carries the foot ρ(s, 0) to the foot ρ(πs, 0) (1.1, Checks).
   - *Entropy of a root symbol.* H_(start{r})(r@0; r) = e(r), the value of r@0 + r@1 on start{r} (ActivationOfProjectedProducts §4.9(b)); at e(r) = log 2 this is ≈ 0.693147.
   - *The stress at depth −1.* On start{y}, p(y@(−1)) = −e(y): a read below the start costs a negative multiple of the rate, which is the sign of the leak clause of soundness (3.8).
-- **Formal statements.** The roadmap's Lean file states, with `sorry`, the counting fact behind availability in 3.9(a): for a finite index type I with a map to a type of slots and a finite set of tickets with a map to the same slots, if every slot carries at least as many tickets as indices, some injection of I into the tickets preserves the slots. The other statements rest on traces and prices of ActivationOfProjectedProducts and on wallets of SimultaneousFeasibilityOfPrices, carriers of those roadmaps and not of the pinned libraries, and are stated in this README.
+- **Formal statements.** The roadmap's Lean file states no theorem. Its four headlines (the twelve laws at a state, soundness under every supply, the reverse estimate and the triangle) are about expeditions, stages, traces, prices and wallets, whose carriers (the traces and prices of ActivationOfProjectedProducts, the palettes and wallets of SimultaneousFeasibilityOfPrices) are not in the pinned Mathlib or Tau Ceti; its docstring names the four headlines and these missing carriers. The counting fact behind availability (a slot-preserving injection of the indices of a lot into the tickets when every slot carries enough tickets) is a step of the route of 3.9(a), not a headline.
 
 ## Layer 1: relabelling, thawing and the bounce of traces
 
@@ -74,7 +75,7 @@ Route (T1).
 - (c) From (b), every test being the pull-back along π of its pull-back along π⁻¹.
 - (d) A row based on the roots is the same for two permutations that agree there (ActivationOfProjectedProducts §5.12(a)).
 
-*Needs:* PressureLawsAndTaggedPackets §1.6.
+*Needs:* PressureLawsAndTaggedPackets §1.6; ActivationOfProjectedProducts 2.5; ActivationOfProjectedProducts 3.6; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.10; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12.
 
 Locators: OAI26lib LX/Relabel.lean (push, rootsTest_pull, chart_q, chart_lead, chart_tax, chart_inc, row, perm, perm_one, perm_mul, w_perm, z_perm, far_perm, fee_perm, frozen_perm, bill_perm, limit_perm, q_perm, p_perm, H_perm, gain_perm, perm_step, perm_start, perm_enlarge, Supported.congr, Supported.fixed, Valid.perm, Good.perm, Discount.perm, May.perm, Knows.perm); proved in the collection's Lean development.
 
@@ -83,7 +84,7 @@ Locators: OAI26lib LX/Relabel.lean (push, rootsTest_pull, chart_q, chart_lead, c
 **Checks.**
 
 - *The direction of the action.* Let π be the 3-cycle r ↦ r′ ↦ r″ ↦ r of three roots of one colour with rate log 2. Then π·start{r} = start{r′}, the foot r@0 becomes (πr)@0 = r′@0, and H_(start{r′})(r′@0; r∘π) = H_(start{r′})(r′@0; r′) = log 2 ≈ 0.693147 = H_(start{r})(r@0; r), as (b) says. Pushing roots by π while pulling tests back along π⁻¹ would pair start{r′} with the signal r∘π⁻¹ = r″, which is not live at r′@0 (it is not based on {r′}): the invariance would fail.
-- *Fixed roots.* For τ = start(s), a permutation fixing s pointwise gives π·τ = start(πs) = τ, as (d) says; a permutation moving a root of s changes the roots, so π·τ ≠ τ.
+- *Fixed roots.* For τ = start(s), a permutation fixing s pointwise gives π·τ = start(πs) = τ, as (d) says. A permutation with πs ≠ s, for instance one sending a root of s outside s, changes the roots, so π·τ ≠ τ. A permutation that permutes s within itself, such as the transposition of two roots r, r′ of s of one colour, gives π·τ = start(πs) = start(s) = τ although it moves r and r′: fixing a trace does not fix its roots one by one, and this is how a motion (4.11(a)) fixes a trace while exchanging two tickets (3.10, route).
 
 ### 1.2 Thawing
 
@@ -102,7 +103,7 @@ Route (T1).
 - (b) (a) for X@0 + f@1, with the bid of start(roots τ) for ρ(roots τ, 0) + f@1 (ActivationOfProjectedProducts §4.11(a)) furnished with X, which is known from ρ(roots τ, 0) (ActivationOfProjectedProducts §§4.9(c) and 4.11(b)).
 - (c) roots τ = s ⊔ t with t = roots τ \ s, start(roots τ) = start(s) + t and ρ(roots τ, 0) = ρ(s, 0) + ρ(t, 0); the disjoint part t does not change H (ActivationOfProjectedProducts §4.11(d)); then (b).
 
-*Needs:* PressureLawsAndTaggedPacketsPartIV §1.1.
+*Needs:* PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts 3.6; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.11.
 
 Locators: OAI26lib LX/Thaw.lean (pre, screen, screen_based, pre_taps, bill_pre, Good.thaw, Good.H_start, Good.H_origin); proved in the collection's Lean development.
 
@@ -136,7 +137,7 @@ Route (T1).
 - *First stitch, which proves (a).* Copy and forward applied to the bid u of M + z, M = A + x + f@m + y@(1 + b), give a bid u + c + ε of M + z + (x + z)@1 + (y + y_z)@(1 + b), which contains L = A + (x + z)@1 + f@m + z + y_z@(1 + b). Up applied to the bid v gives a bid v + ε of A@0 + x + f + z@1 + y_z@1, which contains R, the same test with (x + z)@0 added. From L and R are stitched A (A ≤ L, A@0 ≤ R), f@m (m ≤ m + 0), z@1 (1 ≤ 0 + 1), (x + z)@1 (1 ≤ 1 + 0) and y_z@(2 + b) (2 + b ≤ (1 + b) + 1); and x@1 lies below (x + z)@1 + z@1.
 - *(b).* ρ = τ + {f} is good for M: a fresh seat at depth m keeps a good test good (ActivationOfProjectedProducts §5.13(c)), and y is live at x + f. Take a seat z of p whose root is not a root of ρ (ActivationOfProjectedProducts §5.12(d)), σ = ρ + {z}, e = rate(fuel), e′ = rate(p). Cold bids of σ: M + z at p_ρ(M); A@0 + x + f@d + z@s at d·e + s·e′, A + x being good and priced 0 at depth 0 and a fresh seat at depth t adding t times its rate (ActivationOfProjectedProducts §5.13(c)). By (a) with u = p_ρ(M) and v = e′, σ bids p_ρ(M) + c + ε + e′ + ε for A + x@1 + f@m + z@1 + y_z@(2 + b). Down applied to the bid −m·e − e′ of A@0 + x + f@(−m) + z@(−1) gives a bid −m·e − e′ + ε of that test plus y_z@(−1 − b). The second stitch, from these two bids, gives A, x@1 (1 ≤ 1 + 0), z@0 (0 ≤ 1 − 1), f@0 (0 ≤ m − m) and y_z@1 (1 ≤ (2 + b) − (1 + b)): a bid p_ρ(M) + c + 3ε − m·e of A + x@1 + z + f + y_z@1. On σ = τ + {f, z} that test is priced p_τ(A + x@1) + p_(start{f,z})(z + f + y_z@1) (independent parts, ActivationOfProjectedProducts §4.9(d): τ is good for A + x@1, which has the depth-0 reads of A + x, and start{f, z} for z + f + y_z@1, y_z being live at z + f), and the second term is H_(start{f,z})(z + f; y_z) ≥ c − ℓ by activation. So p_τ(A + x@1) + m·e ≤ p_ρ(M) + ℓ + 3ε.
 
-*Needs:* PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1.
+*Needs:* PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts 2.3; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProducts 5.13.
 
 Locators: OAI26lib LX/Trampoline.lean (Trampoline, Bounce), LX/Bounce.lean (joint, bounce); proved in the collection's Lean development.
 
@@ -153,7 +154,7 @@ The 3-cycle relabelling of a start trace (1.1); the step of start{r} freezing r@
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §1.6. 1.2 needs PressureLawsAndTaggedPacketsPartIV §1.1. 1.3 needs PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. Every section of the layer also uses the letter calculus of ActivationOfProjectedProducts: 1.1 uses ActivationOfProjectedProducts §§2.5, 3.6, 3.7, 3.8, 4.9, 4.10, 4.11, 5.12(a) and 5.12(b); 1.2 uses ActivationOfProjectedProducts §§3.6, 3.7, 3.8, 4.9(c), 4.9(d), 4.11(a), 4.11(b) and 4.11(d); 1.3 uses ActivationOfProjectedProducts §§2.3(d), 3.7, 3.8, 4.9(d), 4.11, 5.12(d) and 5.13(c).
+1.1 needs PressureLawsAndTaggedPackets §1.6; ActivationOfProjectedProducts 2.5; ActivationOfProjectedProducts 3.6; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.10; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12. 1.2 needs PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts 3.6; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.11. 1.3 needs PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts 2.3; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProducts 5.13.
 
 ## Layer 2: machines, expeditions and readiness
 
@@ -177,7 +178,7 @@ For a shape α and a real c:
 - *Forward(α, c)*: for every seat f of fuel, x typed on α, reals t, b and every trace, T(f, α, x)@(t + b) may be appended to x@t + f@(delay·b) at fee (|t| + |b|)·c;
 - *Active(α, c)*: for every seat f of fuel and seat z of dummy(α) with different roots, vol α ≤ H_(start{f, z})(z + f; T(f, α, z)) + c.
 
-*Needs:* PressureLawsAndTaggedPackets §1.6.
+*Needs:* PressureLawsAndTaggedPackets §1.6; ActivationOfProjectedProducts 1.2; ActivationOfProjectedProducts 3.6; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 1.1.
 
 Locators: OAI26lib IPC/Machine.lean (Machine, Works, Forward, Active).
 
@@ -206,7 +207,7 @@ The *mode* of a clock mode v is place(v) for a place v and the cold mode for the
 
   where L is the number L of the scale of P, S_d the real S of d, 𝔼_t the mean over the seeds t of the roll of P (Mathlib `Finset.expect`), and the test of d is applied repetition by repetition to the labels of x and of the noise.
 
-*Needs:* §2.4; PressureLawsAndTaggedPackets §1.6; Mathlib `Finset.expect`.
+*Needs:* §2.4; PressureLawsAndTaggedPackets §1.6; Mathlib `Finset.expect`; ActivationOfProjectedProducts 1.1; ActivationOfProjectedProducts 2.3; ActivationOfProjectedProducts 3.6; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 1.1; SimultaneousFeasibilityOfPrices 1.4; SimultaneousFeasibilityOfPrices 1.5; SimultaneousFeasibilityOfPrices 1.6.
 
 Locators: OAI26lib IPC/Expedition.lean (Expedition, mode, ports, test, spent, Fresh, label, Pay), IPC/TestCast.lean (tcast, lift_zero, lift_add, lift_mono, lift_pull, lift_stitch, lift_exact, test_zero, test_add, test_mono, test_pull, test_stitch, test_exact, test_sum).
 
@@ -245,7 +246,7 @@ Comparison with the manuscript, one line each. OAI26TSF states the hypotheses of
 - The score bound for several demands on one input (p. 241), asked for inputs realized in allowed arenas, corresponds to (16), for every typed live signal on every trace with nonnegative earnings, the height of the joint input being replaced by spent(τ) and each coupon charged fee(vol src).
 - The manuscript asks all this for all sufficiently large d, averaged over systems and tiers; here there is one trace, no systems, no tiers and an arbitrary scale.
 
-*Needs:* §§2.4 and 2.5.
+*Needs:* §§2.4 and 2.5; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 1.5; SimultaneousFeasibilityOfPrices 1.6.
 
 Locators: OAI26lib IPC/Expedition.lean (Ready); for the weight in (1), lean/OAI/NumberTheory/RankCircuits/DeskTheory/API.lean (wt, the inverse of the degree of K over ℚ).
 
@@ -268,7 +269,7 @@ The *extra* of D is extra(m) = {p : Quote(m, p)}, for every menu m; offer(c) is 
 
 Comparison with the manuscript. Q7 (OAI26TSF, p. 239) asks for the closed convex hull of realized vectors over one common history, and SimultaneousFeasibilityOfPrices §1.7(c) for the convex hull of extra(m). The manuscript restricts that history (at most H primitive occurrences, y used only through decorations; the paragraph on Q7, p. 242), while a quote takes any trace with y among its roots and asks, in the cold mode, the bound in (fresh).
 
-*Needs:* §2.5; PressureLawsAndTaggedPackets §1.6.
+*Needs:* §2.5; PressureLawsAndTaggedPackets §1.6; ActivationOfProjectedProducts 3.7; SimultaneousFeasibilityOfPrices 1.1; SimultaneousFeasibilityOfPrices 1.2; SimultaneousFeasibilityOfPrices 1.4; SimultaneousFeasibilityOfPrices 1.5; SimultaneousFeasibilityOfPrices 1.7.
 
 Locators: OAI26lib IPC/Expedition.lean (Reads, type, Quote, extra).
 
@@ -284,7 +285,7 @@ The zero translator and the identity translator, each failing one of Active and 
 
 ### Dependencies
 
-2.4 needs PressureLawsAndTaggedPackets §1.6. 2.5 needs 2.4, PressureLawsAndTaggedPackets §1.6 and Mathlib `Finset.expect`. 2.6 needs 2.4 and 2.5. 2.7 needs 2.5 and PressureLawsAndTaggedPackets §1.6. Every section of the layer also uses ActivationOfProjectedProducts and SimultaneousFeasibilityOfPrices: 2.4 uses ActivationOfProjectedProducts §§1.2(a), 3.6, 3.7, 3.8, 4.11 and 5.12(c) and SimultaneousFeasibilityOfPrices §1.1; 2.5 uses ActivationOfProjectedProducts §§1.1(a), 3.6(b), 4.11 and 5.12(c) and SimultaneousFeasibilityOfPrices §§1.1, 1.4, 1.5 and 1.6; 2.6 uses ActivationOfProjectedProducts §§3.8, 4.11 and 5.12 and SimultaneousFeasibilityOfPrices §§1.5 and 1.6; 2.7 uses ActivationOfProjectedProducts §3.7 and SimultaneousFeasibilityOfPrices §§1.1, 1.2(c), 1.4 and 1.7.
+2.4 needs PressureLawsAndTaggedPackets §1.6; ActivationOfProjectedProducts 1.2; ActivationOfProjectedProducts 3.6; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 1.1. 2.5 needs 2.4; PressureLawsAndTaggedPackets §1.6; Mathlib `Finset.expect`; ActivationOfProjectedProducts 1.1; ActivationOfProjectedProducts 2.3; ActivationOfProjectedProducts 3.6; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 1.1; SimultaneousFeasibilityOfPrices 1.4; SimultaneousFeasibilityOfPrices 1.5; SimultaneousFeasibilityOfPrices 1.6. 2.6 needs 2.4 and 2.5; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 1.5; SimultaneousFeasibilityOfPrices 1.6. 2.7 needs 2.5; PressureLawsAndTaggedPackets §1.6; ActivationOfProjectedProducts 3.7; SimultaneousFeasibilityOfPrices 1.1; SimultaneousFeasibilityOfPrices 1.2; SimultaneousFeasibilityOfPrices 1.4; SimultaneousFeasibilityOfPrices 1.5; SimultaneousFeasibilityOfPrices 1.7.
 
 ## Layer 3: stages of tickets and their soundness
 
@@ -309,7 +310,7 @@ Route (T1). The tickets of a draw are pairwise distinct, so i ↦ (ticket of x_i
 
 Comparison with the manuscript. Definition 9.21 (OAI26TSF, p. 246: a port of rate r with error h, moving its read to t = ±1 costing at most tr + h) corresponds to linear tickets; the interchangeable copies of Definition 9.24 (p. 249) correspond to symmetry and draws.
 
-*Needs:* §§1.1, 2.4, 2.5 and 2.6.
+*Needs:* §§1.1, 2.4, 2.5 and 2.6; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 1.1; SimultaneousFeasibilityOfPrices 1.6; SimultaneousFeasibilityOfPrices 3.11.
 
 Locators: OAI26lib IPC/Stage.lean (Tag, Ticket, Box, tray, sites, owned, typed, buy, Ticket.Fresh, Supply, Stage, base, foot, plus, Opens, shelf, Safe, Symmetric, slide, Linear, Fueled, Absorbs, Sound, Stored, State), IPC/Box.lean (the lemmas on boxes, trays and sites), IPC/Draw.lean (Draw, box, mem_iff, card, sum_box, tray_box, pick, single, nil, dis_iff, pair, pair_box, unpair, nth, nth_sub, nth_dis), IPC/Stock.lean (stock, wanted, Enough, enough_iff); proved in the collection's Lean development.
 
@@ -343,7 +344,7 @@ Route (T1).
 - (d) The roots gain sites(a), each of height at most its toll by (b), and the earnings do not change. Safety by (c) and (9) of 2.6. Stress: tray(a) may be appended to y@(−1) + ρ(sites a, 0) at fee #a·leak by (b) summed (ActivationOfProjectedProducts §3.8(c)), and ρ(sites a, 0) is a free spectator.
 - (e) slide(x, t) and the stress have the depth-0 reads of the foot, and whether τ is good for a test depends only on its depth-0 reads and its basing (ActivationOfProjectedProducts §3.7(c)); a fresh seat at depth 0 keeps a good test good (ActivationOfProjectedProducts §5.13(c)); T(f, α, u) is live at u + f by (10) of 2.4; u and v stay live on the larger trace, and a function of two live signals is live (ActivationOfProjectedProducts §§3.8(d) and 4.11(d)).
 
-*Needs:* §§2.4, 2.5, 2.6 and 3.8; PressureLawsAndTaggedPacketsPartIV §1.1.
+*Needs:* §§2.4, 2.5, 2.6 and 3.8; PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.10; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProducts 5.13; SimultaneousFeasibilityOfPrices 3.11.
 
 Locators: OAI26lib IPC/Opens.lean (base and foot lemmas, plus_union, opens, add_supply, opens_sub, Opens.refl, Opens.sub, Opens.roots, Opens.trans), IPC/Stock.lean (inject_draw, supply_one_many, supply_many, Enough.draw, Enough.after, Supply.stock, Opens.shelf, Opens.enough, availability, Opens.bridge), IPC/Spectate.lean (buy_same, Ticket.Fresh.raw, Ticket.Fresh.live, root_in, raw, knows, free, good, q, price, p, gain, step, H, Safe.slide, Safe.plus, Safe.opens), IPC/Cargo.lean (Ticket.Fresh.ht, Ticket.Fresh.leak, Supply.leak, stress, Safe.stress, Safe.stress_plus, spent_plus, burner, Safe.burn, burn_live); proved in the collection's Lean development.
 
@@ -365,7 +366,7 @@ Route (T1). T = S.plus(c) for a supply c off roots τ; T is safe by 3.9(d).
 - *Absorption.* Old pairs by 3.9(c) on the trace with the fuel root. Fresh pairs at the supplier port of a key k by 3.9(e), (15) of 2.6 and 1.2(c): H on the large trace is at most H on start{y, x, z, f} at the test ρ of the four roots at depth 0, which has the same H as the test y + x + z + f of (15), each containing the reads of the other (a seat's signal and its root's symbol are functions of each other); the bound rate(k) + dust is the rate plus the error of the supplier stamp.
 - *Ink and earnings* stay ≥ 0. *Leak*: 3.9(d) gives p ≤ −e(y) + S.ink·leak + #c·leak = −e(y) + T.ink·leak.
 
-*Needs:* §§1.1, 1.2, 2.6, 3.8 and 3.9; Mathlib `Equiv.Perm.exists_extending_pair`.
+*Needs:* §§1.1, 1.2, 2.6, 3.8 and 3.9; Mathlib `Equiv.Perm.exists_extending_pair`; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProducts 5.13; SimultaneousFeasibilityOfPrices 3.11.
 
 Locators: OAI26lib IPC/Cargo.lean (Safe.slide_opens, Linear.opens, Safe.linear_plus_single, Safe.linear_fresh, Safe.type, Safe.burn_ticket, Absorbs.opens, absorb_at, Safe.absorb_fresh), IPC/Symmetry.lean (buy_perm, Ticket.Fresh.fixed, Motion, Switch, Symmetric.get, symmetric_of, Safe.motion_congr, Motion.restrict, Symmetric.avoiding, Motion.plus, Switch.plus, Safe.switch_fresh, pairs_split, State.opens); proved in the collection's Lean development.
 
@@ -381,7 +382,7 @@ The empty stage on start{y} (3.8); a box with one ticket at a non-native port, n
 
 ### Dependencies
 
-3.8 needs 1.1, 2.4, 2.5 and 2.6. 3.9 needs 2.4, 2.5, 2.6, 3.8 and PressureLawsAndTaggedPacketsPartIV §1.1. 3.10 needs 1.1, 1.2, 2.6, 3.8, 3.9 and Mathlib `Equiv.Perm.exists_extending_pair`. Every section of the layer also uses ActivationOfProjectedProducts and SimultaneousFeasibilityOfPrices: 3.8 uses ActivationOfProjectedProducts §§3.7, 3.8, 4.11 and 5.12 and SimultaneousFeasibilityOfPrices §§1.1, 1.6 and 3.11; 3.9 uses ActivationOfProjectedProducts §§3.7, 3.8, 4.9(d), 4.10, 4.11(d), 5.12(c) and 5.13(c) and SimultaneousFeasibilityOfPrices §3.11; 3.10 uses ActivationOfProjectedProducts §§5.12(d) and 5.13(c) and SimultaneousFeasibilityOfPrices §3.11.
+3.8 needs 1.1, 2.4, 2.5 and 2.6; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 1.1; SimultaneousFeasibilityOfPrices 1.6; SimultaneousFeasibilityOfPrices 3.11. 3.9 needs 2.4, 2.5, 2.6 and 3.8; PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.10; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProducts 5.13; SimultaneousFeasibilityOfPrices 3.11. 3.10 needs 1.1, 1.2, 2.6, 3.8 and 3.9; Mathlib `Equiv.Perm.exists_extending_pair`; ActivationOfProjectedProducts 5.12; ActivationOfProjectedProducts 5.13; SimultaneousFeasibilityOfPrices 3.11.
 
 ## Layer 4: values, wallets of stages and the translator calculus
 
@@ -405,7 +406,7 @@ Route (T1).
 - (a) Induction on the indices where z and w differ, one switch at a time; a switch permutes the tray, so the foot is fixed; the base by cancelling the tray of the draw.
 - (c) The chosen value is w(U, x′) for an opening U and a draw x′ in U.box; by 3.9(a) a draw in a common opening V links (T, x) and (U, x′), and stability carries both sides to common openings W, which are sound by 3.10, hence symmetric; (a) and the equality clause conclude.
 
-*Needs:* §§1.1, 3.8, 3.9 and 3.10.
+*Needs:* §§1.1, 3.8, 3.9 and 3.10; ActivationOfProjectedProducts 5.12.
 
 Locators: OAI26lib IPC/Orbit.lean (Ticket.sound, Switch.sound, box_swap, Switch.tray_eq, Switch.draw, Sends, partial_draw, Symmetric.draw, Sends.base), IPC/Value.lean (value, value_empty, Coherent, Coherent.join, State.value), IPC/Symmetry.lean (Motion, Switch); proved in the collection's Lean development.
 
@@ -414,7 +415,7 @@ Locators: OAI26lib IPC/Orbit.lean (Ticket.sound, Switch.sound, box_swap, Switch.
 **Checks.**
 
 - *Coherence cannot be dropped.* Let w(T, x) = #T.box, for the empty lot. At any stage the empty draw lies in every opening, and S.plus(∅) and S.plus({x}) (one fresh ticket) are openings with w = n and n + 1, n = #S.box; so the set of values has at least two elements and the chosen value depends on the choice. w is not coherent (stability fails), and (c) would fail for it.
-- *The junk value.* If S.box is not enough for l, value_S(w) = 0 for every w, whatever the values of w; no statement about wallets uses it at such a lot, the wallet's Has failing there (4.12).
+- *The junk value.* If S.box is not enough for l, value_S(w) = 0 for every w, whatever the values of w; 4.12(a) records it as the table's value at a context the wallet does not have. Of the twelve laws only invariant reads the table at such a context: it compares two values at one context, or at two contexts with the same bag of slots (SimultaneousFeasibilityOfPrices §2.9(a)), which the wallet has both or neither (its Has depends on the bag only, SimultaneousFeasibilityOfPrices §3.11(d)), and there it reads 0 ≤ 0 or 0 = 0. Every other law reads the table, if at all, only at contexts it asks to be available. A junk value that varied with the test could break invariant there; the constant 0 does not.
 
 ### 4.12 The wallet of a stage
 
@@ -444,7 +445,7 @@ Route (T1).
 - Then 4.11(c) gives (a) and (c), and (b) is (a) at the cold block with starts 0 reading g at depth 1, whose base plus starts is the foot. (d) by (b) for x paired with the tickets buy(z), whose sites are the roots of z: H at the two tests foot + tray and foot + z agree, each knowing the other (3.9(b)). The last claim of (a) is 3.9(a).
 - (e) The starts and the test of a product block are sums of pull-backs along the projections, and the read of a pair is determined coordinate by coordinate; the beam and the family of the tickets' signals determine each other through the coordinates of a, which gives the two containments, and liveness since each ticket is read in the foot; typed by (1) and (2) of 2.4 from the typed tickets.
 
-*Needs:* §§1.1, 2.4, 3.8, 3.9, 3.10 and 4.11; PressureLawsAndTaggedPackets §1.6.
+*Needs:* §§1.1, 2.4, 3.8, 3.9, 3.10 and 4.11; PressureLawsAndTaggedPackets §1.6; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 1.1; SimultaneousFeasibilityOfPrices 1.3; SimultaneousFeasibilityOfPrices 1.4; SimultaneousFeasibilityOfPrices 3.11.
 
 Locators: OAI26lib IPC/Observe.lean (read, live, sends, starts, film, showAt, film_cold, watch, price, block, watch_cold, opened, Safe.start_good, Safe.watch_valid, Safe.block_good, coherent_price), IPC/Beam.lean (left, right, zip, beam, beam_coord, beam_eq, live_beam, typed_beam, sends_beam, duo, duo_beam, solo_beam, beam_to_tray, tray_to_beam), IPC/Wire.lean (fuel, fuel_fresh, wireAt, Motion.wireAt, Safe.wireAt, channel, Safe.channel, coherent_channel, wallet, wallet_has, Model, Model.sound, Model.more, State.model, State.draw, Model.cost, Model.cold, Model.wire, Model.wire_two), IPC/Entropy.lean (Model.ent, Model.full, Model.proj, Model.two, Model.diff, Model.minusK, Model.minusI, Model.rate), IPC/Core.lean (Model.query), IPC/Fresh.lean (importTag, import_sites, import_supply, import_label, Safe.import_H), IPC/Play.lean (scene_prod, scene_pi, read_pair, film_pair, show_pair, show_noop, read_nth, film_pi), IPC/Redeem.lean (draw_owned), IPC/Split.lean (cell, live_cell, cell_pi, fuse, right_fuse); proved in the collection's Lean development.
 
@@ -453,7 +454,7 @@ Locators: OAI26lib IPC/Observe.lean (read, live, sends, starts, film, showAt, fi
 **Checks.**
 
 - *The noop block is priced 0.* For the noop block of c (starts 0, test 0) and a draw x of its slots, film(noop, x) = reveals_c(0) pulled back along read(x) = tray(box x), so watch_T(v, noop, x) is the foot read at the port of mode(v), whose value at depth 0 is 0 (ActivationOfProjectedProducts §3.7(c)); by (a) the table vanishes at the noop block, the first clause of LocalCore (SimultaneousFeasibilityOfPrices §1.3(c)) that 5.15 checks.
-- *A wire into the empty shape is 0.* For I the empty shape, labels(I) has one element, so u′ − T(f, I, u) is constant and wire_S(f; u, u′) = H(foot + f; constant) = 0 (ActivationOfProjectedProducts §4.11(c)): the law wire_nil of 5.15.
+- *A wire into the empty shape is 0.* Let S be safe and f a seat of fuel whose root is not in roots τ, so that foot + f is a foot of τ + {f} (3.9(e)). For I the empty shape, labels(I) has one element, so u′ − T(f, I, u) is constant and wire_S(f; u, u′) = H_(τ+{f})(foot + f; constant) = 0 (ActivationOfProjectedProducts §4.11(c), which gives H of a constant at a foot): the law wire_nil of 5.15, where S is a state and f = fuel(S).
 
 ### 4.13 The translator calculus, the reverse estimate and the triangle
 
@@ -477,7 +478,7 @@ Signals u, u′ into an abelian group *differ negligibly* if, in every trace and
 - (iii) For x, x′ typed on α and live at G, τ and f as in (ii): H_τ(G; x − x′) ≤ H_(τ+{f})(G + f; Tx − Tx′) + ψ + 6φ.
 - (iv) For x, x′ typed on α and live at A, z into labels(α), A, G and τ as in (c), and f as in (ii): H_τ(G; x − x′) ≤ H_(τ+{f})(G + f; z − Tx) + H_(τ+{f})(G + f; z − Tx′) + p_τ(A + z@(−1)) + ψ + 6φ.
 
-(b) and (d) are the case φ = dust, ψ = fee(vol α) of (f), by (3), (4) and (2) of 2.6 and fee(vol α) + 6·dust ≤ 7·fee(vol α).
+(b) and (d) are the case φ = dust, ψ = fee(vol α) of (f), by (3), (4) and (2) of 2.6 and fee(vol α) + 6·dust ≤ 7·fee(vol α). (c) mentions no object of D and its route uses the price laws only, so it holds for every trace τ of E, with no hypothesis on D; the Summary and (f)(iv) use it in that form.
 
 Route (T1).
 - (a) From (1), (2) and (11) of 2.4 and the calculus of appending (ActivationOfProjectedProducts §3.8(c)); H by comparison in both directions (ActivationOfProjectedProducts §4.11(c)). In (f), (a) is used under Works alone: its route uses no other clause of readiness.
@@ -493,7 +494,7 @@ Classification. (c) is the price counterpart of Ruzsa's triangle inequality in e
 
 Comparison with the manuscript. The triangle inequality for discrepancies stated after Definition 9.23 (OAI26TSF, p. 248) has its counterpart in (c)–(d), which the diagonal law of 5.15 uses; the reverse estimate, a hypothesis of the manuscript in its item "Translation of depths" (p. 241), is derived in (b) and (f) from Active.
 
-*Needs:* §§1.3, 2.4, 2.6, 3.9 and 4.12; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1.
+*Needs:* §§1.3, 2.4, 2.6, 3.9 and 4.12; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts 2.3; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.13.
 
 Locators: OAI26lib IPC/Mist.lean (Mist, refl, symm, trans, add, sub, may, H, tap, typed_zip, T_map, T_left, T_right, typed_add, typed_sub, T_add, T_sub), IPC/Split.lean (cell, live_cell, Ready.typed_cell, Ready.T_cell, Safe.wire_pi, cell_pi), IPC/Reverse.lean (Ready.trampoline, Ready.reverse, Ready.reverse_diff), IPC/Triangle.lean (stamp_good, triangle), IPC/Diagonal.lean (Ready.triangle); (a)–(e) are proved in the collection's Lean development; (f) is proved by the route written here, the library stating the ready forms (b) and (d).
 
@@ -511,7 +512,7 @@ A non-coherent function, the number of tickets of the box (4.11); the noop block
 
 ### Dependencies
 
-4.11 needs 1.1, 3.8, 3.9 and 3.10; its choice is Hilbert's (Lean's Classical.epsilon). 4.12 needs 1.1, 2.4, 3.8, 3.9, 3.10, 4.11 and PressureLawsAndTaggedPackets §1.6. 4.13 needs 1.3, 2.4, 2.6, 3.9, 4.12, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. Every section of the layer also uses ActivationOfProjectedProducts and SimultaneousFeasibilityOfPrices: 4.11 uses ActivationOfProjectedProducts §5.12(a); 4.12 uses ActivationOfProjectedProducts §§3.7(c), 3.8(d), 3.8(e), 4.9(d), 4.11 and 5.12(a) and SimultaneousFeasibilityOfPrices §§1.1, 1.3, 1.4 and 3.11; 4.13 uses ActivationOfProjectedProducts §§2.3(d), 3.8, 4.11 and 5.13(c).
+4.11 needs 1.1, 3.8, 3.9 and 3.10; ActivationOfProjectedProducts 5.12; its choice is Hilbert's (Lean's Classical.epsilon). 4.12 needs 1.1, 2.4, 3.8, 3.9, 3.10 and 4.11; PressureLawsAndTaggedPackets §1.6; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 1.1; SimultaneousFeasibilityOfPrices 1.3; SimultaneousFeasibilityOfPrices 1.4; SimultaneousFeasibilityOfPrices 3.11. 4.13 needs 1.3, 2.4, 2.6, 3.9 and 4.12; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts 2.3; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.13.
 
 ## Layer 5: cuts, deals and the twelve laws at a state
 
@@ -549,7 +550,7 @@ Route (T1).
 - (e) The state: keep tickets lie in S.box and give tickets are owned. Shelf, ink and spent by (d) and rebate ≥ 0 (weights and gains ≥ 0). The side: T.box is enough for l ⊔ m (3.9(a)), so keep(T) = T.box \ box(x) is enough for m by counting, a supply a off roots(post) completes a draw of m, and keep(T.plus a) = keep(T) ∪ a. The Models by (c) and 3.9(a). For cold prices and wires take such a side U with a draw inside keep(U) and compare on U and post(U) by the main bound and its form on the fuelled trace (4.12(a), (c)). The mint, as the slots of the give tickets are absent from S.box.
 - (f) Bookkeeping of shelves, ink, spent (the minted port has no toll), cold prices and wires.
 
-*Needs:* §§1.1, 2.6, 3.8, 3.9, 3.10, 4.11 and 4.12; PressureLawsAndTaggedPacketsPartIV §1.1.
+*Needs:* §§1.1, 2.6, 3.8, 3.9, 3.10, 4.11 and 4.12; PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.10; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 3.11.
 
 Locators: OAI26lib IPC/Cut.lean (Cut, keep, hold, foyer, tape, charge, rebate, post, Feasible, Sound, base, foot, good, ready, safe, spent), IPC/Through.lean (larger, larger_dis, through_more, through, stress, replace, linear, burn, absorb), IPC/Reflect.lean (fixed, motion, Feasible.split, symmetric, post_sound), IPC/Sides.lean (Side, supply, foyer_plus, plus, post_more, opens, feasible, post, charge), IPC/Draft.lean (Draft, State.draft, precise, spent, papers), IPC/Deal.lean (Deal, Pair, cold, wire, state, side, spent, mint, receipt), IPC/Receipt.lean (blanks, blanks_le, toll_nn, Receipt, with_mint, with_mint_extra, then_mint); proved in the collection's Lean development.
 
@@ -575,7 +576,7 @@ A *good wallet* of D is the wallet of a state of D.
 Route (T1), law by law, with 4.12 at a Model.
 - *spent ≥ 0*: (16) of 2.6 for the empty list of coupons with x constant (H of a constant is 0, no noise, S = 0, fee 0; 2.5, Checks).
 - *ink ≥ 0*: soundness.
-- *Invariance*: monotone in the test, as values of valid tests are (ActivationOfProjectedProducts §3.8(e)); reindexing by a draw with the same box and reading.
+- *Invariance*: monotone in the test, as values of valid tests are (ActivationOfProjectedProducts §3.8(e)); reindexing by a draw with the same box and reading. At a context the wallet does not have both sides are 0 (4.12(a)), the two contexts of a reindexing having the same bag of slots (SimultaneousFeasibilityOfPrices §2.9(a)) and so being available together.
 - *Local core* at a context the wallet has: value 0 at the noop block (its watch is the foot, priced 0 at depth 0 since the foot is good); the stitching inequality, by the validity of the watches and of the cold block (ActivationOfProjectedProducts §§2.3(d) and 3.8(e)); cold homogeneity (values of good tests are homogeneous, ActivationOfProjectedProducts §3.7(d)).
 - *noop*: a draw of the noop slots only adds its tray to the base.
 - *rate*: 4.12(a) and linearity.
@@ -587,7 +588,7 @@ Route (T1), law by law, with 4.12 at a Model.
 - *honors*: for every clock mode v take T and a draw a of the warm-up at v (T = S and a empty when v is cold); side = tray(T.box \ box a)~ plus the warm-up block's test read on a, so that ỹ + side is the warm-up's watch on a. When v is cold, G = tray(box), and p(stress) ≤ −e(y) + ink·leak ≤ −e(y) + H·leak (ink ≤ H, leak ≥ 0). For each fitting c and fresh lot z, the tickets buy(z), placed by the mask, read label_c(z) and form a supply, and Reads holds on T.plus since p = quotes = wallet(warm-up ⊔ A) − wallet(warm-up) (4.12(a)); realization draws the warm-up and the played context together, then adds fresh imports. The hypothesis that warm-ups have at most H slots is not used.
 - (c) The foot y is good on start{y}, p(y@(−1)) = −e(y) (ActivationOfProjectedProducts §4.9(b)), every clause on tickets is vacuous, and spent = ht(y), the start trace having no earnings; (b) by (5) of 2.6.
 
-*Needs:* §§2.4, 2.5, 2.6, 2.7, 3.8, 3.9, 3.10, 4.11, 4.12, 4.13 and 5.14.
+*Needs:* §§2.4, 2.5, 2.6, 2.7, 3.8, 3.9, 3.10, 4.11, 4.12, 4.13 and 5.14; ActivationOfProjectedProducts 2.3; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.11; SimultaneousFeasibilityOfPrices 1.3; SimultaneousFeasibilityOfPrices 1.4; SimultaneousFeasibilityOfPrices 1.5; SimultaneousFeasibilityOfPrices 1.6; SimultaneousFeasibilityOfPrices 2.9; SimultaneousFeasibilityOfPrices 3.11; SimultaneousFeasibilityOfPrices 3.12.
 
 Locators: OAI26lib IPC/Stationary.lean (Stage.State.sound, empty, empty_state, GoodWallet, Stage.State.wallet_good, Ready.start), IPC/Core.lean (noquery, reroute, State.invariant, Model.cold_q, State.core, State.noop), IPC/Entropy.lean (State.cap, State.rate), IPC/Diagonal.lean (Sound.diagonal, State.diag), IPC/Split.lean (State.wire_pi, State.wire_nil), IPC/Redeem.lean (State.with_noise, State.cash, State.spent), IPC/Honor.lean (AGREEMENT, AGREEMENT.reads, AGREEMENT.start, rest_put, AGREEMENT.quote), IPC/Mask.lean (Play, Acts, acts_iff, mask_typed, Acts.typed, mask_same, Acts.film, Acts.prod, mask_import, acts_import); proved in the collection's Lean development, (c) as empty_state with the spent height of the start trace.
 
@@ -604,7 +605,7 @@ The idle cut and composed receipts (5.14); the diag arithmetic at rate 1, error 
 
 ### Dependencies
 
-5.14 needs 1.1, 2.6, 3.8, 3.9, 3.10, 4.11, 4.12 and PressureLawsAndTaggedPacketsPartIV §1.1. 5.15 needs 2.4, 2.5, 2.6, 2.7, 3.8, 3.9, 3.10, 4.11, 4.12, 4.13 and 5.14. Every section of the layer also uses ActivationOfProjectedProducts and SimultaneousFeasibilityOfPrices: 5.14 uses ActivationOfProjectedProducts §§3.8, 4.9(d), 4.10, 4.11 and 5.12(d) and SimultaneousFeasibilityOfPrices §3.11; 5.15 uses ActivationOfProjectedProducts §§2.3(d), 3.7, 3.8, 4.9(b) and 4.11 and SimultaneousFeasibilityOfPrices §§1.3, 1.4, 1.5, 1.6, 2.9, 3.11 and 3.12.
+5.14 needs 1.1, 2.6, 3.8, 3.9, 3.10, 4.11 and 4.12; PressureLawsAndTaggedPacketsPartIV §1.1; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.10; ActivationOfProjectedProducts 4.11; ActivationOfProjectedProducts 5.12; SimultaneousFeasibilityOfPrices 3.11. 5.15 needs 2.4, 2.5, 2.6, 2.7, 3.8, 3.9, 3.10, 4.11, 4.12, 4.13 and 5.14; ActivationOfProjectedProducts 2.3; ActivationOfProjectedProducts 3.7; ActivationOfProjectedProducts 3.8; ActivationOfProjectedProducts 4.9; ActivationOfProjectedProducts 4.11; SimultaneousFeasibilityOfPrices 1.3; SimultaneousFeasibilityOfPrices 1.4; SimultaneousFeasibilityOfPrices 1.5; SimultaneousFeasibilityOfPrices 1.6; SimultaneousFeasibilityOfPrices 2.9; SimultaneousFeasibilityOfPrices 3.11; SimultaneousFeasibilityOfPrices 3.12.
 
 ## Downstream consumers
 

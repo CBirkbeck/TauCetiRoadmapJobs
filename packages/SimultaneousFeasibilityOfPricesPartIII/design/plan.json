@@ -32,6 +32,7 @@
       "roadmap:ActivationOfProjectedProducts §3.6",
       "roadmap:ActivationOfProjectedProducts §3.7",
       "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
       "roadmap:ActivationOfProjectedProducts §4.10",
       "roadmap:ActivationOfProjectedProducts §4.11",
       "roadmap:ActivationOfProjectedProducts §5.12"
@@ -72,7 +73,7 @@
       {
        "name": "fixed roots",
        "kind": "degenerate",
-       "statement": "π fixing s gives π·start(s) = start(s); moving a root of s changes the roots"
+       "statement": "π fixing s pointwise gives π·start(s) = start(s); πs ≠ s (a root of s sent outside s) changes the roots; π permuting s within itself (a transposition of two roots of s of one colour) still gives π·start(s) = start(πs) = start(s), as a motion (4.11(a)) fixes a trace while exchanging tickets"
       }
      ]
     },
@@ -92,6 +93,7 @@
      },
      "prerequisites": [
       "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:ActivationOfProjectedProducts §3.6",
       "roadmap:ActivationOfProjectedProducts §3.7",
       "roadmap:ActivationOfProjectedProducts §3.8",
       "roadmap:ActivationOfProjectedProducts §4.9",
@@ -130,6 +132,7 @@
       "roadmap:PressureLawsAndTaggedPackets §1.6",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
       "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:ActivationOfProjectedProducts §3.7",
       "roadmap:ActivationOfProjectedProducts §3.8",
       "roadmap:ActivationOfProjectedProducts §4.9",
       "roadmap:ActivationOfProjectedProducts §4.11",
@@ -184,6 +187,8 @@
       "roadmap:PressureLawsAndTaggedPackets §1.6",
       "roadmap:SimultaneousFeasibilityOfPrices §1.1",
       "roadmap:ActivationOfProjectedProducts §1.2",
+      "roadmap:ActivationOfProjectedProducts §3.6",
+      "roadmap:ActivationOfProjectedProducts §3.7",
       "roadmap:ActivationOfProjectedProducts §3.8",
       "roadmap:ActivationOfProjectedProducts §4.11",
       "roadmap:ActivationOfProjectedProducts §5.12"
@@ -244,7 +249,9 @@
       "roadmap:SimultaneousFeasibilityOfPrices §1.5",
       "roadmap:SimultaneousFeasibilityOfPrices §1.6",
       "roadmap:ActivationOfProjectedProducts §1.1",
+      "roadmap:ActivationOfProjectedProducts §2.3",
       "roadmap:ActivationOfProjectedProducts §3.6",
+      "roadmap:ActivationOfProjectedProducts §3.8",
       "roadmap:ActivationOfProjectedProducts §4.11",
       "roadmap:ActivationOfProjectedProducts §5.12"
      ],
@@ -326,6 +333,7 @@
       "roadmap:SimultaneousFeasibilityOfPrices §1.1",
       "roadmap:SimultaneousFeasibilityOfPrices §1.2",
       "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
       "roadmap:SimultaneousFeasibilityOfPrices §1.7",
       "roadmap:ActivationOfProjectedProducts §3.7"
      ],
@@ -586,7 +594,7 @@
       {
        "name": "wire into the empty shape",
        "kind": "degenerate",
-       "statement": "u′ − T(f, I, u) constant, wire 0"
+       "statement": "at a safe stage and a fuel seat off roots τ, u′ − T(f, I, u) is constant and H of a constant at the foot foot + f is 0, so the wire is 0"
       }
      ]
     },
@@ -598,7 +606,7 @@
      "hypotheses": [
       "D ready",
       "(b), (d): vol α ≤ H, typed live signals, τ good for G, root of f not in roots τ",
-      "(c): A@0 = A, τ good for A + z, x, x′ live at A",
+      "(c): A@0 = A, τ good for A + z, x, x′ live at A; (c) needs no hypothesis on D, its route using the price laws only, and holds for every trace of E",
       "(e): S safe, u typed, u, v live at the foot"
      ],
      "locator": {
@@ -819,6 +827,7 @@
      "prerequisites": [
       "target:2.5",
       "target:3.8",
+      "target:4.12",
       "roadmap:ActivationOfProjectedProducts §4.9"
      ],
      "api": [],
