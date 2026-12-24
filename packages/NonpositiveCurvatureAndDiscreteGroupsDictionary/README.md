@@ -125,7 +125,11 @@ Cartan involution, and Coxeter systems.
   maps faces onto faces in both directions. Mathlib's complexes have no empty face; a *panel* of a
   `d`-dimensional complex is a set of `d` vertices of a face with `d + 1` vertices, which for `d = 0`
   is the empty set (5.1). Witness: the complex with two vertices and no edge has dimension `0`, one
-  panel and two chambers, the Coxeter complex of the group of order two.
+  panel and two chambers, the Coxeter complex of the group of order two. A *subcomplex* of a complex
+  `Δ` on `ι`, such as an apartment (6.1), is a Mathlib `PreAbstractSimplicialComplex ι` whose faces
+  are faces of `Δ` (its order `≤`); it need not contain every vertex of `Δ` (a line in a tree does
+  not), so it is not an `AbstractSimplicialComplex ι`, and it is read as a complex on the subtype of
+  its vertices, where the notions of 5.1 apply to it.
 - **Coxeter systems.** `(W, S)` is Mathlib's `CoxeterSystem` for a `CoxeterMatrix` on `S`;
   standard parabolic subgroups `W_J` are Tau Ceti's `CoxeterSystem.parabolic`. The Weyl distance of
   the Coxeter complex is `δ(w, w′) = w⁻¹w′` (Dav08, §18.1, Example 18.1.3).
@@ -625,7 +629,7 @@ API, proved here unless cited:
 - Cited, not proved here: for a non-elementary geometrically finite discrete group of isometries
   of real hyperbolic space (2.3), `m_Γ` is finite, has full support on the nonwandering set, and its
   normalization is the unique measure of maximal entropy of the geodesic flow (Kha26, §2.3, p. 8,
-  which states it for rank-one symmetric spaces under its standing hypothesis, end of §2.1, that `Γ`
+  which states it for real hyperbolic space under its standing hypothesis, end of §2.1, that `Γ`
   is non-elementary and geometrically finite). Sullivan's construction of the invariant measure from
   an invariant conformal density is Sul79, §4, Proposition 11 and Corollary 12. For `Γ` cocompact and
   torsion-free in `Isom(ℍⁿ)`, the normalized measure `m_Γ/m_Γ(GX/Γ)`, on the unit sphere bundle of
@@ -841,8 +845,13 @@ displacement).
 Let `G` be as in the Conventions, `Γ ≤ G` a discrete subgroup and `‖·‖` a norm on `𝔞`. For an open
 cone `C ⊆ 𝔞`, let `τ_C = inf {s ∈ ℝ : Σ_{γ ∈ Γ, μ(γ) ∈ C} e^{−s‖μ(γ)‖} < ∞} ∈ [−∞, ∞]` be the abscissa
 of convergence. Quint's *growth indicator function* is `ψ_Γ(u) = ‖u‖ · inf_{C ∋ u} τ_C`, the infimum
-over open cones containing `u`, for `u ≠ 0`, and `ψ_Γ(0) = 0`; it takes values in `[−∞, ∞)` (LWW26,
-§2.2, p. 9; Qui02, §III.1.2).
+over open cones containing `u`, for `u ≠ 0`, and `ψ_Γ(0) = 0` (LWW26, §2.2, p. 9; Qui02, §III.1.2).
+It takes values in `[−∞, ∞)`, since every `τ_C` is at most the abscissa of convergence of the series
+over all of `Γ`, which is less than `∞`: `K` is compact, so `Γ` acts properly discontinuously on `G/K`; as
+`‖μ(γ)‖` is at least a constant `c > 0` times `d(o, γ·o)`, the number of `γ` with `‖μ(γ)‖ ≤ R` is at
+most a constant times the volume of a ball of radius `R/c + 1` in `G/K`, which grows at most
+exponentially in `R` because `G/K` is a homogeneous Riemannian manifold, so its Ricci curvature is
+bounded below.
 
 API, proved here:
 
@@ -851,9 +860,9 @@ API, proved here:
   `L_Γ ∖ {0}` contains infinitely many `μ(γ)`, so its series diverges for `s < 0`. Hence
   `{ψ_Γ > −∞} = L_Γ` (LWW26, §2.2).
 - `ψ_Γ` is upper semicontinuous on `𝔞 ∖ {0}`: if `u ∈ C`, then `ψ_Γ(u′) ≤ ‖u′‖τ_C` for `u′ ∈ C`.
-  At `0` it is upper semicontinuous when `ψ_Γ` is bounded above on the unit sphere, since
-  `ψ_Γ(u′) = ‖u′‖ψ_Γ(u′/‖u′‖)`; for semisimple `G` this follows from the cited bound `ψ_Γ ≤ 2ρ`
-  below.
+  At `0` it is upper semicontinuous because `ψ_Γ` is bounded above on the unit sphere, by the
+  abscissa of convergence of the series over all of `Γ`, and `ψ_Γ(u′) = ‖u′‖ψ_Γ(u′/‖u′‖)`; for
+  semisimple `G` the cited bound `ψ_Γ ≤ 2ρ` below bounds it too.
 - `ψ_Γ` does not depend on the norm: as `C` shrinks to the ray of `u`, the ratio of two norms on
   `μ(γ) ∈ C` tends to their ratio at `u`.
 - Cited, not proved here: for `G` semisimple, `ψ_Γ ≤ 2ρ`, with `ρ` the half sum of the positive
@@ -1335,8 +1344,8 @@ API, proved here unless cited:
   and "hyperbolic" for finite, locally finite and other buildings is not the classification by type
   used here.
 
-*Needs:* §§5.1, 5.2, 5.3, 5.4 and 5.5; Mathlib `CoxeterSystem`; Tau Ceti
-`PreAbstractSimplicialComplex.SimplicialMap`; ArithmeticKTheory §3.2 and
+*Needs:* §§5.1, 5.2, 5.3, 5.4 and 5.5; Mathlib `CoxeterSystem`, `PreAbstractSimplicialComplex`; Tau
+Ceti `PreAbstractSimplicialComplex.SimplicialMap`; ArithmeticKTheory §3.2 and
 DistanceRegularGraphsCodesAndPolygons Layer 8 (for the second and third Checks only).
 
 **Checks.**
@@ -1502,13 +1511,22 @@ API, proved here unless cited:
   changes between overlapping charts are restrictions of elements of `W_aff` (EB4).
 - Apartments are closed geodesically convex subsets isometric to `E`: geodesic segments of `X` are
   unique, and the image under a chart of a segment of `E` is one.
-- Cited, not proved here: the Bruhat–Tits building of ReductiveGroupsPartII §RG2.2.1, with the
-  translates of its standard apartment, is a Euclidean building modelled on the apartment of
-  ReductiveGroupsPartII §RG2.1.4; that section proves the building axioms in its own form.
+- Cited, not proved here: the Bruhat–Tits building `B(G, K)` of ReductiveGroupsPartII §RG2.2.1 is a
+  Euclidean building modelled on its apartment `A` with the affine Weyl group `W_a` of
+  ReductiveGroupsPartII §RG2.1.4, the group generated by the wall reflections, for the atlas of the
+  maps `g ∘ j ∘ w`, with `j : A → B(G, K)` the embedding of the standard apartment, `w ∈ W_a` and `g`
+  in the subgroup of `G(K)` generated by the root subgroups `U_a(K)`; ReductiveGroupsPartII §RG2.2.1
+  proves the building axioms in its own form. Each element of a root subgroup fixes a half-apartment
+  of `j(A)` pointwise, so this subgroup preserves types and the central coordinate, and by those
+  axioms and the description of fixers in ReductiveGroupsPartII §RG2.2.2 it carries `j(A)` onto
+  every apartment: the images of the charts are all the translates `g·j(A)`, `g ∈ G(K)`. The maps
+  `g ∘ j` for all `g ∈ G(K)` do not form an atlas: for `GL₂` and `g = diag(ϖ, 1)`, which normalizes
+  the diagonal torus, `j⁻¹ ∘ g ∘ j` is a translation that moves each vertex of the tree to a
+  neighbour, not an element of `W_a`, against (EB4), as in the second Check.
 
 *Needs:* §5.5; CATZeroSpacesPartII §§1.1 and 2.1; Tau Ceti `TauCeti.IsCATZeroSpace`; Mathlib
-`AffineIsometryEquiv`, `Isometry`, `InnerProductGeometry.angle`; ReductiveGroupsPartII §§RG2.1.4 and
-RG2.2.1 (for the cited item only).
+`AffineIsometryEquiv`, `Isometry`, `InnerProductGeometry.angle`; ReductiveGroupsPartII §§RG2.1.4,
+RG2.2.1 and RG2.2.2 (for the cited item only).
 
 **Checks.**
 
@@ -1573,7 +1591,7 @@ quadrants of `ℝ²` and sectors of type `Ã₂`.
 ### Dependencies
 
 7.1 uses 5.5, and also CATZeroSpacesPartII §§1.1 and 2.1; its cited item uses ReductiveGroupsPartII
-§§RG2.1.4 and RG2.2.1. 7.2 uses 5.5 and 7.1, and also
+§§RG2.1.4, RG2.2.1 and RG2.2.2. 7.2 uses 5.5 and 7.1, and also
 ReflectionInvariantTheory §3.1.
 
 ## Downstream consumers
@@ -1631,8 +1649,9 @@ It leaves the following to the roadmaps named:
   representations are HigherTeichmullerTheoryDictionary Layer 4.
 - Symmetric spaces and their discrete subgroups are RealSemisimpleLieGroups Layer 5; the Jordan
   decomposition and the Jordan projection are RealSemisimpleLieGroups §2.6, and the spectral radius
-  formula `λ(g) = lim_{n→∞} μ(gⁿ)/n` is RealSemisimpleLieGroups §5.8. Both are stated there in that
-  roadmap's generality, connected Lie groups with semisimple Lie algebra and any centre.
+  formula `λ(g) = lim_{n→∞} μ(gⁿ)/n` is RealSemisimpleLieGroups §5.8. The first is stated there for
+  connected Lie groups with semisimple Lie algebra and any centre, the second for those that carry a
+  `CartanInvolution` datum, whose centre is then finite (RealSemisimpleLieGroups §2.2).
 - Lattices are Tau Ceti's `Subgroup.IsLattice` with ProbabilisticAndMetricNumberTheory §4.9a; closed
   subgroups of finite covolume and the Chabauty space are LatticesInLieGroups §§1.1 and 2.2, on the
   Fell topology of RandomClosedSetsAndBooleanModels §1.1.
@@ -1682,7 +1701,8 @@ strongly transitive action, Davis's CAT(0) metric) are cited remarks.
   absolute value of a complete nonarchimedean `K`, under `IsUltrametricDist K`; over `ℝ` it is not
   the modulus, and the norm of `ℂ` is used there), `exteriorPower.map`, `Projectivization`,
   `spectralRadius`.
-- Combinatorics and geometry: `AbstractSimplicialComplex`, `SimpleGraph.Connected`,
+- Combinatorics and geometry: `AbstractSimplicialComplex`, `PreAbstractSimplicialComplex` (for
+  subcomplexes), `SimpleGraph.Connected`,
   `SimpleGraph.dist`, `SimpleGraph.degree`, `AffineIsometryEquiv`, `EuclideanGeometry.reflection`,
   `InnerProductGeometry.angle`.
 
@@ -1762,7 +1782,7 @@ compactness, the Hausdorff property, continuity of conjugation, the closed sets
 - HyperbolicDynamicsAndThermodynamicFormalism §9.3 (geodesic flows) and §10.4 (in a cited remark).
 - ProbabilisticAndMetricNumberTheory §4.9a (the invariant probability of a lattice quotient).
 - ReflectionInvariantTheory §3.1 (chambers of finite reflection groups).
-- ReductiveGroupsPartII §§RG2.1.4, RG2.2.1 and RG2.2.4, ArithmeticKTheory §3.2 and
+- ReductiveGroupsPartII §§RG2.1.4, RG2.2.1, RG2.2.2 and RG2.2.4, ArithmeticKTheory §3.2 and
   DistanceRegularGraphsCodesAndPolygons Layer 8 (instances in Checks, in the second API item of 5.2
   and in the cited item of 7.1).
 
