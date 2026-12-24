@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "scope_check",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartIII~1",
+  "head": "ceecbcd15ebd53adb5105df4ba36484cf38732c7",
+  "pr": 8415,
+  "folder": "PressureLawsAndTaggedPacketsPartIII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "Step 0 failed on one headline: 4.10(b), layer structures and Local_p at every prime (Summary headline 4), is not carried by OAI26lib, whose Layers, Local, layers and encoderLocal take the prime two only (Sharp/Layers.lean, W/Layers.lean; no other file of the library at commit 25d68c0 states them at another prime), and no refereed source states it; maintainers' decision 1 was weighed and covers the other three headlines (realize_filter and compact, Pool.arena and arena, worldRules, tagRules and wapi_of_prism, prismAPI, all opened in OAI26lib) but not this one. Automatic checks at this head all passed; I reran the dependency check (0 problems), the section check (0 findings) and the elaboration of Suggested.lean (sorry the only warning). No other step is reported, as step 0 requires.",
+  "text": "ab47e99eaefc1179",
+  "supplier_gaps": "add"
+ }
+}
