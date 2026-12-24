@@ -256821,10 +256821,42 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44570#issuecomment-8029830448"
+  },
+  {
+   "kind": "gap",
+   "source": "GN",
+   "locator": "Theorem 8.21, printed page 52",
+   "says": "every map from a small subset of an internal set A into an internal set B extends to an internal map A → B",
+   "should": "assumed that B is nonempty or A is empty",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "NonstandardExtensionsAndTransfer",
+   "job": "RT-NonstandardExtensionsAndTransfer~2a",
+   "board_pr": 44570,
+   "head": "6866b3d",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44570#issuecomment-8029876792"
+  },
+  {
+   "kind": "misprint",
+   "source": "DGL",
+   "locator": "Proposition 2.67(2), printed page 19",
+   "says": "\"then then\" before the conclusion",
+   "should": "a single \"then\"",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "NonstandardExtensionsAndTransfer",
+   "job": "RT-NonstandardExtensionsAndTransfer~2a",
+   "board_pr": 44570,
+   "head": "6866b3d",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44570#issuecomment-8029876792"
   }
  ],
- "scanned_to": "2026-12-24T10:31:09Z",
- "updated": "2026-12-24T10:32:34Z",
+ "scanned_to": "2026-12-24T10:32:55Z",
+ "updated": "2026-12-24T10:46:42Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
