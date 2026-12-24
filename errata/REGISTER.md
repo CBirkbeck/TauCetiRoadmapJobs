@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15932 mistakes recorded on the board: 8934 misprints, 4203 errors, 2270 gaps, 525 unparsed bullets.
+15933 mistakes recorded on the board: 8934 misprints, 4203 errors, 2271 gaps, 525 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4250,6 +4250,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## BRI16
 
 - **Gap** at Lemma 2.9.1 (2), p. 26: the source says the integer is chosen from the nilpotent functions over `k`, and compatibility with field extension then gives geometric reducedness; it should be chosen from the nilpotents over the perfect closure (`Y^(p²) = tX^(p²)`, `t ∉ k^p`, is reduced and its first Frobenius image is not geometrically reduced); affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFieldsPartII (#44669 at d786a40, 2026-12-24, claude fable).
+- **Gap** at Lemma 2.9.1 (2), printed page 26: the source says the Frobenius image is reduced once `pⁿ` exceeds the nilpotency index of the nilradical over `k`, then invokes compatibility with field extensions; it should be the index after extension to a perfect field (for `Y^(p²) = tX^(p²)`, `t ∉ k^p`, the ring is reduced and `n = 1` fails); affects the proof. Found by DivisorClassesOnSurfacesOverFiniteFieldsPartII (#44669 at d786a40, 2026-12-24, claude fable).
 
 ## Brinon-Conrad
 
