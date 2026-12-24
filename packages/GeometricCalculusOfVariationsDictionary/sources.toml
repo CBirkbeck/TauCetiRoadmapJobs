@@ -402,3 +402,21 @@ licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
 cited_for = ["3.3", "3.4"]
+
+[[source]]
+id = "MarquesNeves2018"
+authors = "Fernando C. Marques, André Neves"
+title = "Morse index of multiplicity one min-max minimal hypersurfaces"
+year = 2018
+arxiv = "1803.04273v2"
+locator_scheme = "section"
+locator = "Section 5 (the boundary map as a two-sheeted cover; Claim 5.2 and its isoperimetric step for small mod-two cycles)"
+url = "https://arxiv.org/abs/1803.04273v2"
+fetched_from = "https://arxiv.org/pdf/1803.04273v2"
+fetched_at = "2026-12-24T18:22:36Z"
+sha256 = "159e5f75171c25d0935d16674518aeb7f58b8a6bec236947e93513a800355232"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-24"
+version_note = "arXiv v2 (2019), the version read; Zhou2020 cites v1, Section 5"
+cited_for = ["3.3", "3.4"]

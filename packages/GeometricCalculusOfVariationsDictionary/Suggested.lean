@@ -49,10 +49,14 @@ The headline theorems not statable at the pins are:
   metric is scaled by `c²`, and `ω₁(S^{n+1}) ≤ |Sⁿ|`. It lacks the same carriers, and the
   cohomological sweepouts of README 3.4 are defined through the class of that double cover;
 * README 1.8, the area formula and the boundary of the graph current of a Lipschitz `Q`-valued
-  map (De Lellis–Spadaro 2015, Corollary 1.11 and Theorem 2.1). It lacks the graph current: the
-  pushforward, along the Lipschitz graph maps of the pieces, of the restriction of the integration
-  current to measurable sets, which are not normal currents; Tau Ceti's
-  `Distribution.lipschitzPushforward` is defined for normal currents with compact support.
+  map (De Lellis–Spadaro 2015, Corollary 1.11 and Theorem 2.1). It lacks the graph current as a
+  defined object: the locally finite sum, over a decomposition of the domain into bounded
+  measurable pieces on which the map splits into Lipschitz branches, of the currents of the
+  branches, with its independence of the decomposition. Each term is available: Tau Ceti's
+  `Distribution.exists_isIntegerRectifiable_of_bilipschitz` gives the integer-rectifiable current
+  of a map Lipschitz on `ℝ^m` and antilipschitz on a measurable set of finite volume, as a graph
+  map is, acting by the pullback integral over that set; `Distribution.lipschitzPushforward` is
+  defined for normal currents with compact support only.
 
 The definitions are those these statements mention: the `Q`-point of a tuple, Almgren's metric
 `G` and the ordered values of a `Q`-point of `ℝ` (README 1.1); strong differentiability of a
@@ -224,10 +228,10 @@ theorem integralFunctional_le_relaxedFunctional {n : ℕ} {p : ℝ≥0∞} [Fact
 
 /-! ## Layer 6: Inner variations -/
 
-/-- 6.2 **The first inner variation of `∫ F(Du)`.** Let `F` be of class `C¹` on `n × N` matrices,
-`u : Ω → ℝ^N` Lipschitz on an open `Ω ⊆ ℝⁿ`, `ξ` a smooth vector field with compact support in
-an open `D` whose closure is a compact subset of `Ω`, and `Ψ_t(x) = x + t ξ(x)`. Then
-`t ↦ ∫_D F(D(u ∘ Ψ_t))` is differentiable at `0`, with derivative
+/-- 6.2 **The first inner variation of `∫ F(Du)`.** Let `F` be of class `C¹` on the linear maps
+`ℝⁿ → ℝ^N` (the matrices `ℝ^(N×n)`), `u : Ω → ℝ^N` Lipschitz on an open `Ω ⊆ ℝⁿ`, `ξ` a smooth
+vector field with compact support in an open `D` whose closure is a compact subset of `Ω`, and
+`Ψ_t(x) = x + t ξ(x)`. Then `t ↦ ∫_D F(D(u ∘ Ψ_t))` is differentiable at `0`, with derivative
 `∫_D (∂F(Du)[Du Dξ] - F(Du) div ξ) = -∫_D ∑_{i,j} T_{ji} ∂ᵢ ξⱼ`, where
 `T = F(Du) I - Duᵀ ∂F(Du)` is the energy–momentum tensor (Chan–Fernández-Real–Figalli–Serra 2026,
 Section 3.1, for the convention `u ∘ Ψ_t`). For small `|t|` the map `Ψ_t` carries `D` onto `D`, so

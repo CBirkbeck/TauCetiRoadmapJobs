@@ -221,10 +221,11 @@ in 1.8). Prove:
   for some x₀ ∈ B and i, j, then f = [[f_K]] + [[f_L]] for Lipschitz K- and L-valued maps,
   K + L = Q, with Lipschitz constants at most Lip(f) and disjoint supports at every point
   (DeLellisSpadaro2011 Proposition 1.6).
-- *Decomposition.* For Lipschitz f on a measurable M ⊆ ℝ^m there are a countable partition of M
-  into bounded measurable sets M_k and Lipschitz f_i^k : M_k → ℝⁿ with f = Σ_i [[f_i^k]] on M_k,
-  Lip(f_i^k) ≤ Lip(f), and on each M_k two sheets either coincide identically or never meet
-  (DeLellisSpadaro2015 Lemma 1.1 (a)–(b); route: induction on Q through the splitting above).
+- *Decomposition.* If f is Lipschitz on a measurable M ⊆ ℝ^m, then M splits into countably many
+  disjoint bounded measurable pieces M_k, on each of which f = Σ_i [[f_i^k]] for maps
+  f_i^k : M_k → ℝⁿ with Lip(f_i^k) ≤ Lip(f), any two of which either agree everywhere on M_k or
+  take different values at every point of M_k (DeLellisSpadaro2015 Lemma 1.1 (a)–(b); route:
+  induction on Q through the splitting above).
 - *Lipschitz extension.* For all m and Q there is a constant C = C(m, Q), the same for every n,
   such that every map f from a set B ⊆ ℝ^m to A_Q(ℝⁿ) that is K-Lipschitz for G on B (K ≥ 0)
   agrees on B with a C K-Lipschitz map f̄ : ℝ^m → A_Q(ℝⁿ), which, when B is nonempty, satisfies
@@ -414,7 +415,12 @@ differentials being those of 1.6 almost everywhere. It is an integer-rectifiable
 Ω × ℝⁿ of locally finite mass (GeometricCurrents §G2; on a Euclidean open set Tau Ceti's
 `Distribution.IsIntegerRectifiable`), independent of the decomposition, with carrier the graph,
 multiplicity #{i : f_i(x) = y} at (x, y) and the orientation induced from Ω (DeLellisSpadaro2015
-Definitions 1.3, 1.6 and 1.10 and Proposition 1.4). Prove:
+Definitions 1.3, 1.6 and 1.10 and Proposition 1.4). Each term of the sum is an integer-rectifiable
+current at the pins: the pieces Ω_k of 1.3 are bounded, f_i^k extends to a Lipschitz map on ℝ^m
+(Mathlib `LipschitzOnWith.extend_real`, component by component), and the graph map of the
+extension is Lipschitz on ℝ^m and antilipschitz with constant 1, so Tau Ceti
+`Distribution.exists_isIntegerRectifiable_of_bilipschitz` gives a current acting on ω by the
+integral over Ω_k above. Prove:
 
 - *Area formula.* ‖G_f‖ is the image of Σ_i J f_i dx under the graph maps, where
   `J f_i = √det(I + Df_iᵀ Df_i)` is the graph Jacobian of GeometricMeasureTheory §2.2; in
@@ -438,7 +444,9 @@ Definitions 1.3, 1.6 and 1.10 and Proposition 1.4). Prove:
 - Its associated varifold is the graph varifold of 1.7: multiplicity one on each diagonal.
 
 *Needs:* §§1.3, 1.6 and 1.7; GeometricCurrents §G2 (integer-rectifiable currents, push-forward,
-mass); GeometricCurrents §G6.1 (associated varifold); GeometricMeasureTheory §2.2 (graph Jacobian).
+mass); GeometricCurrents §G6.1 (associated varifold); GeometricMeasureTheory §2.2 (graph Jacobian);
+Tau Ceti `Distribution.exists_isIntegerRectifiable_of_bilipschitz`; Mathlib
+`LipschitzOnWith.extend_real`.
 
 ### 1.9 Regular and singular points
 
@@ -644,7 +652,12 @@ A map u ∈ W^(1,2)(Ω, A_Q) is Dir-minimizing if Dir(u, Ω′) ≤ Dir(v, Ω′
 definition applies to special Q-points (2.2), where competitors may pass through the collapsed
 values Q[[y]] shared by the two signs (DeLellisSpadaro2011, the definition after Definition 0.7;
 DeLellisHirschMarcheseStuvard2022 Definition 6.2; DeLellisHirschMarcheseSpolaorStuvard2026 Section 3,
-Theorem 3.7 for the local form). Prove that equivalently Dir(u, Ω′) ≤ Dir(v, Ω′) for every such Ω′
+Theorem 3.7 for the local form). De Lellis–Spadaro state the condition on a bounded open Ω with
+Lipschitz boundary itself, with competitors having the trace of u on ∂Ω: a map minimizing in that
+sense on Ω is Dir-minimizing in the sense above, by the gluing below run on Ω in place of Ω″, and u
+is Dir-minimizing in the sense above exactly when its restriction to each bounded open Ω′ ⋐ Ω with
+Lipschitz boundary minimizes in their sense on Ω′, so their interior results (DeLellisSpadaro2011
+Theorem 3.15, used in 2.4) apply on each such Ω′. Prove that equivalently Dir(u, Ω′) ≤ Dir(v, Ω′) for every such Ω′
 and every v ∈ W^(1,2)(Ω′, A_Q) equal to u outside a compact subset of Ω′: such v have the trace of
 u (2.1); conversely, given v with the trace of u on ∂Ω′ and Ω′ ⋐ Ω″ ⋐ Ω, the map equal to v on Ω′
 and to u on Ω″ ∖ Ω′ is in W^(1,2)(Ω″, A_Q), because each G(v, T) − G(u, T) lies in W^(1,2)_0(Ω′)
@@ -788,8 +801,9 @@ the converse clause of the constancy theorem modulo p (GeometricCurrents §G4l).
 
 both spaces with the flat topology (GeometricCurrents §G4h), is a two-sheeted covering map
 (Mathlib `IsCoveringMap`) whose fibre over ∂U is {U, U + [[M]]} and whose deck transformation is
-U ↦ U + [[M]] (Zhou2020 Section 5; its Introduction and Section 1 credit the double cover to
-Marques–Neves). Route: ∂ is continuous and onto by GeometricCurrents §G4h; two fillings of one
+U ↦ U + [[M]] (Zhou2020 Section 5, whose Introduction and Section 1 credit the double cover to
+Marques–Neves; MarquesNeves2018 Section 5, to which Zhou2020 refers for it; both write the base as
+Z_n(M; ℤ/2), which 3.4 compares with B_n(M; ℤ/2)). Route: ∂ is continuous and onto by GeometricCurrents §G4h; two fillings of one
 boundary differ by a mod-two (n + 1)-cycle, which is 0 or [[M]] by the constancy theorem modulo 2
 (GeometricCurrents §G4l; for flat chains with coefficients DePauwHardt2014 Theorem 7.6, which
 DeLellisHirschMarcheseSpolaorStuvard2026 Section 12.4 applies modulo p, with its argument on
@@ -845,8 +859,10 @@ Section 2.1), and a map from a connected X takes values in one path component of
 is the path component of 0. It is path-connected, as the image under the continuous ∂ of
 𝐈_(n+1)(M; ℤ/2), in which the restrictions of U to the sets {f < t}, for a Morse function f, join
 U to 0; and it is open and closed in Z_n(M; ℤ/2), since a cycle within small flat distance of a
-boundary is a boundary by Almgren's isoperimetric lemma (Almgren1962 Theorem 2.4, in the form
-MarquesNeves2017 Section 3.1 uses it).
+boundary is a boundary by small fillings modulo 2 in their form for cycles (GeometricCurrents
+§G4m with k = n and p = 2; Almgren's isoperimetric lemma, Almgren1962 Theorem 2.4, in the form
+MarquesNeves2017 Section 3.1 and MarquesNeves2018 Section 5, in the proof of Claim 5.2, apply it
+to mod-two cycles).
 
 - A map homotopic, in the flat topology, to a k-sweepout is a k-sweepout (MarquesNeves2017
   Remark 4.2 (1)), and k-sweepouts pull back along maps X′ → X that are injective on Hᵏ(·; ℤ/2).
@@ -860,7 +876,8 @@ MarquesNeves2017 Section 3.1 uses it).
   H¹ of a contractible space is 0.
 - A k-sweepout is a j-sweepout for 1 ≤ j ≤ k, since λᵏ = λʲ ∪ λ^(k−j) and Φ* is a ring map.
 
-*Needs:* §§3.1 and 3.3; GeometricCurrents §§G4e and G4h; AlgebraicTopology §6.2;
+*Needs:* §§3.1 and 3.3; GeometricCurrents §§G4e and G4h; GeometricCurrents Layer G4 (its section
+G4m on small fillings modulo p, at the end of that layer); AlgebraicTopology §6.2;
 PolyhedralAndCubicalComplexesDictionary §4.2; Tau Ceti `TopCat.singularCup`.
 
 ### 3.5 The volume spectrum
@@ -898,7 +915,7 @@ the scaling of widths under homotheties of the metric.
 MathematicalStatisticsHigherOrderAndResampling §1.2, GeometricCurrents §§G4c, G4e, G6.1 and G6.7,
 GeometricMeasureTheory Layer 5 and GeometricMeasureTheory §7.3; 3.3 uses GeometricCurrents §§G4e,
 G4f, G4h, G4l and G4m and CharacteristicClasses §1.5; 3.4
-uses 3.1, 3.3, GeometricCurrents §§G4e and G4h, AlgebraicTopology §6.2 and
+uses 3.1, 3.3, GeometricCurrents §§G4e, G4h and G4m, AlgebraicTopology §6.2 and
 PolyhedralAndCubicalComplexesDictionary §4.2; 3.5 uses 3.3–3.4 and GeometricCurrents §§G1 and G4e.
 
 ## Layer 4: Almgren–Pitts widths, almost minimizing varifolds and min-max hypersurfaces
@@ -1123,7 +1140,7 @@ For 1 < p ≤ q and constants 0 ≤ μ ≤ 1, 0 < ν ≤ L, an integrand F with 
 `|∂²_z F(x, z)| ≤ L[(|z|² + μ²)^{(q−2)/2} + (|z|² + μ²)^{(p−2)/2}]`
 
 for all x, z (z ≠ 0 if μ = 0) and ξ ∈ ℝ^(N×n), |∂²_z F| being the operator norm of the Hessian as a
-symmetric form on ℝ^(N×n) (DeFilippisMingione2025 (1.11)₃,₄). The ellipticity ratio R(x, z) is the
+symmetric form on ℝ^(N×n) (DeFilippisMingione2025 (1.11)₃,₄, with ν = 1 and N = 1). The ellipticity ratio R(x, z) is the
 largest eigenvalue of ∂²_z F(x, z) divided by the smallest; under the condition
 `R(x, z) ≤ (L/ν)((|z|² + μ²)^{(q−p)/2} + 1)`, so it may grow like |z|^(q−p)
 (DeFilippisMingione2025 (1.12)). For N > 1 the lower bound is EllipticSystemsAndElasticity §1.1's
@@ -1349,7 +1366,8 @@ free-boundary condition. Prove:
   stationarity of weakly harmonic maps into ℝ^N.
 
 *Needs:* §§5.1 and 6.1; RiemannianGeometry/MinimalSurfaces §2.1; GeometricMeasureTheory §2.2;
-Mathlib `Distribution`, `HasDerivAt`, `LinearMap.trace`, `LipschitzOnWith`.
+HarmonicMapsDictionary §4.3 (the stress–energy tensor, for the last Check); Mathlib `Distribution`,
+`HasDerivAt`, `LinearMap.trace`, `LipschitzOnWith`.
 
 ### Examples
 
@@ -1359,7 +1377,8 @@ area integrand of graphs in every codimension.
 ### Dependencies
 
 6.1 uses 5.1, SobolevMapsBetweenManifolds §2.2 and Mathlib's change of variables; 6.2 uses 5.1,
-6.1, RiemannianGeometry/MinimalSurfaces §2.1 and GeometricMeasureTheory §2.2. The last Check of 6.2
+6.1, RiemannianGeometry/MinimalSurfaces §2.1, GeometricMeasureTheory §2.2 and
+HarmonicMapsDictionary §4.3. The last Check of 6.2
 compares the energy–momentum tensor with the stress–energy tensor of HarmonicMapsDictionary §4.3;
 that Check is the only use of the section.
 
@@ -1490,7 +1509,8 @@ theorems of Freedman, He and Wang on the Möbius energy and the existence of min
   (1.1, 2.1).
 - `LipschitzWith`, `HolderWith`, `Measurable`: regularity classes (1.3).
   `LipschitzOnWith.extend_real`: extension of real-valued Lipschitz functions with the same
-  constant, McShane's formula, in the extrinsic form of the 𝐅-metric (3.2).
+  constant, McShane's formula, in the extrinsic form of the 𝐅-metric (3.2) and for the pieces of
+  the graph current (1.8).
 - `HasFDerivAt`, `Asymptotics.IsLittleO`, `LipschitzWith.ae_differentiableAt` and
   `LipschitzOnWith.ae_differentiableWithinAt`: differentiability and Rademacher's theorem for
   Q = 1 (1.6). `AnalyticOnNhd`: analytic sheets (1.9).
@@ -1515,6 +1535,10 @@ theorems of Freedman, He and Wang on the Möbius energy and the existence of min
 - `TauCeti.mapDirichletEnergyOn`: the Dirichlet energy of maps from a Euclidean domain, half the
   squared Frobenius norm of the derivative (2.1, 5.1).
 - `TauCeti.CountablyRectifiable`: countable rectifiability (1.7).
+- `Distribution.IsIntegerRectifiable` and `Distribution.exists_isIntegerRectifiable_of_bilipschitz`:
+  integer-rectifiable currents on an open subset of a finite-dimensional inner product space, and
+  the current of a map Lipschitz on ℝᵏ and antilipschitz on a measurable set of finite volume,
+  acting by the pullback integral over that set: each term of the graph current (1.8).
 - `MeasureTheory.boundedLipschitzDist`: the bounded-Lipschitz distance of measures on a
   pseudo-emetric space (3.2).
 - `TopCat.singularCup`: the cup product on singular cohomology (3.4).
@@ -1529,9 +1553,9 @@ Z_k(M; G), B_k(M; G), flat topology, continuity of ∂), §G6.1 (associated vari
 of a current modulo p). Assumed: as stated there, for compact boundaryless M.
 
 §G4l (the constancy theorem modulo p, for oriented and nonorientable connected open sets, with
-its converse), used in 3.3 for U = M and p = 2; §G4m (small fillings modulo p on a compact
-boundaryless manifold, with a linear mass bound in the flat norm), used in 3.3 for k = n and
-p = 2.
+its converse), used in 3.3 for U = M and p = 2; §G4m (small fillings of cycles modulo p of small
+flat norm on a compact boundaryless manifold, with a linear mass bound in the flat norm, so that
+B_k(M; ℤ/p) is open and closed in Z_k(M; ℤ/p)), used in 3.3 and 3.4 for k = n and p = 2.
 
 ### From TauCetiRoadmap.Varifolds
 
@@ -1618,6 +1642,8 @@ n(i, j)).
   hypersurfaces*, Camb. J. Math. 4 (2016); arXiv 1512.06460.
 - **MarquesNeves2017.** F. C. Marques, A. Neves, *Existence of infinitely many minimal hypersurfaces
   in positive Ricci curvature*, Invent. Math. 209 (2017); arXiv 1311.6501.
+- **MarquesNeves2018.** F. C. Marques, A. Neves, *Morse index of multiplicity one min-max minimal
+  hypersurfaces*, arXiv 1803.04273 (2018), cited in the numbering of its second version.
 - **Almgren1962.** F. J. Almgren, *The homotopy groups of the integral cycle groups*, Topology 1
   (1962), 257–299; cited as MarquesNeves2017 Section 3.1 cites it, at its Theorem 2.4.
 - **DePauwHardt2014.** T. De Pauw, R. Hardt, *Some basic theorems on flat G chains*, J. Math. Anal.

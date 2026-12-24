@@ -31,8 +31,9 @@ De Lellis–Hirsch–Marchese–Spolaor–Stuvard (*Fine structure of the singul
 area-minimizing hypersurfaces modulo p*, Section 12.4) apply modulo p, with the loop argument on
 nonorientable components.
 
-*Needs:* G2, G4c, G4e, G4f; GeometricMeasureTheory Layers 3 and 4 (integer-valued BV functions,
-the scalar coarea formula and the relative isoperimetric inequality).
+*Needs:* G2, G4c, G4e, G4f; GeometricMeasureTheory §§3.1–3.3 (integer-valued BV functions, their
+derivative measures, and the one-dimensional case used for m = 1) and GeometricMeasureTheory Layer 4
+(the scalar coarea formula and the relative isoperimetric inequality).
 
 Checks:
 - Let M = U be the open Möbius band B ∖ ∂B of G4f, a nonorientable 2-manifold. The current T of
