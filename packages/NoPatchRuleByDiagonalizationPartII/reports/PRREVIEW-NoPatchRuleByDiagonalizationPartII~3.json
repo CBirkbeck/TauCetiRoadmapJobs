@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartII~3",
+  "head": "43e69c7c658fd0152b0db5a17b152d4367de6ceb",
+  "pr": 7944,
+  "folder": "NoPatchRuleByDiagonalizationPartII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "Full review; scope decided by a maintainer (Scope line in the third form). Sample: all 15 seeded targets plus the headlines 2.3(c), 3.2(a) and the PlanarMaps 1.8 addition, each recomputed by exact rational linear algebra (1,896 port maps and 1,670 maps with stubs for the criterion, 3,000 maps for rank = 2c - chi, grids n,m <= 2, cable assemblies at L <= 3, 120 run structures by exhaustive search). the OAI26lib declarations of the 15 Locator lines found at commit 25d68c0 and the key statements read; every cross-roadmap citation opened on main or at its open head; pinned Mathlib and Tau Ceti declarations opened. Both Suggested.lean files elaborate with sorry as the only warning; one-tactic probe closes no theorem; dependency check 0 problems, section check 0 findings; the automatic checks all passed. One small correction: PlanarMaps 1.8 is also taken by pull request 7764, which merges first.",
+  "text": "acce600111aea8fa",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "43e69c7c658fd0152b0db5a17b152d4367de6ceb",
+   "head": "43e69c7c658fd0152b0db5a17b152d4367de6ceb",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: once EdgeSeparatorsOfMinorSparseGraphs (#7764) has merged, this pull request is rebased onto main.",
+    "where": "PlanarMaps Layer 1 addition, renumbered 1.9 at the rebase after EdgeSeparatorsOfMinorSparseGraphs merges",
+    "raised": "PRREVIEW-NoPatchRuleByDiagonalizationPartII~3"
+   }
+  ]
+ }
+}
