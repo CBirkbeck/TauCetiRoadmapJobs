@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FluidMechanicsAndKineticTheoryDictionary~2",
+  "head": "af8355a4fa15c36eeecbf1700f1f1d00ada299c8",
+  "pr": 8428,
+  "folder": "FluidMechanicsAndKineticTheoryDictionary",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "Full review; the folder is unchanged since the previous round. Recomputed the four Lean headline facts and the computed Checks of Layers 1-6 by hand and numerically; verified the fifteen sampled targets (about 35 locators) in GS24, MZ24, CR26, JS24, OttoSeis2011, CM25, ISV26, Villani25, GuillenSilvestre2025; resolved 47 cross-roadmap citations (15 roadmaps on main, FluidInterfacesAndBoundaryLayersDictionary at its open head) and the three supplier sections added by the pull request; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning, one-tactic probe closes no theorem; filed text 29 sections compared, no departure. Outside-change check on a rewrapped line of IncompressibleFluids set aside (the pull request's own folder, reviewed separately). Earlier small corrections C01, C03 and the format note not repaired, C02 partly; one new small correction on the wording of the hard-sphere Check of 6.1. Not reopened this round: CCSV26, HHM25, EHSX26, LLZ26, EFRS25, Arnold1966, BGSS23, MW99.",
+  "text": "668fe0f701319321",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "af8355a4fa15c36eeecbf1700f1f1d00ada299c8",
+   "head": "36458f857285601c4f1641f9e6364db72fdf1f03",
+   "findings": 4,
+   "lines": 34,
+   "folders": [
+    "FluidMechanicsAndKineticTheoryDictionary"
+   ],
+   "corrections": true
+  }
+ }
+}
