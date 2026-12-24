@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartIV~1",
+  "head": "3406cbfff23a13eca1be5cd8bf53a55f0b0b8ffa",
+  "pr": 8422,
+  "folder": "PressureLawsAndTaggedPacketsPartIV",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (1.1, 2.2, 2.3, 2.12, 3.4-3.7, 4.8, 4.9, 4.12, 5.10, 5.11) checked against OAI26RHE (15 printed locators, all matching running heads) and 27 OAI26lib files at 25d68c0 (every named declaration found; headline theorems exists_laws, harvest, rebates, gaussian_of_place, analyticStep, sectorChamber, weight_eq_mass, Sweep.cover read). Adversarial table with computed values for every sampled target, the five Suggested.lean theorems and both supplier additions; all numerical Checks recomputed. 33 supplier citations resolved at the open heads and on main. Supplier additions LowRank 3.6 and Sieve 0.12 verified true and elaborating. Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only. Filed text: 11 sections, no departure. Scope: in scope by maintainers' decision 1.",
+  "text": "8af3df2333b67016",
+  "supplier_gaps": "add"
+ }
+}
