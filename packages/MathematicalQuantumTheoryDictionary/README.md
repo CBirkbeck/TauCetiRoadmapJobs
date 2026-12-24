@@ -113,10 +113,12 @@ Layers 1–3, 4–5, 6 and 7 are independent of each other.
   functions on multi-indices `i : {1, …, M} → {1, …, N}`, the coordinate at `i` being the coefficient
   of `e_(i(1)) ⊗ ⋯ ⊗ e_(i(M))`, with the `ℓ²` inner product. The Grassmann algebra on odd
   generators indexed by a finite linearly ordered set `ι` is `ExteriorAlgebra K (ι → K)`. The
-  headline theorems of Layers 2 and 4 need the symmetric Fock space over `L²(ℝ³)` with its
-  creation and annihilation operators, and conformal nets, with spatial tensor products of von
-  Neumann algebras and conditional expectations onto von Neumann subalgebras; neither pinned
-  library has these, and those layers, with Layer 5, are stated in prose.
+  headline theorem of Layer 2 needs the symmetric Fock space over `L²(ℝ³)` with its second
+  quantisation and its creation and annihilation operators, and that of Layer 4 needs conformal
+  nets, type I factors (for the split property) and the index of a normal conditional expectation,
+  built from operator-valued weights (for the μ-index); neither pinned library has these, and those
+  layers, with Layer 5, are stated in prose. The spatial tensor product of von Neumann algebras on
+  which 4.3 builds is in the pinned Tau Ceti, as `VonNeumannAlgebra.spatialTensor`.
 - **Sources.** Papers are cited by the numbering of the arXiv version named in the references, which
   for Gui is the 2026 version. "Recorded" marks a theorem stated with its locator that no definition
   here assumes and no target here proves.
@@ -262,8 +264,9 @@ where the last term is the decomposable operator `(IΨ)(x) = (a(g_x) + a†(g_x)
 `−Δ ⊗ 1 + 1 ⊗ N` with its form norm, and `q_Λ` the quadratic form of `H^(v^Λ)` on `Q`. The
 *Fröhlich form* with parameters `(κ, ν, γ)` is `q(Ψ) = lim_(Λ→∞) q_Λ(Ψ)` on `Q`, when the limit
 exists for every `Ψ ∈ Q`; the *Fröhlich Hamiltonian* is the self-adjoint operator associated with
-`q` by the representation theorem of UnboundedOperators §4.7, when `q` is closed and bounded below
-on `Q` (Seiringer, §1.1 and §1.3; Brooks–Seiringer Part I, §1, after (1.1)). It is defined through
+`q` by the representation theorem of OperatorTheory/UnboundedOperators §4.7, when `q` is closed and
+bounded below on `Q` (Seiringer, §1.1 and §1.3; Brooks–Seiringer Part I, §1, after (1.1)). It is
+defined through
 the forms: the singular creator `a†(v_x)` is never applied as an operator. The three forms of the
 papers are:
 
@@ -300,8 +303,8 @@ API, proved here:
 
 *Needs:* §1.1 (for the classical replacement only); QuantumFoundations §§6.3 and 6.4;
 QuantumFoundations Layer 8 (its section on the total momentum of a particle coupled to a bosonic
-field, which this roadmap adds); UnboundedOperators §4.7; SchrodingerOperatorsAndSpectralTypes §2.3;
-VonNeumannAlgebras Layer 2.
+field, which this roadmap adds); OperatorTheory/UnboundedOperators §4.7;
+SchrodingerOperatorsAndSpectralTypes §2.3; VonNeumannAlgebras Layer 2.
 
 **Checks.**
 
@@ -347,8 +350,8 @@ Brooks–Seiringer Part II, §1), and `E(p) ≥ E(0)` (Dybalski–Spohn, (1.6), 
 inequality in the paragraph after (1.10); attributed to Gross in Sellke, §1).
 
 *Needs:* §2.1; QuantumFoundations §8.1; QuantumFoundations Layer 8 (its section on the total
-momentum of a particle coupled to a bosonic field, which this roadmap adds); UnboundedOperators
-§2.5.
+momentum of a particle coupled to a bosonic field, which this roadmap adds);
+OperatorTheory/UnboundedOperators §2.5.
 
 **Checks.**
 
@@ -426,9 +429,10 @@ The interaction-free Hamiltonians `κ(−Δ) + νN` and their fibres; product st
 ### Dependencies
 
 2.1 uses 1.1 for the classical replacement. It also uses QuantumFoundations §§6.3, 6.4 and 8.5,
-UnboundedOperators §4.7, SchrodingerOperatorsAndSpectralTypes §2.3 and VonNeumannAlgebras Layer 2.
-2.2 uses 2.1. It also uses QuantumFoundations §§8.1 and 8.5 and UnboundedOperators §2.5. 2.3 uses
-2.2 and QuantumFoundations §8.6. 2.4 uses 1.1, 1.2 and 2.3, and PDE Layer 1.
+OperatorTheory/UnboundedOperators §4.7, SchrodingerOperatorsAndSpectralTypes §2.3 and
+VonNeumannAlgebras Layer 2. 2.2 uses 2.1. It also uses QuantumFoundations §§8.1 and 8.5 and
+OperatorTheory/UnboundedOperators §2.5. 2.3 uses 2.2 and QuantumFoundations §8.6. 2.4 uses 1.1, 1.2
+and 2.3, and PDE Layer 1.
 
 ## Layer 3: polaron path measures and the diffusive effective mass
 
@@ -486,14 +490,24 @@ Prove the exponential integrability of the retarded Coulomb interaction: `Z_(α,
 `α ≥ 0` and `T > 0`, so that `P̂_(α,T)` is a probability measure (Bley–Thomas, Theorem 2.2, with
 `d = 3`, `θ = 1` and the nonincreasing coupling `f(r) = 2αe^(−r)`; Sellke, §1, after (1.2)). Route:
 Bley–Thomas's bound on the moment generating function of the double integral (Bley–Thomas,
-§§4.1–4.2). The Clark–Ocone formula for the three-dimensional Brownian motion,
-WienerChaosAndMalliavinCalculus §7.4, writes `A = αI_T` as
-`E A + ∫₀ᵀρ_t·dB_t` with `ρ_t = E[D_tA | 𝓕_t]`; Hölder's inequality and the bound
+§§4.1–4.2), applied to regularised interactions. For `ε > 0` let `I_T^ε` be `I_T` with the kernel
+`(|x|² + ε²)^(−1/2)` in place of `|x|⁻¹`. This kernel is smooth and bounded with bounded
+derivatives, so `A_ε = αI_T^ε` lies in `𝔻¹,²`, with its derivative taken through the double
+integral: Riemann sums of the double integral are smooth cylinder functionals converging to `A_ε`
+in the graph norm, and the derivative is closed (WienerChaosAndMalliavinCalculus §4.2; Bley–Thomas,
+Appendix A.1, which regularises the action in the same way). The Clark–Ocone formula for the
+three-dimensional Brownian motion, WienerChaosAndMalliavinCalculus §7.4, writes `A_ε` as
+`E A_ε + ∫₀ᵀρ_t·dB_t` with `ρ_t = E[D_tA_ε | 𝓕_t]`; Hölder's inequality and the bound
 `E exp(∫pρ·dB − (p²/2)∫|ρ_t|²dt) ≤ 1` for the nonnegative exponential supermartingale
 (StochasticCalculus §5.4) give, for `p > 1`,
-`E e^A ≤ e^(E A)(E exp((p²/(2(p − 1)))∫₀ᵀ|ρ_t|²dt))^(1 − 1/p)` (Bley–Thomas, Lemma 4.1); and the
-heat-kernel convolution estimate of Bley–Thomas, Lemma 4.2, bounds `∫₀ᵀ|ρ_t|²dt` so that the last
-expectation is finite.
+`E e^(A_ε) ≤ e^(E A_ε)(E exp((p²/(2(p − 1)))∫₀ᵀ|ρ_t|²dt))^(1 − 1/p)` (Bley–Thomas, Lemma 4.1); and
+the heat-kernel convolution estimate of Bley–Thomas, Lemma 4.2, bounds `∫₀ᵀ|ρ_t|²dt` so that the
+last expectation is finite. Neither bound depends on `ε`: `E A_ε ≤ αE I_T ≤ 2√2αT` (3.1, Checks),
+and at `θ = 1`, `d = 3` the estimate of Lemma 4.2 on the time-integrated heat-kernel average of
+`∇|·|⁻¹` at a point does not depend on the point, while `(|x|² + ε²)^(−1/2)` is the convolution of
+`|x|⁻¹` with the radial probability density `(3ε²/(4π))(|x|² + ε²)^(−5/2)`, so the same estimate
+holds for its gradient. As `ε ↓ 0`, `I_T^ε ↑ I_T` pathwise, and monotone convergence gives
+`Z_(α,T) = lim_(ε↓0) E e^(A_ε) < ∞`. No membership of `I_T` itself in `𝔻¹,²` is used.
 
 API, proved here:
 
@@ -501,9 +515,10 @@ API, proved here:
 - `P̂_(α,T)` is invariant under `B ↦ OB` for `O ∈ O(3)`, because `W_T` is (StochasticCalculus §1.4)
   and `I_T` is (3.1).
 
-*Needs:* §3.1; StochasticCalculus §§1.2, 1.4 and 5.4; WienerChaosAndMalliavinCalculus Layer 7 (its
-section on the Clark–Ocone formula for a Brownian motion in `ℝ^d`, which this roadmap adds); Mathlib
-`MeasureTheory.Measure.tilted`; Tau Ceti `TauCeti.Probability.IsBrownian`.
+*Needs:* §3.1; StochasticCalculus §§1.2, 1.4 and 5.4; WienerChaosAndMalliavinCalculus §4.2;
+WienerChaosAndMalliavinCalculus Layer 7 (its section on the Clark–Ocone formula for a Brownian
+motion in `ℝ^d`, which this roadmap adds); Mathlib `MeasureTheory.Measure.tilted`; Tau Ceti
+`TauCeti.Probability.IsBrownian`.
 
 Lean: `integrable_exp_retardedCoulomb` states the exponential integrability for every Brownian
 motion `W` in `ℝ³` under a probability measure `P`, Tau Ceti's `TauCeti.Probability.IsBrownian`,
@@ -552,8 +567,8 @@ For `α ≥ 0` let `Q_(α,T)` be three-dimensional Brownian motion on `[0, T]` r
     σ²(α) = lim_(T→∞) (3T)⁻¹ E_(Q_(α,T))|X_T − X₀|²
 
 be its effective diffusion coefficient (3.3), when the limit exists; free Brownian motion has
-`σ² = 1`. The *effective mass of the Fröhlich polaron* is `m_eff(α) = 1/σ²(α) ∈ (0, ∞]`, with
-`1/0 = ∞` (Sellke, §1, (1.3); Dybalski–Spohn, §1, (1.8) and §2, (2.5)–(2.7)).
+`σ² = 1`. The *effective mass of the Fröhlich polaron* is `m_eff(α) = 1/σ²(α) ∈ [0, ∞]`, with
+`1/0 = ∞` and `1/∞ = 0` (Sellke, §1, (1.3); Dybalski–Spohn, §1, (1.8) and §2, (2.5)–(2.7)).
 
 Recorded, not assumed: the energy–momentum definition, `E(P) = E(0) + |P|²/(2m_eff(α)) + o(|P|²)`
 for the fibre energies of the Feynman form `H^F_α` of 2.1 and 2.2, that is `m_eff(α) = M_eff^F(α)`
@@ -583,7 +598,7 @@ as paths with infinite retarded interaction.
 ### Dependencies
 
 3.1 uses StochasticCalculus §1.2. 3.2 uses 3.1, StochasticCalculus §§1.2, 1.4 and 5.4 and
-WienerChaosAndMalliavinCalculus §7.4. 3.3 uses only Mathlib. 3.4 uses 2.1, 2.2,
+WienerChaosAndMalliavinCalculus §§4.2 and 7.4. 3.3 uses only Mathlib. 3.4 uses 2.1, 2.2,
 2.3, 3.2 and 3.3, and StochasticCalculus §1.2.
 
 ## Layer 4: conformal nets on the circle
@@ -668,7 +683,9 @@ API, proved here:
 
 For Möbius covariant nets `A` on `H_A` and `B` on `H_B`, the *tensor product net* is
 `(A ⊗ B)(I) = A(I) ⊗̄ B(I)` on `H_A ⊗ H_B`, with `U_A ⊗ U_B` and `Ω_A ⊗ Ω_B`
-(Carpi–Kawahigashi–Longo–Weiner, §3.3, (36)–(38)).
+(Carpi–Kawahigashi–Longo–Weiner, §3.3, (36)–(38)). Here `M ⊗̄ N` is the spatial tensor product,
+the von Neumann algebra generated by the `x ⊗ 1` and `1 ⊗ y` (VonNeumannAlgebras Layer 2), which
+is Tau Ceti's `VonNeumannAlgebra.spatialTensor`.
 
 Recorded, not assumed: `A ⊗ B` is a Möbius covariant net, and a conformal net when `A` and `B` are
 (Carpi–Kawahigashi–Longo–Weiner, §3.3, after (38)).
@@ -680,7 +697,8 @@ API, proved here:
 - For `E = I₁ ∪ I₃` with `I₁, I₃ ∈ 𝓘` of disjoint closures, `(A ⊗ B)(E) = A(E) ⊗̄ B(E)`, where
   `A(E) = A(I₁) ∨ A(I₃)`: the left side contains `A(I_j) ⊗ 1` and `1 ⊗ B(I_j)`.
 
-*Needs:* §4.2; VonNeumannAlgebras Layer 2; VonNeumannAlgebras §11.3.
+*Needs:* §4.2; VonNeumannAlgebras Layer 2; VonNeumannAlgebras §11.3; Tau Ceti
+`VonNeumannAlgebra.spatialTensor`.
 
 **Checks.**
 
@@ -755,20 +773,25 @@ weights, spatial derivatives and inverse weights, which this roadmap adds); VonN
 
 `Rep(A)` is the C*-category of representations of 4.4 and their morphisms
 (CategoricalOperatorAlgebras §CA1a). For `I₀ ∈ 𝓘`, a representation `π` with `H_π = H₀` is
-*localised in `I₀`* when `π_(I₀′) = id`; then `ρ = π_(I₀)` maps `A(I₀)` into itself, by Haag duality
-and additivity, and is the *localised endomorphism* of `π` (Kawahigashi, §3.2). For a net whose
+*localised in `I₀`* when `π_(I₀′) = id`. When moreover `ρ = π_(I₀)` maps `A(I₀)` into itself, which
+the recorded Haag duality and additivity of 4.2 give for every conformal net, `ρ` is the *localised
+endomorphism* of `π` (Kawahigashi, §3.2). For a net whose
 local algebras are type III factors every representation is unitarily equivalent to one localised in
 any given `I₀` (Kawahigashi, §3.2, recorded). The *statistical dimension* of such a `π` is
 
     d(π) = [A(I₀) : ρ(A(I₀))]_min^(1/2) ∈ [1, ∞],
 
 by 4.5 (Kawahigashi, §2.7 and §3.2); two localised representatives in `I₀` differ by `Ad(u)`, `u` a
-unitary of `A(I₀)`, and have the same index. The *tensor product* of `Rep(A)` is the composition of
-localised transportable endomorphisms, extended to the whole net, with unit the vacuum
-representation, and the *braiding* is given by the statistics operators `ε±(λ, μ)` of charge
-transporters (Kawahigashi, §3.2, Theorem 3.11; Gui, §2.1, equivalently by Connes fusion, Subfactors
-§1.2). For the trivial net, whose representations are `λ ↦ λ1_(H_π)`, `Rep(A)` is the category of
-separable Hilbert spaces with the Hilbert tensor product and the flip as braiding. `Rep^f(A)` is the
+unitary of `A(I₀)`, and have the same index. For a net of type III factors, the *tensor product* of
+`Rep(A)` is the composition of localised transportable endomorphisms, extended to the whole net,
+with unit the vacuum representation, and the *braiding* is given by the statistics operators
+`ε±(λ, μ)` of charge transporters (Kawahigashi, §3.2, Theorem 3.11; Gui, §2.1, equivalently by
+Connes fusion, Subfactors §1.2). By the recorded dichotomy of 4.2 this covers every conformal net
+except the trivial one, whose `A(I) = ℂ1` force `H₀ = ℂΩ` by cyclicity. For the trivial net, whose
+representations are `λ ↦ λ1_(H_π)` and which has no localised representative on `H_π ≠ ℂ`,
+`Rep(A)` is the category of separable Hilbert spaces with the Hilbert tensor product (Connes fusion
+over `ℂ`) and the flip as braiding, and the intrinsic dimension of a finite-dimensional `H_π` is
+`dim H_π`. `Rep^f(A)` is the
 full subcategory of dualisable objects, those with a conjugate in the sense of
 CategoricalOperatorAlgebras §CA2a.
 
@@ -789,8 +812,9 @@ RelativisticQuantumFieldTheory §4.6; BraidedFusionAndModularData §0.1; Categor
 - A localised automorphism, `ρ(A(I₀)) = A(I₀)`, has index `1`, so `d = 1`, and is invertible in
   `Rep^f(A)`, with inverse `ρ⁻¹`.
 - For the trivial net, `Rep(A)` is the category of separable Hilbert spaces, `Rep^f(A)` that of
-  finite-dimensional ones, and the braiding is the flip, so every object is transparent in the sense
-  of BraidedFusionAndModularData §0.1.
+  finite-dimensional ones, and the braiding is the flip, which is symmetric: the double braiding
+  `c_(Y,X)c_(X,Y)` is the identity. So `Rep^f(A)`, a fusion category with the one simple object `ℂ`,
+  is its own transparent centre in the sense of BraidedFusionAndModularData §0.1.
 - The two statistics operators satisfy `ε⁻(λ, μ) = ε⁺(μ, λ)*` (Kawahigashi, Theorem 3.11); the
   braiding is symmetric exactly when `ε⁺(λ, μ) = ε⁻(λ, μ)` for all `λ, μ`, as in the four-dimensional case of
   RelativisticQuantumFieldTheory §4.6 and for the trivial net, while on the circle the two can
@@ -965,15 +989,19 @@ API, proved here:
 - Energy bounds pass to unitary subalgebras and to tensor products (Carpi–Kawahigashi–Longo–Weiner,
   §6, Corollary 6.2).
 
-*Needs:* §5.1; UnboundedOperators §5.1; Mathlib `LinearPMap.closure`, `fourierCoeff`.
+*Needs:* §5.1; OperatorTheory/UnboundedOperators §5.1; Mathlib `LinearPMap.closure`, `fourierCoeff`.
 
 **Checks.**
 
 - The vacuum: `Ω ∈ V₀` has `Ω_n = δ_(n,0)1`, so `Y(Ω, f) = f̂₀·1 = (2π)⁻¹∫f(e^(iϑ))dϑ`; a mode
   convention without the shift by `d − 1` would give `f̂₋₁`.
-- The conformal vector `ν ∈ V₂` has `ν_n = L_n` and satisfies energy bounds with `s = 3/2`
-  rounded up to `2`, `k = 1`, by `‖L_n a‖ ≤ √(c/2)(|n| + 1)^(3/2)‖(L₀ + 1)a‖`
-  (Carpi–Kawahigashi–Longo–Weiner, Proposition 3.2).
+- The conformal vector `ν ∈ V₂` has `ν_n = L_n` and satisfies energy bounds with `s = 2`, `k = 1`
+  and a constant `M` depending on `c`: the Goodman–Wallach estimate bounds `‖L_n a‖` by such a
+  constant times `(|n| + 1)^(3/2)‖(L₀ + 1)a‖` (Carpi–Kawahigashi–Longo–Weiner, Proposition 3.2).
+  The constant cannot be the `√(c/2)` printed there when `0 < c < 2`: at `n = 0` the bound on a
+  vector of weight `h` reads `h ≤ √(c/2)(h + 1)`, and in `L(1/2, 0)` the vector `ν = L₋₂Ω`, of
+  weight `2` with `‖ν‖² = c/2 = 1/4`, has `‖L₀ν‖ = 2‖ν‖`, while `√(c/2)‖(L₀ + 1)ν‖ = (3/2)‖ν‖`. At
+  `n = 0` the constant `1` suffices, since `‖L₀a‖ ≤ ‖(L₀ + 1)a‖`.
 - For `f = 1` and `a ∈ V_d`, `Y(a, 1) = a₀`, the mode preserving the `L₀`-grading.
 
 ### 5.3 Strongly local vertex operator algebras and their conformal nets
@@ -985,8 +1013,9 @@ Neumann algebra with which they are all affiliated (VonNeumannAlgebras Layer 10)
 (Carpi–Kawahigashi–Longo–Weiner, §6, (114)). `V` is *strongly local* when `A_V(I₁)` and `A_V(I₂)`
 commute for disjoint `I₁, I₂ ∈ 𝓘` (Carpi–Kawahigashi–Longo–Weiner, Definition 6.7; Gui, §3.3). For
 such `V`, the *net of `V`* is `I ↦ A_V(I)` with the positive-energy representation of `Diff₊(S¹)` on
-`H₀` integrating the Virasoro action (Carpi–Kawahigashi–Longo–Weiner, Theorem 3.4, which applies
-because `e^(2πiL₀) = 1` on `V`) and the vacuum `Ω`.
+`H₀` integrating the Virasoro action (Carpi–Kawahigashi–Longo–Weiner, Theorem 3.4, which gives a
+representation of the universal cover of `Diff₊(S¹)`, one of `Diff₊(S¹)` because `e^(2πiL₀) = 1` on
+`V`) and the vacuum `Ω`.
 
 Recorded, not assumed: for `V` simple and strongly local the net of `V` is an irreducible conformal
 net, the Carpi–Kawahigashi–Longo–Weiner theorem (Carpi–Kawahigashi–Longo–Weiner, Theorem 6.8). The
@@ -999,8 +1028,8 @@ API, proved here:
 - *One condition.* `V` is strongly local exactly when `A_V(I) ⊆ A_V(I′)′` for all `I`, the form of
   Carpi–Kawahigashi–Longo–Weiner, Definition 6.7: disjoint `I₁, I₂` have `I₂ ⊆ I₁′`.
 
-*Needs:* §§4.2 and 5.2; VertexOperatorAlgebrasAndTensorCategories Layer 0; UnboundedOperators §5.1;
-VonNeumannAlgebras Layer 10.
+*Needs:* §§4.2 and 5.2; VertexOperatorAlgebrasAndTensorCategories Layer 0;
+OperatorTheory/UnboundedOperators §5.1; VonNeumannAlgebras Layer 10.
 
 **Checks.**
 
@@ -1021,8 +1050,9 @@ allowed `c`; direct sums as non-simple examples.
 ### Dependencies
 
 5.1 uses VertexOperatorAlgebrasAndTensorCategories Layers 0 and 1. 5.2 uses 5.1 and
-UnboundedOperators §5.1. 5.3 uses 4.2 and 5.2, and VertexOperatorAlgebrasAndTensorCategories Layer
-0, UnboundedOperators §5.1 and VonNeumannAlgebras Layer 10.
+OperatorTheory/UnboundedOperators §5.1. 5.3 uses 4.2 and 5.2, and
+VertexOperatorAlgebrasAndTensorCategories Layer 0, OperatorTheory/UnboundedOperators §5.1 and
+VonNeumannAlgebras Layer 10.
 
 ## Layer 6: coherent states, Husimi functions and Wehrl entropies
 
@@ -1285,11 +1315,13 @@ It leaves to named roadmaps:
   unitary: QuantumFoundations §8.5. The energy–momentum relation and the effective mass of a
   translation-invariant system: QuantumFoundations §8.6.
 - Strong commutation, joint spectral measures, closed forms and their operators, Kato–Rellich and
-  cores: UnboundedOperators §§2.3, 2.5, 4.7 and 5.1 and SchrodingerOperatorsAndSpectralTypes §§2.1
-  and 2.3. Hardy's inequality and the diamagnetic inequality: CriticalDispersiveScattering §1.2.
+  cores: OperatorTheory/UnboundedOperators §§2.3, 2.5, 4.7 and 5.1 and
+  SchrodingerOperatorsAndSpectralTypes §§2.1 and 2.3. Hardy's inequality and the diamagnetic
+  inequality: CriticalDispersiveScattering §1.2.
 - Wiener measure, its rotation invariance and Brownian bridges, and stochastic exponentials:
-  StochasticCalculus §§1.2, 1.4 and 5.4. The Clark–Ocone formula for a Brownian motion in `ℝ^d`:
-  WienerChaosAndMalliavinCalculus §7.4, the real case being §7.3 there.
+  StochasticCalculus §§1.2, 1.4 and 5.4. The Malliavin derivative and its domain `𝔻¹,²`:
+  WienerChaosAndMalliavinCalculus §4.2. The Clark–Ocone formula for a Brownian motion in `ℝ^d`:
+  WienerChaosAndMalliavinCalculus §7.4, whose real case is WienerChaosAndMalliavinCalculus §7.3.
 - Haag–Kastler nets on Minkowski space and their four-dimensional DHR theory:
   RelativisticQuantumFieldTheory §§4.2 and 4.6.
 - Connes fusion, the index of a conditional expectation and the minimal index of an inclusion of II₁
@@ -1308,7 +1340,8 @@ It leaves to named roadmaps:
 - Already in the libraries at the pins and used as they stand: the exterior algebra with its grading
   and contraction, Taylor polynomials, the nilpotent exponential, the `L²` Fourier transform,
   Sobolev membership and tilted measures (Mathlib); Brownian motion in an inner product space,
-  Brownian bridges, the dimension of symmetric powers and the compact group `SU(N)` (Tau Ceti). The
+  Brownian bridges, the dimension of symmetric powers, the compact group `SU(N)` and the spatial
+  tensor product of von Neumann algebras (Tau Ceti). The
   names are in the supplier contracts below.
 
 It does not treat the theorems of the papers it serves: existence and uniqueness of Pekar
@@ -1341,8 +1374,13 @@ Gaussian process with covariance `min(s, t)⟨u, v⟩` and almost surely continu
 `TauCeti/Probability/BrownianMotion/Vector/InnerProduct.lean`),
 `TauCeti.brownianBridge`, `SymmetricPower.finrank_eq_choose` (the dimension `C(N + M − 1, M)`),
 `TauCeti.SU2.isIrreducible_symPower`, `Matrix.pfaffian` (the signed sum over perfect matchings,
-`TauCeti/LinearAlgebra/Matrix/Pfaffian/Basic.lean`), and the compact topological group
-structure on `Matrix.specialUnitaryGroup n 𝕜` (`TauCeti/Topology/Algebra/UnitaryGroup`).
+`TauCeti/LinearAlgebra/Matrix/Pfaffian/Basic.lean`), the compact topological group
+structure on `Matrix.specialUnitaryGroup n 𝕜` (`TauCeti/Topology/Algebra/UnitaryGroup`), and
+`VonNeumannAlgebra.spatialTensor` (the spatial tensor product of von Neumann algebras on the
+completed Hilbert tensor product, with `VonNeumannAlgebra.IsFactor.spatialTensor` and the
+commutation laws `VonNeumannAlgebra.commutant_spatialTensor_top_right` and
+`VonNeumannAlgebra.spatialTensor_commutant_le_commutant_spatialTensor`,
+`TauCeti/Analysis/VonNeumannAlgebra/SpatialTensor.lean`), realising `⊗̄` in 4.3.
 
 ### From TauCetiRoadmap.QuantumFoundations
 
@@ -1357,7 +1395,7 @@ the energy–momentum relation, the effective mass of a function on a neighbourh
 with values in `[0, ∞]`, and the inverse-curvature formula for radial functions twice differentiable
 at `0`).
 
-### From TauCetiRoadmap.UnboundedOperators
+### From TauCetiRoadmap.OperatorTheory/UnboundedOperators
 
 §2.3 (strong commutation), §2.5 (the joint spectral measure of strongly commuting self-adjoint
 operators), §4.7 (closed forms and their operators), §5.1 (cores).
@@ -1385,7 +1423,9 @@ expectation bound for nonnegative exponential supermartingales and Novikov's cri
 WienerChaosAndMalliavinCalculus §7.4 (the Clark–Ocone formula for a Brownian motion `B` in `ℝ^d` on
 `[0, T]`: every square-integrable adapted `ℝ^d`-valued process is in the domain of the divergence,
 which is its Itô integral, and `F = E F + Σ_j∫₀ᵀE[D^(j)_tF | 𝓕_t]dB^j_t` for `F ∈ 𝔻¹,²` measurable
-for the Brownian σ-algebra; used at `d = 3` for `F = αI_T`).
+for the Brownian σ-algebra; used at `d = 3` for the regularised interactions `F = αI_T^ε` of 3.2),
+§4.2 (the Sobolev space `𝔻¹,²` as the domain of the closure of the derivative of smooth cylinder
+functionals, used to put `αI_T^ε` in `𝔻¹,²`).
 
 ### From TauCetiRoadmap.VonNeumannAlgebras, Subfactors and CategoricalOperatorAlgebras
 

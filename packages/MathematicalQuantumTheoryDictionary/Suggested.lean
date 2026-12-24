@@ -31,12 +31,15 @@ Not statable at the pins, because the carrier named is missing:
 
 * The fibre energies of the Fröhlich Hamiltonian at zero coupling, `E(p) = min(κ‖p‖², ν)`, the
   effective mass `1/(2κ)` and the relations between the effective masses of the standard,
-  strong-coupling and Feynman forms (Layer 2). There is no symmetric Fock space over `L²(ℝ³)`, no
-  second quantisation and no creation or annihilation operators.
+  strong-coupling and Feynman forms (Layer 2). There is no symmetric Fock space over `L²(ℝ³)`
+  with its second quantisation `dΓ` and its creation and annihilation operators (Tau Ceti has
+  creation and annihilation operators on the full Fock space only).
 * Stability of complete rationality under tensor products of conformal nets, with
-  `μ_(A⊗B) = μ_A μ_B` (Layer 4). There is no conformal net on the circle: no topological group
-  `Diff₊(S¹)` with its projective representations, no spatial tensor product of von Neumann
-  algebras, no conditional expectation onto a von Neumann subalgebra and no index of one.
+  `μ_(A⊗B) = μ_A μ_B` (Layer 4). There is no conformal net on the circle, no type I factor,
+  through which the split property is stated, and no index of a normal conditional expectation
+  (no operator-valued weights, so no Kosaki index and no minimal index), through which the
+  μ-index is stated. The spatial tensor product of the local algebras is Tau Ceti's
+  `VonNeumannAlgebra.spatialTensor`.
 
 Modelling choices, each recorded in the README at the section it concerns: `H¹(ℝ³)` is the set of
 `ψ ∈ L²(ℝ³)` of finite kinetic energy, computed on the Fourier side; the tensor power
@@ -145,7 +148,8 @@ def husimi {N : ℕ} [NeZero N] {M : ℕ}
 is Haar probability. For every density operator `ρ` on `Sym^M(ℂ^N)` (a positive operator of trace
 `1` with range in the symmetric tensors), `∫ u_ρ(R) dμ(R) = 1/dim Sym^M(ℂ^N)`, where
 `dim Sym^M(ℂ^N) = C(N + M − 1, M)`: by Schur's lemma `∫ |e_R⟩⟨e_R| dμ(R)` is the projection onto the
-symmetric tensors divided by their dimension (README §§6.1–6.2; Nicola–Riccardi–Tilli, (2.3)). -/
+symmetric tensors divided by their dimension (README §§6.1–6.2; Nicola–Riccardi–Tilli, (2.3)).
+The positivity of `ρ` is not used: the trace and range conditions alone give the value. -/
 theorem integral_husimi {N : ℕ} [NeZero N] {M : ℕ}
     [MeasurableSpace (Matrix.specialUnitaryGroup (Fin N) ℂ)]
     [BorelSpace (Matrix.specialUnitaryGroup (Fin N) ℂ)]

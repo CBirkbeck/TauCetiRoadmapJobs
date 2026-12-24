@@ -266,7 +266,7 @@ year = 2016
 venue = "Commun. Math. Phys. 350 (2017), 79–103"
 arxiv = "1512.00356v2"
 locator_scheme = "theorem"
-locator = "Theorem 2.2; §§4.1–4.2, Lemmas 4.1 and 4.2"
+locator = "Theorem 2.2; §§4.1–4.2, Lemmas 4.1 and 4.2; Appendix A.1"
 url = "https://arxiv.org/abs/1512.00356v2"
 fetched_from = "https://arxiv.org/pdf/1512.00356v2"
 fetched_at = "2026-12-22T09:45:31Z"
@@ -275,7 +275,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2"
-cited_for = ["§3.2 (finiteness of the partition function; Lemmas 4.1 and 4.2 in its route)"]
+cited_for = ["§3.2 (finiteness of the partition function; Lemmas 4.1 and 4.2 in its route; Appendix A.1 for the regularised actions)"]
 
 [[source]]
 id = "BCHS21"
