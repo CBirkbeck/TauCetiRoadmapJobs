@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); page numbers are the printed ones; the labels of build/main.tex are not the printed numbers, so only the PDF numbering is cited"
-cited_for = ["8", "9"]
+cited_for = ["3.8"]
 
 [[source]]
 id = "OAI26lib"
@@ -34,7 +34,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "commit 25d68c0 of github.com/openai/math (lean/LICENSE: Apache License 2.0); machine-written, not refereed; read as text, nothing built"
-cited_for = ["2", "3", "4", "5", "6", "7", "8"]
+cited_for = ["1.2", "2.3", "2.4", "2.5", "3.6", "3.7", "3.8"]
 
 [[source]]
 id = "KLE05"
@@ -53,7 +53,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1 numbering and pages (PDF page = printed page); the published chapter numbers the same statements 9.5.x"
-cited_for = ["A1", "4", "G2"]
+cited_for = ["1.1", "1.2", "2.3", "2.4"]
 
 [[source]]
 id = "BRI16"
@@ -72,7 +72,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3 numbering and pages (PDF page = printed page)"
-cited_for = ["A2", "6"]
+cited_for = ["3.6"]
 
 [[source]]
 id = "POO04"
@@ -83,7 +83,7 @@ venue = "Ann. of Math. (2) 160 (2004), no. 3, 1099-1127"
 doi = "10.4007/annals.2004.160.1099"
 arxiv = "math/0204002v1"
 locator_scheme = "theorem"
-locator = "Theorem 1.2 (p. 2); Corollary 3.4 (p. 10); Theorem 3.7 and Remarks 1-2 after it (p. 11)"
+locator = "Theorems 1.1 and 1.2 (p. 2); Lemma 2.2 (p. 4); Lemmas 2.4 and 2.6 (pp. 5-6); Theorem 3.1 (p. 9); Remarks after Theorem 3.7 (p. 11)"
 url = "https://arxiv.org/abs/math/0204002v1"
 fetched_from = "https://arxiv.org/pdf/math/0204002v1"
 fetched_at = "2026-12-22T11:39:18Z"
@@ -92,7 +92,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1 numbering and pages (PDF page = printed page)"
-cited_for = ["G1"]
+cited_for = ["3.9"]
 
 [[source]]
 id = "GAB01"
@@ -102,9 +102,28 @@ year = 2001
 venue = "Geometric And Functional Analysis 11 (2001), no. 6, 1192-1200"
 doi = "10.1007/s00039-001-8228-2"
 locator_scheme = "theorem"
-locator = "Corollary 1.6; Proposition 2.4 (as cited in POO04, p. 1 and Remarks after Theorem 3.7, p. 11)"
+locator = "Corollary 1.6 (as cited in POO04, Remarks after Theorem 3.7, p. 11)"
 url = "https://doi.org/10.1007/s00039-001-8228-2"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["G1"]
+cited_for = ["3.8"]
+
+[[source]]
+id = "MILJV"
+authors = "J. S. Milne"
+title = "Jacobian varieties"
+year = 1986
+venue = "G. Cornell and J. H. Silverman (eds.), Arithmetic Geometry, Springer, Chapter VII"
+doi = "10.1007/978-1-4613-8655-1_7"
+locator_scheme = "theorem"
+locator = "Theorem 10.1 and its proof (pp. 198-200)"
+url = "https://www.jmilne.org/math/articles/1986c.pdf"
+fetched_from = "https://www.jmilne.org/math/articles/1986c.pdf"
+fetched_at = "2026-12-24T03:28:59Z"
+sha256 = "553ee26a78f33be6fd5bcfdd18966dfe93866338afa85bea71e269c2a41e7db4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-24"
+version_note = "the author's scan of the published chapter (Milne's article 1986c), recognised by OCR; its page numbers are the printed pages of the book"
+cited_for = ["3.7", "3.8"]
