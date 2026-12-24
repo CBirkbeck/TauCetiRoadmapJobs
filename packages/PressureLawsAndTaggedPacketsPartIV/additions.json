@@ -1,0 +1,18 @@
+{
+ "additions": [
+  {
+   "slug": "tiling-counts",
+   "supplier": "SieveMethodsAndPrimePatterns",
+   "layer": "Layer 0: finite weighted sieves and local data",
+   "id": "0.12",
+   "title": "counting by a tiling"
+  },
+  {
+   "slug": "width-increment-cone",
+   "supplier": "LowRankRandomizedAndTensorApproximation",
+   "layer": "Layer 3: Gaussian widths and Gaussian embeddings",
+   "id": "3.6",
+   "title": "The width increment along a polyhedral cone"
+  }
+ ]
+}
