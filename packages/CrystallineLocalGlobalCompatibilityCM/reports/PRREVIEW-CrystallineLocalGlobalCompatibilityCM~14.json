@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CrystallineLocalGlobalCompatibilityCM~14",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "CrystallineLocalGlobalCompatibilityCM",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since 7bbc75a: the line is core = true in metadata.toml, brought by the merge of main and right for a number-theory roadmap; README and Suggested.lean unchanged. Checked: the previous report had no finding; the six supplier sections cited by section 4.4a resolved again at this head with what they state; two adversarial rows with computed values; the description's entry for this folder and the title against the head; no change outside the pull request's own folders; automatic checks all passed, dependency check 0 problems, section check 0 findings, elaboration gives only the sorry warning. Seeded sample lies in untouched text and was not rechecked; the fingerprint report was not available.",
+  "text": "949032101980db87",
+  "supplier_gaps": "add"
+ }
+}
