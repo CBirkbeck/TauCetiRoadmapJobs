@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-KloostermanMomentsAndPotentialAutomorphy~12",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "KloostermanMomentsAndPotentialAutomorphy",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "incremental re-review of 41 changed lines since 279a23c: the previous C01, C03 and C04 are repaired, C02 (six gaps inherited from main) and N01 stand; the new citations of ArtinRepresentations §2.4 and the narrowed ArithmeticGaloisRepresentations §§2.6-2.7 contracts were read on main and state what is used; adversarial rows computed for §§10.3, 11.2 and the stationary-phase contract; scope check made in full (mainstream); automatic checks all passed, dependency check 0 problems, section check 0 findings, elaboration gives only five sorry warnings; the fingerprint-change kinds were not verifiable.",
+  "text": "440961b631915b48",
+  "supplier_gaps": "add"
+ }
+}
