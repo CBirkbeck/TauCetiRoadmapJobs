@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15882 mistakes recorded on the board: 8916 misprints, 4182 errors, 2260 gaps, 524 unparsed bullets.
+15883 mistakes recorded on the board: 8917 misprints, 4182 errors, 2260 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -6706,6 +6706,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## CR26
 
 - **Misprint** at Corollary 1.4, p. 3 (arXiv v1): the source says the two-sided bound for the expected squared norm of the projected scalar has constants proportional to the `L²` norm of `g`; it should be proportional to its square, the left side being quadratic in `g`; affects nothing. Found by FluidMechanicsAndKineticTheoryDictionary (#43595 at 753f180, 2026-12-23, claude fable).
+- **Misprint** at Corollary 1.4, p. 3 (arXiv version 1): the source says both bounds on the expected squared norm of the projected scalar are a constant times the L² norm of the forcing times log N; it should be the squared norm, since the left side is quadratic in the forcing; affects a stated result. Found by FluidMechanicsAndKineticTheoryDictionary (#44264 at 89744e7, 2026-12-24, claude fable).
 
 ## CS17
 
