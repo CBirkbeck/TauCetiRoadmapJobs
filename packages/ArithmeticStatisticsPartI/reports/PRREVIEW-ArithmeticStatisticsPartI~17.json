@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartI~17",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartI",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since 7bbc75a: the line is core = true in metadata.toml, identical to main's file and right for a math.NT roadmap; README and Suggested.lean unchanged, pins unchanged. Checked: the previous report had no findings; title and description against the head; EllipticCurves §§8.1-8.2 citations re-resolved at this head; Tau Ceti WeierstrassCurve.finite_minimalPairEquations_bounded_height opened at the pin; one adversarial row recomputed for §0.4 at (A,B)=(-1,1). Automatic checks all passed; depcheck 0 problems; section check 0 findings; elaboration gives 13 sorry warnings only. The seeded sample falls in no changed passage. Fingerprint kinds not verifiable (the worker's report could not be made).",
+  "text": "949032101980db87",
+  "supplier_gaps": "add"
+ }
+}
