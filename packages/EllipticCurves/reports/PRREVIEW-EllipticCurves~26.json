@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EllipticCurves~26",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "EllipticCurves",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 1 changed lines since 70f8b4d: metadata.toml gains core = true (main's line, correct for math.NT); README.md and Suggested.lean unchanged. Checked: previous report had no finding; N01-N03 carried as format notes on untouched text; D01 stands; cross-roadmap citations re-resolved after the merge of main (ModularCurvesPartII 1.1, 1.2; EllipticCurvePeriodsAndModularParametrizations 2.5, 3.6); description against the head (section counts 6, 7, 6, 7); scope check made in full (the previous report had no Scope line). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with one sorry warning. Seeded sample falls in no changed passage. Fingerprint report unavailable (not verifiable).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: ModularCurvesPartII §12.1 should cite EllipticCurves' supersingular count (§3.6 (iii), in Layer 3 before this pull request merges) for `Σ_E 1/h_E = (p − 1)/12`, instead of proving `gammaZeroPrime",
+    "where": "ModularCurvesPartII §12.1, which should cite EllipticCurves §3.6 (iii) for the mass identity",
+    "raised": "PRREVIEW-EllipticCurves~20"
+   }
+  ],
+  "text": "440961b631915b48",
+  "supplier_gaps": "add"
+ }
+}
