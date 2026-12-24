@@ -16,8 +16,8 @@ sha256 = "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 227, 228, 230, 231, 233 and 260). Cited by printed number and page only, never by lines of build/main.tex, which the filing used. The same work is keyed OAI26TSF in the manifests of SimultaneousFeasibilityOfPrices and its Parts II-IV."
-cited_for = ["Scope", "3", "6", "7", "8", "11", "14"]
+version_note = "Preprint in the authors' own repository openai/math at commit 25d68c0, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, file paper.pdf; Apache-2.0; machine-written, not refereed. Printed page numbers equal page positions (checked against the running heads of pp. 227, 228, 230, 231, 233 and 260). Cited by printed number and page only, never by lines of the LaTeX source build/main.tex. The same work is keyed OAI26TSF in the manifests of SimultaneousFeasibilityOfPrices and its Parts II-IV."
+cited_for = ["2.3", "2.4", "2.7", "3.8", "3.11", "Comparison with the manuscript"]
 
 [[source]]
 id = "OAI26lib"
@@ -26,7 +26,7 @@ title = "Formal library accompanying the OpenAI Math Release preprints (openai/m
 year = 2026
 venue = "Lean 4 development in the authors' repository openai/math (machine-written, unrefereed)"
 locator_scheme = "section"
-locator = "lean/OAI/NumberTheory/EllipticRank/Gate: Lesson/DPI, Lesson/Triangle (section 1); Ord/Ramp, Ord/Double, Ord/Pool (2); Cash/Receipt (3); Ord/Grade (4); Ord/Cut (5); Cash/Part (6); Cash/Pi, Cash/Bill, Cash/Invoice, Cash/Pad (7); Cash/Tensor (8, Receipt.Series.tensor, the headline); Tag/Competition (9); Cash/Batch (10); Cash/Play (11); Bridge/Roster, Bridge/Display, Bridge/Share (12); Bridge/Link, Bridge/Release, Bridge/Rise, Bridge/Screen, Stock, Tag/Line (13); each section names its files and declarations"
+locator = "lean/OAI/NumberTheory/EllipticRank/Gate: Lesson/DPI, Lesson/Triangle (1.1); Ord/Ramp, Ord/Double, Ord/Pool (1.2); Cash/Receipt (2.3); Ord/Grade (2.4); Ord/Cut (2.5); Cash/Part (2.6); Cash/Pi, Cash/Bill, Cash/Invoice, Cash/Pad (2.7); Cash/Tensor (3.8, Receipt.Series.tensor); Tag/Competition (3.9); Cash/Batch (3.10); Cash/Play (3.11); Bridge/Roster, Bridge/Display, Bridge/Share (4.12); Bridge/Link, Bridge/Release, Bridge/Rise, Bridge/Screen, Stock, Tag/Line, Hinge/Triad, Ord/Pile (4.13); with EllipticRank/LEX/Roster and LEX/Cash (4.12) and RankCircuits/DeskTheory/Flight (2.4); each section names its files and declarations"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Gate/Cash/Tensor.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Gate/Cash/Tensor.lean"
 fetched_at = "2026-12-22T12:39:29Z"
@@ -34,5 +34,5 @@ sha256 = "748f63658e608933cfd0f029ad9e092e7029b8cf26ee559147e1f6d67fc93d5c"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0. Keyed by Gate/Cash/Tensor.lean (Receipt.Series.tensor). Cash/Receipt, Bridge/Link, Lesson/DPI and Lesson/Triangle were also read at the same commit through the sources service: in each, the filed line numbers are four lines short of the declarations' lines at this commit (for example Series.tensor at line 149, Pile.cap at line 100). Consulted as text, not built; cited by path and declaration name. The same library is keyed OAI26lib in the manifests of SimultaneousFeasibilityOfPrices and its Parts II-IV."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by Gate/Cash/Tensor.lean (Receipt.Series.tensor). Every file named in the locator was read at the same commit through the sources service (31 files). Consulted as text, not built; cited by path and declaration name, never by line. The same library is keyed OAI26lib in the manifests of SimultaneousFeasibilityOfPrices and its Parts II-IV."
+cited_for = ["1.1", "1.2", "2.3", "2.4", "2.5", "2.6", "2.7", "3.8", "3.9", "3.10", "3.11", "4.12", "4.13"]
