@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers are the running heads and equal the page positions (checked on pp. 203-207, 213, 222-223). Cite the PDF's numbering, never lines of build/main.tex. Same key and file as in the manifests of ActivationOfProjectedProducts and its Part II."
-cited_for = ["Scope", "1", "4", "7", "9", "13", "14", "15", "17"]
+cited_for = ["Downstream consumers", "1.1", "2.4", "2.7", "3.9", "3.13", "4.14", "4.15", "4.16", "4.17"]
 
 [[source]]
 id = "OAI26lib"
@@ -34,5 +34,5 @@ sha256 = "2f0392ba3ad446d828496c05cb2ce09be04289f162b709e5ab88d3583ee881b3"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/Apex/Bank/API.lean (Bank). At the same commit and through the same service the triage also read Bank/FromScene.lean (from_scene), Bank/Earn.lean (earn_literal, pool_bank), Weave/Stencil.lean, Weave/Book.lean, Weave/Miss.lean, Weave/Local.lean, Weave/Lens.lean, Chorus/Base.lean, Chorus/Dial.lean, Chorus/Lift.lean, Prism/API.lean, Prism/Bins.lean, Prism/Height.lean, Prism/Beacon.lean, Prism/Shine.lean, Mist/Halo.lean, Mist/Routing.lean, Hoist/Bool.lean, Radar/Surface.lean, Radar/API.lean, Radar/Rate.lean and RankCircuits/Virtual/{Acquire, Evaluation, Pool}.lean. Consulted as text for definitions and routes, not built; cited by path and declaration name only. Same key as in the manifests of ActivationOfProjectedProducts and PressureLawsAndTaggedPacketsPartIII."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"]
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/Apex/Bank/API.lean; every other file named in the locator (and in the README's locators) was read at the same commit through the same service. Consulted as text for definitions and routes, not built; cited by path and declaration name only. Same key as in the manifests of ActivationOfProjectedProducts and PressureLawsAndTaggedPacketsPartIII."
+cited_for = ["1.1", "1.2", "1.3", "2.4", "2.5", "2.6", "2.7", "2.8", "3.9", "3.10", "3.11", "3.12", "3.13", "4.14", "4.15", "4.16", "4.17", "4.18"]

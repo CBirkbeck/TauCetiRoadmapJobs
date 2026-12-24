@@ -1,0 +1,1001 @@
+{
+ "roadmap": "ActivationOfProjectedProductsPartIV",
+ "title": "Activation of projected products, part IV: banks from scenes, beacons and the radar",
+ "parent": "ActivationOfProjectedProducts",
+ "summary": "Supplier part of the activation inequality (ActivationOfProjectedProductsPartII §4.15(c), proved in ActivationOfProjectedProductsPartV), serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. Stencils, desks and the bank class; chords, glasses and lenses; the bank inequality at one hydro engine through reaches, local worlds, dials, rigs and tickets; banks from pools, formulas and scenes with modular prices; light, prisms, bins, lexicographic scores and the shine theorem at every beat; halos, literal bits and the radar at the prime 2 and at every prime, with its forms without the world rules.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Stencils, desks, the bank class, chords, lenses",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "Stencil",
+     "statement": "A stencil J on a frame C for a fleet F with tags in G: windows D(s) (slots), Z(j) (entries), tags tag(s), relations edge(j; g, g'), thresholds h_k, rates R(s), a real q; has(j;s,t) = edge(j; tag s, tag t); scores a_s, b_j continuous on the closures with exact additivity on kept pairs and gap 1 on present non-kept triples; good: compact closures, kept present and D(s)+D(t) in Z(j), scores exist, h_k > 0, Wet(R,q), R(s) < mass(D(s)); credit(J) = payoff(R, q, h).",
+     "hypotheses": [
+      "S a scene, C a frame of S",
+      "F a fleet (ActivationOfProjectedProductsPartII §4.14(d))",
+      "G a set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Weave/Stencil.lean: Fleet.kept, Stencil, Stencil.has, Stencil.Scores, Stencil.Good, Stencil.credit"
+     },
+     "prerequisites": [
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2"
+     ],
+     "api": [
+      {
+       "name": "kept",
+       "role": "incidence",
+       "statement": "kept(j; s, t) iff s = x_k(i, l) and t = y_k(r, i) for some column i, for j = (k, (r, l)); it is ordered, the x-slot first"
+      }
+     ],
+     "tests": [
+      {
+       "name": "slots force inputs",
+       "kind": "degenerate",
+       "statement": "if F has a slot, a good J fitting L needs I nonempty, since R(s) > 0 and R(s) < mass(D(s)); for the empty fleet credit = 0 and Ask = empty"
+      },
+      {
+       "name": "scalar chunk",
+       "kind": "computation",
+       "statement": "chunk (1,1,1), q = 1/100, R(x) = 1, R(y) = 25: Wet holds, payoff 0.8, credit 1.6 at h = 2; R(y) = 24 fails Wet"
+      },
+      {
+       "name": "kept is ordered",
+       "kind": "non-example",
+       "statement": "kept(j; x, y) holds and kept(j; y, x) does not for the chunk (1,1,1)"
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "definition",
+     "name": "Desk",
+     "statement": "A desk L on C over a finite I with tags in G: windows U(i), tags tag(i), a threshold d; cap(L) = sum_i d mass(U(i)); J fits L: every point of the closure of D(s) lies in some U(i) of the same tag, h_k <= d for all k, d > 0.",
+     "hypotheses": [
+      "I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Weave/Stencil.lean: Desk, Stencil.Fits, Desk.cap"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1c",
+     "kind": "theorem",
+     "name": "fullAsk_valid",
+     "statement": "Full(L, f) = tests (C, U(i), 0, f_i, d + 0 r); Ask(J, L, f) = tests (C, Z(j), 0, song_j, h_k + 0 r) with song_j the sum over ordered pairs (i, i') with edge(j; tag i, tag i') of (f_i cut U(i))(f_i' cut U(i')). If c holds every f_i at core 0 and Valid(c, ts), then Valid(c, ts + Full) and Valid(c, ts + Ask).",
+     "hypotheses": [
+      "p prime, alpha finite nonempty, f_i : alpha -> C_p",
+      "c holds every f_i at core 0",
+      "Valid(c, ts)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Weave/Book.lean: Sheet.song, Sheet.Full, Sheet.Ask, Sheet.full_valid, Sheet.ask_valid"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "target:1.1a",
+      "target:1.1b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1d",
+     "kind": "definition",
+     "name": "Bank",
+     "statement": "An arena A for costs H at v : K -> C_p is a bank if for every frame, fleet, finite I, set G, good stencil J fitting a desk L, finite nonempty alpha, Valid(c, ts) and f_i held at core 0 with |f_i| <= 1: cost(c, ts + Full(L, f)) + credit(J) <= cost(c, ts + Ask(J, L, f)) + cap(L).",
+     "hypotheses": [
+      "K a number field, H costs over (S, K), p prime, v : K -> C_p",
+      "A an arena for H at v (PressureLawsAndTaggedPacketsPartIII §1.2(b))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Bank/API.lean: Bank"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+      "target:1.1c",
+      "mathlib:PadicComplex"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2a",
+     "kind": "theorem",
+     "name": "chord_laws",
+     "statement": "chord_e(x) = sum over e(i,i') of x_i x_i'. (i) renaming along phi with e(i,i') iff e'(phi i, phi i') gives chord_e'(y) = chord_e(x), y_b = sum over phi i = b of x_i; (ii) chord_t + chord_(e minus t) = chord_e for t in e; (iii) the chord of kept(j;.,.) is emit_j; (iv) in an ultrametric normed ring val(x_i), val(y_i) >= 0 and val(x_i - y_i) >= a give val(chord_e x - chord_e y) >= a.",
+     "hypotheses": [
+      "e a relation on a finite set I",
+      "A a commutative ring; in (iv) an ultrametric normed ring"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Weave/Chord.lean; AX/Bank/Loud.lean; AX/Burn/Hydro.lean: Fleet.emit"
+     },
+     "prerequisites": [
+      "roadmap:ActivationOfProjectedProductsPartIII §3.15",
+      "mathlib:IsUltrametricDist"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "renaming hypothesis needed",
+       "kind": "non-example",
+       "statement": "phi constant on I = {1,2}: full relation gives (x1+x2)^2 = y^2; equality relation fails the hypothesis and gives x1^2 + x2^2"
+      },
+      {
+       "name": "integral witness",
+       "kind": "computation",
+       "statement": "in C_2, x = (1), y = (3): chord difference -8 of valuation 3 log 2; x = (2 + 1/4), y = (1/4) violates val >= 0 and gives difference 5 of norm 1"
+      }
+     ]
+    },
+    {
+     "id": "1.2b",
+     "kind": "theorem",
+     "name": "action_miss",
+     "statement": "For an action of the scene on a commutative algebra over a commutative ring: windows U, V, cell W with (U+V) cap W empty, e_U x = x, e_V y = y give e_W(xy) = 0; cells with W in {q1 > a}, U, V in {q1 > -a/4}, and capture of sums in W by G, H give e_W(e_U x e_V y) = e_W(e_(G cap U) x e_(H cap V) y).",
+     "hypotheses": [
+      "e an action (PressureLawsAndTaggedPacketsPartV §2.3(b))",
+      "a > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Weave/Miss.lean; AX/Weave/Local.lean; AX/Weave/High.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "mathlib:geometric_hahn_banach_open",
+      "mathlib:IsOpen.add_left",
+      "mathlib:Convex.add"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3a",
+     "kind": "theorem",
+     "name": "glass_exists",
+     "statement": "A glass of a window U: finitely many windows U_i in U with points p_i, sum mass(U_i) <= mass(U), e_U = sum e_(U_i) for every action. A window with compact closure has a glass with U_i in B(p_i, eps), and one adapted to a continuous s (oscillation <= eps) and an open cover.",
+     "hypotheses": [
+      "U a window with compact closure",
+      "eps > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Weave/Glass.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §1.4",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "target:1.2b",
+      "mathlib:IsCompact.uniformContinuousOn_of_continuous",
+      "mathlib:lebesgue_number_lemma_of_metric"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial glass",
+       "kind": "degenerate",
+       "statement": "U with one point is a glass; it meets the first claim of (b) only when U lies in B(p, eps)"
+      }
+     ]
+    },
+    {
+     "id": "1.3b",
+     "kind": "theorem",
+     "name": "lens_focus",
+     "statement": "Lenses (glasses of all windows, fine and zoom pieces), routes to a desk, foci with gap d and error delta. If J is good and fits L and delta > 0, some lens has a route to L and a focus with gap d(L) and error delta.",
+     "hypotheses": [
+      "J good and fitting L",
+      "delta > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Weave/Lens.lean"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1b",
+      "target:1.3a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "gap survives shifts",
+       "kind": "computation",
+       "statement": "d = 1, delta = 0.3, gap 1: the shifts a = m + d - B, b = n + 2(d - B) move both sides by 2(d - B)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "The bank inequality at one engine; banks from scenes",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "reach_mid",
+     "statement": "Stage (c, E): logs, Keeps, Reach(b, beta, P), commands, trios. (a) For a command w for P at b: Reach(b, beta, P) iff cost(b + w) <= beta. (b) commands add; trios combine, also over finite families. (c) Reach(b, beta, P), Reach(b, beta', Q), a trio (P, Q, R) and cost(b) > -inf give Reach(b, (beta + beta')/2, R).",
+     "hypotheses": [
+      "F a normed field, K a field, v : K -> F a ring map",
+      "E an engine over R(S, F) at v",
+      "c a good configuration on a finite nonempty set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Chorus/Base.lean: Theater, Keeps, Reach, Cmd, Cmd.iff, Trio, Trio.all, Reach.mid"
+     },
+     "prerequisites": [
+      "roadmap:ActivationOfProjectedProductsPartIII §3.15",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.5",
+      "mathlib:EReal"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty command",
+       "kind": "degenerate",
+       "statement": "the empty tape commands the true predicate; Reach(b, beta, true) iff cost(b) <= beta, the forward direction being Keeps"
+      },
+      {
+       "name": "finiteness",
+       "kind": "non-example",
+       "statement": "with cost(b) = -inf the convex law gives nothing"
+      }
+     ]
+    },
+    {
+     "id": "2.5a",
+     "kind": "definition",
+     "name": "LocalWorld",
+     "statement": "Local worlds (c, t, E), admissible tapes, Bound, Tap_W; evaluable signals; the evaluation algebra A_W(x) as the separation quotient of the evaluable signals with the tap seminorm, ultrametric normed commutative with |1| <= 1 and power-multiplicative; val_W; steepness along fences, guards, Supp(x, F, U), the unique projections e_(F,U) making A_W(x) an action with contractions at cells; values of words for a retraction r; profiles; jobs, trials, blocks; voices, dials, rehearsals, large sets, cues, played voices; Passes, endpoint, Shines, Amplifies.",
+     "hypotheses": [
+      "F a normed field, v : K -> F",
+      "S a scene, R = R(S, F)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "RC/Virtual/{Names, Acquire, Evaluation, Yard, Fence, Band, Project, Execute, Multiply, Value, Probe, Quote, Pull, Block}.lean; AX/Chorus/{Dial, Build, Lift}.lean"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:ActivationOfProjectedProductsPartIII §3.15",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.3",
+      "mathlib:SeparationQuotient",
+      "mathlib:MvPolynomial"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "retraction dependence",
+       "kind": "non-example",
+       "statement": "alpha = {1,2} with no record at core x: retractions are the two constants, and the leaf (1, 0) gets the values val(1) and 0"
+      },
+      {
+       "name": "no completion",
+       "kind": "compatibility",
+       "statement": "A_W(x) is a separation quotient, not complete; the signal models of PressureLawsAndTaggedPacketsPartIII §1.1 are complete"
+      }
+     ]
+    },
+    {
+     "id": "2.5b",
+     "kind": "theorem",
+     "name": "dial_calculus",
+     "statement": "(a) a dial gives the trio (val x >= a, val x >= a', val x >= (a+a')/2); (b) Reach(b, beta, P), a dial on a window U, val(x(u)) >= 0 and a >= 0 give Reach(b, beta + a mass(U), P and val x >= a), also for finitely many dials; (c) lift: for E hydro, Valid(c, ts), cost(0) > -inf, a cage on slot windows D and a word w held at core 0, a rehearsal with word w, centre 0 and slot rows f with ignite_f <= tape(first) whose blocks with Amplifies form a large set; the played-voice calculus; (d) the value of a held word does not depend on the retraction.",
+     "hypotheses": [
+      "E a hydro engine in (c) (ActivationOfProjectedProductsPartIII §3.15)",
+      "Valid(c, ts), cost(0) > -inf in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Chorus/Dial.lean: Dial.trio, Reach.buy, Reach.drive; AX/Chorus/Build.lean: Plays; AX/Chorus/Lift.lean: amplify, lift; RC/Virtual/Value.lean: value_leaf"
+     },
+     "prerequisites": [
+      "target:2.5a",
+      "target:2.4",
+      "roadmap:ActivationOfProjectedProductsPartIII §3.15",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.3"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "rig_exists",
+     "statement": "Reels (route, old symbols, slot rows), old_i, tone, share, diff, trem, note; Tune(eps, a, n); Sound; rigs. (a)-(d) the tune calculus; (e) for E hydro, Valid(c, ts), cost(0) > -inf, f_i held at core 0 with |f_i| <= 1 and real endpoints q, p of Ask and Full, a reel and a log carrying a rig with endpoints q, p.",
+     "hypotheses": [
+      "J good fitting L, a lens with a route",
+      "E hydro, Valid(c, ts), cost(0) > -inf in (e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Bank/{Loud, Reel, Tune, Rig}.lean"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "target:1.2a",
+      "target:1.2b",
+      "target:1.3a",
+      "target:1.3b",
+      "target:2.4",
+      "target:2.5b",
+      "roadmap:ActivationOfProjectedProductsPartIII §3.15",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "last clause of Sound",
+       "kind": "characterisation",
+       "statement": "by the glass identity, sum of tones of s = e_(D(s))(sw_s), so the clause says e_(D(s)) fixes sw_s"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "earn_literal",
+     "statement": "Tickets (eps, x, a, n) and their calculus (a)-(e). (f) For a stage (c, E) with E hydro over a normed field, J good fitting L, Valid(c, ts), E(c, empty) > -inf, f_i held at core 0 with |f_i| <= 1, and real endpoints q of Ask and p of Full: p + credit(J) <= q + cap(L).",
+     "hypotheses": [
+      "E a hydro engine over a normed field",
+      "J good fitting L",
+      "Valid(c, ts), E(c, empty tape) > -inf",
+      "q, p real"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Bank/Ticket.lean; AX/Bank/Earn.lean: earn_literal"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.3a",
+      "target:1.3b",
+      "target:2.4",
+      "target:2.5b",
+      "target:2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "midpoint arithmetic",
+       "kind": "computation",
+       "statement": "d(L) = 1, h = 1, delta = 1/8, a = 1, b = 2, q + cap = 10, p = 2: tickets (kept, 6, 1, 2.375) and (kept, 2, 1, 1.875) average to (kept, 4, 1, 2.125)"
+      }
+     ]
+    },
+    {
+     "id": "2.8a",
+     "kind": "theorem",
+     "name": "pool_bank",
+     "statement": "For a pool of PressureLawsAndTaggedPacketsPartIII §1.3 at v : K -> C_p for costs H whose engines are all hydro, the arena of the pool is a bank.",
+     "hypotheses": [
+      "K a number field, H costs over (S, K), p prime, v : K -> C_p",
+      "every engine of the pool hydro"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Bank/Earn.lean: pool_bank; RC/Virtual/Pool.lean; RC/Virtual/Arena.lean"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:2.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial engines",
+       "kind": "non-example",
+       "statement": "the constant engine +inf satisfies the hydro laws but is in no pool"
+      }
+     ]
+    },
+    {
+     "id": "2.8b",
+     "kind": "theorem",
+     "name": "from_scene",
+     "statement": "For a scene S with modular prices and a number field K there are costs H over (S, K) such that for every prime p and v : K -> C_p some arena of H at v is a bank.",
+     "hypotheses": [
+      "S a scene with modular prices (PressureLawsAndTaggedPacketsPartII §1.13(e))",
+      "K a number field"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Bank/FromScene.lean: from_scene"
+     },
+     "prerequisites": [
+      "target:2.8c",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §2.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.13",
+      "roadmap:ArithmeticTensorProductFormulaPartX §2.5"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "without modular prices",
+       "kind": "degenerate",
+       "statement": "a scene with two step values has no formula; (c) is vacuous and (b) does not apply"
+      }
+     ]
+    },
+    {
+     "id": "2.8c",
+     "kind": "theorem",
+     "name": "formula_bank",
+     "statement": "For every scene S, number field K and formula F for (S, K), the costs of F (PressureLawsAndTaggedPacketsPartII §3.11(b)) have at every prime p and v : K -> C_p the arena of the pool (Hot(S,p,1), E_r, F's mean at v), and it is a bank.",
+     "hypotheses": [
+      "S a scene, K a number field, F a formula for (S, K)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Bank/FromScene.lean: the route of from_scene"
+     },
+     "prerequisites": [
+      "target:2.8a",
+      "roadmap:ActivationOfProjectedProductsPartIII §3.16",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §2.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §3.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §3.11",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.3"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Prisms, light and the shine theorem",
+   "targets": [
+    {
+     "id": "3.9",
+     "kind": "definition",
+     "name": "Light",
+     "statement": "Tints T = (q, h, delta, w) and good tints; spots (D, tag, s, t), good spots, offers; facets good for a tint with fuel; prisms valid with claim c (range, validity of G, good facets, matching chi, score rigidity, c h <= (1 - 1000q) log 2 sum fuel); Light(A, c).",
+     "hypotheses": [
+      "iota finite, A an activation problem, G a grouping (ActivationOfProjectedProductsPartII §4.14)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Prism/API.lean: Tint, Tint.Good, Spot, Spot.Good, Spot.Offers, GoodX, GoodY, GoodZ, Facet, Facet.Good, Facet.fuel; AX/ACT/Cert.lean"
+     },
+     "prerequisites": [
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty facets",
+       "kind": "degenerate",
+       "statement": "a facet with no lanes has fuel 0; with no facets the claim is c <= 0"
+      },
+      {
+       "name": "rigid tint",
+       "kind": "non-example",
+       "statement": "(1e-6, 1e-6, 1e-12, 0) is good; (1e-6, 1e-6, 2e-12, 0) is not, (1e-6, 1e-6, 2e-12, 1) is"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "momentum_cells_boxes",
+     "statement": "(a) closure properties of momentum cells (half-space cuts, {p* > a}, finite intersections, slabs of a form away from 0, translated cone interiors); (b) boxes with p* > a > 0 are good spots, and with widths > 0, q > 0 and |p| <= R they offer (1 - q) dens(R) prod_k w_k.",
+     "hypotheses": [
+      "a > 0 with p* > a on the box",
+      "s, t continuous"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Prism/Cuts.lean; AX/Prism/Rect.lean"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "mathlib:InnerProductSpace.toDual",
+      "mathlib:Convex.addHaar_frontier"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "box on the line",
+       "kind": "computation",
+       "statement": "iota empty, box [1,2]: interior mass 1/2, dens(2) = 1/4, offers (1 - q)/4"
+      },
+      {
+       "name": "cut at 0",
+       "kind": "non-example",
+       "statement": "{p* > 0} has infinite mass and is not produced by (a)"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "bins",
+     "statement": "For a good tint, step = (1 + 100q)h, n = floor((1 - 500q) log 2 / h), c_i = exp(32q + i step): (a) (1 - 600q) log 2 <= n h, 1 + 32q <= c_i <= 2 - 32q, c_i (1 + 20q) h < |c_i - c_j|, the shell intervals; (b) bin rigidity at w = 0; (c) zones are cells with compact closure in u_i^-1(D) and offer r/c_i; (d) ray additivity and bin selection.",
+     "hypotheses": [
+      "T a good tint"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Prism/Bins.lean: step, n, c, count, left, right, gap, middle, in_x, in_y, rigid; AX/Prism/Scale.lean; AX/Prism/Trace.lean"
+     },
+     "prerequisites": [
+      "target:3.9",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §1.4",
+      "mathlib:Nat.floor",
+      "mathlib:Real.add_one_le_exp"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "smallest scale",
+       "kind": "computation",
+       "statement": "q = h = 1e-6: n = 692800, n h = 0.6928 >= 0.692731, c_0 = 1.000032, c_(n-1) = 1.999506 <= 1.999968"
+      },
+      {
+       "name": "why rigidity at w = 0",
+       "kind": "non-example",
+       "statement": "at w = 0 the X-term 2 c_i chi(p) is linear in c_i and selects no bin"
+      }
+     ]
+    },
+    {
+     "id": "3.12a",
+     "kind": "theorem",
+     "name": "lexPos_separation_three",
+     "statement": "Every compact set of lex-positive vectors of R^3 has a linear form f >= 1 on it; stencils with continuous R^3-valued scores, exact on kept pairs and lex-positive on present non-kept triples over compact closures, have scores.",
+     "hypotheses": [
+      "K compact, every element lex-positive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Prism/Height.lean"
+     },
+     "prerequisites": [
+      "target:3.12b",
+      "target:1.1a",
+      "mathlib:IsCompact.exists_isMinOn"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "computed form",
+       "kind": "computation",
+       "statement": "f = 21 x1 + 4 x2 + x3 is 1 on (0,0,1), (1,-5,0), (0,1,-3)"
+      },
+      {
+       "name": "compactness needed",
+       "kind": "non-example",
+       "statement": "{(0,1,0)} with {(1/m,-1,0)} is bounded, lex-positive, not closed, and has no such form"
+      }
+     ]
+    },
+    {
+     "id": "3.12b",
+     "kind": "theorem",
+     "name": "lexPos_separation",
+     "statement": "For every n >= 1, every compact set of lex-positive vectors of R^n has a linear form f >= 1 on it; scores with values in R^n as in (b).",
+     "hypotheses": [
+      "n >= 1",
+      "K compact, every element lex-positive"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Prism/Height.lean (the case n = 3); written here"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "mathlib:IsCompact.exists_isMinOn"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.13a",
+     "kind": "definition",
+     "name": "Beacon",
+     "statement": "Beacons (tint, grouping, fleet, stencil on the chart's frame with tags in the ports, point) and good beacons, at beat log 2/8 and at every beat b > 0 (thresholds <= 2b, <= b p* on entry windows).",
+     "hypotheses": [
+      "a a chart of S on the Euclidean space of iota",
+      "A an activation problem",
+      "b > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Prism/Beacon.lean: Problem.Wire, Grouping.mark, Grouping.parses, beat, Tint.minima, Beacon, Beacon.Good"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:3.9",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "beat at 2",
+       "kind": "computation",
+       "statement": "beat = log 2/8 = 0.086643, thresholds <= log 2/4 = 0.173287 < log 2"
+      }
+     ]
+    },
+    {
+     "id": "3.13b",
+     "kind": "theorem",
+     "name": "shine",
+     "statement": "If Light(A, c), then for every chart a and every b > 0 some good beacon at beat b for (A, a) has b c <= credit(B); the filed theorem is b = log 2/8.",
+     "hypotheses": [
+      "Light(A, c)",
+      "b > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Prism/Laser.lean; AX/Prism/Seek.lean; AX/Prism/Shine.lean"
+     },
+     "prerequisites": [
+      "target:3.13a",
+      "target:3.10",
+      "target:3.11",
+      "target:3.12a",
+      "target:3.12b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "credit of one facet",
+       "kind": "computation",
+       "statement": "at q = h = 1e-6, credit/(b c) >= 692784.76/692454.03 = 1.000478"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Halos, literal bits and the radar",
+   "targets": [
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "halo_coast",
+     "statement": "Halos halo(K, d) = {p : tip_K(d) + p in interior cone K} at an interior slope x_K, dab. (a) cone in halo, halo a momentum cell, the dab description, dab <= 0 on dir(K), halos settle to the cone; (b) moment(slab cap cone K) = ell(b) mass(K) and halo moments converge to it; (c) coasts (sea sectors and slope choices), joins, band, area, depth, Ready, desk(d); (d) for a good beacon: Ready for small d, fit to desk(d), moment(area) -> log 2 mass(color).",
+     "hypotheses": [
+      "K a sector with an interior slope",
+      "B a good beacon in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Mist/Halo.lean; AX/Mist/Flux.lean; AX/Mist/Routing.lean: Coast, joins, Good.Ready; AX/Mist/Station.lean: depth, band, area, desk, fits"
+     },
+     "prerequisites": [
+      "target:3.10",
+      "target:3.13a",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "halo on the line",
+       "kind": "computation",
+       "statement": "iota empty: halo = {p* > -d}; d = 0.1, p* = -0.05 gives dab = 0.346574 < log 2"
+      },
+      {
+       "name": "first moments",
+       "kind": "computation",
+       "statement": "iota a point, K = [-1, 1], band (1,2): moment log 2/sqrt 2 = 0.490129"
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "literal_bit",
+     "statement": "Under WAPI, at every prime p, for a band of ratio p and d b_b <= log p: (a) beams of a forward world with Lit; (b) the compactness step giving t >= 0 with Long and Lit implying Beam on a finite set of bands; (c) for every arena some t >= 0 with cost(c + record(core d, z), ts) <= cost(c, ts) + eps when z is held at core 0 and core(-t) and meets the slab target.",
+     "hypotheses": [
+      "WAPI (PressureLawsAndTaggedPackets §2.1)",
+      "b_b = p a_b, d > 0, d b_b <= log p, eps > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Hoist/Forward.lean; AX/Hoist/Bool.lean: lit, Lit, Beam, beam, lamp, copy"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.5",
+      "roadmap:PressureLawsAndTaggedPackets §2.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §2.4",
+      "mathlib:Ultrafilter",
+      "mathlib:isCompact_iff_ultrafilter_le_nhds"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ratio at 2",
+       "kind": "computation",
+       "statement": "b = (1,2), p = 2: d <= log 2/2; the radar uses d = 2 beat with d b_b = log 2/2"
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "definition",
+     "name": "Radar",
+     "statement": "Cabins (wires and echoes in Z/2), air_j = chord(wire) - sum echo, In, Out, ports, Shield(d, c), Back(t, c), toll(B), Radar(H, v, C) for v : K -> C_2; (a) at a prime p with beat b and depths dep satisfying 2b <= dep minima and dep p minima <= log p: cabins at p (wires in {0,1}, echoes in Z/p), band_p, area_p, desk_p, dab_p, Shield_p, toll_p, Radar_p; Radar_2 at the filed constants is Radar.",
+     "hypotheses": [
+      "B a beacon, C a coast, K a number field, H costs over (S, K)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Radar/Surface.lean: Cabin, Cabin.air, In, Out, Coast.Port, Shield, Back; AX/Radar/API.lean: toll, Radar"
+     },
+     "prerequisites": [
+      "target:1.2a",
+      "target:3.13a",
+      "target:4.14",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+      "mathlib:ZMod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one entry two wires",
+       "kind": "computation",
+       "statement": "air_j = wire_i wire_k when j joins only (i, k) and sea(j) is empty"
+      },
+      {
+       "name": "bits mod p",
+       "kind": "non-example",
+       "statement": "at p = 3 with air in Z/2 the chord difference lies in 2Z, of norm 1 in C_3"
+      }
+     ]
+    },
+    {
+     "id": "4.17a",
+     "kind": "theorem",
+     "name": "radar",
+     "statement": "Under WAPI, for a good beacon B, a coast C, costs H and a bank arena R of H at v : K -> C_2: Radar(H, v, C); steps (a)-(e).",
+     "hypotheses": [
+      "WAPI",
+      "B good",
+      "R an arena of H at v : K -> C_2 that is a bank"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Radar/{Receiver, Spray, Mixer, Response, Charge, Rate}.lean: radar"
+     },
+     "prerequisites": [
+      "target:4.17b",
+      "target:1.1d",
+      "target:1.2a",
+      "target:1.2b",
+      "target:4.14",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "toll at 2",
+       "kind": "computation",
+       "statement": "an X-wire has depth log 2/4 and contributes (log 2)^2 m/4 = 0.120113 m"
+      }
+     ]
+    },
+    {
+     "id": "4.17b",
+     "kind": "theorem",
+     "name": "radar_prime",
+     "statement": "Under WAPI, at every prime p, for b, dep as in 4.16(a), a good beacon at beat b, a coast and a bank arena of H at v : K -> C_p: Radar_p(H, v, C).",
+     "hypotheses": [
+      "WAPI",
+      "p prime, 2b <= dep(i) minima(i), dep(i) p minima(i) <= log p",
+      "R a bank arena at v : K -> C_p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Radar/Rate.lean at p = 2; written here, along OAI26TSF Theorem 8.45 and section 8.6.2"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.2a",
+      "target:1.2b",
+      "target:4.14",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPackets §2.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants at 3",
+       "kind": "computation",
+       "statement": "b = log 3/18 = 0.061034, dep = 3b/minima: dep minima = 3b >= 2b and dep 3 minima = log 3/2 <= log 3"
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "radar_unconditional",
+     "statement": "(a) Radar_p without WAPI for every bank arena, good beacon at an admissible beat and coast, in particular Radar at 2; (b) for every scene with modular prices and number field, costs with bank arenas at every finite place satisfying Radar_p; (c) the star scene over every nonempty set of axes, with no hypothesis.",
+     "hypotheses": [
+      "S a scene with modular prices in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Radar/Rate.lean: radar; AX/Bank/FromScene.lean: from_scene; written here"
+     },
+     "prerequisites": [
+      "target:2.8b",
+      "target:4.17a",
+      "target:4.17b",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §4.9",
+      "roadmap:ArithmeticTensorProductFormulaPartX §3.3",
+      "roadmap:ArithmeticTensorProductFormulaPartX §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "nothing conditional",
+       "kind": "degenerate",
+       "statement": "for the star scene both deep terms are discharged; Shield and Back are conditions on configurations"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§2.1"
+   ],
+   "what": "scenes, frames, cells, slabs, Lambda, mass, moment, signal models, W(A), worlds, Forward, the world rules and WAPI"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.13",
+    "§2.7",
+    "§2.9",
+    "§3.10",
+    "§3.11"
+   ],
+   "what": "sites, configurations, costs, means, engines, modular prices of a scene, formulas, the product formula, the engines E_r and the costs of a formula"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§2.4",
+    "§4.9"
+   ],
+   "what": "signal models over every normed field and compactness of profiles, tests and arenas, pools and quotes, heads and Deep, WAPI holds"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§5.10"
+   ],
+   "what": "Mom, sectors, cones, faces, angular measure, density and polar form of Lambda, charts"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§2.3"
+   ],
+   "what": "actions of a scene over a commutative ring"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartII",
+   "sections": [
+    "§1.4"
+   ],
+   "what": "dilation of Lambda and finite mass away from 0"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartX",
+   "sections": [
+    "§2.5",
+    "§3.3",
+    "§4.2"
+   ],
+   "what": "scenes with modular prices (recalled), the star scene and its modular prices"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§4.14"
+   ],
+   "what": "activation problems, ranges, groupings, boxes, chunks, fleets, Wet, payoff, tangents"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartIII",
+   "sections": [
+    "§3.15",
+    "§3.16"
+   ],
+   "what": "rows R(S, L), fences, cages, ignite, flash, spawn, emit, hydro engines, cages on windows, the hydro theorem"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ActivationOfProjectedProductsPartV",
+   "what": "1.1(d), 1.2(a), 2.8(b), 3.9, 3.10(a)-(b), 3.11, 3.13, 4.14(a), (c), 4.16, 4.17 and 4.18: banks, light, beacons and the radar, turned into calls and the activation inequality"
+  }
+ ],
+ "gaps": []
+}
