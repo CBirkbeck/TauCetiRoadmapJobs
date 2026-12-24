@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RegretMinimizationAndEquilibria~7",
+  "head": "e79641c64a849cd59b411940e184e4f787b09ae0",
+  "pr": 8020,
+  "folder": "RegretMinimizationAndEquilibria",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "incremental re-review of 5 changed lines since 29c6cc1. Checked: both repairs (the Freund-Schapire credit in 2.3 against the source's Sections 5 and 6.1; the consumer sentence against ArithmeticTensorProductFormulaPartVI 2.5, hypotheses recomputed); 2.3's second bound re-simulated at eps = 1 and 1/4; title and description against this head (no remark); automatic checks all passed, dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 31 sorry warnings only; no change outside the folder, no fingerprint change. Carried: two small corrections (one on untouched text, one on the other pull request's 2.3) and three format notes.",
+  "text": "61518d2d34f1f70b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "e79641c64a849cd59b411940e184e4f787b09ae0",
+   "head": "e79641c64a849cd59b411940e184e4f787b09ae0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
