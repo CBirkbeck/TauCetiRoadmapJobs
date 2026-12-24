@@ -18,7 +18,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v7 (2 January 2025, as its first page states). Statement numbers and page numbers are those printed in this copy; its printed page is its file page minus 18 (checked at pp. 83, 85, 98, 117, 134, 147, 148, 149, 150, 646). The Princeton edition was not read, so the roadmap cites this copy's numbers."
-cited_for = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "3.4", "4.1", "LocalFieldsRamificationPartII §5.7", "QuadraticFormInvariantsPartII §6.6"]
+cited_for = ["1.1", "2.1", "2.2", "3.1", "3.2", "3.3", "3.4", "4.1", "LocalFieldsRamificationPartII §5.7", "QuadraticFormInvariantsPartII §6.6"]
 
 [[source]]
 id = "OAI26lib"
