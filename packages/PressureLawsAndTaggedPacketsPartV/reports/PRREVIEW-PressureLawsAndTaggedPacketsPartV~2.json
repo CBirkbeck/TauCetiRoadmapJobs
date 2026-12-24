@@ -1,0 +1,36 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartV~2",
+  "head": "89e6608cd57f09615e23e5c28b00fbe44f8296c3",
+  "pr": 8425,
+  "folder": "PressureLawsAndTaggedPacketsPartV",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review at an unchanged head: the previous review's C01-C03 and N01 are unrepaired and restated. All nine sections (1.1, 1.2, 2.3, 2.4, 2.5, 3.6, 3.7, 4.8, 4.9) compared with the OAI26lib files at 25d68c0, OAI26RHE printed pp. 214-282 and Tao10 arXiv v5; every numeric Check recomputed; the supplier addition EntropyAndSourceCoding 1.4 checked and elaborated (sorry warnings only); Suggested.lean elaborates and declares nothing. Cited sections of Parts I, III, IV, VI, IX, XI, XII and ArithmeticTensorProductFormulaPartX read at their open heads; the filed text of board issue 40909 compared section by section (no departures). Gate, dependency check (0 problems) and section check (0 findings) pass. New small corrections: a clause of the filed comparison on rows dropped (C04), the Part VI consumer line omits 3.6(a) (C05). Not verifiable: six library modules of two import closures; Tao10's published version.",
+  "text": "d8e2a8eebe1c653e",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "89e6608cd57f09615e23e5c28b00fbe44f8296c3",
+   "head": "aa68abadc2dd22a3b3f7dfbfba1378f20a4f2967",
+   "findings": 5,
+   "lines": 8,
+   "folders": [
+    "PressureLawsAndTaggedPacketsPartV"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: once #7099 (EntropyProfilesAndGaussianModels) has merged, this branch's `### 1.4 Entropy of products of independent labels in groups` in `TauCetiRoadmap/EntropyAndSourceCoding/README.md` becomes ",
+    "where": "EntropyAndSourceCoding §1.4 addition, renumbered 1.5 at the rebase after #7099 merges",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartV~2"
+   }
+  ]
+ }
+}
