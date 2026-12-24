@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExcursionOperatorsAndSpectralActionPartII~29",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "ExcursionOperatorsAndSpectralActionPartII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "review of the change against main: 34 changed lines since b25317f. Checked: all 27 replacements of the layer citation AG2.6 by AutomorphicGaloisRepresentationsPartII §AG2.6.12 or §AG2.6.13 on 17 README lines, each read against the supplier section on main; the other supplier ids on those lines resolved at this head; FS24 and H26 locators on the changed lines; the sampled target §4.3 against H26 Cor. 1.2 (the other 14 sampled targets lie in untouched text); the previous review's C01 repaired. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with no output (no declaration). Two small corrections (11 inherited supplier gaps; a mixed layer and section list in Layer 1 Dependencies) and two format notes, all on untouched text. Fingerprint kinds not verifiable (no fingerprint report).",
+  "text": "440961b631915b48",
+  "supplier_gaps": "add"
+ }
+}
