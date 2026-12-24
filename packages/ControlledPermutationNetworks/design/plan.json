@@ -1,0 +1,1151 @@
+{
+ "roadmap": "ControlledPermutationNetworks",
+ "title": "Controlled permutation networks",
+ "parent": null,
+ "summary": "General mathematics written for the tables of permutations with borrowed bits used, through ExtractionOfGaussianFlags Parts V and VI, by the formal proofs of the statements of ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. It develops permutations of bit strings acting within sets of positions, controlled toggles and scratch-controlled permutations, many-controlled toggles as Toffoli words with borrowed bits, parity and generation by NOT, CNOT and Toffoli gates (all permutations for n ≤ 3 bits, the alternating group for n ≥ 4, every permutation with one borrowed bit), rearrangeable networks of depth 2n − 1 by halving through perfect matchings with exact switch counts and the counting lower bound, additive and partitioned factorisations, decoders by interpolation over fields of characteristic 2, and tables of permutations as fixed words of length (2n − 1)(m + 1)(2m + 1).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Bit strings and permutations acting within a set",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "definition",
+     "name": "Bits.ActsWithin",
+     "statement": "A map f : Bits(W) → Bits(W) acts within I ⊆ W if (B1) f(x)(u) = x(u) for u ∉ I and (B2) x|I = y|I implies f(x)|I = f(y)|I. P_I is the set of permutations acting within I; the extension ĝ of g ∈ Sym(Bits I) is the permutation with ĝ(x)|I = g(x|I) fixing the bits outside I. P_I is a subgroup and g ↦ ĝ is an injective homomorphism Sym(Bits I) → Sym(Bits W) with image P_I.",
+     "hypotheses": [
+      "W a set",
+      "I ⊆ W",
+      "Bits(W) = W → ZMod 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Flags/Gate.lean (Based, Gate and its group structure; W = ℕ); statement and route written here"
+     },
+     "prerequisites": [
+      "mathlib:Equiv.Perm",
+      "mathlib:ZMod"
+     ],
+     "api": [
+      {
+       "name": "mono",
+       "role": "structure",
+       "statement": "acting within I and I ⊆ J imply acting within J"
+      },
+      {
+       "name": "subgroup",
+       "role": "structure",
+       "statement": "composites and inverses of maps acting within I act within I; P_I is a subgroup"
+      },
+      {
+       "name": "extend",
+       "role": "construction",
+       "statement": "g ↦ ĝ is an injective homomorphism with image P_I; g ∈ P_I is the extension of ḡ with g(x)|I = ḡ(x|I)"
+      },
+      {
+       "name": "extremes",
+       "role": "degenerate",
+       "statement": "P_∅ = {1} and P_W = Sym(Bits W)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "exchange",
+       "kind": "computation",
+       "statement": "on W = {1,2} the exchange of the two bits acts within {1,2} and within none of {1}, {2}, ∅"
+      },
+      {
+       "name": "B1 alone",
+       "kind": "non-example",
+       "statement": "on W = {1,2} four permutations fix bit 2, only two act within {1}; the toggle x ↦ x + x(2)e_1 fails (B2)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Bits.finiteWidth",
+     "statement": "The permutations of Bits(W) acting within some finite I ⊆ W form a subgroup FW(W), the directed union of the P_I over finite I (P_I ∪ P_J ⊆ P_(I∪J)). FW(W) = Sym(Bits W) if W is finite; x ↦ x + 1 is not in FW(W) if W is infinite.",
+     "hypotheses": [
+      "W a set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ShaFiniteness/Flags/Gate.lean (Gate and its group structure, W = ℕ); written here"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "infinite W",
+       "kind": "non-example",
+       "statement": "for W = ℕ, x ↦ x + 1 and the relabelling exchanging 2j and 2j+1 are not of finite width; the toggle of bit 0 controlled by bit 5 is"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "construction",
+     "name": "Bits.copy",
+     "statement": "For an injection e : I → W and g ∈ Sym(Bits I), the copy e_*(g) has e_*(g)(x)(e(i)) = g(x ∘ e)(i) and fixes bits outside e(I); e_* is an injective homomorphism onto P_(e(I)), equal to the extension for an inclusion. σ ∈ Sym(W) acts by σ♯(x) = x ∘ σ⁻¹, an injective homomorphism with σ♯(e_u) = e_σ(u), and σ♯ e_*(g) σ♯⁻¹ = (σ ∘ e)_*(g).",
+     "hypotheses": [
+      "W a set",
+      "e : I → W injective",
+      "σ ∈ Sym(W)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Local.lean (localize, move); written here"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "copy_hom",
+       "role": "structure",
+       "statement": "e_* is an injective homomorphism with image P_(e(I))"
+      },
+      {
+       "name": "relabel",
+       "role": "structure",
+       "statement": "σ ↦ σ♯ is an injective homomorphism Sym(W) → Sym(Bits W)"
+      },
+      {
+       "name": "conj",
+       "role": "compatibility",
+       "statement": "σ♯ e_*(g) (σ♯)⁻¹ = (σ ∘ e)_*(g)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "direction",
+       "kind": "non-example",
+       "statement": "for σ = (1 2 3), σ♯(e_1) = e_2; the rule x ↦ x ∘ σ gives e_3 and reverses products"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "Bits.Descends",
+     "statement": "g ∈ Sym(Bits W) descends to a finite s ⊆ W if g(x)|s = g(y)|s exactly when x|s = y|s. Then a unique ḡ ∈ Sym(Bits s) has g(x)|s = ḡ(x|s); its extension g_s lies in P_s and agrees with g on s. Every g ∈ P_s descends with g_s = g.",
+     "hypotheses": [
+      "W a set",
+      "s ⊆ W finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Local.lean (Pres, lock); written here"
+     },
+     "prerequisites": [
+      "target:1.1"
+     ],
+     "api": [
+      {
+       "name": "one direction suffices",
+       "role": "characterisation",
+       "statement": "g descends to s iff g(x)|s depends only on x|s"
+      },
+      {
+       "name": "subgroup",
+       "role": "structure",
+       "statement": "permutations descending to s form a subgroup and g ↦ g_s is a homomorphism onto P_s"
+      }
+     ],
+     "tests": [
+      {
+       "name": "toggle",
+       "kind": "non-example",
+       "statement": "x ↦ x + x(2)e_1 on two bits descends to {2} with identity action, not to {1}, and does not act within {2}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Toggles and controlled permutations",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "construction",
+     "name": "toggle",
+     "statement": "For z : Y → 𝔽₂, τ_z(y, b) = (y, b + z(y)); z ↦ τ_z is an injective homomorphism from 𝔽₂^Y onto the permutations of Y × 𝔽₂ keeping the first coordinate; each τ_z is an involution.",
+     "hypotheses": [
+      "Y a set"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Bisect.lean (toggle); written here"
+     },
+     "prerequisites": [
+      "mathlib:Equiv.Perm",
+      "mathlib:ZMod"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "four toggles",
+       "kind": "computation",
+       "statement": "for Y = {0,1} the four toggles are the four permutations keeping the first coordinate"
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "construction",
+     "name": "Bits.ctoggle",
+     "statement": "For u ∈ W and f : Bits(W ∖ {u}) → 𝔽₂, T_(u,f)(x) = x + f(x|(W ∖ {u}))·e_u; under Bits(W) ≅ Bits(W ∖ {u}) × 𝔽₂ it is τ_f, so T_(u,f)T_(u,f′) = T_(u,f+f′) and the toggles of u form a group ≅ 𝔽₂^(Bits(W∖{u})); if f depends only on V, T_(u,f) acts within V ∪ {u}. The C^k-NOT has f = x(v_1)⋯x(v_k); k = 0, 1, 2 give NOT, CNOT, Toffoli; the gates of W are these with target and controls in W.",
+     "hypotheses": [
+      "W a set",
+      "u ∈ W",
+      "v_1, …, v_k distinct, ≠ u"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no declaration of OAI26lib for this form; written here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.1"
+     ],
+     "api": [
+      {
+       "name": "as tau",
+       "role": "compatibility",
+       "statement": "T_(u,f) is τ_f under Bits(W) ≅ Bits(W ∖ {u}) × 𝔽₂"
+      },
+      {
+       "name": "acts within",
+       "role": "structure",
+       "statement": "a toggle controlled by the bits of V acts within V ∪ {u}"
+      }
+     ],
+     "tests": [
+      {
+       "name": "Toffoli",
+       "kind": "computation",
+       "statement": "on three bits the Toffoli gate exchanges the two strings with x(v) = x(w) = 1"
+      },
+      {
+       "name": "reads target",
+       "kind": "non-example",
+       "statement": "x ↦ x + x(u)e_u is not a permutation"
+      }
+     ]
+    },
+    {
+     "id": "2.3",
+     "kind": "construction",
+     "name": "ctl",
+     "statement": "For q : S → Sym(X), ctl(q)(s, x) = (s, q(s)(x)); q ↦ ctl(q) is an isomorphism from Sym(X)^S onto the permutations of S × X keeping the first coordinate; g ↦ g × id_X is a homomorphism (injective for X nonempty); (g × id_X)⁻¹ ctl(q) (g × id_X) = ctl(q ∘ g); toggles are the case X = 𝔽₂.",
+     "hypotheses": [
+      "S, X sets"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Compile.lean (dirty and the controlled permutations beside it); written here"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:Equiv.prodCongrRight",
+      "mathlib:Equiv.prodCongr"
+     ],
+     "api": [
+      {
+       "name": "conj",
+       "role": "compatibility",
+       "statement": "(g × id)⁻¹ ctl(q) (g × id) = ctl(q ∘ g)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "direction",
+       "kind": "non-example",
+       "statement": "for S = ℤ/3 and g = +1 the conjugate applies q(1) at s = 0, not q(2)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Toggles controlled by many bits, with borrowed bits",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "theorem",
+     "name": "doubling",
+     "statement": "For bits b, t and f, g : Bits(W) → 𝔽₂ depending on neither b nor t: T_(t,g·b) T_(b,f) T_(t,g·b) T_(b,f) = T_(t,f·g) = T_(b,f) T_(t,g·b) T_(b,f) T_(t,g·b); b is borrowed.",
+     "hypotheses": [
+      "W finite",
+      "b ≠ t bits",
+      "f, g independent of b and t"
+     ],
+     "locator": {
+      "source": "Bar95",
+      "where": "Lemma 7.3, p. 19 (the shape); written here for arbitrary control functions"
+     },
+     "prerequisites": [
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "on five bits, 100 random pairs f, g of three further bits, both alternations"
+      },
+      {
+       "name": "f = g = 1",
+       "kind": "degenerate",
+       "statement": "two CNOTs and two NOTs make the NOT of t with b borrowed"
+      }
+     ]
+    },
+    {
+     "id": "3.2",
+     "kind": "theorem",
+     "name": "ladder",
+     "statement": "For m ≥ 3, with A_1 the Toffoli of c_1 by v_1, v_2 and A_j that of c_j by v_(j+1), c_(j−1), L_k = A_k ⋯ A_1 ⋯ A_k adds v_1⋯v_(j+1) to c_j for j ≤ k, and L_(m−1)L_(m−2), 4(m − 2) Toffoli gates, is the C^m-NOT of t = c_(m−1) with c_1, …, c_(m−2) borrowed; so on 2m − 1 or more bits a C^m-NOT is a word of 4(m − 2) Toffoli gates.",
+     "hypotheses": [
+      "m ≥ 3",
+      "2m − 1 distinct bits of a finite W"
+     ],
+     "locator": {
+      "source": "Bar95",
+      "where": "Lemma 7.2, p. 18, with the remark after its proof (n ≥ 5, 3 ≤ m ≤ ⌈n/2⌉); induction written here"
+     },
+     "prerequisites": [
+      "target:2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m = 3..7",
+       "kind": "computation",
+       "statement": "4, 8, 12, 16, 20 gates on 2m − 1 bits, correct on all states"
+      },
+      {
+       "name": "half ladder",
+       "kind": "non-example",
+       "statement": "L_2 alone for m = 3 also adds v_1v_2 to c_1"
+      }
+     ]
+    },
+    {
+     "id": "3.3",
+     "kind": "theorem",
+     "name": "ckNot_eq_toffoli_word_one_borrowed",
+     "statement": "For k ≥ 5 the C^k-NOT of t by v_1, …, v_k is a word of 8(k − 3) Toffoli gates on these k + 2 bits with the further bit b borrowed; for k = 3, 4 the same construction gives 4 and 10 gates, so for every k ≥ 3 the C^k-NOT on k + 2 bits is a word of Toffoli gates with one borrowed bit. Split k_1 = ⌈(k + 1)/2⌉, k_2 = k − k_1.",
+     "hypotheses": [
+      "k ≥ 3 (count 8(k − 3) for k ≥ 5)",
+      "k + 2 distinct bits of a finite W"
+     ],
+     "locator": {
+      "source": "Bar95",
+      "where": "Corollary 7.4, p. 20 (n ≥ 7, k = n − 2), Lemma 7.3, p. 19; the split and the cases k = 3, 4 written here"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "target:3.2"
+     ],
+     "api": [
+      {
+       "name": "small k",
+       "role": "degenerate",
+       "statement": "for k = 3, 4 the construction gives 4 and 10 Toffoli gates"
+      }
+     ],
+     "tests": [
+      {
+       "name": "k = 3..9",
+       "kind": "computation",
+       "statement": "4, 10, 16, 24, 32, 40, 48 gates, correct on all states"
+      },
+      {
+       "name": "count below 5",
+       "kind": "non-example",
+       "statement": "8(k − 3) is 0 at k = 3; for k = 4 the word (AB)² of 8 gates is the C⁴-NOT"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Parity and generation",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "sign_eq_one_of_actsWithin",
+     "statement": "For W finite with n = |W| ≥ 1, every permutation of Bits(W) acting within I ≠ W is even, so every product of such permutations is even; a C^k-NOT is even for k ≤ n − 2 and a transposition for k = n − 1.",
+     "hypotheses": [
+      "W finite, |W| = n ≥ 1",
+      "I ⊆ W, I ≠ W"
+     ],
+     "locator": {
+      "source": "SPMH03",
+      "where": "Lemma 11, p. 8"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "mathlib:Equiv.Perm.sign",
+      "mathlib:Equiv.Perm.sign_permCongr",
+      "mathlib:Equiv.Perm.sign_prodCongrRight"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "C^k-NOT parity",
+       "kind": "computation",
+       "statement": "for n = 1..5 the C^k-NOT is odd exactly when k = n − 1"
+      },
+      {
+       "name": "two of three bits",
+       "kind": "computation",
+       "statement": "the 24 permutations of Bits({1,2,3}) acting within each of the three sets of two bits, 67 in all, are even"
+      },
+      {
+       "name": "I = W",
+       "kind": "non-example",
+       "statement": "the exchange of two bits on W = {1,2} is a transposition"
+      }
+     ]
+    },
+    {
+     "id": "4.2",
+     "kind": "theorem",
+     "name": "affine_iff_word_not_cnot",
+     "statement": "For W finite, the words in the CNOT gates of W are exactly the 𝔽₂-linear automorphisms of Bits(W), and the words in the NOT and CNOT gates are exactly the affine permutations x ↦ A(x) + c; the CNOT of u by v is the transvection x ↦ x + x(v)e_u and the NOT of u the translation by e_u.",
+     "hypotheses": [
+      "W finite"
+     ],
+     "locator": {
+      "source": "SPMH03",
+      "where": "Lemma 7, p. 7 (linear part); affine form written here"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "mathlib:Matrix.diagonal_transvection_induction_of_det_ne_zero",
+      "mathlib:Matrix.TransvectionStruct",
+      "mathlib:Matrix.toLin'"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two bits",
+       "kind": "computation",
+       "statement": "the affine group of two bits has 24 elements, all of Sym(Bits {1,2})"
+      },
+      {
+       "name": "Toffoli",
+       "kind": "non-example",
+       "statement": "the Toffoli gate on three bits fixes six strings, not an affine subspace size, so it is not affine"
+      }
+     ]
+    },
+    {
+     "id": "4.3",
+     "kind": "theorem",
+     "name": "closure_gates",
+     "statement": "For W finite with n = |W| ≥ 1: for n ≤ 3 every permutation and for n ≥ 4 every even permutation of Bits(W) is a word in the NOT, CNOT and Toffoli gates of W; the gates generate Sym(Bits W) for n ≤ 3 and alternatingGroup (Bits W) for n ≥ 4.",
+     "hypotheses": [
+      "W finite, |W| = n ≥ 1"
+     ],
+     "locator": {
+      "source": "SPMH03",
+      "where": "Theorem 33, p. 17, with Lemma 11, p. 8; complete route written here (affine conjugates of the C^(n−2)-NOT, a 3-cycle, 3-transitivity)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "target:3.3",
+      "target:4.1",
+      "target:4.2",
+      "roadmap:FiniteTwoTransitiveGroups §2.3",
+      "mathlib:alternatingGroup",
+      "mathlib:Equiv.Perm.closure_three_cycles_eq_alternating",
+      "mathlib:Equiv.Perm.closure_isSwap"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "orders",
+       "kind": "computation",
+       "statement": "orders 2, 24, 40320 for n = 1, 2, 3 and 16!/2, 32!/2 for n = 4, 5 (stabiliser chain)"
+      },
+      {
+       "name": "double transposition",
+       "kind": "computation",
+       "statement": "the Toffoli gate of bit 1 by bits 2, 3 on four bits is (0110,1110)(0111,1111)"
+      },
+      {
+       "name": "n = 3",
+       "kind": "non-example",
+       "statement": "the Toffoli gate is odd on three bits, so the alternating group is not the answer there"
+      }
+     ]
+    },
+    {
+     "id": "4.4",
+     "kind": "theorem",
+     "name": "extend_mem_closure_gates",
+     "statement": "For W finite with |W| ≥ 1, w ∉ W and π ∈ Sym(Bits W), the extension of π to Bits(W ∪ {w}) fixing w is a word in the NOT, CNOT and Toffoli gates of W ∪ {w}; w is borrowed.",
+     "hypotheses": [
+      "W finite, |W| ≥ 1",
+      "w ∉ W"
+     ],
+     "locator": {
+      "source": "SPMH03",
+      "where": "Corollary 13, p. 9"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:4.1",
+      "target:4.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "odd on four bits",
+       "kind": "computation",
+       "statement": "the transposition of 0000 and 0001 is no word on four bits; its extension to five bits is a product of two transpositions"
+      }
+     ]
+    },
+    {
+     "id": "4.5",
+     "kind": "theorem",
+     "name": "card_words_le",
+     "statement": "For a set Γ of b permutations at most (b + 1)^L permutations are words of length at most L. On n bits there are b = n + n(n − 1) + n(n − 1)(n − 2)/2 ≤ n³ gates, so for n ≥ 4 some even permutation is no word of length < (log((2^n)!) − 1)/log(b + 1), a bound ≥ ((n − 1)2^(n−1) − 1)/log(n³ + 1).",
+     "hypotheses": [
+      "n ≥ 4 for the bound"
+     ],
+     "locator": {
+      "source": "SPMH03",
+      "where": "Lemma 8, p. 7, and Corollary 34, p. 18 (asymptotic form)"
+     },
+     "prerequisites": [
+      "target:2.2",
+      "mathlib:card_alternatingGroup",
+      "mathlib:Nat.card_perm",
+      "mathlib:Real.logb"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "b = 28, 55, 96 give bounds 8.90, 20.09, 44.70 for n = 4, 5, 6; closed form 3.82, 9.03, 20.49"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Halving and rearrangeable networks",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "exists_halving",
+     "statement": "For Y finite and p ∈ Sym(Y × 𝔽₂) there are l, r : Y → 𝔽₂ with c = τ_r p τ_l keeping the second coordinate, and p = τ_r c τ_l; (l + 1, r + 1) also works; if p fixes (y_0, b_0) every such pair has l(y_0) = r(y_0), and one may take both 0.",
+     "hypotheses": [
+      "Y finite"
+     ],
+     "locator": {
+      "source": "Pip92",
+      "where": "Theorem 2.1, pp. 2–3 (the same 2-regular bipartite multigraph, two-coloured); OAI26lib Lookup/Bisect.lean (pairing, route); written here"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:Finset.all_card_le_biUnion_card_iff_existsInjective'"
+     ],
+     "api": [
+      {
+       "name": "shift",
+       "role": "structure",
+       "statement": "(l, r) ↦ (l + 1, r + 1) keeps the property"
+      },
+      {
+       "name": "fixed point",
+       "role": "characterisation",
+       "statement": "a fixed point (y_0, b_0) forces l(y_0) = r(y_0)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "swap",
+       "kind": "computation",
+       "statement": "for p(y,b) = (b,y), l = r = id gives the exchange of two bits as three CNOT gates"
+      },
+      {
+       "name": "l = 0",
+       "kind": "non-example",
+       "statement": "toggles after p alone cannot halve the exchange"
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "kind": "definition",
+     "name": "Network",
+     "statement": "Switches {u, v} ⊆ X, layers of disjoint switches Λ, their setting groups E(Λ) generated by the transpositions, networks (Λ_1, …, Λ_L) realising g_1⋯g_L with g_i ∈ E(Λ_i), depth L, number of switches Σ|Λ_i|, rearrangeable if every permutation is realised.",
+     "hypotheses": [
+      "X finite"
+     ],
+     "locator": {
+      "source": "Pip92",
+      "where": "Section 1, p. 1 (networks as directed acyclic graphs counted by edges; rearrangeable operation), for comparison; the definitions in switches written here"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "mathlib:Equiv.swap",
+      "mathlib:Subgroup.closure"
+     ],
+     "api": [
+      {
+       "name": "settings",
+       "role": "structure",
+       "statement": "E(Λ) is abelian, every square 1, of order 2^|Λ|, its elements the products over subsets of Λ"
+      },
+      {
+       "name": "toggles",
+       "role": "compatibility",
+       "statement": "the layer of pairs {(y,0),(y,1)} has the toggles τ_z as settings"
+      },
+      {
+       "name": "union",
+       "role": "construction",
+       "statement": "layerwise union of networks on a disjoint union realises the pairs of realised permutations; empty layers and bijections"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two switches",
+       "kind": "computation",
+       "statement": "{{1,2},{3,4}} has four settings"
+      },
+      {
+       "name": "overlap",
+       "kind": "non-example",
+       "statement": "{1,2},{2,3} is no layer: the transpositions generate Sym(3) of order 6"
+      }
+     ]
+    },
+    {
+     "id": "5.3",
+     "kind": "theorem",
+     "name": "exists_rearrangeable_network",
+     "statement": "For n ≥ 1 and |X| ≤ 2^n there is a rearrangeable network on X of depth 2n − 1 with at most 2^(n−1) switches per layer.",
+     "hypotheses": [
+      "n ≥ 1",
+      "X finite, |X| ≤ 2^n"
+     ],
+     "locator": {
+      "source": "Pip92",
+      "where": "Theorem 2.1, pp. 2–3 (connectors, counted by edges); Kan05 Section II (Beneš network); statement in switches written here"
+     },
+     "prerequisites": [
+      "target:5.1",
+      "target:5.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sizes 2..8",
+       "kind": "computation",
+       "statement": "depths 1,3,3,5,5,5,5 and 1,3,6,9,12,15,20 switches; every permutation realised"
+      },
+      {
+       "name": "three points",
+       "kind": "computation",
+       "statement": "the network ({1,2}), ({1,3}), ({1,2})"
+      }
+     ]
+    },
+    {
+     "id": "5.4",
+     "kind": "theorem",
+     "name": "exists_toggle_factorization",
+     "statement": "For W = {1, …, n}, n ≥ 1, every π ∈ Sym(Bits W) is T_(n,r_n)⋯T_(2,r_2)T_(1,h_1)T_(2,l_2)⋯T_(n,l_n) with arbitrary controls, and one may require l_j(x) = 0 when x(1) = ⋯ = x(j − 1) = 0; controlled toggles generate Sym(Bits W), and toggles controlled by finitely many bits generate FW(W′) for any W′.",
+     "hypotheses": [
+      "n ≥ 1",
+      "W = {1, …, n}"
+     ],
+     "locator": {
+      "source": "Kan05",
+      "where": "Section II (the Beneš network of this shape, called rearrangeable there without proof); statement for controlled toggles written here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.2",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n = 2",
+       "kind": "computation",
+       "statement": "6 switches and the normalised 5 switches (32 settings) realise all 24 permutations"
+      }
+     ]
+    },
+    {
+     "id": "5.5",
+     "kind": "theorem",
+     "name": "card_switches",
+     "statement": "The network of 5.4 has (2n − 1)·2^(n−1) switches; under the normalisation 2^(n−1) − 1 switches are never set, and the remaining N log N − N + 1 form a rearrangeable network on N = 2^n points.",
+     "hypotheses": [
+      "n ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no declaration of OAI26lib; written here"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "counts",
+       "kind": "computation",
+       "statement": "1, 6, 20, 56 and normalised 1, 5, 17, 49 for n = 1..4; the 17-switch network realises all 40320 permutations"
+      }
+     ]
+    },
+    {
+     "id": "5.6",
+     "kind": "theorem",
+     "name": "clog_factorial_le_card_switches",
+     "statement": "A network with s switches realises at most 2^s permutations, so a rearrangeable network on X has at least ⌈log(|X|!)⌉ switches.",
+     "hypotheses": [
+      "X finite"
+     ],
+     "locator": {
+      "source": "Pip92",
+      "where": "Theorem 2.2, p. 3 (for connectors, counted by edges)"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "mathlib:Nat.clog",
+      "mathlib:Nat.card_perm"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "1, 5, 16, 45 for N = 2, 4, 8, 16 against 1, 5, 17, 49"
+      }
+     ]
+    },
+    {
+     "id": "5.7",
+     "kind": "theorem",
+     "name": "exists_additive_factorization",
+     "statement": "If G_1, …, G_L ≤ Sym(X) are abelian with every square 1, A is finite and every π_a lies in G_1⋯G_L, there are homomorphisms φ_i : 𝔽₂^A → G_i with π_a = φ_1(δ_a)⋯φ_L(δ_a); with 5.3, L = 2n − 1 serves every family in Sym(X) for |X| ≤ 2^n, n ≥ 1 (L = 0 for |X| ≤ 1); trivial factors pad any length upward.",
+     "hypotheses": [
+      "G_i abelian with g² = 1",
+      "A finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Factors.lean (Factors, toggle), Bisect.lean (factors, 2n layers); written here"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "order 4",
+       "kind": "non-example",
+       "statement": "a cyclic group of order 4 admits no homomorphism from 𝔽₂ onto its generator"
+      }
+     ]
+    },
+    {
+     "id": "5.8",
+     "kind": "theorem",
+     "name": "exists_network_keeping",
+     "statement": "For κ : X → Z and |X| ≤ 2^n, n ≥ 1: a network of depth 2n − 1 with switches inside the fibres realises every permutation keeping κ; 2(2n − 1) subgroups, abelian with every square 1 and respecting the fibres, have a product containing every permutation respecting the fibres; families factor additively through them by 5.7.",
+     "hypotheses": [
+      "n ≥ 1",
+      "X finite, |X| ≤ 2^n",
+      "κ : X → Z"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Partition.lean (factors_keeps, factors_respects: 2n and 4n layers), Factors.lean (factors_bucket); written here"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.3",
+      "target:5.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "all κ on ≤ 4 points",
+       "kind": "computation",
+       "statement": "the six groups of the route cover every fibre-respecting permutation"
+      },
+      {
+       "name": "keep vs respect",
+       "kind": "non-example",
+       "statement": "(1 3)(2 4) respects the fibres {1,2},{3,4} without keeping κ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Address-selected words and decoders",
+   "targets": [
+    {
+     "id": "6.1",
+     "kind": "definition",
+     "name": "GateFamily",
+     "statement": "Gate families on S × X indexed by A: selected moves (g × id_X on A′, 1 elsewhere) and controlled permutations ctl(q) for every a; a family (P_a) is a word of length L if P_a = h^(1)_a⋯h^(L)_a; equivalently a sequence of L fixed permutations of which a selects a subsequence.",
+     "hypotheses": [
+      "A finite",
+      "S, X sets"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Sequence.lean (Steps, Click), Compile.lean (Gate); written here"
+     },
+     "prerequisites": [
+      "target:2.3"
+     ],
+     "api": [
+      {
+       "name": "pad",
+       "role": "structure",
+       "statement": "the trivial selected move pads a word to any greater length"
+      },
+      {
+       "name": "concat/inverse",
+       "role": "structure",
+       "statement": "words concatenate; inverse families of words are words of the same length"
+      },
+      {
+       "name": "carry",
+       "role": "compatibility",
+       "statement": "g ↦ g × id_X carries words of selected moves of S to words on S × X"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two moves",
+       "kind": "non-example",
+       "statement": "for X nonempty, two distinct nontrivial values make no word of length 1"
+      }
+     ]
+    },
+    {
+     "id": "6.2",
+     "kind": "theorem",
+     "name": "compile",
+     "statement": "An (m, r)-decoder for A on S is (ρ_i : S → 𝔽₂^A, μ_(i,a) ∈ Sym(S)) with (M1) (μ_(i,a))_a, (μ_(i,a)⁻¹)_a words of length m of selected moves and (M2) Σ_i ρ_i(μ_(i,a)(s)) = δ_a. For a homomorphism φ : 𝔽₂^A → Sym(X), (id_S × φ(δ_a))_a is a word of length r(2m + 1) with controlled values in φ(𝔽₂^A); for π_a = φ_1(δ_a)⋯φ_L(δ_a), (id_S × π_a)_a is a word of length L·r(2m + 1).",
+     "hypotheses": [
+      "A finite",
+      "S, X sets",
+      "φ, φ_j homomorphisms"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Sequence.lean (Mask), Compile.lean (query, layer, compile); written here"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:6.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "compiled words",
+       "kind": "computation",
+       "statement": "with the decoders of 7.2, m = 1, 2, 3, lengths 6, 15, 28 act as φ(δ_a) and restore the scratch"
+      },
+      {
+       "name": "r = 0",
+       "kind": "degenerate",
+       "statement": "for A and S nonempty every decoder has r ≥ 1; for S empty (M2) is vacuous"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7",
+   "title": "Decoders by interpolation, and tables of permutations",
+   "targets": [
+    {
+     "id": "7.1",
+     "kind": "theorem",
+     "name": "exists_decoder_of_charTwo",
+     "statement": "For m ≥ 0, a finite field K of characteristic 2 with |K| ≥ m + 2, A finite with |A| ≤ 2^m and S finite with |K|^m dividing |S|, there is an (m, m + 1)-decoder for A on S (Lagrange weights at 0 of m + 1 nonzero nodes, an 𝔽₂-linear λ with λ(1) = 1, translations by t_i⁻¹β(a)).",
+     "hypotheses": [
+      "m ≥ 0",
+      "K finite, CharP K 2, |K| ≥ m + 2",
+      "|A| ≤ 2^m",
+      "|K|^m ∣ |S|"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Line.lean (recover, field_mask); general field written here"
+     },
+     "prerequisites": [
+      "target:6.1",
+      "target:6.2",
+      "mathlib:Lagrange.basis",
+      "mathlib:Lagrange.eq_interpolate",
+      "mathlib:Module.Projective.exists_dual_eq_one",
+      "mathlib:CharP"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "M2",
+       "kind": "computation",
+       "statement": "(M2) at all pairs for (m,|K|) = (1,4), (2,8), (3,16), (2,4), (3,8)"
+      },
+      {
+       "name": "too small",
+       "kind": "non-example",
+       "statement": "for m = 3 the field with 4 elements has too few nonzero nodes"
+      },
+      {
+       "name": "m = 0",
+       "kind": "degenerate",
+       "statement": "K = 𝔽₂, one node, ρ_0 constant 1, |A| ≤ 1"
+      }
+     ]
+    },
+    {
+     "id": "7.2",
+     "kind": "theorem",
+     "name": "exists_decoder",
+     "statement": "For m ≥ 0, A finite with |A| ≤ 2^m and S finite with 2^(m(m+1)) dividing |S| there is an (m, m + 1)-decoder for A on S.",
+     "hypotheses": [
+      "m ≥ 0",
+      "|A| ≤ 2^m",
+      "2^(m(m+1)) ∣ |S|"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Line.lean (mask); written here"
+     },
+     "prerequisites": [
+      "target:7.1",
+      "mathlib:GaloisField",
+      "mathlib:GaloisField.card"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scratch sizes",
+       "kind": "computation",
+       "statement": "2^2, 2^6, 2^12 for m = 1, 2, 3; by 7.1 with 2^k ≥ m + 2 a multiple of 2^(mk) suffices"
+      }
+     ]
+    },
+    {
+     "id": "7.3",
+     "kind": "theorem",
+     "name": "table_word",
+     "statement": "For |A| ≤ 2^m, 2^(m(m+1)) ∣ |S| and |X| ≤ 2^n, n ≥ 1, every (id_S × π_a)_a is a word of length (2n − 1)(m + 1)(2m + 1) with controlled values in setting groups of a network of 5.3; the same length when every π_a keeps κ; length 2(2n − 1)(m + 1)(2m + 1) when every π_a respects the fibres of κ; more generally r(2m + 1) in place of (m + 1)(2m + 1) for any (m, r)-decoder.",
+     "hypotheses": [
+      "m ≥ 0",
+      "n ≥ 1",
+      "A, S, X finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Compile.lean (lookup, 4n(m+1)(2m+1) steps), H.lean (hlookup); written here"
+     },
+     "prerequisites": [
+      "target:5.3",
+      "target:5.7",
+      "target:5.8",
+      "target:6.2",
+      "target:7.1",
+      "target:7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "m = 0",
+       "kind": "degenerate",
+       "statement": "one address, 2n − 1 constant controlled permutations"
+      },
+      {
+       "name": "n = 1",
+       "kind": "degenerate",
+       "statement": "one setting group {1, exchange}, length (m + 1)(2m + 1)"
+      }
+     ]
+    },
+    {
+     "id": "7.4",
+     "kind": "theorem",
+     "name": "exists_fixed_sequence",
+     "statement": "For I finite, |I| ≥ 1, ℱ ⊆ Sym(Bits I) finite, |ℱ|·2^|I| ≤ 2^m and D a set of m(m + 1) bits outside I, there is a sequence of (2|I| − 1)(m + 1)(2m + 1) permutations of Bits(D ∪ I), each a scratch move or a Bits(D)-controlled permutation, such that for every g ∈ ℱ and every s ⊆ I to which g descends, the extension of g_s is the ordered product of a subsequence.",
+     "hypotheses": [
+      "I finite, |I| ≥ 1",
+      "|ℱ|·2^|I| ≤ 2^m",
+      "|D| = m(m + 1), D ∩ I = ∅"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "EllipticRank/XTR/Lookup/Local.lean (small_menu), Rep.lean (scripts); written here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.4",
+      "target:6.1",
+      "target:7.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one bit",
+       "kind": "computation",
+       "statement": "I = {1}, ℱ = {NOT}, m = 1: six permutations; actions 1 and NOT on ∅ and {1}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "8",
+   "title": "Comparison with comparator networks and circuits",
+   "targets": [
+    {
+     "id": "8.1",
+     "kind": "theorem",
+     "name": "isRearrangeable_of_sorts",
+     "statement": "For a comparator network c on N wires that sorts Bool, the network of layers {{i, j}} for its comparators with i ≠ j is rearrangeable; so it has at least ⌈log N!⌉ comparators with i ≠ j, and the odd–even merge sorting network on 2^h wires (h ≥ 2) gives a rearrangeable network with (h² − h + 4)·2^(h−2) − 1 switches, more than h·2^h − 2^h + 1 for h ≥ 3.",
+     "hypotheses": [
+      "c : TauCeti.ComparatorNetwork N",
+      "c.Sorts Bool"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no declaration of OAI26lib; written here"
+     },
+     "prerequisites": [
+      "target:5.2",
+      "target:5.6",
+      "roadmap:ComparisonSortingAndSelection §4.1",
+      "roadmap:ComparisonSortingAndSelection §4.2",
+      "roadmap:ComparisonSortingAndSelection §4.5",
+      "tauceti:TauCeti.ComparatorNetwork",
+      "tauceti:TauCeti.comparator_eq_ite",
+      "tauceti:TauCeti.ComparatorNetwork.apply",
+      "tauceti:TauCeti.ComparatorNetwork.Sorts",
+      "tauceti:TauCeti.ComparatorNetwork.sorts_of_sorts_bool"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "four wires",
+       "kind": "computation",
+       "statement": "(0,1),(2,3),(0,2),(1,3),(1,2) as switches realises all 24 permutations; ⌈log 24⌉ = 5"
+      },
+      {
+       "name": "odd-even counts",
+       "kind": "computation",
+       "statement": "5, 19, 63 against 5, 17, 49 and lower bounds 5, 16, 45 for h = 2, 3, 4"
+      }
+     ]
+    },
+    {
+     "id": "8.2",
+     "kind": "theorem",
+     "name": "circuit_of_word",
+     "statement": "A word of r permutations of Bits(W), W finite, each acting within at most k bits (k ≥ 1), has a circuit over B_k with at most k·r gates and depth at most r; a word of r NOT, CNOT and Toffoli gates has one over B₂ with at most 2r gates.",
+     "hypotheses": [
+      "W finite",
+      "k ≥ 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "no declaration of OAI26lib; written here"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.2",
+      "target:4.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.1",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.3",
+      "roadmap:BooleanCircuitsAndBitArithmetic §1.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "swap",
+       "kind": "computation",
+       "statement": "three CNOTs: bound 6, route 3, true size 0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "FiniteTwoTransitiveGroups",
+   "sections": [
+    "§2.3"
+   ],
+   "what": "3-transitivity of the affine group AGL_d(2) of 𝔽₂^d, used in 4.3"
+  },
+  {
+   "roadmap": "ComparisonSortingAndSelection",
+   "sections": [
+    "§4.1",
+    "§4.2",
+    "§4.5"
+   ],
+   "what": "comparator networks, the zero–one principle, the odd–even merge sorting network, read in 8.1 (§4.3 named for comparison)"
+  },
+  {
+   "roadmap": "BooleanCircuitsAndBitArithmetic",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§1.4"
+   ],
+   "what": "circuits over B_k, composition and juxtaposition, receiving words of gates in 8.2"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartV",
+   "what": "1.3, 1.4, 2.3, 5.1, 5.3, 5.7, 5.8, 6.1, 6.2, 7.2, 7.4: the collection's padded, relabelled and internal forms of tables (filed ids §§1(d)–(e), 2(c), 4, 5(a), (e), (f), 7, 8(a), 8(c))"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartVI",
+   "what": "the compiled tables, through Part V"
+  }
+ ],
+ "gaps": []
+}
