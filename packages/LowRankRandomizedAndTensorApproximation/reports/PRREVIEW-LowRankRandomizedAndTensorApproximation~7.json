@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-LowRankRandomizedAndTensorApproximation~7",
+  "head": "3406cbfff23a13eca1be5cd8bf53a55f0b0b8ffa",
+  "pr": 8422,
+  "folder": "LowRankRandomizedAndTensorApproximation",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 54 changed lines since 5006ff2. The supplier addition §3.6 (Gaussian-width increments along a polyhedral cone) and its Lean theorem were checked: two worked instances computed by quadrature, both Checks recomputed, degenerate cases (n = 0, N empty, U = U'), the elaborated signature against the README, a one-tactic probe (simp fails), the Mathlib declarations cited at the pin, and the sector case against openai/math width_limit. Seeded sample: only 3.1 is cited by the change; its MT §8.4 definition was read. Elaboration: 43 sorry warnings, no errors. Dependency check 0 problems; section check 0 findings; the gate's text checks all pass (its outside-folder report on the pull request's own new roadmap set aside). No findings; 4 small corrections (2 on old text a supplier addition may not edit) and 1 format note.",
+  "text": "8af3df2333b67016",
+  "supplier_gaps": "add"
+ }
+}
