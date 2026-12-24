@@ -47,8 +47,9 @@ one definition with its own *Needs* line, so that a consumer can cite it alone.
 
 - **Rings and bases.** Rings are commutative with 1. Toric schemes and toric stacks are defined over
   an arbitrary ring R. The Gross–Siebert constructions of Layer 4 are over a field k, with the
-  analytic version over ℂ. Layers 5–6 work over arbitrary fs log schemes. Layer 8 works over a
-  complete non-archimedean field.
+  analytic version over ℂ. The definitions of Layers 5–6 are made over arbitrary fs log schemes;
+  the facts of Layer 6 cited from their sources carry the sources' hypotheses, stated with each.
+  Layer 8 works over a complete non-archimedean field.
 - **Lattices, fans and toric schemes.** A lattice is a finitely generated free abelian group. For a
   lattice N, `M = N^* = Hom(N, ℤ)` and `T_N = Spec R[M]`. A fan is a finite fan of strongly convex
   rational polyhedral cones (Tau Ceti `TauCeti.Toric.Fan`), except in 3.1, where cones with
@@ -59,11 +60,16 @@ one definition with its own *Needs* line, so that a consumer can cite it alone.
   ring `ℤ[t]/(t² − 1)`; it is `μ₂`, reduced over 𝔽₃ and nonreduced over 𝔽₂.
 - **Quotient stacks.** `[X/G]` is the quotient stack of SchemeAndStackFoundations §1.21, whose
   objects over T are G-torsors over T with an equivariant map to X.
-- **Convexity.** A piecewise linear function is convex when it is `ConvexOn` on every cone, so that
-  a convex piecewise linear function is the maximum of its linear pieces. This is the convention of
-  ConeComplexesAndSubdivisions and of Gross–Siebert's "convex", `φ_v ≥ l_σ`. Witness: on the fan of
-  ℙ¹, `max(0, x)` is strictly convex and equals `−h_P` for `P = [−1, 0]`, where
-  `h_P(x) = min_(u∈P) ux` (ConeComplexesAndSubdivisions, Conventions); `min(0, x)` is not convex.
+- **Convexity.** A piecewise linear function on a fan Σ with convex support is convex when it is
+  `ConvexOn` the whole support `|Σ|`, equivalently when it is the maximum of its linear pieces there.
+  This is Gross–Siebert's "convex", `φ_v ≥ l_σ` (3.4), with the sign of ConeComplexesAndSubdivisions
+  (convex functions are maxima of their linear pieces). On a complete fan it is that roadmap's
+  absolute convexity (convex on all of the space, its Conventions and §4.1, Checks), not its
+  convexity over the complex of the fan, `ConvexOn` each cone separately, which every function
+  linear on the cones has. Witness: on the fan of ℙ¹, `max(0, x)` is strictly convex and equals
+  `−h_P` for `P = [−1, 0]`, where `h_P(x) = min_(u∈P) ux` (ConeComplexesAndSubdivisions,
+  Conventions); `min(0, x)` is linear on both rays but not convex, since
+  `min(0, 0) = 0 > −½ = ½(min(0, 1) + min(0, −1))`.
 - **Local monodromy.** The monodromy of an integral tropical manifold is normalised as in Gross–Siebert,
   *From real affine geometry to complex geometry*, (1.1)–(1.2). For an edge ω with vertices `v₊`,
   `v₋` and an interior codimension-one cell `ρ ⊇ ω` between maximal cells `σ₊`, `σ₋`, the chart
@@ -138,7 +144,7 @@ a separate hypothesis.
   `Σ = {0, ℝ_(≥0)e₁, ℝ_(≥0)e₂}` and `β(a, b) = a + b`. Then `X(Σ) = 𝔸² ∖ 0` and
   `G_β = {(t, t⁻¹)} ≅ 𝔾_m`. The action is free, and the quotient is the affine line with a doubled
   origin: a scheme, but not a separated one.
-- A non-strict stacky fan: Σ the ray in `L_ℝ = ℝ` and `β : ℤ → ℤ ⊕ ℤ/2`, `1 ↦ (1, 1)`. The
+- A stacky fan that is not strict: Σ the ray in `L_ℝ = ℝ` and `β : ℤ → ℤ ⊕ ℤ/2`, `1 ↦ (1, 1)`. The
   resolution `ℤ → ℤ²`, `c ↦ (0, 2c)`, of `ℤ ⊕ ℤ/2` presents `C(β)` as `ℤ² → ℤ²`,
   `(a, c) ↦ (a, a + 2c)`. Its dual `(x, y) ↦ (x + y, 2y)` is injective with cokernel ℤ/2, so
   `H⁰ = 0` and `H¹ = ℤ/2`. The image of `L^*` in `H¹` is zero. So `G_β = μ₂` acts trivially, and
@@ -222,9 +228,19 @@ because β has finite cokernel. So `𝒳(Σ)` is the toric stack of 1.1 of the n
   property of ℂ. So the geometric stabilizers are finite diagonalizable groups, and `𝒳(Σ)` is
   Deligne–Mumford over the open subset of `Spec R` where their orders are invertible
   (SchemeAndStackFoundations §1.21's criterion: unramified stabilizers).
-- *Coarse space.* Over ℂ, `𝒳(Σ)` is a Deligne–Mumford stack (Borisov–Chen–Smith, Proposition 3.2)
-  whose coarse moduli space is the simplicial toric variety `X(Σ)` (Borisov–Chen–Smith,
-  Proposition 3.7). These are cited, not restated, statements of that paper.
+- *Coarse space.* Prove that for every ring R the morphism `𝒳(Σ) → X(Σ, R)`, to the simplicial
+  toric scheme of Σ on the lattice `N̄` (WeilConjectures §6.2), is a coarse moduli space
+  (SchemeAndStackFoundations §1.23) whose formation commutes with every base change `R → R′`.
+  Route: for a cone σ of Σ, choose rays `ρ_j`, `j ∈ J`, such that the `b̄_i` with `ρ_i ⊆ σ` or
+  `i ∈ J` form a basis of `N_ℚ` (the rays span `N_ℚ`). The coordinates `x_i` with `ρ_i ⊄ σ` are
+  units on the open substack over σ, and `G_Σ` acts on those with `i ∉ J` through a faithfully flat
+  homomorphism onto a torus, with finite diagonalizable kernel `K_σ` (GroupSchemesOverABase §1.4:
+  the dual map into `DG(β)` is injective, since an element of `N^*` vanishing on a basis of `N_ℚ` is
+  0). So that substack is `[(𝔸^(dim σ) × 𝔾_m^J)/K_σ]`, and WeightedBlowUps §0.3 gives its coarse
+  space, the spectrum of its invariants `R[σ^∨ ∩ N^*]`, compatibly with every base change. These
+  glue along the faces of Σ to `X(Σ, R)`. For σ of dimension d, `J = ∅` and `K_σ` is the group of
+  the chart above. Over ℂ, `𝒳(Σ)` is Deligne–Mumford (Borisov–Chen–Smith, Proposition 3.2), cited,
+  and this is their Proposition 3.7.
 
 **Checks.**
 
@@ -235,6 +251,11 @@ because β has finite cokernel. So `𝒳(Σ)` is the toric stack of 1.1 of the n
 - `N = ℤ`, Σ the ray, `b₁ = m`. Then `J_Σ = (1)`, `Z_Σ = 𝔸¹` and `G_Σ = μ_m`, so the stack is
   `[𝔸¹/μ_m]`. This is SchemeAndStackFoundations §1.21's root stack of order m of `(O, t)` along 0,
   and its coarse space is `𝔸¹ = Spec R[x^m]` (WeightedBlowUps §0.3).
+- The coarse space over the zero cone of `ℙ(1, 2)` (`b₁ = 2`, `b₂ = −1`, weights `(1, 2)`). With
+  `J = {2}`, `G_Σ = 𝔾_m` acts on `x₁` with weight 1, `K_0` is trivial and the chart is
+  `𝔾_m = Spec R[x₂^(±1)]`. With `J = {1}`, it acts on `x₂` with weight 2, `K_0 = μ₂` acts on `x₁`
+  with weight 1, and the invariants are `R[x₁^(±2)]`. Both are `Spec R[N^*] = 𝔾_m`, so `K_σ`
+  depends on J and need not be a stabilizer, while the coarse space does not depend on J.
 - Smooth Σ with N free and `b_i` the primitive generators of the rays. For a maximal cone σ,
   `N_σ = N ∩ span σ`, so `G_Σ` acts freely and `𝒳(Σ) = X(Σ, R)`, Cox's quotient (Cox, Theorem 2.1,
   over ℂ). Freeness of N is needed. For `N = ℤ ⊕ ℤ/3` and `b₁ = (1, 0)`, `b₂ = (−1, 0)` on the
@@ -249,7 +270,8 @@ because β has finite cokernel. So `𝒳(Σ)` is the toric stack of 1.1 of the n
   every ray `ρ` contains `β(e_ρ)`, and `X(Σ̂) = 𝔸^(Σ_𝔞(1)) ∖ V(J_Σ)`.
 
 *Needs:* 1.1; ConeComplexesAndSubdivisions §2.4; SchemeAndStackFoundations §§1.21 and 1.23;
-WeightedBlowUps §0.3 (coarse spaces of quotients by finite diagonalizable groups).
+WeightedBlowUps §0.3 (coarse spaces of quotients by finite diagonalizable groups);
+GroupSchemesOverABase §1.4; WeilConjectures §6.2.
 
 ### Examples
 
@@ -263,8 +285,8 @@ weights `(6, 4)` and generic stabilizer `μ₂`, and the multi-weighted blow-ups
 §1.1 needs ConeComplexesAndSubdivisions Layer 2 (its section on stacky fans), WeilConjectures §6.2,
 GroupSchemesOverABase §§1.1 and 1.4 and SchemeAndStackFoundations §1.21. §1.2 needs 1.1 and
 AnalyticToricGeometryPartII §1.3. §1.3 needs 1.1, ConeComplexesAndSubdivisions §2.4,
-SchemeAndStackFoundations §§1.21 and 1.23 and WeightedBlowUps §0.3. Within the layer: 1.1 → 1.2,
-1.1 → 1.3.
+SchemeAndStackFoundations §§1.21 and 1.23, WeightedBlowUps §0.3, GroupSchemesOverABase §1.4 and
+WeilConjectures §6.2. Within the layer: 1.1 → 1.2, 1.1 → 1.3.
 
 ## Layer 2: Cox presentations and virtual resolutions
 
@@ -295,10 +317,14 @@ For an A-graded S-module M, its sheafification `M̃` is the restriction to the o
 `X_(Σ̂,β)` of the quasi-coherent sheaf on `[Spec S/D(A)]` that corresponds to M under the equivalence
 of WeightedBlowUps §0.3 between quasi-coherent sheaves on `[Spec S/D(A)]` and A-graded S-modules.
 Over a scheme `X(Σ, R)` presented as above, `M̃` is the sheaf whose sections on `D(x^(σ̂))` are the
-degree-zero part of `M[x^(σ̂)⁻¹]`, which is Cox's sheafification (Cox, Proposition 3.1). M is
+degree-zero part of `M[x^(σ̂)⁻¹]`, which is Cox's sheafification (Cox, §3, the construction before
+Proposition 3.1). M is
 *B-torsion* when every element is killed by a power of B. The *B-torsion submodule* is `H⁰_B(M)`,
 and the *saturation* of a graded submodule `N′ ⊆ M` is `N′ : B^∞ = {m : B^k m ⊆ N′ for some k}`.
-An ideal `I ⊆ S` is *B-saturated* when `I : B^∞ = I`.
+An ideal `I ⊆ S` is *B-saturated* when `I : B^∞ = I`. A graded module M is *B-saturated* when
+`H⁰_B(M) = 0`, so that S/I is B-saturated exactly when I is, since `H⁰_B(S/I) = (I : B^∞)/I`. This is
+the sense of the B-saturated modules of Berkesch–Erman–Smith (Proposition 1.2 and the proof of
+Theorem 2.9) and of Hanlon–Hicks–Lazarev (Corollary C).
 
 - `M ↦ M̃` is exact, and `S(a)~` is a line bundle for every `a ∈ A`.
 - For finitely generated M, `M̃ = 0` if and only if M is B-torsion. If `N′ ⊆ M` has B-torsion
@@ -350,7 +376,8 @@ stacks). Its length is the largest i with `F_i ≠ 0`.
   resolve M as a module.
 - `S/B^k` is B-torsion, so the zero complex is a virtual resolution of it. The complex S in degree
   0 is not, because `S~ = O ≠ 0`. Equivalently, the kernel `B^k` of the augmentation
-  `S → S/B^k` is not B-torsion: S is a domain and `B ≠ 0`, so no power of B kills `x₀^k`.
+  `S → S/B^k` is not B-torsion: `x₀^j ∈ B^j` and `x₀^j x₀^k ≠ 0` for every j, since `x₀` is a
+  nonzerodivisor on `S = R[x₀, …, x_n]` and `R ≠ 0`.
 - On `𝔾_m` (`B = S`), a virtual resolution is exactly a free resolution, since only the zero module
   is B-torsion.
 
@@ -527,8 +554,18 @@ tropical manifold.
 
 - Convex sections form a submonoid of `H⁰(B, MPL_P)` under addition, and integral affine functions
   give the zero section.
-- At a vertex, convexity of `φ_v` is convexity over the fan `Σ_v` in the sense of
-  ConeComplexesAndSubdivisions §4.1, and strict convexity is strict convexity for `Σ_v`.
+- At a vertex v the support `|Σ_v|` is convex (3.2), and φ is convex at v exactly when `φ_v` is
+  `ConvexOn` `|Σ_v|`, that is, the maximum of the `l_σ` there (Conventions). On a complete `Σ_v` this
+  is absolute convexity in the sense of ConeComplexesAndSubdivisions (its Conventions and §4.1,
+  Checks), not its convexity over the complex of `Σ_v` (§4.1), which `min(0, x)` has on the fan of
+  ℙ¹.
+- *Additive form.* If `φ_v` is strictly convex, then for `m, m′ ∈ |Σ_v|`,
+  `φ_v(m + m′) = φ_v(m) + φ_v(m′)` exactly when m and m′ lie in a common cone of `Σ_v`. Route: on a
+  common maximal cone σ, `φ_v = l_σ` is linear. Conversely, for a maximal cone σ containing `m + m′`
+  (it lies in the convex support), `φ_v(m + m′) = l_σ(m) + l_σ(m′) ≤ φ_v(m) + φ_v(m′)`, with
+  equality only if `φ_v = l_σ` at m and at m′, which strict convexity allows only on σ. This is the
+  route of ConeComplexesAndSubdivisions §4.1's additive form, run on the whole convex support.
+  Witness: `max(0, 1) + max(0, −1) = 1 ≠ 0 = max(0, 0)`, and 1, −1 lie in no common cone.
 
 **Checks.**
 
@@ -545,7 +582,7 @@ tropical manifold.
 - For a reflexive polytope `Ξ` with B as in 3.2, the piecewise linear function on the face fan
   equal to 1 at every vertex of Ξ gives a strictly convex section (GS I, Example 1.53).
 
-*Needs:* 3.2; ConeComplexesAndSubdivisions §§4.1 and 7.3; ScatteringDiagrams §1.5.
+*Needs:* 3.2; ConeComplexesAndSubdivisions §§4.1 and 7.3; ScatteringDiagrams §1.5; Mathlib `ConvexOn`.
 
 ### 3.5 Positive integral tropical manifolds
 
@@ -576,9 +613,10 @@ Newton polytopes of the local monodromy (GS I, Remark 1.59 (1)).
 
 - Changing `v₀` to `v₁` translates `Δ(ρ)` by `−m^ρ_(v₀v₁)`, by the additivity of 3.3:
   `m^ρ_(v₁v) = m^ρ_(v₀v) − m^ρ_(v₀v₁)`. The same holds for `Ď(ω)`.
-- `Δ_ρ(τ)` is a face of `Δ(ρ)` and `Ď_ω(τ)` a face of `Ď(ω)` (GS I, Definition 1.58).
-- The normal fan of ρ refines the normal fan of `Δ(ρ)` (GS I, Remark 1.59 (2); Chan–Leung–Ma,
-  §2.2).
+- If `(B, P)` is positive (3.5), `Δ_ρ(τ)` is a face of `Δ(ρ)` and `Ď_ω(τ)` a face of `Ď(ω)` (GS I,
+  Definition 1.58, with Remark 1.59 (1) for the positive case).
+- If `(B, P)` is positive, the normal fan of ρ refines the normal fan of `Δ(ρ)` (GS I, Remark 1.59
+  (2); Chan–Leung–Ma, §2.2).
 
 **Checks.**
 
@@ -588,8 +626,21 @@ Newton polytopes of the local monodromy (GS I, Remark 1.59 (1)).
 - For a segment ρ with vertices `v₀`, `v₁` (so `n = 2`), `Δ(ρ)` is the segment from 0 to
   `m^ρ_(v₀v₁) = κ d_ω`. It is a point exactly when that monodromy vector vanishes, and has lattice
   length `κ` otherwise. For the focus-focus base it is a unit segment.
+- Positivity is needed for the face and refinement facts. Let ρ be the lattice hexagon with vertices
+  `v₀, …, v₅ = (0, 0), (1, 0), (2, 1), (2, 2), (1, 2), (0, 1)`, and B the two prisms `ρ × [0, 1]` and
+  `ρ × [−1, 0]`, an integral tropical manifold with boundary of dimension 3 in the form of 3.2. The
+  fan structure at `v_i` is the identity on the upper prism and the shear `m ↦ m + ⟨m, ď_ρ⟩ a_i` on
+  the lower one, with `a = 0, (1, 0), (0, −1), 0, (−1, 0), (0, 1)`. Consecutive `a_i` differ by
+  multiples of the edge directions, so the induced fan structures along the cells agree, and each
+  `|Σ_(v_i)|` is convex because `−a_i` lies in the corner cone of ρ at `v_i`. Then
+  `m^ρ_(v₀v_i) = ±a_i`, with `κ = ±(1, −1, 1, 1, −1, 1)` on the six edges, so `(B, P)` is not
+  positive, and `Δ(ρ) = conv{±e₁, ±e₂}` is a diamond. The cone of the normal fan of ρ spanned by
+  `(1, 0)` and `(0, 1)` contains the ray through `(1, 1)` of the normal fan of the diamond in its
+  interior, so there is no refinement. For the edge τ from `(2, 1)` to `(2, 2)`, `Δ_ρ(τ)` is a
+  translate of the segment from `(0, −1)` to 0, which runs from a vertex of the diamond to its centre
+  and is not a face.
 
-*Needs:* 3.3.
+*Needs:* 3.3; 3.5; 3.2 (for the last Check).
 
 ### 3.7 Simple and strongly simple integral tropical manifolds
 
@@ -643,8 +694,8 @@ simple.
 §3.1 needs ScatteringDiagrams §1.1 and ToroidalEmbeddings §1.1. §3.2 needs ScatteringDiagrams
 §§1.1, 1.5 and 1.6 and ConeComplexesAndSubdivisions §§7.1 and 9.1. §3.3 needs 3.2 and
 ScatteringDiagrams §§1.5 and 6.3. §3.4 needs 3.2, ConeComplexesAndSubdivisions §§4.1 and 7.3 and
-ScatteringDiagrams §1.5. §3.5 needs 3.3; §3.6 needs 3.3; §3.7 needs 3.5, 3.6 and
-ScatteringDiagrams §1.5.
+ScatteringDiagrams §1.5. §3.5 needs 3.3; §3.6 needs 3.3 and 3.5, and 3.2 for a Check; §3.7 needs
+3.5, 3.6 and ScatteringDiagrams §1.5.
 
 ## Layer 4: Maximally degenerate Calabi–Yau spaces and their smoothings
 
@@ -661,7 +712,7 @@ open embedding `V(τ) → V(ω)`.
 For a cell τ, `PM(τ)` is the group of `k^×`-valued functions on the lattice points of `|τ^(−1)Σ_v|`
 that restrict to monoid homomorphisms on each maximal cone, compatibly on overlaps. Equivalently, it
 is the group of families of homomorphisms `μ_σ : Λ_σ → k^×`, over the maximal cells `σ ⊇ τ`, with
-`μ_σ = μ_(σ′)` on `Λ_σ ∩ Λ_(σ′)`. It is the group of toric automorphisms of `V(τ)`, acting by
+`μ_σ = μ_(σ′)` on `Λ_(σ∩σ′)`. It is the group of toric automorphisms of `V(τ)`, acting by
 `z^m ↦ μ_σ(m) z^m` on the component of σ (GS-F, (1.4); Chan–Leung–Ma, §2.3). For `ω ⊆ τ`,
 restriction to the maximal cells containing τ gives `PM(ω) → PM(τ)`.
 
@@ -760,7 +811,7 @@ after GS I §§3–5). The `f_vρ` are then the
 
 Let `(B, P, φ)` be a polarized integral tropical manifold with central fibre `X₀†`, the space of 4.2
 with the log structure of 4.3. At a vertex v, let `φ_v` be a strictly convex local representative of
-φ, `C_v = {(m, h) ∈ Λ_(v,ℝ) ⊕ ℝ : h ≥ φ_v(m)}` the cone over its graph, and
+φ, `C_v = {(m, h) : m ∈ |Σ_v|, h ≥ φ_v(m)} ⊆ Λ_(v,ℝ) ⊕ ℝ` the cone over its graph, and
 `P_v = C_v ∩ (Λ_v ⊕ ℤ)`. The local model at a point of `X₀ ∖ Z` in the chart `V(v)` is the toric
 morphism `Spec k[P_v] → Spec k[q]`, `q = z^((0,1))`. Its central fibre is
 `Spec k[P_v]/(q) ≅ V(v) = Spec k[Σ_v]` (GS-F, the paragraph before Construction 1.17;
@@ -776,11 +827,11 @@ divisorial log structure: the log structure of the chart `P_v → k[P_v]` (resp.
 the toric log structure of ToroidalEmbeddings §1.1, over `ℕ → k[q]/(q^(k+1))`, `1 ↦ q`.
 
 - `k[P_v]/(q) ≅ k[Σ_v]`. A monomial `z^((m, φ_v(m)))` times `z^((m′, φ_v(m′)))` is nonzero modulo
-  q exactly when `φ_v(m + m′) = φ_v(m) + φ_v(m′)`. By strict convexity (ConeComplexesAndSubdivisions
-  §4.1, additive form) this holds exactly when m and m′ lie in a common cone, which is the product
-  rule of 3.1.
-- For a vertex not on `∂B`, `P_v` is a toric monoid: strict convexity on the complete fan `Σ_v` gives
-  `φ_v(m) + φ_v(−m) > 0` for `m ≠ 0`, so `C_v` contains no line.
+  q exactly when `φ_v(m + m′) = φ_v(m) + φ_v(m′)`. By the additive form of strict convexity (3.4)
+  this holds exactly when m and m′ lie in a common cone, which is the product rule of 3.1.
+- For a vertex not on `∂B`, `P_v` is a toric monoid: on the complete fan `Σ_v` the additive form
+  (3.4) gives `φ_v(m) + φ_v(−m) > φ_v(0) = 0` for `m ≠ 0`, since m and −m lie in no common strongly
+  convex cone, so `C_v` contains no line.
 
 **Checks.**
 
@@ -796,7 +847,7 @@ the toric log structure of ToroidalEmbeddings §1.1, over `ℕ → k[q]/(q^(k+1)
   structure.
 
 *Needs:* 3.4; 3.7; 4.2; 4.3; ToroidalEmbeddings §1.1; CrystallineCohomology §CR.5:log-algebra.1;
-CrystallineCohomology §CR.5:log-algebra.4; ConeComplexesAndSubdivisions §4.1.
+CrystallineCohomology §CR.5:log-algebra.4.
 
 ### Examples
 
@@ -808,8 +859,8 @@ smoothing `xy = q` as the local model of `max(0, m)`.
 
 §4.1 needs 3.1, 3.2 and 3.3. §4.2 needs 3.1, 3.2, 4.1 and Mathlib's scheme gluing. §4.3 needs 3.6,
 3.7, 4.1, 4.2, CrystallineCohomology §CR.5:log-algebra.1 and ScatteringDiagrams §4.4. §4.4 needs
-3.4, 3.7, 4.2, 4.3, ToroidalEmbeddings §1.1, CrystallineCohomology §CR.5:log-algebra.1,
-CrystallineCohomology §CR.5:log-algebra.4 and ConeComplexesAndSubdivisions §4.1.
+3.4, 3.7, 4.2, 4.3, ToroidalEmbeddings §1.1, CrystallineCohomology §CR.5:log-algebra.1 and
+CrystallineCohomology §CR.5:log-algebra.4.
 
 ## Layer 5: Logarithmic stacks, log curves and tropicalization
 
@@ -861,6 +912,16 @@ structure, the morphism `X → Log` is smooth, and the *Artin fan of X* is `𝒜
 stack of relative connected components, with its morphism `X → 𝒜_X` (Abramovich–Wise, §2.1 and
 Definition 2.3.2 (2)).
 
+*Relative Artin fans.* Let `X → B` be a morphism of fs log schemes with a commutative square of
+strict morphisms `X → 𝒜_X` over `B → 𝒜_B`, where `𝒜_B` and `𝒜_X` are Artin fans and `𝒜_X` is
+representable over `Log`. The *relative Artin fan* of `X → B`, for that square, is the fibre product
+`𝒳 = B ×_(𝒜_B) 𝒜_X`, with its strict morphism `X → 𝒳` over B (Abramovich–Chen–Gross–Siebert,
+the opening paragraph of §3, where `𝒜_B` is the Artin fan of B and which says how such a square is
+obtained). For B log smooth over k with the trivial log structure, `𝒜_B` is the Artin fan of B
+defined above. For a log point `B = Spec(Q → k)` with Q a toric monoid, the morphism `B → 𝒜_Q`
+given by the identity of Q (first bullet below) is strict, since B maps to the closed point of
+`𝒜_Q`, whose characteristic monoid is Q.
+
 - Morphisms of Artin cones `𝒜_P → 𝒜_Q` correspond to monoid homomorphisms `Q → P`. Equivalently,
   morphisms from an fs log scheme X to `𝒜_P` correspond to homomorphisms `P → Γ(X, M̄_X)`
   (Abramovich–Wise, Proposition 2.2.1 and §2.2.1).
@@ -876,6 +937,12 @@ Definition 2.3.2 (2)).
 - A geometrically connected smooth k-scheme with the trivial log structure maps to the open point
   of `Log`, and its Artin fan is `Spec k`. A disconnected one has one point for each component, so
   the Artin fan is not `Spec k`.
+- The node over the standard log point. Let B be `Spec(ℕ → k)`, `1 ↦ 0`, and `X = Spec k[x, y]/(xy)`
+  with the log structure of the chart `ℕ² → k[x, y]/(xy)`, `(a, b) ↦ x^a y^b`, over B through the
+  diagonal `ℕ → ℕ²`. The square `X → 𝒜_(ℕ²)` over `B → 𝒜_ℕ`, with `𝒜_(ℕ²) → 𝒜_ℕ` given by the
+  diagonal, has strict horizontal arrows, and `𝒳 = B ×_(𝒜_ℕ) 𝒜_(ℕ²)` is `[V(xy)/𝔾_m]`, where
+  `𝔾_m` is the kernel of `(s, t) ↦ st` acting on `𝔸²` with weights `(1, −1)`. It is not the Artin
+  cone `𝒜_(ℕ²)` of the chart: the relative Artin fan remembers that the base is a point.
 
 *Needs:* 5.1; 1.1; ToroidalEmbeddings §§1.1 and 3.4; CrystallineCohomology §CR.5:log-algebra.3.
 
@@ -903,8 +970,10 @@ a reduced connected curve and, on the non-critical locus U of π, `M_C|_U ≅ π
 
 - A smooth proper connected curve over the trivial log point, marked at `x₁, …, x_l`, with the
   divisorial log structure of the marked points, is a pre-stable log curve.
-- The node `xy = t` over the standard log point `Spec(ℕ → k)`, with chart `ℕ ⊕_ℕ ℕ² = ℕ²` and
-  `ρ_q = 1`, is a log curve. Its characteristic monoid at the node is `ℕ²`.
+- The node `xy = 0` over the standard log point `Spec(ℕ → k)`, `1 ↦ 0`, with chart
+  `ℕ ⊕_ℕ ℕ² = ℕ²`, `(a, b) ↦ x^a y^b`, and `ρ_q = 1`, is a log curve: the parameter t of model
+  (iii) is the image of `ρ_q`, which is 0. Its characteristic monoid at the node is `ℕ²`. The
+  smoothing `xy = t` lives over `Spec(ℕ → k[t])`, `1 ↦ t`.
 - A nodal curve over the trivial log point carries no structure of a log curve, since at a node the
   model (iii) needs `ρ_q ≠ 0` in `Q = 0`.
 
@@ -913,16 +982,16 @@ a reduced connected curve and, on the non-critical locus U of π, `M_C|_U ≅ π
 
 ### 5.4 The tropicalization of an fs log scheme or stack
 
-Let X be a fine log algebraic stack (5.1). Its *log strata* are the maximal connected locally closed
-subsets on which `M̄_X` is locally constant. Choose a geometric point `x_Z` in each log stratum Z. The
-*tropicalization* `Σ(X)` is the generalized cone complex (ConeComplexesAndSubdivisions §6.1) of the
-diagram with one cone `σ_Z = Hom(M̄_(X,x_Z), ℝ_(≥0))` for each log stratum, with all its faces. Its
-arrows are induced by the generization maps `M̄_(X,x̄) → M̄_(X,ȳ)` for ȳ a generization of x̄, and
-by face inclusions, including the inverses of arrows that are isomorphisms. Its integral points
-`Σ(X)(ℤ)` are the images of the integral points of the cones (Abramovich–Chen–Gross–Siebert (ACGS
-below), §2.2.1, (2.5), and Appendix C; Gross–Siebert, *Intrinsic mirror symmetry*, Basic Setup 1.3
-and §2.1.4). A morphism of fine log stacks induces a morphism of generalized cone complexes, and
-`X ↦ Σ(X)` is a functor.
+Let X be a fine log algebraic stack (5.1). Its *tropicalization* `Σ(X)` is the generalized cone
+complex given, as in ConeComplexesAndSubdivisions §6.1, by a diagram of cones indexed by the *log
+strata* of X, the maximal connected locally closed subsets on which `M̄_X` is locally constant. For
+a log stratum Z with a chosen geometric point `x_Z`, the diagram has the cone
+`σ_Z = Hom(M̄_(X,x_Z), ℝ_(≥0))` with all its faces. Its arrows are the face inclusions and the maps
+induced by the generization maps `M̄_(X,x̄) → M̄_(X,ȳ)`, for ȳ a generization of x̄, together with
+the inverses of those arrows that are isomorphisms. The integral points `Σ(X)(ℤ)` are the images of
+the integral points of the cones (Abramovich–Chen–Gross–Siebert (ACGS below), §2.2.1, (2.5), and
+Appendix C; Gross–Siebert, *Intrinsic mirror symmetry*, Basic Setup 1.3 and §2.1.4). A morphism of
+fine log stacks induces a morphism of generalized cone complexes, and `X ↦ Σ(X)` is a functor.
 
 - Monodromy can produce arrows `σ → σ` in `Σ(X)`. The automorphism group of a cone permutes its rays,
   so it is finite (ACGS, §2.2.1).
@@ -958,12 +1027,21 @@ rational polyhedral cone. A *family of tropical maps to Σ over ω* consists of 
   `u_E` and satisfies `h_s(v′) − h_s(v) = ℓ_E(s) u_E`. Legs are infinite rays or, for punctured
   legs, bounded segments of length `ℓ_L(s)`, with slopes `u_L`.
 
-The slopes are the contact orders of the edges and legs. The *type* `τ = (G, g, σ, u)` of the family
-records G, the genera, the minimal cones `σ(x)` of Σ containing the images of the vertices, edges
-and legs, and the slopes `u_x ∈ N_(σ(x))`. It forgets the lengths. Restriction to a face of ω gives a
-family over the face, and a homomorphism of cones `ω′ → ω` pulls families back. When Σ is `N_ℝ`
-with no cone structure, a single tropical map is a tropical curve in the sense of GS13, Definition
-1.12, with its balancing condition.
+The slopes are the contact orders of the edges and legs. Call Σ *simple* when every cone of Σ maps
+injectively to `|Σ|` (ACGS, §2.2.1, the paragraph after Definition 2.22). Since arrows commute with
+the maps to `|Σ|`, there is then at most one arrow between two cones, so each vertex v adjacent to
+an edge or leg x gives exactly one arrow `σ(v) → σ(x)`, and no cone has a nontrivial automorphism in
+Σ. For simple Σ, the *type* `τ = (G, g, σ, u)` of the family records G, the genera, the minimal
+cones `σ(x)` of Σ containing the images of the vertices, edges and legs, and the slopes
+`u_x ∈ N_(σ(x))` (ACGS, Definition 2.24). In general a *framed type* `(G, g, σ, u, ι)` also records
+an arrow `ι_xv : σ(v) → σ(x)` of Σ for each edge or leg x and adjacent vertex v (two at a
+self-intersecting node), and the *type* is a framed type up to the action of the product, over the
+vertices, edges and legs x, of the automorphism groups of the cones `σ(x)` in Σ, which acts on the
+slopes and the arrows (ACGS, Proposition 2.59 and Definition 2.61). For simple Σ the arrows are
+determined and the two notions agree. A type forgets the lengths. Restriction to a face of ω gives a
+family over the face, and a homomorphism of cones `ω′ → ω` pulls families back. When Σ is `N_ℝ` with
+no cone structure, a single tropical map is a tropical curve in the sense of GS13, Definition 1.12,
+with its balancing condition.
 
 **Checks.**
 
@@ -974,12 +1052,18 @@ with no cone structure, a single tropical map is a tropical curve in the sense o
 - A punctured leg of slope `−1` in `Σ = ℝ_(≥0)` from a vertex at height `h_s(v) = a(s)` must stop
   before leaving the cone, so its length is at most `a(s)`. An infinite leg of negative slope does
   not exist, which is why negative contact orders need punctures.
+- The tropicalization Σ of the plane with a nodal cubic (5.4, Checks) is not simple: the ray has two
+  arrows to the quadrant, onto its two boundary rays, and the quadrant has no automorphism in Σ that
+  exchanges them, its log stratum being the node, a point. Take a vertex v mapping to the ray and an
+  edge E from v to a vertex mapping to the interior of the quadrant. The two choices of `ι_Ev` give
+  two framed types with the same `(G, g, σ, u)` and not related by automorphisms, so two types: the
+  data `(G, g, σ, u)` do not say along which boundary ray `h(v)` enters the edge.
 
 *Needs:* 5.4; ConeComplexesAndSubdivisions §§1.1 and 6.1; TropicalAndBerkovichArithmetic §3.1.
 
 ### Examples
 
-`[𝔸¹/𝔾_m]` as a log stack and as the Artin cone of ℕ; the node `xy = t` as a log curve over the
+`[𝔸¹/𝔾_m]` as a log stack and as the Artin cone of ℕ; the node `xy = 0` as a log curve over the
 standard log point; the cone over a circle as the tropicalization of the plane with a nodal cubic; a
 one-edge family of tropical maps to `ℝ_(≥0)` over `ℝ_(≥0)`.
 
@@ -1038,7 +1122,9 @@ The pull-back of a punctured map along `T → W` is formed from the pulled-back 
 (ACGS, Definition 2.14).
 
 - Every punctured map factors uniquely through a pre-stable one with the same underlying map, the
-  puncturing generated by `M_C` and the image of `f^*M_X` (ACGS, Proposition 2.5 and Definition 2.6).
+  puncturing generated by `M_C` and the image of `f^*M_X` (ACGS, Proposition 2.5 and Definition 2.6,
+  stated for a fine log scheme X; the construction uses only `f^♭ : f^*M_X → M_(C°)`, which a log
+  morphism to a log stack also provides).
 - Pre-stability and stability are preserved by pull-back.
 - The "punctured maps" of SymplecticFieldTheory are pseudoholomorphic curves with punctures
   asymptotic to Reeb orbits, a different notion.
@@ -1085,20 +1171,31 @@ tropical map (5.5), defined up to the sign of an orientation of the edge (ACGS, 
 
 ### 6.4 Basic monoids and basic punctured maps
 
-Let `(C°/W, p, f)` be a pre-stable punctured map over a fine saturated log point
-`W = Spec(Q → κ)`, κ algebraically closed, with type `τ = (G, g, σ, u)` (5.5). Its *basic monoid*
-`Q_τ` is the fs monoid whose dual cone is the cone of tropical maps of type τ. Here
-`P_η = M̄_(X,f(η)) = (σ(v_η) ∩ N)^∨` for the generic point η of each component. The dual cone is
+Let `(C°/W, p, f)` be a pre-stable punctured map over a fine saturated log point `W = Spec(Q → κ)`,
+κ algebraically closed, with type τ (5.5). Here `P_η = M̄_(X,f(η)) = (σ(v_η) ∩ N)^∨` for the generic
+point η of each component. When `Σ(X)` is simple, `τ = (G, g, σ, u)` and its *basic monoid* `Q_τ` is
+the fs monoid whose dual cone is the cone of tropical maps of type τ,
 `{((V_η)_η, (ℓ_q)_q) ∈ ∏_η P_η^∨ × ∏_q ℕ : V_η − V_(η′) = ℓ_q u_q}`, with one vertex position
-`V_η` in each prescribed cone and one edge length `ℓ_q` for each node q. The puncture conditions do
-not enter (ACGS, Proposition 2.32, (2.16), and Definition 2.33). The map is *basic* if the natural
-map `Q_τ → Q` is an isomorphism. Equivalently, its family of tropical maps over `Q^∨_ℝ` is
-universal among families of type τ (ACGS, Definition 2.31; GS13, Definition 1.20). A family is basic
-if it is basic at every geometric point of the base.
+`V_η` in each prescribed cone and one edge length `ℓ_q` for each node q (ACGS, Proposition 2.32,
+(2.16), and Definition 2.33). In general, identifications of the `M̄_(X,f(x))` with the duals of the
+cones `σ(x)` choose a framed type `(G, g, σ, u, ι)` representing τ, and `Q_τ` is dual to the cone of
+tuples with `ι_qη(V_η) − ι_qη′(V_(η′)) = ℓ_q u_q` in `N_(σ(q))`. It depends on the framed type,
+not on τ alone (ACGS, §2.6.4 and Proposition 2.64). The puncture conditions do not enter: the
+lengths of the punctured legs are determined by the vertex positions and the contact orders through
+pre-stability (ACGS, the proof of Proposition 2.32 and the remark after Definition 2.33). The map is
+*basic* if the natural map `Q_τ → Q` is an isomorphism. Equivalently, its family of tropical maps
+over `Q^∨_ℝ` is universal among families of its type, framed in general (ACGS, Definition 2.31 and
+§2.6.4; GS13, Definition 1.20). A family is basic if it is basic at every geometric point of the
+base.
 
-- Basicness is an open condition on the base (ACGS, Proposition 2.34).
-- Every pre-stable punctured map is the pull-back of a basic one of the same type (ACGS,
+- Basicness is an open condition on the base (ACGS, Proposition 2.34, and §2.6.4 for `Σ(X)` not
+  simple).
+- If `Σ(X)` is simple, every pre-stable punctured map is the pull-back of a basic one of the same
+  type with the same underlying ordinary map, both unique up to unique isomorphism (ACGS,
   Proposition 2.35).
+- These two facts are proved under the standing conventions of ACGS, §1.7: schemes over an
+  algebraically closed field of characteristic 0, and B a log point `Spec(Q → k)` with Q toric or an
+  fs log scheme log smooth over `Spec k`.
 
 **Checks.**
 
@@ -1110,7 +1207,7 @@ if it is basic at every geometric point of the base.
 - Basicness is preserved by strict base change of the base log point, since the type and Q are
   unchanged.
 
-*Needs:* 5.5; 6.2; 6.3.
+*Needs:* 5.4; 5.5; 6.2; 6.3.
 
 ### 6.5 Logarithmic stable maps
 
@@ -1126,8 +1223,10 @@ its tangency with the log boundary. Kim's variant maps instead to expansions of 
 twisted FM-type spaces, with matching contact orders on the two branches of the nodes over the
 singular locus (Kim, §§4.1–4.5 and §5.2).
 
-- A stable log map is a punctured map (6.2) with trivial puncturing. Every stable log map is the
-  pull-back of a basic one (GS13, Proposition 1.24).
+- A stable log map is a punctured map (6.2) with trivial puncturing. If the log structures of S and
+  X and the morphism `X → S` are defined on the Zariski site and X is quasi-projective over S, the
+  standing hypotheses of GS13, §1, every stable log map is the pull-back of a basic one with the same
+  underlying stable map (GS13, Proposition 1.24).
 
 **Checks.**
 
@@ -1148,10 +1247,13 @@ groupoids over B-schemes whose objects over W are basic stable punctured maps to
 W carrying its basic log structure. Its arrows are cartesian isomorphisms of punctured curves
 compatible with the maps, the markings and the log structures (ACGS, Definition 3.8 and (3.3)). It
 carries the universal basic log structure and the universal punctured curve. With no punctures it
-is the stack of basic stable log maps. Replacing X by its Artin fan relative to B and stability by
-pre-stability gives the analogous stack `𝔐(𝒳/B, β)` (ACGS, Definition 3.8). That these are
+is the stack of basic stable log maps. When `X → B` has a square of strict morphisms `X → 𝒜_X` over
+`B → 𝒜_B` as in 5.2, replacing X by its relative Artin fan `𝒳 = B ×_(𝒜_B) 𝒜_X` (5.2) and stability
+by pre-stability gives the analogous stack `𝔐(𝒳/B, β)` (ACGS, Definition 3.8). That these are
 Deligne–Mumford, respectively algebraic, stacks locally of finite type over B is a cited statement
-(ACGS, Theorem 3.10).
+(ACGS, Theorem 3.10), proved under the hypotheses at the head of ACGS, §3: schemes over an
+algebraically closed field of characteristic 0, `X → B` locally of finite type between separated,
+locally Noetherian fs log schemes, X connected, and the square of 5.2.
 
 - The forgetful morphism to the fibred category of underlying stable maps, Tau Ceti
   `TauCeti.AlgebraicGeometry.PrestableMap` with `TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap`
@@ -1179,7 +1281,7 @@ stack with trivial log structures.
 ### Dependencies
 
 §6.1 needs 5.3 and CrystallineCohomology §CR.5:log-algebra.1. §6.2 needs 6.1, 5.2 and Tau Ceti's
-stable maps. §6.3 needs 6.2, 5.4, 5.5 and ToroidalEmbeddings §3.2. §6.4 needs 5.5, 6.2 and 6.3.
+stable maps. §6.3 needs 6.2, 5.4, 5.5 and ToroidalEmbeddings §3.2. §6.4 needs 5.4, 5.5, 6.2 and 6.3.
 §6.5 needs 5.3, 6.3 and 6.4. §6.6 needs 6.2, 6.3, 6.4, 5.2 and SchemeAndStackFoundations §1.18.
 
 ## Layer 7: Superforms, supercurrents and δ-forms on tropical spaces
@@ -1437,10 +1539,12 @@ Gubler–Künnemann, Proposition 5.9).
   `ι^⋆[H]` for the inclusion `ι : L → ℝ²` is the point current of the vertex with weight 1: for small
   generic v, `L ∩ (H + v)` is one point, on the ray `−e₂` or `e₁ + e₂`, of weight 1. It has
   bidegree `(1, 1)` and integral 1, and it vanishes on the open edges. The same holds for its
-  pullback to an analytic curve with skeleton L, such as the line `1 + x + y = 0` in `𝔾_m²`. A
-  formula that sums only over the maximal cells would give 0.
+  pullback to an analytic curve with skeleton L, such as the line `1 + x⁻¹ + y⁻¹ = 0` in `𝔾_m²`.
+  With TropicalAndBerkovichArithmetic §4.1's convention `⟨trop(x), u⟩ = −log|χ^u(x)|`, the line
+  `1 + x + y = 0` has instead the reflected skeleton, with rays `e₁`, `e₂`, `−e₁ − e₂`, and the same
+  value 1. A formula that sums only over the maximal cells would give 0.
 
-*Needs:* 8.1; 7.2.
+*Needs:* 8.1; 7.2; TropicalAndBerkovichArithmetic §4.1.
 
 ### 8.3 Weight functions and Kontsevich–Soibelman skeleta
 
@@ -1489,11 +1593,17 @@ Let `X_K` be a connected smooth proper variety over `K = k((t))` with k of chara
 *essential skeleton* is `Sk(X) = ⋃_ω Sk(X, ω) ⊆ X_K^an`, the union over the nonzero regular
 pluricanonical forms ω (Mustaţă–Nicaise, Definition 4.6.2; Nicaise–Xu, §3.3). When `ω_(X_K)` is
 trivial it equals `Sk(X, Ω)` for any volume form Ω (Mustaţă–Nicaise, (4.6.4)). The essential
-skeleton is a birational invariant (Mustaţă–Nicaise, Proposition 4.6.3), cited. For a good minimal
-dlt-model, that is a model 𝒳 with `(𝒳, 𝒳_(k,red))` dlt (MinimalModelProgramDictionary §0.4), as
-produced by dlt modifications (MinimalModelProgramDictionary §3.2), with `K_𝒳 + 𝒳_(k,red)`
-semiample, it is the subcomplex of the dual complex spanned by the components of minimal weight
-(Nicaise–Xu, Theorem 3.3.3), cited.
+skeleton is a birational invariant (Mustaţă–Nicaise, Proposition 4.6.3), cited. Suppose that `X_K`
+is the base change of a smooth proper family X with geometrically connected fibres over `C ∖ {s}`,
+for a k-point s of a connected smooth k-curve C and a uniformizer at s identifying `k[[t]]` with the
+completed local ring, and that `K_X` is semi-ample over `C ∖ {s}`. Let 𝒳 be a good minimal
+dlt-model of X over C, with fibre `𝒳_s` over s: a normal proper ℚ-factorial model with
+`(𝒳, 𝒳_(s,red))` dlt (MinimalModelProgramDictionary §0.4), as produced by dlt modifications
+(MinimalModelProgramDictionary §3.2), and `K_𝒳 + 𝒳_(s,red)` semi-ample over C. Then `Sk(X_K)` is
+the whole skeleton `Sk(𝒳)` of the model, the skeleton of its snc locus, whose complex is the dual
+complex of `𝒳_(s,red)`. It is also the union of the `Sk(X_K, ω_i)` for generators `ω_i` of
+`m(K_𝒳 + 𝒳_(s,red))` near s (Nicaise–Xu, Theorem 3.3.3, with (2.3.2)–(2.3.4) and (3.1.2)), cited.
+When `ω_(X_K)` is trivial, it is `Sk(X, Ω)`, the locus where `wt_Ω` is minimal.
 
 **Checks.**
 
@@ -1518,7 +1628,8 @@ the weight functions of the Tate curve in both normalisations and its essential 
 
 ### Dependencies
 
-§8.1 needs 7.4, 7.5 and TropicalAndBerkovichArithmetic §§0.22, 4.1 and 4.4. §8.2 needs 8.1 and 7.2.
+§8.1 needs 7.4, 7.5 and TropicalAndBerkovichArithmetic §§0.22, 4.1 and 4.4. §8.2 needs 8.1, 7.2
+and TropicalAndBerkovichArithmetic §4.1 (a Check).
 §8.3 needs NormalizedLinksAndModelFunctions §§2.4, 3.1, 5.1 and 5.4 and TropicalAndBerkovichArithmetic
 §0.22. §8.4 needs 8.3, MinimalModelProgramDictionary §§0.4 and 3.2 and NormalizedLinksAndModelFunctions
 §§5.1 and 5.4. 8.3–8.4 use nothing from 7.1–8.2.
@@ -1582,11 +1693,14 @@ Stated by other roadmaps and cited above:
   tropical cycles with balancing: TropicalAndBerkovichArithmetic §§0.22, 3.1, 4.1 and 4.4.
 - Models over a complete discrete valuation ring, divisorial points, dual complexes and skeleta of
   sncd-models with their retractions: NormalizedLinksAndModelFunctions §§2.4, 3.1, 5.1 and 5.4.
+- Divisorial valuations and discrepancies of pairs over a field, the comparison in 8.3:
+  LogCalabiYauPairs §2.2.
 - Prestable and stable maps over any base, their category and pull-back: Tau Ceti
   `TauCeti.AlgebraicGeometry.PrestableMap` and `TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap`.
   Test functions and distributions: Mathlib `TestFunction` and `Distribution`.
 
-This roadmap states no theorem of its sources. It does not treat the following.
+Beyond the basic facts stated with its definitions, this roadmap states no theorem of its sources.
+It does not treat the following.
 
 - The reconstruction theorem of Gross–Siebert and the consistency of wall structures.
 - Algebraicity, obstruction theories, virtual classes and gluing formulas for punctured maps.
@@ -1596,7 +1710,7 @@ This roadmap states no theorem of its sources. It does not treat the following.
 
 The statements that a definition rests on are cited with their locators, not stated as targets:
 
-- that toric Deligne–Mumford stacks over ℂ are Deligne–Mumford with coarse space `X(Σ)`;
+- that toric Deligne–Mumford stacks over ℂ are Deligne–Mumford;
 - that `X₀(B, P, s)` exists and depends only on the class of s;
 - that a slab function exists and is unique;
 - that the moduli stacks of punctured maps are algebraic;
@@ -1617,6 +1731,8 @@ asymptotic to Reeb orbits, which are not the punctured log maps of Layer 6.
   7.3), with their inductive-limit topology.
 - `integral_bilinear_hasFDerivAt_right_eq_neg_left_of_integrable`: integration by parts, for
   Stokes on `ℝ^r` (7.1).
+- `ConvexOn`: convexity of a piecewise linear function on the convex support of a fan (Conventions,
+  3.4).
 
 ### From Tau Ceti
 
@@ -1638,22 +1754,24 @@ asymptotic to Reeb orbits, which are not the punctured log maps of Layer 6.
   strictly convex function, and lattice polytopal complexes.
 - A section this package adds at the end of Layer 2, **Stacky fans** (its id is the next free one in
   that layer, §2.5). A *stacky fan* is a pair `(Σ, β)` of a fan Σ on a lattice L (§1.4; Tau Ceti
-  `TauCeti.Toric.Fan`) and a homomorphism `β : L → N` to a finitely generated abelian group. It is
-  *strict* when N is a lattice and `coker β` is finite, and *non-strict* otherwise. A *morphism*
-  `(Σ, β) → (Σ′, β′)` is a pair of homomorphisms `Φ : L → L′`, `φ : N → N′` with `β′ ∘ Φ = φ ∘ β`
-  whose real extension carries every cone of Σ into a cone of `Σ′` (Geraschenko–Satriano,
-  Definitions 2.4, 2.15 and 3.2). Prove the following.
+  `TauCeti.Toric.Fan`) and a homomorphism `β : L → N` to a finitely generated abelian group, a
+  non-strict stacky fan in Geraschenko–Satriano's sense. It is *strict*, a stacky fan in their
+  sense, when N is a lattice and `coker β` is finite; strict stacky fans are among the non-strict
+  ones. A *morphism* `(Σ, β) → (Σ′, β′)` is a pair of homomorphisms `Φ : L → L′`, `φ : N → N′` with
+  `β′ ∘ Φ = φ ∘ β` whose real extension carries every cone of Σ into a cone of `Σ′`
+  (Geraschenko–Satriano, Definitions 2.4, 2.15 and 3.2). Prove the following.
   - Stacky fans and their morphisms form a category, and Φ is a morphism of fans (Tau Ceti
     `TauCeti.Toric.FanHom`).
   - For a homomorphism β of lattices, `coker β` is finite exactly when `β^* : N^* → L^*` is injective
     (Geraschenko–Satriano, Remark 2.3).
   - For every integer `ℓ ≥ 1`, multiplication by ℓ on L and on N is an endomorphism of `(Σ, β)`.
-  - If β is injective with finite cokernel, the subgroups `β(L) ∩ span σ`, over the cones σ of the
-    fan `β_ℝ(Σ)` on N, form a lattice alteration of the complex of that fan (§2.4).
+  - If N is a lattice and β is injective with finite cokernel, the subgroups `β(L) ∩ span σ`, over
+    the cones σ of the fan `β_ℝ(Σ)` on N, form a lattice alteration of the complex of that fan
+    (§2.4).
   Checks:
   - `(Σ, id_N)` is a strict stacky fan for every fan Σ on N.
   - On `L = N = ℤ` with the ray, multiplication by `m ≠ 0` gives a strict stacky fan, while
-    multiplication by 0 gives a non-strict one (infinite cokernel).
+    multiplication by 0 gives one that is not strict (infinite cokernel).
   - The identity of `ℤ²` is not a morphism from the fan of the quadrant to the fan of its two
     boundary rays, since the quadrant lies in no cone of the second fan.
   This roadmap uses it in 1.1–1.3, citing ConeComplexesAndSubdivisions Layer 2 (its section on

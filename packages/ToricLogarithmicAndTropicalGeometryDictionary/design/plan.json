@@ -144,7 +144,7 @@
      "id": "1.3",
      "kind": "definition",
      "name": "toricDMStack",
-     "statement": "Fantastacks F_(Σ,β) = X_(Σ̂,β) = [(𝔸ⁿ ∖ V(J_Σ))/D(coker β^*)]; for a Borisov–Chen–Smith stacky fan (N, Σ, β) the toric Deligne–Mumford stack [Z_Σ/G_Σ], G_Σ = D(DG(β)), with charts [𝔸^d/finite group of order [N : N_σ]], finite stabilizers, DM where their orders are invertible; over ℂ DM with coarse space X(Σ) (cited).",
+     "statement": "Fantastacks F_(Σ,β) = X_(Σ̂,β) = [(𝔸ⁿ ∖ V(J_Σ))/D(coker β^*)]; for a Borisov–Chen–Smith stacky fan (N, Σ, β) the toric Deligne–Mumford stack [Z_Σ/G_Σ], G_Σ = D(DG(β)), with charts [𝔸^d/finite group of order [N : N_σ]], finite stabilizers, DM where their orders are invertible; over every ring R, 𝒳(Σ) → X(Σ, R) is a coarse moduli space compatible with base change; over ℂ DM (cited).",
      "hypotheses": [
       "Σ simplicial in N_ℚ, rays spanning N_ℚ",
       "b_i ∈ N with b̄_i generating ρ_i",
@@ -159,7 +159,9 @@
       "roadmap:ConeComplexesAndSubdivisions §2.4",
       "roadmap:SchemeAndStackFoundations §1.21",
       "roadmap:SchemeAndStackFoundations §1.23",
-      "roadmap:WeightedBlowUps §0.3"
+      "roadmap:WeightedBlowUps §0.3",
+      "roadmap:GroupSchemesOverABase §1.4",
+      "roadmap:WeilConjectures §6.2"
      ],
      "api": [
       {
@@ -171,6 +173,11 @@
        "name": "stabilizers",
        "role": "structure",
        "statement": "Geometric stabilizers finite diagonalizable; DM where orders invertible."
+      },
+      {
+       "name": "coarseSpace",
+       "role": "structure",
+       "statement": "For every ring R, 𝒳(Σ) → X(Σ, R) (toric scheme of Σ on N̄) is a coarse moduli space whose formation commutes with base change; route: over a cone σ the chart is [(𝔸^(dim σ) × 𝔾_m^J)/K_σ] with K_σ finite diagonalizable, coarse space Spec R[σ^∨ ∩ N^*] by WeightedBlowUps §0.3, glued along faces."
       }
      ],
      "tests": [
@@ -203,6 +210,11 @@
        "name": "mwBlowup",
        "kind": "compatibility",
        "statement": "WeightedBlowUps §7.1 multi-weighted blow-up is a fantastack."
+      },
+      {
+       "name": "P12zeroCone",
+       "kind": "computation",
+       "statement": "ℙ(1,2) over the zero cone: J = {2} gives K_0 trivial and R[x₂^(±1)]; J = {1} gives K_0 = μ₂ and R[x₁^(±2)]; both Spec R[N^*]."
       }
      ]
     }
@@ -216,14 +228,14 @@
      "id": "2.1",
      "kind": "construction",
      "name": "CoxPresentation",
-     "statement": "For a stacky fan of coordinate type (L = ℤⁿ ⊕ L″, cones faces of the orthant), S = R[x₁..x_n] ⊗ R[L″^*] graded by A = coker β^*, B = (x^σ̂), X_(Σ̂,β) = [(Spec S ∖ V(B))/D(A)]; M̃ is the restriction of the sheaf of M on [Spec S/D(A)]; B-torsion, saturation.",
+     "statement": "For a stacky fan of coordinate type (L = ℤⁿ ⊕ L″, cones faces of the orthant), S = R[x₁..x_n] ⊗ R[L″^*] graded by A = coker β^*, B = (x^σ̂), X_(Σ̂,β) = [(Spec S ∖ V(B))/D(A)]; M̃ is the restriction of the sheaf of M on [Spec S/D(A)]; B-torsion, saturation, B-saturated ideals and modules (H⁰_B(M) = 0).",
      "hypotheses": [
       "R Noetherian",
       "β with finite cokernel"
      ],
      "locator": {
       "source": "cox-homogeneous-coordinate-ring",
-      "where": "§1, Proposition 1.1; Theorem 2.1; Proposition 3.1"
+      "where": "§1, Proposition 1.1; Theorem 2.1; §3, the construction before Proposition 3.1"
      },
      "prerequisites": [
       "target:1.1",
@@ -473,13 +485,24 @@
       "target:3.2",
       "roadmap:ConeComplexesAndSubdivisions §4.1",
       "roadmap:ConeComplexesAndSubdivisions §7.3",
-      "roadmap:ScatteringDiagrams §1.5"
+      "roadmap:ScatteringDiagrams §1.5",
+      "mathlib:ConvexOn"
      ],
      "api": [
       {
        "name": "convex_add",
        "role": "law",
        "statement": "Sums of convex sections are convex."
+      },
+      {
+       "name": "convex_iff_convexOn",
+       "role": "characterisation",
+       "statement": "At a vertex, φ is convex iff φ_v is ConvexOn the convex support |Σ_v| (the maximum of the l_σ); on a complete fan this is absolute convexity of ConeComplexesAndSubdivisions, not its convexity over the complex."
+      },
+      {
+       "name": "additive_form",
+       "role": "characterisation",
+       "statement": "For strictly convex φ_v and m, m′ ∈ |Σ_v|, φ_v(m + m′) = φ_v(m) + φ_v(m′) iff m and m′ lie in a common cone."
       }
      ],
      "tests": [
@@ -530,16 +553,28 @@
      "hypotheses": [],
      "locator": {
       "source": "gross-siebert-log-degeneration-data-i",
-      "where": "Definition 1.58"
+      "where": "Definition 1.58, Remark 1.59"
      },
      "prerequisites": [
-      "target:3.3"
+      "target:3.3",
+      "target:3.5",
+      "target:3.2"
      ],
      "api": [
       {
        "name": "translate",
        "role": "law",
        "statement": "Changing v₀ to v₁ translates by −m^ρ_(v₀v₁)."
+      },
+      {
+       "name": "face_of_positive",
+       "role": "property",
+       "statement": "If (B, P) is positive, Δ_ρ(τ) is a face of Δ(ρ) and Ď_ω(τ) a face of Ď(ω)."
+      },
+      {
+       "name": "normalFan_refines_of_positive",
+       "role": "property",
+       "statement": "If (B, P) is positive, the normal fan of ρ refines that of Δ(ρ)."
       }
      ],
      "tests": [
@@ -552,6 +587,11 @@
        "name": "segment",
        "kind": "computation",
        "statement": "Segment ρ: [0, κ d_ω]."
+      },
+      {
+       "name": "hexagon",
+       "kind": "non-example",
+       "statement": "Hexagon ρ in two sheared prisms, κ = ±(1,−1,1,1,−1,1): Δ(ρ) the diamond conv{±e₁, ±e₂}, no refinement, Δ_ρ(τ) not a face."
       }
      ]
     },
@@ -732,7 +772,7 @@
      "id": "4.4",
      "kind": "definition",
      "name": "localModel",
-     "statement": "Spec k[P_v] → Spec k[q], P_v = C_v ∩ (Λ_v ⊕ ℤ), q = z^(0,1); at Z, Spec k[P_(τ,x)] → Spec k[q]; k-th order thickenings with the toric log structure.",
+     "statement": "Spec k[P_v] → Spec k[q], P_v = C_v ∩ (Λ_v ⊕ ℤ), C_v = {(m, h) : m ∈ |Σ_v|, h ≥ φ_v(m)}, q = z^(0,1); at Z, Spec k[P_(τ,x)] → Spec k[q]; k-th order thickenings with the toric log structure.",
      "hypotheses": [
       "(B,P,φ) polarized"
      ],
@@ -747,14 +787,13 @@
       "target:4.3",
       "roadmap:ToroidalEmbeddings §1.1",
       "roadmap:CrystallineCohomology §CR.5:log-algebra.1",
-      "roadmap:CrystallineCohomology §CR.5:log-algebra.4",
-      "roadmap:ConeComplexesAndSubdivisions §4.1"
+      "roadmap:CrystallineCohomology §CR.5:log-algebra.4"
      ],
      "api": [
       {
        "name": "centralFibre",
        "role": "compatibility",
-       "statement": "k[P_v]/(q) ≅ k[Σ_v]."
+       "statement": "k[P_v]/(q) ≅ k[Σ_v], by the additive form of strict convexity (3.4)."
       }
      ],
      "tests": [
@@ -820,13 +859,14 @@
      "id": "5.2",
      "kind": "definition",
      "name": "ArtinFan",
-     "statement": "Artin cones [A_P/T_P]; Artin fans; the Artin fan π₀(X/Log) of a log smooth X.",
+     "statement": "Artin cones [A_P/T_P]; Artin fans; the Artin fan π₀(X/Log) of a log smooth X; the relative Artin fan 𝒳 = B ×_(𝒜_B) 𝒜_X of X → B for a square of strict morphisms X → 𝒜_X over B → 𝒜_B (𝒜_B = 𝒜_Q for a log point Spec(Q → k)).",
      "hypotheses": [
-      "X log smooth over a field"
+      "X log smooth over a field (Artin fan of X)",
+      "a square of strict morphisms X → 𝒜_X over B → 𝒜_B, 𝒜_X representable over Log (relative Artin fan)"
      ],
      "locator": {
       "source": "abramovich-wise-birational-invariance",
-      "where": "Definitions 2.2.3, 2.3.2"
+      "where": "Definitions 2.2.3, 2.3.2; Abramovich–Chen–Gross–Siebert, opening of §3"
      },
      "prerequisites": [
       "target:5.1",
@@ -857,6 +897,11 @@
        "name": "trivial",
        "kind": "degenerate",
        "statement": "Trivial log structure: Spec k for geometrically connected X."
+      },
+      {
+       "name": "nodeRelative",
+       "kind": "computation",
+       "statement": "The node xy = 0 over the standard log point: 𝒳 = [V(xy)/𝔾_m], weights (1, −1)."
       }
      ]
     },
@@ -892,7 +937,7 @@
       {
        "name": "node",
        "kind": "computation",
-       "statement": "xy = t over the standard log point."
+       "statement": "xy = 0 over the standard log point (ρ_q = 1 ↦ 0); the smoothing xy = t lives over Spec(ℕ → k[t])."
       },
       {
        "name": "nodalTrivial",
@@ -946,11 +991,11 @@
      "id": "5.5",
      "kind": "definition",
      "name": "TropicalMapFamily",
-     "statement": "Graph with genera, edge lengths in Hom(ω_ℤ, ℕ), punctured leg lengths, maps h_s integral affine with slopes; type (G, g, σ, u).",
+     "statement": "Graph with genera, edge lengths in Hom(ω_ℤ, ℕ), punctured leg lengths, maps h_s integral affine with slopes; for simple Σ the type (G, g, σ, u); in general framed types (G, g, σ, u, ι) with arrows ι_xv : σ(v) → σ(x), the type a framed type up to automorphisms of the cones.",
      "hypotheses": [],
      "locator": {
       "source": "acgs-punctured-log-maps",
-      "where": "Definitions 2.22, 2.24"
+      "where": "Definitions 2.22, 2.24; §2.2.1; Proposition 2.59, Definition 2.61"
      },
      "prerequisites": [
       "target:5.4",
@@ -974,6 +1019,11 @@
        "name": "negative",
        "kind": "non-example",
        "statement": "Negative slope needs a punctured leg."
+      },
+      {
+       "name": "nodalCubic",
+       "kind": "non-example",
+       "statement": "Σ of the plane with a nodal cubic is not simple: two framed types with the same (G, g, σ, u)."
       }
      ]
     }
@@ -1101,13 +1151,14 @@
      "id": "6.4",
      "kind": "definition",
      "name": "IsBasic",
-     "statement": "Basic monoid Q_τ dual to the cone of tropical maps of type τ; basic when Q_τ → Q is an isomorphism.",
+     "statement": "Basic monoid Q_τ dual to the cone of tropical maps of type τ ((2.16) for simple Σ(X); in general of the framed type, (2.31)); basic when Q_τ → Q is an isomorphism; puncture conditions do not enter.",
      "hypotheses": [],
      "locator": {
       "source": "acgs-punctured-log-maps",
-      "where": "Proposition 2.32, Definitions 2.31, 2.33"
+      "where": "Proposition 2.32, Definitions 2.31, 2.33; §2.6.4, Proposition 2.64"
      },
      "prerequisites": [
+      "target:5.4",
       "target:5.5",
       "target:6.2",
       "target:6.3"
@@ -1116,12 +1167,12 @@
       {
        "name": "open",
        "role": "property",
-       "statement": "Basicness is open (cited)."
+       "statement": "Basicness is open (cited; ACGS §1.7 conventions; §2.6.4 for Σ(X) not simple)."
       },
       {
        "name": "pullback",
        "role": "property",
-       "statement": "Every pre-stable map is a pullback of a basic one (cited)."
+       "statement": "For simple Σ(X), every pre-stable map is a pullback of a basic one (cited; ACGS §1.7 conventions)."
       }
      ],
      "tests": [
@@ -1158,7 +1209,13 @@
       "target:6.4",
       "tauceti:TauCeti.AlgebraicGeometry.PrestableMap.IsStableMap"
      ],
-     "api": [],
+     "api": [
+      {
+       "name": "pullback",
+       "role": "property",
+       "statement": "For Zariski log structures and X quasi-projective over S, every stable log map is the pullback of a basic one (GS13 Proposition 1.24, cited)."
+      }
+     ],
      "tests": [
       {
        "name": "trivial",
@@ -1181,7 +1238,7 @@
      "id": "6.6",
      "kind": "definition",
      "name": "puncturedMapsStack",
-     "statement": "M(X/B, β): fibred category of basic stable punctured maps of type β with cartesian isomorphisms; Artin fan variant; algebraicity cited.",
+     "statement": "M(X/B, β): fibred category of basic stable punctured maps of type β with cartesian isomorphisms; the stack 𝔐(𝒳/B, β) for the relative Artin fan 𝒳 of 5.2; algebraicity cited under the hypotheses of ACGS §3.",
      "hypotheses": [],
      "locator": {
       "source": "acgs-punctured-log-maps",
@@ -1493,7 +1550,8 @@
      },
      "prerequisites": [
       "target:8.1",
-      "target:7.2"
+      "target:7.2",
+      "roadmap:TropicalAndBerkovichArithmetic §4.1"
      ],
      "api": [
       {
@@ -1574,14 +1632,14 @@
      "id": "8.4",
      "kind": "definition",
      "name": "essentialSkeleton",
-     "statement": "Sk(X) = ⋃_ω Sk(X, ω) over nonzero regular pluricanonical forms; = Sk(X, Ω) when ω_X trivial; dlt description cited.",
+     "statement": "Sk(X) = ⋃_ω Sk(X, ω) over nonzero regular pluricanonical forms; = Sk(X, Ω) when ω_X trivial; for X_K from a smooth proper family over a punctured k-curve with K_X semi-ample, Sk(X_K) = Sk(𝒳) for a good minimal dlt-model 𝒳 (Nicaise–Xu Theorem 3.3.3, cited).",
      "hypotheses": [
       "K = k((t)), char k = 0",
       "X connected smooth proper"
      ],
      "locator": {
       "source": "mustata-nicaise-weight-functions",
-      "where": "Definition 4.6.2, (4.6.4)"
+      "where": "Definition 4.6.2, (4.6.4); Nicaise–Xu, Theorem 3.3.3"
      },
      "prerequisites": [
       "target:8.3",
@@ -1747,7 +1805,7 @@
     "1.2",
     "1.3"
    ],
-   "detail": "A stacky fan is a pair (Σ, β) of a fan Σ on a lattice L (§1.4; Tau Ceti TauCeti.Toric.Fan) and a homomorphism β : L → N to a finitely generated abelian group; strict when N is a lattice and coker β finite, non-strict otherwise. A morphism (Σ, β) → (Σ′, β′) is (Φ : L → L′, φ : N → N′) with β′Φ = φβ whose real extension carries every cone of Σ into a cone of Σ′ (Geraschenko–Satriano, Definitions 2.4, 2.15, 3.2). Prove: they form a category and Φ is a fan morphism; for lattices, coker β finite iff β^* injective (Remark 2.3); multiplication by ℓ ≥ 1 is an endomorphism; for β injective with finite cokernel, the subgroups β(L) ∩ span σ form a lattice alteration (§2.4). Checks: (Σ, id) strict; multiplication by m ≠ 0 on ℤ strict, by 0 non-strict; the identity of ℤ² is not a morphism from the quadrant fan to the fan of its two rays.",
+   "detail": "A stacky fan is a pair (Σ, β) of a fan Σ on a lattice L (§1.4; Tau Ceti TauCeti.Toric.Fan) and a homomorphism β : L → N to a finitely generated abelian group; a non-strict stacky fan in Geraschenko–Satriano's sense; strict (their stacky fan) when N is a lattice and coker β finite. A morphism (Σ, β) → (Σ′, β′) is (Φ : L → L′, φ : N → N′) with β′Φ = φβ whose real extension carries every cone of Σ into a cone of Σ′ (Geraschenko–Satriano, Definitions 2.4, 2.15, 3.2). Prove: they form a category and Φ is a fan morphism; for lattices, coker β finite iff β^* injective (Remark 2.3); multiplication by ℓ ≥ 1 is an endomorphism; for N a lattice and β injective with finite cokernel, the subgroups β(L) ∩ span σ form a lattice alteration (§2.4). Checks: (Σ, id) strict; multiplication by m ≠ 0 on ℤ strict, by 0 not strict; the identity of ℤ² is not a morphism from the quadrant fan to the fan of its two rays.",
    "needs": "ConeComplexesAndSubdivisions states no stacky fans: a fan on a lattice with a homomorphism to a finitely generated abelian group, and their morphisms.",
    "supplier": "ConeComplexesAndSubdivisions",
    "section": "Layer 2: Subdivisions and lattice alterations"
