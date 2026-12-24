@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChernoffBoundsForBoundedSums~5",
+  "head": "b5dc50e3b048a0905b0defc6a5e40398a2f9dfa9",
+  "pr": 8092,
+  "folder": "ChernoffBoundsForBoundedSums",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 4,
+  "notes": "incremental re-review of 12 changed lines since 10aee75: the previous C01 is repaired (5.3(2) and exists_perm_forall_mul_sum_sub_le now bound by |z_k|, with the |I| form stated as a consequence); the sharper statement, its route and Check 3 recomputed (adversarial table with values); the consumer ArithmeticTensorProductFormulaPartVIII 7.2 still fits; title and description checked against the head; Suggested.lean elaborates with 14 sorry warnings only; dependency check 0 problems; section check 0 findings; no fingerprint change in the folder; the outside-folder check set aside (the pull request's own ExpanderGraphsPartII folder); seeded sample falls in the change only at 5.3, which cites no source.",
+  "text": "d4c7b9e6317ce598",
+  "supplier_gaps": "add"
+ }
+}
