@@ -18,9 +18,9 @@ The headline theorems, all statable at the pins and all stated below:
   the whole symmetric group of `Bits W`, and for `|W| ≥ 4` they generate its alternating group;
 * one borrowed bit (4.4): every permutation acting within all positions but one is a word in the
   gates;
-* toggles controlled by many bits (3.2, 3.3): on `2m − 1` bits a `C^m`-NOT is a word of
-  `4(m − 2)` Toffoli gates, and on `k + 2` bits a `C^k`-NOT is a word of `8(k − 3)` Toffoli
-  gates, for `m ≥ 3` and `k ≥ 5`;
+* toggles controlled by many bits (3.2, 3.3): on at least `2m − 1` bits a `C^m`-NOT is a word of
+  `4(m − 2)` Toffoli gates, and on at least `k + 2` bits a `C^k`-NOT is a word of `8(k − 3)`
+  Toffoli gates, for `m ≥ 3` and `k ≥ 5`;
 * rearrangeable networks (5.3, 5.4, 5.5, 5.6): a rearrangeable network of depth `2n − 1` on every
   set of at most `2^n` points; every permutation of `n`-bit strings as a product of `2n − 1`
   controlled toggles of the bits `n, …, 2, 1, 2, …, n`; a rearrangeable network with
@@ -86,21 +86,23 @@ def toffoliGates (W : Type*) [DecidableEq W] : Set (Perm (Bits W)) :=
 
 /-! ## Layer 3: toggles controlled by many bits, with borrowed bits -/
 
-/-- 3.2 The ladder. For `m ≥ 3`, on a set of `2m − 1` bits the `C^m`-NOT of a bit `u` is a word of
-`4(m − 2)` Toffoli gates; the `m − 2` bits that are neither `u` nor controls are borrowed, as the
-word equals the `C^m`-NOT, which restores them. (Barenco et al., Lemma 7.2.) -/
-theorem exists_toffoli_word_controlledNot_of_card_eq_two_mul_sub_one {W : Type*} [Fintype W]
-    [DecidableEq W] {m : ℕ} (hm : 3 ≤ m) (hW : Fintype.card W = 2 * m - 1) (u : W)
+/-- 3.2 The ladder. For `m ≥ 3`, on a set of at least `2m − 1` bits the `C^m`-NOT of a bit `u` is a
+word of `4(m − 2)` Toffoli gates on `u`, its `m` controls and `m − 2` further bits; these further
+bits are borrowed, as the word equals the `C^m`-NOT, which restores every bit other than `u`.
+(Barenco et al., Lemma 7.2, for `2m − 1 ≤ n` bits.) -/
+theorem exists_toffoli_word_controlledNot_of_two_mul_sub_one_le_card {W : Type*} [Fintype W]
+    [DecidableEq W] {m : ℕ} (hm : 3 ≤ m) (hW : 2 * m - 1 ≤ Fintype.card W) (u : W)
     (C : Finset {v // v ≠ u}) (hC : C.card = m) :
     ∃ l : List (Perm (Bits W)), l.length = 4 * (m - 2) ∧ (∀ g ∈ l, g ∈ toffoliGates W) ∧
       l.prod = controlledNot u C := by
   sorry
 
-/-- 3.3 One borrowed bit. For `k ≥ 5`, on a set of `k + 2` bits the `C^k`-NOT of a bit `u` is a word
-of `8(k − 3)` Toffoli gates, the one bit that is neither `u` nor a control being borrowed.
-(Barenco et al., Corollary 7.4, for `k = n − 2`.) -/
-theorem exists_toffoli_word_controlledNot_of_card_eq_add_two {W : Type*} [Fintype W]
-    [DecidableEq W] {k : ℕ} (hk : 5 ≤ k) (hW : Fintype.card W = k + 2) (u : W)
+/-- 3.3 One borrowed bit. For `k ≥ 5`, on a set of at least `k + 2` bits the `C^k`-NOT of a bit `u`
+is a word of `8(k − 3)` Toffoli gates on `u`, its `k` controls and one further bit, which is
+borrowed. (Barenco et al., Corollary 7.4, on `n = k + 2` bits; on a larger set the gates of the
+same word fix the other bits.) -/
+theorem exists_toffoli_word_controlledNot_of_add_two_le_card {W : Type*} [Fintype W]
+    [DecidableEq W] {k : ℕ} (hk : 5 ≤ k) (hW : k + 2 ≤ Fintype.card W) (u : W)
     (C : Finset {v // v ≠ u}) (hC : C.card = k) :
     ∃ l : List (Perm (Bits W)), l.length = 8 * (k - 3) ∧ (∀ g ∈ l, g ∈ toffoliGates W) ∧
       l.prod = controlledNot u C := by
@@ -166,7 +168,10 @@ def numSwitches {X : Type*} (N : List (Finset (Finset X))) : ℕ :=
 
 /-- 5.3 Rearrangeable networks of depth `2n − 1`. For `n ≥ 1`, every finite set of at most `2^n`
 points carries a rearrangeable network of depth `2n − 1` whose layers have at most `2^(n−1)`
-switches each. (Pippenger, Theorem 2.1, for connectors counted by edges; Kannan, Section II.) -/
+switches each. (Pippenger, Theorem 2.1, for connectors counted by edges; Kannan, Section II.)
+The hypothesis `1 ≤ n` is the README's standing `n ≥ 1` and only excludes a true case: for
+`n = 0`, `X` has at most one point, and the empty network, of length `2 * 0 - 1 = 0`, is
+rearrangeable. -/
 theorem exists_rearrangeable_length_eq {X : Type*} [Fintype X] [DecidableEq X] {n : ℕ}
     (hn : 1 ≤ n) (hX : Fintype.card X ≤ 2 ^ n) :
     ∃ N : List (Finset (Finset X)), Rearrangeable N ∧ N.length = 2 * n - 1 ∧
@@ -182,7 +187,9 @@ def toggleBit (n : ℕ) (i : Fin (2 * n - 1)) : Fin n :=
 
 /-- 5.4 Bit strings: `2n − 1` controlled toggles. For `n ≥ 1`, every permutation of the `n`-bit
 strings is a product of `2n − 1` toggles, of the bits `n, …, 2, 1, 2, …, n`, each controlled by an
-arbitrary function of the other `n − 1` bits. (Kannan, Section II, for the network of this shape.) -/
+arbitrary function of the other `n − 1` bits. (Kannan, Section II, for the network of this shape.)
+The hypothesis `1 ≤ n` is the README's `n ≥ 1` and only excludes a true case: for `n = 0`,
+`Bits (Fin 0)` is one point, so `π = 1`, the empty product of `2 * 0 - 1 = 0` toggles. -/
 theorem exists_eq_prod_controlledToggle {n : ℕ} (hn : 1 ≤ n) (π : Perm (Bits (Fin n))) :
     ∃ h : (i : Fin (2 * n - 1)) → ({v // v ≠ toggleBit n i} → ZMod 2) → ZMod 2,
       π = (List.ofFn fun i => controlledToggle (toggleBit n i) (h i)).prod := by
@@ -213,7 +220,9 @@ scratch move `g × id_X` or a controlled permutation `(s, x) ↦ (s, q(s)(x))` w
 setting of one layer of the network, such that for every address `a` the permutation
 `(s, x) ↦ (s, π_a(x))` is the ordered product of a subsequence that omits only scratch moves: the
 controlled permutations are applied at every address, so that `(id_S × π_a)_a` is a word in the
-sense of 6.1. -/
+sense of 6.1. The hypothesis `1 ≤ n` is the README's `n ≥ 1` and only excludes a true case: for
+`n = 0`, `X` has at most one point, every `π a` is `1`, and the empty network with the empty
+sequence, of length `0`, serves. -/
 theorem exists_table_sequence {A S X : Type*} [Fintype A] [Fintype S] [Fintype X] [DecidableEq X]
     {m n : ℕ} (hn : 1 ≤ n) (hA : Fintype.card A ≤ 2 ^ m)
     (hS : 2 ^ (m * (m + 1)) ∣ Fintype.card S) (hX : Fintype.card X ≤ 2 ^ n) (π : A → Perm X) :
@@ -235,7 +244,9 @@ of `m(m + 1)` further positions. There is a sequence of `(2|I| − 1)(m + 1)(2m 
 acting within `s` that agrees with `g` on the bits of `s` (by 1.4, `g` descends to `s` and `p` is
 its action `g_s` there), the permutation `id × p` is the ordered product of a subsequence that
 omits only scratch moves: the controlled permutations are applied for every `g` and `s`, the
-refined form of 7.4 from which its subsequence form follows. -/
+refined form of 7.4 from which its subsequence form follows. The hypothesis `1 ≤ |I|` is the
+README's `|I| ≥ 1` and only excludes a true case: for `I` empty, `Bits I` is one point, every `p`
+is `1`, and the empty sequence, of length `(2 * 0 - 1)(m + 1)(2m + 1) = 0`, serves. -/
 theorem exists_fixed_sequence {D I : Type*} [Fintype D] [Fintype I] [DecidableEq I] {m : ℕ}
     (hI : 1 ≤ Fintype.card I) (ℱ : Finset (Perm (Bits I)))
     (hm : ℱ.card * 2 ^ Fintype.card I ≤ 2 ^ m) (hD : Fintype.card D = m * (m + 1)) :

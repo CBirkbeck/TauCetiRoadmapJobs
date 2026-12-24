@@ -188,7 +188,7 @@ Route: only b and t change, and no factor changes f or g. In the first word, act
 
 **Checks.**
 
-- Computed on all 32 strings of five bits, for 100 random pairs f, g of functions of the three bits other than b and t, in both alternations.
+- Computed on all 64 strings of six bits, for 200 random pairs f, g of functions of the four bits other than b and t, in both alternations.
 - With f = g = 1 the identity reads T_(t,b) T_(b,1) T_(t,b) T_(b,1) = T_(t,1): two CNOT gates and two NOT gates make the NOT of t, with b borrowed.
 
 ### 3.2 The ladder
@@ -197,7 +197,7 @@ Let m ≥ 3, with controls v_1, …, v_m, borrowed bits c_1, …, c_(m−2) and 
 
 - L_k adds v_1 ⋯ v_(j+1) to c_j for each j ≤ k and fixes every other bit.
 - L_(m−1) L_(m−2), a word of 4(m − 2) Toffoli gates, is the C^m-NOT of t by v_1, …, v_m, and c_1, …, c_(m−2) are borrowed by it. So on 2m − 1 or more bits a C^m-NOT is a word of 4(m − 2) Toffoli gates on 2m − 1 of them.
-- In particular, if W has exactly 2m − 1 elements, every C^m-NOT of W is a word of 4(m − 2) Toffoli gates of W, and the m − 2 bits that are neither its target nor its controls are borrowed (`exists_toffoli_word_controlledNot_of_card_eq_two_mul_sub_one`).
+- In particular, if W has at least 2m − 1 elements, every C^m-NOT of W is a word of 4(m − 2) Toffoli gates of W on its target, its m controls and m − 2 further bits, and these further bits are borrowed (`exists_toffoli_word_controlledNot_of_two_mul_sub_one_le_card`).
 
 Route: induction on k. L_1 = A_1 adds v_1v_2 to c_1. L_k = A_k L_(k−1) A_k: the first A_k to act adds v_(k+1)·c_(k−1) to c_k; L_(k−1) adds Δ_j = v_1 ⋯ v_(j+1) to c_j for j ≤ k − 1, values that depend on the controls only, which no gate changes; the second A_k adds v_(k+1)·(c_(k−1) + Δ_(k−1)); in total c_k gains v_(k+1)·Δ_(k−1) = Δ_k. Then L_(m−1) L_(m−2) adds 2Δ_j = 0 to c_j for j ≤ m − 2 and Δ_(m−1) = v_1 ⋯ v_m to t. (Barenco et al., Lemma 7.2, p. 18, for n ≥ 5 bits and 3 ≤ m ≤ ⌈n/2⌉, that is 2m − 1 ≤ n, with the remark after its proof that the bits not involved may be in any state and are reset; the induction is written here.)
 
@@ -214,7 +214,7 @@ Let k ≥ 3, with controls v_1, …, v_k, a target t and one further bit b. Put 
 
 - For k ≥ 5, the C^k-NOT of t by v_1, …, v_k is a word of 8(k − 3) Toffoli gates on these k + 2 bits, with b borrowed.
 - For k = 3 and k = 4 the same construction writes it as a word of 4 and of 10 Toffoli gates on the k + 2 bits, with b borrowed. So for every k ≥ 3 the C^k-NOT on k + 2 bits is a word of Toffoli gates on them with one borrowed bit.
-- In particular, for k ≥ 5, if W has exactly k + 2 elements, every C^k-NOT of W is a word of 8(k − 3) Toffoli gates of W (`exists_toffoli_word_controlledNot_of_card_eq_add_two`).
+- In particular, for k ≥ 5, if W has at least k + 2 elements, every C^k-NOT of W is a word of 8(k − 3) Toffoli gates of W on its target, its k controls and one further bit, which is borrowed (`exists_toffoli_word_controlledNot_of_add_two_le_card`).
 
 Route: 3.1 with f = v_1 ⋯ v_(k_1) and g = v_(k_1+1) ⋯ v_k writes the C^k-NOT with two C^(k_1)-NOTs of b and two C^(k_2+1)-NOTs of t, the latter with controls v_(k_1+1), …, v_k, b. A C^(k_1)-NOT of b needs k_1 − 2 borrowed bits for 3.2, and v_(k_1+1), …, v_k, t are k_2 + 1 ≥ k_1 − 2 bits it does not involve; a C^(k_2+1)-NOT of t needs k_2 − 1, and v_1, …, v_(k_1) are k_1 ≥ k_2 − 1 such bits. For k ≥ 5, k_1 ≥ 3 and k_2 ≥ 2, so 3.2 applies to both kinds and the count is 2·4(k_1 − 2) + 2·4(k_2 − 1) = 8(k − 3). For k = 3 all four gates are Toffoli gates; for k = 4 the two gates of b are words of 4 by 3.2 and the two gates of t are Toffoli gates. The split k_1 = ⌈(k + 1)/2⌉ is chosen here so that for k ≥ 5 both kinds of gate have at least three controls. (Barenco et al., Corollary 7.4, p. 20: for n ≥ 7 bits, the C^(n−2)-NOT by 8(n − 5) Toffoli gates, the statement for k = n − 2 ≥ 5; Lemma 7.3, p. 19, for the shape.)
 
@@ -222,7 +222,7 @@ Route: 3.1 with f = v_1 ⋯ v_(k_1) and g = v_(k_1+1) ⋯ v_k writes the C^k-NOT
 
 **Checks.**
 
-- Computed on all states for k = 3, …, 9 on k + 2 bits: 4, 10, 16, 24, 32, 40 and 48 gates (for k = 5: k_1 = 3, k_2 = 2).
+- Computed on all states for k = 3, …, 9 on k + 2 bits, in both alternations of 3.1: 4, 10, 16, 24, 32, 40 and 48 gates (for k = 5: k_1 = 3, k_2 = 2).
 - The construction does not give 8(k − 3) below k = 5: at k = 3 that count is 0, while a word of no gates is the identity; at k = 4 the construction gives 10, while the count 8 is attained by another word: with A the Toffoli gate of t by b, v_1, C that of b by t, v_2, D that of t by v_3, v_4 and B = C D C, the word (A B)² of 8 gates is the C⁴-NOT, computed on all 64 strings, and no word of fewer than 8 Toffoli gates on the six bits is the C⁴-NOT (exhaustive search). For k = 3 no word of fewer than 4 Toffoli gates on the five bits is the C³-NOT (exhaustive search).
 
 ### Examples
@@ -616,7 +616,7 @@ Let k ≥ 1 and W finite. Prove:
 - A word of r permutations of Bits(W), each acting within a set of at most k bits, computes a permutation of Bits(W) that has a circuit over B_k (the basis of all Boolean functions of one to k arguments) in the sense of BooleanCircuitsAndBitArithmetic §1.1, with |W| inputs and outputs, at most k·r gates and depth at most r.
 - A word of r NOT, CNOT and Toffoli gates has a circuit over B₂ with at most 2r gates.
 
-Route: at a bit of the set I within which a step acts, the new value is one Boolean function of the at most k bits of I (1.1), one gate of B_k; the other bits pass unchanged, as sources. Compose the steps (BooleanCircuitsAndBitArithmetic §1.3, with §1.4 for the bits a step passes unchanged). Over B₂ the NOT and the CNOT are one gate each (¬ and ⊕), and the Toffoli gate two (∧, then ⊕). In the other direction, a word keeps one string of fixed length and computes a permutation, an even one when k < |W| (4.1); a circuit may copy and discard values, while the extra bits of 4.4 and of Layer 3 are borrowed and restored. (Written here.)
+Route: at a bit of the set I within which a step acts, the new value is one Boolean function of the at most k bits of I (1.1), one gate of B_k; the other bits pass unchanged, as sources. Compose the steps (BooleanCircuitsAndBitArithmetic §§1.3 and 1.4, the second for the bits a step passes unchanged). Over B₂ the NOT and the CNOT are one gate each (¬ and ⊕), and the Toffoli gate two (∧, then ⊕). In the other direction, a word keeps one string of fixed length and computes a permutation, an even one when k < |W| (4.1); a circuit may copy and discard values, while the extra bits of 4.4 and of Layer 3 are borrowed and restored. (Written here.)
 
 *Needs:* §§1.1, 2.2 and 4.1; §5.1 (for the Check only); BooleanCircuitsAndBitArithmetic §§1.1, 1.3 and 1.4.
 
@@ -643,7 +643,7 @@ This roadmap owns the theory stated above: permutations acting within a set of p
 Stated elsewhere and cited:
 
 - Comparator networks, the zero–one principle, the comparison-tree bound on their size and the odd–even merge sorting network are stated by ComparisonSortingAndSelection §§4.1–4.3 and 4.5, and the first three are in Tau Ceti (`TauCeti.ComparatorNetwork`, `TauCeti.ComparatorNetwork.sorts_of_sorts_bool`, `TauCeti.ComparatorNetwork.clog_factorial_le_length`). 8.1 reads them and restates none.
-- Circuits over a basis, their size, depth, composition and juxtaposition are stated by BooleanCircuitsAndBitArithmetic §§1.1, 1.3 and 1.4, which also owns lookup by an address (its §7.1) and its comparator networks on words, batched lookup included (its Layers 8–10), whose exchanges are decided by the data. 8.2 turns words of gates into its circuits and restates none of its sections.
+- Circuits over a basis, their size, depth, composition and juxtaposition are stated by BooleanCircuitsAndBitArithmetic §§1.1, 1.3 and 1.4, which also owns lookup by an address (BooleanCircuitsAndBitArithmetic §7.1) and its comparator networks on words, batched lookup included (BooleanCircuitsAndBitArithmetic Layers 8–10), whose exchanges are decided by the data. 8.2 turns words of gates into its circuits and restates none of its sections.
 - The 3-transitivity of the affine group of 𝔽₂^n is stated by FiniteTwoTransitiveGroups §2.3; 4.3 uses it.
 - A finite k-regular bipartite multigraph has a perfect matching for k ≥ 1, and its edge set is the disjoint union of k perfect matchings: GraphConnectivityAndFlows §6.9. The perfect matching 5.1 uses is the case k = 2; 5.1 takes it directly from Mathlib's form of Hall's theorem for a finite index type.
 - Mathlib has the sign homomorphism and its values on product and transported permutations, the alternating group and its generation by 3-cycles, the generation of the symmetric group by transpositions, Hall's theorem, the factorisation of invertible matrices through transvections, Galois fields and Lagrange interpolation; they are cited, not restated.
