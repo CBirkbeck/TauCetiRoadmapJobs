@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "lfr2-overrings-convex-subgroups",
+      "supplier": "LocalFieldsRamificationPartII",
+      "layer": "Layer 5: composition and finite height",
+      "id": "5.7",
+      "title": "Overrings and convex subgroups"
+    },
+    {
+      "slug": "qfi2-maximal-subfields-coefficient-fields",
+      "supplier": "QuadraticFormInvariantsPartII",
+      "layer": "Layer 6: coefficient fields, real places and the dimension theorem",
+      "id": "6.6",
+      "title": "Maximal subfields of henselian valuation rings"
+    }
+  ]
+}
