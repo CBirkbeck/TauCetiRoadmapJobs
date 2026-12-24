@@ -100,7 +100,10 @@ Cesàro averaging, edge completion and the zig-zag product.
   rotation ρ(x) = x + 1 of ℤ/3 and μ the point mass at ρ, P_μ(0, 1) = 1 and P_μ(1, 0) = 0.
   For one permutation σ, `E(σ; f) = (1/|V|) Σ_x d(f x, f(σ x))²`, the energy of its permutation
   matrix.
-- **Lazy walks and averages.** L_μ = (I + P_μ)/2 is the lazy kernel, `lazyKernel` μ. The Cesàro
+- **Lazy walks and averages.** L_μ = (I + P_μ)/2 is the lazy kernel, `lazyKernel` μ: the
+  transition matrix of the lazy kernel of MarkovChainMixing §2.4 (Tau Ceti
+  `ProbabilityTheory.Kernel.lazyKernel`, in another namespace) applied to the Markov kernel of
+  P_μ, by `ProbabilityTheory.Kernel.transitionMatrix_lazyKernel`. The Cesàro
   average of a matrix A is `𝒜_t(A) = (1/t) Σ_(0≤s<t) A^s` for t ≥ 1 (MN14 (16), p. 8), the
   matrix `cesaro` A t, so 𝒜_1(A) = I and
   𝒜_2(A) = (I + A)/2; S_k = 𝒜_k(L_μ) is the lazy walk stopped at a uniform time below k.
@@ -375,7 +378,9 @@ a·E_K(Q, π; f, g) ≥ a·E_K(Q, π; f, g).
   off-diagonal bound does not control γ⁺.
 - Edge completion: for the 4-cycle (d = 2) and D = 5, m = 2 and r = 1, the adjacency counts are
   2·adjCount + I with row sums 5, and A_(C_5)(x, x ± 1) = 2/5 ≥ 1/4 = A_G(x, x ± 1)/2.
-- For X = ℚ and its completion ℝ the constants agree, so 1.2(a) computes γ_2(Q, π; ℚ).
+- For X = ℚ and its completion ℝ the constants agree, so, when V has at least two states,
+  γ_2(Q, π; ℚ) is the value that 1.2(a), a later section resting on this one, computes for ℝ (a
+  remark: nothing here uses 1.2).
 
 *Needs:* §1.1; MarkovChainMixing §2.4; CATZeroSpaces §6.1; Mathlib `UniformSpace.Completion`,
 `UniformSpace.Completion.dist_eq`, `UniformSpace.Completion.denseRange_coe`, `PiLp`,
@@ -395,7 +400,8 @@ symmetrisation; the two-state matrices separating γ_2 from γ⁺_2; K₅; the e
 1.1 uses ExpanderConstructions §1.1 for multigraphs and MarkovChainMixing §2.4 for the spectral
 gap in (c)(iv). 1.2 uses 1.1, 1.3 (the isometry of (a)), MarkovChainMixing §§2.1 and 2.4 and
 ExpanderConstructions §§1.1 and 1.2. 1.3 uses 1.1, CATZeroSpaces §6.1 and Mathlib's completions
-and ℓ^p products; it names MarkovChainMixing §2.4 for comparison.
+and ℓ^p products; it names MarkovChainMixing §2.4 for comparison. The last Check of 1.3 points
+forward to 1.2(a), which rests on 1.3, and uses nothing of it.
 
 ## Layer 2: targets with the CN inequality
 
@@ -708,7 +714,7 @@ the shift inequality in (d); ER/SAM/Hinge.lean (residual) states (b), and (hinge
 Toyoda prove a path method with edge weights and one path per pair for every metric target (KT,
 Theorem 1.3, p. 3), to be compared with (a).
 
-*Needs:* §§1.1 and 1.3; ComparisonOfMarkovChains §§1.1 and 1.2; Mathlib
+*Needs:* §§1.1 and 1.3; §1.2 (for the Checks); ComparisonOfMarkovChains §§1.1 and 1.2; Mathlib
 `Finset.sum_mul_sq_le_sq_mul_sq`, `Real.rpow_arith_mean_le_arith_mean_rpow`, `Matrix.kronecker`.
 
 *Status:* T1.
@@ -774,8 +780,9 @@ negligible errors; ER/XTR/Current/Power.lean (power_law) with ER/XTR/Current/Fal
 lag) states (iv) with the constants 50 and 100 in place of 16 and 3, for the n-step lazy walk of a
 random permutation and a run with small midpoint errors.
 
-*Needs:* §§1.1, 1.3, 2.4, 2.5, 2.6 and 2.7; Mathlib `Real.rpow_arith_mean_le_arith_mean_rpow`,
-`Real.one_sub_le_exp_neg`, `Real.add_one_le_exp`, `Real.exp_one_gt_d9`.
+*Needs:* §§1.1, 1.3, 2.4, 2.5, 2.6 and 2.7; §1.2 (for the Checks); Mathlib
+`Real.rpow_arith_mean_le_arith_mean_rpow`, `Real.one_sub_le_exp_neg`, `Real.add_one_le_exp`,
+`Real.exp_one_gt_d9`.
 
 *Status:* T1.
 
@@ -821,13 +828,26 @@ necessarily symmetric), for CN targets without completeness, with explicit const
 averaging run of 2.6; (b) and (c) need barycentres and bound the two-map constant of averages and
 powers of A itself.
 
+CN targets through their completion. The bound of (b) for complete CAT(0) spaces, and that of (c)
+with p = 2 and Γ = 1, hold with the same constants for every CN space X (2.4), complete or not.
+The completion X̂ (Mathlib `UniformSpace.Completion`, a complete metric space) is a CN space: for
+x_n → x̂ and y_n → ŷ with x_n, y_n ∈ X, (CN) for x_n, y_n at z = m(x_k, y_k), with
+d(m(x_k, y_k), x_k) = d(m(x_k, y_k), y_k) = d(x_k, y_k)/2 (2.4(b)), gives
+`d(m(x_k, y_k), m(x_n, y_n))² ≤ ((d_k/2 + d(x_k, x_n))² + (d_k/2 + d(y_k, y_n))²)/2 − d_n²/4`,
+where d_k = d(x_k, y_k); the right side tends to 0 as k, n → ∞, so the points m(x_n, y_n) form a
+Cauchy sequence and converge in X̂, and a limit satisfies (CN) for x̂, ŷ and every z ∈ X̂, the
+distance being continuous and X dense; a choice of such a limit for each pair is a midpoint map of
+X̂. So X̂ is CAT(0) by 2.4(a), and γ⁺(M; X) = γ⁺(M; X̂) for every stochastic M by 1.3(a), which
+holds for γ⁺ (the opening of 1.3); apply (b) and (c) to X̂.
+
 Route (outline). (a) MN14 §3: Lemma 3.1 (the decay of γ from the cotype inequality applied to the
 points x_i), Theorem 3.2 with q = 2, and Lemmas 2.3–2.4 to pass between γ and γ⁺. (b) MNB §3:
 barycentric spaces have metric Markov cotype p with constant at most a universal multiple of ΓK
 (MNB Theorem 1.5, p. 5), and the inequality of (a) in the form of MNB Theorem 1.7, p. 6. (c) MNB §4,
 Lemmas 4.2–4.3.
 
-*Needs:* §1.1; CATZeroSpaces §§3.2 and 3.4.
+*Needs:* §1.1; §§1.3 and 2.4 (for CN targets through their completion); CATZeroSpaces §§3.2 and
+3.4; Mathlib `UniformSpace.Completion`.
 
 *Status:* T2.
 
@@ -838,8 +858,9 @@ walk; the lazy walk of a rotation of ℤ/3; complete CAT(0) spaces as barycentri
 
 ### Dependencies
 
-3.8 uses 1.1, 1.3 and ComparisonOfMarkovChains §§1.1 and 1.2; 3.9 uses 1.1, 1.3, 2.4, 2.5, 2.6 and
-2.7; 3.10 uses 1.1 and CATZeroSpaces §§3.2 and 3.4. 3.8 names ComparisonOfMarkovChains §§1.3 and
+3.8 uses 1.1, 1.3 and ComparisonOfMarkovChains §§1.1 and 1.2, and 1.2 in its Checks; 3.9 uses
+1.1, 1.3, 2.4, 2.5, 2.6 and 2.7, and 1.2 in its Checks; 3.10 uses 1.1 and CATZeroSpaces §§3.2 and
+3.4, and 1.3 and 2.4 for the passage to CN spaces. 3.8 names ComparisonOfMarkovChains §§1.3 and
 1.4, and 3.10 names OptimalTransport §3.1, for comparison only.
 
 ## Layer 4: graph products and their iteration
@@ -1008,7 +1029,9 @@ statement.
 every t ≥ 2, with c₀ of 3.10(b). So for a class of complete CAT(0) spaces and a base multigraph
 G_0 with γ⁺(G_0; X) ≤ γ for all X in the class, (a) with t ≥ max(2, 8c₀γ²) (that is, t ≥ 8c₀γ²,
 as c₀ ≥ 1 and γ ≥ 1) and m ≥ t·d^(2(t−1)) gives γ⁺(F_j; X) ≤ 8c₀γ² for all j and all X in the
-class. No base multigraph is constructed here.
+class. By the paragraph of 3.10 on CN targets through their completion, the hypothesis of (a),
+and hence this bound, hold in the same way for a class of CN spaces. No base multigraph is
+constructed here.
 
 Route. (a) Induction (MN14, proof of Lemma 4.1, pp. 20–21): F_j is d²-regular, so 𝒜_t(F_j) has
 degree t·d^(2(t−1)), between 2 and m; so C_m(𝒜_t(F_j)) is m-regular (1.3(c)(iii) applies, with
@@ -1161,6 +1184,9 @@ type, embeddings, and products of a small expander with a large graph other than
   eigenvalue of the transition matrix other than 1).
 - `TauCeti/Probability/Kernel/Matrix/Transition.lean`: `ProbabilityTheory.Kernel.transitionMatrix`
   and `ProbabilityTheory.Kernel.transitionMatrix_mem_rowStochastic`.
+  `TauCeti/Probability/Kernel/Lazy.lean`: `ProbabilityTheory.Kernel.lazyKernel` and
+  `ProbabilityTheory.Kernel.transitionMatrix_lazyKernel` (the real transition matrix of the lazy
+  kernel of a finite kernel on a finite type is (I + P)/2), named in the Conventions.
   `TauCeti/Probability/Kernel/Matrix/Basic.lean`: `Matrix.rowStochastic.toKernel` and
   `Matrix.rowStochastic.toMatrix_toKernel`.
 - `TauCeti/Combinatorics/Expanders/RotationMap/Basic.lean`: `TauCeti.adjCount`, `TauCeti.normAdj`,
@@ -1188,8 +1214,9 @@ type, embeddings, and products of a small expander with a large graph other than
 - 2.1: the transition matrix of a kernel and the singleton forms of stationarity and
   reversibility.
 - 2.4: the Dirichlet form and the spectral gap with their junk values; the eigenvalue
-  characterisation (its third item), used in 1.2(a); the lazy kernel and the comparison of
-  spectral gaps (its last item), named in 1.3(c) for comparison.
+  characterisation (its third item), used in 1.2(a); the lazy kernel, whose transition matrix for
+  the kernel of P_μ is L_μ of the Conventions; the comparison of spectral gaps (its last item),
+  named in 1.3(c) for comparison.
 
 ### From TauCetiRoadmap.ComparisonOfMarkovChains
 
