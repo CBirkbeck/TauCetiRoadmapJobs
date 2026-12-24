@@ -230,7 +230,9 @@ an open `D` whose closure is a compact subset of `Ω`, and `Ψ_t(x) = x + t ξ(x
 `t ↦ ∫_D F(D(u ∘ Ψ_t))` is differentiable at `0`, with derivative
 `∫_D (∂F(Du)[Du Dξ] - F(Du) div ξ) = -∫_D ∑_{i,j} T_{ji} ∂ᵢ ξⱼ`, where
 `T = F(Du) I - Duᵀ ∂F(Du)` is the energy–momentum tensor (Chan–Fernández-Real–Figalli–Serra 2026,
-Section 3.1, for the convention `u ∘ Ψ_t`). -/
+Section 3.1, for the convention `u ∘ Ψ_t`). For small `|t|` the map `Ψ_t` carries `D` onto `D`, so
+only `u` on `D` enters: `hΩ` records the README's standing convention of an open domain, on which
+stationarity is defined, and the statement does not use it. -/
 theorem hasDerivAt_integral_comp_innerVariation {n N : ℕ}
     {Ω D : Set (EuclideanSpace ℝ (Fin n))} (hΩ : IsOpen Ω) (hD : IsOpen D)
     (hDc : IsCompact (closure D)) (hDΩ : closure D ⊆ Ω)

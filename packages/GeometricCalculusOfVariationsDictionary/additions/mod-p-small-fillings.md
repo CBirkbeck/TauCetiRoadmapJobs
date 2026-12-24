@@ -5,15 +5,17 @@ there are ν > 0 and C, depending on M, k and p, such that every T ∈ B_k(M; �
 F_M^p(T) < ν is ∂S for some S ∈ 𝐈_(k+1)(M; ℤ/p) with `M^p(S) ≤ C F_M^p(T)`. This is the mod-p
 form of G4a's small-cycle filling on compact regions.
 
-Route: by the definition of F_M^p (G4e, with G4c's flat norm), T is the class of A + ∂B for
+Route: if F_M^p(T) = 0 then T = 0, F_M^p being a metric (G4h), and S = 0 serves. Otherwise, by
+the definition of F_M^p (G4e, with G4c's flat norm), T is the class of A + ∂B for
 integer-rectifiable A and B on M with M(A) + M(B) < 2F_M^p(T), and A is then a k-cycle modulo p.
 For k = 0 a cycle modulo p of mass less than 1 is 0, a point mass mδ_x having mass modulo p
 dist(m, pℤ) (G4e), so S = B serves. For k ≥ 1 prove the isoperimetric inequality modulo p in a
 Euclidean space ℝᴸ containing M isometrically: a k-cycle modulo p of mass modulo p at most 1 is
 the boundary modulo p of an integral (k + 1)-current modulo p of mass modulo p at most
 `C(L, k) M^p(A)^((k+1)/k)`, supported within distance `C(L, k) M^p(A)^(1/k)` of spt^p A (G4g),
-by running G4a's deformation theorem with the masses modulo p of G4e. The nearest-point
-retraction of a tubular neighbourhood of M then carries the filling into M, multiplying its mass
+by the deformation theorem for flat chains modulo p, with M^p in place of M, proved as a step of
+this section by running G4a's deformation theorem with the masses modulo p of G4e. The
+nearest-point retraction of a tubular neighbourhood of M then carries the filling into M, multiplying its mass
 by at most the (k + 1)-st power of its Lipschitz constant, and `M^p(A)^((k+1)/k) ≤ M^p(A)` once
 M^p(A) ≤ 1. For p = 2 and k = dim M − 1 this is Almgren's isoperimetric lemma (*The homotopy
 groups of the integral cycle groups*, Topology 1 (1962), Theorem 2.4), in the form Marques–Neves

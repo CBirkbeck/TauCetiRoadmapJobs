@@ -377,8 +377,9 @@ continuous linear maps L_j : E → H with L_i = L_j whenever v_i = v_j and
 
 For u = Σ_j [[u_j]] : Ω → A_Q(ℝⁿ), Ω ⊆ ℝ^m, the graph is the set
 Γ_u = {(x, u_j(x)) : x ∈ Ω, 1 ≤ j ≤ Q} ⊆ ℝ^m × ℝⁿ with the integer multiplicity
-θ(x, y) = #{j : u_j(x) = y}. When Γ_u is countably m-rectifiable with locally finite Hᵐ, the
-graph varifold is the integral varifold v(Γ_u, θ) of Varifolds §2.2 on Ω × ℝⁿ. Lipschitz maps
+θ(x, y) = #{j : u_j(x) = y}. When Ω is open and Γ_u is countably m-rectifiable with locally finite
+Hᵐ, the graph varifold is the integral varifold v(Γ_u, θ) of Varifolds §2.2 on the open set
+Ω × ℝⁿ. Lipschitz maps
 qualify: by the decomposition of 1.3, Γ_u is a countable union of graphs of Lipschitz maps on
 measurable sets, and GeometricMeasureTheory §2.2 bounds the Hᵐ-measure of each over a compact
 K ⊆ Ω by (1 + Lip(u)²)^(m/2) |K|. The order of the factors ℝ^m × ℝⁿ is a convention:
@@ -555,7 +556,9 @@ functions, and they determine the preimages of open sets. Prove:
   Check, the second because φ ≡ 1 is Lipschitz and 1 ∉ Lᵖ(Ω).
 - *Lipschitz approximation and approximate differentiability.* For bounded Lipschitz Ω,
   1 ≤ p < ∞ and λ > 0 there is a Lipschitz u_λ with Lip(u_λ) ≤ λ agreeing with u outside a set of measure at most
-  C λ^(−p) ∫ (|Du|^p + |u|^p) (DeLellisSpadaro2011 Proposition 4.4, the intrinsic route); with
+  C λ^(−p) ∫ (|Du|^p + |u|^p), C depending only on m, Ω and Q (DeLellisSpadaro2011 Proposition 2.5;
+  the intrinsic route is its Proposition 4.4, which gives Lip(u_λ) ≤ Cλ off a set of measure at most
+  C λ^(−p) ∫ |Du|^p, and the form above after replacing λ by λ/C); with
   Rademacher (1.6), u is approximately strongly differentiable almost everywhere, and its
   approximate differential Du = Σ_i [[Du_i]] satisfies `|∂_j u|² = Σ_i |∂_j u_i|²` almost
   everywhere, so `Dir(u, U) = ∫_U Σ_i |Du_i|²` (DeLellisSpadaro2011 Corollary 2.7 and
@@ -818,8 +821,8 @@ as γ lifts to a loop or not, and w₁ is 0 on the first and nonzero on the seco
   (n + 1)-cycles modulo 2 are 0, [[M₁]], [[M₂]] and [[M]], and ∂ is four-sheeted; the hypothesis that M
   is connected is what makes λ̄ the class of a double cover.
 
-*Needs:* GeometricCurrents §§G4e, G4f and G4h; GeometricCurrents Layer G4 (the sections on
-constancy modulo p and on small fillings modulo p at the end of that layer); CharacteristicClasses
+*Needs:* GeometricCurrents §§G4e, G4f and G4h; GeometricCurrents Layer G4 (its sections G4l on
+constancy modulo p and G4m on small fillings modulo p, at the end of that layer); CharacteristicClasses
 §1.5; Mathlib `IsCoveringMap`.
 
 ### 3.4 Cohomological sweepouts
@@ -836,7 +839,14 @@ complex, is a k-sweepout when Φ*(λ̄ᵏ) ≠ 0 in Hᵏ(X; ℤ/2). The admissib
 with no concentration of mass (3.1):
 `lim_{r→0} sup{‖Φ(x)‖(B_r(p)) : x ∈ X, p ∈ M} = 0` (MarquesNeves2017 Definition 4.1 and §4, where
 the class is the generator of H¹ through Almgren's isomorphism; Zhou2020 Section 5). The domain is
-not fixed: members of 𝒫_k may be defined on different complexes.
+not fixed: members of 𝒫_k may be defined on different complexes. Marques–Neves and Zhou write the
+target as the space Z_n(M; ℤ/2) of mod-two n-cycles (GeometricCurrents §G4h; MarquesNeves2017
+Section 2.1), and a map from a connected X takes values in one path component of it; B_n(M; ℤ/2)
+is the path component of 0. It is path-connected, as the image under the continuous ∂ of
+𝐈_(n+1)(M; ℤ/2), in which the restrictions of U to the sets {f < t}, for a Morse function f, join
+U to 0; and it is open and closed in Z_n(M; ℤ/2), since a cycle within small flat distance of a
+boundary is a boundary by Almgren's isoperimetric lemma (Almgren1962 Theorem 2.4, in the form
+MarquesNeves2017 Section 3.1 uses it).
 
 - A map homotopic, in the flat topology, to a k-sweepout is a k-sweepout (MarquesNeves2017
   Remark 4.2 (1)), and k-sweepouts pull back along maps X′ → X that are injective on Hᵏ(·; ℤ/2).
@@ -871,8 +881,9 @@ flat topology are part of the definition.
   of n-currents are multiplied by cⁿ, and the metric balls of radius r for c²g are those of radius
   r/c for g, so nonconcentration is unchanged.
 - For the round S^(n+1), n ≥ 1, the slices ∂[[{x₁ < t}]], t ∈ [−1, 1], form a 1-sweepout without
-  concentration of mass (each slice is a round n-sphere of radius at most 1) whose largest slice is
-  the equator, of mass |Sⁿ|(1 − t²)^(n/2) ≤ |Sⁿ|, so ω₁(S^(n+1)) ≤ |Sⁿ|.
+  concentration of mass (each slice is a round n-sphere of radius at most 1); the slice at height t
+  has mass |Sⁿ|(1 − t²)^(n/2), largest at the equator t = 0, where it is |Sⁿ|, so
+  ω₁(S^(n+1)) ≤ |Sⁿ|.
 
 *Needs:* §§3.3 and 3.4; GeometricCurrents §§G1 and G4e.
 
@@ -1300,7 +1311,9 @@ free-boundary condition. Prove:
   u : Ω → ℝ^N Lipschitz on Ω, and ξ ∈ C_c^∞(ℝⁿ; ℝⁿ) with support in an open D whose closure is a
   compact subset of Ω. Then t ↦ ∫_D F(D(u ∘ Ψ_t)) is differentiable at t = 0, with derivative
   `∫_D (∂F(Du)[Du Dξ] − F(Du) div ξ) = −Σ_{i,j} ∫_D T_{ji} ∂_i ξ_j`
-  (`hasDerivAt_integral_comp_innerVariation`). Route: the change of variables y = Ψ_t(x) of 6.1,
+  (`hasDerivAt_integral_comp_innerVariation`). For small |t| the map Ψ_t carries D onto D, so only
+  u on D enters: Ω is open by the standing convention, as the domain on which stationarity is
+  defined, but the statement does not use its openness. Route: the change of variables y = Ψ_t(x) of 6.1,
   then differentiation under the integral sign, Du being bounded on D and F of class C¹ on the
   bounded set of its values, with `d/dt|₀ DΨ_t(Ψ_t⁻¹ y) = Dξ(y)` and
   `d/dt|₀ det DΨ_t⁻¹(y) = −div ξ(y)`.
@@ -1325,7 +1338,11 @@ free-boundary condition. Prove:
 - For the area integrand F(P) = √det(I + PᵀP) of maps from Ω ⊆ ℝⁿ into ℝ^N, `∂F(P) = F(P) P g⁻¹`
   with g = I + PᵀP, so `F(P) I − Pᵀ ∂F(P) = √det g · g⁻¹`, and stationarity reads
   Σ_i ∂_i(√det g · g^(ij)) = 0 for each j, the inner variation of area of HirschSpolaor2026 (1.2); for
-  n = 2 these are the equations for maps of a planar domain.
+  n = 2 these are the equations for maps of a planar domain. For N = 1 and u ∈ C²(Ω), with
+  W = √(1 + |∇u|²), the tensor is T = W I − ∇u ∇uᵀ/W and Σ_i ∂_i T_(ji) = −∂_j u · div(∇u/W), so
+  stationarity is the minimal-surface equation div(∇u/W) = 0 of RiemannianGeometry/MinimalSurfaces
+  §2.1: it holds where ∇u ≠ 0, trivially on the interior of {∇u = 0}, and so everywhere, the left
+  side being continuous and these two open sets having dense union.
 - Stationarity on Ω implies stationarity on every open Ω′ ⊆ Ω.
 - For F(z) = ½|z|² and maps into ℝ^N, T = ½|Du|² I − DuᵀDu is the stress–energy tensor of
   HarmonicMapsDictionary §4.3 for the Euclidean target, so stationarity here is that section's
