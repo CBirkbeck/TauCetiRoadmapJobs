@@ -1,0 +1,794 @@
+{
+ "roadmap": "ActivationOfProjectedProductsPartIII",
+ "title": "Activation of projected products, part III",
+ "parent": "ActivationOfProjectedProducts",
+ "summary": "Proves that the engines E_r of nominal inner data (fin(v), v : K → ℂ_p, every field K and prime p) are hydro engines, the engine bound on which the activation inequality of ActivationOfProjectedProductsPartII rests through ActivationOfProjectedProductsPartIV and PartV, serving ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. Beneath it: leading terms for additive weights, registers and integral tilts, pivot steps over a nonarchimedean field with averaging under two spins, the multinomial loss, route determinants and fuels, a geometric model of route packings with stationary sweeps, the storm estimate, tail domination, gas bills and the yield estimate, and cages.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Leading terms, registers and pivot steps",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "lead_mul",
+     "statement": "For a commutative semiring R, a weight w on σ (an additive map ℕ^(σ) → ℤ) and Lead_w(p, a) meaning that the coefficient of X^a in p is 1 and that of every X^b with b ≠ a and w(b) ≤ w(a) is 0: (a) Lead_w(X^a, a); (b) Lead_w(p, a) gives w(a) ≤ w(b) on the support of p and agreement with X^a at every b with w(b) ≤ w(a); (c) Lead_w(p, a) and Lead_w(q, b) give Lead_w(pq, a + b), and finite products lead with the sum; (d) the same for weights with values in any linearly ordered cancellative commutative monoid.",
+     "hypotheses": [
+      "R a commutative semiring",
+      "w additive on ℕ^(σ), with values in ℤ, or in a linearly ordered cancellative commutative monoid for (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Lead.lean (Weight, Lead, lower, coeff_match, mon, mul, prod)"
+     },
+     "prerequisites": [
+      "mathlib:MvPolynomial",
+      "mathlib:MvPolynomial.coeff_mul",
+      "mathlib:Finsupp.weight"
+     ],
+     "api": [
+      {
+       "name": "Lead",
+       "role": "definition",
+       "statement": "Lead_w(p, a): the part of p of least weight is the single monomial X^a with coefficient 1."
+      },
+      {
+       "name": "lead_prod",
+       "role": "theorem",
+       "statement": "A finite product of polynomials leading with a_i leads with Σ a_i; the empty product 1 leads with 0."
+      }
+     ],
+     "tests": [
+      {
+       "name": "noDomain",
+       "kind": "non-example",
+       "statement": "Over ℤ/4 with w(a) = a, p = 1 + 2x leads with 0 and p² = 1 leads with 0, while the largest-degree convention of MonomialOrder.degree_mul fails (2·2 = 0)."
+      },
+      {
+       "name": "nonStrict",
+       "kind": "non-example",
+       "statement": "With the zero weight on {x, y}, a strict variant would let x + y lead with x and with y, and (x + y)² would have coefficient 2 at xy; under the definition x + y leads with neither."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "register_tilts",
+     "statement": "For finite I, σ and D : σ → ℕ: (a) #Parts(I, n) = C(#I + n − 1, n) and the exponent vectors of grade D are exactly the expo(m), m ∈ Reg(I, D), each once; (b) every tilt is an involution, t(X^a) has coefficients only in the grade of a, and they are integers, of absolute value ≤ 1 at every nonarchimedean absolute value; (c) t(mon(n)) = Σ_m entry_t(m, n)·mon(m) and Σ_l entry_t(m, l)·entry_t(l, n) = [m = n]; (d) entry_t(pure_o, m) = 1 for the folding tilt at o, and entry_t(m, pure_o) = mult(m) for the expanding tilt at o.",
+     "hypotheses": [
+      "K a field",
+      "I, σ finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Register.lean (Parts, card, Reg, pure, copy, mult, expo); AX/Twist.lean (grade, range_expo, mon, Tilt, act, act_act, coeff_guard, entry, act_mon, square, ones, expands)"
+     },
+     "prerequisites": [
+      "mathlib:Sym.card_sym_eq_choose",
+      "mathlib:Nat.multinomial",
+      "mathlib:Finset.sum_pow_eq_sum_piAntidiag",
+      "mathlib:MvPolynomial.aeval"
+     ],
+     "api": [
+      {
+       "name": "Reg",
+       "role": "definition",
+       "statement": "Reg(I, D) = Π_s Parts(I, D(s)), with expo, mon, copy_i, mult and pure_o."
+      },
+      {
+       "name": "tilt",
+       "role": "definition",
+       "statement": "The expanding and folding tilts at o, K-algebra endomorphisms of K[X_(I×σ)] given on variables."
+      }
+     ],
+     "tests": [
+      {
+       "name": "twoCopies",
+       "kind": "computation",
+       "statement": "I = {0, 1}, one slot, D = 2: three points, mult = 1, 2, 1; folding entries at pure_0 all 1; expanding sends X_0² to X_0² + 2X_0X_1 + X_1²."
+      },
+      {
+       "name": "noCopies",
+       "kind": "degenerate",
+       "statement": "#Parts(∅, 0) = 1 = C(0, 0) and #Parts(∅, 1) = 0 = C(0, 1) with truncated subtraction."
+      },
+      {
+       "name": "oneCopy",
+       "kind": "degenerate",
+       "statement": "For I = {o} both tilts are the identity and Reg has the one point pure_o with mult 1."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "pivot_steps",
+     "statement": "Over a field K with a nonarchimedean absolute value, ι finite, p ∈ ℝ^ι: (a) a pivot step exists from every p; (b) a pivot step C from p to q has det A·det C = 1, the reverse depth bound, Σq = Σp, the lower bound, and Σ max(q_i, t) ≤ Σ max(p_i, t); (c) for ι nonempty and u closed, midpoint-closed with p ∈ u, some r ∈ u with Σr = Σp has a pivot step from r to r under every spin under which u is stable; (d) with two stable spins s, t and o first for s with row o of A_s all ones, o last for t with |B_t(j, o)| ≥ exp(−e), some r ∈ u has r_j ≥ (Σ p)/#ι − e for all j.",
+     "hypotheses": [
+      "K a field with a nonarchimedean absolute value",
+      "ι finite (nonempty in (c), (d))",
+      "u closed and closed under midpoints in (c), (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Pivot.lean (Bound, optimum, Spin, Leads, Step, exists_step, Step.det, Step.reverse, det_bound, Step.total, Step.min, Step.truncate, Stable, fixed, two)"
+     },
+     "prerequisites": [
+      "mathlib:Matrix.det",
+      "mathlib:Matrix.det_apply",
+      "mathlib:IsNonarchimedean",
+      "mathlib:IsCompact.exists_isMinOn",
+      "gap:weighted-max-norm-distance-attainment",
+      "gap:weighted-determinant-bound"
+     ],
+     "api": [
+      {
+       "name": "Spin",
+       "role": "definition",
+       "statement": "A spin is (A, B, wt) with AB = 1, entries of absolute value ≤ 1, wt injective into a linear order."
+      },
+      {
+       "name": "PivotStep",
+       "role": "definition",
+       "statement": "C is a pivot step from p to q if column i leads at i, is bounded at depth q_i, and q_i is the greatest depth of a vector leading at i."
+      },
+      {
+       "name": "Stable",
+       "role": "definition",
+       "statement": "u is stable under a spin if every pivot step from a point of u ends in u."
+      }
+     ],
+     "tests": [
+      {
+       "name": "exchange",
+       "kind": "computation",
+       "statement": "A = [[1, 1], [0, 1]], wt(0) < wt(1), p = (0, 2 log 2): the pivot step has columns (0, 1) and (−1, 1) and goes to q = (2 log 2, 0); det A·det C = 1 and Σq = Σp."
+      },
+      {
+       "name": "empty",
+       "kind": "degenerate",
+       "statement": "For ι empty the empty matrix is the only pivot step, with determinant 1."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "rotate",
+     "statement": "Let K be a field with a nonarchimedean absolute value, I finite nonempty, σ finite, D : σ → ℕ and u ⊆ ℝ^Reg(I,D) closed, closed under midpoints and stable under rotation. If p ∈ u and |mult(m)| ≥ exp(−e) for all m, some q ∈ u has q(m) ≥ (Σ_n p(n))/#Reg(I, D) − e for all m.",
+     "hypotheses": [
+      "K a field with a nonarchimedean absolute value",
+      "I finite nonempty",
+      "u closed, midpoint-closed, stable under rotation"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Rotate.lean (sep, rotor, rotor_lead, rotate)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneCopy",
+       "kind": "degenerate",
+       "statement": "For I = {o}, mult(pure_o) = 1 forces e ≥ 0 and q = p satisfies the conclusion."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "theorem",
+     "name": "multinomial_loss",
+     "statement": "(a) For a prime p, 0 ≤ defect_p(j) = j/(p − 1) − v_p(j!) ≤ εj + 2/ε for every ε > 0. (b) For a field K of characteristic 0 with a nonarchimedean absolute value, k ≥ 0, σ finite, M : σ → ℝ and ε > 0: for all large t, every absolute value w with log w = k·log|·|/t, every finite I, every D ≤ M·t·#I and every m ∈ Reg(I, D) have w(mult(m)) ≥ exp(−ε·#I).",
+     "hypotheses": [
+      "p prime",
+      "K of characteristic 0 with a nonarchimedean absolute value",
+      "k ≥ 0, ε > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "VAL/Valuation.lean (av_natCast_of_not_dvd, av_natCast, defect, defect_nonneg, defect_div, defect_le); AX/Loss.lean (eventually_loss)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "mathlib:padicValNat",
+      "mathlib:Nat.Prime.sub_one_mul_multiplicity_factorial",
+      "mathlib:IsNonarchimedean"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "values",
+       "kind": "computation",
+       "statement": "defect_2(4) = 1, defect_2(7) = 3, defect_3(9) = 1/2: base-p digit sums over p − 1."
+      },
+      {
+       "name": "charP",
+       "kind": "non-example",
+       "statement": "In 𝔽_p(T) with the T-adic absolute value, mult(1, p − 1) = p = 0, so w(mult) = 0 < exp(−2ε)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Route determinants and a geometric model of route packings",
+   "targets": [
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "bonus",
+     "statement": "Routes of shape (l, m, n), packings within capacities x, y and bonus(x, y), the largest number of marks of a packing: (a) Packs(x, y, a) gives a ≤ Σx; the bonus exists, is attained and is monotone; (b) if l = m = 1 and Σ_j x(0, j) ≤ y(0, 0), then bonus(x, y) ≥ Σ_j x(0, j).",
+     "hypotheses": [
+      "capacities x : [l] × [n] → ℕ, y : [l] × [m] → ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Burke/Route.lean (Route, Route.marks, Packs, bonus, win, bonus_mono, bonus_unit)"
+     },
+     "prerequisites": [
+      "mathlib:Nat.sSup_mem"
+     ],
+     "api": [
+      {
+       "name": "Route",
+       "role": "definition",
+       "statement": "Nodes with rows increasing, marks with lanes decreasing, node columns an initial segment, marked columns carrying nodes."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scalar",
+       "kind": "computation",
+       "statement": "For l = m = 1, bonus = min(Σ_j x(0, j), y(0, 0)); x = (1, 2) gives 3 at y = 3 and 1 at y = 1."
+      },
+      {
+       "name": "noLanes",
+       "kind": "degenerate",
+       "statement": "For n = 0 the bonus is 0."
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "route_determinant",
+     "statement": "For a fleet F, a chunk k of shape (l, m, n) and a route r: (a) Lead_(w_F)(det mat(r), path(r)) for the weight of priorities β^j·i on x_ij and β^(m−k)·i on y_ki, β = 2(l² + 1); (b) for a fuel with ok(s, X_t) and ok(2s + e(k), quad_j), ok(s·|path(r)| + e(k)·marks(r), det mat(r)); (c) for every exponent vector a some p has Lead_(w_F)(p, a) and ok(s·|a| + income_e(a), p).",
+     "hypotheses": [
+      "K a commutative ring",
+      "a fuel on K[X_slots] with the stated generators"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Burke/Badge.lean; AX/Burke/Flag.lean (priority, weight, quad, path, mat, lead); AX/Burke/Coupon.lean (Fuel, linear, coupon); AX/Burke/Witness.lean; AX/Burke/Income.lean (Fleet.income)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14(d)",
+      "mathlib:Matrix.det",
+      "mathlib:Matrix.det_apply",
+      "mathlib:MvPolynomial"
+     ],
+     "api": [
+      {
+       "name": "Fuel",
+       "role": "definition",
+       "statement": "ok(c, z) with ok(c, 0), ok(0, 1), closed under negation, sums at a common c and products adding levels."
+      },
+      {
+       "name": "income",
+       "role": "definition",
+       "statement": "income_e(a) = Σ_k e(k)·bonus_k(a)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "twoColumns",
+       "kind": "computation",
+       "statement": "Chunk (2, 2, 1), nodes (0,0), (1,1), mark (1,0): det = X_y00 X_x10 X_y11 − X_y10 X_x10 X_y01, weights 11 and 101."
+      },
+      {
+       "name": "emptyRoute",
+       "kind": "degenerate",
+       "statement": "The empty route has det mat = 1, path 0, and (b) is ok(0, 1)."
+      }
+     ]
+    },
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "geometric_sweeps",
+     "statement": "(a) geom(a) has mean a and variance a(a + 1) for a ≥ 0, and tail ρ(a)^k; (b) turn_(i,j,k) is an involution stable for A when ρ(A_k) = ρ(A_i)ρ(A_j); (c) the rain and drain sweeps are stable under their rate conditions; (d) the heights satisfy the min-plus recursions, with L(m, 0) = P + Σ_k δ(z(h_k)) and L(m, l) = L(m, 0) − Σ_i (final state)(v_i).",
+     "hypotheses": [
+      "I finite, A : I → ℝ",
+      "rate conditions as stated in (b), (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Burke/Mean.lean; AX/Burke/Geom.lean (geom, iid); AX/Burke/Turn.lean (Stable, turn, stable_turn); AX/Burke/Run.lean; AX/Burke/Strip.lean (Strip, stable, level, rain, drain, last_top, last_base)"
+     },
+     "prerequisites": [
+      "mathlib:ProbabilityTheory.geometricMeasure",
+      "mathlib:hasSum_coe_mul_geometric_of_norm_lt_one",
+      "mathlib:hasSum_choose_mul_geometric_of_norm_lt_one",
+      "mathlib:HasSum",
+      "gap:geometric-exchanges-and-sweeps"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exchange",
+       "kind": "computation",
+       "statement": "ρ = (1/2, 1/2, 1/4): (2, 0, 1) ↦ (3, 1, 0), both of mass 3/256."
+      },
+      {
+       "name": "rateNeeded",
+       "kind": "non-example",
+       "statement": "ρ = (1/2, 1/2, 1/2): masses 1/64 and 1/128."
+      },
+      {
+       "name": "oneCell",
+       "kind": "computation",
+       "statement": "l = m = 1 rain: L(1, 1) = min(L(0, 0), L(0, 1) + z(b_00))."
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "colours_pack",
+     "statement": "For colours (before, after) of capacities (x, y): Σ_(i,j) x(i, j) ≤ bonus(x, y) + n·max(−after(n, l), 0).",
+     "hypotheses": [
+      "colours: the boundary, monotonicity and min-plus conditions"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Burke/Paint.lean (Colors, route, win_count, tally, earned)"
+     },
+     "prerequisites": [
+      "target:2.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneCell",
+       "kind": "computation",
+       "statement": "l = m = n = 1, x = y = 1, after(1, 1) = −1: 1 ≤ 1 + 1."
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "storm",
+     "statement": "(a) Under the storm condition (0 < q ≤ 1/10, 1 ≤ n ≤ q²l, a ≥ 1/q, b > 0, l(a + b) ≤ mb), C, D, U > 0, ρ(D) = ρ(C)ρ(b), ρ(a) = ρ(C)ρ(U). (b) If A ≥ 0 equals a on the x-slots and b on the y-slots of a patch and win_P has mean p under iid(A), then (1 − 20q)·l·n·a ≤ p.",
+     "hypotheses": [
+      "the storm condition",
+      "A ≥ 0, constant a on x-slots and b on y-slots of the patch"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Burke/Sky.lean (Wet, Sky, rates, funding, deficit, mean_fee, storm); AX/Burke/Storm.lean (Patch, win, first, last, colors, gather)"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rates",
+       "kind": "computation",
+       "statement": "q = 1/10, a = 10, b = 1: C = 11, D = 11/13, U = 120, ρ(C)ρ(b) = 11/24 = ρ(D), ρ(C)ρ(U) = 10/11 = ρ(a)."
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "scalar_and_wet_chunk",
+     "statement": "(a) For f ≥ 0 with Σ_j z(x_j) ≤ f(z) whenever Σ_j z(x_j) ≤ z(y), of mean c under iid(A), M(1 − (2M + 1)/(A(y) + 1)) ≤ c with M = Σ_j A(x_j). (b) For a patch, rates R with Wet(R, q), t > 0 and A ≥ 1/q with A = tR on the slots of the patch, win_P has a mean under iid(A), at least t·payoff(R, q).",
+     "hypotheses": [
+      "A ≥ 0 in (a); x injective, y outside its image",
+      "Wet(R, q), t > 0, A ≥ 1/q everywhere in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Burke/Single.lean; AX/Burke/Income.lean (Fleet.patch, Burke.Patch.win_mean, Burke.Patch.win_est)"
+     },
+     "prerequisites": [
+      "target:2.6",
+      "target:2.8",
+      "target:2.10",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14(d)",
+      "mathlib:one_add_mul_le_pow"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "oneMark",
+       "kind": "computation",
+       "statement": "J = {0}, A(x_0) = 1, A(y) = 20: mean 105/121 ≈ 0.8678 ≥ 6/7 ≈ 0.8571; at A(y) = 2 the mean is 3/8 and the bound 0."
+      }
+     ]
+    },
+    {
+     "id": "2.12",
+     "kind": "theorem",
+     "name": "tail_domination_survey",
+     "statement": "(a) Tail domination for products of nonnegative families p_i, q_i of any mass and monotone f ≥ 0; (b) geometric tails are below register tails when #I·a + k ≤ d; (c) a monotone f ≥ 0 of mean c under iid(A) has register averages of f(copy_i) ≥ b < c once D(s) ≥ #J·A(s) + N; (d) the same for income_h of a wet fleet with b < t·payoff(R, q, h).",
+     "hypotheses": [
+      "p_i, q_i ≥ 0 with the tail hypothesis, f monotone and ≥ 0 in (a)",
+      "a ≥ 0 and #I·a + k ≤ d in (b)",
+      "Wet(R, q), t > 0, tR ≥ 1/q, h ≥ 0 in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Burke/Draw.lean (kernel, dominate); AX/Burke/Survey.lean (add_count, pow_card, geom_le, survey); AX/Burke/Income.lean (Fleet.Wet.survey)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.7",
+      "target:2.8",
+      "target:2.11",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14(d)",
+      "roadmap:StochasticOrders §2.1",
+      "roadmap:StochasticOrders §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "twoCopies",
+       "kind": "computation",
+       "statement": "I = {0, 1}, a = 1, k = 1, d = 3: 1/2 ≤ 3/4."
+      },
+      {
+       "name": "anyMass",
+       "kind": "degenerate",
+       "statement": "One index, q(y) = 1/2 at v(y) = 5 and p = (1/2)δ_5: equality f(5)/2 on both sides."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Gas prices, the yield estimate and hydro engines",
+   "targets": [
+    {
+     "id": "3.13",
+     "kind": "theorem",
+     "name": "gas_calculus",
+     "statement": "For a gas on σ over a price P at a width W for a nonarchimedean absolute value: (a) leading terms lower the gas bill to steam; (b) bounded linear combinations with |x_ij| ≤ exp(b_j − q_i) lower it; (c) tilts of the copies lower the batch's bill; (d) steam is monotone in the scores and its sublevel sets are closed and midpoint-closed; (e) a register bill reg(p) ≤ z with |mult| ≥ exp(−e) gives reg(b) ≤ z at the constant b ≤ average(p) − e; (f) sector prices are bounded by bounding trials with equal histograms.",
+     "hypotheses": [
+      "K a field with a nonarchimedean absolute value",
+      "P a price on S at a width W"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Gas/Vapor.lean (Gas, out, scene, steam, lead); AX/Gas/Batch.lean (combine, batch, batch_turn); AX/Gas/Furnace.lean; AX/Gas/Element.lean; AX/Gas/Flash.lean (reg, flash); RC/Aero/Asset.lean (Asset, coin); RC/ScoreSector/Slice.lean (sector_le_of_hist)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4",
+      "roadmap:ArithmeticTensorProductFormulaPartII §3.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §3.10"
+     ],
+     "api": [
+      {
+       "name": "gbill",
+       "role": "definition",
+       "statement": "gbill(p, b) = bill(out, facet·atom(c, b, p)); steam(a, b) = gbill((X^(a_i))_i, b)."
+      },
+      {
+       "name": "reg",
+       "role": "definition",
+       "statement": "reg(p) is the steam of the batch of I copies at the monomials expo(m) with scores p(m)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "monomials",
+       "kind": "compatibility",
+       "statement": "For p_i = X^(a_i), (a) is an equality by 1.1(a)."
+      },
+      {
+       "name": "oneCopy",
+       "kind": "degenerate",
+       "statement": "For I = {o}, (e) follows from the monotonicity of (d)."
+      }
+     ]
+    },
+    {
+     "id": "3.14",
+     "kind": "theorem",
+     "name": "yield_estimate",
+     "statement": "(a) long trials with equal histograms above any x < P^sec; (b) a register (I, D) with #I ≥ N below the baseline; (c) slot shifts bound the totals D(s); (d) register averaging gives x + b − e < steam(id, boosted(β, g)); (e) steam(id, boosted(β, income_h)) ≤ gross(β, h); (f) under Wet(R, q), TR ≥ 1/q, h ≥ 0, x < baseline(β), shift bounds at ±η and a loss bound e on registers with D ≤ M#J: x + T·payoff(R, q, h) − e ≤ gross(β, h).",
+     "hypotheses": [
+      "the hypotheses of the yield estimate as stated in (f)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Gas/Long.lean (long); AX/Gas/Cylinder.lean; AX/Gas/Yield.lean (baseline, shift, Round, round, Round.slope, boosted, Round.boost, gross, gross_lower, yield_est)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.7",
+      "target:2.12",
+      "target:3.13",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14(d)",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §5.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "shiftSigns",
+       "kind": "computation",
+       "statement": "η > 0 in (c) gives D(s) < #I·z, η < 0 gives D(s) > #I·z; (f) uses both."
+      },
+      {
+       "name": "noEntries",
+       "kind": "degenerate",
+       "statement": "A fleet whose chunks have n = 0 has income 0 and payoff 0; (f) reads x − e ≤ gross(β, h), from (e) and e ≥ 0."
+      }
+     ]
+    },
+    {
+     "id": "3.15",
+     "kind": "definition",
+     "name": "hydro_engine",
+     "statement": "Fences, west fences, cages on slot sets D(s) ⊆ M_F, books and cuts at level n, ignite, spawn, emit, flash, and the class of hydro engines (blank and earn). (a) Windows carry cages. (b) For a cage, a ≥ 0 and a slot s, tapBill(book(n, s), (0, a)) → a·mass(D(s)).",
+     "hypotheses": [
+      "S a scene, F a frame, K a field, L a normed field, v : K → L a ring map, engines over R(S, L)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Burn/Cage.lean (Cage, Cage.nonempty, book, cut, zero, bill); AX/Burn/Hydro.lean (Fleet.emit, ignite, spawn, flash, Hydro); RC/Virtual/Fence.lean; RC/Virtual/Names.lean (Row)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.1",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14(d)",
+      "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
+     ],
+     "api": [
+      {
+       "name": "Hydro",
+       "role": "definition",
+       "statement": "blank: a split with signal 0 on a fresh row keeps the cost; earn: ignite + flash(a, h) raises the cost by at least Σ_s a·mass(D(s)) + payoff(R, q, h)."
+      },
+      {
+       "name": "Cage",
+       "role": "definition",
+       "statement": "Fences listing each D(s) as successive admissible cuts, and ϱ > 0 with west(ϱ) in every list."
+      }
+     ],
+     "tests": [
+      {
+       "name": "lineCage",
+       "kind": "computation",
+       "statement": "E = 0, D = (1, 2): the tap bills tend to a·Λ((1, 2)) = a/2."
+      },
+      {
+       "name": "admissible",
+       "kind": "non-example",
+       "statement": "{k₁ > 0} is not cut admissibly and has infinite Λ-mass, so it carries no cage."
+      }
+     ]
+    },
+    {
+     "id": "3.16",
+     "kind": "theorem",
+     "name": "hydro",
+     "statement": "(a) For every field K, normed field L of characteristic 0, nominal inner datum d over (K, L), scene S and representative r of d, the engine E_r of PressureLawsAndTaggedPacketsPartII §3.10(a) with rows R(S, L) is a hydro engine; equivalently, for every prime p, field K, ring map v : K → ℂ_p and representative r of fin(v), E_r is a hydro engine. (b) Hence there is a hydro engine over R(S, ℂ_p) at v with the values of §3.10(a) there at the empty tape.",
+     "hypotheses": [
+      "d nominal: charge 1, absolute value the norm of L",
+      "L of characteristic 0 (automatic for ℂ_p)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AX/Burn/Hot.lean (Cage.gross_lower, hydro); AX/Burn/Board.lean; AX/Burn/Vent.lean; AX/Gas/Winder.lean (splice); RC/Aero/Chipped.lean (engine, engine_empty); RC/Aero/Inner.lean (Inner, fin)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "target:3.13",
+      "target:3.14",
+      "target:3.15",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §2.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §3.10",
+      "roadmap:PressureLawsAndTaggedPacketsPartIII §1.3",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.1",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §6.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "finiteTemperature",
+       "kind": "computation",
+       "statement": "fin(v), p = 3, t_i = 2: w(3) = 3^(−1/2); the register (1, 2) with mult 3 needs 2e ≥ (1/2)log 3 ≈ 0.549306 at this state."
+      },
+      {
+       "name": "cold",
+       "kind": "non-example",
+       "statement": "cold(σ) has charge 0 and is not nominal; (a) says nothing about it."
+      }
+     ]
+    },
+    {
+     "id": "3.17",
+     "kind": "example",
+     "name": "manuscript_comparison",
+     "statement": "Comparison with OAI26TSF Definition 8.44, Theorem 8.45 and the Wishart estimate (p. 204), §8.6.2 with Definitions 8.46–8.50 (pp. 207–210) and §8.6.3 with Definitions 8.51–8.53 (pp. 213–215): seven differences, one each.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Definition 8.44, Theorem 8.45 and the Wishart estimate (p. 204); §8.6.2 (p. 207); §8.6.3 (p. 213); Definition 8.53 (p. 215)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:2.7",
+      "target:2.10",
+      "target:2.11",
+      "target:2.12",
+      "target:3.14",
+      "target:3.15"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§4.14(d)"
+   ],
+   "what": "chunks, fleets, slots, entries, Wet(R, q) and payoffs (cited in prose and Dependencies: no content pull request yet)"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "scenes, frames, M_F, site_F, cells and admissible cuts; Λ and mass"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.5",
+    "§2.6",
+    "§3.10"
+   ],
+   "what": "sites, configurations, signals, extras, tapes, engines and tap bills, representatives and modes, inner data, assets and the engines E_r"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIII",
+   "sections": [
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "windows; the library's row names"
+  },
+  {
+   "roadmap": "ArithmeticTensorProductFormulaPartII",
+   "sections": [
+    "§3.2",
+    "§5.1",
+    "§5.2",
+    "§5.3",
+    "§6.1",
+    "§6.2",
+    "§6.3",
+    "§6.7"
+   ],
+   "what": "prices at a width, sector prices and their rules, devices, readers, bills, ≤ and ≡, rules of devices, thermal values"
+  },
+  {
+   "roadmap": "StochasticOrders",
+   "sections": [
+    "§2.1",
+    "§2.3"
+   ],
+   "what": "the usual order and products of it (second route of 2.12(a))"
+  },
+  {
+   "roadmap": "PadicFunctionalAnalysis",
+   "sections": [
+    "§1.6"
+   ],
+   "what": "planned addition: weighted max-norm distance attainment"
+  },
+  {
+   "roadmap": "CompactOperators",
+   "sections": [
+    "§1.8"
+   ],
+   "what": "planned addition: the weighted determinant bound"
+  },
+  {
+   "roadmap": "QueueingNetworksAndReversibility",
+   "sections": [
+    "§3.5"
+   ],
+   "what": "planned addition: exchanges of independent geometric variables, sweeps and heights"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ActivationOfProjectedProductsPartIV",
+   "what": "3.15 (fences, cages, 3.15(a), ignite, flash, spawn, emit, hydro engines) for dials, lifts and rehearsals; 3.16 for banks at every finite place"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartV",
+   "what": "through Part IV, the passage from a bank at the prime 2 to the activation inequality"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "weighted-max-norm-distance-attainment",
+   "title": "Distance attainment for weighted max-norms over any nonarchimedean valued field",
+   "neededBy": [
+    "1.3"
+   ],
+   "detail": "Let K be a field with a nonarchimedean absolute value (no completeness, any value group), ι finite and c ∈ (0, ∞)^ι. The weighted max-norm ‖x‖_c = max_i c_i|x_i| attains its infimum on every nonempty affine subspace of K^ι; for F ⊇ K with an extending nonarchimedean absolute value, the infimum over the F-points of a nonempty affine subspace defined over K is attained at a point of K^ι. Route: elimination along y − z at a coordinate k with c_k|y_k − z_k| = ‖y − z‖_c, which does not raise ‖·‖_c by the ultrametric inequality; induction on the dimension. It contains, for c ≡ 1 and a linear subspace, the descent of max-norm distances that ArithmeticTensorProductFormulaPartIII adds to the same layer. Checks: the line x_0 + x_1 = 1 with c = (1, 2) over ℚ with the trivial absolute value (infimum 1 at (1, 0)); over ℝ ⊇ ℚ with c = (1, √2) the minimiser 2 − √2 is irrational.",
+   "needs": "A statement that weighted max-norms attain their infimum on affine subspaces over every field with a nonarchimedean absolute value, at a point rational over the field of definition.",
+   "supplier": "PadicFunctionalAnalysis",
+   "section": "Layer 1: Bounded operators and finite modules (new §1.6, after the §1.5 that ArithmeticTensorProductFormulaPartIII adds)"
+  },
+  {
+   "slug": "weighted-determinant-bound",
+   "title": "The determinant bound with weights on rows and columns",
+   "neededBy": [
+    "1.3"
+   ],
+   "detail": "Over an ultrametric normed commutative ring with ‖1‖ = 1, let M be a square matrix on a finite index set ι and a, b ∈ [0, ∞)^ι with ‖M_ij‖ ≤ a_i b_j. Then ‖det M‖ ≤ Π_i a_i b_i. b ≡ 1 and a ≡ 1 give the row and column bounds of §1.1; a_i = σ^(w_i), b_j = σ^(−w′_j) give the two-sided estimate §1.1 asks for §4.4. Route: Leibniz formula and the ultrametric inequality. Checks: [[1, 1], [p, 2p]] over ℚ_p with a = (1, 1/p) attains the bound; [[1, 1], [−1, 1]] over ℝ has determinant 2 > 1.",
+   "needs": "A two-sided weighted Hadamard-type bound for determinants over ultrametric normed commutative rings.",
+   "supplier": "CompactOperators",
+   "section": "Layer 1: Fredholm determinants (new §1.8)"
+  },
+  {
+   "slug": "geometric-exchanges-and-sweeps",
+   "title": "Exchanges of independent geometric variables, stationary sweeps and the last-passage recursion",
+   "neededBy": [
+    "2.8"
+   ],
+   "detail": "(i) For independent geometric X, Y, Z with ρ_Z = ρ_Xρ_Y, (x, y, z) ↦ (x − μ + z, y − μ + z, μ), μ = min(x, y), is an involution of ℕ³ preserving the law (Sep09, Lemma 2.3, p. 11). (ii) The same inside a finite independent family; compositions preserve the joint law. (iii) Rain and drain sweeps on a strip preserve the joint law under ρ(h_k) = ρ(v_i)ρ(b_ik), respectively ρ(b_ik) = ρ(v_i)ρ(h_k); the final values at the v_i are independent geometric. (iv) The heights L satisfy the min-plus recursions; in the drain case G = −L is lattice last passage with weights z(b_ik) and boundary increments z(h_k), z(v_i) (Sep09, (2.19)–(2.21)). Scope sentence: the discrete output theorem of a geometric queue in sweep form; the queue–random-walk duality stays outside that roadmap's scope.",
+   "needs": "A statement of the Burke-type exchange of independent geometric variables, its stationary sweeps and the min-plus height recursion.",
+   "supplier": "QueueingNetworksAndReversibility",
+   "section": "Layer 3: uniformized time and output theorems (new §3.5)"
+  }
+ ]
+}
