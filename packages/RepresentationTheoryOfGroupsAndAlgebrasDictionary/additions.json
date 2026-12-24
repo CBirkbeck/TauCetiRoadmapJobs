@@ -1,0 +1,4 @@
+{"additions": [
+  {"slug": "completed-path-algebra", "supplier": "QuiverRepresentations", "layer": "Layer 0: quivers and path algebras", "id": "0.2", "title": "The completed path algebra"},
+  {"slug": "hessian-corank", "supplier": "RepresentationTheoryOfGroupsAndAlgebrasDictionary", "layer": "Layer 5: Quivers with potential", "id": "5.11", "title": "The Hessian corank of a commutative power series"}
+]}
