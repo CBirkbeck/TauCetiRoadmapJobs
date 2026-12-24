@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EffectiveClassNumbers~20",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "EffectiveClassNumbers",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 3,
+  "notes": "incremental re-review of 1 changed lines since 7bbc75a: the change is core = true in metadata.toml, main's line, correct for a number-theory roadmap; README and Suggested.lean unchanged. Checked: the three citations the pull request changes (EllipticCurves §3.4, EllipticCurveModularity §R29.3.5 twice) and the R29.4 titles against the suppliers at this head (R29.4 is now divided: one small correction); the title and description against the head; Hasse bound recomputed for E5077 at 62 primes and the 37a1/11a traces. Automatic checks all pass; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with ten sorry warnings only. No seeded target lies in a changed passage. Fingerprint kinds not verifiable. Three format notes carried over.",
+  "text": "949032101980db87",
+  "supplier_gaps": "add"
+ }
+}
