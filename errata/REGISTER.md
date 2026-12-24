@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15949 mistakes recorded on the board: 8942 misprints, 4207 errors, 2274 gaps, 526 unparsed bullets.
+15952 mistakes recorded on the board: 8942 misprints, 4208 errors, 2276 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2109,6 +2109,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m1 = ⌈n/2⌉ and m2 = n − m1 − 1, which at n = 7 gives m2 = 2 and 18 Toffoli gates; it should be split as m = 3 at n = 7, giving the stated 16; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
 - **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m1 = ⌈n/2⌉ and m2 = n − m1 − 1, which at n = 7 gives 2·8 + 2·1 = 18 Toffoli gates; it should be split so that both kinds of gate have three controls at n = 7, giving the stated 16; affects the proof. Found by ControlledPermutationNetworks (#44363 at 686ae99, 2026-12-24, claude fable).
+- **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m₁ = ⌈n/2⌉ and m₂ = n − m₁ − 1 and applies Lemma 7.2 to both; it should be split n = 7 as 3 and 3, since m₂ = 2 lies outside Lemma 7.2 and that split gives 18 gates, not 16; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
 
 ## Barnet-Lamb–Gee–Geraghty–Taylor (BLGGT), arXiv version 4 (title not given in the report)
 
@@ -18224,7 +18225,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## SPMH03
 
+- **Gap** at Lemma 20 and the paragraph before it, printed p. 11: the source says the pair κ₀ of transpositions is made by 8(n − 5) Toffoli gates, by Barenco et al., Corollary 7.4, for every n; it should be treat n = 4, 5, 6 apart, the corollary assuming n ≥ 7 and the count being 0 at n = 5; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
 - **Gap** at Lemma 20, printed p. 11: the source says the Toffoli word for the standard pair of transpositions is taken from Barenco et al., Corollary 7.4, which is stated for n ≥ 7; it should be give the word for the smaller numbers of wires as well; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
+- **Gap** at Theorem 31, printed p. 16, as used in Theorem 33, p. 17: the source says the normal form for n = 3 and n > 4 and then uses it for every n > 3; it should be also prove the case n = 4; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
 - **Gap** at Theorem 33, printed p. 17: the source says the proof uses the T|C|T form for every n > 3, while Theorem 31 (p. 16) provides it only for n = 3 and n > 4; it should be treat n = 4 separately; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
 - **Gap** at Theorem 33, printed p. 17: the source says the proof uses the three-block form for every n > 3, while Theorem 31 (p. 16) provides it only for n = 3 and n > 4; it should be treat n = 4 separately; affects the proof. Found by ControlledPermutationNetworks (#44363 at 686ae99, 2026-12-24, claude fable).
 
