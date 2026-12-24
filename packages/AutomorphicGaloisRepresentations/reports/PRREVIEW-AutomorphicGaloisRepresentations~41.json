@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicGaloisRepresentations~41",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "AutomorphicGaloisRepresentations",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 97 changed lines since 7bbc75a. All 97 lines come from merges of main (PROGRESS.md, STATUS.md, core = true, README citation edits: PhiGammaModulesAndIwasawaCohomology §6.4a, LocalGaloisDeformationRings §1.6, the §0.7/§3.10/§4.2 needs); the pull request's own change to the folder (15 insertions, 17 deletions against main) is the earlier one less two edits main now carries. Checked: the changed citations against the suppliers on main (9 section ids), three computed rows (Wach reduction of Q_p(-1), Fontaine-Laffaille jump convention, cyclotomic Frobenius), the title and description against the head (one small correction: the removed commit hashes are unstated), the dependency check (0 problems), the section check (0 findings), the elaboration of Suggested.lean (exit 0, sorry only), the automatic checks (all passed). One small correction on untouched text (Layer 3 Dependencies, layer ids without a sign). The fingerprint record was not verifiable; no source locator lay in a changed passage.",
+  "text": "707954309285d00a",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "ff00df229ad41235038bed9571346588eca5b7f0",
+   "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
