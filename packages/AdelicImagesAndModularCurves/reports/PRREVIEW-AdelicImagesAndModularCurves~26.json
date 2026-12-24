@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AdelicImagesAndModularCurves~26",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "AdelicImagesAndModularCurves",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since 7bbc75a: the one change is core = true in metadata.toml, brought in by a merge of main and correct for a math.NT roadmap; README.md and Suggested.lean unchanged. Checked: the description's paragraph on this roadmap and its file counts against the head (91 READMEs, 15 Suggested.lean, the record file); 11 cited supplier section ids resolved on main and at the head; dependency check 0 problems; section check 0 findings; lake env lean on Suggested.lean exit 0 with 25 sorry warnings only; every automatic check passed. Fingerprint report unavailable: record kinds not checked (Not verifiable).",
+  "text": "707954309285d00a",
+  "supplier_gaps": "add"
+ }
+}
