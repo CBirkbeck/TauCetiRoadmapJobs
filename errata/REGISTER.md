@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15898 mistakes recorded on the board: 8920 misprints, 4189 errors, 2265 gaps, 524 unparsed bullets.
+15900 mistakes recorded on the board: 8920 misprints, 4191 errors, 2265 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15063,7 +15063,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Corollary 8.7, p. 67: the source says γ⁺ of the balanced product is at most 2·3^(p−1) times γ⁺ of the zig-zag product; it should be have a larger constant, since for real targets at p = 2 the instance of N04 gives 26.54 > 6·4.394; affects a stated result. Found by MetricPoincareInequalities (#44421 at 57f42ec, 2026-12-24, claude fable).
 - **Error** at Lemma 8.3, (263), p. 65: the source says the zig-zag energy is at most 3^(p−1)(d_2 + 1) times the replacement energy for all d_2; it should be assumed that d_2 ≥ 2, since at p = 2, d_2 = 1 the Check of 4.11 gives 25/18 > 6·(19/108); affects the proof. Found by MetricPoincareInequalities (#44421 at 57f42ec, 2026-12-24, claude fable).
 - **Error** at Lemma 8.3, (263), p. 65: the source says the zig-zag energy is at most 3^(p−1)(d₂ + 1) times the replacement energy for all d₂ ∈ ℕ; it should be assume d₂ ≥ 2: at p = 2, d₂ = 1 the first Check of 4.11 gives 25/18 > 6·19/108; affects a stated result. Found by MetricPoincareInequalities (#44552 at f964ac8, 2026-12-24, claude fable).
+- **Error** at Lemma 8.3, (263), p. 65: the source says the zig-zag energy is at most 3^(p−1)(d₂ + 1) times the replacement energy for all d₂; it should be assumed that d₂ ≥ 2 (for p = 2, d₂ = 1 the README's first Check of 4.11 gives 25/18 against 19/18); affects the proof. Found by MetricPoincareInequalities (#44552 at f964ac8, 2026-12-24, claude fable).
 - **Error** at Lemma 8.6, (267), and Corollary 8.7, p. 67: the source says the zig-zag energy is at most 2·3^(p−1) times the balanced-replacement energy, hence γ₊(ⓑ) ≤ 2·3^(p−1)·γ₊(ⓩ); it should be a larger constant (10 for p = 2, by the route of 4.11(c)): for p = 2 the energies 25/18 > 6·19/108 and the constants 26.54 > 6·4.394 of the 4.11 Checks contradict it; affects a stated result. Found by MetricPoincareInequalities (#44552 at f964ac8, 2026-12-24, claude fable).
+- **Error** at Lemma 8.6, (267), and Corollary 8.7, p. 67: the source says the zig-zag energy and constant are at most 2·3^(p−1) times those of the balanced replacement product; it should be a larger constant (10 holds for p = 2): 25/18 exceeds 19/18, and 26.5419 exceeds 6·4.3935; affects a stated result. Found by MetricPoincareInequalities (#44552 at f964ac8, 2026-12-24, claude fable).
 - **Error** at Lemma 8.6, (267), p. 67: the source says the zig-zag energy is at most 2·3^(p−1) times the balanced energy; it should be have a larger constant (10 at p = 2 suffices), since the same instance gives 25/18 > 19/18; affects the proof. Found by MetricPoincareInequalities (#44421 at 57f42ec, 2026-12-24, claude fable).
 
 ## MN75
