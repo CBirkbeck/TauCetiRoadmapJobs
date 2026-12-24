@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15923 mistakes recorded on the board: 8931 misprints, 4199 errors, 2268 gaps, 525 unparsed bullets.
+15926 mistakes recorded on the board: 8931 misprints, 4202 errors, 2268 gaps, 525 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12887,6 +12887,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at §2.1, printed p. 7: the source says a quotient is convex cocompact if the closed unit neighbourhood of its convex core is compact, which an empty core satisfies; it should be ask the core to be nonempty; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 0b4a961, 2026-12-14, claude fable).
 - **Error** at §2.3, the sentence after (2.2), p. 8: the source says the measure built from two densities of dimensions `s₁`, `s₂` is invariant under the geodesic flow; it should be that the flow at time `t` scales it by `e^{±(s₁ − s₂)t}`, invariant only when `s₁ = s₂` or the measure is zero; affects nothing; corrected in print at Rob03, §1C, p. 12. Found by NonpositiveCurvatureAndDiscreteGroupsDictionary (#44588 at 015cde4, 2026-12-24, claude fable).
 - **Error** at §2.3, the sentence after (2.2), printed p. 8: the source says the measure built from two conformal densities of dimensions `s₁`, `s₂` is invariant under the geodesic flow; it should be multiplied by an exponential factor in `(s₂ − s₁)t`, invariant only when the dimensions agree; affects nothing; corrected in print at Rob03, §1C, p. 12. Found by NonpositiveCurvatureAndDiscreteGroupsDictionary (#43638 at 2c95ffc, 2026-12-23, claude fable).
+- **Error** at §2.3, the sentence after (2.2), printed p. 8: the source says the measure built from conformal densities of dimensions `s₁`, `s₂` is invariant under the geodesic flow; it should be multiplied by `e^{(s₂ − s₁)t}`, invariant only for `s₁ = s₂` or the zero measure; affects nothing. Found by NonpositiveCurvatureAndDiscreteGroupsDictionary (#44588 at b38f244, 2026-12-24, claude fable).
 
 ## Khare–Thorne (cited as KT; arXiv manuscript, title not given in the reports)
 
@@ -16610,6 +16611,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Lemma 5.4 (vi): the source says the first index is a multiple of the least common multiple up to an undefined letter; it should be up to the marking of the ideal, as in items (vii) and (viii); affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at 7a07241, 2026-12-08, claude fable).
 - **Misprint** at Lemma 5.4 (vi), printed page 335: the source says the first index is a multiple of the least common multiple up to an undefined letter; it should be up to the marking of the ideal, as in items (vii) and (viii); affects nothing. Found by WeightedResolutionCharacteristicZero (#27748 at e1fab60, 2026-12-08, claude fable).
+
+## Qui02
+
+- **Error** at §II.2.4, last paragraph, p. 15 of the author's copy: the source says the Jordan projection is real analytic over `ℝ` or `ℂ`; it should be continuous only: on `SL₂(ℝ)` it vanishes on the open set of elliptic elements and not on hyperbolic ones; affects nothing. Found by NonpositiveCurvatureAndDiscreteGroupsDictionary (#44588 at b38f244, 2026-12-24, claude fable).
+- **Error** at §II.2.5, the paragraph of the spectral radius formula, p. 15 of the author's copy: the source says the Cartan projection is real analytic over `ℝ` or `ℂ`; it should be continuous: on `SL₂(ℝ)` it is `arcosh(tr(gᵀg)/2)/2`, not differentiable along `SO(2)`; affects nothing. Found by NonpositiveCurvatureAndDiscreteGroupsDictionary (#44588 at b38f244, 2026-12-24, claude fable).
 
 ## Quinn1988
 
