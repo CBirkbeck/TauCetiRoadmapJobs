@@ -19,7 +19,7 @@
      "statement": "A stencil J on a frame C for a fleet F with tags in G: windows D(s) (slots), Z(j) (entries), tags tag(s), relations edge(j; g, g'), thresholds h_k, rates R(s), a real q; has(j;s,t) = edge(j; tag s, tag t); scores a_s, b_j continuous on the closures with exact additivity on kept pairs and gap 1 on present non-kept triples; good: compact closures, kept present and D(s)+D(t) in Z(j), scores exist, h_k > 0, Wet(R,q), R(s) < mass(D(s)); credit(J) = payoff(R, q, h).",
      "hypotheses": [
       "S a scene, C a frame of S",
-      "F a fleet (ActivationOfProjectedProductsPartII §4.14(d))",
+      "F a fleet (ActivationOfProjectedProductsPartIII §2.18)",
       "G a set"
      ],
      "locator": {
@@ -27,7 +27,7 @@
       "where": "AX/Weave/Stencil.lean: Fleet.kept, Stencil, Stencil.has, Stencil.Scores, Stencil.Good, Stencil.credit"
      },
      "prerequisites": [
-      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:ActivationOfProjectedProductsPartIII §2.18",
       "roadmap:PressureLawsAndTaggedPackets §1.1",
       "roadmap:PressureLawsAndTaggedPackets §1.2",
       "roadmap:PressureLawsAndTaggedPacketsPartIII §1.2"
@@ -135,6 +135,7 @@
       "where": "AX/Weave/Chord.lean; AX/Bank/Loud.lean; AX/Burn/Hydro.lean: Fleet.emit"
      },
      "prerequisites": [
+      "roadmap:ActivationOfProjectedProductsPartIII §2.18",
       "roadmap:ActivationOfProjectedProductsPartIII §3.15",
       "mathlib:IsUltrametricDist"
      ],
@@ -289,6 +290,7 @@
      },
      "prerequisites": [
       "target:2.4",
+      "roadmap:ActivationOfProjectedProductsPartIII §2.18",
       "roadmap:ActivationOfProjectedProductsPartIII §3.15",
       "roadmap:PressureLawsAndTaggedPacketsPartV §2.3",
       "roadmap:PressureLawsAndTaggedPackets §1.3",
@@ -501,6 +503,7 @@
      },
      "prerequisites": [
       "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:ActivationOfProjectedProductsPartIII §2.18",
       "roadmap:PressureLawsAndTaggedPackets §1.1",
       "roadmap:PressureLawsAndTaggedPackets §1.2",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
@@ -662,6 +665,7 @@
       "target:1.1a",
       "target:3.9",
       "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:ActivationOfProjectedProductsPartIII §2.18",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10"
      ],
      "api": [],
@@ -782,7 +786,7 @@
      "id": "4.16",
      "kind": "definition",
      "name": "Radar",
-     "statement": "Cabins (wires and echoes in Z/2), air_j = chord(wire) - sum echo, In, Out, ports, Shield(d, c), Back(t, c), toll(B), Radar(H, v, C) for v : K -> C_2; (a) at a prime p with beat b and depths dep satisfying 2b <= dep minima and dep p minima <= log p: cabins at p (wires in {0,1}, echoes in Z/p), band_p, area_p, desk_p, dab_p, Shield_p, toll_p, Radar_p; Radar_2 at the filed constants is Radar.",
+     "statement": "Cabins (wires and echoes in Z/2), air_j = chord(wire) - sum echo, In, Out, ports, Shield(d, c), Back(t, c), toll(B), Radar(H, v, C) for v : K -> C_2; (a) at a prime p with beat b and depths dep satisfying 2b <= dep minima and dep p minima <= log p (b and dep admissible for p; for a good tint a wire has such a depth iff 2bp <= log p): cabins at p (wires in {0,1}, echoes in Z/p), band_p, area_p, desk_p, dab_p, Shield_p, toll_p, Radar_p; Radar_2 at the filed constants is Radar.",
      "hypotheses": [
       "B a beacon, C a coast, K a number field, H costs over (S, K)"
      ],
@@ -809,6 +813,11 @@
        "name": "bits mod p",
        "kind": "non-example",
        "statement": "at p = 3 with air in Z/2 the chord difference lies in 2Z, which can have norm 1 in C_3 (as 2 does)"
+      },
+      {
+       "name": "admissible beats",
+       "kind": "boundary",
+       "statement": "for a good tint a wire has a depth admissible for p iff 2bp <= log p; at the beat log 2/8, p log 2/4 = 2.252728 <= log 13 = 2.564949 but 2.945876 > log 17 = 2.833213, so a good beacon of 3.13(a) with a wire has admissible depths for p <= 13 only; the manuscript's b = log p/(2p^2) gives 2bp = log p/p"
       }
      ]
     },
@@ -883,7 +892,7 @@
      "id": "4.18",
      "kind": "theorem",
      "name": "radar_unconditional",
-     "statement": "(a) Radar_p without WAPI for every bank arena, good beacon at an admissible beat and coast, in particular Radar at 2; (b) for every scene with modular prices and number field, costs with bank arenas at every finite place satisfying Radar_p; (c) the star scene over every nonempty set of axes, with no hypothesis.",
+     "statement": "(a) Radar_p without WAPI for every bank arena, b and dep admissible for p (4.16(a)), good beacon at beat b and coast, in particular Radar at 2; (b) for every scene with modular prices and number field, costs with bank arenas at every finite place satisfying Radar_p; (c) the star scene over every nonempty set of axes, with no hypothesis.",
      "hypotheses": [
       "S a scene with modular prices in (b)"
      ],
@@ -986,15 +995,16 @@
    "sections": [
     "§4.14"
    ],
-   "what": "activation problems, ranges, groupings, boxes, chunks, fleets, Wet, payoff, tangents"
+   "what": "activation problems, ranges, groupings, boxes, tangents (its §4.14(d) cites ActivationOfProjectedProductsPartIII §2.18 for chunks and fleets)"
   },
   {
    "roadmap": "ActivationOfProjectedProductsPartIII",
    "sections": [
+    "§2.18",
     "§3.15",
     "§3.16"
    ],
-   "what": "rows R(S, L), fences, cages, ignite, flash, spawn, emit, hydro engines, cages on windows, the hydro theorem"
+   "what": "chunks, fleets, Wet, payoffs; rows R(S, L), fences, cages, ignite, flash, spawn, emit, hydro engines, cages on windows, the hydro theorem"
   }
  ],
  "consumers": [
