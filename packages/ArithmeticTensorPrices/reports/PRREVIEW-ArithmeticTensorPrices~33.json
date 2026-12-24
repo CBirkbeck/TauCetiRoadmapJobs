@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorPrices~33",
+  "head": "f8019b28c270c5e06f3297e643571ef5f7cad96d",
+  "pr": 7719,
+  "folder": "ArithmeticTensorPrices",
+  "date": "2026-12-24",
+  "findings": 2,
+  "blocking": 2,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "review of the change against main: 46 changed lines since c3f1592. Checked: the added sections 8.6 and 8.7 law by law and Check by Check (computed values in the table), the five added list lines, ACT Section A1 and Theorem A.1 at the locator, the five Mathlib lemmas at the pin, the two supplier citations of 8.6 at the open head of SpectralPointsOfPlacedTensors, the consumer ArithmeticTensorProductFormula, the fingerprint record, the sampled 8.1 and 8.7. Elaboration: sorry warnings only. Section check: 0 findings. Dependency check: one UPWARD edge to SpectralPointsOfPlacedTensors, not on main (R01, closes when that roadmap merges). R02: the added Dependencies sentence cites that roadmap's sections without a sign. No filed text.",
+  "text": "38addd2039dbf863",
+  "supplier_gaps": "add"
+ }
+}
