@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartX~3",
+  "head": "79e6dc6eef56da9661a8c4ebb645f3aed470fbf8",
+  "pr": 8408,
+  "folder": "ArithmeticTensorProductFormulaPartX",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 2,
+  "notes": "incremental re-review of 18 changed lines since a9fe7aa: the six new citations of PressureLawsAndTaggedPacketsPartII §§1.1 and 1.13 resolved at its open head and compared clause by clause; the new sentence of the Remark of 1.2 recomputed; previous small corrections C01, C03, C04 repaired, C05 (D02) resolved, C02 (D01) deferred and standing; title and description read against the head (one small correction); dependency check and section check rerun with 0 problems; Suggested.lean elaborates with sorry as the only warning; all automatic checks passed.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: whichever of #8408 and #8409 merges second renumbers its CATZeroSpaces addition to §5.4 and moves its citations with it.",
+    "where": "renumbering by whichever of the two CATZeroSpaces §5.3 adders merges second",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartX~2"
+   }
+  ],
+  "text": "45ff9b3b6b18c3c9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "79e6dc6eef56da9661a8c4ebb645f3aed470fbf8",
+   "head": "79e6dc6eef56da9661a8c4ebb645f3aed470fbf8",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "a7cb2d16030922e7",
+   "to": "45ff9b3b6b18c3c9"
+  }
+ }
+}
