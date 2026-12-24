@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15891 mistakes recorded on the board: 8919 misprints, 4183 errors, 2265 gaps, 524 unparsed bullets.
+15894 mistakes recorded on the board: 8919 misprints, 4186 errors, 2265 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -15049,6 +15049,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Example 7.5, p.37 (mm line 1780): the source says the second displayed Legendre two-torsion point has coordinates (0,1); it should be (1,0), since (0,1) gives 1≠0 in the equation while (1,0) gives 0=0; affects nothing. Found by ChromaticHomotopyTheory (#986 at f29de2d, 2026-10-25, codex gpt-6-astra).
 - **Misprint** at Example7.5, printed p.37 (mm line 1780): the source says the second indicated Legendre two-torsion point is (0,1); it should be (1,0), since substituting (0,1) gives 1=0; affects nothing. Found by ChromaticHomotopyTheory (#986 at f29de2d, 2026-10-25, codex gpt-6-astra).
 - **Misprint** at Example7.5, printed p.37 (mm line 1780): the source says the second displayed Legendre two-torsion point has coordinates (0,1); it should be (1,0), since substituting (0,1) gives 1=0; affects nothing. Found by ChromaticHomotopyTheory (#986 at 069778d, 2026-10-25, codex gpt-6-astra).
+
+## MN14
+
+- **Error** at Corollary 8.7, p. 67: the source says γ⁺ of the balanced product is at most 2·3^(p−1) times γ⁺ of the zig-zag product; it should be have a larger constant, since for real targets at p = 2 the instance of N04 gives 26.54 > 6·4.394; affects a stated result. Found by MetricPoincareInequalities (#44421 at 57f42ec, 2026-12-24, claude fable).
+- **Error** at Lemma 8.3, (263), p. 65: the source says the zig-zag energy is at most 3^(p−1)(d_2 + 1) times the replacement energy for all d_2; it should be assumed that d_2 ≥ 2, since at p = 2, d_2 = 1 the Check of 4.11 gives 25/18 > 6·(19/108); affects the proof. Found by MetricPoincareInequalities (#44421 at 57f42ec, 2026-12-24, claude fable).
+- **Error** at Lemma 8.6, (267), p. 67: the source says the zig-zag energy is at most 2·3^(p−1) times the balanced energy; it should be have a larger constant (10 at p = 2 suffices), since the same instance gives 25/18 > 19/18; affects the proof. Found by MetricPoincareInequalities (#44421 at 57f42ec, 2026-12-24, claude fable).
 
 ## MN75
 
