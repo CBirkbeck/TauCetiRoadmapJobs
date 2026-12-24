@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-QuantumFoundations~13",
+  "head": "0c3652746d01614599a619b92a477276a73882b0",
+  "pr": 8629,
+  "folder": "QuantumFoundations",
+  "date": "2026-12-24",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 39 changed lines since 2c7145c (supplier sections 8.5 and 8.6 added at the end of Layer 8, nothing removed). Checked: every statement and Check of 8.5 and 8.6 recomputed (adversarial table, 14 rows); comparison with Dybalski-Spohn sec. 1 and Brooks-Seiringer Part II sec. 1 (arXiv v1, venues from arXiv journal references); supplier citations resolved on main (UnboundedOperators 2.3, 2.5, 5.1, 6.2, 6.3; VonNeumannAlgebras Layer 2, V4.0.Fields, 11.3); dependency check 0 problems; section check 0 findings; every automatic check passed; Suggested.lean unchanged, elaborates with six sorry warnings only. Seeded sample: no sampled target lies in or is affected by the change. R01 (P2): 8.5's generator identity for the closed tensor sums needs UnboundedOperators 6.2-6.3 (or 5.1), not cited. Filed text: none found.",
+  "text": "c5e959fe239dc83a",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: the sentence can land only together with a `goals/fingerprint-changes/*.toml` record, which this round may not write.",
+    "where": "goals/fingerprint-changes record classifying QuantumFoundations Layer 8 and §§8.1–8.4 editorial",
+    "raised": "PRREVIEW-QuantumFoundations~13"
+   }
+  ]
+ }
+}
