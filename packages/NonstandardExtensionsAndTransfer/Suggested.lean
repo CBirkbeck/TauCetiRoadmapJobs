@@ -126,7 +126,9 @@ def IsGood {I : Type*} (U : Ultrafilter I) (K : Type*) : Prop :=
 
 /-- **Saturation along good ultrafilters** (README §4.8(a)). If `U` is countably incomplete and
 `κ⁺`-good for an infinite `κ = #K`, every family of internal subsets of one `*A` indexed by `K`
-with the finite intersection property has a common element. -/
+with the finite intersection property has a common element. The hypothesis `[Infinite K]` is the
+README's standing assumption that `κ` is infinite; for finite `K` the conclusion is `hfip` at
+`Finset.univ`. -/
 theorem nonempty_iInter_of_isGood {I : Type*} (U : Ultrafilter I)
     (hU : ¬ CountableInterFilter (U : Filter I)) {K : Type*} [Infinite K] (hgood : IsGood U K)
     {A : Type*} (X : K → Set ((U : Filter I).Germ A)) (hX : ∀ α, IsInternal U (X α))
@@ -138,7 +140,10 @@ theorem nonempty_iInter_of_isGood {I : Type*} (U : Ultrafilter I)
 /-- **Standard parts of hyperfinite weighted sums: linearity** (README §5.11(a)). Let `X = [S]`
 be a nonempty hyperfinite set, `w ≥ 0` an internal weight on `X` of finite mass `m(w) = Σ_X w`,
 and `F`, `G` internal maps bounded on `X` by a real `C`. Then `|Σ_X wF| ≤ C·m(w)`, and the standard
-part of `Σ_X w(aF + bG)` is `st a · st Σ_X wF + st b · st Σ_X wG` for finite `a`, `b`. -/
+part of `Σ_X w(aF + bG)` is `st a · st Σ_X wF + st b · st Σ_X wG` for finite `a`, `b`. The
+nonemptiness `hX` is the README's setting of §5.11, where the average needs it; for `X` empty every
+sum is `0` and the conclusions hold as well. The same holds for `stdPart_hsum_mono` and
+`stdPart_hsum_sq_le`. -/
 theorem stdPart_hsum_linear {I : Type*} (U : Ultrafilter I) {E : Type*}
     (S : (U : Filter I).Germ (Finset E)) (hX : (hyperfiniteSet U S).Nonempty)
     (w F G : (U : Filter I).Germ (E → ℝ))
@@ -191,7 +196,9 @@ maximal ideal `m_A = A.nonunits`; let `X = [S]` be a nonempty hyperfinite set, `
 weight on `X` with `m(w) ∈ A`, and `F`, `G` internal maps with values in `A` on `X`. For
 `x, y ∈ A`, `π_A x ≤ π_A y` exactly when `x ≤ y` or `x - y ∈ m_A` (§0.13(c)). If
 `π_A F(x) ≤ π_A G(x)` for every `x ∈ X` outside an internal set `N ⊆ X` with `Σ_X w·1_N ∈ m_A`, then
-`π_A Σ_X wF ≤ π_A Σ_X wG`. -/
+`π_A Σ_X wF ≤ π_A Σ_X wG`. As in `stdPart_hsum_linear`, the nonemptiness `hX` is the README's
+setting; for `X` empty every sum is `0` and the conclusion holds as well, and likewise for
+`exists_null_of_hsum_mem_nonunits`. -/
 theorem residue_hsum_le_of_null {I : Type*} (U : Ultrafilter I)
     (A : ValuationSubring ((U : Filter I).Germ ℝ))
     (hA : Set.OrdConnected (A : Set ((U : Filter I).Germ ℝ))) {E : Type*}
