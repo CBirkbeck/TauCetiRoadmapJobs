@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProductsPartV~2",
+  "head": "d6fc2f41cd8b23c6468e011ff3438005a6c5b591",
+  "pr": 8490,
+  "folder": "ActivationOfProjectedProductsPartV",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full review at d6fc2f4. Previous R01 deferred (D01, stands); previous C01-C03 repaired. Sample: all 15 seeded sections (1.1, 1.3-1.5, 1.16, 2.6-2.9, 3.10-3.15) read against 30 files of the formal library at 25d68c0 and 12 manuscript locators; every Check recomputed; 13 Mathlib and 2 Tau Ceti declarations opened at the pins; 126 Needs citations resolved (24 found, 102 to the three absent family roadmaps, D01). Automatic checks: all passed (dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with no output, nothing outside the folder, no fingerprint change). One small correction (Downstream consumers' sentence on ActivationOfProjectedProductsPartIII).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "The three roadmaps that supply nearly every object of the statements exist nowhere in the repository, so every headline is stated with objects nobody owns",
+    "where": "ActivationOfProjectedProducts Parts I, II, IV: open as pull requests before this one in merge order",
+    "raised": "PRREVIEW-ActivationOfProjectedProductsPartV~1"
+   }
+  ],
+  "text": "f20c63b53b9f87fd",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "d6fc2f41cd8b23c6468e011ff3438005a6c5b591",
+   "head": "d6fc2f41cd8b23c6468e011ff3438005a6c5b591",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
