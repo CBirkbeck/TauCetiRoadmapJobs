@@ -256597,10 +256597,26 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44570#issuecomment-8025701174"
+  },
+  {
+   "kind": "error",
+   "source": "Kha26",
+   "locator": "§2.3, the sentence after (2.2), p. 8",
+   "says": "the measure built from two densities of dimensions `s₁`, `s₂` is invariant under the geodesic flow",
+   "should": "that the flow at time `t` scales it by `e^{±(s₁ − s₂)t}`, invariant only when `s₁ = s₂` or the measure is zero",
+   "affects": "nothing",
+   "note": "corrected in print at Rob03, §1C, p. 12",
+   "roadmap": "NonpositiveCurvatureAndDiscreteGroupsDictionary",
+   "job": "REV-PKG-NonpositiveCurvatureAndDiscreteGroupsDictionary",
+   "board_pr": 44588,
+   "head": "015cde4",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44588#issuecomment-8026231066"
   }
  ],
- "scanned_to": "2026-12-24T07:55:08Z",
- "updated": "2026-12-24T07:58:48Z",
+ "scanned_to": "2026-12-24T08:15:33Z",
+ "updated": "2026-12-24T08:24:55Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
