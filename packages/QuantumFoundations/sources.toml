@@ -271,3 +271,43 @@ licence_class = "institutional"
 status = "certified"
 accessed = "2026-11-03"
 cited_for = ["9.5"]
+
+[[source]]
+id = "DybalskiSpohn20"
+authors = "Wojciech Dybalski, Herbert Spohn"
+title = "Effective mass of the polaron -- revisited"
+year = 2019
+venue = "Ann. Henri Poincare 21, 1573-1594 (2020)"
+doi = "10.1007/s00023-020-00892-7"
+arxiv = "1908.03432v1"
+locator_scheme = "section"
+locator = "§1 (the total momentum (1.2), the Lee–Low–Pines unitary in (1.3), the effective mass as the inverse curvature (1.7))"
+url = "https://arxiv.org/abs/1908.03432v1"
+fetched_from = "https://arxiv.org/pdf/1908.03432v1"
+fetched_at = "2026-12-24T21:21:06Z"
+sha256 = "779875e4a3f1ee266b5b02af474708dd0b5fc43a2aadf90839236d14979511a4"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-24"
+version_note = "arXiv v1"
+cited_for = ["8.5", "8.6"]
+
+[[source]]
+id = "BrooksSeiringer24"
+authors = "Morris Brooks, Robert Seiringer"
+title = "The Fröhlich Polaron at Strong Coupling -- Part II: Energy-Momentum Relation and Effective Mass"
+year = 2022
+venue = "Publ. Math. IHES 140, 271--309 (2024)"
+doi = "10.1007/s10240-024-00150-0"
+arxiv = "2211.03353v1"
+locator_scheme = "section"
+locator = "§1 (the joint spectrum and the energy E_α(P) before (1.1); M_eff, the definition before Corollary 1.2)"
+url = "https://arxiv.org/abs/2211.03353v1"
+fetched_from = "https://arxiv.org/pdf/2211.03353v1"
+fetched_at = "2026-12-24T21:21:15Z"
+sha256 = "fab7e7c0ff8a4ef10f281066fd52049ab783bde93e4b444a4f275ef2a155162e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-24"
+version_note = "arXiv v1"
+cited_for = ["8.6"]
