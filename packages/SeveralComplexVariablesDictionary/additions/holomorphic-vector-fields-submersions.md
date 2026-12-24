@@ -1,8 +1,9 @@
 ### C-1.6 Holomorphic vector fields and holomorphic submersions of complex spaces
 
-On a complex manifold `Y`, a Mathlib manifold modelled on `𝓘(ℂ, E)`, define a *holomorphic vector
-field* as a section `V` of the tangent bundle (whose fibres `TangentSpace 𝓘(ℂ, E) y = E` are the
-holomorphic tangent spaces) that is holomorphic as a map from `Y` to the total space. With Mathlib's
+On a finite-dimensional complex manifold `Y`, a Mathlib manifold modelled on `𝓘(ℂ, E)` with `E` a
+finite-dimensional complex normed space, define a *holomorphic vector field* as a section `V` of the
+tangent bundle (whose fibres `TangentSpace 𝓘(ℂ, E) y = E` are the holomorphic tangent spaces) that is
+holomorphic as a map from `Y` to the total space. With Mathlib's
 `VectorField.mlieBracket`, so that `[V, W] f = V(W f) − W(V f)`, they form a complex Lie algebra
 `𝔛_𝒪(Y)`; give it the compact-open topology of maps from `Y` to the tangent bundle, which in charts is
 locally uniform convergence of the components. On a reduced complex space `Y` of §C-1.1 (its stalks
@@ -20,21 +21,22 @@ every point of `Y` has an open neighbourhood `U` such that `π(U)` is open in `B
 isomorphism of complex spaces from `U` onto `π(U) × D` over `π(U)`, for some open `D ⊆ ℂᵏ`, the product
 being the fibre product of §C-1.1 over the point. A holomorphic vector field `V` on `Y` is *vertical*
 for `π` when it annihilates `π^*O_B`: `V(f ∘ π) = 0` for every local section `f` of `O_B`. (Kusakabe,
-Definitions 2.1 and 3.1, states the Oka property and the fibred density property for holomorphic
-submersions between complex spaces.) Prove:
+Definition 2.1, the paragraph after Definition 2.2 and Definition 3.1, uses holomorphic submersions
+between complex spaces and states their Oka property and fibred density property.) Prove:
 
-- on a complex manifold `Y`, sending a holomorphic section `V` of the tangent bundle to the derivation
-  `f ↦ df(V)` of Tau Ceti's `TauCeti.holomorphicStructureSheaf` is a bijection onto the `ℂ`-linear
-  derivations of `O_Y`, which carries `VectorField.mlieBracket` to the bracket of derivations and is a
-  homeomorphism for the two topologies above;
-- on a complex manifold the bracket is jointly continuous for the compact-open topology, by the Cauchy
-  estimates in charts, so `𝔛_𝒪(Y)` is a topological Lie algebra; on a reduced complex space the
-  vertical fields of a holomorphic submersion form a Lie subalgebra of `𝔛_𝒪(Y)` that is closed, as the
-  intersection of the kernels of the continuous maps `V ↦ V(f ∘ π)`;
-- for complex manifolds `Y` and `B`, `π` is a holomorphic submersion exactly when it is a submersion in
-  the sense of Mathlib's `Manifold.IsSubmersion` for the complex models, that is, when its complex
-  differential is surjective at every point: the forward direction differentiates the local product,
-  and the converse is the holomorphic implicit function theorem of ComplexKahlerGeometry §1.2.
+- on a finite-dimensional complex manifold `Y`, sending a holomorphic section `V` of the tangent
+  bundle to the derivation `f ↦ df(V)` of Tau Ceti's `TauCeti.holomorphicStructureSheaf` is a
+  bijection onto the `ℂ`-linear derivations of `O_Y`, which carries `VectorField.mlieBracket` to the
+  bracket of derivations and is a homeomorphism for the two topologies above;
+- on a finite-dimensional complex manifold the bracket is jointly continuous for the compact-open
+  topology, by the Cauchy estimates in charts, so `𝔛_𝒪(Y)` is a topological Lie algebra; on a reduced
+  complex space the vertical fields of a holomorphic submersion form a Lie subalgebra of `𝔛_𝒪(Y)`
+  that is closed, as the intersection of the kernels of the continuous maps `V ↦ V(f ∘ π)`;
+- for finite-dimensional complex manifolds `Y` and `B`, `π` is a holomorphic submersion exactly when
+  it is a submersion in the sense of Mathlib's `Manifold.IsSubmersion` for the complex models, that
+  is, when its complex differential is surjective at every point: the forward direction
+  differentiates the local product, and the converse is the holomorphic implicit function theorem of
+  ComplexKahlerGeometry §1.2.
 
 *Needs:* §C-1.1 (`ComplexAnalyticSpace`, reduced spaces, open subspaces and fibre products);
 ComplexKahlerGeometry §1.2 (holomorphic implicit maps); Mathlib `VectorField.mlieBracket`,
@@ -53,3 +55,8 @@ ComplexKahlerGeometry §1.2 (holomorphic implicit maps); Mathlib `VectorField.ml
   `6(y² − x³)`, so it preserves the ideal and induces a derivation of the structure sheaf of the
   cusp, vanishing at the singular point; the field `∂_x` sends `y² − x³` to `−3x²`, outside the ideal,
   and induces no derivation.
+- Finite dimension cannot be dropped from the first bullet: on the Banach space `c₀` of null
+  sequences, whose dual is `ℓ¹`, the element `v = (1, 1, 1, …)` of `ℓ^∞ = (ℓ¹)*` gives the derivation
+  `f ↦ (x ↦ v(Df(x)))` of the holomorphic functions, which is `f ↦ df(V)` for no vector field `V`: on
+  a continuous linear `f = ℓ` it would give `v(ℓ) = ℓ(V(x))` for every `ℓ ∈ ℓ¹`, so `v` would be the
+  image in `ℓ^∞` of `V(x) ∈ c₀`, which `(1, 1, 1, …)` is not.

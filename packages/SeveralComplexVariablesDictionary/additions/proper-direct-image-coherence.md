@@ -9,14 +9,22 @@ direct image theorem via superconnections and desingularizations*, arXiv:2511.12
 Grauert–Remmert, *Coherent analytic sheaves*, Grundlehren 265, Springer (1984), Chapter 10). For `Y` a
 point, `R^q f_* F` is `H^q(X, F)` and the theorem is `cartanSerreFiniteness` of §C1.6.
 
-*Route.* Coherence is local on `Y`. One route is functional-analytic, as for a point: over a small
-strongly 1-complete open of `Y`, the Čech complexes of `F` on finite covers of the compact preimage by
-strongly 1-complete opens carry Fréchet topologies, Cartan's theorem B (`cartanTheoremB`, §C1.5)
-identifies their cohomology with that of `F`, and Schwartz's finiteness theorem
-(`schwartzFiniteness`, §C1.6), applied over shrinking strongly 1-complete neighbourhoods in the base,
-gives the finite generation and the coherence. Shen–Yu give another route,
-by antiholomorphic superconnections on the smooth case and Hironaka's desingularization in general
-(Shen–Yu, Introduction).
+*Route.* Coherence is local on `Y`. For `Y` a point the theorem is `cartanSerreFiniteness`, whose
+proof runs: two finite covers `U'_α ⋐ U_α` of the compact space `X` by strongly 1-complete charts both
+compute `H^q(X, F)` (`cartanTheoremB`, §C1.5), the restriction between their Čech complexes of Fréchet
+spaces is compact (`montelTheorem`) and onto on cohomology, and `schwartzFiniteness` gives finite
+dimension. That argument does not pass to an open `W ⊆ Y` that is not a point: `f⁻¹(W)` need not
+be compact, a cover of `f⁻¹(W)` shrinks only to a cover of `f⁻¹(W')` for some `W' ⋐ W`, so the
+restriction of Čech complexes computes `H^q(f⁻¹(W), F) → H^q(f⁻¹(W'), F)`, which is in general not an
+isomorphism, and the finite codimension of a `ℂ`-linear image says nothing about finite generation
+over `O_Y`. The passage from a point to a base is a relative finiteness theorem for complexes of
+Fréchet modules over the algebra `O(W)` of a polydisc `W` in a local embedding of `Y` into some `ℂᴺ`,
+from which the finite generation, and then the coherence, of `R^q f_* F` over a smaller polydisc
+`W' ⋐ W` follow; it is part of this target and is not `schwartzFiniteness`. Most of the known proofs
+work in this functional-analytic setting, with nuclear spaces and the homological algebra of Fréchet
+complexes (Shen–Yu, the first paragraph after Theorem 0.1, which lists them; one is given in
+Grauert–Remmert, Chapter 10). Shen–Yu give a route that avoids it, by antiholomorphic superconnections in the smooth
+case and Hironaka's desingularization in general (Shen–Yu, the second paragraph after Theorem 0.1).
 
 *Needs:* §C-1.1 (`ComplexAnalyticSpace` and holomorphic maps); §C0.1 (`CoherentAnalyticModule`,
 `coherentOperations`); §C1.5 (`cartanTheoremA`, `cartanTheoremB`); §C1.6 (`montelTheorem`,

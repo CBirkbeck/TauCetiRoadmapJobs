@@ -619,8 +619,8 @@ Kus24 §1).
   stays in the half-plane) but not `ℂ`-complete (`z − is` leaves it for `s > Im z`): real completeness
   of `V` alone does not suffice.
 
-*Needs:* ComplexComparisonPartII Layer C-1 (holomorphic vector fields on complex manifolds and
-reduced complex spaces); Mathlib `IsMIntegralCurve`; Tau Ceti `TauCeti.IsCompleteVectorField`;
+*Needs:* ComplexComparisonPartII Layer C-1 (its section on holomorphic vector fields on complex
+manifolds and reduced complex spaces); Mathlib `IsMIntegralCurve`; Tau Ceti `TauCeti.IsCompleteVectorField`;
 ComplexManifolds §1.1 (the underlying real manifold).
 
 ### 2.2 The density property
@@ -647,8 +647,8 @@ density property is a separate variant, not defined here.
   field with flow `Φ`, each orbit `t ↦ Φ(t, y)` is a bounded entire map, hence constant (Liouville), so
   `V = 0`, while `∂/∂z₁` is a nonzero holomorphic field on `D`.
 
-*Needs:* §2.1; ComplexComparisonPartII Layer C-1 (the Lie algebra of holomorphic vector fields with
-its topology, holomorphic submersions and vertical fields); Mathlib
+*Needs:* §2.1; ComplexComparisonPartII Layer C-1 (its section on the Lie algebra of holomorphic
+vector fields with its topology, holomorphic submersions and vertical fields); Mathlib
 `Differentiable.apply_eq_apply_of_bounded` (Liouville; for the last Check only).
 
 ### 2.3 Holomorphic sprays and dominating sprays
@@ -740,8 +740,8 @@ imposed here.
   convex neighbourhood `C` of `K` on which `f` is defined, obtaining a continuous map on `ℂᵐ`
   holomorphic near `K`, and apply the Oka property with `Ω` a point.
 
-*Needs:* §2.5; ComplexComparisonPartII Layer C-1 (holomorphic submersions of complex spaces);
-RealAnalyticGeometry §3.1 (for the second Check only).
+*Needs:* §2.5; ComplexComparisonPartII Layer C-1 (its section on holomorphic submersions of complex
+spaces); RealAnalyticGeometry §3.1 (for the second Check only).
 
 ### 2.7 Non-autonomous basins of attraction
 
@@ -822,7 +822,7 @@ pseudodistance is `kobayashiPseudodist`; these use only the charts of `M`.
 - `d_X` is the largest extended pseudodistance `δ` on `X` for which every holomorphic map `(Δ, ρ) → X`
   is distance-decreasing: every holomorphic `f : Δ → X` has `d_X(f(a), f(b)) ≤ ρ(a, b)`, and every such
   `δ` satisfies `δ ≤ d_X`, by the triangle inequality along chains. On a complex manifold this is
-  `isGreatest_kobayashiPseudodist`, which also records the first bullet.
+  `isGreatest_kobayashiPseudodist`, which also records the pseudodistance laws of the first bullet.
 - Holomorphic maps `F : X → Y` satisfy `d_Y(F(x), F(y)) ≤ d_X(x, y)`, by composing chains with `F`;
   biholomorphisms are isometries (Dem20 (1.4)). For complex manifolds this is
   `kobayashiPseudodist_map_le`.
@@ -970,7 +970,7 @@ is the same algebra.
 - For the unit ball it is the whole sphere: each `p ∈ S^{2n−1}` is a peak point of `(1 + ⟨z, p⟩)/2`.
 - The disc automorphism `φ(z) = (z − a)/(1 − āz)`, `|a| < 1`, extends to a homeomorphism of the
   closed disc with `|φ(e^{iθ})| = 1`, since `|1 − ā e^{iθ}| = |e^{iθ} − a|`, so it maps the Shilov
-  boundary `T` onto itself, as the third bullet says; the scaling `(z₁, z₂) ↦ (z₁, z₂/2)` maps `T²`
+  boundary `T` onto itself, as the fourth bullet says; the scaling `(z₁, z₂) ↦ (z₁, z₂/2)` maps `T²`
   onto `T × {|z₂| = 1/2}`, the Shilov boundary of `Δ × {|z₂| < 1/2}`, whose points are peak points of
   `(1 + ā₁z₁)/2 · (1 + 4ā₂z₂)/2`.
 - The hypothesis `n ≥ 1` is needed for `∂A(D) ⊆ ∂D`: in `ℂ⁰` the domain `D = {0}` is bounded with
@@ -1269,10 +1269,13 @@ sufficiently small representative (for instance `V ∩ B_ε` in a Milnor ball, a
 **rational** when `p_g = 0` (PP16 Definitions 3.31–3.32; KLMM26 §2.2.1). The following theorems are
 targets:
 - **Finiteness.** `(R¹π_*𝒪_Ṽ)_x` is finite-dimensional: `R¹π_*𝒪_Ṽ` is coherent, by Grauert's direct image
-  theorem (ComplexComparisonPartII §C1.10), and supported at `x`, since `π` is biholomorphic elsewhere.
+  theorem (ComplexComparisonPartII §C1.10; SY25 Theorem 0.1, with its earlier proofs and Shen–Yu's
+  route in the two paragraphs after it; GR84 Chapter 10), and supported at `x`, since `π` is
+  biholomorphic elsewhere.
   A representative of every normal surface singularity has a resolution, by the resolution of complex
   analytic germs (ComplexComparisonPartII §C0.8; Hironaka's theorem for germs, PP16 Theorem 2.40 and
-  the paragraph after it), so `p_g` is defined for every normal surface singularity.
+  the remark after Definition 2.41 that Hironaka's proof extends to complex analytic germs), so `p_g`
+  is defined for every normal surface singularity.
 - **Independence.** `p_g` does not depend on the representative nor on the resolution, and equals
   `dim H¹(Ṽ, 𝒪_Ṽ)` for a conic representative, one cut out by a squared distance function such as
   `V ∩ B_ε` in a Milnor ball above (PP16 §3.4, after Definition 3.31, citing Wagreich).
@@ -1302,8 +1305,9 @@ targets:
 *Needs:* ComplexKahlerGeometry §3.4 (analytic germs, singular loci); Mathlib `IsIntegrallyClosed`
 (normality of the local ring); ComplexComparisonPartII §§C-1.1 and C0.1 (complex spaces and coherent
 modules); ComplexComparisonPartII §C0.6 (irreducible components and normalization of reduced complex
-spaces, for the independence); ComplexComparisonPartII Layer C0 (the resolution of complex analytic
-germs); ComplexComparisonPartII Layer C1 (Grauert's direct image theorem);
+spaces, for the independence); ComplexComparisonPartII Layer C0 (its section on the resolution of
+complex analytic germs); ComplexComparisonPartII Layer C1 (its section on Grauert's direct image
+theorem);
 ResolutionOfSingularitiesCharacteristicZero §7.5 (strong resolution of quasi-excellent schemes, the
 algebraic input of the resolution of germs); JetSchemesAndArcSpaces §7.4 and ComplexComparisonPartII
 §§C0.5 and C1.9 (for the last Check only).
@@ -1336,9 +1340,9 @@ The research theorems this vocabulary serves belong to roadmaps that would consu
   §§3.1–3.5, and one on Bergman metrics of pseudoconvex domains (SX25) §§3.6–3.7;
 - a roadmap on the monodromy of surface singularities (KLMM26) would consume §§4.1–4.4 and 4.6, and one
   on the Zariski multiplicity question (FdBP24) §§4.1, 4.4 and 4.5;
-- EntireCurvesAndGeneralType compares its chain pseudo-distance on a punctured cone with the Kobayashi
-  pseudodistance of the image in projective space (the Remark of its §1.2), which is §3.1 here for a
-  projective variety.
+- a roadmap on entire curves in varieties of general type would compare its chain pseudo-distance on
+  a punctured cone with the Kobayashi pseudodistance of the image in projective space, which is §3.1
+  here for a projective variety.
 
 ## Scope and ownership
 
@@ -1434,8 +1438,8 @@ numbers; and the geometric genus of singularities of dimension greater than two.
 
 ### From TauCetiRoadmap.ComplexManifolds
 
-§1.1 (the underlying real manifold; §2.2), §§7.1, 7.3 and 7.5 (holomorphic vector bundles, line bundles,
-the holomorphic cotangent and canonical bundles; §§1.1, 1.2, 2.4).
+§1.1 (the underlying real manifold; §2.1), §§7.1, 7.3 and 7.5 (holomorphic vector bundles, line bundles,
+the holomorphic cotangent and canonical bundles; §§1.1, 1.2, 2.3).
 
 ### From TauCetiRoadmap.ComplexKahlerGeometry
 

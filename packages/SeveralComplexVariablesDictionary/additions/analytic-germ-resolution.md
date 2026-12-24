@@ -16,8 +16,8 @@ with a proper holomorphic map to `V`, biholomorphic over `V ∖ C`.
 Prove: every germ `(V, x)` of a reduced complex analytic space has a representative, an open
 neighbourhood `V` of `x`, with a resolution `π : Ṽ → V` that is the composite of finitely many blow-ups
 along closed complex submanifolds, each lying over the singular locus of `V` (Hironaka; Popescu-Pampu,
-Theorem 2.40 and the paragraph after it, which records that Hironaka's proof applies to complex
-analytic germs).
+Theorem 2.40, and the remark after Definition 2.41 that Hironaka's proof applies to complex analytic
+germs).
 
 *Route.* The analytic local ring `O_{V,x}` is a reduced Noetherian local `ℚ`-algebra, a quotient of a
 convergent power series ring, whose completion is the corresponding quotient of the formal power
