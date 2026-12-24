@@ -256469,10 +256469,42 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44552#issuecomment-8023813002"
+  },
+  {
+   "kind": "error",
+   "source": "MN14",
+   "locator": "Lemma 8.3, (263), p. 65",
+   "says": "the zig-zag energy is at most 3^(p−1)(d₂ + 1) times the replacement energy for all d₂",
+   "should": "assumed that d₂ ≥ 2 (for p = 2, d₂ = 1 the README's first Check of 4.11 gives 25/18 against 19/18)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "MetricPoincareInequalities",
+   "job": "RT-MetricPoincareInequalities~1a",
+   "board_pr": 44552,
+   "head": "f964ac8",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44552#issuecomment-8024788343"
+  },
+  {
+   "kind": "error",
+   "source": "MN14",
+   "locator": "Lemma 8.6, (267), and Corollary 8.7, p. 67",
+   "says": "the zig-zag energy and constant are at most 2·3^(p−1) times those of the balanced replacement product",
+   "should": "a larger constant (10 holds for p = 2): 25/18 exceeds 19/18, and 26.5419 exceeds 6·4.3935",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "MetricPoincareInequalities",
+   "job": "RT-MetricPoincareInequalities~1a",
+   "board_pr": 44552,
+   "head": "f964ac8",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44552#issuecomment-8024788343"
   }
  ],
- "scanned_to": "2026-12-24T06:40:59Z",
- "updated": "2026-12-24T06:41:27Z",
+ "scanned_to": "2026-12-24T07:20:07Z",
+ "updated": "2026-12-24T07:20:14Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
