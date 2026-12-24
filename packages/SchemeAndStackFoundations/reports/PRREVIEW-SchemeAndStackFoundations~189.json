@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-SchemeAndStackFoundations~189",
+  "head": "fc80de9d20a7014e4d55d1cd4516cd60eb07f80c",
+  "pr": 8589,
+  "folder": "SchemeAndStackFoundations",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 54 changed lines since ee1648f. Checked the one added section, 4.26 (pointed Bertini over an infinite field, Poonen's Bertini with Taylor conditions, pointed Bertini over a finite field), and its five Checks: computed values in each, routes of (p) and (p') verified step by step, every Poonen 2004 locator read in the cached arXiv v1 (Thms 1.1, 1.2 p. 2; Lemma 2.2 p. 4; Lemmas 2.4, 2.6 pp. 5-6; Thm 3.1 p. 9), Stacks 0FD6 behind 4.13 read, venue from the arXiv record. Consumers NeronModels 3.15 and DivisorClassesPartII 3.9 resolved against 4.26. Duplication: no other roadmap, open pull request, Mathlib or Tau Ceti states (p), (q) or (p'); LefschetzPencils 3.10 quotes a special case. Dependency check 0 problems; section check 0 findings; gate clean apart from the outside-folder hits on the pull request's own new roadmap DivisorClassesOnSurfacesOverFiniteFieldsPartII; Suggested.lean (unchanged) elaborates with sorry warnings only. The seeded sample does not fall in the changed text. Small corrections: empty-scheme convention for m = 0 in (q); route of (q) needs 2.6 and the point-count bound; 4.26 id also added by three other open pull requests. Format note: References and Downstream consumers lack entries.",
+  "text": "0ade6b2847105a01",
+  "supplier_gaps": "add"
+ }
+}
