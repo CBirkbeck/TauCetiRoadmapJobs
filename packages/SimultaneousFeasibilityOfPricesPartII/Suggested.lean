@@ -10,11 +10,12 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, with only the simple
 definitions they need.
 
-Not statable at the pins. Each of the six headline theorems below is a statement about the objects
-of README Layer 0, which neither Mathlib nor Tau Ceti has at the pins. Their queries carry tests in
-the sense of PressureLawsAndTaggedPackets §1.6, a roadmap whose module this file does not import,
-and palettes, tables, wallets and wallet banks are built on those tests through a long chain of
-definitions; writing that chain here would be a long encoding, not a simple definition.
+Not statable at the pins. The four headline theorems of the README's Summary, and the two further
+results of Layer 0 on which they rest, are statements about the objects of README Layer 0. Their
+queries carry tests in the sense of PressureLawsAndTaggedPackets §1.6, whose objects neither
+Mathlib nor Tau Ceti has at the pins, and palettes, tables, wallets and wallet banks are built on
+those tests through a long chain of definitions; writing that chain here would be a long encoding,
+not a simple definition. The headline theorems:
 
 * *The inventory theorem* (README 5.17(e)): for every palette, every extra and every wallet bank,
   the contract of the palette and the extra holds. It lacks palettes (a scale, catalogs of shapes
@@ -29,6 +30,9 @@ definitions; writing that chain here would be a long encoding, not a simple defi
 * *Doubling schedules* (README 4.12(f)): every play of a book has a schedule. It lacks tokens and
   the plays of a book with their pools and bulk (README 0.2, 0.14 and 0.17), on which cargos,
   cargo routes, credit and the deficit are defined.
+
+The two further results of Layer 0:
+
 * *Reduction to books* (README 0.14(d)): if every book of a palette and an extra is solved, their
   contract holds. It lacks the contract (README 0.7) and books with Quoted and Solved (README 0.14).
 * *The threat of an unsolved book* (README 0.17(d)): a book that is not solved has a threatening

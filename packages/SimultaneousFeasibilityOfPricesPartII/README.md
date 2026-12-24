@@ -13,7 +13,7 @@ The headline theorems:
 
 Layer 0 states the vocabulary of the family (palettes, the contract, wallets and wallet banks, books and threats, the price lemmas at a sound wallet) and the threat of an unsolved book, which the seals contradict; it reads tests from PressureLawsAndTaggedPackets, and the threat rests on a separation theorem for convex sets in ConvexAnalysisAndDuality. SimultaneousFeasibilityOfPricesPartIV builds the wallet bank to which SimultaneousArithmeticRealizationPartV applies the inventory theorem. The first fundamental theorem of asset pricing (DiscreteTimeFinance) has a step of the same shape and is compared, not applied.
 
-Below, Layer 0 states the vocabulary, the reduction of the contract to books and the threat of an unsolved book; Layer 1 treats states, potentials, forward balls, the settling of a bounded score and peeling; Layer 2 towers of ready states, one depth of tokens at a time, and seals; Layer 3 quoted tables near a seal, averaged over random warm-ups through the smoothing lemma; Layer 4 doubling schedules; Layer 5 the execution of a schedule against a threat and the inventory theorem.
+Below, Layer 0 states the vocabulary, the reduction of the contract to books and the threat of an unsolved book; Layer 1 treats states, potentials, forward balls, the settling of a bounded score and peeling; Layer 2 towers of ready states, one depth of tokens at a time, and seals; Layer 3 quoted tables near a seal, averaged over random warm-ups through the smoothing lemma, a general fact on its own: averaged over random backgrounds, the marginal of a real function of multisets with bounded increments is nearly additive and nearly linear along a ray; Layer 4 doubling schedules; Layer 5 the execution of a schedule against a threat and the inventory theorem.
 
 ## Conventions
 
@@ -60,7 +60,7 @@ Status: definitions; the facts of (a) T1. Locator: OAI26lib, EllipticRank/Gems/S
 This section belongs in SimultaneousFeasibilityOfPrices, Layer 1. Let C be a catalog.
 
 - **(a)** *Tokens* are finite trees. Each key k gives a token seed(k), of shape shape(k). A *fork* f consists of a natural number n, tokens a_1, …, a_n (its *arguments*), codes K and I, and an isomorphism e from the bundle shape of (a_1, …, a_n) onto K × I; it has two tokens child(f, b), b ∈ {kernel, image}: the *kernel* f.k, of shape K, and the *image* f.i, of shape I. Sending seed(k) to k and child(f, b) to (f, b) is a bijection from the tokens onto the disjoint union of the keys and the pairs (fork, b); so child(f, b) = child(f′, b′) forces f = f′ and b = b′, and no child is a seed. Tokens admit induction and recursion: a property of every seed that passes from the arguments of a fork to its children holds for every token.
-- **(b)** depth(seed k) = 0 and `depth(child(f, b)) = 1 + max_j depth(a_j)`, the maximum over the empty family being 0. Fits_m(seed k) means vol(shape k) ≤ m; Fits_m(child(f, b)) means n ≤ m, that the bundle shape of f has volume at most m, and Fits_m(a_j) for every j; a fork fits when its children do. Then Fits_m(t) gives vol(t) ≤ m, and the bundle shape of f has volume vol(K) + vol(I), at least the volume of each child.
+- **(b)** depth(seed k) = 0 and `depth(child(f, b)) = 1 + max_j depth(a_j)`, the maximum over the empty family being 0. The *depth of a fork* is `depth(f) = 1 + max_j depth(a_j)`, the depth of both its children, one more than the largest depth of its arguments. Fits_m(seed k) means vol(shape k) ≤ m; Fits_m(child(f, b)) means n ≤ m, that the bundle shape of f has volume at most m, and Fits_m(a_j) for every j; a fork fits when its children do. Then Fits_m(t) gives vol(t) ≤ m, and the bundle shape of f has volume vol(K) + vol(I), at least the volume of each child.
 - **(c)** The *token catalog* C^tok has the tokens as keys, each with its shape, and the auxiliaries of C. The renaming *offer* from C to C^tok sends key(k) to key(seed k) and aux(a) to aux(a), with identity alphabets. For a fork f, proj_f ∈ Hom(bundle shape of f, I) is the second projection after e, and inc_f ∈ Hom(K, bundle shape of f) is e⁻¹ after the first inclusion.
 
 Route. The volume of the bundle shape is vol(K) + vol(I) through e (0.1(a)); Fits_m(t) gives vol(t) ≤ m by induction on tokens, a seed directly and a child through the volume of the bundle shape.
@@ -71,7 +71,7 @@ Status: definitions; the facts of (b) T1. Locator: OAI26lib, EllipticRank/Gems/T
 
 **Checks.**
 
-- *Depth is a maximum.* A fork whose two arguments are children of depth 1 has children of depth 2; the variant `1 + Σ_j depth(a_j)` would give 3. A fork with no argument has K × I isomorphic to the empty shape, and its children have depth 1 and volume 0.
+- *Depth is a maximum.* A fork whose two arguments are children of depth 1 has children of depth 2; the variant `1 + Σ_j depth(a_j)` would give 3. That fork itself has depth 2, not the largest depth 1 of its arguments; with the latter reading, precision(depth f) in 2.6 would be smaller by the factor M^4. A fork with no argument has K × I isomorphic to the empty shape, and its children have depth 1 and volume 0.
 
 ### 0.21 Stitching of tests
 
@@ -105,7 +105,7 @@ This section belongs in SimultaneousFeasibilityOfPrices, Layer 1. Let p be a tab
 
 Status: definitions. Locator: OAI26lib, EllipticRank/Gems/Laws.lean (Ctx.Reindex, Db.Invariant, Db.LocalCore, Db.Local).
 
-*Needs:* §§0.1 and 0.21.
+*Needs:* §§0.1 and 0.21; PressureLawsAndTaggedPackets §1.6.
 
 **Checks.**
 
@@ -121,7 +121,7 @@ This section belongs in SimultaneousFeasibilityOfPrices, Layer 1.
 
 Status: definitions. Locator: OAI26lib, Block.lean (Block, Db.cost, Block.map, Block.prod, Block.pi, Block.noop, Block.nil), Bundle.lean (Bundle, Bundle.vol, Bundle.ctx, Bundle.turn, Bundle.single, Bundle.prod, Bundle.pi, Bundle.nil, Bundle.read, Bundle.proj, Db.full, Db.diff, Db.proj, Db.rebate, Db.minusK, Db.minusI), Bank.lean (Bundle.fuse, Block.copies), API/Empty.lean (Bundle.stub) and Contract.lean (Catalog.Fork.input).
 
-*Needs:* §§0.1, 0.2 and 0.3.
+*Needs:* §§0.1, 0.2 and 0.3; PressureLawsAndTaggedPackets §1.6.
 
 **Checks.**
 
@@ -176,7 +176,7 @@ This section belongs in SimultaneousFeasibilityOfPrices, Layer 1. Fix a palette 
 
 Status: definitions. Locator: OAI26lib, Contract.lean (Block.Clamp, Db.rkey, Palette.Table, Palette.Good, Palette.GoodFork, Palette.GoodLot, Palette.Menu, Palette.Extra, Palette.Menu.fits, Palette.Blanket, Palette.Prices, Palette.Cut, Palette.Trade, Palette.Trade.input, Palette.Trade.output, Palette.Trade.payout, Palette.Trade.payoff, Palette.Trade.vol, Palette.Trade.Honest, Palette.Cap, Palette.Joint, Palette.Ticket, Palette.Joint.Adds, Palette.Holds, Palette.Contract).
 
-*Needs:* §§0.1, 0.2, 0.3, 0.4, 0.5 and 0.6; Mathlib `convexHull`.
+*Needs:* §§0.1, 0.2, 0.3, 0.4, 0.5 and 0.6; PressureLawsAndTaggedPackets §1.6; Mathlib `convexHull`.
 
 **Checks.**
 
@@ -345,7 +345,7 @@ Route. (a) Blanket's bound with d = 1 for the taps at depth 1 (ent, rkey, diff, 
 
 Status: definitions; (a)–(d) T1. Locator: OAI26lib, Game/Excess.lean (Palette.weighted_bound, Blanket.ent, Blanket.rkey, Blanket.rate, Blanket.diff, Blanket.ask, Blanket.rebate, Blanket.payoff, Cap.bound, Trade.excess, Trade.honest, Trade.payout_nn, Trade.excess_low, Trade.excess_blend), Quote/Mix.lean (Blend), Quote/Convex.lean (Blanket.blend, local_blend, Prices.blend, Cut.blend, Joint.Adds.blend, Cap.blend, Book.Quoted.blend, Trade.payoff_blend), Quote/Expect.lean (abs_expect_bound, expect_prod, expect_update, expect_delta, expect_mem), Game/Basket.lean (Book.Job, Book.Sale, Book.Basket, Basket.partition, Basket.count, Basket.total, Basket.bulk), Game/Play.lean (Trade.debt, Book.Play, Play.bulk_low, Play.bulk_one, Play.bulk_high, Play.debts, Play.earnings, Play.Threat), Game/Sep.lean (Palette.frequencies) and Game/Draft.lean (Book.dual, Book.round_dual, Book.excess_eq, Book.threat).
 
-*Needs:* §§0.5, 0.7, 0.8, 0.14 and 0.15; ConvexAnalysisAndDuality Layer 1 (its section on alternatives for convex sets, which this roadmap adds at the end of that layer); Mathlib `Finset.expect`, `Finset.abs_expect_le`, `Finset.expect_product`, `Finset.sum_range_sub`, `convexHull`, `Convex.sum_mem`, `Nat.ceil`, `Nat.ceil_lt_add_one`.
+*Needs:* §§0.5, 0.7, 0.8, 0.14 and 0.15; ConvexAnalysisAndDuality Layer 1 (its section on alternatives for convex sets); Mathlib `Finset.expect`, `Finset.abs_expect_le`, `Finset.expect_product`, `Finset.sum_range_sub`, `convexHull`, `Convex.sum_mem`, `Nat.ceil`, `Nat.ceil_lt_add_one`.
 
 **Checks.**
 
@@ -419,7 +419,7 @@ A code of volume 3 (0.1); a fork without arguments and children of depth 1 (0.2)
 
 ### Dependencies
 
-0.1 needs PressureLawsAndTaggedPackets §1.6. 0.2 needs 0.1. 0.21 needs PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.3 needs 0.1 and 0.21. 0.4 needs 0.1, 0.2 and 0.3. 0.5 needs only the libraries. 0.6 needs 0.1, 0.4 and 0.5. 0.7 needs 0.1–0.6. 0.8 needs 0.1, 0.2 and 0.7. 0.9 needs 0.1, 0.3, 0.4 and 0.8, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.10 needs 0.21, 0.3, 0.4 and 0.9, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.11 needs 0.4, 0.6, 0.7 and 0.8. 0.12 needs 0.4, 0.5, 0.6, 0.7 and 0.11. 0.14 needs 0.2, 0.5, 0.7 and 0.8. 0.15 needs 0.7, 0.8, 0.9, 0.10 and 0.14. 0.17 needs 0.5, 0.7, 0.8, 0.14 and 0.15 and ConvexAnalysisAndDuality §1.5. 0.18 needs 0.6, 0.8, 0.9, 0.10, 0.11 and 0.12. 0.19 needs 0.9, 0.10 and 0.18. 0.20 needs 0.5, 0.9, 0.12, 0.18 and 0.19.
+0.1 needs PressureLawsAndTaggedPackets §1.6. 0.2 needs 0.1. 0.21 needs PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.3 needs 0.1 and 0.21 and PressureLawsAndTaggedPackets §1.6. 0.4 needs 0.1, 0.2 and 0.3 and PressureLawsAndTaggedPackets §1.6. 0.5 needs only the libraries. 0.6 needs 0.1, 0.4 and 0.5. 0.7 needs 0.1–0.6 and PressureLawsAndTaggedPackets §1.6. 0.8 needs 0.1, 0.2 and 0.7. 0.9 needs 0.1, 0.3, 0.4 and 0.8, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.10 needs 0.21, 0.3, 0.4 and 0.9, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 0.11 needs 0.4, 0.6, 0.7 and 0.8. 0.12 needs 0.4, 0.5, 0.6, 0.7 and 0.11. 0.14 needs 0.2, 0.5, 0.7 and 0.8. 0.15 needs 0.7, 0.8, 0.9, 0.10 and 0.14. 0.17 needs 0.5, 0.7, 0.8, 0.14 and 0.15 and ConvexAnalysisAndDuality §1.5. 0.18 needs 0.6, 0.8, 0.9, 0.10, 0.11 and 0.12. 0.19 needs 0.9, 0.10 and 0.18. 0.20 needs 0.5, 0.9, 0.12, 0.18 and 0.19.
 
 ## Layer 1: States of a wallet bank and their geometry
 
@@ -956,7 +956,7 @@ Nothing is used from the pinned Tau Ceti. `LowerSemicontinuous.exists_add_mul_di
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPackets
 
-- §1.6: ports with abelian groups of values; reads (a depth with an exact map or a probe label); tests as finite multisets of reads; pull-back, retiming and shifting of reads; "T determines f at depth d"; Can(T, r) and the order S ≤ T, with reflexivity, S ≤ S + T, the preservation of ≤ by pull-backs and the determination of a map by an exact read at every lower depth. Used in 0.1, 0.21, 0.9 and 0.10, and assumed exactly as stated there.
+- §1.6: ports with abelian groups of values; reads (a depth with an exact map or a probe label); tests as finite multisets of reads; pull-back, retiming and shifting of reads; "T determines f at depth d"; Can(T, r) and the order S ≤ T, with reflexivity, S ≤ S + T, the preservation of ≤ by pull-backs and the determination of a map by an exact read at every lower depth. Used in 0.1, 0.21, 0.3, 0.4, 0.7, 0.9 and 0.10, and assumed exactly as stated there.
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPacketsPartIV
 
@@ -964,7 +964,7 @@ Nothing is used from the pinned Tau Ceti. `LowerSemicontinuous.exists_add_mul_di
 
 ### From TauCetiRoadmap.ConvexAnalysisAndDuality
 
-- §1.5, *Alternatives for convex sets*, a section this roadmap adds at the end of that roadmap's Layer 1, after its §1.4: for a finite nonempty type ι and a convex set s ⊆ ι → ℝ containing no point all of whose coordinates are negative, some probability vector p (every p_i ≥ 0, Σ_i p_i = 1) has Σ_i p_i·x_i ≥ 0 for every x ∈ s; its route is from Mathlib `geometric_hahn_banach_open`. Used in 0.17(d)(i), with ι the trades of a book and s the set of excess vectors.
+- §1.5, *Alternatives for convex sets*, a section this roadmap adds at the end of that roadmap's Layer 1, after its §1.4: for a finite nonempty type ι and a convex set s ⊆ ι → ℝ containing no point all of whose coordinates are negative, some probability vector p (every p_i ≥ 0, Σ_i p_i = 1) has Σ_i p_i·x_i ≥ 0 for every x ∈ s; its route is from Mathlib `geometric_hahn_banach_open`. Used in 0.17(d)(i), with ι the trades of a book and s the set of excess vectors. The section also states the strict form for a compact convex set that avoids the closed negative orthant (from Mathlib `geometric_hahn_banach_compact_closed`), which no section here uses.
 
 ## References
 
