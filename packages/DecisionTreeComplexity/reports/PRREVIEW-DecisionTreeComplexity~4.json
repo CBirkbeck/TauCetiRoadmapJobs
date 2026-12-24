@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecisionTreeComplexity~4",
+  "head": "cec56e3e281c43f23f12093ca4a93de1c551cb3a",
+  "pr": 8104,
+  "folder": "DecisionTreeComplexity",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 2 changed lines since bb06fbe: the sentence added to the module docstring of Suggested.lean checked against the ten declarations after the namespace and against §1.5 (previous C01 repaired); title and description checked against the head and the change from the merge base (134 insertions, 1 heading, 10 declarations), no contradiction; elaboration gives 21 sorry warnings only; all automatic checks passed, dependency check 0 problems, section check 0 findings, no fingerprint change; no sampled target or locator in the changed lines; two small corrections on untouched text and one format note carried.",
+  "text": "83ee7184babf9cca",
+  "supplier_gaps": "add"
+ }
+}
