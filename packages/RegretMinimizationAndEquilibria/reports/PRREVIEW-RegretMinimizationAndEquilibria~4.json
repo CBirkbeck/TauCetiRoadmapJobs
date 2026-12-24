@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RegretMinimizationAndEquilibria~4",
+  "head": "29c6cc16b7e2d8a4f1cdada28f419dec4386526d",
+  "pr": 8020,
+  "folder": "RegretMinimizationAndEquilibria",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 3,
+  "notes": "review of the change against main: 63 changed lines since d6212b7. Checked the added section 2.3 (multiplicative weights against best responses) and its two Lean declarations: the potential argument rederived step by step; 400 simulated runs of the Hedge bound (max LHS - RHS = -0.00026) and the route for the rows bound on two games; a negative control at eps = 6 shows eps <= 1 is needed; the four Checks recomputed (7096.8 and 908393.8). Seeded sample: only 2.3 lies in the change and it has no locator; Freund-Schapire 1999 Theorem 1 and Sections 5, 6.1 read for the method (C03). Merge-base README compared with the head: nothing removed or renumbered. Duplication: no owner in Mathlib, Tau Ceti or another roadmap; pull request 8033 adds a different 2.3 (C04). Consumer ArithmeticTensorProductFormulaPartVI 2.5 meets the hypotheses. Automatic checks all passed; dependency check 0 problems and section check 0 findings re-run; Suggested.lean elaborates with sorry as the only warning; one-tactic probes fail. Filed text: none.",
+  "text": "a66de5d543260142",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "29c6cc16b7e2d8a4f1cdada28f419dec4386526d",
+   "head": "e79641c64a849cd59b411940e184e4f787b09ae0",
+   "findings": 3,
+   "lines": 5,
+   "folders": [
+    "RegretMinimizationAndEquilibria"
+   ],
+   "corrections": true
+  }
+ }
+}

@@ -1,0 +1,21 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "RegretMinimizationAndEquilibria"
+
+[[source]]
+id = "FreundSchapire1999"
+authors = "Yoav Freund, Robert E. Schapire"
+title = "Adaptive Game Playing Using Multiplicative Weights"
+year = 1999
+venue = "Games and Economic Behavior 29"
+doi = "10.1006/game.1999.0738"
+version_note = "authors' version of April 30, 1999, headed with the journal reference; section numbers read there"
+locator_scheme = "section"
+locator = "Sections 5 and 6.1"
+url = "https://cseweb.ucsd.edu/~yfreund/papers/games_long.pdf"
+fetched_from = "https://cseweb.ucsd.edu/~yfreund/papers/games_long.pdf"
+fetched_at = "2026-12-24T18:35:15Z"
+sha256 = "9c61a2f1ecc11f96a5403f7423ad07671dc78eb0fde46b49551c8717c18639cc"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-24"
+cited_for = ["2.2", "2.3"]
