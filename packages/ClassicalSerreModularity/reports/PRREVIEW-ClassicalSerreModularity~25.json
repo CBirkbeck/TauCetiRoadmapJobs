@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalSerreModularity~25",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "ClassicalSerreModularity",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 10 changed lines since 7bbc75a; all ten come from the merge of main (abelian-tower construction and Waldschmidt's bound in I.1/residually-reducible-ordinary-lifting, IntegralIwasawaTheory §§2.7a, 4.1, 6.0 and 6.3, the [Wal] reference, core = true). Checked: 6 locators in [SW99] and 1 in [Wal] against the text (the sampled target Residually reducible ordinary lifting over Q falls in the change); 7 supplier citations resolved on main; the bound computed for d = 1..4; dependency check 0 problems; section check 0 findings; all automatic checks pass; Suggested.lean elaborates with two sorry warnings only; the title and the description's entry for the folder agree with the head. Fingerprint kinds not verifiable (no fingerprint report).",
+  "text": "949032101980db87",
+  "supplier_gaps": "add"
+ }
+}
