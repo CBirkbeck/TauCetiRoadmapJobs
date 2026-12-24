@@ -1,0 +1,1146 @@
+{
+ "roadmap": "SimultaneousFeasibilityOfPrices",
+ "title": "Simultaneous feasibility of prices",
+ "parent": null,
+ "summary": "Part I of a four-part roadmap serving the realization theorem of SimultaneousArithmeticRealizationPartV, used by the source collection's assemblies for the zeros of elliptic L-functions on the central line, rank equal to analytic order, and finiteness of Tate–Shafarevich groups. It states shapes over ℤ/m with counting of slots by colour, contexts and tables on queries, tokens, the stitching of tests, laws on tables, blocks, bundles and prices, scales, coupons and palettes, the inventory contract, wallets, the twelve wallet laws and wallet banks; it reduces the contract to books, shows that an unsolved book carries a threatening play (by a separation lemma added to ConvexAnalysisAndDuality Layer 1), and proves the price lemmas at a sound wallet. The inventory theorem itself is SimultaneousFeasibilityOfPricesPartII's.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Shapes, tokens, tables and the inventory contract",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "Grid / Shape / Shape.vol / Code",
+     "statement": "A grid: finite colours C with masses ≥ 0, a modulus m > 1, a finite type Rep; R = ℤ/m, 𝕜 = (C → ℤ). A shape: finite slots with colours, an abelian group of signals with a 𝕜-module structure, and an additive bijection coord onto (slots → R) with coord(r·x)(s) = r(cell s)·coord(x)(s). Labels Rep → Sig; Hom and Iso the 𝕜-linear maps and bijections; standard and empty shapes; products and indexed products; vol(α) = Σ_s mass(cell s); codes.",
+     "hypotheses": [
+      "C, Rep finite; m > 1; mass ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GM/Shape.lean (Grid, Shape, Shape.of, Shape.empty, Shape.prod, Shape.pi, Shape.vol, Shape.Code, Shape.codeIso)"
+     },
+     "prerequisites": [
+      "mathlib:ZMod",
+      "mathlib:finsum"
+     ],
+     "api": [
+      {
+       "name": "vol_nonneg",
+       "role": "positivity",
+       "statement": "vol(α) ≥ 0"
+      },
+      {
+       "name": "vol_prod / vol_pi",
+       "role": "additivity",
+       "statement": "vol(α × β) = vol α + vol β and vol(Π α_i) = Σ vol α_i; the empty shape has volume 0"
+      },
+      {
+       "name": "iso / vol_eq",
+       "role": "construction",
+       "statement": "a colour-preserving bijection of slots gives an isomorphism and equal volumes"
+      },
+      {
+       "name": "codeIso",
+       "role": "normal form",
+       "statement": "every shape is isomorphic to the shape of its code, of the same volume"
+      }
+     ],
+     "tests": [
+      {
+       "name": "volume of a code",
+       "kind": "computation",
+       "statement": "with mass(c) = 1, mass(c′) = 2 the code (2, (c, c′)) has volume 3"
+      }
+     ]
+    },
+    {
+     "id": "1.1b",
+     "kind": "theorem",
+     "name": "Shape.card_le / Shape.relabel_of_iso / Shape.vol_eq_of_iso",
+     "statement": "An injective f ∈ Hom(α, β) gives, for each colour c, #{slots of α of colour c} ≤ #{slots of β of colour c}; isomorphic shapes have a colour-preserving bijection of slots and equal volumes.",
+     "hypotheses": [
+      "f ∈ Hom(α, β) injective"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GM/Shape.lean (Shape.card_le, Shape.relabel_of_iso, Shape.vol_eq_of_iso)"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "mathlib:Nat.card_fun",
+      "mathlib:Equiv.ofFiberEquiv",
+      "mathlib:Equiv.ofFiberEquiv_map"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two slots into one",
+       "kind": "non-example",
+       "statement": "two slots of colour c have m² signals, one slot m; m² > m so no injective Hom"
+      },
+      {
+       "name": "flip",
+       "kind": "degenerate",
+       "statement": "the flip of two slots of one colour is an isomorphism with equal volume"
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "definition",
+     "name": "SlotList / Ctx / Ctx.reveals / Rename",
+     "statement": "Slot lists over W (finite index with a map to W): size, All, map, single, nil, juxtaposition and indexed juxtaposition. Contexts for alphabets α(w): a slot list with symbols Ω ≃ Π_i α(slot i), sym_i, reveals(s) = Σ_i ex(s_i, sym_i); single, juxtaposed and indexed contexts; renamings transporting contexts and queries.",
+     "hypotheses": [
+      "α a family of types over W"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GM/Catalog.lean (SlotList, Ctx, Ctx.sym, Ctx.reveals, Ctx.single, Ctx.prod, Ctx.pi, Rename)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "target:1.1a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1d",
+     "kind": "definition",
+     "name": "Clock / Query / Db / Db.ent / Db.rate",
+     "statement": "A clock: finite places with real weights and ports. A query (c, v, s, t): a context, a mode (none or a place), starts, a test on Ω_c at the ports of the mode. A table is any real function on queries; ent_p(c, f) = p(c, none, 0, ex(1, f)), rate_p(w) = ent_p(single w, id).",
+     "hypotheses": [
+      "none"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GM/Catalog.lean (Clock, Query, Db, Db.ent, Db.rate)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "target:1.1c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1e",
+     "kind": "definition",
+     "name": "Catalog / SlotList.bundle / SlotList.lot",
+     "statement": "A catalog: keys with shapes and auxiliaries with finite nonempty alphabets; slots key(k) with alphabet Label(shape k) and aux(a). Bundle shape Π_i shape(l(i)) and lot of a slot list of keys.",
+     "hypotheses": [
+      "auxiliary alphabets finite and nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GM/Catalog.lean (Catalog, Catalog.Slot, Catalog.Sym, SlotList.bundle, SlotList.lot)"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "counting with a finite alphabet for each colour",
+     "statement": "For finite abelian groups A_c with |A_c| ≥ 2, finite coloured sets S, S′ and Sig_A(S) = Π_(s∈S) A_(colour s) with the colour projections e_c: an injective F : Sig_A(S) → Sig_A(S′) with F∘e_c = e_c∘F for all c has #S_c ≤ #S′_c for every c; a bijective such F gives a colour-preserving bijection S ≃ S′ and equal volumes for every choice of masses. 1.1b is the case A_c = ℤ/m.",
+     "hypotheses": [
+      "A_c finite abelian, |A_c| ≥ 2",
+      "F injective (bijective for the second claim)",
+      "F commutes with every e_c"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Definition 9.8, p. 237 (finite module over a finite commutative ring for each type)"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "mathlib:Nat.card_fun",
+      "mathlib:Equiv.ofFiberEquiv"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "trivial alphabet",
+       "kind": "non-example",
+       "statement": "A_c trivial: the map from two slots to one is injective and commutes with e_c, yet 2 > 1"
+      },
+      {
+       "name": "colours mixed",
+       "kind": "non-example",
+       "statement": "A_c = A_c′ = ℤ/2, S one slot of colour c, S′ one of colour c′: the identity of ℤ/2 is bijective but does not commute with e_c"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "Catalog.Tok / Catalog.Fork / Tok.depth / Tok.Fits / Catalog.tokens / Catalog.offer",
+     "statement": "Tokens are finite trees: seed(k) of shape(k); for a fork f = (n, a_1..a_n, codes K, I, e : bundle shape of the a_j ≅ K × I) the children f.k (shape K) and f.i (shape I). Tokens ↔ keys ⊔ forks × {kernel, image}; depth, Fits_m; the token catalog C^tok, offer, proj_f and inc_f.",
+     "hypotheses": [
+      "C a catalog"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GM/Token.lean (Catalog.Tok, Catalog.Fork, Catalog.Tok.unroll, Catalog.Tok.induction, Catalog.Tok.depth, Catalog.Tok.Fits, Catalog.tokens, Catalog.offer, Catalog.Fork.proj, Catalog.Fork.inc)"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1e"
+     ],
+     "api": [
+      {
+       "name": "unroll",
+       "role": "universal property",
+       "statement": "tokens are in bijection with keys ⊔ (forks × {kernel, image}); children of distinct forks or sides differ, and no child is a seed"
+      },
+      {
+       "name": "induction / fold",
+       "role": "recursion",
+       "statement": "induction and recursion on tokens"
+      }
+     ],
+     "tests": [
+      {
+       "name": "fork without arguments",
+       "kind": "degenerate",
+       "statement": "n = 0: K, I empty codes; the children have depth 1, volume 0 and fit every m ≥ 0"
+      },
+      {
+       "name": "depth is a maximum",
+       "kind": "non-example",
+       "statement": "two arguments of depth 1 give depth 2; 1 + sum would give 3"
+      }
+     ]
+    },
+    {
+     "id": "1.2b",
+     "kind": "theorem",
+     "name": "Catalog.Fork.vol / Catalog.Tok.Fits.vol",
+     "statement": "The bundle shape of a fork has volume vol(K) + vol(I), at least the volume of each child; Fits_m(t) gives vol(t) ≤ m.",
+     "hypotheses": [
+      "t a token, m ∈ ℕ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GM/Token.lean (Catalog.Fork.vol, Catalog.Fork.vol_child_le, Catalog.Tok.Fits.vol)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.1b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.21",
+     "kind": "definition",
+     "name": "Test.Stitch",
+     "statement": "For tests X (ports P) and Y (ports Q) on Ω, the tests stitched from X and Y: the least family of tests at P containing (d + e, ℓ, f) whenever Can(X, (d, ℓ, f)) and ex(e, f) ≤ Y, containing 0, closed under sums and under passing to smaller tests.",
+     "hypotheses": [
+      "Ω a type; X, Y tests on Ω"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/LEX/Stitch.lean (Test.Stitch)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1"
+     ],
+     "api": [
+      {
+       "name": "Stitch.up",
+       "role": "monotonicity",
+       "statement": "stitching passes to larger X and Y"
+      },
+      {
+       "name": "Stitch.pull",
+       "role": "functoriality",
+       "statement": "T stitched from X, Y gives T∘g stitched from X∘g, Y∘g"
+      },
+      {
+       "name": "Stitch.shift",
+       "role": "shift",
+       "statement": "T shifted by d + e is stitched from X shifted by d and Y shifted by e"
+      },
+      {
+       "name": "Stitch.tap",
+       "role": "generator",
+       "statement": "ex(d, f) ≤ X, ex(e, f) ≤ Y, s ≤ d + e give ex(s, f) stitched"
+      },
+      {
+       "name": "Stitch.sum / Stitch.of_mem",
+       "role": "closure",
+       "statement": "finite sums stitch; a test all of whose one-read tests stitch stitches"
+      },
+      {
+       "name": "Stitch.left",
+       "role": "generator",
+       "statement": "T ≤ X and ex(0, f_r) ≤ Y for every read r give T stitched"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depths add",
+       "kind": "non-example",
+       "statement": "on Ω = {0, 1}, from ex(a, id) and ex(b, id): ex(a + b, id) is stitched, ex(a + b + 1, id) is not"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "Ctx.Reindex / Db.Invariant / Db.LocalCore / Db.Local",
+     "statement": "Reindexings of contexts; Invariant(p) (monotone under reveals(s) + t ≤ reveals(s′) + t′, invariant under reindexing); LocalCore(p, c) (zero at zero starts and test, stitching inequality with a cold block, cold scaling p(c, none, k·s, t retimed by k) = k·p(c, none, s, t) for k ≥ 0); Local(p, c, err) (LocalCore and p(c, none, s, 0) ≤ Σ s_i·rate_p(slot i) + err for |s_i| ≤ 1).",
+     "hypotheses": [
+      "p a table"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GM/Laws.lean (Ctx.Reindex, Db.Invariant, Db.LocalCore, Db.Local)"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.21"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero table",
+       "kind": "degenerate",
+       "statement": "p = 0 is Invariant, LocalCore and Local(err) for err ≥ 0; the constant table 1 is Invariant but violates the zero law"
+      },
+      {
+       "name": "scaling at k = 0",
+       "kind": "characterisation",
+       "statement": "for Invariant p with the zero law, p(c, none, 0, t retimed by 0) = 0 already"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "Block / Bundle / Db.full / Db.diff / Db.proj / Db.rebate / Db.minusK / Db.minusI",
+     "statement": "Blocks (context, starts, test) with cost_p(v, A), renaming, ⊔, Π, noop, nil, copies. Bundles x on α (slot list of keys with an isomorphism onto the bundle shape), x.ctx, turn, single, ⊔, Π, nil, fuse, stub, read, proj, the input of a fork. Prices full, diff (two occurrences), proj, rebate (Σ_v wt(v)·(cold − hot) at depth B), minusK, minusI.",
+     "hypotheses": [
+      "p a table"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/Block.lean; IV/Bundle.lean; IV/Bank.lean (Bundle.fuse, Block.copies); AP/Empty.lean (Bundle.stub); IV/Contract.lean (Catalog.Fork.input)"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.2",
+      "target:1.3"
+     ],
+     "api": [
+      {
+       "name": "Bundle.vol",
+       "role": "volume",
+       "statement": "vol(α) = Σ_j vol(shape(x.l(j)))"
+      },
+      {
+       "name": "rebate comparison",
+       "role": "compatibility",
+       "statement": "under LocalCore and B ≥ 0, cost(none, proj(x, 0, B)) = B·ent of the image component, so rebate is the rebate of PressureLawsAndTaggedPackets §1.7 of the request with depth B at every place"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two occurrences",
+       "kind": "non-example",
+       "statement": "diff(x, x) has 2·size(x.l) slots; the one-occurrence variant reads a constant and costs 0, contradicting wr(y) − we(y) ≤ diff(x, y) at a sound wallet"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "Scale / Scale.T / Scale.F / Scale.R",
+     "statement": "A scale: naturals J, l, G, M and reals B, L with 10^6 ≤ J ≤ l, l^32 ≤ L, L^32 ≤ G, G^64 ≤ M ≤ 2^J, 1 ≤ B ≤ l; disc = 1/l, slack(v) = 1/M + v/G, H = M^(J^4), dust = 1/H, fee(v) = dust + v/G^64, T = M^J, F = T^J, R = F^J.",
+     "hypotheses": [
+      "the scale inequalities"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/Scale.lean (Scale); IV/Spacing.lean (Scale.T, Scale.F, Scale.R)"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "a scale exists",
+       "kind": "computation",
+       "statement": "J = l = 2^30, L = 2^960, G = 2^30720, M = 2^1966080, B = 1; 1966080 ≤ 2^30"
+      },
+      {
+       "name": "J = 10^6",
+       "kind": "non-example",
+       "statement": "no scale: M ≥ J^65536 > 2^J since 65536·log₂(10^6) ≈ 1.306·10^6"
+      }
+     ]
+    },
+    {
+     "id": "1.5b",
+     "kind": "theorem",
+     "name": "Scale.H_eq / Scale.grain / Scale.H_pos / Scale.M_pos",
+     "statement": "1 ≤ B ≤ l ≤ L ≤ G ≤ G^3 ≤ M; l, L, G, M ≥ 10^6; M ≥ 2; T ≥ M^(10^6), F ≥ T^(10^6), R ≥ F^(10^6), H ≥ R^(10^6); H = R^J; H, M, L, B > 0; dust ≥ 0 and fee(v) ≥ 0 for v ≥ 0.",
+     "hypotheses": [
+      "a scale"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/Spacing.lean (Scale.H_eq, Scale.grain, Scale.H_pos, Scale.M_pos, Scale.L_pos, Scale.B_pos)"
+     },
+     "prerequisites": [
+      "target:1.5",
+      "mathlib:pow_le_pow_right₀"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "exponents",
+       "kind": "computation",
+       "statement": "M = 2, J = 2: T = 4, F = 16, R = 256, R^J = 65536 = M^(J^4)"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "Roll / Coupon / Coupon.pad / Coupon.ask / Palette",
+     "statement": "Rolls (finite nonempty Ω with a fair bit, 2·E f(β) = f(0) + f(1)); coupons (src, fog, noise bundle, dst(t), test_t ∈ Hom(src × fog, dst t), S) with products and the padding coupon; ask(d, ρ, p, x) = E_t ent of the coupon's measurement; palettes (grid, catalog, clock, scale, primitive rates and costs in [0, M^4], a roll, accept containing pads of volume ≤ M, wt ≥ 0 with Σ wt ≤ l, vol(shape k) ≤ M, zero keys of every shape of volume ≤ M, accepted coupons with vol(src) ≤ M, ≤ M noise keys, |S| ≤ M^5).",
+     "hypotheses": [
+      "the palette conditions"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/Palette.lean (Roll, Coupon, Coupon.pi, Coupon.pad, Coupon.ask, Palette)"
+     },
+     "prerequisites": [
+      "target:1.1e",
+      "target:1.4",
+      "mathlib:Finset.expect"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fair bit",
+       "kind": "non-example",
+       "statement": "Ω = {0, 1, 2}, β = [t = 0]: 2E f(β) = 2/3 ≠ 1 = f(0) + f(1) for f the indicator of 1; Ω = {0, 1} with β = id is fair"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "Palette.Contract",
+     "statement": "Good tokens, forks and lots, menus, extras, fitting, Clamp; Blanket, Prices, Cut; trades reset/split/cash with inputs, outputs, payout, payoff, volume and Honest; Cap; joints and Adds; tickets and Holds. The contract of (P, E): every finite set of at most M tickets has a table p and heights h with Blanket(p), Cap(h) and Holds(E, p, h, q) for all its tickets.",
+     "hypotheses": [
+      "P a palette, E an extra"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/Contract.lean (Palette.Good, Palette.Menu, Palette.Blanket, Palette.Prices, Palette.Cut, Palette.Trade, Palette.Trade.Honest, Palette.Cap, Palette.Joint, Palette.Ticket, Palette.Holds, Palette.Contract)"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "target:1.2",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:1.6",
+      "mathlib:convexHull"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty set of tickets",
+       "kind": "degenerate",
+       "statement": "h = 0 is capped; the zero table is blanket exactly when every primitive rate is ≤ 1/M"
+      },
+      {
+       "name": "idle trade",
+       "kind": "computation",
+       "statement": "reset(nil, nil) is honest exactly when −2L·diff_p(nil, nil) ≤ 1/M"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Bookkeeping",
+   "targets": [
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "SlotList.bag / dot / sum bounds / goodness bounds",
+     "statement": "Additivity of size and Σ_l over juxtapositions, bags of slot lists (bag equality iff a slot-preserving bijection of indices, every multiset a bag), dot(f)(b) with its additivity, linearity and monotonicity, the bounds of sums by #ι·r, and the bounds on good tokens, lots, forks and trades (Σ vol ≤ M^2 on a good lot, 0 ≤ vol(t) ≤ M^2 for trades, each block of a joint ≤ M^5 slots).",
+     "hypotheses": [
+      "none beyond the definitions"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AP/Slots.lean; AP/Spine.lean; AP/Dot.lean; AP/Sums.lean; AP/Good.lean"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "target:1.2",
+      "target:1.7",
+      "mathlib:Multiset",
+      "mathlib:Finset.sum_le_card_nsmul",
+      "mathlib:Finset.abs_sum_le_sum_abs"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "volume bound attained",
+       "kind": "computation",
+       "statement": "M seeds of volume M give Σ vol = M^2"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "Block.Same / Pile / Ctx.tap / Bundle.diff_tap / Bundle.rewire",
+     "statement": "Reindexings compose, invert and form products; Same (A ~ B) is an equivalence compatible with ⊔, Π and renamings, preserving bags and the cost of Invariant tables, with commutativity, associativity and units; piles form a commutative monoid; the tap identities; the Same identities of diff, proj, minusK on fusions and stubs; rewiring of bundles with equal bags.",
+     "hypotheses": [
+      "Invariant(p) for the cost statement"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AP/Reindex.lean; AP/Same.lean; AP/Pile.lean; AP/Functor.lean; AP/Tap.lean; AP/Mix.lean; AP/Distribute.lean; AP/Fusion.lean; AP/Empty.lean; AP/Wiring.lean"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "target:1.3",
+      "target:1.4",
+      "target:2.8",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "mathlib:Quotient"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depths distinguished",
+       "kind": "non-example",
+       "statement": "(c, 0, ex(1, sym)) and (c, 0, ex(2, sym)) on one two-letter slot are not ~"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "Tape / LocalCore.merge / unmix / LocalCore.dpi / Clamp lemmas",
+     "statement": "Tapes, scenes and fares; the order facts of scenes; stitching of steps, zeros and taps, unmixing; fares under LocalCore (stitch inequality, zero, cold scaling of steps and taps) and monotonicity under Invariant; data processing fare(v, tap_c(a, z) ⊔ 0_d) ≤ fare(v, tap(a, f)) + fare(none, tap(a, g)) + fare(none, 0_c ⊔ step_d(−a)); clamps.",
+     "hypotheses": [
+      "LocalCore(p, c ⊔ d) for (d)–(e); a ≥ 0; the determination hypotheses on f, g, z"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AP/Tape.lean; AP/Scene.lean; AP/DPI.lean (tap_pair, unmix, LocalCore.dpi); AP/Clamp.lean; PR/Marginal.lean (Clamp.mono, Clamp.map)"
+     },
+     "prerequisites": [
+      "target:1.21",
+      "target:1.3",
+      "target:1.4",
+      "target:2.9",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "unmixing needs its second condition",
+       "kind": "non-example",
+       "statement": "f(u) = u₁, h = id, a > 0: stitched reads separating u₂ have depth ≤ −a < 0, so the target scene is not stitched"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Wallets and wallet banks",
+   "targets": [
+    {
+     "id": "3.11",
+     "kind": "definition",
+     "name": "Palette.Stamp / Palette.Port / Palette.Wallet / Wallet.Has / Wallet.Move / Wallet.Mint / Wallet.quotes",
+     "statement": "Stamps (id, optional source key, hero flag, rate, error ≥ 0), ports, the wallet catalog, suppliers and supply, wrate, werr, toll, bill, wr, we, one(s, α), masks; wallets (shelf counts, ink, spent, a table q, wire prices), bills, needs and Has, cold blocks, Move, Mint, warm-ups and quotes.",
+     "hypotheses": [
+      "P a palette"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/Wallet.lean"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.6",
+      "target:1.7",
+      "target:2.8"
+     ],
+     "api": [
+      {
+       "name": "needs / Has calculus",
+       "role": "availability",
+       "statement": "needs additive and ≤ size; Has passes to smaller bags and factors; Has(l), Has(l′) with no shared non-native port give Has(l ⊔ l′); native lists always available; Move(w, l, w′) and Has(w, l ⊔ l′) give Has(w′, l′); native ports are not heroes; port_μ(seed k) is the supplier of k"
+      }
+     ],
+     "tests": [
+      {
+       "name": "shared port",
+       "kind": "non-example",
+       "statement": "shelf(k) = 1, l = l′ = single(key k): Has(l), Has(l′) but needs(l ⊔ l′, k) = 2"
+      },
+      {
+       "name": "native ports",
+       "kind": "degenerate",
+       "statement": "n copies of a supplier port are available at every wallet"
+      }
+     ]
+    },
+    {
+     "id": "3.11d",
+     "kind": "theorem",
+     "name": "needs_prod / Has.combine / Move.survive",
+     "statement": "The calculus of needs and Has of 3.11(d).",
+     "hypotheses": [
+      "w a wallet"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "AP/WalletSlots.lean"
+     },
+     "prerequisites": [
+      "target:3.11",
+      "target:2.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.12",
+     "kind": "definition",
+     "name": "Wallet.Production / Wallet.Execution / Wallet.Sound / Palette.Bank",
+     "statement": "Blueprints, loss and fines; Production and Execution; the twelve laws Sound(E, w) (spent, ink, invariant, core, noop, rate, cap, diag, wire_nil, wire_pi, cash, honors); the wallet bank (good, start, sound, peel, produce, execute).",
+     "hypotheses": [
+      "P a palette, E an extra"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/Bank.lean (Palette.Wallet.blueprint, Palette.Wallet.loss, Palette.Wallet.fines, Palette.Wallet.Production, Palette.Wallet.Execution, Palette.Wallet.Sound, Palette.Bank)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:1.6",
+      "target:1.7",
+      "target:3.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "additive tables",
+       "kind": "computation",
+       "statement": "cold(copies(A, n)) = n·cold(A) gives loss = 0 for n ≥ 2"
+      },
+      {
+       "name": "complementary rates",
+       "kind": "characterisation",
+       "statement": "kernel rate wr(x) − proj_q(x) plus image rate proj_q(x) is wr(x)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Books and threats",
+   "targets": [
+    {
+     "id": "4.14",
+     "kind": "definition",
+     "name": "Palette.Cabinet / Palette.Book / Book.Quoted / Book.Solved",
+     "statement": "Cabinets (≤ T^3 good tokens closed downward), books (cabinet, ≤ M joints, a nonempty set of ≤ M^2 trades inside the cabinet), knowledge and visibility, Quoted(E, p), Solved(E).",
+     "hypotheses": [
+      "P a palette, E an extra"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/Book.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.7",
+      "target:2.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.14c",
+     "kind": "theorem",
+     "name": "Filing.one / Filing.cabinet",
+     "statement": "Every good token of depth ≤ d lies in a downward closed set of ≤ (M^2)^d good tokens; every set of ≤ T good tokens lies in a cabinet.",
+     "hypotheses": [
+      "tokens good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/Filing.lean (Filing.one, Filing.cabinet)"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "target:1.2",
+      "mathlib:Finset.card_biUnion_le"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "depth one",
+       "kind": "computation",
+       "statement": "n ≤ M seed arguments and two children: n + 2 ≤ M^2"
+      }
+     ]
+    },
+    {
+     "id": "4.14d",
+     "kind": "theorem",
+     "name": "Palette.of_books",
+     "statement": "If every book of P is Solved(E), the contract of (P, E) holds.",
+     "hypotheses": [
+      "every book solved"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/BookReduction.lean (Filing.Licensed, Palette.of_books)"
+     },
+     "prerequisites": [
+      "target:4.14c",
+      "target:1.7",
+      "target:2.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty ticket set",
+       "kind": "degenerate",
+       "statement": "the book has an empty cabinet, no joints and the idle trade"
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "Palette.Small / Palette.Probe / Trade.atom / atoms",
+     "statement": "Small slot lists and probes; atoms of trades (diff(x, y), proj(input f, 0, B), nil) and parts of joints; #atoms(v) ≤ M^3; every atom is a probe; products of atoms fit and have ≤ #ι·M^5 slots.",
+     "hypotheses": [
+      "a cabinet, a book"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IV/Probe.lean; IV/Atom.lean"
+     },
+     "prerequisites": [
+      "target:4.14",
+      "target:1.7",
+      "target:2.8",
+      "target:2.9",
+      "target:2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cash atom",
+       "kind": "degenerate",
+       "statement": "a book with one cash trade has atoms(v) = {nil}"
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "Palette.frequencies",
+     "statement": "For ι finite nonempty and s ⊆ ℝ^ι convex with no point all of whose coordinates are negative, some probability vector p has Σ_i p_i·x_i ≥ 0 for every x ∈ s. Statement (1) of the section added to ConvexAnalysisAndDuality Layer 1.",
+     "hypotheses": [
+      "ι finite nonempty",
+      "s convex",
+      "no point of s with all coordinates < 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GA/Sep.lean (Palette.frequencies)"
+     },
+     "prerequisites": [
+      "gap:convex-set-alternatives"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "boundary point",
+       "kind": "computation",
+       "statement": "s = {(−1, 0)}: p = (0, 1) gives 0; no p gives a positive value"
+      },
+      {
+       "name": "convexity needed",
+       "kind": "non-example",
+       "statement": "s = {(−2, 1), (1, −2)}: no probability vector works, and the hull contains (−1/2, −1/2)"
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "definition",
+     "name": "Trade.excess / Book.Basket / Book.Play / Play.Threat",
+     "statement": "debt and excess of trades; baskets (slow jobs, fast jobs, sales), count, total, bulk; plays (T ≤ count ≤ 2T), debts, earnings and threats.",
+     "hypotheses": [
+      "a book, an extra"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GA/Excess.lean; GA/Basket.lean; GA/Play.lean"
+     },
+     "prerequisites": [
+      "target:1.7",
+      "target:4.14",
+      "target:2.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.17a",
+     "kind": "theorem",
+     "name": "Blanket.payoff / Cap.bound / Trade.excess_low",
+     "statement": "Under Blanket: |ent|, |rkey|, |diff|, |ask| ≤ M^20, |Σ_l rkey| ≤ M^21, |rebate|, |payoff| ≤ M^24; under Cap: Σ_l h ≤ M^4; under both excess ≥ −M^30; Honest iff excess ≤ 0; |Σ_v wt(v) f(v)| ≤ l·r.",
+     "hypotheses": [
+      "Blanket(p), Cap(h)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GA/Excess.lean"
+     },
+     "prerequisites": [
+      "target:4.17",
+      "target:2.10",
+      "target:1.5b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.17b",
+     "kind": "theorem",
+     "name": "Blanket.blend / Book.Quoted.blend / Trade.excess_blend",
+     "statement": "Blanket, Local, Prices, Cut, Adds, Cap and Quoted pass to convex combinations of (p, h), (q, k), and excess is affine; averages: |E f| ≤ r, product averages iterate, resampling one coordinate, telescoping, averages of points of a convex set lie in it.",
+     "hypotheses": [
+      "a, b ≥ 0, a + b = 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "QU/Mix.lean; QU/Convex.lean; QU/Expect.lean"
+     },
+     "prerequisites": [
+      "target:4.17",
+      "mathlib:Finset.abs_expect_le",
+      "mathlib:Finset.expect_product",
+      "mathlib:Finset.sum_range_sub",
+      "mathlib:Convex.sum_mem",
+      "mathlib:convexHull"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "affine excess",
+       "kind": "computation",
+       "statement": "excess −1 and 3 at the ends give 1 at the midpoint"
+      }
+     ]
+    },
+    {
+     "id": "4.17c",
+     "kind": "theorem",
+     "name": "Basket.partition / Play.bulk_low / Play.bulk_high",
+     "statement": "Every multiset of trades of the book is that of a basket; a play has pools ≤ 2T, total(vol) ≤ bulk, T/M ≤ bulk, 1 ≤ bulk ≤ T^2, total(f) ≤ count·r for f ≤ r.",
+     "hypotheses": [
+      "a play"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GA/Basket.lean; GA/Play.lean"
+     },
+     "prerequisites": [
+      "target:4.17",
+      "target:2.8"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.17d",
+     "kind": "theorem",
+     "name": "Book.dual / Book.round_dual / Book.threat",
+     "statement": "If the book is not Solved(E): (i) weights w ≥ 0, Σ w = 1, with Σ w_t·excess ≥ 0 for all Quoted p and Cap h; (ii) a multiset of T to 2T trades with total excess ≥ −M^32 for all such p, h; (iii) a play that is a threat.",
+     "hypotheses": [
+      "the book is not solved"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "GA/Draft.lean (Book.dual, Book.round_dual, Book.excess_eq, Book.threat)"
+     },
+     "prerequisites": [
+      "target:4.16",
+      "target:4.17a",
+      "target:4.17b",
+      "target:4.17c",
+      "target:4.15",
+      "mathlib:Nat.ceil",
+      "mathlib:Nat.ceil_lt_add_one"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rounding",
+       "kind": "computation",
+       "statement": "weights (1/3, 2/3), T = 3: multiplicities (1, 2), total 3"
+      },
+      {
+       "name": "margin",
+       "kind": "computation",
+       "statement": "T/(2M) = M^(J−1)/2 ≥ M^32; a basket of count M^32 falls short"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Price lemmas at a sound wallet",
+   "targets": [
+    {
+     "id": "5.18",
+     "kind": "theorem",
+     "name": "cold_sub / cold_pi / sum_compare / step_range / tap_upper / ent_full / marginal / Rate lemmas",
+     "statement": "At a sound wallet, with joint availability: cost of nil 0, equal costs under ~, zero tapes drop; cold subadditivity and the comparison principle; bounds for blank and step fares; tap bounds, ent bounds, |full − wr| ≤ we, |rate − wrate| ≤ werr, rate ≥ 0; marginal bounds for clamped blocks; nonnegativity and additivity of werr, toll, bill, wr, we.",
+     "hypotheses": [
+      "Sound(E, w)",
+      "the named blocks jointly available"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "PR/Bounds.lean; PR/Blank.lean; PR/Marginal.lean; PR/Rate.lean"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "target:3.11",
+      "target:3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one slot",
+       "kind": "computation",
+       "statement": "a·r − |a|·ε ≤ fare(none, step a) ≤ a·r + |a|·ε; 0 at a = 0"
+      },
+      {
+       "name": "sign of a",
+       "kind": "non-example",
+       "statement": "for a = −1 the upper bound is −r + ε, not −r − ε"
+      }
+     ]
+    },
+    {
+     "id": "5.19",
+     "kind": "theorem",
+     "name": "Sound.exchange / Sound.contaminate / Sound.diff_lower / Sound.fog / Sound.ask / Sound.ask_pi",
+     "statement": "Exchange; contamination with wr(y) − we(y) ≤ diff(x, y) and the projection bound; fog; asks under substitution and subadditivity of joint asks.",
+     "hypotheses": [
+      "Sound(E, w)",
+      "joint availability",
+      "the determination hypotheses",
+      "a ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "PR/Exchange.lean; PR/Fog.lean; PR/BatchAsk.lean; PR/Discrepancy.lean (Sound.proj_exchange)"
+     },
+     "prerequisites": [
+      "target:2.9",
+      "target:2.10",
+      "target:5.18"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "a port against itself",
+       "kind": "computation",
+       "statement": "r − ε ≤ diff(one t, one t) ≤ r + G·(ε + fee(vol t)) with diag"
+      }
+     ]
+    },
+    {
+     "id": "5.20",
+     "kind": "definition",
+     "name": "Wallet.delta / Wallet.risk",
+     "statement": "delta(x, y) = 2·diff(x, y) − wr x − wr y + 10·(we x + we y); risk(b, k, i) = 2·minusK(b, k) + 2·wire(b, i) − wr b − wr k − wr i.",
+     "hypotheses": [
+      "w a wallet"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "PR/Discrepancy.lean (Wallet.delta); PR/Risk.lean (Wallet.risk)"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "target:3.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.20b",
+     "kind": "theorem",
+     "name": "Sound.delta_nn / Sound.delta_ge / Sound.delta_comm / Sound.rebate_nn / Sound.rebate_exchange / Sound.delta_pi / Sound.risk_pi / Sound.proj_empty / Sound.risk_stub",
+     "statement": "delta ≥ 0, symmetric, ≥ diff − wr y + we y; rebate ≥ 0 and rebate(B, y) ≤ rebate(B, x) + l^2·delta(x, y); delta and risk subadditive over products and fusions; proj of an empty image 0; risk(stub a, b, nil) ≤ delta(a, b).",
+     "hypotheses": [
+      "Sound(E, w)",
+      "availability as stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "PR/Discrepancy.lean; PR/Risk.lean"
+     },
+     "prerequisites": [
+      "target:5.20",
+      "target:5.18",
+      "target:5.19",
+      "target:2.9",
+      "target:3.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "buffers",
+       "kind": "computation",
+       "statement": "delta(one s, one s) ≥ 18ε while 2·diff − 2r ≥ −2ε only"
+      }
+     ]
+    },
+    {
+     "id": "5.20d",
+     "kind": "theorem",
+     "name": "Execution.delta",
+     "statement": "For any wallets, Execution(w, a, b, k, i, w′, alt, s) gives delta_w′(one(s, K × I), k ⊔ i) ≤ delta_w(a, b) + (risk_w(b, k, i) − 2·proj_alt(b)) + G^2·(we a + we b + we(k ⊔ i) + fee(vol(K × I))).",
+     "hypotheses": [
+      "Execution(w, a, b, k, i, w′, alt, s)",
+      "G ≥ 12 (from the scale)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "PR/Risk.lean (Execution.delta)"
+     },
+     "prerequisites": [
+      "target:5.20",
+      "target:3.12",
+      "target:1.5b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "G = 11 versus 12",
+       "kind": "non-example",
+       "statement": "the fee coefficient G^2 − 12G is −11 at G = 11 and 0 at G = 12"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.6"
+   ],
+   "what": "ports, reads, tests, Can, determination, the order ≤ with reflexivity, S ≤ S + T, pull-backs and lower depths; §1.7 compared only"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "clause (o): the calculus of ≤ (transitivity, 0 ≤ T, the sum rule, shifts, ex(d, f) ≤ T iff T determines f at depth d)"
+  },
+  {
+   "roadmap": "ConvexAnalysisAndDuality",
+   "sections": [
+    "Layer 1"
+   ],
+   "what": "the alternatives for convex sets, a section this roadmap adds at the end of Layer 1 (gap convex-set-alternatives)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartII",
+   "what": "the inventory theorem from 1.7, 3.12, 4.14, 4.17 and Layer 5; the working scales of 1.5"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIII",
+   "what": "expeditions on the vocabulary of Layers 1–3"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIV",
+   "what": "the wallet bank of a ready expedition (1.4, 1.5, 3.11, 3.12)"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "what": "shapes, tokens, scales, coupons, palettes and the contract (1.1–1.7); its Parts II–V likewise, Part V applying the inventory theorem"
+  },
+  {
+   "roadmap": "GlobalAndLocalRegisters",
+   "what": "vocabulary of Layers 1–2 (also its Parts III–V)"
+  },
+  {
+   "roadmap": "InterpolationAtRetainedPlaces",
+   "what": "vocabulary of Layers 1–2 (also its Parts II–III)"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "vocabulary of Layers 1–2"
+  },
+  {
+   "roadmap": "SimultaneousNearMinimizers",
+   "what": "statement (2) of the section added to ConvexAnalysisAndDuality Layer 1"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "convex-set-alternatives",
+   "title": "Alternatives for convex sets",
+   "neededBy": [
+    "4.16",
+    "4.17d"
+   ],
+   "detail": "ConvexAnalysisAndDuality, new section §1.5 at the end of Layer 1 (after §1.4, Linear alternatives). Let ι be a finite nonempty set, ⟨p, x⟩ = Σ_i p_i·x_i, a probability vector p with p_i ≥ 0 and Σ p_i = 1. (1) If a convex s ⊆ ℝ^ι has no point all of whose coordinates are negative, some probability vector p has ⟨p, x⟩ ≥ 0 for all x ∈ s. (2) If a compact convex K ⊆ ℝ^ι has no point all of whose coordinates are nonpositive, some probability vector p has ⟨p, x⟩ > 0 for all x ∈ K. Route (T1 from Mathlib): (1) s empty trivial; else geometric_hahn_banach_open separates the open convex N = {x < 0} from s by f, u with f < u on N, f ≥ u on s; continuity gives f ≤ u on {x ≤ 0}, so u ≥ 0 and g_i = f(e_i) ≥ 0 (else a = (u + 1)/g_i < 0 gives f(a e_i) = u + 1 with a e_i ≤ 0); f = Σ g_i x_i, Σ g_i > 0 (else f = 0 and 0 = f(−1) < u ≤ 0); p = g/Σ g. (2) K empty trivial; else geometric_hahn_banach_compact_closed with Q = {x ≤ 0} gives f, u < v, f < u on K, f > v on Q, v < 0 as 0 ∈ Q; g = −f is > 0 on K, < −v on Q, so g(e_i) ≥ 0, g ≠ 0, p = (g(e_i))/Σ g(e_i). Classification: for s the image of A, (1) gives Aᵀp = 0 (Gordan's alternative as §1.4 names it, Tau Ceti TauCeti.exists_forall_dual_pos_iff); (2) is its strict form. Check: s = {(−1, 0)}: (1) gives p = (0, 1) with value 0, no p gives a positive value, (2) does not apply. Needs: Mathlib geometric_hahn_banach_open, geometric_hahn_banach_compact_closed. Consumers: this roadmap 4.16, 4.17(d)(i) for (1); SimultaneousNearMinimizers for (2).",
+   "needs": "A separation of a convex set in ℝ^ι from the open negative orthant by a probability vector, with the strict form for compact convex sets and the closed orthant.",
+   "supplier": "ConvexAnalysisAndDuality",
+   "section": "Layer 1: convex sets and cones"
+  }
+ ]
+}
