@@ -8,7 +8,7 @@ The headline theorems:
 - *Reduction to books.* For every palette P and extra E, if every book of P is solved, the contract of (P, E) holds.
 - *The threat of an unsolved book.* If a book is not solved, some multiset of between T and 2T of its trades has total payoff exceeding its total height debt by at least its bulk divided by G², for every table that quotes the book and every capped height function.
 - *Discrepancy through an execution.* For any wallets w, w′, alt and stamp s with Execution(w, a, b, k, i, w′, alt, s), the discrepancy of the minted port against k ⊔ i at w′ is at most the discrepancy of a against b at w, plus the risk of (b, k, i) at w, less twice the projection price of b at alt, plus G² times the errors of a, b, k, i and the fee of the volume of K × I.
-- *Counting.* An injective homomorphism of shapes has, colour by colour, at least as many slots in its target as in its source; more generally, with a finite alphabet of at least two elements for each colour, every injective map of signals that commutes with the colour projections does.
+- *Counting.* An injective homomorphism of shapes has, colour by colour, at least as many slots in its target as in its source; more generally, when the signals of each colour take values in a finite abelian group with at least two elements, every injective map of signals that commutes with the colour projections (keeping the coordinates of one colour and setting the others to zero) does.
 
 PressureLawsAndTaggedPackets supplies reads, tests and the order on tests, and PressureLawsAndTaggedPacketsPartIV the calculus of that order. ConvexAnalysisAndDuality receives from this roadmap the alternative for convex sets (a convex set avoiding the open negative orthant is separated from it by a probability vector), which carries the threat of an unsolved book. SimultaneousFeasibilityOfPricesPartII seals the wallet bank against every threat and so proves the inventory theorem.
 
@@ -37,6 +37,7 @@ Below, Layer 1 states the vocabulary and the inventory contract, with the stitch
 - **Scales.** J, l, G, M, B, L and the derived numbers disc, slack, H, dust, fee, T, F, R are those of the scale of the palette in use (1.5). Every denominator in the definitions (1/l, 1/M, v/G, 1/H, v/G^64) is a positive number of the scale.
 - **Junk values.** In loss (3.12(a)), n − 2 is subtraction of natural numbers; loss is used with n ≥ 2 only. copies(A, 0) is the empty product, ~ nil. The maximum over the empty family of argument depths of a fork is 0.
 - **Two banks.** "Bank" is the wallet bank of 3.12(e), a structure carrying data. The bank of an arena of the activation-inequality family of the same collection (ActivationOfProjectedProducts) is an unrelated inequality on arenas, and the bank of OAI26TSF Definition 8.3 (p. 168) is a finite set of multiplier labels; neither occurs here.
+- **Names used elsewhere.** Stamps, tapes, menus, tickets, books, tolls, bills and the predicate Has are defined here (1.7, 2.10, 3.11, 4.14) and mean only that; PressureLawsAndTaggedPackets, PressureLawsAndTaggedPacketsPartII and PressureLawsAndTaggedPacketsPartXI use some of these words for other objects (among them tickets that are exact tests at the archimedean places, tapes of extras or of shots, menus of cards, tolls of inner data and stamps of maps), none of which occurs here.
 - **Witnesses of the conventions.**
   - *A scale exists.* J = l = 2^30, L = l^32 = 2^960, G = L^32 = 2^30720, M = G^64 = 2^1966080 and B = 1 satisfy every inequality of 1.5(a), M ≤ 2^J because 1966080 ≤ 2^30 = 1073741824. With J = 10^6 there is no scale, whatever l: M ≥ G^64 ≥ L^2048 ≥ l^65536 ≥ J^65536, and 65536·log₂(10^6) ≈ 1.3·10^6 > 10^6, so M > 2^J.
   - *The fair bit.* The roll Ω = {0, 1} with β the identity has 2·E_t f(β t) = f(0) + f(1). The roll Ω = {0, 1, 2} with β(t) = 1 for t = 0 and 0 otherwise is not fair: for f the indicator of 1 the left side is 2/3 and the right side 1.
@@ -182,7 +183,7 @@ Route (T1). l ≥ J ≥ 10^6 ≥ 1, so L ≥ l^32 ≥ l, G ≥ L^32 ≥ L and M 
 
 *Needs:* Mathlib `pow_le_pow_right₀`.
 
-Locators: OAI26lib IV/Scale.lean (Scale, Scale.disc, Scale.slack, Scale.H, Scale.dust, Scale.fee); IV/Spacing.lean (Scale.T, Scale.F, Scale.R, Scale.H_eq, Scale.grain, Scale.H_pos, Scale.M_pos, Scale.L_pos, Scale.B_pos). OAI26TSF Section 9.2 (p. 237) fixes M = exp(d^0.001), L = e_16, δ = 1/e_15 and lets d → ∞; a scale replaces that choice (3.13).
+Locators: OAI26lib IV/Scale.lean (Scale, Scale.disc, Scale.slack, Scale.H, Scale.dust, Scale.fee); IV/Spacing.lean (Scale.T, Scale.F, Scale.R, Scale.H_eq, Scale.grain, Scale.H_pos, Scale.M_pos, Scale.L_pos, Scale.B_pos); proved in the collection's Lean development. OAI26TSF Section 9.2 (p. 237) fixes M = exp(d^0.001), L = e_16, δ = 1/e_15 and lets d → ∞; a scale replaces that choice (3.13).
 
 *Status:* definitions and T1.
 
@@ -264,7 +265,7 @@ Route (T1). (a)–(c) unfold to finite sums and multisets. (d) A good token has 
 
 *Needs:* §§1.1, 1.2 and 1.7; Mathlib `Multiset`, `Finset.sum_le_card_nsmul`, `Finset.abs_sum_le_sum_abs`.
 
-Locators: OAI26lib AP/Slots.lean (SlotList.size_prod, SlotList.total_prod, SlotList.bag, SlotList.bag_eq_iff, SlotList.ofBag, SlotList.total_bound); AP/Spine.lean; AP/Dot.lean (dot, dot_add, dot_const, dot_bag, dot_le, dot_nn, dot_mono); AP/Sums.lean (sum_bound, abs_sum_bound, sum_err, sum_add_err, abs_total_bound, total_err); AP/Good.lean (good_seed, good_child, GoodFork.n, GoodFork.vol, GoodLot.vol, Trade.in_good, Trade.out_good, Trade.vol_le, Trade.idle).
+Locators: OAI26lib AP/Slots.lean (SlotList.size_prod, SlotList.total_prod, SlotList.bag, SlotList.bag_eq_iff, SlotList.ofBag, SlotList.total_bound); AP/Spine.lean; AP/Dot.lean (dot, dot_add, dot_const, dot_bag, dot_le, dot_nn, dot_mono); AP/Sums.lean (sum_bound, abs_sum_bound, sum_err, sum_add_err, abs_total_bound, total_err); AP/Good.lean (good_seed, good_child, GoodFork.n, GoodFork.vol, GoodLot.vol, Trade.in_good, Trade.out_good, Trade.vol_le, Trade.idle); proved in the collection's Lean development.
 
 *Status:* T1.
 
@@ -289,7 +290,7 @@ Route (T1). Unfold; the cost is invariant under ~ by both laws of Invariant (rei
 
 *Needs:* §§1.1, 1.3, 1.4 and 2.8; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1; Mathlib `Quotient`.
 
-Locators: OAI26lib AP/Reindex.lean; AP/Same.lean (Block.Same, Block.Same.cost, Block.Same.prod_comm, Block.Same.prod_assoc, Block.Same.prod_nil, Block.Same.nil_prod); AP/Pile.lean (Pile, Block.pile, Block.Same.pi); AP/Functor.lean; AP/Tap.lean (Ctx.tap, Block.Same.tap, Block.Same.tap_fst, Block.Same.tap_snd, Block.Same.tap_noop, Block.Same.tap_prod, Block.Same.tap_pi); AP/Mix.lean (Bundle.Delta, Bundle.diff_tap, Bundle.diff_comm, Db.Invariant.diff_comm); AP/Distribute.lean; AP/Fusion.lean (Bundle.diff_pi, Bundle.proj_fuse, Bundle.minusK_fuse); AP/Empty.lean (Bundle.proj_empty, Bundle.minusK_stub); AP/Wiring.lean (Bundle.rewire, Bundle.relocate).
+Locators: OAI26lib AP/Reindex.lean; AP/Same.lean (Block.Same, Block.Same.cost, Block.Same.prod_comm, Block.Same.prod_assoc, Block.Same.prod_nil, Block.Same.nil_prod); AP/Pile.lean (Pile, Block.pile, Block.Same.pi); AP/Functor.lean; AP/Tap.lean (Ctx.tap, Block.Same.tap, Block.Same.tap_fst, Block.Same.tap_snd, Block.Same.tap_noop, Block.Same.tap_prod, Block.Same.tap_pi); AP/Mix.lean (Bundle.Delta, Bundle.diff_tap, Bundle.diff_comm, Db.Invariant.diff_comm); AP/Distribute.lean; AP/Fusion.lean (Bundle.diff_pi, Bundle.proj_fuse, Bundle.minusK_fuse); AP/Empty.lean (Bundle.proj_empty, Bundle.minusK_stub); AP/Wiring.lean (Bundle.rewire, Bundle.relocate); proved in the collection's Lean development.
 
 *Status:* T1.
 
@@ -320,7 +321,7 @@ Route (T1).
 
 *Needs:* §§1.21, 1.3, 1.4 and 2.9; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1.
 
-Locators: OAI26lib AP/Tape.lean (Tape, Tape.scene, Tape.blank, Tape.step, Tape.play, Tape.tap, Tape.fare, Invariant.fare_mono, LocalCore.merge, LocalCore.fare_zero, LocalCore.fare_step, LocalCore.fare_tap); AP/Scene.lean (reveals_mono, step_le, prod_stitch, step_stitch, stitch_zero, zero_stitch, tap_stitch, clamp_lower, clamp_upper); AP/DPI.lean (tap_pair, unmix, LocalCore.dpi); AP/Clamp.lean; PR/Marginal.lean (Clamp.mono, Clamp.map). OAI26TSF: (e) corresponds to (9.2) (p. 247), stated there for sums with a translator.
+Locators: OAI26lib AP/Tape.lean (Tape, Tape.scene, Tape.blank, Tape.step, Tape.play, Tape.tap, Tape.fare, Invariant.fare_mono, LocalCore.merge, LocalCore.fare_zero, LocalCore.fare_step, LocalCore.fare_tap); AP/Scene.lean (reveals_mono, step_le, prod_stitch, step_stitch, stitch_zero, zero_stitch, tap_stitch, clamp_lower, clamp_upper); AP/DPI.lean (tap_pair, unmix, LocalCore.dpi); AP/Clamp.lean; PR/Marginal.lean (Clamp.mono, Clamp.map); proved in the collection's Lean development. OAI26TSF: (e) corresponds to (9.2) (p. 247), stated there for sums with a translator.
 
 *Status:* T1.
 
@@ -353,7 +354,7 @@ Route (T1). Counting occurrences: needs(l ⊔ l′, k) = needs(l, k) + needs(l�
 
 *Needs:* §§1.4, 1.6, 1.7 and 2.8.
 
-Locators: OAI26lib IV/Wallet.lean (Palette.Stamp, Palette.Port, Palette.W, Palette.supplier, Palette.supply, Palette.Port.Native, Palette.wrate, Palette.werr, Palette.toll, Palette.Lot.bill, Palette.wr, Palette.we, Palette.Stamp.one, Palette.Mask, Palette.Mask.play, Palette.Mask.portfolio, Palette.Wallet, Palette.Bill, Palette.Bill.fee, Palette.Wallet.needs, Palette.Wallet.Has, Palette.Wallet.cold, Palette.Wallet.Move, Palette.Wallet.Mint, Palette.Wallet.back, Palette.Wallet.quotes); AP/WalletSlots.lean (needs_prod, needs_pi, needs_count, needs_le_size, Has.sub, Has.of_bag, Has.left, Has.right, Has.swap, Has.combine, has_native, Has.fresh, Has.slot, Move.survive, Port.Native.hero, Port.not_native_of_source, Mask.port_seed).
+Locators: OAI26lib IV/Wallet.lean (Palette.Stamp, Palette.Port, Palette.W, Palette.supplier, Palette.supply, Palette.Port.Native, Palette.wrate, Palette.werr, Palette.toll, Palette.Lot.bill, Palette.wr, Palette.we, Palette.Stamp.one, Palette.Mask, Palette.Mask.play, Palette.Mask.portfolio, Palette.Wallet, Palette.Bill, Palette.Bill.fee, Palette.Wallet.needs, Palette.Wallet.Has, Palette.Wallet.cold, Palette.Wallet.Move, Palette.Wallet.Mint, Palette.Wallet.back, Palette.Wallet.quotes); AP/WalletSlots.lean (needs_prod, needs_pi, needs_count, needs_le_size, Has.sub, Has.of_bag, Has.left, Has.right, Has.swap, Has.combine, has_native, Has.fresh, Has.slot, Move.survive, Port.Native.hero, Port.not_native_of_source, Mask.port_seed); proved in the collection's Lean development.
 
 *Status:* definitions and T1.
 
@@ -404,9 +405,9 @@ Locators: OAI26lib IV/Bank.lean (Palette.Wallet.blueprint, Palette.Wallet.loss, 
 
 ### 3.13 The inventory theorem and simultaneous feasibility
 
-The inventory theorem states: for every palette P, every extra E and every wallet bank for (P, E), the contract of (P, E) (1.7(h)) holds. It is the headline of SimultaneousFeasibilityOfPricesPartII, whose route reduces the contract to books (4.14(d)), takes a threat of an unsolved book (4.17(d)) and contradicts it by a seal of the wallet bank. This roadmap states its objects and proves neither it nor any of its later steps; its comparison with the first fundamental theorem of asset pricing on a finite space is made in that roadmap.
+The inventory theorem states: for every palette P, every extra E and every wallet bank for (P, E), the contract of (P, E) (1.7(h)) holds. It is the headline of SimultaneousFeasibilityOfPricesPartII, in the section the family numbers 17, clause (e); its route reduces the contract to books (4.14(d)), takes a threat of an unsolved book (4.17(d)) and contradicts it by a seal of the wallet bank (clauses 7(e) and 17(d) of that roadmap, in the same numbering). This roadmap states its objects and proves neither it nor any of its later steps; its comparison with the first fundamental theorem of asset pricing on a finite space is made in that roadmap.
 
-Comparison with the manuscript. OAI26TSF Theorem 9.9 (p. 238) asserts that, once d is large, every list of at most M instances of its conditions Q1–Q7 and H1–H5 (pp. 238–239) is simultaneously feasible, under hypotheses on successive tests (p. 240) that are stated in prose; here the single hypothesis is a wallet bank, which SimultaneousFeasibilityOfPricesPartIV builds from a ready expedition. The differences:
+Comparison with the manuscript. OAI26TSF Theorem 9.9 (p. 238) asserts that, once d is large, every list of at most M instances of its conditions Q1–Q7 and H1–H5 (pp. 238–239) is simultaneously feasible, under hypotheses on successive tests (p. 240) that are stated in prose; here the single hypothesis is a wallet bank, which SimultaneousFeasibilityOfPricesPartIV builds (in the section the family numbers 20) from an expedition ready in the sense of SimultaneousFeasibilityOfPricesPartIII (in the section the family numbers 6). The differences:
 - the manuscript's constants M = exp(d^0.001), L = e_16, δ = 1/e_15 with d → ∞ become an arbitrary scale (1.5);
 - variables in [−M^10, M^10], a product of compact intervals, become the bound of Blanket and Cap, with no compactness;
 - Q1–Q6 become Blanket, Prices, Cut and Adds; Q7, the closed convex hull of joint realizations, becomes p ∈ convexHull(E(m)) with the law honors;
@@ -470,12 +471,12 @@ Route (T1). #trades + #joints·M ≤ M^2 + M·M ≤ M^3. The atom of a reset has
 
 *Needs:* §§1.7, 2.8, 2.9, 2.10 and 4.14.
 
-Locators: OAI26lib IV/Probe.lean (Palette.Small, Palette.Probe, Small.sub, small_of_menu, small_single, Knows.small, visible_offer, fits_nil, fits_pi, Book.probe, Book.small); IV/Atom.lean (Trade.atom, Joint.part, atoms, atoms_card, trade_atom, joint_atom, trade_probe, pi_fits, pi_size).
+Locators: OAI26lib IV/Probe.lean (Palette.Small, Palette.Probe, Small.sub, small_of_menu, small_single, Knows.small, visible_offer, fits_nil, fits_pi, Book.probe, Book.small); IV/Atom.lean (Trade.atom, Joint.part, atoms, atoms_card, trade_atom, joint_atom, trade_probe, pi_fits, pi_size); proved in the collection's Lean development.
 
 *Status:* definitions and T1.
 
 **Checks.**
-- *The atom of cash is empty.* A book whose only trade is cash(d, x) has atoms(v) = {nil} at every mode v, and Π over its atoms ~ nil.
+- *The atom of cash is empty.* A book with no joint whose only trade is cash(d, x) has atoms(v) = {nil} at every mode v, and Π over its atoms ~ nil. The parts of joints count: with one joint of mode v whose single block A is not nil (a tap at depth 1 on the context of one seed of the cabinet, clamped by 1 ≤ M), atoms(v) = {nil, A} and Π over its atoms ~ A.
 
 ### 4.16 Separation from the open negative orthant
 
@@ -615,7 +616,7 @@ Route (T1).
 - (c) Cold subadditivity through the ~ of 2.9(e); additivity of wr and we (5.18(f)); the law wire_pi; the projection of an empty image is the cost of a noop; the law wire_nil with minusK(stub a, b) ~ diff(a, b) and 10·we ≥ 0.
 - (d) Substitute s.rate = wr(a), s.err ≤ we(a) + G·fee and the bound on diff′ of 3.12(c) into delta_w′; with fee = fee(vol(K × I)), the right side minus the left side is at least (G^2 − 2G)·we(a) + (G^2 − 2G + 10)·we(b) + (G^2 − 2G − 10)·(we(k) + we(i)) + (G^2 − 12G)·fee ≥ 0, as G ≥ 12 and every we and fee is nonnegative (5.18(f), 1.5(b)).
 
-Comparison with Shannon entropy, used by no statement here. OAI26TSF Definition 9.23 (p. 248) puts D(x, y) = 2e(x − y) − r_x − r_y, twice the Ruzsa distance H(X − Y) − H(X)/2 − H(Y)/2 of independent random variables (Tao10, (12), p. 4), which is nonnegative (Tao10, Lemma 2.1, p. 8) and satisfies a triangle inequality (Tao10, Theorem 1.10, (16), p. 5, proved in its Section 2); delta adds error buffers, and (b)–(d) are proved from the wallet laws, with no triangle inequality for delta. For independent random variables X, Y with finitely many values in an abelian group and a homomorphism φ, H(φ(X)) + H(Y) ≤ H(φ(Y)) + H(X − Y), the counterpart of 5.19(b); and H(X − Y) ≥ max(H(X), H(Y)), so 2H(X − Y) − H(X) − H(Y) ≥ 0, the counterpart of delta ≥ 0. Route: H(X − Y) ≥ H(X − Y | φ(Y)) = H(φ(X)) + H(X − Y | φ(X), φ(Y)), since φ(X) = φ(X − Y) + φ(Y) and φ(X) is independent of φ(Y); given (φ(X), φ(Y)) the variables X and −Y are conditionally independent, so H(X − Y | φ(X), φ(Y)) ≥ H(Y | φ(X), φ(Y)) = H(Y) − H(φ(Y)) (Tao10, Lemma 2.1, conditional form; conditional entropy and the chain rule as in EntropyAndSourceCoding §1.1). φ = id and φ = 0 give the two halves of the maximum.
+Comparison with Shannon entropy, used by no statement here. OAI26TSF Definition 9.23 (p. 248) puts D(x, y) = 2e(x − y) − r_x − r_y, twice the Ruzsa distance H(X − Y) − H(X)/2 − H(Y)/2 of independent random variables (Tao10, (12), p. 4), which is nonnegative (Tao10, Lemma 2.1, p. 8) and satisfies a triangle inequality (Tao10, Theorem 1.10, (16), p. 5, proved in its Section 2); delta adds error buffers, and (b)–(d) are proved from the wallet laws, with no triangle inequality for delta; the library's counterpart of that triangle inequality is stated in SimultaneousFeasibilityOfPricesPartIII, clauses (c)–(d) of the section the family numbers 13. For independent random variables X, Y with finitely many values in an abelian group and a homomorphism φ, H(φ(X)) + H(Y) ≤ H(φ(Y)) + H(X − Y), the counterpart of 5.19(b); and H(X − Y) ≥ max(H(X), H(Y)), so 2H(X − Y) − H(X) − H(Y) ≥ 0, the counterpart of delta ≥ 0. Route: H(X − Y) ≥ H(X − Y | φ(Y)) = H(φ(X)) + H(X − Y | φ(X), φ(Y)), since φ(X) = φ(X − Y) + φ(Y) and φ(X) is independent of φ(Y); given (φ(X), φ(Y)) the variables X and −Y are conditionally independent, so H(X − Y | φ(X), φ(Y)) ≥ H(Y | φ(X), φ(Y)) = H(Y) − H(φ(Y)) (Tao10, Lemma 2.1, conditional form; conditional entropy and the chain rule as in EntropyAndSourceCoding §1.1). φ = id and φ = 0 give the two halves of the maximum.
 
 *Needs:* §§2.9, 3.12, 5.18 and 5.19.
 
@@ -654,7 +655,7 @@ It leaves to named roadmaps:
 - Shannon entropy, conditional entropy and submodularity to EntropyAndSourceCoding §1.1, compared in 5.20 only; PressureLawsAndTaggedPacketsPartV plans the Shannon inequalities with a homomorphism as a section of EntropyAndSourceCoding Layer 1, and 5.20 states the case it compares with and its route;
 - the first fundamental theorem of asset pricing on a finite space (DiscreteTimeFinance §1.4), compared with the inventory theorem by SimultaneousFeasibilityOfPricesPartII.
 
-The stitching of tests (1.21) is owned here at the generality of tests on any type; the activation-inequality family of the same collection (ActivationOfProjectedProducts) uses stitching for the contexts of the flow of a kit, a case of 1.21, with its own price inequality for stitched tests. Contexts here allow arbitrary alphabets, of which the contexts of a flow of PressureLawsAndTaggedPackets §1.7 are the case of desks with their symbol sets (1.1, Comparison). This roadmap does not treat number fields, environments or expeditions.
+The stitching of tests (1.21) is owned here at the generality of tests on any type. The activation-inequality family of the same collection (ActivationOfProjectedProducts) also treats stitching, in the section on stitching of its first part, for the contexts of the flow of a kit, a case of 1.21, with its own price inequality for stitched tests; the definition and its closure laws are owned here, where 1.3 first needs them, and ActivationOfProjectedProducts cites them as 1.21. Contexts here allow arbitrary alphabets, of which the contexts of a flow of PressureLawsAndTaggedPackets §1.7 are the case of desks with their symbol sets (1.1, Comparison). This roadmap does not treat number fields, environments or expeditions.
 
 ## Exact supplier contracts
 

@@ -767,7 +767,7 @@
       {
        "name": "cash atom",
        "kind": "degenerate",
-       "statement": "a book with one cash trade has atoms(v) = {nil}"
+       "statement": "a book with no joint whose only trade is a cash trade has atoms(v) = {nil}; one joint of mode v whose single block A is not nil makes atoms(v) = {nil, A}"
       }
      ]
     },
