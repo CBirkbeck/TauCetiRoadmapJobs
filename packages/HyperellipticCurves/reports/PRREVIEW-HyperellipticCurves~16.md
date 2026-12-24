@@ -1,0 +1,60 @@
+# Review of HyperellipticCurves (pull request #4629 at ff00df2)
+
+**Verdict:** accepted
+
+**Summary.** An incremental re-review of the one line changed since `279a23c`. Accepted, with no finding, no small correction and no format note: the line is `core = true` in `metadata.toml`, which arrived through the merge of `main` and is identical to `main`'s; `README.md` and `Suggested.lean` are unchanged, and the pull request's own change to the folder is still the one clause of 3.4 that cites EllipticCurves §4.5b.2, which exists at this head and states the patching 3.4 takes as its model. Nothing is left for a human to decide.
+
+## Previous findings
+
+- The previous review (at `279a23c`) had no finding, small correction or format note. Since the head it read, the folder's `README.md` and `Suggested.lean` are unchanged, and §4.5b.2 of EllipticCurves, the one section the changed clause cites, reads as it did.
+
+## Verified sound
+
+| section | cites | found | states what is used? | note |
+| --- | --- | --- | --- | --- |
+| 3.4, the clause this pull request changes (line 915) | EllipticCurves §4.5b.2 | yes, at this head (line 1651): "Patching local minimal changes of variables" | yes: a principal defect ideal gives the global scale `u`, finite approximation one global `(r, s, t)` | Cited as the model of the argument; 3.4's own input over a PID is Mathlib's Chinese remainder theorem, in its *Needs:* |
+| 3.4, *Needs:* (line 944, unchanged) | EllipticCurves Layers 4.5a–4.5b | yes (§§4.5a.x, 4.5b.1–4.5b.6 at this head) | yes: global minimality, defect ideal, patching | A layer citation reaches the sections |
+
+| Statement | Instances | Values computed on each side | Result |
+| --- | --- | --- | --- |
+| 3.4: over a PID the local minimal changes patch to a global one, as EllipticCurves §4.5b.2 does for `VariableChange` | `ℤ`, `g = 2`, `W: y² = 3⁶(x⁶ + 1)`, change `(M, e, t) = (1, 27, 0)` | `disc(x⁶+1) = −6⁶`, `Δ(x⁶+1) = 2⁸·(−6⁶) = −2¹⁴·3⁶`; `Δ(W) = 3⁶⁰·Δ(x⁶+1)`, `v₃ = 66`; law factor `27⁻²⁰ = 3⁻⁶⁰`; after: `v₃ = 6 < 10` | Holds: minimal at 3 after one global scale |
+| 3.4: defect law `𝔍' = 𝔍·(e)⁻²(det M)^{g+1}` (`g` even) against `(Δ) = 𝔇·𝔍^{N_g}` | `g = 2`, `N₂ = 10` | `(e⁻²det M³)¹⁰ = e⁻²⁰ det M³⁰`; 1.2's law: `e^{−4(2g+1)} det M^{(2g+1)(2g+2)} = e⁻²⁰ det M³⁰` | Agree |
+
+The rows for the untouched statements stand as in the previous review, of `279a23c`.
+
+- Change since `279a23c`, recomputed: `metadata.toml` gains `core = true`, equal to `main`'s file (number theory: the key is right). Against the merge base the folder differs in one line of `README.md`. No layer, heading or Lean declaration is removed, added or renamed.
+- Source locators checked against the text: 0 in this round (no source-bearing passage changed; the seeded sample does not fall in the changed text).
+- Cross-roadmap citations resolved: EllipticCurves §4.5b.2 and Layers 4.5a–4.5b, at this head (README lines 1651–1674).
+- Dependency check, my run: `depcheck: 115 roadmaps, 517 edges, 0 problem(s)`; no UPWARD, CYCLE or `moved:` line.
+- Section check, my run: `sections: 0 finding(s) against b25317fa05fd (CYCLE, UNRESOLVED and HELD block)`.
+- Automatic checks: the worker's run passed every check. Changes outside the pull request's own roadmap folders and its record file: none.
+- Elaboration of `TauCetiRoadmap/HyperellipticCurves/Suggested.lean` with `lake env lean`: 16 `declaration uses sorry` warnings and nothing else.
+- Title and description: no sentence names this roadmap; its change falls under the sentence that citations of a single section's object now name that section. Nothing is contradicted or left unstated for this folder.
+
+Filed text: none found.
+
+Overlap check: read CurvesOverFiniteFields, CyclicCoverDescent, CanonicalModelsAndGonality (as in the previous review; the list by results is empty) and EllipticCurves §4.5b.2. EllipticCurves owns the patching for Weierstrass curves over `𝓞_K`; 3.4 owns it for `𝒢_g` over a PID and cites it. Nothing shared. No other open pull request changes this folder.
+
+Source independence: changed passages only; the line changed since `279a23c` is a metadata key, and the pull request's one changed clause is a pointer of a few words, compared with 2 texts in the earlier reviews (Liu, arXiv:2109.07318v3, p. 5; EllipticCurves §4.5b.2), none shared. Largest share as counted earlier, not recounted: DDMM (arXiv:1808.02936v2), about 27 of about 229 locator lines. The arrangement was not compared: no layer is added, removed or reordered.
+
+Research link: Layers 2–5 hold the genus-two theory behind the LMFDB's genus-2 data: Igusa's invariants (Igusa 1960), Liu's minimal models and conductor (1993–1994) and global Weierstrass equations (arXiv 2021, v3 2022), the cluster pictures of Dokchitser–Dokchitser–Maistret–Morgan (2018), and 2-descent after Poonen–Schaefer (1997). Rests on the README's summary and References.
+
+Scope: mainstream mathematics — number theory; Igusa, Ann. of Math. 72 (1960); Liu, J. reine angew. Math. 453 (1994) and Trans. AMS 375 (2022); Lockhart, Trans. AMS 342 (1994); Dokchitser–Dokchitser–Maistret–Morgan, Math. Ann. 385 (2022); venues verified in Crossref's records. No cited author matches the pull request's author; the pinned Tau Ceti has hyperelliptic models.
+
+## Filed text
+
+Filed text: none found.
+
+## Not verifiable
+
+- The seeded sample (0.3, 0.6, 1.2, 1.4, 2.2, 2.3, 2.5, 3.2, 4.6, 4.7, 4.8, 4.9, 5.2, 5.4, 5.5): none of its source locators falls in the changed text, so this re-review did not read them against their sources.
+- The fingerprint changes: the worker's fingerprint report could not be made, so the kind the pull request's record gives this roadmap's one changed section was not checked.
+- The description's tree-wide counts: they concern the whole tree, not this folder.
+
+## Source issues
+
+- none
+
+## For the human reviewers
+
+- none

@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperellipticCurves~16",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "HyperellipticCurves",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 1 changed lines since 279a23c: the line is core = true in metadata.toml, brought by the merge of main and equal to main's; README.md and Suggested.lean unchanged. Checked the pull request's one changed clause of 3.4 against EllipticCurves §4.5b.2 at this head, recomputed the 3.4 patching instance and the defect law, made the scope check in full (venues from Crossref), ran the dependency check (0 problems), the section check (0 findings) and the elaboration (16 sorry warnings only); the worker's automatic checks all passed. Seeded sample not in the changed text; fingerprint kinds not checked (no report).",
+  "text": "440961b631915b48",
+  "supplier_gaps": "add"
+ }
+}
