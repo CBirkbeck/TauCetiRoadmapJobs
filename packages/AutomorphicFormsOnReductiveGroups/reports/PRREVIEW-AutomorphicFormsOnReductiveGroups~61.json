@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AutomorphicFormsOnReductiveGroups~61",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "AutomorphicFormsOnReductiveGroups",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 25 changed lines since b25317f. Checked: every changed passage (gap citations replaced by LieHighestWeight §9.2 in How to read the build, §2.2, Layer 2 Dependencies, Scope and ownership, the supplier contracts and the Suggested.lean docstring; §4.1 Needs with ReductiveGroups §5.1 and Milne; the §AG2.0.9 consumer citation); 7 cross-roadmap citations resolved at this head or on main; 3 Milne locators read with printed pages; 7 pinned declarations opened; central characters recomputed on gl2 and the abelian case; previous C01 and C02 repaired; D01 stands. No seeded-sample target lies in a changed passage. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with no message (it declares nothing). One small correction (LieHighestWeight §9.4 now states what §2.2 derives). Fingerprint kinds not verifiable (worker's report unavailable).",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: in `TauCetiRoadmap/RepresentationTheory/CompactGroupsPartII/README.md`, Downstream consumers, the entry for this roadmap (lines 1351–1357) has a second sentence, \"It records that contract as the ",
+    "where": "CompactGroupsPartII Downstream consumers, the entry for AutomorphicFormsOnReductiveGroups",
+    "raised": "PRREVIEW-AutomorphicFormsOnReductiveGroups~53"
+   }
+  ],
+  "text": "949032101980db87",
+  "supplier_gaps": "add"
+ }
+}
