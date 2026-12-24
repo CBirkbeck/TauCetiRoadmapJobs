@@ -5,7 +5,7 @@ named inputs, are: every zero of the completed L-function of an elliptic curve o
 central line Re s = 1 (ZerosOfEllipticLFunctions); the rank of such a curve equals the order of
 vanishing of its L-function at s = 1 (RankAndOrderOfVanishing); and Tate–Shafarevich groups of
 abelian varieties over number fields are finite (TateShafarevichFiniteness). It serves them through
-the roadmaps on hyperfinite length categories and on global and local registers
+the planned roadmaps on hyperfinite length categories and on global and local registers
 (HyperfiniteLengthCategoriesPartII, GlobalAndLocalRegistersPartII), whose arguments compare orders of
 magnitude in a non-archimedean ordered field. Those comparisons are the valuation theory that an
 order carries, which this roadmap builds for every ordered field K.
@@ -308,10 +308,12 @@ as v_Δ(x) = v(x) + Δ, with ⊤ at 0, valued in the ordered quotient Γ/Δ. In 
   its preimage; and its residue field is k_Δ′, as ordered fields. So O_Δ′ is the composite of O_Δ
   with π_Δ(O_Δ′), in the sense of LocalFieldsRamificationPartII §5.1 for U = O_Δ′ ⊆ V = O_Δ.
 
-Statements (a) and (b) together are `exists_orderIso_convexSubgroup_convexSubring`: with Γ and its
-convex subgroups in the multiplicative form of the Conventions, there is an isomorphism of ordered
-sets from the convex subgroups of Γ onto the convex subrings of K, ordered by inclusion, that sends
-Δ to the ring of the x whose value lies below some δ ∈ Δ in that form, which is O_Δ.
+The order isomorphism of (b), with the formula of O_Δ in (a), is
+`exists_orderIso_convexSubgroup_convexSubring`: with Γ and its convex subgroups in the
+multiplicative form of the Conventions, there is an isomorphism of ordered sets from the convex
+subgroups of Γ onto the convex subrings of K, ordered by inclusion, that sends Δ to the ring of the
+x whose value lies below some δ ∈ Δ in that form, which is O_Δ. The units and the maximal ideal of
+O_Δ, its two ends and the formula A ↦ v(A^×) of the inverse are not part of that statement.
 
 *Proof route.* (a) and (b) are the correspondence between the overrings of a valuation ring and the
 convex subgroups of its value group (LocalFieldsRamificationPartII §5.7), applied to V = O_fin. Its
@@ -343,10 +345,10 @@ coarsening of a valuation by a convex subgroup, its valuation ring and maximal i
 valuation it induces on the residue field, with value group Δ; ADH, p. 149: the coarsening of a
 convex valuation is convex, and so is the valuation induced on its ordered residue field.)
 
-*Needs:* 1.1 and 2.1; LocalFieldsRamificationPartII §5.1 and LocalFieldsRamificationPartII Layer 5;
-Tau Ceti `TauCeti.ConvexSubgroup`, `TauCeti.ConvexSubgroup.quotientLinearOrder`,
-`TauCeti.ConvexSubgroup.quotientMk_monotone`, `Valuation.coarsenByUnits`; Mathlib
-`ArchimedeanClass.mk_le_mk`, `ArchimedeanClass.mk_antitoneOn`.
+*Needs:* 1.1 and 2.1; LocalFieldsRamificationPartII §5.1 and LocalFieldsRamificationPartII Layer 5
+(its section on overrings and convex subgroups); Tau Ceti `TauCeti.ConvexSubgroup`,
+`TauCeti.ConvexSubgroup.quotientLinearOrder`, `TauCeti.ConvexSubgroup.quotientMk_monotone`,
+`Valuation.coarsenByUnits`; Mathlib `ArchimedeanClass.mk_le_mk`, `ArchimedeanClass.mk_antitoneOn`.
 
 **Checks.**
 
@@ -411,13 +413,13 @@ between n·v(s_g) and −n·v(s_g) for some n. (d) Unfold the definitions. For y
 only if y/x ∈ m_g (valuation ring). For x, y ∈ P_g, π(x) ≤ π(y) if and only if x − y ≤ 0 or
 x − y ∈ m_g (2.1(d)).
 
-ResolutionInPositiveCharacteristicPartIII, in its section on scales in a fixed ultrapower of ℝ,
-defines O(R) ⊇ o(R) as in (b) and adds linear splittings, which stay in that roadmap's form. By (b),
-its O(R) and o(R) are the closed and open balls of the natural valuation at v(R), the fractional
-ideals R·O_fin ⊇ R·m_fin. These are rings only when v(R) = 0, while the rings that coarsen the
-natural valuation are the convex rings of 2.2, unions of balls by (c). The O(R) ⊇ o(R) are subgroups
-of (K, +); the convex subgroups of 2.2 are subgroups of the value group Γ. The formal library
-OAI26lib defines the four relations of (d) for any field with a linear order
+The planned roadmap ResolutionInPositiveCharacteristicPartIII, in its section on scales in a fixed
+ultrapower of ℝ, defines O(R) ⊇ o(R) as in (b) and adds linear splittings, which stay in that
+roadmap's form. By (b), its O(R) and o(R) are the closed and open balls of the natural valuation at
+v(R), the fractional ideals R·O_fin ⊇ R·m_fin. These are rings only when v(R) = 0, while the
+rings that coarsen the natural valuation are the convex rings of 2.2, unions of balls by (c). The
+O(R) ⊇ o(R) are subgroups of (K, +); the convex subgroups of 2.2 are subgroups of the value group Γ.
+The formal library OAI26lib defines the four relations of (d) for any field with a linear order
 (RankCircuits/Trop/Defs.lean) and s_g (RankCircuits/Trop/Basic.lean). It defines the moderate and
 tiny elements at a scale of its hyperreal field, which are P_g and m_g for the scale's
 representative, with their closure laws (RankCircuits/NSA/Scale.lean).
@@ -461,7 +463,7 @@ n-th power for every n ≥ 1 (`IsRealClosed.exists_eq_pow_of_isSquare`). −1 ha
 of x is that of ±x, which is n times the value of an n-th root. (ADH, Theorem 3.5.16, p. 150, the
 first step of its proof.)
 
-*Needs:* Mathlib `IsRealClosed`, `IsRealClosed.isSquare_or_isSquare_neg`,
+*Needs:* 1.1; Mathlib `IsRealClosed`, `IsRealClosed.isSquare_or_isSquare_neg`,
 `IsRealClosed.exists_eq_pow_of_isSquare`, `ValuationSubring.ValueGroup`.
 
 **Checks.**
@@ -601,9 +603,9 @@ residue field at the scale to be that subfield with the induced order and the re
 (RankCircuits/NSA/Residue.lean). Henselianity is not stated there.
 
 *Needs:* 1.2, 2.1 and 3.2; RealRootCountingAndIsolation §1.1, QuadraticFormInvariantsPartII §6.1
-and QuadraticFormInvariantsPartII Layer 6; Mathlib `zorn_le_nonempty₀`,
-`Subfield.mem_iSup_of_directed`, `HenselianLocalRing`, `ArchimedeanClass.mk_sub_stdPart_pos`,
-`Maximal`, `ValuationSubring.nonunits`.
+and QuadraticFormInvariantsPartII Layer 6 (its section on maximal subfields of henselian valuation
+rings); Mathlib `zorn_le_nonempty₀`, `Subfield.mem_iSup_of_directed`, `HenselianLocalRing`,
+`ArchimedeanClass.mk_sub_stdPart_pos`, `Maximal`, `ValuationSubring.nonunits`.
 
 **Checks.**
 
@@ -664,9 +666,9 @@ ultraproduct of models of a set of sentences is a model.)
 
 ### Dependencies
 
-3.1 needs Mathlib's real closed fields and value groups of valuation subrings. 3.2 needs 2.1 and
-3.1. 3.3 needs 1.2, 2.1 and 3.2. 3.4 needs Mathlib's ultrapowers and real closed fields. 3.2 and 3.3
-need RealRootCountingAndIsolation §1.1. 3.3 needs QuadraticFormInvariantsPartII §§6.1 and 6.6.
+3.1 needs 1.1, Mathlib's real closed fields and value groups of valuation subrings. 3.2 needs 2.1
+and 3.1. 3.3 needs 1.2, 2.1 and 3.2. 3.4 needs Mathlib's ultrapowers and real closed fields. 3.2 and
+3.3 need RealRootCountingAndIsolation §1.1. 3.3 needs QuadraticFormInvariantsPartII §§6.1 and 6.6.
 
 ## Layer 4: growth classes and countable saturation
 
@@ -737,7 +739,8 @@ for each N some x ∈ K has p_n(x) > 0 for all n ≤ N, some x ∈ K has p_n(x) 
   I → ℕ tending to infinity along U.
 - **(c)** If K has (S) and [g] < [h], there is t ∈ K with [g] < [t] < [h]. Hence, for every H ∈ K,
   the growth classes below [H] form a densely ordered set without a largest element; it is empty if
-  H is finite, and has least element [2] otherwise. The first sentence is `exists_growthLT_between`.
+  H is finite, and has least element [2] otherwise. The first sentence is `exists_growthLT_between`,
+  with [g] < [h] written as the failure of h ⪯ g, which is the same as ⪯ is total (4.1(a)).
 
 *Proof route.* (a) The conditions p_n(x) > 0 form a set of formulas in one variable with countably
 many parameters, the coefficients, finitely satisfiable in K, hence realised
@@ -794,18 +797,18 @@ MetricUltraproductsOfNormedRings §5.1.
 
 ## Downstream consumers
 
-These roadmaps of the same programme build on this one:
+These roadmaps of the same programme build on this one or are compared with it:
 
-- **HyperfiniteLengthCategoriesPartII**: the comparison relations at a scale, the ring at a scale and
-  its residue field, fields of representatives at a scale and the density of scales (§§2.1, 2.3,
-  3.3, 4.1 and 4.2).
-- **GlobalAndLocalRegistersPartII**: the convexity of the ideal of elements below every negative power
-  of a scale (§§2.1(b) and 2.3(a)).
+- **HyperfiniteLengthCategoriesPartII**, a planned roadmap: the comparison relations at a scale, the
+  ring at a scale and its residue field, fields of representatives at a scale and the density of
+  scales (§§2.1, 2.3, 3.3, 4.1 and 4.2).
+- **GlobalAndLocalRegistersPartII**, a planned roadmap: the convexity of the ideal of elements below
+  every negative power of a scale (§§2.1(b) and 2.3(a)).
 - **NonstandardExtensionsAndTransfer**: the standard part on the hyperreals (1.2), residues at convex
   subrings (§§2.1(a), 2.1(b), 2.1(d) and 2.3(a)), and the polynomial form of countable saturation of
   ultrapowers (4.2(b)).
-- **ResolutionInPositiveCharacteristicPartIII**: the identification of its scales O(R) ⊇ o(R) with
-  the balls of the natural valuation (2.3(b)).
+- **ResolutionInPositiveCharacteristicPartIII**, a planned roadmap: its scales O(R) ⊇ o(R) are the
+  balls of the natural valuation of 2.3(b), as the comparison in 2.3 says.
 
 ## Scope and ownership
 
@@ -822,9 +825,9 @@ implication (3.2); fields of representatives of convex rings (3.3); real closedn
 (3.4); growth classes (4.1); and property (S), its source in saturation and in ultrapowers, and the
 density of growth classes (4.2).
 
-NonstandardExtensionsAndTransfer states, in a section of its own (§0.13) and at the generality of
-this roadmap, the facts of 2.1(a)–(d) and 1.2(b) that its residue laws use, and names this roadmap
-as their place; this roadmap owns them.
+NonstandardExtensionsAndTransfer states, in a section of its own, NonstandardExtensionsAndTransfer
+§0.13, and at the generality of this roadmap, the facts of 2.1(a)–(d) and 1.2(b) that its residue
+laws use, and names this roadmap as their place; this roadmap owns them.
 
 Already in the library, and used as stated there: Mathlib's archimedean classes, natural valuation,
 finite elements, finite residue field with its order, standard part and its lemmas, and balls of
@@ -836,24 +839,24 @@ convex subgroups, coarsening of a valuation by a convex subgroup and saturated s
 Stated by other roadmaps and cited:
 
 - The characterisation of real closed ordered fields by the intermediate value property for
-  polynomials, and the uniqueness of their order, are stated by RealRootCountingAndIsolation (§1.1).
-- Saturated structures are stated by SaturationAndQuantifierElimination (§0.1); Keisler's theorem on
-  the saturation of ultraproducts (§0.4) is compared in 4.2.
+  polynomials, and the uniqueness of their order, are stated by RealRootCountingAndIsolation §1.1.
+- Saturated structures are stated by SaturationAndQuantifierElimination §0.1; Keisler's theorem on
+  the saturation of ultraproducts, SaturationAndQuantifierElimination §0.4, is compared in 4.2.
 - Composites of valuation rings and the exact sequence of value groups with convex kernel are stated
-  by LocalFieldsRamificationPartII (§5.1), and the correspondence between the overrings of a
-  valuation ring of any field and the convex subgroups of its value group by the same roadmap
-  (§5.7); 2.2 is its case for the finite elements.
+  by LocalFieldsRamificationPartII §5.1, and the correspondence between the overrings of a valuation
+  ring of any field and the convex subgroups of its value group by LocalFieldsRamificationPartII
+  §5.7; 2.2 is its case for the finite elements.
 - Coefficient fields of henselian valuation rings of residue characteristic zero and their algebraic
-  closedness are stated by QuadraticFormInvariantsPartII (§6.1), and that they are exactly the
-  maximal subfields of the ring by the same roadmap (§6.6); 3.3 adds the order, the convex hull and
-  real closedness.
-- Countably incomplete filters and the diagonal choice along them are stated by
-  MetricUltraproductsOfNormedRings (its Conventions and §5.1); its finite part of an algebraic
-  ultraproduct (§3.6) and its countable saturation for norm conditions (§5.3) are compared in 1.2 and
-  4.2.
+  closedness are stated by QuadraticFormInvariantsPartII §6.1, and that they are exactly the maximal
+  subfields of the ring by QuadraticFormInvariantsPartII §6.6; 3.3 adds the order, the convex hull
+  and real closedness.
+- Countably incomplete filters and the diagonal choice along them are stated in the Conventions of
+  MetricUltraproductsOfNormedRings and in MetricUltraproductsOfNormedRings §5.1. Its finite part of
+  an algebraic ultraproduct, MetricUltraproductsOfNormedRings §3.6, and its countable saturation for
+  norm conditions, MetricUltraproductsOfNormedRings §5.3, are compared in 1.2 and 4.2.
 - The lifting of residue fields of henselian local rings of residue characteristic zero is in
-  AxKochenErshov, Layer 4, and is compared in 3.3(d). Real closed fields without valuations are
-  treated in Completed/RealAlgebraicGeometry (Layer 1, polynomial signs over real closed fields)
+  AxKochenErshov Layer 4, and is compared in 3.3(d). Real closed fields without valuations are
+  treated in Completed/RealAlgebraicGeometry Layer 1 (polynomial signs over real closed fields)
   and UniformQuantifierEliminationForRealClosedFields, whose convention for ordered real closed
   fields this roadmap uses.
 

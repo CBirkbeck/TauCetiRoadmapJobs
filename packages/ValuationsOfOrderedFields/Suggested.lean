@@ -27,7 +27,7 @@ incompleteness of `U` is the existence of a map to `ℕ` tending to infinity alo
 Stated here:
 
 * convex subrings correspond to the convex subgroups of the natural value group, as its
-  coarsenings (README 2.2(a)–(b));
+  coarsenings (README 2.2(b), with the formula of `O_Δ` of 2.2(a));
 * henselian valuation rings of ordered fields are convex (README 3.2(d)), and for an ordered real
   closed field the four conditions convex, henselian, formally real residue field and real closed
   residue field on a valuation ring are equivalent (README 3.2(a));
@@ -50,11 +50,11 @@ open Filter Polynomial
 
 /-! ## Layer 2: convex valuation rings -/
 
-/-- **Convex rings are the coarsenings of the natural valuation** (README 2.2(a)–(b)). For an
-ordered field `K`, the convex subgroups `Δ` of the natural value group (the units of the value
-monoid of `(ArchimedeanClass.addValuation K).toValuation`, whose order reverses that of the
-archimedean classes) are order isomorphic, under inclusion, to the convex subrings of `K`, under
-inclusion, by the map sending `Δ` to the ring `O_Δ` of the `x` whose value is at most some `δ ∈ Δ`
+/-- **Convex rings are the coarsenings of the natural valuation** (README 2.2(b), with the formula
+of `O_Δ` of 2.2(a)). For an ordered field `K`, the convex subgroups `Δ` of the natural value group
+(the units of the value monoid of `(ArchimedeanClass.addValuation K).toValuation`, whose order
+reverses that of the archimedean classes) are order isomorphic, under inclusion, to the convex
+subrings of `K`, under inclusion, by the map sending `Δ` to the ring `O_Δ` of the `x` whose value is at most some `δ ∈ Δ`
 in this multiplicative form, that is `v(x) ≥ δ` for the additive natural valuation. The case of
 the valuation ring of the finite elements of the overring correspondence (ADH, Lemmas 3.1.4 and
 3.1.5; §3.4). -/
@@ -140,10 +140,11 @@ def GrowthLE {K : Type*} [Field K] [LinearOrder K] (g h : K) : Prop :=
   ∃ n : ℕ, max 2 |g| ≤ max 2 |h| ^ n
 
 /-- **Density of growth classes** (README 4.2(c)). In an ordered field with property (S), between
-two growth classes `[g] < [h]` lies a third: some `t` has `[g] < [t] < [h]`. -/
+two growth classes `[g] < [h]` lies a third: some `t` has `[g] < [t] < [h]`. The growth preorder
+is total (with `n = 1`), so `[g] < [h]` is `¬ GrowthLE h g`. -/
 theorem exists_growthLT_between {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (hK : HasPropertyS K) {g h : K} (hgh : GrowthLE g h) (hhg : ¬ GrowthLE h g) :
-    ∃ t : K, (GrowthLE g t ∧ ¬ GrowthLE t g) ∧ (GrowthLE t h ∧ ¬ GrowthLE h t) := by
+    (hK : HasPropertyS K) {g h : K} (hhg : ¬ GrowthLE h g) :
+    ∃ t : K, ¬ GrowthLE t g ∧ ¬ GrowthLE h t := by
   sorry
 
 end TauCetiRoadmap.ValuationsOfOrderedFields
