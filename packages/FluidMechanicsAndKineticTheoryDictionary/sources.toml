@@ -10,7 +10,6 @@ doi = "10.4310/acta.2025.v234.n2.a2"
 arxiv = "2311.09420v2"
 locator_scheme = "equation"
 locator = "(1.1)-(1.2), p. 1; Theorems 1.1-1.2, pp. 1-2"
-cited_for = ["6.4", "6.8"]
 url = "https://arxiv.org/abs/2311.09420v2"
 fetched_from = "https://arxiv.org/pdf/2311.09420v2"
 fetched_at = "2026-12-21T16:04:09Z"
@@ -20,6 +19,7 @@ status = "certified"
 accessed = "2026-12-21"
 version_note = "arXiv v2"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/41462#issuecomment-7917749106"
+cited_for = ["6.4", "6.8"]
 
 [[source]]
 id = "Arnold1966"
@@ -29,7 +29,6 @@ year = 1966
 doi = "10.5802/aif.233"
 locator_scheme = "equation"
 locator = "Section 1; Section 9, (66)-(67), p. 340; Section 10, p. 344"
-cited_for = ["5.1"]
 url = "https://www.numdam.org/item/10.5802/aif.233.pdf"
 fetched_from = "https://www.numdam.org/item/10.5802/aif.233.pdf"
 fetched_at = "2026-12-21T16:04:18Z"
@@ -38,6 +37,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-21"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/41462#issuecomment-7917749106"
+cited_for = ["5.1"]
 
 [[source]]
 id = "OttoSeis2011"
@@ -47,7 +47,6 @@ year = 2011
 doi = "10.1063/1.3623417"
 locator_scheme = "equation"
 locator = "Sections 1.1-1.2, (1)-(4) and (7)"
-cited_for = ["4.1", "4.2", "4.3", "4.4"]
 url = "https://files-www.mis.mpg.de/mpi-typo3/preprints/2011/preprint2011_6.pdf"
 fetched_from = "https://files-www.mis.mpg.de/mpi-typo3/preprints/2011/preprint2011_6.pdf"
 fetched_at = "2026-12-21T16:04:19Z"
@@ -56,6 +55,7 @@ licence_class = "institutional"
 status = "certified"
 accessed = "2026-12-21"
 resolution = "https://github.com/TauCetiProject/TauCetiRoadmapJobs/issues/41462#issuecomment-7917749106"
+cited_for = ["4.1", "4.2", "4.3", "4.4"]
 
 [[source]]
 id = "GS24"
@@ -66,7 +66,6 @@ doi = "10.1007/s00222-024-01261-5"
 arxiv = "2301.01092v3"
 locator_scheme = "equation"
 locator = "(1.3)-(1.6), pp. 1-3; Theorem 1.1, p. 3; Section 2.1, (2.1)-(2.8), pp. 7-8; Theorem 2.1, p. 9"
-cited_for = ["1.1", "1.3", "1.4", "1.6", "1.7"]
 url = "https://arxiv.org/abs/2301.01092v3"
 fetched_from = "https://arxiv.org/pdf/2301.01092v3"
 fetched_at = "2026-12-22T08:16:59Z"
@@ -75,6 +74,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3 read (first version 2023); published in Invent. Math. 237 (2024); locators are to the arXiv version; printed page = PDF page; published numbering not checked"
+cited_for = ["1.1", "1.3", "1.4", "1.6", "1.7"]
 
 [[source]]
 id = "CCSV26"
@@ -85,7 +85,6 @@ doi = "10.1215/00127094-2025-0061"
 arxiv = "2407.06455v1"
 locator_scheme = "equation"
 locator = "Section 1.1, (1.4)-(1.7), pp. 2-3"
-cited_for = ["1.1", "1.2"]
 url = "https://arxiv.org/abs/2407.06455v1"
 fetched_from = "https://arxiv.org/pdf/2407.06455v1"
 fetched_at = "2026-12-22T08:20:49Z"
@@ -94,6 +93,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1 read (2024); published in Duke Math. J. 175 (2026); locators are to the arXiv version; printed page = PDF page; published numbering not checked"
+cited_for = ["1.1", "1.2"]
 
 [[source]]
 id = "HHM25"
@@ -104,7 +104,6 @@ doi = "10.1007/s00222-025-01368-3"
 arxiv = "2311.15765v2"
 locator_scheme = "equation"
 locator = "Section 1, p. 2; (1.2), p. 3; Section 2, (2.1)"
-cited_for = ["1.5"]
 url = "https://arxiv.org/abs/2311.15765v2"
 fetched_from = "https://arxiv.org/pdf/2311.15765v2"
 fetched_at = "2026-12-22T08:35:59Z"
@@ -113,6 +112,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2 read; published in Invent. Math. 242 (2025); locators are to the arXiv version; printed page = PDF page; published numbering not checked"
+cited_for = ["1.5"]
 
 [[source]]
 id = "EHSX26"
@@ -123,7 +123,6 @@ doi = "10.1215/00127094-2025-0087"
 arxiv = "2408.14662v2"
 locator_scheme = "equation"
 locator = "Sections 1.1-1.2, (1.1)-(1.4), pp. 2-3"
-cited_for = ["2.1"]
 url = "https://arxiv.org/abs/2408.14662v2"
 fetched_from = "https://arxiv.org/pdf/2408.14662v2"
 fetched_at = "2026-12-22T08:36:08Z"
@@ -132,6 +131,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2 read (2026-01); published in Duke Math. J. 175 (2026); locators are to the arXiv version; printed page = PDF page; published numbering not checked"
+cited_for = ["2.1"]
 
 [[source]]
 id = "LLZ26"
@@ -141,8 +141,7 @@ year = 2026
 doi = "10.1007/s00222-026-01426-4"
 arxiv = "2304.00264v4"
 locator_scheme = "equation"
-locator = "Section 1.1.1, (1.1)-(1.6), pp. 3-4; Section 1.1.2, (1.8)-(1.9), p. 5; Theorem 1.6, p. 7"
-cited_for = ["2.2", "2.3"]
+locator = "Section 1.1.1, (1.3)-(1.6), p. 3; Section 1.1.2, (1.8)-(1.9), p. 5; Theorem 1.6, p. 7"
 url = "https://arxiv.org/abs/2304.00264v4"
 fetched_from = "https://arxiv.org/pdf/2304.00264v4"
 fetched_at = "2026-12-22T08:41:51Z"
@@ -151,18 +150,18 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4 read, an image-only PDF read by OCR (equation numbers and page heads legible, formulas checked by hand); published in Invent. Math. 245 (2026); locators are to the arXiv version; printed page = PDF page"
+cited_for = ["2.2", "2.3"]
 
 [[source]]
 id = "EFRS25"
 authors = "Alberto Enciso, Antonio J. Fernández, David Ruiz, Pieralberto Sicbaldi"
 title = "A Schiffer-type problem for annuli with applications to stationary planar Euler flows"
 year = 2025
+venue = "Duke Math. J. 174, no. 6 (2025), 1151-1208"
 doi = "10.1215/00127094-2024-0054"
 arxiv = "2309.07977v2"
-venue = "Duke Math. J. 174, no. 6 (2025), 1151-1208"
 locator_scheme = "equation"
 locator = "(1.3)-(1.4) and the paragraph after them, p. 4; Theorem 1.3, p. 5"
-cited_for = ["2.4"]
 url = "https://arxiv.org/abs/2309.07977v2"
 fetched_from = "https://arxiv.org/pdf/2309.07977v2"
 fetched_at = "2026-12-22T08:36:20Z"
@@ -171,6 +170,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2 read; published in Duke Math. J. 174 (2025), no. 6; locators are to the arXiv version; printed page = PDF page; published numbering not checked"
+cited_for = ["2.4"]
 
 [[source]]
 id = "MZ24"
@@ -180,8 +180,7 @@ year = 2024
 doi = "10.4007/annals.2024.199.3.3"
 arxiv = "2001.08564v1"
 locator_scheme = "equation"
-locator = "(1.1), p. 1; Theorem 1.1 with (1.2)-(1.6), pp. 1-2; Section 2, before Proposition 2.1, p. 6"
-cited_for = ["2.5", "2.6"]
+locator = "(1.1), p. 1; Theorem 1.1 with (1.2)-(1.6), p. 2; Section 2, before Proposition 2.1, p. 6"
 url = "https://arxiv.org/abs/2001.08564v1"
 fetched_from = "https://arxiv.org/pdf/2001.08564v1"
 fetched_at = "2026-12-22T08:35:30Z"
@@ -190,6 +189,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1 read (2020); published in Ann. of Math. 199 (2024), no. 3; locators are to the arXiv version; printed page = PDF page; published numbering not checked"
+cited_for = ["2.5", "2.6"]
 
 [[source]]
 id = "CR26"
@@ -200,7 +200,6 @@ doi = "10.1007/s00222-025-01384-3"
 arxiv = "2408.02459v1"
 locator_scheme = "theorem"
 locator = "Theorem 1.2 with (1.1)-(1.3), p. 1; Corollary 1.3 with (1.4), p. 2; Corollary 1.4 with (1.5), p. 3"
-cited_for = ["3.1", "3.2", "3.4", "3.6"]
 url = "https://arxiv.org/abs/2408.02459v1"
 fetched_from = "https://arxiv.org/pdf/2408.02459v1"
 fetched_at = "2026-12-22T08:35:45Z"
@@ -209,6 +208,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1 read (2024); published in Invent. Math. 243 (2026); locators are to the arXiv version; printed page = PDF page; published numbering not checked"
+cited_for = ["3.1", "3.2", "3.4", "3.6"]
 
 [[source]]
 id = "JS24"
@@ -218,7 +218,6 @@ year = 2024
 arxiv = "2409.03599v2"
 locator_scheme = "equation"
 locator = "(ADV-DIFF), (E), (AD) and Remark 1.2, p. 2; (1.2) and Theorem 1.5, p. 5"
-cited_for = ["3.2", "3.3", "3.5"]
 url = "https://arxiv.org/abs/2409.03599v2"
 fetched_from = "https://arxiv.org/pdf/2409.03599v2"
 fetched_at = "2026-12-22T08:36:35Z"
@@ -227,18 +226,18 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2 read (2025-11), whose PDF carries a Duke University Press notice; the published version was not consulted; locators are to the arXiv version; printed page = PDF page"
+cited_for = ["3.2", "3.3", "3.5"]
 
 [[source]]
 id = "CM25"
 authors = "Sagun Chanillo, Andrea Malchiodi"
 title = "Sharp bounds on the Nusselt number in Rayleigh-Bénard convection and a bilinear estimate via Carleson measures"
 year = 2025
+venue = "Inventiones Mathematicae 2025"
 doi = "10.1007/s00222-025-01326-z"
 arxiv = "2001.01662v4"
-venue = "Inventiones Mathematicae 2025"
 locator_scheme = "equation"
 locator = "(1)-(6) and Definition 1.1, pp. 1-2; Theorem 1.2 and Corollary 1.3, p. 2"
-cited_for = ["4.1", "4.2", "4.3", "4.4"]
 url = "https://arxiv.org/abs/2001.01662v4"
 fetched_from = "https://arxiv.org/pdf/2001.01662v4"
 fetched_at = "2026-12-22T08:20:25Z"
@@ -247,6 +246,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4 read (2024-04), titled '... and a bilinear estimate via Carleson measures', read by OCR (equation numbers legible); published in Invent. Math. 240 (2025) as '... by Coifman-Meyer'; locators are to the arXiv version; printed page = PDF page"
+cited_for = ["4.1", "4.2", "4.3", "4.4"]
 
 [[source]]
 id = "ISV26"
@@ -257,7 +257,6 @@ doi = "10.1007/s00222-025-01376-3"
 arxiv = "2409.01183v1"
 locator_scheme = "equation"
 locator = "(1.1), p. 1; the collision kernels and (1.2), p. 2; Theorem 1.1, p. 3"
-cited_for = ["6.1", "6.2", "6.3"]
 url = "https://arxiv.org/abs/2409.01183v1"
 fetched_from = "https://arxiv.org/pdf/2409.01183v1"
 fetched_at = "2026-12-22T08:20:35Z"
@@ -266,6 +265,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1 read (2024); published in Invent. Math. 243 (2026); locators are to the arXiv version; printed page = PDF page; published numbering not checked"
+cited_for = ["6.1", "6.2", "6.3"]
 
 [[source]]
 id = "Villani25"
@@ -275,7 +275,6 @@ year = 2025
 arxiv = "2501.00925v5"
 locator_scheme = "equation"
 locator = "(4.11)-(4.12), pp. 30-31; Section 5, (5.9)-(5.13), pp. 36-37; Section 23.2 with (23.5), pp. 111-112"
-cited_for = ["6.1", "6.2", "6.8"]
 url = "https://arxiv.org/abs/2501.00925v5"
 fetched_from = "https://arxiv.org/pdf/2501.00925v5"
 fetched_at = "2026-12-22T08:48:02Z"
@@ -284,6 +283,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v5 read (lecture notes, 2025), an image-only PDF read by OCR (equation numbers and page heads legible, formulas checked by hand); printed page = PDF page"
+cited_for = ["6.1", "6.2", "6.8"]
 
 [[source]]
 id = "BGSS23"
@@ -294,7 +294,6 @@ doi = "10.4007/annals.2023.198.3.3"
 arxiv = "2008.10403v2"
 locator_scheme = "equation"
 locator = "(1.2.1)-(1.2.3), p. 4; (1.3.3)-(1.3.7), pp. 5-6; (1.4.2), p. 8; (1.4.6)-(1.4.7), p. 9; Definition 6.1.1 with (6.1.2)-(6.1.4), p. 58"
-cited_for = ["6.5", "6.6", "6.7"]
 url = "https://arxiv.org/abs/2008.10403v2"
 fetched_from = "https://arxiv.org/pdf/2008.10403v2"
 fetched_at = "2026-12-22T08:16:47Z"
@@ -303,3 +302,22 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2 read (2022); published in Ann. of Math. 198 (2023), no. 3; locators are to the arXiv version, whose printed page numbers (from its running heads) differ from the PDF page numbers by 8; published pagination differs"
+cited_for = ["6.5", "6.6", "6.7"]
+
+[[source]]
+id = "MW99"
+authors = "Stéphane Mischler, Bernt Wennberg"
+title = "On the spatially homogeneous Boltzmann equation"
+year = 1999
+venue = "Ann. Inst. H. Poincaré Anal. Non Linéaire 16, no. 4 (1999), 467-501"
+locator_scheme = "theorem"
+locator = "Section 1, p. 470; Theorem 1.1, p. 470"
+version_note = "published version (Numdam); printed page numbers from the running heads, PDF page = printed page minus 465"
+url = "http://www.numdam.org/item/AIHPC_1999__16_4_467_0/"
+fetched_from = "https://www.numdam.org/item/AIHPC_1999__16_4_467_0.pdf"
+fetched_at = "2026-12-24T02:43:32Z"
+sha256 = "e593b3a625a4c0863248835d78dd03cbcb512d20573a8ce5e7ab77786dd9bd80"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-24"
+cited_for = ["6.2"]
