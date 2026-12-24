@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "Preprint in the authors' own repository openai/math, folder preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026, commit 25d68c0, Apache-2.0; machine-written, not refereed. Printed page numbers are the running heads and equal the page positions (checked on pp. 193-197). Cite the PDF's numbering, never lines of build/main.tex. Same key as in the TorsorPointsAndPairingIncrementsForTateShafarevichClasses manifest."
-cited_for = ["14", "Scope"]
+cited_for = ["4.15", "5.14", "Summary", "Downstream consumers"]
 
 [[source]]
 id = "OAI26lib"
@@ -34,5 +34,5 @@ sha256 = "6b90f4cfd8ca7493a5306fb0b825ebb4dc813342177314a21dcb8e8604ddc04e"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/LEX/Entropy.lean; LEX/Env.lean, LEX/Neutral.lean, LEX/Limit.lean, LEX/Step.lean and LEX/Mix.lean were read at the same commit through the same service. Consulted as text for definitions and routes, not built; cited by path and declaration name. Same key as in the PressureLawsAndTaggedPacketsPartIV manifest."
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+version_note = "Commit 25d68c0, Apache-2.0. Keyed by EllipticRank/LEX/Entropy.lean; the other LEX files named in the sections (Env, Split, Canvas, Support, Mix, Stitch, Stamp, Raw, Join, Rename, Price, Neutral, Fast, Prefix, Limit, Tap, Bid, Knowledge, Declare, Start, Gain, Step, Shuffle, RenameChart, Seat, Roster, Deploy) and the DeskTheory files Kit, Lab, Current, Clock, Roll, Run, Mount, Blend, ReelIso, Ready, Chase, Capital, Budget and Decode, with Flow/Motion.lean, were read at the same commit through the same service; LEX/Enlarge.lean was not readable through the service. Consulted as text for definitions and routes, not built; cited by path and declaration name. Same key as in the PressureLawsAndTaggedPacketsPartIV manifest."
+cited_for = ["1.1", "1.2", "2.3", "2.4", "2.5", "3.6", "3.7", "3.8", "4.9", "4.10", "4.11", "4.15", "5.12", "5.13"]

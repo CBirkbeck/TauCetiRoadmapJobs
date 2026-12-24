@@ -1,0 +1,807 @@
+{
+ "roadmap": "ActivationOfProjectedProducts",
+ "title": "Activation of projected products: the letter supply",
+ "parent": null,
+ "summary": "The letter supply of the activation-of-projected-products family: over an environment (any number field, scene, costs and kit of PressureLawsAndTaggedPacketsPartIV, units D, Z, kinds with pad stations and residuals), the symbol space of roots and split declarations, sound charts and support, mixing convexity and the stitch inequality for every kit, raw chart prices and the neutral extended increment, traces, bills and test values as iterated limits, the order calculus, start traces and independent parts, savings and steps, entropy at a foot, disjoint sums of traces, permutations of roots, seats, batches and rosters. End goal: zeros of elliptic L-functions on the central line (ZerosOfEllipticLFunctions), rank equal to the order of vanishing (RankAndOrderOfVanishing) and finite Tate-Shafarevich groups (TateShafarevichFiniteness), through the activation inequality stated in ActivationOfProjectedProductsPartII and proved in ActivationOfProjectedProductsPartIII to ActivationOfProjectedProductsPartV.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Symbols and charts",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Name.arg_inj",
+     "statement": "(i) Two names of the same level and kind with the same argument are equal; so a first name of f is unique when it exists, split_k(f) is its pad, and split_k(f) is constant when f is. (ii) If f : Ω → Arg_k uses a finite set c of spots, some name of level max{level(p) : p ∈ c} (0 for c = ∅) has argument f. (iii) Using u is monotone in u and passes to functions, pairs, products over any index set and intersections; arg_a uses the spots of level ≤ n, and if it uses u it uses the spots of u of level ≤ n; if arg_a uses u and a ∈ u then res_a uses u.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Env.lean (Env, Color, Root, Name, Levels, Key, Spot, Ω, levels, Key.arg, Key.res, First, split); LX/Split.lean (embed, Name.arg_inj, Uses.exists_key, First.split_eq, split_of_const); LX/Canvas.lean (Uses lemmas); LX/Support.lean (Uses). Status: definitions; (i)-(iii) T1."
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "mathlib:Finset"
+     ],
+     "api": [
+      {
+       "name": "Env",
+       "role": "definition",
+       "statement": "An environment: K, S, C, a kit of C, units D, Z > 0, kinds with Arg_k, Pad_k, Out_k, a station pad_k on Pad_k and res_k : Arg_k × Pad_k → Out_k."
+      },
+      {
+       "name": "Env.Color",
+       "role": "definition",
+       "statement": "A ready reel of C on Fin(h+1) with port to {0,…,n}; its station on {0,…,n}."
+      },
+      {
+       "name": "Env.Root",
+       "role": "definition",
+       "statement": "A pair (colour, index i ∈ ℕ) with the colour's alphabet and station."
+      },
+      {
+       "name": "Env.Name",
+       "role": "definition",
+       "statement": "Names of level n and kind k: maps Levels(n) → Arg_k, Levels(n) = root symbols × pads of names of lower level, by recursion on n."
+      },
+      {
+       "name": "Env.Spot",
+       "role": "definition",
+       "statement": "A root (level 0) or a declaration (n, k, b) (level n + 1), with its alphabet and station."
+      },
+      {
+       "name": "Env.Omega",
+       "role": "definition",
+       "statement": "The product over all spots of their alphabets; sym_p(ω) = ω(p); pad_a, arg_a, res_a of a declaration."
+      },
+      {
+       "name": "Env.split",
+       "role": "definition",
+       "statement": "split_k(f) = pad of the first name of f when one exists, a constant otherwise."
+      },
+      {
+       "name": "Env.Uses",
+       "role": "definition",
+       "statement": "f uses u if f(x) = f(y) whenever x and y agree on u."
+      }
+     ],
+     "tests": [
+      {
+       "name": "const_every_level",
+       "kind": "non-example",
+       "statement": "A constant map is the argument of the constant name at every level, so names of different levels can share an argument; a constant f has no first name and split_k(f) is constant."
+      },
+      {
+       "name": "uses_empty",
+       "kind": "degenerate",
+       "statement": "f uses ∅ iff f is constant (Ω nonempty); (ii) at c = ∅ gives the constant name of level 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Chart.Sound.union",
+     "statement": "(i) ∅, charts of roots, unions and intersections of sound charts and c ∪ {a} (c sound, a legal, arg_a using c) are sound; a nonempty sound chart contains a root; sound charts with disjoint root sets are disjoint. (ii) Both chart filters are proper; f is supported on s iff eventually along charts within s f uses c; support grows with s, holds for constants and root symbols of s, passes to functions, pairs and finite products and gives finite range; T is based on s iff eventually along charts within s T is scoped in c; based and scoped tests are closed under sums, retiming, solid and smaller tests; pull-backs along maps supported on s (using u) are based on s (scoped in u). (iii) arg_a supported on s and a legal give a ∈ c eventually along charts within s and pad_a supported on s; f supported on s and Enabled(k, f) give split_k(f) supported on s, and the declaration of a first name of an enabled f eventually lies in the chart. The identity of slopes (the desk of a station d has slope e(d), and ent of f on its one-desk context is the cold price of sending f one unit forward) is cited from PressureLawsAndTaggedPacketsPartIV 2.2.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "legal: arg_a nonconstant, ht(pad_k) = 0, capacity and recovery on every chart c ∋ a that arg_a uses"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Support.lean (Chart, ctx, read, emb, rate, ht, Key.Legal, Chart.Sound, charts, Within, On, Based, Scoped); LX/Canvas.lean (sound_empty, Sound.union, Sound.inter, Sound.root_of_nonempty, Sound.disjoint, Sound.insert_key, canvas, On.iff_canvas, On.finite_range, Based.iff_canvas); LX/Split.lean (On.key_canvas, On.pad, Enabled, On.split, Enabled.key_charts); DT/Kit.lean (Kit.H_eq, Kit.e_eq). Status: definitions; (i)-(iii) T1; identity of slopes cited."
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "mathlib:Filter.atTop",
+      "mathlib:Filter.map"
+     ],
+     "api": [
+      {
+       "name": "Env.Chart",
+       "role": "definition",
+       "statement": "A finite set of spots; ctx(c) the context of the kit's flow with the desks of the spots' stations; read_c and emb_c."
+      },
+      {
+       "name": "Env.rate",
+       "role": "definition",
+       "statement": "rate(d) = e(d)·D/Z for a station d; e(p) the rate of the spot's station; ht(r) = ht(station)/Z."
+      },
+      {
+       "name": "Env.Key.Legal",
+       "role": "definition",
+       "statement": "Nonconstant argument, pad station of height 0, capacity ent_ctx(c)(res_a∘emb_c) ≤ e(pad_k) and recovery on every chart c ∋ a that arg_a uses."
+      },
+      {
+       "name": "Env.Chart.Sound",
+       "role": "definition",
+       "statement": "Each declaration of the chart is legal with argument using the chart."
+      },
+      {
+       "name": "Env.charts",
+       "role": "definition",
+       "statement": "The image of atTop on sound charts ordered by inclusion; 'within s' restricts to roots in s."
+      },
+      {
+       "name": "Env.On",
+       "role": "definition",
+       "statement": "f supported on s: f uses a sound chart whose roots lie in s; based and scoped tests; Enabled(k, f)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "singleton_declaration",
+       "kind": "non-example",
+       "statement": "The chart {a} of one declaration is never sound: arg_a would use ∅ and be constant."
+      },
+      {
+       "name": "illegal_pad",
+       "kind": "non-example",
+       "statement": "For an illegal declaration a with #Pad_k ≥ 2, pad_a uses the finite chart {a} but is supported on no set of roots."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Chart prices",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Kit.Q_stitch",
+     "statement": "For a context c of the flow of the setup of a kit and a mode v: (a) for s ∈ [0,1] and an s-mixture T of X and Y, Q(v, (1−s)a + sb, T) ≤ (1−s)Q(v, a, X) + sQ(v, b, Y); (b) x ↦ Q(v, x·b, x∗T) is convex, hence continuous, on ℝ; (c) for exact Y, Q(cold, w·b, w∗Y) = w·Q(cold, b, Y) for w ≥ 0 and Q(v, w·b, w∗Y)/w → Q(cold, b, Y) as w → ∞; (d) if T is stitched from X and an exact Y, Q(v, a + b, T) ≤ Q(v, a, X) + Q(cold, b, Y), with the closure laws of stitching and (a+b)∗T stitched from a∗T and b∗solid(T).",
+     "hypotheses": [
+      "c a context of the flow of the setup of any kit of costs C over (S, K)",
+      "no estate, world rules or Galois hypothesis"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Mix.lean (Mix, Q_mix, continuous_dil, limit_widen, Q_stitch); LX/Stitch.lean (Stitch); LX/Stamp.lean (stitch_dil); DT/Lab.lean, DT/Mount.lean, DT/Blend.lean, DT/Run.lean, DT/Kit.lean, DT/Roll.lean, DT/Current.lean (cold_scale, cold_limit). Status: (a), (c) T2; (b) T1 given (a); (d) T1 given (a), (c)."
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3",
+      "mathlib:ConvexOn.continuousOn"
+     ],
+     "api": [
+      {
+       "name": "Test.Mix",
+       "role": "definition",
+       "statement": "(X, Y, T) is an s-mixture if it is a sum of triples (R shifted by a, R shifted by b, R shifted by (1−s)a + sb)."
+      },
+      {
+       "name": "Test.Stitch",
+       "role": "definition",
+       "statement": "The least class containing {(d+e, ℓ, f)} when X can read (d, ℓ, f) and exact(e, f) ≤ Y, containing 0, closed under sums and smaller tests."
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth_convex_cold",
+       "kind": "computation",
+       "statement": "d ↦ Q(cold, 0, exact(d, f)) = max(d, 0)·ent_c(f): 0 for d ≤ 0 (below reveals(0)), d·ent_c(f) for d ≥ 0 by cold scaling; convex as (a) requires."
+      },
+      {
+       "name": "stitch_sharp",
+       "kind": "computation",
+       "statement": "exact(d+e, f) is stitched from exact(d, f) and exact(e, f) for d, e ≥ 0, and at cold with starts 0 both sides of (d) equal (d+e)·ent_c(f)."
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Chart.q_ready",
+     "statement": "Raw prices q_c(v, u, T) = Q_ctx(c)(v, (D·u), (D∗T)∘emb_c)/Z and e_c(f) = ent_ctx(c)(f∘emb_c)·D/Z satisfy: (a) q_c(v,u,0) = 0 and monotonicity; (b) cold homogeneity for exact T, r ≥ 0; (c) q_c(v, u+b, T) ≤ q_c(v,u,X) + q_c(cold,b,Y) for T stitched from X and exact Y; (d) convexity in one depth; (e) q_c(v,u,T + exact(d,f)) ≤ q_c(v,u,T) + (d−u)e_c(f) for u ≤ d; (f) affine rigidity for u < d ≤ z, e_c(f) ≤ r; (g) the ready identity q_c(v,u,T + Σ_p exact(s(p), sym_p)) = q_c(v,s,T) + Σ_p (s(p)−u)e(p) for u ≤ s(p); (h) renamings, additivity on disjoint charts for scoped tests, invariance under enlarging the chart, and adding one spot.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "c a chart; u ≤ d in (e); u < d ≤ z, e_c(f) ≤ r in (f); u ≤ s(p) on c in (g); c, d disjoint and X, Y scoped in c, d in (h)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Raw.lean (Spot.rate_eq, q_zero, mono, dil, stitch, Chart.e, convex, cap, saturated, atQ, ready, single_price); LX/Join.lean (join, union_q, insert_q, Chart.q_sub); LX/Rename.lean (Rename, reindex); FL/Motion.lean (Q_growth). Status: T1 given 1.2(a) and 2.3(a), (c)."
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "mathlib:ConvexOn.slope_mono_adjacent"
+     ],
+     "api": [
+      {
+       "name": "Env.Chart.q",
+       "role": "definition",
+       "statement": "q_c(v, u, T) = Q_ctx(c)(v, D·u, (D∗T)∘emb_c)/Z, and q_c(v, s, T) with the start D·s(p) at the desk of p."
+      },
+      {
+       "name": "Env.Chart.e",
+       "role": "definition",
+       "statement": "e_c(f) = ent_ctx(c)(f∘emb_c)·D/Z."
+      },
+      {
+       "name": "Flow.Ctx.Rename",
+       "role": "definition",
+       "statement": "A bijection κ of index sets with desk_c(i) = desk_d(κ(i)), inducing ρ : c.Ω → d.Ω."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_chart",
+       "kind": "degenerate",
+       "statement": "For c = ∅, q_∅(v, u, T) does not depend on u and (g) reads q_∅(v,u,T) = q_∅(v,s,T)."
+      },
+      {
+       "name": "ready_needs_u_le_d",
+       "kind": "non-example",
+       "statement": "At one spot with e(p) = log 2, u = 1, d = 0: q_({p})(v, 1, exact(0, sym_p)) = 0, while (d − u)e(p) ≈ −0.693147."
+      },
+      {
+       "name": "units",
+       "kind": "computation",
+       "statement": "Slope log 2, D = 2, Z = 4: q_({p})(v, 0, exact(1, sym_p)) = e(p) = 2·log 2/4 ≈ 0.346574; the variant e(d)·Z/D gives ≈ 1.386294."
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Chart.inc_sub",
+     "statement": "With leads exact(−w, sym_r) of roots and exact(z, res_a) of declarations, taxes w·e(r) and (z+2w)·e(a), and inc_c(v,w,z,T) = q_c(v, −2w, lead_c(w,z) + T) − tax_c(w,z): (a) lead_c is scoped in a sound c, and inc is additive on disjoint sound charts for scoped tests; (b) (neutrality) for sound c ⊆ d, w > 0, −w ≤ z and T scoped in c, inc_d(v,w,z,T) = inc_c(v,w,z,T).",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "c ⊆ d sound charts, w > 0, −w ≤ z, T scoped in c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Price.lean (Spot.lead, Spot.tax, Chart.lead, Chart.tax, Chart.inc); LX/Neutral.lean (Sound.lead, union_inc, Gift, floorSpot, insert_q_lead, insert_inc, inc_sub). Status: T1."
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.4"
+     ],
+     "api": [
+      {
+       "name": "Env.Chart.inc",
+       "role": "definition",
+       "statement": "The extended increment inc_c(v, w, z, T)."
+      },
+      {
+       "name": "Env.Chart.Gift",
+       "role": "definition",
+       "statement": "X free over B on c at start u: q_c(v,u,T + X) ≤ q_c(v,u,T) for every T ≥ B."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_test_root_chart",
+       "kind": "computation",
+       "statement": "inc_({r})(v, w, z, 0) = w·e(r) − w·e(r) = 0 = inc_∅(v,w,z,0) for w ≥ 0; a root tax of 2w·e(r) would give −w·e(r) ≈ −0.693147 at w = 1, e(r) = log 2."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Traces and test values",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Trace.bill_stitch",
+     "statement": "(a) fast(0) = all clocks, fast(n+1) = bind over atTop of the images of fast(n) under cons(d, ·); the horizon is finer than fast(n), so fast(n) is proper; κ(i) → ∞ for i < n; translations and positive dilations preserve fast(n); iterated limits pass to fast(n+1). (b) For a trace τ (roots, rows r_j = (taps, fee), earnings) the bill bill(c,v,T,κ) = inc_c(v, w(κ), z(κ), frozen(κ) + T) − fee(κ) + credit(v), far(τ) = fast(m+2), satisfies (i) the prolog form; (ii) bill(c,v,T,κ+y) ≤ bill(c,v,X,κ) + bill(c,cold,Y,y) for T stitched from X and exact Y; (iii) bill(c,cold,r∗T,rκ) = r·bill(c,cold,T,κ) for exact T, r ≥ 0; (iv) monotonicity; (v) along far(τ), w, z → ∞ and eventually w > 0, −w ≤ z.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "τ a trace with m rows; c a chart; κ, y clocks"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Price.lean (fast, Row, Trace, tapsAt, feesAt, Trace.bill, Trace.far); LX/Fast.lean (fast.horizon_le, fast.coord, fast.sub, fast.smul, fast.limit_succ, far_pos); LX/Prefix.lean (prolog, offset, bill_eq, bill_stitch, bill_dil, bill_mono); DT/Clock.lean. Status: definitions; T1."
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "target:2.5",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "mathlib:Filter.bind",
+      "mathlib:Filter.atTop"
+     ],
+     "api": [
+      {
+       "name": "Env.fast",
+       "role": "definition",
+       "statement": "The iterated filters fast(n) on clocks."
+      },
+      {
+       "name": "Env.Trace",
+       "role": "definition",
+       "statement": "Roots, a list of rows (exact test, fee), earnings at the finite places; start(s); τ + s."
+      },
+      {
+       "name": "Env.Trace.bill",
+       "role": "definition",
+       "statement": "The bill of a test on a chart at a clock."
+      }
+     ],
+     "tests": [
+      {
+       "name": "scale_order",
+       "kind": "characterisation",
+       "statement": "{κ : κ(0) ≤ κ(1)} is eventually true along fast(2), {κ : κ(1) ≤ κ(0)} is not; along far(τ), z ≥ w² eventually."
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Trace.Valid.le_bill",
+     "statement": "(a) A supported trace eventually holds on the chart; for τ holding on c and T scoped in c, Limit(v,T,a) iff bill(c,v,T,·) → a; limits are unique. (b) For T valid at v, τ holding on c and T scoped in c, bill(c,v,T,·) → q_τ(v,T) along far(τ) and q_τ(v,T) ≤ bill(c,v,T,κ) for every clock κ. (c) Validity and feet survive retiming; q_τ(v, T@0) = 0 for valid T; feet are valid at every mode. (d) p_τ(r∗X) = r·p_τ(X) for exact X valid at cold and r ≥ 0.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "τ a trace; T valid at v; τ holds on c; T scoped in c"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Price.lean (Trace.Limit, Trace.q, Trace.Valid, Trace.Good); LX/Limit.lean (Holds, Holds.limit_iff, Limit.unique, converge_bill, Valid.le_bill, Valid.retime, Valid.scale, Good.valid). Status: definitions; T1."
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.3",
+      "target:2.5",
+      "target:3.6"
+     ],
+     "api": [
+      {
+       "name": "Env.Trace.Limit",
+       "role": "definition",
+       "statement": "Eventually along charts, bill(c,v,T,·) → a along far(τ)."
+      },
+      {
+       "name": "Env.Trace.q",
+       "role": "definition",
+       "statement": "The test value: the limit when it exists (unique), unspecified otherwise; p_τ = q_τ(cold, ·)."
+      },
+      {
+       "name": "Env.Trace.Valid",
+       "role": "definition",
+       "statement": "τ supported, T based on roots(τ), Limit(v, T@0, 0) and Limit(cold, solid(T)@0, 0)."
+      },
+      {
+       "name": "Env.Trace.Good",
+       "role": "definition",
+       "statement": "A foot: τ supported, X exact and based on roots(τ), Limit(v, X@0, 0) at every mode."
+      }
+     ],
+     "tests": [
+      {
+       "name": "start_feet",
+       "kind": "compatibility",
+       "statement": "roots(s, d) is a foot of start(s) with value d·Σ e(r) (4.9(b)): value 0 at d = 0 as (c) asks, homogeneous in d as (d) asks."
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Trace.Live.split",
+     "statement": "Bids, discounts, appending at a fee, knowledge and liveness, with the rules (a)-(e): bids from valid tests and feet, stitching and discounts of bids; composition and transfer of discounts; appending rules; knowledge depends only on depth 0, is reflexive, transitive, closed under sums, and gives appending at every common depth; feet and validity from knowledge. (f) Chart-level comparisons give discounts and appending; the Lipschitz rule (e_c(f) ≤ x eventually gives exact(b,f) appendable to exact(a,f) at fee (b−a)x); pads appendable to arguments at fee 0; for Enabled(k,f), exact(d, split_k f) appendable to exact(d, f) at fee 0, split_k f live at exact(0, f), residual reads appendable to 0 at fee 0, and liveness passes to split pads.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "τ a trace; v a mode"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Price.lean (Discount, Knows, Live); LX/Tap.lean; LX/Bid.lean; LX/Knowledge.lean; LX/Declare.lean (Discount.of_bill, Discount.of_raw, May.cap, may_pad, Trace.Live.split); LX/Roster.lean (Valid.q_congr). Status: definitions; T1."
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.3",
+      "target:2.4",
+      "target:2.5",
+      "target:3.6",
+      "target:3.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1"
+     ],
+     "api": [
+      {
+       "name": "Env.Trace.Bid",
+       "role": "definition",
+       "statement": "For every b > x, eventually along charts and along far(τ), bill(c,v,T,κ) ≤ b."
+      },
+      {
+       "name": "Env.Trace.Discount",
+       "role": "definition",
+       "statement": "For every δ > φ, eventually along charts and far(τ), for every T, bill(c,v,X+T,κ) ≤ bill(c,v,Y+T,κ) + δ."
+      },
+      {
+       "name": "Env.Trace.Knows",
+       "role": "definition",
+       "statement": "A known from B: basing transfers and Discount(v, A@d + B@d, B@d, 0) for all d, v; f live at B: exact(0, f) known from B."
+      }
+     ],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Independent parts, steps and entropy",
+   "targets": [
+    {
+     "id": "4.9",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Trace.start_q",
+     "statement": "(a) Extension of traces and its criterion; τ + s extends τ and start(s). (b) For w ≥ 0, inc_R(s)(v,w,z,T) = q_R(s)(v,−w,T); bill_start(s) = inc_c − w·Σ_(r∈s) e(r); for T scoped in R(s), q_start(s)(v, Σ_r exact(t(r), sym_r) + T) = q_R(s)(v,t,T) + Σ_r t(r)e(r); q_start(s)(v, roots(s,d)) = d·Σ e(r) and roots(s,d) is a foot. (c) Knowledge and liveness from roots(s,d); feet and valid tests of start(s). (d) For disjoint roots, limits, values and feet add on τ + s, and spectators add nothing.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "s a finite set of roots; disjoint from roots(τ) in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Enlarge.lean (not readable through the sources service; filed locator kept); LX/Start.lean (bill_start, start_limit, start_q, start_q_roots, good_roots, knows_roots, live_on, good_start, valid_start). Status: definitions; T1."
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.4",
+      "target:2.5",
+      "target:3.6",
+      "target:3.7",
+      "target:3.8"
+     ],
+     "api": [
+      {
+       "name": "Env.Trace.Extends",
+       "role": "definition",
+       "statement": "roots(τ) ⊆ roots(σ) and every discount for τ is one for σ."
+      },
+      {
+       "name": "Env.rootsTest",
+       "role": "definition",
+       "statement": "roots(s, d) = Σ_(r∈s) exact(d, sym_r)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_not_foot",
+       "kind": "non-example",
+       "statement": "For Σ e(r) > 0, bill_start(s)(c, v, 0, κ) = −w(κ)·Σ e(r) → −∞ on charts c ⊇ R(s): 0 is no foot of start(s), roots(s, 0) is."
+      },
+      {
+       "name": "knowledge_vs_appending",
+       "kind": "non-example",
+       "statement": "On start({r}), e(r) > 0: exact(1, sym_r) is known from exact(0, sym_r) but not appendable at fee 0 (the valid test of value e(r) would bid 0); appendable at fee e(r)."
+      }
+     ]
+    },
+    {
+     "id": "4.10",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Trace.Ready.after",
+     "statement": "(a) q_c(v,u,X) = (P_v(M_c(u,X)) − P_v(0))/Z with M_c(u,X) the additive good configuration of records record(core(D(d−u)), f∘emb_c), P_v the price of the rig at starts 0 at the flavour of v, P_cold(0) = 0; some b bounds q_c(cold,u,X) − q_c(v,u,X) for all u and exact X. (b) For a foot A and finite place v, gap(A@0, v) = 0, s ↦ gap(s∗A, v) is nondecreasing on [0,∞) and bounded, gap(A,v) ≥ 0, gap(s∗A,v) → gain(A,v) ≥ 0. (c) bill_step(c,v′,T,cons(s,κ)) = bill_τ(c,v′,s∗A + T,κ) − s·charge + bonus(v′); the step extends τ. (d) For τ ready for (A,B): order is a foot, B is a foot after the step, earnings do not decrease; the secant bound; appending and publication after the step. (e) Steps commute with adding a disjoint start trace.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "τ a trace; v a finite place; A + B a foot (ready)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Gain.lean (manifestAt, up, cold, bounded, Good.gap_grows, Good.gap_bounded, Good.gain_limit, Good.gain_nonneg); LX/Step.lean (Ready, order, charge, bill_step, extends_step, Ready.after, Bid.peel, Ready.publish, Ready.step_enlarge); DT/Decode.lean, DT/Kit.lean, DT/Roll.lean (Roll.lower). Status: definitions; (a) T2; (b)-(e) T1."
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "target:3.6",
+      "target:3.7",
+      "target:3.8",
+      "target:4.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartII §1.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "mathlib:tendsto_atTop_ciSup",
+      "mathlib:Filter.limUnder"
+     ],
+     "api": [
+      {
+       "name": "Env.Trace.gain",
+       "role": "definition",
+       "statement": "The saving: limit of gap(s∗X, v) as s → ∞ (Filter.limUnder)."
+      },
+      {
+       "name": "Env.Trace.step",
+       "role": "definition",
+       "statement": "step_τ(A, B): the row (A, p_τ(A + B@0)) prepended, earnings + gain_τ(A + B@0, ·)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "step_makes_empty_foot",
+       "kind": "computation",
+       "statement": "On start(s), (roots(s,1), 0) is ready with charge Σ e(r) and saving 0; after the step the empty test is a foot (its bill tends to 0)."
+      }
+     ]
+    },
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Trace.Good.H_pair",
+     "statement": "For a foot A and f, h live at A, with H_τ(A,f) = p_τ(A@0 + exact(1,f)): (a) p_τ(A@0 + exact(d,f)) = d·H(A,f) for d ≥ 0, H ≥ 0, and bids bound H; (b) furnishing and extension rules for bids; (c) H(A,f) ≤ H(A,h) + y when exact(1,f) is appendable to A@0 + exact(1,h) at fee y; H(A,h) ≤ H(A,f) for h a function of f; H(B,f) ≤ H(A,f) for a foot B known from A; H(A,(f,h)) ≤ H(A,f) + H(A,h); H = 0 on constants; finite families; (d) liveness persists to τ + s, and H_(τ+s)(A + B, f) = H_τ(A, f) or H_start(s)(B, f) for disjoint s.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "A a foot of τ; f, h live at A"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Price.lean (Trace.H); LX/Entropy.lean (H_at, H_nn, Bid.addH, Good.H_compare, Good.H_mono, Good.H_frame, Good.H_pair, Good.H_zero, Good.H_pi, Good.H_left, Good.H_right). Status: definitions; T1."
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.7",
+      "target:3.8",
+      "target:4.9"
+     ],
+     "api": [
+      {
+       "name": "Env.Trace.H",
+       "role": "definition",
+       "statement": "Entropy at a foot H_τ(X, f) = p_τ(X@0 + exact(1, f))."
+      }
+     ],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "degenerate",
+       "statement": "H(A, f) = 0 for constant f; p_τ(A@0) = 0 at d = 0."
+      },
+      {
+       "name": "root_symbols",
+       "kind": "computation",
+       "statement": "On start(s), H(roots(s,0), sym_r) = e(r) and the tuple of root symbols has entropy Σ e(r); rates log 2, log 3 give log 6 ≈ 1.791759."
+      }
+     ]
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Trace.dsum_step",
+     "statement": "Padding and disjoint sums of traces. (a) pad(τ) (a zero row prepended) has bill_pad(c,v,T,cons(d,κ)) = bill_τ(c,v,T,κ), the same limits, test values, valid tests, feet, discounts, savings and entropies, and each extends the other. For τ, σ with disjoint roots and m rows each, τ ⊕ σ has the union of roots, rows (A_j + C_j, fee_j + fee′_j) and summed earnings: (b) for τ holding on c, σ on d, roots of c in roots(τ), of d in roots(σ), X, Y scoped in c, d: c ∩ d = ∅ and bill_(τ⊕σ)(c ∪ d, v, X + Y, κ) = bill_τ(c,v,X,κ) + bill_σ(d,v,Y,κ); (c) limits, values and feet add, spectators add nothing, τ ⊕ σ extends τ and σ; (d) τ ready for (A,B) and σ for (C,D) give τ ⊕ σ ready for (A+C, B+D), charges and savings add, step_(τ⊕σ)(A+C, B+D) = step_τ(A,B) ⊕ step_σ(C,D); (e) H_(τ⊕σ)(A + C, f) = H_τ(A, f) for f live at A, symmetrically for σ; (f) τ + s = τ ⊕ pad^m(start(s)), so 4.9(d), 4.10(e), 4.11(d) are cases.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "τ, σ supported traces with disjoint roots and the same number m of rows",
+      "in (b): roots of c in roots(τ), roots of d in roots(σ)"
+     ],
+     "locator": {
+      "source": "OAI26TSF",
+      "where": "Written here; OAI26TSF Theorem 8.40(3), p. 196, states simultaneous steps on disjoint products; the library uses start traces only (LX/Start.lean, LX/Step.lean Ready.step_enlarge). Status: definitions; T1."
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:3.6",
+      "target:3.7",
+      "target:4.9",
+      "target:4.10",
+      "target:4.11"
+     ],
+     "api": [
+      {
+       "name": "Env.Trace.pad",
+       "role": "definition",
+       "statement": "pad(τ): the row (0, 0) prepended, roots and earnings kept."
+      },
+      {
+       "name": "Env.Trace.dsum",
+       "role": "definition",
+       "statement": "τ ⊕ σ for disjoint roots and equal numbers of rows."
+      }
+     ],
+     "tests": [
+      {
+       "name": "pad_start",
+       "kind": "computation",
+       "statement": "pad(start(s)) at (d, w, z, …) has the bill of start(s) at (w, z, …); roots(s,t) keeps value t·Σ e(r)."
+      },
+      {
+       "name": "shared_root_chart",
+       "kind": "non-example",
+       "statement": "τ = start({r}), σ = start({r′}), c = d = {r, r′}, X = Y = exact(0, sym_r): left side −w·e(r′), right side w·e(r) − w·e(r′) (≈ −1.098612 vs −0.405465 at w = 1, log 2, log 3); the root hypothesis of (b) excludes it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Roots: permutations, seats, batches and rosters",
+   "targets": [
+    {
+     "id": "5.12",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Perm.act_mul",
+     "statement": "(a) Permutations of roots (per-colour permutations of ℕ) act on names, declarations, spots and Ω with act_(πρ) = act_ρ∘act_π, act_1 = id; symbols, pads, arguments, residuals, first names and split pads are equivariant; permutations agreeing on supports act equally. (b) p ↦ πp is a renaming ρ_c of ctx(c) to ctx(πc), act_π∘emb_(πc) = emb_c∘ρ_c⁻¹; chart prices, legality, soundness, support, basing and the chart filter are invariant. (c) Every station has a code (an isomorphism of a colour's reel with its reel); seats and batches with their signals, rates and heights; facts on isomorphic reels (T2). (d) Batches exist off any finite set of roots; colour-preserving injections extend to permutations fixing a finite set they avoid; batches of one family avoiding s are conjugate.",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "I finite in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Shuffle.lean (Perm, act, act_mul, first, On.congr, On.fixed); LX/RenameChart.lean (chart, rename, act_emb, Q_chart, Key.Legal.perm, Chart.Sound.perm, Perm.eventually_chart); LX/Seat.lean (Code, code, Batch, Perm.exists_map_avoiding, Batch.exists_fresh, Batch.exists_perm); DT/ReelIso.lean, DT/Ready.lean, DT/Chase.lean, DT/Budget.lean, DT/Capital.lean, DT/Run.lean. Status: definitions; (a), (b), (d) T1; (c) T2."
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "mathlib:Equiv.Perm",
+      "mathlib:Equiv.Perm.exists_extending_pair"
+     ],
+     "api": [
+      {
+       "name": "Env.Perm",
+       "role": "definition",
+       "statement": "A family of permutations of ℕ indexed by colours, acting on roots by (c, i) ↦ (c, π_c(i))."
+      },
+      {
+       "name": "Env.Code",
+       "role": "definition",
+       "statement": "A colour, bijections of alphabets and reel spaces, and an isomorphism of reels along them."
+      },
+      {
+       "name": "Env.Batch",
+       "role": "definition",
+       "statement": "A family of seats of stations (d_i) with distinct roots, with signal sym_x."
+      }
+     ],
+     "tests": [
+      {
+       "name": "right_action",
+       "kind": "non-example",
+       "statement": "π = (0 1), ρ = (1 2) on one colour, ω(c, i) = i: act_(πρ)(ω)(c,1) = 2 = act_ρ(act_π ω)(c,1), while act_π(act_ρ ω)(c,1) = 0."
+      },
+      {
+       "name": "colours_match",
+       "kind": "non-example",
+       "statement": "Roots of different colours are related by no permutation of roots."
+      }
+     ]
+    },
+    {
+     "id": "5.13",
+     "kind": "theorem",
+     "name": "ActivationOfProjectedProducts.Env.Roster.H_start",
+     "statement": "For a roster x of a context c (a batch of the stations of its desks), vec_x : Ω → c.Ω and R(x): (identity of rig prices, T2) q_R(x)(v, t, T∘vec_x) = Q_c(v, D·s, D∗T)/Z for starts t matching s; (a) q_start(roots x)(v, (reveals_c(s) + T)∘vec_x) = Q_c(v, D·s, D∗T)/Z + Σ_i s_i·rate(d_i), and validity when reveals_c(s) ≤ T; (b) exact(d, vec_x) is a foot, q_start(roots x)(v, exact(0, vec_x) + T∘vec_x) = Q_c(v, 0, D∗T)/Z and H_start(roots x)(exact(0, vec_x), f∘vec_x) = ent_c(f)·D/Z; (c) one seat: feet of value t·rate(d) and adding a fresh seat to a trace; (d) batches: feet, Σ e(r) = Σ rate(d_i), Σ ht(r) = Σ ht(d_i)/Z, taps(s) with value Σ s_i·rate(d_i).",
+     "hypotheses": [
+      "E an environment: K a number field (not assumed Galois), S a scene, C costs over (S, K), a kit of C, D, Z > 0, kinds with Arg_k, Pad_k, Out_k, pad stations and residual maps",
+      "x a roster of a context c of the kit's flow; s starts on the desks"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Roster.lean (Roster, vec, iso, chart_q, start_price, good_vec, H_start); LX/Deploy.lean (single, family, q_start, p_start, entropy, sum_rate, sum_ht, price_taps); DT/Kit.lean, DT/Run.lean. Status: definitions; identity T2; (a)-(d) T1 given the identity."
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "target:3.7",
+      "target:4.9",
+      "target:4.11",
+      "target:5.12",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2"
+     ],
+     "api": [
+      {
+       "name": "Env.Roster",
+       "role": "definition",
+       "statement": "A batch of the stations of the desks of a context c, with vec_x : Ω → c.Ω and the chart R(x)."
+      }
+     ],
+     "tests": [
+      {
+       "name": "one_desk_roster",
+       "kind": "compatibility",
+       "statement": "For one station d and f = id, H = ent(id)·D/Z = rate(d), the value t·rate(d) of (c) at t = 1 and the root-symbol entropy of 4.11."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.1",
+    "§1.6",
+    "§1.7",
+    "§1.8",
+    "§2.2"
+   ],
+   "what": "scenes; reads, tests, Can and ≤; flows, contexts, Q, ent, reveals, slopes of desks; the flow laws; Probing (compared in 2.3(c))"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3"
+   ],
+   "what": "sites and core; configurations, goodness and records; costs over (S, K), flavours and fees"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§1.1",
+    "§2.2",
+    "§2.3"
+   ],
+   "what": "the order calculus and consequences of the flow laws (1.1(o), (a), (c), (d)); clocks, horizon, reels, rolls, ready reels, stations, labs, kits, setups, the desk of a ready reel (identity of slopes); the flow laws for the setup of every kit (2.3(a))"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "what": "1.1, 1.2, 2.4, 2.5, 3.6, feet of 3.7, 3.8, 4.9-4.11, 5.12; states the activation inequality"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartIV",
+   "what": "1.1(c), 1.2(a) for notation"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartV",
+   "what": "1.1(a)-(c), 1.2(a),(c),(ii), 2.3(d), 2.4, 3.6(b),(i), 3.7, 3.8, 4.9, 4.10(a),(b), 4.11, 5.12(c),(d), 5.13(d)"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "what": "1.1(a), 2.3(d)"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIII",
+   "what": "1.1-2.3, 3.6-5.13 for relabelling and thawing"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIV",
+   "what": "1.1(a), 4.10(d)"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "what": "3.7"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartII",
+   "what": "1.2, 3.6-5.13"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartIII",
+   "what": "1.1-5.14; the realization of live signals"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartIV",
+   "what": "1.1, 3.6-4.9, 4.11-5.13"
+  }
+ ],
+ "gaps": []
+}
