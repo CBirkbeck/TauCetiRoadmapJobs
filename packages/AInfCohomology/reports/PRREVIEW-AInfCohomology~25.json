@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-AInfCohomology~25",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "AInfCohomology",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 1 changed lines since 7bbc75a: the line is core = true in metadata.toml, identical to main's file and correct for a math.AG roadmap; the folder's 22-line change against main (11 citations of EnhancedDerivedSheaves E5:spectra-comparison.1/.2) resolved again at this head; title and description checked against the head (91 READMEs, 15 Suggested.lean, one classification file); automatic checks all passed, none set aside; dependency check 104 roadmaps, 487 edges, 0 problems; section check 0 findings; Suggested.lean elaborates with six sorry warnings only; no seeded target lies in changed text; the fingerprint-change kinds were not verifiable; two format notes on untouched text carried over.",
+  "text": "707954309285d00a",
+  "supplier_gaps": "add"
+ }
+}
