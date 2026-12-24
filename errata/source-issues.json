@@ -256213,10 +256213,26 @@
    "reported": "2026-12-23",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43627#issuecomment-8008877257"
+  },
+  {
+   "kind": "misprint",
+   "source": "CR26",
+   "locator": "Corollary 1.4, p. 3 (arXiv version 1)",
+   "says": "both bounds on the expected squared norm of the projected scalar are a constant times the L² norm of the forcing times log N",
+   "should": "the squared norm, since the left side is quadratic in the forcing",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "FluidMechanicsAndKineticTheoryDictionary",
+   "job": "REV-PKG-FluidMechanicsAndKineticTheoryDictionary~2",
+   "board_pr": 44264,
+   "head": "89744e7",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44264#issuecomment-8014295559"
   }
  ],
- "scanned_to": "2026-12-23T21:07:36Z",
- "updated": "2026-12-23T21:20:19Z",
+ "scanned_to": "2026-12-24T00:18:58Z",
+ "updated": "2026-12-24T00:31:45Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
