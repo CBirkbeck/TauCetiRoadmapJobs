@@ -97,8 +97,9 @@ uses the complex tangent space of §3.6.
     finite rank, and locally finitely presented when it is locally the cokernel of a map between two
     such (Mathlib's `SheafOfModules.IsFiniteType` and `SheafOfModules.IsFinitePresentation`). It is
     **coherent** when it is locally finitely generated and every locally defined morphism to it from
-    a locally finitely presented module has a locally finitely generated kernel, equivalently when
-    every locally finitely generated submodule is locally finitely presented; `𝒜` is a coherent ring
+    a locally finitely presented module has a locally finitely generated kernel (this second
+    condition, pseudo-coherence, is equivalent to: every locally defined, locally finitely generated
+    submodule is locally finitely presented); `𝒜` is a coherent ring
     when it is coherent over itself, and **Noetherian** when it is coherent, its stalks are left
     Noetherian and, on every open set, every increasing filtered family of coherent left ideals is
     locally stationary (KS12 §1.1, pp. 12–13); for a module over a ring, with no topology, these are
@@ -261,7 +262,14 @@ the same sheaf after enlarging the constant). Prove that `E_X` is a filtered sub
 principal symbol, containing `π⁻¹D_X`; that `E_X(m) = E_X ∩ Ê_X(m)` has the same graded pieces as
 `Ê_X(m)`; and that `Ê_X(m)` is the completion `lim_k E_X(m)/E_X(m − k)` (PS04 §5; GS26 Remark 3.1).
 Prove also that the subring `E_X(0) = E_X ∩ Ê_X(0)` is a Noetherian sheaf of rings in the sense of
-Conventions 11, as `Ê_X(0)` (KS12 Remark 1.6.9) and `E_X` (KV14 §2) are. Define the
+Conventions 11. Route: the classical proof that the structure sheaf of a complex manifold is a
+coherent and Noetherian sheaf of rings by the Weierstrass preparation and division theorems, with the
+preparation and division theorems for microdifferential operators (SKK Chapter II, the locator KV14
+§4 gives for them, after Lemma 4.3) in place of the classical ones, and the exact symbol sequence
+`0 → E_X(−1) → E_X(0) → 𝒪_{P*X}(0) → 0` relating an operator to its principal symbol. The criterion
+of KS12 Remark 1.6.9, which gives the property for `Ê_X(0)`, does not apply: it needs a ring complete
+for its filtration, and the partial sums of the second Check below converge in `Ê_X(0)` to an
+operator outside `E_X(0)`; KV14 §2 records the property for `E_X` and `Ê_X`, after SKK. Define the
 **microlocalization** of a coherent `D_X`-module `M` as `E_X ⊗_{π⁻¹D_X} π⁻¹M`, and its formal
 version with `Ê_X`.
 
@@ -683,7 +691,8 @@ neighbourhood of `K` to `Y`, there are holomorphic maps `fₖ : ℂᵐ → Y` wh
 converge to that of `f` in `C(K, Y)` with the compact-open topology, which for a metrizable `Y` is
 uniform convergence on `K` for any metric inducing its topology (Kus24 Definition 1.1; FL11, the
 convex approximation property and Definition 3.4). The requirement that `K` be nonempty makes the empty
-manifold Oka; with `K = ∅` allowed no map `ℂᵐ → ∅` would exist.
+manifold Oka; with `K = ∅` allowed no map `ℂᵐ → ∅` would exist. Allowing `m = 0`, as §2.6 does,
+changes nothing: `K` is then the point `ℂ⁰` and `f` is its own approximant.
 
 - Being Oka is invariant under biholomorphisms.
 
@@ -974,13 +983,16 @@ defining functions, the **Levi form** at `x` is the restriction of the complex H
 ### 3.7 Kohn's finite type
 
 Let `X` be a smooth real hypersurface in a complex manifold `Y` of dimension `n ≥ 2` (for instance the
-boundary of a smoothly bounded domain). Put `H¹ = HX` and let `H^{j+1}` be spanned by `H^j` and the
-brackets `[V, W]` of smooth sections `V` of `H^j` and `W` of `HX` (SX25 (2.2)). The **Kohn (commutator)
-type** of `x ∈ X` is the least `r` with `H^r_x = T_x X`, and `∞` if there is none; equivalently, the least
-`r` such that smooth sections of `T^{1,0}X ⊕ T^{0,1}X` and their iterated Lie brackets of length at most
-`r` span `ℂ ⊗ T_x X`. The point `x` is **of finite type** when its type is finite, and a domain is of
-finite type when the maximum of the types over its boundary is finite (SX25 §2; BG77, for the
-agreement with Bloom–Graham's type).
+boundary of a smoothly bounded domain). The recursion runs on modules of vector fields: let `𝓗¹` be
+the `C^∞(X)`-module of smooth sections of `HX`, let `𝓗^{j+1}` be the `C^∞(X)`-module spanned by `𝓗^j`
+and the brackets `[V, W]` with `V ∈ 𝓗^j` and `W ∈ 𝓗¹`, and let `H^j_x ⊆ T_x X` be the space of the
+values at `x` of the fields of `𝓗^j` (SX25 (2.2), which writes the recursion on the distributions
+`HX^j`). The **Kohn (commutator) type** of `x ∈ X` is the least `r` with `H^r_x = T_x X`, and `∞` if
+there is none; equivalently, the least `r` such that the values at `x` of the smooth sections of
+`T^{1,0}X ⊕ T^{0,1}X` and of their iterated Lie brackets of length at most `r` span `ℂ ⊗ T_x X`. The
+point `x` is **of finite type** when its type is finite, and a domain is of finite type when the
+maximum of the types over its boundary is finite (SX25 §2; BG77, for the agreement with Bloom–Graham's
+type).
 
 - The type is at least `2` at every point, since `HX ≠ TX`; it is `2` exactly where the Levi form of
   §3.6 is nonzero.
@@ -995,10 +1007,17 @@ agreement with Bloom–Graham's type).
   `L = ∂_{z₁} − 2k z₁^{k−1} z̄₁^k ∂_{z₂}`, `[L, L̄] = 2k²|z₁|^{2(k−1)}(∂_{z₂} − ∂_{z̄₂})`, and the first
   bracket whose transverse coefficient is nonzero at `0` applies `k − 1` further `L`'s and `k − 1`
   further `L̄`'s, of length `2k`.
+- The recursion is on modules of fields, not on the spaces `H^j_x`. For `k = 2` above, in the
+  coordinates `(z₁, y₂)` on `X`, `z₁ = x₁ + iy₁`, `y₂ = Im z₂`, with `T = ∂_{y₂}`: the field `L` is
+  `∂_{z₁} + 2i z₁ z̄₁² T`, `[L, L̄] = −8i |z₁|² T`, so `𝓗²` is spanned by `𝓗¹` and `|z₁|² T`, and
+  `H²_x = T_x X` exactly where `z₁ ≠ 0`. The field `(Re z₁) T` takes its values in `H²_x` at every
+  point but is not in `𝓗²` (along `y₁ = 0` it would force `x₁ = c x₁²` with `c` smooth), and its
+  bracket with the section `L + L̄ = ∂_{x₁} + 4y₁|z₁|² T` of `HX` is `−T`; a recursion through every
+  field with values in the `H^j_x` would give the type `3` at `0`, not `4`.
 - The Levi-flat hypersurface `{Im z₂ = 0}` has infinite type everywhere: `T^{1,0}X` is spanned by
   `∂/∂z₁`, the frame `∂/∂z₁, ∂/∂z̄₁` of `HX ⊗ ℂ` has vanishing brackets, so every bracket of sections of
-  `T^{1,0}X ⊕ T^{0,1}X` is again a section of it and `H^j = HX` for every `j`. Not every bracket
-  vanishes: `[z̄₁ ∂_{z₁}, ∂_{z̄₁}] = −∂_{z₁}`.
+  `T^{1,0}X ⊕ T^{0,1}X` is again a section of it, `𝓗^j = 𝓗¹` and `H^j_x = H_x X` for every `j`. Not
+  every bracket vanishes: `[z̄₁ ∂_{z₁}, ∂_{z̄₁}] = −∂_{z₁}`.
 - For `n = 1` the definition gives `∞` everywhere, since `HX = 0`: hence `n ≥ 2`.
 
 *Needs:* §3.6; Mathlib `VectorField.mlieBracket`.
@@ -1090,16 +1109,24 @@ choices. This section adds the targets the papers use (FT24, through the Behrend
 KLMM26 §1.1):
 - **Independence of the diffeomorphism type.** For `ε` small enough there is `δ₀(ε) > 0` such that for
   `0 < |δ| < δ₀` the diffeomorphism type of `MF_x(f)` does not depend on `ε`, `δ` or the chart (Milnor).
-  For an isolated critical point all three independences are PP16 §4.1. For a general germ, Sea19 §4
-  gives, for each fixed Milnor radius `ε`, the `δ₀(ε)` and the independence of `δ` (the proof of
-  Theorem 4.2, by a Thom stratification adapted to `f`) and the identification of the fibre with that
-  of Milnor's form on `S_ε` (the paragraph after Theorem 4.2); the independence of `ε` follows from the
-  same stratified transversality on the compact shell between two Milnor spheres, where every sphere
-  `S_r` is transverse to the strata of `f⁻¹(f(x))` and hence, for `|δ|` small, to `f⁻¹(f(x) + δ)`, so
-  that the larger fibre is the smaller one with a collar. The independence of the chart, for a general
-  germ, is the same argument with the round balls of one chart compared with the images of those of
-  the other: by the curve selection lemma the strata are transverse to the small level sets of the
-  squared distance of either chart, and each family of balls is cofinal in the other.
+  For an isolated critical point and a fixed Milnor ball, PP16 §4.1 gives the independence of `δ`.
+  For a general germ, Sea19 §4 gives, for each fixed Milnor radius `ε`, the `δ₀(ε)` and the
+  independence of `δ` (the proof of Theorem 4.2, by a Thom stratification adapted to `f`) and the
+  identification of the fibre with that of Milnor's form on `S_ε` (the paragraph after Theorem 4.2).
+  For every germ, isolated or not, the independence of `ε` follows from the same stratified
+  transversality on the compact shell between two Milnor spheres, where every sphere `S_r` is
+  transverse to the strata of `f⁻¹(f(x))` and hence, for `|δ|` small, to `f⁻¹(f(x) + δ)`, so that the
+  larger fibre is the smaller one with a collar. The independence of the chart, for every germ, is the
+  same argument applied to the family `ρ_t = (1 − t)ρ₀ + tρ₁`, `t ∈ [0, 1]`, where `ρ₀` and `ρ₁` are the
+  squared distances to `x` in the two charts. By the curve selection lemma the strata are transverse
+  to the small level sets of `ρ₀` and of `ρ₁`, and near `x` the restrictions of `dρ₀` and `dρ₁` to a
+  stratum are never negative multiples of each other: along an analytic curve `p(s)` in a stratum,
+  issuing from `x`, on which they were, `d/ds ρ₀(p(s))` and `d/ds ρ₁(p(s))` would have opposite signs
+  or vanish, while both functions increase from `0`. So no `ρ_t` has a critical point on a stratum
+  near `x`, the level sets `{ρ_t = r²}` for small `r` are transverse to the strata, and hence, for `|δ|`
+  small uniformly in `t ∈ [0, 1]` (by compactness), to `f⁻¹(f(x) + δ)`; the fibres
+  `{ρ_t < r²} ∩ f⁻¹(f(x) + δ)` then form a trivial family over `[0, 1]`, which joins the ball of
+  radius `r` of the first chart to that of the second.
 - **Finite CW type.** `MF_x(f)` has the homotopy type of a finite CW complex (Milnor; Sea19 §6, after
   Example 6.1), so its Euler characteristic `χ(MF_x(f))` is defined, as Tau Ceti's `TauCeti.eulerChar`
   (AlgebraicTopology §7.1).
@@ -1181,7 +1208,8 @@ targets:
 - **Finiteness.** `(R¹π_*𝒪_Ṽ)_x` is finite-dimensional: `R¹π_*𝒪_Ṽ` is coherent, by Grauert's direct image
   theorem, and supported at `x`, since `π` is biholomorphic elsewhere.
 - **Independence.** `p_g` does not depend on the representative nor on the resolution, and equals
-  `dim H¹(Ṽ, 𝒪_Ṽ)` for a conic representative (PP16 §3.4, after Definition 3.31, citing Wagreich).
+  `dim H¹(Ṽ, 𝒪_Ṽ)` for a conic representative, one cut out by a squared distance function such as
+  `V ∩ B_ε` in a Milnor ball above (PP16 §3.4, after Definition 3.31, citing Wagreich).
   Route: two resolutions `π₁ : Ṽ₁ → V` and `π₂ : Ṽ₂ → V` of a representative with only `x` singular
   are dominated by a third. The union of the irreducible components (ComplexComparisonPartII §C0.6)
   of the reduced fibre product `Ṽ₁ ×_V Ṽ₂` that are not contained in the fibre over `x` is the closure
@@ -1474,6 +1502,9 @@ variety; the comparison in §1.7), §9.4 (holonomic `D`-modules; the comparison 
 - **KV14** Masaki Kashiwara, Kari Vilonen, *Microdifferential systems and the codimension-three
   conjecture*, Ann. of Math. (2) 180 (2014), no. 2, 573–620; arXiv:1209.5124v3, cited in its arXiv
   numbering.
+- **SKK73** Mikio Sato, Takahiro Kawai, Masaki Kashiwara, *Microfunctions and pseudo-differential
+  equations*, Hyperfunctions and Pseudo-Differential Equations (Katata, 1971), Lecture Notes in Math.
+  287, Springer (1973), 265–529 (cited by its locator).
 - **DS07** Andrea D'Agnolo, Pierre Schapira, *Quantization of complex Lagrangian submanifolds*, Adv.
   Math. 213 (2007); arXiv:math/0506064v2.
 - **FL11** Franc Forstnerič, Finnur Lárusson, *Survey of Oka theory*, New York J. Math. 17a (2011);
