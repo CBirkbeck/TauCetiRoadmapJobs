@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ErdosProgressionPowers~18",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "ErdosProgressionPowers",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 52 changed lines since 1fc077c: the pull request's own change is three citations in the README (EllipticCurves §8.4 twice, EllipticCurveModularity §R29.3.5), each resolved at this head; the rest is generated files and metadata.toml from a merge of main. The previous small correction is repaired; one new small correction (R29.4's title citation on line 1814). Scope check made in full (no earlier Scope line): passes. BS20 §2 (3) and Theorem 3 checked in the cache; no seeded-sample target lies in a changed passage. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with eight sorry warnings only, automatic checks all passed. Fingerprint kinds not verifiable (no fingerprint report).",
+  "text": "8c77442bf87f130d",
+  "supplier_gaps": "add"
+ }
+}
