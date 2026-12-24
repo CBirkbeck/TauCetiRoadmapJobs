@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-RelativeFarguesFontaine~18",
+  "head": "ceecbcd15ebd53adb5105df4ba36484cf38732c7",
+  "pr": 8415,
+  "folder": "RelativeFarguesFontaine",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 1,
+  "notes": "review of the change against main: 25 changed lines since 5006ff2. The added supplier section 3.10 (branch kernels of A_inf tensor O_K) was checked by hand: its three assertions, count of factors and maps, route and four Checks, on Q(i) at p=2,3,5, the Frobenius bookkeeping of the factor and the P1.35(b) generator criterion; all correct. Its 4 supplier citations were resolved (3.1; VectorBundlesAndIsocrystals Layer 0; PerfectoidSpaces P1.18 and P1.35, the latter added by this pull request). Scope rests on Fargues-Fontaine, Asterisque 406 (2018), Prop. 2.3.19 and Thm 2.4.1, read in the 2017 copy, venue confirmed on Crossref. Overlap: RelativeFarguesFontainePartII 2.13 and 3.1 state the general-F form (C01); no id collision with the open PRs 4629 and 8323. Seeded sample lies outside the change. Checks: the worker's run passed all; my dependency check gave 0 problems, my section check 0 findings, and lake env lean on the unchanged Suggested.lean gave 14 sorry warnings only.",
+  "text": "ab47e99eaefc1179",
+  "supplier_gaps": "add"
+ }
+}
