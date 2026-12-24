@@ -19,7 +19,7 @@ Below, Layer 1 treats the tie, the diagonal lemma and ties in a live game; Layer
 ## Conventions
 
 - **Sources and status.**
-  - OAI26RHE is the manuscript, cited by printed numbers. OAI26lib is its formal library at commit 25d68c0; its locators are paths under lean/OAI/NumberTheory/RankCircuits/Sharp/Gate (written Gate/) followed by declaration names, in plain type. They are the library's names, not Lean names of this roadmap. Both are machine-written and unrefereed.
+  - OAI26RHE is the manuscript, cited by printed numbers. OAI26lib is its formal library at commit 25d68c0; its locators are paths under lean/OAI/NumberTheory/RankCircuits/Sharp/Gate (written Gate/), and, for the two Hartley bounds of 4.12, under lean/OAI/NumberTheory/RankCircuits (written RankCircuits/), followed by declaration names, in plain type. They are the library's names, not Lean names of this roadmap. Both are machine-written and unrefereed.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections of other roadmaps and earlier sections, with every numerical inequality the route uses written out. *T2*: the statement is exact and the route is an outline naming the steps in order with what each takes; no section of this roadmap has status T2. A part of a section without a theorem has status *definition*. Nothing is built from the library: it is consulted as text, and "proved in the collection's Lean development" means that the library has a declaration with a closed term for the statement. A statement only the manuscript makes is said to be one that the manuscript states.
 - **Numbering.** The family's common numbering gives the sections of this roadmap the numbers §1–§13, and the other parts of the family cite those numbers. Here the minor id is that number, and every clause keeps its letter:
 
@@ -49,7 +49,7 @@ Below, Layer 1 treats the tie, the diagonal lemma and ties in a live game; Layer
 - **Number fields.** For a number field K, Arch K is the set of ring maps K → ℂ and O_K is Mathlib's `NumberField.RingOfIntegers`. The Hartley coordinate is har_σ(y) = Re σ(y) + Im σ(y) (PressureLawsAndTaggedPackets, Conventions); Cube(w) of y ∈ O_K means abs(har_σ(y)) ≤ e^w/2 for every σ ∈ Arch K, and Scale(m, L, a) means m > 0, L a power of 2, m ≤ L ≤ 2m and a > 0 (PressureLawsAndTaggedPackets §2.9).
 - **Limits, indices and logarithms.** "For all large N" is Mathlib's filter `Filter.atTop` on ℕ. Families indexed by i < L are indexed by {0, …, L − 1}, and Σ_i runs over i < L. Logarithms are natural. In 2.7, m − L is read as 0 when m ≤ L.
 - **What does not occur.** No section of this roadmap uses a zero of a zeta function, the prime-count statement P(σ) of RankAndOrderOfVanishing §4.1, a prism, a world or an ultrafilter: every statement is about an abstract stage, a live game, or integral signals of a number field.
-- **Words with other meanings.** *Layers on a stage* (2.5) are not the layer structures at 2 of PressureLawsAndTaggedPacketsPartIII, nor the layers of this README. Near(r, a) of 1.1 is not the Near(l, ε, a, x) of PressureLawsAndTaggedPacketsPartVIII. The *prefix relation* and the *prefix code* (3.8, 3.10) are not the prefix codes of words over an alphabet of EntropyAndSourceCoding §2.1, the prefix codes of initial segments of streams of TypeTwoComputability §0.2, or the prefix code of a layout (PressureLawsAndTaggedPacketsPartV §4.8(c)). *Prefix fuel* (4.11(b)) is a pair that contains Fuel(wide, C) and is not it. A *lane* is a lane of a batch (PressureLawsAndTaggedPackets §1.10) or of a layout (PressureLawsAndTaggedPacketsPartV §4.8(c)).
+- **Words with other meanings.** *Layers on a stage* (2.5) are not the layer structures at 2 of PressureLawsAndTaggedPacketsPartIII, nor the layers of this README. Near(r, a) of 1.1 is not the Near(l, ε, a, x) of PressureLawsAndTaggedPacketsPartVIII. The *prefix relation* and the *prefix code* (3.8, 3.10) are not the prefix codes of words over an alphabet of EntropyAndSourceCoding §2.1, the prefix codes of initial segments of streams of TypeTwoComputability §0.2, or the prefix code of a layout (PressureLawsAndTaggedPacketsPartV §4.8(c)). *Prefix fuel* (4.11(b)) is a pair that contains Fuel(wide, C) and is not it. A *lane* is a lane of a batch (PressureLawsAndTaggedPackets §1.10) or of a layout (PressureLawsAndTaggedPacketsPartV §4.8(c)). The letter z names a mode in Width(z, ·, ·), Fuel(z, ·) and Bound(z, ·, ·) (1.4, 2.7, 3.10), a real number, the centre of a window, in Window_T(·, z, ·, ·) (2.6), and an element elsewhere (1.1–1.3, 4.12).
 
 ## Layer 1: ties at one half
 
@@ -109,7 +109,7 @@ Locators: OAI26lib Gate/Tie.lean (Tied.localize, Tied.on, Tied.ideal, Tied.congr
 *Status:* T1.
 
 **Checks.**
-- *Bilinear, not linear.* By (d) with a = b = 2, Tied(x, y, z) gives Tied(2x, 2y, 4z). Over a field of characteristic 0, a law giving Tied(cx, cy, cz) (the tie read as linear in the pair) would ask s_p(2z) = s_p(4z), which fails at every point p with s_p z ≠ 0.
+- *Bilinear, not linear.* By (d) with a = b = 2, Tied(x, y, z) gives Tied(2x, 2y, 4z). Over a field of characteristic other than 2, a law giving Tied(cx, cy, cz) (the tie read as linear in the pair) would ask s_p(2z) = s_p(4z), which fails at every point p with s_p z ≠ 0.
 
 ### 1.3 The diagonal lemma
 
@@ -136,7 +136,7 @@ Let G be a live game over K, z a mode, Fuel(z, C), g ≥ 32, d a knife (any t) w
 
 Route. 32 ≤ g + 1 and e^(−(g+1)) ≤ e^(−g) ≤ η, so the selector move (PressureLawsAndTaggedPacketsPartVI §3.12(c)) at g + 1 gives Get(g + 1) of a signal u with Width(z, a + b + C(g + 1), u) and Cuts_d(e(x), e(y), e(u)), and Get(g + 1) of a signal u′ with Width(z, b + a + C(g + 1), u′) and Cuts_d(e(y), e(x), e(u′)); both at once give Get(g), as g + 1 ≤ g + 1 (the rule for two tasks under Get, PressureLawsAndTaggedPacketsPartV §2.4(c)). Put q = xy − u − u′. Width (PressureLawsAndTaggedPacketsPartVI §3.11(a)): xy has width a + b ≤ a + b + C(g + 1); minus u, width a + b + C(g + 1) + 1; minus u′, width a + b + C(g + 1) + 2 ≤ a + b + 2Cg, since C + 2 ≤ Cg (C(g − 1) ≥ 31 ≥ 2, by C ≥ 1 and g ≥ 32). At a watch (R, e), e being a K-algebra map, for every N large for both selections and every point p: s_p e(q) = s_p(e(x)e(y)) − select_(N,p)(e(x), e(y)) − select_(N,p)(e(y), e(x)) = tie_(N,p)(e(x), e(y)).
 
-*Needs:* 1.1; PressureLawsAndTaggedPacketsPartV §2.4; PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12.
+*Needs:* 1.1; PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4; PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12.
 
 Locators: OAI26lib Gate/Tie.lean (Game.tie).
 
@@ -153,7 +153,7 @@ Locators: OAI26lib Gate/Tie.lean (Game.tie).
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.5 and 2.7. 1.2 needs 1.1, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.5. 1.3 needs 1.1, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.5 and 2.7. 1.4 needs 1.1, and PressureLawsAndTaggedPacketsPartV §2.4 and PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12. 1.2, 1.3 and 1.4 are independent of each other.
+1.1 needs PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.5 and 2.7. 1.2 needs 1.1, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.5. 1.3 needs 1.1, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3, 1.5 and 2.7. 1.4 needs 1.1, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12. 1.2, 1.3 and 1.4 are independent of each other.
 
 ## Layer 2: layers, pure outputs, rows and the power lemma at 2
 
@@ -214,7 +214,7 @@ Route.
 - (c) a > 0 by 1.1(b). From a ≤ (1/2 + η)r: 2a/r ≤ 1 + 2η ≤ 1 + 4η. From (1/2 − η)r ≤ a and η ≤ 1/8: (3/8)r ≤ a, so r ≤ 4a, and r ≤ 2a + 2ηr ≤ 2a + 8ηa, so r/(2a) ≤ 1 + 4η. Then log u ≤ u − 1 (Mathlib `Real.log_le_sub_one_of_pos`) at u = 2a/r and at u = r/(2a) bounds log a + log 2 − log r and its negative by 4η.
 - (d) *Pure:* m = 0 forces i = j = 0, so Tied(u_0, u_0, v_0), and 2.5(c) gives Pure(2L, p, v_0). *Specialize:* let x ≡ a·p mod h and m = i + j. 1.2(d) gives Tied(a^i u_0, a^j u_0, a^(i+j) v_0); a^i u_0 and a^j u_0 are positive (Ge(0) is closed under scalars, PressureLawsAndTaggedPacketsPartVI §1.3(a)); u_i − a^i u_0 and u_j − a^j u_0 lie on h by the row u (i, j ≤ L); 1.2(c) with the All ideal port h gives v_m ≡ a^m v_0. *Track:* assume Window_T(1, z, ε, x) and On_T(0, p); let m = i + j and o a point with abs(log r_o − (z + log 2L)) ≤ ε − 8ηL. For q with Near(r_o, q), by (c), abs(log q − (z + log L)) ≤ abs(log q + log 2 − log r_o) + abs(log r_o − z − log 2 − log L) ≤ 4η + ε − 8ηL ≤ ε − 4ηL, the last as 4η ≤ 4ηL (L ≥ 1, η > 0). Apply 1.2(a) with V = T(m, r_o): for points q, q′ with r_q + r_q′ = r_o, both near, take P = T(i, r_q) and Q = T(j, r_q′), All, with P·Q ⊆ T(i + j, r_q + r_q′) = V (PressureLawsAndTaggedPacketsPartVI §1.6(b)); P ∋ s_q u_i and Q ∋ s_q′ u_j by the track clause of the row u at centre z + log L and radius ε − 4ηL. So s_o v_m ∈ T(m, r_o), which is Window_T(m, z + log 2L, ε − 4η·2L, v_m).
 
-*Needs:* 1.1, 1.2, 2.5; PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.6; Mathlib `Real.log_le_sub_one_of_pos`.
+*Needs:* 1.1, 1.2, 2.5; PressureLawsAndTaggedPacketsPartV §2.3; PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.6; Mathlib `Real.log_le_sub_one_of_pos`.
 
 Locators: OAI26lib Gate/Crown.lean (Crown.Row, Row.single, log_near, Row.double). A row is the library's form of the manuscript's passage of tags of order q on an interval I/P, widened by the relative precision of the power lemma, to order Pq on I, at P = 2 and for every track (OAI26RHE, 3.6.8, the paragraph "Multiplying the order at a prime P", p. 259).
 
@@ -233,7 +233,7 @@ Route. e^(−g) ≤ e^(−32) ≤ 1/8, and d = (1/2, e^(−g)) is a knife: 0 < e
 - *k = 0, L = 1.* The cost 4e^(−g) is ≥ 0 and the width is w; take y_0 = p and y_m = x for m ≥ 1, and 2.6(b) gives the row at every watch (Win of a predicate that always holds, PressureLawsAndTaggedPacketsPartV §2.4(c)).
 - *From L = 2^k to 2L.* Compose (the rule of composition, PressureLawsAndTaggedPacketsPartV §2.4(c)) the claim at L, of cost 4L·e^(−g), with a second stage of cost (2L + 1)e^(−g); 4L·e^(−g) + (2L + 1)e^(−g) ≤ 8L·e^(−g), since 2L ≥ 1. In a scope where the rows u of the claim at L hold, play 1.4 with the knife d on u_min(m,L) and u_(m−L) for each m ≤ 2L (both indices are at most L and add up to m), at cost e^(−g) each, all 2L + 1 at once (finite families, PressureLawsAndTaggedPacketsPartV §2.4(c)). The output y′_m has width 2(Lw + (L − 1)·2Cg) + 2Cg = (2L)w + (2L − 1)·2Cg, the width claimed at 2L. At a watch of the final scope, which lies in the first, the rows u hold, every e(u_m) is positive (watch values are positive, PressureLawsAndTaggedPacketsPartV §2.4(a)), and 2.6(d) with η = e^(−g) ≤ 1/8 gives the row at 2L.
 
-*Needs:* 1.4, 2.6; PressureLawsAndTaggedPacketsPartV §2.4; PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12.
+*Needs:* 1.4, 2.6; PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4; PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12.
 
 Locators: OAI26lib Gate/Crown.lean (Crown.make). This is the library's form at the prime 2 of the manuscript's power lemma (OAI26RHE, Lemma 3.118, p. 246; the differences are listed in the comparison after the layers). By the induction, the output of index m of the row at 2L is a tie of the outputs of indices min(m, L) and m − L of the row at L, so that in a row of length L the output y_m is an iterated tie with m entries equal to the input x and L − m equal to the filler p; the doubling from L to 2L takes 2L + 1 ties.
 
@@ -252,7 +252,7 @@ Locators: OAI26lib Gate/Crown.lean (Crown.make). This is the library's form at t
 
 ### Dependencies
 
-2.5 needs 1.2 and 1.3, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2 and 1.3. 2.6 needs 1.1, 1.2 and 2.5, PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.6, and Mathlib. 2.7 needs 1.4 and 2.6, and PressureLawsAndTaggedPacketsPartV §2.4 and PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12.
+2.5 needs 1.2 and 1.3, and PressureLawsAndTaggedPacketsPartV §2.3 and PressureLawsAndTaggedPacketsPartVI §§1.2 and 1.3. 2.6 needs 1.1, 1.2 and 2.5, PressureLawsAndTaggedPacketsPartV §2.3, PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.6, and Mathlib. 2.7 needs 1.4 and 2.6, and PressureLawsAndTaggedPacketsPartV §§2.3 and 2.4 and PressureLawsAndTaggedPacketsPartVI §§2.7, 3.11 and 3.12.
 
 ## Layer 3: prefix relations, decoding and the prefix code
 
@@ -276,7 +276,7 @@ Route.
 
 *Needs:* 2.5, 2.6; PressureLawsAndTaggedPacketsPartV §2.3; PressureLawsAndTaggedPacketsPartVI §§1.2, 1.3 and 1.6.
 
-Locators: OAI26lib Gate/Prefix.lean (Crown.Prefix, Prefix.of_rows, Prefix.quiet). With 3.10 it is the library's form of the manuscript's encoding of the initial digits (OAI26RHE, 3.6.8, the paragraph "Encoding the initial digits", pp. 259–260; the differences are listed in the comparison after the layers). The word prefix is the library's, for the part of an encoded output that carries the initial digits.
+Locators: OAI26lib Gate/Prefix.lean (Crown.Prefix, Prefix.of_rows, Prefix.quiet). With 3.10 it is the library's form of the manuscript's encoding of the initial digits (OAI26RHE, 3.6.8, the paragraph "Encoding the initial digits", pp. 259–260; the differences are listed in the comparison after the layers). The word prefix is the manuscript's and the library's, for the part of an encoded output that carries the initial digits: the manuscript gives that name to its encoding of the initial digits of L = P^j inputs (OAI26RHE, Definition 3.128, p. 262).
 
 *Status:* (a) definition; (b), (c) T1.
 
@@ -394,7 +394,7 @@ Route.
 
 *Needs:* 4.11; PressureLawsAndTaggedPackets §§1.10 and 2.9; PressureLawsAndTaggedPacketsPartV §2.4.
 
-Locators: OAI26lib Gate/Lane.lean (Fuel.seedPrecision, Fuel.seed_big, Fuel.seed_small, Fuel.seed); the two bounds between har_σ and abs(σ) are OAI26lib Analytic/Hartley.lean (norm_le_har, abs_har_le). The library states (b), with Scale; (c) is stated here. This is the lane task that the proof of the seed gate SeedGate of PressureLawsAndTaggedPackets §2.9 plays on every lane (PressureLawsAndTaggedPacketsPartV §4.9, the step on the seed gate): with the multiplier 1 the specialize clause applies where every input x_i agrees with its filler p_i modulo the hue, and then y is congruent to Σ_i ϖ^i u_i with u_i pure over p_i.
+Locators: OAI26lib Gate/Lane.lean (Fuel.seedPrecision, Fuel.seed_big, Fuel.seed_small, Fuel.seed); the two bounds between har_σ and abs(σ) are OAI26lib RankCircuits/Analytic/Hartley.lean (norm_le_har, abs_har_le). The library states (b), with Scale; (c) is stated here. This is the lane task that the proof of the seed gate SeedGate of PressureLawsAndTaggedPackets §2.9 plays on every lane (PressureLawsAndTaggedPacketsPartV §4.9, the step on the seed gate): with the multiplier 1 the specialize clause applies where every input x_i agrees with its filler p_i modulo the hue, and then y is congruent to Σ_i ϖ^i u_i with u_i pure over p_i.
 
 *Status:* (a) definition and T1; (b), (c) T1.
 
@@ -502,5 +502,5 @@ No declaration is consumed.
 
 ## References
 
-- [OAI26RHE] OpenAI, *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers*, OpenAI Math Release preprint, December 19, 2026 edition (repository openai/math, folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026, paper.pdf). Machine-written, not peer reviewed. Cited by printed numbers: 3.6.4 with Definitions 3.116 and 3.117 and Lemma 3.118 (p. 246); Example 3.119 and the paragraph "Selecting frequencies above the mean" with its sequel (pp. 247–249); 3.6.8, the paragraphs "Multiplying the order at a prime P" (p. 259) and "Encoding the initial digits" (pp. 259–260).
+- [OAI26RHE] OpenAI, *The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers*, OpenAI Math Release preprint, December 19, 2026 edition (repository openai/math, folder preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026, paper.pdf). Machine-written, not peer reviewed. Cited by printed numbers: 3.6.4 with Definitions 3.116 and 3.117 and Lemma 3.118 (p. 246); Example 3.119 and the paragraph "Selecting frequencies above the mean" with its sequel (pp. 247–249); 3.6.8, the paragraphs "Multiplying the order at a prime P" (p. 259) and "Encoding the initial digits" (pp. 259–260); 3.6.9, Definition 3.128 (p. 262).
 - [OAI26lib] OpenAI, formal library accompanying the OpenAI Math Release preprints, repository openai/math, folder lean/OAI/NumberTheory, commit 25d68c0 (Lean 4 with Mathlib; machine-written, not refereed). Consulted as text for definitions and routes; the sections name the files and declarations under RankCircuits/Sharp/Gate (Tie.lean, Crown.lean, Prefix.lean, Lane.lean) and RankCircuits/Analytic/Hartley.lean.
