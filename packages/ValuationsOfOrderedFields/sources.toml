@@ -9,7 +9,7 @@ year = 2017
 venue = "Ann. of Math. Studies 195, Princeton University Press, 2017; read as arXiv:1509.02588v7 [math.LO], 2 January 2025"
 arxiv = "1509.02588v7"
 locator_scheme = "theorem"
-locator = "§2.4, pp. 83–84 (convex valuations and archimedean classes of an ordered abelian group); Proposition 3.3.8 with Lemma 3.3.9, p. 117 (proof p. 118); Proposition 3.5.7(ii), p. 147; Lemmas 3.5.10 and 3.5.11, p. 148; the Example (standard valuation) and the remarks on convex valuations, p. 149; Lemma 3.5.14, p. 149; Theorem 3.5.16 and Corollary 3.5.17, p. 150"
+locator = "§2.4, pp. 83–85 (convex valuations, archimedean classes, convex subgroups and principal convex subgroups of an ordered abelian group); Lemmas 3.1.4 and 3.1.5, p. 98 (overrings of a valuation ring, convex subgroups and prime ideals); Proposition 3.3.8 with Lemma 3.3.9, p. 117 (proof p. 118); §3.4, p. 134 (coarsening by a convex subgroup); Theorem 3.5.4 and Proposition 3.5.7(ii), p. 147; Lemmas 3.5.10 and 3.5.11, p. 148; the remarks on convex valuations, the Example (standard valuation) and Lemma 3.5.14, p. 149; Theorem 3.5.16 and Corollary 3.5.17, p. 150; Theorem B.7.7 (Łoś), p. 646"
 url = "https://arxiv.org/abs/1509.02588v7"
 fetched_from = "https://arxiv.org/pdf/1509.02588v7"
 fetched_at = "2026-12-22T09:46:41Z"
@@ -17,8 +17,8 @@ sha256 = "2991ed89913265aaa7d3f1b1192c1c9f50110f52890a5f42ad5359c9dfc843da"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "arXiv v7 (2 January 2025, as its first page states). Statement numbers and page numbers are those printed in this copy; its printed page is its file page minus 18 (checked at pp. 83, 117, 147, 148, 149, 150). The Princeton edition was not read, so the roadmap cites this copy's numbers."
-cited_for = ["1", "3", "6", "7", "8"]
+version_note = "arXiv v7 (2 January 2025, as its first page states). Statement numbers and page numbers are those printed in this copy; its printed page is its file page minus 18 (checked at pp. 83, 85, 98, 117, 134, 147, 148, 149, 150, 646). The Princeton edition was not read, so the roadmap cites this copy's numbers."
+cited_for = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "3.4", "4.1", "LocalFieldsRamificationPartII §5.7", "QuadraticFormInvariantsPartII §6.6"]
 
 [[source]]
 id = "OAI26lib"
@@ -35,5 +35,5 @@ sha256 = "72a87110717102d83e5d766e04c6989df6ce3493e13273d871258e49a39d15b9"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "Commit 25d68c0 (the repository head on 2026-12-22), Apache-2.0. The fetched file is RankCircuits/NSA/Coefficient.lean; RankCircuits/NSA/StdPart.lean, NSA/Scale.lean, NSA/Residue.lean, NSA/Between.lean, Trop/Defs.lean and Trop/Basic.lean were read at the same commit through the same service. Consulted as text, not built; cited by path and declaration only, for the collection's forms of §§2, 5, 8, 9 and 10. Same work as the key OAI26lib of ArithmeticTensorProductFormula and its parts."
-cited_for = ["2", "5", "8", "9", "10"]
+version_note = "Commit 25d68c0 (the repository head on 2026-12-22), Apache-2.0. The fetched file is RankCircuits/NSA/Coefficient.lean; RankCircuits/NSA/StdPart.lean, NSA/Scale.lean, NSA/Residue.lean, NSA/Between.lean, Trop/Defs.lean and Trop/Basic.lean were read at the same commit through the same service. Consulted as text, not built; cited by path only, for the collection's forms compared in 1.2, 2.3, 3.3, 4.1 and 4.2. Same work as the key OAI26lib of ArithmeticTensorProductFormula and its parts."
+cited_for = ["1.2", "2.3", "3.3", "4.1", "4.2"]
