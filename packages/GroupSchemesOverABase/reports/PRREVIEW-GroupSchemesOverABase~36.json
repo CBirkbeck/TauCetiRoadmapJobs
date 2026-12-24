@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GroupSchemesOverABase~36",
+  "head": "fc80de9d20a7014e4d55d1cd4516cd60eb07f80c",
+  "pr": 8589,
+  "folder": "GroupSchemesOverABase",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 4,
+  "format_notes": 1,
+  "notes": "review of the change against main: 72 changed lines since ee1648f; the added section 4.10 and its declaration exists_abelianQuotient_of_isProper reviewed in full: statements (i) and (ii) checked against Brion arXiv:1509.03059v3 at Lemma 2.9.1, Proposition 2.9.2 (p. 26) and Theorem 5.2.2 with its proof (pp. 44-45), Milne Proposition 1.26 (a) and Example 1.27; routes and the four Checks recomputed, with a further witness for the perfect-closure bound; 8 supplier citations resolved on main (SchemeAndStackFoundations 0.23, 0.29, 4.12; JacobianChallenge E.2; AbelianSchemesAndArithmeticModuli A3.1; AlgebraicModuliForArithmeticGeometry 1.4; GeometricSatakeAndFusion 4.9; own 4.5, 4.6); dependency check 0 problems and section check 0 findings, run here; elaboration 26 sorry warnings, no error; one-tactic probe on the new theorem fails; no layer or item removed; seeded sample does not fall in the changed text; two open pull requests add a 4.10 (C01); four small corrections and one format note, none blocking",
+  "text": "0ade6b2847105a01",
+  "supplier_gaps": "add"
+ }
+}
