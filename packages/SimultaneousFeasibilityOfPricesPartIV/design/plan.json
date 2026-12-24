@@ -1,0 +1,900 @@
+{
+ "roadmap": "SimultaneousFeasibilityOfPricesPartIV",
+ "title": "Simultaneous feasibility of prices, part IV",
+ "parent": "SimultaneousFeasibilityOfPrices",
+ "summary": "Builds the three moves of a wallet bank (peel, produce, execute) on the states of a ready expedition of an environment over a palette, and assembles the wallet bank of a ready expedition: for every E, P, D, if D is ready there is a wallet bank for the extra laws of D. On the way: the peel cut and the secant estimate, slides and lights, a data-processing bound for trace prices for any homomorphism, bounds for bundles of non-hero tickets, the production press minting n sibling kernel or image copies, and the armed split executing one split. End goals served, through SimultaneousFeasibilityOfPricesPartII (inventory theorem) and SimultaneousArithmeticRealizationPartV (realization theorem): ZerosOfEllipticLFunctions, RankAndOrderOfVanishing, TateShafarevichFiniteness.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Peeling",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Expedition.Stage.peelCut_sound",
+     "statement": "(a) The peel cut of a draw x of the slots of a cold block A (take box(x), give nothing, no props, freeze film(A, x)) is sound at every stage T with box(x) ⊆ box_T. (b) Secant estimate: for every cut C, stage U, reals t, k and exact Y, if the foyer bids k for t∗freeze + Y and Y is good on the trace of post_U, then p_{post_U}(Y) ≤ k − t·charge_C(U). (c) For a pair (S, V, U) for C (C feasible at U, S models U, V models post_U), a cold block B, a draw y of its slots in box(post_U) and Bid_foyer(t∗freeze + block_{post_U}(B, y); k): cold_V(B) ≤ k − t·charge_C(U). (d) Peeling at a pair: for cold blocks A, B, draws x, y of their slots, (S, V, U) a pair for the peel cut of x and box(y) ⊆ keep: cold_S(A) + cold_V(B) ≤ cold_S(A ⊔ B).",
+     "hypotheses": [
+      "A, B cold blocks of the wallet catalogue",
+      "x, y draws of their slots",
+      "(a): box(x) ⊆ box_T",
+      "(b): Y exact and good on the trace of post_U; the foyer bids k for t∗freeze + Y",
+      "(c), (d): (S, V, U) a pair for the cut; (d): box(y) ⊆ keep"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Peel.lean (peel, peel_sound, secant, Pair.secant, Pair.peel)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.10"
+     ],
+     "api": [
+      {
+       "name": "peel cut",
+       "role": "definition",
+       "statement": "the cut taking box(x), giving nothing, opening no props and freezing film(A, x)"
+      },
+      {
+       "name": "pair for a cut",
+       "role": "definition",
+       "statement": "(S, V, U) with C feasible at U, S models U, V models post_U"
+      }
+     ],
+     "tests": [
+      {
+       "name": "secant sign",
+       "kind": "non-example",
+       "statement": "t = 1, Y = hold at a feasible cut at a safe U: (b) gives p_post(hold) ≤ 0, an equality; a + t·charge variant gives only ≤ 2·charge"
+      },
+      {
+       "name": "empty block",
+       "kind": "degenerate",
+       "statement": "A = noop of the empty context: charge 0 and (d) reads cold_V(B) ≤ cold_S(B)"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Expedition.Stage.State.peel",
+     "statement": "(a) If D is ready, S is a state and A, B are cold blocks with Has_{w_S}(slots of A ⊔ B), there is a state V with a receipt from w_S to w_V on A's slots and cold_S(A) + cold_V(B) ≤ cold_S(A ⊔ B). (b) For bundles a, b, maps f, g on their labels, draws x, y with disjoint boxes in box_U and reals r, s: film(read_r(a, f), x) = tray(box x) + (f∘β_x)@r and block_U(read_r(a, f) ⊔ read_s(b, g), (x, y)) = foot_U + (f∘β_x)@r + (g∘β_y)@s; if V models U this test is good on τ_U and priced at the cold price of read_r(a, f) ⊔ read_s(b, g) in w_V.",
+     "hypotheses": [
+      "D ready",
+      "S a state",
+      "A ⊔ B available in w_S",
+      "(b): x, y with disjoint boxes in box_U; V models U for the price"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Peel.lean (Stage.State.peel); IPC/Survey.lean (Draw.film_read, survey, Model.survey)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "full price",
+       "kind": "compatibility",
+       "statement": "r = 1, f = id: the cold price of read_1(a, id), full(a), equals H_U(foot_U; β_x), as SimultaneousFeasibilityOfPricesPartIII §4.12(b) says"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Slides, lights and bundles of tickets",
+   "targets": [
+    {
+     "id": "2.3",
+     "kind": "theorem",
+     "name": "Expedition.Stage.Sound.slide_many",
+     "statement": "(a) werr ≥ 0 on every slot and we(a) ≥ 0 (cited: SimultaneousFeasibilityOfPrices §5.18(f)). (b) If T is sound, a ⊆ box_T and |d| ≤ 1: Bid_{τ_T}(base_T(a) + tray(a, d); Σ_{t∈a}(d·wrate(t) + werr(t))). (c) For a draw x of a bundle a on α with box(x) ⊆ box_T: β_x ≤ foot_T; β_x ≤ base_T(s) for s disjoint from box(x); foot_T ≤ base_T(box x) + β_x; if T is safe, base_T(box x) + β_x@d is good for every d; if T is sound and |d| ≤ 1 it has the bid d·wr(a) + we(a) and its price is at most that.",
+     "hypotheses": [
+      "T a stage; sound in (b) and the bid of (c); safe for goodness in (c)",
+      "|d| ≤ 1 for the bids",
+      "box(x) ⊆ box_T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Slide.lean (err_nn, we_nn, Sound.slide_many, at_zero, at_side, reset, slide_good, slide, slide_price)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.18",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "one ticket",
+       "kind": "compatibility",
+       "statement": "a = {t}: (b) is the linearity of t"
+      },
+      {
+       "name": "depth 0",
+       "kind": "degenerate",
+       "statement": "d = 0: the test is equivalent to foot_T, price 0 ≤ we(a)"
+      }
+     ]
+    },
+    {
+     "id": "2.4",
+     "kind": "theorem",
+     "name": "Expedition.Trace.H_map_sub_le",
+     "statement": "(a) For a trace τ, exact A with all depths 0, x, y into Label(K × I), G good with G@0 ≤ A + x ≤ G@0, y live at A and Bid_τ(A + x@(−1) + right x; p): H_τ(G; right x − right y) ≤ H_τ(G; x − y) + p. (b) Lights: for a draw x of a on K × I in box_T, L(s, d) = base_T(box x) + β_x@s + (right β_x)@d and h = H_T(foot_T; right β_x): L(s, d) is good at a safe T; at a sound T with |s| ≤ 1, s ≤ d, p(L(s, d)) ≤ s·wr(a) + we(a) + (d − s)·h; p(L(−1, 0)) ≤ −wr(a) + we(a) + h; h ≤ p(L(−1, 0)) + wr(a) + we(a). (c) For abelian groups F, F′, a homomorphism φ : F → F′, x, y : Ω → F, A, G as in (a) and Bid_τ(A + x@(−1) + (φ∘x)@0; p): H_τ(G; φ∘x − φ∘y) ≤ H_τ(G; x − y) + p; (a) is the case φ = right.",
+     "hypotheses": [
+      "A exact with A@0 = A",
+      "G good with G@0 ≤ A + x ≤ G@0",
+      "y live at A",
+      "φ an additive homomorphism (c)",
+      "(b): T safe for goodness, sound with |s| ≤ 1 and s ≤ d for the bounds"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/DPI.lean (dpi, light_good, light, light_lower, light_price); clause (c) is stated here, the library having the case φ = right"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "mathlib:AddMonoidHom",
+      "mathlib:map_sub"
+     ],
+     "api": [
+      {
+       "name": "light L(s, d)",
+       "role": "definition",
+       "statement": "base_T(box x) + β_x@s + (right β_x)@d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "injective φ",
+       "kind": "degenerate",
+       "statement": "φ injective: p = 0 is a bid and (c) is an equality"
+      },
+      {
+       "name": "zero φ",
+       "kind": "characterisation",
+       "statement": "φ = 0 at a start trace with x the roots' signal: (c) gives H(G; x) ≤ H(G; x − y)"
+      },
+      {
+       "name": "light window",
+       "kind": "computation",
+       "statement": "the two bounds on p(L(−1, 0)) leave a window of width 2we(a) ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Expedition.Stage.Sound.bundle_diag",
+     "statement": "At a sound T of a ready D, for a bundle a on α without hero ports, draws x, y, z of its slots in box_T and a seat f of fuel off τ_T: (a) wire_T(f; u, v) ≤ wire_T(f; h∘u, h∘v) for u typed, u, v live at foot_T and h an injective homomorphism α → β (T safe suffices); (b) disjoint x, y: wire_T(f; β_y, β_x) ≤ wr(a) + we(a); (c) vol α ≤ M, box(z) disjoint from box(x), box(y): H_T(foot_T; β_x − β_y) ≤ wr(a) + 3we(a) + 7fee(vol α); (d) α = K × I, vol α ≤ M, pairwise disjoint boxes: H_T(foot_T; right β_x − right β_y) ≤ H_T(foot_T; right β_x) + 4we(a) + 7fee(vol α); (e) α = K × I, disjoint x, y: wire_T(f; right β_y, right β_x) ≤ H_T(foot_T; right β_x) + 2we(a).",
+     "hypotheses": [
+      "D ready",
+      "T sound (safe for (a))",
+      "a without hero ports",
+      "draws in box_T",
+      "f a seat of fuel with root off τ_T",
+      "volume and disjointness as in each clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Plank.lean (Safe.wire_equiv, Sound.bundle, Sound.bundle_diag); IPC/Shadow.lean (Sound.shadow, Sound.image)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:2.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.9",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.13",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "x = y",
+       "kind": "degenerate",
+       "statement": "(c) at x = y: 0 ≤ wr(a) + 3we(a) + 7fee, true since wr + we ≥ a wire ≥ 0"
+      },
+      {
+       "name": "one-slot bundle",
+       "kind": "compatibility",
+       "statement": "(c) for a one-key bundle is the intermediate bound of the diagonal law"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Production of sibling copies",
+   "targets": [
+    {
+     "id": "3.6",
+     "kind": "theorem",
+     "name": "Expedition.Stage.panel_model",
+     "statement": "For a draw x of the I-fold product of a lot (components x_i with disjoint boxes), boxes(s), slices, batch(s) = Σ_{i∈s} film(A, x_i), panel_T(s) = base_T(boxes s) + batch(s). (a) Patching: disjoint a, b ⊆ box_T, X@0 ≤ tray(a), Y@0 ≤ tray(b), bids u, v for base_T(a) + X, base_T(b) + Y give the bid u + v for base_T(a ∪ b) + X + Y. (b) If S models T and box(x) ⊆ box_T: panel_T(s) is good and p_T(panel_T(s)) = cold_S(A^#s). (c) p_T(panel_T(s ∪ {i})) ≤ cold_S(A) + p_T(panel_T(s)) for i ∉ s. (d) #I = n ≥ 2: p_T(panel_T(I \\ {i})) ≤ cold_S(A^n) − cold_S(A) + loss_S(A, n). (e) X@0 ≤ tray(box x_i), Bid(base_T(box x_i) + X; c) give Bid(base_T(box x) + batch(I \\ {i}) + X; p_T(panel_T(I \\ {i})) + c).",
+     "hypotheses": [
+      "I finite",
+      "S models T, box(x) ⊆ box_T for (b)–(e)",
+      "n ≥ 2 for (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Slice.lean (boxes, tray_boxes, boxes_insert, slice, slice_box, perm_box); IPC/Patch.lean (Stage.pair_patch, batch, panel, panel_model, panel_insert, panel_erase, bid_erase)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:ActivationOfProjectedProducts §3.8"
+     ],
+     "api": [
+      {
+       "name": "boxes, slice, batch, panel",
+       "role": "definitions",
+       "statement": "boxes monotone and additive; slice by a composite is the slice of the slice; panel_T(∅) = foot_T"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two copies",
+       "kind": "computation",
+       "statement": "n = 2: the bound of (d) is max(cold(A), cold(A²) − cold(A)), an equality when 2cold(A) ≥ cold(A²)"
+      },
+      {
+       "name": "empty panel",
+       "kind": "degenerate",
+       "statement": "s = ∅: panel is the foot, price 0 = cold(A^0)"
+      }
+     ]
+    },
+    {
+     "id": "3.7",
+     "kind": "definition",
+     "name": "Expedition.Press",
+     "statement": "A press for a bundle a on K × I, ε ∈ {kernel, image}, n ∈ ℕ: a draw x of the n-fold product of a's slots, a serial and a market stage S_m; b = proj(a), score, full, loss in w_{S_m}; the press stamp (serial id, not hero, no source, rate b (image) or wr(a) − b (kernel), error fines = G·(loss + we(a) + dust)); its port (I or K); src_i, freeze_i, out_i, tile_i(d), ticket_i; the press cut and rest_i; fitting. (a) i ↦ ticket_i injective, give of n tickets, freeze + tray(give) = Σ tile_i, foyer τ_T, tape = base_T(box x) + Σ tile_i, post_T the step by (freeze, hold). (b) loss ≥ 0, fines ≥ 0, loss + 5we(a) + dust ≤ fines.",
+     "hypotheses": [
+      "fits T: S_m models T, box(x) ⊆ box_T, no ticket of T on the press port, a without hero port, vol(K × I) ≤ M, n ≥ 2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Press.lean (Press, stamp, port, src, freeze, out, tile, ticket, cut, freeze_tray, fines, loss_nn, fines_nn, rest, Fit)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.10",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14"
+     ],
+     "api": [
+      {
+       "name": "press stamp",
+       "role": "definition",
+       "statement": "rate b (image) or wr(a) − b (kernel), error fines"
+      },
+      {
+       "name": "fits",
+       "role": "predicate",
+       "statement": "the six conditions"
+      }
+     ],
+     "tests": [
+      {
+       "name": "depth conventions",
+       "kind": "non-example",
+       "statement": "kernel freezing src@(−1) with K empty gives a tile not ≥ the kernel film"
+      },
+      {
+       "name": "n = 2 one-key bundle",
+       "kind": "computation",
+       "statement": "fines = G·(max(0, 2score − full) + ε + dust); rates r − b and b"
+      }
+     ]
+    },
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "Expedition.Press.Fit.charge",
+     "statement": "(a) film_i = tray(box x_i, σ) + (right src_i)@ρ, (σ, ρ) = (−1, 0) image, (0, 1) kernel; tile_i(d) below src_i@(−1) + (right src_i)@d (image) or src_i@d + (right src_i)@1 (kernel); tile_i(0) and film_i each ≤ the other; tile_i(d)@0 ≤ tray(box x_i) ≤ tile_i(0)@0. (b) If the press fits T: the cut is feasible at T, post_T is safe, τ_T is ready for (freeze, hold), charge = full, each rest_i is good with p_T(rest_i) ≤ full − score + loss; and then, for every stage U that S_m models and at which the cut is feasible, the press fits U.",
+     "hypotheses": [
+      "the press fits T for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Tile.lean (film_eq, tile_le, tile_stamp, tray_le, feasible, safe, ready, charge, rest_good, rest_price, refit)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:3.6",
+      "target:3.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Expedition.Press.Fit.swap",
+     "statement": "(a) If f permutes {0, …, n − 1} and a root permutation π maps the tickets' signals of x_i to those of x_{f(i)}, π fixes the freeze and maps out_i to out_{f(i)}; if π fixes every taken signal it fixes the freeze and every given ticket. (b) If the press fits T, for all i, j some π is a switch of ticket_i and ticket_j at post_T.",
+     "hypotheses": [
+      "the press fits T for (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Carousel.lean (rotate, stable, Fit.swap)"
+     },
+     "prerequisites": [
+      "target:3.7",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.11",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Expedition.Press.Fit.linear",
+     "statement": "Let the press fit T. (a) H_T(foot_T; right src_i) = b; kernel: score = b; image: b ≤ score + wr(a) + we(a). (b) base_T(box x) ≤ X, tile_i(d) ≤ X and tile_j ≤ X (j ≠ i) give freeze + slide_{post_T}(ticket_i, d) ≤ X. (c) |d| ≤ 1: Bid_T(base_T(box x_i) + tile_i(d); score + d·rate + 2we(a)). (d) Each ticket_i is linear in post_T.",
+     "hypotheses": [
+      "the press fits T",
+      "|d| ≤ 1 in (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Temper.lean (kernel_score, other_tile, proj, image_score, pulse, linear)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.3",
+      "target:2.4",
+      "target:3.6",
+      "target:3.7",
+      "target:3.8",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "kernel at d = 1",
+       "kind": "non-example",
+       "statement": "(c) gives wr(a) + 2we(a); exchanged rates would give 2b + 2we(a) < wr(a) − we(a) ≤ the price"
+      }
+     ]
+    },
+    {
+     "id": "3.11",
+     "kind": "theorem",
+     "name": "Expedition.Press.Fit.sound",
+     "statement": "Let the press fit T and f be a fuel seat off τ_T. (a) z live at foot_{post_T} + f on τ_{post_T}^f and Bid_{τ_T^f}(tape + f + z@1; c) give H_{τ_{post_T}^f}(foot_{post_T} + f; z) ≤ c − full. (b) Kernel, i ≠ j: foot_T ≤ rest_i; tape ≤ rest_i + (right src_i)@1; Bid_{τ_T^f}(rest_i + f + (src_i − T_f src_j)@1; p_T(rest_i) + wr(a) + we(a)); Bid_{τ_T^f}(tape + f + (out_i − T_f out_j)@1; p_T(rest_i) + wr(a) + we(a) + dust). (c) Kernel, i ≠ j: ticket_i absorbs ticket_j in post_T. (d) Image: for a draw y in box_T disjoint from box(x_i) with right β_y live at the foot of post_T and f off post_T, wire_{post_T}(f; right β_y, out_i) ≤ rate + fines; ticket_i absorbs ticket_j. (e) The press cut is sound at T.",
+     "hypotheses": [
+      "the press fits T",
+      "f a seat of fuel with root off τ_T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Wedge.lean (burn_peel, foot_le_rest, coverage, read_gap, recover, kernel_abs); IPC/Flash.lean (cable, image_abs, sound)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.5",
+      "target:3.6",
+      "target:3.7",
+      "target:3.8",
+      "target:3.9",
+      "target:3.10",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.13",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.10",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.12",
+     "kind": "theorem",
+     "name": "Expedition.Stage.State.produce",
+     "statement": "(a) For a cut feasible at a safe T and u live at foot_T and at foot_{post_T}: H_{post_T}(foot_{post_T}; u) ≤ H_T(foot_T; u). (b) Kernel press fitting T: right src_i is public on post_T. (c) For every trace, G good, x live at G, y public: H_τ(G; x + y) ≤ H_τ(G; x). (d) Press fits T, V models post_T, y a draw of a's slots in keep: kernel minusK_{w_V}(a, one) ≤ wr(a) + fines + G·fee(vol(K × I)); image minusI_{w_V}(one, a), wire_{w_V}(a, one) ≤ rate + fines + G·fee(vol(K × I)). (e) Press fits T, S_m drafts x in T, Has(n copies of a's slots ⊔ a's slots): post_T is a state and Production(w_{S_m}, a, ε, n, w_{post_T}, press stamp). (f) Production at a state: D ready, S a state, a on K × I without hero ports, vol(K × I) ≤ M, n ≥ 2, Has_{w_S}(slots of blueprint(a, ε)^(n+2)) give a state V and a stamp s with Production(w_S, a, ε, n, w_V, s).",
+     "hypotheses": [
+      "as in each clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Together.lean (Cut.Feasible.pass, Fit.pub, public_add, Together, kernel, image, wire); IPC/Produce.lean (Press.Fit.produce, Stage.State.produce)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:3.7",
+      "target:3.8",
+      "target:3.9",
+      "target:3.10",
+      "target:3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.10",
+      "roadmap:ActivationOfProjectedProducts §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "public constant",
+       "kind": "non-example",
+       "statement": "(c) for y live only is false: x constant would give H(G; y) ≤ 0"
+      },
+      {
+       "name": "budgets",
+       "kind": "computation",
+       "statement": "3we ≤ fines, 4we ≤ fines and 7 ≤ G, as G ≥ 26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Execution of a split",
+   "targets": [
+    {
+     "id": "4.13",
+     "kind": "definition",
+     "name": "Expedition.Arm",
+     "statement": "Serial of a stage; purse = G·fee(vol(K × I)) ≥ 0. An armed split: serial, draw x of a's slots, fuel seat f, seat p of dummy(I); hero stamp of rate wr(a), error we(a) + purse, port (K × I, stamp); src, img = right src, ŷ = T_f img, z = T_f p, out = zip(left src, ŷ), head, m = −δ; cut taking box(x), giving {head}, props {root f, root p}, freezing img + f@m + p@1 + z@1; dues = m·rate(fuel) + 2vol I; deck = foot_T + f + p; spark = H_T(foot_T; img); loaded at T. (a) D ready, T sound, box(x) ⊆ box_T, vol(K × I) ≤ H/4 give a loaded armed split with draw x. (b) Loaded at T: src, img, p, ŷ, out typed; ŷ live at img + f, z at p + f; cut feasible at T; root permutations fixing the taken signals and each prop fix freeze and out; loaded at every sound U where the cut is feasible.",
+     "hypotheses": [
+      "loaded: D ready, T sound, box(x) ⊆ box_T, no ticket of T on the port, roots of τ_T avoid the props, root f ≠ root p, vol(K × I) ≤ H/4"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Arm.lean (serial, purse, Arm, stamp, port, out, head, cut, dues, deck, spark, Loaded, load, feasible, stable, reload)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §3.8",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §5.12"
+     ],
+     "api": [
+      {
+       "name": "loaded",
+       "role": "predicate",
+       "statement": "the seven conditions"
+      }
+     ],
+     "tests": [
+      {
+       "name": "fuel depth sign",
+       "kind": "non-example",
+       "statement": "forward rule at (1, −1) recovers ŷ@0 from img@1 + f@(−δ); fuel at +δ gives depth 2"
+      }
+     ]
+    },
+    {
+     "id": "4.14",
+     "kind": "theorem",
+     "name": "Expedition.Arm.Loaded.deck",
+     "statement": "Let the armed split be loaded at T, σ the foyer. (a) vol I ≤ H; root f, root p off τ_T. (b) G good on τ_T: G + f@d + p@e good on σ with bid p_T(G) + d·rate(fuel) + e·vol I, and at every mode the bid q_T^v(G̃) + d·rate(fuel) + e·vol I; the deck is good. (c) u live at foot_T: live at the deck and H_σ(deck; u) = H_T(foot_T; u); u live at foot_T + f on τ_T^f: H_σ(deck; u) = H_{τ_T^f}(foot_T + f; u); ŷ, z live at the deck. (d) src, img ≤ foot_T; p_T(foot_T + img@1) = spark; foot_T + img@d good; foot_T ≤ Y when base_T(box x), img, out@d ≤ Y (d ≥ 0); tape = img + f@m + p@1 + z@1 + base_T(box x) + out, and tape ≤ Y when foot_T, f@m, p@1, ŷ, z@1 ≤ Y.",
+     "hypotheses": [
+      "the armed split is loaded at T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Deck.lean (small, prep, boot, good, H, spark, fire, foot, tape)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:4.13",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.15",
+     "kind": "theorem",
+     "name": "Expedition.Arm.Loaded.floor",
+     "statement": "(a) D ready, u typed on α, v on β, f a fuel seat: T_f zip(u, v) and zip(T_f u, T_f v) differ negligibly. (b) Loaded at T: spark + dues ≤ charge + 16fee(vol I).",
+     "hypotheses": [
+      "D ready; typed u, v (a)",
+      "loaded at T (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Floor.lean (Ready.T_zip, recoup, floor)"
+     },
+     "prerequisites": [
+      "target:4.13",
+      "target:4.14",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §1.3",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.13",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant",
+       "kind": "computation",
+       "statement": "the route gives 8dust + 2vol I/G^64 ≤ 8fee(vol I) ≤ 16fee(vol I)"
+      }
+     ]
+    },
+    {
+     "id": "4.16",
+     "kind": "theorem",
+     "name": "Expedition.Arm.Loaded.linear",
+     "statement": "Loaded at T. (a) u typed on I, t real, r ≥ 0: May_σ(T_f(u)@(t − r); u@t + f@(r·m); (|t| + r)·dust). (b) r ≥ 0, d + r ≥ 0: May_σ(r∗freeze + base_T(box x) + out@d; base_T(box x) + src@d + img@(d + r) + f@(r·m) + p@(2r); (d + 5r)·dust). (c) |d| ≤ 1: Bid_σ(1∗freeze + base_T(box x) + out@d; d·wr(a) + we(a) + spark + dues + (d + 5)·dust). (d) The head is linear in post_T and the cut is sound at T.",
+     "hypotheses": [
+      "loaded at T",
+      "r ≥ 0, d + r ≥ 0 (b); |d| ≤ 1 (c)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Launch.lean (send, launch, lift, linear, sound)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.3",
+      "target:4.13",
+      "target:4.14",
+      "target:4.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "r = 0",
+       "kind": "degenerate",
+       "statement": "(b) at r = 0 has fee d·dust"
+      },
+      {
+       "name": "purse budget",
+       "kind": "computation",
+       "statement": "16fee + 6dust ≤ 22fee ≤ purse"
+      }
+     ]
+    },
+    {
+     "id": "4.17",
+     "kind": "theorem",
+     "name": "Expedition.Arm.Loaded.rebate",
+     "statement": "(a) S models T, x a draw of a on K × I in box_T: the cost in w_S at mode v of proj_{0,r}(a) is q_T^v((foot_T + (right β_x)@r)~). Loaded at T: (b) r ≥ 0: q_σ^v((r∗tape)~) ≤ q_T^v((foot_T + img@r)~) + r·dues + 5r·dust. (c) r ≥ 0: gap_T(foot_T + img@r, v) ≤ gain_σ(tape, v) + 21r·fee(vol I). (d) S models T: rebate_B(a) in w_S ≤ rebate of the cut + purse.",
+     "hypotheses": [
+      "S models T (a), (d)",
+      "loaded at T (b)–(d)",
+      "r ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Collect.lean (Stage.Model.project, hot, gain, rebate)"
+     },
+     "prerequisites": [
+      "target:4.13",
+      "target:4.14",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.10",
+      "roadmap:ActivationOfProjectedProducts §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "r = 0",
+       "kind": "degenerate",
+       "statement": "gap of the foot is 0 ≤ gain"
+      },
+      {
+       "name": "scale budget",
+       "kind": "computation",
+       "statement": "21·l·B ≤ 21l² ≤ G"
+      }
+     ]
+    },
+    {
+     "id": "4.18",
+     "kind": "theorem",
+     "name": "Expedition.Trace.Tab",
+     "statement": "(a) Anchored bids (G good, X known from G, Bid(X; c)) survive raising c, lowering X, appending Y (May(Y; Z; c′), Z ≤ X, Y known from G; to X + Y at c + c′), extending by f@1 (f live at G, f ≤ X; at c + H(G; f)), growing by Z stitched from X and Y (Bid(Y; c′), G@0 ≤ Y, Z known from G; to X + Z at c + c′). (b) Comparison triples u_b, u_k, u_i with pairwise disjoint boxes; B, F, Y, d₁, …, d₄, χ; running at T; μ₁, μ₂, μ₃, ω. (c) Running at T: Bid_σ(foot_T + f@m + p + ŷ + χ@1 + d₁@1 + d₂@1; ω); Bid_σ(foot_T + f@m + p + ŷ + χ@1 + Y; ω − wr(b) + we(b) + dust); Bid_σ(tape + χ@1 + F@1; spark + dues + μ₁ + μ₂ + μ₃ − wr(b) + we(b) + 10dust).",
+     "hypotheses": [
+      "(a) any trace",
+      "(c) the triple runs at T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Tab.lean (Tab, mono, down, append, extendOne, grow); IPC/Trio.lean (Trio, Runs, bid); IPC/Match.lean (match_bid); IPC/Recoup.lean (recoup); IPC/Hybrid.lean (hybrid)"
+     },
+     "prerequisites": [
+      "target:2.3",
+      "target:4.13",
+      "target:4.14",
+      "target:4.15",
+      "target:4.16",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §1.3",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.13",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11"
+     ],
+     "api": [
+      {
+       "name": "anchored bid",
+       "role": "definition",
+       "statement": "(G, X, c) with G good, X known from G, Bid(X; c)"
+      },
+      {
+       "name": "comparison triple",
+       "role": "definition",
+       "statement": "three draws with pairwise disjoint boxes; runs at T"
+      },
+      {
+       "name": "anchored bid bound",
+       "role": "lemma",
+       "statement": "an anchored bid (G, X, c) gives p_τ(X′) ≤ c for every good X′ ≤ X"
+      },
+      {
+       "name": "trivial anchored bid",
+       "role": "lemma",
+       "statement": "every good G gives the anchored bid (G, G@0, 0)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "ω bookkeeping",
+       "kind": "computation",
+       "statement": "the increments sum to ω and to spark + dues + μ − wr + we + 10dust"
+      }
+     ]
+    },
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "Expedition.Stage.State.execute",
+     "statement": "Γ(k, i) the cold block reading at depth 1 from start 0 the difference on one ⊔ (k ⊔ i). (a) Triple runs at T, V models post_T: foot_{post_T} + χ@1 + F@1 is good, priced cold_V(Γ(k, i) ⊔ proj_{0,1}(b)) ≤ μ₁ + μ₂ + μ₃ − wr(b) + we(b) + 26fee(vol I). (b) Runs at T, (S, V, T) a pair for the cut: cold_V(Γ(k, i) ⊔ proj_{0,1}(b)) ≤ minusK_{w_S}(b, k) + wire_{w_S}(b, i) + diff_{w_S}(a, b) − wr(b) + we(b) + 26fee(vol I). (c) Loaded at T, S drafts x in T: the bound for V = post_T given Has(a ⊔ (k ⊔ i ⊔ b)); spent(w_{post_T}) ≤ spent(w_S) + Σ tolls of a − rebate_B(a) + purse; given Has(a ⊔ (k ⊔ i) ⊔ b), states V, W with Execution(w_S, a, b, k, i, w_V, w_W, stamp). (d) Execution at a state: D ready, S a state, vol(K × I) ≤ H/4, Has_{w_S}((a ⊔ (k ⊔ i)) ⊔ b) give states V, W and a stamp s with Execution(w_S, a, b, k, i, w_V, w_W, s).",
+     "hypotheses": [
+      "as in each clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Estimate.lean (Arm.one, Arm.compare, compare, quote, estimate); IPC/Execute.lean (deal, estimate, spent, overhead, execution, Stage.State.execute)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:4.13",
+      "target:4.15",
+      "target:4.16",
+      "target:4.17",
+      "target:4.18",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §4.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "10dust + 16fee ≤ 26fee; we(b) + 26fee ≤ G·(errors + fee) as G ≥ 26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The wallet bank of a ready expedition",
+   "targets": [
+    {
+     "id": "5.20",
+     "kind": "theorem",
+     "name": "Expedition.Ready.walletBank",
+     "statement": "For every environment E, palette P and expedition D of E over P: if D is ready (the sixteen hypotheses of SimultaneousFeasibilityOfPricesPartIII §2.6), there is a wallet bank for the extra laws of D (SimultaneousFeasibilityOfPrices §3.12(e)), whose good wallets are the wallets of states: a good wallet of ink 0 and spent 0, the twelve laws at every good wallet, and the moves peel (1.2(a)), produce (3.12(f)) and execute (4.19(d)) among good wallets.",
+     "hypotheses": [
+      "D ready"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Bank.lean (Ready.bank)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:3.12",
+      "target:4.19",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.6",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.7",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §5.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "start needs clause (5)",
+       "kind": "non-example",
+       "statement": "the empty state's spent is ht(y); without readiness clause (5) it can be 1 and the start clause fails"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.1",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§3.11",
+    "§3.12",
+    "§5.18"
+   ],
+   "what": "shapes, blocks, bundles and their prices, the scale, palettes, stamps, ports, wallets, Has, Move, Mint, blueprints, loss, fines, Production, Execution, the twelve laws, the wallet bank structure, nonnegativity of errors"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIII",
+   "sections": [
+    "§1.3",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§3.10",
+    "§4.11",
+    "§4.12",
+    "§4.13",
+    "§5.14",
+    "§5.15"
+   ],
+   "what": "trampolines, machines, expeditions, readiness, the extra, stages, supplies, soundness, motions, the wallet of a stage, the translator calculus, cuts and deals, the twelve laws at a state"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "sections": [
+    "§1.1",
+    "§2.3",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§5.12",
+    "§5.13"
+   ],
+   "what": "environments, stitching, traces, prices, the order calculus, start traces, steps and the secant bound, entropy at a foot, seats"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.6"
+   ],
+   "what": "tests and their order"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "further laws of the order on tests (clause (o))"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartV",
+   "what": "applies 5.20 in its realization theorem (§24), with the inventory theorem"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartII",
+   "what": "its inventory theorem (SimultaneousFeasibilityOfPricesPartII §5.17(e)) takes the wallet bank of 5.20"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartIV",
+   "what": "its clean-start data-processing bound is an instance of 2.4(c)"
+  }
+ ],
+ "gaps": []
+}
