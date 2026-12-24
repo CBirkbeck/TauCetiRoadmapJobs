@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15894 mistakes recorded on the board: 8919 misprints, 4186 errors, 2265 gaps, 524 unparsed bullets.
+15895 mistakes recorded on the board: 8919 misprints, 4187 errors, 2265 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -9886,6 +9886,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Proposition 3.28, item B4, printed page 25: the source says the integral of the test function composed with `f_n` over all of `X_n` converges, with `f_n` unconstrained off the ball; it should be integrate over the ball of radius `R_n` about the base point; affects a stated result. Found by LengthSpacesAndPointedLimitsDictionary (#34357 at b615c72, 2026-12-14, claude fable).
 - **Gap** at Proposition 3.28, proof of (A) ⇒ (B): the source says taking `N_k = N(ε_k, R_k)` and the maps of the definition gives item 4; it should be also choose `N_k` so large that the pushed measures are close to the limit in a metric for weak convergence, since the definition gives convergence for fixed `(R, ε)` only; affects the proof. Found by LengthSpacesAndPointedLimitsDictionary (#34357 at b615c72, 2026-12-14, claude fable).
 - **Gap** at Proposition 3.28, proof of (A) ⇒ (B): the source says choosing the indices `N(ε_k, R_k)` of the definition yields item 4; it should be also take them large enough that the pushed measures are close to the limit in a metric for weak convergence; affects the proof. Found by LengthSpacesAndPointedLimitsDictionary (#34357 at 45d3d72, 2026-12-14, claude fable).
+
+## GN
+
+- **Error** at Theorem 8.21, p. 52: the source says in a κ-saturated extension every map from a subset of size below κ of an internal set A into an internal set B extends to an internal map A → B; it should be assume B nonempty or A empty, since for A nonempty, B empty and the empty subset no map exists; affects a stated result. Found by NonstandardExtensionsAndTransfer (#44453 at 2d450b4, 2026-12-24, claude fable).
 
 ## GN22
 
