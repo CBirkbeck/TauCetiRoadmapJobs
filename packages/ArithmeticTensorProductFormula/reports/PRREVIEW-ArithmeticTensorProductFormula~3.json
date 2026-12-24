@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormula~3",
+  "head": "f8019b28c270c5e06f3297e643571ef5f7cad96d",
+  "pr": 7719,
+  "folder": "ArithmeticTensorProductFormula",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "Full review after a scope-check round; scope in by maintainers' decision 1 and a maintainer's decision on this pull request. All 15 sampled targets checked against the manuscript (14 locators, printed pages) and 13 library files; 1.2(c), 11.5(7), 12.1 and the constant of 13.1 rederived; adversarial table of 27 rows; 18 supplier citations opened; 25 library declarations opened at the pins. Automatic checks all passed; dependency check 0 problems, section check 0 findings; elaboration with sorry the only warning; one-tactic probe closes none of the 10 theorems. One format note (ArithmeticTensorPrices 8.6 also added by #8262).",
+  "text": "38addd2039dbf863",
+  "supplier_gaps": "add"
+ }
+}
