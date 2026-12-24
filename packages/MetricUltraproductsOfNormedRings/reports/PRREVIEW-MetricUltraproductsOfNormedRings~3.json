@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetricUltraproductsOfNormedRings~3",
+  "head": "7fcc2379cd0d39e66a8c0f93635184768f4018e8",
+  "pr": 7675,
+  "folder": "MetricUltraproductsOfNormedRings",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 0,
+  "notes": "Full review. All 33 sections of Layers 1–6 recomputed with their Checks, including the headline theorems (§§1.4, 2.6, 4.3, 5.5, 6.3, 6.5); no false statement. Suggested.lean elaborates with only 12 sorry warnings; padding probe closes none of the 12 theorems; about 110 cited Mathlib and Tau Ceti names resolve at the pins; no duplicate of a reduced product or metric ultraproduct at the pins. Source locators read in HEI80, GLG22, MIH26, HL22, FHS10, DAW07 (arXiv) and eleven OAI26lib files; BBHU08 not read. Filed text (board issue 40681): 10 sections compared, no departures. All 21 cross-roadmap citations found and state what is used (LengthSpacesAndPointedLimitsDictionary §1.7 at the head of #6314). Downstream use checked against PressureLawsAndTaggedPacketsPartIII §1.1 (#8415). Dependency check 0 problems; section check 0 findings; no fingerprint changes; overlap check clean. Corrections: three end-goal roadmap names no folder carries (C01); Summary says two base roadmaps use this one where later parts do, and Downstream consumers does not name PartIII (C02); GLG22 locator too wide in §1.3 (C03); unused hypotheses in isUnit_mk_nullIdeal_iff and isCompact_setOf_profile (C04); Scope bullet on ultralimits omits the statements that specialise to LengthSpaces §1.7 (C05). Scope: in scope by maintainers' decision.",
+  "text": "35c05c1f4ef0f329",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "7fcc2379cd0d39e66a8c0f93635184768f4018e8",
+   "head": "bab5dada5e4d1c0c75b352e9542442ccdffb54e2",
+   "findings": 5,
+   "lines": 50,
+   "folders": [
+    "MetricUltraproductsOfNormedRings"
+   ],
+   "corrections": true
+  }
+ }
+}
