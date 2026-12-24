@@ -257333,10 +257333,26 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44765#issuecomment-8039487060"
+  },
+  {
+   "kind": "gap",
+   "source": "Sellke24",
+   "locator": "§1, the displayed Hamiltonian and (1.2)",
+   "says": "the Hamiltonian with coupling `√α/abs(k)` has the two-sided path weight with coefficient `α`",
+   "should": "the coupling `(√2πabs(k))⁻¹` of Dybalski–Spohn, whose two-sided weight has coefficient `α/2`",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "MathematicalQuantumTheoryDictionary",
+   "job": "RT-MathematicalQuantumTheoryDictionary~2a",
+   "board_pr": 44741,
+   "head": "813fb2e",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44741#issuecomment-8040390156"
   }
  ],
- "scanned_to": "2026-12-24T16:51:46Z",
- "updated": "2026-12-24T16:57:02Z",
+ "scanned_to": "2026-12-24T17:02:29Z",
+ "updated": "2026-12-24T17:09:10Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
