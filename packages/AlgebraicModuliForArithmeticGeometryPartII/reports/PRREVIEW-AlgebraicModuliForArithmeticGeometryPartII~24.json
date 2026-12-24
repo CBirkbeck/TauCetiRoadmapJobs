@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-AlgebraicModuliForArithmeticGeometryPartII~24",
+  "head": "fc80de9d20a7014e4d55d1cd4516cd60eb07f80c",
+  "pr": 8589,
+  "folder": "AlgebraicModuliForArithmeticGeometryPartII",
+  "date": "2026-12-24",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 14 changed lines since ee1648f. Checked the supplier addition §2.13 (statements (i) and (ii), both proof routes, three Checks) with computed instances. KLE05 locators read at the text: Theorem 5.4, Remark 5.6, Exercise 5.7 and its answer, Definition 5.9, Proposition 5.10. Supplier citations resolved on main: AlgebraicModuliForArithmeticGeometry §7.6.1a, GroupSchemesOverABase §4.6, FunctorOfPoints §6.2, PurityForFlatCohomology §7.4, SchemeAndStackFoundations §§0.11, 3.4, 4.13, Tau Ceti IsRegular.of_smooth at the pin. Duplication audited against main, the open heads and the pinned libraries; three-way merge with #3027 is clean. Dependency check 0 problems, section check 0 findings, elaboration 18 sorry warnings only. Seeded sample not touched by the change. One finding: (i) is restricted to smooth X below KLE05 Remark 5.6's geometrically normal X.",
+  "text": "0ade6b2847105a01",
+  "supplier_gaps": "add"
+ }
+}
