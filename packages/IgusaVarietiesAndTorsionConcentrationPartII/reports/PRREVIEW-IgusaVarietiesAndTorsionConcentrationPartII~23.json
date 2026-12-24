@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentrationPartII~23",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "IgusaVarietiesAndTorsionConcentrationPartII",
+  "date": "2026-12-24",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "review of the change against main: 56 changed lines since b25317f. All 24 hunks read: 45 citations of AutomorphicGaloisRepresentationsPartII layers rewritten as sections, each id and quoted title compared with the heading on main and each cited section read for what the citing passage uses (16-row table). One finding (P2): on five rewritten Needs lines (8.5, 9.7, 10.4, 11.5, 11.11) the second titled section id is not read by the repository's citation reader, checked with read_citations and the goal closure at head, at the merge base and on the repaired form. One small correction on untouched text (bare lists after a bare opener). Seeded sample checked where it falls in the change (8.5, 8.7, 8.8, 9.7, 11.5, 11.9; CS17 and LTXZZ locators). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with no message. Fingerprint kinds not verifiable.",
+  "text": "440961b631915b48",
+  "supplier_gaps": "add"
+ }
+}
