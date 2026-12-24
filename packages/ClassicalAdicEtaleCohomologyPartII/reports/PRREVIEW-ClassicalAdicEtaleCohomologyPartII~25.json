@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ClassicalAdicEtaleCohomologyPartII~25",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "ClassicalAdicEtaleCohomologyPartII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "incremental re-review of 61 changed lines since 7bbc75a. Checked: the folder's change against the merge base b25317f (8 lines, the pull request's own) and the text main's merge brought (two new supplier citations, EtaleDualityAndPerverseSheavesPartII §4.2 and AdicSpacesPartIV §R4.4a, both resolved on main and stating what is used; Han Proposition 4.2 read at its locator); title and description against the head; dependency check (0 problems), section check (0 findings), citation signs (3 lists in main's text, a small correction), elaboration of Suggested.lean (sorry the only warning). The fingerprint report could not be made and is listed as not verifiable.",
+  "text": "949032101980db87",
+  "supplier_gaps": "add"
+ }
+}
