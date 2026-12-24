@@ -18,7 +18,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3 read; published in Ann. of Math. 197 (2023); locators are to arXiv v3"
-cited_for = ["4.1 invariant random subgroups", "4.2 ν_Γ of a lattice in a factor", "4.3 discrete stationary random subgroups", "4.4 conjugate limits", "4.5 confined subgroups"]
+cited_for = ["4.1 invariant random subgroups (discrete subgroups open in Lie groups)", "4.2 the invariant random subgroup of a lattice in a factor", "4.3 discrete stationary random subgroups", "4.4 conjugate limits", "4.5 confined subgroups and the Fraczyk-Gelander form"]
 
 [[source]]
 id = "EK24"
@@ -28,7 +28,7 @@ year = 2015
 doi = "10.1090/jams/1019"
 arxiv = "1510.00839v3"
 locator_scheme = "theorem"
-locator = "§5.1, Definitions 5.1, 5.2, 5.8, 5.13 and Example 5.4"
+locator = "§5.1, Definitions 5.1, 5.2, 5.8, 5.13 and Example 5.4 (printed pp. 21-22)"
 url = "https://arxiv.org/abs/1510.00839v3"
 fetched_from = "https://arxiv.org/pdf/1510.00839v3"
 fetched_at = "2026-12-22T09:18:11Z"
@@ -37,7 +37,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3 read; published in J. Amer. Math. Soc. 37 (2024); the design checks the journal's numbering or cites arXiv v3"
-cited_for = ["5.1 chamber complex", "5.2 thin and q-thick", "5.3 type function", "6.1 building", "6.3 strongly transitive action"]
+cited_for = ["5.1 chamber complexes", "5.2 thin and q-thick", "5.3 type functions", "6.1 buildings (Theorem 4.131 of AB08 as cited there)", "6.3 strongly transitive actions"]
 
 [[source]]
 id = "JW24"
@@ -56,7 +56,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3 read; published in Invent. Math. 237 (2024)"
-cited_for = ["rays and visual boundaries (owned by CoarseGeometryOfGroupsDictionary §3.2); census paper"]
+cited_for = ["1.1 and 1.2 (census paper using rays and visual boundaries; downstream table)"]
 
 [[source]]
 id = "Kha26"
@@ -66,7 +66,7 @@ year = 2023
 doi = "10.1090/jams/1076"
 arxiv = "2305.00527v3"
 locator_scheme = "section"
-locator = "§2.1, §2.3 with (2.1)-(2.2), §3 after (3.1), §3.1 (printed pp. 6-10)"
+locator = "§2.1 (p. 7), §2.2 (p. 7), §2.3 with (2.1)-(2.2) (p. 8), §2.5, §3 after (3.1) and §3.1 (p. 10)"
 url = "https://arxiv.org/abs/2305.00527v3"
 fetched_from = "https://arxiv.org/pdf/2305.00527v3"
 fetched_at = "2026-12-22T09:18:44Z"
@@ -75,7 +75,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3 read; published in J. Amer. Math. Soc. 39 (2026); locators are to arXiv v3"
-cited_for = ["2.1 critical exponent", "1.1 Busemann function", "2.2 convex core", "2.3 rank of a parabolic point; k_max = k_min = δ without cusps", "2.4 conformal density", "2.6 the measure m_{μ,ν} and the BMS measure"]
+cited_for = ["1.1 Busemann cocycle", "1.3 hull", "2.1 critical exponent", "2.2 convex core", "2.3 rank of a parabolic point; k_max = k_min = delta without cusps; Cygan norm", "2.4 conformal density", "2.6 the measure m_{mu,nu} and the BMS measure"]
 
 [[source]]
 id = "LWW26"
@@ -85,7 +85,7 @@ year = 2024
 doi = "10.1215/00127094-2026-0003"
 arxiv = "2402.02530v3"
 locator_scheme = "section"
-locator = "§1 (the Benoist limit cone, before Theorem 1.4), §2.2 (printed p. 9)"
+locator = "§1 (the Benoist limit cone, the display before Theorem 1.4), §2.2 (printed p. 9)"
 url = "https://arxiv.org/abs/2402.02530v3"
 fetched_from = "https://arxiv.org/pdf/2402.02530v3"
 fetched_at = "2026-12-22T09:18:51Z"
@@ -94,7 +94,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3 read; published in Duke Math. J. 175 (2026); locators are to arXiv v3"
-cited_for = ["3.3 limit cone", "3.4 growth indicator function"]
+cited_for = ["3.2 limit cone", "3.3 growth indicator function"]
 
 [[source]]
 id = "Tso26"
@@ -113,7 +113,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4 read; published in Duke Math. J. 175 (2026); locators are to arXiv v4"
-cited_for = ["3.2 i-proximal elements, subgroups and representations"]
+cited_for = ["3.1 i-proximal elements, subgroups and representations"]
 
 [[source]]
 id = "Sta24"
@@ -132,7 +132,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v1 read; published in Invent. Math. 235 (2024)"
-cited_for = ["7.1 Euclidean buildings (census paper; definitions from KL97)"]
+cited_for = ["7.1 and 7.2 (census paper on Euclidean buildings; downstream table)"]
 
 [[source]]
 id = "OP25"
@@ -142,7 +142,7 @@ year = 2022
 doi = "10.1007/s00222-025-01365-6"
 arxiv = "2206.07804v2"
 locator_scheme = "section"
-locator = "§1 (Main Corollary, printed p. 2), §4 (the Davis complex, printed p. 6)"
+locator = "§1 (Main Corollary, printed p. 2), §4 (the Davis complex)"
 url = "https://arxiv.org/abs/2206.07804v2"
 fetched_from = "https://arxiv.org/pdf/2206.07804v2"
 fetched_at = "2026-12-22T09:19:11Z"
@@ -151,7 +151,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2 read; published in Invent. Math. 242 (2025)"
-cited_for = ["6.4 Davis realization of a building"]
+cited_for = ["6.4 Davis realization"]
 
 [[source]]
 id = "LR24"
@@ -170,7 +170,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4 read; published in Invent. Math. 236 (2024)"
-cited_for = ["CAT(κ) (owned by CATZeroSpacesPartII §3.1); census paper"]
+cited_for = ["Conventions, CAT(kappa) (census paper; downstream table)"]
 
 [[source]]
 id = "AGV14"
@@ -199,7 +199,7 @@ title = "A lecture on Invariant Random Subgroups"
 year = 2015
 arxiv = "1503.08402v2"
 locator_scheme = "section"
-locator = "§1, Definition 2.1, §2.1 items (1)-(2)"
+locator = "§1, Definition 2.1 and §2.1 items (1)-(2) (printed p. 4)"
 url = "https://arxiv.org/abs/1503.08402v2"
 fetched_from = "https://arxiv.org/pdf/1503.08402v2"
 fetched_at = "2026-12-22T09:19:39Z"
@@ -208,7 +208,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v2 read (lecture notes)"
-cited_for = ["4.1 Chabauty topology and IRS", "4.2 IRS of a closed subgroup of finite covolume"]
+cited_for = ["4.1 invariant random subgroups", "4.2 the invariant random subgroup of a closed subgroup of finite covolume"]
 
 [[source]]
 id = "GL23"
@@ -217,7 +217,7 @@ title = "Stationary random subgroups in negative curvature"
 year = 2023
 arxiv = "2303.04237v4"
 locator_scheme = "section"
-locator = "§1 (µ-stationary random subgroups of Is(X))"
+locator = "§1 (printed p. 2)"
 url = "https://arxiv.org/abs/2303.04237v4"
 fetched_from = "https://arxiv.org/pdf/2303.04237v4"
 fetched_at = "2026-12-22T09:19:48Z"
@@ -245,7 +245,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "author's copy of the Annals version (OCR of an image-only scan); printed page numbers read from the page heads"
-cited_for = ["1.2 asymptotic boundary", "1.3 hyperbolic convex hull CH(Γ)"]
+cited_for = ["1.2 asymptotic boundary", "1.3 hyperbolic convex hull CH"]
 
 [[source]]
 id = "Rob03"
@@ -255,7 +255,7 @@ year = 2003
 venue = "Mémoires de la Société Mathématique de France 95"
 doi = "10.24033/msmf.408"
 locator_scheme = "section"
-locator = "Chapter 1, §§1A-1C (printed pp. 5-14)"
+locator = "Chapter 1, §1A (printed p. 7), §1B (pp. 9-10, Théorème 1.1), §1C (pp. 11-13)"
 url = "https://www.numdam.org/item/MSMF_2003_2_95__1_0"
 fetched_from = "https://www.numdam.org/item/MSMF_2003_2_95__1_0.pdf"
 fetched_at = "2026-12-22T09:30:17Z"
@@ -263,7 +263,7 @@ sha256 = "5155c14a061defc404805d7d55db279704a7075f62fc1112905c217a51b3cd53"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["1.1 Busemann cocycle", "2.4 conformal densities", "2.5 geodesic flow and Hopf coordinates", "2.6 Bowen-Margulis-Sullivan measure"]
+cited_for = ["1.1 Busemann cocycle and horospheres, continuity in the ideal point", "2.1 critical exponent", "2.4 conformal densities, Patterson's theorem", "2.5 geodesic flow and Hopf coordinates", "2.6 m_{nu,mu}, the BMS measure, flip, quotient"]
 
 [[source]]
 id = "BH99"
@@ -273,12 +273,12 @@ year = 1999
 venue = "Grundlehren der mathematischen Wissenschaften"
 doi = "10.1007/978-3-662-12494-9"
 locator_scheme = "chapter"
-locator = "Part II, Chapters 8-9 (the boundary at infinity, Busemann functions, CAT(-1) visibility)"
+locator = "Part II, Chapter 8 (the boundary at infinity, Busemann functions)"
 url = "https://doi.org/10.1007/978-3-662-12494-9"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["1.1 Busemann cocycle (independence of the ray, cited)", "2.5 lines between ideal points (cited)"]
+cited_for = ["1.1 Busemann functions of CAT(0) spaces (classical reference, by chapter)"]
 
 [[source]]
 id = "AB08"
@@ -288,12 +288,12 @@ year = 2008
 venue = "Graduate Texts in Mathematics"
 doi = "10.1007/978-0-387-78835-7"
 locator_scheme = "chapter"
-locator = "Chapters 3-6 and 12 (Coxeter complexes; buildings as chamber complexes, Theorem 4.131; W-metric buildings; strongly transitive actions; metric realizations)"
+locator = "Chapters 3-6 (Coxeter complexes; buildings as chamber complexes, Theorem 4.131 as EK24 cites it; W-metric buildings and residues; buildings and groups)"
 url = "https://doi.org/10.1007/978-0-387-78835-7"
 licence_class = "none"
 status = "uncertified"
 version_note = "paywalled; cited by its locator without the text"
-cited_for = ["5.4 Coxeter complex", "6.1 buildings (Theorem 4.131 cited through EK24)", "6.2 residues", "6.3 strongly transitive actions", "6.4 Davis realization"]
+cited_for = ["5.4 Coxeter complex", "6.1 buildings and the Weyl distance", "6.2 residues", "6.3 strongly transitive actions and Tits systems"]
 
 [[source]]
 id = "Dav08"
@@ -302,7 +302,7 @@ title = "The Geometry and Topology of Coxeter Groups"
 year = 2008
 venue = "London Mathematical Society Monographs Series 32, Princeton University Press"
 locator_scheme = "section"
-locator = "§7.2 (Σ as the realization of the poset of spherical cosets), Proposition 7.3.4, §18.1 (chamber systems, residues), §18.2 (geometric realization of a building), printed pp. 126-128, 328-337"
+locator = "Proposition 4.1.1 and Corollary 4.1.2 (p. 44), Theorem 4.1.6 (p. 45), Example 5.2.7 (p. 68), Definition 6.4.4 (p. 84), §7.1 (p. 125), §7.2 (p. 126), Proposition 7.3.4, §18.1 (pp. 328-333), §18.2 (p. 336), §18.3 Theorem 18.3.1 (p. 338)"
 url = "https://people.math.osu.edu/davis.12/davisbook.pdf"
 fetched_from = "https://people.math.osu.edu/davis.12/davisbook.pdf"
 fetched_at = "2026-12-22T09:31:30Z"
@@ -311,7 +311,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "author's 2007 manuscript of the first edition (Princeton, 2008); printed page = PDF page - 16"
-cited_for = ["5.4 Coxeter complex", "6.2 residues", "6.4 Davis realization"]
+cited_for = ["5.4 Coxeter complex and parabolic intersections", "5.2 thickness", "6.1 buildings of type (W, S), Weyl distance, Euclidean type (cocompact reflection groups), finite thickness", "6.2 residues and reduced words in special subgroups", "6.4 Davis realization and Davis complex"]
 
 [[source]]
 id = "KL97"
@@ -321,7 +321,7 @@ year = 1997
 venue = "Publications Mathématiques de l'IHÉS 86, 115-197"
 doi = "10.1007/BF02698902"
 locator_scheme = "section"
-locator = "§4.1.1 (Euclidean Coxeter complexes, Weyl sectors, Weyl chambers), §4.1.2 (axioms EB1-EB4), printed pp. 149-151"
+locator = "§4.1.1 (printed pp. 149-150), §4.1.2 (pp. 150-151)"
 url = "https://www.numdam.org/item/PMIHES_1997__86__115_0"
 fetched_from = "https://www.numdam.org/item/PMIHES_1997__86__115_0.pdf"
 fetched_at = "2026-12-22T09:31:56Z"
@@ -329,7 +329,7 @@ sha256 = "3ed86c08a22c019adea4fe51df494d6e3c99406a9cd6522063b8468c2c2e1a64"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["5.5 Euclidean Coxeter complex", "7.1 Euclidean building, apartments, half-apartments", "7.2 Weyl sectors"]
+cited_for = ["5.5 Euclidean Coxeter complex (reflection-generated)", "7.1 Euclidean building axioms EB1-EB4, apartments, half-apartments, thickness", "7.2 Weyl sectors, Weyl chambers, subsectors"]
 
 [[source]]
 id = "Sul79"
@@ -339,7 +339,7 @@ year = 1979
 venue = "Publications Mathématiques de l'IHÉS 50, 171-202"
 doi = "10.1007/BF02684773"
 locator_scheme = "section"
-locator = "§1 (conformal densities), §4 (the invariant measure for the geodesic flow)"
+locator = "§1 (pp. 173-176: conformal densities, the construction (6), Theorem 1), §4, Proposition 11 and Corollary 12"
 url = "https://www.numdam.org/item/PMIHES_1979__50__171_0"
 fetched_from = "https://www.numdam.org/item/PMIHES_1979__50__171_0.pdf"
 fetched_at = "2026-12-22T09:32:02Z"
@@ -347,7 +347,7 @@ sha256 = "e918fea19410b4b1d7d50e11f777c4a532ba4c557014d723c0b90ff1c58f4493"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["2.4 conformal densities", "2.6 BMS measure"]
+cited_for = ["2.1 critical exponent", "2.4 conformal densities and Patterson-Sullivan densities", "2.6 construction of the measure from a conformal density (cited remark)"]
 
 [[source]]
 id = "Qui02"
@@ -357,7 +357,7 @@ year = 2002
 venue = "Commentarii Mathematici Helvetici 77, 563-608"
 doi = "10.1007/s00014-002-8352-0"
 locator_scheme = "section"
-locator = "§II.1.1 (spectral radius and proximality), §II.2.4 (Jordan decomposition), §II.2.7 with Théorème II.2.6 (the limit cone; Benoist's theorem), §§III.2-III.3, §IV.2"
+locator = "§II.1.1, §II.2.4, §II.2.5, §II.2.6, §II.2.7 with Théorème II.2.6, §III.1.2"
 url = "https://imag.umontpellier.fr/~quint/Publications/divergence.pdf"
 fetched_from = "https://imag.umontpellier.fr/~quint/Publications/divergence.pdf"
 fetched_at = "2026-12-22T09:32:06Z"
@@ -366,4 +366,24 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "author's copy; published in Comment. Math. Helv. 77 (2002) 563-608"
-cited_for = ["3.1 Jordan projection", "3.2 proximality", "3.3 limit cone as the cone spanned by λ(Γ); Benoist's theorem (cited)", "3.4 growth indicator function"]
+cited_for = ["3.1 proximality and attracting fixed points", "3.2 limit cone as asymptotic cone; Benoist's theorem (cited)", "3.3 growth indicator function", "RealSemisimpleLieGroups addition: Jordan decomposition and projection"]
+
+[[source]]
+id = "GGKW17"
+authors = "François Guéritaud, Olivier Guichard, Fanny Kassel, Anna Wienhard"
+title = "Anosov representations and proper actions"
+year = 2015
+venue = "Geom. Topol. 21 (2017) 485-584"
+doi = "10.2140/gt.2017.21.485"
+arxiv = "1502.03811v5"
+locator_scheme = "theorem"
+locator = "§2.2 (p. 14); §2.3.1, Fact 2.18 (p. 17)"
+url = "https://arxiv.org/abs/1502.03811v5"
+fetched_from = "https://arxiv.org/pdf/1502.03811v5"
+fetched_at = "2026-12-23T13:18:51Z"
+sha256 = "886244968f0f89f733be05ff17700444c7a49a0291e636444516d7aad6ac5527"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-23"
+version_note = "arXiv v5"
+cited_for = ["3.2"]
