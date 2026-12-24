@@ -269,9 +269,10 @@ because β has finite cokernel. So `𝒳(Σ)` is the toric stack of 1.1 of the n
   `F_(Σ_𝔞, β)` with `β(e_ρ) = b_ρ u_ρ`. β is surjective, so `coker β^* ≅ (ker β)^* ≅ ℤ^(E(𝔞))`,
   every ray `ρ` contains `β(e_ρ)`, and `X(Σ̂) = 𝔸^(Σ_𝔞(1)) ∖ V(J_Σ)`.
 
-*Needs:* 1.1; ConeComplexesAndSubdivisions §2.4; SchemeAndStackFoundations §§1.21 and 1.23;
-WeightedBlowUps §0.3 (coarse spaces of quotients by finite diagonalizable groups);
-GroupSchemesOverABase §1.4; WeilConjectures §6.2.
+*Needs:* 1.1; ConeComplexesAndSubdivisions Layer 2 (its section on stacky fans);
+ConeComplexesAndSubdivisions §2.4; SchemeAndStackFoundations §§1.21 and 1.23; WeightedBlowUps
+§0.3 (coarse spaces of quotients by finite diagonalizable groups); GroupSchemesOverABase §1.4;
+WeilConjectures §6.2.
 
 ### Examples
 
@@ -284,9 +285,10 @@ weights `(6, 4)` and generic stabilizer `μ₂`, and the multi-weighted blow-ups
 
 §1.1 needs ConeComplexesAndSubdivisions Layer 2 (its section on stacky fans), WeilConjectures §6.2,
 GroupSchemesOverABase §§1.1 and 1.4 and SchemeAndStackFoundations §1.21. §1.2 needs 1.1 and
-AnalyticToricGeometryPartII §1.3. §1.3 needs 1.1, ConeComplexesAndSubdivisions §2.4,
-SchemeAndStackFoundations §§1.21 and 1.23, WeightedBlowUps §0.3, GroupSchemesOverABase §1.4 and
-WeilConjectures §6.2. Within the layer: 1.1 → 1.2, 1.1 → 1.3.
+AnalyticToricGeometryPartII §1.3. §1.3 needs 1.1, ConeComplexesAndSubdivisions Layer 2 (its
+section on stacky fans), ConeComplexesAndSubdivisions §2.4, SchemeAndStackFoundations §§1.21 and
+1.23, WeightedBlowUps §0.3, GroupSchemesOverABase §1.4 and WeilConjectures §6.2. Within the layer:
+1.1 → 1.2, 1.1 → 1.3.
 
 ## Layer 2: Cox presentations and virtual resolutions
 
@@ -720,20 +722,29 @@ restriction to the maximal cells containing τ gives `PM(ω) → PM(τ)`.
 `s_ωρ = s_τρ · s_ωτ|_ρ` for `ω ⊆ τ ⊆ ρ` (GS-F, Definition 1.18; Chan–Leung–Ma, Definition 2.13).
 Two are *cohomologous* if they differ by a coboundary, `s′_ωτ = t_τ (t_ω|_τ)^(−1) s_ωτ` for a family
 `t_τ ∈ PM(τ)`. For `μ ∈ PM(τ)`, a codimension-one cell `ρ ⊇ τ` between maximal cells σ, σ′ and a
-vertex `v ∈ τ`, put `D(μ, ρ, v) = μ_σ(m) μ_(σ′)(m′)`. Here `m ∈ Λ_σ` maps to the generator of
-`Λ_σ/Λ_ρ ≅ ℤ` pointing to σ′, and `m′` is its parallel transport through v (GS-F, Definition 1.20;
-Chan–Leung–Ma, Definition 2.15). The *lifting condition* imposes compatibility with the monodromy:
+vertex `v ∈ τ`, put `D(μ, ρ, v) = μ_σ(m)/μ_(σ′)(m′)`. Here `m ∈ Λ_σ` maps to the generator of
+`Λ_σ/Λ_ρ ≅ ℤ` pointing to σ′, and `m′` is its parallel transport through v (GS-F, Definition 1.20,
+after GS I, Definition 3.25, a quotient of the same kind; Chan–Leung–Ma, Definition 2.15). The
+*lifting condition* imposes compatibility with the monodromy:
 `D(s_vτ, ρ, v) = D(s_v′τ, ρ, v′)` whenever `m^ρ_(vv′) = 0`, for all vertices `v, v′ ∈ τ ⊆ ρ`
 (Chan–Leung–Ma, Condition 2.16, from GS I, Proposition 4.25).
 
 - Cohomology classes of open gluing data form a group under multiplication.
-- `D(μ, ρ, v)` does not depend on the choice of m, and
-  `D(μ, ρ, v) = μ(m^ρ_(vv′))^(−1) D(μ, ρ, v′)` (Chan–Leung–Ma, (2.6)).
+- `D(μ, ρ, v)` does not depend on the choice of m: changing m by `a ∈ Λ_ρ` changes `m′` by a, and
+  `μ_σ(a) = μ_(σ′)(a)`. It does not change when σ and σ′ are exchanged, which replaces m and `m′` by
+  `−m′` and `−m`, nor when μ is multiplied by a homomorphism `Λ_v → k^×`, under which m and `m′`
+  are one element of `Λ_v` (GS-F, Definition 1.20). Moreover
+  `D(μ, ρ, v) = μ(m^ρ_(vv′))^(−1) D(μ, ρ, v′)` (Chan–Leung–Ma, (2.6); GS-F, (1.6)).
 
 **Checks.**
 
 - The trivial family `s_ωτ = 1` is open gluing data, and it satisfies the lifting condition, since
   `D(1, ρ, v) = 1`.
+- D is a quotient, not a product. Take `B = ℝ²` with the unit squares, ρ the edge from `(0, 0)` to
+  `(1, 0)`, σ the square above it, σ′ the one below, `τ = ρ`, `v = (0, 0)` (no monodromy, so
+  `m′ = m`), and `μ_σ(a, b) = μ_(σ′)(a, b) = 2^a` over `k = ℚ`, which agree on `Λ_ρ = ℤ(1, 0)`. For
+  `m = (0, −1)` and for `m = (1, −1)` the quotient is `1/1 = 2/2 = 1`, while the product
+  `μ_σ(m) μ_(σ′)(m′)` would be 1 and 4, depending on the choice of m.
 - For a maximal cell τ, `τ^(−1)Σ_v` is the single vector space `Λ_(τ,ℝ)`, so `PM(τ) = Hom(Λ_τ, k^×)`,
   the torus `V(τ) = Spec k[Λ_τ]`.
 - Coboundaries `s_ωτ = t_τ (t_ω|_τ)^(−1)` satisfy the cocycle condition:
@@ -950,8 +961,10 @@ given by the identity of Q (first bullet below) is strict, since B maps to the c
 
 A *pre-stable marked log curve* over an fs log scheme W is a proper, log smooth and integral
 morphism `π : C → W` of fs log schemes with sections `x₁, …, x_l` such that every geometric fibre is
-a reduced connected curve and, on the non-critical locus U of π, `M_C|_U ≅ π^*M_W ⊕ ⊕_i x_(i,*)ℕ`
-(GS13, Definition 1.3). It is *stable* when the underlying marked curve is stable.
+a reduced connected curve and, on the non-critical locus U of π, the characteristic sheaves satisfy
+`M̄_C|_U ≅ π^(−1)M̄_W ⊕ ⊕_i x_(i,*)ℕ` (GS13, Definition 1.3, with the ghost sheaves of its
+Conventions). Here `π^(−1)M̄_W` is the characteristic sheaf of `π^*M_W`. It is *stable* when the
+underlying marked curve is stable.
 
 - *Local structure* (F. Kato's theorem, as stated in GS13, Theorem 1.1 and Remark 1.2). Étale
   locally near a geometric point over `w ∈ W`, with `Q = M̄_(W,w)`, C is one of three models over
@@ -969,7 +982,11 @@ a reduced connected curve and, on the non-critical locus U of π, `M_C|_U ≅ π
 **Checks.**
 
 - A smooth proper connected curve over the trivial log point, marked at `x₁, …, x_l`, with the
-  divisorial log structure of the marked points, is a pre-stable log curve.
+  divisorial log structure of the marked points, is a pre-stable log curve: `U = C`,
+  `π^(−1)M̄_W = 0` and `M̄_C = ⊕_i x_(i,*)ℕ`. The condition is one on characteristic sheaves: for
+  `C = ℙ¹` marked at 0, an isomorphism `M_C ≅ O_C^× ⊕ x_*ℕ` of the log structures themselves would
+  give a global section of `M_C` with image 1 in `M̄_(C,0) = ℕ`, a regular function on `ℙ¹` with a
+  simple zero at 0 and no other zero, and there is none.
 - The node `xy = 0` over the standard log point `Spec(ℕ → k)`, `1 ↦ 0`, with chart
   `ℕ ⊕_ℕ ℕ² = ℕ²`, `(a, b) ↦ x^a y^b`, and `ρ_q = 1`, is a log curve: the parameter t of model
   (iii) is the image of `ρ_q`, which is 0. Its characteristic monoid at the node is `ℕ²`. The
@@ -990,7 +1007,7 @@ a log stratum Z with a chosen geometric point `x_Z`, the diagram has the cone
 induced by the generization maps `M̄_(X,x̄) → M̄_(X,ȳ)`, for ȳ a generization of x̄, together with
 the inverses of those arrows that are isomorphisms. The integral points `Σ(X)(ℤ)` are the images of
 the integral points of the cones (Abramovich–Chen–Gross–Siebert (ACGS below), §2.2.1, (2.5), and
-Appendix C; Gross–Siebert, *Intrinsic mirror symmetry*, Basic Setup 1.3 and §2.1.4). A morphism of
+Appendix C; Gross–Siebert, *Intrinsic mirror symmetry*, Basic Setup 1.3 and §2.2.4). A morphism of
 fine log stacks induces a morphism of generalized cone complexes, and `X ↦ Σ(X)` is a functor.
 
 - Monodromy can produce arrows `σ → σ` in `Σ(X)`. The automorphism group of a cone permutes its rays,
@@ -1038,17 +1055,24 @@ an arrow `ι_xv : σ(v) → σ(x)` of Σ for each edge or leg x and adjacent ver
 self-intersecting node), and the *type* is a framed type up to the action of the product, over the
 vertices, edges and legs x, of the automorphism groups of the cones `σ(x)` in Σ, which acts on the
 slopes and the arrows (ACGS, Proposition 2.59 and Definition 2.61). For simple Σ the arrows are
-determined and the two notions agree. A type forgets the lengths. Restriction to a face of ω gives a
-family over the face, and a homomorphism of cones `ω′ → ω` pulls families back. When Σ is `N_ℝ` with
-no cone structure, a single tropical map is a tropical curve in the sense of GS13, Definition 1.12,
-with its balancing condition.
+determined and the two notions agree. A type forgets the lengths. Restriction to a face `ω′` of ω
+on which no punctured-leg length vanishes identically gives a family over `ω′` for the graph
+obtained by contracting the edges whose length vanishes on `ω′`, a new vertex taking the genus of the
+contracted subgraph (the sum of its genera and its first Betti number). Its cones are faces of those
+of τ, and τ has a contraction morphism to its type (ACGS, (2.15), and §2.6 for framed types). Legs
+are never contracted, so on a face where a punctured-leg length vanishes the restriction is not a
+family; these are the faces that do not arise from generizations of punctured maps (ACGS,
+Proposition 2.57 and the remark after it). A homomorphism of cones `ω′ → ω` pulls families back.
+When Σ is `N_ℝ` with no cone structure, a single tropical map is a tropical curve in the sense of
+GS13, Definition 1.12, with its balancing condition.
 
 **Checks.**
 
 - `Σ = ℝ_(≥0)`, ω a point: a single vertex at 0 with infinite legs of slopes `c_i ≥ 0` is a tropical
   map whose contact orders are the `c_i`.
 - `ω = ℝ_(≥0)` and one edge with `ℓ_E(s) = s`, `h(v₁) = 0` and slope 2: then `h_s(v₂) = 2s`. On the
-  face `s = 0` the edge is contracted.
+  face `s = 0` the edge is contracted: the restriction is a family over `{0}` with one vertex at 0,
+  of genus `g(v₁) + g(v₂)`.
 - A punctured leg of slope `−1` in `Σ = ℝ_(≥0)` from a vertex at height `h_s(v) = a(s)` must stop
   before leaving the cone, so its length is at most `a(s)`. An infinite leg of negative slope does
   not exist, which is why negative contact orders need punctures.
@@ -1223,9 +1247,10 @@ its tangency with the log boundary. Kim's variant maps instead to expansions of 
 twisted FM-type spaces, with matching contact orders on the two branches of the nodes over the
 singular locus (Kim, §§4.1–4.5 and §5.2).
 
-- A stable log map is a punctured map (6.2) with trivial puncturing. If the log structures of S and
-  X and the morphism `X → S` are defined on the Zariski site and X is quasi-projective over S, the
-  standing hypotheses of GS13, §1, every stable log map is the pull-back of a basic one with the same
+- A stable log map is a punctured map (6.2) with trivial puncturing. If S and X are schemes of
+  finite type over a field of characteristic 0, the log structures of S and X and the morphism
+  `X → S` are defined on the Zariski site, and X is quasi-projective over S, the standing hypotheses
+  of GS13, §1 (its Conventions), every stable log map is the pull-back of a basic one with the same
   underlying stable map (GS13, Proposition 1.24).
 
 **Checks.**
@@ -1478,15 +1503,24 @@ needs 7.4.
 
 Let k be a complete non-archimedean field and X a good, Hausdorff k-analytic space, purely of
 dimension n, with `∂X = ∅`. For an open `U ⊆ X` and toric coordinates `f : U → 𝔾_m^(r,an)`, the
-tropicalization `t_f = trop ∘ f` maps to `ℝ^r` (TropicalAndBerkovichArithmetic §4.1). A *skeleton*
-of f is the set of points of maximal local dimension of the tropicalization. With the tropical
-multiplicities and linear functions it is an n-dimensional tropical space (Mihatsch, Definitions 3.4
-and 3.8 and Theorem 3.5, following Chambert-Loir–Ducros). A *δ-form* on X is a family `(ω_Σ)` of
-polyhedral currents on all skeletons `Σ ⊆ X` with two properties. First, `ω_Σ = ω_(Σ′)|_Σ` for
-`Σ ⊆ Σ′`. Second, every point has a neighbourhood U, toric coordinates f on U and a δ-form γ on
-`ℝ^r` with `ω_Σ = t_f^⋆(γ)|_Σ` for every `Σ ⊆ U` (Mihatsch, Definition 4.2). They form a trigraded
-sheaf of algebras `B_X` with `d′`, `d″` and wedge product computed in charts (7.4, 7.5). It contains
-the smooth forms of Chambert-Loir–Ducros (Gubler, *Forms and currents*, §§4–5 for analytifications of
+tropicalization `t_f = trop ∘ f` maps to `ℝ^r` (TropicalAndBerkovichArithmetic §4.1). The
+*skeleton of f* is a subset `Σ(U, f)` of U, not of `ℝ^r`: the n-dimensional locus of the closed set
+of points `x ∈ U` at which the graded reductions of `f₁, …, f_r` generate a graded field of
+transcendence degree n over the graded residue field of k (Mihatsch, (3.3)–(3.5) and Definition 3.8
+(1), after Ducros). For a compact analytic domain `V ⊆ U`, `t_f` maps `Σ(V, f)` onto the
+n-dimensional locus of the tropicalization `t_f(V)` (Mihatsch, (3.8)). With the weights given by
+the tropical multiplicities and the linear functions generated by the components of `t_f`,
+`Σ(U, f)` is an n-dimensional tropical space (Mihatsch, Definitions 3.4 and 3.8, Theorem 3.5 and
+Corollary 3.11 (2), following Chambert-Loir–Ducros). A
+*skeleton in X* is a locally closed subset `Σ ⊆ X` that is locally a closed piecewise linear subspace
+of some `Σ(U, f)`. It need carry no tropical-space structure, but the pullback `t_g^⋆(γ)` of a δ-form
+γ along toric coordinates g restricts to it (Mihatsch, §4.1, the paragraph before Definition 4.2, and
+(4.4)). A *δ-form* on X is a family `(ω_Σ)` of polyhedral currents on all skeletons Σ in X with
+two properties. First, `ω_Σ = ω_(Σ′)|_Σ` for `Σ ⊆ Σ′`. Second, every point has a neighbourhood U,
+toric coordinates f on U and a δ-form γ on `ℝ^r` with `ω_Σ = t_f^⋆(γ)|_Σ` for every `Σ ⊆ U`
+(Mihatsch, Definition 4.2). They form a trigraded sheaf of algebras `B_X` with `d′`, `d″` and
+wedge product computed in charts (7.4, 7.5). It contains the smooth forms of Chambert-Loir–Ducros
+(Gubler, *Forms and currents*, §§4–5 for analytifications of
 varieties and §7 for analytic spaces), and its tridegree `(p, q, 0)` part is the sheaf of piecewise smooth
 forms (Mihatsch, Proposition 4.7). For the analytification of an algebraic variety (TropicalAndBerkovichArithmetic
 §0.22), Gubler–Künnemann construct δ-forms from tropical charts (Definitions 4.4 and 4.13). These
@@ -1502,6 +1536,12 @@ are δ-forms in this sense (Mihatsch, §1.2).
 - Smooth forms are the δ-forms that are locally `t_f^⋆` of smooth superforms. A piecewise smooth
   function on ℝ, such as `max(0, x)`, pulls back to a δ-form of tridegree `(0, 0, 0)` that is not
   smooth.
+- The skeleton of f lies in X, not in `ℝ^r`. For `X = 𝔸¹ ∖ {0, 1}` and `f = x(x − 1)`, `Σ(X, f)` is
+  the union of the three rays from the Gauss point of the unit disc toward 0, 1 and ∞ (Mihatsch,
+  Example 3.10). With `t_f = −log|f|`, the points `ζ_(0,r)` and `ζ_(1,r)`, `0 < r < 1`, both map to
+  `−log r > 0`, and `ζ_(0,r)`, `r > 1`, maps to `−2 log r < 0`. So `t_f` maps the tripod onto ℝ,
+  two to one over `(0, ∞)`: no subset of ℝ, such as the points of maximal local dimension of
+  `t_f(X) = ℝ`, is the skeleton.
 
 *Needs:* 7.4; 7.5; TropicalAndBerkovichArithmetic §§0.22, 4.1 and 4.4.
 
@@ -1516,10 +1556,10 @@ of a compactly supported top-degree δ-form T over the weighted tropical variety
 Gubler–Künnemann, Definition 5.8). Every polyhedral component `α_σ ∧ [σ, µ_σ]` of matching dimension
 contributes `∫_([σ, µ_σ]) α_σ`: the cells of maximal dimension with their tropical multiplicities,
 and also the components supported on lower-dimensional cells. Equivalently,
-`∫_X ω = ∫_Σ ω|_Σ` for any skeleton Σ containing `supp ω` (Mihatsch, Definition 4.10 (1)). That the
-integral is independent of the choices, that it agrees with the integral of Chambert-Loir–Ducros on
-smooth forms, and the description over a skeleton are cited (Mihatsch, Corollary 4.9 and §4;
-Gubler–Künnemann, Proposition 5.9).
+`∫_X ω = ∫_Σ ω|_Σ` for any skeleton Σ in X (8.1) containing `supp ω` (Mihatsch, Definition 4.10
+(1)). That the integral is independent of the choices, that it agrees with the integral of
+Chambert-Loir–Ducros on smooth forms, and the description over a skeleton are cited (Mihatsch,
+Corollary 4.9 and §4; Gubler–Künnemann, Proposition 5.9).
 
 - The integral is linear, and satisfies Stokes: `∫ d′α = 0` for compactly supported δ-forms of
   bidegree `(n − 1, n)` (Mihatsch, Proposition 2.42, on tropical spaces).

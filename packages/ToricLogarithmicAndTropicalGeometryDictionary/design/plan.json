@@ -156,6 +156,7 @@
      },
      "prerequisites": [
       "target:1.1",
+      "gap:stacky-fans",
       "roadmap:ConeComplexesAndSubdivisions §2.4",
       "roadmap:SchemeAndStackFoundations §1.21",
       "roadmap:SchemeAndStackFoundations §1.23",
@@ -647,7 +648,7 @@
      "id": "4.1",
      "kind": "definition",
      "name": "OpenGluingData",
-     "statement": "PM(τ); s = (s_ωτ) with s_ττ = 1, s_ωρ = s_τρ · s_ωτ|_ρ; cohomologous data; lifting condition D(s_vτ,ρ,v) = D(s_v′τ,ρ,v′) when m^ρ_(vv′) = 0.",
+     "statement": "PM(τ); s = (s_ωτ) with s_ττ = 1, s_ωρ = s_τρ · s_ωτ|_ρ; cohomologous data; D(μ,ρ,v) = μ_σ(m)/μ_σ′(m′), m ∈ Λ_σ mapping to the generator of Λ_σ/Λ_ρ pointing to σ′, m′ its parallel transport through v; lifting condition D(s_vτ,ρ,v) = D(s_v′τ,ρ,v′) when m^ρ_(vv′) = 0.",
      "hypotheses": [
       "k a field"
      ],
@@ -662,6 +663,11 @@
      ],
      "api": [
       {
+       "name": "D_wellDefined",
+       "role": "property",
+       "statement": "D(μ,ρ,v) does not depend on m, on the order of σ, σ′, or on multiplying μ by a homomorphism Λ_v → k^×."
+      },
+      {
        "name": "D_vertex",
        "role": "law",
        "statement": "D(μ,ρ,v) = μ(m^ρ_(vv′))⁻¹ D(μ,ρ,v′)."
@@ -672,6 +678,11 @@
        "name": "trivial",
        "kind": "degenerate",
        "statement": "s = 1 is open gluing data satisfying the lifting condition."
+      },
+      {
+       "name": "quotientNotProduct",
+       "kind": "non-example",
+       "statement": "Unit squares of ℝ², ρ the edge [(0,0),(1,0)], μ_σ = μ_σ′ = 2^a: m = (0,−1) and (1,−1) both give D = 1; the product μ_σ(m)μ_σ′(m′) would give 1 and 4."
       },
       {
        "name": "maximal",
@@ -909,7 +920,7 @@
      "id": "5.3",
      "kind": "definition",
      "name": "LogCurve",
-     "statement": "Pre-stable marked log curve: proper log smooth integral C → W with reduced connected fibres and M_C|_U ≅ π^*M_W ⊕ ⊕ x_i*ℕ.",
+     "statement": "Pre-stable marked log curve: proper log smooth integral C → W with reduced connected fibres and, on the characteristic sheaves, M̄_C|_U ≅ π^(−1)M̄_W ⊕ ⊕ x_i*ℕ.",
      "hypotheses": [],
      "locator": {
       "source": "gross-siebert-log-gw",
@@ -932,7 +943,7 @@
       {
        "name": "smooth",
        "kind": "degenerate",
-       "statement": "Smooth curve over the trivial log point."
+       "statement": "Smooth curve over the trivial log point: M̄_C = ⊕ x_i*ℕ; the same condition on M_C itself fails for ℙ¹ marked at 0 (no function with divisor [0])."
       },
       {
        "name": "node",
@@ -1213,7 +1224,7 @@
       {
        "name": "pullback",
        "role": "property",
-       "statement": "For Zariski log structures and X quasi-projective over S, every stable log map is the pullback of a basic one (GS13 Proposition 1.24, cited)."
+       "statement": "For S and X of finite type over a field of characteristic 0, Zariski log structures and X quasi-projective over S, every stable log map is the pullback of a basic one (GS13 Proposition 1.24, cited)."
       }
      ],
      "tests": [
@@ -1500,14 +1511,14 @@
      "id": "8.1",
      "kind": "definition",
      "name": "BerkovichDeltaForm",
-     "statement": "On good Hausdorff boundaryless pure-dimensional k-analytic X: compatible polyhedral currents on skeletons, locally t_f^⋆γ.",
+     "statement": "On good Hausdorff boundaryless pure-dimensional k-analytic X: the skeleton Σ(U,f) ⊆ U of toric coordinates f (n-dimensional locus of the points where the graded reductions of the f_i have transcendence degree n), skeletons in X (locally closed, locally closed pwl subspaces of some Σ(U,f)); a δ-form is a family of polyhedral currents on all skeletons in X, compatible under restriction, locally t_f^⋆γ.",
      "hypotheses": [
       "k complete non-archimedean",
       "∂X = ∅"
      ],
      "locator": {
       "source": "mihatsch-delta-forms-lubin-tate",
-      "where": "Definition 4.2"
+      "where": "(3.3)–(3.5), Definition 3.8, Corollary 3.11; §4.1, Definition 4.2"
      },
      "prerequisites": [
       "target:7.4",
@@ -1533,6 +1544,11 @@
        "name": "maxPullback",
        "kind": "non-example",
        "statement": "max(0,x) pulls back to a non-smooth δ-form."
+      },
+      {
+       "name": "skeletonInX",
+       "kind": "computation",
+       "statement": "X = 𝔸¹ ∖ {0,1}, f = x(x−1): Σ(X,f) is a tripod in X mapping two to one onto (0,∞) and onto ℝ under t_f."
       }
      ]
     },
