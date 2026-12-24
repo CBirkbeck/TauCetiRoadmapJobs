@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ChernoffBoundsForBoundedSums~4",
+  "head": "10aee75afb6a511db11ef7643d1a563d3074b59a",
+  "pr": 8092,
+  "folder": "ChernoffBoundsForBoundedSums",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 4,
+  "notes": "review of the change against main: 47 changed lines since d8f7601. Checked: the added section 5.3 (both clauses, route, three Checks, computed), its two Lean theorems (elaborated, sorry the only warning; one-tactic probe closes neither), seven library declarations at the pins, duplication in Mathlib, Tau Ceti and the roadmaps, the consumer's citation in ArithmeticTensorProductFormulaPartVIII 7.2, the dependency check (0 problems) and the section check (0 findings), the description. Of the seeded sample only 5.3 lies in the change and it cites no source; Bardenet-Maillard (2015) read for scope and wording. All automatic checks passed.",
+  "text": "51625059b88e7914",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "10aee75afb6a511db11ef7643d1a563d3074b59a",
+   "head": "e3d477e4500f3b75f1251aa367f739f9191b3106",
+   "findings": 1,
+   "lines": 12,
+   "folders": [
+    "ChernoffBoundsForBoundedSums"
+   ],
+   "corrections": true,
+   "onto": "e7bb34d132bd93bb90ea685a05423660ae23cd33"
+  }
+ }
+}
