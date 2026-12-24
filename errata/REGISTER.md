@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15907 mistakes recorded on the board: 8922 misprints, 4195 errors, 2265 gaps, 525 unparsed bullets.
+15915 mistakes recorded on the board: 8928 misprints, 4196 errors, 2266 gaps, 525 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7352,7 +7352,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## DGL
 
+- **Misprint** at Notation and Conventions, printed page iv: the source says Fin(S) is the set of F contained in X with X finite; it should be the set of F contained in S with F finite; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
+- **Misprint** at Proposition 2.47, proof of (1), printed page 16: the source says the union is the set of t with t in A or x in B; it should be t in B; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
+- **Misprint** at Proposition 2.75 (proof), printed p. 21: the source says the family for a point a consists of the finite Y ⊆ X with a ∈ X; it should be a ∈ Y; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 - **Misprint** at Proposition 2.75, proof, p. 21: the source says the family of finite subsets by a condition that the point lies in the whole set; it should be the point lies in the finite subset; affects the proof. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
+- **Misprint** at Proposition 2.75, proof, printed page 21: the source says the family X_a consists of the finite Y with a in X; it should be with a in Y; affects the proof. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 - **Misprint** at Theorem 2.46, proof, p. 15: the source says the defined set with bound variable t but the formula in x; it should be use t in the formula; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 
 ## DHMV24
@@ -9899,8 +9903,12 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## GN
 
+- **Misprint** at Theorem 8.11, printed p. 50: the source says the variables y₁, …, y_m range over the power-set sort; it should be y₁, …, y_n, as in the displayed formula; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
+- **Misprint** at Theorem 8.11, printed page 50: the source says the variables of the power-set sort are y_1 to y_m; it should be y_1 to y_n, as the parameters A_1 to A_n show; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 - **Error** at Theorem 8.21, p. 52: the source says in a κ-saturated extension every map from a subset of size below κ of an internal set A into an internal set B extends to an internal map A → B; it should be assume B nonempty or A empty, since for A nonempty, B empty and the empty subset no map exists; affects a stated result. Found by NonstandardExtensionsAndTransfer (#44453 at 2d450b4, 2026-12-24, claude fable).
 - **Error** at Theorem 8.21, p. 52: the source says every map from a small subset of an internal set A to an internal set B extends internally; it should be also assume B nonempty or A empty; affects a stated result. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
+- **Error** at Theorem 8.21, printed p. 52: the source says every map from a small subset of an internal set A into an internal set B extends to an internal map A → B; it should be assumed that B is nonempty or A is empty (for A₀ empty, A nonempty, B empty no map exists, and the proof uses a point of A₀); affects a stated result. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
+- **Gap** at Theorem 8.21, printed page 52: the source says every map from a small subset of an internal set A to an internal set B extends internally, with no condition on B; it should be assume B nonempty or A empty, since for an empty subset and B empty no map from a nonempty A exists; affects a stated result. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 
 ## GN22
 
