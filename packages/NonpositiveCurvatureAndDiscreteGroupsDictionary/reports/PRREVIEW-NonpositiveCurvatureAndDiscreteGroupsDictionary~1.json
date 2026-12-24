@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonpositiveCurvatureAndDiscreteGroupsDictionary~1",
+  "head": "ee76a096a2f67a94c32846257df6061869e6339d",
+  "pr": 8513,
+  "folder": "NonpositiveCurvatureAndDiscreteGroupsDictionary",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample (1.1, 2.6, 3.2, 3.3, 4.3, 4.5, 5.1-5.5, 6.2-6.4, 7.2) checked against Rob03, Kha26, Sul79, Qui02, LWW26, GGKW17, FG23, GL23, Gel18, EK24, Dav08, OP25, KL97 at their locators (73 locators); BH99 and AB08 uncertified. Adversarial pass with computed values on every sampled target, the four headlines and the two supplier additions to RealSemisimpleLieGroups (2.6, 5.8). Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only; one-tactic probes close nothing; downstream probe (FG23 Thm 1.5 against IsConfined and Subgroup.IsLattice) elaborates. 91 supplier citations resolved, all state what is used. Filed text: 28 sections, no departures. Small corrections: FG23 attribution in 4.5, 0/0 in normalized BMS measure, RealSemisimpleLieGroups 5.8 id also added by #6774, description narrows buildings headline, 6.3 Check outside type-preserving hypothesis. Source issue: Kha26 2.3 flow invariance for unequal dimensions.",
+  "text": "b93579240f7c9793",
+  "supplier_gaps": "add"
+ }
+}
