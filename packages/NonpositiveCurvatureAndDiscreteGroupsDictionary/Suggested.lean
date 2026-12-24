@@ -97,7 +97,8 @@ def IsConfined (H : ClosedSubgroup G) : Prop :=
 /-- **README 4.5, the compact-set form of confinement.** For a closed subgroup `H` of a locally
 compact Hausdorff group `G`, `H` is confined exactly when some compact set `C` not containing `1`
 meets every conjugate `gHg⁻¹`. The route: the basic Chabauty neighbourhoods of the trivial
-subgroup are the sets of closed subgroups missing a compact subset of `G ∖ {1}`. -/
+subgroup are the sets of closed subgroups missing a compact subset of `G ∖ {1}`. The route does not
+use local compactness, which is kept as the standing hypothesis of README Layer 4. -/
 theorem isConfined_iff_exists_isCompact [IsTopologicalGroup G] [LocallyCompactSpace G]
     [T2Space G] (H : ClosedSubgroup G) :
     IsConfined H ↔ ∃ C : Set G, IsCompact C ∧ (1 : G) ∉ C ∧
@@ -110,7 +111,9 @@ conjugate `gHg⁻¹` in an element other than `1` (FG23, §1.2, for discrete sub
 centre-free semisimple Lie groups). Without the hypothesis on small subgroups this fails: in the
 group of maps `x ↦ ax + b` of `ℚ_p`, the group of translations by `ℤ_p` is not confined, while the
 compact set of translations by `ℤ_p` meets each of its conjugates in an element other than `1`
-(README 4.5, last Check). -/
+(README 4.5, last Check). The Hausdorff property also follows from the hypothesis on small
+subgroups, the closure of `{1}` being a subgroup inside every neighbourhood of `1`; it is kept as
+the standing hypothesis of README Layer 4. -/
 theorem isConfined_iff_exists_isCompact_of_noSmallSubgroups [IsTopologicalGroup G]
     [LocallyCompactSpace G] [T2Space G]
     (hG : ∃ U ∈ 𝓝 (1 : G), ∀ K : Subgroup G, (K : Set G) ⊆ U → K = ⊥) (H : ClosedSubgroup G) :

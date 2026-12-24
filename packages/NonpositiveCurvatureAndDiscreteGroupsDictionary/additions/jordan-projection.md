@@ -1,8 +1,8 @@
 ### 2.6 The Jordan decomposition and the Jordan projection
 
 Let `G` be a connected Lie group with semisimple Lie algebra `𝔤₀`, `θ` a Cartan involution of
-`𝔤₀`, `𝔞 ⊆ 𝔭` maximal abelian and `Σ⁺` a positive system, with closed chamber `𝔞̄⁺`, longest
-element `w₀` of `W(Σ)` and opposition involution `ι = −w₀` (Conventions). Call `g ∈ G`
+`𝔤₀`, `𝔞 ⊆ 𝔭` maximal abelian and `Σ⁺` a positive system, with closed chamber `𝔞̄⁺`
+(Conventions), longest element `w₀` of `W(Σ)` and opposition involution `ι = −w₀`. Call `g ∈ G`
 **elliptic** if `Ad(g)` is semisimple with all its complex eigenvalues of modulus `1`, and
 **unipotent** if `g = lieExp N` with `ad N` nilpotent; hyperbolic elements are those of §2.4. Prove
 the **Jordan decomposition**: every `g ∈ G` is in exactly one way a product `g = g_e g_h g_u` of

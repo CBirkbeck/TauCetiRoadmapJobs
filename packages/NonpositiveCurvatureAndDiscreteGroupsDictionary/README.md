@@ -55,10 +55,10 @@ Cartan involution, and Coxeter systems.
 
 - **Spaces and actions.** A space is a Mathlib `PseudoMetricSpace` unless a statement asks for a
   `MetricSpace`. Groups act on the left; an isometric action is `[MulAction Γ X] [IsIsometricSMul Γ X]`.
-  A *metrically proper* action is that of CoarseGeometryOfGroupsDictionary §2.2: every bounded set
-  meets only finitely many of its translates. On a proper space this is proper discontinuity, and a
-  "discrete group of isometries" of a proper space means a group acting isometrically and
-  metrically properly.
+  A *metrically proper* action is that of CoarseGeometryOfGroupsDictionary §2.2: for every bounded
+  set `B`, only finitely many group elements `g` have `g·B ∩ B` nonempty. On a proper space this is
+  proper discontinuity, and a "discrete group of isometries" of a proper space means a group acting
+  isometrically and metrically properly.
 - **CAT(0) and CAT(κ).** CAT(0) is Tau Ceti's `TauCeti.IsCATZeroSpace`; a Hadamard space is a
   complete CAT(0) metric space. CAT(κ) for real κ is CATZeroSpacesPartII §3.1 (`IsCATSpace κ X`:
   `D_κ`-geodesic, with the comparison inequality for triangles of perimeter less than `2D_κ`,
@@ -95,8 +95,9 @@ Cartan involution, and Coxeter systems.
   `(dx² + dy²)/y²` gives `2`.
 - **Real reductive groups.** In Layer 3, `G` is as in HigherTeichmullerTheoryDictionary's Conventions:
   a Lie group with a Cartan involution datum and an Iwasawa datum such that the group `M` meets every
-  connected component. `𝔞`, the restricted roots, the simple roots `Π`, the closed chamber `𝔞̄⁺` and
-  the opposition involution `ι = −w₀` are those of RealSemisimpleLieGroups' Conventions; the flag
+  connected component. `𝔞`, the restricted roots, the simple roots `Π` and the closed chamber `𝔞̄⁺`
+  are those of RealSemisimpleLieGroups' Conventions, and the opposition involution is `ι = −w₀`, with
+  `w₀` the longest element of `W(Σ)` (RealSemisimpleLieGroups §2.6); the flag
   manifold `G/P_Θ` for `Θ ⊆ Π` and the indexing `P_Θ = Q_{Π∖Θ}` are those of
   HigherTeichmullerTheoryDictionary §3.1 (witness there: in `SL₃(ℝ)`, `P_{α₁}` is the stabilizer of
   the line `ℝe₁`). The Cartan projection `μ : G → 𝔞̄⁺`, `μ(g) = d_𝔞(o, g·o)`, is
@@ -454,7 +455,8 @@ API, proved here unless cited:
 *Needs:* §2.1; CoarseGeometryOfGroupsDictionary §5.3; RealSemisimpleLieGroups §§5.3, 5.5 and 5.6;
 CATZeroSpacesPartII §§6.5 and 12.2; GeometricTopology §7.1 and RealSemisimpleLieGroups §5.7 (for the
 first and second Checks only); BallQuotientsAndComplexHyperbolicLattices §1.5 (for the second Check
-only); §2.2 and CoarseGeometryOfGroupsDictionary §5.4 (for the fifth Check only).
+only); §2.2 and CoarseGeometryOfGroupsDictionary §5.4 (for the cited item and the fifth Check
+only).
 
 **Checks.**
 
@@ -541,11 +543,12 @@ GromovHyperbolicGroups §4.2; Mathlib `MeasureTheory.FiniteMeasure`, `MeasureThe
   `s` for the trivial group are the families `ν_x = a e^{sx} δ_{+∞} + b e^{−sx} δ_{−∞}` with
   `a, b ≥ 0` not both `0`.
 - The normalization by the series at the base point is needed: normalizing each `μ_{x,s}` by its
-  own mass would give limits of mass `1` at every `x`, while the masses of a conformal density of
-  positive dimension vary. For `PSL₂(ℤ)` acting on the upper half-space `ℍ³` with `o = (0, 1)`, the
+  own mass would give limits of mass `1` at every `x`, while the masses of a conformal density need
+  not be constant (those of the visual density of the first Check are all `1`, those of the
+  following density are not). For `PSL₂(ℤ)` acting on the upper half-space `ℍ³` with `o = (0, 1)`, the
   conformal density of dimension `1` with `ν_o = dξ/(π(1 + ξ²))` on `ℝ̂` (the visual density of the
   vertical plane over `ℝ`) has, at `x = (i, 1)`, `e^{β_ξ(o, x)} = (ξ² + 1)/(ξ² + 2)` for real `ξ`, so
-  `ν_x(ℝ̂) = (1/π)∫ dξ/(ξ² + 2) = 1/√2`.
+  `ν_x(ℝ̂) = (1/π)∫ dξ/(ξ² + 2) = 1/√2`, not `1`.
 
 ### 2.5 Geodesic lines, the geodesic flow and Hopf coordinates
 
@@ -624,13 +627,15 @@ API, proved here unless cited:
   normalization is the unique measure of maximal entropy of the geodesic flow (Kha26, §2.3, p. 8,
   which states it for rank-one symmetric spaces under its standing hypothesis, end of §2.1, that `Γ`
   is non-elementary and geometrically finite). Sullivan's construction of the invariant measure from
-  an invariant conformal density is Sul79, §4, Proposition 11 and Corollary 12. For `Γ` cocompact in
-  `Isom(ℍⁿ)`, `m_Γ` is the Bowen–Margulis measure of HyperbolicDynamicsAndThermodynamicFormalism
-  §10.4.
+  an invariant conformal density is Sul79, §4, Proposition 11 and Corollary 12. For `Γ` cocompact and
+  torsion-free in `Isom(ℍⁿ)`, the normalized measure `m_Γ/m_Γ(GX/Γ)`, on the unit sphere bundle of
+  the compact manifold `ℍⁿ/Γ` (2.5), is the Bowen–Margulis measure of
+  HyperbolicDynamicsAndThermodynamicFormalism §10.4.
 
 *Needs:* §§1.1, 2.4 and 2.5; CoarseGeometryOfGroupsDictionary §2.2; Mathlib
 `MeasureTheory.Measure.map`, `MeasureTheory.Measure.prod`, `MeasureTheory.Measure.withDensity`,
-`RealRMK.rieszMeasure`; §2.3 (for the fourth Check only).
+`RealRMK.rieszMeasure`; §2.3 (for the fourth Check only); HyperbolicDynamicsAndThermodynamicFormalism
+§10.4 (for the cited item only).
 
 **Checks.**
 
@@ -669,15 +674,16 @@ Cayley tree; parabolic, hyperbolic and finite groups; cusps of `PSL₂(ℤ)` and
 HigherTeichmullerTheoryDictionary §5.1, CATZeroSpacesPartII §12.3, CoarseGeometryOfGroupsDictionary
 §2.2 and FuchsianOrbifoldsPartII §§0.1 and 0.2. 2.3 uses 2.1, and also
 CoarseGeometryOfGroupsDictionary §5.3, RealSemisimpleLieGroups §§5.3, 5.5 and 5.6 and
-CATZeroSpacesPartII §§6.5 and 12.2; its Checks use 2.2, GeometricTopology §7.1,
-RealSemisimpleLieGroups §5.7, BallQuotientsAndComplexHyperbolicLattices §1.5 and
-CoarseGeometryOfGroupsDictionary §5.4. 2.4 uses 1.1 and 2.1, and also
-HigherTeichmullerTheoryDictionary §5.1, CATZeroSpacesPartII §§12.2 and 12.3 and
+CATZeroSpacesPartII §§6.5 and 12.2; its cited item and its fifth Check use 2.2 and
+CoarseGeometryOfGroupsDictionary §5.4, and its other Checks GeometricTopology §7.1,
+RealSemisimpleLieGroups §5.7 and BallQuotientsAndComplexHyperbolicLattices §1.5. 2.4 uses 1.1 and
+2.1, and also HigherTeichmullerTheoryDictionary §5.1, CATZeroSpacesPartII §§12.2 and 12.3 and
 GromovHyperbolicGroups §4.2. 2.5 uses 1.1 and 1.3,
 and also HigherTeichmullerTheoryDictionary §5.2, GromovHyperbolicGroups §4.1, CATZeroSpaces §5.2,
 CoarseGeometryOfGroupsDictionary §3.2, CATZeroSpacesPartII §§6.5, 12.2 and 12.3 and
 HyperbolicDynamicsAndThermodynamicFormalism §9.3. 2.6 uses 1.1, 2.4 and 2.5, and also
-CoarseGeometryOfGroupsDictionary §2.2; its fourth Check uses 2.3.
+CoarseGeometryOfGroupsDictionary §2.2; its fourth Check uses 2.3, and its cited item
+HyperbolicDynamicsAndThermodynamicFormalism §10.4.
 
 ## Layer 3: proximality and asymptotic cones in reductive groups
 
@@ -692,7 +698,8 @@ the modulus over `ℝ`: it takes the value `max(2^{1/2}, 2) = 2` at `1 + i`, fro
 `|λ₁(g)| ≥ ⋯ ≥ |λ_d(g)|` are the absolute values of the roots in `K̄` of the characteristic
 polynomial (Mathlib `Matrix.charpoly`, `Polynomial.roots`), with multiplicity, in non-increasing
 order. For `1 ≤ i ≤ d − 1`, `g` is
-*`i`-proximal* if `|λ_i(g)| > |λ_{i+1}(g)|`, *proximal* if it is `1`-proximal, and *`θ`-proximal*, for
+*`i`-proximal* if `|λ_i(g)| > |λ_{i+1}(g)|`, *proximal* if it is `1`-proximal (for `d = 1`, where
+there is no second modulus, every `g` is proximal), and *`θ`-proximal*, for
 `θ ⊆ {1, …, d − 1}`, if it is `i`-proximal for every `i ∈ θ`. A subgroup of `GL_d(K)`, or a
 representation through its image, is (`i`-, `θ`-)proximal if it contains a (`i`-, `θ`-)proximal
 element (Tso26, §2, p. 3; Qui02, §II.1.1).
@@ -808,7 +815,8 @@ API, proved here unless cited:
   HigherTeichmullerTheoryDictionary §3.2 cites for that class.
 - For `G` connected with semisimple Lie algebra, the ray through the Jordan projection `λ(γ)` lies in
   `L_Γ` for every `γ ∈ Γ`, because `λ(γ) = lim μ(γⁿ)/n` (RealSemisimpleLieGroups §5.8, with the
-  Jordan projection `λ` of RealSemisimpleLieGroups §2.6).
+  Jordan projection `λ` of RealSemisimpleLieGroups §2.6; Qui02, §II.2.5, the spectral radius
+  formula, for the real points of connected reductive groups).
 - Cited, not proved here: for `Γ` Zariski dense in the real points of a connected semisimple
   algebraic group, `L_Γ` is the closed cone spanned by `λ(Γ)`, Benoist's original limit cone, and it
   is convex with nonempty interior (Qui02, §II.2.7, Théorème II.2.6).
@@ -849,8 +857,9 @@ API, proved here:
 - `ψ_Γ` does not depend on the norm: as `C` shrinks to the ray of `u`, the ratio of two norms on
   `μ(γ) ∈ C` tends to their ratio at `u`.
 - Cited, not proved here: for `G` semisimple, `ψ_Γ ≤ 2ρ`, with `ρ` the half sum of the positive
-  restricted roots counted with multiplicity, so `ψ_Γ` takes values in `[−∞, ∞)` (LWW26, §2.2;
-  Qui02, §III.1.2).
+  restricted roots counted with multiplicity, so `ψ_Γ` takes values in `[−∞, ∞)` (LWW26, §2.2,
+  p. 9; Qui02, Théorème IV.2.2, for Zariski dense `Γ`, where Quint's `ρ` is the sum of the positive
+  roots counted with multiplicity, the `2ρ` here).
 
 *Needs:* §3.2, and §2.1 (for the third Check only); HigherTeichmullerTheoryDictionary §3.2;
 RealSemisimpleLieGroups §§5.5 and 5.6.
@@ -1023,7 +1032,8 @@ API, proved here:
   conjugate of `H` (`isConfined_iff_exists_isCompact`). Route: the basic Chabauty neighbourhoods of
   `{1}` are the sets
   `{F : F ∩ C = ∅}` for compact `C ⊆ G ∖ {1}`, since a set `{F : F ∩ U ≠ ∅}` with `U` open contains
-  `{1}` only when `1 ∈ U`, and then it contains every subgroup.
+  `{1}` only when `1 ∈ U`, and then it contains every subgroup. The route does not use local
+  compactness; the statement keeps it as the standing hypothesis of this layer.
 - *Fraczyk–Gelander's form.* If `G` has no small subgroups, that is, some neighbourhood of `1`
   contains no subgroup other than `{1}` (for instance a Lie group), `H` is confined exactly when some
   compact `C ⊆ G` has `(gHg⁻¹ ∩ C) ∖ {1}` nonempty for every `g`
@@ -1120,7 +1130,7 @@ API, proved here:
   DistanceRegularGraphsCodesAndPolygons Layer 8.
 
 *Needs:* §5.1; Mathlib `SimpleGraph.degree`; DistanceRegularGraphsCodesAndPolygons Layer 8 (for the
-third Check only).
+second API item and the third Check only).
 
 **Checks.**
 
@@ -1231,7 +1241,7 @@ API, proved here:
 
 *Needs:* §5.4; ReflectionInvariantTheory §3.1; Tau Ceti `RootPairing.affineWeylGroup`,
 `RootPairing.Base.affineWeylCoxeterSystem`, `RootPairing.extendedAffineWeylGroup`; Mathlib
-`AffineIsometryEquiv`, `EuclideanGeometry.reflection`; ReductiveGroupsPartII §RG2.1.4 (for the fifth
+`AffineIsometryEquiv`, `EuclideanGeometry.reflection`; ReductiveGroupsPartII §RG2.1.4 (for the sixth
 Check only).
 
 **Checks.**
@@ -1264,7 +1274,8 @@ Coxeter complexes on `ℝ` and of types `Ã₂` and `A₂` with the coweight lat
 ### Dependencies
 
 5.1 uses Mathlib's simplicial complexes and graphs and Tau Ceti's pure complexes and simplicial maps.
-5.2 uses 5.1, and DistanceRegularGraphsCodesAndPolygons Layer 8 in a Check. 5.3 uses 5.1, and
+5.2 uses 5.1, and DistanceRegularGraphsCodesAndPolygons Layer 8 in its second API item and a Check.
+5.3 uses 5.1, and
 ReductiveGroupsPartII §RG2.2.4 in a Check. 5.4 uses 5.1, 5.2 and 5.3. 5.5 uses 5.4, and also
 ReflectionInvariantTheory §3.1; a Check uses ReductiveGroupsPartII §RG2.1.4.
 
@@ -1396,7 +1407,7 @@ API, proved here unless cited:
 - Cited, not proved here: the stabilizers of a chamber and of an apartment containing it form a Tits
   system of `G` (Tau Ceti `TauCeti.TitsSystem`) (AB08, Chapter 6).
 
-*Needs:* §§5.3 and 6.1.
+*Needs:* §§5.3 and 6.1; Tau Ceti `TauCeti.TitsSystem` (for the cited item only).
 
 **Checks.**
 
@@ -1456,7 +1467,8 @@ group on three involutions.
 ### Dependencies
 
 6.1 uses 5.1, 5.2, 5.3, 5.4 and 5.5; its Checks use ArithmeticKTheory §3.2 and
-DistanceRegularGraphsCodesAndPolygons Layer 8. 6.2 uses 6.1. 6.3 uses 5.3 and 6.1. 6.4 uses 6.1 and
+DistanceRegularGraphsCodesAndPolygons Layer 8. 6.2 uses 6.1. 6.3 uses 5.3 and 6.1, and Tau Ceti's
+Tits systems in its cited item. 6.4 uses 6.1 and
 6.2, with Tau Ceti's order complexes, realizations and barycentric subdivisions.
 
 ## Layer 7: Euclidean buildings as metric spaces
@@ -1468,7 +1480,7 @@ Let `(E, W_aff)` be a reflection-generated Euclidean Coxeter complex (5.5) with 
 distance `d(Wu, Wv) = min_{w ∈ W} ∠(u, wv)` (Mathlib `InnerProductGeometry.angle`); the
 `Δ_mod`-direction of a nontrivial oriented segment `ab` of `E` is the class of `(b − a)/|b − a|`; and
 for `δ₁, δ₂ ∈ Δ_mod` with lifts `u, v`, `D(δ₁, δ₂) = {∠(u, wv) : w ∈ W}`, a finite set (KL97, §4.1.1,
-p. 149).
+p. 149, for the polyhedron and the directions; §4.1.2, p. 150, for `D`).
 
 A *Euclidean building modelled on `(E, W_aff)`* is a complete CAT(0) metric space `X` with a map
 `θ` assigning a `Δ_mod`-direction `θ(x, y)` to each pair `x ≠ y` (to the unique segment from `x` to
@@ -1492,10 +1504,11 @@ API, proved here unless cited:
   unique, and the image under a chart of a segment of `E` is one.
 - Cited, not proved here: the Bruhat–Tits building of ReductiveGroupsPartII §RG2.2.1, with the
   translates of its standard apartment, is a Euclidean building modelled on the apartment of
-  §RG2.1.4; that section proves the building axioms in its own form.
+  ReductiveGroupsPartII §RG2.1.4; that section proves the building axioms in its own form.
 
 *Needs:* §5.5; CATZeroSpacesPartII §§1.1 and 2.1; Tau Ceti `TauCeti.IsCATZeroSpace`; Mathlib
-`AffineIsometryEquiv`, `Isometry`, `InnerProductGeometry.angle`.
+`AffineIsometryEquiv`, `Isometry`, `InnerProductGeometry.angle`; ReductiveGroupsPartII §§RG2.1.4 and
+RG2.2.1 (for the cited item only).
 
 **Checks.**
 
@@ -1559,7 +1572,8 @@ quadrants of `ℝ²` and sectors of type `Ã₂`.
 
 ### Dependencies
 
-7.1 uses 5.5, and also CATZeroSpacesPartII §§1.1 and 2.1. 7.2 uses 5.5 and 7.1, and also
+7.1 uses 5.5, and also CATZeroSpacesPartII §§1.1 and 2.1; its cited item uses ReductiveGroupsPartII
+§§RG2.1.4 and RG2.2.1. 7.2 uses 5.5 and 7.1, and also
 ReflectionInvariantTheory §3.1.
 
 ## Downstream consumers
@@ -1624,7 +1638,7 @@ It leaves the following to the roadmaps named:
   Fell topology of RandomClosedSetsAndBooleanModels §1.1.
 - Bruhat–Tits buildings are ReductiveGroupsPartII Layer RG2.2, the Tits building of a vector space is
   ArithmeticKTheory §3.2, and generalized polygons are DistanceRegularGraphsCodesAndPolygons Layer 8;
-  they are instances in Checks here.
+  they are instances here, in Checks, in an item of 5.2 and in a cited remark of 7.1.
 - Geodesic flows of Riemannian manifolds and Bowen–Margulis measures of basic sets are
   HyperbolicDynamicsAndThermodynamicFormalism §§9.3 and 10.4.
 - Kleinian groups and their covolumes are KleinianGroups, whose discrete subgroups of `PSL₂(ℂ)` are
@@ -1749,7 +1763,8 @@ compactness, the Hausdorff property, continuity of conjugation, the closed sets
 - ProbabilisticAndMetricNumberTheory §4.9a (the invariant probability of a lattice quotient).
 - ReflectionInvariantTheory §3.1 (chambers of finite reflection groups).
 - ReductiveGroupsPartII §§RG2.1.4, RG2.2.1 and RG2.2.4, ArithmeticKTheory §3.2 and
-  DistanceRegularGraphsCodesAndPolygons Layer 8 (instances in Checks).
+  DistanceRegularGraphsCodesAndPolygons Layer 8 (instances in Checks, in the second API item of 5.2
+  and in the cited item of 7.1).
 
 ## References
 

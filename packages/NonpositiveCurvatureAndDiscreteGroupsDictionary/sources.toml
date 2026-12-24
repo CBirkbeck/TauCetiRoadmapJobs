@@ -329,7 +329,7 @@ sha256 = "3ed86c08a22c019adea4fe51df494d6e3c99406a9cd6522063b8468c2c2e1a64"
 licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
-cited_for = ["5.5 Euclidean Coxeter complex (reflection-generated); T trivial, a lattice or dense for irreducible W (p. 150)", "7.1 Euclidean building axioms EB1-EB4, apartments, half-apartments, thickness", "7.2 Weyl sectors, Weyl chambers, subsectors"]
+cited_for = ["5.5 Euclidean Coxeter complex (reflection-generated); T trivial, a lattice or dense for irreducible W (p. 150)", "7.1 Euclidean building axioms EB1-EB4, apartments, half-apartments, thickness; the finite set D of angles (§4.1.2, p. 150)", "7.2 Weyl sectors, Weyl chambers, subsectors"]
 
 [[source]]
 id = "Sul79"
@@ -357,7 +357,7 @@ year = 2002
 venue = "Commentarii Mathematici Helvetici 77, 563-608"
 doi = "10.1007/s00014-002-8352-0"
 locator_scheme = "section"
-locator = "§II.1.1, §II.2.4, §II.2.5, §II.2.6, §II.2.7 with Théorème II.2.6, §III.1.2"
+locator = "§II.1.1, §II.2.4, §II.2.5, §II.2.6, §II.2.7 with Théorème II.2.6, §III.1.2, Théorème IV.2.2"
 url = "https://imag.umontpellier.fr/~quint/Publications/divergence.pdf"
 fetched_from = "https://imag.umontpellier.fr/~quint/Publications/divergence.pdf"
 fetched_at = "2026-12-22T09:32:06Z"
@@ -366,7 +366,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "author's copy; published in Comment. Math. Helv. 77 (2002) 563-608"
-cited_for = ["3.1 proximality and attracting fixed points", "3.2 limit cone as asymptotic cone; Benoist's theorem (cited)", "3.3 growth indicator function", "3.1 and 3.2 through RealSemisimpleLieGroups §2.6 (Jordan decomposition and projection, §II.2.4) and §5.8 (spectral radius formula, §II.2.5)"]
+cited_for = ["3.1 proximality and attracting fixed points", "3.2 limit cone as asymptotic cone; Benoist's theorem (cited)", "3.3 growth indicator function (definition, §III.1.2; the bound by the sum of the positive roots with multiplicity for Zariski dense subgroups, Théorème IV.2.2)", "3.2 the ray through the Jordan projection (spectral radius formula, §II.2.5)", "3.1 and 3.2 through RealSemisimpleLieGroups §2.6 (Jordan decomposition and projection, §II.2.4) and §5.8 (spectral radius formula, §II.2.5)"]
 
 [[source]]
 id = "GGKW17"
