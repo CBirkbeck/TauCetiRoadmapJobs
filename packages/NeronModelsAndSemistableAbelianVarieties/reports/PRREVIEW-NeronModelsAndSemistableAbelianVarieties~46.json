@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NeronModelsAndSemistableAbelianVarieties~46",
+  "head": "fc80de9d20a7014e4d55d1cd4516cd60eb07f80c",
+  "pr": 8589,
+  "folder": "NeronModelsAndSemistableAbelianVarieties",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 54 changed lines since ee1648f, one supplier addition (section 3.15 at the end of Layer 3). Checked: its statements (a), (a'), (b), (b') and three routes, with an adversarial table (d = 0, P2, P3, an abelian surface, the E1 x E2 negative control, non-reduced Pic0, the descent step, the finite-field degrees); all 12 cited supplier sections in four roadmaps on main, two of them added by this pull request; both library declarations at the pins; duplication against main, open heads, Mathlib and Tau Ceti (none). The seeded sample falls in no changed passage, and section 3.15 carries no source locator; Poonen 2004 Theorems 3.1, 3.3 and 3.7 were read for the literature check. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean unchanged and elaborates with sorry warnings only. Small corrections: the number SchemeAndStackFoundations 4.26 is claimed by #7915 and #8268, which merge first, so the citations must follow the renumbering; Layer 3 Dependencies, supplier contracts and consumers list omit the new suppliers and consumer.",
+  "text": "0ade6b2847105a01",
+  "supplier_gaps": "add"
+ }
+}
