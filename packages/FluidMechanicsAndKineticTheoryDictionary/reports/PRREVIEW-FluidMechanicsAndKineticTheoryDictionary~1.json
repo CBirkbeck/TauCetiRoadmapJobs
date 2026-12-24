@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-FluidMechanicsAndKineticTheoryDictionary~1",
+  "head": "da80ac98166369016560f4a5d5932818aee4522c",
+  "pr": 8428,
+  "folder": "FluidMechanicsAndKineticTheoryDictionary",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample of 15 targets (1.3, 1.6, 2.1, 2.4, 2.5, 2.6, 3.1, 3.3, 3.5, 3.6, 4.1, 4.3, 4.4, 6.3, 6.8) checked against the source texts at their locators; also Arnold1966, MW99, BGSS23, HHM25 and LLZ26 locators. The four Lean headline facts checked by hand and numerically (quadrature of F at s = 1, 100, 0.01; Landau divergence by difference quotient; Kelvin-Stuart Liouville identity; Taylor bound for the pairing kernel), plus the hard-sphere sigma-kernel Check (1.83743 on both sides). Supplier additions IncompressibleFluids 4.5 and HardSphereDynamicsAndKineticLimits 9.7 and 10.6 reviewed. All 47 Needs-line citations into 16 roadmaps resolved. Automatic checks all passed at this head: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only, and the one-tactic probe closes nothing. Headline-source venues verified through Crossref. Filed text: 29 sections, no departures.",
+  "text": "56fbb8e9a83dd342",
+  "supplier_gaps": "add"
+ }
+}
