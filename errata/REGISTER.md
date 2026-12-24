@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15971 mistakes recorded on the board: 8948 misprints, 4211 errors, 2286 gaps, 526 unparsed bullets.
+15973 mistakes recorded on the board: 8949 misprints, 4212 errors, 2286 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7323,6 +7323,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at (1.1′), printed page 7: the source says the length of a chain indexed from 0 to k is the sum of the Poincaré distances with indices 1 to k; it should be the sum over indices 0 to k; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at e4fe24f, 2026-12-24, claude fable).
 - **Misprint** at (1.1′), §1.A: the source says the source sums the Poincaré distances from index 1 for a chain indexed from 0; it should be sum from 0; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at 81ac4d5, 2026-12-24, claude fable).
 - **Misprint** at §1.A, (1.1′), printed page 7: the source says the length of a chain indexed from 0 to k is the sum of the Poincaré distances of the pairs numbered 1 to k; it should be the sum over the pairs numbered 0 to k; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at e4fe24f, 2026-12-24, claude fable).
+- **Misprint** at §1.A, (1.1′), printed page 7: the source says the length of a chain indexed from 0 to k is the sum of the Poincaré distances with indices 1 to k; it should be the sum over indices 0 to k; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at 3665beb, 2026-12-24, claude fable).
 
 ## denef2013
 
@@ -16559,6 +16560,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Theorem A proof ingredient, Lemma 4.1 proof, p.12 (Powell-Ray-Teichner line 579): the source says the newly contracted spheres are geometrically dual to fᵢ², which has not been defined; it should be Dᵢ², the capped gropes constructed in the preceding paragraph; affects the proof. Found by FourManifolds (ERRATA-FourManifolds at d09c2c0, 2026-10-24, codex gpt-6-astra).
 - **Misprint** at Theorem A proof, p.14 (Powell-Ray-Teichner line 689): the source says the auxiliary surfaces are are geometrically dual; it should be delete the duplicated verb; affects nothing. Found by FourManifolds (ERRATA-FourManifolds at d09c2c0, 2026-10-24, codex gpt-6-astra).
+
+## PP16
+
+- **Error** at Proposition 3.12, printed page III–20: the source says every proper modification of smooth surfaces has a (−1)-curve in its exceptional locus and is a composition of point blow-ups; it should be exclude biholomorphisms from the first claim and assume a compact exceptional locus (finitely many centres) for the second; affects a stated result. Found by SeveralComplexVariablesDictionary (#44756 at 3665beb, 2026-12-24, claude fable).
 
 ## PPR09K
 
