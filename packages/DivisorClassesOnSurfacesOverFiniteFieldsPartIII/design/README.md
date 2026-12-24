@@ -91,7 +91,8 @@ Layer 4 lifts `ℓ`-primary classes and proves the ℓ-primary implication. Laye
   `K` there are a projective, smooth, geometrically connected curve `C` over `K` with a `K`-point and an
   integer `n ≠ 0` such that `(C, A, n)` is a Jacobian witness (3.5(b)). For infinite `K` it is the
   conclusion of the Jacobian retracts of DivisorClassesOnSurfacesOverFiniteFieldsPartII §8(a); here it is
-  a named hypothesis, used only in 5.2(c) and stated there.
+  a named hypothesis, used only in 5.2(c) and stated there. DivisorClassesOnSurfacesOverFiniteFieldsPartII
+  is a planned roadmap; the section id cited from it, here and below, is that of the text filed for it.
 
 **Checks.**
 
@@ -225,7 +226,7 @@ of the joint DivisorClassesOnSurfacesOverFiniteFields §10.7(b) at `p`, for all 
 restriction data. 5.2(c) proves it given Strong(p) and JR(K) for the function fields `K` of the bases.
 
 Locator: OAI26lib, FunctionFieldBSD/TateShafarevich/Spec.lean (class MinSha, quantified over all
-primes at once). In that library MinSha.functionBSD (Assembly/BirchSwinnertonDyer.lean) is a
+characteristics at once). In that library MinSha.functionBSD (Assembly/BirchSwinnertonDyer.lean) is a
 declaration without hypotheses: it closes the eleven class inputs of the library's instance by the
 library's own terms (5.2).
 
@@ -286,8 +287,9 @@ sha_equiv_nis).
 
 The formal library proves (b) through a coefficient field and base change to a strictly henselian ring,
 and the existence half of (d) through continuity of cohomology along a tower of models of `Spec Ô_v`,
-lifting the valuation to a smooth model by the resolution statement (R₀)
-(DivisorClassesOnSurfacesOverFiniteFields §10.6) and a vanishing Leray edge (TateShafarevich/Approx.lean,
+lifting the valuation to a smooth model by the lifting of valuation-ring points of
+ResolutionInPositiveCharacteristic §9.3(b), given the resolution statement (R₀)
+(DivisorClassesOnSurfacesOverFiniteFields §10.6), and a vanishing Leray edge (TateShafarevich/Approx.lean,
 Cont.lean, HenselCompare.lean, Low.lean). The localization description replaces that use of (R₀).
 
 *Needs:* §§1.1 and 1.2; SchemeAndStackFoundations §2.1; SchemeAndStackFoundations Layer 2;
@@ -299,7 +301,7 @@ NeronModelsAndSemistableAbelianVarieties Layer 6; Mathlib `Algebra.FormallySmoot
 - The identification hypothesis in (d) is needed. For `F = 𝔾_(m,B)` and `u` the map of units of the
   Conventions' Check, `nis(𝔾_(m,B)) = H¹(B, 𝔾_m) = Pic B`, since `H¹(Spec κ(v), i_v⁻¹𝔾_m)` is
   `H¹(Spec O^h_v, 𝔾_m) = Pic O^h_v = 0` by the henselian cohomology used in (b), while `Ш(𝔾_m/K) = 0`;
-  `Pic B` contains the degree, so `nis(F) → Ш` is not injective.
+  `Pic B` is not zero, its degree map to `ℤ` being nonzero, so `nis(F) → Ш` is not injective.
 - For `F = η_*𝔾_(m,K)`, (d) gives `H¹(B, η_*𝔾_m) ↪ H¹(Spec K, 𝔾_m) = 0`, so `H¹(B, η_*𝔾_m) = 0`,
   in agreement with the divisor sequence `0 → 𝔾_m → η_*𝔾_m → ⊕_v (i_v)_*ℤ → 0` on the regular curve
   `B`, whose `H¹` terms give `Pic B` as the cokernel of `K^× → ⊕_v ℤ`.
@@ -402,7 +404,10 @@ it. Prove:
   `O_(Y,g(x))` have the same dimension, and `X` has regular local rings if `Y` has. If `X` and `Y` are
   irreducible, `a : Spec K′ → X` and `b : Spec L → Y` flat monomorphisms from fields, then `a` is the
   pullback of `b` along `g`. If `Y` is a base, every strict localisation of `X` is a noetherian
-  valuation domain;
+  valuation domain. Consequently, for `X` locally noetherian and irreducible, a flat monomorphism
+  `a : Spec K′ → X` from a field and a geometric point `x̄` of `X` whose strict henselization
+  `O^sh_(X,x̄)` is a noetherian domain, the pullback of `a` along `Spec O^sh_(X,x̄) → X` is
+  `Spec Frac O^sh_(X,x̄)`; in particular for `η` and a base;
 - (c) for a quasi-compact quasi-separated `f : X → S` and a sheaf `F` on `X_ét`, the stalk of `R^q f_*F`
   at a geometric point `s̄` of `S` is `H^q(X ×_S Spec O^sh_(S,s̄), F)`; consequently the base-change maps
   `i⁻¹R^q f_*F → R^q f′_*(j⁻¹F)` of a cartesian square with `i : S′ → S` of this kind are isomorphisms,
@@ -428,14 +433,18 @@ generisation. (b) `O → O^sh` is faithfully flat and carries the maximal ideal 
 generic point, and two quasi-compact flat monomorphisms into `X` with the same image factor through each
 other by (a). Over a base the strict henselization of a discrete valuation ring is a discrete valuation
 ring (Tau Ceti `TauCeti.StrictHenselization.isDiscreteValuationRing_algebra`) and that of `K` is a
-separable closure. (c) The stalk formula is Stacks, Theorem 59.53.1 (Tag 03Q9), here from
-SchemeAndStackFoundations §2.1 (`higherDirectImage_iso_sheafify`) and §2.15 (`etale_cohomology_limits`),
-`X ×_S Spec O^sh` being the limit of the quasi-compact quasi-separated `X ×_S U` over affine étale
-neighbourhoods `U`; the base change map at a geometric point of `S′` compares two such groups along the
-isomorphism of strict localisations of (a). (d) On stalks the map is `A(O^sh_(X,f(ȳ))) → A(O^sh_(Y,ȳ))`
-(1.2(a)), induced by the isomorphism of (a). Locator: OAI26lib, FunctionFieldBSD/TateShafarevich/Strict.lean
-(exists_lift_flat_mono, pb_flat_mono, dim_Os_strict, regular_strict, pb_generic_strict, val_strict,
-pb_frac) and Surface.lean (strict_flat_mono); the formal library takes (c) as its class EtLocalBC.
+separable closure. The last clause is the clause before it for `g` the strict localisation
+`Spec O^sh_(X,x̄) → X`, of this kind by (a), whose source is noetherian and irreducible, `b` the given
+`a`, and the flat monomorphism `Spec Frac O^sh_(X,x̄) → Spec O^sh_(X,x̄)` from a field; at a place `v` of a
+base it reads `O^sh_v ⊗_(O_v) K = O^sh_v[1/ϖ] = Frac O^sh_v`. (c) The stalk formula is Stacks,
+Theorem 59.53.1 (Tag 03Q9), here from SchemeAndStackFoundations §2.1 (`higherDirectImage_iso_sheafify`)
+and §2.15 (`etale_cohomology_limits`), `X ×_S Spec O^sh` being the limit of the quasi-compact
+quasi-separated `X ×_S U` over affine étale neighbourhoods `U`; the base change map at a geometric point
+of `S′` compares two such groups along the isomorphism of strict localisations of (a). (d) On stalks the
+map is `A(O^sh_(X,f(ȳ))) → A(O^sh_(Y,ȳ))` (1.2(a)), induced by the isomorphism of (a). Locator: OAI26lib,
+FunctionFieldBSD/TateShafarevich/Strict.lean (exists_lift_flat_mono, pb_flat_mono, dim_Os_strict,
+regular_strict, pb_generic_strict, val_strict, pb_frac) and Surface.lean (strict_flat_mono); the formal
+library takes (c) as its class EtLocalBC.
 
 *Needs:* §§1.1 and 1.2; SchemeAndStackFoundations §§2.1 and 2.15; Mathlib
 `AlgebraicGeometry.Flat.isIso_of_surjective_of_mono`; Tau Ceti
@@ -451,6 +460,10 @@ pb_frac) and Surface.lean (strict_flat_mono); the formal library takes (c) as it
 - The absolute Frobenius of `B` induces an equivalence of étale sites but is not of this kind: on strict
   henselizations at a closed point it is the `p`-th power map of `O^sh_v`, which is not onto, `ϖ` not
   being a `p`-th power. So "an equivalence of étale sites" is a different, weaker notion.
+- The domain hypothesis in the last clause of (b) is needed: for the nodal cubic `y² = x²(x + 1)` over
+  `k` of characteristic not two, irreducible, and the geometric point at the node, `O^sh` has the two
+  minimal primes of the branches `y = ±x√(x + 1)`, and the pullback of the generic point is the spectrum
+  of a product of two fields, not of a field.
 - For `f : ℙ¹ × S → S` the stalk formula of (c) gives `Pic(ℙ¹ over O^sh_(S,s̄)) = ℤ` at every geometric
   point, the Picard group of a local ring being zero, so `R¹f_*𝔾_m` is the constant sheaf `ℤ` and the
   base change isomorphism of (c) holds for every `i`.
@@ -541,14 +554,15 @@ Let `B` be a base. Prove:
   of `B`.
 
 Route. (a) By 3.3(c) it suffices that `Γ(X′, O) = O^sh` for `X′ = X ×_B S′`, `S′ = Spec O^sh_(B,x̄)`. The
-generic fibre `Y′` of `X′`, over `T = Spec Frac O^sh`, is proper, smooth and geometrically connected, so
+generic fibre `Y′` of `X′`, over `T = Spec Frac O^sh` (the pullback of `η` along `S′ → B`, by the last
+clause of 3.1(b)), is proper, smooth and geometrically connected, so
 `Γ(Y′, O) = Frac O^sh` (AlgebraicModuliForArithmeticGeometry §7.2, `universal_functions`); `X′ → S′` is
 flat and `T → S′` schematically dominant, `O^sh` being a domain, so `Γ(X′, O) → Γ(Y′, O)` is injective;
 a function on `X′` is then a constant `c ∈ Frac O^sh`, and its pullback along the section shows
 `c ∈ O^sh`. (b) By 3.3(a), 3.1(c) and 3.2(b), at `x̄` the stalk map is
 `H⁰(S′, R(f′)) → H⁰(T′, R(g′))` for the base changes `f′ : X′ → S′` and `g′ : Y′ → T′`, with `g′` pointed
 by 3.2(b) (`T′ → Spec K` is the base change of the strict localisation `S′ → B`, hence of the kind of
-3.1 by 3.1(a)); `X′` has regular local rings by
+3.1 by 3.1(a), and `T′ = Spec Frac O^sh` by the last clause of 3.1(b)); `X′` has regular local rings by
 3.1(b), hence factorial ones (PurityForFlatCohomology §7.4), and `Y′ → X′` is a quasi-compact flat
 monomorphism from a noetherian scheme, so `Pic X′ → Pic Y′` is onto by the surjectivity of Pic along
 flat monomorphisms that this roadmap adds to SchemeAndStackFoundations Layer 3 (stated below); 3.2(e)
@@ -637,16 +651,19 @@ Route. Let `x ∈ Ш(A/K)[ℓ^∞]`. By 2.1(d) for the counit `η⁻¹η_*A_K �
 `η_*P`, `i` composed with the counit equals `w` composed with a map `e : η_*A_K → P′`. The kernel `E` of
 `d` has zero stalks at the geometric points over the generic point, where `w ∘ d` is bijective, and
 `0 → E → F → P′ → 0` is exact. `e(y)` lies in `nis(P′)` and is `ℓ`-primary; its boundary in `H²(B, E)`
-vanishes at every closed point, hence is zero by 2.2, so `e(y) = d(z)`. `H¹(B, E)` is torsion, by the
-torsion of cohomology above the non-torsion locus that this roadmap adds to SchemeAndStackFoundations
-Layer 2 (stated below) with bound `0`, so `z` has finite order, and its `ℓ`-primary component `z′` in the
-cyclic group it generates also maps to `e(y)`. Then `j(w(d(z′))) = j(i(x)) = n·x`, and `x ↦ z′` is
-injective on `Ш(A/K)[ℓ^∞]` because `n` is prime to `ℓ`; so `Ш(A/K)[ℓ^∞]` injects into the finite set
-`H¹(B, F)[ℓ^∞]`. Locator: OAI26lib, FunctionFieldBSD/TateShafarevich/Lift.lean (finite_primary_injective,
-finite_sha_primary).
+vanishes at every closed point, hence is zero by 2.2, so `e(y) = d(z)`. `H¹(B, E)` is torsion: by 2.2 it
+is `⊕_v H¹(Spec κ(v), i_v⁻¹E)`, and each summand is continuous cohomology of the profinite group
+`Gal(κ(v)^s/κ(v))` in positive degree (SchemeAndStackFoundations §2.15, `etale_galois_comparison`), which
+is torsion (Stacks, Lemma 59.57.6, Tag 0DV3); this is the case of bound `0` of the torsion of cohomology
+above the non-torsion locus that this roadmap adds to SchemeAndStackFoundations Layer 2 (stated below),
+the form in which the formal library takes it as a class. So `z` has finite order, and its `ℓ`-primary
+component `z′` in the cyclic group it generates also maps to `e(y)`. Then `j(w(d(z′))) = j(i(x)) = n·x`,
+and `x ↦ z′` is injective on `Ш(A/K)[ℓ^∞]` because `n` is prime to `ℓ`; so `Ш(A/K)[ℓ^∞]` injects into
+the finite set `H¹(B, F)[ℓ^∞]`. Locator: OAI26lib, FunctionFieldBSD/TateShafarevich/Lift.lean
+(finite_primary_injective, finite_sha_primary).
 
-*Needs:* §§1.1, 1.2, 2.1 and 2.2; SchemeAndStackFoundations §2.1; SchemeAndStackFoundations Layer 2;
-Mathlib `CommGroup.primaryComponent`.
+*Needs:* §§1.1, 1.2, 2.1 and 2.2; SchemeAndStackFoundations §§2.1 and 2.15; Mathlib
+`CommGroup.primaryComponent`.
 
 **Checks.**
 
@@ -679,7 +696,8 @@ pointed (3.4(a)) and so is `g` (3.2(b)). `H¹(B, R(f))` embeds in `br X` (3.2(c)
 for the Jacobian, the stalk of `R(g)` at `Spec K^s` is `Pic C_(K^s) = J(K^s) ⊕ ℤ` by 3.5(a), split by the
 degree at the `K`-point, which gives `a` and `b` with `b ∘ a = 1` (3.5(c) and its second Check). (c) is
 3.5(c) and the cited model. Locator: OAI26lib, FunctionFieldBSD/TateShafarevich/PrimaryFiniteness.lean
-(the private lemma finite_primary, which takes its model from the resolution statement (R₀) instead).
+(the private lemma finite_primary, which takes its model instead from the models over a curve of
+ResolutionInPositiveCharacteristic §9.2(c), given (R₀)_k of ResolutionInPositiveCharacteristic §8.1).
 
 For `A = J` this is the injective `ℓ`-primary half of the Artin–Grothendieck comparison
 `br X ≅ Ш(J/K)` of DivisorClassesOnSurfacesOverFiniteFields §5.1(b) (Tate, Séminaire Bourbaki 306, §3,
@@ -704,8 +722,7 @@ Theorem 3.1, p. 424); the route here needs neither the isomorphism nor `A = J`.
 
 ### Dependencies
 
-4.1 uses 1.1, 1.2, 2.1, 2.2, SchemeAndStackFoundations §2.1 and the torsion of cohomology above the
-non-torsion locus that this roadmap adds at the end of SchemeAndStackFoundations Layer 2. 4.2 uses 3.1,
+4.1 uses 1.1, 1.2, 2.1, 2.2 and SchemeAndStackFoundations §§2.1 and 2.15. 4.2 uses 3.1,
 3.2, 3.4, 3.5, 4.1 and DivisorClassesOnSurfacesOverFiniteFields §5.1.
 
 ## Layer 5: Brauer groups of surfaces and the minimal finiteness statement
@@ -726,41 +743,39 @@ acting on `Y_Ω`.
   `H¹(Y_Ω, ℚ_ℓ(1))` is `1`, the eigenvalues on `H¹(Y_Ω, ℚ_ℓ)` having weight one
   (DeligneWeightsAndPurity §4.3) and the twist dividing them by `q`; so `ℚ_ℓ ⊗ H²(Y, ℤ_ℓ(1))` injects
   into `H²(Y_Ω, ℚ_ℓ(1))`.
-- *The strong property places the image in the span of divisors.* The image `y` of an arithmetic class
-  is fixed by the Frobenius automorphisms of the model `Y`, so `κ_ℚ(y)` is a vector of
-  `V_ℓ H²(Y_Ω, 𝔾_m)` fixed by them and is zero by the fixed-model criterion
-  (TwistedBundlesAndHermitianPencils §4.2); hence `y` lies in the `ℚ_ℓ`-span of `c₁(Pic Y_Ω)`
-  (TwistedBundlesAndHermitianPencils §1.3(c), `H²(Y_Ω, ℤ_ℓ(1))` being finitely generated by
-  TwistedBundlesAndHermitianPencils §1.2(c)).
-- *Descent.* `y = Σ a_i c₁(L_i)` is invariant; by the rational descent of Picard groups in the same
-  addition, with `Pic Y_Ω` a discrete Galois module (GaloisActionOnEtaleCohomology §2.2), the invariants
-  of `ℚ_ℓ ⊗ Pic Y_Ω` are `ℚ_ℓ ⊗ Pic Y`; averaging `Σ a_i ⊗ L_i` over the finitely many translates by an
-  open subgroup fixing it gives an invariant `w ∈ ℚ_ℓ ⊗ Pic Y` with `c₁(w) = y`.
+- *Tate in codimension one.* The image `y` in `H²(Y_Ω, ℚ_ℓ(1))` of an arithmetic class is fixed by
+  `Gal(k̄/k)`, so, `Y_Ω` being strong at `ℓ`, TwistedBundlesAndHermitianPencils §5.3(a) gives
+  `w ∈ ℚ_ℓ ⊗ Pic Y` with `c₁(w) = y` (there `CH¹(Y) = Pic Y`, `Y` being regular). That section's route is
+  the fixed-model criterion of TwistedBundlesAndHermitianPencils §4.2, the kernel of `κ_ℚ` of
+  TwistedBundlesAndHermitianPencils §1.3 and a norm from a finite extension of `k`; the formal library
+  descends instead by averaging over Galois translates, which is the rational descent of Picard groups
+  of clause (b) of the addition to GaloisActionOnEtaleCohomology Layer 2 (stated below).
 - *Conclusion.* By injectivity the arithmetic class is `c₁(w)`, so `ℚ_ℓ ⊗ Pic Y → ℚ_ℓ ⊗ H²(Y, ℤ_ℓ(1))`
   is onto, and the finiteness of `ℓ`-primary Brauer groups from arithmetic surjectivity that this
   roadmap adds to MotivesAndAlgebraicCycles Layer 7 (stated below) concludes.
 
-The same conclusion, for all of `H²(Y, 𝔾_m)`, also follows from TwistedBundlesAndHermitianPencils
-§5.3(a), which gives Tate in codimension one at `ℓ`, with DivisorClassesOnSurfacesOverFiniteFields
-§§1.2(a) and 2.2. Locator: OAI26lib, FunctionFieldBSD/KummerCohomology/SurfaceBr.lean (class SurfaceBr),
+The same conclusion, for all of `H²(Y, 𝔾_m)`, follows from the Tate statement of
+TwistedBundlesAndHermitianPencils §5.3(a) with DivisorClassesOnSurfacesOverFiniteFields §§1.2(a) and 2.2.
+Locator: OAI26lib, FunctionFieldBSD/KummerCohomology/SurfaceBr.lean (class SurfaceBr),
 with its term in KummerCohomology/FinishSurfaceProof.lean and the five class inputs of
 KummerCohomology/FiniteField.lean: the library's strong statement (Assembly/TateSurface.lean), weights in
 degree one (KummerCohomology/HOne.lean), the Hochschild–Serre class of EtaleCohomology/HS.lean, descent
 (KummerCohomology/Descent.lean) and finiteness of cohomology with finite coefficients. Compare OAI26TCD,
 Lemma 13.1, p. 62.
 
-*Needs:* TwistedBundlesAndHermitianPencils §§1.2, 1.3 and 4.2; DeligneWeightsAndPurity §4.3;
-EtaleCohomologyFoundations §F.3; GaloisActionOnEtaleCohomology §2.2; GaloisActionOnEtaleCohomology
-Layer 2; MotivesAndAlgebraicCycles Layer 7.
+*Needs:* TwistedBundlesAndHermitianPencils §§4.2 and 5.3; DeligneWeightsAndPurity §4.3;
+EtaleCohomologyFoundations §F.3; GaloisActionOnEtaleCohomology Layer 2; MotivesAndAlgebraicCycles
+Layer 7.
 
 **Checks.**
 
 - For `Y` empty (Krull dimension `⊥ ≤ 2`) or `Y = Spec k`, `H²(Y, 𝔾_m) = 0`; for `Y = ℙ²_k`,
   `br Y = Br(k) = 0`; in each case `T_ℓ H²(Y_Ω, 𝔾_m) = 0`, so `Y_Ω` is strong at every `ℓ` and the
   statement holds with value `0`.
-- The arithmetic group is the right target of the descent step: the Galois invariants of
-  `H²(Y_Ω, ℚ_ℓ(1))` for the non-split quadric of TwistedBundlesAndHermitianPencils §5.3 are spanned by
-  the hyperplane class, which comes from `Pic Y`, although neither ruling does.
+- The arithmetic group is the right target of the step through TwistedBundlesAndHermitianPencils
+  §5.3(a): the Galois invariants of `H²(Y_Ω, ℚ_ℓ(1))` for the non-split quadric of
+  TwistedBundlesAndHermitianPencils §5.3 are spanned by the hyperplane class, which comes from `Pic Y`,
+  although neither ruling does.
 
 ### 5.2 The minimal finiteness statement
 
@@ -796,7 +811,9 @@ continuity and spreading-out classes (SchemeAndStackFoundations §§0.9 and 2.15
 class at two universe levels (3.1(c)), the integral base change class (SchemeAndStackFoundations §2.11
 for the finite case used here), the torsion class of EtaleCohomology/Rational.lean (the addition to
 SchemeAndStackFoundations Layer 2 stated below), the surface Brauer class (5.1, given the library's
-strong statement, which Strong(p) replaces) and Jacobian retracts (JR). No statement here uses (R₀): the
+strong statement, which Strong(p) replaces) and Jacobian retracts (JR). The library's proof of (a) takes
+its model from the models over a curve of ResolutionInPositiveCharacteristic §9.2(c), given (R₀)_k of
+ResolutionInPositiveCharacteristic §8.1. No statement here uses (R₀): the
 model comes from resolution of excellent surfaces through DivisorClassesOnSurfacesOverFiniteFields
 §5.1(a), and 2.1 from the localization description; the library's construction of the Picard functor
 behind its Jacobian retracts also uses (R₀). Compare OAI26TCD, Proposition 13.2 and its proof,
@@ -833,8 +850,10 @@ theorem. Against this roadmap:
   a pointed curve (3.5(b)); the manuscript uses a closed immersion into a Jacobian;
 - (iv) no isomorphism `Ш(J/K) ≅ Br(Y)` is used: only the embedding of `H¹(B, R¹f_*𝔾_m)` in `br X`
   (3.2(c)) and the lift of 4.1;
-- (v) the model is the one the manuscript uses, from resolution of excellent surfaces, through
-  DivisorClassesOnSurfacesOverFiniteFields §5.1(a);
+- (v) the model of 5.2(a) is the one the manuscript uses, from resolution of excellent surfaces, through
+  DivisorClassesOnSurfacesOverFiniteFields §5.1(a); the formal library takes it instead from the models
+  over a curve of ResolutionInPositiveCharacteristic §9.2(c), given (R₀)_k of
+  ResolutionInPositiveCharacteristic §8.1;
 - (vi) the equality of local conditions is proved here at the level of sheaves on `B` (2.1 with the
   localization description), where the manuscript cites it;
 - (vii) a Jacobian witness (3.5(b)) asks for retracts over every field over `K`, and JR is stated for
@@ -848,12 +867,11 @@ theorem. Against this roadmap:
 
 ### Dependencies
 
-5.1 uses TwistedBundlesAndHermitianPencils §§1.2, 1.3 and 4.2, DeligneWeightsAndPurity §4.3,
-EtaleCohomologyFoundations §F.3, GaloisActionOnEtaleCohomology §2.2, the Frobenius fibre sequence and
-rational descent of Picard groups that this roadmap adds at the end of GaloisActionOnEtaleCohomology
-Layer 2 and the finiteness of `ℓ`-primary Brauer groups that it adds at the end of
-MotivesAndAlgebraicCycles Layer 7. 5.2 uses 1.1, 1.3, 3.5, 4.2, 5.1, DivisorClassesOnSurfacesOverFiniteFields
-§5.1 and TwistedBundlesAndHermitianPencils §4.2.
+5.1 uses TwistedBundlesAndHermitianPencils §§4.2 and 5.3, DeligneWeightsAndPurity §4.3,
+EtaleCohomologyFoundations §F.3, the Frobenius fibre sequence that this roadmap adds at the end of
+GaloisActionOnEtaleCohomology Layer 2 and the finiteness of `ℓ`-primary Brauer groups that it adds at
+the end of MotivesAndAlgebraicCycles Layer 7. 5.2 uses 1.1, 1.3, 3.5, 4.2, 5.1,
+DivisorClassesOnSurfacesOverFiniteFields §5.1 and TwistedBundlesAndHermitianPencils §4.2.
 5.3 uses 3.5, 4.2, 5.1 and 5.2.
 
 ## Downstream consumers
@@ -893,7 +911,7 @@ prime (DivisorClassesOnSurfacesOverFiniteFields §2.2); finiteness of all of `Ш
 (DivisorClassesOnSurfacesOverFiniteFields §§10.6 and 10.7); Jacobian retracts, owned by
 DivisorClassesOnSurfacesOverFiniteFieldsPartII (§8(a)) and taken here as the named hypothesis JR; the
 strong property and its consequences
-(TwistedBundlesAndHermitianPencils §§1.2, 1.3, 4.2, 5.2 and 5.3). Already in the library: the five-term
+(TwistedBundlesAndHermitianPencils §§4.2, 5.2 and 5.3). Already in the library: the five-term
 exactness of the Leray sequence (Tau Ceti `CategoryTheory.Sheaf.H.lerayEdge_one_injective`,
 `CategoryTheory.Sheaf.H.exact_lerayEdge_one_lerayFiveTermMap`,
 `CategoryTheory.Sheaf.H.exact_lerayFiveTermMap_lerayTransgression`,
@@ -959,9 +977,10 @@ over all places, regular models of pointed curves and the Artin–Grothendieck c
 
 ### From TauCetiRoadmap.TwistedBundlesAndHermitianPencils
 
-§4.2 (the strong property and its fixed-model criterion), §§1.2(c) and 1.3(c) (finite generation of
-`H²(−, ℤ_ℓ(1))` and the kernel of `κ_ℚ`), §5.2 (Excl(p) implies Strong(p)) and §5.3(a) (strong implies
-Tate in codimension one), as stated there.
+§4.2 (the strong property and its fixed-model criterion), §5.2 (Excl(p) implies Strong(p)) and §5.3(a)
+(strong implies Tate in codimension one: for `X₀` smooth projective over a finite field `F` with
+`X₀ ×_F F̄` strong at `ℓ ≠ p`, `CH¹(X₀) ⊗ ℚ_ℓ = ℚ_ℓ ⊗ Pic X₀` maps onto the Galois invariants of
+`H²(X₀ ×_F F̄, ℚ_ℓ(1))`), as stated there.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -1018,8 +1037,11 @@ roadmap adds four sections:
   whose closure has dimension `≤ d`, so `V` is the filtered union of subsheaves supported on closed sets of
   dimension `≤ d`, each a direct image from such a set (§2.11), and one may assume `dim X ≤ d`. Let
   `g : ⊔ Spec κ(ξ) → X` be the inclusion of the finitely many generic points; on sheaves of `ℚ`-vector
-  spaces `R^q g_* = 0` for `q > 0`, its stalks being colimits of Galois cohomology groups of fields with
-  rational coefficients (§2.15; Stacks, Lemma 59.57.6, Tag 0DV3), and `V → g_*g⁻¹V` is bijective at the
+  spaces `R^q g_* = 0` for `q > 0`: it is the sheafification of `U ↦ H^q(U ×_X ⊔ Spec κ(ξ), −)` (§2.1,
+  `higherDirectImage_iso_sheafify`), and for an affine étale `U → X` each `U ×_X Spec κ(ξ)` is
+  quasi-compact and étale over `κ(ξ)`, a finite disjoint union of spectra of finite separable extensions,
+  whose cohomology with rational coefficients vanishes in positive degrees (§2.15; Stacks, Lemma 59.57.6,
+  Tag 0DV3), whether or not the local rings of `X` are noetherian; and `V → g_*g⁻¹V` is bijective at the
   generic points, so its kernel and cokernel satisfy the hypothesis with `d − 1` and the two long exact
   sequences conclude. Checks: for `X = Spec` of a field and `d = 0`, `A = ℚ` gives `H^i = 0` for `i > 0`;
   for `A = ℤ` on `Spec 𝔽_q` and `d = 0`, `H⁰ = ℤ` is not torsion, so the bound `i > d` cannot be lowered,
@@ -1027,7 +1049,9 @@ roadmap adds four sections:
   vanishing.
 - *At the end of Layer 3: surjectivity of Pic along flat monomorphisms.* For `X` locally noetherian with
   factorial local rings and `j : Y → X` a flat monomorphism with `Y` noetherian, `j^* : Pic X → Pic Y` is
-  onto. It extends `picard_excision_sequence` (§3.4), the case of an open immersion. Route: `j` is
+  onto. It extends to flat monomorphisms the surjectivity of `picard_excision_sequence` (§3.4), which is
+  stated there for the complement of an integral closed subscheme of codimension one in an integral
+  locally factorial scheme. Route: `j` is
   injective on points, two points with one image giving two morphisms from the spectrum of a common
   field extension with one composite; for `y ∈ Y` the map `Spec O_(Y,y) → Spec O_(X,j(y))` is a flat,
   surjective, quasi-compact monomorphism, an isomorphism (Mathlib
@@ -1036,7 +1060,8 @@ roadmap adds four sections:
   divisors (§3.4, `classGroup_picard_locallyFactorial`). For `D` with generic point `y`, `x = j(y)` has a
   local ring of dimension one, its closure `Z` is a prime divisor of `X`, Cartier as `X` is locally
   factorial, and `y` is the only point of codimension one of `j⁻¹Z`, with multiplicity one, so
-  `j^*O(Z) = O(D)`. Checks: for an open immersion this is the surjectivity in §3.4; for
+  `j^*O(Z) = O(D)`. Checks: for the complement of an integral closed subscheme of codimension one in an
+  integral, noetherian, locally factorial scheme this is the surjectivity in §3.4; for
   `Spec Frac(O) → Spec O`, `O` a discrete valuation ring, both groups are zero; for the non-factorial
   quadric cone `X = Spec k[x, y, z]/(xy − z²)` and `j` the open complement of the vertex, `Pic X = 0`
   while `Pic` of the complement is `ℤ/2`, so the hypothesis is needed.
@@ -1056,7 +1081,9 @@ roadmap adds four sections:
   the second group is §6.4b's `L_B(A)`. Neither smoothness nor separatedness of `A` enters. Route:
   injectivity and exactness against the Leray edge into `H⁰(B, R¹η_*A)` are the five-term sequence
   (SchemeAndStackFoundations §2.2); the stalk of `R¹η_*A` at a geometric point over `v` is `H¹(K^sh_v, A)`,
-  `K^sh_v` the fraction field of `O^sh_v`, and `0` at the generic geometric point
+  `K^sh_v` the fraction field of `O^sh_v` (the strict henselization of the discrete valuation ring `O_v`
+  is a discrete valuation ring with the same uniformiser `ϖ`, so
+  `O^sh_v ⊗_(O_v) K = O^sh_v[1/ϖ] = K^sh_v`), and `0` at the generic geometric point
   (SchemeAndStackFoundations §2.15, `etale_cohomology_limits`). If `y ∈ H¹(B, η_*A)` with image `x` is
   trivial at `Spec κ(v)`, it is trivial on `Spec O^h_v` (the henselian cohomology added to
   SchemeAndStackFoundations Layer 2), so `x` is trivial over `K^h_v` and over `K_v`. The map
