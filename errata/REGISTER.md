@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15920 mistakes recorded on the board: 8930 misprints, 4199 errors, 2266 gaps, 525 unparsed bullets.
+15922 mistakes recorded on the board: 8931 misprints, 4199 errors, 2267 gaps, 525 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7359,6 +7359,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Notation and Conventions, printed p. iv: the source says Fin(S) as the set of F ⊆ X with X finite; it should be the set of finite F ⊆ S; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 6866b3d, 2026-12-24, claude fable).
 - **Misprint** at Notation and Conventions, printed page iv: the source says Fin(S) is the set of F contained in X with X finite; it should be the set of F contained in S with F finite; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 - **Misprint** at Proposition 2.47, proof of (1), printed page 16: the source says the union is the set of t with t in A or x in B; it should be t in B; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
+- **Misprint** at Proposition 2.67(2), printed page 19: the source says "then then" before the conclusion; it should be a single "then"; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 6866b3d, 2026-12-24, claude fable).
 - **Misprint** at Proposition 2.75 (proof), printed p. 21: the source says the family for a point a consists of the finite Y ⊆ X with a ∈ X; it should be a ∈ Y; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 - **Misprint** at Proposition 2.75, proof, p. 21: the source says the family of finite subsets by a condition that the point lies in the whole set; it should be the point lies in the finite subset; affects the proof. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 - **Misprint** at Proposition 2.75, proof, printed page 21: the source says the family X_a consists of the finite Y with a in X; it should be with a in Y; affects the proof. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
@@ -9914,6 +9915,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Theorem 8.21, p. 52: the source says every map from a small subset of an internal set A to an internal set B extends internally; it should be also assume B nonempty or A empty; affects a stated result. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 - **Error** at Theorem 8.21, printed p. 52: the source says every map from a small subset of an internal set A into an internal set B extends to an internal map A → B; it should be assumed that B is nonempty or A is empty (for A₀ empty, A nonempty, B empty no map exists, and the proof uses a point of A₀); affects a stated result. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 - **Gap** at Theorem 8.21, printed page 52: the source says every map from a small subset of an internal set A to an internal set B extends internally, with no condition on B; it should be assume B nonempty or A empty, since for an empty subset and B empty no map from a nonempty A exists; affects a stated result. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
+- **Gap** at Theorem 8.21, printed page 52: the source says every map from a small subset of an internal set A into an internal set B extends to an internal map A → B; it should be assumed that B is nonempty or A is empty; affects a stated result. Found by NonstandardExtensionsAndTransfer (#44570 at 6866b3d, 2026-12-24, claude fable).
 
 ## GN22
 
