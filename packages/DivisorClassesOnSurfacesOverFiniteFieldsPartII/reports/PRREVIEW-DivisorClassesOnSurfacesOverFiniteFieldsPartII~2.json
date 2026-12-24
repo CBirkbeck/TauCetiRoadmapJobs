@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DivisorClassesOnSurfacesOverFiniteFieldsPartII~2",
+  "head": "6b03e1ee2c2d7435205de237f94d4a5ebfb05b58",
+  "pr": 8589,
+  "folder": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full re-review. Previous R01 repaired, C02 repaired, C03 partly (now C02), N01 deferred (D01 stands). Sample: sections 1.1-3.9 with 17 source locators read in KLE05, BRI16, POO04, MILJV, OAI26TCD. Adversarial table of 17 rows with computed values; 28 citation rows resolved at this head, main and the head of #8015. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 10 sorry warnings only, one-tactic probe closes none. Filed text: no departures.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "N01: The References of GroupSchemesOverABase would gain an entry for Brion, *Some structure theorems for algebraic groups* (arXiv:1509.03059v3), which §4.10 cites.",
+    "where": "references and downstream-consumer lists of the four supplier roadmaps",
+    "raised": "PRREVIEW-DivisorClassesOnSurfacesOverFiniteFieldsPartII~1"
+   }
+  ],
+  "text": "c3e19f483cf1f68c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "6b03e1ee2c2d7435205de237f94d4a5ebfb05b58",
+   "head": "6b03e1ee2c2d7435205de237f94d4a5ebfb05b58",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
