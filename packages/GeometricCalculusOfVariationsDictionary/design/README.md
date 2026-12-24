@@ -214,7 +214,10 @@ in 1.8). Prove:
   constant at most C(m, Q) Lip(f), and, if f is bounded, with
   `sup G(f̄, Q[[P]]) ≤ C(m, Q) sup_B G(f, Q[[P]])` for every P (DeLellisSpadaro2011 Theorem 1.7;
   route: the homotopy lemma on cubes, DeLellisSpadaro2011 Lemma 1.8, and induction on the
-  skeleta; for Q = 1, componentwise extension by Mathlib `LipschitzOnWith.extend_real`).
+  skeleta; for Q = 1 the cone extension (1.10) in the proof of that lemma applies as it stands, a
+  single sheet never splitting, with constants that do not depend on n, so Kirszbraun's theorem is
+  not needed; extending the n components separately, as Mathlib `LipschitzOnWith.extend_real`
+  does for each, gives only the constant √n Lip(f) and no sup bound, as the last Check shows).
 
 **Checks.**
 
@@ -226,9 +229,13 @@ in 1.8). Prove:
 - For n = 1 the ordered branches of a Lipschitz f satisfy Lip(f_i) ≤ Lip(f), by the monotone
   matching of 1.1; for f = [[x]] + [[−x]] they are −|x| and |x|, Lipschitz with constant 1 and not
   differentiable at 0, while the unordered branches x and −x are smooth.
+- The constant of the Lipschitz extension does not depend on n, which extension component by
+  component does not give: for Q = 1, B = {0, 1, …, n} ⊆ ℝ and f(k) = e₁ + ⋯ + e_k ∈ ℝⁿ,
+  |f(k) − f(j)| = |k − j|^{1/2}, so Lip(f) = 1, and each component 1_{k ≥ i} is 1-Lipschitz on B;
+  the extensions g_i(x) = min_k (f_i(k) + |x − k|) have slope ±1 on every interval (k − 1, k), so
+  |g′| = √n there, and g(x) = |x|(1, …, 1) for x < 0 is unbounded although sup_B |f| = √n.
 
-*Needs:* §§1.1 and 1.2; Mathlib `LipschitzWith`, `HolderWith`, `Measurable`,
-`LipschitzOnWith.extend_real`.
+*Needs:* §§1.1 and 1.2; Mathlib `LipschitzWith`, `HolderWith`, `Measurable`.
 
 ### 1.4 Two-valued sections and 2-points
 
@@ -475,9 +482,9 @@ differentiable at 0, singular at 0, generalised-C¹); constant maps Q[[a]]; the 
 
 ### Dependencies
 
-1.1 uses Mathlib's symmetric powers and permutations; 1.2 uses 1.1; 1.3 uses 1.1–1.2 and Mathlib's
-Lipschitz extension; 1.4 uses 1.1 and HarmonicMapsDictionary §7.1; 1.5 uses 1.1–1.3; 1.6 uses 1.1
-and 1.3 and Mathlib's Rademacher theorem; 1.7 uses 1.3, Varifolds §§2.2, 2.3 and 3.1 and
+1.1 uses Mathlib's symmetric powers and permutations; 1.2 uses 1.1; 1.3 uses 1.1–1.2; 1.4 uses
+1.1 and HarmonicMapsDictionary §7.1; 1.5 uses 1.1–1.3; 1.6 uses 1.1 and 1.3 and Mathlib's
+Rademacher theorem; 1.7 uses 1.3, Varifolds §§2.2, 2.3 and 3.1 and
 GeometricMeasureTheory §2.2; 1.8 uses 1.3, 1.6 and 1.7, GeometricCurrents §§G2 and G6.1 and
 GeometricMeasureTheory §2.2; 1.9 uses 1.2–1.3; 1.10 uses 1.1, 1.3, 1.6 and 1.7.
 
@@ -681,14 +688,15 @@ of finite mass on M (Varifolds §1.3) put
 
 the bounded-Lipschitz distance of MathematicalStatisticsHigherOrderAndResampling §1.2 on finite
 measures on (G_n(M), d), Tau Ceti's `MeasureTheory.boundedLipschitzDist`. On integral or mod-two
-currents S, T ∈ 𝐈_k(M; G), put `𝐅(S, T) = F(S − T) + 𝐅(|S|, |T|)`, with F the flat norm
-(GeometricCurrents §§G4c and G4e) and |·| the associated varifold (GeometricCurrents §§G6.1 and
-G6.7). On sets Ω, Ω′ ⊆ M of finite perimeter, `𝐅(Ω, Ω′) = vol(Ω Δ Ω′) + 𝐅(|∂*Ω|, |∂*Ω′|)`, with
-∂* the reduced boundary (GeometricMeasureTheory Layer 5 and GeometricMeasureTheory §7.3) and
-|∂*Ω| its multiplicity-one varifold (Varifolds §2.2) (MarquesNeves2014 Section 4; MarquesNeves2017 Section 2.1;
+currents S, T ∈ 𝐈_n(M; G), of the dimension of the varifolds above, put
+`𝐅(S, T) = F(S − T) + 𝐅(|S|, |T|)`, with F the flat norm (GeometricCurrents §§G4c and G4e) and |·|
+the associated varifold (GeometricCurrents §§G6.1 and G6.7). On sets Ω, Ω′ ⊆ M of finite
+perimeter, `𝐅(Ω, Ω′) = vol(Ω Δ Ω′) + 𝐅(|∂*Ω|, |∂*Ω′|)`, with ∂* the reduced boundary
+(GeometricMeasureTheory Layer 5 and GeometricMeasureTheory §7.3) and |∂*Ω| its multiplicity-one varifold
+(Varifolds §2.2) (MarquesNeves2014 Section 4; MarquesNeves2017 Section 2.1;
 MarquesNeves2016 Section 2; Zhou2020 Section 1, Notations). Prove:
 
-- 𝐅 is a metric on varifolds of finite mass, on 𝐈_k(M; G), and on sets of finite perimeter modulo
+- 𝐅 is a metric on varifolds of finite mass, on 𝐈_n(M; G), and on sets of finite perimeter modulo
   null sets; on varifolds of mass at most C it induces varifold convergence (Varifolds §1.4)
   (MarquesNeves2014 Section 4; route: on the compact metric space G_n(M), bounded Lipschitz functions are
   uniformly dense in the continuous ones).
@@ -713,7 +721,8 @@ MarquesNeves2016 Section 2; Zhou2020 Section 1, Notations). Prove:
 
 *Needs:* Varifolds §§1.2, 1.3, 1.4, 2.2, 3.1 and 5.2; MathematicalStatisticsHigherOrderAndResampling
 §1.2; GeometricCurrents §§G4c, G4e, G6.1 and G6.7; GeometricMeasureTheory Layer 5 and
-GeometricMeasureTheory §7.3; Tau Ceti `MeasureTheory.boundedLipschitzDist`.
+GeometricMeasureTheory §7.3; Tau Ceti `MeasureTheory.boundedLipschitzDist`; Mathlib
+`LipschitzOnWith.extend_real`.
 
 ### 3.3 The boundary double cover and the class λ̄
 
@@ -871,7 +880,7 @@ variants give the same widths is an interpolation theorem and not part of the de
   ω_p(M) (3.5), an infimum over all p-sweepouts without concentration of mass, is at most L(Π),
   since Π ⊆ 𝒫_p.
 
-*Needs:* §§3.1, 3.4 and 3.5; GeometricCurrents §§G1, G4e and G4h; Varifolds §1.4;
+*Needs:* §§3.1, 3.2, 3.4 and 3.5; GeometricCurrents §§G1, G4e, G4h, G6.1 and G6.7; Varifolds §1.4;
 PolyhedralAndCubicalComplexesDictionary §§4.1 and 4.2.
 
 ### 4.2 Almost minimizing varifolds
@@ -901,7 +910,7 @@ Section 3 for coefficients G.)
   on G_n(M) transported by φ, the 𝐅-metric; by the bullet above the choice of metric does not
   matter.
 
-*Needs:* §3.2; Varifolds §§1.3 and 2.2; GeometricCurrents §§G1, G4e, G4g and G4h.
+*Needs:* §3.2; Varifolds §§1.3 and 2.2; GeometricCurrents §§G1, G4e, G4g, G4h and G6.7.
 
 ### 4.3 The Allen–Cahn energy and its varifolds
 
@@ -974,7 +983,8 @@ of the above form, of critical points u_k at min-max levels of E_{ε_k}.
   Σ_i m_i area(Σ_i) = ω_p, so a multiplicity-two sheet contributes twice its area.
 - For W(u) = (1 − u²)²/4 the Allen–Cahn normalisation is σ_W = ∫_{−1}^{1} (1 − s²)/√2 ds = 2√2/3.
 
-*Needs:* §§3.4, 3.5, 4.1 and 4.3; Varifolds §§1.4, 2.2, 4.3 and 9.1.
+*Needs:* §§3.4, 3.5, 4.1 and 4.3; Varifolds §§1.4, 2.2, 4.3 and 9.1; GeometricCurrents §§G6.1 and
+G6.7.
 
 ### Examples
 
@@ -983,10 +993,11 @@ one-dimensional transition layer tanh(x₁/(√2 ε)) and its energy varifold.
 
 ### Dependencies
 
-4.1 uses 3.1, 3.4, 3.5, GeometricCurrents §§G1, G4e and G4h, Varifolds §1.4 and
+4.1 uses 3.1, 3.2, 3.4, 3.5, GeometricCurrents §§G1, G4e, G4h, G6.1 and G6.7, Varifolds §1.4 and
 PolyhedralAndCubicalComplexesDictionary §§4.1–4.2; 4.2 uses 3.2, Varifolds §§1.3 and 2.2 and
-GeometricCurrents §§G1, G4e, G4g and G4h; 4.3 uses GeometricCurrents §G2, Varifolds §§1.3–1.4 and
-SobolevMapsBetweenManifolds §4.1; 4.4 uses 3.4, 3.5, 4.1, 4.3 and Varifolds §§1.4, 2.2, 4.3 and 9.1.
+GeometricCurrents §§G1, G4e, G4g, G4h and G6.7; 4.3 uses GeometricCurrents §G2, Varifolds §§1.3–1.4
+and SobolevMapsBetweenManifolds §4.1; 4.4 uses 3.4, 3.5, 4.1, 4.3, Varifolds §§1.4, 2.2, 4.3 and
+9.1 and GeometricCurrents §§G6.1 and G6.7.
 
 ## Layer 5: integral functionals with nonstandard growth
 
@@ -1211,8 +1222,10 @@ free-boundary condition.
 
 **Checks.**
 
-- A C² harmonic function is stationary for the Dirichlet energy, its inner variations being outer
-  variations along −⟨ξ, ∇u⟩ (6.1).
+- A C² harmonic function is stationary for the Dirichlet energy: along u ∘ Ψ_t, the convention of
+  this section, its first inner variation is the outer first variation along φ = ⟨ξ, ∇u⟩ (along
+  −⟨ξ, ∇u⟩ for the convention u ∘ Ψ_t⁻¹ of the second Check of 6.1), which vanishes since
+  φ ∈ C¹_c(Ω) and `∫⟨∇u, ∇φ⟩ = −∫ φ Δu = 0`.
 - For E(u) = ∫ (|∇u|² + Q² 1_{u>0}) on ℝⁿ and u = λx_n⁺ with λ > 0, the first inner variation
   (convention u ∘ Ψ_t⁻¹) is (λ² − Q²) ∫_{x_n=0} ξ_n dH^{n−1}: the Dirichlet part contributes
   ∫_{x_n>0} λ²(div ξ − 2∂_n ξ_n) = λ² ∫_{x_n=0} ξ_n and the volume part Q² ∫_{x_n>0} div ξ =
@@ -1361,8 +1374,9 @@ theorems of Freedman, He and Wang on the Möbius energy and the existence of min
 ### From Mathlib
 
 - `Sym`, `Equiv.Perm` and `EuclideanSpace`: the carrier of Q-points (1.1).
-- `LipschitzWith`, `HolderWith`, `Measurable`, `LipschitzOnWith.extend_real`: regularity classes and
-  the case Q = 1 of Lipschitz extension (1.3).
+- `LipschitzWith`, `HolderWith`, `Measurable`: regularity classes (1.3).
+  `LipschitzOnWith.extend_real`: extension of real-valued Lipschitz functions with the same
+  constant, McShane's formula, in the extrinsic form of the 𝐅-metric (3.2).
 - `HasFDerivAt` and `LipschitzWith.ae_differentiableAt`: differentiability and Rademacher's theorem
   for Q = 1 (1.6). `AnalyticOnNhd`: analytic sheets (1.9).
 - `MeasureTheory.Measure.euclideanHausdorffMeasure`, `MeasureTheory.Measure.toSphere`,

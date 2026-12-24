@@ -149,8 +149,7 @@
       "target:1.2",
       "mathlib:LipschitzWith",
       "mathlib:HolderWith",
-      "mathlib:Measurable",
-      "mathlib:LipschitzOnWith.extend_real"
+      "mathlib:Measurable"
      ],
      "api": [
       {
@@ -176,7 +175,7 @@
       {
        "name": "lipschitzExtension",
        "role": "theorem",
-       "statement": "Lipschitz extension with constant C(m,Q) Lip f (DS11 Theorem 1.7)"
+       "statement": "Lipschitz extension with constant C(m,Q) Lip f, C independent of n, and the sup bound (DS11 Theorem 1.7; Q = 1 by the cone extension (1.10) of DS11 Lemma 1.8)"
       }
      ],
      "tests": [
@@ -194,6 +193,11 @@
        "name": "ordered sheets",
        "kind": "computation",
        "statement": "Lip(f_i) <= Lip(f) for n = 1; for [[x]]+[[-x]] they are -|x|, |x|"
+      },
+      {
+       "name": "componentwise extension",
+       "kind": "non-example",
+       "statement": "Q = 1, B = {0,...,n} in R, f(k) = e_1+...+e_k: Lip f = 1, but the McShane extensions of the components give slope sqrt(n) on each (k-1,k) and are unbounded for x < 0"
       }
      ]
     },
@@ -813,7 +817,7 @@
      "id": "3.2",
      "kind": "definition",
      "name": "FMetric",
-     "statement": "F(V,W) = sup{|int f dV - int f dW| : |f| <= 1, Lip f <= 1} on varifolds for a metric on G_n(M); on currents F(S,T) = flat(S-T) + F(|S|,|T|); on sets of finite perimeter vol(symmetric difference) + F of reduced boundaries.",
+     "statement": "F(V,W) = sup{|int f dV - int f dW| : |f| <= 1, Lip f <= 1} on varifolds for a metric on G_n(M); on n-currents F(S,T) = flat(S-T) + F(|S|,|T|); on sets of finite perimeter vol(symmetric difference) + F of reduced boundaries.",
      "hypotheses": [
       "M compact",
       "d a metric on G_n(M) inducing its topology"
@@ -836,7 +840,8 @@
       "roadmap:GeometricCurrents §G6.7",
       "roadmap:GeometricMeasureTheory Layer 5",
       "roadmap:GeometricMeasureTheory §7.3",
-      "tauceti:MeasureTheory.boundedLipschitzDist"
+      "tauceti:MeasureTheory.boundedLipschitzDist",
+      "mathlib:LipschitzOnWith.extend_real"
      ],
      "api": [
       {
@@ -1041,11 +1046,14 @@
      },
      "prerequisites": [
       "target:3.1",
+      "target:3.2",
       "target:3.4",
       "target:3.5",
       "roadmap:GeometricCurrents §G1",
       "roadmap:GeometricCurrents §G4e",
       "roadmap:GeometricCurrents §G4h",
+      "roadmap:GeometricCurrents §G6.1",
+      "roadmap:GeometricCurrents §G6.7",
       "roadmap:Varifolds §1.4",
       "roadmap:PolyhedralAndCubicalComplexesDictionary §4.1",
       "roadmap:PolyhedralAndCubicalComplexesDictionary §4.2"
@@ -1088,7 +1096,8 @@
       "roadmap:GeometricCurrents §G1",
       "roadmap:GeometricCurrents §G4e",
       "roadmap:GeometricCurrents §G4g",
-      "roadmap:GeometricCurrents §G4h"
+      "roadmap:GeometricCurrents §G4h",
+      "roadmap:GeometricCurrents §G6.7"
      ],
      "api": [
       {
@@ -1186,7 +1195,9 @@
       "roadmap:Varifolds §1.4",
       "roadmap:Varifolds §2.2",
       "roadmap:Varifolds §4.3",
-      "roadmap:Varifolds §9.1"
+      "roadmap:Varifolds §9.1",
+      "roadmap:GeometricCurrents §G6.1",
+      "roadmap:GeometricCurrents §G6.7"
      ],
      "api": [],
      "tests": [
@@ -1534,7 +1545,7 @@
       {
        "name": "harmonic",
        "kind": "compatibility",
-       "statement": "C^2 harmonic functions are stationary"
+       "statement": "C^2 harmonic functions are stationary: along u o Psi_t the inner variation is the outer one along +<xi, grad u>"
       },
       {
        "name": "Alt-Caffarelli",
