@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15946 mistakes recorded on the board: 8940 misprints, 4206 errors, 2274 gaps, 526 unparsed bullets.
+15949 mistakes recorded on the board: 8942 misprints, 4207 errors, 2274 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7284,7 +7284,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## DeLellisSpadaro2011
 
 - **Misprint** at Corollary 3.16, (3.41): the source says on the ball of radius ϱ a homogeneous map equals |y|ᵅ times its value at ϱy/|y|; it should be (|y|/ϱ)ᵅ times that value, as the two agree only for ϱ = 1; affects nothing. Found by GeometricCalculusOfVariationsDictionary (#44761 at c791452, 2026-12-24, claude fable).
+- **Misprint** at Corollary 3.16, (3.41), printed page 45: the source says an α-homogeneous map on the ball of radius ϱ equals |y|^α times its value at ϱy/|y|; it should be (|y|/ϱ)^α times that value; affects nothing. Found by GeometricCalculusOfVariationsDictionary (#44761 at c791452, 2026-12-24, claude fable).
 - **Misprint** at Corollary 3.16, equation (3.41): the source says a map on B_ϱ is α-homogeneous when f(y) equals |y|^α times f at the point ϱy/|y|; it should be (|y|/ϱ)^α times that value; affects a stated result. Found by GeometricCalculusOfVariationsDictionary (#43582 at 99ffb89, 2026-12-23, claude fable).
+- **Misprint** at Definition 0.10: the source says the letter x both for the fixed point and for the variable ranging over the neighbourhood B in the condition on the sheets; it should be use another letter for the variable; affects nothing. Found by GeometricCalculusOfVariationsDictionary (#44761 at c791452, 2026-12-24, claude fable).
+- **Error** at Theorem 3.15, printed page 45: the source says the frequency of a Dir-minimizer not vanishing near x is a positive function; it should be nonnegative, a nonzero constant map having frequency 0; affects nothing. Found by GeometricCalculusOfVariationsDictionary (#44761 at c791452, 2026-12-24, claude fable).
 
 ## Deligne
 
