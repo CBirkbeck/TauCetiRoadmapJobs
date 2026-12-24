@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HyperbolicGroups~10",
+  "head": "fcd0495f24495e70a804ad50cba58d2cb0e3eb6d",
+  "pr": 6802,
+  "folder": "HyperbolicGroups",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 108 changed lines since b1012cc: the five small corrections of the previous review are repaired; the rewritten sketches of 2.3, 3.1 and 6.2 and the edge cases of 1.2, 5.1 and 5.2 recomputed (the seeded sample where it falls in them: 1.2, 2.1, 2.3, 4.2, 5.1, 5.2, 6.2); 15 supplier citations of the changed sections resolved on main and at the open heads of QuasiIsometries and DehnFunctions; dependency check 0 problems, section check 0 findings, elaboration with 22 sorry warnings only; one scan of code-font names set aside as a false positive; Clay-Margalit and Bridson-Haefliger not readable.",
+  "text": "ec4e7b2e632a1b55",
+  "supplier_gaps": "add"
+ }
+}
