@@ -1,0 +1,32 @@
+{
+  "additions": [
+    {
+      "slug": "picard-variety-properness-one-family",
+      "supplier": "AlgebraicModuliForArithmeticGeometryPartII",
+      "layer": "Layer 2: proper Picard schemes and the numerical local system",
+      "id": "2.13",
+      "title": "Properness of the Picard variety and algebraic triviality by one family"
+    },
+    {
+      "slug": "frobenius-image-abelian-quotient",
+      "supplier": "GroupSchemesOverABase",
+      "layer": "Layer 4: groups over a field and their ranks",
+      "id": "4.10",
+      "title": "Frobenius images and abelian quotients of proper group schemes"
+    },
+    {
+      "slug": "pointed-curve-sections-finite-restriction",
+      "supplier": "NeronModelsAndSemistableAbelianVarieties",
+      "layer": "Layer 3: semistable reduction and uniformisation",
+      "id": "3.15",
+      "title": "Pointed curve sections and finite restriction of Picard varieties"
+    },
+    {
+      "slug": "pointed-bertini-finite-fields",
+      "supplier": "SchemeAndStackFoundations",
+      "layer": "Layer 4: deformations, formal schemes, models and alterations",
+      "id": "4.26",
+      "title": "Bertini theorems through a rational point and over finite fields"
+    }
+  ]
+}
