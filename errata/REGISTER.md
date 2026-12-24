@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15906 mistakes recorded on the board: 8922 misprints, 4194 errors, 2265 gaps, 525 unparsed bullets.
+15907 mistakes recorded on the board: 8922 misprints, 4195 errors, 2265 gaps, 525 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -12866,6 +12866,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Gap** at §2.1, p. 7: the source says a quotient is convex cocompact when the closed unit neighbourhood of its convex core is compact; it should be also require the hull of the limit set to be nonempty, or a parabolic cyclic group qualifies; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34715 at 3bae067, 2026-12-15, claude fable).
 - **Misprint** at §2.1, printed p. 7: the source says a quotient is convex cocompact if the closed unit neighbourhood of its convex core is compact, which an empty core satisfies; it should be ask the core to be nonempty; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 0b4a961, 2026-12-14, claude fable).
+- **Error** at §2.3, the sentence after (2.2), p. 8: the source says the measure built from two densities of dimensions `s₁`, `s₂` is invariant under the geodesic flow; it should be that the flow at time `t` scales it by `e^{±(s₁ − s₂)t}`, invariant only when `s₁ = s₂` or the measure is zero; affects nothing; corrected in print at Rob03, §1C, p. 12. Found by NonpositiveCurvatureAndDiscreteGroupsDictionary (#44588 at 015cde4, 2026-12-24, claude fable).
 - **Error** at §2.3, the sentence after (2.2), printed p. 8: the source says the measure built from two conformal densities of dimensions `s₁`, `s₂` is invariant under the geodesic flow; it should be multiplied by an exponential factor in `(s₂ − s₁)t`, invariant only when the dimensions agree; affects nothing; corrected in print at Rob03, §1C, p. 12. Found by NonpositiveCurvatureAndDiscreteGroupsDictionary (#43638 at 2c95ffc, 2026-12-23, claude fable).
 
 ## Khare–Thorne (cited as KT; arXiv manuscript, title not given in the reports)
