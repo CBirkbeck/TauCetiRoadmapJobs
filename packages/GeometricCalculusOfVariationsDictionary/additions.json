@@ -1,0 +1,18 @@
+{
+  "additions": [
+    {
+      "slug": "mod-p-top-dimensional-constancy",
+      "supplier": "GeometricCurrents",
+      "layer": "G4. Weak and flat convergence, deformation and compactness",
+      "id": "G4l",
+      "title": "Constancy modulo p"
+    },
+    {
+      "slug": "mod-p-small-fillings",
+      "supplier": "GeometricCurrents",
+      "layer": "G4. Weak and flat convergence, deformation and compactness",
+      "id": "G4m",
+      "title": "Small fillings modulo p"
+    }
+  ]
+}
