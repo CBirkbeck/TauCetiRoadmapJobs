@@ -369,7 +369,7 @@ algebroid `E_Y` is defined in the same way from `E_X^{√v}`.
   invertible `Q ∈ Ê_X(0)`, conjugation `P ↦ Q P Q⁻¹` is a quantized contact transformation over the
   identity, which is why the algebroid, not a sheaf of algebras, is the glued object.
 
-*Needs:* §§1.2–1.5; WrappedFukayaCategoriesDictionary §10.3 (complex contact manifolds).
+*Needs:* §§1.1–1.5; WrappedFukayaCategoriesDictionary §10.3 (complex contact manifolds).
 
 ### 1.7 Holonomic and regular holonomic microdifferential modules
 
@@ -450,8 +450,7 @@ module, the **de Rham microlocalization** is
 (§1.9) is the one the papers use; for half-twisted modules the same construction gives a
 `D_{Λ̃}^{√v}`-module, and it globalizes over the microdifferential algebroid of a complex contact
 manifold, because quantized contact transformations preserving `*` commute with it (GS26
-Proposition 3.14, §3.6). When `M` is regular along `Λ`, `μ_Λ^{dR}(M)` is lisse: its underlying
-`𝒪_{Λ̃}`-module is a vector bundle of finite rank (GS26 §3.4).
+Proposition 3.14, §3.6).
 
 - `μ_Λ^{dR}` is a functor from regular holonomic modules to twisted `D_{Λ̃}`-modules, and an
   isomorphism of modules induces an isomorphism of microlocalizations.
@@ -495,7 +494,9 @@ definitions for `Ê_X^{√v}`, `E_X`, and over the algebroids of §1.6 are the s
 - If `u` is a simple generator of order `λ` and `P ∈ Ê_X(m)` has principal symbol nowhere zero on
   `Λ̃`, then `P u` is a simple generator of order `λ + m`, with symbol `σ_m(P) σ_Λ(u)` (GS26 §3.4; DS07
   (4.5)).
-- A module regular along `Λ` is regular holonomic (GS26 §3.4).
+- A module regular along `Λ` is regular holonomic, and its de Rham microlocalization `μ_Λ^{dR}(M)`
+  (§1.8) is lisse: its underlying `𝒪_{Λ̃}`-module is a vector bundle of finite rank (GS26 §3.4, after
+  Definition 3.8).
 
 **Checks.**
 - `E/E·x` on `X = ℂ` is simple along the conormal of `0`, with simple generator the class `u` of `1`:
@@ -833,7 +834,8 @@ pseudodistance is `kobayashiPseudodist`; these use only the charts of `M`.
   for `j` a coordinate with `ρ(z_j, w_j)` largest: `ζ ↦ (φ₁(ζ), …, φ_n(ζ))` with `φ_j = id` and, for
   `i ≠ j`, `φᵢ : Δ → Δ` holomorphic with `φᵢ(z_j) = zᵢ` and `φᵢ(w_j) = wᵢ`, which exists by two-point
   Schwarz–Pick since `ρ(zᵢ, wᵢ) ≤ ρ(z_j, w_j)` (move `z_j` and `zᵢ` to `0` by automorphisms of `Δ`, then
-  take `ζ ↦ (b/a)ζ` with `|b| ≤ |a|`). For `n = 1` this is `d_Δ = ρ`.
+  take `ζ ↦ (b/a)ζ` with `|b| ≤ |a|`; if `a = 0`, then `b = 0` as well and the constant map `0` serves,
+  and in fact `z = w`). For `n = 1` this is `d_Δ = ρ`.
 
 **Checks.**
 - `d_Δ = ρ`: Schwarz–Pick (Tau Ceti `TauCeti.hyperbolicDist_map_le`) makes `ρ` one of the
@@ -847,7 +849,8 @@ pseudodistance is `kobayashiPseudodist`; these use only the charts of `M`.
 - On the bidisc, `d((z₁, z₂), (w₁, w₂)) = max(ρ(z₁, w₁), ρ(z₂, w₂))`: `≥` by the two projections; `≤`
   by a single disc `ζ ↦ (ζ, φ(ζ))` when `ρ(z₂, w₂) ≤ ρ(z₁, w₁)`, with `φ : Δ → Δ` holomorphic,
   `φ(z₁) = z₂` and `φ(w₁) = w₂`, which exists by two-point Schwarz–Pick (move `z₁` and `z₂` to `0` by
-  automorphisms, then take `ζ ↦ (b/a)ζ` with `|b| ≤ |a|`). This is the case `n = 2` of the polydisc
+  automorphisms, then take `ζ ↦ (b/a)ζ` with `|b| ≤ |a|`, or the constant `0` when `a = b = 0`). This is
+  the case `n = 2` of the polydisc
   bullet. For `z = (0, 0)` and `w = (1/2, 1/3)` it gives `ρ(0, 1/2) = (log 3)/2`, not the sum
   `(log 3)/2 + (log 2)/2` of the two coordinate distances, which a product-of-metrics guess would give.
 - A complex manifold of dimension `0` with two points has `d(p, q) = ∞` for `p ≠ q`, since every disc
@@ -946,7 +949,8 @@ algebra for instance, then `∂A` is itself a closed boundary, hence the smalles
 Shilov); this is `isClosedBoundary_shilovBoundary`. Closedness of `A` is not needed: a closed boundary
 of `A` is one of its closure. For domains: for a bounded domain `D ⊆ ℂⁿ`, the functions continuous on
 `D̄` and holomorphic on `D` form a uniform algebra `A(D)` on `D̄`, and its Shilov boundary is called the
-Shilov boundary of `D` (Kim25 §§1, 2.1). In `boundedDomainAlgebra` the elements of `A(D)` are the
+Shilov boundary of `D`; Kim25 §§1 and 2.1 use the name for the closed boundary orbit of a bounded
+symmetric domain (last Check). In `boundedDomainAlgebra` the elements of `A(D)` are the
 continuous functions on `D̄` that agree there with a function holomorphic on `D`, which for an open `D`
 is the same algebra.
 
@@ -979,9 +983,12 @@ is the same algebra.
   constant `1` attains its maximum at no point of it, so the intersection of all closed boundaries is
   the whole (empty) space and is not one. It needs the separation of points: for the constants on a
   two-point space `{x, y}`, `{x}` and `{y}` are closed boundaries and their intersection `∅` is not.
-- For `D_{p,q}`, Kim25 §2.1 identifies the Shilov boundary with the closed boundary orbit `S_{p,q,0}`; for
-  `q = 1`, `D_{p,1}` is the unit ball of `ℂᵖ` and `S_{p,1,0}` the unit sphere, agreeing with the second
-  Check.
+- For `D_{p,q}` with `q ≤ p`, Kim25 §2.1 calls the closed boundary orbit `S_{p,q,0}`, the matrices with
+  `Z*Z = 1`, the Shilov boundary. Each such `Z` is a peak point of `(1 + tr(Z*W)/q)/2` on `D̄_{p,q}`:
+  for `‖W‖ ≤ 1` the contraction `Z*W` has trace `q` only when `Z*W = 1`, and then
+  `‖Wv‖² = ‖v‖² + ‖(1 − ZZ*)Wv‖²` forces `W = Z`. So `S_{p,q,0}` lies in the Shilov boundary of
+  `A(D_{p,q})` by the first bullet. For `q = 1`, `D_{p,1}` is the unit ball of `ℂᵖ`, `S_{p,1,0}` the unit
+  sphere and the peak functions those of the second Check.
 
 *Needs:* Mathlib `ContinuousMap`, `Subalgebra.SeparatesPoints`,
 `Complex.eqOn_of_isPreconnected_of_isMaxOn_norm`.
@@ -1072,8 +1079,9 @@ Shilov boundaries; the sphere `S³`, the hypersurfaces `Re z₂ + |z₁|^{2k} = 
 
 ### Dependencies
 
-§3.1 uses Tau Ceti's hyperbolic distance and Schwarz–Pick and Mathlib's unit disc. §§3.2–3.3 use
-BallQuotientsAndComplexHyperbolicLattices §2.1. §3.4 uses Mathlib's convex cones. §3.5 uses Mathlib's
+§3.1 uses Tau Ceti's hyperbolic distance and Schwarz–Pick and Mathlib's holomorphic maps on open sets
+and open subsets. §§3.2–3.3 use BallQuotientsAndComplexHyperbolicLattices §2.1, and §3.2 Mathlib's unit
+disc. §3.4 uses Mathlib's convex cones. §3.5 uses Mathlib's
 continuous functions and maximum modulus principle. §3.6 uses ComplexKahlerGeometry §1.3 and Tau Ceti's
 Levi form. §3.7 uses §3.6.
 
@@ -1128,7 +1136,8 @@ theorems are targets:
   not, there is `ε₀ > 0` such that for `0 < ε ≤ ε₀` the pair `(B̄_ε, V ∩ B̄_ε)` is homeomorphic to the cone
   over `(S_ε, V ∩ S_ε)`; realizing the cone radially in `B̄_ε`, there is a homeomorphism of `B̄_ε` onto
   itself carrying `V ∩ B̄_ε` onto the union of `0` and the segments from `0` to the points of `V ∩ S_ε`
-  (Milnor; Sea19 Theorem 3.2 (2), for a Whitney stratification in which `V` is a union of strata). For
+  (Milnor for an isolated singular point, Burghelea–Verona in general; Sea19 Theorems 3.1 and 3.2 (2),
+  the latter for a Whitney stratification in which `V` is a union of strata). For
   `V` the common zero set of finitely many functions holomorphic near `0` and vanishing at `0`, this is
   `conicStructure`.
 - **Independence of the link.** The oriented diffeomorphism type of `L` does not depend on `ε ≤ ε₀`
@@ -1157,35 +1166,70 @@ The Milnor fibre `MF_x(f) = B_ε(x) ∩ f⁻¹(f(x) + δ)`, for a holomorphic ge
 complex manifold of dimension `n + 1` and `0 < |δ| ≪ ε ≪ 1` (balls in a chart), is the one of
 DonaldsonThomasTheoryDictionary §0.3, which states the independence of its homotopy type from the
 choices. This section adds the targets the papers use (FT24, through the Behrend function, (67);
-KLMM26 §1.1):
+KLMM26 §1.1), after two tools of local analytic geometry on which their routes rest:
+- **Thom stratifications.** Let `f` be holomorphic near a point `x` of `ℂⁿ⁺¹` and put `V_x = f⁻¹(f(x))`.
+  There are an open ball `W` about `x`, on which `f` has no critical point outside `V_x`, and a Whitney
+  stratification of `W` in the sense of AlgebraicTopologyPartII §16.1a with finitely many strata, each
+  a connected complex submanifold of `W` whose closure and frontier in `W` are complex analytic subsets
+  of `W`, such that `{x}` is a stratum, `V_x ∩ W` is a union of strata, the strata off `V_x` are open in
+  `W`, and Thom's condition `(a_f)` holds along every stratum `S ⊆ V_x`: whenever points `y_k ∈ W ∖ V_x`
+  converge to `y ∈ S` and the tangent spaces at `y_k` of the level sets `f⁻¹(f(y_k))` converge to a
+  hyperplane `τ` (convergence as in AlgebraicTopologyPartII §16.1a), `T_y S ⊆ τ` (Hironaka; HL73
+  Theorem (1.2.1), after Pham, and the remark after its proof; Sea19 §4, the proof of Theorem 4.2).
+  That `f` has no critical point off `V_x` near `x` is DonaldsonThomasTheoryDictionary §0.3: `f` is
+  constant on each irreducible component of its reduced critical locus, and near `x` every such
+  component passes through `x`. Biholomorphisms carry Whitney stratifications and condition `(a_f)` to
+  the same, so the statement holds at a point of a complex manifold of dimension `n + 1`, in a chart.
+- **Curve selection.** Let `A ⊆ ℝᵐ` be semianalytic at a point `a` of its closure (Tau Ceti
+  `TauCeti.SemianalyticAt`: near `a`, a finite Boolean combination of sets `{g = 0}` and `{g > 0}` with
+  `g` real analytic). There are `δ > 0` and a real analytic map `p : (−δ, δ) → ℝᵐ` with `p(0) = a` and
+  `p(s) ∈ A` for `0 < s < δ` (Milnor's curve selection lemma, which Sea19 §§3–4 names as the tool of
+  Milnor's and Durfee's proofs and CNPP06 applies in this form in the proof of Proposition 3.8; for a
+  one-dimensional `A` with `A ∖ {a}` locally connected at `a`, BM88 Lemma 6.3 (1) gives such a `p`,
+  with `p((0, δ))` a neighbourhood of `a` in `A ∖ {a}`). This is real curve selection, not the
+  holomorphic curve selection of ComplexComparisonPartII §C-1.5, which produces holomorphic curves for
+  complex analytic data.
 - **Independence of the diffeomorphism type.** For `ε` small enough there is `δ₀(ε) > 0` such that for
   `0 < |δ| < δ₀` the diffeomorphism type of `MF_x(f)` does not depend on `ε`, `δ` or the chart (Milnor).
   For an isolated critical point and a fixed Milnor ball, PP16 §4.1 gives the independence of `δ`.
   For a general germ, Sea19 §4 gives, for each fixed Milnor radius `ε`, the `δ₀(ε)` and the
-  independence of `δ` (the proof of Theorem 4.2, by a Thom stratification adapted to `f`, whose
-  existence the proof takes from Hironaka) and the identification of the fibre with that of Milnor's
-  form on `S_ε` (the paragraph after Theorem 4.2). For every germ, isolated or not, the independence
-  of `ε` follows from the same stratified transversality on the compact shell between two Milnor
-  spheres, where every sphere `S_r` is transverse to the strata of `f⁻¹(f(x))` (Sea19 Theorem 3.2 (1),
-  for a Thom stratification in which `f⁻¹(f(x))` is a union of strata, as in the proof of Theorem 4.2)
-  and hence, for `|δ|` small, to `f⁻¹(f(x) + δ)`, so that the larger fibre is the smaller one with a
-  collar. The independence of the chart, for every germ, is the
-  same argument applied to the family `ρ_t = (1 − t)ρ₀ + tρ₁`, `t ∈ [0, 1]`, where `ρ₀` and `ρ₁` are the
+  independence of `δ` (the proof of Theorem 4.2, by a Thom stratification adapted to `f`, the first
+  target above) and the identification of the fibre with that of Milnor's form on `S_ε` (the paragraph
+  after Theorem 4.2). For the rest, fix a Thom stratification of a ball `W` about `x`, read in a chart,
+  and put `ρ₀ = |· − x|²` and `F_δ = W ∩ f⁻¹(f(x) + δ)`. Every small sphere `S_r(x)` is transverse to
+  every stratum other than `{x}` (as in Sea19 Theorem 3.2 (1)): the points of a stratum at which the
+  restriction of `ρ₀` is critical form a set semianalytic at `x`, cut out by minors built from the
+  differentials of `ρ₀` and of local equations of the closure of the stratum, and if `x` were in its
+  closure, curve selection would give an arc `p` in it issuing from `x`, along which `(ρ₀ ∘ p)′ = 0`,
+  so that `ρ₀ ∘ p` would be constant, equal to `ρ₀(x) = 0`, although `p(s) ≠ x`. By Thom's condition
+  and compactness, for `|δ|` small the fibre `F_δ` is then transverse to every sphere `S_r(x)` with `r`
+  in the closure of an open interval `I` of small radii: otherwise points of fibres `F_δ`, `δ → 0`, at
+  which the fibre is tangent to the sphere through them would accumulate at a point `y ≠ x` of a
+  stratum `S ⊆ V_x`, where a limit `τ` of the tangent spaces of the fibres would lie in the tangent
+  space of the sphere through `y` and contain `T_y S`, against the transversality of `S`. For every
+  germ, isolated or not, the independence of `ε` follows. On the closed subset
+  `{(r, y) : y ∈ F_δ, ρ₀(y) ≤ r²}` of `I × F_δ`, stratified by its interior and its boundary (a Whitney
+  stratification in the sense of AlgebraicTopologyPartII §16.1a, the interior being open and the
+  boundary a hypersurface by the transversality), the projection to `r` is proper and a submersion on
+  both strata, so Thom's first isotopy lemma (AlgebraicTopologyPartII §16.1e, embedded form, whose
+  trivializations restrict to diffeomorphisms on each stratum) makes the interiors `F_δ ∩ B_r(x)`,
+  `r ∈ I`, diffeomorphic to one another. The independence of the chart, for every germ, is the same
+  argument applied to the family `ρ_t = (1 − t)ρ₀ + tρ₁`, `t ∈ [0, 1]`, where `ρ₀` and `ρ₁` are the
   squared distances to `x` in the two charts. The strata are transverse to the small level sets of
-  `ρ₀` and of `ρ₁` (Sea19 Theorem 3.2 (1) in each chart), and near `x` the restrictions of `dρ₀` and
-  `dρ₁` to a stratum are never negative multiples of each other. The set of points of a stratum where
-  they are is real semianalytic, and Milnor's curve selection lemma for real semianalytic sets (the
-  tool Sea19 §4 names for Milnor's proofs; not the holomorphic curve selection of
-  ComplexComparisonPartII §C-1.5, which produces holomorphic curves for complex analytic data) gives,
+  `ρ₀` and of `ρ₁` (as above, in each chart), and near `x` the restrictions of `dρ₀` and `dρ₁` to a
+  stratum other than `{x}` are never negative multiples of each other. The set of points of a stratum
+  where they are is semianalytic at `x` (the same minors, with `dρ₁` added), and curve selection gives,
   if `x` is in its closure, a real analytic arc `p(s)` in it issuing from `x`; along that arc
-  `d/ds ρ₀(p(s))` and `d/ds ρ₁(p(s))` would have opposite signs or vanish, while both functions
-  increase from `0`. So no `ρ_t` has a critical point on a stratum
-  near `x`, the level sets `{ρ_t = r²}` for small `r` are transverse to the strata, and hence, for `|δ|`
-  small uniformly in `t ∈ [0, 1]` (by compactness), to `f⁻¹(f(x) + δ)`; the fibres
-  `{ρ_t < r²} ∩ f⁻¹(f(x) + δ)` then form a trivial family over `[0, 1]`, which joins the ball of
-  radius `r` of the first chart to that of the second. The two classical inputs of this route, the
-  existence of a Thom stratification adapted to `f` and the curve selection lemma for real
-  semianalytic sets, are taken from the sources at the places just given.
+  `d/ds ρ₀(p(s))` and `d/ds ρ₁(p(s))` would have opposite signs or vanish, while both functions, real
+  analytic, zero at `s = 0` and positive for `s > 0`, have positive derivative for small `s > 0`. So no
+  `ρ_t` has a critical point on a stratum other than `{x}` near `x`, the level sets `{ρ_t = r²}` for
+  small `r` are transverse to the strata, and hence, by Thom's condition and compactness, for `|δ|`
+  small uniformly in `t ∈ [0, 1]`, to `F_δ`. With `χ : ℝ → [0, 1]` smooth, `0` on `(−∞, 0]` and `1` on
+  `[1, ∞)`, the isotopy lemma, applied as above to the projection to `t` on
+  `{(t, y) : y ∈ F_δ, ρ_{χ(t)}(y) ≤ r²}`, makes the fibres `{ρ_t < r²} ∩ F_δ`, `t ∈ [0, 1]`,
+  diffeomorphic, which joins the ball of radius `r` of the first chart to that of the second. The two
+  classical inputs of this route, the existence of a Thom stratification adapted to `f` and the curve
+  selection lemma for real semianalytic sets, are the first two targets of this section.
 - **Finite CW type.** For `ε` small enough there is `δ₀(ε) > 0` such that for `0 < |δ| < δ₀`,
   `MF_x(f)` has the homotopy type of a finite CW complex (Milnor; Sea19 §6, after Example 6.1), so its
   Euler characteristic `χ(MF_x(f))` is defined, as Tau Ceti's `TauCeti.eulerChar` (AlgebraicTopology
@@ -1200,10 +1244,24 @@ KLMM26 §1.1):
 - For `f = z₀² + ⋯ + z_n²` it is diffeomorphic to the open unit disc bundle of `TSⁿ` (Sea19 §6, Example
   6.1 and the paragraph after it), with `χ = χ(Sⁿ) = 1 + (−1)ⁿ`; for `n = 1` this is `xy` up to a linear
   change of coordinates, with fibre `ℂ^×` and `χ = 0`.
+- The point stratum is needed in a Thom stratification. For `f = x² + y² − 2xz²` on `ℂ³` (HL73 Example
+  (1.1.4)), `f` vanishes on the `z`-axis; at the points `(t², 0, t)`, where `f = −t⁴ ≠ 0` for `t ≠ 0`,
+  the gradient `(2x − 2z², 2y, −4xz)` is `(0, 0, −4t³)`, so the tangent spaces of the level sets are the
+  plane `{v_z = 0}`, which does not contain the tangent line of the `z`-axis. A stratification of
+  `V_0` with the whole `z`-axis as one stratum therefore fails `(a_f)` at `0`; with `{0}` a stratum the
+  limit point `0` lies in a stratum of dimension `0`, and near the other points of the axis the
+  gradient tends to a multiple of `(1, 0, 0)`, whose level planes contain the axis.
+- The arc of curve selection need not be immersed at `a`. For `A = {(u, v) ∈ ℝ² : v² = u³, v > 0}` and
+  `a = 0`, `p(s) = (s², s³)` serves; for any real analytic arc in `A`, if `u` has order `k` at `0` then
+  `v² = u³` gives `v` the order `3k/2`, so `k` is even, `k ≥ 2` and `p′(0) = 0`. A form of the lemma
+  asking for `p′(0) ≠ 0` would be false.
 
-*Needs:* DonaldsonThomasTheoryDictionary §0.3 (the Milnor fibre); AlgebraicTopology §7.1 (Euler
-characteristics of spaces of finite CW type); Tau Ceti `TauCeti.eulerChar`, `TauCeti.FiniteCWType`;
-Mathlib `AnalyticAt`.
+*Needs:* DonaldsonThomasTheoryDictionary §0.3 (the Milnor fibre; local constancy on the critical
+locus); AlgebraicTopology §7.1 (Euler characteristics of spaces of finite CW type);
+AlgebraicTopologyPartII §§16.1a and 16.1e (Whitney stratifications; Thom's first isotopy lemma in its
+embedded form); ComplexKahlerGeometry §3.4 (complex analytic sets); RealAnalyticGeometry §1.0
+(semianalytic sets and their Boolean operations); Tau Ceti `TauCeti.eulerChar`, `TauCeti.FiniteCWType`,
+`TauCeti.SemianalyticAt`; Mathlib `AnalyticAt`.
 
 ### 4.4 The Milnor fibration
 
@@ -1239,7 +1297,7 @@ Local triviality is in the sense of Mathlib's `Bundle.Trivialization` with smoot
 Two germs of analytic subsets `(V, 0)` and `(W, 0)` of `(ℂⁿ, 0)` have the **same embedded topological
 type** if there is a homeomorphism `Φ` between open neighbourhoods of `0` in `ℂⁿ` with `Φ(0) = 0` mapping
 `V` onto `W` as germs at `0`. Holomorphic germs `f, g` are of the same topological type when their zero
-sets are (FdBP24 §1.3, Question 1.2 and the definition before it). This is weaker than topological
+sets are (FdBP24 §1.3, Question 1.2 and the definition after it). This is weaker than topological
 right-equivalence `f = g ∘ Φ` of defining functions, which maps `V(f)` onto `V(g)` by `Φ`.
 
 **Checks.**
@@ -1276,6 +1334,20 @@ targets:
   analytic germs (ComplexComparisonPartII §C0.8; Hironaka's theorem for germs, PP16 Theorem 2.40 and
   the remark after Definition 2.41 that Hironaka's proof extends to complex analytic germs), so `p_g`
   is defined for every normal surface singularity.
+- **Factorization of modifications of surfaces.** Let `u : S → T` be a proper holomorphic map of
+  two-dimensional complex manifolds that is biholomorphic from the complement of a nowhere dense
+  analytic subset of `S` onto the complement of a nowhere dense analytic subset of `T` (a proper
+  modification), and whose exceptional locus, the set of points of `S` at which `u` is not locally
+  biholomorphic, is compact. Then `u` is the composite of finitely many blow-ups of points of
+  two-dimensional complex manifolds, none when `u` is biholomorphic (PP16 Proposition 3.12). Route:
+  the exceptional locus is the compact analytic subset where the Jacobian determinant of `u` vanishes,
+  of dimension at most one, with finitely many irreducible components; when it is not empty, it
+  contains a smooth rational curve `D` of self-intersection `−1`, and `u = ψ ∘ h` with `h` the blow-up
+  of a point whose exceptional curve is `D` and `ψ` a proper modification of two-dimensional complex
+  manifolds (PP16 Proposition 3.12 (1)–(2)), whose exceptional locus is compact with one irreducible
+  component fewer; when it is
+  empty, `u` is a proper local biholomorphism that is injective on a dense open set, hence a
+  biholomorphism.
 - **Independence.** `p_g` does not depend on the representative nor on the resolution, and equals
   `dim H¹(Ṽ, 𝒪_Ṽ)` for a conic representative, one cut out by a squared distance function such as
   `V ∩ B_ε` in a Milnor ball above (PP16 §3.4, after Definition 3.31, citing Wagreich).
@@ -1286,8 +1358,9 @@ targets:
   (ComplexComparisonPartII §C0.6) is a normal surface, whose singular points are isolated (PP16
   Theorem 2.20) and lie in the compact fibre over `x`, hence are finitely many; resolving their germs
   (ComplexComparisonPartII §C0.8) gives a complex manifold `Ṽ₃` with proper maps to `Ṽ₁` and `Ṽ₂`
-  that are biholomorphic over `V ∖ {x}`. A proper modification between complex surfaces is a composite of blow-ups of points
-  (PP16 Proposition 3.12), and the blow-up `b` of a point of a two-dimensional complex manifold has
+  that are biholomorphic over `V ∖ {x}`. These two maps are proper modifications whose exceptional loci
+  lie in the compact fibre of `Ṽ₃` over `x`, so each is a composite of finitely many blow-ups of points
+  (the factorization above), and the blow-up `b` of a point of a two-dimensional complex manifold has
   `b_*𝒪 = 𝒪` and `R¹b_*𝒪 = 0`, so composing with it does not change `R¹π_*𝒪`.
 
 **Checks.**
@@ -1297,6 +1370,11 @@ targets:
 - The cone `x³ + y³ + z³ = 0` has `p_g = 1`: blowing up the vertex gives an exceptional elliptic curve `E`
   with normal bundle of degree `−3`, and `H¹(Ṽ, 𝒪) ≅ H¹(E, 𝒪_E) ≅ ℂ`, the higher thickenings contributing
   nothing because `H¹(E, 𝒪_E(k)) = 0` for `k ≥ 1`.
+- The order of the blow-ups in the factorization is forced. Blowing up the origin of `ℂ²` and then a
+  point of the exceptional curve `E₁` gives a proper modification of `ℂ²` whose exceptional locus is
+  the strict transform of `E₁`, of self-intersection `−1 − 1 = −2`, and the second exceptional curve,
+  of self-intersection `−1`. Only the second is the exceptional curve of a point blow-up (PP16
+  Proposition 3.11 gives `−1` for it), so the route of the factorization contracts it first.
 - For an algebraic normal surface singularity, rationality in the sense of JetSchemesAndArcSpaces §7.4
   (`R^i g_* 𝒪 = 0` for `i > 0`) is `p_g = 0`: the `R^i` vanish for `i ≥ 2` because the fibres have
   dimension at most one, and `R¹` analytifies to the sheaf above (the exchange map of
@@ -1321,7 +1399,10 @@ algebraic input of the resolution of germs); JetSchemesAndArcSpaces §7.4 and Co
 
 §4.1 uses ComplexKahlerGeometry §3.4 and, for a Check, DonaldsonThomasTheoryDictionary §0.3. §4.2
 uses §3.6, ComplexKahlerGeometry §3.4, ComplexComparisonPartII §C-1.1 and ContactGeometry §1.2. §4.3
-uses DonaldsonThomasTheoryDictionary §0.3 and AlgebraicTopology §7.1. §4.4 uses §§4.1–4.3. §4.5 uses
+uses DonaldsonThomasTheoryDictionary §0.3, AlgebraicTopology §7.1, AlgebraicTopologyPartII §§16.1a
+and 16.1e (Whitney stratifications and Thom's first isotopy lemma, for the Thom stratifications and the
+route of the independence target), ComplexKahlerGeometry §3.4 and RealAnalyticGeometry §1.0 (for the
+Thom stratifications and curve selection). §4.4 uses §§4.1–4.3. §4.5 uses
 §4.2. §4.6 uses ComplexKahlerGeometry §3.4, Mathlib's integrally closed domains,
 ComplexComparisonPartII §§C-1.1, C0.1, C0.5, C0.6, C0.8, C1.9 and C1.10 (§§C0.5 and C1.9 for a
 Check; §C0.8 for the resolution of complex analytic germs and §C1.10 for Grauert's direct image
@@ -1353,8 +1434,12 @@ operators on a complex manifold with their twists and half-twists (§1.1), whose
 counterpart is ComplexComparisonPartII §C5.1, the operators of
 SpringerResolutionAndCharacteristicCycles §8.1; Legendrian subvarieties of a complex contact
 manifold and their homogeneous lifts (§1.2); algebroids in the sense of Kashiwara–Schapira (§1.5),
-stacks of linear categories rather than the ∞-categorical stacks of EnhancedDerivedSheaves; and the
-complex tangent space and Levi form of a real hypersurface in a complex manifold (§3.6).
+stacks of linear categories rather than the ∞-categorical stacks of EnhancedDerivedSheaves; the
+complex tangent space and Levi form of a real hypersurface in a complex manifold (§3.6); and the tools
+of local analytic geometry that the routes of Layer 4 rest on, in the form those routes use: Thom
+stratifications of a holomorphic germ and the real curve selection lemma for sets semianalytic at a
+point (§4.3), and the factorization of proper modifications of two-dimensional complex manifolds with
+compact exceptional locus into blow-ups of points (§4.6).
 
 What it leaves to other roadmaps:
 - holomorphic vector fields on complex manifolds and reduced complex spaces, with their Lie algebra
@@ -1379,6 +1464,10 @@ What it leaves to other roadmaps:
   and microfunctions on the cotangent bundle of a real-analytic manifold are Hyperfunctions Layer 3a;
   Riemannian symmetric spaces are RealSemisimpleLieGroups Layer 5; complex Morse theory is
   AffineMorseLefschetz;
+- Whitney stratifications with condition (b), and Thom's first isotopy lemma, are AlgebraicTopologyPartII
+  §§16.1a and 16.1e; semianalytic sets and their local normal decomposition are RealAnalyticGeometry
+  §§1.0–1.0a, whose semianalytic presentations Tau Ceti realizes (`TauCeti.SemianalyticAt`);
+- Bergman spaces and Bergman kernels are SingularHermitianMetricsAndL2Methods §3.6;
 - rational singularities of algebraic varieties are JetSchemesAndArcSpaces §7.4; algebraic Milnor fibres
   and nearby cycles are LefschetzPencilsAndVanishingCycles §0.5; Milnor numbers of tame polynomials are
   AlgebraicTopologyPartII §§4.1–4.2;
@@ -1433,6 +1522,7 @@ numbers; and the geometric genus of singularities of dimension greater than two.
   manifold, §3.6).
 - `TauCeti.FiniteCWType` and `TauCeti.eulerChar` (spaces of finite CW type and their Euler
   characteristics, §4.3).
+- `TauCeti.SemianalyticAt` (sets semianalytic at a point, for curve selection in §4.3).
 - `Module.IsCoherent` and `TauCeti.IsCoherentRing` (coherent modules and coherent rings, the
   ring-level form of Conventions 11).
 
@@ -1445,7 +1535,8 @@ the holomorphic cotangent and canonical bundles; §§1.1, 1.2, 2.3).
 
 §1.2 (holomorphic submanifolds and the implicit function theorem; §§1.2 and 4.5), §4.1 (sheaves of holomorphic sections; §1.1), §1.3 (the
 eigenbundles of the complexified tangent bundle; §3.6), §3.4 (analytic germs, dimension, singular loci
-and reduced analytic subsets; Layer 4).
+and reduced analytic subsets; Layer 4, among them the complex analytic closures and frontiers of the
+strata of the Thom stratifications of §4.3).
 
 ### From TauCetiRoadmap.ComplexComparisonPartII
 
@@ -1479,7 +1570,8 @@ hyperplane field, and their complex symplectizations `(TV/H)^∨ ∖ 0` (§§1.2
 
 §0.3: the Milnor fibre `MF_f(x) = B_ε(x) ∩ f⁻¹(c + δ)` of a holomorphic function on a complex manifold,
 with the independence of its homotopy type (§4.3), and the local constancy of a holomorphic function
-on its reduced critical locus (a Check of §4.1).
+on its reduced critical locus (a Check of §4.1, and the absence of critical points off the fibre
+through the point in the Thom stratifications of §4.3).
 
 ### From TauCetiRoadmap.SpringerResolutionAndCharacteristicCycles
 
@@ -1494,7 +1586,9 @@ variety; the comparison in §1.7), §9.4 (holonomic `D`-modules; the comparison 
 
 ### From TauCetiRoadmap.RealAnalyticGeometry
 
-§3.1 (Oka–Weil approximation on Stein manifolds, for `O(X)`-convex compact sets; §§2.5–2.6).
+§3.1 (Oka–Weil approximation on Stein manifolds, for `O(X)`-convex compact sets; §§2.5–2.6), §1.0
+(semianalytic sets at a point, their Boolean operations and analytic preimages; curve selection and
+its use in §4.3).
 
 ### From TauCetiRoadmap.BallQuotientsAndComplexHyperbolicLattices
 
@@ -1507,6 +1601,15 @@ variety; the comparison in §1.7), §9.4 (holonomic `D`-modules; the comparison 
 ### From TauCetiRoadmap.AlgebraicTopology
 
 §7.1 (the Euler characteristic of a space of finite CW type, Tau Ceti `TauCeti.eulerChar`; §4.3).
+
+### From TauCetiRoadmap.AlgebraicTopologyPartII
+
+§16.1a (Whitney stratifications of a closed subset of a smooth manifold with condition (b), the
+convergence of tangent spaces, and its first Check, that an open stratum satisfies (b) over every stratum
+below it; the Thom stratifications of §4.3 and the two-stratum sets of its route) and §16.1e (Thom's
+first isotopy lemma in its embedded form: a smooth map proper on a closed Whitney stratified subset and
+a submersion on every stratum is locally trivial by stratum-preserving homeomorphisms that restrict
+to diffeomorphisms on each stratum; the route of the independence of the Milnor fibre in §4.3).
 
 ### From TauCetiRoadmap.JetSchemesAndArcSpaces
 
@@ -1564,6 +1667,11 @@ variety; the comparison in §1.7), §9.4 (holonomic `D`-modules; the comparison 
   Notes 3 (2016), Exp. no. III.
 - **CNPP06** Clément Caubel, András Némethi, Patrick Popescu-Pampu, *Milnor open books and Milnor
   fillable contact 3-manifolds*, Topology 45 (2006); arXiv:math/0409160v2.
+- **HL73** Helmut A. Hamm, Lê Dũng Tráng, *Un théorème de Zariski du type de Lefschetz*, Ann. Sci. École
+  Norm. Sup. (4) 6 (1973), 317–366: good stratifications, Definition (1.1.3), Example (1.1.4) and
+  Theorem (1.2.1), printed pp. 321–324.
+- **BM88** Edward Bierstone, Pierre D. Milman, *Semianalytic and subanalytic sets*, Publ. Math. IHÉS 67
+  (1988), 5–42: Lemma 6.3, printed p. 33.
 - **SY25** Shu Shen, Jianqing Yu, *Grauert's direct image theorem via superconnections and
   desingularizations*, arXiv:2511.12211v1.
 - **GR84** Hans Grauert, Reinhold Remmert, *Coherent analytic sheaves*, Grundlehren 265, Springer

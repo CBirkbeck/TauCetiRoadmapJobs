@@ -31,9 +31,9 @@ Stated here:
   closed boundary (`isClosedBoundary_shilovBoundary`); and, for a bounded domain `D` of `ℂⁿ` with
   `n ≥ 1`, the inclusion of the Shilov boundary of the algebra `A(D)` (`boundedDomainAlgebra`) in
   the topological boundary of `D` (`shilovBoundary_boundedDomainAlgebra_subset_frontier`).
-* Layer 4, two of Milnor's theorems: the conic structure of a complex analytic set germ
-  (README §4.2, `conicStructure`), and the finite CW type of the Milnor fibre of a holomorphic
-  germ, read in a chart (README §4.3, `milnorFibre_finiteCWType`), so that its Euler
+* Layer 4: the conic structure of a complex analytic set germ (README §4.2, `conicStructure`),
+  and Milnor's theorem on the finite CW type of the Milnor fibre of a holomorphic germ, read in a
+  chart (README §4.3, `milnorFibre_finiteCWType`), so that its Euler
   characteristic `TauCeti.eulerChar` is defined.
 
 Not statable at the pins:
@@ -44,10 +44,11 @@ Not statable at the pins:
   the existence and uniqueness of the microdifferential algebroid of a complex contact manifold,
   the local existence of quantized contact transformations, the uniqueness of the WKB algebroid
   of a holomorphic symplectic manifold, and the comparison of holonomy with algebraic `D`-modules.
-  The pins have no holomorphic cotangent bundle, no projectivization of a holomorphic vector
-  bundle, no complex contact structure, no sheaf of microdifferential operators and no stack of
-  `ℂ`-linear categories (algebroid); Mathlib's `CategoryTheory.Pseudofunctor.IsStack` carries no
-  linear structure.
+  The pins have the cotangent bundle of a manifold (Tau Ceti's `TauCeti.CotangentBundle`, which for
+  a complex model is `T*X`), but no projectivization of a holomorphic vector bundle, no complex
+  contact structure (Tau Ceti's contact distributions are real), no sheaf of microdifferential
+  operators and no stack of `ℂ`-linear categories (algebroid); Mathlib's
+  `CategoryTheory.Pseudofunctor.IsStack` carries no linear structure.
 * Layer 4, Milnor's fibration theorem in its three forms and the independence of the
   diffeomorphism types of the link, of its contact structure and of the Milnor fibre (README
   §§4.2–4.4): they assert smooth local triviality and diffeomorphisms of level sets and of
@@ -172,8 +173,9 @@ def boundedDomainAlgebra {n : ℕ} (D : Set (EuclideanSpace ℂ (Fin n))) :
   algebraMap_mem' c := ⟨fun _ => c, differentiableOn_const c, fun x => by simp⟩
 
 /-- README §3.5: for a bounded domain `D ⊆ ℂⁿ` with `n ≥ 1`, the Shilov boundary of `A(D)` lies in
-the topological boundary `∂D`, by the maximum modulus principle (Kim, *Rationality of proper
-holomorphic maps between bounded symmetric domains of the first kind*, §§1 and 2.1). -/
+the topological boundary `∂D`, by the maximum modulus principle. (Kim, *Rationality of proper
+holomorphic maps between bounded symmetric domains of the first kind*, §§1 and 2.1, uses the name
+Shilov boundary for the closed boundary orbit of a bounded symmetric domain.) -/
 theorem shilovBoundary_boundedDomainAlgebra_subset_frontier {n : ℕ} (hn : 1 ≤ n)
     {D : Set (EuclideanSpace ℂ (Fin n))} (hDo : IsOpen D) (hDc : IsConnected D)
     (hDb : Bornology.IsBounded D) :
@@ -183,11 +185,12 @@ theorem shilovBoundary_boundedDomainAlgebra_subset_frontier {n : ℕ} (hn : 1 �
 
 /-! ## Layer 4: Isolated hypersurface singularities, links and Milnor fibrations -/
 
-/-- README §4.2, Milnor's conic structure theorem: let `V ⊆ ℂᴺ` be the common zero set of finitely
-many functions holomorphic near `0` and vanishing at `0`. For every small `ε > 0` there is a
-homeomorphism of the closed ball `B̄_ε` onto itself carrying `V ∩ B̄_ε` onto the cone over the
-link `L = V ∩ S_ε`, the union of `0` and the segments from `0` to the points of `L` (Seade, *On
-Milnor's fibration theorem and its offspring after 50 years*, Theorem 3.2 (2)). -/
+/-- README §4.2, the conic structure theorem (Milnor for an isolated singular point,
+Burghelea–Verona in general): let `V ⊆ ℂᴺ` be the common zero set of finitely many functions
+holomorphic near `0` and vanishing at `0`. For every small `ε > 0` there is a homeomorphism of the
+closed ball `B̄_ε` onto itself carrying `V ∩ B̄_ε` onto the cone over the link `L = V ∩ S_ε`, the
+union of `0` and the segments from `0` to the points of `L` (Seade, *On Milnor's fibration theorem
+and its offspring after 50 years*, Theorems 3.1 and 3.2 (2)). -/
 theorem conicStructure {N k : ℕ} (g : Fin k → EuclideanSpace ℂ (Fin N) → ℂ)
     (hg : ∀ i, AnalyticAt ℂ (g i) 0) (hg0 : ∀ i, g i 0 = 0) :
     ∃ ε₀ > 0, ∀ ε, 0 < ε → ε ≤ ε₀ →
