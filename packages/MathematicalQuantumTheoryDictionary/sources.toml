@@ -130,7 +130,7 @@ venue = "Memoirs of the American Mathematical Society 254 (2018), no. 1213, vi +
 doi = "10.1090/memo/1213"
 arxiv = "1503.01260v4"
 locator_scheme = "section"
-locator = "§3.1, (14); §3.2, Proposition 3.2 and Theorem 3.4; §3.3, (1)–(7), (36)–(38), (42)–(44); §4, the paragraph after Corollary 4.11 (VOA antilinear automorphisms); §5.1, Definition 5.2, Propositions 5.1 and 5.3, (86); §6, (100), (105)–(111), (114), Definition 6.7, Theorem 6.8"
+locator = "§3.1, (14), Remark 3.1 and the sentence after it; §3.2, Proposition 3.2 and Theorem 3.4; §3.3, (1)–(7), (36)–(38), (42)–(44); §4, the paragraph after Corollary 4.11 (VOA antilinear automorphisms); §5.1, Definition 5.2, Propositions 5.1 and 5.3, (86); §6, (100) and the remark after it, Corollary 6.2, (105)–(111), (114), Definition 6.7, Theorem 6.8"
 url = "https://arxiv.org/abs/1503.01260v4"
 fetched_from = "https://arxiv.org/pdf/1503.01260v4"
 fetched_at = "2026-12-22T09:42:46Z"
@@ -139,7 +139,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v4"
-cited_for = ["§4.1 (Möb, positive energy)", "§4.2 (nets)", "§4.3 (tensor products)", "§4.7 (split property)", "§4.8 (strong additivity)", "§4.9 (μ-index)", "§4.10 (complete rationality)", "§5.1 (unitary VOAs)", "§5.2 (energy bounds, smeared vertex operators)", "§5.3 (strongly local VOAs and their nets)"]
+cited_for = ["§4.1 (Möb, positive energy)", "§4.2 (nets)", "§4.3 (tensor products)", "§4.4 (irreducibility of the vacuum representation)", "§4.7 (split property)", "§4.8 (strong additivity)", "§4.9 (μ-index)", "§4.10 (complete rationality)", "§5.1 (unitary VOAs)", "§5.2 (energy bounds, smeared vertex operators)", "§5.3 (strongly local VOAs and their nets)"]
 
 [[source]]
 id = "KLM01"
@@ -329,3 +329,21 @@ status = "certified"
 accessed = "2026-12-22"
 version_note = "arXiv v3"
 cited_for = ["§1.1 (Pekar energy at coupling α)", "§2.1 (Fröhlich Hamiltonian: standard and strong-coupling forms, form definition, scaling)"]
+
+[[source]]
+id = "Hiai20"
+authors = "Fumio Hiai"
+title = "Concise lectures on selected topics of von Neumann algebras"
+year = 2020
+arxiv = "2004.02383v1"
+locator_scheme = "theorem"
+locator = "Proposition 8.6 and Theorem 8.7 (p. 71), Theorem 8.10, Lemma 8.14, Proposition 9.6 (p. 86)"
+url = "https://arxiv.org/abs/2004.02383v1"
+fetched_from = "https://arxiv.org/pdf/2004.02383v1"
+fetched_at = "2026-12-24T18:14:06Z"
+sha256 = "a287a32777b854ad635349f1c4b0988111df90ca5d65d7bbcf5d904fef66790c"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-24"
+version_note = "arXiv v1"
+cited_for = ["Exact supplier contracts, Subfactors §2.7 (composite weights of the supplier addition)"]
