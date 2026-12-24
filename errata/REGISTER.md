@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15953 mistakes recorded on the board: 8942 misprints, 4208 errors, 2277 gaps, 526 unparsed bullets.
+15960 mistakes recorded on the board: 8943 misprints, 4208 errors, 2283 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2107,6 +2107,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Bar95
 
+- **Gap** at Corollary 7.4, printed page 20: the source says the count 8(n − 5) follows from Lemma 7.2 applied with m1 = ⌈n/2⌉ and m2 = n − m1 − 1; it should be noted that for n = 7 this gives m2 = 2, outside Lemma 7.2, and 18 gates, while another split gives 16; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
 - **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m1 = ⌈n/2⌉ and m2 = n − m1 − 1, which at n = 7 gives m2 = 2 and 18 Toffoli gates; it should be split as m = 3 at n = 7, giving the stated 16; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
 - **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m1 = ⌈n/2⌉ and m2 = n − m1 − 1, which at n = 7 gives 2·8 + 2·1 = 18 Toffoli gates; it should be split so that both kinds of gate have three controls at n = 7, giving the stated 16; affects the proof. Found by ControlledPermutationNetworks (#44363 at 686ae99, 2026-12-24, claude fable).
 - **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m₁ = ⌈n/2⌉ and m₂ = n − m₁ − 1 and applies Lemma 7.2 to both; it should be split n = 7 as 3 and 3, since m₂ = 2 lies outside Lemma 7.2 and that split gives 18 gates, not 16; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
@@ -10429,6 +10430,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at Théorème 2.4(a), printed page 31: the source says the adjacent-index inequality includes l=k; it should be stop at l=k−1 because λ_(k+1) is undefined; affects a stated result. Found by DynamicalDegreesOfRationalMaps (#12938 at ec0e4c6, 2026-11-11, codex gpt-6-astra).
 - **Misprint** at Théorème 2.4(a), printed page 31 (PDF page 33), line 1180: the source says the adjacent-index inequality includes l=k; it should be stop at l=k−1, since λ_(k+1) is undefined; affects a stated result. Found by DynamicalDegreesOfRationalMaps (#12938 at 27dbb08, 2026-11-10, codex gpt-6-astra).
 
+## Gui26
+
+- **Gap** at §2.1, property (4): the source says every local algebra of a net satisfying (a)–(e) is a type III factor; it should be except the trivial net on a one-dimensional space, which satisfies (a)–(e); affects nothing. Found by MathematicalQuantumTheoryDictionary (#44741 at 813fb2e, 2026-12-24, claude fable).
+
 ## Guionnet–Jones–Shlyakhtenko
 
 - **Misprint** at §2.1, Remark 2, printed p.5 (Guionnet–Jones–Shlyakhtenko line 217): the source says the circle parameter δ belongs to the Jones index set; it should be δ∈{2cos(π/n):n≥3}∪[2,∞); δ² belongs to the printed set; affects a stated result. Found by Subfactors (ERRATA-Subfactors at 7b88277, 2026-10-24, codex gpt-6-astra).
@@ -17568,6 +17573,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Sellke24
 
+- **Misprint** at §1, the Hamiltonian displayed before (1.1): the source says the coupling function is `√α/|k|`; it should be `√α/(π|k|)` for the path measure (1.2), by the kernel computation of Dybalski–Spohn (2.6)–(2.7); affects nothing. Found by MathematicalQuantumTheoryDictionary (#44741 at 813fb2e, 2026-12-24, claude fable).
 - **Misprint** at §1, the Hamiltonian displayed before (1.1), printed p. 1: the source says the coupling function is `|k|⁻¹` with strength `√α`; it should be carry the constant for which the path weight is `α` times the double integral of (1.2), namely `(√2π|k|)⁻¹` with strength `√(2α)`; affects nothing. Found by MathematicalQuantumTheoryDictionary (#43685 at 37fe561, 2026-12-23, claude fable).
 - **Gap** at §1, the displayed Hamiltonian and (1.2): the source says the Hamiltonian with coupling `√α/|k|` has the path weight `exp(αI_T)`; it should be `exp(π²αI_T)` for that coupling, or the coupling `(√2π|k|)⁻¹` of Dybalski–Spohn (1.1) with weight `exp((α/2)I_T)`; affects nothing. Found by MathematicalQuantumTheoryDictionary (#44741 at 3195b49, 2026-12-24, claude fable).
 - **Gap** at §1, the displayed Hamiltonian and (1.2): the source says the Hamiltonian with coupling `√α/abs(k)` has the two-sided path weight with coefficient `α`; it should be the coupling `(√2πabs(k))⁻¹` of Dybalski–Spohn, whose two-sided weight has coefficient `α/2`; affects nothing. Found by MathematicalQuantumTheoryDictionary (#44741 at 813fb2e, 2026-12-24, claude fable).
@@ -18227,10 +18233,14 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## SPMH03
 
 - **Gap** at Lemma 20 and the paragraph before it, printed p. 11: the source says the pair κ₀ of transpositions is made by 8(n − 5) Toffoli gates, by Barenco et al., Corollary 7.4, for every n; it should be treat n = 4, 5, 6 apart, the corollary assuming n ≥ 7 and the count being 0 at n = 5; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
+- **Gap** at Lemma 20, p. 11: the source says the standard pair costs 8(n − 5) Toffoli gates by Barenco et al., Corollary 7.4, for all n; it should be restrict that count to n ≥ 7 and treat n = 4, 5, 6 apart; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
 - **Gap** at Lemma 20, printed p. 11: the source says the Toffoli word for the standard pair of transpositions is taken from Barenco et al., Corollary 7.4, which is stated for n ≥ 7; it should be give the word for the smaller numbers of wires as well; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
+- **Gap** at Lemma 20, printed page 11: the source says the pair of transpositions is T-constructible by the count of Barenco et al., Corollary 7.4; it should be noted that this corollary assumes n ≥ 7, so n = 4, 5, 6 need separate words; affects the proof; Source independence: 14 passages compared with 5 sources, none shared; largest share OAI26lib, about 27 of 57 locators; contents compared with OAI26lib (the files of its Lookup folder) and with the section list of SPMH03: independent Research link: Layer 4 states the generation theorem of Shende, Prasad, Markov and Hayes (2003) and Layer 3 the borrowed-bit constructions of Barenco et al. (1995); Layer 5 is the Beneš network as in Kannan (2005) and Pippenger (1992); Layers 6–7 are the lookup tables of the OpenAI formal library; README sources and the texts read. Scope: in scope by a maintainers' decision — decision 1 ("Roadmaps whose headline targets and central notions are carried by one of two formal Lean developments"): it meets the published-mathematics test for the tables of Layers 6–7, carried only by openai/math (Lookup). Field: combinatorics and group theory of permutations. Generation, borrowed bits and networks: IEEE Trans. CAD 22(6) 2003, Phys. Rev. A 52 1995, IEEE Trans. Computers 54(5) 2005, venues as the arXiv listings give them. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
 - **Gap** at Theorem 31, printed p. 16, as used in Theorem 33, p. 17: the source says the normal form for n = 3 and n > 4 and then uses it for every n > 3; it should be also prove the case n = 4; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
+- **Gap** at Theorem 33, p. 17: the source says its proof uses the three-block form of Theorem 31 for every n > 3; it should be treat n = 4 separately, since Theorem 31, p. 16, is stated for n = 3 and n > 4 only; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
 - **Gap** at Theorem 33, printed p. 17: the source says the proof uses the T|C|T form for every n > 3, while Theorem 31 (p. 16) provides it only for n = 3 and n > 4; it should be treat n = 4 separately; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
 - **Gap** at Theorem 33, printed p. 17: the source says the proof uses the three-block form for every n > 3, while Theorem 31 (p. 16) provides it only for n = 3 and n > 4; it should be treat n = 4 separately; affects the proof. Found by ControlledPermutationNetworks (#44363 at 686ae99, 2026-12-24, claude fable).
+- **Gap** at Theorem 33, printed page 17: the source says for n > 3 a zero-fixing permutation is T|C|T-constructible exactly when even, citing Theorem 31; it should be said that Theorem 31 covers only n = 3 and n > 4, so n = 4 needs its own argument; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
 
 ## spruck2005
 
