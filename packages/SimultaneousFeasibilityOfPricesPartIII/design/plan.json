@@ -1,0 +1,918 @@
+{
+ "roadmap": "SimultaneousFeasibilityOfPricesPartIII",
+ "title": "Simultaneous feasibility of prices, part III",
+ "parent": "SimultaneousFeasibilityOfPrices",
+ "summary": "Part III of the simultaneous-feasibility family, serving the inventory theorem (SimultaneousFeasibilityOfPricesPartII) applied to the wallet bank of a ready expedition (SimultaneousFeasibilityOfPricesPartIV) on the way to ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness: relabelling, thawing and the bounce of traces; machines, expeditions, readiness and quotes; stages of tickets and their soundness under every supply; values and the wallet of a stage; the translator calculus, the reverse estimate for every working machine and the triangle; cuts and deals; the twelve laws at the wallet of every state and the empty state.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Relabelling, thawing and the bounce of traces",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Trace.relabel",
+     "statement": "For a permutation π of roots and a trace τ, π·τ (roots π(roots τ), rows pulled back along π with fees kept, earnings of τ) is an action commuting with start, enlargement and steps; bills of π·τ on πc for π*T equal bills of τ on c for T, so limits, q at every mode, p, gains and H are invariant (H_(π·τ)(π*X; f∘π) = H_τ(X; f)); valid, good, discounts, appending and knowledge transfer; if the rows are based on roots τ, π·τ depends only on π on roots τ and π·τ = τ when π fixes roots τ.",
+     "hypotheses": [
+      "π a permutation of roots",
+      "τ a trace",
+      "(d): the rows of τ based on roots τ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Relabel.lean (perm, perm_mul, bill_perm, q_perm, p_perm, H_perm, gain_perm, perm_step, perm_start, perm_enlarge, Supported.fixed, Valid.perm, Good.perm, Discount.perm, May.perm, Knows.perm)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:ActivationOfProjectedProducts §2.5",
+      "roadmap:ActivationOfProjectedProducts §3.6",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.10",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12"
+     ],
+     "api": [
+      {
+       "name": "relabel_mul",
+       "role": "action",
+       "statement": "(πσ)·τ = π·(σ·τ) and 1·τ = τ"
+      },
+      {
+       "name": "relabel_start",
+       "role": "compatibility",
+       "statement": "π·start(s) = start(πs), π·(τ + s) = π·τ + πs"
+      },
+      {
+       "name": "relabel_step",
+       "role": "compatibility",
+       "statement": "π·(τ.step(A, B)) = (π·τ).step(π*A, π*B)"
+      },
+      {
+       "name": "H_relabel",
+       "role": "invariance",
+       "statement": "H_(π·τ)(π*X; f∘π) = H_τ(X; f)"
+      },
+      {
+       "name": "relabel_fixed",
+       "role": "characterisation",
+       "statement": "rows based on roots τ and π fixing roots τ give π·τ = τ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "action direction",
+       "kind": "non-example",
+       "statement": "3-cycle π of roots of rate log 2: π·start{r} = start{r′}, H of r∘π at r′@0 is log 2 ≈ 0.693147; pulling back along π⁻¹ instead pairs start{r′} with r″, not live there"
+      },
+      {
+       "name": "fixed roots",
+       "kind": "degenerate",
+       "statement": "π fixing s pointwise gives π·start(s) = start(s); πs ≠ s (a root of s sent outside s) changes the roots; π permuting s within itself (a transposition of two roots of s of one colour) still gives π·start(s) = start(πs) = start(s), as a motion (4.11(a)) fixes a trace while exchanging tickets"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "Trace.thaw",
+     "statement": "Let τ be good for an exact X. (a) If start(roots τ) bids x cold for ρ(roots τ, 0) + X then p_τ(X) ≤ x. (b) If f is live at X, H_τ(X; f) ≤ H_(start(roots τ))(ρ(roots τ, 0); f). (c) If s ⊆ roots τ and f is live at ρ(s, 0) on start(s), H_τ(X; f) ≤ H_(start(s))(ρ(s, 0); f).",
+     "hypotheses": [
+      "τ good for the exact test X",
+      "(b): f live at X",
+      "(c): s ⊆ roots τ, f live at ρ(s, 0) on start(s)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Thaw.lean (bill_pre, Good.thaw, Good.H_start, Good.H_origin)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:ActivationOfProjectedProducts §3.6",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "thawing is strict",
+       "kind": "non-example",
+       "statement": "τ = step of start{r} at (r@1, 0), e(r) = log 2: H_τ(0; r) = 0 < log 2 = H_(start{r})(r@0; r)"
+      },
+      {
+       "name": "start trace",
+       "kind": "degenerate",
+       "statement": "τ = start(s), X = ρ(s, 0): both sides of (b) agree"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "Trampoline.bounce",
+     "statement": "Trampolines (four appending clauses copy/forward/up/down at fees c, ε, ε, ε and the activation bound c ≤ H_(start{f,z})(z + f; y_z) + ℓ). (a) Joint move: cold bids u for A + x + f@m + y@(1 + b) + z and v for A@0 + x + f + z@1 give a bid u + c + ε + v + ε for A + x@1 + f@m + z@1 + y_z@(2 + b). (b) A trampoline gives the bounce with err = ℓ + 3ε: p_τ(A + x@1) + m·rate(fuel) ≤ p_(τ+{f})(A + x + f@m + y@(1 + b)) + ℓ + 3ε for τ omitting the root of f and τ good for A + x.",
+     "hypotheses": [
+      "X, Y abelian groups",
+      "f a seat of fuel, p a station with alphabet X",
+      "the trampoline clauses in every trace",
+      "(b): root of f not in roots τ, τ good for A + x"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LX/Trampoline.lean (Trampoline, Bounce), LX/Bounce.lean (joint, bounce)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [
+      {
+       "name": "Trampoline",
+       "role": "definition",
+       "statement": "the six clauses of a trampoline"
+      },
+      {
+       "name": "Bounce",
+       "role": "definition",
+       "statement": "the bounce of (f, x, y, m, b, err)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "bounce arithmetic",
+       "kind": "computation",
+       "statement": "(u + c + ε + e′ + ε) + (−m·e − e′ + ε) = u + c + 3ε − m·e; at u = 2, c = 1, ε = 0.1, e′ = 0.5, m = 3, e = 0.2 both are 2.7"
+      },
+      {
+       "name": "second stitch depths",
+       "kind": "computation",
+       "statement": "1 ≤ 1 + 0, 0 ≤ 1 − 1, 0 ≤ m − m, 1 ≤ (2 + b) − (1 + b) hold with equality"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Machines, expeditions and readiness",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "Machine",
+     "statement": "A machine on a grid: Typed(α, x), dummy stations, a fuel station, a delay and the translator T(f, α, x); Works = clauses (1)–(11); Forward(α, c): T(f, α, x)@(t + b) may be appended to x@t + f@(delay·b) at fee (|t| + |b|)·c; Active(α, c): vol α ≤ H_(start{f,z})(z + f; T(f, α, z)) + c for seats f of fuel and z of dummy(α) with different roots.",
+     "hypotheses": [
+      "g a grid of SimultaneousFeasibilityOfPrices §1.1(a)",
+      "E an environment"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Machine.lean (Machine, Works, Forward, Active)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:ActivationOfProjectedProducts §1.2",
+      "roadmap:ActivationOfProjectedProducts §3.6",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12"
+     ],
+     "api": [
+      {
+       "name": "Machine.Works",
+       "role": "predicate",
+       "statement": "clauses (1)–(11)"
+      },
+      {
+       "name": "Machine.Forward",
+       "role": "predicate",
+       "statement": "forward propagation at fee c per unit of |t| + |b|"
+      },
+      {
+       "name": "Machine.Active",
+       "role": "predicate",
+       "statement": "activation lower bound at a dummy seat"
+      }
+     ],
+     "tests": [
+      {
+       "name": "capacity at equal depths",
+       "kind": "degenerate",
+       "statement": "s = t gives fee 0, true for every x"
+      },
+      {
+       "name": "zero translator",
+       "kind": "non-example",
+       "statement": "T ≡ 0 satisfies Forward(α, 0) but Active(α, c) fails for c < vol α"
+      },
+      {
+       "name": "identity translator",
+       "kind": "non-example",
+       "statement": "T = id satisfies Active(α, 0) (H = vol α on start{f, z}) but Forward(α, c) at t = 0, b = 1 needs c ≥ vol α"
+      }
+     ]
+    },
+    {
+     "id": "2.5",
+     "kind": "definition",
+     "name": "Expedition",
+     "statement": "An expedition for E and a palette P: a machine on P's grid, an injection place of clock places into finite places of E's field matching hot ports, a shared root y, a real leak, and for each catalog slot s a type Base(s), a station raw(s) and signals issue_s(x) : Ω → Sym(s). mode, spent(τ) = Σ ht(roots) − Σ_v wt(v)·earned(place v), fresh lots and label_c(z), and Pay(τ, G, d, c): L·H_τ(G; x) − 2L·𝔼_t H_(τ+roots z)(G + z; d.test_t(x, label z)) − S_d − c ≤ spent(τ) for typed live x and fresh lots z off roots τ.",
+     "hypotheses": [
+      "E an environment, P a palette"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Expedition.lean (Expedition, mode, spent, Fresh, label, Pay), IPC/TestCast.lean"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "mathlib:Finset.expect",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:ActivationOfProjectedProducts §1.1",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:ActivationOfProjectedProducts §3.6",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12"
+     ],
+     "api": [
+      {
+       "name": "Expedition.spent",
+       "role": "definition",
+       "statement": "spent height of a trace"
+      },
+      {
+       "name": "Expedition.Pay",
+       "role": "predicate",
+       "statement": "cash condition on a trace"
+      }
+     ],
+     "tests": [
+      {
+       "name": "spent of start{y}",
+       "kind": "computation",
+       "statement": "spent(start{y}) = ht(y)"
+      },
+      {
+       "name": "Pay at the empty coupon list",
+       "kind": "degenerate",
+       "statement": "for a working machine and τ good for G, Pay(τ, G, empty product, 0) iff spent(τ) ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "definition",
+     "name": "Expedition.Ready",
+     "statement": "Readiness: (1) wt(v) = 1/[K : ℚ]; (2) Works; (3) Forward(α, dust) and (4) Active(α, fee(vol α)) for vol α ≤ H; (5) ht(y) = 0; (6) leak ≥ 0; (7) ht(raw s)/Z ≤ cost(s); (8) rate(raw s) = rate(s); (9) issue_k typed; (10) issue_s(π·x) = issue_s(x)∘π for π fixing y; (11) x = r∘issue_s(x); (12) issue_s(x) live at x + y; (13) issue_s(x)@t appended to x@t + y at fee |t|·dust; (14) issue_s(x) appended to x + y@(−1) at fee leak; (15) absorption on start{y, x, z, f}; (16) cash: Pay(τ, y + side, Πl, Σ fee(vol src)) for at most H accepted coupons, nonnegative earnings, y ∈ roots τ, τ good for y + side.",
+     "hypotheses": [
+      "D an expedition"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Expedition.lean (Ready); RankCircuits/DeskTheory/API.lean (wt)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "scale inequalities",
+       "kind": "computation",
+       "statement": "fee(u) ≥ dust for u ≥ 0 gives fee + 6·dust ≤ 7·fee; G > 7 gives 3·err + 7·fee ≤ G·(err + fee); at err = 0.1, fee = 0.01: 0.37 ≤ 0.77"
+      },
+      {
+       "name": "(13) at t = 0",
+       "kind": "compatibility",
+       "statement": "(13) at t = 0 follows from (12)"
+      }
+     ]
+    },
+    {
+     "id": "2.7",
+     "kind": "definition",
+     "name": "Expedition.Quote",
+     "statement": "Reads(τ, p, v, side, base, c, x): for all s, t, T = ỹ + side + (reveals_c(s) + t) pulled back along x is valid for τ at mode(v) and p(c, v, s, t) = q_τ(mode v, T) − base. Quote(m, p): (fresh) and (realization) as in the README; extra(m) = {p : Quote(m, p)}.",
+     "hypotheses": [
+      "D an expedition, m a menu, p a table on the token catalog"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Expedition.lean (Reads, type, Quote, extra)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:ActivationOfProjectedProducts §3.7"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "cold bound on start{y}",
+       "kind": "computation",
+       "statement": "p(y@(−1)) = −e(y) ≤ −e(y) + H·leak when leak ≥ 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Stages of tickets and their soundness",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "definition",
+     "name": "Expedition.Stage",
+     "statement": "Tags, tickets, boxes, tray, sites, owned and typed tickets, buy(s, x) and fresh tickets, supplies off a root set; stages (τ, box, ink) with base, foot, plus, opens, shelf, slide, stress; Safe, Symmetric, Linear, Absorbs, Sound, State; draws, stock, Enough. Draws of l ⊔ l′ are exactly pairs of draws with disjoint boxes; components of draws of indexed products have disjoint boxes; sums over box(x) are sums over indices.",
+     "hypotheses": [
+      "D an expedition"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Stage.lean, IPC/Box.lean, IPC/Draw.lean, IPC/Stock.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12"
+     ],
+     "api": [
+      {
+       "name": "Draw.pair",
+       "role": "constructor",
+       "statement": "draws with disjoint boxes pair to a draw of l ⊔ l′ with the union box"
+      },
+      {
+       "name": "Draw.unpair",
+       "role": "characterisation",
+       "statement": "every draw of l ⊔ l′ is a pair"
+      },
+      {
+       "name": "Draw.nth",
+       "role": "components",
+       "statement": "components of a draw of Π_i l_i have pairwise disjoint boxes"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty stage",
+       "kind": "degenerate",
+       "statement": "(start{y}, ∅, 0) is safe, vacuously symmetric/linear/absorbing, p(y@(−1)) = −e(y): a state"
+      },
+      {
+       "name": "absorption only for distinct tickets",
+       "kind": "non-example",
+       "statement": "soundness asks absorption of distinct tickets; one ticket against itself is not asked"
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Expedition.Stage.spectate",
+     "statement": "For D ready: (a) opening is a preorder enlarging box and roots; supplies closed under subsets and disjoint unions; opening keeps non-native shelves; availability iff Enough, with common openings. (b) fresh tickets: location's signal a function of the ticket's, liveness at y + location, leak bound, ht(location) ≤ toll. (c) spectators: τ + sites a good for X + tray a with the same p, q at every mode, gains, H and steps. (d) spent(τ + sites a) ≤ spent(τ) + Σ toll; safety and the stress bound of S.plus(a). (e) slides and the stress are good; τ + {f} good for foot + f; v − T(f, α, u) live at foot + f.",
+     "hypotheses": [
+      "D ready",
+      "a a supply off roots τ",
+      "(c): τ good for X, y ≤ X",
+      "(e): S safe"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Opens.lean, IPC/Stock.lean (availability, Opens.bridge), IPC/Spectate.lean, IPC/Cargo.lean"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5",
+      "target:2.6",
+      "target:3.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.10",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [
+      {
+       "name": "availability",
+       "role": "characterisation",
+       "statement": "some opening contains a draw of l iff the box is enough for l"
+      }
+     ],
+     "tests": [
+      {
+       "name": "availability needs owned tickets",
+       "kind": "non-example",
+       "statement": "one ticket at a non-native port is not enough for two copies; supplies add only native tickets"
+      },
+      {
+       "name": "fresh spectator",
+       "kind": "computation",
+       "statement": "on start{y} with one fresh ticket, p(y + issue_s(x)) = p(y@0) = 0"
+      }
+     ]
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Expedition.Stage.State.opens",
+     "statement": "If D is ready, S is a state and S opens T, then T is sound.",
+     "hypotheses": [
+      "D ready",
+      "S a state",
+      "S opens T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Cargo.lean (Safe.linear_fresh, Safe.absorb_fresh), IPC/Symmetry.lean (State.opens)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.6",
+      "target:3.8",
+      "target:3.9",
+      "mathlib:Equiv.Perm.exists_extending_pair",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fresh linearity only for |t| ≤ 1",
+       "kind": "computation",
+       "statement": "t·r + |t|·dust ≤ t·r + dust for |t| ≤ 1; at t = 2 the bound exceeds by dust"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Values, wallets of stages and the translator calculus",
+   "targets": [
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "Expedition.Stage.State.value",
+     "statement": "(a) motions, switches, sending; at a symmetric stage two draws of one lot in the box are sent to each other by some π, and π*base(box z) = base(box w). (b) value_S(w) by Hilbert's choice among w(T, x) over openings T and draws x in T.box when S.box is enough, else 0; coherence (stability and equality). (c) If D is ready, S a state, w coherent, S opens T and x a draw of l in T.box, then value_S(w) = w(T, x).",
+     "hypotheses": [
+      "(a): S symmetric, draws in S.box",
+      "(c): D ready, S a state, w coherent"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Orbit.lean (Sends, Symmetric.draw, Sends.base), IPC/Value.lean (value, Coherent, State.value)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:3.8",
+      "target:3.9",
+      "target:3.10",
+      "mathlib:Classical.epsilon",
+      "roadmap:ActivationOfProjectedProducts §5.12"
+     ],
+     "api": [
+      {
+       "name": "Stage.value",
+       "role": "definition",
+       "statement": "value of a function of stages and draws"
+      },
+      {
+       "name": "Coherent",
+       "role": "predicate",
+       "statement": "stability under openings and equality under sending"
+      }
+     ],
+     "tests": [
+      {
+       "name": "coherence needed",
+       "kind": "non-example",
+       "statement": "w(T, x) = #T.box takes values n and n + 1 at openings S.plus(∅), S.plus({x})"
+      },
+      {
+       "name": "junk value",
+       "kind": "degenerate",
+       "statement": "box not enough for l gives value 0"
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "Expedition.Stage.Model",
+     "statement": "read, film, watch, price, block, beam, wire_S, fuel(S), channel, the wallet of a stage, Model. At S Model T: (a) watches valid, cold blocks good, table entries are prices of watches, cold prices are p of blocks, junk 0 off availability, draws exist; (b) entropies full, proj, rate, diff, minusK, minusI as H at the foot; (c) wires as wire_T for every fresh fuel seat; (d) entropies of contexts with a fresh supply; (e) the calculus of films and beams.",
+     "hypotheses": [
+      "S Model T: D ready, S a state, S opens T"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Observe.lean, IPC/Beam.lean, IPC/Wire.lean, IPC/Entropy.lean, IPC/Core.lean, IPC/Fresh.lean, IPC/Play.lean, IPC/Redeem.lean, IPC/Split.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.4",
+      "target:3.8",
+      "target:3.9",
+      "target:3.10",
+      "target:4.11",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12"
+     ],
+     "api": [
+      {
+       "name": "Stage.wallet",
+       "role": "definition",
+       "statement": "shelf, ink, spent, table and wire of a stage"
+      },
+      {
+       "name": "Stage.Model",
+       "role": "predicate",
+       "statement": "D ready, S a state, S opens T"
+      }
+     ],
+     "tests": [
+      {
+       "name": "noop block",
+       "kind": "computation",
+       "statement": "watch of the noop block is the foot, priced 0"
+      },
+      {
+       "name": "wire into the empty shape",
+       "kind": "degenerate",
+       "statement": "at a safe stage and a fuel seat off roots τ, u′ − T(f, I, u) is constant and H of a constant at the foot foot + f is 0, so the wire is 0"
+      }
+     ]
+    },
+    {
+     "id": "4.13",
+     "kind": "theorem",
+     "name": "Expedition.Ready.reverse",
+     "statement": "For D ready: (a) negligible differences and the translator calculus; (b) the ready trampoline and H_τ(G; x) ≤ H_(τ+{f})(G + f; T(f, α, x)) + 7·fee(vol α) (and for differences) for vol α ≤ H; (c) the triangle H_τ(G; x − x′) ≤ H_τ(G; z − x) + H_τ(G; z − x′) + p_τ(A + z@(−1)) for A@0 = A, τ good for G = A + z, x, x′ live at A; (d) its translated form with 7·fee(vol α); (e) wire_S(f; u, v) ≤ Σ_j wire_S(f; u_j, v_j) over a finite product of shapes.",
+     "hypotheses": [
+      "D ready",
+      "(b), (d): vol α ≤ H, typed live signals, τ good for G, root of f not in roots τ",
+      "(c): A@0 = A, τ good for A + z, x, x′ live at A; (c) needs no hypothesis on D, its route using the price laws only, and holds for every trace of E",
+      "(e): S safe, u typed, u, v live at the foot"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Mist.lean, IPC/Split.lean, IPC/Reverse.lean (Ready.trampoline, Ready.reverse, Ready.reverse_diff), IPC/Triangle.lean (triangle), IPC/Diagonal.lean (Ready.triangle)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:2.6",
+      "target:3.9",
+      "target:4.12",
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [
+      {
+       "name": "Mist",
+       "role": "definition",
+       "statement": "negligible difference of signals"
+      }
+     ],
+     "tests": [
+      {
+       "name": "triangle needs liveness at A",
+       "kind": "non-example",
+       "statement": "seat w of rate log 2 on start{root w}, A = 0, z = w, x = 0, x′ = w: left side log 2 ≈ 0.693147, right side 0"
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "fee(v) + 6·dust ≤ 7·fee(v), equality at v = 0"
+      },
+      {
+       "name": "empty product",
+       "kind": "degenerate",
+       "statement": "empty index set: both sides of (e) are 0"
+      }
+     ]
+    },
+    {
+     "id": "4.13f",
+     "kind": "theorem",
+     "name": "Machine.reverse",
+     "statement": "Let the machine work, φ ≥ 0, ψ real, α a shape with Forward(α, φ) and Active(α, ψ), x typed on α, f a seat of fuel, |b| ≤ 1. (i) (f, dummy(α), x, T(f, α, x), (T(f, α, z))_z, delay·b, b, vol α, ψ, 2φ) is a trampoline. (ii) For x live at G, τ good for G and root f ∉ roots τ: H_τ(G; x) ≤ H_(τ+{f})(G + f; T(f, α, x)) + ψ + 6φ. (iii) The difference form for x, x′ typed and live. (iv) The translated triangle with ψ + 6φ. The ready forms 4.13(b), (d) are the case φ = dust, ψ = fee(vol α).",
+     "hypotheses": [
+      "the machine works",
+      "φ ≥ 0",
+      "Forward(α, φ) and Active(α, ψ)",
+      "x typed on α",
+      "|b| ≤ 1",
+      "(ii)–(iv): τ good for G, root of f not in roots τ, signals live at G (at A in (iv))"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Reverse.lean (Ready.trampoline, Ready.reverse: the ready forms; the general form is proved by the route written in 4.13)"
+     },
+     "prerequisites": [
+      "target:1.3",
+      "target:2.4",
+      "target:4.13",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ready case",
+       "kind": "compatibility",
+       "statement": "at φ = dust, ψ = fee(vol α) the error fee + 6·dust ≤ 7·fee recovers 4.13(b)"
+      },
+      {
+       "name": "count of ε",
+       "kind": "computation",
+       "statement": "three appending clauses at ε = 2φ give 6φ; copy's fee vol α is cancelled by Active"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Cuts, deals and the twelve laws at a state",
+   "targets": [
+    {
+     "id": "5.14",
+     "kind": "theorem",
+     "name": "Expedition.Cut.post",
+     "statement": "Cuts (take, give, prop, freeze) with keep, hold, foyer, tape, charge, rebate, post; feasible and sound cuts; sides; drafts; deals; receipts. (a) feasible: base_post(give) = base_T(take), foot of post = hold, spent(post) = spent(τ) − rebate; at safe T the foyer is ready for (freeze, hold), post safe, p_post(Y) ≤ p_τ(X) for tray(take) ≤ X and Y ≤ X + tray(give), the H form at the fuelled foot, stress and linearity kept, absorption kept for ready D. (b) sound cut at sound T with D ready: post sound; motions fixing prop and freeze pass to post. (c) feasibility, post and charge stable under sides. (d) drafts exist, with spent and ink bounds. (e) deals: post a state, wallets move by a receipt, spent drops by the rebate, mints, sides with further draws, Models along sides. (f) receipts and mints compose into moves and keep availability.",
+     "hypotheses": [
+      "as in the clauses (a)–(f); readiness only where named"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Cut.lean, IPC/Through.lean, IPC/Reflect.lean, IPC/Sides.lean, IPC/Draft.lean, IPC/Deal.lean, IPC/Receipt.lean"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.6",
+      "target:3.8",
+      "target:3.9",
+      "target:3.10",
+      "target:4.11",
+      "target:4.12",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.10",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12"
+     ],
+     "api": [
+      {
+       "name": "Cut.Feasible",
+       "role": "predicate",
+       "statement": "feasibility of a cut at a stage"
+      },
+      {
+       "name": "Cut.Sound",
+       "role": "predicate",
+       "statement": "soundness of a cut at a stage"
+      },
+      {
+       "name": "Receipt",
+       "role": "predicate",
+       "statement": "a move with the ink bound by blanks"
+      }
+     ],
+     "tests": [
+      {
+       "name": "idle cut",
+       "kind": "degenerate",
+       "statement": "(∅, ∅, ∅, 0): charge 0, rebate 0, spent(post) = spent(τ), foot of post = foot"
+      },
+      {
+       "name": "ink of composed receipts",
+       "kind": "computation",
+       "statement": "blanks(t) = 0 for a port without source; v.ink ≤ w.ink + blanks(l ⊔ m)"
+      }
+     ]
+    },
+    {
+     "id": "5.15",
+     "kind": "theorem",
+     "name": "Expedition.Stage.State.sound",
+     "statement": "Let D be ready. (a) For every state S, the wallet of S satisfies the twelve laws Sound(extra of D) of SimultaneousFeasibilityOfPrices §3.12(d). (b) The empty stage (start{y}, ∅, 0) is a state whose wallet has ink 0 and spent 0. A good wallet of D is the wallet of a state.",
+     "hypotheses": [
+      "D ready",
+      "S a state"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Stationary.lean (Stage.State.sound, empty_state, GoodWallet, Ready.start), IPC/Core.lean, IPC/Entropy.lean, IPC/Diagonal.lean, IPC/Split.lean, IPC/Redeem.lean, IPC/Honor.lean, IPC/Mask.lean"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "target:2.5",
+      "target:2.6",
+      "target:2.7",
+      "target:3.8",
+      "target:3.9",
+      "target:3.10",
+      "target:4.11",
+      "target:4.12",
+      "target:4.13",
+      "target:5.14",
+      "target:5.15c",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.9",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:ActivationOfProjectedProducts §2.3",
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.11"
+     ],
+     "api": [
+      {
+       "name": "GoodWallet",
+       "role": "definition",
+       "statement": "the wallet of a state"
+      }
+     ],
+     "tests": [
+      {
+       "name": "diag arithmetic",
+       "kind": "computation",
+       "statement": "2(rate + err) + (−rate + err) + 7·fee = rate + 3·err + 7·fee; at 1, 0.1, 0.01: 1.37 ≤ 1.77"
+      },
+      {
+       "name": "spent law",
+       "kind": "degenerate",
+       "statement": "cash at the empty list with x constant gives 0 ≤ spent"
+      }
+     ]
+    },
+    {
+     "id": "5.15c",
+     "kind": "theorem",
+     "name": "Expedition.empty_state",
+     "statement": "For every expedition D, ready or not, the empty stage (start{y}, ∅, 0) is a state, and its wallet has ink 0 and spent ht(y).",
+     "hypotheses": [
+      "D an expedition"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "IPC/Stationary.lean (empty, empty_state)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:3.8",
+      "target:4.12",
+      "roadmap:ActivationOfProjectedProducts §4.9"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty state",
+       "kind": "degenerate",
+       "statement": "spent = ht(y); 0 exactly when ht(y) = 0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.3",
+    "§2.5",
+    "§3.6",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.10",
+    "§4.11",
+    "§5.12",
+    "§5.13"
+   ],
+   "what": "environments, charts, stitching, traces, test values, bids, appending, knowledge, start traces and independent parts, steps, the entropy at a foot, permutations of roots and seats, fresh seats at depth t"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.3",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§2.9",
+    "§3.11",
+    "§3.12"
+   ],
+   "what": "grids, shapes, catalogs, tables, blocks and bundles, the scale, coupons and palettes, menus and extras, Same, wallets, moves and mints, the twelve laws and the wallet bank"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.6"
+   ],
+   "what": "reads, tests, pull-backs, determination and the order ≤"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§1.1"
+   ],
+   "what": "the order calculus on tests, clause (o)"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIV",
+   "what": "peel, produce, execute and the wallet bank of a ready expedition, on 1.3, 2.4–2.7, 3.8–3.10, 4.11–4.13, 5.14–5.15"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartII",
+   "what": "a translator machine that works and moves forward (1.3, 2.4)"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartV",
+   "what": "the trip of a play as a ready expedition (1.2, 2.5–2.7)"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartIV",
+   "what": "a triangle for covering signals, an instance of 4.13(c)"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "what": "comparisons naming readiness (2.6) and the triangle (4.13(c)–(d))"
+  }
+ ],
+ "gaps": []
+}
