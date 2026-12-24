@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-PrincipalDiagonalHopfLiftings~4",
+  "head": "6ecfeb49103b4a9cdb657b0ee9404275cf58ff06",
+  "pr": 6833,
+  "folder": "PrincipalDiagonalHopfLiftings",
+  "date": "2026-12-24",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 5,
+  "format_notes": 3,
+  "notes": "Full re-review. The four findings of the previous review are repaired. All 15 sampled targets checked against arXiv:1605.03113v4, 1509.01622v2, 1212.5279v2 and 1405.6681v1 at their printed locators (two page slips), and all 44 inventory rows; Bergman and Schauenburg not readable. 11 supplier citations resolved on main and at the open heads of the two unmerged suppliers. Dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with no warning and declares nothing (headlines not statable at the pins); the one form check that failed (no import line) is a format note. One P2: the distinguished pre-Nichols algebra is owned by the Nichols supplier's section 2.2 and differs from the last pre-Nichols quotient B_l when a Serre relation is hidden by a Cartan root power (type A2 at q=-1).",
+  "text": "83b896d47706ba42",
+  "supplier_gaps": "add"
+ }
+}
