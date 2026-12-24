@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-QuasiIsometries~12",
+  "head": "8f33da8310474a08d478d1a31587f23373a01998",
+  "pr": 6800,
+  "folder": "QuasiIsometries",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "incremental re-review of 74 changed lines since 667d896. Checked: the previous small correction and two format notes (all repaired); each changed passage recomputed on instances (second Milnor-Schwarz bound with max C 1, zero-distance cases of 2.2, 2.3, 4.2, finite generation in 5.2, free additive constant); cornulierHarpe16 Definitions 3.B.1 and 3.B.5 read at the text; five dictionary citations and the HyperbolicGroups consumer sentence resolved; Suggested.lean elaborates with 11 sorry warnings only (docstring change only); dependency check 0 problems, section check 0 findings, sign check 0 problems; nine flagged names set aside as library or proposed names. clayMargalit17 not readable.",
+  "text": "247dd67426d5d03f",
+  "supplier_gaps": "add"
+ }
+}
