@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetricPoincareInequalities~2",
+  "head": "5a4b1f14e4bdb2bedbbc6f4d8a8d1171f366af15",
+  "pr": 8467,
+  "folder": "MetricPoincareInequalities",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full second review at the head the first review read (no change in the folder); the first review had no finding and its three small corrections are restated. Seeded sample 1.1-4.12 checked against the arXiv texts of MN14, MNB, NS and KT (31 locators, all correct). Adversarial pass recomputed every statement, route constant and Check by hand or in exact arithmetic, including the 4.11 energies (25/18, 8/27, 1/18, 19/108) and eigenvalues (0.772393, 0.962324, 0.961940), which refute MN14 Lemma 8.3 at d2 = 1 and Lemma 8.6/Corollary 8.7 (source errata). Automatic checks rerun: dependency check 0 problems, section check 0 findings, no supplier gap, no change outside the folder. Suggested.lean elaborates with sorry the only warning (9); the one-tactic probe closes none. 20 supplier citations on main resolved; 47 library names found at the pins. Filed text: 12 sections, no departure. Scope line in the second form as a statement of fact (2.6(b) and 3.9(c) have no refereed source); a maintainer has decided the pull request is in scope, so the review was made in full.",
+  "text": "9d59cb4c4a555b67",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "5a4b1f14e4bdb2bedbbc6f4d8a8d1171f366af15",
+   "head": "a83062467a178d8c72a40e98ca31c9af7ac6991f",
+   "findings": 3,
+   "lines": 13,
+   "folders": [
+    "MetricPoincareInequalities"
+   ],
+   "corrections": true
+  }
+ }
+}
