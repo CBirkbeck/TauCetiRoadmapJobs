@@ -11,9 +11,9 @@ Prove `geometricExchange_involutive_map_pi`: if `ρ_k = ρ_i ρ_j`, the exchange
 involution of `ι → ℕ` and preserves the joint law of the `X_l`; so every finite composition of such
 exchanges is a bijection of the states preserving it. For three variables this says that
 `(x, y, z) ↦ (x − μ + z, y − μ + z, μ)`, `μ = min(x, y)`, preserves the law of independent
-geometric `(X, Y, Z)` with `ρ_Z = ρ_X ρ_Y` (T. Seppäläinen, *Lecture notes on the corner growth
-model*, 2009, Lemma 2.3, p. 11, in the form of the increments of last-passage times with boundary
-weights). Then prove the two consequences below.
+geometric `(X, Y, Z)` with `ρ_Z = ρ_X ρ_Y`; for ratios in `(0, 1)` this equality in law is
+T. Seppäläinen, *Lecture notes on the corner growth model*, 2009, Lemma 2.3, p. 11, in the form of
+the increments of last-passage times with boundary weights. Then prove the two consequences below.
 
 - *Sweeps.* Let `v_0, …, v_(l−1)`, `h_0, …, h_(m−1)` and `b_ik` (`i < l`, `k < m`) be distinct
   indices. If `ρ(h_k) = ρ(v_i) ρ(b_ik)` for all `i, k`, the composition of the exchanges at
@@ -30,7 +30,7 @@ weights). Then prove the two consequences below.
   times with the weights `z(b_ik)` and the boundary increments `z(h_k)` and `z(v_i)` (Seppäläinen,
   loc. cit., (2.19)–(2.21), pp. 10–11). In both cases `L(m, l) = P + ε Σ_k z(h_k) − Σ_i w_m(v_i)`.
 
-This is the discrete output theorem of a geometric queue in the form of sweeps, at the level of the
+This is the output property of a geometric queue in the form of sweeps, at the level of the
 states; it is a recursion of last-passage times, not Lindley's recursion of a queue.
 
 Route. The exchange preserves `z i + z k` and `z j + z k`, and its new minimum of the coordinates

@@ -25,11 +25,12 @@ Not statable at the pins:
   hydro engine: it lacks scenes, frames and the measure Λ on momentum spaces
   (PressureLawsAndTaggedPackets §§1.1 and 1.2), configurations, signals, tapes, splits, engines,
   inner data, their states and representatives (PressureLawsAndTaggedPacketsPartII §§1.2, 1.5, 2.6
-  and 3.10), and fleets with the condition Wet and their payoffs (ActivationOfProjectedProductsPartII
-  §4.14(d)); none of these is a carrier of the pinned Mathlib or Tau Ceti;
+  and 3.10); none of these is a carrier of the pinned Mathlib or Tau Ceti;
 * the yield estimate (README 3.14(f)): it lacks prices at a width, sector prices, devices, readers
-  and bills (ArithmeticTensorProductFormulaPartII Layers 3, 5 and 6) and fleets with Wet and their
-  payoffs.
+  and bills (ArithmeticTensorProductFormulaPartII Layers 3, 5 and 6).
+
+Both also use fleets with the condition Wet and their payoffs, which are simple definitions of this
+roadmap (README 2.18) and are not stated here, since no statable headline theorem uses them.
 -/
 
 @[expose] public section

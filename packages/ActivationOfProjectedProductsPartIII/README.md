@@ -10,9 +10,9 @@ Its headline theorems:
 - *The storm estimate.* Let 0 < q ≤ 1/10, 1 ≤ n ≤ q²l, a ≥ 1/q, b > 0 and l(a + b) ≤ mb. If independent geometric variables of mean a sit on the l·n mark slots and of mean b on the l·m node slots of a patch, the expected largest number of marks of a packing of routes is at least (1 − 20q)·l·n·a.
 - *The multinomial loss.* Let K be a field of characteristic 0 with a nonarchimedean absolute value |·|, k ≥ 0, M a real function on a finite set σ and ε > 0. For all large t, at the absolute value |·|^(k/t), every multinomial coefficient Π_s D(s)!/Π_i m_s(i)! of a register with #I copies and totals D(s) ≤ M(s)·t·#I has size at least exp(−ε·#I).
 
-ActivationOfProjectedProductsPartII supplies chunks, fleets, the condition Wet and payoffs; PressureLawsAndTaggedPacketsPartII configurations, tapes, engines, inner data, assets and the engines E_r; ArithmeticTensorProductFormulaPartII prices at a width, sector prices, devices and bills; PressureLawsAndTaggedPackets frames, cells and the measure Λ; and PadicFunctionalAnalysis, CompactOperators and QueueingNetworksAndReversibility each hold one general section that this roadmap rests on: distance attainment for weighted max-norms over any nonarchimedean valued field, the determinant bound with weights on rows and columns over an ultrametric ring, and the exchange of independent geometric variables with its stationary sweeps.
+PressureLawsAndTaggedPacketsPartII supplies configurations, tapes, engines, inner data, assets and the engines E_r; ArithmeticTensorProductFormulaPartII prices at a width, sector prices, devices and bills; PressureLawsAndTaggedPackets frames, cells and the measure Λ; the chunks, fleets, the condition Wet and payoffs, which belong to the subject of the planned ActivationOfProjectedProductsPartII, are defined here; and PadicFunctionalAnalysis, CompactOperators and QueueingNetworksAndReversibility each hold one general section that this roadmap rests on: distance attainment for weighted max-norms over any nonarchimedean valued field, the determinant bound with weights on rows and columns over an ultrametric ring, and the exchange of independent geometric variables with its stationary sweeps.
 
-Below, Layer 1 treats leading terms for an additive weight, weak compositions, registers and their integral tilts, pivot steps over a nonarchimedean field with the fixed-point and averaging argument, the rotation of registers and the multinomial loss; Layer 2 routes, route determinants, the geometric model of route packings with its sweeps and heights, the storm, the scalar case and tail domination; Layer 3 gases with their bills and the yield estimate, cages and the class of hydro engines, the hydro theorem, and a comparison with the manuscript.
+Below, Layer 1 treats leading terms for an additive weight, weak compositions, registers and their integral tilts, pivot steps over a nonarchimedean field with the fixed-point and averaging argument, the rotation of registers and the multinomial loss; Layer 2 routes, route determinants, the geometric model of route packings with its sweeps and heights, the storm, the scalar case and tail domination, with the chunks, fleets, wet rates and payoffs they are stated for; Layer 3 gases with their bills and the yield estimate, cages and the class of hydro engines, the hydro theorem, and a comparison with the manuscript.
 
 ## Conventions
 
@@ -27,12 +27,12 @@ Below, Layer 1 treats leading terms for an additive weight, weak compositions, r
   | §§6–12 | 2.6–2.12 | routes and the bonus; route determinants; geometric laws and sweeps; heights and packings; the storm; the scalar case; tail domination |
   | §§13–17 | 3.13–3.17 | gas devices; the yield estimate; cages and hydro engines; the hydro theorem; the manuscript |
 
-  The clauses 1.1(d) and 3.16(b) have no counterpart in that numbering.
+  The clauses 1.1(d) and 3.16(b) and the section 2.18 have no counterpart in that numbering.
 - **Counting and polynomials.** Logarithms are natural, #X is the number of elements of a finite set, and [l] = {0, …, l − 1}. ℕ^(σ) is the set of finitely supported exponent vectors on a set σ (Mathlib `Finsupp`), |a| = Σ_s a(s) the total degree and X^a the monomial; K[X_σ] is Mathlib's `MvPolynomial σ K`. linear_c(a) = Σ_s c_s·a(s) for c : σ → ℝ. A *weight* on σ is an additive map ℕ^(σ) → ℤ (1.1).
 - **Geometric laws.** For a ∈ ℝ, ρ(a) = max(a, 0)/(max(a, 0) + 1), and geom(a) is the law n ↦ (1 − ρ(a))·ρ(a)^n on ℕ, Mathlib's `ProbabilityTheory.geometricMeasure` with success probability 1/(max(a, 0) + 1). For a finite set I and A : I → ℝ, iid(A) is the product of the laws geom(A_i) on ℕ^I. A function f on a countable set has *mean* c under a law w if the family z ↦ w(z)·f(z) has sum c (Mathlib `HasSum`). Witness: ρ(1) = 1/2, ρ(3) = 3/4 and ρ(−1) = 0, so geom(−1) is the point mass at 0 and geom(1) gives 0, 1, 2 the masses 1/2, 1/4, 1/8.
 - **Exponentials.** exp(t) = e^t. The real parameter of a loss bound is written e, as in exp(−e) and exp(−e·#I); it is never the base of the exponential.
 - **The family's vocabulary, recalled.**
-  - *Chunks and fleets* (ActivationOfProjectedProductsPartII §4.14(d), the family's §14(d)). A chunk (l, m, n) has columns i < l, rows k < m and lanes j < n, slots x_ij and y_ki and entries (k, j). Positive rates R on its slots are *wet* at q, written Wet(R, q), if 0 < q ≤ 1/100 and, when n ≥ 1, either l = m = 1 and Σ_j R(x_0j) ≤ 4q·R(y_00) (the scalar case), or R ≡ α on the x-slots and R ≡ β on the y-slots with α, β > 0, n ≤ q²l and l(α + β) ≤ mβ (the matrix case). Its payoff is payoff(R, q) = (1 − 20q)·Σ_(i,j) R(x_ij). A fleet is a finite family of chunks, its slots and entries those of its chunks; it is wet if each chunk is, and its payoff for heights h is payoff(R, q, h) = Σ_k h_k·payoff_k(R, q).
+  - *Chunks and fleets* (2.18). Chunks (l, m, n) with their slots x_ij, y_ki and entries (k, j), fleets, wet rates Wet(R, q) with their scalar and matrix cases, and the payoffs payoff(R, q) and payoff(R, q, h) are defined in 2.18; they belong to the subject of the planned ActivationOfProjectedProductsPartII.
   - *Scenes and frames* (PressureLawsAndTaggedPackets §1.1). A frame F has momentum space M_F = ℝ ⊕ E, k₁ the first coordinate of k ∈ M_F, H the unit vector with H₁ = 1, and site_F : M_F → ℝ × Y; its cells form the least family containing M_F and ∅ and closed under the cut U ↦ U ∩ {⟨x, ·⟩ < c} with x ≠ 0 and c ≠ 0 whenever 0 ∈ U. Λ is the measure of PressureLawsAndTaggedPackets §1.2 on M_F and mass(U) = Λ(U). A *window* is a cell contained in {a < k₁ < b} for some 0 < a < b (PressureLawsAndTaggedPacketsPartIII §1.2(a)).
   - *Configurations and engines* (PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.5). Sites, core(r) = (r, 0), configurations on a finite nonempty set α of labels, signals (polynomials in variables X_r, r ∈ R, with coefficients functions α → L), the extras tap(z, p) and split(r, z, s), tapes, used(t), engines E(c, t) ∈ [−∞, ∞] over a set R of rows at a ring map v : K → L, and the tap bill tapBill(A, p) = ∫ max(0, prof_p − prof_A) dΛ of a book A and a pair p on M_F.
   - *The rows of the library.* R(S, L) is the disjoint union of a copy of ℕ with the disjoint union of ℕ, L and the set of sequences of splits on the sites of S; it is infinite, and for L = ℂ_p it is the set of row names of PressureLawsAndTaggedPacketsPartIII §1.3.
@@ -43,10 +43,10 @@ Below, Layer 1 treats leading terms for an additive weight, weak compositions, r
   - *Leading in pivot steps.* With A = B = 1 and wt(0) < wt(1) on ι = {0, 1}, the vectors that lead at 1 are e_1 alone, while those that lead at 0 are the x with x_0 = 1 and x_1 free: the condition binds the coordinates of smaller wt only (1.3).
   - *Priorities.* For the chunk (2, 2, 1), β = 2(2² + 1) = 10; the slot x_10 has priority 10⁰·1 = 1, y_11 has 10¹·1 = 10 and y_01 has 10²·1 = 100, while every slot of column 0 has priority 0 (2.7).
   - *West fences.* west(1) = (−H, −1) has side {k : ⟨−H, k⟩ < −1} = {k₁ > 1}: it contains k = (2, 0) and not k = (1/2, 0) (3.15).
-- **Words with other meanings.** The *gas bill* gbill(p, b) of 3.13 is the library's "scene" of a gas, not a scene of PressureLawsAndTaggedPackets §1.1, which 3.15 and 3.16 also use. A *bundle asset* (3.13) is the class of a bundle, not a bank of the planned ActivationOfProjectedProductsPartIV. The *storm condition* of 2.10 is not Wet(R, q): it allows q ≤ 1/10 and asks a ≥ 1/q. A *pivot step* (1.3) is neither the Step relation of sites of PressureLawsAndTaggedPacketsPartII §1.1 nor the pivot of ActivationOfProjectedProductsPartII §1.5. The *tilts* of 1.2 are integral substitutions of variables, not the tilt lemma for subadditive homogeneous functions that ArithmeticTensorProductFormulaPartIII uses. The *registers* of 1.2 are products of sets of weak compositions, not the digit registers of PressureLawsAndTaggedPacketsPartXI. The split cut(n, s) of 3.15 is a split in the sense of PressureLawsAndTaggedPacketsPartII §1.5, not the cut of a cell of PressureLawsAndTaggedPackets §1.1.
+- **Words with other meanings.** The *gas bill* gbill(p, b) of 3.13 is the library's "scene" of a gas, not a scene of PressureLawsAndTaggedPackets §1.1, which 3.15 and 3.16 also use. A *bundle asset* (3.13) is the class of a bundle, not a bank of the planned ActivationOfProjectedProductsPartIV. The *storm condition* of 2.10 is not Wet(R, q): it allows q ≤ 1/10 and asks a ≥ 1/q. A *pivot step* (1.3) is neither the Step relation of sites of PressureLawsAndTaggedPacketsPartII §1.1 nor the pivot of the planned ActivationOfProjectedProductsPartII (the family's Part II §5). The *tilts* of 1.2 are integral substitutions of variables, not the tilt lemma for subadditive homogeneous functions that ArithmeticTensorProductFormulaPartIII uses. The *registers* of 1.2 are products of sets of weak compositions, not the digit registers of PressureLawsAndTaggedPacketsPartXI. The split cut(n, s) of 3.15 is a split in the sense of PressureLawsAndTaggedPacketsPartII §1.5, not the cut of a cell of PressureLawsAndTaggedPackets §1.1.
 - **Values.** [−∞, ∞] is Mathlib's `EReal`; gas bills, steam, baselines and engine costs take values there. bonus(x, y) (2.6) is the largest number of marks of a packing, a natural number that exists because every packing has at most Σ x marks.
 - **Universes.** Sets of labels, index sets of trials and of registers, and the linear orders of spins may lie in any universe; the library takes them in the lowest one, which changes nothing in the statements.
-- **Formal statements.** `Suggested.lean` states the three headline theorems that are statable against the pinned libraries, with the few definitions they need: averaging under two spins, 1.3(d), as `exists_le_of_two_spins`, with `IsBoundedAtDepth`, `Spin`, `Spin.Leads`, `Spin.IsPivotStep` and `Spin.IsStable`; the multinomial loss, 1.5(b), as `eventually_exp_neg_le_registerMult`, with `register` and `registerMult`; and the storm estimate, 2.10(b), as `storm_estimate`, with `Route`, `Packs`, `bonus`, `Patch`, `Patch.win`, `geomRatio`, `iidMass` and `StormCondition`. The hydro theorem 3.16, the yield estimate 3.14(f) and the other statements on fleets, prices, devices, configurations and engines rest on carriers of other roadmaps that the pinned libraries do not have, so they are stated in this README only.
+- **Formal statements.** `Suggested.lean` states the three headline theorems that are statable against the pinned libraries, with the few definitions they need: averaging under two spins, 1.3(d), as `exists_le_of_two_spins`, with `IsBoundedAtDepth`, `Spin`, `Spin.Leads`, `Spin.IsPivotStep` and `Spin.IsStable`; the multinomial loss, 1.5(b), as `eventually_exp_neg_le_registerMult`, with `register` and `registerMult`; and the storm estimate, 2.10(b), as `storm_estimate`, with `Route`, `Packs`, `bonus`, `Patch`, `Patch.win`, `geomRatio`, `iidMass` and `StormCondition`. The hydro theorem 3.16, the yield estimate 3.14(f) and the other statements on prices, devices, configurations and engines rest on carriers of other roadmaps that the pinned libraries do not have, so they are stated in this README only; the remaining statements on fleets (2.7, 2.11(b), 2.12(d)) are not headline theorems, and the definitions of 2.18 are stated in this README only.
 
 ## Layer 1: leading terms, registers and pivot steps
 
@@ -135,11 +135,11 @@ Let K be a field with a nonarchimedean absolute value |·|, ι a finite set and 
 
 Route (T1).
 - (a) The vectors leading at i form an affine subspace of K^ι that contains column i of B and not 0. The depth of x ≠ 0 is −log of its weighted max-norm max_j exp(−p_j)·|x_j|, so a vector leading at i of greatest depth is a point of least weighted max-norm on that subspace, which exists by the distance attainment for weighted max-norms over any field with a nonarchimedean absolute value (PadicFunctionalAnalysis §1.5); its depth is q_i.
-- (b) *Determinant.* AC is triangular with unit diagonal in the order wt, so det(AC) = 1. *Reverse bound.* Induct on the support of z: for the index i of least wt in it, z_i⁻¹·Cz leads at i and is bounded at depth t + log|z_i|, so |z_i| ≤ exp(q_i − t); then z − z_i·e_i satisfies the hypothesis, column i of C being bounded at depth q_i. *Σq ≤ Σp:* |C_ij| ≤ exp(p_i − q_j), so the determinant bound with weights on rows and columns (CompactOperators §1.8), with a_i = exp(p_i) and b_j = exp(−q_j), gives |det C| ≤ exp(Σp − Σq), while |det C| = 1/|det A| = 1, since A·B = 1 with all entries of absolute value at most 1 gives |det A| = 1 (Tau Ceti `Matrix.abv_det_eq_one_of_mul_eq_one`). *Σp ≤ Σq:* the reverse bound for z the column j of C⁻¹ (Cz = e_j, bounded at depth p_j) gives |C⁻¹_ij| ≤ exp(q_i − p_j), and the same weighted bound, with a_i = exp(q_i) and b_j = exp(−p_j), gives 1 = |det C⁻¹| ≤ exp(Σq − Σp). *Lower bound:* column j of B leads at j and is bounded at depth a. *Truncation:* a pivot step from p′ = max(p, t) goes to some q′ with q′_i ≥ q_i (the columns of C are bounded at depth q_i for p′) and q′_i ≥ t (the lower bound), so Σ_i max(q_i, t) ≤ Σ_i q′_i = Σ_i p′_i.
+- (b) *Determinant.* AC is triangular with unit diagonal in the order wt, so det(AC) = 1. *Reverse bound.* Induct on the support of z: for the index i of least wt in it, z_i⁻¹·Cz leads at i and is bounded at depth t + log|z_i|, so |z_i| ≤ exp(q_i − t); then z − z_i·e_i satisfies the hypothesis, column i of C being bounded at depth q_i. *Σq ≤ Σp:* the determinant bound with weights on rows and columns (CompactOperators §1.8) is stated for an ultrametric normed commutative ring with ‖1‖ = 1, and K with |·| is one through Mathlib's `WithAbs.normedField`, whose norm is |·| (`WithAbs.norm_eq_apply_ofAbs`), ultrametric because |·| is nonarchimedean. |C_ij| ≤ exp(p_i − q_j), so that bound, with a_i = exp(p_i) and b_j = exp(−q_j), gives |det C| ≤ exp(Σp − Σq), while |det C| = 1/|det A| = 1, since A·B = 1 with all entries of absolute value at most 1 gives |det A| = 1 (Tau Ceti `Matrix.abv_det_eq_one_of_mul_eq_one`). *Σp ≤ Σq:* the reverse bound for z the column j of C⁻¹ (Cz = e_j, bounded at depth p_j) gives |C⁻¹_ij| ≤ exp(q_i − p_j), and the same weighted bound, with a_i = exp(q_i) and b_j = exp(−p_j), gives 1 = |det C⁻¹| ≤ exp(Σq − Σp). *Lower bound:* column j of B leads at j and is bounded at depth a. *Truncation:* a pivot step from p′ = max(p, t) goes to some q′ with q′_i ≥ q_i (the columns of C are bounded at depth q_i for p′) and q′_i ≥ t (the lower bound), so Σ_i max(q_i, t) ≤ Σ_i q′_i = Σ_i p′_i.
 - (c) On the compact set U = {x ∈ u : min p ≤ x_i ≤ max p, Σ x = Σ p} take r minimising the energy Σ_(i,j) max(x_i, x_j) (Mathlib `IsCompact.exists_isMinOn`). A pivot step from r to q ≠ r, under a spin under which u is stable, would give m = (r + q)/2 ∈ U of smaller energy: m ∈ u by midpoints, the bounds hold by truncation at t = max p and by the lower bound, and Σ q = Σ r. With f_x(t) = Σ_i max(x_i, t), truncation and convexity of max give f_m ≤ f_r everywhere, strictly at t = m_k for an index k with r_k ≠ q_k; then the energy of m is Σ_j f_m(m_j) < Σ_j f_r(m_j) = Σ_i f_m(r_i) ≤ Σ_i f_r(r_i), the energy of r.
 - (d) Take r from (c). With the pivot step from r to r for s, every unit vector e_i leads at o, since row o of A_s is all ones and o has least wt_s; so r_i ≤ r_o for all i, and r_o ≥ (Σ p)/#ι. With the pivot step D from r to r for t, column o of D leads at o and o is last, so it is column o of B_t; its depth bound gives exp(−e) ≤ |B_t(j, o)| ≤ exp(r_j − r_o).
 
-*Needs:* Mathlib `Matrix.det`, `Matrix.det_apply`, `IsNonarchimedean`, `IsCompact.exists_isMinOn`; Tau Ceti `Matrix.abv_det_eq_one_of_mul_eq_one`; PadicFunctionalAnalysis Layer 1 (bounded operators and finite modules: its last section, on distances for weighted max-norms); CompactOperators Layer 1 (Fredholm determinants: its last section, on determinant bounds with weights).
+*Needs:* Mathlib `Matrix.det`, `Matrix.det_apply`, `IsNonarchimedean`, `IsCompact.exists_isMinOn`, `WithAbs.normedField`, `WithAbs.norm_eq_apply_ofAbs`; Tau Ceti `Matrix.abv_det_eq_one_of_mul_eq_one`; PadicFunctionalAnalysis Layer 1 (bounded operators and finite modules: its last section, on distances for weighted max-norms); CompactOperators Layer 1 (Fredholm determinants: its last section, on determinant bounds with weights).
 
 Locators: OAI26lib AX/Pivot.lean (Bound, optimum, Spin, Leads, Step, exists_step, Step.det, Step.reverse, det_bound, Step.total, Step.min, Step.truncate, Stable, fixed, two); proved in the collection's Lean development.
 
@@ -203,7 +203,7 @@ The register of two copies in degree 2 with its tilts (1.2, Checks); a pivot ste
 
 ## Layer 2: route determinants and a geometric model of route packings
 
-This layer gives the income of a wet fleet: routes and their packings, route determinants that lead with the path of a route and carry a fuel bound, a geometric model in which stationary sweeps of independent geometric variables produce heights that colour packings, the storm estimate for the matrix case, the scalar case, and tail domination that moves the geometric means onto the registers of Layer 1.
+This layer gives the income of a wet fleet: routes and their packings, route determinants that lead with the path of a route and carry a fuel bound, a geometric model in which stationary sweeps of independent geometric variables produce heights that colour packings, the storm estimate for the matrix case, the scalar case, and tail domination that moves the geometric means onto the registers of Layer 1. The chunks, fleets, wet rates and payoffs these statements are made for are defined in 2.18.
 
 ### 2.6 Routes, packings and the bonus
 
@@ -234,7 +234,7 @@ Locators: OAI26lib AX/Burke/Route.lean (Route, Route.marks, Packs, bonus, win, b
 
 ### 2.7 Route determinants and the witness
 
-Let F be a fleet (Conventions), k a chunk of F of shape (l, m, n) and r a route of that shape, with node columns N_r, row(i) the row of the node in column i and, for a marked column, lane(i) the lane of its mark. The definitions are these.
+Let F be a fleet (2.18), k a chunk of F of shape (l, m, n) and r a route of that shape, with node columns N_r, row(i) the row of the node in column i and, for a marked column, lane(i) the lane of its mark. The definitions are these.
 - *Priorities and the fleet weight.* With β = 2(l² + 1), the priority of the slot x_ij of k is β^j·i and that of y_ki is β^(m−k)·i. w_F(a) = Σ_s a(s)·priority(s) is a weight on the slots of F.
 - *Quadratics.* quad_(k′,j′) = Σ_i X_(x_ij′)·X_(y_k′i) for an entry (k′, j′) of k.
 - *Route matrices.* mat(r), over K[X_slots] for a commutative ring K, has rows and columns N_r and entry (j, i) equal to quad_(row(j), lane(i)) if column i is marked, and to X_(y_row(j),i) otherwise. path(r) is the exponent vector with a 1 at x_(i,lane(i)) for every marked column i and at y_(row(i),i) for every i ∈ N_r, and 0 elsewhere.
@@ -254,9 +254,7 @@ Route (T1).
 - (b) The Leibniz formula (Mathlib `Matrix.det_apply`): each term takes one entry from each column, ok at 2s + e(k) if the column is marked and at s otherwise; signs by negation; the levels add to s·|path(r)| + e(k)·marks(r).
 - (c) Take for each chunk k a packing with bonus_k(a) marks (2.6(a)); b = Σ_k Σ_routes path(r) ≤ a by the capacities; put p = X^(a−b)·Π_k Π_routes det mat(r). p leads with a by (a) and 1.1(c), and ok(s·|a| + income_e(a), p) holds by (b) and the product rule.
 
-*Needs:* §§1.1 and 2.6; Mathlib `Matrix.det`, `Matrix.det_apply`, `MvPolynomial`.
-
-Chunks, fleets, their slots and entries are those of ActivationOfProjectedProductsPartII §4.14(d) (Conventions).
+*Needs:* §§1.1, 2.6 and 2.18; Mathlib `Matrix.det`, `Matrix.det_apply`, `MvPolynomial`.
 
 Locators: OAI26lib AX/Burke/Badge.lean, AX/Burke/Flag.lean (priority, weight, quad, path, mat, lead), AX/Burke/Coupon.lean (Fuel, linear, coupon), AX/Burke/Witness.lean, AX/Burke/Income.lean (Fleet.income); proved in the collection's Lean development.
 
@@ -287,7 +285,7 @@ Let I be a finite set and A : I → ℝ. The definitions are these.
 
 Route (T1).
 - (a) geom(a) is Mathlib's `ProbabilityTheory.geometricMeasure` with success probability 1/(max(a, 0) + 1). The moments come from Mathlib `hasSum_coe_mul_geometric_of_norm_lt_one` and `hasSum_choose_mul_geometric_of_norm_lt_one`: E(n + 1)(n + 2) = 2(a + 1)², so E(n − a)² = 2(a + 1)² − (3 + 2a)·a + a² − 2 = a(a + 1). The tail is a geometric sum.
-- (b)–(d) are clauses (ii)–(iv) of the exchanges of independent geometric variables and their stationary sweeps (QueueingNetworksAndReversibility §3.5), read for the law iid(A), whose coordinates are independent geometric variables with the parameters ρ(A_i): a stable map is a bijection of the states preserving the joint law, turn_(i,j,k) is the exchange at (i, j, k), the sweeps are the compositions of clause (iii) of that section, and the heights are those of its clause (iv) with ε = 1 for rain and ε = −1 for drain. For instance, in (b) the exchange preserves z_i + z_k and z_j + z_k, the mass is a constant times ρ_i^(z_i)·ρ_j^(z_j)·(ρ_iρ_j)^(z_k) = ρ_i^(z_i+z_k)·ρ_j^(z_j+z_k), and the new minimum at i, j is z_k (Sep09, Lemma 2.3, p. 11, in the form of the increments of last-passage times with boundary weights).
+- (b), (c) and (d) are, in this order, the statement on the exchange, the bullet *Sweeps* and the bullet *Heights* of the exchanges of independent geometric variables and their stationary sweeps (QueueingNetworksAndReversibility §3.5), read for the law iid(A), whose coordinates are independent geometric variables with the parameters ρ(A_i): a stable map is a bijection of the states preserving the joint law, turn_(i,j,k) is the exchange at (i, j, k), the sweeps are the compositions of the bullet *Sweeps* of that section, and the heights are those of its bullet *Heights* with ε = 1 for rain and ε = −1 for drain. For instance, in (b) the exchange preserves z_i + z_k and z_j + z_k, the mass is a constant times ρ_i^(z_i)·ρ_j^(z_j)·(ρ_iρ_j)^(z_k) = ρ_i^(z_i+z_k)·ρ_j^(z_j+z_k), and the new minimum at i, j is z_k (for ratios in (0, 1), Sep09, Lemma 2.3, p. 11, in the form of the increments of last-passage times with boundary weights).
 
 *Needs:* Mathlib `ProbabilityTheory.geometricMeasure`, `hasSum_coe_mul_geometric_of_norm_lt_one`, `hasSum_choose_mul_geometric_of_norm_lt_one`, `HasSum`; QueueingNetworksAndReversibility Layer 3 (uniformized time and output theorems: its last section, on exchanges of geometric variables and stationary sweeps).
 
@@ -333,7 +331,7 @@ Route (T1).
 - (a) For x ≥ 0, ρ(x) = x/(x + 1); so ρ(C)·ρ(b) = Cb/((C + 1)(b + 1)) = ρ(D) and ρ(C)·ρ(U) = C/(1 + C + q) = ρ(a).
 - (b) Add l vertical positions of mean C, m rain horizontals of mean D and n drain horizontals of mean U; win_P keeps its mean. Sweep the y-strip (bulk y) in the rain orientation, then the x-strip (bulk x, untouched by the first sweep) in the drain orientation on the same vertical positions; by (a) and 2.8(c) the composite is stable. The heights of 2.8(d), from 0 for the rain sweep and from its last top height for the drain sweep, are colours for (z(x), z(y)) with −after(n, l) = drains + exit − drops, where drains and drops are the sums of the drain and the rain horizontals and exit the sum of the final vertical values. 2.9 gives Σ z(x) ≤ win_P + n·max(drains + exit − drops, 0). With c₀ = lC, d₀ = mD and loss = 8qla, for u ≥ 0, max(u + c − d, 0) ≤ u + (c − c₀)²/(qc₀) + (d − d₀)²/(qd₀) + loss, from x ≤ α + x²/α (α > 0) at α = qc₀ and α = qd₀ and from (1 + q)c₀ ≤ (1 − q)d₀ + loss: indeed 1 + C + b ≤ (1 + 2q)(a + b) as qa ≥ 1, so lC ≤ (1 + 2q)mD by l(a + b) ≤ mb, and (1 + q)(2 + q)/(1 + 2q) ≤ 4. Expectations: E(drains) = nU; by stability the final vertical values are independent of mean C, so E(exit − c₀)² = lC(C + 1); E(drops − d₀)² = mD(D + 1); and E Σ z(x) = l·n·a (2.8(a)). So l·n·a ≤ p + n(nU + (C + 1)/q + (D + 1)/q + 8qla) ≤ p + 20q·l·n·a, since C + 1 ≤ 2a (as (1 − q)a ≥ 9), D ≤ C, q²l ≥ n ≥ 1, nU ≤ 2qla and (C + 1)/q ≤ 2qla.
 
-*Needs:* §§2.8 and 2.9.
+*Needs:* §§2.6, 2.8 and 2.9.
 
 Locators: OAI26lib AX/Burke/Sky.lean (Wet, which is the storm condition here, Sky, rates, funding, deficit, mean_fee, storm), AX/Burke/Storm.lean (Patch, win, first, last, colors, gather); proved in the collection's Lean development.
 
@@ -342,7 +340,7 @@ Locators: OAI26lib AX/Burke/Sky.lean (Wet, which is the storm condition here, Sk
 **Checks.**
 
 - *The rates.* For q = 1/10, a = 10 and b = 1: C = 11, D = 11/13 and U = 120; ρ(C)·ρ(b) = (11/12)(1/2) = 11/24 = ρ(11/13), and ρ(C)·ρ(U) = (11/12)(120/121) = 10/11 = ρ(10), as (a) says.
-- *Where the estimate has content.* win_P ≤ Σ_(i,j) z(x_ij), whose mean is l·n·a, so (b) loses at most the factor 1 − 20q. At q = 1/10 that factor is −1 and (b) is trivial; at the q ≤ 1/100 of Wet(R, q), with which 2.11(b) applies (b), it is at least 4/5.
+- *Where the estimate has content.* win_P ≤ Σ_(i,j) z(x_ij), whose mean is l·n·a, so (b) loses at most the factor 1 − 20q. At q = 1/10 that factor is −1 and (b) is trivial; at the q ≤ 1/100 of Wet(R, q) (2.18), with which 2.11(b) applies (b), it is at least 4/5.
 
 ### 2.11 The scalar case and the bonus of a wet chunk
 
@@ -350,15 +348,13 @@ Locators: OAI26lib AX/Burke/Sky.lean (Wet, which is the storm condition here, Sk
 
 (a) Let I be a finite set, A : I → [0, ∞), J a finite set, x : J → I injective, y ∈ I outside the image of x, and f : ℕ^I → [0, ∞) with Σ_j z(x_j) ≤ f(z) whenever Σ_j z(x_j) ≤ z(y). If f has mean c under iid(A), then M·(1 − (2M + 1)/(A(y) + 1)) ≤ c, where M = Σ_j A(x_j).
 
-(b) Let P be a patch of shape (l, m, n) in I, R rates on the slots of the chunk (l, m, n) with Wet(R, q) (Conventions), t > 0 and A : I → ℝ with A ≥ 1/q everywhere, A(x_ij) = t·R(x_ij) and A(y_ik) = t·R(y_ki). Then win_P has a mean under iid(A), and t·payoff(R, q) is at most that mean.
+(b) Let P be a patch of shape (l, m, n) in I, R rates on the slots of the chunk (l, m, n) with Wet(R, q) (2.18), t > 0 and A : I → ℝ with A ≥ 1/q everywhere, A(x_ij) = t·R(x_ij) and A(y_ik) = t·R(y_ki). Then win_P has a mean under iid(A), and t·payoff(R, q) is at most that mean.
 
 Route (T1).
 - (a) Let ship(z) add N(z) = Σ_j z(x_j) at y. ship is injective, f(ship z) ≥ N(z), and iid(A)(ship z) = iid(A)(z)·ρ_y^N(z) with ρ_y = 1 − 1/(A(y) + 1); and ρ_y^N ≥ 1 − N/(A(y) + 1) by Bernoulli's inequality (Mathlib `one_add_mul_le_pow`). So c ≥ E[N − N²/(A(y) + 1)] = M − (V + M²)/(A(y) + 1) with V = Σ_j A(x_j)(A(x_j) + 1) ≤ M(M + 1), by 2.8(a).
 - (b) win_P ≤ Σ z(x), which has a mean, gives the mean of win_P. If n = 0 both sides vanish. Scalar case: (a) with f = win_P and 2.6(b); M ≤ 4q·A(y) and q·A(y) ≥ 1 give (2M + 1)/(A(y) + 1) ≤ 20q, and t·payoff(R, q) = (1 − 20q)·M. Matrix case: 2.10(b) at (tα, tβ, q), whose storm condition holds: q ≤ 1/100, n ≥ 1, n ≤ q²l (so l ≥ 1 and an x-slot exists, where A = tα ≥ 1/q), tβ > 0 and l(tα + tβ) ≤ m·tβ.
 
-*Needs:* §§2.6, 2.8 and 2.10; Mathlib `one_add_mul_le_pow`.
-
-Wet(R, q) and payoff(R, q) are those of ActivationOfProjectedProductsPartII §4.14(d) (Conventions).
+*Needs:* §§2.6, 2.8, 2.10 and 2.18; Mathlib `one_add_mul_le_pow`.
 
 Locators: OAI26lib AX/Burke/Single.lean, AX/Burke/Income.lean (Fleet.patch, Burke.Patch.win_mean, Burke.Patch.win_est); proved in the collection's Lean development.
 
@@ -378,7 +374,7 @@ Locators: OAI26lib AX/Burke/Single.lean, AX/Burke/Income.lean (Fleet.patch, Burk
 
 (c) Let σ be a finite set, A : σ → [0, ∞) and f : ℕ^σ → [0, ∞) monotone with mean c under iid(A), and b < c. Some N ∈ ℕ has: for every finite set J, every i ∈ J and every D : σ → ℕ with #J·A(s) + N ≤ D(s) for all s, the average over Reg(J, D) of f(copy_i(m)) is at least b.
 
-(d) Let F be a fleet, R rates with Wet(R, q), t > 0 with t·R ≥ 1/q on the slots, h ≥ 0 heights on the chunks and b < t·payoff(R, q, h). Some N ∈ ℕ has: for every finite set J, every i ∈ J and every D on the slots with #J·t·R(s) + N ≤ D(s) for all s, the average over Reg(J, D) of income_h(copy_i(m)) is at least b, income_h being that of 2.7.
+(d) Let F be a fleet, R rates with Wet(R, q) (2.18), t > 0 with t·R ≥ 1/q on the slots, h ≥ 0 heights on the chunks and b < t·payoff(R, q, h). Some N ∈ ℕ has: for every finite set J, every i ∈ J and every D on the slots with #J·t·R(s) + N ≤ D(s) for all s, the average over Reg(J, D) of income_h(copy_i(m)) is at least b, income_h being that of 2.7.
 
 Route (T1).
 - (a) From the largest element of s_i down, spread p_i(n) over the room left at {v_i ≥ n}, in proportion; the tail hypothesis at n makes the room suffice. This gives a_i(n, y) ≥ 0, nonzero only if n ≤ v_i(y), with row sums p_i(n) and column sums at most q_i(y). Expand Π_i p_i(z_i) = Σ_y Π_i a_i(z_i, y_i) and use f(z) ≤ f(v(y)) on the support, f being monotone and nonnegative. When every q_i has mass 1, this is the finite form of StochasticOrders §2.3 (increasing functions of independent variables): give p_i its missing mass at 0; the tail hypothesis puts it below the image of q_i under v_i in the usual order (StochasticOrders §2.1), and the products of StochasticOrders §2.3 with the bounded monotone test x ↦ min(f(⌊max(x, 0)⌋), the largest value of f on the finite supports) give the inequality for the sum over Π_i s_i, which bounds the sum over t because f and the p_i are nonnegative.
@@ -386,9 +382,9 @@ Route (T1).
 - (c) Take a finite t ⊆ ℕ^σ with Σ_(z∈t) iid(A)(z)·f(z) > b and N its largest entry. Apply (a) with p_s = geom(A_s) on {0, …, N}, q_s the uniform law on Parts(J, D(s)) and v_s(p) = p(i), the tails by (b); Reg(J, D) = Π_s Parts(J, D(s)).
 - (d) (c) with A = t·R and f = income_h, which is monotone and has mean at least t·payoff(R, q, h) by 2.11(b), chunk by chunk.
 
-*Needs:* §§1.2, 2.7, 2.8 and 2.11; StochasticOrders §§2.1 and 2.3.
+*Needs:* §§1.2, 2.7, 2.8, 2.11 and 2.18; StochasticOrders §§2.1 and 2.3.
 
-The StochasticOrders sections serve only the second route of (a), for families of mass 1; the first route of (a) needs neither of them. Wet(R, q), payoff(R, q, h) and fleets are those of ActivationOfProjectedProductsPartII §4.14(d) (Conventions).
+The StochasticOrders sections serve only the second route of (a), for families of mass 1; the first route of (a) needs neither of them.
 
 Locators: OAI26lib AX/Burke/Draw.lean (kernel, dominate), AX/Burke/Survey.lean (add_count, pow_card, geom_le, survey), AX/Burke/Income.lean (Fleet.Wet.survey); proved in the collection's Lean development.
 
@@ -399,13 +395,34 @@ Locators: OAI26lib AX/Burke/Draw.lean (kernel, dominate), AX/Burke/Survey.lean (
 - *Two copies.* For I = {0, 1}, i = 0, a = 1, k = 1 and d = 3, the left side of (b) is at most ρ(1) = 1/2, and Parts(I, 3) has the 4 points (0, 3), (1, 2), (2, 1), (3, 0), of which 3 have p(0) ≥ 1: 1/2 ≤ 3/4.
 - *Mass below 1 is allowed.* In (a) with one index, Y = {y}, v(y) = 5, q(y) = 1/2 and p = (1/2)·δ_5 on s = {5}, the tail hypothesis holds with equality at k = 5, and both sides equal f(5)/2.
 
+### 2.18 Chunks, fleets, wet rates and payoffs
+
+The definitions are these.
+- *Chunks.* A chunk of shape (l, m, n) has columns i < l, rows k < m and lanes j < n. Its slots are the x_ij (i < l, j < n) and the y_ki (k < m, i < l), and its entries are the pairs (k, j) with k < m and j < n.
+- *Wet rates.* Rates on a chunk are real numbers R(s) on its slots. They are *wet* at a real number q, written Wet(R, q), if 0 < q ≤ 1/100, R(s) > 0 for every slot s, and, when n ≥ 1, one of two cases holds: the *scalar case*, l = m = 1 and Σ_j R(x_0j) ≤ 4q·R(y_00); or the *matrix case*, R(x_ij) = α and R(y_ki) = β for all i, j, k, for some α, β > 0, with n ≤ q²·l and l(α + β) ≤ m·β.
+- *Payoffs.* payoff(R, q) = (1 − 20q)·Σ_(i,j) R(x_ij), the sum over the x-slots; it is 0 when n = 0.
+- *Fleets.* A fleet is a finite family of chunks; its slots and entries are the disjoint unions of those of its chunks. Rates R on the slots of a fleet are wet at q if the restriction of R to every chunk is, and for heights h, real numbers h_k on its chunks k, payoff(R, q, h) = Σ_k h_k·payoff_k(R, q), where payoff_k(R, q) is the payoff of the restriction of R to the chunk k.
+
+These definitions belong to the subject of the planned ActivationOfProjectedProductsPartII, in its layer on activation problems and certificates (the family's Part II §14(d)); they are stated here because 2.7, 2.11, 2.12, 3.14, 3.15 and 3.16 are stated with them.
+
+*Needs:* nothing beyond the libraries.
+
+Locators: OAI26lib AX/Shape.lean (Chunk, Chunk.Slot, Chunk.Entry, Chunk.Wet, Chunk.payoff, Fleet, Fleet.Slot, Fleet.Entry, Fleet.Wet, Fleet.payoff); definitions of the collection's Lean development.
+
+*Status:* definitions.
+
+**Checks.**
+
+- *The factor 4q is needed.* Let l = m = n = 1 and q = 1/100. The rates R(x_00) = 4 and R(y_00) = 100 are wet, since 4 ≤ 4·(1/100)·100, and payoff(R, q) = (4/5)·4 = 16/5; at t = 25, where t·R ≥ 1/q, 2.11(b) says that t·payoff(R, q) = 80 is at most the mean of the bonus min(z(x_00), z(y_00)) of the scalar chunk (2.6, Checks) under geom(100) ⊗ geom(2500), which is r/(1 − r) = 250000/2601 ≈ 96.12 with r = (100/101)·(2500/2501). The rates R(x_00) = R(y_00) = 100, at t = 1, satisfy Σ_j R(x_0j) ≤ R(y_00) but are not wet, since 100 > 4·(1/100)·100 = 4; for them t·payoff(R, q) = 80 exceeds the mean (100/101)²/(1 − (100/101)²) = 10000/201 ≈ 49.75, so a scalar case without the factor 4q would make 2.11(b) false.
+- *Scaling.* Both cases of Wet are homogeneous in R: for t > 0, Wet(t·R, q) holds exactly when Wet(R, q) does, and payoff(t·R, q, h) = t·payoff(R, q, h) = payoff(R, q, t·h). So Wet bounds no rate from below: the condition t·R ≥ 1/q of 2.11(b), 2.12(d) and 3.14(f) is a separate hypothesis, and the route of 3.16 uses T·payoff(R, q, h/T) = payoff(R, q, h).
+
 ### Examples
 
 The scalar chunk with bonus min(Σ x, y) (2.6, Checks); the route determinant of a two-column route (2.7, Checks); an exchange of three geometric variables (2.8, Checks); the storm rates at q = 1/10 (2.10, Checks); the one-mark scalar case (2.11, Checks).
 
 ### Dependencies
 
-2.6 needs Mathlib only. 2.7 needs 1.1, 2.6 and ActivationOfProjectedProductsPartII §4.14(d). 2.8 needs QueueingNetworksAndReversibility §3.5 (exchanges of geometric variables and stationary sweeps), the last section of its Layer 3. 2.9 needs 2.6. 2.10 needs 2.8 and 2.9. 2.11 needs 2.6, 2.8, 2.10 and ActivationOfProjectedProductsPartII §4.14(d). 2.12 needs 1.2, 2.7, 2.8, 2.11, StochasticOrders §§2.1 and 2.3, and ActivationOfProjectedProductsPartII §4.14(d).
+2.6 needs Mathlib only. 2.7 needs 1.1, 2.6 and 2.18. 2.8 needs QueueingNetworksAndReversibility §3.5 (exchanges of geometric variables and stationary sweeps), the last section of its Layer 3. 2.9 needs 2.6. 2.10 needs 2.6, 2.8 and 2.9. 2.11 needs 2.6, 2.8, 2.10 and 2.18. 2.12 needs 1.2, 2.7, 2.8, 2.11, 2.18 and StochasticOrders §§2.1 and 2.3. 2.18 needs nothing beyond the libraries.
 
 ## Layer 3: gas prices, the yield estimate and hydro engines
 
@@ -458,7 +475,7 @@ Locators: OAI26lib AX/Gas/Vapor.lean (Gas, out, scene, steam, lead), AX/Gas/Batc
 
 ### 3.14 Long trials and the yield estimate
 
-Let F be a fleet and fix a gas on its slots (3.13), with K and P as there. The definitions are these.
+Let F be a fleet (2.18) and fix a gas on its slots (3.13), with K and P as there. The definitions are these.
 - *The baseline.* For c on the slots, baseline(c) = steam(id, linear_c): the atom has every exponent vector a on the slots as a word, with value X^a and score linear_c(a). For a constant c ≡ β write baseline(β); β + η·1_s is the constant score β with η added at the slot s.
 - *Gross.* gross(β, h) = bill(out, facet·Π_s tap(c, β, X_s)·Π_j tap(c, 2β + h_k(j), quad_j)), the product over the slots s and the entries j of F, k(j) the chunk of j and quad_j that of 2.7. In the asset form of 3.13, gross(β, h) = run(out, walls + the ports of these centre taps).
 - *Boosted scores.* boosted(β, g)(a) = β·|a| + g(a) for a function g on exponent vectors.
@@ -485,9 +502,7 @@ Route (T2).
 - (e) The centre taps give a fuel (2.7) with ok(β, X_s) and ok(2β + h_k(j), quad_j) (AX/Gas/Furnace.lean); 2.7(c) and 3.13(a), then the stock bound (AX/Gas/Yield.lean, gross_lower).
 - (f) If not, take b strictly between: 2.12(d) gives N, (b) gives (I, D), (c) at ±η gives D(s) ≤ M(s)·#I and D(s) ≥ #I·T·R(s) + N, and (d) with g = income_h and (e) contradict (AX/Gas/Yield.lean, yield_est).
 
-*Needs:* §§1.2, 2.7, 2.12 and 3.13; ArithmeticTensorProductFormulaPartII §§5.1 and 5.3.
-
-Wet(R, q) and payoff(R, q, h) are those of ActivationOfProjectedProductsPartII §4.14(d) (Conventions).
+*Needs:* §§1.2, 2.7, 2.12, 2.18 and 3.13; ArithmeticTensorProductFormulaPartII §§5.1, 5.3, 6.1, 6.2 and 6.3.
 
 Locators: OAI26lib AX/Gas/Long.lean (long), AX/Gas/Cylinder.lean, AX/Gas/Yield.lean (baseline, shift, Round, round, Round.slope, boosted, Round.boost, gross, gross_lower, yield_est); proved in the collection's Lean development.
 
@@ -502,7 +517,7 @@ Locators: OAI26lib AX/Gas/Long.lean (long), AX/Gas/Cylinder.lean, AX/Gas/Yield.l
 
 Let S be a scene, F a frame, K a field, L a normed field and v : K → L a ring map; engines are those over the rows R(S, L) at v (Conventions). The definitions are these.
 - *Fences.* A fence of F is (u, γ) with u ∈ M_F nonzero and γ real; its side is {k : ⟨u, k⟩ < γ}. The west fence west(ϱ) = (−H, −ϱ) has the side {k₁ > ϱ}.
-- *Cages.* For a fleet and sets D(s) ⊆ M_F on its slots, a cage on D is, for each slot s, a finite set G_s of fences such that D(s) is obtained from M_F by the successive cuts by the fences of G_s, in some order, each admissible in the sense of the cells of PressureLawsAndTaggedPackets §1.1; together with ϱ > 0 such that west(ϱ) ∈ G_s for every slot s.
+- *Cages.* For a fleet (2.18) and sets D(s) ⊆ M_F on its slots, a cage on D is, for each slot s, a finite set G_s of fences such that D(s) is obtained from M_F by the successive cuts by the fences of G_s, in some order, each admissible in the sense of the cells of PressureLawsAndTaggedPackets §1.1; together with ϱ > 0 such that west(ϱ) ∈ G_s for every slot s.
 - *Books and cuts.* At level n ∈ ℕ the book book(n, s) at the slot s has the walls (0, 0) and (n·u, −n·γ) for (u, γ) ∈ G_s and the row pair (−(A_n/ϱ)·H, A_n), where A_n > n is a chosen number above the scores of all walls (ArithmeticTensorProductFormulaPartII §6.1). cut(n, s) is that book as a split with lo = (0, 0) (PressureLawsAndTaggedPacketsPartII §1.5).
 - *Ignition and flash.* For an injective map f from the slots to R(S, L), a ≥ 1 and heights h ≥ 0 on the chunks: ignite = Σ_s split(f(s), 0, (cut(n, s) carried to sites by site_F)_n); the slot signal is spawn_s = −X_f(s); for w from the slots to a commutative ring and an entry e = (k, (r, j)) of the chunk k, emit_e(w) = Σ_i w(x_ij)·w(y_ri), so emit_e(spawn) = Σ_i X_f(x_ij)·X_f(y_ri); and flash(a, h) = Σ_s tap(spawn_s, (core 0, a)) + Σ_e tap(emit_e(spawn), (core 0, 2a + h_k)), with constant sequences of pairs.
 
@@ -520,9 +535,7 @@ Route (T1).
 - (a) A window is a cell, so it is cut from M_F by finitely many admissible cuts (induction on the definition of cells, the empty cell by two opposite cuts); take their fences, and ϱ > 0 at most the lower end of the band of every window. west(ϱ) is one more admissible cut, its constant −ϱ being nonzero, and it removes nothing, since k₁ > ϱ on every D(s).
 - (b) The profile of the book is max(0, n(⟨u, k⟩ − γ) over G_s, A_n(1 − k₁/ϱ)): it is 0 on D(s), which lies in every side and in {k₁ > ϱ}, and it is ≥ 0. tapBill = ∫ max(0, a − profile) dΛ. On D(s) the integrand is a. Off D(s) and off the fence hyperplanes, which are Λ-null, some wall profile tends to ∞, so the integrand tends to 0; near 0 the west wall gives n(ϱ − k₁) → ∞. Dominated convergence (Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`) with the bound a on {‖k‖ > ε} concludes. Both facts on Λ come from its definition (PressureLawsAndTaggedPackets §1.2): a Lebesgue-null set is Λ-null, each of its dilates being null for the Gaussian law, and Λ({‖k‖ > ε}) = √(2π)·E‖g‖/ε for the standard Gaussian vector g.
 
-*Needs:* PressureLawsAndTaggedPackets §§1.1 and 1.2; PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.5; PressureLawsAndTaggedPacketsPartIII §§1.2 and 1.3; ArithmeticTensorProductFormulaPartII §6.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
-
-Fleets, Wet(R, q) and payoff(R, q, h) are those of ActivationOfProjectedProductsPartII §4.14(d) (Conventions).
+*Needs:* §2.18; PressureLawsAndTaggedPackets §§1.1 and 1.2; PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.5; PressureLawsAndTaggedPacketsPartIII §§1.2 and 1.3; ArithmeticTensorProductFormulaPartII §6.1; Mathlib `MeasureTheory.tendsto_integral_of_dominated_convergence`.
 
 Locators: OAI26lib AX/Burn/Cage.lean (Cage, Cage.nonempty, book, cut, zero, bill), AX/Burn/Hydro.lean (Fleet.emit, ignite, spawn, flash, Hydro), RC/Virtual/Fence.lean (fences and cutting paths), RC/Virtual/Names.lean (Row); proved in the collection's Lean development.
 
@@ -552,7 +565,7 @@ Route (T2).
 - *The estimate.* Fix 0 < δ < (mass(D(s)) − R(s))/3 for all s and δ < (e + Σ_s a·mass(D(s)) + payoff(R, q, h))/2. Eventually: x = fee + Σ_s a·mass(D(s)) − δ < baseline(a/T); the shifts by ±1/T (a ≥ 1 keeps a − 1 ≥ 0) give the hypotheses of 3.14(f) with η = 1/T and M(s) = (mass(D(s)) + 2δ)·T, as 1/T ≤ δ; T·R ≥ 1/q; and 1.5(b) for the norm of L, nonarchimedean as for every inner datum, with k = 1 and log w = log|·|/T, the state's absolute value, gives the loss bound with e = δ. 3.14(f), with the heights h/T, yields gross ≥ fee + Σ_s a·mass(D(s)) + payoff(R, q, h) − 2δ > fee − e (AX/Burn/Hot.lean, Cage.gross_lower).
 - (b) from (a): E = E_r, whose values at the empty tape are those of PressureLawsAndTaggedPacketsPartII §3.10(a) (RC/Aero/Chipped.lean, engine_empty).
 
-*Needs:* §§1.5, 3.13, 3.14 and 3.15; PressureLawsAndTaggedPacketsPartII §§1.5, 2.6 and 3.10; PressureLawsAndTaggedPacketsPartIII §1.3; ArithmeticTensorProductFormulaPartII §§6.1, 6.2 and 6.7.
+*Needs:* §§1.5, 2.18, 3.13, 3.14 and 3.15; PressureLawsAndTaggedPacketsPartII §§1.5, 2.6 and 3.10; PressureLawsAndTaggedPacketsPartIII §1.3; ArithmeticTensorProductFormulaPartII §§6.1, 6.2 and 6.7.
 
 Locators: OAI26lib AX/Burn/Hot.lean (Cage.gross_lower, hydro), AX/Burn/Board.lean, AX/Burn/Vent.lean, AX/Gas/Winder.lean (splice), RC/Aero/Chipped.lean (engine, engine_empty), RC/Aero/Inner.lean (Inner, fin); (a) proved in the collection's Lean development; (b) is its composition with engine_empty.
 
@@ -588,13 +601,13 @@ A cage on the line with its tap bills (3.15, Checks); the loss of a register of 
 
 ### Dependencies
 
-3.13 needs 1.1, 1.2, 1.4, ArithmeticTensorProductFormulaPartII §§3.2, 5.1, 5.2, 6.1, 6.2 and 6.3, and PressureLawsAndTaggedPacketsPartII §3.10. 3.14 needs 1.2, 2.7, 2.12, 3.13, ArithmeticTensorProductFormulaPartII §§5.1 and 5.3, and ActivationOfProjectedProductsPartII §4.14(d). 3.15 needs PressureLawsAndTaggedPackets §§1.1 and 1.2, PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.5, PressureLawsAndTaggedPacketsPartIII §§1.2 and 1.3, ArithmeticTensorProductFormulaPartII §6.1 and ActivationOfProjectedProductsPartII §4.14(d). 3.16 needs 1.5, 3.13, 3.14, 3.15, PressureLawsAndTaggedPacketsPartII §§1.5, 2.6 and 3.10, PressureLawsAndTaggedPacketsPartIII §1.3 and ArithmeticTensorProductFormulaPartII §§6.1, 6.2 and 6.7. 3.17 needs nothing beyond the libraries.
+3.13 needs 1.1, 1.2, 1.4, ArithmeticTensorProductFormulaPartII §§3.2, 5.1, 5.2, 6.1, 6.2 and 6.3, and PressureLawsAndTaggedPacketsPartII §3.10. 3.14 needs 1.2, 2.7, 2.12, 2.18, 3.13 and ArithmeticTensorProductFormulaPartII §§5.1, 5.3, 6.1, 6.2 and 6.3. 3.15 needs 2.18, PressureLawsAndTaggedPackets §§1.1 and 1.2, PressureLawsAndTaggedPacketsPartII §§1.1, 1.2 and 1.5, PressureLawsAndTaggedPacketsPartIII §§1.2 and 1.3, and ArithmeticTensorProductFormulaPartII §6.1. 3.16 needs 1.5, 2.18, 3.13, 3.14, 3.15, PressureLawsAndTaggedPacketsPartII §§1.5, 2.6 and 3.10, PressureLawsAndTaggedPacketsPartIII §1.3 and ArithmeticTensorProductFormulaPartII §§6.1, 6.2 and 6.7. 3.17 needs nothing beyond the libraries.
 
 ## Downstream consumers
 
 A citation "§n" or "§n(x)" of this roadmap in the other parts of the family refers to the section with minor id n (Conventions). The consumers below are planned.
 - *ActivationOfProjectedProductsPartIV* is to use 3.15 (fences and their sides, cages, 3.15(a), ignite, flash, the slot signals spawn_s, the products emit_e, and the class of hydro engines) in its sections on dials, lifts and rehearsals, and 3.16 for its banks at every finite place (the family's Part IV §8(b)).
-- Through Part IV, the activation inequality of ActivationOfProjectedProductsPartII (ActivationOfProjectedProductsPartII §4.15(c)). In the family's numbering of the later parts: a scene with modular prices (ArithmeticTensorProductFormulaPartX §2.5) gives costs with, at every prime p and every embedding into ℂ_p, an arena that is a bank (Part IV §8(b), through 3.16); certificates give light (Part V §§4 and 5(e)) and light a good beacon (Part IV §13(b)); under WAPI (PressureLawsAndTaggedPackets §2.1) a bank at an embedding into ℂ_2 and a good beacon give the radar (Part IV §17), the radar a call (Part V §9(d)), and a call the activation inequality (Part V §14(c), (d)). Banks are built at every prime; only the prime 2 enters that inequality.
+- Through Part IV, the activation inequality of the planned ActivationOfProjectedProductsPartII (the family's Part II §15(c)). In the chain below, an id written Part IV §n or Part V §n is one of the family's numbering of those planned roadmaps: a scene with modular prices (ArithmeticTensorProductFormulaPartX §2.5) gives costs with, at every prime p and every embedding into ℂ_p, an arena that is a bank (Part IV §8(b), through 3.16); certificates give light (Part V §§4 and 5(e)) and light a good beacon (Part IV §13(b)); under WAPI (PressureLawsAndTaggedPackets §2.1) a bank at an embedding into ℂ_2 and a good beacon give the radar (Part IV §17), the radar a call (Part V §9(d)), and a call the activation inequality (Part V §14(c), (d)). Banks are built at every prime; only the prime 2 enters that inequality.
 - The library's AX/Bank/Earn.lean and AX/Bank/FromScene.lean, which take the hydro theorem for their banks.
 - Roadmaps on initial forms over semirings (1.1), on nonarchimedean reduction with weights (1.3, with PadicFunctionalAnalysis §1.5 and CompactOperators §1.8), and on stationary last passage with geometric weights (2.8 and 2.9, with QueueingNetworksAndReversibility §3.5) may cite them.
 
@@ -602,15 +615,16 @@ A citation "§n" or "§n(x)" of this roadmap in the other parts of the family re
 
 This roadmap owns:
 - leading terms for an additive weight, with values in ℤ and in any linearly ordered cancellative commutative monoid (1.1); weak compositions, registers, multinomials, pure points, grades, the expanding and folding tilts with their entries (1.2); spins, leading, pivot steps, stability, existence, the determinant identity, the reverse bound, conservation of the total, the lower bound, truncation, the fixed point and averaging under two spins (1.3); stability under rotation and the rotation of registers (1.4); defect_p and the multinomial loss (1.5);
-- routes, packings and the bonus (2.6); priorities, the fleet weight, quadratics, route matrices, paths, fuels, route determinants and the witness with its income (2.7); stable maps, geometric laws, exchanges, strips, sweeps and heights, as the dictionary to QueueingNetworksAndReversibility §3.5 (2.8); colours that give packings (2.9); the storm condition, patches and the storm estimate (2.10); the scalar case and the bonus of a wet chunk (2.11); tail domination for families of any mass and the survey (2.12);
+- routes, packings and the bonus (2.6); priorities, the fleet weight, quadratics, route matrices, paths, fuels, route determinants and the witness with its income (2.7); stable maps, geometric laws, exchanges, strips, sweeps and heights, as the dictionary to QueueingNetworksAndReversibility §3.5 (2.8); colours that give packings (2.9); the storm condition, patches and the storm estimate (2.10); the scalar case and the bonus of a wet chunk (2.11); tail domination for families of any mass and the survey (2.12); chunks, fleets, wet rates and payoffs (2.18);
 - gases, their readers, facet devices, atoms, gas bills, steam, batches and registers of a gas, ports and bundle assets in the asset form, the gas calculus (a)–(e) and the reduction to trials with equal histograms (3.13); long trials, baselines, slot shifts, gross and boosted scores, and the yield estimate (3.14); fences, west fences, cages with their books and cuts, ignite, spawn, emit, flash, the class of hydro engines, cages on windows and the limit of cage bills (3.15); the hydro theorem (3.16); the comparison with OAI26TSF (3.17).
 
 The reduction to trials with equal histograms, 3.13(f), belongs to the subject of ArithmeticTensorProductFormulaPartII Layer 5.
 
 Three general statements it rests on stand in their suppliers, in the generality of those roadmaps: distance attainment for weighted max-norms over any field with a nonarchimedean absolute value (PadicFunctionalAnalysis §1.5), the determinant bound with weights on rows and columns over an ultrametric normed commutative ring (CompactOperators §1.8), and exchanges of independent geometric variables, stationary sweeps and the min-plus recursion of heights (QueueingNetworksAndReversibility §3.5).
 
+The chunks, fleets, wet rates and payoffs of 2.18 belong to the subject of the planned ActivationOfProjectedProductsPartII, in its layer on activation problems and certificates.
+
 It cites and does not restate:
-- chunks, fleets, slots, entries, Wet(R, q) and payoffs (ActivationOfProjectedProductsPartII §4.14(d));
 - scenes, frames, M_F, site_F, cells and cuts (PressureLawsAndTaggedPackets §1.1), Λ and mass (PressureLawsAndTaggedPackets §1.2); WAPI (PressureLawsAndTaggedPackets §2.1) is named only in the chain of the Downstream consumers;
 - sites and core (PressureLawsAndTaggedPacketsPartII §1.1), configurations (PressureLawsAndTaggedPacketsPartII §1.2), signals, extras, tapes, used rows, splits, engines and tap bills (PressureLawsAndTaggedPacketsPartII §1.5), states, representatives and modes (PressureLawsAndTaggedPacketsPartII §2.6), inner data, fin(v), assets, ledgers and the engines E_r with the board of their construction (PressureLawsAndTaggedPacketsPartII §3.10);
 - windows (PressureLawsAndTaggedPacketsPartIII §1.2(a)) and the library's row names (PressureLawsAndTaggedPacketsPartIII §1.3);
@@ -620,9 +634,9 @@ It cites and does not restate:
 Already in the library: stars and bars (Mathlib `Sym.card_sym_eq_choose`), the multinomial theorem (Mathlib `Finset.sum_pow_eq_sum_piAntidiag`), Legendre's formula (Mathlib `Nat.Prime.sub_one_mul_multiplicity_factorial`), the geometric law with its moments (Mathlib `ProbabilityTheory.geometricMeasure`, `hasSum_coe_mul_geometric_of_norm_lt_one`, `hasSum_choose_mul_geometric_of_norm_lt_one`), the leading term of a product for a monomial order (Mathlib `MonomialOrder.degree_mul`, compared in 1.1), and, for a nonarchimedean absolute value, the row and the column bounds of a determinant and the unit determinant of a matrix with entries of absolute value at most 1 whose inverse has the same property (Tau Ceti `Matrix.abv_det_le_prod_of_le`, `Matrix.abv_det_le_prod_of_le'`, `Matrix.abv_det_eq_one_of_mul_eq_one`; the first two are the cases a ≡ 1 and b ≡ 1 of CompactOperators §1.8 for absolute values).
 
 Boundaries:
-- Banks, beacons, the radar and everything after the hydro theorem in the chain to the activation inequality belong to ActivationOfProjectedProductsPartIV and ActivationOfProjectedProductsPartV; the activation inequality itself is ActivationOfProjectedProductsPartII §4.15(c). No statement here involves a zero of a zeta function, a rank or a Tate–Shafarevich group.
+- Banks, beacons, the radar and everything after the hydro theorem in the chain to the activation inequality belong to ActivationOfProjectedProductsPartIV and ActivationOfProjectedProductsPartV; the activation inequality itself belongs to the planned ActivationOfProjectedProductsPartII (the family's Part II §15(c)). No statement here involves a zero of a zeta function, a rank or a Tate–Shafarevich group.
 - The construction of E_r (the wire algebra, racks, play and the compiled extras) is the library's construction in the route of PressureLawsAndTaggedPacketsPartII §3.10(a); 3.16 recalls it for its route and defines no new object with it.
-- Weight-initial forms with the maximal-weight convention are GroebnerGeometry §1.9 (compared in 1.1); Brownian last passage values are KPZUniversalityClassDictionary §3.2 (compared with 2.8); the row form of the determinant bound for a nonarchimedean absolute value is SubspaceTheorem §9.2 (compared with 1.3). They are compared only, and none of them is used.
+- Weight-initial forms with the maximal-weight convention are GroebnerGeometry §1.9 (compared in 1.1); Brownian last passage values are KPZUniversalityClassDictionary §3.2, a semi-discrete counterpart, over continuous functions, of the last-passage recursion that the heights of 2.8 obey; the row form of the determinant bound for a nonarchimedean absolute value stands in the route of SubspaceTheorem §9.2 and is the case b ≡ 1 of the weighted bound that 1.3(b) uses (CompactOperators §1.8). None of them is used.
 
 ## Exact supplier contracts
 
@@ -630,7 +644,7 @@ Boundaries:
 
 - `MvPolynomial`, `MvPolynomial.coeff_mul`, `MvPolynomial.aeval`, `Finsupp.weight` (1.1, 1.2, 2.7); `MonomialOrder.degree_mul`, compared in 1.1.
 - `Sym.card_sym_eq_choose` (the number of multisets of size k on a finite type is C(card + k − 1, k)), `Nat.multinomial`, `Finset.sum_pow_eq_sum_piAntidiag` (the multinomial theorem over a commutative semiring) (1.2).
-- `Matrix.det`, `Matrix.det_apply` (the Leibniz formula), `IsNonarchimedean`, `IsCompact.exists_isMinOn` (a continuous function on a nonempty compact set attains its minimum) (1.3, 2.7).
+- `Matrix.det`, `Matrix.det_apply` (the Leibniz formula), `IsNonarchimedean`, `IsCompact.exists_isMinOn` (a continuous function on a nonempty compact set attains its minimum) (1.3, 2.7); `WithAbs.normedField` (a field with an absolute value v as a normed field) and `WithAbs.norm_eq_apply_ofAbs` (its norm is v) (1.3(b)).
 - `padicValNat`, `Nat.Prime.sub_one_mul_multiplicity_factorial` ((p − 1) times the multiplicity of p in n! is n minus the base-p digit sum of n) (1.5).
 - `Nat.sSup_mem` (2.6).
 - `ProbabilityTheory.geometricMeasure` (the law n ↦ (1 − p)^n·p for p ≠ 0), `hasSum_coe_mul_geometric_of_norm_lt_one`, `hasSum_choose_mul_geometric_of_norm_lt_one`, `HasSum` (2.8, Conventions); `one_add_mul_le_pow` (Bernoulli's inequality, for a ≥ −2) (2.11).
@@ -639,10 +653,6 @@ Boundaries:
 ### From Tau Ceti
 
 - `Matrix.abv_det_eq_one_of_mul_eq_one` (`TauCeti/LinearAlgebra/Matrix/AbsoluteValue.lean`): for a nonarchimedean absolute value on a nontrivial commutative ring, if A·B = 1 and every entry of A and of B has absolute value at most 1, then |det A| = 1 (1.3(b), for the two matrices of a spin).
-
-### From TauCetiRoadmap.ActivationOfProjectedProductsPartII
-
-- §4.14(d) (the family's §14(d)): chunks (l, m, n) with their slots x_ij, y_ki and entries (k, j); fleets with their slots and entries; Wet(R, q) on positive rates, with 0 < q ≤ 1/100 and, when n ≥ 1, its scalar and matrix cases; payoff(R, q) = (1 − 20q)·Σ R(x_ij) and payoff(R, q, h) = Σ_k h_k·payoff_k(R, q) (2.7, 2.11, 2.12, 3.14–3.16). Recalled in the Conventions.
 
 ### From TauCetiRoadmap.PressureLawsAndTaggedPackets
 
@@ -666,9 +676,9 @@ Boundaries:
 
 - §3.2(b): prices on a set S of sites at a width W for a nonarchimedean absolute value (3.13).
 - §§5.1–5.3: layouts, histograms, scores, trials and their values, sector prices; the degeneration rules of §5.2(d) (first rule: monotone in a score; second rule: passing to the part where a score vanishes); the product rule of §5.3(e) (3.13, 3.14).
-- §6.1: pairs, books and their profiles, devices, pure, taps, products, bundles (3.13, 3.15, 3.16).
-- §6.2: prices of devices, readers, bills, the preorder ≤ and the equivalence ≡, stocks (3.13, 3.16).
-- §6.3: the rules of devices, among them the multiplier rule for finite sums in §6.3(a), the tap rules §6.3(c) and the bundle rules §6.3(d) (3.13).
+- §6.1: pairs, books and their profiles, devices, pure, taps, products, bundles (3.13, 3.14, 3.15, 3.16).
+- §6.2: prices of devices, readers, bills, the preorder ≤ and the equivalence ≡, stocks (3.13, 3.14, 3.16).
+- §6.3: the rules of devices, among them the multiplier rule for finite sums in §6.3(a), the stock rules §6.3(b), the tap rules §6.3(c) and the bundle rules §6.3(d) (3.13, 3.14).
 - §6.7: billed pairs and thermal values, the rents of 3.16.
 
 ### From TauCetiRoadmap.StochasticOrders
@@ -681,11 +691,11 @@ Boundaries:
 
 ### From TauCetiRoadmap.CompactOperators
 
-- §1.8 (determinant bounds with weights): over an ultrametric normed commutative ring with ‖1‖ = 1, a square matrix M on a finite index set with ‖M_ij‖ ≤ a_i·b_j for nonnegative a, b has ‖det M‖ ≤ Π_i a_i·b_i. Used by 1.3(b), over the field K with a_i = exp(p_i) and b_j = exp(−q_j), and with a = b = 1.
+- §1.8 (determinant bounds with weights): over an ultrametric normed commutative ring with ‖1‖ = 1, a square matrix M on a finite index set with ‖M_ij‖ ≤ a_i·b_j for nonnegative a, b has ‖det M‖ ≤ Π_i a_i·b_i. Used by 1.3(b), over the field K made a normed field by Mathlib's `WithAbs.normedField`, with a_i = exp(p_i) and b_j = exp(−q_j), and with a = b = 1.
 
 ### From TauCetiRoadmap.QueueingNetworksAndReversibility
 
-- §3.5 (exchanges of geometric variables and stationary sweeps): for independent geometric variables X_l on ℕ with parameters 0 ≤ ρ_l < 1 and distinct i, j, k with ρ_k = ρ_i·ρ_j, the exchange (z_i, z_j, z_k) ↦ (z_i − μ + z_k, z_j − μ + z_k, μ), μ = min(z_i, z_j), is an involution preserving the joint law (clause (ii)); the rain and drain sweeps of a strip under the two rate conditions preserve it, and the final values at the vertical positions are independent geometric variables (clause (iii)); and the heights of the sweeps obey the two min-plus recursions, with the telescoped values at the ends (clause (iv)). Used by 2.8(b)–(d) and, through 2.8, by 2.10.
+- §3.5 (exchanges of geometric variables and stationary sweeps): for independent geometric variables X_l on ℕ with parameters 0 ≤ ρ_l < 1 and distinct i, j, k with ρ_k = ρ_i·ρ_j, the exchange (z_i, z_j, z_k) ↦ (z_i − μ + z_k, z_j − μ + z_k, μ), μ = min(z_i, z_j), is an involution preserving the joint law (its statement on the exchange); the rain and drain sweeps of a strip under the two rate conditions preserve it, and the final values at the vertical positions are independent geometric variables (its bullet *Sweeps*); and the heights of the sweeps obey the two min-plus recursions, with the telescoped values at the ends (its bullet *Heights*). Used by 2.8(b)–(d) and, through 2.8, by 2.10.
 
 ## References
 
