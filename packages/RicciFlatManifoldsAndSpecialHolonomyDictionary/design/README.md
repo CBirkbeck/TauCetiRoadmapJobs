@@ -697,9 +697,10 @@ Two G₂-structures φ, φ′ on a seven-manifold M are *homotopic* when they ar
 `s ↦ φ_s`, s ∈ [0, 1], of G₂-structures that starts at φ and ends at φ′, continuous for the Fréchet
 topology on smooth 3-forms of ComplexKahlerGeometry §5.3, with no torsion condition along the path;
 they are *homotopic up to diffeomorphism* when φ′ is homotopic to `f*φ` for a diffeomorphism f of M
-(Tau Ceti `TauCeti.Diff`; GeometricTopology §3.1) (CGN25, Introduction, the paragraph after questions (i)–(iii)). Replacing
-diffeomorphisms by spin diffeomorphisms (SpinGeometry Layer 4, Exact supplier
-contracts) gives homotopy up to spin diffeomorphism, the relation of CGN25, Section 1.1. Prove:
+(Tau Ceti `TauCeti.Diff`; GeometricTopology §3.1) (CGN25, Introduction, the paragraph after
+questions (i)–(iii)). Replacing diffeomorphisms by spin diffeomorphisms (SpinGeometry Layer 4, Exact
+supplier contracts) gives homotopy up to spin diffeomorphism, the relation of CGN25, Section 1.1.
+Prove:
 
 - Both relations are equivalence relations; Diff(M) acts on homotopy classes by pullback.
 - Homotopic G₂-structures induce the same orientation: along a path, `vol_(φ_s)` is continuous in s
@@ -912,21 +913,24 @@ in `H²(Z; ℤ)`; the fibre `S = f⁻¹(∞)` is a smooth K3 surface, f is a sub
 holomorphic line bundles `f*O(1)` and the anticanonical bundle are isomorphic (`S ∼ −K_Z`); the image N
 of the restriction `H²(Z; ℤ) → H²(S; ℤ)` is primitive in `H²(S; ℤ)` (the quotient is torsion-free);
 and `H³(Z; ℤ)` is torsion-free. Prove: the complement `V = Z ∖ S` has a cylindrical end
-`ℝ_(>0) × S¹ × S`, diffeomorphically, from a tubular neighbourhood of S whose normal bundle is trivial.
+`ℝ_(>0) × S¹ × S`, diffeomorphically, from a tubular neighbourhood of S (GeometricTopology §1.5) whose
+normal bundle is trivial.
 
 Cited facts, not targets: Z is simply connected and `H^(2,0)(Z) = 0`, so N lies in the Picard lattice
 of S (CHNP15, Lemma 3.6); V carries ACyl Calabi–Yau structures asymptotic to the cylinder over S with
 a hyperkähler structure in the restriction of a Kähler class of Z (CHNP15, Theorem 3.4; Nor23,
 Theorem 1.1).
 
-*Needs:* ComplexComparisonPartII §§C-1.1 and C5.4; ComplexKahlerGeometry §4.1; K3Surfaces §2.1;
-Mathlib `IsManifold`.
+*Needs:* ComplexComparisonPartII §§C-1.1 and C5.4; ComplexKahlerGeometry §4.1; GeometricTopology §1.5;
+K3Surfaces §2.1; Mathlib `IsManifold`.
 
 **Checks.**
 
-- The blow-up Z of ℙ³ along the base curve C of a pencil of quartic surfaces, with f the pencil, is a
-  building block: the fibre S is a quartic K3 surface, `S ∼ −K_Z` since `−K_(ℙ³) = 4H` and the
-  exceptional divisor E has `−K_Z = 4H − E`, the class of a fibre.
+- The blow-up Z of ℙ³ along the base curve C of a general pencil of quartic surfaces (C and the member
+  S over ∞ smooth), with f the pencil, is a building block: the fibre S is a quartic K3 surface,
+  `S ∼ −K_Z` since `−K_(ℙ³) = 4H` and the exceptional divisor E has `−K_Z = 4H − E`, the class of a
+  fibre. For a pencil with singular base curve the blow-up is singular, and a pencil whose member over
+  ∞ is singular has no smooth K3 fibre there.
 - In that example the restriction of `−K_Z` to S is trivial: S has trivial normal bundle.
 
 ### 8.2 Polarising lattices and configurations
@@ -944,9 +948,11 @@ is a pair of embeddings into Λ, two pairs being equivalent when an element of O
 - A diffeomorphism `r : Σ₊ → Σ₋` together with a marking of Σ₋ and the transported marking `r*` of Σ₊
   defines a configuration of N₊ and N₋, independent of the marking up to equivalence.
 
-Cited facts, not targets: under the usual hypotheses, full holonomy SU(3) or semi-Fano building
-blocks, N is primitive of signature `(1, rk N − 1)` (CGN25, discussion after Definition 2.2; CHNP15,
-Definition 3.5 (iii) as a hypothesis on building blocks).
+Cited facts, not targets: under the usual hypotheses, full holonomy SU(3) and V obtained from a
+building block (semi-Fano building blocks among them), N is primitive of signature `(1, rk N − 1)`.
+With full holonomy SU(3), N lies in `H^(1,1)(Σ)` and is non-degenerate of signature `(1, rk N − 1)`
+(CGN25, discussion after Definition 2.2); for a building block, N is primitive by hypothesis (CHNP15,
+Definition 3.5 (iii)).
 
 *Needs:* §§4.2 and 8.1; K3Surfaces §2.1; IntegralLattices Layer 0; IntegralLattices Layer 5; Tau Ceti
 `TauCeti.IntegralLattice.k3Lattice`, `TauCeti.IntegralLattice.IsPrimitiveEmbedding`.
@@ -1008,8 +1014,8 @@ V₋, and the boundary `t = T + 1` of one side onto that of the other (the map o
 the constant as in CGN25, Section 2.2, the identification `t₊ + t₋ = 2ℓ + 4` before eq. (15), and
 eq. (16)), the gluing of GeometricTopology §1.3. The result is the closed seven-manifold `M_T` of the
 *twisted connected sum*, compact as the union of the two compact pieces and without boundary because
-their boundaries are glued, with the 3-form `φ_T` equal to `φ_(T,±)` on the two pieces (Kov03, Section 4; CHNP15, after
-Definition 3.9). Prove:
+their boundaries are glued, with the 3-form `φ_T` equal to `φ_(T,±)` on the two pieces (Kov03,
+Section 4; CHNP15, after Definition 3.9). Prove:
 
 - `F*φ_(T,−) = φ_(T,+)` on the collars, so φ_T is a well-defined closed 3-form; for T large it is a
   G₂-structure, since `φ_(T,±) − φ±` is `O(e^(−λT))` and the G₂-forms are uniformly open (§1.2); and its
@@ -1020,11 +1026,11 @@ Definition 3.9). Prove:
 V± preserving the Calabi–Yau structure, freely by rotations on the external circle, trivially on Σ±
 and freely on the internal circle; the lengths ξ± > 0 of the external circles are part of the data;
 the pieces are `(S¹_(ξ±) × V±)/Γ±`, truncated as above, with torus factors
-`T²± = (S¹_(ζ±) × S¹_(ξ±))/Γ±`; and the gluing uses an angle ϑ ∈ (0, π), an orientation-reversing isometry
-`t : T²₊ → T²₋` with `∂_(v₋) = cos ϑ ∂_(v₊) + sin ϑ ∂_(u₊)` and `∂_(u₋) = sin ϑ ∂_(v₊) − cos ϑ ∂_(u₊)`, and
-a ϑ-hyperkähler rotation r, through `(−Id_ℝ) × t × r` (Nor23, eqs. (1.4)–(1.7) and Construction 1.10;
-CGN25, Section 2.2, eqs. (10)–(15)). The ϑ-twisted connected sum is the resulting closed seven-manifold
-with its closed G₂-structure. Prove:
+`T²± = (S¹_(ζ±) × S¹_(ξ±))/Γ±`; and the gluing uses an angle ϑ ∈ (0, π), an orientation-reversing
+isometry `t : T²₊ → T²₋` with `∂_(v₋) = cos ϑ ∂_(v₊) + sin ϑ ∂_(u₊)` and
+`∂_(u₋) = sin ϑ ∂_(v₊) − cos ϑ ∂_(u₊)`, and a ϑ-hyperkähler rotation r, through `(−Id_ℝ) × t × r`
+(Nor23, eqs. (1.4)–(1.7) and Construction 1.10; CGN25, Section 2.2, eqs. (10)–(15)). The ϑ-twisted
+connected sum is the resulting closed seven-manifold with its closed G₂-structure. Prove:
 
 - In `z = v + iu`, the asymptotic G₂-structure is
   `φ_∞ = Re(dz ∧ (ω^I − iω^J)) + dt ∧ (ω^K − (i/2) dz ∧ dz̄)` (Nor23, eq. (1.3)), and the map
@@ -1050,8 +1056,9 @@ metric has holonomy G₂ (CHNP15, Proposition 2.33 and Section 3).
 - With ϑ = π/2 and trivial cyclic groups, `t(z) = i z̄` sends `v + iu` to `u + iv`: it exchanges the
   external and internal circles, and the extra-twisted gluing map reduces to the rectangular one of
   the first Check.
-- With ϑ = 0, `t(z) = z̄` and r would have to satisfy `r*ω^K₋ = −ω^K₊` and `r*(ω^I₋ + iω^J₋) = ω^I₊ − iω^J₊`;
-  CGN25 (Section 2.2) excludes ϑ ∈ πℤ, the untwisted sums with infinite fundamental group.
+- With ϑ = 0, `t(z) = z̄` and r would have to satisfy `r*ω^K₋ = −ω^K₊` and
+  `r*(ω^I₋ + iω^J₋) = ω^I₊ − iω^J₊`; CGN25 (Section 2.2) excludes ϑ ∈ πℤ, the untwisted sums with
+  infinite fundamental group.
 
 ### Examples
 
@@ -1060,7 +1067,8 @@ extra-twisted sums with `k± ≤ 2` (Nor23); the flat π/2-rotation of §8.3's l
 
 ### Dependencies
 
-§8.1 uses ComplexComparisonPartII §§C-1.1 and C5.4, ComplexKahlerGeometry §4.1 and K3Surfaces §2.1;
+§8.1 uses ComplexComparisonPartII §§C-1.1 and C5.4, ComplexKahlerGeometry §4.1, GeometricTopology §1.5
+and K3Surfaces §2.1;
 §8.2 uses §§4.2 and 8.1, K3Surfaces §2.1 and IntegralLattices; §8.3 uses §4.2 and
 HyperkahlerAndQuaternionKahlerGeometryDictionary §§0.2 and 1.3; §8.4 uses §§1.2, 4.2, 5.1, 5.2 and
 8.3, GeometricTopology §1.3 and K3Surfaces §5.2.
@@ -1272,11 +1280,17 @@ satisfying condition (C) of Cha16, Definition 2.3, the moduli space `M_H(v)` of 
 smooth projective variety deformation equivalent to `X^[n]` with a symplectic structure (Cha16, Theorem
 2.4 (i)), and `H²(M_H(v)_k̄, ℤ_ℓ(1))` carries a canonical quadratic form with
 `(2n)! q(α)ⁿ = (n!) 2ⁿ α²ⁿ` (Cha16, Theorem 2.4 (iii), eq. (2.1)); these are cited facts. For a complex
-lifting datum of `M_H(v)`, the transported form satisfies the same relation, the Fujiki constant of
-K3^[n]-type being `(2n)!/(n! 2ⁿ)` (§9.4); whether it equals Charles's canonical form is the independence
-question this section keeps explicit.
+lifting datum of `M_H(v)` whose complex fibre is of K3^[n]-type (§9.3), the transported form satisfies
+the same relation, the Fujiki constant of K3^[n]-type being `(2n)!/(n! 2ⁿ)` (§9.4). One such datum is
+the relative moduli space over a lift of X to which H and `c₁(v)` lift, when k is algebraically closed
+of positive characteristic (Cha16, Proposition 1.5 and the proof of Theorem 2.4): its complex fibre is
+a moduli space of stable sheaves on a projective complex K3 surface, deformation equivalent to the
+Hilbert scheme of n points of that surface. For any other complex lifting datum the target above gives
+the Fujiki relation with the constant of its own complex fibre, and nothing here identifies that
+constant. Whether the transported form equals Charles's canonical form is the independence question
+this section keeps explicit.
 
-*Needs:* §§9.2 and 9.4; EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3, F.4.2 and F.6;
+*Needs:* §§9.2, 9.3 and 9.4; EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3, F.4.2 and F.6;
 ComplexComparisonPartII §C6.6; ComplexComparisonPartII §C-1.1.
 
 **Checks.**
@@ -1294,11 +1308,11 @@ ComplexComparisonPartII §C6.6; ComplexComparisonPartII §C-1.1.
 Let (X, σ) be a holomorphic symplectic manifold of complex dimension 2n, typically IHS. A *Lagrangian
 fibration* is a proper surjective holomorphic map `f : X → B` with connected fibres onto a normal
 complex space B of dimension n (often ℙⁿ), the normal complex spaces being those of
-ComplexComparisonPartII Layer C-1 (Exact supplier contracts), whose smooth fibres are Lagrangian: a fibre `X_b` along
-which f is a submersion is a compact complex submanifold of dimension n on which σ restricts to zero
-(DHMV24, Section 3, opening; Mat99, Definition 2 and Theorem 2). Prove: the smooth fibres of a
-Lagrangian fibration have dimension n, and the fibres over the points where f is a submersion form an
-open set of B.
+ComplexComparisonPartII Layer C-1 (Exact supplier contracts), whose smooth fibres are Lagrangian: a
+fibre `X_b` along which f is a submersion is a compact complex submanifold of dimension n on which σ
+restricts to zero (DHMV24, Section 3, opening; Mat99, Definition 2 and Theorem 2). Prove: the smooth
+fibres of a Lagrangian fibration have dimension n, and the fibres over the points where f is a
+submersion form an open set of B.
 
 Cited facts, not targets: the smooth fibres of a Lagrangian fibration are complex tori, abelian
 varieties when X is projective (Mat01, Remark after Theorem 1, after Beauville; DHMV24, Section 3);
@@ -1331,8 +1345,8 @@ ComplexKahlerGeometry §5.5, AlgebraicTopology Layer 6 and K3Surfaces §2.1; §9
 deformation equivalence of ComplexKahlerGeometry Layer 1, ComplexKahlerGeometry §§6.3 and 7.3,
 SchemeAndStackFoundations §4.14, ComplexComparisonPartII §C-1.1, SmoothBundlesConnections §B1.5 and
 K3Surfaces §§1.1, 2.1 and 3.1; §9.4 uses §9.2 (its third Check refers to the K3^[n]-type of §9.3);
-§9.5 uses §§9.2 and 9.4, IndexTheory §7.3 and CharacteristicClasses §§3.2 and 6.1; §9.6 uses §§9.2 and
-9.4, EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3, F.4.2 and F.6 and ComplexComparisonPartII
+§9.5 uses §§9.2 and 9.4, IndexTheory §7.3 and CharacteristicClasses §§3.2 and 6.1; §9.6 uses §§9.2,
+9.3 and 9.4, EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3, F.4.2 and F.6 and ComplexComparisonPartII
 §§C-1.1 and C6.6; §9.7 uses §9.1, the normal complex spaces of ComplexComparisonPartII Layer C-1 and
 ComplexTori §1.1.
 
@@ -1351,7 +1365,8 @@ sections named:
 - Riemann–Roch polynomials and the classification of hyper-Kähler fourfolds (DHMV24) use §§9.1–9.5 and
   9.7;
 - the D-equivalence conjecture for K3^[n]-type (MSYZ25) uses §§9.2–9.3;
-- birational boundedness and the Tate conjecture for K3 surfaces (Cha16, Section 3) use §§9.2 and 9.6.
+- birational boundedness and the Tate conjecture for K3 surfaces (Cha16, Section 3) use §§9.2–9.4 and
+  9.6.
 
 The hyperkähler papers SZ24, CVZ24 and KR24 use hyperkähler manifolds in the sense of
 HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1, which they consume directly.
@@ -1392,12 +1407,12 @@ HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1, which they consume direc
   LengthSpacesAndPointedLimitsDictionary §3.1; asymptotically Euclidean ends: PositiveMass §0.1.
 - Frame bundles and reductions, induced connections, holonomy of principal connections, Ehresmann's
   theorem: SmoothBundlesConnections §§B1.5, B2.5, B3.3 and B5.2.
-- Spin structures and spinor bundles: SpinGeometry §§4.2 and 5.0; diffeomorphism groups and gluing
-  along boundaries: GeometricTopology §§1.3 and 3.1.
+- Spin structures and spinor bundles: SpinGeometry §§4.2 and 5.0; diffeomorphism groups, gluing
+  along boundaries and tubular neighbourhoods: GeometricTopology §§1.3, 1.5 and 3.1.
 - Analytic K3 surfaces, hyperkähler K3 surfaces and their simple connectivity, the K3 lattice,
-  families and twistor families:
-  K3Surfaces §§1.1, 2.1, 3.1 and 5.2, and the deformations joining every K3 surface to the quartic
-  behind a cited fact of §9.3: its §6.1; lattices and primitive embeddings: IntegralLattices Layers 0 and 5 with Tau Ceti.
+  families and twistor families: K3Surfaces §§1.1, 2.1, 3.1 and 5.2, and the deformations joining
+  every K3 surface to the quartic behind a cited fact of §9.3: its §6.1; lattices and primitive
+  embeddings: IntegralLattices Layers 0 and 5 with Tau Ceti.
 - The resolved conifold: MinimalModelProgramDictionary §6.2.
 - Hilbert schemes and the algebraic Riemann–Roch theorem: SchemeAndStackFoundations §§4.14 and 5.8;
   analytification, Chern classes of line bundles and the Artin comparison: ComplexComparisonPartII
@@ -1527,9 +1542,12 @@ variety in MinimalModelProgramDictionary.
 - PositiveMass §0.1 (asymptotically Euclidean ends): 3.1, 3.2.
 - MinimalModelProgramDictionary §6.2 (the resolved conifold): 3.4.
 - K3Surfaces §2.1 (hyperkähler K3 surfaces, their simple connectivity and the K3 lattice), §3.1
-  (families), §5.2 (twistor families): 4.2, 7.1, 8.1, 8.2, 8.4, 9.2, 9.3. K3Surfaces §1.1 (analytic K3 surfaces): 9.3; §6.1 (the
-  deformations joining every marked K3 surface to the quartic): the cited fact of 9.3.
-- GeometricTopology §1.3 (gluing along the boundary), §3.1 (Diff(M)): 5.3, 6.2, 8.4.
+  (families), §5.2 (twistor families): 4.2, 7.1, 8.1, 8.2, 8.4, 9.2, 9.3. K3Surfaces §1.1 (analytic
+  K3 surfaces): 9.3; §6.1 (the deformations joining every marked K3 surface to the quartic): the
+  cited fact of 9.3.
+- GeometricTopology §1.3 (gluing along the boundary), §1.5 (tubular neighbourhoods, through Tau Ceti's
+  `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`), §3.1 (Diff(M)): 5.3, 6.2, 8.1,
+  8.4.
 - IntegralLattices Layers 0 and 5 (lattices, primitive embeddings): 8.2.
 - SchemeAndStackFoundations §4.14 (Hilbert schemes): 9.3; §5.8 (Riemann–Roch, algebraic case): the
   comparison in 9.5.

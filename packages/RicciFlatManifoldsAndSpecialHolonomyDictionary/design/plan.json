@@ -1078,6 +1078,7 @@
             "roadmap:ComplexComparisonPartII §C-1.1",
             "roadmap:ComplexComparisonPartII §C5.4",
             "roadmap:ComplexKahlerGeometry §4.1",
+            "roadmap:GeometricTopology §1.5",
             "roadmap:K3Surfaces §2.1",
             "mathlib:IsManifold"
           ],
@@ -1092,7 +1093,7 @@
             {
               "name": "P3",
               "kind": "computation",
-              "statement": "blow-up of ℙ³ along the base curve of a quartic pencil"
+              "statement": "blow-up of ℙ³ along the base curve of a general quartic pencil (C and S smooth); singular C gives a singular blow-up"
             },
             {
               "name": "normal",
@@ -1495,17 +1496,18 @@
           "id": "9.6",
           "kind": "construction",
           "name": "TauCeti.ellAdicBBFForm",
-          "statement": "For X smooth projective over k, ℓ invertible, a complex lifting datum (R henselian DVR with residue field k and fraction field K, 𝔛 smooth proper over R with special fibre X, a separable closure K̄ of K with k̄ identified with the residue field of the integral closure of R in K̄, ι : K̄ → ℂ with 𝔛_ℂ^an IHS) transports q_X to H²_ét(X_k̄, ℤ_ℓ(1)) through the cospecialisation map (an isomorphism by proper and smooth base change), change of separably closed field and Artin comparison; the data are explicit, no independence is asserted; with ∫ the trace H^{4n}_ét(X_k̄, ℤ_ℓ(2n)) → ℤ_ℓ of smooth purity (EtaleCohomologyFoundations §F.6), compatible with base change and carried by the Artin comparison to the complex degree, the transported form satisfies the Fujiki relation. Instance: moduli spaces M_H(v) of sheaves on K3 surfaces (Cha16 Theorem 2.4, cited).",
+          "statement": "For X smooth projective over k, ℓ invertible, a complex lifting datum (R henselian DVR with residue field k and fraction field K, 𝔛 smooth proper over R with special fibre X, a separable closure K̄ of K with k̄ identified with the residue field of the integral closure of R in K̄, ι : K̄ → ℂ with 𝔛_ℂ^an IHS) transports q_X to H²_ét(X_k̄, ℤ_ℓ(1)) through the cospecialisation map (an isomorphism by proper and smooth base change), change of separably closed field and Artin comparison; the data are explicit, no independence is asserted; with ∫ the trace H^{4n}_ét(X_k̄, ℤ_ℓ(2n)) → ℤ_ℓ of smooth purity (EtaleCohomologyFoundations §F.6), compatible with base change and carried by the Artin comparison to the complex degree, the transported form satisfies the Fujiki relation with the Fujiki constant of the complex fibre. Instance: moduli spaces M_H(v) of sheaves on K3 surfaces (Cha16 Theorem 2.4, cited); for a datum whose complex fibre is of K3^[n]-type (§9.3), such as the relative moduli space over a lift of X with H and c₁(v) (Cha16 Proposition 1.5 and the proof of Theorem 2.4), the constant is (2n)!/(n! 2ⁿ), Charles's relation (2.1).",
           "hypotheses": [
             "ℓ invertible in k",
             "complex lifting datum"
           ],
           "locator": {
             "source": "Cha16",
-            "where": "Theorem 2.4 (i)–(iii), eq. (2.1)"
+            "where": "Theorem 2.4 (i)–(iii), eq. (2.1), and its proof; Proposition 1.5"
           },
           "prerequisites": [
             "target:9.2",
+            "target:9.3",
             "target:9.4",
             "roadmap:EtaleCohomologyFoundations §F.2.1",
             "roadmap:EtaleCohomologyFoundations §F.2.2",
@@ -1696,9 +1698,10 @@
       "roadmap": "GeometricTopology",
       "sections": [
         "§1.3",
+        "§1.5",
         "§3.1"
       ],
-      "what": "gluing along boundaries, Diff(M)"
+      "what": "gluing along boundaries, tubular neighbourhoods, Diff(M)"
     },
     {
       "roadmap": "IntegralLattices",
@@ -1801,7 +1804,7 @@
     },
     {
       "roadmap": "a later roadmap on Cha16, Section 3",
-      "what": "§§9.2, 9.6"
+      "what": "§§9.2–9.4, 9.6"
     }
   ],
   "gaps": [
