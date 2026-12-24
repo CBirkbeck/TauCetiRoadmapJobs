@@ -413,7 +413,7 @@
       {
        "name": "two of three bits",
        "kind": "computation",
-       "statement": "all 3·24 permutations of Bits({1,2,3}) acting within two bits are even"
+       "statement": "the 24 permutations of Bits({1,2,3}) acting within each of the three sets of two bits, 67 in all, are even"
       },
       {
        "name": "I = W",
@@ -855,7 +855,7 @@
       {
        "name": "two moves",
        "kind": "non-example",
-       "statement": "two distinct nontrivial values make no word of length 1"
+       "statement": "for X nonempty, two distinct nontrivial values make no word of length 1"
       }
      ]
     },

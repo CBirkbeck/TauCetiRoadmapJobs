@@ -1,6 +1,6 @@
 # Roadmap: controlled permutation networks
 
-**Summary.** This is general mathematics, written for the tables of permutations with borrowed bits that the formal proofs of three arithmetic statements use, each stated given named inputs: for an elliptic curve over ℚ, that every zero of its completed L-function lies on the central line Re s = 1 (ZerosOfEllipticLFunctions) and that its rank equals the order of vanishing of its L-function at s = 1 (RankAndOrderOfVanishing), and for an abelian variety over a number field, that its Tate–Shafarevich group is finite (TateShafarevichFiniteness). Its tables reach those statements through the planned ExtractionOfGaussianFlags family, by way of its Parts V and VI; no arithmetic statement is proved here.
+**Summary.** This is general mathematics, written for the tables of permutations with borrowed bits that the formal proofs of three arithmetic statements use, each stated given named inputs: for an elliptic curve over ℚ, that every zero of its completed L-function lies on the central line Re s = 1 (ZerosOfEllipticLFunctions) and that its rank equals the order of vanishing of its L-function at s = 1 (RankAndOrderOfVanishing), and for an abelian variety over a number field, that its Tate–Shafarevich group is finite (TateShafarevichFiniteness). Its tables reach those statements through the ExtractionOfGaussianFlags family, by way of its Parts V and VI; no arithmetic statement is proved here.
 
 The roadmap develops the group theory of permutations of bit strings built from controlled gates, and the theory of rearrangeable networks of switches. For a set W of positions, a bit string is a map W → 𝔽₂, and Bits(W) is the set of bit strings. The objects are permutations of Bits(W): those that act within a set of positions, toggles of one bit controlled by a function of the other bits (among them the NOT, CNOT and Toffoli gates), and permutations of a product S × X controlled by a scratch coordinate s ∈ S. A bit is *borrowed* by a word of gates when the word restores it whatever its value and whatever the values of the other bits. A *network* on a finite set is a sequence of layers of disjoint transpositions, fixed in advance; it realises the products obtained by using or skipping each transposition, and it is *rearrangeable* when it realises every permutation.
 
@@ -63,7 +63,7 @@ Route: by 1.1, P_I ⊆ P_(I∪J) ⊇ P_J and each P_I is a subgroup, so the dire
 
 **Checks.**
 
-- For W = ℕ, the toggle of bit 0 controlled by bit 5 lies in P_{0,5} and so in FW(ℕ). The permutation x ↦ x + 1 does not, and neither does the relabelling σ♯ of 1.3 for the permutation σ of ℕ that exchanges 2j and 2j + 1 for every j: it sends e_(2j) to e_(2j+1), so it fails (B1) at bits outside any finite I.
+- For W = ℕ, the toggle of bit 0 controlled by bit 5 lies in P_({0, 5}) and so in FW(ℕ). The permutation x ↦ x + 1 does not, and neither does the relabelling σ♯ of 1.3 for the permutation σ of ℕ that exchanges 2j and 2j + 1 for every j: it sends e_(2j) to e_(2j+1), so it fails (B1) at bits outside any finite I.
 
 ### 1.3 Copies along injections and relabellings
 
@@ -169,7 +169,7 @@ On W = {1, 2}, the toggles of bit 2 are four: the identity, the NOT of bit 2, th
 
 ### Dependencies
 
-Layer 1 (2.2 uses 1.1). Mathlib: `Equiv.Perm`, `ZMod`, `Equiv.prodCongrRight`, `Equiv.prodCongr`.
+Layer 1 (2.2 uses 1.1). Within the layer, 2.2 and 2.3 use 2.1. Mathlib: `Equiv.Perm`, `ZMod`, `Equiv.prodCongrRight`, `Equiv.prodCongr`.
 
 ## Layer 3: toggles controlled by many bits, with borrowed bits
 
@@ -220,7 +220,7 @@ Route: 3.1 with f = v_1 ⋯ v_(k_1) and g = v_(k_1+1) ⋯ v_k writes the C^k-NOT
 **Checks.**
 
 - Computed on all states for k = 3, …, 9 on k + 2 bits: 4, 10, 16, 24, 32, 40 and 48 gates (for k = 5: k_1 = 3, k_2 = 2).
-- The count 8(k − 3) is wrong below k = 5: it is 0 at k = 3, while a word of no gates is the identity. For k = 4 the count 8 is attained by another word: with A the Toffoli gate of t by b, v_1, C that of b by t, v_2, D that of t by v_3, v_4 and B = C D C, the word (A B)² of 8 gates is the C⁴-NOT, computed on all 64 strings.
+- The construction does not give 8(k − 3) below k = 5: at k = 3 that count is 0, while a word of no gates is the identity; at k = 4 the construction gives 10, while the count 8 is attained by another word: with A the Toffoli gate of t by b, v_1, C that of b by t, v_2, D that of t by v_3, v_4 and B = C D C, the word (A B)² of 8 gates is the C⁴-NOT, computed on all 64 strings.
 
 ### Examples
 
@@ -228,7 +228,7 @@ For k = 5 on seven bits, the C⁵-NOT of t is two C³-NOTs of b by v_1, v_2, v_3
 
 ### Dependencies
 
-Layer 2 (2.2 only). No library input beyond Layer 2.
+Layer 2 (2.2 only). Within the layer, 3.3 uses 3.1 and 3.2. No library input beyond Layer 2.
 
 ## Layer 4: parity and generation
 
@@ -248,7 +248,7 @@ Route: put J = W ∖ I ≠ ∅. Transport along the bijection Bits(W) → Bits(J
 **Checks.**
 
 - Computed for n = 1, …, 5: the C^k-NOT is odd exactly when k = n − 1.
-- Every one of the 3·24 permutations of Bits({1, 2, 3}) acting within a set of two bits is even.
+- The 24 permutations of Bits({1, 2, 3}) acting within each of the three sets of two bits, 67 permutations in all, are even. The three groups meet pairwise in the group of order 2 of the permutations acting within the common bit, and all three in the identity: 3·24 − 3·2 + 1 = 67.
 - The hypothesis I ≠ W is needed: on W = {1, 2} the exchange of the two bits acts within W only and is the transposition of 01 and 10.
 
 ### 4.2 The affine group
@@ -321,7 +321,7 @@ On three bits, the exchange of the bits 1 and 2 acts within {1, 2}, so it is eve
 
 ### Dependencies
 
-Layers 1–3: 4.1 uses 1.1 and 2.2; 4.2 uses 2.2; 4.3 uses 3.3, 4.1, 4.2 and FiniteTwoTransitiveGroups §2.3; 4.4 uses 4.1 and 4.3; 4.5 uses 2.2. Mathlib: `Equiv.Perm.sign`, `Equiv.Perm.sign_permCongr`, `Equiv.Perm.sign_prodCongrRight`, `alternatingGroup`, `Equiv.Perm.closure_three_cycles_eq_alternating`, `Equiv.Perm.closure_isSwap`, `Matrix.diagonal_transvection_induction_of_det_ne_zero`, `card_alternatingGroup`.
+Layers 1–3: 4.1 uses 1.1 and 2.2; 4.2 uses 2.2; 4.3 uses 2.2, 3.3, 4.1, 4.2 and FiniteTwoTransitiveGroups §2.3; 4.4 uses 1.1, 4.1 and 4.3; 4.5 uses 2.2. Mathlib: `Equiv.Perm.sign`, `Equiv.Perm.sign_permCongr`, `Equiv.Perm.sign_prodCongrRight`, `alternatingGroup`, `Equiv.Perm.closure_three_cycles_eq_alternating`, `Equiv.Perm.closure_isSwap`, `Matrix.diagonal_transvection_induction_of_det_ne_zero`, `Matrix.TransvectionStruct`, `Matrix.toLin'`, `card_alternatingGroup`, `Nat.card_perm`, `Real.logb`.
 
 ## Layer 5: halving and rearrangeable networks
 
@@ -455,7 +455,7 @@ For X = Bits({1, 2}), with ι reading the second coordinate as bit 2, the networ
 
 ### Dependencies
 
-Layers 1 and 2: 5.1 and 5.2 use 2.1; 5.4 uses 1.1, 1.2 and 2.2. Within the layer, 5.3 uses 5.1 and 5.2, 5.4 uses 5.1, 5.5 uses 5.4, 5.6 uses 5.2, 5.7 uses 5.3 and 5.8 uses 5.3 and 5.7. Mathlib: `Finset.all_card_le_biUnion_card_iff_existsInjective'`, `Equiv.swap`, `Subgroup.closure`, `Nat.clog`.
+Layers 1 and 2: 5.1 and 5.2 use 2.1; 5.4 uses 1.1, 1.2 and 2.2. Within the layer, 5.3 uses 5.1 and 5.2, 5.4 uses 5.1, 5.5 uses 5.2 and 5.4, 5.6 uses 5.2, 5.7 uses 5.2 and 5.3, and 5.8 uses 5.2, 5.3 and 5.7. Mathlib: `Finset.all_card_le_biUnion_card_iff_existsInjective'`, `Equiv.swap`, `Subgroup.closure`, `Nat.clog`, `Nat.card_perm`.
 
 ## Layer 6: address-selected words and decoders
 
@@ -477,7 +477,7 @@ Route: direct from the definitions. (Written here. OAI26lib: Lookup/Sequence.lea
 
 **Checks.**
 
-- The family with P_a = g × id_X for every a is a word of length 1 (A′ = A). For A = {a, b}, the family with P_a = g_a × id_X and P_b = g_b × id_X, where g_a and g_b are distinct and both different from 1, is no word of length 1: a selected move takes at most one value other than 1, and a controlled permutation the same value at every address.
+- The family with P_a = g × id_X for every a is a word of length 1 (A′ = A). For A = {a, b} and X nonempty, the family with P_a = g_a × id_X and P_b = g_b × id_X, where g_a and g_b are distinct and both different from 1, is no word of length 1: g ↦ g × id_X is injective (2.3), so P_a and P_b are distinct and both different from 1, while a selected move takes at most one value other than 1, and a controlled permutation the same value at every address. For X empty, Sym(S × X) is trivial, P_a = P_b = 1, and the family is a selected move with A′ = ∅.
 
 ### 6.2 Decoders and the compilation of an additive layer
 
@@ -573,7 +573,7 @@ For A = {a, b}, m = 1, K the field with four elements, S = K (|S| = 4 = 2^(1·2)
 
 ### Dependencies
 
-Layers 1, 5 and 6: 7.1 uses 6.1 and 6.2; 7.2 uses 7.1; 7.3 uses 5.3, 5.7, 5.8, 6.2, 7.1 and 7.2; 7.4 uses 1.1, 1.4, 6.1 and 7.3. Mathlib: `Lagrange.basis`, `Lagrange.eq_interpolate`, `Module.Projective.exists_dual_eq_one`, `GaloisField`, `GaloisField.card`.
+Layers 1, 5 and 6: 7.1 uses 6.1 and 6.2; 7.2 uses 7.1; 7.3 uses 5.3, 5.7, 5.8, 6.2, 7.1 and 7.2; 7.4 uses 1.1, 1.4, 6.1 and 7.3. Mathlib: `Lagrange.basis`, `Lagrange.eq_interpolate`, `Module.Projective.exists_dual_eq_one`, `CharP`, `GaloisField`, `GaloisField.card`.
 
 ## Layer 8: comparison with comparator networks and circuits
 
@@ -585,7 +585,7 @@ Let c be a comparator network on N wires in the sense of ComparisonSortingAndSel
 
 - The resulting network on the wires is rearrangeable.
 - So a sorting network on N wires has at least ⌈log N!⌉ comparators (i, j) with i ≠ j, by 5.6; this is the bound that ComparisonSortingAndSelection §4.3 proves through comparison trees for all comparators.
-- The odd–even merge sorting network of ComparisonSortingAndSelection §4.5 on 2^h wires, h ≥ 2, gives a rearrangeable network with (h² − h + 4)·2^(h−2) − 1 switches, more than the h·2^h − 2^h + 1 of 5.5 for h ≥ 3 and equal to it for h = 2.
+- The odd–even merge sorting network of ComparisonSortingAndSelection §4.5 on 2^h wires, h ≥ 2, gives a rearrangeable network with (h² − h + 4)·2^(h−2) − 1 switches, more than h·2^h − 2^h + 1 for h ≥ 3 and equal to it for h = 2; that number is the count of the normalised network of 5.5, quoted for comparison only.
 
 Route: each comparator (i, j) changes its input x to x ∘ (i j) or to x (Tau Ceti `TauCeti.comparator_eq_ite`), so the output on x is x ∘ ρ with ρ = t_1 ⋯ t_s, t_q the transposition of the q-th comparator if it exchanged its two values and the identity otherwise; ρ is realised by the network of layers. For a permutation π of the wires, the input x = π^(−1), a tuple of distinct values of `Fin N`, is sorted to the identity, so x ∘ ρ = id and ρ = π. (Written here.)
 
