@@ -1,0 +1,45 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartV~3",
+  "head": "9254d538334e30b4edf47a060d9aa24f72d11104",
+  "pr": 8409,
+  "folder": "ArithmeticTensorProductFormulaPartV",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 4cd753f: the repaired worked example on the return rail recomputed against 9.3 (k = 1, n = 100, t = 1, m = 0: bound 82, z >= 118); previous C02 repaired, C01 deferred (D01 stands); the four list lines added to CATZeroSpaces read against the Needs lines of its 1.4 and 5.3; title and description read against the head (one omission, C01; one unclassified fingerprint unit of CATZeroSpaces, C02); automatic checks all passed, dependency check and section check run again with 0 problems, Suggested.lean elaborates with sorry warnings only; no seeded target falls in the changed passage.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: the point is right.",
+    "where": "CATZeroSpaces Layer 5: the second of the two §5.3 additions to merge renumbers",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartV~2"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C02: `goals/fingerprint-changes/CATZeroSpaces-10cec29d.toml` needs an eighth `[[section]]` entry: `key = \"CATZeroSpaces.0\"`, `from_fp = \"1f54d1009557\"`, `to_fp = \"941ca68b81d8\"`, `fp_rule = 1`, `kind ",
+    "where": "the record goals/fingerprint-changes/CATZeroSpaces-10cec29d.toml, an entry for CATZeroSpaces.0",
+    "raised": "PRREVIEW-ArithmeticTensorProductFormulaPartV~3"
+   }
+  ],
+  "text": "7c6d25b18e3245d2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "9254d538334e30b4edf47a060d9aa24f72d11104",
+   "head": "9254d538334e30b4edf47a060d9aa24f72d11104",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "cbf7f9ff57fa396d",
+   "to": "7c6d25b18e3245d2"
+  }
+ }
+}
