@@ -263,7 +263,7 @@ papers are:
 Recorded, not assumed: for all `(κ, ν, γ)` the limit exists on `Q`, and `q` is closed and bounded
 below with `(1 + ε)q₀ + C_ε ≥ q ≥ (1 − ε)q₀ − C_ε` for the free form `q₀` (`γ = 0`) and every
 `ε > 0` (Lieb–Yamazaki, as given for the standard form in Seiringer, §1.3, (1.20)–(1.25) and the
-remark after (1.25); every `(κ, ν, γ)` reduces to the standard form by the scaling law below and
+remark after (1.26); every `(κ, ν, γ)` reduces to the standard form by the scaling law below and
 multiplication by `ν`); the operator domain is identified by the Gross transformation (Seiringer,
 §1.4).
 
@@ -315,7 +315,7 @@ self-adjoint on `D(P_f²) ∩ D(N)` by Kato–Rellich, and for `v` itself it is 
 of the cut-off forms on the form domain of `P_f² + N`, by the same definition as in 2.1 (Brooks, §1,
 (1.14); Dybalski–Spohn, §1, (1.4)). The *fibre energy* is `E(p) = inf σ(H(p))` (Dybalski–Spohn,
 (1.5)). In the strong-coupling form, `H(p) = (p − P_f)² + α⁻²dΓ(1) − a_α†(v) − a_α(v)`, the
-Lee–Low–Pines fibre form of the filed text, and its fibre energy is written `E_α(p)`.
+Lee–Low–Pines fibre form at strong coupling, and its fibre energy is written `E_α(p)`.
 
 API, proved here:
 
@@ -702,9 +702,9 @@ none (Kawahigashi, §2.4, for factors of type III; Subfactors §2.5 for II₁ fa
 also that of Kawahigashi–Longo–Müger, §2, who define the index of an expectation through the best
 Pimsner–Popa constant instead; on `ℂ ⊂ M_n(ℂ)` with the normalised trace that constant is `1/n`,
 tested on a rank-one projection, so their index is `n` where Kosaki's is `n²` (first Check below).
-The filed rule that a notion stated more narrowly elsewhere is stated here in general is the reason
-for this section: Subfactors §2.5 defines the minimal index for inclusions of II₁ factors, and the
-μ-index and the statistical dimension are minimal indices of inclusions of type III factors.
+This section states the minimal index for factors of every type because Subfactors §2.5 defines it
+for inclusions of II₁ factors, while the μ-index and the statistical dimension are minimal indices
+of inclusions of type III factors.
 
 API, proved here:
 
@@ -1111,8 +1111,8 @@ For `K = ℝ` or `ℂ` and a finite-dimensional `K`-vector space `V` with ordere
 `ℤ/2`-grading into even and odd parts is induced by `ExteriorAlgebra.gradedAlgebra`. The *body*
 `a₀ ∈ K` of `a ∈ Λ` is its degree-`0` component, and its *soul* is `n = a − a₀`, the sum of the
 components of positive degree. The decomposition is that of Bauerschmidt–Brydges–Slade, §11.3.2, and
-Bauerschmidt–Crawford–Helmuth–Swan, §2.1, which speak of the degree-zero part; the words body and
-soul are this roadmap's names for the two parts.
+Bauerschmidt–Crawford–Helmuth–Swan, §2.1, which speak of the degree-zero part and do not use the
+words body and soul; the roadmap uses them as names for the two parts.
 
 API, proved here:
 
@@ -1314,10 +1314,17 @@ unitary representations), §8.1 (momentum and the transform adapter), §8.2 (the
   neighbourhood of `0` in `ℝ^d`, such as the energy–momentum relation where it is finite, the
   *effective mass* is
   `M_eff = lim_(p→0) |p|²/(2(E(p) − E(0))) ∈ [0, ∞]`, when `E(p) > E(0)` for small `p ≠ 0` and the
-  limit exists; for rotation-invariant `E(p) = E_r(|p|)` with `E_r` twice differentiable at `0` and
-  `E_r″(0) > 0`, `M_eff = 1/E_r″(0)` (Dybalski–Spohn, §1, (1.7); Brooks–Seiringer Part II, §1).
+  limit exists. For a radial `E`, `E(p) = E_r(|p|)`, that is twice differentiable at `0` as a
+  function of `p ∈ ℝ^d`, let `E_r″(0)` be the second derivative at `0` of the even function
+  `t ↦ E(te₁)`; then the gradient of `E` at `0` vanishes, its Hessian there is `E_r″(0)` times the
+  identity, and if `E_r″(0) > 0`, then `E(p) > E(0)` for small `p ≠ 0` and `M_eff = 1/E_r″(0)`, the
+  inverse curvature of `E` at `0` (Dybalski–Spohn, §1, (1.7); Brooks–Seiringer Part II, §1).
   Checks: `E(p) = c + |p|²/(2m)` gives `m`; the free particle `−Δ/(2m)` with `P = −i∇` has
   `E(p) = |p|²/(2m)` and `M_eff = m`; `E(p) = |p|` gives `0` and `E(p) = |p|⁴` gives `∞`;
+  `E(p) = |p| + |p|²` has the radial profile `r ↦ r + r²`, smooth on `[0, ∞)` with second
+  derivative `2` at `0`, but is not differentiable at `0` as a function of `p`, and its quotient
+  `|p|/(2(1 + |p|))` tends to `0`, so `M_eff = 0`, not `1/2`: the differentiability is a hypothesis
+  on `E`, not on its profile;
   `E(p) = |p|²(2 + sin(1/|p|))` has quotient oscillating between `1/6` and `1/2`, so no effective mass;
   `P = 0` gives `σ(P, H) = {0} × σ(H)`, so `E(0) = inf σ(H)` and `E(p) = ∞` for `p ≠ 0`, where no
   effective mass is defined.
@@ -1352,17 +1359,31 @@ WienerChaosAndMalliavinCalculus §7.3 (the Clark–Ocone formula for a real Brow
 - **WienerChaosAndMalliavinCalculus §7.4 The Clark–Ocone formula for a Brownian motion in `ℝ^d`**
   (added). Let `d ≥ 1`, `B = (B¹, …, B^d)` a Brownian motion in `ℝ^d` on `[0, T]` started at `0`,
   `(𝓕_t)` its natural filtration, and `W` the isonormal process on `H = L²([0, T]; ℝ^d)` given by
-  the Wiener integrals of the coordinates. For `F ∈ 𝔻¹,²` measurable for the Brownian σ-algebra,
-  `F = E F + Σ_(j=1)^d ∫₀ᵀ E[D_t^(j)F | 𝓕_t] dB_t^j`, where `D_t^(j)F` is the `j`-th coordinate of
-  `D_tF` (Bley–Thomas, Appendix A.1, (A.7)); at `d = 1` it is WienerChaosAndMalliavinCalculus §7.3.
-  Proof route: that of WienerChaosAndMalliavinCalculus §7.3, with the representation of
-  square-integrable functionals of `B` as `E F` plus a stochastic integral (StochasticCalculus §6.1;
-  Bley–Thomas, Appendix A.1, (A.1)) and the identification of the divergence of an adapted
-  `ℝ^d`-valued process with its Itô integral, WienerChaosAndMalliavinCalculus §7.2 for each
-  coordinate. Check: `F = |B_T|²` has `D_t^(j)F = 2B_T^j`, `E[D_t^(j)F | 𝓕_t] = 2B_t^j` and
-  `E F = dT`, so the formula is Itô's `|B_T|² = dT + 2Σ_j∫₀ᵀB_t^j dB_t^j`; without the conditional
-  expectation the integrand `2B_T^j` would not be adapted. *Needs:*
-  WienerChaosAndMalliavinCalculus §§4.2, 7.2 and 7.3; StochasticCalculus §6.1.
+  the Wiener integrals of the coordinates. First, every square-integrable `ℝ^d`-valued process `u`
+  adapted to `(𝓕_t)` is in the domain of `δ`, `δ(u) = Σ_(j=1)^d ∫₀ᵀ u_t^j dB_t^j`, and
+  `E[δ(u)δ(v)] = E⟨u, v⟩` for two such processes. Second, for `F ∈ 𝔻¹,²` measurable for the
+  Brownian σ-algebra, `F = E F + Σ_(j=1)^d ∫₀ᵀ E[D_t^(j)F | 𝓕_t] dB_t^j`, where `D_t^(j)F` is the
+  `j`-th coordinate of `D_tF` (Bley–Thomas, Appendix A.1, (A.7)); at `d = 1` it is
+  WienerChaosAndMalliavinCalculus §7.3. Proof route. For the first step, take
+  `u = G·1_((a,b])·e_j` with `G` a smooth cylinder functional of Wiener integrals of functions
+  supported in `[0, a]`: the gradient formula puts `DG` in `[0, a]`, so the product rule gives
+  `δ(u) = G(B^j_b − B^j_a)`, the Itô integral of `u`, and the trace term of the Skorokhod isometry
+  vanishes on sums of such processes; these are dense in the square-integrable adapted processes,
+  each `B^j` is a Brownian motion for the joint filtration, and closedness of `δ` with the Itô
+  isometry of each coordinate gives the general case. WienerChaosAndMalliavinCalculus §7.2 does not
+  give the first step coordinate by coordinate: for `d ≥ 2` the first coordinate of
+  `u_t = B^2_(t/2)·e₁`, the second coordinate of `B` at time `t/2`, is adapted to `(𝓕_t)` but not
+  to the filtration of `B¹`. For the second step, put `u_t = E[D_tF | 𝓕_t]` and
+  `X = F − E F − δ(u)`; then `E X = 0`, and `E[Xδ(v)] = E⟨DF, v⟩ − E⟨u, v⟩ = 0` for every
+  square-integrable adapted `v`, by duality and the first step. For deterministic
+  `h ∈ H` the Doléans exponential `𝓔_t = exp(W(h·1_[0,t]) − ½∫₀ᵗ|h(s)|²ds)` satisfies
+  `𝓔_T = 1 + Σ_j∫₀ᵀ 𝓔_t h^j(t) dB_t^j` with a square-integrable adapted integrand, so `X` is
+  orthogonal to every `exp(W(h))`, and `X = 0` because exponentials are total. The route uses no
+  martingale representation for the `d`-dimensional motion (StochasticCalculus §6.1 states one for
+  a real Brownian motion). Check: `F = |B_T|²` has `D_t^(j)F = 2B_T^j`, `E[D_t^(j)F | 𝓕_t] = 2B_t^j`
+  and `E F = dT`, so the formula is Itô's `|B_T|² = dT + 2Σ_j∫₀ᵀB_t^j dB_t^j`; without the
+  conditional expectation the integrand `2B_T^j` would not be adapted. *Needs:*
+  WienerChaosAndMalliavinCalculus §§1.2, 4.2 and 5.1–5.3; StochasticCalculus §§3.2, 3.3, 5.4 and 6.4.
 
 ### From TauCetiRoadmap.VonNeumannAlgebras, Subfactors and CategoricalOperatorAlgebras
 
