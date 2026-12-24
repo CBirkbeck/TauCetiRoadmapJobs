@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15964 mistakes recorded on the board: 8945 misprints, 4209 errors, 2284 gaps, 526 unparsed bullets.
+15968 mistakes recorded on the board: 8947 misprints, 4211 errors, 2284 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -2107,6 +2107,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## Bar95
 
+- **Error** at Corollary 7.4, p. 20: the source says its proof applies Lemma 7.2 to m_1 = ⌈n/2⌉ and m_2 = n − m_1 − 1 controls; it should be split 3 and 3 at n = 7, where m_2 = 2 lies outside Lemma 7.2 and the count would be 18, not 16; affects the proof. Found by ControlledPermutationNetworks (#44765 at 743b937, 2026-12-24, claude fable).
 - **Gap** at Corollary 7.4, printed page 20: the source says the count 8(n − 5) follows from Lemma 7.2 applied with m1 = ⌈n/2⌉ and m2 = n − m1 − 1; it should be noted that for n = 7 this gives m2 = 2, outside Lemma 7.2, and 18 gates, while another split gives 16; affects the proof. Found by ControlledPermutationNetworks (#44765 at 8c87b61, 2026-12-24, claude fable).
 - **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m1 = ⌈n/2⌉ and m2 = n − m1 − 1, which at n = 7 gives m2 = 2 and 18 Toffoli gates; it should be split as m = 3 at n = 7, giving the stated 16; affects the proof. Found by ControlledPermutationNetworks (#44363 at b2adf85, 2026-12-24, claude fable).
 - **Error** at the proof of Corollary 7.4, printed p. 20: the source says the source splits the controls as m1 = ⌈n/2⌉ and m2 = n − m1 − 1, which at n = 7 gives 2·8 + 2·1 = 18 Toffoli gates; it should be split so that both kinds of gate have three controls at n = 7, giving the stated 16; affects the proof. Found by ControlledPermutationNetworks (#44363 at 686ae99, 2026-12-24, claude fable).
@@ -7317,6 +7318,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Misprint** at (1.1′), printed page 7: the source says the length of a chain indexed from `0` to `k` is the sum of the distances from index `1`; it should be start at index `0`; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
 - **Misprint** at (1.1′), printed page 7: the source says the length of a chain indexed from 0 to k is the sum of the Poincaré distances with indices 1 to k; it should be the sum over indices 0 to k; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at e4fe24f, 2026-12-24, claude fable).
 - **Misprint** at (1.1′), §1.A: the source says the source sums the Poincaré distances from index 1 for a chain indexed from 0; it should be sum from 0; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at 81ac4d5, 2026-12-24, claude fable).
+- **Misprint** at §1.A, (1.1′), printed page 7: the source says the length of a chain indexed from 0 to k is the sum of the Poincaré distances of the pairs numbered 1 to k; it should be the sum over the pairs numbered 0 to k; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at e4fe24f, 2026-12-24, claude fable).
 
 ## denef2013
 
@@ -17552,6 +17554,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at Theorem 4.2, printed page 13: the source says the tube is cut out in the open ball and then calls its fibres compact; it should be the closed ball; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
 - **Misprint** at Theorem 4.2, printed page 13: the source says the tube is cut out by the open ball and then that its fibres are compact; it should be the closed ball in the definition of the tube; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at e4fe24f, 2026-12-24, claude fable).
+- **Misprint** at Theorem 4.2, printed page 13: the source says the tube is cut out by the open ball, and then that its fibres are compact and must be restricted to the open ball; it should be the closed ball in the statement; affects a stated result. Found by SeveralComplexVariablesDictionary (#44756 at e4fe24f, 2026-12-24, claude fable).
 
 ## Segal
 
@@ -18873,6 +18876,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at (2.1): the source says the Levi form `∂∂̄ρ(U, V̄)` equals `−∂ρ([U, V̄])`; it should be `+∂ρ([U, V̄])`, as `ρ = Re z₂ + |z₁|²` shows; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at be8c5d9, 2026-12-23, claude fable).
 - **Error** at (2.1): the source says the Levi form `∂∂̄ρ(U, V̄)` equals minus `∂ρ` of the bracket `[U, V̄]`; it should be plus, for the bracket with `[V, W]f = V(Wf) − W(Vf)`, as `ρ = Re z₂ + |z₁|²` shows; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at e4fe24f, 2026-12-24, claude fable).
+- **Error** at (2.1): the source says the Levi form on (1,0) fields equals minus the ∂ρ-component of their bracket with the conjugate field; it should be plus that component (or minus the ∂̄ρ-component); affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at e4fe24f, 2026-12-24, claude fable).
 - **Misprint** at (2.1), p. 3: the source says the Levi form equals minus `∂ρ` of the bracket; it should be plus, as `d∂ρ = −∂∂̄ρ`; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at 81ac4d5, 2026-12-24, claude fable).
 - **Misprint** at (2.1), printed page 3: the source says the Levi form `∂∂̄ρ(U, V̄)` equals `−∂ρ([U, V̄])`; it should be `+∂ρ([U, V̄])`, as `ρ = Re z₂ + |z₁|²` shows; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
 - **Gap** at (2.2): the source says the spaces `HX^{j+1}` are `HX + [HX^j, HX]` without saying that the recursion is on modules of vector fields; it should be define it on sections, the pointwise reading giving type `3` for `Re z₂ + |z₁|⁴ = 0`; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 8288ee7, 2026-12-24, claude fable).
