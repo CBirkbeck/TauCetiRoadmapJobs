@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-MetricPoincareInequalities~1",
+  "head": "5a4b1f14e4bdb2bedbbc6f4d8a8d1171f366af15",
+  "pr": 8467,
+  "folder": "MetricPoincareInequalities",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample 1.1-4.12 checked against the arXiv texts of MN14, MNB, NS and KT (34 locators, all correct). Adversarial pass recomputed every Check, including the 4.11 eigenvalues and exact energies, which refute MN14 Lemma 8.3 (d2 = 1) and Lemma 8.6/Corollary 8.7 (recorded as source errata). Automatic checks rerun: gate OK, dependency check 0 problems, section check 0 findings, no supplier gaps, no change outside the folder. Suggested.lean elaborates with sorry the only warning; the one-tactic probe closes nothing; downstream probes elaborate. 20 supplier citations on main resolved. Filed text: 12 sections, no departure. Scope line in the second form: 2.6(b) and 3.9(c)(i)-(ii) have no refereed source, only OpenAI-collection special forms.",
+  "text": "9d59cb4c4a555b67",
+  "supplier_gaps": "add"
+ }
+}
