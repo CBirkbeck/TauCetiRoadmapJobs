@@ -256405,10 +256405,26 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44421#issuecomment-8021688396"
+  },
+  {
+   "kind": "error",
+   "source": "GN",
+   "locator": "Theorem 8.21, p. 52",
+   "says": "in a κ-saturated extension every map from a subset of size below κ of an internal set A into an internal set B extends to an internal map A → B",
+   "should": "assume B nonempty or A empty, since for A nonempty, B empty and the empty subset no map exists",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "NonstandardExtensionsAndTransfer",
+   "job": "REV-DESIGN-NonstandardExtensionsAndTransfer",
+   "board_pr": 44453,
+   "head": "2d450b4",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44453#issuecomment-8022371418"
   }
  ],
- "scanned_to": "2026-12-24T05:17:08Z",
- "updated": "2026-12-24T05:18:33Z",
+ "scanned_to": "2026-12-24T05:43:01Z",
+ "updated": "2026-12-24T05:48:59Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
