@@ -1,0 +1,37 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CATZeroSpaces~4",
+  "head": "a9fe7aac186bb4c8fab80db710f0799addd54abd",
+  "pr": 8408,
+  "folder": "CATZeroSpaces",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 2,
+  "notes": "review of the change against main: 182 changed lines since c99ab60; checked the three added sections (5.3, 6.4, 6.5) and their four Lean declarations: routes and Checks recomputed, Lean types compared with the README and the consumer's use, ContinuumRandomTrees sections 1.1 and 1.3 resolved on main, duplication searched in the pins, main and the closest open roadmaps; all automatic checks passed, dependency check 0 problems, section check 0 findings, elaboration with 23 sorry warnings only; the sampled targets in untouched text were not reopened",
+  "text": "6ff10cbfc7939921",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a9fe7aac186bb4c8fab80db710f0799addd54abd",
+   "head": "79e6dc6eef56da9661a8c4ebb645f3aed470fbf8",
+   "findings": 5,
+   "lines": 25,
+   "folders": [
+    "CATZeroSpaces"
+   ],
+   "corrections": true,
+   "onto": "23f50cc8b7ec16fe9b5c278c36e2ff275424d310"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C03: The record belongs under `goals/fingerprint-changes/`, which this round may not edit.",
+    "where": "a new goals/fingerprint-changes record file in this pull request",
+    "raised": "PRREVIEW-CATZeroSpaces~4"
+   }
+  ]
+ }
+}
