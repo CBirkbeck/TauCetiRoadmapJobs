@@ -256917,10 +256917,42 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44588#issuecomment-8031540078"
+  },
+  {
+   "kind": "gap",
+   "source": "BRI16",
+   "locator": "Lemma 2.9.1 (2), p. 26",
+   "says": "the integer is chosen from the nilpotent functions over `k`, and compatibility with field extension then gives geometric reducedness",
+   "should": "chosen from the nilpotents over the perfect closure (`Y^(p²) = tX^(p²)`, `t ∉ k^p`, is reduced and its first Frobenius image is not geometrically reduced)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+   "job": "REV-PKG-DivisorClassesOnSurfacesOverFiniteFieldsPartII~2",
+   "board_pr": 44669,
+   "head": "d786a40",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44669#issuecomment-8033544983"
+  },
+  {
+   "kind": "misprint",
+   "source": "CHNP15",
+   "locator": "eq. (3.10), printed page 21",
+   "says": "the gluing map sends the cylinder coordinate t to T + 1 − t on the region T < t < T + 1",
+   "should": "2T + 1 − t, which maps that region to itself",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "RicciFlatManifoldsAndSpecialHolonomyDictionary",
+   "job": "REV-DESIGN-RicciFlatManifoldsAndSpecialHolonomyDictionary~4",
+   "board_pr": 43627,
+   "head": "c562dcd",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/43627#issuecomment-8033528192"
   }
  ],
- "scanned_to": "2026-12-24T12:30:44Z",
- "updated": "2026-12-24T12:42:37Z",
+ "scanned_to": "2026-12-24T12:53:24Z",
+ "updated": "2026-12-24T12:56:22Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
