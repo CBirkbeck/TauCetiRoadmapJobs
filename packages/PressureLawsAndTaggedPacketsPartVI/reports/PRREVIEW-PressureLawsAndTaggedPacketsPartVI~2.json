@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartVI~2",
+  "head": "513beadd10fbbe9496f54133c8df08a39667727f",
+  "pr": 8419,
+  "folder": "PressureLawsAndTaggedPacketsPartVI",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 2,
+  "notes": "Full re-review at the head the previous review read. All 13 sections sampled: statements, routes and Checks recomputed; OAI26lib declaration names of all Locators paragraphs found, key statements read (locate, Knife, Recipe, Scatter, SmallSelector, Zoom, Selector, CutWord, Form, Track, Hue.closed); 14 OAI26RHE locators read on pp. 244-252. 23 Mathlib names elaborated at the pin. Supplier citations resolved against PressureLawsAndTaggedPackets (#7656) and PressureLawsAndTaggedPacketsPartV (board text, 45c8bf9). Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates and declares nothing. Filed text: 13 sections, no departure. Three small corrections on the description, two format notes, one question.",
+  "text": "4ee13e23ad18385b",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "513beadd10fbbe9496f54133c8df08a39667727f",
+   "head": "513beadd10fbbe9496f54133c8df08a39667727f",
+   "findings": 3,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
