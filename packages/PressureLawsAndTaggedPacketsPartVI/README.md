@@ -81,8 +81,8 @@ Locators: OAI26lib Gate/Planes.lean (for (a): Normal.split, Normal.Same.cut_eq, 
 
 **Checks.**
 - *The point action.* For any scene S, A = K with e_(G,U) the identity when 0 ∈ U and 0 otherwise is an action: in the cut law exactly one half of a cut of a cell containing 0 contains 0, because the bound is nonzero; in the product law, nonzero factors force 0 ∈ U and 0 ∈ V, hence 0 = 0 + 0 ∈ W; the tandem law holds because a tandem cut contains 0 exactly when all its bounds are positive. A nonzero x is below (n, c) exactly when c > 0 and lies under the ceiling (n, c) exactly when c ≥ 0.
-- *The clash of ceilings is strict.* In the point action 1 lies under (n, 0) and under (−n, 0), with c + d = 0, and 1 ≠ 0. So the clash of (c) needs c + d < 0, while the clash of (b) may take c + d ≤ 0: below (n, c) and below (−n, −c) ask for supports in the disjoint open half-spaces ⟨v, k⟩ < c and ⟨v, k⟩ > c.
-- *Mixing needs t ≥ 0.* In the point action, for nonzero v ≠ w in M_G, 1 lies under ((G, v), 0) and under ((G, w), 1), but not under ((G, v − w), 0 + (−1)·1) = ((G, v − w), −1), since −1 < 0. So the mixing of (c) fails for t = −1.
+- *The clash of ceilings is strict.* In the point action over a nonzero K, 1 lies under (n, 0) and under (−n, 0), with c + d = 0, and 1 ≠ 0. So the clash of (c) needs c + d < 0, while the clash of (b) may take c + d ≤ 0: below (n, c) and below (−n, −c) ask for supports in the disjoint open half-spaces ⟨v, k⟩ < c and ⟨v, k⟩ > c.
+- *Mixing needs t ≥ 0.* In the point action over a nonzero K, for nonzero v ≠ w in M_G, 1 lies under ((G, v), 0) and under ((G, w), 1), but not under ((G, v − w), 0 + (−1)·1) = ((G, v − w), −1), since −1 < 0. So the mixing of (c) fails for t = −1.
 - *Forks give one site, not equivalence.* For l = (α; 0, 1) and m = (α; 0, 2), tilt_l(t) and tilt_m(t) have the site (t, ray(α, 0)), while −tilt_l(t) and −tilt_m(t) have the sites (−t, ray(α, 1)) and (−t, ray(α, 2)). Forks transfer "below" and ceilings, which see one site, and (a) gives equal cuts only for equivalent normals.
 
 ### 1.2 Admissible sums and ports
@@ -235,7 +235,7 @@ Locators: OAI26lib Gate/Track.lean (Hue, Hue.zero, Hue.Like, Like.refl, Like.sym
 *Status:* definitions and T1.
 
 **Checks.**
-- *Likeness is not equality.* In the trivial hue {0}, Like(x, y) says s_p x = s_p y at every point; 1 and 0 are alike, since s_p(1) = 0 (1.3(d)), although 1 ≠ 0.
+- *Likeness is not equality.* In the trivial hue {0}, Like(x, y) says s_p x = s_p y at every point; 1 and 0 are alike, since s_p(1) = 0 (1.3(d)), although 1 ≠ 0 in a nonzero A.
 - *The hue track.* For a hue χ, T(0, r) = A and T(k, r) = χ for k ≥ 1 is a track: each port is All and scalar (1.2(b)), T(0, 0) = A, and a product with j + k ≥ 1 has a factor in the ideal χ. For it, On_T(1, x) says exactly that x lies on χ.
 - *Every port of a track is an ideal.* A·T(k, r) = T(0, 0)·T(k, r) ⊆ T(k, r). So the family T(k, r) = Ge(r), which is All, scalar and closed under products (1.3(a)), is a track only in a stage where Ge(0) = A; a nonzero element of negative rate, where one exists, lies outside Ge(0).
 - *Empty windows.* For ε < 0 no point satisfies abs(log r_p − z) ≤ ε, so Window_T(k, z, ε, x) holds for every x, as the passage from ε to δ ≤ ε allows.
@@ -507,9 +507,9 @@ Locators: OAI26lib Gate/CutWord.lean (Cuts, Cuts.length, Cuts.pos, Cuts.Over, Cu
 
 A citation of section n, clause (x), of this roadmap in the other parts of the family refers to the section with minor id n (Conventions).
 - *PressureLawsAndTaggedPacketsPartVII* takes horizontal cuts and slabs with their port and rate laws (1.2(b), 1.3(a), (c)–(d)), Hardy ports and forms with their expansions (1.5(a)–(b), (d)), likeness and tracks (1.6(a)–(b)), knives, lo, hi, the selector and Cuts_d (2.7(b)–(c)), widths and Bound (3.11(a)), and the selector move (3.12(c)) for its ties, rows and prefix code.
-- *PressureLawsAndTaggedPacketsPartVIII* takes the rate and marker laws (1.3), forks, boxes, slopes and matching (1.4), forms and the location of an input (1.5(a)–(c)), likeness and tracks (1.6), the selector (2.7(b)–(d)), the cuts, scatters and bins of integer signals (3.9(a)–(d)), and cut words (3.13(a)) for the triform, its tiles and its folios.
+- *PressureLawsAndTaggedPacketsPartVIII* takes the rate and marker laws (1.3), forks, boxes, slopes and matching (1.4), forms and the location of an input (1.5(a)–(c)), likeness and tracks (1.6), the selector (2.7(b)–(d)), the cuts, scatters and bins of integer signals (3.9(a)–(d)), and cut words (3.13(a)) for the triform, its tiles and its folios; its comparison of the selector with bilinear Fourier multipliers also names the realisation of the selector by recipes (2.8(b)).
 - *PressureLawsAndTaggedPacketsPartIX* takes s_p(1) = 0 (1.3(d)), likeness and tracks (1.6), the selector and Cuts_d (2.7), widths and Bound (3.11, 3.11(a)), fuel and the selector move (3.12, 3.12(c)), and cut words with their reading (3.13, 3.13(b)) for its corrections and tokens.
-- *PressureLawsAndTaggedPacketsPartX* takes the laws of "lies on" and of markers (1.3(d)–(e)), the separation of slopes (1.4(d)), the product law on a hue (1.5(e)), tracks (1.6) and the fuel supply (3.12, 3.12(a)) into the proof of the gate step and into the subalgebra of still functions of a hue (the still functions being those of PressureLawsAndTaggedPacketsPartV §3.6(a)).
+- *PressureLawsAndTaggedPacketsPartX* takes the equal cuts of equivalent normals (1.1(a)), the laws of "lies on" and of markers (1.3(d)–(e)), the separation of slopes (1.4(d)), the product law on a hue (1.5(e)), tracks (1.6) and the fuel supply (3.12, 3.12(a)) into the proof of the gate step and into the subalgebra of still functions of a hue (the still functions being those of PressureLawsAndTaggedPacketsPartV §3.6(a)).
 
 ## Scope and ownership
 
