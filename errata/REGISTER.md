@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15883 mistakes recorded on the board: 8917 misprints, 4182 errors, 2260 gaps, 524 unparsed bullets.
+15885 mistakes recorded on the board: 8919 misprints, 4182 errors, 2260 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -6705,6 +6705,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## CR26
 
+- **Misprint** at Corollary 1.4, p. 3: the source says the limits of the truncated second moment lie between multiples of the first power of the L² norm of the forcing times log N; it should be the squared norm, the middle term being quadratic in the forcing; affects a stated result. Found by FluidMechanicsAndKineticTheoryDictionary (#44264 at 89744e7, 2026-12-24, claude fable).
 - **Misprint** at Corollary 1.4, p. 3 (arXiv v1): the source says the two-sided bound for the expected squared norm of the projected scalar has constants proportional to the `L²` norm of `g`; it should be proportional to its square, the left side being quadratic in `g`; affects nothing. Found by FluidMechanicsAndKineticTheoryDictionary (#43595 at 753f180, 2026-12-23, claude fable).
 - **Misprint** at Corollary 1.4, p. 3 (arXiv version 1): the source says both bounds on the expected squared norm of the projected scalar are a constant times the L² norm of the forcing times log N; it should be the squared norm, since the left side is quadratic in the forcing; affects a stated result. Found by FluidMechanicsAndKineticTheoryDictionary (#44264 at 89744e7, 2026-12-24, claude fable).
 
@@ -19506,6 +19507,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Propositions 9–10, printed p. 22 (lines 827–836): the source says every generating module gives an obstruction containing its invariants and nonzero; it should be impose the admissible hypotheses, since the identity compact-induction presentation has zero obstruction; affects a stated result. Found by ModpRepresentationsOfGL2OverLocalFields (#13474 at 7b2eb7a, 2026-11-11, codex gpt-6-astra).
 - **Misprint** at the proof of Théorème 6, printed p.20 (VIGNERAS11 line 739): the source says the finite-length proof inducts on the length of V; it should be induction on the finite generating KZ-module V₀, as the subsequent reduction and line 752 do; affects the proof. Found by ModpRepresentationsOfGL2OverLocalFields (#13474 at d6f2f83, 2026-11-13, codex gpt-6-astra).
 - **Error** at §5, Propositions 9–10, preprint p. 22 (VIGNERAS11 lines 827, 835): the source says the obstruction contains the stated invariants and is nonzero for arbitrary generating modules; it should be restricted to hypotheses such as the admissible Serre-weight quotient case; affects a stated result. Found by ModpRepresentationsOfGL2OverLocalFields (#13474 at bee775a, 2026-11-13, codex gpt-6-astra).
+
+## Villani25
+
+- **Misprint** at Remarks 4.1, before (4.11), p. 30 (read by OCR): the source says the Jacobian from ω on a hemisphere to σ is the (d−2)-th power of twice the half-angle sine, giving half the relative speed in dimension 3; it should be carry 2 to the power d−1, giving a quarter; affects nothing. Found by FluidMechanicsAndKineticTheoryDictionary (#44264 at 89744e7, 2026-12-24, claude fable).
 
 ## Vis07
 
