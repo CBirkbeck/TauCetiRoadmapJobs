@@ -257013,10 +257013,26 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44363#issuecomment-8033899380"
+  },
+  {
+   "kind": "gap",
+   "source": "BRI16",
+   "locator": "Lemma 2.9.1 (2), printed page 26",
+   "says": "the Frobenius image is reduced once `pⁿ` exceeds the nilpotency index of the nilradical over `k`, then invokes compatibility with field extensions",
+   "should": "the index after extension to a perfect field (for `Y^(p²) = tX^(p²)`, `t ∉ k^p`, the ring is reduced and `n = 1` fails)",
+   "affects": "the proof",
+   "note": "",
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+   "job": "RT-DivisorClassesOnSurfacesOverFiniteFieldsPartII~1b",
+   "board_pr": 44669,
+   "head": "d786a40",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44669#issuecomment-8034771235"
   }
  ],
- "scanned_to": "2026-12-24T13:07:42Z",
- "updated": "2026-12-24T13:09:23Z",
+ "scanned_to": "2026-12-24T13:40:03Z",
+ "updated": "2026-12-24T13:55:15Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
