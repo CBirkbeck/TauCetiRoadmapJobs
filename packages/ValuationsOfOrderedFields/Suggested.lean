@@ -54,8 +54,9 @@ open Filter Polynomial
 of `O_Δ` of 2.2(a)). For an ordered field `K`, the convex subgroups `Δ` of the natural value group
 (the units of the value monoid of `(ArchimedeanClass.addValuation K).toValuation`, whose order
 reverses that of the archimedean classes) are order isomorphic, under inclusion, to the convex
-subrings of `K`, under inclusion, by the map sending `Δ` to the ring `O_Δ` of the `x` whose value is at most some `δ ∈ Δ`
-in this multiplicative form, that is `v(x) ≥ δ` for the additive natural valuation. The case of
+subrings of `K`, under inclusion, by the map sending `Δ` to the ring `O_Δ`
+of the `x` whose value is at most some `δ ∈ Δ` in this multiplicative form, that is `v(x) ≥ δ`
+for the additive natural valuation. The case of
 the valuation ring of the finite elements of the overring correspondence (ADH, Lemmas 3.1.4 and
 3.1.5; §3.4). -/
 theorem exists_orderIso_convexSubgroup_convexSubring (K : Type*) [Field K] [LinearOrder K]

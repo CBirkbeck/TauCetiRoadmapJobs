@@ -57,7 +57,8 @@ and their density under countable saturation.
   polynomials if every p ∈ K[X] with p(a) < 0 < p(b) for some a < b has a root c with a < c < b.
   RealRootCountingAndIsolation §1.1 proves that an ordered field has it exactly when it is real
   closed (its form with p(a)·p(b) < 0 is this one for p or for −p). Tau Ceti's
-  `Polynomial.exists_root_Ioo` is the direction from real closed fields.
+  `Polynomial.exists_root_Ioo` is the direction from real closed fields (ADH, Proposition 3.5.7(ii),
+  p. 147).
 - **Valuations** are written additively: v(xy) = v(x) + v(y), v(x + y) ≥ min(v(x), v(y)), and
   v(x) = ⊤ exactly for x = 0. A larger value means a smaller element. For a valuation ring A of K
   (Mathlib `ValuationSubring K`), A^× is its group of units, m_A its maximal ideal (as a subset of K,
@@ -575,8 +576,9 @@ k = k_A and π = π_A. Prove:
 Statement (b) is `maximal_subfield_isFieldOfRepresentatives`, for A a convex valuation subring of K
 and C a subfield maximal among those contained in A. Its order part is stated through ρ, since
 Mathlib's residue field of a valuation subring carries no order: if x ≤ y and x − c, y − c′ ∈ m with
-c, c′ ∈ C, then c ≤ c′. Its other parts are the bijectivity of π on C, the uniqueness of ρ(x), the inequalities
-ρ(x) − 1 < x < ρ(x) + 1, real closedness of C, and that every element of K algebraic over C lies in C.
+c, c′ ∈ C, then c ≤ c′. Its other parts are the bijectivity of π on C, the uniqueness of ρ(x), that
+every x ∈ A lies strictly between c − 1 and c + 1 for some c ∈ C (so A is the convex hull of C),
+real closedness of C, and that every element of K algebraic over C lies in C.
 
 *Proof route.* (a) Zorn's lemma (Mathlib `zorn_le_nonempty₀`) on the subfields of K contained in A
 that contain C₀: the union of a nonempty chain is a subfield (`Subfield.mem_iSup_of_directed`)
