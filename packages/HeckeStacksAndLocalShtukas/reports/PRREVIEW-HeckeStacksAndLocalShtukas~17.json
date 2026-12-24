@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeckeStacksAndLocalShtukas~17",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "HeckeStacksAndLocalShtukas",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 100 changed lines since b25317f. The 50 changed lines re-point citations of AutomorphicGaloisRepresentationsPartII AG2.6 to its sections AG2.6.11-AG2.6.14; each was read against those sections. Both small corrections of the previous review (C01, C02) are repaired. Seeded sample: BunGAndNewtonStrata, VStackSheavesAndLisseCategories and AutomorphicGaloisRepresentationsPartII ids confirmed at the head, HS1.0 and HS1.1 units present. Dependency check 0 problems, section check 0 findings, Suggested.lean elaborates (exit 0, declares nothing), all automatic checks passed. One question on untouched text (HS4.2 Check against the supplier's Check) carried over; fingerprint record kinds not verifiable (no worker report).",
+  "text": "440961b631915b48",
+  "supplier_gaps": "add"
+ }
+}
