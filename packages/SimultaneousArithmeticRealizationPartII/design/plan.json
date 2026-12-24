@@ -1,0 +1,1885 @@
+{
+ "roadmap": "SimultaneousArithmeticRealizationPartII",
+ "title": "Simultaneous arithmetic realization, part II: piles, the translator and the table operator",
+ "parent": "SimultaneousArithmeticRealization",
+ "summary": "Supplier part of the five-part SimultaneousArithmeticRealization, whose realization theorem (Part V) is one step of the collection's assemblies for ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. Builds budgets, a preorder and products of decks; lifts of shards, joint packets and piles; entropy at a foot, the return trip and warm problems; the translator and its machine; the table operator and the festival; tracks, crossings, absorption of graphs and quiet responses.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Budgets, the preorder, packets and products of decks",
+   "targets": [
+    {
+     "id": "1.1a",
+     "kind": "definition",
+     "name": "SAR2.Deck.HasBudget",
+     "statement": "h(c) = Σ_i ht(desk_i); a deck x has budget h when x = mk(c, s, f) with h(c) ≤ h. Every deck has a budget; mk(c,s,f) has h(c), point(a) has 0; budgets grow, pass to push and map, add under prod and +, and finite sums; under the flow laws budgets are ≥ 0.",
+     "hypotheses": [
+      "F a flow"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Pack.lean (Budget)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1"
+     ],
+     "api": [
+      {
+       "name": "budget of prod",
+       "role": "additivity",
+       "statement": "budgets h, h' of x, y give h + h' for prod(x, y) and x + y"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.1b",
+     "kind": "definition",
+     "name": "SAR2.Deck.EntLE",
+     "statement": "x ≤ y iff ent(map(x, φ) + z) ≤ ent(map(y, φ) + z) for all abelian B, φ : A → B, decks z over B. A preorder; gives ent x ≤ ent y, map monotone, w + x ≤ w + y, prod monotone; under the flow laws 0 ≤ x and Dom(c,f;c',f') gives mk(c,s,f) ≤ mk(c',s',f').",
+     "hypotheses": [
+      "A an abelian group",
+      "flow laws for the last two claims"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Pack.lean (LE)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "point below every deck",
+       "kind": "non-example",
+       "statement": "point(a) ≤ x always; x ≤ point(a) forces ent x = 0, so the fresh deck on two points is above 0 and not below it"
+      }
+     ]
+    },
+    {
+     "id": "1.1c",
+     "kind": "definition",
+     "name": "SAR2.Packet.deck",
+     "statement": "A packet p is a desk d_p with injective σ_p : Sym(d_p) → A; p̄ = mk(single d_p, 0, σ_p) is FullAt 0, has budget ht(d_p), support range σ_p, ent e(d_p) under the flow laws, and push along injective g is the deck of (d_p, g∘σ_p).",
+     "hypotheses": [
+      "F a flow"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Raw.lean (Packet)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2",
+      "roadmap:SimultaneousArithmeticRealization §3.12"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1d",
+     "kind": "definition",
+     "name": "SAR2.Flow.IsGood",
+     "statement": "F is good when it satisfies the flow laws and (fresh), (pack), (grade) as stated in the README.",
+     "hypotheses": [
+      "F a flow"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Raw.lean (Good, Grade)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "target:1.1c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1e",
+     "kind": "theorem",
+     "name": "SAR2.Flow.IsGood.pack_dpi",
+     "statement": "In a good flow: finite nonempty S is the support of a height-0 packet deck of ent log #S; a deck with budget h has a packet p with p̄ ≤ x, equal ent, smaller support, ht ≤ h; ent(b + map(y,φ) + map(x,φ)) ≤ ent(b + map(y,φ)) + ent(y + x) − ent y + δ(y); δ(map(x,φ)) ≤ 2δ(x); ent(b + (map(x,φ) + map(x,ψ)) + map(x, φ − ψ)) ≤ ent(b + (map(x,φ) + map(x,ψ))) + 5δ(x).",
+     "hypotheses": [
+      "F good",
+      "A, B abelian groups",
+      "φ, ψ : A → B homomorphisms"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Pack.lean (Budget.pack, ent_dpi, defect_map, ent_fusion)"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1b",
+      "target:1.1c",
+      "target:1.1d",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "singleton support",
+       "kind": "degenerate",
+       "statement": "#S = 1 gives point(a) with ent 0 = log 1"
+      },
+      {
+       "name": "phi equals psi",
+       "kind": "degenerate",
+       "statement": "φ = ψ makes the antidiagonal term 0"
+      }
+     ]
+    },
+    {
+     "id": "1.1f",
+     "kind": "theorem",
+     "name": "SAR2.Grading.isGood",
+     "statement": "(i) If a setup P has Grading, the flow of P is good. (ii) The flow of the setup of every kit with traffic, and under WAPI of every kit with an estate, is good.",
+     "hypotheses": [
+      "P a setup with Grading",
+      "for (ii): a kit with traffic"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Raw.lean (Good); DT/Grading.lean (Traffic.grading)"
+     },
+     "prerequisites": [
+      "target:1.1d",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fresh packet on a point",
+       "kind": "degenerate",
+       "statement": "Grading's fresh desk on a point has e = 0 and height 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2a",
+     "kind": "theorem",
+     "name": "SAR2.Deck.exchange_sum",
+     "statement": "Exchange of a factor of a product context keeps the deck; mk(Πc, s, Σ_(i∈u) f_i∘pr_i) = Σ_(i∈u) mk(c_i, s_i, f_i); Q of Σ_(i∈u) t_i∘pr_i is Σ_(i∈u) Q_(c_i)(v, s_i, t_i) under the flow laws.",
+     "hypotheses": [
+      "I finite",
+      "A abelian for sums"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Pi.lean (exchange, Q_pi)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2b",
+     "kind": "definition",
+     "name": "SAR2.Test.pi",
+     "statement": "Πt = Σ_i t_i∘pr_i; exact(d, (f_i∘pr_i)_i) and Π_i exact(d, f_i) are each ≤ the other.",
+     "hypotheses": [
+      "I finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Pi.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2c",
+     "kind": "definition",
+     "name": "SAR2.Deck.pi",
+     "statement": "Πx = Σ_i map(x_i, single_i); mk-formula, monotone, additive, commutes with n·, retime, push; map(Πx, pr_i) = x_i; budgets add; FullAt and Full pass; rank, ent, δ additive under the flow laws.",
+     "hypotheses": [
+      "I finite",
+      "A_i abelian groups"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Pi.lean (Deck.pi, rank_pi)"
+     },
+     "prerequisites": [
+      "target:1.1a",
+      "target:1.1b",
+      "target:1.2a",
+      "target:1.2b",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty product",
+       "kind": "degenerate",
+       "statement": "I empty gives the zero deck with ent 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2d",
+     "kind": "definition",
+     "name": "SAR2.Deck.block",
+     "statement": "block(x, I) = Π_(i∈I) x; rows(φ, I) coordinatewise; block monotone, additive, commutes with n·, flip, retime, map along rows; Full passes; budget #I·h; ent, δ, rank at exact(d, rows φ) multiply by #I; prod of blocks and blocks of blocks by the two isomorphisms.",
+     "hypotheses": [
+      "I, J finite"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Flow/Pi.lean (block, block_transpose)"
+     },
+     "prerequisites": [
+      "target:1.2c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "block is not diagonal",
+       "kind": "non-example",
+       "statement": "ent(block(x, I)) = 2 log 2 for ent x = log 2 and #I = 2, while the diagonal push has log 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Lifts of shards, joint packets and piles",
+   "targets": [
+    {
+     "id": "2.3a",
+     "kind": "definition",
+     "name": "SAR2.Shard.Lift",
+     "statement": "A lift u : r → s is a shard I_u with s ≅ I_u × r; one, repeat, composition, sameness; finitely many lifts from r have a common completion v : r → t, and finitely many shards have a common lift target.",
+     "hypotheses": [
+      "r, s shards (finite nonempty)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Ord/Lift.lean (Lift, Lift.common, Shard.common)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "mathlib:Equiv.piSplitAt",
+      "mathlib:Equiv.prodAssoc"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "sizes multiply",
+       "kind": "computation",
+       "statement": "repeat by sets of sizes 2 then 3 has fiber of size 6 and E multiplies by 6"
+      }
+     ]
+    },
+    {
+     "id": "2.3b",
+     "kind": "construction",
+     "name": "SAR2.Shard.Lift.glue",
+     "statement": "RowLabel(s) ≅ I_u × RowLabel(r); glue_u : (I_u → Label a) ≅ Label(adjust_s a) additive; size(u) > 0, E(s) = size·E(r), Z(s) = size·Z(r).",
+     "hypotheses": [
+      "a stage",
+      "u : r → s a lift",
+      "a a shape on g(r)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Ord/Lift.lean (glue)"
+     },
+     "prerequisites": [
+      "target:2.3a",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3c",
+     "kind": "definition",
+     "name": "SAR2.Shard.Lift.copy",
+     "statement": "copy_u(x) = map(block(x, I_u), glue_u) = Σ_b map(x, scatter_b); copy along one is the identity; same lifts copy alike; functorial; commutes with rowwise maps; additive, monotone; ent(copy_u x) = size(u)·ent x.",
+     "hypotheses": [
+      "x a deck over Label(a)",
+      "flow laws for ent"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Ord/Copy.lean (copy, copy_ent)"
+     },
+     "prerequisites": [
+      "target:1.2d",
+      "target:2.3b",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "copies are independent",
+       "kind": "non-example",
+       "statement": "copy of the fresh deck on S has support of size #S^size(u) and ent size(u)·log #S, unlike the diagonal"
+      }
+     ]
+    },
+    {
+     "id": "2.4a",
+     "kind": "theorem",
+     "name": "SAR2.Kit.merged",
+     "statement": "ht(m(c)) ≤ Σ ht(desk_i); mk(single m(c), 0, f) and mk(c, 0, f) each ≤ the other with equal cold ranks (T2); family identity mk(family d, 0, (f_i)_i) = Π_i mk(single d_i, 0, f_i) (T1).",
+     "hypotheses": [
+      "a kit",
+      "c a context"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Ord/Family.lean (joint_pair); DT/Grading.lean"
+     },
+     "prerequisites": [
+      "target:1.1b",
+      "target:1.2c",
+      "roadmap:PressureLawsAndTaggedPackets §1.7",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:PressureLawsAndTaggedPackets §2.3",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4b",
+     "kind": "construction",
+     "name": "SAR2.Kit.joint",
+     "statement": "⊗x has desk m(family of d_(x_i)) and signal (σ_i(ω_i))_i; ht ≤ Σ ht; deck and Π x̄_i each ≤ the other with equal cold ranks; with traffic, Carries(d_(x_i), id; m(c), pr_i).",
+     "hypotheses": [
+      "packets x_i of the kit's flow",
+      "traffic for the carrying clause"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Ord/Family.lean (together, together_deck); DT/Traffic.lean (rig_zero_inlet)"
+     },
+     "prerequisites": [
+      "target:2.4a",
+      "roadmap:PressureLawsAndTaggedPackets §1.9",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty family",
+       "kind": "degenerate",
+       "statement": "the joint packet of the empty family has height 0"
+      }
+     ]
+    },
+    {
+     "id": "2.4c",
+     "kind": "theorem",
+     "name": "SAR2.Kit.cold_prices",
+     "statement": "Cold prices of T∘pr_i on a product of rolls equal those on x_i; likewise for a rig; solo identity on the joint packet; flight and factory-output comparisons as in the README.",
+     "hypotheses": [
+      "rolls x_i",
+      "ready x, y",
+      "f surjective",
+      "T, U good"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Ord/Solo.lean (together_solo, flight_cold, output_cold); DT/ReelProduct.lean, DT/Pi.lean, DT/Kit.lean, DT/Flight.lean, DT/Extension.lean, DT/Factory.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProductsPartII §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.24",
+     "kind": "theorem",
+     "name": "SAR2.Kit.fresh_desk",
+     "statement": "Every kit has, on every finite nonempty α, a desk with e = log #α and height 0.",
+     "hypotheses": [
+      "a kit",
+      "α finite nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "DT/Grading.lean (fresh_desk)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "gap:fresh-desk-every-kit"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5a",
+     "kind": "definition",
+     "name": "SAR2.Pile",
+     "statement": "A pile on (r, a) is a packet of the kit's flow on Label(a) with tone; e(x) = e(d_x)/E(r) ≥ 0, ht(x) = ht(d_x)/Z(r) ≥ 0, e(x) = ent(x̄)/E(r).",
+     "hypotheses": [
+      "t a theater",
+      "r a shard",
+      "a a shape on g(r)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Ord/Pile.lean (Pile, e_eq)"
+     },
+     "prerequisites": [
+      "target:1.1c",
+      "roadmap:PressureLawsAndTaggedPackets §1.8",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealization §3.12",
+      "roadmap:SimultaneousArithmeticRealization §3.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5b",
+     "kind": "construction",
+     "name": "SAR2.Pile.null",
+     "statement": "The null pile: fresh desk on a point, zero signal; tone; deck 0; e = ht = 0.",
+     "hypotheses": [
+      "t, r, a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Ord/Pile.lean (nil, nil_pile, nil_e, nil_ht)"
+     },
+     "prerequisites": [
+      "target:2.5a",
+      "target:2.24",
+      "gap:fresh-desk-every-kit",
+      "roadmap:PressureLawsAndTaggedPacketsPartV §1.1",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5c",
+     "kind": "construction",
+     "name": "SAR2.Pile.copy",
+     "statement": "Copy of a pile along a lift: glue of the joint packet of #I_u copies; tone; deck ≈ copy_u(x̄) with equal cold ranks; e(copy) = e(x), ht(copy) ≤ ht(x).",
+     "hypotheses": [
+      "u : r → s a lift"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Ord/Pile.lean (copy, copy_pile, copy_rank, copy_e, copy_ht)"
+     },
+     "prerequisites": [
+      "target:2.3c",
+      "target:2.4b",
+      "target:2.4c",
+      "target:2.5a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "copy of the null pile",
+       "kind": "degenerate",
+       "statement": "deck equivalent to 0 and rate 0"
+      }
+     ]
+    },
+    {
+     "id": "2.5d",
+     "kind": "definition",
+     "name": "SAR2.Theater.Rolls",
+     "statement": "The theater rolls when its kit has traffic and e(x) ≤ vol a for every pile; then the flow of its kit is good.",
+     "hypotheses": [
+      "t a theater"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Ord/Pile.lean (Theater.Rolling)"
+     },
+     "prerequisites": [
+      "target:1.1f",
+      "target:2.5a",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.2",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §2.3"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Entropy at a foot, the return trip and warm activation problems",
+   "targets": [
+    {
+     "id": "3.6a",
+     "kind": "theorem",
+     "name": "SAR2.H_pair_fresh",
+     "statement": "Pairs at one depth; H_τ(A; (f, g)) = p_τ(A⁰ + f@1 + g@1) for f, g live; additivity H_(τ+s)(A + B; (f, g)) = H_τ(A; f) + H_(start s)(B; g); a fresh seat adds rate(p).",
+     "hypotheses": [
+      "τ good for A",
+      "f live at A",
+      "roots disjoint where stated"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lesson/Pair.lean (H_pair_eq, H_fresh)"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6b",
+     "kind": "theorem",
+     "name": "SAR2.H_le_of_bounce",
+     "statement": "The bounce of (w, f, g, 0, 0, err) gives H_τ(A; f) ≤ H_(τ+{w})(A + w@0; g) + err.",
+     "hypotheses": [
+      "root(w) ∉ roots τ",
+      "τ good for A",
+      "f live at A",
+      "g live at A + w@0 for τ + {w}"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lesson/Bounce.lean"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §1.3",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6c",
+     "kind": "definition",
+     "name": "SAR2.wings",
+     "statement": "wings, Hw, H₀ with the splicing, enlarging, disjoint-union, known-test, batch and seat identities of the README.",
+     "hypotheses": [
+      "τ good for A",
+      "roots(τ) ∩ s = ∅"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lesson/Wings.lean (H₀_splice, H₀_batch_rate)"
+     },
+     "prerequisites": [
+      "roadmap:ActivationOfProjectedProducts §1.2",
+      "roadmap:ActivationOfProjectedProducts §4.9",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProducts §5.13",
+      "target:3.6e"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty root set",
+       "kind": "degenerate",
+       "statement": "Hw(τ, A, ∅; f) = H_τ(A; f)"
+      }
+     ]
+    },
+    {
+     "id": "3.6d",
+     "kind": "theorem",
+     "name": "SAR2.H_symm_rebate",
+     "statement": "H_τ(A; (f, g)) = H_τ(A; (g, f)); 0 ≤ p_τ(f@(−1) + A) + H_τ(f@0 + A; f) when τ is good for f@0 + A and A⁰ = A.",
+     "hypotheses": [
+      "τ good for A (resp. f@0 + A)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Lesson/Wings.lean (rebate)"
+     },
+     "prerequisites": [
+      "roadmap:ActivationOfProjectedProducts §3.7",
+      "roadmap:ActivationOfProjectedProducts §4.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.6e",
+     "kind": "theorem",
+     "name": "SAR2.batch_roster_reads",
+     "statement": "roots(roots β, d) and sym_β@d each ≤ the other; roots(roots x, d) ≤ vec_x@d for a roster.",
+     "hypotheses": [
+      "β a batch over a finite I",
+      "x a roster"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "LEX/Deploy.lean; LEX/Roster.lean"
+     },
+     "prerequisites": [
+      "roadmap:PressureLawsAndTaggedPackets §1.6",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProducts §5.13"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7a",
+     "kind": "theorem",
+     "name": "SAR2.output_bound",
+     "statement": "val ≤ H_(τ+{w})(U + w@0; output(f, w)) + (2k + 1/a)(xCap − H_τ(U; f)).",
+     "hypotheses": [
+      "E a studio with the activation inequality",
+      "Ready(A, k, a, b, Θ, claim)",
+      "#I·k ≤ Θ",
+      "w a seat of the multiplier pads",
+      "f input-typed and live at U",
+      "τ good for U",
+      "root(w) ∉ roots τ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Drum/Return.lean (forwardH)"
+     },
+     "prerequisites": [
+      "target:3.6a",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.13",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.7b",
+     "kind": "definition",
+     "name": "SAR2.Safe",
+     "statement": "Safe(a, b, m, u, η) as in the README; it gives the bounce of (w, f, output(f, w), m, u, (xCap − val) + 3η·xCap); Safe(a, b, 0, 0, 2b) for 0 ≤ a ≤ b ≤ 1/2.",
+     "hypotheses": [
+      "the hypotheses of 3.7a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Drum/Return.lean (Safe, safe_zero)"
+     },
+     "prerequisites": [
+      "target:3.7a",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §1.3",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "b above one half",
+       "kind": "non-example",
+       "statement": "b > 1/2, q = b: (1 + 2b)(1 − b) = 1 + b(1 − 2b) < 1"
+      },
+      {
+       "name": "zero slack",
+       "kind": "non-example",
+       "statement": "η = 0 fails 1 ≤ 1 − q for q > 0"
+      }
+     ]
+    },
+    {
+     "id": "3.7c",
+     "kind": "theorem",
+     "name": "SAR2.return_trip",
+     "statement": "H_τ(U; f) ≤ H_(τ+{w})(U + w@0; output(f, w)) + (xCap − val) + 6b·xCap.",
+     "hypotheses": [
+      "the hypotheses of 3.7a"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Drum/Return.lean (return_trip, liftH)"
+     },
+     "prerequisites": [
+      "target:3.6b",
+      "target:3.7b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8a",
+     "kind": "definition",
+     "name": "SAR2.Warm",
+     "statement": "hits = s^−8, ask(A, ℓ) = (1 − ℓ)·log 2·Σ mass(s_X x); warm at (ℓ, π): 0 < π ≤ ε, range [π/2, 2π], ℓ ≥ 0, activation at (hits, ask). Then n ≤ k ≤ H²; 3πk ≤ s², Ready(A, k, π/2, 2π, hits, ask), (1 − ℓ − s²)·xCap ≤ val; and the output bound (1 − ℓ − s²)·xCap ≤ H_τ(U; output) + (2k + 2/π)·L.",
+     "hypotheses": [
+      "t a stage",
+      "A an activation problem on Axis(d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Cert/Common.lean (Warm, value, bound)"
+     },
+     "prerequisites": [
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16",
+      "roadmap:SimultaneousArithmeticRealization §1.1",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.8"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equality case",
+       "kind": "computation",
+       "statement": "ℓ = 0, μ = s² gives val = (1 − s²)xCap"
+      },
+      {
+       "name": "factor",
+       "kind": "compatibility",
+       "statement": "2k + 1/a at a = π/2 is 2k + 2/π"
+      }
+     ]
+    },
+    {
+     "id": "3.9a",
+     "kind": "theorem",
+     "name": "SAR2.inner_mix",
+     "statement": "(1 − v)u + vy is interior to site(i, c) for u ∈ trimSite(i − 1, c), y ∈ fuelSite(i).",
+     "hypotheses": [
+      "t a stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Hop/Cert.lean (inner_mix)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9b",
+     "kind": "definition",
+     "name": "SAR2.HopProblem",
+     "statement": "The hop problem Hop(a); range [(1 − s^10)v, (1 + s^10)v]; for vol a ≤ H² the scalar certificate is valid at hits; Hop(a) is warm at (s², v).",
+     "hypotheses": [
+      "a a shape on g(r)",
+      "vol a ≤ H² for the certificate"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Hop/Cert.lean (hopAct, hop_cert, hop_activates); Gate/Cert/Use.lean (warmHop)"
+     },
+     "prerequisites": [
+      "target:3.8a",
+      "target:3.9a",
+      "roadmap:ActivationOfProjectedProductsPartII §4.14",
+      "roadmap:SimultaneousArithmeticRealization §2.10",
+      "roadmap:SimultaneousArithmeticRealization §2.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9c",
+     "kind": "theorem",
+     "name": "SAR2.fire_warm",
+     "statement": "fire(𝒯) of a table Ready at tolerance L ≥ 0 is warm at (L, δ).",
+     "hypotheses": [
+      "𝒯 Ready at L ≥ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Cert/Use.lean (warmGate)"
+     },
+     "prerequisites": [
+      "target:3.8a",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §1.6",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §2.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9d",
+     "kind": "theorem",
+     "name": "SAR2.billGate",
+     "statement": "Bis = {0, …, ⌈s^−4⌉ − 1}: s^−4 ≤ #Bis ≤ 2s^−4, #Bis·k ≤ hits, vol S(r) ≤ G², and the implication to vol S(r) ≤ ρ + L·vol S(r) + s.",
+     "hypotheses": [
+      "t a stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Cert/Use.lean (billGate)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "mathlib:Nat.ceil",
+      "mathlib:Nat.le_ceil",
+      "mathlib:Nat.ceil_lt_add_one"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "ceiling",
+       "kind": "computation",
+       "statement": "#Bis = s^−4 when 1/s is an integer"
+      }
+     ]
+    },
+    {
+     "id": "3.9e",
+     "kind": "theorem",
+     "name": "SAR2.xCap_hop_fire",
+     "statement": "xCap(space r, Hop(a), point, point, k) = vol a; xCap(space r, fire(𝒯), r, Bis, k) = #Bis·vol S(r).",
+     "hypotheses": [
+      "t a theater"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Cert/Use.lean (xCapGate)"
+     },
+     "prerequisites": [
+      "target:3.9b",
+      "target:3.9c",
+      "target:3.9d",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealization §2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty shape",
+       "kind": "degenerate",
+       "statement": "vol a = 0 gives xCap 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The translator",
+   "targets": [
+    {
+     "id": "4.10a",
+     "kind": "definition",
+     "name": "SAR2.wireCoeff",
+     "statement": "cf_e(z, x) = coord_b(e(basis x))(z) vanishes unless cell x = cell z, and coord_b(eσ)(z) = Σ_(cell x = cell z) cf_e(z, x)·coord_a(σ)(x).",
+     "hypotheses": [
+      "a, b shapes on a grid",
+      "e ∈ Hom(a, b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Slot.lean (cf, cf_fiber)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousFeasibilityOfPrices §1.1"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "computation",
+       "statement": "cf_id is the identity matrix"
+      }
+     ]
+    },
+    {
+     "id": "4.10b",
+     "kind": "definition",
+     "name": "SAR2.Tuned",
+     "statement": "Ears; tuned signals; liveness, ≡ and homomorphisms ear by ear; cheapness at vol a; closure properties.",
+     "hypotheses": [
+      "a a shape on g(r)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Tune.lean (Tune, ear_map, cheap_register)"
+     },
+     "prerequisites": [
+      "target:4.10a",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §2.8",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16",
+      "roadmap:SimultaneousArithmeticRealization §2.8",
+      "roadmap:SimultaneousArithmeticRealization §2.9",
+      "roadmap:SimultaneousArithmeticRealization §2.10"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants tuned",
+       "kind": "degenerate",
+       "statement": "a constant has every type"
+      }
+     ]
+    },
+    {
+     "id": "4.11a",
+     "kind": "definition",
+     "name": "SAR2.refinery",
+     "statement": "The refinery: multiplier pad station of Hop(S r) with R a point; height 0; motors and gas_w.",
+     "hypotheses": [
+      "t a theater",
+      "r a shard"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Pass.lean (refinery)"
+     },
+     "prerequisites": [
+      "target:3.9b",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.11b",
+     "kind": "definition",
+     "name": "SAR2.translator",
+     "statement": "T_w f by ears: 0 on row 0, beam_(air ξ)(ear_(prevWire ξ) f, gas_w) otherwise; tuned, live, additive and Hom-equivariant up to ≡, root-permutation equivariant.",
+     "hypotheses": [
+      "f, g tuned",
+      "w a motor"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Pass.lean (pass, pass_map)"
+     },
+     "prerequisites": [
+      "target:4.10b",
+      "target:4.11a",
+      "roadmap:ActivationOfProjectedProductsPartII §3.13",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.11c",
+     "kind": "theorem",
+     "name": "SAR2.translator_shift",
+     "statement": "Realm rule over strokes; v ≤ 2q ≤ 4v, |q/v − 1| ≤ s^10, the stroke inequality; f@d + w@(b/v) ⇝_((|d| + |b|)s^8 vol a) (T_w f)@(d + b).",
+     "hypotheses": [
+      "f tuned",
+      "w a motor"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Thrust.lean (strokes, thrust, stroke_eq, pass_fee)"
+     },
+     "prerequisites": [
+      "target:3.9b",
+      "target:4.10b",
+      "target:4.11b",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProductsPartII §2.9",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "delay 1/v",
+       "kind": "characterisation",
+       "statement": "q = v, d = 0, b = 1: 1 ≤ 1 + s^8(1 − v); with depth b·v the right side is s^8(1 − v) + v² < 1"
+      }
+     ]
+    },
+    {
+     "id": "4.12a",
+     "kind": "construction",
+     "name": "SAR2.spring",
+     "statement": "Renaming of stations; spring(a) open at vol a, coordinates typed on air(ξ), seats tuned.",
+     "hypotheses": [
+      "a a shape on g(r)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Virgin.lean (spring, spring_open)"
+     },
+     "prerequisites": [
+      "target:4.10b",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProductsPartII §1.2",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16",
+      "roadmap:PressureLawsAndTaggedPacketsPartIV §5.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.12b",
+     "kind": "theorem",
+     "name": "SAR2.translator_keeps_entropy",
+     "statement": "H_τ(U; f) ≤ H_(τ+{w})(U + w@0; T°_w f) + vol(a)/N; H_σ(U′; T°_w f) ≤ H_σ(U′; T_w f) + vol(a)/N; H_τ(U; f) ≤ H_(τ+{w})(U + w@0; T_w f) + 2·vol(a)/N.",
+     "hypotheses": [
+      "space(r) satisfies the activation inequality",
+      "w a motor",
+      "f tuned and live at U",
+      "τ good for U",
+      "root(w) ∉ roots τ",
+      "vol a ≤ H²"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Free.lean (loop, loop_high, loop_fee, pass_high)"
+     },
+     "prerequisites": [
+      "target:3.7c",
+      "target:3.8a",
+      "target:3.9b",
+      "target:3.9e",
+      "target:4.11b",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16",
+      "roadmap:SimultaneousArithmeticRealization §2.10"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.13a",
+     "kind": "theorem",
+     "name": "SAR2.machine_works",
+     "statement": "machine(t, r) works.",
+     "hypotheses": [
+      "t a theater",
+      "r a shard"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Machine.lean (machine, works)"
+     },
+     "prerequisites": [
+      "target:4.10b",
+      "target:4.11a",
+      "target:4.11b",
+      "target:4.12a",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4",
+      "roadmap:ActivationOfProjectedProductsPartII §2.9"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.13b",
+     "kind": "theorem",
+     "name": "SAR2.machine_forward",
+     "statement": "Forward(a, dust) when vol a ≤ H.",
+     "hypotheses": [
+      "vol a ≤ H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Machine.lean (forward)"
+     },
+     "prerequisites": [
+      "target:4.13d",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.13c",
+     "kind": "theorem",
+     "name": "SAR2.machine_active",
+     "statement": "Active(a, fee(vol a)) when vol a ≤ H, under the activation inequality for space(r).",
+     "hypotheses": [
+      "space(r) satisfies the activation inequality",
+      "vol a ≤ H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Machine.lean (active)"
+     },
+     "prerequisites": [
+      "target:4.13d",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.13d",
+     "kind": "theorem",
+     "name": "SAR2.machine_natural_fees",
+     "statement": "(new) Forward(a, s^8·vol a) for every shape a; Active(a, 2·vol(a)/N) for vol a ≤ H² under the activation inequality.",
+     "hypotheses": [
+      "for Active: space(r) satisfies the activation inequality and vol a ≤ H²"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Move/Thrust.lean (pass_fee); Gate/Move/Free.lean (pass_high)"
+     },
+     "prerequisites": [
+      "target:3.6a",
+      "target:4.11c",
+      "target:4.12a",
+      "target:4.12b",
+      "roadmap:SimultaneousFeasibilityOfPricesPartIII §2.4"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fees below the filed ones",
+       "kind": "compatibility",
+       "statement": "s^8·vol a ≤ dust for vol a ≤ H, 2·vol(a)/N ≤ fee(vol a)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "The table operator",
+   "targets": [
+    {
+     "id": "5.14a",
+     "kind": "definition",
+     "name": "SAR2.pump",
+     "statement": "The pump: multiplier pad station of fire(0) with repeats r; mics; mic_w(i, y).",
+     "hypotheses": [
+      "t a theater",
+      "r a shard"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Basic.lean (pump)"
+     },
+     "prerequisites": [
+      "target:3.9c",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.14b",
+     "kind": "definition",
+     "name": "SAR2.tableOp",
+     "statement": "Notes; hall(i, z); O_(w,𝒯) f by its ears; tuned, live, root-permutation equivariant.",
+     "hypotheses": [
+      "f tuned",
+      "w a mic"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Basic.lean (wave)"
+     },
+     "prerequisites": [
+      "target:4.10b",
+      "target:5.14a",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §3.13",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.14c",
+     "kind": "theorem",
+     "name": "SAR2.tableOp_shift",
+     "statement": "Realm rule over [0, 2δ]; f@d + w@e ⇝_(|d − e|·leak) (O f)@d; leak ≤ s^5.",
+     "hypotheses": [
+      "𝒯 a signed cell table",
+      "f tuned"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Basic.lean (wave_thrust, wave_fee)"
+     },
+     "prerequisites": [
+      "target:3.9d",
+      "target:4.10b",
+      "target:5.14b",
+      "roadmap:ActivationOfProjectedProductsPartII §2.9",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §1.6"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equal depths",
+       "kind": "degenerate",
+       "statement": "d = e costs nothing"
+      }
+     ]
+    },
+    {
+     "id": "5.15a",
+     "kind": "theorem",
+     "name": "SAR2.routed_triple",
+     "statement": "beam_J(beam_V(x, y), z) ≡ beam_J(x·ȳ, z) when p + q ∈ cone V for every triple.",
+     "hypotheses": [
+      "E a studio",
+      "x typed on K",
+      "y, z typed on L, M",
+      "M ∩ J = ∅"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Algebra.lean (mirror_trip)"
+     },
+     "prerequisites": [
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §3.12",
+      "roadmap:ActivationOfProjectedProductsPartII §3.13",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.15b",
+     "kind": "theorem",
+     "name": "SAR2.routed_triple_sum",
+     "statement": "Σ_i w_i·beam_J(beam_(V_i)(x, y), z) ≡ c·beam_J(x·ȳ, z) under the interior-disjointness and cover hypotheses.",
+     "hypotheses": [
+      "w_i ∈ {0, c}",
+      "interior-disjoint V_i with w_i ≠ 0",
+      "cover when c ≠ 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Algebra.lean (routed_trip)"
+     },
+     "prerequisites": [
+      "target:5.15a",
+      "roadmap:ActivationOfProjectedProductsPartII §3.13"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "repeated sector",
+       "kind": "non-example",
+       "statement": "V_1 = V_2 with weights 1 gives 2·beam, excluded by interior-disjointness"
+      }
+     ]
+    },
+    {
+     "id": "5.16a",
+     "kind": "theorem",
+     "name": "SAR2.tableOp_sums",
+     "statement": "Additivity in the table and in the note up to ≡; projection and beam formulas through chimes; dais misses every burner.",
+     "hypotheses": [
+      "w a mic",
+      "f, g tuned notes"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Effects.lean (wave_proj, wave_after)"
+     },
+     "prerequisites": [
+      "target:5.14b",
+      "target:5.15b",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16",
+      "roadmap:SimultaneousArithmeticRealization §1.4",
+      "roadmap:SimultaneousArithmeticRealization §2.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.16b",
+     "kind": "theorem",
+     "name": "SAR2.tableOp_actions",
+     "statement": "O_𝒯 f ≡ 0 without one-step paths; lane and slot formulas; O commutes with laneMul, post and pre up to ≡.",
+     "hypotheses": [
+      "Λ an integer D × D matrix",
+      "σ Scalar"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Actions.lean (wave_missing, wave_post)"
+     },
+     "prerequisites": [
+      "target:5.16a",
+      "roadmap:ActivationOfProjectedProductsPartII §3.13",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §3.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.17a",
+     "kind": "construction",
+     "name": "SAR2.fan",
+     "statement": "fan bijection and output(fire 𝒯, fan(f_h), w) = fan(O_(w,𝒯) f_h) for a Ready table.",
+     "hypotheses": [
+      "𝒯 Ready at some tolerance"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Festival.lean (fan, fan_output)"
+     },
+     "prerequisites": [
+      "target:3.9c",
+      "target:5.14b",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.17b",
+     "kind": "theorem",
+     "name": "SAR2.festival",
+     "statement": "vol S(r) ≤ ρ + L·vol S(r) + s.",
+     "hypotheses": [
+      "space(r) satisfies the activation inequality",
+      "𝒯 Ready at L ≥ 0",
+      "τ good for A",
+      "w a mic live at A with rate(pump) ≤ H_τ(A; w) + H·leak",
+      "ρ bounds H_(τ+{root x})(A + (root x)@0; O_(w,𝒯) x) for seats x of spring(S r) off roots τ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Festival.lean (festival)"
+     },
+     "prerequisites": [
+      "target:3.6c",
+      "target:3.6d",
+      "target:3.8a",
+      "target:3.9c",
+      "target:3.9d",
+      "target:3.9e",
+      "target:4.12a",
+      "target:5.17a",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProductsPartII §4.15",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fan sizes",
+       "kind": "computation",
+       "statement": "#Bis·#(r × rows)·#(slots × D) = #r·#Bis·#X(fire 𝒯)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "6",
+   "title": "Tracks, crossings and absorption",
+   "targets": [
+    {
+     "id": "6.18a",
+     "kind": "definition",
+     "name": "SAR2.Frame.Track",
+     "statement": "Frames, tracks, H(x) = H_τ(Γ; x) with its pseudometric calculus.",
+     "hypotheses": [
+      "F a frame of (t, r)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Track.lean (Frame, Track, dist_triangle)"
+     },
+     "prerequisites": [
+      "target:4.10b",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.18b",
+     "kind": "definition",
+     "name": "SAR2.Frame.Listen",
+     "statement": "x ⊲_d s iff Γ⁰ + s@1 ⇝_d x@1, with its laws.",
+     "hypotheses": [
+      "F a frame"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Track.lean (Listen)"
+     },
+     "prerequisites": [
+      "target:6.18a",
+      "roadmap:ActivationOfProjectedProducts §3.8",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.19a",
+     "kind": "theorem",
+     "name": "SAR2.edge_cap",
+     "statement": "H(x) + cap(r, J) ≤ cap(r, K) when proj_J(x) is transparent.",
+     "hypotheses": [
+      "J ⊆ K",
+      "x typed on K, live at Γ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Center.lean (edge, edge_cap)"
+     },
+     "prerequisites": [
+      "target:3.6a",
+      "target:4.10b",
+      "target:6.18a",
+      "roadmap:ActivationOfProjectedProducts §5.12",
+      "roadmap:ActivationOfProjectedProductsPartII §2.6",
+      "roadmap:ActivationOfProjectedProductsPartII §2.9",
+      "roadmap:ActivationOfProjectedProductsPartII §3.12",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.19b",
+     "kind": "definition",
+     "name": "SAR2.dark_centred",
+     "statement": "Dark and centred tracks; dark tracks have H ≤ s³ vol a; centring at cost s³ vol a.",
+     "hypotheses": [
+      "F a frame",
+      "a a shape"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Center.lean (crop)"
+     },
+     "prerequisites": [
+      "target:6.19a",
+      "roadmap:ActivationOfProjectedProducts §4.11",
+      "roadmap:ActivationOfProjectedProductsPartII §3.12",
+      "roadmap:ActivationOfProjectedProductsPartII §4.16",
+      "roadmap:SimultaneousArithmeticRealization §2.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.19c",
+     "kind": "theorem",
+     "name": "SAR2.crop_cross",
+     "statement": "Maps with losses d, e agreeing on cores of centred tracks differ by H ≤ 3s³·vol a + d + e.",
+     "hypotheses": [
+      "Φ, Ψ with losses d, e"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Center.lean (crop_cross)"
+     },
+     "prerequisites": [
+      "target:6.19b",
+      "target:6.18a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.20a",
+     "kind": "theorem",
+     "name": "SAR2.fuel_misses_dais",
+     "statement": "fuelSite(i) ∩ dais(i, z) = ∅.",
+     "hypotheses": [
+      "t a stage"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Cross.lean"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousArithmeticRealization §1.4",
+      "roadmap:SimultaneousArithmeticRealization §2.7",
+      "roadmap:SimultaneousArithmeticRealization §2.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.20b",
+     "kind": "theorem",
+     "name": "SAR2.pass_wave",
+     "statement": "Translator and table operator commute on cores.",
+     "hypotheses": [
+      "X a centred line",
+      "w a mic",
+      "m a motor",
+      "𝒯 a signed cell table"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Cross.lean (pass_wave)"
+     },
+     "prerequisites": [
+      "target:4.11b",
+      "target:5.15a",
+      "target:5.16a",
+      "target:6.20a",
+      "roadmap:SimultaneousArithmeticRealization §2.11"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.20c",
+     "kind": "theorem",
+     "name": "SAR2.two_tables",
+     "statement": "Composite formula for O_𝒯 O_(𝒯′) on cores.",
+     "hypotheses": [
+      "𝒯, 𝒯′ tables",
+      "f tuned"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Square.lean"
+     },
+     "prerequisites": [
+      "target:5.16a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.20d",
+     "kind": "theorem",
+     "name": "SAR2.square_identity",
+     "statement": "Square(𝒯, 𝒯′, 𝒯″, 𝒯‴) gives equality of the two composites on cores.",
+     "hypotheses": [
+      "the coefficient test Square"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Wave/Square.lean (diamond)"
+     },
+     "prerequisites": [
+      "target:5.15b",
+      "target:6.20c",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §1.4",
+      "roadmap:SimultaneousArithmeticRealization §2.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "equal pairs",
+       "kind": "degenerate",
+       "statement": "Square(𝒯, 𝒯′, 𝒯, 𝒯′) and the identity"
+      }
+     ]
+    },
+    {
+     "id": "6.21a",
+     "kind": "definition",
+     "name": "SAR2.gear",
+     "statement": "Gears and go: listening at s^8 vol a, linearity up to ≡, loss s^8 vol a.",
+     "hypotheses": [
+      "F a frame"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Gear.lean (go_dist)"
+     },
+     "prerequisites": [
+      "target:4.11b",
+      "target:4.11c",
+      "target:6.18b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.21b",
+     "kind": "definition",
+     "name": "SAR2.band",
+     "statement": "Bands and play_𝒯: linearity up to ≡, listening at s^5, loss s^5.",
+     "hypotheses": [
+      "F a frame",
+      "𝒯 a signed cell table"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Band.lean"
+     },
+     "prerequisites": [
+      "target:5.14c",
+      "target:5.16a",
+      "target:6.18b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.21c",
+     "kind": "theorem",
+     "name": "SAR2.square_cross_bounds",
+     "statement": "Square bound and cross bound ≤ s².",
+     "hypotheses": [
+      "signed cell tables, Square for the first"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Band.lean (square, cross)"
+     },
+     "prerequisites": [
+      "target:6.19c",
+      "target:6.20b",
+      "target:6.20d",
+      "target:6.21a",
+      "target:6.21b"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "3s·G² + 4s³ < 1"
+      }
+     ]
+    },
+    {
+     "id": "6.21d",
+     "kind": "theorem",
+     "name": "SAR2.absorb",
+     "statement": "H(graph_𝒯 x) ≤ H(x) + s^5; H(graph_𝒯(x) − go(graph_𝒯 y)) ≤ vol S(r) + dust.",
+     "hypotheses": [
+      "a gear",
+      "𝒯 a signed cell table"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Band.lean (absorb)"
+     },
+     "prerequisites": [
+      "target:6.18a",
+      "target:6.18b",
+      "target:6.21c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.22a",
+     "kind": "theorem",
+     "name": "SAR2.render_cap",
+     "statement": "H(render(Λ; x, y, graphs)) ≤ 4·vol S + H(y + response(x)) + 6s^5.",
+     "hypotheses": [
+      "a band",
+      "Λ a lyric",
+      "signed cell tables"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Echo.lean (render_cap)"
+     },
+     "prerequisites": [
+      "target:6.18a",
+      "target:6.18b",
+      "target:6.21b",
+      "roadmap:SimultaneousArithmeticRealization §3.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "6.22b",
+     "kind": "theorem",
+     "name": "SAR2.quiet",
+     "statement": "Quietness of the square, add and slide lyrics and the four slide instances; the mask lyric's response.",
+     "hypotheses": [
+      "the hypotheses of each lyric"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Gate/Song/Response.lean (quiet_square, quiet_slide)"
+     },
+     "prerequisites": [
+      "target:5.16a",
+      "target:5.16b",
+      "target:6.21c",
+      "roadmap:SimultaneousArithmeticRealization §1.2",
+      "roadmap:SimultaneousArithmeticRealization §3.14"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "fee count",
+       "kind": "computation",
+       "statement": "s^5 + s^5 + 2s^5 + 2s^5 = 6s^5"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "PressureLawsAndTaggedPackets",
+   "sections": [
+    "§1.6",
+    "§1.7",
+    "§1.8",
+    "§1.9",
+    "§2.3"
+   ],
+   "what": "reads and tests, flows and Dom, the flow laws, desks and Carries, Grading"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartIV",
+   "sections": [
+    "§2.2",
+    "§2.3",
+    "§5.11"
+   ],
+   "what": "kits, reels, stations, traffic; flow laws and Grading for kits; fresh sector stations"
+  },
+  {
+   "roadmap": "PressureLawsAndTaggedPacketsPartV",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "decks, rank, ent, Full, defect, data processing, fusion"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProducts",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§3.7",
+    "§3.8",
+    "§4.9",
+    "§4.11",
+    "§5.12",
+    "§5.13"
+   ],
+   "what": "environments, traces, feet, appending, start traces, entropy at a foot, seats, batches, rosters"
+  },
+  {
+   "roadmap": "ActivationOfProjectedProductsPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§2.8",
+    "§2.9",
+    "§3.12",
+    "§3.13",
+    "§4.14",
+    "§4.15",
+    "§4.16"
+   ],
+   "what": "solo prices, types, studios, realms, angular projection, triple crossing, activation problems, the activation inequality, pads, beams, outputs"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.1",
+    "§1.5"
+   ],
+   "what": "grids, shapes, labels; dust and fee"
+  },
+  {
+   "roadmap": "SimultaneousFeasibilityOfPricesPartIII",
+   "sections": [
+    "§1.3",
+    "§2.4"
+   ],
+   "what": "trampolines and the bounce; machines, Works, Forward, Active"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealization",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§1.4",
+    "§1.6",
+    "§2.7",
+    "§2.8",
+    "§2.9",
+    "§2.10",
+    "§2.11",
+    "§3.12",
+    "§3.13",
+    "§3.14"
+   ],
+   "what": "cells, tables, dials, stages, theaters, sites, hops, packets, tone, lyrics"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartIII",
+   "what": "lifts, joint packets, piles, the return trip"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartIV",
+   "what": "deck calculus, lifts and copies, joint packets, piles, H₀ and rosters, tuned products, springs, frames"
+  },
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartV",
+   "what": "piles, rolling, entropy at clean feet, the translator and its machine, the table operator, the festival, tracks, gears, bands, absorption, renders and quiet lyrics"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "fresh-desk-every-kit",
+   "title": "Fresh desks of every kit",
+   "neededBy": [
+    "2.5b"
+   ],
+   "detail": "PressureLawsAndTaggedPacketsPartIV states the fresh desk only inside the route of Grading for kits with traffic (its §2.3(a)); the null pile needs it for every kit. PressureLawsAndTaggedPacketsPartIV is an open pull request, so the statement is planned in this roadmap as section 2.24.",
+   "needs": "For every kit and every finite nonempty α, a desk of its setup on α with e = log #α and height 0.",
+   "supplier": "SimultaneousArithmeticRealizationPartII",
+   "section": "Layer 2: lifts of shards, joint packets and piles, section 2.24"
+  }
+ ]
+}
