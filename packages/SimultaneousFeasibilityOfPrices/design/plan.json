@@ -430,6 +430,7 @@
      "prerequisites": [
       "target:1.1e",
       "target:1.4",
+      "target:1.5",
       "mathlib:Finset.expect"
      ],
      "api": [],
@@ -557,6 +558,7 @@
       "target:1.21",
       "target:1.3",
       "target:1.4",
+      "target:1.7",
       "target:2.9",
       "roadmap:PressureLawsAndTaggedPackets §1.6",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §1.1"
@@ -1092,13 +1094,13 @@
    "sections": [
     "Layer 1"
    ],
-   "what": "the alternatives for convex sets, a section this roadmap adds at the end of Layer 1 (gap convex-set-alternatives)"
+   "what": "the alternatives for convex sets, a section this roadmap adds at the end of Layer 1 (gap convex-set-alternatives); SimultaneousFeasibilityOfPricesPartII adds the same section with the same two statements"
   }
  ],
  "consumers": [
   {
    "roadmap": "SimultaneousFeasibilityOfPricesPartII",
-   "what": "the inventory theorem from 1.7, 3.12, 4.14, 4.17 and Layer 5; the working scales of 1.5"
+   "what": "the inventory theorem through the sections its Layer 0 states with the ids of 1.7, 3.12, 4.14, 4.17 and Layer 5 (its 0.7, 0.12, 0.14, 0.17, 0.18–0.20); the working scales of 1.5 (its 0.5); its Layer 0 restates 1.1–1.7, 1.21, 2.8–2.10, 3.11, 3.12, 4.14, 4.15, 4.17 and 5.18–5.20 as sections belonging here, owned here"
   },
   {
    "roadmap": "SimultaneousFeasibilityOfPricesPartIII",

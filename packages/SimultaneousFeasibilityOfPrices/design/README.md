@@ -19,7 +19,7 @@ Below, Layer 1 states the vocabulary and the inventory contract, with the stitch
 - **Sources and status.**
   - OAI26TSF is the manuscript on Tate–Shafarevich groups, cited by printed numbers. OAI26lib is the collection's formal library at commit 25d68c0; its locators are paths and declaration names in plain type, abbreviated ER = lean/OAI/NumberTheory/EllipticRank, GM = ER/Gems, IV = ER/Inv, AP = IV/API, PR = IV/Price, GA = IV/Game and QU = IV/Quote. They are the library's names, not Lean names of this roadmap. Both texts are machine-written and unrefereed.
   - Every section carries a status. *T1*: the route written is complete from Mathlib, the cited sections and earlier sections. *T2*: the statement is exact and the route an outline. *definitions*: the section only defines. "Proved in the collection's Lean development" means that OAI26lib has a declaration with a closed term for the statement; nothing is built here. The library closes inequalities among the numbers of a scale by a tactic that displays none; every such inequality a route below uses is written out.
-- **Numbering.** The other parts of the family and their consumers cite the sections of this roadmap as §1–§20; here the minor id is that number:
+- **Numbering.** The family and the consumers of this roadmap number its sections §1–§20, and here the minor id is that number; SimultaneousFeasibilityOfPricesPartII states the same sections, 3.13 and 4.16 excepted, again in its Layer 0 as 0.N, N the minor id here (0.21 for 1.21; Scope and ownership, below):
 
   | Cited as | Here | Subject |
   | --- | --- | --- |
@@ -199,7 +199,7 @@ Locators: OAI26lib IV/Scale.lean (Scale, Scale.disc, Scale.slack, Scale.H, Scale
 
 (c) A *palette* P consists of a grid, a catalog C, a clock K, a scale, a primitive rate(a) and cost(a) for each slot a of C, a roll and a predicate *accept* on coupons, such that: accept(pad(α)) whenever vol(α) ≤ M; wt(v) ≥ 0 for every place and Σ_v wt(v) ≤ l; vol(shape k) ≤ M for every key; 0 ≤ rate(a) ≤ M^4 and 0 ≤ cost(a) ≤ M^4; for every shape α with vol(α) ≤ M some key k has shape(k) isomorphic to α and rate = cost = 0 at key(k); and an accepted coupon has vol(src) ≤ M, at most M noise keys and |S| ≤ M^5.
 
-*Needs:* §§1.1 and 1.4; Mathlib `Finset.expect`.
+*Needs:* §§1.1, 1.4 and 1.5; Mathlib `Finset.expect`.
 
 Locators: OAI26lib IV/Palette.lean (Roll, Coupon, Coupon.pi, Coupon.pad, Coupon.ask, Palette).
 
@@ -245,7 +245,7 @@ The scale with J = l = 2^30 and the absence of a scale with J = 10^6 (1.5); the 
 
 ### Dependencies
 
-1.1 needs PressureLawsAndTaggedPackets §1.6. 1.2 needs 1.1. 1.21 needs PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 1.3 needs 1.1 and 1.21. 1.4 needs 1.1, 1.2 and 1.3. 1.5 needs only the libraries. 1.6 needs 1.1 and 1.4. 1.7 needs 1.1–1.6.
+1.1 needs PressureLawsAndTaggedPackets §1.6. 1.2 needs 1.1. 1.21 needs PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 1.3 needs 1.1 and 1.21. 1.4 needs 1.1, 1.2 and 1.3. 1.5 needs only the libraries. 1.6 needs 1.1, 1.4 and 1.5. 1.7 needs 1.1–1.6.
 
 ## Layer 2: bookkeeping
 
@@ -319,7 +319,7 @@ Route (T1).
 - (e) Stitch tap(a, f) at v with the cold tap(a, g) to tap(a, (f, g)) by (c); then unmix with (f, g) in the place of f and z in the place of h, whose hypotheses are those of (e); apply (d) twice.
 - (f) Unfold Clamp; the label difference is read at depth 1 with starts 0.
 
-*Needs:* §§1.21, 1.3, 1.4 and 2.9; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1.
+*Needs:* §§1.21, 1.3, 1.4, 1.7 and 2.9; PressureLawsAndTaggedPackets §1.6; PressureLawsAndTaggedPacketsPartIV §1.1.
 
 Locators: OAI26lib AP/Tape.lean (Tape, Tape.scene, Tape.blank, Tape.step, Tape.play, Tape.tap, Tape.fare, Invariant.fare_mono, LocalCore.merge, LocalCore.fare_zero, LocalCore.fare_step, LocalCore.fare_tap); AP/Scene.lean (reveals_mono, step_le, prod_stitch, step_stitch, stitch_zero, zero_stitch, tap_stitch, clamp_lower, clamp_upper); AP/DPI.lean (tap_pair, unmix, LocalCore.dpi); AP/Clamp.lean; PR/Marginal.lean (Clamp.mono, Clamp.map); proved in the collection's Lean development. OAI26TSF: (e) corresponds to (9.2) (p. 247), stated there for sums with a translator.
 
@@ -334,7 +334,7 @@ A good lot of M seeds of volume M (2.8); the blocks ex(1, sym) and ex(2, sym) on
 
 ### Dependencies
 
-2.8 needs 1.1, 1.2 and 1.7. 2.9 needs 1.1, 1.3, 1.4 and 2.8, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 2.10 needs 1.21, 1.3, 1.4 and 2.9, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1.
+2.8 needs 1.1, 1.2 and 1.7. 2.9 needs 1.1, 1.3, 1.4 and 2.8, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1. 2.10 needs 1.21, 1.3, 1.4, 1.7 and 2.9, PressureLawsAndTaggedPackets §1.6 and PressureLawsAndTaggedPacketsPartIV §1.1.
 
 ## Layer 3: wallets and wallet banks
 
@@ -482,7 +482,7 @@ Locators: OAI26lib IV/Probe.lean (Palette.Small, Palette.Probe, Small.sub, small
 
 Let ι be a finite nonempty set and s ⊆ ℝ^ι a convex set with no point all of whose coordinates are negative. Then some p with p_i ≥ 0 and Σ_i p_i = 1 has Σ_i p_i·x_i ≥ 0 for every x ∈ s.
 
-This is statement (1) of the alternatives for convex sets that this roadmap adds at the end of ConvexAnalysisAndDuality Layer 1 as its section 1.5 (see Exact supplier contracts, below), for the finite set ι; it is recorded here under the number that the later parts cite.
+This is statement (1) of the alternatives for convex sets that this roadmap adds at the end of ConvexAnalysisAndDuality Layer 1 as its section 1.5 (see Exact supplier contracts, below), for the finite set ι; it is recorded here under the number 16 of the family's numbering (Conventions).
 
 Route (T1). Statement (1) of ConvexAnalysisAndDuality 1.5, whose route is from Mathlib `geometric_hahn_banach_open`.
 
@@ -639,20 +639,20 @@ The one-slot bounds of 5.18(c); the supplier bounds on diff (5.19); the coeffici
 
 ## Downstream consumers
 
-- *The family.* SimultaneousFeasibilityOfPricesPartII proves the inventory theorem from 1.7, 3.12, 4.14 and 4.17 with the price lemmas of Layer 5, and uses the working scales of 1.5; SimultaneousFeasibilityOfPricesPartIII states expeditions, their stages and laws on the vocabulary of Layers 1–3; SimultaneousFeasibilityOfPricesPartIV builds the wallet bank of a ready expedition (1.4, 1.5, 3.11, 3.12).
+- *The family.* SimultaneousFeasibilityOfPricesPartII proves the inventory theorem through the sections its Layer 0 states with the ids of 1.7, 3.12, 4.14 and 4.17 and of the price lemmas of Layer 5 (its 0.7, 0.12, 0.14, 0.17 and 0.18–0.20), and uses the working scales of 1.5 (its 0.5); SimultaneousFeasibilityOfPricesPartIII states expeditions, their stages and laws on the vocabulary of Layers 1–3; SimultaneousFeasibilityOfPricesPartIV builds the wallet bank of a ready expedition (1.4, 1.5, 3.11, 3.12).
 - *Realization.* SimultaneousArithmeticRealization and its Parts II–V use shapes, tokens, scales, coupons, palettes and the contract (1.1–1.7), and its Part V applies the inventory theorem to the wallet bank of a ready expedition.
 - *Registers, retained places and flux.* GlobalAndLocalRegisters and its Parts III–V, InterpolationAtRetainedPlaces and its Parts II and III, and VerticalFluxReductionPartII use the vocabulary of Layers 1–2 and Same blocks.
 - *Separation.* SimultaneousNearMinimizers uses the strict form, statement (2), of the alternatives for convex sets that this roadmap adds to ConvexAnalysisAndDuality.
 
 ## Scope and ownership
 
-This roadmap owns: grids and shapes with the counting of slots by colour, for one modulus and for a finite alphabet for each colour (1.1); slot lists, contexts over arbitrary alphabets, clocks, queries and tables (1.1); catalogs, tokens, forks and the token catalog (1.2); the stitching of tests (1.21); the laws Invariant, LocalCore and Local on tables (1.3); blocks, bundles and the prices full, diff, proj, rebate, minusK and minusI (1.4); scales (1.5); rolls, coupons, ask and palettes (1.6); the inventory contract (1.7); the bookkeeping of Layer 2; stamps, ports, wallets, availability, moves, production, execution, the wallet laws and wallet banks (3.11–3.12); cabinets, books, the reduction to books, probes, atoms, excess, blending, baskets, plays and threats (4.14–4.15, 4.17); and the price lemmas of Layer 5.
+This roadmap owns: grids and shapes with the counting of slots by colour, for one modulus and for a finite alphabet for each colour (1.1); slot lists, contexts over arbitrary alphabets, clocks, queries and tables (1.1); catalogs, tokens, forks and the token catalog (1.2); the stitching of tests (1.21); the laws Invariant, LocalCore and Local on tables (1.3); blocks, bundles and the prices full, diff, proj, rebate, minusK and minusI (1.4); scales (1.5); rolls, coupons, ask and palettes (1.6); the inventory contract (1.7); the bookkeeping of Layer 2; stamps, ports, wallets, availability, moves, production, execution, the wallet laws and wallet banks (3.11–3.12); cabinets, books, the reduction to books, probes, atoms, excess, blending, baskets, plays and threats (4.14–4.15, 4.17); and the price lemmas of Layer 5. SimultaneousFeasibilityOfPricesPartII states the sections 1.1–1.7, 1.21, 2.8–2.10, 3.11, 3.12, 4.14, 4.15, 4.17 and 5.18–5.20 again in its Layer 0, under the same minor ids, each as a section that belongs here; they are owned here, and the sections of that Layer 0 stand for citations of them.
 
 It leaves to named roadmaps:
 - reads, tests, Can, determination and the order on tests to PressureLawsAndTaggedPackets §1.6, and the calculus of the order (transitivity, the sum rule, 0 ≤ T, shifts, ex(d, f) ≤ T exactly when T determines f at depth d) to PressureLawsAndTaggedPacketsPartIV §1.1(o);
-- the alternatives for convex sets, statements (1) and (2), to ConvexAnalysisAndDuality, at the end of its Layer 1 (added by this roadmap; 4.16 records statement (1) for the later parts);
+- the alternatives for convex sets, statements (1) and (2), to ConvexAnalysisAndDuality, at the end of its Layer 1 (added by this roadmap, and by SimultaneousFeasibilityOfPricesPartII with the same two statements; 4.16 records statement (1) under the family's number 16, and SimultaneousFeasibilityOfPricesPartII cites ConvexAnalysisAndDuality §1.5 for it directly);
 - the inventory theorem and the seals of a wallet bank to SimultaneousFeasibilityOfPricesPartII; expeditions, stages and readiness to SimultaneousFeasibilityOfPricesPartIII; peeling, production and execution for a ready expedition, and its wallet bank, to SimultaneousFeasibilityOfPricesPartIV;
-- Shannon entropy, conditional entropy and submodularity to EntropyAndSourceCoding §1.1, compared in 5.20 only; PressureLawsAndTaggedPacketsPartV plans the Shannon inequalities with a homomorphism as a section of EntropyAndSourceCoding Layer 1, and 5.20 states the case it compares with and its route;
+- Shannon entropy, conditional entropy and submodularity to EntropyAndSourceCoding §1.1, compared in 5.20 only; PressureLawsAndTaggedPacketsPartV states the Shannon inequalities with a homomorphism in the section it adds at the end of EntropyAndSourceCoding Layer 1, which it numbers 1.4 there, and 5.20 states the case it compares with and its route;
 - the first fundamental theorem of asset pricing on a finite space (DiscreteTimeFinance §1.4), compared with the inventory theorem by SimultaneousFeasibilityOfPricesPartII.
 
 The stitching of tests (1.21) is owned here at the generality of tests on any type. The activation-inequality family of the same collection (ActivationOfProjectedProducts) also treats stitching, in the section on stitching of its first part, for the contexts of the flow of a kit, a case of 1.21, with its own price inequality for stitched tests; the definition and its closure laws are owned here, where 1.3 first needs them, and ActivationOfProjectedProducts cites them as 1.21. Contexts here allow arbitrary alphabets, of which the contexts of a flow of PressureLawsAndTaggedPackets §1.7 are the case of desks with their symbol sets (1.1, Comparison). This roadmap does not treat number fields, environments or expeditions.
@@ -682,7 +682,7 @@ The stitching of tests (1.21) is owned here at the generality of tests on any ty
 
 ### From TauCetiRoadmap.ConvexAnalysisAndDuality (a section the package adds at the end of Layer 1)
 
-ConvexAnalysisAndDuality §1.5, *Alternatives for convex sets*, added at the end of its Layer 1 (after §1.4, Linear alternatives), with this content. Let ι be a finite nonempty set and ⟨p, x⟩ = Σ_i p_i·x_i for p, x ∈ ℝ^ι; a *probability vector* is a p with every p_i ≥ 0 and Σ_i p_i = 1.
+ConvexAnalysisAndDuality §1.5, *Alternatives for convex sets*, added at the end of its Layer 1 (after §1.4, Linear alternatives), with this content. SimultaneousFeasibilityOfPricesPartII adds the same section, with the same two statements and routes from the same two Mathlib theorems: the two additions are one section of ConvexAnalysisAndDuality. Let ι be a finite nonempty set and ⟨p, x⟩ = Σ_i p_i·x_i for p, x ∈ ℝ^ι; a *probability vector* is a p with every p_i ≥ 0 and Σ_i p_i = 1.
 - (1) If a convex set s ⊆ ℝ^ι has no point all of whose coordinates are negative, some probability vector p has ⟨p, x⟩ ≥ 0 for every x ∈ s.
 - (2) If a compact convex set K ⊆ ℝ^ι has no point all of whose coordinates are nonpositive, some probability vector p has ⟨p, x⟩ > 0 for every x ∈ K.
 
