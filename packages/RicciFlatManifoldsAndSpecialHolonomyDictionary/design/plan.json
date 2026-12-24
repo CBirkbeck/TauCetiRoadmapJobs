@@ -1201,10 +1201,11 @@
           "id": "8.4",
           "kind": "construction",
           "name": "TauCeti.twistedConnectedSum",
-          "statement": "Given ACyl Calabi–Yau threefolds V± and a hyperkähler rotation r, the twisted connected sum glues the compact truncations S¹×V±,(T+1) of 4.2 along T²×Σ± by (θ,t,u,x) ↦ (u, c − t, θ, r(x)); φ_T is a closed G₂-structure for T large with d∗φ_T = O(e^{−λT}) in every C^k. The ϑ-twisted version divides by cyclic groups and glues by (−Id)×t×r with t(z) = e^{iϑ}z̄; its asymptotic G₂-structures match iff r is a ϑ-hyperkähler rotation; ϑ = π/2 with trivial groups is rectangular. Kovalev's theorem is cited.",
+          "statement": "Given ACyl Calabi–Yau threefolds V± with internal circles S¹_{ζ±} and a hyperkähler rotation r, give V± the external circle S¹_{ζ∓} of the length of the other side's internal circle; the twisted connected sum glues the compact truncations S¹_{ζ∓}×V±,(T+1) of 4.2 along their boundaries S¹_{ζ∓}×S¹_{ζ±}×Σ± by (θ,t,u,x) ↦ (u, 2T + 2 − t, θ, r(x)) on the collars T < t < T + 2; φ_T is a closed G₂-structure for T large with d∗φ_T = O(e^{−λT}) in every C^k. The ϑ-twisted version, with the external lengths ξ± as data, divides by cyclic groups and glues by (−Id)×t×r with t(z) = e^{iϑ}z̄ an isometry of the tori (S¹_{ζ±}×S¹_{ξ±})/Γ±; its asymptotic G₂-structures match iff r is a ϑ-hyperkähler rotation; ϑ = π/2 with trivial groups is rectangular, t then existing exactly when ξ± = ζ∓. Kovalev's theorem is cited.",
           "hypotheses": [
-            "V± ACyl Calabi–Yau threefolds",
-            "r a (ϑ-)hyperkähler rotation"
+            "V± ACyl Calabi–Yau threefolds with internal circles S¹_{ζ±}",
+            "r a (ϑ-)hyperkähler rotation",
+            "external circle of V± of length ζ∓ (rectangular) or ξ± with an isometry t of the tori (extra-twisted)"
           ],
           "locator": {
             "source": "CHNP15",
@@ -1235,12 +1236,12 @@
             {
               "name": "pullback",
               "kind": "computation",
-              "statement": "(θ,t,u,x) ↦ (u,−t,θ,r(x)) pulls φ₋ back to φ₊ iff r is a hyperkähler rotation"
+              "statement": "on S¹_{ζ∓}×ℝ×S¹_{ζ±}×Σ±, (θ,t,u,x) ↦ (u,c−t,θ,r(x)) pulls φ₋ back to φ₊ iff r is a hyperkähler rotation"
             },
             {
               "name": "rectangular",
               "kind": "degenerate",
-              "statement": "ϑ = π/2, trivial groups"
+              "statement": "ϑ = π/2, trivial groups; the isometry t exists iff ξ± = ζ∓"
             },
             {
               "name": "untwisted",
@@ -1346,7 +1347,7 @@
           "id": "9.3",
           "kind": "definition",
           "name": "TauCeti.IsK3nType",
-          "statement": "Compact complex manifolds are deformation equivalent when a finite chain of proper holomorphic submersions over connected bases joins them; an IHS X is of K3^[n]-type when deformation equivalent to (S^[n])^an for a projective K3 surface S. Deformation equivalent manifolds are diffeomorphic; a manifold of K3^[1]-type is a K3 surface (h^{0,1} = 0 from b₁ = 0 by the Hodge decomposition) and every projective K3 surface is of K3^[1]-type; that every K3 surface is of K3^[1]-type is cited from Huy99 2.1 and K3Surfaces §6.1.",
+          "statement": "Compact complex manifolds are deformation equivalent when a finite chain of proper holomorphic submersions over connected bases joins them; an IHS X is of K3^[n]-type when deformation equivalent to (S^[n])^an for a projective K3 surface S. Deformation equivalent manifolds are diffeomorphic; a manifold of K3^[1]-type is a K3 surface (h^{0,1} = 0 from b₁ = 0 by the Hodge decomposition) and every projective K3 surface is of K3^[1]-type, being IHS (compact Kähler as a projective manifold, simply connected by K3Surfaces §2.1, holomorphic 2-forms spanned by a trivialising section of the canonical bundle); that every K3 surface is of K3^[1]-type is cited from Huy99 2.1 and K3Surfaces §6.1.",
           "hypotheses": [
             "n ≥ 1"
           ],
@@ -1361,7 +1362,9 @@
             "roadmap:SmoothBundlesConnections §B1.5",
             "roadmap:K3Surfaces §3.1",
             "roadmap:ComplexKahlerGeometry §6.3",
+            "roadmap:ComplexKahlerGeometry §7.3",
             "roadmap:K3Surfaces §1.1",
+            "roadmap:K3Surfaces §2.1",
             "gap:deformation-equivalence"
           ],
           "api": [
@@ -1479,7 +1482,7 @@
             {
               "name": "K3_2",
               "kind": "computation",
-              "statement": "(t+6)(t+4)/8 for K3^[2]-type"
+              "statement": "(t+6)(t+4)/8 for K3^[2]-type (DHMV24 Thm 1.7, its hypothesis ∫l⁴ = 0, ∫l²m² = 2 from eq. (5) on a hyperbolic plane)"
             },
             {
               "name": "leading",
@@ -1609,9 +1612,10 @@
         "§5.5",
         "§6.1",
         "§6.3",
+        "§7.3",
         "Layer 1 (addition)"
       ],
-      "what": "holomorphic forms and bundles, Fréchet topology, de Rham cohomology, Kähler metrics, Hodge decomposition; deformation equivalence (addition)"
+      "what": "holomorphic forms and bundles, Fréchet topology, de Rham cohomology, Kähler metrics, Hodge decomposition, Kählerness of projective manifolds; deformation equivalence (addition)"
     },
     {
       "roadmap": "RiemannianGeometry",
@@ -1686,7 +1690,7 @@
         "§5.2",
         "§6.1"
       ],
-      "what": "analytic K3 surfaces, hyperkähler K3 surfaces, K3 lattice, families, twistor families; deformations to the quartic (cited fact)"
+      "what": "analytic K3 surfaces, hyperkähler K3 surfaces, their simple connectivity, K3 lattice, families, twistor families; deformations to the quartic (cited fact)"
     },
     {
       "roadmap": "GeometricTopology",

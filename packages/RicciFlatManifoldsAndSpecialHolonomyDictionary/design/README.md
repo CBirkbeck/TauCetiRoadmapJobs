@@ -22,7 +22,8 @@ Four statements show what the definitions say.
    `dt¹²³ − Σ dtᵃ ∧ ωₐ` is a closed G₂-structure on X × T³ with metric `g_ω + Σ Q_ab dtᵃ dtᵇ`, and it
    is coclosed exactly when `d(Σ_b (Q⁻¹)_ab ω_b) = 0` for each a.
 3. **The matching condition.** For two asymptotically cylindrical Calabi–Yau threefolds whose ends
-   are modelled on hyperkähler K3 surfaces Σ±, and a diffeomorphism r : Σ₊ → Σ₋, the map of the
+   are modelled on hyperkähler K3 surfaces Σ±, each multiplied by an external circle of the length of
+   the other's internal circle, and a diffeomorphism r : Σ₊ → Σ₋, the map of the
    seven-dimensional ends that exchanges the two circles, reverses the cylinder coordinate and acts
    by r on the K3 factor pulls the product G₂-structure of one end back to that of the other exactly
    when `r*ω^I₋ = ω^J₊`, `r*ω^J₋ = ω^I₊` and `r*ω^K₋ = −ω^K₊`; the rotated condition with an angle ϑ
@@ -109,12 +110,15 @@ Fujiki constant, the Riemann–Roch polynomial, the K3^[n] deformation type and 
   `(t¹, t², t³, x) ↦ (−t¹, −t², t³, x)` with `(e¹, …, e⁷) = (dt¹, dt², dt³, dx⁰, …, dx³)`, a map of
   determinant 1; the form with the opposite sign, `dt¹²³ + Σ dtᵃ ∧ ω′_a`, is φ₀ itself for
   `ω′ = (ω_I, ω_J, −ω_K)`.
-- **Cylinders and gluing.** On a Calabi–Yau cylinder `ℝ_(>0) × S¹ × Σ` with cylinder coordinate t
-  and circle coordinate u (ϑ in CHNP15), `ω_∞ = dt ∧ du + ω_I` and
+- **Cylinders and gluing.** On a Calabi–Yau cylinder `ℝ_(>0) × S¹_ζ × Σ` (§4.2) with cylinder
+  coordinate t and circle coordinate u (ϑ in CHNP15), `ω_∞ = dt ∧ du + ω_I` and
   `Ω_∞ = (du − i dt) ∧ (ω_J + iω_K)` (CHNP15, Definition 3.1; CGN25, eq. (7)); `t + iu` is holomorphic,
-  since `du − i dt = −i d(t + iu)`. With an external circle coordinate θ (v in CGN25 and Nor23),
+  since `du − i dt = −i d(t + iu)`. With an external circle `S¹_ξ = ℝ/ξℤ` of length ξ > 0 and
+  coordinate θ (v in CGN25 and Nor23),
   `φ = dθ ∧ ω_∞ + Re Ω_∞ = dθ ∧ dt ∧ du + dθ ∧ ω_I + du ∧ ω_J + dt ∧ ω_K` (CHNP15, eq. (3.11); CGN25,
-  eq. (14)). Witness: for the standard triple on ℝ⁴, this is the pullback of φ₀ by the coordinates
+  eqs. (8) and (14)). In the rectangular twisted connected sum of §8.4 the external circle of each side
+  has the length of the internal circle of the other, so that the gluing map can exchange the two
+  circles. Witness: for the standard triple on ℝ⁴, this is the pullback of φ₀ by the coordinates
   `(e¹, e², e³) = (dθ, du, −dt)` and `(e⁴, …, e⁷) = (dx⁰, …, dx³)`, a map of determinant 1, so the
   orientation is `dθ ∧ dt ∧ du ∧ vol_Σ`.
 - **Compact hyperkähler manifolds.** For an irreducible holomorphic symplectic manifold X of complex
@@ -531,8 +535,8 @@ asymptotic to itself, with K a closed ball and Φ the identity.
 ### Dependencies
 
 §3.1 uses §2.2, PositiveMass §0.1 and HopfRinow Layer 3; §3.2 uses §3.1 and ComplexKahlerGeometry
-§6.1; §3.3 uses §§2.1, 2.3 and 3.2; §3.4 uses §§2.3 and 3.3, MinimalModelProgramDictionary §6.2 and
-CalibratedGeometry §4.3.
+§6.1; §3.3 uses §§2.1, 2.3 and 3.2; §3.4 uses §§2.3 and 3.3, MinimalModelProgramDictionary §6.2,
+CalibratedGeometry §4.3 and ComplexComparisonPartII §C-1.1.
 
 ## Layer 4: asymptotically cylindrical metrics
 
@@ -619,8 +623,8 @@ structures of CHNP15, Theorem 3.4 (cited there).
 
 ### Dependencies
 
-§4.1 uses Tau Ceti's iterated covariant derivatives; §4.2 uses §§2.1 and 4.1, K3Surfaces §2.1 and
-HyperkahlerAndQuaternionKahlerGeometryDictionary §1.2.
+§4.1 uses Tau Ceti's iterated covariant derivatives; §4.2 uses §§2.1 and 4.1, K3Surfaces §2.1,
+HyperkahlerAndQuaternionKahlerGeometryDictionary §1.2 and CalibratedGeometry §5.3.
 
 ## Layer 5: G₂-structures on seven-manifolds
 
@@ -723,7 +727,8 @@ fields up to sign (CGN25, Section 1.1).
 
 ### Dependencies
 
-§5.1 uses §§1.1–1.2 and SmoothBundlesConnections §B2.5; §5.2 uses §§1.1, 1.3, 2.1 and 5.1; §5.3 uses
+§5.1 uses §§1.1–1.2, SmoothBundlesConnections §B2.5 and DifferentialGeometry Layer 0; §5.2 uses §§1.1,
+1.3, 2.1 and 5.1 and DifferentialGeometry Layers 0 and 1; §5.3 uses
 §5.1, ComplexKahlerGeometry §5.3, GeometricTopology §3.1 and, for the spin variant, SpinGeometry
 Layer 4.
 
@@ -894,8 +899,8 @@ Hyperkähler triples, in particular the K3 triples of K3Surfaces §2.1; constant
 
 ### Dependencies
 
-§7.1 uses §§1.4 and 5.1, HyperkahlerAndQuaternionKahlerGeometryDictionary §§0.2 and 1.2 and
-K3Surfaces §2.1; §7.2 uses §§1.4, 5.2 and 7.1.
+§7.1 uses §§1.4 and 5.1, HyperkahlerAndQuaternionKahlerGeometryDictionary §§0.2 and 1.2,
+K3Surfaces §2.1 and DifferentialGeometry Layer 1; §7.2 uses §§1.4, 5.2 and 7.1.
 
 ## Layer 8: twisted connected sums
 
@@ -988,18 +993,22 @@ rotates its triple.
 ### 8.4 Twisted and extra-twisted connected sums
 
 **Rectangular twisted connected sums.** Let V₊, V₋ be ACyl Calabi–Yau threefolds (§4.2) with K3
-cross-sections Σ±, decay primitives α±, β± and rate λ, and `r : Σ₊ → Σ₋` a hyperkähler rotation (§8.3,
-ϑ = π/2). On `S¹ × V±`, with external coordinate θ, put
+cross-sections Σ±, internal circles `S¹_(ζ±)`, decay primitives α±, β± and rate λ, and `r : Σ₊ → Σ₋` a
+hyperkähler rotation (§8.3, ϑ = π/2). Give `V±` the external circle `S¹_(ζ∓)`, of the length of the
+internal circle of the other side. On `S¹_(ζ∓) × V±`, with external coordinate θ, put
 `ω_(T,±) = ω± − d(ρ(t − T + 1) α±)`, `Ω_(T,±) = Ω± − d(ρ(t − T + 1) β±)` and
 `φ_(T,±) = dθ ∧ ω_(T,±) + Re Ω_(T,±)`, for a cut-off ρ equal to 0 on (−∞, 0] and 1 on [1, ∞) (CHNP15,
-eqs. (3.7a)–(3.7b)). Truncate `S¹ × V±` at neck length T, to `S¹ × V±,(T+1)` with `V±,(T+1)` the
-truncation of §4.2 at t = T + 1, a compact manifold with boundary, and glue the truncations along their
-boundaries `T² × Σ±` by the map exchanging the external circle with the circle of the cylindrical end,
-reversing the cylinder coordinate and acting by r on Σ: on the collars,
-`F(θ, t, u, x) = (u, c − t, θ, r(x))` with c constant (CHNP15, eq. (3.10); CGN25, eq. (16)), the gluing
-of GeometricTopology §1.3. The result is the closed seven-manifold `M_T` of the *twisted connected
-sum*, compact as the union of the two compact pieces and without boundary because their boundaries
-are glued, with the 3-form `φ_T` equal to `φ_(T,±)` on the two pieces (Kov03, Section 4; CHNP15, after
+eqs. (3.7a)–(3.7b)). Truncate `S¹_(ζ∓) × V±` at neck length T, to `S¹_(ζ∓) × V±,(T+1)` with `V±,(T+1)`
+the truncation of §4.2 at t = T + 1, a compact manifold with boundary, and glue the truncations along
+their boundaries `S¹_(ζ∓) × S¹_(ζ±) × Σ±` by the map exchanging the external circle with the circle of
+the cylindrical end, reversing the cylinder coordinate and acting by r on Σ: on the collars
+`T < t < T + 2`, `F(θ, t, u, x) = (u, 2T + 2 − t, θ, r(x))`, which sends the external circle `S¹_(ζ₋)`
+of V₊ onto the internal circle of V₋, the internal circle `S¹_(ζ₊)` of V₊ onto the external circle of
+V₋, and the boundary `t = T + 1` of one side onto that of the other (the map of CHNP15, eq. (3.10);
+the constant as in CGN25, Section 2.2, the identification `t₊ + t₋ = 2ℓ + 4` before eq. (15), and
+eq. (16)), the gluing of GeometricTopology §1.3. The result is the closed seven-manifold `M_T` of the
+*twisted connected sum*, compact as the union of the two compact pieces and without boundary because
+their boundaries are glued, with the 3-form `φ_T` equal to `φ_(T,±)` on the two pieces (Kov03, Section 4; CHNP15, after
 Definition 3.9). Prove:
 
 - `F*φ_(T,−) = φ_(T,+)` on the collars, so φ_T is a well-defined closed 3-form; for T large it is a
@@ -1009,8 +1018,9 @@ Definition 3.9). Prove:
 
 **Extra-twisted connected sums.** In the extra-twisted version, finite cyclic groups `Γ± ≅ ℤ/k±` act on
 V± preserving the Calabi–Yau structure, freely by rotations on the external circle, trivially on Σ±
-and freely on the internal circle, the pieces are `(S¹ × V±)/Γ±`, truncated as above, with torus
-factors `T²± = (S¹ × S¹)/Γ±`, and the gluing uses an angle ϑ ∈ (0, π), an orientation-reversing isometry
+and freely on the internal circle; the lengths ξ± > 0 of the external circles are part of the data;
+the pieces are `(S¹_(ξ±) × V±)/Γ±`, truncated as above, with torus factors
+`T²± = (S¹_(ζ±) × S¹_(ξ±))/Γ±`; and the gluing uses an angle ϑ ∈ (0, π), an orientation-reversing isometry
 `t : T²₊ → T²₋` with `∂_(v₋) = cos ϑ ∂_(v₊) + sin ϑ ∂_(u₊)` and `∂_(u₋) = sin ϑ ∂_(v₊) − cos ϑ ∂_(u₊)`, and
 a ϑ-hyperkähler rotation r, through `(−Id_ℝ) × t × r` (Nor23, eqs. (1.4)–(1.7) and Construction 1.10;
 CGN25, Section 2.2, eqs. (10)–(15)). The ϑ-twisted connected sum is the resulting closed seven-manifold
@@ -1020,7 +1030,8 @@ with its closed G₂-structure. Prove:
   `φ_∞ = Re(dz ∧ (ω^I − iω^J)) + dt ∧ (ω^K − (i/2) dz ∧ dz̄)` (Nor23, eq. (1.3)), and the map
   `(−Id_ℝ) × t × r`, with `t(z) = e^(iϑ) z̄`, pulls `φ_∞,₋` back to `φ_∞,₊` exactly when r is a
   ϑ-hyperkähler rotation (Nor23, Section 1.2).
-- With ϑ = π/2 and trivial groups the extra-twisted sum is the rectangular one.
+- With ϑ = π/2 and trivial groups the extra-twisted sum is the rectangular one: the isometry t then
+  exchanges the two circles, and it exists exactly when `ξ± = ζ∓`, the lengths of the rectangular sum.
 
 Cited facts, not targets (theorems, not part of the definition): for T large, φ_T can be perturbed to
 a torsion-free G₂-structure in its cohomology class, Kovalev's theorem (Kov03, Theorem 5.34; CHNP15,
@@ -1031,8 +1042,9 @@ metric has holonomy G₂ (CHNP15, Proposition 2.33 and Section 3).
 
 **Checks.**
 
-- On the cylinder with `φ = dθ ∧ ω + Re Ω`, `ω = dt ∧ du + ω^I` and `Ω = (du − i dt) ∧ (ω^J + iω^K)`, the
-  map `(θ, t, u, x) ↦ (u, −t, θ, r(x))` pulls φ₋ back to φ₊ exactly when r is a hyperkähler rotation:
+- On `S¹_(ζ∓) × ℝ × S¹_(ζ±) × Σ±` with `φ = dθ ∧ ω + Re Ω`, `ω = dt ∧ du + ω^I` and
+  `Ω = (du − i dt) ∧ (ω^J + iω^K)`, the map `(θ, t, u, x) ↦ (u, c − t, θ, r(x))`, for any constant c,
+  pulls φ₋ back to φ₊ exactly when r is a hyperkähler rotation:
   the pullback is `dθ ∧ dt ∧ du + du ∧ r*ω^I₋ + dθ ∧ r*ω^J₋ − dt ∧ r*ω^K₋`, to be compared with
   `dθ ∧ dt ∧ du + dθ ∧ ω^I₊ + du ∧ ω^J₊ + dt ∧ ω^K₊`.
 - With ϑ = π/2 and trivial cyclic groups, `t(z) = i z̄` sends `v + iu` to `u + iv`: it exchanges the
@@ -1051,7 +1063,7 @@ extra-twisted sums with `k± ≤ 2` (Nor23); the flat π/2-rotation of §8.3's l
 §8.1 uses ComplexComparisonPartII §§C-1.1 and C5.4, ComplexKahlerGeometry §4.1 and K3Surfaces §2.1;
 §8.2 uses §§4.2 and 8.1, K3Surfaces §2.1 and IntegralLattices; §8.3 uses §4.2 and
 HyperkahlerAndQuaternionKahlerGeometryDictionary §§0.2 and 1.3; §8.4 uses §§1.2, 4.2, 5.1, 5.2 and
-8.3 and GeometricTopology §1.3.
+8.3, GeometricTopology §1.3 and K3Surfaces §5.2.
 
 ## Layer 9: compact irreducible holomorphic symplectic manifolds
 
@@ -1141,7 +1153,10 @@ dimensions and Betti numbers agree; a manifold of K3^[1]-type is a K3 surface, a
 complex surface with trivial canonical bundle and `H¹(O) = 0` (K3Surfaces §1.1): σ trivialises the
 canonical bundle, and `h^(0,1) = 0` since `b₁ = 0` and `b₁ = h^(1,0) + h^(0,1)` on a compact Kähler
 manifold (ComplexKahlerGeometry §6.3); and every projective K3 surface S is of K3^[1]-type, since
-`S^[1] = S` and S is IHS (cited below).
+`S^[1] = S` and S is IHS: it is compact Kähler as a closed complex submanifold of projective space
+(ComplexKahlerGeometry §7.3), simply connected (K3Surfaces §2.1), and its holomorphic 2-forms, the
+sections of `K_S ≅ O_S`, form the line `H⁰(S, O_S) = ℂ`, spanned by a trivialising section of the
+canonical bundle, which vanishes nowhere and so is nondegenerate on a surface.
 
 Cited facts, not targets: S^[n] is a smooth projective variety of dimension 2n, IHS for S a K3 surface
 (Mat99, Example after Theorem 2; Cha16, Theorem 2.4 (ii)); the lattice `H²(X; ℤ)` of K3^[n]-type with
@@ -1150,8 +1165,9 @@ and every K3 surface, projective or not, is deformation equivalent to a smooth q
 so the manifolds of K3^[1]-type are exactly the K3 surfaces (Huy99, 2.1; K3Surfaces §6.1 builds the
 deformations joining every marked K3 surface to the quartic).
 
-*Needs:* §9.1; ComplexKahlerGeometry Layer 1; ComplexKahlerGeometry §6.3; SchemeAndStackFoundations
-§4.14; ComplexComparisonPartII §C-1.1; SmoothBundlesConnections §B1.5; K3Surfaces §§1.1 and 3.1.
+*Needs:* §9.1; ComplexKahlerGeometry Layer 1; ComplexKahlerGeometry §§6.3 and 7.3;
+SchemeAndStackFoundations §4.14; ComplexComparisonPartII §C-1.1; SmoothBundlesConnections §B1.5;
+K3Surfaces §§1.1, 2.1 and 3.1.
 
 **Checks.**
 
@@ -1219,7 +1235,11 @@ so `χ(X, O_X) = n + 1` (DHMV24, Section 2.2 (a)).
 - For a K3 surface (n = 1), `P_X(t) = t/2 + 2`, which is Riemann–Roch `χ(L) = L²/2 + 2`.
 - `P_X(0) = χ(O_X) = n + 1`, from the cited Hodge numbers.
 - For K3^[2]-type, `P_X(t) = (t/2 + 3 choose 2) = (t + 6)(t + 4)/8` (DHMV24, Theorem 1.7), whose value at
-  0 is `3 = n + 1` and whose leading coefficient is `1/8 = 3/4!`, matching `c_X = 3` (§9.4).
+  0 is `3 = n + 1` and whose leading coefficient is `1/8 = 3/4!`, matching `c_X = 3` (§9.4). The
+  hypothesis of that theorem, integral classes l, m with `∫ l⁴ = 0` and `∫ l² m² = 2`, holds for
+  K3^[2]-type: take l, m spanning a hyperbolic plane of `Λ ⊕ ⟨−2⟩` (§9.3), so `q(l) = q(m) = 0` and
+  `q(l, m) = 1`; the polarised Fujiki relation (DHMV24, eq. (5)) with `c_X = 3` gives `∫ l⁴ = 3 q(l)² = 0`
+  and `3 ∫ l² m² = 3 (q(l) q(m) + 2 q(l, m)²) = 6`.
 - The leading coefficient is `a_n = c_X/(2n)!`, with c_X the Fujiki constant, since td₀ = 1.
 
 ### 9.6 The ℓ-adic transport of the Beauville–Bogomolov–Fujiki form
@@ -1306,13 +1326,15 @@ surfaces (cited); elliptic K3 surfaces and their Hilbert schemes as Lagrangian f
 
 ### Dependencies
 
-§9.1 uses ComplexKahlerGeometry §§2.5 and 6.1; §9.2 uses §9.1 and ComplexKahlerGeometry §5.5; §9.3
-uses §9.1, the deformation equivalence of ComplexKahlerGeometry Layer 1, ComplexKahlerGeometry §6.3,
-SchemeAndStackFoundations §4.14, SmoothBundlesConnections §B1.5 and K3Surfaces §1.1; §9.4 uses §9.2
-(its third Check refers to the K3^[n]-type of §9.3); §9.5 uses §§9.2 and 9.4 and IndexTheory §7.3;
-§9.6 uses §§9.2 and 9.4, EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3, F.4.2 and F.6 and
-ComplexComparisonPartII §§C-1.1 and C6.6; §9.7 uses §9.1 and the normal complex spaces of
-ComplexComparisonPartII Layer C-1.
+§9.1 uses ComplexKahlerGeometry §§2.5 and 6.1 and AlgebraicTopology Layer 6; §9.2 uses §9.1,
+ComplexKahlerGeometry §5.5, AlgebraicTopology Layer 6 and K3Surfaces §2.1; §9.3 uses §9.1, the
+deformation equivalence of ComplexKahlerGeometry Layer 1, ComplexKahlerGeometry §§6.3 and 7.3,
+SchemeAndStackFoundations §4.14, ComplexComparisonPartII §C-1.1, SmoothBundlesConnections §B1.5 and
+K3Surfaces §§1.1, 2.1 and 3.1; §9.4 uses §9.2 (its third Check refers to the K3^[n]-type of §9.3);
+§9.5 uses §§9.2 and 9.4, IndexTheory §7.3 and CharacteristicClasses §§3.2 and 6.1; §9.6 uses §§9.2 and
+9.4, EtaleCohomologyFoundations §§F.2.1, F.2.2, F.2.3, F.4.2 and F.6 and ComplexComparisonPartII
+§§C-1.1 and C6.6; §9.7 uses §9.1, the normal complex spaces of ComplexComparisonPartII Layer C-1 and
+ComplexTori §1.1.
 
 ## Downstream consumers
 
@@ -1365,14 +1387,15 @@ HyperkahlerAndQuaternionKahlerGeometryDictionary §1.1, which they consume direc
 - Kähler metrics, normalised holomorphic volume forms, calibrations by powers of the Kähler form:
   CalibratedGeometry §§4.3 and 5.3; Kähler metrics and ∇J = 0, Dolbeault and de Rham cohomology,
   the Fréchet topology on sections, the Hodge decomposition: ComplexKahlerGeometry §§2.5, 5.3, 5.5,
-  6.1 and 6.3.
+  6.1 and 6.3; closed complex submanifolds of projective space as compact Kähler manifolds: its §7.3.
 - Warped products and their curvature: RiemannianGeometry §1.3; Euclidean cones over metric spaces:
   LengthSpacesAndPointedLimitsDictionary §3.1; asymptotically Euclidean ends: PositiveMass §0.1.
 - Frame bundles and reductions, induced connections, holonomy of principal connections, Ehresmann's
   theorem: SmoothBundlesConnections §§B1.5, B2.5, B3.3 and B5.2.
 - Spin structures and spinor bundles: SpinGeometry §§4.2 and 5.0; diffeomorphism groups and gluing
   along boundaries: GeometricTopology §§1.3 and 3.1.
-- Analytic K3 surfaces, hyperkähler K3 surfaces, the K3 lattice, families and twistor families:
+- Analytic K3 surfaces, hyperkähler K3 surfaces and their simple connectivity, the K3 lattice,
+  families and twistor families:
   K3Surfaces §§1.1, 2.1, 3.1 and 5.2, and the deformations joining every K3 surface to the quartic
   behind a cited fact of §9.3: its §6.1; lattices and primitive embeddings: IntegralLattices Layers 0 and 5 with Tau Ceti.
 - The resolved conifold: MinimalModelProgramDictionary §6.2.
@@ -1442,7 +1465,8 @@ variety in MinimalModelProgramDictionary.
 - §2.5 (holomorphic-form sheaves): 9.1. §4.1 (holomorphic bundles): 8.1. §5.3 (the Fréchet topology on
   smooth sections): 5.3, 6.2. §5.5 (de Rham cohomology and integration with complex coefficients): 9.2.
   §6.1 (Kähler metrics and ∇J = 0): 2.1, 2.2, 3.2, 9.1. §6.3 (compact Kähler Hodge decomposition,
-  `b_k = Σ h^(p,k−p)`): 9.3.
+  `b_k = Σ h^(p,k−p)`): 9.3. §7.3 (closed complex submanifolds of projective space are compact
+  Kähler): 9.3.
 - A section the package adds at the end of Layer 1: *deformation equivalence of compact complex
   manifolds* — compact complex manifolds are deformation equivalent when a finite chain of proper
   holomorphic submersions onto connected complex manifolds joins them through isomorphic fibres; it is
@@ -1502,8 +1526,8 @@ variety in MinimalModelProgramDictionary.
 - LengthSpacesAndPointedLimitsDictionary §3.1 (the Euclidean cone over a metric space): 2.2.
 - PositiveMass §0.1 (asymptotically Euclidean ends): 3.1, 3.2.
 - MinimalModelProgramDictionary §6.2 (the resolved conifold): 3.4.
-- K3Surfaces §2.1 (hyperkähler K3 surfaces and the K3 lattice), §3.1 (families), §5.2 (twistor
-  families): 4.2, 7.1, 8.1, 8.2, 8.4, 9.2, 9.3. K3Surfaces §1.1 (analytic K3 surfaces): 9.3; §6.1 (the
+- K3Surfaces §2.1 (hyperkähler K3 surfaces, their simple connectivity and the K3 lattice), §3.1
+  (families), §5.2 (twistor families): 4.2, 7.1, 8.1, 8.2, 8.4, 9.2, 9.3. K3Surfaces §1.1 (analytic K3 surfaces): 9.3; §6.1 (the
   deformations joining every marked K3 surface to the quartic): the cited fact of 9.3.
 - GeometricTopology §1.3 (gluing along the boundary), §3.1 (Diff(M)): 5.3, 6.2, 8.4.
 - IntegralLattices Layers 0 and 5 (lattices, primitive embeddings): 8.2.
