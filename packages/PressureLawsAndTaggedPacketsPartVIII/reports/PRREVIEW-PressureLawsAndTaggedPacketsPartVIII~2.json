@@ -1,0 +1,25 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartVIII~2",
+  "head": "a22628c3691aec57935f54d3c74404d95f10ec28",
+  "pr": 8441,
+  "folder": "PressureLawsAndTaggedPacketsPartVIII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "Full re-review. Previous R01 (2.4 comparison sentence) and C01 (description dependencies) repaired. Seeded sample 1.1, 1.2, 2.3, 2.4, 2.5, 3.6, 3.7, 3.8 checked against OAI26lib (seven Gate files at 25d68c0), OAI26RHE pp. 251-253 and Tre17; 44 supplier citations resolved at the open heads of Parts V and VI; adversarial table recomputed; filed text (board issue 40984) compared, no departure; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry as the only warning; one-tactic probes do not close Compatible.close. One small correction on the description's wording about Part X.",
+  "text": "fdc7f7d53fe5f379",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "a22628c3691aec57935f54d3c74404d95f10ec28",
+   "head": "a22628c3691aec57935f54d3c74404d95f10ec28",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  }
+ }
+}
