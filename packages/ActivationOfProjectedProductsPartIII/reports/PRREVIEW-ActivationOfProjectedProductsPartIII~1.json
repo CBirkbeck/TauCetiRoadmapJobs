@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProductsPartIII~1",
+  "head": "872a870094715abd597e50b79443a3859ec086eb",
+  "pr": 8480,
+  "folder": "ActivationOfProjectedProductsPartIII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample 1.1-1.5, 2.6, 2.8-2.11, 2.18, 3.14-3.17 checked against 24 OAI26lib files at commit 25d68c0, OAI26TSF printed pp. 204-215 and Sep09 Lemma 2.3 (p. 11). All automatic checks passed at this head; my runs: dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only, one-tactic probe negative, 18 elaborated signatures match the README. 23 Needs citations and 8 prose citations resolved. Filed text: 17 sections, no departures. Scope: in scope by maintainers' decision 1 (OpenAI collection). Corrections: PadicFunctionalAnalysis 1.5 added by two open pull requests (#7833 and this one); the description omits QueueingNetworksAndReversibility's Suggested.lean change.",
+  "text": "a6d531aff2619472",
+  "supplier_gaps": "add"
+ }
+}
