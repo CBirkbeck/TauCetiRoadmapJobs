@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-GeometricCurrents~15",
+  "head": "70ef20c2aba55a1afc5fb9b11e68b56db9c3e8c8",
+  "pr": 8626,
+  "folder": "GeometricCurrents",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 90 changed lines since a20f907; the supplier addition of sections G4l (constancy modulo p, oriented and nonorientable, with its converse) and G4m (small fillings modulo p) checked line by line, with an adversarial table of 18 rows (S2, RP2 against H_2 with Z/p coefficients, the Moebius band, S1, the flat torus, S2 latitudes) and the consumer's use in GeometricCalculusOfVariationsDictionary 3.3-3.4; seeded sample: Mass modulo p against MarcheseStuvard2018 (3.1)-(3.7), and the five Checks of the new sections; locators DLHMSS 12.4 and MarquesNeves2017 3.1 / Lemma 3.2 read; De Pauw-Hardt Thm 7.6 and Almgren Thm 2.4 paywalled; dependency check 0 problems, section check 0 findings, worker's checks all passed, Suggested.lean (unchanged) elaborates with four sorry warnings; no duplication on main, at the open heads or in Tau Ceti; small corrections: Nash embedding in the G4m route replaceable by Whitney plus the Tau Ceti retraction, Needs lines missing GMT 5.3-5.4, G2 and G4l",
+  "text": "2fcf7a107dd28bad",
+  "supplier_gaps": "add"
+ }
+}
