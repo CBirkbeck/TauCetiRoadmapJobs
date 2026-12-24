@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-WienerChaosAndMalliavinCalculus~5",
+  "head": "0c3652746d01614599a619b92a477276a73882b0",
+  "pr": 8629,
+  "folder": "WienerChaosAndMalliavinCalculus",
+  "date": "2026-12-24",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 37 changed lines since 2c7145c. Checked: the supplier addition §7.4 (both statements, the proof route step by step, both Checks), its four StochasticCalculus citations (§§3.2, 3.3, 5.4, 6.4 on main), the untouched passages it affects (the supplier contracts), the consumer's use in MathematicalQuantumTheoryDictionary §3.2, and the previous review's notes. Sample: only §7.4 falls in the change; it carries no locator; the five cited books cannot be read legally. Dependency check 0 problems; section check 0 findings; Suggested.lean (unchanged) elaborates with 45 sorry warnings only. Finding R01 (P2): the first statement of §7.4 gives the value of δ(u) and its isometry without the generation hypothesis the Conventions require.",
+  "text": "c5e959fe239dc83a",
+  "supplier_gaps": "add"
+ }
+}
