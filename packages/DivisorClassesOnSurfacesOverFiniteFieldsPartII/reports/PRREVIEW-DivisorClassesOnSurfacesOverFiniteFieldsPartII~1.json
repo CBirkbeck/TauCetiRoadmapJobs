@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-DivisorClassesOnSurfacesOverFiniteFieldsPartII~1",
+  "head": "fc80de9d20a7014e4d55d1cd4516cd60eb07f80c",
+  "pr": 8589,
+  "folder": "DivisorClassesOnSurfacesOverFiniteFieldsPartII",
+  "date": "2026-12-24",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "Full review. Seeded sample 1.1, 1.2, 2.3, 2.4, 2.5, 3.6, 3.7, 3.8, 3.9 checked against KLE05, BRI16, POO04, MILJV, OAI26TCD and OAI26lib (22 locators). The four supplier additions (AMAG-II 2.13, GSB 4.10 with its Lean declaration, NM 3.15, SSF 4.26) were reviewed as part of the work. 77 supplier citations were resolved on main and at the #8015 head. Dependency check: 0 problems. Section check: 0 findings. Full gate with the supplier-gap rule: OK. Suggested.lean and GroupSchemesOverABase/Suggested.lean elaborate with only sorry warnings; the one-tactic probe closes none of the 10 theorems. R01: the §1.1 scalar-action Check is false in characteristic 3. C01: ids colliding with #7673, #7690, #7915, #8268. C02: JacobianChallengePartII §4.1 not named. C03: description omits the GSB Suggested.lean change. N01: supplier reference and consumer lists.",
+  "text": "0ade6b2847105a01",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "N01: The References of GroupSchemesOverABase would gain an entry for Brion, *Some structure theorems for algebraic groups* (arXiv:1509.03059v3), which §4.10 cites.",
+    "where": "references and downstream-consumer lists of the four supplier roadmaps",
+    "raised": "PRREVIEW-DivisorClassesOnSurfacesOverFiniteFieldsPartII~1"
+   }
+  ]
+ }
+}
