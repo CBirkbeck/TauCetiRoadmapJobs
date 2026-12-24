@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProductsPartV~1",
+  "head": "359a25d3e9ddf9a2233ed0101720db67482532af",
+  "pr": 8490,
+  "folder": "ActivationOfProjectedProductsPartV",
+  "date": "2026-12-24",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 3,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample 1.1-1.5, 1.16, 2.7-2.9, 3.10-3.15 checked against 28 OAI26lib files at 25d68c0 and the 12 OAI26TSF locators of 3.15; every Check recomputed. Dependency check 0 problems and section check 0 findings at this head; with section signs on the 102 family citations the section check gives 35 UNRESOLVED (no roadmap has that name). Suggested.lean elaborates with no output (no declaration). R01: ActivationOfProjectedProducts and its Parts II and IV are absent from main, the open pull requests and the merge order. The citation-form finding settled on the board (F01) is not re-raised.",
+  "text": "2207ae43edae497a",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "The three roadmaps that supply nearly every object of the statements exist nowhere in the repository, so every headline is stated with objects nobody owns",
+    "where": "ActivationOfProjectedProducts Parts I, II, IV: open as pull requests before this one in merge order",
+    "raised": "PRREVIEW-ActivationOfProjectedProductsPartV~1"
+   }
+  ]
+ }
+}
