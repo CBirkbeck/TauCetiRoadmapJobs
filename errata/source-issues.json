@@ -257061,10 +257061,26 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44741#issuecomment-8035880276"
+  },
+  {
+   "kind": "misprint",
+   "source": "DeLellisSpadaro2011",
+   "locator": "Corollary 3.16, (3.41)",
+   "says": "on the ball of radius ϱ a homogeneous map equals |y|ᵅ times its value at ϱy/|y|",
+   "should": "(|y|/ϱ)ᵅ times that value, as the two agree only for ϱ = 1",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "GeometricCalculusOfVariationsDictionary",
+   "job": "REV-PKG-GeometricCalculusOfVariationsDictionary",
+   "board_pr": 44761,
+   "head": "c791452",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44761#issuecomment-8036204756"
   }
  ],
- "scanned_to": "2026-12-24T14:17:22Z",
- "updated": "2026-12-24T14:20:22Z",
+ "scanned_to": "2026-12-24T14:27:58Z",
+ "updated": "2026-12-24T14:33:23Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
