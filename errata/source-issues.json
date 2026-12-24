@@ -257029,10 +257029,42 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44669#issuecomment-8034771235"
+  },
+  {
+   "kind": "misprint",
+   "source": "BrooksSeiringer24",
+   "locator": "§1, the definition of the Pekar functional before Theorem 1.1, printed p. 2",
+   "says": "the potential as minus twice the inverse square root of the Laplacian applied to the real part of the field",
+   "should": "minus twice the convolution of `w` with it, which is `2√π` times larger, as in Part I (1.2)",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "MathematicalQuantumTheoryDictionary",
+   "job": "REV-PKG-MathematicalQuantumTheoryDictionary",
+   "board_pr": 44741,
+   "head": "3195b49",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44741#issuecomment-8035880276"
+  },
+  {
+   "kind": "unparsed",
+   "source": "",
+   "locator": "",
+   "says": "Misprint** in Sellke24 at §1, the displayed Hamiltonian before (1.1), printed p. 1: the source couples the field through `e^(±ikx)/|k|` with coefficient `√α`; for the path measure (1.2) the coupling function should be `(π|k|)⁻¹`, since `∫e^(ikx)|k|⁻²dk = 2π²/|x|`; affects nothing.",
+   "should": "",
+   "affects": "",
+   "note": "",
+   "roadmap": "MathematicalQuantumTheoryDictionary",
+   "job": "REV-PKG-MathematicalQuantumTheoryDictionary",
+   "board_pr": 44741,
+   "head": "3195b49",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44741#issuecomment-8035880276"
   }
  ],
- "scanned_to": "2026-12-24T13:40:03Z",
- "updated": "2026-12-24T13:55:15Z",
+ "scanned_to": "2026-12-24T14:17:22Z",
+ "updated": "2026-12-24T14:20:22Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
