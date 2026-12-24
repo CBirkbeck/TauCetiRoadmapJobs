@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NonstandardExtensionsAndTransfer~2",
+  "head": "b0aba09cf4659481aa0e899b6a63da5dca79b3e9",
+  "pr": 8484,
+  "folder": "NonstandardExtensionsAndTransfer",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 2,
+  "notes": "Full review at the head the previous review read (no change; that review had no findings). All 15 sampled sections and every other statement recomputed (adversarial table with values); source locators read at the text: GN 22, DGL 33, ADH 3, OAI26lib 34 declarations in 10 files; 62 Mathlib names checked by #check and 3 Tau Ceti declarations opened at the pins; 7 supplier and 6 comparison citations resolved at main and the open heads; dependency check 0 problems, section check 0 findings, no change outside the folder; Suggested.lean elaborates with sorry as the only warning; one-tactic probe closes none of the 10 theorems; filed text compared in 12 sections, no departure. Scope line in the second form (null-set clause of the fourth headline has no refereed source; maintainers' decision 1 weighed and not found to cover it); a maintainer already decided the pull request is in scope.",
+  "text": "5a55458f151c19d2",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b0aba09cf4659481aa0e899b6a63da5dca79b3e9",
+   "head": "5eb3800d41ebb5cde3fb3e004fdb5dd8e4769fab",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "NonstandardExtensionsAndTransfer"
+   ],
+   "corrections": true
+  }
+ }
+}
