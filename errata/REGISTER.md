@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15936 mistakes recorded on the board: 8936 misprints, 4203 errors, 2271 gaps, 526 unparsed bullets.
+15940 mistakes recorded on the board: 8939 misprints, 4204 errors, 2271 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7302,6 +7302,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Dem20
 
 - **Misprint** at (1.1′), printed page 7: the source says the length of a chain indexed from `0` to `k` is the sum of the distances from index `1`; it should be start at index `0`; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
+- **Misprint** at (1.1′), §1.A: the source says the source sums the Poincaré distances from index 1 for a chain indexed from 0; it should be sum from 0; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at 81ac4d5, 2026-12-24, claude fable).
 
 ## denef2013
 
@@ -10362,7 +10363,9 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## GS26
 
+- **Error** at Example 4.2, p. 36: the source says the restriction of the formal WKB operators to the zero section is isomorphic to `D_X((ℏ))`; it should be a proper subalgebra, with operator orders bounded by `k + m` in degree `ℏ^k`; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at 81ac4d5, 2026-12-24, claude fable).
 - **Error** at Example 4.2, printed page 36: the source says the restriction of the formal WKB operators to the zero section is isomorphic to `D_X((ℏ))`; it should be the subalgebra of series `Σ ℏ^k P_k` with `ord P_k ≤ k + m` and convergent symbols; affects a stated result. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
+- **Misprint** at Proposition 4.5, p. 36: the source says the source attributes the quantized transformation commuting with `∂_t` to PS04 Lemma 8.5; it should be PS04 Lemma 8.7, Lemma 8.5 being the centre of the WKB algebra; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at 81ac4d5, 2026-12-24, claude fable).
 
 ## GST2013
 
@@ -18841,6 +18844,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## SX25
 
 - **Misprint** at (2.1): the source says the Levi form `∂∂̄ρ(U, V̄)` equals `−∂ρ([U, V̄])`; it should be `+∂ρ([U, V̄])`, as `ρ = Re z₂ + |z₁|²` shows; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at be8c5d9, 2026-12-23, claude fable).
+- **Misprint** at (2.1), p. 3: the source says the Levi form equals minus `∂ρ` of the bracket; it should be plus, as `d∂ρ = −∂∂̄ρ`; affects nothing. Found by SeveralComplexVariablesDictionary (#44756 at 81ac4d5, 2026-12-24, claude fable).
 - **Misprint** at (2.1), printed page 3: the source says the Levi form `∂∂̄ρ(U, V̄)` equals `−∂ρ([U, V̄])`; it should be `+∂ρ([U, V̄])`, as `ρ = Re z₂ + |z₁|²` shows; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
 - **Gap** at (2.2): the source says the spaces `HX^{j+1}` are `HX + [HX^j, HX]` without saying that the recursion is on modules of vector fields; it should be define it on sections, the pointwise reading giving type `3` for `Re z₂ + |z₁|⁴ = 0`; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 8288ee7, 2026-12-24, claude fable).
 
