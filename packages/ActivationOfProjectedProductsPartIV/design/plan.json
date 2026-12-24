@@ -491,7 +491,7 @@
      "id": "3.9",
      "kind": "definition",
      "name": "Light",
-     "statement": "Tints T = (q, h, delta, w) and good tints; spots (D, tag, s, t), good spots, offers; facets good for a tint with fuel; prisms valid with claim c (range, validity of G, good facets, matching chi, score rigidity, c h <= (1 - 1000q) log 2 sum fuel); Light(A, c).",
+     "statement": "Tints T = (q, h, delta, w) and good tints; spots (D, tag, s, t), good spots, offers; facets good for a tint with fuel; prisms valid with claim c (range, validity of G, good facets, matching chi; on E-related triples with p + p' in D(Z) and s_X(p) + s_Y(p') <= s_Z(p + p'), equality holds, and if moreover t_X(p) + t_Y(p') <= t_Z(p + p') then one facet and matching indices; c h <= (1 - 1000q) log 2 sum fuel); Light(A, c).",
      "hypotheses": [
       "iota finite, A an activation problem, G a grouping (ActivationOfProjectedProductsPartII §4.14)"
      ],
@@ -516,6 +516,11 @@
        "name": "rigid tint",
        "kind": "non-example",
        "statement": "(1e-6, 1e-6, 1e-12, 0) is good; (1e-6, 1e-6, 2e-12, 0) is not, (1e-6, 1e-6, 2e-12, 1) is"
+      },
+      {
+       "name": "nested score clause",
+       "kind": "non-example",
+       "statement": "one facet, one column, one row, two lanes, t = 0, s = 1 on x(0,0), z(0,0) and 0 elsewhere, x(0,0) + y(0,0) meeting z(0,1): s gives 1 > 0 at the off-match triple, so validity asks nothing; reading the t-clause alone would demand j = j' and reject the prism"
       }
      ]
     },
@@ -721,6 +726,7 @@
       "target:3.13a",
       "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
       "roadmap:PressureLawsAndTaggedPackets §1.2",
+      "roadmap:ArithmeticTensorProductFormulaPartII §1.4",
       "roadmap:ActivationOfProjectedProductsPartII §4.14",
       "mathlib:MeasureTheory.tendsto_integral_of_dominated_convergence"
      ],
@@ -802,7 +808,7 @@
       {
        "name": "bits mod p",
        "kind": "non-example",
-       "statement": "at p = 3 with air in Z/2 the chord difference lies in 2Z, of norm 1 in C_3"
+       "statement": "at p = 3 with air in Z/2 the chord difference lies in 2Z, which can have norm 1 in C_3 (as 2 does)"
       }
      ]
     },
