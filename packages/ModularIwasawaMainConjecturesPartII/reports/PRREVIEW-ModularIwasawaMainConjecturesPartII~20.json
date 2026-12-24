@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ModularIwasawaMainConjecturesPartII~20",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "ModularIwasawaMainConjecturesPartII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 3,
+  "notes": "incremental re-review of 1 changed lines since 70f8b4d: the line is core = true in metadata.toml, brought by a merge of main and correct for math.NT; no statement, section or Lean declaration changed. Checked: the previous two format notes (both still open, written again) and the previous question (settled by the description's entry for §8.7a); scope check made in full with venues verified (Annals 203, Astérisque 295, Inventiones 103, Crelle 2011); the contract citation of AutomorphicGaloisRepresentationsPartII §AG2.0.4 resolved on main with a computed witness (a_5 = -2 for y^2 = x^3 - x); dependency check 0 problems, section check 0 findings, elaboration clean (no declarations), all automatic checks passed. No seeded-sample target lies in a changed passage. The fingerprint report was not available, so the record's kinds are not judged.",
+  "text": "440961b631915b48",
+  "supplier_gaps": "add"
+ }
+}
