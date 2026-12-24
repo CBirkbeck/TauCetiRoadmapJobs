@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PeriodsAndSpecialValues~36",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "PeriodsAndSpecialValues",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "incremental re-review of 97 changed lines since 70f8b4d; all of them come from the merge of main (PS.8.4 uniqueness statement with OrthogonalTamagawaAndLatticeMass §0.3, new PS.9.24, a Nikulin reference, progress and status files, core = true); the pull request's own text (PS.1.9 and its citations) is unchanged. Checked: Nikulin Proposition 1.14.1, Theorems 1.14.2 and 1.14.4 at their printed pages; nine supplier citations of the changed sections resolved at this head; the Beilinson–Soulé, Ext and rank computations of PS.9.24; the seeded sample lies outside the changed passages; scope check made in full (mainstream); dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 13 sorry warnings only; the worker's automatic checks all passed. Two format notes carried, none blocking.",
+  "text": "440961b631915b48",
+  "supplier_gaps": "add"
+ }
+}
