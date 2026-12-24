@@ -214,7 +214,7 @@
      "id": "1.18",
      "kind": "theorem",
      "name": "fresh_sector_station",
-     "statement": "For every number field F, scene S, costs C over (S, F), chart a of S on iota, sector K with any cutting forms and finite nonempty A, the fresh sector station x on K with alphabet A (PressureLawsAndTaggedPacketsPartIV 5.11: the crown reel of the normals of K promoted to a ready reel) has the identity of type K, e(x) = mass(K) log #A and ht(x) = 0; no kit, estate or world rules. The facts belong in PressureLawsAndTaggedPacketsPartIV Layer 5 beside its 5.11, whose clause (a) is their case for the desk of a kit with an estate.",
+     "statement": "For every number field F, scene S, costs C over (S, F), chart a of S on iota, sector K with any cutting forms and finite nonempty A, the fresh sector station x on K with alphabet A (PressureLawsAndTaggedPacketsPartIV 5.11: the crown reel of the normals of K promoted to a ready reel) has the identity of type K, e(x) = mass(K) log #A and ht(x) = 0; no kit, estate or world rules. The facts belong in PressureLawsAndTaggedPacketsPartIV Layer 5 beside its 5.11, whose clause (b) is their case for the desk of a kit with an estate, and clause (a) the same under the world rules.",
      "hypotheses": [
       "F a number field, S a scene, C costs over (S, F)",
       "a a chart of S on the Euclidean space of iota",
@@ -597,7 +597,7 @@
      "id": "4.14",
      "kind": "definition",
      "name": "Problem",
-     "statement": "(a) Activation problems and ranges. (b) Scalar certificates, validity at M, claim, scalar activation. (c) Matrix certificates: grouping, specification, blocks with boxes bx, by, bz, validity at M, claim, activation. (d) Chunks, wet rates, payoffs and fleets. (e) Knots knot_i = (i + 1/2) w/n - w/2 and tangents 2cz - c^2: bound and cover for w > 0, separation, uniqueness and the unique maximiser for every w.",
+     "statement": "(a) Activation problems and ranges. (b) Scalar certificates, validity at M, claim, scalar activation. (c) Matrix certificates: grouping, specification, blocks with boxes bx, by, bz, validity at M, claim, activation. (d) Chunks, wet rates, payoffs and fleets are those of ActivationOfProjectedProductsPartIII 2.18 (cited, not restated). (e) Knots knot_i = (i + 1/2) w/n - w/2 and tangents 2cz - c^2: bound and cover for w > 0, separation, uniqueness and the unique maximiser for every w.",
      "hypotheses": [
       "iota finite",
       "n >= 1 in (e)"
@@ -608,6 +608,7 @@
      },
      "prerequisites": [
       "roadmap:PressureLawsAndTaggedPacketsPartIV §5.10",
+      "roadmap:ActivationOfProjectedProductsPartIII §2.18",
       "mathlib:Nat.floor",
       "mathlib:abs_sub_abs_le_abs_sub"
      ],
@@ -813,26 +814,28 @@
    "what": "environments, charts, chart prices, leads, traces, feet, appending and liveness, entropy at a foot, permutations of roots and seats"
   },
   {
+   "roadmap": "ActivationOfProjectedProductsPartIII",
+   "sections": [
+    "§2.18"
+   ],
+   "what": "chunks with their slots and entries, wet rates, payoffs and fleets (4.14(d))"
+  },
+  {
    "roadmap": "ConvexAnalysisAndDuality",
    "sections": [
-    "§1.5",
-    "§1.6"
+    "Layer 1"
    ],
-   "what": "the two sections this roadmap adds to Layer 1: Fourier-Motzkin elimination and cuts of a convex body by hyperplanes"
+   "what": "the two sections this roadmap adds at the end of Layer 1, with the next free ids of that layer: Fourier-Motzkin elimination and, after it, cuts of a convex body by hyperplanes"
   }
  ],
  "consumers": [
-  {
-   "roadmap": "ActivationOfProjectedProductsPartIII",
-   "what": "4.14(d)"
-  },
   {
    "roadmap": "ActivationOfProjectedProductsPartIV",
    "what": "4.14(a), (c), (d), (e); 4.15(b), (c)"
   },
   {
    "roadmap": "ActivationOfProjectedProductsPartV",
-   "what": "Layers 1-4 and the cuts section added to ConvexAnalysisAndDuality"
+   "what": "1.1(a), (c), 1.2(a), 1.18, 2.6(a), (b), 2.8, 2.9, 3.11(a), 3.12(b), (d), 3.13(a)-(c), 4.14(a)-(e), 4.15, 4.16(a), (b), (c), (e); compares its meshing of a sector with the cuts section added to ConvexAnalysisAndDuality"
   },
   {
    "roadmap": "SimultaneousArithmeticRealization",
@@ -854,7 +857,7 @@
    "neededBy": [
     "3.10"
    ],
-   "detail": "For a real vector space A, a finite-dimensional real vector space B and linear forms F_1, ..., F_n on A x B, the projection {x : exists y, (x, y) in C} of C = {F_i <= 0} is cut out by finitely many forms G_j(., 0), each G_j a nonnegative combination of the F_i vanishing on {0} x B, continuous when the F_i are; hence images under linear maps and sums of polyhedral cones of finite-dimensional real spaces are polyhedral cones. The affine form (a polyhedron {F_i <= b_i} projects to {G_j(., 0) <= c_j}, (G_j, c_j) nonnegative combinations of the (F_i, b_i)) follows by homogenisation, reading the cone statement for F_i(x, y) - b_i t <= 0 at t = 1. Route: one coordinate of B at a time, each a free parameter eliminated by two applications of Tau Ceti TauCeti.setOf_exists_nonneg_add_smul_forall_le_eq. Belongs after ConvexAnalysisAndDuality 1.4 as 1.5.",
+   "detail": "For a real vector space A, a finite-dimensional real vector space B and linear forms F_1, ..., F_n on A x B, the projection {x : exists y, (x, y) in C} of C = {F_i <= 0} is cut out by finitely many forms G_j(., 0), each G_j a nonnegative combination of the F_i vanishing on {0} x B, continuous when the F_i are; hence images under linear maps and sums of polyhedral cones of finite-dimensional real spaces are polyhedral cones. The affine form (a polyhedron {F_i <= b_i} projects to {G_j(., 0) <= c_j}, (G_j, c_j) nonnegative combinations of the (F_i, b_i)) follows by homogenisation, reading the cone statement for F_i(x, y) - b_i t <= 0 at t = 1. Route: one coordinate of B at a time, each a free parameter eliminated by two applications of Tau Ceti TauCeti.setOf_exists_nonneg_add_smul_forall_le_eq. Appended at the end of ConvexAnalysisAndDuality Layer 1, with the next free id of that layer.",
    "needs": "Projection of a polyhedral cone along a finite-dimensional factor, with explicit nonnegative combinations, for a first factor of any dimension.",
    "supplier": "ConvexAnalysisAndDuality",
    "section": "Layer 1: convex sets and cones"
@@ -865,7 +868,7 @@
    "neededBy": [
     "3.11"
    ],
-   "detail": "For a finite-dimensional real vector space V, a closed convex P with nonempty interior and nonconstant affine g_1, ..., g_m, the pieces P_eps = {x in P : eps_i g_i(x) <= 0} have interiors {x in int P : eps_i g_i(x) < 0}, distinct pieces have disjoint interiors, the pieces with nonempty interior cover P, each lies on one side of every hyperplane, and they are convex polyhedra when P is. Route through Mathlib Convex.closure_interior_eq_closure_of_nonempty_interior. Belongs after the elimination section as ConvexAnalysisAndDuality 1.6.",
+   "detail": "For a finite-dimensional real vector space V, a closed convex P with nonempty interior and nonconstant affine g_1, ..., g_m, the pieces P_eps = {x in P : eps_i g_i(x) <= 0} have interiors {x in int P : eps_i g_i(x) < 0}, distinct pieces have disjoint interiors, the pieces with nonempty interior cover P, each lies on one side of every hyperplane, and they are convex polyhedra when P is. Route through Mathlib Convex.closure_interior_eq_closure_of_nonempty_interior. Appended at the end of ConvexAnalysisAndDuality Layer 1 after the elimination section, with the next free id.",
    "needs": "The subdivision of a closed convex body with interior by finitely many hyperplanes into pieces with disjoint interiors covering it.",
    "supplier": "ConvexAnalysisAndDuality",
    "section": "Layer 1: convex sets and cones"
