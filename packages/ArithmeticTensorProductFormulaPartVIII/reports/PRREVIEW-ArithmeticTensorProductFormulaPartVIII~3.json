@@ -1,0 +1,29 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticTensorProductFormulaPartVIII~3",
+  "head": "b5dc50e3b048a0905b0defc6a5e40398a2f9dfa9",
+  "pr": 8092,
+  "folder": "ArithmeticTensorProductFormulaPartVIII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 1,
+  "format_notes": 0,
+  "notes": "incremental re-review of 2 changed lines since 10aee75: the Summary sentence on the speed class checked against 14.2(c), 0.7, 0.8 and Conventions; previous C01 and C02 repaired; title and description checked against the head and the diff against the merge base (one small correction: the fingerprint-change record is not mentioned); dependency check 0 problems, section check 0 findings, sign check 0 problems, Suggested.lean elaborates with no message (no declaration); the outside-folder check on ExpanderGraphsPartII set aside as the pull request's own folder; ArithmeticTensorProductFormulaPartV's open head read for the ownership of 0.7.",
+  "text": "d4c7b9e6317ce598",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "b5dc50e3b048a0905b0defc6a5e40398a2f9dfa9",
+   "head": "b5dc50e3b048a0905b0defc6a5e40398a2f9dfa9",
+   "findings": 1,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "6e301d6950e764d6",
+   "to": "d4c7b9e6317ce598"
+  }
+ }
+}
