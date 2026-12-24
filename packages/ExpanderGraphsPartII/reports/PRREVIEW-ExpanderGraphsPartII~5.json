@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ExpanderGraphsPartII~5",
+  "head": "10aee75afb6a511db11ef7643d1a563d3074b59a",
+  "pr": 8092,
+  "folder": "ExpanderGraphsPartII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 3,
+  "notes": "review of the change against main: 100 changed lines since d8f7601. Checked the added sections 2.1 and 3.3 and their 7 Lean declarations: statements, routes and Checks recomputed, three Checks evaluated in Lean, the consumer's parameters (r = 16, A = 13) tested against the hypotheses of 3.3; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with sorry warnings only; the only automatic failures are TeX scanners on untouched lines of 3.2 (format note). Seeded sample: 2.1 and 3.3 cite no source and were checked as derivations; the other sampled sections are untouched.",
+  "text": "51625059b88e7914",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "10aee75afb6a511db11ef7643d1a563d3074b59a",
+   "head": "b5dc50e3b048a0905b0defc6a5e40398a2f9dfa9",
+   "findings": 1,
+   "lines": 52,
+   "folders": [
+    "ExpanderGraphsPartII"
+   ],
+   "corrections": true,
+   "onto": "e3d477e4500f3b75f1251aa367f739f9191b3106"
+  }
+ }
+}
