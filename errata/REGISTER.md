@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15902 mistakes recorded on the board: 8920 misprints, 4193 errors, 2265 gaps, 524 unparsed bullets.
+15906 mistakes recorded on the board: 8922 misprints, 4194 errors, 2265 gaps, 525 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -532,6 +532,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Unparsed** (HyperkahlerAndQuaternionKahlerGeometryDictionary, #35877 at 18fcf4c, 2026-12-16): Error** in KS15 after (2.42), printed page 18: the source says the circle action on framed monopoles of mass m is non-trivial for 0 < t < 2π/m; it should be for 0 < t < π/m, since at t = π/m the transformation is minus a framed one and −1 acts trivially; affects nothing.
 - **Unparsed** (SymplecticContactAndFloerTopologyDictionary, #41651 at c6c7045, 2026-12-21): Error** in ABE25 at Introduction, printed p. 6, after the k-th normalization condition: the source calls both ellipsoid-envelope functions capacities on all open sets; the upper envelope should be restricted to bounded sets or separately extended; affects a stated result. An unbounded cylinder cannot embed by a global Euclidean symplectomorphism into a bounded ellipsoid, so that envelope is infinite there, contradicting nontriviality.
 - **Unparsed** (NoPatchRuleByDiagonalization, #42076 at 5751f3d, 2026-12-22): Gap** in OAI26lib at D/SeparatorSpec.lean, module header: the header says the block size K is polynomial in the shrink parameter; the term `HasSeparator.assemblyStep` (D/SeparatorConstruction.lean) gives K = 1025^(32768a)·(8a + 1), exponential in a; affects nothing. Source independence: 7 passages compared with 2 sources: the docstrings of D/Near.lean, D/Disk.lean, D/GrammarKnit.lean, D/PhaseALoom.lean, D/Soup.lean and D/GrammarSocket.lean against 1.2, 2.1, 3.3, 3.5 and 3.1; and OAI26 §16 against Scope and ownership. One passage, the §16 sentence of Scope and ownership, shares three runs of 10, 8 and 7 words in the source's order (R01); none else shared. Largest share OAI26lib: 28 of 30 citations (55 file locators); OAI26 2. Contents compared with OAI26lib's folder D: independent. A folder of Lean modules has no chapter order, and the layers follow the Needs lines (readings → maps → values → named statements → assembly). Research link: by the README's Summary and PlanarPricesInPositiveCharacteristic's Conventions, the failure of the patch rule (5.2) is the diagonal step through which PlanarPricesInPositiveCharacteristic (OpenAI collection, 2026; OAI26lib FF/NoPatch.lean) obtains the absence of exact resolutions modulo m and planar dual-test prices in characteristic p. ArithmeticTensorPricesPartII §8.1 obtains, in the dyadic reading, the failure of the two-error crossing rule. This rests on the README and on the supplier texts. Scope: in scope by a maintainers' decision — decision 1 ("Roadmaps whose headline targets and central notions are carried by one of two formal Lean developments"). It meets the tests of published mathematics, personal mathematics and fit for the headlines (patch rule, diagonal, soups, hosts, sockets), all carried by openai/math lean/OAI (Diagonal folder, FF/NoPatch.lean), verified at 25d68c0. Field: combinatorics of tensor networks and circuit complexity, which is mathematics. No author name matches CBirkbeck.
+- **Unparsed** (NonstandardExtensionsAndTransfer, #44570 at 942c40e, 2026-12-24): Misprint** in DGL after Example 2.56, p. 18: the source says the interval is determined by N and N; it should say N and M; affects nothing.
 
 ## A
 
@@ -7349,6 +7350,11 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Corollary 4.10, pp. 27–28: the source says the conclusions hold when the group acts cocompactly on some closed convex subset; it should be require that subset nonempty, since for a parabolic cyclic group the empty set qualifies; affects a stated result. Found by HigherTeichmullerTheoryDictionary (#34715 at 32f0e22, 2026-12-15, claude fable).
 - **Misprint** at §1.1, printed p. 3, and §2.1, printed p. 16: the source says a subset is properly convex if its closure is convex; it should be also ask the subset to be convex, as its use shows; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 5c87d45, 2026-12-14, claude fable).
 
+## DGL
+
+- **Misprint** at Proposition 2.75, proof, p. 21: the source says the family of finite subsets by a condition that the point lies in the whole set; it should be the point lies in the finite subset; affects the proof. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
+- **Misprint** at Theorem 2.46, proof, p. 15: the source says the defined set with bound variable t but the formula in x; it should be use t in the formula; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
+
 ## DHMV24
 
 - **Gap** at Theorem 1.7, printed page 4: the source says the polynomial is that of the Hilbert square under a hypothesis on two classes; it should be read with the remark that K3^[2]-type satisfies that hypothesis, which the theorem does not state; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at f115352, 2026-12-24, claude fable).
@@ -9894,6 +9900,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## GN
 
 - **Error** at Theorem 8.21, p. 52: the source says in a κ-saturated extension every map from a subset of size below κ of an internal set A into an internal set B extends to an internal map A → B; it should be assume B nonempty or A empty, since for A nonempty, B empty and the empty subset no map exists; affects a stated result. Found by NonstandardExtensionsAndTransfer (#44453 at 2d450b4, 2026-12-24, claude fable).
+- **Error** at Theorem 8.21, p. 52: the source says every map from a small subset of an internal set A to an internal set B extends internally; it should be also assume B nonempty or A empty; affects a stated result. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 
 ## GN22
 
