@@ -582,3 +582,4 @@ NoPatchRuleByDiagonalizationPartVI
 NoPatchRuleByDiagonalizationPartX
 ZerosOfEllipticLFunctions
 LocalCertificationOfGraphProperties
+MetricPoincareInequalities
