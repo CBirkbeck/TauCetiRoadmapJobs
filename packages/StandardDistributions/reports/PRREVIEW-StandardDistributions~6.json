@@ -1,0 +1,43 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-StandardDistributions~6",
+  "head": "06f62f951e333d9cf2b4e6228f54d1dfc151f496",
+  "pr": 7877,
+  "folder": "StandardDistributions",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 5,
+  "format_notes": 1,
+  "notes": "review of the change against main: 79 changed lines since 84f9f72. The folder is unchanged since the head the previous review read. Recomputed every statement and Check of the added sections 3.11 and 11.6 (adversarial table with values), opened 13 cited declarations at the pins, reread the consumer's citations at its new head, searched the roadmaps and both libraries for duplicates. Automatic checks all passed; dependency check 0 problems, section check 0 findings, signs 0 problems; Suggested.lean elaborates with sorry as the only warning. The seeded sample lies outside changed text and was not re-read. No filed text.",
+  "text": "839c8d0a5e6ad403",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "06f62f951e333d9cf2b4e6228f54d1dfc151f496",
+   "head": "9ef0e351541f7af81a5a07606d7fd6533ce75bb5",
+   "findings": 4,
+   "lines": 15,
+   "folders": [
+    "StandardDistributions"
+   ],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: The move of §3.11 to the end of Layer 4 as §4.7 has to be made in the same commit as a change to ArithmeticTensorProductFormulaPartII's README.",
+    "where": "ArithmeticTensorProductFormulaPartII's citations of §3.11, changed together with a move to §4.7",
+    "raised": "PRREVIEW-StandardDistributions~6"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C03: A separate pull request revising StandardDistributions has to add a bullet naming §3.11 and §11.6 to the list under **What the pinned library already states.** (README lines 9863–9895).",
+    "where": "a separate pull request revising StandardDistributions' scope list",
+    "raised": "PRREVIEW-StandardDistributions~6"
+   }
+  ]
+ }
+}
