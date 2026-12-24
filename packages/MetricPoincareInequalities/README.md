@@ -88,9 +88,9 @@ Cesàro averaging, edge completion and the zig-zag product.
   Var_π f = 1/4.
 - **Constants.** Constants take values in [0, ∞] (Mathlib's `ℝ≥0∞`): an infimum over the empty
   set is ∞, 1/0 = ∞, 1/∞ = 0 and 0·∞ = 0. A two-map constant is 0 only when its kernel vanishes
-  on X (1.1), so the products of constants in 4.11 and 4.12 never meet 0·∞ unless every constant
-  involved is 0. The statements of Layers 2 and 3 with a Poincaré hypothesis assume it as an
-  inequality Var(g) ≤ K·E(P_μ; g) for all g, with a real K > 0, which involves no infimum.
+  on X (1.1), so the products of constants in 4.11 and 4.12 never meet 0·∞. The statements of
+  Layers 2 and 3 with a Poincaré hypothesis assume it as an inequality Var(g) ≤ K·E(P_μ; g) for
+  all g, with a real K > 0, which involves no infimum.
 - **Permutations.** Sym(V) is the group of permutations of V, Mathlib's `Equiv.Perm`. μ is a
   probability vector on Sym(V), and `P_μ = Σ_σ μ(σ)·permMatrix σ` (the matrix `permKernel` μ),
   so that P_μ(x, y) = μ{σ : σ x = y} (Mathlib's `Equiv.Perm.permMatrix` of σ has the entry 1 at
@@ -221,8 +221,9 @@ Tau Ceti `TauCeti.normAdj`, `TauCeti.isSymm_normAdj`, `TauCeti.normAdj_mem_doubl
 
 ### 1.2 Real and Hilbert targets
 
-Let (Q, π) be as in the Conventions, and p = 2 except in (c). Item (a) assumes that V has at least
-two states; the other items hold for every nonempty V.
+Let (Q, π) be as in the Conventions, and p = 2 except in (c). Item (a), and the last sentence of
+(c), which applies (a) to (P + Pᵀ)/2, assume that V has at least two states; the other statements
+hold for every nonempty V.
 
 (a) If V has at least two states, then for every stochastic Q and positive probability π,
 γ_2(Q, π; ℝ) = 1/γ, where γ is the spectral gap of Q for π (MarkovChainMixing §2.4; Tau Ceti
@@ -242,8 +243,9 @@ symmetric stochastic matrices and L_2); this is `poincareConst_innerProductSpace
 (c) If π is stationary for Q, the adjoint `Q*(x, y) = π(y)Q(y, x)/π(x)` is stochastic, and
 E_p(Q, π; f) = E_p(Q*, π; f) = E_p((Q + Q*)/2, π; f) for every target X, every p > 0 and every f;
 so γ_p(Q, π; X) = γ_p((Q + Q*)/2, π; X), and (Q + Q*)/2 is reversible for π. The same identities
-hold with any kernel K on X in place of d^p. For a doubly stochastic P and π = u, Q* = Pᵀ, and
-γ_2(P; ℝ) is the reciprocal spectral gap of (P + Pᵀ)/2.
+hold with any kernel K on X in place of d^p. For a doubly stochastic P and π = u, Q* = Pᵀ; if V
+has at least two states, then γ_2(P; ℝ) is the reciprocal spectral gap of (P + Pᵀ)/2, by the
+identity above and (a) applied to (P + Pᵀ)/2.
 
 (d) *Two maps.* For an involutive rotation map R with at least one port (ExpanderConstructions
 §1.1), A = A_R its normalised matrix and π = u: γ⁺_2(A; ℝ) = γ⁺_2(A; H) = 1/(1 − λ(R)) for
@@ -294,6 +296,9 @@ the bound and its attainment are `TauCeti.norm_toLp_normAdj_mulVec_le` and
 - On two states let A have off-diagonal entry a ∈ (0, 1]. Then γ_2(A; ℝ) = 1/(2a), λ(A) = |1 − 2a|
   and γ⁺_2(A; ℝ) = 1/(1 − |1 − 2a|): the two constants agree for a ≤ 1/2 and differ for a > 1/2;
   at a = 1 (the swap) they are 1/2 and ∞, as in the Checks of 1.1.
+- On one state, P = (1) is doubly stochastic and every map has Var = 0, so γ_2(P; ℝ) = 0, while
+  (P + Pᵀ)/2 = (1) has the junk spectral gap 0, whose reciprocal is ∞: the last sentence of (c),
+  like (a), needs two states, and the rest of (c) holds there (all energies vanish).
 - K₅ with the labelling of ExpanderConstructions §1.1: λ = 1/4, so γ⁺_2 = 4/3, while the second
   eigenvalue −1/4 gives γ_2 = 4/5.
 - For p = 2, a nonzero Hilbert space H and 0 < σ ≤ 2, (a) and (b) give Λ_H^(2)(σ) = σ^(−1/2) in
@@ -456,8 +461,8 @@ first statement of CATZeroSpaces §3.4 for this finitely supported measure.
 
 - In ℝ, Var(π; f) = 2V*(f) for every f (the identity Σ π(x)π(y)(f x − f y)² = 2Σ π(x)(f x − f̄)²):
   for f = (0, 0, 1) with π = u, V* = 2/9 and Var = 4/9.
-- The star with k legs (k half-lines glued at 0, a complete CAT(0) space) and f the k points at
-  distance 1 from the centre, π = u: V* = 1, attained at the centre, and Var = 4(k − 1)/k, which is
+- The star with k ≥ 2 legs (k half-lines glued at 0, a complete CAT(0) space) and f the k points
+  at distance 1 from the centre, π = u: V* = 1, attained at the centre, and Var = 4(k − 1)/k, which is
   8/3 for k = 3 and tends to 4: the constant 4 cannot be lowered, and 2V* ≤ Var can be strict. At a
   point at distance r from the centre, G = 1 + (2(k − 2)/k)·r + r² ≥ V* + r² (exact on the grid of
   tenths of [0, 3] for k ≤ 5).
@@ -834,7 +839,8 @@ walk; the lazy walk of a rotation of ℤ/3; complete CAT(0) spaces as barycentri
 ### Dependencies
 
 3.8 uses 1.1, 1.3 and ComparisonOfMarkovChains §§1.1 and 1.2; 3.9 uses 1.1, 1.3, 2.4, 2.5, 2.6 and
-2.7; 3.10 uses 1.1 and CATZeroSpaces §§3.2 and 3.4.
+2.7; 3.10 uses 1.1 and CATZeroSpaces §§3.2 and 3.4. 3.8 names ComparisonOfMarkovChains §§1.3 and
+1.4, and 3.10 names OptimalTransport §3.1, for comparison only.
 
 ## Layer 4: graph products and their iteration
 
@@ -969,9 +975,10 @@ Cauchy–Schwarz inequality).
   normalised matrix A_R², and γ⁺(S; K) = 1 when K does not vanish: the bound for the derandomized
   square is an equality.
 
-*Needs:* §§1.1 and 1.2; ExpanderConstructions §§1.1, 3.1 and 3.2; Tau Ceti `TauCeti.zigZag`,
-`TauCeti.zigZagBound`, `Equiv.Perm.normAdj_zigZag`, `TauCeti.normAdj`, `TauCeti.adjCount`; Mathlib
-`Matrix.kronecker`, `Equiv.Perm.permMatrix`, `Finset.sum_mul_sq_le_sq_mul_sq`.
+*Needs:* §1.1; §1.2 (for the Checks); ExpanderConstructions §§1.1, 3.1 and 3.2; Tau Ceti
+`TauCeti.zigZag`, `TauCeti.zigZagBound`, `Equiv.Perm.normAdj_zigZag`, `TauCeti.normAdj`,
+`TauCeti.adjCount`; Mathlib `Matrix.kronecker`, `Equiv.Perm.permMatrix`,
+`Finset.sum_mul_sq_le_sq_mul_sq`.
 
 *Status:* T1.
 
@@ -999,8 +1006,9 @@ statement.
 
 (b) For complete CAT(0) X and K = d_X², the hypothesis of (a) holds with ε = 1 and C = 4c₀ for
 every t ≥ 2, with c₀ of 3.10(b). So for a class of complete CAT(0) spaces and a base multigraph
-G_0 with γ⁺(G_0; X) ≤ γ for all X in the class, (a) with t ≥ max(2, 8c₀γ²) and m ≥ t·d^(2(t−1))
-gives γ⁺(F_j; X) ≤ 8c₀γ² for all j and all X in the class. No base multigraph is constructed here.
+G_0 with γ⁺(G_0; X) ≤ γ for all X in the class, (a) with t ≥ max(2, 8c₀γ²) (that is, t ≥ 8c₀γ²,
+as c₀ ≥ 1 and γ ≥ 1) and m ≥ t·d^(2(t−1)) gives γ⁺(F_j; X) ≤ 8c₀γ² for all j and all X in the
+class. No base multigraph is constructed here.
 
 Route. (a) Induction (MN14, proof of Lemma 4.1, pp. 20–21): F_j is d²-regular, so 𝒜_t(F_j) has
 degree t·d^(2(t−1)), between 2 and m; so C_m(𝒜_t(F_j)) is m-regular (1.3(c)(iii) applies, with
@@ -1069,31 +1077,37 @@ products and their iteration.
 
 Left to other roadmaps and to the libraries:
 
-- MarkovChainMixing owns the transition matrix (2.1), the Dirichlet form, the spectral gap, the
-  Poincaré inequality for real functions, the eigenvalue characterisation, the lazy kernel and the
-  comparison of spectral gaps (2.4). 1.2 identifies the constant for real targets with the
-  reciprocal of that gap, the factor 2 between the normalisations being written in the
-  Conventions; nothing of 2.4 there is restated.
-- ComparisonOfMarkovChains owns paths, flows and edge loads (1.1), the comparison of Dirichlet
-  forms (1.2), its consequence for spectral gaps (1.3) and the canonical-path bound (1.4). 3.8(a)
-  above is the statement of its 1.2 with a distance in place of |f(y) − f(x)|, with the same flows
-  and the same route; the p-load of 3.8(a) is its edge load with |Γ|^(p−1) in place of |Γ|.
+- MarkovChainMixing owns the transition matrix (MarkovChainMixing §2.1), the Dirichlet form, the
+  spectral gap, the Poincaré inequality for real functions, the eigenvalue characterisation, the
+  lazy kernel and the comparison of spectral gaps (MarkovChainMixing §2.4). 1.2 identifies the
+  constant for real targets with the reciprocal of that gap, the factor 2 between the
+  normalisations being written in the Conventions; nothing of MarkovChainMixing §2.4 is restated
+  there.
+- ComparisonOfMarkovChains owns paths, flows and edge loads (ComparisonOfMarkovChains §1.1), the
+  comparison of Dirichlet forms (ComparisonOfMarkovChains §1.2), its consequence for spectral gaps
+  (ComparisonOfMarkovChains §1.3) and the canonical-path bound (ComparisonOfMarkovChains §1.4).
+  3.8(a) above is the statement of ComparisonOfMarkovChains §1.2 with a distance in place of
+  |f(y) − f(x)|, with the same flows and the same route; the p-load of 3.8(a) is its edge load
+  with |Γ|^(p−1) in place of |Γ|.
 - ExpanderConstructions owns rotation maps, adjacency counts, normalised matrices and their
-  realisation (1.1), the spectral parameter (1.2), powers and tensor products (2.1, 2.2), the
-  zig-zag and replacement products with their spectral bounds (3.1, 3.2) and the explicit family
-  (4.1). Layer 4 above uses its products and states the nonlinear counterparts; 4.12 is the
-  analogue of its 4.1 with Cesàro averages in place of squares. ExpanderGraphs owns expander
-  families of regular graphs and their spectral characterisation (1.2, 2.2), the scalar
-  counterparts of Layers 3 and 4.
+  realisation (ExpanderConstructions §1.1), the spectral parameter (ExpanderConstructions §1.2),
+  powers and tensor products (ExpanderConstructions §§2.1 and 2.2), the zig-zag and replacement
+  products with their spectral bounds (ExpanderConstructions §§3.1 and 3.2) and the explicit
+  family (ExpanderConstructions §4.1). Layer 4 above uses its products and states the nonlinear
+  counterparts; 4.12 is the analogue of ExpanderConstructions §4.1 with Cesàro averages in place
+  of squares. ExpanderGraphs owns expander families of regular graphs and their spectral
+  characterisation (ExpanderGraphs §§1.2 and 2.2), the scalar counterparts of Layers 3 and 4.
 - CATZeroSpaces owns the CN inequality and its equivalence with the geodesic definition on
-  complete spaces (1.1), Reshetnyak's inequality (1.3), the minimisers of midpoint strongly convex
-  functions with the variance inequality (3.2), barycentres (3.4) and L² products (6.1); Layer 2
-  and 3.10 use them and restate none.
-- OptimalTransport owns couplings and Wasserstein distances of measures on measurable spaces (0.1,
-  3.1 there). 3.10 above uses only the finite form for finitely supported probabilities, which
-  agrees with that distance when the points of the space are measurable.
-- HarmonicMapsDictionary (Layer 1 and 2.3 there) treats energies of maps from Riemannian domains
-  into metric spaces and harmonic maps into Hadamard spaces, another setting, not compared here.
+  complete spaces (CATZeroSpaces §1.1), Reshetnyak's inequality (CATZeroSpaces §1.3), the
+  minimisers of midpoint strongly convex functions with the variance inequality (CATZeroSpaces
+  §3.2), barycentres (CATZeroSpaces §3.4) and L² products (CATZeroSpaces §6.1); Layer 2 and 3.10
+  use them and restate none.
+- OptimalTransport owns couplings and Wasserstein distances of measures on measurable spaces
+  (OptimalTransport §§0.1 and 3.1). 3.10 above uses only the finite form for finitely supported
+  probabilities, which agrees with that distance when the points of the space are measurable.
+- HarmonicMapsDictionary (HarmonicMapsDictionary Layer 1 and HarmonicMapsDictionary §2.3) treats
+  energies of maps from Riemannian domains into metric spaces and harmonic maps into Hadamard
+  spaces, another setting, not compared here.
   Tau Ceti's `MeasureTheory.Measure.poincareConstant` is the Poincaré constant of a measure on a
   normed space for smooth functions, another object.
 - Mathlib provides finite sums and reindexing, the Cauchy–Schwarz and power-mean inequalities,
@@ -1213,8 +1227,8 @@ type, embeddings, and products of a small expander with a large graph other than
   Theorem 3.2; Lemma 4.1, pp. 20–21; Proposition 8.1, p. 60; §8.2, pp. 62–64; §8.3 with
   Corollary 8.4, p. 65; §8.4 and Proposition 8.10, pp. 67–68.
 - [MNB] Manor Mendel and Assaf Naor, *Spectral calculus and Lipschitz extension for barycentric
-  metric spaces*, Analysis and Geometry in Metric Spaces 1, 163–199, doi 10.2478/agms-2013-0003;
-  cited by the numbers and pages of arXiv:1301.3963v2: §1.2 and Definitions 1.3–1.4, p. 4; the
+  metric spaces*, Analysis and Geometry in Metric Spaces 1 (2013), 163–199,
+  doi 10.2478/agms-2013-0003; cited by the numbers and pages of arXiv:1301.3963v2: §1.2 and Definitions 1.3–1.4, p. 4; the
   barycentric constants of complete CAT(0) spaces, the two-point definition of CAT(0) and
   Theorem 1.5, p. 5; Theorem 1.7, p. 6; Theorem 1.8, Corollary 1.9 and Theorem 1.10, p. 7; §§3–4
   with Lemmas 4.2–4.3.
