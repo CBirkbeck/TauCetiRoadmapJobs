@@ -1,0 +1,1561 @@
+{
+ "roadmap": "MetricPoincareInequalities",
+ "title": "Metric Poincaré inequalities",
+ "parent": null,
+ "summary": "Poincaré inequalities for maps from the states of a finite Markov chain into a metric space (nonlinear spectral gaps): the Poincaré and two-map constants, their values for real and Hilbert targets and their calculus; midpoint averaging in CN spaces under a Poincaré inequality, Jensen's inequality along lazy walks and the cost of consensus; comparison through flows, products of chains, powers, lazy walks and the spectral calculus of Mendel and Naor; tensor, zig-zag, replacement and derandomized products and their iteration. Written for SamplingFromExpandingNets (and its Part II), towards three results reached from named inputs: zeros of elliptic L-functions on the central line (ZerosOfEllipticLFunctions), rank equal to the order of vanishing (RankAndOrderOfVanishing) and finite Tate–Shafarevich groups (TateShafarevichFiniteness).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Poincaré constants",
+   "targets": [
+    {
+     "id": "1.1.a",
+     "kind": "definition",
+     "name": "MetricPoincare.poincareConst",
+     "statement": "γ_p(Q, π; X) ∈ [0, ∞] is the infimum of the reals γ ≥ 0 with Var_p(π; f) ≤ γ·E_p(Q, π; f) for every f : V → X (∞ if none), where Var_p(π; f) = Σ π(x)π(y) d(f x, f y)^p and E_p(Q, π; f) = Σ π(x)Q(x, y) d(f x, f y)^p.",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "X a pseudometric space",
+      "p > 0 real"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "(1)–(3), p. 2 (with π = u); NS Definition 4.3, p. 12; KT Definition 1.1, p. 1"
+     },
+     "prerequisites": [
+      "mathlib:Matrix.rowStochastic",
+      "mathlib:Finset.sum"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.pairEnergy",
+       "role": "definition",
+       "statement": "Var_K(π; f) = Σ_(x,y) π(x)π(y) K(f x, f y)"
+      },
+      {
+       "name": "MetricPoincare.kernelEnergy",
+       "role": "definition",
+       "statement": "E_K(Q, π; f) = Σ_(x,y) π(x)Q(x, y) K(f x, f y)"
+      },
+      {
+       "name": "MetricPoincare.poincareConst_attained",
+       "role": "theorem",
+       "statement": "if γ_p < ∞ then Var_p ≤ γ_p·E_p for every f"
+      },
+      {
+       "name": "MetricPoincare.poincareConst_le",
+       "role": "theorem",
+       "statement": "a real γ ≥ 0 admissible for every f bounds γ_p"
+      },
+      {
+       "name": "MetricPoincare.poincareConst_eq_zero_iff",
+       "role": "theorem",
+       "statement": "γ_p = 0 iff Var_p(π; f) = 0 for every f"
+      }
+     ],
+     "tests": [
+      {
+       "name": "resampling",
+       "kind": "computation",
+       "statement": "For Π(x, y) = π(y), E_p(Π, π; f) = Var_p(π; f), so γ_p = 1 when some f has Var_p > 0; a factor 1/2 on the energy alone would give 2."
+      },
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "γ_p(I, π; X) = ∞ when V has two states and X two points at positive distance; 0 when X is a point."
+      },
+      {
+       "name": "transpositions",
+       "kind": "computation",
+       "statement": "μ uniform on transpositions of n ≥ 2 points: E(P_μ; f) = (2/(n − 1))Var(f) (exact, n ≤ 6), so γ_2 = (n − 1)/2 for every X with two points at positive distance."
+      },
+      {
+       "name": "swap",
+       "kind": "non-example",
+       "statement": "Swap on two states: γ_2 = 1/2 but γ⁺_2 = ∞ (f = (a, b), g = (b, a))."
+      }
+     ]
+    },
+    {
+     "id": "1.1.b",
+     "kind": "definition",
+     "name": "MetricPoincare.twoMapPoincareConst",
+     "statement": "γ⁺_p(Q, π; X) is the infimum of the γ ≥ 0 with Σ π(x)π(y) d(f x, g y)^p ≤ γ Σ π(x)Q(x, y) d(f x, g y)^p for all f, g : V → X; γ_p ≤ γ⁺_p.",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "X a pseudometric space",
+      "p > 0"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "(6)–(7), p. 5"
+     },
+     "prerequisites": [
+      "target:1.1.a"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.poincareConst_le_twoMapPoincareConst",
+       "role": "theorem",
+       "statement": "γ_p ≤ γ⁺_p (take g = f)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.1.c",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_instances",
+     "statement": "(i) For symmetric stochastic A and π = u, γ_p(A; X), γ⁺_p(A; X) are MN14's γ(A, d^p), γ₊(A, d^p). (ii) For an involutive rotation map R with ≥ 1 port, A_G = normAdj R is symmetric stochastic and the constants of G are those of A_G. (iii) For a weighted graph m (symmetric, m(x) > 0), π(x) = m(x)/Σ m, Q(x, y) = m(x, y)/m(x) is stochastic and reversible for π and KT's λ(G, X) = 1/γ_2(Q, π; X). (iv) For p ≥ 2, NS's Λ_X^(p)(σ)^p = sup γ_p(Q, π; X) over finite irreducible chains reversible for π with spectral gap ≥ σ.",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "X pseudometric",
+      "p > 0; p ≥ 2 in (iv)"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "(3), p. 2, and (7), p. 5; KT Definition 1.1, p. 1; NS Definition 4.3, p. 12"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.b",
+      "roadmap:ExpanderConstructions §1.1",
+      "roadmap:MarkovChainMixing §2.4",
+      "tauceti:TauCeti.normAdj",
+      "tauceti:TauCeti.isSymm_normAdj",
+      "tauceti:TauCeti.normAdj_mem_doublyStochastic"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1.d",
+     "kind": "definition",
+     "name": "MetricPoincare.poincareConstKernel",
+     "statement": "The same definitions with a symmetric kernel K : X × X → [0, ∞) in place of d^p give γ(Q, π; K) and γ⁺(Q, π; K); γ_p = γ(·; d^p). For nonempty X, γ⁺(Q, π; K) = 0 iff K vanishes, and otherwise γ⁺ ≥ 1.",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "K symmetric, nonnegative"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "(3), p. 2, and (7), p. 5"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.b"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.one_le_twoMapPoincareConst",
+       "role": "theorem",
+       "statement": "if K(a, b) > 0 for some a, b then 1 ≤ γ⁺(Q, π; K)"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "1.2.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_real_eq_inv_spectralGap",
+     "statement": "If V has ≥ 2 states: γ_2(Q, π; ℝ) = (spectralGap of the kernel of Q for π)⁻¹ in ℝ≥0∞ (1/0 = ∞); if Q is irreducible and reversible for π it is 1/(1 − l₂), l₂ the greatest eigenvalue of Q other than 1.",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "Nontrivial V"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "(1), p. 2"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "roadmap:MarkovChainMixing §2.1",
+      "roadmap:MarkovChainMixing §2.4",
+      "tauceti:ProbabilityTheory.Kernel.spectralGap",
+      "tauceti:ProbabilityTheory.Kernel.dirichletForm",
+      "tauceti:ProbabilityTheory.Kernel.transitionMatrix",
+      "tauceti:ProbabilityTheory.Kernel.IsReversible.isGreatest_spectrum_diff_one",
+      "tauceti:Matrix.rowStochastic.toKernel",
+      "mathlib:ProbabilityTheory.variance"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.pairEnergy_real_eq_two_mul_variance",
+       "role": "theorem",
+       "statement": "Var(π; f) = 2·Var[f; π] for a probability π"
+      },
+      {
+       "name": "MetricPoincare.kernelEnergy_real_eq_two_mul_dirichletForm",
+       "role": "theorem",
+       "statement": "E(Q, π; f) = 2·dirichletForm"
+      }
+     ],
+     "tests": [
+      {
+       "name": "six_cycle",
+       "kind": "computation",
+       "statement": "The 6-cycle walk (1/2, 9/20, 1/20) and its symmetrisation have equal energies (1/6 at an indicator, 5/2 at f(x) = x), and γ_2 = 4."
+      }
+     ]
+    },
+    {
+     "id": "1.2.b",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_innerProductSpace",
+     "statement": "For every real inner product space H ≠ 0, γ_2(Q, π; H) = γ_2(Q, π; ℝ).",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "Nontrivial V",
+      "[InnerProductSpace ℝ H] [Nontrivial H]"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "(2), p. 2"
+     },
+     "prerequisites": [
+      "target:1.2.a",
+      "target:1.3.a",
+      "mathlib:stdOrthonormalBasis",
+      "mathlib:OrthonormalBasis.sum_sq_inner_right"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.c",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_symmetrize",
+     "statement": "If π is stationary for Q, Q*(x, y) = π(y)Q(y, x)/π(x) is stochastic, E_p(Q, π; f) = E_p(Q*, π; f) = E_p((Q + Q*)/2, π; f) for every X, p, f (and every kernel K), so γ_p(Q, π; X) = γ_p((Q + Q*)/2, π; X), a kernel reversible for π; for doubly stochastic P and π = u, Q* = Pᵀ.",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "π stationary for Q"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "(1)–(2), p. 2 (the symmetric case); the reduction is proved here"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.d",
+     "kind": "theorem",
+     "name": "MetricPoincare.twoMapPoincareConst_normAdj",
+     "statement": "For an involutive rotation map R with ≥ 1 port and π = u: γ⁺_2(normAdj R; ℝ) = γ⁺_2(normAdj R; H) = 1/(1 − secondEigenvalue R) for every real inner product space H ≠ 0.",
+     "hypotheses": [
+      "R : V × P → V × P involutive",
+      "Nonempty P",
+      "Nontrivial V",
+      "H ≠ 0"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "(6), p. 5 (symmetric stochastic matrices, L_2)"
+     },
+     "prerequisites": [
+      "target:1.2.d_prime",
+      "roadmap:ExpanderConstructions §1.1",
+      "roadmap:ExpanderConstructions §1.2",
+      "tauceti:TauCeti.secondEigenvalue",
+      "tauceti:TauCeti.norm_toLp_normAdj_mulVec_le",
+      "tauceti:TauCeti.isGreatest_secondEigenvalue"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K5",
+       "kind": "computation",
+       "statement": "K₅: λ = 1/4, γ⁺_2 = 4/3, while γ_2 = 4/5 (second eigenvalue −1/4)."
+      }
+     ]
+    },
+    {
+     "id": "1.2.d_prime",
+     "kind": "theorem",
+     "name": "MetricPoincare.twoMapPoincareConst_real_eq",
+     "statement": "For a symmetric stochastic A on V, with λ(A) = sup{|xᵀAx| : Σ x = 0, xᵀx ≤ 1}: γ⁺_2(A; ℝ) = γ⁺_2(A; H) = 1/(1 − λ(A)) for every real inner product space H ≠ 0.",
+     "hypotheses": [
+      "A symmetric, A ∈ doublyStochastic",
+      "Nontrivial V",
+      "H ≠ 0"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "λ(A) and (6), p. 5"
+     },
+     "prerequisites": [
+      "target:1.1.b",
+      "target:1.2.b",
+      "mathlib:ContinuousLinearMap.norm_eq_iSup_rayleighQuotient",
+      "mathlib:stdOrthonormalBasis"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.absSecondEigenvalue",
+       "role": "definition",
+       "statement": "λ(A) = sSup {|xᵀ A x| : Σ x = 0, Σ x² ≤ 1}"
+      },
+      {
+       "name": "MetricPoincare.abs_inner_le_absSecondEigenvalue",
+       "role": "theorem",
+       "statement": "|⟨x, A y⟩| ≤ λ(A)‖x‖‖y‖ for x, y of sum 0"
+      },
+      {
+       "name": "MetricPoincare.absSecondEigenvalue_normAdj",
+       "role": "theorem",
+       "statement": "λ(normAdj R) = secondEigenvalue R"
+      }
+     ],
+     "tests": [
+      {
+       "name": "two_state",
+       "kind": "non-example",
+       "statement": "Two states, off-diagonal a: γ_2 = 1/(2a), γ⁺_2 = 1/(1 − |1 − 2a|); equal for a ≤ 1/2, different for a > 1/2."
+      }
+     ]
+    },
+    {
+     "id": "1.3.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_le_of_isometry",
+     "statement": "Isometric φ : Y → X gives γ_p(Y) ≤ γ_p(X); c·d_Y ≤ d_X(φ·, φ·) ≤ C·d_Y gives γ_p(Y) ≤ (C/c)^p γ_p(X); scaling d does not change γ_p; γ_p(Completion X) = γ_p(X); the same for γ⁺_p.",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "p > 0",
+      "0 < c ≤ C"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "(3), p. 2 (definition); proved here"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.b",
+      "mathlib:UniformSpace.Completion",
+      "mathlib:UniformSpace.Completion.dist_eq",
+      "mathlib:UniformSpace.Completion.denseRange_coe"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "rationals",
+       "kind": "compatibility",
+       "statement": "γ_2(Q, π; ℚ) = γ_2(Q, π; ℝ), computed by 1.2(a)."
+      }
+     ]
+    },
+    {
+     "id": "1.3.b",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_piLp",
+     "statement": "For p ≥ 1 and nonempty X_i, γ_p(Q, π; PiLp p X) = max_i γ_p(Q, π; X_i) (and for WithLp p (X × Y)); the CAT(0) spaces with γ_2 ≤ K are closed under L² products.",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "1 ≤ p",
+      "each X_i nonempty"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "(3), p. 2 (definition); proved here"
+     },
+     "prerequisites": [
+      "target:1.3.a",
+      "mathlib:PiLp",
+      "mathlib:PiLp.dist_eq_sum",
+      "mathlib:WithLp.prod_dist_eq_add",
+      "roadmap:CATZeroSpaces §6.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3.c",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_le_of_dominate",
+     "statement": "If E_p(Q′, π′; f) ≤ A·E_p(Q, π; f) and Var_p(π; f) ≤ B·Var_p(π′; f) for all f (A, B > 0) then γ_p(Q, π) ≤ A·B·γ_p(Q′, π′). (i) Same π, Q′ ≤ cQ off the diagonal: γ_p(Q) ≤ c·γ_p(Q′). (ii) γ_p((1 − a)I + aQ) = γ_p(Q)/a for 0 < a ≤ 1; for γ⁺ only ≤. (iii) G_1 ⊆ G_2 regular of degrees 1 ≤ d_1 ≤ d_2: γ(G_2) ≤ (d_2/d_1)γ(G_1); the D-edge completion (counts m·adjCount + r·I, D = md + r, 0 ≤ r < d, 2 ≤ d ≤ D) has γ(C_D(G)) ≤ 2γ(G); both for every kernel and for γ⁺.",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "(Q′, π′) a second kernel and positive probability"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "Lemma 2.7, Definition 2.8 and Lemma 2.9, p. 18"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "target:1.1.d",
+      "roadmap:MarkovChainMixing §2.4",
+      "tauceti:TauCeti.adjCount"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.edgeCompletionCount",
+       "role": "definition",
+       "statement": "C_D(A) = m·A + r·1 for D = m·d + r, 0 ≤ r < d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "lazy_swap",
+       "kind": "computation",
+       "statement": "(I + S)/2 = Π on two states: γ_2 = 2·(1/2) = 1."
+      },
+      {
+       "name": "lazy_twomap",
+       "kind": "non-example",
+       "statement": "γ⁺_2(S) = ∞ but γ⁺_2((I + S)/2) = 1: laziness does not scale γ⁺, and Π ≤ (1/2)S off the diagonal does not give γ⁺(S) ≤ (1/2)γ⁺(Π)."
+      },
+      {
+       "name": "edge_completion",
+       "kind": "computation",
+       "statement": "4-cycle, D = 5: counts 2·adjCount + I, A_(C_5)(x, x ± 1) = 2/5 ≥ 1/4."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Targets with the CN inequality",
+   "targets": [
+    {
+     "id": "2.4",
+     "kind": "definition",
+     "name": "MetricPoincare.IsCNMidpoint",
+     "statement": "m : X → X → X is a CN midpoint map if d(z, m(a, b))² ≤ (d(z, a)² + d(z, b)²)/2 − d(a, b)²/4 for all a, b, z.",
+     "hypotheses": [
+      "X a pseudometric space"
+     ],
+     "locator": {
+      "source": "MNB",
+      "where": "p. 5 (CAT(0) spaces as those with a barycentre map satisfying (4) with p = 2 and K = 1 for measures on two points, which for (δ_a + δ_b)/2 is (CN)); proved here"
+     },
+     "prerequisites": [
+      "roadmap:CATZeroSpaces §1.1",
+      "tauceti:TauCeti.IsCATZeroSpace"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "linfty",
+       "kind": "non-example",
+       "statement": "ℓ^∞ plane with (a + b)/2: midpoint convexity holds, (CN) fails at a = (0,0), b = (2,0), z = (1,1) (1 ≤ 0)."
+      },
+      {
+       "name": "three_points",
+       "kind": "non-example",
+       "statement": "Three points at mutual distance 1: Var = V* = 2/3, so no CN midpoint map exists."
+      }
+     ]
+    },
+    {
+     "id": "2.4.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.isCNMidpoint_of_isCATZeroSpace",
+     "statement": "A CAT(0) space is a CN space with m(a, b) the time-1/2 point of chosen geodesic segments; a complete CN space is CAT(0); subsets closed under m and L² products of CN spaces are CN spaces; ℚ and dyadic points with (a + b)/2.",
+     "hypotheses": [
+      "X pseudometric"
+     ],
+     "locator": {
+      "source": "MNB",
+      "where": "p. 5 (complete CAT(0) spaces); CATZeroSpaces §1.1; proved here"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:CATZeroSpaces §1.1",
+      "tauceti:TauCeti.IsCATZeroSpace",
+      "tauceti:TauCeti.IsGeodesicSpace",
+      "tauceti:TauCeti.IsGeodesicSegment.dist_apply_apply_midpoint",
+      "tauceti:TauCeti.IsGeodesicSegment.dist_apply_midpoint_apply",
+      "mathlib:WithLp.prod_dist_eq_add"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4.b",
+     "kind": "theorem",
+     "name": "MetricPoincare.IsCNMidpoint.dist_eq_half",
+     "statement": "m(a, b) is a metric midpoint of a, b and every metric midpoint m′ has d(m(a, b), m′) = 0; d(m(a, b), m(b, a)) = 0, d(m(a, a), a) = 0.",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)"
+     ],
+     "locator": {
+      "source": "MNB",
+      "where": "p. 5 (barycentres of two points); CATZeroSpaces §1.1, first step of (ii) ⇒ (i)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "roadmap:CATZeroSpaces §1.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4.c",
+     "kind": "theorem",
+     "name": "MetricPoincare.IsCNMidpoint.dist_sq_midpoint_le",
+     "statement": "For every z, y ↦ d(z, y)² is midpoint convex for m.",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)"
+     ],
+     "locator": {
+      "source": "MNB",
+      "where": "p. 5 (the two-point form of CAT(0)); proved here"
+     },
+     "prerequisites": [
+      "target:2.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.4.d",
+     "kind": "theorem",
+     "name": "MetricPoincare.frechetVariance_le_pairEnergy",
+     "statement": "V*(f) = inf_z Σ π(x) d(z, f x)² satisfies V* ≤ Var ≤ 4V* in every pseudometric space and 2V* ≤ Var in every CN space; in a complete CAT(0) space the infimum is attained at b with Σ π d(z, f·)² ≥ V* + d(z, b)², and b is a Fréchet barycentre of Σ π(x)δ_(f x) when open sets are measurable.",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "X pseudometric; CN or complete CAT(0) where stated"
+     ],
+     "locator": {
+      "source": "MNB",
+      "where": "p. 5 (complete CAT(0) spaces are 2-barycentric with constant 1: the variance inequality); proved here"
+     },
+     "prerequisites": [
+      "target:2.4.b",
+      "roadmap:CATZeroSpaces §3.2",
+      "roadmap:CATZeroSpaces §3.4",
+      "tauceti:TauCeti.IsFrechetBarycenter",
+      "tauceti:TauCeti.frechetPower"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.frechetVariance",
+       "role": "definition",
+       "statement": "V*(f) = ⨅ z, Σ_x π x * dist z (f x) ^ 2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "real",
+       "kind": "computation",
+       "statement": "ℝ: Var = 2V*; f = (0, 0, 1), π = u: V* = 2/9, Var = 4/9."
+      },
+      {
+       "name": "star",
+       "kind": "computation",
+       "statement": "Star with k legs, f the k unit points: V* = 1, Var = 4(k − 1)/k → 4; G(r) = 1 + (2(k − 2)/k)r + r² ≥ 1 + r²."
+      },
+      {
+       "name": "medoid",
+       "kind": "non-example",
+       "statement": "Infimum over f(V) only: f = (0, 1) in ℝ gives 1/2 instead of V* = 1/4, and 2·(1/2) ≤ Var = 1/2 fails."
+      }
+     ]
+    },
+    {
+     "id": "2.5.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.avg_dist_sq_midpointRound_le",
+     "statement": "(1/|V|) Σ d(z, f^σ x)² ≤ (1/|V|) Σ d(z, f x)² − E(σ; f)/4 for every z, with f^σ(x) = m(f x, f(σ x)).",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "π = u",
+      "σ : Equiv.Perm V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Gossip.lean, gossip_fixed (flags, ordered field)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "mathlib:Equiv.sum_comp"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.midpointRound",
+       "role": "definition",
+       "statement": "f^σ x = m (f x) (f (σ x))"
+      },
+      {
+       "name": "MetricPoincare.permEnergy",
+       "role": "definition",
+       "statement": "E(σ; f) = (1/|V|) Σ_x d(f x, f (σ x))²"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cycle4",
+       "kind": "computation",
+       "statement": "ℝ, f = (0,0,0,4), σ = (1 2 3 4): f^σ = (0,0,2,2), Var 6 → 2, E = 8 (equality)."
+      }
+     ]
+    },
+    {
+     "id": "2.5.b",
+     "kind": "theorem",
+     "name": "MetricPoincare.pairEnergy_midpointRound_le",
+     "statement": "Var(f^σ) ≤ Var(f) − E(σ; f)/2 and V*(f^σ) ≤ V*(f) − E(σ; f)/4; E(σ; f) ≤ 2Var(f).",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "π = u"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Gossip.lean, variance_gossip (pairwise form)"
+     },
+     "prerequisites": [
+      "target:2.5.a",
+      "target:2.4.d"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_points",
+       "kind": "computation",
+       "statement": "V = {1,2}, f = (0,1), transposition: Var 1/2 → 0, E = 1."
+      }
+     ]
+    },
+    {
+     "id": "2.5.c",
+     "kind": "theorem",
+     "name": "MetricPoincare.sum_midpointConvex_midpointRound_le",
+     "statement": "If φ_x are midpoint convex and φ_(σ x) = φ_x, then Σ φ_x(f^σ x) ≤ Σ φ_x(f x).",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Mix.lean, cost (along a run)"
+     },
+     "prerequisites": [
+      "target:2.4",
+      "mathlib:Equiv.sum_comp"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.5.d",
+     "kind": "theorem",
+     "name": "MetricPoincare.midpointRound_matching",
+     "statement": "For a matching M, f^(σ_M) replaces both values of each pair by their midpoint (up to distance 0) and keeps the others; E(σ_M; f) = (2/|V|) Σ_({x,y}∈M) d(f x, f y)².",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "σ_M an involution"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Gossip.lean (transpositions of flags)"
+     },
+     "prerequisites": [
+      "target:2.4.b",
+      "target:2.5.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.sum_permEnergy_eq",
+     "statement": "Σ_σ μ(σ)E(σ; g) = E(P_μ; g); unless every map has Var = 0, K ≥ 1/2.",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ : Equiv.Perm V → ℝ, μ ≥ 0, Σ μ = 1",
+      "K > 0 with Var(g) ≤ K·E(P_μ; g) for all g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Walk.lean, drop (for comparison)"
+     },
+     "prerequisites": [
+      "target:2.5.b",
+      "target:1.1.a",
+      "mathlib:Equiv.Perm.permMatrix",
+      "mathlib:doublyStochastic"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.permKernel",
+       "role": "definition",
+       "statement": "P_μ = Σ_σ μ σ • σ.permMatrix ℝ, so P_μ x y = μ{σ : σ x = y}"
+      },
+      {
+       "name": "MetricPoincare.permKernel_mem_doublyStochastic",
+       "role": "theorem",
+       "statement": "P_μ is doubly stochastic"
+      }
+     ],
+     "tests": [
+      {
+       "name": "orientation",
+       "kind": "non-example",
+       "statement": "μ = δ_ρ on ℤ/3: P_μ(0, 1) = 1, P_μ(1, 0) = 0 (the transposed convention differs)."
+      }
+     ]
+    },
+    {
+     "id": "2.6.b",
+     "kind": "theorem",
+     "name": "MetricPoincare.expect_pairEnergy_run_le",
+     "statement": "𝔼 Var(f_t) ≤ (1 − 1/(2K))^t Var(f) and 𝔼 V*(f_t) ≤ (1 − 1/(2K))^t V*(f) for every t ≥ 0.",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ : Equiv.Perm V → ℝ, μ ≥ 0, Σ μ = 1",
+      "K > 0 with Var(g) ≤ K·E(P_μ; g) for all g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Mix.lean, mild_decay to shrink (time- and history-dependent laws, rate 1 − 1/2,000,000); ER/SAM/Walk.lean, drop"
+     },
+     "prerequisites": [
+      "target:2.6.a",
+      "target:2.5.b",
+      "target:2.4.d"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.run",
+       "role": "definition",
+       "statement": "f_0 = f, f_(s+1) = (f_s)^(σ_(s+1))"
+      },
+      {
+       "name": "MetricPoincare.runExpect",
+       "role": "definition",
+       "statement": "𝔼 F = Σ_(σ : Fin t → Equiv.Perm V) (Π_s μ (σ s)) · F σ"
+      }
+     ],
+     "tests": [
+      {
+       "name": "transpositions3",
+       "kind": "computation",
+       "statement": "Three points, transpositions, f = (0,0,1) in ℝ: Var 4/9 → mean 2/9 = (1 − 1/2)·4/9 (exact equality)."
+      }
+     ]
+    },
+    {
+     "id": "2.6.c",
+     "kind": "theorem",
+     "name": "MetricPoincare.sum_expect_kernelEnergy_run_le",
+     "statement": "Σ_(s<t) 𝔼 E(P; f_s) ≤ 2Var(f) − 2𝔼 Var(f_t) ≤ 2Var(f), with no Poincaré hypothesis.",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ a probability on Equiv.Perm V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Walk.lean, range_drop (averaged over the times)"
+     },
+     "prerequisites": [
+      "target:2.6.a",
+      "target:2.5.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6.d",
+     "kind": "theorem",
+     "name": "MetricPoincare.expect_pairEnergy_run_le_of_class",
+     "statement": "(a)–(c) hold for a class of maps containing f and closed under g ↦ g^σ for σ in the support of μ, the hypothesis being assumed on the class.",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ : Equiv.Perm V → ℝ, μ ≥ 0, Σ μ = 1",
+      "K > 0 with Var(g) ≤ K·E(P_μ; g) for all g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Mix.lean (families of maps of flags)"
+     },
+     "prerequisites": [
+      "target:2.6.b",
+      "target:2.6.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6.e",
+     "kind": "theorem",
+     "name": "MetricPoincare.expect_pairEnergy_run_transpositions",
+     "statement": "For μ uniform on transpositions of n ≥ 2 points, K = (n − 1)/2 holds for every X and 𝔼 Var(f_t) ≤ (1 − 1/(n − 1))^t Var(f); for μ on matchings, P(x, y) = μ{M : {x, y} ∈ M} (x ≠ y) is symmetric.",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Gossip.lean (transpositions, for comparison)"
+     },
+     "prerequisites": [
+      "target:2.6.b",
+      "target:1.1.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.6.f",
+     "kind": "theorem",
+     "name": "MetricPoincare.expect_pairEnergy_run_le_varying",
+     "statement": "(b)–(d) hold when the law of σ_s may depend on s and on σ_1, …, σ_(s−1), provided each law's kernel satisfies the hypothesis with the same K at f_(s−1); in (c) the s-th term uses the kernel of the law of σ_(s+1).",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "K > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Mix.lean, mild_decay to shrink"
+     },
+     "prerequisites": [
+      "target:2.6.b",
+      "target:2.6.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.midpointConvex_run_le",
+     "statement": "For permutations σ_1, …, σ_t, every x and midpoint convex φ: φ(f_t x) ≤ 2^(−t) Σ_(ε∈{0,1}^t) φ(f(σ_1^(ε_1) ∘ ⋯ ∘ σ_t^(ε_t)(x))).",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/XTR/Current/Fall.lean, unfold_trail (squared distance from a point, small midpoint errors)"
+     },
+     "prerequisites": [
+      "target:2.4"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7.b",
+     "kind": "theorem",
+     "name": "MetricPoincare.expect_midpointConvex_run_le",
+     "statement": "For a run with law μ and L = (1 + P_μ)/2: 𝔼 φ(f_t x) ≤ Σ_y (L^t) x y · φ(f y).",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ a probability on Equiv.Perm V"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Walk.lean, compare"
+     },
+     "prerequisites": [
+      "target:2.7.a",
+      "target:2.6.a"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.lazyPermKernel",
+       "role": "definition",
+       "statement": "L_μ = (1 + P_μ)/2"
+      }
+     ],
+     "tests": [
+      {
+       "name": "law",
+       "kind": "computation",
+       "statement": "|V| = 4, t = 3, μ on five permutations: the law of σ_1^(ε_1)σ_2^(ε_2)σ_3^(ε_3)(x) equals L³(x, ·) (exact)."
+      },
+      {
+       "name": "not_P",
+       "kind": "non-example",
+       "statement": "Swap, f = (0,1), φ = y²: φ(f_1 x) = 1/4, Σ L φ = 1/2, but Σ P φ = 0 at the second state."
+      },
+      {
+       "name": "direction",
+       "kind": "non-example",
+       "statement": "ℤ/3, μ = δ_(x+1), f = (0,0,1): φ(f_1(1)) = 1/4 ≤ 1/2 = Σ L(1, ·)φ, transposed kernel gives 0."
+      }
+     ]
+    },
+    {
+     "id": "2.7.c",
+     "kind": "theorem",
+     "name": "MetricPoincare.expect_dist_run_le",
+     "statement": "𝔼 D(f_t, f) ≤ E(L^t; f).",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ a probability"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Walk.lean, Wind.range_gap (averaged over a uniform time)"
+     },
+     "prerequisites": [
+      "target:2.7.b",
+      "target:2.4.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.7.d",
+     "kind": "theorem",
+     "name": "MetricPoincare.consensus_cost_le",
+     "statement": "For ℓ ≥ 0, midpoint concave ℓ-Lipschitz S_x, C ⊇ f(V) closed under m with (1/|V|) Σ_x S_x(z) ≤ b on C, and the hypothesis of 2.6 with K ≥ 1/2: (1/|V|) Σ_x Σ_y L^t(x, y) S_x(f y) ≤ b + ℓ(1 − 1/(2K))^(t/2) Var(f)^(1/2).",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ : Equiv.Perm V → ℝ, μ ≥ 0, Σ μ = 1",
+      "K > 0 with Var(g) ≤ K·E(P_μ; g) for all g",
+      "K ≥ 1/2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Decouple.lean, decouple"
+     },
+     "prerequisites": [
+      "target:2.7.b",
+      "target:2.6.b",
+      "mathlib:Finset.sum_mul_sq_le_sq_mul_sq"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Comparison, powers and lazy walks",
+   "targets": [
+    {
+     "id": "3.8.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.kernelEnergy_le_of_edgeLoad_le",
+     "statement": "For a flow ν (ComparisonOfMarkovChains §1.1) and B > 0 with edgeLoad κ′ π′ ν z w ≤ B·Q(z, w) on the edges of (κ, π): E(κ′, π′; f) ≤ B·E(κ, π; f) for every pseudometric X; for Markov kernels and positive probabilities γ_2(κ, π; X) ≤ B·max(π(x)π(y)/(π′(x)π′(y)))·γ_2(κ′, π′; X); for p ≥ 1 the same with the p-load (|Γ|^(p−1) in place of |Γ|).",
+     "hypotheses": [
+      "κ, κ′ kernels on a finite type, π, π′ measures",
+      "1 ≤ p for the p-form"
+     ],
+     "locator": {
+      "source": "KT",
+      "where": "Theorem 1.3, p. 3 (a path method for metric targets, for comparison)"
+     },
+     "prerequisites": [
+      "roadmap:ComparisonOfMarkovChains §1.1",
+      "roadmap:ComparisonOfMarkovChains §1.2",
+      "target:1.3.c",
+      "mathlib:Finset.sum_mul_sq_le_sq_mul_sq",
+      "mathlib:Real.rpow_arith_mean_le_arith_mean_rpow"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.pLoad",
+       "role": "definition",
+       "statement": "Σ_(x,y) Q′(x, y) Σ_Γ ν x y Γ · N((z, w), Γ) · |Γ|^(p−1)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "canonical",
+       "kind": "computation",
+       "statement": "Connected d-regular multigraph on n vertices: γ_2(A_G; X) ≤ (n − 1)nd ≤ dn² (MN14 Lemma 2.1 (29), κ = 1); n-cycle in ℝ: 2/3, 1, 1.447, 2, 2.656, 3.414 for n = 3..8 against 12..112."
+      }
+     ]
+    },
+    {
+     "id": "3.8.b",
+     "kind": "theorem",
+     "name": "MetricPoincare.pairEnergy_le_of_twoStep",
+     "statement": "If λ is a probability on pairs (σ, τ) of permutations with σ(τ(x)) uniform for every x, then Var(f) ≤ 2E(P_τ; f) + 2E(P_σ; f).",
+     "hypotheses": [
+      "λ a probability on Equiv.Perm V × Equiv.Perm V",
+      "X pseudometric"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Hinge.lean, residual"
+     },
+     "prerequisites": [
+      "target:2.6.a",
+      "mathlib:Equiv.sum_comp"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.c",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_prod_le",
+     "statement": "For V = V_1 × V_2, π = π_1 ⊗ π_2: Var(π; f) ≤ 2Σ π_2 Var(π_1; f(·, v₂)) + 2Σ π_1 Var(π_2; f(v₁, ·)); so γ_2((Q_1 ⊗ 1 + 1 ⊗ Q_2)/2, π; X) ≤ 4 max(γ_2(Q_1, π_1; X), γ_2(Q_2, π_2; X)).",
+     "hypotheses": [
+      "positive probabilities π_1, π_2",
+      "stochastic Q_1, Q_2"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Price.lean, variance_pair"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "mathlib:Matrix.kronecker"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.8.d",
+     "kind": "theorem",
+     "name": "MetricPoincare.pairEnergy_le_residual",
+     "statement": "With μ on Sym(I) and K > 0 (Var ≤ K·E(P_μ) on maps I → X), λ as in (b) on Sym(W), and e a permutation of I × W with E(P_μ; A) = D(A ∘ pr_1, A ∘ pr_1 ∘ e): Var(F) ≤ (96K + 16)·E(M; F) for the kernel M of (id × c w.p. 1/2, id × c′ w.p. 1/4, e w.p. 1/4).",
+     "hypotheses": [
+      "I, W finite with uniform measures",
+      "K > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Price.lean, gap_shift; ER/SAM/Hinge.lean, hinge and mild (K = 100, constant 1,000,000)"
+     },
+     "prerequisites": [
+      "target:3.8.b",
+      "target:3.8.c"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K100",
+       "kind": "computation",
+       "statement": "K = 100 gives 9,616."
+      }
+     ]
+    },
+    {
+     "id": "3.9.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_le_pow",
+     "statement": "If π is stationary for Q and p ≥ 1: E_p(Qⁿ, π; f) ≤ n^p E_p(Q, π; f) for n ≥ 1, so γ_p(Q) ≤ n^p γ_p(Qⁿ).",
+     "hypotheses": [
+      "V a finite nonempty type",
+      "π : V → ℝ with π x > 0 and Σ π = 1",
+      "Q ∈ Matrix.rowStochastic ℝ V",
+      "π stationary for Q",
+      "1 ≤ p"
+     ],
+     "locator": {
+      "source": "NS",
+      "where": "Definition 4.1, p. 11 (Poincaré inequalities between powers of a chain, for comparison); proved here"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "mathlib:Real.rpow_arith_mean_le_arith_mean_rpow"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "stationarity",
+       "kind": "non-example",
+       "statement": "Rows (0,1,0), (0,0,1), (0,0,1), π = (1/2, 1/10, 2/5), f = (0,0,1): E(Q) = 1/10, E(Q²) = 3/5 > 4/10."
+      }
+     ]
+    },
+    {
+     "id": "3.9.c.i",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_lazy_pow_le_sixteen",
+     "statement": "For a CN space X and K > 0 with Var(g) ≤ K·E(P_μ; g) for all g: γ_2(L_μⁿ; X) ≤ 16 for every integer n ≥ 3K.",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ : Equiv.Perm V → ℝ, μ ≥ 0, Σ μ = 1",
+      "K > 0 with Var(g) ≤ K·E(P_μ; g) for all g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/XTR/Current/Power.lean, power_law (for comparison)"
+     },
+     "prerequisites": [
+      "target:2.6.b",
+      "target:2.7.c",
+      "mathlib:Real.one_sub_le_exp_neg",
+      "mathlib:Real.add_one_le_exp",
+      "mathlib:Real.exp_one_gt_d9"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.pairEnergy_le_two_mul_add",
+       "role": "theorem",
+       "statement": "Var(g) ≤ 2Var(h) + 8D(g, h)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "swap",
+       "kind": "computation",
+       "statement": "P the swap: K = 1/2, Lⁿ = Π, γ_2 = 1."
+      },
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "200 random doubly stochastic P (≤ 6 states, K ≤ 60), real targets: γ_2(L^⌈3K⌉) ≤ 1.28 (floating point)."
+      }
+     ]
+    },
+    {
+     "id": "3.9.c.ii",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_cesaro_le_sixteen",
+     "statement": "Under the same hypothesis, γ_2(S_k; X) ≤ 16 for every integer k ≥ 8K, S_k = (1/k)Σ_(t<k) L_μ^t.",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ : Equiv.Perm V → ℝ, μ ≥ 0, Σ μ = 1",
+      "K > 0 with Var(g) ≤ K·E(P_μ; g) for all g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Power.lean, Wind.discount (for comparison)"
+     },
+     "prerequisites": [
+      "target:2.6.c",
+      "target:2.7.c",
+      "target:3.9.c.i"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.cesaro",
+       "role": "definition",
+       "statement": "𝒜_t(A) = (1/t) Σ_(s<t) A^s"
+      }
+     ],
+     "tests": [
+      {
+       "name": "swap_cesaro",
+       "kind": "degenerate",
+       "statement": "Swap: γ_2(S_k) = k/(k − 1) for k ≥ 2 and γ_2(S_1) = ∞."
+      },
+      {
+       "name": "random_cesaro",
+       "kind": "computation",
+       "statement": "Same 200 samples: γ_2(S_⌈8K⌉) ≤ 1.34."
+      }
+     ]
+    },
+    {
+     "id": "3.9.c.iii",
+     "kind": "theorem",
+     "name": "MetricPoincare.pairEnergy_le_cesaro_relative",
+     "statement": "For K′ > 0, k ≥ 8K′ and real R_t (t < k) of (σ_1, …, σ_t) with 𝔼 Var(f_t) ≤ 𝔼 R_t + K′𝔼 E(P; f_t): Var(f) ≤ (4/k)Σ 𝔼 R_t + 16 E(S_k; f).",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ a probability",
+      "K′ > 0"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Power.lean, Wind.discount (K′ = 4,000,000, k ≥ 32,000,000, 100 for 16)"
+     },
+     "prerequisites": [
+      "target:3.9.c.i",
+      "target:2.6.c",
+      "target:2.7.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9.c.iv",
+     "kind": "theorem",
+     "name": "MetricPoincare.exists_run_witness",
+     "statement": "If Var(f) > 16 E(Lⁿ; f) for some n ≥ 1, some state g = f_t (t < n, σ's in the support of μ) has 3Var(g) > n·E(P; g).",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ a probability"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/XTR/Current/Power.lean, power_law; ER/XTR/Current/Fall.lean, fall and lag (constants 50, 100)"
+     },
+     "prerequisites": [
+      "target:3.9.c.i",
+      "target:2.6.d",
+      "target:2.5.b"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.9.c.v",
+     "kind": "theorem",
+     "name": "MetricPoincare.poincareConst_lazy_of_class",
+     "statement": "(i)–(iv) hold within a class of maps closed under the updates.",
+     "hypotheses": [
+      "X a pseudometric space with m : X → X → X satisfying (CN)",
+      "μ : Equiv.Perm V → ℝ, μ ≥ 0, Σ μ = 1",
+      "K > 0 with Var(g) ≤ K·E(P_μ; g) for all g"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "ER/SAM/Mix.lean (families of maps of flags)"
+     },
+     "prerequisites": [
+      "target:3.9.c.i",
+      "target:3.9.c.ii",
+      "target:3.9.c.iii",
+      "target:3.9.c.iv",
+      "target:2.6.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.twoMapPoincareConst_cesaro_le_of_cotype",
+     "statement": "X has metric Markov cotype p with exponent 2 and constant C (MN14 (17)); then γ⁺(𝒜_m(A); X) ≤ (45C)² max{1, γ⁺(A; X)/m^(2/p)} for all m, n ≥ 1 and symmetric stochastic A. Status T2.",
+     "hypotheses": [
+      "X a metric space",
+      "p, C > 0"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "Definition 1.4, (16)–(17), p. 8; Theorem 1.7, p. 9; route §3"
+     },
+     "prerequisites": [
+      "target:1.1.b"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.HasMetricMarkovCotype",
+       "role": "definition",
+       "statement": "∀ m n A x, ∃ y, Σ d(x_i, y_i)² + m^(2/p) Σ a_ij d(y_i, y_j)² ≤ C² Σ 𝒜_m(A)_ij d(x_i, x_j)²"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.10.b",
+     "kind": "theorem",
+     "name": "MetricPoincare.twoMapPoincareConst_cesaro_le_of_barycentric",
+     "statement": "For X W_p-barycentric (Γ) and p-barycentric (K) for one barycentre map, γ⁺((1/t)Σ_(1≤s≤t) A^s; d^p) ≤ (cΓK)^p max{1, γ⁺(A; d^p)/t}; complete CAT(0) spaces are W_1- and 2-barycentric with constant 1, so γ⁺((1/t)Σ_(1≤s≤t)A^s; X) ≤ c₀ max{1, γ⁺(A; X)/t}. Status T2.",
+     "hypotheses": [
+      "X a metric space",
+      "p, Γ, K ≥ 1"
+     ],
+     "locator": {
+      "source": "MNB",
+      "where": "Definitions 1.3–1.4, p. 4; p. 5; Theorem 1.8 and Corollary 1.9, p. 7; route §3, Theorems 1.5 and 1.7"
+     },
+     "prerequisites": [
+      "target:1.1.b",
+      "roadmap:CATZeroSpaces §3.2",
+      "roadmap:CATZeroSpaces §3.4"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.IsWpBarycentric",
+       "role": "definition",
+       "statement": "d(B μ, B μ′) ≤ Γ·W_p(μ, μ′) on finitely supported probabilities, B(δ_x) = x"
+      },
+      {
+       "name": "MetricPoincare.IsPBarycentric",
+       "role": "definition",
+       "statement": "d(x, B μ)^p + K^(−p) ∫ d(B μ, y)^p dμ ≤ ∫ d(x, y)^p dμ"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "3.10.c",
+     "kind": "theorem",
+     "name": "MetricPoincare.twoMapPoincareConst_pow_le_of_barycentric",
+     "statement": "For X W_p-barycentric (Γ) and p-barycentric with constant 1: γ⁺(A^t; d^p) ≤ (CΓ)^p (max{1, p·γ⁺(A; d^p)/t})^p; in particular complete CAT(0) with p = 2. Status T2.",
+     "hypotheses": [
+      "X a metric space",
+      "p, Γ ≥ 1"
+     ],
+     "locator": {
+      "source": "MNB",
+      "where": "Theorem 1.10, p. 7; route §4, Lemmas 4.2–4.3"
+     },
+     "prerequisites": [
+      "target:3.10.b"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Graph products and their iteration",
+   "targets": [
+    {
+     "id": "4.11.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.twoMapPoincareConst_kronecker_le",
+     "statement": "For symmetric stochastic A (m × m), B (n × n) and a kernel K: γ⁺(A ⊗ₖ B; K) ≤ γ⁺(A; K)·γ⁺(B; K).",
+     "hypotheses": [
+      "A, B symmetric stochastic",
+      "K a kernel on X"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "Proposition 8.1, p. 60; Theorem 1.13 (I), p. 11"
+     },
+     "prerequisites": [
+      "target:1.1.d",
+      "mathlib:Matrix.kronecker"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.11.b",
+     "kind": "theorem",
+     "name": "MetricPoincare.twoMapPoincareConst_zigZag_le",
+     "statement": "For involutive rotation maps R on V × P and S on P × Q with |P|, |Q| ≥ 1 and every kernel K: γ⁺(zigZag R S; K) ≤ γ⁺(R; K)·γ⁺(S; K)².",
+     "hypotheses": [
+      "R : V × P → V × P involutive",
+      "S : P × Q → P × Q involutive",
+      "Nonempty P",
+      "Nonempty Q",
+      "K a kernel on X"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "Theorem 1.3, p. 7; Theorem 1.13 (II), p. 11; §8.2, pp. 62–64"
+     },
+     "prerequisites": [
+      "target:1.1.d",
+      "roadmap:ExpanderConstructions §1.1",
+      "roadmap:ExpanderConstructions §3.1",
+      "tauceti:TauCeti.zigZag",
+      "tauceti:Equiv.Perm.normAdj_zigZag"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "K5K4",
+       "kind": "computation",
+       "statement": "K₅ ⓩ K₄, real targets: γ_R = 4/3, γ_S = 3/2, γ_Z = 9/(8 − √10) ≈ 1.860 ≤ 3."
+      },
+      {
+       "name": "zigZagBound",
+       "kind": "compatibility",
+       "statement": "For real targets (b) reads 1 − λ(RⓩS) ≥ (1 − λ(R))(1 − λ(S))²; zigZagBound is at least as strong on the hundredths grid of [0,1]²."
+      }
+     ]
+    },
+    {
+     "id": "4.11.c",
+     "kind": "theorem",
+     "name": "MetricPoincare.twoMapPoincareConst_replacement_le",
+     "statement": "For a metric space Y: γ⁺(R ⓡ S; d²) ≤ 3(d_2 + 1)·min(γ_Rγ_S, γ_Z) when d_2 ≥ 2; γ⁺(R ⓑ S; d²) ≤ min(γ_R(8γ_S + 2), 10γ_Z); and for every kernel K, γ⁺(R ⓢ S; K) ≤ γ⁺(A_R²; K)·γ⁺(S; K).",
+     "hypotheses": [
+      "R : V × P → V × P involutive",
+      "S : P × Q → P × Q involutive",
+      "Nonempty P",
+      "Nonempty Q",
+      "Y a (pseudo)metric space",
+      "d_2 = |Q| ≥ 2 for the replacement bound"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "Theorem 1.13 (III)–(IV), p. 12; §8.3 (Corollary 8.4, p. 65; balanced product, p. 67); §8.4 and Proposition 8.10, pp. 67–68"
+     },
+     "prerequisites": [
+      "target:4.11.b",
+      "target:1.1.d",
+      "roadmap:ExpanderConstructions §3.2",
+      "mathlib:Equiv.Perm.permMatrix",
+      "mathlib:Finset.sum_mul_sq_le_sq_mul_sq",
+      "tauceti:TauCeti.adjCount"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.balancedReplacement",
+       "role": "definition",
+       "statement": "rotation map on (V × P) × (Q ⊕ Q): inl i follows S in the cloud, inr i follows R; adjacency d_2·Ã + 1 ⊗ adjCount S"
+      },
+      {
+       "name": "MetricPoincare.derandomizedSquare",
+       "role": "definition",
+       "statement": "rotation map on V × (P × Q): (v, (k, i)) ↦ (u, (ℓ, i′)) with (w, k′) = R(v, k), (k″, i′) = S(k′, i), (u, ℓ) = R(w, k″)"
+      },
+      {
+       "name": "MetricPoincare.balancedReplacement_involutive",
+       "role": "theorem",
+       "statement": "involutive when R and S are"
+      },
+      {
+       "name": "MetricPoincare.derandomizedSquare_involutive",
+       "role": "theorem",
+       "statement": "involutive when R and S are"
+      }
+     ],
+     "tests": [
+      {
+       "name": "path_example",
+       "kind": "non-example",
+       "statement": "Path with half-loops (d_2 = 1): E⁺(B̃ÃB̃) = 25/18 > 6·19/108, < 10·19/108 = 95/54 (exact)."
+      },
+      {
+       "name": "random",
+       "kind": "computation",
+       "statement": "85 random pairs with finite constants: all bounds hold; max γ⁺(ⓑ)/(γ_Rγ_S) = 5.80."
+      },
+      {
+       "name": "derand_complete",
+       "kind": "compatibility",
+       "statement": "S the complete graph with loops: R ⓢ S has matrix A_R², γ⁺(S) = 1, equality."
+      }
+     ]
+    },
+    {
+     "id": "4.12.a",
+     "kind": "theorem",
+     "name": "MetricPoincare.twoMapPoincareConst_iterate_le",
+     "statement": "For a kernel K, d ≥ 2, t·d^(2(t−1)) ≤ m, G_0 d-regular on m vertices with γ⁺(G_0; K) ≤ γ (γ ≥ 1), C ≥ 1, ε ∈ (0, 1], t ≥ (2Cγ²)^(1/ε), and γ⁺(𝒜_t(G); K) ≤ C max{1, γ⁺(G; K)/t^ε} for every finite regular multigraph G: every sequence F_1 realising C_(d²)(G_0), F_(j+1) = zigZag (H_j) G_0 with H_j realising C_m(𝒜_t(F_j)), has F_j d²-regular on m^j vertices and γ⁺(F_j; K) ≤ 2Cγ².",
+     "hypotheses": [
+      "K a kernel on X",
+      "d ≥ 2",
+      "1 ≤ γ, 1 ≤ C, 0 < ε ≤ 1"
+     ],
+     "locator": {
+      "source": "MN14",
+      "where": "Lemma 4.1, pp. 20–21 (for ε < 1), with (16), p. 8, and Definition 2.8, p. 18"
+     },
+     "prerequisites": [
+      "target:1.3.c",
+      "target:4.11.b",
+      "roadmap:ExpanderConstructions §1.1",
+      "roadmap:ExpanderConstructions §3.1",
+      "tauceti:TauCeti.exists_involutive_adjCount_eq"
+     ],
+     "api": [
+      {
+       "name": "MetricPoincare.cesaroCount",
+       "role": "definition",
+       "statement": "Σ_(s<t) d^(t−1−s)·A^s for an adjacency count matrix A of degree d"
+      }
+     ],
+     "tests": [
+      {
+       "name": "t_one",
+       "kind": "degenerate",
+       "statement": "t = 1: 𝒜_1(A) = I and γ⁺(I; X) = ∞, so the hypothesis fails."
+      },
+      {
+       "name": "degrees",
+       "kind": "computation",
+       "statement": "d = t = 2: 𝒜_2(F_j) has degree 8, so m ≥ 8."
+      }
+     ]
+    },
+    {
+     "id": "4.12.b",
+     "kind": "theorem",
+     "name": "MetricPoincare.twoMapPoincareConst_iterate_le_catZero",
+     "statement": "For complete CAT(0) X and K = d², the hypothesis of (a) holds with ε = 1 and C = 4c₀ for every t ≥ 2; so for a class of complete CAT(0) spaces with γ⁺(G_0; X) ≤ γ, t ≥ max(2, 8c₀γ²) and m ≥ t·d^(2(t−1)) give γ⁺(F_j; X) ≤ 8c₀γ² for all j and X in the class. T1 relative to 3.10.",
+     "hypotheses": [
+      "X complete CAT(0)",
+      "d ≥ 2",
+      "γ ≥ 1"
+     ],
+     "locator": {
+      "source": "MNB",
+      "where": "Corollary 1.9, p. 7; MN14 (16), p. 8"
+     },
+     "prerequisites": [
+      "target:4.12.a",
+      "target:3.10.b"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "MarkovChainMixing",
+   "sections": [
+    "§2.1",
+    "§2.4"
+   ],
+   "what": "transition matrix; Dirichlet form, spectral gap, eigenvalue characterisation, lazy kernel and comparison of gaps (compared)"
+  },
+  {
+   "roadmap": "ComparisonOfMarkovChains",
+   "sections": [
+    "§1.1",
+    "§1.2"
+   ],
+   "what": "paths, flows, edge loads and the comparison of Dirichlet forms, extended to metric targets in 3.8(a); §§1.3–1.4 compared"
+  },
+  {
+   "roadmap": "ExpanderConstructions",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§3.1",
+    "§3.2"
+   ],
+   "what": "rotation maps, adjacency counts, normalised matrices and their realisation; the spectral parameter; the zig-zag and replacement products"
+  },
+  {
+   "roadmap": "CATZeroSpaces",
+   "sections": [
+    "§1.1",
+    "§3.2",
+    "§3.4",
+    "§6.1"
+   ],
+   "what": "the CN definition of CAT(0) and its equivalence on complete spaces; minimisers and the variance inequality; barycentres and the Lipschitz bound; L² products"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SamplingFromExpandingNets",
+   "what": "compares gossip, lazy walks, consensus and expanding nets on flags with 1.1(a), 1.3(a), 2.4–2.7, 3.8, 3.9, 4.11, 4.12"
+  },
+  {
+   "roadmap": "SamplingFromExpandingNetsPartII",
+   "what": "compares with 2.5–2.7 and 3.8"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "compares with 1.1(a)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIII",
+   "what": "compares with 2.5(b), 2.6(b), 2.7(a), 3.9(c)(iv)"
+  }
+ ],
+ "gaps": []
+}
