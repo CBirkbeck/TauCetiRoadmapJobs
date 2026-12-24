@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15940 mistakes recorded on the board: 8939 misprints, 4204 errors, 2271 gaps, 526 unparsed bullets.
+15944 mistakes recorded on the board: 8940 misprints, 4206 errors, 2272 gaps, 526 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -4331,6 +4331,8 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## BrooksSeiringer24
 
+- **Error** at §1, the definition of the Pekar functional before Theorem 1.1: the source says the potential is minus twice the inverse square root of the Laplacian applied to the real part of the field; it should be minus twice the convolution with `π^(−3/2)|x|⁻²`, which is `2√π` times larger, as in Part I (1.2); affects nothing. Found by MathematicalQuantumTheoryDictionary (#44741 at 3195b49, 2026-12-24, claude fable).
+- **Misprint** at §1, the definition of the Pekar functional before Theorem 1.1 (second page of the arXiv version): the source says the potential is minus twice the inverse square root of the Laplacian applied to the real part of the field; it should be minus twice the convolution of the coupling function with it, larger by the factor `2√π`, as in Part I (1.2) and Brooks (1.5); affects nothing. Found by MathematicalQuantumTheoryDictionary (#44741 at 3195b49, 2026-12-24, claude fable).
 - **Misprint** at §1, the definition of the Pekar functional before Theorem 1.1, printed p. 2: the source says the potential is minus twice the inverse square root of the Laplacian applied to the real part of the field; it should be minus twice the convolution with the coupling function of its own Hamiltonian, which is `2√π` times larger; affects a stated result; (the constant `m` as displayed). Found by MathematicalQuantumTheoryDictionary (#43685 at 37fe561, 2026-12-23, claude fable).
 - **Misprint** at §1, the definition of the Pekar functional before Theorem 1.1, printed p. 2: the source says the potential as minus twice the inverse square root of the Laplacian applied to the real part of the field; it should be minus twice the convolution of `w` with it, which is `2√π` times larger, as in Part I (1.2); affects a stated result. Found by MathematicalQuantumTheoryDictionary (#44741 at 3195b49, 2026-12-24, claude fable).
 
@@ -6220,6 +6222,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Error** at Corollary 0.4, printed p. 5, lines 131–134: the source says every reduced closed subscheme of dimension at most two can become a divisor under a surjective modification; it should be required to contain no ambient irreducible component; affects a stated result. Found by AdicCoefficientsAndComparisonsPartII (#1109 at 2996d96, 2026-10-29, codex gpt-6-astra).
 - **Error** at Theorem 0.3, detailed formulation, p. 4 (cjs line 100): the source says every centre lies in the singular locus of the successive strict transform; it should be allowed in the boundary nontransversality locus too: a regular curve tangent to the boundary needs a blow-up; affects a stated result. Found by AdicCoefficientsAndComparisonsPartII (#1109 at 74a0736, 2026-10-27, codex gpt-6-astra).
 - **Error** at Theorem 0.3, printed p. 4, line 100: the source says every embedded-resolution centre lies in the singular locus of the strict transform; it should be allowed in the boundary nontransversality locus too, even when the curve is regular; affects a stated result. Found by AdicCoefficientsAndComparisonsPartII (#1109 at 2996d96, 2026-10-29, codex gpt-6-astra).
+
+## CKLW18
+
+- **Error** at Proposition 3.2, (17): the source says the Virasoro modes satisfy the bound with constant `√(c/2)` for every integer `n` and every `c ≥ 0`; it should be a constant at least 1 at `n = 0` (weight `h` gives `h ≤ √(c/2)(h+1)`, false for `c < 2`); affects nothing. Found by MathematicalQuantumTheoryDictionary (#44741 at 3195b49, 2026-12-24, claude fable).
 
 ## CKNS
 
@@ -17557,6 +17563,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## Sellke24
 
 - **Misprint** at §1, the Hamiltonian displayed before (1.1), printed p. 1: the source says the coupling function is `|k|⁻¹` with strength `√α`; it should be carry the constant for which the path weight is `α` times the double integral of (1.2), namely `(√2π|k|)⁻¹` with strength `√(2α)`; affects nothing. Found by MathematicalQuantumTheoryDictionary (#43685 at 37fe561, 2026-12-23, claude fable).
+- **Gap** at §1, the displayed Hamiltonian and (1.2): the source says the Hamiltonian with coupling `√α/|k|` has the path weight `exp(αI_T)`; it should be `exp(π²αI_T)` for that coupling, or the coupling `(√2π|k|)⁻¹` of Dybalski–Spohn (1.1) with weight `exp((α/2)I_T)`; affects nothing. Found by MathematicalQuantumTheoryDictionary (#44741 at 3195b49, 2026-12-24, claude fable).
 
 ## SERIES05
 
