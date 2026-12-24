@@ -1,0 +1,34 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ActivationOfProjectedProductsPartIII~2",
+  "head": "872a870094715abd597e50b79443a3859ec086eb",
+  "pr": 8480,
+  "folder": "ActivationOfProjectedProductsPartIII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review at an unchanged head; the previous review had no findings and its two small corrections stand unrepaired. Checked: the 15 sampled sections against 36 OAI26lib files at commit 25d68c0, 12 OAI26TSF locators and Sep09 Lemma 2.3; all four headline theorems against the library declarations; every Check recomputed; 22 rows of Needs citations and 9 prose citations resolved on main or at the open heads; the three supplier additions (PadicFunctionalAnalysis 1.5, CompactOperators 1.8, QueueingNetworksAndReversibility 3.5) reviewed as statements; 17 filed sections compared, no departure. Automatic checks all passed; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates with sorry as the only warning, the one-tactic probe closes nothing, the supplier's Suggested.lean elaborates. Scope: in scope by the maintainers' decision 1.",
+  "text": "a6d531aff2619472",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "872a870094715abd597e50b79443a3859ec086eb",
+   "head": "872a870094715abd597e50b79443a3859ec086eb",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: whichever merges second, this pull request or the one adding ArithmeticTensorProductFormulaPartIII, renumbers its PadicFunctionalAnalysis Layer 1 section to §1.6 and moves its citations with it.",
+    "where": "PadicFunctionalAnalysis Layer 1 at merge; the second adder of §1.5 renumbers",
+    "raised": "PRREVIEW-ActivationOfProjectedProductsPartIII~2"
+   }
+  ]
+ }
+}
