@@ -1,0 +1,44 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CATZeroSpaces~5",
+  "head": "4cd753fa20d9703e7519bb6ad1fb9cbcbb7c1d46",
+  "pr": 8409,
+  "folder": "CATZeroSpaces",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 7,
+  "format_notes": 1,
+  "notes": "review of the change against main: 139 changed lines since 2d69cd0. Checked in full the added sections 1.4 and 5.3 and their three Lean declarations: routes and Checks recomputed, 1.4 proved in Lean, one-tactic probes fail on all three, elaboration gives 23 sorry warnings only, dependency check 0 problems, section check 0 findings, every automatic check passed. The seeded sample falls in the change on 1.4 and 5.3, which cite no source. Seven small corrections (four on the change, three on untouched text) and one format note; one licence fact for the human reviewers.",
+  "text": "7edc113febe9967c",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "4cd753fa20d9703e7519bb6ad1fb9cbcbb7c1d46",
+   "head": "9254d538334e30b4edf47a060d9aa24f72d11104",
+   "findings": 4,
+   "lines": 4,
+   "folders": [
+    "CATZeroSpaces"
+   ],
+   "corrections": true,
+   "onto": "dc3ebaeaed323649a7fbc680eabf3e758da412c9"
+  },
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: The shared-folder order in this pull request's description puts this pull request first (`CATZeroSpaces`: this pull request → #8408).",
+    "where": "ArithmeticTensorProductFormulaPartX's pull request renumbers its CATZeroSpaces §5.3 to §5.4",
+    "raised": "PRREVIEW-CATZeroSpaces~5"
+   },
+   {
+    "id": "D02",
+    "severity": "",
+    "title": "C03: The record belongs in `goals/fingerprint-changes/`, which this round may not edit.",
+    "where": "goals/fingerprint-changes/CATZeroSpaces-10cec29d.toml, a new record in this pull request",
+    "raised": "PRREVIEW-CATZeroSpaces~5"
+   }
+  ]
+ }
+}
