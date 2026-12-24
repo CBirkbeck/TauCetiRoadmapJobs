@@ -26,14 +26,16 @@ family, which neither the pinned Mathlib nor the pinned Tau Ceti has:
 * *the identity on signs* (1.1(d)): for a stage `R` over a field `K`, a point `p` and a positive
   element `x` with `x² = 1`, the triform of `(x, x, x)` at `p` is `−2` times the slice of `x` at
   `p`. It needs stages with slices, admissible sums and high cuts
-  (PressureLawsAndTaggedPacketsPartV 2.3(d)), points and positive elements (its 2.3(e)), and the
-  selector of a knife (PressureLawsAndTaggedPacketsPartVI 2.7), from which the triform is built;
+  (PressureLawsAndTaggedPacketsPartV 2.3(d)), points and positive elements
+  (PressureLawsAndTaggedPacketsPartV 2.3(e)), and the selector of a knife
+  (PressureLawsAndTaggedPacketsPartVI 2.7), from which the triform is built;
 * *the decomposition into tiles* (2.5(d)): in a live game over a field, for a resolution `ρ` and
   an integer signal `v` of size `ρ`, one buys at budget `ρ + 1` tiles whose triforms add up to the
   triform of `(v, v, v)` at every watch and which read `v` soundly at every watch of the scope. It
   needs watches, games, `Get`, integer signals and live games
-  (PressureLawsAndTaggedPacketsPartV 2.4), the slopes and markers of a stage (its 2.3(e)), and cut
-  words with their reading (PressureLawsAndTaggedPacketsPartVI 3.13);
+  (PressureLawsAndTaggedPacketsPartV 2.4), the slopes and markers of a stage
+  (PressureLawsAndTaggedPacketsPartV 2.3(e)), and cut words with their reading
+  (PressureLawsAndTaggedPacketsPartVI 3.13);
 * *the reference folio* (3.8(c), and over every field 3.8(d)): in a live game over a field `K`,
   for a resolution `ρ` and a sign `v`, one buys at budget `ρ + 1` a folio of patches that is sound
   for `v` at every watch of the scope. Besides the carriers of 2.5(d) it needs the boxes of a stage
