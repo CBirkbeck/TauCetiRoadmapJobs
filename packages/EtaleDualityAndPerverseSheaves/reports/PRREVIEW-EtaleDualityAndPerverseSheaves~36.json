@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleDualityAndPerverseSheaves~36",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "EtaleDualityAndPerverseSheaves",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 2,
+  "notes": "review of the change against main: 2 changed lines since b25317f. The one changed sentence (the consumer citation in the Checks of 6.5, narrowed to AutomorphicGaloisRepresentationsPartII AG2.1a.6) was resolved on main and its hypotheses compared with 6.5; the neighbouring Check was computed on P^1 and a point. No heading, layer or Lean declaration changes; Suggested.lean elaborates with 2 sorry warnings; dependency check 0 problems; section check 0 findings; the worker's automatic checks all passed. The seeded sample holds no changed or affected text. The fingerprint record's kind was not verifiable (no fingerprint report). Previous review had no finding; its N01 and N02 are carried, N03 is repaired.",
+  "text": "440961b631915b48",
+  "supplier_gaps": "add"
+ }
+}
