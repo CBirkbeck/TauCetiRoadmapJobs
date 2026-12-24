@@ -256229,10 +256229,42 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44264#issuecomment-8014295559"
+  },
+  {
+   "kind": "misprint",
+   "source": "CR26",
+   "locator": "Corollary 1.4, p. 3",
+   "says": "the limits of the truncated second moment lie between multiples of the first power of the L² norm of the forcing times log N",
+   "should": "the squared norm, the middle term being quadratic in the forcing",
+   "affects": "a stated result",
+   "note": "",
+   "roadmap": "FluidMechanicsAndKineticTheoryDictionary",
+   "job": "RT-FluidMechanicsAndKineticTheoryDictionary~1b",
+   "board_pr": 44264,
+   "head": "89744e7",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44264#issuecomment-8017404962"
+  },
+  {
+   "kind": "misprint",
+   "source": "Villani25",
+   "locator": "Remarks 4.1, before (4.11), p. 30 (read by OCR)",
+   "says": "the Jacobian from ω on a hemisphere to σ is the (d−2)-th power of twice the half-angle sine, giving half the relative speed in dimension 3",
+   "should": "carry 2 to the power d−1, giving a quarter",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "FluidMechanicsAndKineticTheoryDictionary",
+   "job": "RT-FluidMechanicsAndKineticTheoryDictionary~1b",
+   "board_pr": 44264,
+   "head": "89744e7",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44264#issuecomment-8017404962"
   }
  ],
- "scanned_to": "2026-12-24T00:18:58Z",
- "updated": "2026-12-24T00:31:45Z",
+ "scanned_to": "2026-12-24T02:20:20Z",
+ "updated": "2026-12-24T02:21:59Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
