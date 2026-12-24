@@ -1,0 +1,144 @@
+{
+ "additions": [
+  {
+   "slug": "alternatives-for-convex-sets",
+   "supplier": "ConvexAnalysisAndDuality",
+   "layer": "Layer 1: convex sets and cones",
+   "id": "1.5",
+   "title": "Alternatives for convex sets"
+  },
+  {
+   "slug": "layer0-grids-shapes-contexts-clocks-tables-and-catalogs",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.1",
+   "title": "Grids, shapes, contexts, clocks, tables and catalogs"
+  },
+  {
+   "slug": "layer0-tokens-and-forks",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.2",
+   "title": "Tokens and forks"
+  },
+  {
+   "slug": "layer0-stitching-of-tests",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.21",
+   "title": "Stitching of tests"
+  },
+  {
+   "slug": "layer0-laws-on-tables",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.3",
+   "title": "Laws on tables"
+  },
+  {
+   "slug": "layer0-blocks-bundles-and-their-prices",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.4",
+   "title": "Blocks, bundles and their prices"
+  },
+  {
+   "slug": "layer0-the-tower-of-scales",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.5",
+   "title": "The tower of scales"
+  },
+  {
+   "slug": "layer0-rolls-coupons-and-palettes",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.6",
+   "title": "Rolls, coupons and palettes"
+  },
+  {
+   "slug": "layer0-the-inventory-contract",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.7",
+   "title": "The inventory contract"
+  },
+  {
+   "slug": "layer0-slot-lists-bags-and-sums",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.8",
+   "title": "Slot lists, bags and sums"
+  },
+  {
+   "slug": "layer0-same-blocks-piles-and-reindexings",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.9",
+   "title": "Same blocks, piles and reindexings"
+  },
+  {
+   "slug": "layer0-tapes-scenes-clamps-and-data-processing",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.10",
+   "title": "Tapes, scenes, clamps and data processing"
+  },
+  {
+   "slug": "layer0-stamps-ports-wallets-availability-and-moves",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.11",
+   "title": "Stamps, ports, wallets, availability and moves"
+  },
+  {
+   "slug": "layer0-production-execution-the-wallet-laws-and-wallet-banks",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.12",
+   "title": "Production, execution, the wallet laws and wallet banks"
+  },
+  {
+   "slug": "layer0-cabinets-books-and-the-reduction-to-books",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.14",
+   "title": "Cabinets, books and the reduction to books"
+  },
+  {
+   "slug": "layer0-probes-and-atoms",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.15",
+   "title": "Probes and atoms"
+  },
+  {
+   "slug": "layer0-excess-blending-and-the-threat-of-an-unsolved-book",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.17",
+   "title": "Excess, blending and the threat of an unsolved book"
+  },
+  {
+   "slug": "layer0-subadditivity-starts-rates-and-marginal-bounds",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.18",
+   "title": "Subadditivity, starts, rates and marginal bounds"
+  },
+  {
+   "slug": "layer0-substitution",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.19",
+   "title": "Substitution"
+  },
+  {
+   "slug": "layer0-discrepancy-and-risk",
+   "supplier": "SimultaneousFeasibilityOfPricesPartII",
+   "layer": "Layer 0: Shapes, tables, palettes, wallets and books",
+   "id": "0.20",
+   "title": "Discrepancy and risk"
+  }
+ ]
+}
