@@ -1,0 +1,1067 @@
+{
+ "roadmap": "SimultaneousFeasibilityOfPricesPartII",
+ "title": "Simultaneous feasibility of prices, part II: seals, quotes, doubling schedules and the inventory theorem",
+ "parent": "SimultaneousFeasibilityOfPrices",
+ "summary": "Every wallet bank of a palette and an extra gives the contract of prices and heights (the inventory theorem): a wallet bank has a seal for every book, states near a seal carry tables quoted for the book, every play has a doubling schedule, and executing that schedule from the seal against a threatening play contradicts the near-minimal potential of the seal. It serves, through SimultaneousArithmeticRealizationPartV, the end goals ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "States of a wallet bank and their geometry",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "Wallet.Gap",
+     "statement": "Plenty ports, preservation and gaps. (a) An s-rich lot with at most s slots is available in w. (b) Gaps of size 0 exist from w to w; gaps of sizes d and e compose to one of size d + e; a gap of size d is one of every size e >= d. (c) If l is available in w and Move(w, l, w'), there is a gap of size #l from w to w', and of size 0 if l is special. (d) If moreover l is s-rich and t + #l <= s, w' preserves w from t to t.",
+     "hypotheses": [
+      "w, w', w'' wallets of a palette P",
+      "s, t, d, e reals"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Lock/Plenty.lean (Plenty, Rich, Special, Rich.has); Lock/Geometry.lean (Preserves, Preserves.trans, Move.preserves, Move.preserves_rich, Gap, gap_refl, Gap.trans, Gap.mono, Move.gap, Move.gap_special)"
+     },
+     "prerequisites": [
+      "roadmap:SimultaneousFeasibilityOfPrices §2.8",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11"
+     ],
+     "api": [
+      {
+       "name": "Wallet.Plenty",
+       "role": "definition",
+       "statement": "k is s-plenty in w: not a hero port and, unless native, s <= shelf_w(k)"
+      },
+      {
+       "name": "Wallet.Rich",
+       "role": "definition",
+       "statement": "every port of the lot is s-plenty; auxiliary slots impose nothing"
+      },
+      {
+       "name": "Wallet.Special",
+       "role": "definition",
+       "statement": "every port of the lot is native or a hero port"
+      },
+      {
+       "name": "Wallet.Preserves",
+       "role": "definition",
+       "statement": "t <= s; s-plenty ports stay t-plenty; cold values and wires of s-rich blocks with at most t slots do not increase"
+      },
+      {
+       "name": "Wallet.Gap",
+       "role": "definition",
+       "statement": "d >= 0 with preservation from s to t whenever t + d <= s"
+      }
+     ],
+     "tests": [
+      {
+       "name": "move_costs_size",
+       "kind": "non-example",
+       "statement": "A non-native non-hero port with shelf 5, a lot of two copies and the least shelf 3 after the move: no gap of size < 2 exists; with a hero port the lot is special and the gap is 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "State.pot",
+     "statement": "Claims, states and the potential. (a) A smaller ask gives a larger claim. (b) claim of the dormant bill <= spent; hence ink + #coupons <= pot(x)·T^300 and pot(x) >= 0. (c) At a safe state ink, #coupons <= H/2 and good moves on lots of at most H/2 slots available with the dormant target lift to walks. (d) Along a walk the claim does not decrease, pot(y) <= pot(x) + bill(l) + #l/T^300, and x <=_d y when #l·M^5 <= d. (e) Every x has y with x <=_0 y and pot(y) <= pot(z) + 1 whenever a gap of size 0 leads from w_y to w_z. (f) At a sound wallet: batch claim >= sum of bids, filed claim >= sum of claims; the void bill is owned, available, of claim >= 0. (g) W has a state of potential <= 0. (h) Filing an owned bill c of at most H/2 coupons at a safe x gives y with w_y = w_x and pot(y) <= pot(x) − claim(c) + #coupons(c)/T^300. (i) Forward balls are reflexive at 0, have nonnegative radius, compose with added radii and are monotone in the radius.",
+     "hypotheses": [
+      "P palette, E extra, W wallet bank for (P, E)",
+      "states: good wallet with ink <= H and an owned dormant bill of at most H coupons with available target"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Lock/State.lean (Bill.claim, State, State.pot, State.Below, below_refl, Below.trans, Below.mono, covered, Safe.walk, Walk.below, mini); Lock/ClaimBatch.lean (Wallet.bid, bid_batch, Bill.void, Bank.begin); Execute/File.lean (Bill.file, file_claim, State.Safe.file)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.18",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.19",
+      "mathlib:exists_lt_of_csInf_lt",
+      "mathlib:csInf_le"
+     ],
+     "api": [
+      {
+       "name": "Bill.claim",
+       "role": "definition",
+       "statement": "(L·(wr t − we t) − 2L·ask − S − fee)/(1 + disc)"
+      },
+      {
+       "name": "Wallet.bid",
+       "role": "definition",
+       "statement": "the claim of one accepted coupon on a bundle"
+      },
+      {
+       "name": "Bill.Owned",
+       "role": "definition",
+       "statement": "every target port is a hero port"
+      },
+      {
+       "name": "State",
+       "role": "definition",
+       "statement": "good wallet, ink <= H, owned dormant bill of at most H coupons with available target"
+      },
+      {
+       "name": "State.pot",
+       "role": "definition",
+       "statement": "spent − claim + (ink + #coupons)/T^300"
+      },
+      {
+       "name": "State.Below",
+       "role": "definition",
+       "statement": "forward ball: gap of size d and pot(y) <= pot(x) + d"
+      },
+      {
+       "name": "State.Safe",
+       "role": "definition",
+       "statement": "pot <= R^100"
+      },
+      {
+       "name": "State.Walk",
+       "role": "definition",
+       "statement": "a move on l with l followed by the dormant target available, dormant bill unchanged"
+      },
+      {
+       "name": "Bill.file",
+       "role": "construction",
+       "statement": "merge bills: coupons concatenated, target the product"
+      },
+      {
+       "name": "Bill.batch",
+       "role": "construction",
+       "statement": "bill of accepted coupons on given bundles; the void bill is the empty batch"
+      }
+     ],
+     "tests": [
+      {
+       "name": "start_state",
+       "kind": "computation",
+       "statement": "At the state of (g) the potential is exactly 0 and the void bill's claim at the start wallet is exactly 0, by (b), (f) and (g)."
+      }
+     ]
+    },
+    {
+     "id": "1.3b",
+     "kind": "theorem",
+     "name": "settle_of_graded",
+     "statement": "General settling. For a set S with relations <=_r (r real) that are reflexive at 0, compose with added radii and are monotone in r, x in S, D >= 0, delta >= 0, N in ℕ with N·delta <= D and N·eps > 2C, and f : S → ℝ with |f(y)| <= C whenever x <=_D y: some y with x <=_D y has f(y) <= f(z) + eps for every z with y <=_delta z.",
+     "hypotheses": [
+      "relations reflexive at 0, composable with added radii, monotone",
+      "N·delta <= D, N·eps > 2C",
+      "|f| <= C on the D-ball of x"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Lock/Score.lean (State.settle), whose proof runs this route on forward balls"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "never_settles",
+       "kind": "non-example",
+       "statement": "On ℕ with m <=_r n iff m <= n <= m + r and f(n) = −n, the conclusion fails for delta = 1 and every eps < 1, and the hypotheses fail: N <= D and C >= floor(D) force N·eps < 2C."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "theorem",
+     "name": "State.settle",
+     "statement": "Settling a bounded score. For a state x, d >= 0 and f with |f(y)| <= T^20 whenever x <=_d y, some y with x <=_(d/4) y has f(y) <= f(z) + 1/F for every z with y <=_(d/F^3) z.",
+     "hypotheses": [
+      "d >= 0",
+      "|f| <= T^20 on the forward ball of radius d"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Lock/Score.lean (State.settle)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.3b",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.4",
+     "kind": "theorem",
+     "name": "State.Safe.peel",
+     "statement": "Peeling inside a ball. For a safe x and d·M^5 <= r <= H: (a) for cold A, B with A·B d-rich with at most d slots, some y with x <=_r y has cold_x(A) + cold_y(B) <= cold_x(A·B); (b) for cold A_i with d-rich product of at most d slots and f_i <= cold_y(A_i) whenever x <=_r y, Σ f_i <= cold_x(Π A_i); (c) for a d-rich cold A and n >= 2 with n·#A <= d, calmness cold_x(A) <= cold_y(A) + 1/F on the r-ball gives loss_x(A, n) <= 2/F.",
+     "hypotheses": [
+      "x safe",
+      "d·M^5 <= r <= H"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Lock/Peel.lean (State.Safe.peel, State.Safe.peel_pi, State.Safe.loss)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.18"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "two_copies",
+       "kind": "degenerate",
+       "statement": "For n = 2, loss(A, 2) = max(0, 2cold(A) − cold(A·A)) with a nonnegative inner term by cold subadditivity."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Readiness, towers and the seal",
+   "targets": [
+    {
+     "id": "2.5",
+     "kind": "theorem",
+     "name": "Ready",
+     "statement": "Witnesses, readiness, calm probes, towers. At a d-ready x: (a) visible ports are available with error <= 1/T^500, rate within 1/T^500 of the table's, −1/T^500 <= rate <= vol + 1/T^500, diagonal diff bound; small masked lists are d-rich, available, with Σ wrate + werr <= #l·M^5; (b) probe values are at most M^12 in absolute value and decrease along balls of radius <= d/2; (c) in a tower, at most T^10 probes become calm at radius d/F^3 within distance d/4; (d) calmness passes to sub-balls; (e) readiness passes to radii between T^300 and d.",
+     "hypotheses": [
+      "C a cabinet, μ a mask",
+      "x d-ready for (C, μ)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Lock/Ready.lean (precision, Witness, Ready, Ready.mono, Ready.diag, Ready.total_le); Lock/Score.lean (State.value, Ready.bound, Ready.decreases, Tower, Calm, Calm.sub, Tower.stabilize)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.14",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.18",
+      "mathlib:Finset.abs_sum_le_sum_abs",
+      "mathlib:Finset.sum_le_card_nsmul"
+     ],
+     "api": [
+      {
+       "name": "precision",
+       "role": "definition",
+       "statement": "M^(4n)/F"
+      },
+      {
+       "name": "Witness",
+       "role": "definition",
+       "statement": "rate within 1/T^400 of proj or wr − proj; minusK, minusI and wire bounds"
+      },
+      {
+       "name": "Ready",
+       "role": "definition",
+       "statement": "T^300 <= d; visible ports d-plenty with error <= precision(depth); witnesses at known forks"
+      },
+      {
+       "name": "State.value",
+       "role": "definition",
+       "statement": "cold value of the masked block"
+      },
+      {
+       "name": "Calm",
+       "role": "definition",
+       "statement": "values in the ball vary by at most 1/F"
+      },
+      {
+       "name": "Tower",
+       "role": "definition",
+       "statement": "d >= 0 and every state of the d-ball d-ready"
+      }
+     ],
+     "tests": [
+      {
+       "name": "precision_depths",
+       "kind": "computation",
+       "statement": "precision(0) = 1/F, precision(n+1) = M^4·precision(n), precision(J) = T^4/F <= 1/T^500; without 1/F precision(J) = T^4."
+      }
+     ]
+    },
+    {
+     "id": "2.6",
+     "kind": "theorem",
+     "name": "Ready.mint",
+     "statement": "Minting one layer. (a) At a safe d-ready x, for f fed by C, u in ℕ with T <= u, u·T <= d, u·T <= H and the print block calm at (μ, x, uT): some y with x <=_(uT) y preserving from 2u to 2u and a stamp s certified at every z preserving w_y from 2u to u with kernel print value within 1/F of that at x. (b) In a tower with at most T^4 fed tasks containing their kernel tasks, pot(x) + d <= R^100, u >= T^300, u·F^5 <= d: some z with x <=_(d/2) z has certified stamps for every task at every v with z <=_u v.",
+     "hypotheses": [
+      "(C, μ, x, d) ready or a tower",
+      "u·F^5 <= d, u >= T^300 in (b)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Lock/Mint.lean (Task, Feed, printBlock, Certified, Ready.batch_fines, Wallet.Production.certify, Ready.mint); Lock/Round.lean (Tower.round)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4",
+      "target:2.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.8",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.14",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.15"
+     ],
+     "api": [
+      {
+       "name": "Task",
+       "role": "definition",
+       "statement": "a fork with a side"
+      },
+      {
+       "name": "Feed",
+       "role": "definition",
+       "statement": "good fork whose input fits C"
+      },
+      {
+       "name": "printBlock",
+       "role": "definition",
+       "statement": "proj(input f, −1, 0) for the image, proj(input f, 0, 1) for the kernel"
+      },
+      {
+       "name": "Certified",
+       "role": "definition",
+       "statement": "plenty port, error <= precision(depth f), witness"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "2.7",
+     "kind": "theorem",
+     "name": "Tower.layer",
+     "statement": "The tower of a cabinet. (a) Depth-0 cabinets carry towers under the basic mask at every state and radius >= T^300. (b) One layer: from a tower of trim(C, n) with pot + d <= R^100, u >= T^300, u·F^5 <= d, some z with x <=_(d/2) z carries a tower (C, ν, z, u). (c) Every cabinet has a tower (C, μ, x, F^5) with pot(x) <= R^20. (d) For at most T^10 probes: a tower at T^300 with pot <= R^30, the probes calm at T^300, and near-minimal potential under gaps of size 0. (f) Near a seal: safe, T^300-ready, calm atom values, the peel bound for blocks with T^300-rich product of at most T^170 slots, and near additivity 1/T^400 on at most T^150 cold atoms.",
+     "hypotheses": [
+      "C a cabinet; seals and near states as defined"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Lock/Layer.lean (Cabinet.trim, Cabinet.tasks, Mask.basic, Mask.splice, Tower.zero, Tower.layer); Lock/Tower.lean (Bank.build, Bank.stabilize); Lock/Seal.lean (Seal, Seal.Near, Near.peel, Near.atoms)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.4",
+      "target:2.5",
+      "target:2.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.14",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.18"
+     ],
+     "api": [
+      {
+       "name": "Cabinet.trim",
+       "role": "construction",
+       "statement": "tokens of depth at most n"
+      },
+      {
+       "name": "Mask.basic",
+       "role": "construction",
+       "statement": "key stamps on seeds, the zero stamp elsewhere"
+      },
+      {
+       "name": "Mask.splice",
+       "role": "construction",
+       "statement": "μ up to depth n, ν beyond"
+      },
+      {
+       "name": "Seal",
+       "role": "definition",
+       "statement": "mask and base state: tower at T^300, pot <= R^30, cold atoms calm, near-minimal under gaps of size 0"
+      },
+      {
+       "name": "Seal.Near",
+       "role": "definition",
+       "statement": "x_0 <=_(T^200) x"
+      }
+     ],
+     "tests": [
+      {
+       "name": "seed_cabinet",
+       "kind": "degenerate",
+       "statement": "A cabinet of seeds: native supplier ports are plenty at every radius, error dust <= precision(0)."
+      },
+      {
+       "name": "radii",
+       "kind": "computation",
+       "statement": "d_J = F^5 = T^(5J) >= T^300 and d_0 = F^5·R^5 <= R^20; radii must shrink by F^5 per stage."
+      }
+     ]
+    },
+    {
+     "id": "2.7e",
+     "kind": "theorem",
+     "name": "Bank.seal",
+     "statement": "Every wallet bank has a seal for every book.",
+     "hypotheses": [
+      "P palette, E extra, W wallet bank for (P, E), B a book"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Lock.lean (Bank.seal)"
+     },
+     "prerequisites": [
+      "target:2.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.15"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Quoted tables near a seal",
+   "targets": [
+    {
+     "id": "3.8",
+     "kind": "theorem",
+     "name": "Seal.Pre.quote",
+     "statement": "Alignment and pre-quotes (T2). At a near x: (a) an aligned table agrees with the wallet on diff, proj, minusK, minusI and asks of small masked bundles, has rate and rkey bounds, the offered-slot clause of Blanket, the clauses of Prices at visible tokens, Cut at known forks, Adds at cold joints and the blank bound; (b) pre-quotes form a convex set; (c) the pre-table of a family of warm-ups is a pre-quote; (d) a pre-quote under which hot joints add is quoted for B.",
+     "hypotheses": [
+      "(μ, x_0) a seal of W for B",
+      "x near the seal"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Quote/Aligned.lean (Seal.Aligned, Aligned.cut); Quote/Masking.lean (Wallet.spread); Quote/Mapped.lean; Quote/Pre.lean (Seal.Pre, pre_convex, Pre.quote, Seal.pre, Warming, Near.pre)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.9",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.14",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.17",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.18"
+     ],
+     "api": [
+      {
+       "name": "Seal.Aligned",
+       "role": "definition",
+       "statement": "cold costs on B-small blocks equal value_x"
+      },
+      {
+       "name": "Seal.pre",
+       "role": "construction",
+       "statement": "masked marginal quotes on small queries, 0 elsewhere"
+      },
+      {
+       "name": "Seal.Pre",
+       "role": "definition",
+       "statement": "aligned, Blanket, Prices for menus in the cabinet"
+      },
+      {
+       "name": "Warming",
+       "role": "definition",
+       "statement": "at most T^100 slots, T^300-rich"
+      }
+     ],
+     "tests": [
+      {
+       "name": "empty_cold_warmup",
+       "kind": "compatibility",
+       "statement": "The cold warm-up is empty, so every pre-table is aligned with x whatever the hot warm-ups."
+      }
+     ]
+    },
+    {
+     "id": "3.9c",
+     "kind": "theorem",
+     "name": "Window.general",
+     "statement": "General smoothing window: for c with c(0) = 0 and increments at most K on multisets of size at most R, box width N, k and ray ρ, with D = #ι(N−1) + (k−1)#ρ: (i) if D + #s <= R + 1, |marg(s) − Σ marg({i})| <= K·#s(#s−1)/N; (ii) if also D + #ρ <= R + 1 and #ι(N−1) + k#ρ <= R, |k Σ_ρ marg({i}) − c(kρ)| <= k·K·#ρ(#ρ−1)/N + 2#ι(N−1)K.",
+     "hypotheses": [
+      "ι finite, K >= 0, N, k >= 1",
+      "c(0) = 0, increments at most K below size R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Quote/Smooth.lean (Window.shift, Window.step, Window.linearize, Window.lip_many, Window.telescope), which run this route with the constants of the instance"
+     },
+     "prerequisites": [
+      "mathlib:Finset.expect",
+      "mathlib:Finset.expect_product",
+      "mathlib:Finset.abs_expect_le",
+      "mathlib:Finset.expect_sub_distrib",
+      "mathlib:Finset.sum_range_sub",
+      "mathlib:Multiset.induction",
+      "mathlib:Multiset.card_nsmul"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_type",
+       "kind": "degenerate",
+       "statement": "ι empty: both sides 0."
+      },
+      {
+       "name": "additive",
+       "kind": "compatibility",
+       "statement": "additive c: marg(s) = Σ γ_i exactly, error 0."
+      },
+      {
+       "name": "concave",
+       "kind": "non-example",
+       "statement": "c = K·min(#s,1): raw increments miss additivity by K, the smoothed marginal by K/(Nk)."
+      }
+     ]
+    },
+    {
+     "id": "3.9",
+     "kind": "theorem",
+     "name": "Window.additive",
+     "statement": "Smoothing windows (#ι <= M^3, increments <= M^24 below T^60, #ρ <= 2T, T^12 <= k <= T^30, β with values below T^7): (a) |marg(s) − Σ marg({i})| <= 2/T^3 for #s <= 2T; (b) |k Σ_ρ marg({i}) − c(kρ)| <= k/T^2.",
+     "hypotheses": [
+      "a window over a finite type"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Quote/Smooth.lean (Window, Window.back, Window.marg, Window.additive, Window.batch)"
+     },
+     "prerequisites": [
+      "target:3.9c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.10",
+     "kind": "theorem",
+     "name": "Seal.Near.hot",
+     "statement": "The heated quote at a near x for a ray: (a) hot is a pre-quote; (b) at a hot place, hot's cost of a small block of the class of a bag b is marg_v(b); (c) hot joints add, so hot is quoted for B; (d) |k Σ_row cost_hot − fare_x(k·row)| <= k/T^2 at every mode; (e) aligned p: |fare_x(b) − Σ_b cost_p(none, i)| <= 1/T^400 for at most T^150 cold generators.",
+     "hypotheses": [
+      "x near the seal",
+      "a ray: rows of at most 2T generators, T^12 <= k <= T^30"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Quote/Window.lean (Book.scene, Seal.fare, Ray, Near.window); Quote/Heat.lean (Near.hot, hot_marg, hot_quote, Aligned.fare, hot_batch)"
+     },
+     "prerequisites": [
+      "target:2.5",
+      "target:2.7",
+      "target:3.8",
+      "target:3.9",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.9",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.14",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.18",
+      "mathlib:Finset.expect"
+     ],
+     "api": [
+      {
+       "name": "Book.scene",
+       "role": "construction",
+       "statement": "juxtaposition of a bag of generators"
+      },
+      {
+       "name": "Seal.fare",
+       "role": "definition",
+       "statement": "cost of the masked scene at w_x"
+      },
+      {
+       "name": "Ray",
+       "role": "definition",
+       "statement": "rows of generators per mode and one k"
+      },
+      {
+       "name": "Seal.Near.hot",
+       "role": "construction",
+       "statement": "average of pre-tables over spins"
+      }
+     ],
+     "tests": [
+      {
+       "name": "cold_values",
+       "kind": "compatibility",
+       "statement": "Averaging over spins does not move cold values: hot is aligned."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Cargo routes and doubling schedules",
+   "targets": [
+    {
+     "id": "4.11f",
+     "kind": "theorem",
+     "name": "catalyst",
+     "statement": "General catalyst: for commutative monoids A, Λ and relations ⇒_κ on A reflexive at 0, translation invariant and composable with added labels, c + a ⇒_κ c + b gives c + n·a ⇒_(n·κ) c + n·b for every n in ℕ.",
+     "hypotheses": [
+      "A, Λ commutative monoids",
+      "reflexive, translation-invariant, composable relations"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Route/Route.lean (Can.repeat_catalyst), whose induction is this route on cargos"
+     },
+     "prerequisites": [],
+     "api": [],
+     "tests": [
+      {
+       "name": "n_two",
+       "kind": "computation",
+       "statement": "c + 2a ⇒ c + b + a ⇒ c + 2b with label 2κ."
+      }
+     ]
+    },
+    {
+     "id": "4.11",
+     "kind": "theorem",
+     "name": "Play.Can",
+     "statement": "Cargo, cargo routes and the deficit. (a) Routes compose; translation; delivery reflexive, monotone, transitive; the catalyst. (b) Routes preserve volume and being on B; ends have at most #a + (s+f)·stride·T^2 tokens. (c) credit satisfies Cap. (d) Some capped h has debts(h) = burden. (e) l·demand <= deficit + out, deficit <= l·demand, burden >= 0, volume(demand) <= bulk, volume(unload) = volume(load), loads on B, counts at most T^2 and T^3.",
+     "hypotheses": [
+      "B a book, r a play of B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Route/Cargo.lean (Play.load, Play.demand, debts_eq); Route/Route.lean (Play.Route, Play.Can, Can.repeat_catalyst, Route.card); Route/Deficit.lean (credit, Play.deficit, Play.burden, priced)"
+     },
+     "prerequisites": [
+      "target:4.11f",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.2",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.8",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.14",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.17",
+      "mathlib:Multiset.count_sub",
+      "mathlib:le_tsub_add",
+      "mathlib:tsub_le_self"
+     ],
+     "api": [
+      {
+       "name": "Play.Route",
+       "role": "definition",
+       "statement": "cargo routes with counters (s, f, i)"
+      },
+      {
+       "name": "Play.Can",
+       "role": "definition",
+       "statement": "delivery"
+      },
+      {
+       "name": "credit",
+       "role": "definition",
+       "statement": "G^3·vol, or min with cost(key k) on seeds"
+      },
+      {
+       "name": "Play.deficit",
+       "role": "definition",
+       "statement": "l·demand ∸ out"
+      },
+      {
+       "name": "Play.burden",
+       "role": "definition",
+       "statement": "credit of the deficit divided by l"
+      }
+     ],
+     "tests": [
+      {
+       "name": "truncation",
+       "kind": "non-example",
+       "statement": "Resets s→t twice and t→u once: deficit = 2l·{s}; a signed difference could make the burden negative."
+      },
+      {
+       "name": "seed_credit",
+       "kind": "computation",
+       "statement": "A key of rate and cost 0 gives credit 0 on its seed."
+      }
+     ]
+    },
+    {
+     "id": "4.12",
+     "kind": "theorem",
+     "name": "Play.schedule",
+     "statement": "Doubling and the schedule: (a) gain + stride·demand <= seed_slow + injection + seed_fast; (b) one slow step; (c) q periods with one fast step; (d) l periods double the fast seed; (e) start(u) with u + l = l·2^n delivers seed_slow + 2^n seed_fast + u·due with (u, u, nl); (f) every play has a schedule (G^8 <= u <= G^9, runs <= l^2) and every schedule has T^12 <= mass <= T^15, T^12 <= tank <= T^20, mass·lots <= last, start on B with at most T^25 tokens, route ends at most T^30, seed volume <= tank/G^8, start volume <= 2·tank, start credit <= mass·burden + tank/G^5.",
+     "hypotheses": [
+      "B a book, r a play of B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Route/Grow.lean (liquid, line, period, doubling, stages); Route/Schedule.lean (Play.Schedule, schedule, budget)"
+     },
+     "prerequisites": [
+      "target:4.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.17"
+     ],
+     "api": [
+      {
+       "name": "Play.Schedule",
+       "role": "definition",
+       "statement": "units, runs, last cargo, route start(u) → last with (u, u, runs), u·due <= last"
+      }
+     ],
+     "tests": [
+      {
+       "name": "witness_scale",
+       "kind": "computation",
+       "statement": "At J = l = 2^30, G = 2^30720: n = 245760, u = 2^30(2^245760 − 1) in [G^8, G^9], runs < 2^48 <= l^2."
+      },
+      {
+       "name": "stage_zero",
+       "kind": "degenerate",
+       "statement": "n = 0: u = 0, start(0) delivers itself."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Execution and the inventory theorem",
+   "targets": [
+    {
+     "id": "5.13",
+     "kind": "theorem",
+     "name": "fusion",
+     "statement": "Instructions and net risk: (a) at most T^50 instructions, the j-th f_j-priced, fuse to a Σ f_j-covered one; (b) carries and known forks are 0-priced, jobs priced by their cost; (c) near x: |delta_x − charge| <= 1/T^400 for reset trades, charge >= 0; (d) batch(r, p, N, pad) acts on (N·load_p + pad, N·unload_p + pad) and is N·resets-covered (slow) or 0-covered (fast) when N <= T^30 and pad has at most T^40 tokens on B.",
+     "hypotheses": [
+      "(μ, x_0) a seal of W for B",
+      "r a play of B"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Execute/Represents.lean (Represents, Frame); Execute/Split.lean (Op, Priced, Covered, fusion); Execute/Piece.lean (priced_carry, priced_fork, priced_job); Execute/Resets.lean (charge, Near.charge); Execute/Batch.lean (batch, batch_act, batch_cover); Execute/Deck.lean (SlotList.deck)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.5",
+      "target:2.7",
+      "target:4.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.4",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.9",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.14",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.20"
+     ],
+     "api": [
+      {
+       "name": "Op",
+       "role": "definition",
+       "statement": "instruction (b, k, i) with result k·i"
+      },
+      {
+       "name": "Priced",
+       "role": "definition",
+       "statement": "risk − 2proj_z <= f + vol/G^58 + 1/T^300"
+      },
+      {
+       "name": "Covered",
+       "role": "definition",
+       "statement": "in frame, risk − 2proj_y <= f + vol/G^58 + 1/T^200"
+      },
+      {
+       "name": "charge",
+       "role": "definition",
+       "statement": "delta at w_(x_0) of a reset"
+      }
+     ],
+     "tests": [
+      {
+       "name": "carry",
+       "kind": "computation",
+       "statement": "delta(port t, port t) <= 2vol/G^60 + 2/T^400 + 20/T^500; pricing by 2·diff alone leaves about 2·vol."
+      }
+     ]
+    },
+    {
+     "id": "5.14",
+     "kind": "theorem",
+     "name": "Near.target_batch",
+     "statement": "Sales, targets and rebates at a near x: (a) aligned p: slow payoffs <= −L·cost + 1/T^300 (total −L·resets + 1/T^200), sale payoffs <= sale + 1/T^300 (total proceeds + 1/T^200); (b) along a gap of size 0 proceeds increase and target decreases; (c) aligned and quoted p, threat r: target + 1/T <= fast_r(p); (d) threat, T^12 <= k <= T^30, b with rebate reads of cost fare_x(k·row_v): k·target <= rebate_x(b); (e) the batch input in frame: N·target <= rebate (fast), 0 <= rebate (slow).",
+     "hypotheses": [
+      "x near the seal",
+      "r a threat in (c)–(e)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Execute/Proceeds.lean (Wallet.face, proceeds, Aligned.sale); Execute/Resets.lean (Aligned.slow, Aligned.resets); Execute/Target.lean (target, Aligned.target, Near.target_batch); Execute/Rebate.lean (Near.rebate)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:2.7",
+      "target:3.8",
+      "target:3.10",
+      "target:4.11",
+      "target:5.13",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.17",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.18",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.20"
+     ],
+     "api": [
+      {
+       "name": "Wallet.face",
+       "role": "definition",
+       "statement": "the bid without its fee"
+      },
+      {
+       "name": "target",
+       "role": "definition",
+       "statement": "burden + bulk/(2G^2) + L·resets − proceeds"
+      }
+     ],
+     "tests": []
+    },
+    {
+     "id": "5.15",
+     "kind": "theorem",
+     "name": "Act.equity",
+     "statement": "Holdings, equity and one act: (a) one presentation suffices; (b) weight(n) <= L and >= L/(1 + disc) for n <= l^2; (c) an act exists for free a, input and result in frame, vol <= H/4, x_0 <=_(T^100) x; (d) an act gives a gap 0, x <=_(T^45) y, a free hero minted bundle of bill 0, the error and potential bounds, the delta bound + f + tank/G^44, and equity_y(n', one t, k·i) <= equity_x(n, a, b) + L·f − earned + tank/G^40.",
+     "hypotheses": [
+      "(μ, x_0) a seal",
+      "tank >= T^12, vol <= 2·tank"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Execute/Hold.lean (State.Free, weight, State.equity, Seal.Holds, Seal.holds); Execute/Move.lean (Act, act); Execute/Equity.lean (Act.equity)"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.5",
+      "target:2.7",
+      "target:5.13",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.5",
+      "roadmap:SimultaneousFeasibilityOfPrices §2.9",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.12",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.20"
+     ],
+     "api": [
+      {
+       "name": "State.Free",
+       "role": "definition",
+       "statement": "special, at most T^40 slots, available with the dormant target"
+      },
+      {
+       "name": "weight",
+       "role": "definition",
+       "statement": "L − n·l^2"
+      },
+      {
+       "name": "State.equity",
+       "role": "definition",
+       "statement": "pot + bill(a) + weight·delta"
+      },
+      {
+       "name": "Seal.Holds",
+       "role": "definition",
+       "statement": "every presentation has a free bundle within equity and error"
+      },
+      {
+       "name": "Act",
+       "role": "definition",
+       "statement": "walk plus a near state and a stamp with Execution"
+      }
+     ],
+     "tests": [
+      {
+       "name": "weight_decrement",
+       "kind": "characterisation",
+       "statement": "The decrement l^2 equals the rebate exchange constant; a decrement l would fail the step n' = n + 1."
+      }
+     ]
+    },
+    {
+     "id": "5.16",
+     "kind": "theorem",
+     "name": "Seal.run",
+     "statement": "Waypoints and the run: (a) stocking a cargo at x_0 within pot + Σ credit + volume/G^57 + 1/T^200; (b) (0, 0, 0, x_0, start(u)) is a waypoint; (c) one step of the route; (d) every route start(u) → c with counters within (u, u, l^2) ends at a waypoint; (e) allowance(u, u, runs) <= pot(x_0) + mass·proceeds − tank/G^3.",
+     "hypotheses": [
+      "a schedule of r",
+      "r a threat in (c), (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Execute/Stock.lean (Seal.stock); Execute (Seal.capital, Seal.allowance, Seal.haze, Seal.shortfall); Execute/Run.lean (Seal.run); Execute/Close.lean (Seal.seed)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:2.7",
+      "target:4.11",
+      "target:4.12",
+      "target:5.13",
+      "target:5.14",
+      "target:5.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §3.11",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.18",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.20"
+     ],
+     "api": [
+      {
+       "name": "Seal.allowance",
+       "role": "definition",
+       "statement": "capital + i·stride·L·resets − j·stride·target + (i + k)·tank/G^40"
+      },
+      {
+       "name": "Seal.haze",
+       "role": "definition",
+       "statement": "(1 + i + k)·tank/G^60"
+      }
+     ],
+     "tests": [
+      {
+       "name": "fast_step",
+       "kind": "computation",
+       "statement": "One fast step lowers the allowance by m·stride·target and adds tank/G^40."
+      },
+      {
+       "name": "start",
+       "kind": "computation",
+       "statement": "allowance(0,0,0) = capital, haze(0,0) = tank/G^60 >= 1/T^400."
+      }
+     ]
+    },
+    {
+     "id": "5.17",
+     "kind": "theorem",
+     "name": "Near.redeem",
+     "statement": "Redemption: (a) claim_w(b) <= claim_w(b at a) + weight(n)·delta_w(a, target b) at a sound w, n <= l^2; (b) near x with gap 0 from w_(x_0), holding c at (n, q, e, true): pot(x_0) + claim(b) − 2 <= q for bills of at most T^50 coupons presenting c in frame; (c) near x, N <= T^30, N·lots <= c on B with at most T^40 tokens: some bill presenting c has N·proceeds <= claim + volume(c)/G^64 + 1.",
+     "hypotheses": [
+      "(μ, x_0) a seal",
+      "r a play"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Execute/Face.lean (Bill.recover, Near.collect); Execute/Redeem.lean (Near.redeem)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.5",
+      "target:2.7",
+      "target:5.15",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.6",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.18",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.19",
+      "roadmap:SimultaneousFeasibilityOfPrices §5.20"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.17d",
+     "kind": "theorem",
+     "name": "Seal.deny",
+     "statement": "A seal of W for a book B and a threatening play of B cannot both exist.",
+     "hypotheses": [
+      "W a wallet bank, B a book"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Execute/Close.lean (Seal.deny)"
+     },
+     "prerequisites": [
+      "target:4.11",
+      "target:4.12",
+      "target:5.14",
+      "target:5.16",
+      "target:5.17",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.17"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.17e",
+     "kind": "theorem",
+     "name": "inventory",
+     "statement": "The inventory theorem: for every palette P, every extra E for P and every wallet bank W for (P, E), the contract of (P, E) holds: every finite set of at most M tickets has a table p and heights h with Blanket(p), Cap(h) and every ticket holding.",
+     "hypotheses": [
+      "P a palette",
+      "E an extra for P",
+      "W a wallet bank for (P, E)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "Theorem.lean (Palette.inventory)"
+     },
+     "prerequisites": [
+      "target:2.7e",
+      "target:5.17d",
+      "roadmap:SimultaneousFeasibilityOfPrices §1.7",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.14",
+      "roadmap:SimultaneousFeasibilityOfPrices §4.17"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "empty_extra",
+       "kind": "non-example",
+       "statement": "If E(m) is empty, {menu(m)} has no table, so no wallet bank for (P, E) exists."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "SimultaneousFeasibilityOfPrices",
+   "sections": [
+    "§1.2",
+    "§1.4",
+    "§1.5",
+    "§1.6",
+    "§1.7",
+    "§2.8",
+    "§2.9",
+    "§3.11",
+    "§3.12",
+    "§4.14",
+    "§4.15",
+    "§4.17",
+    "§5.18",
+    "§5.19",
+    "§5.20"
+   ],
+   "what": "palettes, the contract, wallets, the wallet laws and wallet banks, books, probes, atoms, plays, threats and the threat of an unsolved book, the reduction to books, and the price lemmas at a sound wallet"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SimultaneousArithmeticRealizationPartV",
+   "what": "the inventory theorem 5.17(e), composed with the wallet bank of a ready expedition (SimultaneousFeasibilityOfPricesPartIV) in its realization theorem"
+  }
+ ],
+ "gaps": []
+}
