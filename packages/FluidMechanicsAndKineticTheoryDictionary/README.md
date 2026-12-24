@@ -130,9 +130,9 @@ pp. 2–3; GS24, Section 2.1, (2.1), pp. 7–8.)
 - For a planar axisymmetric `C¹` field, `div u = r⁻¹∂_r(r u_r)` and `ω = r⁻¹∂_r(r u_θ)` (CCSV26, the
   display after (1.4)). For `u = x` these give 2 and 0; for `u = x^⊥`, 0 and 2.
 - Two uses of "radial" are distinct: a planar radial field here, `u = u_r(r) e_r`, is the gradient of the
-  radial function `∫₀^r u_r`, while the radial stream functions of §2.4 give fields with `u_r = 0`. In space a
+  radial function `∫₀^r u_r`, while the radial stream functions (see §2.4) give fields with `u_r = 0`. In space a
   radial field `u_r(r, z) e_r + u_z(r, z) e_z` need not be a gradient: `(0, 0, x₁² + x₂²)` has curl `−2r e_θ`
-  (§1.3).
+  (see §1.3).
 
 *Needs:* Mathlib `Orientation.rotation`, `LinearIsometryEquiv`; Tau Ceti `Orientation.circularFlow`;
 CompressibleEulerEquations §§1.2 and 1.3 (a Check); IncompressibleFluids §6.1.
@@ -657,15 +657,22 @@ starts in the class does (MZ24 Theorem 1.1, (1.2)–(1.6), p. 2). MZ24's rates, 
 horizontal and `ε⟨t⟩⁻²` for the vertical component and `ε²⟨t⟩⁻²` for the mean, for Gevrey perturbations
 of size ε of monotone shears, are an example, not part of the definition.
 
-- For a divergence-free U satisfying no-penetration, `⟨U^y⟩ = 0` (its derivative in y is
-  `−⟨∂_xU^x⟩ = 0` and it vanishes on a wall or, on the strip, is square-integrable), so the second
-  condition is the decay of the nonzero horizontal modes of the vertical component, and the first two
-  together are the decay of all nonzero modes of U.
+- For a divergence-free U satisfying no-penetration, `⟨U^y(t)⟩` is constant in y, its derivative in y
+  being `−⟨∂_xU^x(t)⟩ = 0`. It is 0 on the channel, where it vanishes on the walls, and on the strip
+  whenever `U^y(t) ∈ L²(Ω)`, since `‖⟨g⟩‖_{L²(ℝ)} ≤ L^(−1/2)‖g‖_{L²(Ω)}` and the only constant in `L²(ℝ)`
+  is 0. So on the channel, and on the strip for solutions with `U^y(t) ∈ L²(Ω)` for large t (which the
+  second condition asks), the second condition is the decay of the nonzero horizontal modes of the
+  vertical component, and the first two together are the decay of all nonzero modes of U.
 
 **Checks.**
 
 - A shear perturbation `(u(y) + δ(y), 0)` is a steady solution whose perturbation has no nonzero modes, so
   it damps trivially, with `u_∞ = δ`.
+- On the strip the hypothesis `U^y(t) ∈ L²(Ω)` of the fact above is needed: for the shear `u = tanh` and a
+  constant `c ≠ 0`, the boosted shear `v(t, x, y) = (u(y − ct), c)` with `p = 0` is a velocity–pressure
+  solution with zero force (`∂_tv₁ = −cu′(y − ct) = −v·∇v₁`, `div v = 0`) and no wall, its perturbation
+  `U(t) = (u(y − ct) − u(y), c)` is divergence-free with `⟨U^y⟩ = c ≠ 0`, and `‖U^y(t)‖_{L²(Ω)} = ∞` for
+  every t, so the solution does not exhibit inviscid damping.
 - Linearised Couette flow on `(ℝ/2πℤ) × ℝ`: `ω_k(t, y) = ω_k(0, y)e^(−ikty)`. For `ω₁(0, y) = e^(−y²)`, with
   `ĝ(η) = ∫ g(y) e^(−iyη) dy`, `ψ̂₁(t, η) = −ω̂₁(0, η + t)/(1 + η²)` and `ω̂₁(0, η) = √π e^(−η²/4)`, so the
   vertical velocity `ikψ₁` in mode 1 tends to 0 in L² by dominated convergence.
@@ -844,9 +851,16 @@ velocity of the two-dimensional Navier–Stokes equations with degenerate stocha
 - Mixing with exponents `(s, s′)` implies it with `(s, s″)` for every `s″ ≥ s′`, with the same rate.
 - On M the notion does not depend on the square chart partition: the norms of two partitions are equivalent
   (Tau Ceti `TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`), which changes only C. On a flat torus
-  the two definitions agree, both spaces consisting of the distributions that are locally in Mathlib's
-  Bessel-potential `H^s` near every point, so that the closed-graph argument behind that Tau Ceti theorem
-  makes their norms equivalent.
+  the square chart partition is taken for the smooth structure that Tau Ceti gives the orbit space of ℝ^d
+  under translation by Λ (`TauCeti.instIsManifoldAddQuotient`, compact by
+  `Submodule.instCompactSpaceOrbitRelQuotient`; with the descended Euclidean metric
+  `Submodule.orbitRelQuotientMetric` it is `Submodule.FlatQuotient Λ`, and for `Λ = ℤ^d` it is
+  `TauCeti.FlatTorus d`), the group quotient `FlatTorus Λ` of the Conventions being identified with it by the
+  homeomorphism `Submodule.flatQuotientHomeomorph Λ`, which carries the Riemannian volume to the measure of
+  the Conventions, `ZLattice.quotientHaar Λ volume` (`Submodule.map_riemannianVolume_flatQuotient`). Under
+  this identification the two definitions agree, both spaces consisting of the distributions that are
+  locally in Mathlib's Bessel-potential `H^s` near every point, so that the closed-graph argument behind that
+  Tau Ceti theorem makes their norms equivalent.
 
 **Checks.**
 
@@ -866,7 +880,8 @@ velocity of the two-dimensional Navier–Stokes equations with degenerate stocha
 
 *Needs:* §§3.1 and 3.2; ClassicalErgodicTheory §3.6; Tau Ceti `TauCeti.UnitAddTorus.MemSobolev`,
 `TauCeti.SquareChartPartition.sobolevSpace`, `TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`,
-`TauCeti.exists_squareChartPartition`.
+`TauCeti.exists_squareChartPartition`, `TauCeti.instIsManifoldAddQuotient`, `Submodule.instCompactSpaceOrbitRelQuotient`,
+`Submodule.FlatQuotient`, `Submodule.flatQuotientHomeomorph`, `Submodule.map_riemannianVolume_flatQuotient`.
 
 ### 3.5 Anomalous dissipation
 
@@ -930,7 +945,10 @@ stochastic Navier–Stokes equations of CR26 (1.1), which mixes exponentially in
 - The random distribution with variance 1 on one pair `±k` in each dyadic shell `2^j ≤ |k| < 2^(j+1)` and 0
   elsewhere (so `E‖φ‖²_{L²} = ∞`, every shell contributing the same amount) gives `E‖Π_{≤N} φ‖² ≍ log N`, but
   shell sums that vanish for most K: the cumulative law does not imply the shell-by-shell law.
-- The shell-by-shell law implies the cumulative one, since `Σ_{K≤N} K⁻¹ ≍ log N`.
+- For a measure with `E|φ̂(ξ)|² < ∞` for every ξ, the shell-by-shell law implies the cumulative one, since
+  `Σ_{K≤N} K⁻¹ ≍ log N` and the finitely many modes below the threshold contribute a finite constant. The
+  moment hypothesis is needed: a measure whose coefficient at one low mode has infinite variance, and whose
+  shell sums are `≍ K⁻¹` for large K, satisfies the shell-by-shell law and fails the upper bound `C log N`.
 - The law does not depend on the shape of the frequency cut-off: with the projections onto the cubes
   `max_j |k_j| ≤ N`, the sharp cube projections of HilbertTransformAndLittlewoodPaleyTheory §3.1 (on the
   torus, HilbertTransformAndLittlewoodPaleyTheory §3.2), it holds with other constants, since the ball of radius N lies in the cube of half-side N,
@@ -969,7 +987,7 @@ HardSphereDynamicsAndKineticLimits §§3.4 and 8.1 (a Check); §3.3 needs §§3.
 For a fluid layer of depth `d > 0` heated from below, with temperature difference `ΔT > 0`, gravitational
 acceleration `g > 0`, thermal expansion coefficient `α > 0`, kinematic viscosity `ν > 0` and thermal
 diffusivity `κ > 0`, the Rayleigh number is `Ra = gαΔT d³/(νκ)` and the Prandtl number is `Pr = ν/κ`. In the
-unit-height nondimensionalisation of Rayleigh–Bénard convection (§4.2) Ra is the coefficient of the
+unit-height nondimensionalisation of Rayleigh–Bénard convection (see §4.2) Ra is the coefficient of the
 buoyancy term `Ra T e_d`; in the height-H convention the buoyancy coefficient is 1 and the height H plays
 the part of `Ra^(1/3)` (OttoSeis2011, Section 1.2, the paragraph before (7); CM25 p. 2, before Corollary 1.3).
 
@@ -992,8 +1010,8 @@ Let `d ≥ 2`, `H > 0`, and let Λ be a lattice of `ℝ^(d−1)` or `Λ = 0`. Th
 is, for a lattice, the periodic slab of FluidInterfacesAndBoundaryLayersDictionary §1.1 with `J = [0, H]`,
 and, for `Λ = 0`, the unbounded layer `ℝ^(d−1) × [0, H]`, the closure of an open set of ℝ^d; its horizontal
 variable is `x′` and its vertical variable `x_d`. For `Ra > 0` and `Pr ∈ (0, ∞]`, a classical solution of
-Rayleigh–Bénard convection on a time interval `[0, T)` is a triple `(u, T, p)` of a velocity, a temperature
-and a pressure, continuously differentiable in time and twice in space on `(0, T) × Ω_H` and continuous up
+Rayleigh–Bénard convection on a time interval `[0, t₁)`, `0 < t₁ ≤ ∞`, is a triple `(u, T, p)` of a velocity, a temperature
+and a pressure, continuously differentiable in time and twice in space on `(0, t₁) × Ω_H` and continuous up
 to `t = 0` and to the plates, with
 
     Pr⁻¹(∂_t u + u·∇u) + ∇p − Δu = Ra T e_d,    div u = 0,    ∂_t T + u·∇T = ΔT,
@@ -1056,7 +1074,8 @@ take the limit where it exists; CM25's case is `C = [0, H]²`, OttoSeis2011's a 
 
 ### 4.4 The Nusselt number
 
-For a solution of §4.2 in the height-H convention, the Nusselt number is
+For a global solution of §4.2 (`t₁ = ∞`) on a horizontally periodic layer (Λ a lattice, so that the average
+of §4.3 is defined), in the height-H convention, the Nusselt number is
 
     Nu = H⁻¹ ∫₀^H ⟨u_d T − ∂_d T⟩ dx_d,
 
@@ -1172,7 +1191,7 @@ The bilinear collision operator is
     Q(g, f)(v) = ∫_{ℝ^d} ∫_{S^(d−1)} B(|v − v_*|, cos θ)(g′_* f′ − g_* f) dσ dv_*,
 
 defined for almost every v, with `Q(g, f) ∈ L¹`, when B satisfies Grad's cutoff and
-`∫∫ A(|v − v_*|)|g(v_*)||f(v)| dv_* dv < ∞` (ISV26 (1.1), p. 1). Under the non-cutoff integrability it is the
+`∫∫ A(|v − v_*|)|g(v_*)||f(v)| dv_* dv < ∞` (the quadratic case `g = f` is ISV26 (1.1), p. 1). Under the non-cutoff integrability it is the
 distribution
 
     ⟨Q(g, f), φ⟩ = ∫∫ g(v_*) f(v) K_φ(v, v_*) dv_* dv,   K_φ(v, v_*) = ∫_{S^(d−1)} B(|v − v_*|, cos θ)(φ(v′) − φ(v)) dσ,
@@ -1242,7 +1261,14 @@ collision increments and the collision measure); Mathlib `MeasureTheory.Measure.
 Besides HardSphereDynamicsAndKineticLimits §10.3's spatially inhomogeneous hard-sphere equation
 `∂_tf + v·∇_xf = Q(f, f)`, the space-homogeneous Boltzmann equation for a kernel B (§6.1, `d ≥ 2`) is
 `∂_tf = Q(f, f)` for `f(t, v)` on `[0, T) × ℝ^d` (ISV26 (1.1), p. 1). A classical solution is a nonnegative f,
-`C¹` in t, smooth and rapidly decaying in v, satisfying it pointwise (ISV26 Theorem 1.1, p. 3). Under the
+`C¹` in t, smooth and rapidly decaying in v, satisfying the equation at every `t < T` in the sense in which
+§6.1 defines `Q(f(t), f(t))` (ISV26 Theorem 1.1, p. 3): when B satisfies Grad's cutoff, with
+`∫∫ A(|v − v_*|) f(t, v_*) f(t, v) dv_* dv < ∞`, `∂_tf(t, v) = Q(f(t), f(t))(v)` for almost every v; when B
+satisfies the non-cutoff integrability and not Grad's cutoff, with
+`∫∫ f(t, v) f(t, v_*)(|v − v_*| + |v − v_*|²) Λ(|v − v_*|) dv_* dv < ∞`, `∫ ∂_tf(t) φ dv = ⟨Q(f(t), f(t)), φ⟩`
+for every `φ ∈ W^(2,∞)(ℝ^d)`, that is, the distribution `Q(f(t), f(t))` of §6.1 is the function `∂_tf(t)`.
+A cutoff kernel satisfies the non-cutoff integrability too (`Λ ≤ A`), and when both integrals are finite
+the first identity gives the second, by the identity `⟨Q(g, f), φ⟩ = ∫ Q(g, f) φ` of §6.1. Under the
 non-cutoff integrability, a weak solution with datum `f₀` is a measurable `f ≥ 0` in `L^∞([0, T); L¹₂(ℝ^d))`,
 `L¹₂` the integrable functions with `∫(1 + |v|²)|f| < ∞`, such that for every `t < T`
 
@@ -1273,8 +1299,12 @@ inhomogeneous, for hard spheres and Gaussian-bounded.
   Theorem 1.1, p. 470), and its moments stay bounded in time because those of `f₀` are finite (Elmroth's
   theorem, as MW99 recall in Section 1, p. 470); bounded third moments give the integrability of the
   definition, Λ being a multiple of r, and integrating the equation against φ makes it a weak solution.
-- A classical solution with enough decay is a weak solution, by the cutoff identity of §6.1 applied to the
-  truncations of B.
+- A classical solution with enough decay (`∫(1 + |v|²) f(t)` bounded on `[0, T)`, and for each `t < T`
+  `∂_tf ∈ L¹([0, t] × ℝ^d)` and `∫₀^t ∫∫ f f_*(|v − v_*| + |v − v_*|²) Λ(|v − v_*|) dv_* dv ds < ∞`) is a weak
+  solution with datum `f(0)`: integrating the identity of the definition over `[0, t]` gives
+  `∫ φ f(t) − ∫ φ f(0) = ∫₀^t ∫ ∂_sf(s) φ dv ds = ∫₀^t ⟨Q(f(s), f(s)), φ⟩ ds` by Fubini's theorem, φ being
+  bounded; for a cutoff kernel the integrand `∫ Q(f(s), f(s)) φ` is first rewritten by the identity
+  `⟨Q(g, f), φ⟩ = ∫ Q(g, f) φ` of §6.1.
 
 *Needs:* §6.1; HardSphereDynamicsAndKineticLimits §§10.2 and 10.3; HardSphereDynamicsAndKineticLimits Layer 9
 (its section on Maxwellians of every mass).
@@ -1645,6 +1675,16 @@ At the pinned revision, all under `TauCeti/`:
   `TauCeti.exists_squareChartPartition` (`Geometry/Manifold/VectorBundle/FiniteBundleAtlas/SquareChartPartition.lean`):
   a square chart partition of every smooth vector bundle over a compact boundaryless manifold with
   finite-dimensional model, §3.4.
+- `TauCeti.instIsManifoldAddQuotient` (`Geometry/Manifold/Instances/Quotient.lean`) and
+  `Submodule.instCompactSpaceOrbitRelQuotient` (`Algebra/Module/ZLattice/Quotient.lean`): the orbit space of a
+  discrete submodule acting by translation is a smooth manifold, compact for a full lattice;
+  `Submodule.orbitRelQuotientMetric` and `Submodule.FlatQuotient` (`Geometry/Manifold/Riemannian/FlatTorus/Lattice.lean`):
+  the descended Euclidean metric and the flat quotient; `Submodule.flatQuotientHomeomorph` and
+  `Submodule.map_riemannianVolume_flatQuotient` (`Geometry/Manifold/Riemannian/FlatTorus/Haar.lean`): the
+  homeomorphism onto the group quotient `E ⧸ L`, carrying the Riemannian volume to
+  `ZLattice.quotientHaar L volume` (`Algebra/Module/ZLattice/Quotient/Haar.lean`), the image of Lebesgue measure
+  restricted to a fundamental domain; `TauCeti.FlatTorus` (`Geometry/Manifold/Riemannian/FlatTorus/Basic.lean`):
+  the flat torus `ℝⁿ/ℤⁿ`. These give `FlatTorus Λ` the manifold structure of the comparison in §3.4.
 - `TauCeti.Diff` (`Geometry/Diffeomorphism/Group.lean`) and `TauCeti.riemannianVolume`
   (`Geometry/Manifold/Riemannian/VolumeDensity/Volume.lean`): §5.1.
 

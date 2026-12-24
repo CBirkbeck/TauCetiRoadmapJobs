@@ -6,8 +6,9 @@ the vorticity through a cross-section of the whole vortex: for a planar vortex w
 `ω = ∂₁u₂ − ∂₂u₁`, `Γ = ∫_{ℝ²} ω dx`, which for a `C¹` field is the limit as `R → ∞` of the line integral
 `∮ u·dx` counterclockwise round the circle of radius `R` about the core, by Green's formula; for a vortex
 in ℝ³ whose vortex lines each cross a surface `S` once (for an axisymmetric vortex ring, a half-plane
-bounded by its axis), `Γ = ∫_S ω·n dS` with `ω = curl u` (§6.1) integrable on `S` and `n` the unit normal
-in the direction in which the vortex lines cross `S`. For a point vortex, whose vorticity `Γδ_c` is a point
+bounded by its axis), `Γ = ∫_S ω·n dS` with the vorticity
+`ω = curl u = (∂₂u₃ − ∂₃u₂, ∂₃u₁ − ∂₁u₃, ∂₁u₂ − ∂₂u₁)` integrable on `S` and `n` the unit normal in the
+direction in which the vortex lines cross `S`. For a point vortex, whose vorticity `Γδ_c` is a point
 mass, `Γ` is that mass, and the line integral round every closed curve winding once round `c` equals it.
 Define the circulation Reynolds number `Re_Γ = Γ/ν`. The scales are data chosen with the flow (a typical
 speed and size, the radius of a vortex core, the width of a diffusing layer), and the two numbers are the
@@ -36,4 +37,4 @@ ratios of the inertial term `(u·∇)u` to the viscous term `νΔu` that those s
   kept fixed, `u'(x,t) = a u(x/a, t)` with `p'(x,t) = a² p(x/a, t)` is in general not a solution, its time
   derivative, convective and pressure terms gaining `a` and its viscous term `a⁻¹`.
 
-*Needs:* the Conventions (classical solutions, scaling), §4.3, §6.1.
+*Needs:* the Conventions (classical solutions, scaling), §4.3.
