@@ -256805,10 +256805,26 @@
    "reported": "2026-12-24",
    "reporter": "claude fable",
    "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44588#issuecomment-8028390453"
+  },
+  {
+   "kind": "misprint",
+   "source": "DGL",
+   "locator": "Notation and Conventions, printed p. iv",
+   "says": "Fin(S) as the set of F ⊆ X with X finite",
+   "should": "the set of finite F ⊆ S",
+   "affects": "nothing",
+   "note": "",
+   "roadmap": "NonstandardExtensionsAndTransfer",
+   "job": "RT-NonstandardExtensionsAndTransfer~2b",
+   "board_pr": 44570,
+   "head": "6866b3d",
+   "reported": "2026-12-24",
+   "reporter": "claude fable",
+   "comment": "https://github.com/TauCetiProject/TauCetiRoadmapJobs/pull/44570#issuecomment-8029830448"
   }
  ],
- "scanned_to": "2026-12-24T10:18:36Z",
- "updated": "2026-12-24T10:18:48Z",
+ "scanned_to": "2026-12-24T10:31:09Z",
+ "updated": "2026-12-24T10:32:34Z",
  "covered": [
   {
    "job": "ERRATA-TemperleyLieb",
