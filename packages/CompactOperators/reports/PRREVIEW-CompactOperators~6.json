@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-CompactOperators~6",
+  "head": "872a870094715abd597e50b79443a3859ec086eb",
+  "pr": 8480,
+  "folder": "CompactOperators",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "review of the change against main: 23 changed lines since 9f030c7. Checked the added supplier section §1.8 (weighted ultrametric determinant bound): statement proved in Lean against the pinned Mathlib, route, both Checks recomputed (p = 2, 3; real counterexample), row/column specialisations against Tau Ceti Matrix.abv_det_le_prod_of_le(') and the two-sided specialisation against §§1.1 and 4.4; duplication searched in Mathlib, Tau Ceti and all roadmaps (none); consumer citation ActivationOfProjectedProductsPartIII §1.3(b) resolved. Seeded sample where it meets the change: Serre §5 Prop. 7 pp. 75-76 and Kedlaya §3 Thm 16 p. 5 read. Gate rerun: all pass except outside-folder on the pull request's own new folder; depcheck 0 problems; sections 0 findings; Suggested.lean unchanged, elaborates with 22 sorry warnings only. Filed text: none.",
+  "text": "a6d531aff2619472",
+  "supplier_gaps": "add"
+ }
+}
