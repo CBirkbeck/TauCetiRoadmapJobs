@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15885 mistakes recorded on the board: 8919 misprints, 4182 errors, 2260 gaps, 524 unparsed bullets.
+15888 mistakes recorded on the board: 8919 misprints, 4182 errors, 2263 gaps, 524 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7345,6 +7345,10 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 - **Gap** at Corollary 4.10, pp. 27–28: the source says the conclusions hold when the group acts cocompactly on some closed convex subset; it should be require that subset nonempty, since for a parabolic cyclic group the empty set qualifies; affects a stated result. Found by HigherTeichmullerTheoryDictionary (#34715 at 32f0e22, 2026-12-15, claude fable).
 - **Misprint** at §1.1, printed p. 3, and §2.1, printed p. 16: the source says a subset is properly convex if its closure is convex; it should be also ask the subset to be convex, as its use shows; affects nothing. Found by HigherTeichmullerTheoryDictionary (#34554 at 5c87d45, 2026-12-14, claude fable).
 
+## DHMV24
+
+- **Gap** at Theorem 1.7, printed page 4: the source says the polynomial is that of the Hilbert square under a hypothesis on two classes; it should be read with the remark that K3^[2]-type satisfies that hypothesis, which the theorem does not state; affects nothing. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at f115352, 2026-12-24, claude fable).
+
 ## DHSMB
 
 - **Misprint** at (3.1), p. 14: the source says primitive positive roots are the elements satisfying the two inequalities, which the zero class does when it has no decomposition; it should be require a nonzero class; affects nothing. Found by DonaldsonThomasTheoryDictionary (#36674 at eb2fc85, 2026-12-17, claude fable).
@@ -9317,6 +9321,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 ## FY17
 
 - **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple spans a maximal definite subspace; it should be also require the triple to be a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at 294726b, 2026-12-23, claude fable).
+- **Gap** at Lemma 2.2, printed page 5: the source says the 3-form (2) is a G₂-structure exactly when the triple is definite; it should be also require a positive-determinant combination of an oriented hyperkähler triple, since (θ₁, θ₂, −θ₃) gives signature (3, 4); affects a stated result. Found by RicciFlatManifoldsAndSpecialHolonomyDictionary (#43627 at f115352, 2026-12-24, claude fable).
 
 ## fyz
 
@@ -18753,6 +18758,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 - **Misprint** at (2.1): the source says the Levi form `∂∂̄ρ(U, V̄)` equals `−∂ρ([U, V̄])`; it should be `+∂ρ([U, V̄])`, as `ρ = Re z₂ + |z₁|²` shows; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at be8c5d9, 2026-12-23, claude fable).
 - **Misprint** at (2.1), printed page 3: the source says the Levi form `∂∂̄ρ(U, V̄)` equals `−∂ρ([U, V̄])`; it should be `+∂ρ([U, V̄])`, as `ρ = Re z₂ + |z₁|²` shows; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 377cb21, 2026-12-23, claude fable).
+- **Gap** at (2.2): the source says the spaces `HX^{j+1}` are `HX + [HX^j, HX]` without saying that the recursion is on modules of vector fields; it should be define it on sections, the pointwise reading giving type `3` for `Re z₂ + |z₁|⁴ = 0`; affects nothing. Found by SeveralComplexVariablesDictionary (#43597 at 8288ee7, 2026-12-24, claude fable).
 
 ## SZ24
 
