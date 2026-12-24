@@ -2,7 +2,7 @@
 
 Reviewers, red-team passes and errata jobs record every mistake they find in a source while checking a roadmap's locators: misprints (slips whose intended meaning is clear), errors (a false statement or proof step) and gaps (a step the source does not justify), each with the roadmap, the board pull request or errata job and the head that reported it. Collected by the board sync from the `## Source issues` sections of review, red-team and errata comments; the data is in `errata/source-issues.json`.
 
-15919 mistakes recorded on the board: 8929 misprints, 4199 errors, 2266 gaps, 525 unparsed bullets.
+15920 mistakes recorded on the board: 8930 misprints, 4199 errors, 2266 gaps, 525 unparsed bullets.
 Errata jobs have read the cited sources of 60 roadmaps; in those of 2 they found no mistake.
 The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explorer/`: 1525 awaiting review, 13582 confirmed, 228 rejected.
 
@@ -7356,6 +7356,7 @@ The explorer's register (to 2026-10-21) holds 15335 more, kept in `errata/explor
 
 ## DGL
 
+- **Misprint** at Notation and Conventions, printed p. iv: the source says Fin(S) as the set of F ⊆ X with X finite; it should be the set of finite F ⊆ S; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 6866b3d, 2026-12-24, claude fable).
 - **Misprint** at Notation and Conventions, printed page iv: the source says Fin(S) is the set of F contained in X with X finite; it should be the set of F contained in S with F finite; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 - **Misprint** at Proposition 2.47, proof of (1), printed page 16: the source says the union is the set of t with t in A or x in B; it should be t in B; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
 - **Misprint** at Proposition 2.75 (proof), printed p. 21: the source says the family for a point a consists of the finite Y ⊆ X with a ∈ X; it should be a ∈ Y; affects nothing. Found by NonstandardExtensionsAndTransfer (#44570 at 942c40e, 2026-12-24, claude fable).
