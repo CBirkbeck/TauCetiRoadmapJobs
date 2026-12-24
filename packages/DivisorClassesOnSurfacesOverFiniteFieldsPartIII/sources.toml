@@ -17,7 +17,7 @@ licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); page numbers are the printed ones (running heads 62 and 63); the labels and lines of build/main.tex are not cited"
-cited_for = ["3", "10"]
+cited_for = ["5.1", "5.2", "5.3"]
 
 [[source]]
 id = "OAI26lib"
@@ -25,7 +25,7 @@ authors = "OpenAI"
 title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
 year = 2026
 locator_scheme = "section"
-locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: TateShafarevich (Spec.lean with classes MinSha and ShaOpen; Definition, Nis, Approx, Cont, HenselCompare, Low, RelPic, Surface, Strict, StrictPush, Retract, Lift, PointSupport, PrimaryFiniteness); GlobalFunctionFields; EtaleCohomology; KummerCohomology; StatementComparison; Assembly/BirchSwinnertonDyer.lean (closed terms Mu.SurfaceBr.functionBSD, PicCore.JacobianRetract.functionBSD, MinSha.functionBSD); folder lean/OAI/NumberTheory/Transcendence (Deep/Et, Geo)"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: TateShafarevich/ files Spec.lean (MinSha, ShaOpen), Definition.lean (Sha), Nis.lean (sha_equiv_nis), RelPic.lean (Pointed.edge_bijective), Strict.lean, StrictPush.lean (isPush_of_strictTest), Surface.lean (pointed_surface), Retract.lean (Witness.retract), Lift.lean (finite_sha_primary), PointSupport.lean (detect), PrimaryFiniteness.lean (finite_primary); GlobalFunctionFields/Base.lean (Base); EtaleCohomology (AGp, AGpEtExtras, AbPull, Smooth, Rational); KummerCohomology/SurfaceBr.lean (SurfaceBr); Assembly/BirchSwinnertonDyer.lean (the three functionBSD terms); the declarations used are named at each README locator"
 url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/TateShafarevich/Spec.lean"
 fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/TateShafarevich/Spec.lean"
 fetched_at = "2026-12-22T12:15:35Z"
@@ -33,8 +33,8 @@ sha256 = "7b46929933f79bf39633ccd65b32eda885043b63989f9c96c5926d6946a48c77"
 licence_class = "author-page"
 status = "certified"
 accessed = "2026-12-22"
-version_note = "commit 25d68c0 of github.com/openai/math (lean/LICENSE: Apache License 2.0); machine-written, not refereed; read as text, nothing built; the recorded file is TateShafarevich/Spec.lean, and the other files of the locator are cited by path and line from the same commit"
-cited_for = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+version_note = "commit 25d68c0 of github.com/openai/math (lean/LICENSE: Apache License 2.0); machine-written, not refereed; read as text, nothing built; the recorded file is TateShafarevich/Spec.lean, and the other files of the locator are cited by path and declaration from the same commit"
+cited_for = ["1.1", "1.2", "1.3", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3", "3.4", "3.5", "4.1", "4.2", "5.1", "5.2"]
 
 [[source]]
 id = "MilneADT"
@@ -52,7 +52,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "second edition as posted by the author; page numbers are the printed ones of that edition (the PDF has eight front pages, so PDF page = printed page + 8)"
-cited_for = ["4", "A5"]
+cited_for = ["2.1", "NeronModelsAndSemistableAbelianVarieties Layer 6 addition"]
 
 [[source]]
 id = "Stacks"
@@ -60,7 +60,7 @@ authors = "The Stacks project authors"
 title = "The Stacks project, Chapter 59: Étale Cohomology"
 year = 2026
 locator_scheme = "tag"
-locator = "Lemma 59.55.1 (Tag 03QO); Lemma 59.57.6 (Tag 0DV3); Lemma 59.82.6 (Tag 09ZH); Theorem 59.82.7 (Tag 09ZI)"
+locator = "Theorem 59.53.1 (Tag 03Q9); Lemma 59.55.1 (Tag 03QO); Lemma 59.57.6 (Tag 0DV3); Lemma 59.82.6 (Tag 09ZH); Theorem 59.82.7 (Tag 09ZI)"
 url = "https://stacks.math.columbia.edu/download/etale-cohomology.pdf"
 fetched_from = "https://stacks.math.columbia.edu/download/etale-cohomology.pdf"
 fetched_at = "2026-12-22T12:18:51Z"
@@ -69,4 +69,22 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-22"
 version_note = "chapter PDF as downloaded on 2026-12-22; cited by tag, which is stable; the chapter is number 59 of the full book"
-cited_for = ["A2", "A4"]
+cited_for = ["1.2", "3.1", "SchemeAndStackFoundations Layer 2 additions"]
+
+[[source]]
+id = "TAT66"
+authors = "John Tate"
+title = "On the conjectures of Birch and Swinnerton-Dyer and a geometric analog"
+year = 1966
+venue = "Séminaire Bourbaki, exposé 306 (1965/66), pp. 415-440"
+locator_scheme = "theorem"
+locator = "§3, Theorem 3.1 (p. 424) and the remark following it (p. 425)"
+url = "https://www.numdam.org/item/SB_1964-1966__9__415_0.pdf"
+fetched_from = "https://www.numdam.org/item/SB_1964-1966__9__415_0.pdf"
+fetched_at = "2026-12-24T04:06:19Z"
+sha256 = "dcc5e2dfbf2ec6d8d9766a018d7789bba76eed26db731929239b73d425a55093"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-24"
+version_note = "Numdam scan; page numbers are the printed ones (the PDF has a cover sheet, so PDF page = printed page - 413)"
+cited_for = ["3.2", "4.2"]

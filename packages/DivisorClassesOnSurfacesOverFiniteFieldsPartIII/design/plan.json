@@ -1,0 +1,1292 @@
+{
+ "roadmap": "DivisorClassesOnSurfacesOverFiniteFieldsPartIII",
+ "title": "Divisor classes on surfaces over finite fields, part III: Tate–Shafarevich groups through the relative Picard sheaf",
+ "parent": "DivisorClassesOnSurfacesOverFiniteFields",
+ "summary": "Supplier part of DivisorClassesOnSurfacesOverFiniteFields, whose end goal is finiteness of Ш and the Birch–Swinnerton-Dyer formula over global function fields. For a base curve over a finite field and a commutative group scheme over its function field, Ш is described by classes of the direct image vanishing at the closed points; the relative Picard sheaf of a pointed fibration is built; ℓ-primary classes of Ш lift to its cohomology, giving that finite ℓ-primary Brauer groups of regular fibred surfaces imply finite ℓ-primary Ш for any group scheme with a retract through the relative Picard sheaf, ℓ prime to the retract degree. Given the strong property of TwistedBundlesAndHermitianPencils, ℓ-primary Brauer groups of surfaces are finite, and with Jacobian retracts one prime ℓ ≠ p has finite Ш[ℓ^∞], the joint DivisorClassesOnSurfacesOverFiniteFields §10.7(b).",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Bases, the étale sheaf of a commutative group scheme and Ш",
+   "targets": [
+    {
+     "id": "1.1.a",
+     "kind": "theorem",
+     "name": "Base.facts",
+     "statement": "For a base B (DivisorClassesOnSurfacesOverFiniteFields §10.4): p is prime; π is proper; B is locally noetherian, quasi-compact, Jacobson, integral, of dimension one; η is a flat monomorphism; every point is generic or closed; a closed set missing the generic point is finite; every T → B with all points over the generic point factors uniquely through η; K is infinite; each O_v is a DVR with fraction field K, κ(v) finite, q = p^(deg B), q_v = p^(deg v), deg B | deg v.",
+     "hypotheses": [
+      "B a base: finite field k of characteristic p, π : B → Spec k smooth projective geometrically connected of dimension one"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/GlobalFunctionFields/Base.lean (structure Base and its namespace); TateShafarevich/PrimaryFiniteness.lean (Base.infinite_K)"
+     },
+     "prerequisites": [
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.4",
+      "mathlib:AlgebraicGeometry.Flat.isIso_of_surjective_of_mono",
+      "tauceti:TauCeti.AlgebraicGeometry.IsProjective.isProper",
+      "tauceti:TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degrees_F4",
+       "kind": "computation",
+       "statement": "B = ℙ¹ over 𝔽_4: deg B = 2; a place of degree three over k has q_v = 64, deg v = 6."
+      },
+      {
+       "name": "dimension_two_nonexample",
+       "kind": "non-example",
+       "statement": "On ℙ²_k the generic point of a line is neither generic nor closed."
+      },
+      {
+       "name": "K_infinite",
+       "kind": "computation",
+       "statement": "For B = ℙ¹, K = k(t) contains all t^m."
+      }
+     ]
+    },
+    {
+     "id": "1.1.b",
+     "kind": "definition",
+     "name": "Base.completion",
+     "statement": "Ô_v is Mathlib's adic completion of O_v at its maximal ideal, a complete DVR; K_v = Frac Ô_v, loc_v : K → K_v induced, residue maps compatible.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/GlobalFunctionFields/Completion.lean"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "mathlib:AdicCompletion",
+      "mathlib:IsDiscreteValuationRing"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.1.c",
+     "kind": "definition",
+     "name": "Base.Window",
+     "statement": "Windows (open immersions through which η factors; finitely many places outside) and covers of bases (finite flat maps of the curves with cartesian square of generic points; every proper surjective map of the curves is one); a scheme quasi-compact and locally of finite type over a finite ring has finitely many R-points for every finite local ring R.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/GlobalFunctionFields/Window.lean, Cover.lean"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "mathlib:AlgebraicGeometry.Flat.isIso_of_surjective_of_mono"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2",
+     "kind": "definition",
+     "name": "etaleSheafOfGroupScheme",
+     "statement": "For S locally noetherian, A a commutative group scheme over S and s : X → S, the sheaf A_s on X_ét with sections over étale U the S-morphisms U → A, added by the group law; for A over K, res_v and Ш(A/K) = ⋂_v ker(H¹(Spec K, A_K) → H¹(Spec K_v, A_(K_v))).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/EtaleCohomology/AGp.lean, AGpEtExtras.lean, AbPull.lean; TateShafarevich/Definition.lean (resH1, shaKer, Sha)"
+     },
+     "prerequisites": [
+      "target:1.1.b",
+      "mathlib:CategoryTheory.GrpObj",
+      "mathlib:CategoryTheory.IsCommMonObj",
+      "mathlib:CategoryTheory.Sheaf.H",
+      "tauceti:AlgebraicGeometry.Scheme.restrictSmallEtale",
+      "roadmap:SchemeAndStackFoundations §2.1"
+     ],
+     "api": [
+      {
+       "name": "sections_and_stalks",
+       "role": "evaluation",
+       "statement": "Global sections are the S-morphisms X → A; the stalk at x̄ is A(O^sh_(X,x̄)); over a field, Gal(k^s/k) acts on A(k^s) by transport."
+      },
+      {
+       "name": "map_of_hom",
+       "role": "functoriality",
+       "statement": "A homomorphism A → A′ gives A_s → A′_s; onto on stalks if smooth and surjective."
+      },
+      {
+       "name": "pullback",
+       "role": "functoriality",
+       "statement": "f : Y → X over S gives a map from A_s to A_(s∘f) over f, compatible with composition."
+      }
+     ],
+     "tests": [
+      {
+       "name": "Gm_stalk",
+       "kind": "non-example",
+       "statement": "For A = 𝔾_m the stalk over a place is (O^sh_v)^×, not κ(v)^(s×)."
+      },
+      {
+       "name": "Gm_sha",
+       "kind": "computation",
+       "statement": "Ш(𝔾_m/K) = 0 since H¹(Spec K, 𝔾_m) = Pic(Spec K) = 0."
+      },
+      {
+       "name": "zero_group",
+       "kind": "degenerate",
+       "statement": "Ш(0/K) = 0."
+      }
+     ]
+    },
+    {
+     "id": "1.2.a",
+     "kind": "theorem",
+     "name": "etaleSheafOfGroupScheme_stalk",
+     "statement": "Sections and stalks of A_s as in 1.2's API; Galois action by transport.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/EtaleCohomology/AGpEtExtras.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "tauceti:TauCeti.StrictHenselization.neighbourhoodLimitConeIsLimit",
+      "tauceti:TauCeti.AlgebraicGeometry.Scheme.galoisStalkMap"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.b",
+     "kind": "theorem",
+     "name": "etaleSheafOfGroupScheme_map_surjective",
+     "statement": "A homomorphism gives a sheaf map, functorially; smooth surjective homomorphisms are onto on stalks.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/EtaleCohomology/Smooth.lean"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:SchemeAndStackFoundations §0.14"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.c",
+     "kind": "construction",
+     "name": "etaleSheafOfGroupScheme_pullback",
+     "statement": "Pullback map from A_s to A_(s∘f) over f, compatible with composition.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/EtaleCohomology/AbPull.lean"
+     },
+     "prerequisites": [
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.d",
+     "kind": "theorem",
+     "name": "isTorsion_H1_etaleSheafOfGroupScheme",
+     "statement": "H¹(Spec K, A_K) is torsion; hence Ш(A/K) is torsion.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Stacks",
+      "where": "Lemma 59.57.6 (Tag 0DV3)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:SchemeAndStackFoundations §2.15"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.2.e",
+     "kind": "theorem",
+     "name": "tateShafarevich_eq_restrictionData",
+     "statement": "For an abelian variety A over the function field of a base, A_K and the A_(K_v) with the pullback maps are restriction data of DivisorClassesOnSurfacesOverFiniteFields §10.4, Ш(A/K) = Ш(A/K; R) there, hence equals the Ш(A/K) of DivisorClassesOnSurfacesOverFiniteFields §4.2.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/StatementComparison/TateShafarevich.lean (the library's bridge)"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.4",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §4.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "MinimalFiniteness",
+     "statement": "For a prime p: for every base over a finite field of characteristic p and every abelian variety A over K, there is a prime ℓ ≠ p with Ш(A/K)[ℓ^∞] finite. It is the conclusion of DivisorClassesOnSurfacesOverFiniteFields §10.7(b) at p, for all completions and restriction data (1.2(e), §10.4).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Spec.lean (class MinSha)"
+     },
+     "prerequisites": [
+      "target:1.2.e",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §10.7",
+      "mathlib:CommGroup.primaryComponent"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_abelian_variety",
+       "kind": "degenerate",
+       "statement": "For A = 0, Ш = 0 and every prime ℓ ≠ p serves."
+      },
+      {
+       "name": "primary_component_not_prime",
+       "kind": "computation",
+       "statement": "For M = ℤ/12, M[6^∞] = M = M[2^∞] ⊕ M[3^∞]; M[1^∞] = 0 and M[0^∞] = M."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Classes trivial at the closed points",
+   "targets": [
+    {
+     "id": "2.1",
+     "kind": "definition",
+     "name": "nis",
+     "statement": "For a sheaf F on B_ét, nis(F) ⊆ H¹(B, F) is the subgroup of classes whose pullback along every Spec κ(v) → B vanishes.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Nis.lean (nis, mem_nis)"
+     },
+     "prerequisites": [
+      "target:1.1.a",
+      "roadmap:SchemeAndStackFoundations §2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.1.a",
+     "kind": "theorem",
+     "name": "exists_residue_section_completion",
+     "statement": "For every place v there is a ring map κ(v) → Ô_v that is a section of the residue map.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Nis.lean (V.exists_cres_section)"
+     },
+     "prerequisites": [
+      "target:1.1.b",
+      "mathlib:Algebra.FormallySmooth.exists_kerProj_comp_eq_id"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.1.b",
+     "kind": "theorem",
+     "name": "pullback_completion_eq_zero",
+     "statement": "For a scheme Y, a : Spec Ô_v → Y with restriction t to Spec κ(v), every sheaf F on Y_ét and every n, a class of Hⁿ(Y, F) with zero pullback along t has zero pullback along a.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Nis.lean (arc_vanishes)"
+     },
+     "prerequisites": [
+      "target:2.1.a",
+      "mathlib:HenselianLocalRing",
+      "gap:henselian-local-cohomology-all-coefficients"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.1.c",
+     "kind": "theorem",
+     "name": "nis_le_tateShafarevich",
+     "statement": "For A a commutative group scheme of finite type over K and a map u from F to A_K over η, H¹(B, F) → H¹(Spec K, A_K) sends nis(F) into Ш(A/K).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Nis.lean (nis_sha)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:2.1.b",
+      "target:1.2",
+      "roadmap:SchemeAndStackFoundations §2.1"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.1.d",
+     "kind": "theorem",
+     "name": "nis_equiv_tateShafarevich",
+     "statement": "If u identifies F with η_*A_K, then H¹(B, F) → H¹(Spec K, A_K) is injective and restricts to nis(F) ≅ Ш(A/K).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Nis.lean (sha_lift, sha_equiv_nis)"
+     },
+     "prerequisites": [
+      "target:2.1.c",
+      "gap:localization-sha-dedekind-finite-type"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "push_hypothesis_needed",
+       "kind": "non-example",
+       "statement": "For F = 𝔾_(m,B), nis(F) = Pic B ≠ 0 while Ш(𝔾_m/K) = 0."
+      },
+      {
+       "name": "direct_image_Gm",
+       "kind": "compatibility",
+       "statement": "For F = η_*𝔾_(m,K), H¹(B, η_*𝔾_m) = 0, matching the divisor sequence on B."
+      }
+     ]
+    },
+    {
+     "id": "2.2",
+     "kind": "theorem",
+     "name": "eq_zero_of_pullback_closedPoints",
+     "statement": "On a noetherian X, for F with zero stalks at geometric points over non-closed points, F ≅ ⊕_v (i_v)_*(i_v⁻¹F), Hⁿ(X, F) ≅ ⊕_v Hⁿ(Spec κ(v), i_v⁻¹F), and a class vanishing at every closed point is zero.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/PointSupport.lean (detect)"
+     },
+     "prerequisites": [
+      "roadmap:SchemeAndStackFoundations §2.5",
+      "roadmap:SchemeAndStackFoundations §2.11"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "skyscraper",
+       "kind": "computation",
+       "statement": "For F = (i_v)_*M, H¹(X, F) = H¹(Spec κ(v), M), e.g. ℤ/n for M = ℤ/n over a finite field."
+      },
+      {
+       "name": "zero_sheaf",
+       "kind": "degenerate",
+       "statement": "F = 0 gives 0."
+      }
+     ]
+    },
+    {
+     "id": "2.3.a",
+     "kind": "theorem",
+     "name": "tateShafarevich_isTorsion",
+     "statement": "Ш(A/K) is torsion for every commutative group scheme A of finite type over K.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Spec.lean (ShaOpen.torsion)"
+     },
+     "prerequisites": [
+      "target:1.2.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "2.3.b",
+     "kind": "theorem",
+     "name": "tateShafarevich_equiv_window",
+     "statement": "For a window U and an abelian scheme G over U with generic fibre A, H¹(U, G_U) → H¹(Spec K, A_K) is injective with image the classes trivial over K_v for v ∈ U; Ш(A/K) ≅ classes of H¹(U, G_U) trivial over K_v at the places outside U.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Spec.lean (ShaOpen.ends, Window.endKer)"
+     },
+     "prerequisites": [
+      "target:2.1",
+      "target:1.1.c",
+      "gap:localization-sha-dedekind-finite-type",
+      "gap:henselian-local-cohomology-all-coefficients",
+      "roadmap:SchemeAndStackFoundations §0.14",
+      "roadmap:SchemeAndStackFoundations §1.15",
+      "roadmap:SchemeAndStackFoundations §2.3",
+      "roadmap:ReductiveGroupsPartII §RG2.3.7",
+      "mathlib:AlgebraicGeometry.IsProper.eq_valuativeCriterion"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "whole_base",
+       "kind": "compatibility",
+       "statement": "With U = B, H¹(B, G_B) ≅ Ш(A/K); for B = ℙ¹_k and G = E₀ × B this is 0, matching DivisorClassesOnSurfacesOverFiniteFields §4.2's Check."
+      }
+     ]
+    },
+    {
+     "id": "2.3.c",
+     "kind": "theorem",
+     "name": "tateShafarevich_weilRestriction",
+     "statement": "For a cover of bases B′ → B, A′ over K′ and its Weil restriction R to K (a group scheme of finite type), Ш(R/K) ≅ Ш(A′/K′).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Spec.lean (ShaOpen.transfer)"
+     },
+     "prerequisites": [
+      "target:1.1.c",
+      "target:1.2",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "roadmap:SchemeAndStackFoundations §0.31"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "Strict localisations and the relative Picard sheaf",
+   "targets": [
+    {
+     "id": "3.1",
+     "kind": "definition",
+     "name": "InducesIsoStrictLocalisations",
+     "statement": "g : X → Y induces isomorphisms of strict localisations if for every T strictly local at t, every T → Y and every lift to X of a field point of T at t there is exactly one T → X over Y extending it.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "NumberTheory/Transcendence/Deep/Et (Loc.lean, Strict.lean); class StrictUniqueLift"
+     },
+     "prerequisites": [
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "closed_point_nonexample",
+       "kind": "non-example",
+       "statement": "Spec κ(v) → B is not of this kind: strict henselizations κ(v)^s versus O^sh_v."
+      },
+      {
+       "name": "frobenius_nonexample",
+       "kind": "non-example",
+       "statement": "The absolute Frobenius of B is an equivalence of étale sites but on O^sh_v is the p-th power map, not onto."
+      }
+     ]
+    },
+    {
+     "id": "3.1.a",
+     "kind": "theorem",
+     "name": "InducesIsoStrictLocalisations.of_etale",
+     "statement": "Étale maps, composites, base changes and strict localisations are of this kind; such g gives O^sh_(Y,g(x̄)) ≅ O^sh_(X,x̄); quasi-compact flat monomorphisms, η among them, are of this kind.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Strict.lean (exists_lift_flat_mono, pb_flat_mono), Surface.lean (strict_flat_mono)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "mathlib:AlgebraicGeometry.Flat.isIso_of_surjective_of_mono",
+      "tauceti:CommRingCat.existsUnique_lift_localClosedPoint",
+      "tauceti:TauCeti.StrictHenselization.isStrictlyHenselianLocalRing_algebra"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.1.b",
+     "kind": "theorem",
+     "name": "InducesIsoStrictLocalisations.regular",
+     "statement": "For locally noetherian X, Y: equal local dimensions, regularity descends from Y to X, generic flat monomorphisms from fields correspond by pullback; over a base every strict localisation is a noetherian valuation domain.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Strict.lean (dim_Os_strict, regular_strict, pb_generic_strict, val_strict, pb_frac)"
+     },
+     "prerequisites": [
+      "target:3.1.a",
+      "tauceti:TauCeti.StrictHenselization.maximalIdeal_eq_map",
+      "tauceti:TauCeti.StrictHenselization.isRegularLocalRing",
+      "tauceti:TauCeti.StrictHenselization.isDiscreteValuationRing_algebra"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.1.c",
+     "kind": "theorem",
+     "name": "higherDirectImage_stalk_strictLocalisation",
+     "statement": "For f qcqs, the stalk of R^q f_*F at s̄ is H^q(X ×_S Spec O^sh_(S,s̄), F); base change along maps of this kind (any f for étale ones) is an isomorphism.",
+     "hypotheses": [],
+     "locator": {
+      "source": "Stacks",
+      "where": "Theorem 59.53.1 (Tag 03Q9)"
+     },
+     "prerequisites": [
+      "target:3.1.a",
+      "roadmap:SchemeAndStackFoundations §2.1",
+      "roadmap:SchemeAndStackFoundations §2.15"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "projective_line",
+       "kind": "computation",
+       "statement": "For ℙ¹ × S → S, R¹f_*𝔾_m is the constant sheaf ℤ, its stalks being Pic of ℙ¹ over a local ring."
+      }
+     ]
+    },
+    {
+     "id": "3.1.d",
+     "kind": "theorem",
+     "name": "etaleSheafOfGroupScheme_pullback_iso",
+     "statement": "For f of this kind, the map from A_s to A_(s∘f) over f identifies f⁻¹A_s with A_(s∘f); likewise for 𝔾_m.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/RelPic.lean (isPull_unitsMap)"
+     },
+     "prerequisites": [
+      "target:3.1.a",
+      "target:1.2.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.2",
+     "kind": "definition",
+     "name": "relPic",
+     "statement": "R(f) = R¹f_*𝔾_m; edge_f : Pic X → H⁰(S, R(f)) the Leray edge through hilbert90; res for commutative squares; f pointed if it has a section and 𝔾_(m,S) → f_*𝔾_(m,X) is an isomorphism.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/RelPic.lean (R, edge, res, Pointed)"
+     },
+     "prerequisites": [
+      "target:3.1",
+      "roadmap:SchemeAndStackFoundations §2.1",
+      "roadmap:SchemeAndStackFoundations §2.2",
+      "roadmap:SchemeAndStackFoundations §2.11",
+      "tauceti:AlgebraicGeometry.Scheme.GmEtale"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "f = id is pointed with R(f) = 0."
+      },
+      {
+       "name": "projective_line_field",
+       "kind": "computation",
+       "statement": "ℙ¹_k → Spec k is pointed; H⁰(Spec k, R(f)) = ℤ and edge_f is bijective."
+      },
+      {
+       "name": "real_conic",
+       "kind": "non-example",
+       "statement": "For the pointless real conic, edge_f has image 2ℤ in ℤ: the section is needed."
+      }
+     ]
+    },
+    {
+     "id": "3.2.a",
+     "kind": "theorem",
+     "name": "relPic_res_edge",
+     "statement": "res(edge_f(x)) = edge_g(j^*x) stalkwise; res compatible with composing squares.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/RelPic.lean (res_edge, res_comp)"
+     },
+     "prerequisites": [
+      "target:3.2"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.2.b",
+     "kind": "theorem",
+     "name": "Pointed.baseChange",
+     "statement": "Cartesian square, f qcqs, i inducing isomorphisms of strict localisations: f pointed ⇒ g pointed; res identifies i⁻¹R(f) with R(g).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/RelPic.lean (Pointed.bc, isPull_res)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "target:3.1.c",
+      "target:3.1.d"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.2.c",
+     "kind": "theorem",
+     "name": "Pointed.edge_surjective_and_embedding",
+     "statement": "f pointed ⇒ edge_f onto and an injective homomorphism H¹(S, R(f)) → br X.",
+     "hypotheses": [],
+     "locator": {
+      "source": "TAT66",
+      "where": "§3, Theorem 3.1 (p. 424) and the remark after it (p. 425)"
+     },
+     "prerequisites": [
+      "target:3.2",
+      "gap:split-low-degree-leray"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.2.d",
+     "kind": "theorem",
+     "name": "Pointed.edge_bijective",
+     "statement": "f pointed and H¹(S, 𝔾_m) = 0 ⇒ edge_f bijective.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/RelPic.lean (Pointed.edge_bijective)"
+     },
+     "prerequisites": [
+      "target:3.2.c",
+      "gap:split-low-degree-leray"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.2.e",
+     "kind": "theorem",
+     "name": "relPic_res_surjective",
+     "statement": "For a commutative square with g pointed and j^* onto on Pic, H⁰(S, R(f)) → H⁰(T, R(g)) is onto.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/RelPic.lean (surj_zero)"
+     },
+     "prerequisites": [
+      "target:3.2.a",
+      "target:3.2.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.3.a",
+     "kind": "theorem",
+     "name": "strictTest_stalk",
+     "statement": "For f : S → T qcqs and u : G → f_*F, the stalk of u at x̄ is G_x̄ → H⁰(S_x̄, F|S_x̄).",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/StrictPush.lean (StrictTest, StrictTest.stalk)"
+     },
+     "prerequisites": [
+      "target:3.1.c",
+      "tauceti:CommRingCat.smallEtalePushforwardLocalClosedPointStalkIso"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.3.b",
+     "kind": "theorem",
+     "name": "strictTest_factor",
+     "statement": "If u = w ∘ d with w an isomorphism and the stalk map is onto (bijective) at x̄, so is d.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/StrictPush.lean"
+     },
+     "prerequisites": [
+      "target:3.3.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.3.c",
+     "kind": "theorem",
+     "name": "isIso_of_strictTest",
+     "statement": "If the stalk map is bijective at every geometric point, u is an isomorphism.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/StrictPush.lean (isPush_of_strictTest)"
+     },
+     "prerequisites": [
+      "target:3.3.a",
+      "mathlib:AlgebraicGeometry.Scheme.isConservative_pointSmallEtale"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.4.a",
+     "kind": "theorem",
+     "name": "pointed_of_proper_flat_section",
+     "statement": "f : X → B proper flat, generic fibre smooth geometrically connected, with a section ⇒ f pointed.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Surface.lean (pointed_surface)"
+     },
+     "prerequisites": [
+      "target:3.3.c",
+      "target:3.1.b",
+      "roadmap:AlgebraicModuliForArithmeticGeometry §7.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_family",
+       "kind": "computation",
+       "statement": "C₀ ×_k B → B with C₀ pointed is pointed."
+      }
+     ]
+    },
+    {
+     "id": "3.4.b",
+     "kind": "theorem",
+     "name": "relPic_res_onto_stalks",
+     "statement": "f : X → B proper, X with regular local rings, generic fibre g pointed ⇒ R(f) → η_*R(g) onto on stalks.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Surface.lean (res_strictTest)"
+     },
+     "prerequisites": [
+      "target:3.3.a",
+      "target:3.3.b",
+      "target:3.1.b",
+      "target:3.2.b",
+      "target:3.2.e",
+      "roadmap:PurityForFlatCohomology §7.4",
+      "gap:pic-onto-flat-monomorphism"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.a",
+     "kind": "theorem",
+     "name": "relPic_stalk_equiv_pic",
+     "statement": "f pointed qcqs: the stalk of R(f) at x̄ is Pic of the base change to Spec O^sh_(S,x̄), equivariantly.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Retract.lean (strict_stalk)"
+     },
+     "prerequisites": [
+      "target:3.2.b",
+      "target:3.2.d",
+      "tauceti:CommRingCat.isZero_rightDerived_sheafSections_localClosedPoint_succ",
+      "tauceti:CommRingCat.localClosedPointSheafFiberIso"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "3.5.b",
+     "kind": "definition",
+     "name": "JacobianWitness",
+     "statement": "(C, A, n) is a Jacobian witness if for every field K′ over k there are additive a : A(K′) → Pic C_(K′), b back, equivariant under ring endomorphisms of K′ over k, with b ∘ a = n.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Retract.lean (Witness)"
+     },
+     "prerequisites": [
+      "target:1.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "zero_group",
+       "kind": "degenerate",
+       "statement": "(C, 0, n) is a witness with a = b = 0."
+      },
+      {
+       "name": "jacobian",
+       "kind": "computation",
+       "statement": "For C pointed and A its Jacobian, (C, A, 1) is a witness via the degree splitting."
+      }
+     ]
+    },
+    {
+     "id": "3.5.c",
+     "kind": "theorem",
+     "name": "JacobianWitness.retract",
+     "statement": "If C → Spec k is pointed and (C, A, n) is a Jacobian witness, there are sheaf maps a : A_k → R(C → Spec k), b back, b ∘ a = n.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Retract.lean (Witness.retract)"
+     },
+     "prerequisites": [
+      "target:3.5.a",
+      "target:3.5.b",
+      "target:1.2.a",
+      "roadmap:SchemeAndStackFoundations §2.15"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "The ℓ-primary lift to Ш",
+   "targets": [
+    {
+     "id": "4.1",
+     "kind": "theorem",
+     "name": "finite_primary_tateShafarevich_of_lift",
+     "statement": "With i : A_K → P, j : P → A_K, j ∘ i = n, P′ ≅ η_*P, d : F → P′ onto on stalks with w ∘ d identifying η⁻¹F with P, ℓ ≠ 0 natural prime to n and H¹(B, F)[ℓ^∞] finite: Ш(A/K)[ℓ^∞] is finite.",
+     "hypotheses": [
+      "ℓ ≠ 0",
+      "gcd(n, ℓ) = 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/Lift.lean (finite_primary_injective, finite_sha_primary)"
+     },
+     "prerequisites": [
+      "target:2.1.d",
+      "target:2.2",
+      "gap:torsion-above-non-torsion-locus",
+      "mathlib:CommGroup.primaryComponent"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "n = 0 forces ℓ = 1 and Ш[1^∞] = 0."
+      },
+      {
+       "name": "identity_retract",
+       "kind": "compatibility",
+       "statement": "P = A_K, F = η_*A_K: the hypothesis contains Ш[ℓ^∞] by 2.1(d)."
+      }
+     ]
+    },
+    {
+     "id": "4.2.a",
+     "kind": "theorem",
+     "name": "finite_primary_tateShafarevich_of_brauer",
+     "statement": "f : X → B proper flat, X regular, generic fibre C smooth projective geometrically connected with a K-point, sheaf maps A_K ⇄ R(g) composing to n ≥ 1: for every ℓ ≥ 1 prime to n, H¹(B, R(f))[ℓ^∞] finite ⇒ Ш(A/K)[ℓ^∞] finite; in particular H²(X, 𝔾_m)[ℓ^∞] finite suffices.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/PrimaryFiniteness.lean (finite_primary, private)"
+     },
+     "prerequisites": [
+      "target:3.1.a",
+      "target:3.2.b",
+      "target:3.2.c",
+      "target:3.4.a",
+      "target:3.4.b",
+      "target:4.1",
+      "mathlib:AlgebraicGeometry.IsProper.eq_valuativeCriterion"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "constant_elliptic",
+       "kind": "compatibility",
+       "statement": "X = E₀ × ℙ¹, A = E₀ ⊗ K, n = 1: br X = 0 so Ш(A/K)[ℓ^∞] = 0, matching DivisorClassesOnSurfacesOverFiniteFields §5.1's Check."
+      },
+      {
+       "name": "ell_equals_p",
+       "kind": "degenerate",
+       "statement": "ℓ = p is allowed; nothing inverts ℓ."
+      }
+     ]
+    },
+    {
+     "id": "4.2.b",
+     "kind": "theorem",
+     "name": "finite_primary_tateShafarevich_of_brauer_prime",
+     "statement": "The case of a prime ℓ ∤ n, characteristic included (the filed MotivesAndAlgebraicCycles §7.2 addition (ii)); for A the Jacobian of C, n = 1.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/PrimaryFiniteness.lean"
+     },
+     "prerequisites": [
+      "target:4.2.a",
+      "target:3.5.a",
+      "target:3.5.c"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "4.2.c",
+     "kind": "theorem",
+     "name": "exists_model_and_retract",
+     "statement": "The maps of (a) exist for a Jacobian witness (3.5(c)), and such an f exists for every pointed C (DivisorClassesOnSurfacesOverFiniteFields §5.1(a)).",
+     "hypotheses": [],
+     "locator": {
+      "source": "DivisorClassesOnSurfacesOverFiniteFields",
+      "where": "§5.1(a)"
+     },
+     "prerequisites": [
+      "target:3.5.c",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §5.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  },
+  {
+   "key": "5",
+   "title": "Brauer groups of surfaces and the minimal finiteness statement",
+   "targets": [
+    {
+     "id": "5.1",
+     "kind": "theorem",
+     "name": "finite_primary_brauer_of_strong",
+     "statement": "For Y smooth projective of Krull dimension ≤ 2 over a finite field k of characteristic p and a prime ℓ ≠ p: if Y ×_k k̄ is strong at ℓ (TwistedBundlesAndHermitianPencils §4.2), then (br Y)[ℓ^∞] is finite.",
+     "hypotheses": [
+      "Y ×_k k̄ strong at ℓ"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/KummerCohomology/SurfaceBr.lean (class SurfaceBr), FinishSurfaceProof.lean, FiniteField.lean"
+     },
+     "prerequisites": [
+      "roadmap:TwistedBundlesAndHermitianPencils §4.2",
+      "roadmap:TwistedBundlesAndHermitianPencils §1.2",
+      "roadmap:TwistedBundlesAndHermitianPencils §1.3",
+      "roadmap:DeligneWeightsAndPurity §4.3",
+      "roadmap:EtaleCohomologyFoundations §F.3",
+      "roadmap:GaloisActionOnEtaleCohomology §2.2",
+      "gap:frobenius-fibre-sequence-and-rational-picard-descent",
+      "gap:brauer-finite-from-arithmetic-surjectivity"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "degenerate_surfaces",
+       "kind": "degenerate",
+       "statement": "Y empty, Spec k or ℙ²_k: br Y = 0 and Y_k̄ is strong at every ℓ."
+      },
+      {
+       "name": "nonsplit_quadric",
+       "kind": "compatibility",
+       "statement": "For the non-split quadric the Galois invariants are spanned by the hyperplane class, which descends, though no ruling does."
+      }
+     ]
+    },
+    {
+     "id": "5.2.a",
+     "kind": "theorem",
+     "name": "finite_primary_tateShafarevich_of_witness",
+     "statement": "Given Strong(p): for a base, A of finite type over K, a pointed projective smooth geometrically connected C and a Jacobian witness (C, A, n), Ш(A/K)[ℓ^∞] is finite for every prime ℓ ∤ n·p.",
+     "hypotheses": [
+      "Strong(p)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/PrimaryFiniteness.lean (finite_primary)"
+     },
+     "prerequisites": [
+      "target:4.2.a",
+      "target:4.2.c",
+      "target:5.1",
+      "roadmap:DivisorClassesOnSurfacesOverFiniteFields §5.1",
+      "roadmap:TwistedBundlesAndHermitianPencils §4.2"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "n_zero",
+       "kind": "degenerate",
+       "statement": "n = 0 admits no prime ℓ."
+      }
+     ]
+    },
+    {
+     "id": "5.2.b",
+     "kind": "theorem",
+     "name": "exists_finite_primary_tateShafarevich_of_witness",
+     "statement": "Given Strong(p): an abelian variety over K with a pointed Jacobian witness (n ≠ 0) has some prime ℓ ≠ p with Ш(A/K)[ℓ^∞] finite.",
+     "hypotheses": [
+      "Strong(p)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/TateShafarevich/PrimaryFiniteness.lean (instance MinSha)"
+     },
+     "prerequisites": [
+      "target:5.2.a"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "choice_of_ell",
+       "kind": "computation",
+       "statement": "n = 6, p = 5: ℓ = 13 > 11 and 13 ∤ 30."
+      },
+      {
+       "name": "zero_abelian_variety",
+       "kind": "degenerate",
+       "statement": "A = 0 with witness (C, 0, 1): every ℓ ≠ p serves."
+      }
+     ]
+    },
+    {
+     "id": "5.2.c",
+     "kind": "theorem",
+     "name": "minimalFiniteness_of_strong",
+     "statement": "Given Strong(p) and JR(K) for the function fields of all bases of characteristic p, the minimal finiteness statement at p (1.3) holds.",
+     "hypotheses": [
+      "Strong(p)",
+      "JR(K) for every base K of characteristic p"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "FunctionFieldBSD/Assembly/BirchSwinnertonDyer.lean (MinSha.functionBSD)"
+     },
+     "prerequisites": [
+      "target:5.2.b",
+      "target:1.3",
+      "target:1.1.a"
+     ],
+     "api": [],
+     "tests": []
+    },
+    {
+     "id": "5.3",
+     "kind": "example",
+     "name": "manuscriptComparison",
+     "statement": "Comparison with OAI26TCD §13.1: one prime versus all of Ш; ℓ-primary Brauer groups versus all of Br; Jacobian witnesses versus a closed immersion; no isomorphism Ш(J/K) ≅ Br used; the model from resolution of excellent surfaces; local conditions proved at the sheaf level; witnesses over all fields over K.",
+     "hypotheses": [],
+     "locator": {
+      "source": "OAI26TCD",
+      "where": "§13.1, Lemma 13.1 (p. 62), Proposition 13.2 and its proof (pp. 62–63)"
+     },
+     "prerequisites": [
+      "target:5.2.c",
+      "target:5.1"
+     ],
+     "api": [],
+     "tests": []
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "DivisorClassesOnSurfacesOverFiniteFields",
+   "sections": [
+    "§1.2",
+    "§2.2",
+    "§4.2",
+    "§5.1",
+    "§5.2",
+    "§10.4",
+    "§10.6",
+    "§10.7"
+   ],
+   "what": "Ш over all places, regular models of pointed curves, statement-file notions, the joint."
+  },
+  {
+   "roadmap": "TwistedBundlesAndHermitianPencils",
+   "sections": [
+    "§1.2",
+    "§1.3",
+    "§4.2",
+    "§5.2",
+    "§5.3"
+   ],
+   "what": "the strong property, the kernel of κ, Excl ⇒ strong ⇒ Tate."
+  },
+  {
+   "roadmap": "SchemeAndStackFoundations",
+   "sections": [
+    "§0.9",
+    "§0.13",
+    "§0.14",
+    "§0.15",
+    "§0.31",
+    "§1.15",
+    "§2.1",
+    "§2.2",
+    "§2.3",
+    "§2.5",
+    "§2.11",
+    "§2.15",
+    "Layer 2",
+    "Layer 3"
+   ],
+   "what": "étale cohomology, Leray, Hilbert 90, henselian pairs, limits; four additions."
+  },
+  {
+   "roadmap": "NeronModelsAndSemistableAbelianVarieties",
+   "sections": [
+    "§6.4b",
+    "Layer 6"
+   ],
+   "what": "localization over number rings (compared); one addition."
+  },
+  {
+   "roadmap": "GaloisActionOnEtaleCohomology",
+   "sections": [
+    "§2.2",
+    "§2.5",
+    "Layer 2"
+   ],
+   "what": "discreteness, Hochschild–Serre; one addition."
+  },
+  {
+   "roadmap": "MotivesAndAlgebraicCycles",
+   "sections": [
+    "§7.2",
+    "Layer 7"
+   ],
+   "what": "Tate predicates; one addition."
+  },
+  {
+   "roadmap": "AlgebraicModuliForArithmeticGeometry",
+   "sections": [
+    "§7.2"
+   ],
+   "what": "universal_functions."
+  },
+  {
+   "roadmap": "PurityForFlatCohomology",
+   "sections": [
+    "§7.4"
+   ],
+   "what": "regular local rings are factorial."
+  },
+  {
+   "roadmap": "EtaleCohomologyFoundations",
+   "sections": [
+    "§F.3"
+   ],
+   "what": "finiteness of cohomology with finite coefficients."
+  },
+  {
+   "roadmap": "DeligneWeightsAndPurity",
+   "sections": [
+    "§4.3"
+   ],
+   "what": "weights of H¹."
+  },
+  {
+   "roadmap": "JacobianChallenge",
+   "sections": [
+    "§D.8",
+    "§E.2"
+   ],
+   "what": "Jacobians; abelian varieties projective."
+  },
+  {
+   "roadmap": "ReductiveGroupsPartII",
+   "sections": [
+    "§RG2.3.7"
+   ],
+   "what": "Lang's theorem."
+  }
+ ],
+ "consumers": [],
+ "gaps": [
+  {
+   "slug": "split-low-degree-leray",
+   "title": "The split low-degree Leray sequence",
+   "neededBy": [
+    "3.2.c",
+    "3.2.d"
+   ],
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 2. For a morphism of sites f with exact inverse image and an abelian sheaf A on its source: the five-term sequence 0 → H¹(D, f_*A) → H¹(C, A) → H⁰(D, R¹f_*A) → H²(D, f_*A) → H²(C, A) is exact (Tau Ceti's five-term exactness); given a morphism of sites s with f ∘ s = id, a sheaf B ≅ f_*A and a map ρ from A to B over s whose composite with the map from B to A over f is the identity, every edge map is split injective, H¹(C, A) → H⁰(D, R¹f_*A) is onto and H¹(D, R¹f_*A) embeds in H²(C, A). Route through the Leray spectral sequence of §2.2: no differential reaches the row q = 0.",
+   "needs": "No section states that a retraction along a section of a morphism of sites splits the low-degree Leray sequence and embeds H¹ of the first higher direct image in H².",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 2: sites and scheme cohomology"
+  },
+  {
+   "slug": "henselian-local-cohomology-all-coefficients",
+   "title": "Cohomology of henselian local rings with arbitrary coefficients",
+   "neededBy": [
+    "2.1.b",
+    "2.3.b"
+   ],
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 2. For a henselian local ring R with residue field κ and i : Spec κ → Spec R, restriction H^q(Spec R, K) → H^q(Spec κ, i⁻¹K) is an isomorphism for every bounded-below complex K of abelian étale sheaves and every q, with no torsion hypothesis; i⁻¹ is the inverse image of étale sheaves. Route: global sections are invariants of the stalk at the closed geometric point under Gal(κ^s/κ), and injective sheaves give Galois-acyclic stalks by Čech cohomology of the Galois coverings Spec R_L → Spec R (Stacks Lemma 59.82.6, Tag 09ZH, in degree zero; Lemma 59.55.1, Tag 03QO, for strictly henselian R; §2.15's Gabber theorem for torsion sheaves).",
+   "needs": "SchemeAndStackFoundations §2.15 has the henselian comparison only for torsion sheaves, and Tau Ceti only the strictly henselian vanishing.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 2: sites and scheme cohomology"
+  },
+  {
+   "slug": "torsion-above-non-torsion-locus",
+   "title": "Torsion of cohomology above the non-torsion locus",
+   "neededBy": [
+    "4.1"
+   ],
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 2. For X with noetherian underlying space, d ≥ 0 and an abelian étale sheaf A with torsion stalks at every geometric point whose image has closure of dimension > d, Hⁱ(X, A) is torsion for i > d; for X qcqs and A with torsion stalks every Hⁱ(X, A) is torsion. Route: filtered colimits (§2.5), reduction to sheaves of ℚ-vector spaces, induction on d with the inclusion of the generic points and Stacks Lemma 59.57.6 (Tag 0DV3).",
+   "needs": "No section bounds the degrees above which étale cohomology is torsion in terms of the dimension of the locus where the stalks are not torsion.",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 2: sites and scheme cohomology"
+  },
+  {
+   "slug": "pic-onto-flat-monomorphism",
+   "title": "Surjectivity of Pic along flat monomorphisms",
+   "neededBy": [
+    "3.4.b"
+   ],
+   "detail": "Section at the end of SchemeAndStackFoundations Layer 3. For X locally noetherian with factorial local rings and j : Y → X a flat monomorphism with Y noetherian, j^* : Pic X → Pic Y is onto. Route: j is injective on points and induces isomorphisms of local rings (Mathlib AlgebraicGeometry.Flat.isIso_of_surjective_of_mono on Spec of the local rings); Pic Y is generated by prime divisors (§3.4 classGroup_picard_locallyFactorial), each the pullback of the closure of its image, Cartier on X.",
+   "needs": "SchemeAndStackFoundations §3.4 has the surjectivity of Pic only along open immersions (picard_excision_sequence).",
+   "supplier": "SchemeAndStackFoundations",
+   "section": "Layer 3: curves, divisors and Picard objects"
+  },
+  {
+   "slug": "localization-sha-dedekind-finite-type",
+   "title": "The localization description over a Dedekind scheme of finite type over ℤ",
+   "neededBy": [
+    "2.1.d",
+    "2.3.b"
+   ],
+   "detail": "Section at the end of NeronModelsAndSemistableAbelianVarieties Layer 6. For B integral regular of dimension one and of finite type over ℤ with function field K and A commutative locally of finite presentation over K: H¹(B, η_*A) → H¹(Spec K, A) is injective and maps the classes trivial at every Spec κ(v) bijectively onto the classes trivial over every K_v (and every K^h_v). Route: Leray five-term sequence, stalks of R¹η_*A, the henselian cohomology addition, injectivity of H¹(K^h_v) → H¹(K_v) by Popescu approximation (SchemeAndStackFoundations §§0.13–0.15, 0.31) and henselian smooth lifting (Milne ADT II Lemma 5.5 and (5.5.1); I Remark 3.10; III Proposition 9.2).",
+   "needs": "NeronModelsAndSemistableAbelianVarieties §6.4b states the localization description only over number rings, through Néron models.",
+   "supplier": "NeronModelsAndSemistableAbelianVarieties",
+   "section": "Layer 6: interfaces for modularity and finiteness"
+  },
+  {
+   "slug": "frobenius-fibre-sequence-and-rational-picard-descent",
+   "title": "The Frobenius fibre sequence over a finite field and rational descent of Picard groups",
+   "neededBy": [
+    "5.1"
+   ],
+   "detail": "Section at the end of GaloisActionOnEtaleCohomology Layer 2, two clauses. (a) Over a finite field k with algebraic closure Ω, X qcqs, Y = X_Ω, φ a Frobenius: RΓ(X, A) is the fibre of 1 − φ^* on RΓ(Y, A|Y) for A with torsion stalks (and after derived reduction mod every m for every A), with the long exact sequence natural in A. (b) Over any field k, X qcqs: Pic X → (Pic X^s)^G has torsion kernel and cokernel and ℚ ⊗ Pic X ≅ (ℚ ⊗ Pic X^s)^G. Routes through §2.5's spectral sequence, Ẑ generated by Frobenius, hilbert90 and Stacks Lemma 59.57.6.",
+   "needs": "No section states the Frobenius fibre sequence of étale cohomology over a finite field or rational descent of Picard groups along a separable closure beyond curves.",
+   "supplier": "GaloisActionOnEtaleCohomology",
+   "section": "Layer 2: Discreteness, the dictionary and Hochschild–Serre"
+  },
+  {
+   "slug": "brauer-finite-from-arithmetic-surjectivity",
+   "title": "Finite ℓ-primary Brauer groups from arithmetic surjectivity",
+   "neededBy": [
+    "5.1"
+   ],
+   "detail": "Section at the end of MotivesAndAlgebraicCycles Layer 7. For Y proper over a finite field and a prime ℓ ≠ char k, if ℚ_ℓ ⊗ Pic Y → ℚ_ℓ ⊗ lim_n H²(Y, μ_(ℓⁿ)) is onto, then lim_n H²(Y, μ_(ℓⁿ)) is the ℤ_ℓ-span of Chern classes, T_ℓ H²(Y, 𝔾_m) = 0 and H²(Y, 𝔾_m)[ℓ^∞] is finite. Route: Kummer sequences (SchemeAndStackFoundations §2.11), finiteness by Hochschild–Serre (SchemeAndStackFoundations §2.15) and EtaleCohomologyFoundations §F.3.",
+   "needs": "MotivesAndAlgebraicCycles §7.2 records the equivalence of divisor Tate and finiteness of the Brauer group without this one-directional ℓ-primary implication for the cohomology of the variety itself.",
+   "supplier": "MotivesAndAlgebraicCycles",
+   "section": "Layer 7: Cycle conjectures and arithmetic applications"
+  }
+ ]
+}
