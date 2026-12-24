@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-DecisionTreeComplexity~3",
+  "head": "bb06fbef845550f3a4d6285be3d9dd2d75bef25d",
+  "pr": 8104,
+  "folder": "DecisionTreeComplexity",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 3,
+  "format_notes": 1,
+  "notes": "review of the change against main: 132 changed lines since b475b9e. Checked the supplier addition §1.5 (decision trees with values in any set): statements and Checks recomputed, four theorems proved by induction on a copy of the file (none closes in one tactic), placement and numbering, comparison with TauCeti.DecisionTree and TauCeti.CompTree at the pin, the three citations by ArithmeticTensorProductFormulaPartVII §§2.1-2.2 resolved. Seeded sample: only 1.5 falls in the change (no locator). Previous review's description correction is repaired; its other remarks concern text a supplier addition leaves alone. Automatic checks all passed; dependency check 0 problems; section check 0 findings; signs 0 problems; elaboration 21 sorry warnings and nothing else.",
+  "text": "b3535f228ea340c9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "bb06fbef845550f3a4d6285be3d9dd2d75bef25d",
+   "head": "cec56e3e281c43f23f12093ca4a93de1c551cb3a",
+   "findings": 1,
+   "lines": 2,
+   "folders": [
+    "DecisionTreeComplexity"
+   ],
+   "corrections": true
+  }
+ }
+}
