@@ -1,0 +1,27 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartII~3",
+  "head": "fa88cf9f3cf562170ba0398e86c21414700ab299",
+  "pr": 8410,
+  "folder": "PressureLawsAndTaggedPacketsPartII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review after a maintainer's scope decision. Sample: all 13 sections (1.1-1.5, 1.13, 2.6-2.9, 3.10-3.12); 105 OAI26lib declaration names in 20 files and 19 OAI26RHE printed locators checked; both routes of 2.8 and every Check recomputed; 18 supplier citations resolved on main or at open heads; 17 library names checked at the pin. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry the only warning; one-tactic probe closes none of the four theorems. Not verified: 26 route files of the T2 outlines absent from the cache.",
+  "text": "83c4ef6bf2b39802",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "fa88cf9f3cf562170ba0398e86c21414700ab299",
+   "head": "b8bf5808c9439b152a65dd93aadab3254d21ce07",
+   "findings": 2,
+   "lines": 4,
+   "folders": [
+    "PressureLawsAndTaggedPacketsPartII"
+   ],
+   "corrections": true
+  }
+ }
+}
