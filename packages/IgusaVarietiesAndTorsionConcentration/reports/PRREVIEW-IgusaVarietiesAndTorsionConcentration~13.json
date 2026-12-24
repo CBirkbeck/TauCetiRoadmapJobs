@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-IgusaVarietiesAndTorsionConcentration~13",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "IgusaVarietiesAndTorsionConcentration",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 1,
+  "notes": "incremental re-review of 17 changed lines since 279a23c: 16 README lines replacing the VB ids by VectorBundlesAndIsocrystals sections and layers (previous C01, repaired) and metadata core = true from main. Each new citation resolved at this head and read with the content repository's Needs reader (3.0a edges to VectorBundlesAndIsocrystals 0.4, 2.1, 4.2); sampled target 3.0a checked against SW13 Theorem 5.1.4; slope convention recomputed. Scope check made in full (no earlier Scope line): Annals venues verified. Dependency check 0 problems, section check 0 findings, automatic checks all passed, Suggested.lean elaborates with no output. Fingerprint kinds not verifiable. One format note carried on untouched text.",
+  "text": "440961b631915b48",
+  "supplier_gaps": "add"
+ }
+}
