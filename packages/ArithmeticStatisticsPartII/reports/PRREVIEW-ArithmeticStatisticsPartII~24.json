@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-ArithmeticStatisticsPartII~24",
+  "head": "ff00df229ad41235038bed9571346588eca5b7f0",
+  "pr": 4629,
+  "folder": "ArithmeticStatisticsPartII",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 0,
+  "format_notes": 0,
+  "notes": "review of the change against main: 28 changed lines since b25317f. Checked: the new unit of §1.6 (variable-change naturality of the explicit two-descent) recomputed with both Checks; the edits of §1.7, Scope and ownership and the supplier contracts; the library declarations named, opened at the pins; [1] Theorem 3.5 at its locator; the two supplier citations of the changed lines; the description's entry. Automatic checks all passed; dependency check 0 problems; section check 0 findings; Suggested.lean elaborates with sorry warnings only. Previous small correction (conflict with #7157) no longer applies: #7157 is on main and merged into this head. Fingerprint kinds not verifiable.",
+  "text": "949032101980db87",
+  "supplier_gaps": "add"
+ }
+}
