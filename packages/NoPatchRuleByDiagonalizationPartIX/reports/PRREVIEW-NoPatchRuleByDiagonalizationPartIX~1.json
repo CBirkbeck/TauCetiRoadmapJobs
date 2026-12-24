@@ -1,0 +1,17 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-NoPatchRuleByDiagonalizationPartIX~1",
+  "head": "e99fe8b8cd74780ec2dbde11db4cec2f0ba0824a",
+  "pr": 8418,
+  "folder": "NoPatchRuleByDiagonalizationPartIX",
+  "date": "2026-12-24",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "Full review at e99fe8b. Seeded sample (0.2, 0.4, 3.2, 4.1, 4.2, 4.3, 5.2, 5.3, 6.2, 6.3, 6.4, 6.5, 8.2, 9.3, 11.1) checked against OAI26lib at commit 25d68c0, with 20 library files read; all match. The 129 supplier citations resolve at the open heads and state what is used. Restated Lean carriers are identical to those of NoPatchRuleByDiagonalization, Part III and Part X. Elaboration gives sorry warnings only; no binder lost; the one-tactic probe closes nothing. Dependency check and section check: 0 problems. All automatic checks passed. The exhaustive Checks of 4.1, 4.3 and 5.2, and every numeric Check, recompute exactly. Filed text: no departures. Scope met by maintainers' decision 1.",
+  "text": "b2b57e75f35ab0c2",
+  "supplier_gaps": "add"
+ }
+}
