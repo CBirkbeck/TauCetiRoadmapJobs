@@ -1,0 +1,28 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-EtaleCohomologyFoundations~33",
+  "head": "8fbc1323ba81372792f9ff594c13585edc204ecf",
+  "pr": 8224,
+  "folder": "EtaleCohomologyFoundations",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "review of the change against main: 29 changed lines since aac8359. The folder is unchanged since the head the previous review read. Checked again the added supplier section F.9 (gerbes neutralised along a closed subscheme classified by H^2(X, j_!j^*A), five-term sequence, pullback and extension clauses, route, three Checks) on computed instances; citations AlgebraicModuliForArithmeticGeometry 4.20, SchemeAndStackFoundations 2.11 and internal 0.7, F.0.4 resolved; Stacks Lemmas 59.70.5, 59.70.8, Theorem 59.45.2, Proposition 59.55.2 read at their locators; seeded sample: 0.7 (0.5, 0.6, 0.8-0.11 untouched and unaffected); dependency check 0 problems, section check 0 findings, no supplier gap, all automatic checks passed; Suggested.lean (unchanged) elaborates with sorry warnings only; 8 layers kept. Two small corrections repeated from the previous review (supplier-table row; degree of the cone). Fingerprint report not available.",
+  "text": "4fd8b78a46d360ab",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "8fbc1323ba81372792f9ff594c13585edc204ecf",
+   "head": "38f8fdfbd64041291ebc0bc98516d6b95ea8102c",
+   "findings": 2,
+   "lines": 3,
+   "folders": [
+    "EtaleCohomologyFoundations"
+   ],
+   "corrections": true,
+   "onto": "52ae25c0f035546a35d60b3c762b5802ba824e22"
+  }
+ }
+}
