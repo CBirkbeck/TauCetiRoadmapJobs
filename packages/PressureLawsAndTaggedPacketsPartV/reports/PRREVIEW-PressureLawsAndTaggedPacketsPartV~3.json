@@ -1,0 +1,38 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-PressureLawsAndTaggedPacketsPartV~3",
+  "head": "aa68abadc2dd22a3b3f7dfbfba1378f20a4f2967",
+  "pr": 8425,
+  "folder": "PressureLawsAndTaggedPacketsPartV",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 1,
+  "notes": "incremental re-review of 8 changed lines since 89e6608. Checked: the four changed README lines (122, 425, 437, 515) against EntropyAndSourceCoding 1.4 on this branch, OAI26lib Sharp/Gate/Crown.lean (Row.specialize, Row.single) and Correction.lean (Like), and the citations of this roadmap by Part VI at 513bead; previous C02-C05 repaired, C01 deferred as D01 (stands: main's EntropyAndSourceCoding still ends Layer 1 at 1.3), N01 carried. Title and description read against the head: two small corrections on the validation paragraph (the diff does change paths outside the roadmap folder; the build of this module gives no warning). Automatic checks all pass; dependency check 0 problems, section check 0 findings; Suggested.lean elaborates silently and declares nothing.",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C01: once #7099 (EntropyProfilesAndGaussianModels) has merged, this branch's `### 1.4 Entropy of products of independent labels in groups` in `TauCetiRoadmap/EntropyAndSourceCoding/README.md` becomes ",
+    "where": "EntropyAndSourceCoding §1.4 addition, renumbered 1.5 at the rebase after #7099 merges",
+    "raised": "PRREVIEW-PressureLawsAndTaggedPacketsPartV~2"
+   }
+  ],
+  "text": "358177dff950a1a9",
+  "supplier_gaps": "add",
+  "carried": {
+   "from": "aa68abadc2dd22a3b3f7dfbfba1378f20a4f2967",
+   "head": "aa68abadc2dd22a3b3f7dfbfba1378f20a4f2967",
+   "findings": 2,
+   "lines": 0,
+   "folders": [],
+   "corrections": true
+  },
+  "rewrote": {
+   "from": "3e0f6cb02eb85120",
+   "to": "358177dff950a1a9"
+  }
+ }
+}
