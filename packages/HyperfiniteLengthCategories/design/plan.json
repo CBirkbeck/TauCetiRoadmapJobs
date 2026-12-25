@@ -166,7 +166,7 @@
      "id": "1.2a",
      "kind": "definition",
      "name": "Source",
-     "statement": "A source of fresh coordinates for K: a nonempty linear order C in which every map K → C has a strict upper bound, and an ultrafilter V on C → Fin(K) with freshness (for p depending, for each a, only on coordinates below i, and s finite: if p(a, x) holds V-most for all a ⊇ s then p(x(i), x) holds V-most).",
+     "statement": "A source of fresh coordinates for K: a nonempty linear order C of the level of K in which every map K → C has a strict upper bound, and an ultrafilter V on C → Fin(K) with freshness (for p depending, for each a, only on coordinates below i, and s finite: if p(a, x) holds V-most for all a ⊇ s then p(x(i), x) holds V-most).",
      "hypotheses": [],
      "locator": {
       "source": "OAI26lib",
@@ -218,7 +218,7 @@
      "id": "1.2c",
      "kind": "theorem",
      "name": "Source.exists_of_finite",
-     "statement": "Every finite K has a source (C = ℕ, V principal at the constant map with value K); so every type has one.",
+     "statement": "Every finite K has a source (C = ℕ lifted to the level of K, V principal at the constant map with value K); so every type has one.",
      "hypotheses": [
       "Finite K"
      ],
@@ -603,7 +603,7 @@
      ],
      "locator": {
       "source": "OAI26lib",
-      "where": "NSA/Runtime.lean: Prog.Models, models_push, rep_readType, tr_readProp, rep_read; NSA/Sequences.lean: transfer_rep"
+      "where": "NSA/Runtime.lean: Prog.Models, models_push, rep_readType, tr_readProp, rep_read; NSA/Sequences.lean: the tactic transfer_rep"
      },
      "prerequisites": [
       "target:2.4b",
@@ -906,6 +906,7 @@
       "mathlib:Nat.card_le_card_of_injective",
       "mathlib:Finite.exists_max",
       "mathlib:Finset.sum_le_sum",
+      "target:2.5c",
       "target:3.8b"
      ],
      "api": [],
@@ -922,6 +923,7 @@
       "where": "NSA/InternalLaw.lean: Testable.exists_retract"
      },
      "prerequisites": [
+      "target:2.5c",
       "target:3.8b"
      ],
      "api": [],
@@ -946,6 +948,7 @@
       "where": "NSA/Law.lean: Space, Space.locality"
      },
      "prerequisites": [
+      "target:2.5e",
       "target:3.6a",
       "target:3.6b",
       "target:3.8b"
@@ -966,7 +969,7 @@
       {
        "name": "trivial_not_internal",
        "kind": "non-example",
-       "statement": "on the trivial space on ℕˢ a non-internal family is a plot"
+       "statement": "for a horizon H, on the trivial space on ℕˢ the family over [H] that is std 1 at standard values and std 0 elsewhere is a plot and not internal; for a principal one-stage system every family over a probe is internal"
       }
      ]
     },
@@ -1029,6 +1032,7 @@
       "where": "NSA/InternalLaw.lean: IsInternal.comp, isInternal_const, internalSpace, ibox"
      },
      "prerequisites": [
+      "target:2.5e",
       "target:3.6d",
       "target:4.9b"
      ],
@@ -1052,6 +1056,7 @@
       "where": "NSA/InternalLaw.lean: plot_internal, IsInternal.legal, plot_iff_legal"
      },
      "prerequisites": [
+      "target:2.5c",
       "target:4.9d",
       "target:4.10a"
      ],
@@ -1071,6 +1076,7 @@
       "where": "NSA/InternalLaw.lean: Legal.internal, Legal.predicate, Legal.dinternal, IsPredicate.legal, legal_std_prop, legal_truth"
      },
      "prerequisites": [
+      "target:2.5c",
       "target:3.8d",
       "target:4.10b"
      ],
@@ -1301,7 +1307,7 @@
       {
        "name": "not_legal_std",
        "kind": "non-example",
-       "statement": "\"k is standard\" holds at every std n and at no k above all; not legal"
+       "statement": "for a horizon H, \"k is standard\" holds at every std n and at no k above all, so it is not legal; in a principal one-stage system it is constantly true and legal"
       }
      ]
     },
@@ -1347,6 +1353,11 @@
        "name": "horizon_needed",
        "kind": "non-example",
        "statement": "one-stage principal system: predicates k ≥ std n have no common point"
+      },
+      {
+       "name": "directed_not_enough",
+       "kind": "non-example",
+       "statement": "W = ℕ^ℕ with the product ultrafilter of NonstandardExtensionsAndTransfer §1.1(e), stages the truncations to the first k coordinates: directed, a_k = class of x ↦ x(k) decreasing and infinite, H = a_0 a horizon; the internal predicates std n ≤ x ≤ a_n are finitely satisfiable with no common point"
       },
       {
        "name": "nonempty_from_n0",
@@ -1400,7 +1411,7 @@
       {
        "name": "principal_no_horizon",
        "kind": "degenerate",
-       "statement": "U principal: no horizon, saturation fails"
+       "statement": "U countably complete (principal the simplest case): every map W → ℕ is constant on a set of U, so no horizon, and saturation fails"
       }
      ]
     }
@@ -1413,7 +1424,7 @@
    "sections": [
     "§1.1"
    ],
-   "what": "§1.1(d): image ultrafilters, their elementary embeddings and elementary substructures from a directed family of maps (used in §2.4(e)); §1.1(e): products of ultrafilters along a well-order (used in §1.2(b)). Its §§1.1(a), 1.2(d), 1.2(e), 2.3(a), 3.4(a), 3.5(a)-(b), 4.7(a), 4.9(b) and Conventions are comparisons only."
+   "what": "§1.1(d): image ultrafilters, their elementary embeddings and elementary substructures from a directed family of maps (used in §2.4(e)); §1.1(e): products of ultrafilters along a well-order (used in §1.2(b)). Its §§1.1(a), 1.2(d), 1.2(e), 2.3(a), 3.4(a), 3.5(a)-(b), 4.7(a), 4.9(b), 1.14(a), 1.14(d), 5.15(b) and Conventions are comparisons only."
   }
  ],
  "consumers": [
