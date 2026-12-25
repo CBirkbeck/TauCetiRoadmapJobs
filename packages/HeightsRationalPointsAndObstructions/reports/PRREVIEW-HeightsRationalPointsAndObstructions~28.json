@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "accepted",
+  "reviewer": "independent-review-PRREVIEW-HeightsRationalPointsAndObstructions~28",
+  "head": "0e20112b8345af08e9ce55ffea1588e1caccb232",
+  "pr": 8224,
+  "folder": "HeightsRationalPointsAndObstructions",
+  "date": "2026-12-25",
+  "findings": 0,
+  "blocking": 0,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "incremental re-review of 0 changed lines since 8fbc132; the pull request's title and description read against the head (nine sentences about this folder, the §2.30 renumbering now stated, citations of §2.30 located in TwistedBundlesAndHermitianPencilsPartIV and PurityForFlatCohomology §7.16); the six supplier sections of §2.30 resolved again; dependency check 0 problems, section check 0 findings, Suggested.lean elaborates with 7 sorry warnings only; two rows recomputed for §2.30 as PurityForFlatCohomology §7.16 cites it; D01 stands (no fingerprint record file); two small corrections, both on untouched text",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "",
+    "title": "C02: the pull request needs a new file under `goals/fingerprint-changes/` (for example `HeightsRationalPointsAndObstructions-0c5bf9eb.toml`) with one `[[roadmap]]` entry for the 229 transitions of thi",
+    "where": "a new goals/fingerprint-changes record file in this pull request",
+    "raised": "PRREVIEW-HeightsRationalPointsAndObstructions~26"
+   }
+  ],
+  "text": "cdf6f65211e9c750",
+  "supplier_gaps": "add"
+ }
+}
