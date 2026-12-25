@@ -1,0 +1,70 @@
+schema = "tauceti-roadmap-sources/v1"
+roadmap = "AbelianDualityAndLifting"
+
+[[source]]
+id = "OAI26lib"
+authors = "OpenAI"
+title = "Formal library accompanying the OpenAI Math Release preprints (github.com/openai/math, folder lean/OAI)"
+year = 2026
+locator_scheme = "section"
+locator = "folder lean/OAI/AlgebraicGeometry/FunctionFieldBSD: AbelianVarieties (IsDual, DualSpec with class DualTheory, IsogenySpec, PairSpec with class PairSpreadTheory, FrobSpec with class FVAdjunction, VerschSpec with class VerschDegree, ExtensionSpec with class ExtensionCriteria, RigidSpec with class RigidTheory, and the files named in the filed Source lines), InfinitesimalLifting/HopSpec (classes AVUpper, AVLower), LieAlgebras, RelativeFrobenius, Biextensions, Assembly/BirchSwinnertonDyer.lean (closed terms PicCore.Picard.functionBSD, RigidTheory.functionBSD, AVUpper.functionBSD, DualTheory.functionBSD, IsogenyTheory.functionBSD, FVAdjunction.functionBSD, VerschDegree.functionBSD, AVLower.functionBSD, ExtensionCriteria.functionBSD, PairSpreadTheory.functionBSD); folder lean/OAI/NumberTheory/Transcendence (PeriodRelations/ModularPeriods, PeriodRelations/PadicHeights, MixedTate/AV)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/DualSpec.lean"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/FunctionFieldBSD/AbelianVarieties/DualSpec.lean"
+fetched_at = "2026-12-25T16:38:50Z"
+sha256 = "17959eeb42130e75fa5fed02982af7b679a3c51553e49b73a3f27b5e420d6a51"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Commit 25d68c0, Apache-2.0 (lean/LICENSE); machine-written, not refereed; read as text, nothing built. Keyed by DualSpec.lean; 9 other files read at the same commit. Same key as the family's other manifests."
+cited_for = ["1", "2", "3", "4", "5", "6", "7"]
+
+[[source]]
+id = "OAI26TCD"
+authors = "OpenAI"
+title = "The Tate conjecture for divisors in positive characteristic"
+year = 2026
+venue = "OpenAI Math Release preprint, December 19, 2026 edition (github.com/openai/math, folder preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026); not peer reviewed"
+locator_scheme = "theorem"
+locator = "Proposition 13.2 with its proof (pp. 62-63); Section 13.2.2 (p. 64) and Lemma 13.7 with its proof (p. 65, the Poincare biextension); Section 13.3.1 (p. 68); Section 13.4.1 (p. 70, the rational projector)"
+url = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_from = "https://raw.githubusercontent.com/openai/math/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf"
+fetched_at = "2026-12-25T16:40:01Z"
+sha256 = "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831"
+licence_class = "author-page"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "paper.pdf at commit 25d68c0 of github.com/openai/math (Apache License 2.0); printed page numbers; same key as the family's other manifests"
+cited_for = ["Provenance"]
+
+[[source]]
+id = "EGA4-4"
+authors = "A. Grothendieck; J. Dieudonne"
+title = "Elements de geometrie algebrique IV. Etude locale des schemas et des morphismes de schemas (Quatrieme partie)"
+year = 1967
+venue = "Publications Mathematiques de l'IHES 32"
+locator_scheme = "theorem"
+locator = "Corollaire 17.9.5 (p. 80): a morphism of schemes locally of finite presentation over S, with flat source, is an isomorphism if it is one on every fibre"
+url = "http://www.numdam.org/item/PMIHES_1967__32__5_0/"
+fetched_from = "https://www.numdam.org/item/PMIHES_1967__32__5_0.pdf"
+fetched_at = "2026-12-25T16:42:54Z"
+sha256 = "b4277fb99c6edf8feec5b01f54368e4b8521bcd52871316c0edf6ff4ae69389e"
+licence_class = "open-repository"
+status = "certified"
+accessed = "2026-12-25"
+version_note = "Numdam scan of the published volume; printed page numbers"
+cited_for = ["1.1", "3.7"]
+
+[[source]]
+id = "SGA7VII"
+authors = "A. Grothendieck"
+title = "Biextensions de faisceaux de groupes"
+year = 1972
+venue = "Lecture Notes in Mathematics"
+doi = "10.1007/bfb0068692"
+locator_scheme = "section"
+locator = "Expose VII (biextensions of sheaves of groups by a group, their two partial composition laws)"
+url = "https://doi.org/10.1007/bfb0068692"
+licence_class = "none"
+status = "uncertified"
+version_note = "paywalled; cited by its locator without the text"
+cited_for = ["3.6"]
