@@ -7,16 +7,8 @@ import Mathlib.Basic.Real.Basic
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 headline theorems that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`,
-with only the definitions they need.
-
-Stated here:
-
-* the credit floor (README 1.2(f), `credit_floor`): on an additive commutative monoid, a function
-  `μ` below a ceiling `B` and tight for it bounds every uniform gain `r` of `B` along an element
-  `x`. It is the general form of the step by which a ready reel with a one-point alphabet has
-  height 0 (README 1.2(a), (b)), and it needs nothing beyond Mathlib.
-
-Not statable at the pins:
+with only the definitions they need. None of the three headline theorems is statable at the
+pins, so the file states nothing:
 
 * the realization of a live signal (README 1.4(b)): if `X` is a foot of a trace `τ` and `f` is
   live at `X` and onto, then eventually along charts some station realizes `f` at `X` (rate equal
@@ -45,17 +37,5 @@ Not statable at the pins:
 -/
 
 namespace TauCetiRoadmap.SimultaneousArithmeticRealizationPartIII
-
-/-- **The credit floor** (README 1.2(f)). Let `R` be an additive commutative monoid and
-`μ, B : R → ℝ` with `μ ≤ B` and `μ` tight for `B`: for every `x` and every `ε > 0` some `n > 0`
-and `y` have `B (n • x + y) < n * (μ x + ε) + μ y`. If `r + B z ≤ B (x + z)` for every `z`, then
-`r ≤ μ x`. Neither superadditivity nor `0 ≤ μ` is assumed; a tight credit under `B`
-(PressureLawsAndTaggedPacketsPartIV §2.2) is the case of README 1.2(a). Route: by induction,
-`n * r + μ z ≤ B (n • x + z)` for all `n` and `z`; tightness at `x` and `ε` then gives
-`r < μ x + ε`. -/
-theorem credit_floor {R : Type*} [AddCommMonoid R] (μ B : R → ℝ) (hle : ∀ z, μ z ≤ B z)
-    (htight : ∀ x, ∀ ε : ℝ, 0 < ε → ∃ n : ℕ, 0 < n ∧ ∃ y, B (n • x + y) < n * (μ x + ε) + μ y)
-    (x : R) (r : ℝ) (hr : ∀ z, r + B z ≤ B (x + z)) : r ≤ μ x := by
-  sorry
 
 end TauCetiRoadmap.SimultaneousArithmeticRealizationPartIII
