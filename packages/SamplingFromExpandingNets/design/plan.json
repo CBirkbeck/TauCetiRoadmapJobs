@@ -1,0 +1,1186 @@
+{
+ "roadmap": "SamplingFromExpandingNets",
+ "title": "Sampling from expanding nets",
+ "parent": null,
+ "summary": "Part I of the sampling theorem of the source collection, which serves (through SamplingFromExpandingNetsPartII) the arithmetic statements ZerosOfEllipticLFunctions, RankAndOrderOfVanishing and TateShafarevichFiniteness. Over the HyperfiniteLengthCategories framework it defines clocks, bit budgets, beats, screens, readers, rigs, lasers, solving menus, nets, expansion and ports and the sampling and synchrony properties; runs gossip, lazy walks, midpoint programs and consensus on flags; proves the supply of expanding nets of every slim size from one port by a powered tower of tiles; and proves synchrony from the transform of a beat and two rank bounds for short convolutions.",
+ "baseline": {
+  "mathlib": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
+  "tauceti": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+ },
+ "layers": [
+  {
+   "key": "1",
+   "title": "Clocks, budgets and the contracts",
+   "targets": [
+    {
+     "id": "1.1",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.Clock.orders",
+     "statement": "A clock c at G (L, g ∈ ℕˢ, 1 ≺ g ≤ L, 2^(L·g³) moderate at G, 2^((2^L)^10) ≤ horizonN; q = 2^L, t = L·g, S = 2^(L·g), M = 2^(L·g²), N = 2^(L·g³), d = res q; fast if 2^(t²) is moderate). (a) 1 ≺ L, 1 ≺_L q, 1 ≺_q S, 1 ≺_S M, 1 ≺_M N; N moderate and 1 ≺_M v(G), hence 1 ≺_S v(G) and 1 ≺_q v(G); in G.R, 1 ≺ d and 1 ≺_d res M. (b) An internally finite A with |A|ₕ ≤ 2^n, n ≼ q^10, is testable; for a fast clock and n ≼ t², 2^n is moderate at G.",
+     "hypotheses": [
+      "G a scale",
+      "c a clock at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Clock.lean: Clock, Clock.Fast, Clock.*_trigger, Clock.d, Clock.testable, Clock.depth"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §5",
+      "roadmap:HyperfiniteLengthCategories §7",
+      "roadmap:HyperfiniteLengthCategories §8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "mathlib:tendsto_pow_const_div_const_pow_of_one_lt"
+     ],
+     "api": [
+      {
+       "name": "clock",
+       "role": "definition",
+       "statement": "a clock at G and its sizes q, t, S, M, N and d = res q"
+      },
+      {
+       "name": "fast",
+       "role": "definition",
+       "statement": "c is fast if 2^(t²) is moderate at G"
+      }
+     ],
+     "tests": [
+      {
+       "name": "g infinite",
+       "kind": "non-example",
+       "statement": "with g = 2, S = q², so 1 ≺_q S fails"
+      },
+      {
+       "name": "q moderate",
+       "kind": "degenerate",
+       "statement": "q ≤ N with N moderate, so d = res q ≥ 2^n for all standard n; without it d could be 0"
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.balanced_avg",
+     "statement": "(a) Balanced maps (first coordinate of a bijection I ≅ J × K; internally, ★ of this) are closed under bijections, projections, composites and products, exist for |J| dividing |I|, and preserve averages: avg_i f(p(i)) = avg_j f(j), and the product forms. (b) If read(write(i, j)) = j and write(write(i, j), read(i)) = i then avg_i f(i) = avg_i avg_j f(write(i, j)); for decks, avg_x f(x) = avg_x avg_j f(write(x, t, j)); over Bit avg f = (f(false) + f(true))/2. (c) Bits, budgets, slim (budget q⁴) and tiny (budget q): closure, existence of balanced maps from more to fewer bits, testability of slim and tiny types and of decks of length ≼ q⁶ over slim types; Bit, [q], [N] tiny.",
+     "hypotheses": [
+      "c a clock",
+      "I, J testable nonempty for the averaging laws"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Balance.lean, SAM/Turn.lean, SAM/Deck.lean, SAM/Bits.lean: Balanced, refresh, Deck, Deck.write, cap, Bits, Slim, Tiny"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategories §5",
+      "roadmap:HyperfiniteLengthCategories §6",
+      "roadmap:HyperfiniteLengthCategories §8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "mathlib:Fintype.equivOfCardEq",
+      "mathlib:Nat.card"
+     ],
+     "api": [
+      {
+       "name": "balanced",
+       "role": "definition",
+       "statement": "an internal map that is ★ of the first coordinate of a bijection I ≅ J × K"
+      },
+      {
+       "name": "deck",
+       "role": "definition",
+       "statement": "an internal map [n] →ᵢ J, with write and cap"
+      },
+      {
+       "name": "slim, tiny",
+       "role": "definition",
+       "statement": "n bits with n ≼ q⁴, resp. n ≼ q"
+      }
+     ],
+     "tests": [
+      {
+       "name": "surjective not balanced",
+       "kind": "non-example",
+       "statement": "[3] → [2] with fibres 2 and 1: average of the indicator of 1 is 1/3, not 1/2"
+      },
+      {
+       "name": "second law needed",
+       "kind": "non-example",
+       "statement": "on [3] × Bit with write onto {0, 1} the refresh identity fails for the indicator of 2: 1/3 against 0"
+      },
+      {
+       "name": "budgets",
+       "kind": "computation",
+       "statement": "[N] has L·g³ ≤ L⁴ ≼ q bits; [2^(q²)] is not tiny"
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "kind": "definition",
+     "name": "SamplingFromExpandingNets.Beat",
+     "statement": "Beats (legal w : ℤˢ → End(X), w(0) = id, additive, w(N·s) = id, w(N/2) = −id, ker(id + id) = ⊥), locking (f∘u(a) = v(a)∘f) and stability; screens (lattice maps from internal predicates on A to Sub X with σ(all) = ⊤, σ(none) = ⊥, meets and joins); readers (x reads θ on good within P: automaton with ≤ P states and ≤ P steps reading one coordinate per step at precision 1/P).",
+     "hypotheses": [
+      "c a clock",
+      "X, Z objects of C"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Rig.lean: Beat, Beat.Locks, Beat.Stable, Screen, Reads"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategories §6",
+      "roadmap:HyperfiniteLengthCategories §9",
+      "roadmap:HyperfiniteLengthCategories §10",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §9",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §12"
+     ],
+     "api": [
+      {
+       "name": "locks",
+       "role": "definition",
+       "statement": "f locks u to v"
+      },
+      {
+       "name": "stable",
+       "role": "definition",
+       "statement": "U is u-stable"
+      }
+     ],
+     "tests": [
+      {
+       "name": "sign action",
+       "kind": "non-example",
+       "statement": "w(a) = (−1)^a has w(N/2) = id, a beat only on X = 0"
+      },
+      {
+       "name": "zero object",
+       "kind": "degenerate",
+       "statement": "on X = 0, w = 0 is a beat"
+      },
+      {
+       "name": "empty screen",
+       "kind": "degenerate",
+       "statement": "a screen of the empty type forces X = 0"
+      },
+      {
+       "name": "unreadable",
+       "kind": "non-example",
+       "statement": "two good labels with equal coordinates split by θ cannot be read"
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "kind": "definition",
+     "name": "SamplingFromExpandingNets.Rig",
+     "statement": "A rig from X to Z: label types A, B, C′ with momenta x, y, z; screens σ_x, σ_z; beats u, v with stable screens; legal shift(e, s, p) : X → Z with lock, plus, phase and momentum (tolerance 1/M); bare map shift(e, 0, all); freq_θ. A laser with parameters (P, p, h): coordinates ≤ P, dim X ≤ res P, 0 ≤ p ≤ 1, θ and good with coverage p ≤ freq_θ(a) on good, readers (1.3(c)) and loss (dim X − dim σ_x(good)) + dim(σ_x(θ(e)) ⊓ ker bare(e)) ≤ h.",
+     "hypotheses": [
+      "I, D internal types",
+      "X, Z objects"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Rig.lean: Rig, Rig.bare, Rig.freq, Rig.Laser"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6"
+     ],
+     "api": [
+      {
+       "name": "laser",
+       "role": "definition",
+       "statement": "the laser of a rig with parameters (P, p, h)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "loss nonnegative",
+       "kind": "characterisation",
+       "statement": "every laser has h ≥ 0"
+      },
+      {
+       "name": "coverage at p = 0",
+       "kind": "degenerate",
+       "statement": "coverage holds for p = 0 whatever θ is"
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "kind": "definition",
+     "name": "SamplingFromExpandingNets.Menu.Solves",
+     "statement": "Plays (e, φ), choirs [m] →ᵢ ℕˢ →ᵢ plays, eval(e, φ) = shift(e, φ∘y, all), run_k(Γ) : X^k → Z^m; menus (testable nonempty seeds with trials); a menu with m rows solves (V, c, P, ε) if for all small [k], X, Z, rigs with a laser (P, p, h) and k ≤ p·m, f : X^k → V with ker f = ⊥, and b ≥ 0 with res m ≤ b², some seed s has dim ker run_k(trial(s)) ≤ res(m)·h + b·dim X + ε.",
+     "hypotheses": [
+      "[m] small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Rig.lean: Play, Choir, Stage, Rig.eval, Rig.run, Menu, Menu.Solves"
+     },
+     "prerequisites": [
+      "target:1.4",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §16"
+     ],
+     "api": [
+      {
+       "name": "run",
+       "role": "construction",
+       "statement": "run_k(Γ) : X^k → Z^m with entries eval(Γ(i, j))"
+      }
+     ],
+     "tests": [
+      {
+       "name": "no columns",
+       "kind": "degenerate",
+       "statement": "k = 0: X^0 = 0 and the bound holds for every ε ≥ 0"
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "kind": "definition",
+     "name": "SamplingFromExpandingNets.Port",
+     "statement": "Nets p : J →ᵢ HPerm(I); variance(F) = avg_i avg_i′ d(F(i), F(i′))², edge(p, F) = avg_j avg_i d(F(i), F(p(j)(i)))²; p expands on V at ω if variance(F) ≤ₐ_ω 100·edge(p, F) for legal F within [0, 1]; Port(c, V): testable nonempty I, J with |I|ₕ = 2^h, |J|ₕ = 2^s, 2^50 ≤ h ≤ q, 2^40·s ≤ h, and a net expanding on V at d.",
+     "hypotheses": [
+      "I, J testable nonempty",
+      "ω ∈ G.R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Port.lean: Net, variance, edge, Expands, Port"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §6",
+      "roadmap:HyperfiniteLengthCategories §8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §10"
+     ],
+     "api": [
+      {
+       "name": "expands",
+       "role": "definition",
+       "statement": "p expands on V at ω"
+      },
+      {
+       "name": "variance, edge",
+       "role": "definition",
+       "statement": "the two energies of a family of flags"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one vertex",
+       "kind": "degenerate",
+       "statement": "variance = edge = 0"
+      },
+      {
+       "name": "identity net",
+       "kind": "non-example",
+       "statement": "F = (const_0, const_1) on Bit: variance dim V/2, edge 0"
+      },
+      {
+       "name": "invariant subset",
+       "kind": "non-example",
+       "statement": "an invariant proper W gives edge 0 and variance 2w(1 − w)·dim V"
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "kind": "definition",
+     "name": "SamplingFromExpandingNets.Synchrony",
+     "statement": "(a) Sampling(c, V): for a fast clock, Port(c, V) and dim V ≼_d 1, for all I, D with power-of-2 cardinalities ≼_q 1, 2 ≤ P ≼_q 1, ε > 0 with 1 ≼_d ε, standard a with [q^a] small, some menu with q^a rows solves (V, c, P, ε), chosen before k, X, Z, the rig, p, h, f, b. (b) phase(a, b, n) = a·n + b·n², echo(a, b) = Σ_i v(phase(a, b, num(i)))∘f_i. (c) Synchrony(c, C): if [N] is small and nonempty, for objects X, Z, small I, beats u, v, injective num with num(i) ≼_q 1, legal f locking u to v, u-stable U with dim U ≼_d 1: dim f_j(U) ≤ₐ_d avg_a avg_b dim echo(a, b)(U).",
+     "hypotheses": [
+      "c a clock",
+      "C a length category at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Spec.lean: Sampling, phaseShift, echo, Synchrony; SAM/Sampling.lean: sampling"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:1.4",
+      "target:1.5",
+      "target:1.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §16"
+     ],
+     "api": [
+      {
+       "name": "Sampling",
+       "role": "definition",
+       "statement": "the sampling property"
+      },
+      {
+       "name": "echo",
+       "role": "construction",
+       "statement": "the phased sum of the f_i"
+      },
+      {
+       "name": "Synchrony",
+       "role": "definition",
+       "statement": "the synchrony property"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one context",
+       "kind": "degenerate",
+       "statement": "I a point: equality"
+      },
+      {
+       "name": "injectivity needed",
+       "kind": "non-example",
+       "statement": "num(i) = num(j), f_i = −f_j: every echo vanishes"
+      },
+      {
+       "name": "phase",
+       "kind": "computation",
+       "statement": "phase(1, 0, 2) = 2, phase(0, 1, 2) = 4, phase(1, 1, 2) = 6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "2",
+   "title": "Gossip and midpoint programs on flags",
+   "targets": [
+    {
+     "id": "2.8",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.variance_gossip",
+     "statement": "For flags and a > 0: d(X, Z)² ≤ d(Y, Z)² + a·d(X, Z)² + a⁻¹·d(X, Y)² and d(X, Z)² ≤ 2d(X, Y)² + 2d(Y, Z)². (a) laws of gap(F, H) = avg_i d(F(i), H(i))², variance comparison with constants a and 4a⁻¹, and gap(A, A∘σ) ≤ 6gap(A, B) + 4gap(B, B∘σ). (b) variance on I × J ≤ 2·avg of row variances + 2·avg of column variances. (c) gossip(g, F)(i) = mid(F(i), F(g(i))): gap, distance-to-a-point and variance(gossip) ≤ variance(F) − gap(F, F∘g)/2. (d) X ≤ shift(Y, a), Y ≤ shift(X, a) give d² ≤ res(a)²·dim V; within [0, 1], d² ≤ dim V and variance ≤ dim V.",
+     "hypotheses": [
+      "a > 0 in G.R",
+      "a moderate in (d)"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Gossip.lean, SAM/Price.lean, SAM/Marks.lean, SAM/Decouple.lean: gossip, variance_gossip, variance_pair, gap_shift, variance_bound"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §5.14",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §9",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §12",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §13"
+     ],
+     "api": [
+      {
+       "name": "gap",
+       "role": "definition",
+       "statement": "gap(F, H) = avg_i d(F(i), H(i))²"
+      },
+      {
+       "name": "gossip",
+       "role": "construction",
+       "statement": "one round of midpoint averaging along g"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one vertex",
+       "kind": "degenerate",
+       "statement": "variance 0 and gap(F, F∘g) = 0"
+      },
+      {
+       "name": "swap",
+       "kind": "computation",
+       "statement": "(const_0, const_1): variance dim V/2 → 0, gap dim V: equality in (c)"
+      },
+      {
+       "name": "middle term needed",
+       "kind": "non-example",
+       "statement": "const_0, const_(1/2), const_1 at a = 1: without a·d(X, Z)² the bound reads dim V ≤ dim V/2"
+      },
+      {
+       "name": "attained",
+       "kind": "computation",
+       "statement": "const_0, const_1 at squared distance dim V"
+      }
+     ]
+    },
+    {
+     "id": "2.9",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.gossip_law",
+     "statement": "Lazy walks walk(p, x, s) along trails over J × Bit; stroll_n(p) with seeds [n] × trails. (a) one refresh step of the walk. (b) for a gossip law Y of p of length n on D: (i) variance drops by edge/2 per step; (ii) midpoint convex costs along the law are bounded by the cost along walks of moderate length k ≤ n; (iii) res(n)·avg_s avg_e edge ≤ 2·avg_e variance(Y_0) for small nonempty [n], res n > 0; (iv) avg_s avg_e gap(Y_s, Y_0) ≤ avg_e edge(stroll_n(p), Y_0).",
+     "hypotheses": [
+      "trails of length n testable",
+      "D testable nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Walk.lean: walk, walk_step, Wind, Wind.drop, Wind.compare, Wind.range_drop, stroll, Wind.range_gap"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13"
+     ],
+     "api": [
+      {
+       "name": "walk",
+       "role": "construction",
+       "statement": "the lazy walk of a trail"
+      },
+      {
+       "name": "stroll",
+       "role": "construction",
+       "statement": "the lazy walk stopped at a uniform time below n"
+      },
+      {
+       "name": "gossip law",
+       "role": "definition",
+       "statement": "joint laws of (Y_0, Y_(s+1)) given by one gossip round"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity seeds",
+       "kind": "degenerate",
+       "statement": "walks are identities and all gaps vanish"
+      },
+      {
+       "name": "stroll_1",
+       "kind": "degenerate",
+       "statement": "stroll_1(p) is the identity net"
+      }
+     ]
+    },
+    {
+     "id": "2.10",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.decay",
+     "statement": "For legal f : ℕˢ → G.R and n ≼_q 1: (a) stepwise ≤ₐ_d (or ≥ₐ_d) telescopes to f(n) ≤ₐ_d f(0); with factor res(a), 0 ≤ a ≤ 1, f(n) ≤ₐ_d res(aⁿ)·f(0) and the reverse. (b) for 0 < a < 1 with a, 1 − a not infinitesimal: a^(−m) ≼_(2^m) 1 and 2^m ≼_(a^(−m)) 1; res(a^t) ≺_d 1; for m ≼ L, 0 < res(a^m) ≤ 1 and 1 ≼_d res(a^m); res(a^L) ≺ 1 and d ≼_(1/res(a^L)) 1.",
+     "hypotheses": [
+      "c a clock",
+      "n ≼_q 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Decay.lean: decay, decay_mod, decay_gap"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §1.1",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §3.8",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "mathlib:one_add_mul_le_pow"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "length polynomial",
+       "kind": "non-example",
+       "statement": "f(i) = res(min(i, M))/res(M) at n = M: steps ≺_d 1 but f(M) = 1"
+      },
+      {
+       "name": "decay",
+       "kind": "computation",
+       "statement": "a = 1/2, f(i) = res(2^(−i)): f(3) = 1/8·f(0)"
+      },
+      {
+       "name": "a = 1/2",
+       "kind": "computation",
+       "statement": "res((1/2)^t) = res(1/S) ≺_d 1"
+      }
+     ]
+    },
+    {
+     "id": "2.11",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.price_near",
+     "statement": "(a) For f : X → V with ker f = ⊥, feed(F, f, 0) preserves within [0, 1], moments, pairings and distances; embedding is transitive, gives dim X ≤ dim V, and expansion on V at ω passes to X. (b) price(p, F) = variance(F) − 100·edge(p, F); if d(F(i), A(i))² ≺_ω 1, F within [0, 1], dim V ≼_ω 1, then price(p, F) =ₐ_ω price(p, A); invariances of variance and edge under bijections, balanced maps and reseeding.",
+     "hypotheses": [
+      "ω ∈ G.R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Embed.lean, SAM/Price.lean: Embeds, Expands.base, price, price_near"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.6",
+      "target:2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §6",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §10",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §11",
+      "roadmap:HyperfiniteLengthCategoriesPartVI §10"
+     ],
+     "api": [
+      {
+       "name": "embeds",
+       "role": "definition",
+       "statement": "X embeds in V"
+      },
+      {
+       "name": "price",
+       "role": "definition",
+       "statement": "the expansion defect"
+      }
+     ],
+     "tests": [
+      {
+       "name": "identity",
+       "kind": "degenerate",
+       "statement": "feed(F, id, 0) = F for F within [0, 1]"
+      },
+      {
+       "name": "price",
+       "kind": "computation",
+       "statement": "swap net on Bit: dim V/2 − 100·dim V; identity net: dim V/2"
+      }
+     ]
+    },
+    {
+     "id": "2.12",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.Shows.merge",
+     "statement": "Marks of denominator m (antitone U with U(0) = ⊤), flag(U) as a span, flags showing marks. (a) flag(U) shows U; showing flags are within [0, 1], preserved by endomorphisms preserving U(k), round to the grid, and d(X, F)² ≤ res(1/m)²·dim V when U(k) = F_(k/m). (b) the merge U(k) = ⋁_j A(l) ⊓ B(k − l) of marks shown by X and Y is shown by mid(X, Y).",
+     "hypotheses": [
+      "m ≤ M′ with [M′ + 1] small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Marks.lean: Holds, Marks, Shows, Shows.merge"
+     },
+     "prerequisites": [
+      "target:2.8",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §2",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4"
+     ],
+     "api": [
+      {
+       "name": "marks",
+       "role": "definition",
+       "statement": "marks of denominator m"
+      },
+      {
+       "name": "flag",
+       "role": "construction",
+       "statement": "the span flag(U)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "m = 1",
+       "kind": "computation",
+       "statement": "cuts ⊤, W, ⊥ on t ≤ 0, (0, 1], t > 1"
+      },
+      {
+       "name": "constant",
+       "kind": "degenerate",
+       "statement": "U = ⊤ gives const_1 and the merge stays ⊤"
+      }
+     ]
+    },
+    {
+     "id": "2.13",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.game_succ",
+     "statement": "Paths, rules and targets; game(s, i) as the evaluation at nil of a legal subobject of Πₕ over paths. (a) game(0, i) = X(i), game(s + 1, i) = ⋁_j (game(s, r(s, i, j, left)) ⊓ game(s, r(s, i, j, right))). (b) monotonicity, invariance under endomorphisms preserving the X(i′), and game(s, i) = ⊤ when J is nonempty and all targets are ⊤.",
+     "hypotheses": [
+      "J and Path_n(J) small"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Unroll.lean: Path, target, game, game_succ"
+     },
+     "prerequisites": [
+      "roadmap:HyperfiniteLengthCategories §6",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §16"
+     ],
+     "api": [
+      {
+       "name": "game",
+       "role": "construction",
+       "statement": "the tree game as one legal subobject"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one round",
+       "kind": "computation",
+       "statement": "game(1, i) = ⋁_j X(left) ⊓ X(right)"
+      },
+      {
+       "name": "no letters",
+       "kind": "non-example",
+       "statement": "J empty: game(1, i) = ⊥ even when X = ⊤"
+      }
+     ]
+    },
+    {
+     "id": "2.14",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.DAG.run",
+     "statement": "For a clock, dim V ≼_d 1 and X within [0, 1]: (a) traces of internal a, b of length n (legal, within [0, 1], held, close to X at the start, ≺_(res S) 1 for n = L, midpoint steps) exist for a fast clock and n ≼ t; (b) casts along decks with policies exist likewise; (c) runs along a ranked graph with gates exist for a fast clock, J nonempty and n ≼ t.",
+     "hypotheses": [
+      "c fast",
+      "n ≼ t",
+      "dim V ≼_d 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Trace.lean, SAM/Cast.lean, SAM/DAG.lean: Trace, run, Cast, DAG"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:2.8",
+      "target:2.12",
+      "target:2.13",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §9",
+      "roadmap:HyperfiniteLengthCategoriesPartIV §4"
+     ],
+     "api": [
+      {
+       "name": "held",
+       "role": "definition",
+       "statement": "held by every endomorphism holding every X(i)"
+      },
+      {
+       "name": "trace, cast, DAG run",
+       "role": "definition",
+       "statement": "the three kinds of midpoint program"
+      }
+     ],
+     "tests": [
+      {
+       "name": "fixed policies",
+       "kind": "degenerate",
+       "statement": "a = b = id gives a constant trace"
+      },
+      {
+       "name": "sizes",
+       "kind": "computation",
+       "statement": "(L·g² + L + 3)·L ≤ 3t²"
+      }
+     ]
+    },
+    {
+     "id": "2.15",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.decouple",
+     "statement": "(a) gossip runs of a driver exist (fast clock, n ≼ t) and satisfy the gossip law along decks; (b) mild nets (constant 1,000,000) contract the variance by ρ = 1 − 1/2,000,000 per round up to ≤ₐ_d, and over n ≼ t mild rounds by res(ρⁿ); (c) invariant midpoint convex costs do not increase along a run; (d) consensus: for a fast clock, p expanding at d, testable trails and decks of length t, midpoint concave ℓ-Lipschitz S_i with ℓ ≼_d 1 and avg_i S_i(X) ≤ₐ_d b on held flags within [0, 1]: avg_i avg_x S_i(F(walk(p, x, t)(i))) ≤ₐ_d b.",
+     "hypotheses": [
+      "F within [0, 1]",
+      "dim V ≼_d 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Mix.lean, SAM/Decouple.lean: Driver, Mix.run, Mix.law, Mild, rate, mild_decay, shrink, cost, decouple"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.8",
+      "target:2.9",
+      "target:2.10",
+      "target:2.11",
+      "target:2.14",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.13"
+     ],
+     "api": [
+      {
+       "name": "mild",
+       "role": "definition",
+       "statement": "variance ≤ₐ_d 1,000,000·edge"
+      },
+      {
+       "name": "gossip run",
+       "role": "construction",
+       "statement": "the cast of a driver"
+      }
+     ],
+     "tests": [
+      {
+       "name": "rate",
+       "kind": "computation",
+       "statement": "res(ρ^t) ≺_d 1 but 1 ≼_d res(ρ^m) for m ≼ L"
+      },
+      {
+       "name": "expanding is mild",
+       "kind": "characterisation",
+       "statement": "100 ≤ 10⁶"
+      },
+      {
+       "name": "score",
+       "kind": "computation",
+       "statement": "S_i = −d(·, Z_i) is midpoint concave and 1-Lipschitz"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "3",
+   "title": "The supply of expanding nets",
+   "targets": [
+    {
+     "id": "3.16",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.tile_bound",
+     "statement": "Tile U × I × I, keys J × Bit × Bit, move(p, κ); air, land, swap, turn, sky. (a) variance ≤ 12·land + 64·swap + 2·air. (b) 4·edge(move) = sky + swap + 2·turn. (c) avg_u avg_i edge(p, slice) ≤ 6·air + 4·turn. (d) if κ expands on V at ω and F is within [0, 1]: variance(F) ≤ₐ_ω 12·avg_u avg_i price(p, i′ ↦ F(u, i, i′)) + 4,000,000·edge(move(p, κ), F).",
+     "hypotheses": [
+      "U, I testable nonempty",
+      "ω ∈ G.R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Zig.lean: Tile, Key, move, bound"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.6",
+      "target:2.8",
+      "target:2.11"
+     ],
+     "api": [
+      {
+       "name": "move",
+       "role": "construction",
+       "statement": "the tile move of (p, κ)"
+      }
+     ],
+     "tests": [
+      {
+       "name": "computed tile",
+       "kind": "computation",
+       "statement": "U a point, I = Bit, x(0, 1) = 1: variance 3D/8, land D/4, swap D/2, turn D/2, edge(move) 3D/8"
+      },
+      {
+       "name": "constants",
+       "kind": "computation",
+       "statement": "7,202·100 = 720,200 ≤ 10⁶, 4,800 ≤ 2·10⁶"
+      }
+     ]
+    },
+    {
+     "id": "3.17",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.block_discount",
+     "statement": "(a) For small [k] with 32,000,000 ≤ res k, a gossip law Y of p of length k, testable trails and legal R with variance(Y_s(e)) ≤ₐ_ω 12·R(s, e) + 4,000,000·edge(p, Y_s(e)): (1/48)·avg_e price(stroll_k(p), Y_0(e)) ≤ₐ_ω avg_e avg_s R(s, e). (b) for a block (Y, Z) of the tile of (p, κ) and κ expanding at ω: (1/48)·avg_x price(stroll_k(move(p, κ)), Y_0(x)) ≤ₐ_ω avg_x price(p, Z(x)).",
+     "hypotheses": [
+      "32,000,000 ≤ res k",
+      "ω ∈ G.R"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Power.lean: Wind.discount, Block, block_discount"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:2.8",
+      "target:2.9",
+      "target:3.16"
+     ],
+     "api": [
+      {
+       "name": "block",
+       "role": "definition",
+       "statement": "a block of length k of the tile over decks"
+      }
+     ],
+     "tests": [
+      {
+       "name": "arithmetic",
+       "kind": "computation",
+       "statement": "V₀ ≤ 48R̄ + 32Ē_s and V₀ − 100Ē_s ≤ 48R̄ − 68Ē_s"
+      },
+      {
+       "name": "length",
+       "kind": "computation",
+       "statement": "2^25 = 33,554,432 ≥ 32,000,000"
+      }
+     ]
+    },
+    {
+     "id": "3.18",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.Port.supply",
+     "statement": "(a) windows W_(i+1) = U × W_i × W_i and tower nets net_(i+1)(u) = stroll_k(move(net_i, κ)) at g(u); (b) the gates as a DAG run, forming blocks; (c) price identity and alarm(h) ≤ₐ_d 0 for h ≼ L; (d) net_h expands on V at d (fast clock, g balanced, κ expanding, dim V ≼_d 1, 32,000,000 ≤ res k, k ≼ 1, h ≼ L, windows testable); (e) sites (I slim, J tiny, p expanding at d) and Supply(c, V); theorem: a fast clock, Port(c, V) and dim V ≼_d 1 give Supply(c, V), proved in the collection's Lean development.",
+     "hypotheses": [
+      "c fast",
+      "Port(c, V)",
+      "dim V ≼_d 1"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Tower.lean, SAM/Climb.lean, SAM/Supply.lean: Window, net, alarm, expands, Site, Supply, Port.supply"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.6",
+      "target:2.10",
+      "target:2.11",
+      "target:2.14",
+      "target:3.16",
+      "target:3.17"
+     ],
+     "api": [
+      {
+       "name": "site",
+       "role": "definition",
+       "statement": "(I, J, p) with I slim, J tiny, p expanding at d"
+      },
+      {
+       "name": "Supply",
+       "role": "definition",
+       "statement": "every slim A receives a balanced map from the vertices of a site"
+      }
+     ],
+     "tests": [
+      {
+       "name": "windows",
+       "kind": "computation",
+       "statement": "|W_2|ₕ = |U|ₕ³"
+      },
+      {
+       "name": "tickets",
+       "kind": "computation",
+       "statement": "25 + (s + 3)·2^25 ≤ h₀"
+      },
+      {
+       "name": "height",
+       "kind": "computation",
+       "statement": "h₀ = 2^50, n = 3·2^50 gives h = 2"
+      },
+      {
+       "name": "base",
+       "kind": "degenerate",
+       "statement": "alarm(0) = 0 on the point W_0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "4",
+   "title": "Beats and synchrony",
+   "targets": [
+    {
+     "id": "4.19",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.Beat.fourier_ker",
+     "statement": "For a beat u on X and Time = [N]: (a) u(a + N·r) = u(a), u(a + N/2) = −u(a), f = −f implies f = 0; (b) Σ_(z∈Time) u(z·a) = 0 for 0 < |a| < N; (c) pick_t∘pulse_v = Σ_z u(z·(v − t)), 0 for t ≠ v and with kernel ⊥ for t = v, and ker F_u = ⊥.",
+     "hypotheses": [
+      "u a beat on X",
+      "[N] small and nonempty"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Tone.lean, SAM/Fourier.lean: orthogonal, pulse, fourier, pick, fourier_ker"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.2",
+      "target:1.3",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §17",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §18",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §19"
+     ],
+     "api": [
+      {
+       "name": "transform",
+       "role": "construction",
+       "statement": "F_u = copi(pulse) : X^N → X^N"
+      }
+     ],
+     "tests": [
+      {
+       "name": "a = N",
+       "kind": "non-example",
+       "statement": "Σ_z u(zN) = sum of N copies of id ≠ 0 on X ≠ 0"
+      },
+      {
+       "name": "N = 6",
+       "kind": "non-example",
+       "statement": "u = (−1)^a: Σ_(z<6) u(2z) = 6·id"
+      },
+      {
+       "name": "N = 4",
+       "kind": "computation",
+       "statement": "J² = −1: Σ J^z = Σ J^(2z) = Σ J^(3z) = 0"
+      }
+     ]
+    },
+    {
+     "id": "4.20",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.leading",
+     "statement": "T = N − M², lanes [T], ray_r, conv = copi(ray), tuned(z) = Σ_i v(z·δ_i)∘f_i; good data (δ_i ≤ M², f_i locking u to v, legal). (a) dim conv(Πₕ U) ≤ Σ_z dim tuned(z)(U) for u-stable U; (b) for a unique zero delay, res(T)·dim f_j(U) ≤ res(N)·avg_z dim tuned(z)(U); (c) res(T)·x ≤ res(N)·y and x ≼_d 1 give x ≤ₐ_d y.",
+     "hypotheses": [
+      "good data",
+      "U u-stable"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Fourier.lean, SAM/Lead.lean: T, encode, ray, conv, tuned, Good, bound_dim, Clock.lost, leading"
+     },
+     "prerequisites": [
+      "target:1.1",
+      "target:1.3",
+      "target:4.19",
+      "roadmap:HyperfiniteLengthCategoriesPartII §2.6",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §12",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §15",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §16",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §17",
+      "roadmap:HyperfiniteLengthCategoriesPartIII §19"
+     ],
+     "api": [
+      {
+       "name": "conv",
+       "role": "construction",
+       "statement": "the short convolution X^T → Z^N"
+      },
+      {
+       "name": "tuned",
+       "role": "construction",
+       "statement": "the frequency response at z"
+      }
+     ],
+     "tests": [
+      {
+       "name": "one tap",
+       "kind": "computation",
+       "statement": "res(T)·dim f(U) ≤ res(N)·dim f(U)"
+      },
+      {
+       "name": "wrap",
+       "kind": "non-example",
+       "statement": "T = N, δ = 1: lane N − 1 wraps onto lane 0"
+      },
+      {
+       "name": "lost lanes",
+       "kind": "computation",
+       "statement": "res(M)²/res(N) ≺_d 1"
+      }
+     ]
+    },
+    {
+     "id": "4.21",
+     "kind": "theorem",
+     "name": "SamplingFromExpandingNets.synchrony",
+     "statement": "For every clock c and length category C at G, Synchrony(c, C) (1.7(c)) holds; proved in the collection's Lean development.",
+     "hypotheses": [
+      "c a clock",
+      "C a length category at G"
+     ],
+     "locator": {
+      "source": "OAI26lib",
+      "where": "SAM/Sync.lean: synchrony"
+     },
+     "prerequisites": [
+      "target:1.2",
+      "target:1.7",
+      "target:4.19",
+      "target:4.20",
+      "roadmap:HyperfiniteLengthCategoriesPartII §4.12"
+     ],
+     "api": [],
+     "tests": [
+      {
+       "name": "phase identity",
+       "kind": "computation",
+       "statement": "a = b = 0, n = 1, m = 2, z = 1: both sides 1"
+      },
+      {
+       "name": "reindexing",
+       "kind": "characterisation",
+       "statement": "(a, b) ↦ (a − 2nz, b + z) is a bijection of [N]²"
+      },
+      {
+       "name": "one context",
+       "kind": "degenerate",
+       "statement": "equality for I a point"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "suppliers": [
+  {
+   "roadmap": "HyperfiniteLengthCategories",
+   "sections": [
+    "§5",
+    "§6",
+    "§7",
+    "§8",
+    "§9",
+    "§10"
+   ],
+   "what": "universe, transfer, internal types and maps, [n], |A|ₕ, ℕˢ, ℤˢ, ℝˢ, horizonN, testable types, legality (family numbering; board-only supplier)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartII",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.6",
+    "§3.8",
+    "§4.12",
+    "§4.13",
+    "§5.14"
+   ],
+   "what": "comparison relations, scales, testability, G.R and res, extrema, residue sums and averages, telescoping with exact ascent and descent, internal permutations (design ids; board-only supplier)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIII",
+   "sections": [
+    "§9",
+    "§12",
+    "§15",
+    "§16",
+    "§17",
+    "§18",
+    "§19"
+   ],
+   "what": "length categories, subobjects and dim, maps, hyperfinite products and sums, dim of products, sums of copies, peeling and triangular rank (family numbering; board-only supplier)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartIV",
+   "sections": [
+    "§2",
+    "§4",
+    "§6",
+    "§8",
+    "§9",
+    "§10",
+    "§11"
+   ],
+   "what": "flags, span and the cut criterion, layer lifts, frames and codes, joint frame, moment, pair, feed (family numbering; board-only supplier)"
+  },
+  {
+   "roadmap": "HyperfiniteLengthCategoriesPartVI",
+   "sections": [
+    "§10",
+    "§12",
+    "§13"
+   ],
+   "what": "the distance of flags, its frame formula, triangle inequality, mid and the CN inequality (family numbering; board-only supplier)"
+  },
+  {
+   "roadmap": "MetricPoincareInequalities",
+   "sections": [
+    "§1.1",
+    "§1.3",
+    "§2.4",
+    "§2.5",
+    "§2.6",
+    "§2.7",
+    "§3.8",
+    "§3.9",
+    "§4.11",
+    "§4.12"
+   ],
+   "what": "compared, not applied"
+  },
+  {
+   "roadmap": "SamplingAndDiscreteFourierAnalysis",
+   "sections": [
+    "§1.1",
+    "§1.2",
+    "§2.1"
+   ],
+   "what": "compared; receives two added sections (gaps sdfa-transform-abelian-group and sdfa-convolution-operator-coefficients)"
+  },
+  {
+   "roadmap": "ConvolutionLayersAdjointsAndSpectra",
+   "sections": [
+    "§2.1"
+   ],
+   "what": "compared in 4.20"
+  },
+  {
+   "roadmap": "ExpanderConstructions",
+   "sections": [
+    "§2.2",
+    "§3.1",
+    "§3.2",
+    "§4.1"
+   ],
+   "what": "compared in 3.16 and 3.18"
+  }
+ ],
+ "consumers": [
+  {
+   "roadmap": "SamplingFromExpandingNetsPartII",
+   "what": "Layer 1, 2.8, 2.9, 2.10(b), 2.11(a), 2.14, 2.15, 3.18(e), 4.19–4.21; the λ = 1 clause of the Layer 2 addition to SamplingAndDiscreteFourierAnalysis"
+  },
+  {
+   "roadmap": "ObstructionToMixingPartIII",
+   "what": "1.1, 1.3–1.7 and 4.21"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlags",
+   "what": "1.1 and 1.6"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIII",
+   "what": "1.1, 1.2, 1.6, 2.8; compares 2.9(b)(i)–(ii)"
+  },
+  {
+   "roadmap": "ExtractionOfGaussianFlagsPartIV",
+   "what": "1.2"
+  },
+  {
+   "roadmap": "VerticalFluxReductionPartII",
+   "what": "1.6"
+  }
+ ],
+ "gaps": [
+  {
+   "slug": "sdfa-transform-abelian-group",
+   "title": "The discrete Fourier transform with values in an abelian group",
+   "neededBy": [
+    "4.19"
+   ],
+   "detail": "Filed addition to SamplingAndDiscreteFourierAnalysis, carried as filed. For N ≥ 1 and an endomorphism ζ of an abelian group A with Φ_N(ζ) = 0: Σ_z ζ^(z·a) = 0 for N ∤ a; 𝓕_(ζ⁻¹)∘𝓕_ζ = N = 𝓕_ζ∘𝓕_(ζ⁻¹), injective iff N is injective on A, bijective iff N is bijective; the form for a finite abelian group Γ of exponent dividing N and Γ* = Hom(Γ, ℤ/N); R-linearity; identification with ZMod.dft and ZMod.dft_dft for complex vector spaces; the N = 6 example. 4.19 names it as the classical form of what it proves; the route of 4.19 is complete without it.",
+   "needs": "A statement of orthogonality and Fourier inversion on ℤ/N with values in an abelian group on which an endomorphism is a root of the N-th cyclotomic polynomial.",
+   "supplier": "SamplingAndDiscreteFourierAnalysis",
+   "section": "Layer 1: the discrete Fourier transform on ZMod N"
+  },
+  {
+   "slug": "sdfa-convolution-operator-coefficients",
+   "title": "Rank bounds for convolutions with operator coefficients",
+   "neededBy": [
+    "4.20"
+   ],
+   "detail": "Filed addition to SamplingAndDiscreteFourierAnalysis, carried as filed. For linear f_i : X → Z with delays δ_i, T ≥ 1, N ≥ T + max δ_i and C the multiplication by A = Σ f_i·s^(δ_i): T·dim A(λ)(U) ≤ dim C(U^T) for every λ, with the bounds at λ = 1 and, for a unique zero delay, at λ = 0, and T·ρ ≤ dim C(U^T) for the rank ρ over K(s); the upper bound dim C(U^T) ≤ Σ_z dim R(z)(U) for N invertible, Φ_N(v) = 0 and intertwined u-stable U, also for cyclic times; the extension to modules of finite length; the bound by N distinct values; the comparisons with ConvolutionLayersAdjointsAndSpectra §2.1 and SamplingAndDiscreteFourierAnalysis §2.1. 4.20 names it as the classical form of what it proves; the route of 4.20 is complete without it; SamplingFromExpandingNetsPartII uses its λ = 1 clause.",
+   "needs": "Lower and upper rank bounds for multiplication by a polynomial with linear-map coefficients on polynomials of bounded degree, over a field and over modules of finite length.",
+   "supplier": "SamplingAndDiscreteFourierAnalysis",
+   "section": "Layer 2: circulant matrices"
+  }
+ ]
+}
