@@ -1,0 +1,26 @@
+{
+ "review": {
+  "status": "needs_changes",
+  "reviewer": "independent-review-PRREVIEW-SimultaneousArithmeticRealizationPartII~1",
+  "head": "dedb123815021109c8b8f6f397b2938fd68ca310",
+  "pr": 8905,
+  "folder": "SimultaneousArithmeticRealizationPartII",
+  "date": "2026-12-25",
+  "findings": 1,
+  "blocking": 1,
+  "corrections": 2,
+  "format_notes": 0,
+  "notes": "Full review. Seeded sample of 15 sections (1.1, 1.2, 2.24, 3.6, 3.7, 3.8, 4.10, 4.12, 4.13, 5.15, 5.17, 6.18, 6.20, 6.21, 6.22) checked against openai/math at 25d68c0 (22 files) and OAI26TSF printed pages 169, 219-224, 260, 262, 265-266, 391-395: all agree. Adversarial values computed on a dial meeting (F1)-(F5); every Check true. Automatic checks rerun: dependency check 0 problems, section check 0 findings, but neither reads the 110 unsigned Needs items citing SimultaneousArithmeticRealization, ActivationOfProjectedProducts and ActivationOfProjectedProductsPartII, which have no text in the repository (R01 P1, re-raised F01 of the package repair). Suggested.lean elaborates with no declarations. Filed text: all sections carried. C01 description dependency sentence; C02 EntropyAndSourceCoding §1.4 added differently by two open pull requests.",
+  "text": "be6ddfdb7e0feb60",
+  "supplier_gaps": "add",
+  "deferred": [
+   {
+    "id": "D01",
+    "severity": "P1",
+    "title": "Layers 2–6 and every headline rest on sections of three roadmaps that have no text in the repository, cited in a form no check reads",
+    "where": "content pull requests of SimultaneousArithmeticRealization, ActivationOfProjectedProducts and ActivationOfProjectedProductsPartII",
+    "raised": "PRREVIEW-SimultaneousArithmeticRealizationPartII~1"
+   }
+  ]
+ }
+}
