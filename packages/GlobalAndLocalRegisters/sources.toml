@@ -51,7 +51,7 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "Chapter Fields as downloaded on the access date; cited by tag, which is stable across versions (the tags read in the text are Lemma 10.5 = 09GU, Lemma 10.6 = 09GV, Lemma 26.3 = 030F, Lemma 27.3 = 030M of the chapter)."
-cited_for = ["1.1", "DeligneWeightsAndPurity Layer DWP.0 addition (vi), (vii)"]
+cited_for = ["DeligneWeightsAndPurity §0.20 (vi), (vii)", "Exact supplier contracts (DeligneWeightsAndPurity)"]
 
 [[source]]
 id = "ECD"
@@ -69,4 +69,4 @@ licence_class = "open-repository"
 status = "certified"
 accessed = "2026-12-25"
 version_note = "arXiv v4, read and cited by its own numbering and printed page."
-cited_for = ["1.1", "DeligneWeightsAndPurity Layer DWP.0 addition (v)"]
+cited_for = ["DeligneWeightsAndPurity §0.20 (v)", "Exact supplier contracts (DeligneWeightsAndPurity)"]
