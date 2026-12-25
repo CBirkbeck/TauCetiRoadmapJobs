@@ -109,7 +109,10 @@ theorem exists_isPBasis_hasDistortionLE_append {p : ℕ} [Fact p.Prime] {F : Typ
 
 /-! ## Layer 4: Additive presentations and characters of unitriangular groups -/
 
-/-- A polynomial is additive (§4.1) if every exponent occurring in it is a power of `p`. -/
+/-- A polynomial is additive (§4.1) if every exponent occurring in it is a power of `p`. This is
+the exponent condition that AdditivePolynomialsAndWoundUnipotentGroups §1.1 calls a p-polynomial,
+keeping the word "additive" for the identity `P(x + y) = P(x) + P(y)`; for a prime `p` with `p = 0`
+in the ring the two notions agree. -/
 def IsAdditivePolynomial (p : ℕ) {R : Type*} [CommRing R] (P : R[X]) : Prop :=
   ∀ m ∈ P.support, ∃ e : ℕ, m = p ^ e
 

@@ -129,8 +129,9 @@ data of a coordinate basis. Layer 9 states the two named statements.
 - **Reading the library.** OAI26lib is the formal library of the repository openai/math at commit
   25d68c0, folder `lean/OAI`. Its files are cited with these short names: UT =
   `LinearAlgebra/Unitriangular`; NA = `Analysis/Nonarchimedean`; FR = `RingTheory/Frobenius`; RT =
-  `RingTheory`; AR = `AlgebraicGeometry/Resolution/Arcs`. The library is machine-written and
-  unrefereed, and this roadmap cites it as text. Locators name the file and its declarations.
+  `RingTheory`; RES = `AlgebraicGeometry/Resolution`; AR = `AlgebraicGeometry/Resolution/Arcs`. The
+  library is machine-written and unrefereed, and this roadmap cites it as text. Locators name the
+  file and its declarations.
 - **A section added to a supplier.** The shear form of orthogonalisation is PadicFunctionalAnalysis
   §1.5, a section this roadmap adds at the end of that roadmap's Layer 1 (bounded operators and
   finite modules); its statement is recalled under *Exact supplier contracts*. On `*Needs:*` lines
@@ -583,8 +584,10 @@ Route.
 
 1. *(a)* For `y = Σ_e c_e^p x^e`, `g(y) − f(y)` is a sum of the terms
    `(g(c_e)^p − f(c_e)^p)·g(x)^e` and `f(c_e)^p·(g(x^e) − f(x^e))`. With `δ = dist(g, f)`,
-   `‖g(c_e)^p − f(c_e)^p‖ = ‖g(c_e) − f(c_e)‖^p ≤ δ^p·‖c_e‖^p`, and `‖g(x^e) − f(x^e)‖ ≤ r·‖x^e‖` by
-   the ultrametric inequality along the product. The distortion bound gives
+   `‖g(c_e)^p − f(c_e)^p‖ ≤ ‖g(c_e) − f(c_e)‖^p ≤ δ^p·‖c_e‖^p`, since `p = 0` in `A` makes the
+   difference the p-th power `(g(c_e) − f(c_e))^p` and the norm of `A` is submultiplicative (only
+   the inequality holds in a ring), and `‖g(x^e) − f(x^e)‖ ≤ r·‖x^e‖` by the ultrametric inequality
+   along the product. The distortion bound gives
    `δ ≤ a·max(δ^p, r)`. As `δ ≤ 1` and `aδ < 1`, `a·δ^p < δ` unless `δ = 0`, so `δ ≤ a·r`.
 2. *(b)* is (a) with `r = 0`.
 3. *(c)* (outline) Successive correction in the complete `A`: a map that is close to `f` and sends
@@ -1131,8 +1134,8 @@ HasPotentExtension, specializesPolynomialNorms_self):
   the constant motion.
 - (b) A potent arc of radius `r` composed with the substitution `T ↦ cT`, `‖c‖ = r`, is a potent
   arc of radius `1`.
-- (c) Every normed field specialises its own polynomial norms; so a potent arc from `E` into `E`
-  gives `E` a potent extension.
+- (c) Every normed field specialises its own polynomial norms; so, for ultrametric `E`, a potent
+  arc from `E` into `E` gives `E` a potent extension.
 
 Route: (a) the first three conditions say that the map is contractive into `B(F)`, starts at the
 identity and is Tate; for a motion, `dist(a, C)` is the supremum of `‖a_m(f)‖/‖f‖` over `f ≠ 0` and
@@ -1769,7 +1772,8 @@ It leaves to named owners:
 - *p-bases of fields* are DerivedDeRhamCohomology §0.23, realised in Tau Ceti; *valuation p-bases*
   are PadicDifferentialEquationsAndRigidCohomology §RD.0.48; *the Cartier coefficients of a finite
   p-basis* are ResolutionInPositiveCharacteristicPartV §2.1. p-bases of commutative rings in which
-  `p = 0` belong to DerivedDeRhamCohomology Layer 0 (its section on p-bases of local rings); this
+  `p = 0` belong to DerivedDeRhamCohomology Layer 0, in the section on p-bases of local rings that
+  ResolutionInPositiveCharacteristicPartV adds at the end of that layer; this
   roadmap uses p-bases of fields, defines in 3.5(d) the p-spanning families of a ring that its
   uniqueness clause needs, states there the one lifting property it needs, for fields into bounded
   series, and gives 4.1(b) a route that needs no separability.
@@ -1956,4 +1960,5 @@ It leaves to named owners:
   AlmostOrthogonal, Completion, NormedLift}`; `RingTheory/{AdditivePolynomial,
   AnisotropicPresentation}`; `AlgebraicGeometry/Resolution/Arcs/{DefectField, StrictDisplacement,
   FrameAction, UnipotentDescent, WoundReduction, CoarseReduction, Plucker, MonomialGrid, CartierFrame,
-  BasisDescent, RationalPotency}`.
+  BasisDescent, RationalPotency}`; and, for the statuses of 9.1 and 9.2, the import closure of
+  `AlgebraicGeometry/Resolution/Graded/AffineResolution`.
